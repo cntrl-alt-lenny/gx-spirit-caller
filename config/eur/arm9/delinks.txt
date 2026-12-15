@@ -3550,7 +3550,7 @@ src/main/func_0201c198.c:
 
 
 
-src/main/func_0201c1bc.s:
+src/main/func_0201c1bc.c:
     complete
     .text start:0x0201c1bc end:0x0201c1e0
 
