@@ -2,6 +2,9 @@
 ; Brief 197 Track A drain. 1040 bytes; module:none BLs hand-encoded.
 
         .text
+        .extern func_ov000_021b12a4
+        .extern func_ov000_021b13f4
+        .extern func_ov000_021b142c
         .extern GetSystemWork
         .extern func_02018b48
         .extern func_02018b94
@@ -80,7 +83,7 @@ func_ov011_021cf640:
         bl      func_0201c6a0
         bl      func_02018b94
         .word   0xe5900000
-        .word   0xebff86e6                      ; bl 0x021b12a4 (cross-overlay)
+        bl func_ov000_021b12a4                      ; bl 0x021b12a4 (cross-overlay)
         .word   0xe5941278
         .word   0xe3a00000
         .word   0xe3c11010
@@ -89,7 +92,7 @@ func_ov011_021cf640:
         .word   0xea000000
         bl      func_ov011_021cf3dc
         .word   0xe3a00001
-        .word   0xebff8731                      ; bl 0x021b13f4 (cross-overlay)
+        bl func_ov000_021b13f4                      ; bl 0x021b13f4 (cross-overlay)
         .word   0xe3a00001
         bl      func_ov000_021ace84
         .word   0xe3a00000
@@ -172,7 +175,7 @@ func_ov011_021cf640:
         .word   0xe3a00000
         bl      func_ov000_021aed18
         .word   0xe3a00000
-        .word   0xebff86de                      ; bl 0x021b13f4 (cross-overlay)
+        bl func_ov000_021b13f4                      ; bl 0x021b13f4 (cross-overlay)
         .word   0xe5942274
         .word   0xe59f01c0
         .word   0xe1a01182
@@ -184,7 +187,7 @@ func_ov011_021cf640:
         .word   0xe5840274
         bl      func_ov011_021cb218
         .word   0xe8bd8038
-        .word   0xebff86e0                      ; bl 0x021b142c (cross-overlay)
+        bl func_ov000_021b142c                      ; bl 0x021b142c (cross-overlay)
         .word   0xe3500000
         .word   0x08bd8038
         .word   0xe59f2194

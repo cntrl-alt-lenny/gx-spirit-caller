@@ -10,12 +10,14 @@
 ;       encoding = 0xebffa1a1
 
         .text
+        .extern func_ov000_021b0b44
+        .extern func_ov000_021b2420
         .extern func_ov012_021ca6dc
         .global func_ov012_021c9d8c
         .arm
 func_ov012_021c9d8c:
         stmdb   sp!, {r3, lr}
-        .word   0xebff9b6b                      ; bl 0x021b0b44 (cross-overlay)
-        .word   0xebffa1a1                      ; bl 0x021b2420 (cross-overlay)
+        bl func_ov000_021b0b44                      ; bl 0x021b0b44 (cross-overlay)
+        bl func_ov000_021b2420                      ; bl 0x021b2420 (cross-overlay)
         bl      func_ov012_021ca6dc
         ldmia   sp!, {r3, pc}

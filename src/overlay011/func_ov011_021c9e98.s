@@ -2,6 +2,7 @@
 ; Brief 197 Track A drain. 420 bytes; module:none BLs hand-encoded.
 
         .text
+        .extern func_ov000_021b1910
         .extern GetSystemWork
         .extern func_020139b4
         .extern func_ov011_021c9e80
@@ -31,7 +32,7 @@ func_ov011_021c9e98:
         .word   0xe3540000
         .word   0x1a000003
         .word   0xe3a00000
-        .word   0xebff9e87                      ; bl 0x021b1910 (cross-overlay)
+        bl func_ov000_021b1910                      ; bl 0x021b1910 (cross-overlay)
         bl      func_ov011_021c9e80
         .word   0xe8bd8010
         bl      func_ov011_021cf2dc
@@ -52,7 +53,7 @@ func_ov011_021c9e98:
         .word   0x13540044
         .word   0x1a000002
         .word   0xe3a00001
-        .word   0xebff9e72                      ; bl 0x021b1910 (cross-overlay)
+        bl func_ov000_021b1910                      ; bl 0x021b1910 (cross-overlay)
         .word   0xea00000a
         bl      func_020139b4
         .word   0xe3500002
@@ -61,10 +62,10 @@ func_ov011_021c9e98:
         .word   0xe3500001
         .word   0x8a000002
         .word   0xe3a00002
-        .word   0xebff9e69                      ; bl 0x021b1910 (cross-overlay)
+        bl func_ov000_021b1910                      ; bl 0x021b1910 (cross-overlay)
         .word   0xea000001
         .word   0xe3a00000
-        .word   0xebff9e66                      ; bl 0x021b1910 (cross-overlay)
+        bl func_ov000_021b1910                      ; bl 0x021b1910 (cross-overlay)
         .word   0xe354002b
         .word   0xca00000c
         .word   0xaa00001c
@@ -111,7 +112,7 @@ func_ov011_021c9e98:
         bl      func_ov011_021c9e80
         .word   0xe8bd8010
         .word   0xe3a00000
-        .word   0xebff9e37                      ; bl 0x021b1910 (cross-overlay)
+        bl func_ov000_021b1910                      ; bl 0x021b1910 (cross-overlay)
         bl      func_ov011_021c9e80
         .word   0xe8bd8010
         .word   0x021c7594                      ; load to 0x021c7594 (mod=overlays(0,7,9,14,21))

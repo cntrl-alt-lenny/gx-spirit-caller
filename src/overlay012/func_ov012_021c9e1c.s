@@ -3,6 +3,8 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
+        .extern func_ov000_021b3744
+        .extern func_ov000_021b3754
         .extern data_ov012_021cc150
         .extern data_ov012_021cc6dc
         .extern data_ov012_021cc934
@@ -42,7 +44,7 @@ func_ov012_021c9e1c:
     ldmia r5, {r0, r1, r2, r3}
     stmia r4, {r0, r1, r2, r3}
     ldr r0, _LIT3
-    .word 0xebffa62f
+    bl func_ov000_021b3744
     mov r8, #0x0
     mov r9, r8
     add r5, sp, #0x4
@@ -60,7 +62,7 @@ func_ov012_021c9e1c:
     str r4, [sp]
     ldr r0, [r6, #0x4e8]
     ldmia r5, {r1, r2, r3}
-    .word 0xebffa623
+    bl func_ov000_021b3754
     add r7, r7, #0x1
     cmp r7, #0x4
     add sl, sl, #0xc

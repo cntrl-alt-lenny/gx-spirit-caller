@@ -11,12 +11,14 @@
 ;       encoding = 0xebffa1ee
 
         .text
+        .extern func_ov000_021b142c
+        .extern func_ov000_021b284c
         .extern GetSystemWork
         .global func_ov011_021ca03c
         .arm
 func_ov011_021ca03c:
         stmdb   sp!, {r3, lr}
-        .word   0xebff9cf9                      ; bl 0x021b142c (cross-overlay)
+        bl func_ov000_021b142c                      ; bl 0x021b142c (cross-overlay)
         cmp     r0, #0
         ldmeqia sp!, {r3, pc}
         bl      GetSystemWork
@@ -36,5 +38,5 @@ func_ov011_021ca03c:
         str     r1, [r0, #0x900]
         ldmia   sp!, {r3, pc}
 .L_021ca08c:
-        .word   0xebffa1ee                      ; bl 0x021b284c (cross-overlay)
+        bl func_ov000_021b284c                      ; bl 0x021b284c (cross-overlay)
         ldmia   sp!, {r3, pc}

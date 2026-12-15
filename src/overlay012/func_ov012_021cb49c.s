@@ -3,6 +3,11 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
+        .extern func_ov000_021b12a4
+        .extern func_ov000_021b13b8
+        .extern func_ov000_021b142c
+        .extern func_ov000_021b1ab4
+        .extern func_ov000_021b1e40
         .extern GetSystemWork
         .extern data_02102c64
         .extern data_021040ac
@@ -156,7 +161,7 @@ func_ov012_021cb49c:
     bl func_0201c6a0
     bl func_02018b94
     ldr r0, [r0]
-    .word 0xebff971e
+    bl func_ov000_021b12a4
     mov r0, #0x0
     bl func_ov000_021aed18
     ldr r0, [r4, #0x168]
@@ -177,7 +182,7 @@ func_ov012_021cb49c:
     mov r0, r0, lsr #0x1c
     str r1, [r4, #0x160]
     sub r7, r0, #0x1
-    .word 0xebff976c
+    bl func_ov000_021b142c
     cmp r0, #0x0
     beq .L_204
     ldr r0, [r4, #0x160]
@@ -204,7 +209,7 @@ func_ov012_021cb49c:
     add r0, r0, #0x500
     mov r8, r1, asr #0x18
     bl func_0202c0c0
-    .word 0xebff99d7
+    bl func_ov000_021b1e40
     ldr r1, [r6, r7, lsl #0x2]
     mov r6, r0
     mov r0, r1, lsl #0x8
@@ -212,7 +217,7 @@ func_ov012_021cb49c:
     add r0, r0, #0x21
     add r0, r0, #0x500
     bl func_0202c0c0
-    .word 0xebff99cf
+    bl func_ov000_021b1e40
     mov r1, r6
     mov r2, r0
     mov r0, r8
@@ -240,7 +245,7 @@ func_ov012_021cb49c:
     str r0, [r4, #0x168]
     b .L_988
 .L_2c8:
-    .word 0xebff9730
+    bl func_ov000_021b142c
     cmp r0, #0x0
     beq .L_2e4
     ldr r0, _LIT5
@@ -276,7 +281,7 @@ func_ov012_021cb49c:
     str r0, [r4, #0x168]
     b .L_988
 .L_348:
-    .word 0xebff9710
+    bl func_ov000_021b142c
     cmp r0, #0x0
     beq .L_988
     bl func_02018b48
@@ -362,7 +367,7 @@ func_ov012_021cb49c:
     mov r0, #0x0
     bl func_ov000_021aed18
     ldr r0, _LIT6
-    .word 0xebff96a3
+    bl func_ov000_021b13b8
     ldr r0, [r4, #0x168]
     bic r0, r0, #0xff0000
     orr r0, r0, #0x70000
@@ -384,7 +389,7 @@ func_ov012_021cb49c:
     mov r0, r0, lsr #0x1c
     cmp r0, #0x6
     bne .L_548
-    .word 0xebff96ac
+    bl func_ov000_021b142c
     cmp r0, #0x0
     beq .L_4f4
     ldr r0, _LIT7
@@ -394,11 +399,11 @@ func_ov012_021cb49c:
 .L_4f4:
     ldr r0, _LIT8
     bl func_0202c0c0
-    .word 0xebff9928
+    bl func_ov000_021b1e40
     mov r6, r0
     ldr r0, _LIT9
     bl func_0202c0c0
-    .word 0xebff9924
+    bl func_ov000_021b1e40
     mov r1, r6
     mov r2, r0
     mov r0, #0x0
@@ -420,7 +425,7 @@ func_ov012_021cb49c:
     add r0, r0, #0x1d
     add r0, r0, #0x500
     bl func_0202c0c0
-    .word 0xebff990f
+    bl func_ov000_021b1e40
     ldr r1, [r6, r7, lsl #0x2]
     mov r6, r0
     mov r0, r1, lsl #0x8
@@ -428,7 +433,7 @@ func_ov012_021cb49c:
     add r0, r0, #0x21
     add r0, r0, #0x500
     bl func_0202c0c0
-    .word 0xebff9907
+    bl func_ov000_021b1e40
     mov r1, r6
     mov r2, r0
     mov r0, r8
@@ -458,7 +463,7 @@ func_ov012_021cb49c:
     bne .L_6a8
     mov r0, r0, lsr #0x1c
     sub r7, r0, #0x1
-    .word 0xebff9666
+    bl func_ov000_021b142c
     cmp r0, #0x0
     beq .L_61c
     ldr r0, [r4, #0x160]
@@ -479,7 +484,7 @@ func_ov012_021cb49c:
     add r0, r0, #0x500
     mov r8, r1, asr #0x18
     bl func_0202c0c0
-    .word 0xebff98d7
+    bl func_ov000_021b1e40
     ldr r1, [r6, r7, lsl #0x2]
     mov r6, r0
     mov r0, r1, lsl #0x8
@@ -487,7 +492,7 @@ func_ov012_021cb49c:
     add r0, r0, #0x21
     add r0, r0, #0x500
     bl func_0202c0c0
-    .word 0xebff98cf
+    bl func_ov000_021b1e40
     mov r1, r6
     mov r2, r0
     mov r0, r8
@@ -544,7 +549,7 @@ func_ov012_021cb49c:
     b .L_988
 .L_734:
     ldr r0, _LIT10
-    .word 0xebff95f7
+    bl func_ov000_021b13b8
     ldr r0, [r4, #0x168]
     bic r0, r0, #0xff0000
     orr r0, r0, #0x70000
@@ -566,11 +571,11 @@ func_ov012_021cb49c:
     bl func_0201c6a0
     bl func_02018b94
     ldr r0, [r0]
-    .word 0xebff959e
+    bl func_ov000_021b12a4
     b .L_818
 .L_790:
     ldr r0, _LIT11
-    .word 0xebff95e0
+    bl func_ov000_021b13b8
     b .L_818
 .L_79c:
     bl GetSystemWork
@@ -605,7 +610,7 @@ func_ov012_021cb49c:
     bl OS_SPrintf
 .L_810:
     add r0, sp, #0x0
-    .word 0xebff95c0
+    bl func_ov000_021b13b8
 .L_818:
     ldr r0, [r4, #0x168]
     bic r0, r0, #0xff0000
@@ -638,7 +643,7 @@ func_ov012_021cb49c:
     movne r5, #0x1
     b .L_988
 .L_884:
-    .word 0xebff95c1
+    bl func_ov000_021b142c
     cmp r0, #0x0
     beq .L_988
     mov r0, #0x1
@@ -666,12 +671,12 @@ func_ov012_021cb49c:
     bl func_0201c6a0
     bl func_02018b94
     ldr r0, [r0]
-    .word 0xebff9545
+    bl func_ov000_021b12a4
     mov r0, #0x0
     bl func_ov000_021aed18
     b .L_988
 .L_8fc:
-    .word 0xebff95a3
+    bl func_ov000_021b142c
     cmp r0, #0x0
     beq .L_928
     ldr r0, [r4, #0x160]
@@ -718,7 +723,7 @@ func_ov012_021cb49c:
     cmp r4, #0x1
     add r6, r6, #0x14
     bcc .L_990
-    .word 0xebff971a
+    bl func_ov000_021b1ab4
     mov r0, #0x1
     bl func_02005e20
     mov r0, #0x2

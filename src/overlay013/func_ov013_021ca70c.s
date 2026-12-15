@@ -3,6 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
+        .extern func_ov000_021b13b8
         .extern data_ov013_021cbb20
         .extern data_ov013_021cbb40
         .extern data_ov013_021cbb60
@@ -57,7 +58,7 @@ func_ov013_021ca70c:
     cmp r5, #0x0
     beq .L_90
     mov r0, r5
-    .word 0xebff9b06
+    bl func_ov000_021b13b8
 .L_90:
     cmp r5, #0x0
     movne r0, #0x1

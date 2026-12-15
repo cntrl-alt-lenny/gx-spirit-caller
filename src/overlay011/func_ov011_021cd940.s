@@ -2,6 +2,8 @@
 ; Brief 197 Track A drain. 572 bytes; module:none BLs hand-encoded.
 
         .text
+        .extern func_ov000_021b36f4
+        .extern func_ov000_021b3754
         .extern func_ov010_021b3774
         .extern func_ov011_021cd700
         .extern func_ov011_021d2c8c
@@ -60,7 +62,7 @@ func_ov011_021cd940:
         .word   0x1a00002b
         .word   0xe2870f85
         .word   0xe3a01003
-        .word   0xebff973e                      ; bl 0x021b36f4 (cross-overlay)
+        bl func_ov000_021b36f4                      ; bl 0x021b36f4 (cross-overlay)
         .word   0xe28d1028
         .word   0xe28d202c
         .word   0xe1a00008
@@ -88,23 +90,23 @@ func_ov011_021cd940:
         .word   0xe58d0020
         .word   0xe5970214
         .word   0xe891000e
-        .word   0xebff973a                      ; bl 0x021b3754 (cross-overlay)
+        bl func_ov000_021b3754                      ; bl 0x021b3754 (cross-overlay)
         .word   0xe3a00a01
         .word   0xe58d0000
         .word   0xe28d101c
         .word   0xe5970214
         .word   0xe891000e
-        .word   0xebff9734                      ; bl 0x021b3754 (cross-overlay)
+        bl func_ov000_021b3754                      ; bl 0x021b3754 (cross-overlay)
         .word   0xe3a00a01
         .word   0xe58d0000
         .word   0xe28d1010
         .word   0xe5970214
         .word   0xe891000e
-        .word   0xebff972e                      ; bl 0x021b3754 (cross-overlay)
+        bl func_ov000_021b3754                      ; bl 0x021b3754 (cross-overlay)
         .word   0xea00002e
         .word   0xe1a01009
         .word   0xe2870f85
-        .word   0xebff9712                      ; bl 0x021b36f4 (cross-overlay)
+        bl func_ov000_021b36f4                      ; bl 0x021b36f4 (cross-overlay)
         .word   0xe3590000
         .word   0xe3a0a000
         .word   0xda000028
@@ -145,7 +147,7 @@ func_ov011_021cd940:
         .word   0xe58d0000
         .word   0xe5970214
         .word   0xe895000e
-        .word   0xebff9701                      ; bl 0x021b3754 (cross-overlay)
+        bl func_ov000_021b3754                      ; bl 0x021b3754 (cross-overlay)
         .word   0xe28aa001
         .word   0xe15a0009
         .word   0xbaffffda

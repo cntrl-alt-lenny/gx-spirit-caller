@@ -3,6 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
+        .extern func_ov000_021b2198
         .extern data_021040ac
         .extern data_ov013_021cbc3c
         .extern func_02018b48
@@ -16,7 +17,7 @@ func_ov013_021cb674:
     stmdb sp!, {r4, lr}
     mov r0, #0x0
     ldr r4, _LIT0
-    .word 0xebff9ac4
+    bl func_ov000_021b2198
     ldr r0, _LIT1
     mov r1, #0x0
     str r1, [r0, #0x3c]

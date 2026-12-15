@@ -3,6 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
+        .extern func_ov000_021b3130
         .extern func_02018f80
         .extern func_02018f90
         .extern func_020195ec
@@ -23,6 +24,6 @@ func_0201c1e0:
     add r3, r5, #0x2
     mov r1, r0
     mov r0, r4
-    .word 0xeb065bc4
+    bl func_ov000_021b3130
     str r0, [r7]
     ldmia sp!, {r3, r4, r5, r6, r7, pc}

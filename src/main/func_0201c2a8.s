@@ -3,6 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
+        .extern func_ov000_021b3130
         .extern GetSystemWork
         .extern func_02008cd4
         .extern func_0200a19c
@@ -48,7 +49,7 @@ func_0201c2a8:
     mov r0, r6
     mov r2, r4
     mov r3, #0x2
-    .word 0xeb065b86
+    bl func_ov000_021b3130
     str r0, [r5]
     ldmia sp!, {r3, r4, r5, r6, r7, pc}
 .L_160:
@@ -93,7 +94,7 @@ func_0201c2a8:
     mov r2, r4
     mov r3, r7
     mov r0, r6
-    .word 0xeb065b5d
+    bl func_ov000_021b3130
     str r0, [r5]
     ldmia sp!, {r3, r4, r5, r6, r7, pc}
 .L_204:
@@ -106,7 +107,7 @@ func_0201c2a8:
     mov r0, r6
     mov r2, r4
     mov r3, #0x8
-    .word 0xeb065b51
+    bl func_ov000_021b3130
     str r0, [r5]
     mov r0, r4
     mov r1, #0x1
@@ -129,7 +130,7 @@ func_0201c2a8:
     mov r2, r4
     mov r0, r6
     mov r3, #0x9
-    .word 0xeb065b3b
+    bl func_ov000_021b3130
     str r0, [r5]
     ldmia sp!, {r3, r4, r5, r6, r7, pc}
 .L_28c:
@@ -151,6 +152,6 @@ func_0201c2a8:
     mov r1, r0
     mov r0, r6
     mov r3, #0xe
-    .word 0xeb065b27
+    bl func_ov000_021b3130
     str r0, [r5]
     ldmia sp!, {r3, r4, r5, r6, r7, pc}

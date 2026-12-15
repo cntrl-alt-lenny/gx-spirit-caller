@@ -2,6 +2,7 @@
 ; Brief 197 Track A drain. 1140 bytes; module:none BLs hand-encoded.
 
         .text
+        .extern func_ov000_021b142c
         .extern data_ov009_021adb9c
         .extern func_02006110
         .extern func_02006c0c
@@ -186,7 +187,7 @@ func_ov011_021cada4:
         .word   0x05940264
         .word   0x03500000
         .word   0x1a00000b
-        .word   0xebff98ff                      ; bl 0x021b142c (cross-overlay)
+        bl func_ov000_021b142c                      ; bl 0x021b142c (cross-overlay)
         .word   0xe3500000
         .word   0x0a000008
         .word   0xe5940284

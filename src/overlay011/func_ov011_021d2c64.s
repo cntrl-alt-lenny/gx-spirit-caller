@@ -59,6 +59,7 @@
 ;       brief 192. The `.s` recipe is shippable today.
 
         .text
+        .extern func_ov000_021b5500
         .extern Task_PostLocked
         .global func_ov011_021d2c64
         .arm
@@ -70,6 +71,6 @@ func_ov011_021d2c64:
         mov     r2, #0x0
         bl      Task_PostLocked
         mov     r4, r0
-        .word   0xebff8a1e                      ; bl 0x021b5500 (cross-overlay, mod:none)
+        bl func_ov000_021b5500                      ; bl 0x021b5500 (cross-overlay, mod:none)
         str     r4, [r5]
         ldmia   sp!, {r3, r4, r5, pc}
