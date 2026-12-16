@@ -18131,3 +18131,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020830ac	main	1644	legacy	factory	parked	72.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P6	
 0x020830ac	main	1644	legacy_sp3	factory	parked	77.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P6	
 0x02236f18	ov002	508	default	factory	shipped	100	n/a		factory-1216-P6	
+0x0201261c	main	1708	default	factory	shipped	100	n/a		factory-1216-P6	
