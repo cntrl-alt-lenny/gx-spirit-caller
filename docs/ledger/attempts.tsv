@@ -18177,3 +18177,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021d0e98	ov004	256	default	factory	shipped	100	n/a		factory-1216-P9	
 0x021d0e98	ov004	256	legacy_sp3	factory	parked	9.5	unknown	UNCLASSIFIED:unknown	factory-1216-P9	
 0x021d0e98	ov004	256	legacy	factory	parked	9.3	unknown	UNCLASSIFIED:unknown	factory-1216-P9	
+0x02019940	main	280	default	factory	shipped	100	n/a		factory-1216-P9	
+0x02019940	main	280	legacy_sp3	factory	parked	8.6	unknown	UNCLASSIFIED:unknown	factory-1216-P9	
+0x02019940	main	280	legacy	factory	parked	15.7	unknown	UNCLASSIFIED:unknown	factory-1216-P9	
