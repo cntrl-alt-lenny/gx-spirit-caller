@@ -593,7 +593,7 @@ src/overlay000/func_ov000_021ad660.s:
     complete
     .text start:0x021ad660 end:0x021ad8dc
 
-src/overlay000/func_ov000_021ad8dc.s:
+src/overlay000/func_ov000_021ad8dc.c:
     complete
     .text start:0x021ad8dc end:0x021adb58
 
