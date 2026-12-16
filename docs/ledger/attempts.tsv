@@ -18161,3 +18161,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02267fd4	ov002	5472	default	factory	shipped	100	n/a		factory-1216-P14	
 0x02267fd4	ov002	5472	legacy_sp3	factory	parked	0.7	unknown	UNCLASSIFIED:unknown	factory-1216-P14	
 0x02267fd4	ov002	5472	legacy	factory	parked	0.9	unknown	UNCLASSIFIED:unknown	factory-1216-P14	
+0x02276bb8	ov002	4756	default	factory	parked	99.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
+0x02276bb8	ov002	4756	legacy	factory	parked	4.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
+0x02276bb8	ov002	4756	legacy_sp3	factory	parked	12.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
