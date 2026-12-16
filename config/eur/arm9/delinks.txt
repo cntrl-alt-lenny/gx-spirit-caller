@@ -14435,7 +14435,7 @@ src/main/func_0207f914.legacy.c:
     complete
     .text start:0x0207f914 end:0x0207f934
 
-src/main/func_0207f934.s:
+src/main/func_0207f934.legacy_sp3.c:
     complete
     .text start:0x0207f934 end:0x0207fce0
 src/main/func_0207fce0.c:
