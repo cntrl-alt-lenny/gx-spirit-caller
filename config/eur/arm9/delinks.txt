@@ -8413,7 +8413,7 @@ src/main/func_02044eec.legacy_sp3.c:
     complete
     .text start:0x02044eec end:0x020450d0
 
-src/main/func_020450d0.s:
+src/main/func_020450d0.legacy_sp3.c:
     complete
     .text start:0x020450d0 end:0x0204525c
 src/main/func_0204525c.c:
