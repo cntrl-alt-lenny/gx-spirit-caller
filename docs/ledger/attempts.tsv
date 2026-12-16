@@ -18101,3 +18101,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02219bd0	ov002	940	default	factory	parked	94.5	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P9	
 0x02219bd0	ov002	940	legacy	factory	parked	1.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P9	
 0x02219bd0	ov002	940	legacy_sp3	factory	parked	0.8	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P9	
+0x021ce4a8	ov004	1296	default	factory	parked	96.6	register-numbering-permutation-cascade	P-30	factory-1216-P9	
+0x021ce4a8	ov004	1296	legacy	factory	parked	9.8	register-numbering-permutation-cascade	P-30	factory-1216-P9	
+0x021ce4a8	ov004	1296	legacy_sp3	factory	parked	9.9	register-numbering-permutation-cascade	P-30	factory-1216-P9	
