@@ -27,7 +27,7 @@ src/overlay013/Ov013_GetPageCount.c:
     complete
     .text start:0x021ca294 end:0x021ca2b8
 
-src/overlay013/func_ov013_021ca2b8.s:
+src/overlay013/func_ov013_021ca2b8.c:
     complete
     .text start:0x021ca2b8 end:0x021ca42c
 src/overlay013/func_ov013_021ca42c.c:

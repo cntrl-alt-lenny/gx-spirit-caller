@@ -79,7 +79,7 @@ src/overlay004/func_ov004_021cb518.c:
 src/overlay004/func_ov004_021cb568.c:
     complete
     .text start:0x021cb568 end:0x021cb63c
-src/overlay004/func_ov004_021cb63c.s:
+src/overlay004/func_ov004_021cb63c.c:
     complete
     .text start:0x021cb63c end:0x021cb778
 
@@ -87,7 +87,7 @@ src/overlay004/func_ov004_021cb778.c:
     complete
     .text start:0x021cb778 end:0x021cb834
 
-src/overlay004/func_ov004_021cb834.s:
+src/overlay004/func_ov004_021cb834.c:
     complete
     .text start:0x021cb834 end:0x021cb940
 
@@ -115,7 +115,7 @@ src/overlay004/func_ov004_021cc014.c:
     complete
     .text start:0x021cc014 end:0x021cc0e0
 
-src/overlay004/func_ov004_021cc0e0.s:
+src/overlay004/func_ov004_021cc0e0.c:
     complete
     .text start:0x021cc0e0 end:0x021cc21c
 
@@ -137,7 +137,7 @@ src/overlay004/func_ov004_021cc49c.c:
     complete
     .text start:0x021cc49c end:0x021cc63c
 
-src/overlay004/func_ov004_021cc63c.s:
+src/overlay004/func_ov004_021cc63c.c:
     complete
     .text start:0x021cc63c end:0x021cc74c
 
@@ -305,7 +305,7 @@ src/overlay004/func_ov004_021d06ac.s:
     complete
     .text start:0x021d06ac end:0x021d0e98
 
-src/overlay004/func_ov004_021d0e98.s:
+src/overlay004/func_ov004_021d0e98.c:
     complete
     .text start:0x021d0e98 end:0x021d0f98
 
@@ -682,7 +682,7 @@ src/overlay004/func_ov004_021d6ed0.c:
     complete
     .text start:0x021d6ed0 end:0x021d6f20
 
-src/overlay004/func_ov004_021d6f20.s:
+src/overlay004/func_ov004_021d6f20.c:
     complete
     .text start:0x021d6f20 end:0x021d705c
 
@@ -813,7 +813,7 @@ src/overlay004/func_ov004_021d9ea4.c:
 src/overlay004/func_ov004_021d9ef0.c:
     complete
     .text start:0x021d9ef0 end:0x021d9fc4
-src/overlay004/func_ov004_021d9fc4.s:
+src/overlay004/func_ov004_021d9fc4.c:
     complete
     .text start:0x021d9fc4 end:0x021da100
 
@@ -821,7 +821,7 @@ src/overlay004/func_ov004_021da100.c:
     complete
     .text start:0x021da100 end:0x021da1bc
 
-src/overlay004/func_ov004_021da1bc.s:
+src/overlay004/func_ov004_021da1bc.c:
     complete
     .text start:0x021da1bc end:0x021da2c8
 

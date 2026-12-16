@@ -223,7 +223,7 @@ src/overlay010/func_ov010_021b2e44.c:
     complete
     .text start:0x021b2e44 end:0x021b3168
 
-src/overlay010/func_ov010_021b3168.s:
+src/overlay010/func_ov010_021b3168.c:
     complete
     .text start:0x021b3168 end:0x021b32ac
 
@@ -393,7 +393,7 @@ src/overlay010/func_ov010_021b4194.c:
     complete
     .text start:0x021b4194 end:0x021b421c
 
-src/overlay010/func_ov010_021b421c.s:
+src/overlay010/func_ov010_021b421c.c:
     complete
     .text start:0x021b421c end:0x021b4320
 
