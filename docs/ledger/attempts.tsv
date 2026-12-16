@@ -18099,3 +18099,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021cced8	ov004	1244	default	factory	parked	96.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P2	
 0x021cced8	ov004	1244	legacy	factory	parked	0.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P2	
 0x021cced8	ov004	1244	legacy_sp3	factory	parked	0.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P2	
+0x020ad96c	main	920	default	factory	parked	99.6	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P2	
+0x020ad96c	main	920	legacy	factory	parked	1.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P2	
+0x020ad96c	main	920	legacy_sp3	factory	parked	1.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P2	
