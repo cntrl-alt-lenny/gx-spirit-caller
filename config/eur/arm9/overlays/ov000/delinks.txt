@@ -1111,7 +1111,7 @@ src/overlay000/func_ov000_021b2384.c:
     complete
     .text start:0x021b2384 end:0x021b23b0
 
-src/overlay000/func_ov000_021b23b0.s:
+src/overlay000/func_ov000_021b23b0.c:
     complete
     .text start:0x021b23b0 end:0x021b2420
 
