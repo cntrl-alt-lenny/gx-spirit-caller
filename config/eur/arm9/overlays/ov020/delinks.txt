@@ -160,7 +160,7 @@ src/overlay020/func_ov020_021abbe8.s:
     complete
     .text start:0x021abbe8 end:0x021ac394
 
-src/overlay020/func_ov020_021ac394.s:
+src/overlay020/func_ov020_021ac394.c:
     complete
     .text start:0x021ac394 end:0x021ac4fc
 
