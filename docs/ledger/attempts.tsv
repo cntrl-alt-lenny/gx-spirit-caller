@@ -19760,3 +19760,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0227ddf8	ov002	2420	default	factory	shipped	100	n/a		factory-1216-O9	
 0x021ad8dc	ov000	636	default	factory	shipped	100	n/a		factory-1216-O9	
 0x0209c364	main	796	legacy	factory	shipped	100	n/a		factory-1216-O9	
+0x02020d84	main	628	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1216-O9	
+0x02020d84	main	628	legacy	factory	parked	27.1	unknown	UNCLASSIFIED:unknown	factory-1216-O9	
+0x02020d84	main	628	legacy_sp3	factory	parked	27.2	unknown	UNCLASSIFIED:unknown	factory-1216-O9	
