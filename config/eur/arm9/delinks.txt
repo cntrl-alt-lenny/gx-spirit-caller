@@ -15760,7 +15760,7 @@ src/main/func_0208b32c.legacy.c:
     complete
     .text start:0x0208b32c end:0x0208b54c
 
-src/main/func_0208b54c.s:
+src/main/func_0208b54c.legacy.c:
     complete
     .text start:0x0208b54c end:0x0208b8e0
 
