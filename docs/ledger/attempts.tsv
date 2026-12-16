@@ -18089,3 +18089,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02020ff8	main	16	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
 0x02021008	main	16	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
 0x02021018	main	76	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
+0x02024574	main	116	default	factory	parked	99.9	structural	PROVISIONAL:structural	factory-1216-P4	
+0x02024574	main	116	legacy	factory	parked	20.6	structural	PROVISIONAL:structural	factory-1216-P4	
+0x02024574	main	116	legacy_sp3	factory	parked	21.9	structural	PROVISIONAL:structural	factory-1216-P4	
