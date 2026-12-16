@@ -18170,3 +18170,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021cd2d4	ov011	136	default	factory	shipped	100	n/a		factory-1216-P13	
 0x021cd2d4	ov011	136	legacy_sp3	factory	parked	58.8	unknown	UNCLASSIFIED:unknown	factory-1216-P13	
 0x021cd2d4	ov011	136	legacy	factory	parked	38.9	unknown	UNCLASSIFIED:unknown	factory-1216-P13	
+0x02060520	main	228	default	factory	parked	14.8	register-numbering-permutation-cascade	P-30	factory-1216-P13	
+0x02060520	main	228	legacy	factory	parked	8.5	register-numbering-permutation-cascade	P-30	factory-1216-P13	
+0x02060520	main	228	legacy_sp3	factory	parked	80.7	register-numbering-permutation-cascade	P-30	factory-1216-P13	
