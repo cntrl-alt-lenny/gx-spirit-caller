@@ -19758,3 +19758,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b31c0	ov000	52	default	same-tier-as-neighbours	shipped	100	n/a		factory-1215-fixes	
 0x02090330	main	128	legacy	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1216-O12	
 0x021ae5a4	ov005	2272	default	factory	shipped	100	n/a		factory-1216-O12	
+0x020448d8	main	824	legacy_sp3	factory	shipped	100	n/a		factory-1216-O12	
+0x020448d8	main	824	default	factory	parked	6.3	unknown	UNCLASSIFIED:unknown	factory-1216-O12	
+0x020448d8	main	824	legacy	factory	parked	7	unknown	UNCLASSIFIED:unknown	factory-1216-O12	
