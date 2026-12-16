@@ -1410,7 +1410,7 @@ src/overlay006/func_ov006_021c52b8.c:
     complete
     .text start:0x021c52b8 end:0x021c53bc
 
-src/overlay006/func_ov006_021c53bc.s:
+src/overlay006/func_ov006_021c53bc.c:
     complete
     .text start:0x021c53bc end:0x021c5a5c
 
