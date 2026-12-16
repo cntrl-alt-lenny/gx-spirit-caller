@@ -4556,7 +4556,7 @@ src/main/func_02022af4.c:
     complete
     .text start:0x02022af4 end:0x02022b74
 
-src/main/func_02022b74.s:
+src/main/func_02022b74.c:
     complete
     .text start:0x02022b74 end:0x02022d54
 
