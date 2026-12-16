@@ -18112,3 +18112,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02009ab0	main	828	legacy_sp3	factory	parked	6.6	unknown	UNCLASSIFIED:unknown	factory-1216-P5	
 0x021b7010	ov017	800	default	factory	shipped	100	n/a		factory-1216-P5	
 0x021b7010	ov017	800	legacy_sp3	factory	parked	33.3	unknown	UNCLASSIFIED:unknown	factory-1216-P5	
+0x021b40ac	ov006	756	default	factory	parked	75.7	register-numbering-permutation-cascade	P-30	factory-1216-P5	
+0x021b40ac	ov006	756	legacy	factory	parked	2	register-numbering-permutation-cascade	P-30	factory-1216-P5	
+0x021b40ac	ov006	756	legacy_sp3	factory	parked	2.1	register-numbering-permutation-cascade	P-30	factory-1216-P5	
