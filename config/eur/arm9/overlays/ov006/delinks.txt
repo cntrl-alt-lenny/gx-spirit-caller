@@ -1927,7 +1927,7 @@ src/overlay006/func_ov006_021c9c54.c:
     complete
     .text start:0x021c9c54 end:0x021c9d00
 
-src/overlay006/func_ov006_021c9d00.s:
+src/overlay006/func_ov006_021c9d00.c:
     complete
     .text start:0x021c9d00 end:0x021c9ecc
 src/overlay006/ov006_stubs_c9ecc.c:
