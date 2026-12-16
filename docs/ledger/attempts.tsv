@@ -18128,3 +18128,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021cbf28	ov011	536	legacy_sp3	factory	parked	4.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
 0x021b5f24	ov017	504	default	factory	shipped	100	n/a		factory-1216-P13	
 0x0201bfb4	main	484	default	factory	shipped	100	n/a		factory-1216-P13	
+0x0203f37c	main	456	legacy_sp3	factory	shipped	100	n/a		factory-1216-P13	
