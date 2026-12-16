@@ -7,11 +7,10 @@ extern void func_ov000_021aa4b4(int v);
 extern void func_ov000_021aa4c4(int,int);
 extern void func_ov000_021aa898(int a0,int a1,int a2);
 extern void func_ov000_021aa9cc(int a0,int a1,int a2);
-/* Original caller sets only r0 and r1, though the C definition takes four arguments. */
-extern unsigned short func_ov002_021b3774();
+extern void func_ov000_021b3774(void *context, int mode);
 extern int func_ov012_021c9da0(void *);
 extern void func_ov000_021b3744(void *);
-extern void func_ov000_021b3754(int,Vec,int);
+extern void func_ov000_021b3754(void *,Vec,int);
 void func_ov012_021c9e1c(void) {
     char *base = data_ov012_021cc6dc;
     Table table;
@@ -28,10 +27,10 @@ void func_ov012_021c9e1c(void) {
         for(j=0;j<4;j++) {
             v=table.row[j];
             v.y+=offset;
-            func_ov000_021b3754(*(int *)(base+0x4e8),v,0x1000);
+            func_ov000_021b3754(*(void **)(base+0x4e8),v,0x1000);
         }
     }
-    func_ov002_021b3774(*(int *)(base+0x4e8),1);
+    func_ov000_021b3774(*(void **)(base+0x4e8),1);
     func_ov000_021aa4a0((int)func_ov012_021c9da0);
     func_ov000_021aa4b4((int)(base+0x3a0));
     func_ov000_021aa4c4(0,1);

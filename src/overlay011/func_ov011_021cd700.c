@@ -7,19 +7,19 @@ struct Selection {
 };
 struct State {
     char pad0[0x214];
-    int handle;
+    void *handle;
     char pad1[0x50];
     struct Selection selection;
 };
 extern struct State data_ov011_021d403c;
 extern int func_ov011_021cd6e0(int row, int col);
-extern int func_ov006_021b3804(int handle, int a, int b, int c);
+extern int func_ov000_021b3804(void *path, int a, int b, int c);
 
-void func_ov011_021cd700(void) {
+int func_ov011_021cd700(void) {
     struct State *s = &data_ov011_021d403c;
     if (*(int *)(data_ov011_021d4000 + 0x2a0) == 0) {
-        func_ov011_021cd6e0(s->selection.row, s->selection.col);
+        return func_ov011_021cd6e0(s->selection.row, s->selection.col);
     } else {
-        func_ov006_021b3804(s->handle, 0, 0x1000, 0x80);
+        return func_ov000_021b3804(s->handle, 0, 0x1000, 0x80);
     }
 }

@@ -21,9 +21,7 @@ extern int func_ov011_021d2d3c(void *);
 extern void func_ov011_021d2d44(void *,int,int *,int *);
 extern void func_ov000_021b36f4(void *,int);
 extern void func_ov000_021b3754(void *,Vec,int);
-/* This caller supplies only two arguments to the four-argument definition. */
-extern int func_ov002_021b3774();
-/* The original consumes the value left by this routine. */
+extern void func_ov000_021b3774(void *context, int mode);
 extern int func_ov011_021cd700(void);
 void func_ov011_021cd940(int *pos) {
  struct State *s=&data_ov011_021d403c;
@@ -66,7 +64,7 @@ void func_ov011_021cd940(int *pos) {
   }
  }
  }
- func_ov002_021b3774(s->handle,1);
+ func_ov000_021b3774(s->handle,1);
  s->result=func_ov011_021cd700();
 }
 

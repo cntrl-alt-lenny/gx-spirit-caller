@@ -19,9 +19,7 @@ extern void func_0201ef90(int *,int *,int *,int,int,int,Req *,int,int,Out *);
 extern int func_020139b4(void);
 extern void func_ov000_021af4d8(int,int,int),func_ov000_021acebc(void),func_ov000_021aed18(int),func_ov000_021adb70(void),func_ov011_021ca324(void),func_020018d4(int);
 extern int func_0202adf8(int);
-/* Original caller leaves r0 from the preceding call as callback argument. */
-/* This call sets no argument registers although the C definition takes a callback. */
-extern int func_ov002_021b1200();
+extern void func_ov000_021b1200(void);
 extern void func_0202c070(int);
 extern int func_ov011_021cc4c8(Actor *);
 extern void func_ov000_021ac478(Actor *,unsigned,unsigned,unsigned,unsigned),func_ov000_021ac530(Actor *,int (*)(Actor *)),func_ov000_021ac508(int *,int,int);
@@ -57,7 +55,7 @@ int func_ov011_021cb574(void) {
  func_0201e7e0();
  func_0201ef90(&data_ov011_021d40bc,&data_ov011_021d40c0,&data_ov011_021d40c4,0x1d680,64,2,&extra,0,32,&data_ov011_021d40e0);
  func_ov000_021af4d8(0,66,func_020139b4()); func_ov000_021acebc();func_ov000_021aed18(1);func_ov000_021adb70();func_ov011_021ca324();func_020018d4(128);
- func_0202adf8((int)data_ov011_021d4000);func_ov002_021b1200();
+ func_0202adf8((int)data_ov011_021d4000);func_ov000_021b1200();
  func_0202c070(data_02104f4c.mode);
  for(i=0;i<5u;i++) {
  actor=&data_ov011_021d41a0[i];

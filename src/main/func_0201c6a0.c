@@ -20,7 +20,6 @@ extern int func_0201c498(int id);
 extern void func_0201c560(void);
 extern void func_0201c5b4(int id);
 extern void func_0201c64c(int a);
-/* Destination decoded from the unrelocated branch in the original. */
 extern void func_ov000_021b13b8(char *data);
 extern char data_020c5d90[];
 extern char data_02104f4c[];

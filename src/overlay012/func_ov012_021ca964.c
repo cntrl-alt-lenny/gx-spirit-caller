@@ -22,8 +22,7 @@ extern void func_ov000_021ac508(int *,int,int),func_ov000_021ac530(void *,int),f
 extern void func_ov000_021ace84(unsigned),func_ov000_021acebc(void);
 extern int func_ov000_021ad3e8(void);
 extern void func_ov000_021adb70(void),func_ov000_021adc30(unsigned),func_ov000_021aed18(unsigned),func_ov000_021af338(unsigned),func_ov000_021af368(int),func_ov000_021af3d0(unsigned);
-/* The original call omits the callback parameter of the C definition. */
-extern int func_ov002_021b1200();
+extern void func_ov000_021b1200(void);
 extern void func_ov012_021c9d8c(void),func_ov012_021c9e1c(void),func_ov012_021ca2a0(void),func_ov012_021ca450(void),func_ov012_021ca814(int);
 extern void func_ov000_021b282c(int);
 extern char data_021040ac[],data_02104f4c[],data_ov012_021cc6a0[],data_ov012_021cc6dc[];
@@ -65,7 +64,7 @@ int func_ov012_021ca964(void) {
  request=data_ov012_021cc0b0;
  func_0201e7e0();
  func_0201ef90(data_ov012_021cc75c,data_ov012_021cc760,data_ov012_021cc764,0x1d680,0x40,2,&request,0,0x20,&data_ov012_021cc780);
- func_ov002_021b1200();
+ func_ov000_021b1200();
  func_0202c070(((struct Mode3 *)(data_02104f4c+4))->f);
  func_ov000_021acebc();func_ov000_021ace84(1);func_ov000_021aed18(1);func_ov000_021af3d0(1);func_ov000_021ad3e8();func_ov000_021adc30(9);func_ov000_021adb70();func_ov000_021af338(12);func_ov000_021af368(0x120);
  *(volatile unsigned short *)0x0400000c &= ~3;

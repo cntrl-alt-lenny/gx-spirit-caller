@@ -18,8 +18,7 @@ extern void func_ov000_021aed18(unsigned int v);
 extern void func_ov000_021af338(unsigned int v);
 extern void func_ov000_021af368(int v);
 extern void func_ov000_021af3d0(unsigned int v);
-/* Original supplies no callback argument although the existing C takes one. */
-extern int func_ov002_021b1200();
+extern void func_ov000_021b1200(void);
 extern void func_ov013_021ca15c(int mode);
 extern void func_ov013_021ca2b8(int mode);
 extern void func_ov013_021c9d60(void);
@@ -56,7 +55,7 @@ int func_ov013_021ca42c(void) {
         func_ov000_021add44(func_0202c0c0(0x709),0);
     }
     func_020018d4(0xc0);
-    func_ov002_021b1200();
+    func_ov000_021b1200();
     func_02005800((int)func_ov013_021c9d60);
     func_0208c940();
     *(volatile u32 *)0x04001000 |= 0x10000;

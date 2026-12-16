@@ -94,7 +94,7 @@ from:0x021ca52c kind:arm_call to:0x021ca2b8 module:overlay(13)
 from:0x021ca534 kind:arm_call to:0x0202c0c0 module:main
 from:0x021ca53c kind:arm_call to:0x021add44 module:overlay(0)
 from:0x021ca544 kind:arm_call to:0x020018d4 module:main
-from:0x021ca548 kind:arm_call to:0x021b1200 module:overlay(2)
+from:0x021ca548 kind:arm_call to:0x021b1200 module:overlay(0)
 from:0x021ca550 kind:arm_call to:0x02005800 module:main
 from:0x021ca554 kind:arm_call to:0x0208c940 module:main
 from:0x021ca56c kind:arm_call to:0x021b282c module:overlay(0)

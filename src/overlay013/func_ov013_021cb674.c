@@ -9,7 +9,6 @@ typedef struct {
 } GlobalState;
 extern PageState data_ov013_021cbc3c;
 extern GlobalState data_021040ac;
-/* The raw branch targets this address and supplies only r0. */
 extern void func_ov000_021b2198(int);
 extern int func_02018b48(void);
 extern void func_02018e88(int, int, int);

@@ -19,11 +19,12 @@
 
 /* Zero-valued words here live in .data, not .bss. */
 #pragma explicit_zero_data on
-unsigned int data_020ff920[1] = {
+/* mwcc emits these two in the reverse of source order. */
+unsigned int data_020ff924[1] = {
     0x00000000,  /* "...." */
 };
 
-unsigned int data_020ff924[1] = {
+unsigned int data_020ff920[1] = {
     0x00000000,  /* "...." */
 };
 

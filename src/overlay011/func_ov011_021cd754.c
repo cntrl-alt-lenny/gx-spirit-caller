@@ -12,9 +12,7 @@ extern struct State data_ov011_021d403c;
 extern void func_ov000_021b36f4(void *, int);
 typedef struct { int x,y,z; } Vec;
 extern void func_ov000_021b3754(void *, Vec, int);
-/* The original passes only two arguments to the four-argument C definition. */
-extern unsigned short func_ov002_021b3774();
-/* This caller consumes r0 after this callee, whose current C definition is void. */
+extern void func_ov000_021b3774(void *context, int mode);
 extern int func_ov011_021cd700(void);
 void func_ov011_021cd754(int col) {
     struct State *s = &data_ov011_021d403c;
@@ -51,6 +49,6 @@ void func_ov011_021cd754(int col) {
         cmd++;
         n++;
     }
-    func_ov002_021b3774(s->handle, 1);
+    func_ov000_021b3774(s->handle, 1);
     s->f22c = func_ov011_021cd700();
 }
