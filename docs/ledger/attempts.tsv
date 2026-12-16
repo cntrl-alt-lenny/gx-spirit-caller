@@ -18169,3 +18169,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0200ddc4	main	3072	legacy_sp3	factory	parked	0.3	unknown	UNCLASSIFIED:unknown	factory-1216-P12	
 0x0200ddc4	main	3072	legacy	factory	parked	0.6	unknown	UNCLASSIFIED:unknown	factory-1216-P12	
 0x02278780	ov002	3948	default	factory	shipped	100	n/a		factory-1216-P12	
+0x02074dcc	main	128	default	factory	parked	0	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1216-P12	
+0x02074dcc	main	128	legacy	factory	parked	91.4	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1216-P12	
+0x02074dcc	main	128	legacy_sp3	factory	parked	69.7	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1216-P12	
