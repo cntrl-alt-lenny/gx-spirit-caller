@@ -18164,3 +18164,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020b31e4	main	480	default	factory	parked	22.5	asm-int	PROVISIONAL:inline-asm	factory-1216-P16	
 0x020b31e4	main	480	legacy	factory	parked	0.8	asm-int	PROVISIONAL:inline-asm	factory-1216-P16	
 0x020b31e4	main	480	legacy_sp3	factory	parked	1.7	asm-int	PROVISIONAL:inline-asm	factory-1216-P16	
+0x0203cd38	main	448	default	factory	parked	98.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P16	
+0x0203cd38	main	448	legacy	factory	parked	60.5	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P16	
+0x0203cd38	main	448	legacy_sp3	factory	parked	83	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P16	
