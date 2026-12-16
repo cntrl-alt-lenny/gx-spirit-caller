@@ -13193,7 +13193,7 @@ src/overlay002/func_ov002_0229f9a4.s:
 src/overlay002/func_ov002_022a04b0.s:
     complete
     .text start:0x022a04b0 end:0x022a0654
-src/overlay002/func_ov002_022a0654.s:
+src/overlay002/func_ov002_022a0654.c:
     complete
     .text start:0x022a0654 end:0x022a07f4
 src/overlay002/func_ov002_022a07f4.c:
