@@ -18049,7 +18049,7 @@ src/main/func_02098cdc.legacy.c:
     complete
     .text start:0x02098cdc end:0x02098cf8
 
-src/main/func_02098cf8.s:
+src/main/func_02098cf8.legacy.c:
     complete
     .text start:0x02098cf8 end:0x020990e0
 
