@@ -15362,7 +15362,7 @@ src/main/func_02088874.legacy_sp3.c:
     complete
     .text start:0x02088874 end:0x02088968
 
-src/main/func_02088968.s:
+src/main/func_02088968.legacy_sp3.c:
     complete
     .text start:0x02088968 end:0x02088cc0
 
