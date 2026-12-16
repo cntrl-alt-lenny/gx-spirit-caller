@@ -1694,7 +1694,7 @@ src/main/func_0200dd58.c:
     complete
     .text start:0x0200dd58 end:0x0200ddc4
 
-src/main/func_0200ddc4.s:
+src/main/func_0200ddc4.c:
     complete
     .text start:0x0200ddc4 end:0x0200e9c4
 
