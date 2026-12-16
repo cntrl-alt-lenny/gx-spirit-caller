@@ -9,7 +9,7 @@ extern unsigned int func_0201b630(void);
 extern int func_0201be98(void);
 extern int func_0201bf4c(void);
 extern void func_0201c198(int value);
-extern int func_ov006_021ca400(int this_, int flag);
+extern int func_ov011_021ca400(int this_, int flag);
 extern void func_ov011_021c9e98(int);
 extern int func_ov011_021cdbd8(int arg);
 extern void func_ov011_021cdc3c(int id, int flag);
@@ -67,7 +67,7 @@ void func_ov011_021cf3dc(void) {
    func_02019640(0x65);func_0201967c(func_ov011_021d0f6c(s->id));func_0201b60c(1);
   } else if(b!=0x65) {
    if(((Actor *)func_02018bc0(b))->flag==0) {
-    if(s->field==0) { unsigned int v=func_ov006_021ca400(*(int *)((char *)s+0x21c)>>12,*(int *)((char *)s+0x220)>>12); unsigned int *p=(unsigned int *)((char *)s+0x268); *p=((v<<28)>>15)|(*p&~0x1e000); }
+    if(s->field==0) { unsigned int v=func_ov011_021ca400(*(int *)((char *)s+0x21c)>>12,*(int *)((char *)s+0x220)>>12); unsigned int *p=(unsigned int *)((char *)s+0x268); *p=((v<<28)>>15)|(*p&~0x1e000); }
     func_0201967c(b);func_ov011_021cdc3c(b,1);
    } else func_0201c198(5);
   } else func_0201c198(5);

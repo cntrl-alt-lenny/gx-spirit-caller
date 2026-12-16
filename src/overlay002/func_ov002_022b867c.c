@@ -1,7 +1,7 @@
 typedef struct { int x,y,z; } Vec;
 typedef struct { unsigned short side:1, slot:5, index:8, rest:2; } Card;
 extern struct { char pad[0xc2]; short x,y,z; } data_ov002_022ccbdc;
-extern short data_ov002_022ccc5c[][3];
+extern short data_ov002_022ccc5c[][3], data_ov002_022ccc5e[][3], data_ov002_022ccc60[][3];
 extern char data_ov002_022d17f0[];
 extern char data_ov002_022d1910[];
 extern struct { char pad[0x280]; char rows[2][4][0x2c]; } data_ov002_022d1410;
@@ -20,8 +20,8 @@ int func_ov002_022b867c(char *p,int side,int slot,int index,void *out) {
         return 1;
     }
     v.x=data_ov002_022ccc5c[slot][0];
-    v.y=data_ov002_022ccc5c[slot][1];
-    v.z=data_ov002_022ccc5c[slot][2];
+    v.y=data_ov002_022ccc5e[slot][0];
+    v.z=data_ov002_022ccc60[slot][0];
     if (slot == 11) {
         char *q=data_ov002_022d17f0+side*0xcc;
         int count=*(int *)(q+0xa4);

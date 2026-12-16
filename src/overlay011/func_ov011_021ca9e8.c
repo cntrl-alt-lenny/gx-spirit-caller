@@ -10,7 +10,7 @@ extern int func_ov000_021adbdc(void);
 extern void func_ov000_021adc1c(void);
 extern void func_ov000_021add44(void *, int);
 extern int func_ov011_021cd1fc(int);
-extern void data_ov009_021adb9c(void);
+extern void func_ov000_021adb9c(void);
 extern void func_ov000_021b1b2c(int, int);
 void func_ov011_021ca9e8(void) {
  struct State *s = &data_ov011_021d403c;
@@ -33,9 +33,9 @@ void func_ov011_021ca9e8(void) {
   if(s->kind == 0) {
    func_ov000_021adc1c();
    func_ov000_021adbdc();
-   data_ov009_021adb9c();
+   func_ov000_021adb9c();
   } else {
-   if(s->kind != s->mid) data_ov009_021adb9c();
+   if(s->kind != s->mid) func_ov000_021adb9c();
    func_ov000_021add44(func_0202c0c0(value + 0x4b9),0);
   }
   break;

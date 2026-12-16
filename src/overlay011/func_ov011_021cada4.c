@@ -26,10 +26,10 @@ extern int func_020139b4(void);
 extern int func_02037208(int,int,int,int);
 extern void func_ov000_021ab62c(int,int,int),func_ov000_021ab5d8(int,int,int),func_ov000_021ab688(int,int,int);
 extern void func_ov000_021ab8f8(void),func_ov000_021ab4ec(int,int),func_ov000_021af4d8(int,int,int);
-extern int func_ov006_021ca400(int,int);
+extern int func_ov011_021ca400(int,int);
 extern int func_ov011_021d1d18(void),func_ov011_021cf2dc(void);
 extern int func_ov000_021b142c(void);
-extern void data_ov009_021adb9c(void);
+extern void func_ov000_021adb9c(void);
 extern int func_ov011_021cacec(int);
 extern void func_ov011_021c9e98(int),func_ov011_021cad00(int),func_ov011_021cf048(void),func_ov011_021cd754(int),func_ov011_021ca9e8(void);
 void func_ov011_021cada4(int arg) {
@@ -43,10 +43,10 @@ void func_ov011_021cada4(int arg) {
   switch(s->mode) {case 0:v=s->a268;break;case 1:v=s->b268;break;}
  } else if(arg) {
   x=s->x>>12;y=s->y>>12;
-  v=func_ov006_021ca400(x,y)&15;
+  v=func_ov011_021ca400(x,y)&15;
   switch(s->mode) {case 0:s->a268=v;break;case 1:s->b268=v;break;}
  } else if(func_ov011_021d1d18()==0 && func_ov011_021cf2dc()!=0 && !s->bit278) {
-  v=func_ov006_021ca400(x,y)&15;
+  v=func_ov011_021ca400(x,y)&15;
   if(v) { switch(s->mode) {case 0:s->a268=v;break;case 1:s->b268=v;break;} }
  }
  s->clear=0;
@@ -75,7 +75,7 @@ void func_ov011_021cada4(int arg) {
    s->handle=func_02006c0c(data_ov011_021d38f0[s->a268][v-1],4,0);
    break;
   }
-  if(s->bit270) {s->bit270=0;data_ov009_021adb9c();}
+  if(s->bit270) {s->bit270=0;func_ov000_021adb9c();}
   switch(s->mode) {
   case 1:func_ov011_021cacec(0);func_ov011_021c9e98(1);func_ov011_021cad00(s->cur258);break;
   case 0:func_ov000_021af4d8(0,66,func_020139b4());func_ov011_021cf048();func_ov011_021cd754(s->a268);func_ov011_021c9e98(0);break;

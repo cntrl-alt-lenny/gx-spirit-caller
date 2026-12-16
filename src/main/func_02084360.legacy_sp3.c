@@ -10,7 +10,7 @@ typedef struct Obj {
     char padae[0x2a];
     u8 *data;
 } Obj;
-extern struct { int header; void (*handlers[1])(Obj *, int, u8 *, int); } data_021021ec;
+extern void (*data_021021f0[])(Obj *, int, u8 *, int);
 void func_02084360(Obj *o, int arg)
 {
     u32 flags = o->flags;
@@ -24,7 +24,7 @@ void func_02084360(Obj *o, int arg)
             u32 stride = *(u16 *)entry;
             u32 target = *(u32 *)(entry + stride * id + 4);
             u8 *p = data + target;
-            data_021021ec.handlers[*(u16 *)p](o, arg, p, id);
+            data_021021f0[*(u16 *)p](o, arg, p, id);
         }
     }
     o->pc += 2;

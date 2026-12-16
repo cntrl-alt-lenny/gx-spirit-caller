@@ -30,11 +30,11 @@ extern int func_ov011_021d0c38(void);
 extern void func_ov011_021d0e58(int,unsigned),func_ov011_021d11c8(int,unsigned),func_ov011_021d0f8c(int,int,int),func_02005800(int),func_0208c940(void),func_ov000_021b282c(int);
 extern void func_ov011_021ce324(int),func_ov011_021ca67c(void),func_02018ecc(int,int *,int *);
 extern unsigned func_02019184(int),func_0201b6e4(int);
-extern void func_ov011_021ce334(int,int),func_ov006_021cada4(int);
+extern void func_ov011_021ce334(int,int),func_ov011_021cada4(int);
 typedef struct {char pad[28];unsigned id:8,rest:24;} Record;
 extern char *func_02018b94(void);
 extern int func_ov011_021cd2d4(int,int *,int *);
-extern void func_ov011_021cbc08(int,int),func_ov011_021ce190(int,int,int),func_ov011_021ca600(void),func_ov012_021c9da0(void),func_ov011_021cd024(void),func_ov011_021cb500(void),func_ov000_021ab6ec(int,int);
+extern void func_ov011_021cbc08(int,int),func_ov011_021ce190(int,int,int),func_ov011_021ca600(void),func_ov011_021c9da0(void),func_ov011_021cd024(void),func_ov011_021cb500(void),func_ov000_021ab6ec(int,int);
 extern char *GetSystemWork(void); extern void func_ov011_021ca0ac(void); typedef struct { Req a[4]; } Config;
 int func_ov011_021cb574(void) {
  Config cfg; Req extra; int x,y;
@@ -80,13 +80,13 @@ int func_ov011_021cb574(void) {
  *(volatile unsigned short *)0x0400000e=(*(volatile unsigned short *)0x0400000e&~3)|1;
  } else {
  func_02018ecc(0,&x,&y);s->effect=func_02019184(0);s->kind=s->effect;
- if(x==-1) {s->index=0;s->timer=0x19000;*(Triple *)((char *)s+0x208)=*(Triple *)((char *)s+0x1fc);func_ov011_021ce334(0,0);s->flag9=1;func_ov006_021cada4(0);}
+ if(x==-1) {s->index=0;s->timer=0x19000;*(Triple *)((char *)s+0x208)=*(Triple *)((char *)s+0x1fc);func_ov011_021ce334(0,0);s->flag9=1;func_ov011_021cada4(0);}
  else {s->savedX=x;s->savedY=y;s->index270=0;
  if(((Record *)func_02018b94())->id) {id=((Record *)func_02018b94())->id;if(func_0201b6e4(id))s->index270=func_ov011_021cd2d4(id,&x,&y);((Record *)func_02018b94())->id=0;}
  func_ov011_021cbc08(x,y);func_ov011_021ce190(1,1,1);
  func_ov011_021ca600();}
  }
- func_ov012_021c9da0();func_ov011_021cd024();
+ func_ov011_021c9da0();func_ov011_021cd024();
  func_ov011_021cb500();if(!(((struct System {char pad[0x900];unsigned a:11,b:1;} *)GetSystemWork())->b))func_ov000_021ab6ec(0,16);
  return 1;
 }

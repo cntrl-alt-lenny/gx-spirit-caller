@@ -19,8 +19,8 @@ extern State data_ov011_021d403c;
 extern Config data_ov011_021d4000;
 extern void func_ov011_021d1d30(void);
 extern void func_ov011_021cbc1c(void);
-extern void data_ov006_021cbf28(void);
-extern void data_ov012_021cc344(void);
+extern void func_ov011_021cbf28(void);
+extern void func_ov011_021cc344(void);
 extern void func_ov011_021cf0c8(void);
 extern void func_ov011_021d12c0(void);
 extern void func_ov011_021d1884(void);
@@ -44,9 +44,9 @@ int func_ov011_021d07b0(void) {
     func_ov011_021d1d30();
     if (data_ov011_021d4000.mode == 1) {
         func_ov011_021cbc1c();
-        data_ov006_021cbf28();
+        func_ov011_021cbf28();
     }
-    data_ov012_021cc344();
+    func_ov011_021cc344();
     func_ov011_021cf0c8();
     func_ov011_021d12c0();
     func_ov011_021d1884();

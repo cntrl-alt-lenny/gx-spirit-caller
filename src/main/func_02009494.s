@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern .L_02021008
+        .extern func_02021008
         .extern data_02104f3c
         .extern func_02007230
         .extern func_02007240
@@ -108,7 +108,7 @@ func_02009494:
     bl func_02007230
     cmp r0, #0x0
     beq .L_320
-    bl .L_02021008
+    bl func_02021008
 .L_320:
     ldr r0, _LIT2
     ldr r0, [r0, #0x4]

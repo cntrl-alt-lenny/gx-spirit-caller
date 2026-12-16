@@ -21,7 +21,7 @@ extern char data_ov002_022d1b7c[];
 extern u32 data_020e0e70[],data_020e5c60[];
 extern char data_021040ac[];
 typedef struct { short key, value; } Pair;
-extern char data_ov002_022cccc0[]; extern Pair data_ov002_022ccd24[];
+extern Pair data_ov002_022ccd22[]; extern Pair data_ov002_022ccd24[];
 extern int data_02104f4c[];
 void func_ov002_022b5590(Object *p) {
  int i,kind,mode,key; u32 display; Entry *q; Entry *q2; int j; Entry *q3; int k; Entry *q4; int m; Entry *q5; int n; Flags *f,*g;
@@ -32,7 +32,7 @@ void func_ov002_022b5590(Object *p) {
  p->a=func_020211c8(data_020e0e70);func_0202147c(p->a);
  p->b=func_020211c8(data_020e5c60);func_0202147c(p->b);
  key=*(int *)(data_021040ac+0xb84);mode=0;kind=12;
- for(i=0;i<65;i++) {if(key==((Pair *)(data_ov002_022cccc0+0x62))[i].key){kind=data_ov002_022ccd24[i].key;break;}}
+ for(i=0;i<65;i++) {if(key==data_ov002_022ccd22[i].key){kind=data_ov002_022ccd24[i].key;break;}}
  switch(kind) {case 18:case 19:case 20:mode=func_0201ab80();break;case 12:case 13:case 14:mode=func_0201ab44();break;}
  func_02022234(6,kind);func_02022234(7,mode);func_02022234(4,(u32)(data_02104f4c[1]<<29)>>29);
  for(i=0,q=p->entries;i<46;i++,q++){q->active=0;q->id=-1;q->value=0;func_0202227c(i,(int)q);}

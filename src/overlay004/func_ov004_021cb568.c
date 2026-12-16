@@ -2,7 +2,7 @@ typedef unsigned int u32;
 typedef struct { u32 v[4]; } Four;
 typedef union { u32 bits; struct { u32 y:8; u32 p:8; u32 x:9; u32 q:7; } b; } Attr;
 typedef struct { Attr a; unsigned short tile; } Obj;
-extern unsigned char data_ov004_02200dbc[];
+extern unsigned char data_ov004_02200dd0[];
 extern void *func_02005dac(int, int);
 extern void func_020944a4(int, int, int);
 void func_ov004_021cb568(int x, int y, int w, int h) {
@@ -11,7 +11,7 @@ void func_ov004_021cb568(int x, int y, int w, int h) {
     int i;
     obj.a.bits = 0x40000000;
     obj.tile = 0x1818;
-    table = *(Four *)(data_ov004_02200dbc + 0x14);
+    table = *(Four *)data_ov004_02200dd0;
     w -= 10;
     y -= 3;
     h -= 10;

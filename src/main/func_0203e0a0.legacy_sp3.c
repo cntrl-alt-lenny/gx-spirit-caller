@@ -6,6 +6,7 @@ extern int func_0203df88(Game *g);
 extern void func_02094688(void *src, void *dst, int n);
 extern u8 data_020fe4c4[];
 extern u8 data_020bec3c[];
+extern u8 data_020bec4c[];
 int func_0203e0a0(Game *g) {
     int n;
     Out *out = g->out;
@@ -26,7 +27,7 @@ int func_0203e0a0(Game *g) {
         out++;
     }
     if (g->select == 0 || g->select == 8) {
-        func_02094688(data_020bec3c + 0x10, out->data, 0xb);
+        func_02094688(data_020bec4c, out->data, 0xb);
         out->len = 0xb;
         out->kind = 0xa;
         n = (u8)(n + 1);

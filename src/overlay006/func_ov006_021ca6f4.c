@@ -4,7 +4,7 @@ typedef struct { unsigned int f0,f4; } Dims02001e94;
 typedef struct { short kind, type, a, b, x, y, w, h, text, text2; } Entry;
 typedef struct { char pad[4]; state_t state; char pad38[0x14]; int tile, palette, pad48, index, arg, pad54, width, height, count; } Self;
 extern struct { int pad; unsigned int mode:3; unsigned int :29; } data_02104f4c;
-extern char data_ov006_021cec04[];
+extern char data_ov006_021cec04[], data_ov006_021cec06[], data_ov006_021cec0a[], data_ov006_021cee4e[];
 extern char data_020b4728[];
 extern void func_02001d0c(state_t *, int, int);
 extern void func_02001d68(int);
@@ -25,8 +25,8 @@ int func_ov006_021ca6f4(Self *self) {
     short *ids;
     int i, count, offset, xpos, text, x, y, dst, tiles;
     int buttons;
-    if (data_02104f4c.mode == 0) entry = (Entry *)(data_ov006_021cec04 + 6) + self->index;
-    else entry = (Entry *)(data_ov006_021cec04 + 0x24a) + self->index;
+    if (data_02104f4c.mode == 0) entry = (Entry *)data_ov006_021cec0a + self->index;
+    else entry = (Entry *)data_ov006_021cee4e + self->index;
     x = (entry->x + entry->w + 7) / 8;
     y = (entry->y + entry->h + 7) / 8;
     func_02094504(0, func_0208e0a0(), 0x800);
@@ -64,7 +64,7 @@ int func_ov006_021ca6f4(Self *self) {
         buttons = func_0208de4c() + (self->tile + tiles) * 32;
         func_02094504(0,buttons,0x1000);
         count = self->count;
-        if (entry->kind == 1) ids = (short *)(data_ov006_021cec04 + 2);
+        if (entry->kind == 1) ids = (short *)data_ov006_021cec06;
         else if (entry->kind == 2) ids = (short *)data_ov006_021cec04;
         else ids = 0;
         for (i=0; i<count; i++) {

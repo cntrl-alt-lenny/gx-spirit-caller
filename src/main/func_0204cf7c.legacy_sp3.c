@@ -38,7 +38,7 @@ extern int func_02045b1c(char *key, char *out, char *text, int sep);
 extern long func_020acca0(char *s, char **end, int base);
 extern long long func_020930b0(void);
 extern int func_0204d284(int a, int b);
-extern char data_020ff9c4[], data_020ff9cc[], data_020ff9d0[];
+extern char data_020ff9c8[], data_020ff9cc[], data_020ff9d0[];
 
 int func_0204cf7c(int a, int b, int c) {
     int id;
@@ -100,7 +100,7 @@ int func_0204cf7c(int a, int b, int c) {
         r = func_02055738(func_020498f0()->store, id, &idx);
         if ((r | func_020557b8(func_020498f0()->store, idx, &entry)) != 0) continue;
         if (entry.type != 4) continue;
-        i = func_02045b1c(data_020ff9c4 + 4, n1, entry.text, 0x2f);
+        i = func_02045b1c(data_020ff9c8, n1, entry.text, 0x2f);
         r = func_02045b1c(data_020ff9cc, n2, entry.text, 0x2f);
         k = func_02045b1c(data_020ff9d0, n3, entry.text, 0x2f);
         if (i <= 0 || r <= 0 || k <= 0) continue;

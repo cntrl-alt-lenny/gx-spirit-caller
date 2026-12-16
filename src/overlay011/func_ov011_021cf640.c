@@ -29,7 +29,7 @@ extern void func_ov011_021cb218(void);
 extern void func_ov011_021cdc68(void);
 extern void func_ov011_021cf3dc(void);
 /* Original calls supply no argument although the C definition takes void *. */
-extern void func_ov012_021c9d60();
+extern void func_ov011_021c9d60();
 extern void func_ov000_021b12a4(int);
 extern void func_ov000_021b13f4(int);
 extern int func_ov000_021b142c(void);
@@ -65,7 +65,7 @@ void func_ov011_021cf640(void) {
     else ok=1;
     if (ok && func_ov000_021ad484()==0) {
      *(u32 *)(GetSystemWork()+0x8e8) &= ~0x80000;
-     func_ov012_021c9d60();
+     func_ov011_021c9d60();
     }
    }
    *(u32 *)(GetSystemWork()+0x8e8) &= ~0x100000;
@@ -109,7 +109,7 @@ void func_ov011_021cf640(void) {
   if (func_ov000_021af378()) return;
   if (func_ov000_021ad484()==0) {
    if(p->f264==0) func_ov000_021ace4c(0); else func_ov000_021ace4c(1);
-   func_ov000_021ace84(0); func_ov000_021acef8(0); func_ov012_021c9d60();
+   func_ov000_021ace84(0); func_ov000_021acef8(0); func_ov011_021c9d60();
   }
   p->state++;
   break;

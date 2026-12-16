@@ -55,7 +55,7 @@ extern void func_ov011_021cfb24(void);
 extern void func_ov011_021cfbcc(void);
 extern unsigned int func_ov011_021d0ffc(int);
 extern int func_ov011_021d1028(int);
-extern void data_ov006_021cc7f8(void);
+extern void func_ov011_021cc7f8(void);
 int func_ov011_021d02a4(void) {
  struct State *s=&data_ov011_021d403c;
  int result=0;
@@ -103,9 +103,9 @@ int func_ov011_021d02a4(void) {
      n=func_ov000_021b1e40(func_0202c0c0(b));
      func_ov000_021ae394(0,a,n,1);func_ov000_021ab4ec(0,1);s->state++;
     }
-    data_ov006_021cc7f8();func_ov011_021cdb94();func_ov011_021cf048();
+    func_ov011_021cc7f8();func_ov011_021cdb94();func_ov011_021cf048();
    } else {
-    s->state=10;data_ov006_021cc7f8();func_ov011_021cdb94();func_ov011_021cf048();
+    s->state=10;func_ov011_021cc7f8();func_ov011_021cdb94();func_ov011_021cf048();
    }
   }
   func_ov011_021ca03c();break;

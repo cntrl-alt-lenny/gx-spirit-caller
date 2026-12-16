@@ -2,7 +2,7 @@ typedef struct { int unused; unsigned int mode:3; unsigned int rest:29; } Global
 typedef struct { short sound; short a; short time; char pad[14]; } Entry;
 extern unsigned short data_02104bac[];
 extern Global data_02104f4c;
-extern char data_ov006_021cec04[];
+extern char data_ov006_021cec0a[], data_ov006_021cee4e[];
 extern void func_02006110(int *out_a, int *out_b);
 extern unsigned int func_02006164(void);
 extern unsigned int func_0200617c(void);
@@ -16,8 +16,8 @@ int func_ov006_021c9efc(char *self) {
  Entry *entry;
  if (((unsigned int)(*(int *)self != 0) <= 0)) return 1;
  *(int *)(self+0x88) = -1;
- if (data_02104f4c.mode == 0) entry = (Entry *)(data_ov006_021cec04 + 6) + *(int *)(self+0x4c);
- else entry = (Entry *)(data_ov006_021cec04 + 0x24a) + *(int *)(self+0x4c);
+ if (data_02104f4c.mode == 0) entry = (Entry *)data_ov006_021cec0a + *(int *)(self+0x4c);
+ else entry = (Entry *)data_ov006_021cee4e + *(int *)(self+0x4c);
  if (entry->time > 0 && ++*(int *)(self+0x54) >= entry->time) {
   if (entry->sound != 0) func_02037208(0x91,-1,0,1);
   *(int *)(self+0x48) = -1;

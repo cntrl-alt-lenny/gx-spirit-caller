@@ -1,7 +1,7 @@
 typedef struct { int f0; int f4; short next; short f0a; } Node;
 extern Node *func_02005dac(int which, int slot_i);
 extern void func_020944a4(int unused0, int unused1, int unused2);
-extern unsigned char data_ov004_02200e00[];
+extern unsigned char data_ov004_02200ea4[];
 typedef struct { unsigned int v[4]; } Four;
 typedef union {
     unsigned int raw;
@@ -13,7 +13,7 @@ void func_ov004_021d7118(int x, int y, int width, int height) {
     int i;
     obj.attr.raw = 0x40000000;
     obj.tile = 0x1818;
-    flags = *(Four *)(data_ov004_02200e00 + 0xa4);
+    flags = *(Four *)data_ov004_02200ea4;
     width -= 10;
     y -= 3;
     height -= 10;

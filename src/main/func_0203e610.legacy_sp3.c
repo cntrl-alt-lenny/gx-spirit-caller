@@ -17,7 +17,7 @@ extern u64 func_020b3808(u64, u64);
 extern int func_0203e540(Game *, int);
 extern signed char func_0203eaa8(int);
 extern void func_0203e3d4(int, int, int, int);
-extern char data_020bee6c[];
+extern char data_020bee7c[];
 int func_0203e610(Game *g) {
  if (func_020b3808((func_020930b0() - g->time) << 6, 0x82ea) >= 150 || g->slots[g->index].state == 1) {
   g->slots[g->index].state = 0;
@@ -32,7 +32,7 @@ int func_0203e610(Game *g) {
    return func_0203e540(g, 5);
   }
   g->time = func_020930b0();
-  func_0203e3d4((int)(data_020bee6c + 0x10), (int)&g->slots[g->index].value, g->selected, 0x300000);
+  func_0203e3d4((int)data_020bee7c, (int)&g->slots[g->index].value, g->selected, 0x300000);
  }
  return 5;
 }

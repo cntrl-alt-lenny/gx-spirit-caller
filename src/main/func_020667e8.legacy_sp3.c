@@ -34,7 +34,7 @@ void func_020667e8(Obj *o, sbuf_02067294_t *b, int mode) {
             b->data[b->len - 1] = 0x5c;
         } else {
             for (j = 0; j < count; j++) {
-                func_020a978c(text, data_0210176c + 4, name, j);
+                func_020a978c(text, data_02101770, name, j);
                 func_02067294(b, text);
                 b->data[b->len - 1] = 0x5c;
                 old = b->len;

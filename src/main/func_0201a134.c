@@ -5,15 +5,11 @@ typedef struct {
     unsigned int flags;
 } State;
 extern State data_02104f4c;
-typedef struct {
-    char pad[0x62];
-    unsigned short entries[32];
-} Table;
-extern const Table data_020b59e0;
+extern const unsigned short data_020b5a42[];
 
 void func_0201a134(int x) {
     int n = func_02019210(x) - 0x44;
     data_02104f4c.flags |= 1 << n;
-    func_02018a84(data_020b59e0.entries[n], 1);
+    func_02018a84(data_020b5a42[n], 1);
 }
 

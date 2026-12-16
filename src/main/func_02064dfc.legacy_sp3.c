@@ -12,7 +12,7 @@ extern void *func_020a7368(void *dst, signed char *src, int count);
 extern char *Strchr(char *s, int c);
 /* This caller supplies only r0 to the four-parameter conversion thunk. */
 extern int func_020ace00();
-extern char data_02101554[];
+extern char data_02101558[];
 extern char data_02101578[];
 extern unsigned short data_020c3754[];
 
@@ -39,7 +39,7 @@ int func_02064dfc(char *name, int *addr_out, unsigned short *port_out) {
             } else {
                 len = colon - name;
                 if (len >= 256)
-                    func_020a6d54((int)(data_02101554 + 4), (int)data_02101578, 0, 0x81);
+                    func_020a6d54((int)data_02101558, (int)data_02101578, 0, 0x81);
                 func_020a7368(buf, (signed char *)name, len);
                 name = buf;
                 name[len] = 0;

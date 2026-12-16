@@ -9,14 +9,14 @@ extern int func_02068ab4(Obj02068ab4 *self, int b, int c);
 extern int func_020aaf40(const u8 *a, const u8 *b);
 /* The original supplies only r0, fewer arguments than the four-argument thunk. */
 extern int func_020ace00();
-extern u8 data_02101d5c[];
+extern u8 data_02101d60[];
 extern const unsigned short data_020c3754[];
 
 int func_02068a20(Obj02068ab4 *self, const u8 *name, int fallback)
 {
     int result;
     int c;
-    if (func_020aaf40(name, data_02101d5c + 4) == 0) {
+    if (func_020aaf40(name, data_02101d60) == 0) {
         return func_02068578(self);
     }
     result = func_02068ab4(self, (int)name, 0);

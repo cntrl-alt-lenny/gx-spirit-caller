@@ -1,4 +1,4 @@
-extern char data_ov004_02200e00[];
+extern char data_ov004_02200eb8[];
 extern int func_02005dac(int, int);
 extern void func_020944a4(int unused0, int unused1, int unused2);
 typedef struct { unsigned int bits; unsigned short attr; } Sprite;
@@ -8,7 +8,7 @@ void func_ov004_021d9ef0(int x, int y, int w, int h) {
     int i;
     sprite.bits = 0x40000000;
     sprite.attr = 0x1818;
-    *(struct Four { unsigned int a,b,c,d; } *)flags = *(struct Four *)(data_ov004_02200e00 + 0xb8);
+    *(struct Four { unsigned int a,b,c,d; } *)flags = *(struct Four *)data_ov004_02200eb8;
     w -= 10;
     y -= 3;
     h -= 10;
