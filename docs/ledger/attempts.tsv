@@ -19770,3 +19770,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020065a8	main	592	default	factory	shipped	100	n/a		factory-1216-O12	
 0x020065a8	main	592	legacy_sp3	factory	parked	0.7	unknown	UNCLASSIFIED:unknown	factory-1216-O12	
 0x020065a8	main	592	legacy	factory	parked	0.7	unknown	UNCLASSIFIED:unknown	factory-1216-O12	
+0x021db148	ov004	1000	default	factory	parked	99.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O12	
+0x021db148	ov004	1000	legacy	factory	parked	0.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O12	
+0x021db148	ov004	1000	legacy_sp3	factory	parked	0.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O12	
