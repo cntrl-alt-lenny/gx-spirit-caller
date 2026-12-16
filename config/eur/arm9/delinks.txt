@@ -3913,7 +3913,7 @@ src/main/func_0201e954.c:
     complete
     .text start:0x0201e954 end:0x0201e964
 
-src/main/func_0201e964.s:
+src/main/func_0201e964.c:
     complete
     .text start:0x0201e964 end:0x0201eaa0
 
