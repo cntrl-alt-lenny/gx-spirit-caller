@@ -1054,7 +1054,7 @@ src/main/func_02007240.c:
     complete
     .text start:0x02007240 end:0x02007278
 
-src/main/func_02007278.s:
+src/main/func_02007278.c:
     complete
     .text start:0x02007278 end:0x02007e8c
 
