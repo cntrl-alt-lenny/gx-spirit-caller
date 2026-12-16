@@ -448,7 +448,7 @@ src/overlay005/ov005_stubs_b0b28.c:
 
 
 
-src/overlay005/func_ov005_021b0b30.s:
+src/overlay005/func_ov005_021b0b30.c:
     complete
     .text start:0x021b0b30 end:0x021b1000
 

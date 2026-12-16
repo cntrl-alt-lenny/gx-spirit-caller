@@ -376,7 +376,7 @@ src/overlay015/func_ov015_021b429c.c:
 src/overlay015/func_ov015_021b43a8.c:
     complete
     .text start:0x021b43a8 end:0x021b4444
-src/overlay015/func_ov015_021b4444.s:
+src/overlay015/func_ov015_021b4444.c:
     complete
     .text start:0x021b4444 end:0x021b4574
 

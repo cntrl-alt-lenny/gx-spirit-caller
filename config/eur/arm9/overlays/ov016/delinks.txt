@@ -207,7 +207,7 @@ src/overlay016/ov016_stubs_b553c.c:
 
 
 
-src/overlay016/func_ov016_021b5544.s:
+src/overlay016/func_ov016_021b5544.c:
     complete
     .text start:0x021b5544 end:0x021b5a28
 
