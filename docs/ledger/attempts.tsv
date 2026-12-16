@@ -18191,3 +18191,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020b3814	main	60	default	factory	parked	0	structural	PROVISIONAL:structural	factory-1216-P4	
 0x020b3814	main	60	legacy	factory	parked	15.8	structural	PROVISIONAL:structural	factory-1216-P4	
 0x020b3814	main	60	legacy_sp3	factory	parked	0	structural	PROVISIONAL:structural	factory-1216-P4	
+0x02094504	main	76	default	factory	parked	5.3	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P4	
+0x02094504	main	76	legacy	factory	parked	5.3	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P4	
+0x02094504	main	76	legacy_sp3	factory	parked	5.3	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P4	
