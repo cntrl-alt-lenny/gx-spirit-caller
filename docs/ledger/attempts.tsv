@@ -18092,3 +18092,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02024574	main	116	default	factory	parked	99.9	structural	PROVISIONAL:structural	factory-1216-P4	
 0x02024574	main	116	legacy	factory	parked	20.6	structural	PROVISIONAL:structural	factory-1216-P4	
 0x02024574	main	116	legacy_sp3	factory	parked	21.9	structural	PROVISIONAL:structural	factory-1216-P4	
+0x0228d0ac	ov002	1176	default	factory	shipped	100	n/a		factory-1216-P4	
+0x0228d0ac	ov002	1176	legacy_sp3	factory	parked	5.8	unknown	UNCLASSIFIED:unknown	factory-1216-P4	
+0x0228d0ac	ov002	1176	legacy	factory	parked	2.8	unknown	UNCLASSIFIED:unknown	factory-1216-P4	
