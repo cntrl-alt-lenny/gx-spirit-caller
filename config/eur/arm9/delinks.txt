@@ -5114,7 +5114,7 @@ src/main/func_0202b4d4.c:
 
 
 
-src/main/func_0202b4f4.s:
+src/main/func_0202b4f4.c:
     complete
     .text start:0x0202b4f4 end:0x0202b6b4
 
