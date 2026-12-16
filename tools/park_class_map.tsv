@@ -282,6 +282,7 @@ register-numbering-permutation-cascade	P-30	register-numbering-permutation-casca
 register-numbering-permutation-cascade-P36-adjacent	P-30	register-numbering-permutation-cascade-P36-adjacent	9
 register-pressure-cascade-dual-advancing-pointers	PROVISIONAL:register-pressure/cascade	register-pressure-cascade-dual-advancing-pointers	1
 register-pressure-passthrough-args-vs-computed	PROVISIONAL:register-pressure/cascade	register-pressure-passthrough-args-vs-computed	1
+reference-fidelity	UNCLASSIFIED:reference-fidelity	bytes match but a pool word or call names the wrong symbol	5
 register-reuse-preference	PROVISIONAL:register-choice	register-reuse-preference	1
 register-role-rotation-field2-holder	PROVISIONAL:register-choice	register-role-rotation-field2-holder	1
 register-role-rotation-plus-LS-vs-EQ-mnemonic	PROVISIONAL:register-choice	register-role-rotation-plus-LS-vs-EQ-mnemonic	5

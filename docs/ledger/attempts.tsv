@@ -18081,11 +18081,11 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021dabcc	ov004	176	legacy	factory	parked	39.1	reg-alloc	PROVISIONAL:register-allocation	factory-1215-P9	
 0x021dabcc	ov004	176	legacy_sp3	factory	parked	70.5	reg-alloc	PROVISIONAL:register-allocation	factory-1215-P9	
 0x021cc014	ov004	204	default	factory	shipped	100	n/a		factory-1215-P9	
-0x020244e8	main	116	default	same-symbol-pooled-twice	parked	unknown	reference-fidelity	PROVISIONAL:unmapped	factory-1216-refs	
-0x02024574	main	116	default	same-symbol-pooled-twice	parked	unknown	reference-fidelity	PROVISIONAL:unmapped	factory-1216-refs	
-0x02090330	main	128	legacy	table-fields-are-separate-symbols	parked	unknown	reference-fidelity	PROVISIONAL:unmapped	factory-1216-refs	
-0x020828b4	main	912	legacy_sp3	second-word-is-its-own-symbol	parked	unknown	reference-fidelity	PROVISIONAL:unmapped	factory-1216-refs	
-0x02024024	main	124	default	same-symbol-pooled-twice	parked	unknown	reference-fidelity	PROVISIONAL:unmapped	factory-1216-refs	
+0x020244e8	main	116	default	same-symbol-pooled-twice	parked	unknown	reference-fidelity	UNCLASSIFIED:reference-fidelity	factory-1216-refs	
+0x02024574	main	116	default	same-symbol-pooled-twice	parked	unknown	reference-fidelity	UNCLASSIFIED:reference-fidelity	factory-1216-refs	
+0x02090330	main	128	legacy	table-fields-are-separate-symbols	parked	unknown	reference-fidelity	UNCLASSIFIED:reference-fidelity	factory-1216-refs	
+0x020828b4	main	912	legacy_sp3	second-word-is-its-own-symbol	parked	unknown	reference-fidelity	UNCLASSIFIED:reference-fidelity	factory-1216-refs	
+0x02024024	main	124	default	same-symbol-pooled-twice	parked	unknown	reference-fidelity	UNCLASSIFIED:reference-fidelity	factory-1216-refs	
 0x02020ff8	main	16	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
 0x02021008	main	16	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
 0x02021018	main	76	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
