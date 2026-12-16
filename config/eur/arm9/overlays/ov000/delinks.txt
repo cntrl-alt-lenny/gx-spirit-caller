@@ -1219,7 +1219,7 @@ src/overlay000/func_ov000_021b2d94.s:
     complete
     .text start:0x021b2d94 end:0x021b2db4
 
-src/overlay000/func_ov000_021b2db4.s:
+src/overlay000/func_ov000_021b2db4.c:
     complete
     .text start:0x021b2db4 end:0x021b2f64
 
