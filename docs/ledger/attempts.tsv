@@ -17864,3 +17864,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020b31e4	main	480	default	factory	parked	5.8	asm-int	PROVISIONAL:inline-asm	factory-1216-bench	
 0x020b31e4	main	480	legacy	factory	parked	2.3	asm-int	PROVISIONAL:inline-asm	factory-1216-bench	
 0x020b31e4	main	480	legacy_sp3	factory	parked	1.4	asm-int	PROVISIONAL:inline-asm	factory-1216-bench	
+0x022ac67c	ov002	628	default	factory	parked	80.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-bench	
+0x022ac67c	ov002	628	legacy	factory	parked	8.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-bench	
+0x022ac67c	ov002	628	legacy_sp3	factory	parked	8.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-bench	
