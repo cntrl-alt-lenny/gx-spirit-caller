@@ -18176,3 +18176,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02009968	main	256	default	factory	parked	50	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P1	
 0x02009968	main	256	legacy	factory	parked	9.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P1	
 0x02009968	main	256	legacy_sp3	factory	parked	15.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P1	
+0x02029b6c	main	196	default	factory	shipped	100	n/a		factory-1216-P1	
+0x02029b6c	main	196	legacy_sp3	factory	parked	7.7	unknown	UNCLASSIFIED:unknown	factory-1216-P1	
+0x02029b6c	main	196	legacy	factory	parked	7.5	unknown	UNCLASSIFIED:unknown	factory-1216-P1	
