@@ -18173,3 +18173,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02060520	main	228	default	factory	parked	14.8	register-numbering-permutation-cascade	P-30	factory-1216-P13	
 0x02060520	main	228	legacy	factory	parked	8.5	register-numbering-permutation-cascade	P-30	factory-1216-P13	
 0x02060520	main	228	legacy_sp3	factory	parked	80.7	register-numbering-permutation-cascade	P-30	factory-1216-P13	
+0x0227f03c	ov002	5736	default	factory	parked	85.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P13	
+0x0227f03c	ov002	5736	legacy	factory	parked	3.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P13	
+0x0227f03c	ov002	5736	legacy_sp3	factory	parked	3.4	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P13	
