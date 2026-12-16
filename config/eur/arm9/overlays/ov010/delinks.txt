@@ -459,7 +459,7 @@ src/overlay010/func_ov010_021b4ae0.c:
     complete
     .text start:0x021b4ae0 end:0x021b4d58
 
-src/overlay010/func_ov010_021b4d58.s:
+src/overlay010/func_ov010_021b4d58.c:
     complete
     .text start:0x021b4d58 end:0x021b4e6c
 
