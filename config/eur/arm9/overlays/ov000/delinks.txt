@@ -963,7 +963,7 @@ src/overlay000/func_ov000_021b1ab4.s:
     complete
     .text start:0x021b1ab4 end:0x021b1af8
 
-src/overlay000/func_ov000_021b1af8.s:
+src/overlay000/func_ov000_021b1af8.c:
     complete
     .text start:0x021b1af8 end:0x021b1b2c
 
