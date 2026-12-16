@@ -6880,7 +6880,7 @@ src/overlay002/func_ov002_022286ec.c:
 src/overlay002/func_ov002_022287c4.c:
     complete
     .text start:0x022287c4 end:0x02228890
-src/overlay002/func_ov002_02228890.s:
+src/overlay002/func_ov002_02228890.c:
     complete
     .text start:0x02228890 end:0x02228a9c
 src/overlay002/func_ov002_02228a9c.c:
