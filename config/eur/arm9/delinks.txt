@@ -6066,7 +6066,7 @@ src/main/func_020320f8.c:
     complete
     .text start:0x020320f8 end:0x020321b0
 
-src/main/func_020321b0.s:
+src/main/func_020321b0.c:
     complete
     .text start:0x020321b0 end:0x020322e8
 
