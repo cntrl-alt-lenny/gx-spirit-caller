@@ -3580,7 +3580,7 @@ src/main/func_0201c64c.c:
     complete
     .text start:0x0201c64c end:0x0201c6a0
 
-src/main/func_0201c6a0.s:
+src/main/func_0201c6a0.c:
     complete
     .text start:0x0201c6a0 end:0x0201c99c
 
