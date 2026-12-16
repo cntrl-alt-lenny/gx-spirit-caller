@@ -212,7 +212,7 @@ src/overlay011/func_ov011_021cb25c.c:
     complete
     .text start:0x021cb25c end:0x021cb3b4
 
-src/overlay011/func_ov011_021cb3b4.s:
+src/overlay011/func_ov011_021cb3b4.c:
     complete
     .text start:0x021cb3b4 end:0x021cb500
 
