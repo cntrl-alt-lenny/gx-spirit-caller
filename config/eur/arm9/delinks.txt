@@ -12033,7 +12033,7 @@ src/main/func_02069634.legacy_sp3.c:
     complete
     .text start:0x02069634 end:0x02069720
 
-src/main/func_02069720.s:
+src/main/func_02069720.legacy_sp3.c:
     complete
     .text start:0x02069720 end:0x020698fc
 
