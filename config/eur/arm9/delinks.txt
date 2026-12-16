@@ -18014,7 +18014,7 @@ src/main/func_020987a4.legacy.c:
     complete
     .text start:0x020987a4 end:0x020988a8
 
-src/main/func_020988a8.s:
+src/main/func_020988a8.legacy.c:
     complete
     .text start:0x020988a8 end:0x020989a8
 
