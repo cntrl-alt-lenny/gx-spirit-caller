@@ -7049,7 +7049,7 @@ src/main/func_02036060.c:
     complete
     .text start:0x02036060 end:0x02036080
 
-src/main/func_02036080.s:
+src/main/func_02036080.c:
     complete
     .text start:0x02036080 end:0x0203624c
 
