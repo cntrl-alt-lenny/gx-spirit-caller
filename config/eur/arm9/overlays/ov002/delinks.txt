@@ -13474,7 +13474,7 @@ src/overlay002/func_ov002_022ab038.c:
     complete
     .text start:0x022ab038 end:0x022ab0a4
 
-src/overlay002/func_ov002_022ab0a4.s:
+src/overlay002/func_ov002_022ab0a4.c:
     complete
     .text start:0x022ab0a4 end:0x022ab294
 src/overlay002/func_ov002_022ab294.c:
