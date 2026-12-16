@@ -4,7 +4,7 @@ struct P021b3f34 { u16 f0,f2,gap4,f6,f8,gap10; };
 typedef struct { int active; u16 id; u16 pad; int extra; } Entry;
 typedef struct { int a,b,count,start,selected,pad; Entry entries[87]; int spare[2]; int flag; } State;
 extern char data_ov019_021b6920[];
-extern char data_ov000_021b1d4c[];
+extern char data_ov005_021b1d4c[];
 extern char data_ov019_021b5ba0[];
 extern char data_ov019_021b5baa[];
 extern int func_ov019_021b5948(void *);
@@ -45,7 +45,7 @@ int func_ov019_021b3068(State *p) {
     if (p->flag>0) {
         func_ov019_021b3f34((int)p,p->flag==2?11:13,-1,(struct P021b3f34 *)(data_ov019_021b5ba0+(2-p->flag)*10),-1,-1);
     }
-    scroll=data_ov000_021b1d4c;
+    scroll=data_ov005_021b1d4c;
     if (p->count>6) {
         mode=0;
         if (*(int *)(scroll+24)==2) mode=1;

@@ -5,12 +5,12 @@ typedef struct {
     char pad[0x20];
     Row rows[5];
 } Data;
-extern Data data_ov000_021b1d4c;
+extern Data data_ov005_021b1d4c;
 extern const Table data_ov017_021b7ed0;
 /* The original caller passes this pointer; the callee ignores it. */
 extern int func_ov005_021aa4b0(Data *p);
 int func_ov017_021b66a8(int *arg) {
-    Data *p = &data_ov000_021b1d4c;
+    Data *p = &data_ov005_021b1d4c;
     Table t = data_ov017_021b7ed0;
     int i;
     if (arg[5] > 5) {

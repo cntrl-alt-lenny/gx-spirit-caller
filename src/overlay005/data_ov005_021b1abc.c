@@ -8,7 +8,7 @@ extern char data_ov005_021b18b0;
 extern char data_ov005_021b18d4;
 extern char data_ov005_021b18bc;
 extern char data_ov005_021b1964;
-extern char data_ov000_021b18c8;
+extern char data_ov005_021b18c8;
 extern char data_ov005_021b18e0;
 extern char data_ov005_021b18ec;
 extern char data_ov005_021b188c;
@@ -57,7 +57,7 @@ void *data_ov005_021b1abc[50] = {
     &data_ov005_021b18d4,
     &data_ov005_021b18bc,
     &data_ov005_021b1964,
-    &data_ov000_021b18c8,
+    &data_ov005_021b18c8,
     &data_ov005_021b18e0,
     &data_ov005_021b18ec,
     &data_ov005_021b188c,

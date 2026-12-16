@@ -9,10 +9,10 @@ struct Settings {
     unsigned int third : 5;
 };
 extern struct Settings data_ov000_021c758c;
-extern void func_ov000_021b11d0_unk(unsigned int, unsigned int, unsigned int, int, void *);
+extern void func_ov000_021b11d0(unsigned int, unsigned int, unsigned int, int, void *);
 extern int func_02006c0c(void *, int, int);
 void func_ov000_021af720(void) {
     char buffer[32];
-    func_ov000_021b11d0_unk(data_ov000_021c758c.first, data_ov000_021c758c.second, data_ov000_021c758c.third, 0, buffer);
+    func_ov000_021b11d0(data_ov000_021c758c.first, data_ov000_021c758c.second, data_ov000_021c758c.third, 0, buffer);
     data_ov000_021c758c.result = func_02006c0c(buffer, 4, 0);
 }

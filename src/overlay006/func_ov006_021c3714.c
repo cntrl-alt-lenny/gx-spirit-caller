@@ -8,7 +8,7 @@ typedef struct { int pad0; Obj *obj; char pad8[0x50]; int mode; char pad5c[8]; i
 typedef struct { short x,y,a,b,s,t; int c,d,e,f; } Icon;
 extern Icon data_ov006_021cdea8[];
 extern short data_ov006_021cde2c[][2];
-extern int data_ov000_021b1d4c[];
+extern int data_ov005_021b1d4c[];
 int func_ov006_021c3714(State *self, int first, int second, int third) {
     Entry *entry = &self->entries[self->index];
     void *handle;
@@ -43,7 +43,7 @@ int func_ov006_021c3714(State *self, int first, int second, int third) {
         }
         if (i == self->selected) color = icon->f;
         else if (entry->active) {
-            int mode = data_ov000_021b1d4c[6];
+            int mode = data_ov005_021b1d4c[6];
             if ((mode == 1 && i == 7) || (mode == 2 && i == 5) || (mode == 3 && i == 6)) color = icon->f;
             else color = icon->d;
         } else color = icon->d;

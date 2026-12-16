@@ -8,8 +8,8 @@
         .extern data_02104cb0
         .extern data_02104eac
         .extern data_02104f4c
-        .extern data_ov000_021b22c8
-        .extern data_ov000_021b2314
+        .extern func_ov006_021b22c8
+        .extern func_ov023_021b2314
         .extern data_ov004_0220a0bc
         .extern data_ov004_0220b500
         .extern data_ov004_0220e500
@@ -253,5 +253,5 @@ _LIT13: .word data_ov004_0220a0bc
 _LIT14: .word data_02104cae
 _LIT15: .word data_02104cb0
 _LIT16: .word func_0201261c
-_LIT17: .word data_ov000_021b22c8
-_LIT18: .word data_ov000_021b2314
+_LIT17: .word func_ov006_021b22c8
+_LIT18: .word func_ov023_021b2314

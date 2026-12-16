@@ -6,9 +6,9 @@
         .text
         .extern data_021040ac
         .extern data_02104cf8
-        .extern data_ov000_021b343c
-        .extern data_ov000_021b3fd8
-        .extern data_ov000_021b4048
+        .extern func_ov006_021b343c
+        .extern func_ov006_021b3fd8
+        .extern func_ov006_021b4048
         .extern data_ov004_0220b500
         .extern data_ov004_02211490
         .extern data_ov007_021b343c
@@ -221,10 +221,10 @@ func_ov004_021cb290:
 .L_021cb504:
         .word   func_0201261c
 .L_021cb508:
-        .word   data_ov000_021b3fd8 ; func_ov002_021b3fd8, func_ov006_021b3fd8, data_ov007_021b3fd8, data_ov009_021b3fd8, data_ov021_021b3fd8
+        .word   func_ov006_021b3fd8
 .L_021cb50c:
-        .word   data_ov000_021b4048 ; func_ov006_021b4048, data_ov007_021b4048, data_ov009_021b4048, data_ov021_021b4048
+        .word   func_ov006_021b4048
 .L_021cb510:
         .word   data_02104cf8
 .L_021cb514:
-        .word   data_ov000_021b343c ; func_ov006_021b343c, data_ov007_021b343c, data_ov009_021b343c, data_ov021_021b343c
+        .word   func_ov006_021b343c

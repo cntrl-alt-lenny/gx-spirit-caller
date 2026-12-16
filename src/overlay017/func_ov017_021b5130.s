@@ -6,7 +6,7 @@
         .extern data_02104bac
         .extern data_02104f4c
         .extern data_021059cc
-        .extern data_ov000_021b1d4c
+        .extern data_ov005_021b1d4c
         .extern data_ov017_021b816c
         .extern data_ov017_021b8176
         .extern data_ov017_021b8894
@@ -874,7 +874,7 @@ func_ov017_021b5130:
     add sp, sp, #0x324
     add sp, sp, #0x400
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
-_LIT0: .word data_ov000_021b1d4c
+_LIT0: .word data_ov005_021b1d4c
 _LIT1: .word data_ov017_021b8894
 _LIT2: .word 0x000001ff
 _LIT3: .word 0x04000014

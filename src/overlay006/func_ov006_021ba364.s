@@ -5,7 +5,7 @@
         .text
         .extern data_021040ac
         .extern data_02104bac
-        .extern data_ov000_021b1d4c
+        .extern data_ov005_021b1d4c
         .extern data_ov006_021cc0f4
         .extern data_ov006_021cc478
         .extern data_ov006_021cc588
@@ -1145,7 +1145,7 @@ func_ov006_021ba364:
     str r0, [r9, #0x48]
     b .L_12a4
 _LIT0: .word data_02104bac
-_LIT1: .word data_ov000_021b1d4c
+_LIT1: .word data_ov005_021b1d4c
 _LIT2: .word data_ov006_0225df3c
 _LIT3: .word data_ov006_0224f448
 _LIT4: .word data_ov006_0225e068

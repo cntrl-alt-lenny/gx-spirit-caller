@@ -22,7 +22,7 @@ extern void *data_ov011_021d40e0[];
 extern void func_020058b4(void);
 extern void func_ov000_021aae70(void);
 extern void func_ov011_021ca3d4(void);
-extern void func_ov000_021b3810_unk(void *p);
+extern void func_ov000_021b3810(void *p);
 extern void func_0201ef3c(state_0201ef3c_t *p, void **tasks1, void **tasks2);
 extern void func_ov000_021b0e18(void);
 extern void func_ov011_021d2db8(void);
@@ -34,7 +34,7 @@ void func_ov011_021d0884(void) {
     func_020058b4();
     func_ov000_021aae70();
     func_ov011_021ca3d4();
-    func_ov000_021b3810_unk(data_ov011_021d4000.f250);
+    func_ov000_021b3810(data_ov011_021d4000.f250);
     func_0201ef3c(data_ov011_021d4000.fe8, data_ov011_021d4110, data_ov011_021d4178);
     func_0201ef3c(data_ov011_021d4000.fec, data_ov011_021d4120, data_ov011_021d4180);
     func_0201ef3c(data_ov011_021d4000.fbc, data_ov011_021d40c4, data_ov011_021d40e0);
