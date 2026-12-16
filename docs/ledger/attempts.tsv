@@ -18155,3 +18155,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x022b9da4	ov002	4160	default	factory	parked	94	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
 0x022b9da4	ov002	4160	legacy	factory	parked	2.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
 0x022b9da4	ov002	4160	legacy_sp3	factory	parked	2.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
+0x020a7ac0	main	588	default	factory	parked	99.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
+0x020a7ac0	main	588	legacy	factory	parked	2.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
+0x020a7ac0	main	588	legacy_sp3	factory	parked	2.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
