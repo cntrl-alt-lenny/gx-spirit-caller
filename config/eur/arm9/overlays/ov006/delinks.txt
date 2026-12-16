@@ -565,7 +565,7 @@ src/overlay006/func_ov006_021b7010.legacy_sp3.c:
     complete
     .text start:0x021b7010 end:0x021b70fc
 
-src/overlay006/func_ov006_021b70fc.s:
+src/overlay006/func_ov006_021b70fc.c:
     complete
     .text start:0x021b70fc end:0x021b7240
 
