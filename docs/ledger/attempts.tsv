@@ -18158,3 +18158,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020ab130	main	4684	default	factory	parked	86.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P15	
 0x020ab130	main	4684	legacy	factory	parked	1.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P15	
 0x020ab130	main	4684	legacy_sp3	factory	parked	1.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P15	
+0x02024630	main	4168	default	factory	shipped	100	n/a		factory-1216-P15	
