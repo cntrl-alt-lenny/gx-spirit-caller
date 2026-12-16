@@ -18111,3 +18111,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02285e28	ov002	744	default	factory	parked	94.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P11	
 0x02285e28	ov002	744	legacy	factory	parked	3.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P11	
 0x02285e28	ov002	744	legacy_sp3	factory	parked	3.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P11	
+0x0209a534	main	704	legacy	factory	shipped	100	n/a		factory-1216-P11	
