@@ -1799,7 +1799,7 @@ src/overlay006/func_ov006_021c7584.c:
     complete
     .text start:0x021c7584 end:0x021c7964
 
-src/overlay006/func_ov006_021c7964.s:
+src/overlay006/func_ov006_021c7964.c:
     complete
     .text start:0x021c7964 end:0x021c7d08
 
