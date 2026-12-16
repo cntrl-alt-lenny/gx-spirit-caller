@@ -725,7 +725,7 @@ src/main/func_02005298.c:
     complete
     .text start:0x02005298 end:0x02005374
 
-src/main/func_02005374.s:
+src/main/func_02005374.c:
     complete
     .text start:0x02005374 end:0x020054a4
 
