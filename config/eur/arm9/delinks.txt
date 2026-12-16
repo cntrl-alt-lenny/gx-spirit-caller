@@ -8272,7 +8272,7 @@ src/main/func_020434e4.legacy_sp3.c:
     complete
     .text start:0x020434e4 end:0x02043728
 
-src/main/func_02043728.s:
+src/main/func_02043728.legacy_sp3.c:
     complete
     .text start:0x02043728 end:0x020438b8
 
