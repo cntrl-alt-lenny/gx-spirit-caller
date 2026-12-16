@@ -18101,3 +18101,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b7240	ov006	944	default	factory	shipped	100	n/a		factory-1216-P6	
 0x021b7240	ov006	944	legacy_sp3	factory	parked	22.5	unknown	UNCLASSIFIED:unknown	factory-1216-P6	
 0x021b7240	ov006	944	legacy	factory	parked	14.2	unknown	UNCLASSIFIED:unknown	factory-1216-P6	
+0x021bc0cc	ov006	912	default	factory	parked	97.8	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P6	
+0x021bc0cc	ov006	912	legacy	factory	parked	11.3	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P6	
+0x021bc0cc	ov006	912	legacy_sp3	factory	parked	11.4	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P6	
