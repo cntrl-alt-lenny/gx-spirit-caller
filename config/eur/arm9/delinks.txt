@@ -7393,7 +7393,7 @@ src/main/func_02038ddc.c:
     complete
     .text start:0x02038ddc end:0x02038e58
 
-src/main/func_02038e58.s:
+src/main/func_02038e58.c:
     complete
     .text start:0x02038e58 end:0x02038f3c
 
