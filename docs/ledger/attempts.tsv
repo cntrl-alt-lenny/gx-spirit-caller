@@ -18189,3 +18189,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e4ba8	ov002	9724	legacy_sp3	factory	parked	0.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P12	
 0x020a4a94	main	216	legacy	factory	shipped	100	n/a		factory-1216-P12	
 0x021aba60	ov002	10640	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1216-P12	
+0x021b3a1c	ov010	540	default	factory	parked	97.8	structural	PROVISIONAL:structural	factory-1216-P12	
+0x021b3a1c	ov010	540	legacy	factory	parked	21.2	structural	PROVISIONAL:structural	factory-1216-P12	
+0x021b3a1c	ov010	540	legacy_sp3	factory	parked	22.1	structural	PROVISIONAL:structural	factory-1216-P12	
