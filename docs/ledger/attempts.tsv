@@ -18090,3 +18090,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02021008	main	16	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
 0x02021018	main	76	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
 0x02090048	main	88	legacy	factory	shipped	100	n/a		factory-1216-G1	
+0x021cb400	ov012	156	default	factory	parked	94.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-G1	
+0x021cb400	ov012	156	legacy	factory	parked	31.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-G1	
+0x021cb400	ov012	156	legacy_sp3	factory	parked	47.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-G1	
