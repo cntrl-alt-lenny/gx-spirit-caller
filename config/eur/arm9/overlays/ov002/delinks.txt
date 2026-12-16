@@ -3697,7 +3697,7 @@ src/overlay002/func_ov002_021faab4.c:
 src/overlay002/func_ov002_021fab74.c:
     complete
     .text start:0x021fab74 end:0x021facbc
-src/overlay002/func_ov002_021facbc.s:
+src/overlay002/func_ov002_021facbc.c:
     complete
     .text start:0x021facbc end:0x021fae4c
 src/overlay002/func_ov002_021fae4c.c:
