@@ -1311,7 +1311,7 @@ src/overlay000/func_ov000_021b3754.s:
     complete
     .text start:0x021b3754 end:0x021b3774
 
-src/overlay000/func_ov000_021b3774.s:
+src/overlay000/func_ov000_021b3774.c:
     complete
     .text start:0x021b3774 end:0x021b37f8
 
