@@ -16,8 +16,13 @@
  *   - 0x020ffd40: from 0x02055fe8
  */
 
-unsigned int data_020ffd3c[5] = {
+/* Zero-valued words here live in .data, not .bss. */
+#pragma explicit_zero_data on
+unsigned int data_020ffd3c[1] = {
     0x00000000,  /* "...." */
+};
+
+unsigned int data_020ffd40[4] = {
     0x61766e49,  /* "Inva" */
     0x2064696c,  /* "lid " */
     0x636e7566,  /* "func" */

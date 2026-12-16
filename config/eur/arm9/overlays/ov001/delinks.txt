@@ -4,7 +4,7 @@
     .data       start:0x021ca380 end:0x021ca420 kind:data align:32
     .bss        start:0x021ca420 end:0x021ca440 kind:bss align:32
 
-src/overlay001/func_ov001_021c9f24.s:
+src/overlay001/func_ov001_021c9f24.c:
     complete
     .text start:0x021c9f24 end:0x021ca074
 

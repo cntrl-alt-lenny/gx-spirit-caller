@@ -6,7 +6,7 @@
 extern void func_020058b4(void);
 extern void func_ov000_021aae70(void);
 extern void func_ov012_021ca340(void);
-extern void func_ov000_021b3810_unk(int);
+extern void func_ov000_021b3810(int);
 extern void func_ov000_021aaec4(void *);
 extern void func_0201ef3c(int, void *, void *);
 extern void func_0202c1ac(void);
@@ -25,8 +25,8 @@ void func_ov012_021cbeb4(void) {
     func_020058b4();
     func_ov000_021aae70();
     func_ov012_021ca340();
-    func_ov000_021b3810_unk(*(int *)(data_ov012_021cc6a0 + 0x190));
-    func_ov000_021b3810_unk(*(int *)(data_ov012_021cc6a0 + 0x524));
+    func_ov000_021b3810(*(int *)(data_ov012_021cc6a0 + 0x190));
+    func_ov000_021b3810(*(int *)(data_ov012_021cc6a0 + 0x524));
     func_ov000_021aaec4(data_ov012_021cc86c);
     func_0201ef3c(*(int *)(data_ov012_021cc6a0 + 0xe8), data_ov012_021cc7a0, data_ov012_021cc7f4);
     func_0201ef3c(*(int *)(data_ov012_021cc6a0 + 0xec), data_ov012_021cc7c8, data_ov012_021cc7fc);

@@ -10,8 +10,8 @@
         .extern data_021040ac
         .extern data_02104f4c
         .extern data_021067f4
-        .extern data_ov000_021b1db4
-        .extern data_ov000_021b1ddc
+        .extern data_ov005_021b1db4
+        .extern data_ov005_021b1ddc
         .extern data_ov010_021b8908
         .extern data_ov010_021b8928
         .extern data_ov010_021b8c2c
@@ -510,8 +510,8 @@ _LIT12: .word 0xffcfffef
 _LIT13: .word data_ov010_021b98a8
 _LIT14: .word data_ov010_021b8c2c
 _LIT15: .word data_ov010_021b98cc
-_LIT16: .word data_ov000_021b1db4
-_LIT17: .word data_ov000_021b1ddc
+_LIT16: .word data_ov005_021b1db4
+_LIT17: .word data_ov005_021b1ddc
 _LIT18: .word data_ov010_021b8908
 _LIT19: .word data_020c3f4c
 _LIT20: .word data_021067f4

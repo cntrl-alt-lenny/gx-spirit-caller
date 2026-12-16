@@ -17,9 +17,18 @@
  *   - 0x020ff928: from 0x020492c8
  */
 
-unsigned int data_020ff920[16] = {
+/* Zero-valued words here live in .data, not .bss. */
+#pragma explicit_zero_data on
+/* mwcc emits these two in the reverse of source order. */
+unsigned int data_020ff924[1] = {
     0x00000000,  /* "...." */
+};
+
+unsigned int data_020ff920[1] = {
     0x00000000,  /* "...." */
+};
+
+unsigned int data_020ff928[14] = {
     0x61682049,  /* "I ha" */
     0x61206576,  /* "ve a" */
     0x6f687475,  /* "utho" */

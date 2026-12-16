@@ -4,7 +4,7 @@ typedef struct { u16 id,pad; int value; u16 kind,pad2; } Entry;
 typedef struct { int a,b,count,start,sel; Entry entries[88]; int mode,drag,last; } List;
 typedef struct { int a,pos,b,c,d,e,event; } Scroll;
 extern u16 data_02104bac[];
-extern Scroll data_ov000_021b1d4c;
+extern Scroll data_ov005_021b1d4c;
 extern Rect data_ov019_021b5ba0,data_ov019_021b5baa;
 extern int func_02037208(int,int,int,int);
 extern int func_ov005_021aa4d0(Scroll *);
@@ -20,7 +20,7 @@ extern long long func_020b3870(int,int);
 #define UPDATE() func_ov019_021b4258((int *)p)
 #define CHANGE() func_ov019_021b3cf0(p,2)
 int func_ov019_021b35dc(List *p) {
-    Scroll *s=&data_ov000_021b1d4c;
+    Scroll *s=&data_ov005_021b1d4c;
     int i,old,n;
     unsigned int planes;
     planes=(*(volatile unsigned int *)0x04000000 & 0x1f00)>>8;

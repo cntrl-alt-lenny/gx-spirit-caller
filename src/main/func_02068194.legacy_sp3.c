@@ -1,0 +1,44 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef struct { u8 kind, flags; u16 port; int addr; } Address;
+extern void func_0206844c(int *, int *);
+extern int func_02055330(void);
+extern int func_02054ca8(int, void *, int, int, Address *, int);
+extern void *__memcpy(void *, const void *, unsigned long);
+extern u8 data_02101d28[];
+extern u8 data_02101d38[];
+void func_02068194(u8 *o, u8 *n) {
+    u8 buf[260];
+    Address a;
+    int i, len;
+    func_0206844c((int *)(o + 8), (int *)n);
+    *(int *)(n + 0x1c) = func_02055330();
+    a.flags = 2;
+    if (n[0x14] & 0x20) return;
+    if (*(int *)o == 1) {
+        buf[0] = 0xfe; buf[1] = 0xfd; buf[2] = 0;
+        __memcpy(buf + 3, n + 0x1c, 4);
+        if (n[0x14] & 4) {
+            buf[7] = *(int *)(o + 0x40);
+            for (i = 0; i < *(int *)(o + 0x40); i++) buf[i + 8] = (o + i)[0x2c];
+            buf[*(int *)(o + 0x40) + 8] = 0;
+            buf[*(int *)(o + 0x40) + 9] = 0;
+            len = *(int *)(o + 0x40) + 10;
+        } else {
+            buf[7] = 0xff; buf[8] = 0xff; buf[9] = 0xff;
+            len = 10;
+        }
+    } else if (n[0x14] & 4) {
+        __memcpy(buf, data_02101d28, 13);
+        len = 13;
+    } else {
+        __memcpy(buf, data_02101d38, 8);
+        len = 8;
+    }
+    if (*(int *)n == *(int *)(o + 0x28) && (n[0x15] & 2)) {
+        a.addr = *(int *)(n + 8); a.port = *(u16 *)(n + 0xc);
+    } else {
+        a.addr = *(int *)n; a.port = *(u16 *)(n + 4);
+    }
+    func_02054ca8(*(int *)(o + 0x20), buf, len, 0, &a, 8);
+}

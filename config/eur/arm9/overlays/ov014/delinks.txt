@@ -46,7 +46,7 @@ src/overlay014/func_ov014_021b2eec.c:
     complete
     .text start:0x021b2eec end:0x021b2fb8
 
-src/overlay014/func_ov014_021b2fb8.s:
+src/overlay014/func_ov014_021b2fb8.c:
     complete
     .text start:0x021b2fb8 end:0x021b3440
 
@@ -66,7 +66,7 @@ src/overlay014/func_ov014_021b379c.c:
     complete
     .text start:0x021b379c end:0x021b3938
 
-src/overlay014/func_ov014_021b3938.s:
+src/overlay014/func_ov014_021b3938.c:
     complete
     .text start:0x021b3938 end:0x021b3a84
 

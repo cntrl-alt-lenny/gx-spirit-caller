@@ -20,7 +20,7 @@ extern int func_ov000_021adb58(int arg);
 extern void func_ov000_021adfc4(void *,void *);
 extern void func_ov000_021ae510(int);
 extern void func_ov000_021ae69c(void);
-extern void func_ov000_021b3544_unk(void *);
+extern void func_ov000_021b3544(void *);
 void func_ov000_021ae95c(void) {
  State *s=&data_ov000_021c75c4;
  int v;
@@ -30,7 +30,7 @@ void func_ov000_021ae95c(void) {
    i=0; do { func_ov000_021ac578(p); func_ov000_021ac72c(p); i++; p++; } while(i<1U);
   }
   func_ov000_021ae510(s->selection.value);
-  func_ov000_021b3544_unk(s->widget);
+  func_ov000_021b3544(s->widget);
  }
  switch(s->selection.high) {
  case 0: break;

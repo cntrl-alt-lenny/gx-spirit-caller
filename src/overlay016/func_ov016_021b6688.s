@@ -4,7 +4,7 @@
 
         .text
         .extern data_02104bac
-        .extern data_ov000_021b1d4c
+        .extern data_ov005_021b1d4c
         .extern data_ov016_021b9374
         .extern data_ov016_021b937e
         .extern data_ov016_021b93a4
@@ -601,7 +601,7 @@ func_ov016_021b6688:
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
 _LIT0: .word data_ov016_021bb2c4
 _LIT1: .word data_ov016_021b9784
-_LIT2: .word data_ov000_021b1d4c
+_LIT2: .word data_ov005_021b1d4c
 _LIT3: .word 0x04001000
 _LIT4: .word 0x000001ff
 _LIT5: .word 0x04000014

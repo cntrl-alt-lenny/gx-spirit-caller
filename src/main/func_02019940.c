@@ -1,0 +1,33 @@
+typedef unsigned long long u64;
+typedef struct { u64 state; u64 multiplier; u64 increment; } RandomState;
+extern RandomState data_02102c64;
+extern const short data_020b5e20[][3][10];
+extern char *GetSystemWork(void);
+extern int func_02019210(int x);
+
+static inline unsigned int randomIndex(RandomState *rng, unsigned int limit) {
+    u64 state = rng->multiplier * rng->state + rng->increment;
+    rng->state = state;
+    if (limit == 0) {
+        return (unsigned int)(state >> 32);
+    }
+    return (unsigned int)(((state >> 32) * limit) >> 32);
+}
+
+int func_02019940(int arg, int kind) {
+    unsigned int count;
+    const short *list;
+    GetSystemWork();
+    count = 0;
+    do {
+        switch (kind) {
+        case 0: list = data_020b5e20[func_02019210(arg)][0]; break;
+        case 1: list = data_020b5e20[func_02019210(arg)][1]; break;
+        case 2: list = data_020b5e20[func_02019210(arg)][2]; break;
+        }
+        while (list[count] != -1) count++;
+        if (count == 0) kind++;
+    } while (count == 0);
+    if (count == 1) return list[0];
+    return list[randomIndex(&data_02102c64, count)];
+}

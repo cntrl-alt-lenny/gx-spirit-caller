@@ -16,19 +16,20 @@
         .extern data_020c41c8
         .extern func_0201261c
         .extern data_020c3fe4
-        .extern data_ov000_021b2280
+        .extern func_ov006_021b2280
+        .extern func_ov007_021b2280
         .extern data_020c4050
-        .extern data_ov000_021b2e58
+        .extern func_ov006_021b2e58
         .extern data_020c4068
-        .extern data_ov000_021b343c
+        .extern func_ov006_021b343c
         .extern data_020c40d8
-        .extern data_ov000_021b3a1c
+        .extern func_ov006_021b3a1c
         .extern data_020c4188
-        .extern data_ov000_021b3f88
+        .extern func_ov006_021b3f88
         .extern data_020c40e8
-        .extern data_ov000_021b49b4
+        .extern func_ov006_021b49b4
         .extern data_020c4074
-        .extern data_ov000_021b4f20
+        .extern func_ov006_021b4f20
         .extern data_020c40f8
         .extern func_ov001_021ca2f8
         .extern data_020c3fa8
@@ -44,9 +45,9 @@
         .extern data_020c4080
         .extern func_ov008_021aafa4
         .extern data_020c408c
-        .extern data_ov000_021b4014
+        .extern func_ov010_021b4014
         .extern data_020c4138
-        .extern data_ov000_021b4028
+        .extern func_ov010_021b4028
         .extern data_020c4098
         .extern data_ov000_021b5a14
         .extern data_020c3fb0
@@ -60,17 +61,17 @@
         .extern data_020c4038
         .extern func_ov022_021ab460
         .extern data_020c4168
-        .extern data_ov000_021b26d0
+        .extern func_ov019_021b26d0
         .extern data_020c41dc
-        .extern data_ov000_021b26ec
+        .extern func_ov014_021b26ec
         .extern data_020c405c
         .extern data_ov009_021ada1c
         .extern data_020c3ff0
         .extern data_ov009_021ada6c
         .extern data_020c41f0
-        .extern data_ov000_021b2824
+        .extern func_ov016_021b2824
         .extern data_020c4108
-        .extern data_ov000_021b2c8c
+        .extern func_ov017_021b2c8c
         .extern data_020c4118
         .extern data_020c41b8
         .extern func_ov004_021d6ed0
@@ -111,25 +112,25 @@ data_020c4204:
         .word func_0201261c
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c3fe4
-        .word data_ov000_021b2280
+        .word func_ov006_021b2280
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4050
-        .word data_ov000_021b2e58
+        .word func_ov006_021b2e58
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4068
-        .word data_ov000_021b343c
+        .word func_ov006_021b343c
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c40d8
-        .word data_ov000_021b3a1c
+        .word func_ov006_021b3a1c
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4188
-        .word data_ov000_021b3f88
+        .word func_ov006_021b3f88
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c40e8
-        .word data_ov000_021b49b4
+        .word func_ov006_021b49b4
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4074
-        .word data_ov000_021b4f20
+        .word func_ov006_021b4f20
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c40f8
         .word func_ov001_021ca2f8
@@ -153,10 +154,10 @@ data_020c4204:
         .word func_ov008_021aafa4
         .byte 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c408c
-        .word data_ov000_021b4014
+        .word func_ov010_021b4014
         .byte 0x05, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00
         .word data_020c4138
-        .word data_ov000_021b4028
+        .word func_ov010_021b4028
         .byte 0x05, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00
         .word data_020c4098
         .word data_ov000_021b5a14
@@ -177,10 +178,10 @@ data_020c4204:
         .word func_ov022_021ab460
         .byte 0x16, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c4168
-        .word data_ov000_021b26d0
+        .word func_ov019_021b26d0
         .byte 0x05, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00
         .word data_020c41dc
-        .word data_ov000_021b26ec
+        .word func_ov014_021b26ec
         .byte 0x05, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00
         .word data_020c405c
         .word data_ov009_021ada1c
@@ -189,13 +190,13 @@ data_020c4204:
         .word data_ov009_021ada6c
         .byte 0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c41f0
-        .word data_ov000_021b2824
+        .word func_ov016_021b2824
         .byte 0x05, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00
         .word data_020c4108
-        .word data_ov000_021b2c8c
+        .word func_ov017_021b2c8c
         .byte 0x05, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00
         .word data_020c4118
-        .word data_ov000_021b2280
+        .word func_ov007_021b2280
         .byte 0x05, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00
         .word data_020c41b8
         .word func_ov004_021d6ed0

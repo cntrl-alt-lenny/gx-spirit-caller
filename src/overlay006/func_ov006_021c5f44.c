@@ -10,7 +10,7 @@ extern int func_020b3870(int, int);
 extern int func_ov006_021c6f24(state_3c_40_t *p);
 extern state_3c_40_t data_ov006_0225deb4;
 extern Display data_ov006_021ce0a8[];
-extern struct { char pad[0x18]; int mode; } data_ov000_021b1d4c;
+extern struct { char pad[0x18]; int mode; } data_ov005_021b1d4c;
 int func_ov006_021c5f44(Self *self) {
     Row *row = &self->rows[self->index];
     void *h; int i; int color; int x, y; Display *d = data_ov006_021ce0a8; int p0;
@@ -25,7 +25,7 @@ int func_ov006_021c5f44(Self *self) {
         }
         if (i == self->selected) color = d->f;
         else if (row->flag) {
-            int mode = data_ov000_021b1d4c.mode;
+            int mode = data_ov005_021b1d4c.mode;
             if ((mode == 1 && i == 6) || (mode == 2 && i == 4) || (mode == 3 && i == 5)) color = d->f;
             else color = d->d;
         } else color = d->d;

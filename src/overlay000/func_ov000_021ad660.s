@@ -29,8 +29,8 @@
         .extern func_ov000_021ac478
         .extern func_ov000_021ac508
         .extern func_ov000_021ac530
-        .extern func_ov000_021b3314_unk
-        .extern func_ov000_021b33f8_unk
+        .extern func_ov000_021b3314
+        .extern func_ov000_021b33f8
         .global func_ov000_021ad660
         .arm
 func_ov000_021ad660:
@@ -110,11 +110,11 @@ func_ov000_021ad660:
     mov r1, #0x20
     mov r2, #0x2
     mov r3, #0x1d400
-    bl func_ov000_021b3314_unk
+    bl func_ov000_021b3314
     ldr r1, _LIT5
     mov r0, r4
     ldmia r1, {r1, r2, r3}
-    bl func_ov000_021b33f8_unk
+    bl func_ov000_021b33f8
     ldr r0, _LIT6
     mov r1, #0x1c0
     mov r2, #0x20

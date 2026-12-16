@@ -132,7 +132,7 @@ src/overlay019/ov019_stubs_b4658.c:
 
 
 
-src/overlay019/func_ov019_021b4660.s:
+src/overlay019/func_ov019_021b4660.c:
     complete
     .text start:0x021b4660 end:0x021b49bc
 

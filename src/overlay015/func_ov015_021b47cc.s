@@ -6,8 +6,8 @@
         .extern Fill32
         .extern data_02104f1c
         .extern data_0210694c
-        .extern data_ov000_021b1db4
-        .extern data_ov000_021b1ddc
+        .extern data_ov005_021b1db4
+        .extern data_ov005_021b1ddc
         .extern data_ov015_021b5a8c
         .extern data_ov015_021b5d4c
         .extern data_ov015_021b5e28
@@ -297,8 +297,8 @@ _LIT16: .word data_ov015_021b68c0
 _LIT17: .word data_ov015_021b5d4c
 _LIT18: .word data_ov015_021b5e28
 _LIT19: .word data_ov015_021b6694
-_LIT20: .word data_ov000_021b1db4
-_LIT21: .word data_ov000_021b1ddc
+_LIT20: .word data_ov005_021b1db4
+_LIT21: .word data_ov005_021b1ddc
 _LIT22: .word data_0210694c
 _LIT23: .word data_ov015_021b5a8c
 _LIT24: .word func_ov015_021b3ecc

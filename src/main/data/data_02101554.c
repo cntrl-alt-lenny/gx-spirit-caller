@@ -16,8 +16,13 @@
  *   - 0x02101558: from 0x02064f74
  */
 
-unsigned int data_02101554[9] = {
+/* Zero-valued words here live in .data, not .bss. */
+#pragma explicit_zero_data on
+unsigned int data_02101554[1] = {
     0x00000000,  /* "...." */
+};
+
+unsigned int data_02101558[8] = {
     0x206e656c,  /* "len " */
     0x5447203c,  /* "< GT" */
     0x535f3249,  /* "I2_S" */
