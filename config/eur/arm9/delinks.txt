@@ -4001,7 +4001,7 @@ src/main/func_0201f2f4.c:
     complete
     .text start:0x0201f2f4 end:0x0201f34c
 
-src/main/func_0201f34c.s:
+src/main/func_0201f34c.c:
     complete
     .text start:0x0201f34c end:0x0201f4d4
 
