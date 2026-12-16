@@ -18162,3 +18162,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02090c44	main	2248	default	factory	parked	1.4	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P9	
 0x02090c44	main	2248	legacy	factory	parked	94.8	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P9	
 0x02090c44	main	2248	legacy_sp3	factory	parked	94.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P9	
+0x021ce50c	ov011	2480	default	factory	shipped	100	n/a		factory-1216-P9	
+0x021ce50c	ov011	2480	legacy_sp3	factory	parked	23.5	unknown	UNCLASSIFIED:unknown	factory-1216-P9	
+0x021ce50c	ov011	2480	legacy	factory	parked	2	unknown	UNCLASSIFIED:unknown	factory-1216-P9	
