@@ -19752,3 +19752,7 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02276bb8	ov002	4756	default	factory	parked	99.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
 0x02276bb8	ov002	4756	legacy	factory	parked	4.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
 0x02276bb8	ov002	4756	legacy_sp3	factory	parked	12.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
+0x021b2208	ov000	12	default	same-tier-as-neighbours	shipped	100	n/a		factory-1215-fixes	
+0x021b3004	ov000	44	default	same-tier-as-neighbours	shipped	100	n/a		factory-1215-fixes	
+0x021b318c	ov000	52	default	same-tier-as-neighbours	shipped	100	n/a		factory-1215-fixes	
+0x021b31c0	ov000	52	default	same-tier-as-neighbours	shipped	100	n/a		factory-1215-fixes	

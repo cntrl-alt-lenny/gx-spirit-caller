@@ -28,7 +28,7 @@ Factory night 11, 15 to 16 December 2026, EUR only. Lanes ran GPT 6.3 Astra
 
 ## Ledger
 
-1,969 rows added (481 shipped, 1,488 parked). Every row from `main` keeps its
+1,973 rows added (485 shipped, 1,488 parked). Every row from `main` keeps its
 place. 13 old rows for `func_02020ff8` change `text_size` from 108 to
 `unknown`, because 108 was the three functions together.
 
@@ -43,23 +43,39 @@ and have a later parked row:
 
 ## Checked
 
-At `c4c3ba0d6`:
+The first full gate passed at `c4c3ba0d6`. After the review fixes, at
+`d361ff0c1`:
 
 ```text
 $ python tools/gate3.py --scope all --log <log>      (exit 0)
-55 [eur] SHA1 PASS
-20789 [usa] SHA1 PASS
-41524 [jpn] SHA1 PASS
-41564 1328 passed, 17 skipped, 132 subtests passed in 41.31s
-41567 ==================== GATE PASS ====================
-41568 gate3: GATE EXIT 0
+11162 [eur] SHA1 PASS
+36760 [usa] SHA1 PASS
+62359 [jpn] SHA1 PASS
+62399 1328 passed, 17 skipped, 132 subtests passed in 20.89s
+62402 ==================== GATE PASS ====================
+62403 gate3: GATE EXIT 0
 ```
 
-- `check_delink_dupes.py`: `OK (81 delinks.txt, no duplicate .text addresses)`.
-- `check_fake_matches.py`: `OK`. `check_baseline_growth.py --base
-  origin/main`: `OK`, 0 added.
-- `check_match_invariants.py --version eur`: `0 error(s)`, warnings only.
-- `validate_attempts.py`: 0 errors.
+Later commits change only `docs/`. `check_delink_dupes.py`,
+`check_fake_matches.py`, `check_references.py` and `check_baseline_growth.py`
+(0 added) print `OK`. `validate_attempts.py`: 0 errors.
+`check_match_invariants.py --version eur`: `0 error(s)`, warnings only.
+
+## Review fixes
+
+Both reviews first said FIX FIRST; both now say PASS at `d361ff0c1`.
+
+- 15 calls into the recovered overlay 0 code named overlay 2, 6, 7 or 10.
+- `data_020ff920` and `data_020ff924` were swapped in the object. The
+  post-link literal patcher hid it.
+- Ten files had casts varied only to steer the compiler; now typed pointers.
+- Four overlay 0 files moved from `legacy_sp3` to the default compiler.
+- Contradictory declarations between new files, and one transcribed struct
+  copy.
+
+Follow-ups: empty-parens externs (40 files) and older `void` definitions whose
+result is used (about 50 declarations); `ninja check` fails on 681 symbol names,
+none in a file this batch changed.
 
 ## Not checked
 
