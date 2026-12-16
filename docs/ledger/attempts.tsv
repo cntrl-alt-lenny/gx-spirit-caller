@@ -18149,3 +18149,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02051c4c	main	312	default	factory	parked	2.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
 0x02051c4c	main	312	legacy	factory	parked	8.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
 0x02051c4c	main	312	legacy_sp3	factory	parked	82	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
+0x020973fc	main	300	legacy	factory	shipped	100	n/a		factory-1216-P13	
+0x020973fc	main	300	legacy_sp3	factory	parked	80	unknown	UNCLASSIFIED:unknown	factory-1216-P13	
+0x020973fc	main	300	default	factory	parked	9.3	unknown	UNCLASSIFIED:unknown	factory-1216-P13	
