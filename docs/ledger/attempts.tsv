@@ -18145,3 +18145,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021afb10	ov000	472	legacy	factory	parked	2.4	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P14	
 0x021afb10	ov000	472	legacy_sp3	factory	parked	3.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P14	
 0x021b1e40	ov000	564	default	factory	shipped	100	n/a		factory-1216-P14	
+0x021b4014	ov000	660	default	factory	shipped	100	n/a		factory-1216-P14	
