@@ -48,7 +48,7 @@ src/overlay009/ov009_stubs_ab1b4.c:
 
 
 
-src/overlay009/func_ov009_021ab1bc.s:
+src/overlay009/func_ov009_021ab1bc.c:
     complete
     .text start:0x021ab1bc end:0x021ab324
 src/overlay009/ov009_021ab324.c:
