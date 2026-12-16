@@ -18176,3 +18176,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0227f03c	ov002	5736	default	factory	parked	85.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P13	
 0x0227f03c	ov002	5736	legacy	factory	parked	3.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P13	
 0x0227f03c	ov002	5736	legacy_sp3	factory	parked	3.4	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P13	
+0x021ba364	ov006	5616	default	factory	parked	99.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
+0x021ba364	ov006	5616	legacy	factory	parked	8.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
+0x021ba364	ov006	5616	legacy_sp3	factory	parked	10.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
