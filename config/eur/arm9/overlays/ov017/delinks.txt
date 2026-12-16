@@ -130,7 +130,7 @@ src/overlay017/func_ov017_021b4df8.c:
     complete
     .text start:0x021b4df8 end:0x021b5130
 
-src/overlay017/func_ov017_021b5130.s:
+src/overlay017/func_ov017_021b5130.c:
     complete
     .text start:0x021b5130 end:0x021b5de8
 
