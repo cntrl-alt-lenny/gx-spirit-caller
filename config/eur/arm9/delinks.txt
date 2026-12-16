@@ -4867,7 +4867,7 @@ src/main/func_02029458.c:
     complete
     .text start:0x02029458 end:0x020294c0
 
-src/main/func_020294c0.s:
+src/main/func_020294c0.c:
     complete
     .text start:0x020294c0 end:0x02029624
 

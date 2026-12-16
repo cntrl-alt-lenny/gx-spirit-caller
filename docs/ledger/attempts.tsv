@@ -18139,3 +18139,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021c2624	ov002	372	default	factory	parked	92.5	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P10	
 0x021c2624	ov002	372	legacy	factory	parked	6.7	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P10	
 0x021c2624	ov002	372	legacy_sp3	factory	parked	34.7	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P10	
+0x020294c0	main	356	default	factory	shipped	100	n/a		factory-1216-P10	
+0x020294c0	main	356	legacy_sp3	factory	parked	7.3	unknown	UNCLASSIFIED:unknown	factory-1216-P10	
+0x020294c0	main	356	legacy	factory	parked	7.2	unknown	UNCLASSIFIED:unknown	factory-1216-P10	
