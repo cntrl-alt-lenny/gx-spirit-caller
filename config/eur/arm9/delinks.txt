@@ -19553,7 +19553,7 @@ src/main/func_020a9960.c:
     complete
     .text start:0x020a9960 end:0x020a9e58
 
-src/main/func_020a9e58.s:
+src/main/func_020a9e58.c:
     complete
     .text start:0x020a9e58 end:0x020aabac
 
