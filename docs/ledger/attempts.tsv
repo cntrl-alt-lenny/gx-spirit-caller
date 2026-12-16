@@ -18108,3 +18108,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02080280	main	816	legacy	factory	parked	8.4	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P13	
 0x02080280	main	816	legacy_sp3	factory	parked	8.5	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P13	
 0x022a8e40	ov002	772	default	factory	shipped	100	n/a		factory-1216-P13	
+0x020ad688	main	740	default	factory	parked	75.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
+0x020ad688	main	740	legacy	factory	parked	1.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
+0x020ad688	main	740	legacy_sp3	factory	parked	1.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
