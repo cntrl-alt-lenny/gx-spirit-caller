@@ -16388,7 +16388,7 @@ src/main/func_0208ffec.legacy.c:
     complete
     .text start:0x0208ffec end:0x02090048
 
-src/main/func_02090048.s:
+src/main/func_02090048.legacy.c:
     complete
     .text start:0x02090048 end:0x020900a0
 
