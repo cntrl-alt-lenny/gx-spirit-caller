@@ -602,7 +602,7 @@ src/main/func_02001f18.s:
     complete
     .text start:0x02001f18 end:0x02002200
 
-src/main/func_02002200.s:
+src/main/func_02002200.c:
     complete
     .text start:0x02002200 end:0x02002538
 
