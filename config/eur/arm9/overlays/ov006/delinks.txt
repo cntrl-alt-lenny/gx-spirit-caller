@@ -2043,7 +2043,7 @@ src/overlay006/func_ov006_021ca6f4.c:
     complete
     .text start:0x021ca6f4 end:0x021caa64
 
-src/overlay006/func_ov006_021caa64.s:
+src/overlay006/func_ov006_021caa64.c:
     complete
     .text start:0x021caa64 end:0x021cab6c
 
