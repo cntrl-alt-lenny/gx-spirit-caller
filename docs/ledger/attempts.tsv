@@ -18089,3 +18089,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02020ff8	main	16	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
 0x02021008	main	16	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
 0x02021018	main	76	default	split-of-lumped-functions	shipped	100	n/a		factory-1216-refs	
+0x020828b4	main	912	legacy_sp3	factory	shipped	100	n/a		factory-1216-P1	
