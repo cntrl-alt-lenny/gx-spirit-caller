@@ -7405,7 +7405,7 @@ src/main/func_02038fb0.c:
     complete
     .text start:0x02038fb0 end:0x02039020
 
-src/main/func_02039020.s:
+src/main/func_02039020.c:
     complete
     .text start:0x02039020 end:0x02039180
 
