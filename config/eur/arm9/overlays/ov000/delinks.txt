@@ -460,7 +460,7 @@ src/overlay000/func_ov000_021acaf8.s:
     complete
     .text start:0x021acaf8 end:0x021acc58
 
-src/overlay000/func_ov000_021acc58.s:
+src/overlay000/func_ov000_021acc58.c:
     complete
     .text start:0x021acc58 end:0x021acdc0
 
