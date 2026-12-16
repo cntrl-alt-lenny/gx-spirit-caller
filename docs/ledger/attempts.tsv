@@ -18125,3 +18125,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020048c0	main	1588	default	factory	parked	78.3	register-numbering-permutation-cascade	P-30	factory-1216-P3	
 0x020048c0	main	1588	legacy	factory	parked	1	register-numbering-permutation-cascade	P-30	factory-1216-P3	
 0x020048c0	main	1588	legacy_sp3	factory	parked	1	register-numbering-permutation-cascade	P-30	factory-1216-P3	
+0x0209ab74	main	576	default	factory	parked	29.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P3	
+0x0209ab74	main	576	legacy	factory	parked	76.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P3	
+0x0209ab74	main	576	legacy_sp3	factory	parked	60.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P3	
