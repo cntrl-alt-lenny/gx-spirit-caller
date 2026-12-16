@@ -18159,3 +18159,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021cc0e0	ov004	316	legacy	factory	parked	41.2	unknown	UNCLASSIFIED:unknown	factory-1216-P6	
 0x021d1284	ov002	308	default	factory	shipped	100	n/a		factory-1216-P6	
 0x021dd950	ov002	2020	default	factory	shipped	100	n/a		factory-1216-P6	
+0x020a41f8	main	2204	default	factory	parked	2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P6	
+0x020a41f8	main	2204	legacy	factory	parked	52.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P6	
+0x020a41f8	main	2204	legacy_sp3	factory	parked	6.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P6	
