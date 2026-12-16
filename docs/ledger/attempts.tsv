@@ -19757,3 +19757,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b318c	ov000	52	default	same-tier-as-neighbours	shipped	100	n/a		factory-1215-fixes	
 0x021b31c0	ov000	52	default	same-tier-as-neighbours	shipped	100	n/a		factory-1215-fixes	
 0x0206b0c4	main	308	legacy_sp3	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1216-O11	
+0x02035954	main	1696	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1216-O11	
+0x02035954	main	1696	legacy	factory	parked	3.5	unknown	UNCLASSIFIED:unknown	factory-1216-O11	
+0x02035954	main	1696	legacy_sp3	factory	parked	3.5	unknown	UNCLASSIFIED:unknown	factory-1216-O11	
