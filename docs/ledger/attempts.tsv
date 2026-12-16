@@ -18131,3 +18131,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0208610c	main	552	default	factory	parked	6.5	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P7	
 0x0208610c	main	552	legacy	factory	parked	17.6	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P7	
 0x0208610c	main	552	legacy_sp3	factory	parked	83.3	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P7	
+0x02035954	main	1696	default	factory	parked	99.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P7	
