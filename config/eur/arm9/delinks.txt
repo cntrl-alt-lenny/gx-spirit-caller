@@ -5958,7 +5958,7 @@ src/main/func_02031ba0.c:
     complete
     .text start:0x02031ba0 end:0x02031c1c
 
-src/main/func_02031c1c.s:
+src/main/func_02031c1c.c:
     complete
     .text start:0x02031c1c end:0x02031c8c
 
