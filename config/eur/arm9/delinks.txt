@@ -7598,7 +7598,7 @@ src/main/func_0203bc28.s:
     complete
     .text start:0x0203bc28 end:0x0203bdec
 
-src/main/func_0203bdec.s:
+src/main/func_0203bdec.c:
     complete
     .text start:0x0203bdec end:0x0203c13c
 
