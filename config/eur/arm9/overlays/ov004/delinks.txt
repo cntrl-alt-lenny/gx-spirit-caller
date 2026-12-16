@@ -709,7 +709,7 @@ src/overlay004/func_ov004_021d7854.c:
     complete
     .text start:0x021d7854 end:0x021d7910
 
-src/overlay004/func_ov004_021d7910.s:
+src/overlay004/func_ov004_021d7910.c:
     complete
     .text start:0x021d7910 end:0x021d7c00
 
