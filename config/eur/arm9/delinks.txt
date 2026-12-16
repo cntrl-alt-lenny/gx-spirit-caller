@@ -12812,7 +12812,7 @@ src/main/func_020707f0.legacy.c:
     complete
     .text start:0x020707f0 end:0x0207084c
 
-src/main/func_0207084c.s:
+src/main/func_0207084c.legacy.c:
     complete
     .text start:0x0207084c end:0x0207092c
 
