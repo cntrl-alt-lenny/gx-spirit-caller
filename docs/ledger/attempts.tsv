@@ -19776,3 +19776,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0201cbd8	main	324	legacy	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O4	
 0x0201cbd8	main	324	legacy_sp3	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O4	
 0x021cfe08	ov004	864	default	factory	shipped	100	n/a		factory-1216-O4	
+0x0209c0dc	main	256	legacy	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1216-O4	
+0x0209c0dc	main	256	legacy_sp3	factory	parked	53.1	unknown	UNCLASSIFIED:unknown	factory-1216-O4	
