@@ -18101,3 +18101,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020278dc	main	1280	legacy	factory	parked	12.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P1	
 0x020278dc	main	1280	legacy_sp3	factory	parked	12.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P1	
 0x0201b82c	main	888	default	factory	shipped	100	n/a		factory-1216-P1	
+0x021b4660	ov019	860	default	factory	shipped	100	n/a		factory-1216-P1	
+0x021b4660	ov019	860	legacy_sp3	factory	parked	94	unknown	UNCLASSIFIED:unknown	factory-1216-P1	
+0x021b4660	ov019	860	legacy	factory	parked	79.6	unknown	UNCLASSIFIED:unknown	factory-1216-P1	
