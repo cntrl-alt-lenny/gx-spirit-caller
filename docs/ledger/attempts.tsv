@@ -18104,3 +18104,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0201afdc	main	1320	default	factory	parked	93.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
 0x0201afdc	main	1320	legacy	factory	parked	3.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
 0x0201afdc	main	1320	legacy_sp3	factory	parked	3.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
+0x021b4320	ov010	856	default	factory	parked	97.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
+0x021b4320	ov010	856	legacy	factory	parked	39	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
+0x021b4320	ov010	856	legacy_sp3	factory	parked	39.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
