@@ -3809,7 +3809,7 @@ src/main/func_0201ddac.c:
     complete
     .text start:0x0201ddac end:0x0201de34
 
-src/main/func_0201de34.s:
+src/main/func_0201de34.c:
     complete
     .text start:0x0201de34 end:0x0201e4cc
 
