@@ -18161,3 +18161,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02228890	ov002	524	default	factory	parked	92.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
 0x02228890	ov002	524	legacy	factory	parked	2.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
 0x02228890	ov002	524	legacy_sp3	factory	parked	56.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P16	
+0x020b31e4	main	480	default	factory	parked	22.5	asm-int	PROVISIONAL:inline-asm	factory-1216-P16	
+0x020b31e4	main	480	legacy	factory	parked	0.8	asm-int	PROVISIONAL:inline-asm	factory-1216-P16	
+0x020b31e4	main	480	legacy_sp3	factory	parked	1.7	asm-int	PROVISIONAL:inline-asm	factory-1216-P16	
