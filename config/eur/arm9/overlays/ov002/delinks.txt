@@ -11130,7 +11130,7 @@ src/overlay002/func_ov002_02277e4c.s:
     complete
     .text start:0x02277e4c end:0x02278780
 
-src/overlay002/func_ov002_02278780.s:
+src/overlay002/func_ov002_02278780.c:
     complete
     .text start:0x02278780 end:0x022796ec
 
