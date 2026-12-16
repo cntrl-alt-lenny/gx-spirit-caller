@@ -69,7 +69,7 @@ src/overlay009/func_ov009_021ab32c.c:
     complete
     .text start:0x021ab32c end:0x021ab374
 
-src/overlay009/func_ov009_021ab374.s:
+src/overlay009/func_ov009_021ab374.c:
     complete
     .text start:0x021ab374 end:0x021ab74c
 src/overlay009/func_ov009_021ab74c.c:
