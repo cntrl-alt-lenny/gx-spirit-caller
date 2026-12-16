@@ -1,10 +1,11 @@
 extern void Fill32(unsigned int value, void *dest, unsigned int size);
-extern void func_02005374(void *);
+struct TextState;
+extern void func_02005374(struct TextState *, int, int, int, int, int);
 
 typedef struct {
     unsigned int pad[4];
     int value;
-    void (*callback)(void *);
+    void (*callback)(struct TextState *, int, int, int, int, int);
     int arg;
     unsigned int :6;
     unsigned int x:6;

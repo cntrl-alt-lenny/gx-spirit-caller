@@ -8,8 +8,8 @@ typedef struct { int f0,f4; } Out;
 typedef struct { char pad[0x1c]; void *value; int unused,arg; } Object;
 extern void func_02001bc8(u16 *,u16,u16);
 extern void func_02001d0c(state_t *,int,int);
-extern void func_02004f58(int,int,int,int,int,int);
-extern void func_02005088(int,int,int,int,int,int);
+extern void func_02004f58(void *,int,int,int,int,int);
+extern void func_02005088(void *,int,int,int,int,int);
 extern int func_020054a4(int,int);
 extern void *func_02006c0c(void *,int,int);
 extern void Task_Invoke(void *);
@@ -57,17 +57,17 @@ int func_ov016_021b3b14(char *p) {
  func_02094504(0,func_0208df60()+0x40,0x580);
  func_02001d0c(data_02102c90,0x16,2);
  str=func_0202c0c0(0x6ba); base=func_0208df60();
- width=(0xb0-func_020054a4(func_0202c0c0(0x6ba),12))/2+1; func_02005088((unsigned long)data_02102c90,str,base+0x40,width,2,12);
+ width=(0xb0-func_020054a4(func_0202c0c0(0x6ba),12))/2+1; func_02005088(data_02102c90,str,base+0x40,width,2,12);
  func_02094504(0,func_0208df0c()+0x6f40,0x780);
  func_02001d0c(data_02102c90,0x14,3);
  str=func_0202c0c0(0x6b6); base=func_0208df0c();
- func_02004f58((u32)data_02102c90,str,base+0x6f40,2,6,12);
+ func_02004f58(data_02102c90,str,base+0x6f40,2,6,12);
  dst=(u16 *)(func_0208e1cc()+0x148); tile=0x37a;
  for(i=0;i<3;i++) { for(j=0;j<20;j++) { dst[j]=tile|0x4000; tile++; } dst+=32; }
  func_02094504(0,func_0208df0c()+0x76c0,0x6c0);
  func_02001d0c(data_02102c90,0x1b,2);
- if(data_02104f4c.mode<4) { str=func_0202c0c0(0x6b7); base=func_0208df0c(); func_02004f58((int)data_02102c90,str,base+0x76c0,2,4,12); }
- else { str=func_0202c0c0(0x6b7); base=func_0208df0c(); func_02004f58((int)data_02102c90,str,base+0x76c0,2,5,10); }
+ if(data_02104f4c.mode<4) { str=func_0202c0c0(0x6b7); base=func_0208df0c(); func_02004f58(data_02102c90,str,base+0x76c0,2,4,12); }
+ else { str=func_0202c0c0(0x6b7); base=func_0208df0c(); func_02004f58(data_02102c90,str,base+0x76c0,2,5,10); }
  second=(u16 *)(func_0208e1cc()+0x388); tile=0x3b6;
  for(row=0;row<2;row++) { for(col=0;col<27;col++) { second[col]=tile|0x5000; tile++; } second+=32; }
  func_02001bc8(palette,0x7fff,0x50e3); func_02094550((int *)palette,(int *)0x05000080,0x20);

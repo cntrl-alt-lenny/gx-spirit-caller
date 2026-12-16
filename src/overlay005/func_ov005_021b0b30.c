@@ -4,7 +4,7 @@ typedef struct { int pad[3]; int height; int y; int unk14; int mode; } State;
 extern state_t data_02102c90[];
 extern char data_ov005_021b224c[],data_ov005_021b1cf0[],data_ov005_021b1d10[];
 extern void func_02001d0c(state_t *p,int a,int b);
-extern void func_02005088(int a0,int a1,int a2,int a3,int a4,int a5);
+extern void func_02005088(void *a0,int a1,int a2,int a3,int a4,int a5);
 extern int func_020054a4(int text,int size);
 extern void func_02005ee0(void);
 extern void *func_02006c0c(char *name,int heap,int flags);
@@ -35,7 +35,7 @@ int func_ov005_021b0b30(State *p,int flags,int text) {
     vram=(int)Vram_GetBankBaseCD()+0x640;
     func_02094504(0,(void *)(vram+0x4000),0x1c00);
     func_02001d0c(data_02102c90,28,8);
-    func_02005088((unsigned int)data_02102c90,text,(int)(vram+0x4000),2,2,12);
+    func_02005088(data_02102c90,text,(int)(vram+0x4000),2,2,12);
     p->mode=flags;
     version=1;
     if(flags&16) version++;
@@ -62,7 +62,7 @@ int func_ov005_021b0b30(State *p,int flags,int text) {
         OS_SPrintf(buf,(const char *)func_0202c0c0(31));
         width=func_020054a4(func_0202c0c0(31),12);
         width=(224-width)/2;
-        func_02005088((int)&data_02102c90[0].a,(int)buf,(int)(vram+0x4000),width+2,p->height,12);
+        func_02005088(data_02102c90,(int)buf,(int)(vram+0x4000),width+2,p->height,12);
         p->height+=12;
         break;
     }
@@ -73,11 +73,11 @@ int func_ov005_021b0b30(State *p,int flags,int text) {
         button=func_0202c0c0(29);
         width=func_020054a4(func_0202c0c0(29),12);
         width=(112-width)/2;
-        func_02005088((unsigned long)data_02102c90,button,(int)(vram+0x4000),width,p->height,12);
+        func_02005088(data_02102c90,button,(int)(vram+0x4000),width,p->height,12);
         button=func_0202c0c0(30);
         width=func_020054a4(func_0202c0c0(30),12);
         width=(112-width)/2+112;
-        func_02005088((int)&data_02102c90[0].a,button,(int)(vram+0x4000),width,p->height,12);
+        func_02005088(data_02102c90,button,(int)(vram+0x4000),width,p->height,12);
         p->height+=12;
         break;
     }

@@ -1,7 +1,7 @@
 typedef unsigned long long u64;
 typedef struct { u64 state; u64 multiplier; u64 increment; } RandomState;
 typedef struct {
-    int result;
+    void *result;
     char pad[0x14];
     unsigned int value : 16;
     unsigned int flags : 16;
@@ -21,8 +21,7 @@ extern int func_0201942c(int id);
 extern void func_0201967c(int value);
 extern int func_0201a170(int a);
 extern void func_0201a3a0(void);
-/* The caller stores the result left in r0 by the final overlay call. */
-extern int func_0201bf80(int a, int b);
+extern void *func_0201bf80(int a, int b);
 extern void func_0201c224(Object *obj, int kind);
 extern int func_ov000_021b318c(int a, int b, int id, int kind);
 
@@ -58,7 +57,7 @@ void func_0201bfb4(void) {
                 kind = 5;
         }
         func_02018e40(id, 1);
-        W(0x810) = func_0201bf80(id, kind);
+        ((Object *)(s + 0x810))->result = func_0201bf80(id, kind);
     }
     if (active) {
         int chance = func_0201a170(4);

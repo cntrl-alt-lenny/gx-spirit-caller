@@ -4,9 +4,9 @@ extern void func_02018a84(void *, void *);
 extern int func_02018cdc(int);
 extern int func_02018f80(void);
 extern int func_02018f90(void);
-extern int func_ov000_021b3130(int, int, int, int);
+extern void *func_ov000_021b3130(int, int, int, int);
 typedef struct {
-    int result;
+    void *result;
     char pad[0x14];
     unsigned int value : 16;
     unsigned int flags : 16;

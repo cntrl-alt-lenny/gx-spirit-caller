@@ -10,7 +10,7 @@ extern void func_02001d0c(state_t *, int, int);
 extern void func_02001d68(int);
 extern void func_02001d98(state_02001d98_t *, int);
 extern void func_02001e94(Dims02001e94 *, unsigned short *, int, int);
-extern void func_02005088(int,int,int,int,int,int);
+extern void func_02005088(void *,int,int,int,int,int);
 extern int func_02005554(int,int,int);
 extern int func_0202b100(int);
 extern int func_0202c0c0(int);
@@ -23,7 +23,7 @@ int func_ov006_021ca6f4(Self *self) {
     char buf[256];
     Entry *entry;
     short *ids;
-    int i, count, offset, xpos, text, x, y, dst, tiles;
+    int i, count, xpos, text, x, y, dst, tiles;
     int buttons;
     if (data_02104f4c.mode == 0) entry = (Entry *)data_ov006_021cec0a + self->index;
     else entry = (Entry *)data_ov006_021cee4e + self->index;
@@ -47,7 +47,7 @@ int func_ov006_021ca6f4(Self *self) {
         if (entry->type == 2) func_02001d68(*(unsigned char *)self->arg);
         else func_02001d68(data_02104f4c.mode);
         func_02001d98((state_02001d98_t *)&self->state, 5);
-        func_02005088((int)&self->state,text,dst,entry->x,entry->y,12);
+        func_02005088(&self->state,text,dst,entry->x,entry->y,12);
         func_02001d98((state_02001d98_t *)&self->state,-1);
     }
     text = 0;
@@ -55,7 +55,7 @@ int func_ov006_021ca6f4(Self *self) {
     if (text) {
         func_02001d68(data_02104f4c.mode);
         func_02001d98((state_02001d98_t *)&self->state,5);
-        func_02005088((int)&self->state,text,dst,entry->x,entry->y,12);
+        func_02005088(&self->state,text,dst,entry->x,entry->y,12);
         func_02001d98((state_02001d98_t *)&self->state,-1);
     }
     if (entry->kind) {
@@ -73,7 +73,7 @@ int func_ov006_021ca6f4(Self *self) {
             int center = (self->width * 8) / 2 - length / 2;
             xpos = center + ((1 - count + i * 2) * 64) / 2;
             func_02001d98((state_02001d98_t *)&self->state,5);
-            func_02005088((int)&self->state,text,buttons,xpos,5,12);
+            func_02005088(&self->state,text,buttons,xpos,5,12);
             func_02001d98((state_02001d98_t *)&self->state,-1);
         }
     }

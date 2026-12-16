@@ -5,7 +5,7 @@ extern state_t data_02102c90[];
 extern char data_ov017_021b8a9c[],data_ov017_021b84d0[],data_ov017_021b84f0[];
 extern int data_020b4728[];
 extern void func_02001d0c(state_t *p,int a,int b);
-extern void func_02005088(int a0,int a1,int a2,int a3,int a4,int a5);
+extern void func_02005088(void *a0,int a1,int a2,int a3,int a4,int a5);
 extern int func_020054a4(int text,int size);
 extern void func_02005ee0(void);
 extern void *func_02006c0c(char *name,int heap,int flags);
@@ -37,7 +37,7 @@ int func_ov017_021b7740(State *p,int flags,int text) {
     vram=(char *)Vram_GetBankBaseCD()+0x57c0;
     func_02094504(0,(void *)vram,0x1c00);
     func_02001d0c(data_02102c90,28,8);
-    func_02005088((unsigned int)data_02102c90,text,(int)vram,2,2,12);
+    func_02005088(data_02102c90,text,(int)vram,2,2,12);
     version=1;
     if(flags&16) version++;
     OS_SPrintf(name1,data_ov017_021b84d0,version);
@@ -63,7 +63,7 @@ int func_ov017_021b7740(State *p,int flags,int text) {
         button=func_0202c0c0(31);
         width=func_020054a4(func_0202c0c0(31),12);
         width=(224-width)/2;
-        func_02005088((int)&data_02102c90[0].a,button,(int)vram,width+2,p->height,12);
+        func_02005088(data_02102c90,button,(int)vram,width+2,p->height,12);
         p->height+=12;
     }
     { int next,y,x;

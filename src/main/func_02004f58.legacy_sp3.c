@@ -9,9 +9,10 @@
  *
  * Sibling family: 3 main picks with same 6-arg wrapper shape.
  */
-extern int func_02003ac0(int x, int y, int z);
-extern int func_02004ef4(int a, int b, int c, int d, int e, int f, void *g);
+typedef void (*DrawGlyph)(int *, int, int, int, int, int);
+extern void func_02003ac0(int *, int, int, int, int, int);
+extern void func_02004ef4(void *, int, int, int, int, int, DrawGlyph);
 
-void func_02004f58(int a, int b, int c, int d, int e, int f) {
-    func_02004ef4(a, b, c, d, e, f, (void *)func_02003ac0);
+void func_02004f58(void *a, int b, int c, int d, int e, int f) {
+    func_02004ef4(a, b, c, d, e, f, func_02003ac0);
 }

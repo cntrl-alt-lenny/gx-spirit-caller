@@ -23,7 +23,6 @@ int func_ov002_02213b28(struct Input *self, struct Input *other) {
  int sideOffset, rowOffset;
  int ownrow;
  struct Table *initial;
- struct Player *players = (struct Player *)data_ov002_022cf16c;
  if(self->disabled) return 0;
  if(other==0) return 0;
  if(other->player==self->player) return 0;

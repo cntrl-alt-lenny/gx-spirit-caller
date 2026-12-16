@@ -22,7 +22,6 @@ int func_02044cb8(Record *rec) {
     unsigned int multiplier;
     unsigned int addend;
     int address;
-    unsigned int prefix;
     unsigned char flag;
     func_02044610(rec);
     func_0209bcdc();
@@ -30,6 +29,7 @@ int func_02044cb8(Record *rec) {
     if (func_0209bb60(time) != 0) return 0;
     seconds = func_0209bea0(date, time);
     if (seconds < 0) return 0;
+    /* The original adds the address of func_020930b0 to the time without calling it. */
     if (func_020931e8() != 0) seconds += (unsigned int)func_020930b0;
     multiplier = 0x5d588b65;
     addend = 0x269ec3;

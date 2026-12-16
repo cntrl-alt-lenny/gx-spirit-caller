@@ -32,7 +32,7 @@ int func_0203bdec(Obj *o) {
  u8 *p;
  unsigned int time;
  int i,j; Point *q; int base;
- Info *info; int mode; int n,offset,step;
+ Info *info; int mode; int n,step;
  e=func_020891fc(o->fac);
  if(e != 0) {
   raw=func_0203a84c(e->id);

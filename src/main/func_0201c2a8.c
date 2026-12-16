@@ -1,5 +1,5 @@
 typedef struct State {
-    int result;
+    void *result;
     int pad[2];
     unsigned int mode : 4;
     unsigned int rest : 28;
@@ -25,7 +25,7 @@ extern void func_0201a134(int x);
 extern void func_0201bddc(char *self);
 extern void func_0201c1e0(struct State *state);
 extern void func_0201c224(Object *obj, int kind);
-extern int func_ov000_021b3130(int a, int b, unsigned int kind, unsigned int mode);
+extern void *func_ov000_021b3130(int a, int b, int kind, int mode);
 
 void func_0201c2a8(Object *obj) {
     unsigned int events, kind;

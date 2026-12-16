@@ -1,12 +1,12 @@
-typedef struct { int x, y, z; } v3i_t;
+typedef struct Ov000V3 { int x, y, z; } Vec3;
 
 typedef struct {
-    v3i_t position;
-    v3i_t tangent;
+    Vec3 position;
+    Vec3 tangent;
     int duration;
 } Point;
 
-typedef struct {
+typedef struct Path {
     Point *points;
     int duration;
     int count;
@@ -14,18 +14,18 @@ typedef struct {
 
 /* The wrapper is defined as void, but this caller uses the quotient from func_0208bed8 in r0. */
 extern int func_0208bfa8(int a, int b);
-extern void func_ov000_021b3838(v3i_t *out, v3i_t *p0, v3i_t *m0,
-                                v3i_t *p1, v3i_t *m1, int t);
+extern void func_ov000_021b3838(Vec3 *out, const Vec3 *p0, const Vec3 *m0,
+                                const Vec3 *p1, const Vec3 *m1, int t);
 
 static inline int mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
-void func_ov000_021b3ac0(v3i_t *out, Path *path, int t) {
+void func_ov000_021b3ac0(Vec3 *out, const Path *path, int t) {
     int time = mul(t, path->duration);
     int elapsed = 0;
     int i = 0;
-    v3i_t start, end;
+    Vec3 start, end;
 
     while (elapsed + path->points[i].duration < time && i < 100) {
         elapsed += path->points[i].duration;

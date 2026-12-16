@@ -5,7 +5,7 @@ extern state_t data_02102c90[];
 extern char data_ov016_021bac38[],data_ov016_021b92c4[],data_ov016_021b92e4[];
 extern int data_020b4728[];
 extern void func_02001d0c(state_t *p,int a,int b);
-extern void func_02005088(int a0,int a1,int a2,int a3,int a4,int a5);
+extern void func_02005088(void *a0,int a1,int a2,int a3,int a4,int a5);
 extern int func_020054a4(int text,int size);
 extern void func_02005ee0(void);
 extern void *func_02006c0c(char *name,int heap,int flags);
@@ -37,7 +37,7 @@ int func_ov016_021b5544(State *p,int flags,int text) {
     vram=(int)Vram_GetBankBaseCD();
     func_02094504(0,(void *)(vram+0x1f00),0x3800);
     func_02001d0c(data_02102c90,28,16);
-    func_02005088((unsigned int)data_02102c90,text,(int)(vram+0x1f00),2,2,12);
+    func_02005088(data_02102c90,text,(int)(vram+0x1f00),2,2,12);
     version=1;
     if(flags&16) version++;
     OS_SPrintf(name1,data_ov016_021b92c4,version);
@@ -64,7 +64,7 @@ int func_ov016_021b5544(State *p,int flags,int text) {
         button=func_0202c0c0(31);
         width=func_020054a4(func_0202c0c0(31),12);
         width=(224-width)/2;
-        func_02005088((int)&data_02102c90[0].a,button,(int)(vram+0x1f00),width+2,p->height,12);
+        func_02005088(data_02102c90,button,(int)(vram+0x1f00),width+2,p->height,12);
         p->height+=12;
         break;
     }
@@ -75,11 +75,11 @@ int func_ov016_021b5544(State *p,int flags,int text) {
         button=func_0202c0c0(29);
         width=func_020054a4(func_0202c0c0(29),12);
         width=(112-width)/2;
-        func_02005088((int)(char *)data_02102c90,button,(int)(vram+0x1f00),width,p->height,12);
+        func_02005088(data_02102c90,button,(int)(vram+0x1f00),width,p->height,12);
         button=func_0202c0c0(30);
         width=func_020054a4(func_0202c0c0(30),12);
         width=(112-width)/2;
-        func_02005088((int)&data_02102c90[0].a,button,(int)(vram+0x1f00),width+112,p->height,12);
+        func_02005088(data_02102c90,button,(int)(vram+0x1f00),width+112,p->height,12);
         p->height+=12;
         break;
     }

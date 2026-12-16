@@ -15,7 +15,7 @@ extern int func_0208de4c(void);
 extern void func_02094504(int, int, int);
 extern void func_02001d0c(state_t *, int, int);
 extern int func_0202c0c0(int);
-extern void func_02004f58(int, int, int, int, int, int);
+extern void func_02004f58(void *, int, int, int, int, int);
 extern int OS_SPrintf(signed char *, const signed char *, ...);
 extern int func_020054a4(signed char *, int);
 
@@ -42,11 +42,11 @@ void func_ov014_021b3938(void *self, int which) {
     func_02094504(0, dest, 0xc80);
     func_02001d0c(data_02102c90, 0x14, 5);
     text = func_0202c0c0(message);
-    func_02004f58((unsigned int)data_02102c90, text, dest, 4, 4, 0xc);
+    func_02004f58(data_02102c90, text, dest, 4, 4, 0xc);
     OS_SPrintf(buf, fmt.text, value);
     x = func_020054a4(buf, 0xc);
     x = (0xa0 - x) / 2;
-    func_02004f58((int)data_02102c90, (int)buf, dest, x, 0x14, 0xc);
+    func_02004f58(data_02102c90, (int)buf, dest, x, 0x14, 0xc);
 }
 
 

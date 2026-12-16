@@ -1,6 +1,6 @@
 extern unsigned int func_0201ab44(void);
 
-void func_ov000_021b0f3c(unsigned int *value, int *code) {
+void func_ov000_021b0f3c(int *value, int *code, int *variant) {
     switch (*code) {
     case 0xf:
         *value = func_0201ab44() + 1;

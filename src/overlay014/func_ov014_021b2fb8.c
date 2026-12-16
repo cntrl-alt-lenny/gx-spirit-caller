@@ -13,7 +13,7 @@ extern int func_0208de4c(void);
 extern void func_02094504(int,int,int);
 extern void func_02001d0c(state_t *p,int a,int b);
 extern int func_0202c0c0(int);
-extern void func_02004f58(int a,int b,int c,int d,int e,int f);
+extern void func_02004f58(void *a,int b,int c,int d,int e,int f);
 extern int func_020054a4(char *,int);
 extern void func_02094550(int *src,int *dst,unsigned int count);
 extern void func_0201e7e0(void);
@@ -39,10 +39,10 @@ int func_ov014_021b2fb8(char *self) {
     func_02094504(0,base+0x280,0xc80);
     func_02001d0c(data_02102c90,20,5);
     text=func_0202c0c0(0x6a5);
-    func_02004f58((unsigned int)data_02102c90,text,base+0x280,4,4,12);
+    func_02004f58(data_02102c90,text,base+0x280,4,4,12);
     if(*(signed char *)(self+12)!=0){
         int x=func_020054a4(self+12,12);
-        func_02004f58((int)data_02102c90,(int)(self+12),base+0x280,(160-x)/2,20,12);
+        func_02004f58(data_02102c90,(int)(self+12),base+0x280,(160-x)/2,20,12);
     }
     { u16 n; int i,j; int p;
     p=func_0208e0a0()+0x1c2; n=120;

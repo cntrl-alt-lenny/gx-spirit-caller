@@ -1,8 +1,9 @@
-typedef struct {
+typedef struct Ov000V3 {
     int x, y, z;
 } Vec;
 
-extern Vec func_ov000_021b3ac0(void *path, int t);
+struct Path;
+extern void func_ov000_021b3ac0(Vec *out, const struct Path *path, int t);
 extern int func_0208bf3c(int x);
 
 static inline int square(int x) {
@@ -17,19 +18,19 @@ static inline int distance(const Vec *a, const Vec *b) {
     return func_0208bf3c(square(x) + square(y) + square(z));
 }
 
-int func_ov000_021b3ebc(void *path, short start, short end, short step) {
+int func_ov000_021b3ebc(const struct Path *path, short start, short end, short step) {
     int length = 0;
     Vec first, point, last;
     Vec prev;
 
-    first = func_ov000_021b3ac0(path, 0);
+    func_ov000_021b3ac0(&first, path, 0);
     prev.x = first.x;
     prev.y = first.y;
     prev.z = 0;
     for (start += step; end > start; start += step) {
         Vec next;
 
-        point = func_ov000_021b3ac0(path, start);
+        func_ov000_021b3ac0(&point, path, start);
         next.x = point.x;
         next.y = point.y;
         next.z = point.z;
@@ -37,6 +38,6 @@ int func_ov000_021b3ebc(void *path, short start, short end, short step) {
         prev.x = next.x;
         prev.y = next.y;
     }
-    last = func_ov000_021b3ac0(path, end);
+    func_ov000_021b3ac0(&last, path, end);
     return length + distance(&prev, &last);
 }
