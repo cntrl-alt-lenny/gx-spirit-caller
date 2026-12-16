@@ -18178,3 +18178,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0220a218	ov002	200	default	factory	parked	80	register-numbering-permutation-cascade	P-30	factory-1216-P12	
 0x0220a218	ov002	200	legacy	factory	parked	1.9	register-numbering-permutation-cascade	P-30	factory-1216-P12	
 0x0220a218	ov002	200	legacy_sp3	factory	parked	1.9	register-numbering-permutation-cascade	P-30	factory-1216-P12	
+0x02056c34	main	232	legacy_sp3	factory	shipped	100	n/a		factory-1216-P12	
+0x02056c34	main	232	default	factory	parked	70.7	unknown	UNCLASSIFIED:unknown	factory-1216-P12	
