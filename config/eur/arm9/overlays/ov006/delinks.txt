@@ -569,7 +569,7 @@ src/overlay006/func_ov006_021b70fc.s:
     complete
     .text start:0x021b70fc end:0x021b7240
 
-src/overlay006/func_ov006_021b7240.s:
+src/overlay006/func_ov006_021b7240.c:
     complete
     .text start:0x021b7240 end:0x021b75f0
 
