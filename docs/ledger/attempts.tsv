@@ -18176,3 +18176,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020ace14	main	116	default	factory	shipped	100	n/a		factory-1216-P4	
 0x020ace14	main	116	legacy	factory	parked	82.8	unknown	UNCLASSIFIED:unknown	factory-1216-P4	
 0x020ace14	main	116	legacy_sp3	factory	parked	82.8	unknown	UNCLASSIFIED:unknown	factory-1216-P4	
+0x021bad58	ov002	88	default	factory	shipped	100	n/a		factory-1216-P4	
+0x021bad58	ov002	88	legacy	factory	parked	63.6	unknown	UNCLASSIFIED:unknown	factory-1216-P4	
+0x021bad58	ov002	88	legacy_sp3	factory	parked	63.6	unknown	UNCLASSIFIED:unknown	factory-1216-P4	
