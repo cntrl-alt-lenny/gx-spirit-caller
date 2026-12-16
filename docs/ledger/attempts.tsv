@@ -18200,3 +18200,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b1388	ov005	480	default	factory	parked	98.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
 0x021b1388	ov005	480	legacy	factory	parked	7.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
 0x021b1388	ov005	480	legacy_sp3	factory	parked	7.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
+0x0207fda4	main	260	default	factory	parked	0	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P5	
+0x0207fda4	main	260	legacy	factory	parked	10.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P5	
+0x0207fda4	main	260	legacy_sp3	factory	parked	93.8	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P5	
