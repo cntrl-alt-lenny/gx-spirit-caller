@@ -17861,3 +17861,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02237704	ov002	236	default	saved-draft-resweep	shipped	100	n/a		factory-1216-sweep	
 0x021ef9c4	ov002	116	default	saved-draft-resweep	shipped	100	n/a		factory-1216-sweep	
 0x021f1fe8	ov002	128	default	saved-draft-resweep	shipped	100	n/a		factory-1216-sweep	
+0x020b31e4	main	480	default	factory	parked	5.8	asm-int	PROVISIONAL:inline-asm	factory-1216-bench	
+0x020b31e4	main	480	legacy	factory	parked	2.3	asm-int	PROVISIONAL:inline-asm	factory-1216-bench	
+0x020b31e4	main	480	legacy_sp3	factory	parked	1.4	asm-int	PROVISIONAL:inline-asm	factory-1216-bench	
