@@ -5,7 +5,7 @@ typedef struct { short x,y,w,h; int kind,normal,selected; } Item;
 typedef struct { Obj *obj; char pad[0x3c]; int mode; char pad44[0xc]; int player,selection; char pad58[0x20]; int f78; char pad7c[0x24]; Slot slots[5]; } Context;
 extern Item data_ov006_021cce08[],data_ov006_021ccb88[],data_ov006_021cd088[],data_ov006_021cd308[],data_ov006_021cd808[],data_ov006_021cda88[],data_ov006_021cd588[];
 extern char data_ov006_0224f448[],data_ov006_0225de70[];
-extern struct { char pad[0x18]; int mode; } data_ov000_021b1d4c;
+extern struct { char pad[0x18]; int mode; } data_ov005_021b1d4c;
 extern int func_02021660(Obj *,int,int);
 extern void func_020216b0(void *,int,int);
 extern int func_0202bbdc(int);
@@ -55,7 +55,7 @@ int func_ov006_021bc45c(Context *ctx,int a,int b,int c,int d) {
   }
   if(i==ctx->selection) style=item->selected;
   else if(slot->active) {
-   if((data_ov000_021b1d4c.mode==1 && i==21) || (data_ov000_021b1d4c.mode==2 && i==19) || (data_ov000_021b1d4c.mode==3 && i==20)) style=item->selected;
+   if((data_ov005_021b1d4c.mode==1 && i==21) || (data_ov005_021b1d4c.mode==2 && i==19) || (data_ov005_021b1d4c.mode==3 && i==20)) style=item->selected;
    else style=item->normal;
   } else style=item->normal;
   if(i>=26 && i<=29 && flags!=0) {

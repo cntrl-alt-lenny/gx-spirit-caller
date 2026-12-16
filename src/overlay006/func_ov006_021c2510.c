@@ -14,7 +14,7 @@ typedef struct {
 typedef State Ov006GuardS;
 typedef State List;
 extern unsigned short data_02104bac[];
-extern int data_ov000_021b1d4c[];
+extern int data_ov005_021b1d4c[];
 extern char data_ov006_0224f448[];
 extern int data_ov006_0225e068[];
 extern short data_ov006_021cde2c[][2];
@@ -48,7 +48,7 @@ int func_ov006_021c2510(State *self) {
     int keys=data_02104bac[0x2a];
     int repeat=data_02104bac[0x2b];
     int refresh=0, redraw=0;
-    scroll=data_ov000_021b1d4c;
+    scroll=data_ov005_021b1d4c;
     char *base=data_ov006_0224f448;
     int *dialog=data_ov006_0225e068;
     self->hover=-1;
