@@ -9346,7 +9346,7 @@ src/main/func_02051384.c:
     complete
     .text start:0x02051384 end:0x0205142c
 
-src/main/func_0205142c.s:
+src/main/func_0205142c.legacy_sp3.c:
     complete
     .text start:0x0205142c end:0x02051618
 
