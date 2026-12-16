@@ -18128,3 +18128,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0209ab74	main	576	default	factory	parked	29.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P3	
 0x0209ab74	main	576	legacy	factory	parked	76.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P3	
 0x0209ab74	main	576	legacy_sp3	factory	parked	60.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P3	
+0x02023274	main	516	default	factory	parked	97.7	structural	PROVISIONAL:structural	factory-1216-P3	
+0x02023274	main	516	legacy	factory	parked	38.5	structural	PROVISIONAL:structural	factory-1216-P3	
+0x02023274	main	516	legacy_sp3	factory	parked	39.5	structural	PROVISIONAL:structural	factory-1216-P3	
