@@ -5,7 +5,7 @@ typedef struct { char pad[0x44]; int action, selected, index, active, f54; Hit s
 typedef struct { char pad[0x54]; unsigned short pressed, held; } Keys;
 typedef struct { int a, scroll, max, d, pos, e, busy; } Global;
 extern Keys data_02104bac;
-extern Global data_ov000_021b1d4c;
+extern Global data_ov005_021b1d4c;
 extern int data_ov006_0225deb4[];
 extern void func_02006110(int *, int *);
 extern unsigned int func_02006164(void);
@@ -39,7 +39,7 @@ int func_ov006_021c53bc(Self *obj) {
     int pressed = data_02104bac.pressed, held = data_02104bac.held;
     int x, y, same;
     Hit hit;
-    Global *g = &data_ov000_021b1d4c;
+    Global *g = &data_ov005_021b1d4c;
     int changed = 0;
     Row *row;
     Row previous;

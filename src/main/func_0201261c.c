@@ -19,7 +19,7 @@ extern char data_02104cb0[][0x1a], data_02104c7a[][0x1a];
 extern int data_02104cec[],data_02104c68[];
 extern u8 data_02105a4c[];
 extern u16 data_0210594c[];
-extern char data_02105989[],data_ov000_021b4028[],data_ov000_021b2e58[];
+extern char data_02105989[],func_ov010_021b4028[],func_ov006_021b2e58[];
 extern int func_ov004_021cb518(void),func_ov004_021d6ed0(void),func_ov003_021ca1fc(void),func_ov002_0229ad88(void);
 extern int func_02034784(void),func_020347b8(void),func_020117dc(void),func_02000ef8(void);
 extern void func_020071a4(int,int,int);
@@ -114,7 +114,7 @@ int func_0201261c(void) {
     else func_020071a4(4,1,(int)func_ov004_021d6ed0);
     return 0;
    }
-   if (data_021040ac.b88==3) { func_020071a4(5,10,(int)data_ov000_021b4028); return 0; }
+   if (data_021040ac.b88==3) { func_020071a4(5,10,(int)func_ov010_021b4028); return 0; }
    if (data_02104c68[1-data_021040ac.c3c]!=0) func_0201ac84(data_02104c68[1-data_021040ac.c3c]);
    func_02019594(data_021040ac.b9c-1);
    if (func_02000ef8()!=0) return 0; else return 1;
@@ -123,7 +123,7 @@ int func_0201261c(void) {
   if (data_021040ac.b90>=3 || data_021040ac.bb4==0) data_021040ac.b88=2;
   data_021040ac.ba0++; return 0;
  case 4:
-  func_020071a4(5,6,(int)data_ov000_021b2e58); data_021040ac.ba0++; return 0;
+  func_020071a4(5,6,(int)func_ov006_021b2e58); data_021040ac.ba0++; return 0;
  case 5:
   data_021040ac.ba0=1;
   if (func_02034784()!=0) {

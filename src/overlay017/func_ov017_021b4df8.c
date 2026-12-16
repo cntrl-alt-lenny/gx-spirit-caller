@@ -12,7 +12,7 @@ typedef struct {
     char pad8[0xa70];
     Entry records[256];
 } Settings;
-extern Other data_ov000_021b1d4c;
+extern Other data_ov005_021b1d4c;
 extern int data_ov017_021b8570;
 extern Settings data_02104f4c;
 extern Record data_ov017_021b816c;
@@ -25,7 +25,7 @@ extern void func_ov017_021b44d4(int x, int flags, int code, int pal, int width);
 int func_ov017_021b4df8(State *s) {
     Record *button;
     int hit, pal, y, i;
-    Other *other = &data_ov000_021b1d4c;
+    Other *other = &data_ov005_021b1d4c;
     int draw = (int)&data_ov017_021b8570;
     if (s->count > 5) {
         pal = 0; if (other->mode == 2) pal = 1;
