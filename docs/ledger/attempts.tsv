@@ -18170,3 +18170,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021adbbc	ov008	136	legacy	factory	parked	0	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P11	
 0x021adbbc	ov008	136	legacy_sp3	factory	parked	0	reg-alloc	PROVISIONAL:register-allocation	factory-1216-P11	
 0x021af750	ov005	292	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1216-P11	
+0x0200ac60	main	172	default	factory	parked	99.9	structural	PROVISIONAL:structural	factory-1216-P11	
+0x0200ac60	main	172	legacy	factory	parked	72.1	structural	PROVISIONAL:structural	factory-1216-P11	
+0x0200ac60	main	172	legacy_sp3	factory	parked	88.4	structural	PROVISIONAL:structural	factory-1216-P11	
