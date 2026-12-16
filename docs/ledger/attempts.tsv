@@ -18148,3 +18148,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02046094	main	360	default	factory	parked	71.1	structural	PROVISIONAL:structural	factory-1216-P6	
 0x02046094	main	360	legacy	factory	parked	8.2	structural	PROVISIONAL:structural	factory-1216-P6	
 0x02046094	main	360	legacy_sp3	factory	parked	99.9	structural	PROVISIONAL:structural	factory-1216-P6	
+0x02264b84	ov002	352	default	factory	parked	99.9	structural	PROVISIONAL:structural	factory-1216-P6	
+0x02264b84	ov002	352	legacy	factory	parked	2.2	structural	PROVISIONAL:structural	factory-1216-P6	
+0x02264b84	ov002	352	legacy_sp3	factory	parked	2.2	structural	PROVISIONAL:structural	factory-1216-P6	
