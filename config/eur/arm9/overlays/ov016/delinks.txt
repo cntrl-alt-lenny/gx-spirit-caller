@@ -107,7 +107,7 @@ src/overlay016/func_ov016_021b35dc.c:
     complete
     .text start:0x021b35dc end:0x021b3650
 
-src/overlay016/func_ov016_021b3650.s:
+src/overlay016/func_ov016_021b3650.c:
     complete
     .text start:0x021b3650 end:0x021b398c
 
@@ -317,7 +317,7 @@ src/overlay016/func_ov016_021b82e4.c:
     complete
     .text start:0x021b82e4 end:0x021b83a0
 
-src/overlay016/func_ov016_021b83a0.s:
+src/overlay016/func_ov016_021b83a0.c:
     complete
     .text start:0x021b83a0 end:0x021b8774
 

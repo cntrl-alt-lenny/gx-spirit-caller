@@ -426,7 +426,7 @@ src/overlay011/func_ov011_021cd700.c:
     complete
     .text start:0x021cd700 end:0x021cd754
 
-src/overlay011/func_ov011_021cd754.s:
+src/overlay011/func_ov011_021cd754.c:
     complete
     .text start:0x021cd754 end:0x021cd940
 
@@ -478,7 +478,7 @@ src/overlay011/func_ov011_021cdc68.s:
     complete
     .text start:0x021cdc68 end:0x021ce190
 
-src/overlay011/func_ov011_021ce190.s:
+src/overlay011/func_ov011_021ce190.c:
     complete
     .text start:0x021ce190 end:0x021ce324
 
