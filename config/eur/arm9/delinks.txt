@@ -17742,7 +17742,7 @@ src/main/func_020967bc.legacy.c:
     complete
     .text start:0x020967bc end:0x02096848
 
-src/main/func_02096848.s:
+src/main/func_02096848.legacy.c:
     complete
     .text start:0x02096848 end:0x02096c08
 
