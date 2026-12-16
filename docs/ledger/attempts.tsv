@@ -18102,3 +18102,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020ad96c	main	920	default	factory	parked	99.6	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P2	
 0x020ad96c	main	920	legacy	factory	parked	1.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P2	
 0x020ad96c	main	920	legacy_sp3	factory	parked	1.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P2	
+0x02218fa8	ov002	1312	default	factory	shipped	100	n/a		factory-1216-P2	
+0x02218fa8	ov002	1312	legacy_sp3	factory	parked	7.6	unknown	UNCLASSIFIED:unknown	factory-1216-P2	
+0x02218fa8	ov002	1312	legacy	factory	parked	1.1	unknown	UNCLASSIFIED:unknown	factory-1216-P2	
