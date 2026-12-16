@@ -19743,3 +19743,12 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02027048	main	136	legacy_sp3	factory	shipped	100	n/a		factory-1216-P9	
 0x02027048	main	136	default	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1216-P9	
 0x02027048	main	136	legacy	factory	parked	17.1	unknown	UNCLASSIFIED:unknown	factory-1216-P9	
+0x021c4c9c	ov002	12972	default	factory	parked	99.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P10	
+0x021c4c9c	ov002	12972	legacy	factory	parked	0.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P10	
+0x021c4c9c	ov002	12972	legacy_sp3	factory	parked	0.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P10	
+0x021b6898	ov006	560	default	factory	parked	92.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P11	
+0x021b6898	ov006	560	legacy	factory	parked	4	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P11	
+0x021b6898	ov006	560	legacy_sp3	factory	parked	4	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P11	
+0x02276bb8	ov002	4756	default	factory	parked	99.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
+0x02276bb8	ov002	4756	legacy	factory	parked	4.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
+0x02276bb8	ov002	4756	legacy_sp3	factory	parked	12.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P14	
