@@ -18127,3 +18127,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02080d38	main	520	default	factory	parked	55.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P1	
 0x02080d38	main	520	legacy	factory	parked	4.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P1	
 0x02080d38	main	520	legacy_sp3	factory	parked	8.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P1	
+0x0201c2a8	main	496	default	factory	shipped	100	n/a		factory-1216-P1	
