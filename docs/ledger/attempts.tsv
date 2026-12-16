@@ -18170,3 +18170,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020ac37c	main	224	default	factory	parked	94.6	structural	PROVISIONAL:structural	factory-1216-P4	
 0x020ac37c	main	224	legacy	factory	parked	50	structural	PROVISIONAL:structural	factory-1216-P4	
 0x020ac37c	main	224	legacy_sp3	factory	parked	50.9	structural	PROVISIONAL:structural	factory-1216-P4	
+0x0209226c	main	108	default	factory	parked	88.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P4	
+0x0209226c	main	108	legacy	factory	parked	85.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P4	
+0x0209226c	main	108	legacy_sp3	factory	parked	85.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P4	
