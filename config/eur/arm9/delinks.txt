@@ -8529,7 +8529,7 @@ src/main/func_020459c4.c:
     complete
     .text start:0x020459c4 end:0x020459f0
 
-src/main/func_020459f0.s:
+src/main/func_020459f0.legacy_sp3.c:
     complete
     .text start:0x020459f0 end:0x02045b1c
 
