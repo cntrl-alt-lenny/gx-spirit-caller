@@ -19763,3 +19763,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021ad660	ov000	636	default	factory	shipped	100	n/a		factory-1216-O8	
 0x021ad660	ov000	636	legacy_sp3	factory	parked	3.8	unknown	UNCLASSIFIED:unknown	factory-1216-O8	
 0x020a037c	main	636	legacy	factory	shipped	100	n/a		factory-1216-O8	
+0x0201ff98	main	320	default	factory	parked	97.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O8	
+0x0201ff98	main	320	legacy	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O8	
+0x0201ff98	main	320	legacy_sp3	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O8	
