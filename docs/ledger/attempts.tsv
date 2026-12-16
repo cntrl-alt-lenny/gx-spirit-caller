@@ -18159,3 +18159,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021bcedc	ov006	2016	default	factory	shipped	100	n/a		factory-1216-P5	
 0x021bcedc	ov006	2016	legacy_sp3	factory	parked	1.5	unknown	UNCLASSIFIED:unknown	factory-1216-P5	
 0x021bcedc	ov006	2016	legacy	factory	parked	1.5	unknown	UNCLASSIFIED:unknown	factory-1216-P5	
+0x022af304	ov002	2184	default	factory	parked	96.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
+0x022af304	ov002	2184	legacy	factory	parked	4.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
+0x022af304	ov002	2184	legacy_sp3	factory	parked	4.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P5	
