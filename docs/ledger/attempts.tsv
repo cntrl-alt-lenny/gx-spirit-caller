@@ -18171,3 +18171,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02284b3c	ov002	3656	default	factory	parked	98.8	register-numbering-permutation-cascade	P-30	factory-1216-P9	
 0x02284b3c	ov002	3656	legacy	factory	parked	0.4	register-numbering-permutation-cascade	P-30	factory-1216-P9	
 0x02284b3c	ov002	3656	legacy_sp3	factory	parked	0.9	register-numbering-permutation-cascade	P-30	factory-1216-P9	
+0x02021b38	main	116	default	factory	parked	93.1	structural	PROVISIONAL:structural	factory-1216-P9	
+0x02021b38	main	116	legacy	factory	parked	0	structural	PROVISIONAL:structural	factory-1216-P9	
+0x02021b38	main	116	legacy_sp3	factory	parked	0	structural	PROVISIONAL:structural	factory-1216-P9	
