@@ -9021,7 +9021,7 @@ src/main/func_0204a024.legacy_sp3.c:
     complete
     .text start:0x0204a024 end:0x0204a174
 
-src/main/func_0204a174.s:
+src/main/func_0204a174.legacy_sp3.c:
     complete
     .text start:0x0204a174 end:0x0204a2ec
 src/main/func_0204a2ec.legacy_sp3.c:
