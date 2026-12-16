@@ -1253,7 +1253,7 @@ src/overlay006/func_ov006_021c2280.s:
     complete
     .text start:0x021c2280 end:0x021c2510
 
-src/overlay006/func_ov006_021c2510.s:
+src/overlay006/func_ov006_021c2510.c:
     complete
     .text start:0x021c2510 end:0x021c2f34
 
