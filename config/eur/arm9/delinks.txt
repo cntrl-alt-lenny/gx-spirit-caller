@@ -598,7 +598,7 @@ src/main/func_02001ef4.c:
     complete
     .text start:0x02001ef4 end:0x02001f18
 
-src/main/func_02001f18.s:
+src/main/func_02001f18.c:
     complete
     .text start:0x02001f18 end:0x02002200
 
