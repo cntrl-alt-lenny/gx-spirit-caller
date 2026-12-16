@@ -10439,7 +10439,7 @@ src/main/func_0205be60.c:
     complete
     .text start:0x0205be60 end:0x0205bf18
 
-src/main/func_0205bf18.s:
+src/main/func_0205bf18.legacy_sp3.c:
     complete
     .text start:0x0205bf18 end:0x0205c258
 
