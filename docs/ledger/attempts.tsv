@@ -18157,3 +18157,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02056d1c	main	2580	legacy_sp3	factory	shipped	100	n/a		factory-1216-P13	
 0x02056d1c	main	2580	default	factory	parked	7	unknown	UNCLASSIFIED:unknown	factory-1216-P13	
 0x02056d1c	main	2580	legacy	factory	parked	4.3	unknown	UNCLASSIFIED:unknown	factory-1216-P13	
+0x02007278	main	3092	default	factory	parked	98.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
+0x02007278	main	3092	legacy	factory	parked	0.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
+0x02007278	main	3092	legacy_sp3	factory	parked	0.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-P13	
