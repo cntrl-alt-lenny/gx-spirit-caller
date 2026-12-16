@@ -19140,7 +19140,7 @@ src/main/func_020a4180.legacy.c:
 src/main/func_020a41f8.s:
     complete
     .text start:0x020a41f8 end:0x020a4a94
-src/main/func_020a4a94.s:
+src/main/func_020a4a94.legacy.c:
     complete
     .text start:0x020a4a94 end:0x020a4b6c
 
