@@ -18184,3 +18184,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02023478	main	128	default	factory	parked	40.6	push-vs-subsp-alignment-padding	PROVISIONAL:push-vs-subsp-alignment-padding	factory-1216-P5	
 0x02023478	main	128	legacy	factory	parked	69.7	push-vs-subsp-alignment-padding	PROVISIONAL:push-vs-subsp-alignment-padding	factory-1216-P5	
 0x02023478	main	128	legacy_sp3	factory	parked	87.5	push-vs-subsp-alignment-padding	PROVISIONAL:push-vs-subsp-alignment-padding	factory-1216-P5	
+0x020059b0	main	176	default	factory	shipped	100	n/a		factory-1216-P5	

@@ -792,7 +792,7 @@ src/main/func_0200592c.c:
     complete
     .text start:0x0200592c end:0x020059b0
 
-src/main/func_020059b0.s:
+src/main/func_020059b0.c:
     complete
     .text start:0x020059b0 end:0x02005a60
 
