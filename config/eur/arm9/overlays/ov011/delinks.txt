@@ -304,7 +304,7 @@ src/overlay011/func_ov011_021cc5c4.c:
     complete
     .text start:0x021cc5c4 end:0x021cc664
 
-src/overlay011/func_ov011_021cc664.s:
+src/overlay011/func_ov011_021cc664.c:
     complete
     .text start:0x021cc664 end:0x021cc7a0
 
