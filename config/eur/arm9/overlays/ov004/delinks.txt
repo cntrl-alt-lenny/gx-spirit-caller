@@ -240,7 +240,7 @@ src/overlay004/func_ov004_021cedf8.c:
     complete
     .text start:0x021cedf8 end:0x021cf070
 
-src/overlay004/func_ov004_021cf070.s:
+src/overlay004/func_ov004_021cf070.c:
     complete
     .text start:0x021cf070 end:0x021cf3a8
 
