@@ -6274,7 +6274,7 @@ src/main/func_02032d58.c:
 
 
 
-src/main/func_02032d70.s:
+src/main/func_02032d70.c:
     complete
     .text start:0x02032d70 end:0x02032e38
 
