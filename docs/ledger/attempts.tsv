@@ -18094,3 +18094,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02213b28	ov002	1140	legacy	factory	parked	0.6	unknown	UNCLASSIFIED:unknown	factory-1216-P11	
 0x021c1d74	ov006	1000	default	factory	shipped	100	n/a		factory-1216-P11	
 0x02096848	main	960	legacy	factory	shipped	100	n/a		factory-1216-P11	
+0x021c7964	ov006	932	default	factory	parked	95.7	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P11	
+0x021c7964	ov006	932	legacy	factory	parked	9.4	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P11	
+0x021c7964	ov006	932	legacy_sp3	factory	parked	11.6	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-P11	
