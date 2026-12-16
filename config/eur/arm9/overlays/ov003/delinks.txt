@@ -99,7 +99,7 @@ src/overlay003/func_ov003_021cd7dc.s:
     complete
     .text start:0x021cd7dc end:0x021ce4e4
 
-src/overlay003/func_ov003_021ce4e4.s:
+src/overlay003/func_ov003_021ce4e4.c:
     complete
     .text start:0x021ce4e4 end:0x021ceb84
 
