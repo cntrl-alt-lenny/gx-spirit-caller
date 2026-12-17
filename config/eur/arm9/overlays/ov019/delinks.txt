@@ -37,7 +37,7 @@ src/overlay019/func_ov019_021b2938.c:
     complete
     .text start:0x021b2938 end:0x021b2a48
 
-src/overlay019/func_ov019_021b2a48.s:
+src/overlay019/func_ov019_021b2a48.c:
     complete
     .text start:0x021b2a48 end:0x021b2ae0
 

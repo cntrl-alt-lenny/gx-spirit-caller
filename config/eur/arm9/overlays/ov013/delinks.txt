@@ -49,7 +49,7 @@ src/overlay013/Ov013_SetPage.c:
 src/overlay013/func_ov013_021ca70c.c:
     complete
     .text start:0x021ca70c end:0x021ca7cc
-src/overlay013/func_ov013_021ca7cc.s:
+src/overlay013/func_ov013_021ca7cc.c:
     complete
     .text start:0x021ca7cc end:0x021cb644
 
