@@ -1,0 +1,59 @@
+typedef unsigned short u16;
+typedef struct { u16 x, y; unsigned char width, height; u16 cellW, cellH; } Ov016Rect;
+typedef struct { int mode, f4, f8, fc, f10, f14, zoneState, tick; } Ov005CardListAnim;
+typedef struct { int a, b, count, first, cursor; } Ov016List;
+struct Mode { unsigned int pad; unsigned int mode : 3; unsigned int other : 29; };
+extern int func_ov016_021b8040(void *arg);
+extern int func_ov016_021b287c(Ov016Rect *rect);
+extern void func_ov016_021b3594(void *a0, int a1, int a2, Ov016Rect *a3, int a4, int a5);
+extern void func_ov016_021b3560(void *a0, int a1, int a2, u16 a3, int A, int B, int C);
+extern void func_ov016_021b2a8c(int x, int y, u16 tile, int palette, int width);
+extern void func_ov016_021b6074(int x, int y, int palette, int tile);
+extern int func_ov005_021aaea8(void *o);
+extern char data_ov016_021bb2c4[];
+extern Ov005CardListAnim data_ov005_021b1d4c;
+extern char data_ov016_021bab44[];
+extern Ov016Rect data_ov016_021b9374, data_ov016_021b937e;
+extern int data_ov016_021bac38[];
+extern struct Mode data_02104f4c;
+static inline int isActive(Ov016Rect *rect) {
+    int on = 0;
+    if (func_ov016_021b287c(rect)) on = data_ov016_021bac38[2] == 0 ? 1 : on;
+    return on;
+}
+int func_ov016_021b6350(Ov016List *p) {
+    Ov005CardListAnim *state = &data_ov005_021b1d4c;
+    Ov016Rect *rect;
+    int on;
+    int y, textY;
+    int i;
+    func_ov016_021b8040(data_ov016_021bb2c4);
+    rect = &data_ov016_021b9374;
+    func_ov016_021b3594(data_ov016_021bab44, 14, isActive(rect), rect, -1, -1);
+    rect = &data_ov016_021b937e;
+    func_ov016_021b3594(data_ov016_021bab44, data_02104f4c.mode + 21, isActive(rect), rect, -1, -1);
+    if (p->count > 6) {
+        on = 0;
+        if (state->zoneState == 2) on = 1;
+        func_ov016_021b3560(data_ov016_021bab44, 2, on, 232, 8, 2, 1);
+        on = 0;
+        if (state->zoneState == 3) on = 1;
+        func_ov016_021b3560(data_ov016_021bab44, 3, on, 232, 131, 2, 1);
+        on = 0;
+        if (state->zoneState == 1) on = 1;
+        func_ov016_021b3560(data_ov016_021bab44, 4, on, 232, func_ov005_021aaea8(state), 2, 1);
+    }
+    func_ov016_021b3560(data_ov016_021bab44, 0, -1, 132, p->cursor * 24 + 8, 2, 1);
+    for (i = 0, y = 13, textY = 12; i < (p->count > 6 ? 6 : p->count); i++) {
+        func_ov016_021b2a8c(21, y, (p->first + i) % 8 * 12 + 636, 5, 160);
+        func_ov016_021b3560(data_ov016_021bab44, 7, 0, 211, y, 2, 0);
+        func_ov016_021b6074(211, textY, 2, (p->first + i) % 8 * 3 + 2);
+        func_ov016_021b3560(data_ov016_021bab44, 6, 0, 185, y, 2, 0);
+        func_ov016_021b6074(185, textY, 2, (p->first + i) % 8 * 3 + 1);
+        func_ov016_021b3560(data_ov016_021bab44, 5, 0, 159, y, 2, 0);
+        func_ov016_021b6074(159, textY, 2, (p->first + i) % 8 * 3);
+        y += 24;
+        textY += 24;
+    }
+    return 1;
+}
