@@ -634,7 +634,7 @@ src/main/func_020037d0.c:
     complete
     .text start:0x020037d0 end:0x020038c0
 
-src/main/func_020038c0.s:
+src/main/func_020038c0.c:
     complete
     .text start:0x020038c0 end:0x02003a4c
 
