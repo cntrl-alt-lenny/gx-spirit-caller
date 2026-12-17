@@ -19789,3 +19789,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02074194	main	700	default	factory	parked	4.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O1	
 0x02074194	main	700	legacy	factory	parked	84.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O1	
 0x02074194	main	700	legacy_sp3	factory	parked	44.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O1	
+0x022ac67c	ov002	628	default	factory	parked	80.9	register-numbering-permutation-cascade	P-30	factory-1216-O1	
+0x022ac67c	ov002	628	legacy	factory	parked	6.5	register-numbering-permutation-cascade	P-30	factory-1216-O1	
+0x022ac67c	ov002	628	legacy_sp3	factory	parked	6.6	register-numbering-permutation-cascade	P-30	factory-1216-O1	
