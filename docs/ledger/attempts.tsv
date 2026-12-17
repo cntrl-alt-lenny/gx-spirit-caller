@@ -19796,3 +19796,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021bf5e4	ov006	608	legacy	factory	parked	6.2	register-numbering-permutation-cascade	P-30	factory-1216-O10	
 0x021bf5e4	ov006	608	legacy_sp3	factory	parked	35.5	register-numbering-permutation-cascade	P-30	factory-1216-O10	
 0x02098478	main	416	legacy	factory	shipped	100	n/a		factory-1216-O10	
+0x02002c3c	main	960	default	factory	shipped	100	n/a		factory-1216-O10	
