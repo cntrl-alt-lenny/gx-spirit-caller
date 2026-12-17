@@ -19845,3 +19845,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0204757c	main	648	default	factory	parked	88.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O4	
 0x0204757c	main	648	legacy	factory	parked	74.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O4	
 0x0204757c	main	648	legacy_sp3	factory	parked	92.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O4	
+0x021c2280	ov006	656	default	factory	parked	92.1	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O4	
+0x021c2280	ov006	656	legacy	factory	parked	1.2	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O4	
+0x021c2280	ov006	656	legacy_sp3	factory	parked	1.2	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O4	
