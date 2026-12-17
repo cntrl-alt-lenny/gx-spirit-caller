@@ -19813,3 +19813,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x01ff8400	itcm	20	legacy	factory	parked	40	asm-int	PROVISIONAL:inline-asm	factory-1216-O8	
 0x01ff8400	itcm	20	legacy_sp3	factory	parked	40	asm-int	PROVISIONAL:inline-asm	factory-1216-O8	
 0x02074194	main	700	legacy	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1217-O8	
+0x022ac67c	ov002	628	default	factory	parked	80.9	register-numbering-permutation-cascade	P-30	factory-1217-O8	
+0x022ac67c	ov002	628	legacy	factory	parked	8.3	register-numbering-permutation-cascade	P-30	factory-1217-O8	
+0x022ac67c	ov002	628	legacy_sp3	factory	parked	7.8	register-numbering-permutation-cascade	P-30	factory-1217-O8	
