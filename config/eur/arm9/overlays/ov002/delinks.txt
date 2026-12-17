@@ -13448,7 +13448,7 @@ src/overlay002/func_ov002_022aa338.c:
 src/overlay002/func_ov002_022aa7b8.c:
     complete
     .text start:0x022aa7b8 end:0x022aab4c
-src/overlay002/func_ov002_022aab4c.s:
+src/overlay002/func_ov002_022aab4c.c:
     complete
     .text start:0x022aab4c end:0x022aacbc
 libs/nitro/func_ov002_022aacbc.legacy.c:
