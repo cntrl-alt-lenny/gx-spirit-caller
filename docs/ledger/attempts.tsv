@@ -19787,3 +19787,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0209226c	main	108	default	factory	parked	88.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
 0x0209226c	main	108	legacy	factory	parked	85.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
 0x0209226c	main	108	legacy_sp3	factory	parked	85.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
+0x022470c4	ov002	1452	default	factory	parked	89.8	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O2	
+0x022470c4	ov002	1452	legacy	factory	parked	5.9	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O2	
+0x022470c4	ov002	1452	legacy_sp3	factory	parked	24.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O2	
