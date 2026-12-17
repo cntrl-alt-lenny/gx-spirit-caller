@@ -19784,3 +19784,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02012cc8	main	3056	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1216-O2	
 0x021d1b08	ov004	2584	default	factory	shipped	100	n/a		factory-1216-O2	
 0x022b1570	ov002	816	default	factory	shipped	100	n/a		factory-1216-O2	
+0x0209226c	main	108	default	factory	parked	88.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
+0x0209226c	main	108	legacy	factory	parked	85.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
+0x0209226c	main	108	legacy_sp3	factory	parked	85.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
