@@ -19798,3 +19798,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020830ac	main	1644	legacy_sp3	factory	parked	77.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O7	
 0x021b44dc	ov000	636	default	factory	shipped	100	n/a		factory-1216-O7	
 0x021d06ac	ov004	2028	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1216-O7	
+0x02094688	main	304	default	factory	parked	64.5	asm-int	PROVISIONAL:inline-asm	factory-1216-O7	
+0x02094688	main	304	legacy	factory	parked	11.8	asm-int	PROVISIONAL:inline-asm	factory-1216-O7	
+0x02094688	main	304	legacy_sp3	factory	parked	11.8	asm-int	PROVISIONAL:inline-asm	factory-1216-O7	
