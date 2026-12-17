@@ -19830,3 +19830,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x022b1bac	ov002	1180	default	factory	parked	98.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O3	
 0x022b1bac	ov002	1180	legacy	factory	parked	23.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O3	
 0x022b1bac	ov002	1180	legacy_sp3	factory	parked	5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O3	
+0x021d3390	ov004	488	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1217-O3	
+0x021d3390	ov004	488	legacy	factory	parked	2.3	unknown	UNCLASSIFIED:unknown	factory-1217-O3	
