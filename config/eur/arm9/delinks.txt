@@ -14558,7 +14558,7 @@ src/main/func_02080cdc.legacy_sp3.c:
     complete
     .text start:0x02080cdc end:0x02080d38
 
-src/main/func_02080d38.s:
+src/main/func_02080d38.legacy_sp3.c:
     complete
     .text start:0x02080d38 end:0x02080f40
 
