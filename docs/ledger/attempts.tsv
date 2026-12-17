@@ -19825,3 +19825,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0209d4ec	main	112	default	factory	parked	25	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O2	
 0x0209d4ec	main	112	legacy	factory	parked	92.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O2	
 0x0209d4ec	main	112	legacy_sp3	factory	parked	25	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O2	
+0x021b9368	ov002	276	default	factory	parked	46.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O2	
+0x021b9368	ov002	276	legacy	factory	parked	75.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O2	
+0x021b9368	ov002	276	legacy_sp3	factory	parked	95.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O2	
