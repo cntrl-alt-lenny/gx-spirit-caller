@@ -68,7 +68,7 @@ src/overlay020/func_ov020_021aae64.c:
     complete
     .text start:0x021aae64 end:0x021aaeac
 
-src/overlay020/func_ov020_021aaeac.s:
+src/overlay020/func_ov020_021aaeac.c:
     complete
     .text start:0x021aaeac end:0x021ab06c
 
@@ -168,7 +168,7 @@ src/overlay020/func_ov020_021ac4fc.c:
     complete
     .text start:0x021ac4fc end:0x021ac71c
 
-src/overlay020/func_ov020_021ac71c.s:
+src/overlay020/func_ov020_021ac71c.c:
     complete
     .text start:0x021ac71c end:0x021ad780
 

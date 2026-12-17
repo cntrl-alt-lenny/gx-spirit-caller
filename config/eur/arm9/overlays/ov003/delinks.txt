@@ -29,7 +29,7 @@ libs/nitro/func_ov003_021ca2b4.legacy.c:
 src/overlay003/func_ov003_021ca2b8.c:
     complete
     .text start:0x021ca2b8 end:0x021ca2bc
-src/overlay003/func_ov003_021ca2bc.s:
+src/overlay003/func_ov003_021ca2bc.c:
     complete
     .text start:0x021ca2bc end:0x021cbb78
 
@@ -95,7 +95,7 @@ src/overlay003/func_ov003_021cd628.c:
     complete
     .text start:0x021cd628 end:0x021cd7dc
 
-src/overlay003/func_ov003_021cd7dc.s:
+src/overlay003/func_ov003_021cd7dc.c:
     complete
     .text start:0x021cd7dc end:0x021ce4e4
 

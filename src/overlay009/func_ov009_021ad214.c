@@ -1,6 +1,6 @@
 extern unsigned char data_021040ac[];
 
-void func_ov009_021ad214(int unused, unsigned short *dst, const unsigned short *src, int count)
+void func_ov009_021ad214(int unused, unsigned short *dst, const unsigned short *src, int count, int palette)
 {
     int i;
     int phase = *(int *)(data_021040ac + 0x38) & 0x3f;

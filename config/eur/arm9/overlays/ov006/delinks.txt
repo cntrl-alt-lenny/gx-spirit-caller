@@ -498,7 +498,7 @@ src/overlay006/func_ov006_021b6870.c:
     complete
     .text start:0x021b6870 end:0x021b6898
 
-src/overlay006/func_ov006_021b6898.s:
+src/overlay006/func_ov006_021b6898.c:
     complete
     .text start:0x021b6898 end:0x021b6ac8
 
@@ -701,7 +701,7 @@ src/overlay006/func_ov006_021b8a88.c:
     complete
     .text start:0x021b8a88 end:0x021b8bf4
 
-src/overlay006/func_ov006_021b8bf4.s:
+src/overlay006/func_ov006_021b8bf4.c:
     complete
     .text start:0x021b8bf4 end:0x021b8c50
 
@@ -921,7 +921,7 @@ src/overlay006/func_ov006_021bd864.c:
     complete
     .text start:0x021bd864 end:0x021bd8ac
 
-src/overlay006/func_ov006_021bd8ac.s:
+src/overlay006/func_ov006_021bd8ac.c:
     complete
     .text start:0x021bd8ac end:0x021bdcdc
 
@@ -1017,10 +1017,10 @@ src/overlay006/func_ov006_021bf5e4.s:
     complete
     .text start:0x021bf5e4 end:0x021bf844
 
-src/overlay006/func_ov006_021bf844.s:
+src/overlay006/func_ov006_021bf844.c:
     complete
     .text start:0x021bf844 end:0x021c0c14
-src/overlay006/func_ov006_021c0c14.s:
+src/overlay006/func_ov006_021c0c14.c:
     complete
     .text start:0x021c0c14 end:0x021c0dc8
 
@@ -1257,7 +1257,7 @@ src/overlay006/func_ov006_021c2510.c:
     complete
     .text start:0x021c2510 end:0x021c2f34
 
-src/overlay006/func_ov006_021c2f34.s:
+src/overlay006/func_ov006_021c2f34.c:
     complete
     .text start:0x021c2f34 end:0x021c31d0
 
@@ -1289,7 +1289,7 @@ src/overlay006/func_ov006_021c39f8.c:
     complete
     .text start:0x021c39f8 end:0x021c3c78
 
-src/overlay006/func_ov006_021c3c78.s:
+src/overlay006/func_ov006_021c3c78.c:
     complete
     .text start:0x021c3c78 end:0x021c4028
 
@@ -1297,7 +1297,7 @@ src/overlay006/func_ov006_021c4028.c:
     complete
     .text start:0x021c4028 end:0x021c40b0
 
-src/overlay006/func_ov006_021c40b0.s:
+src/overlay006/func_ov006_021c40b0.c:
     complete
     .text start:0x021c40b0 end:0x021c426c
 
@@ -1895,11 +1895,11 @@ src/overlay006/func_ov006_021c8278.c:
     complete
     .text start:0x021c8278 end:0x021c82ac
 
-src/overlay006/func_ov006_021c82ac.s:
+src/overlay006/func_ov006_021c82ac.c:
     complete
     .text start:0x021c82ac end:0x021c8b74
 
-src/overlay006/func_ov006_021c8b74.s:
+src/overlay006/func_ov006_021c8b74.c:
     complete
     .text start:0x021c8b74 end:0x021c8e98
 

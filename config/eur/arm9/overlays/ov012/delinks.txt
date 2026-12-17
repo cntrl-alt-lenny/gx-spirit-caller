@@ -77,7 +77,7 @@ src/overlay012/func_ov012_021cb320.c:
     complete
     .text start:0x021cb320 end:0x021cb400
 
-src/overlay012/func_ov012_021cb400.s:
+src/overlay012/func_ov012_021cb400.c:
     complete
     .text start:0x021cb400 end:0x021cb49c
 

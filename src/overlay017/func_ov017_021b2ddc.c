@@ -1,0 +1,97 @@
+typedef struct {
+    void *data;
+    int unk4, unk8, dest;
+    short palette;
+    unsigned short unk12;
+    unsigned short kind:4;
+    unsigned short flag:1;
+    unsigned short rest:11;
+    unsigned short unk16;
+    unsigned int low:14;
+    unsigned int mode:3;
+    unsigned int high:15;
+    unsigned int a:8, b:8;
+    int tail[2];
+} Obj;
+typedef struct { unsigned int a,b; unsigned char pad8[0x14]; struct {unsigned int low8:8;unsigned int:24;}; unsigned char pad20[4]; struct {unsigned int:17;unsigned int mid4:4;unsigned int:11;}; } state_t;
+typedef struct { int f0,f4,f8,fc; } Req;
+typedef struct { int f0,f4; } Out;
+extern int func_0201d47c(Obj *o);
+extern void *func_02006c0c(const void *,int,int);
+extern int func_0201e5b8(Obj *);
+extern void Task_Invoke(void *p);
+extern void func_0201e7e0(void);
+extern void func_0201ef90(int *a0,int *a1,int *a2,int a3,int s0,int s1,Req *r,int s3,int s4,Out *out);
+extern void func_02001d0c(state_t *p,int a,int b);
+/* a1 is the text pointer; the definition spells it int, but an int cast here
+ * makes the compiler hoist &text out of the loop, which the original does not. */
+extern void func_02005088(void *a0,char *a1,int a2,int a3,int a4,int a5);
+extern void func_02094550(int *src,int *dst,unsigned int count);
+extern void func_ov017_021b34c4(char *);
+extern char data_ov017_021b80d4[],data_ov017_021b80f0[],data_ov017_021b810c[],data_ov017_021b8134[];
+extern unsigned char data_ov017_021b8128[];
+extern Req data_ov017_021b7e7c;
+extern state_t data_02102c90[];
+extern int data_020b4728[];
+static inline char *ObjVramBase(void) { return (char *)0x06600000; }
+int func_ov017_021b2ddc(char *ctrl) {
+    Obj o;
+    Req req;
+    int text;
+    char *vram;
+    unsigned char *chars;
+    int i;
+    unsigned int layers;
+    func_0201d47c(&o);
+    o.data=func_02006c0c(data_ov017_021b80d4,4,0);
+    o.dest=0x1b00;
+    o.kind=3;
+    o.flag=1;
+    o.palette=0;
+    o.mode=3;
+    func_0201e5b8(&o);
+    Task_Invoke(o.data);
+    func_0201d47c(&o);
+    o.data=func_02006c0c(data_ov017_021b80f0,4,0);
+    o.kind=8;
+    o.dest=0x40;
+    o.flag=1;
+    o.palette=0;
+    o.mode=3;
+    func_0201e5b8(&o);
+    Task_Invoke(o.data);
+    func_0201d47c(&o);
+    o.data=func_02006c0c(data_ov017_021b810c,4,0);
+    o.kind=7;
+    o.dest=0x880;
+    o.mode=7;
+    o.unk8=-1;
+    func_0201e5b8(&o);
+    Task_Invoke(o.data);
+    req=data_ov017_021b7e7c;
+    func_0201e7e0();
+    func_0201ef90((int *)(ctrl+0x10),(int *)(ctrl+0x14),(int *)(ctrl+0x18),0,0,2,&req,1,0x200,(Out *)(ctrl+0x8c));
+    vram = ObjVramBase() + 0x13e00;
+    chars = data_ov017_021b8128;
+    for (i = 0; i < 11; i++) {
+        int n;
+        text = chars[(unsigned int)i];
+        func_02001d0c(data_02102c90, 2, 2);
+        n = i >= 10;
+        func_02005088(data_02102c90, (char *)&text, (int)(vram + i * 0x80), n + 2, 2 - n, 12);
+    }
+    func_02094550(data_020b4728,(int *)0x05000620,0x20);
+    func_0201d47c(&o);
+    o.data=func_02006c0c(data_ov017_021b8134,4,0);
+    o.kind=9;
+    o.dest=0x14380;
+    o.palette=0xc0;
+    func_0201e5b8(&o);
+    Task_Invoke(o.data);
+    layers=(*(volatile unsigned int *)0x04000000 & 0x1f00)>>8;
+    *(volatile unsigned int *)0x04000000=(*(volatile unsigned int *)0x04000000 & ~0x1f00)|((layers|0x18)<<8);
+    layers=(*(volatile unsigned int *)0x04001000 & 0x1f00)>>8;
+    *(volatile unsigned int *)0x04001000=(*(volatile unsigned int *)0x04001000 & ~0x1f00)|((layers|0x18)<<8);
+    func_ov017_021b34c4(ctrl);
+    return 1;
+}
