@@ -19819,3 +19819,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b799c	ov010	964	default	factory	parked	93.8	structural	PROVISIONAL:structural	factory-1217-O2	
 0x021b799c	ov010	964	legacy	factory	parked	4.4	structural	PROVISIONAL:structural	factory-1217-O2	
 0x021b799c	ov010	964	legacy_sp3	factory	parked	4.4	structural	PROVISIONAL:structural	factory-1217-O2	
+0x02077018	main	116	default	factory	parked	17.2	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O2	
+0x02077018	main	116	legacy	factory	parked	93.5	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O2	
+0x02077018	main	116	legacy_sp3	factory	parked	17.2	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O2	
