@@ -53,6 +53,7 @@ void func_0200a7a4(int *out)
                 entry++;
                 continue;
             }
+            /* out[word] as a byte offset: the indexed form does not match. */
             if (*(int *)((char *)out + word * 4) & bit) {
                 entry++;
                 continue;

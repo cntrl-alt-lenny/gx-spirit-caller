@@ -21,7 +21,7 @@ extern unsigned int func_0202b878(int id);
 extern unsigned int func_0202b890(int id);
 extern int func_0202ef08(int x);
 extern void func_ov002_021ae638(int p, unsigned int b, unsigned int c);
-extern u16 func_ov002_021b947c(int);
+extern u32 func_ov002_021b947c(u32 key);
 extern int func_ov002_021baca8(int a0,int a1,int a2);
 extern int func_ov002_021bad58(int,int);
 extern void func_ov002_021c4c9c(int,int,int *);
@@ -217,7 +217,7 @@ int func_ov002_02276bb8(void) {
  case 0x14ac: case 0x14c6: case 0x14cc: case 0x14fd: case 0x1503: case 0x1526: case 0x158e: case 0x15b6:
  case 0x15d0: case 0x15d4: case 0x1617: case 0x164a: case 0x1694: case 0x16f8: case 0x16fd:
  case 0x170c: case 0x17ee: case 0x1807: case 0x180b: case 0x180c: case 0x189e: case 0x1900: case 0x1938: case 0x1996: case 0x19c0: case 0x19c6: case 0x19d3: case 0x1a80: case 0x1aae: case 0x1aaf: case 0x1ab0: case 0x1b1a:
- func_ov002_021e30b4(((((Selection *)self)->player<<31)&0x80000000)|0xc200000|(((u32)((Selection *)self)->slot<<16)&0x1f0000)|(u16)self->sel.id,(u16)m.id,*(u32 *)&m);
+ func_ov002_021e30b4(((self->sel.player<<31)&0x80000000)|0xc200000|(((u32)self->sel.slot<<16)&0x1f0000)|(u16)self->sel.id,(u16)m.id,*(u32 *)&m);
  break;
  }
  }

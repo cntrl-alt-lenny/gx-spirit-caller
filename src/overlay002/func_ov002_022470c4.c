@@ -45,6 +45,7 @@ int func_ov002_022470c4(Arg *arg,int side,int type,int slot) {
         }
     } else {
         if (type+slot <= 4) {
+            /* &data_ov002_022cf16c[side&1].cards[type+slot].card: the member form does not match. */
             Card *p=(Card *)((char *)data_ov002_022cf16c+(side&1)*0x868+0x30+(type+slot)*20);
             index=p->hi*2+p->bit;
             value=func_ov002_021c84e0(side,type+slot);
@@ -72,6 +73,7 @@ int func_ov002_022470c4(Arg *arg,int side,int type,int slot) {
     target-=value;
     n=0;
     i=0;
+    /* The loop reads hand[i].id and the row's count as byte offsets: the member forms do not match. */
     if (i<*(u32 *)(data_ov002_022cf178+(arg->side&1)*0x868)) do {
         int cid=((Card *)((char *)data_ov002_022cf16c+(arg->side&1)*0x868+0x120))[i].id;
         int idx;
