@@ -19820,3 +19820,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021c91e0	ov006	2536	default	factory	parked	98	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O4	
 0x021c91e0	ov006	2536	legacy	factory	parked	1.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O4	
 0x021c91e0	ov006	2536	legacy_sp3	factory	parked	1.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O4	
+0x0203aae8	main	176	default	factory	parked	97.8	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O4	
+0x0203aae8	main	176	legacy	factory	parked	2	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O4	
+0x0203aae8	main	176	legacy_sp3	factory	parked	14.6	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O4	
