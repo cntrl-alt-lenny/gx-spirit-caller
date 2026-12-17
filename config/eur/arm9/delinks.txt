@@ -9217,7 +9217,7 @@ src/main/func_0204e914.legacy_sp3.c:
     complete
     .text start:0x0204e914 end:0x0204e9b8
 
-src/main/func_0204e9b8.s:
+src/main/func_0204e9b8.legacy_sp3.c:
     complete
     .text start:0x0204e9b8 end:0x0204ead0
 
