@@ -17936,7 +17936,7 @@ src/main/func_02098468.c:
 
 
 
-src/main/func_02098478.s:
+src/main/func_02098478.legacy.c:
     complete
     .text start:0x02098478 end:0x02098618
 
