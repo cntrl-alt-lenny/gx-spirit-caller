@@ -19808,3 +19808,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0203cd38	main	448	legacy	factory	parked	60.5	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O9	
 0x0203cd38	main	448	legacy_sp3	factory	parked	83	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O9	
 0x02009ab0	main	828	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1217-O9	
+0x021cced8	ov004	1244	default	factory	parked	96.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O9	
+0x021cced8	ov004	1244	legacy	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O9	
+0x021cced8	ov004	1244	legacy_sp3	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O9	
