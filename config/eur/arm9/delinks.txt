@@ -9371,7 +9371,7 @@ src/main/func_02051ab0.c:
     complete
     .text start:0x02051ab0 end:0x02051b10
 
-src/main/func_02051b10.s:
+src/main/func_02051b10.legacy_sp3.c:
     complete
     .text start:0x02051b10 end:0x02051c4c
 
