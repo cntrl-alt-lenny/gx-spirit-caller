@@ -19846,3 +19846,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02078eec	main	28	legacy	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1217-O10	
 0x02078eec	main	28	legacy_sp3	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1217-O10	
 0x02093b00	main	240	legacy	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1217-O10	
+0x02080280	main	816	default	factory	parked	5.4	asm-int	PROVISIONAL:inline-asm	factory-1217-O10	
+0x02080280	main	816	legacy	factory	parked	3.6	asm-int	PROVISIONAL:inline-asm	factory-1217-O10	
+0x02080280	main	816	legacy_sp3	factory	parked	3.6	asm-int	PROVISIONAL:inline-asm	factory-1217-O10	
