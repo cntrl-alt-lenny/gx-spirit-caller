@@ -19804,3 +19804,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0205cbb8	main	648	legacy	factory	parked	8.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O9	
 0x0205cbb8	main	648	legacy_sp3	factory	parked	34.9	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O9	
 0x021b074c	ov000	952	default	factory	shipped	100	n/a		factory-1216-O9	
+0x0203cd38	main	448	default	factory	parked	98.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O9	
+0x0203cd38	main	448	legacy	factory	parked	60.5	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O9	
+0x0203cd38	main	448	legacy_sp3	factory	parked	83	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O9	
