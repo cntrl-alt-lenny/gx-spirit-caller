@@ -19788,3 +19788,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0227332c	ov002	468	legacy_sp3	factory	parked	0	structural	PROVISIONAL:structural	factory-1216-O3	
 0x021af8ec	ov005	476	default	factory	shipped	100	n/a		factory-1216-O3	
 0x021b53a0	ov000	352	default	factory	shipped	100	n/a		factory-1216-O3	
+0x02060520	main	228	legacy_sp3	factory	shipped	100	n/a		factory-1216-O3	
