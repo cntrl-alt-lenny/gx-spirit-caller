@@ -19618,7 +19618,7 @@ src/main/func_020ac45c.c:
     .text start:0x020ac45c end:0x020ac46c
 
 
-src/main/func_020ac46c.s:
+src/main/func_020ac46c.c:
     complete
     .text start:0x020ac46c end:0x020ac854
 
