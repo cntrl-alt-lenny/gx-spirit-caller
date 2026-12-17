@@ -19818,3 +19818,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020947b8	main	14	legacy	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1216-O1	
 0x020947b8	main	14	legacy_sp3	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1216-O1	
 0x020ae474	main	2288	default	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1217-O1	
+0x02245f18	ov002	704	default	factory	parked	99.9	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O1	
+0x02245f18	ov002	704	legacy	factory	parked	2.3	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O1	
+0x02245f18	ov002	704	legacy_sp3	factory	parked	2.3	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O1	
