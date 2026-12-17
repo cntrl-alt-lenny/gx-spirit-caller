@@ -19839,3 +19839,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b5d88	ov010	1932	legacy	factory	parked	5.3	unknown	UNCLASSIFIED:unknown	factory-1217-O4	
 0x021b5d88	ov010	1932	legacy_sp3	factory	parked	5.4	unknown	UNCLASSIFIED:unknown	factory-1217-O4	
 0x02020d84	main	628	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1217-O4	
+0x021aa758	ov022	732	default	factory	parked	96.2	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O4	
+0x021aa758	ov022	732	legacy	factory	parked	2.1	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O4	
+0x021aa758	ov022	732	legacy_sp3	factory	parked	2.1	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O4	
