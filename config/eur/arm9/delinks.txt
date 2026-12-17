@@ -6992,7 +6992,7 @@ src/main/func_02034c34.c:
     complete
     .text start:0x02034c34 end:0x02034d58
 
-src/main/func_02034d58.s:
+src/main/func_02034d58.c:
     complete
     .text start:0x02034d58 end:0x020351d4
 
