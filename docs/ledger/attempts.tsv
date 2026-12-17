@@ -19822,3 +19822,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02077018	main	116	default	factory	parked	17.2	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O2	
 0x02077018	main	116	legacy	factory	parked	93.5	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O2	
 0x02077018	main	116	legacy_sp3	factory	parked	17.2	epilogue-shape	PROVISIONAL:frame/epilogue	factory-1217-O2	
+0x0209d4ec	main	112	default	factory	parked	25	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O2	
+0x0209d4ec	main	112	legacy	factory	parked	92.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O2	
+0x0209d4ec	main	112	legacy_sp3	factory	parked	25	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O2	
