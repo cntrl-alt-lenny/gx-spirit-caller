@@ -261,7 +261,7 @@ src/overlay016/func_ov016_021b6350.s:
     complete
     .text start:0x021b6350 end:0x021b6688
 
-src/overlay016/func_ov016_021b6688.s:
+src/overlay016/func_ov016_021b6688.c:
     complete
     .text start:0x021b6688 end:0x021b6f08
 
