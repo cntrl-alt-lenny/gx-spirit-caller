@@ -19835,3 +19835,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021ca840	ov002	752	legacy	factory	parked	4.6	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O6	
 0x021ca840	ov002	752	legacy_sp3	factory	parked	5.2	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O6	
 0x021bd8ac	ov006	1072	default	factory	shipped	100	n/a		factory-1217-O6	
+0x02039d28	main	988	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1217-O6	
