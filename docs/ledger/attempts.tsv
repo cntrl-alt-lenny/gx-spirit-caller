@@ -19806,3 +19806,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0203b8fc	main	296	default	factory	shipped	100	n/a		factory-1216-O2	
 0x021fd270	ov002	788	default	factory	parked	58.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O2	
 0x021b8bf4	ov006	92	default	factory	shipped	100	n/a		factory-1216-O2	
+0x0201f7f0	main	132	default	factory	parked	16.7	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
+0x0201f7f0	main	132	legacy	factory	parked	20.6	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
+0x0201f7f0	main	132	legacy_sp3	factory	parked	12.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1216-O2	
