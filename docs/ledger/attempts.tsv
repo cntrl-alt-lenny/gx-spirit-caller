@@ -19800,3 +19800,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021aea7c	ov002	124	default	factory	parked	99.9	structural	PROVISIONAL:structural	factory-1216-O9	
 0x021aea7c	ov002	124	legacy	factory	parked	0	structural	PROVISIONAL:structural	factory-1216-O9	
 0x021aea7c	ov002	124	legacy_sp3	factory	parked	0	structural	PROVISIONAL:structural	factory-1216-O9	
+0x0205cbb8	main	648	default	factory	parked	7.4	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O9	
+0x0205cbb8	main	648	legacy	factory	parked	8.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O9	
+0x0205cbb8	main	648	legacy_sp3	factory	parked	34.9	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O9	
