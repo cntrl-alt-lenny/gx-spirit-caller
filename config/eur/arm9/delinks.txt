@@ -19011,7 +19011,7 @@ src/main/func_020a3144.legacy.c:
     complete
     .text start:0x020a3144 end:0x020a3190
 
-src/main/func_020a3190.s:
+src/main/func_020a3190.legacy.c:
     complete
     .text start:0x020a3190 end:0x020a323c
 

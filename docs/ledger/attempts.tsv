@@ -19793,3 +19793,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02081498	main	256	default	factory	parked	1.6	asm-int	PROVISIONAL:inline-asm	factory-1216-O5	
 0x02081498	main	256	legacy	factory	parked	17.2	asm-int	PROVISIONAL:inline-asm	factory-1216-O5	
 0x02081498	main	256	legacy_sp3	factory	parked	56.2	asm-int	PROVISIONAL:inline-asm	factory-1216-O5	
+0x020a3190	main	172	legacy	factory	shipped	100	n/a		factory-1216-O5	
