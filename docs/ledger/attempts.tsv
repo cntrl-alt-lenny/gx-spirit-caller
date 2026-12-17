@@ -19835,3 +19835,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0200cf88	main	2704	default	factory	parked	36.2	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O8	
 0x0200cf88	main	2704	legacy	factory	parked	4.7	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O8	
 0x0200cf88	main	2704	legacy_sp3	factory	parked	2	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O8	
+0x021cd0dc	ov011	180	default	factory	parked	37.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O8	
+0x021cd0dc	ov011	180	legacy	factory	parked	30.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O8	
+0x021cd0dc	ov011	180	legacy_sp3	factory	parked	29.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1217-O8	
