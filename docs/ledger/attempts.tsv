@@ -19802,3 +19802,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02044528	main	232	default	factory	parked	0	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O11	
 0x02044528	main	232	legacy	factory	parked	26.7	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O11	
 0x02044528	main	232	legacy_sp3	factory	parked	86.2	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O11	
+0x0208610c	main	552	default	factory	parked	6.5	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O11	
+0x0208610c	main	552	legacy	factory	parked	17.6	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O11	
+0x0208610c	main	552	legacy_sp3	factory	parked	83.3	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O11	
