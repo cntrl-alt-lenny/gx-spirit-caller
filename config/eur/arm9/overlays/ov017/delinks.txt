@@ -64,7 +64,7 @@ src/overlay017/func_ov017_021b33dc.c:
     complete
     .text start:0x021b33dc end:0x021b34c4
 
-src/overlay017/func_ov017_021b34c4.s:
+src/overlay017/func_ov017_021b34c4.c:
     complete
     .text start:0x021b34c4 end:0x021b3ca8
 
