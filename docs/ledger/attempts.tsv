@@ -19799,3 +19799,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021afba0	ov005	1516	default	factory	parked	80	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O12	
 0x021afba0	ov005	1516	legacy	factory	parked	3.1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O12	
 0x021afba0	ov005	1516	legacy_sp3	factory	parked	3.4	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O12	
+0x020a41f8	main	2204	legacy	factory	shipped	100	n/a		factory-1216-O12	
