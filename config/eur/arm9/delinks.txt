@@ -17378,7 +17378,7 @@ src/main/func_020949f0.c:
     complete
     .text start:0x020949f0 end:0x02094a20
 
-src/main/func_02094a20.s:
+src/main/func_02094a20.legacy.c:
     complete
     .text start:0x02094a20 end:0x02094b24
 
