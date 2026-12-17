@@ -5593,7 +5593,7 @@ src/main/func_0202d4a8.c:
     complete
     .text start:0x0202d4a8 end:0x0202d558
 
-src/main/func_0202d558.s:
+src/main/func_0202d558.c:
     complete
     .text start:0x0202d558 end:0x0202d9a0
 
