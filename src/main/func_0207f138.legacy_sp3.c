@@ -1,0 +1,77 @@
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct {
+    u16 from, to, current;
+} Area;
+typedef struct {
+    int index;
+    Area slots;
+    Area extra;
+    u16 id;
+    int active;
+} State;
+typedef struct {
+    u16 slots[0x80];
+    u16 attrs[0x200];
+    u16 extra[0x20];
+} Bank;
+extern Bank data_021a08f4[];
+extern u16 data_021a08f0;
+extern void func_0209448c(int, int, int);
+
+static inline int all_free(u16 *table, u16 from, u16 to) {
+    u16 *p = (u16 *)((char *)table + from * 2);
+    u16 *end = (u16 *)((char *)table + to * 2);
+    while (p <= end) {
+        if (*p != 0xffff) return 0;
+        p++;
+    }
+    return 1;
+}
+
+static inline void reserve(u16 *table, u16 from, u16 to, u16 id) {
+    func_0209448c(id, (int)table + from * 2, (to - from) * 2);
+}
+
+static inline u16 *extra_table(int index) {
+    Bank *bank = &data_021a08f4[index];
+    return bank->extra;
+}
+
+static inline u16 new_id(void) {
+    return data_021a08f0++;
+}
+
+int func_0207f138(State *s, u16 first, u16 count, int index) {
+    Bank *bank = &data_021a08f4[index];
+    {
+        u16 last = first + (count - 1);
+        u16 *table = bank->slots;
+        if (all_free(table, first, last)) {
+            s->id = new_id();
+            s->slots.from = first;
+            s->slots.to = last;
+            s->slots.current = first;
+            reserve(table, first, last, s->id);
+        } else {
+            return 0;
+        }
+    }
+    {
+        u16 first2 = first >> 2;
+        u16 count2 = count >> 2;
+        u16 last2 = first2 + (count2 - 1);
+        u16 *table = extra_table(index);
+        if (all_free(table, first2, last2)) {
+            s->extra.from = first2;
+            s->extra.to = last2;
+            s->extra.current = first2;
+            reserve(table, first2, last2, s->id);
+        } else {
+            return 0;
+        }
+    }
+    s->active = 1;
+    s->index = index;
+    return 1;
+}
