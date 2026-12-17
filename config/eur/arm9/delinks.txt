@@ -19769,7 +19769,7 @@ src/main/func_020b0bdc.c:
     complete
     .text start:0x020b0bdc end:0x020b0cbc
 
-src/main/func_020b0cbc.s:
+src/main/func_020b0cbc.c:
     complete
     .text start:0x020b0cbc end:0x020b0f60
 
