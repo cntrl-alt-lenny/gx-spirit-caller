@@ -14570,7 +14570,7 @@ src/main/func_020810dc.s:
     complete
     .text start:0x020810dc end:0x02081348
 
-src/main/func_02081348.s:
+src/main/func_02081348.legacy_sp3.c:
     complete
     .text start:0x02081348 end:0x0208147c
 
