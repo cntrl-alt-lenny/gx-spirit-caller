@@ -7574,7 +7574,7 @@ src/main/func_0203b880.c:
     complete
     .text start:0x0203b880 end:0x0203b8fc
 
-src/main/func_0203b8fc.s:
+src/main/func_0203b8fc.c:
     complete
     .text start:0x0203b8fc end:0x0203ba24
 
