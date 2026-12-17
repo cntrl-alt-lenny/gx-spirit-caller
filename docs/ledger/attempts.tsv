@@ -19787,3 +19787,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02051b10	main	316	legacy_sp3	factory	shipped	100	n/a		factory-1216-O8	
 0x02051b10	main	316	default	factory	parked	2.5	unknown	UNCLASSIFIED:unknown	factory-1216-O8	
 0x02051b10	main	316	legacy	factory	parked	8.3	unknown	UNCLASSIFIED:unknown	factory-1216-O8	
+0x02003400	main	488	default	factory	parked	79.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O8	
+0x02003400	main	488	legacy	factory	parked	0.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O8	
+0x02003400	main	488	legacy_sp3	factory	parked	0.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1216-O8	
