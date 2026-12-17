@@ -2016,7 +2016,7 @@ src/main/func_0201261c.c:
     complete
     .text start:0x0201261c end:0x02012cc8
 
-src/main/func_02012cc8.s:
+src/main/func_02012cc8.c:
     complete
     .text start:0x02012cc8 end:0x020138b8
 
