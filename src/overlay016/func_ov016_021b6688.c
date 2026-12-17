@@ -22,8 +22,8 @@ extern Scroll data_ov005_021b1d4c;
 extern u16 data_02104bac[];
 extern int func_ov016_021b82e4(void *arg0);
 extern int func_ov016_021b6f08(int *p, int state);
-extern int func_ov016_021b7230(int *p);
-extern void func_ov016_021b7504(int a0, void *a1, int a2, void *a3, void *a4);
+extern void func_ov016_021b7230(void *arg);
+extern void func_ov016_021b7504(void *a0, void *a1, int a2, char *a3, char *a4);
 extern int func_ov016_021b75c8(Input *arg);
 extern int func_ov016_021b7694(void *arg);
 extern int func_ov016_021b28f4(Rect *rect);
@@ -47,7 +47,7 @@ static inline void setSubPlanes(int planes) { *(volatile u32 *)0x04001000 = (*(v
 static inline void drawCard(Input *p, char *table, int index, int row) {
     char *card = table + (int)(func_020b3870(index, p->count) >> 32) * 0x54;
     int slot = row % 8;
-    func_ov016_021b7504((int)p, card, slot, data_ov016_021baca4, data_ov016_021bac8c);
+    func_ov016_021b7504(p, card, slot, data_ov016_021baca4, data_ov016_021bac8c);
 }
 #define DRAW(n, k) drawCard(p, table, (n), (k))
 #define UPDATE() func_ov016_021b75c8(p)
@@ -64,7 +64,7 @@ int func_ov016_021b6688(void *arg) {
     switch (p->phase) {
     case 0:
         if (p->frame == 0) {
-            func_ov016_021b7230((int *)p);
+            func_ov016_021b7230(p);
             setSubPlanes(getSubPlanes() | 0x14);
         }
         p->frame++;

@@ -12,8 +12,7 @@ extern int func_0202cdf8(void);
 extern void func_020944a4(const void *src, void *dst, int size);
 extern int func_ov009_021ac458(int dummy, u16 *rect);
 extern int func_ov009_021acf1c(void *param0);
-/* The original caller supplies an additional palette parameter. */
-extern void func_ov009_021ad214(int unused, u16 *dst, const u16 *src, int count, ...);
+extern void func_ov009_021ad214(int unused, u16 *dst, const u16 *src, int count, int palette);
 extern struct Mode data_02104f4c;
 extern struct Colors data_ov009_021ad84c;
 extern Button data_ov009_021ada18[];

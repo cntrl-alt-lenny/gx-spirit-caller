@@ -4,16 +4,17 @@
 #include "ov016_core.h"
 extern char data_02104f4c[];
 extern void func_02001d68(int a);
-extern void func_020aadf8(int a, void *b);
-extern void func_ov016_021b60cc(int a, int b, int c, int d);
+extern char *func_020aadf8(char *dst, const char *src);
+/* As defined: the text pointer is typed int there, hence (int)a4 below. */
+extern void func_ov016_021b60cc(int tile, char *buffer, int text, int size);
 extern void func_ov016_021b5fb0(int dst, int val);
-void func_ov016_021b7504(int a0, void *a1, int a2, int a3, int a4) {
+void func_ov016_021b7504(void *a0, void *a1, int a2, char *a3, char *a4) {
     char *p = a1;
     int v;
     unsigned c;
     func_02001d68(*(unsigned char *)(p + 16));
     func_020aadf8(a4, p + 17);
-    func_ov016_021b60cc((unsigned short)(a2 * 12 + 636), a3, a4, 1280);
+    func_ov016_021b60cc((unsigned short)(a2 * 12 + 636), a3, (int)a4, 1280);
     func_02001d68((unsigned)(*(int *)(data_02104f4c + 4) << 29) >> 29);
     c = *(unsigned char *)(p + 80); if (c > 99) c = 99;
     v = a2 * 3;

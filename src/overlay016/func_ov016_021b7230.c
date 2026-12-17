@@ -19,7 +19,7 @@ extern void *func_02006c0c(void *a,int b,int c);
 extern int func_0201e5b8(Obj *o);
 extern void Task_Invoke(void *p);
 extern void func_ov016_021b398c(void *a,void *b);
-extern void func_ov016_021b7504(int a0,void *a1,int a2,int a3,int a4);
+extern void func_ov016_021b7504(void *a0,void *a1,int a2,char *a3,char *a4);
 extern void func_02001bc8(unsigned short *out,unsigned short c1,unsigned short c2);
 extern void func_02094550(int *src,int *dst,unsigned int count);
 void func_ov016_021b7230(Input *arg) {
@@ -27,6 +27,8 @@ void func_ov016_021b7230(Input *arg) {
  Quad q;
  unsigned short colors[16];
  char *base=data_ov016_021b9740;
+ /* j is the int column counter above, reused as the row-address cursor below:
+  * a separate char * cursor swaps the i/j registers. */
  int i,j;
  func_0201d47c(&o);
  o.ptr=func_02006c0c(data_ov016_021b93c8,4,0);
@@ -45,17 +47,17 @@ void func_ov016_021b7230(Input *arg) {
  q=data_ov016_021b8e24;
  func_ov016_021b398c(data_ov016_021bab44,&q);
  if(arg->count>6) {
-  int canvas,text;
-  text=(int)data_ov016_021bac8c;
-  canvas=(int)data_ov016_021baca4;
+  char *canvas,*text;
+  text=data_ov016_021bac8c;
+  canvas=data_ov016_021baca4;
   for(i=0,j=(int)(base+0x44);i<(arg->count>6?6:arg->count)+1;j+=0x54,i++)
-   func_ov016_021b7504((int)arg,(void *)j,i,canvas,text);
+   func_ov016_021b7504(arg,(void *)j,i,canvas,text);
  } else {
-  int canvas,text;
-  text=(int)data_ov016_021bac8c;
-  canvas=(int)data_ov016_021baca4;
+  char *canvas,*text;
+  text=data_ov016_021bac8c;
+  canvas=data_ov016_021baca4;
   for(i=0,j=(int)(base+0x44);i<(arg->count>6?6:arg->count);j+=0x54,i++)
-   func_ov016_021b7504((int)arg,(void *)j,i,canvas,text);
+   func_ov016_021b7504(arg,(void *)j,i,canvas,text);
  }
  func_02001bc8(colors,0x2800,0x76f4);
  func_02094550((int *)colors,(int *)0x050006a0,32);

@@ -15,10 +15,7 @@ extern int func_0208e0a0(void);
 extern void func_02094504(int value, int dst, int size);
 extern void func_020945f4(void *dst, int value, int size);
 extern void func_02094688(void *src, void *dst, int size);
-/* No parameter list: the callee's C definition spells its buffer and text
- * addresses as int, but this caller passes them as pointers (an int cast here
- * changes the order in which they are loaded). */
-extern void func_ov016_021b7504();
+extern void func_ov016_021b7504(void *a0, void *a1, int a2, char *a3, char *a4);
 extern int func_ov016_021b75c8(Input *arg);
 
 void func_ov016_021b700c(Menu *arg) {

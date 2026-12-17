@@ -9,6 +9,7 @@ extern System data_021040ac;
 extern Duel data_ov003_021cf6c0;
 typedef struct { Ctx *effect; char pad[0x10]; Ctx *cursor[8]; Ctx *card[14]; } Player;
 typedef struct { int unk, state, phase, time, selected, opponent; char pad[0xa8]; Player players[2]; } State;
+/* Bank is State viewed from its start, stepped by sizeof(Player) 0x6c: p->cursor is s->players[side].cursor; a Player * walk does not match. */
 typedef struct { char pad[0xd4]; Ctx *cursor[8]; Ctx *card[14]; } Bank;
 #define DRAW(layer,obj,flag,x,y,on,depth,size) func_ov003_021cedf8(arg,layer,obj,flag,x,y,on,0,depth,size)
 void func_ov003_021cd7dc(int arg) {

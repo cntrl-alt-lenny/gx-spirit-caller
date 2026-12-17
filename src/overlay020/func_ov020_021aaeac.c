@@ -11,7 +11,7 @@ extern struct { unsigned int a; unsigned int mode:3; unsigned int:29; } data_021
 extern void *Vram_GetBankBaseCD(void);
 extern int func_ov020_021aa700(int idx, int sub, char *out);
 extern int func_ov020_021aa4a0(void *arg0, signed char *arg1);
-extern int Task_PostLocked(void *arg0, int arg1, int arg2);
+extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 extern void Fill32(int value, void *dest, int size);
 extern void func_02001d0c(state_t *p, int a, int b);
@@ -24,6 +24,7 @@ extern void func_02004fe8(void *a, int b, int c, int d, int e, int f);
 void func_ov020_021aaeac(int idx) {
     char *state = data_ov020_021ae0a8;
     int size;
+    /* Kept int, as func_02004fb8/func_02004fe8 take it: a char * local shifts every register. */
     int expanded;
     char *text;
     char *vram;
@@ -31,10 +32,10 @@ void func_ov020_021aaeac(int idx) {
 
     vram = Vram_GetBankBaseCD();
     size = (func_ov020_021aa700(idx, 0, 0) + 4) & ~3;
-    Fill32(0, text = (char *)Task_PostLocked((void *)size, 4, 0), size);
+    Fill32(0, text = Task_PostLocked(size, 4, 0), size);
     func_ov020_021aa700(idx, 0, text);
     size = (func_ov020_021aa4a0(0, (signed char *)text) + 4) & ~3;
-    expanded = Task_PostLocked((void *)size, 4, 0);
+    expanded = (int)Task_PostLocked(size, 4, 0);
     Fill32(0, (void *)expanded, size);
     func_ov020_021aa4a0((void *)expanded, (signed char *)text);
     func_02001d0c(&data_02102c90, 0x1b, 0x100);

@@ -46,6 +46,7 @@ void func_ov004_021d1b08(void) {
         for(side=0,base=0;side<2;side++,base+=10) {
             int *count;
             y=side ? 0x25:0x6a;
+            /* &state->counts[side] (0x3c0c); the member form does not match. */
             count=(int *)((char *)state + ((u32)side << 2) + 0x3c0c);
             attr=(unsigned char)(y-3)|0x80002000;
             for(j=0,x=9,slot=15;j<10;x+=23,slot+=23,j++) {
@@ -92,10 +93,12 @@ void func_ov004_021d1b08(void) {
         if(state->transition[0]<=t) t=state->transition[0];
         if(t==128) func_02037208(0x5f,-1,0,1);
         if(t>=128)t=128;
+        /* ((State *)cards)->cards[0] is state->cards[side]; starting from state->cards does not match. */
         for(side=0,base=0,cards=(int *)state;side<2;base+=10,cards+=10,side++) {
             int frame;
             frame=side?t:128-t;
             y=((128-frame)*37+frame*106)/128;
+            /* &state->selected[side] (0x3c64); the member form does not match. */
             selected=(int *)((char *)state + ((u32)side << 2) + 0x3c64);
             n=(base+state->selected[(u32)side])*1024+0x10000;
             obj2.a=(unsigned char)(y-3)|0x80702000;

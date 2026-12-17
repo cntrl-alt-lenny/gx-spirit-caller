@@ -75,6 +75,7 @@ int func_ov022_021aadf0(void) {
    int n=next==-1?0x4000:data_ov022_021ab8a8[next]<<11;
    spacing+=n;
   }
+  /* &state->durations[index] (0x10b8); the member form does not match. */
   int *duration=(int *)((char *)state + (unsigned)index*4 + 0x10b8);
   if(state->durations[(unsigned)index]==0) { y+=spacing; continue; }
   if(delta>=0x1e000) { y+=spacing; continue; }

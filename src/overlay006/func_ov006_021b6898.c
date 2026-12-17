@@ -36,8 +36,7 @@ int func_ov006_021b6898(char *self) {
     total = 0;
     scan = 1;
     if (limit >= 1) {
-        entry = (Entry *)(self + 0x2a0);
-        entry = (Entry *)((char *)entry + 0x6000);
+        entry = (Entry *)(self + 0x62a0);
         do {
             id = func_0202b0e0(scan);
             if ((unsigned int)(id - 0x1386) > 2 || func_0202bb20(id) != 0) {

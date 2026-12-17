@@ -19,7 +19,7 @@ extern u32 data_021067f4[];
 extern struct { int w0; unsigned chan:3, rest:29; char pad[0x18a8]; u32 bitmap[64]; } data_02104f4c;
 extern void Fill32(int,void *,int);
 extern void Copy32(const void *,void *,int);
-extern int Task_PostLocked(void *,int,int);
+extern void *Task_PostLocked(int size,int align,int flags);
 extern void func_02001bc8(u16 *,u16,u16);
 extern void func_02005bfc(int);
 extern void func_0200a7a4(u32 *);
@@ -126,12 +126,12 @@ int func_ov010_021b72c0(void) {
  i++; } while(i<=func_ov005_021ab0fc(MAN)); }
  total=0;
  for(i=0;i<0x4d;i++) {((int *)(d+0x210))[i]=total;total=(total+Strlen(func_0202c0c0(i+0x7e4))+4)&~3;}
- *(int *)(d+0x344)=Task_PostLocked((void *)total,4,0);
+ *(void **)(d+0x344)=Task_PostLocked(total,4,0);
  Fill32(0,*(void **)(d+0x344),total);
  { int k; int total2; u32 *idp=ids.v;
  ids=data_ov010_021b8928;total2=0;
  for(k=0;k<3;k++) {((int *)(d+0x348))[k]=total2;total2=(total2+Strlen(func_0202c0c0(idp[k]))+4)&~3;}
- *(int *)(d+0x354)=Task_PostLocked((void *)total2,4,0);
+ *(void **)(d+0x354)=Task_PostLocked(total2,4,0);
  Fill32(0,*(void **)(d+0x354),total2); }
  for(i=0;i<0x4d;i++) {char *s=func_0202c0c0(i+0x7e4);func_020a6afc(*(char **)(d+0x344)+((int *)(d+0x210))[i],(signed char *)s);}
  { int k; for(k=0;k<3;k++) {char *s=func_0202c0c0(ids.v[k]);func_020a6afc(*(char **)(d+0x354)+((int *)(d+0x348))[k],(signed char *)s);} }
