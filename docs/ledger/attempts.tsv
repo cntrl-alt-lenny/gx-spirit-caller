@@ -19842,3 +19842,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02020914	main	272	default	factory	parked	97.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O10	
 0x02020914	main	272	legacy	factory	parked	9.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O10	
 0x02020914	main	272	legacy_sp3	factory	parked	10.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1217-O10	
+0x02078eec	main	28	default	factory	parked	9.1	asm-int	PROVISIONAL:inline-asm	factory-1217-O10	
+0x02078eec	main	28	legacy	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1217-O10	
+0x02078eec	main	28	legacy_sp3	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1217-O10	
