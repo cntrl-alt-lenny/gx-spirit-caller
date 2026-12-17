@@ -19787,3 +19787,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b40ac	ov006	756	legacy	factory	parked	1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O5	
 0x021b40ac	ov006	756	legacy_sp3	factory	parked	1	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O5	
 0x021b6688	ov016	2176	default	factory	shipped	100	n/a		factory-1216-O5	
+0x020810dc	main	620	default	factory	parked	20	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O5	
+0x020810dc	main	620	legacy	factory	parked	21.4	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O5	
+0x020810dc	main	620	legacy_sp3	factory	parked	80	reg-alloc	PROVISIONAL:register-allocation	factory-1216-O5	
