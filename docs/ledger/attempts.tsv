@@ -19822,3 +19822,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021d0f98	ov004	384	default	factory	parked	77.1	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O8	
 0x021d0f98	ov004	384	legacy	factory	parked	0	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O8	
 0x021d0f98	ov004	384	legacy_sp3	factory	parked	0	reg-alloc	PROVISIONAL:register-allocation	factory-1217-O8	
+0x0209ab74	main	576	legacy	fastmatch-100-rejected-by-honesty-checks	parked	unknown	structural	PROVISIONAL:structural	factory-1217-O8	
