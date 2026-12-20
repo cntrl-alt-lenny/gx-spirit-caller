@@ -4658,7 +4658,7 @@ src/main/func_02024430.c:
     complete
     .text start:0x02024430 end:0x020244e8
 
-src/main/func_020244e8.cpp:
+src/main/func_020244e8.legacy_sp3.c:
     complete
     .text start:0x020244e8 end:0x0202455c
 
