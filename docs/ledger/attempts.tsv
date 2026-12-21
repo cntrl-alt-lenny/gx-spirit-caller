@@ -20773,3 +20773,7 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0209226c	main	108	default	factory	parked	88.9	asm-int	PROVISIONAL:inline-asm	factory-1217-O9	
 0x0209226c	main	108	legacy	factory	parked	85.2	asm-int	PROVISIONAL:inline-asm	factory-1217-O9	
 0x0209226c	main	108	legacy_sp3	factory	parked	17.9	asm-int	PROVISIONAL:inline-asm	factory-1217-O9	
+0x020244e8	main	116	default	pool-teardown-loop	parked	3.5	C-34	C-34	eur-020244e8	78
+0x020244e8	main	116	default	c99-scope-probes	parked	unknown	C-34	C-34	eur-020244e8	23
+0x020244e8	main	116	default	cpp-scope-witness-superseded	parked	unknown	C-34	C-34	eur-020244e8	19
+0x020244e8	main	116	legacy_sp3	pool-teardown-loop	shipped	100	n/a		eur-020244e8	77
