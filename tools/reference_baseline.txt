@@ -403,7 +403,6 @@ eur	src/main/func_020234f8.s	missing-reloc	.text+0x78 original ABS32 data_0219a8
 eur	src/main/func_02023fec.c	missing-reloc	.text+0x30 original ABS32 data_0219a8e4+0x0 built none
 eur	src/main/func_02024024.s	missing-reloc	.text+0x78 original ABS32 data_0219a8e4+0x0 built none
 eur	src/main/func_02024430.c	missing-reloc	.text+0xb4 original ABS32 data_0219a8ec+0x0 built none
-eur	src/main/func_020244e8.s	missing-reloc	.text+0x70 original ABS32 data_0219a8ec+0x0 built none
 eur	src/main/func_02024574.s	missing-reloc	.text+0x70 original ABS32 data_0219a8ec+0x0 built none
 eur	src/main/func_02026fd8.c	wrong-target	.text+0x6c original ABS32 data_0219a924+0x0 built ABS32 data_0219a924_alias+0x0
 eur	src/main/func_020270d0.c	wrong-target	.text+0x70 original ABS32 data_0219a924+0x0 built ABS32 data_0219a924_alias+0x0
