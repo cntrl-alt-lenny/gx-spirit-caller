@@ -16360,7 +16360,7 @@ src/main/func_0208fd30.s:
     complete
     .text start:0x0208fd30 end:0x0208fd90
 
-src/main/func_0208fd90.s:
+src/main/func_0208fd90.legacy.c:
     complete
     .text start:0x0208fd90 end:0x0208fdf0
 
