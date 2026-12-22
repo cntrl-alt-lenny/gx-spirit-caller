@@ -145,6 +145,17 @@ def read_object(path: Path) -> ObjectRelocs:
     shstr = strtab(e_shstrndx)
     names = [cstr(shstr, s[0]) for s in sections]
 
+    # mwcc emits one `.text` per function; dsd's object has a single one. Lay
+    # same-named sections end to end, as the linker does, so that an offset
+    # means the same place in both.
+    placed: list[int] = []
+    ends: dict[str, int] = {}
+    for name, s in zip(names, sections):
+        align = max(s[8], 1)
+        start = (ends.get(name, 0) + align - 1) // align * align
+        placed.append(start)
+        ends[name] = start + s[5]
+
     symbols: list[tuple[str, int, int, int, int]] = []  # name, value, size, info, shndx
     for s in sections:
         if s[1] == SHT_SYMTAB:
@@ -158,7 +169,8 @@ def read_object(path: Path) -> ObjectRelocs:
     functions: dict[str, list[tuple[int, int, str]]] = {}
     for name, value, size, info, shndx in symbols:
         if info & 0xF == 2 and 0 < shndx < len(sections) and size:  # STT_FUNC
-            functions.setdefault(names[shndx], []).append((value, value + size, name))
+            start = placed[shndx] + value
+            functions.setdefault(names[shndx], []).append((start, start + size, name))
 
     relocs: dict[str, dict[int, Reloc]] = {}
     for s in sections:
@@ -189,8 +201,8 @@ def read_object(path: Path) -> ObjectRelocs:
                 # Defined in this unit: compare on the place it names, since a
                 # local label, a section symbol and a named symbol may all
                 # denote it.
-                target, addend = names[shndx], value + r_addend
-            table[r_offset] = Reloc(r_type, target, addend)
+                target, addend = names[shndx], placed[shndx] + value + r_addend
+            table[placed[target_index] + r_offset] = Reloc(r_type, target, addend)
     return ObjectRelocs(relocs, functions)
 
 
