@@ -546,7 +546,7 @@ libs/nitro/func_ov004_021d4ae0.legacy.c:
     complete
     .text start:0x021d4ae0 end:0x021d4ae4
 
-src/overlay004/func_ov004_021d4ae4.s:
+src/overlay004/func_ov004_021d4ae4.c:
     complete
     .text start:0x021d4ae4 end:0x021d4ba8
 
