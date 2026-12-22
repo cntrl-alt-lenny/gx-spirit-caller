@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -90,6 +91,32 @@ class TestValidateAttemptsSynthetic(unittest.TestCase):
         assert invalid.invalid_modules
         wrong_size = _audit(_row(text_size="28"))
         assert wrong_size.text_size_mismatches
+
+    def test_unit_with_several_functions_gives_each_its_own_size(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            arm9 = Path(tmp) / "config/eur/arm9"
+            arm9.mkdir(parents=True)
+            (arm9 / "delinks.txt").write_text(
+                "    .text start:0x02000000 end:0x02000100 kind:code align:32\n\n"
+                "src/main/func_02000010.c:\n    complete\n"
+                "    .text start:0x02000010 end:0x02000050\n\n"
+                "src/main/func_02000050.c:\n    complete\n"
+                "    .text start:0x02000050 end:0x02000060\n",
+                encoding="utf-8",
+            )
+            (arm9 / "symbols.txt").write_text(
+                "func_02000010 kind:function(arm,size=0x18) addr:0x02000010\n"
+                "Named_Second kind:function(arm,size=0x28) addr:0x02000028\n"
+                "func_02000050 kind:function(arm,size=0x10) addr:0x02000050\n"
+                "data_02000100 kind:bss addr:0x02000100\n",
+                encoding="utf-8",
+            )
+            _modules, sizes = validate_attempts._ground_truth(Path(tmp))
+        assert sizes == {
+            ("main", "0x02000010"): 0x18,
+            ("main", "0x02000028"): 0x28,
+            ("main", "0x02000050"): 0x10,
+        }
 
     def test_attempts_accepts_blank_or_integer_and_rejects_other_values(self) -> None:
         assert not _audit(_row(attempts="")).schema_errors

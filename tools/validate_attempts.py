@@ -19,6 +19,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
 import json
 import re
@@ -92,12 +93,29 @@ def _pct(row: dict) -> float | None:
         return None
 
 
+_FUNCTION_RE = re.compile(r"^\S+ kind:function\(.*\baddr:0x([0-9a-f]+)", re.M)
+
+
+def _function_starts(symbols: Path) -> list[int]:
+    """Sorted start addresses of the functions one symbols.txt names."""
+    if not symbols.is_file():
+        return []
+    text = symbols.read_text(encoding="utf-8", errors="replace")
+    return sorted({int(addr, 16) for addr in _FUNCTION_RE.findall(text)})
+
+
 def _ground_truth(root: Path) -> tuple[set[str], dict[tuple[str, str], int]]:
-    """Return valid module keys and EUR delinks text sizes by key."""
+    """Return valid module keys and EUR text sizes by key.
+
+    A ledger row is about one function. A unit normally holds one, so its
+    `.text` size is the function's; a unit with several is split where
+    symbols.txt says each function starts.
+    """
     modules: set[str] = set()
     sizes: dict[tuple[str, str], int] = {}
     for delinks in sorted((root / "config/eur/arm9").glob("**/delinks.txt")):
         _sections, tus = parse_delinks_file(delinks)
+        functions = _function_starts(delinks.with_name("symbols.txt"))
         for tu in tus:
             source = tu.get("source", "")
             if not source.startswith("src/"):
@@ -120,6 +138,13 @@ def _ground_truth(root: Path) -> tuple[set[str], dict[tuple[str, str], int]]:
             start = min(begin for begin, _end in text_sections)
             size = sum(max(0, end - begin) for begin, end in text_sections)
             sizes[(module, f"0x{start:08x}")] = size
+            for begin, end in text_sections:
+                inside = functions[
+                    bisect.bisect_left(functions, begin):bisect.bisect_left(functions, end)
+                ]
+                if len(inside) > 1:
+                    for first, after in zip(inside, inside[1:] + [end]):
+                        sizes[(module, f"0x{first:08x}")] = after - first
     return modules, sizes
 
 
