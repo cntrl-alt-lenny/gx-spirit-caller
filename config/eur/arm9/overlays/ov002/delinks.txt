@@ -8887,7 +8887,7 @@ src/overlay002/func_ov002_0224f7a0.s:
     complete
     .text start:0x0224f7a0 end:0x0224f824
 
-src/overlay002/func_ov002_0224f824.s:
+src/overlay002/func_ov002_0224f824.c:
     complete
     .text start:0x0224f824 end:0x0224f8ac
 
