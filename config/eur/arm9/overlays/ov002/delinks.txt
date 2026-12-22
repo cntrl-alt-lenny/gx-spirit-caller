@@ -2933,7 +2933,7 @@ src/overlay002/func_ov002_021ee644.c:
     complete
     .text start:0x021ee644 end:0x021ee668
 
-src/overlay002/func_ov002_021ee668.s:
+src/overlay002/func_ov002_021ee668.c:
     complete
     .text start:0x021ee668 end:0x021ee704
 src/overlay002/func_ov002_021ee704.c:
