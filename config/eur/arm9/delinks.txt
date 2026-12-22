@@ -13532,7 +13532,7 @@ src/main/func_02078eec.s:
     complete
     .text start:0x02078eec end:0x02078f08
 
-src/main/func_02078f08.s:
+src/main/func_02078f08.legacy.c:
     complete
     .text start:0x02078f08 end:0x02078f50
 
