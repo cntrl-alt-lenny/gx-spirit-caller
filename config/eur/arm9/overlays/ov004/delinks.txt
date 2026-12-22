@@ -510,7 +510,7 @@ src/overlay004/func_ov004_021d4870.c:
     complete
     .text start:0x021d4870 end:0x021d48bc
 
-src/overlay004/func_ov004_021d48bc.s:
+src/overlay004/func_ov004_021d48bc.c:
     complete
     .text start:0x021d48bc end:0x021d4914
 
