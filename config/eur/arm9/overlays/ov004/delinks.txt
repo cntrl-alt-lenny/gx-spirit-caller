@@ -614,7 +614,7 @@ src/overlay004/func_ov004_021d5838.c:
     complete
     .text start:0x021d5838 end:0x021d5a10
 
-src/overlay004/func_ov004_021d5a10.s:
+src/overlay004/func_ov004_021d5a10.c:
     complete
     .text start:0x021d5a10 end:0x021d5a90
 
