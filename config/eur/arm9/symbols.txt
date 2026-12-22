@@ -11290,6 +11290,7 @@ data_02170214 kind:bss addr:0x02170214
 data_02171905 kind:bss addr:0x02171905
 data_02181906 kind:bss addr:0x02181906
 data_02186a58 kind:bss addr:0x02186a58
+data_02186a68 kind:bss addr:0x02186a68
 data_02186ae8 kind:bss addr:0x02186ae8
 data_02186aee kind:bss addr:0x02186aee
 data_02186af0 kind:bss addr:0x02186af0

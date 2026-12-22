@@ -981,9 +981,10 @@ src/overlay006/func_ov006_021be8ec.c:
     complete
     .text start:0x021be8ec end:0x021be948
 
-src/overlay006/func_ov006_021be948.s:
+src/overlay006/func_ov006_021be948.c:
     complete
     .text start:0x021be948 end:0x021bee68
+    .data start:0x021cc034 end:0x021cc03c
 
 src/overlay006/func_ov006_021bee68.c:
     complete
@@ -2495,10 +2496,6 @@ src/overlay006/data_ov006_021cbbb0.c:
 src/overlay006/data_ov006_021cbbc8.c:
     complete
     .data start:0x021cbbc8 end:0x021cbbd8
-
-src/overlay006/data_ov006_021cc034.c:
-    complete
-    .data start:0x021cc034 end:0x021cc03c
 
 src/overlay006/data_ov006_021cc03c.c:
     complete

@@ -1,7 +1,7 @@
 ; Cluster A .bss wave 1 — main module residue (after 10-symbol pilot at 0x02102c60).
 ; Per brief 116. mwasmarm syntax + dsd LCF auto-routing.
 ;
-; 56 .bss symbols, range 0x02105f3c..0x02186b00.
+; 50 .bss symbols, range 0x02105f3c..0x02186a58.
 ; split from the original single-TU cluster to carve out matched symbols (fragment 2 of 5, cm-bss-convert-1).
 ; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-2).
 ; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-3).
@@ -160,21 +160,3 @@ data_02171905:
         .global data_02181906
 data_02181906:
         .space 0x5152
-        .global data_02186a58
-data_02186a58:
-        .space 0x90
-        .global data_02186ae8
-data_02186ae8:
-        .space 0x6
-        .global data_02186aee
-data_02186aee:
-        .space 0x2
-        .global data_02186af0
-data_02186af0:
-        .space 0x8
-        .global data_02186af8
-data_02186af8:
-        .space 0x4
-        .global data_02186afc
-data_02186afc:
-        .space 0x4
