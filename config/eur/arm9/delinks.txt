@@ -12695,7 +12695,7 @@ src/main/func_0206ecc0.c:
 
 
 
-src/main/func_0206eccc.s:
+src/main/func_0206eccc.legacy.c:
     complete
     .text start:0x0206eccc end:0x0206ed54
 
