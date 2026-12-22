@@ -14,14 +14,14 @@ static inline void layers(volatile u32 *reg, u32 mask, int on) {
     if (on) *reg = (*reg & ~0x1f00) | ((bits | mask) << 8);
     else *reg = (*reg & ~0x1f00) | ((bits & ~mask) << 8);
 }
-typedef struct { char pad[0x68]; int left, right;
+typedef struct { char pad[0x44]; int active; char pad48[0x20]; int left, right;
     char pad70[0x14];
     int index;
     char pad88[0x198];
     int f220, f224, f228, f22c, f230, f234, f238; } Counters;
 extern Counters data_ov004_0220b500;
 extern struct { char pad[0xcd0]; int pending; } data_ov004_0220e500;
-extern char data_021040ac[];
+extern struct { char pad[0xbac]; int result; } data_021040ac;
 extern struct { char pad[0xa68]; u32 flags; } data_02104f4c;
 extern char data_ov004_02209d88[],data_ov004_02209da0[],data_ov004_02209db8[],data_ov004_02209dd0[],data_ov004_022915e8[];
 extern state_t data_02102c90;
@@ -54,7 +54,6 @@ extern int func_ov004_021ce364(Record *);
 extern int func_ov004_021d8648(char *);
 extern void func_ov004_021d8798(void *,const char *,int);
 extern void func_ov004_021d8cd0(void *);
-#define W(p,o) (*(int *)((char *)(p)+(o)))
 void func_ov004_021ce4a8(void) {
  u16 pal[16];
  Obj a;
@@ -68,7 +67,7 @@ void func_ov004_021ce4a8(void) {
  data_ov004_0220b500.left=data_ov004_0220b500.right=0;
  if(data_ov004_0220e500.pending) {
   t=func_ov004_021ce364((Record *)(self+0x3cd4));
-  W(data_021040ac,0xbac)=t;
+  data_021040ac.result=t;
   if(t>=0) {
    func_0208e2f4((u16 *)0x04001050,28,-16);
    func_0208c884((u16 *)0x0400106c,0);
@@ -79,7 +78,7 @@ void func_ov004_021ce4a8(void) {
    func_0208c884((u16 *)0x0400106c,-16);
    *(u16 *)0x04001050=0;
   }
-  W(self,0x3cd0)=0;
+  *(int *)(self+0x3cd0)=0;
  }
  func_ov004_021ca4f8();
  func_ov004_021cded0(0);
@@ -91,7 +90,7 @@ void func_ov004_021ce4a8(void) {
  *(volatile u16 *)0x0400100c=(*(volatile u16 *)0x0400100c & 0x43)|0x408;
  func_02094504(0,(void *)func_0208de4c(),32);
  func_02094504(0,(void *)func_0208e0a0(),0x800);
- if(W(&data_ov004_0220b500,0x44)) {
+ if(data_ov004_0220b500.active) {
   *(volatile u16 *)0x0400100c=(*(volatile u16 *)0x0400100c & ~3)|2;
   task=func_02006c0c(data_ov004_02209d88,4,0);
   func_0201d47c(&a);
@@ -107,7 +106,7 @@ void func_ov004_021ce4a8(void) {
  *(volatile u32 *)0x0400101c=0;
  *(volatile u16 *)0x0400100e=(*(volatile u16 *)0x0400100e & 0x43)|0x684;
  func_02094504(0,func_0208dd9c(),64);
- if(W(&data_ov004_0220b500,0x44)) task=func_02006c0c(data_ov004_02209da0,4,0);
+ if(data_ov004_0220b500.active) task=func_02006c0c(data_ov004_02209da0,4,0);
  else task=func_02006c0c(data_ov004_02209db8,4,0);
  func_0201d47c(&b);
  b.f0=(u32)task;
@@ -123,7 +122,7 @@ void func_ov004_021ce4a8(void) {
  func_ov004_021c9fcc(self+0x5f90,(int)data_ov004_02209dd0,2,0xc00,1);
  func_ov004_021d8648(data_ov004_022915e8);
  menu=&data_ov004_0220b500;
- if(W(menu,0x44)==0) {
+ if(menu->active==0) {
   int i;
   func_02001d0c(&data_02102c90,20,12);
   vram=(char *)func_0208de4c()+0x1e20;
@@ -147,7 +146,7 @@ void func_ov004_021ce4a8(void) {
  func_ov004_021c9ef0(233);
  packet=2;
  func_02034888(3,&packet,2);
- if(W(self,0x44)) {
+ if(((Counters *)self)->active) {
   if(data_02104f4c.flags&0x800000)return;
   func_02009758(43);
   data_02104f4c.flags|=0x800;

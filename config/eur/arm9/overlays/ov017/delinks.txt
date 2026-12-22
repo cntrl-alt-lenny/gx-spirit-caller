@@ -118,7 +118,7 @@ src/overlay017/ov017_stubs_b4568.c:
 
 
 
-src/overlay017/func_ov017_021b4570.s:
+src/overlay017/func_ov017_021b4570.c:
     complete
     .text start:0x021b4570 end:0x021b4db0
 
