@@ -999,7 +999,7 @@ src/main/func_02006b4c.c:
     complete
     .text start:0x02006b4c end:0x02006c0c
 
-src/main/func_02006c0c.s:
+src/main/func_02006c0c.c:
     complete
     .text start:0x02006c0c end:0x02006e1c
 
