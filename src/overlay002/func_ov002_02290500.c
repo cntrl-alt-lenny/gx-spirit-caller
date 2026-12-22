@@ -14,7 +14,7 @@ extern int func_ov002_0227c678(int,int,int);
 extern unsigned short func_0202b9b0(unsigned short);
 extern int func_ov002_022815a4(int,int);
 /* The unsigned division helper returns the remainder in the high word. */
-extern unsigned long long func_020b3a7c(u32, u32);
+extern unsigned long long _u32_div_f(u32, u32);
 extern u32 func_ov002_021b00d0(u32);
 extern int func_ov002_0228c864(int,u32,int (*)(int,int));
 extern int func_ov002_0228c924(int,Predicate,int (*)(int,int));
@@ -144,7 +144,7 @@ void func_ov002_02290500(int player,int kind,int (*callback)()) {
    state=&data_ov002_022cf16c[side&1];
    u32 index=func_ov002_021b00d0(state->count);
    for(i=0;i<state->count;i++) {
-    index=func_020b3a7c(index+1,((struct Player *)state)->count) >> 32;
+    index=_u32_div_f(index+1,((struct Player *)state)->count) >> 32;
     if(callback(side,11,index)) { func_ov002_02259774(side,11,index,11); return; }
    }
   }

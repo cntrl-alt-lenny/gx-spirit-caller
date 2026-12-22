@@ -9,7 +9,7 @@ src/overlay017/func_ov017_021b2280.c:
     complete
     .text start:0x021b2280 end:0x021b22ec
 
-src/overlay017/func_ov017_021b22ec.s:
+src/overlay017/func_ov017_021b22ec.c:
     complete
     .text start:0x021b22ec end:0x021b2bdc
 

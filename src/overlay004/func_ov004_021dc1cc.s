@@ -4,7 +4,7 @@
 ; Thumb gap-object mode (brief 406 stretch).
 
         .text
-        .extern func_020b3a7c
+        .extern _u32_div_f
         .global func_ov004_021dc1cc
         .thumb
 func_ov004_021dc1cc:
@@ -47,7 +47,7 @@ func_ov004_021dc1cc:
     add r0, r7, r0
     ldr r1, [sp, #0x0]
     ldr r1, [r1, #0xc]
-    bl func_020b3a7c
+    bl _u32_div_f
     ldrb r0, [r5, r1]
     strb r7, [r5, r1]
     strb r0, [r5, r4]

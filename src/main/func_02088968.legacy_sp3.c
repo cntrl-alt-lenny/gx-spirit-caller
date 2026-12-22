@@ -32,7 +32,7 @@ extern void func_02094fa0(int,int,int,int,int);
 extern void func_02094fe4(int,int,int,int,int,int,int);
 extern void func_020950a0(int,int,int,int);
 extern int func_020b3870(int,int);
-extern unsigned int func_020b3a7c(unsigned int,unsigned int);
+extern unsigned int _u32_div_f(unsigned int,unsigned int);
 int func_02088968(int mode, char *a, char *b, unsigned int size, int kind, int x, int y, int flag, int divisor1, int height, int p, int q, int divisor2, void (*enabled)(char *, char *, int, int, int), int extra)
 {
     int mask = 0, slot = -1, width, offset, is8;
@@ -51,7 +51,7 @@ int func_02088968(int mode, char *a, char *b, unsigned int size, int kind, int x
         if (!is8) amount >>= 1;
         width = (width + 16) & ~31;
         blocks = width >> 5;
-        offset = blocks * func_020b3a7c(amount, divisor2);
+        offset = blocks * _u32_div_f(amount, divisor2);
         length = 32; if (!is8) length >>= 1; length *= blocks;
     }
     fmt = is8 ? PCM8 : PCM16;
@@ -80,7 +80,7 @@ int func_02088968(int mode, char *a, char *b, unsigned int size, int kind, int x
     func_020950a0(mask,3,slot >= 0 ? 1 << slot : 0,0);
     s->active=1; s->mode=mode; s->mask=10; s->mask2=mask; s->mask3=3; s->slot=slot;
     s->kind=kind; s->first=a; s->second=b; s->size=size;
-    s->count=func_020b3a7c(size,divisor2); s->index=0;
+    s->count=_u32_div_f(size,divisor2); s->index=0;
     s->divisor=divisor2; s->callback=enabled; s->extra=extra; s->height=height;
     func_0208b0d0(&s->sub.initial);
     func_0208b0a4(&s->sub.ramp,height << 8,1);

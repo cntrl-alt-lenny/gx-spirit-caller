@@ -13,7 +13,7 @@
 ;     orrs  r5, r1, r3
 ;     bne   .L_020b36cc          ; branches *inside* func_020b3658
 ;     mov   r1, r2
-;     bl    .L_020b3a84          ; calls *inside* func_020b3a7c
+;     bl    .L_020b3a84          ; calls *inside* _u32_div_f
 ;     cmp   r4, #0x0
 ;     movne r0, r1
 ;     mov   r1, #0x0
@@ -30,7 +30,7 @@
 ;
 ;   - `.L_020b36cc` is an internal label inside `func_020b3658`
 ;     (another entry into the same 64-bit divide).
-;   - `.L_020b3a84` is `func_020b3a7c + 8` — the post-skip-early-
+;   - `.L_020b3a84` is `_u32_div_f + 8` — the post-skip-early-
 ;     exit entry point.
 ;
 ; Those two targets can't come out of a plain C expression. Even
@@ -97,7 +97,7 @@ not_zero:
         orrs    r5, r1, r3
         .word   0x1affffa5                      ; bne .L_020b36cc (inside func_020b3658)
         mov     r1, r2
-        .word   0xeb000091                      ; bl  .L_020b3a84 (func_020b3a7c + 8)
+        .word   0xeb000091                      ; bl  .L_020b3a84 (_u32_div_f + 8)
         cmp     r4, #0x0
         movne   r0, r1
         mov     r1, #0x0

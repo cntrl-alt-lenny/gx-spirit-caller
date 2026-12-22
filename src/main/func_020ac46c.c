@@ -1,4 +1,4 @@
-extern unsigned int func_020b3a7c(unsigned int, unsigned int);
+extern unsigned int _u32_div_f(unsigned int, unsigned int);
 extern unsigned short data_020c3754[];
 extern unsigned char data_020c36d4[];
 
@@ -38,7 +38,7 @@ unsigned int func_020ac46c(int base, int limit, GetcFn fn, void *src, int *consu
     }
 
     if (base != 0) {
-        cutoff = func_020b3a7c(0xffffffff, base);
+        cutoff = _u32_div_f(0xffffffff, base);
     }
 
     while (count <= limit && c != -1 && !(state & 0x60)) {
@@ -90,7 +90,7 @@ unsigned int func_020ac46c(int base, int limit, GetcFn fn, void *src, int *consu
                 base = 10;
             }
             if (cutoff == 0) {
-                cutoff = func_020b3a7c(0xffffffff, base);
+                cutoff = _u32_div_f(0xffffffff, base);
             }
             if (IsDigit(c)) {
                 if ((c -= '0') >= base) {

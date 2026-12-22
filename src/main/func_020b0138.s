@@ -5,9 +5,9 @@
         .text
         .extern func_020b0034
         .extern func_020b1854
-        .extern func_020b1964
+        .extern _dadd
         .extern func_020b1e88
-        .extern func_020b2b50
+        .extern _deq
         .global func_020b0138
         .arm
 func_020b0138:
@@ -23,7 +23,7 @@ func_020b0138:
     ldr r2, [sp, #0x8]
     ldr r3, [sp, #0xc]
     mov r1, r0
-    bl func_020b2b50
+    bl _deq
     bne .L_108
 .L_f4:
     ldr r0, [sp, #0x8]
@@ -75,7 +75,7 @@ func_020b0138:
     ldr r1, [sp, #0xc]
     mov r2, r0
     mov r3, r1
-    bl func_020b1964
+    bl _dadd
     ldmia sp!, {r4, lr}
     add sp, sp, #0x10
     bx lr

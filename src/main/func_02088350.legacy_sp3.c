@@ -25,7 +25,7 @@ extern char data_021a5138[];
 extern int  OS_DisableIrq(void);
 extern void OS_RestoreIrq(int irq);
 extern void func_020882d4(struct S88350 *p);
-extern int  func_020b3a7c(int a, int b);
+extern int  _u32_div_f(int a, int b);
 extern int  func_02087348(void);
 extern void func_020880bc(struct S88350 *p, int v);
 extern int func_02088170(int a, int _unused, int c, int d);
@@ -42,13 +42,13 @@ int func_02088350(struct S88350 *p, int mode, int buf, int total, int a4, int a5
     if ((((int)(p->f24 << 31)) >> 31) != 0) func_020882d4(p);
 
     {
-        int q = func_020b3a7c(total, p->f48 * (a5 << 5));
+        int q = _u32_div_f(total, p->f48 * (a5 << 5));
         int x;
         q = q * a5;
         p->f28 = q << 5;
         x = p->f28;
         if (mode == 1) x = (unsigned int)x >> 1;
-        tmp = func_020b3a7c(a4 * x, a5);
+        tmp = _u32_div_f(a4 * x, a5);
     }
     p->f40 = func_02087348();
     if (p->f40 < 0) return 0;

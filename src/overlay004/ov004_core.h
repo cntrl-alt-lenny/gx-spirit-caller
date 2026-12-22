@@ -150,7 +150,7 @@ extern char data_ov004_0220f228[];   /* f228 record array (stride 84)        */
  *  The cohort is a crypto/util library: XOR (021dbfa8), table CRC-32
  *  (021dc0e8 byte loop / 021dc128 finalize `^0xFFFFFFFF`), RC4 PRGA (021dc154),
  *  keystream-XOR (021dc19c), interleave (021dbf6c), init-seq (021dbecc).
- *  Recipes: divmod helpers func_020b3870 (q=`extern int`->r0) / func_020b3a7c
+ *  Recipes: divmod helpers func_020b3870 (q=`extern int`->r0) / _u32_div_f
  *  (rem=`extern long long`->`(int)(x>>32)`=r1); keystream XOR needs a TEMP
  *  (`uchar k=f(); dst[i]=k^src[i]`) to put k in r1 not r0 (reg-alloc); CRC
  *  finalize `(uchar)(crc ^ 0xFFFFFFFF)`. dcheck: drop trailing literal-pool

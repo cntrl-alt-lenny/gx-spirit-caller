@@ -1,0 +1,119 @@
+typedef unsigned int u32;
+typedef unsigned short u16;
+extern char *GetSystemWork(void);
+extern void func_02094504(int,void *,int);
+extern void func_0200592c(void),func_02005ee0(void);
+extern int func_0208cc90(void);
+extern void func_0208d1e4(int),func_02005bfc(int),func_02001a34(int),func_02001d68(int),func_02009758(int);
+extern void func_0208e318(int *,int,int,int,int);
+extern void func_0208e2f4(void *,int,int);
+extern void func_0208c8cc(u32,u32,u32),func_0208da2c(int),func_0208c8b0(u32);
+extern void func_0208d7ac(u16),func_0208d8c0(u16),func_0208d6f4(u16),func_0208d138(u16),func_0208d0bc(u16),func_0208d030(u16),func_0208cfa4(u16);
+extern void func_0201d5c0(int,int);
+extern int func_0202adf8(int);
+extern void func_0202ae1c(int),func_0202c070(int);
+extern void func_0208c884(u16 *,int);
+extern u32 func_0202b0e0(int);
+extern int func_0202de9c(int),func_0202e2f8(int),func_0202bb20(int),func_0202bb54(int),func_020b3870(int,int);
+extern u32 func_ov017_021b2280(u32);
+extern void func_ov017_021b680c(void *),func_ov017_021b2ddc(void *);
+extern char data_ov017_021b8528[],data_ov017_021b8894[],data_ov017_021b8570[];
+extern int data_020b4768;
+typedef struct { u32 x; u32 lang:3; u32 rest:29; char pad[0xa60]; u32 flagsLo:16; u32 flagsHi:16; u32 a6c; u32 a70; u32 flags:16; u32 unused74:16; u32 a78; u32 unused:10; u32 count0:10; u32 count1:8; u32 count2:4; struct {u16 n;u16 pad;u32 more;} entries[16]; } Save;
+extern Save data_02104f4c;
+extern u16 data_0210594c[];
+#define W(a) (*(volatile u32 *)(a))
+#define H(a) (*(volatile u16 *)(a))
+int func_ov017_021b22ec(void) {
+ int total0,total1,total2,own0,own1,own2,seen0,seen1,seen2;
+ int p0,p1,p2,pa,max,n,i,id;
+ 
+ int k,j;
+ char *rec;
+ { u32 val = W(0x04000000); val &= ~0x1f00; W(0x04000000) = val; }
+ W(0x04001000) = W(0x04001000) & ~0x1f00;
+ func_02094504(0xc0,(void *)0x07000000,0x400);
+ func_02094504(0xc0,(void *)0x07000400,0x400);
+ func_02094504(0,(void *)0x05000000,0x400);
+ func_02094504(0,(void *)0x05000400,0x400);
+ func_0200592c(); func_0208d1e4(0x1ff);
+ func_02094504(0,(void *)0x06800000,0xa4000);
+ func_0208cc90();
+ H(0x04000050)=0; H(0x04001050)=0;
+ func_0208e318((int *)0x04000050,0,0,0,0);
+ func_0208e318((int *)0x04001050,0,0,0,0);
+ func_0208e2f4((void *)0x04000050,0,0); func_0208e2f4((void *)0x04001050,0,0);
+ { u16 power = H(0x04000304); power |= 0x8000; H(0x04000304) = power; }
+ func_0208c8cc(1,0,0);func_0208da2c(1);func_0208d7ac(0x10);func_0208d8c0(2);func_0208d6f4(0x20);
+ W(0x04000000)=(W(0x04000000)&0xffcfffef)|0x200010;
+ func_0201d5c0(4,2);
+ H(0x0400000e)=(H(0x0400000e)&0x43)|0x1980;
+ H(0x0400000c)=(H(0x0400000c)&0x43)|0x5e80;
+ H(0x0400000a)=(H(0x0400000a)&0x43)|0x5c08;
+ H(0x04000008)=(H(0x04000008)&0x43)|0x1a08;
+ func_0208c8b0(0);func_0208d138(4);func_0208d030(0x80);func_0208d0bc(8);func_0208cfa4(0x100);
+ W(0x04001000)=(W(0x04001000)&0xffcfffef)|0x200010;
+ func_0201d5c0(9,2);
+ H(0x0400100e)=(H(0x0400100e)&0x43)|0x1f80;
+ H(0x0400100c)=(H(0x0400100c)&0x43)|0x1e08;
+ H(0x0400100a)=(H(0x0400100a)&0x43)|0x1d08;
+ H(0x04001008)=(H(0x04001008)&0x43)|0x8000;
+ func_02005bfc(3);func_02005ee0();
+ func_0202adf8((int)data_ov017_021b8528);
+ func_0202ae1c(data_02104f4c.lang);func_0202c070(data_02104f4c.lang);
+ func_02001a34(6);func_02001d68(data_02104f4c.lang);
+ func_0208c884((u16 *)0x0400006c,-16);func_0208c884((u16 *)0x0400106c,-16);
+ H(0x0400000e)=(H(0x0400000e)&~3)|3;
+ H(0x0400000c)=(H(0x0400000c)&~3)|2;
+ H(0x0400000a)=(H(0x0400000a)&~3)|1;
+ H(0x04000008)=(H(0x04000008)&~3)|1;
+ H(0x0400100e)=(H(0x0400100e)&~3)|3;
+ H(0x0400100c)=(H(0x0400100c)&~3)|2;
+ H(0x0400100a)=H(0x0400100a)&~3;
+ H(0x04001008)=H(0x04001008)&~3;
+ total0=0;total1=0;total2=0;own2=0;
+ n=data_020b4768;own0=0;own1=0;seen0=0;seen1=0;seen2=0;
+ for(i=1;i<n;i++) {
+  id=func_0202b0e0(i);
+  if(id!=0x1b7f) {
+   switch(func_0202de9c(id)) {
+   case 0:case 1:case 2:case 3:
+    if(func_0202e2f8(id)==0) { total0++;if(func_0202bb20(id))own0++;if(func_0202bb54(id))seen0++; }break;
+   case 7:total1++;if(func_0202bb20(id))own1++;if(func_0202bb54(id))seen1++;break;
+   case 8:total2++;if(func_0202bb20(id))own2++;if(func_0202bb54(id))seen2++;break;
+   }
+  }
+ }
+ if(total0==0)p0=0;else p0=func_020b3870(own0*100,total0);
+ if(total1==0)p1=0;else p1=func_020b3870(own1*100,total1);
+ if(total2==0)p2=0;else p2=func_020b3870(own2*100,total2);
+ {int total=total0+total1+total2;int owned=own0+own1+own2;if(total==0)pa=0;else pa=func_020b3870(owned*100,total);}
+ if(seen0==0)seen0=0;else seen0=func_020b3870(seen0*100,total0);
+ if(seen1==0)total1=0;else total1=func_020b3870(seen1*100,total1);
+ if(seen2==0)total2=0;else total2=func_020b3870(seen2*100,total2);
+ if(p0>=80)func_02009758(7);if(p1>=80)func_02009758(5);if(p2>=80)func_02009758(6);if(pa>=100)func_02009758(4);
+ if(seen0>=50)func_02009758(18);if(seen0>=100)func_02009758(19);
+ if(total1>=50)func_02009758(20);if(total1>=100)func_02009758(21);
+ if(total2>=50)func_02009758(22);if(total2>=100)func_02009758(23);
+ {u32 a=data_0210594c[0x29],b=data_0210594c[0x2c];max=b;if(b<=a)max=a;}
+ if(max>=5)func_02009758(28);if(max>=10)func_02009758(29);if(max>=20)func_02009758(30);if(max>=30)func_02009758(31);if(max>=40)func_02009758(32);
+ { int sums[3]={0,0,0};
+ rec=GetSystemWork()+0x18;
+ for(k=1;k<0x57;k++,rec+=0x18) {for(j=0;j<3;j++)sums[j]+=(unsigned char)rec[j-4];}
+ sums[0]+=data_02104f4c.count0;
+ sums[1]+=data_02104f4c.count1;
+ sums[2]+=data_02104f4c.count2;
+ if(sums[0]+sums[1]+sums[2]>=100)func_02009758(25);
+ if(sums[0]>=500)func_02009758(26);if(sums[1]>=100)func_02009758(27);
+ }
+ total0=func_ov017_021b2280(data_02104f4c.flags);
+ total1=func_ov017_021b2280((u16)data_02104f4c.flagsHi&0x7f);
+ total2=func_ov017_021b2280(data_02104f4c.flagsLo&0x7ff);
+ if(total0>=8)func_02009758(12);if(total0>=16)func_02009758(14);
+ if(total1>=3)func_02009758(34);if(total1>=7)func_02009758(35);
+ if(total2>=5)func_02009758(36);if(total2>=11)func_02009758(37);
+ total0=0;for(i=0;i<16;i++)if(data_02104f4c.entries[i].n>=2)total0++;
+ if(total0>=8)func_02009758(13);if(total0>=16)func_02009758(15);
+ func_ov017_021b680c(data_ov017_021b8894);func_ov017_021b2ddc(data_ov017_021b8570);
+ return 1;
+}

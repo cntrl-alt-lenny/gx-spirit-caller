@@ -1,4 +1,4 @@
-extern long long func_020b3a7c(unsigned int a, unsigned int b);
+extern long long _u32_div_f(unsigned int a, unsigned int b);
 
 typedef struct {
     int field0;
@@ -11,5 +11,5 @@ typedef struct {
 
 int func_02064d88(T_02064d88 *p, unsigned int divisor) {
     Q_02064d88 *q = p->q;
-    return (int)(func_020b3a7c(q->field0 * q->field4, divisor) >> 32);
+    return (int)(_u32_div_f(q->field0 * q->field4, divisor) >> 32);
 }

@@ -24,7 +24,7 @@ extern void func_020a6d94(File *p);
 extern int func_020a6dc4(File *p, unsigned int *out);
 extern char *func_020a7414(char *s, int c, unsigned int n);
 extern void *func_020a7368(char *dst, char *src, unsigned int n);
-extern unsigned int func_020b3a7c(unsigned int a, unsigned int b);
+extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
 
 unsigned int func_020a6e4c(char *dst, unsigned int size, unsigned int count, File *p) {
     int full;
@@ -103,5 +103,5 @@ unsigned int func_020a6e4c(char *dst, unsigned int size, unsigned int count, Fil
     if (p->kind != 2) {
         p->avail = 0;
     }
-    return func_020b3a7c(total, size);
+    return _u32_div_f(total, size);
 }

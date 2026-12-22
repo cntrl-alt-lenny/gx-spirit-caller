@@ -1,11 +1,11 @@
-; func_020b23a0 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _dsub — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b23a0
+        .global _dsub
         .arm
-func_020b23a0:
+_dsub:
     stmdb sp!, {r4, lr}
     eors ip, r1, r3
     eormi r3, r3, #-2147483648

@@ -13,7 +13,7 @@ extern void func_0207c698(char *a,int b);
 extern void func_020928cc(void *p,unsigned int size);
 extern int func_0209eb00(int a0);
 extern int func_0209eb48(int a0,Msg *msg);
-extern long long func_020b3a7c(unsigned int a,unsigned int b);
+extern long long _u32_div_f(unsigned int a,unsigned int b);
 #define G(off) (*(int *)((char *)data_021a088c + off))
 #define H(off) (*(unsigned short *)((char *)data_021a088c + off))
 void func_0207a868(Event *self) {
@@ -37,7 +37,7 @@ void func_0207a868(Event *self) {
    if((G(0x2264)&0xc00000)==0xc00000 && (count=func_02079e4c(G(0x2264)&0x3ffe))!=0) {
 
     n=G(0x2284);
-    if((int)(func_020b3a7c(n,count)>>32)==0) func_0207b0e0(8,0,n,0,0x728);
+    if((int)(_u32_div_f(n,count)>>32)==0) func_0207b0e0(8,0,n,0,0x728);
    }
    H(0x228e)=(1<<func_0207b18c((unsigned short)(32-OsCountZeroBits(self->mask))))>>1;
    func_020928cc((void *)G(0x2288),H(0x228c));

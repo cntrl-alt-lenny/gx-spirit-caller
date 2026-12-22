@@ -1,6 +1,6 @@
 extern char data_ov002_022ce950[];
 extern char data_ov002_022cf178[];
-extern long long func_020b3a7c(unsigned int, unsigned int);
+extern long long _u32_div_f(unsigned int, unsigned int);
 extern int func_ov002_0229ade0(int cmd, int a, int b, int c);
 
 void func_ov002_021d20b0(void)
@@ -19,7 +19,7 @@ void func_ov002_021d20b0(void)
         }
         *(unsigned int *)(data_ov002_022ce950 + 0x810) = t + 1;
         {
-            long long r = func_020b3a7c(t >> 1, cnt);
+            long long r = _u32_div_f(t >> 1, cnt);
             func_ov002_0229ade0(7, side, 0xb, (int)(r >> 32));
         }
     }

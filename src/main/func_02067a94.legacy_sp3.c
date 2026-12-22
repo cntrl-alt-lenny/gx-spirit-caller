@@ -1,5 +1,5 @@
 /* The runtime returns quotient in the low word and remainder in the high word. */
-extern unsigned long long func_020b3a7c(unsigned int dividend, unsigned int divisor);
+extern unsigned long long _u32_div_f(unsigned int dividend, unsigned int divisor);
 unsigned char func_02067a94(unsigned char *table, unsigned char limit,
                           unsigned char *key, unsigned int length,
                           unsigned char *state, unsigned int *index)
@@ -19,7 +19,7 @@ unsigned char func_02067a94(unsigned char *table, unsigned char limit,
             *state += length;
         }
         value = mask & *state;
-        if (count > 11) value = func_020b3a7c(value, limit) >> 32;
+        if (count > 11) value = _u32_div_f(value, limit) >> 32;
     } while (value > limit);
     return value;
 }

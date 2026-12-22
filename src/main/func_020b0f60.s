@@ -12,8 +12,8 @@
         .extern func_020b1840
         .extern func_020b1854
         .extern func_020b1d80
-        .extern func_020b23a0
-        .extern func_020b2b50
+        .extern _dsub
+        .extern _deq
         .global func_020b0f60
         .arm
 func_020b0f60:
@@ -34,7 +34,7 @@ func_020b0f60:
     mov r2, r8
     mov r3, r6
     mov r5, r4, asr #0x18
-    bl func_020b2b50
+    bl _deq
     bne .L_b80
     strb r5, [r7]
     mov r1, #0x0
@@ -71,7 +71,7 @@ func_020b0f60:
     mov r1, r0
     mov r2, r8
     mov r3, r6
-    bl func_020b23a0
+    bl _dsub
     mov r8, r0
     mov r6, r1
 .L_bf0:

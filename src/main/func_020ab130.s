@@ -10,10 +10,10 @@
         .extern data_0210283c
         .extern func_020a6cc8
         .extern func_020b1188
-        .extern func_020b23a0
-        .extern func_020b2978
-        .extern func_020b2ab4
-        .extern func_020b2bdc
+        .extern _dsub
+        .extern _dgr
+        .extern _dls
+        .extern _dneq
         .extern func_020b30e4
         .extern func_020b33d0
         .global func_020ab130
@@ -420,7 +420,7 @@ func_020ab130:
     mov r0, #0x0
     mov r3, r1
     mov r1, r0
-    bl func_020b23a0
+    bl _dsub
     b .L_57c
 .L_578:
     bl func_020a6cc8
@@ -1153,7 +1153,7 @@ func_020ab130:
     mov r0, #0x0
     ldmia r1, {r2, r3}
     mov r1, r0
-    bl func_020b23a0
+    bl _dsub
     add sp, sp, #0xa8
     ldmia sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
 .L_f88:
@@ -1167,13 +1167,13 @@ func_020ab130:
     mov r1, r0
     mov r2, r4
     mov r3, r6
-    bl func_020b2bdc
+    bl _dneq
     beq .L_1008
     mov r0, r4
     mov r1, r6
     mov r2, #0x0
     mov r3, #0x100000
-    bl func_020b2ab4
+    bl _dls
     bcs .L_1008
     ldr r0, [sp, #0xd0]
     mov r1, #0x1
@@ -1194,7 +1194,7 @@ _LIT9: .word 0x7fefffff
     mov r0, r4
     mov r1, r6
     mvn r2, #0x0
-    bl func_020b2978
+    bl _dgr
     bls .L_1034
     ldr r0, [sp, #0xd0]
     mov r2, #0x1
@@ -1212,7 +1212,7 @@ _LIT9: .word 0x7fefffff
     mov r1, r0
     mov r2, r4
     mov r3, r6
-    bl func_020b23a0
+    bl _dsub
     mov r4, r0
     mov r6, r1
 .L_1068:
