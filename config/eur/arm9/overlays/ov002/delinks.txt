@@ -13370,7 +13370,7 @@ src/overlay002/func_ov002_022a7f54.c:
 src/overlay002/func_ov002_022a8084.c:
     complete
     .text start:0x022a8084 end:0x022a8190
-src/overlay002/func_ov002_022a8190.s:
+src/overlay002/func_ov002_022a8190.c:
     complete
     .text start:0x022a8190 end:0x022a822c
 src/overlay002/func_ov002_022a822c.c:
