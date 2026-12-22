@@ -8380,7 +8380,7 @@ src/overlay002/func_ov002_0224958c.c:
 src/overlay002/func_ov002_022496b4.c:
     complete
     .text start:0x022496b4 end:0x02249790
-src/overlay002/func_ov002_02249790.s:
+src/overlay002/func_ov002_02249790.c:
     complete
     .text start:0x02249790 end:0x02249818
 
