@@ -20789,3 +20789,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021c3150	ov002	132	default	factory	shipped	100	n/a		factory-1222-L6	
 0x021c3150	ov002	132	legacy	factory	parked	14.3	unknown	UNCLASSIFIED:unknown	factory-1222-L6	
 0x021c3150	ov002	132	legacy_sp3	factory	parked	51.5	unknown	UNCLASSIFIED:unknown	factory-1222-L6	
+0x02252734	ov002	132	default	factory	shipped	100	n/a		factory-1222-L6	
