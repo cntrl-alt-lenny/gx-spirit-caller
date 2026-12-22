@@ -20797,3 +20797,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021d52a0	ov004	120	default	factory	shipped	100	n/a		factory-1222-L3	
 0x02064580	main	96	legacy_sp3	factory	shipped	100	n/a		factory-1222-L3	
 0x02064580	main	96	default	factory	parked	54.2	unknown	UNCLASSIFIED:unknown	factory-1222-L3	
+0x02054ca8	main	80	default	factory	parked	4.5	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x02054ca8	main	80	legacy	factory	parked	61.9	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x02054ca8	main	80	legacy_sp3	factory	parked	70	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
