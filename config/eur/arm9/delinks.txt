@@ -13650,7 +13650,7 @@ src/main/func_0207ae74.legacy.c:
     complete
     .text start:0x0207ae74 end:0x0207af28
 
-src/main/func_0207af28.s:
+src/main/func_0207af28.legacy.c:
     complete
     .text start:0x0207af28 end:0x0207afa0
 
