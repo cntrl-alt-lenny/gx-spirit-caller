@@ -4,7 +4,7 @@
 
         .text
         .extern data_02102834
-        .extern data_02102b00
+        .extern data_02102b08
         .extern data_02102c1c
         .extern func_020b0034
         .extern func_020b0138
@@ -447,6 +447,6 @@ _LIT1: .word 0xbff00000
 _LIT2: .word data_02102834
 _LIT3: .word 0x7ff00000
 _LIT4: .word data_02102c1c
-_LIT5: .word data_02102b00+0x8
+_LIT5: .word data_02102b08
 _LIT6: .word 0x40140000
 _LIT7: .word 0x7fefffff
