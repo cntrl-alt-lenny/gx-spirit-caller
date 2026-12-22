@@ -10046,7 +10046,7 @@ src/main/func_02054d9c.legacy_sp3.c:
     complete
     .text start:0x02054d9c end:0x02054db8
 
-src/main/func_02054db8.s:
+src/main/func_02054db8.legacy_sp3.c:
     complete
     .text start:0x02054db8 end:0x02054dfc
 
