@@ -10263,7 +10263,7 @@ src/main/func_02057730.c:
     complete
     .text start:0x02057730 end:0x020577d8
 
-src/main/func_020577d8.s:
+src/main/func_020577d8.legacy_sp3.c:
     complete
     .text start:0x020577d8 end:0x02057844
 
