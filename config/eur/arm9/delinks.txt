@@ -8204,7 +8204,7 @@ src/main/func_02041978.legacy_sp3.c:
     complete
     .text start:0x02041978 end:0x02041ca8
 
-src/main/func_02041ca8.s:
+src/main/func_02041ca8.legacy_sp3.c:
     complete
     .text start:0x02041ca8 end:0x02041da8
 
