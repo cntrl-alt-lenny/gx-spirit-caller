@@ -20783,3 +20783,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0224a32c	ov002	164	default	factory	parked	90.2	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
 0x0224a32c	ov002	164	legacy	factory	parked	6.8	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
 0x0224a32c	ov002	164	legacy_sp3	factory	parked	66.7	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x0224df78	ov002	160	default	factory	shipped	100	n/a		factory-1222-L3	
