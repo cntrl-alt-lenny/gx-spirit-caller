@@ -178,6 +178,8 @@ ST_INFO = 12
 ST_OTHER = 13
 ST_SHNDX = 14
 
+STB_GLOBAL = 1
+
 SHN_UNDEF = 0
 SHN_ABS = 0xfff1
 
@@ -471,6 +473,31 @@ def _apply_pc24(
 # --------------------------------------------------------------------------- #
 
 
+def _named_section_bases(
+    buf: bytes, symtab_off: int, symtab_size: int, strtab: bytes,
+    allocated: dict[int, int],
+) -> dict[int, int]:
+    """Real base addresses of allocated sections, from the symbols in them.
+
+    `data_0219a8e4` at offset 0 of `.bss` puts that section at
+    0x0219a8e4. A section is left out, and so keeps its fictional base,
+    if no global symbol in it carries an address or if two disagree.
+    """
+    found: dict[int, set[int]] = {}
+    for ent in range(symtab_off, symtab_off + symtab_size, SYM_ENTRY_SIZE):
+        shndx = struct.unpack_from("<H", buf, ent + ST_SHNDX)[0]
+        if shndx not in allocated or buf[ent + ST_INFO] >> 4 != STB_GLOBAL:
+            continue
+        m = _NAME_ADDR_RE.search(_read_cstring(
+            strtab, struct.unpack_from("<I", buf, ent + ST_NAME)[0],
+        ))
+        if m:
+            # Bit 0 of a function's value marks Thumb, not an offset.
+            value = struct.unpack_from("<I", buf, ent + ST_VALUE)[0] & ~1
+            found.setdefault(shndx, set()).add(int(m.group(1), 16) - value)
+    return {i: b.pop() for i, b in found.items() if len(b) == 1}
+
+
 def resolve_elf_relocs(
     buf: bytes,
     *,
@@ -506,10 +533,10 @@ def resolve_elf_relocs(
     # symtab location and the linked strtab.
     section_bases_by_idx: dict[int, int] = {}
     section_offsets_by_idx: dict[int, int] = {}  # for reloc apply targeting
-    symtab_off = symtab_link = 0
+    symtab_off = symtab_size = symtab_link = 0
     found_symtab = False
     for (i, sh_name, sh_type, sh_flags,
-         sh_offset, _sh_size, sh_link, _sh_info, _sh_entsize
+         sh_offset, sh_size, sh_link, _sh_info, _sh_entsize
          ) in _iter_sections(out, e_shoff, e_shnum):
         name = _read_cstring(shstrtab, sh_name)
         if sh_type in (SHT_PROGBITS, SHT_NOBITS) and (sh_flags & SHF_ALLOC):
@@ -517,6 +544,7 @@ def resolve_elf_relocs(
             section_offsets_by_idx[i] = sh_offset
         elif sh_type == SHT_SYMTAB:
             symtab_off = sh_offset
+            symtab_size = sh_size
             symtab_link = sh_link
             found_symtab = True
 
@@ -535,6 +563,15 @@ def resolve_elf_relocs(
     if strtab_off + strtab_size > len(out):
         raise ResolveRelocsError("symtab strtab out of bounds")
     strtab = bytes(out[strtab_off:strtab_off + strtab_size])
+
+    # A unit that defines its own data reaches it through the section
+    # symbol (`.bss+0`), and one with several functions has a `.text` for
+    # each. The delinked side names the address or has one `.text`, so
+    # place every section where its own symbol names say it is.
+    if section_bases is None:
+        section_bases_by_idx.update(_named_section_bases(
+            out, symtab_off, symtab_size, strtab, section_bases_by_idx,
+        ))
 
     # Second pass: process every relocation section whose target
     # is an allocated section we just mapped.
