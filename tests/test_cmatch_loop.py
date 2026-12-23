@@ -26,6 +26,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
@@ -892,6 +893,30 @@ class TestTemporaryGapEnterExceptionSafety(unittest.TestCase):
             self.assertIn("complete", p1.read_text())
             self.assertIn("func_b.c", p2.read_text())
             self.assertIn("complete", p2.read_text())
+
+    def _gap_in_region(self, configured):
+        """Enter and leave a gap in config/eur/; returns the regions configured for it."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            delinks = root / "config/eur/arm9/delinks.txt"
+            delinks.parent.mkdir(parents=True)
+            original = b"src/main/func_a.c:\n    complete\n\nsrc/main/func_b.c:\n    complete\n"
+            delinks.write_bytes(original)
+            (root / "build.ninja").write_text(f"  sha1_file = gx-spirit-caller_{configured}.sha1\n")
+            calls = []
+            with (mock.patch.object(cl, "ROOT", root),
+                  mock.patch.object(cl, "_reconfigure", calls.append),
+                  mock.patch.object(cl, "_run_ninja_delink", lambda: None)):
+                with cl.TemporaryGap({delinks: ["src/main/func_a.c"]}):
+                    self.assertNotIn(b"func_a.c", delinks.read_bytes())
+            self.assertEqual(delinks.read_bytes(), original)
+            return calls
+
+    def test_configures_its_own_region_first(self):
+        # After a JPN build the EUR gap objects never appeared, and three
+        # tests above failed until something configured EUR again.
+        self.assertEqual(self._gap_in_region("jpn"), ["eur"])
+        self.assertEqual(self._gap_in_region("eur"), [])
 
     def test_successful_enter_still_works_normally(self):
         # Non-regression: the happy path (real ninja delink succeeds)
