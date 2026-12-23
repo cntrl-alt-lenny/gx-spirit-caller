@@ -1,7 +1,7 @@
 /* This caller passes a second argument beyond the current C definition. */
 #include "game/ov002_selection.h"
 
-extern void func_ov002_02285984(int arg0, int a);
+extern void func_ov002_02285984(void *buf, int a);
 extern void func_ov002_022859b4(void *arg0, int a);
 extern int func_ov002_02285a9c(int a, int b, int c, int n, void *entries);
 extern void func_ov002_021c4c9c(int a, int b, int *out);
@@ -19,7 +19,7 @@ void func_ov002_02286110(int a, int id, int n, void *entries, int *out)
 {
     char buf[0xc8];
     int slot;
-    func_ov002_02285984((int)buf, a);
+    func_ov002_02285984(buf, a);
     slot = func_ov002_02285a9c(a, id, 0, n, entries);
     if (slot >= 0) {
         if (data_ov002_022cd300.flags & 1) {

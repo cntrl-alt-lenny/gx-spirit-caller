@@ -2735,7 +2735,7 @@ extern int func_ov002_02281920(int, int);
 extern int func_ov002_02281994(int, int);
 extern int func_ov002_022819d4(int);
 extern int func_ov002_02281a20(void);
-extern void func_ov002_02285984(int);
+extern void func_ov002_02285984(void *);
 extern void func_ov002_022859b4(void *);
 extern int func_ov002_02285d68(int);
 extern int func_ov002_02285dd0(void *, void *);
