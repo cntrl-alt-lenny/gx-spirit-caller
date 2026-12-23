@@ -22496,3 +22496,17 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e36f4	ov004	252	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
 0x021fdbd8	ov004	244	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
 0x021f6b54	ov004	260	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021eb540	ov004	112	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
+0x021f5b94	ov004	116	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
+0x021e606c	ov004	120	default	factory	parked	36.7	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-A5	
+0x021e606c	ov004	120	legacy	factory	parked	9.1	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-A5	
+0x021e606c	ov004	120	legacy_sp3	factory	parked	9.7	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-A5	
+0x021e91cc	ov004	120	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
+0x021f423c	ov004	120	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
+0x021fa508	ov004	120	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
+0x021e4234	ov004	124	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
+0x021e4234	ov004	124	legacy	factory	parked	5.9	unknown	UNCLASSIFIED:unknown	factory-1223-A5	
+0x021e4234	ov004	124	default	factory	parked	29	unknown	UNCLASSIFIED:unknown	factory-1223-A5	
+0x021eb874	ov004	124	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
+0x02200090	ov004	124	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
+0x021f5df8	ov004	128	legacy_sp3	factory	shipped	100	n/a		factory-1223-A5	
