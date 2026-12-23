@@ -22624,3 +22624,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e15a4	ov004	208	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-thumb	
 0x021e1674	ov004	460	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-thumb	
 0x021e1e14	ov004	748	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-thumb	
+0x02032724	main	36	default	entry-field-value	parked	66.7	address-fold	PROVISIONAL:address-fold	eur-four-validation	4
+0x02032724	main	36	default	entry-field-address	shipped	100	n/a		eur-four-validation	2
