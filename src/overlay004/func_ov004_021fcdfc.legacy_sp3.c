@@ -1,8 +1,7 @@
 /* func_ov004_021fcdfc: queue this frame's packet for the wireless data share,
  * step the share, and copy out what each of the two consoles sent. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
 typedef struct {
     u16 command;

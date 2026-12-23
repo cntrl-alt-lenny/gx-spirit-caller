@@ -2,8 +2,7 @@
  * a gap from the front or the back of that screen's sorted list and links the
  * new block in there; halts if there is no room. */
 
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 typedef struct {
     u32 attr01;

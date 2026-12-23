@@ -1,0 +1,2 @@
+void func_ov004_021f54c8(void) {
+}

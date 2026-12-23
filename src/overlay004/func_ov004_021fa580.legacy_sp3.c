@@ -1,21 +1,12 @@
 /* func_ov004_021fa580: pick the dialog button under the stylus or bound to a
  * key, then activate it. */
 
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
 typedef struct {
     u16 x;
     u16 y;
 } Point;
-
-typedef struct {
-    u16 left;
-    u16 top;
-    u16 right;
-    u16 bottom;
-} Rect;
 
 typedef struct {
     void *window;

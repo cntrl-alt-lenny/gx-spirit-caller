@@ -1,11 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 x1;
-    u16 y1;
-    u16 x2;
-    u16 y2;
-} WindowRect;
+#include "ov004_wifi.h"
 
 static inline void setWnd0Position(int x1, int y1, int x2, int y2) {
     *(volatile u16 *)0x04000040 = ((x1 << 8) & 0xff00) | (x2 & 0xff);
@@ -27,18 +20,18 @@ static inline void setSubWnd1Position(int x1, int y1, int x2, int y2) {
     *(volatile u16 *)0x04001046 = ((y1 << 8) & 0xff00) | (y2 & 0xff);
 }
 
-void func_ov004_021ff6d4(int engine, int window, const WindowRect *rect) {
+void func_ov004_021ff6d4(int engine, int window, const Rect *rect) {
     if (engine == 1) {
         if (window == 0) {
-            setSubWnd0Position(rect->x1, rect->y1, rect->x2, rect->y2);
+            setSubWnd0Position(rect->left, rect->top, rect->right, rect->bottom);
         } else {
-            setSubWnd1Position(rect->x1, rect->y1, rect->x2, rect->y2);
+            setSubWnd1Position(rect->left, rect->top, rect->right, rect->bottom);
         }
     } else {
         if (window == 0) {
-            setWnd0Position(rect->x1, rect->y1, rect->x2, rect->y2);
+            setWnd0Position(rect->left, rect->top, rect->right, rect->bottom);
         } else {
-            setWnd1Position(rect->x1, rect->y1, rect->x2, rect->y2);
+            setWnd1Position(rect->left, rect->top, rect->right, rect->bottom);
         }
     }
 }

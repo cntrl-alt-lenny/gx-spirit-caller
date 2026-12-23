@@ -1,0 +1,5 @@
+extern unsigned char data_ov004_02293b90;
+
+void func_ov004_021eb690(void) {
+    data_ov004_02293b90 = 1;
+}

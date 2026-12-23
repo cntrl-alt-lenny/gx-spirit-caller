@@ -1,8 +1,7 @@
 /* func_ov004_021ff568: set the visible-plane mask (plus the colour-effect bit)
  * of one hardware window on the main or sub 2D engine. */
 
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 #define REG_G2_WININ (*(volatile u16 *)0x04000048)
 #define REG_G2_WINOUT (*(volatile u16 *)0x0400004a)

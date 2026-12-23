@@ -2,8 +2,7 @@
  * func_ov004_02200980 saved, then clear blending and BG scroll on both
  * screens and call func_0209aa64(1). */
 
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 struct SavedBanks {
     int bg;
