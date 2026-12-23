@@ -7445,13 +7445,9 @@ src/main/func_0203a950.c:
     complete
     .text start:0x0203a950 end:0x0203aae8
 
-src/main/func_0203aae8.s:
+src/main/func_0203aae8.c:
     complete
-    .text start:0x0203aae8 end:0x0203ab98
-
-src/main/func_0203ab98.c:
-    complete
-    .text start:0x0203ab98 end:0x0203ab9c
+    .text start:0x0203aae8 end:0x0203ab9c
 
 
 
@@ -12204,13 +12200,9 @@ src/main/func_0206bd30.legacy.c:
     complete
     .text start:0x0206bd30 end:0x0206bd74
 
-src/main/func_0206bd74.s:
+src/main/func_0206bd74.legacy.c:
     complete
-    .text start:0x0206bd74 end:0x0206be1c
-
-src/main/func_0206be1c.s:
-    complete
-    .text start:0x0206be1c end:0x0206be28
+    .text start:0x0206bd74 end:0x0206be28
 
 
 
@@ -13166,13 +13158,9 @@ src/main/func_02074cdc.legacy.c:
     complete
     .text start:0x02074cdc end:0x02074dcc
 
-src/main/func_02074dcc.s:
+src/main/func_02074dcc.legacy.c:
     complete
-    .text start:0x02074dcc end:0x02074e4c
-
-src/main/func_02074e4c.s:
-    complete
-    .text start:0x02074e4c end:0x02074e58
+    .text start:0x02074dcc end:0x02074e58
 
 src/main/func_02074e58.legacy.c:
     complete
@@ -13297,13 +13285,9 @@ src/main/func_02076ddc.legacy.c:
     complete
     .text start:0x02076ddc end:0x02077018
 
-src/main/func_02077018.s:
+src/main/func_02077018.legacy.c:
     complete
-    .text start:0x02077018 end:0x0207708c
-
-src/main/func_0207708c.s:
-    complete
-    .text start:0x0207708c end:0x02077094
+    .text start:0x02077018 end:0x02077094
 
 
 
@@ -19477,13 +19461,9 @@ src/main/func_020a978c.c:
     complete
     .text start:0x020a978c end:0x020a97b8
 
-src/main/func_020a97b8.s:
+src/main/func_020a97b8.c:
     complete
-    .text start:0x020a97b8 end:0x020a9914
-
-src/main/func_020a9914.s:
-    complete
-    .text start:0x020a9914 end:0x020a991c
+    .text start:0x020a97b8 end:0x020a991c
 
 src/main/func_020a991c.c:
     complete
@@ -19679,13 +19659,9 @@ src/main/func_020b0390.c:
     complete
     .text start:0x020b0390 end:0x020b03fc
 
-src/main/func_020b03fc.s:
+src/main/func_020b03fc.c:
     complete
-    .text start:0x020b03fc end:0x020b0448
-
-libs/nitro/func_020b0448.legacy.c:
-    complete
-    .text start:0x020b0448 end:0x020b044c
+    .text start:0x020b03fc end:0x020b044c
 src/main/func_020b044c.c:
     complete
     .text start:0x020b044c end:0x020b048c
