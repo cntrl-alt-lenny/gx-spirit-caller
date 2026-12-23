@@ -21180,3 +21180,18 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020908c0	main	48	default	factory	parked	16.7	asm-int	PROVISIONAL:inline-asm	factory-1223-H2	
 0x020908c0	main	48	legacy	factory	parked	16.7	asm-int	PROVISIONAL:inline-asm	factory-1223-H2	
 0x020908c0	main	48	legacy_sp3	factory	parked	16.7	asm-int	PROVISIONAL:inline-asm	factory-1223-H2	
+0x021b7eac	ov010	1640	default	factory	parked	92.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H3	
+0x021b7eac	ov010	1640	legacy	factory	parked	9.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H3	
+0x021b7eac	ov010	1640	legacy_sp3	factory	parked	9.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H3	
+0x0209226c	main	108	default	factory	parked	88.9	asm-int	PROVISIONAL:inline-asm	factory-1223-H3	
+0x0209226c	main	108	legacy	factory	parked	85.2	asm-int	PROVISIONAL:inline-asm	factory-1223-H3	
+0x0209226c	main	108	legacy_sp3	factory	parked	85.2	asm-int	PROVISIONAL:inline-asm	factory-1223-H3	
+0x020216c8	main	620	default	factory	shipped	100	n/a		factory-1223-H3	
+0x02044528	main	232	legacy_sp3	factory	shipped	100	n/a		factory-1223-H3	
+0x0220c320	ov002	164	default	factory	shipped	100	n/a		factory-1223-H3	
+0x02054ca8	main	80	legacy_sp3	factory	shipped	100	n/a		factory-1223-H3	
+0x02054ca8	main	80	default	factory	parked	4.5	unknown	UNCLASSIFIED:unknown	factory-1223-H3	
+0x02054ca8	main	80	legacy	factory	parked	61.9	unknown	UNCLASSIFIED:unknown	factory-1223-H3	
+0x02090574	main	52	default	factory	parked	92.3	unknown	UNCLASSIFIED:unknown	factory-1223-H3	
+0x02090574	main	52	legacy	factory	parked	92.3	unknown	UNCLASSIFIED:unknown	factory-1223-H3	
+0x02090574	main	52	legacy_sp3	factory	parked	92.3	unknown	UNCLASSIFIED:unknown	factory-1223-H3	
