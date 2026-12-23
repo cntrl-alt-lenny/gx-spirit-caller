@@ -18,7 +18,7 @@ extern int func_ov002_021d5c50(int,int,int,int);
 extern void func_ov002_021d7970(void *,int,int);
 extern void func_ov002_021df6d4(int,int);
 extern int func_ov002_021e06e4(int,int,int);
-extern void func_ov002_021e276c(void *,int,int,int);
+extern void func_ov002_021e276c(int,int,int,int);
 /* Original calls omit the unused parameter in these definitions. */
 extern void func_ov002_021e2b3c();
 extern void func_ov002_021e2c5c();

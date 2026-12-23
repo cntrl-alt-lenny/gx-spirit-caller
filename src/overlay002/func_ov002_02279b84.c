@@ -28,7 +28,7 @@ extern int func_ov002_021bad58(int,int);
 extern int func_ov002_021c1d28(int,int,int);
 /* The original supplies only two arguments to these four-parameter thunks. */
 extern int func_ov002_021c84e0();
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021d59cc(int,int,int,int,u16);
 extern void func_ov002_021d5b80(int,int,int,int);
 extern int func_ov002_021d90c0(int,int,int);

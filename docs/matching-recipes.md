@@ -24,7 +24,9 @@ int func_02023fec(void) {
 }
 ```
 
-Proof: `func_02023fec` in `src/main/func_02023f7c.c`, plus 13 of the 28 functions on the list (files in REPORT.md).
+Proof: `func_02023fec` in `src/main/func_02023f7c.c`. The same form is used in
+`src/main/func_02006950.c`, `func_02023274.c`, `func_02024430.c`, `func_02026fd8.c`, `func_020285bc.c`,
+`func_0202a1cc.c` and `src/overlay008/func_ov008_021adaa8.c`, `func_ov008_021afa34.c`.
 
 - `extern`, a plain `Pool x;`, `static Pool x;`, or a definition below the function never split.
 - Non-zero data works the same through `.data` (`func_ov006_021be948`, `func_ov016_021b2d4c`).
@@ -32,7 +34,13 @@ Proof: `func_02023fec` in `src/main/func_02023f7c.c`, plus 13 of the 28 function
   drafts carry these as workarounds and they are what stops the match.
 - Prefer `table[i].id` to a walking pointer in search loops.
 - Every function that uses the object and sits next to it belongs in the same file. If
-  the ROM pool names the object AND a label inside it, merging also fixes the reference check.
+  the ROM pool names the object AND a label inside it, merging also makes the reference check
+  pass, but only because the check cannot see labels inside a unit. **So merge data into a unit
+  only with evidence that the whole range is one object**: the code clears it with one constant
+  size, reaches the same field through the base register, or indexes it with one stride. Write
+  that evidence in the file. Without it, leave the data in its own units.
+- If a function in another file names an inner label, that label must stay a symbol of its own,
+  so the object stays split. Say so in the file (`src/main/func_02024430.c`).
 - Wiring: one delinks entry with `.text` and `.bss` (or `.data`) ranges; cut the object
   out of the `bss/*.s` file.
 
@@ -67,23 +75,23 @@ change the register order there.
 
 ## 3. Right bytes, "wrong symbol"
 
-**Rule.** If the ROM names a label inside a table, try declaring that label itself.
+**Rule.** If the ROM names a label inside or just after an object, try declaring that label itself.
 
 ```c
-extern struct Entry data_ov002_022c8368[];   /* the table               */
-extern struct Entry data_ov002_022c836c[];   /* same table, field at +4 */
+extern u16 data_02102b00[];          /* fallback for a wide string */
+extern u16 data_02102b04[];          /* fallback for a byte string, 4 bytes on */
 ...
-id   = data_ov002_022c8368[i].id;
-flag = data_ov002_022c836c[i].id;            /* was data_..8368[i].flag */
+if (!text)  text  = data_02102b00;
+if (!bytes) bytes = (char *)data_02102b04;    /* not data_02102b00 + 2 */
 ```
 
-Proof: `func_ov002_02264b84`, `func_020ae474`, `func_020aeeac`, `func_02090330`, `func_0206b0c4`.
-It does not always work: see "Labels that are not variables" in REPORT.md.
+Proof: `func_020ae474`, `func_020aeeac`, `func_0206b0c4`. It does not always work: some labels
+fall inside a real array or struct and are not variables. Leave such a function in assembly.
 
 ## 4. Try all three compiler tiers before calling a draft stuck
 
-Three "stuck" drafts were exact on an older tier: `func_0206b0c4` (`.legacy_sp3.c`),
-`func_02090330` and `func_02093b00` (`.legacy.c`).
+Two "stuck" drafts were exact on an older tier: `func_0206b0c4` (`.legacy_sp3.c`) and
+`func_02093b00` (`.legacy.c`).
 
 ## 5. Changing one bit of a 16-bit hardware register
 
@@ -95,11 +103,10 @@ compiler move the next call's arguments above the write; the local stops that.
 ...
 {
     u16 power = REG16(0x04000304);
-    power = power & ~0x8000;         /* `power &= ~0x8000` did not match here */
+    power |= 0x8000;                 /* not REG16(0x04000304) |= 0x8000 */
     REG16(0x04000304) = power;
 }
 func_0208c8cc(1, 0, 0);
 ```
 
-Proof: `func_ov020_021abbe8` (`proven/`, from 70 wrong words to 0) and, setting the bit with
-`power |= 0x8000`, `func_ov017_021b22ec` (wired). No effect on ov022_021aa758 or ov002_0229f9a4.
+Proof: `func_ov017_021b22ec`. No effect on the drafts of ov022_021aa758 or ov002_0229f9a4.

@@ -106,7 +106,8 @@ def _text_size(delinks_path: Path, s_rel: str) -> str:
 def _record_attempt(
     c_rel: str,
     *,
-    text_size: str,
+    text_size: str | None = None,
+    functions: list[tuple[str, str]] | None = None,
     tier: str,
     shape: str,
     match_pct: str,
@@ -115,28 +116,39 @@ def _record_attempt(
     result: str = "parked",
     attempts: int | str = "",
 ) -> None:
-    """Append one event, preserving repeated attempts and stable schema."""
+    """Append one event, preserving repeated attempts and stable schema.
+
+    `functions` gives (address, size) for each function of a file that holds
+    several; they get one row each, and none is written unless all are valid.
+    """
     addr, module = _ledger_identity(c_rel)
+    if functions is None:
+        functions = [(addr, text_size or "unknown")]
     ledger = ROOT / _ATTEMPTS_REL
     _validate_ledger(ledger)
     if not ledger.exists():
         with ledger.open("w", newline="", encoding="utf-8") as stream:
             csv.writer(stream, delimiter="\t", lineterminator="\n").writerow(_ATTEMPTS_HEADER)
-    row = (
-        addr, module, text_size, tier, shape, result,
-        match_pct, park_class, derive_family({
-            "result": result, "park_class": park_class,
-        }), brief, str(attempts).strip() if str(attempts).strip() else "",
-    )
-    report = audit_event(dict(zip(_ATTEMPTS_HEADER, row, strict=True)), root=ROOT)
-    if report.error_count:
-        raise ValueError(
-            "attempt row failed validation: "
-            f"{report.error_count} hard error(s)"
+    rows = [
+        (
+            addr, module, size, tier, shape, result,
+            match_pct, park_class, derive_family({
+                "result": result, "park_class": park_class,
+            }), brief, str(attempts).strip() if str(attempts).strip() else "",
         )
+        for addr, size in functions
+    ]
+    for row in rows:
+        report = audit_event(dict(zip(_ATTEMPTS_HEADER, row, strict=True)), root=ROOT)
+        if report.error_count:
+            raise ValueError(
+                f"attempt row failed validation: {row[0]}: "
+                f"{report.error_count} hard error(s)"
+            )
     with ledger.open("a", newline="", encoding="utf-8") as stream:
-        csv.writer(stream, delimiter="\t", lineterminator="\n").writerow(row)
-    print(f"recorded {addr} in {_ATTEMPTS_REL}")
+        csv.writer(stream, delimiter="\t", lineterminator="\n").writerows(rows)
+    for row in rows:
+        print(f"recorded {row[0]} in {_ATTEMPTS_REL}")
 
 
 def park_one(

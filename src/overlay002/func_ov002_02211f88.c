@@ -11,7 +11,7 @@ struct Entry {
 };
 struct Row { char pad[0x30]; struct Entry entry; };
 extern char data_ov002_022cf16c[];
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021d6808(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 int func_ov002_02211f88(struct Self *self) {
  int player, idx;

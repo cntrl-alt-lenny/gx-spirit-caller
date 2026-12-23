@@ -11,8 +11,7 @@ extern struct Entry data_ov002_022d0250[];
 extern int func_ov002_021c23ac(int player,int index);
 extern int func_ov002_021c93cc(int a,int b,int bit);
 extern int func_ov002_021ba104(int a,int b,int c);
-/* Original supplies only two arguments to the four-parameter thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021e797c(void *self,int player,int idx);
 extern int func_ov002_021b9ecc(int a,int b);
 extern unsigned int func_0202b878(int id);

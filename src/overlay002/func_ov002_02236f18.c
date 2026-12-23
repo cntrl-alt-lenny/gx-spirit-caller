@@ -17,7 +17,7 @@ extern struct Counts data_ov002_022cf1a4[];
 extern int func_0202e2f8(int unused0);
 extern int func_ov002_021c10e8(int side, int index, int mode);
 extern int func_ov002_021de678(struct Arg *arg, int side, int index, int flags);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
@@ -43,9 +43,9 @@ int func_ov002_02236f18(struct Arg *self) {
                 if (!func_0202e2f8(((struct Player *)((char *)data_ov002_022cf16c + off))->cards[slot].id)) {
                     a = ((struct Counts *)((char *)data_ov002_022cf1a2 + off))->slots[slot].value;
                     b = ((struct Counts *)((char *)data_ov002_022cf1a4 + off))->slots[slot].value;
-                    func_ov002_021e276c((void *)self->side, self->id, 0x41,
+                    func_ov002_021e276c(self->side, self->id, 0x41,
                         (u16)((number << 3) + (func_ov002_021c10e8(side, slot, 1) << 2) + (a << 1) + b));
-                    func_ov002_021e276c((void *)self->side, self->id, 2, 0);
+                    func_ov002_021e276c(self->side, self->id, 2, 0);
                 }
             }
         }

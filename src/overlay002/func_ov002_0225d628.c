@@ -24,7 +24,7 @@ extern int func_ov002_021b3ecc(int,int,int);
 extern void func_ov002_021d479c(u16,u16,u16,u16);
 extern int func_ov002_021d59cc(int,int,int,int,u16);
 extern void func_ov002_021df62c(int,int,int);
-extern void func_ov002_021e276c(void *,int,int,int);
+extern void func_ov002_021e276c(int,int,int,int);
 extern int func_ov002_021e30b4(int,int,int);
 extern void func_ov002_02244fe4(int,u32);
 #define G data_ov002_022cd3f4
@@ -60,7 +60,7 @@ int func_ov002_0225d628(int side) {
             }
             break;
         case 0x19c7:
-            func_ov002_021e276c((void *)side,(u16)p->id,4,(u16)p->fc); break;
+            func_ov002_021e276c(side,(u16)p->id,4,(u16)p->fc); break;
         }
         if(func_ov002_021b3ecc(side,11,0x1512)) func_ov002_021d59cc(side,G.slot,0x1512,2,0);
         S.step++; return 0;
@@ -86,7 +86,7 @@ int func_ov002_0225d628(int side) {
                 }
                 break;
             case 0x19c7:
-                func_ov002_021e276c((void *)other,(u16)q->id,4,(u16)q->fc); break;
+                func_ov002_021e276c(other,(u16)q->id,4,(u16)q->fc); break;
             }
             if(func_ov002_021b3ecc(side,11,0x1512)) func_ov002_021d59cc(other,G.slot2,0x1512,2,0);
         }

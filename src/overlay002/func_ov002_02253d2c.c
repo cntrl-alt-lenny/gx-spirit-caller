@@ -7,8 +7,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1ac[];
 extern int func_ov002_021b34f4(int row_sel, int col_idx, int lo_want, int hi_want);
 extern int func_ov002_021b9bd4(int player, int idx);
-/* The original supplies only r0 and r1 to this thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d9144(int arg0, int arg1, int arg2);
 extern void func_ov002_021df62c(int arg0, int arg1, int idx);

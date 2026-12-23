@@ -11,15 +11,20 @@ Run locally:
 
 from __future__ import annotations
 
+import dataclasses
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
+import find_region_siblings  # noqa: E402 -- module object, for patching its loader
 import port_to_region  # noqa: E402 -- module object, for ROOT patching
 from port_to_region import (  # noqa: E402
     FILENAME_RE,
@@ -1998,6 +2003,88 @@ class TestNamedExternAndPlaceholderClassification(unittest.TestCase):
         assert is_placeholder_function_name("func_02006bf0")
         assert is_placeholder_function_name("func_ov002_022afea8")
         assert not is_placeholder_function_name("Task_Invoke")
+
+
+class TestDelinksEntrySections(unittest.TestCase):
+    """A file with several functions, or its own data, needs every range.
+
+    Each test runs the tool itself on a real unit (three functions and a .bss
+    object), changing only the USA symbol data it reads.
+    """
+
+    ENTRY = (
+        "#   src/usa/main/func_02023f28.c:\n"
+        "#       complete\n"
+        "#       .text start:0x02023f28 end:0x0202404c\n"
+        "#       .bss start:0x0219a804 end:0x0219a80c\n"
+    )
+
+    def _run_main(self, *extra, edit_funcs=None, edit_data=None, edit_relocs=None):
+        """Run a dry-run port; each edit_* changes one USA table in place."""
+        def edited(load, edit):
+            def wrapper(region):
+                table = load(region)
+                if region == "usa" and edit:
+                    edit(table["main"])
+                return table
+            return wrapper
+
+        source = port_to_region.SRC_DIR / "main/func_02023f7c.c"
+        out = io.StringIO()
+        with (
+            patch.object(find_region_siblings, "load_region", edited(
+                find_region_siblings.load_region, edit_funcs)),
+            patch.object(port_to_region, "load_region_data_symbols", edited(
+                port_to_region.load_region_data_symbols, edit_data)),
+            patch.object(port_to_region, "load_full_relocs", edited(
+                port_to_region.load_full_relocs, edit_relocs)),
+            patch.object(sys, "argv", [
+                "port_to_region.py", str(source), "--target", "usa",
+                "--dry-run", *extra,
+            ]),
+            redirect_stdout(out), redirect_stderr(io.StringIO()),
+        ):
+            code = port_to_region.main()
+        return code, out.getvalue()
+
+    @staticmethod
+    def _forget_data_name(data):
+        del data[0x0219A804]
+
+    @staticmethod
+    def _move_second_function(funcs):
+        index = next(i for i, f in enumerate(funcs) if f.addr == 0x02023F98)
+        funcs[index] = dataclasses.replace(funcs[index], addr=0x02023F9C)
+
+    def test_every_range_is_emitted(self):
+        code, out = self._run_main()
+        self.assertEqual(code, 0)
+        self.assertIn(self.ENTRY, out)
+
+    def test_symbol_not_yet_named_in_the_target(self):
+        code, out = self._run_main(edit_data=self._forget_data_name)
+        self.assertEqual(code, 0)
+        self.assertIn("data_0219a804 kind:bss", out)
+        self.assertIn(self.ENTRY, out)
+
+    def test_functions_not_adjacent_in_the_target_are_refused(self):
+        code, out = self._run_main(edit_funcs=self._move_second_function)
+        self.assertEqual(code, 4)
+        self.assertIn("REFUSED", out)
+        self.assertIn("func_02023f98 does not directly follow func_02023f28", out)
+
+    def test_unresolved_data_range_is_refused(self):
+        code, out = self._run_main(
+            edit_data=self._forget_data_name, edit_relocs=dict.clear)
+        self.assertEqual(code, 4)
+        self.assertIn("REFUSED", out)
+        self.assertIn(".bss 0x0219a8e4-0x0219a8ec", out)
+
+    def test_refusal_is_reported_in_json(self):
+        code, out = self._run_main(
+            "--json", edit_funcs=self._move_second_function)
+        self.assertEqual(code, 4)
+        self.assertEqual(json.loads(out)["status"], "refused")
 
 
 if __name__ == "__main__":

@@ -34,6 +34,8 @@ from wall_aware_headroom import _source_module
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "docs/ledger/attempts.tsv"
+MERGED = Path("docs/ledger/merged-functions.tsv")
+MERGED_FIELDS = ("module", "addr", "text_size", "merged_into")
 FIELDS = (
     "addr", "module", "text_size", "tier", "shape", "result",
     "match_pct", "park_class", "park_family", "brief", "attempts",
@@ -143,15 +145,47 @@ def _ground_truth(root: Path) -> tuple[set[str], dict[tuple[str, str], int]]:
                     bisect.bisect_left(functions, begin):bisect.bisect_left(functions, end)
                 ]
                 if len(inside) > 1:
-                    for first, after in zip(inside, inside[1:] + [end]):
+                    for first, after in zip(inside, inside[1:] + [end], strict=False):
                         sizes[(module, f"0x{first:08x}")] = after - first
     return modules, sizes
 
 
+def _merged_pieces(
+    root: Path, sizes: dict[tuple[str, str], int],
+) -> set[tuple[str, str, int]]:
+    """(module, addr, size) of each piece that a corrected symbol boundary retired.
+
+    The ledger is append-only, so a row parked before the correction keeps the
+    size it was measured at. A listed piece counts only while it lies inside
+    the function it became part of and is smaller than it.
+    """
+    path = root / MERGED
+    if not path.is_file():
+        return set()
+    with path.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        if tuple(reader.fieldnames or ()) != MERGED_FIELDS:
+            raise ValueError(f"{path}: expected header {MERGED_FIELDS!r}")
+        entries = list(reader)
+    pieces: set[tuple[str, str, int]] = set()
+    for entry in entries:
+        whole = sizes.get((entry["module"], entry["merged_into"]))
+        start, size = int(entry["addr"], 16), int(entry["text_size"])
+        first = int(entry["merged_into"], 16)
+        if whole is None or size >= whole or not first <= start <= first + whole - size:
+            raise ValueError(f"{path}: {entry['addr']} is not a piece of {entry['merged_into']}")
+        pieces.add((entry["module"], entry["addr"], size))
+    return pieces
+
+
 def audit_rows(
     rows: list[dict], *, modules: set[str] | None, sizes: dict[tuple[str, str], int] | None,
+    merged: set[tuple[str, str, int]] | frozenset = frozenset(),
 ) -> Audit:
-    """Audit parsed rows against supplied mechanical ground truth."""
+    """Audit parsed rows against supplied mechanical ground truth.
+
+    `merged` holds the retired pieces whose old sizes parked rows may keep.
+    """
     report = Audit(row_count=len(rows))
     for row in rows:
         attempts = row.get("attempts")
@@ -190,7 +224,9 @@ def audit_rows(
                 )
             else:
                 expected = sizes.get(key) if sizes is not None else recorded
-                if expected is None:
+                if result == "parked" and (*key, recorded) in merged:
+                    pass
+                elif expected is None:
                     report.text_size_mismatches.append(
                         {"row": row, "ground_truth": "missing"}
                     )
@@ -327,7 +363,9 @@ def audit_file(path: Path, *, root: Path = ROOT) -> Audit:
             return report
         rows = list(reader)
     modules, sizes = _ground_truth(root)
-    report = audit_rows(rows, modules=modules, sizes=sizes)
+    report = audit_rows(
+        rows, modules=modules, sizes=sizes, merged=_merged_pieces(root, sizes),
+    )
     if root == ROOT and path.resolve() == LEDGER.resolve():
         report.ship_coverage_errors = audit_ship_coverage(
             _history_ship_flips(root), rows

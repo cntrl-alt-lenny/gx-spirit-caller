@@ -6,7 +6,8 @@ extern void func_0207ed94(State *s);
 extern void func_0207ec68(State *s);
 extern int func_0207f05c(State *,void *,u16);
 /* The definition takes (rng, dst) only. This caller also has the list start in
- * r2 at the call; passing it as a third argument is inferred from that. */
+ * r2 at the call; passing it as a third argument is inferred from that. The
+ * calls in func_ov015_021b52c4 do not pass it. */
 extern int func_ov015_021b405c(void *rng,char **dst,char *entries);
 extern int func_ov015_021b2924(Widget *self,void *rngArg,int arg2);
 extern int func_020b3870(int,int);

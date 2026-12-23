@@ -9,7 +9,6 @@ struct R { char pad[0x1f8]; int flag; char p[8]; int slot; };
 extern struct R data_ov002_022cd524;
 extern char data_ov002_022cf16c[], data_ov002_022d0e6c[];
 extern int func_ov002_021ae484(int);
-/* Original caller tests r0; existing void definition discards this result. */
 extern int func_ov002_021b30ac(int,int,int);
 extern int func_ov002_021b359c(int,int);
 extern int func_ov002_021b3ecc(int,int,int);
@@ -26,7 +25,7 @@ extern void func_ov002_021d479c(u16,u16,u16,u16);
 extern void func_ov002_021d5b80(int,int,int,int);
 extern void func_ov002_021df62c(int,int,int);
 extern void func_ov002_021df680(int,int);
-extern void func_ov002_021e276c(void *,int,int,int);
+extern void func_ov002_021e276c(int,int,int,int);
 extern void func_ov002_022592ec(int);
 extern void func_ov002_02259324(int);
 extern int func_ov002_0225a0e0(int);

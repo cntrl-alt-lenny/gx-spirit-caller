@@ -26,7 +26,7 @@ extern int data_ov002_022ce288[];
 extern char data_ov002_022d0e6c[];
 
 extern int func_ov002_021d59cc(int a, int b, int c, int d, int e);
-extern int func_ov002_0226b258();
+extern int func_ov002_0226b258(int player, int slot);
 
 int func_ov002_0222c00c(struct Arg *arg)
 {
@@ -46,7 +46,7 @@ int func_ov002_0222c00c(struct Arg *arg)
     }
     switch (data_ov002_022ce288[0x5a8 / 4]) {
     case 0x80:
-        func_ov002_0226b258();
+        func_ov002_0226b258(p, idx);
         return 0x7f;
     case 0x7f:
         func_ov002_021d59cc(p, idx, arg->id, 3, (u16)(*(u16 *)(data_ov002_022d0e6c + 0xb0) * 200));

@@ -5,7 +5,7 @@ struct Entry { u32 id:13; u32 lo:1; u32 pad:8; u32 hi:8; u32 end:2; };
 extern int func_ov002_021ca2b8(int a);
 extern int func_ov002_021b99b4(int player, int id);
 extern int func_ov002_021c23ac(int player, int index);
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021ca5bc(int arg0);
 extern unsigned int func_0202b878(int id);
 extern char data_ov002_022cf178[];

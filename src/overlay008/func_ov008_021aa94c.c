@@ -8,7 +8,7 @@
  * (src/overlay008/bss/data_ov008_bss.s) plus a symbols.txt entry, so
  * mwasmarm's symbol-based literal-pool dedup treats the two references
  * as genuinely distinct pool slots. See docs/research/codegen-walls.md
- * C-34 and the existing data_ov008_021b2dc0_alias / data_0219a8e4_alias
+ * C-34 and the existing data_ov008_021b2dc0_alias / data_0219adb8_alias
  * precedents.
  */
 

@@ -18,7 +18,7 @@ typedef struct {
 extern unsigned int func_0202b878(int id);
 extern int func_ov002_021c3b60(int player, int arg1);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
 extern int func_ov002_02210104(Self02210104 *self, int arg);
 extern int func_ov002_0220e74c(void *x, int arg);
@@ -33,7 +33,7 @@ int func_ov002_02232b60(Self *self, int arg) {
         if (func_ov002_021ff3bc((S021ff3bc *)self, arg) == 0) return 0;
         if (func_ov002_021ca3f0(self->side, self->id) == 0) return 0;
         func_ov002_0227adb8(self->side, data_ov002_022cf16c + (self->side & 1) * 0x868 + 0x120 + index * 4, 1, self->id << 16);
-        func_ov002_021e276c((void *)self->side, self->id, 1, (unsigned short)self->card);
+        func_ov002_021e276c(self->side, self->id, 1, (unsigned short)self->card);
         return 0;
     }
     if (func_0202b878(self->card) == 0x16) return func_ov002_02210104((Self02210104 *)self, arg);

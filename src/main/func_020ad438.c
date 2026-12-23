@@ -2,7 +2,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef struct { u8 align, sign, precision_set, alternate, length; u16 conversion; int width, precision; } Format;
 
-/* The division helper returns the quotient in r0 and the remainder in r1. */
+/* `%` and `/` below share one call to _u32_div_f, which returns both results. */
 
 u16 *func_020ad438(unsigned int value, u16 *end, Format fmt) {
     unsigned int base;

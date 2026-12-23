@@ -15,7 +15,7 @@ extern int func_ov002_021bb068(int id);
 extern void func_ov002_021d479c(u16 a, u16 b, u16 c, u16 d);
 extern int func_ov002_021d59cc(int a, int b, int c, int d, u16 e);
 extern void func_ov002_021d5b80(int a, int b, int c, int d);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern void func_ov002_021e2d94(int a, int b, int c, int d);
 
 extern int func_ov002_021e30b4(int a, int b, int c);
@@ -67,7 +67,7 @@ int func_ov002_021d6870(int player, int idx, int active, int limit, int self, in
                     struct Node *node = &data_ov002_022d0650[current];
                     current = node->next;
                     if (node->kind < 6 && node->id == 0x1a0b)
-                        func_ov002_021e276c((void *)(u32)node->owner, 0x1a0b, 1, 0);
+                        func_ov002_021e276c(node->owner, 0x1a0b, 1, 0);
                 } while (current != 0);
             }
             func_ov002_021d5b80(player, idx, 0x1a0b, 1);

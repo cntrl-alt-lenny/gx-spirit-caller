@@ -6,7 +6,7 @@ typedef struct {
     char *payload;
 } Event;
 extern void *data_021a088c;
-extern void func_0207af28(void);
+extern int func_0207af28(void);
 extern void func_0207b038(int a0);
 extern int func_0207b13c(int a, int b, int c, int d);
 extern void func_0207cd34(char *a0);
