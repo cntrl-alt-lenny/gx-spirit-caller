@@ -6,9 +6,9 @@
  * data_021040ac.fb6c];`; relocs.txt from:0x021cc068 kind:load
  * to:0x021cc3d0).
  * Per-word relocs (ov012/relocs.txt:475-478):
- *   +0x00 -> func_ov012_021c9f48 (Ov012_InitGpu, map overlay012.md:17)
- *   +0x04 -> func_ov012_021ca964 (Ov012_Init, map overlay012.md:26)
- *   +0x08 -> func_ov012_021cb49c (Ov012_UpdateMain, map overlay012.md:33)
+ *   +0x00 -> func_ov012_021c9f48 (Ov012_InitGpu)
+ *   +0x04 -> func_ov012_021ca964 (Ov012_Init)
+ *   +0x08 -> func_ov012_021cb49c (Ov012_UpdateMain)
  *   +0x0c -> Ov012_BeginIntroTransition (already NAMED+MATCHED,
  *            src/overlay012/Ov012_BeginIntroTransition.c: `int
  *            Ov012_BeginIntroTransition(void) { ...; return 1; }` --

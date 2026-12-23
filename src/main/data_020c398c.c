@@ -1,7 +1,6 @@
 /* data_020c398c (512 bytes, 4-aligned): retyped from opaque bytes via
  * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
- * cm-data-inference-probe methodology documented in
- * docs/research/data/inference-probe-main-2026-07-24.md — no .inc oracle
+ * cm-data-inference-probe methodology — no .inc oracle
  * exists for this blob). Evidence: 2 unmatched .s consumers
  * (func_020acec0.s, func_020ade28.s), 6 total access sites, every one
  * `base + idx*2` for a runtime-variable idx, all `ldrh` (unsigned

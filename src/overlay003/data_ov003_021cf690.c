@@ -1,8 +1,7 @@
 /* data_ov003_021cf690 (48 bytes, 4-aligned): OS_SPrintf format-string
  * literal for a "Bustup" (character-portrait) palette resource path.
  * Consumer: func_ov003_021ccea4 (src/overlay003/func_ov003_021ccea4.s,
- * "Ov003_PushColourStreams" per docs/research/retriage/
- * SmallOverlaysRetriageR8.md:855-874, part of a 27-descriptor pool this
+ * "Ov003_PushColourStreams", part of a 27-descriptor pool this
  * function also walks -- this specific slot is the 28th/final pool word,
  * NOT one of the 27 stream descriptors), block .L_2e90 (_LIT30, line
  * 351): `ldr r1,_LIT30; mov r2,#0x37; bl OS_SPrintf` i.e.

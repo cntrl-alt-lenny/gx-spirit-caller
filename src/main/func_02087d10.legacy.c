@@ -27,8 +27,6 @@
  *      `ldrne`) where mwcc 2.0 emits early-return.
  *
  * Routing: `.legacy.c` -> mwcc 1.2/sp2p3 (Style A epilogue tier).
- * See `docs/research/wall-2-leaf-no-pool-reg-alloc.md` for the
- * variant matrix that pinned this idiom.
  */
 
 struct W {

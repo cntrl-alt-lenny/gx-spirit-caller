@@ -10,7 +10,7 @@
  *     bx    lr
  *     .word 0x04001008                 ; VRAMCNT_C/D
  *
- * Brief 233 recipe (`docs/research/mmio-bit-extract.md`): macro-wrap
+ * Brief 233 recipe: macro-wrap
  * the MMIO cast + single-expression nested shifts + cast to void *.
  * Sibling of `Vram_GetBankBaseE.c` (VRAMCNT_E, 0x0400100a) with the
  * pool addr swapped.

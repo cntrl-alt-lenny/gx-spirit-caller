@@ -55,8 +55,7 @@ extern char data_ov011_021d4674[];   /* parallel coord array Y', stride 0x28 */
 /* =======================================================================
  * §VERIFIED — brief 308 wave 1 (19 picks, EUR objdiff fuzzy 100%, compiled
  * under the build.ninja ov011 cflags / mwcc 2.0 sp1p5, byte-identical vs the
- * delinked gap .o). Per-pick table in
- * docs/research/brief-308-ov011-clean-c-wave1.md.
+ * delinked gap .o).
  *
  * Families that recur (clone targets for wave 2):
  *  - guarded handle-free:        021cc250, 021cc344  (func_0207fd28)
@@ -75,8 +74,7 @@ extern char data_ov011_021d4674[];   /* parallel coord array Y', stride 0x28 */
  * ======================================================================= */
 
 /* =======================================================================
- * §VERIFIED — brief 311 wave 2 (18 picks, EUR ninja sha1 OK). Per-pick table
- * in docs/research/brief-311-ov011-clean-c-wave2.md.
+ * §VERIFIED — brief 311 wave 2 (18 picks, EUR ninja sha1 OK).
  *
  * New families (clone targets for wave 3):
  *  - 4660-slot id RMW + flag:   021d0ed0 (set), 021d0e88 (search loop)  [sib]
@@ -108,7 +106,6 @@ extern char data_ov011_021d4674[];   /* parallel coord array Y', stride 0x28 */
 
 /* =======================================================================
  * §VERIFIED — brief 313 wave 3 (12 picks, EUR ninja sha1 OK; the hard tail).
- * Per-pick table in docs/research/brief-313-ov011-clean-c-wave3.md.
  *
  * CELL-CONFIG SINK FAMILIES cracked (the headline lever — these sinks are
  * stack-arg-heavy with NO prior C convention; reconstruct from the frame:
@@ -146,7 +143,7 @@ extern char data_ov011_021d4674[];   /* parallel coord array Y', stride 0x28 */
 
 /* =======================================================================
  * §VERIFIED — brief 315 wave 4 (2 picks, EUR ninja sha1 OK). ***ov011 clean-C
- * is TAPPED*** — see docs/research/brief-315-ov011-clean-c-wave4.md.
+ * is TAPPED***.
  *  - 021ccad8: view-mode-3 coord-change detector (021d1080 out-param + RMW).
  *  - 021caafc: coord classification readback (021ca400 + dual 305f/3178 table).
  *

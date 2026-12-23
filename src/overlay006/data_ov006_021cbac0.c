@@ -2,9 +2,9 @@
  * to a NULL-terminated function-pointer array[18] (17 real callbacks +
  * 1 NULL sentinel) as part of cm-data-inference-7. Was mistagged "D-2
  * scalar array" by an early mechanical sweep -- matches this project's
- * own D-1 (dispatch table) signature instead (docs/research/
- * cluster-d-recipe.md), same misclassification class already found and
- * fixed for sibling data_ov011_021d38bc (cm-data-inference-6).
+ * own D-1 (dispatch table) signature instead, same misclassification class
+ * already found and fixed for sibling data_ov011_021d38bc
+ * (cm-data-inference-6).
  *
  * STRONG: 2 already-matched C consumers (func_ov006_021b2280.c:5,7 and
  * func_ov006_021b22c8.c:6,11), both `extern int (*data_ov006_021cbac0[])

@@ -1,7 +1,6 @@
 /* data_ov011_021d2fd4 (16 bytes, 4-aligned): table of 4 DATA pointers,
  * NOT a function-pointer table despite the census's "fnptr_table" shape
- * label (docs/research/data/cm-data-restock-census-2026-08-03.md:298) --
- * verified per this wave's required cross-check: all 4 words are
+ * label -- verified per this wave's required cross-check: all 4 words are
  * confirmed real relocations (relocs.txt:1289-1292, `from:0x021d2fd4/
  * 2fd8/2fdc/2fe0 kind:load to:0x021d3808/37f4/381c/3830`, all
  * `module:overlay(11)`), and every target matches a `kind:data(any)`
@@ -23,8 +22,8 @@
  * ground truth here is `.rodata`, so literal casts are required to
  * compile cleanly into the right section. Same reasoning + precedent as
  * in-module siblings data_ov011_021d30f8.c / data_ov011_021d3178.c and
- * cross-module data_ov012_021cc180.c (all `.rodata` pointer tables);
- * docs/research/cluster-d-recipe.md's D-1 recipe assumes a `.data`
+ * cross-module data_ov012_021cc180.c (all `.rodata` pointer tables); the
+ * usual D-1 recipe assumes a `.data`
  * target and doesn't apply as-is here.
  *
  * Consumer: src/overlay011/func_ov011_021cb574.s (1520-byte GLOBAL_ASM

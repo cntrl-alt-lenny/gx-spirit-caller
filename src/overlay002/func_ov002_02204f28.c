@@ -30,8 +30,6 @@
  * found mwcc 2.0 already preserves the re-read for bitfield fields
  * because it can't prove the helper doesn't modify the struct
  * through aliased pointers.
- *
- * See `docs/research/brief-229-c39c-d-pilots-and-c38-nonleaf.md`.
  */
 
 struct Func02204f28F2 {

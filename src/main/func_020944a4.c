@@ -10,8 +10,8 @@
  *
  * Ships as `asm void`, same reason as Copy32: mwcc doesn't emit the
  * predicated `ldrlth`/`strlth` single-register conditional load/store
- * idiom from any natural C loop form (see codegen-walls.md C-12, and
- * src/main/Copy32.c for the 4-byte-stride sibling with the identical
+ * idiom from any natural C loop form (see src/main/Copy32.c for the
+ * 4-byte-stride sibling with the identical
  * shape).
  */
 

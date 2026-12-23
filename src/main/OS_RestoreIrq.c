@@ -5,7 +5,7 @@
  *
  * mrs/msr are privileged CPSR-access instructions with no C equivalent,
  * same as OS_DisableIrq — ships as `asm void` + `nofralloc` (see
- * codegen-walls.md C-12, e.g. src/main/func_02093294.c). Standard
+ * src/main/func_02093294.c). Standard
  * NitroSDK identity confirmed by verbatim match with other NDS decomps.
  */
 

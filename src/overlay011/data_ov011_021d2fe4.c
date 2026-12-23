@@ -16,8 +16,8 @@
  * further hand-disassembled (this function is a documented "wall",
  * brief-192/209 straggler, no mnemonic .s or .c exists). Shape/role
  * inferred from: (a) identical 20-byte / 5-pair layout to the PROVEN
- * sibling data_ov011_021d300c above, (b) docs/research/map/overlay011.md
- * explicitly describing this code region as containing "coordinate
+ * sibling data_ov011_021d300c above, (b) an independent reading describing
+ * this code region as containing "coordinate
  * lookup tables". unsigned (no ldrsh evidence either way; values are
  * all < 256 so signedness doesn't affect the emitted bytes).
  * .rodata ground truth -> const.

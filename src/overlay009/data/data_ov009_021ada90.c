@@ -36,8 +36,8 @@
  *     n=10 (this symbol) and n=11 (data_ov009_021ada9c). Each iteration
  *     reads x@+0/y@+2 (lines 217-218) for sprite position and
  *     kind@+8/unkA@+0xa (lines 235/239) as extra params fed to
- *     func_0201e964. This access is real (docs/research/map/overlay009.md
- *     independently calls it "12 card-slot thumbnail sprites") but is a
+ *     func_0201e964. This access is real (an independent reading calls it "12
+ *     card-slot thumbnail sprites") but is a
  *     relocation to data_ov009_021ada18 (the loop's base), not to this
  *     symbol's own address -- hence invisible to a same-address
  *     relocs.txt grep, and not counted in the census's reader tally.

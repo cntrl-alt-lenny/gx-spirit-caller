@@ -7,9 +7,7 @@
  * into one real struct array; field0-3 are evidenced by 4 already-
  * matched consumers (func_020119dc/f4/func_02011a14/func_02011a7c),
  * field4 is unevidenced (no consumer reads it) but structurally
- * required to fill the 12-byte stride -- see
- * docs/research/data/inference-probe-main-2026-07-24.md and
- * docs/research/cm-data-020b52d8-carve-2026-07-25.md.
+ * required to fill the 12-byte stride.
  */
 
 typedef struct {

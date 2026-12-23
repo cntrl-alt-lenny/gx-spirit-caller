@@ -8,7 +8,7 @@
  *     *(int *)a0 = func_020211c8(data_020f7a00);
  *   func_020211c8 (src/main/func_020211c8.c, landed) scans its argument
  *   word-by-word for a word whose top byte == 0xf1, then hands that
- *   pointer to func_02021a3c (docs/research/dossiers/02021a3c.md), which
+ *   pointer to func_02021a3c, which
  *   walks {ptr,kind} pairs, dispatching `kind` (0-6) to one of 7 handler
  *   functions with `ptr` as the argument, until top-byte == 0xf0.
  * Cross-module reloc: config/eur/arm9/overlays/ov007/relocs.txt:131

@@ -3,8 +3,7 @@
  * "load base, n=0x20, copy into palette RAM (0x05000400)" idiom as the
  * shipped sibling data_020b4728. Sole consumer func_ov006_021c48e0.s
  * (_LIT5), confirmed via
- * config/eur/arm9/overlays/ov006/relocs.txt. See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * config/eur/arm9/overlays/ov006/relocs.txt.
  */
 
 const unsigned short data_ov006_021cb718[16] = {

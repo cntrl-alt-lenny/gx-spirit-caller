@@ -1,9 +1,8 @@
 /* data_ov017_021b80b4 / _021b80be (20 bytes total, 4-aligned at both ends:
  * 0x021b80b4..0x021b80c8): TU-composition carve of 2 adjacent 2-byte-
- * misaligned candidates per docs/research/alignment-wall-tu-composition-
- * recipe.md -- data_ov017_021b80b4 (mod4=0 start, 10-byte size, mod4=2
- * end), data_ov017_021b80be (mod4=2 start, mod4=0 end). Individually each
- * would hit the ALIGNALL(2) wall; declared here as 2 separate named
+ * misaligned candidates -- data_ov017_021b80b4 (mod4=0 start, 10-byte size,
+ * mod4=2 end), data_ov017_021b80be (mod4=2 start, mod4=0 end). Individually
+ * each would hit the ALIGNALL(2) wall; declared here as 2 separate named
  * globals of the same 10-byte record type, in address order, in ONE TU
  * whose combined .data section is 20 bytes (4-aligned).
  *

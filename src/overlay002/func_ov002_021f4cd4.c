@@ -31,8 +31,6 @@
  * Without the dead-arg trick (plain `helper2(bit0)`), mwcc folds
  * n into r0 and emits `cmp r0, #0; blt .end` — semantically
  * equivalent but byte-different.
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
  */
 
 struct Func021f4cd4F2 {

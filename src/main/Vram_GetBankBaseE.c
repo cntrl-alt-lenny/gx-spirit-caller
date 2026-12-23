@@ -48,9 +48,7 @@
  *   - func_0208e1ac: mask 0x1f00, asr #8, lsl #0xb, pool 0x0400100a
  *   - func_0208e200: same as e1ac with pool 0x04001008
  *
- * Routing: plain `.c` (mwcc 2.0/sp1p5). See
- * `docs/research/mmio-bit-extract.md` for the full variant
- * matrix and detector spec.
+ * Routing: plain `.c` (mwcc 2.0/sp1p5).
  */
 
 #define VRAMCNT_E (*(volatile unsigned short *)0x0400100a)

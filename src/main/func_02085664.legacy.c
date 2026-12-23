@@ -1,6 +1,5 @@
 /* func_02085664: one of a 3-entry dispatch table (data_021021c4 — with
- * func_02085d24 and func_0208610c; see their dossiers in
- * docs/research/dossiers/ for the shared (obj, src, arg, mask) family
+ * func_02085d24 and func_0208610c; they share the (obj, src, arg, mask)
  * signature). Simplest variant: guarded by mask bit 0x4, either sets a
  * status bit on obj or field-by-field copies a 3-word (x/y/z-shaped)
  * block from src into obj+0x4..0xc, then unconditionally ORs 0x18 into

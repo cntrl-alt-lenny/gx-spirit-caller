@@ -38,9 +38,6 @@
  *
  * Natural source recipe (if-else form, NOT early-return) — mwcc
  * preserves the orig's bne-branch + merged-tail structure.
- *
- * See `docs/research/recipe-gotchas.md` for the if-else vs
- * early-return distinction (gotcha 5).
  */
 
 extern int func_ov002_021c3cf0(void);

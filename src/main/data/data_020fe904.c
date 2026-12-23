@@ -4,11 +4,8 @@
  * trailing NUL bytes (past the 1 a plain string literal would supply --
  * kept as a raw byte array, not a quoted literal, so the exact padding
  * survives byte-for-byte; same rationale as data_020c5934.c).
- * Consumer: func_020417e8 (main, 196B; not yet landed as matched C -- see
- * docs/research/dossiers/020417e8.md and
- * docs/research/c-match-prep/020417e8.c, a "CAMPAIGN-PREP... UNVERIFIED"
- * draft whose GROUND TRUTH section lists `_LIT1: data_020fe904` in the
- * function's real literal pool). Selected via
+ * Consumer: func_020417e8 (main, 196B; `_LIT1` in its literal pool is
+ * data_020fe904). Selected via
  * `sign = (*(int*)(self+0x1008)==0) ? data_020fe904 : data_020fe958;`
  * then passed as the vsnprintf-style `fmt` arg to
  * func_0209150c(dst, cap, sign, a, b).

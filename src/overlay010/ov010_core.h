@@ -35,8 +35,7 @@ extern char data_ov010_021b9790[];
  */
 
 /* =======================================================================
- * §VERIFIED — brief 322 wave 1 (15 picks, EUR/USA/JPN ninja sha1 OK). Per-pick
- * table in docs/research/brief-322-ov010-clean-c-wave1.md.
+ * §VERIFIED — brief 322 wave 1 (15 picks, EUR/USA/JPN ninja sha1 OK).
  *
  * Families:
  *  - struct-compute scroll math (divmod quotient):

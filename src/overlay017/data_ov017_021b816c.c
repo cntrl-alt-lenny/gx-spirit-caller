@@ -1,8 +1,7 @@
 /* data_ov017_021b816c (20 bytes total, 4-aligned at both ends: 0x021b816c
  * ..0x021b8180): TU-composition carve of 2 adjacent 2-byte-misaligned
- * candidates per docs/research/alignment-wall-tu-composition-recipe.md --
- * data_ov017_021b816c (mod4=0 start, 10-byte size, mod4=2 end) and
- * data_ov017_021b8176 (mod4=2 start, mod4=0 end). Individually each would
+ * candidates -- data_ov017_021b816c (mod4=0 start, 10-byte size, mod4=2 end)
+ * and data_ov017_021b8176 (mod4=2 start, mod4=0 end). Individually each would
  * hit the ALIGNALL(2) wall; declared here as 2 separate named globals of
  * the same 10-byte record type, in address order, in ONE TU whose
  * combined .data section is 20 bytes (4-aligned) -- the exact n=2 case
@@ -12,8 +11,7 @@
  * 2-element array, confirmed by TWO independent whole-function .s
  * consumers:
  *
- * 1. src/overlay017/func_ov017_021b4df8.s (Ov017_DrawMainCardPanel, per
- *    docs/research/retriage/Ov017Ov019Retriage.md's 0x021B4DF8 section):
+ * 1. src/overlay017/func_ov017_021b4df8.s (Ov017_DrawMainCardPanel):
  *    loads each by its own literal-pool `.word` (relocs.txt:375-376,
  *    from:0x021b5128/0x021b512c kind:load to:0x021b816c/0x021b8176
  *    module:overlay(17)) as the direct arg to `bl func_ov017_021b2ce4`
@@ -46,8 +44,7 @@
  * a 3rd element: the next address, 0x021b8180, is confirmed a DIFFERENT,
  * unrelated symbol -- the first of a 5-entry, 0x1c(28)-byte-stride
  * task-template-pointer array (data_ov017_021b8180/_819c/_81b8/_81d4/
- * _81f0, per docs/research/retriage/Ov017Ov019Retriage.md's 0x021B4570
- * section and confirmed independently via the address deltas in
+ * _81f0, confirmed by the address deltas in
  * config/eur/arm9/overlays/ov017/symbols.txt: 8180->819c->81b8->81d4->81f0
  * are each +0x1c apart, not +0xa), with its own unrelated consumer
  * (relocs.txt:352, from:0x021b4d98 kind:load to:0x021b8180, inside

@@ -1,7 +1,6 @@
 /* data_ov000_021b567c (16 bytes, 4-aligned): table of 4 DATA pointers,
  * NOT a function-pointer table despite the census's "fnptr_table" shape
- * label (docs/research/data/cm-data-restock-census-2026-08-03.md:291) --
- * verified per this wave's required cross-check: all 4 words are
+ * label -- verified per this wave's required cross-check: all 4 words are
  * confirmed real relocations (relocs.txt:641-644, `from:0x021b567c/
  * 5680/5684/5688 kind:load to:0x021b64a8/6508/64c0/64d8`, all
  * `module:overlay(0)`), and every target is `kind:data(any)` in
@@ -27,9 +26,8 @@
  * fnptr_table-labeled candidates this wave, here with sibling constants
  * 0x1a0/1/0/0x20 and `mov r3,#0x1c400`.
  *
- * Independently corroborated: docs/research/retriage/Ov000Deep.md:650
- * flagged this table (alongside data_ov000_021b566c) as a new KB gap
- * feeding `func_0201ef90`; this file resolves that gap.
+ * Independently corroborated: an earlier survey had this table (alongside
+ * data_ov000_021b566c) feeding `func_0201ef90`.
  *
  * Section: `.rodata start:0x021af7d0 end:0x021b63fc` covers this address
  * -> const.

@@ -7,7 +7,7 @@
  *
  * mrs/msr are privileged CPSR-access instructions with no C equivalent
  * — ships as `asm void` + `nofralloc`, same technique as
- * src/main/OS_DisableIrq.c (see codegen-walls.md C-12).
+ * src/main/OS_DisableIrq.c.
  */
 
 asm void func_020937d0(void) {

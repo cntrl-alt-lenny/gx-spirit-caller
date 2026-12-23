@@ -4,9 +4,8 @@
  * loop onto the stack) and :62-70 (`ldrb r3,[r2,r1,lsl#1]` pair read,
  * each half <<12'd and passed to func_ov012_021caea8 = Ov012_SetSpiritOamPos,
  * "Takes (tableIdx, x12, y12) ... sets OAM position for a spirit
- * sprite" per docs/research/map/overlay012.md:27); relocs.txt
- * from:0x021ca294 kind:load to:0x021cc0a4.
- * Matches docs/research/c-match-prep/021ca18c.c verbatim: `loA =
+ * sprite"); relocs.txt from:0x021ca294 kind:load to:0x021cc0a4.
+ * A draft of func_ov012_021ca18c has the same: `loA =
  * dst16[idx*2]<<12; loB = dst16[idx*2+1]<<12;
  * func_ov012_021caea8(&loA,0,&loB,-1,0x10,bytes[idx]);`.
  * .rodata ground truth -> const.

@@ -32,8 +32,6 @@
  * single `rsb`, matching the orig.
  *
  * Returns 0 (not 1 like other A picks).
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
  */
 
 struct Func022237a0F2 {

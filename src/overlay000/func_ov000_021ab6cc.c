@@ -30,10 +30,6 @@
  *   - explicit shifts via locals       → `ands #0xff`
  *   - `volatile` shift result           → stack frame, 13+ insns
  *   - **bitfield low8 == 0**            → `lsl #24; lsrs #24` MATCH
- *
- * See `docs/research/bit-test-0-or-1-idiom.md` § Shape B (bitfield
- * recipe) for the full variant matrix and the C-37 wall taxonomy
- * link.
  */
 
 struct LowByteStruct {

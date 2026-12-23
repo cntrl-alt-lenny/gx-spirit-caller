@@ -10,7 +10,7 @@
  * doubly cross-checked, not assumed. No computed idx*N stride exists
  * (pure r9++ walk), so element type stays unsigned char, matching the
  * pre-existing declaration exactly; only the split into 2 named fields
- * is new. See docs/research/data/cm-data-inference-4-2026-07-25.md.
+ * is new.
  */
 
 typedef struct {

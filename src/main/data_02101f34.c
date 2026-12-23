@@ -8,12 +8,11 @@
  * consumer's own control flow. Round-1 rotate amounts (7/12/17/22) and
  * F/G/H/I bitwise patterns independently confirm MD5. Byte values are an
  * exact match for MD5's canonical g(i) table: round 1 g(i)=i, round 2
- * g(i)=(1+5i)%16, round 3 g(i)=(5+3i)%16, round 4 g(i)=7i%16. Already
- * independently corroborated by docs/research/dossiers/020770bc.md,
- * which identified the caller-side struct's dispatch flag as
+ * g(i)=(1+5i)%16, round 3 g(i)=(5+3i)%16, round 4 g(i)=7i%16. An independent
+ * analysis identified the caller-side struct's dispatch flag as
  * "==3 -> MD5 arm" from unrelated struct-field analysis. Not `const`:
  * the original lives in `.data`, not `.rodata` (verified via
- * delinks.txt). See docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * delinks.txt).
  */
 
 unsigned char data_02101f34[4][16] = {

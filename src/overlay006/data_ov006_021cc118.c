@@ -6,8 +6,7 @@
  * breakdown" family) loops exactly 9 times (`cmp fp,#0x9`) at stride 4,
  * reading `[r9]`=x / `[r9,#0x2]`=y, with y+3 used as a row offset (same
  * idiom as data_ov006_021cc08c). y is constant (31) across all 9 rows.
- * Independently corroborated by docs/research/dossiers (Ov004Ov006DeepR9
- * .md:3099,3357), which already flagged this as a "9-entry, stride-4
+ * An independent reading also has this as a "9-entry, stride-4
  * halfword-pair table" with a matching C sketch. relocs.txt: single load
  * reloc matching the consumer's own literal pool (_LIT1). Kept non-const,
  * matching the symbol's own prior non-const declaration (.data ground

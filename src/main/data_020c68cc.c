@@ -5,8 +5,7 @@
  * (`.L_544`), all with runtime-variable indices sourced from per-record
  * byte fields -- decodes 2 texture/sprite-size-class fields per call.
  * Not `const`: the original lives in `.data`, not `.rodata` (verified
- * via delinks.txt) -- keep matching that exactly. See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * via delinks.txt) -- keep matching that exactly.
  */
 
 unsigned int data_020c68cc[8] = {

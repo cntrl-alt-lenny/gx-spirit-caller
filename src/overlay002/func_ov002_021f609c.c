@@ -23,8 +23,7 @@
  * Brief 222 worked example for C-39 — the multi-bitfield variant
  * showing the recipe scales to functions with several bitfield
  * extracts in the same body. See `func_ov002_0223fd10.c` for
- * the recipe rationale and `docs/research/
- * brief-222-c39-non-leaf-bitfield.md` for the variant matrix.
+ * the recipe rationale.
  *
  * Key structural elements that make the recipe reach orig:
  *   1. Halfword bitfield (`unsigned short ... : N`) for each

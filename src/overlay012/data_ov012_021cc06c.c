@@ -10,8 +10,7 @@
  * (func_ov012_021ca18c.s independently proves the object extends at
  * least to +0x2a, past this file's own 12 bytes, confirming the four
  * legacy symbols are one contiguous object even though each keeps its
- * own natural sub-range here, per this project's own same-TU-ordering
- * caution in docs/research/data-carve-tu-alignment.md).
+ * own natural sub-range here).
  */
 
 typedef struct {

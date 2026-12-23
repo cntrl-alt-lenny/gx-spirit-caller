@@ -1,7 +1,6 @@
 /* data_ov011_021d2fc8 / _021d2fc9 (12 bytes, 0x021d2fc8-0x021d2fd4):
- * TU-COMPOSITION carve (docs/research/alignment-wall-tu-composition-
- * recipe.md), cm-restock-carve-5 Part 2 -- two adjacent symbols forming
- * an INDEPENDENTLY both-ends-4-aligned n=2 span: data_ov011_021d2fc8's
+ * TU-COMPOSITION carve, cm-restock-carve-5 Part 2 -- two adjacent symbols
+ * forming an INDEPENDENTLY both-ends-4-aligned n=2 span: data_ov011_021d2fc8's
  * own start (0x021d2fc8) is already 4-aligned (0xc8=200=4*50, %4==0) --
  * unlike this recipe's usual "2-byte-misaligned-start" candidate shape.
  * It is a 1-byte symbol (deduced from the next symbol, data_ov011_
@@ -14,8 +13,7 @@
  *
  * This file does NOT depend on, or require, merging with the already-
  * shipped data_ov011_021d2fb4.c (data_ov011_021d2fb4/_021d2fbe,
- * wave 4/#1481) into one 4-symbol TU. Given this project's own precedent
- * (docs/research/data/cm-restock-carve-4-2026-08-08.md Part 1: mwcc
+ * wave 4/#1481) into one 4-symbol TU. Given this project's own precedent (mwcc
  * reordered declaration order in 3 of 3 tested n=4 groups when compiled
  * standalone, fixed every time by splitting at an interior 4-aligned
  * symbol into two n=2 TUs -- exactly what 0x021d2fc8 offers here),
@@ -39,12 +37,9 @@
  * -- GLOBAL_ASM endgame, brief 294/302"): func_ov011_021cb3b4.s
  * (relocs.txt:222-223, from:0x021cb4f4/f8), func_ov011_021cca04.s
  * (relocs.txt:421-422, from:0x021ccad0/d4), and func_ov011_021ce50c.s
- * (relocs.txt:687-688, from:0x021ceeac/eb0) -- see docs/research/
- * dossiers/021cb3b4.md, docs/research/dossiers/021cca04.md, docs/
- * research/retriage/OverlayEFRetriage.md:590-604, and docs/research/
- * retriage/Ov011Deep.md:643-662. All three use the same two-pointer,
- * stride-2 idiom: `ldrb rX, [data_ov011_021d2fc8, slot, lsl #1]` (X) and
- * `ldrb rX, [data_ov011_021d2fc9, slot, lsl #1]` (Y), slot = 4-bit
+ * (relocs.txt:687-688, from:0x021ceeac/eb0). All three use the same
+ * two-pointer, stride-2 idiom: `ldrb rX, [data_ov011_021d2fc8, slot, lsl #1]`
+ * (X) and `ldrb rX, [data_ov011_021d2fc9, slot, lsl #1]` (Y), slot = 4-bit
  * actor-slot from data_ov011_021d403c[0x268] (`lsl #0x17 / lsr #0x1c`,
  * the standard OV011_ACTOR_SLOT idiom). Because the two base pointers
  * are 1 byte apart and each reads with stride 2, the physical bytes are

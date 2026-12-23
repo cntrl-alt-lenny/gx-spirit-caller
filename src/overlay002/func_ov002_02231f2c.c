@@ -12,9 +12,7 @@
  *     pop   {r3, pc}
  *
  * Brief 222 worked example for C-39 (non-leaf C-37 bitfield
- * recipe). See `func_ov002_0223fd10.c` for the recipe rationale
- * and `docs/research/brief-222-c39-non-leaf-bitfield.md` for the
- * variant matrix.
+ * recipe). See `func_ov002_0223fd10.c` for the recipe rationale.
  *
  * Note: the literal-31 second argument is the bit-position
  * constant — the caller is dispatching a generic

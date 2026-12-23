@@ -1,7 +1,7 @@
 /* func_ov002_02203648: helper(bit0, -1); bool tail.
  *
  * Variant V1, size 0x28. Bool-from-helper
- * recipe + arg variant. See `docs/research/brief-228-c39-wave3-sub-shapes.md`.
+ * recipe + arg variant.
  */
 
 struct F02203648_F2 {

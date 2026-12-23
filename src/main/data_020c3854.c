@@ -12,8 +12,7 @@
  * and two independent hard 32-iteration build loops -- computed-stride,
  * not size-inferred). Caller func_020a9e58.s independently reads back
  * offsets +0x0 and +0x3 of the same struct, confirming the field
- * layout from a second function. See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * layout from a second function.
  */
 
 typedef struct {

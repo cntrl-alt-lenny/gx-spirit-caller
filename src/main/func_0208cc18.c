@@ -37,8 +37,7 @@
  * picks (MMIO conditional dispatch, switch-tables, multi-step
  * read/write) are heterogeneous and need per-pick recipes.
  *
- * Routing: plain `.c` (mwcc 2.0/sp1p5). See
- * `docs/research/brief-235-c39e-c40-broader-and-232-deferred.md`.
+ * Routing: plain `.c` (mwcc 2.0/sp1p5).
  */
 
 #define DISPCNT (*(volatile unsigned int *)0x04001000)

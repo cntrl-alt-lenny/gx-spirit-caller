@@ -159,8 +159,7 @@ extern struct Ov000Row data_ov000_021c7530[];
  *       FX_Sqrt, func_0208c490 = FX_Div (variable divisor only; CONSTANT divisor
  *       inlines as the umull/mla magic = FX_Mul by a const reciprocal & MATCHES).
  *       The pure-FX_Mul/distance tier CRACKS (shipped main/func_02018f2c); these
- *       6 add FX_Div/FX_Atan2/magic-const on top → still reg-alloc-finicky.
- *       Full crib: docs/research/brief-457-peer-corpus-idiom-crib.md            */
+ *       6 add FX_Div/FX_Atan2/magic-const on top → still reg-alloc-finicky. */
  *  - command-record builders: 021ad660/021ad8dc (0x27c clone pair, dual record
  *    + MMIO + packs), 021abd50, 021af5e0 — dedicated RE.                     */
 

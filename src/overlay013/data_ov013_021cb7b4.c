@@ -1,7 +1,7 @@
 /* data_ov013_021cb7b4 (360 bytes, 4-aligned).
  *
  * cm-data-inference-3: sole consumer func_ov013_021ca7cc.s (a permanent
- * reg-alloc-wall .s, per SmallOverlaysRetriageR7.md) indexes the first
+ * reg-alloc-wall .s) indexes the first
  * 24 bytes with a runtime 4-bit field (`data_ov013_021cbc3c[0x154] & 0xf,
  * minus 1`) scaled by lsl #0x2 (stride 4) -- 6 records of 4 bytes.
  * byte0 is a sentinel-gated small enum (-1 = none, skips to a fallback

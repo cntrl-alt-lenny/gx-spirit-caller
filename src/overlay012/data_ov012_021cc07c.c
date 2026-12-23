@@ -12,7 +12,7 @@
  * plain 32-bit value, not dereferenced).
  *
  * Raw address-literal cast, not `extern char X; &X` (this project's
- * usual not-yet-carved-target idiom, docs/research/cluster-d-recipe.md)
+ * usual not-yet-carved-target idiom)
  * -- deliberately: an `&symbol` reference makes mwcc emit a real
  * relocation, which places the containing global in `.data` regardless
  * of its `const` qualifier (confirmed against this project's own D-1

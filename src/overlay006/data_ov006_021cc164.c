@@ -1,8 +1,7 @@
 /* data_ov006_021cc164 (84 bytes, 4-aligned): Ov006HitRect021cc164[7]
  * touch-hit-region table, cm-restock-carve-1. One member of a 6-table
  * family ALL dispatched by the same self->f40 switch in
- * func_ov006_021be948.s (Ov006_Battle_BuildChoice per
- * docs/research/retriage/Ov004Ov006DeepR8.md:2990-3110): case 1 ->
+ * func_ov006_021be948.s (Ov006_Battle_BuildChoice): case 1 ->
  * data_ov006_021cc164 (7 rows); case 2 -> data_ov006_021cc618 (15 rows);
  * case 5 -> data_ov006_021cc334 (9 rows); case 6 -> data_ov006_021cc1b8
  * (7 rows); case 0/3 -> data_ov006_021cc2c8 (9 rows); default ->

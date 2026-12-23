@@ -1,9 +1,8 @@
 /* data_ov017_021b80a0 / _021b80aa (20 bytes total, 4-aligned at both ends:
  * 0x021b80a0..0x021b80b4): TU-composition carve of 2 adjacent 2-byte-
- * misaligned candidates per docs/research/alignment-wall-tu-composition-
- * recipe.md -- data_ov017_021b80a0 (mod4=0 start, 10-byte size, mod4=2
- * end), data_ov017_021b80aa (mod4=2 start, mod4=0 end). Individually each
- * would hit the ALIGNALL(2) wall; declared here as 2 separate named
+ * misaligned candidates -- data_ov017_021b80a0 (mod4=0 start, 10-byte size,
+ * mod4=2 end), data_ov017_021b80aa (mod4=2 start, mod4=0 end). Individually
+ * each would hit the ALIGNALL(2) wall; declared here as 2 separate named
  * globals of the same 10-byte record type, in address order, in ONE TU
  * whose combined .data section is 20 bytes (4-aligned).
  *
@@ -54,11 +53,11 @@
  *    only inside func_ov017_021b312c.s; git grep across the whole src/
  *    and config/ trees finds no other consumer.
  *
- * Field shape: each element is read as BOTH a `Rect` (docs/research/types/
- * Rect.md: u16 x, u16 y, u8 w, u8 h -- offsets +0/+2/+4/+5, HIGH
+ * Field shape: each element is read as BOTH a `Rect` (u16 x, u16 y, u8 w, u8
+ * h -- offsets +0/+2/+4/+5, HIGH
  * confidence, byte-exact `ldrb` loads at +4/+5 in the MATCHED
- * func_ov017_021b2ce4.c and func_ov017_021b2d5c.c) AND a `Box` (docs/
- * research/types/Box.md: func_ov017_021b4090.c's `Box *src` parameter,
+ * func_ov017_021b2ce4.c and func_ov017_021b2d5c.c) AND a `Box`
+ * (func_ov017_021b4090.c's `Box *src` parameter,
  * which only ever touches src->f0/f2/f6/f8 -- offsets +0/+2/+6/+8).
  * Together every one of the 10 bytes is accounted for by a real, confirmed
  * read: +0/+1 (x), +2/+3 (y), +4 (w), +5 (h), +6/+7 (f6), +8/+9 (f8) --

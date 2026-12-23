@@ -56,8 +56,7 @@ extern int func_ov006_021c6998(void *obj);    /* [sketch] struct accessor: reads
 
 /* =======================================================================
  * §VERIFIED — brief 304 wave 1 (byte-proven: compiled under the build.ninja
- * ov006 cflags and byte-identical vs the delinked gap .o). Recipes +
- * per-pick table in docs/research/brief-304-ov006-wave1-drain.md.
+ * ov006 cflags and byte-identical vs the delinked gap .o).
  * ======================================================================= */
 
 /* --- callback-dispatch family (5 members) ------------------------------
@@ -90,7 +89,6 @@ extern char data_ov006_02257548[];            /* u16 fields +0x6c/+0x76 — 021b
 /* =======================================================================
  * §VERIFIED — brief 307 wave 2 (byte-proven, same EUR-objdiff gate). 26 .c:
  * three 8-member clone families (D/E/F) + two dispatch-family variants.
- * Full recipes + per-pick table: docs/research/brief-307-ov006-wave2-drain.md.
  * The D/E/F families and the dispatch family are the per-state methods of the
  * SAME state machine (they share the 0224f1xx/0224f2xx/0224f3xx structs).
  * ======================================================================= */
@@ -157,7 +155,7 @@ extern void func_020071a4(int, int, void *);
  * (0x40), "audio init" (0xa4/0xc4) methods + the main-engine BGn toggle and two
  * more dispatch variants. Structs: 021cf140 0224f1b0 0224f1fc 0224f248 0224f290
  * 0224f2e8 0224f330 0224f38c (+ audio sub-structs 0224f1c0 0224f20c 0224f254
- * 0224f2f4). Full recipes: docs/research/brief-309-ov006-wave3-drain.md.
+ * 0224f2f4).
  * ======================================================================= */
 
 /* --- "full init" family (7 members, the headline) ----------------------

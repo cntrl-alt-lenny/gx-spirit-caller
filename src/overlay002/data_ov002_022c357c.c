@@ -1,9 +1,7 @@
 /* data_ov002_022c357c (19488 bytes, 4-aligned): retyped from opaque bytes
- * to a typed struct array as part of cm-data-inference-2 batch 3 (see
- * docs/research/data/inference-probe-main-2026-07-24.md for the general
- * methodology this follows, and docs/research/data/Ov002DataComplete.md
- * for an independently-derived catalog entry that cross-confirms this
- * exact 6-word/24-byte shape). This is the largest of 3 sibling "Cluster C
+ * to a typed struct array as part of cm-data-inference-2 batch 3 (an
+ * independent catalog gave the same 6-word/24-byte shape). This is the
+ * largest of 3 sibling "Cluster C
  * Pattern 1" 6-word card-effect dispatch tables in this overlay
  * (data_ov002_022be1ac and data_ov002_022bf3c4 are the other two, out of
  * scope for this item and left untouched).
@@ -31,8 +29,7 @@
  * first record), so this preserves that exact already-shipping
  * representation instead of introducing new linker-resolved relocations.
  * Struct has 6 named scalar/pointer members (not a sole wrapped array),
- * so the mwcc extra-brace-level gotcha documented in
- * docs/research/data/struct-array-initializer-mwcc.md does not apply here
+ * so the mwcc extra-brace-level gotcha does not apply here
  * — confirmed empirically via the same standalone 3-entry test compile
  * (standard C partial/full brace elision compiles clean, and the linked
  * .rodata is padding-free: sizeof(RecordOv002_022c357c) == 24 exactly,
