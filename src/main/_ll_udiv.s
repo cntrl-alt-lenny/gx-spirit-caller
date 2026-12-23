@@ -9,7 +9,7 @@
 ;     b     .L_020b381c          ; _ull_mod + 8 (its loop_top)
 ;
 ; 12 bytes total. The branch lands inside _ull_mod's body — the
-; same inter-function jump trick used in _ull_mod.s itself
+; same inter-function jump trick used in _ull_mod itself
 ; (where bne / bl into _dsd_gap@main_8.o's internal labels are
 ; hand-encoded as raw `.word`s). Encoding:
 ;

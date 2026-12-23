@@ -4,7 +4,6 @@
 # format: 2
 eur	libs/dtcm/dtcm_data.s	missing-reloc	.data+0x94 original ABS32 data_ov004_022901f7+0x0 built none
 eur	src/main/OSi_PostIrqEvent.legacy.c	missing-reloc	.text+0x94 original ABS32 data_027e0000+0x0 built none
-eur	src/main/_ull_mod.s	missing-reloc	.text+0x24 original PC24 .L_020b3a84-0x8 built none
 eur	src/main/data/data_020c72f0.c	missing-reloc	.data+0x14 original ABS32 data_020c7458+0x0 built none
 eur	src/main/data/data_020c72f0.c	missing-reloc	.data+0x1c original ABS32 data_020c7488+0x0 built none
 eur	src/main/data/data_020c72f0.c	missing-reloc	.data+0x24 original ABS32 data_020c74f4+0x0 built none
@@ -403,6 +402,7 @@ eur	src/main/func_02080280.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 b
 eur	src/main/func_02080280.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
 eur	src/main/func_02080280.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
 eur	src/main/func_0209085c.s	missing-reloc	.text+0x8 original ABS32 func_020909b0+0x0 built none
+eur	src/main/func_020b3814.s	missing-reloc	.text+0x24 original PC24 .L_020b3a84-0x8 built none
 eur	src/overlay000/data_ov000_021b562c.c	missing-reloc	.rodata+0x0 original ABS32 data_ov000_021b6460+0x0 built none
 eur	src/overlay000/data_ov000_021b562c.c	missing-reloc	.rodata+0x4 original ABS32 data_ov000_021b6478+0x0 built none
 eur	src/overlay000/data_ov000_021b562c.c	missing-reloc	.rodata+0x8 original ABS32 data_ov000_021b6490+0x0 built none
