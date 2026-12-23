@@ -2015,7 +2015,7 @@ src/overlay004/func_ov004_021e7f04.s:
     complete
     .text start:0x021e7f04 end:0x021e7f24
 
-src/overlay004/func_ov004_021e7f24.s:
+src/overlay004/func_ov004_021e7f24.legacy_sp3.c:
     complete
     .text start:0x021e7f24 end:0x021e7f50
 
