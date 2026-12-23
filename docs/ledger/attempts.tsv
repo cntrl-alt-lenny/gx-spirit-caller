@@ -20777,3 +20777,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0229f9a4	ov002	2828	default	factory	parked	99.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
 0x0229f9a4	ov002	2828	legacy	factory	parked	3.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
 0x0229f9a4	ov002	2828	legacy_sp3	factory	parked	4.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x022ad7e4	ov002	2720	default	factory	parked	99.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x022ad7e4	ov002	2720	legacy	factory	parked	1.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x022ad7e4	ov002	2720	legacy_sp3	factory	parked	1.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
