@@ -279,6 +279,8 @@ typedef struct {
 } AossWepHeader;
 
 extern OSMessageQueue data_ov004_022923f0;
+extern u32 data_ov004_022923e0[4];                  /* its messages */
+extern void *data_ov004_022923d8;                   /* the memory of it all */
 extern void func_ov004_021de7e4(void *message);      /* alarm: posts the message */
 
 extern void func_ov004_021de80c(AossScanList *out, WMBssDesc *desc, int joined);
@@ -290,6 +292,8 @@ extern int func_ov004_021deb40(void);
 extern int func_ov004_021deb84(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
 extern int func_ov004_021dec98(WMBssDesc *desc, int count);
 extern int func_ov004_021de5fc(void);
+extern int func_ov004_021de638(void);
+extern int func_ov004_021de6f4(void *(*alloc)(int size), void (*release)(void *p));
 extern int func_ov004_021de288(AossJoin *join, AossScanList *out);
 extern int func_ov004_021de46c(AossScanList **out);
 
