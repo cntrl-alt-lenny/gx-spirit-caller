@@ -21384,3 +21384,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02081498	main	256	default	factory	parked	1.6	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
 0x02081498	main	256	legacy	factory	parked	48.5	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
 0x02081498	main	256	legacy_sp3	factory	parked	71.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
+0x021aa4c4	ov000	244	default	factory	parked	86.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
+0x021aa4c4	ov000	244	legacy	factory	parked	16.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
+0x021aa4c4	ov000	244	legacy_sp3	factory	parked	16.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
