@@ -56,7 +56,8 @@ Matching one function by hand:
    (or `.sp1p2.c`), `.legacy.c` or `.legacy_sp3.c` (see [Toolchain](#toolchain) and
    [`docs/compiler-quirks.md`](docs/compiler-quirks.md), which also lists the
    codegen traps worth checking before iterating).
-3. Write the C in `src/<module>/`, or `libs/…` for SDK code, and give it its
+3. Write the C in `src/<module>/`, or `libs/…` for SDK code, in the style of
+   [`docs/source-style.md`](docs/source-style.md), and give it its
    own unit in the module's `delinks.txt` (`config/<ver>/arm9/delinks.txt`
    for main, `config/<ver>/arm9/overlays/ov<NNN>/delinks.txt` for an overlay):
 
