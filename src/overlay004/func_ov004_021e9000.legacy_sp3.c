@@ -1,8 +1,5 @@
-extern signed char func_ov004_021fa838(void);
-extern void func_ov004_021f8be8(int msg);
-extern void func_ov004_021fa84c(void);
-extern void func_ov004_021e7958(void (*func)(void));
-extern void func_ov004_021e8fd4(void);
+#include "ov004_wifi.h"
+
 extern unsigned char data_ov004_02293b68;
 
 void func_ov004_021e9000(void) {

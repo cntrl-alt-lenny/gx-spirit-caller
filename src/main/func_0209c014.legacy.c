@@ -12,10 +12,10 @@
  *     bx    lr
  */
 
-extern int func_0209c280(void *p, int x);
-extern int func_02090944(void *p);
+extern int func_0209c280(int id, int x);
+extern int func_02090944(int id);
 
-int func_0209c014(void *p) {
+int func_0209c014(int p) {
     func_0209c280(p, 1);
     return func_02090944(p);
 }

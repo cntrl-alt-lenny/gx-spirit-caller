@@ -1,12 +1,7 @@
-typedef struct {
-    char pad0[0x40];
-    int state;
-} Work;
+#include "ov004_wifi.h"
 
 typedef void (*PrintFunc)(int level, const char *fmt, const char *name);
 
-extern PrintFunc data_ov004_02293c64;
-extern Work *data_ov004_02293c68;
 extern const char *data_ov004_0220b280[];
 extern const char data_ov004_0220b4a0[];
 extern const char data_ov004_0220b4a8[];

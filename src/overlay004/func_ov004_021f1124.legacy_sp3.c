@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern void func_ov004_021feec4(void *, int, int, int, int, const u16 *, int);
-
 void func_ov004_021f1124(const u8 *name, int row) {
     u16 line[17];
     int length;
@@ -24,7 +22,7 @@ void func_ov004_021f1124(const u8 *name, int row) {
     if (length <= 16) {
         y += 5;
     }
-    func_ov004_021feec4(data_ov004_02293bd4->text, 0x48, y, 2, 8, line, 1);
+    func_ov004_021feec4(data_ov004_02293bd4->canvas, 0x48, y, 2, 8, line, 1);
     if (length <= 16) {
         return;
     }
@@ -38,5 +36,5 @@ void func_ov004_021f1124(const u8 *name, int row) {
             line[i] = name[i + 16];
         }
     }
-    func_ov004_021feec4(data_ov004_02293bd4->text, 0x48, y + 12, 2, 8, line, 1);
+    func_ov004_021feec4(data_ov004_02293bd4->canvas, 0x48, y + 12, 2, 8, line, 1);
 }

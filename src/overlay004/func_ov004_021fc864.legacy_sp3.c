@@ -1,12 +1,7 @@
-#include "ov004_setup_wh.h"
+#include "ov004_wifi.h"
 
 extern const char data_ov004_0220b448[];    /* "StartParent - new child (aid %x) connected\n" */
 extern const char data_ov004_0220b474[];    /* "StartParent - child (aid %x) disconnected\n" */
-
-/* WM_Disconnect */
-extern int func_0209e91c(void *callback, u32 aid);
-/* Starts the exchange of packets. */
-extern BOOL func_ov004_021fc7c4(void);
 
 /* The parent has started, or a child came or went. */
 void func_ov004_021fc864(WMStartParentCallback *callback) {

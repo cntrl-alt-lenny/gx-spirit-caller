@@ -22,8 +22,6 @@ extern void func_02080670(u16 *base, int w, int h, int x0, int y0, int n, int id
 extern void func_020807b8(CharCanvas *canvas, void *chars, int w, int h, int bpp);
 extern void *func_0208e200(void);
 extern void *func_0208e220(void);
-extern void func_ov004_021fee74(BgText *text, int color);
-extern void func_ov004_021ff0b4(void *task, void *arg);
 
 static inline void initTextCanvas(TextCanvas *text, CharCanvas *canvas, Font *font, int hSpace, int vSpace) {
     text->canvas = canvas;
@@ -32,8 +30,8 @@ static inline void initTextCanvas(TextCanvas *text, CharCanvas *canvas, Font *fo
     text->vSpace = vSpace;
 }
 
-BgText *func_ov004_021ff18c(int engine, int font) {
-    BgText *text = &data_ov004_02293c84->bgText[engine];
+UiCanvas *func_ov004_021ff18c(int engine, int font) {
+    UiCanvas *text = &data_ov004_02293c84->canvases[engine];
     int height = data_ov004_02209a4a[engine][0];
     int width = data_ov004_02209a48[engine].width;
 

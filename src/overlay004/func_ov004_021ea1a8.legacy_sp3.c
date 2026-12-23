@@ -25,7 +25,6 @@ extern const char data_ov004_0220ab34[];
 extern const char data_ov004_0220ab4c[];
 extern void *data_ov004_02293b74;
 extern void func_02044610(Record *rec);
-extern void func_02092904(void *, u32);
 
 void func_ov004_021ea1a8(void) {
     PalettePath palette = data_ov004_02209448;

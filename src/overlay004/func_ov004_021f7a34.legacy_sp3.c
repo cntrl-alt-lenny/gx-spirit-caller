@@ -16,48 +16,23 @@ typedef struct {
     Element entries[16];
 } ElementList;
 
-typedef struct {
-    u16 size;
-    u16 unk_02;
-    u8 bssid[6];
-    u16 nameLength;
-    u8 name[0x20];
-    u16 capability;
-    u16 unk_2e[7];
-    u16 gameInfoLength;
-    u16 elementCount;
-    u8 elements[1];
-} BssInfo;
-
-typedef struct {
-    u16 apiid;
-    u16 errcode;
-    u16 unk_04[2];
-    u16 state;
-    u16 unk_0a[2];
-    u16 bssCount;
-    BssInfo *bss[16];
-    u16 linkLevel[16];
-} ScanResult;
-
 extern u8 data_ov004_02209888[];
 extern u8 data_ov004_0220988c[];
 
 extern void func_020928cc(void *start, u32 size);
-extern ElementList func_0209e19c(BssInfo *input);
-extern int func_020a7440(u8 *p0, u8 *p1, int count);
+extern ElementList func_0209e19c(BssDesc *input);
 
-void func_ov004_021f7a34(ScanResult *result) {
-    AccessPoint *found = data_ov004_02293c2c->found;
+void func_ov004_021f7a34(ScanCallback *result) {
+    Network *found = data_ov004_02293c2c->found;
     int i;
 
     func_020928cc(data_ov004_02293c2c->scanBuf, 0x400);
 
     for (i = 0; i < result->bssCount; i++) {
-        BssInfo *bss = result->bss[i];
+        BssDesc *bss = result->bss[i];
         int slot;
 
-        if (bss->name[0] == 0 || bss->gameInfoLength != 0) {
+        if (bss->ssid[0] == 0 || bss->gameInfoLength != 0) {
             continue;
         }
 
@@ -78,7 +53,7 @@ void func_ov004_021f7a34(ScanResult *result) {
         }
 
         func_02094688(bss->bssid, found[slot].bssid, 6);
-        func_02094688(bss->name, found[slot].name, 0x20);
+        func_02094688(bss->ssid, found[slot].ssid, 0x20);
         found[slot].linkLevel = result->linkLevel[i];
 
         if (!(bss->capability & 0x10)) {

@@ -1,16 +1,12 @@
-typedef struct Node {
-    struct Node *next;
-    struct Node *prev;
-} Node;
+#include "ov004_wifi.h"
 
-extern unsigned int func_020905dc(unsigned int mask);
-extern unsigned int func_02090624(unsigned int mask);
-
-void func_ov004_02200224(Node *list, Node *node) {
+void func_ov004_02200224(void *place, void *object) {
+    UiNode *next = place;
+    UiNode *node = object;
     unsigned int old = func_020905dc(1);
-    list->next->prev = node;
-    node->next = list->next;
-    node->prev = list;
-    list->next = node;
+    next->prev->next = node;
+    node->prev = next->prev;
+    node->next = next;
+    next->prev = node;
     func_02090624(old);
 }

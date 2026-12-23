@@ -8,7 +8,6 @@ extern u8 data_ov004_02293c90;
 
 extern void func_02099c50(Touch *dst, const Touch *src);
 extern unsigned int func_02099ff0(void);
-extern void func_ov004_021ff55c(u16 x, u16 y, Point *point);
 
 void func_ov004_021ffd94(void) {
     Touch touch;

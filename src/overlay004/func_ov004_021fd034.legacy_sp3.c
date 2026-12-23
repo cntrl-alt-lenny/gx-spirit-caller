@@ -1,4 +1,4 @@
-#include "ov004_setup_ui.h"
+#include "ov004_wifi.h"
 
 #define LINK_PACKETS 16
 #define LINK_RETRIES_MAX 480
@@ -28,44 +28,11 @@ enum {
     REPLY_ERROR = 0xff
 };
 
-typedef struct {
-    u8 data[64];
-} LinkPacket;
-
-/* Link with another DS, to which the settings are moved. */
-typedef struct {
-    u8 reserved000[0x144];
-    u16 reply;
-    u8 reserved146[0xba];
-    u16 sequence;
-    u16 reserved202;
-    u32 retries;
-    u8 reserved208[0x440];
-    u16 channel;
-    u16 tgid;
-    u8 reserved64c[0x444];
-    u8 state;
-    u8 lastState;
-    u8 reserveda92[0x12];
-    LinkPacket *packets;
-} SettingsLink;
-
-extern SettingsLink *data_ov004_02293c6c;
-
-/* State of the wireless helper. */
-extern int func_ov004_021fc2ac(void);
-/* Starts a parent: mode, game group, channel. */
-extern BOOL func_ov004_021fbbbc(int mode, u16 tgid, u16 channel);
-extern void func_ov004_021fcdfc(int command, u16 sequence, const LinkPacket *packet);
-extern void func_ov004_021fcd0c(void);
-/* The other console's last word. */
-extern int func_ov004_021fccf4(void);
-
 /* Sends the next packet and goes on by what the other console answers. */
 void func_ov004_021fd034(void) {
     switch (func_ov004_021fc2ac()) {
     case 1:
-        func_ov004_021fbbbc(4, data_ov004_02293c6c->channel + 1, data_ov004_02293c6c->tgid);
+        func_ov004_021fbbbc(4, data_ov004_02293c6c->tgid + 1, data_ov004_02293c6c->channel);
         break;
     case 4:
     case 5:

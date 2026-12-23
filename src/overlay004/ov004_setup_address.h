@@ -29,27 +29,28 @@ enum {
 };
 
 typedef struct {
-    void *background;
-    u8 addressChoiceLit;
-    u8 addressOtherLit;
-    u8 dnsChoiceLit;
-    u8 dnsOtherLit;
-    u16 *map;
-    void *tiles;
+    UiTask *task;
+    u8 litTimers[4];        /* frames that yes and no of the two choices stay lit */
     void *palette;
+        union {
+        struct {
+            u16 *map;
+            void *tiles;
+        };
+        void *files[2];
+    };
     UiCanvas *canvas;
-    UiOam *rows[5];
-    UiOam *choices[2];
-    UiSprite *frame;
+    UiOam *frames[7];       /* five rows, then the two choices */
+    UiOam *logo;
     UiTask *scrollTask;
-    void *title;
+    UiTask *listTask;
     u8 outcome;
-    u8 blink;
+    u8 dragDelay;
     u8 lastButton;
-    u8 choice;
-    u8 scrollStep;
-    u8 closing;
-    u8 closeStep;
+    u8 autoDns;             /* the choice, kept while the address is not automatic */
+    u8 scrolled;
+    u8 dragging;
+    u8 atEnd;
     u8 refused;
 } AddressScreen;
 
@@ -59,8 +60,8 @@ extern u8 data_ov004_02293bcc;      /* its row on the screen */
 extern u16 data_ov004_02293bd0;     /* pixels scrolled */
 
 /* Tasks that scroll by one row, down and up. */
-extern void func_ov004_021f09d8(UiTask *task, int arg);
-extern void func_ov004_021f0a84(UiTask *task, int arg);
+extern void func_ov004_021f09d8(UiTask *task, void *arg);
+extern void func_ov004_021f0a84(UiTask *task, void *arg);
 
 extern void func_ov004_021f0410(int direction);
 

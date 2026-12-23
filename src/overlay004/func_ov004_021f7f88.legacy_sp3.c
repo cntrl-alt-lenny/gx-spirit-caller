@@ -1,4 +1,6 @@
-unsigned int func_ov004_021f7f88(unsigned int c)
+#include "ov004_wifi.h"
+
+u32 func_ov004_021f7f88(u32 c)
 {
     if (c <= '9') {
         return c - '0';

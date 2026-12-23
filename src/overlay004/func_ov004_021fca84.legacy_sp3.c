@@ -1,15 +1,8 @@
-typedef struct {
-    unsigned short unk0;
-    unsigned short error;
-} Ov004Result;
+#include "ov004_wifi.h"
 
-extern int func_ov004_021fca10(void);
-extern void func_ov004_021fcc10(int value);
-extern void func_ov004_021fcc30(int state);
-
-void func_ov004_021fca84(Ov004Result *result) {
-    if (result->error != 0) {
-        func_ov004_021fcc10(result->error);
+void func_ov004_021fca84(Callback *result) {
+    if (result->errcode != 0) {
+        func_ov004_021fcc10(result->errcode);
         func_ov004_021fcc30(9);
         return;
     }

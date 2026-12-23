@@ -1,19 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
-extern u16 data_ov004_02209408[][4];
-extern u16 data_ov004_0220940a[][4];
-extern u16 data_ov004_0220940c[][4];
-extern u16 data_ov004_0220940e[][4];
+extern const UiRectColumn data_ov004_02209408[];
+extern const UiRectColumn data_ov004_0220940a[];
+extern const UiRectColumn data_ov004_0220940c[];
+extern const UiRectColumn data_ov004_0220940e[];
 extern u8 data_ov004_02293b60;
-
-extern void func_ov004_021e8e5c(void);
-extern void func_ov004_021e3e68(int a);
-extern void func_ov004_021e3834(int a, int b, int c);
-extern void func_ov004_021f8d20(int a);
-extern void func_ov004_021e3bf8(int a, int b, int c, int d);
-extern void func_ov004_021e7958(void (*fn)(void));
-extern void func_ov004_021e8e00(void);
 
 void func_ov004_021e8f50(void) {
     func_ov004_021e8e5c();

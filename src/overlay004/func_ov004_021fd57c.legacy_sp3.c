@@ -1,29 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 unused00[0xa90];
-    u8 state;
-    u8 unusedA91[7];
-    u32 attempts;
-    u32 timer;
-    u8 unusedAA0[0xc];
-    u8 request;
-} WirelessControl;
-
-extern WirelessControl *data_ov004_02293c6c;
-extern void func_020a39ec(void);
-extern int func_ov004_021fb8f8(void);
-extern void func_ov004_021fb954(void);
-extern int func_ov004_021fc2ac(void);
-extern int func_ov004_021fcfe0(void);
-extern void func_ov004_021fd01c(void);
-extern void func_ov004_021fd034(void);
-extern void func_ov004_021fd220(void);
-extern void func_ov004_021fd254(void);
-extern void func_ov004_021fd440(void);
-extern void func_ov004_021fd464(void);
-extern int func_ov004_021fd9d8(void);
+#include "ov004_wifi.h"
 
 void func_ov004_021fd57c(void) {
     switch (data_ov004_02293c6c->state) {

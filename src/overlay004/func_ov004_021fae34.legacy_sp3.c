@@ -4,22 +4,12 @@
 #include "ov004_wifi.h"
 
 typedef struct {
-    u8 unk_0[0xa];
-    u8 macAddress[6];
-} ConnectInfo;
-
-typedef struct {
     u16 errcode;
 } ErrorInfo;
 
 extern int OS_DisableIrq(void);
-extern int OS_RestoreIrq(int mask);
+extern void OS_RestoreIrq(int mask);
 extern char *func_020a1da0(unsigned int aid);
-extern void func_020a39ec(void);
-extern int func_ov004_021face4(u16 aid);
-extern void func_ov004_021fb3f0(u16 aid);
-extern void func_ov004_021fb4d4(u16 aid);
-extern void func_ov004_021fb5b8(u16 aid);
 
 static inline void AddBitmap(u16 *bitmap, u16 aid) {
     int saved = OS_DisableIrq();
@@ -58,7 +48,7 @@ void func_ov004_021fae34(u16 aid, u32 status, void *arg) {
             break;
         }
         AddBitmap(&data_ov004_02293c48->connectBmp, aid);
-        CopyMacAddress(((ConnectInfo *)arg)->macAddress,
+        CopyMacAddress(((WMStartParentCallback *)arg)->macAddress,
                        data_ov004_02293c48->child[aid - 1].macAddress);
         data_ov004_02293c48->child[aid - 1].playerNo = aid;
         break;

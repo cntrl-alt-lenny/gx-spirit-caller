@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 extern const char *const data_ov004_0220a8f8[];
 extern const char data_ov004_0220a910[];
@@ -16,33 +14,6 @@ extern const char data_ov004_0220a9d0[];
 extern const char data_ov004_0220a9e8[];
 extern const char data_ov004_0220aa00[];
 extern const char data_ov004_0220aa14[];
-extern void *data_ov004_02293b5c;
-extern void func_0208f7e8(void *a, int b, u32 c);
-extern void func_0208f850(void *a, int b, u32 c);
-extern void func_0208fb90(void *a, int b, u32 c);
-extern void func_0208fd30(void *src, int off, u32 len);
-extern void func_0208fd90(void *src, u32 off, u32 len);
-extern void func_0208feb4(void *a, int b, u32 n);
-extern void func_0208ff1c(void *a, int b, u32 n);
-extern void func_0208ff84(void *a, int b, u32 n);
-extern void func_0208ffec(void *src, int off, unsigned int n);
-extern void func_ov004_021e3910(void);
-/* The transfer callbacks take (source, offset, size) with signed or unsigned offsets. */
-extern void func_ov004_021e3b10(const char *, void (*)());
-extern char *func_ov004_021e3b58(const char *);
-extern void func_ov004_021e3dc0(void);
-extern void func_ov004_021e3ed8(void);
-extern int func_ov004_021e7898(u32);
-extern int func_ov004_021e78b8(void);
-extern u8 func_ov004_021e78d0(void);
-extern void func_ov004_021e7958(void (*)(void));
-extern void *func_ov004_021e7f50(const char *);
-extern void func_ov004_021e7fc8(void);
-extern void func_ov004_021e8768(void);
-extern void func_ov004_021f8b28(void);
-extern void func_ov004_021fe8e4(int, const char *);
-extern void func_ov004_021ff890(int, u32);
-
 void func_ov004_021e87ac(void) {
     func_ov004_021f8b28();
     func_ov004_021e7fc8();

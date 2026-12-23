@@ -1,10 +1,4 @@
-extern void *func_ov004_021f8b00(void);
-extern int func_ov004_021f0bd4(void);
-extern int func_ov004_021f13a4(int state);
-extern void func_ov004_021f8be8(int code);
-extern void func_ov004_021f0754(int state);
-extern void func_ov004_021f02b8(void);
-extern void func_ov004_021f1ee4(int state);
+#include "ov004_wifi.h"
 
 int func_ov004_021f2064(void)
 {

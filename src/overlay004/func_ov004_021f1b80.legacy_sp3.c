@@ -5,21 +5,12 @@
 
 #include "ov004_wifi.h"
 
-typedef struct BgText BgText;
-
-extern u16 data_ov004_02293bd0;
-
-extern void func_ov004_021f0790(void);
-extern void func_ov004_021f09d8(void *task, void *arg);
-extern void func_ov004_021f0a84(void *task, void *arg);
-extern void func_ov004_021f1728(void);
-extern int func_ov004_021f78ec(void);
-extern u8 func_ov004_021f7900(void);
+typedef UiCanvas UiCanvas;
 
 void func_ov004_021f1b80(void) {
     int offset;
 
-    if (data_ov004_02293bd4->snapTask != 0) {
+    if (data_ov004_02293bd4->scrollTask != 0) {
         return;
     }
     if (data_ov004_02293bd4->dragDelay != 0) {
@@ -50,9 +41,9 @@ void func_ov004_021f1b80(void) {
         if (offset == 0) {
             func_ov004_021f0790();
         } else if (offset < 16) {
-            data_ov004_02293bd4->snapTask = func_ov004_02200b60(0, func_ov004_021f0a84, 0, 0x78);
+            data_ov004_02293bd4->scrollTask = func_ov004_02200b60(0, func_ov004_021f0a84, 0, 0x78);
         } else {
-            data_ov004_02293bd4->snapTask = func_ov004_02200b60(0, func_ov004_021f09d8, 0, 0x78);
+            data_ov004_02293bd4->scrollTask = func_ov004_02200b60(0, func_ov004_021f09d8, 0, 0x78);
         }
         break;
     case 4:
@@ -63,7 +54,7 @@ void func_ov004_021f1b80(void) {
             }
         } else {
             func_ov004_021f8be8(0x13);
-            data_ov004_02293bd4->snapTask = func_ov004_02200b60(0, func_ov004_021f0a84, 0, 0x78);
+            data_ov004_02293bd4->scrollTask = func_ov004_02200b60(0, func_ov004_021f0a84, 0, 0x78);
         }
         break;
     case 6:
@@ -74,7 +65,7 @@ void func_ov004_021f1b80(void) {
             }
         } else {
             func_ov004_021f8be8(0x13);
-            data_ov004_02293bd4->snapTask = func_ov004_02200b60(0, func_ov004_021f09d8, 0, 0x78);
+            data_ov004_02293bd4->scrollTask = func_ov004_02200b60(0, func_ov004_021f09d8, 0, 0x78);
         }
         break;
     case 5:

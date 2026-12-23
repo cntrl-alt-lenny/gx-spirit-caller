@@ -1,4 +1,4 @@
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 static inline int GX_GetVisiblePlane(void) {
     return (int)((*(volatile u32 *)0x04000000 & 0x1f00) >> 8);

@@ -1,22 +1,6 @@
-#include "ov004_setup_profile.h"
-#include "ov004_setup_slots.h"
+#include "ov004_wifi.h"
 
 extern const s8 data_ov004_022096fc[];
-
-/* The button bar's result, -1 while no button was pressed. */
-extern int func_ov004_021e36b0(void);
-extern void func_ov004_021e367c(int result);
-extern void func_ov004_021e3620(void);
-extern int func_ov004_021e78b8(void);
-extern int func_ov004_021e78d0(void);
-extern void func_ov004_021f42b4(void);
-extern void func_ov004_021f4540(void);
-/* Opens a yes-or-no question. */
-extern void func_ov004_021fa898(int message, int answer, int sound, int number, int digit);
-
-extern void func_ov004_021e8698(void);
-extern void func_ov004_021f43c8(void);
-extern void func_ov004_021f4ad8(void);
 
 /* Acts on what was chosen on the list of connections. */
 void func_ov004_021f4b1c(void) {

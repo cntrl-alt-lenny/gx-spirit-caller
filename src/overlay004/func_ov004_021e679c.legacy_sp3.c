@@ -8,9 +8,6 @@ extern const u8 data_ov004_022092e0[];
 extern const u8 data_ov004_022092e4[];
 extern const u8 data_ov004_02209328[];
 
-extern void func_ov004_021e62cc(int direction);
-extern int func_ov004_021ffd28(int keys);
-
 void func_ov004_021e679c(void) {
     if (func_ov004_021ffd4c(0x20)) {
         func_ov004_021e62cc(0);
@@ -30,7 +27,7 @@ void func_ov004_021e679c(void) {
 
         if (key < 10) {
             if (data_ov004_02293b20->canType) {
-                data_ov004_02293b20->pressed = data_ov004_02209328[key];
+                data_ov004_02293b20->typed = data_ov004_02209328[key];
                 return;
             }
             func_ov004_021f8be8(9);
@@ -42,10 +39,10 @@ void func_ov004_021e679c(void) {
                 func_ov004_021f8be8(9);
                 return;
             }
-            data_ov004_02293b20->pressed = data_ov004_022092e4[key - 10];
+            data_ov004_02293b20->typed = data_ov004_022092e4[key - 10];
             return;
         }
-        data_ov004_02293b20->pressed = data_ov004_022092e0[key - 12];
+        data_ov004_02293b20->typed = data_ov004_022092e0[key - 12];
     }
 
     if (func_ov004_021ffd4c(2)) {
@@ -57,7 +54,7 @@ void func_ov004_021e679c(void) {
             data_ov004_02293b20->deleteHeld = 1;
             return;
         }
-        data_ov004_02293b20->pressed = 0x10;
+        data_ov004_02293b20->typed = 0x10;
         return;
     }
     if (func_ov004_021ffd28(2)) {

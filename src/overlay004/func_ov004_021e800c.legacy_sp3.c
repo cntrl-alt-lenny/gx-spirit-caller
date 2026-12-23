@@ -1,4 +1,4 @@
-#include "ov004_setup_ui.h"
+#include "ov004_wifi.h"
 
 #define CONSOLE_INFO_SIZE 22
 
@@ -24,27 +24,6 @@ enum {
     MOVE_REFUSED,
     MOVE_FAILED
 };
-
-/* Work memory for moving the settings to another DS. */
-typedef struct {
-    u8 link[0x1e280];
-    u8 consoleInfo[CONSOLE_INFO_SIZE];
-    u8 reserved1e296[2];
-    void (*callback)(int event);
-    u32 reserved1e29c;
-    u8 cancelled;
-    u8 closing;
-} SettingsMove;
-
-extern SettingsMove *data_ov004_02293b54;
-
-/* Runs the link for one frame. */
-extern void func_ov004_021fd57c(void);
-/* The link's state, and whether it is a new one. */
-extern void func_ov004_021fd534(u8 *state, u8 *changed);
-/* What the other console says about itself. */
-extern const void *func_ov004_021fd524(void);
-extern void func_020944a4(const void *from, void *to, u32 size);
 
 static inline void CpuCopy8(const void *from, void *to, u32 size) {
     func_020944a4(from, to, size);

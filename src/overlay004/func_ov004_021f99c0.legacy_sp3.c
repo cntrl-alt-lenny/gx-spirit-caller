@@ -1,26 +1,4 @@
-#include "ov004_setup_usbap.h"
-
-/* One access point found by a scan. */
-typedef struct {
-    u16 length;
-    u16 rssi;
-    u8 bssid[USBAP_MAC_LENGTH];
-    u16 ssidLength;
-    u8 ssid[32];
-} BssDesc;
-
-/* What the wireless driver hands to the callback of a scan. */
-typedef struct {
-    u16 apiId;
-    u16 errorCode;
-    u16 commandId;
-    u16 commandResult;
-    u16 state;
-    u16 channel;
-    u16 reserved;
-    u16 bssCount;
-    BssDesc *bss[16];
-} ScanCallback;
+#include "ov004_wifi.h"
 
 extern const u8 data_ov004_02209918[];
 

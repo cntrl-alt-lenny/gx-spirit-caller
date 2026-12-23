@@ -1,9 +1,5 @@
-extern int func_ov004_021e36b0(void);
-/* no parameter list: its definition types the argument void *, but a plain number is passed here */
-extern int func_ov004_021f8be8();
-extern void func_ov004_021f5118(void);
-extern void func_ov004_021f5440(void);
-extern void func_ov004_021e7958(void (*a0)(void));
+#include "ov004_wifi.h"
+
 extern unsigned char data_ov004_02293c00;
 
 void func_ov004_021f5468(void) {

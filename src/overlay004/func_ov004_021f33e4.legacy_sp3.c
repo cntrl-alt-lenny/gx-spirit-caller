@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern void func_ov004_021f33b0(void);
-
 void func_ov004_021f33e4(void)
 {
     if (func_ov004_021fed24(0) != 0) {

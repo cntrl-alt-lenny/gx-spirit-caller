@@ -1,4 +1,4 @@
-#include "ov004_setup_digits.h"
+#include "ov004_wifi.h"
 
 typedef void (*DigitReader)(u8 *digits);
 
@@ -14,16 +14,6 @@ typedef struct {
 extern const DigitReaders data_ov004_02209590;
 extern const DigitMessages data_ov004_02209574;
 extern const u8 data_ov004_0220ad30[];          /* "  0" */
-
-extern void func_020945f4(void *start, int value, u32 size);
-
-extern void func_ov004_021ef80c(void);
-/* Loads a picture for the top screen. */
-extern void func_ov004_021e3e68(int picture);
-extern void func_ov004_021e3ac0(int mode);
-extern void func_ov004_021eeff4(void);
-extern void func_ov004_021ef054(void);
-extern void func_ov004_021ef7b0(void);
 
 /* Sets up the screen on which an address is typed. */
 void func_ov004_021ef8e4(void) {

@@ -1,18 +1,6 @@
-typedef unsigned long u32;
+#include "ov004_wifi.h"
 
 extern void func_0208c98c(void);
-extern void func_ov004_0220076c(void);
-extern void func_ov004_0220005c(void);
-extern void func_ov004_0220013c(void);
-extern void func_ov004_021f8c0c(void);
-extern void func_ov004_021fe684(void);
-extern void func_ov004_022003a0(void);
-extern void func_ov004_021ff41c(void);
-extern void func_ov004_021fed48(void);
-extern void func_ov004_021fdf3c(void);
-extern void func_ov004_02200c44(void);
-extern void func_ov004_021ff9ec(void);
-extern void func_ov004_02200844(void);
 
 void func_ov004_021e7968(void)
 {

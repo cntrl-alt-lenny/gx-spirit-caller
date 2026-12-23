@@ -1,24 +1,6 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    void *background;
-    void *slotSprites[3];
-    void *deleteSprites[3];
-    u8 unused1C;
-    u8 action;
-} ConnectionMenu;
-
 extern const char data_ov004_0220aee8[];
-extern u8 data_ov004_02293bf0;
-extern ConnectionMenu *data_ov004_02293bf4;
-extern void func_0208ff1c(void *a, int b, u32 n);
-extern void func_ov004_021e8f50(void);
-extern void func_ov004_021f0190(u8);
-extern void func_ov004_021f26e8(void);
-extern void func_ov004_021f5860(void);
-extern void func_ov004_021f69b8(void);
-extern int func_ov004_021f8d70(void);
-extern void func_ov004_021fe484(void *);
 
 void func_ov004_021f4880(void) {
     u32 i;
@@ -37,13 +19,13 @@ void func_ov004_021f4880(void) {
     }
 
     for (i = 0; i < 3; i++) {
-        if (data_ov004_02293bf4->slotSprites[i]) {
-            func_ov004_021fe484(data_ov004_02293bf4->slotSprites[i]);
+        if (data_ov004_02293bf4->slots[i]) {
+            func_ov004_021fe484(data_ov004_02293bf4->slots[i]);
         }
     }
     for (i = 0; i < 3; i++) {
-        if (data_ov004_02293bf4->deleteSprites[i]) {
-            func_ov004_021fe484(data_ov004_02293bf4->deleteSprites[i]);
+        if (data_ov004_02293bf4->eraseButtons[i]) {
+            func_ov004_021fe484(data_ov004_02293bf4->eraseButtons[i]);
         }
     }
 
@@ -54,7 +36,7 @@ void func_ov004_021f4880(void) {
     func_ov004_021ff834(1, 1);
     func_ov004_021ff834(0, 0x14);
 
-    if (data_ov004_02293bf4->action == 2) {
+    if (data_ov004_02293bf4->outcome == 2) {
         func_ov004_021e7944(0, 0);
         func_ov004_021e7958(func_ov004_021e8f50);
     } else {
@@ -63,7 +45,7 @@ void func_ov004_021f4880(void) {
         case 1:
         case 2:
             func_ov004_021e7944(2, 0);
-            if (func_ov004_021f8b00()->setupType == 0xff) {
+            if (func_ov004_021f8b00()->status == 0xff) {
                 func_ov004_021e7958(func_ov004_021f5860);
             } else {
                 func_ov004_021e7908(0, 0);
@@ -77,5 +59,5 @@ void func_ov004_021f4880(void) {
             break;
         }
     }
-    func_ov004_021ff92c((void **)&data_ov004_02293bf4);
+    func_ov004_021ff92c(&data_ov004_02293bf4);
 }

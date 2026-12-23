@@ -16,17 +16,46 @@ typedef struct {
 
 typedef void (*UsbApCallback)(int result);
 
+/* The settings of a wireless scan. */
+typedef struct {
+    u8 id[8];
+    u8 unk_08;
+    u8 searching;
+    u8 unk_0a[2];
+    u16 nickname[10];
+} NetworkName;
+
+typedef struct {
+    void *scanBuf;
+    u16 scanBufSize;
+    u16 channelList;
+    u16 maxChannelTime;
+    u8 bssid[6];
+    u16 scanType;
+    u16 nameLength;
+    NetworkName name;
+    u16 nameMatchLength;
+    u16 unk_36[7];
+} ScanParam;
+
+typedef struct {
+    u16 state;
+    u16 unk_02[0x3df];
+} WirelessStatus;
+
 typedef struct {
     u8 library[0xf00];
     u8 scanBuffer[0x400];
     UsbAp aps[USBAP_MAX];
     UsbApCallback callback;
-    u8 scanParam[0x804];
+    ScanParam scan;
+    WirelessStatus status;
     u64 scanStart;
     UiTask *task;
     u8 state;
     u8 found;
     u8 closed;
+    u8 unk_1b87[0x19];
 } UsbApSearch;
 
 extern UsbApSearch *data_ov004_02293c40;

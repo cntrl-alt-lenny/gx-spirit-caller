@@ -1,8 +1,8 @@
-extern void func_020945f4(void *dst, int value, int len);
-extern void func_02094688(const void *src, void *dst, int len);
+#include "ov004_wifi.h"
+
 extern int func_020ace00(const char *str);
 
-void func_ov004_021f7fa4(char *src, unsigned char *dst) {
+void func_ov004_021f7fa4(const u8 *src, u8 *dst) {
     unsigned char buf[4];
     int i;
     int j;

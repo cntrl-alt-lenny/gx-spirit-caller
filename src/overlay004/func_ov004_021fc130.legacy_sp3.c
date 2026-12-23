@@ -1,10 +1,8 @@
-extern int func_0209e4f8(void);
-extern int func_ov004_021fc02c(void (*callback)(), int channel);
-extern void func_ov004_021fc054();
-extern void func_ov004_021fcc10(int value);
-extern void func_ov004_021fcc30(int state);
+#include "ov004_wifi.h"
 
-int func_ov004_021fc130(unsigned short channel) {
+extern int func_0209e4f8(void);
+
+int func_ov004_021fc130(u16 channel) {
     int mask = func_0209e4f8();
 
     if (mask == 0x8000) {

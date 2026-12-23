@@ -1,26 +1,17 @@
 #include "ov004_wifi.h"
 
 extern const u8 data_ov004_02209540[2];
-extern int func_ov004_021e3834(int, int, int);
-extern void func_ov004_021e3ac0(int);
-extern void func_ov004_021e78e0(int *, int *);
-extern void func_ov004_021ee398(void);
-extern void func_ov004_021ee414(void);
-extern void func_ov004_021ee9f8(void);
-extern void func_ov004_021eea54(void);
-extern void func_ov004_021f882c(void *dst);
-extern Sprite *func_ov004_021fe7f0(int, int);
 
 void func_ov004_021eeb2c(void) {
     int mode;
     int option;
     u8 messages[2] = {data_ov004_02209540[0], data_ov004_02209540[1]};
 
-    data_ov004_02293bb8 = func_ov004_021ff97c(sizeof(NameEntry), 4);
+    data_ov004_02293bb8 = func_ov004_021ff97c(sizeof(TextScreen), 4);
     func_ov004_021e78e0(&mode, &option);
     if (mode == 0) {
-        func_ov004_021f882c(data_ov004_02293bb8->name);
-        data_ov004_02293bb8->length = func_ov004_02200740(data_ov004_02293bb8->name, 0x20);
+        func_ov004_021f882c(data_ov004_02293bb8->text);
+        data_ov004_02293bb8->length = func_ov004_02200740(data_ov004_02293bb8->text, 0x20);
     }
     func_ov004_021eea54();
     func_ov004_021e3e68(mode + 9);
@@ -30,7 +21,7 @@ void func_ov004_021eeb2c(void) {
         func_ov004_021e3834(messages[mode], -1, 0);
     }
     func_ov004_021e3ac0(2);
-    data_ov004_02293bb8->background = func_ov004_021ff18c(0, 0);
+    data_ov004_02293bb8->canvas = func_ov004_021ff18c(0, 0);
     data_ov004_02293bb8->cursor = func_ov004_021fe7f0(0, 0x3e);
     data_ov004_02293bb8->cursor->priority = 3;
     func_ov004_021ee398();

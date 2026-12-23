@@ -1,9 +1,4 @@
-extern void func_ov004_021e9b6c(void);
-extern void func_ov004_021e3e68(int which);
-extern int func_ov004_021e3834(int a, int b, int c);
-extern void func_ov004_021e9988(void);
-extern void func_ov004_021e7958(void (*callback)(void));
-extern void func_ov004_021e992c(void);
+#include "ov004_wifi.h"
 
 void func_ov004_021e9c08(void)
 {

@@ -32,35 +32,7 @@ typedef struct {
     u32 value;
 } AossValueBlock;
 
-/* The settings handed out, as the caller gets them: keys and names closed
- * with a 0. */
-typedef struct {
-    u8 wep64Keys[4][6];
-    char wep64Name[33];
-    u8 wep128Keys[4][14];
-    char wep128Name[33];
-    char tkipKey[64];
-    char tkipName[33];
-    char aesKey[64];
-    char aesName[33];
-} AossSettings;
-
-/* What the caller asks for, and the result. */
-typedef struct {
-    u16 security;       /* wanted ciphers, then the ones received */
-    u8 kind;
-    u8 pad3;
-    u16 nameLength;     /* with the closing 0 */
-    u8 name[0x100];
-    s16 scanCount;      /* -1 in these five: the default */
-    s16 scanInterval;
-    s16 retryCount;
-    s16 retryInterval;
-    s16 timeout;
-    u8 mac[6];
-    u8 result;
-    AossSettings settings;
-} AossParams;
+#include "ov004_aoss_params.h"
 
 /* The state of the running session. */
 typedef struct {

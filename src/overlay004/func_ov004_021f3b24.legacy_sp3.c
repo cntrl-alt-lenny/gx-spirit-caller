@@ -1,8 +1,4 @@
-extern int func_ov004_021fed24(int which);
-extern void func_ov004_021e85a8(void);
-extern void func_ov004_021e3a88(int a);
-extern void func_ov004_021e7958(void (*cb)(void));
-extern void func_ov004_021f3af0(void);
+#include "ov004_wifi.h"
 
 void func_ov004_021f3b24(void) {
     if (func_ov004_021fed24(1) != 0) {

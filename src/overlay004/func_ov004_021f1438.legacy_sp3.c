@@ -1,10 +1,4 @@
-#include "ov004_setup_address.h"
-#include "ov004_setup_profile.h"
-
-/* Whether an item can be chosen with the settings as they are. */
-extern BOOL func_ov004_021f13a4(int item);
-/* Draws the frame of an item: its kind, 0 idle, 1 lit or 2 grey, and its row. */
-extern void func_ov004_021f1280(int kind, int look, int row);
+#include "ov004_wifi.h"
 
 /* Draws the frame of one item of the list; a choice between yes and no has
  * two. */
@@ -33,10 +27,10 @@ void func_ov004_021f1438(int item, int row) {
             kind = 2;
             otherKind = 3;
         }
-        if (data_ov004_02293bd4->addressChoiceLit) {
+        if (data_ov004_02293bd4->litTimers[0]) {
             look = 1;
         }
-        if (data_ov004_02293bd4->addressOtherLit) {
+        if (data_ov004_02293bd4->litTimers[1]) {
             otherLook = 1;
         }
         func_ov004_021f1280(otherKind, otherLook, row);
@@ -63,10 +57,10 @@ void func_ov004_021f1438(int item, int row) {
             kind = 2;
             otherKind = 3;
         }
-        if (data_ov004_02293bd4->dnsChoiceLit) {
+        if (data_ov004_02293bd4->litTimers[2]) {
             look = 1;
         }
-        if (data_ov004_02293bd4->dnsOtherLit) {
+        if (data_ov004_02293bd4->litTimers[3]) {
             otherLook = 1;
         }
         func_ov004_021f1280(otherKind, otherLook, row);

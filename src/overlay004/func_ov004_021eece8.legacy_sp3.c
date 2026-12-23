@@ -1,4 +1,4 @@
-#include "ov004_setup_digits.h"
+#include "ov004_wifi.h"
 
 typedef struct {
     u8 digits[4];
@@ -6,14 +6,12 @@ typedef struct {
 
 extern const DigitGroup data_ov004_0220956c;    /* "255" */
 
-/* Turns the twelve digits into an address. */
-extern void func_ov004_021f7fa4(const u8 *digits, u8 *address);
 /* Whether the address is one a host can have. */
 extern int func_02044228(const u8 *address);
 
 /* Whether the digits make a valid address, or a subnet mask when one is asked
  * for. */
-BOOL func_ov004_021eece8(void) {
+int func_ov004_021eece8(void) {
     DigitGroup max = data_ov004_0220956c;
     const u8 *group;
     int j;

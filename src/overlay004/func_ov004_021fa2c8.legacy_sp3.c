@@ -1,6 +1,4 @@
-extern int func_ov004_021fe470(void *obj);
-extern void func_ov004_021fe178(void *obj, int idx, int *x, int *y);
-extern void func_ov004_021fe3b8(void *obj, int idx, int attr, int flag);
+#include "ov004_wifi.h"
 
 void func_ov004_021fa2c8(void *obj, int top)
 {

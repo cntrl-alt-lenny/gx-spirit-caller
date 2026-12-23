@@ -7,6 +7,7 @@
 
 #include "game/types.h"
 
+typedef short s16;
 typedef unsigned long long u64;
 
 #define FALSE 0
@@ -42,7 +43,14 @@ typedef u16 UiRectColumn[4];
 /* One hardware sprite entry. */
 typedef struct {
     u32 attr01;
-    u16 attr2;
+    union {
+        u16 attr2;
+        struct {
+            u16 charNo : 10;
+            u16 priority : 2;
+            u16 palette : 4;
+        };
+    };
     u16 affine;
 } UiOam;
 
@@ -59,12 +67,78 @@ typedef struct UiSprite {
     u8 count;
 } UiSprite;
 
-/* A canvas text is drawn on. */
-typedef struct UiCanvas UiCanvas;
+/* The tools' lists of objects start like this. */
+typedef struct UiNode {
+    struct UiNode *prev;
+    struct UiNode *next;
+} UiNode;
 
-/* A function called once per frame until it is removed. */
+/* A run of tiles in the sprites' part of video memory. */
+typedef struct UiTiles {
+    struct UiTiles *prev;
+    struct UiTiles *next;
+    u16 tile;
+    u16 count;
+} UiTiles;
+
+/* The main program's drawing surface, and the pair of surface and font that
+ * its text functions take. */
+typedef struct CharCanvas {
+    u8 *charBase;
+    int width;
+    int height;
+    u32 bpp;
+    u32 param;
+    void *drawGlyph;
+    void (*clear)(struct CharCanvas *canvas, int color);
+    void *clearArea;
+} CharCanvas;
+
+typedef struct {
+    void *resource;
+    u32 unk_04;
+    u16 unk_08;
+} Font;
+
+typedef struct {
+    CharCanvas *canvas;
+    Font *font;
+    int hSpace;
+    int vSpace;
+} TextCanvas;
+
+/* A canvas text is drawn on: BG0 of a display, with a copy of its tiles in
+ * memory and a task that sends it to the screen, or a sprite's tiles. */
+typedef struct UiCanvas {
+    CharCanvas canvas;
+    TextCanvas text;
+    union {
+        void *chars;
+        UiTiles *tiles;
+    };
+    union {
+        struct UiTask *task;
+        struct {
+            u16 tile;
+            u8 width;
+            u8 height;
+        };
+    };
+} UiCanvas;
+
+/* A function called once per frame until it is removed. It gets the task and
+ * the argument it was added with. */
 typedef struct UiTask UiTask;
-typedef void (*UiTaskFunc)(UiTask *task, int arg);
+typedef void (*UiTaskFunc)(UiTask *task, void *arg);
+
+struct UiTask {
+    UiTask *prev;
+    UiTask *next;
+    UiTaskFunc func;
+    void *arg;
+    u8 priority;
+    u8 ownsArg;     /* the argument is freed with the task */
+};
 
 typedef void (*UiScreenFunc)(void);
 
@@ -120,11 +194,14 @@ extern UiOam *func_ov004_021fe7f0(int display, int cell);
 extern void func_ov004_021fe828(int display, int cell, UiOam *out);
 
 /* Tasks. */
-extern UiTask *func_ov004_02200b60(int list, UiTaskFunc func, int arg, int priority);
+extern UiTask *func_ov004_02200b60(int list, UiTaskFunc func, void *arg, u8 priority);
 extern void func_ov004_02200aac(int list, UiTask *task);
 
-/* memcmp. It only reads, and the original was compiled knowing that: pointers
- * read before a call are not read again after it. */
+/* memcmp. It only reads memory, and "pure" tells the compiler so: a pointer
+ * read before a call is not read again after it. No form of func_ov004_021f99c0
+ * without the attribute was found that matches. func_ov004_021f9874 and
+ * func_ov004_021ef8e4 rely on it as well, but would also match with the pointer
+ * kept in a local variable. */
 extern int func_020a7440(const void *a, const void *b, u32 size) __attribute__((pure));
 
 /* Allocates zeroed memory. */

@@ -1,22 +1,8 @@
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
-typedef struct {
-    u16 x;
-    u16 y;
-} Pos;
+extern const UiPoint data_ov004_022098fc[];
 
-typedef struct {
-    void *sprites[5];
-} Panel;
-
-extern Panel *data_ov004_02293c3c;
-extern Pos data_ov004_022098fc[];
-extern void func_ov004_021f8f48(void *task);
-extern void func_ov004_021fe178(void *sprite, int index, int *x, int *y);
-extern void func_ov004_021fe224(void *sprite, int index, int x, int y);
-extern void func_ov004_02200acc(void *task, void (*func)(void *));
-
-void func_ov004_021f9020(void *task) {
+void func_ov004_021f9020(UiTask *task, void *arg) {
     int x;
     int y;
     int i;

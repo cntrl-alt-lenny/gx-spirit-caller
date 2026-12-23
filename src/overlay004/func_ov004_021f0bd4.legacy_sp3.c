@@ -1,13 +1,11 @@
-#include "ov004_setup_address.h"
+#include "ov004_wifi.h"
 
-extern const UiRect data_ov004_02209a50;        /* the whole screen */
+        /* the whole screen */
 extern const UiArea data_ov004_022095f0;        /* an item in the first row */
 extern const UiArea data_ov004_02209600;        /* "yes" in the first row */
 extern const UiArea data_ov004_022095f8;        /* "no" in the first row */
 extern const u8 data_ov004_02209608[];          /* item of each line of the list */
 extern const UiRect data_ov004_022096a8[3];     /* the buttons around the list */
-
-extern int func_0208bde0(int dividend, int divisor);
 
 /* The item touched with the stylus. */
 int func_ov004_021f0bd4(void) {

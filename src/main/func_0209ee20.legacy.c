@@ -10,14 +10,14 @@ typedef struct {
     unsigned short field_150;
 } Obj_0209ee20_t;
 
-extern int func_0209db88(int a0, int a1, int a2);
+extern int func_0209db88(int count, ...);
 extern Obj_0209ee20_t *func_0209dca8(void);
 extern void func_0209de5c(int a0, void *a1);
 extern int func_0209dd30(int a0, int a1, int a2);
 
-int func_0209ee20(void *a0, int a1, int a2) {
+int func_0209ee20(void *a0, int a1) {
     Obj_0209ee20_t *obj;
-    int result = func_0209db88(1, 2, a2);
+    int result = func_0209db88(1, 2);
 
     if (result != 0) {
         return result;

@@ -3,11 +3,11 @@
 
 #include "ov004_setup_ui.h"
 
-/* One of the console's three stored connections, with the settings screens'
- * own additions from 0xf0 on. */
+/* One of the console's three stored connections. */
 typedef struct {
     u8 reserved00[0x40];
-    u8 ssid[0x40];
+    u8 ssid[0x20];
+    u8 reserved60[0x20];
     u8 wepKeys[4][16];
     u8 address[4];
     u8 gateway[4];
@@ -15,14 +15,35 @@ typedef struct {
     u8 dns2[4];
     u8 subnetBits;
     u8 reservedD1[0x15];
-    u8 wepMode;
+    u8 wepMode : 2;
+    u8 wepFormat : 6;
+    u8 status;
+    u8 reservedE8[7];
+    u8 active;
+    u8 owner[14];
+    u16 crc;
+} StoredProfile;
+
+/* A connection being set up, with the settings screens' own additions. */
+typedef struct {
+    u8 reserved00[0x40];
+    u8 ssid[0x20];
+    u8 reserved60[0x20];
+    u8 wepKeys[4][16];
+    u8 address[4];
+    u8 gateway[4];
+    u8 dns1[4];
+    u8 dns2[4];
+    u8 subnetBits;
+    u8 reservedD1[0x15];
+    u8 wepMode : 2;
+    u8 wepFormat : 6;
     u8 status;
     u8 reservedE8[8];
     u8 subnetMask[4];
     u8 slot;
     u8 autoAddress;
     u8 autoDns;
-    u8 reservedF7[9];
 } WifiProfile;
 
 #define PROFILE_EMPTY 0xff

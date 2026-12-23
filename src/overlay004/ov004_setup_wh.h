@@ -6,6 +6,25 @@
 
 #include "game/types.h"
 
+typedef struct {
+    u32 *userGameInfo;
+    u16 userGameInfoLength;
+    u16 reserved06;
+    u32 ggid;
+    u16 tgid;
+    u16 entryFlag;
+    u16 maxEntry;
+    u16 multiBootFlag;
+    u16 keySharingFlag;
+    u16 continuousFlag;
+    u16 beaconPeriod;
+    u8 reserved1a[0x18];
+    u16 channel;
+    u16 parentMaxSize;
+    u16 childMaxSize;
+    u8 reserved38[8];
+} WMParentParam;
+
 enum {
     WH_STATE_BUSY = 4,
     WH_STATE_DATA_SHARING = 5,
@@ -54,8 +73,8 @@ typedef struct {
     u32 data[0x208];
 } WMDataSharingInfo;
 
-typedef struct {
-    u8 parentParam[0x40];
+typedef struct WhWork {
+    WMParentParam parentParam;
     int state;
     int mode;
     u32 reserved48;
@@ -63,8 +82,25 @@ typedef struct {
     u16 reserved50;
     u16 connectedAids;
     int error;
-    u8 buffers[0x1388];
+    u8 reserved58[4];
+    u16 aid;
+    u16 channel;
+    u16 channelBitmap;
+    u8 reserved62[0x1e];
+    u8 wmBuffer[0xf00];
+    u8 sendBuffer[0xe0];
+    u8 recvBuffer[0x240];
+    int sendBufferSize;
+    int recvBufferSize;
+    u8 reserved12a8[0x100];
+    int reserved13a8;
+    int (*callback)(void *arg, struct WhWork *work);
+    int reserved13b0;
+    u8 reserved13b4[0xc];
+    u8 key[0x20];
     WMDataSharingInfo dataSharing;
+    u8 dataSet[0x200];
+    u8 keySet[4];
 } WhWork;
 
 typedef void (*WhTraceFunc)(u32 mask, const char *format, ...);

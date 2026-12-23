@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 struct S { int pad0; int f4; int f8; int fc; };
 
 struct Obj021fefd0 {

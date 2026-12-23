@@ -1,9 +1,8 @@
-extern void func_ov004_021fae20(int state);
-extern int func_020a3afc(void *arg);
-extern int func_ov004_021fb664(void *arg);
-extern void func_02093bfc(void);
+#include "ov004_wifi.h"
 
-void func_ov004_021fb738(void *a, void *b) {
+extern int func_020a3afc(int channel);
+
+void func_ov004_021fb738(const char **a, u16 b) {
     func_ov004_021fae20(2);
     if (func_020a3afc(b)) {
         func_ov004_021fae20(7);

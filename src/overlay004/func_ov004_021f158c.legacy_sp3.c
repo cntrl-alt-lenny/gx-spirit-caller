@@ -5,11 +5,9 @@
 #include "ov004_wifi.h"
 
 extern int func_020a73d4(int dst, int value, int size);
-extern void func_ov004_021f109c(u8 *address, int row);
-extern void func_ov004_021f1124(const u8 *name, int row);
 
 void func_ov004_021f158c(int item, int row) {
-    ConnectionSettings *settings = func_ov004_021f8b00();
+    WifiProfile *settings = func_ov004_021f8b00();
 
     switch (item) {
     case 0:
@@ -41,19 +39,19 @@ void func_ov004_021f158c(int item, int row) {
         break;
     }
     case 3:
-        if (settings->autoIp) {
+        if (settings->autoAddress) {
             return;
         }
-        func_ov004_021f109c(settings->ip, row);
+        func_ov004_021f109c(settings->address, row);
         break;
     case 4:
-        if (settings->autoIp) {
+        if (settings->autoAddress) {
             return;
         }
-        func_ov004_021f109c(settings->netmask, row);
+        func_ov004_021f109c(settings->subnetMask, row);
         break;
     case 5:
-        if (settings->autoIp) {
+        if (settings->autoAddress) {
             return;
         }
         func_ov004_021f109c(settings->gateway, row);

@@ -3,12 +3,7 @@
 extern u8 data_ov004_02293b6c;
 extern u8 data_ov004_02293b70;
 extern void *data_ov004_02293b74;
-extern Sprite *data_ov004_02293b78;
-extern void func_ov004_021e8f50(void);
-extern void func_ov004_021e9420(void);
-extern void func_ov004_021e9c08(void);
-extern void func_ov004_021eafec(void);
-extern void func_ov004_02200310(Sprite *);
+extern UiOam *data_ov004_02293b78;
 
 void func_ov004_021e9d18(void) {
     if (func_ov004_021fed24(1) != 0) {

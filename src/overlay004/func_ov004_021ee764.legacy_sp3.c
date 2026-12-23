@@ -1,23 +1,13 @@
-#include "ov004_setup_text.h"
-
 /* What the keyboard types besides characters. */
+#include "ov004_wifi.h"
+
 enum {
     TYPED_NOTHING = 0,
-    TYPED_DELETE = 0x80,
+    
     TYPED_CANCEL = 0x82,
     TYPED_ENTER = 0x83,
     TYPED_SPACE_GLYPH = 0xe01d
 };
-
-/* The character typed on the keyboard; whether it may delete and type. */
-extern int func_ov004_021e5ba8(void);
-extern void func_ov004_021e5b94(BOOL canDelete);
-extern void func_ov004_021e5b80(BOOL canType);
-
-/* Draws the cursor and the text. */
-extern void func_ov004_021ee398(void);
-extern void func_ov004_021ee414(void);
-extern void func_ov004_021ee73c(void);
 
 /* Takes what the keyboard typed. */
 void func_ov004_021ee764(void) {

@@ -1,288 +1,148 @@
 #ifndef OV004_WIFI_H
 #define OV004_WIFI_H
 
-/* Types and functions shared by the Wi-Fi settings screen, the ARM code of
- * overlay 004 from 0x021e2efc to 0x02200dbc. Fields named unk_ are not
- * understood yet. */
+/* Types and functions shared by the Wi-Fi settings program, the ARM code of
+ * overlay 004 from 0x021e2efc to 0x02200dbc. Fields named unk_ or reserved are
+ * not understood yet. Each function has the prototype of its definition. */
 
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned int u32;
+#include "ov004_setup_ui.h"
+#include "ov004_setup_address.h"
+#include "ov004_setup_digits.h"
+#include "ov004_setup_keyboard.h"
+#include "ov004_setup_profile.h"
+#include "ov004_setup_slots.h"
+#include "ov004_setup_text.h"
+#include "ov004_setup_usbap.h"
+#include "ov004_setup_wh.h"
+#include "ov004_warp_params.h"
+#include "ov004_aoss_params.h"
+
+/* ---- The tools' own memory ---- */
+
+/* A ring of free objects. */
+typedef struct {
+    u16 size;
+    u8 head;
+    u8 tail;
+    void *items[1];
+} UiPool;
 
 typedef struct {
-    u16 x;
-    u16 y;
-} Point;
+    UiNode first;
+    UiNode last;
+} UiList;
 
-/* A screen area in pixels. */
+/* The sprites of one display. */
 typedef struct {
-    u16 left;
-    u16 top;
-    u16 right;
-    u16 bottom;
-} Rect;
+    UiSprite sprites[32];
+    UiSprite first;
+    UiSprite last;
+    UiList *list;
+    UiPool *pool;
+} UiSpriteScreen;
 
-/* One hardware sprite entry; attr01 holds attributes 0 and 1. */
+/* The tiles for text on sprites, per display. */
 typedef struct {
-    u32 attr01;
-    u16 charNo : 10;
-    u16 priority : 2;
-    u16 palette : 4;
-} Sprite;
+    UiTiles blocks[32];
+    UiTiles first;
+    UiTiles last;
+    UiList *list;
+    UiPool *pool;
+} UiTileScreen;
 
-/* A task is called with itself and the argument it was added with. */
-typedef void (*TaskFunc)(void *task, void *arg);
-
-/* A panel that slides off the bottom of the screen; result is the answer given. */
+/* The copy of the sprite memory of both displays. */
 typedef struct {
-    u8 unk_00[0xc];
-    void *task;
-    u8 unk_10[6];
-    s8 result;
-    u8 unk_17;
-    u8 unk_18;
-    u8 unk_19;
-} PanelWork;
+    UiOam oam[2][128];
+    UiPool *pools[2];
+    UiTask *task;
+} OamWork;
 
-/* The on-screen keyboard. */
+/* A list of tasks. */
 typedef struct {
-    u8 unk_000[0x11c];
-    u8 pressed;
-    u8 page;
-    s8 touched;
-    u8 unk_11f[2];
-    s8 cursor;
-    u8 unk_122;
-    u8 canDelete;
-    u8 canType;
-} Keyboard;
+    UiPool *pool;
+    UiPool *removed;
+    UiList *list;
+    UiTask first;
+    UiTask last;
+    int removedCount;
+    u8 enabled;
+    u8 unk_39[7];
+} TaskList;
 
-/* The on-screen number pad. */
+/* A sprite cell in a cell file. */
 typedef struct {
-    struct TextCanvas *canvas[4];
-    Sprite *digits[10];
-    Sprite *smallKeys[2];
-    struct ObjBlock *wideKeys[2];
-    struct ObjBlock *texts[4];
-    u8 unk_58[8];
-    u8 pressed;
-    s8 touched;
-    u8 unk_62;
-    s8 cursor;
-    u8 unk_64[2];
-    u8 canDelete;
-    u8 canType;
-    u8 canConfirm;
-    u8 deleteHeld;
-} NumberPad;
+    u16 count;
+    u16 unk_02;
+    int offset;
+} UiCell;
 
-/* The list of access points that were found. */
+/* Screen fades, one per display. */
 typedef struct {
-    u8 name[0x20];
-    u8 unk_20[8];
-    u8 status;
-    u8 flags;
-} Network;
-
-typedef struct {
-    Network *networks;
-    void *palette;
-    void *map;
-    void *background;
-    u8 unk_10[0x28];
-    void *busy;
-    u8 unk_3c[0x15];
-    u8 visibleCount;
-    u8 selected;
-    u8 count;
-    u8 confirmed;
-    u8 delay;
-    u8 unk_56;
-    u8 disabled;
-    u8 unk_58;
-    u8 errorPlayed;
-} NetworkList;
-
-/* The manual connection settings screen. */
-typedef struct {
-    void *timerTask;
-    u8 timers[4];
-    void *files[3];
-    struct BgText *text;
-    Sprite *sprites[7];
-    Sprite *logo;
-    void *snapTask;
-    void *scrollTask;
-    u8 selected;
-    u8 dragDelay;
-    u8 unk_42;
-    u8 autoDns;
-    u8 scrolled;
-    u8 dragging;
-    u8 atEnd;
-} ScreenWork;
-
-/* The scroll bar. */
-typedef struct {
-    u8 unk_00[0x1a];
-    u8 position;
-    u8 unk_1b;
-    u8 unk_1c;
-    u8 state;
-    u8 unk_1e;
-} ScrollBar;
-
-/* One saved connection, as stored. */
-typedef struct {
-    u8 unk_00[0xe7];
-    u8 status;
-    u8 unk_e8[7];
+    UiTask *task;
+    s16 timer;
+    u16 limit;
+    u8 unk_08;
     u8 active;
-    u8 owner[14];
-    u16 crc;
-} SettingsPage;
-
-/* The connection being edited. */
-typedef struct {
-    u8 unk_00[0x40];
-    u8 ssid[0x20];
-    u8 unk_60[0x20];
-    u8 key[0x10];
-    u8 unk_90[0x30];
-    u8 ip[4];
-    u8 gateway[4];
-    u8 dns1[4];
-    u8 dns2[4];
-    u8 unk_d0[0x16];
-    u8 wepMode : 2;
-    u8 wepFormat : 6;
-    u8 setupType;
-    u8 unk_e8[8];
-    u8 netmask[4];
-    u8 slot;
-    u8 autoIp;
-    u8 autoDns;
-} ConnectionSettings;
+} Fade;
 
 typedef struct {
-    SettingsPage pages[4];
-    ConnectionSettings current;
-    u16 crcTable[0x100];
-} WirelessSettings;
+    Fade fades[2];
+} FadeWork;
+
+/* Text. */
+typedef struct {
+    Font fonts[2];
+    UiCanvas spriteCanvases[32];
+    UiCanvas canvases[2];
+    UiPool *pool;
+    void *fontFiles[2];
+    u8 dirty[2];
+} TextWork;
+
+/* Keys and stylus. */
+typedef struct {
+    s16 x;
+    s16 y;
+    u16 touch;
+    u16 extra;
+} Touch;
 
 typedef struct {
-    u8 unk_00[0x90];
+    Touch samples[5];
+    UiPoint point;
+    UiPoint lastPoint;
+    u16 keyHeld;
+    u16 keyDown;
+    u16 keyRepeat;
+    u16 keyUp;
+    u8 penHeld : 1;
+    u8 penDown : 1;
+    u8 penRepeat : 1;
+    u8 penUp : 1;
+} InputWork;
+
+typedef struct {
+    u8 heap[0x90];
     void *handle;
+    void *data;
+    UiTask *task;
 } SoundWork;
 
-typedef struct {
-    u8 unk_00[0x14];
-    void *task;
-    u8 unk_18;
-} Work02293c3c;
+/* Copies a file that was read to the screen's memory. */
+typedef void (*UiLoadFunc)(void *src, int offset, u32 size);
 
-/* A message box with up to two buttons. */
+/* The program's own archive of files, read from the card. */
 typedef struct {
-    void *panel;
-    void *label;
-    void *buttons[2];
-    void *unk_10;
-    void *task;
-    u16 timer;
-    s8 brightness;
-    s8 selected;
-    u8 layout;
-} Dialog;
-
-/* Local wireless play. */
-typedef struct {
-    u8 unk_00[8];
-    int unk_08;
-    u16 groupId;
-    u16 entryFlag;
-    u16 maxEntry;
-    u16 multiBootFlag;
-    u16 keySharing;
-    u16 continuousSend;
-    u16 beaconPeriod;
-    u8 unk_1a[0x18];
-    u16 channel;
-    u16 parentMaxSize;
-    u16 childMaxSize;
-    u8 unk_38[8];
-    int state;
-    int mode;
-    int unk_48;
-    int unk_4c;
-    u16 unk_50;
-    u16 unk_52;
-    int unk_54;
-    u8 unk_58[0x1248];
-    int sendBufferSize;
-    int recvBufferSize;
-} WirelessContext;
-
-/* Sending the game to another console, then sharing data with it. */
-typedef struct {
-    u16 command;
-    u16 block;
-    u8 data[0x40];
-} Packet;
+    u8 unk_00[0x5c];
+} Archive;
 
 typedef struct {
-    u8 sendBuffer[0x100];
-    Packet received[2];
-    u8 unk_188[0x7c];
-    u32 timeout;
-    int hasReceived[16];
-    u8 unk_248[0x400];
-    u16 unk_648;
-    u16 channel;
-    u8 unk_64c[0x444];
-    u8 state;
-    u8 prevState;
-    u8 id;
-    u8 connected;
-    u8 unk_a94[0x1c];
-    Packet *sendPacket;
-    const char *programPath;
-    u8 unk_ab8[0x10];
-    int unk_ac8;
-} ShareWork;
-
-typedef struct {
-    u32 low : 4;
-    u32 flags : 28;
-} WifiOptions;
-
-/* What one screen tells the next one. */
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0c;
-} ScreenArgs;
-
-typedef struct {
-    u8 unk_00000[0x1e280];
-    char unk_1e280[0x18];
-    int unk_1e298;
-} Work02293b54;
-
-typedef struct {
-    u8 unk_00[0x60];
-    void *pool;
-} Work02293b50;
-
-/* The screen where a name is typed. */
-typedef struct {
-    struct BgText *background;
-    Sprite *cursor;
-    u8 name[33];
-    u8 length;
-} NameEntry;
+    void *tables;
+    void *slots[0x20];
+    UiPool *pool;
+    Archive archive;
+    u16 lockId;
+} FileWork;
 
 /* A palette copy that a task carries out. */
 typedef struct {
@@ -290,76 +150,210 @@ typedef struct {
     void *dst;
 } PaletteCopy;
 
-/* What the wireless library passes to its callbacks; scans get a longer one. */
-typedef struct Callback {
-    u16 apiid;
-    u16 errcode;
-} Callback;
-
-typedef struct ScanCallback ScanCallback;
-
-/* The settings of a wireless scan. */
+/* A screen's map in memory, sent to the screen when it was changed. */
 typedef struct {
-    u8 id[8];
-    u8 unk_08;
-    u8 searching;
-    u8 unk_0a[2];
-    u16 nickname[10];
-} NetworkName;
+    UiTask *task;
+    u8 map[0x600];
+    u8 dirty;
+} MapCopy;
+
+/* ---- The program ---- */
 
 typedef struct {
-    void *scanBuf;
-    u16 scanBufSize;
-    u16 channelList;
-    u16 maxChannelTime;
-    u8 bssid[6];
-    u16 scanType;
-    u16 nameLength;
-    NetworkName name;
-    u16 nameMatchLength;
-    u16 unk_36[7];
-} ScanParam;
+    u32 low : 4;
+    u32 flags : 28;
+} WifiOptions;
 
-/* Searching for access points. */
+/* What one screen tells the next one: two pairs of numbers. */
 typedef struct {
-    u8 name[0x20];
+    int extra[2];
+    int args[2];
+} ScreenArgs;
+
+/* A message file: where each text starts, the texts, and the file itself. */
+typedef struct {
+    int *offsets;
+    u8 *texts;
+    u8 *file;
+} MessageFile;
+
+typedef struct {
+    MessageFile files[8];
+    UiPool *pool;
+} MessageWork;
+
+#define BAR_BUTTONS 2
+
+/* The bar with up to two buttons that slides over the bottom of the screen;
+ * result is the answer given. */
+typedef struct {
+    UiSprite *buttons[BAR_BUTTONS];
+    UiSprite *frame;
+    UiTask *slideTask;
+    UiTask *task;
+    u16 frames;
+    s8 result;
+    u8 layout;
+    u8 locked;
+    u8 active;
+} ButtonBar;
+
+/* The on-screen number pad. */
+typedef struct {
+    UiCanvas *canvases[4];
+    UiOam *digits[10];
+    UiOam *smallKeys[2];
+    UiSprite *wideKeys[2];
+    UiSprite *rows[4];
+    UiSprite *cursorSprite;
+    UiTask *task;
+    u8 typed;
+    s8 touched;
+    s8 lit;
+    s8 cursor;
+    u8 unk_64;
+    u8 heldFrames;
+    u8 canDelete;
+    u8 canType;
+    u8 canConfirm;
+    u8 deleteHeld;
+} NumberPad;
+
+/* The scroll bar. */
+typedef struct {
+    UiSprite *thumb;
+    u32 reserved04[2];
+    UiTask *task;
+    UiPoint corner;
+    UiPoint grabbedAt;
+    u8 grabbedPosition;
+    u8 length;
+    u8 position;
+    u8 size;
+    u8 state;
+    u8 event;
+    u8 disabled;
+} ScrollBar;
+
+/* A message box with up to two buttons. */
+typedef struct {
+    UiSprite *panel;
+    UiSprite *label;
+    UiSprite *buttons[2];
+    void *unk_10;
+    UiTask *task;
+    u16 timer;
+    s8 brightness;
+    s8 selected;
+    u8 layout;
+    u8 step;
+    u8 closed;
+} Dialog;
+
+/* The panel of three parts that slides in from the right. */
+typedef struct {
+    UiSprite *sprites[5];
+    UiTask *task;
+    u8 moving;
+} SlidePanel;
+
+/* The list of access points that were found. */
+typedef struct {
+    u8 ssid[0x20];
     u8 bssid[6];
     u16 linkLevel;
     u8 security;
-} AccessPoint;
+    u8 joined;
+} Network;
 
 typedef struct {
-    u8 wirelessWork[0xf00];
-    u8 scanBuf[0x400];
-    AccessPoint found[20];
-    ScanParam scan;
-} AccessPointSearch;
+    Network *networks;
+    void *palette;
+    void *map;
+    void *background;
+    UiOam *security[5];
+    UiOam *signal[5];
+    UiTask *scrollTask;
+    UiTask *task;
+    u16 maxScroll;
+    u16 securityChars[3];
+    u16 signalChars[4];
+    s8 pressed;
+    u8 visibleCount;
+    u8 selected;
+    u8 count;
+    u8 confirmed;
+    u8 delay;
+    u8 unk_56;
+    u8 disabled;
+    u8 scrollRefused;
+    u8 refused;
+} NetworkList;
 
-/* Searching for another console. */
-typedef struct {
+/* ---- Wireless ---- */
+
+/* What the wireless library passes to its callbacks. */
+typedef struct Callback {
+    u16 apiid;
+    u16 errcode;
+    u16 commandId;
+    u16 commandResult;
     u16 state;
-    u16 unk_02[0x3df];
-} WirelessStatus;
+} Callback;
+
+/* The answer to measuring how busy a channel is. */
+typedef struct {
+    u16 apiid;
+    u16 errcode;
+    u16 commandId;
+    u16 commandResult;
+    u16 channel;
+    u16 busyRatio;
+} MeasureCallback;
 
 typedef struct {
+    u16 length;
+    u16 rssi;
     u8 bssid[6];
-    u8 searching;
-} FoundParent;
+    u16 ssidLength;
+    u8 ssid[0x20];
+    u16 capability;
+    u16 unk_2e[7];
+        u16 gameInfoLength;
+    u16 elementCount;
+    u8 elements[0x80];
+} BssDesc;
 
+typedef struct ScanCallback {
+    u16 apiid;
+    u16 errcode;
+    u16 commandId;
+    u16 commandResult;
+    u16 state;
+    u16 channel;
+    u16 reserved;
+    u16 bssCount;
+    BssDesc *bss[16];
+    u16 linkLevel[16];
+} ScanCallback;
+
+/* Searching for access points. */
 typedef struct {
     u8 wirelessWork[0xf00];
     u8 scanBuf[0x400];
-    FoundParent found[16];
-    void (*callback)(int result);
+    Network found[20];
     ScanParam scan;
     WirelessStatus status;
-    unsigned long long startTime;
-    void *task;
-    u8 endState;
-    u8 pending;
-    u8 timedOut;
-    u8 unk_1b87[0x19];
-} ParentSearch;
+    u8 stopped;
+} AccessPointSearch;
+
+/* The settings being edited: the console's three connections, a spare one,
+ * and the one on the screens. */
+typedef struct {
+    StoredProfile pages[4];
+    WifiProfile current;
+    u16 crcTable[0x100];
+} WirelessSettings;
 
 /* Sending the program to other consoles (the parent's side). */
 typedef struct {
@@ -382,188 +376,162 @@ typedef struct {
     u8 commWork[0xb100];
     void *commWorkPtr;
     void *segmentPtr;
+    u8 unk_1b148[0x18];
+    WhWork wireless;
 } ParentWork;
 
-/* Screen fades, one per 2D engine. */
+/* Sending the game to another console, then sharing data with it. */
 typedef struct {
-    u8 unk_00[9];
-    u8 active;
-    u8 unk_0a[2];
-} Fade;
-
-typedef struct {
-    Fade fades[2];
-} FadeWork;
-
-/* Text. A BgText covers BG0 of one 2D engine. */
-typedef struct {
-    void *resource;
-    u32 unk4;
-    u16 unk8;
-} Font;
-
-typedef struct CharCanvas {
-    u8 *charBase;
-    int width;
-    int height;
-    u32 bpp;
-    u32 param;
-    void *drawGlyph;
-    void (*clear)(struct CharCanvas *canvas, int color);
-    void *clearArea;
-} CharCanvas;
-
-typedef struct TextCanvas {
-    CharCanvas *canvas;
-    Font *font;
-    int hSpace;
-    int vSpace;
-} TextCanvas;
-
-typedef struct BgText {
-    CharCanvas canvas;
-    TextCanvas text;
-    void *chars;
-    void *task;
-} BgText;
+    u16 command;
+    u16 block;
+    u8 data[0x40];
+} Packet;
 
 typedef struct {
-    Font fonts[2];
-    u8 objText[0x700];
-    BgText bgText[2];
-    void *objPool;
-    void *fontFiles[2];
-    u8 dirty[2];
-} TextWork;
-
-/* Keys and stylus. */
-typedef struct {
-    short x, y;
-    u16 touch, extra;
-} Touch;
+    u8 data[0x40];
+} LinkPacket;
 
 typedef struct {
-    Touch samples[5];
-    Point point;
-    Point lastPoint;
-    u16 keyHeld;
-    u16 keyDown;
-    u16 keyRepeat;
-    u16 keyUp;
-    u8 penHeld : 1;
-    u8 penDown : 1;
-    u8 penRepeat : 1;
-    u8 penUp : 1;
-} InputWork;
+    u8 sendBuffer[0x100];
+    Packet received[2];
+    u8 unk_188[0x78];
+    u16 sequence;
+    u16 unk_202;
+    u32 retries;
+    int hasReceived[16];
+    u8 unk_248[0x400];
+    u16 tgid;
+    u16 channel;
+    u8 unk_64c[0x404];
+    u8 myInfo[0x40];
+    u8 state;
+    u8 prevState;
+    u8 id;
+    u8 connected;
+    u8 unk_a94[4];
+    u32 attempts;
+    u32 timer;
+    ChildInfo *children[1];
+    LinkPacket *packets;
+    u8 unk_aa8[4];
+    u8 request;
+    u8 unk_aad[3];
+    Packet *sendPacket;
+    const char *programPath;
+    u8 unk_ab8[0x10];
+    int ggid;
+} ShareWork;
 
-/* The copy of sprite memory of both 2D engines. */
+/* Moving the connection settings to another console. */
+#define CONSOLE_INFO_SIZE 22
+
 typedef struct {
-    u8 bytes[8];
-} ObjEntry;
+    u8 link[0x1e280];
+    u8 consoleInfo[CONSOLE_INFO_SIZE];
+    u8 reserved1e296[2];
+    void (*callback)(int event);
+    u32 reserved1e29c;
+    u8 cancelled;
+    u8 closing;
+} SettingsMove;
 
-typedef struct {
-    ObjEntry entries[2][128];
-    u8 unk_800[8];
-    void *task;
-} ObjBuffer;
+/* ---- Variables ---- */
 
-typedef struct {
-    u8 unk_00[4];
-    void *pool;
-    u8 unk_08[0x30];
-    u8 unk_38;
-    u8 unk_39[7];
-} TaskList;
-
-extern PanelWork *data_ov004_02293ac8;
-extern void *data_ov004_02293b10;
+extern ButtonBar *data_ov004_02293ac8;
+extern UiSprite **data_ov004_02293b10;  /* four sprites */
 extern void *data_ov004_02293b14;
+extern NumberPad *data_ov004_02293b20;
 extern WifiOptions data_ov004_02293b38;
 extern ScreenArgs data_ov004_02293b40;
-extern Work02293b50 *data_ov004_02293b50;
-extern Work02293b54 *data_ov004_02293b54;
-extern NameEntry *data_ov004_02293bb8;
-extern PaletteCopy data_ov004_02293c20;
-extern AccessPointSearch *data_ov004_02293c2c;
-extern ParentSearch *data_ov004_02293c40;
-extern ParentWork *data_ov004_02293c48;
-extern FadeWork *data_ov004_02293c80;
-extern TextWork *data_ov004_02293c84;
-extern InputWork *data_ov004_02293c94;
-extern ObjBuffer *data_ov004_02293cb0;
-extern TaskList *data_ov004_02293cec;
-extern Keyboard *data_ov004_02293b1c;
-extern NumberPad *data_ov004_02293b20;
+extern MessageWork *data_ov004_02293b50;
+extern WarpStatus *data_ov004_02293b58;
+extern MessageFile *data_ov004_02293b5c;
+extern SettingsMove *data_ov004_02293b54;
 extern NetworkList *data_ov004_02293bb4;
-extern ScreenWork *data_ov004_02293bd4;
+extern MapCopy *data_ov004_02293c1c;
+extern PaletteCopy data_ov004_02293c20;
 extern ScrollBar *data_ov004_02293c28;
+extern AccessPointSearch *data_ov004_02293c2c;
 extern WirelessSettings *data_ov004_02293c30;
 extern SoundWork *data_ov004_02293c34;
-extern Work02293c3c *data_ov004_02293c3c;
+extern SlidePanel *data_ov004_02293c3c;
 extern Dialog *data_ov004_02293c44;
-extern WirelessContext *data_ov004_02293c68;
+extern ParentWork *data_ov004_02293c48;
 extern ShareWork *data_ov004_02293c6c;
+extern FileWork *data_ov004_02293c70;
+extern UiSpriteScreen *data_ov004_02293c74;
+extern UiCell *data_ov004_02293c78[];
+extern FadeWork *data_ov004_02293c80;
+extern TextWork *data_ov004_02293c84;
+extern void *data_ov004_02293c88;       /* the heap */
+extern InputWork *data_ov004_02293c94;
+extern OamWork *data_ov004_02293cb0;
+extern UiTileScreen *data_ov004_02293cb4;
+extern TaskList *data_ov004_02293cec;
 
-/* Main program. */
+extern const UiRect data_ov004_02209a50;        /* the whole screen */
+
+/* ---- Main program ---- */
+
+/* Remainder and quotient. */
 extern int func_0208bd88(int numer, int denom);
 extern int func_0208bde0(int numer, int denom);
-extern void func_0208f7e8(void *src, int offset, u32 size);
-extern void func_0208fb28(void *src, int offset, u32 size);
-extern void func_0208ffec(void *src, int offset, u32 size);
+/* Interrupts: enable and disable by mask; both return the mask before. */
+extern u32 func_020905dc(u32 mask);
+extern u32 func_02090624(u32 mask);
+extern void func_02091768(u32 milliseconds);
+/* Writes a piece of memory out of the cache. */
+extern void func_02092904(void *addr, u32 size);
+/* Stops the program. */
 extern void func_02093bfc(void);
-extern void func_020945f4(void *dst, u8 value, u32 size);
+/* Fill and copy: by halfword, by word, by byte. */
+extern void func_0209448c(int value, void *dst, u32 size);
+extern void func_020944a4(const void *src, void *dst, u32 size);
+extern void func_02094504(int value, void *dst, u32 size);
+extern void func_02094550(const void *src, void *dst, u32 size);
+extern void func_020945f4(void *dst, int value, u32 size);
 extern void func_02094688(const void *src, void *dst, u32 size);
+extern void Copy32(const void *src, void *dst, int size);
+extern void Fill32(int value, void *dst, int size);
+/* Formats text in 16-bit characters. */
+extern int func_020aeda4(u16 *dst, u32 size, const u16 *format, ...);
+extern int OS_SPrintf(char *dst, const char *format, ...);
 
-/* Overlay 004. */
-extern void func_ov004_021e3620(void);
-extern int func_ov004_021e3650(void);
-extern void func_ov004_021e3690(s8 value);
-extern int func_ov004_021e36b0(void);
-extern void func_ov004_021e36c4(void);
-extern int func_ov004_021e37f0(void);
-extern void func_ov004_021e3a0c(int id);
-extern void func_ov004_021e3a88(int value);
-extern void func_ov004_021e3b10(const char *path, void (*load)(void *src, int offset, u32 size));
-extern char *func_ov004_021e3b58(const char *path);
-extern void func_ov004_021e3bb8(void);
-extern void func_ov004_021e3e68(int index);
-extern int func_ov004_021e78d0(void);
-extern void func_ov004_021e7908(int a, int b);
-extern void func_ov004_021e7944(int a, int b);
-extern void func_ov004_021e7958(void (*callback)(void));
-extern void func_ov004_021f78b0(void);
-extern void func_ov004_021f7fa4(const u8 *src, u8 *dst);
-extern ConnectionSettings *func_ov004_021f8b00(void);
-extern void func_ov004_021f8b84(void);
-extern int func_ov004_021f8be8(int sound);
-extern int func_ov004_021fa81c(void);
-extern int func_ov004_021fa838(void);
-extern u16 func_ov004_021fae0c(void);
-extern void func_ov004_021fae20(u16 value);
-extern int func_ov004_021fc2ac(void);
-extern void func_ov004_021fcc10(int value);
-extern void func_ov004_021fcc30(int state);
-extern void func_ov004_021fdd38(void *block);
-extern void *func_ov004_021fdd74(const char *path, u32 *size, int align);
-extern void func_ov004_021fe96c(void *pool, void *item);
-extern int func_ov004_021feaa8(int value);
-extern void func_ov004_021fec44(int a, int b, int c, int d);
-extern int func_ov004_021fed24(int which);
-extern void func_ov004_021feff8(int which);
-extern struct BgText *func_ov004_021ff18c(int engine, int font);
-extern void func_ov004_021ff510(const Point *pos, const Point *size, Rect *out);
-extern void func_ov004_021ff834(int engine, int planes);
-extern void func_ov004_021ff890(int a, int b);
-extern void func_ov004_021ff8e4(void *ptr);
-extern void func_ov004_021ff92c(void **block);
-extern void *func_ov004_021ff97c(u32 size, int align);
-extern void *func_ov004_021ff9a0(u32 size, int align);
-extern int func_ov004_021ffc50(const Rect *rect);
-extern int func_ov004_021ffd4c(int keys);
-extern int func_ov004_021ffd70(int keys);
-extern void func_ov004_02200224(void *next, void *node);
-extern int func_ov004_02200740(const u8 *str, int max);
-extern void func_ov004_02200aac(int list, void *task);
-extern void *func_ov004_02200b60(int list, TaskFunc func, void *arg, u8 priority);
+/* Copies to the screens' memory: palettes, characters, maps, sprites. */
+extern void func_0208f7e8(void *src, int offset, u32 size);
+extern void func_0208f850(void *src, int offset, u32 size);
+extern void func_0208f8b8(void *src, int offset, u32 size);
+extern void func_0208fb28(void *src, int offset, u32 size);
+extern void func_0208fb90(void *src, int offset, u32 size);
+extern void func_0208fbf8(void *src, int offset, u32 size);
+extern void func_0208fc60(void *src, int offset, u32 size);
+extern void func_0208fd30(void *src, int offset, u32 size);
+extern void func_0208fd90(void *src, int offset, u32 size);
+extern void func_0208feb4(void *src, int offset, u32 size);
+extern void func_0208ff1c(void *src, int offset, u32 size);
+extern void func_0208ff84(void *src, int offset, u32 size);
+extern void func_0208ffec(void *src, int offset, u32 size);
+
+/* Wireless library: everything answers through a callback. */
+extern int func_0209e91c(void (*callback)(Callback *callback), u32 aid);
+extern int func_0209edc8(void (*callback)(Callback *callback));
+extern int func_0209ee10(void (*callback)(WMStartParentCallback *callback));
+extern int func_0209eee0(void (*callback)(Callback *callback), WMParentParam *param);
+extern int func_0209efe8(void (*callback)(Callback *callback));
+extern int func_0209f030(void (*callback)(Callback *callback));
+extern int func_0209f070(void *work, void (*callback)(Callback *callback), int dma);
+extern int func_0209f21c(void (*callback)(Callback *callback));
+extern int func_0209f404(void (*callback)(WMStartMPCallback *callback), void *recvBuffer, int recvSize,
+                         void *sendBuffer, u16 sendSize, u16 frequency);
+extern int func_020a05f8(void *keySet);
+extern int func_020a0604(void *keySet, int port);
+extern int func_020a0630(void (*callback)(MeasureCallback *callback), int edThreshold, int carrierSense,
+                         int channel, u16 time);
+extern int func_020a08f4(void (*callback)(Callback *callback), int mode, void *key);
+extern void func_020a39ec(void);
+
+/* ---- Overlay 004 ---- */
+
+#include "ov004_wifi_functions.h"
 
 #endif

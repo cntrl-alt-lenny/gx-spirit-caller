@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 typedef struct {
     unsigned char language;
     unsigned char favoriteColor;
@@ -11,18 +13,6 @@ typedef struct {
 
 extern unsigned char data_ov004_02293c18;
 extern void func_020939a4(unsigned char *out);
-extern void func_0209448c(int value, void *dst, int size);
-extern void func_020944a4(const void *src, void *dst, int size);
-extern void func_ov004_021e3030(int a);
-extern void func_ov004_021e3944(unsigned short *name, int a);
-extern void func_ov004_021e3ac0(int a);
-extern void func_ov004_021e3e68(int a);
-extern void func_ov004_021e7958(void (*cb)(void));
-extern void func_ov004_021f6b54(void);
-extern void func_ov004_021f6f38(void);
-extern void func_ov004_021f6f74(void);
-extern void func_ov004_021f8be8(int a);
-extern void func_ov004_021f9e90(void (*cb)(void));
 
 void func_ov004_021f7038(void) {
     unsigned short name[11];

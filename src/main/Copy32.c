@@ -12,7 +12,7 @@
  * asm-void pattern).
  */
 
-asm void Copy32(void) {
+asm void Copy32(const void *src, void *dst, int size) {
     nofralloc
     add     ip, r1, r2
 loop_top:

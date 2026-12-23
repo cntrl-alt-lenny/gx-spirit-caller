@@ -5,30 +5,9 @@
 
 #include "ov004_wifi.h"
 
-typedef struct CharBlock {
-    struct CharBlock *prev;
-    struct CharBlock *next;
-    u16 pos;
-    u16 count;
-} CharBlock;
-
-typedef struct {
-    u8 unused[0x180];
-    CharBlock head;
-    CharBlock tail;
-    void *list;
-    void *pool;
-} CharScreen;
-
-extern CharScreen *data_ov004_02293cb4;
-
-extern u32 func_020905dc(u32 mask);
-extern u32 func_02090624(u32 mask);
-extern void *func_ov004_021fe914(void *pool);
-
-CharBlock *func_ov004_02200504(int screen, int size, int fromHead, int *outPos) {
-    CharBlock *block;
-    CharBlock *cur;
+UiTiles *func_ov004_02200504(int screen, int size, int fromHead, int *outPos) {
+    UiTiles *block;
+    UiTiles *cur;
     u32 irq;
     int count;
 
@@ -38,41 +17,41 @@ CharBlock *func_ov004_02200504(int screen, int size, int fromHead, int *outPos) 
     irq = func_020905dc(1);
 
     if (fromHead) {
-        for (cur = &data_ov004_02293cb4[screen].head;
-             cur != &data_ov004_02293cb4[screen].tail;) {
-            CharBlock *next = cur->next;
-            int start = cur->pos + cur->count;
-            int end = next->pos;
+        for (cur = &data_ov004_02293cb4[screen].first;
+             cur != &data_ov004_02293cb4[screen].last;) {
+            UiTiles *next = cur->next;
+            int start = cur->tile + cur->count;
+            int end = next->tile;
 
             if (start + count <= end) {
-                block->pos = start;
+                block->tile = start;
                 func_ov004_02200224(next, block);
                 break;
             }
             cur = next;
         }
-        if (cur == &data_ov004_02293cb4[screen].tail) {
+        if (cur == &data_ov004_02293cb4[screen].last) {
             func_02093bfc();
         }
     } else {
-        for (cur = &data_ov004_02293cb4[screen].tail;
-             cur != &data_ov004_02293cb4[screen].head;) {
-            CharBlock *prev = cur->prev;
-            int start = prev->pos + prev->count;
-            int end = cur->pos - count;
+        for (cur = &data_ov004_02293cb4[screen].last;
+             cur != &data_ov004_02293cb4[screen].first;) {
+            UiTiles *prev = cur->prev;
+            int start = prev->tile + prev->count;
+            int end = cur->tile - count;
 
             if (end >= start) {
-                block->pos = end;
+                block->tile = end;
                 func_ov004_02200224(cur, block);
                 break;
             }
             cur = prev;
         }
-        if (cur == &data_ov004_02293cb4[screen].head) {
+        if (cur == &data_ov004_02293cb4[screen].first) {
             func_02093bfc();
         }
     }
-    *outPos = block->pos;
+    *outPos = block->tile;
     func_02090624(irq);
     return block;
 }

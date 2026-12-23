@@ -7,6 +7,6 @@ typedef struct {
 
 extern void func_02087ea0(state_b41_t **pp, unsigned char b);
 
-void func_ov004_021f8bc8(unsigned char b) {
+void func_ov004_021f8bc8(u8 b) {
     func_02087ea0((state_b41_t **)&data_ov004_02293c34->handle, b);
 }

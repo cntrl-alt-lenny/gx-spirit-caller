@@ -5,17 +5,15 @@
 
 #include "ov004_wifi.h"
 
-typedef struct BgText BgText;
+typedef UiCanvas UiCanvas;
 
-extern u16 data_ov004_02293bd0;
-
-static inline void SetSpritePosition(Sprite *sprite, int x, int y) {
+static inline void SetSpritePosition(UiOam *sprite, int x, int y) {
     sprite->attr01 = (sprite->attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
 }
 
 /* The callers read into signed variables, hence the casts there; without them the
  * compiled code comes out shorter than the original. */
-static inline void GetSpritePosition(const Sprite *sprite, u32 *x, u32 *y) {
+static inline void GetSpritePosition(const UiOam *sprite, u32 *x, u32 *y) {
     *x = (sprite->attr01 & 0x01ff0000) >> 16;
     *y = sprite->attr01 & 0xff;
 }
@@ -39,23 +37,23 @@ void func_ov004_021f0e64(void) {
 
     rowY = top;
     for (i = 0; i < 5; i++) {
-        GetSpritePosition(data_ov004_02293bd4->sprites[i], (u32 *)&x, (u32 *)&y);
-        SetSpritePosition(data_ov004_02293bd4->sprites[i], x, rowY);
+        GetSpritePosition(data_ov004_02293bd4->frames[i], (u32 *)&x, (u32 *)&y);
+        SetSpritePosition(data_ov004_02293bd4->frames[i], x, rowY);
         rowY += 29;
     }
 
     if (line <= 2) {
-        GetSpritePosition(data_ov004_02293bd4->sprites[5], (u32 *)&x, (u32 *)&y);
-        SetSpritePosition(data_ov004_02293bd4->sprites[5], x, top + (2 - line) * 29);
+        GetSpritePosition(data_ov004_02293bd4->frames[5], (u32 *)&x, (u32 *)&y);
+        SetSpritePosition(data_ov004_02293bd4->frames[5], x, top + (2 - line) * 29);
     } else {
-        SetSpritePosition(data_ov004_02293bd4->sprites[5], 0x100, 0);
+        SetSpritePosition(data_ov004_02293bd4->frames[5], 0x100, 0);
     }
 
     if (line >= 2 && line <= 6) {
-        GetSpritePosition(data_ov004_02293bd4->sprites[6], (u32 *)&x, (u32 *)&y);
-        SetSpritePosition(data_ov004_02293bd4->sprites[6], x, top + (6 - line) * 29);
+        GetSpritePosition(data_ov004_02293bd4->frames[6], (u32 *)&x, (u32 *)&y);
+        SetSpritePosition(data_ov004_02293bd4->frames[6], x, top + (6 - line) * 29);
     } else {
-        SetSpritePosition(data_ov004_02293bd4->sprites[6], 0x100, 0);
+        SetSpritePosition(data_ov004_02293bd4->frames[6], 0x100, 0);
     }
 
     data_ov004_02293bd4->scrolled = 1;

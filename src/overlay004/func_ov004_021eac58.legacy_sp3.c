@@ -1,8 +1,6 @@
 #include "ov004_wifi.h"
 
 extern unsigned char data_ov004_02293b80;
-extern void func_ov004_021ea344(void);
-extern void func_ov004_021eac30(void);
 
 void func_ov004_021eac58(void) {
     if (func_ov004_021fed24(0) != 0) {

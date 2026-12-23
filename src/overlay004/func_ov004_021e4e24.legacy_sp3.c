@@ -1,6 +1,5 @@
-#include "ov004_setup_keyboard.h"
+#include "ov004_wifi.h"
 
-/* What each key types in each layout. */
 extern const u8 *data_ov004_0220a654[KEYBOARD_LAYOUTS];
 /* What the function keys and the buttons type. */
 extern const u8 data_ov004_0220903c[KEYBOARD_FUNCTION_KEYS];

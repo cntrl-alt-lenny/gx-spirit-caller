@@ -4,8 +4,8 @@
 
 #include "ov004_wifi.h"
 
-typedef struct ObjBlock ObjBlock;
-typedef struct TextCanvas TextCanvas;
+typedef UiSprite UiSprite;
+typedef UiCanvas UiCanvas;
 
 typedef struct {
     u8 count[5];
@@ -14,19 +14,15 @@ typedef struct {
 extern const RowCounts data_ov004_022092f8;
 extern const RowCounts data_ov004_02209300;
 extern const RowCounts data_ov004_02209308;
-extern const Point data_ov004_02209318[];
-extern const Point data_ov004_02209320[];
-extern const Point data_ov004_02209350[];
+extern const UiPoint data_ov004_02209318[];
+extern const UiPoint data_ov004_02209320[];
+extern const UiPoint data_ov004_02209350[];
 
-extern void func_ov004_021fe224(ObjBlock *block, int index, int x, int y);
-extern void func_ov004_021fe3b8(ObjBlock *block, int index, int effect, int param);
-extern void func_ov004_021feddc(TextCanvas *canvas, int x, int y, ObjBlock *block, int priority);
-
-static inline void ShowSprite(Sprite *sprite) {
+static inline void ShowSprite(UiOam *sprite) {
     sprite->attr01 = sprite->attr01 & 0xc1fffcff;
 }
 
-static inline void SetSpritePosition(Sprite *sprite, int x, int y) {
+static inline void SetSpritePosition(UiOam *sprite, int x, int y) {
     sprite->attr01 = (sprite->attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
 }
 
@@ -43,8 +39,8 @@ void func_ov004_021e6508(int row, int y) {
     }
 
     if (row < 4) {
-        func_ov004_021feddc(data_ov004_02293b20->canvas[row], data_ov004_02209350[row * 3].x, y,
-                            data_ov004_02293b20->texts[row], 2);
+        func_ov004_021feddc(data_ov004_02293b20->canvases[row], data_ov004_02209350[row * 3].x, y,
+                            data_ov004_02293b20->rows[row], 2);
     }
 
     for (i = 0; i < smallKeys.count[row]; i++) {

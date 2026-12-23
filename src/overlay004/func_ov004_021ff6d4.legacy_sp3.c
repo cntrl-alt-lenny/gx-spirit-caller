@@ -20,7 +20,7 @@ static inline void setSubWnd1Position(int x1, int y1, int x2, int y2) {
     *(volatile u16 *)0x04001046 = ((y1 << 8) & 0xff00) | (y2 & 0xff);
 }
 
-void func_ov004_021ff6d4(int engine, int window, const Rect *rect) {
+void func_ov004_021ff6d4(int engine, int window, const UiRect *rect) {
     if (engine == 1) {
         if (window == 0) {
             setSubWnd0Position(rect->left, rect->top, rect->right, rect->bottom);

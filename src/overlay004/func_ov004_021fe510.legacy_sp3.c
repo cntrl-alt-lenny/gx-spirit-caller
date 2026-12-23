@@ -4,72 +4,46 @@
 
 #include "ov004_wifi.h"
 
-typedef struct {
-    u32 attr01;
-    u32 attr23;
-} ObjAttr;
-
-typedef struct ObjBlock {
-    struct ObjBlock *prev;
-    struct ObjBlock *next;
-    ObjAttr *objs;
-    u8 count;
-} ObjBlock;
-
-typedef struct {
-    ObjAttr buffer[0x40];
-    ObjBlock head;
-    ObjBlock tail;
-    void *task;
-    void *pool;
-} ObjScreen;
-
-extern ObjScreen *data_ov004_02293c74;
-
-extern u32 func_020905dc(u32 mask);
-extern u32 func_02090624(u32 mask);
-extern void *func_ov004_021fe914(void *pool);
-
-ObjBlock *func_ov004_021fe510(int screen, int count, int fromHead) {
-    ObjBlock *block;
-    ObjBlock *cur;
+UiSprite *func_ov004_021fe510(int screen, int count, int fromHead) {
+    UiSprite *block;
+    UiSprite *cur;
     u32 irq;
 
     block = func_ov004_021fe914(data_ov004_02293c74[screen].pool);
     irq = func_020905dc(1);
 
     if (fromHead) {
-        for (cur = &data_ov004_02293c74[screen].head;
-             cur != &data_ov004_02293c74[screen].tail;) {
-            ObjBlock *next = cur->next;
-            ObjAttr *start = cur->objs + cur->count;
-            ObjAttr *end = next->objs;
+        for (cur = &data_ov004_02293c74[screen].first;
+             cur != &data_ov004_02293c74[screen].last;) {
+            UiSprite *next = cur->next;
+            UiOam *start = cur->oam + cur->count;
+            UiOam *end = next->oam;
 
             if (start + count <= end) {
-                block->objs = start;
+                block->oam = start;
                 func_ov004_02200224(next, block);
                 break;
             }
             cur = next;
         }
-        if (cur == &data_ov004_02293c74[screen].tail) {
+        if (cur == &data_ov004_02293c74[screen].last) {
             func_02093bfc();
         }
     } else {
-        for (cur = &data_ov004_02293c74[screen].tail;
-             cur != &data_ov004_02293c74[screen].head;) {
-            ObjBlock *prev = cur->prev;
-            ObjAttr *start = prev->objs + prev->count;
-            ObjAttr *end = cur->objs - count;
+        for (cur = &data_ov004_02293c74[screen].last;
+             cur != &data_ov004_02293c74[screen].first;) {
+            UiSprite *prev = cur->prev;
+            UiOam *start = prev->oam + prev->count;
+            UiOam *end = cur->oam - count;
 
             if (end >= start) {
-                block->objs = end;
+                block->oam = end;
                 func_ov004_02200224(cur, block);
                 break;
             }
             cur = prev;
         }
-        if (cur == &data_ov004_02293c74[screen].head) {
+        if (cur == &data_ov004_02293c74[screen].first) {
             func_02093bfc();
         }
     }

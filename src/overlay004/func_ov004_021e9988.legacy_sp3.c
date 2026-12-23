@@ -1,4 +1,4 @@
-#include "ov004_setup_ui.h"
+#include "ov004_wifi.h"
 
 #define MAC_LENGTH 6
 #define TEXT_MAX 20
@@ -11,8 +11,8 @@ typedef struct {
     u64 id;
     u64 firstId;
     u16 password;
-    u8 check[2];
-} WifiIdentity;
+    char check[2];
+} Record;
 
 extern const UiArea data_ov004_02209430;    /* where the MAC address goes */
 extern const UiArea data_ov004_02209438;    /* where the identity goes */
@@ -21,14 +21,11 @@ extern const u16 data_ov004_0220aad0[];     /* L"%04d-%04d-%04d-%04d" */
 extern const u16 data_ov004_0220aaf8[];     /* L"-------------------" */
 
 extern void func_02093a20(u8 *mac);
-extern void func_02044610(WifiIdentity *identity);
-/* swprintf */
-extern void func_020aeda4(u16 *out, u32 size, const u16 *format, ...);
-
+extern void func_02044610(Record *identity);
 /* Shows the console's MAC address and Wi-Fi identity on the lower screen. */
 void func_ov004_021e9988(void) {
     u8 mac[MAC_LENGTH];
-    WifiIdentity identity;
+    Record identity;
     int groups[ID_GROUPS];
     u16 text[TEXT_MAX + 1];
     UiCanvas *canvas = func_ov004_021ff18c(0, 0);

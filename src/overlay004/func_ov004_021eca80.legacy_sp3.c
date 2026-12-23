@@ -2,11 +2,6 @@
 
 extern u8 data_ov004_02293bac;
 extern u16 data_ov004_02293bb0;
-extern void func_ov004_021ec958(void);
-extern void func_ov004_021ecbe4(void);
-extern void func_ov004_021ecd50(void *task, void *arg);
-extern void func_ov004_021ed0f0(void);
-extern void func_ov004_021f78e0(void *);
 
 void func_ov004_021eca80(int direction) {
     int moved = 1;
@@ -18,7 +13,7 @@ void func_ov004_021eca80(int direction) {
                 data_ov004_02293bac = 4;
             } else {
                 func_ov004_021f8be8(0x13);
-                data_ov004_02293bb4->busy = func_ov004_02200b60(0, func_ov004_021ecd50, 0, 0x78);
+                data_ov004_02293bb4->scrollTask = func_ov004_02200b60(0, func_ov004_021ecd50, 0, 0x78);
                 return;
             }
         } else if (data_ov004_02293bb4->visibleCount > 1) {
@@ -58,9 +53,9 @@ void func_ov004_021eca80(int direction) {
     }
 
     if (moved == 0) {
-        if (data_ov004_02293bb4->errorPlayed == 0) {
+        if (data_ov004_02293bb4->refused == 0) {
             func_ov004_021f8be8(9);
-            data_ov004_02293bb4->errorPlayed = 1;
+            data_ov004_02293bb4->refused = 1;
         }
     } else {
         func_ov004_021f8be8(8);

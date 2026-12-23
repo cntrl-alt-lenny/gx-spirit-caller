@@ -1,25 +1,11 @@
-typedef struct {
-    unsigned short x;
-    unsigned short y;
-    unsigned short w;
-    unsigned short h;
-} SizeRect;
+#include "ov004_wifi.h"
 
-typedef struct {
-    unsigned short left;
-    unsigned short top;
-    unsigned short right;
-    unsigned short bottom;
-} EdgeRect;
-
-extern int func_ov004_021ffc50(EdgeRect *rect);
-
-int func_ov004_021ffb30(SizeRect *src) {
-    EdgeRect rect;
+BOOL func_ov004_021ffb30(const UiArea *src) {
+    UiRect rect;
 
     rect.left = src->x;
     rect.top = src->y;
-    rect.right = src->x + src->w;
-    rect.bottom = src->y + src->h;
+    rect.right = src->x + src->width;
+    rect.bottom = src->y + src->height;
     return func_ov004_021ffc50(&rect);
 }

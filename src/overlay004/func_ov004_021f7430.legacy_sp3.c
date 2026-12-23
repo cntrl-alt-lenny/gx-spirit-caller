@@ -1,15 +1,7 @@
-typedef struct {
-    unsigned short unk_0;
-    unsigned short unk_2;
-    unsigned short unk_4;
-    unsigned short unk_6;
-} Ov004Rect;
+#include "ov004_wifi.h"
 
-extern void func_ov004_021f7350(int index, Ov004Rect *rect);
-extern int func_ov004_021ffcbc(Ov004Rect *rect);
-
-int func_ov004_021f7430(void) {
-    Ov004Rect rect;
+int func_ov004_021f7430(int part) {
+    UiRect rect;
     int i;
 
     for (i = 2; i <= 3; i++) {

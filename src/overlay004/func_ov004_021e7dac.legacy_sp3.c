@@ -1,19 +1,14 @@
-typedef struct {
-    unsigned int kind : 4;
-    unsigned int flag : 1;
-    unsigned int rest : 27;
-} Mode;
+#include "ov004_wifi.h"
 
-extern signed char data_ov004_02293b2c;
-extern Mode data_ov004_02293b38;
+extern unsigned char data_ov004_02293b2c;
 
-int func_ov004_021e7dac(int index, unsigned int value) {
+int func_ov004_021e7dac(int index, u32 value) {
     data_ov004_02293b2c = index;
     *(unsigned int *)&data_ov004_02293b38 = value;
     if (index < 0 || index > 5) {
         return 0;
     }
-    if (data_ov004_02293b38.kind > 1) {
+    if (data_ov004_02293b38.low > 1) {
         return 0;
     }
     if (index != 0 && ((value >> 4) & 1)) {

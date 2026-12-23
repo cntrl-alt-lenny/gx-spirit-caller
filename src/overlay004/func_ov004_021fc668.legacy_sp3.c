@@ -1,4 +1,4 @@
-#include "ov004_setup_wh.h"
+#include "ov004_wifi.h"
 
 #define WH_DATA_PORT 13
 #define WH_DATA_AIDS 7
@@ -8,9 +8,6 @@ extern const char data_ov004_0220b418[];    /* "DWCi_MOV_WH_StateInStartParentKe
 
 /* WM_StartDataSharing */
 extern int func_020a037c(WMDataSharingInfo *info, u32 port, u32 aids, int size, BOOL doubled);
-/* Starts key sharing as the parent. */
-extern BOOL func_ov004_021fc620(void);
-
 /* The exchange of packets has started: go on to what the mode asks for. */
 void func_ov004_021fc668(WMStartMPCallback *callback) {
     if (callback->errorCode != WM_RESULT_SUCCESS) {

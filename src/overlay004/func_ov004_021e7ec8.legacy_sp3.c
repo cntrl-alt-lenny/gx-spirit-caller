@@ -1,12 +1,7 @@
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
-typedef struct {
-    int *offsets;
-    char *base;
-} Table;
-
-u16 *func_ov004_021e7ec8(Table *table, int index, int column, int value) {
-    u16 *row = (u16 *)(table->base + table->offsets[index & 0xffff]);
+u16 *func_ov004_021e7ec8(MessageFile *table, int index, int column, int value) {
+    u16 *row = (u16 *)(table->texts + table->offsets[index & 0xffff]);
     if (column >= 0) {
         row[column] = value + 0x30;
     }

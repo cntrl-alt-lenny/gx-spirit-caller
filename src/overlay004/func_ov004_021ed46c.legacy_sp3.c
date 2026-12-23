@@ -2,15 +2,11 @@
 
 extern u8 data_ov004_02293bac;
 extern u16 data_ov004_02293bb0;
-extern void func_ov004_021ec8e4(void);
-extern void func_ov004_021ec91c(void);
-extern void func_ov004_021ed444(void);
-extern void func_ov004_021fa898(int, int, int, int, int);
 
 void func_ov004_021ed46c(void) {
     int index;
 
-    if (data_ov004_02293bb4->busy != 0) {
+    if (data_ov004_02293bb4->scrollTask != 0) {
         return;
     }
     if (data_ov004_02293bb4->disabled != 0) {
@@ -27,7 +23,7 @@ void func_ov004_021ed46c(void) {
             func_ov004_021ec91c();
         } else {
             index = data_ov004_02293bac + func_0208bde0(data_ov004_02293bb0, 0x1c);
-            if (data_ov004_02293bb4->networks[index].status == 2) {
+            if (data_ov004_02293bb4->networks[index].security == 2) {
                 func_ov004_021f8be8(9);
                 func_ov004_021f78b0();
                 func_ov004_021e3620();

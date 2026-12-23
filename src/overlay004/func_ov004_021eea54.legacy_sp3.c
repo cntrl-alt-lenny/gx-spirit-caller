@@ -4,7 +4,6 @@ extern char data_ov004_0220ac64[];
 extern char data_ov004_0220ac78[];
 extern char data_ov004_0220ac90[];
 extern char data_ov004_0220aca8[];
-extern void func_0208ff1c(void *a, int b, u32 n);
 
 void func_ov004_021eea54(void)
 {

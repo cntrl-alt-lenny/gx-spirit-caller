@@ -1,17 +1,8 @@
-struct Rect {
-    unsigned short left;
-    unsigned short top;
-    unsigned short right;
-    unsigned short bottom;
-};
-
-extern void func_ov004_021f7350(int a, struct Rect *r);
-extern int func_ov004_021ffbe4(struct Rect *r);
-extern int func_ov004_021ffc50(struct Rect *r);
+#include "ov004_wifi.h"
 
 int func_ov004_021f747c(void)
 {
-    struct Rect r;
+    UiRect r;
     int i;
 
     func_ov004_021f7350(1, &r);

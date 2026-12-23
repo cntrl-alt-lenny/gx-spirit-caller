@@ -1,4 +1,4 @@
-typedef unsigned long u32;
+#include "ov004_wifi.h"
 
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 #define REG_DISPCNT    (*(volatile u32 *)0x04000000)

@@ -9,13 +9,11 @@ extern const u8 data_ov004_0220998c[][2];
  * 02209999 the one for key 2. */
 extern s8 data_ov004_02209998[][2];
 extern s8 data_ov004_02209999[][2];
-extern const Point data_ov004_022099b0[];
-extern const Point data_ov004_02209a0c[][2];
-
-extern void func_ov004_021fa208(int index);
+extern const UiPoint data_ov004_022099b0[];
+extern const UiPoint data_ov004_02209a0c[][2];
 
 void func_ov004_021fa580(void) {
-    Rect rect;
+    UiRect rect;
     int i;
 
     for (i = 0; i < data_ov004_02209974[data_ov004_02293c44->layout]; i++) {

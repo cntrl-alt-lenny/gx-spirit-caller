@@ -1,12 +1,13 @@
-#include "ov004_setup_keyboard.h"
+#include "ov004_wifi.h"
 
 #define REPEAT_DELAY 40
 #define REPEAT_INTERVAL 7
 
-extern const UiRect data_ov004_02209a50;        /* the whole screen */
-
 /* Lights the key under the stylus as long as it is the one first touched, and
- * repeats the delete key. */
+  * repeats the delete key. The code has each of the two endings once and jumps
+ * to them from all three loops. Endings written out in the loops, or loops in
+ * an inline function that returns which ending applies, give other code, so
+ * the gotos stay. */
 void func_ov004_021e50a4(void) {
     UiRect rect;
     int i;

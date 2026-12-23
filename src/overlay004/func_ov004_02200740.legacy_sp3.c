@@ -1,4 +1,6 @@
-int func_ov004_02200740(const unsigned char *str, int max)
+#include "ov004_wifi.h"
+
+int func_ov004_02200740(const u8 *str, int max)
 {
     int i;
 

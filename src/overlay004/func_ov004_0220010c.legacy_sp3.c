@@ -1,7 +1,6 @@
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 extern u32 data_027e0000[];
-extern void func_ov004_02200b7c(int);
 
 void func_ov004_0220010c(void)
 {

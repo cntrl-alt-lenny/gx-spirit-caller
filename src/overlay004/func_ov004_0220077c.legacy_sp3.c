@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 extern int func_0209a92c(int a0);
 extern int func_0209a9b8(int a0);
 

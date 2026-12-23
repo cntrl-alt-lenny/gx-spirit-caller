@@ -1,6 +1,6 @@
-#include "ov004_setup_ui.h"
-
 /* What the stylus does with a scroll bar. */
+#include "ov004_wifi.h"
+
 enum {
     BAR_IDLE,
     BAR_DRAGGED,
@@ -23,31 +23,6 @@ enum {
     BAR_EVENT_UP_RELEASED = 5,
     BAR_EVENT_DOWN_RELEASED = 7
 };
-
-typedef struct {
-    UiCanvas *canvas;
-    u32 reserved04[3];
-    UiPoint corner;
-    UiPoint grabbedAt;
-    u8 grabbedPosition;
-    u8 length;
-    u8 position;
-    u8 size;
-    u8 state;
-    u8 event;
-    u8 disabled;
-} ScrollBar;
-
-extern ScrollBar *data_ov004_02293c28;
-
-/* The part touched now, and whether an arrow is still held. */
-extern int func_ov004_021f747c(void);
-extern int func_ov004_021f7430(int part);
-/* Drags the thumb, jumps to a place on the track, presses an arrow. */
-extern void func_ov004_021f7624(void);
-extern void func_ov004_021f7508(void);
-extern void func_ov004_021f757c(int state);
-extern void func_ov004_021f8bc8(int volume);
 
 /* Lets the stylus work the scroll bar for one frame. */
 void func_ov004_021f76f4(void) {

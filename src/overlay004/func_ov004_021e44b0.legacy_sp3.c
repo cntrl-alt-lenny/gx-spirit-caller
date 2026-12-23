@@ -1,10 +1,6 @@
-#include "ov004_setup_keyboard.h"
+#include "ov004_wifi.h"
 
-/* Neighbours of each key. A negative one depends on the key before. */
 extern const s8 data_ov004_022091fc[][4];
-
-/* Draws the cursor on the selected key. */
-extern void func_ov004_021e4934(void);
 
 /* Moves the cursor to the key next to it: 0 left, 1 up, 2 right, 3 down. */
 void func_ov004_021e44b0(int direction) {

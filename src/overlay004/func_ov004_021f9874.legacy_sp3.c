@@ -1,4 +1,4 @@
-#include "ov004_setup_usbap.h"
+#include "ov004_wifi.h"
 
 #define MS_TO_TICKS(ms) ((u64)(33514 * (ms) / 64))
 
@@ -8,7 +8,7 @@ extern u64 func_020930b0(void);
 
 /* Ends the search three seconds after it began and reports whether the
  * connectors heard were registered (1), new (0) or both (2). */
-void func_ov004_021f9874(UiTask *task) {
+void func_ov004_021f9874(UiTask *task, void *arg) {
     int i;
     BOOL registered;
     BOOL free;

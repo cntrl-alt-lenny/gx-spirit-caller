@@ -14,7 +14,7 @@ extern int   func_0209db98(void);
 extern int   func_020927e4(int p, int k);
 extern void  func_0209445c(int *src, int *dst, unsigned int count);
 
-int func_0209e694(int *buf) {
+int func_0209e694(void *buf) {
     Node_0209e788 *node = (Node_0209e788 *)func_0209dbb4();
     int r = func_0209db98();
 

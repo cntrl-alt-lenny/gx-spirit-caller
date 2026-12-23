@@ -2,16 +2,9 @@
  * message that belongs to the error code, then write the code's number and
  * the message on the text canvas of BG0. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
-typedef struct BgText BgText;
-
-typedef struct {
-    u32 *offsets;
-    u8 *data;
-} MessageFile;
+typedef UiCanvas UiCanvas;
 
 typedef struct {
     u16 x;
@@ -25,24 +18,13 @@ extern const TextArea data_ov004_022095c0;
 extern const u16 data_ov004_022095c8[][2];
 extern const u16 data_ov004_022095ca[][2];
 extern const u16 data_ov004_0220ad34[];
-extern MessageFile *data_ov004_02293b5c;
 extern int data_ov004_02293bc0;
-
-extern void func_020aeda4(u16 *dst, int size, const u16 *format, ...);
-extern int func_ov004_021e3924(void);
-extern u8 func_ov004_021e78d0(void);
-extern void func_ov004_021e78e0(int *status, int *linkType);
-extern u16 *func_ov004_021e7f04(MessageFile *file, u32 id);
-extern void func_ov004_021fedac(BgText *text);
-extern void func_ov004_021fee8c(BgText *text, int x, int y, int width, int height, int color, int flags, u16 *str);
-extern void func_ov004_021feec4(BgText *text, int x, int y, int color, int pitch, u16 *str, int font);
-extern BgText *func_ov004_021ff18c(int engine, int font);
 
 void func_ov004_021efcf8(void) {
     u16 number[10];
     int linkType;
     int message;
-    BgText *text;
+    UiCanvas *text;
     u16 *str;
     int x;
     int y;

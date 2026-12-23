@@ -1,13 +1,6 @@
-#include "ov004_setup_address.h"
-#include "ov004_setup_profile.h"
+#include "ov004_wifi.h"
 
 #define SCROLL_TASK_PRIORITY 0x78
-
-/* Redraws the list, moves the scroll bar, places the cursor. */
-extern void func_ov004_021f1728(void);
-extern void func_ov004_021f78e0(int position);
-extern void func_ov004_021f0790(void);
-extern void func_ov004_021f085c(void);
 
 /* Moves the cursor of the settings list. */
 void func_ov004_021f0410(int direction) {

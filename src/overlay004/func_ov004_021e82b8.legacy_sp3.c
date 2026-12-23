@@ -2,5 +2,5 @@
 
 char *func_ov004_021e82b8(void)
 {
-    return data_ov004_02293b54->unk_1e280;
+    return (char *)data_ov004_02293b54->consoleInfo;
 }

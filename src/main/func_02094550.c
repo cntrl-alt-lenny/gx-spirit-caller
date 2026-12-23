@@ -22,7 +22,7 @@
  *     bx     lr
  */
 
-asm void func_02094550(int *src, int *dst, unsigned int count) {
+asm void func_02094550(const void *src, void *dst, unsigned int size) {
     nofralloc
     stmdb sp!, {r4, r5, r6, r7, r8, r9, r10}
     add r10, r1, r2

@@ -1,15 +1,14 @@
 #include "ov004_wifi.h"
 
-extern const Point data_ov004_022092e8;
-extern const Point data_ov004_022092f0;
-extern const Point data_ov004_022092f4;
-extern const Point data_ov004_02209318[];
-extern const Point data_ov004_02209320[];
-extern const Point data_ov004_02209350[];
-extern const Rect data_ov004_02209a50;
+extern const UiPoint data_ov004_022092e8;
+extern const UiPoint data_ov004_022092f0;
+extern const UiPoint data_ov004_022092f4;
+extern const UiPoint data_ov004_02209318[];
+extern const UiPoint data_ov004_02209320[];
+extern const UiPoint data_ov004_02209350[];
 
 void func_ov004_021e6d68(void) {
-    Rect rect;
+    UiRect rect;
     int i;
 
     if (func_ov004_021ffc50(&data_ov004_02209a50) == 0) {

@@ -1,17 +1,6 @@
 #include "ov004_wifi.h"
 
 extern const u8 data_ov004_02209620[];
-extern void func_ov004_021f01cc(void);
-extern int func_ov004_021f0218(void);
-extern void func_ov004_021f03d4(void);
-extern int func_ov004_021f0b90(int);
-extern void func_ov004_021f0e64(void);
-extern void func_ov004_021f1280(int, int, int);
-extern int func_ov004_021f13a4(int);
-extern void func_ov004_021f1b58(void);
-extern void func_ov004_021f1e34(int);
-extern void func_ov004_021f1e6c(int);
-extern void func_ov004_021fa898(int, int, int, int, int);
 
 void func_ov004_021f1ee4(int selection) {
     int row;
@@ -34,7 +23,7 @@ void func_ov004_021f1ee4(int selection) {
         return;
     }
 
-    data_ov004_02293bd4->selected = selection;
+    data_ov004_02293bd4->outcome = selection;
     if (selection == 11 || selection == 12) {
         func_ov004_021f03d4();
         if (!func_ov004_021f0218()) {

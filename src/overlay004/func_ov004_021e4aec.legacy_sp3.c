@@ -1,17 +1,4 @@
-typedef struct {
-    unsigned short x;
-    unsigned short y;
-} Entry;
-
-typedef struct {
-    char pad_00[0x11d];
-    unsigned char mode;
-} Work;
-
-extern Work *data_ov004_02293b1c;
-extern Entry data_ov004_0220906c[];
-extern void func_ov004_021e4a10(int id, int on);
-extern void func_ov004_021e4b78(int mode, int row, int value);
+#include "ov004_wifi.h"
 
 void func_ov004_021e4aec(int mode) {
     int i;
@@ -21,7 +8,7 @@ void func_ov004_021e4aec(int mode) {
     first = 0;
     second = 0;
 
-    data_ov004_02293b1c->mode = mode;
+    data_ov004_02293b1c->layout = mode;
     for (i = 0; i < 4; i++) {
         func_ov004_021e4b78(mode, i, data_ov004_0220906c[i * 12].y);
     }

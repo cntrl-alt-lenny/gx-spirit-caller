@@ -1,14 +1,9 @@
-typedef struct {
-    unsigned short id;
-    unsigned char unk2;
-    unsigned char unk3;
-} Entry;
+#include "ov004_wifi.h"
 
-extern void *func_ov004_021ff9a0(int size, int align);
-
-void func_ov004_021fea30(int index) {
-    Entry *entry = (Entry *)func_ov004_021ff9a0(((index + 1) << 2) + 8, 4);
-    entry->id = index + 1;
-    entry->unk2 = 0;
-    entry->unk3 = 0;
+UiPool *func_ov004_021fea30(int count) {
+    UiPool *pool = func_ov004_021ff9a0(((count + 1) << 2) + 8, 4);
+    pool->size = count + 1;
+    pool->head = 0;
+    pool->tail = 0;
+    return pool;
 }

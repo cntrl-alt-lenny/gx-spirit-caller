@@ -1,44 +1,29 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    u8 unused00[4];
-    u8 bssid[6];
-    u16 ssidLength;
-    u8 ssid[32];
-    u8 unused2C[0x94];
-} ScanDescriptor;
-
-typedef struct {
-    u8 unused00[0xe];
-    u16 count;
-    ScanDescriptor *descriptors[16];
-} ScanResults;
-
-extern u8 data_ov004_02209910[];
-extern u8 data_ov004_02209918[];
+extern const u8 data_ov004_02209910[];
+extern const u8 data_ov004_02209918[];
 extern void func_020928cc(void *addr, unsigned int size);
-extern int func_020a7440(unsigned char *p0, unsigned char *p1, int count);
 
-void func_ov004_021f9af8(ScanResults *results) {
-    ScanDescriptor *desc;
+void func_ov004_021f9af8(ScanCallback *results) {
+    BssDesc *desc;
     int i, j;
-    FoundParent *point;
-    ParentSearch *ctx;
+    UsbAp *point;
+    UsbApSearch *ctx;
 
-    for (i = 0; i < results->count; i++) {
-        desc = results->descriptors[i];
-        func_020928cc(desc, sizeof(ScanDescriptor));
+    for (i = 0; i < results->bssCount; i++) {
+        desc = results->bss[i];
+        func_020928cc(desc, sizeof(BssDesc));
         if (func_020a7440(desc->ssid, data_ov004_02209918, 8) != 0) {
             continue;
         }
 
         j = 0;
-        point = data_ov004_02293c40->found;
+        point = data_ov004_02293c40->aps;
         ctx = data_ov004_02293c40;
         /* A plainer loop without ctx and point compiled to longer code. */
         for (;;) {
-            if (func_020a7440(desc->bssid, point->bssid, 6) == 0) {
-                if (ctx->found[j].searching == 0 && (desc->ssid[9] & 1)) {
+            if (func_020a7440(desc->bssid, point->mac, 6) == 0) {
+                if (ctx->aps[j].registered == 0 && (desc->ssid[9] & 1)) {
                     if (ctx->callback != 0) {
                         ctx->callback(1);
                     }
@@ -51,9 +36,9 @@ void func_ov004_021f9af8(ScanResults *results) {
                 continue;
             }
             for (j = 0; j < 16; j++) {
-                if (func_020a7440(ctx->found[j].bssid, data_ov004_02209910, 6) == 0) {
-                    func_02094688(desc->bssid, ctx->found[j].bssid, 6);
-                    data_ov004_02293c40->found[j].searching = (desc->ssid[9] & 1) ? 1 : 0;
+                if (func_020a7440(ctx->aps[j].mac, data_ov004_02209910, 6) == 0) {
+                    func_02094688(desc->bssid, ctx->aps[j].mac, 6);
+                    data_ov004_02293c40->aps[j].registered = (desc->ssid[9] & 1) ? 1 : 0;
                     break;
                 }
             }

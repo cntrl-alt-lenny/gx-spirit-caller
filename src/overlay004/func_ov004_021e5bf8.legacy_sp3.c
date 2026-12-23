@@ -1,4 +1,4 @@
-#include "ov004_setup_keyboard.h"
+#include "ov004_wifi.h"
 
 #define KEY_CELL 0x34
 #define CURSOR_CELL 0x40
@@ -10,13 +10,6 @@ extern const u8 data_ov004_02209014[KEYBOARD_FUNCTION_KEYS];    /* cells of the 
 extern const u8 data_ov004_0220900c[KEYBOARD_BUTTONS];          /* cells of the buttons */
 extern const UiPoint data_ov004_02209018;                       /* size of a row's canvas */
 extern const u16 *data_ov004_0220a660[KEYBOARD_LAYOUTS];  /* characters on the keys */
-
-/* Makes a canvas for text on sprites. */
-extern UiCanvas *func_ov004_021ff340(int display, int width, int height, int priority, int *tiles,
-                                     int font);
-/* Shows a layout with its top at `y`. */
-extern void func_ov004_021e4b78(int layout, int hidden, int y);
-extern void func_ov004_021e5ab4(UiTask *task, int arg);
 
 /* Makes the keyboard and starts to slide it in. */
 void func_ov004_021e5bf8(void) {

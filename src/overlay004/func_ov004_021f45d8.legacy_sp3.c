@@ -1,8 +1,6 @@
-#include "ov004_setup_slots.h"
-
-extern void func_ov004_021f47f8(void);
-
 /* Moves the cursor of the list of connections: 0 left, 1 up, 2 right, 3 down. */
+#include "ov004_wifi.h"
+
 void func_ov004_021f45d8(int direction) {
     BOOL moved = TRUE;
     u8 column;

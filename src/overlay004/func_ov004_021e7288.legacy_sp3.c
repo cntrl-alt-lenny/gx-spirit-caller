@@ -1,5 +1,5 @@
 #include "ov004_wifi.h"
 
-void func_ov004_021e7288(unsigned char value) {
+void func_ov004_021e7288(u8 value) {
     data_ov004_02293b20->canType = value;
 }

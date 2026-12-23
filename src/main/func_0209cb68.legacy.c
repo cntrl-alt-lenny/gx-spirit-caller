@@ -12,7 +12,7 @@ extern Core data_021a84c0;
 extern int data_021a8ae0;
 extern char data_021a8b00[];
 extern int data_021a63d0[];
-void func_0209cb68(unsigned int a, int b, int c, int d, int e, int f, int g) {
+void func_0209cb68(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g) {
     Core *const base = &data_021a84c0;
     void *request = data_021a8b00;
     int saved;
@@ -25,12 +25,12 @@ void func_0209cb68(unsigned int a, int b, int c, int d, int e, int f, int g) {
         flags = base->flags;
     }
     base->flags |= 4;
-    base->e = e;
-    base->f = f;
+    base->e = (int)e;
+    base->f = (int)f;
     OS_RestoreIrq(saved);
     base->a = a;
     base->b = b + data_021a8ae0;
-    base->c = c;
+    base->c = (int)c;
     base->d = d;
     if (a <= 3) func_02093d44(a);
     if (func_0209cea4(request)) {

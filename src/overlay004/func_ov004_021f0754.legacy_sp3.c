@@ -1,9 +1,6 @@
-extern unsigned char data_ov004_02209620[];
-extern unsigned char data_ov004_02293bc4;
-extern unsigned char data_ov004_02293bcc;
+#include "ov004_wifi.h"
 
-extern int func_ov004_021f0b90(int value);
-extern void func_ov004_021f085c(void);
+extern const u8 data_ov004_02209620[];
 
 void func_ov004_021f0754(int index)
 {

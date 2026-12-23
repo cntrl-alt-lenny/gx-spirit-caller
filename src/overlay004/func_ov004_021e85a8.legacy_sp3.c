@@ -1,16 +1,7 @@
-typedef struct {
-    int a, b, c;
-} Vec3;
+#include "ov004_wifi.h"
 
-extern Vec3 *data_ov004_02293b58;
-
-extern void *func_ov004_021ff97c(int size, int arg1);
-extern int func_ov004_021df240(int a, int b, void (*c)(Vec3 *), void (*d)(void), void (*e)(void), int f);
-extern void func_ov004_021e8460(void);
-extern void func_ov004_021e846c(void);
-extern void func_ov004_021e847c(Vec3 *src);
-extern void func_02093bfc(void);
-extern void func_02091768(unsigned int delay);
+extern int func_ov004_021df240(int priority, int count, void (*report)(WarpStatus *status), void *(*alloc)(u32 size),
+                               void (*release)(void *p), int stackSize);
 
 void func_ov004_021e85a8(void)
 {

@@ -3,11 +3,7 @@
 
 #include "ov004_wifi.h"
 
-extern int func_ov004_021fbacc(ShareWork *work);
-extern void *func_ov004_021fbb7c(int aid);
-extern u16 func_ov004_021fc2c0(void);
-
-void func_ov004_021fcdfc(u16 command, u16 block, void *data) {
+void func_ov004_021fcdfc(u16 command, u16 block, const void *data) {
     u16 i;
 
     if (data_ov004_02293c6c->connected == 1) {
@@ -15,7 +11,7 @@ void func_ov004_021fcdfc(u16 command, u16 block, void *data) {
         data_ov004_02293c6c->sendPacket->block = block;
         func_02094688(data, data_ov004_02293c6c->sendPacket->data, 0x40);
     } else {
-        data_ov004_02293c6c->timeout++;
+        data_ov004_02293c6c->retries++;
         data_ov004_02293c6c->sendPacket->command = 0xbc;
         data_ov004_02293c6c->sendPacket->data[0] = data_ov004_02293c6c->id;
     }
@@ -25,14 +21,14 @@ void func_ov004_021fcdfc(u16 command, u16 block, void *data) {
     }
 
     if (!func_ov004_021fbacc(data_ov004_02293c6c)) {
-        data_ov004_02293c6c->timeout += 4;
+        data_ov004_02293c6c->retries += 4;
         return;
     }
 
     if (data_ov004_02293c6c->connected == 0) {
-        data_ov004_02293c6c->timeout++;
+        data_ov004_02293c6c->retries++;
     } else {
-        data_ov004_02293c6c->timeout = 0;
+        data_ov004_02293c6c->retries = 0;
         if (func_ov004_021fc2c0() != 3) {
             data_ov004_02293c6c->state = 0x1b;
             return;

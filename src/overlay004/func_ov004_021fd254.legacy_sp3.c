@@ -4,13 +4,6 @@
 
 #include "ov004_wifi.h"
 
-extern u16 func_ov004_021fadb0(int stage);
-extern void func_ov004_021fb174(void);
-extern void func_ov004_021fb190(void);
-extern int func_ov004_021fb298(void);
-extern void func_ov004_021fb738(const char **path, u16 channel);
-extern int func_ov004_021fb8f8(void);
-
 void func_ov004_021fd254(void) {
     switch (func_ov004_021fae0c()) {
     case 1:

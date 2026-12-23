@@ -1,8 +1,5 @@
 #include "ov004_wifi.h"
 
-extern int func_0209f21c(void (*callback)(Callback *));
-extern void func_ov004_021fc400(Callback *arg);
-
 int func_ov004_021fc444(void) {
     int result;
 

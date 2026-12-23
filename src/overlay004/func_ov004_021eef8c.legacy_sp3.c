@@ -1,19 +1,8 @@
-typedef struct {
-    char pad_00[0x15];
-    unsigned char unk_15;
-} Ov004State_02293bbc;
-
-extern Ov004State_02293bbc *data_ov004_02293bbc;
-
-extern int func_ov004_021fa838(void);
-extern void func_ov004_021f8be8(int a);
-extern void func_ov004_021fa84c(void);
-extern void func_ov004_021e7958(void (*callback)(void));
-extern void func_ov004_021eeed8(void);
+#include "ov004_wifi.h"
 
 void func_ov004_021eef8c(void) {
-    data_ov004_02293bbc->unk_15 = func_ov004_021fa838();
-    switch (data_ov004_02293bbc->unk_15) {
+    data_ov004_02293bbc->outcome = func_ov004_021fa838();
+    switch (data_ov004_02293bbc->outcome) {
     case 0:
         func_ov004_021f8be8(7);
         break;

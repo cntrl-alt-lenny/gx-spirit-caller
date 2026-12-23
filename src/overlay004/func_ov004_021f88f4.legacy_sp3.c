@@ -1,13 +1,11 @@
 #include "ov004_wifi.h"
 
-extern u32 func_ov004_021f7f88(unsigned int digit);
-
 void func_ov004_021f88f4(const u8 *key) {
     u8 *dst;
     int i;
     int length;
 
-    func_020945f4(data_ov004_02293c30->current.key, 0, 0x10);
+    func_020945f4(data_ov004_02293c30->current.wepKeys, 0, 0x10);
     length = func_ov004_02200740(key, 0x20);
     switch (length) {
     case 0:
@@ -15,7 +13,7 @@ void func_ov004_021f88f4(const u8 *key) {
     case 26:
     case 32:
         data_ov004_02293c30->current.wepFormat = 0;
-        dst = data_ov004_02293c30->current.key;
+        dst = data_ov004_02293c30->current.wepKeys[0];
         for (i = 0; i < length; i += 2, dst++) {
             int high = func_ov004_021f7f88(key[i]);
             int low = func_ov004_021f7f88(key[i + 1]);
@@ -24,7 +22,7 @@ void func_ov004_021f88f4(const u8 *key) {
         break;
     default:
         data_ov004_02293c30->current.wepFormat = 1;
-        func_02094688(key, data_ov004_02293c30->current.key, 0x10);
+        func_02094688(key, data_ov004_02293c30->current.wepKeys, 0x10);
         break;
     }
 

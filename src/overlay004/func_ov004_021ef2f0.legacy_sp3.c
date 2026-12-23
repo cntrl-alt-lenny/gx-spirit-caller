@@ -1,12 +1,6 @@
-typedef struct {
-    char unk_00[0x8];
-    unsigned char codes[4][3];
-    unsigned char index;
-} Unk02293bbc;
+#include "ov004_wifi.h"
 
-extern Unk02293bbc *data_ov004_02293bbc;
-extern void func_02094688(const void *src, void *dst, int size);
-extern int func_020ace00(const unsigned char *s);
+extern int func_020ace00(const char *s);
 
 int func_ov004_021ef2f0(int limit)
 {
@@ -14,7 +8,7 @@ int func_ov004_021ef2f0(int limit)
     unsigned char *code;
     int i;
 
-    code = data_ov004_02293bbc->codes[data_ov004_02293bbc->index];
+    code = &data_ov004_02293bbc->digits[data_ov004_02293bbc->position * 3];
     if (code[0] != 0 && code[0] != ' ') {
         return 1;
     }
@@ -26,5 +20,5 @@ int func_ov004_021ef2f0(int limit)
         }
         buf[i] = ' ';
     }
-    return func_020ace00(buf) >= limit;
+    return func_020ace00((const char *)buf) >= limit;
 }

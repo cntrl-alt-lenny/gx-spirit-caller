@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 typedef struct {
     unsigned long long a;
     unsigned long long b;
@@ -8,12 +10,6 @@ typedef struct {
 extern unsigned char data_ov004_02293b6c;
 extern unsigned char data_ov004_02293b70;
 extern void func_02044610(Record *rec);
-extern void func_ov004_021e367c(int a);
-extern int func_ov004_021e36b0(void);
-extern void func_ov004_021e7958(void (*fn)(void));
-extern void func_ov004_021e9c44(void);
-extern void func_ov004_021e9ec8(void);
-extern void func_ov004_021f8be8(int a);
 
 void func_ov004_021e9ef0(void) {
     Record rec;

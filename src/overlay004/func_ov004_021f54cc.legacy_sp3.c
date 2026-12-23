@@ -1,4 +1,4 @@
-#include "ov004_setup_ui.h"
+#include "ov004_wifi.h"
 
 #define MENU_ENTRIES 4
 
@@ -9,15 +9,6 @@ extern const UiRectColumn data_ov004_02209828[2][MENU_ENTRIES];
 extern const UiRectColumn data_ov004_0220982a[2][MENU_ENTRIES];
 extern const UiRectColumn data_ov004_0220982c[2][MENU_ENTRIES];
 extern const UiRectColumn data_ov004_0220982e[2][MENU_ENTRIES];
-
-/* Whether bit `flag` of the program's mode is set. */
-extern BOOL func_ov004_021e7898(int flag);
-/* Ends the button bar: 0 back, 1 forward. */
-extern void func_ov004_021e3690(int result);
-/* Places the frame's four corners. */
-extern void func_ov004_021e3bf8(int left, int right, int top, int bottom);
-/* Moves the cursor: 0 left, 1 up, 2 right, 3 down. */
-extern void func_ov004_021f5178(int direction);
 
 /* Handles stylus and buttons on the main menu. */
 void func_ov004_021f54cc(void) {

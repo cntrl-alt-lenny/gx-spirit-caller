@@ -1,19 +1,13 @@
-#include "ov004_setup_address.h"
+#include "ov004_wifi.h"
 
 #define SCROLL_TASK_PRIORITY 0x78
-
-/* Whether the stylus touched something. */
-extern BOOL func_ov004_021f2064(void);
-/* Chooses an item. */
-extern void func_ov004_021f1ee4(int item);
-extern void func_ov004_021f1b58(void);
 
 /* Handles the buttons on the settings list. */
 void func_ov004_021f20e8(void) {
     if (data_ov004_02293bd4->scrollTask) {
         return;
     }
-    if (data_ov004_02293bd4->closing) {
+    if (data_ov004_02293bd4->dragging) {
         return;
     }
     if (func_ov004_021f2064()) {

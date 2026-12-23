@@ -1,5 +1,4 @@
-extern void func_ov004_021fff3c(void);
-extern void func_ov004_021ffd94(void);
+#include "ov004_wifi.h"
 
 void func_ov004_02200044(void) {
     func_ov004_021fff3c();

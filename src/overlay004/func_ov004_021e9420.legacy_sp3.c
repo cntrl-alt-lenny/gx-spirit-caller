@@ -1,10 +1,6 @@
+#include "ov004_wifi.h"
+
 extern unsigned char data_ov004_02293b68;
-extern void func_ov004_021e9384(void);
-extern void func_ov004_021e3e68(int index);
-extern int func_ov004_021e3834(int a, int b, int c);
-extern void func_ov004_021e3a0c(int value);
-extern void func_ov004_021e7958(void (*callback)(void));
-extern void func_ov004_021e9328(void);
 
 void func_ov004_021e9420(void)
 {
