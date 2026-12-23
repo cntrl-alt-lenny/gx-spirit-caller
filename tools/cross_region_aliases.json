@@ -41,22 +41,6 @@
   },
   {
     "module": "main",
-    "name": "data_02191f40",
-    "addr": "0x02191f40",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "data_0219a834",
-    "addr": "0x0219a834",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "data_0219b2d4",
     "addr": "0x0219b2d4",
     "eur_kind": "bss",
@@ -145,14 +129,6 @@
   },
   {
     "module": "main",
-    "name": "data_021a18b8",
-    "addr": "0x021a18b8",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "data_021a1938",
     "addr": "0x021a1938",
     "eur_kind": "bss",
@@ -203,14 +179,6 @@
     "module": "main",
     "name": "data_021a83e0",
     "addr": "0x021a83e0",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "data_021a9848",
-    "addr": "0x021a9848",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
@@ -353,14 +321,6 @@
   },
   {
     "module": "ov004",
-    "name": "data_ov004_02291d38",
-    "addr": "0x02291d38",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov004",
     "name": "data_ov004_022923dc",
     "addr": "0x022923dc",
     "eur_kind": "bss",
@@ -396,22 +356,6 @@
     "name": "data_ov005_021b1cb4",
     "addr": "0x021b1cb4",
     "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov005",
-    "name": "data_ov005_021b1cdc",
-    "addr": "0x021b1cdc",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov005",
-    "name": "data_ov005_021b1d4c",
-    "addr": "0x021b1d4c",
-    "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },
@@ -611,14 +555,6 @@
     "module": "ov011",
     "name": "data_ov011_021d4000",
     "addr": "0x021d4000",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov011",
-    "name": "data_ov011_021d40c0",
-    "addr": "0x021d40c0",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"

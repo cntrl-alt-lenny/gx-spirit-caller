@@ -10,10 +10,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import region_sync as rs  # noqa: E402
-from test_check_references import make_elf  # noqa: E402
 
 BASE = 0x02100000
 
@@ -152,6 +150,27 @@ class TestText(unittest.TestCase):
                          '#include "../game/scene.h"\n#include "game/types.h"\nchar *s = "func_02100000";\n')
 
 
+def small_elf(text: bytes, name: str, target: str | tuple[str, int] | None) -> bytes:
+    """An ARM object with one function and, if there is a `target`, one R_ARM_ABS32 to it at +4."""
+    other, addend = (target or "", 0) if not isinstance(target, tuple) else target
+    names = f"\0{name}\0{other}\0".encode()
+    symbols = bytes(16) + struct.pack("<IIIBBH", 1, 0, 8, 0x12, 0, 1)
+    symbols += struct.pack("<IIIBBH", len(name) + 2, 0, 0, 0x10, 0, 0)
+    relocs = struct.pack("<IIi", 4, 2 << 8 | 2, addend) if target else b""
+    titles = b"\0.text\0.symtab\0.strtab\0.rela.text\0"
+    # name, type, flags, content, link, info, align, entry size
+    rows = [(1, 1, 6, text, 0, 0, 4, 0), (7, 2, 0, symbols, 3, 1, 4, 16), (15, 3, 0, names, 0, 0, 1, 0),
+            (23, 4, 0, relocs, 2, 1, 4, 12), (15, 3, 0, titles, 0, 0, 1, 0)]
+    body, headers = b"", bytes(40)
+    for title, kind, flags, content, link, info, align, entry in rows:
+        body += bytes(-len(body) % 4)
+        headers += struct.pack("<10I", title, kind, flags, 0, 52 + len(body), len(content), link, info, align, entry)
+        body += content
+    body += bytes(-len(body) % 4)
+    return (b"\x7fELF\1\1\1" + bytes(9) + struct.pack("<HHIIIIIHHHHHH", 1, 40, 1, 0, 0, 52 + len(body), 0, 52, 0, 0,
+                                                       40, len(rows) + 1, len(rows)) + body + headers)
+
+
 class TestProof(unittest.TestCase):
     def differences(self, elf: bytes, ranges=None) -> list[str]:
         usa = region("usa", [("func_02100000", 0, bytes(8))], [(BASE + 4, "load", 0x02200010)],
@@ -162,7 +181,7 @@ class TestProof(unittest.TestCase):
             return rs.differences(usa, [], "main", ranges or {".text": (BASE, BASE + 8)}, path)
 
     def elf(self, target="data_02200010", text=bytes(8), name="func_02100000") -> bytes:
-        return make_elf([(4, 2, target)] if target else [], text=text, functions=((name, 0, 8),))
+        return small_elf(text, name, target)
 
     def test_the_same_bytes_and_references_are_proven(self):
         self.assertEqual(self.differences(self.elf()), [])

@@ -22,8 +22,9 @@ How it knows what corresponds to what. Nothing is matched by name or by distance
 What a run writes, for the chosen modules:
   * `src/<region>/<module>/*.h` and `src/<region>/game/*.h`, the EUR headers with this region's
     names. A header without address-bound names stays shared in `include/game/`.
-  * the proven `.c`/`.cpp` files; one with data only where the region has a file for it. An existing file keeps its name (the baselines go by name) and
-    a proven one replaces the `.s` that covered the same addresses.
+  * the proven `.c`/`.cpp` files; one with data only where the region has a file for it. An existing
+    file keeps its name (the baselines go by name), and a proven one replaces the `.s` that covered
+    the same addresses.
   * their `delinks.txt` entries, with the data each file owns.
   * the EUR name of a symbol where the region only has a placeholder: symbols.txt, sources, file names.
     Names go by the map, never by their text: most placeholders both regions have are different things.
@@ -35,8 +36,9 @@ reach into an object by `base + offset` need that object in `config/<region>/pro
 which this tool never writes; it reports the lines it would need (`--propose-objects`).
 
 It needs `extract/<region>` (from a configured build) and the compilers in `tools/mwccarm`.
-After --write: configure, `ninja sha1`, check_references.py, check_delink_dupes.py. `port_to_region.py`
-ports one file by fingerprint and stays for that; this tool does not use it.
+After --write: configure, `ninja sha1`, check_references.py, check_delink_dupes.py, and once both
+regions are done `cross_region_aliases.py --write`. `port_to_region.py` ports one file by fingerprint
+and stays for that; this tool does not use it.
 """
 from __future__ import annotations
 
