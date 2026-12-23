@@ -19525,7 +19525,7 @@ src/main/func_020a96fc.c:
     complete
     .text start:0x020a96fc end:0x020a9764
 
-src/main/func_020a9764.s:
+src/main/func_020a9764.c:
     complete
     .text start:0x020a9764 end:0x020a978c
 
