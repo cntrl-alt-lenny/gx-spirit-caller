@@ -618,7 +618,7 @@ src/main/func_02002c3c.c:
     complete
     .text start:0x02002c3c end:0x02002ffc
 
-src/main/func_02002ffc.s:
+src/main/func_02002ffc.c:
     complete
     .text start:0x02002ffc end:0x02003400
 
