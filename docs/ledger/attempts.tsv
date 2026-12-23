@@ -21438,3 +21438,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e7958	ov004	16	legacy_sp3	factory	shipped	100	n/a		factory-1223-A2	
 0x021fe9cc	ov004	36	legacy_sp3	factory	shipped	100	n/a		factory-1223-A2	
 0x021e95e8	ov004	56	legacy_sp3	factory	shipped	100	n/a		factory-1223-A2	
+0x021f23d8	ov004	68	legacy_sp3	factory	shipped	100	n/a		factory-1223-A2	
