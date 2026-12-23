@@ -475,6 +475,21 @@ class TestCascadeRename(unittest.TestCase):
         self.assertEqual(
             (root / "config/eur/proven_objects.txt").read_text(), row.format("gTasks"))
 
+    def test_matched_pairs_corpus_follows_the_rename(self):
+        row = '{{"name":"{0}","module":"main","c_path":"src/main/{0}.c","mnemonics":"mov bx"}}\n'
+        root = self._cascade_tree({
+            "tools/corpus/matched-pairs-eur.jsonl": row.format("func_02001234") + row.format("x"),
+            "tools/corpus/matched-pairs-usa.jsonl": row.format("func_02001234"),
+            "src/main/func_02001234.c": "void func_02001234(void) {}\n",
+        })
+        cascade_rename("func_02001234", "Task_Run", "eur")
+        corpus = root / "tools/corpus"
+        self.assertEqual(
+            (corpus / "matched-pairs-eur.jsonl").read_text(),
+            row.format("Task_Run") + row.format("x"))
+        self.assertEqual(
+            (corpus / "matched-pairs-usa.jsonl").read_text(), row.format("func_02001234"))
+
     def test_warns_about_baseline_and_alias_lines(self):
         unit = "eur\tsrc/main/func_02001234.c\textra-reloc\t.text+0x0 built ABS32 x"
         detail = "eur\tsrc/main/user.c\twrong-target\t.text+0x0 built ABS32 func_02001234+0x0"

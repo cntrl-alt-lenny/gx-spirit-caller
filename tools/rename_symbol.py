@@ -22,8 +22,8 @@ Safety checks:
     under config/. If it's not found or ambiguous, the tool refuses to
     edit anything.
   - --cascade plans the rename independently for each selected region,
-    then updates matching source content, filenames, delinks.txt and
-    proven_objects.txt. Nothing is written unless the whole plan is
+    then updates matching source content, filenames, delinks.txt,
+    proven_objects.txt and the matched-pairs corpus. Nothing is written unless the whole plan is
     valid. With no --version it covers EUR, USA, and JPN.
   - A name that ends in an address (`func_...`, `data_...`, or a partial
     name such as `Text_02005088`) means a different object in each
@@ -141,6 +141,7 @@ class Plan:
     sources: list[Path] = field(default_factory=list)
     delinks: list[Path] = field(default_factory=list)
     proven: list[Path] = field(default_factory=list)
+    corpora: list[Path] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
 
@@ -255,6 +256,14 @@ def _baseline_warnings(old: str, regions: tuple[str, ...], renamed: list[Path]) 
     return warnings
 
 
+def _corpus_changes(old: str, new: str, plan: Plan) -> dict[str, str]:
+    """The JSON fields of tools/corpus/ that a rename changes, as text."""
+    changes = {f'"name":"{old}"': f'"name":"{new}"'}
+    for source, destination in plan.renames:
+        changes[f'"c_path":"{_relative(source)}"'] = f'"c_path":"{_relative(destination)}"'
+    return changes
+
+
 def _cascade_plan(old: str, new: str, version_filter: str | None) -> Plan:
     """Validate the whole rename and return its edits."""
     if version_filter is None and ADDRESS_RE.search(old):
@@ -314,6 +323,11 @@ def _cascade_plan(old: str, new: str, version_filter: str | None) -> Plan:
             path for region in REGIONS for path in _delinks_files(region)
             if units & set(_read(path).splitlines())
         ]
+    changes = _corpus_changes(old, new, plan)
+    for region in regions:
+        corpus = ROOT / "tools" / "corpus" / f"matched-pairs-{region}.jsonl"
+        if corpus.is_file() and any(text in _read(corpus) for text in changes):
+            plan.corpora.append(corpus)
     plan.warnings = _baseline_warnings(old, regions, [source for source, _ in plan.renames])
     return plan
 
@@ -329,13 +343,18 @@ def cascade_rename(
             *warnings,
             f"[dry] symbols={len(plan.symbols)} source_files={len(plan.sources)} "
             f"filenames={len(plan.renames)} delinks={len(plan.delinks)} "
-            f"proven_objects={len(plan.proven)}",
+            f"proven_objects={len(plan.proven)} corpora={len(plan.corpora)}",
         ]
 
     for path, line_no in plan.symbols:
         rewrite_first_token(path, line_no, old, new)
     for path in [*plan.sources, *plan.proven]:
         _replace_symbol(path, old, new)
+    for path in plan.corpora:
+        text = _read(path)
+        for before, after in _corpus_changes(old, new, plan).items():
+            text = text.replace(before, after)
+        _write(path, text)
     units = {f"{_relative(src)}:": f"{_relative(dst)}:" for src, dst in plan.renames}
     for path in plan.delinks:
         lines = _read(path).split("\n")
@@ -347,7 +366,7 @@ def cascade_rename(
         f"Renamed '{old}' -> '{new}' with cascade: "
         f"{len(plan.symbols)} symbol table(s), {len(plan.sources)} source file(s), "
         f"{len(plan.renames)} filename(s), {len(plan.delinks)} delink file(s), "
-        f"{len(plan.proven)} proven-object file(s)",
+        f"{len(plan.proven)} proven-object file(s), {len(plan.corpora)} corpus file(s)",
     ]
 
 
