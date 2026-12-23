@@ -2,7 +2,7 @@
 
 extern const UiPoint data_ov004_02208f68;
 
-void func_ov004_021e3500(void *obj) {
+void func_ov004_021e3500(UiTask *obj, void *arg) {
     int a;
     int b;
 

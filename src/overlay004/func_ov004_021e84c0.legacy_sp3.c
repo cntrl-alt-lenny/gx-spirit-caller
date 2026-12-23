@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 typedef struct {
     char pad00[0x20];
     int unk20;
@@ -5,19 +7,13 @@ typedef struct {
     char pad28[0xec - 0x28];
 } Info;
 
-typedef struct {
-    int state;
-} Work;
-
-extern Work *data_ov004_02293b58;
-extern void func_02093bfc(void);
 extern int func_ov004_021df130(Info *info);
 
 int func_ov004_021e84c0(void)
 {
     Info info;
 
-    switch (data_ov004_02293b58->state) {
+    switch (data_ov004_02293b58->step) {
     case 0:
     case 1:
     case 3:

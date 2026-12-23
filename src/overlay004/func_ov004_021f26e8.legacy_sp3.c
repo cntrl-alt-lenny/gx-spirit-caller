@@ -35,7 +35,7 @@ void func_ov004_021f26e8(void) {
         data_ov004_02293bd4->frames[i] = func_ov004_021fe7f0(0, data_ov004_0220963c[1]);
     }
 
-    switch (settings->status) {
+    switch (settings->data.status) {
     case 1:
         data_ov004_02293bd4->logo = func_ov004_021fe7f0(0, 0x50);
         data_ov004_02293bd4->logo->priority = 3;

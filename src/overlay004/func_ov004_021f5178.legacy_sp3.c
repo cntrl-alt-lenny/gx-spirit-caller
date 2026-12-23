@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 typedef struct {
     unsigned short id;
     unsigned short pad[3];
@@ -10,9 +12,6 @@ extern Ov004Entry_021f5178 data_ov004_0220982c[][4];
 extern Ov004Entry_021f5178 data_ov004_0220982e[][4];
 extern signed char data_ov004_02293bf8;
 extern signed char data_ov004_02293bfc;
-extern int func_ov004_021e7898(int mask);
-extern void func_ov004_021f8be8(int a);
-extern void func_ov004_021e3bf8(int a, int b, int c, int d);
 
 void func_ov004_021f5178(int dir)
 {

@@ -1,14 +1,4 @@
-extern int func_ov004_021fed24(int which);
-extern int func_ov004_021f8d70(void);
-extern void func_ov004_021feff8(int index);
-extern int func_ov004_021e37f0(void);
-extern void func_ov004_021ff834(int a, int b);
-extern void func_ov004_021e7944(int a, int b);
-extern void func_ov004_021e78e0(int *a, int *b);
-extern void func_ov004_021e7908(int a, int b);
-extern void func_ov004_021e7958(void (*callback)(void));
-extern void func_ov004_021f26e8(void);
-extern void func_ov004_021e8f50(void);
+#include "ov004_wifi.h"
 
 void func_ov004_021f5e78(void) {
     int value;

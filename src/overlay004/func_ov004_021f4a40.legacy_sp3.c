@@ -5,7 +5,7 @@ void func_ov004_021f4a40(void) {
         return;
     }
     if (data_ov004_02293bf4->outcome == 1) {
-        if (data_ov004_02293bf0 == 3 || func_ov004_021f8b00()->status != 0xff) {
+        if (data_ov004_02293bf0 == 3 || func_ov004_021f8b00()->data.status != 0xff) {
             func_ov004_021e36c4();
         }
     }

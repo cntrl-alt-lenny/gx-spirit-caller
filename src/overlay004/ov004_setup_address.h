@@ -31,14 +31,8 @@ enum {
 typedef struct {
     UiTask *task;
     u8 litTimers[4];        /* frames that yes and no of the two choices stay lit */
-    void *palette;
-        union {
-        struct {
-            u16 *map;
-            void *tiles;
-        };
-        void *files[2];
-    };
+    u16 *map;
+    void *palettes[2];
     UiCanvas *canvas;
     UiOam *frames[7];       /* five rows, then the two choices */
     UiOam *logo;

@@ -1,9 +1,4 @@
-extern void **data_ov004_02293b10;
-
-extern void func_ov004_021e3bb8(void);
-extern void *func_ov004_021fe7a8(int screen, int id, int flag);
-extern void func_ov004_021fe1b0(void *obj, int index, int priority);
-extern void func_ov004_021fe224(void *obj, int index, int x, int y);
+#include "ov004_wifi.h"
 
 void func_ov004_021e3bf8(int x0, int x1, int y0, int y1)
 {

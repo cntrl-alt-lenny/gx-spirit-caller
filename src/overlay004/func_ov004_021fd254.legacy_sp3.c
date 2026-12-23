@@ -7,7 +7,7 @@
 void func_ov004_021fd254(void) {
     switch (func_ov004_021fae0c()) {
     case 1:
-        func_ov004_021fb738(&data_ov004_02293c6c->programPath, data_ov004_02293c6c->channel);
+        func_ov004_021fb738(&data_ov004_02293c6c->game, data_ov004_02293c6c->channel);
         break;
     case 2:
         if (func_ov004_021fadb0(2)) {

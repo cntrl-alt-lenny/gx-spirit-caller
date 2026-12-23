@@ -1,31 +1,16 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-
-typedef struct {
-    u16 left;
-    u16 top;
-    u16 right;
-    u16 bottom;
-} Rect;
+#include "ov004_wifi.h"
 
 typedef struct {
     u16 value;
     u16 pad[3];
 } Entry;
 
-extern const Rect data_ov004_02209478[];
+extern const UiRect data_ov004_02209478[];
 extern Entry data_ov004_02209490[];
 extern Entry data_ov004_02209492[];
 extern Entry data_ov004_02209494[];
 extern Entry data_ov004_02209496[];
 extern u8 data_ov004_02293b6c;
-
-extern int func_ov004_021ffc50(const Rect *rect);
-extern void func_ov004_021e3690(int a);
-extern void func_ov004_021e3bf8(int a, int b, int c, int d);
-extern int func_ov004_021ffd70(int mask);
-extern int func_ov004_021ffd4c(int mask);
-extern void func_ov004_021e9c78(int a);
 
 void func_ov004_021e9fa0(void)
 {

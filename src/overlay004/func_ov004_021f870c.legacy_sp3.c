@@ -7,5 +7,5 @@ static inline void Format(char *dst, const unsigned char *a) {
 }
 
 void func_ov004_021f870c(char *dst) {
-    Format(dst, data_ov004_02293c30->current.dns1);
+    Format(dst, data_ov004_02293c30->current.data.dns1);
 }

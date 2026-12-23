@@ -1,6 +1,6 @@
+        /* the whole screen */
 #include "ov004_wifi.h"
 
-        /* the whole screen */
 extern const UiArea data_ov004_022095f0;        /* an item in the first row */
 extern const UiArea data_ov004_02209600;        /* "yes" in the first row */
 extern const UiArea data_ov004_022095f8;        /* "no" in the first row */

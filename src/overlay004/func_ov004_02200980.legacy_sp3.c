@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 struct SavedBanks {
     int bg;
     int obj;
@@ -30,7 +32,6 @@ extern int func_0208cc18(void);
 extern int func_0208cca4(void);
 extern int func_0208cc90(void);
 extern void func_0208d204(int v);
-extern void func_ov004_022007b8(void);
 
 void func_ov004_02200980(void)
 {

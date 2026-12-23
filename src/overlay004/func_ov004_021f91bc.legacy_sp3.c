@@ -1,25 +1,13 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
 typedef struct {
     u16 x;
     u16 y;
 } Pos;
 
-typedef struct {
-    void *sprites[5];
-} Panel;
-
-extern Panel *data_ov004_02293c3c;
 extern u8 data_ov004_022098dc[][5];
 extern u8 data_ov004_022098ec[][5];
 extern Pos data_ov004_022098fc[];
-extern void *func_ov004_021fe478(void *sprite, int index);
-extern void func_ov004_021fe828(int screen, int index, void *dest);
-extern void func_ov004_021fe1b0(void *sprite, int index, int priority);
-extern void func_ov004_021fe224(void *sprite, int index, int x, int y);
-extern void func_ov004_021fe330(void *sprite, int index, int mode, int palette);
-extern void func_ov004_021f8d20(int page);
 
 void func_ov004_021f91bc(int page) {
     int i;

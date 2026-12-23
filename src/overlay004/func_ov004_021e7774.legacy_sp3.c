@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 typedef struct {
     unsigned char type;
     unsigned short len;
@@ -19,14 +21,8 @@ extern Work *data_ov004_02293b28;
 extern unsigned char data_ov004_02293b24;
 extern unsigned char data_ov004_022093e8[];
 
-extern void *func_ov004_021ff97c(unsigned long size, int align);
-extern void func_0209448c(int value, void *dst, int size);
-extern void func_02094688(const void *src, void *dst, int n);
 extern void func_02093a20(void *p);
-extern void func_02093bfc(void);
-extern void *func_ov004_021e7698(unsigned long size);
-extern void func_ov004_021e768c(void);
-extern int func_ov004_021de6f4(void *(*alloc)(unsigned long), void (*release)(void));
+extern int func_ov004_021de6f4(void *(*alloc)(u32), void (*release)(void *ptr));
 
 void func_ov004_021e7774(void) {
     Entry entry;

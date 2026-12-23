@@ -1,6 +1,5 @@
 #include "ov004_wifi.h"
 
-/* defined with a void * parameter, but the value passed here is a halfword id */
 extern void func_0209bff4(unsigned short lockId);
 extern void func_0209c014(unsigned short lockId);
 

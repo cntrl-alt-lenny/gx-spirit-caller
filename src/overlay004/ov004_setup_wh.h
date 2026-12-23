@@ -82,7 +82,7 @@ typedef struct WhWork {
     u16 reserved50;
     u16 connectedAids;
     int error;
-    u8 reserved58[4];
+    u32 random;
     u16 aid;
     u16 channel;
     u16 channelBitmap;

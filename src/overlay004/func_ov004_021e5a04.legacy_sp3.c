@@ -8,7 +8,7 @@ static inline void GetSpritePosition(const UiOam *sprite, u32 *x, u32 *y) {
     *y = sprite->attr01 & 0xff;
 }
 
-void func_ov004_021e5a04(struct UiTask *task) {
+void func_ov004_021e5a04(UiTask *task, void *arg) {
     int x;
     int y;
 

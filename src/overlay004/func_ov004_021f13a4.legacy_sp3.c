@@ -13,7 +13,7 @@ int func_ov004_021f13a4(int item)
         break;
     case 0:
     case 1:
-        if ((unsigned char)(settings->status + 0xff) <= 1) {
+        if ((unsigned char)(settings->data.status + 0xff) <= 1) {
             result = 0;
         }
         break;

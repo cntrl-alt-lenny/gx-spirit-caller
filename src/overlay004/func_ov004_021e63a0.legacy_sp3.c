@@ -1,6 +1,5 @@
 #include "ov004_wifi.h"
 
-/* Corners of the keys: the x and the y members have a symbol each. */
 extern const UiPointColumn data_ov004_02209378[];
 extern const UiPointColumn data_ov004_0220937a[];
 

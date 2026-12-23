@@ -29,12 +29,12 @@ static inline void CopyMacAddress(const u8 *src, u8 *dst) {
 static inline void RemoveChild(u16 aid) {
     u16 mask = ~(1 << aid);
     int saved = OS_DisableIrq();
-    data_ov004_02293c48->connectBmp &= mask;
-    data_ov004_02293c48->requestBmp &= mask;
-    data_ov004_02293c48->entryBmp &= mask;
-    data_ov004_02293c48->downloadBmp &= mask;
-    data_ov004_02293c48->bootableBmp &= mask;
-    data_ov004_02293c48->rebootBmp &= mask;
+    data_ov004_02293c48->status.connectBmp &= mask;
+    data_ov004_02293c48->status.requestBmp &= mask;
+    data_ov004_02293c48->status.entryBmp &= mask;
+    data_ov004_02293c48->status.downloadBmp &= mask;
+    data_ov004_02293c48->status.bootableBmp &= mask;
+    data_ov004_02293c48->status.rebootBmp &= mask;
     OS_RestoreIrq(saved);
 }
 
@@ -47,7 +47,7 @@ void func_ov004_021fae34(u16 aid, u32 status, void *arg) {
         if (func_ov004_021fae0c() != 2) {
             break;
         }
-        AddBitmap(&data_ov004_02293c48->connectBmp, aid);
+        AddBitmap(&data_ov004_02293c48->status.connectBmp, aid);
         CopyMacAddress(((WMStartParentCallback *)arg)->macAddress,
                        data_ov004_02293c48->child[aid - 1].macAddress);
         data_ov004_02293c48->child[aid - 1].playerNo = aid;
@@ -66,11 +66,11 @@ void func_ov004_021fae34(u16 aid, u32 status, void *arg) {
             func_ov004_021fb4d4(aid);
             break;
         }
-        data_ov004_02293c48->requestBmp |= 1 << aid;
+        data_ov004_02293c48->status.requestBmp |= 1 << aid;
         func_ov004_021fb5b8(aid);
         user = func_020a1da0(aid);
         if (user != 0) {
-            func_02094688(user, data_ov004_02293c48->child[aid - 1].user, 0x16);
+            func_02094688(user, &data_ov004_02293c48->child[aid - 1].user, sizeof(ConsoleInfo));
         }
         break;
     }
@@ -79,8 +79,8 @@ void func_ov004_021fae34(u16 aid, u32 status, void *arg) {
         break;
 
     case 14:
-        data_ov004_02293c48->requestBmp &= ~(1 << aid);
-        data_ov004_02293c48->entryBmp |= 1 << aid;
+        data_ov004_02293c48->status.requestBmp &= ~(1 << aid);
+        data_ov004_02293c48->status.entryBmp |= 1 << aid;
         if (func_ov004_021fae0c() == 3) {
             func_ov004_021fb3f0(aid);
         }
@@ -93,17 +93,17 @@ void func_ov004_021fae34(u16 aid, u32 status, void *arg) {
         break;
 
     case 7:
-        data_ov004_02293c48->downloadBmp &= ~(1 << aid);
-        data_ov004_02293c48->bootableBmp |= 1 << aid;
+        data_ov004_02293c48->status.downloadBmp &= ~(1 << aid);
+        data_ov004_02293c48->status.bootableBmp |= 1 << aid;
         break;
 
     case 8:
         break;
 
     case 9:
-        data_ov004_02293c48->bootableBmp &= ~(1 << aid);
-        data_ov004_02293c48->rebootBmp |= 1 << aid;
-        if (data_ov004_02293c48->connectBmp == data_ov004_02293c48->rebootBmp) {
+        data_ov004_02293c48->status.bootableBmp &= ~(1 << aid);
+        data_ov004_02293c48->status.rebootBmp |= 1 << aid;
+        if (data_ov004_02293c48->status.connectBmp == data_ov004_02293c48->status.rebootBmp) {
             func_020a39ec();
         }
         break;

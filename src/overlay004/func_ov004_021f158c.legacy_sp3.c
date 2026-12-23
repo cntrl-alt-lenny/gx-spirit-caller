@@ -11,13 +11,13 @@ void func_ov004_021f158c(int item, int row) {
 
     switch (item) {
     case 0:
-        func_ov004_021f1124(settings->ssid, row);
+        func_ov004_021f1124(settings->data.ssid, row);
         break;
     case 1: {
         u8 stars[0x21];
         int length;
 
-        switch (settings->wepMode) {
+        switch (settings->data.wepMode) {
         case 0:
             return;
         case 1:
@@ -30,7 +30,7 @@ void func_ov004_021f158c(int item, int row) {
             length = 32;
             break;
         }
-        if (settings->wepFormat == 1) {
+        if (settings->data.wepFormat == 1) {
             length /= 2;
         }
         func_020945f4(stars, 0, sizeof(stars));
@@ -42,7 +42,7 @@ void func_ov004_021f158c(int item, int row) {
         if (settings->autoAddress) {
             return;
         }
-        func_ov004_021f109c(settings->address, row);
+        func_ov004_021f109c(settings->data.address, row);
         break;
     case 4:
         if (settings->autoAddress) {
@@ -54,19 +54,19 @@ void func_ov004_021f158c(int item, int row) {
         if (settings->autoAddress) {
             return;
         }
-        func_ov004_021f109c(settings->gateway, row);
+        func_ov004_021f109c(settings->data.gateway, row);
         break;
     case 7:
         if (settings->autoDns) {
             return;
         }
-        func_ov004_021f109c(settings->dns1, row);
+        func_ov004_021f109c(settings->data.dns1, row);
         break;
     case 8:
         if (settings->autoDns) {
             return;
         }
-        func_ov004_021f109c(settings->dns2, row);
+        func_ov004_021f109c(settings->data.dns2, row);
         break;
     }
 }

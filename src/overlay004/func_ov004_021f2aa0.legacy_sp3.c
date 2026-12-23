@@ -1,13 +1,8 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 extern char data_ov004_0220ade0[];
 extern char data_ov004_0220adf8[];
 extern char data_ov004_0220ae10[];
-extern void func_0208f7e8(void *a, int b, u32 c);
-extern void func_0208ffec(void *src, int off, u32 n);
-extern void func_0208fb28(void *a, int b, u32 c);
-extern void func_ov004_021e3b10(void *name, void (*load)(void *, int, u32));
 
 void func_ov004_021f2aa0(void)
 {

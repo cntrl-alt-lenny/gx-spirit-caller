@@ -1,22 +1,10 @@
-typedef struct {
-    unsigned char pad_00[0x28];
-    unsigned char unk_28;
-    unsigned char pad_29;
-} Entry;
+#include "ov004_wifi.h"
 
 extern unsigned char data_ov004_02293be8;
 extern unsigned short data_ov004_02293bec;
-extern int func_ov004_021f8b84(void);
-extern int func_ov004_021f7cd8(Entry **list);
-extern void func_ov004_021fa898(int a, int b, int c, int d, int e);
-extern void func_ov004_021f8be8(int a);
-extern void func_ov004_021e3620(void);
-extern void func_ov004_021e7958(void (*callback)(void));
-extern void func_ov004_021f3d44(void);
-extern void func_ov004_021f3ebc(void);
 
 void func_ov004_021f3f50(void) {
-    Entry *list;
+    Network *list;
     int count;
     int i;
 
@@ -35,7 +23,7 @@ void func_ov004_021f3f50(void) {
         return;
     }
     for (i = 0; i < count; i++) {
-        if (list[i].unk_28 != 2) {
+        if (list[i].security != 2) {
             break;
         }
     }

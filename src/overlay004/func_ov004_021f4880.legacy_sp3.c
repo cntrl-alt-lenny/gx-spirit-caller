@@ -45,7 +45,7 @@ void func_ov004_021f4880(void) {
         case 1:
         case 2:
             func_ov004_021e7944(2, 0);
-            if (func_ov004_021f8b00()->status == 0xff) {
+            if (func_ov004_021f8b00()->data.status == 0xff) {
                 func_ov004_021e7958(func_ov004_021f5860);
             } else {
                 func_ov004_021e7908(0, 0);

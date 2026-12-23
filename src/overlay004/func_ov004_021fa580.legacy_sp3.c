@@ -12,7 +12,7 @@ extern s8 data_ov004_02209999[][2];
 extern const UiPoint data_ov004_022099b0[];
 extern const UiPoint data_ov004_02209a0c[][2];
 
-void func_ov004_021fa580(void) {
+void func_ov004_021fa580(UiTask *task, void *arg) {
     UiRect rect;
     int i;
 

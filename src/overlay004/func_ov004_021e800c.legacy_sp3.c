@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-#define CONSOLE_INFO_SIZE 22
-
 /* States of the link to the other console that matter here. */
 enum {
     LINK_START = 1,
@@ -30,7 +28,7 @@ static inline void CpuCopy8(const void *from, void *to, u32 size) {
 }
 
 /* Task that runs the link and reports what happens on it. */
-void func_ov004_021e800c(UiTask *task) {
+void func_ov004_021e800c(UiTask *task, void *arg) {
     u8 state;
     u8 changed;
 
@@ -52,7 +50,7 @@ void func_ov004_021e800c(UiTask *task) {
         if (!changed) {
             return;
         }
-        CpuCopy8(func_ov004_021fd524(), data_ov004_02293b54->consoleInfo, CONSOLE_INFO_SIZE);
+        CpuCopy8(func_ov004_021fd524(), &data_ov004_02293b54->consoleInfo, sizeof(ConsoleInfo));
         if (data_ov004_02293b54->callback == 0) {
             data_ov004_02293b54->cancelled = 1;
             return;

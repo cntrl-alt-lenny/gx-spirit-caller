@@ -1,24 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u8 macAddress[6];
-    u16 playerNo;
-    u8 user[0x16];
-} ChildInfo;
-
-typedef struct {
-    u16 state;
-    u16 connectBmp;
-    u8 unk_4[0x20];
-    ChildInfo child[1];
-} ParentWork;
-
-extern ParentWork *data_ov004_02293c48;
+#include "ov004_wifi.h"
 
 u16 func_ov004_021fabf0(const u8 *macAddress) {
     ParentWork *work = data_ov004_02293c48;
-    u16 bmp = work->connectBmp;
+    u16 bmp = work->status.connectBmp;
     u16 i;
 
     for (i = 1; i < 2; i++) {

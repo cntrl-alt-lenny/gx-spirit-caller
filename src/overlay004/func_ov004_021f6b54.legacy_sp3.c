@@ -1,13 +1,6 @@
+#include "ov004_wifi.h"
+
 extern unsigned char data_ov004_02293c18;
-extern void func_ov004_021e3620(void);
-extern void func_ov004_021e7958(void (*func)(void));
-extern void func_ov004_021f6a88(void);
-extern void func_ov004_021f6b1c(void);
-extern void func_ov004_021f6de0(void);
-extern void func_ov004_021f8b84(void);
-extern void func_ov004_021f8be8(int id);
-extern void func_ov004_021f9d40(int value);
-extern void func_ov004_021fa898(int a, int b, int c, int d, int e);
 
 void func_ov004_021f6b54(int mode) {
     if (data_ov004_02293c18 != 0) {

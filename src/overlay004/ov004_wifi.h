@@ -64,9 +64,9 @@ typedef struct {
     UiList *list;
     UiTask first;
     UiTask last;
-    int removedCount;
+    int capacity;
     u8 enabled;
-    u8 unk_39[7];
+    UiTask *tasks;
 } TaskList;
 
 /* A sprite cell in a cell file. */
@@ -211,7 +211,7 @@ typedef struct {
     s8 touched;
     s8 lit;
     s8 cursor;
-    u8 unk_64;
+    s8 previous;
     u8 heldFrames;
     u8 canDelete;
     u8 canType;
@@ -234,6 +234,21 @@ typedef struct {
     u8 event;
     u8 disabled;
 } ScrollBar;
+
+/* The signal strength in the corner of the top screen, and the sign that shows
+ * that the program is busy. */
+typedef struct {
+    UiOam *oam;
+    UiTask *task;
+    s8 type;
+} SignalIcon;
+
+typedef struct {
+    UiTask *task;
+    UiOam *oam;
+    u8 type;
+    u8 frame;
+} WaitIcon;
 
 /* A message box with up to two buttons. */
 typedef struct {
@@ -319,7 +334,7 @@ typedef struct {
     u8 ssid[0x20];
     u16 capability;
     u16 unk_2e[7];
-        u16 gameInfoLength;
+    u16 gameInfoLength;
     u16 elementCount;
     u8 elements[0x80];
 } BssDesc;
@@ -356,12 +371,22 @@ typedef struct {
 } WirelessSettings;
 
 /* Sending the program to other consoles (the parent's side). */
+/* What a console says about its owner (MBUserInfo in the SDK). */
 typedef struct {
-    u8 user[0x16];
+    u8 favoriteColor : 4;
+    u8 playerNo : 4;
+    u8 nameLength;
+    u16 name[10];
+} ConsoleInfo;
+
+typedef struct {
+    ConsoleInfo user;
     u8 macAddress[6];
     u16 playerNo;
 } ChildInfo;
 
+/* How far the sending is, and which consoles have reached each step (one bit
+ * per console). */
 typedef struct {
     u16 state;
     u16 connectBmp;
@@ -370,6 +395,10 @@ typedef struct {
     u16 downloadBmp;
     u16 bootableBmp;
     u16 rebootBmp;
+} ParentStatus;
+
+typedef struct {
+    ParentStatus status;
     ChildInfo child[1];
     u8 segmentBuffer[0x10000];
     u8 unk_1002c[0x14];
@@ -391,24 +420,48 @@ typedef struct {
     u8 data[0x40];
 } LinkPacket;
 
+/* The program that is sent to the other console, for the library's list
+ * (MBGameRegistry in the SDK). */
+typedef struct {
+    const char *programPath;
+    const u16 *name;
+    const u16 *introduction;
+    const char *iconPath;
+    const char *palettePath;
+    u32 ggid;
+    u8 maxPlayers;
+} GameInfo;
+
+/* What the caller hands over: the same, with the number of this console's
+ * language in place of the players. */
+typedef struct {
+    const char *programPath;
+    const u16 *name;
+    const u16 *introduction;
+    const char *iconPath;
+    const char *palettePath;
+    u32 ggid;
+    u8 id;
+} ShareParams;
+
 typedef struct {
     u8 sendBuffer[0x100];
     Packet received[2];
     u8 unk_188[0x78];
     u16 sequence;
-    u16 unk_202;
+    u16 command;
     u32 retries;
     int hasReceived[16];
     u8 unk_248[0x400];
     u16 tgid;
     u16 channel;
-    u8 unk_64c[0x404];
+    u8 savedSettings[0x404];
     u8 myInfo[0x40];
     u8 state;
     u8 prevState;
     u8 id;
     u8 connected;
-    u8 unk_a94[4];
+    int packetCount;
     u32 attempts;
     u32 timer;
     ChildInfo *children[1];
@@ -417,20 +470,17 @@ typedef struct {
     u8 request;
     u8 unk_aad[3];
     Packet *sendPacket;
-    const char *programPath;
-    u8 unk_ab8[0x10];
-    int ggid;
+    GameInfo game;
 } ShareWork;
 
 /* Moving the connection settings to another console. */
-#define CONSOLE_INFO_SIZE 22
 
 typedef struct {
     u8 link[0x1e280];
-    u8 consoleInfo[CONSOLE_INFO_SIZE];
+    ConsoleInfo consoleInfo;
     u8 reserved1e296[2];
     void (*callback)(int event);
-    u32 reserved1e29c;
+    UiTask *task;
     u8 cancelled;
     u8 closing;
 } SettingsMove;
@@ -468,6 +518,8 @@ extern InputWork *data_ov004_02293c94;
 extern OamWork *data_ov004_02293cb0;
 extern UiTileScreen *data_ov004_02293cb4;
 extern TaskList *data_ov004_02293cec;
+extern SignalIcon *data_ov004_02293b18;
+extern WaitIcon *data_ov004_02293ac4;
 
 extern const UiRect data_ov004_02209a50;        /* the whole screen */
 

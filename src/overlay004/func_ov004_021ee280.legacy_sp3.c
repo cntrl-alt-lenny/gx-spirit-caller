@@ -1,9 +1,4 @@
-typedef struct {
-    char pad0[0x4];
-    unsigned long *unk4;
-    char unk8[0x2a - 0x8];
-    unsigned char unk2a;
-} Work;
+#include "ov004_wifi.h"
 
 typedef void (*Handler)(void *arg);
 
@@ -12,13 +7,6 @@ typedef struct {
 } HandlerTable;
 
 extern HandlerTable data_ov004_02209554;
-extern Work *data_ov004_02293bb8;
-
-extern int func_ov004_021fa81c(void);
-extern void func_ov004_021e78e0(int *a, int *b);
-extern void func_ov004_021e7958(void (*fn)(void));
-extern void func_ov004_021ee524(void);
-extern void func_ov004_021ee96c(void);
 
 void func_ov004_021ee280(void) {
     HandlerTable table = data_ov004_02209554;
@@ -27,12 +15,12 @@ void func_ov004_021ee280(void) {
     if (func_ov004_021fa81c() != 0) {
         return;
     }
-    if (data_ov004_02293bb8->unk2a == 0) {
-        *data_ov004_02293bb8->unk4 &= 0xc1fffcff;
+    if (data_ov004_02293bb8->outcome == 0) {
+        data_ov004_02293bb8->cursor->attr01 &= ~UI_OAM_MODE_MASK;
         func_ov004_021e7958(func_ov004_021ee96c);
         return;
     }
     func_ov004_021e78e0(&index, 0);
-    table.fn[index](data_ov004_02293bb8->unk8);
+    table.fn[index](data_ov004_02293bb8->text);
     func_ov004_021e7958(func_ov004_021ee524);
 }

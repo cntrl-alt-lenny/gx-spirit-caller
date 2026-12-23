@@ -7,23 +7,23 @@ void func_ov004_021f8034(int index) {
     int flags[4];
     void *work;
     int i;
-    u8 status = data_ov004_02293c30->pages[index].status;
+    u8 status = data_ov004_02293c30->pages[index].data.status;
     int mask = 1 << index;
     int active = 0;
 
     func_020945f4(flags, 0, sizeof(flags));
     flags[index] = 1;
     if (index <= 2) {
-        if (data_ov004_02293c30->pages[0].active & mask) {
+        if (data_ov004_02293c30->pages[0].data.active & mask) {
             active = 1;
         }
         if (status == 0xff && active) {
-            data_ov004_02293c30->pages[0].active &= ~mask;
-            data_ov004_02293c30->pages[1].active &= ~mask;
+            data_ov004_02293c30->pages[0].data.active &= ~mask;
+            data_ov004_02293c30->pages[1].data.active &= ~mask;
             flags[0] = flags[1] = 1;
         } else if (status != 0xff && !active) {
-            data_ov004_02293c30->pages[0].active |= mask;
-            data_ov004_02293c30->pages[1].active |= mask;
+            data_ov004_02293c30->pages[0].data.active |= mask;
+            data_ov004_02293c30->pages[1].data.active |= mask;
             flags[0] = flags[1] = 1;
         }
     }

@@ -1,4 +1,5 @@
 /* What the stylus does with a scroll bar. */
+
 #include "ov004_wifi.h"
 
 enum {
@@ -25,7 +26,7 @@ enum {
 };
 
 /* Lets the stylus work the scroll bar for one frame. */
-void func_ov004_021f76f4(void) {
+void func_ov004_021f76f4(UiTask *task, void *arg) {
     data_ov004_02293c28->event = BAR_EVENT_NONE;
     switch (data_ov004_02293c28->state) {
     case BAR_IDLE:

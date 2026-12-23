@@ -1,19 +1,6 @@
-typedef struct {
-    unsigned short left;
-    unsigned short top;
-    unsigned short right;
-    unsigned short bottom;
-} EdgeRect;
+#include "ov004_wifi.h"
 
-extern EdgeRect data_ov004_02209734[];
-extern unsigned char data_ov004_02293bf0;
-
-extern int func_ov004_021ffc50(EdgeRect *rect);
-extern int func_ov004_021ffd4c(int mask);
-extern int func_ov004_021ffd70(int mask);
-extern void func_ov004_021e3690(signed char value);
-extern void func_ov004_021f45d8(int direction);
-extern void func_ov004_021f47f8(void);
+extern UiRect data_ov004_02209734[];
 
 void func_ov004_021f4c5c(void) {
     unsigned int i;

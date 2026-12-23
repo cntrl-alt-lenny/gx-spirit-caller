@@ -7,6 +7,6 @@ void func_ov004_021f01cc(void)
     }
     func_ov004_021f8be8(6);
     func_ov004_021fa84c();
-    func_ov004_021f711c(data_ov004_02293bd4->map);
+    func_ov004_021f711c(data_ov004_02293bd4->palettes[0]);
     func_ov004_021e7958(func_ov004_021f01a0);
 }

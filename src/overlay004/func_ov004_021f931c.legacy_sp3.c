@@ -1,9 +1,4 @@
-typedef unsigned short u16;
-
-struct Work {
-    char pad0[0x10];
-    void *obj;
-};
+#include "ov004_wifi.h"
 
 struct Layout {
     char pad0[0x10];
@@ -11,26 +6,20 @@ struct Layout {
     u16 y;
 };
 
-extern struct Work *data_ov004_02293c3c;
 extern struct Layout data_ov004_022098fc;
 
-extern void func_ov004_021fe178(void *obj, int index, int *x, int *y);
-extern void func_ov004_021fe224(void *obj, int index, int x, int y);
-extern void func_ov004_02200acc(void *task, void (*func)(void *, void *));
-extern void func_ov004_021f92ec(void *task, void *arg);
-
-void func_ov004_021f931c(void *task, void *arg)
+void func_ov004_021f931c(UiTask *task, void *arg)
 {
     int x;
     int y;
 
-    func_ov004_021fe178(data_ov004_02293c3c->obj, 0, &x, &y);
+    func_ov004_021fe178(data_ov004_02293c3c->sprites[4], 0, &x, &y);
     x += 8;
     if (x < data_ov004_022098fc.limit || x > 0x100) {
-        func_ov004_021fe224(data_ov004_02293c3c->obj, -1, x, data_ov004_022098fc.y);
+        func_ov004_021fe224(data_ov004_02293c3c->sprites[4], -1, x, data_ov004_022098fc.y);
     } else {
         x = data_ov004_022098fc.limit;
-        func_ov004_021fe224(data_ov004_02293c3c->obj, -1, x, data_ov004_022098fc.y);
+        func_ov004_021fe224(data_ov004_02293c3c->sprites[4], -1, x, data_ov004_022098fc.y);
         func_ov004_02200acc(task, func_ov004_021f92ec);
     }
 }
