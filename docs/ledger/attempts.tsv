@@ -21537,3 +21537,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e42b0	ov004	124	legacy	factory	parked	5.9	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
 0x021e42b0	ov004	124	legacy_sp3	factory	parked	6.2	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
 0x021ed3c8	ov004	124	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e624c	ov004	128	default	factory	parked	0	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021e624c	ov004	128	legacy	factory	parked	12.5	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021e624c	ov004	128	legacy_sp3	factory	parked	18.2	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
