@@ -423,8 +423,9 @@ class TestThumbCompilerConstants(unittest.TestCase):
     """Pin the Thumb tier's version + path constants."""
 
     def test_version_and_suffix_pinned(self):
-        # Only 1.2/base and 1.2/b56 emit the `add r0, pc; bx r0` switch of
-        # the overlay 004 Thumb code; see docs/compiler-quirks.md.
+        # Only 1.2/base matches the whole overlay 004 Thumb code: 1.2/sp2
+        # and 1.2/b56 also emit its `add r0, pc; bx r0` switch, but each
+        # differs on some functions; see docs/compiler-quirks.md.
         self.assertEqual(configure.THUMB_MWCC_VERSION, "1.2/base")
         self.assertEqual(configure.THUMB_C_SUFFIX, ".thumb.c")
 

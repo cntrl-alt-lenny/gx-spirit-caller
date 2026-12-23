@@ -55,13 +55,18 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **See:** a Thumb function with a jump table is right except at the jump. The
   target has `add r0, pc` and `bx r0`; 1.2/sp2p3 has `add pc, r0`, and the
   offsets around it move by two bytes.
-- **Cause:** the patch level. Of the installed compilers only 1.2/base and
-  1.2/b56 emit the `bx` form. The tier used 1.2/sp2p3 until December 2026;
+- **Cause:** the patch level. Of the 25 installed compilers only 1.2/base,
+  1.2/sp2 and 1.2/b56 emit the `bx` form. 1.2/sp2 matches none of the six
+  functions that have it. 1.2/b56 matches all six but not `func_ov004_021dd040`
+  and `func_ov004_021dd150`. Only 1.2/base matches everything. The tier used 1.2/sp2p3 until December 2026;
   1.2/base gives the same object, relocations included, for all 131 `.thumb.c`
   files of the three regions.
 - **Do:** nothing, `.thumb.c` compiles with 1.2/base. The `.legacy.c` tier stays
   on 1.2/sp2p3: three of its files declare `__memcpy` with a `const` source,
   which 1.2/base refuses.
+- **Watch:** `tools/fastmatch.py` reports a false DIFF for many exact Thumb
+  files, because it splits the original's literal pool words in two. Trust
+  `ninja sha1`, or compare the bytes and relocations.
 - **Tier:** 1.2/base.
 - **Source:** `func_ov004_021dcbf0` and `THUMB_MWCC_VERSION` in
   `tools/configure.py`.
