@@ -27,7 +27,7 @@ extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_022592ec(int arg0);
 extern int func_ov002_022593f4(void);
 extern int func_ov002_02270ba0(int player, int a, int b);
-extern int func_ov002_02290500(int player, int selection, int (*callback)(int,int,int));
+extern void func_ov002_02290500(int player, int selection, int (*callback)(int,int,int));
 extern int func_ov002_0229ade0(int a,int b,int c,int d);
 int func_ov002_02272d30(void) {
     if (!data_ov002_022cd300.enabled) return func_ov002_02271ab4();

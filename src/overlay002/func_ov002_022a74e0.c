@@ -34,10 +34,10 @@ extern void func_ov002_022aebec(Obj *);
 extern int func_ov002_022ae718(unsigned short *);
 extern int func_ov002_022a1870(int *);
 extern void func_ov002_022aa7b8(void *);
-#define RAW(b) ((b).raw)
 static inline void CopyBits(Bits *dst, const Bits *src) { dst->raw=src->raw; }
 static inline int GetKind(const Bits *b) { return b->kind; }
-static inline int IsBusy(void) { return data_ov002_022d0f2c.busy>0; }static inline u16 Released(void) { return ~data_02104bac.prev & (data_02104bac.prev^data_02104bac.held); }
+static inline _Bool IsBusy(void) { return data_ov002_022d0f2c.busy>0; }
+static inline u16 Released(void) { return ~data_02104bac.prev & (data_02104bac.prev^data_02104bac.held); }
 static inline void Move(Bits *p, const signed char *theirs, const signed char *ours) {
     int n=p->side==(data_ov002_022cd73c.player^1) ? theirs[p->kind] : ours[p->kind];
     _Bool flip=n<0;
@@ -57,12 +57,7 @@ static inline void Notify(void) {
 void func_ov002_022a74e0(Board *board) {
     Bits b;
     int changed=0;
-    switch (IsBusy()) {
-    case 0:
-        break;
-    default:
-        return;
-    }
+    if (IsBusy() != 0) return;
     CopyBits(&b,&board->current);
     if (!(data_02104bac.prev&4)) {
         for (;;) {
@@ -121,7 +116,7 @@ void func_ov002_022a74e0(Board *board) {
         }
     }
     if (b.kind==11 && board->players[b.side].count==0) { b.kind=7; b.idx=0; }
-    RAW(board->current)=RAW(board->saved)=RAW(b);
+    board->current.raw=board->saved.raw=b.raw;
     if (changed) return;
     if (data_ov002_022d1a9c.f0==0) return;
     if (Released()&1) {
@@ -134,7 +129,7 @@ void func_ov002_022a74e0(Board *board) {
     } else if (data_02104bac.pressed&0x300) {
         if (func_ov002_022ae718(&data_ov002_022d1a9c.f0)) {
             b.side=data_ov002_022cd73c.player; b.kind=13; b.idx=0;
-            RAW(board->current)=RAW(board->saved)=RAW(b);
+            board->current.raw=board->saved.raw=b.raw;
             Notify();
             func_ov002_022aead0(&data_ov002_022d1a9c);
         } else if (!func_ov002_022a1870(data_ov002_022d11bc)) func_ov002_022aeb60(&data_ov002_022d1a9c);

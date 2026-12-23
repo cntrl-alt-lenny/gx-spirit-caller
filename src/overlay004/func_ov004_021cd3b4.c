@@ -47,7 +47,7 @@ extern void *func_02006c0c(void *path, int align, int flags);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
 extern void Task_Invoke(void *p);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern Sprite *func_02005dac(int kind, int slot);
 extern void func_ov004_021cb778(int x, int y, int tile, int pal, int width);
 extern void func_ov004_021ca0a4(Record *self, int a, int x, int y, void *p, int index);
@@ -81,7 +81,7 @@ void func_ov004_021cd3b4(void) {
             Task_Invoke(resource);
             func_02001d68(data_02104f4c.mode);
             for (i = 0; i < 2; i++) {
-                func_ov004_021cb63c(i + 3, func_0202c0c0(i + 0x3bb), 0x80);
+                func_ov004_021cb63c(i + 3, (int)func_0202c0c0(i + 0x3bb), 0x80);
             }
         }
         sprite.attr = ((u32)((s->f8c + 0x17) & 0x1ff) << 16) | (((0x81 - s->fa4) & 0xff) | 0x2000 | 0xc0000000);

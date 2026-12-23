@@ -1,4 +1,4 @@
-extern int func_02054cf8(int sock, int a1, int a2, int flag);
+extern int func_02054cf8(int sock, const void *buf, int len, int flags);
 extern int func_02054bfc(int sock);
 extern void func_0205ffd4(int *a0, int a1, int a2);
 extern void func_020585d4(void *a0, int a1, int a2);
@@ -6,7 +6,7 @@ extern void func_020604a4(int a, ...);
 extern char data_021001f4[];
 extern char data_0210021c[];
 
-int func_02057f3c(void *ctx, int sock, int a2, int a3, int *done, int *result, char *name) {
+int func_02057f3c(void *ctx, int sock, const void *a2, int a3, int *done, int *result, char *name) {
     int r;
     int err;
 

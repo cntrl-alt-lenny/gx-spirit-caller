@@ -36,7 +36,7 @@ extern int func_ov002_022593f4(void);
 extern int func_ov002_0226eb5c(int a,int b,int c,int d);
 extern int func_ov002_02271710(int player,int a,int b);
 extern int func_ov002_02271ab4(void);
-extern int func_ov002_02290500(int player,int selection,int (*callback)(int,int,int));
+extern void func_ov002_02290500(int player,int selection,int (*callback)(int,int,int));
 extern void func_ov002_0229ce5c(char *dst,int format,int text);
 int func_ov002_022726b4(void) {
     char message[256];

@@ -17,8 +17,7 @@ extern int func_ov002_021bc8c8(int self,int player,int slot);
 extern int func_ov002_021c1d28(int a,int b,int c);
 extern int func_ov002_021c38c4(int side,int index);
 extern int func_ov002_021c3ae4(int arg0,int arg1);
-/* Original call sites explicitly supply only two arguments. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_02247670(int *arr,int n,int target,int budget);
 int func_ov002_022470c4(Arg *arg,int side,int type,int slot) {
     int index;

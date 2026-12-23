@@ -2,7 +2,7 @@
 typedef struct { char pad[0xeb4]; unsigned int flags; } obj_02033718_t;
 typedef struct { int f0; unsigned char b4,b5,buf[15],b15,pad[2]; int f18; } Obj_02033d3c;
 typedef struct { int active; unsigned char state,mode,data[18],ctx[16]; } elem_02033d78_t;
-extern void *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern void *func_0203268c(void);
 extern int func_02033718(obj_02033718_t *, int, int);
 extern void func_02033828(int,int,int);

@@ -32,7 +32,7 @@ struct F02286f74_Self {
 
 extern int func_ov002_02280980(unsigned int bit);
 extern int func_ov002_021f162c(unsigned int bit);  /* helper2 takes this fn-ptr */
-extern int func_ov002_02257878(struct F02286f74_Self *self, int (*fnref)(unsigned int));
+extern int func_ov002_02257878(void *self, int (*fn)());
 
 int func_ov002_02286f74(struct F02286f74_Self *self) {
     if (func_ov002_02280980(self->f2.bit0) < 0) return 0;

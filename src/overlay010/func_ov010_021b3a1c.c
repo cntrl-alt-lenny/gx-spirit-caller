@@ -61,7 +61,7 @@ extern int func_0202adf8(int a0);
 extern void func_0202ae1c(int arg0);
 extern char *func_0202c93c(void);
 extern void func_ov010_021b534c(void);
-extern void func_ov010_021b72c0(void);
+extern int func_ov010_021b72c0(void);
 extern void func_ov010_021b2bf8(void);
 extern void func_ov010_021b32ac(int a, int b, int c);
 extern void func_ov010_021b5898(void);
@@ -69,11 +69,11 @@ extern void func_ov010_021b799c(void);
 extern void func_0208c884(u16 *reg, int value);
 extern void func_0208c940(void);
 extern int func_020b3870(int a, int b);
-extern void func_ov010_021b5c3c(void);
-extern void func_ov010_021b7d60(void);
+extern int func_ov010_021b5c3c(void);
+extern int func_ov010_021b7d60(void);
 extern void func_0207ec68(Sprites *s);
 extern void func_0207ed94(Sprites *s);
-extern int func_0207f05c(Sprites *s, u16 *p, u16 count);
+extern int func_0207f05c(Sprites *s, u16 *p, int count);
 extern u16 data_ov010_021b8db4[];
 extern int func_ov010_021b3168(u16 **out, int tile, int level);
 extern int func_ov010_021b5d88(void);
@@ -81,8 +81,8 @@ extern int func_ov010_021b7eac(void);
 extern int func_ov010_021b6514(void);
 extern int func_ov010_021b8514(void);
 extern void func_0202af40(void);
-extern void func_ov010_021b65e4(void);
-extern void func_ov010_021b8608(void);
+extern int func_ov010_021b65e4(void);
+extern int func_ov010_021b8608(void);
 extern void func_02001ba4(void);
 extern void func_02006918(void);
 extern int func_02000ef8(void);
@@ -90,7 +90,6 @@ extern void func_020057dc(void *arg);
 
 int func_ov010_021b3a1c(int mode) {
     u32 value;
-    u32 bg1;
     volatile u16 *bg;
     *(volatile u32 *)0x04000000 &= ~0x1f00;
     *(volatile u16 *)0x04000050 = 0;
@@ -110,7 +109,6 @@ int func_ov010_021b3a1c(int mode) {
     func_0208d8c0(0x30);
     func_0208d7ac(0x40);
     func_0208c8cc(1,0,0);
-    bg1 = 0x2210;
     bg = (volatile u16 *)0x04000008;
     value = bg[0];
     value &= 0x43;
@@ -118,7 +116,7 @@ int func_ov010_021b3a1c(int mode) {
     bg[0] = value;
     value = bg[1];
     value &= 0x43;
-    value |= bg1;
+    value |= 0x2210;
     bg[1] = value;
     value = bg[2];
     value &= 0x43;
@@ -168,15 +166,14 @@ int func_ov010_021b3c58(void) {
 }
 
 int func_ov010_021b3ce4(void) {
-    char *reg = (char *)0x04000000;
     View *view = &data_ov010_021b8d44;
     int ret = 0;
     int v;
-    *(int *)reg = (*(int *)reg & ~7936) | 6144;
-    *(unsigned short *)(reg + 8) = (*(unsigned short *)(reg + 8) & ~3) | 3;
-    *(unsigned short *)(reg + 10) = (*(unsigned short *)(reg + 10) & ~3) | 1;
-    *(unsigned short *)(reg + 12) = (*(unsigned short *)(reg + 12) & ~3) | 2;
-    *(unsigned short *)(reg + 14) = (*(unsigned short *)(reg + 14) & ~3) | 3;
+    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1800;
+    *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & ~3) | 3;
+    *(volatile u16 *)0x0400000a = (*(volatile u16 *)0x0400000a & ~3) | 1;
+    *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & ~3) | 2;
+    *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & ~3) | 3;
     func_0208c940();
     v = data_ov010_021b8d44.fade - 4096;
     data_ov010_021b8d44.fade = v;

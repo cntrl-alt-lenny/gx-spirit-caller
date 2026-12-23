@@ -8,8 +8,7 @@ extern void Task_InvokeLocked(void *);
 extern unsigned int func_0200974c(void);
 extern unsigned int func_0202b0e0(int);
 extern unsigned int func_0202b8a8(int);
-/* This caller passes the entire 32-bit pool entry, as in func_ov002_0227e7e8. */
-extern unsigned short func_0202b9b0(int key);
+extern int func_0202b9b0(int id);
 /* This caller supplies the card ID in r0 despite the existing void prototype. */
 extern unsigned char func_0202b9ec(int);
 extern int func_0202df78(int,int);

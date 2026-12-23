@@ -7,7 +7,7 @@ struct Ov002_022032f0Self {
     u16 _pad1 : 4;
 };
 
-extern int func_ov002_021bb90c(int bit0, int c);
+extern int func_ov002_021bb90c(int player, int id);
 
 int func_ov002_022032f0(void *arg0)
 {

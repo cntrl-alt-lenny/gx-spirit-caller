@@ -5,8 +5,8 @@ typedef struct {
     signed char state;
 } Obj;
 extern int func_0206d7c0(void *a0, int a1, int a2, int *a3, int a4);
-extern int func_0206d600(void *a0, int a1, int a2, int a3, int a4, int a5, int a6);
-int func_0206d854(Obj *a, int b, int c, int d, int e, int f) {
+extern int func_0206d600(Obj *a, char *buf, int len, int off, unsigned short port, int addr, int flags);
+int func_0206d854(Obj *a, char *b, int c, unsigned short d, int e, int f) {
     char *base = a->base;
     char *inner = *(char **)(base + 0x10c);
     int length = *(int *)(inner + 0x48);

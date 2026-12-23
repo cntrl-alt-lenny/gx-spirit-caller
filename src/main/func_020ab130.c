@@ -8,7 +8,7 @@ extern const String5 data_020c387c; /* "NAN(" */
 extern const String9 data_020c3881; /* "INFINITY" */
 extern float data_02102834;
 extern double data_0210283c;
-/* the definition takes no argument, but this caller passes the NaN text */
+/* nan(): the definition does not read the NaN text */
 extern double func_020a6cc8(const char *);
 extern double func_020b1188(Decimal *);
 extern double func_020b30e4(float);
@@ -145,7 +145,7 @@ double func_020ab130(int max, int (*read)(void *, int, int), void *ctx, int *con
             switch(hexstate) {
             case 1: {
                 hexptr=(u8 *)&hex;
-                *(hexptr+0)=0; *(hexptr+1)=0; *(hexptr+2)=0; *(hexptr+3)=0; *(hexptr+4)=0; *(hexptr+5)=0; *(hexptr+6)=0; *(hexptr+7)=0;
+                hexptr[0]=0; hexptr[1]=0; hexptr[2]=0; hexptr[3]=0; hexptr[4]=0; hexptr[5]=0; hexptr[6]=0; hexptr[7]=0;
                 maxdigits=14; hexdigits=0; hexindex=0; hexstate=2; c=NEXT();
                 break;
             }
@@ -199,6 +199,7 @@ double func_020ab130(int max, int (*read)(void *, int, int), void *ctx, int *con
                 break;
             case 0x100:
                 if(!CLASS(c,8)) state=0x800;
+                /* The original tests exponent here, not hexexponent. */
                 else { hexexponent=10*hexexponent+(c-'0'); if(exponent>32767) *overflow=1; c=NEXT(); }
                 break;
             }
@@ -220,7 +221,7 @@ double func_020ab130(int max, int (*read)(void *, int, int), void *ctx, int *con
         n=decimal.sig.length; p=decimal.sig.text+n;
         while(n--!=0 && *--p=='0') excess++;
         decimal.sig.length=n+1;
-        if(decimal.sig.length==0) decimal.sig.text[decimal.sig.length++]=48;
+        if(decimal.sig.length==0) decimal.sig.text[decimal.sig.length++]='0';
         exponent+=excess;
         if(exponent < -32768 || exponent > 32767) *overflow=1;
         if(*overflow) {

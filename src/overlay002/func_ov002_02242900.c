@@ -11,7 +11,7 @@ extern int func_ov002_022575c8(int a0, int a1, int a2);
 extern void func_ov002_0223dcc0(struct Self *self, int side, int slot);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern void func_ov002_021c4c9c(int side, int slot, int *out);
-extern int func_ov002_0226b298(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b298(int arg0, int arg1, int arg2);
 extern void func_ov002_021df780(int arg0, int arg1);
 int func_ov002_02242900(struct node *self) {
  int side, slot;

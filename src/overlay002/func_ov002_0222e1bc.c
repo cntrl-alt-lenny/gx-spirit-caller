@@ -4,7 +4,7 @@ typedef unsigned short u16;
 
 extern int func_ov002_0223df38(struct Ov002Self *self, int a, int b);
 extern int func_ov002_0225764c(struct Ov002Self *self, int a, int b);
-extern int func_ov002_021c84e0(int a, int b);
+extern int func_ov002_021c84e0(int player, int slot);
 extern void func_ov002_021e276c(int a, int f0, int b, int c);
 
 int func_ov002_0222e1bc(struct Ov002Self *self) {
