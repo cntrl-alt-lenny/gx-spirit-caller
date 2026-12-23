@@ -20929,3 +20929,34 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020b3168	main	52	default	factory	parked	7.1	asm-int	PROVISIONAL:inline-asm	factory-1223-L4	
 0x020b3168	main	52	legacy	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1223-L4	
 0x020b3168	main	52	legacy_sp3	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1223-L4	
+0x021d5004	ov004	296	default	factory	shipped	100	n/a		factory-1222-L5	
+0x021d5004	ov004	296	legacy	factory	parked	7.2	unknown	UNCLASSIFIED:unknown	factory-1222-L5	
+0x020858cc	main	192	default	factory	parked	0	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L5	
+0x020858cc	main	192	legacy	factory	parked	87.8	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L5	
+0x020858cc	main	192	legacy_sp3	factory	parked	91.7	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L5	
+0x0222742c	ov002	172	default	factory	shipped	100	n/a		factory-1222-L5	
+0x02249268	ov002	168	default	factory	shipped	100	n/a		factory-1222-L5	
+0x02253000	ov002	168	default	factory	shipped	100	n/a		factory-1222-L5	
+0x0224d0f8	ov002	164	default	factory	shipped	100	n/a		factory-1222-L5	
+0x02252a58	ov002	160	default	factory	shipped	100	n/a		factory-1222-L5	
+0x02250670	ov002	156	default	factory	shipped	100	n/a		factory-1222-L5	
+0x0224dafc	ov002	152	default	factory	shipped	100	n/a		factory-1222-L5	
+0x022025f4	ov002	140	default	factory	shipped	100	n/a		factory-1222-L5	
+0x02203e2c	ov002	136	default	factory	shipped	100	n/a		factory-1222-L5	
+0x0224c980	ov002	136	default	factory	shipped	100	n/a		factory-1222-L5	
+0x02252ca4	ov002	136	default	factory	shipped	100	n/a		factory-1222-L5	
+0x0224d8b4	ov002	132	default	factory	shipped	100	n/a		factory-1222-L5	
+0x021d43a0	ov004	124	default	factory	shipped	100	n/a		factory-1222-L5	
+0x021d43a0	ov004	124	legacy_sp3	factory	parked	19.4	unknown	UNCLASSIFIED:unknown	factory-1222-L5	
+0x020577d8	main	108	legacy_sp3	factory	shipped	100	n/a		factory-1222-L5	
+0x020577d8	main	108	default	factory	parked	7.4	unknown	UNCLASSIFIED:unknown	factory-1222-L5	
+0x0208fd90	main	96	legacy	factory	shipped	100	n/a		factory-1222-L5	
+0x0208fd90	main	96	legacy_sp3	factory	parked	29.2	unknown	UNCLASSIFIED:unknown	factory-1222-L5	
+0x0208fd90	main	96	default	factory	parked	29.2	unknown	UNCLASSIFIED:unknown	factory-1222-L5	
+0x020b03fc	main	76	default	factory	parked	95	structural	PROVISIONAL:structural	factory-1223-L5	
+0x020b03fc	main	76	legacy	factory	parked	55	structural	PROVISIONAL:structural	factory-1223-L5	
+0x020b03fc	main	76	legacy_sp3	factory	parked	55	structural	PROVISIONAL:structural	factory-1223-L5	
+0x0208df60	main	52	legacy	factory	shipped	100	n/a		factory-1223-L5	
+0x020908c0	main	48	default	factory	parked	8.3	asm-int	PROVISIONAL:inline-asm	factory-1223-L5	
+0x020908c0	main	48	legacy	factory	parked	8.3	asm-int	PROVISIONAL:inline-asm	factory-1223-L5	
+0x020908c0	main	48	legacy_sp3	factory	parked	8.3	asm-int	PROVISIONAL:inline-asm	factory-1223-L5	
