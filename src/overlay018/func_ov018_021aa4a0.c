@@ -100,7 +100,7 @@ extern int func_0201ed74(int a, int b);
 extern int func_0201edac(int *out, int cfg);
 extern int func_0201ede4(int *out, int cfg);
 extern int func_0202adf8(int a0);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_02036590(u32,int);
 extern int func_02037208(int,int,int,int);
 extern int func_020373cc(int,int,int,int);
@@ -731,9 +731,9 @@ int func_ov018_021ab694(void) {
             a=func_0208df60();b=func_0208e220();Fill32(0,(void *)a,0x8000);
             *(volatile u16 *)0x04000008=(*(volatile u16 *)0x04000008&0x43)|0x1c00;
             func_02001d0c(&data_02102c90,0x1e,0x18);func_02001d68(getLanguage());
-            func_02001c98(0xf,1);c=func_0202c0c0(0x323);
+            func_02001c98(0xf,1);c=(int)func_0202c0c0(0x323);
             func_02005088(&data_02102c90,c,a+0x20,(0xf0-func_020054a4(c,0xe))>>1,4,0xe);
-            func_02001c98(0xe,1);c=func_0202c0c0(0x322);func_02004f58(&data_02102c90,c,a+0x20,1,0x21,0xc);
+            func_02001c98(0xe,1);c=(int)func_0202c0c0(0x322);func_02004f58(&data_02102c90,c,a+0x20,1,0x21,0xc);
             func_02001e40(&data_02102c90,&x,&y);a=((0xc0-y)>>1)/8;Fill32(0,(void *)b,a<<6);
             tile=(u16 *)b + a*32;c=1;
             for(y=a;y<a+4;y++) { *tile++=0xf000;for(x=1;x<0x1f;x++) *tile++=c++|0xf000;*tile++=0xf000; }
@@ -753,7 +753,7 @@ int func_ov018_021ab694(void) {
         if(base->time==0) {
             int chars=func_0208df60();u16 *map=(u16 *)func_0208e220();Fill32(0,map,0x800);Fill32(0,(void *)chars,0x8000);
             func_02001d0c(&data_02102c90,0x20,0x18);func_02001d68(getLanguage());func_02001c98(0xe,1);
-            c=func_0202c0c0(0x2d);i=func_020054a4(c,0xe);if(i<0x100) i=(0x100-i)>>1;else i=8;
+            c=(int)func_0202c0c0(0x2d);i=func_020054a4(c,0xe);if(i<0x100) i=(0x100-i)>>1;else i=8;
             func_02004f58(&data_02102c90,c,chars+0x20,i,0x5a,0xe);
             int column, row, index=1;
             for(row=0;row<24;row++) for(column=0;column<32;column++) { *map++=index|0xe000; index++; }

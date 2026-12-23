@@ -9,7 +9,6 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int func_ov002_021c1e44(Card021c1e44 *, int, int);
 extern int func_ov002_021c8940(int player, int slot);
-/* Original calls only set r0-r1; wrapper forwards unused incoming r3. */
 extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021b9ecc(int, int);
 extern int func_ov002_021b90a8(int, int);
