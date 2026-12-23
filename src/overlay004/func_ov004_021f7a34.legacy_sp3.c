@@ -40,22 +40,8 @@ typedef struct {
     u16 linkLevel[16];
 } ScanResult;
 
-typedef struct {
-    u8 name[0x20];
-    u8 bssid[6];
-    u16 linkLevel;
-    u8 security;
-} AccessPoint;
-
-typedef struct {
-    u8 wirelessWork[0xf00];
-    u8 scanBuf[0x400];
-    AccessPoint found[20];
-} SearchWork;
-
 extern u8 data_ov004_02209888[];
 extern u8 data_ov004_0220988c[];
-extern SearchWork *data_ov004_02293c2c;
 
 extern void func_020928cc(void *start, u32 size);
 extern ElementList func_0209e19c(BssInfo *input);

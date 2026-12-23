@@ -4,13 +4,15 @@ extern const Point data_ov004_02209968;
 extern const u8 data_ov004_02209974[];
 extern const u8 data_ov004_0220998c[][2];
 extern const Point data_ov004_022099dc[];
+/* Two labels in one table of sizes: 022099f4 is the width of a layout and
+ * 022099f6, read through .x, its height. */
 extern const Point data_ov004_022099f4[];
 extern const Point data_ov004_022099f6[];
 extern const Point data_ov004_02209a0c[][2];
 extern void func_ov004_021fa2c8(void *sprite, int y);
 extern void func_ov004_021fe224(void *sprite, int index, int x, int y);
 extern void func_ov004_021ff544(int left, int top, int right, int bottom, Rect *out);
-extern void func_ov004_021ff6d4(int screen, int window, Rect *rect);
+extern void func_ov004_021ff6d4(int screen, int window, const Rect *rect);
 
 void func_ov004_021fa354(int y) {
     int i;

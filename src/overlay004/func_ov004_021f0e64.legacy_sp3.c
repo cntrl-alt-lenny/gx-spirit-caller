@@ -13,6 +13,8 @@ static inline void SetSpritePosition(Sprite *sprite, int x, int y) {
     sprite->attr01 = (sprite->attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
 }
 
+/* The callers read into signed variables, hence the casts there; without them the
+ * compiled code comes out shorter than the original. */
 static inline void GetSpritePosition(const Sprite *sprite, u32 *x, u32 *y) {
     *x = (sprite->attr01 & 0x01ff0000) >> 16;
     *y = sprite->attr01 & 0xff;

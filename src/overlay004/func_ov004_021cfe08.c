@@ -7,7 +7,7 @@ typedef struct { char pad[0x18]; unsigned char f_18; } state_020853dc_t;
 typedef struct { char pad[0xc]; u16 h_c; } state_chain_t;
 extern int func_0208cf58(void),func_0208cf44(void),func_0208cf20(void),func_0208cefc(void),func_0208cee8(void),func_0208ced4(void);
 extern void func_0208da2c(int);
-extern void func_0208d7ac(u16),func_0208d4f0(u16),func_0208d3fc(u16);
+extern void func_0208d7ac(int),func_0208d4f0(int),func_0208d3fc(int);
 extern void func_0208c8cc(u32,u32,u32);
 extern void func_0208e5ec(int,int,short,int,int);
 extern void func_0207deb0(Object *,int,int);

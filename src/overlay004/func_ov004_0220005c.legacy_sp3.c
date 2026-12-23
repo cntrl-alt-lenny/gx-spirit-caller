@@ -3,7 +3,6 @@
 extern void func_0209a000(void);
 extern void func_02099c38(int mask);
 extern unsigned int func_02099c24(unsigned int arg);
-extern int data_ov004_02293c94;
 
 void func_ov004_0220005c(void) {
     do {

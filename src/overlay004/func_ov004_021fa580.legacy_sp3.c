@@ -5,6 +5,8 @@
 
 extern const u8 data_ov004_02209974[];
 extern const u8 data_ov004_0220998c[][2];
+/* Two labels in one table of byte pairs: 02209998 is the button for key 1 and
+ * 02209999 the one for key 2. */
 extern s8 data_ov004_02209998[][2];
 extern s8 data_ov004_02209999[][2];
 extern const Point data_ov004_022099b0[];

@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 extern u16 data_021a6304[];
 extern void func_0208dce4(int mask);
-void func_0208d8c0(u16 v)
+void func_0208d8c0(int v)
 {
     data_021a6304[0] = ~v & (data_021a6304[0] | data_021a6304[2]);
     data_021a6304[2] = v;

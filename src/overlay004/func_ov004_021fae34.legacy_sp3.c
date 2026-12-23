@@ -4,28 +4,6 @@
 #include "ov004_wifi.h"
 
 typedef struct {
-    u8 user[0x16];
-    u8 macAddress[6];
-    u16 playerNo;
-} ChildInfo;
-
-typedef struct {
-    u16 state;
-    u16 connectBmp;
-    u16 requestBmp;
-    u16 entryBmp;
-    u16 downloadBmp;
-    u16 bootableBmp;
-    u16 rebootBmp;
-    ChildInfo child[1];
-    u8 segmentBuffer[0x10000];
-    u8 unk_1002c[0x14];
-    u8 commWork[0xb100];
-    void *commWorkPtr;
-    void *segmentPtr;
-} ParentWork;
-
-typedef struct {
     u8 unk_0[0xa];
     u8 macAddress[6];
 } ConnectInfo;
@@ -33,8 +11,6 @@ typedef struct {
 typedef struct {
     u16 errcode;
 } ErrorInfo;
-
-extern ParentWork *data_ov004_02293c48;
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int mask);

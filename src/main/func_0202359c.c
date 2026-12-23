@@ -17,11 +17,11 @@ extern void func_0208c8cc(u32 a,u32 b,u32 c);
 extern int func_0208cc90(void);
 extern void func_0208cfa4(int);
 extern void func_0208d030(int);
-extern void func_0208d0bc(u16 v);
-extern void func_0208d138(u16 v);
+extern void func_0208d0bc(int v);
+extern void func_0208d138(int v);
 extern void func_0208d1e4(int a0);
-extern void func_0208d3fc(u16 v);
-extern void func_0208d4f0(u16 v);
+extern void func_0208d3fc(int v);
+extern void func_0208d4f0(int v);
 extern void func_0208da2c(int);
 extern void func_02094504(int,int,int);
 int func_0202359c(Obj *o) {

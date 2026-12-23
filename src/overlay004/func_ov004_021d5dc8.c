@@ -19,7 +19,7 @@ extern void func_0200197c(int,int,int);
 extern void func_02001d68(int);
 extern int func_0202adf8(int);
 extern void func_ov004_021ca4f8(void);
-extern void func_0208d138(u16),func_0208d0bc(u16),func_0208d030(int),func_0208cfa4(int);
+extern void func_0208d138(int),func_0208d0bc(int),func_0208d030(int),func_0208cfa4(int);
 extern void func_0208c8b0(u32);
 extern void func_0201d5c0(int,int);
 extern void func_0208c940(void),func_0201e7e0(void);

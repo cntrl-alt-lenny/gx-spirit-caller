@@ -4,36 +4,11 @@
 
 #include "ov004_wifi.h"
 
-typedef struct {
-    short x, y;
-    u16 touch, extra;
-} Touch;
-
-typedef struct {
-    u16 x;
-    u16 y;
-} TouchPoint;
-
-typedef struct {
-    Touch samples[5];
-    TouchPoint point;
-    TouchPoint lastPoint;
-    u16 keyHeld;
-    u16 keyDown;
-    u16 keyRepeat;
-    u16 keyUp;
-    u8 penHeld : 1;
-    u8 penDown : 1;
-    u8 penRepeat : 1;
-    u8 penUp : 1;
-} InputWork;
-
 extern u8 data_ov004_02293c90;
-extern InputWork *data_ov004_02293c94;
 
 extern void func_02099c50(Touch *dst, const Touch *src);
 extern unsigned int func_02099ff0(void);
-extern void func_ov004_021ff55c(u16 x, u16 y, TouchPoint *point);
+extern void func_ov004_021ff55c(u16 x, u16 y, Point *point);
 
 void func_ov004_021ffd94(void) {
     Touch touch;

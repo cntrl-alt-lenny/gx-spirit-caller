@@ -252,7 +252,246 @@ typedef struct {
     int unk_ac8;
 } ShareWork;
 
+typedef struct {
+    u32 low : 4;
+    u32 flags : 28;
+} WifiOptions;
+
+/* What one screen tells the next one. */
+typedef struct {
+    int unk_00;
+    int unk_04;
+    int unk_08;
+    int unk_0c;
+} ScreenArgs;
+
+typedef struct {
+    u8 unk_00000[0x1e280];
+    char unk_1e280[0x18];
+    int unk_1e298;
+} Work02293b54;
+
+typedef struct {
+    u8 unk_00[0x60];
+    void *pool;
+} Work02293b50;
+
+/* The screen where a name is typed. */
+typedef struct {
+    struct BgText *background;
+    Sprite *cursor;
+    u8 name[33];
+    u8 length;
+} NameEntry;
+
+/* A palette copy that a task carries out. */
+typedef struct {
+    const void *src;
+    void *dst;
+} PaletteCopy;
+
+/* What the wireless library passes to its callbacks; scans get a longer one. */
+typedef struct Callback {
+    u16 apiid;
+    u16 errcode;
+} Callback;
+
+typedef struct ScanCallback ScanCallback;
+
+/* The settings of a wireless scan. */
+typedef struct {
+    u8 id[8];
+    u8 unk_08;
+    u8 searching;
+    u8 unk_0a[2];
+    u16 nickname[10];
+} NetworkName;
+
+typedef struct {
+    void *scanBuf;
+    u16 scanBufSize;
+    u16 channelList;
+    u16 maxChannelTime;
+    u8 bssid[6];
+    u16 scanType;
+    u16 nameLength;
+    NetworkName name;
+    u16 nameMatchLength;
+    u16 unk_36[7];
+} ScanParam;
+
+/* Searching for access points. */
+typedef struct {
+    u8 name[0x20];
+    u8 bssid[6];
+    u16 linkLevel;
+    u8 security;
+} AccessPoint;
+
+typedef struct {
+    u8 wirelessWork[0xf00];
+    u8 scanBuf[0x400];
+    AccessPoint found[20];
+    ScanParam scan;
+} AccessPointSearch;
+
+/* Searching for another console. */
+typedef struct {
+    u16 state;
+    u16 unk_02[0x3df];
+} WirelessStatus;
+
+typedef struct {
+    u8 bssid[6];
+    u8 searching;
+} FoundParent;
+
+typedef struct {
+    u8 wirelessWork[0xf00];
+    u8 scanBuf[0x400];
+    FoundParent found[16];
+    void (*callback)(int result);
+    ScanParam scan;
+    WirelessStatus status;
+    unsigned long long startTime;
+    void *task;
+    u8 endState;
+    u8 pending;
+    u8 timedOut;
+    u8 unk_1b87[0x19];
+} ParentSearch;
+
+/* Sending the program to other consoles (the parent's side). */
+typedef struct {
+    u8 user[0x16];
+    u8 macAddress[6];
+    u16 playerNo;
+} ChildInfo;
+
+typedef struct {
+    u16 state;
+    u16 connectBmp;
+    u16 requestBmp;
+    u16 entryBmp;
+    u16 downloadBmp;
+    u16 bootableBmp;
+    u16 rebootBmp;
+    ChildInfo child[1];
+    u8 segmentBuffer[0x10000];
+    u8 unk_1002c[0x14];
+    u8 commWork[0xb100];
+    void *commWorkPtr;
+    void *segmentPtr;
+} ParentWork;
+
+/* Screen fades, one per 2D engine. */
+typedef struct {
+    u8 unk_00[9];
+    u8 active;
+    u8 unk_0a[2];
+} Fade;
+
+typedef struct {
+    Fade fades[2];
+} FadeWork;
+
+/* Text. A BgText covers BG0 of one 2D engine. */
+typedef struct {
+    void *resource;
+    u32 unk4;
+    u16 unk8;
+} Font;
+
+typedef struct CharCanvas {
+    u8 *charBase;
+    int width;
+    int height;
+    u32 bpp;
+    u32 param;
+    void *drawGlyph;
+    void (*clear)(struct CharCanvas *canvas, int color);
+    void *clearArea;
+} CharCanvas;
+
+typedef struct TextCanvas {
+    CharCanvas *canvas;
+    Font *font;
+    int hSpace;
+    int vSpace;
+} TextCanvas;
+
+typedef struct BgText {
+    CharCanvas canvas;
+    TextCanvas text;
+    void *chars;
+    void *task;
+} BgText;
+
+typedef struct {
+    Font fonts[2];
+    u8 objText[0x700];
+    BgText bgText[2];
+    void *objPool;
+    void *fontFiles[2];
+    u8 dirty[2];
+} TextWork;
+
+/* Keys and stylus. */
+typedef struct {
+    short x, y;
+    u16 touch, extra;
+} Touch;
+
+typedef struct {
+    Touch samples[5];
+    Point point;
+    Point lastPoint;
+    u16 keyHeld;
+    u16 keyDown;
+    u16 keyRepeat;
+    u16 keyUp;
+    u8 penHeld : 1;
+    u8 penDown : 1;
+    u8 penRepeat : 1;
+    u8 penUp : 1;
+} InputWork;
+
+/* The copy of sprite memory of both 2D engines. */
+typedef struct {
+    u8 bytes[8];
+} ObjEntry;
+
+typedef struct {
+    ObjEntry entries[2][128];
+    u8 unk_800[8];
+    void *task;
+} ObjBuffer;
+
+typedef struct {
+    u8 unk_00[4];
+    void *pool;
+    u8 unk_08[0x30];
+    u8 unk_38;
+    u8 unk_39[7];
+} TaskList;
+
 extern PanelWork *data_ov004_02293ac8;
+extern void *data_ov004_02293b10;
+extern void *data_ov004_02293b14;
+extern WifiOptions data_ov004_02293b38;
+extern ScreenArgs data_ov004_02293b40;
+extern Work02293b50 *data_ov004_02293b50;
+extern Work02293b54 *data_ov004_02293b54;
+extern NameEntry *data_ov004_02293bb8;
+extern PaletteCopy data_ov004_02293c20;
+extern AccessPointSearch *data_ov004_02293c2c;
+extern ParentSearch *data_ov004_02293c40;
+extern ParentWork *data_ov004_02293c48;
+extern FadeWork *data_ov004_02293c80;
+extern TextWork *data_ov004_02293c84;
+extern InputWork *data_ov004_02293c94;
+extern ObjBuffer *data_ov004_02293cb0;
+extern TaskList *data_ov004_02293cec;
 extern Keyboard *data_ov004_02293b1c;
 extern NumberPad *data_ov004_02293b20;
 extern NetworkList *data_ov004_02293bb4;
@@ -295,7 +534,7 @@ extern void func_ov004_021e7958(void (*callback)(void));
 extern void func_ov004_021f78b0(void);
 extern void func_ov004_021f7fa4(const u8 *src, u8 *dst);
 extern ConnectionSettings *func_ov004_021f8b00(void);
-extern int func_ov004_021f8b84(void);
+extern void func_ov004_021f8b84(void);
 extern int func_ov004_021f8be8(int sound);
 extern int func_ov004_021fa81c(void);
 extern int func_ov004_021fa838(void);
@@ -304,7 +543,7 @@ extern void func_ov004_021fae20(u16 value);
 extern int func_ov004_021fc2ac(void);
 extern void func_ov004_021fcc10(int value);
 extern void func_ov004_021fcc30(int state);
-extern void func_ov004_021fdd38(void *block, ...);
+extern void func_ov004_021fdd38(void *block);
 extern void *func_ov004_021fdd74(const char *path, u32 *size, int align);
 extern void func_ov004_021fe96c(void *pool, void *item);
 extern int func_ov004_021feaa8(int value);

@@ -1,5 +1,5 @@
-typedef struct { unsigned short pad0,state,pad4,pad6,kind,mask,padc,count; char *items[16]; unsigned short ids[16]; } Event;
-typedef struct { int f0; unsigned short f4,f6,f8; unsigned char bytes[6]; unsigned short mode,len; unsigned char data[32]; unsigned short extra; } Msg;
+typedef struct { unsigned short pad0,state,pad4,pad6,kind,mask,padc,count; char *items[16]; unsigned short ids[16]; } ScanCallback;
+typedef struct { int f0; unsigned short f4,f6,f8; unsigned char bytes[6]; unsigned short mode,len; unsigned char data[32]; unsigned short extra; } ScanParam;
 extern void *data_021a088c;
 extern int func_02079e4c(unsigned int x);
 extern int OsCountZeroBits(unsigned int x);
@@ -12,11 +12,11 @@ extern unsigned short func_0207b18c(int x);
 extern void func_0207c698(char *a,int b);
 extern void func_020928cc(void *p,unsigned int size);
 extern int func_0209eb00(int a0);
-extern int func_0209eb48(int a0,Msg *msg);
+extern int func_0209eb48(void (*callback)(ScanCallback *), ScanParam *msg);
 extern long long _u32_div_f(unsigned int a,unsigned int b);
 #define G(off) (*(int *)((char *)data_021a088c + off))
 #define H(off) (*(unsigned short *)((char *)data_021a088c + off))
-void func_0207a868(Event *self) {
+void func_0207a868(ScanCallback *self) {
  int result=20;
  int i;
  unsigned int n;
@@ -42,7 +42,7 @@ void func_0207a868(Event *self) {
    H(0x228e)=(1<<func_0207b18c((unsigned short)(32-OsCountZeroBits(self->mask))))>>1;
    func_020928cc((void *)G(0x2288),H(0x228c));
    G(0x2284)++;
-   result=func_0209eb48((int)func_0207a868,(Msg *)((char *)data_021a088c+0x2288));
+   result=func_0209eb48(func_0207a868,(ScanParam *)((char *)data_021a088c+0x2288));
    break;
   case 7: result=func_0209eb00((int)func_0207a7d4); break;
   case 13: func_0207af28(); return;

@@ -28,9 +28,6 @@ extern int func_0208cc7c(void);
 extern int func_0208cc68(void);
 extern void func_ov004_022007b8(void);
 
-/* The bank setters are defined with a u16 parameter, but this caller passes
- * the whole saved word without narrowing it, so they are declared with int
- * here, as in func_0208f1c4 and func_0208f38c. */
 extern void func_0208da2c(int v);
 extern void func_0208d8c0(int v);
 extern void func_0208d7ac(int v);

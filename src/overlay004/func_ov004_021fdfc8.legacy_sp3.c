@@ -36,20 +36,19 @@ extern const char data_ov004_0220b4d0[];
 
 extern int OS_SPrintf(char *buf, const char *fmt, ...);
 extern int func_02090868(void);
-extern void func_02097238(Archive *archive, int proc, int flags);
+extern void func_02097238(Archive *archive, int (*proc)(void *archive, int command), u32 flags);
 extern unsigned func_020973fc(Archive *archive, void *p, unsigned limit);
 extern int func_020975f0(Archive *archive, int base, int fat, int fatSize, int fnt, int fntSize, void *read, void *write);
 extern int func_02097700(Archive *archive, int name, int length);
 extern void func_02097810(Archive *archive);
 extern int func_02097dc4(int name);
-/* Called with three arguments: the thunk ignores its fourth parameter. */
-extern int func_02097f10();
+extern int func_02097f10(void *file, void *dst, int length);
 extern int func_02097ff0(File *file);
 extern int func_02098038(void *file, const char *name);
 extern void func_02098388(File *file);
 extern int func_ov004_021fde68(void);
 extern int func_ov004_021fde80(Archive *archive, void *dst, u32 offset, u32 size);
-extern int func_ov004_021fdec4(Archive *archive, int command);
+extern int func_ov004_021fdec4(void *archive, int command);
 extern void *func_ov004_021fe9f0(int count, void *items, int size);
 
 void func_ov004_021fdfc8(void) {
@@ -77,7 +76,7 @@ void func_ov004_021fdfc8(void) {
     if (!func_02097700(&data_ov004_02293c70->archive, (int)data_ov004_02209a34, 3)) {
         func_02093bfc();
     }
-    func_02097238(&data_ov004_02293c70->archive, (int)func_ov004_021fdec4, 0x602);
+    func_02097238(&data_ov004_02293c70->archive, func_ov004_021fdec4, 0x602);
     if (!func_020975f0(&data_ov004_02293c70->archive, base, fat.offset, fat.length,
                        fnt.offset, fnt.length, func_ov004_021fde80, func_ov004_021fde68)) {
         func_02093bfc();

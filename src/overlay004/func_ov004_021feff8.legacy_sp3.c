@@ -1,15 +1,7 @@
-typedef struct {
-    unsigned char pad0[0x38];
-} Entry;
+#include "ov004_wifi.h"
 
-typedef struct {
-    unsigned char pad0[0x718];
-    Entry entries[1];
-} Work;
-
-extern Work *data_ov004_02293c84;
-extern void func_ov004_021ff024(Entry *e);
+extern void func_ov004_021ff024(BgText *text);
 
 void func_ov004_021feff8(int which) {
-    func_ov004_021ff024(&data_ov004_02293c84->entries[which]);
+    func_ov004_021ff024(&data_ov004_02293c84->bgText[which]);
 }

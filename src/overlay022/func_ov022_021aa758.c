@@ -27,14 +27,14 @@ extern void func_02001a34(int);
 extern void func_0207f884(int *);
 extern void func_0207f85c(int *);
 extern void func_0208da2c(int);
-extern void func_0208d8c0(u16);
-extern void func_0208d7ac(u16);
+extern void func_0208d8c0(int);
+extern void func_0208d7ac(int);
 extern void func_0208c8cc(u32,u32,u32);
 extern void func_02005bfc(int);
 extern void func_0207f420(void);
 extern int func_0207f138(void *,u16,u16,int);
-extern void func_0208d138(u16);
-extern void func_0208d030(u16);
+extern void func_0208d138(int);
+extern void func_0208d030(int);
 extern void func_02005800(void (*callback)(void));
 extern void func_ov022_021aa4a0(void);
 #define R16(a) (*(volatile u16 *)(a))

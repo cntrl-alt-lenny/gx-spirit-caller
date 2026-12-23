@@ -1,14 +1,6 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    void *background;
-    Sprite *cursor;
-    u8 name[33];
-    u8 length;
-} NameEntry;
-
 extern const u8 data_ov004_02209540[2];
-extern NameEntry *data_ov004_02293bb8;
 extern int func_ov004_021e3834(int, int, int);
 extern void func_ov004_021e3ac0(int);
 extern void func_ov004_021e78e0(int *, int *);

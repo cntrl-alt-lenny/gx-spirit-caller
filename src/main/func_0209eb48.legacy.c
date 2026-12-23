@@ -5,7 +5,7 @@ typedef struct {
     unsigned short mode, len;
     unsigned char data[32];
     unsigned short extra;
-} Msg;
+} ScanParam;
 typedef struct {
     unsigned short type, f2;
     int f4;
@@ -15,11 +15,12 @@ typedef struct {
     unsigned char data[32];
     unsigned short extra;
 } Packet;
+typedef struct ScanCallback ScanCallback;
 extern int func_0209db88(int count, ...);
 extern int func_0209dcb8(int a0, int a1);
 extern void func_0209de5c(int idx, int b);
 extern void func_02094688(const void *src, void *dst, unsigned int len);
-int func_0209eb48(int a0, Msg *msg) {
+int func_0209eb48(void (*callback)(ScanCallback *), ScanParam *msg) {
     Packet pkt;
     int rc = func_0209db88(3, 2, 3, 5);
     if (rc != 0) return rc;
@@ -31,7 +32,7 @@ int func_0209eb48(int a0, Msg *msg) {
     if ((unsigned short)(msg->mode + 0xfffe) <= 1) {
         if (msg->extra > 0x20) return 6;
     }
-    func_0209de5c(0x26, a0);
+    func_0209de5c(0x26, (int)callback);
     pkt.type = 0x26;
     pkt.f2 = msg->f6;
     pkt.f4 = msg->f0;

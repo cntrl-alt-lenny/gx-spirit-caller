@@ -8,54 +8,15 @@
 #define REG_G2S_BG0CNT (*(volatile u16 *)0x04001008)
 
 typedef struct {
-    void *resource;
-    u32 unk4;
-    u16 unk8;
-} Font;
-
-typedef struct CharCanvas {
-    u8 *charBase;
-    int width;
-    int height;
-    u32 bpp;
-    u32 param;
-    void *drawGlyph;
-    void (*clear)(struct CharCanvas *canvas, int color);
-    void *clearArea;
-} CharCanvas;
-
-typedef struct {
-    CharCanvas *canvas;
-    Font *font;
-    int hSpace;
-    int vSpace;
-} TextCanvas;
-
-typedef struct BgText {
-    CharCanvas canvas;
-    TextCanvas text;
-    void *chars;
-    void *task;
-} BgText;
-
-typedef struct {
-    Font fonts[2];
-    u8 objText[0x700];
-    BgText bgText[2];
-    void *objPool;
-    void *fontFiles[2];
-    u8 dirty[2];
-} TextWork;
-
-typedef struct {
     u16 width;
     u16 height;
 } BgSize;
 
 extern const u16 data_ov004_02209a44[];
+/* Two labels in one table of sizes: 02209a48 is the width of an engine's
+ * canvas and 02209a4a its height. */
 extern const BgSize data_ov004_02209a48[];
 extern const u16 data_ov004_02209a4a[][2];
-extern TextWork *data_ov004_02293c84;
 
 extern void func_02080670(u16 *base, int w, int h, int x0, int y0, int n, int idx, int pal);
 extern void func_020807b8(CharCanvas *canvas, void *chars, int w, int h, int bpp);

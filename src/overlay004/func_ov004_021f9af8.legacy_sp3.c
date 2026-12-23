@@ -14,28 +14,16 @@ typedef struct {
     ScanDescriptor *descriptors[16];
 } ScanResults;
 
-typedef struct {
-    u8 bssid[6];
-    u8 active;
-} AccessPoint;
-
-typedef struct {
-    u8 unused00[0x1300];
-    AccessPoint points[16];
-    void (*callback)(int);
-} SearchWork;
-
 extern u8 data_ov004_02209910[];
 extern u8 data_ov004_02209918[];
-extern SearchWork *data_ov004_02293c40;
 extern void func_020928cc(void *addr, unsigned int size);
 extern int func_020a7440(unsigned char *p0, unsigned char *p1, int count);
 
 void func_ov004_021f9af8(ScanResults *results) {
     ScanDescriptor *desc;
     int i, j;
-    AccessPoint *point;
-    SearchWork *ctx;
+    FoundParent *point;
+    ParentSearch *ctx;
 
     for (i = 0; i < results->count; i++) {
         desc = results->descriptors[i];
@@ -45,11 +33,12 @@ void func_ov004_021f9af8(ScanResults *results) {
         }
 
         j = 0;
-        point = data_ov004_02293c40->points;
+        point = data_ov004_02293c40->found;
         ctx = data_ov004_02293c40;
+        /* A plainer loop without ctx and point compiled to longer code. */
         for (;;) {
             if (func_020a7440(desc->bssid, point->bssid, 6) == 0) {
-                if (ctx->points[j].active == 0 && (desc->ssid[9] & 1)) {
+                if (ctx->found[j].searching == 0 && (desc->ssid[9] & 1)) {
                     if (ctx->callback != 0) {
                         ctx->callback(1);
                     }
@@ -62,9 +51,9 @@ void func_ov004_021f9af8(ScanResults *results) {
                 continue;
             }
             for (j = 0; j < 16; j++) {
-                if (func_020a7440(ctx->points[j].bssid, data_ov004_02209910, 6) == 0) {
-                    func_02094688(desc->bssid, ctx->points[j].bssid, 6);
-                    data_ov004_02293c40->points[j].active = (desc->ssid[9] & 1) ? 1 : 0;
+                if (func_020a7440(ctx->found[j].bssid, data_ov004_02209910, 6) == 0) {
+                    func_02094688(desc->bssid, ctx->found[j].bssid, 6);
+                    data_ov004_02293c40->found[j].searching = (desc->ssid[9] & 1) ? 1 : 0;
                     break;
                 }
             }

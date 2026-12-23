@@ -12,7 +12,7 @@ typedef struct {
 } Self;
 extern void func_02098388(Obj_t *obj);
 extern int func_02098104(int *self, int a1, int a2, int a3, int a4);
-extern int func_02097f10();
+extern int func_02097f10(void *file, void *dst, int length);
 extern int func_02097ff0(int *self);
 extern int func_02098088(Self *self, Pair p);
 extern void func_02098c70(Pair *out, int *info);
@@ -29,7 +29,7 @@ int func_02098b60(int *out, int mode, unsigned int index, int ctx,
     if (offset >= size) return 0;
     func_02098388((Obj_t *)io);
     if (func_02098104(io, ctx, base + offset, base + size, -1) == 0) return 0;
-    if (func_02097f10((int)io, (int)out, 0x20) != 0x20) {
+    if (func_02097f10(io, out, 0x20) != 0x20) {
         func_02097ff0(io);
         return 0;
     }

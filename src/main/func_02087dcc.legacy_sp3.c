@@ -7,10 +7,10 @@
  *     bl func_02095180(p[60])
  *     add sp, sp, #4; ldmfd sp!, {pc}
  */
-extern void func_02095180(unsigned char x);
+extern void func_02095180(int player, unsigned int trackMask, int pitch);
 
-void func_02087dcc(unsigned char **pp) {
-    unsigned char *p = *pp;
+void func_02087dcc(void **handle, unsigned int trackMask, int pitch) {
+    unsigned char *p = *handle;
     if (p == 0) return;
-    func_02095180(p[60]);
+    func_02095180(p[60], trackMask, pitch);
 }
