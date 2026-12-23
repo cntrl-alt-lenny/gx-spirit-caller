@@ -1,6 +1,6 @@
-; Cluster A EUR ov002 module (cm-restock-carve-15). Full module: all 141 symbols (matches USA/JPN's brief-169 file exactly).
+; Cluster A EUR ov002 module (cm-restock-carve-15). Fragment 1 of 2.
 ; mwasmarm syntax + dsd LCF auto-routing per brief 116/169.
-; 141 .bss symbols.
+; 125 .bss symbols, range 0x022cd300..0x022d11bc.
 
         .bss
 
@@ -379,51 +379,3 @@ data_ov002_022d100c:
         .global data_ov002_022d1014
 data_ov002_022d1014:
         .space 0x1a8
-        .global data_ov002_022d11bc
-data_ov002_022d11bc:
-        .space 0x244
-        .global data_ov002_022d1400
-data_ov002_022d1400:
-        .space 0x10
-        .global data_ov002_022d1410
-data_ov002_022d1410:
-        .space 0x280
-        .global data_ov002_022d1690
-data_ov002_022d1690:
-        .space 0x160
-        .global data_ov002_022d17f0
-data_ov002_022d17f0:
-        .space 0x120
-        .global data_ov002_022d1910
-data_ov002_022d1910:
-        .space 0x6f
-        .global data_ov002_022d197f
-data_ov002_022d197f:
-        .space 0xc9
-        .global data_ov002_022d1a48
-data_ov002_022d1a48:
-        .space 0x54
-        .global data_ov002_022d1a9c
-data_ov002_022d1a9c:
-        .space 0x48
-        .global data_ov002_022d1ae4
-data_ov002_022d1ae4:
-        .space 0x14
-        .global data_ov002_022d1af8
-data_ov002_022d1af8:
-        .space 0x6c
-        .global data_ov002_022d1b64
-data_ov002_022d1b64:
-        .space 0xc
-        .global data_ov002_022d1b70
-data_ov002_022d1b70:
-        .space 0xc
-        .global data_ov002_022d1b7c
-data_ov002_022d1b7c:
-        .space 0xd74
-        .global data_ov002_022d28f0
-data_ov002_022d28f0:
-        .space 0xc
-        .global data_ov002_022d28fc
-data_ov002_022d28fc:
-        .space 0x84

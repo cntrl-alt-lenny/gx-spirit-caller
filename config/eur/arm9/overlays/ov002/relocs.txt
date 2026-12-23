@@ -29624,7 +29624,7 @@ from:0x022ca7d0 kind:load to:0x022cca38 module:overlay(2)
 from:0x022ca7d8 kind:load to:0x022cc9e0 module:overlay(2)
 from:0x022ca7e0 kind:load to:0x022cc9fc module:overlay(2)
 from:0x022ca7f8 kind:load to:0x022d11bc module:overlay(2)
-from:0x022ca7fc kind:load to:0x022cc4f4 module:overlay(2)
+from:0x022ca7fc kind:load to:0x022cc4ec add:0x8 module:overlay(2)
 from:0x022ca810 kind:arm_call to:0x022b5588 module:overlay(2)
 from:0x022ca820 kind:arm_call to:0x020b42f4 module:main
 from:0x022ca828 kind:load to:0x022d1b7c module:overlay(2)
