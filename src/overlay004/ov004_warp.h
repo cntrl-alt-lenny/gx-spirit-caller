@@ -91,6 +91,7 @@ typedef struct {
     WarpReceivedWpaKey wpaKey;
 } WarpReceivedSettings;
 
+/* 0x254 bytes: func_ov004_021e0ff4 clears it whole. */
 typedef struct {
     u8 unk0[0x100];
     WarpReceivedSettings settings;
@@ -126,8 +127,6 @@ extern void *(*data_ov004_02292594)(int size);
 extern void (*data_ov004_0229259c)(void *p);
 extern void (*data_ov004_0229260c)(WarpStatus *status);
 extern WarpSettings data_ov004_02292788;
-extern u8 data_ov004_022927b0[4][0x20];             /* its keys; the original names them on their own */
-extern u32 data_ov004_02292830[0x10];               /* its WPA key, copied as words */
 extern int data_ov004_022925c8;                     /* the step */
 extern int data_ov004_02292608;                     /* the result */
 extern u32 data_ov004_0220a348;                     /* the deadline in milliseconds, -1 for none */
@@ -159,9 +158,6 @@ extern u8 data_ov004_02292664[8];                   /* the later key: the access
 extern u8 data_ov004_0229266c[16];                  /* the MD5 sum our half is taken from */
 extern u8 data_ov004_02292590;                      /* 1 when the settings had a name */
 extern WarpReceived data_ov004_02292870;            /* what the access point sent */
-extern WarpReceivedSettings data_ov004_02292970;    /* its settings; the original names them on their own */
-extern char data_ov004_022929d4[][sizeof(WarpReceivedKey)];     /* the text of its keys */
-extern WarpReceivedWpaKey data_ov004_02292a6c;      /* its WPA key */
 
 extern void func_ov004_021df114(void);
 extern int func_ov004_021df130(WarpSettings *out);

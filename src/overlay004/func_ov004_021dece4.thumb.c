@@ -13,6 +13,7 @@ int func_ov004_021dece4(void) {
     case 1:
         if (func_0207bfd4(data_ov004_02292548, func_ov004_021ded68) != 3) return 0;
         break;
+    /* These fail like any other; they are listed for the jump table. */
     case 0:
     case 2:
     case 3:

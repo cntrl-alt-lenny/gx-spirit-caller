@@ -122,7 +122,7 @@ int func_ov004_021e0ff4(void) {
                                                                (u8 *)&data_ov004_02292ac4,
                                                                data_ov004_02292664)) != 0
                 && func_ov004_021e1674(&data_ov004_02292ac4) != 0) {
-                if (data_ov004_02292970.name[0] != 0) {
+                if (data_ov004_02292870.settings.name[0] != 0) {
                     data_ov004_02292590 = 1;
                 } else {
                     data_ov004_02292590 = 0;
