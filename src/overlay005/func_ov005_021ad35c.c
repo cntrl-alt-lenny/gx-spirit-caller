@@ -32,8 +32,7 @@ extern int func_02034810(void);
 extern void func_020944a4(const void *src,void *dst,int size);
 extern int func_ov005_021aee84(int a0,struct Ov005Rect *r);
 extern int func_ov005_021af704(unsigned char *p,int count);
-/* This caller supplies a fifth argument beyond the current four-argument definition. */
-extern int func_ov005_021b0a10(int unused,u16 *dst,const u16 *src,int count,...);
+extern int func_ov005_021b0a10(int unused,u16 *dst,const u16 *src,int count,int unused2);
 extern Node *func_0201e964(int which,void *src,void *offset,int index,int mode,int matrix,int slot,int priority,int tile,int palette,int objmode,int mosaic);
 
 #define COPY() func_020944a4(&obj,func_02005dac(2,0),6)
