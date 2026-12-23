@@ -16106,7 +16106,7 @@ src/main/Vram_GetBankBaseCD.c:
     complete
     .text start:0x0208df40 end:0x0208df60
 
-src/main/func_0208df60.s:
+src/main/func_0208df60.legacy.c:
     complete
     .text start:0x0208df60 end:0x0208df94
 
