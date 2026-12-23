@@ -20960,3 +20960,29 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020908c0	main	48	default	factory	parked	8.3	asm-int	PROVISIONAL:inline-asm	factory-1223-L5	
 0x020908c0	main	48	legacy	factory	parked	8.3	asm-int	PROVISIONAL:inline-asm	factory-1223-L5	
 0x020908c0	main	48	legacy_sp3	factory	parked	8.3	asm-int	PROVISIONAL:inline-asm	factory-1223-L5	
+0x021d4584	ov004	288	default	factory	shipped	100	n/a		factory-1222-L6	
+0x0201e5b8	main	180	default	factory	shipped	100	n/a		factory-1222-L6	
+0x021ea10c	ov002	168	default	factory	shipped	100	n/a		factory-1222-L6	
+0x0224a1e4	ov002	168	default	factory	shipped	100	n/a		factory-1222-L6	
+0x021c1a2c	ov002	164	default	factory	shipped	100	n/a		factory-1222-L6	
+0x0224ddf0	ov002	164	default	factory	shipped	100	n/a		factory-1222-L6	
+0x02286ed4	ov002	160	default	factory	shipped	100	n/a		factory-1222-L6	
+0x022a8190	ov002	156	default	factory	shipped	100	n/a		factory-1222-L6	
+0x0228c924	ov002	152	default	factory	shipped	100	n/a		factory-1222-L6	
+0x0220e040	ov002	140	default	factory	shipped	100	n/a		factory-1222-L6	
+0x02219b48	ov002	136	default	factory	shipped	100	n/a		factory-1222-L6	
+0x0224e230	ov002	136	default	factory	shipped	100	n/a		factory-1222-L6	
+0x0224e230	ov002	136	legacy	factory	parked	7.9	unknown	UNCLASSIFIED:unknown	factory-1222-L6	
+0x021c3150	ov002	132	default	factory	shipped	100	n/a		factory-1222-L6	
+0x021c3150	ov002	132	legacy	factory	parked	14.3	unknown	UNCLASSIFIED:unknown	factory-1222-L6	
+0x021c3150	ov002	132	legacy_sp3	factory	parked	51.5	unknown	UNCLASSIFIED:unknown	factory-1222-L6	
+0x02252734	ov002	132	default	factory	shipped	100	n/a		factory-1222-L6	
+0x021d4d8c	ov004	124	default	factory	shipped	100	n/a		factory-1222-L6	
+0x021d4d8c	ov004	124	legacy_sp3	factory	parked	19.4	unknown	UNCLASSIFIED:unknown	factory-1222-L6	
+0x0209f904	main	108	legacy	factory	shipped	100	n/a		factory-1222-L6	
+0x021d55d8	ov004	96	default	factory	shipped	100	n/a		factory-1222-L6	
+0x02078f08	main	72	legacy	factory	shipped	100	n/a		factory-1222-L6	
+0x02078f08	main	72	default	factory	parked	55.6	unknown	UNCLASSIFIED:unknown	factory-1222-L6	
+0x0208e1cc	main	52	default	factory	shipped	100	n/a		factory-1223-L6	
+0x02052704	main	40	legacy	factory	shipped	100	n/a		factory-1223-L6	
+0x02052704	main	40	default	factory	parked	20	unknown	UNCLASSIFIED:unknown	factory-1223-L6	
