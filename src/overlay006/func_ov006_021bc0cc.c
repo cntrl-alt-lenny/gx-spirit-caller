@@ -22,9 +22,7 @@ struct Object {
     s8 text[40][32];
 };
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
-/* The signed division helper returns the remainder in r1. */
-extern long long func_020b3870(int numerator, int denominator);
+extern void func_020216b0(void *p, int index, int value);
 extern int func_0202bb20(int a);
 extern unsigned short func_ov006_021b6d1c(char *p, int sel, int idx, int flag);
 extern int func_ov006_021b6f50(char *base, int kind, unsigned short val);
@@ -50,7 +48,7 @@ int func_ov006_021bc0cc(struct Object *s) {
         for (j = 0; j < cols; j++) {
             index = i * cols + j;
             item = cols * (slot->start + i) + j;
-            wrapped = cols * (int)(func_020b3870(slot->start + i, rows) >> 32) + j;
+            wrapped = cols * ((slot->start + i) % rows) + j;
             value = func_ov006_021b6d1c(data_ov006_0224f448, s->selected, item, slot->mode);
             available = func_ov006_021b6f50(data_ov006_0224f448, s->selected, value);
             flags = 0;
