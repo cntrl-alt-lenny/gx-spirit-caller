@@ -1,6 +1,7 @@
 /* The duel menu's card strip and its slider.
- * C++ like the original: the static constructor 022ca7e8 stores the slider's vtable (022cc4ec) in
- * data_ov002_022d11bc, the vtable holds 022ad5d8, and 022ad7e4 draws the slider through it. */
+ * C++ like the original: the static constructor 022ca7e8 stores the slider's vtable (022cc4ec, its
+ * functions from 022cc4f4) in data_ov002_022d11bc, the vtable holds 022ad5d8, and 022ad7e4 draws
+ * the slider through it. Slider, Control and Menu are our names. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -12,8 +13,9 @@ union Sprite {
 struct Pair { int x, y; };
 struct CardTiles { int cards[53], tiles[53]; };
 
-/* The slider's base must have a virtual function too: only then does its constructor load the
- * object before the vtable, as the original does. No other vtable exists in this overlay. */
+/* This base is inferred from the match, not seen in the original: only with a virtual function in
+ * a base does the slider's constructor load the object before the vtable, as the original does.
+ * The original has no vtable of a base in this overlay. */
 struct Control {
     virtual void draw();
     int x, y;
@@ -46,13 +48,14 @@ extern "C" int func_ov002_022abf88(Menu *menu, int i);
 extern "C" int func_ov002_022abfc0(Menu *menu, int i);
 extern "C" int func_ov002_022abff4(Menu *menu, int i);
 extern "C" int func_ov002_022ac028(Menu *menu, int i);
-/* Its C definition takes nothing; the caller passes the menu. */
 extern "C" void func_ov002_022ac03c(Menu *menu);
 
 extern "C" int data_021040ac[]; /* [14] counts frames */
 extern "C" u8 data_ov002_022d0f98[];
 extern "C" CardTiles data_ov002_022d1014;
 
+/* Up to the next symbol, data_ov002_022d1400. Nothing in the original clears the menu in one go,
+ * so that its last word (slider.unk48) belongs to it is an assumption. */
 Menu data_ov002_022d11bc;
 
 static inline void setPosition(Sprite *s, int x, int y) {

@@ -1,6 +1,6 @@
 /* Remember the two cards of the message and work out where each one lies.
- * C++ like the original (the file's static constructor is 022ca808 or 022ca834): only there does
- * assigning a small structure read the parameter again. */
+ * C++ is inferred: four C forms do not match, because only C++ reads the parameter again when a
+ * small structure is assigned. */
 struct Card { unsigned short side : 1, kind : 5, index : 8, unused : 2; };
 
 struct Message {
