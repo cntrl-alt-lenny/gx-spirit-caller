@@ -24,23 +24,23 @@ extern void func_020b0cbc(Decimal *out, Decimal *a, Decimal *b);
 extern void func_020b0f60(Decimal *d, double x);
 extern int func_020b1854(double x);
 extern double _dadd(double a, double b);
-extern double func_020b1e0c(int x);
-extern double func_020b1e4c(unsigned int x);
-extern double func_020b1e88(double a, double b);
+extern double _dflt(int x);
+extern double _dfltu(unsigned int x);
+extern double _dmul(double a, double b);
 extern double _dsub(double a, double b);
-extern double func_020b30e4(float x);
-extern double func_020b3c78(double a, double b);
+extern double _f2d(float x);
+extern double _ddiv(double a, double b);
 
 extern float data_02102834;
 extern double data_02102b08[]; /* 1e1..1e8 */
 extern char data_02102c1c[];
 
 static inline void DivideBy(double *x, double by) {
-    *x = func_020b3c78(*x, by);
+    *x = _ddiv(*x, by);
 }
 
 static inline void MultiplyBy(double *x, double by) {
-    *x = func_020b1e88(*x, by);
+    *x = _dmul(*x, by);
 }
 
 double func_020b1188(Decimal *d) {
@@ -52,7 +52,7 @@ double func_020b1188(Decimal *d) {
     case '0':
         return func_020b0034(0.0, d->sign == 0 ? 1.0 : -1.0);
     case 'I':
-        return func_020b0034(func_020b30e4(data_02102834), d->sign == 0 ? 1.0 : -1.0);
+        return func_020b0034(_f2d(data_02102834), d->sign == 0 ? 1.0 : -1.0);
     case 'N': {
         double result;
         u64 *bits = (u64 *)&result;
@@ -82,12 +82,12 @@ double func_020b1188(Decimal *d) {
             Decimal max;
             func_020b06dc(&max, data_02102c1c, 0x134);
             if (func_020b0bdc(&max, &dec)) {
-                return func_020b0034(func_020b30e4(data_02102834), d->sign == 0 ? 1.0 : -1.0);
+                return func_020b0034(_f2d(data_02102834), d->sign == 0 ? 1.0 : -1.0);
             }
         }
 
         i = dec.digits;
-        guess = func_020b1e4c(*i++);
+        guess = _dfltu(*i++);
 
         while (i < end) {
             u32 value = 0;
@@ -102,8 +102,8 @@ double func_020b1188(Decimal *d) {
             for (j = 0; j < count; j++, i++) {
                 value = value * 10 + *i;
             }
-            product = func_020b1e88(guess, powers[count - 1]);
-            sum = _dadd(product, func_020b1e4c(value));
+            product = _dmul(guess, powers[count - 1]);
+            sum = _dadd(product, _dfltu(value));
             if (value != 0 && product == sum) {
                 break;
             }
@@ -112,9 +112,9 @@ double func_020b1188(Decimal *d) {
         }
 
         if (exponent < 0) {
-            DivideBy(&guess, func_020b0384(5.0, func_020b1e0c(-exponent)));
+            DivideBy(&guess, func_020b0384(5.0, _dflt(-exponent)));
         } else {
-            MultiplyBy(&guess, func_020b0384(5.0, func_020b1e0c(exponent)));
+            MultiplyBy(&guess, func_020b0384(5.0, _dflt(exponent)));
         }
         guess = func_020b0138(guess, exponent);
         if (func_020b1854(guess) == 2) {

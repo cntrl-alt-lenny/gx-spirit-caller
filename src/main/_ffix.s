@@ -1,12 +1,12 @@
-; func_020b3168 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _ffix — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; Wall catalog: P-35.
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b3168
+        .global _ffix
         .arm
-func_020b3168:
+_ffix:
     bic r1, r0, #-2147483648
     mov r2, #0x9e
     subs r2, r2, r1, lsr #0x17

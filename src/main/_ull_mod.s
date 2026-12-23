@@ -1,4 +1,4 @@
-; func_020b3814: 6th-of-6 medium-tier match — closes the tier.
+; _ull_mod: 6th-of-6 medium-tier match — closes the tier.
 ;
 ; Disassembly (build/eur/asm/_dsd_gap@main_8.s):
 ;
@@ -11,7 +11,7 @@
 ;     bx    lr
 ;   .L_020b382c:
 ;     orrs  r5, r1, r3
-;     bne   .L_020b36cc          ; branches *inside* func_020b3658
+;     bne   .L_020b36cc          ; branches *inside* _ll_sdiv
 ;     mov   r1, r2
 ;     bl    .L_020b3a84          ; calls *inside* _u32_div_f
 ;     cmp   r4, #0x0
@@ -28,7 +28,7 @@
 ; share code with their neighbours by jumping into the middle of
 ; each other:
 ;
-;   - `.L_020b36cc` is an internal label inside `func_020b3658`
+;   - `.L_020b36cc` is an internal label inside `_ll_sdiv`
 ;     (another entry into the same 64-bit divide).
 ;   - `.L_020b3a84` is `_u32_div_f + 8` — the post-skip-early-
 ;     exit entry point.
@@ -83,9 +83,9 @@
 
         .text
 
-        .global func_020b3814
+        .global _ull_mod
         .arm
-func_020b3814:
+_ull_mod:
         stmdb   sp!, {r4, r5, r6, r7, r11, ip, lr}
         mov     r4, #0x1
 loop_top:
@@ -95,7 +95,7 @@ loop_top:
         bx      lr
 not_zero:
         orrs    r5, r1, r3
-        .word   0x1affffa5                      ; bne .L_020b36cc (inside func_020b3658)
+        .word   0x1affffa5                      ; bne .L_020b36cc (inside _ll_sdiv)
         mov     r1, r2
         .word   0xeb000091                      ; bl  .L_020b3a84 (_u32_div_f + 8)
         cmp     r4, #0x0

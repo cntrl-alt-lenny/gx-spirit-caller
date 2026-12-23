@@ -225,8 +225,6 @@ void func_02098388(void *file);
 void func_020a6afc(char *dest, const char *src);
 char *func_020a6a28(char *s, const char *part);
 void *func_02006c0c(const char *path, int align, int flags);
-/* quotient in r0, remainder in r1 */
-long long func_020b3870(int a, int b);
 void func_ov005_021aaf08(Items *items);
 void func_ov005_021aaf40(Items *items);
 ItemFile *func_ov005_021ab00c(Items *items, int count);
@@ -403,7 +401,7 @@ int func_ov015_021b36c4(void) {
     int rows = func_ov005_021ab108(data_ov015_021b5e44.items, 1);
     int max = row * rows - 151;
     if (max < 0) max = 0;
-    else max += row - (int)(func_020b3870(max, row) >> 32);
+    else max += row - max % row;
     return max;
 }
 
@@ -601,7 +599,7 @@ void func_ov015_021b3f98(int id, Rect *row) {
     Screen *screen = &data_ov015_021b5e44;
     int height = func_ov005_021ac9c8(data_ov015_021b5e44.list);
     int index = 0;
-    if (height > 0) index = (int)func_020b3870(row->top - 36, height);
+    if (height > 0) index = (row->top - 36) / height;
     if (screen->mode != 2) return;
     if (row->bottom - row->top < height) return;
     if (index == screen->cursor.value) {
@@ -631,7 +629,7 @@ int func_ov015_021b405c(Sprites *sprites, Oam **out) {
         } else if (screen->list->direction == 0) {
             height = func_ov005_021ac9c8(screen->list);
             if (height > 0) {
-                rest = (int)(func_020b3870(target, height) >> 32);
+                rest = target % height;
                 if (rest >= (height >> 1)) {
                     target += height;
                     screen->redraw = 1;
@@ -803,7 +801,7 @@ int func_ov015_021b46c8(int time) {
     data_ov015_021b5e44.fade = fade;
     if (fade < 0) screen->fade = 0;
     {
-        int level = (int)func_020b3870(screen->fade * 31, screen->fadeLength);
+        int level = screen->fade * 31 / screen->fadeLength;
         func_0208e318(0x04001050, 0x11, 8, level, 31 - level);
     }
     if (screen->fade == 0) {
@@ -820,7 +818,7 @@ int func_ov015_021b4740(int time) {
     data_ov015_021b5e44.fade = fade;
     if (fade < 0) screen->fade = 0;
     {
-        int level = (int)func_020b3870(screen->fade * 31, screen->fadeLength);
+        int level = screen->fade * 31 / screen->fadeLength;
         func_0208e318(0x04001050, 0x11, 8, 31 - level, level);
     }
     if (screen->fade != 0) return 0;
@@ -1022,7 +1020,7 @@ int func_ov015_021b50b8(void) {
     *(vu32 *)0x04001000 |= 0x10000;
     screen->fade -= 0x1000;
     if (screen->fade < 0) screen->fade = 0;
-    level = (int)func_020b3870(-(screen->fade << 4), screen->fadeLength);
+    level = -(screen->fade << 4) / screen->fadeLength;
     func_0208c884(0x0400006c, level);
     func_0208c884(0x0400106c, level);
     if (screen->fade == 0) {
@@ -1189,7 +1187,7 @@ int func_ov015_021b5818(void) {
     }
     screen->fade -= 0x1000;
     if (screen->fade < 0) screen->fade = 0;
-    level = -16 - (int)func_020b3870(-(screen->fade << 4), screen->fadeLength);
+    level = -16 - -(screen->fade << 4) / screen->fadeLength;
     func_0208c884(0x0400006c, level);
     func_0208c884(0x0400106c, level);
     if (screen->fade == 0) {

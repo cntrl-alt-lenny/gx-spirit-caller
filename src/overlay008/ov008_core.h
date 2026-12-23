@@ -37,7 +37,7 @@ extern char data_ov008_021b2790[];
 /* func_0201e5b8 / func_02006e1c — command-record build/commit (cf. ov006).
  * func_02037208(id,a1,a2,a3) — status/notify (cf. ov000/ov004).
  * func_02005dac / func_020944a4 / func_02094504 — VRAM helpers.
- * func_020b3870 — table/scale lookup. func_0201d47c — record alloc.
+ * _s32_div_f — signed divide (write `/` or `%`). func_0201d47c — record alloc.
  * func_ov008_021aa4a0 — 32-bit popcount leaf (called by the stride-52 family).
  * func_ov008_021aedfc / 021aee54 — sibling helpers (call 021aa540). */
 
@@ -67,7 +67,7 @@ extern char data_ov008_021b2790[];
  *    numbering (021aedfc/aee54; the latter returns thr-sum).
  *  - INIT-SEQUENCE: chained `g(f(...), ..)` + a small `for(i;6) init(i+1,tbl)`
  *    (021aeeac).
- *  - CLAMP+SCALE+MLA: `v=u16; if(v>N)v=N; r=020b3870(C, v<<1); sink(a0*(r<<1)
+ *  - CLAMP+SCALE+MLA: `v=u16; if(v>N)v=N; r=C/(int)(v<<1); sink(a0*(r<<1)
  *    +r-K, ..)` — v UNSIGNED so the clamp is `movhi` not `movgt` (021ac590;
  *    021afc2c is a 30v30 scheduling sibling).
  *  - RANGE-MAP div-by-const: `if(x<A)0; else if(x>=B)hi; else (x-A)*(k+1)/63` —

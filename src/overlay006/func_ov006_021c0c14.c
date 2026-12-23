@@ -3,8 +3,6 @@ extern void func_02094504(int value, void *dst, int size);
 extern void Fill32(int value, void *dst, int size);
 extern int func_ov006_021cb0d8(int *dst, int *src, int v);
 extern int func_ov006_021cb158(int *dst, int kind, int digit, int x, int y);
-/* Signed division returns the quotient in r0 and the remainder in r1. */
-extern long long func_020b3870(int numerator, int denominator);
 extern int data_ov006_0225e138[];
 typedef struct { short x, y; } Position;
 extern Position data_ov006_021cc118[];
@@ -41,7 +39,7 @@ int func_ov006_021c0c14(Work *w) {
 
             for (j = 0; j < 4; j++) {
                 if (value >= divisor || (value == 0 && divisor == 1)) {
-                    func_ov006_021cb158(ctx, 2, (int)func_020b3870((int)(func_020b3870(value, divisor * 10) >> 32), divisor), x, y);
+                    func_ov006_021cb158(ctx, 2, value % (divisor * 10) / divisor, x, y);
                     x += 4;
                 }
                 divisor /= 10;

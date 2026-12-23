@@ -1,11 +1,11 @@
-; func_020b2754 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _fadd — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b2754
+        .global _fadd
         .arm
-func_020b2754:
+_fadd:
     eors r2, r0, r1
     eormi r1, r1, #-2147483648
     .word 0x4a00031e

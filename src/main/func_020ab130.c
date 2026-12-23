@@ -11,8 +11,8 @@ extern double data_0210283c;
 /* nan(): the definition does not read the NaN text */
 extern double func_020a6cc8(const char *);
 extern double func_020b1188(Decimal *);
-extern double func_020b30e4(float);
-extern float func_020b33d0(float, float);
+extern double _f2d(float);
+extern float _fsub(float, float);
 #define CLASS(c,mask) (((c)<0 || (c)>=128) ? 0 : (data_020c3754[(c)] & (mask)))
 #define UPPER(c) (((c)<0 || (c)>=128) ? (c) : data_020c36d4[(c)])
 #define NEXT() (count++, read(ctx,0,0))
@@ -62,7 +62,7 @@ double func_020ab130(int max, int (*read)(void *, int, int), void *ctx, int *con
             String9 infcopy=data_020c3881;
             while(i<8 && infcopy.text[i]==UPPER(c)) { i++; c=NEXT(); }
             if(i==3 || i==8) {
-                value=negative ? func_020b30e4(func_020b33d0(0.0f,data_02102834)) : func_020b30e4(data_02102834);
+                value=negative ? _f2d(_fsub(0.0f,data_02102834)) : _f2d(data_02102834);
                 *consumed=spaces+i+signcount;
                 return value;
             }

@@ -68,7 +68,6 @@ extern void func_ov010_021b5898(void);
 extern void func_ov010_021b799c(void);
 extern void func_0208c884(u16 *reg, int value);
 extern void func_0208c940(void);
-extern int func_020b3870(int a, int b);
 extern int func_ov010_021b5c3c(void);
 extern int func_ov010_021b7d60(void);
 extern void func_0207ec68(Sprites *s);
@@ -178,7 +177,7 @@ int func_ov010_021b3ce4(void) {
     v = data_ov010_021b8d44.fade - 4096;
     data_ov010_021b8d44.fade = v;
     if (v < 0) view->fade = 0;
-    func_0208c884((u16 *)0x0400006c, func_020b3870(-(view->fade << 4), view->fadeLength));
+    func_0208c884((u16 *)0x0400006c, -(view->fade << 4) / view->fadeLength);
     if (view->fade == 0) {
         func_0208c884((u16 *)0x0400006c, 0);
         ret = 1;
@@ -220,7 +219,7 @@ int func_ov010_021b3ea0(void) {
     v = data_ov010_021b8d44.fade - 0x1000;
     data_ov010_021b8d44.fade = v;
     if (v < 0) view->fade = 0;
-    v = func_020b3870(-(view->fade << 4), view->fadeLength);
+    v = -(view->fade << 4) / view->fadeLength;
     func_0208c884((u16 *)0x0400006c, -16 - v);
     if (view->fade == 0) {
         v = *(unsigned int *)reg;
