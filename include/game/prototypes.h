@@ -3015,7 +3015,7 @@ extern void func_ov004_021d8608(void);
 extern void func_ov004_021d8640(void);
 extern void func_ov004_021d8644(void);
 extern void func_ov004_021d8cd0(void *);
-extern int func_ov004_021d8d1c(void);
+extern int func_ov004_021d8d1c(void *);
 extern void func_ov004_021d9724(int);
 extern void func_ov004_021d9778(void);
 extern void func_ov004_021d97c8(void);

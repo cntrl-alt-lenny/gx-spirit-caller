@@ -3,7 +3,8 @@
 extern int func_02052cdc(void *a, void *b);
 
 
-int func_ov004_021d641c(void) {
+/* Looks up the opponent on screen. The callers pass that record, which is not used. */
+int func_ov004_021d641c(Ov004Record *record) {
     int i;
     Ov004Record *p = data_ov004_0220b500.records;
     Ov004Scene *base = &data_ov004_0220b500;

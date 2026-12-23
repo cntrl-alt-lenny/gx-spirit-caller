@@ -13,8 +13,7 @@ extern void func_ov004_021c9ef0(int selfv);
 extern void func_ov004_021cded0(int index);
 extern int func_ov004_021d62b8(int type);
 extern void func_ov004_021d6384(int index, char *src);
-/* Original caller supplies a record pointer although the C callee uses no arguments. */
-extern int func_ov004_021d641c();
+extern int func_ov004_021d641c(Ov004Record *record);
 extern void func_ov004_021d6468(Ov004Record *out);
 extern int func_ov004_021d66f4(short arg0);
 int func_ov004_021d6734(void) {
