@@ -9,18 +9,18 @@
  *     ldrsb r1,[r2,r1]; strb r1,[r0,#0]                       ; *p = lang[region]
  */
 
-extern char *data_ov020_021adfbc[8];
+extern const char *data_ov020_021adfbc[];
 extern char data_ov020_021ae03c[];
 extern char data_ov020_021addc0[];
-extern char *func_020a6afc(char *dest, char *src);
-extern char *func_020a6a28(char *text, char *pattern);
+extern char *func_020a6afc(char *dst, const char *src);
+extern char *func_020a6a28(char *s, const char *part);
 
 typedef struct { char gap0[4]; unsigned int region : 3; } RegionSel;
 extern RegionSel data_02104f4c;
 
-void func_ov020_021aa67c(char *path, int idx) {
+void func_ov020_021aa67c(char *a0, int idx) {
     char *p;
-    func_020a6afc(path, data_ov020_021adfbc[idx]);
-    p = func_020a6a28(path, data_ov020_021ae03c);
+    func_020a6afc(a0, data_ov020_021adfbc[idx]);
+    p = func_020a6a28(a0, data_ov020_021ae03c);
     *p = data_ov020_021addc0[data_02104f4c.region];
 }

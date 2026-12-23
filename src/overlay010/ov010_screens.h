@@ -178,7 +178,7 @@ extern int func_02097ff0(Stream *stream);
 extern int func_02098038(Stream *stream, char *name);
 extern void func_02098388(Stream *stream);
 extern char *func_020a6a28(char *text, char *pattern);
-extern char *func_020a6afc(char *dest, char *src);
+extern char *func_020a6afc(char *dest, const char *src);
 
 extern void func_ov005_021aaf08(Layout *layout);
 extern void func_ov005_021aaf40(Layout *layout);
