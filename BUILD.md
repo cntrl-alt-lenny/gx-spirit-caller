@@ -187,7 +187,7 @@ project Codex trusts.
 
 | Tool          | Version      | Notes                                                |
 |---------------|--------------|------------------------------------------------------|
-| `mwccarm`     | `2.0/sp1p5`  | Default; decomp.me id `mwcc_30_131`. Per-TU alternatives by filename suffix: `*.sp1p2.c` uses `2.0/sp1p2` (same epilogue as the default, for drafts that sp1p5 makes a few words too long); `*.legacy.c` uses `1.2/sp2p3` (two-step `pop {regs, lr}; bx lr` epilogue); `*.legacy_sp3.c` uses `1.2/sp3` (`sub sp, #4` prologue with a `pop {regs, pc}` epilogue); see [`docs/compiler-quirks.md`](docs/compiler-quirks.md) |
+| `mwccarm`     | `2.0/sp1p5`  | Default; decomp.me id `mwcc_30_131`. Per-TU alternatives by filename suffix: `*.sp1p2.c` uses `2.0/sp1p2` (same epilogue as the default, for drafts that sp1p5 makes a few words too long); `*.legacy.c` uses `1.2/sp2p3` (two-step `pop {regs, lr}; bx lr` epilogue); `*.legacy_sp3.c` uses `1.2/sp4` (`sub sp, #4` prologue with a `pop {regs, pc}` epilogue; the suffix is historical, from when the tier used `1.2/sp3`); `*.thumb.c` uses `1.2/base` (Thumb code, with `#pragma thumb on`); see [`docs/compiler-quirks.md`](docs/compiler-quirks.md) |
 | `mwldarm`     | `2.0/sp1p5`  | ships alongside `mwccarm`                             |
 | `dsd`         | `v0.11.0`    | [ds-decomp](https://github.com/AetiasHax/ds-decomp); macOS arm64 + Linux + Windows |
 | `objdiff-cli` | `v2.7.1`     | per-function diffing; macOS/Linux/Windows            |

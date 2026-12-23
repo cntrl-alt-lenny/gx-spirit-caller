@@ -5,7 +5,7 @@
  *   risk:       global ptr non-null guard via ip; func_020521a4 vs func_020520ec picked by (r3!=0); sp3 routing
  *   confidence: med
  */
-/* func_020525a8 -> src/main/func_020525a8.legacy_sp3.c (mwcc 1.2/sp3) */
+/* func_020525a8 -> src/main/func_020525a8.legacy_sp3.c (mwcc 1.2/sp4) */
 extern void *data_0219e30c;
 extern void  func_020520ec(int, int, int);
 extern void  func_020521a4(int, int, int);

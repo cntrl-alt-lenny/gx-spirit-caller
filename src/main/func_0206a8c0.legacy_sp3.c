@@ -5,7 +5,7 @@
  *   risk:       None observed: byte-exact under sp3 (the two adjust orders matter). Must route .legacy_sp3.c not sp1p5.
  *   confidence: high
  */
-/* func_0206a8c0 -> route as func_0206a8c0.legacy_sp3.c (mwcc 1.2/sp3).
+/* func_0206a8c0 -> route as func_0206a8c0.legacy_sp3.c (mwcc 1.2/sp4).
  * Skip-token loop: while still bytes remaining and current byte nonzero,
  * advance past two sub-tokens via func_0206b44c (negative return = error).
  * VERIFIED byte-exact under sp3, incl. the asymmetric adjust order

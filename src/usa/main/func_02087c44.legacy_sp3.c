@@ -13,8 +13,8 @@
  *
  * Brief 242 C-42 sub-shape 4 (stmfd + sub sp #4 prologue). NOT a
  * reg-alloc issue — brief 240's diagnosis was incomplete: this is
- * an mwcc 1.2/sp3 routing tier. The `*.legacy_sp3.c` filename
- * routes through 1.2/sp3 which emits `stmfd sp!, {lr}; sub sp, #4`
+ * an mwcc 1.2/sp4 routing tier. The `*.legacy_sp3.c` filename
+ * routes through 1.2/sp4 which emits `stmfd sp!, {lr}; sub sp, #4`
  * for 8-byte stack alignment (vs mwcc 2.0's `push {r3, lr}`).
  */
 extern void func_0209510c(unsigned char x);

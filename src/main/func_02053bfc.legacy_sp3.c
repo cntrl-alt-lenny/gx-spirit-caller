@@ -1,6 +1,6 @@
 /* func_02053bfc: iterate index from count-1 down to 0, calling
- * func_02053e58(self, i) each time. mwcc 1.2/sp3 (fused pop{pc}, no
- * r3-spill push + sub sp,#4 -- the sp3-unique signature).
+ * func_02053e58(self, i) each time. mwcc 1.2/sp4 (fused pop{pc}, no
+ * r3-spill push + sub sp,#4 -- this tier's signature).
  *
  *     stmdb  sp!, {r4, r5, lr}
  *     sub    sp, sp, #0x4

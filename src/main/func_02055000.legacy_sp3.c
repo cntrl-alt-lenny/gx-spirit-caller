@@ -1,5 +1,5 @@
-/* func_02055000: out-param sibling of func_02054fd0 (out is the 2nd arg). SP3
- * tier (1.2/sp3). */
+/* func_02055000: out-param sibling of func_02054fd0 (out is the 2nd arg). legacy_sp3
+ * tier (1.2/sp4). */
 extern int func_02055030(int, int *, int, int);
 int func_02055000(int a0){
     int local = 0;

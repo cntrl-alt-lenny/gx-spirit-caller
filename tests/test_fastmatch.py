@@ -370,6 +370,8 @@ class TestSiblingSPath(unittest.TestCase):
             Path("src/main/func_X.s"),
         )
         self.assertEqual(fastmatch._tier_for(Path("src/main/func_X.sp1p2.c")), "2.0/sp1p2")
+        self.assertEqual(fastmatch._tier_for(Path("src/main/func_X.thumb.c")), "thumb")
+        self.assertEqual(fastmatch._tier_for(Path("src/main/func_X.legacy.c")), "legacy")
         self.assertEqual(fastmatch._tier_for(Path("src/main/func_X.c")), "2.0")
 
     def test_thumb_tier(self):

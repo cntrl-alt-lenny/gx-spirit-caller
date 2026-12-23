@@ -7,7 +7,7 @@ source ending in one of the legacy routing suffixes.
 
 Context: brief 037 (PR #327) shipped per-TU dual-compiler routing
 via the `*.legacy.c` filename convention; brief 045 added the
-third tier `*.legacy_sp3.c` (mwcc 1.2/sp3, see
+third tier `*.legacy_sp3.c` (now mwcc 1.2/sp4, see
 docs/research/sp3-routing-decision.md). The `mwcc_legacy` /
 `mwcc_legacy_sp3` ninja rules produce `func_X.legacy.o` /
 `func_X.legacy_sp3.o` correctly, but `dsd lcf` emits an
@@ -38,7 +38,7 @@ See also:
   - docs/research/style-a-epilogue.md — the brief 036 research
     that motivated the .legacy.c (sp2p3) routing
   - docs/research/sp3-routing-decision.md — brief 044 research
-    that motivated the .legacy_sp3.c (sp3) routing
+    that motivated the .legacy_sp3.c (first sp3, now sp4) routing
   - tools/configure.py LEGACY_C_SUFFIX / LEGACY_SP3_C_SUFFIX /
     is_legacy_c() / is_legacy_sp3_c() — the routing conventions
 

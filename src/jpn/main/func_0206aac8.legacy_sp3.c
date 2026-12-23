@@ -5,7 +5,7 @@
  *   risk:       None observed: byte-exact under sp3. arr must be a struct member at 0x84 (not a hoisted ptr) so base+0x84 folds into the ldr. Route .legacy_sp3.c.
  *   confidence: high
  */
-/* func_0206aac8 -> route as func_0206aac8.legacy_sp3.c (mwcc 1.2/sp3).
+/* func_0206aac8 -> route as func_0206aac8.legacy_sp3.c (mwcc 1.2/sp4).
  * Counted loop: for i in [0, p->f480), release p->arr[i] (the int array at
  * offset 0x84) via func_0206b408(p, p->arr[i]); then clear p->f480.
  * VERIFIED byte-exact under sp3: arr[255] sizing places f480 at 0x480 and

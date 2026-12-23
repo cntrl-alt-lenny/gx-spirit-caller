@@ -5,7 +5,7 @@
  *   risk:       None observed: byte-exact under sp3. f8 list ptr at 0x8 guessed. Must route .legacy_sp3.c not sp1p5.
  *   confidence: high
  */
-/* func_0206aa58 -> route as func_0206aa58.legacy_sp3.c (mwcc 1.2/sp3).
+/* func_0206aa58 -> route as func_0206aa58.legacy_sp3.c (mwcc 1.2/sp4).
  * Free-list drain: if the list (p->f8) is null, return; else for each of
  * func_020540cc(list) entries, fetch entry i via func_0205405c and release
  * its first word through func_0206b408; then free the list and clear p->f8.
