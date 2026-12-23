@@ -16,7 +16,7 @@ extern struct Entry data_ov002_022cf178[];
 extern int func_ov002_021ae664(int x);
 extern unsigned int func_ov002_021b00d0(unsigned int x);
 extern int func_ov002_021e104c(int a, int b, int unused, int d);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern void func_ov002_0226b22c(int a, int b, int c, int d);
 int func_ov002_02218974(struct Input *p) {
     if (p->blocked) return 0;
@@ -37,7 +37,7 @@ int func_ov002_02218974(struct Input *p) {
             if (value < 5)
                 func_ov002_021e104c(side, 5 - value, (int)data_ov002_022cf178, side & 1);
         } else {
-            func_ov002_021e276c((void *)p->side, p->value, 0x21, 0);
+            func_ov002_021e276c(p->side, p->value, 0x21, 0);
         }
         return 0xa;
     default: return 0;

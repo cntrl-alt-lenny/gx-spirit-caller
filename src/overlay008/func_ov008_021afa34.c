@@ -38,7 +38,7 @@ extern const signed char data_ov008_021b26dc[];
 extern char data_ov008_021b26f0[];
 
 extern int OS_SPrintf(signed char *buffer, const signed char *format, ...);
-extern int Task_PostLocked(void *arg0, int arg1, int arg2);
+extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_Invoke(void *p);
 extern void *func_02005dac(int, int);
 extern u32 func_02006164(void);
@@ -274,7 +274,7 @@ int func_ov008_021b01d8(void) {
             data_02105f4c.second = 0xffffffff;
     }
 
-    data_ov008_021b2de4.cards = (u16 *)Task_PostLocked((void *)(data_ov008_021b2de4.rows * 10), 4, 0);
+    data_ov008_021b2de4.cards = Task_PostLocked(data_ov008_021b2de4.rows * 10, 4, 0);
     func_0208e2f4((volatile unsigned short *)0x04001050, 0x1f, 0);
     *(volatile unsigned int *)0x04001000 &= ~0xe000u;
     return 1;

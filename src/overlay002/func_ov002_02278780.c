@@ -34,7 +34,7 @@ extern void func_ov002_021d479c(u16 a0,u16 a1,u16 a2,u16 a3);
 extern int func_ov002_021d59cc(int arg0,int arg1,int arg2,int arg3,u16 arg4);
 extern int func_ov002_021d90c0(int flag,int arg1,int arg2);
 /* The existing wrapper types the numeric player selector as void *; this caller passes a numeric bitfield. */
-extern void func_ov002_021e276c(void *self,int a,int b,int c);
+extern void func_ov002_021e276c(int player,int a,int b,int c);
 extern int func_ov002_021e30b4(int arg0,int arg1,int arg2);
 extern int func_ov002_021fe3d4(void);
 extern void func_ov002_0226b00c(int p,int q,int b,int c);

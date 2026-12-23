@@ -4,7 +4,7 @@ extern void *data_021a088c;
 extern int func_02079e4c(unsigned int x);
 extern int OsCountZeroBits(unsigned int x);
 extern void func_0207a7d4(void *self);
-extern void func_0207af28(void);
+extern int func_0207af28(void);
 extern void func_0207b038(int a0);
 extern void func_0207b0e0(unsigned short a,unsigned short b,int c,int d,int e);
 extern int func_0207b13c(int a,int b,int c,int d);

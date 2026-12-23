@@ -1,18 +1,17 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_core.h"
+
 typedef struct { u32 id:13; u32 rest:19; } Entry;
-typedef struct { int pad; int kind; int pad2; int flags; int pad3[5]; int inhibit; } Card;
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a2[];
 extern short data_ov002_022bdfec[][24];
 extern int func_ov002_021b9ecc(int self, int arg1);
 extern int func_0202e5ac(int x);
 extern int func_0202ed04(int id);
-u32 func_ov002_021c3e40(Card *card, int side, int index, int other, int slot) {
+u32 func_ov002_021c3e40(Ov002CardStats *card, int side, int index, int other, int slot) {
     int id = ((Entry *)(data_ov002_022cf16c + (side & 1) * 0x868 + index * 20 + 0x30))->id;
     int attack = 0;
     int defense = 0;
-    if ((card->inhibit & ((other != side) + 1)) > 0) return 0;
+    if ((card->mask24 & ((other != side) + 1)) > 0) return 0;
     switch (id) {
     case 0x1323:
         if (*(u16 *)(data_ov002_022cf1a2 + (other & 1) * 0x868 + slot * 20) != 0) defense += 500;

@@ -1,5 +1,5 @@
 typedef struct {
-    void *flag;
+    volatile int flag;  /* func_0209417c waits for this to clear */
     char pad[0x10 - 4];
     void (*callback)(void *);
     void *arg;

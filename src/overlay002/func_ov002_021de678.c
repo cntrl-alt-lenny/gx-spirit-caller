@@ -2,7 +2,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 struct Arg { u16 value; u16 side:1; u16 pad:13; u16 flip:1; u16 last:1; };
 extern u32 func_ov002_021de134(struct Arg *arg, u32 mask, int kind, int flags);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 struct Entry { u16 id; u16 type:4; u16 param:4; u16 rest:8; u16 unused; u16 next; };
 struct Slot { u32 id:13; u32 flag:1; u32 pad:8; u32 value:8; u32 rest:2; char unused[16]; };
 extern char data_ov002_022cf16c[];
@@ -24,7 +24,7 @@ int func_ov002_021de678(struct Arg *arg, int side, int index, int flags)
                 case 0x1a21: case 0x1ad7: case 0x1ad8:
                     {
                         struct Slot *slot = (struct Slot *)(data_ov002_022cf16c + (side & 1) * 0x868 + 0x30 + index * 20);
-                        func_ov002_021e276c((void *)side, entry->id, (u16)((type & 15) | ((unsigned char)(entry->param & 15) << 4)), (u16)(slot->value * 2 + slot->flag));
+                        func_ov002_021e276c(side, entry->id, (u16)((type & 15) | ((unsigned char)(entry->param & 15) << 4)), (u16)(slot->value * 2 + slot->flag));
                     }
                     break;
                 }

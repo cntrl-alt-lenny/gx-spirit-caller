@@ -23,7 +23,7 @@ extern int func_ov002_021c848c(int a, int b);
 /* Original caller supplies only two arguments to this four-argument thunk. */
 extern int func_ov002_021c84e0();
 extern void func_ov002_021deb28(int a, int b);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern int func_ov002_021ea390(struct Card *, int, int);
 extern int func_ov002_021f4a4c(struct Card *self, int unused1);
 extern int func_ov002_022575c8(int a0, int a1, int a2);

@@ -16,7 +16,7 @@ extern int func_ov002_021deac8(int a, int side, int idx);
 extern int func_ov002_021df818(Card *card, int side, int amount);
 /* This caller passes a player number in r0; the thunk forwards it unchanged. */
 extern void func_ov002_021e2550(void *self, int a, int b, int c);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern int func_ov002_021e286c(int arg0);
 extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, u32 e);
 int func_ov002_02214854(struct Self *self) {

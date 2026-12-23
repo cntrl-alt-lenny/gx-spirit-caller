@@ -26,7 +26,7 @@ extern void func_ov002_021d479c(u16,u16,u16,u16);
 extern void func_ov002_021d5b80(int,int,int,int);
 extern void func_ov002_021df62c(int,int,int);
 extern void func_ov002_021df680(int,int);
-extern void func_ov002_021e276c(void *,int,int,int);
+extern void func_ov002_021e276c(int,int,int,int);
 extern void func_ov002_022592ec(int);
 extern void func_ov002_02259324(int);
 extern int func_ov002_0225a0e0(int);

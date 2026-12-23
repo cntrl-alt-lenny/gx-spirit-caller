@@ -20,7 +20,7 @@ extern void func_ov002_021d479c(u16,u16,u16,u16);
 extern void func_ov002_021e2cd4(int,int);
 extern int func_ov002_021b9ecc(int,int);
 /* This caller passes a player integer; the existing callee C uses void * for that slot. */
-extern void func_ov002_021e276c(void *,int,int,int);
+extern void func_ov002_021e276c(int,int,int,int);
 extern int func_ov002_021b0c04(int,int);
 extern int func_ov002_021e30b4(int,int,int);
 extern void func_ov002_02244fe4(int,u32);

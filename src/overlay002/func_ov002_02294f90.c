@@ -1,14 +1,14 @@
 #include "ov002_core.h"
 
 extern int func_ov002_022576d8(int arg0);
-extern int func_ov002_0228c864(int b0, int p, void *fn);
+extern int func_ov002_0228c864(int b0, unsigned int mask, int (*callback)(int, int));
 extern int func_ov002_021c848c(int a, int b);
-extern void func_ov002_0228db8c(void *p);
+extern int func_ov002_0228db8c(int player, int idx);
 
 int func_ov002_02294f90(struct Ov002Self *self) {
     int p = func_ov002_022576d8((int)self);
     int opponent = 1 - self->b0;
-    int gateResult = func_ov002_0228c864(opponent, p, (void *)func_ov002_0228db8c);
+    int gateResult = func_ov002_0228c864(opponent, p, func_ov002_0228db8c);
 
     if (gateResult < 0)
         goto fail;

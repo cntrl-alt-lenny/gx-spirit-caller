@@ -16,7 +16,7 @@ extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 extern int func_ov002_021de678(void *self, int side, int slot, int mask);
 extern int func_0202e2f8(int unused0);
 extern int func_ov002_021c10e8(int side, int slot, int mode);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern unsigned int func_ov002_021b947c(int idx);
 extern void func_ov002_021d8474(int a0,int a1,int a2,int a3,int a4,int a5,int a6);
 extern int func_0202e234(int x);
