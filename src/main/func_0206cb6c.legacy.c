@@ -12,14 +12,15 @@ typedef struct Packet {
     u32 value;
 } Packet;               /* the data follows */
 
-/* `head` is written by another thread: func_0206ca4c, the receive callback
- * that func_0206c3f4 installs, appends a packet and wakes `queue`, on which
- * this function sleeps. */
+/* `tail` and `head` are also written by func_0206ca4c, the receive callback that
+ * func_0206c3f4 installs: it appends a packet and wakes `queue`, on which this
+ * function sleeps. The original reads `head` once before interrupts are off and
+ * does not use that value, which only happens for a volatile member. */
 typedef struct {
     char pad0[0xfe];
     signed char mode;
     char padff;
-    Packet *tail;
+    Packet *volatile tail;
     Packet *volatile head;
     u16 used;
     u16 limit;

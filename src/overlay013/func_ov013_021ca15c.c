@@ -53,7 +53,7 @@ static inline void setLoader(Loader *loader, int mode, int y) {
 
 void func_ov013_021ca15c(int mode) {
     Loader loader;
-    CursorFiles files;
+    CursorFiles files;      /* the original reads both paths up front */
 
     func_020139b4();
     files = data_ov013_021cb750.cursors;
