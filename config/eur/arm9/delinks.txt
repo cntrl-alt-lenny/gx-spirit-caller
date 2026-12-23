@@ -9319,7 +9319,7 @@ src/main/func_02051b10.legacy_sp3.c:
     complete
     .text start:0x02051b10 end:0x02051c4c
 
-src/main/func_02051c4c.s:
+src/main/func_02051c4c.legacy_sp3.c:
     complete
     .text start:0x02051c4c end:0x02051d84
 
