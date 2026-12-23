@@ -4539,7 +4539,7 @@ src/overlay004/func_ov004_021facb0.s:
     complete
     .text start:0x021facb0 end:0x021face4
 
-src/overlay004/func_ov004_021face4.s:
+src/overlay004/func_ov004_021face4.legacy_sp3.c:
     complete
     .text start:0x021face4 end:0x021fadb0
 
