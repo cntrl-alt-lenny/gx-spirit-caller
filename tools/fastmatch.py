@@ -201,6 +201,8 @@ def _tier_for(c_path: Path) -> str:
     name = str(c_path)
     if name.endswith(".legacy_sp3.c"):
         return "sp3"
+    if name.endswith(".sp1p2.c"):
+        return "2.0/sp1p2"
     if name.endswith(".legacy.c") or name.endswith(".thumb.c"):
         return "legacy"
     return "2.0"
@@ -302,7 +304,7 @@ def summarize_compile_error(combined: str, n: int | None = None) -> str:
 # suffix also ends in plain ".c", so a bare ".c" strip tried first would
 # leave "func_X.legacy" as the stem for a "func_X.legacy.c" input.
 # Mirrors batch_sha1.py's _c_to_s_rel / _TIER_SUFFIXES exactly.
-_TIER_SUFFIXES = (".legacy_sp3.c", ".legacy.c", ".thumb.c")
+_TIER_SUFFIXES = (".legacy_sp3.c", ".legacy.c", ".sp1p2.c", ".thumb.c")
 
 # Same regexes as batch_sha1.py's own stale-sibling self-heal, reused
 # rather than re-derived: ninja's own fatal-configuration-error line

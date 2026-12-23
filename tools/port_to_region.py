@@ -67,8 +67,8 @@ Out of scope for v1:
   layout; the port_to_region tool emits the same `#include`
   lines verbatim.
 - Conditional-compilation (Style A vs Style B per-routing-tier)
-  source layouts (`*.legacy.c`, `*.legacy_sp3.c`): the tool
-  preserves the `.legacy.c` suffix verbatim if the EUR source
+  source layouts (`*.legacy.c`, `*.legacy_sp3.c`, `*.sp1p2.c`): the
+  tool preserves the routing suffix verbatim if the EUR source
   has it; brain decides per-target whether the target region
   needs the same routing tier.
 
@@ -281,8 +281,8 @@ def module_to_src_dir(module: str) -> str:
 
 
 def parse_filename_stem(stem: str) -> tuple[str, str, int] | None:
-    """Parse a source-file stem (already stripped of `.legacy` /
-    `.legacy_sp3` routing suffix and `.c` extension). Returns
+    """Parse a source-file stem (already stripped of its routing
+    suffix, see `routing_suffixes`, and `.c` extension). Returns
     `(prefix, module, addr)` or None if the stem doesn't match any
     accepted address-keyed pattern.
 
@@ -1288,12 +1288,12 @@ def compute_output_path(
         src/overlay002/ov002_<eur>.c + target=jpn, stem=ov002_<jpn>
             → src/jpn/overlay002/ov002_<jpn>.c
 
-    `.legacy.c`, `.legacy_sp3.c`, and `.thumb.c` suffixes are preserved
+    `.legacy.c`, `.legacy_sp3.c`, `.sp1p2.c` and `.thumb.c` are preserved
     (brief 587: routed through the shared `routing_suffixes` module
     rather than a locally hand-rolled if/elif chain).
     """
     suffix = source_path.suffix
-    # Detect compound suffix (.legacy.c / .legacy_sp3.c / .thumb.c) —
+    # Detect compound suffix (.legacy.c / .legacy_sp3.c / .sp1p2.c / .thumb.c) —
     # these show up in `source_path.stem` because Path.stem only
     # strips the final ".c".
     name_stem, routing_suffix = split_routing_suffix(source_path.stem)

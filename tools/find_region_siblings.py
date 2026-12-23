@@ -72,6 +72,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from parsers import parse_symbols_file
+from routing_suffixes import strip_routing_suffix
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
@@ -600,10 +601,7 @@ def find_eur_matched() -> list[tuple[str, int]]:
     out: list[tuple[str, int]] = []
     addr_re = re.compile(r"(func_(?:ov\d+_)?)?([0-9a-fA-F]{8})")
     for src in SRC_DIR.rglob("*.c"):
-        # Heuristic: skip *.legacy.c name's "legacy" suffix
-        stem = src.stem
-        if stem.endswith(".legacy") or stem.endswith(".legacy_sp3"):
-            stem = stem.rsplit(".legacy", 1)[0]
+        stem = strip_routing_suffix(src.stem)
         m = addr_re.search(stem)
         if not m:
             continue

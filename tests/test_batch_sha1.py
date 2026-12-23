@@ -64,6 +64,9 @@ class TestCToSRel(unittest.TestCase):
     def test_legacy_sp3_c(self):
         self.assertEqual(bs._c_to_s_rel("src/main/func_X.legacy_sp3.c"), "src/main/func_X.s")
 
+    def test_sp1p2_c(self):
+        self.assertEqual(bs._c_to_s_rel("src/main/func_X.sp1p2.c"), "src/main/func_X.s")
+
     def test_thumb_c(self):
         self.assertEqual(
             bs._c_to_s_rel("src/overlay004/func_ov004_021dbbc8.thumb.c"),

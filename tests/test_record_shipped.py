@@ -131,6 +131,7 @@ class TestRecordShipped(unittest.TestCase):
             ("func_02000020.c", "default"),
             ("func_02000020.legacy.c", "legacy"),
             ("func_02000020.legacy_sp3.c", "legacy_sp3"),
+            ("func_02000020.sp1p2.c", "sp1p2"),
             ("func_02000020.thumb.c", "thumb"),
         ):
             for arguments in ((), ("--tier", tier)):
@@ -144,6 +145,7 @@ class TestRecordShipped(unittest.TestCase):
             ("func_02000020.legacy.c", "default"),
             ("func_02000020.legacy_sp3.c", "legacy"),
             ("func_02000020.c", "legacy_sp3"),
+            ("func_02000020.sp1p2.c", "default"),
         ):
             with self.subTest(c_name=c_name, tier=tier):
                 result, rows = self._ship(c_name, "--tier", tier)

@@ -16,7 +16,7 @@ the delinks.txt TU's active entry. `text_size` is read from that now-active
 entry directly (not the old `.s` header, which no longer exists post-flip).
 
 The tier is the one the file name selects (`.legacy.c`, `.legacy_sp3.c`,
-`.thumb.c`, or `default` for a plain `.c`), because that suffix is what picks
+`.sp1p2.c`, `.thumb.c`, or `default` for a plain `.c`), because that suffix is what picks
 the compiler. `--tier` is only a cross-check: a value that contradicts the
 file name is refused.
 
