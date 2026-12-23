@@ -13,7 +13,7 @@ extern unsigned int func_ov002_02257750(void *ctx, int (*cb)(void *, int, int));
 extern int func_ov002_02257878();
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_0226b258();
+extern int func_ov002_0226b258(int player, int slot);
 int func_ov002_02229b54(struct Self *self) {
     switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
     case 0x80:

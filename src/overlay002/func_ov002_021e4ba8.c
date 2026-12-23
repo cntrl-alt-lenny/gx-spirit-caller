@@ -48,7 +48,6 @@ extern int func_ov002_021b04c8(void);
 extern void func_ov002_021b0c54(struct Record *p, int n);
 extern void func_ov002_021b1458(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov002_021b1570(int a, int b, void *c, int n);
-/* Existing definition says void, but this caller tests the sink return in r0. */
 extern int func_ov002_021b30ac(int arg0, int arg1, int arg2);
 extern u16 func_ov002_021b3774(int arg0,int arg1,int arg2,int arg3);
 extern unsigned short func_ov002_021b3864(int arg0, int arg1, int arg2, int arg3);
@@ -64,8 +63,7 @@ extern int func_ov002_021bb444(int self, int id);
 extern int func_ov002_021bd710(int a, int b);
 extern int func_ov002_021c3ae4(int arg0, int arg1);
 extern int func_ov002_021c3b60(int player, int arg1);
-/* This caller supplies only r0 and r1, unlike the four-argument thunk definition. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern void func_ov002_021d479c(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
 extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d5b80(int arg0, int arg1, int arg2, int arg3);
@@ -96,8 +94,7 @@ extern void func_ov002_02256f38(int card);
 extern int func_ov002_0225702c(void);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 extern int func_ov002_02257cfc(struct Self02257cfc *self, int arg1);
-/* This caller omits the unused third parameter of the forwarding thunk. */
-extern int func_ov002_0226b258();
+extern int func_ov002_0226b258(int player, int slot);
 int func_ov002_021e4ba8(void) {
  int current=data_ov002_022ce288.f480-1;
  struct Record *r = &data_ov002_022ce588[current];

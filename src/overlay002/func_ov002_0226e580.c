@@ -3,8 +3,7 @@ extern char data_ov002_022cf16c[];
 extern int func_ov002_0226e46c(int value);
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
 extern int func_ov002_021ca2b8(int a);
-/* Original calls these thunks with only the explicitly initialized arguments. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021ca698(int arg0, int arg1);
 extern int func_ov002_021bc618(int arg0);
 extern unsigned int func_0202b878(int id);

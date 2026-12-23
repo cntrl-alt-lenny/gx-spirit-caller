@@ -5,11 +5,11 @@ extern unsigned int func_0202b878(int), func_0202b890(int);
 extern int func_0202e310(int), func_0202e42c(int), func_0202e79c(int), func_0202f1d8(int), func_0202f218(int), func_0202f59c(int);
 extern int func_ov002_021b9ecc(int,int), func_ov002_021c1ad0(int,int), func_ov002_021c1d4c(int,int);
 extern int func_ov002_021b3ecc(int,int,int), func_ov002_021b4120(int,int,int), func_ov002_021b3fd8(int,int,int,int), func_ov002_021b34f4(int,int,int,int);
-/* These existing void definitions discard the return value read by this caller. */
 extern int func_ov002_021b314c(int,int,int), func_ov002_021b30ac(int,int,int);
 extern int func_ov002_021b359c(int,int), func_ov002_021b31b8(int,int,int,int), func_ov002_021b90a8(int,int);
 /* Original calls supply two arguments to these four-parameter thunks. */
-extern int func_ov002_021bbc58(), func_ov002_021c84e0(), func_ov002_021c8940(), func_ov002_021bb90c();
+extern int func_ov002_021c8940(int player, int slot);
+extern int func_ov002_021bbc58(), func_ov002_021c84e0(), func_ov002_021bb90c();
 extern int func_ov002_021bbbc0(int,int,int), func_ov002_021bbc68(int,int,int), func_ov002_021bae7c(int,int,int);
 extern int func_ov002_021b3240(int,int,int,int), func_ov002_021c8470(int,int), func_ov002_021bd198(int), func_ov002_021bbf50(int), func_ov002_021bd6c8(int);
 extern int func_ov002_021bc16c(int,u16,u16);
