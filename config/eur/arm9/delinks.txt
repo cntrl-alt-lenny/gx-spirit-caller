@@ -16138,7 +16138,7 @@ src/main/func_0208e200.c:
     complete
     .text start:0x0208e200 end:0x0208e220
 
-src/main/func_0208e220.s:
+src/main/func_0208e220.c:
     complete
     .text start:0x0208e220 end:0x0208e254
 
