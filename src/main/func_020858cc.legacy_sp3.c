@@ -16,7 +16,7 @@ void func_020858cc(struct Dst *d, struct Src *s)
     d->f14 = s->f22;
     d->f4 = (-s->f20 * func_0208bed8()) >> 12;
     func_0208be38(w, h);
-    d->f30 = s->f2c * ((unsigned int)-(s->f20 + s->f22) + 0x1000) * 8;
+    d->f30 = s->f2c * (-(s->f20 + s->f22) + 0x1000u) * 8;
     d->f34 = s->f2e * ((s->f20 - s->f22) + 0x1000) * 8;
     d->f10 = (s->f20 * func_0208bed8()) >> 12;
 }

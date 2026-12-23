@@ -5,7 +5,8 @@ typedef unsigned int u32;
 
 typedef struct { void *vtable; int a, b, state; } Heap;
 typedef struct { int index; u16 first, last, previous, other, pad0c, saved; int pad10, active; } Cell;
-typedef struct { Cell cell; int pad18; u16 sprites[128][4]; } Bank;
+typedef struct { int attr; u16 flags; u16 pad; } Sprite;
+typedef struct { Cell cell; int pad18; Sprite sprites[128]; } Bank;
 typedef struct { int f0, f4, f8, fc, f10, f14, f18; char sub[4]; char pad20[0xc]; } Loader;
 typedef struct { u16 h_0; char pad[2]; char *p_4; } Archive;
 typedef struct {
@@ -51,7 +52,6 @@ Screen data_ov018_021ad8a8 = {0};
 
 typedef struct { u32 low8:8; u32 mode:5; u32 high:19; } DisplayControl;
 typedef struct { short left, top, right, bottom; } Rect;
-typedef struct { int attr; u16 flags; u16 pad; } Sprite;
 typedef struct { u32 a, b; char pad8[0x14]; struct { u32 low8:8; u32:24; }; char pad20[4]; struct { u32:17; u32 mid4:4; u32:11; }; } state_t;
 typedef struct { char pad0[0x34]; int page; int pad38; int result; } GameState;
 typedef struct { u32 language:3; } Settings;
@@ -59,9 +59,11 @@ typedef struct { u32 language:3; } Settings;
 extern GameState data_021040ac[];
 extern u32 data_02104f4c[];
 extern state_t data_02102c90;
-extern char data_02104bac[], data_02104f1c[];
+extern struct { char pad[0x54]; u16 pressed, repeat; } data_02104bac;
+extern struct { char pad[0x1c]; int f1c; } data_02104f1c;
 extern int data_ov018_021ad738[][8];
-extern char data_ov018_021ad798[], data_ov018_021ad79c[], data_ov018_021ad7a0[], data_ov018_021ad7a4[];
+/* Four files per sprite set, per mode. */
+extern int data_ov018_021ad798[][2][4], data_ov018_021ad79c[][2][4], data_ov018_021ad7a0[][2][4], data_ov018_021ad7a4[][2][4];
 extern const u16 data_ov018_021ad2e4[], data_ov018_021ad2f0[], data_ov018_021ad2fc[], data_ov018_021ad308[];
 
 static inline int getLanguage(void) {
@@ -111,14 +113,14 @@ extern void func_0207e8b8(Loader *self);
 extern int func_0207ec28(int glyph);
 extern void func_0207ec68(Cell *);
 extern void func_0207ed94(Cell *);
-extern int func_0207f05c(void *,void *,u16);
+extern int func_0207f05c(void *,void *,int);
 extern int func_0207f138(void *p,int a,int b,int c);
 extern void func_0207f420(void);
 extern void func_0207f510(int s, int b, int c, void *d);
 extern void func_0207f610(int s, int b, int c, void *d);
 extern void func_0207f85c(int *);
 extern void func_0207f884(int *);
-extern int func_0207f934(int handle, int code, int pal, int z, int *pos, int x, int y);
+extern int func_0207f934(Sprite *out, u32 count, void *cell, void *matrix, int *offset, u16 index, int mode);
 extern void func_0207fce0(void *,int);
 extern void func_0207fd28(void *pal, int len);
 extern void func_0207fd60(int *,void *,int);
@@ -134,7 +136,7 @@ extern void func_0208d7ac(u16 v);
 extern void func_0208da2c(int v);
 extern int func_0208df60(void);
 extern int func_0208e220(void);
-extern void func_0208e2f4(int *,int,int);
+extern void func_0208e2f4(volatile u16 *,int,int);
 extern void func_0208e318(int *,int,int,int,int);
 extern void func_020944a4(void *src, int dst, int len);
 extern void func_02094504(u32 value,void *dest,u32 size);
@@ -222,10 +224,10 @@ void func_ov018_021aa880(int a0, int a1, int a2, int a3) {
     int mode = func_ov018_021aa818(a0);
     int h1;
     int h2;
-    h1 = func_0201edac(&s1, *(int *)(data_ov018_021ad798 + mode * 0x20 + a0 * 0x10));
+    h1 = func_0201edac(&s1, data_ov018_021ad798[mode][a0][0]);
     func_0207f610(s1, a2, a1, data_ov018_021ad884);
     Task_Invoke((void *)h1);
-    h2 = func_0201ede4(&s0, *(int *)(data_ov018_021ad79c + mode * 0x20 + a0 * 0x10));
+    h2 = func_0201ede4(&s0, data_ov018_021ad79c[mode][a0][0]);
     func_0207f510(s0, a3, a1, data_ov018_021ad870);
     Task_Invoke((void *)h2);
 }
@@ -233,8 +235,8 @@ void func_ov018_021aa880(int a0, int a1, int a2, int a3) {
 /* Load the two layout files of sprite set a0. */
 void func_ov018_021aa920(int a0, int *out1, int *out2, int a3, int a4) {
     int mode = func_ov018_021aa818(a0);
-    *out1 = func_0201ed74(a3, *(int *)(data_ov018_021ad7a0 + mode * 0x20 + a0 * 0x10));
-    *out2 = func_0201ed3c(a4, *(int *)(data_ov018_021ad7a4 + mode * 0x20 + a0 * 0x10));
+    *out1 = func_0201ed74(a3, data_ov018_021ad7a0[mode][a0][0]);
+    *out2 = func_0201ed3c(a4, data_ov018_021ad7a4[mode][a0][0]);
 }
 
 /* Free both pointers and clear them. */
@@ -270,19 +272,19 @@ void func_ov018_021aaa3c(u16 *dst) {
 }
 
 /* Draw a sprite bank at (x, y); return how many sprites it used. */
-int func_ov018_021aaa88(Bank *bank, int *a1, int a2, int a3, int a4) {
+int func_ov018_021aaa88(Bank *bank, Sprite **a1, int a2, int a3, int a4) {
     int pos[2];
     int r = func_0207ec28((int)bank);
     int ret;
     pos[0] = a3 << 12;
     pos[1] = a4 << 12;
-    ret = func_0207f934(*a1, (unsigned short)r, a2, 0, pos, 0, 0);
-    *a1 += ret << 3;
+    ret = func_0207f934(*a1, (unsigned short)r, (void *)a2, 0, pos, 0, 0);
+    *a1 += ret;
     return ret;
 }
 
 /* Draw the second choice (or the only one). */
-int func_ov018_021aaaf0(Bank *bank, int *a1) {
+int func_ov018_021aaaf0(Bank *bank, Sprite **a1) {
     Screen *screen = &data_ov018_021ad8a8;
     int mode;
     int sub;
@@ -316,9 +318,9 @@ int func_ov018_021aaaf0(Bank *bank, int *a1) {
 }
 
 /* Draw the first choice, unless there is only one. */
-int func_ov018_021aabd8(Bank *bank, int *a1) {
+int func_ov018_021aabd8(Bank *bank, Sprite **a1) {
     Screen *screen = &data_ov018_021ad8a8;
-    Sprite *cell = (Sprite *)*a1;
+    Sprite *cell = *a1;
     int mode;
     int n = 0;
     int i;
@@ -351,15 +353,15 @@ int func_ov018_021aabd8(Bank *bank, int *a1) {
 }
 
 /* Draw the moving sprite at horizontal offset a2. */
-int func_ov018_021aace4(Bank *bank, int *a1, int a2) {
+int func_ov018_021aace4(Bank *bank, Sprite **a1, int a2) {
     int pos[2];
     int r = func_0207ec28((int)bank);
     int ret;
     func_0207fd28(data_ov018_021ad8a8.animation, 0x1000);
     pos[0] = (a2 + 0x80) << 12;
     pos[1] = 0x60000;
-    ret = func_0207f934(*a1, (unsigned short)r, data_ov018_021ad8a8.animation[11], 0, pos, 0, 0);
-    *a1 += ret << 3;
+    ret = func_0207f934(*a1, (unsigned short)r, (void *)data_ov018_021ad8a8.animation[11], 0, pos, 0, 0);
+    *a1 += ret;
     return ret;
 }
 
@@ -372,7 +374,7 @@ void func_ov018_021aad64(void) {
 
 /* Button A or B asks to skip. */
 void func_ov018_021aad90(void) {
-    unsigned short in = *(unsigned short *)(data_02104bac + 0x54);
+    unsigned short in = data_02104bac.pressed;
     Screen *screen = &data_ov018_021ad8a8;
     if (in & 1) {
         screen->flags.skip = 1;
@@ -444,7 +446,7 @@ void func_ov018_021ab054(void) {
     Screen *screen = &data_ov018_021ad8a8;
     unsigned short in;
     unsigned short in2;
-    in = *(unsigned short *)(data_02104bac + 0x54);
+    in = data_02104bac.pressed;
     if (in & 1) {
         func_02037208(0x97, -1, 0, 1);
         screen->flags.next = 1;
@@ -454,7 +456,7 @@ void func_ov018_021ab054(void) {
     if (screen->flags.side) {
         return;
     }
-    in2 = *(unsigned short *)(data_02104bac + 0x56);
+    in2 = data_02104bac.repeat;
     if ((in2 & 0x40) && screen->option > 0) {
         func_02037208(0x38, -1, 0, 1);
         screen->option = screen->option - 1;
@@ -476,7 +478,7 @@ void func_ov018_021ab054(void) {
 void func_ov018_021ab13c(void) {
     Screen *screen = &data_ov018_021ad8a8;
     unsigned short in;
-    in = *(unsigned short *)(data_02104bac + 0x54);
+    in = data_02104bac.pressed;
     if (in & 8) {
         func_02037208(0x3a, -1, 0, 1);
         screen->flags.next = 1;
@@ -498,7 +500,7 @@ int func_ov018_021ab1c4(void) {
     display[0] &= ~0x1f00;
     display[0x400] &= ~0x1f00;
     Fill32(0,st,sizeof(Screen));
-    func_0207deb0(&data_ov018_021ad860, *(int *)(data_02104f1c + 0x1c), 4);
+    func_0207deb0(&data_ov018_021ad860, data_02104f1c.f1c, 4);
     func_0200592c();
     func_0208d1e4(0x1ff);
     func_02094504(0,(void *)0x06800000,0xa4000);
@@ -601,11 +603,15 @@ int func_ov018_021ab4f4(void) {
     return 1;
 }
 
-#define F (&base->flags)
 #define D0 ((volatile u32 *)0x04000000)
 #define D1 ((volatile u32 *)0x04001000)
-#define B0 ((int *)0x04000050)
-#define B1 ((int *)0x04001050)
+#define B0 ((volatile u16 *)0x04000050)
+#define B1 ((volatile u16 *)0x04001050)
+
+static inline void showLayers(volatile u32 *display, int mask) {
+    u32 layers = (*display & 0x1f00) >> 8;
+    *display = (*display & ~0x1f00) | ((layers | mask) << 8);
+}
 
 /* The per-frame step: run the current mode, draw, read input, go to the next mode. Returns 1 at the end. */
 int func_ov018_021ab694(void) {
@@ -613,53 +619,54 @@ int func_ov018_021ab694(void) {
     int ret=0;
     int i;
     Bank *p=data_ov018_021ad8a8.banks;
-    int ptr[2];
+    Sprite *ptr[2];
     int count[2]={0,0};
     int x,y;
     int a,b,c;
     u16 *tile;
     data_ov018_021ad8a8.frames+=0x1000;
     for(i=0;i<2;p++,i++) {func_0207ed94(&p->cell);func_0207ec68(&p->cell);}
-    ptr[0]=(int)base->banks[0].sprites; ptr[1]=(int)base->banks[1].sprites;
+    ptr[0]=base->banks[0].sprites; ptr[1]=base->banks[1].sprites;
     switch(base->mode) {
     case 1:
-        *(u16 *)B0=0; *(u16 *)B1=0;
-        func_ov018_021aa5fc(0,0,0,0); base->offsets[0][0]=0x100; base->offsets[0][1]=0; F->next=1; break;
+        *B0=0; *B1=0;
+        func_ov018_021aa5fc(0,0,0,0); base->offsets[0][0]=0x100; base->offsets[0][1]=0; base->flags.next=1; break;
     case 2:
-        base->time-=0x1000; if(base->time<=0) F->next=1; break;
+        base->time-=0x1000; if(base->time<=0) base->flags.next=1; break;
     case 3:
-        if(base->time==base->duration) { u32 layer=(*D0 & 0x1f00)>>8; *D0=(*D0 & ~0x1f00)|((layer | 1)<<8); }
+        if(base->time==base->duration) showLayers(D0,1);
         base->time-=0x1000; base->offsets[0][0]=func_020b3870(base->time<<8,base->duration); base->offsets[0][1]=0;
         if(base->time<=0) {
             func_ov018_021aa880(1,2,0,0);
             func_ov018_021aa920(1,(int *)&base->tiles,(int *)&base->cells,(int)&base->archive,(int)&base->layout);
             func_0207fd60(base->animation,(void *)func_0207e3bc(base->archive,0),(int)base->layout);
-            func_0207fce0(base->animation,0x1000); base->animation[2]=1; F->next=1;
+            func_0207fce0(base->animation,0x1000); base->animation[2]=1; base->flags.next=1;
         } break;
     case 5:
-        if(base->time==base->duration) {func_02037208(0xc8,-1,0,1);{ u32 layer=(*D1 & 0x1f00)>>8; *D1=(*D1 & ~0x1f00)|((layer | 0x10)<<8); }}
+        if(base->time==base->duration) {func_02037208(0xc8,-1,0,1);showLayers(D1,0x10);}
         count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,0);
         base->time-=0x1000;
-        if(base->time<=0) {func_ov018_021aa5fc(1,5,1,0);base->offsets[4][0]=0x100;base->offsets[4][1]=0;F->next=1;} break;
+        if(base->time<=0) {func_ov018_021aa5fc(1,5,1,0);base->offsets[4][0]=0x100;base->offsets[4][1]=0;base->flags.next=1;} break;
     case 6:
-        if(base->time==base->duration) { u32 layer=(*D1 & 0x1f00)>>8; *D1=(*D1 & ~0x1f00)|((layer | 1)<<8); }
+        if(base->time==base->duration) showLayers(D1,1);
         base->time-=0x1000; base->offsets[4][0]=0x200-func_020b3870(base->time<<8,base->duration); base->offsets[4][1]=0;
         count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,0);
-        if(base->time<=0) F->next=1; break;
+        if(base->time<=0) base->flags.next=1; break;
     case 7:
         if(base->time==base->duration) func_02037208(0xc9,-1,0,1);
         base->time-=0x1000; a=func_020b3870(base->time<<4,base->duration);
         func_0208e2f4(B0,1,a);func_0208e2f4(B1,0x11,a);
         count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,0);
-        if(base->time<=0) {func_0208e2f4(B0,1,0);func_0208e2f4(B1,0x11,0);F->next=1;} break;
+        if(base->time<=0) {func_0208e2f4(B0,1,0);func_0208e2f4(B1,0x11,0);base->flags.next=1;} break;
     case 4:
         base->time-=0x1000; count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,0);
-        if(base->time<=0) F->next=1; break;
+        if(base->time<=0) base->flags.next=1; break;
     case 8:
         base->time-=0x1000;base->offsets[0][0]=func_020b3870(base->time<<8,base->duration)-0x100;base->offsets[0][1]=0;
         a=0x100-func_020b3870(base->time<<8,base->duration); base->offsets[4][0]=a;base->offsets[4][1]=0;
         count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,-a);
-        if(base->time<=0) {{ u32 layer=(*D1 & 0x1f00)>>8; *D0=(*D0 & ~0x1f00)|((layer & ~1)<<8); }{ u32 layer=(*D1 & 0x1f00)>>8; *D1=(*D1 & ~0x1f00)|((layer & ~0x11)<<8); }F->next=1;}break;
+        /* The original computes the layers of D0 from D1 here. */
+        if(base->time<=0) {{ u32 layer=(*D1 & 0x1f00)>>8; *D0=(*D0 & ~0x1f00)|((layer & ~1)<<8); }{ u32 layer=(*D1 & 0x1f00)>>8; *D1=(*D1 & ~0x1f00)|((layer & ~0x11)<<8); }base->flags.next=1;}break;
     case 9:
         base->time-=0x1000;
         switch(base->time>>12) {
@@ -677,17 +684,17 @@ int func_ov018_021ab694(void) {
             for(i=0;i<4;i++) base->entries[i/2][i%2]=func_0207e638(base->layout,(u16)i);
             break;
         }
-        if(base->time<=0) F->next=1; break;
+        if(base->time<=0) base->flags.next=1; break;
     case 10:
-        if(base->time==base->duration) { u32 layer=(*D0 & 0x1f00)>>8; *D0=(*D0 & ~0x1f00)|((layer | 3)<<8); }
+        if(base->time==base->duration) showLayers(D0,3);
         base->time-=0x1000;base->offsets[0][0]=func_020b3870(base->time<<8,base->duration);base->offsets[0][1]=0;
         base->offsets[1][0]=0x200-func_020b3870(base->time<<8,base->duration);base->offsets[1][1]=0;
-        if(base->time<=0) F->next=1;break;
+        if(base->time<=0) base->flags.next=1;break;
     case 11:
         func_0208e2f4(B0,3,func_020b3870(base->time<<4,base->duration));
         if(base->time==base->duration) {func_02037208(0xca,-1,0,1);func_ov018_021aa5fc(4,0,0,0);base->offsets[0][0]=0;base->offsets[0][1]=0;}
         base->time-=0x1000;
-        if(base->time<=0) {func_0208e2f4(B0,1,0);func_0208e2f4(B1,0x11,0);F->next=1;}break;
+        if(base->time<=0) {func_0208e2f4(B0,1,0);func_0208e2f4(B1,0x11,0);base->flags.next=1;}break;
     case 12:
         a=func_020b3870(base->time<<4,base->duration);func_0208e2f4(B0,0xb,a);func_0208e2f4(B1,0x1b,a);
         if(base->time==base->duration) {
@@ -701,21 +708,21 @@ int func_ov018_021ab694(void) {
             *D0=(*D0 & ~0x1f00)|0x900;*D1=(*D1 & ~0x1f00)|0x1a00;
         }
         base->time-=0x1000;count[1]+=func_ov018_021aaaf0(&base->banks[1],ptr+1);count[1]+=func_ov018_021aabd8(&base->banks[1],ptr+1);
-        if(base->time<=0) {func_0208e2f4(B0,9,0);func_0208e2f4(B1,0x13,0);F->next=1;}break;
+        if(base->time<=0) {func_0208e2f4(B0,9,0);func_0208e2f4(B1,0x13,0);base->flags.next=1;}break;
     case 13:
         base->time-=0x1000;*D0=(*D0 & ~0x1f00)|0x900;
-        if(base->time<=0) {func_0208e2f4(B0,0,0);func_0208e2f4(B1,0,0);{ u32 layer=(*D1 & 0x1f00)>>8; *D1=(*D1 & ~0x1f00)|((layer | 0x12)<<8); }base->time=0;base->duration=0;F->next=1;}break;
+        if(base->time<=0) {func_0208e2f4(B0,0,0);func_0208e2f4(B1,0,0);showLayers(D1,0x12);base->time=0;base->duration=0;base->flags.next=1;}break;
     case 14:
         count[1]+=func_ov018_021aaaf0(&base->banks[1],ptr+1);count[1]+=func_ov018_021aabd8(&base->banks[1],ptr+1);break;
     case 15:
         count[1]+=func_ov018_021aaaf0(&base->banks[1],ptr+1);count[1]+=func_ov018_021aabd8(&base->banks[1],ptr+1);
-        base->time-=0x1000;if(base->time<=0) {base->time=0;base->duration=0;F->next=1;}break;
+        base->time-=0x1000;if(base->time<=0) {base->time=0;base->duration=0;base->flags.next=1;}break;
     case 16:
         base->time-=0x1000;
         if(base->time>=(base->duration>>1)) {
             a=func_020b3870((base->duration-base->time)<<4,base->duration>>1);
             count[1]+=func_ov018_021aaaf0(&base->banks[1],ptr+1);count[1]+=func_ov018_021aabd8(&base->banks[1],ptr+1);
-            func_0208e318(B0,0x11,8,0x10-a,a);func_0208e318(B1,0x11,8,0x10-a,a);
+            func_0208e318((int *)B0,0x11,8,0x10-a,a);func_0208e318((int *)B1,0x11,8,0x10-a,a);
         } else {
             a=func_020b3870(base->time<<3,base->duration>>1)-8;*D0=(*D0 & ~0x1f00)|0x800;*D1=(*D1 & ~0x1f00)|0x800;
             func_0208e2f4(B0,8,a);func_0208e2f4(B1,8,a);
@@ -732,7 +739,7 @@ int func_ov018_021ab694(void) {
             for(y=a;y<a+4;y++) { *tile++=0xf000;for(x=1;x<0x1f;x++) *tile++=c++|0xf000;*tile++=0xf000; }
             for(y=a+4;y<0x18;y++) { *tile++=0xf000;for(x=1;x<0x1f;x++) *tile++=c++|0xe000;*tile++=0xe000; }
             func_02001bc8((u16 *)0x050001c0,0x7fff,0x421);func_02001bc8((u16 *)0x050001e0,0x3ff,0x1f);
-            base->time=0;base->duration=0;F->next=1;
+            base->time=0;base->duration=0;base->flags.next=1;
         }break;
     case 17:*D0=(*D0 & ~0x1f00)|0x900;break;
     case 18:
@@ -740,7 +747,7 @@ int func_ov018_021ab694(void) {
         func_0208e2f4(B0,8,a);func_0208e2f4(B1,8,a);
         if(base->time<=0) {
             *(volatile u16 *)0x04000008=(*(volatile u16 *)0x04000008&0x43)|0x1c80;
-            func_ov018_021aa5fc(4,0,0,0);base->time=0;base->duration=0;F->next=1;
+            func_ov018_021aa5fc(4,0,0,0);base->time=0;base->duration=0;base->flags.next=1;
         }break;
     case 19:
         if(base->time==0) {
@@ -751,22 +758,22 @@ int func_ov018_021ab694(void) {
             int column, row, index=1;
             for(row=0;row<24;row++) for(column=0;column<32;column++) { *map++=index|0xe000; index++; }
             func_02008548();
-        }base->time++;F->next=1;break;
+        }base->time++;base->flags.next=1;break;
     }
     for(i=0;i<2;i++) {
         if(count[i]>0) func_0207f05c(&base->banks[i].cell,base->banks[i].sprites,(u16)count[i]);
     }
     switch(base->mode) {case 2:case 3:case 4:case 5:case 6:case 7:case 8:case 9:case 10:case 11:func_ov018_021aad64();break;case 14:func_ov018_021aaddc();break;}
     if(func_02006194()==0) switch(base->mode) {case 2:case 3:case 4:case 5:case 6:case 7:case 8:case 9:case 10:case 11:func_ov018_021aad90();break;case 14:func_ov018_021ab054();break;case 17:func_ov018_021ab13c();break;}
-    if(F->skip==1) {
+    if(base->flags.skip==1) {
         base->flags.skip=0;
         switch(base->mode) {
         case 2:case 3:case 4:case 5:case 6:case 7:case 8:case 9:case 10:case 11:startTimer(0x3c000);base->mode=12;base->flags.next=0;break;
         case 17:startTimer(0x1e000);base->mode=18;break;
         }
     }
-    if(F->next==1) {
-        F->next=0;
+    if(base->flags.next==1) {
+        base->flags.next=0;
         switch(base->mode) {
         case 1:startTimer(0x1e000);base->mode=2;break;
         case 2:startTimer(0x1e000);base->mode=3;break;
@@ -785,7 +792,7 @@ int func_ov018_021ab694(void) {
         case 15:
             if(base->option==0) {
                 data_021040ac[0].result=1;func_02036590(0x08f00000,0x1e);func_02036590(0x08f00003,0x1e);startTimer(0x1e000);base->mode=20;ret=1;
-            } else if(F->side==1) {
+            } else if(base->flags.side==1) {
                 data_021040ac[0].result=2;func_02036590(0x08f00000,0x1e);func_02036590(0x08f00003,0x1e);startTimer(0x1e000);base->mode=20;ret=1;
             } else {startTimer(0x3c000);base->mode=16;}break;
         case 16:func_02036590(0x08f00000,0);func_02036590(0x08f00003,0);func_02037208(0x36,-1,0,1);base->mode=17;break;
@@ -800,7 +807,6 @@ int func_ov018_021ab694(void) {
     }
     return ret;
 }
-#undef F
 #undef D0
 #undef D1
 #undef B0

@@ -11,7 +11,7 @@ typedef struct { char pad[0x10]; u16 *table_10; } state_hw_t;
 typedef struct { char pad0[0x28]; void *f_28, *f_2c; char pad30[0xc]; void *f_3c; char pad40[0x20]; void *f_60; } state_ov005_021abbfc_t;
 typedef struct { char pad[0x1888]; u32 bits[14]; unsigned short flags:4; unsigned short rest:12; } Global;
 extern Global data_02104f4c;
-extern char data_ov010_021b91b4[];
+extern struct { char pad[0x128]; State *f128; } data_ov010_021b91b4;
 typedef struct { char pad[0x7c]; void *f7c; void *f80; char pad84[0xe0]; void *f164; void *f168; void *f16c; } Work;
 extern Work data_ov010_021b9260;
 extern void *data_ov010_021b93b4, *data_ov010_021b93b8;
@@ -38,7 +38,7 @@ int func_ov010_021b65e4(void) {
     func_ov010_021b35a4(&data_ov010_021b93b4, &data_ov010_021b93b8, &data_ov010_021b93bc, &data_ov010_021b93c0);
     index = 0;
     depth = 0;
-    h = func_ov005_021ab274(*(State **)(data_ov010_021b91b4 + 0x128), 0, &stack[0].cur);
+    h = func_ov005_021ab274(data_ov010_021b91b4.f128, 0, &stack[0].cur);
     root = h;
     valid = 1;
     do {
