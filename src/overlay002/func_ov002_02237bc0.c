@@ -17,7 +17,7 @@ struct Self {
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1a8[];
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
 int func_ov002_02237bc0(struct Self *self) {
     char *rowBase = data_ov002_022cf16c + (self->b0 & 1) * 0x868 + 0x30;

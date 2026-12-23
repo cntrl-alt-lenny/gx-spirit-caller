@@ -1,5 +1,7 @@
 #pragma thumb on
-unsigned func_ov004_021dbd34(unsigned x) {
-    return ((x << 24) & 0xFF000000) | (((x << 8) & 0x00FF0000) |
-           (((x >> 24) & 0xFF) | ((x >> 8) & 0x0000FF00)));
+#include "ov004_aoss.h"
+/* ntohl. */
+u32 func_ov004_021dbd34(u32 x) {
+    return ((x << 24) & 0xff000000) | (((x << 8) & 0x00ff0000) |
+           (((x >> 24) & 0xff) | ((x >> 8) & 0x0000ff00)));
 }

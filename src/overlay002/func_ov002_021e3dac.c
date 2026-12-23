@@ -28,7 +28,7 @@ extern int func_ov002_021b3ecc(int a,int b,int c);
 extern int func_ov002_021b9ecc(int a,int b);
 extern int func_ov002_021ba0b0(Obj *p);
 extern void func_ov002_021d479c(u16 a,u16 b,u16 c,u16 d);
-extern int func_ov002_021d59cc(int a,int b,int c,int d,u16 e);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021df62c(int a,int b,int c);
 extern int func_ov002_021e2e38(struct Ov002Self2 *p);
 extern void func_ov002_021e2e80(int mode,u32 packed,int index,u32 value);

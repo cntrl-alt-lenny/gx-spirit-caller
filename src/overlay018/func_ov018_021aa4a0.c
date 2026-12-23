@@ -79,10 +79,10 @@ extern void func_02001c98(u32,u32);
 extern void func_02001d0c(state_t *,int,int);
 extern void func_02001d68(int);
 extern void func_02001e40(void *,int *,int *);
-extern void func_02004f58(state_t *,int,int,int,int,int);
-extern void func_02005088(state_t *,int,int,int,int,int);
-extern int func_020054a4(int,int);
-extern void func_02005800(int value);
+extern void func_02004f58(state_t *,char *,int,int,int,int);
+extern void func_02005088(state_t *,char *,int,int,int,int);
+extern int func_020054a4(char *,int);
+extern void func_02005800(void (*callback)(void));
 extern void func_020058b4(void);
 extern void func_0200592c(void);
 extern void func_02005bfc(int flags);
@@ -140,7 +140,6 @@ extern void func_0208e2f4(volatile u16 *,int,int);
 extern void func_0208e318(int *,int,int,int,int);
 extern void func_020944a4(void *src, int dst, int len);
 extern void func_02094504(u32 value,void *dest,u32 size);
-extern int func_020b3870(int,int);
 extern void func_ov018_021ad118(u16 *src, u16 *dst, u32 packed);
 extern void func_ov018_021ad1f4(u16 *src, u16 *dst, u32 packed);
 
@@ -542,7 +541,7 @@ int func_ov018_021ab1c4(void) {
         st->option=0;
     }
     data_021040ac[0].result=0;
-    func_02005800((int)func_ov018_021aa4a0);
+    func_02005800(func_ov018_021aa4a0);
     st->mode=0;
     return 1;
 }
@@ -592,7 +591,7 @@ int func_ov018_021ab4f4(void) {
     t = p->time - 0x1000;
     p->time = t;
     if (t < 0) p->time = 0;
-    v = func_020b3870(-(p->time << 4), p->duration);
+    v = -(p->time << 4) / p->duration;
     func_0208c884(0x0400006c, v);
     func_0208c884(0x0400106c, v);
     if (p->time != 0) return 0;
@@ -622,7 +621,7 @@ int func_ov018_021ab694(void) {
     Sprite *ptr[2];
     int count[2]={0,0};
     int x,y;
-    int a,b,c;
+    int a,b,c;    /* c also holds text pointers: a variable of their own does not match */
     u16 *tile;
     data_ov018_021ad8a8.frames+=0x1000;
     for(i=0;i<2;p++,i++) {func_0207ed94(&p->cell);func_0207ec68(&p->cell);}
@@ -635,7 +634,7 @@ int func_ov018_021ab694(void) {
         base->time-=0x1000; if(base->time<=0) base->flags.next=1; break;
     case 3:
         if(base->time==base->duration) showLayers(D0,1);
-        base->time-=0x1000; base->offsets[0][0]=func_020b3870(base->time<<8,base->duration); base->offsets[0][1]=0;
+        base->time-=0x1000; base->offsets[0][0]=(base->time<<8) / base->duration; base->offsets[0][1]=0;
         if(base->time<=0) {
             func_ov018_021aa880(1,2,0,0);
             func_ov018_021aa920(1,(int *)&base->tiles,(int *)&base->cells,(int)&base->archive,(int)&base->layout);
@@ -649,12 +648,12 @@ int func_ov018_021ab694(void) {
         if(base->time<=0) {func_ov018_021aa5fc(1,5,1,0);base->offsets[4][0]=0x100;base->offsets[4][1]=0;base->flags.next=1;} break;
     case 6:
         if(base->time==base->duration) showLayers(D1,1);
-        base->time-=0x1000; base->offsets[4][0]=0x200-func_020b3870(base->time<<8,base->duration); base->offsets[4][1]=0;
+        base->time-=0x1000; base->offsets[4][0]=0x200-(base->time<<8) / base->duration; base->offsets[4][1]=0;
         count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,0);
         if(base->time<=0) base->flags.next=1; break;
     case 7:
         if(base->time==base->duration) func_02037208(0xc9,-1,0,1);
-        base->time-=0x1000; a=func_020b3870(base->time<<4,base->duration);
+        base->time-=0x1000; a=(base->time<<4) / base->duration;
         func_0208e2f4(B0,1,a);func_0208e2f4(B1,0x11,a);
         count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,0);
         if(base->time<=0) {func_0208e2f4(B0,1,0);func_0208e2f4(B1,0x11,0);base->flags.next=1;} break;
@@ -662,8 +661,8 @@ int func_ov018_021ab694(void) {
         base->time-=0x1000; count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,0);
         if(base->time<=0) base->flags.next=1; break;
     case 8:
-        base->time-=0x1000;base->offsets[0][0]=func_020b3870(base->time<<8,base->duration)-0x100;base->offsets[0][1]=0;
-        a=0x100-func_020b3870(base->time<<8,base->duration); base->offsets[4][0]=a;base->offsets[4][1]=0;
+        base->time-=0x1000;base->offsets[0][0]=(base->time<<8) / base->duration-0x100;base->offsets[0][1]=0;
+        a=0x100-(base->time<<8) / base->duration; base->offsets[4][0]=a;base->offsets[4][1]=0;
         count[1]+=func_ov018_021aace4(&base->banks[1],ptr+1,-a);
         /* The original computes the layers of D0 from D1 here. */
         if(base->time<=0) {{ u32 layer=(*D1 & 0x1f00)>>8; *D0=(*D0 & ~0x1f00)|((layer & ~1)<<8); }{ u32 layer=(*D1 & 0x1f00)>>8; *D1=(*D1 & ~0x1f00)|((layer & ~0x11)<<8); }base->flags.next=1;}break;
@@ -687,16 +686,16 @@ int func_ov018_021ab694(void) {
         if(base->time<=0) base->flags.next=1; break;
     case 10:
         if(base->time==base->duration) showLayers(D0,3);
-        base->time-=0x1000;base->offsets[0][0]=func_020b3870(base->time<<8,base->duration);base->offsets[0][1]=0;
-        base->offsets[1][0]=0x200-func_020b3870(base->time<<8,base->duration);base->offsets[1][1]=0;
+        base->time-=0x1000;base->offsets[0][0]=(base->time<<8) / base->duration;base->offsets[0][1]=0;
+        base->offsets[1][0]=0x200-(base->time<<8) / base->duration;base->offsets[1][1]=0;
         if(base->time<=0) base->flags.next=1;break;
     case 11:
-        func_0208e2f4(B0,3,func_020b3870(base->time<<4,base->duration));
+        func_0208e2f4(B0,3,(base->time<<4) / base->duration);
         if(base->time==base->duration) {func_02037208(0xca,-1,0,1);func_ov018_021aa5fc(4,0,0,0);base->offsets[0][0]=0;base->offsets[0][1]=0;}
         base->time-=0x1000;
         if(base->time<=0) {func_0208e2f4(B0,1,0);func_0208e2f4(B1,0x11,0);base->flags.next=1;}break;
     case 12:
-        a=func_020b3870(base->time<<4,base->duration);func_0208e2f4(B0,0xb,a);func_0208e2f4(B1,0x1b,a);
+        a=(base->time<<4) / base->duration;func_0208e2f4(B0,0xb,a);func_0208e2f4(B1,0x1b,a);
         if(base->time==base->duration) {
             func_ov018_021aa794(5,6,0);func_ov018_021aa5fc(4,0,0,0);
             base->offsets[0][0]=0;base->offsets[0][1]=0;base->offsets[4][0]=0;base->offsets[4][1]=0;base->offsets[5][0]=0;base->offsets[5][1]=0;
@@ -720,11 +719,11 @@ int func_ov018_021ab694(void) {
     case 16:
         base->time-=0x1000;
         if(base->time>=(base->duration>>1)) {
-            a=func_020b3870((base->duration-base->time)<<4,base->duration>>1);
+            a=((base->duration-base->time)<<4) / (base->duration>>1);
             count[1]+=func_ov018_021aaaf0(&base->banks[1],ptr+1);count[1]+=func_ov018_021aabd8(&base->banks[1],ptr+1);
             func_0208e318((int *)B0,0x11,8,0x10-a,a);func_0208e318((int *)B1,0x11,8,0x10-a,a);
         } else {
-            a=func_020b3870(base->time<<3,base->duration>>1)-8;*D0=(*D0 & ~0x1f00)|0x800;*D1=(*D1 & ~0x1f00)|0x800;
+            a=(base->time<<3) / (base->duration>>1)-8;*D0=(*D0 & ~0x1f00)|0x800;*D1=(*D1 & ~0x1f00)|0x800;
             func_0208e2f4(B0,8,a);func_0208e2f4(B1,8,a);
         }
         if(base->time<=0) {
@@ -732,8 +731,8 @@ int func_ov018_021ab694(void) {
             *(volatile u16 *)0x04000008=(*(volatile u16 *)0x04000008&0x43)|0x1c00;
             func_02001d0c(&data_02102c90,0x1e,0x18);func_02001d68(getLanguage());
             func_02001c98(0xf,1);c=(int)func_0202c0c0(0x323);
-            func_02005088(&data_02102c90,c,a+0x20,(0xf0-func_020054a4(c,0xe))>>1,4,0xe);
-            func_02001c98(0xe,1);c=(int)func_0202c0c0(0x322);func_02004f58(&data_02102c90,c,a+0x20,1,0x21,0xc);
+            func_02005088(&data_02102c90,(char *)c,a+0x20,(0xf0-func_020054a4((char *)c,0xe))>>1,4,0xe);
+            func_02001c98(0xe,1);c=(int)func_0202c0c0(0x322);func_02004f58(&data_02102c90,(char *)c,a+0x20,1,0x21,0xc);
             func_02001e40(&data_02102c90,&x,&y);a=((0xc0-y)>>1)/8;Fill32(0,(void *)b,a<<6);
             tile=(u16 *)b + a*32;c=1;
             for(y=a;y<a+4;y++) { *tile++=0xf000;for(x=1;x<0x1f;x++) *tile++=c++|0xf000;*tile++=0xf000; }
@@ -743,7 +742,7 @@ int func_ov018_021ab694(void) {
         }break;
     case 17:*D0=(*D0 & ~0x1f00)|0x900;break;
     case 18:
-        base->time-=0x1000;a=func_020b3870(-(base->time<<3),base->duration);*D0=(*D0 & ~0x1f00)|0x800;*D1=(*D1 & ~0x1f00)|0x800;
+        base->time-=0x1000;a=-(base->time<<3) / base->duration;*D0=(*D0 & ~0x1f00)|0x800;*D1=(*D1 & ~0x1f00)|0x800;
         func_0208e2f4(B0,8,a);func_0208e2f4(B1,8,a);
         if(base->time<=0) {
             *(volatile u16 *)0x04000008=(*(volatile u16 *)0x04000008&0x43)|0x1c80;
@@ -753,8 +752,8 @@ int func_ov018_021ab694(void) {
         if(base->time==0) {
             int chars=func_0208df60();u16 *map=(u16 *)func_0208e220();Fill32(0,map,0x800);Fill32(0,(void *)chars,0x8000);
             func_02001d0c(&data_02102c90,0x20,0x18);func_02001d68(getLanguage());func_02001c98(0xe,1);
-            c=(int)func_0202c0c0(0x2d);i=func_020054a4(c,0xe);if(i<0x100) i=(0x100-i)>>1;else i=8;
-            func_02004f58(&data_02102c90,c,chars+0x20,i,0x5a,0xe);
+            c=(int)func_0202c0c0(0x2d);i=func_020054a4((char *)c,0xe);if(i<0x100) i=(0x100-i)>>1;else i=8;
+            func_02004f58(&data_02102c90,(char *)c,chars+0x20,i,0x5a,0xe);
             int column, row, index=1;
             for(row=0;row<24;row++) for(column=0;column<32;column++) { *map++=index|0xe000; index++; }
             func_02008548();
@@ -823,7 +822,7 @@ int func_ov018_021accc8(void) {
     if (t < 0) {
         screen->time = 0;
     }
-    v = -0x10 - func_020b3870(-(screen->time << 4), screen->duration);
+    v = -0x10 - -(screen->time << 4) / screen->duration;
     func_0208c884(0x400006c, v);
     func_0208c884(0x400106c, v);
     if (screen->time != 0) {

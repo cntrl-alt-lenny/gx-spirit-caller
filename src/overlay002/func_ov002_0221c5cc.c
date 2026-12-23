@@ -8,7 +8,7 @@ extern char data_ov002_022cf16c[];
 extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, u16 arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0221c5cc(struct Self *self) {
     unsigned int slot, side;
     slot = self->slot;

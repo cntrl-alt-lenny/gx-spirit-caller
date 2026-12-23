@@ -4,13 +4,13 @@ typedef unsigned int u32;
 extern double func_020b005c(double value);
 extern double _dadd(double, double);
 extern double _dsub(double, double);
-extern double func_020b1e88(double, double);
-extern double func_020b3c78(double, double);
+extern double _dmul(double, double);
+extern double _ddiv(double, double);
 extern double func_020b21ec(double);
 /* The existing wrapper has no usable C signature; r0:r1 is a double and r2 is the scale. */
 extern double func_020b18c4(double, int);
-extern double func_020b1e0c(int x);
-extern double func_020b30e4(float);
+extern double _dflt(int x);
+extern double _f2d(float);
 extern double data_020c3b8c[2]; /* dp_h */
 extern double data_020c3b9c[2]; /* bp */
 extern double data_020c3bac[2]; /* dp_l */
@@ -18,8 +18,8 @@ extern float data_02102838;
 extern int data_021aa460;
 #define A(a,b) _dadd((a),(b))
 #define S(a,b) _dsub((a),(b))
-#define M(a,b) func_020b1e88((a),(b))
-#define D(a,b) func_020b3c78((a),(b))
+#define M(a,b) _dmul((a),(b))
+#define D(a,b) _ddiv((a),(b))
 double func_020aeeac(double x, double y) {
  double z,ax,z_h,z_l,p_h,p_l;
  double y1,t1,r,t,u,v,w;
@@ -64,7 +64,7 @@ double func_020aeeac(double x, double y) {
    return z;
   }
  }
- if((((hx>>31)+1)|yisint)==0) { data_021aa460=33; return func_020b30e4(data_02102838); }
+ if((((hx>>31)+1)|yisint)==0) { data_021aa460=33; return _f2d(data_02102838); }
 
  if(iy>0x41e00000) {
   if(iy>0x43f00000) {
@@ -108,7 +108,7 @@ double func_020aeeac(double x, double y) {
   p_l=S(v,S(p_h,u));
   z_h=M(0.961796700954437255859,p_h);
   z_l=A(data_020c3bac[k],A(M(-7.02846165095275826516e-9,p_h),M(0.96179669392597558481,p_l)));
-  t=func_020b1e0c(n);
+  t=_dflt(n);
   t1=A(t,A(A(z_h,z_l),data_020c3b8c[k])); LO(t1)=0;
   t2=S(z_l,S(S(S(t1,t),data_020c3b8c[k]),z_h));
  }

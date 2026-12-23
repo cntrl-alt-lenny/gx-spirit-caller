@@ -18,7 +18,7 @@ extern char data_ov016_021b9740[], data_ov016_021babec[], data_ov016_021bac38[],
 
 extern void *func_020061ac(void);
 extern int func_02009494(void *p);
-extern void *func_0202c0c0(int id);
+extern char *func_0202c0c0(int id);
 extern int func_02037208(int a0, int r1, int r2, int r3);
 extern void func_0208c884(u16 *a0, int a1);
 extern int func_ov016_021b287c(Rect *rect);
@@ -32,7 +32,7 @@ extern void func_ov016_021b39e4(void *arg0);
 extern int func_ov016_021b4204(void *arg0);
 extern int func_ov016_021b423c(void *p);
 extern int func_ov016_021b47c8(void *arg0);
-extern int func_ov016_021b5544(void *p, int mode, void *text);
+extern int func_ov016_021b5544(void *p, int mode, char *text);
 extern int func_ov016_021b5a28(state_021b5a28_t *p);
 extern int func_ov016_021b5a6c(void *p);
 extern int func_ov016_021b5dd0(void *p);

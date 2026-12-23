@@ -13,9 +13,9 @@ extern void func_02001d68(int arg);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void *Vram_GetBankBaseE(void);
 extern void func_02094504(int a, void *b, int c);
-extern int func_0202c0c0(int id);
-extern int func_020054a4(int a, int b);
-extern void func_02004f58(int a, int b, int c, int d, int e, int f);
+extern char *func_0202c0c0(int id);
+extern int func_020054a4(char *a, int b);
+extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
 extern void *func_0208e1ac(void);
 extern void func_02001e94(Dims02001e94 *p, unsigned short *dst, int val, int shift);
 void func_ov004_021d0e98(int enable) {
@@ -29,7 +29,7 @@ void func_ov004_021d0e98(int enable) {
         char *base = Vram_GetBankBaseE();
         func_02094504(0, base + tile * 32, 0x3c0);
         if (enable) {
-            int text = func_0202c0c0(i + 0x1d);
+            char *text = func_0202c0c0(i + 0x1d);
             base = Vram_GetBankBaseE();
             int offset = i == 0 ? 1 : 0;
             func_02004f58((int)&data_02102c90, text, (int)(base + tile * 32),

@@ -1,12 +1,13 @@
 #pragma thumb on
-extern int func_020b3870(int a, int b);
-extern void func_0206e5a8(void *p, int n, int lo, int hi);
-typedef struct { int a, b; } Pair;
-void func_ov004_021dbdf4(int arg0, void *arg1, int arg2, int arg3, int *arg4) {
-    Pair local;
-    long long s = 0;
-    local = *(Pair *)arg1;
-    s += (long long)func_020b3870(arg4[0] * 0x01FF6210, 64);
-    s += (long long)func_020b3870(arg4[1] * 0x01FF6210, 64);
-    func_0206e5a8(&local, 1, (int)s, (int)(s >> 32));
+#include "ov004_aoss.h"
+/* select, for one readable socket: polls it for the time given in seconds and
+ * microseconds. */
+extern int func_0206e5a8(AossPoll *polls, int count, u64 ticks);
+int func_ov004_021dbdf4(int count, AossPoll *read, AossPoll *write, AossPoll *except, AossTimeval *timeout) {
+    AossPoll poll;
+    u64 ticks = 0;
+    poll = *read;
+    ticks += timeout->seconds * 0x01ff6210 / 64;
+    ticks += timeout->microseconds * 0x01ff6210 / 64;
+    return func_0206e5a8(&poll, 1, ticks);
 }

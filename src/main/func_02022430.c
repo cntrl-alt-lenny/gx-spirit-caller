@@ -5,10 +5,10 @@ typedef struct {
     unsigned *active[4];
     unsigned *stack[4];
 } State;
-extern int func_020224c0(char *base, int mode, int val);
+extern int func_020224c0(void *base, int mode, int val);
 
 int func_02022430(State *s, unsigned flags, int c, int b) {
-    int v = func_020224c0((char *)s, 1, c);
+    int v = func_020224c0(s, 1, c);
     if (flags & 1) {
         if (v == b) {
             return 1;

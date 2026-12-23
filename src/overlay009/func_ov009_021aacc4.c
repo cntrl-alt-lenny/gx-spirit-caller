@@ -5,9 +5,9 @@ extern char data_ov009_021adbcc[],data_ov009_021adc00[];
 extern int data_ov009_021adc54[];
 extern void func_02001d0c(state_t *p,int a,int b);
 extern void func_02005088(void *a0,const char *a1,int a2,int a3,int a4,int a5);
-extern int func_020054a4(int text,int size);
+extern int func_020054a4(char *text,int size);
 extern int func_0202b100(int id);
-extern int func_0202c0c0(int id);
+extern char *func_0202c0c0(int id);
 extern void *Vram_GetBankBaseCD(void);
 extern void *func_0208e1ac(void);
 extern void *func_0208e200(void);
@@ -36,13 +36,13 @@ int func_ov009_021aacc4(State *p,int mode,int value) {
         p->kind=0;
         switch(p->value) {
         case 10:
-            OS_SPrintf(text.chars,(const char *)func_0202c0c0(p->value+0x1b8),data_ov009_021adc54[0]);
+            OS_SPrintf(text.chars,func_0202c0c0(p->value+0x1b8),data_ov009_021adc54[0]);
             break;
         case 11:
-            OS_SPrintf(text.chars,(const char *)func_0202c0c0(p->value+0x1b8));
+            OS_SPrintf(text.chars,func_0202c0c0(p->value+0x1b8));
             break;
         case 12: {
-            const char *format=(const char *)func_0202c0c0(p->value+0x1b8);
+            const char *format=func_0202c0c0(p->value+0x1b8);
             func_020a978c(text.chars,format,func_0202b100(func_ov009_021ab838(data_ov009_021adc00)));
             break;
         }
@@ -50,11 +50,11 @@ int func_ov009_021aacc4(State *p,int mode,int value) {
         break;
     case 1:
         p->kind=1;
-        OS_SPrintf(text.chars,(const char *)func_0202c0c0(p->value+0x1b8),data_ov009_021adc54[0]);
+        OS_SPrintf(text.chars,func_0202c0c0(p->value+0x1b8),data_ov009_021adc54[0]);
         break;
     case 2:
         p->kind=2;
-        OS_SPrintf(text.chars,(const char *)func_0202c0c0(p->value+0x1b8));
+        OS_SPrintf(text.chars,func_0202c0c0(p->value+0x1b8));
         break;
     }
     vram=(int)Vram_GetBankBaseCD();
@@ -67,7 +67,7 @@ int func_ov009_021aacc4(State *p,int mode,int value) {
         int width;
         p->height+=8;
         p->y=p->height;
-        OS_SPrintf(text.chars,(const char *)func_0202c0c0(31));
+        OS_SPrintf(text.chars,func_0202c0c0(31));
         width=func_020054a4(func_0202c0c0(31),12);
         width=(224-width)/2;
         func_02005088(data_02102c90,text.chars,(int)(vram+0x2d00),width+2,p->height,12);
@@ -78,11 +78,11 @@ int func_ov009_021aacc4(State *p,int mode,int value) {
         int width;
         p->height+=8;
         p->y=p->height;
-        OS_SPrintf(text.chars,(const char *)func_0202c0c0(29));
+        OS_SPrintf(text.chars,func_0202c0c0(29));
         width=func_020054a4(func_0202c0c0(29),12);
         width=(112-width)/2;
         func_02005088(data_02102c90,text.chars,(int)(vram+0x2d00),width,p->height,12);
-        OS_SPrintf(text.chars,(const char *)func_0202c0c0(30));
+        OS_SPrintf(text.chars,func_0202c0c0(30));
         width=func_020054a4(func_0202c0c0(30),12);
         width=(112-width)/2;
         func_02005088(data_02102c90,text.chars,(int)(vram+0x2d00),width+112,p->height,12);

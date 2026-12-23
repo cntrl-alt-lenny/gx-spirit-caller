@@ -31,7 +31,7 @@ extern void func_02001bc8(u16 *,u16,u16);
 extern void func_02094550(int *,int *,unsigned int);
 extern void func_ov019_021b40d4(int,int,int);
 extern int func_ov019_021b4258(int *);
-extern char *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern void func_ov019_021b52f0(void *,int,char *);
 int func_ov019_021b2ae8(struct List *ctx) {
     Obj obj;

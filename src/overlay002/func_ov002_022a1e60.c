@@ -13,8 +13,6 @@ extern Input data_02104bac;
 extern Flags data_021040ac;
 extern char data_ov002_022d1a9c[];
 extern struct { char pad[0xd0]; int state; } data_ov002_022d0f2c;
-/* The division helper returns quotient in r0 and remainder in r1. */
-extern long long func_020b3870(int numerator, int denominator);
 extern int func_02037208(int a0,int r1,int r2,int r3);
 extern void *func_ov002_021afbc4(void);
 extern void func_ov002_0229f1e0(Obj *obj);
@@ -51,7 +49,7 @@ void func_ov002_022a1e60(Menu *self)
   } else {
    if(self->enabled) { func_ov002_0229f1e0(&self->buttons[0]); return; }
    if(oldSelection<0) self->selection=-(self->options==0);
-   else self->selection=(int)(func_020b3870(oldSelection+self->options-1,self->options)>>32);
+   else self->selection=(oldSelection+self->options-1) % self->options;
   }
  } else if(data_02104bac.repeat & 0x10) {
   if(self->mode<0) {
@@ -62,11 +60,11 @@ void func_ov002_022a1e60(Menu *self)
   } else {
    if(self->enabled) { func_ov002_0229f1e0(&self->buttons[2]); return; }
    if(oldSelection<0) self->selection=-(self->options==0);
-   else self->selection=(int)(func_020b3870(oldSelection+1,self->options)>>32);
+   else self->selection=(oldSelection+1) % self->options;
   }
  } else if(self->mode==5) {
   if(data_02104bac.repeat & 0xc0) {
-   self->index=(int)(func_020b3870(oldIndex+self->count/2,self->count)>>32);
+   self->index=(oldIndex+self->count/2) % self->count;
    func_ov002_022a10fc(self,self->index);
   }
  } else if(self->mode==11) {

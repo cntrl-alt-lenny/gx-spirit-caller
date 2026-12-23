@@ -1,7 +1,7 @@
 typedef struct { int key, val, pad; } Ent;
 typedef struct { char pad0[0x14]; int n; Ent ents[1]; } Obj;
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 extern int func_ov006_021b6ad8(char *base, int sel, int n, int flag);
 extern int func_ov006_021b6c30(char *base, int sel, int idx);
 extern char data_ov006_0224f448[];

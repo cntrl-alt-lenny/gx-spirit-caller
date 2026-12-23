@@ -1,7 +1,7 @@
 #include "game/ov004_core.h"
 
-extern int func_0202c0c0(int);
-extern int func_ov004_021d8798(void *, int, int);
+extern char *func_0202c0c0(int id);
+extern int func_ov004_021d8798(void *, char *, int);
 struct Msg { int mode; };
 extern struct Msg data_ov004_022915e8;
 

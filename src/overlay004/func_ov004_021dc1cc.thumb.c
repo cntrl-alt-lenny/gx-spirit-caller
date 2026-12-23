@@ -1,15 +1,10 @@
 #pragma thumb on
-/* The key setup of the RC4 cipher, with a state of `size` bytes. */
-typedef struct {
-    unsigned int i, j;
-    unsigned char *state;
-    unsigned int size;
-} Cipher;
-
-void func_ov004_021dc1cc(Cipher *cipher, const unsigned char *key, unsigned int keyLength, unsigned int size) {
-    unsigned char *state = cipher->state;
-    unsigned int byte, other;
-    unsigned int i, j, k;
+#include "ov004_aoss.h"
+/* The key setup, with a state of `size` bytes. */
+void func_ov004_021dc1cc(AossCipher *cipher, const u8 *key, u32 keyLength, u32 size) {
+    u8 *state = cipher->state;
+    u32 byte, other;
+    u32 i, j, k;
 
     cipher->i = cipher->j = 0;
     cipher->size = size;

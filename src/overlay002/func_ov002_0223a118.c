@@ -12,7 +12,7 @@ extern int data_ov002_022cd3f4[];
 extern int func_ov002_021b4120(int arg0, int arg1, int arg2);
 extern void func_ov002_021c4c9c(int side, int idx, int *out);
 extern int func_ov002_021c9dac(int player);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d6c98(struct Ov002Self *self, int player, int idx);
 int func_ov002_0223a118(struct Ov002Self *self) {
  int out[11];

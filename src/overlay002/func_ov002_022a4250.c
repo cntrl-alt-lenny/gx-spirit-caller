@@ -6,7 +6,6 @@ extern int func_02037208(int,int,int,int);
 extern void func_0208b0f0(int,int,int);
 extern void func_0208b0fc(int,int,int);
 extern void func_0208b108(int *,int *,int,int);
-extern int func_020b3870(int,int);
 extern void func_0208e2f4(volatile u16 *,int,int);
 extern void func_0208e318(int *,int,int,int,int);
 extern void G2x_SetBGyAffine_(u32,const struct Mtx22 *,int,int,int,int);
@@ -32,7 +31,7 @@ void func_ov002_022a4250(int *p) {
   int a=(unsigned short)((t<<16)/16)>>4;
   int scale;
   func_0208b0fc((u32)m,data_020bef80[a*2],data_020bef80[a*2+1]);
-  scale=func_020b3870(65536,32-t);
+  scale=65536 / (32-t);
   func_0208b108(m,m,scale,scale);
   AFF(data_ov002_022d0fb4,-68);
   AFF(data_ov002_022d0fe4,-68);

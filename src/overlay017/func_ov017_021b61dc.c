@@ -13,7 +13,7 @@ typedef struct {
 } Menu;
 extern state_t data_02102c90;
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02004f58(int a, int b, int c, int d, int e, int f);
+extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
 extern char *func_0202c0c0(int id);
 extern char *func_0208df0c(void);
 extern void func_02094504(int value, void *dest, int size);
@@ -26,6 +26,6 @@ void func_ov017_021b61dc(Menu *p) {
     row = (unsigned char *)p + p->b;
     index = p->a;
     text = func_0202c0c0((row + index)[0x20] + 0x79f);
-    func_02004f58((int)&data_02102c90, (int)text, (int)(func_0208df0c() + 0x12c0), 1, 2, 0xc);
+    func_02004f58((int)&data_02102c90, text, (int)(func_0208df0c() + 0x12c0), 1, 2, 0xc);
 }
 

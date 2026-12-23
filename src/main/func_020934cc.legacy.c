@@ -11,7 +11,7 @@ struct Alarm {
 };
 extern Alarm *data_021a66d4[2];
 extern u64 func_020930b0(void);
-extern u64 func_020b3808(u64, u64);
+extern u64 _ll_udiv(u64, u64);
 extern void func_02093684(Alarm *);
 void func_020934cc(Alarm *a, u64 time) {
     Alarm *p;
@@ -20,7 +20,7 @@ void func_020934cc(Alarm *a, u64 time) {
         time = a->start;
         if (time < now) {
             u64 period = a->period;
-            time += period * (func_020b3808(now - time, period) + 1);
+            time += period * (_ll_udiv(now - time, period) + 1);
         }
     }
     a->time = time;

@@ -21,8 +21,8 @@
  *     ldmia sp!, {r3, r4, r5, pc}
  */
 
-extern int func_02011a14(int i);
-extern int func_020aaf40(void *p, int x);
+extern char *func_02011a14(int i);
+extern int func_020aaf40(void *a, char *b);
 
 int func_02011a3c(void *p) {
     unsigned int i;

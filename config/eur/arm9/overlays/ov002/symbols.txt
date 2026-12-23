@@ -4034,6 +4034,7 @@ data_ov002_022cc498 kind:data(any) addr:0x022cc498
 data_ov002_022cc4b4 kind:data(any) addr:0x022cc4b4
 data_ov002_022cc4d0 kind:data(any) addr:0x022cc4d0
 _ZTV6Slider kind:data(any) addr:0x022cc4ec
+data_ov002_022cc4f4 kind:data(any) addr:0x022cc4f4
 data_ov002_022cc4f8 kind:data(any) addr:0x022cc4f8
 data_ov002_022cc510 kind:data(any) addr:0x022cc510
 data_ov002_022cc528 kind:data(any) addr:0x022cc528

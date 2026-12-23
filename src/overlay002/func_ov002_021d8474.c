@@ -4,7 +4,7 @@ struct Node { u16 id; u16 kind:4; u16 sub:4; u16 :8; u16 value; u16 next; };
 extern char data_ov002_022cf282[];
 extern struct Node data_ov002_022d0650[];
 extern void func_ov002_021d479c(u16 a0,u16 a1,u16 a2,u16 a3);
-extern int func_ov002_021d59cc(int arg0,int arg1,int arg2,int arg3,unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 void func_ov002_021d8474(int a0,int a1,int a2,int a3,int a4,int a5,int a6) {
     unsigned side = a3 & 1;
     unsigned cur;

@@ -6,8 +6,8 @@ extern char data_021040ac[];
 extern char data_02104cae[];
 extern char data_02104cb0[];
 extern void func_02001d68(int);
-int func_ov003_021ccdb8(int dummy, int arg) {
+char *func_ov003_021ccdb8(int dummy, int arg) {
     int idx = *(int *)(data_021040ac + 0xc3c) ^ arg;
     func_02001d68(((signed char *)data_02104cae)[idx]);
-    return (int)(data_02104cb0 + idx * 0x1a);
+    return data_02104cb0 + idx * 0x1a;
 }

@@ -23,8 +23,6 @@ extern void Task_Invoke(void *p);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(int *a0,int *a1,int *a2,int a3,int s0,int s1,Req *r,int s3,int s4,Out *out);
 extern void func_02001d0c(state_t *p,int a,int b);
-/* a1 is the text pointer; the definition spells it int, but an int cast here
- * makes the compiler hoist &text out of the loop, which the original does not. */
 extern void func_02005088(void *a0,char *a1,int a2,int a3,int a4,int a5);
 extern void func_02094550(int *src,int *dst,unsigned int count);
 extern void func_ov017_021b34c4(char *);

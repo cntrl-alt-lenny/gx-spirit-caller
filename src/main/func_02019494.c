@@ -1,12 +1,12 @@
 typedef struct {
-    int v[18];
+    char *v[18];
 } Table;
 
 extern Table data_020b5ae8;
 extern int func_0201942c(int id);
-extern int func_0202c0c0(int id);
+extern char *func_0202c0c0(int id);
 
-int func_02019494(int id, int alt) {
+char *func_02019494(int id, int alt) {
     Table t = data_020b5ae8;
     int base;
 

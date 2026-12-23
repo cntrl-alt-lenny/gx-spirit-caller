@@ -11,7 +11,7 @@ extern void func_020479ec(void);
 extern void func_020480b4(int, int);
 extern int func_02055fec(void **a0);
 extern unsigned long long func_020930b0(void);
-extern unsigned long long func_020b3808(unsigned long long, unsigned int, int);
+extern unsigned long long _ll_udiv(unsigned long long, unsigned int, int);
 
 void func_02048124(void) {
     unsigned long long diff;
@@ -28,7 +28,7 @@ void func_02048124(void) {
             func_02055fec(data_0219dc78->object);
         if (data_0219dc78->active != 0) {
             diff = (func_020930b0() - data_0219dc78->tick) << 6;
-            if (func_020b3808(diff, 0x82ea, 0) > 0xea60) {
+            if (_ll_udiv(diff, 0x82ea, 0) > 0xea60) {
                 func_020480b4(6, -0xee8e);
                 data_0219dc78->active = 0;
             }

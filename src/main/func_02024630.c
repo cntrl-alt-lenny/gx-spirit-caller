@@ -15,7 +15,7 @@ typedef struct state_0200c558_t state_0200c558_t;
 typedef struct Obj_0200c79c Obj_0200c79c;
 typedef struct state_0200c824_t state_0200c824_t;
 typedef struct { int resource; int pad; const char *name80; int padc; const char *name88; } Info;
-extern int func_020224c0(char *,int,int);
+extern int func_020224c0(void *base, int mode, int val);
 extern int func_02021cd8(Obj *);
 extern void *func_02022290(int);
 extern int func_02022644(Entry **,State *,Vec *);
@@ -60,9 +60,9 @@ typedef struct {
 } Settings;
 extern Settings data_0219a8ec;
 extern int data_020c68cc[];
-#define EVAL(w) func_020224c0((char *)o,((w)>>16)&255,(unsigned short)(w))
-#define FIRST(w) func_020224c0((char *)o,((w)>>20)&15,(unsigned short)(w))
-#define SECOND() func_020224c0((char *)o,(*o->pc>>16)&15,(unsigned short)o->pc[1])
+#define EVAL(w) func_020224c0(o,((w)>>16)&255,(unsigned short)(w))
+#define FIRST(w) func_020224c0(o,((w)>>20)&15,(unsigned short)(w))
+#define SECOND() func_020224c0(o,(*o->pc>>16)&15,(unsigned short)o->pc[1])
 int func_02024630(Obj *o) {
     Settings *settings = &data_0219a8ec;
     int stop=0;
@@ -110,9 +110,9 @@ int func_02024630(Obj *o) {
         case 0x45: o->flags.b1=(unsigned short)EVAL(word); o->pc++; break;
         case 0x46: {
             Vec *pos = &o->pos;
-            pos->x=(short)func_020224c0((char *)o,(word>>16)&255,(unsigned short)o->pc[1])<<4;
-            pos->y=(short)func_020224c0((char *)o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16))<<4;
-            pos->z=(short)func_020224c0((char *)o,(*o->pc>>16)&255,(unsigned short)o->pc[2])<<4;
+            pos->x=(short)func_020224c0(o,(word>>16)&255,(unsigned short)o->pc[1])<<4;
+            pos->y=(short)func_020224c0(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16))<<4;
+            pos->z=(short)func_020224c0(o,(*o->pc>>16)&255,(unsigned short)o->pc[2])<<4;
             o->s0.v=*pos; o->pc+=3; break;
         }
         case 0x47: if(func_02022644((Entry **)o,&o->s0,&o->pos))stop=1;break;
@@ -152,8 +152,8 @@ int func_02024630(Obj *o) {
         case 0x5c: {int n=(short)FIRST(word);int v=SECOND();func_0200c74c((struct Obj0200c74c *)o->target,n,v);o->pc+=2;break;}
         case 0x5d: {int n=(short)FIRST(word);int v=SECOND();func_0200c79c((Obj_0200c79c *)o->target,n,v);o->pc+=2;break;}
         case 0x5e: {int n=EVAL(word);if(!o->flags.b2)func_0200c824((state_0200c824_t *)o->target,n,o->pc[1]);o->pc+=2;break;}
-        case 0x5f: {int n=func_020224c0((char *)o,(word>>16)&15,(unsigned short)o->pc[1]);func_0202695c(o,(unsigned short)*o->pc,(unsigned short)(o->pc[1]>>16),n);o->pc+=2;break;}
-        case 0x60: {int n=func_020224c0((char *)o,(word>>16)&255,(unsigned short)o->pc[1]);u32 v=o->pc[1];func_02026b38(o,v>>24,(v>>16)&255,(Info *)&((Config *)o->pc[2])[n]);o->pc+=3;break;}
+        case 0x5f: {int n=func_020224c0(o,(word>>16)&15,(unsigned short)o->pc[1]);func_0202695c(o,(unsigned short)*o->pc,(unsigned short)(o->pc[1]>>16),n);o->pc+=2;break;}
+        case 0x60: {int n=func_020224c0(o,(word>>16)&255,(unsigned short)o->pc[1]);u32 v=o->pc[1];func_02026b38(o,v>>24,(v>>16)&255,(Info *)&((Config *)o->pc[2])[n]);o->pc+=3;break;}
         case 0x61: func_02026d50(o,(signed char)(word>>8),word&255);o->pc++;break;
         case 0x62: {
             int n=EVAL(word);
@@ -168,18 +168,18 @@ int func_02024630(Obj *o) {
         case 0x64: {int n=EVAL(word);if(!o->flags.b2)func_0200c23c((Table_0200c23c *)o->target,n,o->pc[1]);o->pc+=2;break;}
         case 0x65: {int n=(short)FIRST(word);int v=SECOND();func_02026ed8((struct Obj02026ed8 *)o,n,v);o->pc+=2;break;}
         case 0x66: {int n=(short)FIRST(word);int v=SECOND();func_02026f28((struct Obj02026f28 *)o,n,v);o->pc+=2;break;}
-        case 0x67: {int n=func_020224c0((char *)o,(word>>16)&255,(unsigned short)(o->pc[1]>>16));if(!o->flags.b2)func_0200c078(o->target,n,o->pc[2],(unsigned short)o->pc[1]);o->pc+=3;break;}
-        case 0x68: {int n=func_020224c0((char *)o,(word>>16)&255,(unsigned short)(o->pc[1]>>16));if(!o->flags.b2)func_0200c284(o->target,n,o->pc[2],(unsigned short)o->pc[1]);o->pc+=3;break;}
+        case 0x67: {int n=func_020224c0(o,(word>>16)&255,(unsigned short)(o->pc[1]>>16));if(!o->flags.b2)func_0200c078(o->target,n,o->pc[2],(unsigned short)o->pc[1]);o->pc+=3;break;}
+        case 0x68: {int n=func_020224c0(o,(word>>16)&255,(unsigned short)(o->pc[1]>>16));if(!o->flags.b2)func_0200c284(o->target,n,o->pc[2],(unsigned short)o->pc[1]);o->pc+=3;break;}
         case 0x69: {
             int v[3];
-            v[0]=func_020224c0((char *)o,(word>>16)&255,(unsigned short)o->pc[1]);
-            v[1]=func_020224c0((char *)o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16));
-            v[2]=func_020224c0((char *)o,(*o->pc>>16)&255,(unsigned short)o->pc[2]);
+            v[0]=func_020224c0(o,(word>>16)&255,(unsigned short)o->pc[1]);
+            v[1]=func_020224c0(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16));
+            v[2]=func_020224c0(o,(*o->pc>>16)&255,(unsigned short)o->pc[2]);
             func_02026f78(v);o->pc+=3;break;
         }
         case 0x6a:
-            o->h162=func_020224c0((char *)o,(word>>16)&255,(unsigned short)o->pc[1]);
-            o->h164=func_020224c0((char *)o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16));
+            o->h162=func_020224c0(o,(word>>16)&255,(unsigned short)o->pc[1]);
+            o->h164=func_020224c0(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16));
             o->pc+=2;break;
         case 0x6e: if(func_02025880(o))stop=1;else o->pc++;break;
         }

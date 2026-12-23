@@ -12,8 +12,8 @@ extern int func_ov012_021ca36c(int, int);
 extern void func_ov000_021ab4ec(int, int);
 extern int func_02006c0c(int, int, int);
 extern int func_ov000_021b142c(void);
-extern int func_0202c0c0(int);
-extern void func_ov000_021add44(int, int);
+extern char *func_0202c0c0(int id);
+extern void func_ov000_021add44(char *, int);
 /* The original consumes r0 from this forwarding function. */
 extern int func_020139b4(void);
 extern void func_ov000_021af560(int, int, int);

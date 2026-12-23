@@ -1,9 +1,9 @@
 extern int func_02037208(int, int, int, int);
-extern void *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_ov016_021b35dc(void *);
 extern int func_ov016_021b3b14(void *);
 extern int func_ov016_021b61dc(void *);
-extern int func_ov016_021b5544(void *, int, void *);
+extern int func_ov016_021b5544(void *, int, char *);
 extern char data_ov016_021b9740[];
 extern char data_ov016_021babec[];
 extern char data_ov016_021bac64[];

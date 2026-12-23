@@ -1,7 +1,7 @@
 #include "game/ov004_core.h"
 
-extern int func_ov004_021c9d60(int a, int b);
-extern int func_ov004_021d8798(void *ctx, int value, int flags);
+extern char *func_ov004_021c9d60(int a, int b);
+extern int func_ov004_021d8798(void *ctx, char *value, int flags);
 extern void func_ov004_021d4004(void *rec);
 extern int data_ov004_022915e8;
 

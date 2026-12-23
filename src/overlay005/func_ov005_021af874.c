@@ -5,7 +5,7 @@ typedef struct {
 } GlobalState;
 extern GlobalState data_02104f4c;
 extern const unsigned char data_ov005_021b1618[102][2];
-extern void *func_0202c0c0(int index);
+extern char *func_0202c0c0(int id);
 
 const void *func_ov005_021af874(unsigned char *p, unsigned int index)
 {

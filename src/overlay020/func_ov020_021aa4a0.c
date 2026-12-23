@@ -1,8 +1,8 @@
 extern int Strlen(void);
 extern int func_0202b100(int a0);
-extern int func_0202c208(int a0);
-extern int func_0202c228(int a0);
-extern void func_020a6afc(void *a0, int a1);
+extern char *func_0202c208(int id);
+extern char *func_0202c228(int id);
+extern void func_020a6afc(void *a0, char *a1);
 extern char data_02104f4c[];
 
 int func_ov020_021aa4a0(void *arg0, signed char *arg1) {
@@ -36,7 +36,7 @@ int func_ov020_021aa4a0(void *arg0, signed char *arg1) {
                     func_0202b100(b + a);
                     n = Strlen();
                     if (out != 0) {
-                        func_020a6afc(out, func_0202b100(b + a));
+                        func_020a6afc(out, (char *)func_0202b100(b + a));
                         out += n;
                     }
                     total += n;

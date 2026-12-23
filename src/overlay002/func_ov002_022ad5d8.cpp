@@ -37,8 +37,6 @@ extern "C" u32 func_0202b890(int card);
 extern "C" u32 func_0202b8c0(int card);
 extern "C" int func_0202e234(int card);
 extern "C" int func_0207f05c(void *queue, const void *sprite, int count);
-/* quotient in r0, remainder in r1 */
-extern "C" long long func_020b3870(int numerator, int denominator);
 extern "C" int func_ov002_021afaf0(void);
 extern "C" void *func_ov002_021afbc4(void);
 extern "C" int func_ov002_0229d0b0(CardTiles *table, int card);
@@ -76,7 +74,7 @@ void Slider::draw() {
     s.attr = 0x80006400;
     s.tile = 0x5000;
     if (mode == 3) moved = value;
-    else moved = func_020b3870((max - min) * (position - start) + (end - start) / 2, end - start);
+    else moved = ((max - min) * (position - start) + (end - start) / 2) / (end - start);
     knob = x + offset;
     knob += moved;
     setPosition(&s, knob, y + 3);
@@ -231,7 +229,7 @@ extern "C" void func_ov002_022ad7e4(Menu *p) {
                 if (flags & 0x800) icons[n++] = 0xd880;
                 if (flags & 0x1000) icons[n++] = 0xd980;
                 if (n > 2) {
-                    int pick = (int)(func_020b3870(data_021040ac[14] >> 5, n - 1) >> 32);
+                    int pick = (data_021040ac[14] >> 5) % (n - 1);
                     icons[1] = icons[pick + 1];
                     n = 2;
                 }

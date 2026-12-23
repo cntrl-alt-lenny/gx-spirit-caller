@@ -1,5 +1,5 @@
 extern char *data_02102c7c[];
-extern void func_02002538(char *p, int a, int b, int c, int d, int e, int f);
+extern void func_02002538(unsigned int src, int x, int y, int count, int stride, void *dst, int step);
 extern char *func_020038c0(int a, int b);
 
 void func_02003c68(int *a0, int a1, int a2, int a3, int a4, int a5) {
@@ -30,8 +30,8 @@ void func_02003c68(int *a0, int a1, int a2, int a3, int a4, int a5) {
             break;
         }
         if (base == 0) return;
-        func_02002538(base + stride * a1, a3, a4, a5, *a0, a2, kind);
+        func_02002538((unsigned int)(base + stride * a1), a3, a4, a5, *a0, (void *)a2, kind);
     } else {
-        func_02002538(func_020038c0(a1, a5), a3, a4, a5, *a0, a2, a5 / 2);
+        func_02002538((unsigned int)func_020038c0(a1, a5), a3, a4, a5, *a0, (void *)a2, a5 / 2);
     }
 }

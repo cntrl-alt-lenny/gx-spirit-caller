@@ -1,7 +1,8 @@
 #pragma thumb on
-
-unsigned short func_ov004_021dbd1c(int a0) {
-    unsigned int byte1 = (a0 >> 8) & 0xff;
-    unsigned int byte0 = (a0 << 8) & 0xff00;
-    return byte1 | byte0;
+#include "ov004_aoss.h"
+/* ntohs. */
+u16 func_ov004_021dbd1c(u16 x) {
+    u32 high = (x >> 8) & 0xff;
+    u32 low = (x << 8) & 0xff00;
+    return high | low;
 }

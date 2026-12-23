@@ -14,7 +14,8 @@ typedef struct {
     u16 target;           /* cursor column in the low byte, row in the high byte */
 } Button;
 
-typedef struct { int pad[11]; int cells; } Bank;
+typedef struct { int unk0, unk4; } Cell;
+typedef struct { int pad[11]; Cell *cells; } Bank;
 typedef struct {
     int state;
     int busy;             /* 1 and 2 while a message box is open */
@@ -68,7 +69,7 @@ Button data_ov014_021b4d48[6] = {
 const Format data_ov014_021b4bf8 = { "No.%02d" };
 
 extern u32 data_02104f4c[];
-extern u16 data_02104bac[];
+extern struct { char pad[0x52]; u16 pressed, repeat; } data_02104bac;
 extern state_t data_02102c90[];
 extern int data_020b4728[];
 extern int data_ov014_021b4cd8[], data_ov014_021b4d10[], data_ov014_021b4d2c[], data_ov014_021b4cf4[];
@@ -78,7 +79,7 @@ extern Profile data_ov014_022350f4;
 extern Dialog data_ov014_0223515c;
 
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02004f58(void *a, int b, int c, int d, int e, int f);
+extern void func_02004f58(void *a, char *text, int c, int d, int e, int f);
 extern int func_020054a4(char *text, int size);
 extern void *func_02005dac(int which, int slot);
 extern void func_02006110(int *px, int *py);
@@ -90,9 +91,9 @@ extern void Task_Invoke(void *p);
 extern int func_0201d47c(Config *config);
 extern int func_0201e5b8(Config *config);
 extern void func_0201e7e0(void);
-extern void func_0201e964(int mode, int cell, int *pos, int a, int b, int c, int layer, int priority, int tiles, int d, int e, int f);
+extern void *func_0201e964(int which, void *src, void *offset, int index, int mode, void *matrix, int slot, int priority, int tile, int palette, int objmode, int mosaic);
 extern void func_0201ef90(int **a0, int **a1, Bank **a2, int a3, int s0, int s1, Files *files, int s3, int s4, int *loaded);
-extern int func_0202c0c0(int index);
+extern char *func_0202c0c0(int id);
 extern int func_02037208(int a, int b, int c, int d);
 extern void func_0208c884(u16 *reg, int value);
 extern int func_0208de4c(void);
@@ -102,8 +103,7 @@ extern void func_020944a4(void *src, void *dest, int size);
 extern void func_02094504(int value, int dest, int size);
 extern void func_02094550(int *src, int *dest, u32 size);
 extern int func_ov005_021ad018(int a, int b);
-/* This caller passes a fifth argument, which the callee ignores. */
-extern int func_ov014_021b3a84(Pane *self, u16 *dst, const u16 *src, int count, int extra);
+extern int func_ov014_021b3a84(Pane *self, u16 *dst, const u16 *src, int count, int unused4);
 extern int func_ov014_021b44e8(void *self);
 /* This caller passes the dialog; the callee ignores it. */
 extern int func_ov014_021b4810(Dialog *self);
@@ -141,35 +141,35 @@ int func_ov014_021b2908(Pane *self) {
     button = &data_ov014_021b4d48[0];
     cell = getLanguage() * 2 + 7;
     if (self->busy == 0 && Ov014_HitTestPrimary(self, button)) cell++;
-    func_0201e964(2, self->bank->cells + cell * 8, pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
+    func_0201e964(2, &self->bank->cells[cell], pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
 
     button = &data_ov014_021b4d48[1];
     cell = 3;
     pos[0] = button->x << 12;
     pos[1] = button->y << 12;
     if (self->busy == 0 && Ov014_HitTestPrimary(self, button)) cell++;
-    func_0201e964(2, self->bank->cells + cell * 8, pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
+    func_0201e964(2, &self->bank->cells[cell], pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
 
     button = &data_ov014_021b4d48[2];
     cell = 5;
     pos[0] = (button->x - 29) << 12;
     pos[1] = button->y << 12;
     if (self->busy == 0 && Ov014_HitTestPrimary(self, button)) cell++;
-    func_0201e964(2, self->bank->cells + cell * 8, pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
+    func_0201e964(2, &self->bank->cells[cell], pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
 
     button = &data_ov014_021b4d48[3];
     cell = 3;
     pos[0] = button->x << 12;
     pos[1] = button->y << 12;
     if (self->busy == 0 && Ov014_HitTestPrimary(self, button)) cell++;
-    func_0201e964(2, self->bank->cells + cell * 8, pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
+    func_0201e964(2, &self->bank->cells[cell], pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
 
     button = &data_ov014_021b4d48[4];
     cell = 5;
     pos[0] = (button->x - 29) << 12;
     pos[1] = button->y << 12;
     if (self->busy == 0 && Ov014_HitTestPrimary(self, button)) cell++;
-    func_0201e964(2, self->bank->cells + cell * 8, pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
+    func_0201e964(2, &self->bank->cells[cell], pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
 
     button = &data_ov014_021b4d48[5];
     cell = 0;
@@ -177,7 +177,7 @@ int func_ov014_021b2908(Pane *self) {
     pos[1] = button->y << 12;
     if (self->name[0] == 0) cell = 2;
     else if (self->busy == 0 && Ov014_HitTestPrimary(self, button)) cell++;
-    func_0201e964(2, self->bank->cells + cell * 8, pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
+    func_0201e964(2, &self->bank->cells[cell], pos, 0, 0, 0, button->layer, button->cellPriority, 0x3c00, 0, 0, 0);
 
     if (self->busy == 0 && func_020061ac() == 0) {
         switch (self->row) {
@@ -230,7 +230,7 @@ int func_ov014_021b2eec(Pane *self) {
 int func_ov014_021b2fb8(Pane *self) {
     Config config;
     int tiles;
-    int text;
+    char *text;
 
     func_0201d47c(&config);
     config.task = func_02006c0c(data_ov014_021b4d90, 4, 0);
@@ -253,7 +253,7 @@ int func_ov014_021b2fb8(Pane *self) {
     func_02004f58(data_02102c90, text, tiles + 0x280, 4, 4, 12);
     if (self->name[0] != 0) {
         int width = func_020054a4(self->name, 12);
-        func_02004f58(data_02102c90, (int)self->name, tiles + 0x280, (160 - width) / 2, 20, 12);
+        func_02004f58(data_02102c90, self->name, tiles + 0x280, (160 - width) / 2, 20, 12);
     }
     {
         u16 n;
@@ -351,8 +351,8 @@ int func_ov014_021b3568(Pane *self) {
     Button *button;
     switch (self->busy) {
     case 0:
-        if (data_02104bac[0x29]) {
-            u32 keys = data_02104bac[0x2a];
+        if (data_02104bac.pressed) {
+            u32 keys = data_02104bac.repeat;
             if (keys & 1) return func_ov014_021b379c(self);
             else if (keys & 0x40) {
                 switch (self->row) {
@@ -453,7 +453,7 @@ void func_ov014_021b3938(Pane *self, int which) {
     Format format = data_ov014_021b4bf8;
     char buf[8];
     int dest;
-    int text;
+    char *text;
     int x;
     switch (which) {
     case 0:
@@ -475,5 +475,5 @@ void func_ov014_021b3938(Pane *self, int which) {
     OS_SPrintf(buf, format.text, value);
     x = func_020054a4(buf, 0xc);
     x = (0xa0 - x) / 2;
-    func_02004f58(data_02102c90, (int)buf, dest, x, 0x14, 0xc);
+    func_02004f58(data_02102c90, buf, dest, x, 0x14, 0xc);
 }

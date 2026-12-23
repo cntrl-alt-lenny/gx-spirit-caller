@@ -1,8 +1,8 @@
 #include "ov004_core.h"
 #include "game/ov004_core.h"
 
-extern int func_0202c0c0(int id);
-extern void func_ov004_021d8798(void *tag, int v, int n);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d8798(void *tag, char *v, int n);
 
 int func_ov004_021d43a0(Ov004State *arg0) {
     int flag;

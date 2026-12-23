@@ -6,7 +6,7 @@ typedef struct { int f0,f4; } Out;
 extern void func_02001bc8(unsigned short *,unsigned short,unsigned short);
 extern void func_02001d0c(state_t *,int,int);
 extern void func_02001d68(int);
-extern void func_02005088(state_t *,int,int,int,int,int);
+extern void func_02005088(state_t *,char *,int,int,int,int);
 extern int func_020054a4(const char *,int);
 extern void *func_02006c0c(void *,int,int);
 extern void Task_Invoke(void *);
@@ -17,7 +17,7 @@ extern int func_02018d58(int);
 extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Obj *);
 extern void func_0201ef90(int *,int *,int *,int,int,int,Req *,int,int,Out *);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_02034784(void);
 extern int Vram_GetBankBaseE(void);
 extern int func_0208df0c(void);
@@ -30,16 +30,16 @@ extern void func_02094550(int *,int *,unsigned int);
 extern int func_020aaddc(const char *);
 extern void func_ov003_021ca254(void *,int);
 extern void Bg_FillTileRect(int,short *,int,int,int,int);
-extern int func_ov003_021ccd80(int,int);
-extern int func_ov003_021ccdb8(int,int);
-extern int func_ov003_021ccdf0(int,int);
+extern char *func_ov003_021ccd80(int,int);
+extern char *func_ov003_021ccdb8(int,int);
+extern char *func_ov003_021ccdf0(int,int);
 extern void func_ov003_021ccea4(char *,int);
 extern int data_020b4728[];
 extern state_t data_02102c90;
 extern char data_021040ac[];
 extern int data_02104c68[];
 extern struct { int w0; unsigned chan:3; } data_02104f4c;
-typedef struct { int v[6]; } Labels;
+typedef struct { char *v[6]; } Labels;
 extern Labels data_ov003_021cf0dc;
 extern char data_ov003_021cf208[];
 extern char data_ov003_021cf224[];
@@ -75,7 +75,8 @@ int func_ov003_021ca2bc(Layout *base) {
     char *paths[4];
     int ch1,ch2;
     unsigned planes;
-    int side, color, text;
+    int side, color;
+    char *text;
     int tile;
     labels=data_ov003_021cf0dc;
     func_02094550(data_020b4728,(int *)0x05000000,0x20);
@@ -107,27 +108,27 @@ int func_ov003_021ca2bc(Layout *base) {
         Task_Invoke(obj.task);
         color=2;
         {
-            short *map=(short *)(func_0208e1cc()+0xde); int text;
+            short *map=(short *)(func_0208e1cc()+0xde); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6cc);
             func_02005088(&data_02102c90,text,func_0208df0c()+0x1a80,color,3,10);
             Bg_FillTileRect((int)base,map,0xd4,6,2,1);
         }
         {
-            short *map=(short *)(func_0208e1cc()+0x21e); int text;
+            short *map=(short *)(func_0208e1cc()+0x21e); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6cd);
             func_02005088(&data_02102c90,text,func_0208df0c()+0x1c00,color,3,10);
             Bg_FillTileRect((int)base,map,0xe0,6,2,1);
         }
         if(data_02104c68[side]==0) {
-            short *map=(short *)(func_0208e1cc()+0x35e); int text;
+            short *map=(short *)(func_0208e1cc()+0x35e); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6ce);
             func_02005088(&data_02102c90,text,func_0208df0c()+0x1d80,color,3,10);
             Bg_FillTileRect((int)base,map,0xec,6,2,1);
         } else {
-            short *map=(short *)(func_0208e1cc()+0x35c); int text;
+            short *map=(short *)(func_0208e1cc()+0x35c); char *text;
             func_02001d0c(&data_02102c90,6,3);
             func_02094504(0,(void *)(func_0208df0c()+0x1f00),0x240);
             if(data_02104f4c.chan==0) color+=8;
@@ -152,7 +153,7 @@ int func_ov003_021ca2bc(Layout *base) {
                 }
                 width=func_020054a4(text1,12);
                 if(144-width>=20) color+=20; else color+=142-width;
-                func_02005088(&data_02102c90,(int)text1,func_0208df0c()+0x2140,color+6,1,12);
+                func_02005088(&data_02102c90,text1,func_0208df0c()+0x2140,color+6,1,12);
             } else {
                 if(144-width>=20) color+=20; else color+=142-width;
                 func_02005088(&data_02102c90,text,func_0208df0c()+0x2140,color+6,1,12);
@@ -160,7 +161,7 @@ int func_ov003_021ca2bc(Layout *base) {
             Bg_FillTileRect((int)base,map,0x10a,20,2,0);
         }
         {
-            int x=0; short *map=(short *)(func_0208e1cc()+0x29a); int text; int width;
+            int x=0; short *map=(short *)(func_0208e1cc()+0x29a); char *text; int width;
             text=func_ov003_021ccdb8((int)base,1);
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
@@ -170,7 +171,7 @@ int func_ov003_021ca2bc(Layout *base) {
             Bg_FillTileRect((int)base,map,0x132,20,2,0);
         }
         if(data_02104c68[side]==0) {
-            int x=0; int text=func_ov003_021ccdf0((int)base,1); short *map=(short *)(func_0208e1cc()+0x3da); int width;
+            int x=0; char *text = func_ov003_021ccdf0((int)base,1); short *map=(short *)(func_0208e1cc()+0x3da); int width;
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
             if(width>144) {text=func_0202c0c0(0);width=func_020054a4((const char *)text,12);}
@@ -178,8 +179,8 @@ int func_ov003_021ca2bc(Layout *base) {
             func_02005088(&data_02102c90,text,func_0208df0c()+0x2b40,x+6,1,12);
             Bg_FillTileRect((int)base,map,0x15a,20,2,0);
         } else {
-            int rank; int text; short *map; int width;
-            rank=func_02018d1c(func_02011a7c(func_02011a3c((void *)func_ov003_021ccdb8((int)base,1))));
+            int rank; char *text; short *map; int width;
+            rank=func_02018d1c(func_02011a7c(func_02011a3c(func_ov003_021ccdb8((int)base,1))));
             if(rank>5) rank=5;
             func_02001d68(0);
             text=labels.v[rank];
@@ -232,27 +233,27 @@ int func_ov003_021ca2bc(Layout *base) {
         Task_Invoke(obj.task);
         color=2;
         {
-            short *map=(short *)(func_0208e1ac()+0xde); int text;
+            short *map=(short *)(func_0208e1ac()+0xde); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6cc);
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x1a80,color,3,10);
             Bg_FillTileRect((int)base,map,0xd4,6,2,1);
         }
         {
-            short *map=(short *)(func_0208e1ac()+0x21e); int text;
+            short *map=(short *)(func_0208e1ac()+0x21e); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6cd);
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x1c00,color,3,10);
             Bg_FillTileRect((int)base,map,0xe0,6,2,1);
         }
         if(data_02104c68[side]==0) {
-            short *map=(short *)(func_0208e1ac()+0x35e); int text;
+            short *map=(short *)(func_0208e1ac()+0x35e); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6ce);
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x1d80,color,3,10);
             Bg_FillTileRect((int)base,map,0xec,6,2,1);
         } else {
-            short *map=(short *)(func_0208e1ac()+0x35c); int text;
+            short *map=(short *)(func_0208e1ac()+0x35c); char *text;
             func_02001d0c(&data_02102c90,6,3);
             func_02094504(0,(void *)(Vram_GetBankBaseE()+0x1f00),0x240);
             if(data_02104f4c.chan==0) color+=8;
@@ -276,7 +277,7 @@ int func_ov003_021ca2bc(Layout *base) {
                 }
                 width=func_020054a4(text2,12);
                 if(144-width>=20) color+=20; else color+=142-width;
-                func_02005088(&data_02102c90,(int)text2,Vram_GetBankBaseE()+0x2140,color+6,1,12);
+                func_02005088(&data_02102c90,text2,Vram_GetBankBaseE()+0x2140,color+6,1,12);
             } else {
                 if(144-width>=20) color+=20; else color+=142-width;
                 func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x2140,color+6,1,12);
@@ -284,7 +285,7 @@ int func_ov003_021ca2bc(Layout *base) {
             Bg_FillTileRect((int)base,map,0x10a,20,2,0);
         }
         {
-            int x=0; short *map=(short *)(func_0208e1ac()+0x29a); int text; int width;
+            int x=0; short *map=(short *)(func_0208e1ac()+0x29a); char *text; int width;
             text=func_ov003_021ccdb8((int)base,0);
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
@@ -294,7 +295,7 @@ int func_ov003_021ca2bc(Layout *base) {
             Bg_FillTileRect((int)base,map,0x132,20,2,0);
         }
         if(data_02104c68[side]==0) {
-            int x=0; int text=func_ov003_021ccdf0((int)base,0); short *map=(short *)(func_0208e1ac()+0x3da); int width;
+            int x=0; char *text = func_ov003_021ccdf0((int)base,0); short *map=(short *)(func_0208e1ac()+0x3da); int width;
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
             if(width>144) {text=func_0202c0c0(0);width=func_020054a4((const char *)text,12);}
@@ -302,7 +303,7 @@ int func_ov003_021ca2bc(Layout *base) {
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x2b40,x+6,1,12);
             Bg_FillTileRect((int)base,map,0x15a,20,2,0);
         } else {
-            int rank; int text; short *map; int width;
+            int rank; char *text; short *map; int width;
             rank=func_02018d58(data_02104c68[side]);
             if(rank>5) rank=5;
             func_02001d68(0);
@@ -328,7 +329,7 @@ int func_ov003_021ca2bc(Layout *base) {
     *(volatile int *)0x04001018=0x140;
     paths[0]=buffers[0]; paths[1]=buffers[1]; paths[2]=buffers[2]; paths[3]=buffers[3];
     {
-        int text; int i; unsigned j,k;
+        char *text; int i; unsigned j,k;
         func_02094504(0,image,0x400);
         func_02001d0c(&data_02102c90,16,2);
         text=func_0202c0c0(0xcd);
@@ -343,7 +344,7 @@ int func_ov003_021ca2bc(Layout *base) {
         }
     }
     {
-        int text; int i; unsigned j,k;
+        char *text; int i; unsigned j,k;
         func_02094504(0,image,0x400);
         func_02001d0c(&data_02102c90,16,2);
         text=func_0202c0c0(0xce);

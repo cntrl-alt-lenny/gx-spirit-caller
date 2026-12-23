@@ -21,12 +21,8 @@
 extern char data_ov015_021b5e44[];
 extern char data_ov015_021b5e28[];
 
-/* func_020b3870 is mwcc's renamed SIGNED DIVMOD runtime: quotient in r0,
- * REMAINDER in r1. Call it EXPLICITLY by name for `a/b` (variable divisor) —
- * the `/`,`%` operators emit `_s32_div_f` instead and trap (symbol mismatch).
- *   quotient:  `extern int func_020b3870(int,int);  q = func_020b3870(a,b);`
- *   remainder: `extern long long func_020b3870(int,int);
- *               r = (int)(func_020b3870(a,b) >> 32);`  (the >>32 picks up r1) */
+/* _s32_div_f is mwcc's SIGNED DIVMOD runtime: quotient in r0, REMAINDER in r1.
+ * Write the C `/` and `%` operators; the compiler calls it. */
 
 /* ====================================================================== *
  *  §VERIFIED — co-drain wave 1 (brief 331). 12 .c, all EUR objdiff 100% + *
@@ -75,7 +71,7 @@ extern char data_ov015_021b5e28[];
 /* Picks:
  *  - 021b3170 scroller constructor (open stream, seed window geometry, derive
  *    the +0x64 row count); the orig CONSTANT-FOLDS `o[0x5a]-o[0x56]` (just-stored
- *    0xc0/0) to the literal 0xc0 — write the literal `func_020b3870(0xc0, ...)`.
+ *    0xc0/0) to the literal 0xc0 — write the literal `0xc0 / ...`.
  *  - 021b4740 / 021b46c8 fade-out / fade-in tickers (decrement +0x28, push the
  *    31-step `level*31/scale` brightness via func_0208e318, blank/release at 0).
  *    Siblings differing only in the 4th/5th func_0208e318 arg order + the tail.

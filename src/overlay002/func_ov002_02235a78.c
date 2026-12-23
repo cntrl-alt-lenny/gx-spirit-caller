@@ -9,7 +9,7 @@ struct Key { u32 id:13; u32 b:1; u32 pad:8; u32 a:8; u32 top:2; };
 struct Entry { struct Key key; char pad[16]; };
 struct Player { char pad[48]; struct Entry cards[5]; char tail[2004]; };
 extern struct Player data_ov002_022cf16c[];
-extern int func_ov002_021d59cc(int arg0,int arg1,int arg2,int arg3,unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021c1a2c(int player,int slot,int id);
 extern void func_ov002_0226b11c(int unused0,int unused1);
 /* The fallback forwards incoming r1, unused by the one-argument C callee. */

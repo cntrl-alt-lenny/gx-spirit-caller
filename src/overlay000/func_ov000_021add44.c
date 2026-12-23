@@ -21,14 +21,14 @@ extern int func_0201d4b4(int sel);
 extern int func_0201d530(int sel);
 extern int func_ov000_021adbdc(void);
 extern int func_ov000_021add24(int a0,int a1,int a2);
-void func_ov000_021add44(int arg, int flag) {
+void func_ov000_021add44(char *arg, int flag) {
     int vram;
     char *m = data_ov000_021c75c4;
     int base, color;
     if (arg) {
         base = *(int *)(m + 0x264);
         if (base == 0) base = 0x4a0;
-        *(int *)(m + 0x250) = arg;
+        *(int *)(m + 0x250) = (int)arg;
         color = flag ? 5 : 0;
         vram = func_0201d530(8);
         switch (((Flags *)(m + 0x26c))->mode) {
@@ -42,12 +42,12 @@ void func_ov000_021add44(int arg, int flag) {
         switch (((Flags *)(m + 0x26c))->mode) {
         case 0:
             func_02001cd0((obj_t *)(m + 0x1ac),15,5);
-            func_02001ddc((Obj02001ddc *)(m + 0x1ac),arg,base + vram,5,1,12,(unsigned int)func_02005298);
+            func_02001ddc((Obj02001ddc *)(m + 0x1ac),(unsigned int)arg,base + vram,5,1,12,(unsigned int)func_02005298);
             func_02001e94((Dims02001e94 *)(m + 0x1ac),(unsigned short *)(func_0201d4b4(8) + 0x482),base >> 5,0);
             break;
         case 1:
             func_02001cd0((obj_t *)(m + 0x1ac),15,5);
-            func_02001ddc((Obj02001ddc *)(m + 0x1ac),arg,base + vram,func_ov000_021add24(arg,12,256),3,12,(unsigned int)func_02005374);
+            func_02001ddc((Obj02001ddc *)(m + 0x1ac),(unsigned int)arg,base + vram,func_ov000_021add24((int)arg,12,256),3,12,(unsigned int)func_02005374);
             func_02001e94((Dims02001e94 *)(m + 0x1ac),(unsigned short *)(func_0201d4b4(8) + 0x580),base >> 5,0);
             break;
         }

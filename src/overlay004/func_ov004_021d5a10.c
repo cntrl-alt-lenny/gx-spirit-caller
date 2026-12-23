@@ -4,8 +4,8 @@ extern void *func_0203268c(void);
 extern int func_02033544(void *p);
 extern int func_0203354c(void *p);
 extern int func_02034114(int p, int b);
-extern int func_0202c0c0(int id);
-extern void func_ov004_021d3b74(void *rec, int arg1, int arg2, int arg3, int arg5);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d3b74(void *rec, int arg1, int arg2, int arg3, char *arg5);
 
 void func_ov004_021d5a10(Ov004State *self) {
     int a, b, flag;

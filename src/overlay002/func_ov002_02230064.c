@@ -11,7 +11,7 @@ extern struct Counts data_ov002_022cf1a4[];
 extern char data_ov002_022d0e6c[];
 extern char data_ov002_022d016c[];
 extern int func_ov002_021c92ec(int a, int b, int unused, int d);
-extern int func_ov002_021d59cc(int a, int b, int c, int d, unsigned short e);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d90c0(int a, int b, int c);
 extern void func_ov002_0226b0f0(int a, int b, int c, int d);
 int func_ov002_02230064(struct Node *self) {

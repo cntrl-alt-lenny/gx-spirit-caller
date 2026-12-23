@@ -4,7 +4,10 @@ typedef struct { int f0, f4; } Out;
 typedef struct { char pad[4]; unsigned int mode:3; unsigned int rest:29; } Selector;
 typedef struct { short slots[13]; short count; } Record;
 typedef struct { char pad[0x880]; int *resource; char pad2[0x800]; int entries[13]; } State;
-typedef struct { char pad[0x50]; int a,b; char pad2[0x864]; int h1,h2; } Control;
+/* 021abaa0 is the start of the block of memory that State lies in, 0x48 bytes
+ * further on: these four fields are the words at 8, 0xc, 0x874 and 0x878 of
+ * the State. */
+typedef struct { char pad[0x50]; int duration,timer; char pad2[0x864]; int task874,task878; } Control;
 extern void *data_ov022_021ab9a0[];
 extern int data_ov022_021ac36c, data_ov022_021ac56c, data_ov022_021abac4[], data_ov022_021abab0[];
 extern int data_ov022_021acc08[], data_ov022_021ac364, data_ov022_021ac368;
@@ -32,14 +35,14 @@ int func_ov022_021aaa34(void) {
     func_0207f510(b,0,1,(Out *)data_ov022_021abab0);
     Task_Invoke((void *)h);
     Copy32((void *)0x05000200,data_ov022_021acc08,0x20);
-    data_ov022_021abaa0.h1 = func_0201ed74((int)&data_ov022_021ac364,(int)data_ov022_021ab9a0[5]);
-    data_ov022_021abaa0.h2 = func_0201ed3c((int)&data_ov022_021ac368,(int)data_ov022_021ab9a0[6]);
+    data_ov022_021abaa0.task874 = func_0201ed74((int)&data_ov022_021ac364,(int)data_ov022_021ab9a0[5]);
+    data_ov022_021abaa0.task878 = func_0201ed3c((int)&data_ov022_021ac368,(int)data_ov022_021ab9a0[6]);
     for (i=0;i<13;i++) {
         int id = data_ov022_021ab8e4[data_02104f4c.mode].slots[i];
         if (id != -1) state->entries[i] = func_0207e638(state->resource,(unsigned short)id);
     }
-    data_ov022_021abaa0.a = 0x14000;
-    data_ov022_021abaa0.b = 0x14000;
+    data_ov022_021abaa0.duration = 0x14000;
+    data_ov022_021abaa0.timer = 0x14000;
     func_0208c884((unsigned short *)0x0400006c,-16);
     func_0208c884((unsigned short *)0x0400106c,-16);
     func_020373cc(0x2e,1,0,-1);
