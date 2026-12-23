@@ -1676,7 +1676,7 @@ src/main/func_0200cf64.c:
     complete
     .text start:0x0200cf64 end:0x0200cf88
 
-src/main/func_0200cf88.s:
+src/main/func_0200cf88.sp1p2.c:
     complete
     .text start:0x0200cf88 end:0x0200da18
 
