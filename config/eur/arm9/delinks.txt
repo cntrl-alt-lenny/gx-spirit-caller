@@ -7230,7 +7230,7 @@ src/main/func_0203cc58.legacy_sp3.c:
     complete
     .text start:0x0203cc58 end:0x0203cd38
 
-src/main/func_0203cd38.s:
+src/main/func_0203cd38.legacy_sp3.c:
     complete
     .text start:0x0203cd38 end:0x0203cef8
 
@@ -8186,7 +8186,7 @@ src/main/func_02047408.legacy_sp3.c:
     complete
     .text start:0x02047408 end:0x0204757c
 
-src/main/func_0204757c.s:
+src/main/func_0204757c.legacy_sp3.c:
     complete
     .text start:0x0204757c end:0x02047804
 
@@ -14236,7 +14236,7 @@ src/main/func_02082fcc.legacy_sp3.c:
     complete
     .text start:0x02082fcc end:0x020830ac
 
-src/main/func_020830ac.s:
+src/main/func_020830ac.legacy_sp3.c:
     complete
     .text start:0x020830ac end:0x02083718
 
