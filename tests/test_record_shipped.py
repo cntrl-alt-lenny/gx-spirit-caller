@@ -49,6 +49,38 @@ class TestRecordShipped(unittest.TestCase):
             self.assertEqual(row["result"], "shipped")
             self.assertEqual(row["attempts"], "3")
 
+    def test_cpp_file_is_recorded_in_the_default_tier(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            c_rel = "src/overlay002/func_ov002_02000020.cpp"
+            delinks = root / "config/eur/arm9/overlays/ov002/delinks.txt"
+            ledger = root / "docs/ledger/attempts.tsv"
+            delinks.parent.mkdir(parents=True)
+            ledger.parent.mkdir(parents=True)
+            delinks.write_text(
+                f"{c_rel}:\n    complete\n    .text start:0x02000020 end:0x02000038\n",
+                encoding="utf-8",
+            )
+            ledger.write_text(
+                "addr\tmodule\ttext_size\ttier\tshape\tresult\tmatch_pct\t"
+                "park_class\tpark_family\tbrief\tattempts\n",
+                encoding="utf-8",
+            )
+
+            with patch.object(record_shipped, "ROOT", root), patch.object(
+                record_shipped, "_is_already_applied", return_value=delinks
+            ), patch.object(park_one, "ROOT", root):
+                result = record_shipped.record_shipped(c_rel, "eur", brief="brief-ship")
+                refused = record_shipped.record_shipped(c_rel, "eur", tier="legacy")
+
+            self.assertEqual((result, refused), (0, 1))
+            with ledger.open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream, delimiter="\t"))
+            self.assertEqual(
+                [(r["addr"], r["module"], r["text_size"], r["tier"]) for r in rows],
+                [("0x02000020", "ov002", "24", "default")],
+            )
+
     def test_multi_function_file_gets_one_row_per_function(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -131,6 +163,7 @@ class TestRecordShipped(unittest.TestCase):
             ("func_02000020.c", "default"),
             ("func_02000020.legacy.c", "legacy"),
             ("func_02000020.legacy_sp3.c", "legacy_sp3"),
+            ("func_02000020.sp1p2.c", "sp1p2"),
             ("func_02000020.thumb.c", "thumb"),
         ):
             for arguments in ((), ("--tier", tier)):
@@ -144,6 +177,7 @@ class TestRecordShipped(unittest.TestCase):
             ("func_02000020.legacy.c", "default"),
             ("func_02000020.legacy_sp3.c", "legacy"),
             ("func_02000020.c", "legacy_sp3"),
+            ("func_02000020.sp1p2.c", "default"),
         ):
             with self.subTest(c_name=c_name, tier=tier):
                 result, rows = self._ship(c_name, "--tier", tier)

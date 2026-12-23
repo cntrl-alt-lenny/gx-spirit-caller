@@ -379,7 +379,7 @@ def _persource_object_path(region: str, module: str, func: str) -> Path:
     `q-large-band-reachability` (PR #1599) found ALL 774 project-wide
     dispatch-ready candidates missing from every gap object resolve
     here, with zero exceptions. `split_routing_suffix` strips a
-    `.legacy`/`.legacy_sp3`/`.thumb` routing tier if the source has
+    `.legacy`/`.legacy_sp3`/`.sp1p2`/`.thumb` routing tier if the source has
     since been partially routed to a suffixed `.c` -- a still-unmatched
     cold-RE `.s` candidate (the common case `find_object` serves) never
     carries one, so this is a no-op fallback in that case, not the

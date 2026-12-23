@@ -31,11 +31,12 @@ from routing_suffixes import (  # noqa: E402
 
 
 class TestRoutingSuffixesConstant(unittest.TestCase):
-    def test_contains_exactly_the_three_known_tiers(self) -> None:
-        self.assertEqual(set(ROUTING_SUFFIXES), {".legacy_sp3", ".legacy", ".thumb"})
+    def test_contains_exactly_the_known_tiers(self) -> None:
+        self.assertEqual(
+            set(ROUTING_SUFFIXES), {".legacy_sp3", ".legacy", ".sp1p2", ".thumb"})
 
     def test_legacy_sp3_before_legacy(self) -> None:
-        # Not behaviourally load-bearing under endswith() for these three
+        # Not behaviourally load-bearing under endswith() for these
         # literal strings (see module docstring), but pins the order so a
         # future addition that DOES need most-specific-first doesn't have
         # to rediscover that constraint.
@@ -56,6 +57,12 @@ class TestSplitRoutingSuffix(unittest.TestCase):
             ("func_abc", ".legacy_sp3"),
         )
 
+    def test_sp1p2(self) -> None:
+        self.assertEqual(
+            split_routing_suffix("func_abc.sp1p2"), ("func_abc", ".sp1p2"))
+        # Must END with the infix, dot included.
+        self.assertEqual(split_routing_suffix("notes_sp1p2"), ("notes_sp1p2", ""))
+
     def test_thumb(self) -> None:
         self.assertEqual(
             split_routing_suffix("func_abc.thumb"), ("func_abc", ".thumb"))
@@ -72,7 +79,7 @@ class TestSplitRoutingSuffix(unittest.TestCase):
             split_routing_suffix("legacy_helper"), ("legacy_helper", ""))
 
     def test_reconstruction_invariant(self) -> None:
-        for stem in ("func_abc.thumb", "func_abc.legacy_sp3", "func_abc"):
+        for stem in ("func_abc.thumb", "func_abc.legacy_sp3", "func_abc.sp1p2", "func_abc"):
             base, suf = split_routing_suffix(stem)
             self.assertEqual(base + suf, stem)
 
@@ -99,6 +106,10 @@ class TestObjectSuffixForSource(unittest.TestCase):
             object_suffix_for_source("src/main/func_abc.legacy_sp3.c"),
             ".legacy_sp3.o",
         )
+
+    def test_sp1p2_c(self) -> None:
+        self.assertEqual(
+            object_suffix_for_source("src/main/func_abc.sp1p2.c"), ".sp1p2.o")
 
     def test_thumb_c(self) -> None:
         self.assertEqual(
@@ -149,6 +160,8 @@ class TestConformance(unittest.TestCase):
             m._c_to_s_rel("src/main/func_abc.legacy_sp3.c"), "src/main/func_abc.s")
         self.assertEqual(
             m._c_to_s_rel("src/main/func_abc.legacy.c"), "src/main/func_abc.s")
+        self.assertEqual(
+            m._c_to_s_rel("src/main/func_abc.sp1p2.c"), "src/main/func_abc.s")
         self.assertEqual(
             m._c_to_s_rel("src/overlay004/func_x.thumb.c"), "src/overlay004/func_x.s")
         self.assertEqual(m._c_to_s_rel("src/main/func_abc.c"), "src/main/func_abc.s")

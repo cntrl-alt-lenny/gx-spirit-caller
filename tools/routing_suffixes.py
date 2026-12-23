@@ -3,11 +3,12 @@
 routing-tier filename suffixes (brief 587, closing the brief-569 /
 improvement-swarm-r5-item-7 "suffix-strip" bug family).
 
-Three source files route to a non-default compiler/assembler tier and
+Four kinds of source file route to a non-default compiler tier and
 carry an infix before the `.c` extension:
 
     <name>.legacy.c       — Style A epilogue, mwcc 1.2/sp2p3
     <name>.legacy_sp3.c   — `sub sp, #4` prologue, mwcc 1.2/sp3
+    <name>.sp1p2.c        — mwcc 2.0/sp1p2, an earlier patch of the default
     <name>.thumb.c        — Thumb-mode ARM946E-S code
 
 A plain `<name>.c` carries no infix. dsd's delink/objdiff metadata
@@ -15,7 +16,7 @@ always preserves this infix in `source_path` (and TU headers in
 `delinks.txt`), but several consumers need the BASE name (symbol name,
 port-target filename, object-file suffix) with the infix stripped or
 translated — and until this module existed, each one hand-rolled its own
-copy of the 3-suffix list. Two of those copies were missing `.thumb`
+copy of the suffix list. Two of those copies were missing `.thumb`
 entirely (dropped from `.legacy`/`.legacy_sp3`-only lists written before
 the Thumb tier existed, 2026-06-09) — a silent, live bug in both
 `tools/objdiff_filter_panic_units.py` (drops all 36 EUR `.thumb.c` units
@@ -26,13 +27,13 @@ structurally impossible going forward.
 
 Canonical order matches the pre-existing correct usage (`tools/
 sig_census.py`, the "seed" this module was promoted from) — most-specific
-first, though for these three literal strings under `.endswith()` no
+first, though for these literal strings under `.endswith()` no
 input can actually match more than one, so the order has no behavioural
 effect; it's kept for readability continuity with prior art.
 """
 from __future__ import annotations
 
-ROUTING_SUFFIXES: tuple[str, ...] = (".legacy_sp3", ".legacy", ".thumb")
+ROUTING_SUFFIXES: tuple[str, ...] = (".legacy_sp3", ".legacy", ".sp1p2", ".thumb")
 
 
 def split_routing_suffix(stem: str) -> tuple[str, str]:
@@ -67,8 +68,8 @@ def object_suffix_for_source(source_path: str) -> str | None:
     compiles to `<name>.legacy.o`, not `<name>.o`) — callers needing the
     REAL on-disk artifact name use this to recover it.
 
-    Returns `.legacy.o` / `.legacy_sp3.o` / `.thumb.o` for a routed
-    source, or `None` for a plain `.c`/`.cpp` (or any path not ending in
+    Returns `.legacy.o` / `.legacy_sp3.o` / `.sp1p2.o` / `.thumb.o` for
+    a routed source, or `None` for a plain `.c`/`.cpp` (or any path not ending in
     `<suffix>.c`, including the empty string).
 
         object_suffix_for_source("src/main/func_abc.legacy.c")  -> ".legacy.o"

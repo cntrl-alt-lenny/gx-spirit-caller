@@ -14,12 +14,15 @@ Run locally:
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
+import find_region_siblings  # noqa: E402
 from find_region_siblings import (  # noqa: E402
     Function,
     _byte_similarity,
@@ -29,6 +32,20 @@ from find_region_siblings import (  # noqa: E402
 )
 
 ROOT = _TOOLS.parent
+
+
+class TestFindEurMatched(unittest.TestCase):
+    def test_every_routing_tier_is_found(self):
+        names = ("func_02000000.c", "func_02000004.legacy.c", "func_02000008.legacy_sp3.c",
+                 "func_0200000c.sp1p2.c", "func_02000010.thumb.c")
+        with tempfile.TemporaryDirectory() as tmp:
+            main = Path(tmp) / "main"
+            main.mkdir()
+            for name in names:
+                (main / name).write_text("", encoding="utf-8")
+            with mock.patch.object(find_region_siblings, "SRC_DIR", Path(tmp)):
+                found = find_region_siblings.find_eur_matched()
+        self.assertEqual(sorted(found), [("main", 0x02000000 + 4 * i) for i in range(5)])
 
 
 class TestByteSimilarity(unittest.TestCase):

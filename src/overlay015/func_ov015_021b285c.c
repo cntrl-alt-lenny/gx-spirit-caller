@@ -2,5 +2,5 @@
  * `bx lr`, byte-identical to the original.
  */
 
-void func_ov015_021b285c(void) {
+void func_ov015_021b285c(void *button) {
 }

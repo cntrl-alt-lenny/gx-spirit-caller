@@ -18,8 +18,7 @@ int func_ov004_021dc570(AossPeer *peer, AossId *ids, int socket) {
     block.value = func_ov004_021dbd84(block.value);
     size = 8;
     func_ov004_021dc418(data_ov004_02291604, message->data, &block, &size, &flags, &checksum);
-    ids++;
-    func_ov004_021dbe68(&id, ids, 8);
+    func_ov004_021dbe68(&id, &ids[1], 8);
     if (func_ov004_021dc020(&id, 8, data_ov004_0220a2f8, 6) != 0) {
         func_ov004_021dd590(2);
         return -1;

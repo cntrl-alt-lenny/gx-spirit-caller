@@ -382,6 +382,14 @@ class TestComputeOutputPath(unittest.TestCase):
         )
         self.assertEqual(out, ROOT / "src/jpn/main/func_Y.legacy_sp3.c")
 
+    def test_sp1p2_suffix_preserved(self):
+        ROOT = _TOOLS.parent
+        out = compute_output_path(
+            ROOT / "src/main/func_X.sp1p2.c",
+            "usa", "func_Y", "main",
+        )
+        self.assertEqual(out, ROOT / "src/usa/main/func_Y.sp1p2.c")
+
 
 # --------------------------------------------------------------------------- #
 # Filename-pattern patch (brief 062 follow-up — accept <module>_<addr>.c)
@@ -533,6 +541,7 @@ class TestThumbSourceProducesPortPlanInsteadOfSkip(unittest.TestCase):
         for suffix, expected in (
             (".legacy", ("func", "main", 0x0208f850)),
             (".legacy_sp3", ("func", "main", 0x0208f850)),
+            (".sp1p2", ("func", "main", 0x0208f850)),
         ):
             source = Path(f"src/main/func_0208f850{suffix}.c")
             file_stem = split_routing_suffix(source.stem)[0]

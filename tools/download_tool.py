@@ -57,6 +57,7 @@ def _mwccarm_cache_is_valid(path: Path, marker: Path) -> bool:
         path / "mwccarm/2.0/sp1p5/mwccarm.exe",
         path / "mwccarm/2.0/sp1p5/mwldarm.exe",
         path / "mwccarm/2.0/sp1p5/mwasmarm.exe",
+        path / "mwccarm/2.0/sp1p2/mwccarm.exe",
         path / "mwccarm/1.2/sp2p3/mwccarm.exe",
         path / "mwccarm/1.2/sp3/mwccarm.exe",
     )

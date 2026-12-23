@@ -88,10 +88,11 @@ if (!bytes) bytes = (char *)data_02102b04;    /* not data_02102b00 + 2 */
 Proof: `func_020ae474`, `func_020aeeac`, `func_0206b0c4`. It does not always work: some labels
 fall inside a real array or struct and are not variables. Leave such a function in assembly.
 
-## 4. Try all three compiler tiers before calling a draft stuck
+## 4. Try all four compiler tiers before calling a draft stuck
 
-Two "stuck" drafts were exact on an older tier: `func_0206b0c4` (`.legacy_sp3.c`) and
-`func_02093b00` (`.legacy.c`).
+Thirteen "stuck" drafts were exact on another tier: `func_0206b0c4` (`.legacy_sp3.c`),
+`func_02093b00` (`.legacy.c`) and eleven on `.sp1p2.c`, such as `func_02003400`. See "One word
+too long on 2.0/sp1p5" in [compiler-quirks.md](compiler-quirks.md).
 
 ## 5. Changing one bit of a 16-bit hardware register
 

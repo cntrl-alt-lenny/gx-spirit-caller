@@ -3,6 +3,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { short left, top, right, bottom; } Rect;
+typedef struct { u16 attr[4]; } Oam;
 typedef struct {
     int field0, offset;
     char pad8[0x10];
@@ -18,7 +19,7 @@ typedef struct {
 } Widget;
 extern u32 func_0207f934(void *out, u32 count, void *cell, void *matrix, int *offset, int index, int mode);
 
-int func_ov015_021b2280(Widget *self, int item, int cell, char **oam, int *room) {
+int func_ov015_021b2280(Widget *self, int item, int cell, Oam **oam, int *room) {
     int offset[2];
     int count;
 
@@ -31,7 +32,7 @@ int func_ov015_021b2280(Widget *self, int item, int cell, char **oam, int *room)
     }
     if (self->hit[item] == 1) cell++;
     count = func_0207f934(*oam, (u16)*room, self->cells[cell], 0, offset, 0, 0);
-    *oam += count * 8;
+    *oam += count;
     *room -= count;
     return count;
 }

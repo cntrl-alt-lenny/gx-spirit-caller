@@ -52,8 +52,8 @@ Matching one function by hand:
 
 1. Pick an unmatched function from `config/<ver>/**/symbols.txt` and read its
    assembly (`./dsd dis`, or the objdiff GUI on its `_dsd_gap@…` unit).
-2. Choose the compiler tier from the prologue and epilogue: `.c`,
-   `.legacy.c` or `.legacy_sp3.c` (see [Toolchain](#toolchain) and
+2. Choose the compiler tier from the prologue and epilogue: `.c`
+   (or `.sp1p2.c`), `.legacy.c` or `.legacy_sp3.c` (see [Toolchain](#toolchain) and
    [`docs/compiler-quirks.md`](docs/compiler-quirks.md), which also lists the
    codegen traps worth checking before iterating).
 3. Write the C in `src/<module>/`, or `libs/…` for SDK code, and give it its
@@ -187,7 +187,7 @@ project Codex trusts.
 
 | Tool          | Version      | Notes                                                |
 |---------------|--------------|------------------------------------------------------|
-| `mwccarm`     | `2.0/sp1p5`  | Default; decomp.me id `mwcc_30_131`. Per-TU alternatives by filename suffix: `*.legacy.c` uses `1.2/sp2p3` (two-step `pop {regs, lr}; bx lr` epilogue); `*.legacy_sp3.c` uses `1.2/sp3` (`sub sp, #4` prologue with a `pop {regs, pc}` epilogue); see [`docs/compiler-quirks.md`](docs/compiler-quirks.md) |
+| `mwccarm`     | `2.0/sp1p5`  | Default; decomp.me id `mwcc_30_131`. Per-TU alternatives by filename suffix: `*.sp1p2.c` uses `2.0/sp1p2` (same epilogue as the default, for drafts that sp1p5 makes a few words too long); `*.legacy.c` uses `1.2/sp2p3` (two-step `pop {regs, lr}; bx lr` epilogue); `*.legacy_sp3.c` uses `1.2/sp3` (`sub sp, #4` prologue with a `pop {regs, pc}` epilogue); see [`docs/compiler-quirks.md`](docs/compiler-quirks.md) |
 | `mwldarm`     | `2.0/sp1p5`  | ships alongside `mwccarm`                             |
 | `dsd`         | `v0.11.0`    | [ds-decomp](https://github.com/AetiasHax/ds-decomp); macOS arm64 + Linux + Windows |
 | `objdiff-cli` | `v2.7.1`     | per-function diffing; macOS/Linux/Windows            |

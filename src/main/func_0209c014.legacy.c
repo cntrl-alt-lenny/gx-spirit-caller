@@ -12,10 +12,10 @@
  *     bx    lr
  */
 
-extern int func_0209c280(void *p, int x);
-extern int func_02090944(void *p);
+extern void func_0209c280(int lockId, int target);
+extern int func_02090944(int lockId);
 
-int func_0209c014(void *p) {
-    func_0209c280(p, 1);
-    return func_02090944(p);
+void func_0209c014(unsigned short lockId) {
+    func_0209c280(lockId, 1);
+    func_02090944(lockId);
 }
