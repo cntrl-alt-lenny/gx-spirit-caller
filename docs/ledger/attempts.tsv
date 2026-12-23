@@ -21432,3 +21432,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e9328	ov004	92	legacy_sp3	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1223-B1	
 0x021ebd9c	ov004	72	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
 0x021ec77c	ov004	48	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e956c	ov004	44	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
