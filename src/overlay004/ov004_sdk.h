@@ -34,7 +34,7 @@ extern void func_02091af4(OSThread *thread);                            /* OS_Jo
 extern int func_02091ae0(OSThread *thread);                             /* OS_IsThreadTerminated */
 extern void func_020927b8(OSMutex *mutex);                              /* OS_LockMutex */
 extern void func_02092748(OSMutex *mutex);                              /* OS_UnlockMutex */
-extern int func_0209256c(OSMessageQueue *queue, u32 message, int flags);        /* OS_SendMessage */
+extern int func_0209256c(OSMessageQueue *queue, void *message, int flags);      /* OS_SendMessage */
 extern int func_020924c0(OSMessageQueue *queue, u32 *message, int flags);       /* OS_ReceiveMessage */
 extern void func_0209360c(OSAlarm *alarm);                              /* OS_CreateAlarm */
 extern void func_02093454(OSAlarm *alarm, u64 delay, void (*handler)(void *), void *arg);       /* OS_SetAlarm */

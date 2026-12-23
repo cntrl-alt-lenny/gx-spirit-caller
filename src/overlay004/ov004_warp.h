@@ -158,22 +158,7 @@ extern void func_ov004_021dfd6c(u8 *digest, WarpMd5 *md5);
 extern void func_ov004_021dfdc8(WarpMd5 *md5, const u8 *data, u32 size);
 extern void func_ov004_021dfe48(WarpMd5 *md5);
 
-/* AES, one block at a time, and the key wrap of RFC 3394. */
-extern const u32 data_ov004_02206738[10];           /* round constants */
-extern const u32 data_ov004_02206760[256];          /* Td2 */
-extern const u32 data_ov004_02206b60[256];          /* Td3 */
-extern const u32 data_ov004_02206f60[256];          /* Td4 */
-extern const u32 data_ov004_02207360[256];          /* Te0 */
-extern const u32 data_ov004_02207760[256];          /* Te1 */
-extern const u32 data_ov004_02207b60[256];          /* Te2 */
-extern const u32 data_ov004_02207f60[256];          /* Te3 */
-extern const u32 data_ov004_02208360[256];          /* Te4 */
-extern const u32 data_ov004_02208760[256];          /* Td0 */
-extern const u32 data_ov004_02208b60[256];          /* Td1 */
-extern void func_ov004_021dfe74(const u32 *roundKeys, int rounds, const u8 *in, u8 *out);      /* decrypts */
-extern void func_ov004_021e029c(const u32 *roundKeys, int rounds, const u8 *in, u8 *out);      /* encrypts */
-extern int func_ov004_021e06bc(u32 *roundKeys, const u8 *key, int bits);                        /* to decrypt */
-extern int func_ov004_021e0880(u32 *roundKeys, const u8 *key, int bits);                        /* to encrypt */
+/* The AES key wrap of RFC 3394 (the cipher is in ov004_aes.h). */
 extern void func_ov004_021e0b68(const u8 *a, const u8 *b, u8 *out);
 extern int func_ov004_021e0bb4(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
 extern int func_ov004_021e0da8(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
