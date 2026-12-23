@@ -11,26 +11,30 @@ void func_ov004_021d6468(Ov004Record *out) {
     unsigned char *map=func_02034344();
     int i;
     int count=0;
+    /* p and other are the scene moved on by whole records, so that p->records[0] is records[i].
+     * records[i] and records[map[i] - 1] themselves do not match in the first loop. */
+    Ov004Scene *p;
     Ov004Scene *base=&data_ov004_0220b500;
-    Ov004Record *q=data_ov004_0220b500.records;
-    for(i=0;i<60;q++,i++) {
+    Ov004Record *q=base->records;
+    p=base;
+    for(i=0;i<60;p=(Ov004Scene *)((Ov004Record *)p+1),q++,i++) {
         if(map && map[i]) {
             Ov004Record *dst;
-            int j=map[i]-1;
-            base->records[i].active=0;
-            if(base->records[i].time>base->records[j].time) {
-                dst=&base->records[j];
+            Ov004Scene *other=(Ov004Scene *)((Ov004Record *)base+(map[i]-1));
+            p->records[0].active=0;
+            if(p->records[0].time>other->records[0].time) {
+                dst=&other->records[0];
                 Ov004RecordKey tmp=dst->key;
-                base->records[i].wins+=base->records[j].wins;
-                base->records[i].losses+=base->records[j].losses;
-                base->records[i].draws+=base->records[j].draws;
+                p->records[0].wins+=other->records[0].wins;
+                p->records[0].losses+=other->records[0].losses;
+                p->records[0].draws+=other->records[0].draws;
                 func_02094688(q,dst,0x54);
                 dst->key=tmp;
-                base->records[j].active=1;
+                other->records[0].active=1;
             } else {
-                base->records[j].wins+=base->records[i].wins;
-                base->records[j].losses+=base->records[i].losses;
-                base->records[j].draws+=base->records[i].draws;
+                other->records[0].wins+=p->records[0].wins;
+                other->records[0].losses+=p->records[0].losses;
+                other->records[0].draws+=p->records[0].draws;
             }
             base->recordsChanged=1;
         } else if(func_0203268c()) {
