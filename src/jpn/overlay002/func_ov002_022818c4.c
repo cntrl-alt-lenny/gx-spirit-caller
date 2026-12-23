@@ -1,5 +1,5 @@
 /* func_ov002_022818c4: accept if the cf178 count exceeds 6, or arg0 lacks
- * 021bae7c(0x1387). */
+ * 021bad9c(0x1387). */
 #include "ov002_core.h"
 extern int func_ov002_021bad9c(int player, int code, int arg);
 

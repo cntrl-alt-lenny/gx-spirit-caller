@@ -1,6 +1,4 @@
-/* func_ov002_02207114: brief 234 C-39b — null-check + bit-check + tail-call (E5 chain).
- *
- * Orig (0x4c):
+/* Orig (0x4c):
  *   push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
  *   bl helper1(self); cmp #0; moveq #0; popeq    ; if (h1 == 0) return 0
  *   ldrh; lsl/lsr → bit0; mov r1, r0

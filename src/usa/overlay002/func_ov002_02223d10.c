@@ -1,7 +1,4 @@
-/* func_ov002_02223d10: C-39 bit-extract feeding a variable shift.
- * helper(self, 0x1f << ((1 - bit0) << 4)); return 0.
- *
- *     push  {r3, lr}
+/* push  {r3, lr}
  *     ldrh  r1, [r0, #0x2]
  *     mov   r2, #0x1f
  *     lsl   r1, r1, #0x1f

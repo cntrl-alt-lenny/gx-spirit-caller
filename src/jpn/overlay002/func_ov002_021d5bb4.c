@@ -1,4 +1,4 @@
-/* func_ov002_021d5bb4: guard via func_021b4204; else arg-pack into func_021d479c
+/* func_ov002_021d5bb4: guard via func_021b4124; else arg-pack into func_021d46ac
  * (kind 55) with arg0 bit0/>>1 derived payloads. */
 #include "ov002_core.h"
 extern int func_ov002_021b4124(int a);

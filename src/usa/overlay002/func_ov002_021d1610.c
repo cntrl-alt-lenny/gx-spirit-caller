@@ -1,4 +1,4 @@
-/* func_ov002_021d1610: ov002_022ce950 ticker. If f_810=="state" is
+/* func_ov002_021d1610: ov002_022ce870 ticker. If f_810=="state" is
  * nonzero, query func_ov002_0229c6e8(0x37) and clear f_80c when it's 0.
  * Otherwise call func_ov002_021affbc(), pack bit15-of-f_0 + low byte of
  * f_2 into one u16 and the byte-split-then-rejoined f_4 into another,
@@ -21,7 +21,7 @@ typedef struct {
 extern S021d16f8 data_ov002_022ce870;
 extern void func_ov002_021affbc(void);
 extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
-extern int func_ov002_0229c6e8(int cmd);
+extern int func_ov002_0229c6e8(int arg);
 
 void func_ov002_021d1610(void) {
     int bit15;

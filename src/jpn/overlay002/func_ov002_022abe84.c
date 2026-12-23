@@ -1,9 +1,4 @@
-/* func_ov002_022abe84: recovered C-42 resister (brief 254). The orig
- * keeps 3 explicit compares; mwcc -O4 fuses an `==`-chain into a range
- * check, so use the SWITCH form (defeats the fusion — brief 254 got
- * 13/13 byte-identical).
- *
- *     push  {r3, lr}
+/* push  {r3, lr}
  *     ldr   r2, [r0, #0x4]
  *     rsb   r2, r2, #0x0        ; n = -self->f4
  *     cmp   r2, #0x4b

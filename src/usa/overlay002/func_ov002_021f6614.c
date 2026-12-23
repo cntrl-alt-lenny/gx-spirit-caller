@@ -1,5 +1,3 @@
-
-
 typedef unsigned short u16;
 
 extern int func_ov002_021dea38(int bit0, int fld5);

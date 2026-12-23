@@ -1,4 +1,4 @@
-/* func_ov002_021b414c: sibling of 021b4204 — resolve node arg0's object and
+/* func_ov002_021b414c: sibling of 021b4124 — resolve node arg0's object and
  * return its u16 at +4, or -1 if unresolved (arg1 passed through). */
 #include "ov002_core.h"
 extern char data_ov002_022d0172[];

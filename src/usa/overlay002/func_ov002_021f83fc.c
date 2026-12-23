@@ -1,16 +1,5 @@
-/* func_ov002_021f83fc: C-39a — sign-check via dead-arg helper-reuse.
- *
- * Orig shape (68 B, 17 ARM insns) identical to func_ov002_021f4be4
- * apart from helper2 (021d7c40 here vs 021d7a1c there). This was
- * brief 224's canary: it reached 84% close under a naive recipe
- * but the post-helper sign-check diverged (`cmp r0, #0; blt` vs
- * orig's `movs r1, r0; bmi`). Brief 226 locked the dead-arg trick
- * — pass n as helper2's second arg so mwcc keeps n live in r1,
- * then `mov + cmp` peepholes into `movs`.
- *
- * See `func_ov002_021f4be4.c` for the recipe rationale and
- * `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`
- * for the variant matrix.
+/* Orig shape (68 B, 17 ARM insns) identical to func_ov002_021f4be4 apart from helper2 (021d7b50 here
+ * vs 021d792c there).
  */
 
 struct Func021f84ecF2 {

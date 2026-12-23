@@ -1,4 +1,3 @@
-/* func_ov002_02209004: C-39f (1-bit0)-indexed 0x868-table -> v >= 8. */
 typedef unsigned short u16;
 struct S022090f4 { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022cf098[];

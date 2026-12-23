@@ -1,6 +1,6 @@
 /* func_ov002_0225923c: like func_ov002_02259204 but cmd-id is the constant 9
  * and arg0 lands in the f3460 (+0xD84) param slot. Same struct + store
- * schedule as the shipped sibling 022592ec (offset-member, not pointer-cast,
+ * schedule as the shipped sibling 02259204 (offset-member, not pointer-cast,
  * is what gives `ldr [base,#off]` instead of a pool-folded address). */
 
 struct g016c {

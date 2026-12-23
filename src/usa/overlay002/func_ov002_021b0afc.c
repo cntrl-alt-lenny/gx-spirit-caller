@@ -1,6 +1,4 @@
-/* func_ov002_021b0afc: C-42 — 2-arg, helper1(self) → if arg<=ret return, else helper2.
- *
- *   push {r3, r4, r5, lr}; mov r4, r1; mov r5, r0
+/* push {r3, r4, r5, lr}; mov r4, r1; mov r5, r0
  *   bl func_ov002_021b0a2c(self)
  *   cmp r4, r0; pople
  *   mov r0, r5; mov r1, r4

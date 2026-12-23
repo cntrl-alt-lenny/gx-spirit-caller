@@ -1,5 +1,3 @@
-/* func_ov002_0220a344: C-39 — guard on bits 18-19 of the int at +0x14,
- * then helper1(bit0) <= 1, then tail helper2(self, arg). */
 typedef unsigned short u16;
 struct S0220a434 {
     u16 f0; u16 bit0:1; u16 rest:15;

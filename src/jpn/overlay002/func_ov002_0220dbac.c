@@ -1,6 +1,4 @@
-/* func_ov002_0220dbac: C-39b helper-check + tail-call.
- *
- * Orig (56 B):
+/* Orig (56 B):
  *   stmdb sp!, {r3, r4, r5, lr}
  *   mov   r5, r0
  *   ldrh  r0, [r5, #0x2]

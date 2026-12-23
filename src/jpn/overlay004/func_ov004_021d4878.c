@@ -1,5 +1,5 @@
 /* func_ov004_021d4878: timer-setter — only when armed (unk254); seed unk30=11
- * if 020336a4 accepts, else hand off to 021d4004. */
+ * if 02033654 accepts, else hand off to 021d3f24. */
 #include "ov004_core.h"
 extern void *func_02032638(void);
 extern int func_02033654(void *ctx);

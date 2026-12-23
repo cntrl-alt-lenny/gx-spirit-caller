@@ -1,5 +1,5 @@
-/* func_ov002_02235c50: C-39 bit-extract + guard. If helper1(self->bit0)
- * is non-zero return 0; else tail func_022287c4(self, arg).
+/* func_ov002_02235c50: If helper1(self->bit0) is non-zero return 0; else tail func_022286d4(self,
+ * arg).
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0

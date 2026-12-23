@@ -1,5 +1,5 @@
-/* func_ov004_021c9cbc: true iff 020347b8 holds, the 0201d040 state is 2, and the
- * 021040ac.B9C flag is clear. */
+/* func_ov004_021c9cbc: true iff 02034768 holds, the 0201cfec state is 2, and the
+ * 02103fcc.B9C flag is clear. */
 #include "ov004_core.h"
 extern int func_02034768(void);
 extern int func_0201cfec(void);

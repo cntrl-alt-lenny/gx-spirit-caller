@@ -1,7 +1,7 @@
 /* func_ov004_021d5a28: invoke the state's handler via a function-pointer
  * table indexed by self->f30, then (state < 0x27) run a 3-stage gate
  * (each stage polls func_02032638() then tests a sibling's result) leading
- * to either the 021d3bc0 action or a state reset to 0x27; always bump
+ * to either the 021d3ae0 action or a state reset to 0x27; always bump
  * self->f3c.
  *
  *     stmdb sp!, {r4, lr}

@@ -1,6 +1,4 @@
-/* func_ov002_02200288: C-39d — multi-call re-read with early-return + literal arg.
- *
- * Orig shape (76 B, 19 ARM insns + 1 pool word):
+/* Orig shape (76 B, 19 ARM insns + 1 pool word):
  *
  *     push  {r4, lr}
  *     mov   r4, r0
@@ -22,15 +20,8 @@
  *     pop   {r4, pc}
  *     .word 0x000014f8
  *
- * Brief 229 C-39d — same natural-source recipe as 02204f28 but with
- * two DIFFERENT helpers and a pool-loaded literal arg. mwcc 2.0 emits
- * the re-read of `self->f2.bit0` across the helper1 call without any
- * CSE-defeat idiom in the source.
- *
  * The 0x14f8 literal stays in the function's pool — mwcc materialises
  * it via `ldr rN, [pc, #imm]`.
- *
- * See `func_ov002_02204e38.c` for the recipe rationale.
  */
 
 struct Func02200378F2 {
@@ -43,7 +34,7 @@ struct Func02200378Self {
     struct Func02200378F2 f2;
 };
 
-extern int func_ov002_021ca1d8(unsigned int bit);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ca310(unsigned int bit, int code);
 
 int func_ov002_02200288(struct Func02200378Self *self) {

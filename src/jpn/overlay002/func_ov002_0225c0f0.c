@@ -1,0 +1,210 @@
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef struct { char pad[0xd30]; int state; } Control;
+extern Control data_ov002_022d008c;
+extern char data_ov002_022cd314[], data_ov002_022cd400[], data_ov002_022cf0cc[], data_ov002_022cf0c4[], data_ov002_022cd65c[], data_ov002_022ce1a8[];
+extern void func_ov002_0225a490(void *);
+extern int func_ov002_0225a584(void);
+extern int func_ov002_021baf88(int);
+extern int func_ov002_021b3414(int,int,int,int);
+extern int func_ov002_021b3dec(int,int,int);
+extern int func_0202ea74(int);
+extern int func_ov002_021bbf20(int,int (*)(int));
+extern int func_ov002_021c1d40(int,int,int);
+extern void func_ov002_021df53c(int,int,int);
+extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021df5e4(int,int);
+extern void func_ov002_021d5a90(int,int,int,int);
+extern int func_ov002_021babc8(int,int,int);
+extern void func_ov002_021d46ac(u16,u16,u16,u16);
+extern void func_ov002_021e2be4(int,int);
+extern int func_ov002_021b9dec(int,int);
+extern void func_ov002_021e267c(int,int,int,int);
+extern int func_ov002_021b0b24(int,int);
+extern int func_ov002_021e2fc4(int,int,int);
+extern void func_ov002_02244efc(int,u32);
+#define D(o) (*(int *)(data_ov002_022cd314+(o)))
+#define S (data_ov002_022d008c.state)
+#define IDX(v) ((((u32)(v)<<2)>>24)*2+(((u32)(v)<<18)>>31))
+typedef struct { u32 id:13; u32 rest:19; } CardWord;
+typedef struct { u32 id:13; u32 bit:1; u32 pad:8; u32 value:8; u32 top:2; char tail[16]; } Slot;
+typedef struct { char header[0x30]; Slot slots[10]; char tail[0x770]; } Player;
+extern char data_ov002_022cf08c[];
+#define ACTIVE(h,f) (((h)&~(((f)>>6)&1))&~((((f)>>1)|((f)>>2))&1))
+int func_ov002_0225c0f0(int player) {
+ int other = D(4);
+ int opponent, changed, i;
+
+ char *ids, *flags;
+ switch (S) {
+ case 0:
+  func_ov002_0225a490(data_ov002_022cd400);
+  S++;
+ case 1:
+  if (func_ov002_021baf88(0x1469)) {
+   char *r=data_ov002_022cf08c+(player&1)*0x868+0x30;
+   u32 v;
+   r=r+D(0x1c)*20;
+   v=*(u32 *)r;
+   func_ov002_021e267c(player,0x1469,1,(u16)IDX(v));
+  }
+  S++;
+ case 2:
+  {
+   opponent=1-player;
+   ids=(char *)data_ov002_022cf08c+((unsigned)opponent&1)*0x868+0x94;
+   flags=(char *)data_ov002_022cf08c+((unsigned)opponent&1)*0x868+0x64;
+   int zero=0;
+
+   for(i=5;i<10;i++,ids+=20,flags+=20) {
+    u32 v=*(u32 *)ids;
+    if (((CardWord *)ids)->id==0x1381) {
+     u32 f=*(u32 *)(flags+0x40);
+     u16 h=*(u16 *)(flags+0x38);
+     if(ACTIVE(h,f)) {
+      if(func_ov002_021b3414(player,D(0x1c),opponent,i)==0) {
+       v=*(u32 *)ids;
+       func_ov002_021df53c(opponent,i,IDX(v));
+       func_ov002_021d58dc(player,D(0x1c),(u16)((unsigned char)opponent|((unsigned char)i<<8)),7,zero);
+      }
+     }
+    }
+   }
+   changed=0;
+   if(func_ov002_021b3dec(opponent,11,0x195f)) {
+    if(func_ov002_021bbf20(opponent,func_0202ea74)) {
+     if(func_ov002_021c1d40(player,D(0x1c),1)==0) {
+      func_ov002_021df5e4(opponent,0x195f);
+      func_ov002_021d5a90(opponent,11,0x195f,0);
+      changed=1;
+     }
+    }
+   }
+   if(D(0x18)==0) {
+    char *r=(char *)((Player *)data_ov002_022cf08c+((1-player)&1));
+    char *p=r+0x30;
+    for(i=0;i<=4;i++,r+=20,p+=20) {
+     if(func_ov002_021babc8(opponent,i,0x19a8)) {
+      if(*(u16 *)(r+0x36)==0) {
+       if(!func_ov002_021b3dec(opponent,i,0xfb6)) {
+        u32 v=*(u32 *)p;
+        func_ov002_021df53c(opponent,i,IDX(v));
+        func_ov002_021d58dc(opponent,i,0xfb6,2,0);
+        changed=1;
+       }
+      }
+     }
+    }
+   }
+   if(changed) {
+    func_ov002_021d46ac((u16)((player?0x8000:0)|0x20),(u16)D(0x1c),0,0);
+    return 0;
+   }
+   S++;
+   return 0;
+  }
+ case 3:
+  if(func_ov002_0225a584()) return 0;
+  if(D(0x18)==0) {
+   int off;
+   u32 f;
+   u16 h;
+   func_ov002_021e2be4(1,1);
+   off=(player&1)*0x868;
+   f=*(u32 *)(data_ov002_022cf0cc+off+D(0x1c)*20);
+   h=*(u16 *)(data_ov002_022cf0c4+off+D(0x1c)*20);
+   if(ACTIVE(h,f)) {
+    int id=func_ov002_021b9dec(player,D(0x1c));
+    switch(id) {
+    case 0x18ab: case 0x18ac: case 0x18ad: case 0x1ab9:
+     {
+      char *r=(char *)data_ov002_022cf08c+off;
+      char *p=r+0x30;
+      u32 v;
+      p=p+D(0x1c)*20;
+      v=*(u32 *)p;
+      func_ov002_021df53c(player,D(0x1c),IDX(v));
+      p=r+0x30;
+      p=p+D(0x1c)*20;
+      v=*(u32 *)p;
+      func_ov002_021e267c(1-player,0x18ab,4,(u16)IDX(v));
+     }
+     break;
+    }
+   }
+   if(player==*(int *)(data_ov002_022cd65c+4)) func_ov002_021b0b24(12,1);
+  }
+  {
+   int enabled=0;
+   int id=func_ov002_021b9dec(player,D(0x1c));
+   switch(id) {
+   case 0x158d: if(D(0x18)==0) enabled=1; break;
+   case 0x1954: enabled=1; break;
+   case 0x1aa0: if(D(0x18)==0) func_ov002_021d58dc(player,D(0x1c),0x1aa0,2,0); break;
+   }
+   if(enabled) {
+    Slot *card=&((Player *)data_ov002_022cf08c)[player&1].slots[D(0x1c)];
+    int id=func_ov002_021b9dec(player,D(0x1c));
+    int mode=D(0x18)==0?1:0;
+    u32 cmd=((u32)player<<31)&0x80000000;
+    u32 index=D(0x1c);
+    u32 header=cmd|0x24200000|((index<<16)&0x1f0000);
+    func_ov002_021e2fc4(header|(u16)id,(u16)(card->value*2+card->bit),mode);
+   }
+  }
+  if(D(8)==0) {
+   int off=(other&1)*0x868;
+   if(*(u16 *)(data_ov002_022cf0c4+off+D(0x20)*20)) {
+    int enabled=0;
+    int id=func_ov002_021b9dec(other,D(0x20));
+    switch(id) {
+    case 0x1a78: enabled=1; break;
+    case 0x1aca: if(D(0x18)==0) enabled=1; break;
+    }
+    if(enabled) {
+     Slot *card=(Slot *)(data_ov002_022cf08c+off+0x30+D(0x20)*20);
+     int id=func_ov002_021b9dec(other,D(0x20));
+     int mode=D(0x18)==0?1:0;
+     u32 cmd=((u32)other<<31)&0x80000000;
+     u32 index=D(0x20);
+     u32 header=cmd|0x24200000|((index<<16)&0x1f0000);
+     func_ov002_021e2fc4(header|(u16)id,(u16)(card->value*2+card->bit),mode);
+    }
+   }
+  }
+  {
+   char *r=(char *)data_ov002_022cf08c+(other&1)*0x868;
+   char *ids=r+0x94;
+   char *flags=r+0x64;
+   u32 cmd=(((u32)other<<31)&0x80000000)|0x24200000;
+   int i;
+   for(i=5;i<10;i++,ids+=20,flags+=20) {
+    int id=((CardWord *)ids)->id;
+    switch(id) {
+    case 0x13f9: case 0x153f: case 0x1931: {
+     u32 f=*(u32 *)(flags+0x40);
+     u16 h=*(u16 *)(flags+0x38);
+     if(ACTIVE(h,f)) {
+      int mode=D(0x18)==0?1:0;
+      Slot *card=(Slot *)ids;
+      u32 header=cmd|(((u32)i<<16)&0x1f0000);
+      func_ov002_021e2fc4(header|(u16)id,(u16)(card->value*2+card->bit),mode);
+     }
+     break;
+    }
+    }
+   }
+  }
+  func_ov002_02244efc(18,D(0x18)==0?1:0);
+  *(int *)(data_ov002_022ce1a8+0x488)=0;
+  S++;
+  return 0;
+ case 4:
+  if(func_ov002_0225a584()) return 0;
+  if(*(int *)(data_ov002_022ce1a8+0x488)==0) return 1;
+  func_ov002_02244efc(19,0);
+  *(int *)(data_ov002_022ce1a8+0x488)=0;
+  return 0;
+ }
+ return 1;
+}

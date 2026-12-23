@@ -2,6 +2,9 @@
  * off the BLD regs, play SE 232, flush 021d8cd0, clear 0x04001050, and release
  * the 2211538/2211490 records. */
 #include "ov004_core.h"
+
+extern char data_ov004_02211230[];   /* record A (init/reset target)         */
+extern char data_ov004_022112d8[];   /* record B (init target)               */
 extern void func_0208e2f4(void *reg, int a, int b);
 extern void func_0208c79c(void *reg, int v);
 extern int func_0202c06c(int id);

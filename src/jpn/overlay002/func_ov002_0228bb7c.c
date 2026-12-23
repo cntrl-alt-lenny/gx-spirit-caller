@@ -1,6 +1,4 @@
-/* func_ov002_0228bb7c: C-39b helper1(self) cond + helper2(1-bit0, 1, 1) ne-check.
- *
- *   if (helper1(self) != 0) {
+/* if (helper1(self) != 0) {
  *       if (helper2(1 - bit0, 1, 1) != 0) return 1;
  *   }
  *   return 0;

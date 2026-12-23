@@ -1,7 +1,4 @@
-/* func_ov002_021b0b54: C-42 — multi-call thunk with conditional helper2 +
- * literal args.
- *
- * Orig shape (32 B, 8 ARM insns):
+/* Orig shape (32 B, 8 ARM insns):
  *
  *     push  {r3, lr}
  *     bl    func_ov002_0226e37c       ; r0 = helper1()
@@ -12,26 +9,18 @@
  *     bl    func_ov002_021b0b24       ; helper2(26, 1)
  *     pop   {r3, pc}
  *
- * Brief 237 C-42 (multi-call thunk shapes): identified as the dominant
- * unclassified hard-tier cluster (861 picks out of 1725 unclassified =
- * 50%). NOT a wall — ships under natural source code with no special
- * idiom. The picks were "unclassified" because no detector recognised
- * the shape; brief 237 added a C-42 detector hint to flag the family
- * for mechanical drain.
- *
  * Key detail for THIS pick: orig uses `popeq {r3, pc}` without first
  * setting r0 to 0 — because r0 IS already 0 from the helper1 return.
  * The natural source `int r = helper1(); if (r == 0) return r;` makes
  * mwcc treat r as the return value, avoiding the extra `moveq r0, #0`
  * that `return 0;` would emit.
- *
- * See `docs/research/brief-237-hard-tier-landscape-survey.md`.
  */
 
 extern int func_ov002_0226e37c(void);
 extern int func_ov002_021b0b24(int arg0, int arg1);
 
-int func_ov002_021b0b54(void) {
+/* The one caller, func_ov002_021d2930, passes a card number that is not used here. */
+int func_ov002_021b0b54(int id) {
     int r = func_ov002_0226e37c();
     if (r == 0) return r;
     return func_ov002_021b0b24(26, 1);

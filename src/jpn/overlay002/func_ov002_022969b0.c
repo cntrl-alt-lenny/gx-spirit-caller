@@ -1,4 +1,3 @@
-
 typedef unsigned short u16;
 
 struct S02296ac0 { u16 f0; u16 b0 : 1; u16 rest : 15; };

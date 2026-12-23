@@ -1,5 +1,5 @@
-/* func_ov002_021f2cf8: family 0b94bd45 sibling of 021ee644 — extract
- * bit 15 of the u16 at +2; if set tail func_021eb964 else func_021ed4c0.
+/* func_ov002_021f2cf8: family 0b94bd45 sibling of 021ee554 — extract
+ * bit 15 of the u16 at +2; if set tail func_021eb874 else func_021ed3d0.
  *
  *     push  {r3, lr}
  *     ldrh  r3, [r0, #0x2]

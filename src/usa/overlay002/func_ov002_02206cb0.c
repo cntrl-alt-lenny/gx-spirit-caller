@@ -4,11 +4,6 @@
  * against self->f2's player bit plus 4 more field checks, then its
  * slot_id (bits 0-8) indexes data_ov002_022d0170 for a 13-bit node id
  * passed to func_0202df24.
- *
- * Bit positions re-derived directly from the lsl/lsr shift amounts in
- * the .s (not copied from the campaign dossier's prose, which had two
- * off-by-N errors: ability is bits 6-14 not 9-15, slot_idx is bits
- * 10-13 not 12-15).
  */
 typedef struct {
     unsigned short player : 1;  /* bit 0 */

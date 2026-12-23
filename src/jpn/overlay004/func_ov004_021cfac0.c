@@ -1,5 +1,5 @@
 /* func_ov004_021cfac0: release the three pending handles on a record (unk0/4/8
- * via Task_Invoke), then clear all three. Sibling of 021c9f94. */
+ * via Task_Invoke), then clear all three. Sibling of 021c9eb4. */
 #include "ov004_core.h"
 extern void Task_Invoke(int h);
 void func_ov004_021cfac0(void *rec) {

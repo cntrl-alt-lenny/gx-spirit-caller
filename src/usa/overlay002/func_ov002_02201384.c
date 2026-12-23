@@ -1,6 +1,4 @@
-/* func_ov002_02201384: brief 227 C-39 wave 2 — two-arg helper (self+bit0), bool-from-int.
- *
- * Orig (0x24, 9 ARM insns):
+/* Orig (0x24, 9 ARM insns):
  *
  *     push  {r3, lr}
  *     ldrh  r1, [r0, #2]              ; r1 = raw, r0 = self preserved
@@ -12,7 +10,6 @@
  *     moveq r0, #0
  *     pop   {r3, pc}
  *
- * Brief 222 C-39 bitfield recipe + bool-coercion of helper return.
  * Two-arg variant: self stays in r0 because helper takes (self, bit0).
  */
 

@@ -1,8 +1,4 @@
-/* func_ov002_021b3d7c: recovered C-42 resister (brief 254). 2-D table
- * lookup: *(u16*)(base + (arg0&1)*stride + arg1*20), then
- * helper(val, arg2, arg3). base/stride pool-load into the mla.
- *
- *     push  {r4, lr}
+/* push  {r4, lr}
  *     ldr   ip, .L      ; .word 0x868   (stride)
  *     mov   lr, #0x14 ; mul lr, r1, lr            ; arg1 * 20
  *     ldr   r1, .L      ; .word data_ov002_022cf0c6 (base)

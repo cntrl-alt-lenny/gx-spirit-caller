@@ -1,9 +1,7 @@
-
-
 typedef unsigned short u16;
 typedef unsigned char  u8;
 
-extern int func_ov002_0226af00(int bit, unsigned int packed, int one);
+extern void func_ov002_0226af00(int arg0, unsigned short arg1, int arg2);
 
 struct F021f6304_F2 {
     u16 bit0 : 1;
@@ -26,11 +24,10 @@ struct F021f6304 {
     u16 pade;
     u16 pad10;
     u16 pad12;
-    struct F021f6304_F14 f14;   
+    struct F021f6304_F14 f14;   /* +0x14 */
 };
 
 int func_ov002_021f6214(struct F021f6304 *self) {
-    unsigned int packed = (u16)((u8)self->f14.b9 | ((u8)self->f14.f10 << 8));
-    func_ov002_0226af00(self->f2.bit0, packed, 1);
+    func_ov002_0226af00(self->f2.bit0, (u16)((u8)self->f14.b9 | ((u8)self->f14.f10 << 8)), 1);
     return 1;
 }

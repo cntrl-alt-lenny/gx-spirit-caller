@@ -1,0 +1,45 @@
+typedef struct {
+    unsigned short f_0;
+    unsigned short bit0 : 1;
+    unsigned short rest : 15;
+} Self;
+
+struct CE288 {
+    char pad[0x5b8];
+    int f_5b8;
+};
+
+extern struct CE288 data_ov002_022ce1a8;
+extern char data_ov002_022d008c[];
+
+extern void func_ov002_021ae320(int a, int b);
+extern int func_ov002_021d8680(int a, int b);
+extern void func_ov002_0223d9e0(void *self, unsigned short v);
+extern void func_ov002_02244bf0();
+extern void func_ov002_02259274(int arg0, int arg1, int arg2);
+extern int func_ov002_0225930c(void);
+
+int func_ov002_02244c44(Self *self) {
+    switch (data_ov002_022ce1a8.f_5b8) {
+    case 0:
+        func_ov002_021ae320(self->bit0, 0x145);
+        func_ov002_02259274(self->bit0, self->f_0, (int)func_ov002_02244bf0);
+        data_ov002_022ce1a8.f_5b8 = data_ov002_022ce1a8.f_5b8 + 1;
+        return 0;
+    case 1:
+        if (func_ov002_0225930c() != 0) {
+            int d74 = *(int *)(data_ov002_022d008c + 0xd74);
+            int d78 = *(int *)(data_ov002_022d008c + 0xd78);
+            unsigned int d70 = *(unsigned int *)(data_ov002_022d008c + 0xd70);
+            unsigned int s = d74 + d78;
+            func_ov002_021d8680(d70, s);
+            func_ov002_0223d9e0(self, (unsigned short)((unsigned char)d70 | ((unsigned char)s << 8))
+            /* x */);
+            data_ov002_022ce1a8.f_5b8 = data_ov002_022ce1a8.f_5b8 + 1;
+            return 0;
+        }
+        data_ov002_022ce1a8.f_5b8 = data_ov002_022ce1a8.f_5b8 - 1;
+        return 0;
+    }
+    return 1;
+}

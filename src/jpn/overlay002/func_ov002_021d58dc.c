@@ -7,7 +7,7 @@
 
 extern int func_ov002_021d46ac(int a, int b, int c, int d);
 
-int func_ov002_021d58dc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4) {
+int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4) {
     return func_ov002_021d46ac((unsigned short)((arg0 ? 0x8000 : 0) | 0x36),
                                (unsigned short)((arg1 & 0xff) | ((unsigned char)arg3 << 8)),
                                arg2,

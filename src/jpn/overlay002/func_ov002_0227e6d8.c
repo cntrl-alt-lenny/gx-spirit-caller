@@ -10,18 +10,18 @@
 extern char data_ov002_022cdb98[];
 extern struct Ov002Slot data_ov002_022cdba8[];
 extern int func_ov002_0227e65c(int index);
-extern int func_ov002_02281884(void *self, int id);
+extern int func_ov002_02281884(int player, int id);
 extern int func_ov002_02281494(int id, int b);
 extern int func_0202b95c(int id);
 
-int func_ov002_0227e6d8(void *self) {
+int func_ov002_0227e6d8(int player) {
     unsigned index;
     for (index = 0; index < *(unsigned *)(data_ov002_022cdb98 + 0xc); index++) {
         int id;
         if (func_ov002_0227e65c(index) != 0)
             continue;
         id = data_ov002_022cdba8[index].id;
-        if (func_ov002_02281884(self, id) != 0)
+        if (func_ov002_02281884(player, id) != 0)
             continue;
         if (func_ov002_02281494(id, 0) != 0)
             return index;

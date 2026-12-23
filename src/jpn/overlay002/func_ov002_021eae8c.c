@@ -4,7 +4,7 @@
  * index>=5 or slot==obj->b0 reject; else check cf1a4 halfword nonzero,
  * then the 13-bit flags bitfield at row+0x30; then func_ov002_021c1e10,
  * the cd3f4.f0/f1c pair-match reject, func_ov002_021c194c, and finally
- * func_ov002_021c1d64 (INVERTED: returns 1 only when 021c1e44 is 0). */
+ * func_ov002_021c1d64 (INVERTED: returns 1 only when 021c1d64 is 0). */
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cd314[];

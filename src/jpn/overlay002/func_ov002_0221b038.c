@@ -8,11 +8,6 @@
  *  - func_ov002_021e2a4c();
  *  - if (func_ov002_0220e428(p)) { df818(p,!bit0_of_f02,r5); df818(p,bit0_of_f02,r5); }
  *  - func_ov002_021e2b6c(); return 0.
- *
- * Bitfield extraction uses the original's exact shift-pair widths
- * (see docs/research/codegen-walls.md C-46 extension 2). The byte0/
- * midbyte-of-buf recipe matches the already-shipped func_ov002_0220e428.c
- * exactly (half = (unsigned short)buf; b1 = (half >> 8) & 0xff;).
  */
 #include "ov002_core.h"
 

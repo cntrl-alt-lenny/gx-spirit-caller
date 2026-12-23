@@ -1,7 +1,4 @@
-/* func_ov002_0221a124: brief 234 — 2-helper sequence; return 0.
- *
- *   helper1(1-bit0, 1); helper2(60); return 0
- */
+/* helper1(1-bit0, 1); helper2(60); return 0 */
 
 struct F0221a214_F2 {
     unsigned short bit0 : 1;

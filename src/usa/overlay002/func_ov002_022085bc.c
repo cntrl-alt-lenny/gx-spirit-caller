@@ -1,5 +1,5 @@
 /* func_ov002_022085bc: self's +2 halfword carries bit0 + a 5-bit field
- * (same F2Bits shape as func_ov002_0220c2d4/02222068); forward to a
+ * (same F2Bits shape as func_ov002_0220c2d4/02221f78); forward to a
  * sink, and if >=2, gate on a d016c flag before firing a second sink. */
 struct Ov002Self { unsigned short f0; unsigned short b0 : 1; };
 struct F2Bits { unsigned short b0 : 1; unsigned short f1_5 : 5; };

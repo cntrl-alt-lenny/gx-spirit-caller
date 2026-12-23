@@ -1,4 +1,4 @@
-/* func_ov000_021ad3bc: object-builder sibling of 021ad540 (different table +
+/* func_ov000_021ad3bc: object-builder sibling of 021ad460 (different table +
  * window-size constants). */
 extern void func_0201e7ac(void *o, int a1);
 extern void func_0201e910(int a, int b, int c, int d, int e, int f,

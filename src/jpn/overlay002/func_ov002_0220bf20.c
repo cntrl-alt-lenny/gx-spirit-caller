@@ -1,6 +1,4 @@
-/* func_ov002_0220bf20: brief 236 C-39e — arg1-only variant (self unused).
- *
- * Orig (60 B):
+/* Orig (60 B):
  *   push {r4, lr}              ; only r4 saved (no r5 → self not preserved)
  *   movs r4, r1                ; r4 = arg1, flags
  *   moveq r0, #0
@@ -16,9 +14,6 @@
  *   movne r0, #1
  *   moveq r0, #0
  *   pop {r4, pc}
- *
- * Variant of C-39e where self isn't used past the null-check entry —
- * mwcc doesn't save r5 because no use after r0 gets overwritten by arg1->f0.
  */
 
 struct F0220c010_Arg {

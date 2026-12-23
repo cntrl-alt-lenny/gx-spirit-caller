@@ -1,6 +1,4 @@
-/* func_ov002_021e26d0: C-39e variant — bne-skip-helper1 + cross-call compare.
- *
- * Orig shape (84 B, 22 ARM insns):
+/* Orig shape (84 B, 22 ARM insns):
  *
  *     push  {r3, r4, r5, lr}
  *     movs  r4, r1                   ; r4 = arg1, set flags
@@ -26,21 +24,13 @@
  *     bl    func_ov002_021d46ac      ; helper3(tag, n, 0, 0)
  *     pop   {r3, r4, r5, pc}
  *
- * Brief 239 deferred C-39e variant — instead of the C-39e canonical
- * "early-null-return" path, the orig uses `bne` to SKIP a helper1
- * call when arg1 != 0. The logic is:
+ * The logic is:
  *
  *   n = (arg1 == 0) ? helper1() : arg1;
  *   m = helper2(self_thing);
  *   if (n == m) return m;
  *   tag = (self_thing ? 0x8000 : 0) | 0x52;
  *   return helper3(tag, n, 0, 0);
- *
- * Natural source recipe (if-else form, NOT early-return) — mwcc
- * preserves the orig's bne-branch + merged-tail structure.
- *
- * See `docs/research/recipe-gotchas.md` for the if-else vs
- * early-return distinction (gotcha 5).
  */
 
 extern int func_ov002_021c3c10(void);

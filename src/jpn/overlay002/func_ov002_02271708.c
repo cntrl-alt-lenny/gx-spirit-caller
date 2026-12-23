@@ -2,18 +2,11 @@
  * func_ov002_021bc7e8, then either a per-player slot check (0x868
  * stride) or a byte-packed table scan over data_ov002_022cd220's
  * u16 array at +0x10, gated by its +8 count byte. */
+#include "../game/ov002_selection.h"
+
 #include "ov002_core.h"
 
-struct Cd300 {
-    unsigned int b0 : 1;
-    unsigned int _rest : 31;
-    char pad0[4];
-    unsigned char count;
-    char pad1[7];
-    unsigned short arr[1];
-};
 
-extern struct Cd300 data_ov002_022cd220;
 extern int func_ov002_021bc7e8(int bit0, int player, int sum);
 extern int func_ov002_021b9dec(int player, int sum);
 extern int func_0202ed3c(void);
@@ -24,11 +17,11 @@ int func_ov002_02271708(int player, int arg1, int arg2) {
     if (sum > 4)
         return 0;
 
-    if (func_ov002_021bc7e8(data_ov002_022cd220.b0, player, sum) == 0)
+    if (func_ov002_021bc7e8(data_ov002_022cd220.player, player, sum) == 0)
         return 0;
 
     if (data_ov002_022cd220.count == 0) {
-        if (player != data_ov002_022cd220.b0) {
+        if (player != data_ov002_022cd220.player) {
             char *row = data_ov002_022cf0c4 + (player & 1) * 0x868;
             if (*(unsigned short *)(row + sum * 20) == 0)
                 return 0;
@@ -43,7 +36,7 @@ int func_ov002_02271708(int player, int arg1, int arg2) {
 
         for (j = 0; j < data_ov002_022cd220.count; j++) {
             packed = (unsigned char)player | ((unsigned char)sum << 8);
-            if (packed == data_ov002_022cd220.arr[j])
+            if (packed == data_ov002_022cd220.list[j])
                 return 0;
         }
     }

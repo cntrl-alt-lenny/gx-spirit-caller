@@ -1,13 +1,14 @@
-/* func_ov002_0228dd48: r=helper1(self); if(helper2(self,0x1a98,r)){ if(helper3(self,arg1)) return 0x64; return r; } return 0; */
+/* func_ov002_0228dd48: the slot's value from func_ov002_021c8400, 0 when
+ * func_ov002_02253600 refuses it, 0x64 when func_ov002_0228db80 accepts the slot. */
 
-extern int func_ov002_021c8400(void *self);
-extern int func_ov002_02253600(void *self, int lit, int r);
-extern int func_ov002_0228db80(void *self, int arg1);
+extern int func_ov002_021c8400(int player, int slot);
+extern int func_ov002_02253600(int player, int id, int amount);
+extern int func_ov002_0228db80(int player, int slot);
 
-int func_ov002_0228dd48(void *self, int arg1) {
-    int r = func_ov002_021c8400(self);
-    if (func_ov002_02253600(self, 0x1a98, r)) {
-        if (func_ov002_0228db80(self, arg1))
+int func_ov002_0228dd48(int player, int slot) {
+    int r = func_ov002_021c8400(player, slot);
+    if (func_ov002_02253600(player, 0x1a98, r)) {
+        if (func_ov002_0228db80(player, slot))
             return 0x64;
         return r;
     }

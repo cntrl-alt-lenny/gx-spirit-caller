@@ -15,7 +15,7 @@ extern void func_ov002_021d86ec(int a);
 extern void func_ov002_021e1304(int a, int b, int c);
 extern void func_ov002_021e2728(int a);
 extern void func_ov002_021e2c30(int a0, int a1, int a2);
-extern int func_ov002_0227acc8(int a, int b, int c, int d);
+extern int func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_022334e8(struct Ov002Self *self)
 {
@@ -39,7 +39,7 @@ int func_ov002_022334e8(struct Ov002Self *self)
             if (func_ov002_021bc538(self->b0) != 0
                 && ((int (*)(int))func_ov002_021ca1d8)(self->b0) != 0) {
                 func_ov002_0227acc8(self->b0,
-                    (int)(data_ov002_022cf08c + (((1 - self->b0) & 1) * 0x868) + 0x260), 1, 0);
+                    data_ov002_022cf08c + (((1 - self->b0) & 1) * 0x868) + 0x260, 1, 0);
                 goto end;
             }
             func_ov002_021e1304(1 - self->b0, 1, 1);

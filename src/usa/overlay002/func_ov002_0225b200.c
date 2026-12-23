@@ -1,5 +1,5 @@
 /* func_ov002_0225b200: gate on a != cd3f4[0] and (arg1+arg2) <= 4, then call
- * 021bf294(cd3f4[0], cd3f4.f1c, a, arg1+arg2, 1); return 0x800 if nonzero. */
+ * 021bf1b4(cd3f4[0], cd3f4.f1c, a, arg1+arg2, 1); return 0x800 if nonzero. */
 
 extern char data_ov002_022cd314[];
 extern int func_ov002_021bf1b4(int a, int b, int c, int d, int e);

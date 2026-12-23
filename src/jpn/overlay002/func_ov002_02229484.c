@@ -1,7 +1,4 @@
-/* func_ov002_02229484: C-39 bit-extract, 4-arg multi-field call.
- * helper(1 - bit0@2, f0@0, 1, fc@0xc); return 0.
- *
- *     push  {r3, lr}
+/* push  {r3, lr}
  *     ldrh  r2, [r0, #0x2]
  *     ldrh  r1, [r0, #0x0]
  *     ldrh  r3, [r0, #0xc]

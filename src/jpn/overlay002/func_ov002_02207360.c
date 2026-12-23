@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_ov002_021bb82c(int b0, int kind);
+extern int func_ov002_021bb82c(int player, int id);
 
 int func_ov002_02207360(struct Ov002Self *self) {
     struct Cmd { u16 f0; u16 pad0 : 6; u16 cmd : 6; u16 pad1 : 4; };

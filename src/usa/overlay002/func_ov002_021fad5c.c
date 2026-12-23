@@ -1,6 +1,4 @@
-/* func_ov002_021fad5c: C-39b 2-helper sequence (no compare).
- *
- * Orig (48 B, 12 ARM insns):
+/* Orig (48 B, 12 ARM insns):
  *   stmdb sp!, {r4, lr}
  *   mov   r4, r0
  *   bl    func_ov002_021f495c       ; helper1(self)
@@ -12,10 +10,6 @@
  *   bl    func_ov002_021d92f0       ; helper2(bit0, multi5)
  *   mov   r0, #0x1
  *   pop   {r4, pc}
- *
- * Brief 228 Shape α-like (2-helper sequence) but no helper-return reuse —
- * helper1's return is discarded; helper2 gets (bit0, multi5) extracted
- * from self->f2.
  */
 
 struct F021fae4c_F2 {

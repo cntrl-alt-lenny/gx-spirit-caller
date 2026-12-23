@@ -1,4 +1,4 @@
-/* func_ov003_021cecbc: twin of func_ov012_021caea8 (main's func_0201e7ac/
+/* func_ov003_021cecbc: twin of func_ov012_021cadc8 (main's func_0201e7ac/
  * func_0201e910/func_0201e798/func_0207fc40 family). 1st param is dead
  * (never read). If a3 != -1, notify func_0201e7ac; always spawn via
  * func_0201e910 with a 2-word fixed-point coord pointer plus an 8-word

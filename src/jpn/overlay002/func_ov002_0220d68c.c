@@ -1,6 +1,4 @@
-/* func_ov002_0220d68c: C-39b helper(bit0, multi5, f0) != 0 → return 0; tail.
- * Sibling of 0220d5f4 with inverted polarity.
- */
+/* func_ov002_0220d68c: Sibling of 0220d504 with inverted polarity. */
 
 struct F0220d77c_F2 {
     unsigned short bit0   : 1;

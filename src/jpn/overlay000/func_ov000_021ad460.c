@@ -1,6 +1,6 @@
 /* func_ov000_021ad460: (re)create an object record from a stride-4 table,
  * optionally re-init it (a1 != -1), then build its window via the 12-arg
- * 0201e964 sink; on the -1 path, finalize + free. (object-builder family.) */
+ * 0201e910 sink; on the -1 path, finalize + free. (object-builder family.) */
 extern void func_0201e7ac(void *o, int a1);
 extern void func_0201e910(int a, int b, int c, int d, int e, int f,
                           int g, int h, int i, int j, int k, int l);

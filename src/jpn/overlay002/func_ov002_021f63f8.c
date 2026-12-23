@@ -1,6 +1,4 @@
-/* func_ov002_021f63f8: tag6 bitfield + helper-tail (brief 242 recipe).
- *
- *     ldrh tag6; cmp r2, #0x16; movne r0, #1; popne
+/* ldrh tag6; cmp r2, #0x16; movne r0, #1; popne
  *     bl func_ov002_021f4d04; pop
  */
 struct FuncOv002021f64e8Self {

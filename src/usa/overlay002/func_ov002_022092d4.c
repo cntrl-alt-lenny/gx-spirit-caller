@@ -1,5 +1,3 @@
-/* func_ov002_022092d4: C-39b sibling of 02208b68 with different tag (0x1814). */
-
 struct F022093c4_F2 {
     unsigned short bit0   : 1;
     unsigned short multi5 : 5;

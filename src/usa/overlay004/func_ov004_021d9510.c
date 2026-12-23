@@ -1,5 +1,5 @@
 /* func_ov004_021d9510: set the active cursor (b500.22C) to arg0, broadcasting a
- * (3, arg0) status packet + 02037208 toast on change. Sibling of 021ce9e4. */
+ * (3, arg0) status packet + 020371b8 toast on change. Sibling of 021ce904. */
 #include "ov004_core.h"
 extern void func_02034838(int a, void *buf, int n);
 extern void func_020371b8(int a, int b, int c, int d);

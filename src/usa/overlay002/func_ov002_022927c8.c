@@ -1,5 +1,4 @@
-/* func_ov002_022927c8: C-39 — guard on helper1(1 - bit0); else tail
- * helper2(self, arg). (family 44c0a)
+/* func_ov002_022927c8: (family 44c0a)
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0 ; ldrh r0, [r5, #0x2] ; mov r4, r1

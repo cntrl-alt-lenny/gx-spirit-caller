@@ -1,4 +1,4 @@
-/* func_ov002_0220043c: 021ff3bc-query predicate — require the query and a set
+/* func_ov002_0220043c: 021ff2cc-query predicate — require the query and a set
  * cf17c slot, bail if f2's 6-bit field isn't 0x23 while the cf288 slot's bit16
  * is set, else accept. */
 

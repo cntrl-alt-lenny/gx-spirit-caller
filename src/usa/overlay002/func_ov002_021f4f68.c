@@ -1,6 +1,5 @@
-/* func_ov002_021f4f68: C-39 bit-extract under a sign-check (gotcha 5 —
- * if-then, not early-return). Run pre(); if its result is negative,
- * call the bit-extract helper; return the pre() result.
+/* func_ov002_021f4f68: Run pre(); if its result is negative, call the bit-extract helper; return the
+ * pre() result.
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0

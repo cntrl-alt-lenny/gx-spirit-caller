@@ -14,9 +14,9 @@ extern void func_0202c96c(int arg1);
 
 /* func_ov002_022b5070: arg1!=0 arms audio channel 0x60 + a full sound-hw
  * reset sequence (SOUNDCNT clear, master-vol registers, BG2/3 affine
- * param regs) and (re)creates obj->f0 via 020211c8 if unset; arg1==0
- * tears down obj->f0 via 020212cc if set. Both paths converge on a
- * table[0] flag toggle (bit 2, set vs clear) and a final 0202c9c0(arg1).
+ * param regs) and (re)creates obj->f0 via 02021174 if unset; arg1==0
+ * tears down obj->f0 via 02021278 if set. Both paths converge on a
+ * table[0] flag toggle (bit 2, set vs clear) and a final 0202c96c(arg1).
  */
 void func_ov002_022b5070(void *r0arg, int arg1) {
     int *obj = r0arg;

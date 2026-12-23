@@ -1,5 +1,3 @@
-/* func_ov002_0220cf3c: C-39b sibling of 0220bcdc with different helpers. */
-
 struct F0220d02c_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
 struct F0220d02c_F4 {
     unsigned short pad6   : 6;

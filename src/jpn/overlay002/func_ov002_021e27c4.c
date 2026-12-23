@@ -1,4 +1,4 @@
-/* func_ov002_021e27c4: post a 0x4E event (high bit set when arg0) via 021d479c,
+/* func_ov002_021e27c4: post a 0x4E event (high bit set when arg0) via 021d46ac,
  * payload = the d016c +0xCE4 dword split low/high. */
 typedef unsigned short u16;
 extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);

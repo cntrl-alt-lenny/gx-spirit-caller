@@ -1,5 +1,5 @@
 /* func_ov002_021d630c: forward (arg1,arg2,arg3, self->f0, arg1!=self->b0) to
- * func_021d6434; the 5th (stacked) arg is the bit0-compare computed first.
+ * func_021d6344; the 5th (stacked) arg is the bit0-compare computed first.
  * self->b0 = bit0 of the u16 at +2 (lsl#31;lsr#31 -> bitfield, folded into cmp). */
 #include "ov002_core.h"
 

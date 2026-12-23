@@ -1,4 +1,4 @@
-/* func_ov002_021b4040: Cluster A 2-D 0x868 lookup → 021b3c10(v,arg2);
+/* func_ov002_021b4040: Cluster A 2-D 0x868 lookup → 021b3b30(v,arg2);
  * returns the matched node's f4, or -1 if none. */
 struct node { char _pad[4]; unsigned short f4; };
 extern unsigned short data_ov002_022cf0c6[];

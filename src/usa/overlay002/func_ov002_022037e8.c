@@ -1,5 +1,5 @@
 /* func_ov002_022037e8: Guard (b6_11==0x23 || global==2), then
- * return 021bc0d4(1-bit0, 1, 0) > 0. */
+ * return 021bbff4(1-bit0, 1, 0) > 0. */
 typedef unsigned short u16;
 
 struct S022038d8 {

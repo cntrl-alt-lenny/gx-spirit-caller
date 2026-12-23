@@ -1,13 +1,5 @@
 /* func_ov000_021adb50: insert low 4 bits of arg at bits 2..5 of
  * data_ov000_021c74ac[0x2ac].
- *
- *     ldr r1, .L_021adc4c
- *     mov r0, r0, lsl #0x1c
- *     ldr r2, [r1, #0x2ac]
- *     bic r2, r2, #0x3c
- *     orr r0, r2, r0, lsr #0x1a
- *     str r0, [r1, #0x2ac]
- *     bx  lr
  */
 
 typedef struct {

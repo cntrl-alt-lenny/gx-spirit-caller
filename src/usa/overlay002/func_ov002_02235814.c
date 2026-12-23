@@ -1,6 +1,4 @@
-/* func_ov002_02235814: brief 236 C-39b — if-then form with 2-helper chain.
- *
- * Orig (0x44):
+/* Orig (0x44):
  *   push {r4, lr}; mov r4, r0
  *   ldrh r1; mov r2, #500; lsl/lsr → bit0; rsb → !bit0
  *   bl helper1(self, !bit0, 500)

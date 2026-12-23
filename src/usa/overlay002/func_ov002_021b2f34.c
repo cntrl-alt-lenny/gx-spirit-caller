@@ -2,7 +2,7 @@
  * sink func_ov002_021b2ddc with mode 0 (two trailing stack args = 0). */
 extern unsigned short data_ov002_022cf0c6[];
 extern int func_ov002_021b2ddc(int a, int b, int c, int d, int e, int f);
-void func_ov002_021b2f34(int arg0, int arg1, int arg2) {
+int func_ov002_021b2f34(int arg0, int arg1, int arg2) {
     unsigned short v = *(unsigned short *)((char *)data_ov002_022cf0c6 + (arg0 & 1) * 0x868 + arg1 * 20);
-    func_ov002_021b2ddc(arg0, v, arg2, 0, 0, 0);
+    return func_ov002_021b2ddc(arg0, v, arg2, 0, 0, 0);
 }

@@ -1,5 +1,5 @@
 extern int func_ov002_021ff1c8(void *a, int i);
-extern int func_ov002_021ca1d8(int i);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_02253600(int i, unsigned short val, int zero);
 
 int func_ov002_022079e8(void *a) {

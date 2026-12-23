@@ -1,6 +1,4 @@
-/* func_ov002_02208470: C-39b tag-check (==3) + sign-check bool tail.
- *
- * Orig (56 B):
+/* Orig (56 B):
  *   stmdb sp!, {r4, lr}
  *   mov   r4, r0
  *   ldrh  r0, [r4, #0x2]
@@ -28,7 +26,7 @@ struct F02208560_Self {
     struct F02208560_F2 f2;
 };
 
-extern int func_ov002_021bb82c(unsigned int bit, unsigned short f0);
+extern int func_ov002_021bb82c(int player, int id);
 extern int func_ov002_022576f4(struct F02208560_Self *self);
 
 int func_ov002_02208470(struct F02208560_Self *self) {

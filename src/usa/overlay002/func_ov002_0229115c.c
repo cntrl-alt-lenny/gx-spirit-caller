@@ -1,5 +1,4 @@
-/* func_ov002_0229115c: C-39 bit-extract + guard (== 0 polarity). If
- * helper1(self->bit0) is zero return 0; else tail func_02291114.
+/* func_ov002_0229115c: If helper1(self->bit0) is zero return 0; else tail func_02291004.
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0

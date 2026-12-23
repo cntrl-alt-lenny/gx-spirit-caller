@@ -1,7 +1,4 @@
-/* func_ov002_0228b740: C-39b null-check + helper(1-bit0) + tail-call.
- *
- * Same shape as 0228b810 but helper1 takes `1-bit0` (rsb) instead of `bit0`.
- */
+/* Same shape as 0228b700 but helper1 takes `1-bit0` (rsb) instead of `bit0`. */
 
 struct F0228b850_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
 struct F0228b850_Self { unsigned short f0; struct F0228b850_F2 f2; };

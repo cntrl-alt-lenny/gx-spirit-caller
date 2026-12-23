@@ -1,4 +1,4 @@
-/* func_ov002_0220a930: sibling of 0220a94c — queries func_0202e2a4. */
+/* func_ov002_0220a930: sibling of 0220a85c — queries func_0202e2a4. */
 #include "ov002_core.h"
 extern char data_ov002_022d0170[];
 extern int func_0202e2a4(int id);

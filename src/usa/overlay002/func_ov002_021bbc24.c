@@ -5,8 +5,8 @@
  *     bx  ip
  */
 
-extern int func_ov002_021bbb88(int a, int b, int c, int d);
+extern int func_ov002_021bbb88(int player, int attr, int exclude);
 
-int func_ov002_021bbc24(int a, int b, int _unused2, int d) {
-    return func_ov002_021bbb88(a, b, ~0x0, d);
+int func_ov002_021bbc24(int player, int attr) {
+    return func_ov002_021bbb88(player, attr, -1);
 }

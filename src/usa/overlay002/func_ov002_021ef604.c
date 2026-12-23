@@ -1,7 +1,6 @@
-/* func_ov002_021ef604 (ov002): guard chain via func_ov002_021b9dec's "kind"
- * result (passed straight through to func_0202e558, still in r0), the
- * owner bit (bit0 of *(obj+2)), func_ov002_021bc7e8, then a final
- * data_ov002_022cf0c4 table check. C-60 table family for the tail.
+/* func_ov002_021ef604 (ov002): guard chain via func_ov002_021b9dec's "kind" result (passed straight
+ * through to func_0202e558, still in r0), the owner bit (bit0 of *(obj+2)), func_ov002_021bc7e8, then
+ * a final data_ov002_022cf0c4 table check.
  */
 
 typedef unsigned char  u8;

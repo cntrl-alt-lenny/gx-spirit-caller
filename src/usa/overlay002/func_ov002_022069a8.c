@@ -1,7 +1,4 @@
-/* func_ov002_022069a8: brief 234 C-39b — sibling of 021ff354 (different helpers).
- *
- * Same shape as func_ov002_021ff264.c — tag6 != 0x23 → helper-chain.
- */
+/* Same shape as func_ov002_021ff264.c — tag6 != 0x23 → helper-chain. */
 
 struct F02206a98_F2 {
     unsigned short bit0 : 1;

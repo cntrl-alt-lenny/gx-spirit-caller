@@ -1,5 +1,5 @@
-/* func_ov002_021f625c: 021ff3bc-query forwarding wrapper — return -1 if the
- * self query fails, else forward (self, arg1) to 021f4a84. */
+/* func_ov002_021f625c: 021ff2cc-query forwarding wrapper — return -1 if the
+ * self query fails, else forward (self, arg1) to 021f4994. */
 #include "ov002_core.h"
 
 extern int func_ov002_021f4994(struct Ov002Self *self, int arg1);

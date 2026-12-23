@@ -1,9 +1,4 @@
-/* func_ov002_022a852c: C-20a inline-asm recipe — store 3 fields + cross-
- * module tail-call with mwcc-2.0 `sub r1, r0, #0x32` constant-derive.
- * asm void + nofralloc bypasses tail-call detector + preserves the
- * sub-from-r0 form mwcc-1.2 wouldn't emit.
- *
- *     mov r3, #0x4
+/* mov r3, #0x4
  *     str r3, [r0, #0x620]
  *     str r1, [r0, #0x630]
  *     str r2, [r0, #0x634]

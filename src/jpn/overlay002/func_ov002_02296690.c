@@ -1,7 +1,4 @@
-/* func_ov002_02296690: C-39b 3-helper chain (helper-reuse + sign-check
- * tail-call).
- *
- * Orig (68 B, 17 ARM insns):
+/* Orig (68 B, 17 ARM insns):
  *   stmdb sp!, {r3, r4, r5, lr}
  *   mov   r5, r0                     ; save self
  *   mov   r4, r1                     ; save arg1
@@ -19,9 +16,8 @@
  *   bl    func_ov002_02291104        ; tail-call helper3(self, arg1)
  *   pop   {r3, r4, r5, pc}
  *
- * Brief 226 Idiom 3 variant — helper-return used as helper2's middle arg.
- * Tail call to helper3 returns its value. The `movlt r0, #0` is a mwcc
- * dead-store artifact (overridden by `mov r0, r5`).
+ * Tail call to helper3 returns its value. The `movlt r0, #0` is a mwcc dead-store artifact (overridden
+ * by `mov r0, r5`).
  */
 
 struct F022967a0_F2 {

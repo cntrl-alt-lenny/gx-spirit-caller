@@ -2,7 +2,7 @@
  * and if the OLD counter value is >= state->f_2 (halfword limit),
  * clears state->f_80c. Predicated body, no stack.
  *
- *     ldr   r0, .L_021d13dc           ; data_022ce950
+ *     ldr   r0, .L_021d12fc           ; data_022ce870
  *     ldr   r2, [r0, #0x810]
  *     add   r1, r2, #0x1
  *     str   r1, [r0, #0x810]

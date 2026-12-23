@@ -1,6 +1,4 @@
-/* func_ov002_021f4db8: C-42 — 2-arg, helper1(self,arg) ≠ 1 → return n, else helper2.
- *
- *   push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
+/* push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
  *   bl func_ov002_021f4994(self, arg)
  *   cmp r0, #1; popne
  *   mov r0, r5; mov r1, r4

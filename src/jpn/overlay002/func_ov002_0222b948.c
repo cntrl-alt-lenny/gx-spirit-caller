@@ -1,5 +1,5 @@
 /* func_ov002_0222b948: decode self->unk14 into (low,high) bytes; if
- * 021b3ecc(low, high, f0) holds, replay it via 021de4b0. */
+ * 021b3dec(low, high, f0) holds, replay it via 021de3c0. */
 extern int func_ov002_021b3dec(int a, int b, int f0);
 extern void func_ov002_021de3c0(void *self, int a, int b);
 

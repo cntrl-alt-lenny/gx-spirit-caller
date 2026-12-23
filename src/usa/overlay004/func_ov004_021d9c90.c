@@ -2,6 +2,8 @@
  * when armed (unk48==1), stop the active stream (02033864 if 02034844) and run
  * the 020338b8 settle. */
 #include "ov004_core.h"
+
+extern char data_ov004_02211230[];   /* record A (init/reset target)         */
 extern void func_ov004_021c9eb4(void *rec);
 extern int func_020347f4(void);
 extern void *func_02032638(void);

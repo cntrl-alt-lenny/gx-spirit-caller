@@ -1,5 +1,3 @@
-/* func_ov002_02224ce0: C-39b sibling of 0221ee5c with different tail. */
-
 struct F02224dd0_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
 struct F02224dd0_F4 {
     unsigned short pad6   : 6;

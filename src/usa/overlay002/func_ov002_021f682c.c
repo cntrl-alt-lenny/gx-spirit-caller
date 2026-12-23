@@ -1,6 +1,4 @@
-/* func_ov002_021f682c: brief 227 C-39 wave 2 — three-arg helper (bit0,0,1), return 1.
- *
- * Orig (0x24, 9 ARM insns):
+/* Orig (0x24, 9 ARM insns):
  *
  *     push  {r3, lr}
  *     ldrh  r0, [r0, #2]
@@ -11,8 +9,6 @@
  *     bl    func_ov002_0226ae48       ; helper(bit0, 0, 1)
  *     mov   r0, #1
  *     pop   {r3, pc}
- *
- * Brief 222 C-39 bitfield recipe + 3-arg helper with two literal args.
  */
 
 struct F021f691c_F2 {

@@ -1,7 +1,4 @@
-/* func_ov002_021ff864: C-39 — early-return 1 if the 6-bit field at
- * bits 6-11 equals 2; else return helper(self, 1 - bit0) != 0.
- *
- *     push  {r3, lr}
+/* push  {r3, lr}
  *     ldrh  r1, [r0, #0x2]
  *     lsl   r2, r1, #0x14 ; lsr r2, r2, #0x1a    ; bits 6-11
  *     cmp   r2, #0x2 ; moveq r0, #0x1 ; popeq {r3, pc}

@@ -1,6 +1,4 @@
-/* func_ov002_021e8968: brief 227 C-39 wave 2 — single-arg helper, bool-from-int.
- *
- * Orig (0x24, 9 ARM insns):
+/* Orig (0x24, 9 ARM insns):
  *
  *     push  {r3, lr}
  *     ldrh  r0, [r0, #2]
@@ -11,8 +9,6 @@
  *     movne r0, #1
  *     moveq r0, #0
  *     pop   {r3, pc}
- *
- * Brief 222 C-39 bitfield recipe + bool-coercion of helper return.
  */
 
 struct F021e8a58_F2 {

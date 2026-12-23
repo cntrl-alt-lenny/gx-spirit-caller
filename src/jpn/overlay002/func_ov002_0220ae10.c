@@ -1,5 +1,5 @@
 /* func_ov002_0220ae10: guard on func_ov002_021ff2cc(self); if
- * cf17c[player]==0, run func_ov002_0223f5dc/022536e8 and bail if that
+ * cf17c[player]==0, run func_ov002_0223f5dc/02253600 and bail if that
  * fails; finally return func_ov002_021c2e44(player, 0x1919) != 0. */
 #include "ov002_core.h"
 

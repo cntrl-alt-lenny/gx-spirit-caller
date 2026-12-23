@@ -1,4 +1,4 @@
-/* func_ov002_02294fa0: family 2ca3cefd sibling of 022943f0 — same
+/* func_ov002_02294fa0: family 2ca3cefd sibling of 022942e0 — same
  * inverted-polarity shape, second helper is func_ov002_022942b4.
  *
  *     push  {r3, r4, r5, lr}

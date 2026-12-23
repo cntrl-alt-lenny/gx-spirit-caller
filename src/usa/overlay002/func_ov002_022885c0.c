@@ -1,5 +1,3 @@
-/* func_ov002_022885c0: brief 236 — helper(bit0, 11, 0x14e2, 2) > 0. */
-
 struct F022886d0_F2 {
     unsigned short bit0 : 1;
     unsigned short rest : 15;

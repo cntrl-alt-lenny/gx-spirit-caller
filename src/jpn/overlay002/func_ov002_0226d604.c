@@ -1,18 +1,15 @@
-extern int data_ov002_022cd220;
+#include "../game/ov002_selection.h"
+
 extern int func_ov002_02270508(int player, int i, int c);
 
 int func_ov002_0226d604(int arg0, int arg1) {
-    int val = data_ov002_022cd220;
     int player;
     int i;
 
-    val = (val & ~1) | (arg0 & 1);
-    val &= 0xff8000ff;
-    val |= ((unsigned int)arg1 << 17) >> 9;
-    data_ov002_022cd220 = val;
-
-    *(unsigned short *)((char *)&data_ov002_022cd220 + 0x16) |= 2;
-    *(unsigned char *)((char *)&data_ov002_022cd220 + 8) = 0;
+    data_ov002_022cd220.player = arg0;
+    data_ov002_022cd220.card = arg1;
+    data_ov002_022cd220.flag1 = 1;
+    data_ov002_022cd220.count = 0;
 
     for (player = 0; player < 2; player++) {
         for (i = 0; i <= 4; i++) {

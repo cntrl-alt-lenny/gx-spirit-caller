@@ -1,5 +1,5 @@
 /* func_ov002_0229cf0c: the ov006/ov002 "command-record" family (see
- * ov006_core.h's 0201e5b8 note and the already-shipped sibling
+ * ov006_core.h's 0201e564 note and the already-shipped sibling
  * func_ov002_0229d710) -- alloc a handle, fill+submit a 40-byte stack
  * command record, then Task_Invoke the handle. This member computes its
  * own handle via func_0202bdf8(c) (not the table-based func_02006bf0),

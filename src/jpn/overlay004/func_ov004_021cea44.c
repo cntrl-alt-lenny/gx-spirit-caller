@@ -1,5 +1,5 @@
 /* func_ov004_021cea44: clear b500.224 and broadcast a 2-halfword status packet
- * (3, b500.22C) via 02034888, then the 02037208 toast. Sibling of 021d97c8. */
+ * (3, b500.22C) via 02034838, then the 020371b8 toast. Sibling of 021d95b4. */
 #include "ov004_core.h"
 extern void func_02034838(int a, void *buf, int n);
 extern void func_020371b8(int a, int b, int c, int d);

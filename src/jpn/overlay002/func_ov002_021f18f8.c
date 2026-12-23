@@ -2,7 +2,7 @@
  * guard on the per-player d0650-style head table (cf1a4, stride 0x868/20),
  * feed the id through func_ov002_021b7ad8 and func_0202e1e0; the
  * func_0202e1e0 result must agree with (idx < 5) to continue, then a
- * chain of self/player/idx gate checks (021c1ef0, 021c1e44, 021c2084).
+ * chain of self/player/idx gate checks (021c1e10, 021c1d64, 021c1fa4).
  */
 extern int func_ov002_021b9dec(int player, int idx);
 extern int func_ov002_021b7ad8(int id);

@@ -1,5 +1,5 @@
-/* func_ov002_02209fcc: 021ff3bc-query forwarding predicate — require the self
- * query, then require 021ff320(self, arg1), then report 0220803c(self, arg1). */
+/* func_ov002_02209fcc: 021ff2cc-query forwarding predicate — require the self
+ * query, then require 021ff230(self, arg1), then report 02207f4c(self, arg1). */
 #include "ov002_core.h"
 
 extern int func_ov002_021ff230(struct Ov002Self *self, int arg1);

@@ -1,14 +1,6 @@
-/* func_ov002_022a80f0: spin up a func_02006bf0 task (id 4/0) from either
- * data_ov002_022cc238 or data_ov002_022cc254 depending on
- * func_ov002_022ae5dc's verdict on data_ov002_022d19bc, tag the outcome
- * into buf+0x10, then kick it via Task_Invoke. Lever check (brief:
- * hoist-vs-duplicate tail store): the call to func_02006bf0 takes a
- * DIFFERENT data pointer per arm (022cc32c vs 022cc348), so it cannot be
- * hoisted to a single post-if/else call site without changing the
- * function's shape -- both the call+r4-capture and the buf+0x10 store
- * stay duplicated per-arm here, matching ground truth exactly. Hoisting
- * either the whole call or just the store to run once after the if/else
- * was tried and does NOT byte-match (see brief report).
+/* func_ov002_022a80f0: spin up a func_02006bf0 task (id 4/0) from either data_ov002_022cc238 or
+ * data_ov002_022cc254 depending on func_ov002_022ae5dc's verdict on data_ov002_022d19bc, tag the
+ * outcome into buf+0x10, then kick it via Task_Invoke.
  */
 typedef unsigned char  u8;
 typedef unsigned short u16;

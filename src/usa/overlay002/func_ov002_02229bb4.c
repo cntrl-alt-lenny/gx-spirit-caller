@@ -1,4 +1,4 @@
-/* func_ov002_02229bb4: if 021b3ecc(bit0, 11, f0) is clear, kick 021e276c with
+/* func_ov002_02229bb4: if 021b3dec(bit0, 11, f0) is clear, kick 021e267c with
  * the d016c CF0 value. */
 #include "ov002_core.h"
 struct Func02229ca4F2 {

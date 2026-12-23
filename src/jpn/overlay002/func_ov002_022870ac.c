@@ -1,6 +1,4 @@
-/* func_ov002_022870ac: brief 236 C-39b — if-then form wrapping cross-call compare.
- *
- * Orig (0x54):
+/* Orig (0x54):
  *   push {r4, lr}; mov r4, r0
  *   bl helper0(self); cmp #0; beq .fail
  *   ldrh r0; lsl/lsr → bit0; rsb → !bit0; bl helper1(!bit0)

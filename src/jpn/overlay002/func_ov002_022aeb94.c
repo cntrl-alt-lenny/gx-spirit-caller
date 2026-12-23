@@ -1,5 +1,5 @@
 /* func_ov002_022aeb94: save arg(r4). func_ov002_022597e8(arg1). If global
- * data_022d0f2c.f_c8 != 0 -> func_ov002_0229a304(0). Then
+ * data_022d0e4c.f_c8 != 0 -> func_ov002_0229a304(0). Then
  * func_ov002_022ae884(arg0,0); finally func_020371b8(0x3a,-1,0,1)
  * (0x3a, 0x3a-0x3b=-1, 0, 1). */
 

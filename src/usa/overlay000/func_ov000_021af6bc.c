@@ -1,15 +1,4 @@
-/* func_ov000_021af6bc: clone of func_ov000_021af694 with OR mask 0x14000000.
- *
- *     ldr   r0, .L_021af7cc
- *     ldr   r1, [r0, #0x28]
- *     bic   r1, r1, #0xff0
- *     str   r1, [r0, #0x28]
- *     ldr   r1, [r0, #0x2c]
- *     bic   r1, r1, #0x3c000000
- *     orr   r1, r1, #0x14000000
- *     str   r1, [r0, #0x2c]
- *     bx    lr
- */
+/* func_ov000_021af6bc: clone of func_ov000_021af694 with OR mask 0x14000000. */
 
 typedef struct {
     char         _pad0[0x28];

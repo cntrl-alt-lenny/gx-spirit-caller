@@ -1,5 +1,5 @@
-/* func_ov002_021d8094 (ov002): simpler 021d8128-family variant -- arg-pack
- * tail into 021d479c with p0 = flag|0x33, p1 = 0xe, p2 = arg2 passed raw
+/* func_ov002_021d8094 (ov002): simpler 021d8038-family variant -- arg-pack
+ * tail into 021d46ac with p0 = flag|0x33, p1 = 0xe, p2 = arg2 passed raw
  * (no bool), p3 = Ov002Key a*2+b extract of *(u32*)arg1. */
 typedef unsigned short u16;
 typedef unsigned int   u32;

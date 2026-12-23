@@ -1,6 +1,4 @@
-/* func_ov002_021f4be4: C-39a — sign-check via dead-arg helper-reuse.
- *
- * Orig shape (68 B, 17 ARM insns, no internal pool):
+/* Orig shape (68 B, 17 ARM insns, no internal pool):
  *
  *     push  {r4, lr}
  *     mov   r4, r0
@@ -21,18 +19,13 @@
  *     mov   r0, #1
  *     pop   {r4, pc}
  *
- * Brief 226 C-39a recipe (sign-check / dead-arg helper-reuse):
- * the orig's `movs r1, r0; bmi .end` is mwcc's peepholed form of
- * `mov r1, r0; cmp r1, #0; blt .end`. The peephole only fires when
- * n is live in r1 across the branch. Forcing that requires
- * declaring helper2 to take n as a second arg (even if effectively
- * unused by helper2); mwcc then allocates n to r1.
+ * The peephole only fires when n is live in r1 across the branch. Forcing that requires declaring
+ * helper2 to take n as a second arg (even if effectively unused by helper2); mwcc then allocates n to
+ * r1.
  *
  * Without the dead-arg trick (plain `helper2(bit0)`), mwcc folds
  * n into r0 and emits `cmp r0, #0; blt .end` — semantically
  * equivalent but byte-different.
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
  */
 
 struct Func021f4cd4F2 {

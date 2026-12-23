@@ -1,7 +1,7 @@
-/* func_ov002_0229cc4c: 4-insn thunk to func_02094500. */
+/* func_ov002_0229cc4c: clear size bytes at dst. */
 
-extern int func_02094500(int a, int n, int b, int d);
+extern void *func_02094500(void *dst, int value, int size);
 
-int func_ov002_0229cc4c(int a, int b, int unused, int d) {
-    return func_02094500(a, 0, b, d);
+void *func_ov002_0229cc4c(void *dst, int size) {
+    return func_02094500(dst, 0, size);
 }

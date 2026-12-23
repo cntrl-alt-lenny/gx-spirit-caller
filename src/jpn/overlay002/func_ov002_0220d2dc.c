@@ -1,4 +1,3 @@
-/* func_ov002_0220d2dc: C-39f — two pre() guards, then table[1-bit0] != 0. */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022cf098[];

@@ -1,5 +1,3 @@
-
-
 typedef struct Entity {
     unsigned short id;
     unsigned short turn : 1;

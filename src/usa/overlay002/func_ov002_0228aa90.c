@@ -1,7 +1,4 @@
-/* func_ov002_0228aa90: brief 236 C-39e — sibling of 0228ab68 (cmp #23).
- *
- * Same shape, helper != 23 check.
- */
+/* Same shape, helper != 23 check. */
 
 struct F0228aba0_Self {
     unsigned short pad0;

@@ -19,23 +19,6 @@
  *   .L_end:
  *     mov   r0, #1                         ; return 1
  *     pop   {r3, pc}
- *
- * Brief 222 worked example for C-39 — the multi-bitfield variant
- * showing the recipe scales to functions with several bitfield
- * extracts in the same body. See `func_ov002_0223fc28.c` for
- * the recipe rationale and `docs/research/
- * brief-222-c39-non-leaf-bitfield.md` for the variant matrix.
- *
- * Key structural elements that make the recipe reach orig:
- *   1. Halfword bitfield (`unsigned short ... : N`) for each
- *      bit/field — mwcc emits `ldrh` + canonical `lsl/lsr`
- *      shift pair instead of `and #mask` or `ands`.
- *   2. **Natural `if (cond) { ... }` form** (NOT `if (cond)
- *      goto end;` and NOT a ternary) — mwcc 2.0 emits the
- *      explicit `beq` branch shape rather than predicated
- *      execution.
- *   3. Constant-1 helper arg passed as a literal — mwcc emits
- *      `mov r2, #1`.
  */
 
 struct Func021f609cF2 {

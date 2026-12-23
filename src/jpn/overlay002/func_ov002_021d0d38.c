@@ -2,7 +2,7 @@
  * (byte0/byte1/hi16, same idiom as func_ov002_021b9a84), gate byte1
  * against f2, then look up a slot via func_ov002_021c9310, stash its
  * value on the stack, hand it to func_ov002_021ba350, push it onto the
- * f6-selected list (021ba1a0/021ba11c), post event 0x14, and always
+ * f6-selected list (021ba0c0/021ba03c), post event 0x14, and always
  * clear ce950.f80c. */
 #include "ov002_core.h"
 

@@ -1,6 +1,4 @@
-/* func_ov002_02207d78: C-42 — sibling of 02205f30 (different helper2).
- *
- *   push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
+/* push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
  *   bl func_ov002_021ff230(self, arg)
  *   cmp r0, #0; moveq r0, #0; popeq
  *   mov r0, r5; mov r1, r4

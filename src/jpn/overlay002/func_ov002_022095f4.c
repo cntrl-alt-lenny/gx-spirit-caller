@@ -1,7 +1,4 @@
-/* func_ov002_022095f4: C-39b helper1(self) ne-check + helper2(bit0, field9)
- * sign-check bool tail.
- *
- *   if (helper1(self) == 0) return 0;
+/* if (helper1(self) == 0) return 0;
  *   return helper2(bit0, f4.field9) >= 0;
  */
 

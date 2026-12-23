@@ -1,6 +1,4 @@
-/* func_ov002_02206518: C-39e variant — bit-equality test + helper-branch.
- *
- * Orig shape (96 B, 24 ARM insns):
+/* Orig shape (96 B, 24 ARM insns):
  *
  *     push  {r4, lr}
  *     movs  r4, r1                   ; r4 = arg1, set flags
@@ -26,13 +24,7 @@
  *     bl    func_ov002_021b4b04      ; helper2(arg1)
  *     pop   {r4, pc}
  *
- * Brief 239 deferred C-39e variant — C-39e prologue + bit-equality
- * check on a SECOND struct + helper-branch with merged tail call.
- *
- * Recipe gotcha: the natural `if (helper(...) != 0) return helper2(...)`
- * form emits a DUPLICATE bl helper2 (1 for the if-branch, 1 at function
- * end). To match orig's single bl + bne-merge form, use `&&`
- * short-circuit:
+ * To match orig's single bl + bne-merge form, use `&&` short-circuit:
  *
  *   if (helper(...) == 0 && field2 != 0) return 0;
  *   return helper2(...);
@@ -42,9 +34,6 @@
  * ldrh + lsl/lsrs; movne #0; popne (if field2 != 0); fallthrough.tail:
  * bl helper2. The single bl helper2 handles both "helper != 0" and
  * "helper == 0 && field2 == 0" paths.
- *
- * See `docs/research/recipe-gotchas.md` for the general "merge
- * duplicate-call paths via &&" pattern.
  */
 
 struct Func02206608Self {

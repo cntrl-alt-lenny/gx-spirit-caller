@@ -6,7 +6,7 @@ struct S02205794F2 { u16 bit0 : 1; u16 f1_5 : 5; u16 f6_11 : 6; u16 pad : 4; };
 struct S02205794 { char pad0[2]; struct S02205794F2 f2; };
 
 extern char data_ov002_022cf098[];
-extern int func_ov002_021bb82c(int bit0, int c);
+extern int func_ov002_021bb82c(int player, int id);
 extern int func_ov002_021c3afc(unsigned int bit0);
 
 int func_ov002_022056a4(struct S02205794 *self) {

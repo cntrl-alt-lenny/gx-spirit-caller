@@ -14,7 +14,7 @@
 
 extern void *func_ov002_021b3b30(unsigned short key);
 
-int func_ov002_021b4108(unsigned short *p) {
+int func_ov002_021b4108(unsigned short *p, int unused1) {
     unsigned short *r = (unsigned short *)func_ov002_021b3b30(p[5]);
     if (r != 0) return r[2];
     return -1;

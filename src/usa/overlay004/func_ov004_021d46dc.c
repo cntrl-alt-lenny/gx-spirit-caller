@@ -1,4 +1,4 @@
-/* func_ov004_021d46dc: timer-setter — settle 020336b8, run 021d3d2c, seed unk30
+/* func_ov004_021d46dc: timer-setter — settle 02033668, run 021d3c4c, seed unk30
  * to 12, raise unk38, reset unk3C. */
 #include "ov004_core.h"
 extern void *func_02032638(void);

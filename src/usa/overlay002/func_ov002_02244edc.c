@@ -1,4 +1,4 @@
-/* func_ov002_02244edc: sibling of 022447d4 (different helper). */
+/* func_ov002_02244edc: sibling of 022446ec (different helper). */
 struct F02244fc4Pool {
     int f0;
     int f4;

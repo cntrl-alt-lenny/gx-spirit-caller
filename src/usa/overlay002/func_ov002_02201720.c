@@ -1,7 +1,4 @@
-/* func_ov002_02201720: C-39 — 5-arg call. helper(bit0@2, 5, b6_14@4,
- * 0, 0) where the last arg is passed on the stack. Return result != 0.
- *
- *     push  {r3, lr}
+/* push  {r3, lr}
  *     mov   r3, #0x0 ; str r3, [sp, #0x0]       ; stack arg = 0
  *     ldrh  r2, [r0, #0x2] ; ldrh r0, [r0, #0x4] ; mov r1, #0x5
  *     lsl   ip, r2, #0x1f ; lsl r2, r0, #0x11

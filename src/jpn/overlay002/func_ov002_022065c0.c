@@ -1,7 +1,4 @@
-/* func_ov002_022065c0: C-39b cross-call compare with add — return
- * helper(bit0) + helper(1-bit0) > 0.
- *
- * Orig (60 B, 15 ARM insns):
+/* Orig (60 B, 15 ARM insns):
  *   stmdb sp!, {r4, lr}
  *   mov  r4, r0
  *   ldrh r0, [r4, #0x2]

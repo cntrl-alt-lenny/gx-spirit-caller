@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02287474 (ov002, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     bitfield-cmp fold (cmp,lsr#31); guard chain; fn-ptr arg; >=0 tail
- *   risk:       none material — VERIFIED byte-exact. d016c base CSE'd across two reads as orig; cmp folds bit0 shift; fn addr in pool.
- *   confidence: high
- */
 typedef unsigned short u16;
 struct Self { u16 f0; u16 b0 : 1; u16 rest : 15; };
 

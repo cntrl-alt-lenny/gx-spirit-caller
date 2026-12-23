@@ -1,6 +1,4 @@
-/* func_ov002_0228aa58: brief 236 C-39e — canonical with helper != 22 check.
- *
- * Orig (56 B):
+/* Orig (56 B):
  *   push {r3, r4, r5, lr}
  *   movs r4, r1                ; r4 = arg1, set flags
  *   mov  r5, r0                ; r5 = self
@@ -15,8 +13,6 @@
  *   mov r1, r4
  *   bl func_ov002_0228a864     ; tail-call helper2(self, arg1)
  *   pop {r3, r4, r5, pc}
- *
- * Canonical C-39e with `!= K` intermediate check (K=22 here).
  */
 
 struct F0228ab68_Self {

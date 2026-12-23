@@ -1,5 +1,5 @@
-/* func_ov004_021d4158: seed a timer record's unk30 from 020331f8 (8 if 1, else
- * 4), raise unk38, reset unk3C. Sibling of 021d4004/021d4914. */
+/* func_ov004_021d4158: seed a timer record's unk30 from 020331a4 (8 if 1, else
+ * 4), raise unk38, reset unk3C. Sibling of 021d3f24/021d4834. */
 #include "ov004_core.h"
 extern void *func_02032638(void);
 extern int func_020331a4(void *ctx);

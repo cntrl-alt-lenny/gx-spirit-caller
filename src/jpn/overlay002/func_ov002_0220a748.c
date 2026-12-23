@@ -1,5 +1,5 @@
-/* func_ov002_0220a748: 021ff320 forwarding predicate — require the query,
- * then return 2 if 022577dc(self) reports >= 2. */
+/* func_ov002_0220a748: 021ff230 forwarding predicate — require the query,
+ * then return 2 if 022576f4(self) reports >= 2. */
 
 extern int func_ov002_021ff230(void *self);
 extern int func_ov002_022576f4(void *self);

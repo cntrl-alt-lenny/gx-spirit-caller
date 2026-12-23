@@ -1,6 +1,4 @@
-/* func_ov002_02243f7c: sub-shape 3 sibling.
- *
- * Same shape + same recipe as 022301a8 but different helper. */
+/* func_ov002_02243f7c: sub-shape 3 sibling. */
 extern int func_ov002_02257bc0(unsigned short *dst, unsigned short *src);
 
 int func_ov002_02243f7c(unsigned short *dst, unsigned short *src) {

@@ -1,5 +1,5 @@
-/* func_ov002_02222534: tick 021e2b3c; r=02257704(self); if 021de408(self,r)
- * call 021df818(self, 1-bit0 of self->f2, 1000); tick 021e2c5c. Returns 0. */
+/* func_ov002_02222534: tick 021e2a4c; r=0225761c(self); if 021de318(self,r)
+ * call 021df728(self, 1-bit0 of self->f2, 1000); tick 021e2b6c. Returns 0. */
 typedef unsigned short u16;
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);

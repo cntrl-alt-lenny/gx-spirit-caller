@@ -1,5 +1,5 @@
-/* func_ov002_0220a4c8: 0x100-band 021ca2b8 predicate — require 021c23ac, a
- * 021ff2b8 count over a 021bc288-dependent threshold, 021ca2b8, two 021c2f24
+/* func_ov002_0220a4c8: 0x100-band 021ca1d8 predicate — require 021c22cc, a
+ * 021ff1c8 count over a 021bc1a8-dependent threshold, 021ca1d8, two 021c2e44
  * queries clear, and a third set -> 2. */
 
 struct Func0220a5b8F2 {
@@ -16,7 +16,7 @@ struct Func0220a5b8Self {
 extern int func_ov002_021c22cc(unsigned int bit, unsigned int field5);
 extern int func_ov002_021ff1c8(struct Func0220a5b8Self *self, unsigned int bit);
 extern int func_ov002_021bc1a8(unsigned int bit, unsigned int field5);
-extern int func_ov002_021ca1d8(unsigned int bit);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021c2e44(unsigned int bit, int code);
 
 int func_ov002_0220a4c8(struct Func0220a5b8Self *self) {

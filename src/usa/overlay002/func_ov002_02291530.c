@@ -15,7 +15,7 @@ extern int func_ov002_02280870(int arg0);
 
 /* func_ov002_02291530: a chain of per-player probes on obj->b0 (bit0 of
  * the halfword at +0x2, re-read fresh at every use rather than cached —
- * matches the ground truth's repeated ldrh). The 021bcf00 result from
+ * matches the ground truth's repeated ldrh). The 021bce20 result from
  * the very first probe is kept live (r4) and reused ~halfway through.
  */
 int func_ov002_02291530(void *r5) {

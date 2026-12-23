@@ -1,5 +1,3 @@
-/* func_ov002_02287450: C-39f self-consumed — n=1-bit0; if
- * helper(n)*0x1f4 >= table[n] return 1; else helper(n) > 1. */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022cf08c[];

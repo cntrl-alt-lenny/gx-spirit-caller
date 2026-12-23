@@ -1,8 +1,4 @@
-/* func_ov002_02217328: C-39 — guard on bit 2 of the u16 at +4, then a
- * bit-0 extract from +2 into the helper. helper(bit0@2, 0x17, 1);
- * return 0.
- *
- *     push  {r3, lr}
+/* push  {r3, lr}
  *     ldrh  r1, [r0, #0x4]
  *     lsl   r1, r1, #0x1d
  *     lsrs  r1, r1, #0x1f        ; bit 2 of +4, set flags

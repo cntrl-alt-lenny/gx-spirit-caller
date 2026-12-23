@@ -6,7 +6,7 @@
 
 extern char data_ov002_022d0d8c[];
 extern int func_ov002_021df728(int self, int arg1, int arg2);
-extern int func_ov002_0226b184(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b184(int arg0, int arg1, int arg2);
 
 int func_ov002_02233114(struct Ov002Self *self) {
     if (CE288->f_5a8 == 0x7f) {

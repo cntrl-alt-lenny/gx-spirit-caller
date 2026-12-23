@@ -1,6 +1,4 @@
-/* func_ov002_02296928: C-39b sign-check + tail-call (early-return on small).
- *
- * Orig (56 B):
+/* Orig (56 B):
  *   stmdb sp!, {r3, r4, r5, lr}
  *   mov   r5, r0
  *   ldrh  r0, [r5, #0x2]

@@ -1,5 +1,5 @@
-/* func_ov002_02205c30: for a high f2-field5 lacking 021b3ecc(0x15D3), return 2;
- * else forward to 022059d8. */
+/* func_ov002_02205c30: for a high f2-field5 lacking 021b3dec(0x15D3), return 2;
+ * else forward to 022058e8. */
 struct Func02205d20F2 {
     unsigned short bit0 : 1;
     unsigned short field5 : 5;

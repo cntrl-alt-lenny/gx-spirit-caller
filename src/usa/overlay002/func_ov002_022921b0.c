@@ -1,5 +1,3 @@
-/* func_ov002_022921b0: C-39f self-consumed — if (unsigned)table[bit0] <
- * 3 return 0; else helper(bit0, v) < 3. */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022cf098[];

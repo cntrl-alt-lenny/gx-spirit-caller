@@ -2,6 +2,9 @@
  * stream (bit0) and/or the f228 records (bit1) — aborting if 02007230 is busy —
  * before flushing 021d8cd0. */
 #include "ov004_core.h"
+
+extern char data_ov004_0220e2a0[];   /* secondary state struct               */
+extern char data_ov004_0220efc8[];   /* f228 record array (stride 84)        */
 extern int func_0202c06c(int id);
 extern void func_ov004_021d86ac(void *tag, int v, int n);
 extern void *func_02032638(void);

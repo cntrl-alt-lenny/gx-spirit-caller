@@ -1,10 +1,8 @@
-/* func_ov002_022084b0 (ov002): bitfield-guard chain then a tail call.
- * Re-verified against the raw disassembly (not the prep draft): the final
- * guard is (idx9 & 1) != 1-flag0, NOT a separate "f23" bit -- it reuses
- * idx9 (the same field used for the table lookup), just unscaled and
- * masked to its own bit 0 (a 3-instruction lsl23/lsr23/and1 sequence,
- * distinct from the 2-instruction lsl23/lsr21 fused *4 scale used for the
- * table index). C-60 table family for the data_ov002_022d0170 lookup.
+/* func_ov002_022084b0 (ov002): bitfield-guard chain then a tail call. Re-verified against the raw
+ * disassembly (not the prep draft): the final guard is (idx9 & 1) != 1-flag0, NOT a separate "f23" bit
+ * -- it reuses idx9 (the same field used for the table lookup), just unscaled and masked to its own
+ * bit 0 (a 3-instruction lsl23/lsr23/and1 sequence, distinct from the 2-instruction lsl23/lsr21 fused
+ * *4 scale used for the table index).
  */
 
 struct Obj {

@@ -1,20 +1,6 @@
 /* func_ov002_0229d1dc: multi-global initialization. Writes halfword 0
- * to arg0+4, sets data_022d1a48.f_20 = 1, data_022d1910.f_ec = 0xffff,
- * data_022d1410.f_618 = -1, data_022d1410.f_61c = -1.
- *
- *     mov   r1, #0x0
- *     mov   r3, #0x1
- *     ldr   r2, .L_0229d320           ; data_022d1a48
- *     strh  r1, [r0, #0x4]
- *     ldr   r1, .L_0229d324           ; data_022d1910
- *     str   r3, [r2, #0x20]
- *     rsb   r2, r3, #0x10000
- *     ldr   r0, .L_0229d328           ; data_022d1410
- *     strh  r2, [r1, #0xec]
- *     sub   r1, r3, #0x2
- *     str   r1, [r0, #0x618]
- *     str   r1, [r0, #0x61c]
- *     bx    lr
+ * to arg0+4, sets data_022d1968.f_20 = 1, data_022d1830.f_ec = 0xffff,
+ * data_022d1330.f_618 = -1, data_022d1330.f_61c = -1.
  */
 
 typedef struct {

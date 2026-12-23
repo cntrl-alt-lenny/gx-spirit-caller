@@ -1,5 +1,5 @@
 /* func_ov002_021cd3cc: feed the ce950 high-bit flag + unk2 bytes + unk4/unk6
- * to 021b2d4c, post a 0x24 event, and clear ce950.unk80C. */
+ * to 021b2c6c, post a 0x24 event, and clear ce950.unk80C. */
 #include "ov002_core.h"
 extern void func_ov002_021b2c6c(int f, int a, int b, int c, int d);
 

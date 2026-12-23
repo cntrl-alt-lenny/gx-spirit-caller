@@ -1,6 +1,4 @@
-/* func_ov002_021f83a0: C-39b — helper-reuse (sign-check, non-peepholed).
- *
- * Orig shape (56 B, 14 ARM insns):
+/* Orig shape (56 B, 14 ARM insns):
  *
  *     push  {r4, lr}
  *     mov   r4, r0
@@ -18,18 +16,11 @@
  *     mov   r0, #1
  *     pop   {r4, pc}
  *
- * Brief 226 C-39b recipe (helper-reuse, sign-check via `> 0`): n is
- * passed as helper2's second argument AND is sign-checked. Because
- * `n > 0` requires testing both Z and N (whereas `n < 0` is pure N),
- * the `mov + cmp` doesn't peephole into `movs` — the orig keeps both
- * instructions distinct.
+ * Because `n > 0` requires testing both Z and N (whereas `n < 0` is pure N), the `mov + cmp` doesn't
+ * peephole into `movs` — the orig keeps both instructions distinct.
  *
- * This is the same shape brief 222/224's `func_ov002_021f4910.c`
- * recipe locks: `int n = helper1(...); if (n > 0) helper2(arg, n, 0, 0);`
- * The named-local n + use-as-helper2-arg forces mwcc to allocate
- * n to r1 and emit the canonical mov-cmp-ble shape.
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
+ * `int n = helper1(...); if (n > 0) helper2(arg, n, 0, 0);` The named-local n + use-as-helper2-arg
+ * forces mwcc to allocate n to r1 and emit the canonical mov-cmp-ble shape.
  */
 
 struct Func021f8490F2 {
@@ -43,7 +34,7 @@ struct Func021f8490Self {
 };
 
 extern int func_ov002_021f4004(struct Func021f8490Self *self);
-extern int func_ov002_0226adb8(unsigned int bit, int n, unsigned int z0, unsigned int z1);
+extern void func_ov002_0226adb8(unsigned int bit, int n, unsigned int z0, unsigned int z1);
 
 int func_ov002_021f83a0(struct Func021f8490Self *self) {
     int n = func_ov002_021f4004(self);

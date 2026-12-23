@@ -1,8 +1,5 @@
-/* func_ov002_022942e0: family 2ca3cefd — return 1 iff both
- * func_ov002_02291050 and func_ov002_02294260 are non-zero, else 0.
- * Inverted polarity (body inside the `if`, not early-return) so the two
- * "return 0" paths share one epilogue, forcing orig's `beq` + `popne`
- * shape instead of predicated `moveq/popeq` (brief-249 gotcha).
+/* func_ov002_022942e0: family 2ca3cefd — return 1 iff both func_ov002_02291050 and func_ov002_02294260
+ * are non-zero, else 0.
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0

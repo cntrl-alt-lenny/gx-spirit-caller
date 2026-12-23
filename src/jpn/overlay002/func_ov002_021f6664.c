@@ -1,6 +1,4 @@
-/* func_ov002_021f6664: brief 234 — helper(bit0, 0xffff, 2); return 1.
- *
- *   ldrh r0; ldr r1, [pc, #N] (= 0xffff); mov r2, #2; lsl/lsr → bit0
+/* ldrh r0; ldr r1, [pc, #N] (= 0xffff); mov r2, #2; lsl/lsr → bit0
  *   bl helper; mov r0, #1; pop
  */
 
@@ -13,7 +11,7 @@ struct F021f6754_Self {
     struct F021f6754_F2 f2;
 };
 
-extern int func_ov002_0226af00(unsigned int bit, unsigned int mask, unsigned int k);
+extern void func_ov002_0226af00(int arg0, unsigned short arg1, int arg2);
 
 int func_ov002_021f6664(struct F021f6754_Self *self) {
     func_ov002_0226af00(self->f2.bit0, 0xffff, 2);

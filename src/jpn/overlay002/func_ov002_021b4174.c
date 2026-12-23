@@ -7,7 +7,7 @@
 extern void func_ov002_021b3c4c(void);
 extern char data_ov002_022d0172[];
 
-asm void func_ov002_021b4174(void) {
+asm void func_ov002_021b4174(int unused0, int unused1) {
     nofralloc
     ldr r2, =data_ov002_022d0172
     mov r0, r0, lsl #0x2

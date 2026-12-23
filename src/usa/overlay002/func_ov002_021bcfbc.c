@@ -1,6 +1,6 @@
-/* func_ov002_021bcfbc: count how many of 021bcfe4(arg0,i) for i in [5,10)
- * are nonzero; if 021bb068(0x16df) is set, possibly recompute the count
- * via 021bbeac(arg0), then clamp to >=0. */
+/* func_ov002_021bcfbc: count how many of 021bcf04(arg0,i) for i in [5,10)
+ * are nonzero; if 021baf88(0x16df) is set, possibly recompute the count
+ * via 021bbdcc(arg0), then clamp to >=0. */
 extern int func_ov002_021bcf04(int arg0, int arg1);
 extern int func_ov002_021baf88(int cmd);
 extern int func_ov002_021bbdcc(int arg0);

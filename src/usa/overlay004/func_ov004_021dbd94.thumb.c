@@ -1,8 +1,9 @@
 #pragma thumb on
-extern int _s32_div_f(int a, int b);
-void func_ov004_021dbd94(signed char *key, unsigned char *buf, int len) {
-    int n = _s32_div_f(len, 2);
+#include "ov004_aoss.h"
+/* Adds the pad to the second half of the data. */
+void func_ov004_021dbd94(const s8 *pad, u8 *data, int size) {
+    int half = size / 2;
     int i;
-    for (i = 0; i < n; i++)
-        buf[n + i] ^= key[i];
+    for (i = 0; i < half; i++)
+        data[half + i] ^= pad[i];
 }

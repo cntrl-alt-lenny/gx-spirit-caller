@@ -1,6 +1,4 @@
-/* func_ov002_0220db6c: C-39b helper1(bit0, 11, f0) ne-check + tail-call.
- *
- * Same helper1 signature as 0220dc9c and 02206954, different polarity:
+/* Same helper1 signature as 0220dbac and 02206864, different polarity:
  * here `!= 0 → return 0`.
  */
 

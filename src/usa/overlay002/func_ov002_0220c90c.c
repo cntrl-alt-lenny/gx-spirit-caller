@@ -1,5 +1,4 @@
-/* func_ov002_0220c90c: C-39 — r = helper1(bit0, &func_0202ea74); if r
- * and pre(self) >= r, return 2; else 0. Pool word is a function ptr. */
+/* func_ov002_0220c90c: Pool word is a function ptr. */
 typedef unsigned short u16;
 struct S0220c9fc { u16 f0; u16 bit0:1; u16 rest:15; };
 extern void func_0202ea74(void);

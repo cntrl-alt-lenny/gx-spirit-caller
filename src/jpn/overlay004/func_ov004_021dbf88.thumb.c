@@ -1,9 +1,10 @@
 #pragma thumb on
-extern int func_ov004_021dbf40(void *ctx);
-void func_ov004_021dbf88(void *ctx, unsigned char *dst, unsigned char *src, unsigned int len) {
-    unsigned int i;
-    for (i = 0; i < len; i++) {
-        unsigned char k = func_ov004_021dbf40(ctx);
-        dst[i] = k ^ src[i];
+#include "ov004_aoss.h"
+/* Encrypts or decrypts some data. */
+void func_ov004_021dbf88(AossCipher *cipher, u8 *out, const u8 *data, u32 size) {
+    u32 i;
+    for (i = 0; i < size; i++) {
+        u8 pad = func_ov004_021dbf40(cipher);
+        out[i] = pad ^ data[i];
     }
 }

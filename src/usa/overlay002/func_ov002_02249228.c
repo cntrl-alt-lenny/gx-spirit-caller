@@ -1,0 +1,27 @@
+#include "ov002_core.h"
+extern int data_ov002_022cf0a0[];
+extern int func_0202e1e0(int);
+
+struct Ov002Ent {
+    unsigned int id : 13;
+    unsigned int rest : 19;
+};
+
+void func_ov002_02249228(int player) {
+    unsigned int i = 0;
+    struct Ov002Ent *e;
+    char *base;
+    int p = 1 - player;
+    int off = (p & 1) * 0x868;
+    if (*(unsigned int *)((char *)data_ov002_022cf0a0 + off) > i) {
+        base = (char *)data_ov002_022cf08c + off;
+        e = (struct Ov002Ent *)(base + 0x418);
+        do {
+            if (func_0202e1e0(e->id) != 0) {
+                func_ov002_02253370(p, 14, i);
+            }
+            i++;
+            e++;
+        } while (i < *(unsigned int *)(base + 0x14));
+    }
+}

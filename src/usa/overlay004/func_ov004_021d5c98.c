@@ -1,5 +1,5 @@
 /* func_ov004_021d5c98: drive the 0x0500045e backdrop palette with a triangle-
- * wave grayscale from the frame counter (021040ac.2C + 02104f4c, 0..31 fold). */
+ * wave grayscale from the frame counter (02103fcc.2C + 02104e6c, 0..31 fold). */
 #include "ov004_core.h"
 extern char data_02103fcc[];
 extern char data_02104e6c[];

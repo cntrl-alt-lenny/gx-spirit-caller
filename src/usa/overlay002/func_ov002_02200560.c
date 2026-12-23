@@ -1,6 +1,4 @@
-/* func_ov002_02200560: C-39d — multi-call re-read with rsb-bit-invert + ternary.
- *
- * Orig shape (76 B, 19 ARM insns):
+/* Orig shape (76 B, 19 ARM insns):
  *
  *     push  {r4, lr}
  *     mov   r4, r0
@@ -22,18 +20,12 @@
  *     movge r0, #2
  *     pop   {r4, pc}
  *
- * Brief 229 C-39d — natural-source recipe with the SAME helper called
- * twice (different args). The re-read is emitted naturally.
+ * The re-read is emitted naturally.
  *
- * Tail ternary detail: orig has `movlt #0; movge #2` (lt-then-ge);
- * mwcc emits the conditional-move ORDER based on the source's
- * if-true/if-false branch order. `m < 1 ? 0 : 2` (lt-true-first) emits
- * `movlt #0; movge #2`; the equivalent `m >= 1 ? 2 : 0` (ge-true-first)
- * emits `movge #2; movlt #0` — semantically identical but byte-different.
- * Brief 227's wave 2 cheat sheet shows the same condition-mapping
- * principle.
- *
- * See `func_ov002_02204e38.c` for the recipe rationale.
+ * Tail ternary detail: orig has `movlt #0; movge #2` (lt-then-ge); mwcc emits the conditional-move
+ * ORDER based on the source's if-true/if-false branch order. `m < 1 ? 0 : 2` (lt-true-first) emits
+ * `movlt #0; movge #2`; the equivalent `m >= 1 ? 2 : 0` (ge-true-first) emits `movge #2; movlt #0` —
+ * semantically identical but byte-different.
  */
 
 struct Func02200650F2 {

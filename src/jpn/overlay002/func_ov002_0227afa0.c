@@ -10,12 +10,6 @@
  *   .L_else:
  *     bl    helper2
  *     pop   {r3, pc}
- *
- * Brief 248 pattern N4. Recipe: gotcha 7 with 3-arg pass-through
- * forces the pool temp from r1 → r3. Brief 247 noted "no obvious
- * source-side lever was tried" — but brief 246's lesson applies
- * directly: count target temp register, then pick arg count.
- * r3 target → 3 args (function + helpers).
  */
 extern int data_ov002_022cd444;
 extern void func_ov002_0227adf0(int arg, int a, int b);

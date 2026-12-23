@@ -1,6 +1,6 @@
-/* func_ov002_02239844: result = 0221d288(self); if (ce288.f_5a8==0x7e)
+/* func_ov002_02239844: result = 0221d198(self); if (ce288.f_5a8==0x7e)
  * self->flag_e = 1; if (result==0 && self->flag_e==0)
- * 021df818(self, self->b0, 0x7d0); return result. */
+ * 021df728(self, self->b0, 0x7d0); return result. */
 
 typedef unsigned short u16;
 

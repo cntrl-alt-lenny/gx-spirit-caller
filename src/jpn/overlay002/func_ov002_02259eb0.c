@@ -1,6 +1,6 @@
 /* func_ov002_02259eb0: 0x100-band readiness predicate — require the cf016c
- * global's +0xCF0 flag, that none of four 021b3ecc(player, 11, code) queries
- * fire, and that neither player is 021bae7c-pending-without-021bd364. */
+ * global's +0xCF0 flag, that none of four 021b3dec(player, 11, code) queries
+ * fire, and that neither player is 021bad9c-pending-without-021bd284. */
 
 extern char data_ov002_022d008c[];
 extern int func_ov002_021b3dec(int player, int kind, int code);

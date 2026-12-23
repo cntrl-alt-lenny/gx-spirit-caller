@@ -1,9 +1,4 @@
-/* func_ov000_021af4d4: byte-low-zero check on a struct field at
- * offset 0x34. Same Shape B recipe as `func_ov000_021ab5ec`,
- * different struct + offset. See that file's header comment +
- * `docs/research/bit-test-0-or-1-idiom.md` § Shape B for the
- * bitfield-extract recipe rationale.
- */
+/* func_ov000_021af4d4: byte-low-zero check on a struct field at offset 0x34. */
 
 struct LowByteStruct {
     unsigned int low8 : 8;

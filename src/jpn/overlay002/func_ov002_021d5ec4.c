@@ -1,8 +1,4 @@
-/* func_ov002_021d5ec4: byte-pack arg0/arg1 into a u16 ((u8)arg0 |
- * (u8)arg1<<8), then call func_ov002_021d59c4(i, j, packed, 1) for i in
- * [0,2) and j in [0,5) -- the (u8)-cast byte-pack lever (ov002_core.h
- * wave 5). Sibling of the 021d5xxx arg-pack cluster.
- */
+/* Sibling of the 021d5xxx arg-pack cluster. */
 
 extern void func_ov002_021d59c4(int i, int j, int packed, int one);
 

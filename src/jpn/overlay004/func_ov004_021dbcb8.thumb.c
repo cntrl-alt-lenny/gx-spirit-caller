@@ -1,15 +1,25 @@
 #pragma thumb on
-extern char data_ov004_0220a040[];
-extern int data_0219ee3c[];
-extern int func_ov004_021dbb70(int x);
-extern int func_0206e748(void *p);
-extern void func_02091680(int x);
-int func_ov004_021dbcb8(int a0, int a1, int a2) {
-    *(int *)(data_ov004_0220a040 + 16) = func_ov004_021dbb70(a0);
-    *(int *)(data_ov004_0220a040 + 20) = func_ov004_021dbb70(a1);
-    *(int *)(data_ov004_0220a040 + 24) = func_ov004_021dbb70(a2);
-    if (func_0206e748(data_ov004_0220a040) < 0) return -1;
-    while (data_0219ee3c[0] == 0)
+#include "ov004_aoss.h"
+/* Starts the socket library with a fixed address and waits until it is up. */
+typedef struct {
+    int unk0;
+    void *alloc;
+    void *free;
+    int useDhcp;
+    u32 address;
+    u32 netmask;
+    u32 gateway;
+} SocketConfig;
+extern SocketConfig data_ov004_0220a040;
+extern int data_0219ee3c;       /* the address in use, 0 until the start */
+extern int func_0206e748(SocketConfig *config);
+extern void func_02091680(u32 milliseconds);
+int func_ov004_021dbcb8(u32 address, u32 netmask, u32 gateway) {
+    data_ov004_0220a040.address = func_ov004_021dbb70(address);
+    data_ov004_0220a040.netmask = func_ov004_021dbb70(netmask);
+    data_ov004_0220a040.gateway = func_ov004_021dbb70(gateway);
+    if (func_0206e748(&data_ov004_0220a040) < 0) return -1;
+    while (data_0219ee3c == 0)
         func_02091680(100);
     return 0;
 }

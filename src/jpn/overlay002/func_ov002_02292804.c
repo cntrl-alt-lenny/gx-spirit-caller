@@ -1,11 +1,7 @@
-/* func_ov002_02292804: brief 230 wave 4 — helper(1-bit0, 1, 0) > 0 (single-bl variant).
- *
- *     push {r3, lr}
+/* push {r3, lr}
  *     ldrh r0; mov r1, #1; mov r2, #0
  *     lsl/lsr → bit0; rsb → 1-bit0
  *     bl helper(1-bit0, 1, 0); cmp #0; movgt #1; movle #0; pop
- *
- * Brief 228 leftover — V11 variant (3-arg with literal 1+0).
  */
 
 struct F02292914_F2 {

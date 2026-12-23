@@ -1,9 +1,4 @@
-/* func_ov002_022878bc: C-39 — if pre(self) is non-zero, return
- * func_02280980(bit0) < 0; else return 0. Inverted polarity (brief-253
- * gotcha): body inside the `if` so the pre()==0 path branches to a
- * shared `return 0` epilogue (orig `beq`), not predicated moveq/popeq.
- *
- *     push  {r4, lr}
+/* push  {r4, lr}
  *     mov   r4, r0 ; bl func_ov002_0228780c
  *     cmp   r0, #0x0 ; beq .L
  *     ldrh  r0, [r4, #0x2] ; lsl r0, r0, #0x1f ; lsr r0, r0, #0x1f

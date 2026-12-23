@@ -1,6 +1,4 @@
-/* func_ov002_022242a8: C-39b MMIO state == 0x80 → helper bit-check + tail.
- *
- *   if (data[0x5a8/4] == 0x80) {
+/* if (data[0x5a8/4] == 0x80) {
  *       if (helper(bit0) != 0) return 0;
  *   }
  *   return helper2(self, arg1);

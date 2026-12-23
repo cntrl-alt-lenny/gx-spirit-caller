@@ -1,7 +1,4 @@
-/* func_ov002_02292f58: C-39b cross-call compare — same helper, both
- * polarities of self->f2.bit0, return (helper(1-bit0) < helper(bit0)).
- *
- * Orig (56 B, 14 ARM insns):
+/* Orig (56 B, 14 ARM insns):
  *   stmdb sp!, {r4, lr}
  *   mov  r4, r0
  *   ldrh r0, [r4, #0x2]
@@ -18,9 +15,6 @@
  *   movlt r0, #0x1                     ; lt → 1
  *   movge r0, #0x0
  *   pop  {r4, pc}
- *
- * Brief 226 Idiom 2 (cross-call compare). n stays in r4 across helper2
- * because helper2 clobbers r0-r3.
  */
 
 struct F02293068_F2 {

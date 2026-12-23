@@ -1,5 +1,5 @@
-/* func_ov002_021ca5b8: bail if the opponent has 021bae7c(0x1480), or if a
- * 021bb068(0x159D) flag is set while arg1 lacks 021bae7c(0x158B); else 1. */
+/* func_ov002_021ca5b8: bail if the opponent has 021bad9c(0x1480), or if a
+ * 021baf88(0x159D) flag is set while arg1 lacks 021bad9c(0x158B); else 1. */
 extern int func_ov002_021bad9c(int player, int code, int arg);
 extern int func_ov002_021baf88(int code);
 

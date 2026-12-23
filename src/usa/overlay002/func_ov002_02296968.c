@@ -1,6 +1,4 @@
-/* func_ov002_02296968: brief 230 C-39d — eq-check early + helper(bit0, 1) >= 2 tail.
- *
- *     bl helper1(bit0); cmp #0; moveq #0; popeq
+/* bl helper1(bit0); cmp #0; moveq #0; popeq
  *     bl helper2(bit0, 1); cmp #2; movge #1; movlt #0; pop
  */
 

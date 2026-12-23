@@ -10,10 +10,7 @@
  *     bl    helper
  *     pop   {r3, pc}
  *
- * Brief 242 C-42 sub-shape 1 (tag6 bitfield + helper-tail). Recipe
- * gotcha: gotcha 7 (arg-count) — 1-arg sig allocates the bitfield
- * temp to r1, but orig has r2. The 2-arg pass-through (self, arg)
- * keeps r1 live for the helper call, forcing the temp to r2.
+ * The 2-arg pass-through (self, arg) keeps r1 live for the helper call, forcing the temp to r2.
  */
 struct FuncOv002021f9954Self {
     unsigned short f0;

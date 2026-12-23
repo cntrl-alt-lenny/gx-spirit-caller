@@ -19,7 +19,7 @@ typedef struct {
 extern S021d1abc data_ov002_022ce870;
 extern D016cLocal data_ov002_022d008c;
 extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
-extern int func_ov002_0229c6e8(int a);
+extern int func_ov002_0229c6e8(int arg);
 
 void func_ov002_021d19d4(void) {
     unsigned short f2 = data_ov002_022ce870.f2;

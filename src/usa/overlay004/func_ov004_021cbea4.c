@@ -2,6 +2,8 @@
  * the 50x10 frame (021cb778); draw the 36/3 caption (021cb568) when unk90<0.
  * Sibling of 021da898. */
 #include "ov004_core.h"
+
+extern char data_ov004_02211230[];   /* record A (init/reset target)         */
 extern void func_ov004_021c9fc4(int a, int b, int c, int d, int e, int f);
 extern void func_ov004_021cb698(int a, int b, int c, int d, int e);
 extern void func_ov004_021cb488(int a, int b, int c, int d);

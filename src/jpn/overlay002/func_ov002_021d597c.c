@@ -1,4 +1,4 @@
-/* func_ov002_021d597c: arg-pack into func_021d479c (kind 54); flag + 2nd payload
+/* func_ov002_021d597c: arg-pack into func_021d46ac (kind 54); flag + 2nd payload
  * derive from arg0's bit0 and arg0>>1. */
 #include "ov002_core.h"
 int func_ov002_021d597c(int arg0, int arg1, int arg2, int arg3) {

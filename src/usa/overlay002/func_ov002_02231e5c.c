@@ -1,5 +1,4 @@
-/* func_ov002_02231e5c: arg-bit-packing (brief 262, gotcha 16). The u8
- * type forces the redundant `and #0xff` on the provably-small value. */
+/* The u8 type forces the redundant `and #0xff` on the provably-small value. */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022d008c[];

@@ -1,5 +1,5 @@
-/* func_ov002_02202590: 021ff3bc-query predicate — bail if 021b4204(f4, f0)
- * fires, require the query, then report 021b99b4(bit0, f4) >= 0. */
+/* func_ov002_02202590: 021ff2cc-query predicate — bail if 021b4124(f4, f0)
+ * fires, require the query, then report 021b98d4(bit0, f4) >= 0. */
 
 struct Func02202680F2 {
     unsigned short bit0 : 1;

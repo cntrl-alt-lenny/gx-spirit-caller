@@ -1,4 +1,6 @@
 #include "ov004_core.h"
+
+extern char data_ov004_0220e2a0[];   /* secondary state struct               */
 extern void func_0201ccc8(int a, void *b, int c);
 extern void func_020371b8(int a, int b, int c, int d);
 void func_ov004_021d11d0(void) {
