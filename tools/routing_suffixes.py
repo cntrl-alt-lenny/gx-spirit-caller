@@ -9,7 +9,7 @@ carry an infix before the `.c` extension:
     <name>.legacy.c       — Style A epilogue, mwcc 1.2/sp2p3
     <name>.legacy_sp3.c   — `sub sp, #4` prologue, mwcc 1.2/sp4 (sp3 at first)
     <name>.sp1p2.c        — mwcc 2.0/sp1p2, an earlier patch of the default
-    <name>.thumb.c        — Thumb-mode ARM946E-S code
+    <name>.thumb.c        — Thumb-mode ARM946E-S code, mwcc 1.2/base
 
 A plain `<name>.c` carries no infix. dsd's delink/objdiff metadata
 always preserves this infix in `source_path` (and TU headers in

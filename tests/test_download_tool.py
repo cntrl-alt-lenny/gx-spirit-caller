@@ -55,6 +55,7 @@ class TestMwccarmCache(unittest.TestCase):
     TOOLS = (
         "2.0/sp1p5/mwccarm.exe", "2.0/sp1p5/mwldarm.exe", "2.0/sp1p5/mwasmarm.exe",
         "2.0/sp1p2/mwccarm.exe", "1.2/sp2p3/mwccarm.exe", "1.2/sp4/mwccarm.exe",
+        "1.2/base/mwccarm.exe",
     )
 
     def test_a_bundle_without_one_of_the_tier_compilers_is_stale(self):

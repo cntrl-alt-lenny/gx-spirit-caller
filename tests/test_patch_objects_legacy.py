@@ -59,7 +59,7 @@ class TestSuffixConstantInSync(unittest.TestCase):
         )
 
     def test_thumb_matches_configure_constant(self):
-        # Brief 393: Thumb routing tier (mwcc 1.2/sp2p3 + #pragma
+        # Brief 393: Thumb routing tier (mwcc 1.2/base + #pragma
         # thumb on). Pin the patcher's duplicate against configure.py.
         self.assertEqual(
             patch_objects_legacy.THUMB_C_SUFFIX,

@@ -6,11 +6,11 @@ tier it concerns, and where the full write-up is. Every source path is at the
 git tag `archive/pre-redesign-2026-09-23`; read one with
 `git show archive/pre-redesign-2026-09-23:<path>`.
 
-The four tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
-mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3 and
-`.legacy_sp3.c` is 1.2/sp4. All share the same flags. The last suffix is
-historical: that tier used 1.2/sp3 until December 2026, and its files were not
-renamed.
+The five tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
+mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3,
+`.legacy_sp3.c` is 1.2/sp4 and `.thumb.c` is 1.2/base. All share the same flags.
+The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
+2026, and its files were not renamed.
 
 ## Picking the tier
 
@@ -49,6 +49,22 @@ renamed.
 - **Do:** compile a draft that was stuck on sp3 again before you change it.
 - **Tier:** 1.2/sp4.
 - **Source:** `LEGACY_SP3_MWCC_VERSION` in `tools/configure.py`.
+
+### Thumb switch: `add r0, pc; bx r0`
+
+- **See:** a Thumb function with a jump table is right except at the jump. The
+  target has `add r0, pc` and `bx r0`; 1.2/sp2p3 has `add pc, r0`, and the
+  offsets around it move by two bytes.
+- **Cause:** the patch level. Of the installed compilers only 1.2/base and
+  1.2/b56 emit the `bx` form. The tier used 1.2/sp2p3 until December 2026;
+  1.2/base gives the same object, relocations included, for all 131 `.thumb.c`
+  files of the three regions.
+- **Do:** nothing, `.thumb.c` compiles with 1.2/base. The `.legacy.c` tier stays
+  on 1.2/sp2p3: three of its files declare `__memcpy` with a `const` source,
+  which 1.2/base refuses.
+- **Tier:** 1.2/base.
+- **Source:** `func_ov004_021dcbf0` and `THUMB_MWCC_VERSION` in
+  `tools/configure.py`.
 
 ### Leaf function with a completely different shape
 

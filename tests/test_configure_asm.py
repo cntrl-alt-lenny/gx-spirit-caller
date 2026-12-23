@@ -419,6 +419,28 @@ class TestLegacySp3CompilerConstants(unittest.TestCase):
         self.assertNotEqual(configure.LEGACY_C_SUFFIX, configure.LEGACY_SP3_C_SUFFIX)
 
 
+class TestThumbCompilerConstants(unittest.TestCase):
+    """Pin the Thumb tier's version + path constants."""
+
+    def test_version_and_suffix_pinned(self):
+        # Only 1.2/base and 1.2/b56 emit the `add r0, pc; bx r0` switch of
+        # the overlay 004 Thumb code; see docs/compiler-quirks.md.
+        self.assertEqual(configure.THUMB_MWCC_VERSION, "1.2/base")
+        self.assertEqual(configure.THUMB_C_SUFFIX, ".thumb.c")
+
+    def test_routes_to_the_base_mwccarm(self):
+        binary, flag = configure.MWCC_BY_SUFFIX[configure.THUMB_C_SUFFIX]
+        self.assertEqual((binary, flag), (configure.THUMB_CC, "-lang=c99"))
+        path = binary.replace("\\", "/")
+        self.assertTrue(path.endswith("mwccarm/1.2/base/mwccarm.exe"), path)
+
+    def test_legacy_tier_keeps_its_own_binary(self):
+        # Three .legacy.c files that declare __memcpy with a const source
+        # do not compile on 1.2/base, whose built-in prototype has none.
+        self.assertNotEqual(configure.THUMB_CC, configure.LEGACY_CC)
+        self.assertEqual(configure.LEGACY_MWCC_VERSION, "1.2/sp2p3")
+
+
 class TestSp1p2CompilerConstants(unittest.TestCase):
     """Pin the patch-level tier's version + path constants."""
 
