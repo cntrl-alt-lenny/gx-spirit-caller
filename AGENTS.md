@@ -46,6 +46,9 @@ default (4.0); the trial's measures are in [`docs/state.md`](docs/state.md).
   a baseline line, its gate fails on that `STALE` line alone: the Worker and
   Verifier list the exact lines and say so, and Brain deletes them in the
   merge branch and runs the full gate there.
+  `config/*/proven_objects.txt` is guarded in the same way: each added line
+  loosens the reference check, so only Brain commits it, after a Verifier has
+  confirmed that line's evidence in the original code.
 - **Merging several batches.** Brain merges one batch at a time. After each
   merge, before the next, Brain re-runs the quick checks on the combined
   result: `check_delink_dupes.py`, `validate_attempts.py` (with every row from
