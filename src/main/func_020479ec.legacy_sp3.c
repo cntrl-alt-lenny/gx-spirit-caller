@@ -2,7 +2,7 @@ typedef unsigned long long u64;
 typedef struct Config {
     unsigned short name[26];
     char text[12];
-    void (*alloc)(int, int);
+    void *(*alloc)(int, int);
     void (*tail)(int, int, int);
 } Config;
 extern char *data_0219dc78;
@@ -13,7 +13,7 @@ extern int func_020402ec(void);
 extern void func_0204037c(void);
 extern int func_0204052c(Config *config, void *arg);
 extern void func_0204548c(int a,int b,int c);
-extern void func_020454cc(int a,int b);
+extern void *func_020454cc(int a,int b);
 extern int func_020459c4(unsigned short *arr);
 extern void func_02047de8(int a,int b,int c,int d);
 extern void func_02047ea0(void *,void *,int);
