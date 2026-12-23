@@ -19,7 +19,7 @@ src/overlay002/func_ov002_021ab864.c:
 src/overlay002/func_ov002_021ab874.c:
     complete
     .text start:0x021ab874 end:0x021aba60
-src/overlay002/func_ov002_021aba60.s:
+src/overlay002/func_ov002_021aba60.c:
     complete
     .text start:0x021aba60 end:0x021ae3f0
 
