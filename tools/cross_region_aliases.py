@@ -3,7 +3,7 @@
 
 The fallback data resolver assumes that an EUR address has the same meaning
 in USA/JPN.  This tool finds the narrower, dangerous case: a data/bss symbol
-with the same name and absolute address in all three symbol tables while the
+at the same absolute address in all three symbol tables while the
 USA and JPN addresses are still backed by raw ``.bss`` sections.  The raw
 section and nearest-symbol-size tests are the same comparison used by the
 cross-region aliasing audit; the final symbol's lower-bound size ends at the
@@ -103,9 +103,10 @@ def derive_aliases(root: Path = ROOT) -> list[dict[str, object]]:
             )
             bss_ends = [end for kind, _start, end in module_sections if kind == ".bss"]
             gaps[region] = _next_symbol_gaps(symbols[region], max(bss_ends, default=0))
-        by_key = {
+        # By address: the danger stays when one region's symbol gets a real name.
+        by_addr = {
             region: {
-                (symbol.name, symbol.addr): symbol
+                symbol.addr: symbol
                 for symbol in entries
                 if symbol.type in DATA_KINDS
             }
@@ -115,23 +116,22 @@ def derive_aliases(root: Path = ROOT) -> list[dict[str, object]]:
             region: _raw_data_ranges(_symbols_path(root, region, module).with_name("delinks.txt"))
             for region in ("usa", "jpn")
         }
-        for name, address in sorted(
-            set(by_key["eur"]) & set(by_key["usa"]) & set(by_key["jpn"]),
-            key=lambda item: (item[1], item[0]),
+        for address in sorted(
+            set(by_addr["eur"]) & set(by_addr["usa"]) & set(by_addr["jpn"])
         ):
             if not all(_backed(address, raw_ranges[region]) for region in ("usa", "jpn")):
                 continue
             if any(
-                by_key[region][(name, address)].type != "bss"
+                by_addr[region][address].type != "bss"
                 for region in ("usa", "jpn")
             ):
                 continue
             same_shape = all(
                 (
-                    by_key[region][(name, address)].type,
+                    by_addr[region][address].type,
                     gaps[region][address],
                 ) == (
-                    by_key["eur"][(name, address)].type,
+                    by_addr["eur"][address].type,
                     gaps["eur"][address],
                 )
                 for region in ("usa", "jpn")
@@ -140,11 +140,11 @@ def derive_aliases(root: Path = ROOT) -> list[dict[str, object]]:
                 continue
             rows.append({
                 "module": module,
-                "name": name,
+                "name": by_addr["eur"][address].name,
                 "addr": f"0x{address:08x}",
-                "eur_kind": by_key["eur"][(name, address)].type,
-                "usa_kind": by_key["usa"][(name, address)].type,
-                "jpn_kind": by_key["jpn"][(name, address)].type,
+                "eur_kind": by_addr["eur"][address].type,
+                "usa_kind": by_addr["usa"][address].type,
+                "jpn_kind": by_addr["jpn"][address].type,
             })
     return rows
 

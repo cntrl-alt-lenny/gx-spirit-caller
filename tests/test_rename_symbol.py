@@ -373,6 +373,24 @@ class TestCascadeRename(unittest.TestCase):
                     f"src/main/Task_Run{tier}:\n    complete\n"
                     "    .text start:0x02001234 end:0x02001254\n")
 
+    def test_file_named_by_address_only_is_renamed(self):
+        for symbol, unit in (
+            ("func_02001234", "src/main/main_02001234.legacy.c"),
+            ("func_ov020_021ada6c", "src/overlay020/ov020_021ada6c.c"),
+        ):
+            with self.subTest(unit=unit):
+                line = f"{symbol} kind:function(arm,size=0x8) addr:0x{symbol[-8:]}\n"
+                root = self._cascade_tree({
+                    unit: f"int {symbol}(void) {{ return 1; }}\n",
+                    "config/eur/arm9/symbols.txt": line,
+                    "config/eur/arm9/delinks.txt": f"{unit}:\n",
+                })
+                cascade_rename(symbol, "Task_Run", "eur")
+                renamed = f"{Path(unit).parent.as_posix()}/Task_Run{''.join(Path(unit).suffixes)}"
+                self.assertIn("Task_Run", (root / renamed).read_text())
+                self.assertEqual(
+                    (root / "config/eur/arm9/delinks.txt").read_text(), f"{renamed}:\n")
+
     def test_shared_unit_is_renamed_in_every_delinks_file(self):
         unit = "libs/nitro/func_02001234.legacy.c"
         root = self._cascade_tree({

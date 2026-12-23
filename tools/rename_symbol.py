@@ -194,6 +194,12 @@ def _uses_shared_file(region: str, shared: Path) -> bool:
         names = grown
 
 
+def _file_stems(name: str) -> tuple[str, ...]:
+    """File names that stand for a symbol: func_ov020_X.c, and also ov020_X.c, main_X.c."""
+    match = re.fullmatch(r"func_(ov\d{3}_)?([0-9a-f]{8})", name)
+    return (name, f"{match[1] or 'main_'}{match[2]}") if match else (name,)
+
+
 def _word(name: str) -> re.Pattern[str]:
     return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])")
 
@@ -278,12 +284,13 @@ def _cascade_plan(old: str, new: str, version_filter: str | None) -> Plan:
         raise ValueError(f"symbol '{old}' not found in selected region(s)")
 
     shared = [*_files(ROOT / "libs"), *_files(ROOT / "include")]
+    stems = _file_stems(old)
     others = [r for r in REGIONS if r not in regions and find_symbol(old, r)]
     for path in [*(p for r in regions for p in _region_files(r)), *shared]:
         in_text = bool(_word(old).search(_read(path)))
         # The name, then the tier and the extension: func_X.legacy_sp3.c
-        in_name = path.name.startswith(old + ".")
-        if not in_text and not in_name:
+        stem = next((s for s in stems if path.name.startswith(s + ".")), None)
+        if not in_text and not stem:
             continue
         if path in shared:
             for other in others:
@@ -294,8 +301,8 @@ def _cascade_plan(old: str, new: str, version_filter: str | None) -> Plan:
                     )
         if in_text:
             plan.sources.append(path)
-        if in_name:
-            destination = path.with_name(new + path.name[len(old):])
+        if stem:
+            destination = path.with_name(new + path.name[len(stem):])
             if destination.exists():
                 raise ValueError(f"cascade filename collision: {_relative(destination)}")
             plan.renames.append((path, destination))
