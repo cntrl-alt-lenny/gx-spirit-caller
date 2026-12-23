@@ -174,8 +174,8 @@ extern void func_02093a20(u8 *mac);
 extern void func_02093bfc(void);
 extern void func_020944a4(const void *src, void *dst, u32 size);
 extern void func_02094688(const void *src, void *dst, u32 size);
-extern int func_0209e308(void);
-extern int func_0209e3ac(void);
+extern u16 func_0209e308(void);
+extern u16 func_0209e3ac(void);
 extern int func_0209e4f8(void);
 extern int func_0209e7f0(int port, void (*callback)(PortCallback *), void *arg);
 extern int func_0209e8d0(void (*callback)(Callback *));
@@ -436,7 +436,7 @@ void func_0201f568(MPCallback *arg) {
             } else if (sSysState == WH_SYSSTATE_KEYSHARING) {
                 return;
             } else {
-                /* not connected yet: that comes first */
+                /* not connected yet: that comes first (without this empty branch the code differs) */
             }
         } else if (sConnectMode == WH_CONNECTMODE_DS_PARENT) {
             u16 aids = 3;      /* the parent and one child */
@@ -919,7 +919,7 @@ int func_0202047c(void) {
     return sConnectMode;
 }
 
-void func_0202048c(void) {
+void func_0202048c(void *bss) {
 }
 
 /* Measures how busy the channels are. */
@@ -996,7 +996,7 @@ int func_020206b8(void (*callback)(MeasureCallback *), int channel) {
 }
 
 /* The channel that was least busy. */
-int func_020206d8(void) {
+u16 func_020206d8(void) {
     WH_ASSERT(sSysState == WH_SYSSTATE_MEASURECHANNEL);
     func_0201f138(WH_SYSSTATE_IDLE);
     sMeasuredChannel = func_02020738(sChannelBitmap);
