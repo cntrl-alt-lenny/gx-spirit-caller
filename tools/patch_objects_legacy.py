@@ -2,7 +2,7 @@
 
 """
 patch_objects_legacy.py — rewrite `func_X.o` -> `func_X.legacy.o`
-(or `.legacy_sp3.o`) in the dsd-generated objects.txt for any
+(or `.legacy_sp3.o`, `.sp1p2.o`) in the dsd-generated objects.txt for any
 source ending in one of the legacy routing suffixes.
 
 Context: brief 037 (PR #327) shipped per-TU dual-compiler routing

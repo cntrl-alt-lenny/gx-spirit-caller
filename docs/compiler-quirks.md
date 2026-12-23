@@ -6,9 +6,9 @@ tier it concerns, and where the full write-up is. Every source path is at the
 git tag `archive/pre-redesign-2026-09-23`; read one with
 `git show archive/pre-redesign-2026-09-23:<path>`.
 
-The three tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
-mwcc 2.0/sp1p5, `.legacy.c` is 1.2/sp2p3 and `.legacy_sp3.c` is 1.2/sp3. All
-share the same flags.
+The four tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
+mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3 and
+`.legacy_sp3.c` is 1.2/sp3. All share the same flags.
 
 ## Picking the tier
 
@@ -46,12 +46,37 @@ share the same flags.
 - **Tier:** 2.0 (the fix is 1.2/sp2p3).
 - **Source:** `docs/research/codegen-walls.md` C-71, C-15 and C-23.
 
+### One word too long on 2.0/sp1p5
+
+- **See:** a one-step (`pop {..., pc}`) function that is right except for one to
+  eight extra words. Where the target stores several registers with one `stm`,
+  ours stores the last register on its own: `func_02003400` has
+  `stm sp, {r0, r2, lr}`, and sp1p5 gives `stm sp, {r0, r2}` and
+  `str lr, [sp, #8]`. Functions with 64-bit arithmetic come out seven or eight
+  words too long.
+- **Cause:** the patch level. 2.0/sp1p5 is probably slightly newer than the
+  compiler the game was built with. When this tier was added, 2.0/sp1p2 gave
+  the same code as sp1p5 for every one of the 10,248 EUR files on the default
+  tier except one. It also turned ten stuck functions (7,024 bytes) into exact
+  matches, and none of the 157 unsolved functions with a draft scored worse.
+- **Do:** compile the same C as `.sp1p2.c`. Do this before reshaping any draft
+  that is stuck on the default tier.
+- **Exception:** `func_ov002_02254d94` matches on sp1p5 only. The target has
+  `mul r1, r8, r1` at +0x118 where sp1p2 gives `smulbb r1, r8, r1`, and no
+  spelling tried so far changes that. It is why the default is still sp1p5.
+- **Tier:** 2.0/sp1p2. 2.0/sp1 gave the same code in every case compared (the
+  same 10,248 files, the ten functions and the drafts), so nothing yet tells
+  the two apart; sp1p2 was taken as the one nearer the default.
+- **Source:** the `.sp1p2.c` files, for example
+  `src/main/func_02003400.sp1p2.c` and
+  `src/overlay002/func_ov002_0229f9a4.sp1p2.c`.
+
 ## Reading objdiff
 
 ### objdiff under 100% on a unit that links byte-identical
 
-- **See:** `ninja sha1` passes but a `.legacy.c`, `.legacy_sp3.c` or `.s`
-  unit is not counted as matched.
+- **See:** `ninja sha1` passes but a `.sp1p2.c`, `.legacy.c`, `.legacy_sp3.c`
+  or `.s` unit is not counted as matched.
 - **Cause:** objdiff compares unlinked objects, and our objects carry more or
   different relocation records than `dsd delink`'s. `objdiff_resolve_relocs.py`
   applies relocations to a fixed base before the comparison, which fixed most
