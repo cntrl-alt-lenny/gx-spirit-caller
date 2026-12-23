@@ -18,7 +18,7 @@ Yes. An older map says "Deck Edit"; nothing was taken from it.
 
 ## Count
 
-By the strict rule of the audit (a name counts when it holds no 8-digit address), EUR:
+EUR, counting every name without an 8-digit address:
 
 | | before | after |
 |---|---:|---:|
@@ -178,7 +178,7 @@ if (i == q->chosen[q->round - 1]) {
 }
 ```
 
-Code written for the assembly that also matches in its plain form.
+Code that also matches in its plain form.
 
 ```c
 case 0x63:
@@ -216,7 +216,7 @@ A bug of the original, noted in the source: a round without an answer reads far 
 
 - New: a form for data names; check older names and comments too; say what is known beside the
   declaration of a placeholder; leave symbols alone that the reference baseline names; `sizeof` is
-  unsigned.
+  unsigned; `fastmatch.py` cannot check a renamed file with several functions.
 - Changed: regions are renamed in separate changes; only types that two files use go to a header;
   short locals of one kind may share a line; braces always.
-- The examples moved here, to keep the standard on one page.
+- The examples moved here.

@@ -36,9 +36,10 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
    only to match gets one line with the reason; try the plain form first, it often matches too. No
    assembly listings, no brief, wave or campaign notes, nothing "unverified" on matched code.
 9. **Files.** One function: the file has its name. A whole subject: `ovNNN_subject.c`. Split or join
-   only on evidence of the original file, as a change of its own. Keep `.legacy`, `.legacy_sp3`,
-   `.sp1p2` and `.thumb`: they choose the compiler. In `.cpp`, class and parameter types are part of
-   the symbol; the rename tool refuses those names.
+   only on evidence of the original file, as a change of its own. `fastmatch.py` cannot check a
+   renamed file with several functions yet: use a full build with `ninja sha1`. Keep `.legacy`,
+   `.legacy_sp3`, `.sp1p2` and `.thumb`: they choose the compiler. In `.cpp`, class and parameter
+   types are part of the symbol; the rename tool refuses those names.
 
 Done means: a newcomer can say what each function does without a list of addresses, every new name
 has its evidence, all three ROMs rebuild, and no baseline grew.
