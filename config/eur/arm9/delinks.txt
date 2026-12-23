@@ -21807,7 +21807,7 @@ src/main/data/data_020c6a88.c:
     complete
     .data start:0x020c6a88 end:0x020c6a9c
 
-src/main/data/data_020c6a9c.s:
+src/main/data/data_020c6a9c.c:
     complete
     .data start:0x020c6a9c end:0x020c6aa0
 
@@ -27650,7 +27650,7 @@ src/main/data/data_02102a94.c:
     complete
     .data start:0x02102a94 end:0x02102a98
 
-src/main/data/data_02102a98.s:
+src/main/data/data_02102a98.c:
     complete
     .data start:0x02102a98 end:0x02102aa0
 

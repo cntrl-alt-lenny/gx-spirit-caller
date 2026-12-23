@@ -21,10 +21,10 @@
  * the same inner-struct table that func_0202b7cc reads.
  */
 
-extern char *data_020c6a9c;
+extern char data_020c6a9c[];
 extern char *func_0202b7cc(int idx);
 
 char *func_0202b7ec(int idx) {
-    if (idx == 0) return (char *)&data_020c6a9c;
+    if (idx == 0) return data_020c6a9c;
     return func_0202b7cc(idx + 0x1f4);
 }

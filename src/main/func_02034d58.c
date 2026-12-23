@@ -30,7 +30,7 @@ extern int func_0207da48(char *self);
 extern void func_02087200(int n);
 extern void func_0208725c(void);
 extern void func_02088dd8(int prio);
-extern void func_020896cc(Manager *self, int name, int a, int b);
+extern void func_020896cc(Manager *self, const char *name, int a, int b);
 extern void *func_02089938(char *ptr, int size);
 extern void func_0208c840(void);
 extern int func_02097e18(void *self, int a1);
@@ -137,7 +137,7 @@ int func_02034d58(char *name, char *base, int size, int priority, int arg) {
     pool = func_02089938(base, data_0219b2e0.f44 - ((u32)end - start) - reserve);
     if (!pool) return 0;
     if (func_020397e0(data_020beb8c, (int)(u32)data_020bebbc) < 0) return 0;
-    func_020896cc(&data_0219b400, (int)(u32)data_020beb8c, (int)pool, 0);
+    func_020896cc(&data_0219b400, data_020beb8c, (int)pool, 0);
     func_0203abe0(priority);
     end = base + func_0207da48(*(char **)pool);
     end = (char *)(((u32)end + 0x1f) & ~0x1f);
