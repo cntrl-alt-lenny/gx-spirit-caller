@@ -98,7 +98,7 @@ src/overlay014/ov014_stubs_b44e0.c:
     complete
     .text start:0x021b44e0 end:0x021b44e8
 
-src/overlay014/func_ov014_021b44e8.s:
+src/overlay014/func_ov014_021b44e8.c:
     complete
     .text start:0x021b44e8 end:0x021b4810
 
