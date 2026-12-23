@@ -90,8 +90,8 @@ fall inside a real array or struct and are not variables. Leave such a function 
 
 ## 4. Try all four compiler tiers before calling a draft stuck
 
-Thirteen "stuck" drafts were exact on another tier: `func_0206b0c4` (`.legacy_sp3.c`),
-`func_02093b00` (`.legacy.c`) and eleven on `.sp1p2.c`, such as `func_02003400`. See "One word
+Fourteen "stuck" drafts were exact on another tier: `func_0206b0c4` (`.legacy_sp3.c`),
+`func_02093b00` (`.legacy.c`) and twelve on `.sp1p2.c`, such as `func_02003400`. See "One word
 too long on 2.0/sp1p5" in [compiler-quirks.md](compiler-quirks.md).
 
 ## 5. Changing one bit of a 16-bit hardware register
