@@ -1910,7 +1910,7 @@ extern void func_ov002_021afb64(void *);
 extern void * func_ov002_021afb74(void);
 extern void * func_ov002_021afb90(int);
 extern int func_ov002_021afba0(void);
-extern void * func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern unsigned int func_ov002_021afc54(int);
 extern void func_ov002_021aff4c(int, int);
 extern int func_ov002_021aff78(int);

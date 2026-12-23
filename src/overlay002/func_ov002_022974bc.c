@@ -6,7 +6,7 @@ extern struct State data_ov002_022d016c;
 extern struct Other data_ov002_022cd524;
 extern int func_0202e234(int x);
 extern void *func_ov002_021afb90(int i);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern int func_ov002_021afbd4(int idx);
 extern int func_ov002_021bbd14(int self, int arg2);
 extern int func_ov002_021bbf50(int arg0);
@@ -69,7 +69,7 @@ int func_ov002_022974bc(void *self, int flag) {
         int id2;
         int opponent2;
         int j = 0;
-        if ((int)func_ov002_021afbc4() > 0) {
+        if (func_ov002_021afbc4() > 0) {
         opponent2 = 1-player;
         do {
             id2 = func_ov002_021afbd4(j);
@@ -86,7 +86,7 @@ int func_ov002_022974bc(void *self, int flag) {
                 return 1;
             }
             j++;
-        } while (j < (int)func_ov002_021afbc4());
+        } while (j < func_ov002_021afbc4());
         }
     }
     return 0;

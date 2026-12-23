@@ -46,7 +46,7 @@ static inline void setLoader(Loader *loader, int mode, int y) {
     loader->height = 32;
     loader->x = 0;
     loader->y = y;
-    loader->z = loader->x;
+    loader->z = loader->x;     /* = 0 does not match */
     loader->enabled = 1;
     loader->c = 3;
 }

@@ -40,7 +40,7 @@ extern "C" u32 func_0202b8c0(int card);
 extern "C" int func_0202e234(int card);
 extern "C" int func_0207f05c(void *queue, const void *sprite, int count);
 extern "C" int func_ov002_021afaf0(void);
-extern "C" void *func_ov002_021afbc4(void);
+extern "C" int func_ov002_021afbc4(void);
 extern "C" int func_ov002_0229d0b0(CardTiles *table, int card);
 extern "C" int func_ov002_022a16b0(Menu *menu);
 extern "C" Pair func_ov002_022a2a40(Menu *menu, int i);
@@ -123,7 +123,7 @@ extern "C" void func_ov002_022ad7e4(Menu *p) {
     }
     s.attr = 0x80002400;
     s.tile = 0;
-    count = (int)func_ov002_021afbc4() > 6 ? 6 : (int)func_ov002_021afbc4();
+    count = func_ov002_021afbc4() > 6 ? 6 : func_ov002_021afbc4();
     for (a = 0; a < count; a++) {
         Pair pos = func_ov002_022a2a40(p, a);
         int index, y, id, flags, special, kind;
