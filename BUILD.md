@@ -105,7 +105,7 @@ the ledger. The ones you run yourself:
 | `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
 | `progress.py --version <ver>` | The progress number any report quotes |
 | `rename_symbol.py --cascade` | Renaming a symbol in every region's config and in `src/` |
-| `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it again after EUR changed |
+| `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it for both after EUR changed. A rename: `rename_symbol.py --version eur --cascade` first, then this for both regions |
 | `port_to_region.py` | Porting one EUR match to USA or JPN by fingerprint |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |
 | `check_match_invariants.py --version <ver>` | After changing `src/` or `config/` |
