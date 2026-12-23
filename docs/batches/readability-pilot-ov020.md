@@ -22,9 +22,9 @@ EUR, counting every name without an 8-digit address:
 
 | | before | after |
 |---|---:|---:|
-| functions, overlay 20 | 0 of 49 | 47 of 49 |
+| functions, overlay 20 | 0 of 49 | 49 of 49 |
 | data, overlay 20 | 0 of 49 | 38 of 49 |
-| functions, all | 141 of 11,019 | 199 of 11,019 |
+| functions, all | 141 of 11,019 | 201 of 11,019 |
 | data, all | 4 of 12,041 | 42 of 12,041 |
 
 No partial names. About 60 structure members got a name.
@@ -73,6 +73,8 @@ No partial names. About 60 structure members got a name.
 | `func_ov020_021abb94` | `Ov020_AddMoreArrow` | The animated arrow of quiz_ue; drawn when the question has pages | sure |
 | `func_ov020_021abbe8` | `Ov020_InitQuiz` | Step 0: clears the quiz object, sets up the screens, chooses questions | sure |
 | `func_ov020_021ac394` | `Ov020_LoadQuizGraphics` | Step 1: calls all the loaders above | sure |
+| `func_ov020_021ac4fc` | `Ov020_FadeInQuiz` | Step 2: brightness goes from -16 to 0, then the first phase starts | sure |
+| `func_ov020_021ac71c` | `Ov020_RunQuizRounds` | Step 3: input, sprites and phases of the ten rounds, then the result page | sure |
 | `func_ov020_021ad780` | `Ov020_FadeOutQuiz` | Step 4: brightness goes to -16, then the layers go off | sure |
 | `func_ov020_021ad910` | `Ov020_FinishQuiz` | Step 5: frees the files, stores the result, gives titles | sure |
 | `func_ov020_021ada1c` | `Ov020_RunQuizScene` | Runs the step table; entry "promotion exam" of the scene table in main | sure |
@@ -123,8 +125,8 @@ No partial names. About 60 structure members got a name.
 
 | Old | New | Evidence | How sure |
 |---|---|---|---|
-| `func_020a6afc` | `Strcpy` | Byte copy up to and with the zero; returns dest | sure |
-| `func_020a6a28` | `Strstr` | Returns the first place of the second string in the first, or 0 | sure |
+| `func_020a6afc` | `STD_CopyString` | Same code and place as in `std_string.c` of the SDK, which zeldaret/st has; all seven functions of that file stand here in reverse order | sure |
+| `func_020a6a28` | `STD_SearchString` | The same source | sure |
 | `func_0207e3bc` | `NNS_G2dGetAnimSequenceByIdx` | Bounds check on the bank count, then base + index * 16 | sure |
 | `func_0207e638` | `NNS_G2dGetCellDataByIdx` | Bounds check, then the 8 or 16-byte entry by the bank attribute | sure |
 | `func_0207fd60` | `NNS_G2dInitCellAnimation` | Stores the cell bank, resets the transform, sets the sequence | sure |
@@ -139,8 +141,8 @@ Files that call or mention them (only the name changed):
 
 | Function | Files |
 |---|---|
-| `Strcpy` | main: func_020a69d0.legacy; overlay000: func_ov000_021adfc4; overlay005: func_ov005_021abe5c.cpp; overlay010: func_ov010_021b403c, func_ov010_021b6814, ov010_screens.h; overlay015: func_ov015_021b3528.cpp; overlay020: Ov020_ExpandNameCodes, Ov020_MakeQuizPath, ov020_quiz |
-| `Strstr` | overlay010: data_ov010_021b8c14, func_ov010_021b403c, ov010_screens.h; overlay015: func_ov015_021b3528.cpp; overlay020: Ov020_MakeQuizPath |
+| `STD_CopyString` | main: func_020a69d0.legacy; overlay000: func_ov000_021adfc4; overlay005: func_ov005_021abe5c.cpp; overlay010: func_ov010_021b403c, func_ov010_021b6814, ov010_screens.h; overlay015: func_ov015_021b3528.cpp; overlay020: Ov020_ExpandNameCodes, Ov020_MakeQuizPath, ov020_quiz |
+| `STD_SearchString` | overlay010: data_ov010_021b8c14, func_ov010_021b403c, ov010_screens.h; overlay015: func_ov015_021b3528.cpp; overlay020: Ov020_MakeQuizPath |
 | `NNS_G2dGetAnimSequenceByIdx` | include/game: prototypes.h; main: func_0201f090; overlay010: func_ov010_021b3664, func_ov010_021b403c, func_ov010_021b6814, ov010_screens.h; overlay015: Ov015_InitScroller, func_ov015_021b3528.cpp; overlay018: func_ov018_021aa4a0; overlay020: ov020_quiz |
 | `NNS_G2dGetCellDataByIdx` | include/game: prototypes.h; main: func_0207e594.legacy_sp3, func_0207fda4.legacy_sp3; overlay010: func_ov010_021b25f8, func_ov010_021b28f0, func_ov010_021b403c, func_ov010_021b6814, ov010_screens.h; overlay015: func_ov015_021b25f8, func_ov015_021b28f0, func_ov015_021b3528.cpp; overlay018: func_ov018_021aa4a0; overlay020: ov020_core.h, ov020_quiz; overlay022: data_ov022_021ab8e4, func_ov022_021aaa34 |
 | `NNS_G2dInitCellAnimation` | main: func_0201f090; overlay010: func_ov010_021b3664, func_ov010_021b403c, func_ov010_021b6814, ov010_screens.h; overlay015: Ov015_InitScroller, func_ov015_021b3528.cpp; overlay018: func_ov018_021aa4a0; overlay020: ov020_quiz |
@@ -195,11 +197,6 @@ case 'c':
 
 ## Left alone, and why
 
-- `func_ov020_021ac4fc` (fades in) and `func_ov020_021ac71c` (runs the rounds): understood, but two
-  lines of `tools/reference_baseline.txt` name them (for `src/overlay021/data_ov021_021ac8a0.c` and
-  `data_ov021_021ac9e0.c`), and a changed line counts as growth. Those files name a function of
-  overlay 20 where the original has data of overlay 21 at the same address; correcting them would
-  remove both lines. No other symbol of overlay 20 has this problem.
 - Eleven labels from `data_ov020_021ae0ac` on: places inside the quiz object.
 - `Task_PostLocked` allocates memory, `Task_Invoke` and `Task_InvokeLocked` free it, and
   `Vram_GetBankBaseCD` returns the tiles of BG0 of the sub engine. These older names look wrong, but
@@ -215,8 +212,8 @@ A bug of the original, noted in the source: a round without an answer reads far 
 ## What the pilot changed in the draft standard
 
 - New: a form for data names; check older names and comments too; say what is known beside the
-  declaration of a placeholder; leave symbols alone that the reference baseline names; `sizeof` is
-  unsigned; `fastmatch.py` cannot check a renamed file with several functions.
+  declaration of a placeholder; correct a wrong baseline line before a rename; `sizeof` is unsigned;
+  `fastmatch.py` cannot check a renamed file with several functions.
 - Changed: regions are renamed in separate changes; only types that two files use go to a header;
   short locals of one kind may share a line; braces always.
 - The examples moved here.

@@ -7,9 +7,10 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
 [`docs/batches/readability-pilot-ov020.md`](batches/readability-pilot-ov020.md).
 
 1. **Names.** Functions: `OvNNN_VerbObject` in an overlay, `Subject_VerbObject` in main, the SDK's
-   own name for SDK code. Data: `gOvNNN_Noun` in an overlay, `gNoun` in main. Parameters, locals and
-   members: `camelCase`. Types: `PascalCase`. Say what it does, not how it looks. Use one word for
-   one thing, and pairs for pairs (Draw and Clear, Show and Hide).
+   own name for SDK code, confirmed by a source and not from memory. Data: `gOvNNN_Noun` in an
+   overlay, `gNoun` in main. Parameters, locals and members: `camelCase`. Types: `PascalCase`. Say
+   what it does, not how it looks. Use one word for one thing, and pairs for pairs (Draw and Clear,
+   Show and Hide).
 2. **Evidence.** A name needs code, a string, a data file or the SDK behind it, and the callers must
    agree. Look at the files the code loads. Record old name, new name and evidence in the batch
    file. Older names and comments can be wrong: check them too, and correct them or say so.
@@ -18,9 +19,9 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
    named. Unknown members are `unk` plus hex offset, unread space is `pad` plus offset. For a
    placeholder you call, write what you know beside its declaration.
 4. **Renaming.** Use `tools/rename_symbol.py --cascade --version <region>`, one region at a time: a
-   placeholder is an address, and the same address is another function in another region. Leave a
-   symbol alone if the tool warns that a line of `tools/reference_baseline.txt` names it: a changed
-   line counts as growth.
+   placeholder is an address, and the same address is another function in another region. If the
+   tool warns that a line of `tools/reference_baseline.txt` names the symbol, first correct the
+   source of that line and prune it, or leave the symbol alone: a changed line counts as growth.
 5. **Types and headers.** What two files use goes to `include/game/`; what one file uses stays in it.
    One object, one type, with its size and the offsets that help. If a file only matches with its own
    view of a type, keep it and say why.
