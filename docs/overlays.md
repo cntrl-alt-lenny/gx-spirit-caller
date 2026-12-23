@@ -1,0 +1,141 @@
+# What each part of the game does
+
+Addresses are EUR. **Certain** = the game's own scene name, or its code, agrees with the files or texts it uses. **Likely** = one kind of evidence only.
+
+## How a scene starts
+
+Main holds a table of 44 scenes at `0x020c4204`, listed at the end: {function, slot, second slot, Japanese name}. USA and JPN have the same table at `0x020c4124`, so the overlay numbers mean the same there.
+
+- **Mode number.** The scene runner `func_02001540` keeps the current mode in `data_021040ac` + 0xb64. Code usually requests a scene by writing the odd number before it; `func_02000f84` adds 1 and looks up the scene for that number in `data_020c3bc0`.
+- **Slots are not overlay numbers.** The list at `0x020c3e84` turns them round: slot 0 is overlay 1 and slot 1 is overlay 0. All others are equal. So "Map" {11, 1} loads overlays 11 and 0.
+- **Loading.** `func_020071a4` requests one or two overlays; `func_02006a38` unloads the old ones and loads the new ones.
+
+Overlays share memory, so only one per address can be loaded:
+
+| Load address | Overlays |
+|---|---|
+| `021aa4a0` | 0, 2, 5, 8, 9, 18, 20, 21, 22 |
+| `021c9d60`, where 0 ends | 1, 3, 4, 11, 12, 13, each loaded together with 0 |
+| `021b2280`, where 5 ends | 6, 7, 10, 14, 15, 16, 17, 19, 23, each loaded together with 5 |
+
+## Overlays
+
+| Ov | What it is | Entry (`func_ovNNN_…`) | Evidence | Sure |
+|---|---|---|---|---|
+| 0 | Story base: event scripts, portraits, backgrounds, menus | none; called by main and 1, 4, 11, 12, 13 | 53 script commands (`DrawText`, `PlayBGM`, `SaveGame`); `/BSC/U%02d_S%04d_%s.bysc`; `bustup/` | certain |
+| 1 | Logo screens at start-up | `021ca2f8` | Scene "Logo"; `/logo/nintendo`, `konamilogo256` | certain |
+| 2 | The duel | `0229ad88` | Requested by scene "Duel" (`func_0201261c`); over 100 `/duel2d/` paths | certain |
+| 3 | Decides who goes first, before a duel | `021ca1fc` | The duel scene requests it while the turn order is open, and it sets it; `/Janken/Coin_Obj` (janken = rock-paper-scissors), `SenkouBar` (first turn) | certain |
+| 4 | Wireless play and trading, Wi-Fi connection, Nintendo's Wi-Fi settings | `021cb518`, `021d6ed0`, `021dba08` | Scenes "Wireless communication", "Wi-Fi connection", "Wi-Fi settings"; `/WiFi/`, `dwc:/` | certain |
+| 5 | Shared screen parts: name keyboard, scrolling list, dialogs | none; called by eight overlays | Texts "Enter your name.", "Enter Deck name."; `/Name/`, `/Bin/BW_Text` (banned words) | certain |
+| 6 | Deck building, side deck, trade choice, recipes, card and limit lists; saving after the ending | `021b2280`, `021b2e58`, `021b343c`, `021b3a1c`, `021b3f88`, `021b49b4`, `021b4f20`, `021b5614`; from overlay 4: `021b22c8`, `021b3fd8`, `021b4048` | Eight scene names; texts "Deck Menu", "My Recipe"; `/trunk/` | certain |
+| 7 | Viewer for monster attack effects, apparently for testing | `021b2280` | Scene "Attack effect"; Japanese-only text "A attack! B end" | certain; "testing" likely |
+| 8 | Buying card packs | `021aafa4` | Scene "Pack purchase"; `/Getpack/`, `/Pack/` | certain |
+| 9 | Card passwords | `021ad7d4` | Scene "Password"; `/Password/` | certain |
+| 10 | Tutorial texts and duel puzzles | `021b4014`, `021b4028` | Scenes "Tutorial", "Duel puzzle"; `/DataRoom/TUTO_Text` | certain |
+| 11 | Island map | `021d0afc`, `021d0b4c` (scripts) | Scenes "Map", "Script"; five area maps, `map/Radar_Obj` | certain |
+| 12 | The player's room | `021cc01c` | Scene "ROOM"; "This is your room."; `MyRoom/` | certain |
+| 13 | Duel Academy: choice of place | `021cb700` | Scene "Academia"; "This is Duel Academy campus." | certain |
+| 14 | Character creation: name, face, hair | `021b26ec` | Scene "Character creation"; `/CharaMake/` | certain |
+| 15 | Mail | `021b5a14`; `021b5a64` only returns 0 | Scenes "Mail", "Send mail"; `/Mail/Mail_Text` | certain |
+| 16 | Friend menu: friend codes and roster | `021b2824` | Scene "Friend menu"; its texts; `/FriendMenu/` | certain |
+| 17 | Closet and player status | `021b2c8c` | Scene "Closet"; "Status", "School Lv."; `/Closet/` | certain |
+| 18 | Title screen; also deletes save data | `021ace14` | Scene "Title"; `/Title/`; "Are you sure you want to delete all saved data" | certain |
+| 19 | Duelist list | `021b26d0` | Scene "Duelist list"; "Duelist Info"; `Senseki` (record) pictures | certain |
+| 20 | Quiz, the promotion exam | `021ada1c`; `021ada6c` only returns 1 | Scene "Promotion exam"; `/Quiz/QUIZ_Exam`, `QUIZ_True`, `QUIZ_False` | certain |
+| 21 | Credits | `021aa4a0` | Scene "Credits"; "Producer:", staff names | certain |
+| 22 | Game over | `021ab460` | Scene "Game over"; `/Gameover/` | certain |
+| 23 | Asks for the player's name, then returns to the Wi-Fi connection | `021b2314` | Its three functions clear the name, open overlay 5's keyboard and request overlay 4 | certain |
+
+Do not take names from the archived map (tag `archive/pre-redesign-2026-09-23`): it is wrong about most overlays.
+
+## Main
+
+A range runs from its first to its last function. The compiler helps to place borders: 2.0 for the game, `.legacy_sp3` mostly for Nintendo's add-on libraries, `.legacy` for the base SDK.
+
+| Range | What it is | Evidence | Sure |
+|---|---|---|---|
+| `02000086` to `0200078a` | BIOS calls | Named functions | certain |
+| `02000c34` to `02001540` | `main`, scene table and scene runner | Reads the scene table | certain |
+| `020018d4` to `02005554` | Text drawing | Loads `/font/`, `/LCFont/`; overlays draw through it | certain |
+| `02005ee0` to `02006264` | Touch input | Reads the SDK's touch channel | likely |
+| `02006394` to `020071c4` | Start-up, main loop, memory, file and overlay loading | Calls `FS_Init`; swaps overlays | certain |
+| `02007230` to `0200962c` | Saving: game, recipes, friends | Used by scenes "Save" and "Load"; marks `YuGiOhSS`, `YGDT`, `YGRC`, `YGFR`, checksum | certain |
+| `0200aa00` to `0200ac3c` | Small scenes without an overlay | Scene table | certain; that many are test tools, likely |
+| `0200ac44` to `020116ec` | 3D effect engine | 3D registers; used by effect loader `func_02025fe4` (`ARC:/%s`) | likely |
+| `0201174c` to `020138b8` | Duel set-up: opponents, decks, puzzles, duel test menu | `deck/*.ydc`, `puzzle/*.ydq`; scene "Duel" | certain |
+| `0201397c` to `0201c6a0` | Story progress and choice of the next event | Script names `ACDM_…`, `SYSMSG_GOTO_SCHOOL`; called by 11, 12, 13 | certain; likely for `02018a2c` to `0201a5c0`, game state that other screens read too |
+| `0201c99c` to `0201d428` | Local wireless, the game's side | Runs the manager below; `WH_SYSSTATE_…` | certain |
+| `0201d47c` to `0201f090` | Loading pictures into video memory | Blocks `PALT`, `BGDT`, `OBJD`; used by 21 overlays | certain |
+| `0201f0f4` to `02020d00` | Local wireless manager | Messages `WH_StateInStartParent…` | certain |
+| `02021064` to `0202acec` | Display of cards, 3D monsters and effects | Loads `/card128/`, `/monmini/`; used by 2, 4, 6, 7, 8, 9, 21 | likely |
+| `0202adf8` to `0202c6ac` | Card data, game text, pack text | `CARD_Prop`, `GAME_Text`, `PACK_Name`; game text is `func_0202c0c0` | certain |
+| `0202c730` to `0202d9f8` | Card information panel | "ATK/%4d", `/Duel2D/attr16_%s` | certain |
+| `0202e358` to `02031838` | Tests by card number, nearly all for the duel | Lists of card numbers | certain |
+| `020318a4` to `02034754` | The game's side of Wi-Fi play | `yugiohgx2ds`; called by overlay 4 | certain |
+| `02034784` to `020349ec` | One layer over local and Wi-Fi play | `func_02034784` returns 1 or 2 for the kind, the others pass calls on; used by 2, 3, 4, 5, 6 | certain |
+| `02034a84` to `0203c70c` | Sound | Opens the three `.sdat` files | certain; end likely |
+| `0203c730` to `0206ba4c` | Nintendo Wi-Fi (DWC) with GameSpy | `nas.nintendowifi.net`; `darray.c`, `gpi*.c`, `gt2*.c`, `sb_*.c` | certain; start likely |
+| `0206bab0` to `0207cfbc` | Network stack with encryption | `NintendoDS` host name, `CLNT`/`SRVR`, MD5 or SHA-1 constants | likely |
+| `0207cfc8` to `0208b0d0` | NitroSystem: lists, heaps, archives, 2D, fonts, 3D files, sound player | Marks `EXPH`, `NARC`, `ABNK`, `CEBK`, `NFTR`, `BMD0` | certain; sound likely |
+| `0208b0f0` to `020a6afc` | NitroSDK: maths, graphics, OS, memory, sound, files, touch, power, clock, card, wireless, cartridge | Named functions, hardware registers, message channels | certain as a whole |
+| `020a6b30` to `020b42f4` | C library and arithmetic | "Assertion (%s) failed", number printing, `_dadd` and so on | certain |
+
+## Not known
+
+- Whether players can reach overlay 7 (mode 40). No code found writes 39 or 40 as a constant, but the script command `SetNextMode` and computed values were not ruled out.
+- 15 scenes have no mode number, so the runner cannot start them by number. Whether they are all test tools is not proven.
+- 44 functions, `02013aa0` to `02018358`, are picked by a number and mostly build event numbers from it. Whether the number stands for a character is open.
+- When overlay 4 chooses overlay 23, and why the credits also have a text "SCORE".
+- Main between the ranges above, among them `020055b4` to `02005e20`, `0200974c` to `0200a994` (at least player titles) and `0202de9c` to `0202e340`.
+
+## Scene table
+
+In the order of the table. "-" = no mode number.
+
+| Mode | Japanese | English | Function | Loads |
+|---|---|---|---|---|
+| - | ゲーム | Game | `02001540` | main |
+| - | ゲームリセット | Game reset | `0200ac2c` | main |
+| 22 | ワイヤレス通信 | Wireless communication | `021cb518` | 0 + 4 |
+| - | デュエル(Ｂ選択) | Duel (B selection) | `02012cc8` | main |
+| 52 | デュエル | Duel | `0201261c` | main |
+| 10 | デッキ編成 | Deck construction | `021b2280` | 5 + 6 |
+| - | サイド交換 | Side deck exchange | `021b2e58` | 5 + 6 |
+| 14 | トレード候補 | Trade candidates | `021b343c` | 5 + 6 |
+| 12 | デッキチューン | Deck tune | `021b3a1c` | 5 + 6 |
+| 16 | レシピビュー | Recipe view | `021b3f88` | 5 + 6 |
+| 18 | 制限リスト | Limit list (restricted cards) | `021b49b4` | 5 + 6 |
+| 20 | カードリスト | Card list | `021b4f20` | 5 + 6 |
+| 1 | ロゴ | Logo | `021ca2f8` | 0 + 1 |
+| - | サウンドテスト | Sound test (returns 1 only) | `0200aa00` | main |
+| 4 | マップ | Map | `021d0afc` | 0 + 11 |
+| 6 | ＲＯＯＭ | ROOM (the player's room) | `021cc01c` | 0 + 12 |
+| 8 | アカデミア | Academia | `021cb700` | 0 + 13 |
+| - | スクリプト | Script | `021d0b4c` | 0 + 11 |
+| 24 | パック購入 | Pack purchase | `021aafa4` | 8 |
+| 26 | チュートリアル | Tutorial | `021b4014` | 5 + 10 |
+| 28 | 詰めデュエル | Duel puzzle (tsume duel) | `021b4028` | 5 + 10 |
+| 30 | メール | Mail | `021b5a14` | 5 + 15 |
+| - | メール送信 | Send mail (returns 0 only) | `021b5a64` | 5 + 15 |
+| 32 | パスワード | Password | `021ad7d4` | 9 |
+| 2 | タイトル | Title | `021ace14` | 18 |
+| 34 | クレジット | Credits | `021aa4a0` | 21 |
+| 36 | ゲームオーバー | Game over | `021ab460` | 22 |
+| 50 | デュエリスト一覧 | Duelist list | `021b26d0` | 5 + 19 |
+| 42 | キャラ作成 | Character creation | `021b26ec` | 5 + 14 |
+| 44 | 進級試験 | Promotion exam (the quiz) | `021ada1c` | 20 |
+| - | 進級試験チェック | Promotion exam check (returns 1 only) | `021ada6c` | 20 |
+| 46 | 友達メニュー | Friend menu | `021b2824` | 5 + 16 |
+| 48 | クローゼット | Closet | `021b2c8c` | 5 + 17 |
+| 40 | 攻撃エフェクト | Attack effect | `021b2280` | 5 + 7 |
+| 54 | Wi-Fi接続 | Wi-Fi connection | `021d6ed0` | 0 + 4 |
+| 56 | Wi-Fi設定 | Wi-Fi settings | `021dba08` | 0 + 4 |
+| - | 友達情報埋め | Fill in friend data (returns 1 only) | `0200ac3c` | main |
+| 38 | クリア時セーブ | Save on clearing the game | `021b5614` | 5 + 6 |
+| - | セーブ初期化 | Save initialisation | `0200aae4` | main |
+| - | セーブ | Save | `0200ab6c` | main |
+| - | ロード | Load | `0200ab28` | main |
+| - | 全カードゲット | Get all cards | `0200abb0` | main |
+| - | カードフラグ | Card flags (returns 0 only) | `0200ac24` | main |
+| - | 言語切り替え | Language switch | `0200aa08` | main |

@@ -52,6 +52,8 @@ project layout, conventions and the toolchain table are in
 **[BUILD.md](BUILD.md)**; the rules for contributors and agents are in
 **[AGENTS.md](AGENTS.md)**.
 
+What each overlay and each part of main does: **[docs/overlays.md](docs/overlays.md)**.
+
 ## How matching works
 
 1. Pick an unmatched function from `config/<ver>/**/symbols.txt`.
