@@ -21404,12 +21404,12 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021dce74	ov004	194	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
 0x021de134	ov004	264	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
 0x021de5fc	ov004	60	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
-0x021dc830	ov004	292	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.8	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
-0x021dca68	ov004	354	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
-0x021dcbf0	ov004	216	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.7	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
-0x021dd648	ov004	2796	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	99.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
-0x021de288	ov004	484	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	88.4	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
-0x021de46c	ov004	400	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	86.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021dc830	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.8	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021dca68	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021dcbf0	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.7	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021dd648	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	99.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021de288	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	88.4	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021de46c	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	86.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
 0x0201f568	main	292	default	factory	shipped	100	n/a		factory-1223-C1	
 0x0201f7f0	main	132	default	factory	shipped	100	n/a		factory-1223-C1	
 0x0201f874	main	224	default	factory	shipped	100	n/a		factory-1223-C1	
