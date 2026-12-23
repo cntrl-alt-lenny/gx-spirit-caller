@@ -21365,3 +21365,13 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020a4b6c	main	2168	default	factory	parked	1.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
 0x020a4b6c	main	2168	legacy	factory	parked	82.3	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
 0x020a4b6c	main	2168	legacy_sp3	factory	parked	7	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
+0x0229f9a4	ov002	2828	sp1p2	unknown	shipped	100	n/a		unknown	
+0x020ac854	main	1100	sp1p2	unknown	shipped	100	n/a		unknown	
+0x020ad688	main	740	sp1p2	unknown	shipped	100	n/a		unknown	
+0x020a7d0c	main	736	sp1p2	unknown	shipped	100	n/a		unknown	
+0x02003400	main	488	sp1p2	unknown	shipped	100	n/a		unknown	
+0x020035e8	main	488	sp1p2	unknown	shipped	100	n/a		unknown	
+0x020054a4	main	76	sp1p2	unknown	shipped	100	n/a		unknown	
+0x021cc27c	ov011	200	sp1p2	unknown	shipped	100	n/a		unknown	
+0x021cc194	ov011	188	sp1p2	unknown	shipped	100	n/a		unknown	
+0x021cd0dc	ov011	180	sp1p2	unknown	shipped	100	n/a		unknown	
