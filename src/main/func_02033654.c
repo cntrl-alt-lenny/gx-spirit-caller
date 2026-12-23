@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02033654 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     counted loop; reload field bound+base each iter; addne accumulator
- *   risk:       strength-reduction of i*0xc to r6 accumulator and per-iter base reload must hold
- *   confidence: med
- */
 /* func_02033654 — count nonzero results over a counted array */
 
 typedef struct {

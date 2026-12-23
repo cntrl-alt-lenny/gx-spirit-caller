@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_021f6704 (ov002, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     dispatch-order inversion (deb28 fallthrough), f12 :2 + bit0/fld5 bitfields
- *   risk:       struct-guessed: verified BYTE-EXACT at ov002 cflags (inverted if puts deb28 inline / d5b80 beq out-of-line exactly as orig). Only f12 (:2 @ bit12) layout to confirm vs real struct.
- *   confidence: high
- */
 /* func_ov002_021f6704: f2.f12 selects one of two helper calls; return 1. cls D.
  * Orig branches the (f12==2) arm OUT of line and falls through the !=2 arm =>
  * write the condition INVERTED so 021deb28 is the fallthrough (dispatch-order

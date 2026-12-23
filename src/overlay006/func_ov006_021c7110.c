@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_021c7110 (ov006, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     :3 bitfield for lsl#29;lsr#29; signed /2 via w/2; 0x80 - w/2 centring; if-assign for g.
- *   risk:       struct-guessed for data_02104f4c.chan (:3 @ bit0) - confirm vs real struct; a plain &7 would emit 'and' not 'lsl;lsr'. Secondary: arg pack order to func_02005088 (sp slots 6,0xc).
- *   confidence: med
- */
 /* func_ov006_021c7110 (ov006, D) - setup that reads a :3 bitfield from a global,
  * picks a glyph id by a flag, measures the string and centres it (128 - w/2),
  * with a signed /2. The lsl#29;lsr#29 pair MUST be a :3 bitfield (a plain &7

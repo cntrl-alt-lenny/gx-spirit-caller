@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203c650 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     reload ctx for +0x78/+0x74; mul by literal 0x3e8; movcc guards via if-return
- *   risk:       reshape-able: arg order into _u32_div_f. Orig sets r0=t (the *1000 product) and r1=h before bl; if mwcc swaps eval order, the two args land reversed -- keep product as first arg / first-evaluated.
- *   confidence: med
- */
 /* func_0203c650: gated cooldown check returning a small status int.
  * If !arg return 0. If halfword[arg+0xb0] bit 0x4000 clear return 1.
  * Else t = arg[+0x78].word[+0x20] * 1000; h = halfword[ arg[+0x74] +0x1c ];

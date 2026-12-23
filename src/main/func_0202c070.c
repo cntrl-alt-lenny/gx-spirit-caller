@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0202c070 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     leaf init: two helper calls, store results, reload global
- *   risk:       global reload after each call must reproduce; arg constants 4/0 and store offsets 0x18/0x1c
- *   confidence: high
- */
 /* func_0202c070: func_0202c1ac(); then store two func_02006c0c results to
  * (*data_0219a93c)->f_18 and ->f_1c, reloading the global each time. */
 

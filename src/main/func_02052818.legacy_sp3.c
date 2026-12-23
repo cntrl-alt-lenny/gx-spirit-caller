@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02052818 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     early-return guard + linear field stores in store-order; sp3
- *   risk:       fields 0x4/0x8 word, 0x1d u8=1, 0x10/0x18 word=0; func_02052334(a0)==2 guard; sp3 routing; r4=p
- *   confidence: med
- */
 /* func_02052818 -> src/main/func_02052818.legacy_sp3.c (mwcc 1.2/sp4: push{r4-r7,lr}+sub sp,#4+pop pc) */
 typedef struct {
     char _pad04[0x4];

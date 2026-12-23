@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020373cc (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     call-forwarding wrapper; nested call result as arg; tail return
- *   risk:       callee-saved caching r4-r7 of a/b/c/d should follow from 6-arg call; arg-eval order of nested call could differ
- *   confidence: high
- */
 /* func_020373cc: forward call. Compute func_02037378(a, -1), then
  * tail into func_02037780(a, that, b, c, d, 1) with d and 1 on stack.
  *

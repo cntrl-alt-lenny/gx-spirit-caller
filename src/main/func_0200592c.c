@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200592c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     straight call sequence + MMIO zero-store block (two bases)
- *   risk:       Scheduling of zero-stores vs +0x1000 bridge may reorder; reg for #0 const.
- *   confidence: med
- */
 /* func_0200592c: shutdown/reset sequence. 11 subsystem teardown calls,
  * then func_0208c8cc(1,0,0), func_0208c8b0(0), then zero a block of
  * display MMIO. r1 reaches 0x4001010 via +0x1000 from the 0x4000010 base;

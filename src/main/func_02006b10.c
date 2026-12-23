@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02006b10 (main, class B) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Stack-struct init + call + movs-guard (saved-result return)
- *   risk:       0x48 buffer treated as opaque; if it is a typed struct, frame size matches but field-driven scheduling unaffected here.
- *   confidence: high
- */
 /* func_02006b10: init a 0x48 stack record, run it against arg, return the
  * result and (if nonzero) finalize.
  *   func_02098388(&buf)

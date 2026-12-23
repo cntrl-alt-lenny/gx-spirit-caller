@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0208016c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     swapped-arg call; BIND-vs-RELOAD (reload u16 f8); if-assign select; fnptr store
- *   risk:       Order of fa-then-f4 stores may reorder; f8 reload depends on narrow-field reload.
- *   confidence: med
- */
 /* func_0208016c: p->f8=(u16)(func_02081988(arg1,p)-1); reload p->f8;
  * sel = p->f8?2:3 (if-assign); p->fa=sel; p->f4=&func_02081b48. */
 

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02036474 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     counted table-scan loop (ldr base,r5<<2), guard chain, one call
- *   risk:       None observed; verified byte-exact. data_0219b344 typed as void*[]; element field offsets 0x6a/0x68 inferred.
- *   confidence: high
- */
 extern int func_0203624c(void *e, int a);
 extern void *data_0219b344[];
 

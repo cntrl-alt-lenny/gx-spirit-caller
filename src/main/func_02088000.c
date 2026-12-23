@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02088000 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     (x<<30)>>31 bit1-extract guard; if+do-while (beq guard then bne loop); 1<<f40 mask; arg held in r4
- *   risk:       Guard ((x<<30)>>31): asymmetric shift won't map to a symmetric :N bitfield; mwcc may emit lsl#30;asr#31 OR optimize the !=0 test to tst/and #2. reshape-able (keep explicit shifts; do NOT use a bitfield here).
- *   confidence: med
- */
 /* func_02088000 (main, class C/D). irq-guarded loop + shifted mask store.
  * r4=arg0 held. Guard: ((s32)([+0x24]<<30))>>31 == 0 -> return (tests bit1).
  * while ([+0x38] != 0) { irq=OS_DisableIrq(); func_020880bc(arg0,1);

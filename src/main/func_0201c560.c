@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0201c560 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Guard return + counted loop with (==a||==b) skip + early-return + tail call
- *   risk:       cmp;cmpne fusion for (i==0x16||i==0x17) and r4=1 hoist depend on mwcc; otherwise structurally tight.
- *   confidence: med
- */
 /* func_0201c560: guarded double-counted scan.
  *   if (func_020097a4(9) != 0) return;
  *   for (i = 0; i < 0x20; i++) {

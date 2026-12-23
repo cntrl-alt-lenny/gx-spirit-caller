@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02063e0c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     field==1 guard (beq) + multi-call tail + bool-normalized returns
- *   risk:       func_02061fa4 declared void (return discarded; r0 reloaded after); callee-saved r4/r5/r6 alloc may shuffle; fC offset guessed
- *   confidence: med
- */
 /* func_02063e0c: if p->fC != 1, return (func_020643d8(p) != 0).
  * Otherwise: call func_02061fa4(p) (result discarded); if
  * func_020628fc(p) == 0 return 0; else return

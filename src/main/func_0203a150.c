@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203a150 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     null guard; ordered stores; short-circuit ||; stmib pair
- *   risk:       two trailing word stores may emit as 2x str instead of stmib; struct offsets guessed
- *   confidence: med
- */
 /* func_0203a150 - clear+flag a record then write two adjacent words via stmib */
 
 typedef struct {

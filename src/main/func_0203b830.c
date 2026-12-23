@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203b830 (main, class B) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guard-returns-constants; bind reloaded half; max(d,0) if-assign
- *   risk:       fb0 must stay bound in one reg across both tsts; movle clamp vs ternary; sub r1,r0 operand order (f04 - f24)
- *   confidence: med
- */
 /* func_0203b830: status dispatch returning small constants, else a
  * clamped halfword difference.
  *   if (!(p->fb0 & 0x8000)) return 8;

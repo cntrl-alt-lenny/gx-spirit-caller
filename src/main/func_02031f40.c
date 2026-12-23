@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02031f40 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     linked-list walk calling one func per node
- *   risk:       loop reg-alloc (r4=next, r5=head) may differ; the cmp on saved next vs reload may flip
- *   confidence: med
- */
 /* func_02031f40: walk a singly-linked list. Head pointer kept in r5
  * across the loop; each iteration caches node->next (offset +0x4) in
  * a callee-saved reg before the call, then advances. The first node
