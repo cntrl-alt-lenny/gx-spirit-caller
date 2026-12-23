@@ -20997,3 +20997,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x022ac67c	ov002	628	default	factory	parked	80.9	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
 0x022ac67c	ov002	628	legacy	factory	parked	8.3	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
 0x022ac67c	ov002	628	legacy_sp3	factory	parked	8.9	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
+0x0208610c	main	552	legacy_sp3	factory	parked	99.9	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
