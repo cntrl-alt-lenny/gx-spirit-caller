@@ -7,7 +7,6 @@ typedef struct Obj {
     u16 flags;
     char tail[18];
 } Obj;
-struct Ov000Curve;
 extern void Fill32(unsigned int value, void *dest, int size_bytes);
 extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short c2);
 extern void func_02001d68(int arg);
@@ -24,11 +23,11 @@ extern int func_0208e0a0(void);
 extern int OS_SPrintf(signed char *, const signed char *, ...);
 extern void func_02094504(int, int, int);
 extern void func_02094550(int *src, int *dst, unsigned int count);
-extern void func_ov000_021abd50(struct Ov000Curve *p, int start, int base, int type, int a, int b, int c, int hi, int margin);
+extern void func_ov000_021abd50(Ov000Curve *p, int start, int base, int type, int a, int b, int c, int hi, int margin);
 extern void func_ov004_021c9fcc(void *rec, int a, int b, int c, int d);
 extern void func_ov004_021ca4f8(void);
 extern void func_ov004_021cb63c(int,int,int);
-extern void func_ov004_021cbf60(void *self);
+extern void func_ov004_021cbf60(int on);
 extern int func_ov004_021d8648(char *self);
 extern struct { u32 first; unsigned int mode:3; unsigned int rest:29; } data_02104f4c;
 extern signed char data_ov004_02209bd4[],data_ov004_02209be8[],data_ov004_02209c00[],data_ov004_02209c14[],data_ov004_02209c2c[],data_ov004_02209c4c[],data_ov004_02209c60[];
@@ -142,7 +141,7 @@ void func_ov004_021cb9e4(void) {
     self->action=-1;
     self->unka0=0;
     self->unk98=2;
-    func_ov000_021abd50((struct Ov000Curve *)self->curves,0xe4,0x22,0x1a,0x9d,0x14,0x14,self->unk98*6,0x14);
+    func_ov000_021abd50(&self->scrollBar,0xe4,0x22,0x1a,0x9d,0x14,0x14,self->unk98*6,0x14);
     self->unk94=0;
     self->slide=0;
 }

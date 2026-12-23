@@ -1,7 +1,6 @@
 #include "game/ov004_core.h"
 
 typedef struct Obj { void *handle; int f4; int f8; int fc; short size; short unused; unsigned short kind; char pad[0x10]; } Obj;
-struct Ov000Curve;
 extern void func_02001d68(int arg);
 extern void *func_02006c0c(void *, int, int);
 extern int func_0201d47c(Obj *o);
@@ -16,9 +15,9 @@ extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short
 extern int func_0201d760(int arg);
 extern int func_0202c0c0(int);
 extern void func_ov004_021d9fc4(int,int,int);
-extern void func_ov004_021da874(void *self);
+extern void func_ov004_021da874(int on);
 extern void func_ov004_021c9fcc(void *rec,int a,int b,int c,int d);
-extern void func_ov000_021abd50(struct Ov000Curve *p,int start,int base,int type,int a,int b,int c,int hi,int margin);
+extern void func_ov000_021abd50(Ov000Curve *p,int start,int base,int type,int a,int b,int c,int hi,int margin);
 extern void Fill32(unsigned int value,void *dest,int size_bytes);
 extern int OS_SPrintf(signed char *buffer,const signed char *format,...);
 extern struct { u32 f0; unsigned mode:3; unsigned rest:29; } data_02104f4c;
@@ -138,5 +137,5 @@ void func_ov004_021da36c(void) {
     self->unka0=i;
     self->unk3c90=i;
     self->choices[0]=i;
-    func_ov000_021abd50((struct Ov000Curve *)self->curves,0xe4,0x22,0x1a,0x9d,0x14,0x14,self->unk98*6,0x14);
+    func_ov000_021abd50(&self->scrollBar,0xe4,0x22,0x1a,0x9d,0x14,0x14,self->unk98*6,0x14);
 }

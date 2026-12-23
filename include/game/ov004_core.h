@@ -3,6 +3,7 @@
 #define GAME_OV004_CORE_H_
 
 #include "types.h"
+#include "ov000_curve.h"
 
 /* Overlay 004 screen state. The first 0x30 bytes are the task node that
  * func_02031d0c releases. A handler runs its entry code once when `entered` is
@@ -109,7 +110,8 @@ typedef struct {
     int unkb4;
     Ov004ListEntry list[5];         /* 0x00b8 */
     Ov004ListEntry drawn[5];        /* 0x0158: what is on screen now */
-    char curves[0x28];              /* 0x01f8 */
+    Ov000Curve scrollBar;           /* 0x01f8 */
+    char pad20c[0x14];
     int unk220;
     int unk224;
     int unk228;
