@@ -12,7 +12,7 @@ struct Row { u32 id:13; u32 lo:1; u32 pad:8; u32 hi:8; u32 top:2; };
 union Packed { struct { u8 player; u8 idx; } b; u16 raw; };
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 int func_ov002_0221e194(struct Self *self) {
  int player = self->player;
  int idx = self->idx;
@@ -31,7 +31,7 @@ int func_ov002_0221e194(struct Self *self) {
  func_ov002_021d90c0(player, idx, mask);
  player = self->player;
  packed = (u8)player | ((u8)self->idx << 8);
- func_ov002_021e276c((void *)player, packed, 6, 0);
+ func_ov002_021e276c(player, packed, 6, 0);
  return 0;
 }
 

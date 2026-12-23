@@ -14,7 +14,7 @@ extern int func_0202e234(int);
 extern void func_ov002_021d6714(int,int,int);
 extern int func_ov002_021de408(int,int);
 extern void func_ov002_021e2550(void *,int,int,int);
-extern void func_ov002_021e276c(void *,int,int,int);
+extern void func_ov002_021e276c(int,int,int,int);
 extern int func_ov002_021e27c0(int,int);
 extern int func_ov002_021e2b1c(int);
 /* Original omits unused argument. */
