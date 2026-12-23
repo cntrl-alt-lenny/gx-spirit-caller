@@ -1,6 +1,6 @@
 typedef struct { unsigned int id : 13; unsigned int rest : 19; } Card;
 typedef struct { unsigned int count; char pad[0x864]; } Count;
-typedef struct { char pad0[0x14]; unsigned int count; char pad1[0x400]; Card cards[1]; char pad2[0x44c]; } Player;
+typedef struct { char pad0[0x14]; unsigned int count; char pad1[0x400]; Card cards[276]; } Player;
 extern Player data_ov002_022cf16c[];
 extern Count data_ov002_022cf180[];
 extern int func_0202eac8(int id);

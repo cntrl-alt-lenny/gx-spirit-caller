@@ -22,7 +22,7 @@ extern int func_0202b8f0(int);
 extern int func_0202b920(int);
 extern int func_0202b950(int);
 extern int func_0202b980(int);
-extern unsigned short func_0202b9b0(int);
+extern int func_0202b9b0(int id);
 extern int func_0202bb20(int);
 extern int func_0202bb78(int);
 extern int func_0202e234(int);

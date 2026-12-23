@@ -17,7 +17,7 @@ struct S02204084 {
 };
 
 extern char data_ov002_022cf16c[];
-extern int func_ov002_021bbc58(int bit, int k);
+extern int func_ov002_021bbc58(int player, int attr);
 extern int func_ov002_021ca698(int a, int b);
 extern int func_ov002_022536e8(unsigned int bit, u16 a, int b);
 

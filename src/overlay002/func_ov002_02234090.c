@@ -5,7 +5,7 @@ extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned 
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
 extern int func_ov002_021b4120(int arg0, int arg1, int arg2);
 extern void func_ov002_021d5b80(int arg0, int arg1, int arg2, int arg3);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern char data_ov002_022cf16c[];
 struct Slot { unsigned id:13; unsigned flag:1; unsigned pad:8; unsigned value:8; unsigned rest:2; char extra[16]; };
 int func_ov002_02234090(unsigned short *self) {
@@ -20,10 +20,10 @@ int func_ov002_02234090(unsigned short *self) {
             if (func_ov002_021b3ecc(p, 11, 0x195b)) {
                 if (v != func_ov002_021b4120(p, 11, 0x195b)) {
                     func_ov002_021d5b80(p, 11, *self, 1);
-                    func_ov002_021e276c((void *)p, *self, 1, 0);
+                    func_ov002_021e276c(p, *self, 1, 0);
                 }
             } else {
-                func_ov002_021e276c((void *)p, *self, 1, (unsigned short)v);
+                func_ov002_021e276c(p, *self, 1, (unsigned short)v);
             }
         }
     }

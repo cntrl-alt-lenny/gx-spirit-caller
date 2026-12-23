@@ -16,7 +16,7 @@ extern void func_ov002_021d87dc(int arg0);
 extern void func_ov002_021df73c(int arg0, int arg1);
 extern void func_ov002_021e2818(int player);
 extern int func_ov002_021e286c(int arg0);
-extern int func_ov002_0226b0d0(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b0d0(int arg0, int arg1, int arg2);
 int func_ov002_02225e54(struct Self *self) {
     switch (data_ov002_022ce288.state) {
     case 0x80:

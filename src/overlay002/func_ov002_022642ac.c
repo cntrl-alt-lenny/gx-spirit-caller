@@ -20,7 +20,7 @@ extern Side data_ov002_022cf16c[2];
 extern struct { char pad[0xd28]; int idx; } data_ov002_022d016c;
 extern int func_ov002_021bb068(int a);
 extern int func_ov002_021bae7c(int a, int b, int c);
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern void func_ov002_021df680(int arg0, int arg1);
 extern void func_ov002_021de41c(int a, int b, int c);
 int func_ov002_022642ac(int a)

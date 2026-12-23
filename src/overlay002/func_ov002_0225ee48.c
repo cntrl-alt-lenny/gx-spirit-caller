@@ -25,8 +25,7 @@ extern int func_ov002_021b3fd8(int,int,int,int);
 extern int func_ov002_021b9bd4(int,int);
 extern int func_ov002_021badb0(S *);
 extern int func_ov002_021bb068(int);
-/* The original supplies only two arguments, versus four in the definition. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021bd85c(int,int);
 extern int func_ov002_021ca5bc(int);
 extern int func_ov002_021d59cc(int,int,int,int,u16);

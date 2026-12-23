@@ -22,6 +22,7 @@ int func_02048880(int result) {
         code = -20;
         break;
     }
+    /* Results above 4 leave type and code unset, as in the original. */
     func_0204931c(type, code - 71000);
     return result;
 }

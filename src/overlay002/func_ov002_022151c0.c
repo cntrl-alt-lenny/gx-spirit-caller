@@ -15,7 +15,7 @@ extern struct Count data_ov002_022cf178[];
 extern struct Index data_ov002_022d0e6c;
 extern void *func_ov002_021c93f0(int player, int kind, int extra);
 extern void func_ov002_021d7b44(int player, void *node, int flag);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern void func_ov002_0226af78(int arg0, int arg1);
 int func_ov002_022151c0(struct Obj *p) {
     struct Node *node;
@@ -29,7 +29,7 @@ int func_ov002_022151c0(struct Obj *p) {
     case 0x7f:
         node = func_ov002_021c93f0(1 - p->side, 11, data_ov002_022d0e6c.index);
         kind = (data_ov002_022d016c.side == p->side) + 6;
-        func_ov002_021e276c((void *)(1 - p->side), p->id, (u16)((kind << 4) | 1), (u16)(node->sub * 2 + node->flag));
+        func_ov002_021e276c((1 - p->side), p->id, (u16)((kind << 4) | 1), (u16)(node->sub * 2 + node->flag));
         func_ov002_021d7b44(1 - p->side, node, 0x81);
         return 0;
     }

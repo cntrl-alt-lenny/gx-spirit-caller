@@ -1,8 +1,7 @@
 typedef unsigned short u16;
 struct Ov002Self { u16 f0; u16 b0:1; u16 rest:15; };
-/* These thunks are called with only r0 and r1 set here. */
-extern int func_ov002_021bbd04();
-extern int func_ov002_02257878();
+extern int func_ov002_021bbd04(int player, int attr);
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021e96a0(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021eb8c8(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021bae7c(int player, int id, int except);

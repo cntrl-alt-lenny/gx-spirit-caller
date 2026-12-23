@@ -18,7 +18,7 @@ extern void func_ov002_021d6434(int,int,int,int,int);
 extern void func_ov002_021df62c(int,int,int);
 extern void func_ov002_021df6d4(int,int);
 extern int func_ov002_021df708(int,int);
-extern void func_ov002_021e276c(void *,int,int,int);
+extern void func_ov002_021e276c(int,int,int,int);
 extern void func_ov002_021e2cd4(int,int);
 extern void func_ov002_021e2d20(int,int,int);
 extern int func_ov002_021e30b4(int,int,int);
@@ -57,7 +57,7 @@ int func_ov002_0225ca60(int a) {
         if(func_ov002_021b3ecc(a,11,0x15ff)) {
             int opponent=1-a;
             if(func_ov002_021b4120(opponent,11,0x15ff)==-1)
-                func_ov002_021e276c((void *)opponent,0x15ff,1,(u16)(G.flag==0));
+                func_ov002_021e276c(opponent,0x15ff,1,(u16)(G.flag==0));
             if(G.flag==0) func_ov002_021d59cc(other,G.slot,0x15ff,1,0);
         }
         {

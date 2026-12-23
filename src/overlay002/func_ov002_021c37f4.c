@@ -4,8 +4,7 @@ extern struct Player data_ov002_022cf16c[];
 extern struct Count data_ov002_022cf178[];
 extern void func_ov002_021b91c4(int *dst, const int *src);
 extern int func_ov002_021b91f8(int *a, int *b);
-/* Original call supplies only the first two arguments of this four-argument thunk. */
-extern int func_ov002_0229cd5c();
+extern void func_ov002_0229cd5c(void *dst, int size);
 int func_ov002_021c37f4(int player, int *value) {
     unsigned int index = 0;
     player &= 1;
@@ -19,7 +18,7 @@ int func_ov002_021c37f4(int player, int *value) {
                         ++index;
                     } while (index < data_ov002_022cf16c[player].count);
                 }
-                func_ov002_0229cd5c((int)&data_ov002_022cf16c[player].slots[data_ov002_022cf178[player].count], 4);
+                func_ov002_0229cd5c(&data_ov002_022cf16c[player].slots[data_ov002_022cf178[player].count], 4);
                 return 1;
             }
             ++index;

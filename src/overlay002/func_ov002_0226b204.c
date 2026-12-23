@@ -16,8 +16,8 @@ typedef struct {
 } state_ov002_0226b204_t;
 
 extern state_ov002_0226b204_t data_ov002_022d016c;
-extern int func_ov002_0226acf8(int p, int x, unsigned int q, int z);
+extern void func_ov002_0226acf8(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
 
-int func_ov002_0226b204(unsigned int arg) {
-    return func_ov002_0226acf8(data_ov002_022d016c.f_cec, 0x14, arg & 0xffffu, 0);
+void func_ov002_0226b204(unsigned int arg) {
+    func_ov002_0226acf8(data_ov002_022d016c.f_cec, 0x14, arg & 0xffffu, 0);
 }

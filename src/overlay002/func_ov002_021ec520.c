@@ -20,10 +20,8 @@ extern char data_ov002_022cf1a4[];
 extern int func_ov002_021bc8c8(int, int, int);
 extern int func_ov002_021bc618(int);
 extern int func_ov002_021bc288(int, int);
-/* Original sets only r0-r1; thunk forwards r3 unchanged. */
-extern int func_ov002_021c8940();
-/* Original sets only r0-r1; thunk forwards r3 unchanged. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c8940(int player, int slot);
+extern int func_ov002_021c84e0(int player, int slot);
 /* This caller passes the integer owner flag in r0. */
 extern int func_ov002_022536e8(int, int, int);
 extern int func_ov002_021ba104(int, int, int);

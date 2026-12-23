@@ -2,7 +2,7 @@
 extern char data_020fe78c[];
 extern int data_0219ef1c;
 extern void func_02041520(void);
-extern int func_02041ca8(char *);
+extern int func_02041ca8(void *);
 extern int func_02041da8(void *);
 extern void func_02041dbc(char *);
 extern int func_02041e18(char *);

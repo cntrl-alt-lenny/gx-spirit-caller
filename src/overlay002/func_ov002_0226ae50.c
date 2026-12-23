@@ -1,4 +1,4 @@
-extern void func_ov002_0226acf8(int r0, int r1, unsigned short r2, unsigned short r3);
+extern void func_ov002_0226acf8(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
 
 void func_ov002_0226ae50(int r0, int r1, int r2) {
     unsigned short flags = 0;

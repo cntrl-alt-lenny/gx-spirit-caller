@@ -8,13 +8,11 @@ extern int func_ov002_021bb068(int id);
 extern int func_ov002_021bb7b0(int arg0);
 extern int func_ov002_021b9ecc(int,int);
 extern int func_ov002_021bd710(int,int);
-/* These definitions say void, but this original caller tests the returned r0. */
 extern int func_ov002_021b3014(int arg0,int arg1,int arg2);
 extern int func_ov002_021b30ac(int arg0,int arg1,int arg2);
 extern int func_ov002_021bbf50(int arg0);
 extern int func_ov002_021bae7c(int player,int id,int except);
-/* Original supplies only r0-r1, rather than the definition's four arguments. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 void func_ov002_021fdd9c(struct State *s) {
     int player, slot, minimum, offset;
     unsigned char *row;

@@ -8,7 +8,7 @@ typedef struct { unsigned int lo : 13; unsigned int rest : 19; } Bits;
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 /* This caller sets only r0 and r1; the callee definition takes four arguments. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
 int func_ov002_021f2138(Card021c1e44 *self, int player, int slot) {
     int side;

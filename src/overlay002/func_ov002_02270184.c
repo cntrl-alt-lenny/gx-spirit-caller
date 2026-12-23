@@ -21,8 +21,7 @@ extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_021bc72c(int a0,int a1,int a2);
 extern int func_ov002_021bc8c8(int self,int player,int slot);
 extern int func_ov002_021c8470(int a,int b);
-/* This caller supplies only two arguments to the four-parameter thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021c93cc(int a,int b,int bit);
 int func_ov002_02270184(int player,int index,int offset) {
  int slot=index+offset;

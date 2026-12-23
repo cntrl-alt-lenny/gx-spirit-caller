@@ -4,7 +4,7 @@ struct Node;
 struct state { char pad[0x5a8]; int state; };
 struct row { unsigned int id:13; unsigned int bit:1; unsigned int pad:8; unsigned int hi:8; unsigned int rest:2; };
 extern struct state data_ov002_022ce288;
-extern unsigned short func_0202b9b0(unsigned short key);
+extern int func_0202b9b0(int id);
 extern int func_0202e2c8(int unused0);
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021af9d0(int a, int b, int c, int d);

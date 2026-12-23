@@ -16,7 +16,7 @@ extern void func_0206b048(struct P *p,int ch,int *counter);
 extern void func_0206afec(unsigned char **a0,int a1,int *a2);
 extern void func_0206b06c(char **pdst,char *src,int *padv);
 extern void func_0206afb8(int *a0,int a1,int a2,int *a3);
-extern int func_02054cf8(int unused0,int unused1,int unused2,int unused3);
+extern int func_02054cf8(int sock, const void *buf, int len, int flags);
 extern int func_020453e8(int a);
 extern void *__memcpy(void *dst,const void *src,unsigned long n);
 int func_0206ab88(struct S *p,char *a,char *b,u32 flags,int extra) {
@@ -50,7 +50,7 @@ int func_0206ab88(struct S *p,char *a,char *b,u32 flags,int extra) {
  if(p->flags & 0x80) func_0206afec(&cur,extra,&size);
  len = (((unsigned short)size >> 8)&0xff) | (((unsigned short)size << 8)&0xff00);
  __memcpy(buffer,&len,2);
- if(func_02054cf8(p->socket,(int)buffer,size,0) <= 0) { func_0206aa68(p); return 3; }
+ if(func_02054cf8(p->socket,buffer,size,0) <= 0) { func_0206aa68(p); return 3; }
  p->state = 3;
  p->f5c8 = 0;
  if(p->mem == 0) {

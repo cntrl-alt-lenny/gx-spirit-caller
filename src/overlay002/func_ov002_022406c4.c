@@ -15,7 +15,7 @@ extern void func_ov002_0225935c(int, int, int);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_0223dcc0(struct Self *, int, int);
 extern int func_ov002_021ae514(int, int, int, int, int, u32);
-extern int func_ov002_0226b0d0(int, int, int);
+extern void func_ov002_0226b0d0(int, int, int);
 int func_ov002_022406c4(struct Self *self, int arg1) {
     if (data_ov002_022cd744[self->side] == 1) {
         func_ov002_0228df3c(self, arg1, 0x10d3);

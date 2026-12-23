@@ -20,7 +20,7 @@ struct D2 {
 
 extern struct D1 data_ov002_022ce288;
 extern struct D2 data_ov002_022d0e6c;
-extern int func_ov002_0226b194(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b194(int arg0, int arg1, int arg2);
 extern void func_ov002_0223de04(struct S *self, int arg1, int arg2, int arg3);
 
 int func_ov002_02244a74(struct S *self) {
