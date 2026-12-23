@@ -13,7 +13,7 @@ extern int func_02022234(unsigned int idx, unsigned int v);
 extern int func_0202bb20(int a);
 extern int Ov008_Rand(void);
 /* The division routine returns quotient in the low word, remainder in the high word. */
-extern long long func_020b3870(int numerator, int denominator);
+extern long long _s32_div_f(int numerator, int denominator);
 void func_ov008_021af71c(u16 *out, int arg) {
     int normal[60], rare[60];
     int row = func_ov008_021aedfc(arg);
@@ -42,9 +42,9 @@ void func_ov008_021af71c(u16 *out, int arg) {
                 choose = 1;
                 p->flags.raw &= ~(3 << (mode * 2));
             }
-            if (choose) out[i] = rare[(int)(func_020b3870(Ov008_Rand(), nr) >> 32)];
+            if (choose) out[i] = rare[(int)(_s32_div_f(Ov008_Rand(), nr) >> 32)];
             else {
-                out[i] = normal[(int)(func_020b3870(Ov008_Rand(), nn) >> 32)];
+                out[i] = normal[(int)(_s32_div_f(Ov008_Rand(), nn) >> 32)];
                 if (func_0202bb20(out[i])) {
                     p->flags.raw &= ~(3 << (mode * 2));
                     counter++;
@@ -63,14 +63,14 @@ void func_ov008_021af71c(u16 *out, int arg) {
                 }
             } else p->flags.bits.low = 0;
             if (choose) {
-                out[i] = rare[(int)(func_020b3870(Ov008_Rand(), nr) >> 32)];
+                out[i] = rare[(int)(_s32_div_f(Ov008_Rand(), nr) >> 32)];
                 break;
             }
         case 0:
         case 1:
         case 2:
             do {
-                out[i] = normal[(int)(func_020b3870(Ov008_Rand(), nn) >> 32)];
+                out[i] = normal[(int)(_s32_div_f(Ov008_Rand(), nn) >> 32)];
                 for (j = 0; j < i; j++) {
                     if (out[i] == out[j]) break;
                 }

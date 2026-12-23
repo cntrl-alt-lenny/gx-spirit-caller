@@ -29,7 +29,7 @@ extern int func_ov006_021cb0d8(int *dst,int *src,int v);
 extern int func_ov006_021cb14c(void *obj,int value);
 extern int func_ov006_021cb158(int *p,int bank,int ch,int x,int y);
 /* Division helper returns quotient in r0 and remainder in r1. */
-extern long long func_020b3870(int numerator,int denominator);
+extern long long _s32_div_f(int numerator,int denominator);
 typedef struct {
     int unused;
     int text[16];
@@ -135,7 +135,7 @@ int func_ov006_021c82ac(Menu *p) {
                         divisor=1000;
                         for(digit=0;digit<4;digit++) {
                             if(number>=divisor || (number==0 && divisor==1)) {
-                                func_ov006_021cb158(renderer,2,(int)func_020b3870((int)(func_020b3870(number,divisor*10)>>32),divisor),digitX,digitY);
+                                func_ov006_021cb158(renderer,2,(int)_s32_div_f((int)(_s32_div_f(number,divisor*10)>>32),divisor),digitX,digitY);
                             }
                             divisor/=10;
                             digitX+=4;

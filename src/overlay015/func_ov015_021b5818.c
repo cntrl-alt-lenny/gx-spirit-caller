@@ -10,7 +10,7 @@ extern int func_0207f05c(State *,void *,u16);
  * calls in func_ov015_021b52c4 do not pass it. */
 extern int func_ov015_021b405c(void *rng,char **dst,char *entries);
 extern int func_ov015_021b2924(Widget *self,void *rngArg,int arg2);
-extern int func_020b3870(int,int);
+extern int _s32_div_f(int,int);
 extern void func_0208c884(u16 *a0,int a1);
 extern char data_ov015_021b5e44[];
 extern char data_ov015_021b5e54[];
@@ -43,7 +43,7 @@ int func_ov015_021b5818(void) {
  }
  *(int *)(s+0xc)-=0x1000;
  if(*(int *)(s+0xc)<0) *(int *)(s+0xc)=0;
- level=-16-func_020b3870(-(*(int *)(s+0xc)<<4),*(int *)(s+8));
+ level=-16-_s32_div_f(-(*(int *)(s+0xc)<<4),*(int *)(s+8));
  func_0208c884((u16 *)0x0400006c,level);
  func_0208c884((u16 *)0x0400106c,level);
  if(*(int *)(s+0xc)==0) {

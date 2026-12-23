@@ -6,7 +6,7 @@ struct State {
     unsigned : 12;
 };
 extern struct State data_ov000_021c7588[];
-extern int func_020b3870(int, int);
+extern int _s32_div_f(int, int);
 extern void func_ov000_021ab8f8(void);
 void func_ov000_021ab740(int a, int b) {
     unsigned address = (unsigned)data_ov000_021c7588;
@@ -14,7 +14,7 @@ void func_ov000_021ab740(int a, int b) {
     ((struct State *)address)->low = 0xff;
     ((struct State *)address)->zero = 1;
     ((struct State *)address)->mode = a;
-    result = func_020b3870((b >> 1) + 0xff, b);
+    result = _s32_div_f((b >> 1) + 0xff, b);
     ((struct State *)address)->value = result;
     func_ov000_021ab8f8();
 }

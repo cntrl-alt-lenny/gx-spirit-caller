@@ -16,7 +16,7 @@ extern int func_0202e234(int);
 extern int func_0202e2c8(int);
 extern int func_0202e2f8(int);
 /* Division helper returns quotient in r0 and remainder in r1. */
-extern long long func_020b3870(int, int);
+extern long long _s32_div_f(int, int);
 extern int func_020a991c(void);
 extern void func_020a9950(void *);
 void func_02011c6c(Deck *d, void *seed) {
@@ -49,7 +49,7 @@ void func_02011c6c(Deck *d, void *seed) {
   int equivalent;
   index=(func_020a991c()*n)/32768;
   for(;;) {
-   card=pool[index]; index=(int)(func_020b3870(index+1,n)>>32);
+   card=pool[index]; index=(int)(_s32_div_f(index+1,n)>>32);
    copies=0;
    length=d->count;
    for(j=0;j<length;j++) copies+=(card==d->cards[j]);
@@ -79,7 +79,7 @@ void func_02011c6c(Deck *d, void *seed) {
   int copies;
   index=(func_020a991c()*n)/32768;
   for(k=0;k<n;k++) {
-   card=pool[index]; index=(int)(func_020b3870(index+1,n)>>32);
+   card=pool[index]; index=(int)(_s32_div_f(index+1,n)>>32);
    copies=0;
    for(j=0;j<d->count;j++) copies+=(card==d->cards[j]);
    for(j=0;j<d->extraCount;j++) copies+=(card==d->extra[j]);

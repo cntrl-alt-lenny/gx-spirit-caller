@@ -9,7 +9,7 @@
         .extern func_020216b0
         .extern func_0202bb20
         .extern OS_SPrintf
-        .extern func_020b3870
+        .extern _s32_div_f
         .extern func_ov006_021b6d1c
         .extern func_ov006_021b6f50
         .extern func_ov006_021be5b8
@@ -74,7 +74,7 @@ func_ov006_021bc0cc:
     ldr r1, [sp]
     add r0, r2, r0
     mla r6, r9, r0, r7
-    bl func_020b3870
+    bl _s32_div_f
     ldr r3, [r5, #0x20]
     mla r8, r9, r1, r7
     mov r3, r3, lsl #0x1f

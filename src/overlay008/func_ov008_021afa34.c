@@ -55,7 +55,7 @@ extern int func_0207fd28(void *, int);
 extern void func_0208e2f4(volatile u16 *reg, int mask, int value);
 extern void func_020944a4(int, int, int);
 extern void func_02094504(int value, void *dest, u32 size);
-extern int func_020b3870(int a, int b);
+extern int _s32_div_f(int a, int b);
 extern int func_ov008_021aa540(int idx);
 extern int func_ov008_021aa578(int, int, int, int);
 extern void func_ov008_021ab484(int, int, int, int, int, int, int, int);
@@ -122,7 +122,7 @@ void func_ov008_021afc2c(int index) {
     int base;
     int row;
     if (count > 3) count = 3;
-    step = func_020b3870(0x8a, count * 2);
+    step = _s32_div_f(0x8a, count * 2);
     base = 0x15;
     row = data_ov008_021b2de4.choice;
     base += index * (step * 2);
@@ -185,7 +185,7 @@ void func_ov008_021afec8(void) {
     int step;
     struct { unsigned int attr; unsigned short tile, pad; } sprite;
     if (count > 3) count = 3;
-    step = func_020b3870(0x8a, count * 2);
+    step = _s32_div_f(0x8a, count * 2);
     for (i = 0; i < (int)count; i++) {
         int pos = data_ov008_021b2de4.first % 5 + i;
         int tile;

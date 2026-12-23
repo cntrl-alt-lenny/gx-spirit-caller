@@ -11,7 +11,7 @@ struct S575;
 typedef struct { unsigned dirty:1, selected:1, rest:30; } Flags;
 extern char data_ov015_021b5e28[];
 extern char data_ov015_021b5e44[];
-extern long long func_020b3870(int, int); /* quotient r0, remainder r1 */
+extern long long _s32_div_f(int, int); /* quotient r0, remainder r1 */
 extern void func_ov005_021abb00(State *p);
 extern int func_ov015_021b2630(Widget *self, void *rng, char **dst);
 extern int Ov015_UpdateScrollTarget(void *o);
@@ -46,7 +46,7 @@ int func_ov015_021b405c(void *rng, char **dst) {
   else if (*(int *)((char *)O+0x54)==0) {
    height=func_ov005_021ac9c8(O); /* Original supplies a pointer to this void-parameter callee. */
    if (height>0) {
-    rem=(int)(func_020b3870(target,height)>>32);
+    rem=(int)(_s32_div_f(target,height)>>32);
     if (rem >= (height>>1)) { target+=height; F->dirty=1; target-=rem; }
     else if (rem>0) { target-=rem; F->dirty=1; }
     func_ov015_021b23f4(W,target);

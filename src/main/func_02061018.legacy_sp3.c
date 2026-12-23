@@ -3,7 +3,7 @@ extern int func_020aaddc(const char *s);
 extern int func_02061290(char *s);
 extern int func_020a991c(void);
 extern int func_020a6d48(int x);
-extern long long func_020b3870(int a, int b);
+extern long long _s32_div_f(int a, int b);
 
 char *func_02061018(char *dst, char *src) {
     int i;
@@ -25,8 +25,8 @@ char *func_02061018(char *dst, char *src) {
             if (i == 1 || i == 14) prev = src[i];
             else prev = src[i - 1];
             cur = (unsigned char)src[i];
-            a = func_020b3870(i + cur, len);
-            b = func_020b3870(prev * step, len);
+            a = _s32_div_f(i + cur, len);
+            b = _s32_div_f(prev * step, len);
             prev = data_021013f8[(int)(a >> 32)];
             cur = (prev + i * cur) % 32;
             prev = data_021013f8[(int)(b >> 32)];

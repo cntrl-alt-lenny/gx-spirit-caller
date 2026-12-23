@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_020b3870
+        .extern _s32_div_f
         .global func_0200bd90
         .arm
 func_0200bd90:
@@ -17,7 +17,7 @@ func_0200bd90:
     ldrh r1, [r4, #0x4]
     mov r6, r3
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldrh r0, [r4, #0x6]
     ldr r2, [r5, #0x4]
     add r0, r0, r1
@@ -26,7 +26,7 @@ func_0200bd90:
     ldrh r0, [r4, #0x8]
     ldrh r1, [r4, #0xa]
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldrh r0, [r4, #0xc]
     ldr r2, [r5, #0x4]
     add r0, r0, r1
@@ -35,7 +35,7 @@ func_0200bd90:
     ldrh r0, [r4, #0xe]
     ldrh r1, [r4, #0x10]
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldrh r0, [r4, #0x12]
     ldr r2, [r5, #0x4]
     add r0, r0, r1
@@ -44,7 +44,7 @@ func_0200bd90:
     ldrh r0, [r4, #0x14]
     ldrh r1, [r4, #0x16]
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldr r2, [r5, #0x8]
     ldrh r0, [r4, #0x18]
     add r0, r0, r1
@@ -53,7 +53,7 @@ func_0200bd90:
     ldrh r0, [r4, #0x1a]
     ldrh r1, [r4, #0x1c]
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldr r2, [r5, #0x8]
     ldrh r0, [r4, #0x1e]
     add r0, r0, r1
@@ -62,7 +62,7 @@ func_0200bd90:
     ldrh r0, [r4, #0x20]
     ldrh r1, [r4, #0x22]
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldr r2, [r5, #0x8]
     ldrh r0, [r4, #0x24]
     add r0, r0, r1
@@ -71,7 +71,7 @@ func_0200bd90:
     ldrh r0, [r4, #0x26]
     ldrh r1, [r4, #0x28]
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldrh r0, [r4, #0x2a]
     ldr r2, [r5, #0xc]
     add r0, r0, r1
@@ -80,7 +80,7 @@ func_0200bd90:
     ldrh r0, [r4, #0x2c]
     ldrh r1, [r4, #0x2e]
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldrh r0, [r4, #0x30]
     ldr r2, [r5, #0xc]
     add r0, r0, r1
@@ -89,7 +89,7 @@ func_0200bd90:
     ldrh r0, [r4, #0x32]
     ldrh r1, [r4, #0x34]
     mul r0, r7, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldrh r0, [r4, #0x36]
     ldr r2, [r5, #0xc]
     add r0, r0, r1

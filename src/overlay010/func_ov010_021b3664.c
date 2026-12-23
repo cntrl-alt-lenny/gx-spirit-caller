@@ -4,7 +4,7 @@
 extern int func_0207e3bc(int a, int b);
 extern void func_0207fd60(void *a, int b, int c);
 extern void func_0207fce0(void *a, int b);
-extern int func_020b3870(int a, int b);
+extern int _s32_div_f(int a, int b);
 void func_ov010_021b3664(void *arg0, int arg1, int arg2) {
     char *p = arg0;
     func_0207fd60(arg0, func_0207e3bc(arg1, 0), arg2);
@@ -18,5 +18,5 @@ void func_ov010_021b3664(void *arg0, int arg1, int arg2) {
     *(short *)(p + 88) = 256;
     *(short *)(p + 90) = 192;
     *(int *)(p + 96) = 0;
-    *(int *)(p + 100) = func_020b3870(192, *(short *)(p + 108)) - 1;
+    *(int *)(p + 100) = _s32_div_f(192, *(short *)(p + 108)) - 1;
 }

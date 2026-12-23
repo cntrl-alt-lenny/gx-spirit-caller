@@ -16,7 +16,7 @@
         .extern func_020117ac
         .extern func_02034784
         .extern func_0207f05c
-        .extern func_020b3870
+        .extern _s32_div_f
         .extern func_ov002_022b2660
         .global func_ov002_022b26fc
         .arm
@@ -381,7 +381,7 @@ func_ov002_022b26fc:
     ldr r1, [sl, #0x24]
     mov r1, r1, lsl #0x4
     sub r1, r1, #0x68
-    bl func_020b3870
+    bl _s32_div_f
     add r1, r0, #0x20
     ldr r2, [sp, #0xc]
     ldr r0, _LIT5

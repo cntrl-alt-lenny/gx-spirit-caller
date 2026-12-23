@@ -4,7 +4,7 @@ extern unsigned short func_ov006_021b6d00(char *base, int idx, int flag);
 extern int func_ov006_021cb0d8(int *dst, int *src, int v);
 extern int func_ov006_021cb158(int *dst, int kind, int digit, int x, int y);
 /* Signed division returns the quotient in r0 and the remainder in r1. */
-extern long long func_020b3870(int numerator, int denominator);
+extern long long _s32_div_f(int numerator, int denominator);
 extern int data_ov006_0225e138[];
 extern char data_ov006_0224f448[];
 typedef struct { short x, y; } Position;
@@ -46,9 +46,9 @@ int func_ov006_021c0dc8(int *arg) {
         for (div = 10000, n = 0; n < 5; div /= 10, xsmall += 4, xlarge += 7, n++) {
             if (value >= div || (value == 0 && div == 1)) {
                 if (special && value >= 100)
-                    func_ov006_021cb158(dst, 2, (int)func_020b3870((int)(func_020b3870(value, div * 10) >> 32), div), xsmall, y + 1);
+                    func_ov006_021cb158(dst, 2, (int)_s32_div_f((int)(_s32_div_f(value, div * 10) >> 32), div), xsmall, y + 1);
                 else
-                    func_ov006_021cb158(dst, 0, (int)func_020b3870((int)(func_020b3870(value, div * 10) >> 32), div), xlarge, y);
+                    func_ov006_021cb158(dst, 0, (int)_s32_div_f((int)(_s32_div_f(value, div * 10) >> 32), div), xlarge, y);
             }
         }
         if (special) {
@@ -61,7 +61,7 @@ int func_ov006_021c0dc8(int *arg) {
             actual = func_ov006_021b6d00(data_ov006_0224f448, i, 1);
             for (div = 10000, n = 0; n < 5; div /= 10, n++) {
                 if (actual >= div || (actual == 0 && div == 1))
-                    func_ov006_021cb158(dst, 2, (int)func_020b3870((int)(func_020b3870(actual, div * 10) >> 32), div), x + offset + n * 4, y);
+                    func_ov006_021cb158(dst, 2, (int)_s32_div_f((int)(_s32_div_f(actual, div * 10) >> 32), div), x + offset + n * 4, y);
             }
             func_ov006_021cb158(dst, 2, 14, x + offset + 21, y);
         }

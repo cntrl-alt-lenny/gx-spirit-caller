@@ -11,7 +11,7 @@ extern int func_0207ec28(void *p);
 /* This caller passes dt in r1 in addition to the C definition's p. */
 extern int func_0207fd28(void *p, int dt);
 extern int func_0207f934(void *out, unsigned short count, void *cell, void *matrix, int *pos, int a, int b);
-extern int func_020b3870(int a,int b);
+extern int _s32_div_f(int a,int b);
 extern void func_ov010_021b3a14(void *p,int v);
 int func_ov010_021b3774(struct S *p,int dt,void *anim,struct Entry **out) {
  int count = func_0207ec28(anim);
@@ -43,7 +43,7 @@ int func_ov010_021b3774(struct S *p,int dt,void *anim,struct Entry **out) {
    if(func_02006194()) {
     func_02006110(&x,&y);
     if(x>=p->x && x<=p->right && y>=p->y && y<=p->bottom)
-     func_ov010_021b3a14(p,func_020b3870(y-p->y,p->height));
+     func_ov010_021b3a14(p,_s32_div_f(y-p->y,p->height));
     p->state=4;
    } else p->state=1;
   } else p->state=1;

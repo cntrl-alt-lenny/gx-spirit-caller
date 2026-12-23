@@ -9,12 +9,12 @@ extern void func_02006110(int *out_a, int *out_b);
 extern void func_0200612c(int *out_a, int *out_b);
 extern unsigned int func_02006164(void);
 extern unsigned int func_02006194(void);
-extern int func_020b3870(int a, int b);
+extern int _s32_div_f(int a, int b);
 extern void func_ov002_022afb8c(struct F022afb8c_Self *self, int n);
 extern int func_ov002_022afc0c(struct F022afb8c_Self *self, int x, int y);
 static inline int position(struct F022afb8c_Self *s) {
     if (s->f14 == 3) return s->f18;
-    return func_020b3870((s->f34 - s->f30) * (s->f3c - s->f40) + (s->f44 - s->f40) / 2, s->f44 - s->f40);
+    return _s32_div_f((s->f34 - s->f30) * (s->f3c - s->f40) + (s->f44 - s->f40) / 2, s->f44 - s->f40);
 }
 int func_ov002_022afcf0(struct F022afb8c_Self *s) {
     int x, y;

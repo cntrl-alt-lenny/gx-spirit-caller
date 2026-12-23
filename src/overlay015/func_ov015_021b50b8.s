@@ -10,7 +10,7 @@
         .extern func_0207f05c
         .extern func_0208c884
         .extern func_0208c940
-        .extern func_020b3870
+        .extern _s32_div_f
         .extern func_ov015_021b2924
         .extern func_ov015_021b405c
         .global func_ov015_021b50b8
@@ -114,7 +114,7 @@ func_ov015_021b50b8:
     ldr r0, [r5, #0xc]
     mov r0, r0, lsl #0x4
     rsb r0, r0, #0x0
-    bl func_020b3870
+    bl _s32_div_f
     mov r4, r0
     ldr r0, _LIT4
     mov r1, r4

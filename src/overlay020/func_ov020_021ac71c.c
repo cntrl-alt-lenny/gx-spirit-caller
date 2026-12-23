@@ -44,7 +44,7 @@ extern int func_0207f05c(State *s, void *p, u16 count);
 extern int func_0207fd28(void *p, int unused1);
 extern int func_020a991c(void);
 /* Division returns quotient in r0 and remainder in r1. */
-extern long long func_020b3870(int numerator, int denominator);
+extern long long _s32_div_f(int numerator, int denominator);
 extern int func_ov020_021aa7ac(int rx, int ry, int w, int h);
 extern int func_ov020_021aa80c(void);
 extern void func_ov020_021aaa80(int index);
@@ -254,10 +254,10 @@ int func_ov020_021ac71c(void) {
         break;
     }
     case 6: {
-        int old = func_020b3870(q->remaining << 4, q->limit);
+        int old = _s32_div_f(q->remaining << 4, q->limit);
         int now;
         q->remaining -= 0x1000;
-        now = func_020b3870(q->remaining << 4, q->limit);
+        now = _s32_div_f(q->remaining << 4, q->limit);
         if (now < 5) q->ticking = 1;
         if (old != now && q->ticking == 1) func_02037208(0x96, -1, 0, 1);
         if (q->remaining < 0) q->advance = 1;
@@ -342,10 +342,10 @@ int func_ov020_021ac71c(void) {
             q->timer -= 0x1000;
         } else {
             int timer, old, now;
-            old = (int)func_020b3870(q->timer * 20, q->duration) - 10;
+            old = (int)_s32_div_f(q->timer * 20, q->duration) - 10;
             timer = q->timer - 0x1000;
             q->timer = timer;
-            now = (int)func_020b3870(timer * 20, q->duration) - 10;
+            now = (int)_s32_div_f(timer * 20, q->duration) - 10;
             if (timer < 0) {
                 counts[1] += func_ov020_021ab5c4(9, &q->screens[1], (Entry **)&out[1]);
                 q->advance = 1;
@@ -415,8 +415,8 @@ int func_ov020_021ac71c(void) {
             if (q->sizes[q->round - 1] != 0) {
                 int round = q->round - 1;
                 for (i = 0; i < 100; i++) {
-                    int a = func_020b3870(func_020a991c(), q->sizes[q->round - 1]) >> 32;
-                    int b = func_020b3870(func_020a991c(), q->sizes[q->round - 1]) >> 32;
+                    int a = _s32_div_f(func_020a991c(), q->sizes[q->round - 1]) >> 32;
+                    int b = _s32_div_f(func_020a991c(), q->sizes[q->round - 1]) >> 32;
                     u16 tmp = q->answers[round][a];
                     q->answers[round][a] = q->answers[round][b];
                     q->answers[round][b] = tmp;

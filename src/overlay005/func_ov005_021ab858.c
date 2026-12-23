@@ -13,7 +13,7 @@ typedef struct {
 extern u16 func_0207ec28(State *s);
 extern void func_02006110(int *out_a,int *out_b);
 extern unsigned int func_02006164(void);
-extern long long func_020b3870(int,int);
+extern long long _s32_div_f(int,int);
 extern u16 func_0207f934(void *,u16,void *,void *,Vec *,u16,int);
 int func_ov005_021ab858(Obj *p,int step,State *s,char **out) {
  int available=func_0207ec28(s);
@@ -23,7 +23,7 @@ int func_ov005_021ab858(Obj *p,int step,State *s,char **out) {
   switch(p->mode) { case 1: delta=-16; break; case 2: delta=16; break; }
   p->remaining-=step;
   if(p->remaining<0) p->remaining=0;
-  p->pos=p->base+(int)func_020b3870(delta*(p->duration-p->remaining),p->duration);
+  p->pos=p->base+(int)_s32_div_f(delta*(p->duration-p->remaining),p->duration);
   if(p->remaining==0) {
    p->duration=0; p->mode=0; p->pos=p->base+delta;
    if(p->done) p->done();

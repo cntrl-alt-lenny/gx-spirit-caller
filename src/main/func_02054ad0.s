@@ -4,7 +4,7 @@
 
         .text
         .extern func_02054b1c
-        .extern func_020b3870
+        .extern _s32_div_f
         .global func_02054ad0
         .arm
 func_02054ad0:
@@ -16,7 +16,7 @@ func_02054ad0:
     ldmeqia sp!, {r4, r5, pc}
     bl func_02054b1c
     mov r1, r4
-    bl func_020b3870
+    bl _s32_div_f
     add r0, r1, r5
     add sp, sp, #0x4
     ldmia sp!, {r4, r5, pc}

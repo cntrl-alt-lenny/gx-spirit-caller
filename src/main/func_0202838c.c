@@ -16,7 +16,7 @@ typedef struct {
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 extern int func_0202813c(Obj *o, int a, int b, int c);
-extern int func_020b3870(int numerator, int denominator);
+extern int _s32_div_f(int numerator, int denominator);
 int func_0202838c(Obj *o) {
     int destination, size;
     unsigned short *out;
@@ -61,9 +61,9 @@ int func_0202838c(Obj *o) {
             gg = g * scale / 16;
             bb = b * scale / 16;
         }
-        r = func_020b3870(rr * phase + r * other, half);
-        b = func_020b3870(bb * phase + b * other, half);
-        g = func_020b3870(gg * phase + g * other, half);
+        r = _s32_div_f(rr * phase + r * other, half);
+        b = _s32_div_f(bb * phase + b * other, half);
+        g = _s32_div_f(gg * phase + g * other, half);
         out[i] = (r & 31) | ((unsigned short)((b & 31) << 10) | ((g & 31) << 5));
         i++;
       } while (i < count);

@@ -4,7 +4,7 @@
  * shared text metrics.) */
 extern int func_ov005_021ac9c8(int);
 extern int func_ov005_021ab108(int, int);
-extern long long func_020b3870(int, int);  /* signed divmod: quotient r0, remainder r1 */
+extern long long _s32_div_f(int, int);  /* signed divmod: quotient r0, remainder r1 */
 extern char data_ov015_021b5e28[];
 int func_ov015_021b36c4(void) {
     int n = func_ov005_021ac9c8(*(int *)(data_ov015_021b5e28 + 0x894));
@@ -13,6 +13,6 @@ int func_ov015_021b36c4(void) {
     if (w < 0)
         w = 0;
     else
-        w += n - (int)(func_020b3870(w, n) >> 32);  /* n - (w % n) */
+        w += n - (int)(_s32_div_f(w, n) >> 32);  /* n - (w % n) */
     return w;
 }

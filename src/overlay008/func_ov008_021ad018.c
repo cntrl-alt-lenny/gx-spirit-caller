@@ -24,7 +24,7 @@ extern void func_ov008_021acd04(int x);
 extern void func_ov008_021acdd0(int x);
 extern void func_ov008_021aceac(void);
 extern void func_ov008_021acfa0(void);
-extern int func_020b3870(int a, int b);
+extern int _s32_div_f(int a, int b);
 extern int func_02037208(int a0, int r1, int r2, int r3);
 extern int func_ov008_021b1ee0(void);
 void func_ov008_021ad018(void) {
@@ -86,7 +86,7 @@ void func_ov008_021ad018(void) {
     }
     count = data_ov008_021b2c80[45];
     if ((unsigned int)count > 6) count = 6;
-    step = func_020b3870(240, count * 2);
+    step = _s32_div_f(240, count * 2);
     end = step + 8;
     end += step * count * 2;
     end -= 16;

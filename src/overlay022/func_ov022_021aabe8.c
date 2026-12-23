@@ -13,7 +13,7 @@ extern const Record data_ov022_021ab8e4[];
 extern const u16 data_ov022_021ab8a8[];
 extern void func_0208c940(void);
 extern void func_0208c884(u16 *, int);
-extern int func_020b3870(int, int);
+extern int _s32_div_f(int, int);
 
 static inline u32 getLanguage(void) {
     return ((Settings *)&data_02104f4c[1])->language;
@@ -36,7 +36,7 @@ int func_ov022_021aabe8(void) {
     *(volatile u32 *)0x04001000 |= 0x10000;
     data_ov022_021abaa0.b -= 0x1000;
     if (data_ov022_021abaa0.b < 0) state->timer = 0;
-    blend = func_020b3870(-(state->timer << 4), state->duration);
+    blend = _s32_div_f(-(state->timer << 4), state->duration);
     func_0208c884((u16 *)0x0400006c, blend);
     func_0208c884((u16 *)0x0400106c, blend);
     if (state->timer == 0) {

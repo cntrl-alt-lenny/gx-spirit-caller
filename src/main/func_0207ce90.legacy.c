@@ -1,6 +1,6 @@
 extern unsigned char data_021a08bc;
 extern unsigned char data_021a08c0[];
-extern int func_020b3870(int num, int den);
+extern int _s32_div_f(int num, int den);
 
 int func_0207ce90(void) {
     int sum = 0;
@@ -15,7 +15,7 @@ int func_0207ce90(void) {
         for (i = 0; i < count; i++) {
             sum += data_021a08c0[i];
         }
-        sum = func_020b3870(sum, count);
+        sum = _s32_div_f(sum, count);
     }
     return sum & 0xff;
 }

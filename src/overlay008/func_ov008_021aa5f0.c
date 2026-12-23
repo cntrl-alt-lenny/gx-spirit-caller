@@ -1,6 +1,6 @@
 extern int func_0202b6e4(int val, int *out, int max);
 extern int func_0202bb20(int a);
-extern int func_020b3870(int numerator, int denominator);
+extern int _s32_div_f(int numerator, int denominator);
 typedef struct {
     char pad0[0x10];
     unsigned short id;
@@ -29,7 +29,7 @@ void func_ov008_021aa5f0(void) {
             if (func_0202bb20(list[j]) != 0) n++;
             j++;
         }
-        p->percent = j == 0 ? 0 : func_020b3870(n * 100, j);
+        p->percent = j == 0 ? 0 : _s32_div_f(n * 100, j);
         i++;
         p++;
     } while (i < data_ov008_021b2c80.count);

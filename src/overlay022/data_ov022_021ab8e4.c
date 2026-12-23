@@ -16,7 +16,7 @@
  *
  *   - src/overlay022/func_ov022_021aa758.s (relocs.txt:66-67): reads
  *     `*(short*)(&data_ov022_021ab8fe + selector*28)` first (line
- *     165-174, result fed to func_020b3870 alongside 0x28000), THEN
+ *     165-174, result fed to _s32_div_f alongside 0x28000), THEN
  *     loops ip=0..12 reading `*(short*)(recordBase + ip*2)` (line
  *     175-203, .L_244), comparing each to -1 (mvn r5,#0) and calling
  *     func_0207e638 when not -1.

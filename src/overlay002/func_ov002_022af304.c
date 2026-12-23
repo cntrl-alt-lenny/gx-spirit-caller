@@ -15,7 +15,7 @@ extern int func_0202cdf8(void);
 extern int func_0207ef90(void *, int *);
 extern int func_0207f05c(void *,void *,int);
 extern void func_0208b0f0(int unused0,int unused1,int unused2);
-extern int func_020b3870(int,int);
+extern int _s32_div_f(int,int);
 extern void func_ov002_022a6e04(Point *,char *,int,int,int);
 extern int func_ov002_022ae284(int);
 extern int func_ov002_022ae374(struct Cache *,int);
@@ -49,10 +49,10 @@ void func_ov002_022af304(struct Cache *s) {
             }
         } else {
             int scale,affine,width,y,adjust;
-            scale=func_020b3870(0x9000,9-s->f28);
+            scale=_s32_div_f(0x9000,9-s->f28);
             func_0208b0f0((int)m,scale,scale);
             affine=func_0207ef90(data_ov002_022d0f98,m);
-            width=func_020b3870(0x19000,scale);
+            width=_s32_div_f(0x19000,scale);
             adjust=-(33-width)/2;
             y=p.y-14-width-(32-width)/2;
             if(s->f30==1) func_ov002_022af1f0((struct Self *)s);

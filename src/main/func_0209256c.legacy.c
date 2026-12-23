@@ -12,7 +12,7 @@ extern void OS_RestoreIrq(int);
 extern void func_02091a8c(void *q);
 extern void func_02091a0c(Container *c);
 /* Signed divmod returns the quotient in r0 and the remainder in r1. */
-extern long long func_020b3870(int a, int b);
+extern long long _s32_div_f(int a, int b);
 int func_0209256c(Queue *q, void *message, int flags)
 {
     int saved = OS_DisableIrq();
@@ -28,7 +28,7 @@ int func_0209256c(Queue *q, void *message, int flags)
                 break;
         }
     }
-    q->buffer[(int)((unsigned long long)func_020b3870(q->first + q->count, q->capacity) >> 32)] = message;
+    q->buffer[(int)((unsigned long long)_s32_div_f(q->first + q->count, q->capacity) >> 32)] = message;
     q->count = q->count + 1;
     func_02091a0c(&q->receive);
     OS_RestoreIrq(saved);

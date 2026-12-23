@@ -3,7 +3,7 @@ extern unsigned int func_0202b0e0(int id);
 extern int func_0202b6e4(int val, int *out, int max);
 extern int func_0202bb20(int a);
 extern int func_0202e2f8(int unused0);
-extern int func_020b3870(int a, int b);
+extern int _s32_div_f(int a, int b);
 extern const int data_020b4768;
 typedef struct { int id, rate, owned, total; } Entry;
 typedef struct { char pad[0x7c]; Entry entries[27]; int count; } Obj;
@@ -37,7 +37,7 @@ int func_ov006_021c5b00(char *obj) {
     } while (i < end);
     entry = (Entry *)(obj + 0x7c + (*(int *)(obj + 0x22c)) * 16);
     entry->id = 0;
-    entry->rate = total == 0 ? 0 : func_020b3870(owned * 1000, total);
+    entry->rate = total == 0 ? 0 : _s32_div_f(owned * 1000, total);
     entry->owned = owned + specialOwned;
     entry->total = total + specialTotal;
     (*(int *)(obj + 0x22c))++;
@@ -52,7 +52,7 @@ int func_ov006_021c5b00(char *obj) {
             for (j = 0; j < n; j++) {
                 if (func_0202bb20(cards[j]) != 0) have++;
             }
-            entry->rate = n == 0 ? 0 : func_020b3870(have * 1000, n);
+            entry->rate = n == 0 ? 0 : _s32_div_f(have * 1000, n);
             entry->owned = have;
             entry->total = n;
             (*(int *)(obj + 0x22c))++;

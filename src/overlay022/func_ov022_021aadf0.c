@@ -21,7 +21,7 @@ extern const Record data_ov022_021ab8e4[];
 extern const u16 data_ov022_021ab8a8[];
 extern void func_ov022_021aa680(int value);
 extern int func_ov022_021aa6e0(void *arg0, char **arg1, void *arg2, int x, int y, int arg5);
-extern int func_020b3870(int,int);
+extern int _s32_div_f(int,int);
 extern int func_0207ef90(void *, Matrix *);
 extern int func_0207f05c(void *, void *, u16);
 extern int func_02036590(unsigned int id, int arg);
@@ -83,9 +83,9 @@ int func_ov022_021aadf0(void) {
    sprites=(Sprite *)out[0];
    if(delta<0) {matrix.a=0x1000;matrix.b=0;matrix.c=0;matrix.d=0x1000;}
    else {
-    matrix.a=func_020b3870(0x1e000000,0x1e000-delta);
+    matrix.a=_s32_div_f(0x1e000000,0x1e000-delta);
     matrix.b=0;matrix.c=0;
-    matrix.d=0x1000-func_020b3870(delta<<11,*duration);
+    matrix.d=0x1000-_s32_div_f(delta<<11,*duration);
     matrix.a=matrix.a < -0x80000 ? -0x80000 : matrix.a;
     matrix.a=matrix.a >= 0x7ffff ? 0x7ffff : matrix.a;
    }

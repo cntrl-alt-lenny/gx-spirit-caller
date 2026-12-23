@@ -1,7 +1,7 @@
 typedef struct { int pad[4]; int tick; } Context;
 typedef struct { short id; unsigned char a, b, c, d; unsigned short flags; } Entry;
 extern int func_ov002_022b9388(int unused, int arg1, int arg2, int arg3, int arg4);
-extern long long func_020b3870(int numerator, int denominator);
+extern long long _s32_div_f(int numerator, int denominator);
 extern int func_020a978c(char *, const char *, ...);
 extern char *func_020aaf10(char *dst, const char *src);
 extern int data_ov002_022ccc1c[], data_ov002_022ccc28[], data_ov002_022ccc38[];
@@ -69,7 +69,7 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
                         result = 0;
                     }
                 } else if (ctx->tick % 40 == 0) {
-                    frame = (int)(func_020b3870(ctx->tick / 40, count) >> 32);
+                    frame = (int)(_s32_div_f(ctx->tick / 40, count) >> 32);
                     if (slotOrForced != 0 && (flags & 2)) frame = 0;
                     func_020a978c(buf, data_ov002_022cd01c, count == 1 ? frame : frame + 1);
                     if (frame == 0 && (entry->flags & 2)) func_020aaf10(buf, data_ov002_022cd024);
@@ -116,7 +116,7 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
                         result = 0;
                     }
                 } else if (ctx->tick % 40 == 0) {
-                    frame = (int)(func_020b3870(ctx->tick / 40, count) >> 32);
+                    frame = (int)(_s32_div_f(ctx->tick / 40, count) >> 32);
                     if (slotOrForced != 0 && (flags & 2)) frame = 0;
                     func_020a978c(buf, data_ov002_022cd02c, count == 1 ? frame : frame + 1);
                     if (frame == 0 && (entry->flags & 2)) func_020aaf10(buf, data_ov002_022cd024);
@@ -144,7 +144,7 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
                         result = 0;
                     }
                 } else if (ctx->tick % 40 == 0) {
-                    frame = (int)(func_020b3870(ctx->tick / 40, count) >> 32);
+                    frame = (int)(_s32_div_f(ctx->tick / 40, count) >> 32);
                     func_020a978c(buf, data_ov002_022cd03c, count == 1 ? frame : frame + 1);
                     result = 0;
                 }
@@ -168,7 +168,7 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
                         result = 0;
                     }
                 } else if (ctx->tick % 40 == 0) {
-                    frame = (int)(func_020b3870(ctx->tick / 40, count) >> 32);
+                    frame = (int)(_s32_div_f(ctx->tick / 40, count) >> 32);
                     func_020a978c(buf, data_ov002_022cd048, count == 1 ? frame : frame + 1);
                     result = 0;
                 }

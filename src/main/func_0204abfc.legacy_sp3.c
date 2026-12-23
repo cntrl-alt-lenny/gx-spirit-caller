@@ -20,7 +20,7 @@ extern void func_0204cf7c(int,int,int);
 extern int func_0204d438(int);
 extern int func_0204ead0(unsigned char, void *, int, int, const int *, int);
 extern u64 func_020930b0(void);
-extern u64 func_020b3808(u64,u64);
+extern u64 _ll_udiv(u64,u64);
 typedef struct { char pad0[0xd]; u8 count; char pad1[7]; u8 mode, selected; char pad2[13]; int words[32]; unsigned short halves[34]; int state; u64 clock; void *objects[43]; int phase; u8 index; char pad3[0x12b]; u8 shifts[1]; } Context;
 #define C() ((Context *)func_020498f0())
 #define B(p,o) (*(u8 *)((char *)(p)+(o)))
@@ -55,7 +55,7 @@ void func_0204abfc(void) {
    func_020498dc(4); func_0204cf7c(1,0,0); return;
   }
   stage=t->stage;
-  if (func_020b3808((func_020930b0()-t->tick)<<6,0x82ea) < (u64)(int)(stage*6000)) return;
+  if (_ll_udiv((func_020930b0()-t->tick)<<6,0x82ea) < (u64)(int)(stage*6000)) return;
   if (stage>5) {
    func_0204b034(1); func_0204bd8c(); func_0204bf44(1); return;
   }
@@ -72,11 +72,11 @@ void func_0204abfc(void) {
  if (I(func_020498f0(),0x1a0) != 4 && I(func_020498f0(),0x1a0) != 3) return;
  t=data_0219dc84;
  if (B(func_020498f0(),0xd)<t->participant-1) return;
- if (t->stage == 0 && (t=*(Timer * *)&data_0219dc84, func_020b3808((func_020930b0()-t->start)<<6,0x82ea) >= t->delay)) {
+ if (t->stage == 0 && (t=*(Timer * *)&data_0219dc84, _ll_udiv((func_020930b0()-t->start)<<6,0x82ea) >= t->delay)) {
  } else {
   if (t->stage==0) return;
   t=data_0219dc84;
-  if (func_020b3808((func_020930b0()-t->tick)<<6,0x82ea)<(t->delay>>2)) return;
+  if (_ll_udiv((func_020930b0()-t->tick)<<6,0x82ea)<(t->delay>>2)) return;
  }
  if (I(func_020498f0(),0x204)!=0) {
   if (func_0204d438((int)func_0204ce3c(I(func_020498f0(),0x204)))) return;

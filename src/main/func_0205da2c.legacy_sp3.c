@@ -1,12 +1,12 @@
-/* func_0205da2c: thin wrapper — dereference arg, pass to func_020b3870,
- * return its high 32 bits (`mov r0, r1` post-call). func_020b3870
+/* func_0205da2c: thin wrapper — dereference arg, pass to _s32_div_f,
+ * return its high 32 bits (`mov r0, r1` post-call). _s32_div_f
  * returns s64 (low in r0, high in r1); this function extracts the
  * high half and returns it as int.
  *
  *     stmdb sp!, {lr}
  *     sub   sp, sp, #0x4
  *     ldr   r0, [r0, #0x0]
- *     bl    func_020b3870
+ *     bl    _s32_div_f
  *     mov   r0, r1
  *     add   sp, sp, #0x4
  *     ldmfd sp!, {pc}
@@ -35,8 +35,8 @@
 
 typedef long long s64;
 
-extern s64 func_020b3870(int x);
+extern s64 _s32_div_f(int x);
 
 int func_0205da2c(int *p) {
-    return (int)(func_020b3870(*p) >> 32);
+    return (int)(_s32_div_f(*p) >> 32);
 }

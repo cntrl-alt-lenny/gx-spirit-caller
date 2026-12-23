@@ -2,7 +2,7 @@ extern void *Task_PostLocked(int size, int align, int flags);
 /* Fill32's assembly body consumes three registers despite its void definition. */
 extern void Fill32(int value, void *dest, int size);
 extern void func_ov005_021aafac(void *o, char *buf);
-extern long long func_020b3870(int numerator, int denominator);
+extern long long _s32_div_f(int numerator, int denominator);
 typedef struct Node { int id, a, next, b, c, d, e; } Node;
 typedef struct Buffer { char tag[4]; int count, size; Node head; Node nodes[1]; } Buffer;
 Buffer *func_ov005_021ab00c(void *o, int count) {
@@ -30,7 +30,7 @@ Buffer *func_ov005_021ab00c(void *o, int count) {
         for (i = 1; i <= count; i++, n++) {
             n->id = i;
             n->a = 0;
-            n->next = (int)(func_020b3870(i, count) >> 32) + 1;
+            n->next = (int)(_s32_div_f(i, count) >> 32) + 1;
             n->b = 0;
             n->c = 0;
             n->d = 0;

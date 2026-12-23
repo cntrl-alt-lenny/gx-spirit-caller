@@ -9,7 +9,7 @@ extern struct DataStruct0206 *data_0219ecd4;
 
 extern u64 func_020689e4(int w, int x, int y, int z);
 extern u64 _dsub(int a0, int a1, int a2, int a3);
-extern int func_020b1c7c(int a0, int a1);
+extern int _d2f(int a0, int a1);
 extern int func_020b2c68(int a0, int a1);
 extern int func_020b2cc4(int a0, int a1);
 
@@ -27,8 +27,8 @@ int func_0206b96c(int *a, int *b) {
         finalv = _dsub(0, 0, LO(finalv), HI(finalv));
     }
 
-    if (func_020b2c68(func_020b1c7c(LO(finalv), HI(finalv)), 0) != 0) {
+    if (func_020b2c68(_d2f(LO(finalv), HI(finalv)), 0) != 0) {
         return 1;
     }
-    return -(func_020b2cc4(func_020b1c7c(LO(finalv), HI(finalv)), 0) != 0);
+    return -(func_020b2cc4(_d2f(LO(finalv), HI(finalv)), 0) != 0);
 }

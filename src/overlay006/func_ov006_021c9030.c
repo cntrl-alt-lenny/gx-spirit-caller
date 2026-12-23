@@ -13,7 +13,7 @@ typedef struct {
 extern int func_02021660(Obj *o, int key, int idx);
 extern void func_020216b0(void *p, int unused1, int unused2);
 /* Division helper returns quotient in r0 and remainder in r1. */
-extern long long func_020b3870(int numerator, int denominator);
+extern long long _s32_div_f(int numerator, int denominator);
 extern int func_ov006_021c9c54(int *base, int x, int y);
 int func_ov006_021c9030(State *base) {
     int flags;
@@ -24,8 +24,8 @@ int func_ov006_021c9030(State *base) {
     for (i = 0; i < 35; i++) {
         columns = base->columns;
         if (i < columns * base->rows) {
-            col = (int)(func_020b3870(i, columns) >> 32);
-            row = (int)func_020b3870(i, columns);
+            col = (int)(_s32_div_f(i, columns) >> 32);
+            row = (int)_s32_div_f(i, columns);
             x = base->left + 9 + col * 20;
             y = base->top + 9 + row * 20;
             tile = func_ov006_021c9c54((int *)base, col, row);

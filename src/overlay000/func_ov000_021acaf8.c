@@ -2,7 +2,7 @@ extern int func_0201e7e4(void *p);
 extern void func_0201e7ec(void *p, int value);
 extern void func_0201e800(void *p, int unused1);
 extern int func_0207fd28(void *p, int unused1);
-extern int func_020b3870(int numerator, int denominator);
+extern int _s32_div_f(int numerator, int denominator);
 extern short data_020bef80[][2];
 struct State {
     char pad0[8];
@@ -51,7 +51,7 @@ void func_ov000_021acaf8(struct State *s) {
     if (current == target) return;
     current++;
     s->current = (unsigned char)current;
-    sine = data_020bef80[func_020b3870(current << 14, target) >> 4][0];
+    sine = data_020bef80[_s32_div_f(current << 14, target) >> 4][0];
     s->x = s->startX + (int)(((long long)s->deltaX * sine + 0x800) >> 12);
     s->y = s->startY + (int)(((long long)s->deltaY * sine + 0x800) >> 12);
 }

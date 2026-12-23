@@ -10,7 +10,7 @@ extern char data_020ffb04;
 extern char data_020ffb30;
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
 extern int  func_02053b38(void *val, int f14, int count, int elemsize, int n, void *out_buf);
-extern int  func_020b3870(int diff, int elemsize);
+extern int  _s32_div_f(int diff, int elemsize);
 extern void func_02053fc4(Self02053f48 *arr, void *val, int idx);
 
 void func_02053f48(Self02053f48 *self, void *val, int n) {
@@ -22,6 +22,6 @@ void func_02053f48(Self02053f48 *self, void *val, int n) {
     }
 
     idx = func_02053b38(val, self->f14, self->count, self->elemsize, n, out_buf);
-    idx = func_020b3870(idx - self->f14, self->elemsize);
+    idx = _s32_div_f(idx - self->f14, self->elemsize);
     func_02053fc4(self, val, idx);
 }

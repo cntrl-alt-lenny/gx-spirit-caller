@@ -9,7 +9,7 @@ extern void func_ov002_022a4250(int *);
 extern int func_0207ef90(void *, void *);
 extern int func_0207f05c(void *, void *, int);
 extern void func_0208b0f0(int unused0, int unused1, int unused2);
-extern int func_020b3870(int, int);
+extern int _s32_div_f(int, int);
 static inline void pos(Oam *o, int y, int x) { o->attr = (o->attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16); }
 static inline void tile(Oam *o, int t) { o->tile = (o->tile & ~0x3ff) | t; }
 static inline void small(Oam *o, int x, int y, int t) { pos(o,y,x); tile(o,t); }
@@ -53,11 +53,11 @@ void func_ov002_022a59ec(int *p) {
         o.tile = 0x1000;
         if (p[2] < 16) {
             int m[4];
-            func_0208b0f0((int)m, 0x1000, func_020b3870(0x10000, p[2]+1));
+            func_0208b0f0((int)m, 0x1000, _s32_div_f(0x10000, p[2]+1));
             o.attr = (o.attr & 0xc1fffcff) | 0x100 | (func_0207ef90(data_ov002_022d0f98, m) << 25);
         } else if (p[2] > 80) {
             int m[4];
-            func_0208b0f0((int)m, 0x1000, func_020b3870(0x10000, 97-p[2]));
+            func_0208b0f0((int)m, 0x1000, _s32_div_f(0x10000, 97-p[2]));
             o.attr = (o.attr & 0xc1fffcff) | 0x100 | (func_0207ef90(data_ov002_022d0f98, m) << 25);
         }
         for (k=0; k<2; k++) {

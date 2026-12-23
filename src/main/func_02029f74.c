@@ -9,7 +9,7 @@ typedef struct {
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 extern int func_02029c80(Obj *o, void *buffer, int dest, int size);
-extern int func_020b3870(int numerator, int denominator);
+extern int _s32_div_f(int numerator, int denominator);
 int func_02029f74(Obj *o) {
  long i; int n, dest, size;
  unsigned short *out;
@@ -50,9 +50,9 @@ int func_02029f74(Obj *o) {
    g = green * scale / 16;
    b = blue * scale / 16;
   }
-  red = func_020b3870(r * phase + red * remain, half);
-  blue = func_020b3870(b * phase + blue * remain, half);
-  green = func_020b3870(g * phase + green * remain, half);
+  red = _s32_div_f(r * phase + red * remain, half);
+  blue = _s32_div_f(b * phase + blue * remain, half);
+  green = _s32_div_f(g * phase + green * remain, half);
   out[i] = (red & 31) | ((unsigned short)((blue & 31) << 10) | ((green & 31) << 5));
   i++;
  } while (i < n);

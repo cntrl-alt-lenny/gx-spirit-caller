@@ -9,7 +9,7 @@ extern void func_02091af4(char *self);
 extern void func_02092748(void *self);
 extern void func_020927b8(char *self);
 extern u64 func_020930b0(void);
-extern u64 func_020b3808(u64 a, u64 b);
+extern u64 _ll_udiv(u64 a, u64 b);
 
 void func_0203fe78(void) {
     int retries = 0;
@@ -49,7 +49,7 @@ void func_0203fe78(void) {
             }
         }
         start = func_020930b0();
-        while (func_020b3808((func_020930b0() - start) << 6, 0x82ea) < 5000) {
+        while (_ll_udiv((func_020930b0() - start) << 6, 0x82ea) < 5000) {
             func_020927b8(data_0219d9d4 + 0x13d8);
             if (*(int *)(data_0219d9d4 + 0x13f0) == 1) {
                 *(int *)(data_0219d9d4 + 0x1008) = 0x4e84;
