@@ -20798,3 +20798,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0208c940	main	76	legacy	factory	shipped	100	n/a		factory-1223-L4	
 0x0208c940	main	76	default	factory	parked	68.4	unknown	UNCLASSIFIED:unknown	factory-1223-L4	
 0x0208c940	main	76	legacy_sp3	factory	parked	73.7	unknown	UNCLASSIFIED:unknown	factory-1223-L4	
+0x0208df0c	main	52	legacy	factory	shipped	100	n/a		factory-1223-L4	
+0x0208df0c	main	52	default	factory	parked	53.9	unknown	UNCLASSIFIED:unknown	factory-1223-L4	

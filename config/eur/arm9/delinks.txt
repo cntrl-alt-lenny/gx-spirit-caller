@@ -16098,7 +16098,7 @@ src/main/Vram_GetBankBaseE.c:
     complete
     .text start:0x0208deec end:0x0208df0c
 
-src/main/func_0208df0c.s:
+src/main/func_0208df0c.legacy.c:
     complete
     .text start:0x0208df0c end:0x0208df40
 
