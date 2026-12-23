@@ -1,3 +1,5 @@
+#include "game/ov004_core.h"
+
 struct func_02033488_struct;
 extern void *func_0203268c(void);
 extern int func_02033488(struct func_02033488_struct *p);
@@ -6,9 +8,9 @@ extern int func_ov004_021d8798(void *s, int text, int flags);
 extern void func_ov004_021d7c00(int arg0);
 extern int data_ov004_022915e8[];
 
-static inline int entered(int *self) {
-    if (self[0xe] != 0) {
-        self[0xe] = 0;
+static inline int entered(Ov004State *self) {
+    if (self->entered != 0) {
+        self->entered = 0;
         return 1;
     }
     return 0;
@@ -18,13 +20,13 @@ static inline unsigned int busy(void) {
     if (data_ov004_022915e8[0] != 0) result = 1; else result = 0;
     return result;
 }
-static inline void state(int *self, int value) {
-    self[0xc] = value;
-    self[0xe] = 1;
-    self[0xf] = 0;
+static inline void state(Ov004State *self, int value) {
+    self->state = value;
+    self->entered = 1;
+    self->step = 0;
 }
 
-void func_ov004_021d5738(int *self) {
+void func_ov004_021d5738(Ov004State *self) {
     int flag;
     flag = entered(self);
     if (flag) {

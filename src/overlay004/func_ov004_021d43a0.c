@@ -1,13 +1,14 @@
 #include "ov004_core.h"
+#include "game/ov004_core.h"
 
 extern int func_0202c0c0(int id);
 extern void func_ov004_021d8798(void *tag, int v, int n);
 
-int func_ov004_021d43a0(void *arg0) {
+int func_ov004_021d43a0(Ov004State *arg0) {
     int flag;
 
-    if (*(int *)((char *)arg0 + 0x38) != 0) {
-        *(int *)((char *)arg0 + 0x38) = 0;
+    if (arg0->entered != 0) {
+        arg0->entered = 0;
         flag = 1;
     } else {
         flag = 0;
@@ -25,8 +26,8 @@ int func_ov004_021d43a0(void *arg0) {
         return flag;
     }
 
-    *(int *)((char *)arg0 + 0x30) = 7;
-    *(int *)((char *)arg0 + 0x38) = 1;
-    *(int *)((char *)arg0 + 0x3c) = 0;
+    arg0->state = 7;
+    arg0->entered = 1;
+    arg0->step = 0;
     return 0;
 }
