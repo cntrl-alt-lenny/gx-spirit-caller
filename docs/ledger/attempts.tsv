@@ -20995,21 +20995,21 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02009ab0	main	828	default	factory	shipped	100	n/a		factory-1223-FX	
 0x0202be4c	main	176	default	factory	shipped	100	n/a		factory-1223-FX	
 0x02039d28	main	988	default	factory	shipped	100	n/a		factory-1223-FX	
-0x0204f820	main	208	default	factory	shipped	100	n/a		factory-1223-FX	
-0x02059e5c	main	220	default	factory	shipped	100	n/a		factory-1223-FX	
-0x0206de68	main	236	default	factory	shipped	100	n/a		factory-1223-FX	
-0x0207ef90	main	204	default	factory	shipped	100	n/a		factory-1223-FX	
-0x0207f05c	main	220	default	factory	shipped	100	n/a		factory-1223-FX	
-0x02098038	main	80	default	factory	shipped	100	n/a		factory-1223-FX	
-0x0209c0dc	main	256	default	factory	shipped	100	n/a		factory-1223-FX	
-0x020a3ed8	main	112	default	factory	shipped	100	n/a		factory-1223-FX	
-0x020a6514	main	236	default	factory	shipped	100	n/a		factory-1223-FX	
+0x0204f820	main	208	legacy_sp3	factory	shipped	100	n/a		factory-1223-FX	
+0x02059e5c	main	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-FX	
+0x0206de68	main	236	legacy	factory	shipped	100	n/a		factory-1223-FX	
+0x0207ef90	main	204	legacy_sp3	factory	shipped	100	n/a		factory-1223-FX	
+0x0207f05c	main	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-FX	
+0x02098038	main	80	legacy	factory	shipped	100	n/a		factory-1223-FX	
+0x0209c0dc	main	256	legacy	factory	shipped	100	n/a		factory-1223-FX	
+0x020a3ed8	main	112	legacy	factory	shipped	100	n/a		factory-1223-FX	
+0x020a6514	main	236	legacy	factory	shipped	100	n/a		factory-1223-FX	
 0x020a8d50	main	2084	default	factory	shipped	100	n/a		factory-1223-FX	
 0x020a978c	main	44	default	factory	shipped	100	n/a		factory-1223-FX	
 0x020b0138	main	588	default	factory	shipped	100	n/a		factory-1223-FX	
 0x020b0f60	main	384	default	factory	shipped	100	n/a		factory-1223-FX	
 0x021b9000	ov002	168	default	factory	shipped	100	n/a		factory-1223-FX	
-0x021b9368	ov002	276	default	factory	shipped	100	n/a		factory-1223-FX	
+0x021b9368	ov002	276	legacy_sp3	factory	shipped	100	n/a		factory-1223-FX	
 0x021f9190	ov002	172	default	factory	shipped	100	n/a		factory-1223-FX	
 0x022499b0	ov002	164	default	factory	shipped	100	n/a		factory-1223-FX	
 0x0224c034	ov002	132	default	factory	shipped	100	n/a		factory-1223-FX	
@@ -21122,4 +21122,3 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021c2d34	ov002	256	legacy	factory	parked	4.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H2	
 0x021c2d34	ov002	256	legacy_sp3	factory	parked	10.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H2	
 0x020ab130	main	4684	default	factory	shipped	100	n/a		factory-1223-H2	
-0x0207ef90	main	204	legacy_sp3	factory	shipped	100	n/a		factory-1223-H2	
