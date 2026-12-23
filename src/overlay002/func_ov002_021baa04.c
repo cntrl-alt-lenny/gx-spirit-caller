@@ -11,7 +11,7 @@ extern int func_ov002_021c3150(int player, int *p);
 extern int func_ov002_021c37f4(int player, int *p);
 extern void func_ov002_021b229c(void *p);
 extern void func_ov002_021b1e80(int a0, int a1);
-extern int func_ov002_021ba9e8(void *p);
+extern void func_ov002_021ba9e8(void *p);
 
 void func_ov002_021baa04(int player, int kind, int extra) {
     void *p = func_ov002_021c93f0(player, kind, extra);

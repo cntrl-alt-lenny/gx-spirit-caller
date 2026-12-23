@@ -49,6 +49,7 @@ void func_ov002_022b2048(State *p) {
         player = (u16)((data_02104f4c.flags & 0x1f00000) >> 20);
         idx = player - 1;
         rank = &data_02104f4c.ranks[idx];
+        /* Steps over the Rank records two words at a time; the plain ranks[idx].exp does not match. */
         rankExp = &data_02104f4c.ranks[0].exp;
         busy = 0;
         if (p->scroll + 104 < p->n * 16) { p->scroll += 2; busy = 1; }

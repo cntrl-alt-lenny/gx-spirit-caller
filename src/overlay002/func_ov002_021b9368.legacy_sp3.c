@@ -8,8 +8,7 @@ struct Count { u16 bits; u16 pad; };
 extern struct Player data_ov002_022cf16c[];
 extern struct State data_ov002_022d016c;
 extern struct Count data_ov002_022d0250[];
-/* no parameter list: the original sets only r0 and r1 here, the definition takes four */
-extern int func_ov002_0229cd5c();
+extern void *func_ov002_0229cd5c(void *dst, int size);
 extern void func_ov002_021b91c4(int *dst, const int *src);
 extern void func_ov002_021c9b80(int arg0, int arg1, int arg2, int arg3);
 
@@ -20,7 +19,7 @@ void func_ov002_021b9368(int player, int slot, struct Card *card, int value) {
     u16 bits;
     u16 count;
 
-    func_ov002_0229cd5c((int)entry, 20);
+    func_ov002_0229cd5c(entry, 20);
     func_ov002_021b91c4((int *)&entry->card, (const int *)card);
     entry->serial = ++data_ov002_022d016c.serial;
     entry->zero = 0;

@@ -15,6 +15,8 @@ int func_ov002_02264b84(u32 self) {
     u32 packed;
     u32 i = data_ov002_022d016c.idx;
     if (i < 5) {
+        /* The original tests i < 5 again before its loop. A for or while loop does that too, but with
+         * two registers swapped, so the test is written out. */
         if (i < 5) {
             packed = ((self << 31) & 0x80000000) | 0xa500000;
             do {

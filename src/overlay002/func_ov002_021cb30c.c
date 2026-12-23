@@ -19,8 +19,7 @@ extern Duel data_ov002_022d016c;
 extern void func_ov002_021b1e80(int a0,int a1);
 extern int func_ov002_0229ade0(int a,int b,int c,int d);
 extern int func_ov002_0229cd70(int a,int b,int c);
-/* This caller supplies only the first two arguments of the four-argument thunk. */
-extern int func_ov002_0229cd5c();
+extern void *func_ov002_0229cd5c(void *dst, int size);
 void func_ov002_021cb30c(void) {
     int player = (data_ov002_022ce950.a & 0x8000) ? 1 : 0;
     int index = data_ov002_022ce950.b;
@@ -45,7 +44,7 @@ void func_ov002_021cb30c(void) {
         func_ov002_021b1e80(player,index);
         func_ov002_0229cd70((int)&data_ov002_022cd4b8[dest],(int)&data_ov002_022cf16c[player & 1].cards[index],0x14);
         data_ov002_022cd4b8[dest].card.b21 = data_ov002_022cd454[data_ov002_022cd3f4 ^ dest].value > 0 ? 1:0;
-        func_ov002_0229cd5c((int)&data_ov002_022cf16c[player & 1].cards[index],0x14);
+        func_ov002_0229cd5c(&data_ov002_022cf16c[player & 1].cards[index],0x14);
         data_ov002_022d016c.flags &= ~(1 << (index + (player << 4)));
         data_ov002_022ce950.active = 0;
         break;

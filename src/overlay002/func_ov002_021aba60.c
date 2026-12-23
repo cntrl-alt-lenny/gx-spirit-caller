@@ -16,7 +16,6 @@ extern struct Game data_ov002_022cf16c;
 extern int func_0202e340(int); extern int func_0202e5ac(int); extern int func_0202ed90(int); extern int func_0202f9e8(int);
 extern void func_ov002_021ab874(struct Summary *,struct Summary *,int);
 extern int func_ov002_021b0bdc(void *,int);
-/* The forwarding C definitions say void, but this original caller consumes r0. */
 extern int func_ov002_021b30ac(int,int,int); extern int func_ov002_021b314c(int,int,int);
 extern int func_ov002_021b31b8(int,int,int,int);
 extern int func_ov002_021b3618(int,int);

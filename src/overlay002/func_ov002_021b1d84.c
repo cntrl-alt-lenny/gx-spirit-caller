@@ -6,13 +6,13 @@ struct Four { u16 a, link; };
 struct Eight { u16 a, b, c, link; };
 struct State { char pad[0x10e4]; struct Four first[256]; struct Eight second[256]; };
 extern struct State data_ov002_022cf16c;
-extern int func_ov002_0229cd5c(int a, int b, int unused, int d);
+extern void *func_ov002_0229cd5c(void *dst, int size);
 void func_ov002_021b1d84(int index) {
     unsigned int next;
     int i, j;
     char *q, *p;
     next = *(u16 *)(data_ov002_022d0656 + index * 8);
-    func_ov002_0229cd5c((int)(data_ov002_022d0650 + index * 8), 8, (int)data_ov002_022d0656, index * 8);
+    func_ov002_0229cd5c(data_ov002_022d0650 + index * 8, 8);
     q = data_ov002_022cd3f4;
     i = 0;
     do {

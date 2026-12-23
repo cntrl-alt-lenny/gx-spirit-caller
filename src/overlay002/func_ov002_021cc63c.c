@@ -17,8 +17,7 @@ extern void *func_ov002_021c93f0(int player,int kind,int extra);
 extern void func_ov002_021b91c4(int *dst,const int *src);
 extern int func_ov002_021b0c04(int self,int arg1);
 extern int func_ov002_0229cd70(int a,int b,int c);
-/* The original supplies only two arguments to this four-argument wrapper. */
-extern int func_ov002_0229cd5c();
+extern void *func_ov002_0229cd5c(void *dst, int size);
 extern void func_ov002_021b2e04(int from,u16 to);
 extern void func_ov002_021b2240(struct Ov002B2240Arg *self);
 extern int func_ov002_0229ade0(int a,int b,int c,int d);

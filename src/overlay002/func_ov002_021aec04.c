@@ -21,13 +21,13 @@ extern int data_ov002_022cd73c[];
 extern unsigned data_ov002_022cdc78[];
 extern int data_ov002_022d016c[];
 extern struct Event data_ov002_022d0650[];
-extern void func_020aac84(int a0, int a1, ...);
+extern int func_020aac84(const char *s, const char *format, ...);
 extern int func_020ab054(unsigned char *s1, unsigned char *s2, int n);
 extern struct Card func_ov002_021aeb5c(int side, int id);
 extern unsigned char data_ov002_022ca880[];
 extern unsigned char data_ov002_022ca888[];
 extern unsigned char data_ov002_022ca894[];
-extern unsigned char data_ov002_022ca8a0[];
+extern char data_ov002_022ca8a0[];
 extern unsigned char data_ov002_022ca8a4[];
 extern unsigned char data_ov002_022ca8ac[];
 extern unsigned char data_ov002_022ca8b4[];
@@ -61,7 +61,7 @@ int func_ov002_021aec04(char *s) {
  case 'P':
   if (func_020ab054((unsigned char *)s,data_ov002_022ca894,8)==0) {
    int side=s[8]-'0'; int n;
-   func_020aac84((int)(s+10),(int)data_ov002_022ca8a0,&n);
+   func_020aac84(s+10,data_ov002_022ca8a0,&n);
    data_ov002_022cf16c[side & 1].life=n;
   } else if (func_020ab054((unsigned char *)s,data_ov002_022ca8a4,5)==0) {
    switch(s[6]) {
@@ -79,7 +79,7 @@ int func_ov002_021aec04(char *s) {
    case 'H': {
     int side=s[10]-'0'; int n;
     if(s[11]!='=') {
-     func_020aac84((int)(s+16),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+16,data_ov002_022ca8a0,&n);
      data_ov002_022cf16c[side & 1].deck[data_ov002_022cf16c[side & 1].deckCount]=func_ov002_021aeb5c(side,n);
      data_ov002_022cf16c[side & 1].deckCount++;
      data_ov002_022cf16c[side & 1].handCount++;
@@ -87,21 +87,21 @@ int func_ov002_021aec04(char *s) {
    case 'D': {
     int side=s[10]-'0'; int n;
     if(s[11]!='=') {
-     func_020aac84((int)(s+16),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+16,data_ov002_022ca8a0,&n);
      data_ov002_022cf16c[side & 1].deck[data_ov002_022cf16c[side & 1].deckCount]=func_ov002_021aeb5c(side,n);
      data_ov002_022cf16c[side & 1].deckCount++;
     } break; }
    case 'F': {
     int side=s[12]-'0'; int n;
     if(s[13]!='=') {
-     func_020aac84((int)(s+18),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+18,data_ov002_022ca8a0,&n);
      data_ov002_022cf16c[side & 1].field[data_ov002_022cf16c[side & 1].fieldCount]=func_ov002_021aeb5c(side,n);
      data_ov002_022cf16c[side & 1].fieldCount++;
     } break; }
    case 'E': {
     int side=s[13]-'0'; int n;
     if(s[14]!='=') {
-     func_020aac84((int)(s+19),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+19,data_ov002_022ca8a0,&n);
      data_ov002_022cf16c[side & 1].extra[data_ov002_022cf16c[side & 1].extraCount]=func_ov002_021aeb5c(side,n);
      data_ov002_022cf16c[side & 1].extraCount++;
     } break; }
@@ -109,28 +109,28 @@ int func_ov002_021aec04(char *s) {
     if(s[7]=='r') {
      int side=s[11]-'0'; int n;
      if(s[12]!='=') {
-      func_020aac84((int)(s+17),(int)data_ov002_022ca8a0,&n);
+      func_020aac84(s+17,data_ov002_022ca8a0,&n);
       data_ov002_022cf16c[side & 1].grave[data_ov002_022cf16c[side & 1].graveCount]=func_ov002_021aeb5c(side,n);
       data_ov002_022cf16c[side & 1].graveCount++;
      }
     } else {
      int side=s[10]-'0'; int slot;
-     func_020aac84((int)(s+12),(unsigned long)&data_ov002_022ca8a0[0],&slot);
+     func_020aac84(s+12,data_ov002_022ca8a0,&slot);
      if(func_020ab054((unsigned char *)(s+15),data_ov002_022ca8b4,1)==0) {
       struct Entry *entry=&data_ov002_022cf16c[side & 1].cards[slot]; int n;
-      func_020aac84((int)(s+16),(int)data_ov002_022ca8a0,&n);
+      func_020aac84(s+16,data_ov002_022ca8a0,&n);
       entry->id=n;
      } else if(func_020ab054((unsigned char *)(s+15),data_ov002_022ca8b8,5)==0) {
       struct Entry *entry=&data_ov002_022cf16c[side & 1].cards[slot]; int n;
-      func_020aac84((int)(s+21),(int)data_ov002_022ca8a0,&n);
+      func_020aac84(s+21,data_ov002_022ca8a0,&n);
       entry->f8=n;
      } else if(func_020ab054((unsigned char *)(s+15),data_ov002_022ca8c0,5)==0) {
       struct Entry *entry=&data_ov002_022cf16c[side & 1].cards[slot]; int n;
-      func_020aac84((int)(s+21),(int)data_ov002_022ca8a0,&n);
+      func_020aac84(s+21,data_ov002_022ca8a0,&n);
       entry->f6=n;
      } else if(func_020ab054((unsigned char *)(s+15),data_ov002_022ca8c8,6)==0) {
       struct Entry *entry=&data_ov002_022cf16c[side & 1].cards[slot]; int n;
-      func_020aac84((int)(s+22),(int)data_ov002_022ca8a0,&n);
+      func_020aac84(s+22,data_ov002_022ca8a0,&n);
       entry->fc=n;
      }
     }
@@ -142,33 +142,33 @@ int func_ov002_021aec04(char *s) {
   if(func_020ab054((unsigned char *)s,data_ov002_022ca8d0,8)==0) {
    if(s[8]!='=') {
     int n; struct Event *event; unsigned count;
-    func_020aac84((int)(s+8),(unsigned long)&data_ov002_022ca8a0[0],&n);
+    func_020aac84(s+8,data_ov002_022ca8a0,&n);
     count=data_ov002_022cdc78[3]; event=&data_ov002_022d0650[n+1];
     if(count <= (unsigned)(n+1)) count=n+1;
     data_ov002_022cdc78[3]=count;
     if(func_020ab054((unsigned char *)(s+12),data_ov002_022ca8dc,9)==0) {
      int n;
-     func_020aac84((int)(s+22),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+22,data_ov002_022ca8a0,&n);
      event->a=(n & 255) | ((unsigned char)(event->a >> 8) << 8);
     }
     else if(func_020ab054((unsigned char *)(s+12),data_ov002_022ca8e8,9)==0) {
      int n;
-     func_020aac84((int)(s+22),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+22,data_ov002_022ca8a0,&n);
      event->a=(event->a & 255) | ((unsigned char)n << 8);
     }
     else if(func_020ab054((unsigned char *)(s+12),data_ov002_022ca8f4,9)==0) {
      int n;
-     func_020aac84((int)(s+22),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+22,data_ov002_022ca8a0,&n);
      event->a=n;
     }
     else if(func_020ab054((unsigned char *)(s+12),data_ov002_022ca900,9)==0) {
      int n;
-     func_020aac84((int)(s+22),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+22,data_ov002_022ca8a0,&n);
      event->b=(n & 255) | ((unsigned char)(event->b >> 8) << 8);
     }
     else if(func_020ab054((unsigned char *)(s+12),data_ov002_022ca90c,9)==0) {
      int n;
-     func_020aac84((int)(s+22),(int)data_ov002_022ca8a0,&n);
+     func_020aac84(s+22,data_ov002_022ca8a0,&n);
      event->b=(event->b & 255) | ((unsigned char)n << 8);
     }
     else if(func_020ab054((unsigned char *)(s+12),data_ov002_022ca918,4)==0) {
