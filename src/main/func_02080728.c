@@ -1,7 +1,7 @@
 /* func_02080728: data_020beedc[capped_log2(a3)][capped_log2(a2)] row-table
  * lookup (see data_020beedc.c), forwarding to func_020808b8 with the two
  * looked-up bytes packed into a word. Ships as inline asm: mwcc has no
- * clz idiom recognition (see func_02079e4c.c / func_020b319c.c), so no
+ * clz idiom recognition (see func_02079e4c.c / _fflt.c), so no
  * natural C loop reliably emits the `clz`/`rsb` capped-log2 pair; this is
  * a direct transliteration of the target disassembly.
  */
@@ -12,7 +12,7 @@ extern void func_02080d38(void);
 extern void func_02080cdc(void);
 extern void func_020808f0(void);
 
-asm void func_02080728(void) {
+asm void func_02080728(void *canvas, int chars, int width, int height, int bpp) {
     nofralloc
     stmdb sp!, {r4, r5, r6, lr}
     sub sp, sp, #0x18

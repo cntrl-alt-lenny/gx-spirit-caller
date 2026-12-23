@@ -13,8 +13,8 @@ extern struct { int w0; unsigned chan : 3; } data_02104f4c;
 
 extern void func_ov006_021b8d30(void *self);
 extern void func_ov006_021b8bf4(void *self);
-extern int  func_0202c0c0(int id);
-extern void func_020a978c(void *dst, int v);
+extern char *func_0202c0c0(int id);
+extern void func_020a978c(void *dst, char *v);
 extern void func_02011b9c(void *dst, void *src);
 extern void func_ov006_021b7f6c(void *self);
 extern void func_ov006_021b7e80(void *self);
@@ -31,7 +31,7 @@ typedef struct {
 int func_ov006_021b66c4(unsigned char *self) {
     int i;
     int j;
-    int t;
+    char *t;
 
     Fill32(0, data_ov006_0224f448, 0xca98);
 

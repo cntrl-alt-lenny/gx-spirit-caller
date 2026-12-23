@@ -7,11 +7,11 @@
  *     str r0, [r4, #0]
  */
 
-extern void func_ov020_021aa67c(void *buf, int idx);
-extern int func_02006c0c(int a, int b, int c);
+extern void func_ov020_021aa67c(char *path, int idx);
+extern void *func_02006c0c(void *path, int align, int flags);
 
-void func_ov020_021aa6cc(int *out) {
-    char buf[0x40];
-    func_ov020_021aa67c(buf, 0);
-    *out = func_02006c0c((int)buf, 4, 0);
+void func_ov020_021aa6cc(int **out) {
+    char path[0x40];
+    func_ov020_021aa67c(path, 0);
+    *out = func_02006c0c(path, 4, 0);
 }

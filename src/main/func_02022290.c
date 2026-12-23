@@ -5,8 +5,11 @@
  * the cluster shape-discrimination intel.
  */
 
-extern char data_021984e8[];
+extern struct {
+    char pad0[0x10b4];
+    void *handles[1];
+} data_02197434;
 
 void *func_02022290(int i) {
-    return ((void **)data_021984e8)[i];
+    return data_02197434.handles[i];
 }

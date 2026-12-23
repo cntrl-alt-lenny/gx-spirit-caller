@@ -5,7 +5,7 @@
  *   risk:       None observed: byte-exact under sp3. func_020aace8=strlen / func_020a7274=memcpy inferred from usage. Route .legacy_sp3.c.
  *   confidence: high
  */
-/* func_0206aff8 -> route as func_0206aff8.legacy_sp3.c (mwcc 1.2/sp3).
+/* func_0206aff8 -> route as func_0206aff8.legacy_sp3.c (mwcc 1.2/sp4).
  * Copy a NUL-terminated string and advance two cursors: if src is null use
  * the default string data_02101d18; n = strlen(src)+1; memcpy(*pdst, src, n);
  * *padv += n; *pdst += n. VERIFIED byte-exact under sp3, incl. the

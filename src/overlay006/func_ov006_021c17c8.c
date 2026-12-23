@@ -10,7 +10,7 @@ typedef struct {
     unsigned char kind;
 } Record;
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 extern int func_0202de9c(int unused0);
 extern Record *func_ov006_021c1958(State *s, int selection);
 int func_ov006_021c17c8(State *s) {

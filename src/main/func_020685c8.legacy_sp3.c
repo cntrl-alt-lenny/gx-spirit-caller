@@ -1,5 +1,5 @@
 extern unsigned char data_020c3654[];
-extern long long func_020b3a7c(unsigned int a, unsigned int b);
+extern long long _u32_div_f(unsigned int a, unsigned int b);
 
 int func_020685c8(const signed char *s, unsigned int divisor) {
     int c = *s;
@@ -8,5 +8,5 @@ int func_020685c8(const signed char *s, unsigned int divisor) {
         hash = 0x9ccf9319 * hash + ((c < 0 || c >= 0x80) ? c : data_020c3654[c]);
         c = *++s;
     }
-    return (int)(func_020b3a7c(hash, divisor) >> 32);
+    return (int)(_u32_div_f(hash, divisor) >> 32);
 }

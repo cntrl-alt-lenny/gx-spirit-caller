@@ -26,6 +26,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
@@ -230,7 +231,7 @@ class TestIsLegacyC(unittest.TestCase):
 
 
 class TestIsLegacySp3C(unittest.TestCase):
-    """Pin the third-tier routing predicate (mwcc 1.2/sp3). Mirrors
+    """Pin the third-tier routing predicate (mwcc 1.2/sp4). Mirrors
     TestIsLegacyC. A regression that silently mis-classifies a
     `.legacy_sp3.c` would silently break the sp3-unique-prologue
     target matches the routing exists to enable (brief 044
@@ -264,6 +265,54 @@ class TestIsLegacySp3C(unittest.TestCase):
         self.assertEqual(Path("foo.legacy_sp3.c").suffix, ".c")
         self.assertTrue(configure.is_c("foo.legacy_sp3.c"))
         self.assertTrue(configure.is_legacy_sp3_c("foo.legacy_sp3.c"))
+
+
+class TestIsSp1p2C(unittest.TestCase):
+    """Pin the patch-level routing predicate (mwcc 2.0/sp1p2)."""
+
+    def test_sp1p2_suffix_matches(self):
+        self.assertTrue(configure.is_sp1p2_c("foo.sp1p2.c"))
+        self.assertTrue(configure.is_sp1p2_c(Path("src/main/func_02003400.sp1p2.c")))
+        self.assertTrue(configure.is_c("foo.sp1p2.c"))
+
+    def test_others_do_not_match(self):
+        for name in ("foo.c", "foo.legacy.c", "foo.legacy_sp3.c", "foo.thumb.c",
+                     "foo.sp1p2.cpp", "foo_sp1p2.c", "sp1p2_helpers.c", "foo.sp1p2.c.bak"):
+            with self.subTest(name=name):
+                self.assertFalse(configure.is_sp1p2_c(name))
+
+    def test_sp1p2_matches_no_other_tier(self):
+        for predicate in (configure.is_legacy_c, configure.is_legacy_sp3_c, configure.is_thumb_c):
+            with self.subTest(predicate=predicate.__name__):
+                self.assertFalse(predicate("src/main/func_X.sp1p2.c"))
+
+
+class TestTierRouting(unittest.TestCase):
+    """The rule each suffix gets in the generated graph, and only that rule."""
+
+    def test_each_suffix_gets_its_own_rule(self):
+        expected = {
+            "src/main/a.c": "mwcc",
+            "src/main/b.legacy.c": "mwcc_legacy",
+            "src/main/c.legacy_sp3.c": "mwcc_legacy_sp3",
+            "src/main/d.sp1p2.c": "mwcc_sp1p2",
+            "src/main/e.thumb.c": "mwcc_thumb",
+        }
+        writer = mock.Mock()
+        with mock.patch.object(configure, "get_c_cpp_files", return_value=[Path(p) for p in expected]):
+            configure.add_mwcc_builds(
+                writer, configure.Project("eur"),
+                ["mwcc"], ["mwcc_legacy"], ["mwcc_legacy_sp3"], ["mwcc_sp1p2"], ["mwcc_thumb"],
+            )
+        # m2ctx (decomp.me context) entries are emitted beside each compile.
+        calls = [call.kwargs for call in writer.build.call_args_list
+                 if call.kwargs["rule"].startswith("mwcc")]
+        self.assertEqual({Path(c["inputs"]).as_posix(): c["rule"] for c in calls}, expected)
+        for call in calls:
+            # Each implicit list above is named after its rule, so a swapped
+            # argument in the long parameter list shows here.
+            self.assertEqual(call["implicit"], [call["rule"]])
+        self.assertTrue(any(c["outputs"].endswith("d.sp1p2.o") for c in calls))
 
 
 class TestLegacyCompilerConstants(unittest.TestCase):
@@ -336,23 +385,24 @@ class TestLegacyCompilerConstants(unittest.TestCase):
 
 
 class TestLegacySp3CompilerConstants(unittest.TestCase):
-    """Pin the third-tier (sp3) version + path constants. Same
+    """Pin the third-tier (sp4) version + path constants. Same
     rationale as TestLegacyCompilerConstants — a typo would silently
     route TUs through a non-existent compiler binary."""
 
     def test_legacy_sp3_version_pinned(self):
-        # docs/research/sp3-routing-decision.md (brief 044) pins
-        # 1.2/sp3 as the third-tier discriminator.
-        self.assertEqual(configure.LEGACY_SP3_MWCC_VERSION, "1.2/sp3")
+        # The suffix names the tier's first compiler, 1.2/sp3. sp4 gives
+        # the same objects and matches functions sp3 does not; see
+        # docs/compiler-quirks.md.
+        self.assertEqual(configure.LEGACY_SP3_MWCC_VERSION, "1.2/sp4")
 
     def test_legacy_sp3_suffix_constant(self):
         self.assertEqual(configure.LEGACY_SP3_C_SUFFIX, ".legacy_sp3.c")
 
-    def test_legacy_sp3_cc_path_points_at_sp3_mwccarm(self):
+    def test_legacy_sp3_cc_path_points_at_sp4_mwccarm(self):
         # POSIX-normalize for Windows-host runs; see
         # test_default_cc_unchanged for the rationale.
         self.assertIn(
-            "mwccarm/1.2/sp3", configure.LEGACY_SP3_CC.replace("\\", "/"),
+            "mwccarm/1.2/sp4", configure.LEGACY_SP3_CC.replace("\\", "/"),
         )
         self.assertTrue(configure.LEGACY_SP3_CC.endswith("mwccarm.exe"))
 
@@ -367,6 +417,51 @@ class TestLegacySp3CompilerConstants(unittest.TestCase):
         # The three routing tiers must use distinct suffix conventions
         # for the routing predicates to make a clean choice.
         self.assertNotEqual(configure.LEGACY_C_SUFFIX, configure.LEGACY_SP3_C_SUFFIX)
+
+
+class TestThumbCompilerConstants(unittest.TestCase):
+    """Pin the Thumb tier's version + path constants."""
+
+    def test_version_and_suffix_pinned(self):
+        # Only 1.2/base matches the whole overlay 004 Thumb code: 1.2/sp2
+        # and 1.2/b56 also emit its `add r0, pc; bx r0` switch, but each
+        # differs on some functions; see docs/compiler-quirks.md.
+        self.assertEqual(configure.THUMB_MWCC_VERSION, "1.2/base")
+        self.assertEqual(configure.THUMB_C_SUFFIX, ".thumb.c")
+
+    def test_routes_to_the_base_mwccarm(self):
+        binary, flag = configure.MWCC_BY_SUFFIX[configure.THUMB_C_SUFFIX]
+        self.assertEqual((binary, flag), (configure.THUMB_CC, "-lang=c99"))
+        path = binary.replace("\\", "/")
+        self.assertTrue(path.endswith("mwccarm/1.2/base/mwccarm.exe"), path)
+
+    def test_legacy_tier_keeps_its_own_binary(self):
+        # Three .legacy.c files that declare __memcpy with a const source
+        # do not compile on 1.2/base, whose built-in prototype has none.
+        self.assertNotEqual(configure.THUMB_CC, configure.LEGACY_CC)
+        self.assertEqual(configure.LEGACY_MWCC_VERSION, "1.2/sp2p3")
+
+
+class TestSp1p2CompilerConstants(unittest.TestCase):
+    """Pin the patch-level tier's version + path constants."""
+
+    def test_version_and_suffix_pinned(self):
+        self.assertEqual(configure.SP1P2_MWCC_VERSION, "2.0/sp1p2")
+        self.assertEqual(configure.SP1P2_C_SUFFIX, ".sp1p2.c")
+
+    def test_path_points_at_sp1p2_mwccarm(self):
+        path = configure.SP1P2_CC.replace("\\", "/")
+        self.assertTrue(path.endswith("mwccarm/2.0/sp1p2/mwccarm.exe"), path)
+
+    def test_differs_from_every_other_tier(self):
+        for other in (configure.CC, configure.LEGACY_CC, configure.LEGACY_SP3_CC):
+            self.assertNotEqual(configure.SP1P2_CC, other)
+
+    def test_suffix_table_entry(self):
+        self.assertEqual(
+            configure.MWCC_BY_SUFFIX[configure.SP1P2_C_SUFFIX],
+            (configure.SP1P2_CC, "-lang=c99"),
+        )
 
 
 class TestWrapChainForWindows(unittest.TestCase):

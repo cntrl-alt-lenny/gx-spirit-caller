@@ -1,3 +1,5 @@
+#include "game/irq_callback.h"
+
 typedef unsigned long long u64;
 typedef signed long long s64;
 typedef struct Alarm Alarm;
@@ -13,8 +15,7 @@ struct Alarm {
 };
 extern u64 func_020930b0(void);
 extern unsigned int func_02090624(unsigned int mask);
-extern void func_02090690(int timer, void (*handler)(int), int arg);
-extern void func_02093294(int x);
+extern void func_02093294(void *x);
 void func_02093684(Alarm *a) {
     s64 delta;
     unsigned short count;

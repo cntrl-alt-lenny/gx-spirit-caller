@@ -14,7 +14,7 @@ extern int func_0202bb30(int a);
 extern int func_0202e234(int x);
 extern int func_0202e2c8(int unused0);
 extern int func_0202e2f8(int unused0);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern int data_020b4768;
 extern char data_ov002_022cdc78[];
 
@@ -41,8 +41,8 @@ void func_ov002_022ac0c0(struct State *self)
         self->f70 = Task_PostLocked((count * 4), 4, 0);
         break;
     default:
-        self->f68 = Task_PostLocked(((int)func_ov002_021afbc4() * 4), 4, 0);
-        for (j = 0; j < (int)func_ov002_021afbc4(); j++) {
+        self->f68 = Task_PostLocked((func_ov002_021afbc4() * 4), 4, 0);
+        for (j = 0; j < func_ov002_021afbc4(); j++) {
             self->f68[j] = j;
         }
         return;

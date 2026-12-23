@@ -50,7 +50,7 @@ class TestSuffixConstantInSync(unittest.TestCase):
         )
 
     def test_sp3_matches_configure_constant(self):
-        # Brief 045: third routing tier (mwcc 1.2/sp3). Pin the
+        # Brief 045: third routing tier (mwcc 1.2/sp4). Pin the
         # patcher's duplicate against configure.py's source-of-truth
         # so they don't drift.
         self.assertEqual(
@@ -59,11 +59,17 @@ class TestSuffixConstantInSync(unittest.TestCase):
         )
 
     def test_thumb_matches_configure_constant(self):
-        # Brief 393: Thumb routing tier (mwcc 1.2/sp2p3 + #pragma
+        # Brief 393: Thumb routing tier (mwcc 1.2/base + #pragma
         # thumb on). Pin the patcher's duplicate against configure.py.
         self.assertEqual(
             patch_objects_legacy.THUMB_C_SUFFIX,
             configure.THUMB_C_SUFFIX,
+        )
+
+    def test_sp1p2_matches_configure_constant(self):
+        self.assertEqual(
+            patch_objects_legacy.SP1P2_C_SUFFIX,
+            configure.SP1P2_C_SUFFIX,
         )
 
     def test_legacy_suffixes_tuple_contains_all(self):
@@ -79,6 +85,10 @@ class TestSuffixConstantInSync(unittest.TestCase):
         )
         self.assertIn(
             patch_objects_legacy.THUMB_C_SUFFIX,
+            patch_objects_legacy.LEGACY_SUFFIXES,
+        )
+        self.assertIn(
+            patch_objects_legacy.SP1P2_C_SUFFIX,
             patch_objects_legacy.LEGACY_SUFFIXES,
         )
 
@@ -133,6 +143,13 @@ class TestBuggyAndFixedSuffixes(unittest.TestCase):
         )
         self.assertEqual(buggy, "src/main/func_020467f4.o")
         self.assertEqual(fixed, "src/main/func_020467f4.legacy_sp3.o")
+
+    def test_sp1p2_main_path(self):
+        buggy, fixed = patch_objects_legacy.buggy_and_fixed_suffixes(
+            Path("src/main/func_02003400.sp1p2.c"),
+        )
+        self.assertEqual(buggy, "src/main/func_02003400.o")
+        self.assertEqual(fixed, "src/main/func_02003400.sp1p2.o")
 
     def test_legacy_sp3_overlay_path(self):
         buggy, fixed = patch_objects_legacy.buggy_and_fixed_suffixes(

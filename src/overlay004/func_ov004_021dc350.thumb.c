@@ -1,16 +1,13 @@
 #pragma thumb on
-extern char data_ov004_02291630[];
-extern void func_ov004_021dbe5c(void *p, int v, int n);
-extern int func_ov004_021dbd6c(int x);
-extern int func_ov004_021dbd84(int x);
-extern void func_ov004_021dbddc(int a, int b, int c, int d, void *e, int f);
-void func_ov004_021dc350(int a0, int a1, int a2, int a3) {
-    char buf[8];
-    func_ov004_021dbe5c(buf, 0, 8);
-    buf[1] = 2;
-    *(unsigned short *)(buf + 2) = func_ov004_021dbd6c(0x5790);
-    *(int *)(buf + 4) = func_ov004_021dbd84(*(int *)(data_ov004_02291630 + 16));
-    if (a2 == 255 || data_ov004_02291630[24] == 0)
-        *(int *)(buf + 4) = -1;
-    func_ov004_021dbddc(a3, a0, a1, 0, buf, 8);
+#include "ov004_aoss.h"
+/* Sends a message to the access point, or to everybody before the access
+ * point's network has been joined. */
+void func_ov004_021dc350(void *message, int size, int target, int socket) {
+    AossSockaddr to;
+    func_ov004_021dbe5c(&to, 0, sizeof(to));
+    to.family = 2;
+    to.port = func_ov004_021dbd6c(0x5790);
+    to.address = func_ov004_021dbd84(data_ov004_02291630.address);
+    if (target == 255 || data_ov004_02291630.joined == 0) to.address = 0xffffffff;
+    func_ov004_021dbddc(socket, message, size, 0, &to, sizeof(to));
 }

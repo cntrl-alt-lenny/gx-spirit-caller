@@ -10,9 +10,9 @@
  *     pop   {pc}
  */
 
-typedef void (*fn_t)(int x, int y, int z);
+typedef void *(*fn_t)(int x, int y, int z);
 extern fn_t data_0219dacc;
 
-void func_020454cc(int arg0, int arg1) {
-    data_0219dacc(arg0, arg1, 0x20);
+void *func_020454cc(int arg0, int arg1) {
+    return data_0219dacc(arg0, arg1, 0x20);
 }

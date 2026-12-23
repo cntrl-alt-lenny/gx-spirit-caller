@@ -9,7 +9,7 @@ extern void *func_ov002_022a6324(char *base, int idx, int type, int sub);
 extern int func_ov002_022b867c(char *self, int idx, int type, int sub, int *out);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, void *end);
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 extern int func_02037208(int a0, int r1, int r2, int r3);
 static inline int contains(Pair *p) {
     int i;

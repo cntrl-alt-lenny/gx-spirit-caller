@@ -8,9 +8,9 @@
  *     bx   ip
  */
 
-extern int func_02011a14(unsigned short v);
+extern char *func_02011a14(int i);
 extern unsigned short data_020b4a2c[];
 
-int func_02011b68(int i) {
+char *func_02011b68(int i) {
     return func_02011a14(data_020b4a2c[i]);
 }

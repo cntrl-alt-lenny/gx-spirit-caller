@@ -106,4 +106,14 @@ jobs:
 
       - name: Compile changed C targets
         shell: pwsh
-        run: ninja ${{ steps.targets.outputs.targets }}
+        # In batches: Windows refuses a command line over 32,767 characters,
+        # and a factory night changes thousands of files.
+        run: |
+          $targets = @('${{ steps.targets.outputs.targets }}' -split ' ')
+          for ($i = 0; $i -lt $targets.Count; $i += 200) {
+            $last = [Math]::Min($i + 199, $targets.Count - 1)
+            $batch = @($targets[$i..$last])
+            ninja $batch
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Write-Host "Compiled $($targets.Count) targets."

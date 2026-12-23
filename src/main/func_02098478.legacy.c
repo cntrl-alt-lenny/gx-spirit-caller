@@ -13,11 +13,11 @@ extern int func_02090868(void);
 extern void func_0209cae4(void);
 extern void func_02097810(void *arc);
 extern int func_02097700(void *arc, const char *name, int len);
-extern void func_02097238(void *arc, void (*proc)(), unsigned int flags);
+extern void func_02097238(void *arc, int (*proc)(void *archive, int command), unsigned int flags);
 extern int func_020975f0(void *arc, unsigned int base, unsigned int fat, unsigned int fatSize, unsigned int fnt, unsigned int fntSize, void (*read)(), void (*write)());
-extern void func_02098618();
+extern int func_02098618(void *archive, int command);
 extern void func_02098620();
-extern void func_02098628();
+extern int func_02098628(void *archive, int command);
 extern void func_020986b8();
 extern void func_020986c0();
 

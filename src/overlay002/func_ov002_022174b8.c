@@ -16,7 +16,7 @@ struct Slot {
 };
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021d6808(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern void func_ov002_021e2d94(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_022174b8(struct Ov002Self *self) {
     int side, player, i;
@@ -38,7 +38,7 @@ int func_ov002_022174b8(struct Ov002Self *self) {
             }
         }
     }
-    func_ov002_021e276c((void *)self->b0, self->f0, 1, 0);
+    func_ov002_021e276c(self->b0, self->f0, 1, 0);
     return 0;
 }
 

@@ -18,7 +18,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int func_ov002_0223df38(void *self, int flag, int *out);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02213f9c(struct Input *p) {
  int out;
  int a = (p->player & 1) * 0x868;

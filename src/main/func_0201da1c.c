@@ -19,7 +19,7 @@ typedef struct { unsigned int tile:10, unused:6, attr:16; } Entry;
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 extern void Task_InvokeLocked(void *p);
 extern void func_02092904(void *a, int b);
-extern unsigned int func_020b3a7c(unsigned int a, unsigned int b);
+extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
 extern int func_0201d910(int a0, int sel, int a2, int a3);
 void func_0201da1c(Obj *o, Data *d) {
     u16 *src = d->data;
@@ -32,7 +32,7 @@ void func_0201da1c(Obj *o, Data *d) {
     buf = (u16 *)Task_PostLocked((void *)0x2000,4,0);
     shift = o->mode ? 9 : 5;
     func_02092904(src,d->size);
-    base = func_020b3a7c(o->offset, (o->mode + 1) << 5);
+    base = _u32_div_f(o->offset, (o->mode + 1) << 5);
     if (o->packed) {
         int i;
         for (i=0;i<(o->width*o->height+1)/2;i++) {

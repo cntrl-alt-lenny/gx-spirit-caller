@@ -1,5 +1,6 @@
 extern char *data_02102c7c[];
-extern void func_020028b8(char *p, int a, int b, int c, int d, int e, int f, int g);
+typedef struct { unsigned int rows[16]; } Tile;
+extern void func_020028b8(unsigned int src, int x, int y, int count, unsigned int pal, int stride, Tile *dst, int step);
 
 void func_02003d98(int *a0, int a1, int a2, int a3, int a4, int a5) {
     int stride;
@@ -36,5 +37,5 @@ void func_02003d98(int *a0, int a1, int a2, int a3, int a4, int a5) {
     if (base == 0) {
         return;
     }
-    func_020028b8(base + stride * a1, a3, a4, a5, (int)data_02102c7c[2], *a0, a2, kind);
+    func_020028b8((unsigned int)(base + stride * a1), a3, a4, a5, (unsigned int)data_02102c7c[2], *a0, (Tile *)a2, kind);
 }

@@ -9,7 +9,7 @@ extern void func_ov002_021ae400(int a,int b);
 extern void func_ov002_021af9d0(int player,int phase,int card,int arg);
 extern int *func_ov002_021afb74(void);
 extern int func_ov002_021bd030(int self);
-extern int func_ov002_021d59cc(int a,int b,int c,int d,u16 e);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d6714(int a,int b,int c);
 extern int func_ov002_021d8414(int a,int b,int c,int d,int e,int f,int g);
 extern int func_ov002_021de480(int a,int b,int c,int d);

@@ -1,0 +1,68 @@
+/* func_ov004_021fdfc8: mount the settings screen's packed file system. Opens
+ * the packed file, reads where its name and allocation tables are, registers
+ * it as an archive, loads both tables into memory, builds the pool of file
+ * slots and makes the new archive the current directory. */
+
+#include "ov004_wifi.h"
+
+typedef struct {
+    int offset;
+    int length;
+} Region;
+
+extern const char data_ov004_02209a34[];
+extern const char data_ov004_0220b4b8[];
+extern const char data_ov004_0220b4d0[];
+
+extern int func_02090868(void);
+extern void func_02097238(Archive *archive, int (*proc)(void *archive, int command), u32 flags);
+extern unsigned func_020973fc(Archive *archive, void *p, unsigned limit);
+extern int func_020975f0(Archive *archive, int base, int fat, int fatSize, int fnt, int fntSize, void *read, void *write);
+extern int func_02097700(Archive *archive, const char *name, int length);
+extern void func_02097810(Archive *archive);
+extern int func_02097dc4(const char *name);
+extern int func_02097f10(void *file, void *dst, int length);
+extern int func_02097ff0(CardFile *file);
+extern int func_02098038(void *file, const char *name);
+extern void func_02098388(CardFile *file);
+
+void func_ov004_021fdfc8(void) {
+    Region fnt;
+    Region fat;
+    CardFile file;
+    char path[0x80];
+    int base;
+    unsigned size;
+
+    data_ov004_02293c70 = func_ov004_021ff97c(sizeof(FileWork), 4);
+
+    func_02098388(&file);
+    if (!func_02098038(&file, data_ov004_0220b4b8)) {
+        func_02093bfc();
+    }
+    data_ov004_02293c70->lockId = func_02090868();
+
+    base = file.top;
+    func_02097f10(&file, &fnt, 8);
+    func_02097f10(&file, &fat, 8);
+    func_02097ff0(&file);
+
+    func_02097810(&data_ov004_02293c70->archive);
+    if (!func_02097700(&data_ov004_02293c70->archive, data_ov004_02209a34, 3)) {
+        func_02093bfc();
+    }
+    func_02097238(&data_ov004_02293c70->archive, func_ov004_021fdec4, 0x602);
+    if (!func_020975f0(&data_ov004_02293c70->archive, base, fat.offset, fat.length,
+                       fnt.offset, fnt.length, func_ov004_021fde80, func_ov004_021fde68)) {
+        func_02093bfc();
+    }
+
+    size = func_020973fc(&data_ov004_02293c70->archive, 0, 0);
+    data_ov004_02293c70->tables = func_ov004_021ff9a0(size, 4);
+    func_020973fc(&data_ov004_02293c70->archive, data_ov004_02293c70->tables, size);
+
+    data_ov004_02293c70->pool = func_ov004_021fe9f0(0x20, data_ov004_02293c70->slots, 4);
+
+    OS_SPrintf(path, data_ov004_0220b4d0, data_ov004_02209a34);
+    func_02097dc4(path);
+}

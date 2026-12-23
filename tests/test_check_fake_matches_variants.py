@@ -126,6 +126,39 @@ class TestOtherSpellings(unittest.TestCase):
             '#define R4 asm("r4")\nint f(int a) {\n    register int x R4 = a;\n    return x;\n}\n'))
 
 
+class TestCxxBlocks(unittest.TestCase):
+    """A function inside `extern "C" {}` or a namespace is a file-scope function."""
+
+    WRAPPERS = ('extern "C" {\n%s}\n', 'extern "C"\n{\nint g(void);\n%s}\n',
+                "namespace {\n%s}\n", 'namespace a {\nextern "C" {\n%s}\n}\n')
+
+    def test_body_rules_see_inside_a_block(self):
+        for wrapper in self.WRAPPERS:
+            for rule in ("volatile-local", "do-while-zero"):
+                body = {"volatile-local": "volatile int x = 1;",
+                        "do-while-zero": "do { *p = 1; } while (0);"}[rule]
+                with self.subTest(wrapper=wrapper, rule=rule):
+                    self.assertIn(rule, rules_of(wrapper % f"void f(int *p) {{\n    {body}\n}}\n"))
+
+    def test_code_after_a_block_is_still_seen(self):
+        self.assertIn("volatile-local", rules_of(
+            'extern "C" {\nvoid g(void);\n}\nvoid f(void) {\n    volatile int x;\n}\n'))
+
+    def test_a_block_with_a_function_defines_a_function(self):
+        self.assertTrue(cfm.defines_function('extern "C" {\nint f(void) { return 1; }\n}\n'))
+        self.assertFalse(cfm.defines_function('extern "C" {\nint f(void);\n}\n'))
+
+    def test_declarations_and_struct_members_are_clean(self):
+        self.assertEqual(rules_of(
+            'extern "C" {\nextern volatile int g;\nstruct S { volatile int a; };\n'
+            "int f(struct S *s) { return s->a + g; }\n}\n"), set())
+
+    def test_data_in_a_pragma_section_inside_a_block_is_still_flagged(self):
+        self.assertIn("data-in-pragma-section", rules_of(
+            'extern "C" {\n#pragma section INIT begin\nconst int w[1] = { 1 };\n'
+            "#pragma section INIT end\n}\n"))
+
+
 def make_object(text: bytes, marks, relocs=()) -> bytes:
     """A little-endian ARM ELF with one executable `.text`, `$a`/`$t`/`$d`
     mapping symbols at the given offsets, and REL relocations at `relocs`."""

@@ -6,7 +6,7 @@ extern int func_ov002_021bc288(int a, int b);
 extern int func_ov002_021bc6c4(int arg0);
 extern int func_ov002_021bc72c(int a, int b, int c);
 extern int func_ov002_021bca00(int a, int b, int c, int d);
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_0226e80c(int player, int card) {
     int i;
     int count = 0;

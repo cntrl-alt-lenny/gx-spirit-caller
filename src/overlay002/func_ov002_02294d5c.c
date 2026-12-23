@@ -11,7 +11,7 @@ typedef struct {
 struct Slot2 { unsigned int id : 13; };
 
 extern char data_ov002_022cf16c[];
-extern int func_ov002_021bb90c(int b0, int c);
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021c84a8(int a, int b);
 
 int func_ov002_02294d5c(SelfB0v2 *self) {

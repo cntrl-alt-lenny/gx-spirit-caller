@@ -6,8 +6,7 @@ extern int func_ov002_021bae7c(int player, int id, int except);
 extern int func_ov002_021b31b8(int a0, int a1, int id, int a3);
 extern int func_ov002_021c1ad0(int self, int idx);
 extern int func_ov002_021c1d4c(int self, int idx);
-/* The original caller supplies only two arguments to this four-argument thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 
 int func_ov002_021c0be4(int self, int idx) {
     int id = func_ov002_021ba034(self, idx);

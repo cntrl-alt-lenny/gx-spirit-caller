@@ -8,10 +8,9 @@
  * Real AES **Td2** inverse-cipher round table (256 entries), verified
  * byte-for-byte against an independently-computed reference table (built
  * from the inverse S-box and inverse-MixColumns coefficients 14,9,13,11 --
- * standard AES decryption, not encryption). relocs.txt: the sole consumer
- * is a single fixed-offset base-address load from inside the still-opaque
- * `data_ov004_021ded69` blob; element count/stride proven directly from
- * that raw consumer's own disassembly (an explicit `LSL r3,r1,#2` --  x4
+ * standard AES decryption, not encryption). relocs.txt: its base address
+ * is loaded by func_ov004_021dfe74 and func_ov004_021e06bc (Thumb);
+ * element count/stride proven directly from their disassembly (an explicit `LSL r3,r1,#2` --  x4
  * stride -- immediately preceded by `AND r1,r2,#0xff` -- index masked to
  * 0-255 -- before the indexed `LDR r5,[r1,r3]`). Sibling of the
  * data_ov004_02206738 Rcon table (WEAK, declined) and 8 more 0x400-spaced

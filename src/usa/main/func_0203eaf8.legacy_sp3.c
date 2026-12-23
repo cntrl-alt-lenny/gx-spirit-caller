@@ -1,4 +1,4 @@
-/* func_0203eaf8: legacy_sp3-tier (1.2/sp3). Cascades through several
+/* func_0203eaf8: legacy_sp3 tier (1.2/sp4). Cascades through several
  * (b,c)/result checks, tail-calling one of several handlers.
  */
 extern int func_0203c8b0(int a);

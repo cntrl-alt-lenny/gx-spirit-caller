@@ -4,7 +4,7 @@ typedef struct { int x, y; int rest[7]; } Slot;
 typedef struct { Obj *obj; char pad[0x3c]; int mode; int f44; int selected; int index; int slot; char pad54[0x4c]; Slot slots[1]; } State;
 typedef struct { short x, y; int value, pad; } Layout;
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 extern int data_ov006_0225df3c;
 extern int data_ov006_0225e068;
 extern Layout data_ov006_021cc588[];

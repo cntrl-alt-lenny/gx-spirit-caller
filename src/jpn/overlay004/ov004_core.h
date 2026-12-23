@@ -141,16 +141,16 @@ extern char data_ov004_0220efc8[];   /* f228 record array (stride 84)        */
  *  021dbea0 021dbfa8 021dc0e8 021dc128 021dc19c 021dbf6c 021dbecc 021dc154.
  *  THE UNLOCK: call-having Thumb needs the ARMv4T interworking frame
  *  `push{lr};sub sp,#4` … `add sp,#4;pop{r3};bx r3`, which is emitted by mwcc
- *  *1.2/sp2p3* (the existing legacy compiler) — NOT 2.0/sp1p5 (`pop{r3,pc}`). It
- *  is a COMPILER-VERSION difference, not a -proc one (1.2/sp2p3 emits `bx r3`
+ *  1.2 up to sp2p3 — NOT 2.0/sp1p5 (`pop{r3,pc}`). It is a
+ *  COMPILER-VERSION difference, not a -proc one (those 1.2 emit `bx r3`
  *  under the standard -proc arm946e). configure.py routes `*.thumb.c` ->
- *  mwcc_thumb (= 1.2/sp2p3); source carries `#pragma thumb on`. patch_objects_
+ *  mwcc_thumb (= 1.2/base); source carries `#pragma thumb on`. patch_objects_
  *  legacy.py extended to rewrite func_X.thumb.o (same dsd-lcf objects.txt bug).
  *  4-ALIGNED STARTS ONLY (mwcc emits Thumb sh_addralign=4); 2-aligned still .s.
  *  The cohort is a crypto/util library: XOR (021dbfa8), table CRC-32
  *  (021dc0e8 byte loop / 021dc128 finalize `^0xFFFFFFFF`), RC4 PRGA (021dc154),
  *  keystream-XOR (021dc19c), interleave (021dbf6c), init-seq (021dbecc).
- *  Recipes: divmod helpers func_020b3870 (q=`extern int`->r0) / func_020b3a7c
+ *  Recipes: divmod helpers func_020b377c (q=`extern int`->r0) / func_020b3a7c
  *  (rem=`extern long long`->`(int)(x>>32)`=r1); keystream XOR needs a TEMP
  *  (`uchar k=f(); dst[i]=k^src[i]`) to put k in r1 not r0 (reg-alloc); CRC
  *  finalize `(uchar)(crc ^ 0xFFFFFFFF)`. dcheck: drop trailing literal-pool
@@ -173,7 +173,7 @@ extern char data_ov004_0220efc8[];   /* f228 record array (stride 84)        */
  *    keeps a-d in r0-3 (no movs), spills e to sp[0]. (Was the un-decodable
  *    "stack-arg" class.)
  *  - COMBINED long-long DIVMOD decl: a TU needing BOTH q and rem of the same
- *    helper declares it ONCE `extern long long func_020b3870(int,int)`; q=`(int)x`
+ *    helper declares it ONCE `extern long long func_020b377c(int,int)`; q=`(int)x`
  *    (r0), rem=`(int)(x>>32)` (r1). (021dbfd4.)
  *  - dispatch-order INVERSION (021dd20c/021dbf48): orig branches the equal/<=0
  *    case FORWARD to a shared `return 0` -> write `if(NOT-that){body}return 0;`.

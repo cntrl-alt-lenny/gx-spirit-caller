@@ -45,7 +45,7 @@ extern void func_020673dc(Mgr *);
 /* Thunk's preserved r0 is consumed by this caller. */
 extern void *func_02068cc8(void *,int);
 extern long long func_020930b0(void);
-extern u64 func_020b3808(u64,u64);
+extern u64 _ll_udiv(u64,u64);
 typedef struct { u8 kind, count; u16 port; u32 addr; int active; } Info;
 extern void func_02049990(int,int,Info *,Info *);
 extern void *data_0219dc84;
@@ -240,7 +240,7 @@ int func_0204d97c(int a, void *b, int c, int d, int *e, int f) {
         break;
     case 17:
         p=data_0219dc84;
-        if(p!=0 && B(p,0)!=0 && func_020b3808((u64)(func_020930b0()-Q(p,0x10))<<6,0x82ea)>=U(p,4)) values[0]=1;
+        if(p!=0 && B(p,0)!=0 && _ll_udiv((u64)(func_020930b0()-Q(p,0x10))<<6,0x82ea)>=U(p,4)) values[0]=1;
         else values[0]=0;
         if(DISPATCH(func_0204ead0(18,b,c,d,values,1))) return 0;
         break;

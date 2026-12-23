@@ -9,8 +9,8 @@ typedef struct {
 typedef struct { char pad[0x914]; u32 mode; } StateAlias;
 extern State data_0218cbc8;
 extern StateAlias data_0218dbc8;
-extern void func_0208d4f0(u16 v);
-extern void func_0208d3fc(u16 v);
+extern void func_0208d4f0(int v);
+extern void func_0208d3fc(int v);
 /* Fill32's assembly definition has a placeholder void signature; callers pass three arguments. */
 extern void Fill32(u32 value, void *dest, u32 size);
 int func_0200f854(u16 a, u16 b, u32 size, u32 source, u32 arg)

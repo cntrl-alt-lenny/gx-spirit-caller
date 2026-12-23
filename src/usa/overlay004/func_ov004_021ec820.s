@@ -1,0 +1,112 @@
+; func_ov004_021ec820 - byte-exact ARM disassembly of USA overlay 4.
+
+        .text
+        .extern data_ov004_0229394c
+        .extern data_ov004_02293950
+        .extern data_ov004_02293954
+        .extern func_ov004_021ec6f8
+        .extern func_ov004_021ec984
+        .extern func_ov004_021ecaf0
+        .extern func_ov004_021ece90
+        .extern func_ov004_021f7680
+        .extern func_ov004_021f8988
+        .extern func_ov004_02200900
+        .global func_ov004_021ec820
+        .arm
+func_ov004_021ec820:
+    stmdb sp!, {r4, lr}
+    ldr r1, _LIT0
+    mov r4, #0x1
+    ldrb r2, [r1]
+    cmp r2, #0x4
+    addls pc, pc, r2, lsl #0x2
+    b .L_10c
+    b .L_30
+    b .L_9c
+    b .L_9c
+    b .L_cc
+    b .L_e4
+.L_30:
+    cmp r0, #0x1
+    bne .L_7c
+    ldr r0, _LIT1
+    ldrh r0, [r0]
+    cmp r0, #0x0
+    moveq r0, #0x4
+    streqb r0, [r1]
+    beq .L_10c
+    mov r0, #0x13
+    bl func_ov004_021f8988
+    mov r0, #0x0
+    ldr r1, _LIT2
+    mov r2, r0
+    mov r3, #0x78
+    bl func_ov004_02200900
+    ldr r1, _LIT3
+    ldr r1, [r1]
+    str r0, [r1, #0x38]
+    ldmia sp!, {r4, pc}
+.L_7c:
+    ldr r0, _LIT3
+    ldr r0, [r0]
+    ldrb r0, [r0, #0x51]
+    cmp r0, #0x1
+    addhi r0, r2, #0x1
+    strhib r0, [r1]
+    movls r4, #0x0
+    b .L_10c
+.L_9c:
+    cmp r0, #0x1
+    subeq r0, r2, #0x1
+    streqb r0, [r1]
+    beq .L_10c
+    ldr r0, _LIT3
+    add r2, r2, #0x1
+    ldr r0, [r0]
+    ldrb r0, [r0, #0x51]
+    cmp r0, r2
+    strgtb r2, [r1]
+    movle r4, #0x0
+    b .L_10c
+.L_cc:
+    cmp r0, #0x1
+    subeq r0, r2, #0x1
+    streqb r0, [r1]
+    beq .L_10c
+    bl func_ov004_021ec6f8
+    ldmia sp!, {r4, pc}
+.L_e4:
+    cmp r0, #0x1
+    moveq r4, #0x0
+    beq .L_10c
+    ldr r0, _LIT1
+    mov r2, #0x0
+    strh r2, [r0]
+    strb r2, [r1]
+    bl func_ov004_021ece90
+    mov r0, #0x0
+    bl func_ov004_021f7680
+.L_10c:
+    cmp r4, #0x0
+    bne .L_144
+    ldr r0, _LIT3
+    ldr r0, [r0]
+    ldrb r0, [r0, #0x59]
+    cmp r0, #0x0
+    ldmneia sp!, {r4, pc}
+    mov r0, #0x9
+    bl func_ov004_021f8988
+    ldr r0, _LIT3
+    mov r1, #0x1
+    ldr r0, [r0]
+    strb r1, [r0, #0x59]
+    ldmia sp!, {r4, pc}
+.L_144:
+    mov r0, #0x8
+    bl func_ov004_021f8988
+    bl func_ov004_021ec984
+    ldmia sp!, {r4, pc}
+_LIT0: .word data_ov004_0229394c
+_LIT1: .word data_ov004_02293950
+_LIT2: .word func_ov004_021ecaf0
+_LIT3: .word data_ov004_02293954

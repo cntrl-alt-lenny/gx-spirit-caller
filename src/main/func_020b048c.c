@@ -10,8 +10,8 @@ typedef struct {
     u8 digits[16];
 } DigitBuf;
 
-extern u64 func_020b3808(u64 a, u64 b);
-extern u64 func_020b3814(u64 a, u64 b);
+extern u64 _ll_udiv(u64 a, u64 b);
+extern u64 _ull_mod(u64 a, u64 b);
 
 void func_020b048c(DigitBuf *buf, u64 value)
 {
@@ -23,8 +23,8 @@ void func_020b048c(DigitBuf *buf, u64 value)
     buf->len = 0;
     while (value != 0) {
         u8 i = buf->len++;
-        buf->digits[i] = (u8)func_020b3814(value, 10);
-        value = func_020b3808(value, 10);
+        buf->digits[i] = (u8)_ull_mod(value, 10);
+        value = _ll_udiv(value, 10);
     }
     lo = buf->digits;
     hi = lo + buf->len - 1;

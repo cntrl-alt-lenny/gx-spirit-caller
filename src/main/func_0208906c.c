@@ -6,7 +6,7 @@ struct Pool { char pad0[0x34]; char io[0x50]; struct Tab *tab; };
 
 extern struct Pool *data_021a5800;
 extern int func_02097ea4(void *io, int pos, int mode);
-extern int func_02097f10(void *io, void *dst, u32 n);
+extern int func_02097f10(void *file, void *dst, int length);
 
 int func_0208906c(u32 idx, void *dst, u32 n, int off)
 {

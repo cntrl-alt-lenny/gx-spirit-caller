@@ -1,13 +1,15 @@
-extern char data_ov004_0220b500[];
-extern char data_ov004_0220f228[];
+#include "game/ov004_core.h"
+
 extern int func_02052cdc(void *a, void *b);
 
-int func_ov004_021d641c(void) {
+
+/* Looks up the opponent on screen. The callers pass that record, which is not used. */
+int func_ov004_021d641c(Ov004Record *record) {
     int i;
-    char *p = data_ov004_0220f228;
-    char *base = data_ov004_0220b500;
-    for (i = 0; i < 60; i++, p += 0x54) {
-        if (func_02052cdc(base + 0x3cd4, p)) {
+    Ov004Record *p = data_ov004_0220b500.records;
+    Ov004Scene *base = &data_ov004_0220b500;
+    for (i = 0; i < 60; i++, p++) {
+        if (func_02052cdc(&base->opponent, p)) {
             return i;
         }
     }

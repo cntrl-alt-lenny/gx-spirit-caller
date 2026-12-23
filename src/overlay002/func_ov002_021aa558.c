@@ -26,7 +26,6 @@ extern int func_0202ed90(int);
 extern int func_0202f46c(int);
 extern void func_ov002_021aa4a0(unsigned,int,int,int);
 extern int func_ov002_021b0bdc(void *,int);
-/* Existing C types these forwarding functions void, but this caller consumes r0. */
 extern int func_ov002_021b3014(int,int,int);
 extern int func_ov002_021b30ac(int,int,int);
 extern int func_ov002_021b314c(int,int,int);

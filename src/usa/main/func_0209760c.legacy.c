@@ -22,10 +22,10 @@ extern node_t *data_021a8228;
 extern list_ctl_t data_021a822c;
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int mask);
-extern int func_020976cc(int a1, int a2);
-extern int func_02097c6c(int a1, int a2);
+extern int func_020976cc(const char *name, int length);
+extern int func_02097c6c(const char *name, int length);
 
-int func_0209760c(node_t *a0, int a1, int a2) {
+int func_0209760c(node_t *a0, const char *a1, int a2) {
     int result = 0;
     int saved = OS_DisableIrq();
     if (func_020976cc(a1, a2) == 0) {

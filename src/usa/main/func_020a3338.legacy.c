@@ -8,7 +8,7 @@ typedef struct {
 extern void func_02098294(void *buf);
 extern int func_02097f44(void *buf, void *ptr);
 extern void func_02097efc(void *buf);
-extern void func_02097e1c(void *buf, void *p, int n);
+extern int func_02097e1c(void *file, void *dst, int length);
 
 int func_020a3338(void *a0, char *a1, int a2) {
     Buf_t buf;

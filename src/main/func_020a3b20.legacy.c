@@ -6,7 +6,7 @@ extern void OS_RestoreIrq(int);
 extern void func_0209448c(int, int, int);
 extern void func_020945f4(void *, int, int);
 extern int func_0209640c(int, int);
-extern void func_020a1e3c(int);
+extern void func_020a1e3c(void *);
 extern void func_020a5d74(int);
 extern int func_020a5d54(int);
 extern void func_020a3308(void);
@@ -20,7 +20,7 @@ int func_020a3b20(int arg) {
  data_021a98f4 = ((unsigned int)data_021a98fc+0x7d1f)&~0x1f;
  old = *(int *)(data_021a98fc+0x14e4);
  func_0209448c(0, (int)(data_021a98fc+0x1340), 0x69c0);
- func_020a1e3c(old);
+ func_020a1e3c((void *)old);
  *(int *)(data_021a98fc+0x1318) = *(unsigned short *)(data_021a98f8+0x500)-6;
  func_020a5d74(*(unsigned short *)(data_021a98f8+0x502));
  func_020a5d54((int)(data_021a98fc+0x1538));

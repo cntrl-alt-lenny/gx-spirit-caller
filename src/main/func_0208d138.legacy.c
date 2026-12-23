@@ -4,7 +4,7 @@ typedef unsigned short u16;
 extern u16 data_021a6304[];
 extern void func_0208dce4(u16 v);
 
-void func_0208d138(u16 v)
+void func_0208d138(int v)
 {
     u16 c = data_021a6304[0];
     u16 t = data_021a6304[9];

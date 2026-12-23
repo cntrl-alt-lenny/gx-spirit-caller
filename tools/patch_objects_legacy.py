@@ -2,12 +2,12 @@
 
 """
 patch_objects_legacy.py — rewrite `func_X.o` -> `func_X.legacy.o`
-(or `.legacy_sp3.o`) in the dsd-generated objects.txt for any
+(or `.legacy_sp3.o`, `.sp1p2.o`) in the dsd-generated objects.txt for any
 source ending in one of the legacy routing suffixes.
 
 Context: brief 037 (PR #327) shipped per-TU dual-compiler routing
 via the `*.legacy.c` filename convention; brief 045 added the
-third tier `*.legacy_sp3.c` (mwcc 1.2/sp3, see
+third tier `*.legacy_sp3.c` (now mwcc 1.2/sp4, see
 docs/research/sp3-routing-decision.md). The `mwcc_legacy` /
 `mwcc_legacy_sp3` ninja rules produce `func_X.legacy.o` /
 `func_X.legacy_sp3.o` correctly, but `dsd lcf` emits an
@@ -38,7 +38,7 @@ See also:
   - docs/research/style-a-epilogue.md — the brief 036 research
     that motivated the .legacy.c (sp2p3) routing
   - docs/research/sp3-routing-decision.md — brief 044 research
-    that motivated the .legacy_sp3.c (sp3) routing
+    that motivated the .legacy_sp3.c (first sp3, now sp4) routing
   - tools/configure.py LEGACY_C_SUFFIX / LEGACY_SP3_C_SUFFIX /
     is_legacy_c() / is_legacy_sp3_c() — the routing conventions
 
@@ -63,9 +63,10 @@ from parsers import parse_delinks_file  # noqa: E402
 
 LEGACY_C_SUFFIX = ".legacy.c"
 LEGACY_SP3_C_SUFFIX = ".legacy_sp3.c"
+SP1P2_C_SUFFIX = ".sp1p2.c"
 THUMB_C_SUFFIX = ".thumb.c"
 # Mirror configure.py's LEGACY_C_SUFFIX / LEGACY_SP3_C_SUFFIX /
-# THUMB_C_SUFFIX constants. Kept duplicated rather than imported
+# SP1P2_C_SUFFIX / THUMB_C_SUFFIX constants. Kept duplicated rather than imported
 # because configure.py runs argparse at module load — importing it
 # from a small post-process script would force a synthetic argv dance
 # just to use a couple of strings. The
@@ -76,7 +77,8 @@ THUMB_C_SUFFIX = ".thumb.c"
 # legacy tiers: its `mwcc_thumb` rule emits `func_X.thumb.o` but dsd
 # writes `func_X.o` into objects.txt, so mwldarm can't find it. The
 # generic rewrite below (qualifier = suffix minus `.c`) fixes
-# `.thumb.c` the same way it fixes `.legacy[_sp3].c`.
+# `.thumb.c` the same way it fixes `.legacy[_sp3].c`, and `.sp1p2.c`
+# (mwcc 2.0/sp1p2, rule `mwcc_sp1p2`) the same way again.
 
 # Order matters when checking which suffix a path ends with — the
 # longer suffix (`.legacy_sp3.c`) must be checked BEFORE the shorter
@@ -90,6 +92,7 @@ THUMB_C_SUFFIX = ".thumb.c"
 LEGACY_SUFFIXES: tuple[str, ...] = (
     LEGACY_SP3_C_SUFFIX,
     LEGACY_C_SUFFIX,
+    SP1P2_C_SUFFIX,
     THUMB_C_SUFFIX,
 )
 

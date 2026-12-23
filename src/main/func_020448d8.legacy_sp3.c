@@ -2,7 +2,7 @@ typedef struct { unsigned char pad[0xe7]; unsigned char flag; unsigned char tail
 /* The original call supplies only the first argument of this forwarding thunk. */
 extern int func_0204436c();
 extern int func_02044384(void *self);
-extern int func_020444b0(int arg);
+extern int func_020444b0(void *arg);
 extern int func_020444e4(unsigned short *p);
 extern void func_02044724(Entry *base, int index);
 extern int func_02044758(Entry *base);
@@ -30,7 +30,7 @@ int func_020448d8(Block *self) {
     func_020945f4(self, 0, 0x700);
     if (func_020444e4((unsigned short *)self) == 0) return -10001;
     func_020a6858((unsigned short *)&self[5], 0xa001);
-    if (func_020444b0((int)self) == 0) return -10001;
+    if (func_020444b0(self) == 0) return -10001;
     func_020945f4(valid, 0, 0x10);
     p = self;
     q = self;

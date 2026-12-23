@@ -6,7 +6,7 @@ typedef struct { u32 *pc; int timer; char pad[0x60]; Vec a,b,c,d; State sa,sb,sc
 struct F02023f4c { char pad[0xca]; signed short fca; unsigned short fcc; };
 extern void func_0200592c(void);
 extern int func_02021cd8(char *);
-extern int func_020224c0(char *base,int mode,int val);
+extern int func_020224c0(void *base, int mode, int val);
 extern int func_02022644(char *,State *,Vec *);
 extern int func_0202290c(char *base,State *state,Vec *out);
 extern int func_02023eb8(Obj *o);
@@ -17,11 +17,11 @@ extern void func_0208c8cc(u32 a,u32 b,u32 c);
 extern int func_0208cc90(void);
 extern void func_0208cfa4(int);
 extern void func_0208d030(int);
-extern void func_0208d0bc(u16 v);
-extern void func_0208d138(u16 v);
+extern void func_0208d0bc(int v);
+extern void func_0208d138(int v);
 extern void func_0208d1e4(int a0);
-extern void func_0208d3fc(u16 v);
-extern void func_0208d4f0(u16 v);
+extern void func_0208d3fc(int v);
+extern void func_0208d4f0(int v);
 extern void func_0208da2c(int);
 extern void func_02094504(int,int,int);
 int func_0202359c(Obj *o) {
@@ -52,9 +52,9 @@ int func_0202359c(Obj *o) {
             o->pc++;
             break;
         case 0x22: { Vec *a = &o->a;
-            a->x=(short)func_020224c0((char *)o, ((*o->pc >> 16)&255), (u16)o->pc[1]) << 4;
-            a->y=(short)func_020224c0((char *)o, ((*o->pc >> 16)&255), (u16)(o->pc[1] >> 16)) << 4;
-            a->z=(short)func_020224c0((char *)o, ((*o->pc >> 16)&255), (u16)o->pc[2]) << 4;
+            a->x=(short)func_020224c0(o, ((*o->pc >> 16)&255), (u16)o->pc[1]) << 4;
+            a->y=(short)func_020224c0(o, ((*o->pc >> 16)&255), (u16)(o->pc[1] >> 16)) << 4;
+            a->z=(short)func_020224c0(o, ((*o->pc >> 16)&255), (u16)o->pc[2]) << 4;
             o->sa.v=*a;
             o->pc+=3;
             break;
@@ -62,9 +62,9 @@ int func_0202359c(Obj *o) {
             if(func_02022644((char *)o,&o->sa,&o->a)) stop=1;
             break;
         case 0x24: { Vec *b = &o->b;
-            b->x=(short)func_020224c0((char *)o, ((*o->pc >> 16)&255), (u16)o->pc[1]) << 4;
-            b->y=(short)func_020224c0((char *)o, ((*o->pc >> 16)&255), (u16)(o->pc[1] >> 16)) << 4;
-            b->z=(short)func_020224c0((char *)o, ((*o->pc >> 16)&255), (u16)o->pc[2]) << 4;
+            b->x=(short)func_020224c0(o, ((*o->pc >> 16)&255), (u16)o->pc[1]) << 4;
+            b->y=(short)func_020224c0(o, ((*o->pc >> 16)&255), (u16)(o->pc[1] >> 16)) << 4;
+            b->z=(short)func_020224c0(o, ((*o->pc >> 16)&255), (u16)o->pc[2]) << 4;
             o->sb.v=*b;
             o->pc+=3;
             break;
@@ -76,21 +76,21 @@ int func_0202359c(Obj *o) {
             if(func_02022644((char *)o,&o->sc,&o->d)) stop=1;
             break;
         case 0x27:
-            o->b1=(u16)func_020224c0((char *)o,((*o->pc >> 16)&255),(u16)*o->pc);
+            o->b1=(u16)func_020224c0(o,((*o->pc >> 16)&255),(u16)*o->pc);
             func_02023eb8(o);
             o->pc++;
             break;
         case 0x28:
-            o->c8=func_020224c0((char *)o,((*o->pc >> 16)&255),(u16)*o->pc);
+            o->c8=func_020224c0(o,((*o->pc >> 16)&255),(u16)*o->pc);
             func_02023f28((char *)o);
             o->pc++;
             break;
         case 0x29: {
             int a,b,c,d;
-            a=func_020224c0((char *)o,((*o->pc >> 16)&255),(u16)o->pc[1]);
-            b=func_020224c0((char *)o,((*o->pc >> 16)&255),(u16)(o->pc[1] >> 16));
-            c=func_020224c0((char *)o,((*o->pc >> 16)&255),(u16)o->pc[2]);
-            d=func_020224c0((char *)o,((*o->pc >> 16)&255),(u16)(o->pc[2] >> 16));
+            a=func_020224c0(o,((*o->pc >> 16)&255),(u16)o->pc[1]);
+            b=func_020224c0(o,((*o->pc >> 16)&255),(u16)(o->pc[1] >> 16));
+            c=func_020224c0(o,((*o->pc >> 16)&255),(u16)o->pc[2]);
+            d=func_020224c0(o,((*o->pc >> 16)&255),(u16)(o->pc[2] >> 16));
             o->ca=a;
             o->cc=b | (c << 5) | (d << 10);
             func_02023f4c((struct F02023f4c *)o);

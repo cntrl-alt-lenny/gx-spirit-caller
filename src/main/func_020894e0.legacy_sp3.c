@@ -14,7 +14,7 @@ typedef struct Obj {
 } Obj;
 
 extern int func_02097ea4(void *strm, int off, int sel);
-extern int func_02097f10(void *strm, void *buf, int n);
+extern int func_02097f10(void *file, void *dst, int length);
 extern void *func_020897fc(void *a, int n, void *cb, void *obj, int z);
 extern void func_02088fe4(void);
 extern void func_02088ff0(void);

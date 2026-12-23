@@ -7,7 +7,7 @@
  * ov021's reachable cohort looks like an ov006-style state machine: per-state
  * enter / finalize / step methods over a central state word + two subobjects.
  * Full recipe library (ov005/ov015 §VERIFIED): register-reshape, BIND THE STRUCT
- * BASE to a `char *s` local, divmod r0/r1 (func_020b3870 quotient by name /
+ * BASE to a `char *s` local, divmod r0/r1 (_s32_div_f quotient /
  * remainder via long long >>32), bitfield-for-shift (`:N` struct, not &mask),
  * branch-tail-dup.
  *

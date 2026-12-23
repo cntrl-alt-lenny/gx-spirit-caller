@@ -1,4 +1,4 @@
-/* func_02049f38: 2x same-helper-returns-ptr + 2 field writes (mwcc 1.2/sp3).
+/* func_02049f38: 2x same-helper-returns-ptr + 2 field writes (mwcc 1.2/sp4).
  *
  *     push  {r4, r5, lr}
  *     sub   sp, sp, #4

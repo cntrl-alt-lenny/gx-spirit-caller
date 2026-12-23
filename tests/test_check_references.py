@@ -20,11 +20,14 @@ ABS32, PC24 = 2, 1
 
 
 def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_02000000", 0, 32),),
-             rel=False) -> bytes:
+             rel=False, before=0) -> bytes:
     """A minimal ARM ELF relocatable: .text, .symtab, .strtab, .rel(a).text, .shstrtab.
 
+    `before` puts an earlier, separate `.text` of that many bytes in front, as
+    mwcc does for each function; offsets stay relative to the main one.
+
     `relocs` is a list of (offset, type, symbol) where symbol is an external
-    name, or ("local", value) for a label defined in .text.
+    name, ("local", value) for a label defined in .text, or (name, addend).
     """
     strtab = bytearray(b"\0")
 
@@ -43,13 +46,14 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
         index[name] = len(syms)
         syms.append(struct.pack("<IIIBBH", s(name), value, size, 0x12, 0, 1))
     for _off, _type, sym in relocs:
-        if isinstance(sym, str) and sym not in index:
-            index[sym] = len(syms)
-            syms.append(struct.pack("<IIIBBH", s(sym), 0, 0, 0x10, 0, 0))
+        name = sym if isinstance(sym, str) else sym[0]
+        if name != "local" and name not in index:
+            index[name] = len(syms)
+            syms.append(struct.pack("<IIIBBH", s(name), 0, 0, 0x10, 0, 0))
     rel_entries = bytearray()
     for off, rtype, sym in relocs:
         if isinstance(sym, tuple):
-            sym_index, addend = 1, sym[1]
+            sym_index, addend = 1 if sym[0] == "local" else index[sym[0]], sym[1]
         else:
             sym_index, addend = index[sym], 0
         if rel:
@@ -58,6 +62,8 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
             rel_entries += struct.pack("<IIi", off, (sym_index << 8) | rtype, addend)
     shstr = b"\0.text\0.symtab\0.strtab\0.rela.text\0.shstrtab\0"
     sh_name = {".text": 1, ".symtab": 7, ".strtab": 15, ".rela.text": 23, ".shstrtab": 34}
+    main = 2 if before else 1  # section index of the main .text
+    syms = [s[:14] + struct.pack("<H", main) if s[14:] == b"\1\0" else s for s in syms]
     body = bytearray(b"\0" * 52)
     offsets = {}
     for name, data in ((".text", text), (".symtab", b"".join(syms)), (".strtab", bytes(strtab)),
@@ -70,15 +76,17 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
         body.append(0)
     shoff = len(body)
     headers = [struct.pack("<IIIIIIIIII", *([0] * 10))]
+    if before:
+        headers.append(struct.pack("<IIIIIIIIII", sh_name[".text"], 1, 0x6, 0, 52, before, 0, 0, 4, 0))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".text"], 1, 0x6, 0, *offsets[".text"], 0, 0, 4, 0))
-    headers.append(struct.pack("<IIIIIIIIII", sh_name[".symtab"], 2, 0, 0, *offsets[".symtab"], 3, 2, 4, 16))
+    headers.append(struct.pack("<IIIIIIIIII", sh_name[".symtab"], 2, 0, 0, *offsets[".symtab"], main + 2, 2, 4, 16))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".strtab"], 3, 0, 0, *offsets[".strtab"], 0, 0, 1, 0))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".rela.text"], 9 if rel else 4, 0, 0,
-                               *offsets[".rela.text"], 2, 1, 4, 8 if rel else 12))
+                               *offsets[".rela.text"], main + 1, main, 4, 8 if rel else 12))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".shstrtab"], 3, 0, 0, *offsets[".shstrtab"], 0, 0, 1, 0))
     body += b"".join(headers)
     ident = b"\x7fELF\x01\x01\x01" + b"\0" * 9
-    header = ident + struct.pack("<HHIIIIIHHHHHH", 1, 40, 1, 0, 0, shoff, 0, 52, 0, 0, 40, 6, 5)
+    header = ident + struct.pack("<HHIIIIIHHHHHH", 1, 40, 1, 0, 0, shoff, 0, 52, 0, 0, 40, main + 5, main + 4)
     body[:52] = header
     return bytes(body)
 
@@ -115,6 +123,22 @@ class TestCompare(unittest.TestCase):
         built = make_elf([(0x1c, ABS32, ("local", 0x10))])
         self.assertEqual(self._diff(original, built), [])
 
+    def test_one_text_section_per_function_matches_a_single_one(self):
+        funcs = (("func_02000000", 0, 8), ("func_02000008", 8, 24))
+        original = make_elf([(0x1c, ABS32, "data_02100000"), (0xc, PC24, ("local", 0x10))],
+                            functions=funcs)
+        built = make_elf([(0x14, ABS32, "data_02100000"), (0x4, PC24, ("local", 0x8))],
+                         text=b"\0" * 24, functions=(("func_02000008", 0, 24),), before=8)
+        self.assertEqual(self._diff(original, built), [])
+
+    def test_wrong_reference_in_a_later_text_section_is_found(self):
+        original = make_elf([(0x1c, ABS32, "data_02100000")],
+                            functions=(("func_02000000", 0, 8), ("func_02000008", 8, 24)))
+        built = make_elf([(0x14, ABS32, "data_02100004")], text=b"\0" * 24,
+                         functions=(("func_02000008", 0, 24),), before=8)
+        [d] = self._diff(original, built)
+        self.assertEqual((d.kind, d.offset, d.function), ("wrong-target", 0x1c, "func_02000008"))
+
     def test_rel_implicit_addend_is_read(self):
         text = bytearray(32)
         struct.pack_into("<i", text, 0x1c, 4)
@@ -124,7 +148,7 @@ class TestCompare(unittest.TestCase):
         self.assertEqual((d.kind, d.original.addend, d.built.addend), ("wrong-target", 4, 0))
 
 
-class TestMain(unittest.TestCase):
+class _TreeCase(unittest.TestCase):
     def _tree(self, original: bytes, built: bytes) -> Path:
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -146,6 +170,8 @@ class TestMain(unittest.TestCase):
             code = cr.main(list(args))
         return code, out.getvalue()
 
+
+class TestMain(_TreeCase):
     def test_wrong_reference_fails_then_baseline_tolerates_and_ratchets(self):
         good = make_elf([(0x1c, ABS32, "data_02100000")])
         root = self._tree(good, make_elf([(0x1c, ABS32, "data_02100004")]))
@@ -214,6 +240,216 @@ class TestMain(unittest.TestCase):
         code, out = self._main("--version", "eur", "--root", str(root))
         self.assertEqual(code, 2)
         self.assertIn("missing build/eur/src/main/func_02000000.o", out)
+
+
+# A 0x20-byte object with inner labels at +8 and +0x10, the next object, and a function.
+SYMBOLS = """\
+data_01fffff0 kind:bss addr:0x01fffff0
+func_02000000 kind:function(arm,size=0x20) addr:0x02000000
+func_02000020 kind:function(arm,size=0x20) addr:0x02000020
+data_02100000 kind:bss addr:0x02100000
+data_02100008 kind:bss addr:0x02100008
+data_02100010 kind:bss addr:0x02100010
+data_02100020 kind:bss addr:0x02100020
+data_02100028 kind:bss addr:0x02100028
+data_02100030 kind:bss addr:0x02100030
+"""
+RELOCS = """\
+from:0x0200001c kind:load to:0x02100008 module:main
+from:0x0200003c kind:load to:0x02100030 module:main
+"""
+ENTRY = "main\tdata_02100000\t0x02100000\t0x02100020\tfunc_02000000 clears 0x20 bytes from the base"
+INNER = [(0x1c, ABS32, "data_02100008")]
+
+
+class TestProvenObjects(_TreeCase):
+    """`base + offset` equals an inner label inside a listed object, and nowhere else."""
+
+    def _run(self, original, built, *entries):
+        root = self._tree(make_elf(original), make_elf(built))
+        (root / "config/eur/arm9/symbols.txt").write_text(SYMBOLS, encoding="utf-8")
+        (root / "config/eur/arm9/relocs.txt").write_text(RELOCS, encoding="utf-8")
+        if entries:
+            (root / "config/eur/proven_objects.txt").write_text(
+                "# comment\n" + "\n".join(entries) + "\n", encoding="utf-8")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code, out = self._main("--version", "eur", "--root", str(root), "--list")
+        return code, out + err.getvalue()
+
+    def _refused(self, built, *entries, original=INNER):
+        code, out = self._run(original, built, *entries)
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEW: [eur] src/main/func_02000000.c: wrong-target at .text+0x1c", out)
+        self.assertNotIn("ACCEPTED", out)
+
+    def test_base_plus_offset_is_the_inner_label(self):
+        code, out = self._run(INNER, [(0x1c, ABS32, ("data_02100000", 8))], ENTRY)
+        self.assertEqual(code, 0, out)
+        self.assertIn("ACCEPTED inside data_02100000:", out)
+        self.assertIn("1 listed, 1 references accepted", out)
+
+    def test_unlisted_object_fails(self):
+        self._refused([(0x1c, ABS32, ("data_02100000", 8))])
+
+    def test_wrong_offset_inside_the_object_fails(self):
+        for offset in (0, 4, 9, 0x10, 0x1c):
+            with self.subTest(offset=offset):
+                self._refused([(0x1c, ABS32, ("data_02100000", offset))], ENTRY)
+
+    def test_target_at_or_past_the_end_fails(self):
+        for label, offset in (("data_02100020", 0x20), ("data_02100028", 0x28)):
+            with self.subTest(label=label):
+                self._refused([(0x1c, ABS32, ("data_02100000", offset))], ENTRY,
+                              original=[(0x1c, ABS32, label)])
+
+    def test_wrong_object_fails_even_at_the_right_address(self):
+        for base, offset in (("data_02100020", -0x18), ("data_02100010", -8), ("Other_02100000", 8)):
+            with self.subTest(base=base):
+                self._refused([(0x1c, ABS32, (base, offset))], ENTRY)
+
+    def test_the_rule_has_one_direction_and_no_original_addend(self):
+        self._refused([(0x1c, ABS32, ("data_02100008", -8))], ENTRY,
+                      original=[(0x1c, ABS32, "data_02100000")])
+        for offset in (8, 0xc):
+            self._refused([(0x1c, ABS32, ("data_02100000", offset))], ENTRY,
+                          original=[(0x1c, ABS32, ("data_02100008", 4))])
+
+    def test_a_call_and_a_raw_number_are_not_covered(self):
+        code, out = self._run([(0x1c, PC24, "data_02100008")], [(0x1c, PC24, ("data_02100000", 8))], ENTRY)
+        self.assertEqual(code, 1, out)
+        self.assertIn("wrong-target", out)
+        code, out = self._run(INNER, [], ENTRY)
+        self.assertEqual(code, 1, out)
+        self.assertIn("missing-reloc", out)
+
+    def test_an_entry_nothing_needs_fails(self):
+        code, out = self._run(INNER, INNER, ENTRY)
+        self.assertEqual(code, 1, out)
+        self.assertIn("UNUSED: [eur] data_02100000", out)
+
+    def test_another_regions_list_does_not_apply(self):
+        root = self._tree(make_elf(INNER), make_elf([(0x1c, ABS32, ("data_02100000", 8))]))
+        (root / "config/usa").mkdir()
+        (root / "config/usa/proven_objects.txt").write_text(ENTRY + "\n", encoding="utf-8")
+        code, out = self._main("--version", "eur", "--root", str(root))
+        self.assertEqual(code, 1, out)
+
+    def test_only_section_padding_may_follow_an_end_without_a_symbol(self):
+        def run(end, section_end):
+            size = int(end, 16) - 0x02100030
+            entry = f"main\tdata_02100030\t0x02100030\t{end}\tfunc_02000020 clears 0x{size:x} bytes"
+            root = self._tree(make_elf([(0x1c, ABS32, "data_02100034")]),
+                              make_elf([(0x1c, ABS32, ("data_02100030", 4))]))
+            config = root / "config/eur"
+            (config / "arm9/symbols.txt").write_text(
+                SYMBOLS + "data_02100034 kind:bss addr:0x02100034\n", encoding="utf-8")
+            (config / "arm9/relocs.txt").write_text(RELOCS, encoding="utf-8")
+            delinks = config / "arm9/delinks.txt"
+            delinks.write_text(f"    .bss start:0x02100000 end:{section_end} kind:bss align:32\n"
+                               + delinks.read_text(encoding="utf-8"), encoding="utf-8")
+            (config / "proven_objects.txt").write_text(entry + "\n", encoding="utf-8")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                code, out = self._main("--version", "eur", "--root", str(root), "--list")
+            return code, out + err.getvalue()
+
+        code, out = run("0x02100044", "0x02100060")
+        self.assertEqual(code, 0, out)
+        # A symbol in the gap, or a section that goes on after the padding.
+        for end, section_end in (("0x02100032", "0x02100040"), ("0x02100044", "0x02100080")):
+            with self.subTest(end=end, section_end=section_end):
+                code, out = run(end, section_end)
+                self.assertEqual(code, 2, out)
+                self.assertIn("where no symbol or section edge lies", out)
+
+    def _run_with_sections(self, entry, delinks):
+        """The check's exit code and output for one entry, with more lines in delinks.txt."""
+        root = self._tree(make_elf(INNER), make_elf([(0x1c, ABS32, ("data_02100000", 8))]))
+        config = root / "config/eur"
+        (config / "arm9/symbols.txt").write_text(SYMBOLS, encoding="utf-8")
+        (config / "arm9/relocs.txt").write_text(RELOCS, encoding="utf-8")
+        path = config / "arm9/delinks.txt"
+        path.write_text(path.read_text(encoding="utf-8") + "\n" + delinks, encoding="utf-8")
+        (config / "proven_objects.txt").write_text(entry + "\n", encoding="utf-8")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code, out = self._main("--version", "eur", "--root", str(root))
+        return code, out + err.getvalue()
+
+    def test_a_range_that_swallows_the_next_object_gives_no_verdict(self):
+        no_size = "main\tdata_02100000\t0x02100000\t0x02100020\tfunc_02000000 indexes whole records"
+        base = "src/main/base.c:\n    .bss start:0x02100000 end:0x02100020\n"
+        own_base = "    .bss start:0x02100000 end:0x02100020\n"
+        short_base = "src/main/base.c:\n    .bss start:0x02100000 end:0x02100010\n"
+        nested = base + "src/main/next.c:\n    .bss start:0x02100010 end:0x02100020\n"
+        assembly = "src/main/bss.s:\n    .bss start:0x02100000 end:0x02100010\n"
+        cases = {
+            "its evidence says 0x20 bytes": (ENTRY.replace("0x02100020", "0x02100028"), ""),
+            "its evidence says 0x20 bytes ": (ENTRY.replace("0x02100020", "0x02100010"), ""),
+            "goes past 0x02100010, the end of src/main/base.c": (ENTRY, short_base),
+            "goes past 0x02100010, the end of src/main/base.c ": (no_size, short_base),
+            "swallows data that src/main/next.c defines at 0x02100010": (no_size, nested),
+            "unconfirmed length": (no_size, ""),
+            "unconfirmed length ": (no_size, assembly),
+        }
+        for why, (entry, delinks) in cases.items():
+            with self.subTest(why=why):
+                code, out = self._run_with_sections(entry, delinks)
+                self.assertEqual(code, 2, out)
+                self.assertIn(why.strip(), out)
+        # The same object, confirmed by a size or by the C file that defines it (here the only unit).
+        for entry, delinks in ((ENTRY, ""), (ENTRY, own_base), (no_size, own_base)):
+            with self.subTest(entry=entry, delinks=delinks):
+                code, out = self._run_with_sections(entry, delinks)
+                self.assertEqual(code, 0, out)
+
+    def test_a_range_may_not_leave_the_section_of_its_base(self):
+        header = "    .data start:0x02100000 end:0x02100010 kind:data align:32\n"
+        root = self._tree(make_elf(INNER), make_elf([(0x1c, ABS32, ("data_02100000", 8))]))
+        config = root / "config/eur"
+        (config / "arm9/symbols.txt").write_text(SYMBOLS, encoding="utf-8")
+        (config / "arm9/relocs.txt").write_text(RELOCS, encoding="utf-8")
+        path = config / "arm9/delinks.txt"
+        path.write_text(header + path.read_text(encoding="utf-8"), encoding="utf-8")
+        (config / "proven_objects.txt").write_text(ENTRY + "\n", encoding="utf-8")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code, _out = self._main("--version", "eur", "--root", str(root))
+        self.assertEqual(code, 2)
+        self.assertIn("the end of its section", err.getvalue())
+
+    def test_invalid_entries_give_no_verdict(self):
+        good = ENTRY.split("\t")
+
+        def entry(**change):
+            names = ("module", "base", "start", "end", "evidence")
+            return "\t".join(change.get(n, v) for n, v in zip(names, good, strict=True))
+
+        second = "main\tdata_02100010\t0x02100010\t0x02100028\tfunc_02000000"
+        cases = {
+            "expected 5 tab-separated": ["\t".join(good[:4])],
+            "has no evidence": [entry(evidence=" ")],
+            "names no function that loads": [entry(evidence="it is obviously one object")],
+            "names no function that loads ": [entry(evidence="func_02000020 loads another object")],
+            "names func_02000010, which is not a function": [
+                entry(evidence="func_02000000 clears 0x20 bytes; func_02000010 reaches the end")],
+            "is not a data symbol of main at": [entry(base="data_02100004", start="0x02100004")],
+            "is not a data symbol of main at ": [entry(start="0x02100004")],
+            "is not a data symbol of main": [entry(base="func_02000000", start="0x02000000")],
+            "ends at or before": [entry(end="0x02100000")],
+            "where no symbol or section edge lies": [entry(end="0x02100022")],
+            "contains the function": [entry(base="data_01fffff0", start="0x01fffff0")],
+            "overlaps data_02100000": [ENTRY, second],
+            "overlaps data_02100000 ": [ENTRY, ENTRY],
+            "unknown module": [entry(module="overlay(2)")],
+            "lower-case digits": [entry(end="0x2100020")],
+        }
+        for why, entries in cases.items():
+            with self.subTest(why=why):
+                code, out = self._run(INNER, [(0x1c, ABS32, ("data_02100000", 8))], *entries)
+                self.assertEqual(code, 2, out)
+                self.assertIn(why.strip(), out)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,11 @@
 typedef struct Header { unsigned char pad[12]; unsigned short offset, count; } Header;
 typedef struct Entry { int type; signed char name[0x20]; int a,b; void **out; void (*callback)(int); int arg; void *data; } Entry;
-typedef struct Queue { char pad[0x74]; short end,start; } Queue;
-extern Queue data_0219a834;
-extern char data_02197434[];
+typedef struct {
+    char pad0[0x12b4];
+    Entry entries[0x90];
+    short end, start;
+} Block;
+extern Block data_02197434;
 extern char data_020c689c[],data_020c68a8[],data_020c68b4[],data_020c68c0[];
 extern void *func_02006c0c(void *,int,int);
 extern void Task_Invoke(void *p);
@@ -14,12 +17,10 @@ extern void *func_0202befc(int);
 extern void *func_0202bf90(int id);
 extern void *func_0202c6ac(int id);
 int func_02022ee4(int mode) {
-    char *base = data_02197434;
+    Block *block = &data_02197434;
     Entry *e;
-    int next;
-    short *q;
-    if (data_0219a834.start == data_0219a834.end) return 0;
-    e = &((Entry *)(base + 0x12b4))[((Queue *)(base + 0x3400))->start];
+    if (data_02197434.start == data_02197434.end) return 0;
+    e = &block->entries[block->start];
     if (e->data == 0) {
         if (mode == 2) return 0;
         switch (e->type) {
@@ -56,17 +57,7 @@ int func_02022ee4(int mode) {
     Task_Invoke(e->data);
     e->data = 0;
     if (e->callback) e->callback(e->arg);
-    base += 0x3400;
-    ((Queue *)base)->start = 1 + ((Queue *)base)->start;
-    if (((Queue *)base)->start >= 0x90) ((Queue *)base)->start = 0;
+    block->start = 1 + block->start;
+    if (block->start >= 0x90) block->start = 0;
     return 1;
 }
-
-
-
-
-
-
-
-
-

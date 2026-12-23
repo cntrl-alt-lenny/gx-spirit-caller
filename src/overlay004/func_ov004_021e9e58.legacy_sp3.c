@@ -1,0 +1,15 @@
+#include "ov004_wifi.h"
+
+extern unsigned char data_ov004_02293b70;
+
+void func_ov004_021e9e58(void) {
+    if (func_ov004_021fed24(1) != 0) {
+        return;
+    }
+    if (data_ov004_02293b70 != 0) {
+        func_ov004_021e36c4();
+    }
+    func_ov004_021fec44(3, 1, 1, 8);
+    func_ov004_021fec44(3, 0, 0x14, 8);
+    func_ov004_021e7958(func_ov004_021e9d18);
+}

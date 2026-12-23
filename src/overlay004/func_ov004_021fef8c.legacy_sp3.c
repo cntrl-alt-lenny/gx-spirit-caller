@@ -1,0 +1,7 @@
+#include "ov004_wifi.h"
+
+extern int func_020807fc(CharCanvas *canvas, Font *font, int x, int y, int color, u16 character);
+
+void func_ov004_021fef8c(CharCanvas *h, int x, int a3, int a4, u16 key, int which) {
+    func_020807fc(h, &data_ov004_02293c84->fonts[which], x, a3, a4, key);
+}

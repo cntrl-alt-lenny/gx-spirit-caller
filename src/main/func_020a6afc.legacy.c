@@ -1,4 +1,4 @@
-/* func_020a6afc: strcpy-like copy loop using signed-char reads. Leaf, no
+/* func_020a6afc: strcpy-like copy loop (char is signed). Leaf, no
  * stack frame.
  *
  *     ldrsb r2, [r1]
@@ -18,16 +18,9 @@
  *     bx    lr
  */
 
-char *func_020a6afc(char *dst, volatile signed char *src) {
+char *func_020a6afc(char *dst, const char *src) {
     char *result = dst;
-    signed char c = *src;
-    if (c != 0) {
-        do {
-            c = *src;
-            *dst++ = c;
-            c = *(++src);
-        } while (c != 0);
-    }
+    while (*src) *dst++ = *src++;
     *dst = 0;
     return result;
 }

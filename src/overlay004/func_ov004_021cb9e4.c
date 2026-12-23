@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov004_core.h"
+
 typedef struct Obj {
     int resource, unused, dest, offset;
     u16 size;
@@ -7,7 +7,6 @@ typedef struct Obj {
     u16 flags;
     char tail[18];
 } Obj;
-struct Ov000Curve;
 extern void Fill32(unsigned int value, void *dest, int size_bytes);
 extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short c2);
 extern void func_02001d68(int arg);
@@ -16,7 +15,7 @@ extern void Task_Invoke(void *p);
 extern int func_0201d47c(Obj *o);
 extern int func_0201d760(int arg);
 extern int func_0201e5b8(Obj *o);
-extern int func_0202c0c0(void *p);
+extern char *func_0202c0c0(int id);
 extern void func_0208c940(void);
 extern void *func_0208dd9c(void);
 extern int func_0208de4c(void);
@@ -24,22 +23,21 @@ extern int func_0208e0a0(void);
 extern int OS_SPrintf(signed char *, const signed char *, ...);
 extern void func_02094504(int, int, int);
 extern void func_02094550(int *src, int *dst, unsigned int count);
-extern void func_ov000_021abd50(struct Ov000Curve *p, int start, int base, int type, int a, int b, int c, int hi, int margin);
+extern void func_ov000_021abd50(Ov000Curve *p, int start, int base, int type, int a, int b, int c, int hi, int margin);
 extern void func_ov004_021c9fcc(void *rec, int a, int b, int c, int d);
 extern void func_ov004_021ca4f8(void);
-extern void func_ov004_021cb63c(int,int,int);
-extern void func_ov004_021cbf60(void *self);
+extern void func_ov004_021cb63c(int,char *,int);
+extern void func_ov004_021cbf60(int index);
 extern int func_ov004_021d8648(char *self);
-extern char data_ov004_0220b500[];
 extern struct { u32 first; unsigned int mode:3; unsigned int rest:29; } data_02104f4c;
 extern signed char data_ov004_02209bd4[],data_ov004_02209be8[],data_ov004_02209c00[],data_ov004_02209c14[],data_ov004_02209c2c[],data_ov004_02209c4c[],data_ov004_02209c60[];
-extern char data_ov004_022105d8[],data_ov004_022915e8[];
-#define STATE(o) (*(int *)(self + (o)))
+extern char data_ov004_022915e8[];
 static inline void layers(volatile u32 *reg, u32 mask, int on) {
     u32 bits = (*reg & 0x1f00) >> 8;
     if (on) *reg = (*reg & ~0x1f00) | ((bits | mask) << 8);
     else *reg = (*reg & ~0x1f00) | ((bits & ~mask) << 8);
 }
+
 void func_ov004_021cb9e4(void) {
     Obj a;
     signed char name[32];
@@ -47,13 +45,13 @@ void func_ov004_021cb9e4(void) {
     Obj c;
     u16 colors[16];
     Obj d;
-    char *self;
+    Ov004Scene *self;
     int resource;
     int i;
     layers((volatile u32 *)0x04000000,14,0);
     layers((volatile u32 *)0x04001000,6,0);
-    self = data_ov004_0220b500;
-    STATE(0x44) = 0;
+    self = &data_ov004_0220b500;
+    self->unk44 = 0;
     func_ov004_021ca4f8();
     func_02001d68(data_02104f4c.mode);
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | 3;
@@ -66,7 +64,7 @@ void func_ov004_021cb9e4(void) {
     a.resource = resource;
     a.flags = (a.flags & ~15) | 7;
     a.offset = 0x5040;
-    a.dest = (int)data_ov004_022105d8;
+    a.dest = (int)data_ov004_0220b500.panelTiles;
     a.size = 0x80;
     func_0201e5b8(&a);
     Task_Invoke((void *)resource);
@@ -87,7 +85,7 @@ void func_ov004_021cb9e4(void) {
     a.resource = resource;
     a.flags = (a.flags & ~15) | 7;
     a.offset = 0x7040;
-    a.dest = (int)(self+0x5258);
+    a.dest = (int)self->cardTiles;
     a.size = 0x80;
     func_0201e5b8(&a);
     Task_Invoke((void *)resource);
@@ -119,7 +117,7 @@ void func_ov004_021cb9e4(void) {
     func_02001bc8(colors,0x3860,0x779b);
     func_02094550((int *)colors,(int *)0x05000660,0x20);
     func_ov004_021cbf60(0);
-    for (i=0;i<3;i++) func_ov004_021cb63c(i+6,func_0202c0c0((void *)(i+0x3b8)),0x80);
+    for (i=0;i<3;i++) func_ov004_021cb63c(i+6,func_0202c0c0(i+0x3b8),0x80);
     resource = func_02006c0c(data_ov004_02209c4c,4,0);
     func_0201d47c(&d);
     d.flags = (d.flags & ~15) | 9;
@@ -128,28 +126,22 @@ void func_ov004_021cb9e4(void) {
     d.dest = 0;
     d.size = 0x20;
     func_0201e5b8(&d);
-    func_02094550((int *)func_0201d760(resource),(int *)(self+0x5ed8),0x20);
+    func_02094550((int *)func_0201d760(resource),(int *)self->palette,0x20);
     Task_Invoke((void *)resource);
-    func_ov004_021c9fcc(self+0x5f90,(int)data_ov004_02209c60,2,0x8080,1);
+    func_ov004_021c9fcc(&self->sprites,(int)data_ov004_02209c60,2,0x8080,1);
     func_ov004_021d8648(data_ov004_022915e8);
     layers((volatile u32 *)0x04000000,14,1);
     layers((volatile u32 *)0x04001000,12,1);
     func_0208c940();
     *(volatile u32 *)0x04001000 |= 0x10000;
-    Fill32(0,self+0x158,0xa0);
-    STATE(0x90)=-1;
-    STATE(0xa8)=-1;
-    STATE(0xac)=-1;
-    STATE(0xb0)=-1;
-    STATE(0xa0)=0;
-    STATE(0x98)=2;
-    func_ov000_021abd50((struct Ov000Curve *)(self+0x1f8),0xe4,0x22,0x1a,0x9d,0x14,0x14,STATE(0x98)*6,0x14);
-    STATE(0x94)=0;
-    STATE(0x8c)=0;
+    Fill32(0,self->drawn,sizeof(self->drawn));
+    self->selection=-1;
+    self->unka8=-1;
+    self->unkac=-1;
+    self->action=-1;
+    self->unka0=0;
+    self->unk98=2;
+    func_ov000_021abd50(&self->scrollBar,0xe4,0x22,0x1a,0x9d,0x14,0x14,self->unk98*6,0x14);
+    self->unk94=0;
+    self->slide=0;
 }
-
-
-
-
-
-

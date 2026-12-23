@@ -3,8 +3,7 @@ struct Slot { unsigned int id:13, rest:19; };
 extern char data_ov002_022ce288[];
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022d016c[];
-/* Original supplies only player and index to this four-argument thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021d6808(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern int func_ov002_021de408(int a, int b);
 int func_ov002_02211174(struct Ov002Self *self) {

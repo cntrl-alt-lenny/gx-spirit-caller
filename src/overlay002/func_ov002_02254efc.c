@@ -6,7 +6,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a8[];
 extern int func_ov002_021b3fd8(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_021ba104(int a, int b, int c);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d5b80(int arg0, int arg1, int arg2, int arg3);
 void func_ov002_02254efc(int a, int b)
 {

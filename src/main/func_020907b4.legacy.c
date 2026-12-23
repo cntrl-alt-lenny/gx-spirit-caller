@@ -1,11 +1,7 @@
-typedef void (*IrqCallback)(int);
-typedef struct {
-    IrqCallback callback;
-    int enabled;
-    int argument;
-} IrqCallbackInfo;
+/* func_020907b4: set the callback for every interrupt in `mask`. */
+#include "game/irq_callback.h"
+
 extern IrqCallback OSi_IrqCallbackTable[];
-extern IrqCallbackInfo data_021a6354[];
 
 void func_020907b4(unsigned int mask, IrqCallback callback) {
     int index;
@@ -21,7 +17,7 @@ void func_020907b4(unsigned int mask, IrqCallback callback) {
             }
             if (entry) {
                 entry->callback = callback;
-                entry->argument = 0;
+                entry->arg = 0;
                 entry->enabled = 1;
             }
         }

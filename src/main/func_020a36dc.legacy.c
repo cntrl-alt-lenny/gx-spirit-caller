@@ -17,10 +17,10 @@ typedef struct {
 
 extern Base_t *data_021a98f8;
 
-extern int func_020a37e0(int a, int b, int c, int d, unsigned short e);
+extern int func_020a37e0(int a, void *b, unsigned int c, int unused, unsigned short e);
 extern void func_020a41f8(void);
 
-int func_020a36dc(int arg0, int arg1, int arg2) {
+int func_020a36dc(void *arg0, int arg1, int arg2) {
     Base_t *base = data_021a98f8;
     unsigned short v1 = (unsigned short)arg1;
     unsigned short v2 = (unsigned short)arg2;

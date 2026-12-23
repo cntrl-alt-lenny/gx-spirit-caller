@@ -37,7 +37,7 @@
         .extern func_ov004_021d855c
         .extern func_ov004_021d86ac
         .extern func_ov004_021d8be4
-        .extern func_ov004_021e7c1c_unk
+        .extern func_ov004_021e7c1c
         .global func_ov004_021db7f4
         .arm
 func_ov004_021db7f4:
@@ -183,7 +183,7 @@ func_ov004_021db7f4:
     mov r0, r6
     mov r1, r5
     mov r2, r4
-    bl func_ov004_021e7c1c_unk
+    bl func_ov004_021e7c1c
     mov r0, r6
     bl Task_InvokeLocked
     bl func_020062b0

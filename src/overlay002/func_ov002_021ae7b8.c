@@ -1,4 +1,4 @@
-extern int func_ov002_0229cd5c();
+extern void *func_ov002_0229cd5c(void *dst, int size);
 
 typedef struct A {
     int pad0[2];

@@ -809,7 +809,8 @@ class TestDraftAsidePath(unittest.TestCase):
         # sources must never pick this up, or the "multiple rules
         # generate" bug this fix exists to prevent just moves to a new
         # filename instead of actually going away.
-        for name in ("func_X.c", "func_X.legacy.c", "func_X.legacy_sp3.c", "func_X.thumb.c"):
+        for name in ("func_X.c", "func_X.legacy.c", "func_X.legacy_sp3.c",
+                     "func_X.sp1p2.c", "func_X.thumb.c"):
             with self.subTest(name=name):
                 result = cl.draft_aside_path(Path("src/main") / name)
                 self.assertFalse(result.name.endswith(".c"))

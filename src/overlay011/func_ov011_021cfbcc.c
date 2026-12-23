@@ -4,9 +4,10 @@ struct Main { char pad[0x2b0]; unsigned low:13; unsigned stage:8; unsigned high:
 extern struct State data_ov011_021d403c;
 extern struct Main data_ov011_021d4000;
 extern short data_020bef80[];
-extern int func_ov011_021cf060(void),func_ov011_021cf2dc(void),func_ov000_021af378(void),func_ov011_021cfb70(void),func_0202c0c0(int);
+extern int func_ov011_021cf060(void),func_ov011_021cf2dc(void),func_ov000_021af378(void),func_ov011_021cfb70(void);
+extern char *func_0202c0c0(int id);
 extern void func_ov011_021cf048(void),func_ov011_021cc7f8(void),func_ov011_021cdb94(void),func_ov011_021c9d80(void),func_ov011_021c9d60(void),func_ov011_021cd638(void),func_ov011_021ca600(void),func_ov011_021ca67c(void),func_ov011_021cb218(void);
-extern void func_ov000_021ab564(int,int),func_ov000_021ab520(int,int),func_ov000_021ab5ac(int,int),func_ov000_021ab4ec(int,int),func_ov000_021ab8f8(void),func_ov000_021ace4c(unsigned int),func_ov000_021acef8(int),func_ov000_021add44(int,int);
+extern void func_ov000_021ab564(int,int),func_ov000_021ab520(int,int),func_ov000_021ab5ac(int,int),func_ov000_021ab4ec(int,int),func_ov000_021ab8f8(void),func_ov000_021ace4c(unsigned int),func_ov000_021acef8(int),func_ov000_021add44(char *,int);
 /* The original supplies only r0 to this three-argument definition. */
 extern void func_ov011_021ce324();
 void func_ov011_021cfbcc(void) {

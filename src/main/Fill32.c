@@ -14,7 +14,7 @@
  * own (see codegen-walls.md C-12 for the general asm-void pattern).
  */
 
-asm void Fill32(void) {
+asm void Fill32(int value, void *dst, int size) {
     nofralloc
     add     ip, r1, r2
 loop_top:

@@ -12,7 +12,7 @@ typedef struct {
     unsigned char b_41;
 } state_b41_t;
 
-void func_02087ea0(state_b41_t **pp, unsigned char b) {
+void func_02087ea0(state_b41_t **pp, int b) {
     state_b41_t *p = *pp;
     if (p != 0) p->b_41 = b;
 }

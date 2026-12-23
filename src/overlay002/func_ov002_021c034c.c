@@ -2,7 +2,6 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1a8[];
 extern char data_ov002_022cf1ac[];
-/* The assembly reads r0 from this wrapper, whose current C definition says void. */
 extern int func_ov002_021b314c(int arg0, int arg1, int arg2);
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
 extern int func_ov002_021b9ecc(int a, int b);

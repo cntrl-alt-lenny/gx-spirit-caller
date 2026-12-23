@@ -1,7 +1,7 @@
 #include "ov008_core.h"
 
 extern int func_0208de94(void);
-extern void func_02005088(void *, int, void *, int, int, int);
+extern void func_02005088(void *, char *, void *, int, int, int);
 extern int func_02001e5c(void *);
 extern void func_ov008_021b1d08(int);
 
@@ -19,7 +19,7 @@ void func_ov008_021b1f28(void) {
     if ((*(int **)data_ov008_021b270c)[26] != 0) {
         ret = func_0208de94();
         o = *(int **)data_ov008_021b270c;
-        func_02005088((char *)o + 0x28, o[20], (char *)ret + 0x24e0, 6, o[13], 0xc);
+        func_02005088((char *)o + 0x28, (char *)o[20], (char *)ret + 0x24e0, 6, o[13], 0xc);
 
         if (func_02001e5c((char *)(*(int **)data_ov008_021b270c) + 0x28) != 0) {
             (*(int **)data_ov008_021b270c)[26] = 0;

@@ -13,12 +13,12 @@ struct Ov000Curve {
     unsigned end : 9;
     unsigned : 6;
 };
-extern unsigned func_020b3a7c(unsigned, unsigned);
+extern unsigned _u32_div_f(unsigned, unsigned);
 unsigned func_ov000_021abec8(struct Ov000Curve *p) {
     int b = p->b;
     int delta = p->end - (b + p->base);
     int span = p->hi - p->margin;
     int product = delta * span;
     int denominator = p->a - 2 * b - p->c;
-    return func_020b3a7c(product + denominator / 2, denominator);
+    return _u32_div_f(product + denominator / 2, denominator);
 }

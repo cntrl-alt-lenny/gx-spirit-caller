@@ -7,7 +7,6 @@ typedef struct {
 } obj_0206a984_t;
 
 extern int func_020aaddc(const char *s);
-extern long long func_020b3870(int a, int b);
 extern void func_02067984(unsigned char *sbox, unsigned char *key, unsigned int keylen);
 
 void func_0206a984(obj_0206a984_t *o, signed char *in, int len) {
@@ -18,7 +17,7 @@ void func_0206a984(obj_0206a984_t *o, signed char *in, int len) {
     int c;
 
     for (i = 0; i < len; i++) {
-        c = name[(int)(func_020b3870(i, n) >> 32)];
+        c = name[i % n];
         t = o->key[i % 8] ^ in[i];
         o->key[(i * c) % 8] ^= t;
     }

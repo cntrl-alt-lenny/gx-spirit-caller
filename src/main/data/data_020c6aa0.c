@@ -1,0 +1,5 @@
+/* data_020c6aa0 (20 bytes, NUL-padded): the file func_0202be4c opens. Split
+ * from the old 24-byte data_020c6a9c bundle: relocs.txt gives the name its
+ * own reference (from:0x0202bef4 to:0x020c6aa0), and the word before it is a
+ * separate empty string with its own six references. */
+char data_020c6aa0[20] = "card/CARD_5bg26.bin";

@@ -19,7 +19,6 @@ extern void func_02001cd0(obj_t *p, unsigned int a, unsigned int b);
 extern int func_0202b100(int a0);
 extern void func_02005188(Arg_02005188 *a0, int a1, int a2, int a3, int a4, int a5);
 extern void *func_0208e200(void);
-extern long long func_020b3870(int numerator, int denominator);
 extern unsigned int data_02102c90[];
 extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } data_02104f4c;
 
@@ -55,8 +54,7 @@ void func_ov002_022ab0a4(int *self, unsigned int value) {
         unsigned short *dest;
         int y, x, tile;
 
-        /* The signed division helper returns the remainder in the high word. */
-        self[5] = func_020b3870(self[5] + 1, self[4] * 8 + 96) >> 32;
+        self[5] = (self[5] + 1) % (self[4] * 8 + 96);
         offset = self[5] / 8 - self[7];
         limit = self[4] - self[7];
         if (offset <= limit)

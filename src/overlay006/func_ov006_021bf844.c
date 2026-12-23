@@ -22,12 +22,10 @@ extern int func_0202b8f0(int);
 extern int func_0202b920(int);
 extern int func_0202b950(int);
 extern int func_0202b980(int);
-extern unsigned short func_0202b9b0(int);
+extern int func_0202b9b0(int id);
 extern int func_0202bb20(int);
 extern int func_0202bb78(int);
 extern int func_0202e234(int);
-/* Signed division returns the quotient in r0 and the remainder in r1. */
-extern long long func_020b3870(int numerator, int denominator);
 extern int func_020aaddc(const char*);
 extern unsigned short func_ov006_021b6d1c(char*,int,int,int);
 extern int func_ov006_021b6f50(char*,int,int);
@@ -203,7 +201,7 @@ int func_ov006_021bf844(Screen *p) {
                     else {
                         int j,divisor=1000,digit;
                         for(j=0;j<4;j++) {
-                            if(attack>=divisor || (attack==0 && divisor==1)) digit=(int)func_020b3870((int)(func_020b3870(attack,divisor*10)>>32),divisor)+0x329;
+                            if(attack>=divisor || (attack==0 && divisor==1)) digit=attack % (divisor*10) / divisor+0x329;
                             else digit=0;
                             TILEINDEX(row,j,0x113,digit|0x3000);divisor/=10;
                         }
@@ -212,7 +210,7 @@ int func_ov006_021bf844(Screen *p) {
                     else {
                         int j,divisor=1000,digit;
                         for(j=0;j<4;j++) {
-                            if(defense>=divisor || (defense==0 && divisor==1)) digit=(int)func_020b3870((int)(func_020b3870(defense,divisor*10)>>32),divisor)+0x329;
+                            if(defense>=divisor || (defense==0 && divisor==1)) digit=defense % (divisor*10) / divisor+0x329;
                             else digit=0;
                             TILEINDEX(row,j,0x119,digit|0x3000);divisor/=10;
                         }
@@ -280,7 +278,7 @@ int func_ov006_021bf844(Screen *p) {
             else {
                 atkDiv=1000;
                 for(atkCol=0;atkCol<4;atkCol++) {
-                    if(attack>=atkDiv || (attack==0 && atkDiv==1))digit=(int)func_020b3870((int)(func_020b3870(attack,atkDiv*10)>>32),atkDiv)+0x329;
+                    if(attack>=atkDiv || (attack==0 && atkDiv==1))digit=attack % (atkDiv*10) / atkDiv+0x329;
                     else digit=0;
                     TILEINDEX(0,atkCol,0x113,digit|0x3000);atkDiv/=10;
                 }
@@ -289,7 +287,7 @@ int func_ov006_021bf844(Screen *p) {
             else {
                 defDiv=1000;
                 for(defCol=0;defCol<4;defCol++) {
-                    if(defense>=defDiv || (defense==0 && defDiv==1))digit=(int)func_020b3870((int)(func_020b3870(defense,defDiv*10)>>32),defDiv)+0x329;
+                    if(defense>=defDiv || (defense==0 && defDiv==1))digit=defense % (defDiv*10) / defDiv+0x329;
                     else digit=0;
                     TILEINDEX(0,defCol,0x119,digit|0x3000);defDiv/=10;
                 }

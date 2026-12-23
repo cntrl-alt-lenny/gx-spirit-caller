@@ -586,6 +586,46 @@ class TestResolveElfRelocsRela(unittest.TestCase):
             0x0219a92c,
         )
 
+    def test_section_symbol_resolves_to_the_real_address(self) -> None:
+        """`data_0219a8e8` at offset 4 puts its section at 0x0219a8e4, so
+        a reference through the section symbol equals one by name."""
+        elf = _build_arm_elf_with_relocs(
+            text_bytes=bytes(8),
+            symbols=[("", 0, 0, 0), ("", 0, 0, 1), ("data_0219a8e8", 4, 4, 1)],
+            relocs=[(0, R_ARM_ABS32, 1, 0), (4, R_ARM_ABS32, 2, 0)],
+        )
+        words = struct.unpack("<II", _extract_text(resolve_elf_relocs(elf)))
+        self.assertEqual(words, (0x0219a8e4, 0x0219a8e8))
+
+    def test_branch_does_not_depend_on_position_in_the_file(self) -> None:
+        """The same function alone in its file, and second in it."""
+        alone = _build_arm_elf_with_relocs(
+            text_bytes=struct.pack("<I", 0xeb000000),
+            symbols=[("", 0, 0, 0), ("func_02000040", 0, 4, 1), ("func_02001000", 0, 0, 0)],
+            relocs=[(0, R_ARM_PC24, 2, -8)],
+        )
+        second = _build_arm_elf_with_relocs(
+            text_bytes=struct.pack("<II", 0, 0xeb000000),
+            symbols=[("", 0, 0, 0), ("func_02000040", 4, 4, 1), ("func_02001000", 0, 0, 0)],
+            relocs=[(4, R_ARM_PC24, 2, -8)],
+        )
+        self.assertEqual(
+            _extract_text(resolve_elf_relocs(alone)),
+            _extract_text(resolve_elf_relocs(second))[4:],
+        )
+
+    def test_disagreeing_names_keep_the_fictional_base(self) -> None:
+        elf = _build_arm_elf_with_relocs(
+            text_bytes=bytes(4),
+            symbols=[
+                ("", 0, 0, 0), ("data_0219a8e8", 0, 4, 1),
+                ("data_0219a900", 4, 4, 1),
+            ],
+            relocs=[(0, R_ARM_ABS32, 1, 0)],
+        )
+        word, = struct.unpack("<I", _extract_text(resolve_elf_relocs(elf)))
+        self.assertEqual(word, 0x02000000)
+
     def test_strips_rela_text_size(self) -> None:
         """After resolve, `.rela.text` should report sh_size=0
         (entries become invisible to readers like objdiff)."""

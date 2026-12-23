@@ -1,6 +1,9 @@
 /* func_0202224c: signed s16 lookup table[arg]. */
 
-extern short data_0219743c[];
+extern struct {
+    char pad0[8];
+    short values[32];
+} data_02197434;
 int func_0202224c(int idx) {
-    return data_0219743c[idx];
+    return data_02197434.values[idx];
 }

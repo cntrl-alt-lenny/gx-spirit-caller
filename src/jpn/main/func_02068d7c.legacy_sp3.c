@@ -5,7 +5,7 @@
  *   risk:       None observed: compiled byte-exact under sp3. Must route .legacy_sp3.c, NOT default sp1p5 (sp1p5 r3-spills).
  *   confidence: high
  */
-/* func_02068d7c -> route as func_02068d7c.legacy_sp3.c (mwcc 1.2/sp3).
+/* func_02068d7c -> route as func_02068d7c.legacy_sp3.c (mwcc 1.2/sp4).
  * Stack-arg marshalling forwarder: passes r0-r3 through and forwards the
  * three stacked incoming args, injecting the constant 0x80 as the 7th arg.
  * VERIFIED byte-exact vs target under sp3 (push {lr}; sub sp,#0x14). */

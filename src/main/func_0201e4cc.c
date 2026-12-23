@@ -38,7 +38,7 @@ typedef struct {
     char data[1];
 } Rec;
 
-extern unsigned short func_020b3a7c(int a, int b);
+extern unsigned short _u32_div_f(int a, int b);
 extern void func_02092904(char *p, int n);
 extern void func_0208fd90(char *p, int a, int b);
 extern void func_0208fd30(char *p, int a, int b);
@@ -52,7 +52,7 @@ int func_0201e4cc(Desc *d, Rec *s) {
 
     if (s->f0c != 0) {
         d->data = data;
-        d->f12 = func_020b3a7c(s->f0c, s->fa);
+        d->f12 = _u32_div_f(s->f0c, s->fa);
         ((Flags14 *)&d->f14)->b12 = s->f9;
         ((Flags14 *)&d->f14)->b5 = s->f8;
         ((Flags18 *)&d->f18)->b17 = s->f18;

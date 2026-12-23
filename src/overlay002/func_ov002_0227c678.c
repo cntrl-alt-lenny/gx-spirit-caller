@@ -2,8 +2,7 @@ extern int func_0202f218(int);
 extern int func_ov002_021ba6cc(int,int);
 extern int func_ov002_021bae7c(int,int,int);
 extern int func_ov002_021bb068(int);
-/* Original caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021bb950(int,int);
 extern int func_ov002_021bbd14(int,int);
 extern int func_ov002_021bbf50(int);
@@ -17,11 +16,11 @@ extern int func_ov002_021bd6c8(int);
 extern int func_ov002_021c2624(int,int,int);
 extern int func_ov002_021c2f24(int,int);
 extern int func_ov002_021c3ae4(int,int);
-extern int func_ov002_022536e8(void *,int,int);
+extern int func_ov002_022536e8(int,int,int);
 extern int func_ov002_022550b8(int);
 extern int func_ov002_02280980(int);
 extern int func_ov002_02281920(int,int);
-extern int func_ov002_02281994(void *,int);
+extern int func_ov002_02281994(int player, int id);
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022d016c[];
 struct Slot { unsigned int id:13; unsigned int rest:19; char pad[16]; };
@@ -59,7 +58,7 @@ int func_ov002_0227c678(int player, int level, int id) {
     }
     if (level > 1) {
         switch(id) {
-        case 0xfe0: return func_ov002_02281994((void *)player,0x12c5) == 0;
+        case 0xfe0: return func_ov002_02281994(player,0x12c5) == 0;
         case 0x12bb: case 0x157b: return func_ov002_021bc0d4(1-player,1,0) == 0;
         case 0x11ed: {
             int result = 0; int other = 1-player;
@@ -100,7 +99,7 @@ int func_ov002_0227c678(int player, int level, int id) {
         }
         case 0x179a: return func_ov002_021c2f24(player,0x179a) > 0;
         case 0x185d: return func_ov002_021bbf50(player) == 0;
-        case 0x118a: return func_ov002_02281994((void *)player,0x142a) == 0;
+        case 0x118a: return func_ov002_02281994(player,0x142a) == 0;
         case 0x1298: {
             int i; int other = 1-player; struct Slot *p = (struct Slot *)(data_ov002_022cf16c + (other & 1)*0x868 + 0x94);
             for (i=5;i<10;i++,p++) {
@@ -128,11 +127,11 @@ int func_ov002_0227c678(int player, int level, int id) {
             return 0;
         case 0x18f6: return func_ov002_021bbf50(player) > 0;
         case 0x19bc:
-            if (func_ov002_021c3ae4(player,0x18f6) == 0 && func_ov002_021bbd14(player,0x18f6) == 0 && func_ov002_02281994((void *)player,0x19b5) == 0 && func_ov002_021bbd14(player,0x1870) == 0) return 1;
+            if (func_ov002_021c3ae4(player,0x18f6) == 0 && func_ov002_021bbd14(player,0x18f6) == 0 && func_ov002_02281994(player,0x19b5) == 0 && func_ov002_021bbd14(player,0x1870) == 0) return 1;
             return 0;
         case 0x1a1e: return func_ov002_021bc000(player,func_0202f218) == 0;
         case 0x1aae: case 0x1aaf: case 0x1ab0:
-            if (func_ov002_021c3ae4(player,id) <= 1 && func_ov002_022536e8((void *)player,id,0) == 0) return 1;
+            if (func_ov002_021c3ae4(player,id) <= 1 && func_ov002_022536e8(player,id,0) == 0) return 1;
             break;
         }
     }

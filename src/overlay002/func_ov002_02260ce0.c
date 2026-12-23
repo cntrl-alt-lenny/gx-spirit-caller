@@ -22,7 +22,7 @@ extern int func_ov002_021b9eb8();
 extern int func_ov002_021baca8(int,int,int);
 extern int func_ov002_021be4a0(int,int,int);
 extern void func_ov002_021d479c(u16,u16,u16,u16);
-extern int func_ov002_021d59cc(int,int,int,int,u16);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d6870(int,int,int,int,int,int);
 extern int func_ov002_021de480(int,int,int,int);
 extern void func_ov002_021df62c(int,int,int);

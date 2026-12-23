@@ -1,30 +1,29 @@
-typedef struct { char pad[0x74]; short end, start; } Queue;
 typedef struct { char pad[0x38]; void *data; } Entry;
-extern Queue data_0219a834;
-extern char data_02197434[];
+typedef struct {
+    char pad0[0x12b4];
+    Entry entries[0x90];
+    short end, start;
+} Block;
+extern Block data_02197434;
 extern void Task_Invoke(void *p);
 
 int func_02023188(void) {
-    char *base = data_02197434;
+    Block *block = &data_02197434;
     Entry *e;
-    short index = data_0219a834.start;
+    short index = data_02197434.start;
 
-    if (index != data_0219a834.end) {
-
+    if (index != data_02197434.end) {
         do {
-            e = &((Entry *)(base + 0x12b4))[index];
+            e = &block->entries[index];
             if (e->data != 0) {
                 Task_Invoke(e->data);
                 e->data = 0;
             }
-            (*(short *)(base + 0x3474))++;
-            if (((Queue *)(base + 0x3400))->end >= 0x90)
-                ((Queue *)(base + 0x3400))->end = 0;
-            index = ((Queue *)(base + 0x3400))->start;
-        } while (index != ((Queue *)(base + 0x3400))->end);
+            block->end++;
+            if (block->end >= 0x90)
+                block->end = 0;
+            index = block->start;
+        } while (index != block->end);
     }
     return 1;
 }
-
-
-

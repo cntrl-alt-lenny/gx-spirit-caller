@@ -27,7 +27,7 @@ extern int func_ov002_021ba310(int,int);
 extern int func_ov002_021bb068(int);
 extern int func_ov002_021bc6c4(int);
 extern void func_ov002_021d479c(u16,u16,u16,u16);
-extern int func_ov002_021d59cc(int,int,int,int,u16);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021e16a4(int,int,int,int);
 extern void func_ov002_021e1870(int,int,int);
 extern int func_ov002_021e286c(int);
@@ -41,7 +41,7 @@ extern int func_ov002_0223b5cc(int,int);
 /* Original passes the player value as the opaque callback context. */
 extern int func_ov002_022536e8(int self, int arg1, int arg2);
 extern void func_ov002_0226b054(int);
-extern int func_ov002_0226b0d0(int,int,int);
+extern void func_ov002_0226b0d0(int,int,int);
 extern int func_ov002_0227adb8(int side, void *p, int c, int d);
 extern void func_ov002_0229cf10(char *,const char *,int);
 int func_ov002_0223d1ec(struct Self *self,int arg1) {

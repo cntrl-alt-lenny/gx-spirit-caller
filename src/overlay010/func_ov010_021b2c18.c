@@ -10,15 +10,15 @@ typedef struct { unsigned int pad; unsigned int mode:3; unsigned int:29; } Flags
 extern state_t data_02102c90;
 extern Flags data_02104f4c;
 extern int func_ov010_021b2b08(int which);
-extern int func_0202c0c0(int id);
-extern int func_020054a4(int text, int size);
+extern char *func_0202c0c0(int id);
+extern int func_020054a4(char *text, int size);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void func_02001d68(int arg);
 extern void func_02001c98(unsigned int a, unsigned int b);
-extern void func_02005088(int a0, int a1, int a2, int a3, int a4, int a5);
+extern void func_02005088(int a0, char *a1, int a2, int a3, int a4, int a5);
 extern void func_ov010_021b35e4(int which, Rect *rect, int tile, int palette);
 int func_ov010_021b2c18(int kind, int which, Rect *rect, int tile, int palette) {
-    int text;
+    char *text;
     int width;
     int size;
     int dest = func_ov010_021b2b08(which) + (tile << 5);

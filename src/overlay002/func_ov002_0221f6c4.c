@@ -26,7 +26,7 @@ extern int func_ov002_021be4a0(int a,int b,int c);
 extern int func_ov002_021c031c(int arg0,int unused1);
 extern int func_ov002_021c034c(int a,int b,int c);
 extern int func_ov002_021bf294(int a,int b,int c,int d,int e);
-extern int func_ov002_0226b204(unsigned int arg);
+extern void func_ov002_0226b204(unsigned int arg);
 int func_ov002_0221f6c4(struct Card *self) {
  int side, slot, pair, valid;
  struct Row *p;

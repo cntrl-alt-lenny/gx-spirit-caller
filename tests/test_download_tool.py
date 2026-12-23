@@ -51,5 +51,30 @@ class TestVerifyDownloadedTool(unittest.TestCase):
                 download_tool.verify_downloaded_tool("arm-binutils", root, self._host(), runner=runner)
 
 
+class TestMwccarmCache(unittest.TestCase):
+    TOOLS = (
+        "2.0/sp1p5/mwccarm.exe", "2.0/sp1p5/mwldarm.exe", "2.0/sp1p5/mwasmarm.exe",
+        "2.0/sp1p2/mwccarm.exe", "1.2/sp2p3/mwccarm.exe", "1.2/sp4/mwccarm.exe",
+        "1.2/base/mwccarm.exe",
+    )
+
+    def test_a_bundle_without_one_of_the_tier_compilers_is_stale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marker = root / "marker"
+            marker.write_text("", encoding="utf-8")
+            for tool in self.TOOLS:
+                path = root / "mwccarm" / tool
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("stub", encoding="utf-8")
+            self.assertTrue(download_tool._mwccarm_cache_is_valid(root, marker))
+            for tool in self.TOOLS:
+                with self.subTest(missing=tool):
+                    path = root / "mwccarm" / tool
+                    path.unlink()
+                    self.assertFalse(download_tool._mwccarm_cache_is_valid(root, marker))
+                    path.write_text("stub", encoding="utf-8")
+
+
 if __name__ == "__main__":
     unittest.main()

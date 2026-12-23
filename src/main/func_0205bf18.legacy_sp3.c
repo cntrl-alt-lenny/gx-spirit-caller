@@ -4,7 +4,7 @@ typedef struct { int type, x4, x8; Pair key; int x14,x18,value; } Src;
 extern int func_020453e8(int a);
 extern int func_0205ffc0(void *p, char *msg);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
-extern int func_020a73d4(int x,int unused1,int unused2);
+extern void *func_020a73d4(void *dst, int value, int size);
 extern int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern char data_02100ad4[],data_02100ad8[],data_02100b08[],data_02100b18[],data_02100b2c[],data_02100b40[];
 int func_0205bf18(Owner **pp, Src *src) {
@@ -18,7 +18,7 @@ int func_0205bf18(Owner **pp, Src *src) {
  case 0:
  p=(int *)func_020453e8(0x20);
  if (!p) { func_0205ffc0(pp,data_02100b08); return 1; }
- func_020a73d4((int)p,0,0x20); p[0]=src->value;
+ func_020a73d4(p,0,0x20); p[0]=src->value;
  if (o->mode==0x201) { p[1]=o->val; o->val=0; }
  result=func_02058528(pp,key,(int)p,src,0); if(result) return result; break;
  case 1:
@@ -30,7 +30,7 @@ int func_0205bf18(Owner **pp, Src *src) {
  case 2:
  p=(int *)func_020453e8(0x204);
  if (!p) { func_0205ffc0(pp,data_02100b08); return 1; }
- func_020a73d4((int)p,0,0x204); p[0]=src->value;
+ func_020a73d4(p,0,0x204); p[0]=src->value;
  result=func_02058528(pp,key,(int)p,src,0); if(result) return result; break;
  case 3:
  p=(int *)func_020453e8(0x10);

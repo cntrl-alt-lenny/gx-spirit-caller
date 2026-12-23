@@ -8,16 +8,13 @@ extern void Task_InvokeLocked(void *);
 extern unsigned int func_0200974c(void);
 extern unsigned int func_0202b0e0(int);
 extern unsigned int func_0202b8a8(int);
-/* This caller passes the entire 32-bit pool entry, as in func_ov002_0227e7e8. */
-extern unsigned short func_0202b9b0(int key);
+extern int func_0202b9b0(int id);
 /* This caller supplies the card ID in r0 despite the existing void prototype. */
 extern unsigned char func_0202b9ec(int);
 extern int func_0202df78(int,int);
 extern int func_0202e234(int);
 extern int func_0202e2c8(int);
 extern int func_0202e2f8(int);
-/* Division helper returns quotient in r0 and remainder in r1. */
-extern long long func_020b3870(int, int);
 extern int func_020a991c(void);
 extern void func_020a9950(void *);
 void func_02011c6c(Deck *d, void *seed) {
@@ -50,7 +47,7 @@ void func_02011c6c(Deck *d, void *seed) {
   int equivalent;
   index=(func_020a991c()*n)/32768;
   for(;;) {
-   card=pool[index]; index=(int)(func_020b3870(index+1,n)>>32);
+   card=pool[index]; index=(index+1) % n;
    copies=0;
    length=d->count;
    for(j=0;j<length;j++) copies+=(card==d->cards[j]);
@@ -80,7 +77,7 @@ void func_02011c6c(Deck *d, void *seed) {
   int copies;
   index=(func_020a991c()*n)/32768;
   for(k=0;k<n;k++) {
-   card=pool[index]; index=(int)(func_020b3870(index+1,n)>>32);
+   card=pool[index]; index=(index+1) % n;
    copies=0;
    for(j=0;j<d->count;j++) copies+=(card==d->cards[j]);
    for(j=0;j<d->extraCount;j++) copies+=(card==d->extra[j]);

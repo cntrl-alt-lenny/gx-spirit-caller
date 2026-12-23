@@ -1,8 +1,7 @@
 #include "ov002_core.h"
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 extern int func_ov002_021c8470(int a, int b);
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021bbc58();
+extern int func_ov002_021bbc58(int player, int attr);
 extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1, int arg2, int arg3, u16 arg4, u16 arg5);
 int func_ov002_0221d0d8(struct Ov002Self *self) {
     int i;

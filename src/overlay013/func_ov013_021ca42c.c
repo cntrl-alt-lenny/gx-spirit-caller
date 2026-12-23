@@ -2,7 +2,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 extern char *GetSystemWork(void);
 extern void func_020018d4(int mask);
-extern void func_02005800(int value);
+extern void func_02005800(void (*callback)(void));
 extern void func_0201c198(int value);
 extern char *func_0202c0c0(int id);
 extern void func_0208c940(void);
@@ -56,7 +56,7 @@ int func_ov013_021ca42c(void) {
     }
     func_020018d4(0xc0);
     func_ov000_021b1200();
-    func_02005800((int)func_ov013_021c9d60);
+    func_02005800(func_ov013_021c9d60);
     func_0208c940();
     *(volatile u32 *)0x04001000 |= 0x10000;
     func_ov000_021b282c(2);

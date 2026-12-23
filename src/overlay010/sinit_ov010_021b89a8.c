@@ -47,8 +47,6 @@
 #include "game/prototypes.h"
 
 extern char data_ov010_021b9260[];
-extern char data_ov010_021b9294[];
-extern char data_ov010_021b92b8[];
 extern char data_ov010_021b91b4[];
 
 #pragma define_section INIT ".init" abs32 RX
@@ -56,10 +54,10 @@ extern char data_ov010_021b91b4[];
 
 asm void __sinit_ov010_021b89a8(void) {
     stmdb sp!, {r4, lr}
-    ldr  r0, =data_ov010_021b9294
+    ldr  r0, =data_ov010_021b9260+0x34
     ldr  r4, =data_ov010_021b9260
     bl   func_ov010_021b285c
-    ldr  r0, =data_ov010_021b92b8
+    ldr  r0, =data_ov010_021b9260+0x58
     bl   func_ov010_021b285c
     add  r0, r4, #0x84
     bl   func_ov010_021b365c

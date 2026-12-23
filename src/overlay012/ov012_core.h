@@ -10,9 +10,10 @@
  *     `char *d = data_ov012_021cc6dc;` at the top of such funcs. Fields: [0x15c]
  *     mode, [0x160] saved-slot (low nibble), [0x17c] map ptr, [0x180] task,
  *     [0x174..] per-corner offsets.
- *   data_ov012_021cc6a0 — mode/config block ([0x198] map mode, [0x1bc] task-armed,
- *     [0xe8..0xf0]/[0xbc] cell handles). The orig RELOADS it per reference
- *     (`ldr` each time) — do NOT bind it.
+ *   data_ov012_021cc6a0 — a separate 60-byte variable. The "+0x198" and similar
+ *     offsets that the orig adds to it are members of data_ov012_021cc6dc: both
+ *     variables are defined in func_ov012_021c9da0.c, and mwccarm reaches the
+ *     second one through the first. Write the member.
  *   data_021040ac — shared global ([0x3c]/[0x40] pending transition, [0xb6c]
  *     step cursor). Also reloaded per reference.
  *
@@ -24,8 +25,7 @@
 #ifndef OV012_CORE_H
 #define OV012_CORE_H
 
-extern char data_ov012_021cc6dc[];
-extern char data_ov012_021cc6a0[];
+#include "game/ov012_state.h" /* the layout of data_ov012_021cc6dc */
 
 /* ====================================================================== *
  *  §VERIFIED — co-drain wave 1 (brief 345). 6 .c, all EUR objdiff 100% +   *

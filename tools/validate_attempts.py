@@ -19,6 +19,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
 import json
 import re
@@ -33,6 +34,8 @@ from wall_aware_headroom import _source_module
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "docs/ledger/attempts.tsv"
+MERGED = Path("docs/ledger/merged-functions.tsv")
+MERGED_FIELDS = ("module", "addr", "text_size", "merged_into")
 FIELDS = (
     "addr", "module", "text_size", "tier", "shape", "result",
     "match_pct", "park_class", "park_family", "brief", "attempts",
@@ -92,17 +95,36 @@ def _pct(row: dict) -> float | None:
         return None
 
 
+_FUNCTION_RE = re.compile(r"^\S+ kind:function\(.*\baddr:0x([0-9a-f]+)", re.M)
+
+
+def _function_starts(symbols: Path) -> list[int]:
+    """Sorted start addresses of the functions one symbols.txt names."""
+    if not symbols.is_file():
+        return []
+    text = symbols.read_text(encoding="utf-8", errors="replace")
+    return sorted({int(addr, 16) for addr in _FUNCTION_RE.findall(text)})
+
+
 def _ground_truth(root: Path) -> tuple[set[str], dict[tuple[str, str], int]]:
-    """Return valid module keys and EUR delinks text sizes by key."""
+    """Return valid module keys and EUR text sizes by key.
+
+    A ledger row is about one function. A unit normally holds one, so its
+    `.text` size is the function's; a unit with several is split where
+    symbols.txt says each function starts.
+    """
     modules: set[str] = set()
     sizes: dict[tuple[str, str], int] = {}
     for delinks in sorted((root / "config/eur/arm9").glob("**/delinks.txt")):
         _sections, tus = parse_delinks_file(delinks)
+        functions = _function_starts(delinks.with_name("symbols.txt"))
         for tu in tus:
             source = tu.get("source", "")
             if not source.startswith("src/"):
                 continue
-            if source.endswith(".c"):
+            if source.endswith(".cpp"):
+                source = source.removesuffix(".cpp") + ".s"
+            elif source.endswith(".c"):
                 source = _c_to_s_rel(source)
             if not source.endswith(".s"):
                 continue
@@ -120,13 +142,68 @@ def _ground_truth(root: Path) -> tuple[set[str], dict[tuple[str, str], int]]:
             start = min(begin for begin, _end in text_sections)
             size = sum(max(0, end - begin) for begin, end in text_sections)
             sizes[(module, f"0x{start:08x}")] = size
+            for begin, end in text_sections:
+                inside = functions[
+                    bisect.bisect_left(functions, begin):bisect.bisect_left(functions, end)
+                ]
+                if len(inside) > 1:
+                    for first, after in zip(inside, inside[1:] + [end], strict=False):
+                        sizes[(module, f"0x{first:08x}")] = after - first
     return modules, sizes
+
+
+def _merged_pieces(
+    root: Path, sizes: dict[tuple[str, str], int],
+) -> set[tuple[str, str, int]]:
+    """(module, addr, size) of each piece that a corrected symbol boundary retired.
+
+    The ledger is append-only, so a row parked before the correction keeps the
+    size it was measured at. The pieces of a function must tile it exactly:
+    two or more, end to end from its first byte to its last.
+    """
+    path = root / MERGED
+    if not path.is_file():
+        return set()
+    with path.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        if tuple(reader.fieldnames or ()) != MERGED_FIELDS:
+            raise ValueError(f"{path}: expected header {MERGED_FIELDS!r}")
+        entries = list(reader)
+    pieces: set[tuple[str, str, int]] = set()
+    by_function: dict[tuple[str, str], list[tuple[int, int]]] = {}
+    for entry in entries:
+        start, size = int(entry["addr"], 16), int(entry["text_size"])
+        by_function.setdefault((entry["module"], entry["merged_into"]), []).append((start, size))
+        pieces.add((entry["module"], entry["addr"], size))
+    for (module, merged_into), parts in by_function.items():
+        whole = sizes.get((module, merged_into))
+        if whole is None:
+            raise ValueError(f"{path}: {module} {merged_into} is not a known function")
+        position = int(merged_into, 16)
+        end = position + whole
+        for start, size in sorted(parts):
+            if start != position or size <= 0:
+                raise ValueError(
+                    f"{path}: the pieces of {module} {merged_into} do not tile it: "
+                    f"expected one at {position:#010x}, got {start:#010x} ({size} bytes)"
+                )
+            position += size
+        if position != end or len(parts) < 2:
+            raise ValueError(
+                f"{path}: the pieces of {module} {merged_into} do not tile it: "
+                f"{len(parts)} piece(s) end at {position:#010x}, the function at {end:#010x}"
+            )
+    return pieces
 
 
 def audit_rows(
     rows: list[dict], *, modules: set[str] | None, sizes: dict[tuple[str, str], int] | None,
+    merged: set[tuple[str, str, int]] | frozenset = frozenset(),
 ) -> Audit:
-    """Audit parsed rows against supplied mechanical ground truth."""
+    """Audit parsed rows against supplied mechanical ground truth.
+
+    `merged` holds the retired pieces whose old sizes parked rows may keep.
+    """
     report = Audit(row_count=len(rows))
     for row in rows:
         attempts = row.get("attempts")
@@ -165,7 +242,9 @@ def audit_rows(
                 )
             else:
                 expected = sizes.get(key) if sizes is not None else recorded
-                if expected is None:
+                if result == "parked" and (*key, recorded) in merged:
+                    pass
+                elif expected is None:
                     report.text_size_mismatches.append(
                         {"row": row, "ground_truth": "missing"}
                     )
@@ -270,10 +349,10 @@ def _history_ship_flips(root: Path) -> dict[str, list[dict]]:
             old_line, new_line = lines[index : index + 2]
             if not (old_line.startswith("-src/") and old_line.endswith(".s:")):
                 continue
-            if not (new_line.startswith("+src/") and new_line.endswith(".c:")):
+            if not (new_line.startswith("+src/") and new_line.endswith((".c:", ".cpp:"))):
                 continue
             source = new_line[1:-1]
-            module = _source_module(source[:-2] + ".s")
+            module = _source_module(source.rsplit(".", 1)[0] + ".s")
             address = re.search(
                 r"func_(?:ov\d{3}_)?([0-9a-fA-F]{8})", Path(source).name
             )
@@ -302,7 +381,9 @@ def audit_file(path: Path, *, root: Path = ROOT) -> Audit:
             return report
         rows = list(reader)
     modules, sizes = _ground_truth(root)
-    report = audit_rows(rows, modules=modules, sizes=sizes)
+    report = audit_rows(
+        rows, modules=modules, sizes=sizes, merged=_merged_pieces(root, sizes),
+    )
     if root == ROOT and path.resolve() == LEDGER.resolve():
         report.ship_coverage_errors = audit_ship_coverage(
             _history_ship_flips(root), rows

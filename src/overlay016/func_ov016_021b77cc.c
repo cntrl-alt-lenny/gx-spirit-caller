@@ -15,14 +15,14 @@ typedef struct {
 } Obj;
 extern void func_02001bc8(unsigned short *, unsigned short, unsigned short);
 extern void func_02001d0c(state_t *,int,int);
-extern void func_02005088(void *,int,int,int,int,int);
-extern int func_020054a4(int,int);
-extern void func_02005800(int);
+extern void func_02005088(void *,char *,int,int,int,int);
+extern int func_020054a4(char *,int);
+extern void func_02005800(void (*callback)(void));
 extern void *func_02006c0c(void *,int,int);
 extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Obj *);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_0208df0c(void);
 extern int func_0208e1cc(void);
 extern void func_02094504(int,int,int);
@@ -64,7 +64,8 @@ int func_ov016_021b77cc(char *self) {
  Obj obj;
  u16 colors[16];
  u16 *dst;
- int str, base, width;
+ int base, width;
+ char *str;
  u16 n;
  int i;
  int col, row;
@@ -185,6 +186,6 @@ int func_ov016_021b77cc(char *self) {
   u32 bits=(*(volatile u32 *)0x04000000 & 0x1f00)>>8;
   *(volatile u32 *)0x04000000=(*(volatile u32 *)0x04000000 & ~0x1f00)|((bits|0x16)<<8);
  }
- func_02005800((int)func_ov016_021b7718);
+ func_02005800(func_ov016_021b7718);
  return 1;
 }

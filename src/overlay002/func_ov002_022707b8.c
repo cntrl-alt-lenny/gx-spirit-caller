@@ -1,5 +1,5 @@
-struct State { unsigned int player:1; unsigned int pad:7; unsigned int card:15; unsigned int rest:9; };
-extern struct State data_ov002_022cd300;
+#include "game/ov002_selection.h"
+
 extern char data_ov002_022cf1a4[];
 extern int func_0202df78(int a, int b);
 extern int func_0202f164(int x);
@@ -8,9 +8,8 @@ extern int func_ov002_021b3014(int arg0, int arg1, int arg2);
 extern int func_ov002_021b9ecc(int player, int idx);
 extern int func_ov002_021bc8c8(int self, int player, int slot);
 extern int func_ov002_021bd6c8(int arg0);
-/* Original calls supply only r0-r1 to these four-parameter thunks. */
-extern int func_ov002_021c84e0();
-extern int func_ov002_021c8940();
+extern int func_ov002_021c84e0(int player, int slot);
+extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_022707b8(int player, int a, int b) {
  int sum = a + b;
  int id;

@@ -17,7 +17,7 @@ extern int func_0201d47c(Obj *o);
 extern void *func_02006c0c(int resource, int heap, int flag);
 extern int func_0201e5b8(Obj *o);
 extern void Task_Invoke(void *p);
-void func_ov002_022ac03c(void) {
+void func_ov002_022ac03c(void *menu) {
     Obj obj;
     unsigned int i;
     for (i = 0; i < 14; i++) {

@@ -25,7 +25,7 @@ extern int func_ov002_021bc6c4(int arg0);
 extern int func_ov002_021b9b64(int unused0);
 extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, u32 e);
 extern int func_ov002_021c8470(int a, int b);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_022392e4(struct Self *self, void *arg) {
  int packed = func_ov002_0223de94((struct node *)self, 0);
  int player = packed & 0xff;

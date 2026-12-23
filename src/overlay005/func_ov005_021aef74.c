@@ -12,7 +12,7 @@ extern GlobalState data_02104f4c;
 extern int func_0208de4c(void);
 extern void func_02094504(int value, void *dest, int size);
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02004f58(int a, int b, int c, int d, int e, int f);
+extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
 static inline int small(State *p) {
     int r=0;
     if(p->type <= 4 && ((1U << p->type) & 0x19)) r=1;
@@ -30,5 +30,5 @@ void func_ov005_021aef74(State *p) {
             x += 6;
         }
     }
-    func_02004f58((int)&data_02102c90, (int)p->text, buffer+0x40, x+1, 4, 12);
+    func_02004f58((int)&data_02102c90, p->text, buffer+0x40, x+1, 4, 12);
 }
