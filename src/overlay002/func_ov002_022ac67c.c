@@ -24,7 +24,7 @@ extern int func_0202b8f0(int id);
 extern int func_0202b920(int id);
 extern int func_0202e234(int id);
 extern void func_02094504(int value, void *dst, int size);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern int func_ov002_022abf88(CardList *list, int index);
 extern void func_ov002_022ac610(u8 *dst, int x, int width, u8 *src);
 
@@ -37,8 +37,8 @@ void func_ov002_022ac67c(CardList *list) {
     Tile *dst, *icons, *digits;
     char text[8];
 
-    if ((int)func_ov002_021afbc4() > 6) count = 6;
-    else count = (int)func_ov002_021afbc4();
+    if (func_ov002_021afbc4() > 6) count = 6;
+    else count = func_ov002_021afbc4();
     func_02001d0c(&data_02102c90, 4, 2);
 
     i = 0;

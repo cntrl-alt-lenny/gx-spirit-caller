@@ -124,6 +124,7 @@ void func_020a4b6c(Event *ev) {
             data_021a98f8->fn(0, ev);
             if (data_021a98f8->f528 == 0 && data_021a98fc->f131c == 0) {
                 data_021a98fc->f131c = 1;
+                /* the plain comparison, without ? 1 : 0, does not match */
                 func_020a35dc(14, func_0209f470(func_020a4b6c, data_021a98f8->f504, data_021a98f8->f51a,
                     (int)data_021a98f8->buffer, data_021a98f8->f518, data_021a98f8->f52c == 0 ? 1 : 0,
                     0, 0, 0, 1, 1));

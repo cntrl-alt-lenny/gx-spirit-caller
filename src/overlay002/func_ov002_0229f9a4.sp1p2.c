@@ -71,7 +71,7 @@ extern int func_0208de4c(void);
 extern int func_0208df94(void);
 extern int func_0208e0a0(void);
 extern void func_02094504(int value, void *dest, int size);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern void func_ov002_0229f088(Button *button, int x, int y, int label, int tiles, int value);
 extern void func_ov002_022a04b0(Menu *self, int height);
 extern void func_ov002_022a0654(Menu *self);
@@ -258,7 +258,7 @@ void func_ov002_0229f9a4(Menu *self, int mode, u32 text, u32 bits) {
     case 3: {
         int lines;
 
-        self->count = (int)func_ov002_021afbc4();
+        self->count = func_ov002_021afbc4();
         lines = func_ov002_022a0c1c(self);
         func_ov002_022a04b0(self, self->row + 8 + lines);
         func_ov002_022a0d10(self, lines);
