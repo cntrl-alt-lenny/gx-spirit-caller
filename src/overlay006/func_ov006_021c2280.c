@@ -11,8 +11,6 @@ typedef struct {
     Record rec[2];
     char text[125][32];
 } State;
-typedef State Ov006GuardS;
-typedef State List;
 typedef enum { FIRST, SECOND } Selection;
 
 extern void *func_020211c8(unsigned int *a0);
@@ -22,14 +20,14 @@ extern int func_0202227c(int idx, int b);
 extern int func_ov006_021b5f60(char *base);
 extern int func_ov006_021b6bac(char *base, int sel);
 extern char *func_ov006_021b6be0(char *base, int sel, int idx);
-extern int func_ov006_021c31d0(Ov006GuardS *self);
+extern int func_ov006_021c31d0(State *self);
 extern int func_ov006_021c3714(State *self, int first, int second, int third);
 extern int func_ov006_021c3c78(State *self, int enabled);
 extern int func_ov006_021c426c(char *self);
 extern int func_ov006_021c48e0(char *self);
 extern int func_ov006_021c4b20(int *obj);
-extern int func_ov006_021c4bd4(List *self);
-extern int func_ov006_021c4cc4(List *self);
+extern int func_ov006_021c4bd4(State *self);
+extern int func_ov006_021c4cc4(State *self);
 extern int func_ov006_021c4ec4(char *a);
 extern unsigned int data_020fb5c0[], data_020fb980[], data_020fc160[];
 extern int data_ov006_0225cb7c[];

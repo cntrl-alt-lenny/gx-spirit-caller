@@ -7,7 +7,7 @@ extern struct { char pad[0xd44]; int result; char gap[0x54]; int state; } data_o
 extern int data_ov002_022cd744[];
 extern struct { char pad[0xb0]; u16 result; } data_ov002_022d0e6c;
 extern int func_ov002_021ae5f0(int x, int y);
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_02281d78(int a, int b);
 int func_ov002_0226cd68(int a, int b) {
     int mask;

@@ -12,15 +12,13 @@ extern int IsValue12D3Or147E(int a0);
 extern int func_ov002_021b3ecc(int arg0,int arg1,int arg2);
 extern int func_ov002_021b9ecc(int self,int playerRow);
 extern int func_ov002_021bd710(int,int);
-/* The original caller tests r0 despite the void definitions. */
 extern int func_ov002_021b3014(int arg0,int arg1,int arg2);
 extern int func_ov002_021b30ac(int arg0,int arg1,int arg2);
 extern int func_ov002_021b8fcc(int a0,int a1);
 extern int func_ov002_021c2624(int,int,int);
 extern int func_ov002_021bb444(int self,int id);
 extern int func_ov002_021b3434(int,int,int,int);
-/* Original supplies only r0-r1; the four-argument prototype fails here. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern void func_ov002_021d899c(int,int,int);
 int func_ov002_021fe3d4(void) {
     struct State state;

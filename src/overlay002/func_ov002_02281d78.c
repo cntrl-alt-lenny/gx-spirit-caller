@@ -8,8 +8,7 @@ extern u16 data_ov002_022cf1a4[];
 extern struct Slot data_ov002_022d0254[];
 extern unsigned int func_0202b878(int id);
 extern unsigned int func_ov002_021b00d0(unsigned int x);
-/* Original calls omit the unused third and fourth parameters of the C thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_02280c40(int a, int b, int c, int d, int e);
 int func_ov002_02281d78(int player, int id) {
  int result=0;

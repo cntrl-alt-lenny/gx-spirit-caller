@@ -21125,3 +21125,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b3a1c	ov010	540	default	factory	shipped	100	n/a		factory-1223-objects	
 0x021ab1c4	ov018	712	default	factory	shipped	100	n/a		factory-1223-objects	
 0x021ab694	ov018	5684	default	factory	shipped	100	n/a		factory-1223-objects	
+0x021b50b8	ov015	524	default	matches-only-with-an-invented-third-argument	parked	unknown	tool-anomaly	UNCLASSIFIED:tool-anomaly	factory-1223-R2	
+0x021cd3b4	ov004	784	default	factory	shipped	100	n/a		factory-1223-R2	
+0x021b65e4	ov010	520	default	factory	shipped	100	n/a		factory-1223-R2	

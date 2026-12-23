@@ -18,7 +18,6 @@ extern unsigned int func_0202b8c0(int id);
 extern int func_0202e234(int x);
 extern int func_0202f9e8(int x);
 extern int IsValue12D3Or147E(int a0);
-/* The original caller consumes r0, although the existing C callee says void. */
 extern int func_ov002_021b30ac(int arg0,int arg1,int arg2);
 extern int func_ov002_021b3ecc(int arg0,int arg1,int arg2);
 extern int func_ov002_021b3f0c(int arg0,int arg1,int arg2);

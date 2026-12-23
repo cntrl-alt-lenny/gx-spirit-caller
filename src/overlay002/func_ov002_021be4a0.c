@@ -7,7 +7,6 @@ extern int func_ov002_021bae7c(int,int,int);
 extern void func_ov002_021c4c9c(int,int,int*);
 extern int func_ov002_021c1ad0(int,int);
 extern int func_ov002_021c1d4c(int,int);
-/* This caller reads r0: the existing void definition loses the result. */
 extern int func_ov002_021b314c(int,int,int);
 extern int func_ov002_021b30ac(int,int,int);
 extern int func_ov002_021bbb1c(int,int,int);

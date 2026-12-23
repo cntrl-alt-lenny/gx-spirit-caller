@@ -10,8 +10,7 @@ extern struct G data_ov002_022cd3f4;
 extern struct State data_ov002_022d016c;
 extern int func_0202f9e8(int);
 extern int func_ov002_021badb0(S *);
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern void func_ov002_021d479c(u16,u16,u16,u16);
 extern int func_ov002_021d59cc(int,int,int,int,u16);
 extern void func_ov002_021df62c(int,int,int);

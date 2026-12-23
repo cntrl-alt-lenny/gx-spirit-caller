@@ -1,3 +1,4 @@
+#include "game/ov004_core.h"
 typedef struct { char pad[0xeb4]; unsigned int flags; } obj_02033718_t;
 typedef struct { int f0; unsigned char b4,b5,buf[15],b15,pad[2]; int f18; } Obj_02033d3c;
 typedef struct { int active; unsigned char state,mode,data[18],ctx[16]; } elem_02033d78_t;
@@ -21,14 +22,15 @@ extern int data_ov004_0220b500[],data_ov004_022915e8[];
 
 static inline int total(int count, int base) { count *= 1000; return count + base; }
 struct Widget { Obj_02033d3c obj; char tail[0xc]; };
-struct State { char pad0[0x38]; int flag; char pad3c[0x21c]; int message; char pad25c[0x20]; struct Widget widget[5]; };
-extern int func_ov004_021d3f44(struct State *);
-void func_ov004_021d4e0c(struct State *p) {
+/* The overlay state with the five widgets this screen keeps behind it. */
+struct RecordScreen { Ov004State state; char pad264[0x18]; struct Widget widget[5]; };
+extern int func_ov004_021d3f44(Ov004State *);
+void func_ov004_021d4e0c(struct RecordScreen *p) {
     char buf[256];
     int flag;
     int value;
     int *base;
-    if (p->flag) { p->flag=0; flag=1; } else flag=0;
+    if (p->state.entered) { p->state.entered=0; flag=1; } else flag=0;
     if (flag) {
         func_ov004_021d8798(data_ov004_022915e8,func_0202c0c0(0x66c),3);
         func_ov004_021cded0(0);
@@ -39,9 +41,9 @@ void func_ov004_021d4e0c(struct State *p) {
         func_02033d3c(&p->widget[3].obj,data_ov004_0220a028,data_ov004_0220e500.cc8);
         func_02033d3c(&p->widget[4].obj,data_ov004_0220a034,data_ov004_0220e500.c98);
         func_02033d78((elem_02033d78_t *)&p->widget[0],5);
-        p->message=0;
+        p->state.message=0;
     }
-    if (p->message==0) {
+    if (p->state.message==0) {
         base = data_ov004_0220b500;
         OS_SPrintf(buf,data_ov004_0220a040,data_ov004_0220e500.c94+1000);
         if (data_ov004_0220e500.c98==0) {
@@ -53,9 +55,9 @@ void func_ov004_021d4e0c(struct State *p) {
             func_020aaf10(buf,data_ov004_0220a07c);
         }
         if (base[0xf28]==0) func_020aaf10(buf,data_ov004_0220a094);
-        p->message=func_02033718(func_0203268c(),2,(int)buf);
+        p->state.message=func_02033718(func_0203268c(),2,(int)buf);
     }
-    func_ov004_021d3f44(p);
+    func_ov004_021d3f44(&p->state);
 }
 
 

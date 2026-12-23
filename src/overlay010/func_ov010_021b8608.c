@@ -7,7 +7,7 @@ extern char data_ov010_021b9890[];
 extern char data_ov010_021b9884[];
 extern Global data_02104f4c;
 extern void *data_ov010_021b99ec, *data_ov010_021b99f0, *data_ov010_021b99f4, *data_ov010_021b99f8;
-/* Original caller supplies four pointer slots; the current callee C uses two. */
+/* Original caller supplies four pointer slots; the callee uses two. */
 extern void func_ov010_021b35a4(void **a, void **b, void **c, void **d);
 extern int func_ov005_021ab274(State *o, int idx, Entry **out);
 extern int func_ov005_021ab2e0(int *o, int *p);
