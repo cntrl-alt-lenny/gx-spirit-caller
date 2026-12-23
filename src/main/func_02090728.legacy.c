@@ -1,13 +1,15 @@
-extern void (*OSi_IrqCallbackTable[])(int);
-extern unsigned char data_021a6354[];
-typedef void (*Func02090728Cb)(int);
-Func02090728Cb func_02090728(unsigned int mask) {
+/* func_02090728: the callback for the lowest interrupt in `mask`, or 0. */
+#include "game/irq_callback.h"
+
+extern IrqCallback OSi_IrqCallbackTable[];
+
+IrqCallback func_02090728(unsigned int mask) {
     int index = 0;
-    void (**entry)(int) = OSi_IrqCallbackTable;
+    IrqCallback *entry = OSi_IrqCallbackTable;
     do {
         if (mask & 1) {
-            if (index >= 8 && index <= 11) return *(void (**)(int))(data_021a6354 + (index - 8) * 12);
-            if (index >= 3 && index <= 6) return *(void (**)(int))(data_021a6354 + (index + 1) * 12);
+            if (index >= 8 && index <= 11) return data_021a6354[index - 8].callback;
+            if (index >= 3 && index <= 6) return data_021a6354[index + 1].callback;
             return *entry;
         }
         index++;

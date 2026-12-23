@@ -1,3 +1,4 @@
-/* Cluster B wave 1 brief 143 — 4-byte scalar in .data. */
+/* The name shown when the opponent's is not known: a full-width question mark
+ * in Shift-JIS. */
 
-int data_ov004_0220a0bc = 0x4881;
+char data_ov004_0220a0bc[4] = "\x81\x48";

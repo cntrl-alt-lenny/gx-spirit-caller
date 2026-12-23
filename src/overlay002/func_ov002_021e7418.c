@@ -1,13 +1,10 @@
+#include "game/ov002_selection.h"
+
 typedef struct {
     unsigned int low : 8;
     unsigned int state : 8;
     unsigned int high : 16;
 } State;
-typedef struct {
-    unsigned char pad[0x18];
-    State step;
-} Control;
-extern Control data_ov002_022cd300;
 extern State data_ov002_022cd318;
 extern unsigned int data_ov002_022ce288[];
 extern int func_ov002_022465d4(void);
@@ -16,11 +13,11 @@ extern int func_ov002_021e3dac(void);
 extern int func_ov002_021e72a8(void);
 
 int func_ov002_021e7418(void) {
-    switch (data_ov002_022cd300.step.state) {
+    switch (data_ov002_022cd300.part1) {
     case 0:
         if (data_ov002_022ce288[0x1a2] != 0)
             return func_ov002_022465d4();
-        data_ov002_022cd300.step.state++;
+        data_ov002_022cd300.part1++;
     case 1:
         if (data_ov002_022ce288[0x168] != 0)
             return func_ov002_021e4ba8();

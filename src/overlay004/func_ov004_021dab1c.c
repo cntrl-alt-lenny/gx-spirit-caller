@@ -1,4 +1,5 @@
-typedef struct { int type; int value; unsigned char kind; char name[23]; } Record;
+#include "game/ov004_core.h"
+
 typedef struct {
     char pad[0xa3c];
     unsigned char kind : 3;
@@ -7,37 +8,28 @@ typedef struct {
     int value;
 } State;
 extern char data_02104f4c[];
-typedef struct { char pad[0x8c]; int mode; char pad2[0xc]; int a9c; int aa0; int aa4; char pad3[8]; int ab0; int ab4; Record records[5]; } Global;
-extern Global data_ov004_0220b500;
 extern char data_02105989[];
 extern char *func_020aadf8(char *dst, const char *src);
 extern int func_ov004_021da978(void);
 extern int func_ov004_021daa48(void);
 void func_ov004_021dab1c(void) {
-    Global *b = &data_ov004_0220b500;
+    Ov004Scene *b = &data_ov004_0220b500;
     int i;
-    b->a9c = 0;
-    b->aa0 = 0;
-    b->ab0 = -1;
-    if (b->mode > 0x100) {
-        b->records[0].type = 5;
-        b->records[0].kind = ((State *)data_02104f4c)->kind;
-        b->records[0].value = ((State *)data_02104f4c)->value;
-        func_020aadf8(b->records[0].name, data_02105989);
+    b->unk9c = 0;
+    b->unka0 = 0;
+    b->action = -1;
+    if (b->slide > 0x100) {
+        b->list[0].kind = 5;
+        b->list[0].lang = ((State *)data_02104f4c)->kind;
+        b->list[0].word.packed = ((State *)data_02104f4c)->value;
+        func_020aadf8(b->list[0].name.chars, data_02105989);
         for (i = 1; i < 5; i++) {
-            b->records[i].type = 0;
+            b->list[i].kind = 0;
         }
-        b->aa4 = 0;
-        if (b->mode == 0x200) {
-            b->a9c = func_ov004_021da978();
-            b->aa0 = func_ov004_021daa48();
+        b->scroll = 0;
+        if (b->slide == 0x200) {
+            b->unk9c = func_ov004_021da978();
+            b->unka0 = func_ov004_021daa48();
         }
     }
 }
-
-
-
-
-
-
-

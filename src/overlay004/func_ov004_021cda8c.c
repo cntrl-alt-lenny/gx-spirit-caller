@@ -9,7 +9,7 @@ extern void func_0201d398(void);
 extern char *func_0202c0c0(int id);
 /* This caller supplies a fourth argument although the callee uses only three. */
 extern void func_ov004_021c9dd4(void *, void *, int, int);
-extern void func_ov004_021ca0a4(Record *self, int a, int x, int y, void *p, int index);
+extern void func_ov004_021ca0a4(Record *self, int a, int x, int y, int priority, int index);
 extern void func_ov004_021ca198(void);
 extern void func_ov004_021cbf38(int id);
 extern void func_ov004_021cbf84(void);

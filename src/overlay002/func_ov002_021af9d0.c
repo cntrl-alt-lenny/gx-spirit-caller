@@ -9,7 +9,7 @@ extern int func_ov002_02280714(int arg0, int arg1, int arg2, int limit);
 extern int func_ov002_02280794(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_0228083c(int player, int id);
 extern int func_ov002_0229ade0(int command, ...);
-extern void func_ov002_0229cd5c(void *dst, int size);
+extern void *func_ov002_0229cd5c(void *dst, int size);
 
 void func_ov002_021af9d0(int player, int phase, int card, int arg) {
     data_ov002_022cdc78.player = player;

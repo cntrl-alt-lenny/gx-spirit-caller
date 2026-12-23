@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov004_core.h"
+
 typedef struct Obj {
     void *resource;
     u32 unused;
@@ -13,8 +13,6 @@ typedef struct Obj {
     u32 unk20, unk24;
 } Obj;
 extern char data_ov004_02209e10[], data_ov004_02209e88[];
-extern int data_ov004_022109d8[];
-extern int data_ov004_0220b500[];
 extern void func_ov004_021cfe08(void);
 extern void func_ov004_021d0168(int);
 extern void *func_02006c0c(void *, int, int);
@@ -29,6 +27,7 @@ static inline void layers(volatile u32 *reg, u32 mask) {
     u32 bits = (*reg & 0x1f00) >> 8;
     *reg = (*reg & ~0x1f00) | ((bits | mask) << 8);
 }
+
 void func_ov004_021d3390(void) {
     Obj a;
     Obj b;
@@ -42,7 +41,7 @@ void func_ov004_021d3390(void) {
     a.layer = 3;
     a.offset = 0x1800;
     a.mode = 3;
-    resource = data_ov004_022109d8;
+    resource = data_ov004_0220b500.tiles;
     a.dest = (u32)resource;
     a.enabled = 1;
     a.size = 0;
@@ -70,6 +69,6 @@ void func_ov004_021d3390(void) {
         bits &= ~4;
         *reg = (*reg & ~0x1f00) | ((bits | 8) << 8);
     }
-    data_ov004_0220b500[0] = 0;
+    data_ov004_0220b500.frame = 0;
     func_ov004_021d0168(1);
 }

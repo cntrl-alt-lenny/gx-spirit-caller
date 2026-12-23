@@ -1,10 +1,7 @@
+#include "game/ov002_selection.h"
+
 #include "ov002_core.h"
 
-struct Cd300Bits {
-    unsigned int b0 : 1;
-    unsigned int _rest : 31;
-};
-extern struct Cd300Bits data_ov002_022cd300;
 extern char data_ov002_022cf1a4[];
 
 extern int func_ov002_021bc8c8(int a, int b, int c);
@@ -18,7 +15,7 @@ int func_ov002_02271608(int arg0, int arg1, int arg2) {
         return 0;
     }
 
-    flag = 1 - data_ov002_022cd300.b0;
+    flag = 1 - data_ov002_022cd300.player;
     if (arg0 != flag) {
         return 0;
     }

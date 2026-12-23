@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov004_core.h"
+
 typedef struct {
     int resource;
     int unk4;
@@ -27,21 +27,18 @@ extern char *func_0202c0c0(int id);
 extern void func_ov004_021d6f20(int, char *, int);
 extern int func_ov004_021d7854(void);
 extern void func_ov004_021c9ef0(int selfv);
-extern char data_ov004_0220b500[];
 extern char data_ov004_0220a0c0[], data_ov004_0220a0dc[], data_ov004_0220a0f0[], data_ov004_0220a104[];
-extern int data_ov004_022113d8[];
-extern char data_ov004_02211490[];
 void func_ov004_021d7910(void) {
     Obj o1, o2, o3;
     unsigned short colors[16];
-    char *base = data_ov004_0220b500;
+    Ov004Scene *base = &data_ov004_0220b500;
     int resource;
     int i;
     char *v;
     int found;
     unsigned int display;
-    *(int *)(base + 0x6c) = 0;
-    *(int *)(base + 0x68) = 0;
+    base->panelTimer[1] = 0;
+    base->panelTimer[0] = 0;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
     *(volatile u32 *)0x0400101c = 0;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x4684;
@@ -80,9 +77,9 @@ void func_ov004_021d7910(void) {
     o3.offset = 0;
     o3.size = 0x20;
     func_0201e5b8(&o3);
-    func_02094550((int *)func_0201d760(resource), data_ov004_022113d8, 0x20);
+    func_02094550((int *)func_0201d760(resource), (int *)data_ov004_0220b500.palette, 0x20);
     Task_Invoke((void *)resource);
-    func_ov004_021c9fcc(data_ov004_02211490, (int)data_ov004_0220a104, 2, 0x3080, 2);
+    func_ov004_021c9fcc(&data_ov004_0220b500.sprites, (int)data_ov004_0220a104, 2, 0x3080, 2);
     func_02001bc8(colors, 0x3040, 0x6a71);
     func_02094550((int *)colors, (int *)0x05000640, 0x20);
     func_02001bc8(colors, 0x7fff, 0x5500);
@@ -90,13 +87,13 @@ void func_ov004_021d7910(void) {
     for (i = 0; i < 3; i++) {
         v = func_0202c0c0(i + 0x3c4);
         func_ov004_021d6f20(i, v, 0xc0);
-        ((int *)(base + 0x3c94))[i] = 0;
+        base->choices[i] = 0;
     }
-    *(int *)(base + 0x90) = 0;
-    if (*(int *)(base + 0x54) > 1) *(int *)(base + 0x54) = 3;
+    base->selection = 0;
+    if (base->step > 1) base->step = 3;
     found = func_ov004_021d7854();
-    *(int *)(base + 0x3cc8) = found;
-    *(int *)(base + 0x3ca0) = found;
-    *(int *)(base + 0x3c90) = 0;
+    base->unk3cc8 = found;
+    base->choices[3] = found;
+    base->unk3c90 = 0;
     func_ov004_021c9ef0(0);
 }

@@ -1,6 +1,6 @@
-typedef struct { unsigned int bit0 : 1; } Flag;
+#include "game/ov002_selection.h"
+
 typedef struct { unsigned int id : 13; } Slot;
-extern Flag data_ov002_022cd300;
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern unsigned int func_0202b8c0(int id);
@@ -12,7 +12,7 @@ int func_ov002_02275938(int a0, int a1, int a2) {
     int side;
     int off;
     int id;
-    if (a0 != data_ov002_022cd300.bit0) return 0;
+    if (a0 != data_ov002_022cd300.player) return 0;
     if (idx < 5) return 0;
     if (idx > 10) return 0;
     side = (a0 & 1) * 0x868;

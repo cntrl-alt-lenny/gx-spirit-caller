@@ -26,11 +26,9 @@ extern void func_0209448c(int val, void *dest, unsigned int size);  /* DMA-ish f
 extern void Fill32(int v, void *dst, int size);
 
 /* --- dominant data bases ------------------------------------------------ */
-extern char data_ov020_021ae060[];   /* Quiz state struct: +0x8d8 page count,
-                                       * +0x910 stage, +0x96c sprite-set,
-                                       * +0xa50/+0xa94 sub-state             */
+/* The quiz state, data_ov020_021ae060 to 021ae0a8, belongs to
+ * func_ov020_021aa700.c, which holds every function that uses it. */
 extern char data_ov020_021adf68[];   /* file-path / archive handle table     */
-extern char data_ov020_021ae0a8[];   /* secondary state (+0x88c..+0x8d0)     */
 
 /* --- shared NitroSDK / engine sinks (already named in the tree) ---------
  *   func_02006c0c(arc, mode, 0) -> handle     open archive file

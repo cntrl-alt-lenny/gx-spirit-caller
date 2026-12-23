@@ -1,11 +1,6 @@
-typedef unsigned int u32;
-struct State {
- u32 side:1; u32 spare:7; u32 id:15; u32 rest:9;
- int pad4; unsigned char count; char pad9; unsigned short list[3];
- char pad10[8]; u32 phase:8; u32 high:24;
-};
+#include "game/ov002_selection.h"
+
 struct Phase { u32 phase:8; u32 rest:24; };
-extern struct State data_ov002_022cd300;
 extern struct Phase data_ov002_022cd318;
 extern int data_ov002_022cd744[];
 extern int data_ov002_022c8604[];
@@ -27,11 +22,11 @@ int func_ov002_0227352c(void) {
  char text[256];
  switch(data_ov002_022cd300.phase) {
  case 0:
-  if(data_ov002_022cd744[data_ov002_022cd300.side] == 1)
-   func_ov002_02290500(data_ov002_022cd300.side,data_ov002_022cd300.id,func_ov002_02270fcc);
+  if(data_ov002_022cd744[data_ov002_022cd300.player] == 1)
+   func_ov002_02290500(data_ov002_022cd300.player,data_ov002_022cd300.card,func_ov002_02270fcc);
   else {
    func_ov002_0229ce5c(text,0xd3,func_0202b100(data_ov002_022c8604[data_ov002_022cd300.count]));
-   func_ov002_021ae400(data_ov002_022cd300.side,(int)text);
+   func_ov002_021ae400(data_ov002_022cd300.player,(int)text);
    func_ov002_022592ec((int)func_ov002_02270fcc);
   }
   data_ov002_022cd318.phase++;
@@ -50,12 +45,12 @@ int func_ov002_0227352c(void) {
   int i;
   int mask = 0;
   for(i=0;i<data_ov002_022cd300.count;i++) {
-   int pair = func_ov002_021b947c(data_ov002_022cd300.list[i]);
+   int pair = func_ov002_021b947c(data_ov002_022cd300.refs[i]);
    unsigned char slot = (unsigned short)pair >> 8;
    if(slot <= 10) mask |= 1 << (slot + ((unsigned char)pair << 4));
    else func_ov002_021d7a64((unsigned char)pair,(unsigned short)((unsigned int)pair >> 16),0);
   }
-  func_ov002_021deb84(data_ov002_022cd300.side,mask);
+  func_ov002_021deb84(data_ov002_022cd300.player,mask);
   data_ov002_022cd318.phase++;
   return 0;
  }

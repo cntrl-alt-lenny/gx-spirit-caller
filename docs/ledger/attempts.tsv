@@ -21082,6 +21082,7 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021d3be8	ov002	624	default	factory	parked	91.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H3	
 0x021d3be8	ov002	624	legacy	factory	parked	8.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H3	
 0x021d3be8	ov002	624	legacy_sp3	factory	parked	10.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H3	
+0x021fd270	ov002	788	default	factory	shipped	100	n/a		proposal-1222-objects	
 0x0203aae8	main	180	default	factory	shipped	100	n/a		factory-1222-R2	
 0x0206bd74	main	180	legacy	factory	shipped	100	n/a		factory-1222-R2	
 0x02074dcc	main	140	legacy	factory	shipped	100	n/a		factory-1222-R2	
@@ -21237,6 +21238,13 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021aa758	ov022	732	default	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1223-B5	
 0x021d0938	ov011	452	default	factory	shipped	100	n/a		factory-1223-B5	
 0x021d0938	ov011	452	legacy_sp3	factory	parked	35.6	unknown	UNCLASSIFIED:unknown	factory-1223-B5	
+0x021cd6c4	ov004	608	default	factory	shipped	100	n/a		proposal-1222-objects	
+0x021db530	ov004	592	default	factory	shipped	100	n/a		proposal-1222-objects	
+0x021ca198	ov004	864	default	factory	shipped	100	n/a		proposal-1222-objects	
+0x021ca4f8	ov004	1612	default	factory	shipped	100	n/a		proposal-1222-objects	
+0x021cab44	ov004	920	default	factory	shipped	100	n/a		proposal-1222-objects	
+0x021cb060	ov004	536	default	factory	shipped	100	n/a		proposal-1222-objects	
+0x021cb290	ov004	648	default	factory	shipped	100	n/a		proposal-1222-objects	
 0x0202c0c0	main	236	default	factory	shipped	100	n/a		factory-1222-R2	
 0x021b2908	ov014	1508	default	factory	shipped	100	n/a		factory-1223-objects	
 0x021b680c	ov017	1844	default	factory	shipped	100	n/a		factory-1223-objects	
@@ -21326,6 +21334,27 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x022b26fc	ov002	2240	default	factory	shipped	100	n/a		factory-1223-C3	
 0x022b26fc	ov002	2240	legacy	factory	parked	0.7	unknown	UNCLASSIFIED:unknown	factory-1223-C3	
 0x022b26fc	ov002	2240	legacy_sp3	factory	parked	1.9	unknown	UNCLASSIFIED:unknown	factory-1223-C3	
+0x021b7eac	ov010	1640	default	factory	shipped	100	n/a		factory-1223-OV10	
+0x021b799c	ov010	964	default	factory	shipped	100	n/a		factory-1223-OV10	
+0x021b5d88	ov010	1932	default	factory	shipped	100	n/a		factory-1223-OV10	
+0x021b534c	ov010	1356	default	factory	shipped	100	n/a		factory-1223-OV10	
+0x021b5898	ov010	932	default	factory	shipped	100	n/a		factory-1223-OV10	
+0x021b4320	ov010	856	default	factory	shipped	100	n/a		factory-1223-OV10	
+0x02275c28	ov002	660	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021aeb5c	ov002	168	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021b9254	ov002	276	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021ba834	ov002	436	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021c2abc	ov002	144	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021c2d34	ov002	256	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021c2f24	ov002	108	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021c2f90	ov002	120	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021ca840	ov002	752	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021d0028	ov002	440	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021d2a18	ov002	648	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021d3be8	ov002	624	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021d3f9c	ov002	276	default	factory	shipped	100	n/a		factory-1223-proven	
+0x02285a9c	ov002	324	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021cced8	ov004	1244	default	factory	shipped	100	n/a		factory-1223-proven	
 0x022ad5d8	ov002	524	default	factory	shipped	100	n/a		factory-1223-B7	
 0x022ad7e4	ov002	2720	default	factory	shipped	100	n/a		factory-1223-B7	
 0x022b8430	ov002	144	default	factory	shipped	100	n/a		factory-1223-B7	
@@ -21410,6 +21439,8 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021dd648	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	99.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
 0x021de288	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	88.4	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
 0x021de46c	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	86.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021d6b88	ov004	840	default	factory	shipped	100	n/a		factory-1223-proven	
+0x021abbe8	ov020	1964	default	factory	shipped	100	n/a		factory-1223-proven	
 0x0201f568	main	292	default	factory	shipped	100	n/a		factory-1223-C1	
 0x0201f7f0	main	132	default	factory	shipped	100	n/a		factory-1223-C1	
 0x0201f874	main	224	default	factory	shipped	100	n/a		factory-1223-C1	
@@ -22325,6 +22356,11 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021cbf28	ov011	536	default	factory	shipped	100	n/a		factory-1223-T2	
 0x021ca15c	ov013	312	default	factory	shipped	100	n/a		factory-1223-T2	
 0x02006524	main	132	default	factory	shipped	100	n/a		factory-1223-T2	
+0x02285e28	ov002	744	default	factory	shipped	100	n/a		factory-1223-proven	
+0x02090690	main	76	legacy	factory	shipped	100	n/a		factory-1223-proven	
+0x020906dc	main	76	legacy	factory	shipped	100	n/a		factory-1223-proven	
+0x0209b0f4	main	120	legacy	factory	shipped	100	n/a		factory-1223-proven	
+0x0207845c	main	60	legacy	factory	shipped	100	n/a		factory-1223-proven	
 0x021b4c14	ov016	1160	sp1p2	factory	shipped	100	n/a		factory-1223-T2	
 0x021df450	ov004	42	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
 0x021df47c	ov004	22	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	

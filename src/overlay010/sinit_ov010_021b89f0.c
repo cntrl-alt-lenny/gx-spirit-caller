@@ -11,8 +11,6 @@ extern void func_ov010_021b365c(void *arg);
 extern void func_ov010_021b8848(void *obj);
 
 extern char data_ov010_021b9890[];
-extern char data_ov010_021b98cc[];
-extern char data_ov010_021b98f0[];
 extern char data_ov010_021b9884[];
 
 #pragma define_section INIT ".init" abs32 RX
@@ -20,10 +18,10 @@ extern char data_ov010_021b9884[];
 
 asm void __sinit_ov010_021b89f0(void) {
     stmdb sp!, {r4, lr}
-    ldr  r0, =data_ov010_021b98cc
+    ldr  r0, =data_ov010_021b9890+0x3c
     ldr  r4, =data_ov010_021b9890
     bl   func_ov010_021b285c
-    ldr  r0, =data_ov010_021b98f0
+    ldr  r0, =data_ov010_021b9890+0x60
     bl   func_ov010_021b285c
     add  r0, r4, #0x8c
     bl   func_ov010_021b365c

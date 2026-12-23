@@ -1,3 +1,5 @@
+#include "game/irq_callback.h"
+
 typedef unsigned int u32;
 typedef struct {
     int flag;
@@ -6,8 +8,7 @@ typedef struct {
     u32 remaining;
 } State;
 extern State data_021a6710;
-extern void func_0209423c(void);
-extern void func_020906dc(int channel, void (*callback)(void), int arg);
+extern void func_0209423c(void *unused);
 extern void func_01ff8770(int ch, int sad, int dad, int ctrl);
 extern unsigned int func_020905a8(unsigned int value);
 

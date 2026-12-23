@@ -14,9 +14,9 @@
  * `stmdb sp!`/`ldmia sp!` syntax. See codegen-walls.md C-12.
  */
 
-extern int func_020932a4(int x);
+extern void func_020932a4(void);
 
-asm void func_02093294(int x) {
+asm void func_02093294(void *x) {
     nofralloc
     stmdb sp!, {r0, lr}
     bl    func_020932a4
