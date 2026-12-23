@@ -337,7 +337,8 @@ class TestProvenObjects(_TreeCase):
 
     def test_only_section_padding_may_follow_an_end_without_a_symbol(self):
         def run(end, section_end):
-            entry = f"main\tdata_02100030\t0x02100030\t{end}\tfunc_02000020 clears the object"
+            size = int(end, 16) - 0x02100030
+            entry = f"main\tdata_02100030\t0x02100030\t{end}\tfunc_02000020 clears 0x{size:x} bytes"
             root = self._tree(make_elf([(0x1c, ABS32, "data_02100034")]),
                               make_elf([(0x1c, ABS32, ("data_02100030", 4))]))
             config = root / "config/eur"
@@ -361,6 +362,62 @@ class TestProvenObjects(_TreeCase):
                 code, out = run(end, section_end)
                 self.assertEqual(code, 2, out)
                 self.assertIn("where no symbol or section edge lies", out)
+
+    def _run_with_sections(self, entry, delinks):
+        """The check's exit code and output for one entry, with more lines in delinks.txt."""
+        root = self._tree(make_elf(INNER), make_elf([(0x1c, ABS32, ("data_02100000", 8))]))
+        config = root / "config/eur"
+        (config / "arm9/symbols.txt").write_text(SYMBOLS, encoding="utf-8")
+        (config / "arm9/relocs.txt").write_text(RELOCS, encoding="utf-8")
+        path = config / "arm9/delinks.txt"
+        path.write_text(path.read_text(encoding="utf-8") + "\n" + delinks, encoding="utf-8")
+        (config / "proven_objects.txt").write_text(entry + "\n", encoding="utf-8")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code, out = self._main("--version", "eur", "--root", str(root))
+        return code, out + err.getvalue()
+
+    def test_a_range_that_swallows_the_next_object_gives_no_verdict(self):
+        no_size = "main\tdata_02100000\t0x02100000\t0x02100020\tfunc_02000000 indexes whole records"
+        base = "src/main/base.c:\n    .bss start:0x02100000 end:0x02100020\n"
+        own_base = "    .bss start:0x02100000 end:0x02100020\n"
+        short_base = "src/main/base.c:\n    .bss start:0x02100000 end:0x02100010\n"
+        nested = base + "src/main/next.c:\n    .bss start:0x02100010 end:0x02100020\n"
+        assembly = "src/main/bss.s:\n    .bss start:0x02100000 end:0x02100010\n"
+        cases = {
+            "its evidence says 0x20 bytes": (ENTRY.replace("0x02100020", "0x02100028"), ""),
+            "its evidence says 0x20 bytes ": (ENTRY.replace("0x02100020", "0x02100010"), ""),
+            "goes past 0x02100010, the end of src/main/base.c": (ENTRY, short_base),
+            "goes past 0x02100010, the end of src/main/base.c ": (no_size, short_base),
+            "swallows data that src/main/next.c defines at 0x02100010": (no_size, nested),
+            "unconfirmed length": (no_size, ""),
+            "unconfirmed length ": (no_size, assembly),
+        }
+        for why, (entry, delinks) in cases.items():
+            with self.subTest(why=why):
+                code, out = self._run_with_sections(entry, delinks)
+                self.assertEqual(code, 2, out)
+                self.assertIn(why.strip(), out)
+        # The same object, confirmed by a size or by the C file that defines it (here the only unit).
+        for entry, delinks in ((ENTRY, ""), (ENTRY, own_base), (no_size, own_base)):
+            with self.subTest(entry=entry, delinks=delinks):
+                code, out = self._run_with_sections(entry, delinks)
+                self.assertEqual(code, 0, out)
+
+    def test_a_range_may_not_leave_the_section_of_its_base(self):
+        header = "    .data start:0x02100000 end:0x02100010 kind:data align:32\n"
+        root = self._tree(make_elf(INNER), make_elf([(0x1c, ABS32, ("data_02100000", 8))]))
+        config = root / "config/eur"
+        (config / "arm9/symbols.txt").write_text(SYMBOLS, encoding="utf-8")
+        (config / "arm9/relocs.txt").write_text(RELOCS, encoding="utf-8")
+        path = config / "arm9/delinks.txt"
+        path.write_text(header + path.read_text(encoding="utf-8"), encoding="utf-8")
+        (config / "proven_objects.txt").write_text(ENTRY + "\n", encoding="utf-8")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code, _out = self._main("--version", "eur", "--root", str(root))
+        self.assertEqual(code, 2)
+        self.assertIn("the end of its section", err.getvalue())
 
     def test_invalid_entries_give_no_verdict(self):
         good = ENTRY.split("\t")

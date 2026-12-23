@@ -4,17 +4,17 @@
 # far apart in the module that all reach the end through the base. NOT enough: a few neighbouring functions that reach
 # past a label. mwccarm also does that for separate variables defined in the same file (it adds to the file's first one).
 # Fields, separated by one tab: module, base symbol, start, end (first address after), evidence in the original.
-# Format and checks: tools/proven_objects.py. Every added line loosens a check, so review it like code.
-main	data_020c3198	0x020c3198	0x020c31f8	func_02090330 loads three halfwords (+0, +2, +4) with one index and stride 6; 16 such records end where the next symbol starts
-main	data_02104f4c	0x02104f4c	0x02106a58	func_02007f58 clears 0x1b0c bytes from the base; func_02008888 saves the same block
+# Write a size as "0x1c bytes": the tool compares it with the range. Format and checks: tools/proven_objects.py. Every added line loosens a check, so review it like code.
+main	data_020c3198	0x020c3198	0x020c31f8	func_02090330 loads three halfwords (+0, +2, +4) with one index and stride 6; 16 such records end where the next table, with its own users, starts
+main	data_02104f4c	0x02104f4c	0x02106a58	func_02007f58 clears 0x1b0c bytes from the base; func_02008888 compresses and saves the same 0x1b0c bytes
 main	data_0218cbc8	0x0218cbc8	0x0218fd10	func_0200f854 clears 0x3148 bytes from the base
-main	data_02194340	0x02194340	0x02197434	func_020210b8 clears 0x30f4 bytes from the base
+main	data_02194340	0x02194340	0x02197434	func_020210b8 and func_02021064 each clear 0x30f4 bytes from the base: 0x34 and 8 records of 0x618, which func_020210b8 walks
 main	data_02197434	0x02197434	0x0219a8dc	func_02021b38 clears 0x34a8 bytes from the base
-overlay(2)	data_ov002_022c8368	0x022c8368	0x022c8390	func_ov002_02264b84 loads +0 and +4 with one index, stride 8, for 5 records
-overlay(2)	data_ov002_022cd300	0x022cd300	0x022cd31c	func_ov002_021ae7b8 clears 0x1c bytes from the base
+overlay(2)	data_ov002_022c8368	0x022c8368	0x022c8390	func_ov002_02264b84 loads +0 and +4 with one index, limited to 5, and stride 8: 5 records
+overlay(2)	data_ov002_022cd300	0x022cd300	0x022cd31c	func_ov002_021ae7b8 clears 0x1c bytes from the base; 32 functions reach the last word, +0x18, through the base
 overlay(2)	data_ov002_022cd3f4	0x022cd3f4	0x022cd524	func_ov002_021ae7b8 clears 0x130 bytes from the base
-overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_021b0a30, func_ov002_021d0fa0, func_ov002_02269534 and func_ov002_022b0484, far apart, all reach the last word, +0x228, through the base; func_ov002_021ae7b8 clears the next object from +0x22c
+overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_0229a7e8 copies 0x22c bytes to the base and func_ov002_0229ab6c copies the same 0x22c bytes back; six functions from func_ov002_021ae860 on reach the last word, +0x228, through the base
 overlay(2)	data_ov002_022ce288	0x022ce288	0x022ce950	func_ov002_021ae7b8 clears 0x6c8 bytes from the base
 overlay(2)	data_ov002_022cf16c	0x022cf16c	0x022d0f2c	func_ov002_021ae7b8 clears 0x1dc0 bytes from the base
-overlay(4)	data_ov004_0220b500	0x0220b500	0x0221159c	func_ov004_021dba08 clears 0x609c bytes from the base
+overlay(4)	data_ov004_0220b500	0x0220b500	0x0221159c	func_ov004_021dba08, func_ov004_021cab44 and func_ov004_021d5dc8 each clear 0x609c bytes from the base
 overlay(12)	data_ov012_021cc6dc	0x021cc6dc	0x021ccbec	func_ov012_021c9f48 clears 0x510 bytes from the base; only section padding follows

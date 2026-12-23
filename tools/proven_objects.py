@@ -26,10 +26,18 @@ A line is an error, and the check gives no verdict, when:
   * the base is not a data symbol of that module at exactly `start`;
   * `end` is not after `start`, or no symbol or section edge lies there (only
     the unnamed padding that rounds a section up to 32 bytes may follow);
-  * a function lies inside the range;
+  * a function lies inside the range, or the range leaves the section of its base;
   * the range overlaps another entry;
   * the evidence names no function of the region that loads an address inside
     the object (looked up in relocs.txt, which records the original).
+
+A range that is too LONG would swallow the next object, so its length must agree
+with something (delinks.txt says which file defines which addresses):
+  * every size in the evidence, written "0x1c bytes", equals end - start;
+  * if a C file defines the base, the range stays inside that file's section;
+  * without a size in the evidence, a C file must define the base, and no other C
+    file may define anything inside the range.
+What the evidence says the original does is NOT checked; that stays a review.
 
 `check_references.py` also fails on an entry that no reference needs, so the
 list cannot collect unused permissions.
@@ -47,6 +55,8 @@ FILE_NAME = "proven_objects.txt"
 _SYMBOL = re.compile(r"(\S+) kind:(\w+)\(?([^)\s]*)\)?.*? addr:0x([0-9a-fA-F]+)")
 _RELOC = re.compile(r"from:0x([0-9a-fA-F]+) kind:load to:0x([0-9a-fA-F]+)(?: add:\S+)? module:(\S+)")
 _SECTION = re.compile(r"\s*\.\w+\s+start:0x([0-9a-fA-F]+)\s+end:0x([0-9a-fA-F]+)")
+_FILE = re.compile(r"(\S+\.(?:c|cpp|s)):\s*$")
+_SIZE = re.compile(r"\b0x([0-9a-fA-F]+) bytes\b")
 _ADDRESS = re.compile(r"0x[0-9a-f]{8}")
 
 
@@ -77,6 +87,7 @@ class _Module:
     edges: set[int] = field(default_factory=set)
     section_ends: set[int] = field(default_factory=set)
     loads: list[tuple[int, int, str]] = field(default_factory=list)  # from, to, target module
+    sections: list[tuple[int, int, str]] = field(default_factory=list)  # start, end, C file or "" for the module
 
 
 def module_name(directory: Path, region_config: Path) -> str:
@@ -107,10 +118,15 @@ def _read_modules(region_config: Path) -> dict[str, _Module]:
                 if m:
                     mod.loads.append((int(m.group(1), 16), int(m.group(2), 16), m.group(3)))
         if delinks.is_file():
-            for m in map(_SECTION.match, delinks.read_text(encoding="utf-8").splitlines()):
-                if m:
-                    mod.edges.update((int(m.group(1), 16), int(m.group(2), 16)))
-                    mod.section_ends.add(int(m.group(2), 16))
+            source = ""
+            for line in delinks.read_text(encoding="utf-8").splitlines():
+                source = f.group(1) if (f := _FILE.match(line)) else source
+                if m := _SECTION.match(line):
+                    first, last = int(m.group(1), 16), int(m.group(2), 16)
+                    mod.edges.update((first, last))
+                    mod.section_ends.add(last)
+                    if not source.endswith(".s"):  # assembly files are cut anywhere, so they show nothing
+                        mod.sections.append((first, last, source))
     return modules
 
 
@@ -126,6 +142,25 @@ def _ends_cleanly(mod: _Module, end: int) -> bool:
     rounded = (end + 31) & ~31
     return end in mod.edges or (
         rounded in mod.section_ends and not any(end < a < rounded for _k, a in mod.symbols.values()))
+
+
+def _length_error(mod: _Module, start: int, end: int, evidence: str) -> str:
+    """Why the length of the range cannot be right, or "" when something confirms it."""
+    sizes = [int(size, 16) for size in _SIZE.findall(evidence)]
+    for size in sizes:
+        if size != end - start:
+            return f"is 0x{end - start:x} bytes long, but its evidence says 0x{size:x} bytes"
+    defined = False
+    for first, last, source in mod.sections:
+        if first <= start < last:
+            if end > last:
+                return f"goes past 0x{last:08x}, the end of {source or 'its section'}"
+            defined = defined or bool(source)
+        elif source and not sizes and start < first < end:
+            return f"swallows data that {source} defines at 0x{first:08x}"
+    if not sizes and not defined:
+        return "has an unconfirmed length: the evidence gives no size, and no C file defines the object"
+    return ""
 
 
 def load(root: Path, region: str) -> list[ProvenObject]:
@@ -183,5 +218,7 @@ def load(root: Path, region: str) -> list[ProvenObject]:
         by_name = loaders.get(module, {})
         if not any(start <= t < end for word in re.findall(r"\w+", evidence) for t in by_name.get(word, ())):
             raise fail(f"the evidence for {base} names no function that loads an address inside it")
+        if why := _length_error(mod, start, end, evidence):
+            raise fail(f"{base} {why}")
         objects.append(ProvenObject(module, base, start, end, evidence, inside))
     return objects
