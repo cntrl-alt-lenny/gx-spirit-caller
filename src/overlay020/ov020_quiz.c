@@ -356,7 +356,7 @@ extern int func_02038ad4(File *file, void *dest, int size);         /* reads */
 extern int func_02097ff0(File *file);                               /* closes */
 
 /* Texts */
-extern char *Strcpy(char *dest, const char *src);
+extern char *STD_CopyString(char *dest, const char *src);
 extern int func_020a978c(char *dest, const char *format, ...);      /* sprintf */
 extern int func_0202adf8(int *gameText);        /* gives the texts of the game a place to live */
 extern void func_0202ae1c(int language);        /* loads them */
@@ -639,7 +639,7 @@ void Ov020_DrawTitle(void) {
     if (gOv020_Quiz.round <= ROUNDS) {
         func_020a978c(title, func_0202c0c0(TEXT_QUESTION_NUMBER), q->round);
     } else {
-        Strcpy(title, func_0202c0c0(TEXT_RESULT));
+        STD_CopyString(title, func_0202c0c0(TEXT_RESULT));
     }
     func_02001d0c(&data_02102c90, TITLE_COLUMNS, TITLE_ROWS);
     func_02001d68(data_02104f4c.language);

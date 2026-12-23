@@ -8,7 +8,7 @@ typedef struct {
 extern Save data_02104f4c;
 
 extern int Strlen(const char *string);
-extern char *Strcpy(char *dest, const char *src);
+extern char *STD_CopyString(char *dest, const char *src);
 extern char *func_0202b100(int card);           /* the name of a card */
 extern char *func_0202c208(int type);           /* the name of a monster type, from 1 */
 extern char *func_0202c228(int attribute);      /* the name of an attribute, from 1 */
@@ -47,7 +47,7 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
                     ones = in[5] - '0';
                     length = Strlen(func_0202b100(ones + tens));
                     if (out != 0) {
-                        Strcpy(out, func_0202b100(ones + tens));
+                        STD_CopyString(out, func_0202b100(ones + tens));
                         out += length;
                     }
                     total += length;
@@ -58,7 +58,7 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
                     ones = in[3] - '0' + 1;
                     length = Strlen(func_0202c228(ones + tens));
                     if (out != 0) {
-                        Strcpy(out, func_0202c228(ones + tens));
+                        STD_CopyString(out, func_0202c228(ones + tens));
                         out += length;
                     }
                     total += length;
@@ -69,7 +69,7 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
                     ones = in[3] - '0' + 1;
                     length = Strlen(func_0202c208(ones + tens));
                     if (out != 0) {
-                        Strcpy(out, func_0202c208(ones + tens));
+                        STD_CopyString(out, func_0202c208(ones + tens));
                         out += length;
                     }
                     total += length;

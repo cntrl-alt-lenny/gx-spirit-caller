@@ -18811,7 +18811,7 @@ src/main/Strlen.c:
     complete
     .text start:0x020a6a00 end:0x020a6a28
 
-src/main/Strstr.legacy.c:
+src/main/STD_SearchString.legacy.c:
     complete
     .text start:0x020a6a28 end:0x020a6a94
 
@@ -18819,7 +18819,7 @@ src/main/func_020a6a94.legacy.c:
     complete
     .text start:0x020a6a94 end:0x020a6afc
 
-src/main/Strcpy.legacy.c:
+src/main/STD_CopyString.legacy.c:
     complete
     .text start:0x020a6afc end:0x020a6b30
 

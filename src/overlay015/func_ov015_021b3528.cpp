@@ -222,8 +222,8 @@ void func_02097ea4(void *file, int name, int mode);
 void func_02097ff0(void *file);
 void func_02098038(void *file, void *path);
 void func_02098388(void *file);
-void Strcpy(char *dest, const char *src);
-char *Strstr(char *s, const char *part);
+void STD_CopyString(char *dest, const char *src);
+char *STD_SearchString(char *s, const char *part);
 void *func_02006c0c(const char *path, int align, int flags);
 void func_ov005_021aaf08(Items *items);
 void func_ov005_021aaf40(Items *items);
@@ -351,8 +351,8 @@ static const char data_ov015_021b5b0c[8] = "JEGFIS";
 
 /* Write the name of mail file "file" in the current language to path. */
 void func_ov015_021b3528(char *path, int file) {
-    Strcpy(path, data_ov015_021b5cbc[file]);
-    *Strstr(path, data_ov015_021b5d30) = data_ov015_021b5b0c[data_02104f4c.language];
+    STD_CopyString(path, data_ov015_021b5cbc[file]);
+    *STD_SearchString(path, data_ov015_021b5d30) = data_ov015_021b5b0c[data_02104f4c.language];
 }
 
 /* Load the text table and the titles. */
@@ -421,7 +421,7 @@ int func_ov015_021b3718(char *dest, char *src) {
             if (src[1] == 'p') {
                 int length = Strlen(data_02105989);
                 if (dest != 0) {
-                    Strcpy(dest, data_02105989);
+                    STD_CopyString(dest, data_02105989);
                     dest += length;
                 }
                 count += length;

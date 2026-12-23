@@ -91,7 +91,7 @@ int func_02004fb8(TextState *a, char *text, int x, int y, int font);
 void func_02004fe8(TextState *a, char *text, int buffer, int x, int y, int font);
 int func_020054a4(char *text, int font);
 void func_020945f4(void *p, int value, int size);
-char *Strcpy(char *dst, const char *src);
+char *STD_CopyString(char *dst, const char *src);
 void func_ov005_021abdb8(List *list, int page, int y, int height);
 void func_ov005_021abe04(void *list, int y, int key, int height);
 void func_ov005_021abe5c(List *s);
@@ -165,7 +165,7 @@ void func_ov005_021abe5c(List *s) {
 
                 data_02102c90.unk22 = 1;
                 func_020945f4(buf, 0, len + 4);
-                Strcpy(buf, entry->text);
+                STD_CopyString(buf, entry->text);
                 endx = tx + func_020054a4(buf, 14) + 1;
                 if (endx >= s->x1 - s->x0) {
                     data_02102c90.unk25 = 1;
@@ -179,12 +179,12 @@ void func_ov005_021abe5c(List *s) {
                         *p = 0;
                         if (p - buf > 3) {
                             if (p[-2] & 0x80) {
-                                Strcpy(p - 2, ellipsis);
+                                STD_CopyString(p - 2, ellipsis);
                             } else if (p[-3] & 0x80) {
-                                Strcpy(p - 3, ellipsis);
+                                STD_CopyString(p - 3, ellipsis);
                                 *(u16 *)(p - 1) = 0;
                             } else {
-                                Strcpy(p - 2, ellipsis);
+                                STD_CopyString(p - 2, ellipsis);
                             }
                         }
                     } else {
@@ -202,7 +202,7 @@ void func_ov005_021abe5c(List *s) {
                                 if (p[-1] & 0x80) p--;
                                 *p = 0;
                             } while (tx + func_020054a4(buf, 14) + 2 + ew >= s->x1 - s->x0 && (int)p > (int)buf);
-                            Strcpy(p, ellipsis);
+                            STD_CopyString(p, ellipsis);
                             p[3] = 0;
                         }
                     }

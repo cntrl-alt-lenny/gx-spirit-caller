@@ -1,4 +1,4 @@
-char *Strstr(char *text, const char *pattern) {
+char *STD_SearchString(char *text, const char *pattern) {
     int i = 0;
     int j;
     while (text[i] != 0) {

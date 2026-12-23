@@ -411,8 +411,8 @@ int func_ov010_021b72c0(void) {
         }
         s->labels = Task_PostLocked(total, 4, 0);
         Fill32(0, s->labels, total);
-        for (i = 0; i < 77; i++) Strcpy(s->titles + s->titleOffset[i], func_0202c0c0(i + 0x7e4));
-        for (i = 0; i < 3; i++) Strcpy(s->labels + s->labelOffset[i], func_0202c0c0(ids.v[i]));
+        for (i = 0; i < 77; i++) STD_CopyString(s->titles + s->titleOffset[i], func_0202c0c0(i + 0x7e4));
+        for (i = 0; i < 3; i++) STD_CopyString(s->labels + s->labelOffset[i], func_0202c0c0(ids.v[i]));
         func_ov005_021ab3e8(s->list, s->layout, &area, 0, 15, func_ov010_021b6a00);
         s->list->columns = 2;
         func_ov005_021acacc(s->list, func_ov010_021b6b58);

@@ -1,4 +1,4 @@
-/* Strcpy: strcpy-like copy loop (char is signed). Leaf, no
+/* STD_CopyString: strcpy-like copy loop (char is signed). Leaf, no
  * stack frame.
  *
  *     ldrsb r2, [r1]
@@ -18,7 +18,7 @@
  *     bx    lr
  */
 
-char *Strcpy(char *dst, const char *src) {
+char *STD_CopyString(char *dst, const char *src) {
     char *result = dst;
     while (*src) *dst++ = *src++;
     *dst = 0;

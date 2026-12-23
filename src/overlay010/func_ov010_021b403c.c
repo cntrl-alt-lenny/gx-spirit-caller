@@ -108,8 +108,8 @@ int func_ov010_021b4090(int index, int key) {
 
 /* The name of one of the three text files, with the language's letter in it. */
 void func_ov010_021b4144(char *name, int file) {
-    Strcpy(name, data_ov010_021b8bb4[file]);
-    *Strstr(name, data_ov010_021b8c14) = data_ov010_021b8900[data_02104f4c.language];
+    STD_CopyString(name, data_ov010_021b8bb4[file]);
+    *STD_SearchString(name, data_ov010_021b8c14) = data_ov010_021b8900[data_02104f4c.language];
 }
 
 /* The size of a title (kind 0) or of a text. */
@@ -634,7 +634,7 @@ int func_ov010_021b534c(void) {
     Fill32(0, s->titles, titlesSize);
     s->labels = Task_PostLocked(labelsSize, 4, 0);
     Fill32(0, s->labels, labelsSize);
-    for (i = 0; i < 40; i++) Strcpy(s->titles + data_ov010_021b91c0[i], func_0202c0c0(i + 0x28a));
+    for (i = 0; i < 40; i++) STD_CopyString(s->titles + data_ov010_021b91c0[i], func_0202c0c0(i + 0x28a));
     for (i = 0; i <= last; i++) func_ov010_021b421c(0, (Record *)(s->labels + s->labelOffset[i]), i);
     func_ov005_021ab3e8(s->list, s->layout, &area, 0, 15, func_ov010_021b476c);
     s->list->columns = 4;
