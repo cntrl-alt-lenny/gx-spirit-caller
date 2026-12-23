@@ -11,7 +11,7 @@ void func_ov004_021fa130(UiTask *task, void *arg)
     if (y < 0xc0) {
         return;
     }
-    if (data_ov004_02293c44->closed) {
+    if (data_ov004_02293c44->dims) {
         func_ov004_02200acc(task, func_ov004_021fa0d4);
     } else {
         func_ov004_02200acc(task, func_ov004_021fa020);

@@ -141,10 +141,10 @@ extern char data_ov004_0220efc8[];   /* f228 record array (stride 84)        */
  *  021dbea0 021dbfa8 021dc0e8 021dc128 021dc19c 021dbf6c 021dbecc 021dc154.
  *  THE UNLOCK: call-having Thumb needs the ARMv4T interworking frame
  *  `push{lr};sub sp,#4` … `add sp,#4;pop{r3};bx r3`, which is emitted by mwcc
- *  *1.2/sp2p3* (the existing legacy compiler) — NOT 2.0/sp1p5 (`pop{r3,pc}`). It
- *  is a COMPILER-VERSION difference, not a -proc one (1.2/sp2p3 emits `bx r3`
+ *  1.2 up to sp2p3 — NOT 2.0/sp1p5 (`pop{r3,pc}`). It is a
+ *  COMPILER-VERSION difference, not a -proc one (those 1.2 emit `bx r3`
  *  under the standard -proc arm946e). configure.py routes `*.thumb.c` ->
- *  mwcc_thumb (= 1.2/sp2p3); source carries `#pragma thumb on`. patch_objects_
+ *  mwcc_thumb (= 1.2/base); source carries `#pragma thumb on`. patch_objects_
  *  legacy.py extended to rewrite func_X.thumb.o (same dsd-lcf objects.txt bug).
  *  4-ALIGNED STARTS ONLY (mwcc emits Thumb sh_addralign=4); 2-aligned still .s.
  *  The cohort is a crypto/util library: XOR (021dbfa8), table CRC-32

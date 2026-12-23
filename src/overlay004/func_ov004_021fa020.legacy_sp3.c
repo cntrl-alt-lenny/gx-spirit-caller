@@ -14,7 +14,7 @@ void func_ov004_021fa020(UiTask *task, void *arg)
             func_ov004_021fe484(data_ov004_02293c44->buttons[i]);
         }
     }
-    func_ov004_021ff314(data_ov004_02293c44->unk_10);
+    func_ov004_021ff314(data_ov004_02293c44->canvas);
     func_ov004_02200aac(1, task);
     func_ov004_021ff92c(&data_ov004_02293c44);
 }

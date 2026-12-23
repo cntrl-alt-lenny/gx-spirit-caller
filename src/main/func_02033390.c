@@ -7,7 +7,7 @@ extern void func_02032cfc(void *);
 extern void func_02032d2c(void *, void *);
 extern int func_02046c60(int, int);
 extern int func_0204706c(unsigned short *, int, int, int);
-extern void func_0204757c(void *, void *, int, int, int, int, int, int, int);
+extern void func_0204757c(void *, void *, int, const char *, const char *, int, int, int, int);
 extern int func_020526b8(int, int);
 extern int func_02052798(int);
 extern int func_020527b8(int);
@@ -19,8 +19,8 @@ int func_02033390(char *self)
     int i;
     int result;
     func_0204757c(self + 4, sub + 0x40,
-        *(int *)(self + 0xe8c), *(int *)(self + 0xe90),
-        *(int *)(self + 0xe94), *(int *)(self + 0xe98),
+        *(int *)(self + 0xe8c), *(char **)(self + 0xe90),
+        *(char **)(self + 0xe94), *(int *)(self + 0xe98),
         *(int *)(self + 0xe9c), *(int *)(sub + 0x80),
         *(int *)(self + 0xeac));
     func_02046c60((int)func_02032888, (int)self);

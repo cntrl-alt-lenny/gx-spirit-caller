@@ -13,7 +13,7 @@
  *
  * 7 insns / 0x1c bytes.
  *
- * **Routing: `.legacy_sp3.c` (mwcc 1.2/sp3).** The orig shape
+ * **Routing: `.legacy_sp3.c` (mwcc 1.2/sp4).** The orig shape
  * `push {lr}; sub sp, #4; ...; add sp, #4; pop {pc}` is the
  * "sp3 prologue with Style B `pop {regs, pc}` epilogue" pattern
  * documented in `docs/research/sp3-routing-decision.md`.
@@ -25,7 +25,7 @@
  *   - `.legacy.c` (mwcc 1.2/sp2p3): explicit `push {lr}; sub sp,#4;
  *                ...; add sp,#4; pop {lr}; bx lr` — 8 insns, Style A
  *                epilogue. Wrong shape (Style A vs Style B).
- *   - `.legacy_sp3.c` (mwcc 1.2/sp3): explicit `push {lr}; sub sp,#4;
+ *   - `.legacy_sp3.c` (mwcc 1.2/sp4): explicit `push {lr}; sub sp,#4;
  *                ...; add sp,#4; pop {pc}` — 7 insns, Style B epilogue.
  *                ✓ MATCH.
  *

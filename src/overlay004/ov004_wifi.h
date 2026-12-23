@@ -262,14 +262,14 @@ typedef struct {
     UiSprite *panel;
     UiSprite *label;
     UiSprite *buttons[2];
-    void *unk_10;
+    UiCanvas *canvas;       /* the text, drawn on `label` */
     UiTask *task;
     u16 timer;
     s8 brightness;
     s8 selected;
     u8 layout;
     u8 step;
-    u8 closed;
+    u8 dims;                /* whether the screen behind it is dimmed */
 } Dialog;
 
 /* The panel of three parts that slides in from the right. */

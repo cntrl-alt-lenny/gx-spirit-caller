@@ -34,6 +34,12 @@ typedef struct {
 
 #include "ov004_aoss_params.h"
 
+/* How often to try something, and the pause in milliseconds. */
+typedef struct {
+    s16 count;
+    s16 interval;
+} AossAttempts;
+
 /* The state of the running session. */
 typedef struct {
     u8 *name;
@@ -171,6 +177,7 @@ extern AossSession data_ov004_02291630;
 extern u8 data_ov004_022916b0[][0x80];              /* texts: an AossStation, then a name for each sort */
 extern AossNetworks data_ov004_02291d30[];
 extern int data_ov004_0220a294;                     /* the socket, -1 for none */
+extern AossAttempts data_ov004_0220a298;            /* {-1, -1} */
 extern const char data_ov004_0220a2f8[];            /* "MELCO" */
 extern const char data_ov004_0220a300[];            /* "ESSID-AOSS" */
 

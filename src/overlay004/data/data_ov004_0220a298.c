@@ -1,3 +1,4 @@
-/* Cluster B wave 1 brief 143 — 4-byte scalar in .data. */
+#include "../ov004_aoss.h"
 
-int data_ov004_0220a298 = 0xffffffff;
+/* The starting value of the scan attempts in func_ov004_021dd648. */
+AossAttempts data_ov004_0220a298 = {-1, -1};

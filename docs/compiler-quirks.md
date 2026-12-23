@@ -6,9 +6,11 @@ tier it concerns, and where the full write-up is. Every source path is at the
 git tag `archive/pre-redesign-2026-09-23`; read one with
 `git show archive/pre-redesign-2026-09-23:<path>`.
 
-The four tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
-mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3 and
-`.legacy_sp3.c` is 1.2/sp3. All share the same flags.
+The five tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
+mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3,
+`.legacy_sp3.c` is 1.2/sp4 and `.thumb.c` is 1.2/base. All share the same flags.
+The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
+2026, and its files were not renamed.
 
 ## Picking the tier
 
@@ -26,13 +28,48 @@ mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3 and
 
 - **See:** 2.0 pushes an extra `r3` to keep the stack 8-aligned, while the
   target pushes the real registers and does `sub sp, sp, #4`.
-- **Cause:** that prologue with a one-step return is 1.2/sp3 only.
+- **Cause:** that prologue with a one-step return is 1.2/sp3 and 1.2/sp4 only.
 - **Do:** rename to `.legacy_sp3.c`. Classify by the epilogue first:
   `sub sp, #4` appears in both 1.2 tiers and is sometimes absent from
-  either, so only the pop shape tells sp2p3 from sp3.
-- **Tier:** 1.2/sp3.
+  either, so only the pop shape tells sp2p3 from the later two.
+- **Tier:** 1.2/sp4.
 - **Source:** `docs/research/sp3-routing-decision.md` and the pitfall notes in
   `docs/research/style-a-epilogue.md`.
+
+### Loads in another order on 1.2/sp3
+
+- **See:** an old draft or ledger row for `.legacy_sp3.c` that has the right
+  length but loads and stores a few values in another order or in other
+  registers. In `func_0203cd38` the target reads one configuration byte at a
+  time and sp3 reads two before it stores the first.
+- **Cause:** the patch level. The tier used 1.2/sp3 until December 2026. 1.2/sp4
+  gives the same object, relocations included, for all 1,469 `.legacy_sp3.c`
+  files of the three regions, and it also matches `func_020830ac`,
+  `func_0204757c` and `func_0203cd38`, which are not exact on sp3.
+- **Do:** compile a draft that was stuck on sp3 again before you change it.
+- **Tier:** 1.2/sp4.
+- **Source:** `LEGACY_SP3_MWCC_VERSION` in `tools/configure.py`.
+
+### Thumb switch: `add r0, pc; bx r0`
+
+- **See:** a Thumb function with a jump table is right except at the jump. The
+  target has `add r0, pc` and `bx r0`; 1.2/sp2p3 has `add pc, r0`, and the
+  offsets around it move by two bytes.
+- **Cause:** the patch level. Of the 25 installed compilers only 1.2/base,
+  1.2/sp2 and 1.2/b56 emit the `bx` form. 1.2/sp2 matches none of the six
+  functions that have it. 1.2/b56 matches all six but not `func_ov004_021dd040`
+  and `func_ov004_021dd150`. Only 1.2/base matches everything. The tier used 1.2/sp2p3 until December 2026;
+  1.2/base gives the same object, relocations included, for all 131 `.thumb.c`
+  files of the three regions.
+- **Do:** nothing, `.thumb.c` compiles with 1.2/base. The `.legacy.c` tier stays
+  on 1.2/sp2p3: three of its files declare `__memcpy` with a `const` source,
+  which 1.2/base refuses.
+- **Watch:** `tools/fastmatch.py` reports a false DIFF for many exact Thumb
+  files, because it splits the original's literal pool words in two. Trust
+  `ninja sha1`, or compare the bytes and relocations.
+- **Tier:** 1.2/base.
+- **Source:** `func_ov004_021dcbf0` and `THUMB_MWCC_VERSION` in
+  `tools/configure.py`.
 
 ### Leaf function with a completely different shape
 
@@ -147,7 +184,7 @@ mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3 and
 - **Do:** to get one word, use one global, not two views of it, and try
   `.legacy_sp3.c`. To get two, declare two distinct externs and alias the
   second in `symbols.txt`.
-- **Tier:** one word is 1.2/sp3; two words is 2.0.
+- **Tier:** one word is `.legacy_sp3.c`; two words is 2.0.
 - **Source:** `docs/research/codegen-walls.md` C-24 and C-27.
 
 ### Predicated instead of branched, or the reverse

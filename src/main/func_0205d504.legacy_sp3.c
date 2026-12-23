@@ -1,5 +1,5 @@
 /* func_0205d504: run func_0205d560(a0, func_0205d534, &out{a1,0}, 0) with
- * func_0205d534 as the per-item callback; return out[1]. SP3 tier (1.2/sp3). */
+ * func_0205d534 as the per-item callback; return out[1]. legacy_sp3 tier (1.2/sp4). */
 extern void func_0205d534(void);
 extern void func_0205d560(int, void *, int *, int);
 int func_0205d504(int a0, int a1){
