@@ -20783,3 +20783,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02091e2c	main	348	legacy	factory	parked	97.7	structural	PROVISIONAL:structural	factory-1223-N4	
 0x02091e2c	main	348	legacy_sp3	factory	parked	5.8	structural	PROVISIONAL:structural	factory-1223-N4	
 0x020028b8	main	900	default	factory	shipped	100	n/a		factory-1223-N4	
+0x021d2a18	ov002	648	default	factory	parked	95.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N4	
+0x021d2a18	ov002	648	legacy	factory	parked	0.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N4	
+0x021d2a18	ov002	648	legacy_sp3	factory	parked	0.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N4	
