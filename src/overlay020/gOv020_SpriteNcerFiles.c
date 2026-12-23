@@ -1,4 +1,7 @@
-/* Cluster D-1 wave 2 — gOv020_SpriteNcerFiles (20 bytes = 5 pointers). */
+/* The end of a table that starts at gOv020_SpriteNcgrFiles, 12 bytes before this file: the paths
+ * {ncgr, nclr, nanr, ncer} of the lower sprite set (quiz), then of the upper one (quiz_ue). The
+ * code reads each column through its own label, so the first entry here is the ncer of the lower
+ * set and the last one the ncer of the upper set. */
 
 extern char gOv020_PathQuizNcer;
 extern char gOv020_PathQuizUeNcgr;

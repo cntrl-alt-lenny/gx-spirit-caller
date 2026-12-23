@@ -1,29 +1,32 @@
+#include "game/ov020_core.h"
 
-void Ov020_Rgb555ToHsv(int rgb555, int *h_out, int *s_out, int *v_out) {
+/* Hue in degrees, 0 to 359; saturation and value 0 to 255. */
+void Ov020_Rgb555ToHsv(int rgb555, int *hue, int *saturation, int *value) {
     int r = (rgb555 & 0x1f) << 3;
     int g = (rgb555 & 0x3e0) >> 2;
     int b = (rgb555 & 0x7c00) >> 7;
-    int minc, delta, s, h;
+    int min, range, s, h;
 
-    *v_out = (((r > g) ? r : g) > b) ? ((r > g) ? r : g) : b;
+    *value = (((r > g) ? r : g) > b) ? ((r > g) ? r : g) : b;
 
-    minc = (((r > g) ? g : r) > b) ? b : ((r > g) ? g : r);
+    min = (((r > g) ? g : r) > b) ? b : ((r > g) ? g : r);
 
-    delta = *v_out - minc;
-    s = (*v_out == 0) ? 0 : delta * 255 / *v_out;
-    *s_out = s;
+    range = *value - min;
+    s = (*value == 0) ? 0 : range * 255 / *value;
+    *saturation = s;
 
     h = 0;
-    if (*s_out != 0) {
-        if (r == *v_out) {
-            h = ((g - b) << 8) / delta;
-        } else if (g == *v_out) {
-            h = ((b - r) << 8) / delta + 0x200;
-        } else if (b == *v_out) {
-            h = ((r - g) << 8) / delta + 0x400;
+    if (*saturation != 0) {
+        /* 0x100 is one sixth of the circle. */
+        if (r == *value) {
+            h = ((g - b) << 8) / range;
+        } else if (g == *value) {
+            h = ((b - r) << 8) / range + 0x200;
+        } else if (b == *value) {
+            h = ((r - g) << 8) / range + 0x400;
         }
         h = (h * 60) >> 8;
         if (h < 0) h += 360;
     }
-    *h_out = h;
+    *hue = h;
 }

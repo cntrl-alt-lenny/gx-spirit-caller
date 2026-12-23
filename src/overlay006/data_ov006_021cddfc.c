@@ -5,7 +5,7 @@
  * chain is a closed-box test `xMin<=x<=xMax && yMin<=y<=yMax`, returning
  * the +8 id on a hit. Caller func_ov006_021c2510.s reads the touch point
  * via func_02006110 (documented project-wide as the touch/cursor reader,
- * e.g. src/overlay020/ov020_core.h:39) immediately before calling this
+ * e.g. src/overlay020/ov020_quiz.c) immediately before calling this
  * function, confirming x/y semantics; box maxima (254,190) sit just under
  * the DS touch screen's 256x192 bounds. relocs.txt: single load reloc
  * matching the consumer's own literal pool (_LIT0). Kept non-const,

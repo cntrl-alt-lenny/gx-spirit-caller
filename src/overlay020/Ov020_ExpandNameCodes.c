@@ -1,77 +1,86 @@
-extern int Strlen(void);
-extern int func_0202b100(int a0);
-extern char *func_0202c208(int id);
-extern char *func_0202c228(int id);
-extern char *Strcpy(char *dst, const char *src);
-extern char data_02104f4c[];
+#include "game/ov020_core.h"
 
-int Ov020_ExpandNameCodes(void *arg0, signed char *arg1) {
-    signed char *p;
+typedef struct {
+    int unk00;
+    u32 language : 3;               /* 0 is Japanese */
+} Save;
+
+extern Save data_02104f4c;
+
+extern int Strlen(const char *string);
+extern char *Strcpy(char *dest, const char *src);
+extern char *func_0202b100(int card);           /* the name of a card */
+extern char *func_0202c208(int type);           /* the name of a monster type, from 1 */
+extern char *func_0202c228(int attribute);      /* the name of an attribute, from 1 */
+
+/* Copies a text and puts names in place of its codes: @cNNNN a card, @aNN an attribute, @tNN a
+ * monster type (@a00 and @t00 are the first). Returns the length without the closing zero; with
+ * no dest it only counts. */
+int Ov020_ExpandNameCodes(char *dest, signed char *src) {
+    signed char *in;
     char *out;
     int total;
     signed char c;
-    signed char c2;
-    int a, b, n;
+    signed char code;
+    int tens, ones, length;
 
-    p = arg1;
-    out = (char *)arg0;
+    in = src;
+    out = dest;
     total = 0;
-    c = *p;
+    c = *in;
     if (c != 0) {
         do {
-            if (((unsigned int)(*(int *)(data_02104f4c + 4) << 0x1D) >> 0x1D) == 0 && (c & 0x80)) {
+            if (data_02104f4c.language == 0 && (c & 0x80)) {
+                /* Two bytes for one Japanese character. */
                 if (out != 0) {
                     out[0] = c;
-                    out[1] = p[1];
+                    out[1] = in[1];
                     out += 2;
                 }
-                p += 2;
+                in += 2;
                 total += 2;
-            } else if (c == 0x40) {
-                c2 = p[1];
-                switch (c2) {
-                case 0x63:
-                    a = ((p[4] - 0x30) * 0xA) + (((p[2] - 0x30) * 0x3E8) + ((p[3] - 0x30) * 0x64));
-                    b = p[5] - 0x30;
-                    func_0202b100(b + a);
-                    n = Strlen();
+            } else if (c == '@') {
+                code = in[1];
+                switch (code) {
+                case 'c':
+                    tens = (in[4] - '0') * 10 + ((in[2] - '0') * 1000 + (in[3] - '0') * 100);
+                    ones = in[5] - '0';
+                    length = Strlen(func_0202b100(ones + tens));
                     if (out != 0) {
-                        Strcpy(out, (char *)func_0202b100(b + a));
-                        out += n;
+                        Strcpy(out, func_0202b100(ones + tens));
+                        out += length;
                     }
-                    total += n;
-                    p += 6;
+                    total += length;
+                    in += 6;
                     break;
-                case 0x61:
-                    a = (p[2] - 0x30) * 0xA;
-                    b = p[3] - 0x2F;
-                    func_0202c228(b + a);
-                    n = Strlen();
+                case 'a':
+                    tens = (in[2] - '0') * 10;
+                    ones = in[3] - '0' + 1;
+                    length = Strlen(func_0202c228(ones + tens));
                     if (out != 0) {
-                        Strcpy(out, func_0202c228(b + a));
-                        out += n;
+                        Strcpy(out, func_0202c228(ones + tens));
+                        out += length;
                     }
-                    total += n;
-                    p += 4;
+                    total += length;
+                    in += 4;
                     break;
-                case 0x74:
-                    a = (p[2] - 0x30) * 0xA;
-                    b = p[3] - 0x2F;
-                    func_0202c208(b + a);
-                    n = Strlen();
+                case 't':
+                    tens = (in[2] - '0') * 10;
+                    ones = in[3] - '0' + 1;
+                    length = Strlen(func_0202c208(ones + tens));
                     if (out != 0) {
-                        Strcpy(out, func_0202c208(b + a));
-                        out += n;
+                        Strcpy(out, func_0202c208(ones + tens));
+                        out += length;
                     }
-                    total += n;
-                    p += 4;
+                    total += length;
+                    in += 4;
                     break;
                 default:
                     if (out != 0) {
                         out[0] = c;
                         out += 1;
                     }
-                    p += 1;
+                    in += 1;
                     total += 1;
                     break;
                 }
@@ -80,10 +89,10 @@ int Ov020_ExpandNameCodes(void *arg0, signed char *arg1) {
                     out[0] = c;
                     out += 1;
                 }
-                p += 1;
+                in += 1;
                 total += 1;
             }
-            c = *p;
+            c = *in;
         } while (c != 0);
     }
     return total;

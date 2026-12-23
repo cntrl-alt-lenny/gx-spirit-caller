@@ -1,20 +1,20 @@
-/* Ov020_RunQuizScene: step the current audio-dispatch phase fn-ptr;
- * advance the cursor only if the handler reports non-zero (done). */
+#include "game/ov020_core.h"
+
 typedef struct {
-    char _pad[0xb6c];
-    int  fb6c;
-} GlobalAudioState;
+    char pad000[0xb6c];
+    int step;
+} SceneWork;
 
-typedef int (*Ov020StepFn)(void);
+extern SceneWork data_021040ac;
 
-extern GlobalAudioState data_021040ac;
-extern Ov020StepFn gOv020_QuizSteps[];
-
+/* Runs the current step of the quiz and goes on to the next when it is finished. Returns 1 when
+ * there is none left. */
 int Ov020_RunQuizScene(void) {
-    Ov020StepFn fn = gOv020_QuizSteps[data_021040ac.fb6c];
-    if (fn != 0) {
-        if (fn() != 0) {
-            data_021040ac.fb6c += 1;
+    Ov020Step step = gOv020_QuizSteps[data_021040ac.step];
+
+    if (step != 0) {
+        if (step() != 0) {
+            data_021040ac.step += 1;
         }
         return 0;
     }

@@ -1,4 +1,5 @@
-/* Cluster D-1 wave 2 — gOv020_QuizFiles (32 bytes = 8 pointers). */
+/* The files with the texts of the quiz, for example "/Quiz/QUIZ_Exam_#.bin": the index, the
+ * questions, two right answers and four wrong ones. Ov020_MakeQuizPath replaces the "#". */
 
 extern char gOv020_PathIndx;
 extern char gOv020_PathExam;

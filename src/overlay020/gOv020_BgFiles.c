@@ -1,4 +1,5 @@
-/* Cluster D-1 — gOv020_BgFiles (24 bytes = 6 pointers). */
+/* The backgrounds of the quiz. 4bg and 3bg are for four and three answers; "ue" is Japanese for
+ * "upper". The order is the Background enum of ov020_quiz.c. */
 
 extern char gOv020_PathBgUe;
 extern char gOv020_Path4bg1;
