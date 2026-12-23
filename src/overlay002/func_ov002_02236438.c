@@ -6,7 +6,7 @@ extern struct state data_ov002_022ce288;
 struct row { struct slot card; char pad[16]; };
 struct player { char pad[0x30]; struct row rows[11]; char tail[0x75c]; };
 extern struct player data_ov002_022cf16c[];
-extern unsigned short func_0202b9b0(unsigned short key);
+extern int func_0202b9b0(int id);
 extern int func_0202e2c8(int unused0);
 extern int func_0202e2f8(int unused0);
 extern void func_ov002_021ae400(int a, int b);

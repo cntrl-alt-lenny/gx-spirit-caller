@@ -16,7 +16,7 @@ struct F02296538_Self {
     struct F02296538_F2 f2;
 };
 extern int func_ov002_021bc0d4(unsigned int v, unsigned int k1, unsigned int z);
-extern int func_ov002_02281994(unsigned int bit, unsigned int lit);
+extern int func_ov002_02281994(int player, int id);
 
 int func_ov002_02296538(struct F02296538_Self *self) {
     if (func_ov002_021bc0d4(1 - self->f2.bit0, 1, 0)) {

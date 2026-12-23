@@ -5,7 +5,7 @@ extern int func_0201174c(void);
 extern unsigned int func_0202b878(int id);
 extern unsigned int func_0202b890(int id);
 extern unsigned int func_0202b8a8(int id);
-extern unsigned short func_0202b9b0(unsigned short key);
+extern int func_0202b9b0(int id);
 extern int func_0202df78(int a, int b);
 extern int func_0202e234(int x);
 extern int func_0202e270(int unused0);

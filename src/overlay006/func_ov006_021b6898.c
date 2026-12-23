@@ -1,7 +1,6 @@
 extern void Fill32(int value, void *dest, int size);
 extern unsigned int func_0202b0e0(int id);
-/* No parameter list: the original passes the id without narrowing it to 16 bits. */
-extern unsigned short func_0202b9b0();
+extern int func_0202b9b0(int id);
 extern int func_0202bb20(int a);
 extern int func_ov006_021b7240(void *self, int dst, int src, int id, int amount);
 extern int func_ov006_021b7bb0(char *self, int b);
@@ -55,7 +54,7 @@ int func_ov006_021b6898(char *self) {
     *(unsigned short *)(self + 0x816a) = total;
     for (i = 0; i < count; i++) {
         Entry *src = &((Entry *)(self + 0x62a0))[i];
-        unsigned short slot = func_0202b9b0(src->id);
+        int slot = func_0202b9b0(src->id);
         func_ov006_021b7240(self, slot + 1, 0, src->id, 1);
     }
     for (i = 0; i < 5; i++) {

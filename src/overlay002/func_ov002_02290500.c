@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 typedef int (*Predicate)(int,int,int);
-struct Card { u32 raw; };
+struct Card { u32 id:13; u32 rest:19; };
 struct Player { char pad[12]; u32 count; char pad2[272]; struct Card cards[466]; };
 extern struct Player data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
@@ -11,7 +11,7 @@ extern int func_ov002_0229049c(Predicate fn);
 extern void func_ov002_02259774(int,int,int,int);
 extern void func_ov002_02259834(void);
 extern int func_ov002_0227c678(int,int,int);
-extern unsigned short func_0202b9b0(unsigned short);
+extern int func_0202b9b0(int id);
 extern int func_ov002_022815a4(int,int);
 /* The unsigned division helper returns the remainder in the high word. */
 extern unsigned long long _u32_div_f(u32, u32);
@@ -104,7 +104,6 @@ void func_ov002_02290500(int player,int kind,int (*callback)()) {
   break;
  case 0x198d:
   {
-   unsigned short key, bits;
    struct Card *card;
    struct Player *state;
    u32 offset=(player&1)*0x868;
@@ -113,10 +112,8 @@ void func_ov002_02290500(int player,int kind,int (*callback)()) {
     state=&data_ov002_022cf16c[player&1];
     card=state->cards;
     do {
-     bits=card->raw << 3;
-     key=bits >> 3;
-     id=key;
-     if(func_ov002_0227c678(player,1,id & 0xffff)==0 && (int)func_0202b9b0(key)>=3 && func_ov002_022815a4(id,0)==0) {
+     id=card->id;
+     if(func_ov002_0227c678(player,1,id & 0xffff)==0 && func_0202b9b0(id)>=3 && func_ov002_022815a4(id,0)==0) {
       func_ov002_02259774(player,11,i,11); return;
      }
      i++; card++;

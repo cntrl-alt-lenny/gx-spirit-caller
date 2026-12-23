@@ -2732,7 +2732,7 @@ extern int func_ov002_0227d850(int, int, int);
 extern int func_ov002_0227e76c(void);
 extern int func_ov002_022806a4(int, int, int);
 extern int func_ov002_02281920(int, int);
-extern int func_ov002_02281994(void *, int);
+extern int func_ov002_02281994(int, int);
 extern int func_ov002_022819d4(int);
 extern int func_ov002_02281a20(void);
 extern void func_ov002_02285984(int);

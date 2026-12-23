@@ -2,7 +2,7 @@ typedef unsigned short u16;
 
 extern int func_ov002_02281a74(int player);
 extern int func_ov002_021bd364(int player, int arg1);
-extern int func_ov002_02281994(int player, int arg1);
+extern int func_ov002_02281994(int player, int id);
 extern int func_ov002_021c2f24(int player, int arg1);
 extern int func_ov002_021c3bdc(int player);
 

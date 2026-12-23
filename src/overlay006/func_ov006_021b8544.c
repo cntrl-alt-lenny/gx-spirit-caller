@@ -8,7 +8,7 @@ typedef struct { char pad[0xc662]; u16 count[5]; u16 total[5]; } Counts;
 extern int func_0202b100(int);
 extern unsigned int func_0202b878(int), func_0202b890(int), func_0202b8a8(int), func_0202b8c0(int);
 extern int func_0202b950(int), func_0202b980(int);
-extern unsigned short func_0202b9b0(unsigned short);
+extern int func_0202b9b0(int id);
 extern int func_0202bb20(int), func_0202bb78(int), func_0202de9c(int);
 extern int func_ov006_021b8c50(char *), func_ov006_021b8cb8(char *), func_ov006_021b8d08(char *, int);
 extern int func_ov006_021b9c98(int, int), func_ov006_021b9d58(int, int);

@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
 extern int func_ov002_021ba294(int player, int arg1);
-extern int func_ov002_02281994(int a, int b);
+extern int func_ov002_02281994(int player, int id);
 extern int func_ov002_021bbf50(int arg0);
 extern int func_ov002_021c3bdc(unsigned int bit0);
 

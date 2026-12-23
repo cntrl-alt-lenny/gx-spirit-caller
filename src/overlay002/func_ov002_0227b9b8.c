@@ -17,12 +17,12 @@ extern int func_ov002_021bd45c(int,int);
 extern int func_ov002_021bd6c8(int);
 extern int func_ov002_021c3a6c(int,int);
 extern int func_ov002_021c3ae4(int,int);
-extern int func_ov002_022536e8(void *,int,int);
+extern int func_ov002_022536e8(int,int,int);
 extern int func_ov002_02259f74(int);
 extern int func_ov002_0227b8bc(int);
 extern int func_ov002_0227d400(int);
 extern int func_ov002_02280d18(int,int,int,int,int);
-extern int func_ov002_02281994(void *,int);
+extern int func_ov002_02281994(int player, int id);
 extern int func_ov002_02281a74(int);
 /* The four-argument thunks below receive only two arguments here. */
 extern int func_ov002_021bb90c();
@@ -85,10 +85,10 @@ int func_ov002_0227b9b8(int player, int id, int flag, int other) {
     case 0x1aae:
     case 0x1aaf:
     case 0x1ab0:
-        if (other == 0 && flag == 0 && func_ov002_022536e8((void *)player, id, 0) != 0) return 0;
+        if (other == 0 && flag == 0 && func_ov002_022536e8(player, id, 0) != 0) return 0;
         break;
     case 0x1ab1:
-        if (func_ov002_022536e8((void *)player, id, 0) != 0) return 0;
+        if (func_ov002_022536e8(player, id, 0) != 0) return 0;
         break;
     case 0x12bb:
         if (flag == 0 && func_ov002_021bc1d0(1 - player, 1) != 0) return 0;
@@ -116,7 +116,7 @@ int func_ov002_0227b9b8(int player, int id, int flag, int other) {
         if (func_ov002_021bb90c(player, 0x146f) == 0) return 1;
         break;
     case 0x118a:
-        if (func_ov002_02281994((void *)player, 0x142a) != 0) return 0;
+        if (func_ov002_02281994(player, 0x142a) != 0) return 0;
         break;
     case 0x14ac:
         if (other == 0 && func_ov002_021bbf50(1 - player) != 0) return 0;
@@ -161,7 +161,7 @@ int func_ov002_0227b9b8(int player, int id, int flag, int other) {
         if (flag == 0 && func_ov002_021bd45c(player, 3) != 0) return 1;
         break;
     case 0x17de:
-        if (flag == 0 && func_ov002_02281994((void *)player, 0x12dc) != 0) return 0;
+        if (flag == 0 && func_ov002_02281994(player, 0x12dc) != 0) return 0;
         break;
     case 0x1813:
     case 0x1815:
@@ -179,7 +179,7 @@ int func_ov002_0227b9b8(int player, int id, int flag, int other) {
         return 0;
         break;
     case 0x191c:
-        if (func_ov002_021bbc58(player, 7) != 0) return 0; if (func_ov002_021bae7c(player, 0x1357, -1) != 0 && func_ov002_02281994((void *)player, 0x198e) != 0) return 0;
+        if (func_ov002_021bbc58(player, 7) != 0) return 0; if (func_ov002_021bae7c(player, 0x1357, -1) != 0 && func_ov002_02281994(player, 0x198e) != 0) return 0;
         break;
     case 0x182d:
         if (func_ov002_021bb068(0x140e) != 0 || func_ov002_021bb068(0x17a6) != 0) return 0;
@@ -191,7 +191,7 @@ int func_ov002_0227b9b8(int player, int id, int flag, int other) {
         if (flag != 0) return 0;
         break;
     }
-    if (func_ov002_02259f74(player) != 0 && func_ov002_02281994((void *)player, 0x142a) != 0 && func_ov002_0227d400(id) != 0) return 0;
+    if (func_ov002_02259f74(player) != 0 && func_ov002_02281994(player, 0x142a) != 0 && func_ov002_0227d400(id) != 0) return 0;
     if (flag == 0 && func_ov002_0227b8bc(id) != 0) return 1;
     return -1;
 }
