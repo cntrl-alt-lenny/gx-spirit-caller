@@ -21230,3 +21230,13 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021dd2c8	ov004	136	legacy	factory	shipped	100	n/a		factory-1223-objects	
 0x021aa758	ov022	732	default	factory	shipped	100	n/a		factory-1223-objects	
 0x021aabe8	ov022	520	default	factory	shipped	100	n/a		factory-1223-objects	
+0x022ac67c	ov002	628	default	factory	parked	80.9	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
+0x022ac67c	ov002	628	legacy	factory	parked	8.3	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
+0x022ac67c	ov002	628	legacy_sp3	factory	parked	8.9	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
+0x0208610c	main	552	legacy_sp3	factory	parked	99.9	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
+0x021aabe8	ov022	520	default	factory	parked	81.5	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-B2	
+0x021aabe8	ov022	520	legacy	factory	parked	0.7	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-B2	
+0x021aabe8	ov022	520	legacy_sp3	factory	parked	0.7	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-B2	
+0x02003400	main	488	default	factory	parked	79.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x02003400	main	488	legacy	factory	parked	0.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x02003400	main	488	legacy_sp3	factory	parked	0.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
