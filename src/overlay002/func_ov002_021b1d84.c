@@ -34,13 +34,3 @@ void func_ov002_021b1d84(int index) {
         if (index == data_ov002_022cf16c.second[j].link) data_ov002_022cf16c.second[j].link = (u16)next;
     }
 }
-
-
-
-
-
-
-
-
-
-

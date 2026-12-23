@@ -14,8 +14,7 @@ extern char data_ov002_022d016c[];
 typedef struct { u16 code; u16 kind:4; u16 flag:4; u16 rest:8; u16 value, next; } Effect;
 extern Effect data_ov002_022d0650[];
 extern int func_ov002_021b9ecc(int,int);
-/* Original supplies fewer arguments than the four-argument thunk definition. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 /* Original supplies fewer arguments than the four-argument thunk definition. */
 extern int func_ov002_021c84e0();
 extern int func_ov002_021c8e38(int,int,int *);

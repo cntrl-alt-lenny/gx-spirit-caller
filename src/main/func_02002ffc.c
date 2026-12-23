@@ -50,18 +50,14 @@ void func_02002ffc(u32 src, int x, int y, int height, int stride, Tile *dst, int
             u32 a = color * expand(value);
             u32 b = color * expand(value >> 8);
             u32 *row;
-            u32 leftMask;
             u32 middle;
-            u32 middleMask;
             b = (b | ((b << 8) | (b << 4))) | (a >> 28) | (a >> 24);
             a = a | ((a << 8) | (a << 4));
             row = &dst[stride * (y >> 3) + (x >> 3)].rows[y & 7];
             y++;
-            leftMask = mask(a << shift);
+            row[0] = (row[0] & mask(a << shift)) | (a << shift);
             middle = (a >> (32 - shift)) | (b << shift);
-            row[0] = (a << shift) | (row[0] & leftMask);
-            middleMask = mask(middle);
-            row[8] = middle | (row[8] & middleMask);
+            row[8] = (row[8] & mask(middle)) | middle;
             src += step;
         }
     }

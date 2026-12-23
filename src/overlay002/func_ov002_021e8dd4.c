@@ -8,8 +8,7 @@ extern struct TableEntry data_ov002_022d0250[];
 extern int func_ov002_021c1ef0(Card *, int, int);
 extern int func_ov002_021c2084(Card *, int, int, int);
 extern int func_ov002_021c1e44(Card *, int, int);
-/* Original supplies only r0-r1 to the four-parameter thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021c8470(int, int);
 extern int func_ov002_021c84a8(int, int);
 extern int func_0202b8f0(int);

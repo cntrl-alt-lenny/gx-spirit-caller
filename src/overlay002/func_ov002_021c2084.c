@@ -8,7 +8,6 @@ extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1ac[];
 extern int func_0202e234(int x);
 extern int func_0202ed90(int a0);
-/* Existing C says void, but this original caller consumes the integer result in r0. */
 extern int func_ov002_021b314c(int arg0, int arg1, int arg2);
 extern int func_ov002_021b3618(int player, int idx);
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);

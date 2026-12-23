@@ -405,7 +405,6 @@ eur	src/main/func_02080280.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 b
 eur	src/main/func_02080280.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
 eur	src/main/func_02080280.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
 eur	src/main/func_0209085c.s	missing-reloc	.text+0x8 original ABS32 func_020909b0+0x0 built none
-eur	src/main/func_020ab130.s	wrong-target	.text+0xfe0 original ABS32 data_020c3881+0x0 built ABS32 data_020c387c+0x5
 eur	src/main/func_020b3814.s	missing-reloc	.text+0x24 original PC24 .L_020b3a84-0x8 built none
 eur	src/overlay000/data_ov000_021b562c.c	missing-reloc	.rodata+0x0 original ABS32 data_ov000_021b6460+0x0 built none
 eur	src/overlay000/data_ov000_021b562c.c	missing-reloc	.rodata+0x4 original ABS32 data_ov000_021b6478+0x0 built none

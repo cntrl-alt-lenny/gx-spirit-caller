@@ -2,7 +2,7 @@
 
 extern unsigned int func_0202b878(int id);
 extern unsigned int func_0202b890(int id);
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021c93cc(int a, int b, int bit);
 int func_ov002_02271278(int player, int a, int b) {
  unsigned int card;

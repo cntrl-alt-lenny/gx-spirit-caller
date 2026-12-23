@@ -22,8 +22,7 @@ extern struct Player data_ov002_022cf16c[];
 struct Count { u32 count; char pad[0x864]; };
 extern struct Count data_ov002_022cf180[];
 extern u32 func_0202b8c0(int id);
-/* The original supplies only r0/r1 to this four-parameter thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021e797c(void *self, int player, int idx);
 extern void func_ov002_02253458(int a, int b, int c);
 void func_ov002_02250044(int player) {

@@ -69,21 +69,3 @@ void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
     entry->indexbits = (entry->indexbits & 0xffff803f) | ((u32)index << 23 >> 17);
     entry->value = value;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

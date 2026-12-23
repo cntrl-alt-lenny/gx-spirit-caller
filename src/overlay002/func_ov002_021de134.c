@@ -5,7 +5,6 @@ struct Slot { unsigned int id:13; unsigned int rest:19; char pad[16]; };
 extern struct State data_ov002_022d016c;
 extern char data_ov002_022cf16c[];
 extern unsigned int func_ov002_021dbf14(int a, unsigned int mask, int b, int c);
-/* The assembly consumes r0, although the existing C definition says void. */
 extern int func_ov002_021b30ac(int a, int b, int c);
 extern int func_ov002_021b3ecc(int a, int b, int c);
 extern void func_ov002_021dbf98(int a, int b, int c, int d, int e);

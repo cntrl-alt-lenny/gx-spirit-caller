@@ -17,7 +17,6 @@ extern int func_ov002_021c97f8(int player,int kind,int extra);
 extern void *func_ov002_021c93f0(int player,int kind,int extra);
 extern int func_ov002_021fe9c4(int player,int id);
 extern int func_ov002_021b7d54(struct Self *);
-/* These four definitions say void, but the original caller tests r0. */
 extern int func_ov002_021b3014(int arg0,int arg1,int arg2);
 extern int func_ov002_021b3058(int arg0,int arg1,int arg2);
 extern int func_ov002_021b30ac(int arg0,int arg1,int arg2);

@@ -35,4 +35,3 @@ int func_ov002_02265bd8(void) {
     }
     return 1;
 }
-

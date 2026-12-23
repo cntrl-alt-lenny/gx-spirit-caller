@@ -1791,7 +1791,6 @@ extern int func_020ace00(const char *);
 extern int func_020ace88(int, int, int);
 extern int func_020aee3c(void *);
 extern void func_020b0384(void *);
-extern void func_020b0448(void);
 extern void func_020b1958(void *);
 extern int func_020b2970(void);
 extern void func_020b41bc(void);

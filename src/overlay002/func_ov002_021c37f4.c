@@ -26,4 +26,3 @@ int func_ov002_021c37f4(int player, int *value) {
     }
     return 0;
 }
-
