@@ -21427,3 +21427,17 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02285e28	ov002	744	legacy	factory	parked	3.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
 0x02285e28	ov002	744	legacy_sp3	factory	parked	3.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
 0x0208aa98	main	504	legacy_sp3	factory	shipped	100	n/a		factory-1223-C3	
+0x021e8c10	ov004	4	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e9620	ov004	60	legacy_sp3	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1223-B1	
+0x021e9328	ov004	92	legacy_sp3	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1223-B1	
+0x021ebd9c	ov004	72	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021ec77c	ov004	48	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e956c	ov004	44	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021eb0f0	ov004	68	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021f8850	ov004	36	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e97a8	ov004	92	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e7884	ov004	20	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021eb8f0	ov004	48	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021f7de8	ov004	64	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021eab2c	ov004	76	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021eadc8	ov004	92	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
