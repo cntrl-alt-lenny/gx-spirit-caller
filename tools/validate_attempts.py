@@ -122,7 +122,9 @@ def _ground_truth(root: Path) -> tuple[set[str], dict[tuple[str, str], int]]:
             source = tu.get("source", "")
             if not source.startswith("src/"):
                 continue
-            if source.endswith(".c"):
+            if source.endswith(".cpp"):
+                source = source.removesuffix(".cpp") + ".s"
+            elif source.endswith(".c"):
                 source = _c_to_s_rel(source)
             if not source.endswith(".s"):
                 continue
@@ -347,10 +349,10 @@ def _history_ship_flips(root: Path) -> dict[str, list[dict]]:
             old_line, new_line = lines[index : index + 2]
             if not (old_line.startswith("-src/") and old_line.endswith(".s:")):
                 continue
-            if not (new_line.startswith("+src/") and new_line.endswith(".c:")):
+            if not (new_line.startswith("+src/") and new_line.endswith((".c:", ".cpp:"))):
                 continue
             source = new_line[1:-1]
-            module = _source_module(source[:-2] + ".s")
+            module = _source_module(source.rsplit(".", 1)[0] + ".s")
             address = re.search(
                 r"func_(?:ov\d{3}_)?([0-9a-fA-F]{8})", Path(source).name
             )
