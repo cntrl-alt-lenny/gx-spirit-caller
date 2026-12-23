@@ -4,8 +4,7 @@ struct node { char _pad[8]; u16 arr8[5]; u16 f18; };
 typedef struct { u16 id; u16 side:1; u16 rest:15; u16 pad4; u16 count:8; u16 rest6:8; } Obj;
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_022575c8(int a0, int a1, int a2);
-/* This caller supplies only r0 and r1; the thunk definition has four parameters. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_022536e8(int self, int arg1, int arg2);
 extern int func_ov002_021bcf00(int a);
 int func_ov002_0228b9d8(Obj *self, Obj *other)

@@ -20,7 +20,7 @@ extern struct State data_ov002_022ce288;
 extern struct Scratch data_ov002_022d016c;
 extern int data_ov002_022cd744[];
 extern int func_ov002_022101c4(int arg0, struct Self022101c4Arg *self);
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021ebf40(struct Card *, int, int);
 extern int func_ov002_021ae484(int x);
 extern int func_ov002_022593a8(int a, int b, int c);
@@ -37,7 +37,7 @@ int func_ov002_0221fcbc(struct Card *self, struct Self022101c4Arg *arg, int unus
         func_ov002_022101c4((int)self, arg);
         return 0x7f;
     case 0x7f:
-        if (func_ov002_02257878((int)self, (int)func_ov002_021ebf40) == 0) return 0;
+        if (func_ov002_02257878(self, func_ov002_021ebf40) == 0) return 0;
         if (data_ov002_022cd744[self->side] == 1) {
             data_ov002_022d016c.ready = 1;
         } else {

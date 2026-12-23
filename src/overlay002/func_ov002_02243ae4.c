@@ -9,8 +9,7 @@ extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021ae484(int x);
 extern void func_ov002_0223dcc0(struct Self *self, int side, int slot);
 extern int func_ov002_022577dc(void *self);
-/* The original supplies only r0/r1 to this four-argument forwarding thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_02257ab8(int a, int b);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);

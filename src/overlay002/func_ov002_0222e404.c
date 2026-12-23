@@ -13,8 +13,7 @@ extern int func_ov002_0223df38(struct Node *, int, int *);
 extern u16 func_ov002_0223de94(struct node *, int);
 extern int func_ov002_0225764c(int, int, int);
 extern int func_ov002_021debe0(int, int, int);
-/* Original caller supplies only two of the four definition parameters. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_021e2b3c(int);
 /* Original caller supplies no arguments; definition parameter is unused. */
 extern void func_ov002_021e2c5c();
@@ -48,10 +47,10 @@ int func_ov002_0222e404(struct Self *self) {
         high = ((u16)packed >> 8) & 0xff;
         if (func_ov002_0225764c((int)self, low, high) == 0) break;
         if (func_ov002_021debe0((int)self, low, high) == 0) break;
-        return func_ov002_02257878((int)self, callback) ? 0x7f : 0;
+        return func_ov002_02257878(self, callback) ? 0x7f : 0;
     }
     case 0x7f: {
-        int r = func_ov002_02257878((int)self, callback);
+        int r = func_ov002_02257878(self, callback);
         if (r == 0) return 0;
         func_ov002_021e2b3c(r);
         data_ov002_022ce288.count = 0;

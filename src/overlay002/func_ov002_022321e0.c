@@ -17,8 +17,7 @@ extern int func_ov002_021bc000(int player, int (*fn)(int));
 extern int func_ov002_021b422c(int arg0, int arg1);
 extern int func_ov002_021bb950(int self, int arg2);
 extern int func_ov002_022577dc(void *self);
-/* The original omits the thunk's unused third and fourth arguments. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);

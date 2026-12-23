@@ -9,8 +9,7 @@ extern struct { char pad[0xd78]; int index; } data_ov002_022d016c;
 extern int func_ov002_0223df38(struct Node *, int, int *);
 extern u16 func_ov002_0223de94(struct node *, int);
 extern int func_ov002_0225764c(int, int, int);
-/* Original caller supplies only two arguments to this four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_022107b4(int, int, int);
 extern void func_ov002_021ae400(int, int);
 extern void func_ov002_022592ec(int);

@@ -14,8 +14,7 @@ extern char data_ov002_022cf1a2[];
 extern int func_ov002_021c1e44(Card021c1e44 *, int, int);
 extern int func_ov002_021c2084(Card *, int, int, int);
 extern int func_ov002_021c8940(int player, int slot);
-/* The original supplies two arguments to this four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021c92ec();
 extern int func_ov002_021b3314(int, int);
 extern int func_ov002_021c84a8(int, int);

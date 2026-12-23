@@ -1,7 +1,7 @@
 extern int data_ov002_022cf16c;
 extern int func_ov002_021bc8c8(int arg0, int arg1, int arg2);
 extern int func_ov002_021c1d28(int arg0, int arg1, int arg2);
-extern int func_ov002_021c84e0(int arg0, int arg1);
+extern int func_ov002_021c84e0(int player, int slot);
 
 int func_ov002_0224701c(int arg0) {
     int i;

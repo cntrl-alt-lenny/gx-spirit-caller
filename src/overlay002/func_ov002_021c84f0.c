@@ -12,8 +12,7 @@ extern int func_ov002_021b3618(int player, int idx);
 extern int func_ov002_021b422c(int arg0, int arg1);
 extern int func_ov002_021c1ad0(int self, int idx);
 extern int func_ov002_021c1d4c(int self, int idx);
-/* The original call supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021c93cc(int a, int b, int bit);
 int func_ov002_021c84f0(int self, int idx, int mode) {
     int id, cid, slot, n, off, other, i, result, immunity, immunity2;

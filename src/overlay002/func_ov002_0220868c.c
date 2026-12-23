@@ -21,9 +21,9 @@
  * See `func_ov002_021b0c34.c` for the recipe rationale.
  */
 
-extern int func_ov002_02257878(int x, void *fn);
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021e96a0(void);
 
 int func_ov002_0220868c(int x) {
-    return func_ov002_02257878(x, (void *)func_ov002_021e96a0) > 0;
+    return func_ov002_02257878(x, func_ov002_021e96a0) > 0;
 }

@@ -5,13 +5,13 @@ typedef unsigned short u16;
 struct S02223244 { u16 b0 : 1; u16 f1 : 5; };
 
 extern int  func_ov002_021bbeac(int player);
-extern int  func_ov002_02257878(void *self, void *fn);
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0226b094(int arg0, int arg1);
 extern void func_ov002_0226b034(int arg0, int arg1, int arg2);
 extern int  func_ov002_021b9aa8(unsigned int bit, unsigned int field9);
 extern void func_ov002_021d7c1c(void *a, void *b, void *c);
 extern int  func_ov002_021decac(int a, int b, int c);
-extern void func_ov002_021f2ca8(void);
+extern int func_ov002_021f2ca8(void *self, int player, int idx);
 extern char data_ov002_022d0e6c[];
 
 int func_ov002_02223244(struct Ov002Self *self) {
@@ -29,7 +29,7 @@ int func_ov002_02223244(struct Ov002Self *self) {
         unsigned int total = row + func_ov002_021bbeac(player);
         if (total <= 5) return 0x78;
         if (row == 0) {
-            if (func_ov002_02257878((void *)self, (void *)func_ov002_021f2ca8) == 0) return 0x78;
+            if (func_ov002_02257878(self, func_ov002_021f2ca8) == 0) return 0x78;
         }
         func_ov002_0226b094(player, self->f0);
         return 0x7e;
@@ -40,7 +40,7 @@ int func_ov002_02223244(struct Ov002Self *self) {
         unsigned int total = row + func_ov002_021bbeac(player);
         if (total <= 5) return 0x78;
         if (row == 0) {
-            if (func_ov002_02257878((void *)self, (void *)func_ov002_021f2ca8) == 0) return 0x78;
+            if (func_ov002_02257878(self, func_ov002_021f2ca8) == 0) return 0x78;
         }
         {
             struct S02223244 *s2 = (struct S02223244 *)((char *)self + 2);

@@ -4,7 +4,7 @@ struct Row { char pad[0x30]; struct Slot slots[11]; };
 extern char data_ov002_022cf16c[], data_ov002_022cf1a4[];
 extern int func_ov002_021bc8c8(int, int, int);
 extern int func_ov002_021ba104(int, int, int);
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_021c4c9c(int,int,int *);
 extern int func_0202e2f8(int), func_0202e42c(int);
 extern unsigned int func_ov002_021b4618(unsigned int);

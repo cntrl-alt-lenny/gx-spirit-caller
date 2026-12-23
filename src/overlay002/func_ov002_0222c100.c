@@ -11,8 +11,7 @@ extern int func_ov002_021de4b0(int a,int b,int c);
 /* Original caller supplies only two arguments to this four-parameter thunk. */
 extern int func_ov002_021e104c();
 extern int func_ov002_021e96a0(struct Ov002Self *self,int player,int idx);
-/* Original caller supplies only two arguments to this four-parameter thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0225935c(int a,int b,int c);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_0226ad5c(int a,int b,int c,int d);
@@ -28,7 +27,7 @@ int func_ov002_0222c100(struct Arg *self) {
   case 2: func_ov002_0226ad5c(1-self->side,1,0,1); return 0;
   case 3: func_ov002_021e104c(self->side,1); return 0;
   case 4: func_ov002_021e104c(1-self->side,1); return 0;
-  case 5: return func_ov002_02257878((int)self,(int)func_ov002_021e96a0) ? 0x7e : 0;
+  case 5: return func_ov002_02257878(self,func_ov002_021e96a0) ? 0x7e : 0;
   case 6: func_ov002_021de4b0((int)self,self->side,self->idx); return 0;
   default: return 0;
   }

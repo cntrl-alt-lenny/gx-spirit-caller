@@ -24,9 +24,8 @@ extern int func_ov002_0227d400(int);
 extern int func_ov002_02280d18(int,int,int,int,int);
 extern int func_ov002_02281994(int player, int id);
 extern int func_ov002_02281a74(int);
-/* The four-argument thunks below receive only two arguments here. */
-extern int func_ov002_021bb90c();
-extern int func_ov002_021bbc58();
+extern int func_ov002_021bb90c(int player, int id);
+extern int func_ov002_021bbc58(int player, int attr);
 int func_ov002_0227b9b8(int player, int id, int flag, int other) {
     int temp;
     int i;

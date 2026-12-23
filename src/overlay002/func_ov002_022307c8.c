@@ -9,8 +9,7 @@ extern char data_ov002_022cf178[], data_ov002_022cf17c[];
 extern int data_ov002_022cd744[];
 extern int func_ov002_021e96a0(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021eb8c8(struct Ov002Self *self, int player, int idx);
-/* Original calls pass only two arguments to these four-argument thunks. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021e104c();
 extern u32 func_ov002_02257750(void *ctx, int (*cb)(void *, int, int));
 extern int func_ov002_021bae7c(int player, int id, int except);
@@ -25,8 +24,8 @@ int func_ov002_022307c8(struct Ov002Self *self) {
  switch (data_ov002_022ce288.state) {
  case 0x80:
   mask=0;
-  if (func_ov002_02257878((int)self, (int)func_ov002_021e96a0)) mask |= 1;
-  if (func_ov002_02257878((int)self, (int)func_ov002_021eb8c8)) mask |= 2;
+  if (func_ov002_02257878(self, func_ov002_021e96a0)) mask |= 1;
+  if (func_ov002_02257878(self, func_ov002_021eb8c8)) mask |= 2;
   side=self->b0;
   if (*(int *)(data_ov002_022cf178 + ((1-side)&1)*0x868)) mask |= 4;
   if (*(u32 *)(data_ov002_022cf17c + (side&1)*0x868) >= 2) {

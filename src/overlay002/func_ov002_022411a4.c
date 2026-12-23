@@ -16,8 +16,7 @@ extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_022410f0(void *self, int a1, int a2);
 extern int func_ov002_022575c8(int a0, int a1, int a2);
 extern int func_ov002_022577dc(void *self);
-/* Original caller supplies only r0 and r1 to the forwarding thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_0229ce5c(char *out, int fmt, int arg);

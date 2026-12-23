@@ -7,8 +7,7 @@ struct Flag { u16 value; char pad[0x12]; };
 struct FlagRow { struct Flag slots[5]; char pad[0x868 - 5 * 0x14]; };
 extern struct Player data_ov002_022cf16c[2];
 extern struct FlagRow data_ov002_022cf1a4[2];
-/* no parameter list: only r0 and r1 are set up for this call */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 
 int func_ov002_021eddec(struct Self *self, int player, int idx) {
     int n;

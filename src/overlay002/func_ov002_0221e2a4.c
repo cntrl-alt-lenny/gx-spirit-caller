@@ -13,8 +13,7 @@ extern int func_ov002_022577dc(void *self);
 extern void func_ov002_0229cf10(char *dst, const char *fmt, int val);
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
-/* Original supplies only two arguments to the forwarding thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
 extern int func_ov002_021d873c(int arg0, int arg1);

@@ -7,7 +7,7 @@ extern int func_ov002_022806a4(int a, int b, int c);
 extern int *func_ov002_021afb74(void);
 extern unsigned int func_0202b8a8(int id);
 /* Original caller leaves the fourth parameter unspecified. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 int func_ov002_02294c70(struct Self *self) {
     int i;
     int level;

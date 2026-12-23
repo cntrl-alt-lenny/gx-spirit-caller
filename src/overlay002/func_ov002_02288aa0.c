@@ -25,8 +25,7 @@ extern int func_ov002_021bcf00(int a);
 extern int func_ov002_021c1e44(Card021c1e44 *a0,int a1,int a2);
 extern int func_ov002_021c3c50(int arg0,int arg1);
 extern int func_ov002_021c8470(int a,int b),func_ov002_021c84a8(int a,int b);
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_02216004(unsigned short *p,unsigned short *out);
 /* This dispatcher forwards the integer player to its handler. */
 extern int func_ov002_022536e8(int self,int arg1,int arg2);

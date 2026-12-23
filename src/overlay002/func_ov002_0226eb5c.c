@@ -13,8 +13,7 @@ extern int func_020305d8(int arg);
 extern int func_02031838(int x);
 extern int func_ov002_021b3fd8(int arg0,int arg1,int arg2,int arg3);
 extern int func_ov002_021bb068(int id);
-/* The original sets only r0 and r1 for this four-argument thunk. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021bba5c(int self,int arg1,int arg2);
 extern int func_ov002_021bbf50(int arg0);
 extern int func_ov002_021bc000(int player,int (*fn)(int));

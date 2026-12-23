@@ -11,8 +11,7 @@ extern int data_ov002_022cd744[];
 extern u16 func_ov002_0223de94(struct node *, int);
 extern int func_ov002_0223df38(struct Node *, int, int *);
 extern int func_ov002_0225764c(int,int,int);
-/* The original supplies only r0 and r1 to this four-argument forwarding thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021ea2b4(int,int,int);
 extern int func_ov002_021ff3bc(struct S021ff3bc *,int);
 extern int func_ov002_021ca3f0(int,int);
@@ -41,7 +40,7 @@ int func_ov002_02237f58(struct Self *p, int q) {
         if (func_ov002_0223df38((struct Node *)p,0,0)==0) return 0;
         if (func_ov002_0225764c((int)p,x,y)==0) return 0;
         flags=1;
-        if(func_ov002_02257878((int)p,func_ov002_021ea2b4)!=0) flags|=2;
+        if(func_ov002_02257878(p,func_ov002_021ea2b4)!=0) flags|=2;
         if(func_ov002_021ff3bc((struct S021ff3bc *)p,q)!=0) {
             if(func_ov002_021ca3f0(p->side,0x19ed)!=0) flags|=4;
         }

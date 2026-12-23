@@ -12,8 +12,7 @@ extern struct Ctx data_ov002_022d016c;
 extern int func_ov002_021b9ecc(int a, int b);
 extern int func_ov002_021c1d28(int a, int b, int c);
 extern int func_ov002_021c1e20(int a, int b, int c);
-/* This caller sets only r0 and r1; the thunk overwrites r2. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021d6870(int player, int idx, int active, int limit, int self, int other);
 extern void func_ov002_021df680(int a, int b);

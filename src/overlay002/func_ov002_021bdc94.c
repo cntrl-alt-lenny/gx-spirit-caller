@@ -5,7 +5,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int func_ov002_021bd948(int, int);
 extern int func_ov002_021c9fc4(int arg0);
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_02031838(int x);
 extern int func_0202e42c(int);
 extern int func_ov002_021bc000(int player, int (*fn)(int));

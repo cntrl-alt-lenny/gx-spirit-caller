@@ -10,7 +10,7 @@ extern int func_ov002_021de4b0(int arg0, int arg1, int arg2);
 extern int func_ov002_021e96a0(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021efac8(struct Ov002Self *self, int player, int idx);
 extern unsigned int func_ov002_02257750(void *ctx, int (*cb)(void *, int, int));
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_0226b258(int player, int slot);
@@ -25,7 +25,7 @@ int func_ov002_02229b54(struct Self *self) {
             func_ov002_021de408((int)self, func_ov002_02257750(self, (int (*)(void *, int, int))func_ov002_021e96a0));
             break;
         case 3: case 4: case 5:
-            if (func_ov002_02257878((int)self, (int)func_ov002_021e96a0)) return 0x7e;
+            if (func_ov002_02257878(self, func_ov002_021e96a0)) return 0x7e;
             break;
         case 6:
             func_ov002_021de408((int)self, func_ov002_02257750(self, (int (*)(void *, int, int))func_ov002_021efac8));

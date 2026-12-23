@@ -8,8 +8,7 @@ extern struct { char pad[0x5b4]; int step; } data_ov002_022ce288;
 extern struct { char pad[0xd44]; int choice; } data_ov002_022d016c;
 extern int data_ov002_022cd744[];
 extern int func_ov002_021ea1b4(S021ff3bc *, int, int);
-/* Original caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
 extern int func_ov002_021f4260(int, int);
@@ -24,7 +23,7 @@ int func_ov002_021fb21c(S021ff3bc *self, int arg1) {
         flags=0;
         table=(Table *)(data_ov002_022cf16c+(self->bit0 & 1)*0x868);
         if(table->entries[self->index].value*2+table->entries[self->index].flag==self->id) flags|=1;
-        if(func_ov002_02257878((int)self,(int)func_ov002_021ea1b4)) flags|=2;
+        if(func_ov002_02257878(self,func_ov002_021ea1b4)) flags|=2;
         table=(Table *)(data_ov002_022cf16c+(self->bit0 & 1)*0x868);
         if(table->entries[self->index].value*2+table->entries[self->index].flag==self->id && func_ov002_021ff3bc(self,arg1)) {
             if(func_ov002_021ca3f0(self->bit0,0x19ed)) flags|=4;

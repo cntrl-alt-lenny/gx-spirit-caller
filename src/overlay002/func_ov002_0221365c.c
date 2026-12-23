@@ -25,8 +25,7 @@ extern int func_ov002_021e8b34(Card021c1e44 *,int,int);
 extern int func_ov002_021f1e94(struct Ov002Self *,int,int);
 extern int func_ov002_02213654(void);
 extern unsigned func_ov002_02257750(void *,int (*)(void *,int,int));
-/* Original supplies two arguments; remaining arguments are unused here. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_022592ec(int);
 int func_ov002_0221365c(Card021c1e44 *self) {
  int other = 1-self->b0;

@@ -12,7 +12,7 @@ struct Func0220c5a4Self {
 };
 
 extern int func_ov002_021bcf00(unsigned int bit);
-extern int func_ov002_021bb90c(unsigned int bit, unsigned int f0);
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021ff3bc(struct Func0220c5a4Self *self, int arg1);
 
 int func_ov002_0220c5a4(struct Func0220c5a4Self *self, int arg1) {

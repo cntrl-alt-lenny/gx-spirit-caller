@@ -1,4 +1,4 @@
-extern int func_ov002_021bb90c(unsigned int a0, int a1);
+extern int func_ov002_021bb90c(int player, int id);
 extern char data_ov002_022d016c[];
 
 int func_ov002_02206eb0(void *arg0) {

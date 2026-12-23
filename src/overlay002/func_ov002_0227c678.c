@@ -2,8 +2,7 @@ extern int func_0202f218(int);
 extern int func_ov002_021ba6cc(int,int);
 extern int func_ov002_021bae7c(int,int,int);
 extern int func_ov002_021bb068(int);
-/* Original caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021bb950(int,int);
 extern int func_ov002_021bbd14(int,int);
 extern int func_ov002_021bbf50(int);

@@ -9,8 +9,7 @@ extern unsigned char data_ov002_022cf16c[];
 extern u32 func_ov002_02257750(void *ctx, Filter cb);
 extern unsigned int func_0202b8a8(int id);
 extern int func_0202e2c8(int unused0);
-/* This caller supplies two arguments to the four-argument forwarding thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_022536e8(void *self, int arg1, int arg2);
 extern void func_ov002_02259774(int bit0, int val5, int val8, int flag);
 extern void func_ov002_02259834(void);
@@ -21,7 +20,7 @@ extern int func_ov002_0228c584(int player, u32 mask, int attack, int defense);
 extern int func_ov002_0228c864(int arg0, u32 mask, int (*callback)(int,int));
 extern int func_ov002_0228cb48(int a, u32 mask);
 extern int func_ov002_0228dbe4(int player, int idx);
-extern int func_ov002_0228de58(void *self, int arg1);
+extern int func_ov002_0228de58(int player, int slot);
 extern int func_ov002_0228db8c(int player, int idx);
 extern int func_ov002_0228dc90(int arg0, int arg1);
 void func_ov002_0228fa1c(int player, int card, Filter cb)
@@ -181,7 +180,7 @@ void func_ov002_0228fa1c(int player, int card, Filter cb)
         break;
     case 0x1a98:
         if (*(unsigned short *)(*(unsigned char **)(data_ov002_022ce288+0x48c)+0xc)) { func_ov002_02259834(); return; }
-        slot = func_ov002_0228c864(player, mask, (int (*)(int,int))func_ov002_0228de58);
+        slot = func_ov002_0228c864(player, mask, func_ov002_0228de58);
         if (slot >= 0) { func_ov002_02259774(player, slot, 0, 11); return; }
         break;
     case 0x1855:

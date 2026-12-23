@@ -11,8 +11,7 @@ extern int func_ov002_021e9e58(void *, int, int);
 extern void func_ov002_0226b274(int arg0, int arg1, int arg2);
 extern int func_ov002_0225792c(void *self, int player, int (*fn)(void *, int, int));
 extern void func_ov002_021ae6a4(int p, unsigned int b, unsigned int c);
-/* Original caller supplies only r0 and r1 to this four-parameter thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
@@ -50,7 +49,7 @@ int func_ov002_02226e8c(struct Self *self) {
         for (i = 1; i <= 6; i++) {
             if (data_ov002_022d016c.mask & (1 << i)) self->choice = i;
         }
-        if (func_ov002_02257878((int)self, func_ov002_021e9e58) == 0) return 0;
+        if (func_ov002_02257878(self, func_ov002_021e9e58) == 0) return 0;
         func_ov002_021ae400(self->bit, 0x6d);
         func_ov002_0225935c(self->bit, self->id, (int)func_ov002_021e9e58);
         return 125;

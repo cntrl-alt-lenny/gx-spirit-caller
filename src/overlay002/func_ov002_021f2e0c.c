@@ -2,8 +2,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Card { u16 pad0; u16 side:1; u16 rest:15; char pad4[8]; u16 cost; };
 struct Bits { u32 id:13; u32 rest:19; };
-/* The original call supplies only two arguments to this four-parameter thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021f27b4(struct Card *, int, int);
 extern int func_ov002_02257ab8(int a, int b);
 extern char data_ov002_022cf16c[];

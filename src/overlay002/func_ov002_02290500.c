@@ -30,8 +30,7 @@ extern int func_ov002_0228dd28(int,int);
 extern void func_ov002_0228de34(void *);
 extern int func_ov002_0228deac(int,int);
 extern int func_ov002_0228deec(int,int);
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021c3ae4(int,int);
 extern int func_ov002_021c3b60(int,int);
 void func_ov002_02290500(int player,int kind,int (*callback)()) {

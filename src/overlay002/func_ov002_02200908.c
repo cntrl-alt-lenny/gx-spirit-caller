@@ -17,8 +17,7 @@ extern int func_02031358(int x);
 extern int IsValue12D3Or147E(int a0);
 extern int func_ov002_021b59b0(Card *);
 extern int func_ov002_021b8ecc(S021b8ecc *p);
-/* These thunks are called with fewer arguments than their C definitions. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021bc8c8(int self,int player,int slot);
 extern int func_ov002_021c24f8(int arg0);

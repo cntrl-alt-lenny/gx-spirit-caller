@@ -1,8 +1,7 @@
 struct Id { unsigned int id:13; };
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021eace4(void *self, int player, int idx);
-/* The original supplies two arguments although the thunk definition takes four. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 int func_ov002_02201f9c(void *self) {
     int player;
     int i;

@@ -16,8 +16,7 @@ extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021ded30(unsigned short *p, int arg1);
 extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
 extern int func_ov002_022575c8(int a0, int a1, int a2);
-/* This call site supplies only two arguments to the four-parameter thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_02259774(int bit0, int val5, int val8, int flag);
@@ -52,7 +51,7 @@ int func_ov002_021f72f8(Self *self, Self *other) {
     data_ov002_022ce288.state++;
     return 0;
    }
-   if (func_ov002_02257878((int)self,(int)func_ov002_021e7584) == 0) {
+   if (func_ov002_02257878(self,func_ov002_021e7584) == 0) {
     data_ov002_022ce288.state++;
     return 0;
    }

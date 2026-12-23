@@ -2,7 +2,7 @@
  * re-read fresh at each call site. */
 #include "ov002_core.h"
 
-extern int func_ov002_021bb90c(int bit0, int a);
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021c3ae4(int bit0, int a);
 
 int func_ov002_02296c00(struct Ov002Self *self) {

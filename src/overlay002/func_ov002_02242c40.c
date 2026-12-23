@@ -9,8 +9,7 @@ extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_0223dcc0(struct Self *self, int side, int slot);
-/* This caller supplies only r0/r1; the C thunk definition has four parameters. */
-extern int func_ov002_021bbc58();
+extern int func_ov002_021bbc58(int player, int attr);
 extern int func_ov002_021ae484(int x);
 extern int func_ov002_0223fd74(void *arg0, int arg1, int arg2);
 int func_ov002_02242c40(struct Self *self) {

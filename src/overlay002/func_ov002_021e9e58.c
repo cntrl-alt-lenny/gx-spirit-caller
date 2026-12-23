@@ -11,8 +11,7 @@ extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1a2[];
 extern char data_ov002_022d016c[];
 extern int func_ov002_021c1e44(Card021c1e44 *, int, int);
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021b9000(int, int);
 extern int func_ov002_021b9ecc(int, int);
 extern int func_0202eac8(int);

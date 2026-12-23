@@ -14,8 +14,7 @@ extern struct Player data_ov002_022cf16c[];
 struct State { char pad[0x494]; int index; u16 entries[128]; };
 extern struct State data_ov002_022ce288;
 extern unsigned data_ov002_022cf180[];
-/* This call supplies only r0 and r1 to the four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern unsigned int func_0202b8a8(int id);
 extern unsigned int func_0202b878(int id);
 extern int func_ov002_021c33e4(int a, int b, int c);

@@ -23,8 +23,7 @@ extern int func_ov002_021bff50(int a,int b);
 extern int func_ov002_021c1e44(Card021c1e44 *a0,int a1,int a2);
 extern int func_ov002_021c1ef0(Card *card,int side,int slot);
 extern int func_ov002_021c8470(int a,int b);
-/* Original calls supply only r0-r1 to these four-parameter thunks. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_021ed604(Card *self,int player,int idx) {
     int id = data_ov002_022cf16c[player & 1].rows[idx].id;

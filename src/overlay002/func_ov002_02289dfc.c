@@ -14,8 +14,7 @@ extern struct IntPlayer data_ov002_022cf178[];
 extern int func_0202b8f0(int unused0);
 extern int func_0202ed90(int a0);
 extern int func_ov002_021b9ecc(int a, int b);
-/* The target supplies only r0 and r1 to this four-argument thunk. */
-extern int func_ov002_021bbc58();
+extern int func_ov002_021bbc58(int player, int attr);
 extern int func_ov002_021bc22c(unsigned side, unsigned id);
 extern int func_ov002_021be384(int a0,int a1,int a2);
 extern int func_ov002_021c325c(int self);

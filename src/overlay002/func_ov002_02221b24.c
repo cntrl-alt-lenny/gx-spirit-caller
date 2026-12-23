@@ -14,8 +14,7 @@ extern unsigned int func_0202b8a8(int id);
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021b947c(int key);
 extern int func_ov002_021c33e4(int a, int b, int c);
-/* Original supplies two arguments to this four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021ca2b8(int a);
 extern int func_ov002_021d873c(int arg0, int arg1);
 extern int func_ov002_021de8fc(int a, int b, int c);
@@ -24,8 +23,7 @@ extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
 extern int func_ov002_0220e650(struct Self0220e650 *self);
 extern int func_ov002_0223def4(struct Node0223def4 *self, int idx);
 extern int func_ov002_022577dc(void *self);
-/* Original supplies two arguments to this four-argument thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
 int func_ov002_02221b24(struct Self *self, int unused1) {

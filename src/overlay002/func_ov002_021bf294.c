@@ -9,7 +9,9 @@ extern int func_ov002_021b314c(int,int,int), func_ov002_021b30ac(int,int,int);
 extern int func_ov002_021b359c(int,int), func_ov002_021b31b8(int,int,int,int), func_ov002_021b90a8(int,int);
 /* Original calls supply two arguments to these four-parameter thunks. */
 extern int func_ov002_021c8940(int player, int slot);
-extern int func_ov002_021bbc58(), func_ov002_021c84e0(), func_ov002_021bb90c();
+extern int func_ov002_021bbc58(int player, int attr);
+extern int func_ov002_021c84e0(int player, int slot);
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021bbbc0(int,int,int), func_ov002_021bbc68(int,int,int), func_ov002_021bae7c(int,int,int);
 extern int func_ov002_021b3240(int,int,int,int), func_ov002_021c8470(int,int), func_ov002_021bd198(int), func_ov002_021bbf50(int), func_ov002_021bd6c8(int);
 extern int func_ov002_021bc16c(int,u16,u16);

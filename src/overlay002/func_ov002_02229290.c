@@ -12,8 +12,7 @@ extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021ae484(int x);
 extern int func_ov002_021ca2b8(int a);
-/* These thunks are called with fewer arguments than their C definitions. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021de4b0(int arg0,int arg1,int arg2);
 extern int func_ov002_021debe0(int a,int b,int c);
 extern int func_ov002_021e961c(void *self,int player,int idx);
@@ -63,7 +62,7 @@ int func_ov002_02229290(struct Self *self) {
         func_ov002_0227adb8(self->b0,(char *)&data_ov002_022cf16c[self->b0 & 1] + 0x120 + data_ov002_022ce288.index * 4,1,self->f0 << 16);
         return 0x7a;
     case 0x7a:
-        if (func_ov002_02257878((int)self,(int)func_ov002_021e961c) == 0) return 0;
+        if (func_ov002_02257878(self,func_ov002_021e961c) == 0) return 0;
         if (data_ov002_022cd744[self->b0] == 1) data_ov002_022d016c.ready = 1;
         else func_ov002_021ae484(0x68);
         return 0x79;

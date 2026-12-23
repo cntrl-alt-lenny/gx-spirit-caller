@@ -24,11 +24,11 @@ extern struct D016C data_ov002_022d016c;
 extern char data_ov002_022d0e6c[];
 
 extern int func_ov002_021bbeac(int a);
-extern int func_ov002_02257878(Self *self, void (*fn)(void));
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0226b094(int a, unsigned short b);
 extern void func_ov002_0226b034(int a, unsigned short b, unsigned short c);
 extern void func_ov002_021decac(Self *self, int a, int b);
-extern void func_ov002_021f2ca8(void);
+extern int func_ov002_021f2ca8(void *self, int player, int idx);
 
 int func_ov002_0222b3a4(Self *self) {
     int state = data_ov002_022ce288.f_5a8;

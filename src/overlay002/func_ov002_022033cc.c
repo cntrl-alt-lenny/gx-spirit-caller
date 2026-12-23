@@ -8,7 +8,7 @@ typedef struct {
     unsigned short       : 15;
 } Card022033cc;
 
-extern int func_ov002_021bb90c(int flag, int id);
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021b3ecc(int flag, int count, int id);
 extern char data_ov002_022cf288[];
 

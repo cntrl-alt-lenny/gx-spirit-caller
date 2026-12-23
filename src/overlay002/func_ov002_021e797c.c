@@ -16,8 +16,7 @@ extern int func_ov002_021b9ecc(int player, int idx);
 extern int func_ov002_021ba104(int a, int b, int c);
 extern int func_ov002_021c1a2c(int player, int idx, int id);
 extern int func_ov002_021c8470(int a, int b);
-/* Original supplies fewer arguments than the existing four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021c8950(int player, int slot, int exclude);
 extern int func_ov002_021c93cc(int a, int b, int bit);
 extern int func_ov002_021e7918(struct S021e7918 *self, int a, int b);
