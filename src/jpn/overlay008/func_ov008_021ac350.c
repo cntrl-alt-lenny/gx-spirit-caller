@@ -1,14 +1,14 @@
-/* func_ov008_021ac350: if data_ov008_021b2ca0_alias's +4 field's low byte is
+/* func_ov008_021ac350: if data_ov008_021b2ca0's +4 field's low byte is
  * 0, call func_ov008_021ac27c(i,i) for i=0..6; else derive a base
  * index and count from the byte and call func_ov008_021ac27c(base,
  * base%8) count times, incrementing base each time.
  */
 
-extern unsigned short data_ov008_021b2ca0_alias[];
+extern unsigned short data_ov008_021b2ca0[];
 extern void func_ov008_021ac27c(int a, int b);
 
 void func_ov008_021ac350(void) {
-    unsigned int byte = (unsigned int)(data_ov008_021b2ca0_alias[2] << 24) >> 24;
+    unsigned int byte = (unsigned int)(data_ov008_021b2ca0[2] << 24) >> 24;
     int i;
     unsigned short count;
     unsigned short base;

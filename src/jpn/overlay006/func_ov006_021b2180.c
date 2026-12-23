@@ -1,5 +1,5 @@
-/* func_ov006_021b2180: callback-dispatch family member (state 021cf140,
- * table 021cbac0): cb=table[state[0]]; if(cb){if(cb())state[1]=0; return 0;}
+/* func_ov006_021b2180: callback-dispatch family member (state 021cf020,
+ * table 021cb9a0): cb=table[state[0]]; if(cb){if(cb())state[1]=0; return 0;}
  * return 1. */
 extern int          data_ov006_021cf020[];
 extern int (*data_ov006_021cb9a0[])(void);

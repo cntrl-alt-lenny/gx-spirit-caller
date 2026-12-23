@@ -1,4 +1,4 @@
-/* func_ov015_021b24f8: family d8f09697 sibling of ov010_021b25f8 (same
+/* func_ov015_021b24f8: family d8f09697 sibling of ov010_021b24f8 (same
  * address, overlapping overlay). Identical shape.
  *
  *     push  {r3, r4, r5, r6, r7, lr}

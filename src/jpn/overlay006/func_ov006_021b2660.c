@@ -1,5 +1,5 @@
 /* func_ov006_021b2660: ov006 cf140 state-handler variant — the same 7-call
- * teardown sequence as the family sibling func_ov006_021b2d5c (family-D
+ * teardown sequence as the family sibling func_ov006_021b2c5c (family-D
  * enter + the seven 0225xxxx subobject updates), but a flag-gated status
  * write instead of the plain state=5 tail: when data_ov006_0225c3bc's +0x44
  * field reads exactly 1, clear cf140[3] and set cf140[0]=5; any other value

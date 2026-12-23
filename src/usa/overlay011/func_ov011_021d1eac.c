@@ -12,8 +12,8 @@
  */
 
 extern char data_ov011_021d34fc[];
-extern void func_ov011_021d1e14(int val, int a2);
+extern int func_ov011_021d1e14(int val, int a2);
 
-void func_ov011_021d1eac(int a0, int a1, int a2) {
-    func_ov011_021d1e14(*(unsigned char *)(data_ov011_021d34fc + (a0 - 1) * 0xa + (a1 - 1)), a2);
+int func_ov011_021d1eac(int a0, int a1, int a2) {
+    return func_ov011_021d1e14(*(unsigned char *)(data_ov011_021d34fc + (a0 - 1) * 0xa + (a1 - 1)), a2);
 }

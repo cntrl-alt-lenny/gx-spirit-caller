@@ -1,7 +1,7 @@
 /* func_ov016_021b8b6c: row-group rebuild variant (5th of the 8a30 family) — gated
  * on a u16 page index (unk1D0); registers four cell configs (palette index+75),
  * releases the old built object, rebuilds it (layer 2, depth 2048), stores the
- * handle at data_021bb1a4+28. */
+ * handle at data_021bb044+28. */
 #include "ov016_core.h"
 extern void OS_SPrintf(void *a, void *b, int c);
 extern void func_0201eee8(int a, void *b, void *c);

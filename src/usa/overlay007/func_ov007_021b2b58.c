@@ -1,6 +1,6 @@
 /* func_ov007_021b2b58: open the cell at slot a1 with colour (a2,a3) and tag a4,
  * unless it is already open (a0+0x4). Load the cell's data file
- * (func_02021174 on the [a1] row of data_021b30b8), bind its update callback
+ * (func_02021174 on the [a1] row of data_021b2fb8), bind its update callback
  * (func_020215fc with func_ov007_021b2de4), draw it (func_ov007_021b2d00 with
  * the packed (a2|a3<<8) colour), and record the slot/colour/tag. Returns 1.
  */

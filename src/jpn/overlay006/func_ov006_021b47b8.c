@@ -1,5 +1,5 @@
 /* func_ov006_021b47b8: 9-step subsystem init sequence; seed shared state;
- * return 1. (021b5524 init-sequence shape.) */
+ * return 1. (021b5424 init-sequence shape.) */
 extern void func_ov006_021caf94(void *p);
 extern void func_ov006_021cab24(void *p);
 extern void func_ov006_021c9de8(void *p);

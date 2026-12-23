@@ -1,4 +1,3 @@
-/* func_ov021_021aa768: C-23 uniform MMIO family (ov006-class). gotcha 19. */
 extern void func_02021104(void);
 extern void func_0200e9a8(void);
 extern int data_020c3d68, data_02103cc0;

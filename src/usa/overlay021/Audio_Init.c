@@ -1,7 +1,7 @@
-/* Audio_Init: audio init — bind the wave archive, route the active
- * channel (low 3 bits of the global mode word) through the three mixer stages,
- * clear the capture flag, and mark the state word ready (=2). Returns 1.
- * (ov021_core.h; ov005 audio-init recipe.) */
+/* Audio_Init: audio init — bind the wave archive, route the active channel (low 3 bits of the global
+ * mode word) through the three mixer stages, clear the capture flag, and mark the state word ready
+ * (=2). Returns 1.
+ */
 extern void func_0200195c(int, void *, int);
 extern void func_02001d48(int);
 extern void func_0202ada4(void *);

@@ -5,7 +5,7 @@
  *     ldr r0, [r0, #0x268]
  *     bx  lr
  *
- * Same pattern as ov005_021ad048. Extern as char[] so the literal
+ * Same pattern as ov005_021acf40. Extern as char[] so the literal
  * pool resolves to the dsd-tracked bss symbol.
  */
 

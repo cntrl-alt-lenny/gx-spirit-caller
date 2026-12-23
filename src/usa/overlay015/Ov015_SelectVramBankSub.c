@@ -1,6 +1,6 @@
 /* Ov015_SelectVramBankSub: VRAM-bank selector (sub engine) — dispatch the 8 bank-
  * setup helpers by selector, returning the chosen helper's result (0 for out-of-
- * range). Sibling of 021b2b08 (ov015_core.h). */
+ * range). Sibling of 021b2a08 (ov015_core.h). */
 extern int func_0208e138(void);
 extern int func_0208e0e4(void);
 extern int func_0208e038(void);

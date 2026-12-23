@@ -1,4 +1,4 @@
-/* func_ov006_021b2ad4: one-time-setup helper (sibling of func_ov006_021b2a58,
+/* func_ov006_021b2ad4: one-time-setup helper (sibling of func_ov006_021b2958,
  * same struct/callees). If func_ov005_021acf40's bss field is set,
  * initializes a sub-buffer (func_ov006_021b6ae0 select 0, at a RUNTIME index
  * read from data_ov006_021cf020[5]) with a formatted string (func_020a9698,

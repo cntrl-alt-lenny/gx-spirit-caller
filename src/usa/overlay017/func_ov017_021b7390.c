@@ -1,4 +1,4 @@
-/* func_ov017_021b7390: sibling of 021b73a8 for sub-window B — text cells from
+/* func_ov017_021b7390: sibling of 021b72a8 for sub-window B — text cells from
  * tbl[0..3] (palette self->1cf, fonts 83f0..8450), fields at +0x114/+0x168,
  * char-base 0x12000, render-prio 0x600, handle at data_877c[4].
  */

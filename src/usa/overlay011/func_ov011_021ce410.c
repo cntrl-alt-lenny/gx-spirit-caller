@@ -1,4 +1,4 @@
-/* func_ov011_021ce410: three field RMWs on data_021d4000 in store order:
+/* func_ov011_021ce410: three field RMWs on data_021d3f20 in store order:
  *   [0x2a4] |= 0x10;  [0x2c4] = 0;  [0x2b0] = ([0x2b0] & 0xffe01fff) | 0x8000
  * Base held in one reg across all accesses (single pool word). Modeled as
  * struct-member access (not pointer-cast) so mwcc keeps [base,#off]

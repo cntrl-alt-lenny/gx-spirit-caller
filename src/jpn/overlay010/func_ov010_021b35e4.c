@@ -1,7 +1,6 @@
 /* func_ov010_021b35e4: load a scroll window's geometry from arg1 (x/y/w/h
  * shorts) into arg0 and derive its row count (height / line-height). */
 #include "ov010_core.h"
-extern int _s32_div_f(int a, int b);
 void func_ov010_021b35e4(void *arg0, short *arg1) {
     char *p = arg0;
     *(short *)(p + 84) = arg1[0];
@@ -9,5 +8,5 @@ void func_ov010_021b35e4(void *arg0, short *arg1) {
     *(short *)(p + 88) = arg1[2];
     *(short *)(p + 90) = arg1[3];
     *(int *)(p + 96) = 0;
-    *(int *)(p + 100) = _s32_div_f(*(short *)(p + 90) - *(short *)(p + 86), *(short *)(p + 108)) - 1;
+    *(int *)(p + 100) = (*(short *)(p + 90) - *(short *)(p + 86)) / *(short *)(p + 108) - 1;
 }

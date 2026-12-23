@@ -1,6 +1,6 @@
-/* func_ov011_021cac3c: in view-mode 3, fetch coord arg0 (021d1110), nudge it up
- * a tile when the slot is idle/closing, push it via 021cd940, and stash arg0's
- * id into 403c.25C bits 22:15. Otherwise just 021cdb94. */
+/* func_ov011_021cac3c: in view-mode 3, fetch coord arg0 (021d104c), nudge it up
+ * a tile when the slot is idle/closing, push it via 021cd87c, and stash arg0's
+ * id into 403c.25C bits 22:15. Otherwise just 021cdad0. */
 #include "ov011_core.h"
 extern void func_ov011_021d104c(int slot, int *out_x, int *out_y);
 extern int func_ov011_021d0f38(int slot);

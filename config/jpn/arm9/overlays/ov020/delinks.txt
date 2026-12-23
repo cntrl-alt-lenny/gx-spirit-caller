@@ -153,7 +153,7 @@ src/jpn/overlay020/func_ov020_021ad93c.c:
     complete
     .text start:0x021ad93c end:0x021ad98c
 
-src/jpn/overlay020/func_ov020_021ad98c.s:
+src/jpn/overlay020/ov020_021ad98c.c:
     complete
     .text start:0x021ad98c end:0x021ad994
 src/jpn/overlay020/func_ov020_021ad994.c:
@@ -162,7 +162,7 @@ src/jpn/overlay020/func_ov020_021ad994.c:
 src/jpn/overlay020/func_ov020_021adaac.c:
     complete
     .text start:0x021adaac end:0x021adc44
-src/jpn/overlay020/func_ov020_021adc44.s:
+src/jpn/overlay020/func_ov020_021adc44.c:
     complete
     .text start:0x021adc44 end:0x021adce0
 src/jpn/overlay020/data/data_ov020_021adf5c.c:
@@ -172,3 +172,7 @@ src/jpn/overlay020/data/data_ov020_021adf5c.c:
 src/jpn/overlay020/bss/data_ov020_bss.s:
     complete
     .bss start:0x021adf80 end:0x021aea20
+
+src/jpn/overlay020/func_ov020_021aa3c0.c:
+    complete
+    .text start:0x021aa3c0 end:0x021aa59c

@@ -12,11 +12,11 @@ extern void *func_0208dcb4(void);
 extern void  func_02094410(int a, void *addr, int b);
 extern void  func_02001cec(void *addr, int a, int b);
 extern void  func_02001d48(int x);
-extern int   func_0202c06c(int x);
-extern int   func_0202c3f8(void);
+extern char *func_0202c06c(int id);
+extern char *func_0202c3f8(int idx);
 extern void  func_02001d78(void *addr, int x);
-extern int   func_02005538(int x, int a, int b);
-extern void  func_02004f3c(void *addr, int r9, void *addr2, int a, int b, int c);
+extern int   func_02005538(char *x, int a, int b);
+extern void  func_02004f3c(void *addr, char *r9, void *addr2, int a, int b, int c);
 
 extern struct { unsigned char _pad_00[4]; unsigned int field_4; } data_02104e6c;
 
@@ -39,7 +39,7 @@ int func_ov006_021c6734(char *p) {
 
     for (i = 0; i < 6; i++, j += 0x16) {
         int idx = *(int *)(slot + 4) + i;
-        int r9;
+        char *r9;
 
         if (idx < 0) {
             continue;
@@ -51,7 +51,7 @@ int func_ov006_021c6734(char *p) {
         if (*(int *)(p + idx * 16 + 0x7c) == 0) {
             r9 = func_0202c06c(K_1CD);
         } else {
-            r9 = func_0202c3f8();
+            r9 = func_0202c3f8(*(int *)(p + idx * 16 + 0x7c));
         }
 
         func_02001d78(p + 8, 5);

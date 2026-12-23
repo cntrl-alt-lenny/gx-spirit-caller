@@ -1,5 +1,6 @@
-
-
+/* func_ov006_021b6150 (ov006, class C): one-shot (i==0 only) seed of the
+ * stride tables, gated by a saved flag arg. flag is stored as a 0/1 bool and
+ * also written raw at the end. Loop guard skips all i!=0. */
 
 extern void func_ov006_021b7cb0(void *p);
 extern int  func_ov006_021b7b94(int unused, int idx, unsigned short value);

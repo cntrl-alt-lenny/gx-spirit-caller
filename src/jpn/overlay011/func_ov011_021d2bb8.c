@@ -1,12 +1,7 @@
-/* func_ov011_021d2bb8: documented P-11 census member ("struct field
- * setter w/ useless-spill stack scratch") -- resisted permuter +
- * source-shape iteration in prior sessions. NOT a register-coloring
- * wall (the sm64ds "fake-dependency" lever doesn't apply here): the
- * residual is a pair of DEAD 8-byte stack-local writes that a plain
- * reconstruction gets dead-code-eliminated entirely, shrinking the
- * function below target. Qualifying the two dummy locals `volatile`
- * defeats the elimination while preserving the target's exact
- * store-interleaving order.
+/* NOT a register-coloring wall (the sm64ds "fake-dependency" lever doesn't apply here): the residual
+ * is a pair of DEAD 8-byte stack-local writes that a plain reconstruction gets dead-code-eliminated
+ * entirely, shrinking the function below target. Qualifying the two dummy locals `volatile` defeats
+ * the elimination while preserving the target's exact store-interleaving order.
  */
 typedef struct {
     char _0[0x20];

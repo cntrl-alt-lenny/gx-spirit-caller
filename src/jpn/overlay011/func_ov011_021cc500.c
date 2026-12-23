@@ -1,5 +1,5 @@
-/* func_ov011_021cc500: sibling of 021cc424 over the ov000 75cc handle table —
- * push a 0x1c000/0x600 config (mode 2) via 0201e964, reset+release on fresh
+/* func_ov011_021cc500: sibling of 021cc360 over the ov000 75cc handle table —
+ * push a 0x1c000/0x600 config (mode 2) via 0201e910, reset+release on fresh
  * tag. */
 #include "ov011_core.h"
 extern char data_ov000_021c74ec[];

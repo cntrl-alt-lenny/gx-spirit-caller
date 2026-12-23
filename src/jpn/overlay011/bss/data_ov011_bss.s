@@ -1,6 +1,4 @@
-; Cluster A cross-region apply (brief 169) — jpn ov011 module.
-; mwasmarm syntax + dsd LCF auto-routing per brief 116.
-; 33 .bss symbols.
+; .bss from 0x021d3f20 to 0x021d40c0: objects that no C file defines yet.
 
         .bss
 
@@ -76,30 +74,3 @@ data_ov011_021d40a8:
         .global data_ov011_021d40b0
 data_ov011_021d40b0:
         .space 0x10
-        .global data_ov011_021d40c0
-data_ov011_021d40c0:
-        .space 0x78
-        .global data_ov011_021d4138
-data_ov011_021d4138:
-        .space 0x54
-        .global data_ov011_021d418c
-data_ov011_021d418c:
-        .space 0x3f4
-        .global data_ov011_021d4580
-data_ov011_021d4580:
-        .space 0x4
-        .global data_ov011_021d4584
-data_ov011_021d4584:
-        .space 0xc
-        .global data_ov011_021d4590
-data_ov011_021d4590:
-        .space 0x4
-        .global data_ov011_021d4594
-data_ov011_021d4594:
-        .space 0x18c
-        .global data_ov011_021d4720
-data_ov011_021d4720:
-        .space 0xc
-        .global data_ov011_021d472c
-data_ov011_021d472c:
-        .space 0x14

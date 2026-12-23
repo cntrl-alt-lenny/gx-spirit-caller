@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_021b2b80 (ov010, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Dense switch returning tail-calls -> pc-rel jump table
- *   risk:       mwcc may emit tail-`b` vs orig `bl;pop`; jump-table body order must follow source case order 0..7
- *   confidence: high
- */
 /* func_ov010_021b2a80: dense 0..7 dispatcher. cmp r0,#7; addls pc,pc,r0,lsl#2
  * indexes 8 tail-calls (idx -> func), default returns 0. Each arm is
  *   bl func_N ; ldmia sp!,{r3,pc}  == `return func_N();`. The r3 save is the

@@ -1,5 +1,5 @@
 /* func_ov011_021ccf84: rebuild the arg0 status panel — refresh the live cell
- * (if 4000.198 set) then push the 3138[arg0-1] layout config via 0201ef90. */
+ * (if 4000.198 set) then push the 3138[arg0-1] layout config via 0201ef3c. */
 #include "ov011_core.h"
 extern void func_0201eee8(int a, void *b, void *c);
 extern void func_0201e78c(void);

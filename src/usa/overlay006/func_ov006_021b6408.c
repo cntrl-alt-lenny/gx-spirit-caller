@@ -1,7 +1,7 @@
 /* func_ov006_021b6408: init sequence -- Fill32 a scratch buffer,
  * run several ov006 setup hooks, Copy32 in template data, then two
  * 5-iteration setup loops (func_ov006_021b833c and the
- * func_ov006_021b7b94/021b7cc0 x7/021b7bb0 chain), finally copies
+ * func_ov006_021b7b94/021b7bc0 x7/021b7ab0 chain), finally copies
  * self[0x8100+i*2+0x6a] to +0x74 for i=0..4. Always returns 1.
  */
 

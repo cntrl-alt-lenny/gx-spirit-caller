@@ -1,3 +1,6 @@
+/* func_ov006_021c6eec (ov006, D) - paired MMIO bic/orr setup (regs +0/+2 at
+ * 0x0400000c, store-order), then a linear VRAM/DMA config sequence using two
+ * base-pointer getters. Returns 1. */
 extern char data_020b4634[];
 extern void func_02001cec(void *p, int a, int b);
 extern void func_02001e74(void *p, int a, int b, int c);

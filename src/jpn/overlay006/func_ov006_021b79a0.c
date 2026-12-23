@@ -1,4 +1,4 @@
-/* func_ov006_021b79a0: sibling of func_ov006_021b60a4 — same guard +
+/* func_ov006_021b79a0: sibling of func_ov006_021b5fa4 — same guard +
  * switch(mode) Copy32/func_02012470 dispatch, but tail-calls
  * func_ov006_021b7a78 instead of the longer per-slot refresh loop. */
 extern int func_ov006_021b69d8(char *p, int mode, int slot, int arg3);

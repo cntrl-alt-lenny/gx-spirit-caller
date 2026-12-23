@@ -8,9 +8,7 @@
  * trampoline instead of a direct `b func_ov011_021ce270` (the latter
  * would be ~8 bytes shorter — wrong shape for the 0x10-byte slot).
  *
- * Signature kept loose per brief 008 — the deep callee
- * (`func_ov011_021ce0cc`) is unmatched, so we don't reverse the arg
- * count. Three ints covers r0/r1/r2 pass-through.
+ * Three ints covers r0/r1/r2 pass-through.
  */
 
 extern void func_ov011_021ce270(int r0, int r1, int r2);

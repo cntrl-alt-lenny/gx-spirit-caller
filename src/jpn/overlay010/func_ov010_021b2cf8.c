@@ -1,5 +1,5 @@
-/* func_ov010_021b2cf8: spin up the arg0 task — configure (0202c948/0202c9c0),
- * attach (0202cca4), build it (0202bf90), wire its 0x6400000 entry, and invoke. */
+/* func_ov010_021b2cf8: spin up the arg0 task — configure (0202c8f4/0202c96c),
+ * attach (0202cc50), build it (0202bf3c), wire its 0x6400000 entry, and invoke. */
 #include "ov010_core.h"
 extern void func_0202c8f4(int a, int b);
 extern void func_0202c96c(int a);

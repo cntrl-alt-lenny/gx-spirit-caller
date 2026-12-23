@@ -1,9 +1,4 @@
-/* func_ov019_021b3e00: C-43 packed stack-local struct builder (brief
- * 250 Family 5, gotcha 13). Sibling of 021b3560 — identical 13-insn
- * body, helper func_ov019_021b3d38. Stack value args typed `int`
- * (-> ldr), narrow on the strh store, explicit u16 pad gaps at 4/10.
- *
- *     push  {r3, r4, lr}
+/* push  {r3, r4, lr}
  *     sub   sp, sp, #0xc
  *     ldr   r4, [sp, #0x18]
  *     ldr   lr, [sp, #0x1c]

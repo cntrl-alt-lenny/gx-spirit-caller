@@ -1,5 +1,5 @@
 /* func_ov021_021aa9fc: build the layout object — seed its geometry fields, open
- * the render stream onto the 020c78f0 resource, claim its OAM slot, enable the
+ * the render stream onto the 020c7810 resource, claim its OAM slot, enable the
  * sub-engine BG, run the first sub-build, then bump the row/col cursors and emit
  * the opening segment. (ov021_core.h) */
 extern int  func_02021174(void *);

@@ -1,4 +1,4 @@
-/* func_ov016_021b4f48: sibling of 021b3498 on the +44 object slot (builder layer
+/* func_ov016_021b4f48: sibling of 021b3398 on the +44 object slot (builder layer
  * 1, no live-handle guard) — bind, optional palette, build, show+flip. */
 #include "ov016_core.h"
 extern void func_0201e7ac(int obj, int pal);

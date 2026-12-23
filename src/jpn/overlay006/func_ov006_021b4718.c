@@ -1,5 +1,5 @@
-/* func_ov006_021b4718: init-sequence family — kick 021b43d8, register two
- * nodes from 0224f290[5..6], run the 7-step init, seed state 7. */
+/* func_ov006_021b4718: init-sequence family — kick 021b42d8, register two
+ * nodes from 0224f170[5..6], run the 7-step init, seed state 7. */
 extern void func_ov006_021b42d8(int a);
 extern void func_ov006_021b5e60(void *p);
 extern void func_ov006_021b5fa4(void *p, int a, int b);

@@ -1,6 +1,4 @@
-; Cluster A cross-region apply (brief 169) — usa ov014 module.
-; mwasmarm syntax + dsd LCF auto-routing per brief 116.
-; 40 .bss symbols.
+; .bss from 0x021b4f40 to 0x02234f94: objects that no C file defines yet.
 
         .bss
 
@@ -106,21 +104,3 @@ data_ov014_0223194e:
         .global data_ov014_02234f88
 data_ov014_02234f88:
         .space 0xc
-        .global data_ov014_02234f94
-data_ov014_02234f94:
-        .space 0x4c
-        .global data_ov014_02234fe0
-data_ov014_02234fe0:
-        .space 0x8
-        .global data_ov014_02234fe8
-data_ov014_02234fe8:
-        .space 0xc
-        .global data_ov014_02234ff4
-data_ov014_02234ff4:
-        .space 0x5c
-        .global data_ov014_02235050
-data_ov014_02235050:
-        .space 0xc
-        .global data_ov014_0223505c
-data_ov014_0223505c:
-        .space 0x24

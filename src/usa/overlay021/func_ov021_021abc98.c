@@ -3,17 +3,18 @@
  * the active channel, and blit it. Returns 1. (ov021_core.h) */
 extern int  func_0208dd04(void);
 extern void func_02094410(int, int, int);
-extern int  func_0202c06c(int);
-extern void func_020a9698(void *, void *, int, int);
-extern int  func_02005488(int, int);
+extern char *func_0202c06c(int id);
+extern void func_020a9698(char *, char *, char *, int);
+extern int  func_02005488(char *, int);
 extern void func_02001cec(void *, int, int);
 extern void func_02001d48(int);
-extern void func_02004f3c(void *, void *, int, int, int, int);
+extern void func_02004f3c(void *, char *, int, int, int, int);
 extern char data_ov021_021acd8c[];
 extern struct { int w0; unsigned chan : 3; } data_02104e6c;
 int func_ov021_021abc98(void *o) {
     int base = func_0208dd04();
-    int glyph, x;
+    int x;
+    char *glyph;
     char layout[0x20];
     func_02094410(0, base + 0x8a0, 0xc00);
     glyph = func_0202c06c(0x30d);

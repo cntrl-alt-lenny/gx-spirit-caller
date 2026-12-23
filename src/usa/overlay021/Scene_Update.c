@@ -1,5 +1,5 @@
 /* Scene_Update: run the scene for one logical frame — step both sub-state
- * machines (021aaa40 / 021ab090) once per queued tick (+0x30 count), advancing
+ * machines (021aa960 / 021aafb0) once per queued tick (+0x30 count), advancing
  * the global frame stamp on the catch-up ticks; then commit both subobjects. If
  * any tick reported completion, latch the state word to 3. Returns that flag.
  * (ov021_core.h) */

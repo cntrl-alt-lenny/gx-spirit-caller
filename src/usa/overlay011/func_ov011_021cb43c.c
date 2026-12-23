@@ -2,8 +2,8 @@
  * 9/0x4B1 settle and flags 403c.270 bit-16. */
 #include "ov011_core.h"
 extern void func_ov000_021af27c(int a);
-extern int func_0202c06c(int id);
-extern void func_ov000_021adc64(int a, int b);
+extern char *func_0202c06c(int id);
+extern void func_ov000_021adc64(char *a, int b);
 extern void func_ov000_021adb50(int a);
 extern void func_ov000_021adb70(void);
 void func_ov011_021cb43c(void) {

@@ -1,5 +1,5 @@
 /* func_ov011_021cef84: bit-clear 0xc0000 on data_ov011_021d3f20+0x2ac.
- * Sibling of ov011_021cdb94 (this PR) with different mask. */
+ * Sibling of ov011_021cdad0 (this PR) with different mask. */
 
 typedef struct {
     char _pad[0x2ac];

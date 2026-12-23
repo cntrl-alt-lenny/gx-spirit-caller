@@ -1,4 +1,4 @@
-/* func_ov016_021b3494: sibling of 021b3560 — read the source record a3, offset
+/* func_ov016_021b3494: sibling of 021b3460 — read the source record a3, offset
  * its first two shorts by the stack args, pack into a stack record, forward. */
 #include "ov016_core.h"
 extern void func_ov016_021b3398(int a, int b, int c, void *rec);

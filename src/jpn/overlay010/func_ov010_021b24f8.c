@@ -1,4 +1,4 @@
-/* func_ov010_021b24f8: family d8f09697 — like 021b28f0 but six elements
+/* func_ov010_021b24f8: family d8f09697 — like 021b27f0 but six elements
  * written into the 0x74 sub-array of dst.
  *
  *     push  {r3, r4, r5, r6, r7, lr}

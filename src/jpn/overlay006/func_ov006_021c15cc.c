@@ -1,5 +1,5 @@
 /* func_ov006_021c15cc: configure a display register, then build+submit a
- * command record and release the handle; return 1. (0201e5b8 command-record
+ * command record and release the handle; return 1. (0201e564 command-record
  * family, with a leading 0x0400000a config.) */
 extern int  func_02006bf0(void *p, int b, int c);
 extern void func_0201d428(void *cmd);

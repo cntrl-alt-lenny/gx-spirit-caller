@@ -1,6 +1,6 @@
 /* func_ov006_021c12b8: build+submit a command record for entry `arg1` (else
- * clear its region); return 1. (0201e5b8 command-record family — conditional,
- * fields scaled from `slot`. n=3 with 021c13c4/021c148c.) */
+ * clear its region); return 1. (0201e564 command-record family — conditional,
+ * fields scaled from `slot`. n=3 with 021c12b8/021c1380.) */
 extern void OS_SPrintf(void *out, void *a, int b);
 extern int  func_02006bf0(void *p, int b, int c);
 extern void func_0201d428(void *cmd);

@@ -1,16 +1,15 @@
-/* func_ov006_021b7ab0: per-case tile/VRAM pointer dispatch + message post.
- * switch(b) selects a base pointer into a large VRAM-like table (case 0-4;
- * b>4 leaves it unset, matching the original's fallthrough with no case
- * body); a second pointer (tile) is read for a 16-bit value, forwarded to
- * func_ov006_021b8ea8, then func_020a96c4 posts (base, value, 4, callback)
- * choosing the callback by a global flag.
+/* func_ov006_021b7ab0: sort one of the five lists (4 bytes per entry) with
+ * func_020a96c4 (qsort). switch(b) selects the list (b>4 leaves it unset, as
+ * the original does), the 16-bit value at tile+0x62 is its length, and a flag
+ * chooses the comparison function.
  */
 extern void func_ov006_021b80dc(void *self, int b);
 extern void func_ov006_021b821c(void *self, int b, int c);
 extern void func_ov006_021b8ea8(void *self, int b, void *tile);
-extern void func_020a96c4(void *dst, int val, int c, void *fn);
-extern void func_ov006_021b930c(void);
-extern void func_ov006_021b8f10(void);
+typedef int (*Compare)(const void *, const void *);
+extern void func_020a96c4(void *base, unsigned int count, unsigned int size, Compare compare);
+extern int func_ov006_021b930c(unsigned short *a, unsigned short *b);
+extern int func_ov006_021b8f10(unsigned short *a, unsigned short *b);
 extern void func_ov006_021b8444(void *self, int b);
 
 int func_ov006_021b7ab0(char *self, int b) {
@@ -34,9 +33,9 @@ int func_ov006_021b7ab0(char *self, int b) {
     func_ov006_021b8ea8(self, b, tile);
 
     if (*(int *)(self + 0x6000 + 0x29c) != 0) {
-        func_020a96c4(p, val, 4, func_ov006_021b930c);
+        func_020a96c4(p, val, 4, (Compare)func_ov006_021b930c);
     } else {
-        func_020a96c4(p, val, 4, func_ov006_021b8f10);
+        func_020a96c4(p, val, 4, (Compare)func_ov006_021b8f10);
     }
 
     func_ov006_021b8444(self, b);

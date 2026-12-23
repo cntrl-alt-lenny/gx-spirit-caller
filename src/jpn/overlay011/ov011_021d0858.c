@@ -7,7 +7,7 @@
  *     str r1, [r0, #0x40]           ; data.b = 0
  *     bx  lr
  *
- * Uses struct typedef to force base+offset codegen (see ov015_021b3f80).
+ * Uses struct typedef to force base+offset codegen (see ov015_021b3e68).
  */
 
 typedef struct {

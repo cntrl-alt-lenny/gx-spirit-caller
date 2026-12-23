@@ -1,12 +1,4 @@
-/* func_ov005_021acf28: store two args into adjacent fields, return 1.
- *
- *     ldr r2, .L_021ad044
- *     str r0, [r2, #0x8]
- *     str r1, [r2, #0xc]
- *     mov r0, #0x1
- *     bx  lr
- *  .L_021ad044: .word data_ov005_021b1d4c
- */
+/* func_ov005_021acf28: store two args into adjacent fields, return 1. */
 
 typedef struct {
     char _pad[0x8];

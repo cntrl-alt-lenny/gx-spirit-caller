@@ -1,4 +1,4 @@
-/* func_ov011_021caa38: classify the view origin via 021ca400; return *arg0 =
+/* func_ov011_021caa38: classify the view origin via 021ca320; return *arg0 =
  * the 2A4 mode nibble and a palette/region byte from the 305f or 3178 table
  * (selected by the 2AC overlay flag), with *arg1 the secondary index. */
 #include "ov011_core.h"

@@ -1,4 +1,4 @@
-/* func_ov006_021b4540: sibling of 021b2668 (family 1). */
+/* func_ov006_021b4540: sibling of 021b2568 (family 1). */
 struct F021b4640Pool { char pad[8]; int f8; };
 extern struct F021b4640Pool data_ov006_0224f170;
 extern void func_020210c8(void);

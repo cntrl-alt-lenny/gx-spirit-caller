@@ -7,7 +7,7 @@
 extern void func_02094410(int a, void *b, int c);
 extern void OS_SPrintf(void *a, void *b, int c);
 extern void func_02001cec(void *a, int b, int c);
-extern void func_02004f3c(void *a, void *b, void *c, int d, int e, int f);
+extern void func_02004f3c(void *a, char *b, void *c, int d, int e, int f);
 extern void func_0209445c(void *a, int b, int c);
 extern char data_ov019_021b5ac8[];
 extern char data_02102bb0[];

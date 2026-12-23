@@ -1,5 +1,5 @@
 /* func_ov006_021c73d4: allocate a handle, build a fixed command record on the
- * stack, submit it, and release the handle; return 1. (0201e5b8 command-
+ * stack, submit it, and release the handle; return 1. (0201e564 command-
  * record family.) */
 extern int  func_02006bf0(void *p, int b, int c);
 extern void func_0201d428(void *cmd);

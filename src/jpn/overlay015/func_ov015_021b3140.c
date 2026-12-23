@@ -1,6 +1,5 @@
-/* func_ov015_021b3140: family 575ddc6a sibling of ov010_021b3734
- * (identical body). Same clamp-and-store shape, same cross-overlay
- * helper _s32_div_f.
+/* func_ov015_021b3140: family 575ddc6a sibling of ov010_021b3634
+ * (identical body). Same clamp-and-store shape.
  *
  *     push  {r4, r5, r6, lr}
  *     mov   r6, r0
@@ -32,12 +31,10 @@ struct S575 {
     short f6c;
 };
 
-extern int _s32_div_f(int a, int b, int c);
-
 void func_ov015_021b3140(struct S575 *self, int a1, int a2) {
     int r;
     if (a1 < 0) a1 = 0;
-    r = _s32_div_f(self->f5a - self->f56, self->f6c, self->f5a) - 1;
+    r = (self->f5a - self->f56) / self->f6c - 1;
     if (a2 > r) a2 = r;
     self->f60 = a1;
     self->f64 = a2;

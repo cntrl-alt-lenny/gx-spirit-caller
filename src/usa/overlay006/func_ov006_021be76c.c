@@ -1,5 +1,5 @@
 /* func_ov006_021be76c: scan up to 7 slots; record whether any passes the
- * 021b7ce0 predicate into obj+0x78; return 1. */
+ * 021b7be0 predicate into obj+0x78; return 1. */
 extern int func_ov006_021b7be0(void *g, int x, int i);
 extern char data_ov006_0224f328[];
 int func_ov006_021be76c(int *obj) {

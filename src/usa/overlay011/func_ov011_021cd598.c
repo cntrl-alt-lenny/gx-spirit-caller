@@ -1,4 +1,4 @@
-/* func_ov011_021cd598: in view-mode 1, drive the 021d2d6c/2ca8/2da0 view
+/* func_ov011_021cd598: in view-mode 1, drive the 021d2c7c/2ca8/2da0 view
  * settle from the 403c.268 nibble (3900 table lookup; mode 13 or 9). */
 #include "ov011_core.h"
 extern void func_ov011_021d2c7c(int a, int b, int c);

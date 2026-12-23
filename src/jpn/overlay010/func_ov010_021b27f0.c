@@ -1,7 +1,4 @@
-/* func_ov010_021b27f0: family 02ccf8d8 — fill dst[0..1] with the result
- * of a per-element helper over a halfword stream.
- *
- *     push  {r3, r4, r5, r6, r7, lr}
+/* push  {r3, r4, r5, r6, r7, lr}
  *     mov   r7, r0
  *     mov   r6, r1
  *     mov   r5, r2

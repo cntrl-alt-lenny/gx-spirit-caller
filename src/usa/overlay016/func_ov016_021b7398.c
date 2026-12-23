@@ -4,10 +4,10 @@
 #include "ov016_core.h"
 extern char data_02104e6c[];
 extern void func_02001d48(int a);
-extern void func_020aad04(int a, void *b);
-extern void func_ov016_021b5f78(int a, int b, int c, int d);
+extern char *func_020aad04(char *dst, const char *src);
+extern void func_ov016_021b5f78(int tile, char *buffer, char *text, int size);
 extern void func_ov016_021b5e5c(int dst, int val);
-void func_ov016_021b7398(int a0, void *a1, int a2, int a3, int a4) {
+void func_ov016_021b7398(void *a0, void *a1, int a2, char *a3, char *a4) {
     char *p = a1;
     int v;
     unsigned c;

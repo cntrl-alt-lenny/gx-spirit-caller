@@ -1,6 +1,6 @@
-/* func_ov006_021b48b4: dispatch through a per-state callback table; on a truthy
- * callback, clear the state's +4 flag. Returns 1 if no callback.
- * (021b5614 family — same recipe, per-member globals.) */
+/* func_ov006_021b48b4: dispatch through a per-state callback table; on a truthy callback, clear the
+ * state's +4 flag. Returns 1 if no callback.
+ */
 extern int data_ov006_0224f1c8[];                 /* [0]=state index, [1]=flag */
 extern int (*data_ov006_021cba54[])(void);         /* per-state callback table */
 int func_ov006_021b48b4(void) {

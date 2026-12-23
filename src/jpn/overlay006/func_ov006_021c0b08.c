@@ -1,0 +1,52 @@
+extern void *func_0208dcb4(void);
+extern void func_02094410(int value, void *dst, int size);
+extern void Fill32(int value, void *dst, int size);
+extern int func_ov006_021cafcc(int *dst, int *src, int v);
+extern int func_ov006_021cb04c(int *dst, int kind, int digit, int x, int y);
+extern int data_ov006_0225e018[];
+typedef struct { short x, y; } Position;
+extern Position data_ov006_021cbff8[];
+extern short data_ov006_021cc0ec[][9];
+extern struct Values { char pad[0x817e]; unsigned short values[5][9]; } data_ov006_0224f328;
+typedef struct { char pad[4]; int data[15]; int flag; char pad3[12]; int mode; } Work;
+
+int func_ov006_021c0b08(Work *w) {
+    int *ctx = data_ov006_0225e018;
+    char *vram = func_0208dcb4();
+    int divisor;
+    int y;
+    int j;
+    int value;
+    Position *pos;
+    int x;
+    int i;
+
+    func_02094410(0, vram + 0x1040, 0x400);
+    for (x = 0; x < 32; x++) Fill32(0, vram + 0x1440 + x * 32, 4);
+    if (w->mode == 4) return 1;
+    func_ov006_021cafcc(ctx, w->data, (int)(vram + 0x40));
+
+    for (i = 0; i < 9; i++) {
+        int baseX;
+        pos = &data_ov006_021cbff8[i];
+        baseX = pos->x;
+        y = pos->y + 3;
+
+        if (data_ov006_021cc0ec[w->mode][i] == 0 || w->flag == 5) {
+            divisor = 1000;
+            value = data_ov006_0224f328.values[w->mode][(unsigned)i];
+            x = baseX + (value < 1000 ? 0 : -1);
+
+            for (j = 0; j < 4; j++) {
+                if (value >= divisor || (value == 0 && divisor == 1)) {
+                    func_ov006_021cb04c(ctx, 2, value % (divisor * 10) / divisor, x, y);
+                    x += 4;
+                }
+                divisor /= 10;
+            }
+        } else {
+            func_ov006_021cb04c(ctx, 2, 15, baseX, y);
+        }
+    }
+    return 1;
+}

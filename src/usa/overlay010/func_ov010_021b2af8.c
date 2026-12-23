@@ -1,6 +1,4 @@
-/* func_ov010_021b2af8: C-42 — two-call thunk with pool-loaded data-pointer args.
- *
- * Orig shape (32 B, 6 ARM insns + 2 pool words):
+/* Orig shape (32 B, 6 ARM insns + 2 pool words):
  *
  *     push  {r3, lr}
  *     ldr   r0, [pc, #12]             ; r0 = &data_ov010_021b8be4 (pool reloc)
@@ -11,11 +9,7 @@
  *     .word data_ov010_021b8be4
  *     .word data_ov010_021b8bd0
  *
- * Brief 237 C-42 — two helpers each taking an external data-symbol
- * pointer (BSS data). mwcc pool-loads the addresses + emits sequential
- * calls. Natural recipe: `helper1(data1); helper2(data2);`.
- *
- * See `func_ov002_021b0b54.c` for the recipe rationale.
+ * `helper1(data1); helper2(data2);`.
  */
 
 extern int func_0207f79c(void *arg);

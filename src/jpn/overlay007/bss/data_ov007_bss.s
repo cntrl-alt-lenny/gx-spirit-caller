@@ -1,6 +1,4 @@
-; Cluster A cross-region apply (brief 169) — jpn ov007 module.
-; mwasmarm syntax + dsd LCF auto-routing per brief 116.
-; 47 .bss symbols.
+; .bss from 0x021b3380 to 0x022333d0: objects that no C file defines yet.
 
         .bss
 
@@ -136,12 +134,3 @@ data_ov007_0223194e:
         .global data_ov007_022333c4
 data_ov007_022333c4:
         .space 0xc
-        .global data_ov007_022333d0
-data_ov007_022333d0:
-        .space 0x50
-        .global data_ov007_02233420
-data_ov007_02233420:
-        .space 0xc
-        .global data_ov007_0223342c
-data_ov007_0223342c:
-        .space 0x54

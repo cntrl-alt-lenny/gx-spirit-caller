@@ -1,12 +1,6 @@
 /* func_ov011_021ca5b4: 4-bit bitfield extractor at `data_ov011_021d3f20 + 0x2a4`,
  * bits 13..16.
  *
- *     ldr r0, .L_021ca6a8
- *     ldr r0, [r0, #0x2a4]
- *     mov r0, r0, lsl #0xf          ; << 15
- *     mov r0, r0, lsr #0x1c         ; >> 28 (extract 4 bits)
- *     bx  lr
- *
  * Net: (x >> 13) & 0xf.
  */
 

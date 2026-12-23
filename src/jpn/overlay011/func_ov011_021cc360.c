@@ -1,5 +1,5 @@
 /* func_ov011_021cc360: (re)configure cell handle 4120[idx] — optionally retag
- * it (a1!=-1), push a 0x2000/64 config via 0201e964, and when freshly tagged
+ * it (a1!=-1), push a 0x2000/64 config via 0201e910, and when freshly tagged
  * (a1==-1) reset+release it. */
 #include "ov011_core.h"
 extern char data_ov011_021d4040[];
