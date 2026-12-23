@@ -446,7 +446,7 @@ void func_ov018_021ab054(void) {
     unsigned short in2;
     in = *(unsigned short *)(data_02104bac + 0x54);
     if (in & 1) {
-        func_02037208(0x97, 0x97 - 0x98, 0, 1);
+        func_02037208(0x97, -1, 0, 1);
         screen->flags.next = 1;
         screen->frames = 0;
         return;
@@ -456,7 +456,7 @@ void func_ov018_021ab054(void) {
     }
     in2 = *(unsigned short *)(data_02104bac + 0x56);
     if ((in2 & 0x40) && screen->option > 0) {
-        func_02037208(0x38, 0x38 - 0x39, 0, 1);
+        func_02037208(0x38, -1, 0, 1);
         screen->option = screen->option - 1;
         screen->frames = 0;
         return;
@@ -467,7 +467,7 @@ void func_ov018_021ab054(void) {
     if (screen->option >= 1) {
         return;
     }
-    func_02037208(0x38, 0x38 - 0x39, 0, 1);
+    func_02037208(0x38, -1, 0, 1);
     screen->option = screen->option + 1;
     screen->frames = 0;
 }
@@ -478,7 +478,7 @@ void func_ov018_021ab13c(void) {
     unsigned short in;
     in = *(unsigned short *)(data_02104bac + 0x54);
     if (in & 8) {
-        func_02037208(0x3a, 0x3a - 0x3b, 0, 1);
+        func_02037208(0x3a, -1, 0, 1);
         screen->flags.next = 1;
         screen->frames = 0;
         return;
@@ -486,7 +486,7 @@ void func_ov018_021ab13c(void) {
     if (!(in & 2)) {
         return;
     }
-    func_02037208(0x42, 0x42 - 0x43, 0, 1);
+    func_02037208(0x42, -1, 0, 1);
     screen->flags.skip = 1;
     screen->frames = 0;
 }
