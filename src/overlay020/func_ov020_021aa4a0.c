@@ -2,7 +2,7 @@ extern int Strlen(void);
 extern int func_0202b100(int a0);
 extern char *func_0202c208(int id);
 extern char *func_0202c228(int id);
-extern void func_020a6afc(void *a0, char *a1);
+extern char *func_020a6afc(char *dst, const char *src);
 extern char data_02104f4c[];
 
 int func_ov020_021aa4a0(void *arg0, signed char *arg1) {

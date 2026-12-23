@@ -56,7 +56,7 @@ union BgControl {
 
 static inline BgControl getSubBg0Control(void) { return *(volatile BgControl *)0x04001008; }
 static inline BgControl getSubBg1Control(void) { return *(volatile BgControl *)0x0400100a; }
-/* Only this one reads its register twice in the original; the named pointer gives that. */
+/* Only here the original also reads the stack copy once more; the named pointer gives that. */
 static inline BgControl getSubBg2Control(void) {
     volatile BgControl *control = (volatile BgControl *)0x0400100c;
     return *control;
@@ -91,8 +91,8 @@ int func_02004fb8(TextState *a, char *text, int x, int y, int font);
 void func_02004fe8(TextState *a, char *text, int buffer, int x, int y, int font);
 int func_020054a4(char *text, int font);
 void func_020945f4(void *p, int value, int size);
-char *func_020a6afc(char *dst, volatile signed char *src);
-void func_ov005_021abdb8(int list, int page, int y, int height);
+char *func_020a6afc(char *dst, const char *src);
+void func_ov005_021abdb8(List *list, int page, int y, int height);
 void func_ov005_021abe04(void *list, int y, int key, int height);
 void func_ov005_021abe5c(List *s);
 }
@@ -165,7 +165,7 @@ void func_ov005_021abe5c(List *s) {
 
                 data_02102c90.unk22 = 1;
                 func_020945f4(buf, 0, len + 4);
-                func_020a6afc(buf, (signed char *)entry->text);
+                func_020a6afc(buf, entry->text);
                 endx = tx + func_020054a4(buf, 14) + 1;
                 if (endx >= s->x1 - s->x0) {
                     data_02102c90.unk25 = 1;
@@ -179,12 +179,12 @@ void func_ov005_021abe5c(List *s) {
                         *p = 0;
                         if (p - buf > 3) {
                             if (p[-2] & 0x80) {
-                                func_020a6afc(p - 2, (signed char *)ellipsis);
+                                func_020a6afc(p - 2, ellipsis);
                             } else if (p[-3] & 0x80) {
-                                func_020a6afc(p - 3, (signed char *)ellipsis);
+                                func_020a6afc(p - 3, ellipsis);
                                 *(u16 *)(p - 1) = 0;
                             } else {
-                                func_020a6afc(p - 2, (signed char *)ellipsis);
+                                func_020a6afc(p - 2, ellipsis);
                             }
                         }
                     } else {
@@ -196,17 +196,18 @@ void func_ov005_021abe5c(List *s) {
                             continuation = 1;
                         } else {
                             *p = 0;
+                            /* p > buf without the casts does not match */
                             do {
                                 p--;
                                 if (p[-1] & 0x80) p--;
                                 *p = 0;
                             } while (tx + func_020054a4(buf, 14) + 2 + ew >= s->x1 - s->x0 && (int)p > (int)buf);
-                            func_020a6afc(p, (signed char *)ellipsis);
+                            func_020a6afc(p, ellipsis);
                             p[3] = 0;
                         }
                     }
                 }
-                func_ov005_021abdb8((int)s, s->page, py, 16);
+                func_ov005_021abdb8(s, s->page, py, 16);
                 func_ov005_021abe04(s, py, entry->key, 16);
                 func_02004fe8(&data_02102c90, buf, s->buffers[s->page], tx, py + 1, 14);
                 if (continuation == 1) {
@@ -263,7 +264,7 @@ void func_ov005_021abe5c(List *s) {
 
     if (y < s->scroll + (s->y1 - s->y0)) {
         int left = s->scroll + (s->y1 - s->y0) - y;
-        func_ov005_021abdb8((int)s, s->page, y, left + 1);
+        func_ov005_021abdb8(s, s->page, y, left + 1);
         func_ov005_021abe04(s, y & 0xff, 0, left + 1);
     }
     if (s->dirty == 1) {

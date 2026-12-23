@@ -54,7 +54,7 @@ extern struct { char pad[0xd0]; int state, busy, padd8, delay; } data_ov002_022d
 extern Card data_ov002_022d0250[];
 extern int data_ov002_022d0e64;
 extern char data_ov002_022cbc20[];
-extern int data_ov002_022cd73c[];
+extern struct { int mode, player; } data_ov002_022cd73c;
 extern int data_ov002_022cd744[];
 extern struct { char pad[0xe64]; u32 bit0:1, flag:1, rest:30; } data_021040ac;
 extern struct { char pad[0x68]; u16 a, b, c; } data_02104eac;
@@ -276,7 +276,7 @@ void func_ov002_0229f9a4(Menu *self, int mode, u32 text, u32 bits) {
             self->active = 0;
             return;
         }
-        if (data_ov002_022cd744[data_ov002_022cd73c[1]] == 1 && !data_021040ac.flag) {
+        if (data_ov002_022cd744[data_ov002_022cd73c.player] == 1 && !data_021040ac.flag) {
             self->active = 0;
             return;
         }

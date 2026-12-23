@@ -70,7 +70,7 @@ extern unsigned int data_020cd460[], data_020cd040[];
 extern void *func_020211c8(unsigned int *layout);
 extern int func_0202147c(int *obj);
 extern int func_020212cc(void *obj);
-extern void *func_02021660(Obj *obj, int key, int idx);
+extern int func_02021660(Obj *obj, int key, int idx);
 extern void func_020216b0(void *part, int field, int value);
 extern int func_02022234(unsigned int idx, unsigned int value);
 extern int func_02037208(int sound, int a, int b, int c);
@@ -178,7 +178,7 @@ int func_ov002_022b9da4(State *self) {
             }
         }
         for (i = 0; i <= 2; i++) {
-            void *part = func_02021660(self->cutIn, 3, i);
+            void *part = (void *)func_02021660(self->cutIn, 3, i);
             int mask;
             int x = self->pos.x;
             int y = self->pos.y;
@@ -356,7 +356,7 @@ int func_ov002_022b9da4(State *self) {
             } while (changed);
             for (i = 0; i < 10; i++) {
                 if (i < count) {
-                    void *part = func_02021660(self->supports, 3, i + side * 10);
+                    void *part = (void *)func_02021660(self->supports, 3, i + side * 10);
                     int x = self->pos.x;
                     y = self->pos.y;
                     z = self->pos.z;
