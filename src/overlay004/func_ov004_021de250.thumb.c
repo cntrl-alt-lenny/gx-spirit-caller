@@ -1,7 +1,6 @@
 #pragma thumb on
-
-extern void (*data_ov004_022923d0)(int);
-
-void func_ov004_021de250(int a0) {
-    data_ov004_022923d0(a0);
+#include "ov004_aoss.h"
+/* malloc. */
+void *func_ov004_021de250(int size) {
+    return data_ov004_022923d0(size);
 }

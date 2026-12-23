@@ -1,6 +1,8 @@
 #pragma thumb on
-extern int func_0206eccc(int sock, const void *buf, int len, int flags, void *to);
-void func_ov004_021dbddc(int sock, const void *buf, int len, int flags, unsigned char *to, int tolen) {
-    *to = tolen;
-    func_0206eccc(sock, buf, len, flags, to);
+#include "ov004_aoss.h"
+/* sendto. */
+extern int func_0206eccc(int socket, const void *buf, int length, int flags, AossSockaddr *to);
+int func_ov004_021dbddc(int socket, const void *buf, int length, int flags, AossSockaddr *to, int toLength) {
+    to->length = toLength;
+    return func_0206eccc(socket, buf, length, flags, to);
 }
