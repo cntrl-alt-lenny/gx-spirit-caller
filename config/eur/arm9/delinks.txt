@@ -15965,11 +15965,11 @@ src/main/func_0209065c.legacy.c:
     complete
     .text start:0x0209065c end:0x02090690
 
-src/main/func_02090690.s:
+src/main/func_02090690.legacy.c:
     complete
     .text start:0x02090690 end:0x020906dc
 
-src/main/func_020906dc.s:
+src/main/func_020906dc.legacy.c:
     complete
     .text start:0x020906dc end:0x02090728
 

@@ -11,6 +11,7 @@ main	data_02104f4c	0x02104f4c	0x02106a58	func_02007f58 clears 0x1b0c bytes from 
 main	data_0218cbc8	0x0218cbc8	0x0218fd10	func_0200f854 clears 0x3148 bytes from the base
 main	data_02194340	0x02194340	0x02197434	func_020210b8 and func_02021064 each clear 0x30f4 bytes from the base: 0x34 and 8 records of 0x618, which func_020210b8 walks
 main	data_02197434	0x02197434	0x0219a8dc	func_02021b38 clears 0x34a8 bytes from the base
+main	data_021a6354	0x021a6354	0x021a63b4	func_020907b4 and func_02090728 index entries 0 to 3 and 4 to 7 from the base with stride 12, both bounded, and OSi_PostIrqEvent takes one index for all 8 entries, 0x60 bytes together; data_021a63b4 after it is a flag with its own user
 overlay(2)	data_ov002_022c8368	0x022c8368	0x022c8390	func_ov002_02264b84 loads +0 and +4 with one index, limited to 5, and stride 8: 5 records
 overlay(2)	data_ov002_022cd300	0x022cd300	0x022cd31c	func_ov002_021ae7b8 clears 0x1c bytes from the base; 32 functions reach the last word, +0x18, through the base
 overlay(2)	data_ov002_022cd3f4	0x022cd3f4	0x022cd524	func_ov002_021ae7b8 clears 0x130 bytes from the base
