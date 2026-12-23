@@ -21458,3 +21458,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021ef38c	ov004	836	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
 0x021e7300	ov004	908	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
 0x021fd57c	ov004	1052	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021fc1d4	ov004	216	default	factory	parked	3.7	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
+0x021fc1d4	ov004	216	legacy	factory	parked	49.1	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
+0x021fc1d4	ov004	216	legacy_sp3	factory	parked	87	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
