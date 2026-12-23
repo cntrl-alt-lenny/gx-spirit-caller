@@ -21123,3 +21123,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021c2d34	ov002	256	legacy_sp3	factory	parked	10.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-H2	
 0x020ab130	main	4684	default	factory	shipped	100	n/a		factory-1223-H2	
 0x021b50b8	ov015	524	default	matches-only-with-an-invented-third-argument	parked	unknown	tool-anomaly	UNCLASSIFIED:tool-anomaly	factory-1223-R2	
+0x021cd3b4	ov004	784	default	factory	shipped	100	n/a		factory-1223-R2	
+0x021b65e4	ov010	520	default	factory	shipped	100	n/a		factory-1223-R2	
