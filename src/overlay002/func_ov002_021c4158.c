@@ -1,6 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct { int f0, field, f8; u32 flags; int f10[5]; int mask24, mask28; } Context;
+#include "game/ov002_core.h"
+
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a2[];
 extern char data_ov002_022d016c[];
@@ -10,7 +9,7 @@ extern int func_ov002_021b3ecc(int, int, int);
 extern int func_ov002_021bbc58();
 extern int func_ov002_021bd5f4(int, int);
 extern int func_0202f050(int);
-u32 func_ov002_021c4158(Context *ctx, int player, int slot, int other, int target) {
+u32 func_ov002_021c4158(Ov002CardStats *ctx, int player, int slot, int other, int target) {
     int id = func_ov002_021b9ecc(player, slot);
     int attack = 0;
     int defense = 0;
@@ -41,7 +40,7 @@ u32 func_ov002_021c4158(Context *ctx, int player, int slot, int other, int targe
             if (ctx->flags & 32) attack -= 400;
             break;
         case 0x13a0:
-            if (ctx->field == 13 && other == player) {
+            if (ctx->kind == 13 && other == player) {
                 if (*(u16 *)(data_ov002_022cf1a2 + (player & 1) * 0x868 + slot * 20) != 0) {
                     attack += 500;
                     defense += 500;
@@ -49,7 +48,7 @@ u32 func_ov002_021c4158(Context *ctx, int player, int slot, int other, int targe
             }
             break;
         case 0x1399:
-            if (ctx->field == 15 && other == player) attack += 400;
+            if (ctx->kind == 15 && other == player) attack += 400;
             break;
         case 0x1483:
             if (player != other && other == *(int *)(data_ov002_022d016c + 0xcec) && *(int *)(data_ov002_022d016c + 0xcf8) == 3) attack -= 300;
@@ -70,7 +69,7 @@ u32 func_ov002_021c4158(Context *ctx, int player, int slot, int other, int targe
             if (player != other && func_ov002_021b3ecc(player, slot, id) != 0) { attack -= 700; defense -= 700; }
             break;
         case 0x191c:
-            if (player == other && ctx->field == 7) {
+            if (player == other && ctx->kind == 7) {
                 int i; char *p = data_ov002_022cf16c + (other & 1) * 0x868; int counts[2] = {0, 0};
                 for (i = 0; i <= 4; i++, p += 20) {
                     if (func_ov002_021b9ecc(other, i) == 0x191c && *(u16 *)(p + 0x38) != 0) counts[*(u16 *)(p + 0x36)]++;
@@ -87,7 +86,7 @@ u32 func_ov002_021c4158(Context *ctx, int player, int slot, int other, int targe
             if (ctx->flags & 8) attack -= 500;
             break;
         case 0x14cf:
-            if (ctx->field == 15 && other == player) {
+            if (ctx->kind == 15 && other == player) {
                 attack += func_ov002_021bbc58(other, 15) * 200;
                 attack += func_ov002_021bbc58(other, 18) * 200;
             }
