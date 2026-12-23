@@ -1920,7 +1920,7 @@ extern int func_ov002_021b0b0c(int);
 extern int func_ov002_021b0bdc(void *, int);
 extern int func_ov002_021b0c04(void *, int);
 extern void func_ov002_021b0c28(void *);
-extern int func_ov002_021b0c34(void);
+extern int func_ov002_021b0c34(int);
 extern int func_ov002_021b141c(void);
 extern void func_ov002_021b1458(int, int, int, int);
 extern void * func_ov002_021b1ce0(void);

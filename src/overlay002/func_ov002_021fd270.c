@@ -1,6 +1,6 @@
 /* func_ov002_021fd270: whether the effect of a card can be used now. A card that is still in the hand
  * (zone 11) is put into a free slot for the test and taken back afterwards. */
-#include "game/ov002_player.h"
+#include "game/ov002_duel.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -33,7 +33,7 @@ int func_ov002_021fd270(Card *self, Card *other) {
     }
     cost = func_ov002_021f3458(self);
     if (self->zone == 11) cost += func_ov002_021bb068(0x132c) * 500;
-    if (data_ov002_022cf16c[side & 1].lifePoints <= cost) {
+    if (data_ov002_022cf16c.players[side & 1].lifePoints <= cost) {
         if (side == data_ov002_022cd73c.side) data_ov002_022d016c.message = 23;
         return 0;
     }
@@ -51,22 +51,22 @@ int func_ov002_021fd270(Card *self, Card *other) {
             Ov002CardWord saved;
             int slot = func_ov002_021bd030(player);
             int index = func_ov002_021b9aa8(player, self->index);
-            saved = data_ov002_022cf16c[player & 1].hand[index];
-            data_ov002_022cf16c[player & 1].slots[slot].active = 1;
-            data_ov002_022cf16c[player & 1].slots[slot].card = saved;
-            data_ov002_022cf16c[player & 1].hand[index] =
-                *(data_ov002_022cf16c[player & 1].hand + data_ov002_022cf16c[player & 1].handCount - 1);
-            data_ov002_022cf16c[player & 1].handCount--;
+            saved = data_ov002_022cf16c.players[player & 1].hand[index];
+            data_ov002_022cf16c.players[player & 1].slots[slot].active = 1;
+            data_ov002_022cf16c.players[player & 1].slots[slot].card = saved;
+            data_ov002_022cf16c.players[player & 1].hand[index] =
+                *(data_ov002_022cf16c.players[player & 1].hand + data_ov002_022cf16c.players[player & 1].handCount - 1);
+            data_ov002_022cf16c.players[player & 1].handCount--;
             self->zone = slot;
             result = func_ov002_02257b48(self, other);
             self->zone = 11;
-            data_ov002_022cf16c[player & 1].handCount++;
-            data_ov002_022cf16c[player & 1].hand[index] = saved;
-            func_ov002_0229cd5c(&data_ov002_022cf16c[player & 1].slots[slot], sizeof(Ov002Slot));
+            data_ov002_022cf16c.players[player & 1].handCount++;
+            data_ov002_022cf16c.players[player & 1].hand[index] = saved;
+            func_ov002_0229cd5c(&data_ov002_022cf16c.players[player & 1].slots[slot], sizeof(Ov002Slot));
         } else if (zone < 10) {
-            data_ov002_022cf16c[player & 1].slots[zone].active = 1;
+            data_ov002_022cf16c.players[player & 1].slots[zone].active = 1;
             result = func_ov002_02257b48(self, other);
-            data_ov002_022cf16c[player & 1].slots[self->zone].active = 0;
+            data_ov002_022cf16c.players[player & 1].slots[self->zone].active = 0;
         }
     } else {
         result = func_ov002_02257b48(self, other);

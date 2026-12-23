@@ -31,7 +31,8 @@
 extern int func_ov002_0226e46c(void);
 extern int func_ov002_021b0c04(int arg0, int arg1);
 
-int func_ov002_021b0c34(void) {
+/* The one caller, func_ov002_021d2a18, passes a card number that is not used here. */
+int func_ov002_021b0c34(int id) {
     int r = func_ov002_0226e46c();
     if (r == 0) return r;
     return func_ov002_021b0c04(26, 1);
