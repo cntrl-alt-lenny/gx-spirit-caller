@@ -9,11 +9,6 @@ struct Record {
  u16 slots[5]; u16 f12; u32 f14;
 };
 struct CardBits { u32 id:13, keylo:1, pad:8, keyhi:8, tail:2; };
-struct Entry {
- char prefix[0x30];
- u32 id:13, keylo:1, pad:8, keyhi:8, tail:2;
- u16 a4, a6, active, aa; int attached; u32 flags;
-};
 struct node; struct Node; struct Self; struct Ov002Self2; struct Self02257cfc;
 extern struct Game { char pad0[1152]; int f480; int f484; int f488; struct Record *f48c; char pad490[272]; int f5a0; int f5a4; int f5a8; int f5ac; int f5b0; char pad5b4[32]; int f5d4; int f5d8; char pad5dc[172]; int f688; } data_ov002_022ce288;
 extern struct Record data_ov002_022ce588[];
@@ -25,8 +20,10 @@ extern struct Player data_ov002_022cf16c[];
 #define PLAYER(p) ((char *)data_ov002_022cf16c+((p)&1)*0x868)
 #define CARD(p,i) (&FIELD(p,i)->card)
 #define FIELD(p,i) (&data_ov002_022cf16c[(p)&1].cards[i])
-extern char data_ov002_022cf1a2[];
+#define HAND(p,i) (&data_ov002_022cf16c[(p)&1].hand[i])
 struct ActiveSlot { u16 active; char pad[18]; };
+struct HalfPlayer { struct { u16 a6; char pad[18]; } slots[107]; char tail[12]; };
+extern struct HalfPlayer data_ov002_022cf1a2[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1ac[];
 extern struct Duel {
@@ -177,14 +174,12 @@ int func_ov002_021e4ba8(void) {
       switch (id) {
       case 0x129c: case 0x18bd: {
        if (func_0202b878(r->id)!=0x16 || r->count!=1) break;
-       int playerOffset=(side&1)*0x868;
-       int slotOffset=index*20;
-       if (!((struct Entry *)((char *)data_ov002_022cf16c+playerOffset+slotOffset))->active && !func_ov002_021bd710(side,index)) {
-        if (!((struct Entry *)((char *)data_ov002_022cf16c+playerOffset+slotOffset))->a6 || !func_ov002_021b3ecc(0,11,0x12bf)) {
-         if (!*(u16 *)(data_ov002_022cf1a2+playerOffset+slotOffset)) func_ov002_021d6870(side,index,0,0,id,0);
+       if (!FIELD(side,index)->active && !func_ov002_021bd710(side,index)) {
+        if (!FIELD(side,index)->a6 || !func_ov002_021b3ecc(0,11,0x12bf)) {
+         if (!data_ov002_022cf1a2[side&1].slots[index].a6) func_ov002_021d6870(side,index,0,0,id,0);
          func_ov002_021d6434(side,index,0,0,0);
          r->flag3=r->flag2=r->flag1=1;
-         func_ov002_021df62c(side,index,KEY((struct CardBits *)((char *)data_ov002_022cf16c+playerOffset+0x30+slotOffset)));
+         func_ov002_021df62c(side,index,KEY(CARD(side,index)));
          func_ov002_021d8904(r->owner,r->index,r->key);
          data_ov002_022ce288.f5a4++; return 1;
         }
@@ -294,7 +289,7 @@ int func_ov002_021e4ba8(void) {
   if (!data_ov002_022ce288.f5a8) data_ov002_022ce288.f5a4++;
   return 1;
  case 7: {
-  int p,i,j,n;
+  int n;
   if (r->index<=10 && KEY(SLOT(r->owner,r->index))==r->key && ((struct ActiveSlot *)(data_ov002_022cf1a4+(r->owner&1)*0x868))[r->index].active && func_ov002_021e381c((u16 *)r))
    func_ov002_021e2d94(r->owner,r->index,3,1);
   if (!r->flag1 && !r->mode) {
@@ -347,12 +342,10 @@ int func_ov002_021e4ba8(void) {
   }
   func_ov002_02256f38(r->id);
   if (func_0202b8c0(r->id)==1 && prev && prev->owner!=r->owner && prev->flag1 && !(data_ov002_022d016c.flags&1) && func_ov002_021c3ae4(r->owner,0x190a)) {
-   p=r->owner; i=func_ov002_021c3b60(p,0x190a); j=func_ov002_021c3b60(p,0x190a);
-   func_ov002_021e30b4((((u32)p<<31)&0x80000000)|0x50190a,(u16)(data_ov002_022cf16c[p&1].hand[j].keyhi*2+data_ov002_022cf16c[(u32)p&1].hand[i].keylo),prev->id);
+   func_ov002_021e30b4((((u32)r->owner<<31)&0x80000000)|0x50190a,(u16)KEY(HAND(r->owner,func_ov002_021c3b60(r->owner,0x190a))),prev->id);
   }
   if (func_0202b8c0(r->id)==1 && !r->flag1 && !(data_ov002_022d016c.flags&1) && func_ov002_021c3ae4(r->owner,0x1a28)) {
-   p=r->owner; i=func_ov002_021c3b60(p,0x1a28); j=func_ov002_021c3b60(p,0x1a28);
-   func_ov002_021e30b4((((u32)p<<31)&0x80000000)|0x501a28,(u16)(data_ov002_022cf16c[p&1].hand[j].keyhi*2+data_ov002_022cf16c[(u32)p&1].hand[i].keylo),0);
+   func_ov002_021e30b4((((u32)r->owner<<31)&0x80000000)|0x501a28,(u16)KEY(HAND(r->owner,func_ov002_021c3b60(r->owner,0x1a28))),0);
   }
   if (r->flag1) {
    switch (r->id) {
