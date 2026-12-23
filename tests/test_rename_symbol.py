@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
@@ -489,6 +490,41 @@ class TestCascadeRename(unittest.TestCase):
             row.format("Task_Run") + row.format("x"))
         self.assertEqual(
             (corpus / "matched-pairs-usa.jsonl").read_text(), row.format("func_02001234"))
+
+    def _failing_tree(self):
+        root = self._cascade_tree({
+            "src/main/func_02001234.c": "void func_02001234(void) {}\n",
+            "config/eur/arm9/delinks.txt": "src/main/func_02001234.c:\r\n    complete\r\n",
+        })
+        return root, {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+    def test_a_failed_write_puts_every_file_back(self):
+        # The last edit, then the file rename, fails after the others were done.
+        for target in ("_write", "rename"):
+            with self.subTest(target=target):
+                root, before = self._failing_tree()
+                real = rename_symbol._write
+
+                def write(path, text, real=real):
+                    if path.name == "delinks.txt":
+                        path.write_bytes(b"half")
+                        raise PermissionError("denied")
+                    real(path, text)
+
+                patch = (
+                    mock.patch.object(rename_symbol, "_write", write) if target == "_write"
+                    else mock.patch.object(Path, "rename", side_effect=PermissionError("denied")))
+                with patch, self.assertRaisesRegex(ValueError, "Nothing was renamed"):
+                    cascade_rename("func_02001234", "Task_Run", "eur")
+                self.assertEqual(
+                    {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}, before)
+
+    def test_a_failed_restore_names_the_files(self):
+        root, _ = self._failing_tree()
+        denied = mock.patch.object(Path, "write_bytes", side_effect=PermissionError("denied"))
+        with (denied, mock.patch.object(Path, "rename", side_effect=PermissionError("denied")),
+              self.assertRaisesRegex(ValueError, "half done.*config/eur/arm9/symbols.txt")):
+            cascade_rename("func_02001234", "Task_Run", "eur")
 
     def test_warns_about_baseline_and_alias_lines(self):
         unit = "eur\tsrc/main/func_02001234.c\textra-reloc\t.text+0x0 built ABS32 x"

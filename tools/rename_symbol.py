@@ -24,7 +24,8 @@ Safety checks:
   - --cascade plans the rename independently for each selected region,
     then updates matching source content, filenames, delinks.txt,
     proven_objects.txt and the matched-pairs corpus. Nothing is written unless the whole plan is
-    valid. With no --version it covers EUR, USA, and JPN.
+    valid, and if a write then fails, every file is put back. With no
+    --version it covers EUR, USA, and JPN.
   - A name that ends in an address (`func_...`, `data_...`, or a partial
     name such as `Text_02005088`) means a different object in each
     region, so --cascade refuses it without --version. Find the twins
@@ -109,9 +110,14 @@ def find_symbol(name: str, version_filter: str | None) -> list[tuple[Path, int]]
 
 
 def rewrite_first_token(path: Path, line_no: int, old: str, new: str) -> None:
-    """Replace the first token of line `line_no` (1-indexed) in `path`
-    with `new`. Asserts the first token is `old`; everything after the
-    first token is preserved verbatim."""
+    """Replace the first token of line `line_no` (1-indexed) in `path`."""
+    _write(path, _with_first_token(path, line_no, old, new))
+
+
+def _with_first_token(path: Path, line_no: int, old: str, new: str) -> str:
+    """The text of `path` with `new` as the first token of line `line_no`.
+    Asserts the first token is `old`; everything after the first token is
+    preserved verbatim."""
     content = _read(path)
     lines = content.splitlines(keepends=True)
     target = lines[line_no - 1]
@@ -123,7 +129,7 @@ def rewrite_first_token(path: Path, line_no: int, old: str, new: str) -> None:
         f"(expected {old!r} as first token)"
     )
     lines[line_no - 1] = leading + new + after_old
-    _write(path, "".join(lines))
+    return "".join(lines)
 
 
 REGIONS = ("eur", "usa", "jpn")
@@ -203,11 +209,6 @@ def _file_stems(name: str) -> tuple[str, ...]:
 
 def _word(name: str) -> re.Pattern[str]:
     return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])")
-
-
-def _replace_symbol(path: Path, old: str, new: str) -> None:
-    """Replace identifier references in a file, preserving everything else."""
-    _write(path, _word(old).sub(new, _read(path)))
 
 
 def _refuse_cpp_names(old: str, new: str, regions: tuple[str, ...]) -> None:
@@ -332,6 +333,56 @@ def _cascade_plan(old: str, new: str, version_filter: str | None) -> Plan:
     return plan
 
 
+def _new_texts(old: str, new: str, plan: Plan) -> dict[Path, str]:
+    """The new content of every file that the plan edits."""
+    texts = {path: _with_first_token(path, line, old, new) for path, line in plan.symbols}
+    for path in [*plan.sources, *plan.proven]:
+        texts[path] = _word(old).sub(new, _read(path))
+    changes = _corpus_changes(old, new, plan)
+    for path in plan.corpora:
+        text = _read(path)
+        for before, after in changes.items():
+            text = text.replace(before, after)
+        texts[path] = text
+    units = {f"{_relative(src)}:": f"{_relative(dst)}:" for src, dst in plan.renames}
+    for path in plan.delinks:
+        texts[path] = "\n".join(units.get(line, line) for line in _read(path).split("\n"))
+    return texts
+
+
+def _apply(texts: dict[Path, str], renames: list[tuple[Path, Path]]) -> None:
+    """Write everything, or put everything back and raise."""
+    originals = {path: path.read_bytes() for path in texts}
+    touched: list[Path] = []
+    moved: list[tuple[Path, Path]] = []
+    try:
+        for path, text in texts.items():
+            touched.append(path)
+            _write(path, text)
+        for source, destination in renames:
+            source.rename(destination)
+            moved.append((source, destination))
+    except OSError as exc:
+        left: list[str] = []
+        for source, destination in reversed(moved):
+            try:
+                destination.rename(source)
+            except OSError:
+                left.append(f"{_relative(destination)} (was {_relative(source)})")
+        for path in touched:
+            try:
+                if path.read_bytes() != originals[path]:
+                    path.write_bytes(originals[path])
+            except OSError:
+                left.append(_relative(path))
+        if left:
+            raise ValueError(
+                f"{exc}. The rename is half done; these files are still changed, "
+                f"restore them with git: {', '.join(left)}"
+            ) from exc
+        raise ValueError(f"{exc}. Nothing was renamed; every file is as it was") from exc
+
+
 def cascade_rename(
     old: str, new: str, version_filter: str | None = None, dry: bool = False,
 ) -> list[str]:
@@ -346,21 +397,7 @@ def cascade_rename(
             f"proven_objects={len(plan.proven)} corpora={len(plan.corpora)}",
         ]
 
-    for path, line_no in plan.symbols:
-        rewrite_first_token(path, line_no, old, new)
-    for path in [*plan.sources, *plan.proven]:
-        _replace_symbol(path, old, new)
-    for path in plan.corpora:
-        text = _read(path)
-        for before, after in _corpus_changes(old, new, plan).items():
-            text = text.replace(before, after)
-        _write(path, text)
-    units = {f"{_relative(src)}:": f"{_relative(dst)}:" for src, dst in plan.renames}
-    for path in plan.delinks:
-        lines = _read(path).split("\n")
-        _write(path, "\n".join(units.get(line, line) for line in lines))
-    for source, destination in plan.renames:
-        source.rename(destination)
+    _apply(_new_texts(old, new, plan), plan.renames)
     return [
         *warnings,
         f"Renamed '{old}' -> '{new}' with cascade: "
