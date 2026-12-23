@@ -10,7 +10,7 @@ extern int data_ov002_022d1af8[],data_ov002_022cd73c[],data_ov002_022d0f2c[];
 extern Effect data_ov002_022d28fc[];
 extern void *func_ov002_022a6324(char *base,int idx,int type,int sub);
 extern int func_ov002_022b94b8(int,int,int,int,int);
-extern int func_ov002_022b9420(int,int,int,int,int);
+extern Result *func_ov002_022b9420(void *,int,int,int,int);
 extern int func_02021660(Obj *o,int key,int idx);
 extern void func_020216b0(void *p,int index,int value);
 extern int func_0202224c(int idx);
@@ -84,7 +84,7 @@ int func_ov002_022b95cc(State *s) {
         }
         if(s->timer<delay) break;
         result=(Result *)func_ov002_022b94b8((int)s,s->id,0,s->packed.b.player,s->packed.b.type);
-        if(!result) func_ov002_022b9420((int)s,s->id,1,s->packed.b.player,s->packed.b.type);
+        if(!result) func_ov002_022b9420(s,s->id,1,s->packed.b.player,s->packed.b.type);
         if(result) {
             void *obj=(void *)func_02021660(s->obj,1,0);
             int msg;

@@ -4,8 +4,8 @@
 objdiff_resolve_relocs.py — resolve relocations in ELF .o files to a
 fixed fictional virtual base address, strip the relocation tables,
 write `*.resolved.o` sidecars. Brief 206 workaround for objdiff's
-`matched_functions` metric under-counting `.legacy.c` / `.legacy_sp3.c`
-/ `.s` ship paths.
+`matched_functions` metric under-counting `.sp1p2.c` / `.legacy.c` /
+`.legacy_sp3.c` / `.s` ship paths.
 
 The problem
 -----------
@@ -42,7 +42,7 @@ address, then strip the relocation tables. After this transform:
 - The relocation tables are empty, so objdiff sees no reloc
   differences.
 - objdiff's `matched_functions` becomes accurate for all ship
-  paths (`.c`, `.legacy.c`, `.legacy_sp3.c`, `.s`).
+  paths (`.c`, `.sp1p2.c`, `.legacy.c`, `.legacy_sp3.c`, `.s`).
 
 For external symbols (`st_shndx == SHN_UNDEF`), the "address" is
 derived from the symbol name. dsd's naming convention embeds the

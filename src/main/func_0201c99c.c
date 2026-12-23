@@ -25,22 +25,22 @@ typedef struct { u16 data[PACKET_SIZE / 2]; } Packet;
 extern const u16 data_020be71c[];
 
 extern void func_0200583c(void (*callback)(void));
-extern int func_0201f7f0(void (*callback)(ParentInfo *), const u16 *bssid, int channel);
+extern BOOL func_0201f7f0(void (*callback)(ParentInfo *), const u16 *bssid, u16 channel);
 extern int func_0201fb8c(void);
 extern void func_0202042c(u32 ggid);
-extern void func_0202043c(int x);
-extern int func_0202045c(void);
+extern void func_0202043c(void (*trace)(const char *format, ...));
+extern u16 func_0202045c(void);
 extern int func_0202046c(void);
 extern int func_0202047c(void);
 extern void func_0202048c(ParentInfo *parent);
 extern int func_02020490(void);
-extern int func_020206d8(void);
-extern void func_02020814(int *p);
-extern int func_02020914(int mode, u16 tgid, int channel);
+extern u16 func_020206d8(void);
+extern BOOL func_02020814(void);
+extern BOOL func_02020914(int mode, u16 tgid, u16 channel);
 extern int func_02020a24(int mode, ParentInfo *parent);
-extern void func_02020b24(void (*callback)(int aid, u16 *data, int size));
-extern int func_02020b78(void *data, u16 size, void (*callback)(void));
-extern int func_02020b84(void);
+extern void func_02020b24(void (*callback)(u16 aid, void *data, u16 size));
+extern BOOL func_02020b78(const void *data, int size, void (*done)(BOOL ok));
+extern void func_02020b84(void);
 extern void func_02020ba0(void);
 extern int func_02020c94(void);
 extern void func_02092748(OSMutex *mutex);
@@ -51,7 +51,7 @@ extern void func_020944a4(const void *src, void *dst, u32 size);
 extern void func_020945f4(void *dst, int value, u32 size);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern u16 func_0209e124(void);
-extern int func_0209e450(int x);
+extern int func_0209e450(void);
 extern void func_0209e8d0(void (*callback)(void));
 extern int func_020a7440(const void *a, const void *b, u32 size);
 
@@ -92,7 +92,7 @@ BOOL func_0201cfe0(void);
 int func_0201cff8(void);
 void func_0201d07c(void);
 
-void func_0201c99c(void) {
+void func_0201c99c(BOOL ok) {
     data_020c5db0 = 1;
 }
 
@@ -234,9 +234,9 @@ void func_0201ce94(void) {
     }
 }
 
-void func_0201cf54(int aid, u16 *data, int size) {
+void func_0201cf54(u16 aid, void *data, u16 size) {
     if (data == 0) return;
-    func_0201cab4(data, size, (data[0] >> 8) == 0xff ? TRUE : FALSE);
+    func_0201cab4(data, size, (*(u16 *)data >> 8) == 0xff ? TRUE : FALSE);
 }
 
 BOOL func_0201cf88(void) {
@@ -262,9 +262,8 @@ int func_0201cff8(void) {
 }
 
 int func_0201d014(void) {
-    int connected = func_0201cf88();
-    if (connected == 0) return 0;
-    return func_0209e450(connected);
+    if (!func_0201cf88()) return 0;
+    return func_0209e450();
 }
 
 int func_0201d030(void) {
@@ -320,7 +319,7 @@ void func_0201d134(void) {
 
 void func_0201d150(void) {
     int i;
-    int channel;
+    u16 channel;
 
     switch (func_0202046c()) {
     case 0:
@@ -387,7 +386,7 @@ void func_0201d384(void) {
 
 void func_0201d398(void) {
     data_020c5db0 = 1;
-    func_02020814(&data_020c5db0);
+    func_02020814();
     func_0209e8d0(func_0201c9b0);
     func_02020b24(func_0201cf54);
     func_0200583c(func_0201ce94);

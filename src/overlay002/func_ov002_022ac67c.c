@@ -19,12 +19,12 @@ extern void func_02001d0c(Font *font, int a, int b);
 extern int func_02001e5c(Font *font);
 extern void func_02005188(Font *font, const char *text, void *dst, int x, int y, int size);
 extern int func_0202b100(int id);
-extern int func_0202b8a8(int id);
+extern unsigned int func_0202b8a8(int id);
 extern int func_0202b8f0(int id);
 extern int func_0202b920(int id);
 extern int func_0202e234(int id);
 extern void func_02094504(int value, void *dst, int size);
-extern int func_ov002_021afbc4(void);
+extern void *func_ov002_021afbc4(void);
 extern int func_ov002_022abf88(CardList *list, int index);
 extern void func_ov002_022ac610(u8 *dst, int x, int width, u8 *src);
 
@@ -37,12 +37,12 @@ void func_ov002_022ac67c(CardList *list) {
     Tile *dst, *icons, *digits;
     char text[8];
 
-    if (func_ov002_021afbc4() > 6) count = 6;
-    else count = func_ov002_021afbc4();
+    if ((int)func_ov002_021afbc4() > 6) count = 6;
+    else count = (int)func_ov002_021afbc4();
     func_02001d0c(&data_02102c90, 4, 2);
 
     i = 0;
-    if (count <= 0) return;
+    if (count <= 0) return;     /* this and do-while: a for loop does not match */
     dst = charBlock(3) + 122;
     icons = charBlock(4) + 58;
     digits = charBlock(4) + 62;
@@ -53,11 +53,11 @@ void func_ov002_022ac67c(CardList *list) {
         case 1:
         case 5: {
             int length;
-            void *row;
-            int name = func_0202b100(id);
+            void *row;       /* dst itself in the calls does not match */
+            const int *name = (const int *)func_0202b100(id);
 
             func_02094504(0, dst, 8 * sizeof(Tile));
-            *(int *)text = *(int *)name;
+            *(int *)text = *name;   /* the first four characters */
             row = dst;
             /* shorten the name until it fits */
             for (length = 4; length >= 1; length--) {
@@ -95,7 +95,7 @@ void func_ov002_022ac67c(CardList *list) {
                 }
                 digit = (u8 *)digits;
                 do {
-                    func_ov002_022ac610(dst->pixels, x, 6, digit + value % 10 * (int)sizeof(Tile));
+                    func_ov002_022ac610(dst->pixels, x, 6, digit + value % 10 * sizeof(Tile));
                     x -= 6;
                     value /= 10;
                 } while (value != 0);

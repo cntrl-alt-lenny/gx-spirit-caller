@@ -1,9 +1,11 @@
+typedef struct CardView CardView;
+
 extern char data_ov002_022cf1ac[];
 extern int func_0202e234(int id);
-extern int func_ov002_022bddf0(int id);
+extern CardView *func_ov002_022bddf0(int id);
 
-int func_ov002_022b9420(int unused, int id, int arg2, int player, int stackArg) {
-    int result;
+CardView *func_ov002_022b9420(void *unused, int id, int arg2, int player, int stackArg) {
+    CardView *result;
 
     if (func_0202e234(id) == 0 && player >= 0 && stackArg >= 0) {
         if (!((*(unsigned int *)(data_ov002_022cf1ac + (player & 1) * 0x868 + stackArg * 20) >> 10) & 1)) {

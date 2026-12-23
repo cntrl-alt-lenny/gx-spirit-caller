@@ -24,11 +24,11 @@ typedef struct {
     int speed;              /* angle units per frame, 12 fraction bits */
 } Needle;
 
+/* One object, but the original only matches when it is declared as an array. */
 extern View data_ov011_021d4000[];
 extern Needle data_ov011_021d403c;
 extern const short data_020bef80[];     /* sine and cosine pairs */
 
-/* The callee ignores the matrix, but every call here passes one. */
 extern void func_ov011_021cbb64(int cell, int palette, int a2, int priority, Point *pos, int flags, int *matrix);
 extern char *func_0201e8c4(int a0, int a1, int scaleX, int scaleY, int angle, int *matrix);
 
@@ -46,7 +46,7 @@ void func_ov011_021cbf28(void) {
     pos.x -= data_ov011_021d4000->origin.x;
     pos.y -= data_ov011_021d4000->origin.y;
     func_ov011_021cbb64(mode, -1, 2, 26, &pos, 0, 0);
-    if (mode - 1 > 1) return;
+    if (mode - 1 > 1) return;     /* only modes 1 and 2; two comparisons do not match */
 
     diff = needle->wanted - needle->angle;
     speed = needle->speed;

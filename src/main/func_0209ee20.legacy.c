@@ -12,7 +12,7 @@ typedef struct {
 extern int func_0209db88(int count, ...);
 extern Obj_0209ee20_t *func_0209dca8(void);
 extern void func_0209de5c(int a0, void *a1);
-extern int func_0209dd30(int a0, int a1, int a2);
+extern int func_0209dd30(int id, unsigned short count, ...);
 
 int func_0209ee20(void *a0, int a1) {
     Obj_0209ee20_t *obj;

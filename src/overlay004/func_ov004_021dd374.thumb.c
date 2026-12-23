@@ -2,6 +2,7 @@
 #include "ov004_aoss.h"
 /* Hands the networks received to the caller. Names and pass phrases must be
  * printable. */
+/* The networks of data_ov004_02291d30[0]; the original names each one on its own. */
 extern AossWepNetwork data_ov004_02291d38;
 extern AossWepNetwork data_ov004_02291e68;
 extern AossWpaNetwork data_ov004_02291f98;

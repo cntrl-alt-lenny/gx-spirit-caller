@@ -64,7 +64,7 @@ extern int func_ov002_022a6afc(struct Obj *self);
 extern int func_ov002_022a6bdc(char *self);
 extern int func_ov002_022b867c(char *,int,int,int,void *);
 extern int func_ov002_022b88c4(Context *,int,int,int,char *,int,int);
-extern int func_ov002_022b9420(int unused,int id,int arg2,int player,int stackArg);
+extern Detail *func_ov002_022b9420(void *unused,int id,int arg2,int player,int stackArg);
 extern int func_ov002_022b94b8(int arg0,int arg1,int arg2,int arg3,int arg4);
 extern int func_ov002_022bdb88(Slot_ov002_022bdb88 *,int,unsigned int,int *,int *);
 extern int func_ov002_022bc2b4(int value);
@@ -553,7 +553,7 @@ void func_ov002_022b595c(State *self) {
         self->c34=-1;self->c38=-1;self->c3c=0;self->detail=selected;SET(handle,0,0);
     } else if(face) {
         j=card->id;
-        detail=(Detail *)func_ov002_022b9420((int)self,j,1,selected.a,selected.b);
+        detail=func_ov002_022b9420(self,j,1,selected.a,selected.b);
         v=detail->id;
         flags|=1;
         j=func_0202e310(v);
