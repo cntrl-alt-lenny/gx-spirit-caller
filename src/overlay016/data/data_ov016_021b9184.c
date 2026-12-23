@@ -18,7 +18,7 @@
  * 0x021b9198 (the midpoint) is itself 4-aligned, the bundle splits
  * cleanly into two independently both-ends-passing n=2 TUs instead --
  * matching this wave's other two n=4-bundles-that-had-to-split (see
- * data_ov005_021b1a44.c/_1aa8.c and data_ov017_021b80a0.c/_80b4.c).
+ * data_ov005_021b1a44.c/_1aa8.c and gOv017_ClothesButton.c/_80b4.c).
  *
  * Why composition is still required at n=2: each of these 2 symbols is
  * individually a 10-byte .data object (10 % 4 != 0), which alone triggers

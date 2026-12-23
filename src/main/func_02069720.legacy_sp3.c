@@ -1,4 +1,5 @@
 #include "runtime/intrinsics.h"
+#include <runtime/string.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -25,7 +26,6 @@ extern int func_02069c14(Obj *o, u8 *p, int len);
 extern int func_02069de4(obj_02069de4_t *o, unsigned char *p, int len);
 extern void func_0206b258(unsigned char *ctx);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
-extern signed char *func_020a7388(signed char *dst, signed char *src, int n);
 
 int func_02069720(obj_02069720_t *o) {
     int ret = 0;
@@ -70,7 +70,7 @@ int func_02069720(obj_02069720_t *o) {
             func_020a6d54(data_02101d98, data_02101db0, 0, 0x5b4);
         }
         if (o->remain != 0 && o->buf != 0) {
-            func_020a7388((signed char *)o->buf, (signed char *)o->buf + n, o->remain);
+            memmove((signed char *)o->buf, (signed char *)o->buf + n, o->remain);
         }
         if (ret != 0) {
             break;

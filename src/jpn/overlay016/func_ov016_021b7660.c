@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct {
@@ -23,10 +26,6 @@ extern void Task_Invoke(void *);
 extern int func_0201d428(Obj *);
 extern int func_0201e564(Obj *);
 extern char *func_0202c06c(int id);
-extern int func_0208de24(void);
-extern int func_0208e0e4(void);
-extern void func_02094410(int,int,int);
-extern void func_0209445c(int *,int *,unsigned int);
 extern void func_ov016_021b75ac(void);
 extern void func_ov016_021b8234(char *,char *);
 extern void func_ov016_021b8608(void *,void *);
@@ -110,70 +109,70 @@ int func_ov016_021b7660(char *self) {
    case 1: map=0x10f; text=11; tile=0x1ec; break;
    case 2: map=0x1af; text=12; tile=0x1f8; break;
   }
-  p=(u16 *)func_0208e0e4()+map;
+  p=(u16 *)G2_GetBG1ScrPtr()+map;
   func_02001cec(data_02102bb0,6,2);
-  func_02094410(0,func_0208de24()+tile*32,0x180);
+  MIi_CpuClearFast(0,G2_GetBG1CharPtr()+tile*32,0x180);
   str=func_0202c06c(text+0x6c2);
-  func_0200506c(data_02102bb0,str,func_0208de24()+tile*32,2,3,10);
+  func_0200506c(data_02102bb0,str,G2_GetBG1CharPtr()+tile*32,2,3,10);
   n=tile;
   for(row=0;row<2;row++) { for(col=0;col<6;col++) { p[col]=n|0x1000; n++; } p+=32; }
  }
 #define PAL(W) FillMapPal(dst,n,W,2);
 #define MAP(W) FillMap(dst,n,W,2);
  if(data_02104e6c.language == 0) {
-  dst=(u16 *)(func_0208e0e4()+0x4a4);
+  dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x4a4);
   func_02001cec(data_02102bb0,7,2);
-  func_02094410(0,func_0208de24()+0x4e80,0x1c0);
+  MIi_CpuClearFast(0,G2_GetBG1CharPtr()+0x4e80,0x1c0);
   str=func_0202c06c(0x6c6);
-  func_0200506c(data_02102bb0,str,func_0208de24()+0x4e80,4,4,10);
+  func_0200506c(data_02102bb0,str,G2_GetBG1CharPtr()+0x4e80,4,4,10);
   n=0x274;
   PAL(7)
  } else {
-  dst=(u16 *)(func_0208e0e4()+0x49a);
+  dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x49a);
   func_02001cec(data_02102bb0,13,2);
-  func_02094410(0,func_0208de24()+0x4e80,0x340);
+  MIi_CpuClearFast(0,G2_GetBG1CharPtr()+0x4e80,0x340);
   str=func_0202c06c(0x6c6);
-  base=func_0208de24();
+  base=G2_GetBG1CharPtr();
   width=100-func_02005488(func_0202c06c(0x6c6),10);
   func_0200506c(data_02102bb0,str,base+0x4e80,width,4,10);
   n=0x274;
   PAL(13)
  }
- dst=(u16 *)(func_0208e0e4()+0x4b4);
+ dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x4b4);
  n=0x2a8;
  MAP(4)
  if(data_02104e6c.language == 0) {
-  dst=(u16 *)(func_0208e0e4()+0x524);
+  dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x524);
   func_02001cec(data_02102bb0,7,2);
-  func_02094410(0,func_0208de24()+0x51c0,0x1c0);
+  MIi_CpuClearFast(0,G2_GetBG1CharPtr()+0x51c0,0x1c0);
   str=func_0202c06c(0x6c7);
-  func_0200506c(data_02102bb0,str,func_0208de24()+0x51c0,4,4,10);
+  func_0200506c(data_02102bb0,str,G2_GetBG1CharPtr()+0x51c0,4,4,10);
   n=0x28e;
   PAL(7)
  } else {
-  dst=(u16 *)(func_0208e0e4()+0x51a);
+  dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x51a);
   func_02001cec(data_02102bb0,13,2);
-  func_02094410(0,func_0208de24()+0x51c0,0x340);
+  MIi_CpuClearFast(0,G2_GetBG1CharPtr()+0x51c0,0x340);
   str=func_0202c06c(0x6c7);
-  base=func_0208de24();
+  base=G2_GetBG1CharPtr();
   width=100-func_02005488(func_0202c06c(0x6c7),10);
   func_0200506c(data_02102bb0,str,base+0x51c0,width,4,10);
   n=0x28e;
   PAL(13)
  }
- dst=(u16 *)(func_0208e0e4()+0x534);
+ dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x534);
  n=0x2b0;
  MAP(4)
- func_0209445c(data_020b4634,(int *)0x05000000,0x20);
+ MIi_CpuCopyFast(data_020b4634,(int *)0x05000000,0x20);
  func_02001ba8(colors,0x3ff,0);
- func_0209445c((int *)colors,(int *)0x05000020,0x20);
- dst=(u16 *)(func_0208e0e4()+0x160);
+ MIi_CpuCopyFast((int *)colors,(int *)0x05000020,0x20);
+ dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x160);
  n=0x204;
  MAP(16)
- dst=(u16 *)(func_0208e0e4()+0x29a);
+ dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x29a);
  n=0x224;
  MAP(20)
- dst=(u16 *)(func_0208e0e4()+0x3da);
+ dst=(u16 *)((char *)G2_GetBG1ScrPtr()+0x3da);
  n=0x24c;
  MAP(20)
  func_ov016_021b8608(self,entry);

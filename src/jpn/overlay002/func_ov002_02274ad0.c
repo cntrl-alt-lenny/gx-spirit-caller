@@ -1,3 +1,4 @@
+#include "../game/ov002_duel.h"
 #include "../game/ov002_selection.h"
 
 extern struct { u32 phase:8; u32 mask:8; u32 rest:16; } data_ov002_022cd238;
@@ -5,11 +6,7 @@ struct Work { char pad[0x494]; int start; u16 cards[128]; char pad2[0x10c]; int 
 extern struct Work data_ov002_022ce1a8;
 extern u16 data_ov002_022ce640[];
 extern int data_ov002_022cd664[];
-struct Duel { char pad[0xcec]; int side; char pad2[0x80]; int player; int a; int b; };
-extern struct Duel data_ov002_022d008c;
-struct Card { u32 id:13; u32 flag:1; u32 spare:8; u32 num:8; u32 rest:2; int other[4]; };
-struct Player { char pad[0x30]; struct Card card[11]; char pad2[0x75c]; };
-extern struct Player data_ov002_022cf08c[];
+
 extern int func_0202ecb0(int id);
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021b939c(int a);
@@ -53,10 +50,10 @@ int func_ov002_02274ad0(void) {
  return 0;
  case 2:
  if(func_ov002_0225930c()) {
- player=data_ov002_022d008c.player;
- slot=data_ov002_022d008c.a+data_ov002_022d008c.b;
+ player=data_ov002_022cf08c.selectedPlayer;
+ slot=data_ov002_022cf08c.selectedArea+data_ov002_022cf08c.selectedIndex;
  card=func_ov002_021b9dec(player,slot);
- value=data_ov002_022cf08c[player & 1].card[slot].num*2+data_ov002_022cf08c[player & 1].card[slot].flag;
+ value=data_ov002_022cf08c.players[player & 1].slots[slot].card.index*2+data_ov002_022cf08c.players[player & 1].slots[slot].card.player;
  for(i=0;i<data_ov002_022ce1a8.count;i++) if(card==data_ov002_022ce1a8.list[i]) data_ov002_022ce1a8.list[i]=0;
  data_ov002_022ce640[(data_ov002_022ce1a8.start+*(volatile u32 *)&data_ov002_022ce1a8.done)&127]=value;
  data_ov002_022ce1a8.done++;
@@ -88,13 +85,13 @@ int func_ov002_02274ad0(void) {
  if(slot<=10) {
  if(func_0202ecb0(data_ov002_022cd220.card)) {
  player=data_ov002_022cd220.player;
- data_ov002_022cd238.mask |= 1<<data_ov002_022cf08c[player & 1].card[slot].flag;
+ data_ov002_022cd238.mask |= 1<<data_ov002_022cf08c.players[player & 1].slots[slot].card.player;
  func_ov002_021de958(player,slot,0,0);
  } else func_ov002_021de4e4(data_ov002_022cd220.player,slot,0);
  }
  if(data_ov002_022ce1a8.done==0) {
  for(i=0;i<2;i++) {
- player=data_ov002_022d008c.side ^ i;
+ player=data_ov002_022cf08c.turnPlayer ^ i;
  if((data_ov002_022cd220.part1>>player)&1) func_ov002_021e277c(player);
  }
  data_ov002_022cd238.phase++;
@@ -103,5 +100,3 @@ int func_ov002_02274ad0(void) {
  }
  return 1;
 }
-
-

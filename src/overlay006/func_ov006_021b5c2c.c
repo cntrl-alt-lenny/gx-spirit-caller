@@ -1,5 +1,5 @@
-extern void Fill32(unsigned int value, void *dest, int size);
-extern void Copy32(void *src, void *dest, int size);
+#include <nitro/mi.h>
+
 extern char data_ov006_0224f448[];
 extern char data_02105a4c[];
 /* Original caller passes base although the current callee C definition takes void. */

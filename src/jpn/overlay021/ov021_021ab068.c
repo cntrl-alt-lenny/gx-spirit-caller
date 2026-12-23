@@ -1,7 +1,6 @@
-/* func_ov021_021ab068: const-return 1.
- *
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov021_core.h"
 
-int func_ov021_021ab068(void) { return 1; }
+/* Called when a frame is drawn; the script player does that work. */
+int Ov021_DrawPairGame(PairGame *game) {
+    return 1;
+}

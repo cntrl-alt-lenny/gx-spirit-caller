@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef struct { unsigned short v[4]; } Palette;
 typedef struct { unsigned short first, last; int pad04, pad08; int *recs; } Seg;
 typedef struct { int *cur; int dir; int active; int fc; int len; int pad14; Seg *seg; } Obj;
@@ -17,11 +19,10 @@ extern void func_ov008_021ab3a4(int, int, int, int, int, int, int, int);
 extern void func_ov008_021abb10(int, int, int, int);
 extern int func_ov008_021b1dbc(void);
 /* The original passes only the object; the second parameter is unused. */
-extern int func_0207e758();
+extern int NNS_G2dResetAnimCtrlState();
 typedef struct { char pad[0xc]; int f_c; } state_0207e910_t;
-extern int func_0207e828(state_0207e910_t *, ...);
+extern int NNS_G2dSetAnimCtrlCurrentFrame(state_0207e910_t *, ...);
 extern int func_0207fc20(void *, ...);
-extern int NNS_G2dTickCellAnimation(void *, int);
 void func_ov008_021abbfc(void) {
     Palette pal = data_ov008_021b2294;
     Entry *entry;
@@ -41,8 +42,8 @@ void func_ov008_021abbfc(void) {
             if (obj->active != 0) {
                 data_ov008_021b2660.timer++;
             } else {
-                func_0207e758(obj);
-                func_0207e828((state_0207e910_t *)obj, 0);
+                NNS_G2dResetAnimCtrlState(obj);
+                NNS_G2dSetAnimCtrlCurrentFrame((state_0207e910_t *)obj, 0);
                 func_0207fc20(obj, 0);
                 obj->active = 1;
                 data_ov008_021b2660.timer = 0;

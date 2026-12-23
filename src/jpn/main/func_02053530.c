@@ -1,10 +1,11 @@
-/* func_02053530: if func_02053614(a0)==3, clear bit2 via
- * func_020535b8(a0, func_0205362c(a0) & ~4). The `&~K` form keeps the orig's
+/* func_02053530: if DWCi_Acc_GetFlag_DataType(a0)==3, clear bit2 via
+ * DWCi_Acc_SetFlags(a0, DWCi_Acc_GetFlags(a0) & ~4). The `&~K` form keeps the orig's
  * `mov r1,r0; bic` (DIRECT, not a temp — inverse of the `|K` form, cf. 02053560). */
-extern int func_02053614(int);
-extern int func_0205362c(int);
-extern void func_020535b8(int, int);
+#include <nitro/dwc_friend.h>
+
+extern int DWCi_Acc_GetFlags(int);
+extern void DWCi_Acc_SetFlags(int, int);
 void func_02053530(int a0){
-    if (func_02053614(a0) == 3)
-        func_020535b8(a0, func_0205362c(a0) & ~4);
+    if (DWCi_Acc_GetFlag_DataType(a0) == 3)
+        DWCi_Acc_SetFlags(a0, DWCi_Acc_GetFlags(a0) & ~4);
 }

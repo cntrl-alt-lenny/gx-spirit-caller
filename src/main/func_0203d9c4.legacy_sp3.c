@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct game_0203d5b0_t game_0203d5b0_t;
 typedef struct out_0203d5b0_t out_0203d5b0_t;
 typedef struct {
@@ -30,7 +32,6 @@ typedef struct {
 } game_t;
 extern int func_0203d5b0(game_0203d5b0_t *g, int kind, out_0203d5b0_t *out);
 extern unsigned char func_0203d6e0(game_t *g);
-extern void func_020945f4(void *dst, int value, unsigned int size);
 static inline int flag(entry_t *e) {
     int bit = (e->flags >> 4) & 1;
     return bit;
@@ -38,7 +39,7 @@ static inline int flag(entry_t *e) {
 int func_0203d9c4(game_t *g) {
     entry_t *e = &g->entries[g->self];
     g->kind = func_0203d6e0(g);
-    func_020945f4(g->buf, 0, 0x52);
+    MI_CpuFill8(g->buf, 0, 0x52);
     if (func_0203d5b0((void *)g, g->kind, (void *)g->buf)) {
         g->mode = 1;
         if (flag(e) == 0) {

@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 
 typedef struct {
@@ -22,12 +24,11 @@ typedef struct {
 } Core;
 
 extern Core data_021a83e0;
-extern void func_02094500(void *dst, int value, u32 size);
 
 void func_0209c270(int command) {
     Request *const p = data_021a83e0.head;
 
-    func_02094500(&p->spec, 0, sizeof(p->spec));
+    MI_CpuFill8(&p->spec, 0, sizeof(p->spec));
     p->command = command;
     p->spec.flags = 0x3f;
     if (command != 0) {

@@ -1,31 +1,15 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 rest : 19;
-    u32 pad2[4];
-} Slot;
-
-typedef struct {
-    char pad0[0x30];
-    Slot slots[5];
-    char pad1[0x868 - 0x30 - 100];
-} Side;
-
-extern Side data_ov002_022cf08c[2];
-extern struct { char pad[0xd94]; u32 cur; } data_ov002_022d008c;
-extern struct { char pad[0xa2]; u16 v; } data_ov002_022d0d8c;
 extern int func_ov002_021c194c(u32 a, u32 b, u32 c);
 extern int func_ov002_021c1c48(u32 a, u32 b, u32 c);
 
 int func_ov002_0226c504(u32 a, int b, int c)
 {
     int i = b + c;
-    if (a != data_ov002_022d008c.cur) return 0;
+    if (a != data_ov002_022cf08c.requestPlayer) return 0;
     if (i > 4) return 0;
-    if (data_ov002_022cf08c[a & 1].slots[i].id == 0) return 0;
+    if (data_ov002_022cf08c.players[a & 1].slots[i].card.id == 0) return 0;
     if (func_ov002_021c194c(a, i, 0x142a) == 0) return 0;
-    if (func_ov002_021c1c48(a, i, a != data_ov002_022d0d8c.v) != 0) return 0;
+    if (func_ov002_021c1c48(a, i, a != data_ov002_022cf08c.requestValues[1]) != 0) return 0;
     return 0x800;
 }

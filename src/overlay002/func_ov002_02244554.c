@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
+
 struct SelfDE04 {
     u16 id;
     u16 side : 1;
@@ -11,8 +11,7 @@ struct Key { u32 id : 13; u32 b : 1; u32 pad : 8; u32 a : 8; u32 rest : 2; };
 struct Node0223def4;
 struct State { char pad[0x5b4]; int state; };
 extern struct State data_ov002_022ce288;
-struct Entry { u16 id : 13; u16 rest : 3; u16 extra; };
-extern struct Entry data_ov002_022d0250[];
+
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021af9d0(int a, int b, int c, int d);
 extern int *func_ov002_021afb74(void);
@@ -43,7 +42,7 @@ int func_ov002_02244554(struct SelfDE04 *self, int arg1) {
         return 0;
     }
     case 3:
-        self->id = data_ov002_022d0250[func_ov002_0223def4((struct Node0223def4 *)self, 0)].id;
+        self->id = data_ov002_022cf16c.records[func_ov002_0223def4((struct Node0223def4 *)self, 0)].id;
         side = func_ov002_02257ca8(self, arg1);
         self->id = 0x1935;
         if (side == 0) return 0;
@@ -53,5 +52,3 @@ int func_ov002_02244554(struct SelfDE04 *self, int arg1) {
         return 1;
     }
 }
-
-

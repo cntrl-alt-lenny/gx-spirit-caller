@@ -17,7 +17,7 @@
  *     mov   r4, r0                         ; cache saved IRQ mask
  *     ldr   r0, [r1, #0x1c]                ; arg0 = data_02104f1c._0x1c
  *     mov   r1, r5                         ; arg1 = p
- *     bl    func_0207d458                  ; worker(_0x1c, p)
+ *     bl    NNS_FndFreeToExpHeap                  ; worker(_0x1c, p)
  *     mov   r0, r4
  *     bl    OS_RestoreIrq                  ; restore_irqs(saved)
  *     ldmia sp!, {r3, r4, r5, pc}
@@ -34,7 +34,7 @@
  *     primitive (writes CPSR.I bit 7). Paired with OS_RestoreIrq
  *     which restores the saved mask — classic enter/exit critical
  *     section pair.
- *   - Between the IRQ bracket, dispatches to func_0207d458 with the
+ *   - Between the IRQ bracket, dispatches to NNS_FndFreeToExpHeap with the
  *     stored "handler" pointer from state offset 0x1c and the
  *     caller's p.
  *
@@ -44,6 +44,9 @@
  * so that survives.
  */
 
+#include <nitro/os_irq.h>
+#include <nnsys/fnd_heap.h>
+
 typedef struct {
     char     _pad_00[0x18];
     int      counter;         /* +0x18 — decremented per call */
@@ -51,9 +54,6 @@ typedef struct {
 } manager_t;
 
 extern manager_t data_02104f1c;
-extern int  OS_DisableIrq(void);            /* enter critical section */
-extern void OS_RestoreIrq(int saved_mask);  /* exit critical section */
-extern void func_0207d458(void *ctx, void *p);
 
 void Task_InvokeLocked(void *p) {
     int saved;
@@ -62,6 +62,6 @@ void Task_InvokeLocked(void *p) {
 
     data_02104f1c.counter--;
     saved = OS_DisableIrq();
-    func_0207d458(data_02104f1c.handler_ctx, p);
+    NNS_FndFreeToExpHeap(data_02104f1c.handler_ctx, p);
     OS_RestoreIrq(saved);
 }

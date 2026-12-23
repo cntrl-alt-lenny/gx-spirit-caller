@@ -1,17 +1,5 @@
-typedef struct {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-} Card;
-typedef struct {
-    char pad0[0x10];
-    unsigned int count;
-} Side;
-typedef struct {
-    unsigned int count;
-    char pad[0x864];
-} Cnt;
-extern Side data_ov002_022cf16c[];
-extern Cnt data_ov002_022cf17c[];
+#include "game/ov002_duel.h"
+
 extern int func_0202e234(int x);
 extern unsigned int func_0202b8a8(int id);
 extern int func_0202de9c(int unused0);
@@ -20,16 +8,14 @@ extern void func_ov002_02253458(int player, int kind, int idx);
 void func_ov002_0224e2b8(int side)
 {
     unsigned int i = 0;
-    Card *p;
-    Side *s;
+    Ov002CardWord *p;
     int k;
     unsigned int id;
-    if (!(i < data_ov002_022cf17c[side & 1].count)) {
+    if (!(i < data_ov002_022cf16c.players[side & 1].deckCount)) {
         return;
     }
     k = 13;
-    s = (Side *)((char *)data_ov002_022cf16c + (side & 1) * 0x868);
-    p = (Card *)((char *)s + 0x260);
+    p = data_ov002_022cf16c.players[side & 1].deck;
     do {
         id = p->id;
         if (func_0202e234(id) != 0 && (int)func_0202b8a8(id) <= 2 && func_0202de9c(id) == 0) {
@@ -39,5 +25,5 @@ void func_ov002_0224e2b8(int side)
         }
         i++;
         p++;
-    } while (i < s->count);
+    } while (i < data_ov002_022cf16c.players[side & 1].deckCount);
 }

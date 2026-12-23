@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 typedef struct {
     unsigned short id;
     unsigned short side:1;
@@ -7,35 +9,16 @@ typedef struct {
     unsigned short value:9;
     unsigned short rest4:1;
 } Card;
-struct Row {
-    unsigned int id:13;
-    unsigned int side:1;
-    unsigned int pad:8;
-    unsigned int value:8;
-    unsigned int rest:2;
-    char padding[16];
-};
-struct Table { char header[0x30]; struct Row rows[100]; char tail[104]; };
-extern struct Table data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
+
 extern int func_ov002_021b8eec(int a0, int a1);
 extern int func_ov002_021c1fa4(Card *card, int side, int slot, int check);
 int func_ov002_021ea1c4(Card *card, int side, int slot) {
-    int off, pos;
     char *base;
     if (slot < 5) {
         if (func_ov002_021b8eec(side, slot) == 0) return 0;
     }
-    pos = slot * 20;
-    off = (side & 1) * 0x868;
-    if (data_ov002_022cf08c[side & 1].rows[slot].id == 0) return 0;
-    if (*(unsigned short *)(data_ov002_022cf0c4 + off + pos) == 0) return 0;
-    if ((data_ov002_022cf08c[side & 1].rows[slot].value * 2 + data_ov002_022cf08c[side & 1].rows[slot].side) == card->value) return 0;
+    if (data_ov002_022cf08c.players[side & 1].slots[slot].card.id == 0) return 0;
+    if (data_ov002_022cf08c.players[side & 1].slots[slot].active == 0) return 0;
+    if ((data_ov002_022cf08c.players[side & 1].slots[slot].card.index * 2 + data_ov002_022cf08c.players[side & 1].slots[slot].card.player) == card->value) return 0;
     return func_ov002_021c1fa4(card, side, slot, 0) != 0;
 }
-
-
-
-
-
-

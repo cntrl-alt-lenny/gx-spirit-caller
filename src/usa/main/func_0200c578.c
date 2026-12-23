@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 typedef struct {
     int w0;
     int w1;
@@ -30,10 +33,6 @@ typedef struct {
 } List_0200c594;
 
 extern List_0200c594 data_02186a08;
-extern void func_0209281c(int a, int b);
-extern void func_0209002c(void);
-extern void func_0208ffb8(int a, int b, int c);
-extern void func_0208ff60(void);
 
 int func_0200c578(void) {
     Obj_0200c594 *o = data_02186a08.objs;
@@ -46,10 +45,10 @@ int func_0200c578(void) {
     for (i = 0; i < data_02186a08.count; i++, o++) {
         if (o->f27c == 0 && o->off == 0 && o->on && o->need && o->armed) {
             r = &o->recs[o->f278];
-            func_0209281c(r->w0, r->w1);
-            func_0209002c();
-            func_0208ffb8(r->w0, r->w2, r->w1);
-            func_0208ff60();
+            DC_FlushRange(r->w0, r->w1);
+            GX_BeginLoadTexPltt();
+            GX_LoadTexPltt(r->w0, r->w2, r->w1);
+            GX_EndLoadTexPltt();
             o->armed = 0;
             return 1;
         }

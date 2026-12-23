@@ -35,8 +35,8 @@ struct Ov000Row { char pad0[12]; unsigned b12 : 8; unsigned : 24; char pad16[28]
 extern struct Ov000Row data_ov000_021c7450[];
 
 /* --- main-arm9 sinks the reachable cohort leans on (extern, already named) -
- * func_0201d4dc (VRAM offset by mode), func_02094410 (VRAM clear), func_0201d460,
- * func_0201eee8 (flush deferred), func_02001e3c (idle query), func_0208bedc,
+ * func_0201d4dc (VRAM offset by mode), MIi_CpuClearFast (VRAM clear), func_0201d460,
+ * func_0201eee8 (flush deferred), func_02001e3c (idle query), VEC_Distance,
  * func_021aa700/_021aa4d8/_021aa7f4 (object helpers), func_021ac6fc, func_021ad384. */
 
 

@@ -1,29 +1,21 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct Node { u16 val; u16 kind:4; u16 rest:12; u16 unused; u16 next; };
-struct Card { unsigned id:13; unsigned rest:19; };
-struct Entry { struct Card card; char pad[4]; u16 h; char pad2[6]; u32 flags; };
-struct Player { char pad[48]; struct Entry cards[5]; char tail[2004]; };
-extern struct Player data_ov002_022cf16c[];
-extern char data_ov002_022cf1a6[];
-extern struct Node data_ov002_022d0650[];
+#include "game/ov002_duel.h"
+
 extern int func_0202e340(int unused0);
 u16 func_ov002_021b39c4(int a, int b, int c) {
- u16 v=*(u16 *)(data_ov002_022cf1a6+(a&1)*0x868+b*20);
+ u16 v=data_ov002_022cf16c.players[a&1].slots[b].chain;
  if(v!=0) {
  do {
-  struct Node *e=&data_ov002_022d0650[v];
+  Ov002Node *e = &data_ov002_022cf16c.nodes[v];
   u16 next=e->next;
   switch(e->kind) {
   case 10: case 11: {
-   int val=e->val;
+   int val=e->pair;
    u8 lo=val;
    u8 hi=val>>8;
-   if(func_0202e340(data_ov002_022cf16c[lo&1].cards[hi].card.id)) {
+   if(func_0202e340(data_ov002_022cf16c.players[lo&1].slots[hi].card.id)) {
     if(c) {
-     u32 fl=data_ov002_022cf16c[lo&1].cards[hi].flags;
-     u32 h=data_ov002_022cf16c[lo&1].cards[hi].h;
+     u32 fl=data_ov002_022cf16c.players[lo&1].slots[hi].flags;
+     u32 h=data_ov002_022cf16c.players[lo&1].slots[hi].active;
      if(!((h & ~((fl>>6)&1)) & ~(((fl>>1)|(fl>>2))&1))) { v=next; continue; }
     }
     return val;

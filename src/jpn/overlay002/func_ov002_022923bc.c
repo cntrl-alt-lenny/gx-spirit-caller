@@ -1,8 +1,6 @@
-extern char data_ov002_022cf08c[];
+#include "../game/ov002_duel.h"
 
 struct Ov002Arg { unsigned short _pad0; unsigned short bit0 : 1; };
-struct Ov002Slot0 { unsigned int id : 13; char _pad[16]; }; /* 0x14 */
-
 extern int func_ov002_0228d84c(int a0, int a1);
 extern int func_ov002_021bbe70(int a0);
 extern int func_ov002_02280870(int a0);
@@ -10,10 +8,8 @@ extern int func_ov002_02280870(int a0);
 int func_ov002_022923bc(struct Ov002Arg *self) {
     int i;
     for (i = 0; i < 5; i++) {
-        struct Ov002Slot0 *p =
-            (struct Ov002Slot0 *)(data_ov002_022cf08c +
-                                  (self->bit0 & 1) * 0x868 + 0x30);
-        if (p[i].id) {
+        Ov002Slot *p = data_ov002_022cf08c.players[self->bit0 & 1].slots;
+        if (p[i].card.id) {
             if (func_ov002_0228d84c(self->bit0, i) != 0)
                 return 1;
         }

@@ -1,9 +1,8 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 struct State { char pad[0x5d4]; u32 count; char gap[4]; u8 rules[34]; };
-struct Duel { char pad[0xcec]; int side; };
 extern struct State data_ov002_022ce1a8;
-extern struct Duel data_ov002_022d008c;
+
 extern int data_ov002_022cd664[];
 extern int func_0202e1e0(int x);
 extern int func_0203141c(int x);
@@ -151,9 +150,9 @@ int func_ov002_022450d0(int side, int card) {
         case 5:
             if (data_ov002_022cd664[side] == 1) return 1;
             switch (card) { case 0x1aa8: case 0x1b22: return 1; }
-            return side != data_ov002_022d008c.side;
+            return side != data_ov002_022cf08c.turnPlayer;
         case 23:
-            if (side != data_ov002_022d008c.side && card == 0x12f3) return 1;
+            if (side != data_ov002_022cf08c.turnPlayer && card == 0x12f3) return 1;
             break;
         case 31:
         case 32:

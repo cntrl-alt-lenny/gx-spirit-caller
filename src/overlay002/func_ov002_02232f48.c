@@ -1,10 +1,9 @@
+#include "game/ov002_duel.h"
+
 typedef struct { unsigned short id; unsigned short side:1; unsigned short rest:15; } Self;
-typedef struct { unsigned int id:13; unsigned int rest:19; } Card;
-typedef struct { char pad[0x418]; Card cards[1]; } Player;
 typedef struct { char pad[0x5a8]; int state; } State;
 extern State data_ov002_022ce288;
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf180[];
+
 extern void func_ov002_021e2b3c(int unused0);
 extern void func_ov002_021e2c5c(int unused0);
 extern int func_ov002_02257704(void *self);
@@ -23,10 +22,10 @@ int func_ov002_02232f48(Self *self) {
         return 0x7f;
     case 0x7f:
         if (func_ov002_021ca698(self->side, 1 - self->side)) {
-            for (i = *(int *)(data_ov002_022cf180 + ((1 - self->side) & 1) * 0x868) - 1; i >= 0; i--) {
-                id = ((Player *)(data_ov002_022cf16c + ((1 - self->side) & 1) * 0x868))->cards[i].id;
+            for (i = data_ov002_022cf16c.players[(1 - self->side) & 1].graveCount - 1; i >= 0; i--) {
+                id = data_ov002_022cf16c.players[(1 - self->side) & 1].grave[i].id;
                 if (func_0202e234(id) && func_0202b878(id) == 7) {
-                    func_ov002_021d8128(1 - self->side, &((Player *)(data_ov002_022cf16c + ((1 - self->side) & 1) * 0x868))->cards[i], 1);
+                    func_ov002_021d8128(1 - self->side, &data_ov002_022cf16c.players[(1 - self->side) & 1].grave[i], 1);
                     return 0x7f;
                 }
             }
@@ -38,4 +37,3 @@ int func_ov002_02232f48(Self *self) {
     }
     return 0;
 }
-

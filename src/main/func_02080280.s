@@ -5,7 +5,7 @@
         .text
         .extern data_020beedc
         .extern func_02080280
-        .extern func_0208147c
+        .extern OBJSizeToShape
         .global func_02080280
         .arm
 func_02080280:
@@ -54,7 +54,7 @@ func_02080280:
     strne r1, [sp, #0x24]
     mov r1, #0x0
     str r1, [sp, #0x28]
-    bl func_0208147c
+    bl OBJSizeToShape
     ldr r1, [sp, #0x10]
     ldr r2, [sp, #0x14]
     mov sl, r1, asr r4

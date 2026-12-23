@@ -6,8 +6,8 @@
  * (Mar) = 59, ... index 12 (Dec) = 334 -- standard non-leap-year
  * cumulative day-of-year offsets; caller separately adds +1 for
  * Mar-Dec of a leap year.
- * Consumer: func_0209bf34 (date-struct validate + days-since-epoch),
- * src/main/func_0209bf34.s:34,36 (_LIT0, `data_021026a4[month]`)
+ * Consumer: RTC_ConvertDateToDay (date-struct validate + days-since-epoch),
+ * src/main/RTC_ConvertDateToDay.s:34,36 (_LIT0, `data_021026a4[month]`)
  * (relocs.txt:17385 from:0x0209bfc0 kind:load to:0x021026a4
  * module:main). A draft of the consumer independently inferred the same
  * shape/semantics but typed it `const int[]`; per section discipline

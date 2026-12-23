@@ -1,5 +1,7 @@
 /* func_0201ef90: request dispatch (ten arguments). r points at four flags;
  * each non-zero flag runs one helper pair, the helpers take (arg, flag). */
+#include <nnsys/g2d_load.h>
+
 typedef struct {
     int f0;
     int f4;
@@ -12,14 +14,11 @@ typedef struct {
     int f4;
 } Out;
 
-extern void NNS_G2dInitImageProxy(int *p);
-extern void NNS_G2dInitImagePaletteProxy(int *p);
 extern int func_0201ed3c(int arg0, int arg1);
 extern int func_0201ed74(int arg0, int arg1);
 extern int func_0201edac(int arg0, int arg1);
 extern int func_0201ede4(int arg0, int arg1);
 extern void func_0201f090(int *p, int a1, int *arr);
-extern void func_0207f610(int a, int b, int c, int *d);
 extern void func_0201ee1c(int *a, int b, int c, int *d, int e);
 extern void Task_InvokeLocked(int h);
 
@@ -40,7 +39,7 @@ void func_0201ef90(int *a0, int *a1, int *a2, int a3, int s0, int s1, Req *r,
     }
     if (r->f8 != 0) {
         h = func_0201edac((int)&x8, r->f8);
-        func_0207f610(x8, a3, s1, t20);
+        NNS_G2dLoadImage1DMapping(x8, a3, s1, t20);
         Task_InvokeLocked(h);
     }
     if (r->fc != 0) {

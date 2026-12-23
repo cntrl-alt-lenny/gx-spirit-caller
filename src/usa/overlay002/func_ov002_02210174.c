@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Obj {
  u16 id;
  u16 side:1; u16 index:5; u16 rest:10;
@@ -8,9 +9,7 @@ struct Obj {
  u16 pade[3];
  unsigned low:9; unsigned side9:1; unsigned middle:1; unsigned side11:1; unsigned high:20;
 };
-struct Slot { unsigned id:13; unsigned bit:1; unsigned pad:8; unsigned val:8; unsigned tail:2; };
-extern char data_ov002_022cf08c[];
-extern int data_ov002_022cf098[];
+
 extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
 extern int func_ov002_021bbdcc(int player);
 extern int func_ov002_021c2e44(int player, int id);
@@ -27,16 +26,16 @@ int func_ov002_02210174(struct Obj *self) {
  case 0x1a5b: case 0x1b04: case 0x1b26:
  result=2; break;
  case 0x1748: case 0x1790: result=3; break;
- case 0x1567: result=2-*(int *)((char *)data_ov002_022cf098+(self->side & 1)*0x868); break;
- case 0x1501: result=5-*(int *)((char *)data_ov002_022cf098+(self->side & 1)*0x868); break;
+ case 0x1567: result=2-data_ov002_022cf08c.players[self->side & 1].handCount; break;
+ case 0x1501: result=5-data_ov002_022cf08c.players[self->side & 1].handCount; break;
  case 0x1776: result=self->fieldc==1?1:2; break;
  case 0x17d6: result=func_ov002_021b3dec(self->side,11,self->id)+1; break;
  case 0x1888: result=func_ov002_021c2e44(self->side,self->id)+1; break;
  case 0x18f9:
- if (*(int *)((char *)data_ov002_022cf098+(self->side & 1)*0x868)==0) {
- struct Slot *slot=(struct Slot *)(data_ov002_022cf08c+(self->side & 1)*0x868+0x30+self->index*20);
+ if (data_ov002_022cf08c.players[self->side & 1].handCount==0) {
+ Ov002CardWord *slot = &data_ov002_022cf08c.players[self->side & 1].slots[self->index].card;
  int count=func_ov002_021bbdcc(self->side);
- if(count==(self->value==slot->val*2+slot->bit)) result=2;
+ if(count==(self->value==slot->index*2+slot->player)) result=2;
  }
  break;
  case 0x1966:
@@ -48,4 +47,3 @@ int func_ov002_02210174(struct Obj *self) {
  }
  return result;
 }
-

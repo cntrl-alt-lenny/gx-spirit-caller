@@ -1,11 +1,11 @@
-; func_02078e04 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; get64bits — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_02078e04
+        .global get64bits
         .arm
-func_02078e04:
+get64bits:
     ldrh r2, [r0]
     ldrh r3, [r0, #-2]
     orr r1, r3, r2, lsl #0x10

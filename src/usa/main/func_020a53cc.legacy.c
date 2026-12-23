@@ -1,11 +1,12 @@
+#include <nitro/wm_state.h>
+
 typedef struct {
     unsigned int unused;
     unsigned short selected;
 } Selection;
-extern int func_0209e404(void);
 
 int func_020a53cc(Selection *p) {
-    int mask = func_0209e404();
+    int mask = WM_GetAllowedChannel();
     unsigned short candidate;
     unsigned short i;
     unsigned short original;

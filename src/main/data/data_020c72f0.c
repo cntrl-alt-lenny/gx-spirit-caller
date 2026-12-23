@@ -2,7 +2,7 @@
  * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
  * against config/eur/arm9/relocs.txt for every relocated word (25/52
  * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_ov021_021ab150.s (ov021, opaque .word literal load)
+ * Reader: src/overlay021/Ov021_DealCards.c: the script of the 3D cards in the credits.
  */
 
 unsigned int data_020c72f0[52] = {

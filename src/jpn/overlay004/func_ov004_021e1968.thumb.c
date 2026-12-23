@@ -9,7 +9,7 @@ u8 *func_ov004_021e1968(u8 *out, int type, const void *data, int size) {
     padded = ((size + 4 + 7) & ~7) - 4;
     item->length = WARP_SWAP16(size);
     out = item->value;
-    func_020a72e0(out, 0, padded);
-    func_020a7274(out, data, size);
+    memset(out, 0, padded);
+    memcpy(out, data, size);
     return out + padded;
 }

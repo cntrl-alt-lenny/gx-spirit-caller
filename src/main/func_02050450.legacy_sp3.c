@@ -5,7 +5,7 @@ extern void *func_02046760(int i);
 extern void func_02050054(int a0, int a1);
 extern void func_02050118(void);
 extern void func_0204c40c(int state);
-extern int func_020acca0(char *s, int end, int base);
+extern int strtoul(char *s, int end, int base);
 /* Thunk source signatures omit forwarded arguments and the 62790 return. */
 extern void func_02062784(void *p, char *msg, int code);
 extern int func_02062790(void *p, void *src);
@@ -35,7 +35,7 @@ void func_02050450(int unused, Obj020624cc *obj, int a, int b, int amount, char 
     base = func_020498f0();
     if (a != WORD((char *)base + BYTE(func_020498f0(),0xd)*4,0x210) ||
         (base = func_020498f0(), b != HALF((char *)base + BYTE(func_020498f0(),0xd)*2,0x290))) {
-        if (*(unsigned char *)text != 0 && (value = func_020acca0(text,0,10), other = func_020498f0(), value == WORD((char *)other + BYTE(func_020498f0(),0xd)*4,0xf4))) {
+        if (*(unsigned char *)text != 0 && (value = strtoul(text,0,10), other = func_020498f0(), value == WORD((char *)other + BYTE(func_020498f0(),0xd)*4,0xf4))) {
                 base = func_020498f0();
                 WORD((char *)base + BYTE(func_020498f0(),0xd)*4,0x210) = a;
                 base = func_020498f0();

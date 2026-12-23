@@ -1,9 +1,8 @@
 #include "ov004_wifi.h"
+#include <nitro/os_irq.h>
 
 extern int func_020a1c48(unsigned int x, unsigned int mode);
-extern void func_020a3840(unsigned int id);
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int state);
+extern void MB_DisconnectChild(unsigned int id);
 
 void func_ov004_021fb3f0(u16 id) {
     int irq;
@@ -19,7 +18,7 @@ void func_ov004_021fb3f0(u16 id) {
         data_ov004_02293c48->status.bootableBmp &= mask;
         data_ov004_02293c48->status.rebootBmp &= mask;
         OS_RestoreIrq(irq);
-        func_020a3840(id);
+        MB_DisconnectChild(id);
     } else {
         irq = OS_DisableIrq();
         data_ov004_02293c48->status.entryBmp &= ~(1 << id);

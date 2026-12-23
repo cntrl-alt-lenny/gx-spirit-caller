@@ -5,11 +5,12 @@
  * func_02005538/func_02004f3c calls. Always returns 1.
  */
 
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 #define K_1CD 0x1cd
 #define FIELD3(x) (((unsigned)((x) << 29)) >> 29)
 
-extern void *func_0208dcb4(void);
-extern void  func_02094410(int a, void *addr, int b);
 extern void  func_02001cec(void *addr, int a, int b);
 extern void  func_02001d48(int x);
 extern char *func_0202c06c(int id);
@@ -27,10 +28,10 @@ int func_ov006_021c6734(char *p) {
     int i, j;
     const int fixedj = 12;
 
-    ctx = func_0208dcb4();
+    ctx = G2S_GetBG3CharPtr();
     slot = p + 0x6c + *(unsigned int *)(p + 0x4c) * 16;
 
-    func_02094410(0, (char *)ctx + 0xc40, 0x4800);
+    MIi_CpuClearFast(0, (char *)ctx + 0xc40, 0x4800);
     func_02001cec(p + 8, 32, 18);
     func_02001d48(FIELD3(*(volatile unsigned int *)&data_02104e6c.field_4));
 

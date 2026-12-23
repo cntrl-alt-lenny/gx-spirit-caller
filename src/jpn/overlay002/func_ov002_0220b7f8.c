@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct F0220b8e8_F2 {
     unsigned short bit0 : 1;
     unsigned short pad  : 5;
@@ -16,13 +18,6 @@ struct F0220b8e8_Self {
     unsigned int hi : 14;
 };
 
-struct F0220b8e8_Slot {
-    unsigned short id : 13;
-    unsigned short rest : 3;
-    unsigned short pad;
-};
-
-extern struct F0220b8e8_Slot data_ov002_022d0170[];
 extern int func_ov002_021bcca0(unsigned int bit0, int key);
 extern int func_0202e274(int id);
 extern int func_02030b30(int id);
@@ -33,7 +28,7 @@ int func_ov002_0220b7f8(struct F0220b8e8_Self *self) {
         return 0;
     }
     if (self->f2.tag6 == 8) {
-        id = data_ov002_022d0170[self->idx].id;
+        id = data_ov002_022cf08c.records[self->idx].id;
         if (self->a != 1 - self->f2.bit0) {
             return 0;
         }

@@ -1,4 +1,7 @@
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
 
 typedef struct Obj { void *handle; int f4; int f8; int fc; short size; short unused; unsigned short kind; char pad[0x10]; } Obj;
 extern void func_02001d68(int arg);
@@ -6,11 +9,6 @@ extern void *func_02006c0c(void *, int, int);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
 extern void Task_Invoke(void *p);
-extern int func_0208de4c(void);
-extern int func_0208e0a0(void);
-extern void *func_0208dd9c(void);
-extern void func_02094504(int, void *, int);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short c2);
 extern int func_0201d760(int arg);
 extern char *func_0202c0c0(int id);
@@ -18,8 +16,6 @@ extern void func_ov004_021d9fc4(int,char *,int);
 extern void func_ov004_021da874(int index);
 extern void func_ov004_021c9fcc(void *rec,int a,int b,int c,int d);
 extern void func_ov000_021abd50(Ov000Curve *p,int start,int base,int type,int a,int b,int c,int hi,int margin);
-extern void Fill32(unsigned int value,void *dest,int size_bytes);
-extern int OS_SPrintf(signed char *buffer,const signed char *format,...);
 extern struct { u32 f0; unsigned mode:3; unsigned rest:29; } data_02104f4c;
 extern signed char data_ov004_0220a1b4[],data_ov004_0220a1c8[],data_ov004_0220a1e0[],data_ov004_0220a1f4[],data_ov004_0220a20c[],data_ov004_0220a22c[],data_ov004_0220a240[];
 extern int data_ov004_02200e00[];
@@ -41,8 +37,8 @@ void func_ov004_021da36c(void) {
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | 3;
     *(volatile u32 *)0x04001018 = 0;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x4408;
-    func_02094504(0,(void *)func_0208de4c(),0x20);
-    func_02094504(0,(void *)func_0208e0a0(),0x1000);
+    MIi_CpuClearFast(0,(void *)G2S_GetBG2CharPtr(),0x20);
+    MIi_CpuClearFast(0,(void *)G2S_GetBG2ScrPtr(),0x1000);
     h=func_02006c0c(data_ov004_0220a1b4,4,0);
     func_0201d47c((Obj *)a);
     addr=(int)data_ov004_0220b500.panelTiles;
@@ -81,7 +77,7 @@ void func_ov004_021da36c(void) {
     *(volatile u16 *)0x0400100e=(*(volatile u16 *)0x0400100e & ~3)|3;
     *(volatile u32 *)0x0400101c=0;
     *(volatile u16 *)0x0400100e=(*(volatile u16 *)0x0400100e & 0x43)|0x604;
-    func_02094504(0,func_0208dd9c(),0x40);
+    MIi_CpuClearFast(0,G2S_GetBG3CharPtr(),0x40);
     h=func_02006c0c(data_ov004_0220a1f4,4,0);
     func_0201d47c((Obj *)b);
     mode=*(u16 *)(b+20);
@@ -105,9 +101,9 @@ void func_ov004_021da36c(void) {
     func_0201e5b8((Obj *)c);
     Task_Invoke(h);
     func_02001bc8(colors,0x7fff,0x3128);
-    func_02094550((int *)colors,(int *)0x05000640,0x20);
+    MIi_CpuCopyFast((int *)colors,(int *)0x05000640,0x20);
     func_02001bc8(colors,0x3860,0x779b);
-    func_02094550((int *)colors,(int *)0x05000660,0x20);
+    MIi_CpuCopyFast((int *)colors,(int *)0x05000660,0x20);
     func_ov004_021da874(0);
     { u32 layers=(*(volatile u32 *)0x04001000 & 0x1f00)>>8; *(volatile u32 *)0x04001000=(*(volatile u32 *)0x04001000 & ~0x1f00) | ((layers | 0xc)<<8); }
     for(i=0;i<4;i++) {
@@ -121,7 +117,7 @@ void func_ov004_021da36c(void) {
     *(int *)(d+8)=0;
     *(u16 *)(d+16)=0x20;
     func_0201e5b8((Obj *)d);
-    func_02094550((int *)func_0201d760((int)h),(int *)self->palette,0x20);
+    MIi_CpuCopyFast((int *)func_0201d760((int)h),(int *)self->palette,0x20);
     Task_Invoke(h);
     func_ov004_021c9fcc(&self->sprites,(int)data_ov004_0220a240,2,0x8480,1);
     Fill32(0,self->drawn,sizeof(self->drawn));

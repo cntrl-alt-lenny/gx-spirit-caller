@@ -2,9 +2,9 @@
  * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
  * cm-data-inference-probe methodology — no .inc oracle
  * exists for this blob). Evidence: 9 unmatched .s consumers
- * (func_02064dfc.s, func_02068a20.s, func_020a7530.s, func_020a85ec.s,
- * func_020a9960.s, func_020a9e58.s, func_020ab130.s, func_020ac46c.s,
- * func_020ac854.s), ~25+ access sites, all `idx*2` / `ldrh`, zero
+ * (func_02064dfc.s, func_02068a20.s, parse_format.s, float2str.s,
+ * func_020a9960.s, __sformatter.s, __strtold.s, __strtoul.s,
+ * __strtoull.s), ~25+ access sites, all `idx*2` / `ldrh`, zero
  * fixed-offset-only reads — a genuine stride-2, 128-record,
  * single-u16-field table. Content is an exact match for the standard
  * 11-class C <ctype.h> bitmask layout (alpha/blank/cntrl/digit/graph/

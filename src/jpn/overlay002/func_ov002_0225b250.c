@@ -1,13 +1,13 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct G { int f0, other, flag; int pad[3]; int active, card, slot; };
 struct S { char pad[0xd2c]; int reset, state; char p1[0x10]; int result; char p2[8]; int ready; char p3[0x10]; int cmd; char p4[0xc]; int x,y; };
-struct B { unsigned unused:13; unsigned bit:1; unsigned rest:8; unsigned index:8; unsigned top:2; };
 extern struct G data_ov002_022cd314;
 extern struct S data_ov002_022d008c;
 extern int data_ov002_022cd664[];
 struct R { char pad[0x1f8]; int flag; char p[8]; int slot; };
 extern struct R data_ov002_022cd444;
-extern char data_ov002_022cf08c[], data_ov002_022d0d8c[];
+
 extern int func_ov002_021ae3a4(int);
 extern int func_ov002_021b2fcc(int,int,int);
 extern int func_ov002_021b34bc(int,int);
@@ -84,8 +84,8 @@ int func_ov002_0225b250(int a) {
                 }
                 if(func_ov002_021bb83c(0x1443)!=0) {
                     t=func_ov002_021babc8(1,10,0x1443);
-                    {struct B *b=(struct B *)(data_ov002_022cf08c+(t&1)*0x868+0xf8);
-                    func_ov002_021df53c(t,10,b->index*2+b->bit);}
+                    {Ov002CardWord *b = &data_ov002_022cf08c.players[t&1].slots[10].card;
+                    func_ov002_021df53c(t,10,b->index*2+b->player);}
                     func_ov002_0226afa4(other,0x139c); S.state=10; return 0;
                 }
                 if(func_ov002_021b3dec(other,11,0x177a)!=0) {
@@ -108,8 +108,8 @@ int func_ov002_0225b250(int a) {
             }
             if(func_ov002_021bb83c(0x1443)!=0) {
                 t=func_ov002_021babc8(1,10,0x1443);
-                {struct B *b=(struct B *)(data_ov002_022cf08c+(t&1)*0x868+0xf8);
-                func_ov002_021df53c(t,10,b->index*2+b->bit);}
+                {Ov002CardWord *b = &data_ov002_022cf08c.players[t&1].slots[10].card;
+                func_ov002_021df53c(t,10,b->index*2+b->player);}
                 func_ov002_0226af44(other,0x139c,G.card); S.state=11; return 0;
             }
             if(func_ov002_021b3dec(other,11,0x177a)!=0) {
@@ -158,12 +158,11 @@ int func_ov002_0225b250(int a) {
         func_ov002_021d46ac((u16)((a?0x8000:0)|0x19),(u16)G.card,(u16)G.slot,(u16)G.other);
         return 1;
     case 10:
-        if(*(u16 *)(data_ov002_022d0d8c+0xb0)!=0) { G.flag=1; S.state=5; return 0; }
+        if(data_ov002_022cf08c.replyValues[0]!=0) { G.flag=1; S.state=5; return 0; }
         func_ov002_0226af44(other,0x139c,G.card); S.state++; return 0;
     case 11:
-        G.slot=(*(u16 *)(data_ov002_022d0d8c+0xb0)>>8)&0xff;
+        G.slot=(data_ov002_022cf08c.replyValues[0]>>8)&0xff;
         S.state=5; return 0;
     }
     return 1;
 }
-

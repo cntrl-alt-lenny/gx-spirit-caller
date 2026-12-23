@@ -23,7 +23,7 @@ extern int data_ov002_022d1400[];
 extern int data_ov002_022d0f2c[];
 extern unsigned int func_02006164(void);
 extern void PlayerTitle_Unlock(int n);
-extern unsigned int func_020117ac(int i);
+extern unsigned int Player_GetNextLevelExp(int i);
 extern void func_0202ba94(int arg0,int arg1);
 extern int func_02034784(void);
 extern int func_02037208(int,int,int,int);
@@ -59,7 +59,7 @@ void func_ov002_022b2048(State *p) {
             p->remaining--;
             (*exp)++;
             if (p->remaining % 8 == 0) func_02037208(64,-1,0,1);
-            if (func_020117ac(*level) <= *exp && *level < 99) {
+            if (Player_GetNextLevelExp(*level) <= *exp && *level < 99) {
                 (*level)++; *exp = 0; p->count++;
                 func_ov002_022a57b8(data_ov002_022d1400,10,0);
             }

@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef signed char s8;
 typedef int s32;
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
@@ -13,7 +15,6 @@ extern int func_0201d428(Obj *o);
 extern int func_0201e564(Desc *o);
 extern void *func_02006bf0(void *entry, int a, int b);
 extern void Task_Invoke(void *p);
-extern s32 OS_SPrintf(s8 *buffer, const s8 *format, ...);
 extern s8 *data_ov002_022ca3d4[];
 extern s8 data_ov002_022cc670[];
 void func_ov002_022ae1a4(void *arr, int idx, int target) {

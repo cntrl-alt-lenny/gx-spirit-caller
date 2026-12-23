@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef int fx32;
 typedef struct { char pad[0xd0]; int f_d0, f_d4, f_d8; } State;
@@ -12,7 +14,6 @@ extern char data_ov002_022d1a9c[], data_ov002_022d1a18[], data_ov002_022d0f34[];
 extern T_ov002_022bdb18 data_ov002_022d281c;
 extern int data_ov002_022d1320[];
 extern char data_ov002_022d1330[],data_ov002_022d1a04[],data_ov002_022d1968[],data_ov002_022d19bc[],data_ov002_022d10dc[];
-extern void Copy32(const void *, void *, unsigned int);
 extern void func_ov002_022b51b4(int *p);
 extern void func_ov002_022b5480(void *p);
 extern void func_ov002_022bda08(T_ov002_022bdb18 *p);

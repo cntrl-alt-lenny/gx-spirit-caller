@@ -1,10 +1,10 @@
+#include "../game/ov002_duel.h"
+
 typedef struct { unsigned int id:13; unsigned int player:1; unsigned int flag:1; unsigned int other:7; unsigned int index:8; unsigned int top:2; } Slot;
 typedef struct { unsigned short player:1; unsigned short kind:5; unsigned short extra:8; unsigned short a:1; unsigned short b:1; } Packed;
-typedef struct { unsigned short id:13; unsigned short rest:3; unsigned short pad; } Entry;
 typedef struct { unsigned short f0,f2,f4,f6; char pad[0x804]; int state; } State;
 extern State data_ov002_022ce870;
-extern Entry data_ov002_022d0170[];
-extern char data_ov002_022cf0cc[];
+
 extern int func_02030538(int a);
 extern int func_ov002_021b0008(int player,int type);
 extern int func_ov002_021b9130(int bit0);
@@ -37,7 +37,7 @@ void func_ov002_021d0100(void) {
         ((Slot *)func_ov002_021c9310(player,kind,extra))->id = id;
         p = func_ov002_021c9310(player,kind,extra);
         index = ((Slot *)func_ov002_021c9310(player,kind,extra))->index * 2 + p->player;
-        data_ov002_022d0170[index].id = (unsigned short)id;
+        data_ov002_022cf08c.records[index].id = (unsigned short)id;
     } else {
         Slot slot = {0};
         slot.id = id;
@@ -45,14 +45,14 @@ void func_ov002_021d0100(void) {
         slot.flag = func_02030538(id);
         slot.index = func_ov002_021b9130(player);
         index = slot.index * 2 + slot.player;
-        data_ov002_022d0170[index].id = (unsigned short)id;
+        data_ov002_022cf08c.records[index].id = (unsigned short)id;
         if (kind < 5) {
             func_ov002_021b9174(player,kind,&slot,packed.b,packed.a);
-            *(unsigned int *)(data_ov002_022cf0cc + (player & 1)*0x868 + kind*0x14) &= ~0x200000;
-            if (func_02030538(id)) *(unsigned int *)(data_ov002_022cf0cc + (player & 1)*0x868 + kind*0x14) |= 0x10;
+            data_ov002_022cf08c.players[player & 1].slots[kind].flags &= ~0x200000;
+            if (func_02030538(id)) data_ov002_022cf08c.players[player & 1].slots[kind].flags |= 0x10;
         } else if (kind <= 10) {
             func_ov002_021b9288(player,kind,&slot,packed.a);
-            *(unsigned int *)(data_ov002_022cf0cc + (player & 1)*0x868 + kind*0x14) &= ~0x100000;
+            data_ov002_022cf08c.players[player & 1].slots[kind].flags &= ~0x100000;
         } else {
             slot.flag = 0;
             switch(kind) {
@@ -66,4 +66,3 @@ void func_ov002_021d0100(void) {
     func_ov002_0229acd0(0x1b,*(unsigned short *)&packed,id,index);
     data_ov002_022ce870.state = 0;
 }
-

@@ -14,19 +14,19 @@ extern State data_021a9770;
 extern Packet data_021a97a0;
 extern u8 data_021a97ae[];
 extern u16 data_021a97a8[];
-extern void func_02094398(int,int,int);
-extern void func_020943b0(int,int,int);
+extern void MIi_CpuClear16(int,int,int);
+extern void MIi_CpuCopy16(int,int,int);
 extern u16 func_020a2b80(void *,int);
-extern int func_020a0698(int,void *,unsigned int,int,unsigned short,unsigned char);
+extern int WM_SetGameInfo(int,void *,unsigned int,int,unsigned short,unsigned char);
 void func_020a2ed8(int a, unsigned short b, unsigned char c) {
  u8 *end=(u8 *)data_021a9770.source+0x358;
  if(data_021a9770.cursor+0x62 <= end) {
   data_021a97a0.size=0x62;
  } else {
   data_021a97a0.size=end-data_021a9770.cursor;
-  func_02094398(0,(int)(data_021a97ae+data_021a97a0.size),0x62-data_021a97a0.size);
+  MIi_CpuClear16(0,(int)(data_021a97ae+data_021a97a0.size),0x62-data_021a97a0.size);
  }
- func_020943b0((int)data_021a9770.cursor,(int)data_021a97ae,data_021a97a0.size);
+ MIi_CpuCopy16((int)data_021a9770.cursor,(int)data_021a97ae,data_021a97a0.size);
  data_021a97a0.index=data_021a9770.index;
  data_021a97a0.count=data_021a9770.count;
  data_021a97a0.flags=data_021a9770.source->flags;
@@ -40,5 +40,5 @@ void func_020a2ed8(int a, unsigned short b, unsigned char c) {
  data_021a9770.index++;
  if(data_021a9770.index<data_021a9770.count) data_021a9770.cursor+=0x62;
  else data_021a9770.state=4;
- func_020a0698(0,&data_021a97a0,0x70,a,b,c|3);
+ WM_SetGameInfo(0,&data_021a97a0,0x70,a,b,c|3);
 }

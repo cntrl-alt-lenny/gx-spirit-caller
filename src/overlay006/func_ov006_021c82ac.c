@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct { unsigned int a,b; char p8[20]; unsigned int low8:8; unsigned int :24; char p20[4]; unsigned int :17; unsigned int mid4:4; unsigned int :11; char tail[12]; } state_t;
 typedef state_t obj_t;
 typedef struct {unsigned int f_0,f_4;} Dims02001e94;
@@ -19,9 +22,6 @@ extern void *func_02006c0c(void *p,int a,int b);
 extern void Task_Invoke(void *p);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
-extern int func_0208de4c(void);
-extern int func_0208e0a0(void);
-extern void func_02094504(int value,int dest,int size);
 extern short func_ov006_021b6f18(char *base,int r,int c,int alt);
 extern int func_ov006_021b9c98(int unused,int key);
 extern int func_ov006_021c8068(int unused0,int kind,int key);
@@ -52,12 +52,12 @@ int func_ov006_021c82ac(Menu *p) {
     unsigned short *reg=(volatile unsigned short *)0x0400100c;
     *reg &= ~3;
     *reg = (*reg & 0x43) | 0x410;
-    func_02094504(0,func_0208e0a0(),0x640);
+    MIi_CpuClearFast(0,G2S_GetBG2ScrPtr(),0x640);
     func_02001d0c((state_t *)p->text,0x20,0x19);
-    func_02001e94((Dims02001e94 *)p->text,(unsigned short *)func_0208e0a0(),p->tile,p->palette);
+    func_02001e94((Dims02001e94 *)p->text,(unsigned short *)G2S_GetBG2ScrPtr(),p->tile,p->palette);
     renderer=data_ov006_0225e138;
-    pixels=func_0208de4c()+(p->tile<<5);
-    func_02094504(0,pixels,0x6400);
+    pixels=G2S_GetBG2CharPtr()+(p->tile<<5);
+    MIi_CpuClearFast(0,pixels,0x6400);
     if(data_02104f4c.mode==0)
         entry=&data_ov006_021ce650[p->kind];
     else

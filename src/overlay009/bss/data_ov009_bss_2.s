@@ -1,15 +1,13 @@
-; Cluster A .bss wave 3 — overlay 009 (brief 120).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 59 .bss symbols, range 0x021adc9c..0x0223dce0.
-; split from the original cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-2).
+; The loaded texts of the game and gOv009_FontBuffer, 0x90000 bytes. The labels inside the buffer
+; are not variables: numbers in main and in other overlays look like addresses.
 
         .bss
 
-        .global data_ov009_021adc9c
-data_ov009_021adc9c:
+        .global gOv009_GameText
+gOv009_GameText:
         .space 0x3c
-        .global data_ov009_021adcd8
-data_ov009_021adcd8:
+        .global gOv009_FontBuffer
+gOv009_FontBuffer:
         .space 0x312a
         .global data_ov009_021b0e02
 data_ov009_021b0e02:

@@ -74,6 +74,15 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/check_baseline_growth.py --base "origin/$BASE_REF"
 
+      - name: No relocation of the original disappears
+        # check_references.py believes relocs.txt, so deleting a line there
+        # hides a flaw. A lost line needs its evidence in
+        # tools/relocs_exceptions.txt. Needs no ROM.
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python tools/check_relocs_kept.py --base "origin/$BASE_REF"
+
   configure-windows:
     # Windows-only smoke gate added with brief 058 / PR #393.
     #

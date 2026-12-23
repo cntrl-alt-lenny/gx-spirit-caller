@@ -5,7 +5,7 @@ void func_ov004_021f8694(const u8 *key) {
     int i;
     int length;
 
-    func_02094500(data_ov004_022939d0->current.data.wepKeys, 0, 0x10);
+    MI_CpuFill8(data_ov004_022939d0->current.data.wepKeys, 0, 0x10);
     length = func_ov004_022004e0(key, 0x20);
     switch (length) {
     case 0:

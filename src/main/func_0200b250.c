@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     int a;
     short h4;
@@ -22,8 +24,6 @@ typedef struct {
     int w18;
     int w1c;
 } Dst_0200b250;
-
-extern void Fill32(int val, void *dst, int size);
 
 int func_0200b250(Dst_0200b250 *dst, Src_0200b250 *src, int base, unsigned int n) {
     unsigned int i;

@@ -1,3 +1,5 @@
+#include <nitro/gx_load.h>
+
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
 typedef struct { void *file; int f4, f8, fc; short f10, f12; unsigned short f14; char tail[0x12]; } Config;
 typedef struct { const char *name; int offset; } Entry;
@@ -9,7 +11,6 @@ extern int func_0201d47c(Obj *o);
 extern void *func_0201d738(void *self);
 extern int func_0201e5b8(Config *);
 extern int func_02034784(void);
-extern void func_0208fd90(void *, int, unsigned int);
 void func_ov002_022b31a4(char *self) {
     Config cfg;
     int count = 11;
@@ -34,7 +35,7 @@ void func_ov002_022b31a4(char *self) {
         file = func_02006c0c(data_ov002_022cca7c, 4, 0);
         if (*(int *)(data_021040ac + 0xb88) == 2) index = 3;
         else index = *(int *)(data_021040ac + 0xb90);
-        func_0208fd90((char *)func_0201d738(file) + index * 0x100, 0x3380, 0x100);
+        GX_LoadOBJ((char *)func_0201d738(file) + index * 0x100, 0x3380, 0x100);
         Task_Invoke(file);
     }
 }

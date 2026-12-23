@@ -1,5 +1,5 @@
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
+
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 typedef struct { unsigned int head, tail, size; unsigned char *buf; } ring_t;
 typedef struct { unsigned char type, wrap; unsigned short length; } header_t;

@@ -1,37 +1,17 @@
-struct Ent {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-};
-
-struct Side {
-    char pad0[0xf8];
-    struct Ent ent;
-    char pad1[0x868 - 0xfc];
-};
+#include "game/ov002_duel.h"
 
 struct Arg {
     unsigned short a;
     unsigned short b : 1;
 };
 
-struct Glob {
-    char pad[0xdc];
-    unsigned int cur;
-};
-
-extern struct Glob data_ov002_022d016c;
-extern struct Side data_ov002_022cf16c[];
-extern unsigned short data_ov002_022cf26c[];
-
 int func_ov002_02292754(struct Arg *arg, int unused1)
 {
-    int off;
     int found;
 
-    if (data_ov002_022d016c.cur != arg->a) {
-        off = (arg->b & 1) * 0x868;
+    if (data_ov002_022cf16c.fieldSpell != arg->a) {
         found = 0;
-        if (((struct Side *)((char *)data_ov002_022cf16c + off))->ent.id != 0 && *(unsigned short *)((char *)data_ov002_022cf26c + off) != 0) {
+        if (data_ov002_022cf16c.players[arg->b & 1].slots[10].card.id != 0 && data_ov002_022cf16c.players[arg->b & 1].slots[10].active != 0) {
             found = 1;
         }
         return found == 0;

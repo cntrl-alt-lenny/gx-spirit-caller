@@ -6,13 +6,13 @@
  *     mov   r1, r0
  *     mov   r0, #0x0
  *     mov   r2, #0x800
- *     bl    func_02094398
+ *     bl    MIi_CpuClear16
  *     ldmia sp!, {r3, pc}
  */
 
 extern int func_ov010_021b2a80(int x);
-extern int func_02094398(int a, int b, int c);
+extern int MIi_CpuClear16(int a, int b, int c);
 
 int func_ov010_021b2cdc(int x) {
-    return func_02094398(0, func_ov010_021b2a80(x), 0x800);
+    return MIi_CpuClear16(0, func_ov010_021b2a80(x), 0x800);
 }

@@ -16,7 +16,7 @@ typedef struct {
 } game_0203e460_t;
 
 extern void func_0203c85c(int a0);
-extern int func_0207bc20(void);
+extern int WCM_EndSearchAsync(void);
 
 int func_0203e460(game_0203e460_t *g, int r) {
     unsigned int i;
@@ -52,7 +52,7 @@ int func_0203e460(game_0203e460_t *g, int r) {
         }
     }
     g->self = i;
-    if (func_0207bc20() != 1) {
+    if (WCM_EndSearchAsync() != 1) {
         g->state = r;
         r = 7;
     }

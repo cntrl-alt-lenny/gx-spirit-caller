@@ -1,7 +1,7 @@
 /* func_0208ae34: generic 3-callback vtable dispatcher. vt->+0x8 (pre)
  * and vt->+0x10 (post) are optional (NULL-checked), each taking
  * (p0,p1,p2,p3,extra-arg); vt->+0x4 (main) is mandatory and takes
- * (p0,p1,p2,vt-self). Finishes with 2 fixed calls to func_02092904. */
+ * (p0,p1,p2,vt-self). Finishes with 2 fixed calls to DC_FlushRange. */
 
 typedef void (*PreFn)(int, int, int, int, void *);
 typedef void (*MainFn)(int, int, int, void *);
@@ -16,7 +16,7 @@ typedef struct {
     void *post_arg; /* +0x14 */
 } VTable;
 
-extern void func_02092904(int a, int b);
+extern void DC_FlushRange(int a, int b);
 
 void func_0208ae34(int param0, int param1, int param2, int param3, VTable *vt)
 {
@@ -28,6 +28,6 @@ void func_0208ae34(int param0, int param1, int param2, int param3, VTable *vt)
     if (vt->post_fn != 0)
         vt->post_fn(param0, param1, param2, param3, vt->post_arg);
 
-    func_02092904(param0, param2);
-    func_02092904(param1, param2);
+    DC_FlushRange(param0, param2);
+    DC_FlushRange(param1, param2);
 }

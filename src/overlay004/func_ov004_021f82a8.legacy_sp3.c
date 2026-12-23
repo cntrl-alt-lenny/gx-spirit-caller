@@ -4,7 +4,7 @@ void func_ov004_021f82a8(const AossSettings *src)
 {
     WifiProfile *s = &data_ov004_02293c30->current;
 
-    func_020945f4(s, 0, 0xef);
+    MI_CpuFill8(s, 0, 0xef);
     func_02094688(src->wep64Keys[0], s->data.aossKeys[0], 5);
     func_02094688(src->wep64Keys[1], s->data.aossKeys[1], 5);
     func_02094688(src->wep64Keys[2], s->data.aossKeys[2], 5);
@@ -18,7 +18,7 @@ void func_ov004_021f82a8(const AossSettings *src)
     s->data.wepMode = 2;
     s->data.wepFormat = 0;
     s->data.status = 1;
-    func_020945f4(s->subnetMask, 0, 4);
+    MI_CpuFill8(s->subnetMask, 0, 4);
     s->autoAddress = 1;
     s->autoDns = 1;
     func_ov004_021f84d8();

@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_0208b0f8
+        .extern MTX_ScaleApply33
         .global MTX_ScaleApply43
         .arm
 MTX_ScaleApply43:
@@ -13,7 +13,7 @@ MTX_ScaleApply43:
     mov r5, r0
     str ip, [sp]
     mov r4, r1
-    bl func_0208b0f8
+    bl MTX_ScaleApply33
     ldr r0, [r5, #0x24]
     str r0, [r4, #0x24]
     ldr r0, [r5, #0x28]

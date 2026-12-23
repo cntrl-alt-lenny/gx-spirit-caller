@@ -1,4 +1,5 @@
 #include "../game/ov020_core.h"
+#include <nitro/std.h>
 
 typedef struct {
     int unk00;
@@ -11,7 +12,6 @@ extern const char *gOv020_QuizFiles[];
 extern const char gOv020_LanguageMark[];        /* "#" */
 extern const char gOv020_LanguageLetters[];     /* "JEGFIS" */
 
-extern char *STD_CopyString(char *dest, const char *src);
 extern char *STD_SearchString(char *string, const char *part);
 
 /* Writes the path of one of the quiz files, with the letter of the current language in place of

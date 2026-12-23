@@ -17,7 +17,7 @@ extern const MapPath data_ov004_02209200;
 extern const char data_ov004_0220a8d4[];
 extern const char data_ov004_0220a8ec[];
 extern void *data_ov004_02293914;
-extern void func_020445c0(ConsoleIdentity *rec);
+extern void DWCi_BM_GetWiFiInfo(ConsoleIdentity *rec);
 
 void func_ov004_021e9f94(void) {
     PalettePath palette = data_ov004_022091e8;
@@ -28,11 +28,11 @@ void func_ov004_021e9f94(void) {
     int i;
     Palette *palettes;
 
-    func_ov004_021e38fc(data_ov004_0220a8d4, func_0208f700);
-    func_ov004_021e38fc(data_ov004_0220a8ec, func_0208fa40);
+    func_ov004_021e38fc(data_ov004_0220a8d4, GX_LoadBG2Char);
+    func_ov004_021e38fc(data_ov004_0220a8ec, GX_LoadBG2Scr);
     data_ov004_02293914 = func_ov004_021fdb14(func_ov004_021e3944(map.name), 0, 4);
     palettes = func_ov004_021fdb14(func_ov004_021e3944(palette.name), 0, 4);
-    func_020445c0(&rec);
+    DWCi_BM_GetWiFiInfo(&rec);
     if (rec.id == 0) {
         src = &palettes[6];
         dst = &palettes[2];
@@ -42,8 +42,8 @@ void func_ov004_021e9f94(void) {
             dst++;
         }
     }
-    func_0209281c(palettes, 0x200);
-    func_0208ff04(palettes, 0, 0x200);
+    DC_FlushRange(palettes, 0x200);
+    GX_LoadBGPltt(palettes, 0, 0x200);
     func_ov004_021fdad8(palettes);
 
     *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & ~3) | 3;

@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_duel.h"
+
 struct Self { u16 f0; u16 side:1; u16 pad2:15; u16 pad4:2; u16 blocked:1; u16 rest:13; };
 struct Node;
 struct node;
@@ -11,10 +11,8 @@ extern int func_ov002_021e286c(int arg0);
 /* The original caller supplies only the two meaningful arguments. */
 extern int func_ov002_021e104c();
 struct State { char pad[0x5a8]; int state, value, flag; };
-struct Row { unsigned pad:13; unsigned side:1; unsigned rest:18; };
 extern struct State data_ov002_022ce288;
-extern char data_ov002_022cf178[];
-extern char data_ov002_022cf16c[];
+
 int func_ov002_0221db5c(struct Self *self) {
     int raw;
     if (self->blocked) return 0;
@@ -23,14 +21,14 @@ int func_ov002_0221db5c(struct Self *self) {
         if (func_ov002_0223df38((struct Node *)self, 0, 0)) {
             raw = func_ov002_0223de94((struct node *)self, 0);
             if (!func_ov002_021de9d4((int)self, (u8)raw, (u8)((u16)raw >> 8))) return 0;
-            data_ov002_022ce288.value = *(int *)(data_ov002_022cf178 + (self->side & 1) * 0x868);
+            data_ov002_022ce288.value = data_ov002_022cf16c.players[self->side & 1].handCount;
             data_ov002_022ce288.flag = 0;
             return 0x7f;
         }
         return 0;
     case 0x7f:
-        if (*(int *)(data_ov002_022cf178 + (self->side & 1) * 0x868)) {
-            if (self->side != ((struct Row *)(data_ov002_022cf16c + (self->side & 1) * 0x868 + 0x120))->side)
+        if (data_ov002_022cf16c.players[self->side & 1].handCount) {
+            if (self->side != data_ov002_022cf16c.players[self->side & 1].hand[0].player)
                 data_ov002_022ce288.flag = 1;
             func_ov002_021d71e0(self->side, 0, 1);
             return 0x7f;

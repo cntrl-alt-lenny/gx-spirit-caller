@@ -1,4 +1,6 @@
 #include "ov004_wifi.h"
+#include <nitro/gx.h>
+#include <nitro/rtc.h>
 
 typedef struct Block Block;
 
@@ -7,15 +9,13 @@ typedef struct Block Block;
 
 extern int data_ov004_022938d4;
 
-extern void func_0208c8a4(void);
+extern void GX_DispOff(void);
 extern u32 func_02093100(void);
-extern u32 func_02093534(void);
-extern int func_0208c8ec(int enable);
+extern u32 OS_IsAlarmAvailable(void);
 extern void func_0208c758();
 extern void FS_Init(u32 default_dma_no);
-extern void func_0209a3b0(void);
-extern void func_0209bbe8(void);
-extern int func_02044888(Block *self);
+extern void TP_Init(void);
+extern int DWC_BM_Init(Block *self);
 
 void func_ov004_021e7ac8(void)
 {
@@ -23,20 +23,20 @@ void func_ov004_021e7ac8(void)
     u16 ime = REG_IME;
 
     REG_IME = 0;
-    func_0208c8a4();
+    GX_DispOff();
     REG_DB_DISPCNT &= ~0x10000;
     if (!func_02093100()) {
         func_02093b08();
     }
-    if (!func_02093534()) {
+    if (!OS_IsAlarmAvailable()) {
         func_02093b08();
     }
-    func_0208c8ec(0);
+    GX_VBlankIntr(0);
     func_0208c758();
     FS_Init(-1);
-    func_0209a3b0();
-    func_0209bbe8();
-    func_0208c8a4();
+    TP_Init();
+    RTC_Init();
+    GX_DispOff();
     REG_DB_DISPCNT &= ~0x10000;
     func_ov004_02200720();
     func_ov004_021ff7b8((void *)data_ov004_022938d4);
@@ -46,6 +46,6 @@ void func_ov004_021e7ac8(void)
     func_ov004_021ffe30();
     func_ov004_021feafc();
     block = func_ov004_021ff740(0x700, 0x20);
-    func_02044888(block);
+    DWC_BM_Init(block);
     func_ov004_021ff6cc(&block);
 }

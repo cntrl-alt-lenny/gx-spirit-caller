@@ -1,3 +1,6 @@
+#include <nitro/fs.h>
+#include <runtime/string.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int a, b; } Pair;
@@ -25,24 +28,19 @@ extern void func_02038544(int flag);
 extern int func_02039790(void *arg, int mode);
 extern void func_0203ab90(int priority);
 extern int func_0207d294(char *self, int newval);
-extern void *func_0207d3f4(unsigned int start, unsigned int len, int arg);
+extern void *NNS_FndCreateExpHeapEx(unsigned int start, unsigned int len, int arg);
 extern int func_0207d960(char *self);
-extern void func_02087118(int n);
-extern void func_02087174(void);
+extern void NNS_SndSetMonoFlag(int n);
+extern void NNS_SndInit(void);
 extern void func_02088cf0(int prio);
-extern void func_020895e4(Manager *self, const char *name, int a, int b);
-extern void *func_02089850(char *ptr, int size);
+extern void NNS_SndArcInit(Manager *self, const char *name, int a, int b);
+extern void *NNS_SndHeapCreate(char *ptr, int size);
 extern void func_0208c758(void);
 extern int func_02097d24(void *self, int a1);
-extern int func_02097e1c(void *file, void *dst, int length);
-extern int func_02097efc(int *self);
-extern int func_02097f94(Obj_t *self, Pair p);
-extern int func_02098068(Pair *out, const char *name);
-extern void func_02098294(Obj_t *obj);
+extern int FS_OpenFileFast(Obj_t *self, Pair p);
+extern int FS_ConvertPathToFileID(Pair *out, const char *name);
 extern void *func_02098374(void);
 extern int func_020aace8(const char *s);
-extern char *func_020aad04(char *dst, const char *src);
-extern char *func_020aae1c(char *dst, const char *src);
 
 int func_02034d08(char *name, char *base, int size, int priority, int arg) {
     Obj_t file;
@@ -73,20 +71,20 @@ int func_02034d08(char *name, char *base, int size, int priority, int arg) {
     original = base;
     if (data_0219b200.f12 & 0x8000) return 1;
     func_0208c758();
-    func_02087174();
-    func_02087118(0);
+    NNS_SndInit();
+    NNS_SndSetMonoFlag(0);
     data_0219b200.f38 = func_02098374();
     data_020fe3a0[1] = priority;
-    func_020aad04(data_020bea98, name);
-    func_020aad04(data_020beaf8, name);
-    func_020aad04(data_020beac8, name);
-    func_02098294(&file);
+    strcpy(data_020bea98, name);
+    strcpy(data_020beaf8, name);
+    strcpy(data_020beac8, name);
+    FS_InitFile(&file);
     if (!func_02097d24(&file, (int)name)) return 0;
     if ((u32)func_020aace8(name) >= 0x20) return 0;
-    func_020aae1c(data_020beac8, data_020fe3a8);
-    func_020aae1c(data_020beaf8, data_020fe3bc);
-    func_020aae1c(data_020bea98, data_020fe3d0);
-    if (!func_02098068(&pair,data_020bea98)) return 0;
+    strcat(data_020beac8, data_020fe3a8);
+    strcat(data_020beaf8, data_020fe3bc);
+    strcat(data_020bea98, data_020fe3d0);
+    if (!FS_ConvertPathToFileID(&pair,data_020bea98)) return 0;
     data_0219b200.f18 = base;
     func_02038544(1);
     func_02037918((int)base, 0x600, arg);
@@ -96,11 +94,11 @@ int func_02034d08(char *name, char *base, int size, int priority, int arg) {
     end = base + 0xc00;
     size = data_0219b200.f44 - ((u32)end - (u32)base);
     data_0219cf8c = stack;
-    func_02098294(&file);
+    FS_InitFile(&file);
     data_0219b200.f1c = base + 0xc00;
-    if (!func_02098068(&pair,data_020beaf8)) return 0;
-    if (!func_02097f94(&file, pair)) return 0;
-    if (func_02097e1c(&file, base + 0xc00, 0x14) != 0x14) return 0;
+    if (!FS_ConvertPathToFileID(&pair,data_020beaf8)) return 0;
+    if (!FS_OpenFileFast(&file, pair)) return 0;
+    if (FS_ReadFile(&file, base + 0xc00, 0x14) != 0x14) return 0;
     if (*(u32 *)(base + 0xc00) != 0x130) return 0;
     header = (Header *)(base + 0xc00);
     count = *(u32 *)(base + 0xc04);
@@ -110,38 +108,38 @@ int func_02034d08(char *name, char *base, int size, int priority, int arg) {
     data_0219b200.f3c = (char *)header + *(u32 *)(base + 0xc0c);
     data_0219b200.f34 = data_0219b200.f3c + *(u32 *)(base + 0xc10);
     if ((u32)size < count) return 0;
-    if (count != func_02097e1c(&file, header, count)) return 0;
-    func_02097efc((int *)&file);
+    if (count != FS_ReadFile(&file, header, count)) return 0;
+    FS_CloseFile((int *)&file);
     base = (char *)(((u32)(base + 0xc00 + count) + 3) & ~3);
     data_0219b200.f4c = base;
     available = data_0219b200.f44 - ((u32)base - start);
-    func_02098294(&file);
-    if (!func_02098068(&pair,data_020beac8)) {
+    FS_InitFile(&file);
+    if (!FS_ConvertPathToFileID(&pair,data_020beac8)) {
         size = 0;
         data_0219b200.f28 = 0;
         data_0219b200.f4c = 0;
     } else {
-        if (!func_02097f94(&file, pair)) return 0;
-        if (func_02097e1c(&file, base, 4) != 4) return 0;
+        if (!FS_OpenFileFast(&file, pair)) return 0;
+        if (FS_ReadFile(&file, base, 4) != 4) return 0;
         size = *(u32 *)data_0219b200.f4c;
         data_0219b200.f28 = size;
         if (available < (u32)size) return 0;
-        if (size != func_02097e1c(&file, data_0219b200.f4c, size)) return 0;
-        func_02097efc((int *)&file);
+        if (size != FS_ReadFile(&file, data_0219b200.f4c, size)) return 0;
+        FS_CloseFile((int *)&file);
     }
     end = (char *)(((u32)(base + size) + 0x1f) & ~0x1f);
     data_0219b200.f58 = 0;
     if (reserve) data_0219b200.f58 = end;
     base = end + reserve;
-    pool = func_02089850(base, data_0219b200.f44 - ((u32)end - start) - reserve);
+    pool = NNS_SndHeapCreate(base, data_0219b200.f44 - ((u32)end - start) - reserve);
     if (!pool) return 0;
     if (func_02039790(data_020bea98, (int)(u32)data_020beac8) < 0) return 0;
-    func_020895e4(&data_0219b320, data_020bea98, (int)pool, 0);
+    NNS_SndArcInit(&data_0219b320, data_020bea98, (int)pool, 0);
     func_0203ab90(priority);
     end = base + func_0207d960(*(char **)pool);
     end = (char *)(((u32)end + 0x1f) & ~0x1f);
     data_0219b200.f40 = data_0219b200.f44 - (end - original);
-    data_0219b200.f50 = func_0207d3f4((u32)end, data_0219b200.f40, 0);
+    data_0219b200.f50 = NNS_FndCreateExpHeapEx((u32)end, data_0219b200.f40, 0);
     func_0207d294(data_0219b200.f50, 1);
     data_0219b200.f30 = pool;
     if (data_0219b200.f58) func_02088cf0(priority - 1);

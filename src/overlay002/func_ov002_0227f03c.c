@@ -1,15 +1,10 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Card { u32 id:13; u32 side:1; u32 slot:5; u32 rest:3; u32 kind:8; u32 tail:2; };
-struct Player { int pad[3]; unsigned count; char pad2[272]; struct Card cards[256]; char tail[840]; };
-struct Count { unsigned count; char pad[2148]; };
 struct State { char pad[12]; int count; char pad2[1024]; u16 types[256]; };
-struct Duel { char pad[3308]; int side; char pad2[8]; unsigned phase; };
 extern struct State data_ov002_022cdc78;
 extern struct Card data_ov002_022cdc88[];
-extern struct Player data_ov002_022cf16c[];
-extern struct Count data_ov002_022cf178[];
-extern struct Duel data_ov002_022d016c;
+
 extern struct { char pad[16]; int value; } data_ov002_022cd524;
 extern unsigned int func_0202b8c0(int id);
 extern int func_0202b8f0(int id);
@@ -87,7 +82,7 @@ int func_ov002_0227f03c(int player, int card, int unused) {
   break;
  }
  case 0x12ea: case 0x1366: case 0x137d: {
-  if(data_ov002_022d016c.side==player && data_ov002_022d016c.phase<=3 && func_ov002_021bbf50(1-player)==0) {
+  if(data_ov002_022cf16c.turnPlayer==player && data_ov002_022cf16c.phase<=3 && func_ov002_021bbf50(1-player)==0) {
    if((result=func_ov002_0227edc4(player,0x1388))>=0) return result;
   } break;
  }
@@ -150,9 +145,9 @@ int func_ov002_0227f03c(int player, int card, int unused) {
  case 0x170c: { int found;
   found=0;
   k=0;
-  if(k<data_ov002_022cf178[player&1].count) do {
-   if(func_0202b8c0(data_ov002_022cf16c[player&1].cards[k].id)==6) {found=1;break;}
-  } while(++k<data_ov002_022cf16c[player&1].count);
+  if(k<data_ov002_022cf16c.players[player&1].handCount) do {
+   if(func_0202b8c0(data_ov002_022cf16c.players[player&1].hand[k].id)==6) {found=1;break;}
+  } while(++k<data_ov002_022cf16c.players[player&1].handCount);
   if(!found) for(k=0;k<count;k++) if(func_0202b8c0(data_ov002_022cdc88[k].id)==6) return k;
   break;
  }
@@ -220,7 +215,7 @@ int func_ov002_0227f03c(int player, int card, int unused) {
  }
  case 0x1333: case 0x1335: case 0x133c: case 0x133e: case 0x133f: case 0x1342:
  case 0x152f: case 0x17e5: case 0x17e6: case 0x18f4: case 0x1939: {
-  if(data_ov002_022d016c.side!=player) {
+  if(data_ov002_022cf16c.turnPlayer!=player) {
    found=0;
    for(k=0;k<5;k++) if(func_ov002_021be2d8(1-player,k,1)) found++;
    if(found==0) {
@@ -267,7 +262,7 @@ int func_ov002_0227f03c(int player, int card, int unused) {
  }
  case 0x14d0: case 0x14d2: case 0x1845: case 0x18f7: case 0x1a10: case 0x1a80: {
   if((result=func_ov002_0227edc4(player,0x18f6))>=0) return result;
-  if(data_ov002_022cf178[player&1].count+func_ov002_021bbeac(player)<=1u) {
+  if(data_ov002_022cf16c.players[player&1].handCount+func_ov002_021bbeac(player)<=1u) {
    if((result=func_ov002_0227e784(0x18f9))>=0) return result;
   }
   if(func_ov002_021c3008(player,0x197f)) {

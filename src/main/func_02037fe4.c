@@ -24,7 +24,7 @@ typedef struct {
 extern info_02037fe4_t data_0219b2e0;
 extern ent_02037fe4_t *func_02037b58(int id);
 extern void func_0203c5a4(void *outer, int target, unsigned short frames);
-extern void func_02087528(void *self, int arg);
+extern void NNS_SndWaveOutSetPan(void *self, int arg);
 extern void func_02087da4(void **pp, int mask, int value);
 
 int func_02037fe4(int id, int volume, unsigned short frames) {
@@ -43,7 +43,7 @@ int func_02037fe4(int id, int volume, unsigned short frames) {
         func_0203c5a4(e->handle, volume, frames);
         break;
     case 5:
-        func_02087528(e->handle, volume);
+        NNS_SndWaveOutSetPan(e->handle, volume);
         break;
     default:
         if (data_0219b2e0.table[(unsigned short)e->id].attr & 0x40) {

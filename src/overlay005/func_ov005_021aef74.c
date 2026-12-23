@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned int a, b;
     unsigned char _pad8[0x14];
@@ -9,8 +12,6 @@ typedef struct { unsigned int unk; unsigned int mode:3; unsigned int rest:29; } 
 typedef struct { char pad[8]; unsigned int type; char pad2[0x3c]; signed char text[0x20]; } State;
 extern state_t data_02102c90;
 extern GlobalState data_02104f4c;
-extern int func_0208de4c(void);
-extern void func_02094504(int value, void *dest, int size);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
 static inline int small(State *p) {
@@ -19,10 +20,10 @@ static inline int small(State *p) {
     return r;
 }
 void func_ov005_021aef74(State *p) {
-    int buffer=func_0208de4c();
+    int buffer=G2S_GetBG2CharPtr();
     unsigned short x=small(p) ? 12 : 0;
     int i;
-    func_02094504(0, (void *)(buffer+0x40), 0x4c0);
+    MIi_CpuClearFast(0, (void *)(buffer+0x40), 0x4c0);
     func_02001d0c(&data_02102c90, 0x13, 2);
     if(data_02104f4c.mode != 0) {
         for(i=0; i<(small(p) ? 10 : 12)*2; i++) {

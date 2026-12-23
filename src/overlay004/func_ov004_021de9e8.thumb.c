@@ -7,7 +7,7 @@ int func_ov004_021de9e8(WMBssDesc *desc, void *wepKey, u32 mode) {
     if (wepKey != 0) {
         func_02094688(wepKey, data_ov004_02292564, 0x50);
     } else {
-        func_020945f4(data_ov004_02292564, 0, 0x50);
+        MI_CpuFill8(data_ov004_02292564, 0, 0x50);
     }
     Copy32(desc, data_ov004_02292560, sizeof(*desc));
     if (func_ov004_021dece4() == 1) {
@@ -16,7 +16,7 @@ int func_ov004_021de9e8(WMBssDesc *desc, void *wepKey, u32 mode) {
         return 1;
     }
     if (data_ov004_02292558 == 3) {
-        if (func_0207b9c0(data_ov004_02292560, data_ov004_02292564, data_ov004_0229254c) == 3) {
+        if (WCM_ConnectAsync(data_ov004_02292560, data_ov004_02292564, data_ov004_0229254c) == 3) {
             data_ov004_02292558 = 8;
             OS_RestoreIrq(irq);
             return 1;

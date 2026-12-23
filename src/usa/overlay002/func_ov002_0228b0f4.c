@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 typedef struct {
     char _pad0[2];
     unsigned short b0 : 1;
@@ -8,12 +10,6 @@ typedef struct {
     char _pad2[4];
     unsigned short f_c;
 } Ov002Self_0228b204;
-
-extern char data_ov002_022cf08c[];
-
-typedef struct {
-    unsigned int id : 13;
-} Ov002Slot_0228b204;
 
 extern int func_ov002_0223dda4(Ov002Self_0228b204 *self, int idx);
 extern int func_ov002_021b38e4(int player, int idx, int zero);
@@ -59,7 +55,7 @@ int func_ov002_0228b0f4(Ov002Self_0228b204 *self, Ov002Self_0228b204 *arg1) {
         }
     }
 
-    id = ((Ov002Slot_0228b204 *)(data_ov002_022cf08c + (self->b0 & 1) * 0x868 + idx * 0x14 + 0x30))->id;
+    id = data_ov002_022cf08c.players[self->b0 & 1].slots[idx].card.id;
 
     if (!func_0202e2ec(id)) {
         goto end0;

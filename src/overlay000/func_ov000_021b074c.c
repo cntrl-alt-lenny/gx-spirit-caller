@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef enum {
@@ -37,14 +39,12 @@ extern char data_ov000_021c7840[], data_ov000_021c7a40[];
 extern void Task_Invoke(void *p);
 extern void Task_InvokeLocked(void *p);
 extern void *Task_PostLocked(int size, int align, int flags);
-extern void Copy32(void *src, void *dst, unsigned int size);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
 extern void *func_02006c0c(void *, int, int);
 extern int func_0201d4b4(int sel);
 extern int func_0201d530(int sel);
 extern char *func_0201d620(void *self, unsigned int tag);
-extern void func_02094504(unsigned value, int dest, unsigned size);
 extern void func_ov000_021ab4bc(int idx, int val);
 extern void func_ov000_021ab4ec(int idx, int val);
 extern void func_ov000_021af780(void);
@@ -89,8 +89,8 @@ void func_ov000_021b074c(int a, int b, int c) {
     s->kind = s->type;
     func_ov000_021b11ac(a, b, c, 0, buffer);
     BG0 = (BG0 & 0x43) | 0x680 | (base0 << 2) | 0x2000;
-    func_02094504(0, func_0201d4b4(5) + 0x800, 0x800);
-    func_02094504(0, func_0201d530(5), 0x20);
+    MIi_CpuClearFast(0, func_0201d4b4(5) + 0x800, 0x800);
+    MIi_CpuClearFast(0, func_0201d530(5), 0x20);
     func_0201d47c(&o);
     o.resource = func_02006c0c(buffer, 4, 0);
     o.f14 = 5;
@@ -115,7 +115,7 @@ void func_ov000_021b074c(int a, int b, int c) {
     case 4:
         BG1 = (BG1 & 0x43) | 0x780 | (base1 << 2) | 0x2000;
         func_ov000_021b11ac(a, b, c, s->type, buffer);
-        func_02094504(0, func_0201d4b4(6), 0x800);
+        MIi_CpuClearFast(0, func_0201d4b4(6), 0x800);
         func_0201d47c(&o);
         o.resource = func_02006c0c(buffer, 4, 0);
         o.f14 = 6;

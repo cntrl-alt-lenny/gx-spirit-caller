@@ -1,8 +1,9 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { u32 attr; u16 tile, pad; } Sprite;
 extern char data_ov002_022d0f7c[];
-extern int func_0207f05c(void *, void *, int);
 extern void func_0208e2f4(u16 *ptr, int a, int brightness);
 void func_ov002_022b4df0(int *p) {
     Sprite s;
@@ -42,7 +43,7 @@ void func_ov002_022b4df0(int *p) {
         for (col=0; col<2; col++) {
             s.tile = (s.tile & ~0x3ff) | ((tile+col*0x180)/32);
             s.attr = (s.attr & 0xfe00ff00) | ((68+col*24 + ((row&1) ? offset : -offset)) & 255) | ((x&511)<<16);
-            func_0207f05c(data_ov002_022d0f7c,&s,1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
         }
     }
     p[26] += 2;

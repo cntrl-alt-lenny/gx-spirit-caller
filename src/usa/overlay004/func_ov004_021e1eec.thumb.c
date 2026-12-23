@@ -17,7 +17,7 @@ int func_ov004_021e1eec(WarpAccessPointList *found, WarpAccessPointList *before,
     u32 j;
     for (i = 0; i < found->count; i++) {
         __builtin__clear(name, sizeof(name));
-        func_020a7274(name, now->name, 0x20);
+        memcpy(name, now->name, 0x20);
         name[now->nameLength] = 0;
         j = 0;
         count = before->count;
@@ -26,8 +26,8 @@ int func_ov004_021e1eec(WarpAccessPointList *found, WarpAccessPointList *before,
             do {
                 if (length == 0 || length > 0x20) break;
                 if (length == 1 && (now->name[0] == 0 || now->name[0] == ' ')) break;
-                if (func_020a734c(name, old->name, func_020aace8(name)) == 0
-                    && func_020a734c(&now->bssid, &old->bssid, 4) == 0
+                if (memcmp(name, old->name, func_020aace8(name)) == 0
+                    && memcmp(&now->bssid, &old->bssid, 4) == 0
                     && now->encrypted != old->encrypted && now->encrypted == 0) {
                     hit = 1;
                     break;
@@ -47,19 +47,19 @@ int func_ov004_021e1eec(WarpAccessPointList *found, WarpAccessPointList *before,
         now = found->entries;
         old = before->entries;
         for (j = 0; j < before->count; j++) {
-            func_020a7274(other, old->name, 0x20);
+            memcpy(other, old->name, 0x20);
             other[old->nameLength] = 0;
-            if (func_020a734c(other, data_ov004_0220a0f0, func_020aace8(data_ov004_0220a0f0)) == 0 && old->encrypted == 0) {
+            if (memcmp(other, data_ov004_0220a0f0, func_020aace8(data_ov004_0220a0f0)) == 0 && old->encrypted == 0) {
                 wasOpen = 1;
                 break;
             }
             old++;
         }
         for (i = 0; i < found->count; i++) {
-            func_020a7274(other, now->name, 0x20);
+            memcpy(other, now->name, 0x20);
             other[now->nameLength] = 0;
             if (func_020aace8(other) == func_020aace8(data_ov004_0220a0f0)
-                && func_020a734c(other, data_ov004_0220a0f0, func_020aace8(data_ov004_0220a0f0)) == 0
+                && memcmp(other, data_ov004_0220a0f0, func_020aace8(data_ov004_0220a0f0)) == 0
                 && now->encrypted == 0) {
                 isOpen = 1;
                 break;

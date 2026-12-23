@@ -1,3 +1,5 @@
+#include <nitro/g2.h>
+
 typedef struct {
     char _pad[0x3c];
     int f_3c;
@@ -7,7 +9,6 @@ typedef struct { int a[20]; } tile_table_t;
 typedef struct { char pad[0x4f6]; unsigned short map[3][32]; } screen_t;
 extern tile_table_t data_ov006_021cb73c;
 extern int func_ov006_021c6e18(state_3c_40_t *p);
-extern int func_0208e038(void);
 int func_ov006_021c6b6c(state_3c_40_t *p)
 {
     tile_table_t table = data_ov006_021cb73c;
@@ -17,14 +18,14 @@ int func_ov006_021c6b6c(state_3c_40_t *p)
         int base = tile * 15 + 0x20a;
         for (y = 0; y < 3; y++) {
             for (x = 0; x < 5; x++) {
-                ((screen_t *)func_0208e038())->map[y][x] = (x + base) | 0x3000;
+                ((screen_t *)G2_GetBG2ScrPtr())->map[y][x] = (x + base) | 0x3000;
             }
             base += 5;
         }
     } else {
         for (y = 0; y < 3; y++) {
             for (x = 0; x < 5; x++) {
-                ((screen_t *)func_0208e038())->map[y][x] = 0x3000;
+                ((screen_t *)G2_GetBG2ScrPtr())->map[y][x] = 0x3000;
             }
         }
     }

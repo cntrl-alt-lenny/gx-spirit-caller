@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 struct Stack {
     void *data;
     int count;
@@ -15,7 +17,6 @@ struct Context {
 extern void Task_InvokeLocked(void *p);
 /* This caller passes a byte size and uses the returned buffer. */
 extern void *Task_PostLocked(int size, int align, int flags);
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
 
 void func_ov000_021b4cdc(struct Context *ctx) {
     if (ctx->indices.data != 0) {

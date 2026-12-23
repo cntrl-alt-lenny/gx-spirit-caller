@@ -9,42 +9,42 @@ typedef struct { char pad[0x880]; int *resource; char pad2[0x800]; int entries[1
  * the State. */
 typedef struct { char pad[0x50]; int duration,timer; char pad2[0x864]; int task874,task878; } Control;
 extern void *data_ov022_021ab8c0[];
-extern int data_ov022_021ac28c, data_ov022_021ac48c, data_ov022_021ab9e4[], data_ov022_021ab9d0[];
-extern int data_ov022_021acb28[], data_ov022_021ac284, data_ov022_021ac288;
-extern const Record data_ov022_021ab804[];
+extern int gOv022_UpperColours, gOv022_LowerColours, gOv022_ImageProxy[], gOv022_PaletteProxy[];
+extern int gOv022_LetterColours[], gOv022_AnimationBank, gOv022_CellBank;
+extern const Record gOv022_Messages[];
 extern Selector data_02104e6c;
-extern State data_ov022_021aba08;
-extern Control data_ov022_021ab9c0;
-extern void func_ov022_021aa460(int, int, int, int);
+extern State gOv022_GameOver;
+extern Control gOv022_Allocator;
+extern void Ov022_LoadBackground(int, int, int, int);
 extern int func_0201ed58(int,int), func_0201ed90(int,int), func_0201ed20(int,int), func_0201ece8(int,int);
-extern void func_0207f528(Hdr1 *, int, int, int *);
-extern void func_0207f428(Hdr2 *, int, int, Out *);
+extern void NNS_G2dLoadImage1DMapping(Hdr1 *, int, int, int *);
+extern void NNS_G2dLoadPalette(Hdr2 *, int, int, Out *);
 extern void Task_Invoke(void *);
 extern void Copy32(void *, void *, int);
 extern int NNS_G2dGetCellDataByIdx(int *, unsigned);
-extern void func_0208c79c(unsigned short *, int);
+extern void GXx_SetMasterBrightness_(unsigned short *, int);
 extern int func_0203737c(int,int,int,int);
-int func_ov022_021aa954(void) {
-    State *state = &data_ov022_021aba08; Hdr1 *a; Hdr2 *b; int h; int i;
-    func_ov022_021aa460(0,0,1,(int)&data_ov022_021ac28c);
-    func_ov022_021aa460(1,5,1,(int)&data_ov022_021ac48c);
+int Ov022_LoadGameOverGraphics(void) {
+    State *state = &gOv022_GameOver; Hdr1 *a; Hdr2 *b; int h; int i;
+    Ov022_LoadBackground(0,0,1,(int)&gOv022_UpperColours);
+    Ov022_LoadBackground(1,5,1,(int)&gOv022_LowerColours);
     h = func_0201ed58((int)&a,(int)data_ov022_021ab8c0[3]);
-    func_0207f528(a,0,1,data_ov022_021ab9e4);
+    NNS_G2dLoadImage1DMapping(a,0,1,gOv022_ImageProxy);
     Task_Invoke((void *)h);
     h = func_0201ed90((int)&b,(int)data_ov022_021ab8c0[4]);
-    func_0207f428(b,0,1,(Out *)data_ov022_021ab9d0);
+    NNS_G2dLoadPalette(b,0,1,(Out *)gOv022_PaletteProxy);
     Task_Invoke((void *)h);
-    Copy32((void *)0x05000200,data_ov022_021acb28,0x20);
-    data_ov022_021ab9c0.task874 = func_0201ed20((int)&data_ov022_021ac284,(int)data_ov022_021ab8c0[5]);
-    data_ov022_021ab9c0.task878 = func_0201ece8((int)&data_ov022_021ac288,(int)data_ov022_021ab8c0[6]);
+    Copy32((void *)0x05000200,gOv022_LetterColours,0x20);
+    gOv022_Allocator.task874 = func_0201ed20((int)&gOv022_AnimationBank,(int)data_ov022_021ab8c0[5]);
+    gOv022_Allocator.task878 = func_0201ece8((int)&gOv022_CellBank,(int)data_ov022_021ab8c0[6]);
     for (i=0;i<13;i++) {
-        int id = data_ov022_021ab804[data_02104e6c.mode].slots[i];
+        int id = gOv022_Messages[data_02104e6c.mode].slots[i];
         if (id != -1) state->entries[i] = NNS_G2dGetCellDataByIdx(state->resource,(unsigned short)id);
     }
-    data_ov022_021ab9c0.duration = 0x14000;
-    data_ov022_021ab9c0.timer = 0x14000;
-    func_0208c79c((unsigned short *)0x0400006c,-16);
-    func_0208c79c((unsigned short *)0x0400106c,-16);
+    gOv022_Allocator.duration = 0x14000;
+    gOv022_Allocator.timer = 0x14000;
+    GXx_SetMasterBrightness_((unsigned short *)0x0400006c,-16);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400106c,-16);
     func_0203737c(0x2e,1,0,-1);
     return 1;
 }

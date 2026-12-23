@@ -1,7 +1,8 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef struct { char pad[0x38]; u16 *tiles; int base; int palette; char pad44[0x34]; int width; int height; } Obj;
-extern void *func_0208e0c4(void);
-extern void func_02094410(int value, void *dest, unsigned int size);
 
 int func_ov006_021c8a68(Obj *obj) {
     int y, col, row;
@@ -11,8 +12,8 @@ int func_ov006_021c8a68(Obj *obj) {
     int rowLast;
     int outX, outY;
     u16 tile;
-    func_02094410(0, func_0208e0c4(), 0x800);
-    *(u16 *)func_0208e0c4() = obj->base | (obj->palette << 12);
+    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x800);
+    *(u16 *)G2S_GetBG1ScrPtr() = obj->base | (obj->palette << 12);
     for (row = 0; row < obj->height; row++) {
         if (row < obj->height - 1) {
             if (row % 2 == 0) { rowFirst = 1; rowLast = 3; }
@@ -38,14 +39,14 @@ int func_ov006_021c8a68(Obj *obj) {
                         if (obj->width == 1 && x == colFirst) tile = ((u16 (*)[24])obj->tiles)[y][1];
                         outX = (col * 5 + 1) / 2 + 1;
                         outX += x - colFirst;
-                        ((u16 (*)[32])func_0208e0c4())[outY][outX] = (obj->base + tile) | (obj->palette << 12);
+                        ((u16 (*)[32])G2S_GetBG1ScrPtr())[outY][outX] = (obj->base + tile) | (obj->palette << 12);
                         if (row == 0 && y == rowFirst) {
                             tile = obj->tiles[x];
-                            ((u16 *)func_0208e0c4())[outX] = (obj->base + tile) | (obj->palette << 12);
+                            ((u16 *)G2S_GetBG1ScrPtr())[outX] = (obj->base + tile) | (obj->palette << 12);
                         }
                         if (col == 0 && x == colFirst) {
                             tile = ((u16 (*)[24])obj->tiles)[y][0];
-                            ((u16 (*)[32])func_0208e0c4())[outY][0] = (obj->base + tile) | (obj->palette << 12);
+                            ((u16 (*)[32])G2S_GetBG1ScrPtr())[outY][0] = (obj->base + tile) | (obj->palette << 12);
                         }
                         x++;
                     } while (x <= colLast);

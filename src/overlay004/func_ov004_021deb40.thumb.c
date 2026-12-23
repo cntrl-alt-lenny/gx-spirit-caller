@@ -4,7 +4,7 @@
 int func_ov004_021deb40(void) {
     int irq = OS_DisableIrq();
     if (data_ov004_02292558 == 5) {
-        if (func_0207be90(0, 0, 0) == 3) {
+        if (WCM_SearchAsync(0, 0, 0) == 3) {
             data_ov004_02292558 = 4;
             OS_RestoreIrq(irq);
             return 1;

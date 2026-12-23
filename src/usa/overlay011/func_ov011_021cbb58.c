@@ -19,7 +19,7 @@ extern Other data_ov011_021d3f20;
 extern Point data_ov011_021d418c;
 extern int func_ov011_021d0be8(Point point,int *slot);
 extern void func_ov011_021d0fbc(int id,int *x,int *y);
-extern int func_0208c584(int y,int x);
+extern int FX_Atan2Idx(int y,int x);
 extern unsigned int func_ov011_021d0f38(int arg0);
 extern unsigned int func_ov011_021d11d8(int i);
 extern void func_ov011_021d116c(int arg0,int arg1);
@@ -41,7 +41,7 @@ void func_ov011_021cbb58(void) {
  distance=func_ov011_021d0be8(data_ov011_021d418c,&slot);
  if(slot!=0) {
   func_ov011_021d0fbc(slot,&x,&y);
-  s->angle=func_0208c584(y-s->y,x-s->x);
+  s->angle=FX_Atan2Idx(y-s->y,x-s->x);
   s->distance=distance>>12;
   s->slot=slot;
   if(func_ov011_021d0f38(slot)==1) {

@@ -1,6 +1,7 @@
+#include <nitro/os_format.h>
+
 typedef struct { int f0, f4, f8, fc; } Req;
 extern void func_0201e7e0();
-extern int OS_SPrintf(signed char *, const signed char *, ...);
 extern void func_ov003_021cd358(char *, int, int, Req *);
 extern int func_ov003_021cce58(int, int);
 extern struct { char pad[0xba8]; unsigned value; char pad2[0x90]; int selector; } data_021040ac;

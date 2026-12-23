@@ -1,18 +1,15 @@
-typedef struct { unsigned int id : 13; unsigned int rest : 19; } Card;
-typedef struct { unsigned int count; char pad[0x864]; } Count;
-typedef struct { char pad0[0x14]; unsigned int count; char pad1[0x400]; Card cards[276]; } Player;
-extern Player data_ov002_022cf08c[];
-extern Count data_ov002_022cf0a0[];
+#include "../game/ov002_duel.h"
+
 extern int func_0202ea74(int id);
 extern void func_ov002_02253370(int player, int kind, int idx);
 
 void func_ov002_0224f73c(int player) {
     unsigned int i = 0;
-    if (data_ov002_022cf0a0[player & 1].count > i) {
+    if (data_ov002_022cf08c.players[player & 1].graveCount > i) {
         do {
-            if (func_0202ea74(data_ov002_022cf08c[player & 1].cards[i].id) != 0)
+            if (func_0202ea74(data_ov002_022cf08c.players[player & 1].grave[i].id) != 0)
                 func_ov002_02253370(player, 14, i);
             i++;
-        } while (i < data_ov002_022cf08c[player & 1].count);
+        } while (i < data_ov002_022cf08c.players[player & 1].graveCount);
     }
 }

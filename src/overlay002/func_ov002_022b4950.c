@@ -1,4 +1,5 @@
-extern int func_0207f05c(void *, const void *, int);
+#include <nnsys/g2d.h>
+
 extern int func_ov002_021ca6f8(int);
 extern char data_ov002_022d0f7c[];
 extern int data_ov002_022cd73c[];
@@ -20,14 +21,14 @@ void func_ov002_022b4950(int *p) {
             x=spread*(1-i*2)+(70+i*100);
             s.attr=(s.attr&0xfe00ff00)|(y&255)|((x&511)<<16);
             s.tile=(s.tile&~1023)|((0x2e80+((p[6]/16)&3)*256)/32);
-            func_0207f05c(data_ov002_022d0f7c,&s,1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
         }
         for(int i=0;i<5;i++) {
             x=88+i*16;
             if(70+spread<x && x<170-spread) {
                 s.attr=(s.attr&0xfe00ff00)|(y&255)|((x&511)<<16);
                 s.tile=(s.tile&~1023)|((0x2980+i*256)/32);
-                func_0207f05c(data_ov002_022d0f7c,&s,1);
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
             }
         }
     }
@@ -39,7 +40,7 @@ void func_ov002_022b4950(int *p) {
         unsigned short old=s.tile;
         x=(0x3d80+x)/32;
         s.tile=(old&~1023)|x;
-        func_0207f05c(data_ov002_022d0f7c,&s,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
     }
     kind=1;
     if(data_021040ac[0xb88/4]!=1 && data_021040ac[0xb88/4]!=2) kind=0;
@@ -51,10 +52,10 @@ void func_ov002_022b4950(int *p) {
             int j=data_021040ac[0xb94/4+i];
             s.attr=(s.attr&0xfe00ff00)|(y&255)|((x&511)<<16);
             s.tile=(s.tile&~1023)|((0x3280+(i*2+(j>i))*64)/32);
-            func_0207f05c(data_ov002_022d0f7c,&s,1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
             s.attr=(s.attr&0xfe00ff00)|(y&255)|(((x+8)&511)<<16);
             s.tile=(s.tile&~1023)|((0x3280+(i*2+(j>(i==0)))*64)/32);
-            func_0207f05c(data_ov002_022d0f7c,&s,1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
         }
     }
     if(p[25]==0 && data_ov002_022cd744[data_ov002_022cd73c[1]]==0 && func_ov002_021ca6f8(data_ov002_022cd73c[1])!=0) {
@@ -62,11 +63,11 @@ void func_ov002_022b4950(int *p) {
         s.attr=(s.attr&0x3fff3fff)|0x80000000;
         s.tile=(s.tile&~1023)|508;
         s.attr=((s.attr&0xfe00ff00)|(unsigned char)x)|0x700000;
-        func_0207f05c(data_ov002_022d0f7c,&s,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
         s.attr=(s.attr&0xfe00ff00)|(unsigned char)x|0xd40000;
-        func_0207f05c(data_ov002_022d0f7c,&s,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
         s.attr=(s.attr&0xfe00ff00)|(unsigned char)x|0xc0000;
-        func_0207f05c(data_ov002_022d0f7c,&s,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
     }
     if(p[7]!=0) return;
 }

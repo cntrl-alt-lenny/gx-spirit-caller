@@ -19,7 +19,7 @@ void func_ov004_021fc604(WMStartParentCallback *callback) {
         }
         if (data_ov004_02293a08->acceptChild) {
             if (!data_ov004_02293a08->acceptChild(callback)) {
-                int result = func_0209e828(0, callback->aid);
+                int result = WM_Disconnect(0, callback->aid);
 
                 if (result != WM_RESULT_OPERATING) {
                     func_ov004_021fc9b0(result);

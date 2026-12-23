@@ -1,14 +1,14 @@
-; func_ov018_021aa8d8 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov018_PulseColours — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov018_021ad780
-        .extern data_ov018_021ad7c8
-        .extern func_ov018_021ad040
-        .global func_ov018_021aa8d8
+        .extern gOv018_Allocator
+        .extern gOv018_Title
+        .extern Ov018_DarkenColours
+        .global Ov018_PulseColours
         .arm
-func_ov018_021aa8d8:
+Ov018_PulseColours:
     stmdb sp!, {r4, lr}
     ldr r1, _LIT0
     ldr ip, _LIT1
@@ -37,8 +37,8 @@ func_ov018_021aa8d8:
     add r0, r3, #0x66
     add r0, r0, #0x900
     orr r2, r2, #0xb
-    bl func_ov018_021ad040
+    bl Ov018_DarkenColours
     ldmia sp!, {r4, pc}
-_LIT0: .word data_ov018_021ad780
+_LIT0: .word gOv018_Allocator
 _LIT1: .word 0x88888889
-_LIT2: .word data_ov018_021ad7c8
+_LIT2: .word gOv018_Title

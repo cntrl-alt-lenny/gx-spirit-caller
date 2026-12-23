@@ -8,13 +8,13 @@
  * unk_0x14=0x00020000.
  *
  * Consumers (both still .s, matching data_02102120.c's own precedent):
- *  - src/main/func_0207df20.s:27 (`ldr r3, _LIT2`, _LIT2 = data_02102138)
+ *  - src/main/NNS_GfdAllocFrmTexVram.s:27 (`ldr r3, _LIT2`, _LIT2 = data_02102138)
  *    -- companion-slot lookup: when the slot being walked has
  *    slot_index==0, this slot is used as its paired companion
  *    (`ldrh r4,[r5,#0x10]; cmp r4,#0x0; beq .L_80; mov r4, r3` at
- *    func_0207df20.s:40-47, r3 holding this LIT). relocs.txt:
+ *    NNS_GfdAllocFrmTexVram.s:40-47, r3 holding this LIT). relocs.txt:
  *    `from:0x0207e098 kind:load to:0x02102138 module:main`.
- *  - src/main/func_0207e0a8.s:16 (`ldr r5, _LIT1`, _LIT1 = data_02102120)
+ *  - src/main/NNS_GfdResetFrmTexVramState.s:16 (`ldr r5, _LIT1`, _LIT1 = data_02102120)
  *    walks all 5 slots via base+0x18*i pointer arithmetic (no separate
  *    reloc per slot; base reloc `from:0x0207e120 kind:load to:0x02102120
  *    module:main`) -- pins the +0x0/+0x4/+0x8/+0xc field roles and

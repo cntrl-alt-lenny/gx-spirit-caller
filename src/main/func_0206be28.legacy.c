@@ -3,16 +3,16 @@
  *
  *     stmdb sp!, {r4, lr}
  *     mov   r4, r1
- *     bl    func_0206bf4c
+ *     bl    SOCLi_GetCtrlPipe
  *     mov   r1, r4
- *     bl    func_0206be64
+ *     bl    SOCLi_ExecCommandPacket
  *     ldmia sp!, {r4, lr}
  *     bx    lr
  */
 
-extern int func_0206bf4c(int a, int b);
-extern int func_0206be64(int a, int b);
+extern int SOCLi_GetCtrlPipe(int a, int b);
+extern int SOCLi_ExecCommandPacket(int a, int b);
 
 int func_0206be28(int a, int b) {
-    return func_0206be64(func_0206bf4c(a, b), b);
+    return SOCLi_ExecCommandPacket(SOCLi_GetCtrlPipe(a, b), b);
 }

@@ -1,4 +1,4 @@
-extern int func_020aaf40(const char *a, const char *b);
+extern int strcmp(const char *a, const char *b);
 
 typedef struct {
     const char *key;
@@ -16,7 +16,7 @@ char *func_02040de8(Table *table, const char *key) {
         if (table->entries[i].key == 0) {
             break;
         }
-        if (func_020aaf40(key, table->entries[i].key) == 0) {
+        if (strcmp(key, table->entries[i].key) == 0) {
             return table->entries[i].value;
         }
     }

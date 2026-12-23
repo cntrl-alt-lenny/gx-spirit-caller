@@ -1,10 +1,9 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct SelfDE04 { u16 id; u16 side:1; u16 rest:15; };
 struct State { char pad[0x5b8]; int state; int counter; };
-struct Request { char pad[0xd44]; u32 count; };
 extern struct State data_ov002_022ce1a8;
-extern struct Request data_ov002_022d008c;
+
 extern int func_ov002_02253600(void *self, int arg1, int arg2);
 extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_021af8f0(int player, int phase, int card, int arg);
@@ -23,11 +22,11 @@ int func_ov002_02240c04(struct SelfDE04 *self) {
     switch (data_ov002_022ce1a8.state) {
     case 0:
         if (func_ov002_02253600(self->side, self->id, 0) == 0) return 1;
-        data_ov002_022d008c.count = 1;
+        data_ov002_022cf08c.dialogResult = 1;
         data_ov002_022ce1a8.state++;
         return 0;
     case 1:
-        if (data_ov002_022d008c.count == 0) return 1;
+        if (data_ov002_022cf08c.dialogResult == 0) return 1;
         data_ov002_022ce1a8.counter = 0;
         func_ov002_021ae320(self->side, 0x56);
         data_ov002_022ce1a8.state++;
@@ -37,7 +36,7 @@ int func_ov002_02240c04(struct SelfDE04 *self) {
         data_ov002_022ce1a8.state++;
         return 0;
     case 3:
-        for (i = 0; i < data_ov002_022d008c.count; i++) {
+        for (i = 0; i < data_ov002_022cf08c.dialogResult; i++) {
             value = (struct Bits *)func_ov002_021aff6c(i + 1);
             func_ov002_0223dd14(self, value->side, 14, value->slot * 2 + value->side);
         }
@@ -45,5 +44,3 @@ int func_ov002_02240c04(struct SelfDE04 *self) {
     }
     return 1;
 }
-
-

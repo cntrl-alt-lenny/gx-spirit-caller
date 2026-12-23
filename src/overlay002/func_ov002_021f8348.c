@@ -1,10 +1,10 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Hdr { u16 pad0; u16 side:1; u16 rest:15; };
 struct Node { u16 id; u16 side:1; u16 slot:5; u16 category:6; u16 rest:4; u16 pad[4]; u16 count; };
 struct State { char pad[0x5b4]; int step; };
-struct Scratch { char pad[0xd70]; int a,b,c; };
 extern struct State data_ov002_022ce288;
-extern struct Scratch data_ov002_022d016c;
+
 extern int func_ov002_021f4194(u16 *p);
 extern void func_ov002_0229cf10(char *dst, const char *fmt, int val);
 extern void func_ov002_021ae400(int a, int b);
@@ -28,7 +28,7 @@ int func_ov002_021f8348(struct Node *self) {
  return 0;
  case 2:
  if (func_ov002_022593f4()) {
- func_ov002_021d91e0(data_ov002_022d016c.a, data_ov002_022d016c.b + data_ov002_022d016c.c, -1);
+ func_ov002_021d91e0(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex, -1);
  self->count--;
  if (self->count == 0) return 1;
  }

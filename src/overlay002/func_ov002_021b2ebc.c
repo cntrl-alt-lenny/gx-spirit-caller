@@ -1,32 +1,15 @@
+#include "game/ov002_duel.h"
+
 extern int func_ov002_021b9ecc(int player, int kind);
 extern int func_0202b878(int id);
 extern int func_0202e234(int x);
-
-typedef unsigned short u16;
-
-struct D0650Entry {
-    u16 f0;
-    u16 kind : 4;
-    u16 _pad2 : 12;
-    u16 f4;
-    u16 next;
-};
-extern struct D0650Entry data_ov002_022d0650[];
-
-extern char data_ov002_022d016c[];
-extern char data_ov002_022cf16c[];
-
-struct Row2ebc {
-    char pad[0x40];
-    unsigned int f40;
-};
 
 int func_ov002_021b2ebc(int myPlayer, int idx, int target, int flag3, int mask4, int mask5)
 {
     int count = 0;
 
     while (idx != 0) {
-        struct D0650Entry *node = &data_ov002_022d0650[idx];
+        Ov002Node *node = &data_ov002_022cf16c.nodes[idx];
         int player, kind, who, sel;
 
         idx = node->next;
@@ -35,18 +18,18 @@ int func_ov002_021b2ebc(int myPlayer, int idx, int target, int flag3, int mask4,
             continue;
         }
 
-        player = node->f0 & 0xff;
-        kind = (node->f0 >> 8) & 0xff;
+        player = node->pair & 0xff;
+        kind = (node->pair >> 8) & 0xff;
         who = func_ov002_021b9ecc(player, kind);
         if (who != target) {
             continue;
         }
-        if (*(int *)(data_ov002_022d016c + 0xd4) & (1 << (kind + player * 16))) {
+        if (data_ov002_022cf16c.leavingSlots & (1 << (kind + player * 16))) {
             continue;
         }
         if (flag3) {
-            struct Row2ebc *row = (struct Row2ebc *)(data_ov002_022cf16c + (player & 1) * 0x868 + kind * 20);
-            if ((row->f40 >> 6) & 1) {
+            Ov002Slot *row = &data_ov002_022cf16c.players[player & 1].slots[kind];
+            if ((row->flags >> 6) & 1) {
                 continue;
             }
         }

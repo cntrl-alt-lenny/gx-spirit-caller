@@ -19,7 +19,7 @@ typedef struct {
 extern int func_0201d778(Ctx *ctx, char *block);
 extern int func_0201de34(Ctx *ctx, Block *block);
 extern int func_0201e4cc(Ctx *ctx, Block *block);
-extern void func_0209286c(void);
+extern void DC_StoreAll(void);
 
 int func_0201e5b8(Ctx *ctx) {
     Header *header = ctx->header;
@@ -43,6 +43,6 @@ int func_0201e5b8(Ctx *ctx) {
         }
         block = (Block *)((char *)block + block->size);
     }
-    func_0209286c();
+    DC_StoreAll();
     return 0;
 }

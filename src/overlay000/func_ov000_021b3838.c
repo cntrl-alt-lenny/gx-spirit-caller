@@ -7,8 +7,8 @@ struct M44 { int m[16]; };
 struct Mtx { int m[16]; };
 
 extern struct M44 data_ov000_021b63bc;
-extern void func_0208b980(struct M44 *a, struct M44 *b, struct M44 *out);
-extern void func_0208bca4(struct Mtx *src, struct Mtx *dst, int x, int y, int z);
+extern void MTX_Concat44(struct M44 *a, struct M44 *b, struct M44 *out);
+extern void MTX_TransApply44(struct Mtx *src, struct Mtx *dst, int x, int y, int z);
 
 void func_ov000_021b3838(Vec3 *out, const Vec3 *a, const Vec3 *b, const Vec3 *c, const Vec3 *d, int t) {
     union {
@@ -34,9 +34,9 @@ void func_ov000_021b3838(Vec3 *out, const Vec3 *a, const Vec3 *b, const Vec3 *c,
     m.matrix.m[13] = d->y;
     m.matrix.m[14] = d->z;
     m.matrix.m[15] = 0;
-    func_0208b980(&data_ov000_021b63bc, &m.matrix, &m.matrix);
+    MTX_Concat44(&data_ov000_021b63bc, &m.matrix, &m.matrix);
     t2 = (int)(((s64)t * t + 0x800) >> 12);
     t3 = (int)(((s64)t2 * t + 0x800) >> 12);
-    func_0208bca4(&m.transform, &m.transform, t3, t2, t);
+    MTX_TransApply44(&m.transform, &m.transform, t3, t2, t);
     *out = m.rows[3].point;
 }

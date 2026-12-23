@@ -1,4 +1,5 @@
-extern void Fill32(int value, void *dest, int count);
+#include <nitro/mi.h>
+
 extern void func_ov011_021cc194(void);
 extern void func_ov011_021cc27c(void);
 extern void func_ov011_021d1434(void *selfv, int mode);

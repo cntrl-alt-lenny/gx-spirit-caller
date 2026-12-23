@@ -1,26 +1,13 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
+
 struct Stats { int id, type, f8, flags, attr, atk, def, baseatk, basedef, f24, f28; };
 struct Summary { int player, slot, mode, packed, id, f14, f18, f1c, f20, type, attr, f2c, f30, f34; };
 struct State { int player, other, direct, f0c, f10, f14, f18, slot, otherslot; int pad24[2]; struct Summary result[2]; struct { int value; int pad[4]; } status[2]; };
-struct Card { unsigned id:13; unsigned side:1; unsigned rest:8; unsigned x:8; unsigned top:2; };
-struct Row { struct Card card; u16 f4, f6; int f8, fc; u32 flags; };
-struct Player { int lp; char pad[44]; struct Row rows[5]; char tail[2004]; };
-struct Row16 { u16 v; char pad[18]; };
-struct Side16 { struct Row16 rows[107]; char tail[12]; };
-struct Row32 { u32 v; char pad[16]; };
-struct Side32 { struct Row32 rows[107]; char tail[12]; };
-struct Node { u16 id; u16 kind:4; u16 rest:12; u16 value, next; };
-struct Cache { struct Stats stats[5]; };
 extern struct State data_ov002_022cd3f4;
 extern struct Summary data_ov002_022cd420[];
 extern char data_ov002_022cd524[];
 extern int data_ov002_022cd73c[];
-extern struct Player data_ov002_022cf16c[];
-extern struct Side16 data_ov002_022cf1a4[], data_ov002_022cf1a6[];
-extern struct Side32 data_ov002_022cf1a8[], data_ov002_022cf1ac[];
-extern char data_ov002_022d016c[];
-extern struct Node data_ov002_022d0650[];
+
 extern int func_0202eac8(int);
 extern int func_0202ed90(int);
 extern int func_0202f46c(int);
@@ -61,7 +48,7 @@ void func_ov002_021aa558(int apply,int cached) {
  int sign,obasehalf,ototalhalf,obonus,odefbonus;
  u32 flags,h;
  unsigned head;
- struct Node *node;
+ Ov002Node *node;
  struct Summary *out=data_ov002_022cd420;
  struct Stats *st=stats;
  for(i=0;i<2;i++) {
@@ -71,8 +58,8 @@ void func_ov002_021aa558(int apply,int cached) {
   else { func_ov002_021c4c9c(p,s,st); id=func_ov002_021ba034(p,s); }
   out->player=p;
   out->slot=s;
-  out->mode=data_ov002_022cf16c[p&1].rows[s].f6;
-  out->packed=data_ov002_022cf16c[p&1].rows[s].card.x*2+data_ov002_022cf16c[p&1].rows[s].card.side;
+  out->mode=data_ov002_022cf16c.players[p&1].slots[s].value;
+  out->packed=data_ov002_022cf16c.players[p&1].slots[s].card.index*2+data_ov002_022cf16c.players[p&1].slots[s].card.player;
   out->id=id;
   out->f14=0;
   out->f18=0;
@@ -99,20 +86,20 @@ void func_ov002_021aa558(int apply,int cached) {
  if(func_ov002_021baca8(a,data_ov002_022cd3f4.slot,0x1955)) {
   if(func_ov002_021bbf50(1-a)==2) halves.attacker--;
  }
- flags=data_ov002_022cf1ac[a&1].rows[data_ov002_022cd3f4.slot].v;
- h=data_ov002_022cf1a4[a&1].rows[data_ov002_022cd3f4.slot].v;
+ flags=data_ov002_022cf16c.players[a&1].slots[data_ov002_022cd3f4.slot].flags;
+ h=data_ov002_022cf16c.players[a&1].slots[data_ov002_022cd3f4.slot].active;
   h &= ~((flags>>6)&1);
   if(h & ~(((flags>>1)|(flags>>2))&1)) {
   switch(mine->id) {
-  case 0x13a7: if(cached && data_ov002_022cf16c[a&1].lp>2000) bonus+=3000; break;
+  case 0x13a7: if(cached && data_ov002_022cf16c.players[a&1].lifePoints>2000) bonus+=3000; break;
   case 0x14d7: if(cached) bonus+=func_ov002_021c3a6c(a,1)*1000; break;
   case 0x13aa: if(!data_ov002_022cd3f4.direct && cached && other->type==15) {bonus+=2000;defbonus+=2000;} break;
-  case 0x14cc: if(!data_ov002_022cd3f4.direct && cached && other->type && other->type==data_ov002_022cf1a8[a&1].rows[data_ov002_022cd3f4.slot].v) bonus+=1000; break;
+  case 0x14cc: if(!data_ov002_022cd3f4.direct && cached && other->type && other->type==data_ov002_022cf16c.players[a&1].slots[data_ov002_022cd3f4.slot].counter) bonus+=1000; break;
   case 0x1643: if(!data_ov002_022cd3f4.direct) bonus+=stats[1-a].baseatk; break;
   case 0x1956: if(mine->mode) {halves.attacker++;stats[a].atk/=2;} break;
   case 0x1aaf: if(func_ov002_021b3ecc(a,11,mine->id)) {halves.attacker++;stats[a].atk/=2;} break;
   }
-  if(cached && !(*(u32 *)(data_ov002_022d016c+0xd0)&1)) {
+  if(cached && !(data_ov002_022cf16c.flags&1)) {
    int n=func_ov002_0225a978(mine->id,1);
    if(n!=-1 && n) bonus+=n;
   }
@@ -123,11 +110,11 @@ void func_ov002_021aa558(int apply,int cached) {
   n=n*func_ov002_021c2568()*300;
   bonus-=n;defbonus-=n;
  }
- head=data_ov002_022cf1a6[a&1].rows[data_ov002_022cd3f4.slot].v;
+ head=data_ov002_022cf16c.players[a&1].slots[data_ov002_022cd3f4.slot].chain;
  if(head) do {
   int kind;
-  node=&data_ov002_022d0650[head];
-  kind=node->id;head=node->next;
+  node=&data_ov002_022cf16c.nodes[head];
+  kind=node->pair;head=node->next;
   switch(kind) {
   case 0x1119: if(node->kind==4) {stats[a].atk=0;bonus=0;} break;
   case 0x13a7: if(node->value==1) bonus+=3000; break;
@@ -156,18 +143,18 @@ void func_ov002_021aa558(int apply,int cached) {
   if(func_ov002_021baca8(b,data_ov002_022cd3f4.otherslot,0x1955)) {
    if(func_ov002_021bbf50(1-b)==2) halves.defender--;
   }
-  flags=data_ov002_022cf1ac[b&1].rows[data_ov002_022cd3f4.otherslot].v;
-  h=data_ov002_022cf1a4[b&1].rows[data_ov002_022cd3f4.otherslot].v;
+  flags=data_ov002_022cf16c.players[b&1].slots[data_ov002_022cd3f4.otherslot].flags;
+  h=data_ov002_022cf16c.players[b&1].slots[data_ov002_022cd3f4.otherslot].active;
   h &= ~((flags>>6)&1);
   if(h & ~(((flags>>1)|(flags>>2))&1)) {
    switch(other->id) {
-   case 0x13a7: if((cached && data_ov002_022cf16c[b&1].lp>2000) || func_ov002_021b3fd8(b,data_ov002_022cd3f4.otherslot,other->id,1)) obonus+=3000;break;
+   case 0x13a7: if((cached && data_ov002_022cf16c.players[b&1].lifePoints>2000) || func_ov002_021b3fd8(b,data_ov002_022cd3f4.otherslot,other->id,1)) obonus+=3000;break;
    case 0x13aa: if((cached && mine->type==15) || func_ov002_021b3ecc(b,data_ov002_022cd3f4.otherslot,other->id)) {obonus+=2000;odefbonus+=2000;}break;
-   case 0x14cc: if((cached && mine->type && mine->type==data_ov002_022cf1a8[b&1].rows[data_ov002_022cd3f4.otherslot].v) || func_ov002_021b3ecc(b,data_ov002_022cd3f4.otherslot,other->id)) obonus+=1000;break;
+   case 0x14cc: if((cached && mine->type && mine->type==data_ov002_022cf16c.players[b&1].slots[data_ov002_022cd3f4.otherslot].counter) || func_ov002_021b3ecc(b,data_ov002_022cd3f4.otherslot,other->id)) obonus+=1000;break;
    case 0x1643: if(!data_ov002_022cd3f4.direct) obonus+=stats[a].baseatk;break;
    case 0x1a78: if(cached) other->mode=1;break;
    }
-   if(cached && !(*(u32 *)(data_ov002_022d016c+0xd0)&1)) {
+   if(cached && !(data_ov002_022cf16c.flags&1)) {
     int n=func_ov002_0225a978(other->id,0);
     if(n!=-1 && n) {
      switch(other->id) {
@@ -199,13 +186,13 @@ void func_ov002_021aa558(int apply,int cached) {
    stats[a].atk+=n;
   }
   if(apply>1) {
-   head=data_ov002_022cf1a6[a&1].rows[data_ov002_022cd3f4.slot].v;
+   head=data_ov002_022cf16c.players[a&1].slots[data_ov002_022cd3f4.slot].chain;
    if(head) do {
-    node=&data_ov002_022d0650[head];head=node->next;
+    node=&data_ov002_022cf16c.nodes[head];head=node->next;
     if(node->kind==10) {
-     int lo=node->id&255,hi=(node->id>>8)&255;
+     int lo=node->pair&255,hi=(node->pair>>8)&255;
      if(func_ov002_021baca8(lo,hi,0x1238)) {
-      func_ov002_021df62c(lo,hi,data_ov002_022cf16c[lo&1].rows[hi].card.x*2+data_ov002_022cf16c[lo&1].rows[hi].card.side);
+      func_ov002_021df62c(lo,hi,data_ov002_022cf16c.players[lo&1].slots[hi].card.index*2+data_ov002_022cf16c.players[lo&1].slots[hi].card.player);
      }
     }
    }while(head);

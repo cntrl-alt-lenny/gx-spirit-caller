@@ -44,8 +44,8 @@ extern int func_0205d674(void *pp, Conn *c);
 extern int func_02057b00(void *pp, int sock, char **name, int *o1, int *o2, char *lit);
 extern int func_02057980(void *pp, int sock, void *buf, int *o, int a4, char *lit);
 extern int func_0205c6e4(void *pp, Node *n);
-extern char *func_020ab0c4(char *s, char *t);
-extern int func_020ab054(char *a, char *b, int n);
+extern char *strstr(char *s, char *t);
+extern int strncmp(char *a, char *b, int n);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
 
 int func_0205d15c(void **pp, Node *node) {
@@ -110,11 +110,11 @@ int func_0205d15c(void **pp, Node *node) {
         if (r != 0) {
             return r;
         }
-        p = func_020ab0c4(node->name, data_02100cf0);
+        p = strstr(node->name, data_02100cf0);
         if (p != 0) {
             *p = 0;
             name = node->name;
-            if (func_020ab054(name, data_02100d20, 7) == 0) {
+            if (strncmp(name, data_02100d20, 7) == 0) {
                 node->x14 = node->x14 + 1;
                 if (node->x14 > 1) {
                     func_0205ffc0(pp, data_02100d30);
@@ -124,7 +124,7 @@ int func_0205d15c(void **pp, Node *node) {
                 if (r != 0) {
                     return r;
                 }
-            } else if (func_020ab054(name, data_02100d28, 6) != 0) {
+            } else if (strncmp(name, data_02100d28, 6) != 0) {
                 func_0205ffc0(pp, data_02100d54);
                 return 3;
             }

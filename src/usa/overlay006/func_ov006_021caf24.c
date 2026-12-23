@@ -1,6 +1,7 @@
 /* func_ov006_021caf24: clear an 80-byte table, lazily allocate up to 5 empty
  * handle slots, then run the post pass; return 1. */
-extern void Fill32(int v, void *dst, int n);
+#include <nitro/mi.h>
+
 extern int  func_02006bf0(void *p, int b, int c);
 extern void func_ov006_021cb040(int *arr, int x);
 extern char  data_ov006_0225e018[];

@@ -1,13 +1,12 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 typedef struct { u32 id:13, extra:1, b14:1, stance:2, b17:1, active:1, b19:1, b20:1, b21:1, value:8, tail:2; } Card;
 struct Rec { unsigned int id:13, flag13:1, mid:8, hi:8; };
 typedef struct { u16 side:1, kind:5, index:8, f14:1, f15:1; } Ref;
 typedef struct { u16 f0, f2, f4, f6; char pad[0x804]; int f80c, f810, f814; Card card; } Ctx;
 extern Ctx data_ov002_022ce870;
 extern int data_ov002_022cd65c[];
-typedef struct { int value; char pad[0x864]; } Entry;
-extern Entry data_ov002_022cf0a0[], data_ov002_022cf0a8[];
+
 extern int data_ov002_022cf088;
 extern int func_0202e1e0(int x);
 extern int func_ov002_021b0b24(int self, int arg1);
@@ -39,7 +38,7 @@ void func_ov002_021cf1ec(void) {
     active = flags & 1;
     switch (data_ov002_022ce870.f810) {
     case 0:
-        if (kind == 14 && data_ov002_022cf0a0[side & 1].value - 1 != func_ov002_021b98d4(side,id)) {
+        if (kind == 14 && data_ov002_022cf08c.players[side & 1].graveCount - 1 != func_ov002_021b98d4(side,id)) {
             func_ov002_021c2b74(side,(u16)id);
             func_ov002_0229acd0(0x16,side,kind,id);
         }
@@ -77,7 +76,7 @@ void func_ov002_021cf1ec(void) {
         src.f14 = (u16)func_ov002_021c97ac(side,kind,index);
         dst.side = (u16)data_ov002_022ce870.card.extra;
         dst.kind = 15;
-        dst.index = (u16)data_ov002_022cf0a8[dst.side & 1].value;
+        dst.index = (u16)data_ov002_022cf08c.players[dst.side & 1].removedCount;
         func_ov002_021ba924(src.side,src.kind,index);
         v = 0;
         if (flags & 0x80) v = 0x80;

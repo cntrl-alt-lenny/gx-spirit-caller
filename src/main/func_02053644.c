@@ -1,7 +1,7 @@
-/* func_02053644: minimal pass-through thunk to func_02053688. */
+/* func_02053644: minimal pass-through thunk to DWCi_Acc_GetFlag_DataType. */
 
-extern void func_02053688(void *p);
+#include <nitro/dwc_friend.h>
 
 void func_02053644(void *p) {
-    func_02053688(p);
+    DWCi_Acc_GetFlag_DataType(p);
 }

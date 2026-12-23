@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int x,y,z; } Vec;
@@ -30,7 +32,6 @@ extern int func_02029b6c(Obj *,int,int,int,int);
 extern int func_02029c30(Obj *,int,int);
 extern int func_02029c80(Obj *,void *,int,int);
 extern int func_02029d40(Obj *,int,int);
-extern void func_0209448c(int,int,int);
 int func_0202884c(Obj *o) {
  long long offset;
  int stop=0;
@@ -127,7 +128,7 @@ int func_0202884c(Obj *o) {
     int b=func_020224c0(o,(o->script[0]>>16)&255,(u16)(o->script[3]>>16));
     int c=func_020224c0(o,(o->script[0]>>16)&255,(u16)o->script[4]);
     void *p=(void *)Task_PostLocked((void *)size,4,0);
-    func_0209448c((u16)(a|(b<<5)|(c<<10)),(int)p,size);
+    MIi_CpuClear16((u16)(a|(b<<5)|(c<<10)),(int)p,size);
     func_02029c80(o,p,y+(int)offset,size);Task_InvokeLocked(p);o->script+=5;
    } break;
   case 0x6d: {

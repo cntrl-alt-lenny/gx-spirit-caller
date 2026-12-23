@@ -11,7 +11,7 @@ void func_ov004_021f0530(void) {
         return;
     }
     work = func_ov004_021f88a0();
-    index = data_ov004_0229396c + func_0208bcf8(data_ov004_02293970, 29);
+    index = data_ov004_0229396c + FX_DivS32(data_ov004_02293970, 29);
     switch (index) {
     case 2:
         if (work->autoAddress) {

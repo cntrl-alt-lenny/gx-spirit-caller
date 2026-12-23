@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { unsigned short index:1; unsigned short type:5; unsigned short sub:8; unsigned short flag:1; unsigned short high:1; } Selection;
 typedef struct { unsigned short index:1; unsigned short type:5; unsigned short sub:8; unsigned short flag:1; unsigned short high:1; } PlainSelection;
 typedef struct { int active; int id; } Pair;
@@ -6,7 +8,6 @@ extern char data_ov002_022ccf0c[];
 extern char data_ov002_022ccf88[];
 extern int func_ov002_022b856c(char *self, int index, int type, int sub, void *out);
 extern int func_ov002_022bda78(Pair *array, int id, int flags, void *position, void *arg);
-extern int func_020a9698(char *dest, const char *format, ...);
 int func_ov002_022bbba4(char *self) {
     switch (*(int *)(self + 0xc60)) {
     case 0: {
@@ -28,8 +29,8 @@ int func_ov002_022bbba4(char *self) {
         else
             *(int *)(self + 0xc9c) += 2;
         func_ov002_022bda78(array, 0x49, flags, self + 0xc8c, self + 0xc98);
-        func_020a9698(self + 0xa8c, data_ov002_022ccf0c, *(int *)(self + 0xc5c));
-        func_020a9698(self + 0xab4, data_ov002_022ccf88);
+        sprintf(self + 0xa8c, data_ov002_022ccf0c, *(int *)(self + 0xc5c));
+        sprintf(self + 0xab4, data_ov002_022ccf88);
         *(int *)(self + 0xc60) = 1;
         *(int *)(self + 0xc64) = 0;
     }

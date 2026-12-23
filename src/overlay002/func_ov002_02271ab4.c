@@ -1,11 +1,9 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
-struct Global { char pad[0xd44]; int ready; char pad2[0x28]; int player, slot, extra; };
-struct Card { unsigned int low:13, one:1, mid:8, value:8, high:2; char tail[16]; };
-struct Row { char pad[0x30]; struct Card cards[5]; char tail[2004]; };
 extern int data_ov002_022cd744[];
-extern struct Global data_ov002_022d016c;
-extern struct Row data_ov002_022cf16c[];
+
+
 extern int func_ov002_021ae484(int x);
 extern int func_ov002_021bca00(int self, int id, int player, int slot);
 extern int func_ov002_021c38c4(int side, int index);
@@ -31,27 +29,27 @@ int func_ov002_02271ab4(void) {
    data_ov002_022cd300.phase=20; return 0;
   }
  case 30:
-  if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022d016c.ready=1;
+  if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022cf16c.dialogResult=1;
   else { char buf3[256]; func_ov002_0229cf10(buf3, (const char *)2, 3); func_ov002_021ae484((int)buf3); }
   data_ov002_022cd300.count=0;
   data_ov002_022cd300.phase++; return 0;
  case 31:
-  if(data_ov002_022d016c.ready==0) return -1;
+  if(data_ov002_022cf16c.dialogResult==0) return -1;
   if(data_ov002_022cd744[data_ov002_022cd300.player]==1)
    func_ov002_02290500(data_ov002_022cd300.player,1,func_ov002_02270184);
   else func_ov002_022592ec((int)func_ov002_02270184);
   data_ov002_022cd300.phase++; return 0;
  case 32:
   if(func_ov002_022593f4()!=0) {
-   int player=data_ov002_022d016c.player;
-   int slot=data_ov002_022d016c.slot+data_ov002_022d016c.extra;
+   int player=data_ov002_022cf16c.selectedPlayer;
+   int slot=data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex;
    func_ov002_0229ade0(0x28,player,slot,
-    data_ov002_022cf16c[player & 1].cards[slot].value*2+
-    data_ov002_022cf16c[player & 1].cards[slot].one);
+    data_ov002_022cf16c.players[player & 1].slots[slot].card.index*2+
+    data_ov002_022cf16c.players[player & 1].slots[slot].card.player);
    data_ov002_022cd300.list[data_ov002_022cd300.count]=(unsigned char)player|((unsigned char)slot<<8);
    if(++data_ov002_022cd300.count<3) {
     if(func_ov002_021bca00(data_ov002_022cd300.player,data_ov002_022cd300.card,player,slot)!=0) {
-     if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022d016c.ready=1;
+     if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022cf16c.dialogResult=1;
      else func_ov002_021ae484(0x124);
      data_ov002_022cd300.phase++;
     } else data_ov002_022cd300.phase--;
@@ -62,35 +60,35 @@ int func_ov002_02271ab4(void) {
   func_ov002_0229ade0(0x29,0,0,0);
   data_ov002_022cd300.phase=30; return 0;
  case 33:
-  if(data_ov002_022d016c.ready!=0) {
+  if(data_ov002_022cf16c.dialogResult!=0) {
    int count=data_ov002_022cd300.count;
    data_ov002_022cd300.list[count]=data_ov002_022cd300.list[count-1];
    if(++data_ov002_022cd300.count >= 3) return 1;
   }
-  data_ov002_022d016c.ready=1;
+  data_ov002_022cf16c.dialogResult=1;
   data_ov002_022cd300.phase-=2; return 0;
  case 20:
-  if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022d016c.ready=1;
+  if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022cf16c.dialogResult=1;
   else { char buf2[256]; func_ov002_0229cf10(buf2, (const char *)2, 2); func_ov002_021ae484((int)buf2); }
   data_ov002_022cd300.count=0;
   data_ov002_022cd300.phase++; return 0;
  case 21:
-  if(data_ov002_022d016c.ready==0) return -1;
+  if(data_ov002_022cf16c.dialogResult==0) return -1;
   if(data_ov002_022cd744[data_ov002_022cd300.player]==1)
    func_ov002_02290500(data_ov002_022cd300.player,1,func_ov002_02270184);
   else func_ov002_022592ec((int)func_ov002_02270184);
   data_ov002_022cd300.phase++; return 0;
  case 22:
   if(func_ov002_022593f4()!=0) {
-   int player=data_ov002_022d016c.player;
-   int slot=data_ov002_022d016c.slot+data_ov002_022d016c.extra;
+   int player=data_ov002_022cf16c.selectedPlayer;
+   int slot=data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex;
    func_ov002_0229ade0(0x28,player,slot,
-    data_ov002_022cf16c[player & 1].cards[slot].value*2+
-    data_ov002_022cf16c[player & 1].cards[slot].one);
+    data_ov002_022cf16c.players[player & 1].slots[slot].card.index*2+
+    data_ov002_022cf16c.players[player & 1].slots[slot].card.player);
    data_ov002_022cd300.list[data_ov002_022cd300.count]=(unsigned char)player|((unsigned char)slot<<8);
    if(++data_ov002_022cd300.count<2) {
     if(func_ov002_021bca00(data_ov002_022cd300.player,data_ov002_022cd300.card,player,slot)!=0) {
-     if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022d016c.ready=1;
+     if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022cf16c.dialogResult=1;
      else func_ov002_021ae484(0x124);
      data_ov002_022cd300.phase++;
     } else data_ov002_022cd300.phase--;
@@ -101,30 +99,30 @@ int func_ov002_02271ab4(void) {
   func_ov002_0229ade0(0x29,0,0,0);
   data_ov002_022cd300.phase=20; return 0;
  case 23:
-  if(data_ov002_022d016c.ready!=0) {
+  if(data_ov002_022cf16c.dialogResult!=0) {
    int count=data_ov002_022cd300.count;
    data_ov002_022cd300.list[count]=data_ov002_022cd300.list[count-1];
    if(++data_ov002_022cd300.count >= 2) return 1;
   }
-  data_ov002_022d016c.ready=1;
+  data_ov002_022cf16c.dialogResult=1;
   data_ov002_022cd300.phase-=2; return 0;
  case 10:
-  if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022d016c.ready=1;
+  if(data_ov002_022cd744[data_ov002_022cd300.player]==1) data_ov002_022cf16c.dialogResult=1;
   else { func_ov002_021ae484(1); }
   data_ov002_022cd300.phase++; return 0;
  case 11:
-  if(data_ov002_022d016c.ready==0) return -1;
+  if(data_ov002_022cf16c.dialogResult==0) return -1;
   if(data_ov002_022cd744[data_ov002_022cd300.player]==1)
    func_ov002_02290500(data_ov002_022cd300.player,1,func_ov002_02270184);
   else func_ov002_022592ec((int)func_ov002_02270184);
   data_ov002_022cd300.phase++; return 0;
  case 12:
   if(func_ov002_022593f4()!=0) {
-   int player=data_ov002_022d016c.player;
-   int slot=data_ov002_022d016c.slot+data_ov002_022d016c.extra;
+   int player=data_ov002_022cf16c.selectedPlayer;
+   int slot=data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex;
    func_ov002_0229ade0(0x28,player,slot,
-    data_ov002_022cf16c[player & 1].cards[slot].value*2+
-    data_ov002_022cf16c[player & 1].cards[slot].one);
+    data_ov002_022cf16c.players[player & 1].slots[slot].card.index*2+
+    data_ov002_022cf16c.players[player & 1].slots[slot].card.player);
    data_ov002_022cd300.count=1;
    data_ov002_022cd300.list[0]=(unsigned char)player|((unsigned char)slot<<8);
    return 1;

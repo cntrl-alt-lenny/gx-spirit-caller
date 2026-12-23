@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
 
 struct RecF2 {
     u16 player : 1;
@@ -15,19 +15,8 @@ struct Ce288 {
     int f5a8;
 };
 
-struct D016c {
-    char _pad[0xd44];
-    int fd44;
-};
-
-struct D0e6c {
-    char _pad[0xb2];
-    u16 fb2;
-};
-
 extern struct Ce288 data_ov002_022ce288;
-extern struct D016c data_ov002_022d016c;
-extern struct D0e6c data_ov002_022d0e6c;
+
 extern int data_ov002_022cd744[];
 extern int func_ov002_021b00d0(int a);
 extern void func_ov002_021ae664(int a);
@@ -57,7 +46,7 @@ int func_ov002_022127b4(void *arg0_raw) {
     {
         int player = f2->player;
         if (data_ov002_022cd744[player] == 1) {
-            data_ov002_022d016c.fd44 = func_ov002_021b00d0(2);
+            data_ov002_022cf16c.dialogResult = func_ov002_021b00d0(2);
         } else {
             func_ov002_021ae664(0x38);
         }
@@ -67,17 +56,17 @@ int func_ov002_022127b4(void *arg0_raw) {
 case_7f: {
         int player = f2->player;
         int field5 = f2->field5;
-        int fd44 = data_ov002_022d016c.fd44;
-        func_ov002_0226b22c(player, field5, 1, fd44);
+        int answer = data_ov002_022cf16c.dialogResult;
+        func_ov002_0226b22c(player, field5, 1, answer);
         return 0x7e;
     }
 
 case_7e: {
-        u16 fb2 = data_ov002_022d0e6c.fb2;
+        u16 reply = data_ov002_022cf16c.replyValues[1];
         int player = f2->player;
         int field5 = f2->field5;
         int f0 = *(u16 *)arg0_raw;
-        func_ov002_021d59cc(player, field5, f0, 2, fb2);
+        func_ov002_021d59cc(player, field5, f0, 2, reply);
         return 0xa;
     }
 

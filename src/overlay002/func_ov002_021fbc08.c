@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short f0;
     unsigned short bit0:1;
@@ -7,9 +9,8 @@ typedef struct {
     unsigned short total;
 } Self;
 typedef struct { char pad[0x5b4]; int state; } State;
-typedef struct { char pad[0xd70]; int slot, first, second; } Request;
 extern State data_ov002_022ce288;
-extern Request data_ov002_022d016c;
+
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021c84e0(int player, int slot);
 extern void func_ov002_021ded30(unsigned short *p, int arg1);
@@ -32,8 +33,8 @@ int func_ov002_021fbc08(Self *p) {
         return 0;
     case 2:
         if(func_ov002_022593f4()) {
-            slot = data_ov002_022d016c.slot;
-            bit = data_ov002_022d016c.first + data_ov002_022d016c.second;
+            slot = data_ov002_022cf16c.selectedPlayer;
+            bit = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
             p->total += func_ov002_021c84e0(slot, bit);
             p->masks[slot] |= 1 << bit;
             if(func_ov002_02257878(p, func_ov002_021e7584) == 0) {
@@ -55,4 +56,3 @@ int func_ov002_021fbc08(Self *p) {
     }
     return 1;
 }
-

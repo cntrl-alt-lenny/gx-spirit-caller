@@ -1,9 +1,9 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Obj { u16 id; u16 side:1; u16 index:5; u16 rest:10; u16 pad[4]; u16 result; };
 struct State { char pad[0x5b4]; int step; };
-struct Pending { char pad[0xd44]; int value; };
 extern struct State data_ov002_022ce1a8;
-extern struct Pending data_ov002_022d008c;
+
 extern int data_ov002_022cd664[];
 extern int func_ov002_021b9d20(int arg0, int arg1);
 extern int func_ov002_022576f4(void *self);
@@ -20,17 +20,16 @@ int func_ov002_021f9cbc(struct Obj *self) {
             if (func_ov002_022576f4(self) != 0) break;
         }
         if (data_ov002_022cd664[self->side] == 1)
-            data_ov002_022d008c.value = count;
+            data_ov002_022cf08c.dialogResult = count;
         else
             func_ov002_021ae5f0(0x13d, 0x13e, i, count);
         data_ov002_022ce1a8.step++;
         return 0;
     case 1:
-        self->result = data_ov002_022d008c.value;
-        func_ov002_021d90f0(self->side, self->index, -data_ov002_022d008c.value);
+        self->result = data_ov002_022cf08c.dialogResult;
+        func_ov002_021d90f0(self->side, self->index, -data_ov002_022cf08c.dialogResult);
         return 1;
     default:
         return 1;
     }
 }
-

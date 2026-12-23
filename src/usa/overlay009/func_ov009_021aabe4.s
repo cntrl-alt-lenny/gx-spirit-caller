@@ -1,26 +1,26 @@
-; func_ov009_021aabe4 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov009_LayOutDialog — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_02102bb0
-        .extern data_ov009_021adaec
-        .extern data_ov009_021adb20
-        .extern data_ov009_021adb74
+        .extern gOv009_Dialog
+        .extern gOv009_Display
+        .extern gOv009_Keypad
         .extern func_02001cec
         .extern func_0200506c
         .extern func_02005488
         .extern func_0202b0ac
         .extern func_0202c06c
         .extern Vram_GetBankBaseCD
-        .extern func_0208e0c4
-        .extern func_0208e118
+        .extern G2S_GetBG1ScrPtr
+        .extern G2S_GetBG0ScrPtr
         .extern OS_SPrintf
-        .extern func_02094410
-        .extern func_ov009_021ab758
-        .global func_ov009_021aabe4
+        .extern MIi_CpuClearFast
+        .extern Ov009_GetDisplayCard
+        .global Ov009_LayOutDialog
         .arm
-func_ov009_021aabe4:
+Ov009_LayOutDialog:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x110
     mov r5, r1
@@ -29,17 +29,17 @@ func_ov009_021aabe4:
     ldr r1, _LIT0
     mov r0, #0x0
     mov r2, #0x28
-    bl func_02094410
-    bl func_0208e118
+    bl MIi_CpuClearFast
+    bl G2S_GetBG0ScrPtr
     mov r1, r0
     mov r0, #0x0
     mov r2, #0x400
-    bl func_02094410
-    bl func_0208e0c4
+    bl MIi_CpuClearFast
+    bl G2S_GetBG1ScrPtr
     mov r1, r0
     mov r0, #0x0
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, [sp, #0x8]
     mov r1, #0x0
     str r1, [r0]
@@ -83,7 +83,7 @@ func_ov009_021aabe4:
     bl func_0202c06c
     mov r4, r0
     ldr r0, _LIT2
-    bl func_ov009_021ab758
+    bl Ov009_GetDisplayCard
     bl func_0202b0ac
     mov r2, r0
     add r0, sp, #0x10
@@ -117,7 +117,7 @@ func_ov009_021aabe4:
     add r1, r4, #0x2d00
     mov r0, #0x0
     mov r2, #0x1c00
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT3
     mov r1, #0x1c
     mov r2, #0x8
@@ -232,7 +232,7 @@ func_ov009_021aabe4:
     ldr r0, [sp, #0x8]
     str r1, [r0, #0x1c]
 .L_324:
-    bl func_0208e118
+    bl G2S_GetBG0ScrPtr
     ldr r1, [sp, #0x8]
     add r5, r0, #0x44
     ldr r1, [r1, #0x1c]
@@ -265,7 +265,7 @@ func_ov009_021aabe4:
     add r5, r5, #0x40
     blt .L_364
 .L_39c:
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     add r1, r4, #0x2
     str r1, [sp, #0xc]
     cmp r1, #0x0
@@ -350,9 +350,9 @@ func_ov009_021aabe4:
     mov r0, #0x1
     add sp, sp, #0x110
     ldmia sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
-_LIT0: .word data_ov009_021adaec
-_LIT1: .word data_ov009_021adb74
-_LIT2: .word data_ov009_021adb20
+_LIT0: .word gOv009_Dialog
+_LIT1: .word gOv009_Keypad
+_LIT2: .word gOv009_Display
 _LIT3: .word data_02102bb0
 _LIT4: .word 0x00000165
 _LIT5: .word 0x01ff0000

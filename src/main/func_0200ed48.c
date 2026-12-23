@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     char pad[0x60];
     unsigned int on : 1;
@@ -13,7 +15,6 @@ typedef struct {
 } List_0200ed48;
 
 extern List_0200ed48 data_02186ae8;
-extern void Fill32(int val, void *dst, int size);
 
 Obj_0200ed48 *func_0200ed48(void) {
     int i = 0;

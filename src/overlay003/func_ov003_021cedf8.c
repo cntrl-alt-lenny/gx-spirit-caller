@@ -6,12 +6,13 @@
  * NNS_G2dTickCellAnimation.
  */
 
+#include <nnsys/g2d.h>
+
 extern void func_0201e800(void *p, int lo16);
 extern void func_0201e964(int a, int b, void *c, int d,
                            int s0, int s1, int s2, int s3,
                            int s4, int s5, int s6, int s7);
 extern void func_0201e7ec(void *p, int value);
-extern void NNS_G2dTickCellAnimation(void *p, int value);
 
 typedef struct {
     char _pad_2c[0x2c];

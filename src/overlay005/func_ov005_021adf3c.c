@@ -1,3 +1,5 @@
+#include <nitro/g2.h>
+
 typedef unsigned short u16;
 typedef struct { int a,b; int c; int offset; short palette; unsigned short pad; unsigned short layer:4; unsigned short enabled:1; unsigned short rest:11; unsigned short pad16; unsigned int flags0:14; unsigned int bank:3; unsigned int flags1:15; int tail[3]; } Obj;
 typedef struct {
@@ -35,9 +37,6 @@ extern void func_0201e7e0(void);
 extern void func_0201ef90(int *,int *,int *,int,int,int,Req *,int,int,Out *);
 extern char *func_0202c0c0(int id);
 extern int func_02034784(void);
-extern int func_0208de94(void);
-extern int func_0208e0a0(void);
-extern int func_0208e120(void);
 extern void func_ov005_021aef74(State *p);
 extern int func_ov005_021af8ec(State *,unsigned int);
 int func_ov005_021adf3c(State *p) {
@@ -54,12 +53,12 @@ int func_ov005_021adf3c(State *p) {
     o.a=(int)func_02006c0c(data_ov005_021b1b84,4,0);
     o.layer=3; o.offset=0; o.enabled=1; o.palette=0; o.bank=3; o.c=0;
     func_0201e5b8(&o); Task_Invoke((void *)o.a);
-    tiles=(u16 *)(func_0208e120()+0x500);
+    tiles=(u16 *)((char *)G2_GetBG2ScrPtr()+0x500);
     tile=0x37e;
     for(i=0;i<0x40;i++) tiles[i]=tile++;
     switch(p->type) { case 0: case 3: case 4: text=func_0202c0c0(0xf2); break; case 1: text=func_0202c0c0(0xf4); break; case 2: text=func_0202c0c0(0xfc); break; }
     func_02001d0c(data_02102c90,0x20,2);
-    base=func_0208de94();
+    base=G2_GetBG2CharPtr();
     width=func_020054a4(text,12);
     func_02004f58(data_02102c90,text,base+0x6fc0,(0x100-width)/2,2,12);
     func_0201d47c(&o);
@@ -70,7 +69,7 @@ int func_ov005_021adf3c(State *p) {
     o.a=(int)func_02006c0c(data_ov005_021b1bd0,4,0);
     o.layer=8; o.enabled=1; o.offset=0; o.palette=0; o.c=0; o.bank=3;
     func_0201e5b8(&o); Task_Invoke((void *)o.a);
-    map=(u16 *)(func_0208e0a0()+0xe); tile2=2;
+    map=(u16 *)((char *)G2S_GetBG2ScrPtr()+0xe); tile2=2;
     for(k=0;k<2;k++) { for(j=0;j<0x13;j++) map[j]=tile2++; map+=0x20; }
     func_ov005_021aef74(p);
     text=func_0202c0c0(0xfe);

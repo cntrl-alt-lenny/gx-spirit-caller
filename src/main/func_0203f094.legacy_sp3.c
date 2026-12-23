@@ -1,3 +1,5 @@
+#include <nitro/wcm.h>
+
 struct S0203eefc_A0 {
     unsigned char pad[0xd0d];
     unsigned char f_d0d;
@@ -6,7 +8,6 @@ struct S0203eefc_A0 {
 };
 extern unsigned int func_0203c888(void);
 extern void *func_0203c900(int sel);
-extern int func_0207b5f8(void);
 extern int func_0203f030(void *a0);
 extern int func_0203efa0(char *self);
 extern int func_0203ef68(void);
@@ -19,7 +20,7 @@ extern void func_020432d0(void);
 unsigned int func_0203f094(void) {
     unsigned int state = func_0203c888();
     void *obj = func_0203c900(0x10);
-    if (func_0207b5f8() == 9) {
+    if (WCM_GetPhase() == 9) {
         switch (state) {
         case 10: state = func_0203f030(obj); break;
         case 12: state = func_0203efa0(obj); break;

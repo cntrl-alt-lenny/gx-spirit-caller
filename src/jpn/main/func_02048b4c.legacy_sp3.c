@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     char pad[0xc];
 } Entry;
@@ -9,13 +11,12 @@ typedef struct {
 } State;
 
 extern State *data_0219dba0;
-extern void func_02094500(void *dst, int val, int n);
 
 void func_02048b4c(Entry *table, int index, int arg) {
     if (data_0219dba0 == 0) {
         return;
     }
-    func_02094500(&table[index], 0, 0xc);
+    MI_CpuFill8(&table[index], 0, 0xc);
     if (data_0219dba0->on_clear != 0) {
         data_0219dba0->on_clear(index, arg, data_0219dba0->user);
     }

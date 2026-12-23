@@ -8,5 +8,5 @@ int func_ov004_021fda6c(const char *a, const char *b, int n) {
     if (la < n || lb < n) {
         return 0;
     }
-    return func_020a734c(a + (la - n), b + (lb - n), n) == 0;
+    return memcmp(a + (la - n), b + (lb - n), n) == 0;
 }

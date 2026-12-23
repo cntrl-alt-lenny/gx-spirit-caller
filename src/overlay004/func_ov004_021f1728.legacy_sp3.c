@@ -4,7 +4,7 @@ extern u16 data_ov004_0220964c[];
 
 void func_ov004_021f1728(void)
 {
-    int first = func_0208bde0(data_ov004_02293bd0, 0x1d);
+    int first = FX_DivS32(data_ov004_02293bd0, 0x1d);
     int index;
     int i;
 

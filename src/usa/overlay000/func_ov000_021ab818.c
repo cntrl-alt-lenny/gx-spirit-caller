@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+
 typedef struct { unsigned inside:5; unsigned dirty:1; unsigned :26; int padding[2]; } WinFlags;
 typedef struct { int rect[2]; unsigned flags; } Window;
 typedef struct {
@@ -10,8 +13,6 @@ typedef struct {
 } Display;
 extern Display data_ov000_021c7450[];
 extern void func_ov000_021ab6b8(void);
-extern void func_0208c79c(unsigned short *, int);
-extern void func_0208e230(int *, int, int, int, int);
 extern void func_0208e2f4(unsigned short *, int, int);
 extern void func_ov000_021ab770(int);
 extern void func_ov000_021ab178(int, int, int, int);
@@ -35,8 +36,8 @@ void func_ov000_021ab818(void) {
    display->update=0;
    { int d=display->d; int c=display->c; int b=display->b; int a=display->a;
    switch(i) {
-   case 0: func_0208e230((int *)0x04000050,a,b,c,d); break;
-   case 1: func_0208e230((int *)0x04001050,a,b,c,d); break;
+   case 0: G2x_SetBlendAlpha_((int *)0x04000050,a,b,c,d); break;
+   case 1: G2x_SetBlendAlpha_((int *)0x04001050,a,b,c,d); break;
    }
    }
   } else {
@@ -52,8 +53,8 @@ void func_ov000_021ab818(void) {
     if(mode != 0x40) {
      int b=display->b; int a=display->a;
      switch(i) {
-     case 0: func_0208e230((int *)0x04000050,a,b,c,d); break;
-     case 1: func_0208e230((int *)0x04001050,a,b,c,d); break;
+     case 0: G2x_SetBlendAlpha_((int *)0x04000050,a,b,c,d); break;
+     case 1: G2x_SetBlendAlpha_((int *)0x04001050,a,b,c,d); break;
      }
     } else {
      switch(i) {
@@ -72,8 +73,8 @@ void func_ov000_021ab818(void) {
     case 1: (void)*(volatile unsigned short *)0x04001050; break;
     }
     { int brightness=display->brightness; switch(i) {
-    case 0: func_0208c79c((unsigned short *)0x0400006c,brightness); break;
-    case 1: func_0208c79c((unsigned short *)0x0400106c,brightness); break;
+    case 0: GXx_SetMasterBrightness_((unsigned short *)0x0400006c,brightness); break;
+    case 1: GXx_SetMasterBrightness_((unsigned short *)0x0400106c,brightness); break;
     }
     } func_ov000_021ab770(i);
    } else {
@@ -86,8 +87,8 @@ void func_ov000_021ab818(void) {
   } else if(display->brightness != display->previousBrightness) {
    if(display->master) {
     { int brightness=display->brightness; switch(i) {
-    case 0: func_0208c79c((unsigned short *)0x0400006c,brightness); break;
-    case 1: func_0208c79c((unsigned short *)0x0400106c,brightness); break;
+    case 0: GXx_SetMasterBrightness_((unsigned short *)0x0400006c,brightness); break;
+    case 1: GXx_SetMasterBrightness_((unsigned short *)0x0400106c,brightness); break;
     }
     } func_ov000_021ab770(i);
    } else {

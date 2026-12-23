@@ -1,4 +1,6 @@
 #include "game/ov004_core.h"
+#include <nitro/os_format.h>
+#include <runtime/string.h>
 
 typedef struct { char pad[0xeb4]; unsigned int flags; } obj_02033718_t;
 typedef struct { int f0; unsigned char b4,b5,buf[15],b15,pad[2]; int f18; } Obj_02033d3c;
@@ -9,8 +11,6 @@ extern int func_02033718(obj_02033718_t *, int, int);
 extern void func_02033828(int,int,int);
 extern void func_02033d3c(Obj_02033d3c *,void *,int);
 extern void func_02033d78(elem_02033d78_t *,int);
-extern int OS_SPrintf(char *,const char *,...);
-extern char *func_020aaf10(char *,const char *);
 extern void func_ov004_021cded0(int);
 extern int func_ov004_021d8798(void *,char *,int);
 extern int data_021040ac[];
@@ -47,14 +47,14 @@ void func_ov004_021d4e0c(struct RecordScreen *p) {
         base = &data_ov004_0220b500;
         OS_SPrintf(buf,data_ov004_0220a040,data_ov004_0220b500.choices[0]+1000);
         if (data_ov004_0220b500.choices[1]==0) {
-            func_020aaf10(buf,data_ov004_0220a054);
-            func_020aaf10(buf,data_ov004_02209ec0[data_021040ac[13]]);
+            strcat(buf,data_ov004_0220a054);
+            strcat(buf,data_ov004_02209ec0[data_021040ac[13]]);
         } else {
-            func_020aaf10(buf,data_ov004_0220a068);
-            func_020aaf10(buf,data_ov004_02209ec0[data_021040ac[13]]);
-            func_020aaf10(buf,data_ov004_0220a07c);
+            strcat(buf,data_ov004_0220a068);
+            strcat(buf,data_ov004_02209ec0[data_021040ac[13]]);
+            strcat(buf,data_ov004_0220a07c);
         }
-        if (base->choices[3]==0) func_020aaf10(buf,data_ov004_0220a094);
+        if (base->choices[3]==0) strcat(buf,data_ov004_0220a094);
         p->state.message=func_02033718(func_0203268c(),2,(int)buf);
     }
     func_ov004_021d3f44(&p->state);

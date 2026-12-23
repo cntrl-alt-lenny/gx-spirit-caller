@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct {
     u16 id;
     u16 side:1;
@@ -10,12 +11,7 @@ typedef struct {
     u16 pad6;
     u16 extra;
 } Card;
-typedef struct { unsigned int id:13; unsigned int side:1; unsigned int unused:8; unsigned int index:8; unsigned int rest:2; unsigned int tail[4]; } Obj;
-typedef struct { unsigned char pad[0x30]; Obj cards[1]; unsigned char tail[0x824]; } Side;
-typedef struct { u16 count; unsigned char pad[18]; } Entry;
-typedef struct { Entry entries[1]; unsigned char tail[0x854]; } Counts;
-extern Side data_ov002_022cf08c[];
-extern Counts data_ov002_022cf0c4[];
+
 extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02211984(Card *card)
 {
@@ -24,13 +20,9 @@ int func_ov002_02211984(Card *card)
     u16 pos = card->pos;
     int extra = 0;
 
-    if (index != data_ov002_022cf08c[side & 1].cards[pos].index * 2 + data_ov002_022cf08c[side & 1].cards[pos].side) return 0;
-    if (data_ov002_022cf0c4[side & 1].entries[pos].count == 0) return 0;
+    if (index != data_ov002_022cf08c.players[side & 1].slots[pos].card.index * 2 + data_ov002_022cf08c.players[side & 1].slots[pos].card.player) return 0;
+    if (data_ov002_022cf08c.players[side & 1].slots[pos].active == 0) return 0;
     if (card->id == 0x19a5) extra = card->extra;
     func_ov002_021d58dc(side, pos, card->id, 2, extra);
     return 0;
 }
-
-
-
-

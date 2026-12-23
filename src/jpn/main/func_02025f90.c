@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+
 typedef struct { int w[26]; } Saved;
 typedef struct { int x,y,z; } Vec;
 typedef struct { int file; char *model,*a,*b,*c,*d,*e; Vec pos; int extra; } Input;
@@ -25,7 +28,6 @@ typedef struct { int f0; char *f4,*f8,*fc; int f10; char *f14; } Dst13;
 typedef struct Obj_0200f044 Obj_0200f044;
 typedef struct Obj13 Obj13;
 typedef struct Obj2ac Obj2ac;
-extern void Fill32(int,void *,int); /* Assembly consumes three registers. */
 extern void Task_InvokeLocked(void *);
 extern int func_0200ada0(int);
 extern int func_0200adbc(); /* Target passes only r0, fewer than the C thunk's four parameters. */
@@ -50,7 +52,6 @@ extern int func_0202160c(Lookup *,int,int);
 extern int func_020221e0(unsigned int,unsigned int);
 extern int func_02025868(void *);
 extern int func_0207dbc0(int),func_0207dc10(void *),func_0207dc38(Archive *,const char *,Header *);
-extern int func_020a9698(char *,const char *,...);
 extern char data_020c680c[],data_020c6810[];
 extern int data_02186a10,data_02186a18;
 
@@ -76,10 +77,10 @@ int func_02025f90(Obj *o,Input *in,int id,int parent) {
  if(func_0207dc38(&archive,data_020c680c,*(Header **)((char *)o+0x94))==0) return 0;
  data_02186a10=*(int *)((char *)o+0x154); data_02186a18=*(int *)((char *)o+0x158);
  {
- func_020a9698(path,data_020c6810,in->model);
+ sprintf(path,data_020c6810,in->model);
  o->a0=func_0207dbc0((unsigned long)path); model=func_0200b368((Source *)o->a0); }
  if(in->d) {
-  func_020a9698(path,data_020c6810,in->d); anim=func_0200b9e4((Header2 *)func_0207dbc0((int)path)); o->flags|=8;
+  sprintf(path,data_020c6810,in->d); anim=func_0200b9e4((Header2 *)func_0207dbc0((int)path)); o->flags|=8;
   if(parent>=0) o->a4=func_0200efc4(model,(void *)func_02025868((void *)func_0202160c((Lookup *)func_020215d8(),3,parent)),(int)anim,1);
   else o->a4=func_0200eed4(model,anim,1);
   *(void **)(o->a4+0xa0)=func_0200bd04(anim->count);
@@ -88,24 +89,24 @@ int func_02025f90(Obj *o,Input *in,int id,int parent) {
  else o->a4=func_0200ee8c(model);
  Task_InvokeLocked(model);
  if(in->a) {
-  func_020a9698(path,data_020c6810,in->a); *(Dst13 **)(o->a4+0x80)=func_0200b580((Src13 *)func_0207dbc0((int)path)); o->flags|=1;
+  sprintf(path,data_020c6810,in->a); *(Dst13 **)(o->a4+0x80)=func_0200b580((Src13 *)func_0207dbc0((int)path)); o->flags|=1;
   func_0200f028((Obj_0200f044 *)o->a4,0,0,1); func_0200f028((Obj_0200f044 *)o->a4,1,0,1);
  }
  if(in->b) {
   List *p;
-  func_020a9698(path,data_020c6810,in->b); p=func_0200b7e0((Header2 *)func_0207dbc0((int)path)); *(List **)(o->a4+0x90)=p;
+  sprintf(path,data_020c6810,in->b); p=func_0200b7e0((Header2 *)func_0207dbc0((int)path)); *(List **)(o->a4+0x90)=p;
   *(void **)(o->a4+0x94)=func_0200bc8c(p->count); o->flags|=2;
   func_0200f290((Obj2ac *)o->a4,0,0,1); func_0200f290((Obj2ac *)o->a4,1,0,1);
  }
  if(in->c) {
   Result2 *p;
-  func_020a9698(path,data_020c6810,in->c); p=func_0200b5f8((Header2 *)func_0207dbc0((int)path)); *(Result2 **)(o->a4+0x88)=p;
+  sprintf(path,data_020c6810,in->c); p=func_0200b5f8((Header2 *)func_0207dbc0((int)path)); *(Result2 **)(o->a4+0x88)=p;
   *(void **)(o->a4+0x8c)=func_0200bcc8(p->count); o->flags|=4;
   func_0200f120((Obj13 *)o->a4,0,0,1); func_0200f120((Obj13 *)o->a4,1,0,1);
  }
  if(in->e) {
   List *p;
-  func_020a9698(path,data_020c6810,in->e); p=func_0200bb40((Header2 *)func_0207dbc0((int)path)); *(List **)(o->a4+0xa4)=p;
+  sprintf(path,data_020c6810,in->e); p=func_0200bb40((Header2 *)func_0207dbc0((int)path)); *(List **)(o->a4+0xa4)=p;
   *(void **)(o->a4+0xa8)=func_0200bd3c(p->count); o->flags|=16;
   func_0200f668((Obj684 *)o->a4,0,0,1); func_0200f668((Obj684 *)o->a4,1,0,1);
  }

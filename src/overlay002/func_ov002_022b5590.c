@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { unsigned short a:1,b:5,c:10; } Flags;
@@ -8,7 +10,6 @@ typedef struct {
  char slots[10][32]; int ids[3], ids2[3]; int c34,c38,c3c,c40,c44,c48,c4c,c50,c54,c58,c5c,c60,c64,c68,c6c;
  Flags f70; short pad72; Flags f74[2],f78[2]; char pad7c[40]; int ca4,ca8,cac,cb0[5],cc4; char padcc8[72]; int d10;
 } Object;
-extern void Fill32(int value, void *dest, int size);
 extern void *func_020211c8(unsigned int *a0);
 extern int func_0202147c(int *p);
 extern unsigned int func_0201ab44(void);

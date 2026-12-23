@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct Owner Owner;
 typedef struct { int first, second; } Pair;
 struct Owner { unsigned char bytes[0x1a4]; Pair slots[6]; char tail[0x2bc]; };
@@ -5,7 +7,6 @@ extern int func_02045398(int a);
 /* Original caller passes only the allocation pointer. */
 extern int func_02045364();
 /* This caller supplies three arguments to the argument-preserving thunk. */
-extern void *func_020a72e0(void *dst, int value, int size);
 extern int func_0205d8d0(Owner **pp);
 extern void func_02060430(int a, ...);
 extern int func_02056520(Owner **pp);
@@ -22,7 +23,7 @@ int func_020566c8(Owner **out, int a, int b) {
     *out = 0;
     p = (Owner *)func_02045398(0x490);
     if (p == 0) return 1;
-    func_020a72e0(p, 0, 0x490);
+    memset(p, 0, 0x490);
     p->bytes[0] = 0;
     I(0x418) = 0;
     I(0x100) = 1;

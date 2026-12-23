@@ -4,9 +4,9 @@
 void *func_ov004_021e26a4(int name, int size) {
     void *p;
     if (size > 0) {
-        func_020927b8(&data_ov004_0229264c);
+        OS_LockMutex(&data_ov004_0229264c);
         p = data_ov004_02292594(size);
-        func_02092748(&data_ov004_0229264c);
+        OS_UnlockMutex(&data_ov004_0229264c);
         return p;
     }
     return 0;

@@ -14,14 +14,14 @@ int func_ov004_021e26e8(void (*handler)(int message, int value), void *memory, i
     data_ov004_02292598->dma = 3;
     data_ov004_02292610 = handler;
     if (data_ov004_022925bc == 0) {
-        if (func_0207c280(data_ov004_022925cc, 0x2300) != 0) {
+        if (WCM_Init(data_ov004_022925cc, 0x2300) != 0) {
             OS_RestoreIrq(irq);
             return 0;
         }
         data_ov004_022925bc = 1;
     }
     if (data_ov004_022925bc == 1) {
-        if (func_0207bfd4(data_ov004_02292598, func_ov004_021e2b14) != 3) {
+        if (WCM_StartupAsync(data_ov004_02292598, func_ov004_021e2b14) != 3) {
             OS_RestoreIrq(irq);
             return 0;
         }

@@ -8,8 +8,8 @@
  * so getting mwcc to constant-fold an arbitrary double expression to
  * this exact pattern would be an unnecessary, unverified risk versus
  * just shipping the bytes.
- * Consumer: func_020ab130 (strtod-style ASCII-to-double parser),
- * src/main/func_020ab130.s:1148,1152 (_LIT8, `ldmia r1, {r0, r1}` loads
+ * Consumer: __strtold (strtod-style ASCII-to-double parser),
+ * src/main/__strtold.s:1148,1152 (_LIT8, `ldmia r1, {r0, r1}` loads
  * this blob into the r0:r1 double-return register pair on the overflow
  * path, i.e. this is the HUGE_VAL / overflow return value)
  * (relocs.txt:18563 from:0x020ac130 kind:load to:0x0210283c

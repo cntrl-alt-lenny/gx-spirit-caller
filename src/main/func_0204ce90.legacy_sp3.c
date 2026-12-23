@@ -1,9 +1,11 @@
 /* func_0204ce90: clears 3 fields on the func_020498f0() singleton
  * (fresh call each time -- see func_0204be40.c's documented
- * convention), stashes a func_020930b0() tick pair, then dispatches
+ * convention), stashes a OS_GetTick() tick pair, then dispatches
  * on ->f15 across 3 mutually-exclusive guards, each either returning
  * 0 directly or funneling into a shared "return 1" exit.
  */
+
+#include <nitro/os_time.h>
 
 typedef struct {
     char _pad_00[0x15];
@@ -19,7 +21,6 @@ typedef struct {
 } Singleton0204ce90;
 
 extern Singleton0204ce90 *func_020498f0(void);
-extern long long func_020930b0(void);
 extern void func_020498dc(int x);
 extern int func_0204aaf4(void);
 extern int func_0204f0a8(int x);
@@ -36,7 +37,7 @@ int func_0204ce90(void *arg0) {
 
     {
         Singleton0204ce90 *r4 = func_020498f0();
-        t = func_020930b0();
+        t = OS_GetTick();
         r4->f1cc = (int)t;
         r4->f1d0 = (int)(t >> 32);
     }

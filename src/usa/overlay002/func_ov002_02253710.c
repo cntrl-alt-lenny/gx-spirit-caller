@@ -1,25 +1,26 @@
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Card { u32 id:13; u32 rest:19; };
 struct Player { char pad[0xf8]; struct Card card; u32 unknown; unsigned short hp; unsigned short pad2; u32 pad3; u32 bits; char tail[0x75c]; };
-extern struct Player data_ov002_022cf08c[];
-extern char data_ov002_022d008c[];
+
+
 extern int func_ov002_021bb338(int arg0);
 extern void func_ov002_021d950c(int id);
 int func_ov002_02253710(void) {
     int i;
     int shift;
     int result = 0;
-    u32 flags = *(u32 *)(data_ov002_022d008c + 0xd4);
+    u32 flags = data_ov002_022cf08c.leavingSlots;
     int id;
     struct Player *p;
     int card;
     for (i = 0, shift = 10; i < 2; i++, shift += 16) {
 
 
-        card = *(int *)&data_ov002_022cf08c[i & 1].card;
+        card = *(int *)&data_ov002_022cf08c.players[i & 1].slots[10].card;
         id = ((unsigned)(card << 19)) >> 19;
-        if (id != 0 && data_ov002_022cf08c[i & 1].hp != 0 &&
-            (((data_ov002_022cf08c[i & 1].bits >> 1) | (data_ov002_022cf08c[i & 1].bits >> 2)) & 1) == 0 &&
+        if (id != 0 && data_ov002_022cf08c.players[i & 1].slots[10].active != 0 &&
+            (((data_ov002_022cf08c.players[i & 1].slots[10].flags >> 1) | (data_ov002_022cf08c.players[i & 1].slots[10].flags >> 2)) & 1) == 0 &&
             (flags & (1 << shift)) == 0) {
             result = id;
         }
@@ -27,22 +28,7 @@ int func_ov002_02253710(void) {
     if (result == 0) {
         if (func_ov002_021bb338(0x13a2)) result = 0x10f4;
     }
-    if (*(int *)(data_ov002_022d008c + 0xdc) == result) return 0;
+    if (data_ov002_022cf08c.fieldSpell == result) return 0;
     func_ov002_021d950c(result);
     return 1;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -3,6 +3,16 @@
 #ifndef OV010_SCREENS_H
 #define OV010_SCREENS_H
 
+#include <nitro/fs.h>
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
+#include <nitro/std.h>
+#include <nnsys/g2d.h>
+#include <runtime/string_size.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -112,12 +122,8 @@ extern List data_ov005_021b1cdc;
 extern ScrollBar data_ov010_021b8b2c;
 extern TextState data_02102bb0;
 
-extern void Copy32(const void *src, void *dest, int size);
-extern void Fill32(int value, void *dest, int size);
-extern int Strlen(char *text);
 extern void Task_InvokeLocked(void *task);
 extern void *Task_PostLocked(int size, int align, int flags);
-extern void *Vram_GetBankBaseCD(void);
 extern void func_02001ba8(u16 *out, u16 a, u16 b);
 extern void func_02001cec(TextState *text, int width, int height);
 extern void func_02001d48(int language);
@@ -138,22 +144,8 @@ extern int func_0202ada4(int *text);
 extern char *func_0202c06c(int id);
 extern int func_020371b8(int id, int b, int c, int d);
 extern int func_0203737c(int a, int b, int c, int d);
-extern int NNS_G2dGetAnimSequenceByIdx(Cells *cells, u32 index);
-extern int NNS_G2dGetCellDataByIdx(int *tiles, u32 index);
-extern void func_0207eb80(Sprites *s);
-extern void func_0207ecac(Sprites *s);
-extern int func_0207ef74(Sprites *s, SpriteEntry *entries, u16 count);
 extern int func_0207f050(Sprites *s, u16 first, u16 count, int bank);
-extern void func_0207f338(void);
-extern void NNS_G2dSetCellAnimationSpeed(Animation *a, int value);
-extern int NNS_G2dTickCellAnimation(Animation *a, int step);
-extern void NNS_G2dInitCellAnimation(Animation *a, int cell, int *tiles);
-extern int func_0208c75c(volatile u16 *reg);
-extern void func_0208c79c(u16 *reg, int value);
-extern void func_0208cf48(int v);
-extern void func_0208cfd4(int v);
-extern void func_0208d050(int v);
-extern void func_02094410(int value, void *dest, int size);
+extern int GXx_GetMasterBrightness_(volatile u16 *reg);
 extern void func_02001c78(u32 colour, u32 shadow);
 extern void func_02001e20(TextState *text, int *x, int *y);
 extern int func_02004f9c(TextState *text, char *string, int x, int y, int size);
@@ -166,19 +158,9 @@ extern void func_0202cdd0(void);
 extern int func_0202d94c(void);
 extern int func_0202d9a4(void);
 extern int func_02038a84(Stream *stream, void *dest, int size);
-extern void *func_0208e118(void);
-extern void func_0208e230(int *reg, int first, int second, int a, int b);
 extern void func_0208f1c0(void);
-extern void func_0208f20c(void *source, int offset, int size);
 extern void func_0208f280(void);
-extern void func_0209281c(void *start, int size);
-extern void func_02094500(void *dest, int value, int size);
-extern int func_02097db0(Stream *stream, int offset, int origin);
-extern int func_02097efc(Stream *stream);
-extern int func_02097f44(Stream *stream, char *name);
-extern void func_02098294(Stream *stream);
 extern char *STD_SearchString(char *text, char *pattern);
-extern char *STD_CopyString(char *dest, const char *src);
 
 extern void func_ov005_021aae28(Layout *layout);
 extern void func_ov005_021aae60(Layout *layout);

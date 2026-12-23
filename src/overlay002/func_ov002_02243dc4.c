@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct S0223dad0 {
     u16 id;
     u16 side:1;
@@ -10,9 +11,8 @@ struct S0223dad0 {
 };
 struct Ov002Self;
 struct State { char pad[0x5b8]; int state; };
-struct Values { char pad[0xd70]; int a; int b; int c; };
 extern struct State data_ov002_022ce288;
-extern struct Values data_ov002_022d016c;
+
 extern int func_ov002_02243d28(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_021ae400(int a, int b);
@@ -40,8 +40,8 @@ int func_ov002_02243dc4(struct S0223dad0 *self) {
     case 3:
     case 5:
         if (func_ov002_022593f4() != 0) {
-            a = data_ov002_022d016c.a;
-            b = data_ov002_022d016c.b + data_ov002_022d016c.c;
+            a = data_ov002_022cf16c.selectedPlayer;
+            b = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
             func_ov002_021d8770(a, b);
             func_ov002_0223dad0(self, (u16)((unsigned char)a | ((unsigned char)b << 8)));
             if (func_ov002_02257878(self, func_ov002_02243d28) == 0)

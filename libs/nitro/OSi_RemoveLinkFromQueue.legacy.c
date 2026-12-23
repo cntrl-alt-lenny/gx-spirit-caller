@@ -1,28 +1,20 @@
-/*
- * Cross-project port:
- *   upstream: pokeheartgold:lib/NitroSDK/src/os/os_thread.c
- *   function: OSi_RemoveLinkFromQueue
- *   target:   OSi_RemoveLinkFromQueue (0x020921a8, size 0x34)
- *
- * Compiles with `.legacy.c` routing (mwcc 1.2/sp2p3 — exact SP match
- * to pokediamond's NitroSDK build flags). Brief 070 D1+D4: callee +
- * data-ref remap via parallel-reloc map.
- */
-
-
 #include <nitro/os_thread.h>
-#include <nitro/types.h>
+
+/* Takes the first thread out of a queue and returns it, or NULL if the queue is empty. Only the
+ * last thread to leave has its queue pointer cleared here. */
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue) {
-    OSThread *t = queue->head;
-    if (t) {
-        OSThread *next = t->link.next;
+    OSThread *first = queue->head;
+
+    if (first != NULL) {
+        OSThread *next = first->next;
+
         queue->head = next;
-        if (next) {
-            next->link.prev = NULL;
+        if (next != NULL) {
+            next->prev = NULL;
         } else {
             queue->tail = NULL;
-            t->queue = NULL;
+            first->queue = NULL;
         }
     }
-    return t;
+    return first;
 }

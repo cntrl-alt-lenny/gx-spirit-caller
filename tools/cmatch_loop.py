@@ -53,6 +53,11 @@ ATTEMPT_CAP = 3 (r7-10: "attempt-cap = 3, not the peer's 28 — one lane
 makes long-tail attempt economics infeasible"). A candidate that hasn't
 reached 100% after 3 attempts auto-parks rather than looping forever.
 
+TWO TIERS PER ATTEMPT: a source that compiles on the default tier but does
+not match is compiled once more as `.sp1p2.c` (mwcc 2.0/sp1p2). 14 functions
+match only there. Only an exact match keeps the suffix; otherwise the default
+tier's result is the one that counts. Both compiles are one attempt.
+
 THE C-MATCH SCENARIO (brief 620): an already-.s-matched candidate --
 the readable-C conversion target this whole tool exists to drain -- has
 NO gap object (dsd only emits one for byte ranges no TU claims, and an
@@ -103,6 +108,7 @@ import progress  # noqa: E402
 import suggest_coercion  # noqa: E402
 
 DEFAULT_STATE_PATH = ROOT / "build" / "cmatch_loop" / "state.json"
+SECOND_TIER_SUFFIX = ".sp1p2.c"
 ATTEMPT_CAP = 3  # r7-10
 
 
@@ -697,7 +703,12 @@ def unstage_source(path: Path, created: bool, previous_content: str | None, regi
     nothing if stage_source never touched the path (reuse_existing)."""
     if not created:
         return
-    if previous_content is not None:
+    if path.name.endswith(SECOND_TIER_SUFFIX):
+        path.unlink(missing_ok=True)
+        if previous_content is not None:
+            _write(path.with_name(path.name.removesuffix(SECOND_TIER_SUFFIX) + ".c"), previous_content)
+        _reconfigure(region)
+    elif previous_content is not None:
         _write(path, previous_content)
     elif path.is_file():
         path.unlink()
@@ -727,8 +738,14 @@ def draft_aside_path(c_path: Path) -> Path:
 def compile_and_fastmatch(c_path: Path, region: str, func: str) -> dict:
     """One serialized compile+fastmatch call. Thin wrapper over
     fastmatch.match_one so cmatch_loop's own logic stays independent of
-    fastmatch's exact return shape."""
-    result = fastmatch.match_one(c_path, region, func=func)
+    fastmatch's exact return shape.
+
+    The whole file is checked, not only `func`: status "incomplete" (never
+    an accept) is a function that matches in a file that does not. Exit code
+    3 is good enough here, because TemporaryGap takes the file out of
+    delinks.txt while it is tested; the detail then says that the draft is
+    not proven and what is open, and only the gate's SHA-1 build proves it."""
+    result = fastmatch.match_one(c_path, region)
     if result["status"] != "ok":
         return {"status": result["status"], "match_percent": None,
                 "detail": result.get("error", result["status"])}
@@ -736,8 +753,39 @@ def compile_and_fastmatch(c_path: Path, region: str, func: str) -> dict:
     if fn is None:
         return {"status": "no_functions", "match_percent": None,
                 "detail": f"{func} not found in compiled output"}
-    return {"status": fn["status"], "match_percent": fn.get("match_percent"),
-            "detail": fn.get("note", "")}
+    if fn.get("match_percent") == 100.0 and fastmatch.verdict(result) not in (0, 3):
+        others = [f"{part['name']}: {part.get('note') or part['match_percent']}"
+                  for part in [*result["functions"], *result.get("data", ())]
+                  if part.get("match_percent") != 100.0]
+        return {"status": "incomplete", "match_percent": 100.0,
+                "detail": "; ".join([*others, *result.get("layout", ())])}
+    detail = fn.get("note", "")
+    if fn.get("match_percent") == 100.0 and result.get("partial"):
+        detail = "NOT PROVEN YET, only the gate's SHA-1 build proves it: " + "; ".join(result["partial"])
+    return {"status": fn["status"], "match_percent": fn.get("match_percent"), "detail": detail}
+
+
+def try_second_tier(c_path: Path, region: str, func: str, outcome: dict) -> tuple[Path, dict]:
+    """Compile a staged source that is not exact on the default tier once more as `.sp1p2.c`.
+
+    Returns the path and result to go on with: the second tier's if it is exact, else the first
+    one's, with the file back under its default name. The file is renamed, not copied, because two
+    sources of one stem produce the same object, which ninja refuses."""
+    if outcome["match_percent"] is None or classify(
+            outcome["match_percent"], outcome["status"], 0) == "accept":
+        return c_path, outcome
+    second = c_path.with_name(c_path.name.removesuffix(".c") + SECOND_TIER_SUFFIX)
+    c_path.replace(second)
+    exact = False
+    try:
+        _reconfigure(region)
+        retry = compile_and_fastmatch(second, region, func)
+        exact = classify(retry["match_percent"], retry["status"], 0) == "accept"
+    finally:
+        if not exact:
+            second.replace(c_path)
+            _reconfigure(region)
+    return (second, retry) if exact else (c_path, outcome)
 
 
 def classify(match_percent: float | None, fastmatch_status: str, attempts: int) -> str:
@@ -871,6 +919,8 @@ def process_candidate(func: str, region: str, state: dict, *,
         c_path, created, previous_content = stage_source(
             region, module, func, source_text, reuse_existing=reuse_existing)
         outcome = compile_and_fastmatch(c_path, region, func)
+        if created:     # never rename a shipped file
+            c_path, outcome = try_second_tier(c_path, region, func, outcome)
         return dossier, outcome, c_path, created, previous_content
 
     def _finish(dossier: Dossier, outcome: dict) -> dict | None:
@@ -1033,9 +1083,11 @@ def invoke_batch_sha1(accepted_funcs: list[str], region: str, *, dry_run: bool =
     so a canary/demo run can prove the hand-off FORMAT is correct without
     any side effect at all.
     """
-    c_paths = [str(src_path(region, m2c_feed.resolve_symbol(region, f)["module"], f)
-                    .relative_to(ROOT))
-               for f in accepted_funcs]
+    c_paths = []
+    for f in accepted_funcs:
+        path = src_path(region, m2c_feed.resolve_symbol(region, f)["module"], f)
+        second = path.with_name(f + SECOND_TIER_SUFFIX)
+        c_paths.append(str((second if second.is_file() else path).relative_to(ROOT)))
     cmd = [sys.executable, "tools/batch_sha1.py", region, *c_paths, "--json"]
     if dry_run:
         cmd.append("--dry-run")

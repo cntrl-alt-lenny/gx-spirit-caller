@@ -1,13 +1,11 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 struct node {
     u16 kind;
     u16 pad2;
     u16 a:2; u16 b:1; u16 c:13;
 };
-struct Ent { u16 h; char pad[18]; };
-struct Player { struct Ent e[5]; char tail[0x868 - 100]; };
-extern struct Player data_ov002_022cf0c4[];
+
 extern int func_ov002_0223de48(void *self, int flag, int *outPtr);
 extern int func_ov002_021c8390(int a, int b);
 extern int func_ov002_021d5918(void *self, int a1, int a2, int a3, u16 a4, u16 a5);
@@ -23,8 +21,8 @@ int func_ov002_0221b188(struct node *self) {
             c = v1 & 0xff;
             d = ((u16)v1 >> 8) & 0xff;
             n = (func_ov002_021c8390(a, b) + 1) >> 1;
-            if (data_ov002_022cf0c4[a & 1].e[b].h == 0) return 0;
-            if (data_ov002_022cf0c4[c & 1].e[d].h == 0) return 0;
+            if (data_ov002_022cf08c.players[a & 1].slots[b].active == 0) return 0;
+            if (data_ov002_022cf08c.players[c & 1].slots[d].active == 0) return 0;
             i = n / 10;
             i = i * 2;
             func_ov002_021d5918(self, a, b, self->kind, 2, (u16)i);

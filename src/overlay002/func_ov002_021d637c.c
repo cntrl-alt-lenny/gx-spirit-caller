@@ -1,27 +1,19 @@
-extern char data_ov002_022cf1a6[];
-extern char data_ov002_022d0650[];
+#include "game/ov002_duel.h"
+
 extern void func_ov002_021de480(int lo, int hi, int c, int d);
 
-struct Ov002Node0650 {
-    unsigned short f0;
-    unsigned short f2lo : 4;
-    unsigned short f2hi : 12;
-    unsigned short f4;
-    unsigned short f6;
-};
-
 void func_ov002_021d637c(int player, int arg1, int c) {
-    unsigned short value = *(unsigned short *)(data_ov002_022cf1a6 + (player & 1) * 0x868 + arg1 * 20);
+    unsigned short value = data_ov002_022cf16c.players[player & 1].slots[arg1].chain;
 
     if (value == 0) {
         return;
     }
     do {
-        struct Ov002Node0650 *node = (struct Ov002Node0650 *)(data_ov002_022d0650 + value * 8);
-        value = node->f6;
-        if (c == node->f2lo) {
-            int lo = node->f0 & 0xff;
-            int hi = (node->f0 >> 8) & 0xff;
+        Ov002Node *node = &data_ov002_022cf16c.nodes[value];
+        value = node->next;
+        if (c == node->kind) {
+            int lo = node->pair & 0xff;
+            int hi = (node->pair >> 8) & 0xff;
             func_ov002_021de480(lo, hi, 0, 0);
         }
     } while (value != 0);

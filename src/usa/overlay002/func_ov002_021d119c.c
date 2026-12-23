@@ -1,33 +1,4 @@
-typedef struct Card {
-    unsigned id:13;
-    unsigned side:1;
-    unsigned other:6;
-    unsigned b20:1;
-    unsigned rest:11;
-} Card;
-
-typedef struct Slot {
-    unsigned f0;
-    unsigned pad[4];
-} Slot;
-
-typedef struct Player {
-    char pad0[0x14];
-    unsigned cntA;
-    unsigned pad18;
-    unsigned cntB;
-    char pad20[0x20];
-    Slot slots[12];
-    char pad130[0x2e8];
-    Card wa[110];
-    Card wb[100];
-    char padEnd[0x108];
-} Player;
-
-typedef struct Duel {
-    char pad[0xd0];
-    unsigned fd0;
-} Duel;
+#include "../game/ov002_duel.h"
 
 typedef struct Misc {
     unsigned short flags;
@@ -36,8 +7,7 @@ typedef struct Misc {
 } Misc;
 
 extern Misc data_ov002_022ce870;
-extern Player data_ov002_022cf08c[];
-extern Duel data_ov002_022d008c;
+
 extern int func_ov002_0229acd0(int a, int b, int c, int d);
 extern void func_ov002_021b2718(void);
 
@@ -48,16 +18,16 @@ void func_ov002_021d119c(void) {
     func_ov002_0229acd0(0x48, (data_ov002_022ce870.flags & 0x8000) ? 1 : 0, 0, 0);
     for (p = 0; p < 2; p++) {
         for (i = 0; i <= 11; i++) {
-            data_ov002_022cf08c[p & 1].slots[i].f0 = (unsigned short)data_ov002_022cf08c[p & 1].slots[i].f0;
+            data_ov002_022cf08c.players[p & 1].slots[i].flags = (unsigned short)data_ov002_022cf08c.players[p & 1].slots[i].flags;
         }
     }
-    data_ov002_022d008c.fd0 = (unsigned short)data_ov002_022d008c.fd0;
+    data_ov002_022cf08c.flags = (unsigned short)data_ov002_022cf08c.flags;
     for (p = 0; p < 2; p++) {
-        for (i = 0; i < data_ov002_022cf08c[p & 1].cntA; i++) {
-            data_ov002_022cf08c[p & 1].wa[i].b20 = 1;
+        for (i = 0; i < data_ov002_022cf08c.players[p & 1].graveCount; i++) {
+            data_ov002_022cf08c.players[p & 1].grave[i].unk20 = 1;
         }
-        for (i = 0; i < data_ov002_022cf08c[p & 1].cntB; i++) {
-            data_ov002_022cf08c[p & 1].wb[i].b20 = 1;
+        for (i = 0; i < data_ov002_022cf08c.players[p & 1].removedCount; i++) {
+            data_ov002_022cf08c.players[p & 1].removed[i].unk20 = 1;
         }
     }
     func_ov002_021b2718();

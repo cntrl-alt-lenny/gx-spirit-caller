@@ -6,9 +6,9 @@ void func_ov004_021de850(WMBssDesc *desc, AossScanEntry *entry) {
     int count;
     int mode;
     entry->length = desc->nameLength;
-    func_020944a4(desc->name, entry->name, sizeof(entry->name));
+    MIi_CpuCopy16(desc->name, entry->name, sizeof(entry->name));
     entry->channel = desc->channel;
-    func_020944a4(desc->bssid, entry->bssid, sizeof(entry->bssid));
+    MIi_CpuCopy16(desc->bssid, entry->bssid, sizeof(entry->bssid));
     count = 0;
     for (i = 0; i < 12; i++) {
         if (desc->supportedRates & data_ov004_0220a30c[i].mask) {

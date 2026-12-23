@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
 extern char *func_02055224(char *str);
 extern int func_0205a900(int *self, int key, int value);
@@ -6,7 +8,6 @@ extern int func_0205ae18(void *a, char *b, char *c);
 extern int func_0205ff4c(void *p, char *msg);
 extern void func_0206043c(char *dst, char *src, int n);
 extern int func_020aace8(const char *s);
-extern int func_020acd0c(const char *s);
 extern unsigned char data_020c35e0[];
 extern char data_021006e8[];
 extern char data_02100704[];
@@ -117,11 +118,11 @@ int func_0205a118(int *self, int key, char *value) {
         if (result) return result;
         break;
     case 0x70d:
-        result = func_0205a900(self, 0x70d, func_020acd0c(value));
+        result = func_0205a900(self, 0x70d, atol(value));
         if (result) return result;
         break;
     case 0x70e:
-        result = func_0205a900(self, 0x70e, func_020acd0c(value));
+        result = func_0205a900(self, 0x70e, atol(value));
         if (result) return result;
         break;
     case 0x70f:
@@ -130,7 +131,7 @@ int func_0205a118(int *self, int key, char *value) {
         if (result) return result;
         break;
     case 0x710:
-        result = func_0205a900(self, 0x710, func_020acd0c(value));
+        result = func_0205a900(self, 0x710, atol(value));
         if (result) return result;
         break;
     case 0x711:
@@ -139,15 +140,15 @@ int func_0205a118(int *self, int key, char *value) {
         if (result) return result;
         break;
     case 0x712:
-        result = func_0205a900(self, 0x712, func_020acd0c(value));
+        result = func_0205a900(self, 0x712, atol(value));
         if (result) return result;
         break;
     case 0x714:
-        result = func_0205a900(self, 0x714, func_020acd0c(value));
+        result = func_0205a900(self, 0x714, atol(value));
         if (result) return result;
         break;
     case 0x715:
-        result = func_0205a900(self, 0x715, func_020acd0c(value));
+        result = func_0205a900(self, 0x715, atol(value));
         if (result) return result;
         break;
     case 0x716:

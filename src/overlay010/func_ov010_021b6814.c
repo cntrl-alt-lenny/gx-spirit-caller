@@ -324,11 +324,11 @@ int func_ov010_021b72c0(void) {
     *(volatile u16 *)0x04001050 = 0;
     Fill32(0, s, sizeof(Screen));
     data_ov010_021b9890.choice = -1;
-    func_02094504(0x200, (void *)0x07000400, 0x400);
-    func_02094504(0, (void *)0x05000400, 0x400);
-    func_0208d138(4);
-    func_0208d0bc(8);
-    func_0208d030(0x80);
+    MIi_CpuClearFast(0x200, (void *)0x07000400, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBGExtPltt(0x80);
     *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & 0x43) | 0xd10;
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 0xf00;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x1f88;
@@ -339,7 +339,7 @@ int func_ov010_021b72c0(void) {
     data_ov010_021b9890.text[0] = data_02104f4c.language;
     func_02005bfc(2);
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & 0xffcfffef) | 0x200010;
-    func_0207f420();
+    NNS_G2dInitOamManagerModule();
     func_0207f138(&data_ov010_021b9890.sprites, 0, 0x80, 1);
     *(volatile u16 *)0x04001008 &= ~0x40;
     *(volatile unsigned char *)0x0400104c = 0;
@@ -519,7 +519,7 @@ int func_ov010_021b7d60(void) {
     int total = 0;
     SpriteEntry *out = data_ov010_021b9bec;
     Screen *s = &data_ov010_021b9890;
-    int brightness = func_0208c844((volatile u16 *)0x0400006c);
+    int brightness = GXx_GetMasterBrightness_((volatile u16 *)0x0400006c);
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1f00;
     ((volatile BgControl *)0x04001008)->priority = 2;
     ((volatile BgControl *)0x0400100a)->priority = 0;
@@ -530,12 +530,12 @@ int func_ov010_021b7d60(void) {
     *(volatile u32 *)0x04001018 = 0;
     *(volatile u32 *)0x0400101c = 0;
     *(volatile u32 *)0x04001000 |= 0x10000;
-    func_0207ed94(&data_ov010_021b9890.sprites);
-    func_0207ec68(&data_ov010_021b9890.sprites);
+    NNS_G2dApplyOamManagerToHW(&data_ov010_021b9890.sprites);
+    NNS_G2dResetOamManagerBuffer(&data_ov010_021b9890.sprites);
     total += func_ov010_021b6c4c(&out);
     total += func_ov010_021b2924(&data_ov010_021b9890.back, &data_ov010_021b9890.sprites, &out);
-    if (total > 0) func_0207f05c(&s->sprites, data_ov010_021b9bec, (u16)total);
-    func_0208c884((u16 *)0x0400106c, brightness);
+    if (total > 0) NNS_G2dEntryOamManagerOam(&s->sprites, data_ov010_021b9bec, (u16)total);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c, brightness);
     if (data_ov010_021b8d44.fade == 0) {
         int mode = 2;
         s->scroll->disabled = 0;
@@ -556,8 +556,8 @@ int func_ov010_021b7eac(void) {
     SpriteEntry *out = data_ov010_021b9bec;
     int result = total;
     int mode = data_ov010_021b9890.mode;
-    func_0207ed94(&data_ov010_021b9890.sprites);
-    func_0207ec68(&data_ov010_021b9890.sprites);
+    NNS_G2dApplyOamManagerToHW(&data_ov010_021b9890.sprites);
+    NNS_G2dResetOamManagerBuffer(&data_ov010_021b9890.sprites);
     switch (data_ov010_021b9890.mode) {
     case 2:
         total += func_ov010_021b6c4c(&out);
@@ -637,7 +637,7 @@ int func_ov010_021b7eac(void) {
         break;
     }
     total += func_ov010_021b2924(&s->back, &s->sprites, &out);
-    if (total > 0) func_0207f05c(&s->sprites, data_ov010_021b9bec, (u16)total);
+    if (total > 0) NNS_G2dEntryOamManagerOam(&s->sprites, data_ov010_021b9bec, (u16)total);
     if (func_02006194() == 0) {
         switch (s->mode) {
         case 2: mode = func_ov010_021b6e84(); break;
@@ -703,18 +703,18 @@ int func_ov010_021b8514(void) {
     Screen *s = &data_ov010_021b9890;
     SpriteEntry *out;
     int total;
-    brightness = func_0208c844((volatile u16 *)0x0400006c);
+    brightness = GXx_GetMasterBrightness_((volatile u16 *)0x0400006c);
     out = data_ov010_021b9bec;
     total = 0;
-    func_0207ed94(&data_ov010_021b9890.sprites);
-    func_0207ec68(&data_ov010_021b9890.sprites);
+    NNS_G2dApplyOamManagerToHW(&data_ov010_021b9890.sprites);
+    NNS_G2dResetOamManagerBuffer(&data_ov010_021b9890.sprites);
     switch (data_ov010_021b9890.mode) {
     case 3: total += func_ov010_021b6c4c(&out); break;
     case 7: total += func_ov010_021b7104(&out); break;
     }
     total += func_ov010_021b2924(&s->back, &s->sprites, &out);
-    if (total > 0) func_0207f05c(&s->sprites, data_ov010_021b9bec, (u16)total);
-    func_0208c884((u16 *)0x0400106c, brightness);
+    if (total > 0) NNS_G2dEntryOamManagerOam(&s->sprites, data_ov010_021b9bec, (u16)total);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c, brightness);
     if (data_ov010_021b8d44.fade == 0) *(volatile u32 *)0x04001000 &= ~0x1f00;
     return 1;
 }

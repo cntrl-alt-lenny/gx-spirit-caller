@@ -1,8 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct { u32 id:13; u32 flags:19; } Card;
-extern char data_ov002_022cf08c[];
+#include "../game/ov002_duel.h"
+
 typedef struct { char pad[0xd40]; u32 count; } Work;
 extern Work data_ov002_022d008c;
 extern int func_ov002_021c1874(int self, int arg1);
@@ -16,7 +13,7 @@ int func_ov002_021d500c(int self, int slot) {
     int other;
     int target;
     if (func_ov002_021c1874(self, slot) != 0) return 0;
-    if (((Card *)(data_ov002_022cf08c + (self & 1) * 0x868 + slot * 20 + 0x30))->id != 0) {
+    if (data_ov002_022cf08c.players[self & 1].slots[slot].card.id != 0) {
         other = func_ov002_021c1008(self, slot, 0);
         if (other != self) {
             target = func_ov002_021bc5e4(other);
@@ -38,5 +35,3 @@ int func_ov002_021d500c(int self, int slot) {
     }
     return 0;
 }
-
-

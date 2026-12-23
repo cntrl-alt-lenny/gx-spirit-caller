@@ -6,8 +6,8 @@
 
         .extern data_02101d4c
         .extern data_02101d44
-        .extern func_0207dee0
-        .extern func_0207ded0
+        .extern AllocatorAllocForExpHeap
+        .extern AllocatorFreeForExpHeap
 
         .section .rodata
 
@@ -33,8 +33,8 @@ data_020bee84:
 
         .global data_020beea4
 data_020beea4:
-        .word func_0207dee0
-        .word func_0207ded0
+        .word AllocatorAllocForExpHeap
+        .word AllocatorFreeForExpHeap
 
         .global data_020beeac
 data_020beeac:

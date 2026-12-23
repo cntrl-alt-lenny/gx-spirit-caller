@@ -1,3 +1,6 @@
+#include <nitro/fs.h>
+#include <nitro/os_cache.h>
+
 typedef struct {
     char pad[0x24];
     unsigned int f24;
@@ -16,8 +19,6 @@ extern char *func_02006b4c(Info_02006e28 *info, int a, char *name);
 extern int func_02007104(char *s, char *t);
 extern unsigned int func_0207d3ac(int a, unsigned int b);
 extern void func_02038ad4(Info_02006e28 *info, unsigned int *dst, int n);
-extern void func_020928e8(unsigned int *p, int n);
-extern void func_02097ff0(Info_02006e28 *info);
 
 int func_02006e28(int a, unsigned int b) {
     Info_02006e28 info;
@@ -35,11 +36,11 @@ int func_02006e28(int a, unsigned int b) {
     res = func_0207d3ac(data_02104f1c.f1c, b);
     if (found) {
         func_02038ad4(&info, &hdr, 4);
-        func_020928e8(&hdr, 4);
+        DC_StoreRange(&hdr, 4);
         res = res >= (hdr >> 8);
     } else {
         res = (info.f28 - info.f24) <= res;
     }
-    func_02097ff0(&info);
+    FS_CloseFile(&info);
     return res;
 }

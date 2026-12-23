@@ -1,17 +1,15 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
+
 typedef struct Card {
  u16 id;
  u16 side:1; u16 pad2:15;
  u16 pad3:6; u16 value:9; u16 pad4:1;
 } Card;
 struct Ctrl { char pad[0x5a8]; int state; int count; };
-struct Global { char pad[0xd44]; int flag; };
-struct Record { u32 card:13; u32 bit:1; u32 pad:8; u32 value:8; u32 pad2:2; };
 extern struct Ctrl data_ov002_022ce288;
-extern struct Global data_ov002_022d016c;
+
 extern int data_ov002_022cd744[];
-extern char data_ov002_022cf16c[];
+
 extern int func_ov002_021ae4bc(int self, int idx);
 extern int func_ov002_021ba294(int player, int arg1);
 extern int func_ov002_021bc618(int arg0);
@@ -23,7 +21,7 @@ extern int func_ov002_021e286c(int arg0);
 extern void func_ov002_021e2b3c(int unused0);
 extern void func_ov002_021e2c5c(int unused0);
 extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
-extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, u32 e);
+extern void func_ov002_0227ac64(int a, Ov002CardWord *b, int c, int d, u32 e);
 int func_ov002_022183b8(Card *card) {
  switch (data_ov002_022ce288.state) {
  case 0x80:
@@ -43,7 +41,7 @@ int func_ov002_022183b8(Card *card) {
  case 0x7e:
   if(func_ov002_021bc618(card->side)==0 || func_ov002_0225368c(card->side,card->id,0)==0) return 0x64;
   if(card->id==0x136a && data_ov002_022ce288.count!=0) return 0x64;
-  if(data_ov002_022cd744[card->side]==1) data_ov002_022d016c.flag=1;
+  if(data_ov002_022cd744[card->side]==1) data_ov002_022cf16c.dialogResult=1;
   else {
    switch(card->id) {
    case 0x1339: func_ov002_021ae4bc(0x35,card->value); break;
@@ -52,19 +50,19 @@ int func_ov002_022183b8(Card *card) {
   }
   return 0x7d;
  case 0x7d:
-  if(data_ov002_022d016c.flag==0) return 0x64;
+  if(data_ov002_022cf16c.dialogResult==0) return 0x64;
   if(data_ov002_022ce288.count++==0) func_ov002_021e2b3c(data_ov002_022ce288.count);
   switch(card->id) {
   case 0x1339: {
    int side=card->side;
    int index=func_ov002_021ba294(side,card->id);
-   func_ov002_0227ac64(side,(struct Record *)(data_ov002_022cf16c+(side&1)*0x868+0x260)+index,1,0,0);
+   func_ov002_0227ac64(side,&data_ov002_022cf16c.players[side&1].deck[index],1,0,0);
    break;
   }
   case 0x133a: case 0x136a: {
    int side=card->side;
    int index=func_ov002_021ba294(side,card->id);
-   func_ov002_0227ac64(side,(struct Record *)(data_ov002_022cf16c+(side&1)*0x868+0x260)+index,0,1,0);
+   func_ov002_0227ac64(side,&data_ov002_022cf16c.players[side&1].deck[index],0,1,0);
    break;
   }
   }
@@ -76,4 +74,3 @@ int func_ov002_022183b8(Card *card) {
  default: return 0;
  }
 }
-

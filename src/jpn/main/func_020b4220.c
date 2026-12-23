@@ -1,7 +1,7 @@
-/* func_020b4220: minimal pass-through thunk to func_020b40f4. */
+/* func_020b4220: minimal pass-through thunk to sys_exit. */
 
-extern void func_020b40f4(void *p);
+extern void sys_exit(void *p);
 
 void func_020b4220(void *p) {
-    func_020b40f4(p);
+    sys_exit(p);
 }

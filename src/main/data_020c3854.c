@@ -10,7 +10,7 @@
  * literal), +0x8 a 32-byte `%[...]` scanset character-class bitmap
  * (indexed via `base + (idx>>3)` with idx a runtime character value,
  * and two independent hard 32-iteration build loops -- computed-stride,
- * not size-inferred). Caller func_020a9e58.s independently reads back
+ * not size-inferred). Caller __sformatter.s independently reads back
  * offsets +0x0 and +0x3 of the same struct, confirming the field
  * layout from a second function.
  */

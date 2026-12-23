@@ -113,7 +113,7 @@ void func_ov004_021efcf8(void) {
 
     text = func_ov004_021ff18c(0, data_ov004_022095b8[func_ov004_021e78d0()]);
     str = func_ov004_021e7f04(data_ov004_02293b5c, message);
-    func_020aeda4(number, 8, data_ov004_0220ad34, -data_ov004_02293bc0);
+    swprintf(number, 8, data_ov004_0220ad34, -data_ov004_02293bc0);
     y = data_ov004_022095ca[func_ov004_021e78d0()][0];
     x = data_ov004_022095c8[func_ov004_021e78d0()][0];
     func_ov004_021feec4(text, x, y, 2, 10, number, 0);

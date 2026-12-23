@@ -5,12 +5,12 @@
 #define OV017_CORE_H
 
 /* --- dominant data bases ------------------------------------------------ */
-extern char data_ov017_021b8470[];   /* scene-A controller struct           */
-extern char data_ov017_021b8794[];   /* scene-B controller struct           */
-extern char data_ov017_021b8420[];   /* script state: [+0]=step idx, [+4]=t  */
-extern char data_ov017_021b7f20[];   /* step-handler fn-ptr table [idx<<2]   */
-extern char data_ov017_021b8128[];   /* sub-scene event table                */
-extern char data_ov017_021b867c[];   /* render-job handle array [0/4/8]      */
+extern char gOv017_Menu[];   /* scene-A controller struct           */
+extern char gOv017_Player[];   /* scene-B controller struct           */
+extern char gOv017_SceneState[];   /* script state: [+0]=step idx, [+4]=t  */
+extern char gOv017_ClosetSteps[];   /* step-handler fn-ptr table [idx<<2]   */
+extern char gOv017_PathBuffers[];   /* sub-scene event table                */
+extern char gOv017_PlayerPalettes[];   /* render-job handle array [0/4/8]      */
 
 /* controller sub-state lives at controller+0x100 (a SubState struct):
  *   +0xd0 (u16) row count   +0xd8/+0xda (u16) event-flag words

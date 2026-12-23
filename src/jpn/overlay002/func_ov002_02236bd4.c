@@ -1,4 +1,4 @@
-typedef unsigned short u16; typedef unsigned int u32;
+#include "../game/ov002_duel.h"
 
 typedef struct {
     u16 f_0;
@@ -15,27 +15,10 @@ struct Entry {
     u16 value : 9;
     u16 high : 1;
 };
-struct Row {
-    u32 pad0 : 13;
-    u32 low : 1;
-    u32 pad1 : 8;
-    u32 high : 8;
-    u32 pad2 : 2;
-    char pad[16];
-};
-struct Side {
-    char pad[48];
-    struct Row rows[104];
-    char tail[24];
-};
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
 
 int func_ov002_02236bd4(struct Entry *self, int unused1) {
-    struct Row *row = (struct Row *)(data_ov002_022cf08c + (self->side & 1) * 0x868 + 0x30 + self->index * 20);
-    if (self->value != row->high * 2 + row->low) return 0;
-    if (*(u16 *)(data_ov002_022cf0c4 + (self->side & 1) * 0x868 + self->index * 20) == 0) return 0;
+    Ov002Slot *row = &data_ov002_022cf08c.players[self->side & 1].slots[self->index];
+    if (self->value != row->card.index * 2 + row->card.player) return 0;
+    if (data_ov002_022cf08c.players[self->side & 1].slots[self->index].active == 0) return 0;
     return func_ov002_02210014((Self02210104 *)self, unused1);
 }
-
-

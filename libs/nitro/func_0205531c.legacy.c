@@ -1,13 +1,3 @@
-/*
- * Cross-project port:
- *   upstream: pokediamond:arm9/lib/NitroSDK/src/FX.c
- *   function: FX_Init
- *   target:   func_0205531c (0x0205531c, size 0x4)
- *
- * Compiles with `.legacy.c` routing (mwcc 1.2/sp2p3 — exact SP match
- * to pokediamond's NitroSDK build flags). Brief 070 D1 callee remap.
- */
-
-void func_0205531c() {
-    return;
+/* Does nothing: called by func_02064aa0 and func_02067354. */
+void func_0205531c(void) {
 }

@@ -25,7 +25,7 @@ extern int func_ov011_021cc4c8(Actor *);
 extern void func_ov000_021ac478(Actor *,unsigned,unsigned,unsigned,unsigned),func_ov000_021ac530(Actor *,int (*)(Actor *)),func_ov000_021ac508(int *,int,int);
 extern void func_ov011_021d2c64(void *),func_ov011_021d0c1c(void);
 extern int func_ov011_021d0c38(void);
-extern void func_ov011_021d0e58(int,unsigned),func_ov011_021d11c8(int,unsigned),func_ov011_021d0f8c(int,int,int),func_02005800(void (*)(void)),func_0208c940(void),func_ov000_021b282c(int);
+extern void func_ov011_021d0e58(int,unsigned),func_ov011_021d11c8(int,unsigned),func_ov011_021d0f8c(int,int,int),func_02005800(void (*)(void)),GX_DispOn(void),func_ov000_021b282c(int);
 extern void func_ov011_021ce324(int),func_ov011_021ca67c(void),func_02018ecc(int,int *,int *);
 extern unsigned func_02019184(int),func_0201b6e4(int);
 extern void func_ov011_021ce334(int,int),func_ov011_021cada4(int);
@@ -69,7 +69,7 @@ int func_ov011_021cb574(void) {
  for(j=0;j<10;j++)func_ov011_021d0c38();
  func_ov011_021d0e58(0,0);
  for(j=1;j<10;j++) {func_ov011_021d0e58(j,1);func_ov011_021d11c8(j,0);func_ov011_021d0f8c(j,((j-1)<<8)+0xd880,0);}
- func_02005800(func_ov011_021ca0ac);func_0208c940();
+ func_02005800(func_ov011_021ca0ac);GX_DispOn();
  *(volatile unsigned *)0x04001000 |=0x10000;
  func_ov000_021b282c(0);
  s->value=*(int *)(data_021040ac+0x48);*(int *)(data_021040ac+0x48)=0;

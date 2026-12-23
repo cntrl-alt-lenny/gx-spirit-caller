@@ -1,7 +1,8 @@
+#include <nitro/mi.h>
+
 extern int func_02034734(void);
 extern int func_020347c0(void);
 extern void *func_02005d90(int, int);
-extern void func_020943b0(int unused0, int unused1, int unused2);
 extern void func_ov003_021cd2e4(void *, int);
 extern void func_ov003_021cd6a0(void *);
 extern void func_ov003_021ce3a8(void *);
@@ -15,7 +16,7 @@ int func_ov003_021cbca4(void *s) {
         attr2 = func_020347c0();
         sprite.attr01 = 0x40f02000;
         sprite.attr2 = (attr2 << 1) | 0x800;
-        func_020943b0((int)&sprite, (int)func_02005d90(1, 0), 6);
+        MIi_CpuCopy16((int)&sprite, (int)func_02005d90(1, 0), 6);
     }
     func_ov003_021cd2e4(s, 0);
     func_ov003_021cd2e4(s, 1);

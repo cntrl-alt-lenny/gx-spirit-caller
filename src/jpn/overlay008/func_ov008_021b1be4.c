@@ -1,7 +1,8 @@
+#include <nitro/g2.h>
+
 typedef struct { int values[20]; } AnimationTable;
 extern const AnimationTable data_ov008_021b22bc;
 extern int *data_ov008_021b25ec;
-extern int func_0208e0e4(void);
 
 void func_ov008_021b1be4(int enabled) {
     AnimationTable table = data_ov008_021b22bc;
@@ -10,7 +11,7 @@ void func_ov008_021b1be4(int enabled) {
     int row, col;
 
     selected = table.values[(unsigned int)(data_ov008_021b25ec[9] / 4) % 20];
-    dst = (unsigned short *)(func_0208e0e4() + 0x4f6);
+    dst = (unsigned short *)((char *)G2_GetBG1ScrPtr() + 0x4f6);
     if (enabled == 0 || selected < 0) {
         for (row = 0; row < 3; row++) {
             for (col = 0; col < 5; col++) {

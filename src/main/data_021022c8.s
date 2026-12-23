@@ -1,5 +1,5 @@
-; data_021022c8 (12 bytes, 4-aligned): VecFx32 -- write-only runtime
-; scratch, the twin of data_02102280 for mirror handler func_02083718
+; data_021022c8 (12 bytes, 4-aligned): fx32 x, y, z -- write-only runtime
+; scratch, the twin of data_02102280 for mirror handler NNSi_G3dFuncSbc_BBY
 ; (dispatch table data_021022e0 slot 8): translation (row 3) of an
 ; on-stack 4-row matrix ahead of a GX FIFO MTX_MULT_4x3 command.
 ; See docs/research/data/cm-restock-carve-2-2026-08-08.md for the full

@@ -266,3 +266,7 @@ src/usa/overlay015/bss/data_ov015_bss_021b5cd0.s:
 src/usa/overlay015/func_ov015_021b2180.c:
     complete
     .text start:0x021b2180 end:0x021b2234
+
+src/usa/overlay015/sinit_ov015_021b59fc.c:
+    complete
+    .init start:0x021b59fc end:0x021b5a28

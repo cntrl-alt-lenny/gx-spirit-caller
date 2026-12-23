@@ -36,6 +36,8 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -250,7 +252,7 @@ class TestObjdumpExecution(unittest.TestCase):
         with mock.patch.object(fastmatch, "ninja_compile_one", return_value=(True, "")), \
              mock.patch.object(fastmatch, "_OBJDUMP", "stub-objdump"), \
              mock.patch.object(fastmatch.subprocess, "run", return_value=completed):
-            result = fastmatch.match_one(Path("src/main/func_X.c"), "eur")
+            result = fastmatch.match_one(Path("src/main/func_X.c"), "eur", unresolved=True)
 
         self.assertEqual(result["status"], "objdump_error")
         self.assertIn("Library not loaded: libzstd.1.dylib", result["error"])
@@ -428,7 +430,14 @@ class TestNinjaCompileOneSelfHeal(unittest.TestCase):
         self.s_path.write_bytes(self.s_original_bytes)
 
         self.out_o = self.root / "build/eur/src/main/func_X.o"
-        (self.root / "build.ninja").write_text("")
+        self.out_o.parent.mkdir(parents=True)
+        (self.root / "build.ninja").write_text(
+            "build build/eur/src/main/func_X.o: mwcc src/main/func_X.c | $\n    mwccarm.exe\n")
+
+    def _made(self):
+        """What a successful ninja leaves."""
+        self.out_o.write_bytes(b"new")
+        return self._completed(0)
 
     def _completed(self, returncode: int, stderr: str = "", stdout: str = ""):
         return subprocess.CompletedProcess(
@@ -449,7 +458,7 @@ class TestNinjaCompileOneSelfHeal(unittest.TestCase):
                 # self-heal) succeeds.
                 if sum(1 for c in calls if c[0] == "ninja") == 1:
                     return self._completed(1, stderr=collision_err)
-                return self._completed(0)
+                return self._made()
             # configure.py invocations (self-heal reconfigure, then the
             # best-effort resync after restoring the sibling).
             return self._completed(0)
@@ -578,7 +587,7 @@ class TestNinjaCompileOneSelfHeal(unittest.TestCase):
             if cmd[0] == "ninja":
                 if sum(1 for c in calls if c[0] == "ninja") == 1:
                     return self._completed(1, stderr=collision_err)
-                return self._completed(0)
+                return self._made()
             return self._completed(0)
 
         with mock.patch("fastmatch.subprocess.run", side_effect=fake_run):
@@ -617,7 +626,7 @@ class TestNinjaCompileOneSelfHeal(unittest.TestCase):
             if cmd[0] == "ninja":
                 if sum(1 for c in calls if c[0] == "ninja") == 1:
                     return self._completed(1, stderr=collision_err)
-                return self._completed(0)
+                return self._made()
             return self._completed(0)
 
         with mock.patch("fastmatch.subprocess.run", side_effect=fake_run):
@@ -634,6 +643,61 @@ class TestNinjaCompileOneSelfHeal(unittest.TestCase):
         self.assertEqual(self.s_path.read_bytes(), self.s_original_bytes)
         self.assertEqual(other1_s.read_bytes(), b"@ func_A\r\n")
         self.assertEqual(other2_s.read_bytes(), b"@ func_B\r\n")
+
+
+@unittest.skipUnless(shutil.which("ninja"), "needs ninja")
+class TestTheFileOnDiskIsWhatIsCompiled(unittest.TestCase):
+    """With the real ninja: its 'compiler' copies the source, so the object shows what went in."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        mock.patch("fastmatch.ROOT", self.root).start()
+        self.addCleanup(mock.patch.stopall)
+        self.source = self.root / "src/main/func_X.c"
+        self.source.parent.mkdir(parents=True)
+        self.source.write_text("right")
+        self.out_o = self.root / "build/eur/src/main/func_X.o"
+        (self.root / "copy.py").write_text("import shutil, sys; shutil.copyfile(*sys.argv[1:])")
+        self.rule("src/main/func_X.c")
+
+    def rule(self, source: str) -> None:
+        (self.root / "build.ninja").write_text(
+            f"rule cc\n  command = \"{sys.executable}\" copy.py $in $out\n"
+            f"build {Path('build/eur/src/main/func_X.o')}: cc $\n    {Path(source)}\n")
+
+    def compile(self) -> tuple[bool, str]:
+        return fastmatch.ninja_compile_one(self.out_o, self.source, "eur")
+
+    def test_a_changed_file_with_an_older_time_stamp(self):
+        self.assertEqual(self.compile(), (True, ""))
+        self.source.write_text("wrong")
+        os.utime(self.source, (1, 1))
+        self.assertEqual(self.compile(), (True, ""))
+        self.assertEqual(self.out_o.read_text(), "wrong")
+
+    def test_a_draft_beside_the_s_file_that_ninja_still_uses(self):
+        (self.root / "src/main/func_X.s").write_text("original")
+        self.rule("src/main/func_X.s")
+        ok, error = self.compile()
+        self.assertFalse(ok)
+        self.assertIn("from src/main/func_X.s, not from this file", error)
+        self.assertIn("configure.py eur", error)
+
+    def test_a_file_that_ninja_does_not_know(self):
+        self.source = self.source.with_name("func_Y.c")
+        self.source.write_text("new")
+        self.out_o = self.out_o.with_name("func_Y.o")
+        ok, error = self.compile()
+        self.assertFalse(ok)
+        self.assertIn("configure.py eur", error)
+
+    def test_an_object_that_ninja_did_not_make(self):
+        (self.root / "copy.py").write_text("")
+        ok, error = self.compile()
+        self.assertFalse(ok)
+        self.assertIn("ninja made no", error)
 
 
 class TestFindStaleCSCollisions(unittest.TestCase):

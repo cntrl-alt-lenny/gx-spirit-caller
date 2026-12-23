@@ -8,7 +8,7 @@
  * `data_020c31f8[a2]` with a2 a real runtime parameter — this retype
  * makes that existing extern correctly typed against the real
  * definition instead of merely link-compatible across TUs. Three
- * other consumers (func_0208a8f8.s, func_02087ab4.s, func_0203ad44.s)
+ * other consumers (NNSi_SndArcStrmMain.s, NNSi_SndPlayerMain.s, func_0203ad44.s)
  * only take the array's address (raw `.word data_020c31f8` literal
  * pool entries), so they need no change. Byte content is an exact
  * reinterpretation of the same bytes previously shipped as

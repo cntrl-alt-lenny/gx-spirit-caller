@@ -85,7 +85,8 @@ Matching one function by hand:
 Hard functions that resist a clean C match can be shipped as byte-exact
 assembly (`.s`) to keep the ROM round-tripping, then converted to C later.
 `tools/cmatch_loop.py` drafts, compiles and scores a list of candidates
-(steps 3 and 4); it never commits, and nothing it accepts counts until the
+(steps 3 and 4), on 2.0/sp1p5 and, without a match, on 2.0/sp1p2; it never
+commits, and nothing it accepts counts until the
 three-region gate passes. Each attempt's outcome goes in the attempts ledger,
 [`docs/ledger/attempts.tsv`](docs/ledger/attempts.tsv) (schema:
 [`docs/ledger/attempts-schema.md`](docs/ledger/attempts-schema.md)), through
@@ -106,10 +107,11 @@ the ledger. The ones you run yourself:
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
 | `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
 | `progress.py --version <ver>` | The progress number any report quotes |
-| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version` |
+| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version`. `--batch <file>` renames many at once: one `<old><TAB><new>` a line, one plan, one write |
 | `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it for both after EUR changed. A rename: `rename_symbol.py --version eur --cascade` first, then this for both regions |
 | `port_to_region.py` | Porting one EUR match to USA or JPN by fingerprint |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |
+| `check_relocs_kept.py --base <ref>` | After editing any `relocs.txt`: a line that is gone hides a flaw, so it needs a reason in `tools/relocs_exceptions.txt`; CI runs it |
 | `check_match_invariants.py --version <ver>` | After changing `src/` or `config/` |
 | `validate_attempts.py`, `park_one.py`, `record_shipped.py` | Checking and writing the attempts ledger |
 | `link_baseroms.py <checkout>` | Giving a linked worktree the baseroms |

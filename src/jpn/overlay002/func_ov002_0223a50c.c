@@ -1,14 +1,14 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 struct Slot { u16 side:1; u16 kind:4; u16 number:9; u16 state:2; };
 struct Node { u16 id; u16 side:1; u16 rest:15; u16 pad4; struct { u16 lo:8; u16 hi:8; } count; struct Slot slots[5]; u16 start; };
 struct node;
 struct Record { unsigned card:13; unsigned bit:1; unsigned pad:8; unsigned value:8; unsigned pad2:2; };
 struct Global { char pad[0x5a8]; int state; };
 extern struct Global data_ov002_022ce1a8;
-extern char data_ov002_022cf08c[];
+
 extern int data_ov002_022cd664[];
-extern char data_ov002_022d008c[];
+
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
@@ -36,7 +36,7 @@ int func_ov002_0223a50c(struct Node *self) {
    y = (u8)((u16)ret >> 8);
    if (func_ov002_02257564((int)self, x, y)) {
     *(u16 *)((char *)self + 0xa) = func_ov002_021b9dec(x, y);
-    *(u16 *)((char *)self + 0xc) = ((struct Record *)(data_ov002_022cf08c + (x & 1) * 0x868 + y * 20 + 0x30))->bit;
+    *(u16 *)((char *)self + 0xc) = data_ov002_022cf08c.players[x & 1].slots[y].card.player;
     if (func_ov002_021de8e4((int)self, x, y)) {
      func_ov002_021e277c(*(u16 *)((char *)self + 0xc));
      return 0x7f;
@@ -55,7 +55,7 @@ int func_ov002_0223a50c(struct Node *self) {
   return 0x7d;
  case 0x7d:
   if (data_ov002_022cd664[self->side] == 1) {
-   *(int *)(data_ov002_022d008c + 0xd44) = 0;
+   data_ov002_022cf08c.dialogResult = 0;
   } else {
    r = (struct Record *)func_ov002_021afa94();
    func_ov002_021ae558(0xf7, ((struct Record *)func_ov002_021afa94())->value * 2 + r->bit, 1);
@@ -64,9 +64,8 @@ int func_ov002_0223a50c(struct Node *self) {
  case 0x7c:
   flags = 0;
   if (*(u16 *)((char *)self + 0xc) != self->side) flags = 0x10;
-  func_ov002_0227ab74(*(u16 *)((char *)self + 0xc), (struct Record *)func_ov002_021afa94(), 1, *(int *)(data_ov002_022d008c + 0xd44), (u16)flags | (self->id << 16));
+  func_ov002_0227ab74(*(u16 *)((char *)self + 0xc), (struct Record *)func_ov002_021afa94(), 1, data_ov002_022cf08c.dialogResult, (u16)flags | (self->id << 16));
   break;
  }
  return 0;
 }
-

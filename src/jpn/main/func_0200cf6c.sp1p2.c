@@ -1,3 +1,6 @@
+#include <nitro/g3.h>
+#include <nitro/os_cache.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -59,8 +62,6 @@ typedef struct {
 
 extern void func_0200ce40(Obj *obj, Texture *s, Entry *t, int mode, unsigned int addr);
 extern void func_0200cf48(unsigned int x, int mode);
-extern void func_0208e338(void *m);
-extern void func_02092800(void *p, int size);
 extern short data_02186a08[];
 extern const short data_020bee8c[];
 extern const int data_020b4914;
@@ -179,10 +180,10 @@ int func_0200cf6c(Obj *o, int idx) {
         b = fxMul(v[2], cosv, data_020b4914);
         c = fxMul(v[3], sinv, data_020b4914);
         d = fxMul(v[3], cosv, data_020b4914);
-        func_02092800(&a, 4);
-        func_02092800(&b, 4);
-        func_02092800(&c, 4);
-        func_02092800(&d, 4);
+        DC_StoreRange(&a, 4);
+        DC_StoreRange(&b, 4);
+        DC_StoreRange(&c, 4);
+        DC_StoreRange(&d, 4);
         matrix[0] = b;
         matrix[1] = c * -h / w;
         matrix[2] = 0;
@@ -195,8 +196,8 @@ int func_0200cf6c(Obj *o, int idx) {
         matrix[9] = (-a - b + v[2]) * w * 8 - fxMul(v[2], v[0], data_020b4914 - 4) * w;
         matrix[10] = (c - d + v[3] + (2 << data_020b4914)) * h * 8 + fxMul(v[3], v[1], data_020b4914 - 4) * h;
         matrix[11] = 0;
-        func_02092800(matrix, 0x30);
-        func_0208e338(matrix);
+        DC_StoreRange(matrix, 0x30);
+        G3_LoadMtx43(matrix);
     }
     REG_MTX_MODE = 2;
     {

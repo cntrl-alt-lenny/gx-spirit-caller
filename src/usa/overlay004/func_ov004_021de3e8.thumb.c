@@ -9,7 +9,7 @@ int func_ov004_021de3e8(void) {
     if (func_ov004_021de8ec() != 0) {
         running = 1;
         do {
-            func_020923d8(&data_ov004_02292190, &message, 1);
+            OS_ReceiveMessage(&data_ov004_02292190, &message, 1);
             switch (message) {
             case 14:
                 result = 0;

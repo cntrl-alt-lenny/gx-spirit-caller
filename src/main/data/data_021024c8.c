@@ -5,11 +5,11 @@
  * h(i)=(3i+5)%16, round 4 k(i)=(7i)%16 -- every one of the 48 extracted
  * words matches its formula exactly (checked AFTER extraction; this
  * initializer is the literal extracted content, not re-derived).
- * func_02098cf8's four 4-iteration rotate-left loops additionally use
+ * ProcessBlock's four 4-iteration rotate-left loops additionally use
  * {7,12,17,22}/{5,9,14,20}/{4,11,16,23}/{6,10,15,21} -- the exact
- * RFC 1321 MD5 per-round shift schedule, confirming func_02098cf8 is
+ * RFC 1321 MD5 per-round shift schedule, confirming ProcessBlock is
  * MD5_Transform (not just a candidate).
- * Consumer: func_02098cf8, src/main/func_02098cf8.s:77 (_LIT1, round
+ * Consumer: ProcessBlock, src/main/ProcessBlock.s:77 (_LIT1, round
  * 2-4 loop base pointer for indexed reads `buf[g/h/k(i)]`; sibling
  * literal _LIT0 = data_02102588, the already-carved 256-byte table
  * immediately following this symbol -- out of this task's scope, not

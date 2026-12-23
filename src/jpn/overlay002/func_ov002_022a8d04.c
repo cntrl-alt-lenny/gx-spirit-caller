@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { u16 side:1; u16 kind:5; u16 idx:8; u16 pad:2; } Bits;
@@ -5,7 +7,6 @@ typedef struct { u32 packed; u16 tag; } Event;
 extern char data_ov002_022d0eb8[];
 typedef struct { int x, y; } Point;
 extern void func_ov002_022a6cc8(Point *out, char *tbl, int side, int kind, int extra);
-extern int func_0207ef74(void *queue, void *event, int n);
 static inline void getPoint(Point *result, char *self, int side, int kind, int idx) {
     Point tmp;
     func_ov002_022a6cc8(&tmp,self,side,kind,idx);
@@ -30,7 +31,7 @@ void func_ov002_022a8d04(char *self) {
         getPoint(&start,self,v[i+1].side,v[i+1].kind,v[i+1].idx);
         a.packed=pack(start.x-16, start.y-16, 0x80002000) | flip;
         a.tag=0x1400 | ((frame*1024+0xb980)/128);
-        func_0207ef74(data_ov002_022d0eb8,&a,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&a,1);
     }
     {
     u32 seen[2]={0,0};
@@ -45,14 +46,14 @@ void func_ov002_022a8d04(char *self) {
         b.tag=0x1400 | (((i+1)%10*256+0xa480)/128);
         if(i+1>=10) {
             b.packed=pack(pos.x-5, pos.y-8, (b.packed&0xfe00ff00));
-            func_0207ef74(data_ov002_022d0eb8,&b,1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&b,1);
             b.packed=pack(pos.x-13, pos.y-8, (b.packed&0xfe00ff00));
             b.tag=(b.tag&~0x3ff)|0x14b;
         }
-        func_0207ef74(data_ov002_022d0eb8,&b,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&b,1);
         b.packed=pack(pos.x-16, pos.y-16, 0x80002000);
         b.tag=0x1541;
-        func_0207ef74(data_ov002_022d0eb8,&b,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&b,1);
     }
     }
 }

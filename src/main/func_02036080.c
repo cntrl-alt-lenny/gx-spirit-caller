@@ -39,12 +39,12 @@ extern int func_0203724c(void);
 extern int func_020386f4(anim_linear_t *obj, int target, unsigned short frames);
 extern int func_0203c58c(void **p, int unused1);
 extern int func_02087444(Obj *o);
-extern void func_0208758c(struct Func0208758cSelf *self);
-extern int func_020875c8(unsigned int *p);
+extern void NNS_SndWaveOutStop(struct Func0208758cSelf *self);
+extern int NNS_SndWaveOutFreeChannel(unsigned int *p);
 /* Both wrappers forward r1 to their callees (020951d0 and 02087954). */
 extern void func_02087e2c(unsigned char **pp, int value);
-extern void func_02087eb0(int **pp);
-extern void func_02087f24(void **handle, int frames);
+extern void NNS_SndHandleReleaseSeq(int **pp);
+extern void NNS_SndPlayerStopSeq(void **handle, int frames);
 
 void func_02036080(Entry *p, unsigned short frames) {
     int kind;
@@ -56,20 +56,20 @@ void func_02036080(Entry *p, unsigned short frames) {
     if (frames == 0) {
         switch (kind) {
         case 1:
-            func_02087f24(&p->obj, 0);
-            func_02087eb0((int **)&p->obj);
+            NNS_SndPlayerStopSeq(&p->obj, 0);
+            NNS_SndHandleReleaseSeq((int **)&p->obj);
             func_02036060();
             func_02035ff4((unsigned char *)p);
             break;
         case 3:
-            func_02087f24(&p->obj, 0);
-            func_02087eb0((int **)&p->obj);
+            NNS_SndPlayerStopSeq(&p->obj, 0);
+            NNS_SndHandleReleaseSeq((int **)&p->obj);
             func_02036060();
             func_02035ff4((unsigned char *)p);
             break;
         case 2:
-            func_02087f24(&p->obj, 0);
-            func_02087eb0((int **)&p->obj);
+            NNS_SndPlayerStopSeq(&p->obj, 0);
+            NNS_SndHandleReleaseSeq((int **)&p->obj);
             func_02036060();
             func_02035ff4((unsigned char *)p);
             break;
@@ -78,8 +78,8 @@ void func_02036080(Entry *p, unsigned short frames) {
             func_02035ff4((unsigned char *)p);
             break;
         case 5:
-            func_0208758c(p->obj);
-            func_020875c8(p->obj);
+            NNS_SndWaveOutStop(p->obj);
+            NNS_SndWaveOutFreeChannel(p->obj);
             func_02087444(p->obj);
             break;
         }
@@ -100,7 +100,7 @@ void func_02036080(Entry *p, unsigned short frames) {
         case 1:
         case 2:
         case 3:
-            func_02087f24(&p->obj, frames);
+            NNS_SndPlayerStopSeq(&p->obj, frames);
             func_02087e2c((unsigned char **)&p->obj, 0);
             break;
         case 4:

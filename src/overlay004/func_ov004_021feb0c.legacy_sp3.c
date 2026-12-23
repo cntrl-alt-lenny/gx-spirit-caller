@@ -10,7 +10,7 @@ typedef struct {
 extern const UiFadeFlags data_ov004_02209a3c;
 extern const UiFadeLevels data_ov004_02209a38;      /* brightness at the end */
 
-extern int func_0208bde0(int dividend, int divisor);
+extern int FX_DivS32(int dividend, int divisor);
 
 /* Advances a fade by one frame, and ends it. */
 void func_ov004_021feb0c(UiTask *task, void *arg) {
@@ -20,7 +20,7 @@ void func_ov004_021feb0c(UiTask *task, void *arg) {
     int level;
 
     fade->frame++;
-    level = func_0208bde0(fade->frame * UI_BRIGHTNESS_MAX, fade->frames);
+    level = FX_DivS32(fade->frame * UI_BRIGHTNESS_MAX, fade->frames);
     if (flags.flags[fade->kind] & FADE_REVERSED) {
         level = UI_BRIGHTNESS_MAX - level;
     }

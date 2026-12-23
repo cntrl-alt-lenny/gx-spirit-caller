@@ -1,3 +1,5 @@
+#include <nitro/fs_inner.h>
+
 typedef struct {
     char pad[0x2c];
     void *base;
@@ -18,8 +20,7 @@ typedef struct {
     void *addr;
 } ReadReq_020967bc;
 
-extern int func_020970a8(ReadReq_020967bc *req, int *out, int size);
-extern int func_020965ac(Self_020967bc *self, int flag);
+extern int FSi_ReadTable(ReadReq_020967bc *req, int *out, int size);
 
 int func_020967bc(Self_020967bc *self) {
     Ctx_020967bc *ctx = self->ctx;
@@ -33,7 +34,7 @@ int func_020967bc(Self_020967bc *self) {
         int result;
         req.ctx = ctx;
         req.addr = (char *)ctx->base + index * 8;
-        result = func_020970a8(&req, out, 8);
+        result = FSi_ReadTable(&req, out, 8);
         if (result != 0) {
             return result;
         }
@@ -41,5 +42,5 @@ int func_020967bc(Self_020967bc *self) {
         self->index = out[1];
         self->field38 = index;
     }
-    return func_020965ac(self, 7);
+    return FSi_TranslateCommand(self, 7);
 }

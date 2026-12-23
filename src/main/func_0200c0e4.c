@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 typedef struct Node_0200fa90 Node_0200fa90;
 struct Node_0200fa90 { Node_0200fa90 *next, *prev; int f8; unsigned int key; };
 typedef struct list_node { struct list_node *prev, *next; } list_node_t;
@@ -7,10 +10,6 @@ typedef struct { signed char type; char pad[0x17]; int f18; } Query_0200fc78;
 extern Node_0200fa90 *func_0200fa90(Node_0200fa90 *, Node_0200fa90 *);
 extern int List_Unlink(list_node_t *);
 extern Node_0200fc78 *func_0200fc78(Query_0200fc78 *);
-extern void func_0209015c(void);
-extern void func_02090330(void);
-extern void func_020901cc(const void *, unsigned int, unsigned int);
-extern void func_02092904(const void *, unsigned int);
 typedef struct { signed char type; char pad[7]; const void *source; unsigned int size; const void *source2; unsigned int size2; unsigned int key; int unused; } Entry;
 typedef struct {
     char pad0[0x18]; Entry *entries;
@@ -35,13 +34,13 @@ int func_0200c0e4(void) {
             Entry *base = object->entries;
             entry = &base[object->index];
             key = object->key;
-            func_02092904(entry->source, entry->size);
-            func_02090330();
-            func_020901cc(entry->source, key, entry->size);
+            DC_FlushRange(entry->source, entry->size);
+            GX_BeginLoadTex();
+            GX_LoadTex(entry->source, key, entry->size);
             if (entry->type == 5) {
-                func_020901cc(entry->source2, (key >> 1) + 0x20000, entry->size2);
+                GX_LoadTex(entry->source2, (key >> 1) + 0x20000, entry->size2);
             }
-            func_0209015c();
+            GX_EndLoadTex();
             node = (Node_0200fa90 *)func_0200fc78((Query_0200fc78 *)entry);
             node->key = (node->key & 0xfff) | (key << 12);
             entry->key = key;

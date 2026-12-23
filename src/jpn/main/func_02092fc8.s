@@ -1,4 +1,4 @@
-; func_02092fc8 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OS_GetTick — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -6,9 +6,9 @@
         .extern OS_DisableIrq
         .extern OS_RestoreIrq
         .extern data_021a65e8
-        .global func_02092fc8
+        .global OS_GetTick
         .arm
-func_02092fc8:
+OS_GetTick:
     stmfd sp!, {lr}
     sub sp, sp, #0xc
     bl OS_DisableIrq

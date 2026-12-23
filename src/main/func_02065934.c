@@ -1,8 +1,8 @@
 /* func_02065934: if param0 is null, build a local {header, buf[0x80]}
- * scratch record (header=param1, buf filled by func_020a9764) and use
+ * scratch record (header=param1, buf filled by snprintf) and use
  * &buf as the argument; otherwise pass param0 straight through. */
 
-extern void func_020a9764(void *out, int size, const void *a, const void *b);
+extern void snprintf(void *out, int size, const void *a, const void *b);
 extern void *func_02065974(void *arg);
 
 extern char data_021015d8[];
@@ -19,7 +19,7 @@ void *func_02065934(void *param0, int param1) {
 
     if (param0 == 0) {
         local.header = param1;
-        func_020a9764(local.buf, 0x80, data_021015d8, data_0219e434);
+        snprintf(local.buf, 0x80, data_021015d8, data_0219e434);
         p = local.buf;
     } else {
         p = param0;

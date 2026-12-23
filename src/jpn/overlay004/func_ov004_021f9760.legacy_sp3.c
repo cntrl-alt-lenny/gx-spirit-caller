@@ -1,8 +1,7 @@
 #include "ov004_wifi.h"
+#include <nitro/os_cache.h>
 
 extern const u8 data_ov004_022096b8[];
-
-extern void func_020927e4(void *start, u32 size);
 
 /* Looks through the access points of one scan for a USB Connector that waits
  * for a console and is not registered yet. */
@@ -18,13 +17,13 @@ void func_ov004_021f9760(ScanCallback *scan) {
         }
         return;
     }
-    func_020927e4(data_ov004_022939e0->scanBuffer, sizeof(data_ov004_022939e0->scanBuffer));
+    DC_InvalidateRange(data_ov004_022939e0->scanBuffer, sizeof(data_ov004_022939e0->scanBuffer));
     count = scan->bssCount;
     for (i = 0; i < count; i++) {
         bss = scan->bss[i];
-        if (func_020a734c(bss->ssid, data_ov004_022096b8, 8) == 0 && (bss->ssid[9] & 1)) {
+        if (memcmp(bss->ssid, data_ov004_022096b8, 8) == 0 && (bss->ssid[9] & 1)) {
             for (j = 0; j < USBAP_MAX; j++) {
-                if (func_020a734c(bss->bssid, data_ov004_022939e0->aps[j].mac, USBAP_MAC_LENGTH) == 0) {
+                if (memcmp(bss->bssid, data_ov004_022939e0->aps[j].mac, USBAP_MAC_LENGTH) == 0) {
                     if (data_ov004_022939e0->aps[j].registered) {
                         break;
                     }

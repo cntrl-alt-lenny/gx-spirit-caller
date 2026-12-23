@@ -1,3 +1,7 @@
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <nitro/g2.h>
+
 typedef struct { unsigned int a,b; int unk8; int height; unsigned char pad10[0xc]; struct { unsigned int low8:8; unsigned int:24; }; unsigned char pad20[4]; struct { unsigned int:17; unsigned int mid4:4; unsigned int:11; }; } state_t;
 typedef struct { void *file; int unk4; int unk8; int dest; unsigned short size; unsigned short unk12; unsigned short kind:4; unsigned short flip:1; unsigned short rest:11; char pad16[6]; unsigned int a:8; unsigned int b:8; unsigned int:16; int unk20,unk24; } Obj;
 typedef struct { int mode,unk4,unk8,y,start,unk14,flags; } State;
@@ -11,11 +15,6 @@ extern void Task_Invoke(void *);
 extern int func_0201d428(Obj *);
 extern int func_0201e564(Obj *);
 extern char *func_0202c06c(int id);
-extern int Vram_GetBankBaseCD(void);
-extern int func_0208e0c4(void);
-extern int func_0208e118(void);
-extern signed long OS_SPrintf(signed char *,const signed char *,...);
-extern void func_02094410(int,void *,unsigned int);
 int func_ov004_021d86ac(State *s,char *text,int flags) {
     signed char name1[32];
     signed char name2[32];
@@ -26,11 +25,11 @@ int func_ov004_021d86ac(State *s,char *text,int flags) {
     int y,x,y2,x2;
     unsigned short *map;
     unsigned short tile;
-    func_02094410(0,(void *)func_0208e118(),0x1000);
-    func_02094410(0,(void *)func_0208e0c4(),0x1000);
-    func_02094410(0,(void *)Vram_GetBankBaseCD(),0x20);
+    MIi_CpuClearFast(0,(void *)G2S_GetBG0ScrPtr(),0x1000);
+    MIi_CpuClearFast(0,(void *)G2S_GetBG1ScrPtr(),0x1000);
+    MIi_CpuClearFast(0,(void *)Vram_GetBankBaseCD(),0x20);
     base=Vram_GetBankBaseCD()+0x4160;
-    func_02094410(0,(void *)(base),0x3f00);
+    MIi_CpuClearFast(0,(void *)(base),0x3f00);
     func_02001cec(&data_02102bb0,28,18);
     func_0200506c(&data_02102bb0,text,base,2,2,12);
     s->unk8=0;
@@ -77,7 +76,7 @@ int func_ov004_021d86ac(State *s,char *text,int flags) {
         func_0200506c(&data_02102bb0,label,base,112+(112-func_02005488(func_0202c06c(30),12))/2,s->y,12);
         s->y+=12;
     } else s->y-=8;
-    map=(unsigned short *)(func_0208e118()+0x44);
+    map=(unsigned short *)((char *)G2S_GetBG0ScrPtr()+0x44);
     tile=0x20b;
     rows=s->y/8;
     if (s->y%8) rows++;
@@ -85,7 +84,7 @@ int func_ov004_021d86ac(State *s,char *text,int flags) {
         for(x=0;x<28;x++) { map[x]=tile|0x3000; tile++; }
         map+=32;
     }
-    map=(unsigned short *)(func_0208e0c4()+2);
+    map=(unsigned short *)((char *)G2S_GetBG1ScrPtr()+2);
     for(y2=0;y2<rows+2;y2++) {
         for(x2=0;x2<30;x2++) {
             unsigned short value;

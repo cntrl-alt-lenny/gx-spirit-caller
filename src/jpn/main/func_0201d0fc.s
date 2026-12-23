@@ -20,7 +20,7 @@
         .extern func_02020b30
         .extern func_02020b4c
         .extern func_02020c40
-        .extern func_0209e030
+        .extern WM_GetNextTgid
         .global func_0201d0fc
         .arm
 func_0201d0fc:
@@ -139,7 +139,7 @@ func_0201d0fc:
 .L_18c:
     bl func_02020684
     mov r4, r0
-    bl func_0209e030
+    bl WM_GetNextTgid
     mov r1, r0
     mov r2, r4
     mov r0, #0x0

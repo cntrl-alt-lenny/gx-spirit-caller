@@ -11,7 +11,7 @@ void func_ov011_021ca458(int value) {
     int scale, idx;
     scale = 0x1000 + 10 * (value + (int)(((long long)value * value + 0x800) >> 12));
     idx = (int)data_ov011_021d3f20.flags - 1;
-    func_0201e7c4(scale, scale, 0, matrix._);
+    func_0201e7c4(scale, scale, 0, matrix.m);
     G2x_SetBGyAffine_(0x04000030, &matrix, buf.pair[idx][0], buf.pair[idx][1], data_ov011_021d3f20.x >> 12, data_ov011_021d3f20.y >> 12);
 }
 

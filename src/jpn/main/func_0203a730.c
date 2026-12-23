@@ -9,13 +9,13 @@ typedef struct {
     item_0203a780_t items[1];
 } list_0203a780_t;
 
-extern void *func_0208904c(int idx);
+extern void *NNS_SndArcGetGroupInfo(int idx);
 extern int func_0203a644(int a0, int a1, int a2);
 extern int func_0203a698(int a0, int a1, int a2);
 extern int func_0203a6f4(int a0, int a1, int a2);
 
 int func_0203a730(int a, int idx, int b) {
-    list_0203a780_t *l = func_0208904c(idx);
+    list_0203a780_t *l = NNS_SndArcGetGroupInfo(idx);
     item_0203a780_t *it;
     unsigned int i;
 

@@ -1,0 +1,15 @@
+/* is_broadcast(arg): r = 0; if (ip_islocal()) {
+ *   inv = ~data_0219eee8; if ((inv & arg) == inv) r = 1; } return r. */
+
+extern int data_0219eee8;
+extern int ip_islocal(void);
+
+int is_broadcast(int arg) {
+    int r = 0;
+    if (ip_islocal() != 0) {
+        int inv = ~data_0219eee8;
+        if ((inv & arg) == inv)
+            r = 1;
+    }
+    return r;
+}

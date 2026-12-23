@@ -1,5 +1,5 @@
-struct Ctx { char pad[0xcec]; int w; };
-extern struct Ctx data_ov002_022d008c;
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
 extern int func_ov002_021bad9c(int a, int b, int c);
 extern int func_ov002_021baf88(int id);
@@ -23,7 +23,7 @@ int func_ov002_022546dc(void)
         if (mask != 0) {
             func_ov002_021df590(-1, 0x12fb);
             for (i = 0; i < 2; i++) {
-                p = data_ov002_022d008c.w ^ i;
+                p = data_ov002_022cf08c.turnPlayer ^ i;
                 q = func_ov002_021bad9c(1-p, 0x12fb, -1) > 0;
                 for (j = 0; j < 5; j++) {
                     if (mask & (1 << (p * 16 + j))) {
@@ -36,5 +36,3 @@ int func_ov002_022546dc(void)
     }
     return 0;
 }
-
-

@@ -2,10 +2,10 @@
  *
  * Called by the NDS ROM header's ARM9 reset vector. Does the full
  * startup sequence: polls a hardware register for sync, runs the
- * CP15/MPU setup thunk (func_02000a78), sets up three separate
+ * CP15/MPU setup thunk (init_cp15), sets up three separate
  * stacks for SVC / IRQ / SYS CPU modes, zeros main RAM / WRAM / ITCM
  * regions, invalidates the data/instruction cache, patches the IRQ
- * vector table to jump to func_01ff8180, runs three runtime init
+ * vector table to jump to OS_IrqHandler, runs three runtime init
  * hooks, then tail-calls `main` with `lr = 0xffff0000` so that if
  * main ever returns the CPU jumps into the BIOS exception area.
  *
@@ -20,7 +20,7 @@
  *         ldrh r0, [ip, #0x6]            ; poll REG_VCOUNT-ish
  *         cmp r0, #0x0
  *         bne .L_02000808
- *         bl func_02000a78               ; CP15 / MPU setup
+ *         bl init_cp15               ; CP15 / MPU setup
  *         mov r0, #0x13                  ; Mode: SVC
  *         msr cpsr_c, r0
  *         ldr r0, =data_027e0000
@@ -43,20 +43,20 @@
  *         mov r0, #0x0                   ; fill value = 0
  *         ldr r1, =data_027e0000         ; dst = main RAM base
  *         mov r2, #0x4000                ; count = 0x4000 bytes
- *         bl func_0200093c               ; memset
+ *         bl INITi_CpuClear32               ; memset
  *         mov r0, #0x0
  *         ldr r1, =0x5000000             ; dst = palette RAM
  *         mov r2, #0x400
- *         bl func_0200093c
+ *         bl INITi_CpuClear32
  *         mov r0, #0x200                 ; fill = 0x200
  *         ldr r1, =0x7000000             ; dst = OAM
  *         mov r2, #0x400
- *         bl func_0200093c
+ *         bl INITi_CpuClear32
  *
  *         ldr r1, =BuildInfo             ; runtime layout descriptor
  *         ldr r0, [r1, #0x14]            ; autoload-entry count?
- *         bl func_02000950               ; process autoloads
- *         bl func_020009fc
+ *         bl MIi_UncompressBackward               ; process autoloads
+ *         bl do_autoload
  *         ldr r0, =BuildInfo
  *         ldr r1, [r0, #0xc]             ; bss_start
  *         ldr r2, [r0, #0x10]            ; bss_end
@@ -79,11 +79,11 @@
  *         ldr r1, =data_027e0000
  *         add r1, r1, #0x3fc0
  *         add r1, r1, #0x3c              ; + 0x3ffc = end of stack area
- *         ldr r0, =func_01ff8180         ; IRQ handler in ITCM
+ *         ldr r0, =OS_IrqHandler         ; IRQ handler in ITCM
  *         str r0, [r1, #0x0]
  *         bl func_020b41bc               ; runtime init hook 1
  *         bl func_02000b64               ; runtime init hook 2 (ctor-list runner)
- *         bl func_020b4284               ; runtime init hook 3
+ *         bl __call_static_initializers               ; runtime init hook 3
  *         ldr r1, =main                  ; target = C main
  *         ldr lr, =0xffff0000            ; lr = BIOS error trap address
  *         tst sp, #0x4
@@ -103,12 +103,12 @@
 
 #include "game/prototypes.h"
 
-extern void func_02000a78(void);
-extern void func_0200093c(int val, void *dst, int count);
-extern void func_02000950(int count);
-extern void func_020009fc(void);
-extern void func_020b4284(void);
-extern void func_01ff8180(void);
+extern void init_cp15(void);
+extern void INITi_CpuClear32(int val, void *dst, int count);
+extern void MIi_UncompressBackward(int count);
+extern void do_autoload(void);
+extern void __call_static_initializers(void);
+extern void OS_IrqHandler(void);
 
 extern char data_027e0000[];
 extern char BuildInfo[];
@@ -121,7 +121,7 @@ wait_sync:
     ldrh r0, [ip, #0x6]
     cmp  r0, #0x0
     bne  wait_sync
-    bl   func_02000a78
+    bl   init_cp15
     mov  r0, #0x13
     msr  cpsr_c, r0
     ldr  r0, =data_027e0000
@@ -143,19 +143,19 @@ wait_sync:
     mov  r0, #0x0
     ldr  r1, =data_027e0000
     mov  r2, #0x4000
-    bl   func_0200093c
+    bl   INITi_CpuClear32
     mov  r0, #0x0
     ldr  r1, =0x5000000
     mov  r2, #0x400
-    bl   func_0200093c
+    bl   INITi_CpuClear32
     mov  r0, #0x200
     ldr  r1, =0x7000000
     mov  r2, #0x400
-    bl   func_0200093c
+    bl   INITi_CpuClear32
     ldr  r1, =BuildInfo
     ldr  r0, [r1, #0x14]
-    bl   func_02000950
-    bl   func_020009fc
+    bl   MIi_UncompressBackward
+    bl   do_autoload
     ldr  r0, =BuildInfo
     ldr  r1, [r0, #0xc]
     ldr  r2, [r0, #0x10]
@@ -178,11 +178,11 @@ cache_inv:
     ldr  r1, =data_027e0000
     add  r1, r1, #0x3fc0
     add  r1, r1, #0x3c
-    ldr  r0, =func_01ff8180
+    ldr  r0, =OS_IrqHandler
     str  r0, [r1, #0x0]
     bl   func_020b41bc
     bl   func_02000b64
-    bl   func_020b4284
+    bl   __call_static_initializers
     ldr  r1, =main
     ldr  lr, =0xffff0000
     tst  sp, #0x4

@@ -1,3 +1,5 @@
+#include <nnsys/g3d_ge.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -9,7 +11,6 @@ typedef struct Input { u32 pad0,a,b,c,mask,d; u16 pad18[2]; u16 e,flags,q,r; u32
 extern Output data_021a1b20[];
 extern struct Defaults { char pad[0x94]; u32 a,b,c; } data_021a18b8;
 extern u32 data_020bef3c[];
-extern void func_02084e0c(int cmd, void *src, int n);
 void func_020843e0(Obj *o, int mode, Input *in, u32 id)
 {
     int st;
@@ -90,7 +91,7 @@ void func_020843e0(Obj *o, int mode, Input *in, u32 id)
                 u32 args[7];
                 args[0]=0x293130; args[1]=out->a; args[2]=out->b; args[3]=out->c;
                 args[4]=0x2b2a; args[5]=out->d; args[6]=out->e;
-                func_02084e0c(args[0],&args[1],6);
+                NNS_G3dGeBufferOP_N(args[0],&args[1],6);
                 if(out->flags & 0x18) o->emit(out);
             }
         } else o->flags |= 2;

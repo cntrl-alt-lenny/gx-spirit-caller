@@ -1,7 +1,5 @@
-typedef struct { unsigned id:13; unsigned flag:1; unsigned pad:8; unsigned count:8; unsigned rest:2; } Card;
-typedef struct { Card card; unsigned pad; unsigned short value; char pad2[6]; unsigned flags; } Slot;
-typedef struct { char pad[0x30]; Slot slots[5]; char tail[0x7d4]; } Bank;
-extern Bank data_ov002_022cf16c[];
+#include "game/ov002_duel.h"
+
 extern int func_ov002_021bb068(int id);
 extern int func_ov002_021b9ecc(int player, int idx);
 extern int func_0202e328(int unused0);
@@ -13,7 +11,7 @@ int func_ov002_02263a1c(int self) {
         int player = self ^ k;
         int i;
         int id;
-        char *row = (char *)&data_ov002_022cf16c[player & 1];
+        char *row = (char *)&data_ov002_022cf16c.players[player & 1];
         for (i = 0; i <= 4; i++, row += 0x14) {
             id = func_ov002_021b9ecc(player, i);
             if (func_0202e328(id)) {
@@ -23,7 +21,7 @@ int func_ov002_02263a1c(int self) {
                     value &= ~((flags >> 6) & 1);
                     if (value & ~(((flags >> 1) | (flags >> 2)) & 1)) {
                         unsigned packed = ((unsigned)(player << 31) & 0x80000000) | 0xa200000 | ((i << 16) & 0x1f0000) | (unsigned short)id;
-                        func_ov002_021e30b4(packed, (unsigned short)(data_ov002_022cf16c[player & 1].slots[i].card.count * 2 + data_ov002_022cf16c[player & 1].slots[i].card.flag), 0);
+                        func_ov002_021e30b4(packed, (unsigned short)(data_ov002_022cf16c.players[player & 1].slots[i].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[i].card.player), 0);
                         return 0;
                     }
                 }

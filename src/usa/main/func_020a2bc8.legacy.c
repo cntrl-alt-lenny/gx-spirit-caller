@@ -7,22 +7,22 @@
  *     mov   r5, r1
  *     mov   r0, r4
  *     bic   r1, r2, #0x1f
- *     bl    func_0209281c
+ *     bl    DC_FlushRange
  *     bl    DC_WaitWriteBufferEmpty
  *     mov   r0, r4
  *     mov   r1, r6
  *     mov   r2, r5
- *     bl    func_020a35e8
+ *     bl    MBi_SendMP
  *     ldmia sp!, {r4, r5, r6, lr}
  *     bx    lr
  */
 
-extern void func_0209281c(int c, int roundedA);
+extern void DC_FlushRange(int c, int roundedA);
 extern void DC_WaitWriteBufferEmpty(void);
-extern int func_020a35e8(void *data, int size, int mask);
+extern int MBi_SendMP(void *data, int size, int mask);
 
 int func_020a2bc8(int a, int b, int c) {
-    func_0209281c(c, (a + 0x1f) & ~0x1f);
+    DC_FlushRange(c, (a + 0x1f) & ~0x1f);
     DC_WaitWriteBufferEmpty();
-    return func_020a35e8((void *)c, a, b);
+    return MBi_SendMP((void *)c, a, b);
 }

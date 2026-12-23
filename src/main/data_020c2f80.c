@@ -2,7 +2,7 @@
  * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
  * cm-data-inference-probe methodology — no .inc oracle
  * exists for this blob). Evidence: 1 unmatched .s consumer
- * (func_0208c490.s), 2 access sites (`idx = helperResult>>5`, then
+ * (FX_Atan2.s), 2 access sites (`idx = helperResult>>5`, then
  * `idx*2` / `ldrsh` — a signed halfword load, hence `short` not
  * `unsigned short`) — a genuine stride-2, 130-record,
  * single-signed-16-bit-field table. Content: a monotonic 0->3217

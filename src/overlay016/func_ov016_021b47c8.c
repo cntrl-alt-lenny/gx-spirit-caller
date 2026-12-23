@@ -9,8 +9,8 @@ extern char data_ov016_021bab44[],data_ov016_021bac38[],data_02105b70[];
 extern u16 data_02104bac[];
 extern Rect data_ov016_021b9184;
 extern void func_ov016_021b398c(void *,void *);
-extern unsigned long long func_02052ecc(Object *);
-extern int func_0205307c(char *);
+extern unsigned long long DWC_CreateFriendKey(Object *);
+extern int DWC_CheckValidConsole(char *);
 extern char *func_0202c0c0(int id);
 extern void func_ov016_021b5544(void *,int,char *);
 extern int func_02037208(int,int,int,int);
@@ -32,9 +32,9 @@ int func_ov016_021b47c8(struct Ov016State *s) {
   planes=(*(volatile u32 *)0x04001000 & 0x1f00)>>8;
   *(volatile u32 *)0x04001000=(*(volatile u32 *)0x04001000 & ~0x1f00)|((planes|0x14)<<8);
   p[0]=1;
-  if(func_02052ecc((Object *)data_02105b70)==0) {
+  if(DWC_CreateFriendKey((Object *)data_02105b70)==0) {
    func_ov016_021b5544(data_ov016_021bac38,0x11,func_0202c0c0(0x678));
-  } else if(func_0205307c(data_02105b70)==0) {
+  } else if(DWC_CheckValidConsole(data_02105b70)==0) {
    func_ov016_021b5544(data_ov016_021bac38,0x11,func_0202c0c0(0x6bd));
   }
   break;

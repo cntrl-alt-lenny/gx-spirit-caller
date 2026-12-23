@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct { int pad; unsigned int mode:3; unsigned int rest:29; } Global;
 typedef struct { short sound, type; unsigned char flag, pad5, width, height, x, y, col, row; int padc, extra; } Entry;
 typedef struct State State;
@@ -5,7 +7,6 @@ extern Global data_02104f4c;
 extern Entry data_ov006_021ce650[], data_ov006_021ce8a8[];
 extern char data_ov006_0224f448[];
 extern unsigned int data_020fe130[];
-extern void Fill32(int value, void *dest, int size);
 extern int func_ov006_021b6f50(char *base, int kind, int val);
 extern int func_ov006_021c7edc(void *self, int target);
 extern int func_ov006_021c7d60(int *obj, int x, int y);

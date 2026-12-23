@@ -1,4 +1,4 @@
-; func_02086024 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; NNSi_G3dGetJointScaleSi3d — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -11,9 +11,9 @@
         .extern data_021a284c
         .extern data_021a2850
         .extern data_021a2854
-        .global func_02086024
+        .global NNSi_G3dGetJointScaleSi3d
         .arm
-func_02086024:
+NNSi_G3dGetJointScaleSi3d:
     stmdb sp!, {r4, r5, r6, r7, r8, lr}
     mov r5, r0
     ands r0, r3, #0x4

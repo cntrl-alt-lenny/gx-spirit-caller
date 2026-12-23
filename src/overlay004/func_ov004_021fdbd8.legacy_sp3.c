@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
+#include <nitro/os_time.h>
 
-extern unsigned long long func_020930b0(void);
-extern int func_020444b0(void *settings);
+extern int DWCi_BACKUPlRead(void *settings);
 
 void func_ov004_021fdbd8(ShareWork *work, const ShareParams *params) {
     data_ov004_02293c6c = work;
@@ -20,8 +20,8 @@ void func_ov004_021fdbd8(ShareWork *work, const ShareParams *params) {
     data_ov004_02293c6c->game.ggid = params->ggid;
     data_ov004_02293c6c->id = params->id;
     data_ov004_02293c6c->game.maxPlayers = 2;
-    func_020930b0();
-    func_020444b0(data_ov004_02293c6c->savedSettings);
-    func_020930b0();
+    OS_GetTick();
+    DWCi_BACKUPlRead(data_ov004_02293c6c->savedSettings);
+    OS_GetTick();
     data_ov004_02293c6c->packets = (LinkPacket *)func_ov004_021f8298();
 }

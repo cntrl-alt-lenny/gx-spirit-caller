@@ -1,3 +1,5 @@
+#include <nitro/fs_inner.h>
+
 typedef struct {
     void *f_0;
     unsigned short f_4;
@@ -13,12 +15,10 @@ typedef struct {
     Rec rec;
 } Self;
 
-extern int func_02097848(Self *self, int mode);
-
 int func_02097e5c(Self *self, Rec *src) {
     self->ctx = src->f_0;
     self->rec = *src;
-    if (func_02097848(self, 2) == 0) {
+    if (FSi_SendCommand(self, 2) == 0) {
         return 0;
     }
     self->flags |= 0x20;

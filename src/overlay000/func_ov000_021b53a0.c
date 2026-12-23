@@ -1,5 +1,6 @@
 /* Fill32's assembly entry takes value, destination and byte count. */
-extern void Fill32(unsigned value, void *dest, unsigned size);
+#include <nitro/mi.h>
+
 extern void Task_InvokeLocked(void *p);
 /* This caller passes a byte size and uses the returned buffer. */
 extern void *Task_PostLocked(int size, int align, int flags);

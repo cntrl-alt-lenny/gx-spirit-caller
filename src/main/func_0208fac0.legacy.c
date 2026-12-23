@@ -1,17 +1,17 @@
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern int data_0210249c;
-extern u8 *func_0208e0a0(void *a);
-extern void func_02093fb8(int handle, void *dst, void *src, u32 size);
-extern void func_020944a4(void *dst, void *src, u32 size);
+extern u8 *G2S_GetBG2ScrPtr(void *a);
 
 void func_0208fac0(void *a, int b, u32 c) {
-    u8 *p = func_0208e0a0(a);
+    u8 *p = G2S_GetBG2ScrPtr(a);
     int handle = data_0210249c;
     if (handle != -1 && c > 0x1c) {
-        func_02093fb8(handle, a, p + b, c);
+        MI_DmaCopy16(handle, a, p + b, c);
     } else {
-        func_020944a4(a, p + b, c);
+        MIi_CpuCopy16(a, p + b, c);
     }
 }

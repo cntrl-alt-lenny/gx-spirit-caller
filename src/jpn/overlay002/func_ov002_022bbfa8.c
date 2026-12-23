@@ -1,10 +1,11 @@
+#include <runtime/stdio.h>
+
 typedef struct { int active; int id; } Pair;
 typedef struct { unsigned short a:1; unsigned short value:5; unsigned short b:10; } Bits;
 extern Pair data_ov002_022d281c[];
 extern int data_ov002_022d1a18[];
 extern char data_ov002_022ccee4[];
 extern int func_020371b8(int, int, int, int);
-extern int func_020a9698(char *, const char *, ...);
 extern int func_ov002_022bda78(Pair *, int, int, void *, int);
 static inline int contains(int i, Pair *p) {
     for (; i < 16; i++, p++) {
@@ -33,7 +34,7 @@ int func_ov002_022bbfa8(char *self) {
         else if (bits.value < 4) flags |= 0x200;
         if (id == 0x169c) flags |= 0x400;
         func_ov002_022bda78(data_ov002_022d281c, 14, flags, self + 0xc80, 0);
-        func_020a9698(self + 0x924, data_ov002_022ccee4, *(int *)(self + 0xc5c));
+        sprintf(self + 0x924, data_ov002_022ccee4, *(int *)(self + 0xc5c));
         data_ov002_022d1a18[1] = 0;
         *(int *)(self + 0xcf0) = !good;
         *(int *)(self + 0xc60) = 1;

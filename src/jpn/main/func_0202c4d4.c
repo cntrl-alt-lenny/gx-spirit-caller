@@ -1,8 +1,9 @@
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u16 key, base; u8 count, pad; u8 flags[6]; } Entry;
 typedef struct { Entry *entries; } Table;
-extern void Fill32(unsigned int value, void *dest, unsigned int size);
 extern int func_0202c4c4(unsigned short *a, unsigned short *b);
 extern int func_02005994(void *key, void *base, int count, int size, int (*compare)(unsigned short *, unsigned short *));
 extern int data_020c7a60;

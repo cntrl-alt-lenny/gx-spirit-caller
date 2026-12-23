@@ -10,10 +10,10 @@ typedef struct {
 } Rect;
 
 /* --- dominant data bases ------------------------------------------------ */
-extern char data_ov019_021b5d20[];  /* script state: [+0] step idx, [+4] timer */
-extern char data_ov019_021b5a20[];  /* step-handler fn-ptr table [idx<<2]      */
-extern char data_ov019_021b5d70[];  /* scene-A controller struct               */
-extern char data_ov019_021b6748[];  /* scene-B controller struct               */
+extern char gOv019_SceneState[];  /* script state: [+0] step idx, [+4] timer */
+extern char gOv019_DuelistListSteps[];  /* step-handler fn-ptr table [idx<<2]      */
+extern char gOv019_List[];  /* scene-A controller struct               */
+extern char gOv019_Info[];  /* scene-B controller struct               */
 extern char data_02104e6c[];         /* system work: +0x928 boot/page counter   */
 
 /* scene controller fields (a0+): +0x8 mode, +0xb8 fade flag, +0xbc slide flag,

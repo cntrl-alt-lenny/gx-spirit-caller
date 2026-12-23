@@ -14,11 +14,11 @@ extern State data_0219a80c;
 extern short data_020bee8c[];
 extern int data_020c67ec[];
 extern int func_020231f0(blob48_02023244_t *dst);
-extern void func_0208b0a8(S0208b190 *p,int b,int a);
-extern void func_0208b0c4(S0208b190 *p,int b,int a);
-extern void func_0208b0e0(S0208b190 *p,int b,int a);
-extern int func_0208e300(int x);
-extern int func_0208e31c(int x);
+extern void MTX_RotX33_(S0208b190 *p,int b,int a);
+extern void MTX_RotY33_(S0208b190 *p,int b,int a);
+extern void MTX_RotZ33_(S0208b190 *p,int b,int a);
+extern int G3_MultMtx33(int x);
+extern int G3_MultMtx43(int x);
 int func_02025a2c(Obj *o) {
  S0208b190 rot;
  blob48_02023244_t world;
@@ -32,17 +32,17 @@ int func_02025a2c(Obj *o) {
  *(volatile int *)0x04000470=x; *(volatile int *)0x04000470=y; *(volatile int *)0x04000470=z; }
  if(o->rx || o->ry || o->rz) {
   a=(unsigned short)(o->rz<<4);
-  if(a) { a>>=4; func_0208b0e0(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); func_0208e300((int)&rot); }
+  if(a) { a>>=4; MTX_RotZ33_(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); G3_MultMtx33((int)&rot); }
   a=(unsigned short)(o->ry<<4);
-  if(a) { a>>=4; func_0208b0c4(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); func_0208e300((int)&rot); }
+  if(a) { a>>=4; MTX_RotY33_(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); G3_MultMtx33((int)&rot); }
   a=(unsigned short)(o->rx<<4);
-  if(a) { a>>=4; func_0208b0a8(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); func_0208e300((int)&rot); }
+  if(a) { a>>=4; MTX_RotX33_(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); G3_MultMtx33((int)&rot); }
  }
  if(o->sx!=0x1000 || o->sy!=0x1000 || o->sz!=0x1000) {
   int x=o->sx,z=o->sz,y=o->sy;
   *(volatile int *)0x0400046c=x; *(volatile int *)0x0400046c=y; *(volatile int *)0x0400046c=z;
  }
- if(o->b3) { func_020231f0(&world); func_0208e31c((int)&world); }
+ if(o->b3) { func_020231f0(&world); G3_MultMtx43((int)&world); }
  *(volatile int *)0x040004c0=0x7fff7fff;
  *(volatile int *)0x040004c4=0x4210;
  if(o->texture && o->uv) {

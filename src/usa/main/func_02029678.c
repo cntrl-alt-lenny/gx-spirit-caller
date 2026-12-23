@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct { int v[26]; } Prefix;
 typedef struct { int f0, f4, f8, fc; unsigned char kind; char pad11[3]; int f14, f18; int f1c,f20,f24; u32 flags; } Input;
@@ -21,7 +23,6 @@ typedef struct {
 } Obj;
 typedef struct { unsigned int low:8,layers:5,high:19; } Display;
 /* Fill32 has a parameterless definition; the original calling convention takes three arguments. */
-extern void Fill32();
 extern void func_0201ef3c(int *,int *,int *,int,int,int,Req *,int,int,Out *);
 extern void func_0201f03c(list_f090 *,int,int *);
 extern char *func_020215d8(void);

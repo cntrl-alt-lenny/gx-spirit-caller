@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Node0223def4 { char _pad[8]; u16 arr8[5]; u16 f18; };
 struct Self {
     u16 id;
@@ -7,8 +8,7 @@ struct Self {
     u16 f6, f8, fa, fc, fe, f10, f12;
     union { struct { unsigned index:9; unsigned rest:23; } b; struct { unsigned low:16; unsigned high:16; } h; } f14;
 };
-struct Entry { u16 id:13; u16 rest:3; u16 other; };
-extern struct Entry data_ov002_022d0170[];
+
 extern unsigned int func_0202b854(int id);
 extern int func_ov002_021b3538(int player, int idx);
 extern int func_ov002_021c8390(int a, int b);
@@ -21,13 +21,13 @@ int func_ov002_0223f5dc(struct Self *self) {
     case 0x164a: case 0x16bc: case 0x1745: case 0x1a03:
         return self->slot;
     case 0x169f:
-        return func_0202b854(data_ov002_022d0170[self->f14.b.index].id);
+        return func_0202b854(data_ov002_022cf08c.records[self->f14.b.index].id);
     case 0x17f5: case 0x198e: case 0x19dc: case 0x19dd:
         return self->fa;
     case 0x179a: case 0x18c5:
         return self->value;
     case 0x187f:
-        return data_ov002_022d0170[self->f14.b.index].id;
+        return data_ov002_022cf08c.records[self->f14.b.index].id;
     case 0x1927:
         return self->fa;
     case 0x1971:
@@ -46,12 +46,12 @@ int func_ov002_0223f5dc(struct Self *self) {
         return func_ov002_021b9dec((unsigned char)v, (unsigned char)((u16)v >> 8));
     }
     case 0x1a16:
-        return func_0202b854(data_ov002_022d0170[self->f14.b.index].id);
+        return func_0202b854(data_ov002_022cf08c.records[self->f14.b.index].id);
     case 0x1a98:
         return self->fc;
     case 0x1b27:
         if (!self->flag) return 0;
-        return func_0202b854(data_ov002_022d0170[func_ov002_0223de04((struct Node0223def4 *)self, 0)].id);
+        return func_0202b854(data_ov002_022cf08c.records[func_ov002_0223de04((struct Node0223def4 *)self, 0)].id);
     }
     return 0;
 }

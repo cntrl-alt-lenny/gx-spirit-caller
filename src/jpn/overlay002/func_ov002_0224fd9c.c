@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct Slot {
     unsigned id : 13;
     unsigned lo : 1;
@@ -7,8 +9,7 @@ struct Slot {
 };
 struct State { char pad[0x48c]; struct Context *context; };
 struct Context { char pad[0xc]; unsigned short value; };
-struct Player { char pad[0x120]; struct Slot slots[466]; };
-extern struct Player data_ov002_022cf08c[];
+
 extern struct State data_ov002_022ce1a8;
 extern int func_0202e1e0(int x);
 extern int func_ov002_021c37e4(int player, int index);
@@ -16,11 +17,11 @@ extern int func_ov002_021ca360(int arg0, int arg1);
 extern void func_ov002_02253370(int player, int kind, int idx);
 void func_ov002_0224fd9c(int player, int unused, int idx) {
     int stride = 0x868;
-    char *base = (char *)data_ov002_022cf08c;
+    Ov002Player *base = data_ov002_022cf08c.players;
     int side = player & 1;
     unsigned int offset = side * stride;
     struct Slot *slots;
-    offset += (unsigned int)base;
+    offset += (u32)base;
     slots = (struct Slot *)(offset + 0x120);
     int id = slots[idx].id;
     if (func_0202e1e0(id) == 0) return;
@@ -28,9 +29,3 @@ void func_ov002_0224fd9c(int player, int unused, int idx) {
     if (func_ov002_021ca360(player, id) == 0) return;
     func_ov002_02253370(player, 11, idx);
 }
-
-
-
-
-
-

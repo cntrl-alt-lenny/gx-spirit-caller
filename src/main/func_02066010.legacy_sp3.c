@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { unsigned char b[0x800]; int len; } Buffer;
 typedef struct {
  int sock; char text[0x80]; unsigned char id[0x24];
@@ -15,9 +17,8 @@ extern void func_020672f4(Buffer *, int);
 extern void func_02066a88(int, int, int, unsigned char *, int, unsigned char *, int, unsigned char *);
 extern int func_02054ca8(int, void *, int, int, void *, int);
 extern int func_02055330(void);
-extern int func_020a978c(char *, const char *, ...);
 /* This call supplies only r0 although the definition saves four argument words. */
-extern void *func_0206e778();
+extern void *SOC_InetNtoA();
 void func_02066010(Conn *c, int mode) {
  Buffer b;
  char tmp[20];
@@ -25,9 +26,9 @@ void func_02066010(Conn *c, int mode) {
  b.len = 0;
  func_02066ea0(&b, 3, c->id);
  for (i=0; i<data_0219eb6c; i++) {
-  func_020a978c(tmp, data_021016f4, i);
+  sprintf(tmp, data_021016f4, i);
   func_02067294(&b, tmp);
-  func_02067294(&b, func_0206e778(data_0219eb70[i]));
+  func_02067294(&b, SOC_InetNtoA(data_0219eb70[i]));
  }
  func_02067294(&b, data_02101700);
  func_020672f4(&b, c->f_c0);

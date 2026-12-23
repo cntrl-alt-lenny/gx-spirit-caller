@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef struct { short left, top, right, bottom; } Rect;
 typedef struct { unsigned short attr[4]; } Oam;
 typedef struct {
@@ -15,17 +17,16 @@ typedef struct {
 } Widget;
 extern void func_02006110(int *out_a, int *out_b);
 extern unsigned int func_02006194(void);
-extern unsigned short func_0207ec28(void *);
-extern int func_ov005_021aa4d0(Widget *);
+extern int Ov005_UpdateScrollBar(Widget *);
 extern int func_ov015_021b2280(Widget *, int, int, Oam **, int *);
 int func_ov015_021b2630(Widget *self, void *rng, Oam **dst)
 {
-    int remaining = func_0207ec28(rng);
+    int remaining = NNS_G2dGetOamManagerOamCapacity(rng);
     int x, y;
     int ret = 0;
     int i;
     Rect *rect;
-    if (!self->flag1) func_ov005_021aa4d0(self);
+    if (!self->flag1) Ov005_UpdateScrollBar(self);
     if (self->active) self->flag0 = 1;
     if (func_02006194()) {
         rect = self->rects;

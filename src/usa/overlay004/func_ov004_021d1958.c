@@ -1,10 +1,11 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct { u32 v[4]; } Four;
 typedef union { u32 bits; struct { u32 y:8; u32 p:8; u32 x:9; u32 q:7; } b; } Attr;
 typedef struct { Attr a; unsigned short tile; } Obj;
 extern unsigned char data_ov004_02200bd0[];
 extern void *func_02005d90(int, int);
-extern void func_020943b0(int, int, int);
 void func_ov004_021d1958(int x, int y, int w, int h) {
     Obj obj;
     Four table;
@@ -22,7 +23,7 @@ void func_ov004_021d1958(int x, int y, int w, int h) {
         int yy = y + h * bottom;
         obj.a.bits = (obj.a.bits & 0xfe00ff00) | (unsigned char)yy | ((u32)(xx << 23) >> 7);
         obj.a.bits = (obj.a.bits & 0xc1fffcff) | table.v[i];
-        func_020943b0((int)&obj, (int)func_02005d90(2,0),6);
+        MIi_CpuCopy16((int)&obj, (int)func_02005d90(2,0),6);
     }
 }
 

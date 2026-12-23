@@ -1,10 +1,11 @@
+#include <runtime/stdio.h>
+
 typedef struct { int obj; int idx; } Slot_ov002_022bdb88;
 typedef struct { unsigned int id : 13; unsigned int rest : 19; } Card;
 extern Slot_ov002_022bdb88 data_ov002_022d28fc[];
 extern int data_ov002_022d1af8[];
 extern char data_ov002_022ccfd8[];
 extern int func_02037208(int a0, int r1, int r2, int r3);
-extern int func_020a978c(char *dest, const char *format, ...);
 extern void *func_ov002_021afb90(int i);
 extern int func_ov002_022bdb88(Slot_ov002_022bdb88 *slots, int idx, unsigned int pos, int *v1, int *v2);
 static inline int contains(int i, Slot_ov002_022bdb88 *p) {
@@ -36,13 +37,13 @@ int func_ov002_022bc798(char *self) {
         if (*(int *)(self + 0xcfc)) {
             if (count >= 3) count = 3;
         }
-        func_020a978c(self + 0x924, data_ov002_022ccfd8, *(int *)(self + 0xc5c));
+        sprintf(self + 0x924, data_ov002_022ccfd8, *(int *)(self + 0xc5c));
         i = 0;
         if (i < count) {
             offset = 0;
             do {
                 int id = ((Card *)func_ov002_021afb90(i))->id;
-                func_020a978c(self + 0x924 + (offset + 0x28), data_ov002_022ccfd8, id);
+                sprintf(self + 0x924 + (offset + 0x28), data_ov002_022ccfd8, id);
                 i++;
                 offset += 0x28;
             } while (i < count);
@@ -65,7 +66,7 @@ int func_ov002_022bc798(char *self) {
             i = frame / 20;
             if (frame % 20 == 0 && i >= 3 && i < count) {
                 int id = ((Card *)func_ov002_021afb90(i))->id;
-                func_020a978c(self + 0x924 + (i % 3 + 1) * 0x28, data_ov002_022ccfd8, id);
+                sprintf(self + 0x924 + (i % 3 + 1) * 0x28, data_ov002_022ccfd8, id);
             }
         }
         if (contains(0, p)) break;

@@ -1,15 +1,16 @@
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 extern int func_0204b850(int a0, int a1);
 extern int func_0204bc4c(int mask);
 extern void func_0204bf44(int mode);
-extern long long func_020930b0(void);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
 struct Slots { char pad[0xf4]; int slots[1]; };
 #define FIELD(type, off) (*(type *)((char *)func_020498f0() + off))
 int func_0204b410(void) {
     unsigned long long elapsed;
     if (FIELD(int, 0x1a0) == 8 || FIELD(int, 0x1a0) == 14 || FIELD(int, 0x1a0) == 15) {
-        unsigned long long now = func_020930b0();
+        unsigned long long now = OS_GetTick();
         elapsed = _ll_udiv((now - FIELD(unsigned long long, 0x1e8)) << 6, 0x82ea);
     } else {
         return 1;
@@ -29,7 +30,7 @@ int func_0204b410(void) {
                     FIELD(unsigned char, 0x1ac) = 0;
                     {
                         char *h = (char *)func_020498f0();
-                        long long now = func_020930b0();
+                        long long now = OS_GetTick();
                         *(int *)(h + 0x1e8) = (int)now;
                         *(int *)(h + 0x1ec) = (int)(now >> 32);
                     }

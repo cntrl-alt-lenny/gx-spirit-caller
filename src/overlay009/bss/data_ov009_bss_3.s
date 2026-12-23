@@ -1,11 +1,7 @@
-; Cluster A .bss wave 3 — overlay 009 (brief 120).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 1 .bss symbols, range 0x021adc48..0x021adc54.
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-2).
-; split from the original cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-6).
+; The entry of the keypad in the list of objects to destroy.
 
         .bss
 
-        .global data_ov009_021adc48
-data_ov009_021adc48:
+        .global gOv009_KeypadDestructor
+gOv009_KeypadDestructor:
         .space 0xc

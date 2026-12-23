@@ -12,7 +12,8 @@
  * precedents.
  */
 
-extern void func_02094504(int arg0, void *arg1, int arg2);
+#include <nitro/mi.h>
+
 extern void func_02005bfc(int arg0);
 extern void func_02005ee0(void);
 extern void func_02001a34(int arg0);
@@ -69,7 +70,7 @@ int func_ov008_021aa94c(void) {
     if (data_021040ac.fb70 == 0) {
         unsigned short f38;
 
-        func_02094504(0, data_ov008_021b2780_alias, 0x640);
+        MIi_CpuClearFast(0, data_ov008_021b2780_alias, 0x640);
         f38 = (unsigned short)data_021040ac.f38;
         data_ov008_021b2780.f8 = (int)f38;
         func_02005bfc(3);

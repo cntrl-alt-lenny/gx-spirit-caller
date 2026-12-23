@@ -1,3 +1,7 @@
+#include <nitro/os_sync.h>
+#include <nnsys/snd_arc.h>
+#include <nnsys/snd_arc_info.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct Obj0203a8dc { char pad8[8]; void *f8; char pad14[8]; u32 f14; char pad1c[4]; unsigned char refs; } Obj0203a8dc;
@@ -10,12 +14,6 @@ extern char data_0219c3a0[];
 extern Entry *data_0219b234;
 extern int data_0219b248;
 extern char data_0219b2a4[];
-extern void *func_020892a4(int idx);
-extern void *func_020891dc(int idx);
-extern void *func_02089178(int idx);
-extern unsigned int func_02088f3c(unsigned int idx);
-extern void func_020926d0(char *self);
-extern void func_02092660(char *self);
 extern void func_0203a900(Context *ctx);
 extern void func_0203a88c(Obj0203a8dc *obj);
 extern void func_02038eec(struct Obj_2038f3c *obj, int n, int r2);
@@ -34,20 +32,20 @@ int func_0203a144(Context *ctx, int arg, int mode) {
     if (*(u16 *)(data_0219c3a0 + 4)) return 1;
     id = ctx->f4;
     entry = &data_0219b234[(u16)id];
-    if (!func_020892a4(entry->f2)) return 0;
+    if (!NNS_SndArcGetSeqInfo(entry->f2)) return 0;
     key = entry->f4;
-    table = func_020891dc(key);
+    table = NNS_SndArcGetBankInfo(key);
     if (!table) return 0;
-    func_02088f3c(table->hdr);
+    NNS_SndArcGetFileAddress(table->hdr);
     if (mode) {
         data_0219b248 = 1;
-        func_020926d0(data_0219b2a4);
+        OS_LockMutex(data_0219b2a4);
         func_0203a900(ctx);
         for (i=0; i<4; i++) {
             if (table->vals[i] == 0xffff) continue;
-            p = func_02089178(table->vals[i]);
+            p = NNS_SndArcGetWaveArcInfo(table->vals[i]);
             if (!p) {
-                func_02092660(data_0219b2a4);
+                OS_UnlockMutex(data_0219b2a4);
                 data_0219b248 = 0;
                 return 0;
             }
@@ -63,7 +61,7 @@ int func_0203a144(Context *ctx, int arg, int mode) {
                 }
             }
         }
-        func_02092660(data_0219b2a4);
+        OS_UnlockMutex(data_0219b2a4);
         data_0219b248 = 0;
         return 1;
     } else {

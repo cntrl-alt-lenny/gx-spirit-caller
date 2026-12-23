@@ -1,5 +1,5 @@
 /* func_ov002_0229cd88: family be365725 — if no high bits set in arg1,
- * remap it through func_0202b7cc; then func_020aadf8(self, value).
+ * remap it through func_0202b7cc; then strcpy(self, value).
  *
  *     push  {r4, lr}
  *     mov   r2, #0x20000
@@ -12,15 +12,16 @@
  *     mov   r1, r0
  *  .L:
  *     mov   r0, r4
- *     bl    func_020aadf8
+ *     bl    strcpy
  *     pop   {r4, pc}
  */
 
+#include <runtime/string.h>
+
 extern int func_0202b7cc(unsigned int v);
-extern void func_020aadf8(void *self, int x);
 
 void func_ov002_0229cd88(void *self, unsigned int arg1) {
     int x = arg1;
     if (!(arg1 & 0xfffe0000)) x = func_0202b7cc(arg1);
-    func_020aadf8(self, x);
+    strcpy(self, x);
 }

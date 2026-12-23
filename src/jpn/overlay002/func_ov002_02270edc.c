@@ -1,9 +1,8 @@
+#include "../game/ov002_duel.h"
 #include "../game/ov002_selection.h"
 
-struct Card { unsigned int id:13; unsigned int rest:19; };
 extern int data_ov002_022c84e8[];
-extern char data_ov002_022cf0c4[];
-extern char data_ov002_022cf08c[];
+
 extern int func_ov002_021b9750(int target);
 extern int func_ov002_021b9dec(int player, int idx);
 extern int func_ov002_021bc1a8(int a, int b);
@@ -35,7 +34,7 @@ int func_ov002_02270edc(int player, int a, int b) {
  if (sum <= 4) {
   if (func_ov002_021bc7e8(data_ov002_022cd220.player, player, sum) == 0) return 0;
   if (player != data_ov002_022cd220.player) {
-   if (*(unsigned short *)(data_ov002_022cf0c4 + (player & 1) * 0x868 + sum * 20) == 0) return 0;
+   if (data_ov002_022cf08c.players[player & 1].slots[sum].active == 0) return 0;
   }
   if (id != func_ov002_021b9dec(player, sum)) return 0;
   if (flag != 0) {
@@ -44,9 +43,8 @@ int func_ov002_02270edc(int player, int a, int b) {
   return 0x800;
  }
  if (flag == 0 && player == data_ov002_022cd220.player && a == 11) {
-  if (id != ((struct Card *)(data_ov002_022cf08c + (player & 1) * 0x868 + 0x120))[b].id) return 0;
+  if (id != data_ov002_022cf08c.players[player & 1].hand[b].id) return 0;
   return 0x800;
  }
  return 0;
 }
-

@@ -1,8 +1,5 @@
-typedef unsigned int u32;
-typedef struct { u32 id:13; u32 flag:1; u32 pad:8; u32 key:8; u32 top:2; } Card;
-typedef struct { char pad[0x30]; Card card; u32 other; unsigned short state; char rest[10]; } Slot;
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf098[];
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021b3dec(int, int, int);
 extern int func_ov002_021b3ef8(int, int, int, int);
 extern void func_ov002_021df5e4(int, int);
@@ -11,24 +8,21 @@ extern int func_ov002_021deb3c(int, int, int, unsigned short);
 extern void func_ov002_021d5a90(int, int, int, int);
 int func_ov002_022644cc(int arg) {
     int i, j, side;
-    int offset;
     for (i=0; i<2; i++) {
         side = arg ^ i;
         if (func_ov002_021b3dec(side, 11, 0x1379)) {
-            offset = (side & 1) * 0x868;
-            for (j=*(int *)(data_ov002_022cf098 + offset)-1; j>=0; j--) {
-                Card *c = (Card *)(data_ov002_022cf08c + offset + 0x120) + j;
-                if (func_ov002_021b3ef8(side, 11, 0x1379, c->key*2+c->flag)) {
+            for (j=data_ov002_022cf08c.players[side & 1].handCount-1; j>=0; j--) {
+                Ov002CardWord *c = &data_ov002_022cf08c.players[side & 1].hand[j];
+                if (func_ov002_021b3ef8(side, 11, 0x1379, c->index*2+c->player)) {
                     func_ov002_021df5e4(side, 0x1379);
                     func_ov002_021d7880(side, j, 0);
                 }
             }
-            { Card *c = (Card *)(data_ov002_022cf08c + offset + 0x94);
-            char *slot = data_ov002_022cf08c + offset + 0x64;
-            for(j=5;j<=10;j++, c=(Card *)((char *)c+20), slot+=20) {
+            {
+            for(j=5;j<=10;j++) {
 
-                if(c->id && *(unsigned short *)(slot + 0x38)==0) {
-                    if(func_ov002_021b3ef8(side,11,0x1379,c->key*2+c->flag)) {
+                if(data_ov002_022cf08c.players[side & 1].slots[j].card.id && data_ov002_022cf08c.players[side & 1].slots[j].active==0) {
+                    if(func_ov002_021b3ef8(side,11,0x1379,data_ov002_022cf08c.players[side & 1].slots[j].card.index*2+data_ov002_022cf08c.players[side & 1].slots[j].card.player)) {
                         func_ov002_021df5e4(side,0x1379);
                         func_ov002_021deb3c(side,j,0,0x1379);
                     }
@@ -41,5 +35,3 @@ int func_ov002_022644cc(int arg) {
     }
     return 1;
 }
-
-

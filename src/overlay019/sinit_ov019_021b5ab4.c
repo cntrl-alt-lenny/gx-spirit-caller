@@ -1,20 +1,20 @@
-/* __sinit_ov019_021b5ab4: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv019_Info before the program starts and registers its destructor.
+ * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov019_021b4658(void *obj);
-extern void func_ov019_021b465c(void *obj);
+extern void Ov019_ConstructInfo(void *obj);
+extern void Ov019_DestructInfo(void *obj);
 
-extern char data_ov019_021b683c[];
-extern char data_ov019_021b6848[];
+extern char gOv019_InfoDestructor[];
+extern char gOv019_Info[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov019_021b5ab4(void) {
-    func_ov019_021b4658(data_ov019_021b6848);
-    __register_global_object(data_ov019_021b6848, func_ov019_021b465c, data_ov019_021b683c);
+    Ov019_ConstructInfo(gOv019_Info);
+    __register_global_object(gOv019_Info, Ov019_DestructInfo, gOv019_InfoDestructor);
 }
 
 #pragma section INIT end

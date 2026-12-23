@@ -1,9 +1,9 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct SelfDE04 { u16 f0; u16 side:1; u16 rest:15; char pad[8]; u16 fc; };
 struct State { char pad[0x5b8]; int state; };
-struct Context { char pad[0xb2]; u16 fb2; };
 extern struct State data_ov002_022ce1a8;
-extern struct Context data_ov002_022d0d8c;
+
 extern int func_ov002_021ca5b8(int arg0, int arg1);
 extern int func_ov002_02253600(void *self, int arg1, int arg2);
 extern void func_ov002_0226b0a4(int arg0, int arg1, int arg2);
@@ -31,7 +31,7 @@ int func_ov002_022429d4(struct SelfDE04 *self) {
         return 1;
     case 1:
     case 3:
-        func_ov002_0223dd14(self, data_ov002_022d0d8c.fb2 & 1, 0xe, data_ov002_022d0d8c.fb2);
+        func_ov002_0223dd14(self, data_ov002_022cf08c.replyValues[1] & 1, 0xe, data_ov002_022cf08c.replyValues[1]);
         data_ov002_022ce1a8.state++;
         return 0;
     }

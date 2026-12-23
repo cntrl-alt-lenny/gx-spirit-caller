@@ -1,7 +1,7 @@
-/* func_02053018: minimal pass-through thunk to func_02053000. */
+/* func_02053018: minimal pass-through thunk to DWCi_Acc_IsDirty. */
 
-extern void func_02053000(void *p);
+extern void DWCi_Acc_IsDirty(void *p);
 
 void func_02053018(void *p) {
-    func_02053000(p);
+    DWCi_Acc_IsDirty(p);
 }

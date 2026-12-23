@@ -1,6 +1,7 @@
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 extern int func_020529e8(int kind, int id, int data, int size);
-extern long long func_020930b0(void);
 
 typedef struct {
     unsigned char pad0[0xd];
@@ -37,7 +38,7 @@ void func_0204bb5c(int id, int kind) {
     }
     func_020529e8(kind, id, (int)data, 4);
     p = func_020498f0();
-    time = func_020930b0();
+    time = OS_GetTick();
     p->timeLo = (int)time;
     p->timeHi = (int)(time >> 32);
 }

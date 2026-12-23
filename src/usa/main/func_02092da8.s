@@ -1,13 +1,13 @@
-; func_02092da8 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OSi_ExceptionHandler — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_021a6558
-        .extern func_02092e1c
-        .global func_02092da8
+        .extern OSi_GetAndDisplayContext
+        .global OSi_ExceptionHandler
         .arm
-func_02092da8:
+OSi_ExceptionHandler:
     ldr ip, _LIT0
     ldr ip, [ip]
     cmp ip, #0x0
@@ -21,12 +21,12 @@ func_02092da8:
     and r1, r1, #0x1f
     teq r1, #0x17
     bne .L_3c
-    bl func_02092e1c
+    bl OSi_GetAndDisplayContext
     b .L_48
 .L_3c:
     teq r1, #0x1b
     bne .L_48
-    bl func_02092e1c
+    bl OSi_GetAndDisplayContext
 .L_48:
     ldr ip, _LIT0
     ldr ip, [ip]

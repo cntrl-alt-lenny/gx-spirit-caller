@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <runtime/string.h>
+
 typedef struct {
     int f0;
     char name[0x20];
@@ -22,8 +25,6 @@ typedef struct {
     unsigned short h16a;
 } Obj;
 
-extern void Fill32(int v, void *dst, int n);
-extern void func_020aad04(char *dst, char *src);
 extern void func_02022b20(Req *r);
 extern void func_02025f7c(void);
 
@@ -34,7 +35,7 @@ int func_02025eac(Obj *o) {
     if (o->w74 != 0) {
         Fill32(0, &r, 0x3c);
         r.f0 = 0;
-        func_020aad04(r.name, o->w74);
+        strcpy(r.name, o->w74);
         v = o->w7c;
         c = 1;
         if (v >= 0) {

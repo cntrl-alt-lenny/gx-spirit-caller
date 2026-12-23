@@ -1,6 +1,9 @@
 /* One 12-byte slot per registered id (100..253); each field of the slot
  * array has its own symbol, indexed by the same byte offset. (An array of
  * structs compiles the same but refers to the first symbol only.) */
+#include <runtime/string.h>
+#include <runtime/string_compare.h>
+
 extern unsigned char data_0219dcb4[]; /* id */
 extern unsigned char data_0219dcb5[]; /* value is an int */
 extern unsigned char data_0219dcb6[];
@@ -12,15 +15,13 @@ extern int func_0204b3d0(void);
 extern void func_02050054(int a0, int a1);
 extern void func_02067850(int idx, int val);
 extern int func_020aaddc(const char *s);
-extern char *func_020aadf8(char *dst, const char *src);
-extern int func_020aaf40(const unsigned char *a, const unsigned char *b);
 
 int func_02051c4c(unsigned int id, const char *s, int value) {
     int off;
     if (s == 0 || value == 0) return 0;
     if (id >= 100 && data_0219dcb4[(id - 100) * 12] != 0) {
         if (*(char **)(data_0219dcb8 + (id - 100) * 12) != 0 &&
-            func_020aaf40(*(unsigned char **)(data_0219dcb8 + (id - 100) * 12), (const unsigned char *)s) != 0) return 0;
+            strcmp(*(unsigned char **)(data_0219dcb8 + (id - 100) * 12), (const unsigned char *)s) != 0) return 0;
     } else {
         id = func_0204b3d0();
         if (id == 0) return 0;
@@ -36,7 +37,7 @@ int func_02051c4c(unsigned int id, const char *s, int value) {
         func_02050054(9, -0x13881);
         return 0;
     }
-    func_020aadf8(*(char **)(data_0219dcb8 + off), s);
+    strcpy(*(char **)(data_0219dcb8 + off), s);
     *(int *)(data_0219dcbc + off) = value;
     func_02067850(id, *(int *)((int)data_0219dcb8 + off));
     return id;

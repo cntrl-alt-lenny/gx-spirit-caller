@@ -4,7 +4,7 @@ extern const IdList data_020b5972;
 extern int func_02009788(int n);
 extern void PlayerTitle_Unlock(int n);
 extern int func_02019318(int a);
-extern int func_02019584(int a0, int a1);
+extern int Duelist_GetRecord(int a0, int a1);
 
 void func_0201c560(int id) {
     IdList buf;
@@ -16,7 +16,7 @@ void func_0201c560(int id) {
         int kind = 0;
         unsigned char *p = buf.ids;
         for (i = 0; i < sizeof(buf.ids); i++, p++) {
-            if (func_02019584(func_02019318(*p), kind) == 0) return;
+            if (Duelist_GetRecord(func_02019318(*p), kind) == 0) return;
         }
     }
     PlayerTitle_Unlock(0x18);

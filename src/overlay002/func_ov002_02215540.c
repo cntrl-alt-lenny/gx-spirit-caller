@@ -1,12 +1,9 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct node { u16 id; u16 side:1, rest:15; u16 a:2, skip:1, b:13; u16 f6; u16 arr8[5]; u16 f18; };
 struct State { char pad[0x5a8]; int state; };
-struct Card { unsigned int id:13, rest:19; };
-struct Player { char pad[0x120]; struct Card first[80]; struct Card second[80]; struct Card third[306]; };
-struct Count { int count; char pad[0x864]; };
 extern struct State data_ov002_022ce288;
-extern struct Player data_ov002_022cf16c[];
-extern struct Count data_ov002_022cf178[], data_ov002_022cf17c[], data_ov002_022cf184[];
+
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_0202df78(int a, int b);
 extern int func_0202e2c8(int unused0);
@@ -27,8 +24,8 @@ int func_ov002_02215540(struct node *p) {
         if (func_0202e2f8(card)) return 0;
     case 0x7f: {
         int i;
-        for (i=data_ov002_022cf178[side&1].count-1; (int)i>=0; i--) {
-            if (func_0202df78(data_ov002_022cf16c[side&1].first[i].id,card)) {
+        for (i=data_ov002_022cf16c.players[side&1].handCount-1; (int)i>=0; i--) {
+            if (func_0202df78(data_ov002_022cf16c.players[side&1].hand[i].id,card)) {
                 void *v = func_ov002_021c93f0(side,11,i);
                 func_ov002_021e2550(side,i,(int)v,side != p->side);
             }
@@ -36,19 +33,19 @@ int func_ov002_02215540(struct node *p) {
         return 0x7e;
     }
     case 0x7e: {
-        struct Card *entry;
+        Ov002CardWord *entry;
         unsigned int i;
-        i=data_ov002_022cf17c[side&1].count-1;
+        i=data_ov002_022cf16c.players[side&1].deckCount-1;
         if ((int)i>=0) {
-        entry=&data_ov002_022cf16c[side&1].second[i];
+        entry=&data_ov002_022cf16c.players[side&1].deck[i];
         do {
             if (func_0202df78(entry->id,card))
                 func_ov002_021e2570(side,i,side != p->side);
             entry--;
         } while ((int)--i>=0);
         }
-        for (i=data_ov002_022cf184[side&1].count-1; (int)i>=0; i--) {
-            if (func_0202df78(data_ov002_022cf16c[side&1].third[i].id,card))
+        for (i=data_ov002_022cf16c.players[side&1].extraCount-1; (int)i>=0; i--) {
+            if (func_0202df78(data_ov002_022cf16c.players[side&1].extra[i].id,card))
                 func_ov002_021e25b0(side,i,side != p->side);
         }
         return 0x7d;
@@ -62,7 +59,3 @@ int func_ov002_02215540(struct node *p) {
     }
     return 0;
 }
-
-
-
-

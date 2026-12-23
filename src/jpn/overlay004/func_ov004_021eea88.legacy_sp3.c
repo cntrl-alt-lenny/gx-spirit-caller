@@ -7,7 +7,7 @@ typedef struct {
 extern const DigitGroup data_ov004_0220930c;    /* "255" */
 
 /* Whether the address is one a host can have. */
-extern int func_020441d8(const u8 *address);
+extern int DWC_BACKUPlCheckAddress(const u8 *address);
 
 /* Whether the digits make a valid address, or a subnet mask when one is asked
  * for. */
@@ -51,5 +51,5 @@ int func_ov004_021eea88(void) {
         }
         return TRUE;
     }
-    return func_020441d8(address) ? TRUE : FALSE;
+    return DWC_BACKUPlCheckAddress(address) ? TRUE : FALSE;
 }

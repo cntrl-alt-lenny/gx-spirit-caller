@@ -1,35 +1,12 @@
-/* data_020b4bd4 (396 bytes, 4-aligned).
- *
- * Retyped from opaque `const unsigned char[396]` to a 99-record,
- * 4-byte-stride struct (cm-data-inference-2 batch 2): two
- * `unsigned short` fields per record.
- *
- * Evidence (established by the prior investigation phase, not
- * re-derived here):
- *   - field0 (offset 0) is read by src/main/func_020117ac.c (matched
- *     C), originally `*(unsigned short *)((char *)data_020b4bd4 +
- *     (i - 1) * 4)` — pointer-cast arithmetic.
- *   - field1 (offset 2) is read by src/main/func_02011780.c (matched
- *     C), originally `data_020b4bd4[(i - 1) * 2 + 1]` — short-array
- *     indexing.
- *   - field0 is a monotonic u16 curve 372->45288 (likely an EXP/level
- *     table); field1 is a monotonic u16 curve 70->365.
- *   - The 99-record cap (0x63) is independently reconfirmed by a
- *     third, unrelated call site (src/overlay017/func_ov017_021b34c4.s,
- *     two places) checking the identical bound before calling.
- *
- * Field names are placeholders — no consumer names them semantically.
- * Byte content is an exact reinterpretation of the same bytes
- * previously shipped as `const unsigned char data_020b4bd4[396]` —
- * this retype changes only the C-level type, not any byte value.
- */
+/* One entry for each level from 1 to 99. The first number is the experience for the next level,
+ * read by Player_GetNextLevelExp; the second one is read by func_02011780. */
 
 typedef struct {
-    unsigned short field0;   /* offset 0 */
-    unsigned short field1;   /* offset 2 */
-} Record020b4bd4;
+    unsigned short experience;
+    unsigned short unk2;
+} Level;
 
-const Record020b4bd4 data_020b4bd4[99] = {
+const Level data_020b4bd4[99] = {
     { 372, 70 },
     { 492, 74 },
     { 624, 78 },

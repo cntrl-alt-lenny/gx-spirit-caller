@@ -24,12 +24,12 @@
         .extern func_0201e78c
         .extern func_0201ef3c
         .extern func_0202c06c
-        .extern func_02052e58
-        .extern func_0208de24
-        .extern func_0208de78
-        .extern func_0208e0e4
-        .extern func_02094410
-        .extern func_0209445c
+        .extern DWC_CreateFriendKey
+        .extern G2_GetBG1CharPtr
+        .extern G2_GetBG0CharPtr
+        .extern G2_GetBG1ScrPtr
+        .extern MIi_CpuClearFast
+        .extern MIi_CpuCopyFast
         .extern _ll_udiv
         .extern _ull_mod
         .global func_ov016_021b3a14
@@ -41,7 +41,7 @@ func_ov016_021b3a14:
     mov sl, r0
     mov r0, #0x0
     mov r2, #0x40
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r0, #0x3
     str r0, [sl, #0x1c]
     ldr r2, _LIT1
@@ -140,11 +140,11 @@ func_ov016_021b3a14:
     bl func_0201e564
     ldr r0, [sp, #0x48]
     bl Task_Invoke
-    bl func_0208de78
+    bl G2_GetBG0CharPtr
     add r1, r0, #0x40
     mov r0, #0x0
     mov r2, #0x580
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT5
     mov r1, #0x16
     mov r2, #0x2
@@ -152,7 +152,7 @@ func_ov016_021b3a14:
     ldr r0, _LIT6
     bl func_0202c06c
     mov r5, r0
-    bl func_0208de78
+    bl G2_GetBG0CharPtr
     mov r4, r0
     ldr r0, _LIT6
     bl func_0202c06c
@@ -170,12 +170,12 @@ func_ov016_021b3a14:
     mov r1, r5
     add r2, r4, #0x40
     bl func_0200506c
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r0, r0, #0x2f40
     add r1, r0, #0x4000
     mov r0, #0x0
     mov r2, #0x780
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT5
     mov r1, #0x14
     mov r2, #0x3
@@ -183,7 +183,7 @@ func_ov016_021b3a14:
     ldr r0, _LIT7
     bl func_0202c06c
     mov r4, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r2, r0, #0x2f40
     mov r3, #0x6
     mov r1, r4
@@ -194,7 +194,7 @@ func_ov016_021b3a14:
     mov r3, #0x2
     str r4, [sp, #0x4]
     bl func_02004f3c
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     mov r5, #0x0
     ldr r2, _LIT8
     add r4, r0, #0x148
@@ -215,12 +215,12 @@ func_ov016_021b3a14:
     cmp r5, #0x3
     add r4, r4, #0x40
     blt .L_290
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r0, r0, #0x36c0
     add r1, r0, #0x4000
     mov r0, #0x0
     mov r2, #0x500
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT5
     mov r1, #0x14
     mov r2, #0x2
@@ -228,7 +228,7 @@ func_ov016_021b3a14:
     ldr r0, _LIT9
     bl func_0202c06c
     mov r4, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r0, r0, #0x36c0
     add r2, r0, #0x4000
     mov r0, #0x4
@@ -239,7 +239,7 @@ func_ov016_021b3a14:
     mov r1, r4
     mov r3, #0x2
     bl func_02004f3c
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     mov r4, #0x0
     ldr r2, _LIT10
     add r6, r0, #0x388
@@ -267,7 +267,7 @@ func_ov016_021b3a14:
     ldr r1, _LIT13
     add r0, sp, #0x28
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, _LIT11
     ldr r2, _LIT14
     add r0, sp, #0x28
@@ -275,7 +275,7 @@ func_ov016_021b3a14:
     ldr r1, _LIT15
     add r0, sp, #0x28
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r2, _LIT16
     add r0, sp, #0x48
     ldrh r1, [r2]
@@ -363,7 +363,7 @@ func_ov016_021b3a14:
     ldr r0, [sp, #0x48]
     bl Task_Invoke
     ldr r0, _LIT21
-    bl func_02052e58
+    bl DWC_CreateFriendKey
     mov r9, r1
     mov r6, r0
     cmp r9, #0x0

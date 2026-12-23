@@ -9,7 +9,7 @@ typedef struct {
 extern int func_02021cd8(Context *o);
 extern int func_020224c0(void *base, int mode, int val);
 extern int func_02024368(Obj *o);
-extern void func_0208c04c(short *v, short *out);
+extern void VEC_Fx16Normalize(short *v, short *out);
 int func_020240bc(Context *o) {
     unsigned int *start = o->pc;
     Tri v;
@@ -25,7 +25,7 @@ int func_020240bc(Context *o) {
             v.x = func_020224c0(o, (*o->pc >> 16) & 15, (unsigned short)o->pc[1]);
             v.y = func_020224c0(o, (*o->pc >> 16) & 15, (unsigned short)(o->pc[1] >> 16));
             v.z = func_020224c0(o, (*o->pc >> 16) & 15, (unsigned short)o->pc[2]);
-            func_0208c04c(&v.x, &v.x);
+            VEC_Fx16Normalize(&v.x, &v.x);
             o->slots[index].v = v;
             o->pc += 3;
             break;

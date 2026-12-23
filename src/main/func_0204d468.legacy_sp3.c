@@ -1,6 +1,7 @@
+#include <nitro/mi.h>
+
 extern void *func_020498f0(void);
 /* Copy32 consumes source, destination and byte count in r0-r2. */
-extern void Copy32(const void *, void *, unsigned int);
 typedef struct {
     char pad[0x348];
     unsigned int count;

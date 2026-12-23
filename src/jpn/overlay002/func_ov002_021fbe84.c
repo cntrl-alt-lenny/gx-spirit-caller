@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 typedef struct {
     u16 id;
     u16 side:1, zone:5, tag:6, mode:2, flip:1, rest:1;
@@ -7,12 +7,7 @@ typedef struct {
     u16 extra[7];
     u32 value;
 } Card;
-struct Slot { u32 id:13, flag:1, pad:8, value:8, rest:2; char tail[16]; };
-struct Field { char pad[0x30]; struct Slot cards[12]; char tail[0x748]; };
-typedef struct { u16 id; char pad[18]; } Entry;
-typedef struct { Entry entries[107]; char pad[12]; } Player;
-extern struct Field data_ov002_022cf08c[];
-extern Player data_ov002_022cf0c4[];
+
 extern int func_ov002_021b9dec(int player, int idx);
 extern int func_ov002_021fc0b0(Card *self, Card *other);
 extern int func_ov002_021fc2f8(Card *self, Card *other);
@@ -27,9 +22,9 @@ int func_ov002_021fbe84(int player, int side, int zone, Card *other) {
     card.zone = (u16)zone;
     card.id = id;
     card.flip = (u16)(player != side);
-    card.index = (u16)(data_ov002_022cf08c[side & 1].cards[zone].flag +
-                       (data_ov002_022cf08c[side & 1].cards[zone].value << 1));
-    if (data_ov002_022cf0c4[side & 1].entries[zone].id != 0)
+    card.index = (u16)(data_ov002_022cf08c.players[side & 1].slots[zone].card.player +
+                       (data_ov002_022cf08c.players[side & 1].slots[zone].card.index << 1));
+    if (data_ov002_022cf08c.players[side & 1].slots[zone].active != 0)
         return func_ov002_021fc0b0(&card, other);
     return func_ov002_021fc2f8(&card, other);
 }

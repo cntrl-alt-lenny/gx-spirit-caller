@@ -1,25 +1,20 @@
+#include "game/ov002_duel.h"
+#include <nitro/g2.h>
+
 typedef struct { unsigned short player:1,type:5,sub:8,rest:2; } Input;
 typedef struct { char pad[8]; int f8; } Self;
 typedef struct { char pad[4]; int f4; } S022aafe4;
 typedef struct { signed char active; char pad[9]; unsigned short player:1,padbit:13,flag:1,rest:1; int id; } Entry;
-typedef struct { unsigned int :13; unsigned int low:1; unsigned int :8; unsigned int high:8; unsigned int :2; } Packed;
-typedef struct { char pad[0x120]; Packed packed[256]; char tail[840]; } PlayerPacked;
-typedef struct { int value; char pad[16]; } ValueSlot;
-typedef struct { ValueSlot slots[11]; char tail[1932]; } PlayerValues;
-typedef struct { unsigned short active; char pad[18]; } FlagSlot;
-typedef struct { FlagSlot slots[11]; char tail[1932]; } PlayerFlags;
 extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } data_02104f4c;
 extern struct { char pad[0x90]; Input input; } data_ov002_022d1910;
 extern char data_ov002_022d1410[];
-extern struct { char pad[0xd04]; int f; } data_ov002_022d016c;
 extern struct { int f0,f4; } data_ov002_022cd73c;
 extern struct { char pad[0xd0]; int f; } data_ov002_022d0f2c;
 extern struct { char pad[0x10]; int f; } data_ov002_022d11bc;
-extern char data_ov002_022cf16c[],data_ov002_022cf1a4[],data_ov002_022cf1a8[];
+
 extern struct { char pad[0x38]; unsigned int f; } data_021040ac;
 extern unsigned int func_0202b878(int id),func_0202b890(int id),func_0202b8a8(int id),func_0202b8c0(int id);
 extern int func_0202b950(int unused0),func_0202b980(int unused0),func_0202e234(int x);
-extern void *func_0208e200(void);
 extern int func_ov002_021b9bd4(int player,int idx),func_ov002_021b9dd4(int arg0,int arg1),func_ov002_021b9e00(int arg0,int arg1),func_ov002_021b9e48(int arg0,int arg1);
 /* The original supplies only r0 and r1 to this four-parameter thunk. */
 extern int func_ov002_021b9e90();
@@ -47,7 +42,7 @@ void func_ov002_022ab3e4(int *self) {
     if(entry && entry->active) {
         struct { unsigned short player:1,pad:13,flag:1,rest:1; } flags,other;
         *(unsigned short *)&flags=*(unsigned short *)((char *)entry+10);
-        if(flags.flag || data_ov002_022d016c.f==3 || (other=flags,data_ov002_022cd73c.f4==other.player))id=entry->id;
+        if(flags.flag || data_ov002_022cf16c.duelKind==3 || (other=flags,data_ov002_022cd73c.f4==other.player))id=entry->id;
     }
     if(data_ov002_022d0f2c.f==2 && data_ov002_022d11bc.f>0) {
         id=data_ov002_022d11bc.f; input.type=16;
@@ -58,8 +53,8 @@ void func_ov002_022ab3e4(int *self) {
     }
     if(id>1) {
         remaining=32;
-        top=(unsigned short *)func_0208e200()+(band*32+31);
-        bottom=(unsigned short *)func_0208e200()+((band+1)*32+31);
+        top=(unsigned short *)G2S_GetBG0ScrPtr()+(band*32+31);
+        bottom=(unsigned short *)G2S_GetBG0ScrPtr()+((band+1)*32+31);
         if(input.type+input.sub<=4 || func_0202e234(id)) {
             if(self[8]!=0 || (unsigned short)id!=(unsigned short)self[0]) {
                 if(input.type+input.sub<=4) {
@@ -73,8 +68,8 @@ void func_ov002_022ab3e4(int *self) {
                     self[13]=func_0202b8a8(id); self[20]=self[13];
                     self[11]=func_0202b890(id); self[10]=func_0202b878(id);
                     if(input.type==11) {
-                        Packed *p=((PlayerPacked *)data_ov002_022cf16c)[input.player&1].packed;
-                        self[13]=func_ov002_021c38c4(input.player,p[input.sub].high*2+p[input.sub].low);
+                        Ov002CardWord *p = data_ov002_022cf16c.players[input.player&1].hand;
+                        self[13]=func_ov002_021c38c4(input.player,p[input.sub].index*2+p[input.sub].player);
                     }
                 }
                 value=self[14]; if(value>99999)value=99999; self[14]=value;
@@ -109,7 +104,7 @@ void func_ov002_022ab3e4(int *self) {
                 top[-1]=0x407d;*top=0x407e;top-=2;bottom[-1]=0x407f;*bottom=0x4080;bottom-=2;
             }
         } else {
-            if(id==0x1368 && (data_021040ac.f&0x40) && (temp=((PlayerValues *)data_ov002_022cf1a8)[input.player&1].slots[input.type+input.sub].value)!=0)
+            if(id==0x1368 && (data_021040ac.f&0x40) && (temp=data_ov002_022cf16c.players[input.player&1].slots[input.type+input.sub].counter)!=0)
                 func_ov002_022ab0a4(self,(unsigned short)temp|0x30000);
             else func_ov002_022ab0a4(self,id);
             func_ov002_022aafe4((S022aafe4 *)self,func_0202b890(id));
@@ -121,14 +116,14 @@ void func_ov002_022ab3e4(int *self) {
                 top[-1]=0x407d;*top=0x407e;top-=2;bottom[-1]=0x407f;*bottom=0x4080;bottom-=2;
             }
         }
-        if(input.type<=10 && ((PlayerFlags *)data_ov002_022cf1a4)[input.player&1].slots[input.type].active) {
+        if(input.type<=10 && data_ov002_022cf16c.players[input.player&1].slots[input.type].active) {
             temp=0;
             switch((unsigned short)self[0]) {
             case 0x1357:case 0x1358:case 0x14cc:case 0x14d1:
-                temp=((PlayerValues *)data_ov002_022cf1a8)[input.player&1].slots[input.type].value;
+                temp=data_ov002_022cf16c.players[input.player&1].slots[input.type].counter;
                 if(temp)temp+=7;break;
             case 0x145b:case 0x171f:case 0x197d:case 0x1a19:
-                temp=((PlayerValues *)data_ov002_022cf1a8)[input.player&1].slots[input.type].value;break;
+                temp=data_ov002_022cf16c.players[input.player&1].slots[input.type].counter;break;
             }
             if(temp) {
                 func_ov002_022ab038(self,temp);remaining-=2;

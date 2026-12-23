@@ -1,4 +1,4 @@
-; func_02092ec0 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OSi_DisplayExContext — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -8,9 +8,9 @@
         .extern data_021a655c
         .extern OS_EnableProtectionUnit
         .extern OS_DisableProtectionUnit
-        .global func_02092ec0
+        .global OSi_DisplayExContext
         .arm
-func_02092ec0:
+OSi_DisplayExContext:
     stmfd sp!, {lr}
     sub sp, sp, #0x4
     ldr r0, _LIT0

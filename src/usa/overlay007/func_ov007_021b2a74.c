@@ -4,7 +4,8 @@
  * byte at +0x17) into the cell via func_0202165c. Returns 1.
  */
 
-extern void func_020a9698(void *a, void *b, int c);
+#include <runtime/stdio.h>
+
 extern int func_020221f8(int a);
 extern void func_020221e0(int a, int b);
 extern int func_0202160c(int a, int b, int c);
@@ -15,7 +16,7 @@ extern char data_ov007_021b336c[];
 int func_ov007_021b2a74(char *a0, int a1) {
     short *cfg;
     int h;
-    func_020a9698(a0 + 0x24, data_ov007_021b336c, a1);
+    sprintf(a0 + 0x24, data_ov007_021b336c, a1);
     func_020221e0(0, func_020221f8(0) | 0x2000);
     h = func_0202160c(*(int *)a0, 3, 2);
     cfg = func_ov007_021b2df0(a0, a1);

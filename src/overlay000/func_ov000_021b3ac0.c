@@ -12,7 +12,7 @@ typedef struct Path {
     int count;
 } Path;
 
-/* The wrapper is defined as void, but this caller uses the quotient from func_0208bed8 in r0. */
+/* The wrapper is defined as void, but this caller uses the quotient from FX_GetDivResult in r0. */
 extern int func_0208bfa8(int a, int b);
 extern void func_ov000_021b3838(Vec3 *out, const Vec3 *p0, const Vec3 *m0,
                                 const Vec3 *p1, const Vec3 *m1, int t);

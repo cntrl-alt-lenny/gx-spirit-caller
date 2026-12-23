@@ -73,8 +73,8 @@ extern char data_ov015_021b5e28[];
  *    the +0x64 row count); the orig CONSTANT-FOLDS `o[0x5a]-o[0x56]` (just-stored
  *    0xc0/0) to the literal 0xc0 — write the literal `0xc0 / ...`.
  *  - 021b4740 / 021b46c8 fade-out / fade-in tickers (decrement +0x28, push the
- *    31-step `level*31/scale` brightness via func_0208e318, blank/release at 0).
- *    Siblings differing only in the 4th/5th func_0208e318 arg order + the tail.
+ *    31-step `level*31/scale` brightness via G2x_SetBlendAlpha_, blank/release at 0).
+ *    Siblings differing only in the 4th/5th G2x_SetBlendAlpha_ arg order + the tail.
  *  - 021b3614 cell blit (table lookup → build glyph on a stack printer → blit).
  *  - 021b3028 two-field status redraw (open temp render per field, blit, free).
  *

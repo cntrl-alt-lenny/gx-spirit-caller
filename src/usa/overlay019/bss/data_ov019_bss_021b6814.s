@@ -2,10 +2,10 @@
 
         .bss
 
-        .global data_ov019_021b6814
-data_ov019_021b6814:
+        .global gOv019_DialogDestructor
+gOv019_DialogDestructor:
         .space 0xc
-        .global data_ov019_021b6820
-data_ov019_021b6820:
+        .global gOv019_Dialog
+gOv019_Dialog:
         .space 0x20
 

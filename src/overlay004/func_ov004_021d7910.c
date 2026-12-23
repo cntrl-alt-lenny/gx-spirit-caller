@@ -1,4 +1,6 @@
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
 
 typedef struct {
     int resource;
@@ -18,9 +20,6 @@ extern int func_0201e5b8(Obj *o);
 extern int func_02006c0c(void *, int, int);
 extern void Task_Invoke(void *p);
 extern int func_0201d760(int arg);
-extern void *func_0208dd9c(void);
-extern void func_02094504(int, void *, int);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short c2);
 extern void func_ov004_021c9fcc(void *rec, int a, int b, int c, int d);
 extern char *func_0202c0c0(int id);
@@ -42,7 +41,7 @@ void func_ov004_021d7910(void) {
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
     *(volatile u32 *)0x0400101c = 0;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x4684;
-    func_02094504(0, func_0208dd9c(), 0x40);
+    MIi_CpuClearFast(0, G2S_GetBG3CharPtr(), 0x40);
     resource = func_02006c0c(data_ov004_0220a0c0, 4, 0);
     func_0201d47c(&o1);
     o1.resource = resource;
@@ -77,13 +76,13 @@ void func_ov004_021d7910(void) {
     o3.offset = 0;
     o3.size = 0x20;
     func_0201e5b8(&o3);
-    func_02094550((int *)func_0201d760(resource), (int *)data_ov004_0220b500.palette, 0x20);
+    MIi_CpuCopyFast((int *)func_0201d760(resource), (int *)data_ov004_0220b500.palette, 0x20);
     Task_Invoke((void *)resource);
     func_ov004_021c9fcc(&data_ov004_0220b500.sprites, (int)data_ov004_0220a104, 2, 0x3080, 2);
     func_02001bc8(colors, 0x3040, 0x6a71);
-    func_02094550((int *)colors, (int *)0x05000640, 0x20);
+    MIi_CpuCopyFast((int *)colors, (int *)0x05000640, 0x20);
     func_02001bc8(colors, 0x7fff, 0x5500);
-    func_02094550((int *)colors, (int *)0x05000660, 0x20);
+    MIi_CpuCopyFast((int *)colors, (int *)0x05000660, 0x20);
     for (i = 0; i < 3; i++) {
         v = func_0202c0c0(i + 0x3c4);
         func_ov004_021d6f20(i, v, 0xc0);

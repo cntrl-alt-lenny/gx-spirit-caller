@@ -23,7 +23,7 @@ extern int func_0203bdec(void *p);
 extern int func_0203c58c(void **p, ...);
 extern int func_0203c650(Ctx_0203c650 *ctx);
 /* Original caller supplies an extra mode argument beyond the C definition. */
-extern int func_02087ed4(int *p, ...);
+extern int NNS_SndPlayerPause(int *p, ...);
 int func_020354bc(Obj *p) {
  int flags = p->flags;
  int state;
@@ -69,7 +69,7 @@ int func_020354bc(Obj *p) {
    p->saved = func_0203c650(p->handle);
    func_0203c58c(&p->handle, 0);
   } else if (!(p->flags & 2) && mode == 1) {
-   func_02087ed4((int *)&p->handle, 1);
+   NNS_SndPlayerPause((int *)&p->handle, 1);
    func_0203a194(p->ctx, 0, 1);
   }
   p->flags |= 1;
@@ -108,7 +108,7 @@ int func_020354bc(Obj *p) {
     if (!func_0203bdec(p->handle)) p->state &= ~0x80;
     else func_020354a8(p, 6, 2);
    } else {
-    func_02087ed4((int *)&p->handle, 0);
+    NNS_SndPlayerPause((int *)&p->handle, 0);
     p->timer = 4;
     func_02038168((int)p, 0x1000);
    }

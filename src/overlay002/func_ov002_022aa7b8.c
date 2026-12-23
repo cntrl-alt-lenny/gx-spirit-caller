@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/os_format.h>
+
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
 typedef struct {
  void *task; int f4; void *src; int dst;
@@ -14,9 +17,6 @@ extern void *func_02006c0c(void *, int, int);
 extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Desc *);
-extern void *func_0208e1ac(void);
-extern void *func_0208e200(void);
-extern int OS_SPrintf(signed char *, const signed char *, ...);
 extern void func_02094688(const void *, void *, unsigned int);
 extern void func_ov002_022aab4c(void *, int);
 void func_ov002_022aa7b8(void *self) {
@@ -41,13 +41,13 @@ void func_ov002_022aa7b8(void *self) {
  a.size=0xa00;
  func_0201e5b8(&a); Task_Invoke(a.task);
  if (data_02104f4c.page & 2) {
- func_02094688(buf+0x40,func_0208e1ac(),0x580);
- func_02094688(pixels,(char *)func_0208e1ac()+0x580,0x80);
- } else { func_02094688(pixels,func_0208e1ac(),0x600); }
+ func_02094688(buf+0x40,G2S_GetBG1ScrPtr(),0x580);
+ func_02094688(pixels,(char *)G2S_GetBG1ScrPtr()+0x580,0x80);
+ } else { func_02094688(pixels,G2S_GetBG1ScrPtr(),0x600); }
  *(volatile unsigned int *)0x04001010=0;
  *(volatile unsigned short *)0x04001008=(*(volatile unsigned short *)0x04001008 & ~3)|3;
  *(volatile unsigned short *)0x04001008=(*(volatile unsigned short *)0x04001008 & 0x43)|0x1c80;
- func_0208e200();
+ G2S_GetBG0ScrPtr();
  func_0201d47c((Obj *)&b);
  OS_SPrintf(nameB,data_ov002_022cc39c,value);
  task=func_02006c0c(nameB,4,0);
@@ -62,10 +62,10 @@ void func_ov002_022aa7b8(void *self) {
  buf[0x302]=0; buf[0x301]=0; buf[0x300]=0;
  page=data_02104f4c.page;
  if (page&2) {
- func_02094688(buf+((page%2)*3+0x40),func_0208e200(),0x580);
+ func_02094688(buf+((page%2)*3+0x40),G2S_GetBG0ScrPtr(),0x580);
  page=data_02104f4c.page;
- func_02094688(buf+(page%2)*3,(char *)func_0208e200()+0x580,0x80);
- } else {func_02094688(buf+(page%2)*3,func_0208e200(),0x600);}
+ func_02094688(buf+(page%2)*3,(char *)G2S_GetBG0ScrPtr()+0x580,0x80);
+ } else {func_02094688(buf+(page%2)*3,G2S_GetBG0ScrPtr(),0x600);}
  func_ov002_022aab4c(self,*(int *)(data_ov002_022d016c+0xdc));
  enables=(*(volatile unsigned int *)0x04001000 & 0x1f00)>>8;
  *(volatile unsigned int *)0x04001000=(*(volatile unsigned int *)0x04001000 & ~0x1f00)|((enables|3)<<8);

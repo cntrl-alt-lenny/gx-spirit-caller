@@ -1,14 +1,11 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
+
 typedef struct { u16 player:1, kind:5, extra:8, a:1, b:1; } Packed;
 typedef struct { u16 f0,f2; Packed f4; u16 f6; char pad[0x804]; int active,state; } State;
-typedef struct { char pad[0x120]; int cards[0x1d2]; } Player;
-typedef struct { u32 flags; char pad[0x864]; } Flags;
 extern State data_ov002_022ce950;
-extern Player data_ov002_022cf16c[];
+
 extern int data_ov002_022cf168;
-extern Flags data_ov002_022cf288[];
-extern char data_ov002_022d016c[];
+
 extern int data_ov002_022cd73c[];
 extern int func_ov002_021b0c04(int self,int arg1);
 extern void func_ov002_021b1f20(int,int,int,int,int);
@@ -41,7 +38,7 @@ void func_ov002_021d22c8(void) {
  break;
  case 1:
  if(func_ov002_0229c7f8(0x44)) return;
- func_ov002_021b91c4(&data_ov002_022cf168,&data_ov002_022cf16c[player&1].cards[index]);
+ func_ov002_021b91c4(&data_ov002_022cf168,(int *)&data_ov002_022cf16c.players[player&1].hand[index]);
  p.player=(u16)player;
  p.kind=11;
  p.extra=(u16)index;
@@ -63,9 +60,9 @@ void func_ov002_021d22c8(void) {
  int value=func_ov002_021b3e28(player,11,0x15c7);
  func_ov002_021b1f20(player,kind,1,0x15c7,value);
  }
- if(bit) data_ov002_022cf288[player&1].flags |= 0x20000;
- if(*(int *)(data_ov002_022d016c+0xcf8)==2)
- data_ov002_022cf288[*(int *)(data_ov002_022d016c+0xcec)&1].flags |= 0x100000;
+ if(bit) data_ov002_022cf16c.players[player&1].slots[11].flags |= 0x20000;
+ if(data_ov002_022cf16c.phase==2)
+ data_ov002_022cf16c.players[data_ov002_022cf16c.turnPlayer&1].slots[11].flags |= 0x100000;
  if(!flag) {
  if(player==data_ov002_022cd73c[1]) {
  func_ov002_021b0c04(0x15,1);
@@ -80,4 +77,3 @@ void func_ov002_021d22c8(void) {
  break;
  }
 }
-

@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef unsigned short u16;
 typedef struct {
     unsigned int n0, n1, n2;
@@ -21,7 +23,6 @@ extern void func_0202ae1c(int arg0);
 extern void func_0202c070(int unused0);
 extern int func_02011b9c(Out *out, int id);
 extern char *func_0202c0c0(int id);
-extern char *func_020aadf8(char *dst, const char *src);
 extern void func_0202ba94(int arg0, int arg1);
 extern void func_0202c1ac(void);
 extern void func_0202af40(void);
@@ -33,7 +34,7 @@ void func_020138b8(void) {
     func_0202ae1c(data_02104f4c.mode);
     func_0202c070(data_02104f4c.mode);
     func_02011b9c(&data_02105a68, (int)data_020c59c4);
-    func_020aadf8(data_02105a4d, func_0202c0c0(0x29));
+    strcpy(data_02105a4d, func_0202c0c0(0x29));
     out = &data_02105a68;
     data_02104f4c.saved = data_02104f4c.mode;
     for (i = 0; i < out->n0; i++) {

@@ -16,10 +16,10 @@
         .extern func_0200506c
         .extern func_0201174c
         .extern func_0202c06c
-        .extern func_0208dd64
-        .extern func_0208dfb8
-        .extern func_02094410
-        .extern func_020a9698
+        .extern G2S_GetBG2CharPtr
+        .extern G2S_GetBG2ScrPtr
+        .extern MIi_CpuClearFast
+        .extern sprintf
         .extern func_ov002_022b02b8
         .extern func_ov002_022b1764
         .global func_ov002_022b1a70
@@ -56,7 +56,7 @@ func_ov002_022b1a70:
     cmp r5, r0
     beq .L_464
     strh r5, [r1, #0x94]
-    bl func_0208dd64
+    bl G2S_GetBG2CharPtr
     add r1, r0, #0x40
     mov r0, #0x680
     mla r7, sl, r0, r1
@@ -67,7 +67,7 @@ func_ov002_022b1a70:
     mov r1, r7
     mov r0, #0x0
     mov r2, #0x680
-    bl func_02094410
+    bl MIi_CpuClearFast
     cmp r5, #0x1
     bne .L_138
     ldr r0, _LIT0
@@ -93,7 +93,7 @@ func_ov002_022b1a70:
     mov r3, r4
     add r0, r0, #0x16
     str r8, [sp]
-    bl func_020a9698
+    bl sprintf
     mov r0, #0x2
     str r0, [sp]
     mov r0, #0xc
@@ -126,7 +126,7 @@ func_ov002_022b1a70:
     add r3, r3, #0x66
     str r3, [sp]
     ldr r3, [r6, #0x58]
-    bl func_020a9698
+    bl sprintf
     mov r0, #0x2
     str r0, [sp]
     mov r0, #0xc
@@ -213,7 +213,7 @@ func_ov002_022b1a70:
     cmp r4, #0x1
     bhi .L_360
 .L_2c8:
-    bl func_0208dfb8
+    bl G2S_GetBG2ScrPtr
     mov r1, #0x34
     mul r2, sl, r1
     mov r1, r0
@@ -228,13 +228,13 @@ func_ov002_022b1a70:
     add r0, r6, r0, lsl #0x1
     orr r1, r5, #0x8000
     strh r1, [r0, #0x94]
-    bl func_0208dd64
+    bl G2S_GetBG2CharPtr
     add r0, r0, #0x40
     mov r2, #0x680
     mla r7, sl, r2, r0
     mov r0, #0x0
     mov r1, r7
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT2
     bl func_02001e3c
     cmp r0, #0x0
@@ -312,7 +312,7 @@ func_ov002_022b1a70:
     mov r0, r0, lsr #0x1d
     bl func_02001d48
 .L_440:
-    bl func_0208dfb8
+    bl G2S_GetBG2ScrPtr
     mov r1, #0x34
     mul r2, sl, r1
     mov r1, r0

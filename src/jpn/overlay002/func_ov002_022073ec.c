@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
 
 typedef struct {
     u16 pad0;
@@ -9,17 +8,10 @@ typedef struct {
     u16 pad2 : 4;
 } Obj;
 
-typedef struct {
-    u32 v;
-    char pad[0x864];
-} Ent;
-
-extern Ent data_ov002_022cf0a8[];
-
 int func_ov002_022073ec(Obj *obj)
 {
     if (obj->kind == 0x23) {
         return 1;
     }
-    return data_ov002_022cf0a8[obj->side & 1].v >= 7;
+    return data_ov002_022cf08c.players[obj->side & 1].removedCount >= 7;
 }

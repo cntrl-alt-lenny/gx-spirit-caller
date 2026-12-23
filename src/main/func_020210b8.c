@@ -1,6 +1,7 @@
 /* Close every script slot that is in use, run the two teardown calls and
  * clear the whole player (0x30f4 bytes). */
-extern void Fill32(int value, void *dst, unsigned int size);
+#include <nitro/mi.h>
+
 extern void func_020212cc(void *p);
 extern void func_02021bac(void);
 extern void func_02023188(void);

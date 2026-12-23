@@ -1,8 +1,5 @@
-typedef struct { unsigned int id:13; unsigned int rest:19; } Card;
-typedef struct { char pad[0x18]; unsigned int count; } Side;
-typedef struct { unsigned int count; char pad[0x864]; } Count;
-extern char data_ov002_022cf08c[];
-extern Count data_ov002_022cf0a4[];
+#include "../game/ov002_duel.h"
+
 extern unsigned int func_0202b83c(int id);
 extern int func_020307b4(int id);
 extern int func_02030b30(int a0);
@@ -19,24 +16,23 @@ void func_ov002_0224ea54(int player,int card) {
     int n=0;
     int a,b;
     int hits;
-    Card *p;
-    Side *s;
+    Ov002CardWord *p;
+    Ov002Player *s;
     unsigned int i;
     int id,j,k,c;
     for(a=0;a<2;a++) {
-        char *q=data_ov002_022cf08c+(a&1)*0x868;
-        for(b=0;b<=4;b++,q+=0x14) {
+        for(b=0;b<=4;b++) {
             if(func_ov002_021bc7e8(player,a,b)!=0) {
-                if(a==player || *(unsigned short *)(q+0x38)!=0) {
+                if(a==player || data_ov002_022cf08c.players[a&1].slots[b].active!=0) {
                     slots[n++]=(unsigned short)((unsigned char)a | ((unsigned char)b<<8));
                 }
             }
         }
     }
     i=0;
-    if (!(i<data_ov002_022cf0a4[player&1].count)) return;
-    s=(Side *)(data_ov002_022cf08c+(player&1)*0x868);
-    p=(Card *)((char *)s+0x3a0);
+    if (!(i<data_ov002_022cf08c.players[player&1].extraCount)) return;
+    s=&data_ov002_022cf08c.players[player&1];
+    p=s->extra;
     do {
         id=p->id;
         if(func_020307b4(id)!=0 && func_02030b30(id)!=0 && func_ov002_021b9048(id,func_0202b83c(card))!=0 && func_ov002_021ca310(player,id)!=0) {
@@ -55,10 +51,5 @@ void func_ov002_0224ea54(int player,int card) {
             if(hits+1>=c) func_ov002_02253370(player,12,i);
         }
         i++;p++;
-    } while(i<s->count);
+    } while(i<s->extraCount);
 }
-
-
-
-
-

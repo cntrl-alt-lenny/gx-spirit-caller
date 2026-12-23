@@ -1,12 +1,12 @@
 #include "game/ov004_core.h"
+#include <nitro/mi.h>
 
 extern void *func_02034344(void);
 extern void func_02034360(void);
 extern void *func_0203268c(void);
 extern int func_02032f38(char *self,int a1,int a2);
-extern int func_02052cdc(void *a,void *b);
+extern int DWC_IsEqualFriendData(void *a,void *b);
 extern void func_02094688(const void *src,void *dst,unsigned size);
-extern void func_020945f4(void *p,int val,int size);
 void func_ov004_021d6468(Ov004Record *out) {
     unsigned char *map=func_02034344();
     int i;
@@ -45,13 +45,13 @@ void func_ov004_021d6468(Ov004Record *out) {
     for(i=0;i<60;i++) {
         if(!base->records[i].active) {
             for(count=i;count<59;count++) func_02094688(&base->records[count+1],&base->records[count],0x54);
-            func_020945f4(&base->records[count],0,0x54);
+            MI_CpuFill8(&base->records[count],0,0x54);
         }
     }
     func_02034360();
     if(out==0) return;
     for(i=0;i<60;i++) {
-        if(func_02052cdc(out,&base->records[i])) {
+        if(DWC_IsEqualFriendData(out,&base->records[i])) {
             out->wins=base->records[i].wins;
             out->losses=base->records[i].losses;
             out->draws=base->records[i].draws;

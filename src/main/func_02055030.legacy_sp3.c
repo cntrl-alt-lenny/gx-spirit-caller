@@ -4,7 +4,7 @@ typedef struct {
     short revents;
 } PollFd;
 
-extern int func_0206e5a8(PollFd *fds, int n, int timeout, int flags);
+extern int SOC_Poll(PollFd *fds, int n, int timeout, int flags);
 
 int func_02055030(int fd, int *rd, int *wr, int *ex) {
     PollFd p;
@@ -19,7 +19,7 @@ int func_02055030(int fd, int *rd, int *wr, int *ex) {
         p.events |= 8;
     }
     p.revents = 0;
-    r = func_0206e5a8(&p, 1, 0, 0);
+    r = SOC_Poll(&p, 1, 0, 0);
     if (r < 0) {
         return -1;
     }

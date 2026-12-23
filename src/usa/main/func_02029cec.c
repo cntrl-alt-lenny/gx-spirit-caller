@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct { int type, id, mode; } Query;
 typedef struct { char pad[12]; void *data; } Palette;
 typedef struct {
@@ -14,8 +16,6 @@ typedef struct {
     unsigned short b0:1, b1:1, b2:1, b3:1, active:1;
 } Obj;
 /* The assembly memory helpers consume three argument registers. */
-extern void Copy32(const void *src, void *dst, unsigned int size);
-extern void Fill32(unsigned int value, void *dst, unsigned int size);
 extern void Task_InvokeLocked(void *p);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern int func_02006bf0(signed char *, int, int);

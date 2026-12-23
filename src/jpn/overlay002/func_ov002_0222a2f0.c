@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Node0223def4 {
     u16 f0;
     u16 player:1; u16 rest2:15;
@@ -8,9 +8,8 @@ struct Node0223def4 {
     u16 arr8[5]; u16 f18;
 };
 struct State { char pad[0x5a8]; int mode; u32 mask; };
-typedef struct { u16 id:13; u16 rest:3; u16 other; } Card;
 extern struct State data_ov002_022ce1a8;
-extern Card data_ov002_022d0170[];
+
 extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
 extern int func_ov002_021b939c(int id);
 extern int func_ov002_021d7178(int player, int id, int flag);
@@ -29,7 +28,7 @@ int func_ov002_0222a2f0(struct Node0223def4 *self) {
             index = (u16)((u32)packed >> 16);
             if (index >= 0) {
                 func_ov002_021d7178(player, id, 1);
-                if (func_0202e274(data_ov002_022d0170[id].id) == 0)
+                if (func_0202e274(data_ov002_022cf08c.records[id].id) == 0)
                     data_ov002_022ce1a8.mask |= 1 << player;
             }
             self->count--;

@@ -1,3 +1,5 @@
+#include <nitro/gx.h>
+
 typedef unsigned int u32;
 struct State {
  char pad0[0x238];
@@ -12,7 +14,6 @@ struct State {
  u32 low280:8; u32 mid280:14; u32 flag280:1; u32 high280:9;
 };
 extern struct State data_ov011_021d3f5c;
-extern void func_0208c7e4(u32 a,u32 b,u32 c);
 extern void func_ov000_021acd6c(unsigned int v);
 extern void func_ov000_021ad580(int);
 extern void func_ov000_021ad7fc(int);
@@ -55,7 +56,7 @@ void func_ov011_021ce0cc(int mode, int keep, int preserve) {
   func_ov011_021c9cc0();
   if (keep == 0) func_ov011_021cedf8();
   func_ov011_021ccec8();
-  func_0208c7e4(1,0,0);
+  GX_SetGraphicsMode(1,0,0);
   func_ov011_021cace0(1);
   break;
  case 0:
@@ -68,7 +69,7 @@ void func_ov011_021ce0cc(int mode, int keep, int preserve) {
   if (keep == 0) func_ov011_021cedf8();
   func_ov011_021ccec8();
   func_ov011_021cdad0();
-  func_0208c7e4(1,3,0);
+  GX_SetGraphicsMode(1,3,0);
   func_ov000_021acd6c(0);
   func_ov000_021af26c((int)func_ov000_021ad7fc);
   func_ov000_021af24c(5);

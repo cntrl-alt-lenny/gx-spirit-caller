@@ -7,6 +7,9 @@
  * data_0219020c. The packet being sent has a 32-byte aligned section of its
  * own after them, which dsd cannot list as a second range of this file. */
 #include <nitro/os_thread.h>
+#include <nitro/mi.h>
+#include <nitro/os_sync.h>
+#include <runtime/string.h>
 
 #define PARENT_MAX 32
 #define QUEUE_LENGTH 32
@@ -43,17 +46,11 @@ extern BOOL func_02020b78(const void *data, int size, void (*done)(BOOL ok));
 extern void func_02020b84(void);
 extern void func_02020ba0(void);
 extern int func_02020c94(void);
-extern void func_02092748(OSMutex *mutex);
-extern void func_020927b8(OSMutex *mutex);
-extern void func_02092844(OSMutex *mutex);
 extern void func_02093820(void);
-extern void func_020944a4(const void *src, void *dst, u32 size);
-extern void func_020945f4(void *dst, int value, u32 size);
 extern void func_02094688(const void *src, void *dst, u32 size);
-extern u16 func_0209e124(void);
-extern int func_0209e450(void);
-extern int func_0209e8d0(void (*callback)(void));
-extern int func_020a7440(const void *a, const void *b, u32 size);
+extern u16 WM_GetNextTgid(void);
+extern int WM_GetLinkLevel(void);
+extern int WM_SetIndCallback(void (*callback)(void));
 
 extern u8 data_02191e20[PACKET_SIZE] __attribute__((aligned(32)));  /* the packet being sent */
 extern int data_020c5db0;          /* nothing is being sent */
@@ -106,7 +103,7 @@ void func_0201c9b4(ParentInfo *parent) {
     for (i = 0; i < PARENT_MAX; i++) {
         if (data_0218ff8c[i] == 0) {
             if (firstEmpty < 0) firstEmpty = i;
-        } else if (func_020a7440(data_0219060c[i].bssid, parent->bssid, 12) == 0) {
+        } else if (memcmp(data_0219060c[i].bssid, parent->bssid, 12) == 0) {
             data_0219060c[i] = *parent;
             data_0218ff8c[i] = PARENT_TIMEOUT;
             return;
@@ -121,7 +118,7 @@ void func_0201c9b4(ParentInfo *parent) {
 void func_0201ca88(void) {
     sReceiveHead = 0;
     data_0218febc = 0;
-    func_020945f4(data_0218ff0c, 0, sizeof(data_0218ff0c));
+    MI_CpuFill8(data_0218ff0c, 0, sizeof(data_0218ff0c));
 }
 
 /* Adds received data to the queue, or to its last entry. */
@@ -129,7 +126,7 @@ void func_0201cab4(u16 *src, int size, BOOL append) {
     char *dst;
     u32 i, end;
 
-    func_020927b8(&data_0218fedc);
+    OS_LockMutex(&data_0218fedc);
     i = sReceiveHead;
     dst = (char *)data_0219020c;
     end = data_0218febc;
@@ -138,19 +135,19 @@ void func_0201cab4(u16 *src, int size, BOOL append) {
         i = (i + 1) & (QUEUE_LENGTH - 1);
     }
     if (append) {
-        func_020944a4(src + 1, dst + (data_0218ff0c[end] + 2), size - 2);
+        MIi_CpuCopy16(src + 1, dst + (data_0218ff0c[end] + 2), size - 2);
         data_0218ff0c[data_0218febc] += size - 2;
     } else {
         if (data_0218ff0c[end]) {
-            func_020944a4(src + 1, dst + (data_0218ff0c[end] + 2), size - 2);
+            MIi_CpuCopy16(src + 1, dst + (data_0218ff0c[end] + 2), size - 2);
             *(u16 *)dst = *src;
         } else {
-            func_020944a4(src, dst, size);
+            MIi_CpuCopy16(src, dst, size);
         }
         data_0218ff0c[data_0218febc] += size;
         data_0218febc = (data_0218febc + 1) & (QUEUE_LENGTH - 1);
     }
-    func_02092748(&data_0218fedc);
+    OS_UnlockMutex(&data_0218fedc);
 }
 
 /* Takes the first entry out of the queue if it is for this channel. */
@@ -164,10 +161,10 @@ int func_0201cbd8(int channel, u16 *out) {
     if (data_0218febc != sReceiveHead) {
         if ((data_0219020c[0] >> 8) != channel) return 0;
         size = data_0218ff0c[sReceiveHead];
-        func_020944a4(data_0219020c, out, size);
+        MIi_CpuCopy16(data_0219020c, out, size);
         *out &= 0xff;
         irq = DisableIme();
-        func_020927b8(&data_0218fedc);
+        OS_LockMutex(&data_0218fedc);
         data_0218ff0c[sReceiveHead] = 0;
         sReceiveHead = (sReceiveHead + 1) & (QUEUE_LENGTH - 1);
         total = 0;
@@ -179,7 +176,7 @@ int func_0201cbd8(int channel, u16 *out) {
         for (i = 0; i < count; i++) {
             data_0219020c[i] = data_0219020c[i + size / 2];
         }
-        func_02092748(&data_0218fedc);
+        OS_UnlockMutex(&data_0218fedc);
         RestoreIme(irq);
         return size;
     }
@@ -211,12 +208,12 @@ BOOL func_0201cd1c(int channel, u16 *data, int size) {
     if (sSendCount >= QUEUE_LENGTH - 1) return 0;
     data[0] |= channel << 8;
     irq = DisableIme();
-    func_020927b8(&data_0218fef4);
+    OS_LockMutex(&data_0218fef4);
     index = (sSendHead + sSendCount) & (QUEUE_LENGTH - 1);
     func_02094688(data, &data_0219000c[index], size);
     data_0218ff4c[index] = size;
     sSendCount++;
-    func_02092748(&data_0218fef4);
+    OS_UnlockMutex(&data_0218fef4);
     RestoreIme(irq);
     return 1;
 }
@@ -227,10 +224,10 @@ void func_0201ce94(void) {
         data_020c5db0 = 0;
         func_02094688(&data_0219000c[sSendHead], data_02191e20, data_0218ff4c[sSendHead]);
         func_02020b78(data_02191e20, data_0218ff4c[sSendHead], func_0201c99c);
-        func_020927b8(&data_0218fef4);
+        OS_LockMutex(&data_0218fef4);
         sSendHead = (sSendHead + 1) & (QUEUE_LENGTH - 1);
         sSendCount--;
-        func_02092748(&data_0218fef4);
+        OS_UnlockMutex(&data_0218fef4);
     }
 }
 
@@ -263,7 +260,7 @@ int func_0201cff8(void) {
 
 int func_0201d014(void) {
     if (!func_0201cf88()) return 0;
-    return func_0209e450();
+    return WM_GetLinkLevel();
 }
 
 int func_0201d030(void) {
@@ -355,7 +352,7 @@ void func_0201d150(void) {
         break;
     case 7:
         channel = func_020206d8();
-        func_02020914(0, func_0209e124(), channel);
+        func_02020914(0, WM_GetNextTgid(), channel);
         break;
     case 8: case 9: case 10:
         sState = 1;
@@ -387,12 +384,12 @@ void func_0201d384(void) {
 void func_0201d398(void) {
     data_020c5db0 = 1;
     func_02020814();
-    func_0209e8d0(func_0201c9b0);
+    WM_SetIndCallback(func_0201c9b0);
     func_02020b24(func_0201cf54);
     func_0200583c(func_0201ce94);
     func_0202042c(0x306);
-    func_02092844(&data_0218fedc);
-    func_02092844(&data_0218fef4);
+    OS_InitMutex(&data_0218fedc);
+    OS_InitMutex(&data_0218fef4);
     func_0201d07c();
 }
 

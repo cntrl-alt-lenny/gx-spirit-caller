@@ -24,7 +24,7 @@
         .extern func_020194f4
         .extern func_0202ada4
         .extern Vram_GetBankBaseCD
-        .extern func_02094500
+        .extern MI_CpuFill8
         .extern func_ov005_021ab2d4
         .extern func_ov015_021b22f4
         .extern func_ov015_021b2350
@@ -97,7 +97,7 @@ func_ov015_021b36e4:
     add r2, r7, #0x1
     mov r7, r0
     mov r1, #0x0
-    bl func_02094500
+    bl MI_CpuFill8
     mov r0, r7
     mov r1, r6
     bl func_ov015_021b3618

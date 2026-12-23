@@ -2,8 +2,8 @@
 
         .bss
 
-        .global data_ov021_021acde8
-data_ov021_021acde8:
+        .global gOv021_FontBuffer
+gOv021_FontBuffer:
         .space 0xc0
         .global data_ov021_021acea8
 data_ov021_021acea8:

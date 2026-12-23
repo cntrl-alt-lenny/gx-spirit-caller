@@ -9,8 +9,8 @@ int func_ov004_021e233c(void) {
     WMBssDesc *desc = &data_ov004_022925ec[data_ov004_022925a8];
     if (desc == 0) return 0;
     if (func_ov004_021e27e0(desc, 0, 0x30000) == 0) return -2;
-    func_0209360c(&alarm);
-    func_02093454(&alarm, MS_TO_TICKS(8000), func_ov004_021e25b8, (void *)18);
+    OS_CreateAlarm(&alarm);
+    OS_SetAlarm(&alarm, MS_TO_TICKS(8000), func_ov004_021e25b8, (void *)18);
     do {
         if (func_ov004_021df42c() >= data_ov004_0220a348) {
             result = -3;
@@ -51,7 +51,7 @@ int func_ov004_021e233c(void) {
     }
     if (result > 0) {
         data_ov004_022925b0 = 1;
-        if (func_0206e7bc(&data_ov004_0220a3ac) < 0) {
+        if (SOC_Startup(&data_ov004_0220a3ac) < 0) {
             result = -2;
         } else {
             data_ov004_022925b4 = 1;

@@ -179,12 +179,12 @@ data_ov021_0221f024:
         .global data_ov021_0222194d
 data_ov021_0222194d:
         .space 0xb49b
-        .global data_ov021_0222cde8
-data_ov021_0222cde8:
+        .global gOv021_StaffRollDestructor
+gOv021_StaffRollDestructor:
         .space 0xc
-        .global data_ov021_0222cdf4
-data_ov021_0222cdf4:
+        .global gOv021_StaffRoll
+gOv021_StaffRoll:
         .space 0x64
-        .global data_ov021_0222ce58
-data_ov021_0222ce58:
+        .global gOv021_PairGameDestructor
+gOv021_PairGameDestructor:
         .space 0xc

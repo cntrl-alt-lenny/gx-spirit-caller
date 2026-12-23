@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -25,8 +28,6 @@ extern int func_0201d4b4(int sel);
 extern int func_0201e5b8(Obj *o);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(int *,int *,int *,int,int,int,Req *,int,int,Out *);
-extern void func_0208ff1c(void *a,int b,u32 n);
-extern void func_02094504(unsigned,int,unsigned);
 extern void func_ov000_021ac478(State *p,unsigned x,unsigned y,unsigned a,unsigned b);
 extern void func_ov000_021ac508(int *p,int a1,int a2);
 extern void func_ov000_021ac530(void *p,int v);
@@ -41,7 +42,7 @@ void func_ov000_021ad8dc(int arg) {
     unsigned int obj;
     *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & 0x43) | 0x700;
     *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & 0x43) | 0x2600;
-    func_02094504(0,func_0201d4b4(2),0x800);
+    MIi_CpuClearFast(0,func_0201d4b4(2),0x800);
     *(volatile u32 *)0x04000018 = 0;
     *(volatile u32 *)0x04000010 = 0;
     func_0201d47c(&o);
@@ -59,7 +60,7 @@ void func_ov000_021ad8dc(int arg) {
     obj = (unsigned int)data_ov000_021c763c;
     func_ov000_021b3314((void *)obj,0x20,2,0x1d400,1,0,0x10,0xe,0xa,5);
     func_ov000_021b33f8((void *)obj,data_ov000_021b5638);
-    func_0208ff1c(data_020b4748,0x1c0,0x20);
+    GX_LoadOBJPltt(data_020b4748,0x1c0,0x20);
     req = data_ov000_021b565c;
     func_0201e7e0();
     func_0201ef90(data_ov000_021c75c4,data_ov000_021c75c8,data_ov000_021c760c,0x1dc00,0x1e0,1,&req,0,0x20,data_ov000_021c758c.out);

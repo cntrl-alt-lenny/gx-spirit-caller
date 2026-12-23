@@ -1,6 +1,6 @@
-extern int func_02090978(int a0, int a1, void *a2, int a3);
-extern void func_02090878(void);
+extern int OSi_DoUnlockByWord(int a0, int a1, void *a2, int a3);
+extern void OSi_FreeCartridgeBus(void);
 
 int func_020908c8(int a0) {
-    return func_02090978(a0, 0x27fffe8, func_02090878, 1);
+    return OSi_DoUnlockByWord(a0, 0x27fffe8, OSi_FreeCartridgeBus, 1);
 }

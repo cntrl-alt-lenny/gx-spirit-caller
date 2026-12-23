@@ -14,6 +14,8 @@
  *  - `ret = ret + call(); return ret;` (two statements) is required —
  *    `return ret + call();` folds the same way.
  */
+#include <nnsys/g2d.h>
+
 typedef struct {
     char pad0[8];              /* 0x0-0x7 */
     int mode;                  /* 0x8 */
@@ -30,13 +32,12 @@ typedef struct {
 extern void func_020060f4(int *outX, int *outY);
 extern unsigned int func_02006148(void);
 extern unsigned int func_02006178(void);
-extern unsigned short func_0207eb40(void *rng);
 extern int func_ov010_021b26d8(Widget *self, int arg2, int *outparam, int flag);
 
 int func_ov010_021b2824(Widget *self, void *rngArg, int arg2)
 {
     int px, py;
-    int savedRng = func_0207eb40(rngArg);
+    int savedRng = NNS_G2dGetOamManagerOamCapacity(rngArg);
     int ret = 0;
     int fired = ret;
 

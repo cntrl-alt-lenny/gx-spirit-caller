@@ -1,9 +1,9 @@
-; func_02074370 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; empty_func — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_02074370
+        .global empty_func
         .arm
-func_02074370:
+empty_func:
     bx lr

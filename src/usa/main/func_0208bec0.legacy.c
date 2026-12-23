@@ -1,11 +1,7 @@
-/* func_0208bec0: twin of func_0208bea4 with different first
- * callee.
- */
+/* func_0208bec0: numerator / denominator in fixed point. The divider of the DS does the work. */
+#include <nitro/fx_div.h>
 
-extern void func_0208bd50(void);
-extern void func_0208bdf0(void);
-
-void func_0208bec0(int unused0, int unused1) {
-    func_0208bd50();
-    func_0208bdf0();
+int func_0208bec0(int numerator, int denominator) {
+    FX_DivAsync(numerator, denominator);
+    return FX_GetDivResult();
 }

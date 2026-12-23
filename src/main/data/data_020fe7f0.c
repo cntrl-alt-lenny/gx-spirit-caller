@@ -6,7 +6,7 @@
  *
  *  1. src/main/func_02041fd0.c:6,23 -- ALREADY-LANDED, matched C:
  *       extern char data_020fe7f0[];
- *       found = func_020ab0c4(haystack, data_020fe7f0);   // strstr-like
+ *       found = strstr(haystack, data_020fe7f0);   // strstr-like
  *     i.e. used as the needle to find the end of the HTTP response
  *     headers in a received buffer.
  *     reloc: from:0x0204205c kind:load to:0x020fe7f0 (relocs.txt:6713).

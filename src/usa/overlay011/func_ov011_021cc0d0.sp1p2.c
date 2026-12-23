@@ -1,9 +1,10 @@
 /* Draws cell data_ov011_021d4030[id]. A tag other than -1 first selects that frame;
  * -1 keeps the current one and steps the animation afterwards (cells 1 and 2 stay still). */
+#include <nnsys/g2d.h>
+
 extern void *data_ov011_021d4030[];
 extern void func_0201e7ac(void *cell, int unused1);
 extern void func_0201e798(void *cell, int value);
-extern int NNS_G2dTickCellAnimation(void *cell, int unused1);
 extern void *func_0201ea4c(int which, void *cell, int *offset, int index, int mode, int matrix, int slot,
                            int priority, int tile, int palette, int objmode, int mosaic);
 

@@ -2,7 +2,7 @@
 
 extern const char data_ov004_0220ab10[];
 extern u8 data_ov004_02293968;
-extern int func_020442d8(unsigned char *p);
+extern int DWCi_BACKUPlConvMaskCidr(unsigned char *p);
 
 void func_ov004_021f158c(void) {
     int i;
@@ -34,7 +34,7 @@ void func_ov004_021f158c(void) {
     for (i = 0; i < 2; i++) {
         func_ov004_021fdad8(data_ov004_02293974->palettes[i]);
     }
-    func_ov004_021e38fc(data_ov004_0220ab10, func_0208fe34);
+    func_ov004_021e38fc(data_ov004_0220ab10, GX_LoadOBJPltt);
     func_ov004_021ff5d4(1, 1);
     func_ov004_021ff5d4(0, 0x1d);
     *(u32 *)0x04000010 = 0;
@@ -65,15 +65,15 @@ void func_ov004_021f158c(void) {
     }
     case 11: {
         WifiProfile *page = func_ov004_021f88a0();
-        page->data.subnetBits = func_020442d8(page->subnetMask);
+        page->data.subnetBits = DWCi_BACKUPlConvMaskCidr(page->subnetMask);
         if (page->autoAddress) {
-            func_02094500(page->data.address, 0, sizeof(page->data.address));
-            func_02094500(page->data.gateway, 0, sizeof(page->data.gateway));
-            func_02094500(page->subnetMask, 0, sizeof(page->subnetMask));
+            MI_CpuFill8(page->data.address, 0, sizeof(page->data.address));
+            MI_CpuFill8(page->data.gateway, 0, sizeof(page->data.gateway));
+            MI_CpuFill8(page->subnetMask, 0, sizeof(page->subnetMask));
             page->data.subnetBits = 0;
         }
         if (page->autoDns) {
-            func_02094500(page->data.dns1, 0, sizeof(page->data.dns1) + sizeof(page->data.dns2));
+            MI_CpuFill8(page->data.dns1, 0, sizeof(page->data.dns1) + sizeof(page->data.dns2));
         }
         func_ov004_021e7730(2, 0);
         func_ov004_021e76f4(0, 0);

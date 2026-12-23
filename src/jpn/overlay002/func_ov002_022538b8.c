@@ -1,19 +1,5 @@
-typedef struct {
-    unsigned id:13;
-    unsigned flag:1;
-    unsigned pad:8;
-    unsigned value:8;
-    unsigned rest:2;
-    unsigned unk;
-    unsigned short active;
-    unsigned short pad2;
-    int ptr;
-    unsigned flags;
-} Entry;
-typedef struct { char pad[0x30]; Entry cards[10]; char tail[0x770]; } Side;
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c8[];
-extern char data_ov002_022d008c[];
+#include "../game/ov002_duel.h"
+
 extern int func_0202e1e0(int x);
 extern int func_ov002_021b9dec(int a, int b);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
@@ -23,11 +9,10 @@ int func_ov002_022538b8(int a) {
     if (func_0202e1e0(a) != 0) { lo=0; hi=4; }
     else { lo=5; hi=9; }
     for(i=0;i<2;i++) {
-        side=*(int *)(data_ov002_022d008c+0xcec)^i;
+        side=data_ov002_022cf08c.turnPlayer^i;
         for(j=lo;j<=hi;j++) {
-            if (a==func_ov002_021b9dec(side,j) && ((Side *)(data_ov002_022cf08c+(side&1)*0x868))->cards[j].active && !(((((Side *)(data_ov002_022cf08c+(side&1)*0x868))->cards[j].flags>>1)|(((Side *)(data_ov002_022cf08c+(side&1)*0x868))->cards[j].flags>>2))&1) && ((Side *)(data_ov002_022cf08c+(side&1)*0x868))->cards[j].ptr) {
-                Entry *v=(Entry *)((unsigned)data_ov002_022cf08c+(side&1)*0x868+0x30+j*20);
-                func_ov002_021e2fc4(((side<<31)&0x80000000)|0x200000|((j<<16)&0x1f0000)|(unsigned short)a,(unsigned short)(v->value*2+v->flag),*(int *)(data_ov002_022cf0c8+(side&1)*0x868+j*20));
+            if (a==func_ov002_021b9dec(side,j) && data_ov002_022cf08c.players[side&1].slots[j].active && !(((data_ov002_022cf08c.players[side&1].slots[j].flags>>1)|(data_ov002_022cf08c.players[side&1].slots[j].flags>>2))&1) && data_ov002_022cf08c.players[side&1].slots[j].counter) {
+                func_ov002_021e2fc4(((side<<31)&0x80000000)|0x200000|((j<<16)&0x1f0000)|(unsigned short)a,(unsigned short)(data_ov002_022cf08c.players[side&1].slots[j].card.index*2+data_ov002_022cf08c.players[side&1].slots[j].card.player),data_ov002_022cf08c.players[side&1].slots[j].counter);
                 func_ov002_021d8fd0(side,j,0);
                 return 1;
             }
@@ -35,9 +20,3 @@ int func_ov002_022538b8(int a) {
     }
     return 0;
 }
-
-
-
-
-
-

@@ -1,4 +1,5 @@
 #include "game/ov004_core.h"
+#include <runtime/string.h>
 
 typedef struct {
     char p0[0xb88];
@@ -28,7 +29,6 @@ extern char data_02105989[];
 extern unsigned char data_02105a4c[];
 extern int func_02046ac4(void);
 extern int func_02046ae0(void);
-extern char *func_020aadf8(char *dst, const char *src);
 extern void func_02012454(int index, unsigned char *src);
 extern int func_ov004_021d62b8(int value);
 extern void func_ov004_021d3a58(Ov004State *p, int a1, int a2);
@@ -59,7 +59,7 @@ void func_ov004_021d53c0(Ov004State *self) {
         data_021040ac.bbc[1] = 0;
         data_021040ac.c48 = 2;
         data_02104c78[me] = data_02104f4c.a3c;
-        func_020aadf8(data_02104c7a[me], data_02105989);
+        strcpy(data_02104c7a[me], data_02105989);
         func_02012454(me, data_02105a4c);
         if (func_02046ac4() != 0) {
             func_ov004_021d62b8(0);

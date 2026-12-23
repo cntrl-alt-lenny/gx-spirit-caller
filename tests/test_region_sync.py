@@ -122,6 +122,24 @@ class TestMap(unittest.TestCase):
             each.images["main"] = (base, image[:start + size - 4] + each.name.ljust(4).encode() + image[start + size:])
         self.assertEqual(mapped(eur, usa).name("func_02100018"), "func_02100018")
 
+    def similar_setters(self, called: int) -> dict[rs.Key, rs.Key]:
+        """EUR 0x0203301c: two setters that both changed; the caller names the first, in USA the one at `called`."""
+        def build(name: str, setters: tuple[int, int], to: int) -> rs.Region:
+            return region(name, [("func_02100000", 0, code(1)), ("func_02100008", 0, code(setters[0])),
+                                 ("func_02100010", 0, code(setters[1]))], [(BASE, "arm_call", to)])
+        return rs.map_addresses(build("eur", (0x100, 0x200), BASE + 8), build("usa", (0x300, 0x400), called))[2]
+
+    def test_a_similar_pair_that_the_map_confirms_stays(self):
+        self.assertEqual(self.similar_setters(BASE + 8),
+                         {("main", BASE + 8): ("main", BASE + 8), ("main", BASE + 16): ("main", BASE + 16)})
+
+    def test_a_similar_pair_is_dropped_when_the_map_has_another_twin(self):
+        self.assertNotIn(("main", BASE + 8), self.similar_setters(BASE + 16))
+
+    def test_a_similar_pair_is_dropped_when_its_twin_belongs_to_another(self):
+        # The map says nothing about the second setter, only that the place beside it is the first one's.
+        self.assertNotIn(("main", BASE + 16), self.similar_setters(BASE + 16))
+
     def test_the_order_alone_says_nothing_when_the_counts_differ(self):
         def leaves(name: str, count: int) -> rs.Region:
             codes = [code(1), *[code(0x50)] * count, code(0x20)]
@@ -145,13 +163,15 @@ class TestMap(unittest.TestCase):
 
 
 class TestNames(unittest.TestCase):
-    def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = ""):
+    def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = "", usa_code: bytes = code(1)):
         eur = region("eur", [(eur_name, 0, code(1))])
-        usa = region("usa", [("func_02100000", 0, code(0x70)), (usa_name, 0, code(1))], extra=extra)
+        usa = region("usa", [("func_02100000", 0, code(0x70)), (usa_name, 0, usa_code)], extra=extra)
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "tools").mkdir()
             (Path(d) / "tools/reference_baseline.txt").write_text(baseline, encoding="utf-8")
-            taken = rs.take_names(Path(d), eur, usa, rs.map_addresses(eur, usa)[0])
+            mapping, equal, _similar = rs.map_addresses(eur, usa)
+            mapping = {("main", BASE): ("main", BASE + 8)}      # also when the code differs
+            taken = rs.take_names(Path(d), eur, usa, mapping, equal)
         return taken, usa
 
     def test_a_real_name_replaces_a_placeholder(self):
@@ -170,12 +190,38 @@ class TestNames(unittest.TestCase):
         (renames, _), _usa = self.take("func_02100000_unk", "func_02100008")
         self.assertEqual(renames, {})
 
-    def test_a_used_name_another_real_name_and_a_baselined_one_are_refused(self):
+    def test_a_used_name_and_one_inside_a_baselined_finding_are_refused(self):
         for args, baseline in ((("Text_Draw", "func_02100008", ("Text_Draw", 0x02300000)), ""),
-                               (("Text_Draw", "Text_Paint"), ""),
+                               (("Text_Draw", "Text_Paint", ("Text_Draw", 0x02300000)), ""),
                                (("Text_Draw", "func_02100008"), "usa\tsrc/x.c\twrong-target\tfunc_02100008+0x0\n")):
             (renames, refused), _usa = self.take(*args, baseline=baseline)
             self.assertEqual((renames, len(refused)), ({}, 1))
+
+    def test_another_real_name_is_replaced_only_where_the_code_is_the_same(self):
+        (renames, refused), usa = self.take("Ov021_LoadTexts", "Audio_Init")
+        self.assertEqual((renames, refused), ({"Audio_Init": "Ov021_LoadTexts"}, []))
+        self.assertNotIn("Audio_Init", usa.address_of)
+        (renames, refused), usa = self.take("Ov021_LoadTexts", "Audio_Init", usa_code=code(3))
+        self.assertEqual((renames, len(refused)), ({}, 1))
+        self.assertIn("Audio_Init", usa.address_of)
+
+    def test_a_name_that_only_a_baselined_file_has_is_taken_and_the_file_keeps_it(self):
+        line = "usa\tsrc/usa/main/func_02100008.legacy.c\twrong-target\t.text+0x4 original ABS32 data_02200000+0x0\n"
+        (renames, refused), usa = self.take("Text_Draw", "func_02100008", baseline=line)
+        self.assertEqual((renames, refused), ({"func_02100008": "Text_Draw"}, []))
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "tools").mkdir()
+            (Path(d) / "tools/reference_baseline.txt").write_text(line + line.replace("usa", "jpn").replace(
+                "02100008", "02100010"), encoding="utf-8")
+            (Path(d) / "tools/fake_match_baseline.txt").write_text(
+                "do-while-zero\tsrc/usa/main/func_02100018.c\t1\n", encoding="utf-8")
+            found, files = rs.baselined(Path(d), "usa")
+        self.assertEqual(files, {"func_02100008", "func_02100018"})
+        self.assertNotIn("func_02100008", found)
+        eur = region("eur", [("Text_Draw", 0, code(1))])
+        for names, file in ((renames, "Text_Draw"), (rs.file_renames(renames, files), "func_02100008")):
+            self.assertEqual(rs.target_path("src/main/Text_Draw.legacy.c", usa, mapped(eur, usa), "main", names,
+                                            "src/usa/main/func_02100008.legacy.c"), f"src/usa/main/{file}.legacy.c")
 
 
 class TestText(unittest.TestCase):
@@ -269,6 +315,81 @@ class TestProof(unittest.TestCase):
     def test_owned_data_must_be_there(self):
         self.assertIn("no section .data", self.differences(
             self.elf(), {".text": (BASE, BASE + 8), ".data": (0x02200010, 0x02200014)}))
+
+
+class TestPlan(unittest.TestCase):
+    def test_start_up_code_is_code(self):
+        """A file with only an .init section has a size, so it is ported although the region has no file for it."""
+        eur = region("eur", [("__sinit_02100000", 0, code(1))], units={"src/main/sinit_02100000.c":
+                                                                       ("main", {".init": (BASE, BASE + 8)})})
+        usa = region("usa", [("func_02100000", 0, code(0x70)), ("__sinit_02100008", 0, code(1))])
+        mapping, equal, similar = rs.map_addresses(eur, usa)
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "src/main").mkdir(parents=True)
+            (Path(d) / "src/main/sinit_02100000.c").write_text("void __sinit_02100000(void) {}\n", encoding="utf-8")
+            port = rs.plan_unit(Path(d), "src/main/sinit_02100000.c", rs.Names(eur, usa, mapping), equal, similar,
+                                {}, {}, set())
+            self.assertEqual((port.problems, port.size, port.ranges, port.target, port.text),
+                             ([], 8, {".init": (BASE + 8, BASE + 16)}, "src/usa/main/sinit_02100008.c",
+                              "void __sinit_02100008(void) {}\n"))
+            self.assertEqual(rs.settle(Path(d), [port], usa, {}), [port])
+
+    def test_a_file_with_both_goes_by_its_text(self):
+        """.init of a file with .text is no code of its own: size, twin and target come from .text."""
+        unit = "src/main/func_02100008.c"
+        eur = region("eur", [("__sinit_02100000", 0, code(1)), ("func_02100008", 0, code(2, 4))],
+                     units={unit: ("main", {".init": (BASE, BASE + 8), ".text": (BASE + 8, BASE + 24)})})
+        usa = region("usa", [("func_02100000", 0, code(0x70)), ("__sinit_02100008", 0, code(1)),
+                             ("func_02100010", 0, code(2, 4))])
+        mapping, equal, similar = rs.map_addresses(eur, usa)
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "src/main").mkdir(parents=True)
+            (Path(d) / unit).write_text("void func_02100008(void) {}\n", encoding="utf-8")
+            port = rs.plan_unit(Path(d), unit, rs.Names(eur, usa, mapping), equal, similar, {}, {}, set())
+        self.assertEqual((port.problems, port.size, port.target), ([], 16, "src/usa/main/func_02100010.c"))
+        self.assertEqual(port.ranges, {".text": (BASE + 16, BASE + 32), ".init": (BASE + 8, BASE + 16)})
+
+
+class TestHeaders(unittest.TestCase):
+    def test_a_header_that_only_the_region_has_is_there_for_the_files_that_stay(self):
+        with tempfile.TemporaryDirectory() as d:
+            game = Path(d) / "src/usa/game"
+            game.mkdir(parents=True)
+            (game / "match_record.h").write_text("extern int func_02100000(void);\n", encoding="utf-8")
+            (game / "shared.h").write_text("old\n", encoding="utf-8")
+            found = rs.all_headers(Path(d), "usa", {"src/usa/game/shared.h": "new\n"}, {"func_02100000": "Match_Get"})
+        self.assertEqual(found, {"src/usa/game/match_record.h": "extern int Match_Get(void);\n",
+                                 "src/usa/game/shared.h": "new\n"})
+
+
+    def test_the_header_that_a_region_wrote_itself_is_never_replaced(self):
+        with tempfile.TemporaryDirectory() as d:
+            game = Path(d) / "src/usa/game"
+            game.mkdir(parents=True)
+            (game / "own.h").write_text(f"/* {rs.OWN_HEADER}. */\n", encoding="utf-8")
+            (game / "carried.h").write_text("old\n", encoding="utf-8")
+            new = {f"src/usa/game/{n}.h": "new\n" for n in ("own", "carried", "fresh")}
+            self.assertEqual(sorted(rs.without_own(Path(d), new)), ["src/usa/game/carried.h", "src/usa/game/fresh.h"])
+
+
+class TestWrite(unittest.TestCase):
+    def test_a_new_name_reaches_every_file_of_the_region_and_no_baseline(self):
+        line = "usa\tsrc/usa/main/func_02100008.s\twrong-target\t.text+0x4 original ABS32 data_02200000+0x0\n"
+        files = {"config/usa/arm9/symbols.txt": ("func_02100008 kind:function(arm,size=0x8) addr:0x02100008\n",
+                                                 "Text_Draw kind:function(arm,size=0x8) addr:0x02100008\n"),
+                 "config/usa/proven_objects.txt": ("main\tdata_02200000\t0x02200000\t0x02200008\tfunc_02100008 clears it\n",
+                                                   "main\tdata_02200000\t0x02200000\t0x02200008\tText_Draw clears it\n"),
+                 "src/usa/main/func_02100008.s": ("func_02100008:\n", "Text_Draw:\n"),
+                 "src/main/func_02100008.c": ("func_02100008\n", "func_02100008\n"),
+                 "tools/reference_baseline.txt": (line, line)}
+        plan = {"good": [], "stays": [], "headers": {}, "renames": {"func_02100008": "Text_Draw"}, "names": None}
+        with tempfile.TemporaryDirectory() as d:
+            for path, (old, _new) in files.items():
+                (Path(d) / path).parent.mkdir(parents=True, exist_ok=True)
+                (Path(d) / path).write_text(old, encoding="utf-8")
+            rs.write_plan(Path(d), "usa", set(), plan)
+            self.assertEqual({path: (Path(d) / path).read_text(encoding="utf-8") for path in files},
+                             {path: new for path, (_old, new) in files.items()})
 
 
 class TestEntries(unittest.TestCase):

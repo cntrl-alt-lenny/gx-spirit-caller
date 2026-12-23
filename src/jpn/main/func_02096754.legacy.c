@@ -1,3 +1,6 @@
+#include <nitro/fs.h>
+#include <nitro/fs_inner.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct Obj Obj;
@@ -6,9 +9,7 @@ typedef struct { char *buffer; u32 capacity; u16 size, index; } Output;
 typedef struct { u32 pad[2]; u32 *data; u32 flags; u32 pad10[4]; u32 id; u16 index; char pad26[10]; Output out; } Input;
 typedef struct { u32 pad0; union { u32 id; u16 index; } key; u32 pad8; int isdir; u32 length; char name[128]; } Entry;
 struct Obj { u32 pad0[2]; u32 *data; u32 flags; u32 pad10[4]; u32 pad20; u16 parent, pad26; u32 pad28; u32 nextParent; Entry *entry; u32 mode; u32 pad38[5]; };
-extern int func_020964b8(Obj *obj, int index);
-extern void func_02096f80(void *a0, int a1);
-extern void func_02098294(Obj_t *obj);
+extern void FSi_SeekDirDirect(void *a0, int a1);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern char data_021023d4[];
 static inline int special(Input *p) { if (p->flags & 0x20) return 1; else return 0; }
@@ -24,7 +25,7 @@ int func_02096754(Input *input) {
     u32 parent, n, pos, len;
     data = input->data;
     out = &input->out;
-    func_02098294((Obj_t *)&ctx);
+    FS_InitFile((Obj_t *)&ctx);
     ctx.data = input->data;
     if (special(input) != 0U) { id = 0x10000; index = input->index; }
     else {
@@ -33,13 +34,13 @@ int func_02096754(Input *input) {
         else {
             u32 i = 0, count = 0; index = 0x10000;
             do {
-                func_02096f80(&ctx, i);
+                FSi_SeekDirDirect(&ctx, i);
                 if (i == 0) count = ctx.nextParent;
                 ctx.entry = &entry; ctx.mode = 1;
-                if (func_020964b8(&ctx, 3) == 0) {
+                if (FSi_TranslateCommand(&ctx, 3) == 0) {
                     do {
                         if (entry.isdir == 0 && entry.key.id == id) { index = ctx.parent; break; }
-                    } while (func_020964b8(&ctx, 3) == 0);
+                    } while (FSi_TranslateCommand(&ctx, 3) == 0);
                 }
                 if (index != 0x10000) break;
                 i++;
@@ -53,14 +54,14 @@ int func_02096754(Input *input) {
         if (id != 0x10000) n += entry.length;
         parent = index;
         if (index != 0) {
-            func_02096f80(&ctx, index);
+            FSi_SeekDirDirect(&ctx, index);
             do {
-                func_02096f80(&ctx, ctx.nextParent);
+                FSi_SeekDirDirect(&ctx, ctx.nextParent);
                 ctx.entry = &entry; ctx.mode = 1;
-                if (func_020964b8(&ctx, 3) == 0) {
+                if (FSi_TranslateCommand(&ctx, 3) == 0) {
                     do {
                         if (entry.isdir != 0 && entry.key.index == parent) { n += entry.length + 1; break; }
-                    } while (func_020964b8(&ctx, 3) == 0);
+                    } while (FSi_TranslateCommand(&ctx, 3) == 0);
                 }
                 parent = ctx.parent;
             } while (parent != 0);
@@ -76,11 +77,11 @@ int func_02096754(Input *input) {
     func_02094688(data, buffer, len);
     pos += len;
     func_02094688(data_021023d4, buffer + pos, 2);
-    func_02096f80(&ctx, index);
+    FSi_SeekDirDirect(&ctx, index);
     if (id != 0x10000) {
         ctx.entry = &entry; ctx.mode = 0;
-        if (func_020964b8(&ctx, 3) == 0) {
-            do { if (entry.isdir == 0 && entry.key.id == id) break; } while (func_020964b8(&ctx, 3) == 0);
+        if (FSi_TranslateCommand(&ctx, 3) == 0) {
+            do { if (entry.isdir == 0 && entry.key.id == id) break; } while (FSi_TranslateCommand(&ctx, 3) == 0);
         }
         len = entry.length + 1;
         func_02094688(entry.name, buffer + size - len, len);
@@ -88,17 +89,17 @@ int func_02096754(Input *input) {
     } else { *(buffer + size - 1) = 0; size--; }
     if (index != 0) {
         do {
-            func_02096f80(&ctx, ctx.nextParent);
+            FSi_SeekDirDirect(&ctx, ctx.nextParent);
             ctx.entry = &entry; ctx.mode = 0;
             *(buffer + size - 1) = '/'; size--;
-            if (func_020964b8(&ctx, 3) == 0) {
+            if (FSi_TranslateCommand(&ctx, 3) == 0) {
                 do {
                     if (entry.isdir != 0 && entry.key.index == index) {
                         len = entry.length;
                         func_02094688(entry.name, buffer + size - len, len);
                         size -= len; break;
                     }
-                } while (func_020964b8(&ctx, 3) == 0);
+                } while (FSi_TranslateCommand(&ctx, 3) == 0);
             }
             index = ctx.parent;
         } while (index != 0);

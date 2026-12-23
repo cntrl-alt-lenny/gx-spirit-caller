@@ -405,13 +405,13 @@ from:0x021b5694 kind:arm_call to:0x020a6a08 module:main
 from:0x021b56cc kind:arm_call to:0x021b411c module:overlay(10)
 from:0x021b56fc kind:arm_call to:0x021ab308 module:overlay(5)
 from:0x021b571c kind:arm_call to:0x021ac9c4 module:overlay(5)
-from:0x021b5728 kind:arm_call to:0x021ac9cc module:overlays(0,5)
+from:0x021b5728 kind:arm_call to:0x021ac9cc module:overlay(5)
 from:0x021b5744 kind:load to:0x021b9160 module:overlay(10)
 from:0x021b5764 kind:load to:0x021b87c0 module:overlay(10)
 from:0x021b5768 kind:load to:0x021023bc module:main
 from:0x021b5770 kind:load to:0x021b8b2c module:overlay(10)
-from:0x021b5774 kind:load to:0x021b1cdc module:overlays(0,5,9,21)
-from:0x021b5778 kind:load to:0x021b1cb4 module:overlays(0,5,9,21)
+from:0x021b5774 kind:load to:0x021b1cdc module:overlay(5)
+from:0x021b5778 kind:load to:0x021b1cb4 module:overlay(5)
 from:0x021b577c kind:load to:0x021b8770 module:overlay(10)
 from:0x021b5780 kind:load to:0x020c3e74 module:main
 from:0x021b5784 kind:load to:0x02104e6c module:main
@@ -722,7 +722,7 @@ from:0x021b76a4 kind:arm_call to:0x0202c06c module:main
 from:0x021b76bc kind:arm_call to:0x020a6a08 module:main
 from:0x021b76ec kind:arm_call to:0x021ab308 module:overlay(5)
 from:0x021b770c kind:arm_call to:0x021ac9c4 module:overlay(5)
-from:0x021b7718 kind:arm_call to:0x021ac9cc module:overlays(0,5)
+from:0x021b7718 kind:arm_call to:0x021ac9cc module:overlay(5)
 from:0x021b7738 kind:arm_call to:0x021ab01c module:overlay(5)
 from:0x021b7754 kind:arm_call to:0x021ab2c0 module:overlay(5)
 from:0x021b7764 kind:arm_call to:0x021ab2d4 module:overlay(5)
@@ -741,8 +741,8 @@ from:0x021b7860 kind:load to:0x02104e6c module:main
 from:0x021b7868 kind:load to:0x021b97a8 module:overlay(10)
 from:0x021b786c kind:load to:0x021b8b2c module:overlay(10)
 from:0x021b7870 kind:load to:0x021b97cc module:overlay(10)
-from:0x021b7874 kind:load to:0x021b1cb4 module:overlays(0,5,9,21)
-from:0x021b7878 kind:load to:0x021b1cdc module:overlays(0,5,9,21)
+from:0x021b7874 kind:load to:0x021b1cb4 module:overlay(5)
+from:0x021b7878 kind:load to:0x021b1cdc module:overlay(5)
 from:0x021b787c kind:load to:0x021b8808 module:overlay(10)
 from:0x021b7880 kind:load to:0x020c3e6c module:main
 from:0x021b7884 kind:load to:0x02106714 module:main

@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct Entry {
     int unk0;
     int next;
@@ -17,7 +19,6 @@ extern int data_020c3f48[];
 extern unsigned char data_02104f4c[];
 extern unsigned int data_021067b4[];
 extern Resource *func_02006c0c(int, int, int);
-extern void Copy32(void *src, void *dst, int size);
 extern void Task_Invoke(void *p);
 extern int func_0202bc84(int a0, int a1);
 extern unsigned int func_0200974c(void);

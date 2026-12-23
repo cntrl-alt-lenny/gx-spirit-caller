@@ -1,21 +1,20 @@
 #include "ov004_wifi.h"
-
-extern int func_0209e694(void *status);
+#include <nitro/wm_state.h>
 
 /* Ends the search: stops the scan, waits for the callback that says so and
  * frees the work area. FALSE if the driver refused. */
 BOOL func_ov004_021f9af8(void) {
     data_ov004_022939e0->state = USBAP_STOPPING;
-    func_0209e694(&data_ov004_022939e0->status);
+    WM_ReadStatus(&data_ov004_022939e0->status);
     if (data_ov004_022939e0->status.state != 2) {
-        if (func_0209ef3c(func_ov004_021f9a34) != WM_RESULT_OPERATING) {
+        if (WM_Reset(func_ov004_021f9a34) != WM_RESULT_OPERATING) {
             return FALSE;
         }
         do {
-            func_0209e694(&data_ov004_022939e0->status);
+            WM_ReadStatus(&data_ov004_022939e0->status);
         } while (data_ov004_022939e0->status.state != 2);
     }
-    if (func_0209eef4(func_ov004_021f9a34) != WM_RESULT_OPERATING) {
+    if (WM_End(func_ov004_021f9a34) != WM_RESULT_OPERATING) {
         return FALSE;
     }
     if (data_ov004_022939e0->task != 0) {

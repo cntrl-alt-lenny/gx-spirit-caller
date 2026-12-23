@@ -1,16 +1,5 @@
-typedef struct {
-    unsigned int id : 13;
-    unsigned int lo : 1;
-    unsigned int pad : 7;
-    unsigned int skip : 1;
-    unsigned int hi : 8;
-    unsigned int pad2 : 2;
-} Ent;
-typedef struct {
-    char pad[0x14];
-    unsigned int cnt;
-    Ent ent[1];
-} Row;
+#include "../game/ov002_duel.h"
+
 typedef union {
     unsigned int words[6];
     struct {
@@ -27,40 +16,36 @@ typedef union {
     unsigned int rest[4];
     } f;
 } Request;
-extern char data_ov002_022cf0a0[];
-extern char data_ov002_022cf08c[];
+
 extern int func_ov002_021fea18(Request *req);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
 int func_ov002_02267250(unsigned int a) {
     unsigned int i;
-    Ent *e;
+    Ov002CardWord *e;
     unsigned int key;
-    Row *row;
-    int off;
-    off = (a & 1) * 0x868;
+    Ov002Player *row;
     i = 0;
-    if (*(unsigned int *)(data_ov002_022cf0a0 + off) > i) {
-        row = (Row *)(data_ov002_022cf08c + off);
-        e = (Ent *)((char *)row + 0x418);
+    if (data_ov002_022cf08c.players[a & 1].graveCount > i) {
+        row = &data_ov002_022cf08c.players[a & 1];
+        e = row->grave;
         key = ((a << 31) & 0x80000000) | 0x4e0000 | 0x4000000;
         do {
-            if (e->id == 0x1775 && e->skip == 0) {
+            if (e->id == 0x1775 && e->used == 0) {
                 Request req = {0};
                 req.f.id = 0x1775;
                 req.f.side = (unsigned short)a;
                 req.f.kind = 2;
                 req.f.type = 14;
                 req.f.value = 2;
-                req.f.slot = (unsigned short)(e->hi * 2 + e->lo);
+                req.f.slot = (unsigned short)(e->index * 2 + e->player);
                 if (func_ov002_021fea18(&req) == 0) {
-                    if (func_ov002_021e2fc4(key | (unsigned short)e->id, (unsigned short)(e->hi * 2 + e->lo), 0) != 0)
+                    if (func_ov002_021e2fc4(key | (unsigned short)e->id, (unsigned short)(e->index * 2 + e->player), 0) != 0)
                         return 0;
                 }
             }
             i++;
             e++;
-        } while (i < row->cnt);
+        } while (i < row->graveCount);
     }
     return 1;
 }
-

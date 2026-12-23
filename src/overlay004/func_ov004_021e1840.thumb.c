@@ -11,7 +11,7 @@ int func_ov004_021e1840(WarpFirstKey *key, WarpSockaddr *unused) {
     bssid.bytes[0] &= 0xfd;
     func_ov004_021e195c(own.bytes);
     __memcpy(&data_ov004_02292614, &own, sizeof(own));
-    if (func_020a7440(&bssid, &own, sizeof(own)) <= 0) {
+    if (memcmp(&bssid, &own, sizeof(own)) <= 0) {
         __memcpy(&key->high, &own, sizeof(own));
         __memcpy(&key->low, &bssid, sizeof(bssid));
     } else {

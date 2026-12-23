@@ -24,7 +24,7 @@ typedef struct {
 extern Ov011State data_ov011_021d403c;
 extern unsigned func_ov011_021cdb7c(void);
 extern void func_ov000_021b37f8(Vec3 *out, const struct Path *path, int t);
-extern int func_0208bf3c(int x);
+extern int FX_Sqrt(int x);
 extern void func_ov011_021d0fb0(int idx, int x, int y);
 extern void func_ov011_021cc250(void);
 
@@ -45,7 +45,7 @@ void func_ov011_021cf0c8(void) {
             func_ov000_021b37f8(&t, s->a214, s->a218);
             int dy = py - t.y;
             int dx = px - t.x;
-            sum += func_0208bf3c((int)(((s64)dx * dx + 0x800) >> 12) + (int)(((s64)dy * dy + 0x800) >> 12));
+            sum += FX_Sqrt((int)(((s64)dx * dx + 0x800) >> 12) + (int)(((s64)dy * dy + 0x800) >> 12));
             px = t.x;
             py = t.y;
         }

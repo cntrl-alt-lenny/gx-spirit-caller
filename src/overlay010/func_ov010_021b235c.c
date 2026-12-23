@@ -8,18 +8,19 @@
  *     mov   r2, #0xa4
  *     bl    Fill32               ; Fill32(0, data_ov010_021b8c2c, 0xa4)
  *     mov   r0, r4
- *     bl    func_ov005_021aa4b0
+ *     bl    Ov005_ClearScrollBar
  *     mov   r0, #0x0
  *     str   r0, [r4, #0x0]
  *     pop   {r4, pc}
  */
 
+#include <nitro/mi.h>
+
 extern char data_ov010_021b8c2c[];
-extern void Fill32(int value, void *dst, int len);
-extern void func_ov005_021aa4b0(void *self);
+extern void Ov005_ClearScrollBar(void *self);
 
 void func_ov010_021b235c(int *self) {
     Fill32(0, data_ov010_021b8c2c, 0xa4);
-    func_ov005_021aa4b0(self);
+    Ov005_ClearScrollBar(self);
     *self = 0;
 }

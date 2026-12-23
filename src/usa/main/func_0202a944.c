@@ -1,3 +1,5 @@
+#include <nitro/gx.h>
+
 typedef struct {
     unsigned short a : 6;
     unsigned short pad : 2;
@@ -20,13 +22,11 @@ typedef struct {
     unsigned short h8;
 } EngB;
 
-extern void func_0208c79c(unsigned int *addr, int v);
-
 int func_0202a944(void) {
     EngA *a;
     EngB *b;
-    func_0208c79c((unsigned int *)0x0400006c, 0);
-    func_0208c79c((unsigned int *)0x0400106c, 0);
+    GXx_SetMasterBrightness_((unsigned int *)0x0400006c, 0);
+    GXx_SetMasterBrightness_((unsigned int *)0x0400106c, 0);
     a = (EngA *)0x4000000;
     a->cnt &= ~0xe000;
     *(unsigned int *)0x4001000 &= ~0xe000;

@@ -1,8 +1,5 @@
-typedef unsigned int u32;
-typedef struct { u32 id:13; u32 rest:19; } Ent;
-typedef struct { u32 count; char pad[0x864]; } Count;
-extern char data_ov002_022cf08c[];
-extern Count data_ov002_022cf09c[];
+#include "../game/ov002_duel.h"
+
 extern int func_0202e1e0(int x);
 extern int func_0202de48(int unused0);
 extern int func_0202ea74(int id);
@@ -11,17 +8,17 @@ extern void func_ov002_02253370(int player, int kind, int idx);
 void func_ov002_02251820(int a) {
     int player = a & 1;
     u32 i = 0;
-    Ent *p;
-    char *base;
-    if (i < data_ov002_022cf09c[player].count) {
-        base = data_ov002_022cf08c + (u32)player * 0x868;
-        p = (Ent *)(base + 0x260);
+    Ov002CardWord *p;
+    Ov002Player *base;
+    if (i < data_ov002_022cf08c.players[player].deckCount) {
+        base = &data_ov002_022cf08c.players[(u32)player];
+        p = base->deck;
         do {
             u32 id = p->id;
             if (func_0202e1e0(id) != 0 && func_0202de48(id) == 0 && func_0202ea74(id) != 0 && func_ov002_021ca360(a, id) != 0)
                 func_ov002_02253370(a, 13, i);
             i++;
             p++;
-        } while (i < *(u32 *)(base + 0x10));
+        } while (i < base->deckCount);
     }
 }

@@ -11,25 +11,25 @@
  *     bne   .L_1d4
  *     bl    func_02093bfc
  *   .L_1d4:
- *     bl    func_020a3a2c
+ *     bl    MBi_CommEnd
  *     mov   r0, r4
  *     bl    OS_RestoreIrq
  *     ldmia sp!, {r4, lr}
  *     bx    lr
  */
 
+#include <nitro/os_irq.h>
+
 typedef struct { char _pad[0x1000]; } region_t;
 extern region_t *data_021a98fc;
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
 extern void func_02093bfc(void);
-extern void func_020a3a2c(void);
+extern void MBi_CommEnd(void);
 
 void func_020a39ec(void) {
     int saved = OS_DisableIrq();
     if (*(int *)((char *)data_021a98fc + 0x1000 + 0x320) == 0) {
         func_02093bfc();
     }
-    func_020a3a2c();
+    MBi_CommEnd();
     OS_RestoreIrq(saved);
 }

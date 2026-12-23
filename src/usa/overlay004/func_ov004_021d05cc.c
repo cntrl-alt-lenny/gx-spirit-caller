@@ -1,4 +1,6 @@
 #include "../game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
 
 struct state_t;
 struct Dims02001e94;
@@ -40,12 +42,6 @@ extern int func_0201d428(Obj *o);
 extern int func_0201d70c(int arg);
 extern int func_0201e564(Obj *o);
 extern char *func_0202c06c(int id);
-extern void *func_0208dcb4(void);
-extern void *Vram_GetBankBaseE(void);
-extern int func_0208df2c(void);
-extern void *func_0208e0c4(void);
-extern void func_02094410(int, void *, int);
-extern void func_0209445c(int *src, int *dst, unsigned int count);
 extern void func_ov004_021c9eec(void *rec, int a, int b, int c, int d);
 extern void func_ov004_021cfb0c(int id, int flag);
 extern void func_ov004_021cfb84(int slot, char *text);
@@ -98,7 +94,7 @@ void func_ov004_021d05cc(void) {
     a.size = 0;
     func_0201e564(&a);
     Task_Invoke((void *)a.resource);
-    func_0209445c((int *)(b->tiles), (int *)func_0208df2c(), 0x600);
+    MIi_CpuCopyFast((int *)(b->tiles), (int *)G2_GetBG3ScrPtr(), 0x600);
     func_0201d428(&a);
     a.resource = func_02006bf0(data_ov004_02209bc8, 4, 0);
     a.f.layer = 3;
@@ -143,7 +139,7 @@ void func_ov004_021d05cc(void) {
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
     *(volatile u32 *)0x0400101c = 0;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x604;
-    func_02094410(0, func_0208dcb4(), 0x40);
+    MIi_CpuClearFast(0, G2S_GetBG3CharPtr(), 0x40);
     h = func_02006bf0(data_ov004_02209c28, 4, 0);
     func_0201d428(&d);
     d.resource = h;
@@ -154,28 +150,28 @@ void func_ov004_021d05cc(void) {
     func_0201e564(&d);
     Task_Invoke((void *)h);
     func_02001ba8(pal, 0x7fff, 0x3128);
-    func_0209445c((int *)pal, (int *)0x05000400, 0x20);
+    MIi_CpuCopyFast((int *)pal, (int *)0x05000400, 0x20);
     func_02001ba8(pal, 0x3040, 0x7fff);
-    func_0209445c((int *)pal, (int *)0x05000420, 0x20);
+    MIi_CpuCopyFast((int *)pal, (int *)0x05000420, 0x20);
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & ~3) | 2;
     *(volatile u32 *)0x04001014 = 0;
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 0x208;
-    func_02094410(0, func_0208e0c4(), 0x800);
+    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x800);
     func_02001cec(data_02102bb0, 0x12, 3);
-    func_02094410(0, (char *)Vram_GetBankBaseE() + 0x20, 0x6c0);
+    MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + 0x20, 0x6c0);
     func_02001d48(data_02104b98[func_0201cf8c()]);
     text = data_02104b9a[func_0201cf8c()];
     base = (int)Vram_GetBankBaseE();
     func_0200506c(data_02102bb0, text, base + 0x20, (int)(128 - func_02005488(text, 12)) / 2 + 1, 1, 12);
-    func_02001e74(data_02102bb0, (u16 *)((char *)func_0208e0c4() + 0x5e), 1, 0);
+    func_02001e74(data_02102bb0, (u16 *)((char *)G2S_GetBG1ScrPtr() + 0x5e), 1, 0);
     func_02001cec(data_02102bb0, 0x12, 3);
-    func_02094410(0, (char *)Vram_GetBankBaseE() + 0x6e0, 0x6c0);
+    MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + 0x6e0, 0x6c0);
     func_02001d48(data_02104e6c.language);
     /* Without the int cast this does not match. */
     text = (char *)(int)data_021058a9;
     base = (int)Vram_GetBankBaseE();
     func_0200506c(data_02102bb0, text, base + 0x6e0, (128 - func_02005488(text, 12)) / 2 + 3, 5, 12);
-    func_02001e74(data_02102bb0, (u16 *)func_0208e0c4() + 0x281, 0x37, 0);
+    func_02001e74(data_02102bb0, (u16 *)G2S_GetBG1ScrPtr() + 0x281, 0x37, 0);
     func_02001d48(data_02104e6c.mode);
     func_ov004_021d0450((b->cursorRow ? 9 : 12) + 0x3b6);
     layers((volatile u32 *)0x04001000, 14, 1);
@@ -187,11 +183,11 @@ void func_ov004_021d05cc(void) {
     e.dest = 0;
     e.size = 0x20;
     func_0201e564(&e);
-    func_0209445c((int *)func_0201d70c(h), (int *)b->palette, 0x20);
+    MIi_CpuCopyFast((int *)func_0201d70c(h), (int *)b->palette, 0x20);
     Task_Invoke((void *)h);
     func_ov004_021c9eec(&b->sprites, (int)data_ov004_02209c00, 2, 0xc80, 1);
     func_02001ba8(pal2, 0x3040, 0x7fff);
-    func_0209445c((int *)pal2, (int *)0x05000640, 0x20);
+    MIi_CpuCopyFast((int *)pal2, (int *)0x05000640, 0x20);
     func_ov004_021cfb84(0, func_0202c06c(0x3be));
     showItems(b);
     func_ov004_021d0514(1);

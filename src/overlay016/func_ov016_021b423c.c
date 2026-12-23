@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long long u64;
@@ -14,7 +16,6 @@ extern int func_ov016_021b5414(int,int);
 extern int func_ov016_021b5424(int,u16 *,const u16 *,int,...);
 extern Node *func_02005dac(int,int);
 extern void *func_020061ac(void);
-extern void func_020944a4(int,int,int);
 extern char data_02104bac[];
 struct Mode { u32 pad; u32 mode:3; u32 other:29; }; extern struct Mode data_02104f4c;
 extern int data_ov016_021bac38[];
@@ -43,7 +44,7 @@ int func_ov016_021b423c(struct Ov016State *state) {
     i=11-p[5];
     sprite.attr=0x80000083|((((u32)(218-i*17-(i/4)*4)-2)&0x1ff)<<16);
     sprite.tile=128;
-    func_020944a4((int)&sprite,(int)func_02005dac(1,0),6);
+    MIi_CpuCopy16((int)&sprite,(int)func_02005dac(1,0),6);
     colors=data_ov016_021b8df8;
     rect=data_ov016_021b9184; cell=40;
     if(func_ov016_021b287c((Ov016Rect *)rect) && busy==0) cell++;
@@ -72,25 +73,25 @@ int func_ov016_021b423c(struct Ov016State *state) {
         if(i==3) {
             sprite.attr=(((rect[0]-5)&511)<<16)|(((rect[1]-5)&255)|0xc0004000);
             sprite.tile=0x42b8;
-            func_020944a4((int)&sprite,(int)func_02005dac(2,0),6);
+            MIi_CpuCopy16((int)&sprite,(int)func_02005dac(2,0),6);
             sprite.attr=(((rect[0]-5)&511)<<16)|((rect[1]+25)&255);
             sprite.tile=0x42ba;
-            func_020944a4((int)&sprite,(int)func_02005dac(2,0),6);
+            MIi_CpuCopy16((int)&sprite,(int)func_02005dac(2,0),6);
             sprite.attr=(((rect[0]+27)&511)<<16)|(((rect[1]+25)&255)|0x40004000);
             sprite.tile=0x42bb;
-            func_020944a4((int)&sprite,(int)func_02005dac(2,0),6);
+            MIi_CpuCopy16((int)&sprite,(int)func_02005dac(2,0),6);
             sprite.attr=(((rect[0]-5)&511)<<16)|(((rect[1]+33)&255)|0xc0004000);
             sprite.attr|=0x20000000;
             sprite.tile=0x42b8;
-            func_020944a4((int)&sprite,(int)func_02005dac(2,0),6);
+            MIi_CpuCopy16((int)&sprite,(int)func_02005dac(2,0),6);
         } else if(i==4) {
             sprite.attr=(((rect[0]-5)&511)<<16)|(((rect[1]-5)&255)|0xc0000000);
             sprite.tile=0x42b8;
-            func_020944a4((int)&sprite,(int)func_02005dac(2,0),6);
+            MIi_CpuCopy16((int)&sprite,(int)func_02005dac(2,0),6);
         } else {
             sprite.attr=(((rect[0]-5)&511)<<16)|(((rect[1]-5)&255)|0xc0000000);
             sprite.tile=0x42a8;
-            func_020944a4((int)&sprite,(int)func_02005dac(2,0),6);
+            MIi_CpuCopy16((int)&sprite,(int)func_02005dac(2,0),6);
         }
         func_ov016_021b5424((int)p,(u16 *)0x05000696,colors.v,5,0x00600100);
     }

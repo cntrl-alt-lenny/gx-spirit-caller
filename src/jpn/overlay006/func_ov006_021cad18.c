@@ -6,13 +6,11 @@
  * utility.
  */
 #include <nitro/types.h>
+#include <nitro/g2.h>
+#include <nitro/mi.h>
 
 #define REG_BG2CNT_SUB   (*(vu16 *)0x0400100c)
 #define REG_BG2OFS_SUB   (*(vu32 *)0x04001018)
-
-extern int func_0208dfb8(void);
-extern int func_0208dd64(void);
-extern void func_02094410(int val, void *dst, int n);
 
 int func_ov006_021cad18(void *self_) {
     int *self = (int *)self_;
@@ -25,7 +23,7 @@ int func_ov006_021cad18(void *self_) {
     negY = -self[5];
     REG_BG2OFS_SUB = (negX & 0x1ff) | (0x1ff0000 & (negY << 16));
 
-    func_02094410(0, (void *)func_0208dfb8(), 0x800);
-    func_02094410(0, (void *)func_0208dd64(), 0x2040);
+    MIi_CpuClearFast(0, (void *)G2S_GetBG2ScrPtr(), 0x800);
+    MIi_CpuClearFast(0, (void *)G2S_GetBG2CharPtr(), 0x2040);
     return 1;
 }

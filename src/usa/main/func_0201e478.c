@@ -1,4 +1,7 @@
 /* func_0201e478: unpack a record into a descriptor and dispatch on its type. */
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 typedef struct {
     unsigned short t : 4;
     unsigned short pad0 : 1;
@@ -39,9 +42,6 @@ typedef struct {
 } Rec;
 
 extern unsigned short _u32_div_f(int a, int b);
-extern void func_0209281c(char *p, int n);
-extern void func_0208fca8(char *p, int a, int b);
-extern void func_0208fc48(char *p, int a, int b);
 
 int func_0201e478(Desc *d, Rec *s) {
     int pad;
@@ -58,13 +58,13 @@ int func_0201e478(Desc *d, Rec *s) {
         ((Flags18 *)&d->f18)->b17 = s->f18;
     }
     if (d->f0c != -1 && s->f1c != 0) {
-        func_0209281c(data + pad, s->f1c);
+        DC_FlushRange(data + pad, s->f1c);
         switch (((Flags14 *)&d->f14)->t) {
         case 4:
-            func_0208fca8(data + pad, d->f0c, s->f1c);
+            GX_LoadOBJ(data + pad, d->f0c, s->f1c);
             break;
         case 9:
-            func_0208fc48(data + pad, d->f0c, s->f1c);
+            GXS_LoadOBJ(data + pad, d->f0c, s->f1c);
             break;
         }
     }

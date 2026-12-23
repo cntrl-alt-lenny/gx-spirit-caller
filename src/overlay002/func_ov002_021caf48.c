@@ -1,9 +1,8 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct State { u16 flags, slot, active, cleanup; char pad[2052]; int pending; };
-struct Entry { unsigned flags; char pad[16]; };
-struct Player { struct Entry cards[12]; char pad[1912]; };
 extern struct State data_ov002_022ce950;
-extern struct Player data_ov002_022cf1ac[];
+
 extern int func_ov002_021b9ecc(int self, int arg1);
 extern void func_ov002_021c1010(int self, int arg1);
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
@@ -30,7 +29,7 @@ void func_ov002_021caf48(void) {
   }
   if (cleanup != 0) func_ov002_021b2ab4();
  } else {
-  data_ov002_022cf1ac[player & 1].cards[slot].flags &= ~0x400000;
+  data_ov002_022cf16c.players[player & 1].slots[slot].flags &= ~0x400000;
  }
  data_ov002_022ce950.pending = 0;
 }

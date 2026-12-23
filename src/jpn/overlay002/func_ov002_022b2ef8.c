@@ -1,8 +1,9 @@
+#include <nitro/gx.h>
+
 extern char data_02104acc[];
 extern char data_02103fcc[];
 extern int func_0208ce70(void);
 extern int func_0208ce5c(void);
-extern void func_0208d7d8(int);
 extern void func_0201d56c(int arg0, int arg1);
 extern void func_ov002_022b3060(char *);
 extern void func_ov002_022b3184(char *, int, int);
@@ -21,7 +22,7 @@ void func_ov002_022b2ef8(char *o, int enabled) {
         DISP = (DISP & ~0x1f00) | ((planes & ~0x1e) << 8);
         func_0208ce70();
         func_0208ce5c();
-        func_0208d7d8(0x60);
+        GX_SetBankForOBJ(0x60);
         DISP = (DISP & 0xffcfffef) | 0x10;
         func_0201d56c(4, 0);
         func_ov002_022b3060(o);

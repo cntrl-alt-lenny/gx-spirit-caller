@@ -3,7 +3,7 @@
 int func_ov004_021fc384(void) {
     int result;
 
-    result = func_020a0504(&data_ov004_02293a08->keySharing);
+    result = WM_EndKeySharing(&data_ov004_02293a08->keySharing);
     if (result == 2) {
         return 1;
     }

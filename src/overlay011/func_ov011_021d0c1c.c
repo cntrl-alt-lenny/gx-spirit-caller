@@ -7,7 +7,8 @@
  *     bx  ip
  */
 
-extern void Fill32(int val, void *dst, int count);
+#include <nitro/mi.h>
+
 extern char data_ov011_021d4660[];
 
 void func_ov011_021d0c1c(void) {

@@ -14,10 +14,10 @@ void func_ov004_021f4f98(void)
 {
     Ov004Path_021f4f98 path = data_ov004_02209704;
 
-    func_ov004_021e3b10(data_ov004_0220af00, func_0208ff1c);
-    func_ov004_021e3b10(data_ov004_0220af14, func_0208f7e8);
-    func_ov004_021e3b10(data_ov004_0220af2c, func_0208ffec);
-    func_ov004_021e3b10(data_ov004_0220af44, func_0208fb28);
+    func_ov004_021e3b10(data_ov004_0220af00, GX_LoadOBJPltt);
+    func_ov004_021e3b10(data_ov004_0220af14, GX_LoadBG2Char);
+    func_ov004_021e3b10(data_ov004_0220af2c, GX_LoadBGPltt);
+    func_ov004_021e3b10(data_ov004_0220af44, GX_LoadBG2Scr);
     data_ov004_02293bf4->background = func_ov004_021fdd74(func_ov004_021e3b58(path.text), 0, 4);
     func_ov004_021ff890(1, 0x10);
     *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & ~3) | 3;

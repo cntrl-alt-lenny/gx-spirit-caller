@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -14,19 +17,17 @@ typedef struct {
 typedef struct { char pad[8]; u8 type; u8 subtype; char padA[2]; int size; u16 width; u16 height; int pad14; int count; u16 data[1]; } Data;
 extern void func_0201d9c8(Obj *o, Data *d);
 extern int func_0201dd58(Obj *o, int x, int y);
-extern void func_0209281c(void *a, int b);
 extern void func_0208f5c8(void *a,int b,u32 c);
-extern void func_0208f630(void *a,int b,u32 c);
+extern void GX_LoadBG3Char(void *a,int b,u32 c);
 extern void func_0208f698(void *a,int b,u32 c);
-extern void func_0208f700(void *a,int b,u32 c);
-extern void func_0208f768(void *a,int b,u32 c);
-extern void func_0208f7d0(void *a,int b,u32 c);
+extern void GX_LoadBG2Char(void *a,int b,u32 c);
+extern void GXS_LoadBG1Char(void *a,int b,u32 c);
+extern void GX_LoadBG1Char(void *a,int b,u32 c);
 extern void func_0208f838(void *a,int b,u32 c);
 extern void func_0208f8a0(void *a,int b,u32 c);
 extern void func_0208f908(void *a,int b,u32 c);
-extern void func_0208f970(void *a,int b,u32 c);
 extern void func_0208f9d8(void *a,int b,u32 c);
-extern void func_0208fa40(void *a,int b,u32 c);
+extern void GX_LoadBG2Scr(void *a,int b,u32 c);
 int func_0201dde0(Obj *o, Data *d) {
  int size;
  u16 *data;
@@ -82,22 +83,22 @@ int func_0201dde0(Obj *o, Data *d) {
   }
  }
  if(o->offset != -1 && !o->inhibit && d->count != 0) {
-  func_0209281c((char *)data+size,d->count);
+  DC_FlushRange((char *)data+size,d->count);
   if(d->type>=10) {
    switch(o->kind) {
-   case 2:func_0208fa40((char *)data+size,o->offset,d->count);break;
-   case 3:func_0208f970((char *)data+size,o->offset,d->count);break;
+   case 2:GX_LoadBG2Scr((char *)data+size,o->offset,d->count);break;
+   case 3:GX_LoadBG3Scr((char *)data+size,o->offset,d->count);break;
    case 7:func_0208f9d8((char *)data+size,o->offset,d->count);break;
    case 8:func_0208f908((char *)data+size,o->offset,d->count);break;
    }
   } else {
    switch(o->kind) {
    case 0:func_0208f8a0((char *)data+size,o->offset,d->count);break;
-   case 1:func_0208f7d0((char *)data+size,o->offset,d->count);break;
-   case 2:func_0208f700((char *)data+size,o->offset,d->count);break;
-   case 3:func_0208f630((char *)data+size,o->offset,d->count);break;
+   case 1:GX_LoadBG1Char((char *)data+size,o->offset,d->count);break;
+   case 2:GX_LoadBG2Char((char *)data+size,o->offset,d->count);break;
+   case 3:GX_LoadBG3Char((char *)data+size,o->offset,d->count);break;
    case 5:func_0208f838((char *)data+size,o->offset,d->count);break;
-   case 6:func_0208f768((char *)data+size,o->offset,d->count);break;
+   case 6:GXS_LoadBG1Char((char *)data+size,o->offset,d->count);break;
    case 7:func_0208f698((char *)data+size,o->offset,d->count);break;
    case 8:func_0208f5c8((char *)data+size,o->offset,d->count);break;
    }

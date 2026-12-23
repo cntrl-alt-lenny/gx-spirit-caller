@@ -1,8 +1,5 @@
-; Cluster A .bss wave 3 — overlay 021 (brief 120).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 62 .bss symbols, range 0x021ad8dc..0x0222cf44.
-; split from the original cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-3).
-; split from the original cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-4).
+; The end of gOv021_FontBuffer (see gOv021_FontBuffer.c); its labels are not variables. After it
+; the staff roll and the two entries in the list of objects to destroy.
 
         .bss
 
@@ -183,12 +180,12 @@ data_ov021_0221f024:
         .global data_ov021_0222194d
 data_ov021_0222194d:
         .space 0xb57b
-        .global data_ov021_0222cec8
-data_ov021_0222cec8:
+        .global gOv021_StaffRollDestructor
+gOv021_StaffRollDestructor:
         .space 0xc
-        .global data_ov021_0222ced4
-data_ov021_0222ced4:
+        .global gOv021_StaffRoll
+gOv021_StaffRoll:
         .space 0x64
-        .global data_ov021_0222cf38
-data_ov021_0222cf38:
+        .global gOv021_PairGameDestructor
+gOv021_PairGameDestructor:
         .space 0xc

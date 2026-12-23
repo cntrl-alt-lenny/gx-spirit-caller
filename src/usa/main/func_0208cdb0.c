@@ -1,8 +1,8 @@
-/* func_0208cdb0: thunk — `func_0208ce84(data_021a6238)`. */
+/* func_0208cdb0: thunk — `resetBankForX_(data_021a6238)`. */
 
-extern int func_0208ce84(void *p);
+extern int resetBankForX_(void *p);
 extern char data_021a6238[];
 
 int func_0208cdb0(void) {
-    return func_0208ce84(data_021a6238);
+    return resetBankForX_(data_021a6238);
 }

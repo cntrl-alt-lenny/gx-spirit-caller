@@ -3,8 +3,8 @@ typedef struct {
     int ungetFlag;
 } CharSrc_t;
 typedef int (*GetcFn)(void *, int, int);
-extern int func_020aabac(void *, int, int);
-extern double func_020ab130(int, GetcFn, CharSrc_t *, int *, int *);
+extern int __StringRead(void *, int, int);
+extern double __strtold(int, GetcFn, CharSrc_t *, int *, int *);
 extern double func_020b005c(double value);
 extern int data_021aa460;
 
@@ -16,7 +16,7 @@ double func_020ac37c(const char *str, char **endptr) {
     double magnitude;
     src.cursor = str;
     src.ungetFlag = 0;
-    value = func_020ab130(0x7fffffff, func_020aabac, &src, &consumed, &overflowFlag);
+    value = __strtold(0x7fffffff, __StringRead, &src, &consumed, &overflowFlag);
     if (endptr != 0) {
         *endptr = (char *)str + consumed;
     }

@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef int s32;
+#include "game/ov002_duel.h"
+
 typedef short s16;
 
 typedef struct {
@@ -13,13 +13,8 @@ typedef struct {
     s32 state;
 } State;
 
-typedef struct {
-    char pad[0xb0];
-    u16 val;
-} Data;
-
 extern State data_ov002_022ce288;
-extern Data data_ov002_022d0e6c;
+
 extern s32 func_ov002_021bbf50(s32 a);
 extern int func_ov002_021de4b0(Unit *u, s32 a, s32 b);
 extern int func_ov002_021e96a0();
@@ -42,7 +37,7 @@ s32 func_ov002_022274d8(Unit *u)
         func_ov002_0226b034(1 - u->b, u->id, 0);
         return 0x7e;
     case 0x7e: {
-        s32 v = data_ov002_022d0e6c.val;
+        s32 v = data_ov002_022cf16c.replyValues[0];
         func_ov002_021de4b0(u, v & 0xff, (v >> 8) & 0xff);
         return 0x7f;
     }

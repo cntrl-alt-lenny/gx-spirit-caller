@@ -1,6 +1,7 @@
+#include <nitro/mi.h>
+
 extern void *func_02031ffc(void *a, int b);
 extern void func_020322e8(void *a);
-extern void func_020945f4(void *dst, int val, int len);
 
 void *func_02032028(void *a0, int a1) {
     void *r = func_02031ffc(a0, a1);
@@ -12,7 +13,7 @@ void *func_02032028(void *a0, int a1) {
             goto ret;
         }
     }
-    func_020945f4(r, 0, a1);
+    MI_CpuFill8(r, 0, a1);
 ret:
     return r;
 }

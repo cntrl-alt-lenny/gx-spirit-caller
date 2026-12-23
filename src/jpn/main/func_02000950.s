@@ -1,11 +1,11 @@
-; func_02000950 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; MIi_UncompressBackward — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_02000950
+        .global MIi_UncompressBackward
         .arm
-func_02000950:
+MIi_UncompressBackward:
     cmp r0, #0x0
     beq .L_a8
     stmdb sp!, {r4, r5, r6, r7}

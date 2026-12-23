@@ -1,9 +1,10 @@
+#include <nnsys/g3d_ge.h>
+
 typedef long long s64;
 struct Obj { int flags; char pad[0x14]; int f18, f1c; short f20, f22; int f24, f28; unsigned short w,h; int f30,f34; };
 struct Mat { int v[16]; };
 struct Packet { int cmd, mode; struct Mat m; int end; };
 extern void (*data_021022c0[])(int *, struct Obj *);
-extern void func_02084d24(int cmd, void *src, int n);
 void func_020869ec(struct Obj *p) {
     int a[19];
     if (p->flags & 8) a[0]=0x101610; else a[0]=0x101810;
@@ -25,7 +26,7 @@ void func_020869ec(struct Obj *p) {
         a[7]=(int)(((s64)p->f34*a[7])>>12);
         a[15]=(int)(((s64)p->f34*a[15])>>12);
     }
-    func_02084d24(a[0],(void *)((unsigned int)a+4),0x12);
+    NNS_G3dGeBufferOP_N(a[0],(void *)((unsigned int)a+4),0x12);
 }
 
 

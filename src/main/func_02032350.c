@@ -9,8 +9,8 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
+
 extern int  data_0219b2b4;
 
 int func_02032350(void) {

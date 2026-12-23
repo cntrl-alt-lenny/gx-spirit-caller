@@ -1,3 +1,8 @@
+#include <nitro/mi.h>
+#include <nitro/os_irq.h>
+#include <nnsys/snd_arc.h>
+#include <nnsys/snd_arc_info.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -15,36 +20,29 @@ typedef struct { char pad[0x18]; Slot slot[1]; } Obj;
 extern Ctl data_0219c3a0;
 extern void *func_0203a7fc(int a0);
 extern Rec *func_02038fd0(char *, int, int, int);
-extern int func_02095d6c(void *p);
+extern int SND_GetWaveDataCount(void *p);
 /* This caller passes source in r1, beyond the C definition's single argument. */
 extern void func_02095f4c(Obj02096040 *arg0, char *source);
-extern int func_02095d74(char *, Entry *, Obj02096040 *);
-extern int func_02095cec(char *arr, int idx);
-extern void func_02095d34(char *param0, int param1, int param2);
-extern void *func_020891dc(int idx);
-extern void *func_02089178(int idx);
-extern unsigned int func_02088f3c(unsigned int idx);
-extern void func_02096058(Obj *o, int i, Node *t);
+extern int SND_GetNextInstData(char *, Entry *, Obj02096040 *);
+extern int SND_GetWaveDataAddress(char *arr, int idx);
+extern void SND_SetWaveDataAddress(char *param0, int param1, int param2);
+extern void SND_AssignWaveArc(Obj *o, int i, Node *t);
 /* These SDK assembly routines use the calling contracts documented in their sources. */
-extern void Copy32(const void *, void *, u32);
-extern void Fill32(u32, void *, u32);
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int);
 static inline int link_refs(int id) {
     Header *header;
     Obj *object;
     unsigned int j;
-    header = func_020891dc(id);
+    header = NNS_SndArcGetBankInfo(id);
     if (header == 0) return 0;
-    object = (Obj *)func_02088f3c(header->id);
+    object = (Obj *)NNS_SndArcGetFileAddress(header->id);
     if (object == 0) return 0;
     for (j = 0; j < 4; ++j) {
         if (header->refs[j] != 0xffff) {
-            Ref *ref = func_02089178(header->refs[j]);
+            Ref *ref = NNS_SndArcGetWaveArcInfo(header->refs[j]);
             if (ref != 0) {
-                Node *node = (Node *)func_02088f3c(ref->id);
+                Node *node = (Node *)NNS_SndArcGetFileAddress(ref->id);
                 if (node == 0) return 0;
-                func_02096058(object, j, node);
+                SND_AssignWaveArc(object, j, node);
             }
         }
     }
@@ -76,7 +74,7 @@ int func_0203998c(Task *task, int flags) {
         source = rec->payload;
     }
     if (!(task->flags & 0x80)) {
-        int count = func_02095d6c(target);
+        int count = SND_GetWaveDataCount(target);
         int twice = count * 2;
         int bytes = count * 4;
         if (((int *)(target + 0x3c))[twice] == 0) {
@@ -89,7 +87,7 @@ int func_0203998c(Task *task, int flags) {
     if (!(task->flags & 0x40)) {
         int group = w->group;
         func_02095f4c(&cursor, source);
-        while (func_02095d74(source, &entry, &cursor)) {
+        while (SND_GetNextInstData(source, &entry, &cursor)) {
             if (entry.type == 1 && entry.value == 0) {
                 unsigned int index = entry.index;
                 if (index >= (unsigned int)w->count) return -1;
@@ -117,7 +115,7 @@ int func_0203998c(Task *task, int flags) {
                     OS_RestoreIrq(irq);
                     return 0;
                 }
-                if (func_02095cec(target, i) == 0) func_02095d34(target, i, (int)rec->payload);
+                if (SND_GetWaveDataAddress(target, i) == 0) SND_SetWaveDataAddress(target, i, (int)rec->payload);
             }
         }
         ok = link_refs(w->id);

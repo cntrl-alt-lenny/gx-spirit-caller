@@ -1,8 +1,8 @@
-/* func_0208cc68: thunk — `func_0208cd64(data_021a6318)`. */
+/* func_0208cc68: thunk — `disableBankForX_(data_021a6318)`. */
 
-extern int func_0208cd64(void *p);
+extern int disableBankForX_(void *p);
 extern char data_021a6318[];
 
 int func_0208cc68(void) {
-    return func_0208cd64(data_021a6318);
+    return disableBankForX_(data_021a6318);
 }

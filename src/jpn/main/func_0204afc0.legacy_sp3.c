@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 typedef struct {
     unsigned char active;          /* +0x00 */
     unsigned char _b1;
@@ -11,7 +13,6 @@ typedef struct {
 } Timer;
 
 extern Timer *data_0219dba4;
-extern unsigned long long func_02092fc8(void);
 
 void func_0204afc0(int keep_start) {
     if (data_0219dba4 == 0) {
@@ -23,9 +24,9 @@ void func_0204afc0(int keep_start) {
     data_0219dba4->f_08 = 0;
     data_0219dba4->f_0c = 0;
     data_0219dba4->b_02 = 0;
-    data_0219dba4->tick = func_02092fc8();
+    data_0219dba4->tick = OS_GetTick();
     if (keep_start != 0) {
         return;
     }
-    data_0219dba4->start_tick = func_02092fc8();
+    data_0219dba4->start_tick = OS_GetTick();
 }

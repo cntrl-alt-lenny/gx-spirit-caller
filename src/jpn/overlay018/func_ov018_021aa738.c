@@ -1,4 +1,4 @@
-/* func_ov018_021aa738: read the active page index. For sel!=1, return the 3-bit
+/* Ov018_GetSpriteLanguage: read the active page index. For sel!=1, return the 3-bit
  * system page field (data_02104e6c bits 2:0); for sel==1, return the clamped
  * 0..2 sub-page from data_02103fcc+0x34.
  */
@@ -11,7 +11,7 @@ typedef struct {
 extern SysPage data_02104e6c;
 extern char data_02103fcc[];
 
-int func_ov018_021aa738(int sel) {
+int Ov018_GetSpriteLanguage(int sel) {
     if (sel != 1) {
         return data_02104e6c.lo3;
     }

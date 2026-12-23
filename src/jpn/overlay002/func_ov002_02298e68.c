@@ -1,10 +1,5 @@
-typedef unsigned int u32;
-typedef struct { u32 id:13; u32 side:1; u32 pad:8; u32 tag:8; u32 rest:2; } Card;
-extern char data_ov002_022cf08c[];
-typedef struct { u32 count; char pad[0x864]; } CountRow;
-extern CountRow data_ov002_022cf098[];
-typedef struct { char pad[0xd60]; int key; int pad2[2]; int player; int owner; } State;
-extern State data_ov002_022d008c;
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021c9d34(int arg0);
 extern int func_ov002_0226ea58(int a, int b);
 extern int func_ov002_021bbe70(int arg0);
@@ -16,28 +11,24 @@ extern int func_ov002_021bcca0(int self, int excludeKey);
 extern int func_ov002_02253600(int player, int arg1, int arg2);
 extern int func_ov002_02271988(int arg0, int arg1, int arg2);
 int func_ov002_02298e68(int player) {
-    int offset;
     unsigned int i;
     int id, accept;
 
-    Card *card;
+    Ov002CardWord *card;
     int opponent;
-    char *row;
     if (func_ov002_021c9d34(player) == 0) return 0;
-    offset = (player & 1) * 0x868;
     i = 0;
-    if (i < data_ov002_022cf098[player & 1].count) {
-        row = data_ov002_022cf08c + offset;
+    if (i < data_ov002_022cf08c.players[player & 1].handCount) {
         opponent = 1-player;
-        card = (Card *)(row + 0x120);
+        card = data_ov002_022cf08c.players[player & 1].hand;
         do {
             id = card->id;
-            if (func_ov002_0226ea58(player, card->tag * 2 + card->side) & 0x10) {
+            if (func_ov002_0226ea58(player, card->index * 2 + card->player) & 0x10) {
                 accept = 0;
                 switch (id) {
                 case 0x1386: case 0x1387: case 0x1388: case 0x16ec:
                 case 0x1b2e: case 0x1b2f: accept = 1; break;
-                case 0x147b: if (*(u32 *)(row + 0xc) == 1) accept = 1; break;
+                case 0x147b: if (data_ov002_022cf08c.players[player & 1].handCount == 1) accept = 1; break;
                 case 0x154b:
                     if (func_ov002_021bbe70(opponent) != 0 && func_ov002_021bca30(player, id, 1) >= 3) accept = 1;
                     else accept = 0;
@@ -63,12 +54,12 @@ int func_ov002_02298e68(int player) {
                     break;
                 }
                 if (accept != 0) {
-                    data_ov002_022d008c.player = player;
-                    data_ov002_022d008c.owner = player;
+                    data_ov002_022cf08c.selectionPlayer = player;
+                    data_ov002_022cf08c.selectedPlayer = player;
                     {
-                        Card *selected = (Card *)(row + 0x120);
-                        int key = selected[i].tag * 2 + selected[i].side;
-                        data_ov002_022d008c.key = key;
+                        Ov002CardWord *selected = data_ov002_022cf08c.players[player & 1].hand;
+                        int key = selected[i].index * 2 + selected[i].player;
+                        data_ov002_022cf08c.selectedCopy = key;
                     }
                     func_ov002_02271988(1, 0, 1);
                     return 1;
@@ -76,20 +67,7 @@ int func_ov002_02298e68(int player) {
             }
             card++;
             i++;
-        } while (i < *(u32 *)(row + 0xc));
+        } while (i < data_ov002_022cf08c.players[player & 1].handCount);
     }
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

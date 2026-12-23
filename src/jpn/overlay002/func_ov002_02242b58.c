@@ -1,9 +1,9 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 f0; u16 side:1; u16 rest:15; };
 struct State { char pad[0x5b8]; int state; };
-struct Scratch { char pad0[0xd44]; int d44; char pad1[0x28]; int d70, d74, d78; };
 extern struct State data_ov002_022ce1a8;
-extern struct Scratch data_ov002_022d008c;
+
 extern int func_ov002_022576f4(void *self);
 extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_02259274(int arg0, int arg1, int arg2);
@@ -22,7 +22,7 @@ int func_ov002_02242b58(struct Self *self) {
         return 0;
     case 1:
         if (func_ov002_0225930c() != 0) {
-            func_ov002_0223dbd0(self, data_ov002_022d008c.d70, data_ov002_022d008c.d74 + data_ov002_022d008c.d78);
+            func_ov002_0223dbd0(self, data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
             data_ov002_022ce1a8.state++;
             return 0;
         } else {
@@ -36,13 +36,13 @@ int func_ov002_02242b58(struct Self *self) {
         data_ov002_022ce1a8.state++;
         return 0;
     case 3:
-        if (data_ov002_022d008c.d44 == 0) return 1;
+        if (data_ov002_022cf08c.dialogResult == 0) return 1;
         func_ov002_02259274(self->side, self->f0, (int)func_ov002_0223fc8c);
         data_ov002_022ce1a8.state++;
         return 0;
     case 4:
         if (func_ov002_0225930c() != 0) {
-            func_ov002_0223dbd0(self, data_ov002_022d008c.d70, data_ov002_022d008c.d74 + data_ov002_022d008c.d78);
+            func_ov002_0223dbd0(self, data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
             return 1;
         } else {
             data_ov002_022ce1a8.state -= 2;

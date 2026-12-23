@@ -394,7 +394,7 @@ from:0x021ad6c8 kind:arm_call to:0x02000ef8 module:main
 from:0x021ad6dc kind:load to:0x021adb74 module:overlay(9)
 from:0x021ad6e0 kind:load to:0x021adb20 module:overlay(9)
 from:0x021ad6ec kind:load to:0x02103fcc module:main
-from:0x021ad6f0 kind:load to:0x021aa3c0 module:overlay(9)
+from:0x021ad6f0 kind:load to:0x021aa3c0 module:overlay(21)
 from:0x021ad744 kind:load to:0x021adbb4 module:overlay(9)
 from:0x021ad748 kind:load to:0x021adabc module:overlay(9)
 from:0x021ad75c kind:load to:0x021ad820 module:overlay(9)

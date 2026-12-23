@@ -1,9 +1,9 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Self { u16 id; u16 side:1; u16 rest:15; u16 pad; u16 f6; };
 struct State { char pad[0x5b8]; int state; };
-struct Command { char pad[0xd44]; int flag; char pad2[0x28]; int side; int slot; int extra; };
 extern struct State data_ov002_022ce288;
-extern struct Command data_ov002_022d016c;
+
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021ae484(int x);
@@ -27,25 +27,25 @@ int func_ov002_02243ae4(struct Self *self) {
         if (func_ov002_022577dc(self) == 0) return 1;
         if (other) {
             if (data_ov002_022cd744[self->side] == 1)
-                data_ov002_022d016c.flag = 1;
+                data_ov002_022cf16c.dialogResult = 1;
             else
                 func_ov002_021ae484(message);
         } else {
             func_ov002_021ae400(self->side, message);
-            data_ov002_022d016c.flag = 1;
+            data_ov002_022cf16c.dialogResult = 1;
         }
         data_ov002_022ce288.state++;
         return 0;
     case 1:
     case 4:
-        if (data_ov002_022d016c.flag == 0) return 1;
+        if (data_ov002_022cf16c.dialogResult == 0) return 1;
         func_ov002_0225935c(self->side, self->id, (int)func_ov002_0223fd74);
         data_ov002_022ce288.state++;
         return 0;
     case 2:
     case 5:
         if (func_ov002_022593f4() != 0) {
-            func_ov002_0223dcc0(self, data_ov002_022d016c.side, data_ov002_022d016c.slot + data_ov002_022d016c.extra);
+            func_ov002_0223dcc0(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
             if (func_ov002_02257878(self, func_ov002_0223fd74) == 0) return 1;
             if (limit <= (int)((unsigned)self->f6 << 16 >> 24)) return 1;
             data_ov002_022ce288.state = 3;
@@ -55,7 +55,7 @@ int func_ov002_02243ae4(struct Self *self) {
         return 0;
     case 3:
         if (data_ov002_022cd744[self->side] == 1) {
-            data_ov002_022d016c.flag = func_ov002_02257ab8((int)self, 1 - self->side) > (int)((unsigned)self->f6 << 16 >> 24);
+            data_ov002_022cf16c.dialogResult = func_ov002_02257ab8((int)self, 1 - self->side) > (int)((unsigned)self->f6 << 16 >> 24);
         } else {
             func_ov002_021ae484(next);
         }
@@ -64,5 +64,3 @@ int func_ov002_02243ae4(struct Self *self) {
     }
     return 0;
 }
-
-

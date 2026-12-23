@@ -3,12 +3,13 @@
  * global + helper.
  */
 
+#include <nitro/mi.h>
+
 extern char data_ov015_021b5c2c[];
-extern void Fill32(int value, void *dst, int len);
-extern void func_ov005_021aa3d0(void *self);
+extern void Ov005_ClearScrollBar(void *self);
 
 void func_ov015_021b225c(int *self) {
     Fill32(0, data_ov015_021b5c2c, 0xa4);
-    func_ov005_021aa3d0(self);
+    Ov005_ClearScrollBar(self);
     *self = 0;
 }

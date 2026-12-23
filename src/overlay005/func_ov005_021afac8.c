@@ -2,16 +2,16 @@ typedef struct { short a, b, c, d; } Entry;
 typedef struct { Entry entries[5]; } Table;
 typedef struct { int flag, value, count, mode, state; char pad[0x20]; Entry entries[5]; } State;
 extern Table data_ov005_021b158c;
-extern State data_ov005_021b1d4c;
-extern int func_ov005_021aa4b0(void *o);
-extern int func_ov005_021aaea8(void *o);
+extern State gOv005_ScrollBar;
+extern int Ov005_ClearScrollBar(void *o);
+extern int Ov005_GetScrollThumbPosition(void *o);
 int func_ov005_021afac8(int *p)
 {
-    State *s = &data_ov005_021b1d4c;
+    State *s = &gOv005_ScrollBar;
     Table table = data_ov005_021b158c;
     int i;
     if (p[8] > 6) {
-        func_ov005_021aa4b0(s);
+        Ov005_ClearScrollBar(s);
         s->flag = 0;
         for (i = 0; i < 5; i++) {
             s->entries[i].a = table.entries[i].a;
@@ -23,7 +23,7 @@ int func_ov005_021afac8(int *p)
         s->count = p[8] - 6;
         s->mode = 6;
         s->state = 0;
-        p[11] = func_ov005_021aaea8(s);
+        p[11] = Ov005_GetScrollThumbPosition(s);
     }
     return 1;
 }

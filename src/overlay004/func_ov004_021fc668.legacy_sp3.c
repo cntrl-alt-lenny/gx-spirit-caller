@@ -7,7 +7,7 @@
 extern const char data_ov004_0220b418[];    /* "DWCi_MOV_WH_StateInStartParentKeyShare failed\n" */
 
 /* WM_StartDataSharing */
-extern int func_020a037c(WMDataSharingInfo *info, u32 port, u32 aids, int size, BOOL doubled);
+extern int WM_StartDataSharing(WMDataSharingInfo *info, u32 port, u32 aids, int size, BOOL doubled);
 /* The exchange of packets has started: go on to what the mode asks for. */
 void func_ov004_021fc668(WMStartMPCallback *callback) {
     if (callback->errorCode != WM_RESULT_SUCCESS) {
@@ -31,7 +31,7 @@ void func_ov004_021fc668(WMStartMPCallback *callback) {
                 return;
             }
         } else if (data_ov004_02293c68->mode == WH_MODE_DATA_SHARE_PARENT) {
-            int result = func_020a037c(&data_ov004_02293c68->dataSharing, WH_DATA_PORT, WH_DATA_AIDS,
+            int result = WM_StartDataSharing(&data_ov004_02293c68->dataSharing, WH_DATA_PORT, WH_DATA_AIDS,
                                        WH_DATA_SIZE, 1);
 
             if (result != WM_RESULT_SUCCESS) {

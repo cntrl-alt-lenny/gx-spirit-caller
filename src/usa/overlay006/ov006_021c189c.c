@@ -2,7 +2,8 @@
  * clear obj[0x44], obj[0x48], set obj[0x70] = arg1, return 1.
  */
 
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
+#include <nitro/mi.h>
+
 extern char data_ov006_0225ca98[];
 
 int func_ov006_021c189c(void *obj, int arg1) {

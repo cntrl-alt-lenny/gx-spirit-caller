@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef struct { short left, top, right, bottom; } Rect;
 typedef struct {
     int unk0, scroll;
@@ -12,8 +14,7 @@ typedef struct {
     char pad74[0x18];
     int hit[6];
 } State;
-extern int func_0207ec28(void *arg);
-extern int func_ov005_021aa4d0(void *arg);
+extern int Ov005_UpdateScrollBar(void *arg);
 extern unsigned int func_02006194(void);
 extern void func_02006110(int *out_a, int *out_b);
 extern int func_ov010_021b2280(void *arg0, int index, int cell, char **dst, int *remaining);
@@ -23,9 +24,9 @@ int func_ov010_021b2630(State *p, void *arg1, char **dst) {
     int total;
     int i;
     Rect *r;
-    remaining = func_0207ec28(arg1);
+    remaining = NNS_G2dGetOamManagerOamCapacity(arg1);
     total = 0;
-    if (!p->disabled) func_ov005_021aa4d0(p);
+    if (!p->disabled) Ov005_UpdateScrollBar(p);
     if (p->active) p->dirty = 1;
     if (func_02006194()) {
         r = p->rect;

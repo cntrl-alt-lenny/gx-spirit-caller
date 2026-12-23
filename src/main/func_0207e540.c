@@ -1,7 +1,7 @@
-/* func_0207e540: minimal pass-through thunk to func_0207e54c. */
+/* func_0207e540: minimal pass-through thunk to GetUnpackedAnimBankImpl_. */
 
-extern void func_0207e54c(void *p);
+extern void GetUnpackedAnimBankImpl_(void *p);
 
 void func_0207e540(void *p) {
-    func_0207e54c(p);
+    GetUnpackedAnimBankImpl_(p);
 }

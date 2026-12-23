@@ -1,14 +1,7 @@
-/* func_ov009_021ad124: two-arg thunk — forwards r1 as r0 to func_0202bfd4.
- *
- * Takes two args, tail-calls `func_0202bfd4(arg2)`. The first arg
- * is discarded. Only one caller (func_ov009_021acf18), which
- * probably uses this as a stateless callback slot that the callee
- * expected to also receive context in r0.
- */
+#include "../game/ov009_core.h"
 
-extern int func_0202bfd4(int x);
+extern int func_0202bfd4(int card);         /* reads /bin/CARD_PwCost.bin */
 
-int func_ov009_021ad124(int a, int b) {
-    (void)a;
-    return func_0202bfd4(b);
+int Ov009_GetCardPrice(Keypad *keypad, int card) {
+    return func_0202bfd4(card);
 }

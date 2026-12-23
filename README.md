@@ -75,3 +75,4 @@ issue first for structural changes. Good starting points are in
 
 - [ds-decomp](https://github.com/AetiasHax/ds-decomp) — the dsd toolchain · [dqix](https://github.com/StanHash/dqix) — repo template · [objdiff](https://github.com/encounter/objdiff) — per-function diffing · [wibo](https://github.com/decompals/wibo) — Linux PE loader
 - Konami for the game. For educational and research purposes; we don't ship ROMs. Licensed under [MIT](LICENSE).
+- Some files contain text by others under its own terms: see [THIRD-PARTY.md](THIRD-PARTY.md).

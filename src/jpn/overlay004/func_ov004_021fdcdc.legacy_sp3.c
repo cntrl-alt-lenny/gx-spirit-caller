@@ -1,19 +1,19 @@
 #include "ov004_wifi.h"
+#include <nitro/os_lock.h>
 
 extern const char data_ov004_0220b250[];
 
-extern void func_020907d8(u16 lockId);
-extern int func_02097270(Archive *archive);
-extern int func_02097434(Archive *archive);
-extern void func_02097574(Archive *archive);
-extern int func_02097cd0(const char *name);
+extern int FS_UnloadArchiveTables(Archive *archive);
+extern int FS_UnloadArchive(Archive *archive);
+extern void FS_ReleaseArchiveName(Archive *archive);
+extern int FS_ChangeDir(const char *name);
 
 void func_ov004_021fdcdc(void) {
-    func_02097cd0(data_ov004_0220b250);
-    func_02097270(&data_ov004_02293a10->archive);
-    func_02097434(&data_ov004_02293a10->archive);
-    func_02097574(&data_ov004_02293a10->archive);
-    func_020907d8(data_ov004_02293a10->lockId);
+    FS_ChangeDir(data_ov004_0220b250);
+    FS_UnloadArchiveTables(&data_ov004_02293a10->archive);
+    FS_UnloadArchive(&data_ov004_02293a10->archive);
+    FS_ReleaseArchiveName(&data_ov004_02293a10->archive);
+    OS_ReleaseLockID(data_ov004_02293a10->lockId);
     data_ov004_02293a10->lockId = 0;
     func_ov004_021ff6cc((void **)data_ov004_02293a10);
     data_ov004_02293a10->tables = 0;

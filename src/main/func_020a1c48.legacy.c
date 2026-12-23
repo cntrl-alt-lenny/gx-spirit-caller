@@ -1,6 +1,6 @@
 /* The assembly helper returns the saved IRQ mask in r0. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int irq);
+#include <nitro/os_irq.h>
+
 extern int func_020a099c(unsigned int x);
 extern char *data_021a98fc;
 

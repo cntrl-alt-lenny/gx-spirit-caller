@@ -1,15 +1,11 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 id; u16 player:1; u16 row:5; u16 rest:10; u16 pad4:6; u16 value:9; u16 pad5:1; u16 pad6; u16 slots[2]; u16 key; u16 saved; };
 struct node { char pad[8]; u16 arr8[5]; u16 f18; };
 struct Node;
-struct Record { u32 card:13; u32 bit:1; u32 pad:8; u32 value:8; u32 pad2:2; };
 struct State { char pad[0x5a8]; int step; };
-struct Command { char pad[0xd44]; int mode; char pad2[0x28]; u32 player; int pad3; int index; };
 extern struct State data_ov002_022ce1a8;
-extern struct Command data_ov002_022d008c;
-extern char data_ov002_022cf08c[];
+
 extern int data_ov002_022cd664[];
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
@@ -23,7 +19,7 @@ extern int func_ov002_0225930c(void);
 extern void func_ov002_021ae558(int p, unsigned int b, unsigned int c);
 extern int func_ov002_021bc5e4(int arg0);
 extern int func_ov002_021b9a84(int unused0);
-extern void func_ov002_0227ab74(int a, struct Record *b, int c, int d, u32 e);
+extern void func_ov002_0227ab74(int a, Ov002CardWord *b, int c, int d, u32 e);
 extern int func_ov002_021c8390(int a, int b);
 extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_022391f4(struct Self *self, void *arg) {
@@ -43,9 +39,9 @@ int func_ov002_022391f4(struct Self *self, void *arg) {
   return 0x7e;
  case 0x7e:
   if (func_ov002_0225930c() != 0) {
-   struct Record *entry = (struct Record *)(data_ov002_022cf08c + (data_ov002_022d008c.player & 1) * 0x868 + 0x120);
-   self->key = entry[data_ov002_022d008c.index].value * 2 + entry[data_ov002_022d008c.index].bit;
-   if (data_ov002_022cd664[self->player] == 1) data_ov002_022d008c.mode = 0;
+   Ov002CardWord *entry = data_ov002_022cf08c.players[data_ov002_022cf08c.selectedPlayer & 1].hand;
+   self->key = entry[data_ov002_022cf08c.selectedIndex].index * 2 + entry[data_ov002_022cf08c.selectedIndex].player;
+   if (data_ov002_022cd664[self->player] == 1) data_ov002_022cf08c.dialogResult = 0;
    else func_ov002_021ae558(0xf7,self->key,1);
    return 0x7d;
   }
@@ -55,7 +51,7 @@ int func_ov002_022391f4(struct Self *self, void *arg) {
   self->saved = func_ov002_021bc5e4(player);
   flags = 0;
   if (player != self->player) flags = 0x10;
-  func_ov002_0227ab74(player,(struct Record *)func_ov002_021b9a84(self->key),1,data_ov002_022d008c.mode,(u16)flags | ((u32)self->id << 16));
+  func_ov002_0227ab74(player,(Ov002CardWord *)func_ov002_021b9a84(self->key),1,data_ov002_022cf08c.dialogResult,(u16)flags | ((u32)self->id << 16));
   return 0x7c;
  }
  case 0x7c: {
@@ -69,4 +65,3 @@ int func_ov002_022391f4(struct Self *self, void *arg) {
  }
  return 0;
 }
-

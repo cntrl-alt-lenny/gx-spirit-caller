@@ -18,8 +18,8 @@ extern int data_0219cf88;
 extern Entry data_0219d2a8[];
 extern short data_020c3104[];
 extern int func_020385a8(anim_020385f8_t *a);
-extern void func_02088180(struct Obj *o, int base);
-extern void func_02088144(T_0208822c *p, int index, int a1);
+extern void NNS_SndStrmSetVolume(struct Obj *o, int base);
+extern void NNS_SndStrmSetChannelPan(T_0208822c *p, int index, int a1);
 void func_0203acf4(void) {
     int i;
     Entry *p = data_0219d2a8;
@@ -41,19 +41,19 @@ void func_0203acf4(void) {
             v = (((p->volume * 0x40a0) >> 14) * (((p->f94.current >> 8) * 0x40a0) >> 14)) >> 7;
             v = (v * (((p->f88.current >> 8) * 0x40a0) >> 14)) >> 7;
             if (v > 127) v = 127;
-            func_02088180((struct Obj *)p->obj, data_020c3104[v]);
+            NNS_SndStrmSetVolume((struct Obj *)p->obj, data_020c3104[v]);
         }
         if (func_020385a8(&p->fa0)) {
             v = p->fa0.current >> 8;
             if (p->sound->type == 2) {
                 if (v >= 64) {
-                    func_02088144((T_0208822c *)p->obj, 0, (v - 64) << 1);
-                    func_02088144((T_0208822c *)p->obj, 1, 127);
+                    NNS_SndStrmSetChannelPan((T_0208822c *)p->obj, 0, (v - 64) << 1);
+                    NNS_SndStrmSetChannelPan((T_0208822c *)p->obj, 1, 127);
                 } else {
-                    func_02088144((T_0208822c *)p->obj, 0, 0);
-                    func_02088144((T_0208822c *)p->obj, 1, v << 1);
+                    NNS_SndStrmSetChannelPan((T_0208822c *)p->obj, 0, 0);
+                    NNS_SndStrmSetChannelPan((T_0208822c *)p->obj, 1, v << 1);
                 }
-            } else func_02088144((T_0208822c *)p->obj, 0, v);
+            } else NNS_SndStrmSetChannelPan((T_0208822c *)p->obj, 0, v);
         }
     }
 }

@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct node_02031f9c {
     struct node_02031f9c *next;
     char pad4[8];
@@ -16,7 +18,6 @@ typedef struct {
 } Packet;
 extern void func_02031f48(list_02031f9c_t *l);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-extern void func_02094500(void *dst, int value, unsigned int size);
 unsigned int func_0203215c(list_02031f9c_t *l, unsigned char *dst, unsigned int capacity) {
     unsigned int used;
     int aligned;
@@ -47,7 +48,7 @@ unsigned int func_0203215c(list_02031f9c_t *l, unsigned char *dst, unsigned int 
                 used += size;
                 if (size < aligned) {
                     int padding = aligned - size;
-                    func_02094500(dst + used, 0, padding);
+                    MI_CpuFill8(dst + used, 0, padding);
                     used += padding;
                 }
             }

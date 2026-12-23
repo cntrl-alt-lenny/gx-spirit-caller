@@ -2,7 +2,7 @@
  * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
  * against config/eur/arm9/relocs.txt for every relocated word (2/5
  * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_0207ed94.s (opaque .word literal load)
+ * Reader: NNS_G2dApplyOamManagerToHW.s (opaque .word literal load)
  */
 
 unsigned int data_02102198[5] = {

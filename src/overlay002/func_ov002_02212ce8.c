@@ -1,6 +1,7 @@
+#include "game/ov002_duel.h"
+
 struct Node;
-struct Slot { unsigned int id : 13; };
-extern char data_ov002_022cf16c[];
+
 extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 extern void func_ov002_021d6714(int arg0, int arg1, int arg2);
@@ -14,7 +15,7 @@ int func_ov002_02212ce8(struct Node *self) {
         int slot = hi & 0xff;
         if (func_ov002_0225764c((int)self, side, slot)) {
             func_ov002_021d6714(side, slot, 1);
-            func_ov002_021df708(side, ((struct Slot *)(data_ov002_022cf16c + (side & 1) * 0x868 + slot * 20 + 0x30))->id);
+            func_ov002_021df708(side, data_ov002_022cf16c.players[side & 1].slots[slot].card.id);
             func_ov002_021e2b1c(30);
             func_ov002_021d6714(side, slot, 0);
         }

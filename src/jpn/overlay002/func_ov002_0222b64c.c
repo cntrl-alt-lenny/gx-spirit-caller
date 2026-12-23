@@ -1,15 +1,13 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct Card {
  u16 id; u16 side:1; u16 unused2:13; u16 flipped:1; u16 unused3:1;
  u16 unused4:5; u16 active:1; u16 unused5:10;
  u16 pad[9]; u16 effect; u16 owner:1; u16 unused6:15;
 } Card;
 struct State { char pad[0x5a8]; int phase; int count; };
-struct PlayerCount { int count; char pad[0x864]; };
-struct Player { char pad[0x120]; char cards[0x748]; };
 extern struct State data_ov002_022ce1a8;
-extern struct PlayerCount data_ov002_022cf098[];
-extern struct Player data_ov002_022cf08c[];
+
 extern int func_ov002_021c22cc(int player, int index);
 extern void func_ov002_021d7b2c(void *a, void *b, void *c);
 extern int func_ov002_021dec2c(int a, int b);
@@ -28,14 +26,14 @@ int func_ov002_0222b64c(Card *self) {
   return 0x7f;
  case 0x7f:
   player=self->side;
-  if(data_ov002_022cf098[player & 1].count==0) return 0x7e;
-  func_ov002_021d7b2c(player,data_ov002_022cf08c[player & 1].cards,0);
+  if(data_ov002_022cf08c.players[player & 1].handCount==0) return 0x7e;
+  func_ov002_021d7b2c(player,data_ov002_022cf08c.players[player & 1].hand,0);
   data_ov002_022ce1a8.count++;
   return 0x7f;
  case 0x7e:
   player=1-self->side;
-  if(data_ov002_022cf098[player & 1].count==0) return 0x7d;
-  func_ov002_021d7b2c(player,data_ov002_022cf08c[player & 1].cards,0);
+  if(data_ov002_022cf08c.players[player & 1].handCount==0) return 0x7d;
+  func_ov002_021d7b2c(player,data_ov002_022cf08c.players[player & 1].hand,0);
   data_ov002_022ce1a8.count++;
   return 0x7e;
  case 0x7d:

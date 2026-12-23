@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct SlotId { u32 id:13; u32 flag13:1; u32 pad:8; u32 val8:8; u32 pad30:2; };
 struct State { u16 pad; u16 player:1; u16 rest:15; };
 extern int func_ov002_021c2eac(int player, int id);
@@ -7,7 +7,7 @@ extern int func_0202e2c8(int unused0);
 extern void func_ov002_021d479c(u16 a0, u16 a1, u16 a2, u16 a3);
 extern int func_ov002_021e278c(int arg0, int arg1);
 struct PlayerData { u32 value; char rest[0x864]; };
-extern struct PlayerData data_ov002_022cf178[];
+
 int func_ov002_021d8010(struct State *self, u32 player, struct SlotId *slot) {
     u32 value;
     u32 other;
@@ -22,7 +22,7 @@ int func_ov002_021d8010(struct State *self, u32 player, struct SlotId *slot) {
         other = 1-player;
         different = self->player == other ? 0 : 1;
         flag = other & 1;
-        value = data_ov002_022cf178[flag].value;
+        value = data_ov002_022cf16c.players[flag].handCount;
         kind = func_0202e2c8(slot->id) ? 0xc : 0xb;
         composite = slot->flag13 + (slot->val8 << 1);
         p1 = (u16)(((composite << 22) >> 16) | ((player & 1) | 0x1c));
@@ -34,4 +34,3 @@ int func_ov002_021d8010(struct State *self, u32 player, struct SlotId *slot) {
     }
     return 0;
 }
-

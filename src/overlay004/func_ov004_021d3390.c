@@ -1,4 +1,6 @@
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
 
 typedef struct Obj {
     void *resource;
@@ -19,10 +21,6 @@ extern void *func_02006c0c(void *, int, int);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
 extern void Task_Invoke(void *p);
-extern int func_0208e014(void);
-extern void *func_0208dd9c(void);
-extern void func_02094550(int *src, int *dst, unsigned int count);
-extern void func_02094504(int value, void *dest, unsigned int count);
 static inline void layers(volatile u32 *reg, u32 mask) {
     u32 bits = (*reg & 0x1f00) >> 8;
     *reg = (*reg & ~0x1f00) | ((bits | mask) << 8);
@@ -47,11 +45,11 @@ void func_ov004_021d3390(void) {
     a.size = 0;
     func_0201e5b8(&a);
     Task_Invoke(a.resource);
-    func_02094550(resource,(int *)func_0208e014(),0x600);
+    MIi_CpuCopyFast(resource,(int *)G2_GetBG3ScrPtr(),0x600);
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
     *(volatile u32 *)0x0400101c = 0;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x604;
-    func_02094504(0,func_0208dd9c(),0x40);
+    MIi_CpuClearFast(0,G2S_GetBG3CharPtr(),0x40);
     resource = func_02006c0c(data_ov004_02209e88,4,0);
     func_0201d47c(&b);
     b.resource = resource;

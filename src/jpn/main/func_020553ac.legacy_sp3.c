@@ -1,10 +1,11 @@
 #include <nitro/types.h>
+#include <runtime/string_compare.h>
+
 extern char data_020ffb30[], data_020ffb60[], data_020ffb6c[], data_020ffb98[], data_020ffbb0[], data_020ffbc8[], data_020ffbd4[], data_020ffbe4[];
 extern void func_02057fc4(void *a0, void *a1, int unused2);
 extern int func_02057ffc(void *ctx, void *buf, char *s);
 extern int func_0205ff4c(void *p, char *msg);
 extern void func_0206043c(char *dst, char *src, int n);
-extern int func_020aae4c(const u8 *a, const u8 *b);
 typedef struct State {
     char pad0[0x108];
     int busy;
@@ -51,7 +52,7 @@ int func_020553ac(State **self, int mode, char *first, char *second) {
             if (*p == '\\') *p = '/';
         } while (*++p);
     }
-    if (mode == state->mode && func_020aae4c((u8 *)a, (u8 *)state->first) == 0 && func_020aae4c((u8 *)b, (u8 *)state->second) == 0) return 0;
+    if (mode == state->mode && strcmp((u8 *)a, (u8 *)state->first) == 0 && strcmp((u8 *)b, (u8 *)state->second) == 0) return 0;
     state->mode = mode;
     func_0206043c(state->first, a, 0x100);
     func_0206043c(state->second, b, 0x100);

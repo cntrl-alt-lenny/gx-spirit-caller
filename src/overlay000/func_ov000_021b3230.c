@@ -1,4 +1,5 @@
 #include <nitro/types.h>
+#include <nitro/os_format.h>
 
 struct OffsetTable {
     unsigned int *offsets;
@@ -12,7 +13,6 @@ extern const s8 data_ov000_021c73c8[];
 extern struct OffsetTable data_ov000_021c9d58;
 
 extern void func_ov000_021b31f4(void);
-extern s32 OS_SPrintf(s8 *buffer, const s8 *format, ...);
 extern void *func_02006c0c(const s8 *path, int alignment, int flags);
 extern int func_02006b10(void *arg);
 

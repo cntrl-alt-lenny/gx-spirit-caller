@@ -1,5 +1,5 @@
 /* func_ov002_0229cca8: family be365725 sibling of 0229cc78 — same
- * shape, second helper func_020aae1c.
+ * shape, second helper strcat.
  *
  *     push  {r4, lr}
  *     mov   r2, #0x20000
@@ -12,15 +12,16 @@
  *     mov   r1, r0
  *  .L:
  *     mov   r0, r4
- *     bl    func_020aae1c
+ *     bl    strcat
  *     pop   {r4, pc}
  */
 
+#include <runtime/string.h>
+
 extern int func_0202b778(unsigned int v);
-extern void func_020aae1c(void *self, int x);
 
 void func_ov002_0229cca8(void *self, unsigned int arg1) {
     int x = arg1;
     if (!(arg1 & 0xfffe0000)) x = func_0202b778(arg1);
-    func_020aae1c(self, x);
+    strcat(self, x);
 }

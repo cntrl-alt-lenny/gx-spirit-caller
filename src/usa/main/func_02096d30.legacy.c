@@ -17,7 +17,7 @@ typedef struct {
     int skip;
 } Self;
 typedef struct { void *ctx; char *addr; } Req;
-extern int func_02096fb4(void *param0, int param1, int param2);
+extern int FSi_ReadTable(void *param0, int param1, int param2);
 int func_02096d30(Self *self) {
     Rec *rec = self->rec;
     Req req;
@@ -26,20 +26,20 @@ int func_02096d30(Self *self) {
     int result;
     req.ctx = self->ctx;
     req.addr = self->addr;
-    result = func_02096fb4(&req, (int)&header, 1);
+    result = FSi_ReadTable(&req, (int)&header, 1);
     if (result != 0) return result;
     rec->length = header & 0x7f;
     rec->flag = (header >> 7) & 1;
     if (rec->length == 0) return 1;
     if (self->skip == 0) {
-        result = func_02096fb4(&req, (int)rec->text, rec->length);
+        result = FSi_ReadTable(&req, (int)rec->text, rec->length);
         if (result != 0) return result;
         rec->text[rec->length] = 0;
     } else {
         req.addr += rec->length;
     }
     if (rec->flag != 0) {
-        result = func_02096fb4(&req, (int)&index, 2);
+        result = FSi_ReadTable(&req, (int)&index, 2);
         if (result != 0) return result;
         rec->ctx = self->ctx;
         *(unsigned short *)&rec->index = index & 0xfff;

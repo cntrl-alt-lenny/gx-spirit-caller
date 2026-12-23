@@ -1,0 +1,423 @@
+/* game/scene2d.h: what the 2D scenes share: registers, sprites, backgrounds, texts, the saved game,
+ * and the functions of main for them. Overlays 9 (passwords), 13 (Duel Academy), 14 (character
+ * creation), 18 (title), 21 (credits), 22 (game over) and 23 (the player's name) use it, and
+ * through pda_screen.h also 17 (closet) and 19 (list of duelists).
+ *
+ * The functions without a name have a note beside them that says what they do. */
+#ifndef GAME_SCENE2D_H_
+#define GAME_SCENE2D_H_
+
+#include "types.h"
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <nnsys/fnd.h>
+#include <nnsys/g2d.h>
+#include <nnsys/g2d_load.h>
+#include <runtime/stdio.h>
+#include <runtime/string.h>
+
+/* Registers. REG_DB_ is the sub engine. */
+#define REG_DISPCNT (*(volatile u32 *)0x04000000)
+#define REG_BG0CNT (*(volatile u16 *)0x04000008)
+#define REG_BG1CNT (*(volatile u16 *)0x0400000a)
+#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
+#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
+#define REG_BG0OFS (*(volatile u32 *)0x04000010)
+#define REG_BG1OFS (*(volatile u32 *)0x04000014)
+#define REG_BG2OFS (*(volatile u32 *)0x04000018)
+#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
+#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
+#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
+#define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
+#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
+#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
+#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
+#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
+#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
+#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
+#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
+
+#define PLANES_MASK 0x1f00                  /* of DISPCNT */
+#define PLANES(planes) ((planes) << 8)
+enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 16 };
+
+#define SPRITE_MAPPING_MASK 0x300010        /* of DISPCNT */
+#define SPRITE_MAPPING_1D_128K 0x200010
+#define DISPLAY_ON 0x10000                  /* of DISPCNT */
+
+#define LCD_SWAP 0x8000                     /* of POWCNT1: the main engine has the upper screen */
+
+/* BGCNT: where the tiles (steps of 0x4000) and the map (steps of 0x800) of a layer are. */
+#define BGCNT_PRIORITY 3
+#define BGCNT_KEEP 0x43                     /* the priority and the mosaic bit */
+#define BG_TILES(n) ((n) << 2)
+#define BG_MAP(n) ((n) << 8)
+#define BG_256_COLOURS 0x80
+#define BG_SLOT_PLUS_2 0x2000               /* extended palette slot 2 or 3 for BG0 and BG1 */
+#define BG_WIDTH_512 0x4000
+#define BG_HEIGHT_512 0x8000
+
+/* The scroll register of a layer, from a number of pixels. */
+#define SCROLL_X(x) ((x) & 0x1ff)
+#define SCROLL_Y(y) (((y) << 16) & 0x01ff0000)
+
+/* Memory */
+enum {
+    VRAM_A = 1, VRAM_B = 2, VRAM_C = 4, VRAM_D = 8, VRAM_E = 0x10, VRAM_F = 0x20, VRAM_G = 0x40,
+    VRAM_H = 0x80, VRAM_I = 0x100,
+    VRAM_ALL_BANKS = 0x1ff
+};
+#define ALL_VRAM ((void *)0x06800000)
+#define ALL_VRAM_SIZE 0xa4000
+#define SUB_OBJ_TILES 0x06600000
+
+#define MAIN_OAM ((void *)0x07000000)
+#define SUB_OAM ((void *)0x07000400)
+#define OAM_SIZE 0x400
+/* Two values that fill a whole table: every sprite is below the screen, or off. */
+#define OAM_HIDDEN 0xc0
+#define ATTR0_HIDDEN 0x200
+
+#define PALETTE_SIZE 0x20                   /* 16 colours */
+#define PALETTES_SIZE 0x400                 /* all of one engine */
+#define EXTENDED_PALETTE_SIZE 0x200
+#define BG_PALETTE(n) ((u16 *)(0x05000000 + (n) * PALETTE_SIZE))
+#define OBJ_PALETTE(n) ((u16 *)(0x05000200 + (n) * PALETTE_SIZE))
+#define DB_BG_PALETTE(n) ((u16 *)(0x05000400 + (n) * PALETTE_SIZE))
+#define DB_OBJ_PALETTE(n) ((u16 *)(0x05000600 + (n) * PALETTE_SIZE))
+
+/* A tile map has 32 columns of 16-bit entries: the tile and its palette. */
+#define MAP_COLUMNS 32
+#define MAP_AT(x, y) ((y) * MAP_COLUMNS + (x))
+#define MAP_PALETTE(n) ((n) << 12)
+#define MAP_SIZE 0x800
+#define TILE_SIZE 0x20
+
+/* Positions, speeds and times have 12 fraction bits. */
+#define FX(n) ((n) << 12)
+#define ONE_FRAME FX(1)
+#define FRAMES(n) FX(n)
+
+/* A step of a scene runs once a frame and returns 1 when it is finished. */
+typedef int (*SceneStep)(void);
+typedef struct {
+    int step;
+    int unk4;                       /* 0 at the start of each step */
+} SceneState;
+
+/* The state that all scenes share; func_02006394 clears it in one call. */
+typedef struct {
+    char pad000[0x24];
+    int creditsByPassword;          /* the password scene started the credits, they return to it */
+    char pad028[8];
+    int extraFrames;                /* 0x30: to catch up after a slow frame */
+    int version;                    /* of the game; 0 is the Japanese one */
+    int frame;                      /* 0x38: counts all the time */
+    int result;                     /* of a scene: what the next one has to know */
+    int choice;                     /* 0x40: more of the same */
+    char pad044[4];
+    int goalDuelist;                /* 0x48: the map takes the player there */
+    char pad04c[0xb20];
+    int step;                       /* 0xb6c: of the scene that runs */
+    char padb70[0x300];
+} SharedState;                      /* 0xe70 bytes */
+extern SharedState data_021040ac;
+
+/* The keys. */
+typedef struct {
+    char pad00[0x52];
+    u16 held, pressed, repeated;
+} Keys;
+extern Keys data_02104bac;
+enum {
+    KEY_A = 0x1, KEY_B = 0x2, KEY_START = 0x8, KEY_RIGHT = 0x10, KEY_LEFT = 0x20, KEY_UP = 0x40,
+    KEY_DOWN = 0x80, KEY_R = 0x100, KEY_L = 0x200, KEY_Y = 0x800
+};
+
+/* The saved game; only what these scenes use. Texts are saved with their language. */
+typedef struct {
+    u16 level;                      /* shown from 1, saved from 0 */
+    u16 rest;                       /* not 0: the spirit cannot be chosen */
+    int points;
+} SavedSpirit;
+typedef struct {
+    u32 playTime;                   /* frames */
+    u32 language : 3, : 29;
+    char pad008[0x920];
+    u32 chapter, part;              /* 0x928: of the story */
+    char pad930[0x10c];
+    u8 nameLanguage : 3, : 5;       /* 0xa3c */
+    char name[0x15];
+    u16 level;                      /* 0xa52: "School Lv." */
+    u32 experience;
+    u16 wifiLevel;
+    u16 padA5a;
+    u32 wifiExperience;
+    u32 points;                     /* "DP" */
+    u32 looks;                      /* 0xa64: LOOKS_... */
+    union {                         /* one bit for each kind the player has, the same below */
+        struct {
+            u32 clothes : 16, disks : 16;
+        };
+        u32 clothesAndDisks;
+    };
+    u32 titles[2];                  /* 0xa6c */
+    union {
+        u32 spirits : 16;
+        u32 anySpirit;
+    };
+    int newTitle;                   /* a title came since the last visit to the closet */
+    u32 unkA7c : 10, wins : 10, losses : 8, draws : 4;  /* added to those of the duelists */
+    SavedSpirit spiritStates[16];   /* 0xa80: spirit 1 is the first one */
+    u8 deckNameLanguage;            /* 0xb00 */
+    char deckName[1];
+} Save;
+extern Save data_02104f4c;
+
+extern void PlayerTitle_Unlock(int title);      /* sets its bit in Save.titles */
+extern char *GetSystemWork(void);               /* the work of the game system, 0x92c bytes */
+
+/* Save.looks: hair, face, clothes, disk and title count from 1; spirit 0 is none. */
+#define LOOKS_HAIR 0x1f
+#define LOOKS_FACE 0x3e0
+#define LOOKS_CLOTHES 0x7c00
+#define LOOKS_DISK 0xf8000
+#define LOOKS_SPIRIT 0x1f00000
+#define LOOKS_TITLE 0x7e000000
+enum {
+    LOOKS_FACE_SHIFT = 5,
+    LOOKS_CLOTHES_SHIFT = 10,
+    LOOKS_DISK_SHIFT = 15,
+    LOOKS_SPIRIT_SHIFT = 20,
+    LOOKS_TITLE_SHIFT = 25
+};
+
+enum {
+    LANGUAGE_JAPANESE, LANGUAGE_ENGLISH, LANGUAGE_GERMAN, LANGUAGE_FRENCH, LANGUAGE_ITALIAN,
+    LANGUAGE_SPANISH, LANGUAGES
+};
+
+extern struct {
+    char pad00[0x1c];
+    int heap;
+} data_02104f1c;
+
+/* Memory and files. In spite of their names Task_Invoke and Task_InvokeLocked are part of the
+ * allocator: they free. */
+extern void func_02093820(void);                /* waits a moment */
+extern void Task_Invoke(void *block);
+extern void Task_InvokeLocked(void *block);
+extern void *func_02006c0c(const char *path, int align, int flags); /* loads a file */
+extern void func_02006918(void);                /* cleans up after a scene */
+
+typedef struct {
+    const void *functions;
+    int heap;
+    int alignment;
+    int unk0c;
+} Allocator;
+
+/* Sound */
+extern int func_02037208(int sound, int b, int c, int d);   /* plays a sound effect */
+#define PLAY_SOUND(sound) func_02037208(sound, -1, 0, 1)
+/* Sound effects: 49 + the number of the archive of that name in sound_data.sdat. */
+enum { SOUND_CURSOR = 0x38, SOUND_DECIDE = 0x3a, SOUND_RETURN = 0x42, SOUND_UNABLE = 0x43 };
+extern int func_020373cc(int music, int b, int c, int d);   /* starts music */
+extern int func_02036590(u32 group, int frames);            /* fades a group of sounds out */
+#define SOUND_GROUP(n) (0x8f00000 + (n))
+
+/* Touch screen */
+extern void func_02005ee0(void);                /* starts reading it */
+extern void func_02006110(int *x, int *y);      /* the touched point */
+extern void func_02006148(int *x, int *y);      /* where it was let go */
+extern u32 func_02006194(void);                 /* touched now */
+extern int func_020061ac(void);                 /* the same; the others may be a frame late */
+extern u32 func_02006164(void);                 /* touched since the last frame */
+extern u32 func_0200617c(void);                 /* let go since the last frame */
+
+/* An engine is 1 (main) or 2 (sub). */
+enum { ENGINE_MAIN = 1, ENGINE_SUB = 2 };
+
+/* Layers */
+enum {
+    LAYER_BG0, LAYER_BG1, LAYER_BG2, LAYER_BG3, LAYER_OBJ,
+    LAYER_DB_BG0, LAYER_DB_BG1, LAYER_DB_BG2, LAYER_DB_BG3, LAYER_DB_OBJ
+};
+
+/* A background to load. */
+typedef struct {
+    void *file;
+    int unk04;
+    int map;                        /* 0: that of the layer; -1: none */
+    int tileOffset;                 /* in the memory of the layer */
+    short paletteOffset;            /* -1: no palette */
+    u16 unk12;
+    u16 layer : 4;
+    u16 useExtendedPalette : 1;
+    u16 : 11;
+    u16 : 14;
+    u16 useArea : 1;                /* only the part of the map given below */
+    u16 keepTiles : 1;              /* they are there already */
+    u32 x : 7;                      /* tiles */
+    u32 y : 7;
+    u32 extendedSlot : 3;
+    u32 : 15;
+    u32 width : 8;                  /* 32, set by func_0201d47c */
+    u32 height : 8;
+    u32 : 16;
+    int unk20;
+    u16 left : 8;
+    u16 top : 8;
+    u16 right : 8;
+    u16 bottom : 8;
+} BackgroundLoad;                   /* 0x28 bytes */
+extern int func_0201d47c(BackgroundLoad *load);             /* clears a request */
+extern int func_0201e5b8(BackgroundLoad *load);             /* does what it says */
+extern void func_0201d5c0(int layer, int mapping);  /* the sprite mapping of LAYER_OBJ or DB_OBJ */
+
+/* Where the tiles and the map of a layer are, by its registers: G2_GetBG0CharPtr and its kind, in
+ * <nitro/g2.h>. */
+
+/* A sprite as the hardware wants it; the size to copy is SPRITE_SIZE. */
+typedef struct {
+    u32 attr01;                     /* attributes 0 and 1 */
+    u16 attr2;
+    u16 affine;
+} Sprite;
+#define SPRITE_SIZE 6
+#define ATTR01_X(x) (((x) & 0x1ff) << 16)
+#define ATTR01_Y(y) ((y) & 0xff)
+#define ATTR01_MODE_MASK 0xc00      /* 0 is an ordinary sprite */
+#define ATTR01_16X16 0x40000000
+#define ATTR01_32X8 0x40004000
+#define ATTR01_32X16 0x80004000
+#define ATTR01_64X32 0xc0004000
+#define ATTR01_64X64 0xc0000000
+#define ATTR01_32X64 0xc0008000
+#define ATTR01_FLIP_Y 0x20000000
+#define ATTR2_PRIORITY(n) ((n) << 10)
+#define ATTR2_PALETTE_MASK 0xf000
+#define ATTR2_PALETTE(n) ((n) << 12)
+
+/* Hands out sprite numbers while a frame is being built. */
+typedef struct {
+    int screen;
+    u16 first, last, next;
+    u16 firstAffine, lastAffine, nextAffine;
+    u16 id;
+    int copyWhole;
+    int unk18;
+} SpriteManager;                    /* 0x1c bytes */
+
+typedef struct {
+    SpriteManager manager;
+    Sprite sprites[128];
+} SpriteList;                       /* 0x41c bytes */
+extern int func_0207f138(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
+
+/* Plays the frames of an animation. */
+typedef struct {
+    void *frame;
+    int backwards;
+    int active;
+    int time;
+    int speed;
+    int mode;
+    void *sequence;
+    int callback[4];
+} AnimationControl;                 /* 0x2c bytes */
+
+typedef struct {
+    AnimationControl control;
+    int cell;                       /* 0x2c: the one to draw now, 8 bytes in the cell bank */
+    void *cellBank;
+    int unk34[4];
+    short x, y;                     /* 0x44 */
+    int unk48[3];
+} CellAnimation;                    /* 0x54 bytes */
+#define CELL_SIZE 8
+
+typedef struct AnimationBank AnimationBank;
+typedef int CellBank;
+
+/* Animations with the functions of the sprite library. */
+enum { VRAM_2D_MAIN = 1, VRAM_2D_SUB = 2 };                 /* where a picture or palette goes */
+extern void *func_0201edac(void **picture, char *path);     /* loads an ncgr file */
+extern void *func_0201ede4(void **colours, char *path);     /* loads an nclr file */
+extern void *func_0201ed74(AnimationBank **bank, char *path);   /* loads an nanr file */
+extern void *func_0201ed3c(CellBank **bank, char *path);        /* loads an ncer file */
+extern void NNS_G2dInitAnimCtrl(AnimationControl *control); /* initialises */
+extern int NNS_G2dMakeCellToOams(Sprite *out, u16 count, int cell, void *matrix, int *position,
+    u16 affine, int doubleSize);
+
+/* The other way: whole sprite sets, and one list of sprites for each engine. */
+typedef struct {
+    char *ncer, *nanr, *ncgr, *nclr;
+} SpriteFiles;
+extern void func_02005bfc(int engines);                     /* lists of sprites for the engines */
+extern int func_02005c60(int engine);                       /* frees the list */
+extern void func_02005e20(int engine);                      /* sends the list to the hardware */
+extern void func_02005ca0(int engine);                      /* empties the list */
+extern Sprite *func_02005dac(int engine, int order);        /* a new sprite in the list */
+extern void func_0201e7e0(void);                            /* before the next function */
+/* Loads a sprite set: pictures and colours to video memory, and one CellAnimation for each
+ * animation. Without paletteSize the colours stay away. */
+extern void func_0201ef90(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
+    int pictureOffset, int paletteOffset, int engine, SpriteFiles *files, int extendedPalette,
+    int paletteSize, void **loaded);
+/* Frees what that function loaded. */
+extern void func_0201ef3c(AnimationBank *animations, CellAnimation **sprites, void **loaded);
+extern void func_0201e7ec(CellAnimation *sprite, int active);
+extern void func_0201e800(CellAnimation *sprite, u16 frame);        /* goes to a frame */
+/* Adds the sprites of a cell to the list of an engine. */
+extern void *func_0201e964(int engine, int cell, int *position, int affine, int doubleSize,
+    void *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode,
+    int mosaic);
+
+/* Texts. A text is drawn into tiles, and the map of the layer shows them. */
+typedef struct {
+    u32 width, height;              /* tiles */
+    int x, y;                       /* pixels: where the last text ended */
+    char pad10[0x24];
+} TextState;                        /* 0x34 bytes */
+extern TextState data_02102c90;
+extern void func_02001a34(int fonts);           /* loads fonts, one bit for each */
+extern void func_02001ba4(void);                /* frees them */
+extern void func_02001bc8(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
+extern void func_02001c98(u32 colour, u32 shadow);
+extern void func_02001d0c(TextState *text, int width, int height);  /* starts an area of tiles */
+extern void func_02001d68(int language);        /* 0 for Japanese letters */
+extern void func_02001e40(TextState *text, int *x, int *y);         /* where the text ended */
+/* Writes the map for a text: its tiles in order, from the given one. */
+extern void func_02001e94(TextState *text, u16 *map, int firstTile, int palette);
+extern int func_020054a4(char *string, int size);                   /* the width in pixels */
+/* Both draw a text; the second one adds a shadow. */
+extern void func_02004f58(TextState *text, char *string, char *tiles, int x, int y, int size);
+extern void func_02005088(TextState *text, char *string, char *tiles, int x, int y, int size);
+extern u16 data_020b4728[16];                   /* a palette for texts: sixteen greys */
+
+extern int func_0202adf8(int *gameText);        /* gives the texts of the game a place to live */
+extern void func_0202c070(int language);        /* loads the texts of the game */
+extern void func_0202c1ac(void);                /* frees them */
+extern char *func_0202c0c0(int id);             /* a text of the game */
+extern void func_0202ae1c(int language);        /* loads the names of the cards and more */
+extern void func_0202af40(void);                /* frees them */
+
+/* Screens and video memory */
+extern void func_02005800(void (*callback)(void));  /* called at each vertical blank */
+extern void func_020058b4(void);                /* no longer */
+extern void func_0200592c(void);                /* resets the video memory and the scrolling */
+/* Here and for G2x_SetBlendAlpha_, reg is &REG_BLDCNT or &REG_DB_BLDCNT. Fades some layers, -16
+ * (black) to 16 (white). */
+extern void func_0208e2f4(volatile u16 *reg, int planes, int brightness);
+extern int func_0208cc90(void);                 /* undoes GX_SetBankForLCDC */
+extern void func_0208f38c(void);                /* ends what GX_BeginLoadOBJExtPltt began */
+
+#endif /* GAME_SCENE2D_H_ */

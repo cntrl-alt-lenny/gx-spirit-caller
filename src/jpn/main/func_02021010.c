@@ -7,7 +7,8 @@
  * (str r1,[r0,#0x18] with r0=base+i*4  ==  base[i+6])
  */
 
-extern void Fill32(int value, void *dst, unsigned int size);
+#include <nitro/mi.h>
+
 extern int  data_02194260[];
 extern int  data_020c6798[];
 extern void func_02021ae4(int);

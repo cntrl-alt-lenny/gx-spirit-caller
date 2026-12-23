@@ -1,20 +1,10 @@
-/*
- * Cross-project port:
- *   upstream: pokediamond:arm9/lib/NitroSDK/src/OS_printf.c
- *   function: OS_SNPrintf
- *   target:   OS_SNPrintf (0x0209150c, size 0x30)
- *
- * Compiles with `.legacy.c` routing (mwcc 1.2/sp2p3 — exact SP match
- * to pokediamond's NitroSDK build flags). Brief 070 D1+D4: callee +
- * data-ref remap via parallel-reloc map.
- */
-
-
 #include <nitro/types.h>
-extern int func_02090c44();  // OS_VSNPrintf
 
-s32 OS_SNPrintf(s8 *buffer, s32 bufsz, const s8 *format, ...)
-{
-    void *args = (void *)((u32 *)((u32)&format & ~0x3) + 1); // hack since mwccarm doesn't have <stdarg.h> apparently
-    return func_02090c44(buffer, bufsz, format, args);
+extern int func_02090c44(char *dst, u32 size, const char *format, char *args);
+
+/* Writes formatted text of at most size bytes to dst; returns the length of the whole text. */
+int OS_SNPrintf(char *dst, u32 size, const char *format, ...) {
+    char *args = (char *)((u32)&format & ~3) + 4;
+
+    return func_02090c44(dst, size, format, args);
 }

@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { int x,y; } Point;
@@ -12,10 +14,8 @@ extern char data_ov002_022d0f98[];
 extern short data_020bef80[];
 extern void func_02006110(int *,int *);
 extern unsigned int func_02006194(void);
-extern int func_0207ef90(void *,void *);
-extern void func_0207f05c(void *,void *,int);
-extern void func_0208b0fc(int,int,int);
-extern int func_0208c66c(int,int);
+extern void MTX_Rot22_(int,int,int);
+extern int FX_Atan2Idx(int,int);
 extern int func_ov002_021be2d8(int,int,int);
 extern int func_ov002_0229d2c8(void *);
 extern void *func_ov002_022a6324(char *,int,int,int);
@@ -45,7 +45,7 @@ void func_ov002_022a9144(char *self) {
    else { Point t; t=func_ov002_022a6e04(self,I(0x630),I(0x634),0); end=t; }
   }
   y=start.y;
-  angle=(u16)-func_0208c66c(start.x-end.x,y-end.y);
+  angle=(u16)-FX_Atan2Idx(start.x-end.x,y-end.y);
   if (I(0x624)<128) {
    if (I(0x628)==(data_ov002_022cd73c[1]^1)) { angle-=0x8000; angle*=I(0x624); angle/=128; angle+=0x8000; }
    else { angle=(short)angle; angle*=I(0x624); angle/=128; }
@@ -55,20 +55,20 @@ void func_ov002_022a9144(char *self) {
    x=start.x+(I(0x624)-128)*(end.x-start.x)/128;
    y=y+(I(0x624)-128)*(end.y-y)/128;
   }
-  func_0208b0fc((int)mat,data_020bef80[(angle>>4)*2],data_020bef80[(angle>>4)*2+1]);
+  MTX_Rot22_((int)mat,data_020bef80[(angle>>4)*2],data_020bef80[(angle>>4)*2+1]);
   x-=(angle>0 && angle<=0x8000 ? 1 : 0);
   y-=(angle>0x4000 && angle<=0xc000 ? 1 : 0);
   ev.packed=(ev.packed&0xfe00ff00)|((y-16)&255)|((u32)((x-16)<<23)>>7);
-  { int affine=func_0207ef90(data_ov002_022d0f98,mat);
+  { int affine=NNS_G2dEntryOamManagerAffine(data_ov002_022d0f98,mat);
   ev.packed=(ev.packed&0xc1fffcff)|0x100|(affine<<25);
   ev.tag=(ev.tag&~0x3ff)|0x131; }
-  func_0207f05c(data_ov002_022d0f98,&ev,1);
+  NNS_G2dEntryOamManagerOam(data_ov002_022d0f98,&ev,1);
   if (I(0x624)>128) {
    start.x-=(angle>0 && angle<=0x8000 ? 1 : 0);
    start.y-=(angle>0x4000 && angle<=0xc000 ? 1 : 0);
    ev.packed=(ev.packed&0xfe00ff00)|((start.y-16)&255)|((u32)((start.x-16)<<23)>>7);
    ev.tag=(ev.tag&~0x3ff)|0x139;
-   func_0207f05c(data_ov002_022d0f98,&ev,1);
+   NNS_G2dEntryOamManagerOam(data_ov002_022d0f98,&ev,1);
   }
  }
  if (I(0x61c)<0) {
@@ -88,7 +88,7 @@ void func_ov002_022a9144(char *self) {
   ev.packed=(ev.packed&0xfe00ff00)|((pos.y-16)&255)|((u32)((pos.x-16)<<23)>>7);
   ev.packed=(ev.packed&0xc1fffcff)|(I(0x628)==(data_ov002_022cd73c[1]^1)?0x30000000:0);
   ev.tag=(ev.tag&~0x3ff)|0x129;
-  func_0207f05c(data_ov002_022d0f98,&ev,1);
+  NNS_G2dEntryOamManagerOam(data_ov002_022d0f98,&ev,1);
  }
 }
 

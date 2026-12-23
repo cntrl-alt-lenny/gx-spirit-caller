@@ -1,6 +1,7 @@
 /* func_ov002_02242450: jump-table dispatch on data_ov002_022ce288.field_5b8
  * (0 falls through into 2; 1,3 share a body; default returns 1).
  */
+#include "game/ov002_duel.h"
 
 typedef struct {
     unsigned char _pad_000[0x5b8];
@@ -8,19 +9,11 @@ typedef struct {
 } data_ce288_02242450_t;
 
 typedef struct {
-    unsigned char _pad_000[0xd70];
-    int field_d70;
-    int field_d74;
-    int field_d78;
-} data_d016c_02242450_t;
-
-typedef struct {
     unsigned short field_00;
     unsigned short field_02;
 } arg_02242450_t;
 
 extern data_ce288_02242450_t data_ov002_022ce288;
-extern data_d016c_02242450_t data_ov002_022d016c;
 
 #define BIT0(x) (((unsigned)((x) << 31)) >> 31)
 
@@ -51,8 +44,8 @@ int func_ov002_02242450(arg_02242450_t *p) {
             goto L_ec;
         }
         {
-            int d70 = data_ov002_022d016c.field_d70;
-            int sum = data_ov002_022d016c.field_d74 + data_ov002_022d016c.field_d78;
+            int d70 = data_ov002_022cf16c.selectedPlayer;
+            int sum = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
             unsigned short packed;
             unsigned char d70_byte, sum_byte;
 

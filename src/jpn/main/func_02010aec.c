@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 typedef unsigned int u32;
 typedef struct Node Node;
 typedef struct Node_0200fb18 Node_0200fb18;
@@ -28,13 +31,6 @@ extern int func_0200fde0(void *arg, Node *node, int kind, int locked, int skip);
 extern u32 func_02010198(Query *q);
 extern u32 func_02010338(Query_0200fd1c *q);
 extern void func_02010e98(void);
-extern void func_0209281c(const void *source, u32 size);
-extern void func_02090248(void);
-extern void func_020900e4(const void *source, u32 offset, u32 size);
-extern void func_02090074(void);
-extern void func_0209002c(void);
-extern void func_0208ffb8(const void *source, unsigned int offset, unsigned int size);
-extern void func_0208ff60(void);
 int func_02010aec(void) {
  Globals *g = &data_0218cae8;
  Entry *e;
@@ -66,13 +62,13 @@ int func_02010aec(void) {
      }
     }
    }
-   func_0209281c(e->source, e->size);
-   func_02090248();
+   DC_FlushRange(e->source, e->size);
+   GX_BeginLoadTex();
    if (e->mode) {
-    if (item->addr < 0x20000) func_020900e4(e->source, (item->addr >> 1) + 0x20000, e->size);
-    else func_020900e4(e->source, ((item->addr - 0x40000) >> 1) + 0x30000, e->size);
-   } else func_020900e4(e->source, item->addr + e->offset, e->size);
-   func_02090074();
+    if (item->addr < 0x20000) GX_LoadTex(e->source, (item->addr >> 1) + 0x20000, e->size);
+    else GX_LoadTex(e->source, ((item->addr - 0x40000) >> 1) + 0x30000, e->size);
+   } else GX_LoadTex(e->source, item->addr + e->offset, e->size);
+   GX_EndLoadTex();
    break;
   }
   case 1: {
@@ -98,10 +94,10 @@ int func_02010aec(void) {
      }
     }
    }
-   func_0209281c(e->source, e->size);
-   func_0209002c();
-   func_0208ffb8(e->source, item->f8 + e->offset, e->size);
-   func_0208ff60();
+   DC_FlushRange(e->source, e->size);
+   GX_BeginLoadTexPltt();
+   GX_LoadTexPltt(e->source, item->f8 + e->offset, e->size);
+   GX_EndLoadTexPltt();
    break;
   }
   default: return 0;

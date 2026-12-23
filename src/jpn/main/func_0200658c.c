@@ -1,3 +1,7 @@
+#include <nitro/gx.h>
+#include <nitro/os_sync.h>
+#include <nitro/pm.h>
+
 typedef struct {
     char pad[0x308];
     void (*callback)(void);
@@ -14,21 +18,17 @@ extern void func_02005f10(void);
 extern void func_020071a8(void);
 extern void func_0201d0fc(void);
 extern void func_02031d44(void);
-extern int func_0209a970(int);
 extern void *func_020085b8(void);
 extern int func_02034734(void);
-extern void func_0209aa80(int,int,int);
-extern void func_0208c858(void);
-/* Assembly implementation leaves its status value in r0. */
-extern unsigned int func_02092280(void);
+extern void PM_GoSleepMode(int,int,int);
+extern unsigned int OS_GetConsoleType(void);
 extern void func_0201d3d4(void);
 extern void func_0209372c(void);
 extern void func_02091680(unsigned int);
-extern void func_02093754(void *);
+extern void OS_ResetSystem(void *);
 /* Original caller supplies no argument to this one-argument thunk. */
 extern void func_0200a9d8();
 extern int func_02022e90(int);
-extern void func_020919a4(void *);
 extern int func_0200c0c8(void);
 extern int func_0200c2dc(void);
 extern int func_02010aec(void);
@@ -42,31 +42,31 @@ void func_0200658c(void) {
         func_0201d0fc();
         func_02031d44();
         if ((*(unsigned short *)0x027fffa8 & 0x8000) >> 15) {
-            func_0209a970(0);
+            PM_SetLCDPower(0);
             if (func_020085b8() == 0 && func_02034734() == 0) {
-                func_0209aa80(12,0,0);
-                func_0208c858();
+                PM_GoSleepMode(12,0,0);
+                GX_DispOn();
             }
         } else {
-            func_0209a970(1);
+            PM_SetLCDPower(1);
         }
         if (data_02103cc4->callback) data_02103cc4->callback();
         if (func_02034734() == 0) {
             if ((data_02104ac4.keys & 0x30c) == 0x30c) {
-                if (data_02103cc4->f320 && (func_02092280() & 0xf0000000) == 0x80000000) {
+                if (data_02103cc4->f320 && (OS_GetConsoleType() & 0xf0000000) == 0x80000000) {
                     func_0201d3d4();
                     func_0209372c();
                     func_0209372c();
                     func_0209372c();
-                    func_0209a970(0);
+                    PM_SetLCDPower(0);
                     func_02091680(300);
-                    func_02093754((void *)1);
+                    OS_ResetSystem((void *)1);
                 }
             } else data_02103cc4->f320 = 1;
         }
         func_0200a9d8();
         func_02022e90(1);
-        func_020919a4(0);
+        OS_SleepThread(0);
         old = data_02104e6c[0];
         count = data_02103cc4->f334;
         data_02103cc4->f31c = 0;

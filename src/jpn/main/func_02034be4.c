@@ -1,3 +1,5 @@
+#include <nitro/os_sync.h>
+
 typedef struct { int f_0, f_4; unsigned short f_8, f_a; } state_021_4set_t;
 typedef struct { int f_0; int f_4; int f_8, f_c; } state_021_4clear_t;
 typedef struct { state_021_4set_t state; short f_c; short pad; } Entry;
@@ -13,7 +15,6 @@ extern void func_0203856c(state_021_4set_t *p, int v);
 extern void func_0203875c(void);
 extern void func_020388a0(int arg);
 extern void func_02087de0(int *p);
-extern void func_0209275c(state_021_4clear_t *p);
 void func_02034be4(void) {
     int i;
     Entry *p;
@@ -36,10 +37,10 @@ void func_02034be4(void) {
         q->f4=0;
     }
     func_0203875c();
-    func_0209275c(&data_0219b2a4);
-    func_0209275c(&data_0219b28c);
-    func_0209275c(&data_0219b274);
-    func_0209275c(&data_0219b2bc);
+    OS_InitMutex(&data_0219b2a4);
+    OS_InitMutex(&data_0219b28c);
+    OS_InitMutex(&data_0219b274);
+    OS_InitMutex(&data_0219b2bc);
     data_0219b200.f6=0;
     data_0219b200.f54=0;
     data_020fe3a0=-1;

@@ -1,14 +1,15 @@
 /* func_02053fc4: insert val into arr at idx, shifting later elements up.
  * Asserts 0 <= idx <= arr->count. Grows the array if count==cap. Shifts
- * [idx, count) up by one slot via func_020a7388 (memmove-like) before
+ * [idx, count) up by one slot via memmove (memmove-like) before
  * storing val at idx via func_0205428c. */
+#include <runtime/string.h>
+
 extern char data_020ffb04[];
 extern char data_020ffb3c[];
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
 extern void *func_020540d0(void *arr, int idx);
 extern void  func_0205428c(void *arr, void *val, int idx);
 extern void  func_020542b8(void *arr);                    /* grow */
-extern void  func_020a7388(void *dst, void *src, int n);  /* memmove */
 
 typedef struct {
     volatile int count;  /* +0x00 */
@@ -33,7 +34,7 @@ void func_02053fc4(Arr02053fc4 *arr, void *val, int idx)
     last = arr->count - 1;
     if (idx < last) {
         dst = func_020540d0(arr, idx + 1);
-        func_020a7388(dst, func_020540d0(arr, idx),
+        memmove(dst, func_020540d0(arr, idx),
                       arr->elemsize * (last - idx));
     }
     func_0205428c(arr, val, idx);

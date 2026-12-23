@@ -12,15 +12,15 @@ static inline void Failed(void) {
 }
 
 static inline void StartScan(void) {
-    if (func_0207bda8(data_ov004_02292374, data_ov004_02292378, data_ov004_02292390) != 3) Failed();
+    if (WCM_SearchAsync(data_ov004_02292374, data_ov004_02292378, data_ov004_02292390) != 3) Failed();
 }
 
 static inline void StartJoin(void) {
-    if (func_0207b8d8(data_ov004_0229237c, data_ov004_02292358, data_ov004_02292388) != 3) Failed();
+    if (WCM_ConnectAsync(data_ov004_0229237c, data_ov004_02292358, data_ov004_02292388) != 3) Failed();
 }
 
 static inline void StartCleanup(void) {
-    if (func_0207bde0() != 3) Failed();
+    if (WCM_CleanupAsync() != 3) Failed();
 }
 
 /* The wireless manager's answer: which request it is for, then 0 for success. Moves
@@ -104,7 +104,7 @@ void func_ov004_021e2900(s16 *answer) {
     case 2:
         if (answer[1] == 0) {
             if (data_ov004_0229235c == 2) {
-                func_0207c124();
+                WCM_Finish();
                 data_ov004_0229235c = 0;
                 Report(20);
             }

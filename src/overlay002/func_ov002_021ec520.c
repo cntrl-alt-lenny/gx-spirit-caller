@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short id;
     unsigned short owner:1;
@@ -8,15 +10,7 @@ typedef struct {
     unsigned short target:9;
     unsigned short pad4:1;
 } Card;
-typedef struct {
-    unsigned int id:13;
-    unsigned int flag:1;
-    unsigned int pad:8;
-    unsigned int target:8;
-    unsigned int pad2:2;
-} Slot;
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
+
 extern int func_ov002_021bc8c8(int, int, int);
 extern int func_ov002_021bc618(int);
 extern int func_ov002_021bc288(int, int);
@@ -28,20 +22,16 @@ extern int func_ov002_021ba104(int, int, int);
 extern int func_ov002_021c93cc(int, int, int);
 extern unsigned int func_0202b890(int);
 int func_ov002_021ec520(Card *p, int player, int idx) {
-    unsigned int side;
-    unsigned int off;
     unsigned int id;
     unsigned int kind;
     int v;
-    off = idx * 0x14;
-    side = (player & 1) * 0x868;
     kind = p->kind;
-    id = ((Slot *)(data_ov002_022cf16c + side + 0x30 + off))->id;
+    id = data_ov002_022cf16c.players[player & 1].slots[idx].card.id;
     if (kind == 0x23) return 1;
     if (id == 0) return 0;
     if (func_ov002_021bc8c8(p->owner, player, idx) == 0) return 0;
     if (p->owner != player) {
-        if (*(unsigned short *)(data_ov002_022cf1a4 + side + off) == 0) return 0;
+        if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) return 0;
     }
     if (func_ov002_021bc618(p->owner) == 0) {
         if (p->owner != player) return 0;
@@ -64,17 +54,8 @@ int func_ov002_021ec520(Card *p, int player, int idx) {
     case 0x1a2c:
     case 0x1a2d:
     case 0x1a2e:
-        if (((Slot *)(data_ov002_022cf16c + side + 0x30 + off))->target * 2 + ((Slot *)(data_ov002_022cf16c + side + 0x30 + off))->flag == p->target) return 0;
+        if (data_ov002_022cf16c.players[player & 1].slots[idx].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[idx].card.player == p->target) return 0;
         return func_ov002_021c93cc(player, idx, func_0202b890(p->id));
     }
     return 1;
 }
-
-
-
-
-
-
-
-
-

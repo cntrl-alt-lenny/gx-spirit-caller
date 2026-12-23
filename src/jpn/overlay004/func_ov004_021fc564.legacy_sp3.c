@@ -7,7 +7,7 @@ int func_ov004_021fc564(void) {
         return 1;
     }
     func_ov004_021fc9d0(4);
-    result = func_0209f310(func_ov004_021fc408, data_ov004_02293a08->recvBuffer,
+    result = WM_StartMP(func_ov004_021fc408, data_ov004_02293a08->recvBuffer,
                            (unsigned short)data_ov004_02293a08->recvBufferSize, data_ov004_02293a08->sendBuffer,
                            data_ov004_02293a08->sendBufferSize, 1);
     if (result == 2) {

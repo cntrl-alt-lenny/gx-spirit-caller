@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct {
     void *data;
@@ -12,7 +14,6 @@ extern void Task_InvokeLocked(void *p);
 /* The assembly consumes a byte count in r0; the C wrapper types it as a pointer. */
 extern void *Task_PostLocked(int size, int align, int flags);
 /* Fill32 is an assembly definition consuming r0, r1 and r2. */
-extern void Fill32(u32 value, void *dest, u32 size);
 void func_ov011_021d1f18(state_t *p, u32 width, u32 height) {
     u32 count;
     if (p->data) { Task_InvokeLocked(p->data); p->data = 0; }

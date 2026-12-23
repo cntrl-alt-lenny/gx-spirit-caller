@@ -1,10 +1,10 @@
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned char f0, kind, level, flags;
 } Player;
 typedef struct { unsigned char bytes[0xc0]; } Entry;
 /* Assembly implementations use r0-r2 for these three arguments. */
-extern void Copy32(void *src, void *dst, unsigned int len);
-extern void Fill32(unsigned int value, void *dst, unsigned int len);
 void func_0203cea8(int idx, char *g) {
     Player tempPlayer;
     Entry tempEntry;

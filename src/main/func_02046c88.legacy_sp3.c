@@ -27,7 +27,7 @@ extern int func_020556c8(void *self, int id);
 extern int func_02055738(void **a0, int a1, int *out);
 extern int func_020557b8(void *a0, int id, Entry *out);
 extern int func_02045b1c(char *key, char *out, char *text, int sep);
-extern long func_020acca0(char *s, char **end, int base);
+extern long strtoul(char *s, char **end, int base);
 extern void func_0205121c(int a0, int a1, int a2, int a3, int a4);
 extern void func_02046254(int a, int b, int c, int d, int e);
 extern void func_0204525c(int a0, int a1);
@@ -54,9 +54,9 @@ int func_02046c88(int a0, Handler a1, int a2, int a3, int a4) {
         } else {
             number[0] = '0';
             func_02045b1c(data_020ff918, number, entry.text, 47);
-            first = func_020acca0(number, 0, 10);
+            first = strtoul(number, 0, 10);
             func_02045b1c(data_020ff91c, number, entry.text, 47);
-            second = func_020acca0(number, 0, 10);
+            second = strtoul(number, 0, 10);
             if (second == first) {
                 a3 = 13;
             } else {

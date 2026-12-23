@@ -86,6 +86,3 @@ from `objdiff-cli` diffing a first attempt, iterate, land the pattern.
 
 - [NitroSDK-Decomp](https://github.com/Arisotura/NitroSDK-Decomp)
   — ctor-list + __sinit patterns in a sibling decomp.
-- [pokeplatinum / pokediamond](https://github.com/pret/pokediamond)
-  — CodeWarrior runtime for the same toolchain vintage, useful for
-  cross-referencing how they structured their `libs/`.

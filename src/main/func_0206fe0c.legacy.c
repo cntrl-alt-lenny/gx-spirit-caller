@@ -1,3 +1,8 @@
+#include <nitro/cps_soc.h>
+#include <nitro/mi.h>
+#include <nitro/os_sync.h>
+#include <nitro/os_time.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -18,19 +23,15 @@ extern Entry data_0219f538[8];
 extern int (*data_0219ef14)(void);
 extern void (*data_0219ef08)(void);
 extern void (*data_0219ef0c)(void *);
-extern void func_020945f4(void *, int, int);
-extern void func_02071028(int v);
-extern void func_02071010(void);
+extern void CPS_SocRegister(int v);
 extern void func_02091768(int);
-extern unsigned long long func_020930b0(void);
-extern void func_02070278(void);
-extern int func_0206f624(void);
-extern int func_0206f4fc(unsigned int *out, int mode);
-extern void func_02074498(int arg);
-extern void func_02073738(unsigned int ip);
-extern void func_020919d8(ctx_020919d8_t *ctx);
-extern void func_020745fc(int now);
-extern void func_0206f48c(void);
+extern void set_fixed_ip(void);
+extern int dhcp_discover_server(void);
+extern int dhcp_request_server(unsigned int *out, int mode);
+extern void reset_network_vars(int arg);
+extern void send_arprequest(unsigned int ip);
+extern void CPSi_SslPeriodical(int now);
+extern void dhcp_release_server(void);
 void func_0206fe0c(void) {
     unsigned int countdown;
     int state, arp, first;
@@ -40,12 +41,12 @@ void func_0206fe0c(void) {
     Node *node;
     Entry *entry;
     data_0219ef10 = 0;
-    func_020945f4(&data_0219eff0, 0, 0x64);
+    MI_CpuFill8(&data_0219eff0, 0, 0x64);
     data_0219eff0.a = 0x180;
     data_0219eff0.b = data_0219f3b8;
     data_0219eff0.c = 0x180;
     data_0219eff0.d = data_0219f238;
-    func_02071028((int)&data_0219eff0);
+    CPS_SocRegister((int)&data_0219eff0);
     arp = 1;
     first = 1;
     countdown = 1;
@@ -54,12 +55,12 @@ void func_0206fe0c(void) {
     for (;;) {
         func_02091768(1000);
         if (data_0219ef10) break;
-        now = func_020930b0() >> 16;
+        now = OS_GetTick() >> 16;
         if (data_0219ef14()) {
             if (--countdown == 0) {
                 if (data_0219eedc & 1) {
                     if (state == 0) {
-                        func_02070278();
+                        set_fixed_ip();
                         state = 1;
                     }
                 } else {
@@ -69,20 +70,20 @@ void func_0206fe0c(void) {
                             data_0219eed8 = 2;
                             first = 0;
                         }
-                        if (!func_0206f624() || !func_0206f4fc(&countdown, 0)) {
-                            func_02070278();
+                        if (!dhcp_discover_server() || !dhcp_request_server(&countdown, 0)) {
+                            set_fixed_ip();
                             state = 3;
                         } else state = 1;
                         break;
                     case 1:
-                        if (!func_0206f4fc(&countdown, 1)) {
+                        if (!dhcp_request_server(&countdown, 1)) {
                             if (countdown < 60) state = 2;
                         }
                         break;
                     case 2:
-                        if (func_0206f4fc(&countdown, 2)) state = 1;
+                        if (dhcp_request_server(&countdown, 2)) state = 1;
                         else if (countdown < 60) {
-                            func_02074498(3);
+                            reset_network_vars(3);
                             state = 0;
                             countdown = 1;
                             arp = 1;
@@ -93,7 +94,7 @@ void func_0206fe0c(void) {
                 }
             }
         } else {
-            func_02074498(1);
+            reset_network_vars(1);
             state = 0;
             countdown = 1;
             arp = 1;
@@ -105,7 +106,7 @@ void func_0206fe0c(void) {
         }
         if (data_0219eef8) {
             if (--arp == 0) {
-                func_02073738(data_0219eef8);
+                send_arprequest(data_0219eef8);
                 arp = 105;
             }
         }
@@ -120,11 +121,11 @@ void func_0206fe0c(void) {
                     if (conn->active == 1) {
                         conn->state = 0;
                         conn->active = 0;
-                        func_020919d8(conn->ctx);
+                        OS_WakeupThreadDirect(conn->ctx);
                     }
                 } else if (conn->state != 4 && conn->active == 2) {
                     conn->active = 0;
-                    func_020919d8(conn->ctx);
+                    OS_WakeupThreadDirect(conn->ctx);
                 }
             }
         }
@@ -134,11 +135,11 @@ void func_0206fe0c(void) {
                 entry->active = 0;
             }
         }
-        func_020745fc(now);
+        CPSi_SslPeriodical(now);
         if (data_0219ef08) data_0219ef08();
     }
-    if (!(data_0219eedc & 1) && state != 3) func_0206f48c();
-    func_02071010();
+    if (!(data_0219eedc & 1) && state != 3) dhcp_release_server();
+    CPS_SocUnRegister();
 }
 
 

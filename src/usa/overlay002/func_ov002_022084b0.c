@@ -4,6 +4,7 @@
  * bit 0 (a 3-instruction lsl23/lsr23/and1 sequence, distinct from the 2-instruction lsl23/lsr21 fused
  * *4 scale used for the table index).
  */
+#include "../game/ov002_duel.h"
 
 struct Obj {
     unsigned short u0;                                       /* +0x0 */
@@ -13,9 +14,6 @@ struct Obj {
     unsigned int idx9 : 9, f9 : 1, _r3 : 9, f19 : 4, _r4 : 9; /* +0x14 */
 };
 
-struct TableVal { unsigned short low13 : 13; unsigned short _hi : 3; };
-
-extern unsigned short data_ov002_022d0170[];
 extern int func_0202e1e0(int);
 extern int func_ov002_021ff2cc(struct Obj *, void *);
 
@@ -29,7 +27,7 @@ int func_ov002_022084b0(struct Obj *card, void *arg1) {
     if (card->f19 != 0xe) {
         return 0;
     }
-    if (!func_0202e1e0(((struct TableVal *)&data_ov002_022d0170[card->idx9 * 2])->low13)) {
+    if (!func_0202e1e0(data_ov002_022cf08c.records[card->idx9].id)) {
         return 0;
     }
     if ((int)(card->idx9 & 1) != 1 - (int)card->flag0) {

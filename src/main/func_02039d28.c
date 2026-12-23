@@ -16,6 +16,11 @@
  * finish_task: the original has one copy of this block, reached from the
  * finished callback and from an empty record list. */
 #include <nitro/os_thread.h>
+#include <nitro/os_irq.h>
+#include <nitro/os_sync.h>
+#include <nnsys/fnd.h>
+#include <nnsys/snd_arc.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct Rec Rec;
@@ -34,19 +39,13 @@ extern int func_02038e58(Entry *, int, void *, int, int, int);
 extern int func_020399dc(Task *, int);
 extern void *func_0203a84c(int a0);
 extern void func_0203aae8(Task *);
-extern int func_0207cfdc(state_0_a_t *p, char *q);
-extern void func_02089008(int idx, int arg);
-extern void func_02092748(OSMutex *mutex);
-extern void func_020927b8(char *self);
 /* The IRQ primitive returns the saved interrupt mask in r0. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int);
 int func_02039d28(void) {
     int i;
     int active = 0;
     int priority = 0;
     Task *task;
-    func_020927b8(data_0219b384);
+    OS_LockMutex(data_0219b384);
     task = data_0219c4e8;
     for (i = 0; i < 32; i++, task++) {
         if (task->active != 0 && task->state != 1) {
@@ -90,7 +89,7 @@ finish_task:
     }
     if (active <= 0) {
         data_0219c480.flags = 0;
-        func_02092748((OSMutex *)data_0219b384);
+        OS_UnlockMutex((OSMutex *)data_0219b384);
         return 0;
     } else {
         int completed, count;
@@ -103,7 +102,7 @@ finish_task:
         for (;;) {
             if (func_02038c54()) return 1;
             if (data_0219c480.flags & 0x80) break;
-            r = (Rec *)func_0207cfdc(&data_0219c494, (char *)r);
+            r = (Rec *)NNS_FndGetNextListObject(&data_0219c494, (char *)r);
             if (r == 0) {
                 if (completed != 0) break;
                 if (count == 0) { if (--priority < 0) break; }
@@ -165,7 +164,7 @@ finish_task:
                             count--;
                             irq = OS_DisableIrq();
                             r->state = 1;
-                            if (!(r->id & 0x8000000)) func_02089008(r->id, (int)r->payload);
+                            if (!(r->id & 0x8000000)) NNS_SndArcSetFileAddress(r->id, (int)r->payload);
                             OS_RestoreIrq(irq);
                         }
                     }
@@ -176,6 +175,6 @@ finish_task:
             }
         }
     }
-    func_02092748((OSMutex *)data_0219b384);
+    OS_UnlockMutex((OSMutex *)data_0219b384);
     return 1;
 }

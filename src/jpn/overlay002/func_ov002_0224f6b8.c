@@ -1,14 +1,5 @@
-struct Card { unsigned id:13; unsigned rest:19; };
-struct Player {
-    char pad0[0x10];
-    unsigned int count;
-    char pad14[0x24c];
-    struct Card cards[386];
-};
-struct Count { unsigned int count; char pad[0x864]; };
+#include "../game/ov002_duel.h"
 
-extern struct Player data_ov002_022cf08c[];
-extern struct Count data_ov002_022cf09c[];
 extern unsigned int func_0202b824(int id);
 extern void func_ov002_02253370(int player, int kind, int idx);
 
@@ -16,12 +7,12 @@ void func_ov002_0224f6b8(int player) {
     unsigned int i;
 
     i = 0;
-    if (data_ov002_022cf09c[player & 1].count <= i)
+    if (data_ov002_022cf08c.players[player & 1].deckCount <= i)
         return;
     do {
-        if (func_0202b824(data_ov002_022cf08c[player & 1].cards[i].id) == 6) {
+        if (func_0202b824(data_ov002_022cf08c.players[player & 1].deck[i].id) == 6) {
             func_ov002_02253370(player, 13, i);
         }
         i++;
-    } while (i < data_ov002_022cf08c[player & 1].count);
+    } while (i < data_ov002_022cf08c.players[player & 1].deckCount);
 }

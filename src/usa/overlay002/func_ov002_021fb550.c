@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct S640 {
     unsigned short f0;
     unsigned short b0 : 1;
@@ -13,14 +15,6 @@ struct S640 {
     unsigned int id : 9;
     unsigned int rest : 23;
 };
-
-struct E640 {
-    unsigned short card : 13;
-    unsigned short rest : 3;
-    unsigned short other;
-};
-
-extern struct E640 data_ov002_022d0170[];
 
 extern int func_ov002_021ff2cc();
 extern unsigned int func_ov002_021b939c(unsigned int id);
@@ -42,7 +36,7 @@ int func_ov002_021fb550(struct S640 *self, int arg1) {
     lo = v;
     hi = v >> 16;
     if (((a >> 8) & 0xff) == 0xe) {
-        if (func_0202e1e0(data_ov002_022d0170[self->id].card) != 0) {
+        if (func_0202e1e0(data_ov002_022cf08c.records[self->id].id) != 0) {
             if (func_ov002_021c3304(self->b0, lo, hi) != 0) {
                 r = func_ov002_021f4994(self, arg1);
                 if (r == 1) func_ov002_021f495c(self, arg1);

@@ -1,25 +1,21 @@
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
 
 typedef unsigned long long u64;
 extern char data_ov004_0221159c[], data_ov004_022915a0[], data_ov004_022915e8[], data_021040ac[], data_02104eac[];
 typedef struct { int f0; unsigned int mode:3; unsigned int rest:29; char pad8[0xa4c]; int a54; int a58; int a5c; int a60; } System;
 extern System data_02104f4c;
-extern void func_020945f4(void *, int, unsigned int);
-extern void func_0208c884(u16 *,int);
-extern void func_0208e318(int *,int,int,int,int);
 extern void func_0200592c(void);
-extern void func_0208d1e4(int);
-extern void func_02094504(int,void *,int);
 extern int func_0208cc90(void);
-extern void func_0208c8cc(u32,u32,u32);
 extern void func_0200197c(int,int,int);
 extern void func_02001d68(int);
 extern int func_0202adf8(int);
 extern void func_ov004_021ca4f8(void);
-extern void func_0208d138(int),func_0208d0bc(int),func_0208d030(int),func_0208cfa4(int);
-extern void func_0208c8b0(u32);
+extern void GX_SetBankForSubBG(int),GX_SetBankForSubOBJ(int),GX_SetBankForSubBGExtPltt(int),GX_SetBankForSubOBJExtPltt(int);
 extern void func_0201d5c0(int,int);
-extern void func_0208c940(void),func_0201e7e0(void);
+extern void GX_DispOn(void),func_0201e7e0(void);
 extern void func_02005bfc(int);
 extern int func_020092e0(Ov004Record *);
 extern void func_02005800(void (*callback)(void));
@@ -44,36 +40,36 @@ extern int func_020338b8(obj_020338b8_t *);
 #define S(a) (*(volatile u16 *)(a))
 int func_ov004_021d5dc8(void) {
     Ov004Scene *p = &data_ov004_0220b500;
-    func_020945f4(p,0,sizeof(Ov004Scene));
+    MI_CpuFill8(p,0,sizeof(Ov004Scene));
     p->unk40=1;
     p->fade=16;
-    func_0208c884((u16 *)0x0400006c,-p->fade);
-    func_0208c884((u16 *)0x0400106c,-p->fade);
-    func_0208e318((int *)0x04000050,1,63,16,0);
+    GXx_SetMasterBrightness_((u16 *)0x0400006c,-p->fade);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c,-p->fade);
+    G2x_SetBlendAlpha_((int *)0x04000050,1,63,16,0);
     S(0x04001050)=0;
     S(0x04000304)|=0x8000;
     func_0200592c();
-    func_0208d1e4(0x1ff);
-    func_02094504(0,(void *)0x06800000,0xa4000);
+    GX_SetBankForLCDC(0x1ff);
+    MIi_CpuClearFast(0,(void *)0x06800000,0xa4000);
     func_0208cc90();
-    func_02094504(0xc0,(void *)0x07000000,0x400);
-    func_02094504(0xc0,(void *)0x07000400,0x400);
-    func_02094504(0,(void *)0x05000000,0x400);
-    func_02094504(0,(void *)0x05000400,0x400);
+    MIi_CpuClearFast(0xc0,(void *)0x07000000,0x400);
+    MIi_CpuClearFast(0xc0,(void *)0x07000400,0x400);
+    MIi_CpuClearFast(0,(void *)0x05000000,0x400);
+    MIi_CpuClearFast(0,(void *)0x05000400,0x400);
     R(0x04000000)&=~0x1f00;
     R(0x04001000)&=~0x1f00;
     R(0x04000000)&=~0xe000;
     R(0x04001000)&=~0xe000;
-    func_0208c8cc(1,0,0);
+    GX_SetGraphicsMode(1,0,0);
     func_0200197c(4,(int)data_ov004_0221159c,0x80000);
     func_02001d68(data_02104f4c.mode);
     func_0202adf8((int)data_ov004_022915a0);
     func_ov004_021ca4f8();
-    func_0208d138(4);func_0208d0bc(8);func_0208d030(0x80);func_0208cfa4(0x100);func_0208c8b0(0);
+    GX_SetBankForSubBG(4);GX_SetBankForSubOBJ(8);GX_SetBankForSubBGExtPltt(0x80);GX_SetBankForSubOBJExtPltt(0x100);GXS_SetGraphicsMode(0);
     R(0x04001000)=(R(0x04001000)&0xffcfffef)|0x200010;
     func_0201d5c0(9,2);
     { u32 bits=(R(0x04001000)&0x1f00)>>8; R(0x04001000)=(R(0x04001000)&~0x1f00)|((bits|16)<<8); }
-    func_0208c940();
+    GX_DispOn();
     R(0x04001000)|=0x10000;
     func_0201e7e0();func_02005bfc(1);func_02005bfc(2);
     func_020092e0(data_ov004_0220b500.records);
@@ -83,7 +79,7 @@ int func_ov004_021d5dc8(void) {
     p->screen=1; p->nextScreen=1;
     func_ov004_021d7910();
     func_0208e2f4((u16 *)0x04001050,28,-16);
-    func_0208c884((u16 *)0x0400106c,0);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c,0);
     switch ((int)func_0201d040()) {
     case 0: I(data_021040ac,0xbac)=-1; break;
     case 1: case 2:
@@ -110,7 +106,7 @@ int func_ov004_021d5dc8(void) {
         func_02008888();func_ov004_021d8cd0(data_ov004_022915e8);break;
     case 4: case 5: break;
     }
-    func_0208c884((u16 *)0x0400106c,-p->fade);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c,-p->fade);
     S(0x04001050)=0;
     if(func_020347b8()!=0) {
         if(I(data_021040ac,0xbac)>=0) {

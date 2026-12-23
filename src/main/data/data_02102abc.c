@@ -4,10 +4,10 @@
  * mirroring data_02102ab0's "-INF" sibling). Third of the 9-member
  * special-float-value string family; see data_02102aa4's header comment
  * for the family layout and type-convention rationale.
- * Consumers: func_020ad96c (%a/%A hexfloat), src/main/func_020ad96c.s:80
+ * Consumers: double2hex__wide (%a/%A hexfloat), src/main/double2hex__wide.s:80
  * (_LIT3, lowercase-format branch) (relocs.txt:18610 from:0x020adce4
- * kind:load to:0x02102abc module:main); also func_020ade28 (%e/%f/%g
- * decimal), src/main/func_020ade28.s:105 (_LIT3) (relocs.txt:18635
+ * kind:load to:0x02102abc module:main); also float2str__wide (%e/%f/%g
+ * decimal), src/main/float2str__wide.s:105 (_LIT3) (relocs.txt:18635
  * from:0x020ae454 kind:load to:0x02102abc module:main).
  * Not const: original section is .data (delinks.txt line 4), not .rodata.
  */

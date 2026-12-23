@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     int _f0;
     int handle; /* +0x4 */
@@ -6,7 +8,6 @@ typedef struct {
 
 extern Slot data_0219dbd4[];
 extern void func_0204543c(int a, int b, int c);
-extern void Fill32(int v, void *dst, int size);
 
 void func_0204b2fc(void) {
     int i;

@@ -7,9 +7,9 @@ extern int func_02048880(int value);
 extern int func_020489c4(int a);
 extern int func_02048b08(void *arr, int count, int target);
 extern void func_02048fac(int index);
-extern void func_02052df4(void *self, int a1);
-extern void func_020535d4(int a0);
-/* The void C thunk forwards the integer return of func_02053688, read here. */
+extern void DWC_SetGsProfileId(void *self, int a1);
+extern void DWCi_SetBuddyFriendData(int a0);
+/* The void C thunk forwards the integer return of DWCi_Acc_GetFlag_DataType, read here. */
 extern int func_02053644(void *p);
 extern int func_02055738(void **a0, int a1, int *out);
 void func_0204861c(void **obj, Request *req, int index) {
@@ -31,8 +31,8 @@ void func_0204861c(void **obj, Request *req, int index) {
             if (result == -1) {
                 func_020489c4(req->items[i].id);
             } else {
-                func_02052df4((char *)data_0219dc80->entries + index * 12, req->items[0].id);
-                func_020535d4((int)((char *)data_0219dc80->entries + index * 12));
+                DWC_SetGsProfileId((char *)data_0219dc80->entries + index * 12, req->items[0].id);
+                DWCi_SetBuddyFriendData((int)((char *)data_0219dc80->entries + index * 12));
                 func_02048fac(index);
                 data_0219dc80->count++;
                 data_0219dc80->changed = 1;

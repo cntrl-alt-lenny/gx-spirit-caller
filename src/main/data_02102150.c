@@ -6,12 +6,12 @@
  * unk_0x14=0x00030000.
  *
  * Consumers:
- *  - src/main/func_0207df20.s:26 (`ldr r2, _LIT1`, _LIT1 = data_02102150)
+ *  - src/main/NNS_GfdAllocFrmTexVram.s:26 (`ldr r2, _LIT1`, _LIT1 = data_02102150)
  *    -- companion-slot lookup: when the slot being walked has
  *    slot_index==3, this slot is used as its paired companion
- *    (`cmp r4,#0x3; beq .L_88; mov r4, r2` at func_0207df20.s:43-50).
+ *    (`cmp r4,#0x3; beq .L_88; mov r4, r2` at NNS_GfdAllocFrmTexVram.s:43-50).
  *    relocs.txt: `from:0x0207e094 kind:load to:0x02102150 module:main`.
- *  - src/main/func_0207e0a8.s: implicitly walked (base+0x18*2 from
+ *  - src/main/NNS_GfdResetFrmTexVramState.s: implicitly walked (base+0x18*2 from
  *    data_02102120; see data_02102138.c for the shared field-layout
  *    evidence from this consumer -- no separate per-slot reloc).
  *  - src/main/data_0210210c.c (pointer table, index 3): relocs.txt

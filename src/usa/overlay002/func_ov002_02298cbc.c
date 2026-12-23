@@ -1,9 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct { u32 id:13; u32 flag:1; u32 pad:8; u32 tag:8; u32 rest:2; } Card;
-extern char data_ov002_022cf08c[];
-typedef struct { char pad[0xd60]; int key; int pad2[2]; int player; int owner; } State;
-extern State data_ov002_022d008c;
+#include "../game/ov002_duel.h"
+
 extern char data_ov002_022cd444[];
 extern int func_ov002_021bc920(int self, int id, int player, int slot);
 extern int func_ov002_021c9d34(int arg0);
@@ -14,12 +10,10 @@ extern int func_ov002_0227d7d4(int player, int slot, int flag);
 extern int func_ov002_02298988(int player, int index);
 
 int func_ov002_02298cbc(int player, int index, int flag) {
-    int offset = (player & 1) * 0x868;
-    Card *cards = (Card *)(offset + (u32)data_ov002_022cf08c + 0x120);
     u16 list[4];
     int id, n, r, i, slot;
-    id = cards[index].id;
-    n = func_ov002_0227d7d4(player, cards[index].tag * 2 + cards[index].flag, flag);
+    id = data_ov002_022cf08c.players[player & 1].hand[index].id;
+    n = func_ov002_0227d7d4(player, data_ov002_022cf08c.players[player & 1].hand[index].index * 2 + data_ov002_022cf08c.players[player & 1].hand[index].player, flag);
     if (func_ov002_021c9d34(player) == 0) flag = 1;
     i = 0;
     while (i < n) {
@@ -37,9 +31,9 @@ int func_ov002_02298cbc(int player, int index, int flag) {
         }
         list[i++] = r;
     }
-    data_ov002_022d008c.player = player;
-    data_ov002_022d008c.owner = player;
-    data_ov002_022d008c.key = cards[index].tag * 2 + cards[index].flag;
+    data_ov002_022cf08c.selectionPlayer = player;
+    data_ov002_022cf08c.selectedPlayer = player;
+    data_ov002_022cf08c.selectedCopy = data_ov002_022cf08c.players[player & 1].hand[index].index * 2 + data_ov002_022cf08c.players[player & 1].hand[index].player;
     func_ov002_02271988(flag == 0, 0, 1);
     *(int *)(data_ov002_022cd444 + 0x1cc) = 0;
     return 1;

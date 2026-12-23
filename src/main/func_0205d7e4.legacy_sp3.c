@@ -1,3 +1,6 @@
+#include <runtime/stdio.h>
+#include <runtime/string_compare.h>
+
 typedef struct { int a; int b; } Pair;
 typedef struct Node Node;
 struct Node { Pair key; int x8; int xc; int x10; Node *next; };
@@ -14,8 +17,6 @@ extern int func_0205ffc0(void *p, char *msg);
 extern void func_0205ffd4(int *a0, int a1, int a2);
 extern int func_020602c4(char *line, char *key, char *out, int size);
 extern int func_020603cc(char **ctx, char *line, int check);
-extern int func_020ab054(unsigned char *s1, unsigned char *s2, int n);
-extern int func_020ace00(const char *s);
 extern char data_02100d8c[], data_02100d94[], data_02100dc4[], data_02100dd0[];
 int func_0205d7e4(Owner **pp, Item *item, char *line) {
     char buf[0x10];
@@ -24,7 +25,7 @@ int func_0205d7e4(Owner **pp, Item *item, char *line) {
     Data *data;
     int result;
     if (func_020603cc((char **)pp, line, 1) != 0) return 4;
-    if (func_020ab054((unsigned char *)line, (unsigned char *)data_02100d8c, 5) != 0) {
+    if (strncmp((unsigned char *)line, (unsigned char *)data_02100d8c, 5) != 0) {
         func_0205ffd4((int *)pp, 1, (int)data_02100d94);
         func_020585d4(pp, 3, 1);
         return 3;
@@ -34,7 +35,7 @@ int func_0205d7e4(Owner **pp, Item *item, char *line) {
         func_020585d4(pp, 3, 1);
         return 3;
     }
-    value = func_020ace00(buf);
+    value = atol(buf);
     key = item->key;
     if (key.a != 0) {
         data = (Data *)func_020453e8(8);

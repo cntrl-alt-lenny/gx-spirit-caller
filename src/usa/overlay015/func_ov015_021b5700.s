@@ -5,10 +5,10 @@
         .text
         .extern data_ov015_021b5d24
         .extern data_ov015_021b5d34
-        .extern func_0207eb80
-        .extern func_0207ecac
-        .extern func_0207ef74
-        .extern func_0208c79c
+        .extern NNS_G2dResetOamManagerBuffer
+        .extern NNS_G2dApplyOamManagerToHW
+        .extern NNS_G2dEntryOamManagerOam
+        .extern GXx_SetMasterBrightness_
         .extern _s32_div_f
         .extern func_ov015_021b2824
         .extern func_ov015_021b3f44
@@ -26,9 +26,9 @@ func_ov015_021b5700:
     str r6, [r0, #0x4]
 .L_1070:
     mov r0, r7
-    bl func_0207ecac
+    bl NNS_G2dApplyOamManagerToHW
     mov r0, r7
-    bl func_0207eb80
+    bl NNS_G2dResetOamManagerBuffer
     add r0, r7, #0x1c
     add r4, r4, #0x1
     cmp r4, #0x2
@@ -64,7 +64,7 @@ func_ov015_021b5700:
     mov r0, r8
     mov r1, r7
     mov r2, r2, lsr #0x10
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
 .L_110c:
     add r0, r7, #0x1c
     add r1, r8, #0x1c
@@ -87,10 +87,10 @@ func_ov015_021b5700:
     sub r4, r1, r0
     ldr r0, _LIT2
     mov r1, r4
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT3
     mov r1, r4
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, [r5, #0xc]
     cmp r0, #0x0
     bne .L_11b8
@@ -100,14 +100,14 @@ func_ov015_021b5700:
     bic r3, r1, #0x1f00
     mvn r1, #0xf
     str r3, [r2]
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r3, _LIT4
     mvn r1, #0xf
     ldr r2, [r3]
     add r0, r3, #0x6c
     bic r2, r2, #0x1f00
     str r2, [r3]
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     mov r6, #0x1
 .L_11b8:
     mov r0, r6

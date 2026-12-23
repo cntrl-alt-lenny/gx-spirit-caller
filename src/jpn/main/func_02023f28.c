@@ -5,9 +5,10 @@
  * and forms its address through the symbol, so each function holds two pool
  * words for one address. An extern or tentative declaration merges them.
  */
+#include <nitro/mi.h>
+
 typedef struct { int active; char rest[0x84]; } Entry;
 typedef struct { Entry *entries; int count; } Pool;
-extern void Fill32(int value, void *dest, unsigned int size);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 extern int func_02024314(Entry *o);

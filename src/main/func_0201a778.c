@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef struct { int w[3]; } Hdr3_t;
 typedef struct { int w[20]; } Tbl20_t;
 
@@ -6,7 +8,6 @@ extern char data_020b5ab8[];
 extern char data_020c5c7c[];
 extern char data_020c5c90[];
 extern int func_0201a4dc(void);
-extern int OS_SPrintf(char *buf, const char *fmt, ...);
 
 void func_0201a778(int a0, char *a1) {
     struct {

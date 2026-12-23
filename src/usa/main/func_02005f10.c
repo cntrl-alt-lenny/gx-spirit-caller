@@ -10,17 +10,17 @@ typedef struct {
     unsigned int rest:28;
 } State;
 extern State data_02103c94;
-extern void func_0209a11c(void);
-extern int func_0209a0c4(Touch *p);
-extern void func_02099b5c(Touch *dst, const Touch *src);
+extern void TP_RequestSamplingAsync(void);
+extern int TP_WaitRawResult(Touch *p);
+extern void TP_GetCalibratedPoint(Touch *dst, const Touch *src);
 void func_02005f10(void) {
     Touch raw;
     Touch t;
     State *p = &data_02103c94;
     do {
-        func_0209a11c();
-    } while (func_0209a0c4(&raw) != 0);
-    func_02099b5c(&t, &raw);
+        TP_RequestSamplingAsync();
+    } while (TP_WaitRawResult(&raw) != 0);
+    TP_GetCalibratedPoint(&t, &raw);
     p->up = 0;
     p->down = p->up;
     p->history <<= 1;

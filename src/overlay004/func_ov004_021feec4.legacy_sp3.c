@@ -11,15 +11,15 @@ typedef struct {
     s8 advance;
 } CharWidths;
 
-extern u16 func_02080114(Font *font, u32 key);
-extern void *func_020800b8(Font *font, u32 index);
+extern u16 NNS_G2dFontFindGlyphIndex(Font *font, u32 key);
+extern void *NNS_G2dFontGetCharWidthsFromIndex(Font *font, u32 index);
 
 static inline CharWidths *GetWidths(Font *font, u16 ch) {
-    u16 index = func_02080114(font, ch);
+    u16 index = NNS_G2dFontFindGlyphIndex(font, ch);
     if (index == 0xffff) {
         index = ((FontInfo *)font->resource)->defaultIndex;
     }
-    return func_020800b8(font, index);
+    return NNS_G2dFontGetCharWidthsFromIndex(font, index);
 }
 
 void func_ov004_021feec4(UiCanvas *dst, int x, int y, int color, int pitch, const u16 *str, int fontNo) {

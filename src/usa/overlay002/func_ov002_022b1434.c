@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -9,9 +11,7 @@ extern int func_0201d428(Obj *);
 extern void *func_02006bf0(void *, int, int);
 extern int func_0201e564(Obj *);
 extern void Task_Invoke(void *);
-extern void func_0209445c(int *, int *, unsigned int);
 extern void func_02001ba8(unsigned short *, unsigned short, unsigned short);
-extern void func_02094410(int, void *, int);
 extern void func_02001d48(int);
 extern void func_02001cec(void *, int, int);
 extern void func_0200506c(void *, char *, void *, int, int, int);
@@ -47,20 +47,20 @@ void func_ov002_022b1434(State *p) {
     obj.size = 0x160;
     func_0201e564(&obj);
     Task_Invoke(obj.task);
-    func_0209445c(data_020b4634,(int *)0x050006e0,0x20);
+    MIi_CpuCopyFast(data_020b4634,(int *)0x050006e0,0x20);
     func_02001ba8(palette,0x3ff,0);
-    func_0209445c((int *)palette,(int *)0x05000700,0x20);
-    func_0209445c((int *)palette,(int *)0x05000420,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000700,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000420,0x20);
     func_02001ba8(palette,0x27e0,0);
-    func_0209445c((int *)palette,(int *)0x05000720,0x20);
-    func_0209445c((int *)palette,(int *)0x05000440,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000720,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000440,0x20);
     func_02001ba8(palette,0,0x3ff);
-    func_0209445c((int *)palette,(int *)0x05000460,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000460,0x20);
     func_02001ba8(palette,0,0x27e0);
-    func_0209445c((int *)palette,(int *)0x05000480,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000480,0x20);
     base = (char *)0x06600000;
     dst = base + 0x10900;
-    func_02094410(0,dst,0x500);
+    MIi_CpuClearFast(0,dst,0x500);
     func_02001d48(0);
     {
         Coord pos;

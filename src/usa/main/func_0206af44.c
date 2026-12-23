@@ -1,7 +1,8 @@
-/* func_0206af44: func_020a7274(*a0, a1); then advance both *a3 and *a0 by a2. */
-extern void func_020a7274(int, int);
-void func_0206af44(int *a0, int a1, int a2, int *a3){
-    func_020a7274(*a0, a1);
-    *a3 += a2;
-    *a0 += a2;
+/* func_0206af44: appends `size` bytes at *dst, then moves *dst and *total on by that. */
+#include <runtime/string.h>
+
+void func_0206af44(char **dst, const void *src, int size, int *total) {
+    memcpy(*dst, src, size);
+    *total += size;
+    *dst += size;
 }

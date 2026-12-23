@@ -3,7 +3,7 @@
 extern const char data_ov004_0220b354[];
 extern const char data_ov004_0220b36c[];
 extern const char data_ov004_0220b384[];
-extern unsigned short func_0209e3ac(void);
+extern unsigned short WM_GetDispersionBeaconPeriod(void);
 
 int func_ov004_021fbbbc(int mode, u16 groupId, u16 channel) {
     if (data_ov004_02293c68->state != 1) {
@@ -23,7 +23,7 @@ int func_ov004_021fbbbc(int mode, u16 groupId, u16 channel) {
     func_ov004_021fcc30(3);
     data_ov004_02293c68->parentParam.tgid = groupId;
     data_ov004_02293c68->parentParam.channel = channel;
-    data_ov004_02293c68->parentParam.beaconPeriod = func_0209e3ac();
+    data_ov004_02293c68->parentParam.beaconPeriod = WM_GetDispersionBeaconPeriod();
     data_ov004_02293c68->parentParam.parentMaxSize = 0xd0;
     data_ov004_02293c68->parentParam.childMaxSize = 0x44;
     data_ov004_02293c68->parentParam.maxEntry = 2;

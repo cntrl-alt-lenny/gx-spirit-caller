@@ -1,5 +1,6 @@
-extern void *func_0208dcb4(void);
-extern void func_02094410(int value, void *dst, int size);
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 extern unsigned short func_ov006_021b6c00(char *base, int idx, int flag);
 extern int func_ov006_021cafcc(int *dst, int *src, int v);
 extern int func_ov006_021cb04c(int *dst, int kind, int digit, int x, int y);
@@ -12,13 +13,13 @@ extern Position data_ov006_021cbf94[];
 extern Position data_ov006_021cbfa8[];
 int func_ov006_021c0cbc(int *arg) {
     int *dst = data_ov006_0225e018;
-    char *screen = (char *)func_0208dcb4() + 0x40;
+    char *screen = (char *)G2S_GetBG3CharPtr() + 0x40;
     int x, last, i;
     Position *p;
     int div, y, n, value, special, xsmall, xlarge;
     int oldValue;
     if (arg[16] == 6) return 1;
-    func_02094410(0, screen + 0x5c00, 0x800);
+    MIi_CpuClearFast(0, screen + 0x5c00, 0x800);
     func_ov006_021cafcc(dst, arg + 1, (int)screen);
     switch (arg[16]) {
     case 0: case 3: case 5: i = 0; last = 3; break;

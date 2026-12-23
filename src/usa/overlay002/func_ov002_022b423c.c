@@ -1,5 +1,6 @@
+#include <nnsys/g2d.h>
+
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
-extern int func_0207ef74(void *, const void *, int);
 extern int data_ov002_022cd314[];
 extern int data_ov002_022cd65c[];
 typedef struct { int value; int rest[13]; } PlayerField;
@@ -24,7 +25,7 @@ void func_ov002_022b423c(int *p, int side) {
     do {
         s.attr = ((x & 0x1ff) << 16) | ((s.attr & 0xfe00ff00) | 0xb0);
         s.tile = (s.tile & ~0x3ff) | ((0x3480 + ((alt * 3 + 10 + i) << 6)) / 32);
-        func_0207ef74(data_ov002_022d0e9c, &s, 1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &s, 1);
         x += 8;
         i++;
     } while (i < 3);
@@ -43,7 +44,7 @@ void func_ov002_022b423c(int *p, int side) {
     do {
         s.attr = ((x & 0x1ff) << 16) | ((s.attr & 0xfe00ff00) | 0xb0);
         s.tile = (s.tile & ~0x3ff) | ((alt + ((player % 10) << 6)) / 32);
-        func_0207ef74(data_ov002_022d0e9c, &s, 1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &s, 1);
         player /= 10;
         x -= 8;
     } while (player != 0);

@@ -8,9 +8,9 @@
         .extern data_0218fe2c
         .extern data_021900dc
         .extern data_0219012c
-        .extern func_02092660
-        .extern func_020926d0
-        .extern func_020943b0
+        .extern OS_UnlockMutex
+        .extern OS_LockMutex
+        .extern MIi_CpuCopy16
         .global func_0201cb84
         .arm
 func_0201cb84:
@@ -32,7 +32,7 @@ func_0201cb84:
     ldrh r4, [r0, r2]
     ldr r0, _LIT3
     mov r2, r4
-    bl func_020943b0
+    bl MIi_CpuCopy16
     ldrh r1, [r5]
     ldr r2, _LIT4
     ldr r0, _LIT5
@@ -41,7 +41,7 @@ func_0201cb84:
     ldrh r5, [r2]
     mov r1, #0x0
     strh r1, [r2]
-    bl func_020926d0
+    bl OS_LockMutex
     ldr r1, _LIT0
     ldr r3, _LIT2
     ldr ip, [r1, #0x1c]
@@ -85,7 +85,7 @@ func_0201cb84:
     blt .L_f0
 .L_108:
     ldr r0, _LIT5
-    bl func_02092660
+    bl OS_UnlockMutex
     ldr r2, _LIT4
     mov r0, r4
     ldrh r1, [r2]

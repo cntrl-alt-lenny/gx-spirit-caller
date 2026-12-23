@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 extern void *func_020498f0(void);
 extern int func_0204682c(void);
 extern void *func_020467e4(int i);
@@ -10,7 +12,6 @@ typedef struct { char pad[0x40]; int field_40; } Obj020624cc;
 extern void func_020624cc(Obj020624cc *self, int val);
 extern char *func_02064f84(unsigned int addr, int port, char *buf);
 extern int func_02062600(void *obj, void *out, char *addr, char *text, int a, int timeout, void *arg, int flag);
-extern int OS_SNPrintf(char *buf, unsigned int len, const char *fmt, ...);
 extern char data_020ff968[];
 typedef struct { char pad[0x14]; volatile unsigned char index; char pad2[0x1fb]; unsigned int ips[32]; unsigned short ports[32]; } Context;
 #define B(p,n) (*(unsigned char *)((char *)(p)+(n)))

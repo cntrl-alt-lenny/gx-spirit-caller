@@ -2,11 +2,12 @@
  * (palette unk1CC), release the old built object, build the new one, and store
  * its handle. One of a 4-member family (894c/8b10/8bf4). */
 #include "ov016_core.h"
+#include <nitro/os_format.h>
+
 extern char data_ov016_021b93f8[];
 extern char data_ov016_021b9418[];
 extern char data_ov016_021b9438[];
 extern char data_ov016_021b9458[];
-extern void OS_SPrintf(void *a, void *b, int c);
 extern void func_0201eee8(int a, void *b, void *c);
 extern void func_0201e78c(void);
 extern void func_0201ef3c(void *a, void *b, void *c, int d, int e, int f, void *g, int h, int i, void *j);

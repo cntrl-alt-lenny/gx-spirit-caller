@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     char pad0[0x68];
     int resource;
@@ -16,8 +18,6 @@ typedef struct {
 typedef struct { int type; Obj *obj; int flags; } Request;
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 extern void Task_InvokeLocked(void *p);
-extern void Fill32(int value, void *dest, int size);
-extern void Copy32(const void *src, void *dest, int size);
 extern int func_02006c0c(int resource, int align, int flags);
 extern int func_0201d760(int arg);
 extern int func_02022d54(Request *request);

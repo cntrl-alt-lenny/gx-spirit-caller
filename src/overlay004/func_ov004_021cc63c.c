@@ -1,9 +1,9 @@
 #include "game/ov004_core.h"
+#include <runtime/string.h>
 
 extern char data_02105989[];
 struct Input { char pad[0xa3c]; unsigned char kind:3; unsigned char rest:5; char gap[0x27]; int value; };
 extern char data_02104f4c[];
-extern char *func_020aadf8(char *dst, const char *src);
 extern int func_0201cfa0(void);
 extern int func_ov004_021cc2f0(void);
 extern int func_ov004_021cc3c0(void);
@@ -18,7 +18,7 @@ void func_ov004_021cc63c(void) {
     s->list[0].kind = 5;
     s->list[0].lang = ((struct Input *)data_02104f4c)->kind;
     s->list[0].word.packed = ((struct Input *)data_02104f4c)->value;
-    func_020aadf8(s->list[0].name.chars, data_02105989);
+    strcpy(s->list[0].name.chars, data_02105989);
     for (i = 1; i < 5; i++) s->list[i].kind = 0;
     s->scroll = 0;
     switch (s->step) {

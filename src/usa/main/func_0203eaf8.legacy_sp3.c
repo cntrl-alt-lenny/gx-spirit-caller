@@ -1,9 +1,10 @@
 /* func_0203eaf8: legacy_sp3 tier (1.2/sp4). Cascades through several
  * (b,c)/result checks, tail-calling one of several handlers.
  */
+#include <nitro/wcm.h>
+
 extern int func_0203c8b0(int a);
 extern int func_0203c838(void);
-extern int func_0207b510(void);
 extern int func_0203e90c(int a);
 extern int func_0203e410(int a, int b);
 extern int func_0203e868(int a);
@@ -13,7 +14,7 @@ extern int func_0203e5c0(int a);
 int func_0203eaf8(void) {
     int a = func_0203c8b0(0x10);
     int b = func_0203c838();
-    int c = func_0207b510();
+    int c = WCM_GetPhase();
     int r;
 
     if (b == 2 && c == 3) {

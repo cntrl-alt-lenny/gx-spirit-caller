@@ -8,15 +8,15 @@
  *     cmp   r0, #0x0
  *     moveq r0, #0x0
  *     ldmeqia sp!, {r3, pc}
- *     bl    func_0209e35c
+ *     bl    WM_GetLinkLevel
  *     ldmia sp!, {r3, pc}
  */
 
 extern int func_0201cf34(void);
-extern int func_0209e35c(int x);
+extern int WM_GetLinkLevel(int x);
 
 int func_0201cfc0(void) {
     int r = func_0201cf34();
     if (r == 0) return 0;
-    return func_0209e35c(r);
+    return WM_GetLinkLevel(r);
 }

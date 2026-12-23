@@ -1,3 +1,5 @@
+#include <nnsys/snd_arc_info.h>
+
 typedef struct {
     int hdr;
     unsigned short vals[4];
@@ -8,15 +10,13 @@ typedef struct {
     unsigned int hibyte : 8;
 } Packed0203a5d4;
 
-extern T0203a5d4 *func_020892c4(int x);
-extern Packed0203a5d4 *func_02089260(unsigned short id);
 extern int func_02039180(int a, int b, int c, int d);
 extern int func_0203953c(int a, int b, int c);
 
 int func_0203a5d4(int a0, int a1, int a2) {
     int i;
     T0203a5d4 *t;
-    t = func_020892c4(a1);
+    t = NNS_SndArcGetBankInfo(a1);
     if (t == 0) {
         return 0;
     }
@@ -25,7 +25,7 @@ int func_0203a5d4(int a0, int a1, int a2) {
         if (t->vals[i] == 0xffff) {
             continue;
         }
-        p = func_02089260(t->vals[i]);
+        p = NNS_SndArcGetWaveArcInfo(t->vals[i]);
         if (p == 0) {
             return 0;
         }

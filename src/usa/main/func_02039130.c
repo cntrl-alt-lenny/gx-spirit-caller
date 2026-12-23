@@ -1,3 +1,9 @@
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
+#include <nnsys/fnd.h>
+#include <nnsys/snd_arc.h>
+#include <nnsys/snd_arc_info.h>
+
 typedef unsigned char u8;
 typedef struct { unsigned id:24; unsigned flags:8; } Ref;
 typedef struct { unsigned short state; char pad[2]; unsigned short mode; short index; } Ctl;
@@ -18,16 +24,9 @@ extern void func_02038f60(thing_t *t);
 extern int func_02039940(int *a, Ref *b);
 extern void *func_0203a7fc(int a0);
 extern void func_0203a848(int a0);
-extern void func_0207d044(char *r0, char *r1);
 typedef owner_0207d430_t Owner;
 extern unsigned func_0207d2c4(Owner *p, int alignment);
-extern int func_0207d348(owner_0207d430_t *p);
-extern void func_02088f20(int idx, int arg);
-extern unsigned int func_02088f3c(unsigned int idx);
-extern void *func_02089178(int idx);
-extern void *func_020891dc(int idx);
-extern void func_0209281c(void *, int);
-extern void Fill32(int, void *, int);
+extern int NNS_FndGetTotalFreeSizeForExpHeap(owner_0207d430_t *p);
 
 Rec *func_02039130(Out *out, int a, int b, int flags) {
     Rec *rec;
@@ -44,22 +43,22 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
     int kind;
     int id;
     if (data_0219c3a0.mode) {
-        ap = func_020891dc(a);
+        ap = NNS_SndArcGetBankInfo(a);
         if (!ap) return 0;
-        bp = func_02089178(b);
+        bp = NNS_SndArcGetWaveArcInfo(b);
         if (!bp) return 0;
         func_02039940(ap, bp);
-        return (Rec *)func_02088f3c(bp->id);
+        return (Rec *)NNS_SndArcGetFileAddress(bp->id);
     }
     if (flags & 0x400) {
         dir = -1;
         kind = 2;
         if (flags & 0x200) kind = 1;
     } else { kind = 0; dir = 1; }
-    ap = func_020891dc(a);
+    ap = NNS_SndArcGetBankInfo(a);
     if (!ap) return 0;
     key = *ap;
-    bp = func_02089178(b);
+    bp = NNS_SndArcGetWaveArcInfo(b);
     if (!bp) return 0;
     fileid = bp->id;
     count = (unsigned short)data_0219b21c[b].b;
@@ -70,7 +69,7 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
         size2 = size + count * 4 + 4;
         rec = (Rec *)func_02038c34((int)data_0219b250, size2 + 0x20, dir << 5);
         if (!rec) return 0;
-        func_0209281c(rec, size2 + 0x40);
+        DC_FlushRange(rec, size2 + 0x40);
         rec->id = fileid;
         rec->f8 = 0;
         rec->refs = 1;
@@ -83,9 +82,9 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
         if (flags & 0x8000) {
             if (func_02038e08(0, fileid, rec->data, size, 0, 0) != size) return 0;
             rec->status = 1;
-            func_02088f20(fileid, (int)rec->data);
+            NNS_SndArcSetFileAddress(fileid, (int)rec->data);
         }
-        func_0207d044(data_0219c3b4, (char *)rec);
+        NNS_FndAppendListObject(data_0219c3b4, (char *)rec);
     }
     id = data_0219c3a0.index | 0x86f0000;
     other = func_0203a7fc(id);
@@ -98,7 +97,7 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
             if (func_0207d2c4(data_0219b250, 0x20) >= (unsigned)needed)
                 other = (Rec *)func_02038c34((int)data_0219b250, size, dir << 5);
         } else {
-            if ((unsigned)func_0207d348(data_0219b250) >= (unsigned)needed)
+            if ((unsigned)NNS_FndGetTotalFreeSizeForExpHeap(data_0219b250) >= (unsigned)needed)
                 other = (Rec *)func_02038c34((int)data_0219b250, size, dir << 5);
         }
         if (!other) {
@@ -106,7 +105,7 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
             if (!rec->refs) func_0203a848((int)rec);
             return 0;
         }
-        func_0209281c(other, size);
+        DC_FlushRange(other, size);
         other->id = id;
         other->f8 = 0;
         other->refs = 1;
@@ -123,7 +122,7 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
         *(short *)((char *)other + 0x2e) = fileid;
         *(int *)((char *)other + 0x24) = data_0219b23c[a] << 5;
         *(int *)((char *)other + 0x20) = 0;
-        func_0207d044(data_0219c3b4, (char *)other);
+        NNS_FndAppendListObject(data_0219c3b4, (char *)other);
         out->f57 = 0;
         out->f56 = 8;
     }

@@ -1,3 +1,7 @@
+#include <nitro/fs.h>
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
+
 typedef struct {
     char _pad0[0x24];
     int lo;
@@ -30,13 +34,8 @@ extern int func_02006b4c(void *a, void *b, signed char *c);
 extern int func_02007104(int name, char *pattern);
 extern int func_02038ad4(strm_t *strm, void *buf, int len);
 extern unsigned func_0207d3ac(Owner *p, int alignment);
-extern void func_020928e8(void *p, int len);
-extern void func_02092904(void *p, int len);
-extern void func_020947d0(void *src, void *dst);
 extern int func_020948f0(T_020949f0 *p, void *src, int len);
 extern void func_020949f0(T_020949f0 *p, int a1, int *a2);
-extern int func_02097ea4(obj_t *p, int val, int mode);
-extern int func_02097ff0(int *self);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 
@@ -55,15 +54,15 @@ void *func_02006c0c(void *path, int align, int flags) {
         int available;
 
         func_02038ad4(&file, &header, offset);
-        func_020928e8(&header, offset);
+        DC_StoreRange(&header, offset);
         dst = Task_PostLocked((unsigned)header >> 8, align, flags);
         available = func_0207d3ac(data_02104f1c.heap, offset);
         if (available >= size) {
             void *buf = Task_PostLocked(size, align, flags);
-            func_02097ea4(&file, 0, 0);
+            FS_SeekFile(&file, 0, 0);
             func_02038ad4(&file, buf, size);
-            func_02097ff0((int *)&file);
-            func_020947d0(buf, dst);
+            FS_CloseFile((int *)&file);
+            MI_UncompressLZ8(buf, dst);
             Task_InvokeLocked(buf);
         } else {
             void *buf;
@@ -74,22 +73,22 @@ void *func_02006c0c(void *path, int align, int flags) {
             func_020949f0(&ctx, (int)dst, &header);
             for (; offset < size; offset += n) {
                 n = limit <= size - offset ? limit : size - offset;
-                func_02097ea4(&file, offset, 0);
+                FS_SeekFile(&file, offset, 0);
                 func_02038ad4(&file, buf, n);
-                func_020928e8(buf, n);
+                DC_StoreRange(buf, n);
                 func_020948f0(&ctx, buf, n);
             }
-            func_02097ff0((int *)&file);
+            FS_CloseFile((int *)&file);
             Task_InvokeLocked(buf);
         }
-        func_02092904(dst, (unsigned)header >> 8);
+        DC_FlushRange(dst, (unsigned)header >> 8);
         return dst;
     } else {
         int size = file.hi - file.lo;
         void *buf = Task_PostLocked(size, align, flags);
         func_02038ad4(&file, buf, size);
-        func_02097ff0((int *)&file);
-        func_02092904(buf, size);
+        FS_CloseFile((int *)&file);
+        DC_FlushRange(buf, size);
         return buf;
     }
 }

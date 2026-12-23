@@ -13,8 +13,9 @@
  *     pop   {r3, r4, r5, pc}
  */
 
+#include <nitro/mi.h>
+
 extern int Ov015_SelectVramBank(void *self);
-extern void Fill32(int value, int dst, int len);
 
 void func_ov015_021b2cb8(void *self, int a1, int a2) {
     Fill32(0, Ov015_SelectVramBank(self) + (a1 << 5), a2 << 5);

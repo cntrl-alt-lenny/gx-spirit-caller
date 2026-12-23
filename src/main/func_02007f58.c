@@ -1,4 +1,5 @@
-extern void func_020945f4(void *dst, int val, int size);
+#include <nitro/mi.h>
+
 extern void func_02018be8(void);
 extern int func_02007e8c(void);
 extern void func_02007278(void);
@@ -23,7 +24,7 @@ extern T0210593c data_0210593c;
 void func_02007f58(void) {
     unsigned int v;
 
-    func_020945f4(data_02104f4c, 0, 0x1b0c);
+    MI_CpuFill8(data_02104f4c, 0, 0x1b0c);
     func_02018be8();
 
     data_0210593c.field_62 = 1;

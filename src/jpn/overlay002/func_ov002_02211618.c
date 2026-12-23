@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct Card {
     unsigned short w0;
     unsigned short side : 1;
@@ -7,18 +9,12 @@ struct Card {
     unsigned short pad3 : 8;
 };
 
-struct Side {
-    unsigned char pad[0x418];
-    int slots[1];
-    unsigned char pad2[0x868 - 0x41c];
-};
-
 struct G {
     unsigned char pad[0x5a8];
     int mode;
 };
 extern struct G data_ov002_022ce1a8;
-extern struct Side data_ov002_022cf08c[];
+
 extern void func_ov002_021e2a4c();
 extern void func_ov002_021e2b6c();
 extern int func_ov002_0223de04(struct Card *c, int n);
@@ -36,7 +32,7 @@ int func_ov002_02211618(struct Card *c)
             r = func_ov002_0223de04(c, c->cnt - 1);
             r = func_ov002_021b98d4(c->side, r);
             if (r >= 0)
-                func_ov002_021d7c1c(c, c->side, &data_ov002_022cf08c[c->side & 1].slots[r]);
+                func_ov002_021d7c1c(c, c->side, (int *)&data_ov002_022cf08c.players[c->side & 1].grave[r]);
             c->cnt = (unsigned short)(c->cnt + 0xffff);
             return 0x7f;
         }

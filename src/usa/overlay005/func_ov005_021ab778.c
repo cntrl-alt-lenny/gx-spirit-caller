@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned short u16;
 typedef struct { int index; u16 first,last,previous; } State;
 typedef struct { int x,y; } Vec;
@@ -10,12 +12,11 @@ typedef struct {
  unsigned short f0:4; unsigned short count:2; unsigned short rest:10;
  u16 pad5e; int f60; void (*hit)(int,short *); void (*done)(void);
 } Obj;
-extern u16 func_0207eb40(State *s);
 extern void func_020060f4(int *out_a,int *out_b);
 extern unsigned int func_02006148(void);
 extern u16 NNS_G2dMakeCellToOams(void *,u16,void *,void *,Vec *,u16,int);
 int func_ov005_021ab778(Obj *p,int step,State *s,char **out) {
- int available=func_0207eb40(s);
+ int available=NNS_G2dGetOamManagerOamCapacity(s);
  int changed=0;
  int delta;
  if(p->remaining>0) {

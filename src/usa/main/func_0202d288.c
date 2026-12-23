@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct {
     int w0;
     char pad4[0x1c];
@@ -25,8 +28,6 @@ extern void Task_Invoke(void *p);
 extern void func_0201d428(void *p);
 extern int func_0201d4dc(int a);
 extern void func_0201e564(void *p);
-extern void OS_SPrintf(char *buf, char *fmt, char *arg);
-extern void func_02094410(int v, void *dst, int n);
 
 void func_0202d288(int a) {
     Req r;
@@ -46,6 +47,6 @@ void func_0202d288(int a) {
         func_0201e564(&r);
         Task_Invoke((void *)r.f0);
     } else {
-        func_02094410(0, (char *)func_0201d4dc(data_0219ac68.w6c) + 0x2160, 0x80);
+        MIi_CpuClearFast(0, (char *)func_0201d4dc(data_0219ac68.w6c) + 0x2160, 0x80);
     }
 }

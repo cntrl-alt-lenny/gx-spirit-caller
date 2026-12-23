@@ -3,10 +3,12 @@
  * manager pointer.
  *
  *   ldrh r1,[r3,#0x12]; orr r1,r1,#2; strh r1,[r3,#0x12]  -> mgr->f12 |= 2
- *   func_02091d24(&data_0219b490, func_0203991c, 0, a+b, b, c)
- *   func_020919d8(&data_0219b490)
+ *   OS_CreateThread(&data_0219b490, func_0203991c, 0, a+b, b, c)
+ *   OS_WakeupThreadDirect(&data_0219b490)
  *   return &data_0219b490
  */
+
+#include <nitro/os_sync.h>
 
 typedef struct {
     char           _pad_00[0x12];
@@ -18,12 +20,10 @@ typedef void (*Cb)(void);
 extern Mgr data_0219b2e0;
 extern int data_0219b490;   /* opaque handle object; address is passed */
 extern void func_0203991c(void);
-extern void func_02091d24(int *obj, Cb cb, int z, int sum, int b, int c);
-extern void func_020919d8(int *obj);
 
 int *func_02037968(int a, int b, int c) {
     data_0219b2e0.f12 |= 2;
-    func_02091d24(&data_0219b490, func_0203991c, 0, a + b, b, c);
-    func_020919d8(&data_0219b490);
+    OS_CreateThread(&data_0219b490, func_0203991c, 0, a + b, b, c);
+    OS_WakeupThreadDirect(&data_0219b490);
     return &data_0219b490;
 }

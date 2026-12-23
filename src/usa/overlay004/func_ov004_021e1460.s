@@ -5,8 +5,8 @@
         .extern data_ov004_02292710
         .extern data_ov004_02292774
         .extern data_ov004_0229280c
-        .extern func_020a7274
-        .extern func_020a72e0
+        .extern memcpy
+        .extern memset
         .extern func_ov004_021df19c
         .extern func_ov004_021e1acc
         .global func_ov004_021e1460
@@ -79,7 +79,7 @@ func_ov004_021e1460:
     ldr r0, _LIT2
     add r1, r5, #0x0
     ldr r2, [sp, #0x10]
-    bl func_020a7274
+    bl memcpy
     mov r0, #0x1
     str r0, [sp, #0x4]
     b .L_18a
@@ -162,7 +162,7 @@ func_ov004_021e1460:
     add r0, r0, r1
     add r1, r7, #0x0
     mov r2, #0x20
-    bl func_020a72e0
+    bl memset
     ldr r0, _LIT2
     ldr r0, [r0, #0x5c]
     cmp r0, #0x1
@@ -199,7 +199,7 @@ func_ov004_021e1460:
     add r0, r0, r1
     add r1, r5, #0x0
     ldr r2, [sp, #0x10]
-    bl func_020a7274
+    bl memcpy
     b .L_18a
 .L_168:
     ldr r2, _LIT8
@@ -217,7 +217,7 @@ func_ov004_021e1460:
     ldr r0, _LIT8
     add r1, r5, #0x0
     ldr r2, [sp, #0x10]
-    bl func_020a7274
+    bl memcpy
 .L_18a:
     add r0, sp, #0x8
     ldr r1, [sp]

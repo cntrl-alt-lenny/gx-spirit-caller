@@ -4,22 +4,22 @@
     .data       start:0x021cb920 end:0x021cbc00 kind:data align:32
     .bss        start:0x021cbc00 end:0x021cc1e0 kind:bss align:32
 
-src/overlay013/func_ov013_021c9d60.c:
+src/overlay013/Ov013_OnVBlank.c:
     complete
     .text start:0x021c9d60 end:0x021c9d74
-src/overlay013/func_ov013_021c9d74.c:
+src/overlay013/Ov013_InitAcademy.c:
     complete
     .text start:0x021c9d74 end:0x021c9ff8
 
-src/overlay013/ov013_021c9ff8.c:
+src/overlay013/func_ov013_021c9ff8.c:
     complete
     .text start:0x021c9ff8 end:0x021ca024
 
-src/overlay013/func_ov013_021ca024.c:
+src/overlay013/Ov013_LoadNewBackground.c:
     complete
     .text start:0x021ca024 end:0x021ca15c
 
-src/overlay013/func_ov013_021ca15c.c:
+src/overlay013/Ov013_LoadBackgrounds.c:
     complete
     .text start:0x021ca15c end:0x021ca294
 
@@ -27,40 +27,40 @@ src/overlay013/Ov013_GetPageCount.c:
     complete
     .text start:0x021ca294 end:0x021ca2b8
 
-src/overlay013/func_ov013_021ca2b8.c:
+src/overlay013/Ov013_OpenPlaceMenu.c:
     complete
     .text start:0x021ca2b8 end:0x021ca42c
-src/overlay013/func_ov013_021ca42c.c:
+src/overlay013/Ov013_StartAcademy.c:
     complete
     .text start:0x021ca42c end:0x021ca5d4
-src/overlay013/Ov013_SetBlendAlpha.c:
+src/overlay013/Ov013_ScrollBackgrounds.c:
     complete
     .text start:0x021ca5d4 end:0x021ca618
 
-src/overlay013/Ov013_SlotToCell.c:
+src/overlay013/Ov013_GetPlacePicture.c:
     complete
     .text start:0x021ca618 end:0x021ca68c
 
-src/overlay013/Ov013_SetPage.c:
+src/overlay013/Ov013_GoToPlace.c:
     complete
     .text start:0x021ca68c end:0x021ca70c
 
 
-src/overlay013/func_ov013_021ca70c.c:
+src/overlay013/Ov013_StartPlaceScript.c:
     complete
     .text start:0x021ca70c end:0x021ca7cc
-src/overlay013/func_ov013_021ca7cc.c:
+src/overlay013/Ov013_UpdateAcademy.c:
     complete
     .text start:0x021ca7cc end:0x021cb644
 
-src/overlay013/Ov013_InitGraphics.c:
+src/overlay013/Ov013_FreeAcademy.c:
     complete
     .text start:0x021cb644 end:0x021cb674
 
-src/overlay013/func_ov013_021cb674.c:
+src/overlay013/Ov013_FinishAcademy.c:
     complete
     .text start:0x021cb674 end:0x021cb700
-src/overlay013/func_ov013_021cb700.c:
+src/overlay013/Ov013_RunAcademyScene.c:
     complete
     .text start:0x021cb700 end:0x021cb750
 
@@ -72,11 +72,11 @@ src/overlay013/data_ov013_021cb7b4.c:
     complete
     .rodata start:0x021cb7b4 end:0x021cb91c
 
-src/overlay013/data_ov013_021cb9b0.c:
+src/overlay013/gOv013_AcademySteps.c:
     complete
     .data start:0x021cb9b0 end:0x021cb9c4
 
-src/overlay013/data/data_ov013_021cbb1c.c:
+src/overlay013/data/gOv013_LineBreak.c:
     complete
     .data start:0x021cbb1c end:0x021cbb20
 

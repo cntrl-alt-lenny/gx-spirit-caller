@@ -1,7 +1,7 @@
 /* data_020beedc -- [hl][wl][2] lookup table (32 bytes, 4-aligned).
  *
- * 3 independent consumers (func_02080280.s, func_02080728.s,
- * func_02081498.s) all compute base + hl*8 + wl*2 (two separate ldrb
+ * 3 independent consumers (func_02080280.s, NNS_G2dCharCanvasInitForOBJ1D.s,
+ * GetCharIndex1D.s) all compute base + hl*8 + wl*2 (two separate ldrb
  * loads, never ldrh -- byte order is load-bearing, keep as
  * unsigned char[2] not unsigned short), where hl/wl are each derived by
  * an identical `cmp #0x8 / movge ,#0x3 / clzlt / rsblt` capped-log2 idiom

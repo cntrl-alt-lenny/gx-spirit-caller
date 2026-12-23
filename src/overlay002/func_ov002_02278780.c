@@ -1,17 +1,11 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
 struct Phase { u32 phase:8, rest:24; };
-struct Card { u32 id:13, flag:1, pad:8, value:8, rest:2; u8 pad4[16]; };
-struct Player { u8 pad[48]; struct Card cards[16]; u8 tail[1784]; };
 struct Packed { u32 value:9, player:1, slot:4, zero:1, one:1, clear:1, flag:1, mode:2, rest:12; };
-struct Command { u32 card:16, slot:5, kind:2, pad:5, flag:1, pad2:2, player:1; };
 extern struct Phase data_ov002_022cd318;
 extern int data_ov002_022cd744[];
-extern u8 data_ov002_022d016c[];
-extern u8 data_ov002_022cf170[];
-extern struct Player data_ov002_022cf16c[];
-struct Entry { u16 id:13, rest:3; u16 pad; };
-extern struct Entry data_ov002_022d0250[];
+
 extern u8 data_ov002_022ce288[];
 extern int func_0202e2f8(int unused0);
 extern void func_ov002_021ae638(int p, unsigned int b, unsigned int c);
@@ -43,11 +37,11 @@ int func_ov002_02278780(void) {
    if (func_ov002_021c9df0(s->player) == 0) s->mode = 0;
    else {
     if (data_ov002_022cd744[s->player] == 1) {
-     *(int *)(data_ov002_022d016c+0xd44) = func_ov002_022862cc(s->player,s->card,s->active,s->count,(int)s->list,1);
+     data_ov002_022cf16c.dialogResult = func_ov002_022862cc(s->player,s->card,s->active,s->count,(int)s->list,1);
     } else {
      if ((s->index >> 1) == 0) {
-      s->index = s->player + (*(u32 *)(data_ov002_022cf170+(s->player & 1)*0x868) << 1);
-      data_ov002_022d0250[s->index].id = (u16)s->card;
+      s->index = s->player + (data_ov002_022cf16c.players[s->player & 1].nextIndex << 1);
+      data_ov002_022cf16c.records[s->index].id = (u16)s->card;
      }
      func_ov002_021ae638(0xf7,s->index,s->active);
     }
@@ -57,7 +51,7 @@ int func_ov002_02278780(void) {
   return 0;
  case 1:
   if (s->mode == 2) {
-   s->mode = *(int *)(data_ov002_022d016c+0xd44);
+   s->mode = data_ov002_022cf16c.dialogResult;
    if (!s->mode) s->active = 1;
   }
   if (s->active) {
@@ -92,7 +86,7 @@ int func_ov002_02278780(void) {
   return 0;
  case 8:
   {
-   if (!data_ov002_022cf16c[s->player & 1].cards[s->slot].id) return 1;
+   if (!data_ov002_022cf16c.players[s->player & 1].slots[s->slot].card.id) return 1;
    func_ov002_021d479c((u16)((s->player?0x8000:0)|0x45),(u16)s->slot,data_ov002_022cd300.flags,s->count);
   }
   data_ov002_022cd318.phase++;
@@ -123,7 +117,7 @@ int func_ov002_02278780(void) {
     func_ov002_021d59cc(s->player,s->slot,s->savedCard,2,(u16)value);
    } break;
   case 0x1a65:
-   func_ov002_021d59cc(s->player,s->slot,s->savedCard,(u16)((u8)((*(int *)(data_ov002_022d016c+0xcec)!=s->player)+1)<<4|2),0); break;
+   func_ov002_021d59cc(s->player,s->slot,s->savedCard,(u16)((u8)((data_ov002_022cf16c.turnPlayer!=s->player)+1)<<4|2),0); break;
   }
   if (func_ov002_021bad58(s->player,s->slot)) {
    send=0;
@@ -142,7 +136,7 @@ int func_ov002_02278780(void) {
     packed.slot=s->slot;
     packed.one=1;
     packed.zero=s->mode;
-    packed.value=data_ov002_022cf16c[s->player & 1].cards[s->slot].flag + data_ov002_022cf16c[s->player & 1].cards[s->slot].value * 2;
+    packed.value=data_ov002_022cf16c.players[s->player & 1].slots[s->slot].card.player + data_ov002_022cf16c.players[s->player & 1].slots[s->slot].card.index * 2;
     packed.clear=0;
     packed.flag=(data_ov002_022cd300.flags&1)>0;
     packed.mode=s->distinct;

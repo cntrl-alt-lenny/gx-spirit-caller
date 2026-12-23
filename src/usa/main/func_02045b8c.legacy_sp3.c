@@ -1,4 +1,5 @@
-extern char *Strchr(char *s, int c);
+#include <runtime/string_size.h>
+
 extern void func_02045bd4(const char *key, const char *value, char *out, int sep);
 extern int func_020aace8(const char *s);
 

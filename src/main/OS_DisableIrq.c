@@ -4,7 +4,7 @@
  *
  * mrs/msr are privileged CPSR-access instructions with no C equivalent —
  * mwcc cannot generate this from any C variation, so it ships as
- * `asm void` + `nofralloc` (see src/main/func_02093294.c). Standard NitroSDK
+ * `asm void` + `nofralloc` (see src/main/OSi_AlarmHandler.c). Standard NitroSDK
  * identity — the same instruction sequence appears verbatim in every other
  * NDS decomp that matches this symbol (pokeplatinum, dqix,
  * SonicRushAdventure-Decomp).

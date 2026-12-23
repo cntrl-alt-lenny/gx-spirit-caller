@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+# Adapted from zeldaret/ph (CC0): https://github.com/zeldaret/ph
+# See THIRD-PARTY.md.
+
 from pathlib import Path
 import argparse
 import hashlib

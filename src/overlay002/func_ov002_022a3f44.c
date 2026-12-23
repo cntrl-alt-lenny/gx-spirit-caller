@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct {
@@ -17,14 +21,6 @@ extern int func_0201e5b8(Obj *);
 extern void Task_Invoke(void *);
 extern int func_0208cf58(void);
 extern int func_0208cf44(void);
-extern void func_0208da2c(int);
-extern void func_0208c8cc(u32, u32, u32);
-extern void func_0208c8b0(u32);
-extern int func_0208e120(void);
-extern int func_0208e014(void);
-extern int func_0208e0a0(void);
-extern int func_0208df94(void);
-extern void func_02094504(int, int, u32);
 extern void func_0208e2f4(u16 *, int, int);
 extern void func_ov002_022b809c(void *, int, int);
 extern char data_ov002_022cbed8[], data_ov002_022cbef8[];
@@ -50,14 +46,14 @@ void func_ov002_022a3f44(void) {
     }
     func_0208cf58();
     func_0208cf44();
-    func_0208da2c(0x60);
-    func_0208c8cc(1, 5, 1);
+    GX_SetBankForBG(0x60);
+    GX_SetGraphicsMode(1, 5, 1);
     *(volatile u16 *)0x0400000c &= ~3;
     *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & 0x43) | 0x4700;
-    func_02094504(0, func_0208e120(), 0x800);
+    MIi_CpuClearFast(0, G2_GetBG2ScrPtr(), 0x800);
     *(volatile u16 *)0x0400000e &= ~3;
     *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x4f04;
-    func_02094504(0, func_0208e014(), 0x800);
+    MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), 0x800);
     func_0201d47c(&x);
     flags = x.flags;
     flags = (flags & ~0xf) | 2;
@@ -74,13 +70,13 @@ void func_ov002_022a3f44(void) {
     x.fc = 0;
     x.f10 = -1;
     func_0201e5b8(&x);
-    func_0208c8b0(5);
+    GXS_SetGraphicsMode(5);
     *(volatile u16 *)0x0400100c &= ~3;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5e10;
-    func_02094504(0, func_0208e0a0(), 0x800);
+    MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
     *(volatile u16 *)0x0400100e &= ~3;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x5f18;
-    func_02094504(0, func_0208df94(), 0x800);
+    MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
     func_0201d47c(&y);
     flags = y.flags;
     y.f8 = 0;

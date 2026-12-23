@@ -1,14 +1,9 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 id; u16 side:1, pad:11, mode:2, rest:2; char gap[16]; unsigned int value; };
-struct Row { unsigned id:13, flag:1, pad:8, level:8, rest:2; char tail[16]; };
-struct Entry { u16 id:13, rest:3; u16 other; };
 struct Node;
 struct node;
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf814[];
-extern int data_ov002_022cf0cc[];
-extern struct Entry data_ov002_022d0170[];
+
 extern struct { char pad[0x5a8]; int state; } data_ov002_022ce1a8;
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
@@ -32,10 +27,10 @@ int func_ov002_0221d340(struct Self *self) {
    lo=(u8)raw;
    hi=(u8)((u16)raw >> 8);
    if (func_ov002_02257564((int)self,lo,hi)) {
-    struct Row *rows=(struct Row *)(data_ov002_022cf08c+(lo&1)*0x868+0x30);
-    int level=rows[hi].level*2+rows[hi].flag;
+    Ov002Slot *rows = data_ov002_022cf08c.players[lo&1].slots;
+    int level=rows[hi].card.index*2+rows[hi].card.player;
     if (!func_ov002_021de588(self,lo,hi,0x40)) return 0;
-    if (!func_0202e2a4(rows[hi].id)) {
+    if (!func_0202e2a4(rows[hi].card.id)) {
      func_ov002_021e267c(self->side,self->id,0x21,(u16)(func_ov002_021c1008(lo,hi,1)*4+level*8));
     }
    }
@@ -52,7 +47,7 @@ int func_ov002_0221d340(struct Self *self) {
   switch(data_ov002_022ce1a8.state) {
   case 0x80:
    if (hi==15) {
-    u16 value=*(u16 *)(data_ov002_022cf814+(lo&1)*0x868+index*2);
+    u16 value=data_ov002_022cf08c.players[lo&1].removedValues[index];
     if ((u8)value==0x40) {
      u8 flags=value>>8;
      u8 high=(flags&0xf0)>>4;
@@ -66,12 +61,12 @@ int func_ov002_0221d340(struct Self *self) {
    }
    return 0;
   case 0x7f:
-   if (!func_0202e1e0(data_ov002_022d0170[number].id)) {
+   if (!func_0202e1e0(data_ov002_022cf08c.records[number].id)) {
     func_ov002_021de390(lo,hi,0,0);
     return 0;
    }
    if(lo!=side) {
-    func_ov002_021e2ca4(lo,hi,0, !(*(unsigned int *)((char *)data_ov002_022cf0cc+(lo&1)*0x868+hi*20)&1));
+    func_ov002_021e2ca4(lo,hi,0, !(data_ov002_022cf08c.players[lo&1].slots[hi].flags&1));
    }
    func_ov002_021e2ca4(lo,hi,0x15,0);
    return 0;

@@ -1,10 +1,10 @@
-/* func_02032cd8: helper-then-dispatch via field 0xf10 (sp1p5 default).
+/* func_02032cd8: helper-then-dispatch via field 0xf08 (sp1p5 default).
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0
  *     mov   r4, r1
  *     bl    func_02032638
- *     ldr   r2, [r0, #0xf10]      ; r2 = ctx->fn
+ *     ldr   r2, [r0, #0xf08]      ; r2 = ctx->fn
  *     cmp   r2, #0x0
  *     popeq {r3, r4, r5, pc}
  *     mov   r0, r5
@@ -16,8 +16,8 @@
 typedef void (*fn_02032d2c_t)(void *a, void *b);
 
 typedef struct {
-    char            _pad[0xf10];
-    fn_02032d2c_t   fn;          /* +0xf10 */
+    char            _pad[0xf08];
+    fn_02032d2c_t   fn;          /* +0xf08 */
 } ctx_02032d2c_t;
 
 extern ctx_02032d2c_t *func_02032638(void);

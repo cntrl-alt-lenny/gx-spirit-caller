@@ -7,7 +7,7 @@ static inline void SetObjPosition(UiOam *obj, int x, int y) {
 }
 
 void func_ov004_021ece2c(void) {
-    int y = 0x36 - func_0208bd88(data_ov004_02293bb0, 0x1c);
+    int y = 0x36 - FX_ModS32(data_ov004_02293bb0, 0x1c);
     int count = data_ov004_02293bb4->visibleCount;
     int i;
 

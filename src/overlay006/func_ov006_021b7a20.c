@@ -3,8 +3,9 @@
  * per-slot u16 array, and mark bit `idx` of a bitmap (word index computed
  * from idx>>4 divided by 32, bit index idx%32).
  */
+#include <nitro/mi.h>
+
 extern void func_ov006_021b805c(void *p);
-extern void Copy32(void *dst, void *src, int n);
 extern int func_02012418(void *p);
 extern void func_020091f4(int a, int b, void *c);
 

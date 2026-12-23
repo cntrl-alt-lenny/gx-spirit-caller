@@ -10,12 +10,12 @@
 /* --- work-buffer getters (all take NO args; return a VRAM/work-buffer base;
  *     df0c/e1cc return int, df40/e200 return void*) ----------------------- */
 extern void *func_0208df40(void);
-extern void *func_0208e118(void);
-extern int   func_0208de24(void);
-extern int   func_0208e0e4(void);
+extern void *G2S_GetBG0ScrPtr(void);
+extern int   G2_GetBG1CharPtr(void);
+extern int   G2_GetBG1ScrPtr(void);
 
 /* --- tile/buffer fill sinks --------------------------------------------- */
-extern void func_02094398(int val, void *dest, unsigned int size);  /* DMA-ish fill */
+extern void MIi_CpuClear16(int val, void *dest, unsigned int size);  /* DMA-ish fill */
 extern void Fill32(int v, void *dst, int size);
 
 /* --- dominant data bases ------------------------------------------------ */
@@ -33,7 +33,7 @@ extern char gOv020_BgFiles[];   /* file-path / archive handle table     */
  */
 
 /* Shapes that yield clean C here:
- *  - single fill-call wrapper:   021aafcc (func_02094398), 021ab338 (Fill32)
+ *  - single fill-call wrapper:   021aafcc (MIi_CpuClear16), 021ab338 (Fill32)
  *  - single-call fixed-iter loop: 021aad2c (3x), 021aaf8c (18x), 021ab2e8 (4x)
  *      [held loop-invariant consts land in callee-saved regs — matches]
  *  - point-in-rect predicate:    021aa6cc  (func_020060f4 + && chain)

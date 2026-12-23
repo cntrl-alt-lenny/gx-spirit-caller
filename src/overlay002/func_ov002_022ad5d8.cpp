@@ -38,7 +38,7 @@ extern "C" u32 func_0202b878(int card);
 extern "C" u32 func_0202b890(int card);
 extern "C" u32 func_0202b8c0(int card);
 extern "C" int func_0202e234(int card);
-extern "C" int func_0207f05c(void *queue, const void *sprite, int count);
+extern "C" int NNS_G2dEntryOamManagerOam(void *queue, const void *sprite, int count);
 extern "C" int func_ov002_021afaf0(void);
 extern "C" int func_ov002_021afbc4(void);
 extern "C" int func_ov002_0229d0b0(CardTiles *table, int card);
@@ -67,7 +67,7 @@ static inline void setSprite(Sprite *s, int x, int y, u32 attr, int palette, int
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
     s->tile = palette | (offset / 128);
 }
-static inline void drawSprite(Sprite *s) { func_0207f05c(data_ov002_022d0f98, s, 1); }
+static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, s, 1); }
 
 /* Draw the knob and the two arrows. */
 void Slider::draw() {

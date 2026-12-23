@@ -1,13 +1,10 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Obj { u16 id; u16 side:1; u16 rest:15; };
 struct State { char pad[0x5b4]; int step; };
-struct Pending { char pad[0xd70]; int side; int unused; int index; };
-struct Card { unsigned int low:13; unsigned int bit:1; unsigned int mid:8; unsigned int value:8; unsigned int high:2; };
-struct Player { char pad[0x120]; struct Card cards[0x1d2]; };
 extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
-extern struct Pending data_ov002_022d008c;
-extern struct Player data_ov002_022cf08c[];
+
 extern int func_ov002_021f4994(struct Obj *, int);
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_022106c4(int a, int b, int c);
@@ -34,11 +31,11 @@ int func_ov002_021f853c(struct Obj *self, int arg) {
         return 0;
     case 11:
         if (func_ov002_0225930c() != 0) {
-            int side = data_ov002_022d008c.side;
-            int index = data_ov002_022d008c.index;
-            struct Player *player = &data_ov002_022cf08c[side & 1];
-            struct Card *card = &player->cards[index];
-            func_ov002_021e269c(side, card->value * 2 + card->bit);
+            int side = data_ov002_022cf08c.selectedPlayer;
+            int index = data_ov002_022cf08c.selectedIndex;
+            Ov002Player *player = &data_ov002_022cf08c.players[side & 1];
+            Ov002CardWord *card = &player->hand[index];
+            func_ov002_021e269c(side, card->index * 2 + card->player);
             func_ov002_021d70f0(side, index, 0);
             return 1;
         }
@@ -46,4 +43,3 @@ int func_ov002_021f853c(struct Obj *self, int arg) {
         return 0;
     }
 }
-

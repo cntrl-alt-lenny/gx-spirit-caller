@@ -1,6 +1,6 @@
 #include "ov008_core.h"
+#include <nitro/mi.h>
 
-extern void func_02094504(int a, void *b, int c);
 extern void func_02021064(void);
 extern void func_02021190(int, int);
 extern void func_020211b4(int, int);
@@ -20,7 +20,7 @@ void func_ov008_021b2064(void) {
     char cmd[40];
     int ret;
 
-    func_02094504(0, *(int **)data_ov008_021b270c, 0x90);
+    MIi_CpuClearFast(0, *(int **)data_ov008_021b270c, 0x90);
 
     (*(int **)data_ov008_021b270c)[3] = 0;
     (*(int **)data_ov008_021b270c)[4] = *(unsigned short *)(data_ov008_021b2780 + 0x10);

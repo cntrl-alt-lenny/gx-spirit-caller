@@ -1,3 +1,6 @@
+#include <runtime/stdio.h>
+#include <runtime/string_compare.h>
+
 typedef struct { int a,b; } Pair;
 typedef struct Node Node;
 struct Node { int kind; int p4,p8,key; char pad[0x2c]; Node *next; };
@@ -6,11 +9,9 @@ typedef struct { int a,b,c; Pair callback; int x14,x18; } Item;
 typedef struct { char *s0,*s4,*s8,*sc,*s10,*s14; int f18; char s1c[11],s27[3]; float f2c,f30; char s34[128]; int fb4,fb8,fbc,fc0,fc4; char *sc8; int fcc,fd0,fd4,fd8,fdc,fe0,fe4,fe8,fec; } Src;
 typedef struct { int kind,key; char rest[0x1fc]; } Dst;
 extern int func_02060358(char **ctx,char *line,int check);
-extern int func_020aaf60(unsigned char *s1,unsigned char *s2,int n);
 extern void func_0205ff60(int *a0,int a1,int a2);
 extern void func_02058560(void *,int,int);
 extern int func_02060250(char *,char *,char *,int);
-extern int func_020acd0c(const char *s);
 /* These thunks receive only r0 here, fewer arguments than their C definitions. */
 extern int func_02045364();
 extern int func_020ac368();
@@ -41,7 +42,7 @@ int func_0205af1c(Owner **pp,Item *item,char *line) {
     Dst *dst;
     int result;
     if(func_02060358((char **)pp,line,1)) return 4;
-    if(func_020aaf60((unsigned char *)line,(unsigned char *)data_021008f8,4)) {
+    if(strncmp((unsigned char *)line,(unsigned char *)data_021008f8,4)) {
         func_0205ff60((int *)pp,1,(int)data_02100900);
         func_02058560(pp,3,1); return 3;
     }
@@ -49,7 +50,7 @@ int func_0205af1c(Owner **pp,Item *item,char *line) {
         func_0205ff60((int *)pp,1,(int)data_02100900);
         func_02058560(pp,3,1); return 3;
     }
-    key=func_020acd0c(buf);
+    key=atol(buf);
     if(key<=0) func_020a6c60(data_02100930,data_02100940,0,0x15a);
     func_0205d648((void **)pp,key,&found);
     Src src={0};
@@ -61,7 +62,7 @@ int func_0205af1c(Owner **pp,Item *item,char *line) {
     if(!func_02060250(line,data_02100740,src.sc,0x1f)) src.sc[0]=0;
     if(!func_02060250(line,data_0210074c,src.s10,0x1f)) src.s10[0]=0;
     if(!func_02060250(line,data_021007ac,buf,0x40)) src.f18=-1;
-    else src.f18=func_020acd0c(buf);
+    else src.f18=atol(buf);
     if(!func_02060250(line,data_02100758,src.s14,0x4c)) src.s14[0]=0;
     if(!func_02060250(line,data_02100764,src.s1c,11)) src.s1c[0]=0;
     if(!func_02060250(line,data_02100788,src.s27,3)) src.s27[0]=0;
@@ -72,7 +73,7 @@ int func_0205af1c(Owner **pp,Item *item,char *line) {
     if(!func_02060250(line,data_0210095c,src.s34,0x80)) src.s34[0]=0;
     if(!func_02060250(line,data_021006f8,buf,0x40)) { src.fb4=0; src.fb8=0; src.fbc=0; }
     else {
-        result=func_0205b938(pp,func_020acd0c(buf),&src.fb4,&src.fb8,&src.fbc);
+        result=func_0205b938(pp,atol(buf),&src.fb4,&src.fb8,&src.fbc);
         if(result) return result;
     }
     if(!func_02060250(line,data_021007a4,buf,0x40)) src.fc0=0x502;
@@ -80,26 +81,26 @@ int func_0205af1c(Owner **pp,Item *item,char *line) {
     else if(buf[0]=='1') src.fc0=0x501;
     else src.fc0=0x502;
     if(!func_02060250(line,data_02100964,buf,0x40)) src.fc4=-1;
-    else src.fc4=func_020acd0c(buf);
+    else src.fc4=atol(buf);
     if(!func_02060250(line,data_021007ec,src.sc8,0x33)) src.sc8[0]=0;
     if(!func_02060250(line,data_021007f4,buf,0x40)) src.fcc=0;
-    else src.fcc=func_020acd0c(buf);
+    else src.fcc=atol(buf);
     if(!func_02060250(line,data_021007fc,buf,0x40)) src.fd0=0;
-    else src.fd0=func_020acd0c(buf);
+    else src.fd0=atol(buf);
     if(!func_02060250(line,data_02100804,buf,0x40)) src.fd4=0;
-    else src.fd4=func_020acd0c(buf);
+    else src.fd4=atol(buf);
     if(!func_02060250(line,data_0210080c,buf,0x40)) src.fd8=0;
-    else src.fd8=func_020acd0c(buf);
+    else src.fd8=atol(buf);
     if(!func_02060250(line,data_02100814,buf,0x40)) src.fdc=0;
-    else src.fdc=func_020acd0c(buf);
+    else src.fdc=atol(buf);
     if(!func_02060250(line,data_0210081c,buf,0x40)) src.fe0=0;
-    else src.fe0=func_020acd0c(buf);
+    else src.fe0=atol(buf);
     if(!func_02060250(line,data_02100824,buf,0x40)) src.fe4=0;
-    else src.fe4=func_020acd0c(buf);
+    else src.fe4=atol(buf);
     if(!func_02060250(line,data_0210096c,buf,0x40)) src.fe8=0;
-    else src.fe8=func_020acd0c(buf);
+    else src.fe8=atol(buf);
     if(!func_02060250(line,data_02100974,buf,0x40)) src.fec=0;
-    else src.fec=func_020acd0c(buf);
+    else src.fec=atol(buf);
     if(!func_02060250(line,data_0210097c,buf,0x40)) {
         func_0205ff60((int *)pp,1,(int)data_02100900);
         func_02058560(pp,3,1); return 3;

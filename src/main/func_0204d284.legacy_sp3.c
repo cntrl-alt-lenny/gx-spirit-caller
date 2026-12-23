@@ -1,10 +1,11 @@
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 /* The thunk forwards r0 and r1, and its caller consumes the returned r0. */
 extern void *func_02068cc8(void *, int);
 extern int func_02068a20(void *, void *, int);
 extern int func_020689dc(void *p);
 extern unsigned short func_020689b8(unsigned short *s);
-extern long long func_020930b0(void);
 extern int func_0204ead0(int, int, int, int, int *, int);
 extern char data_020ff980[];
 #define W(p,o) (*(int *)((char *)(p)+(o)))
@@ -20,7 +21,7 @@ int func_0204d284(int a, int b) {
     if (b != 0 || (W(func_020498f0(),0x1c) == 0 && H(func_020498f0(),0x1a) == 0)) {
         W(func_020498f0(),0x1bc) = 1;
         p = func_020498f0();
-        t = func_020930b0();
+        t = OS_GetTick();
         W(p,0x1c0) = (int)t;
         W(p,0x1c4) = (int)(t >> 32);
         W(func_020498f0(),0xf4) = a;
@@ -46,7 +47,7 @@ int func_0204d284(int a, int b) {
     }
     W(func_020498f0(),0x1c8) = 0x1770;
     p = func_020498f0();
-    t = func_020930b0();
+    t = OS_GetTick();
     W(p,0x1cc) = (int)t;
     W(p,0x1d0) = (int)(t >> 32);
     W(func_020498f0(),0x1bc) = 0;

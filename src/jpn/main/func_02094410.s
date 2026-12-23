@@ -1,11 +1,11 @@
-; func_02094410 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; MIi_CpuClearFast — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_02094410
+        .global MIi_CpuClearFast
         .arm
-func_02094410:
+MIi_CpuClearFast:
     stmdb sp!, {r4, r5, r6, r7, r8, r9}
     add r9, r1, r2
     mov ip, r2, lsr #0x5

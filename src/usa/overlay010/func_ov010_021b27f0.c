@@ -14,7 +14,7 @@
  *     pop   {r3, r4, r5, r6, r7, pc}
  */
 
-extern int NNS_G2dGetCellDataByIdx(int ctx, unsigned short v);
+#include <nnsys/g2d.h>
 
 void func_ov010_021b27f0(int *dst, int ctx, unsigned short *src) {
     int i;

@@ -17,7 +17,7 @@ extern void func_0201158c(struct s_020115a8 *p,int v1,int v2,int v3);
 extern void func_02011604(int *m,int angle);
 extern void func_0201166c(int *m,int angle);
 extern void func_020116d0(int *m,int angle);
-extern void func_0208b244(struct M43 *a,struct M43 *b,struct M43 *out);
+extern void MTX_Concat43(struct M43 *a,struct M43 *b,struct M43 *out);
 extern void func_0200c858(Obj *obj,int idx,Mtx *a,Mtx *b);
 extern void func_0200cb34(Obj *obj,int idx,Mtx *a,Mtx *b);
 void func_0200e9a8(void) {
@@ -46,7 +46,7 @@ void func_0200e9a8(void) {
       func_020115c4((mtx33_t *)&tmp,o->tx,o->ty,o->tz);
       func_020111c8(&a,&tmp,&a);
      }
-     if(o->special) func_0208b244(&data_02186a20,(struct M43 *)&a,(struct M43 *)&a);
+     if(o->special) MTX_Concat43(&data_02186a20,(struct M43 *)&a,(struct M43 *)&a);
      if(o->order) {
       if(o->rx) { func_02011604(tmp.m,o->rx); func_020111c8(&a,&tmp,&a); func_020111c8(&b,&tmp,&b); }
       if(o->ry) { func_0201166c(tmp.m,o->ry); func_020111c8(&a,&tmp,&a); func_020111c8(&b,&tmp,&b); }

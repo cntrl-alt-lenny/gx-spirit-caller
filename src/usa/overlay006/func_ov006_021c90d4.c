@@ -2,6 +2,10 @@
  * a format), measure it, clear the rows it needs, draw a frame of 8x8 tiles and write the
  * text twice, shadow first. The do loops with a running offset are kept because the same loops
  * written with for do not match. */
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+
 typedef union { unsigned int word; struct { unsigned int lo:17, f_a:4, f_b:4, hi:7; } b; } bitfield_24_t;
 typedef struct { char pad[0x24]; bitfield_24_t f_24; } obj_t;
 typedef struct { short a, kind; unsigned char b,c,w,h; int d,e; short *items; } Entry;
@@ -11,12 +15,9 @@ extern Mode data_02104e6c;
 extern Entry data_ov006_021ce530[], data_ov006_021ce788[];
 extern char data_ov006_021ceadc[], data_ov006_021ceae0[], data_ov006_0224f328[];
 extern int data_ov006_0225e018[];
-extern int func_0208dd64(void);
 extern char *func_0202c06c(int);
-extern int func_020a9698(char *, const char *, ...);
 extern int func_020070e8(const char *, const char *);
 extern int func_020aace8(const char *);
-extern void func_02094410(int, int, int);
 extern void func_02001cb0(obj_t *, unsigned int, unsigned int);
 extern void func_02005224(obj_t *, int, int, int, int, int);
 extern int func_0202b0ac(int);
@@ -34,7 +35,7 @@ int func_ov006_021c90d4(State *p) {
     Entry *e;
     int index;
     int i,j;
-    dest = func_0208dd64() + (p->tile << 5);
+    dest = G2S_GetBG2CharPtr() + (p->tile << 5);
     if (!data_02104e6c.mode) e = &data_ov006_021ce530[p->type];
     else e = &data_ov006_021ce788[p->type];
     if (e->kind == 2) ox = 0; else ox = (p->x * 20 - p->scrollx + 7) / 8;
@@ -50,11 +51,11 @@ int func_ov006_021c90d4(State *p) {
                 else id = (p->alt ? 9 : 8) + 0x3ea;
             } else id = (p->alt ? 9 : 8) + 0x3ea;
         } else id = e->items[index];
-        if (id >= 0) { func_020a9698(buf, data_ov006_021ceadc, func_0202c06c(id)); text = buf; }
+        if (id >= 0) { sprintf(buf, data_ov006_021ceadc, func_0202c06c(id)); text = buf; }
     } else {
         if ((unsigned int)(p->type - 21) <= 8 && p->ids[index] >= 0) {
             char *fmt = func_0202c06c(0x3f0);
-            func_020a9698(buf, fmt, func_0202b0ac(func_ov006_021b6c1c(base,p->sel,p->ids[index],p->flag)));
+            sprintf(buf, fmt, func_0202b0ac(func_ov006_021b6c1c(base,p->sel,p->ids[index],p->flag)));
             text = buf;
         }
     }
@@ -81,13 +82,13 @@ int func_ov006_021c90d4(State *p) {
         ry = height % 8;
     }
     switch (e->kind) {
-    case 0: case 1: func_02094410(0,dest + (oy << 10),0xc00); break;
+    case 0: case 1: MIi_CpuClearFast(0,dest + (oy << 10),0xc00); break;
     case 2: case 3: {
         i = 0;
         if (oy + 1 > 0) {
             int offset = 0;
             do {
-                func_02094410(0, dest + offset, 0x400);
+                MIi_CpuClearFast(0, dest + offset, 0x400);
                 offset += 0x400;
                 i++;
             } while (i < oy + 1);

@@ -1,9 +1,10 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { u32 attr; u16 tile, pad; } Sprite;
 extern char data_021040ac[], data_ov002_022d016c[], data_ov002_022d0f7c[];
 extern int data_ov002_022cd73c[];
-extern int func_0207f05c(void *, const void *, int);
 extern int func_020a991c(void);
 typedef struct { int value; } Player;
 typedef struct {
@@ -30,13 +31,13 @@ void func_ov002_022b4588(State *p) {
             if (enabled) {
                 extra.attr=0x40002001 | ((x&511)<<16);
                 extra.tile=0x19c;
-                func_0207f05c(data_ov002_022d0f7c,&extra,1);
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&extra,1);
             }
         }
         if (p->timer>128 && p->players[i].value!=0 && (p->mode==1 || (unsigned int)p->mode==2)) x+=func_020a991c()%5-2;
         s.attr=((x&511)<<16)|((s.attr&0xfe00ff00)|1);
         s.tile=(s.tile&~0x3ff)|tile;
-        func_0207f05c(data_ov002_022d0f7c,&s,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
     }
     if (p->side<0) return;
     if ((p->progress>128)^(p->side==(data_ov002_022cd73c[1]^1))) {
@@ -60,7 +61,7 @@ void func_ov002_022b4588(State *p) {
         int t=0x2400+(n%10)*64;
         s.attr=(((cursor+40)&511)<<16)|((s.attr&0xfe00ff00)|0x2a);
         s.tile=(s.tile&~0x3ff)|(t/32);
-        func_0207f05c(queue,&s,1);
+        NNS_G2dEntryOamManagerOam(queue,&s,1);
         cursor-=7;
         n/=10;
     } while(n!=0);
@@ -71,9 +72,9 @@ void func_ov002_022b4588(State *p) {
     s.attr &= ~0x2000;
     s.tile &= ~0x3ff;
     s.attr=(s.attr&0xfe00ff00)|0x12|((pos&511)<<16);
-    func_0207f05c(data_ov002_022d0f7c,&s,1);
+    NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
     s.attr=(s.attr&0xfe00ff00)|((pos&511)<<16);
-    func_0207f05c(data_ov002_022d0f7c,&s,1);
+    NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c,&s,1);
     if ((p->progress>128)^(p->side==data_ov002_022cd73c[1])) {
         *(u16 *)0x050003fe=0x7a6e;
         *(u16 *)0x050003fc=0x69c9;

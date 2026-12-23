@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     int x, y;
     unsigned char pad[8];
@@ -44,7 +46,6 @@ extern void func_ov000_021b342c(const State *state, unsigned *width, unsigned *h
 /* The wrapper forwards which in r0 to func_0201e928. */
 extern int func_0201e954(int which);
 extern Node *func_02005dac(int which, int slot_i);
-extern void func_0209448c(int value, int dest, int size);
 
 void func_ov000_021b3544(State *state) {
     int width, height;
@@ -65,7 +66,7 @@ void func_ov000_021b3544(State *state) {
     for (row = 0; row < height; row++) {
         for (col = 0; col < (width >> 2); col++) {
             sprite = (Sprite *)func_02005dac(state->which, state->slot);
-            func_0209448c(0, (int)sprite, 8);
+            MIi_CpuClear16(0, (int)sprite, 8);
             sprite->x = (state->x >> 12) + col * 32;
             sprite->y = (state->y >> 12) + row * 8;
             sprite->colour = 0;

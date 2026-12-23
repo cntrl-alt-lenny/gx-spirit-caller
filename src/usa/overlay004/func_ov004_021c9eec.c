@@ -1,7 +1,8 @@
+#include <nitro/os_format.h>
+
 typedef struct { int f0, f4, f8, fc; } Req;
 typedef struct { int f0, f4; } Out;
 extern void func_ov004_021c9eb4(void *rec);
-extern int OS_SPrintf(signed char *buffer, const signed char *format, ...);
 extern void func_0201ef3c(int *a0, int *a1, int *a2, int a3, int s0, int s1, Req *r, int s3, int s4, Out *out);
 extern int data_ov004_02200b5c[4];
 extern signed char data_ov004_02209874[];

@@ -47,8 +47,8 @@ struct Ov000Row { char pad0[12]; unsigned b12 : 8; unsigned : 24; char pad16[28]
 extern struct Ov000Row data_ov000_021c7530[];
 
 /* --- main-arm9 sinks the reachable cohort leans on (extern, already named) -
- * func_0201d530 (VRAM offset by mode), func_02094504 (VRAM clear), func_0201d4b4,
- * func_0201ef3c (flush deferred), func_02001e5c (idle query), func_0208bfc4,
+ * func_0201d530 (VRAM offset by mode), MIi_CpuClearFast (VRAM clear), func_0201d4b4,
+ * func_0201ef3c (flush deferred), func_02001e5c (idle query), VEC_Distance,
  * func_021aa7e0/_021aa5b8/_021aa8d4 (object helpers), func_021ac7dc, func_021ad464. */
 
 /* ====================================================================== *
@@ -155,8 +155,8 @@ extern struct Ov000Row data_ov000_021c7530[];
  *    ** brief 457 PEER-CORPUS CRIB (RushRE = bit-identical mwccarm 2.0/sp1p5):
  *       the inline `smull;adds#0x800;adc;lsr#0xc;orr ...,lsl#0x14` IS NitroSDK
  *         FX_Mul(v1,v2) = (fx32)(((s64)(v1)*(v2) + 0x800LL) >> 12)   [Q12]
- *       Distance = FX_Sqrt(FX_Mul(dx,dx) + FX_Mul(dy,dy)).  func_0208bf3c =
- *       FX_Sqrt, func_0208c490 = FX_Div (variable divisor only; CONSTANT divisor
+ *       Distance = FX_Sqrt(FX_Mul(dx,dx) + FX_Mul(dy,dy)).  FX_Sqrt =
+ *       FX_Sqrt, FX_Atan2 = FX_Div (variable divisor only; CONSTANT divisor
  *       inlines as the umull/mla magic = FX_Mul by a const reciprocal & MATCHES).
  *       The pure-FX_Mul/distance tier CRACKS (shipped main/func_02018f2c); these
  *       6 add FX_Div/FX_Atan2/magic-const on top → still reg-alloc-finicky. */

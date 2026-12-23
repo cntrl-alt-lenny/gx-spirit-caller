@@ -1,4 +1,6 @@
 #include <nitro/types.h>
+#include <nitro/os_format.h>
+
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
 typedef struct { void *file; int f4, f8, fc; short f10; short f12; unsigned short f14; char tail[0x12]; } Config;
 extern int func_0201d47c(Obj *o);
@@ -6,7 +8,6 @@ extern int func_0201e5b8(Config *o);
 extern int func_02006b10(void *arg);
 extern void *func_02006c0c(const char *name, int heap, int flag);
 extern void Task_Invoke(void *p);
-extern s32 OS_SPrintf(s8 *buffer, const s8 *format, ...);
 extern int data_ov002_022cd73c[];
 extern char data_021040ac[], data_02104f4c[];
 extern s8 *data_ov002_022cc92c[];

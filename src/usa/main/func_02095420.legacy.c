@@ -2,8 +2,7 @@
  * linked-list traversal counter, different head pointer.
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
 
 typedef struct list_node_2 {
     struct list_node_2 *next;

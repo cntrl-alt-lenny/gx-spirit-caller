@@ -1,5 +1,5 @@
-; data_021022d4 (12 bytes, 4-aligned): VecFx32 -- write-only runtime
-; scratch, the twin of data_0210228c for mirror handler func_02083718
+; data_021022d4 (12 bytes, 4-aligned): fx32 x, y, z -- write-only runtime
+; scratch, the twin of data_0210228c for mirror handler NNSi_G3dFuncSbc_BBY
 ; (dispatch table data_021022e0 slot 8): the per-axis scale magnitude
 ; vector (GX FIFO MTX_SCALE args).
 ; See docs/research/data/cm-restock-carve-2-2026-08-08.md for the full

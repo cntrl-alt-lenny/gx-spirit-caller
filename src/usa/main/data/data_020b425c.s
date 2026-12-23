@@ -6,181 +6,181 @@
 
         .section .rodata
 
-        .extern func_020a6a3c
-        .extern func_020a6a60
-        .extern func_020a6aac
-        .extern func_020a6bd4
+        .extern abort
+        .extern exit
+        .extern __exit
+        .extern nan
         .extern func_020a6bec
         .extern func_020a6c60
-        .extern func_020a6cd0
+        .extern __flush_buffer
         .extern func_020a6d58
         .extern func_020a7008
-        .extern func_020a70f0
-        .extern func_020a7158
-        .extern func_020a7174
-        .extern func_020a71fc
-        .extern func_020a72e0
-        .extern func_020a79cc
-        .extern func_020a7c18
-        .extern func_020a7ef8
-        .extern func_020a84f8
-        .extern func_020a8c5c
+        .extern mbtowc
+        .extern wctomb
+        .extern mbstowcs
+        .extern wcstombs
+        .extern memset
+        .extern long2str
+        .extern longlong2str
+        .extern double2hex
+        .extern float2str
+        .extern __pformatter
         .extern data_020b422c
-        .extern func_020a9480
-        .extern func_020a94ac
-        .extern func_020a94f0
-        .extern func_020a9608
-        .extern func_020a9670
-        .extern func_020a9698
+        .extern __FileWrite
+        .extern __StringWrite
+        .extern printf
+        .extern vsnprintf
+        .extern snprintf
+        .extern sprintf
         .extern func_020a96c4
-        .extern func_020a9d64
+        .extern __sformatter
         .extern data_020b4234
-        .extern func_020aab3c
-        .extern func_020aab90
+        .extern vsscanf
+        .extern sscanf
         .extern func_020aabb8
-        .extern func_020ab03c
+        .extern __strtold
         .extern data_020b423c
         .extern func_020ac288
         .extern func_020ac368
-        .extern func_020ac378
-        .extern func_020ac760
-        .extern func_020acbac
-        .extern func_020acc44
-        .extern func_020acd0c
-        .extern func_020acd94
-        .extern func_020ad344
-        .extern func_020ad594
-        .extern func_020ad878
-        .extern func_020add34
+        .extern __strtoul
+        .extern __strtoull
+        .extern strtoul
+        .extern strtol
+        .extern atol
+        .extern wmemcpy
+        .extern long2str__wide
+        .extern longlong2str__wide
+        .extern double2hex__wide
+        .extern float2str__wide
         .extern data_020b4244
-        .extern func_020ae380
+        .extern __wpformatter
         .extern data_020b424c
-        .extern func_020aec70
-        .extern func_020aecb0
-        .extern func_020aecd8
-        .extern func_020aedb8
+        .extern __wStringWrite
+        .extern swprintf
+        .extern vswprintf
+        .extern __ieee754_pow
         .extern data_020b4254
         .extern func_020aff88
         .extern func_020b0044
         .extern func_020b0290
-        .extern func_020b0358
-        .extern func_020b0398
-        .extern func_020b0464
-        .extern func_020b05e8
-        .extern func_020b0684
-        .extern func_020b0e6c
-        .extern func_020b0fec
-        .extern func_020b1094
-        .extern func_020b17d0
+        .extern __rounddec
+        .extern __ull2dec
+        .extern __timesdec
+        .extern __str2dec
+        .extern __two_exp
+        .extern __num2dec_internal
+        .extern __num2dec
+        .extern __dec2num
+        .extern scalbn
         .extern func_020b4104
         .extern func_020b4154
-        .extern func_020b4190
-        .extern func_020b41bc
+        .extern __call_static_initializers
+        .extern __destroy_global_chain
         .extern func_020b4220
 
         .global data_020b425c
 data_020b425c:
         .byte 0x00, 0xff, 0x05, 0x20, 0x00, 0x00, 0x00, 0x00
-        .word func_020a6a3c
+        .word abort
         .byte 0x25, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00
-        .word func_020a6a60
+        .word exit
         .byte 0x4d, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00
-        .word func_020a6aac
+        .word __exit
         .byte 0x29, 0x01, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020a6bd4
+        .word nan
         .byte 0x19, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
         .word func_020a6bec
         .byte 0x69, 0x00, 0x00, 0x00, 0x00, 0x3f, 0x40, 0x00
         .word func_020a6c60
         .byte 0x3d, 0x00, 0x00, 0x00, 0x00, 0x01, 0x20, 0x00
-        .word func_020a6cd0
+        .word __flush_buffer
         .byte 0x89, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
         .word func_020a6d58
         .byte 0xb1, 0x02, 0x00, 0x00, 0x00, 0xff, 0x60, 0x00
         .word func_020a7008
         .byte 0xe9, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00
-        .word func_020a70f0
+        .word mbtowc
         .byte 0x1d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00
-        .word func_020a7158
+        .word wctomb
         .byte 0x1d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00
-        .word func_020a7174
+        .word mbstowcs
         .byte 0x89, 0x00, 0x00, 0x00, 0x00, 0x1f, 0x30, 0x00
-        .word func_020a71fc
+        .word wcstombs
         .byte 0x79, 0x00, 0x00, 0x00, 0x00, 0x3f, 0x40, 0x00
-        .word func_020a72e0
+        .word memset
         .byte 0x15, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00
-        .word func_020a79cc
+        .word long2str
         .byte 0x4d, 0x02, 0x00, 0x00, 0x20, 0xff, 0x90, 0x00
-        .word func_020a7c18
+        .word longlong2str
         .byte 0xe1, 0x02, 0x00, 0x00, 0x20, 0xff, 0xa0, 0x00
-        .word func_020a7ef8
+        .word double2hex
         .byte 0xdd, 0x04, 0x00, 0x00, 0x20, 0x7f, 0xf0, 0x00
-        .word func_020a84f8
+        .word float2str
         .byte 0x65, 0x07, 0x00, 0x00, 0x20, 0xff, 0xc0, 0x00
-        .word func_020a8c5c
+        .word __pformatter
         .byte 0x24, 0x08, 0x00, 0x00
         .word data_020b422c
-        .word func_020a9480
+        .word __FileWrite
         .byte 0x2d, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020a94ac
+        .word __StringWrite
         .byte 0x45, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020a94f0
+        .word printf
         .byte 0x19, 0x01, 0x00, 0x00, 0x20, 0x01, 0x30, 0x00
-        .word func_020a9608
+        .word vsnprintf
         .byte 0x69, 0x00, 0x00, 0x00, 0x00, 0x03, 0x30, 0x00
-        .word func_020a9670
+        .word snprintf
         .byte 0x29, 0x00, 0x00, 0x00, 0x20, 0x00, 0x30, 0x00
-        .word func_020a9698
+        .word sprintf
         .byte 0x2d, 0x00, 0x00, 0x00, 0x20, 0x00, 0x30, 0x00
         .word func_020a96c4
         .byte 0x65, 0x01, 0x00, 0x00, 0x00, 0xff, 0x70, 0x00
-        .word func_020a9d64
+        .word __sformatter
         .byte 0x54, 0x0d, 0x00, 0x00
         .word data_020b4234
-        .word func_020aab3c
+        .word vsscanf
         .byte 0x55, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00
-        .word func_020aab90
+        .word sscanf
         .byte 0x29, 0x00, 0x00, 0x00, 0x20, 0x00, 0x30, 0x00
         .word func_020aabb8
         .byte 0x31, 0x01, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020ab03c
+        .word __strtold
         .byte 0x4c, 0x12, 0x00, 0x00
         .word data_020b423c
         .word func_020ac288
         .byte 0xe1, 0x00, 0x00, 0x00, 0x00, 0x0f, 0x50, 0x00
         .word func_020ac368
         .byte 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-        .word func_020ac378
+        .word __strtoul
         .byte 0xe9, 0x03, 0x00, 0x00, 0x00, 0xff, 0x60, 0x00
-        .word func_020ac760
+        .word __strtoull
         .byte 0x4d, 0x04, 0x00, 0x00, 0x00, 0xff, 0x80, 0x00
-        .word func_020acbac
+        .word strtoul
         .byte 0x99, 0x00, 0x00, 0x00, 0x00, 0x03, 0x60, 0x00
-        .word func_020acc44
+        .word strtol
         .byte 0xc9, 0x00, 0x00, 0x00, 0x00, 0x03, 0x60, 0x00
-        .word func_020acd0c
+        .word atol
         .byte 0x15, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-        .word func_020acd94
+        .word wmemcpy
         .byte 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-        .word func_020ad344
+        .word long2str__wide
         .byte 0x51, 0x02, 0x00, 0x00, 0x20, 0xff, 0x90, 0x00
-        .word func_020ad594
+        .word longlong2str__wide
         .byte 0xe5, 0x02, 0x00, 0x00, 0x20, 0xff, 0xa0, 0x00
-        .word func_020ad878
+        .word double2hex__wide
         .byte 0x99, 0x03, 0x00, 0x00, 0x20, 0x7f, 0xf0, 0x00
-        .word func_020add34
+        .word float2str__wide
         .byte 0x4c, 0x06, 0x00, 0x00
         .word data_020b4244
-        .word func_020ae380
+        .word __wpformatter
         .byte 0xf0, 0x08, 0x00, 0x00
         .word data_020b424c
-        .word func_020aec70
+        .word __wStringWrite
         .byte 0x41, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020aecb0
+        .word swprintf
         .byte 0x29, 0x00, 0x00, 0x00, 0x20, 0x00, 0x30, 0x00
-        .word func_020aecd8
+        .word vswprintf
         .byte 0x71, 0x00, 0x00, 0x00, 0x00, 0x03, 0x30, 0x00
-        .word func_020aedb8
+        .word __ieee754_pow
         .byte 0x88, 0x11, 0x00, 0x00
         .word data_020b4254
         .word func_020aff88
@@ -189,32 +189,32 @@ data_020b425c:
         .byte 0x4d, 0x02, 0x00, 0x00, 0x20, 0x01, 0x30, 0x00
         .word func_020b0290
         .byte 0x0d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-        .word func_020b0358
+        .word __rounddec
         .byte 0x41, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020b0398
+        .word __ull2dec
         .byte 0xcd, 0x00, 0x00, 0x00, 0x00, 0xff, 0x50, 0x00
-        .word func_020b0464
+        .word __timesdec
         .byte 0x85, 0x01, 0x00, 0x00, 0x00, 0xff, 0xd0, 0x00
-        .word func_020b05e8
+        .word __str2dec
         .byte 0x9d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00
-        .word func_020b0684
+        .word __two_exp
         .byte 0x85, 0x03, 0x00, 0x00, 0x00, 0x03, 0xb0, 0x00
-        .word func_020b0e6c
+        .word __num2dec_internal
         .byte 0x81, 0x01, 0x00, 0x00, 0x00, 0x1f, 0xe0, 0x00
-        .word func_020b0fec
+        .word __num2dec
         .byte 0xa9, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020b1094
+        .word __dec2num
         .byte 0x24, 0x06, 0x00, 0x00
         .word data_020b425c
-        .word func_020b17d0
+        .word scalbn
         .byte 0x2d, 0x00, 0x00, 0x00, 0x00, 0x01, 0x20, 0x00
         .word func_020b4104
         .byte 0x51, 0x00, 0x00, 0x00, 0x00, 0x0f, 0x30, 0x00
         .word func_020b4154
         .byte 0x35, 0x00, 0x00, 0x00, 0x00, 0x07, 0x20, 0x00
-        .word func_020b4190
+        .word __call_static_initializers
         .byte 0x2d, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00
-        .word func_020b41bc
+        .word __destroy_global_chain
         .byte 0x45, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
         .word func_020b4220
         .byte 0x0d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

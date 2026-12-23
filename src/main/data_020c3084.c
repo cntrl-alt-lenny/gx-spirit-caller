@@ -2,14 +2,14 @@
  * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
  * cm-data-inference-probe methodology — no .inc oracle
  * exists for this blob). Evidence: 1 unmatched .s consumer
- * (func_0208c66c.s), 2 access sites (`idx = helperResult>>5`, then
+ * (FX_Atan2Idx.s), 2 access sites (`idx = helperResult>>5`, then
  * `idx*2` / `ldrsh` — a signed halfword load, hence `short` not
  * `unsigned short`, with add and subtract branches) — a genuine
  * stride-2, 130-record, single-signed-16-bit-field table. Content: a
  * monotonic 0->8192 arctan-shaped curve, one octant of a 65536-unit
  * circle — the consumer's own branch constants are exact octant
  * boundaries (0x0/0x2000/0x4000/0x6000/0x8000/0xa000/0xc000/0xe000, all
- * present in func_0208c66c.s) — strong self-corroboration. 130 = 129
+ * present in FX_Atan2Idx.s) — strong self-corroboration. 130 = 129
  * meaningful entries (indices 0-128, index 128 = 8192) plus 1 trailing
  * zero-pad for 4-byte .rodata alignment (this was always about
  * alignment, nothing to change there). NOTE: a cross-region lookalike

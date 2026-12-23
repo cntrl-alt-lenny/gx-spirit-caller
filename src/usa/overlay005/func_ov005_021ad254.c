@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int f0,f4; short next,f0a; } Node;
@@ -22,27 +24,26 @@ typedef struct { char pad[0x18]; int event; } Slider;
 typedef struct { u16 values[4]; } Colors;
 extern Settings data_02104e6c;
 extern struct { char pad[0x38]; int keys; } data_02103fcc;
-extern Slider data_ov005_021b1c4c;
+extern Slider gOv005_ScrollBar;
 extern const Colors data_ov005_021b1460;
 extern Rect data_ov005_021b1944[],data_ov005_021b1976,data_ov005_021b19b2;
 extern Node *func_02005d90(int which,int slot_i);
 extern void *func_02006190(void);
 extern int func_02034734(void);
 extern int func_020347c0(void);
-extern void func_020943b0(const void *src,void *dst,int size);
 extern int func_ov005_021aed7c(int a0,struct Ov005Rect *r);
 extern int func_ov005_021af5fc(unsigned char *p,int count);
 extern int func_ov005_021b0908(int unused,u16 *dst,const u16 *src,int count,int unused2);
 extern Node *func_0201e910(int which,void *src,void *offset,int index,int mode,int matrix,int slot,int priority,int tile,int palette,int objmode,int mosaic);
 
-#define COPY() func_020943b0(&obj,func_02005d90(2,0),6)
+#define COPY() MIi_CpuCopy16(&obj,func_02005d90(2,0),6)
 #define PACK(x,y,flags) ((((x)&0x1ff)<<16) | (((y)&0xff) | (flags)))
 
 #define drawCell(p,cell,pos,slot,priority) \
     func_0201e910(2,(p)->assets->sprites+(cell)*8,pos,0,0,0,slot,priority,0xee80,0,0,0)
 
 int func_ov005_021ad254(State *p) {
-    Slider *slider=&data_ov005_021b1c4c;
+    Slider *slider=&gOv005_ScrollBar;
     Obj obj;
     int pos[2];
     Colors colors;
@@ -58,7 +59,7 @@ int func_ov005_021ad254(State *p) {
         int tile=func_020347c0();
         obj.bits=0x40f02000;
         obj.attr=(tile<<1)|0x800;
-        func_020943b0(&obj,func_02005d90(1,0),6);
+        MIi_CpuCopy16(&obj,func_02005d90(1,0),6);
     }
     func_ov005_021b0908((int)p,(u16 *)0x050006b8,colors.values,4,0x600100);
     if(p->disabled==0 && func_02006190()==0) {

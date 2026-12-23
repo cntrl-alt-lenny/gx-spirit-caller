@@ -13,8 +13,8 @@
  * emits sequential calls. `helper1(data1); helper2(data2);`.
  */
 
-extern int NNS_G2dInitImageProxy(void *arg);
-extern int NNS_G2dInitImagePaletteProxy(void *arg);
+#include <nnsys/g2d_load.h>
+
 extern char data_ov010_021b8be4[];
 extern char data_ov010_021b8bd0[];
 

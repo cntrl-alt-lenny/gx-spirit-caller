@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned char f0;
     unsigned char kind;
@@ -29,8 +31,6 @@ static inline unsigned char GetLevel_0203d078(int info) {
     }
     return level;
 }
-
-extern void Copy32(void *src, void *dst, unsigned int len);
 
 void func_0203d028(unsigned char kind, entry_0203d078_t *rec, int flag, game_0203d078_t *g) {
     entry_0203d078_t *e = &g->entries[10];

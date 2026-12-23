@@ -1,6 +1,6 @@
 /* The assembly IRQ primitive returns the saved mask in r0. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int unused0);
+#include <nitro/os_irq.h>
+
 typedef struct { unsigned int head, tail, size; unsigned char *buf; } ring_t;
 typedef struct { unsigned char type, wrap; unsigned short length; } header_t;
 void *func_020323f8(ring_t *r, unsigned int *length) {

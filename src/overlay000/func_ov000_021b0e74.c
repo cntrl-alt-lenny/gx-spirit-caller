@@ -1,4 +1,5 @@
 #include <nitro/types.h>
+#include <nitro/os_format.h>
 
 struct Settings {
     unsigned int pad;
@@ -10,7 +11,6 @@ typedef struct {
     const s8 *special[4];
 } Formats;
 
-extern s32 OS_SPrintf(s8 *buffer, const s8 *format, ...);
 extern struct Settings data_02104f4c;
 extern const Formats data_ov000_021b5744;
 extern const s8 data_ov000_021b68c8[];

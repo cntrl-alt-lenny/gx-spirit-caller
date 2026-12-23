@@ -4,7 +4,7 @@ typedef struct {
 } Host;
 
 extern int func_02054b98(int a);
-extern Host *func_0206eb74(int a0);
+extern Host *SOC_GetHostByName(int a0);
 
 int func_02053a40(int name, int port, unsigned char *addr) {
     Host *h;
@@ -14,7 +14,7 @@ int func_02053a40(int name, int port, unsigned char *addr) {
     *(unsigned short *)(addr + 2) = ((p >> 8) & 0xff) | ((p << 8) & 0xff00);
     *(int *)(addr + 4) = func_02054b98(name);
     if (*(int *)(addr + 4) == -1) {
-        h = func_0206eb74(name);
+        h = SOC_GetHostByName(name);
         if (h == 0) {
             return 0;
         }

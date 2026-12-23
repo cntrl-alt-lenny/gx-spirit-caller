@@ -1,11 +1,9 @@
+#include "../game/ov002_duel.h"
+
 struct Self { unsigned short f0; unsigned short bit:1; unsigned short rest:15; };
-struct Card { unsigned int id:13; unsigned int rest:19; };
-struct Table { char pad[12]; unsigned int count; char pad2[272]; struct Card cards[466]; };
 struct State { char pad[0x5a8]; int state; int step; };
 extern struct State data_ov002_022ce1a8;
-extern char data_ov002_022d008c[];
-extern unsigned int data_ov002_022cf098[];
-extern struct Table data_ov002_022cf08c[];
+
 extern int func_0202e1e0(int x);
 extern void func_ov002_021d7880(void *arg0, int arg1, int arg2);
 extern int func_ov002_021e26d0(int self_thing, int arg1);
@@ -18,12 +16,12 @@ int func_ov002_02225bfc(struct Self *self) {
         return 0x7f;
     case 0x7f: {
         unsigned int i;
-        unsigned int side = *(unsigned int *)(data_ov002_022d008c+0xcec) ^ data_ov002_022ce1a8.step;
-        i=0; if (i < *(unsigned int *)((char *)data_ov002_022cf098 + (side&1)*0x868)) { do {
-            if(func_0202e1e0(data_ov002_022cf08c[side&1].cards[i].id))
+        unsigned int side = data_ov002_022cf08c.turnPlayer ^ data_ov002_022ce1a8.step;
+        i=0; if (i < data_ov002_022cf08c.players[side&1].handCount) { do {
+            if(func_0202e1e0(data_ov002_022cf08c.players[side&1].hand[i].id))
                 func_ov002_021d7880((void *)side, i, side != self->bit ? 1 : 0);
             ++i;
-        } while (i < data_ov002_022cf08c[side&1].count); }
+        } while (i < data_ov002_022cf08c.players[side&1].handCount); }
         ++data_ov002_022ce1a8.step;
         return data_ov002_022ce1a8.step < 2 ? 0x7f : 0x7e;
     }
@@ -34,5 +32,3 @@ int func_ov002_02225bfc(struct Self *self) {
     }
     return 0;
 }
-
-

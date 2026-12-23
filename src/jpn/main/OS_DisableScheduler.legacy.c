@@ -1,0 +1,25 @@
+/* OS_DisableScheduler: IRQ-bracketed saturating-pre-increment counter. Returns pre-increment value; on
+ * saturation (UINT_MAX) the register holding `prev` is never written, so caller observes a stale
+ * value.
+ *
+ * **C-9 coercion:** declare `prev`
+ * UNINITIALISED. With `prev = 0;` mwcc 1.2/sp2p3 inserts a
+ * spurious `mov r4, #0` (4 bytes over). The uninitialised form
+ * relies on -w off to silence the warning.
+ */
+
+#include <nitro/os_irq.h>
+
+extern unsigned int data_021a62dc;
+
+unsigned int OS_DisableScheduler(void) {
+    unsigned int prev;          /* leave UNINITIALISED — C-9 trick */
+    int saved = OS_DisableIrq();
+    unsigned int v = data_021a62dc;
+    if (v < 0xffffffffu) {
+        prev = v;
+        data_021a62dc = v + 1;
+    }
+    OS_RestoreIrq(saved);
+    return prev;
+}

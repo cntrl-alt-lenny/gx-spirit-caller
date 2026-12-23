@@ -46,7 +46,7 @@ typedef struct {
                              * compared/passed as a resource handle by
                              * func_02067354.s (destructor), func_02067438.s,
                              * func_02067560.s */
-    char name[0x40];        /* +0x04  ctor strcpy from arg a4 via func_020aadf8.s;
+    char name[0x40];        /* +0x04  ctor strcpy from arg a4 via strcpy.s;
                              * appended by func_02066010.s's debug dump (`add r1,sl,#0x4`) */
     char field_44[0x40];    /* +0x44  ctor strcpy from stack arg a5; base pointer used by
                              * func_02066e00.s / func_02066ee0.s string-append helpers;

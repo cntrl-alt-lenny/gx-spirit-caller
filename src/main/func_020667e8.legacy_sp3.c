@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { char data[0x800]; int len; } sbuf_02067294_t;
 typedef struct {
     char pad[0x88];
@@ -10,7 +12,6 @@ typedef struct {
     void *ctx;
 } Obj;
 extern void func_02067294(sbuf_02067294_t *b, char *s);
-extern int func_020a978c(char *, char *, ...);
 extern char *data_02101928[];
 extern char data_02101764[], data_0210176c[], data_02101770[];
 void func_020667e8(Obj *o, sbuf_02067294_t *b, int mode) {
@@ -34,7 +35,7 @@ void func_020667e8(Obj *o, sbuf_02067294_t *b, int mode) {
             b->data[b->len - 1] = 0x5c;
         } else {
             for (j = 0; j < count; j++) {
-                func_020a978c(text, data_02101770, name, j);
+                sprintf(text, data_02101770, name, j);
                 func_02067294(b, text);
                 b->data[b->len - 1] = 0x5c;
                 old = b->len;

@@ -1,8 +1,5 @@
-typedef unsigned int u32;
-typedef struct { u32 id:13; u32 rest:19; } Ent;
-extern char data_ov002_022cf08c[];
-typedef struct { u32 count; char pad[0x864]; } Count;
-extern Count data_ov002_022cf0a0[];
+#include "../game/ov002_duel.h"
+
 extern int func_0202df24(int a, int b);
 extern int func_0202e1e0(int x);
 extern int func_ov002_021c3304(int a, int b, int c);
@@ -13,13 +10,13 @@ void func_ov002_02251298(int a) {
     u32 j;
     int id;
     u32 count;
-    Ent *p;
-    char *base;
-    Ent *q;
-    Ent *start;
-    if (i < data_ov002_022cf0a0[player].count) {
-        base = data_ov002_022cf08c + (u32)player * 0x868;
-        p = (Ent *)(base + 0x418);
+    Ov002CardWord *p;
+    Ov002Player *base;
+    Ov002CardWord *q;
+    Ov002CardWord *start;
+    if (i < data_ov002_022cf08c.players[player].graveCount) {
+        base = &data_ov002_022cf08c.players[(u32)player];
+        p = base->grave;
         start = p;
         do {
             id = p->id;
@@ -27,7 +24,7 @@ void func_ov002_02251298(int a) {
                 count = 0;
                 j = 0;
 
-                if (j < *(u32 *)(base + 0x14)) {
+                if (j < base->graveCount) {
                     q = start;
                     do {
                         if (func_0202e1e0(id) != 0) {
@@ -36,7 +33,7 @@ void func_ov002_02251298(int a) {
                         }
                         j++;
                         q++;
-                    } while (j < *(u32 *)(base + 0x14));
+                    } while (j < base->graveCount);
                 }
                 if (count == 3) {
                     if (func_ov002_021c3304(a, a, i) != 0)
@@ -45,9 +42,6 @@ void func_ov002_02251298(int a) {
             }
             i++;
             p++;
-        } while (i < *(u32 *)(base + 0x14));
+        } while (i < base->graveCount);
     }
 }
-
-
-

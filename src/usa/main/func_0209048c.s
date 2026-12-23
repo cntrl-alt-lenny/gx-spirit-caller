@@ -1,12 +1,12 @@
-; func_0209048c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OS_SetIrqStackChecker — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_027e0000
-        .global func_0209048c
+        .global OS_SetIrqStackChecker
         .arm
-func_0209048c:
+OS_SetIrqStackChecker:
     ldr ip, _LIT0
     ldr r3, _LIT1
     add r0, ip, #0x3000

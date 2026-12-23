@@ -1,25 +1,5 @@
-typedef unsigned short u16;
-typedef struct {
-    u16 owner;
-    u16 kind : 4;
-    u16 rest : 12;
-    u16 value;
-    u16 next;
-} Node;
-typedef struct {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-    char pad[6];
-    u16 next;
-    char tail[8];
-} Card;
-typedef struct {
-    char pad[0x30];
-    Card cards[12];
-    char tail[0x748];
-} Player;
-extern Player data_ov002_022cf08c[];
-extern Node data_ov002_022d0570[];
+#include "../game/ov002_duel.h"
+
 void func_ov002_021b2d24(int from, u16 to)
 {
     int owner = from & 0xff;
@@ -27,26 +7,21 @@ void func_ov002_021b2d24(int from, u16 to)
     unsigned idx;
     int i, j;
     for (i = 0; i < 2; i++) {
-        Player *p = &data_ov002_022cf08c[i & 1];
+        Ov002Player *p = &data_ov002_022cf08c.players[i & 1];
         for (j = 0; j <= 10; j++) {
 
-            if (p->cards[j].id != 0 && (idx = p->cards[j].next) != 0) {
+            if (p->slots[j].card.id != 0 && (idx = p->slots[j].chain) != 0) {
                 do {
-                    Node *n = &data_ov002_022d0570[idx];
+                    Ov002Node *n = &data_ov002_022cf08c.nodes[idx];
                     idx = n->next;
                     if (n->kind >= 6) {
-                        int a = n->owner & 0xff;
-                        int b = (n->owner >> 8) & 0xff;
+                        int a = n->pair & 0xff;
+                        int b = (n->pair >> 8) & 0xff;
                         if (a == owner && b == card)
-                            n->owner = to;
+                            n->pair = to;
                     }
                 } while (idx != 0);
             }
         }
     }
 }
-
-
-
-
-

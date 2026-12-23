@@ -29,20 +29,20 @@ void func_ov004_021e8598(void) {
 
     func_ov004_021fe684(1, func_ov004_021e3944(data_ov004_0220a6c0));
     func_ov004_021fe684(0, func_ov004_021e3944(data_ov004_0220a6d4));
-    func_ov004_021e38fc(data_ov004_0220a6e8, func_0208f768);
-    func_ov004_021e38fc(data_ov004_0220a6fc, func_0208fe9c);
-    func_ov004_021e38fc(data_ov004_0220a710, func_0208fc48);
-    func_ov004_021e38fc(data_ov004_0220a728, func_0208fdcc);
-    func_ov004_021e38fc(data_ov004_0220a740, func_0208f700);
-    func_ov004_021e38fc(data_ov004_0220a758, func_0208ff04);
-    func_ov004_021e38fc(data_ov004_0220a770, func_0208fca8);
-    func_ov004_021e38fc(data_ov004_0220a788, func_0208fe34);
+    func_ov004_021e38fc(data_ov004_0220a6e8, GXS_LoadBG1Char);
+    func_ov004_021e38fc(data_ov004_0220a6fc, GXS_LoadBGPltt);
+    func_ov004_021e38fc(data_ov004_0220a710, GXS_LoadOBJ);
+    func_ov004_021e38fc(data_ov004_0220a728, GXS_LoadOBJPltt);
+    func_ov004_021e38fc(data_ov004_0220a740, GX_LoadBG2Char);
+    func_ov004_021e38fc(data_ov004_0220a758, GX_LoadBGPltt);
+    func_ov004_021e38fc(data_ov004_0220a770, GX_LoadOBJ);
+    func_ov004_021e38fc(data_ov004_0220a788, GX_LoadOBJPltt);
     switch (func_ov004_021e76a4()) {
     case 0:
-        func_ov004_021e38fc(data_ov004_0220a7a0, func_0208faa8);
+        func_ov004_021e38fc(data_ov004_0220a7a0, GXS_LoadBG1Scr);
         break;
     case 1:
-        func_ov004_021e38fc(data_ov004_0220a7b4, func_0208faa8);
+        func_ov004_021e38fc(data_ov004_0220a7b4, GXS_LoadBG1Scr);
         break;
     }
 

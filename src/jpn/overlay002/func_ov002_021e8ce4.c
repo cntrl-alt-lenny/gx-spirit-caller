@@ -1,10 +1,7 @@
-struct Slot { unsigned int id:13; unsigned int flag:1; unsigned int pad:8; unsigned int tag:8; unsigned int rest:2; char tail[16]; };
-struct Row { char pad[0x30]; struct Slot slots[11]; };
+#include "../game/ov002_duel.h"
+
 typedef struct { unsigned short id; unsigned short side:1; unsigned short field:5; unsigned short rest:10; unsigned short pad:6; unsigned short tag:9; unsigned short rest2:1; } Card;
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
-struct TableEntry { unsigned short id:13; unsigned short rest:3; unsigned short extra; };
-extern struct TableEntry data_ov002_022d0170[];
+
 extern int func_ov002_021c1e10(Card *, int, int);
 extern int func_ov002_021c1fa4(Card *, int, int, int);
 extern int func_ov002_021c1d64(Card *, int, int);
@@ -17,12 +14,10 @@ extern int func_0202e274(int);
 extern int func_0202e28c(int unused0);
 int func_ov002_021e8ce4(Card *self, int player, int idx) {
     int id;
-    int row = (player & 1) * 0x868;
-    int pos = idx * 20;
-    id = ((struct Row *)(data_ov002_022cf08c + row))->slots[idx].id;
+    id = data_ov002_022cf08c.players[player & 1].slots[idx].card.id;
     if (idx >= 5) return 0;
     if (id == 0) return 0;
-    if (*(unsigned short *)(data_ov002_022cf0c4 + row + pos) == 0) return 0;
+    if (data_ov002_022cf08c.players[player & 1].slots[idx].active == 0) return 0;
     if (func_ov002_021c1e10(self, player, idx) == 0) return 0;
     if (func_ov002_021c1fa4(self, player, idx, 0) == 0) return 0;
     if (func_ov002_021c1d64(self, player, idx) != 0) return 0;
@@ -32,9 +27,9 @@ int func_ov002_021e8ce4(Card *self, int player, int idx) {
         int side = self->side;
         int slot = self->field;
         int tag = self->tag;
-        struct Slot *s = &((struct Row *)(data_ov002_022cf08c + (side & 1) * 0x868))->slots[slot];
+        Ov002Slot *s = &data_ov002_022cf08c.players[side & 1].slots[slot];
         int value;
-        if (tag != s->tag * 2 + s->flag) value = func_0202b89c(data_ov002_022d0170[tag].id);
+        if (tag != s->card.index * 2 + s->card.player) value = func_0202b89c(data_ov002_022cf08c.records[tag].id);
         else value = func_ov002_021c8390(side, slot);
         return func_ov002_021c83c8(player, idx) <= value;
     }
@@ -43,6 +38,3 @@ int func_ov002_021e8ce4(Card *self, int player, int idx) {
     }
     return 1;
 }
-
-
-

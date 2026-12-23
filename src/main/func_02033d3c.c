@@ -10,14 +10,14 @@ typedef struct {
     int           f18;    /* +0x18 */
 } Obj_02033d3c;
 
-extern void func_020a6a94(void *dst, void *src, int n);
+extern void STD_CopyLString(void *dst, void *src, int n);
 
 void func_02033d3c(Obj_02033d3c *p, void *src, int d)
 {
     p->f0 = 1;
     p->b4 = 0;
     p->b5 = 0;
-    func_020a6a94(p->buf, src, 0xf);
+    STD_CopyLString(p->buf, src, 0xf);
     p->b15 = 0;
     p->f18 = d;
 }

@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct {
     unsigned char pad[0x14];
     unsigned int language:3;
@@ -12,15 +14,14 @@ extern State data_02104f3c;
 extern const char data_020c3f8c[];
 extern const char data_020c3f90[];
 extern char data_02105989[];
-extern void func_020939a4(unsigned char *out);
-extern char *func_020aaec0(char *dst, const char *src, unsigned int n);
+extern void OS_GetOwnerInfo(unsigned char *out);
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
 void func_02007278(void) {
     struct { unsigned int header; unsigned short text[10]; unsigned short count; unsigned char rest[0x36]; } info;
     char out[0x20];
     char *p = out;
     int i;
-    func_020939a4((unsigned char *)&info);
+    OS_GetOwnerInfo((unsigned char *)&info);
 
     if (data_02104f3c.language == 0) {
         for (i = 0; i < info.count; i++) {
@@ -161,7 +162,7 @@ void func_02007278(void) {
             __memcpy(data_02105989, data_020c3f90, 2);
         }
     } else {
-        func_020aaec0(data_02105989, out, 0x14);
+        strncpy(data_02105989, out, 0x14);
         data_02104f3c.flag = 0;
     }
     data_02104f3c.savedLanguage = (unsigned char)data_02104f3c.language;

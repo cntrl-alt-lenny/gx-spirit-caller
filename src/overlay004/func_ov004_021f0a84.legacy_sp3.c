@@ -10,7 +10,7 @@ void func_ov004_021f0a84(UiTask *task, void *arg) {
     } else {
         data_ov004_02293bd0 = 0;
     }
-    rem = func_0208bd88(data_ov004_02293bd0, 0x1d);
+    rem = FX_ModS32(data_ov004_02293bd0, 0x1d);
     if (rem == 0x17) {
         func_ov004_021f1728();
         return;

@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { unsigned short index:1; unsigned short type:5; unsigned short sub:8; unsigned short rest:2; } Selection;
 typedef struct { int active; int id; } Pair;
 extern Pair data_ov002_022d281c[];
@@ -6,7 +8,6 @@ extern char data_ov002_022ccef8[];
 extern int data_ov002_022d1a18[];
 extern int func_0202de48(int unused0);
 extern int func_020371b8(int a0, int r1, int r2, int r3);
-extern int func_020a9698(char *dst, const char *fmt, ...);
 extern int func_ov002_022bda78(Pair *array, int id, int flags, void *position, int arg);
 static inline int map_kind(int value) {
     if (value == 8) return 0;
@@ -34,8 +35,8 @@ int func_ov002_022baf64(char *self) {
         extra = selection.type == 14 ? 0x100 : 0;
         extra |= kind;
         func_ov002_022bda78(array, flag ? 0x30 : 0x31, extra, self + 0xc80, 0);
-        func_020a9698(self + 0x924, data_ov002_022ccee4, *(int *)(self + 0xc5c));
-        func_020a9698(self + 0x94c, data_ov002_022ccef8);
+        sprintf(self + 0x924, data_ov002_022ccee4, *(int *)(self + 0xc5c));
+        sprintf(self + 0x94c, data_ov002_022ccef8);
         if (flag) func_020371b8(0x41, -1, 0, 1);
         data_ov002_022d1a18[1] = 0;
         *(int *)(self + 0xcf0) = flag ? 0 : 1;

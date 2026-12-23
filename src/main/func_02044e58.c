@@ -10,13 +10,13 @@ typedef struct {
     unsigned long long b;
 } Ids;
 
-extern void func_02044610(Record *rec);
-extern int func_02044528(Ids *ids, void *arg);
+extern void DWCi_BM_GetWiFiInfo(Record *rec);
+extern int DWCi_BM_SetWiFiInfo(Ids *ids, void *arg);
 
 int func_02044e58(Ids *ids, void *arg) {
     Record rec;
-    func_02044610(&rec);
+    DWCi_BM_GetWiFiInfo(&rec);
     ids->a = ids->b;
     ids->b = rec.b;
-    return func_02044528(ids, arg) != 0;
+    return DWCi_BM_SetWiFiInfo(ids, arg) != 0;
 }

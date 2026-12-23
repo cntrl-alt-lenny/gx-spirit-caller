@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef struct { int a, b; } Entry;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -10,15 +12,13 @@ typedef struct {
  int timer;
  unsigned disabled:1; unsigned rest:31;
 } Obj;
-extern u16 func_0207ec28(State *s);
 extern unsigned int func_02006194(void);
 extern void func_02006110(int *out_a, int *out_b);
 extern void func_ov015_021b3520(void *p, int v);
 extern int func_02037208(int a0, int a1, int a2, int a3);
-extern int NNS_G2dTickCellAnimation(void *p, int unused1);
 extern int NNS_G2dMakeCellToOams(void *, unsigned short, void *, void *, int *, unsigned short, int);
 int func_ov015_021b3280(Obj *o, int dt, State *s, Entry **out) {
- int count = func_0207ec28(s);
+ int count = NNS_G2dGetOamManagerOamCapacity(s);
  int offset;
  int old = o->value;
  int pos[2];

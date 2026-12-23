@@ -1,10 +1,4 @@
-struct Ov002Key {
-    unsigned int id : 13;
-    unsigned int b : 1;
-    unsigned int _pad1 : 8;
-    unsigned int a : 8;
-    unsigned int _pad2 : 2;
-};
+#include "../game/ov002_duel.h"
 
 struct Ov0074Self2 {
     unsigned short f_0;
@@ -13,9 +7,8 @@ struct Ov0074Self2 {
 };
 
 extern char data_ov002_022ce1a8[];
-extern char data_ov002_022cf08c[];
 
-extern struct Ov002Key *func_ov002_021afa94(void);
+extern Ov002CardWord *func_ov002_021afa94(void);
 extern int  func_ov002_021afac0(void);
 extern int  func_ov002_021c2d54(unsigned int bit, int code);
 extern int  func_ov002_0220af14(void *self, int arg1);
@@ -42,16 +35,15 @@ int func_ov002_022441fc(struct Ov0074Self2 *self, int arg1) {
             }
             {
                 int bit0b = self->bit0;
-                struct Ov002Key *rec = (struct Ov002Key *)(data_ov002_022cf08c
-                    + (bit0b & 1) * 0x868 + 0x18 + 0x400 + result * 4);
-                func_ov002_0223dd14(self, bit0b, 0xe, rec->a * 2 + rec->b);
+                Ov002CardWord *rec = &data_ov002_022cf08c.players[bit0b & 1].grave[result];
+                func_ov002_0223dd14(self, bit0b, 0xe, rec->index * 2 + rec->player);
             }
             {
-                struct Ov002Key *c1 = func_ov002_021afa94();
+                Ov002CardWord *c1 = func_ov002_021afa94();
                 int c2 = func_ov002_021afac0();
-                struct Ov002Key *c3 = func_ov002_021afa94();
-                struct Ov002Key *c4 = func_ov002_021afa94();
-                func_ov002_0223dd14(self, c1->b, c2, c4->a * 2 + c3->b);
+                Ov002CardWord *c3 = func_ov002_021afa94();
+                Ov002CardWord *c4 = func_ov002_021afa94();
+                func_ov002_0223dd14(self, c1->player, c2, c4->index * 2 + c3->player);
             }
         }
         goto done;

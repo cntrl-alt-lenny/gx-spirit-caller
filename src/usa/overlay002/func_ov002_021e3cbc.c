@@ -1,16 +1,14 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Card { u16 id; u16 side:1,slot:5,kind:6,mode:2,flag14:1,disabled:1; u16 blocked:1,lo:5,index:9,hi:1; u16 pad; u32 a,b,c,extra; };
 struct Word { unsigned id:13; unsigned flag:1; unsigned pad:8; unsigned value:8; unsigned rest:2; };
 struct Entry { struct Word info; u32 pad; u16 active; u16 x; u32 y; u32 flags; };
-struct Player { char pad[48]; struct Entry cards[11]; char tail[1884]; };
 struct State { char pad[0x480]; int count,current,scan; struct Card *card; char p1[0x108]; int f598,state,f5a0,f5a4; char p2[12]; int f5b4,f5b8,f5bc; char p3[20]; int f5d4,f5d8; char p4[160]; int f67c,f680,f684,f688,f68c; };
 extern struct State data_ov002_022ce1a8;
 extern struct Card data_ov002_022ce4a8[];
 struct Scan { u16 side:1,slot:5,rest:10; u16 pad[11]; };
 extern struct Scan data_ov002_022ce4aa[];
-extern struct Player data_ov002_022cf08c[];
-extern char data_ov002_022cf0cc[];
+
 struct Flags { char pad[0x300]; union { u32 bits; struct { u32 pad0:11,b11:1,pad1:1,b13:1,pad2:18; } f; } u; }; extern struct Flags data_ov002_022cd888; extern char data_ov002_022d008c[];
 struct Events { int side[2]; char pad[20]; int slot[2]; char rest[160]; struct Entry cards[2]; };
 extern struct Events data_ov002_022cd314;
@@ -71,7 +69,7 @@ int func_ov002_021e3cbc(void) {
   if(p->mode==0) {
    for(side=0;side<2;side++) {
     for(slot=0;slot<=10;slot++) {
-     if(!data_ov002_022cf08c[side&1].cards[slot].active) continue;
+     if(!data_ov002_022cf08c.players[side&1].slots[slot].active) continue;
      id=func_ov002_021b9dec(side,slot); yes=0;
      if(func_0202e1e0(id)) { if(slot<5) { /* monster slot */ } else continue; }
      else if(slot<=4) continue;
@@ -126,8 +124,8 @@ int func_ov002_021e3cbc(void) {
     int side,slot,id;
     for(side=0;side<2;side++) {
      for(slot=0;slot<5;slot++) {
-      if(!data_ov002_022cf08c[side&1].cards[slot].info.id || !data_ov002_022cf08c[side&1].cards[slot].active) continue;
-      if(((data_ov002_022cf08c[side&1].cards[slot].flags>>1)|(data_ov002_022cf08c[side&1].cards[slot].flags>>2))&1) continue;
+      if(!data_ov002_022cf08c.players[side&1].slots[slot].card.id || !data_ov002_022cf08c.players[side&1].slots[slot].active) continue;
+      if(((data_ov002_022cf08c.players[side&1].slots[slot].flags>>1)|(data_ov002_022cf08c.players[side&1].slots[slot].flags>>2))&1) continue;
       id=func_ov002_021b9dec(side,slot);
       switch(id) { case 0x1ae0: {
        if(func_0202e1e0(p->id) || p->mode || func_ov002_021b3dec(side,slot,0x1ae0)) continue;
@@ -141,7 +139,7 @@ int func_ov002_021e3cbc(void) {
   } else {
    if(p->slot<=10) {
     side=p->side;
-    if((*(u32 *)(data_ov002_022cf0cc+(side&1)*0x868+p->slot*20)>>1)&1) func_ov002_021d46ac((u16)((side?0x8000:0)|0x39),p->slot,0,0);
+    if((data_ov002_022cf08c.players[side&1].slots[p->slot].flags>>1)&1) func_ov002_021d46ac((u16)((side?0x8000:0)|0x39),p->slot,0,0);
    }
    if(--S.count==0) {
     if(S.f5d4) { S.f688=1; S.f68c=0; }
@@ -175,9 +173,9 @@ int func_ov002_021e3cbc(void) {
    for(i=0;i<2;i++) {
     side=D(0xcec)^i;
     for(slot=0;slot<5;slot++) {
-     if(func_ov002_021b9dec(side,slot)!=0x1771 || !data_ov002_022cf08c[side&1].cards[slot].active || (((data_ov002_022cf08c[side&1].cards[slot].flags>>1)|(data_ov002_022cf08c[side&1].cards[slot].flags>>2))&1)) continue;
+     if(func_ov002_021b9dec(side,slot)!=0x1771 || !data_ov002_022cf08c.players[side&1].slots[slot].active || (((data_ov002_022cf08c.players[side&1].slots[slot].flags>>1)|(data_ov002_022cf08c.players[side&1].slots[slot].flags>>2))&1)) continue;
      packed=(((u32)side<<31)&0x80000000)|0x200000|(((u32)slot<<16)&0x1f0000)|0x1771;
-     value=data_ov002_022cf08c[side&1].cards[slot].info.value*2+data_ov002_022cf08c[side&1].cards[slot].info.flag;
+     value=data_ov002_022cf08c.players[side&1].slots[slot].card.index*2+data_ov002_022cf08c.players[side&1].slots[slot].card.player;
      if(func_ov002_021fd72c(packed,(u16)value,n)) { func_ov002_021e2d90(1,packed,(u16)value,n); n++; }
     }
     if(side==data_ov002_022cd314.side[0] && func_ov002_021b9fd0(&data_ov002_022cd3d8)==0x1771) {

@@ -1,10 +1,8 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct { u16 f0, f2, f4, f6; char pad[0x804]; int f80c, f810; } Ctx;
-typedef struct { int value; char pad[0x864]; } Entry;
-typedef struct { char pad[0xcec]; int fcec; char pad2[8]; int fcf8; } State;
 extern Ctx data_ov002_022ce870;
-extern Entry data_ov002_022cf0a0[], data_ov002_022cf0a8[], data_ov002_022cf1a8[];
-extern State data_ov002_022d008c;
+
 extern int func_ov002_021b939c(int val);
 extern void func_ov002_021c2b74(int player, u16 val);
 extern void func_ov002_021c2c54(int player, u16 val);
@@ -23,11 +21,11 @@ void func_ov002_021cf77c(void) {
         index = (u16)((unsigned int)result >> 16);
     switch (data_ov002_022ce870.f810) {
     case 0:
-        if (kind == 14 && index >= 0 && index != data_ov002_022cf0a0[flag & 1].value - 1) {
+        if (kind == 14 && index >= 0 && index != data_ov002_022cf08c.players[flag & 1].graveCount - 1) {
             func_ov002_021c2b74(flag, (u16)val);
             func_ov002_0229acd0(0x16, flag, kind, val);
         }
-        if (kind == 15 && index >= 0 && index != data_ov002_022cf0a8[flag & 1].value - 1) {
+        if (kind == 15 && index >= 0 && index != data_ov002_022cf08c.players[flag & 1].removedCount - 1) {
             func_ov002_021c2c54(flag, (u16)val);
             func_ov002_0229acd0(0x16, flag, kind, val);
         }
@@ -51,11 +49,9 @@ void func_ov002_021cf77c(void) {
         break;
     case 3:
         if (func_ov002_0229c6e8(0x20) != 0) return;
-        if (data_ov002_022d008c.fcf8 == 2)
-            data_ov002_022cf1a8[data_ov002_022d008c.fcec & 1].value |= 0x100000;
+        if (data_ov002_022cf08c.phase == 2)
+            data_ov002_022cf08c.players[data_ov002_022cf08c.turnPlayer & 1].slots[11].flags |= 0x100000;
         data_ov002_022ce870.f80c = 0;
         break;
     }
 }
-
-

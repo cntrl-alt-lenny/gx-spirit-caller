@@ -3,11 +3,12 @@
  * mode (0: self->f8's 8-bit sub-field at bit 11; 1: literal 1, and
  * force fc/f8 to -1; else: leave cfg alone), load it, and invoke the
  * resulting task. */
+#include <nitro/os_format.h>
+
 extern void func_0201d47c(void *cfg);
 extern void func_0201e5b8(void *cfg);
 extern int func_02006c0c(void *a, int b, int c);
 extern void Task_Invoke(int h);
-extern void OS_SPrintf(char *dst, const char *fmt, ...);
 extern char data_ov011_021d3fcc[];
 
 typedef struct {

@@ -4,52 +4,52 @@
     .data       start:0x021ad320 end:0x021ad860 kind:data align:32
     .bss        start:0x021ad860 end:0x021ae260 kind:bss align:32
 
-src/overlay018/func_ov018_021aa4a0.c:
+src/overlay018/ov018_title.c:
     complete
     .text start:0x021aa4a0 end:0x021ace14
     .bss start:0x021ad860 end:0x021ae260
 
-src/overlay018/func_ov018_021ace14.c:
+src/overlay018/Ov018_RunTitleScene.c:
     complete
     .text start:0x021ace14 end:0x021ace68
 
-src/overlay018/func_ov018_021ace68.c:
+src/overlay018/Ov018_Rgb555ToHsv.c:
     complete
     .text start:0x021ace68 end:0x021acf80
 
-src/overlay018/func_ov018_021acf80.c:
+src/overlay018/Ov018_HsvToRgb555.c:
     complete
     .text start:0x021acf80 end:0x021ad118
 
-src/overlay018/func_ov018_021ad118.c:
+src/overlay018/Ov018_DarkenColours.c:
     complete
     .text start:0x021ad118 end:0x021ad1f4
 
-src/overlay018/func_ov018_021ad1f4.c:
+src/overlay018/Ov018_BrightenColours.c:
     complete
     .text start:0x021ad1f4 end:0x021ad2e4
 
-src/overlay018/data_ov018_021ad2e4.c:
+src/overlay018/gOv018_NewGameWidths.c:
     complete
     .rodata start:0x021ad2e4 end:0x021ad2f0
 
-src/overlay018/data_ov018_021ad2f0.c:
+src/overlay018/gOv018_SelectedNewGameWidths.c:
     complete
     .rodata start:0x021ad2f0 end:0x021ad2fc
 
-src/overlay018/data_ov018_021ad2fc.c:
+src/overlay018/gOv018_ContinueWidths.c:
     complete
     .rodata start:0x021ad2fc end:0x021ad308
 
-src/overlay018/data_ov018_021ad308.c:
+src/overlay018/gOv018_SelectedContinueWidths.c:
     complete
     .rodata start:0x021ad308 end:0x021ad314
 
-src/overlay018/data_ov018_021ad71c.c:
+src/overlay018/gOv018_TitleSteps.c:
     complete
     .data start:0x021ad71c end:0x021ad738
 
-src/overlay018/data_ov018_021ad738.c:
+src/overlay018/gOv018_BgFiles.c:
     complete
     .data start:0x021ad738 end:0x021ad798
 

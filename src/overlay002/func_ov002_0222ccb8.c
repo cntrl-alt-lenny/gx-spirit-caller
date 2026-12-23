@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
 
 struct RecF2 {
     u16 bit0 : 1;
@@ -16,14 +16,7 @@ struct Ce288 {
     int f5ac;
 };
 
-struct D016c {
-    char _pad0[0xd44];
-    int fd44;
-};
-
 extern struct Ce288 data_ov002_022ce288;
-extern struct D016c data_ov002_022d016c;
-extern char data_ov002_022cf178[];
 
 extern int func_ov002_021af9d0(int a, int b, int c, int d);
 extern int func_ov002_021b004c(int a);
@@ -37,13 +30,13 @@ int func_ov002_0222ccb8(struct Self0222ccb8 *self) {
     switch (data_ov002_022ce288.f5a8 - 0x7d) {
     case 3: {
         /* state == 0x80 */
-        int val = *(int *)(data_ov002_022cf178 + (self->f2.bit0 & 1) * 0x868);
+        int val = data_ov002_022cf16c.players[self->f2.bit0 & 1].handCount;
         data_ov002_022ce288.f5ac = val;
         return val != 0 ? 0x7f : 0;
     }
     case 2: {
         /* state == 0x7f */
-        int val = *(int *)(data_ov002_022cf178 + (self->f2.bit0 & 1) * 0x868);
+        int val = data_ov002_022cf16c.players[self->f2.bit0 & 1].handCount;
         if (val == 0) {
             return 0x7e;
         }
@@ -70,7 +63,7 @@ int func_ov002_0222ccb8(struct Self0222ccb8 *self) {
     case 0: {
         /* state == 0x7d */
         unsigned int local = data_ov002_022ce288.f5ac;
-        unsigned int other = data_ov002_022d016c.fd44;
+        unsigned int other = data_ov002_022cf16c.dialogResult;
         if (local < other) {
             int r = func_ov002_021b004c(local + 1);
             func_ov002_021d7d0c(self, self->f2.bit0, r);

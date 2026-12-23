@@ -1,11 +1,12 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct {
     char _pad0[0x18];
     unsigned int f_18;
     char _pad1[4];
     unsigned int f_20;
 } state_02001d98_t;
-extern void *func_0208dcb4(void);
-extern void func_02094410(int value, void *dest, int size);
 extern void func_02001d48(int arg);
 extern void func_02001d78(state_02001d98_t *p, int v);
 extern char *func_0202c06c(int id);
@@ -16,10 +17,10 @@ struct Mode { int pad; unsigned chan : 3; };
 extern struct Mode data_02104e6c;
 extern struct { char pad[0x240]; int index; } data_ov006_02255328;
 int func_ov006_021bf3f0(char *obj) {
-    char *q = func_0208dcb4();
+    char *q = G2S_GetBG3CharPtr();
     char *g;
     int width;
-    func_02094410(0, q + 0x40, 0x1000);
+    MIi_CpuClearFast(0, q + 0x40, 0x1000);
     func_02001d48(data_02104e6c.chan);
     func_02001d78((state_02001d98_t *)(obj + 4), 5);
     if (data_ov006_02255328.index == 0)

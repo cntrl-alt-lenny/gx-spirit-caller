@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct {
     unsigned int s_addr;
 } inaddr_02064f84_t;
@@ -7,8 +9,7 @@ extern char data_021014b0[];
 extern char data_021014b4[];
 extern int data_0219e848;
 extern char data_0219e84c[2][0x16];
-extern char *func_0206e704(inaddr_02064f84_t a);
-extern int func_020a9698(char *buf, const char *fmt, ...);
+extern char *SOC_InetNtoA(inaddr_02064f84_t a);
 
 char *func_02064f10(unsigned int addr, int port, char *buf) {
     inaddr_02064f84_t in;
@@ -22,14 +23,14 @@ char *func_02064f10(unsigned int addr, int port, char *buf) {
     if (addr != 0) {
         in.s_addr = addr;
         if (port != 0) {
-            func_020a9698(buf, data_021014a8, func_0206e704(in), port);
+            sprintf(buf, data_021014a8, SOC_InetNtoA(in), port);
         } else {
-            func_020a9698(buf, data_021014b0, func_0206e704(in));
+            sprintf(buf, data_021014b0, SOC_InetNtoA(in));
         }
     } else if (port == 0) {
         buf[0] = 0;
     } else {
-        func_020a9698(buf, data_021014b4, port);
+        sprintf(buf, data_021014b4, port);
     }
     return buf;
 }

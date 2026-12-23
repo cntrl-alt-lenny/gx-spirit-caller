@@ -21,7 +21,9 @@ import rename_symbol  # noqa: E402
 from rename_symbol import (  # noqa: E402
     IDENT_RE,
     cascade_rename,
+    cascade_rename_many,
     find_symbol,
+    read_batch,
     rewrite_first_token,
 )
 
@@ -455,6 +457,19 @@ class TestCascadeRename(unittest.TestCase):
         self.assertEqual(
             (root / "include/game/run.h").read_text(), "extern void Task_Run(void);\n")
 
+    def test_header_that_the_other_region_has_a_copy_of_is_edited(self):
+        header = "extern void func_02001234(void);\n"
+        root = self._cascade_tree({
+            "include/game/run.h": header,
+            "src/main/a.c": '#include "game/run.h"\n',
+            "src/usa/game/run.h": header,
+            "src/usa/main/a.c": '#include "../game/run.h"\n',
+        })
+        cascade_rename("func_02001234", "Task_Run", "eur")
+        self.assertEqual(
+            (root / "include/game/run.h").read_text(), "extern void Task_Run(void);\n")
+        self.assertEqual((root / "src/usa/game/run.h").read_text(), header)
+
     def test_cpp_files_are_renamed(self):
         root = self._cascade_tree({
             "src/main/func_02001234.cpp": 'extern "C" void func_02001234(void) {}\n',
@@ -580,6 +595,77 @@ class TestCascadeRename(unittest.TestCase):
         self.assertEqual(
             (root / "src/main/Task_Run.c").read_bytes(),
             "/* \u2014 \u30c6 */\nvoid Task_Run(void) {}\n".encode())
+
+    def _batch_tree(self) -> Path:
+        rows = "".join(
+            f"func_0200{n}000 kind:function(arm,size=0x20) addr:0x0200{n}000\n" for n in (1, 2, 3))
+        return self._cascade_tree({
+            "config/eur/arm9/symbols.txt": rows,
+            "config/eur/arm9/delinks.txt":
+                "src/main/func_02001000.c:\nsrc/main/func_02002000.legacy.c:\n",
+            "src/main/func_02001000.c":
+                "void func_02001000(void) { func_02002000(); func_02003000(); }\n",
+            "src/main/func_02002000.legacy.c": "void func_02002000(void) {}\n",
+            "tools/corpus/matched-pairs-eur.jsonl":
+                '{"name":"func_02001000","c_path":"src/main/func_02001000.c"}\n',
+        })
+
+    def test_batch_renames_all_at_once(self):
+        root = self._batch_tree()
+        messages = cascade_rename_many(
+            {"func_02001000": "OS_Init", "func_02002000": "OS_InitArena"}, "eur")
+        self.assertIn("Renamed 2 symbols", messages[0])
+        self.assertEqual(
+            (root / "src/main/OS_Init.c").read_text(),
+            "void OS_Init(void) { OS_InitArena(); func_02003000(); }\n")
+        self.assertTrue((root / "src/main/OS_InitArena.legacy.c").exists())
+        self.assertEqual(
+            (root / "config/eur/arm9/delinks.txt").read_text(),
+            "src/main/OS_Init.c:\nsrc/main/OS_InitArena.legacy.c:\n")
+        self.assertEqual(
+            [line.split()[0] for line in
+             (root / "config/eur/arm9/symbols.txt").read_text().splitlines()],
+            ["OS_Init", "OS_InitArena", "func_02003000"])
+        self.assertEqual(
+            (root / "tools/corpus/matched-pairs-eur.jsonl").read_text(),
+            '{"name":"OS_Init","c_path":"src/main/OS_Init.c"}\n')
+
+    def test_one_bad_name_refuses_the_batch_and_all_are_listed(self):
+        root = self._batch_tree()
+        before = self._contents(root)
+        with self.assertRaises(ValueError) as caught:
+            cascade_rename_many({
+                "func_02001000": "OS_Init", "func_02002000": "func_02003000",
+                "func_02009000": "OS_Exit"}, "eur")
+        self.assertIn("'func_02003000' already in use", str(caught.exception))
+        self.assertIn("'func_02009000' not found", str(caught.exception))
+        self.assertEqual(self._contents(root), before)
+
+    def test_batch_refuses_file_names_that_differ_only_in_case(self):
+        root = self._batch_tree()
+        (root / "src/main/func_02002000.legacy.c").rename(root / "src/main/func_02002000.c")
+        before = self._contents(root)
+        with self.assertRaisesRegex(ValueError, "filename collision"):
+            cascade_rename_many({"func_02001000": "OS_Run", "func_02002000": "OS_run"}, "eur")
+        self.assertEqual(self._contents(root), before)
+
+    def test_batch_file(self):
+        root = self._batch_tree()
+        path = root / "names.tsv"
+        path.write_text("# comment\n\nfunc_02001000\tOS_Init\nfunc_02002000\tOS_Exit\n")
+        self.assertEqual(
+            read_batch(path), {"func_02001000": "OS_Init", "func_02002000": "OS_Exit"})
+        for text, reason in (
+            ("func_02001000\tOS_Init\nfunc_02001000\tOS_Exit\n", "renamed twice"),
+            ("func_02001000\tOS_Init\nfunc_02002000\tOS_Init\n", "also the new name"),
+            ("func_02001000 OS_Init\n", "line 1: not"),
+            ("func_02001000\tOS Init\n", "line 1: not"),
+            ("# nothing\n", "no renames"),
+        ):
+            with self.subTest(reason=reason):
+                path.write_text(text)
+                with self.assertRaisesRegex(ValueError, reason):
+                    read_batch(path)
 
     def test_not_found(self):
         with tempfile.TemporaryDirectory() as tmp:

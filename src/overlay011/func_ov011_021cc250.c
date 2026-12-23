@@ -13,8 +13,9 @@
  *     ldmia sp!, {r3, pc}
  */
 
+#include <nnsys/g2d.h>
+
 extern char data_ov011_021d4000[];
-extern void NNS_G2dTickCellAnimation(int handle, int flags);
 
 void func_ov011_021cc250(void) {
     NNS_G2dTickCellAnimation(*(int *)(data_ov011_021d4000 + 0x114), 0x1000);

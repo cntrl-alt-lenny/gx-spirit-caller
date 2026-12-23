@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef unsigned int u32;
 typedef struct { char pad[0xbe4]; char suffix[3]; } Tail;
 typedef unsigned short u16;
@@ -32,8 +34,6 @@ extern void func_02011c6c(Out *,u32);
 extern int func_0202adf8(int);
 extern void func_0202ae1c(int),func_0202af40(void);
 extern char *func_0202c0c0(int id);
-extern char *func_020aadf8(char *,const char *);
-extern char *func_020aaec0(char *,const char *,u32);
 extern int func_020aaddc(const char *);
 extern void func_02019538(int,int,int),func_02019594(u32),func_0201ac84(int);
 int func_0201261c(void) {
@@ -56,28 +56,28 @@ int func_0201261c(void) {
      if (!id) { func_02012454(i,data_02105a4c); data_021040ac.ba4=data_0210594c[0x29]; }
      else if (id<func_020117dc()) {
       func_02011b9c(out,func_020119dc(id));
-      func_020aadf8(buffer,func_02011a14(id));
+      strcpy(buffer,func_02011a14(id));
       bytes[0xc02]=data_02104f4c.lang;
       data_021040ac.ba4=func_02011a7c(id);
      } else {
       func_02011c6c(out,data_021040ac.c38+seed);
-      func_020aadf8(buffer,func_0202c0c0(0x8cb));
+      strcpy(buffer,func_0202c0c0(0x8cb));
       bytes[0xc02]=data_02104f4c.lang;
       data_021040ac.ba4=data_0210594c[0x29];
      }
     }
     if (data_021040ac.bbc[i]==0) {
-     func_020aadf8(other,data_02105989);
+     strcpy(other,data_02105989);
      bytes[0xbcc]=data_02104f4c.a3c;
     } else {
      if (data_021040ac.bbc[i]==0) name=data_02105989;
      else name=func_0202c0c0(data_021040ac.bbc[i]+0x578);
      if ((u32)func_020aaddc(name)>0x18) {
-      func_020aaec0(other,name,0x18);
+      strncpy(other,name,0x18);
       tail->suffix[0]='.';
       tail->suffix[1]='.';
       tail->suffix[2]=0;
-     } else func_020aadf8(other,name);
+     } else strcpy(other,name);
      bytes[0xbcc]=data_02104f4c.lang;
     }
     out++; buffer+=0x1a; bytes++; seed+=1000; other+=0x1a; tail=(Tail *)((char *)tail+0x1a);

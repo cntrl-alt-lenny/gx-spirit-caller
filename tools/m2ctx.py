@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+# Adapted from zeldaret/ph (CC0): https://github.com/zeldaret/ph
+# See THIRD-PARTY.md.
+
 import sys
 import subprocess
 import os
@@ -42,12 +45,11 @@ includes = re.findall(INCLUDE_REGEX, contents, flags=re.MULTILINE)
 
 _, suffix = os.path.splitext(args.file)
 
-with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp_file:
-    for include in includes:
-        tmp_file.write(f'#include {include}\n'.encode())
-    tmp_file.flush()
-    tmpFileName = tmp_file.name
-
+# The file is closed before gcc reads it. An open temporary file that Python deletes
+# on closing cannot be read by another process on Windows.
+with tempfile.TemporaryDirectory() as work_dir:
+    include_list = Path(work_dir) / f"includes{suffix}"
+    include_list.write_text(''.join(f'#include {name}\n' for name in includes), encoding='utf-8')
     try:
         # No -fworking-directory: it only affects linemarkers, which -P
         # suppresses anyway, and Apple clang (macOS `gcc`) rejects the GCC
@@ -57,17 +59,13 @@ with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp_file:
             'gcc',
             '-E', '-P', '-undef', '-dD',
             *CXX_FLAGS,
-            tmp_file.name,
+            str(include_list),
         ], cwd=root_dir, encoding=args.encoding)
     except subprocess.CalledProcessError as e:
         eprint(f"Failed to preprocess '{args.file}'")
         if args.verbose: eprint(e)
         else: eprint("Use -v for more verbose error output")
-        tmp_file.close()
-        os.remove(tmpFileName)
-        exit(1)
-    tmp_file.close()
-    os.remove(tmpFileName)
+        sys.exit(1)
 
 lines = ctx.splitlines(True)
 for i in reversed(range(len(lines))):

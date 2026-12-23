@@ -1,3 +1,5 @@
+#include <nitro/os_irq.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -8,11 +10,9 @@ extern u16 *data_0210261c;
 extern int data_02102620;
 /* These assembly primitives use the ABI shown by their bodies. */
 extern void Fill32(int, int, int);
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int);
-extern void func_02094398(int, int, int);
+extern void MIi_CpuClear16(int, int, int);
 extern void func_02094688(const void *, void *, u32);
-extern u16 func_0209e030(void);
+extern u16 WM_GetNextTgid(void);
 extern u32 func_020a408c(void);
 int func_020a3e54(void *work, Input *input, u32 arg2, u32 arg3, u32 arg4) {
     u8 *p, *q;
@@ -22,7 +22,7 @@ int func_020a3e54(void *work, Input *input, u32 arg2, u32 arg3, u32 arg4) {
         return 2;
     p = (u8 *)(((u32)work + 0x1f) & ~0x1f);
     q = (u8 *)(((u32)p + 0x1e1f) & ~0x1f);
-    if (arg3 == 0x10000) arg3 = func_0209e030();
+    if (arg3 == 0x10000) arg3 = WM_GetNextTgid();
     saved = OS_DisableIrq();
     data_021a9810 = arg4;
     data_02102618 = 0xffff;
@@ -33,7 +33,7 @@ int func_020a3e54(void *work, Input *input, u32 arg2, u32 arg3, u32 arg4) {
     data_021a9818 = p;
     data_021a981c = q;
     Fill32(0, (int)p, 0x1e00);
-    func_02094398(0, (int)q, 0x1340);
+    MIi_CpuClear16(0, (int)q, 0x1340);
     out = (u16 *)(p + 0x530);
     for(i=0; i<input->count; i++) *out++ = input->values[i];
     out = (u16 *)(p + 0x538);

@@ -1,9 +1,10 @@
 /* func_0202d454: format a card value via a lookup table, submit a command
  * record (0201e564 family, see ov006_core.h) built around it, and invoke
  * the resulting task. Sibling of func_0202d370 (same buf[0x48]/cmd shape). */
+#include <nitro/os_format.h>
+
 extern short data_020be8f4[];
 extern char  data_020c6c48[];
-extern void  OS_SPrintf(char *buf, const char *fmt, ...);
 extern void  func_0201d428(void *p);
 extern int   func_02006bf0(char *s, int a, int b);
 extern void  func_0201e564(void *p);

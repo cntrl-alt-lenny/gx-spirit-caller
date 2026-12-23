@@ -3,7 +3,7 @@ extern unsigned int func_ov011_021d1210(int i);
 extern unsigned int func_ov011_021d11f0(int i);
 extern unsigned int func_ov011_021d0ffc(int arg0);
 extern void func_ov011_021d1080(int id, int *outX, int *outY);
-extern int func_0208bf3c(int x);
+extern int FX_Sqrt(int x);
 struct State { char pad[0x268]; unsigned low:5; unsigned area:4; unsigned high:23; };
 extern struct State data_ov011_021d403c;
 typedef struct { unsigned short x, y; } Pair;
@@ -11,7 +11,7 @@ typedef struct { unsigned char count; char pad[9]; Pair points[16]; unsigned cha
 extern Row data_ov011_021d334a[];
 typedef struct { int x, y; } Point;
 static inline int length(int dx, int dy) {
-    return func_0208bf3c((int)(((s64)dx * dx + 0x800) >> 12) + (int)(((s64)dy * dy + 0x800) >> 12));
+    return FX_Sqrt((int)(((s64)dx * dx + 0x800) >> 12) + (int)(((s64)dy * dy + 0x800) >> 12));
 }
 int func_ov011_021d0cac(Point pos, int *out) {
     struct State *state = &data_ov011_021d403c;

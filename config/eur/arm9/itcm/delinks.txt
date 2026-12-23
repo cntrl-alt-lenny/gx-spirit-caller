@@ -9,38 +9,38 @@ src/main/itcm/func_01ff8098.c:
     complete
     .text start:0x01ff8098 end:0x01ff8180
 
-src/main/itcm/func_01ff8400.s:
+src/main/itcm/OSi_CpuClear32.s:
     complete
     .text start:0x01ff8400 end:0x01ff8414
 
-src/main/itcm/func_01ff8414.legacy.c:
+src/main/itcm/OSi_ReadCardRom32.legacy.c:
     complete
     .text start:0x01ff8414 end:0x01ff8544
 
-src/main/itcm/func_01ff8544.legacy.c:
+src/main/itcm/OSi_ReloadRomData.legacy.c:
     complete
     .text start:0x01ff8544 end:0x01ff8624
 
-src/main/itcm/func_01ff8624.legacy.c:
+src/main/itcm/OSi_DoResetSystem.legacy.c:
     complete
     .text start:0x01ff8624 end:0x01ff8664
 
-src/main/itcm/func_01ff8664.legacy.c:
+src/main/itcm/MIi_DmaSetParams_wait_noInt.legacy.c:
     complete
     .text start:0x01ff8664 end:0x01ff86c4
 
-src/main/itcm/func_01ff86c4.legacy.c:
+src/main/itcm/MIi_DmaSetParams_noInt.legacy.c:
     complete
     .text start:0x01ff86c4 end:0x01ff86fc
 
-src/main/itcm/func_01ff86fc.legacy.c:
+src/main/itcm/MIi_DmaSetParams_wait.legacy.c:
     complete
     .text start:0x01ff86fc end:0x01ff8770
 
-src/main/itcm/func_01ff8770.legacy.c:
+src/main/itcm/MIi_DmaSetParams.legacy.c:
     complete
     .text start:0x01ff8770 end:0x01ff87c0
 
-src/main/itcm/func_01ff87c0.legacy.c:
+src/main/itcm/MI_SendGXCommand.legacy.c:
     complete
     .text start:0x01ff87c0 end:0x01ff886c

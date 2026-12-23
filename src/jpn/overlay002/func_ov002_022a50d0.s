@@ -16,16 +16,16 @@
         .extern func_0201e564
         .extern func_020371b8
         .extern func_0208b008
-        .extern func_0208c7c8
-        .extern func_0208c7e4
+        .extern GXS_SetGraphicsMode
+        .extern GX_SetGraphicsMode
         .extern func_0208ce5c
         .extern func_0208ce70
-        .extern func_0208d944
-        .extern func_0208dfb8
-        .extern func_0208e038
-        .extern func_0208e230
+        .extern GX_SetBankForBG
+        .extern G2S_GetBG2ScrPtr
+        .extern G2_GetBG2ScrPtr
+        .extern G2x_SetBlendAlpha_
         .extern G2x_SetBGyAffine_
-        .extern func_02094410
+        .extern MIi_CpuClearFast
         .extern func_ov002_022b2ef8
         .global func_ov002_022a50d0
         .arm
@@ -96,11 +96,11 @@ func_ov002_022a50d0:
     bl func_0208ce70
     bl func_0208ce5c
     mov r0, #0x60
-    bl func_0208d944
+    bl GX_SetBankForBG
     mov r0, #0x1
     mov r1, #0x5
     mov r2, r0
-    bl func_0208c7e4
+    bl GX_SetGraphicsMode
     ldr r1, _LIT4
     ldrh r0, [r1]
     bic r0, r0, #0x3
@@ -109,15 +109,15 @@ func_ov002_022a50d0:
     and r0, r0, #0x43
     orr r0, r0, #0x4700
     strh r0, [r1]
-    bl func_0208e038
+    bl G2_GetBG2ScrPtr
     mov r1, r0
     mov r0, #0x0
     mov r2, #0x800
-    bl func_02094410
+    bl MIi_CpuClearFast
     cmp r7, #0x0
     beq .L_17c
     mov r0, #0x5
-    bl func_0208c7c8
+    bl GXS_SetGraphicsMode
     ldr r1, _LIT5
     ldrh r0, [r1]
     bic r0, r0, #0x3
@@ -127,11 +127,11 @@ func_ov002_022a50d0:
     orr r0, r0, #0xe10
     orr r0, r0, #0x5000
     strh r0, [r1]
-    bl func_0208dfb8
+    bl G2S_GetBG2ScrPtr
     mov r1, r0
     mov r0, #0x0
     mov r2, #0x800
-    bl func_02094410
+    bl MIi_CpuClearFast
 .L_17c:
     add r0, sp, #0x8
     bl func_0201d428
@@ -275,7 +275,7 @@ func_ov002_022a50d0:
     mov r2, #0x3f
     mov r3, r5
     str r8, [sp]
-    bl func_0208e230
+    bl G2x_SetBlendAlpha_
     mov r2, #0x4000000
     ldr r1, [r2]
     ldr r0, [r2]
@@ -300,7 +300,7 @@ func_ov002_022a50d0:
     mov r1, #0x4
     mov r2, #0x3f
     str r8, [sp]
-    bl func_0208e230
+    bl G2x_SetBlendAlpha_
     ldr r2, _LIT10
     ldr r1, [r2]
     ldr r0, [r2]
@@ -347,7 +347,7 @@ func_ov002_022a50d0:
     mov r1, #0x4
     mov r2, #0x3f
     str r6, [sp]
-    bl func_0208e230
+    bl G2x_SetBlendAlpha_
     cmp r7, #0x0
     beq .L_4d4
     ldr r0, _LIT9
@@ -355,7 +355,7 @@ func_ov002_022a50d0:
     mov r1, #0x4
     mov r2, #0x3f
     str r6, [sp]
-    bl func_0208e230
+    bl G2x_SetBlendAlpha_
 .L_4d4:
     ldr r0, [r4, #0xc]
     cmp r0, #0x10

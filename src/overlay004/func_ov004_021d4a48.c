@@ -1,11 +1,11 @@
 #include "game/ov004_core.h"
+#include <nitro/os_format.h>
 
 typedef unsigned long long u64;
 extern char data_ov004_02209fd0[];
 extern void *func_0203268c(void);
 extern u64 func_02033308(void *p);
 extern void func_ov004_021d3e9c(u32 *out, u64 value);
-extern int OS_SNPrintf(char *buffer, int bufsz, const char *format, ...);
 
 static inline int take_flag(Ov004State *p) {
     int result;

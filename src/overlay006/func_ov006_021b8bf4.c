@@ -1,4 +1,5 @@
-extern void Fill32(int val, void *dst, int size);
+#include <nitro/mi.h>
+
 extern unsigned int func_0202b0e0(int id);
 /* This caller passes the whole 32-bit card id, as in func_02011c6c. */
 extern int func_0202b9b0(int id);

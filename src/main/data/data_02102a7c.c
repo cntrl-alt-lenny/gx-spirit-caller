@@ -1,7 +1,7 @@
 /* data_02102a7c (4 bytes, 4-aligned): string constant.
  * "inf" (3 chars + NUL).
- * Reader(s): func_020a7fec (relocs.txt from:0x020a84b0 kind:load
- * to:0x02102a7c); func_020a85ec (relocs.txt from:0x020a8d38 kind:load
+ * Reader(s): double2hex (relocs.txt from:0x020a84b0 kind:load
+ * to:0x02102a7c); float2str (relocs.txt from:0x020a8d38 kind:load
  * to:0x02102a7c).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02102a7c-0x02102a80.

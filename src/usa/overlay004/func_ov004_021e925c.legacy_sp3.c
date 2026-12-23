@@ -1,11 +1,11 @@
 #include "ov004_wifi.h"
+#include <nitro/os_time.h>
 
-extern void func_02093720(int count);
-extern int func_0209ad68(void);
+extern int PM_ForceToPowerOff(void);
 
 void func_ov004_021e925c(void) {
     if (func_ov004_021feac4(1)) return;
     if (func_ov004_021feac4(0)) return;
-    func_02093720(0x1000000);
-    func_0209ad68();
+    OS_SpinWait(0x1000000);
+    PM_ForceToPowerOff();
 }

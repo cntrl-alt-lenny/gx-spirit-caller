@@ -2,12 +2,12 @@ typedef struct { unsigned int magic; unsigned short ver, n; } hdr_0207de6c_t;
 typedef struct node node_t;
 typedef struct Dev Dev;
 struct V810;
-extern int func_0207de6c(hdr_0207de6c_t *hdr);
-extern void func_02097810(struct V810 *self);
+extern int IsValidArchiveBinary(hdr_0207de6c_t *hdr);
+extern void FS_InitArchive(struct V810 *self);
 extern int func_020aaddc(const char *s);
-extern int func_02097700(node_t *a0, const char *a1, int a2);
-extern int func_020975f0(Dev *dev, int a1, int a2, int a3, int a4, int a5, void *cb_a, void *cb_b);
-extern void func_02097668(node_t *n);
+extern int FS_RegisterArchiveName(node_t *a0, const char *a1, int a2);
+extern int FS_LoadArchive(Dev *dev, int a1, int a2, int a3, int a4, int a5, void *cb_a, void *cb_b);
+extern void FS_ReleaseArchiveName(node_t *n);
 typedef struct { unsigned int magic; int size; } Block;
 typedef struct { unsigned int magic; unsigned short ver, n; unsigned int size; unsigned short offset, count; } Header;
 typedef struct { char pad[0x5c]; Header *file; Block *fat; char *image; } Archive;
@@ -19,7 +19,7 @@ int func_0207dd20(Archive *self, const char *name, Header *file)
     unsigned int image;
     int i;
     Block *block;
-    if (func_0207de6c((hdr_0207de6c_t *)file) == 0) return 0;
+    if (IsValidArchiveBinary((hdr_0207de6c_t *)file) == 0) return 0;
     block = (Block *)((char *)file + file->offset);
     for (i = 0; i < file->count; i++) {
         switch (block->magic) {
@@ -29,14 +29,14 @@ int func_0207dd20(Archive *self, const char *name, Header *file)
         }
         block = (Block *)((char *)block + block->size);
     }
-    func_02097810((struct V810 *)self);
+    FS_InitArchive((struct V810 *)self);
     self->file = file;
     self->fat = fat;
     image = (unsigned int)img + 8;
     self->image = (char *)image;
-    if (func_02097700((node_t *)self, name, func_020aaddc(name)) == 0) return 0;
-    if (func_020975f0((Dev *)self, image, (unsigned int)fat + 12 - image, fat->size - 12, (unsigned int)fnt + 8 - image, fnt->size - 8, 0, 0) != 0) return 1;
-    func_02097668((node_t *)self);
+    if (FS_RegisterArchiveName((node_t *)self, name, func_020aaddc(name)) == 0) return 0;
+    if (FS_LoadArchive((Dev *)self, image, (unsigned int)fat + 12 - image, fat->size - 12, (unsigned int)fnt + 8 - image, fnt->size - 8, 0, 0) != 0) return 1;
+    FS_ReleaseArchiveName((node_t *)self);
     return 0;
 }
 

@@ -1,7 +1,8 @@
+#include <nitro/mi.h>
+
 extern void *func_020498f0(void);
 extern void func_02049900(void *p);
 extern void func_020498dc(int x);
-extern void func_020945f4(void *p, int b, int c);
 extern void func_0204b370(void);
 extern void func_0204f3c0(int mode);
 extern unsigned char data_0219dc8c[];
@@ -26,7 +27,7 @@ void func_020517a0(void *p, int a, int b, int c, int d, int e, int f, int g) {
     *(int *)((char *)func_020498f0() + 0x2f8) = e;
     *(int *)((char *)func_020498f0() + 0x2fc) = f;
     *(int *)((char *)func_020498f0() + 0x300) = g;
-    func_020945f4((char *)func_020498f0() + 0x304, 0, 0x40);
+    MI_CpuFill8((char *)func_020498f0() + 0x304, 0, 0x40);
     *(int *)((char *)func_020498f0() + 0x344) = 0;
     *(int *)((char *)func_020498f0() + 0x464) = 0;
     *(int *)((char *)func_020498f0() + 0x468) = 0;

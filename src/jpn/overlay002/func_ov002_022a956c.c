@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -14,11 +17,8 @@ extern int func_ov002_021b939c(int id);
 extern int func_ov002_0229d90c(void *self,int index);
 extern int func_ov002_0229d8e8(void *self,int index);
 extern void func_ov002_022a6cc8(Vec *out,void *self,int side,int index,int offset);
-extern void func_0208b014(int unused0,int unused1,int unused2);
-extern void func_0208b020(int *in,int *out,int m01,int m23);
-extern int func_0207eea8(void *ctx,int *matrix);
-extern int func_0207ef74(void *ctx,Sprite *sprite,int count);
-extern void func_0208e230(int *out,int a,int b,int c,int d);
+extern void MTX_Rot22_(int unused0,int unused1,int unused2);
+extern void MTX_ScaleApply22(int *in,int *out,int m01,int m23);
 void func_ov002_022a956c(Obj *self) {
     int seen, i;
     int temp[4], scaled[4], matrix[4];
@@ -45,20 +45,20 @@ void func_ov002_022a956c(Obj *self) {
         n = self->fade;
         scale = n < 16 ? n : 16;
         angle = (u16)(-(self->angle+(32-n)) << 8) >> 4;
-        func_0208b014((int)temp,data_020bee8c[angle*2],data_020bee8c[angle*2+1]);
+        MTX_Rot22_((int)temp,data_020bee8c[angle*2],data_020bee8c[angle*2+1]);
         n = (self->fade << 10) / 32 + 0xc00;
-        func_0208b020(temp,scaled,n,n);
+        MTX_ScaleApply22(temp,scaled,n,n);
         sprite.attr = (sprite.attr & 0xfe00ff00) | ((hpos.y-32)&255) | (((hpos.x-32)&511)<<16);
         sprite.tile = (sprite.tile & ~0xf000) | 0x1000;
         sprite.attr = (sprite.attr & ~0xc00) | 0x400;
-        n = func_0207eea8(data_ov002_022d0eb8,scaled);
+        n = NNS_G2dEntryOamManagerAffine(data_ov002_022d0eb8,scaled);
         sprite.attr = (sprite.attr & 0xc1fffcff) | 0x300 | (n<<25);
-        func_0208e230((int *)0x04001050,0,63,scale,16-scale);
-        func_0207ef74(data_ov002_022d0eb8,&sprite,1);
+        G2x_SetBlendAlpha_((int *)0x04001050,0,63,scale,16-scale);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&sprite,1);
     }
     angle = (u16)(-self->angle << 8) >> 4;
-    func_0208b014((int)matrix,data_020bee8c[angle*2],data_020bee8c[angle*2+1]);
-    n = func_0207eea8(data_ov002_022d0eb8,matrix);
+    MTX_Rot22_((int)matrix,data_020bee8c[angle*2],data_020bee8c[angle*2+1]);
+    n = NNS_G2dEntryOamManagerAffine(data_ov002_022d0eb8,matrix);
     sprite.attr = (sprite.attr & 0xc1fffcff) | 0x100 | (n<<25);
     sprite.attr &= ~0xc00;
     sprite.tile = (sprite.tile & ~0xf000) | 0x1000;
@@ -83,7 +83,7 @@ void func_ov002_022a956c(Obj *self) {
         func_ov002_022a6cc8(&p,self,b.side,b.index,b.offset);
         pos = p;
         sprite.attr = (sprite.attr & 0xfe00ff00) | ((pos.y-16)&255) | (((pos.x-16)&511)<<16);
-        func_0207ef74(data_ov002_022d0eb8,&sprite,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&sprite,1);
     }
 }
 

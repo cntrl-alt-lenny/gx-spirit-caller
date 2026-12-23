@@ -1,13 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-struct Bits { u32 id:13; u32 flag:1; u32 pad:8; u32 idx:8; u32 rest:2; };
-struct Entry { struct Bits bits; char pad[16]; };
-struct Player { char pad[48]; struct Entry cards[5]; char tail[2004]; };
-struct FlagEntry { u32 flags; char pad[16]; };
-struct FlagPlayer { struct FlagEntry entries[5]; char tail[2052]; };
-extern struct Player data_ov002_022cf16c[];
-extern struct FlagPlayer data_ov002_022cf1ac[];
+#include "game/ov002_duel.h"
+
 extern int func_ov002_021b3618(int player, int idx);
 extern int func_ov002_021b9d34(int arg0, int arg1);
 extern int func_ov002_021d9144(int arg0, int arg1, int arg2);
@@ -28,8 +20,8 @@ void func_ov002_02255ac8(int player, int slot, int flag)
             if (func_ov002_021b9bd4(player, slot) + 1 >= 3) {
                 func_ov002_021d5ab4(lo, hi, (u16)((u8)player | ((u8)slot << 8)), 1);
                 if (flag == 0) {
-                    if (((data_ov002_022cf1ac[player & 1].entries[slot].flags >> 6) & 1) == 0) {
-                        func_ov002_021df62c(player, slot, data_ov002_022cf16c[player & 1].cards[slot].bits.idx * 2 + data_ov002_022cf16c[player & 1].cards[slot].bits.flag);
+                    if (((data_ov002_022cf16c.players[player & 1].slots[slot].flags >> 6) & 1) == 0) {
+                        func_ov002_021df62c(player, slot, data_ov002_022cf16c.players[player & 1].slots[slot].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[slot].card.player);
                         func_ov002_021de480(lo, hi, lo != player, func_ov002_021b9ecc(player, slot));
                     }
                 }
@@ -37,7 +29,3 @@ void func_ov002_02255ac8(int player, int slot, int flag)
         }
     }
 }
-
-
-
-

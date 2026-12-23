@@ -13,8 +13,8 @@ void func_ov004_021eb82c(void)
     data_ov004_02293934 = 0;
     data_ov004_02293930 = 0;
     func_ov004_021eb790();
-    func_02094398(0, name, sizeof(name));
-    func_020943b0(info->name, name, info->nameLength << 1);
+    MIi_CpuClear16(0, name, sizeof(name));
+    MIi_CpuCopy16(info->name, name, info->nameLength << 1);
     func_ov004_021fec2c(text, data_ov004_02209248.left, data_ov004_02209248.top,
                         data_ov004_02209248.right - data_ov004_02209248.left,
                         data_ov004_02209248.bottom - data_ov004_02209248.top, 2, 0x480, name);

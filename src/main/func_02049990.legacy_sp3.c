@@ -1,3 +1,6 @@
+#include <nitro/os_format.h>
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 extern void func_020498dc(int);
 extern int func_02049910(int);
@@ -9,8 +12,6 @@ extern int func_0204cc20(int);
 extern int func_0204ec90(void *);
 extern int func_02062600(int, void *, char *, char *, int, int, int, int);
 extern char *func_02064f84(unsigned int, int, char *);
-extern int OS_SNPrintf(char *, unsigned int, const char *, ...);
-extern long long func_020930b0(void);
 extern char data_020ff968[];
 #define B(o) (*(unsigned char *)((char *)func_020498f0() + (o)))
 #define W(o) (*(int *)((char *)func_020498f0() + (o)))
@@ -62,7 +63,7 @@ void func_02049990(int code, int unused, Info *info, Info *self) {
                 ((Table *)func_020498f0())->port[index] = ((port >> 8) & 0xff) | ((port << 8) & 0xff00);
             }
             ctx = func_020498f0();
-            time = func_020930b0();
+            time = OS_GetTick();
             *(long long *)((char *)ctx + 0x18c) = time;
             func_020498dc(7);
         }
@@ -84,7 +85,7 @@ void func_02049990(int code, int unused, Info *info, Info *self) {
             }
         } else {
             void *ctx = func_020498f0();
-            long long time = func_020930b0();
+            long long time = OS_GetTick();
             *(long long *)((char *)ctx + 0x184) = time;
             if (result == 1 || (result == 2 && B(0x17c) >= 1)) {
                 self->active = 0;

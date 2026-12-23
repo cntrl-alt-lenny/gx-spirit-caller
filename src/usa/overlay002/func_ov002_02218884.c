@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct Input {
     unsigned short value;
     unsigned short side : 1;
@@ -9,10 +11,7 @@ struct Input {
 };
 extern unsigned char data_ov002_022ce1a8[];
 extern int data_ov002_022cd664[];
-extern unsigned char data_ov002_022d008c[];
-extern unsigned char data_ov002_022d0d8c[];
-struct Entry { unsigned int value; unsigned char pad[0x864]; };
-extern struct Entry data_ov002_022cf098[];
+
 extern int func_ov002_021ae584(int x);
 extern unsigned int func_ov002_021afff0(unsigned int x);
 extern int func_ov002_021e0f5c(int a, int b, int unused, int d);
@@ -23,19 +22,19 @@ int func_ov002_02218884(struct Input *p) {
     switch (*(int *)(data_ov002_022ce1a8 + 0x5a8)) {
     case 0x80:
         if (data_ov002_022cd664[p->side] == 1)
-            *(unsigned int *)(data_ov002_022d008c + 0xd44) = func_ov002_021afff0(2);
+            data_ov002_022cf08c.dialogResult = func_ov002_021afff0(2);
         else
             func_ov002_021ae584(0x38);
         return 0x7f;
     case 0x7f:
-        func_ov002_0226b13c(p->side, p->field, 1, *(int *)(data_ov002_022d008c + 0xd44));
+        func_ov002_0226b13c(p->side, p->field, 1, data_ov002_022cf08c.dialogResult);
         return 0x7e;
     case 0x7e:
-        if (*(unsigned short *)(data_ov002_022d0d8c + 0xb2)) {
+        if (data_ov002_022cf08c.replyValues[1]) {
             unsigned int side = p->side;
-            unsigned int value = data_ov002_022cf098[side & 1].value;
+            unsigned int value = data_ov002_022cf08c.players[side & 1].handCount;
             if (value < 5)
-                func_ov002_021e0f5c(side, 5 - value, (int)data_ov002_022cf098, side & 1);
+                func_ov002_021e0f5c(side, 5 - value, (int)&data_ov002_022cf08c.players[0].handCount, side & 1);
         } else {
             func_ov002_021e267c(p->side, p->value, 0x21, 0);
         }

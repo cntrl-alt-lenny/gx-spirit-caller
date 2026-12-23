@@ -6,8 +6,8 @@
         .extern Fill32
         .extern data_02104e3c
         .extern data_0210686c
-        .extern data_ov000_021b1cb4
-        .extern data_ov000_021b1cdc
+        .extern data_ov005_021b1cb4
+        .extern data_ov005_021b1cdc
         .extern data_ov015_021b5974
         .extern data_ov015_021b5c2c
         .extern data_ov015_021b5d08
@@ -23,21 +23,21 @@
         .extern func_02005910
         .extern func_02005be0
         .extern func_0200a2d8
-        .extern func_0207ddc8
-        .extern func_0207e7d0
+        .extern NNS_FndInitAllocatorForExpHeap
+        .extern NNS_G2dInitAnimCtrl
         .extern func_0207f050
-        .extern func_0207f338
-        .extern func_0208c7e4
+        .extern NNS_G2dInitOamManagerModule
+        .extern GX_SetGraphicsMode
         .extern func_0208cba8
-        .extern func_0208cf48
-        .extern func_0208cfd4
-        .extern func_0208d050
-        .extern func_0208d0fc
-        .extern func_0208d6c4
-        .extern func_0208d7d8
-        .extern func_0208d944
-        .extern func_02094410
-        .extern func_ov000_021ac9cc
+        .extern GX_SetBankForSubBGExtPltt
+        .extern GX_SetBankForSubOBJ
+        .extern GX_SetBankForSubBG
+        .extern GX_SetBankForLCDC
+        .extern GX_SetBankForBGExtPltt
+        .extern GX_SetBankForOBJ
+        .extern GX_SetBankForBG
+        .extern MIi_CpuClearFast
+        .extern func_ov005_021ac9cc
         .extern func_ov005_021aae28
         .extern func_ov005_021aaf2c
         .extern func_ov005_021ab24c
@@ -65,17 +65,17 @@ func_ov015_021b46b4:
     ldr r0, _LIT3
     ldr r1, [r1, #0x1c]
     mov r2, #0x4
-    bl func_0207ddc8
+    bl NNS_FndInitAllocatorForExpHeap
     bl func_02005910
     ldr r0, _LIT4
-    bl func_0208d0fc
+    bl GX_SetBankForLCDC
     mov r0, #0x0
     mov r1, #0x6800000
     mov r2, #0xa4000
-    bl func_02094410
+    bl MIi_CpuClearFast
     bl func_0208cba8
     ldr r0, _LIT5
-    bl func_0207e7d0
+    bl NNS_G2dInitAnimCtrl
     mov r0, #0xf
     bl func_02001a14
     bl Ov015_RegisterCallbacks
@@ -86,13 +86,13 @@ func_ov015_021b46b4:
     mov r2, #0x400
     orr r3, r3, #0x8000
     strh r3, [r4]
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r0, #0x0
     mov r1, #0x5000000
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r0, #0x1
-    bl func_0208d944
+    bl GX_SetBankForBG
     mov r2, #0x4000000
     ldr r1, [r2]
     mov r0, #0x30
@@ -101,13 +101,13 @@ func_ov015_021b46b4:
     ldr r1, [r2]
     bic r1, r1, #0x38000000
     str r1, [r2]
-    bl func_0208d7d8
+    bl GX_SetBankForOBJ
     mov r0, #0x40
-    bl func_0208d6c4
+    bl GX_SetBankForBGExtPltt
     mov r0, #0x1
     mov r1, #0x0
     mov r2, r1
-    bl func_0208c7e4
+    bl GX_SetGraphicsMode
     ldr r4, _LIT7
     mov r3, #0x4000000
     ldrh r2, [r4]
@@ -122,7 +122,7 @@ func_ov015_021b46b4:
     orr r1, r1, #0x10
     str r1, [r3]
     bl func_02005be0
-    bl func_0207f338
+    bl NNS_G2dInitOamManagerModule
     mov r1, #0x0
     ldr r0, _LIT9
     mov r3, r1
@@ -131,17 +131,17 @@ func_ov015_021b46b4:
     ldr r1, _LIT10
     mov r0, #0x200
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r1, _LIT11
     mov r0, #0x0
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r0, #0x4
-    bl func_0208d050
+    bl GX_SetBankForSubBG
     mov r0, #0x8
-    bl func_0208cfd4
+    bl GX_SetBankForSubOBJ
     mov r0, #0x80
-    bl func_0208cf48
+    bl GX_SetBankForSubBGExtPltt
     ldr r2, _LIT12
     mov r0, #0x2
     ldrh r1, [r2]
@@ -170,7 +170,7 @@ func_ov015_021b46b4:
     orr r0, r0, #0x10
     orr r0, r0, #0x200000
     str r0, [r2]
-    bl func_0207f338
+    bl NNS_G2dInitOamManagerModule
     ldr r0, _LIT14
     mov r1, #0x0
     mov r2, #0x80
@@ -272,7 +272,7 @@ func_ov015_021b46b4:
     bl func_ov005_021ac9c4
     ldr r0, [r6, #0x878]
     ldr r1, _LIT26
-    bl func_ov000_021ac9cc
+    bl func_ov005_021ac9cc
 .L_35c:
     mov r0, #0x1
     add sp, sp, #0x10
@@ -297,8 +297,8 @@ _LIT16: .word data_ov015_021b67a0
 _LIT17: .word data_ov015_021b5c2c
 _LIT18: .word data_ov015_021b5d08
 _LIT19: .word data_ov015_021b6574
-_LIT20: .word data_ov000_021b1cb4
-_LIT21: .word data_ov000_021b1cdc
+_LIT20: .word data_ov005_021b1cb4
+_LIT21: .word data_ov005_021b1cdc
 _LIT22: .word data_0210686c
 _LIT23: .word data_ov015_021b5974
 _LIT24: .word func_ov015_021b3db4

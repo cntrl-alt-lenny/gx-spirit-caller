@@ -43,7 +43,6 @@ extern void func_02017ea8(void *o);
 extern void func_0201816c(int *dst);
 extern void func_020181d0(int *o);
 extern void func_02018358(void *o);
-/* The existing assembly wrapper declares void; this caller passes its object in r0. */
 extern void func_020186b0(int *o);
 struct Flags { unsigned int low : 2; unsigned int again : 1; };
 void func_020186c8(int *o) {

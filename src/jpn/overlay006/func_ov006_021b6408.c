@@ -5,8 +5,8 @@
  * self[0x8100+i*2+0x6a] to +0x74 for i=0..4. Always returns 1.
  */
 
-extern void Fill32(int value, void *dest, int size);
-extern void Copy32(void *src, void *dest, int size);
+#include <nitro/mi.h>
+
 extern void func_ov006_021b8c30(void *self);
 extern void func_ov006_021b8af4(void *self);
 extern void func_ov006_021b7bfc(void *self);

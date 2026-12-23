@@ -1,4 +1,7 @@
 #include "../game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
 
 typedef struct {
     void *resource;
@@ -21,11 +24,8 @@ extern G40ac data_02103fcc;
 extern G4f4c data_02104e6c;
 extern char data_02104bb4[];
 extern char data_ov004_02209a68[];
-extern int func_0208dfb8(void);
-extern void func_0209445c(void *src, void *dst, u32 count);
 extern void func_02001d48(int arg);
 extern void func_ov004_021cb55c(int index, char *text, int width);
-extern int OS_SPrintf(char *, const char *, ...);
 extern void *func_02006bf0(void *path, int align, int flags);
 extern int func_0201d428(Obj *o);
 extern int func_0201e564(Obj *o);
@@ -35,7 +35,6 @@ extern Sprite *func_02005d90(int kind, int slot);
 extern void func_ov004_021cb698(int x, int y, int tile, int pal, int width);
 extern void func_ov004_021c9fc4(Ov004SpriteSheet *sheet, int a, int x, int y, int priority, int index);
 extern void func_ov004_021cb488(int x, int y, int w, int h);
-extern void func_02094410(int value, void *dest, int size);
 
 void func_ov004_021cd2d4(void) {
     Ov004Scene *s = &data_ov004_0220b2a0;
@@ -49,7 +48,7 @@ void func_ov004_021cd2d4(void) {
 
     if (s->unk74 != 0) {
         if (s->unk94 == 0) {
-            func_0209445c(s->cardTiles, (char *)func_0208dfb8() + 0x200, 0x280);
+            MIi_CpuCopyFast(s->cardTiles, (char *)G2S_GetBG2ScrPtr() + 0x200, 0x280);
             func_02001d48(data_02103fcc.fbcd);
             func_ov004_021cb55c(2, data_02104bb4, 0x80);
             OS_SPrintf(name, data_ov004_02209a68, (((data_02103fcc.fba8 & 0x3e0) >> 5) - 1) * 10 + (data_02103fcc.fba8 & 0x1f));
@@ -83,7 +82,7 @@ void func_ov004_021cd2d4(void) {
         if (s->unk94 < 5) s->unk94++;
     } else if (s->unk94 > 0) {
         if (--s->unk94 == 0) {
-            func_02094410(0, (char *)func_0208dfb8() + 0x200, 0x280);
+            MIi_CpuClearFast(0, (char *)G2S_GetBG2ScrPtr() + 0x200, 0x280);
         }
     }
     s->scroll = 0;

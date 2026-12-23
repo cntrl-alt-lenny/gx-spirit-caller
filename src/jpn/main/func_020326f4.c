@@ -5,7 +5,7 @@
  *     push {r3, lr}
  *     ldr r3, [r0, #0xea4]; mov r1, #0xc; mul r2, r3, r1
  *     ldr r0, [r0, #0xe74]; mov r1, #0
- *     bl func_02094500
+ *     bl MI_CpuFill8
  *     mov r0, #0; pop
  */
 struct F02032748 {
@@ -15,9 +15,9 @@ struct F02032748 {
     int feac;
 };
 
-extern void func_02094500(void *p, int z, int n);
+extern void MI_CpuFill8(void *p, int z, int n);
 
 int func_020326f4(struct F02032748 *self) {
-    func_02094500(self->fe7c, 0, self->feac * 0xc);
+    MI_CpuFill8(self->fe7c, 0, self->feac * 0xc);
     return 0;
 }

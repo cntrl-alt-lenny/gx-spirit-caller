@@ -1,32 +1,26 @@
 /* Ov015_SelectVramBankSub: VRAM-bank selector (sub engine) — dispatch the 8 bank-
  * setup helpers by selector, returning the chosen helper's result (0 for out-of-
  * range). Sibling of 021b2a08 (ov015_core.h). */
-extern int func_0208e138(void);
-extern int func_0208e0e4(void);
-extern int func_0208e038(void);
-extern int func_0208df2c(void);
-extern int func_0208e118(void);
-extern int func_0208e0c4(void);
-extern int func_0208dfb8(void);
-extern int func_0208deac(void);
+#include <nitro/g2.h>
+
 int Ov015_SelectVramBankSub(int sel) {
     switch (sel) {
     case 0:
-        return func_0208e138();
+        return G2_GetBG0ScrPtr();
     case 1:
-        return func_0208e0e4();
+        return G2_GetBG1ScrPtr();
     case 2:
-        return func_0208e038();
+        return G2_GetBG2ScrPtr();
     case 3:
-        return func_0208df2c();
+        return G2_GetBG3ScrPtr();
     case 4:
-        return func_0208e118();
+        return G2S_GetBG0ScrPtr();
     case 5:
-        return func_0208e0c4();
+        return G2S_GetBG1ScrPtr();
     case 6:
-        return func_0208dfb8();
+        return G2S_GetBG2ScrPtr();
     case 7:
-        return func_0208deac();
+        return G2S_GetBG3ScrPtr();
     default:
         return 0;
     }

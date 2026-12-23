@@ -1,4 +1,4 @@
-/* func_02007e70: fill a 0x50-byte stack buffer via func_020938b0, then
+/* func_02007e70: fill a 0x50-byte stack buffer via OS_GetOwnerInfo, then
  * branch on data_02103fcc's mode field (+0x34). When mode==2, dispatch on
  * buf[0] via a dense switch (0,2-5 explicit; 1 falls under default along
  * with the out-of-range values) that remaps case2<->case3's return values;
@@ -10,12 +10,12 @@ typedef struct {
 } state_021040ac_t;
 
 extern state_021040ac_t data_02103fcc;
-extern void func_020938b0(void *out);
+extern void OS_GetOwnerInfo(void *out);
 
 int func_02007e70(void) {
     unsigned char buf[0x50];
 
-    func_020938b0(buf);
+    OS_GetOwnerInfo(buf);
     if (data_02103fcc.mode == 2) {
         switch (buf[0]) {
         case 2: return 3;

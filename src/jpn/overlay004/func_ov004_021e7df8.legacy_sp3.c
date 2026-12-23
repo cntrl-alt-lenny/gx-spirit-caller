@@ -10,7 +10,7 @@ enum {
 };
 
 static inline void CopyHalfwords(const void *from, void *to, u32 size) {
-    func_020943b0(from, to, size);
+    MIi_CpuCopy16(from, to, size);
 }
 
 /* Task that runs the link and reports what happens on it. */

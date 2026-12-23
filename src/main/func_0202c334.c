@@ -1,8 +1,9 @@
 /* func_0202c334: early-out if a0<0 (after running func_0202c3c8's cleanup
  * unconditionally), else format a card value via two different templates
  * and post both handles into data_0219a93c.p1's first two slots. */
+#include <nitro/os_format.h>
+
 extern void func_0202c3c8(void);
-extern void OS_SPrintf(char *buf, const char *fmt, ...);
 extern int  func_02006c0c(char *s, int a, int b);
 extern int  data_020be77c[];
 extern char data_020c6b1c[];

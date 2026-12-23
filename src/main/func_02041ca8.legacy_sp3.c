@@ -1,11 +1,11 @@
+#include <nitro/os_sync.h>
+#include <runtime/stdio.h>
+
 extern char data_020fe7f0[];
 extern char data_020fe80c[];
 extern char data_020fe9a8[];
-extern void func_020927b8(void *p);
-extern void func_02092748(void *p);
 extern int func_020aaddc(const char *s);
-extern char *func_020ab0c4(char *haystack, char *needle);
-extern int func_020ace00(const char *s);
+extern char *strstr(char *haystack, char *needle);
 
 typedef struct {
     char *data;
@@ -32,24 +32,24 @@ int func_02041ca8(Self *self) {
 
     text = self->buf.data;
     buf = &self->buf;
-    if (func_020ab0c4(text, data_020fe7f0) == 0) {
+    if (strstr(text, data_020fe7f0) == 0) {
         return 0;
     }
-    body = func_020ab0c4(text, data_020fe7f0) + 4;
-    func_020927b8(self->lock);
+    body = strstr(text, data_020fe7f0) + 4;
+    OS_LockMutex(self->lock);
     self->bodyLength = buf->cur - body;
-    func_02092748(self->lock);
-    p = func_020ab0c4(buf->data, data_020fe9a8);
+    OS_UnlockMutex(self->lock);
+    p = strstr(buf->data, data_020fe9a8);
     if (p == 0) {
         return 1;
     }
     value = p + func_020aaddc(data_020fe9a8);
-    end = func_020ab0c4(value, data_020fe80c);
+    end = strstr(value, data_020fe80c);
     saved = *end;
     *end = 0;
-    func_020927b8(self->lock);
-    self->length = func_020ace00(value);
-    func_02092748(self->lock);
+    OS_LockMutex(self->lock);
+    self->length = atol(value);
+    OS_UnlockMutex(self->lock);
     *end = saved;
     return 1;
 }

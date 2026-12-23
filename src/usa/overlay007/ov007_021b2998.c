@@ -2,7 +2,8 @@
  * different data target + offsets.
  */
 
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
+#include <nitro/mi.h>
+
 extern char data_ov007_0223342c[];
 
 int func_ov007_021b2998(void *obj) {

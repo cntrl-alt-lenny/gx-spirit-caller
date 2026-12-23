@@ -1,8 +1,12 @@
 /* func_0203a8dc: optionally clear a linked owner-back-pointer, then under
- * IRQ-disable run the two per-frame updates (func_0207cff4,
- * func_02038c98 — my own func_02038c98.c) and notify func_02089008
+ * IRQ-disable run the two per-frame updates (NNS_FndRemoveListObject,
+ * func_02038c98 — my own func_02038c98.c) and notify NNS_SndArcSetFileAddress
  * unless the packed 4-bit state (f14 bits 20-23) is one of 3 special
  * values. */
+#include <nitro/os_irq.h>
+#include <nnsys/fnd.h>
+#include <nnsys/snd_arc.h>
+
 typedef struct Obj0203a8dc {
     char         pad_8[0x8];
     void        *f8;   /* +0x8 */
@@ -10,11 +14,7 @@ typedef struct Obj0203a8dc {
     unsigned int f14;  /* +0x14 */
 } Obj0203a8dc;
 
-extern int   OS_DisableIrq(void);
-extern void  OS_RestoreIrq(int saved);
-extern void  func_0207cff4(void *a0, void *a1);
 extern int   func_02038c98(void *obj, int flag);
-extern void  func_02089008(int a0, int a1);
 extern char  data_0219c494[];
 
 void func_0203a8dc(Obj0203a8dc *obj) {
@@ -28,10 +28,10 @@ void func_0203a8dc(Obj0203a8dc *obj) {
     saved = OS_DisableIrq();
     f14 = obj->f14;
     field = (f14 >> 20) & 0xf;
-    func_0207cff4(data_0219c494, obj);
+    NNS_FndRemoveListObject(data_0219c494, obj);
     func_02038c98(obj, 1);
     if (!(field == 0xc || field == 0xd || field == 0x6)) {
-        func_02089008(f14, 0);
+        NNS_SndArcSetFileAddress(f14, 0);
     }
     OS_RestoreIrq(saved);
 }

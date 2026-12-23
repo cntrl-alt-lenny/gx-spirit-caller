@@ -1,12 +1,12 @@
-; func_02076f30 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; compare_fqdn — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_02076fac
-        .global func_02076f30
+        .extern chars_till_end
+        .global compare_fqdn
         .arm
-func_02076f30:
+compare_fqdn:
     stmdb sp!, {r4, r5, r6, lr}
     mov r6, r0
     mov r5, r1
@@ -27,10 +27,10 @@ func_02076f30:
     bxne lr
     sub r6, r6, #0x1
     mov r0, r6
-    bl func_02076fac
+    bl chars_till_end
     mov r4, r0
     mov r0, r5
-    bl func_02076fac
+    bl chars_till_end
     cmp r0, r4
     movgt r0, #0x1
     ldmgtia sp!, {r4, r5, r6, lr}

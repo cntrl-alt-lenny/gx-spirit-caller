@@ -1,10 +1,11 @@
+#include <nitro/mi.h>
+
 typedef struct { unsigned kind; void *value; unsigned arg; } Rec;
 typedef struct { unsigned a; unsigned *list; unsigned flags; unsigned c,d; int n; Rec entries[128]; } Obj;
 typedef struct Obj27144 Obj27144;
 typedef struct Obj28804 Obj28804;
 extern struct { int a; int index; char pad[0x2c]; Obj objects[1]; } data_02194260;
 /* Assembly Fill32 consumes value, destination and byte count. */
-extern void Fill32();
 extern int func_020219e8(char *base, unsigned *list);
 extern int func_02021c68(int *p);
 extern int func_02023520(int *p);

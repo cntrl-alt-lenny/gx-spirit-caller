@@ -19,8 +19,8 @@ static inline void GetSpritePosition(const UiOam *sprite, u32 *x, u32 *y) {
 }
 
 void func_ov004_021f0c04(void) {
-    int line = func_0208bcf8(data_ov004_02293970, 29);
-    int top = 0x34 - func_0208bca0(data_ov004_02293970, 29);
+    int line = FX_DivS32(data_ov004_02293970, 29);
+    int top = 0x34 - FX_ModS32(data_ov004_02293970, 29);
     int rowY;
     int i;
     int x;

@@ -9,9 +9,9 @@
         .extern func_02006178
         .extern func_0200a2d8
         .extern func_020371b8
-        .extern func_0207eb80
-        .extern func_0207ecac
-        .extern func_0207ef74
+        .extern NNS_G2dResetOamManagerBuffer
+        .extern NNS_G2dApplyOamManagerToHW
+        .extern NNS_G2dEntryOamManagerOam
         .extern NNS_G2dTickCellAnimation
         .extern func_ov005_021ac8c8
         .extern Ov015_UpdateScrollTarget
@@ -44,9 +44,9 @@ func_ov015_021b51ac:
     str sl, [r1, #0x4]
 .L_b24:
     mov r0, r7
-    bl func_0207ecac
+    bl NNS_G2dApplyOamManagerToHW
     mov r0, r7
-    bl func_0207eb80
+    bl NNS_G2dResetOamManagerBuffer
     add r0, r7, #0x1c
     add r4, r4, #0x1
     cmp r4, #0x2
@@ -231,7 +231,7 @@ func_ov015_021b51ac:
     mov r0, r8
     mov r1, r7
     mov r2, r2, lsr #0x10
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
 .L_df0:
     add r0, r7, #0x1c
     add r1, r8, #0x1c

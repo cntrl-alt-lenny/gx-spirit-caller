@@ -1,4 +1,6 @@
 #include "runtime/intrinsics.h"
+#include <runtime/string.h>
+
 typedef struct { int count; } Self0205407c;
 typedef struct obj_0206a984_t obj_0206a984_t;
 typedef struct T_0206b7d8 T_0206b7d8;
@@ -20,7 +22,6 @@ extern void func_0206a910(obj_0206a984_t *o, signed char *in, int len);
 extern int func_0206b3d8(signed char *s, int n);
 extern int func_0206b488(void *a0, int a1);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern signed char *func_020a7294(signed char *dst, signed char *src, int n);
 extern int data_0219ebec;
 extern char data_02101ce0[], data_02101cd0[];
 int func_02069e50(T_0206b7d8 *o) {
@@ -108,7 +109,7 @@ int func_02069e50(T_0206b7d8 *o) {
  }
  if (len < 0) func_020a6c60(data_02101ce0,data_02101cd0,0,0x4af);
  if (o->buf == 0) return 0;
- if (len != 0) func_020a7294((signed char *)o->buf,(signed char *)p,len);
+ if (len != 0) memmove((signed char *)o->buf,(signed char *)p,len);
  o->size = len;
  return 0;
 }

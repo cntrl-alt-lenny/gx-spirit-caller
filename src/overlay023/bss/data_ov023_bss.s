@@ -1,11 +1,7 @@
-; Cluster A wave 4 — overlay 023 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 1 .bss symbols, range 0x021b23a8..0x021b2400.
-; data_ov023_021b23a0 (the first 8 bytes) carved out to
-; src/overlay023/data_ov023_021b23a0.c (cm-bss-carve-scope proof-of-concept).
+; The loaded texts of the game: 0x3c bytes and the padding of the section.
 
         .bss
 
-        .global data_ov023_021b23a8
-data_ov023_021b23a8:
+        .global gOv023_GameText
+gOv023_GameText:
         .space 0x58

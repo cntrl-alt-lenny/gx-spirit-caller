@@ -1,7 +1,9 @@
 /* func_02038c98: run func_0207d318's per-frame update; if flag is set,
  * dispatch on obj->f1e (8-way, all cases listed for jump-table lowering
- * per C-87) to gate func_020960ac/func_02096060 behind func_02089024;
- * always tail-forwards to func_0207d458. */
+ * per C-87) to gate SND_DestroyBank/SND_DestroyWaveArc behind NNS_SndArcGetFileAddress;
+ * always tail-forwards to NNS_FndFreeToExpHeap. */
+#include <nnsys/snd_arc.h>
+
 typedef struct Obj02038c98 {
     char          pad_14[0x14];
     int           f14;   /* +0x14 */
@@ -10,11 +12,10 @@ typedef struct Obj02038c98 {
 } Obj02038c98;
 
 extern int  func_0207d318(void *p);
-extern unsigned int func_02089024(unsigned int idx);
-extern void func_020960ac(void *a);
-extern void func_02096060(void *a);
+extern void SND_DestroyBank(void *a);
+extern void SND_DestroyWaveArc(void *a);
 extern int  data_0219b330;
-extern int  func_0207d458(int a, void *b);
+extern int  NNS_FndFreeToExpHeap(int a, void *b);
 
 int func_02038c98(Obj02038c98 *obj, int flag) {
     func_0207d318(obj);
@@ -23,8 +24,8 @@ int func_02038c98(Obj02038c98 *obj, int flag) {
         case 0:
             break;
         case 1:
-            if (func_02089024(obj->f14) != 0) {
-                func_020960ac((char *)obj + 0x20);
+            if (NNS_SndArcGetFileAddress(obj->f14) != 0) {
+                SND_DestroyBank((char *)obj + 0x20);
             }
             break;
         case 3:
@@ -34,11 +35,11 @@ int func_02038c98(Obj02038c98 *obj, int flag) {
             break;
         case 2:
         case 7:
-            if (func_02089024(obj->f14) != 0) {
-                func_02096060((char *)obj + 0x20);
+            if (NNS_SndArcGetFileAddress(obj->f14) != 0) {
+                SND_DestroyWaveArc((char *)obj + 0x20);
             }
             break;
         }
     }
-    return func_0207d458(data_0219b330, obj);
+    return NNS_FndFreeToExpHeap(data_0219b330, obj);
 }

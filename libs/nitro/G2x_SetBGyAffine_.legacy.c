@@ -1,25 +1,25 @@
-/*
- * Cross-project port:
- *   upstream: pokediamond:arm9/lib/NitroSDK/src/GX_g2.c
- *   function: G2x_SetBGyAffine_
- *   target:   G2x_SetBGyAffine_ (0x0208e334, size 0xb4)
- *
- * Compiles with `.legacy.c` routing (mwcc 1.2/sp2p3 — exact SP match
- * to pokediamond's NitroSDK build flags). Brief 070 D1+D4: callee +
- * data-ref remap via parallel-reloc map.
- */
-
-
 #include <nitro/fx_mtx.h>
-#include <nitro/types.h>
-void G2x_SetBGyAffine_(u32 ptr, const struct Mtx22 *mtx, fx32 a, fx32 b, fx32 c, fx32 d){
-    fx32 temp0, temp1, temp2, temp3;
-    *((vu32 *)ptr + 0) = (u32)((u16)(fx16)(mtx->_[0] >> 4) | (u16)(fx16)(mtx->_[1] >> 4)<< 0x10);
-    *((vu32 *)ptr + 1) = (u32)((u16)(fx16)(mtx->_[2] >> 4) | (u16)(fx16)(mtx->_[3] >> 4)<< 0x10);
-    temp0 = c - a;
-    temp1 = d - b;
-    temp2 = mtx->_[0] * temp0 + mtx->_[1] * temp1 + (a << 0xC);
-    temp3 = mtx->_[2] * temp0 + mtx->_[3] * temp1 + (b << 0xC);
-    *((vu32 *)ptr + 2) = (u32)(temp2 >> 4);
-    *((vu32 *)ptr + 3) = (u32)(temp3 >> 4);
+
+/* Two matrix elements as the hardware wants them: 8 bits of fraction in place of 12. */
+#define PACK_PAIR(low, high) ((u16)(s16)((low) >> 4) | ((u16)(s16)((high) >> 4) << 16))
+
+/* Writes the four matrix registers and the two start points of a rotated and scaled background,
+ * so that it turns around (centerX, centerY) and is scrolled by (scrollX, scrollY), in pixels. */
+void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+                       s32 scrollX, s32 scrollY) {
+    vu32 *reg = (vu32 *)regAddress;
+    s32 dx;
+    s32 dy;
+    fx32 startX;
+    fx32 startY;
+
+    reg[0] = PACK_PAIR(mtx->m[0], mtx->m[1]);
+    reg[1] = PACK_PAIR(mtx->m[2], mtx->m[3]);
+
+    dx = scrollX - centerX;
+    dy = scrollY - centerY;
+    startX = mtx->m[0] * dx + mtx->m[1] * dy + (centerX << 12);
+    startY = mtx->m[2] * dx + mtx->m[3] * dy + (centerY << 12);
+    reg[2] = startX >> 4;
+    reg[3] = startY >> 4;
 }

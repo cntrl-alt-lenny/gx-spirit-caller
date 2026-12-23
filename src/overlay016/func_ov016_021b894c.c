@@ -1,10 +1,11 @@
 /* func_ov016_021b894c: rebuild row group 1 (palette unk1CD) — sibling of 8a30. */
 #include "ov016_core.h"
+#include <nitro/os_format.h>
+
 extern char data_ov016_021b94d8[];
 extern char data_ov016_021b94f8[];
 extern char data_ov016_021b9518[];
 extern char data_ov016_021b9538[];
-extern void OS_SPrintf(void *a, void *b, int c);
 extern void func_0201ef3c(int a, void *b, void *c);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(void *a, void *b, void *c, int d, int e, int f, void *g, int h, int i, void *j);

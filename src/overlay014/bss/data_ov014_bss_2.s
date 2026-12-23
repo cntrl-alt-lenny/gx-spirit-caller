@@ -1,13 +1,10 @@
-; Cluster A .bss wave 3 — overlay 014 (brief 120).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 2 .bss symbols, range 0x022350e0..0x022350f4.
-; split from the original cluster to carve out matched symbols (fragment 2 of 3, cm-bss-convert-6).
+; Variables of overlay 14 that start at zero.
 
         .bss
 
-        .global data_ov014_022350e0
-data_ov014_022350e0:
+        .global gOv014_PlayerPalettes
+gOv014_PlayerPalettes:
         .space 0x8
-        .global data_ov014_022350e8
-data_ov014_022350e8:
+        .global gOv014_PlayerDestructor
+gOv014_PlayerDestructor:
         .space 0xc

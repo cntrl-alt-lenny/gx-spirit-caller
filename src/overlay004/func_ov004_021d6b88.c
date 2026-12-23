@@ -2,6 +2,8 @@
  * both screens' palettes and starts whatever nextScreen asks for: the duel (5),
  * another overlay (9, 10), or nothing. */
 #include "game/ov004_core.h"
+#include <nitro/gx.h>
+#include <nitro/mi.h>
 
 /* The parts of the save data and of the session state that this function uses.
  * The session state is one object: func_02006394 clears all 0xe70 bytes of it. */
@@ -48,22 +50,20 @@ extern int func_0201261c(void);
 extern void *func_0201d040(void);
 extern void func_0201d050(void *mode);
 extern char *func_0202c0c0(int id);
-extern void func_0208c884(u16 *reg, int value);
 extern void func_0208e2f4(u16 *reg, int planes, int brightness);
-extern void func_02094504(int value, void *dest, int size);
 extern int func_ov004_021d641c(Ov004Record *record);
 extern void func_ov004_021d6468(Ov004Record *out);
 extern int func_ov004_021d8798(void *dialog, char *text, int n);
 extern void func_ov004_021d8cd0(void *dialog);
 extern int func_ov004_021d8d1c(void *dialog);
 extern int func_ov006_021b22c8(void);
-extern int func_ov023_021b2314(void);
+extern int Ov023_RunNameEntryScene(void);
 
 int func_ov004_021d6b88(void) {
     Ov004Scene *s = &data_ov004_0220b500;
 
-    func_0208c884((u16 *)0x0400006c, 0);
-    func_0208c884((u16 *)0x0400106c, 0);
+    GXx_SetMasterBrightness_((u16 *)0x0400006c, 0);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c, 0);
     func_0208e2f4((u16 *)0x04000050, 0x3f, -16);
     func_0208e2f4((u16 *)0x04001050, 0x3f, -16);
     if (data_ov004_0220b500.recordsChanged || (s->nextScreen == 5 && s->lastScreen == 1)) {
@@ -91,8 +91,8 @@ int func_ov004_021d6b88(void) {
     func_02005800(0);
     func_ov004_021d8d1c(data_ov004_022915e8);
     func_02006918();
-    func_02094504(0, (void *)0x05000000, 0x400);
-    func_02094504(0, (void *)0x05000400, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
     data_021040ac.recordIndex = -1;
     switch (s->nextScreen) {
     case 5:
@@ -114,7 +114,7 @@ int func_ov004_021d6b88(void) {
         func_0201d050((void *)3);
         return 0;
     case 10:
-        func_020071a4(5, 23, (int)func_ov023_021b2314);
+        func_020071a4(5, 23, (int)Ov023_RunNameEntryScene);
         func_0201d050((void *)6);
         return 0;
     default:

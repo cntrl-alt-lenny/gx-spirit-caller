@@ -1,8 +1,9 @@
+#include <nitro/mi.h>
+
 typedef struct { int f0, f4; short next, f0a; } Node;
 extern Node *func_02005d90(int which, int slot_i);
 extern void func_020060f4(int *out_a, int *out_b);
 extern void *func_02006190(void);
-extern void func_020943b0(int unused0, int unused1, int unused2);
 typedef struct { int mode, state, f8, fc, selected, height, y; } State;
 typedef struct { unsigned int attr; unsigned short tile; } Sprite;
 int func_ov016_021b5c7c(State *p) {
@@ -21,7 +22,7 @@ int func_ov016_021b5c7c(State *p) {
             if (func_02006190() && hit) tile = 628;
             sprite.attr = ((top - 2) & 255) | 0xc0614000;
             sprite.tile = tile | 0x400;
-            func_020943b0((int)&sprite, (int)func_02005d90(2, 0), 6);
+            MIi_CpuCopy16((int)&sprite, (int)func_02005d90(2, 0), 6);
             break;
         }
         case 2: {
@@ -48,7 +49,7 @@ int func_ov016_021b5c7c(State *p) {
                 }
                 sprite.attr = ((top - 2) & 255) | 0xc0004000 | ((unsigned int)(pos - 4) << 23 >> 7);
                 sprite.tile = tile | 0x400;
-                func_020943b0((int)&sprite, (int)func_02005d90(2, 0), 6);
+                MIi_CpuCopy16((int)&sprite, (int)func_02005d90(2, 0), 6);
                 selected = 1 - selected;
                 step += 8;
             }

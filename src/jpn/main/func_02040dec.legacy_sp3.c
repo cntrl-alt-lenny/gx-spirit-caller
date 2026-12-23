@@ -1,12 +1,12 @@
+#include <nitro/mi.h>
+#include <runtime/string_compare.h>
+
 extern char data_020fe710[], data_020fe718[], data_020fe71c[], data_020fe728[], data_020fe72c[], data_020fe730[], data_020fe734[], data_020fe738[];
 typedef struct { char *first; char *second; } Entry;
 typedef struct { Entry *entries; int capacity; int count; } Table;
 extern int func_0204109c(char *self, Table *table, const char *first, const char *second);
-extern void func_02094500(void *, int, unsigned);
 extern int func_020aace8(const char *s);
-extern int func_020aaf60(unsigned char *s1, unsigned char *s2, int n);
-extern unsigned char *func_020aafd0(unsigned char *haystack, const unsigned char *needle);
-#define FIND(s,n) ((char *)func_020aafd0((unsigned char *)(s), (const unsigned char *)(n)))
+#define FIND(s,n) ((char *)strstr((unsigned char *)(s), (const unsigned char *)(n)))
 int func_02040dec(char *self, int flag) {
     Table table;
     int c;
@@ -16,7 +16,7 @@ int func_02040dec(char *self, int flag) {
     table.entries = (Entry *)(self + 0x1a34);
     table.capacity = 0x20;
     table.count = 0;
-    func_02094500(table.entries, 0, 0x100);
+    MI_CpuFill8(table.entries, 0, 0x100);
     text = *(char **)(self + 0x1a04);
     start = FIND(text, data_020fe710);
     if (start == 0) return 0;
@@ -31,7 +31,7 @@ int func_02040dec(char *self, int flag) {
         return 0;
     }
     header[3] = saved0;
-    if (flag == 1 || func_020aaf60((unsigned char *)header, (unsigned char *)data_020fe728, 3) != 0) return 1;
+    if (flag == 1 || strncmp((unsigned char *)header, (unsigned char *)data_020fe728, 3) != 0) return 1;
     p = FIND(header + 4, data_020fe72c);
     if (p == 0) return 0;
     p += 2;

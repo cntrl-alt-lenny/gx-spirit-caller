@@ -33,15 +33,21 @@ What a run writes, for the chosen modules:
   * their `delinks.txt` entries, with the data each file owns.
   * the EUR name of a symbol where the region only has a placeholder: symbols.txt, sources, file names.
     Names go by the map, never by their text: most placeholders both regions have are different things.
-    `_unk` after an address is a placeholder too. With --module a name still changes everywhere, but
+    `_unk` after an address is a placeholder too. Where the region has another real name, EUR's is
+    taken only for a function with the same code. A file named in a baseline line keeps its file name. With --module a name still changes everywhere, but
     only files of those modules get the new file name: take names over with a run without --module.
 Comments are translated too. A sentence that names an EUR address without a counterpart, or that
 is a note about how the work was organised, is left out. Names of types and struct fields are NOT
 translated: `Elem0202c46c` keeps its EUR address in every region.
 
-A file that is not proven is left as it is and listed with the reason (`--report`). Files that
-reach into an object by `base + offset` need that object in `config/<region>/proven_objects.txt`,
-which this tool never writes; it reports the lines it would need (`--propose-objects`).
+A file that is not proven is left as it is and listed with the reason (`--report`): so C written by
+hand for a function whose original code differs from EUR's survives every run, since the EUR text can
+never be proven there. Where the code is the same, the EUR text wins over any hand-made change. A
+header that only the region has stays too, and one that says "region_sync: this region's own header"
+is never replaced by EUR's. What stays only gets the new names.
+Files that reach into an object by `base + offset` need that object in
+`config/<region>/proven_objects.txt`. This tool only carries new names into that file and never adds
+a line; it reports the lines it would need (`--propose-objects`).
 
 It needs `extract/<region>` (from a configured build) and the compilers in `tools/mwccarm`.
 Start --write from a clean git tree: it changes file by file, and `git restore` is the way back.
@@ -256,6 +262,7 @@ def map_addresses(eur: Region, other: Region) -> tuple[dict[Key, Key], dict[Key,
     each region. The others join when all they say agrees with the map so far: by what a relocation of
     a trusted pair names, else by their place (in_place). Similar pairs do not vote, they can only
     object: when some of them name a twin and none names that of the map, the address is refused.
+    A similar pair that the finished map contradicts is dropped.
     """
     ours, theirs = function_code(eur), function_code(other)
     aligned, similar = align_functions(ours, theirs)
@@ -306,6 +313,8 @@ def map_addresses(eur: Region, other: Region) -> tuple[dict[Key, Key], dict[Key,
         wrong = {(x, y) for x, y in mapping.items() if x in objections and y not in objections[x]}
         wrong |= {(k, aligned[k]) for k in sure if mapping.get(k, aligned[k]) != aligned[k]}
         if wrong <= refused:
+            # Similar pairs go by size and place alone, so the map knows better where the two disagree.
+            similar = {x: y for x, y in similar.items() if mapping.get(x, y) == y and back.get(y, x) == x}
             return mapping, pairs, similar
         refused |= wrong
 
@@ -545,7 +554,7 @@ def differences(region: Region, objects: list, module: str, ranges: Ranges, buil
         if image is None:
             out.append(f"no section {section}")
             continue
-        slack = {".text": 0, ".bss": 31}.get(section, 3)      # up to the alignment of what follows
+        slack = {".text": 0, ".init": 0, ".bss": 31}.get(section, 3)      # up to the alignment of what follows
         if not 0 <= end - start - len(image) <= slack:
             out.append(f"{section} has 0x{len(image):x} bytes, the original 0x{end - start:x}")
             continue
@@ -603,7 +612,7 @@ def differences(region: Region, objects: list, module: str, ranges: Ranges, buil
 class Port:
     source: str                         # EUR path
     module: str
-    size: int                           # bytes of .text
+    size: int                           # bytes of code
     target: str = ""
     ranges: Ranges = field(default_factory=dict)
     text: str = ""
@@ -635,7 +644,8 @@ def plan_unit(root: Path, source: str, names: Names, equal: dict[Key, Key], simi
               owner: dict[Key, str], renames: dict[str, str], own_headers: set[str]) -> Port:
     eur, region = names.eur, names.other
     module, ranges = eur.units[source]
-    start, end = ranges.get(".text", (0, 0))
+    code = ".text" if ".text" in ranges else ".init"        # start-up code has a file of its own
+    start, end = ranges.get(code, (0, 0))
     port = Port(source, module, end - start)
     functions = [a for a, _s in eur.functions[module] if start <= a < end]
     places = [(equal.get((module, a)) or similar.get((module, a)) or ("", None))[1] for a in functions]
@@ -647,9 +657,9 @@ def plan_unit(root: Path, source: str, names: Names, equal: dict[Key, Key], simi
         if any(there - places[0] != a - start for a, there in zip(functions, places, strict=True)):
             port.problems.append("the functions do not lie together")
             return port
-        port.ranges[".text"] = (places[0], places[0] + port.size)
+        port.ranges[code] = (places[0], places[0] + port.size)
     for section, (a, b) in ranges.items():
-        if section != ".text":
+        if section != code:
             there = names.map.get((module, a))
             if there is None:
                 port.problems.append(f"its {section} has no proven place")
@@ -850,13 +860,56 @@ def region_headers(root: Path, names: Names, own: set[str]) -> tuple[dict[str, s
     return out, bad
 
 
-def take_names(root: Path, eur: Region, other: Region, mapping: dict[Key, Key]) -> tuple[dict[str, str], list[str]]:
-    """Region name -> new name where EUR has a real name and the region a placeholder; and the refusals.
+OWN_HEADER = "region_sync: this region's own header"
 
+
+def without_own(root: Path, headers: dict[str, str]) -> dict[str, str]:
+    """The new headers without those for which the region has written its own: EUR's text never replaces them."""
+    return {path: text for path, text in headers.items() if not (root / path).is_file()
+            or OWN_HEADER not in (root / path).read_text(encoding="utf-8")}
+
+
+def all_headers(root: Path, region: str, headers: dict[str, str], renames: dict[str, str]) -> dict[str, str]:
+    """The new headers and those only the region has, like game/match_record.h: a run leaves these in place."""
+    paths = {p.relative_to(root).as_posix(): p for p in (root / "src" / region).rglob("*.h")}
+    return {path: substitute(p.read_text(encoding="utf-8"), renames) for path, p in paths.items()} | headers
+
+
+def baselined(root: Path, region: str) -> tuple[set[str], set[str]]:
+    """The names in the findings of this region's baseline lines, and the files that baselines go by.
+
+    A changed line counts as growth, so a name inside a finding is not touched. A name that is only in
+    the path of the file can be taken: the symbol gets it, the file keeps its own.
+    """
+    found: set[str] = set()
+    files: set[str] = set()
+    for line in (root / "tools/reference_baseline.txt").read_text(encoding="utf-8").splitlines():
+        where, unit, *finding = line.split("\t") if line.count("\t") > 1 else ("", "")
+        if where == region:
+            found.update(WORD.findall(" ".join(finding)))
+            files.add(split_routing_suffix(os.path.splitext(os.path.basename(unit))[0])[0])
+    fakes = root / "tools/fake_match_baseline.txt"
+    for line in fakes.read_text(encoding="utf-8").splitlines() if fakes.is_file() else []:
+        if f"\tsrc/{region}/" in line:
+            files.add(split_routing_suffix(os.path.splitext(os.path.basename(line.split("\t")[1]))[0])[0])
+    return found, files
+
+
+def file_renames(renames: dict[str, str], held: set[str]) -> dict[str, str]:
+    return {old: new for old, new in renames.items() if old not in held}
+
+
+def take_names(root: Path, eur: Region, other: Region, mapping: dict[Key, Key],
+               equal: dict[Key, Key]) -> tuple[dict[str, str], list[str]]:
+    """Region name -> new name where EUR has a real name; and the refusals.
+
+    EUR's names are the reviewed ones. They replace a placeholder wherever the map has the twin, but
+    another real name only on a function pair with the same code, which `equal` has confirmed by
+    what it calls or where it lies. No name is taken that something else in the region has.
     A partial name that carries its address (Text_02005088) gets the address it has in the region.
     """
-    baseline = (root / "tools/reference_baseline.txt").read_text(encoding="utf-8")
-    held = {w for line in baseline.splitlines() if line.startswith(other.name) for w in WORD.findall(line)}
+    held, _ = baselined(root, other.name)
+    functions = {(module, a) for module, rows in eur.functions.items() for a, _s in rows}
     out: dict[str, str] = {}
     refused = []
     for key, name in eur.symbol_at.items():
@@ -867,8 +920,9 @@ def take_names(root: Path, eur: Region, other: Region, mapping: dict[Key, Key]) 
         stray = HAS_ADDRESS.search(new.replace(f"{mapping[key][1]:08x}", ""))
         if new == old or stray:     # a name that carries the address of something else says nothing here
             continue
-        why = ("has another real name" if not PLACEHOLDER.match(old) else "the name is used there already"
-               if new in other.address_of or new in out.values() else "a baseline names the placeholder"
+        proven = PLACEHOLDER.match(old) or key in functions and equal.get(key) == mapping[key]
+        why = ("has another real name" if not proven else "the name is used there already"
+               if new in other.address_of or new in out.values() else "a baseline names the symbol"
                if old in held else "")
         if why:
             refused.append(f"{old} is {name} in EUR: {why}")
@@ -885,14 +939,17 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
     eur, other = load_region(root, "eur"), load_region(root, region)
     objects = proven_objects.load(root, region)
     mapping, equal, similar = map_addresses(eur, other)
-    renames, refused = take_names(root, eur, other, mapping)
+    renames, refused = take_names(root, eur, other, mapping, equal)
+    held_files = baselined(root, region)[1]
+    file_names = file_renames(renames, held_files)
     names = Names(eur, other, mapping)
     own = own_game_headers(root, eur)
     fakes = {line.split("\t")[1] for line in (root / "tools/fake_match_baseline.txt").read_text(
         encoding="utf-8").splitlines() if "\t" in line}
     headers, unknown = region_headers(root, names, own)
+    headers = without_own(root, headers)
     owner = {(m, next(iter(r.values()))[0]): u for u, (m, r) in other.units.items() if r}
-    ports = [plan_unit(root, unit, names, equal, similar, owner, renames, own)
+    ports = [plan_unit(root, unit, names, equal, similar, owner, file_names, own)
              for unit, (module, ranges) in eur.units.items()
              if ranges and unit.endswith((".c", ".cpp")) and unit.startswith("src/")
              and (module != "main" or min(ranges.values())[0] >= SECURE_AREA_END) and (not modules or module in modules)]
@@ -901,7 +958,7 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
             port.problems.append("a known fake match")
     with tempfile.TemporaryDirectory() as temporary, ThreadPoolExecutor(jobs) as pool:
         shadow = Path(temporary)
-        for path, text in headers.items():
+        for path, text in all_headers(root, region, headers, renames).items():
             (shadow / path).parent.mkdir(parents=True, exist_ok=True)
             (shadow / path).write_text(text, encoding="utf-8", newline="\n")
 
@@ -1024,6 +1081,9 @@ def write_plan(root: Path, region: str, modules: set[str], plan: dict) -> Counte
                 text = path.read_text(encoding="utf-8")
                 if (new := substitute(text, renames)) != text:
                     done["renamed in"] += write_text(path, new)
+        objects = root / "config" / region / "proven_objects.txt"
+        if objects.is_file():
+            write_text(objects, substitute(objects.read_text(encoding="utf-8"), renames))
     for path, text in plan["headers"].items():
         folder = path.split("/")[2]
         if not modules or folder == "game" or folder.replace("overlay", "ov") in modules:

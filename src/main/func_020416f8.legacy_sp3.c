@@ -1,8 +1,9 @@
+#include <runtime/string.h>
+#include <runtime/string_compare.h>
+
 extern char data_020fe8f8[];
 extern char data_020fe7f0[];
 extern int func_020aaddc(const char *s);
-extern unsigned char *func_020ab0c4(unsigned char *haystack, const unsigned char *needle);
-extern signed char *func_020a7388(signed char *dst, signed char *src, int n);
 extern int OS_SNPrintf(signed char *buffer, int bufsz, const signed char *format, ...);
 typedef struct {
     char *data;
@@ -29,9 +30,9 @@ int func_020416f8(char *self, const char *s, const char *value) {
             return 1;
         }
     }
-    p = (char *)func_020ab0c4((unsigned char *)buf->data, (const unsigned char *)data_020fe7f0) + 2;
+    p = (char *)strstr((unsigned char *)buf->data, (const unsigned char *)data_020fe7f0) + 2;
     saved = *p;
-    func_020a7388((signed char *)(p + len), (signed char *)p, func_020aaddc(p) + 1);
+    memmove((signed char *)(p + len), (signed char *)p, func_020aaddc(p) + 1);
     n = OS_SNPrintf((signed char *)p, len + 1, (const signed char *)data_020fe8f8, s, value);
     p[n] = saved;
     buf->cur += len;

@@ -15,6 +15,7 @@
  * a `long long` which mwcc lowers to a (r0, r1) pair; the two stores
  * at +504/+508 write the low/high halves.
  */
+#include "../game/match_record.h"
 
 struct Func0204b0a8Target {
     char pad[421];
@@ -24,15 +25,14 @@ struct Func0204b0a8Target {
     int f508;
 };
 
-extern struct Func0204b0a8Target *func_0204987c(void);
-extern long long func_02092fc8(void);
+extern long long OS_GetTick(void);
 
 void func_0204b034(void) {
     long long v;
     struct Func0204b0a8Target *p;
-    func_0204987c()->f429 = 0;
-    p = func_0204987c();
-    v = func_02092fc8();
+    func_0204987c()->unk1a5 = 0;
+    p = (struct Func0204b0a8Target *)func_0204987c();
+    v = OS_GetTick();
     p->f504 = (int)v;
     p->f508 = (int)(v >> 32);
 }

@@ -1,3 +1,5 @@
+#include <runtime/string_compare.h>
+
 typedef struct Node Node;
 struct Node {
     char pad[0x14];
@@ -20,12 +22,11 @@ struct Obj {
     int arg;
 };
 extern unsigned char data_02101c40[];
-extern unsigned char *func_020aafd0(unsigned char *haystack, const unsigned char *needle);
 extern void func_02068798(Node *, unsigned char *);
 extern int func_020552bc(void);
 extern int func_0206830c(List *list, Node *key);
 void func_02067e20(Obj *o, Node *n, unsigned char *p) {
-    int found = func_020aafd0(p, data_02101c40) != 0;
+    int found = strstr(p, data_02101c40) != 0;
     func_02068798(n, p);
     if (!found) return;
     if (n->flags & 4) n->flags |= 0x41;

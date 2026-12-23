@@ -1,14 +1,15 @@
-/* func_ov002_021ecec8: read the sub-row f30 up front, require both
+/* func_ov002_021ecec8: read the slot's card id up front, require both
  * func_ov002_021c1ef0 and (not) func_ov002_021c1e44, the opponent + idx
- * guards, then report whether the cached f30 was set. */
+ * guards, then report whether the cached id was set. */
+#include "game/ov002_duel.h"
+
 struct self_t { char _pad[2]; unsigned short b0 : 1; unsigned short _r : 15; };
-struct subrow { char _pad[0x30]; unsigned int f30 : 13; unsigned int _hi : 19; };
-extern char data_ov002_022cf16c[];
+
 extern int func_ov002_021c1ef0(struct self_t *self, int player, int idx);
 extern int func_ov002_021c1e44(struct self_t *self, int player, int idx);
 int func_ov002_021ecec8(struct self_t *self, int player, int idx) {
-    struct subrow *sr = (struct subrow *)(data_ov002_022cf16c + (player & 1) * 0x868 + idx * 20);
-    int f30 = sr->f30;
+    Ov002Slot *sr = &data_ov002_022cf16c.players[player & 1].slots[idx];
+    int id = sr->card.id;
     if (func_ov002_021c1ef0(self, player, idx) == 0)
         return 0;
     if (func_ov002_021c1e44(self, player, idx) != 0)
@@ -17,5 +18,5 @@ int func_ov002_021ecec8(struct self_t *self, int player, int idx) {
         return 0;
     if (idx >= 5)
         return 0;
-    return f30 != 0;
+    return id != 0;
 }

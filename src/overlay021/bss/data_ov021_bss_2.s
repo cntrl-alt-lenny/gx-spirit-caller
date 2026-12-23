@@ -1,8 +1,4 @@
-; Cluster A .bss wave 3 — overlay 021 (brief 120).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 2 .bss symbols, range 0x021acfb0..0x021ad7d4.
-; split from the original cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-3).
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-4).
+; The middle of gOv021_FontBuffer (see gOv021_FontBuffer.c); the labels are not variables.
 
         .bss
 

@@ -7,8 +7,9 @@
  *   return *(int*)(a + 8);
  */
 
+#include <nitro/mi.h>
+
 extern char *GetSystemWork(void);
-extern void Copy32(void *dest, void *src, int len);
 extern void func_0201bd9c(void *a);
 
 int func_0201bec4(char *a) {

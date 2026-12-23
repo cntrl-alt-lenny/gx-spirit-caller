@@ -1,11 +1,8 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-struct Slot { u16 side:1; u16 kind:4; u16 number:9; u16 state:2; };
+#include "../game/ov002_duel.h"
+
 struct Node { u16 id; u16 side:1; u16 slot:5; u16 rest:10; u16 low:6; u16 number:9; u16 high:1; };
-struct Row { unsigned id:13; unsigned bit13:1; unsigned pad:8; unsigned field:8; unsigned rest:2; char tail[16]; };
-struct Player { char prefix[48]; struct Row rows[5]; char tail[2004]; };
 typedef struct { u16 f0; u16 flag0:1; u16 field:5; u16 :10; } Card021c1e44;
-extern char data_ov002_022cf08c[];
+
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
 extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
@@ -17,8 +14,8 @@ int func_ov002_02212020(struct Node *self) {
  int side;
  int slot;
 
- struct Row *row = ((struct Player *)data_ov002_022cf08c)[self->side & 1].rows;
- if (self->number != row[self->slot].field * 2 + row[self->slot].bit13) return 0;
+ Ov002Slot *row = data_ov002_022cf08c.players[self->side & 1].slots;
+ if (self->number != row[self->slot].card.index * 2 + row[self->slot].card.player) return 0;
  if (func_ov002_0223de48(self,0,&pair)) {
   side=pair & 0xff;
   slot=(u8)((u16)pair >> 8);

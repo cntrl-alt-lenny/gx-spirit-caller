@@ -1,8 +1,9 @@
+#include <nitro/gx.h>
+
 extern char data_ov001_021ca340[];
 extern void func_ov001_021c9e44(int);
 extern void func_ov000_021ab3dc(int, int);
 extern void func_0201d56c(int, int);
-extern void func_0208c858(void);
 
 int func_ov001_021c9f94(void) {
     *(unsigned short *)0x04000008 =
@@ -23,7 +24,7 @@ int func_ov001_021c9f94(void) {
 
     func_0201d56c(4, 2);
     func_0201d56c(9, 2);
-    func_0208c858();
+    GX_DispOn();
 
     *(unsigned int *)0x04001000 |= 0x10000;
 

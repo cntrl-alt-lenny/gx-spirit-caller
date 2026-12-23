@@ -1,20 +1,20 @@
-/* __sinit_ov014_021b4c44: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv014_Player before the program starts and registers its destructor.
+ * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov014_021b3c18(void *obj);
-extern void func_ov014_021b3c1c(void *obj);
+extern void Ov014_ConstructPlayer(void *obj);
+extern void Ov014_DestructPlayer(void *obj);
 
-extern char data_ov014_022350e8[];
-extern char data_ov014_022350f4[];
+extern char gOv014_PlayerDestructor[];
+extern char gOv014_Player[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov014_021b4c44(void) {
-    func_ov014_021b3c18(data_ov014_022350f4);
-    __register_global_object(data_ov014_022350f4, func_ov014_021b3c1c, data_ov014_022350e8);
+    Ov014_ConstructPlayer(gOv014_Player);
+    __register_global_object(gOv014_Player, Ov014_DestructPlayer, gOv014_PlayerDestructor);
 }
 
 #pragma section INIT end

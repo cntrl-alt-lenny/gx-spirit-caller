@@ -3,13 +3,13 @@
  * reg], then NNS_G2dInitCellAnimation(arr[i], NNS_G2dGetAnimSequenceByIdx(p, (u16)i), a1) with arr[i]
  * reloaded. NNS_G2dInitCellAnimation result is discarded. */
 
+#include <nnsys/g2d.h>
+
 typedef struct {
     unsigned short f_0;   /* +0x00 element count */
 } list_f090;
 
 extern int func_0201ed08(int a0);
-extern int NNS_G2dGetAnimSequenceByIdx(list_f090 *p, int a1);
-extern int NNS_G2dInitCellAnimation(int a0, int a1, int a2);
 
 void func_0201f090(list_f090 *p, int a1, int *arr) {
     int i;

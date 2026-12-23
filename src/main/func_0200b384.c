@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct { int v, hi; } E8;
 typedef struct { int a; short h4,h6; int w8,wc,w10,w14,w18,w1c; } Src_0200b250;
 typedef struct { char a; char pad3[3]; short h4,h6; int w8,wc,w10,w14,w18,w1c; } Dst_0200b250;
@@ -7,7 +9,6 @@ typedef struct { void *f00,*f04,*f08,*f0c,*f10,*f14,*f18,*f1c; } Obj2;
 typedef struct { void *f00,*f04,*f08,*f0c,*f10,*f14,*f18,*f1c; int f20,f24,f28,f2c,f30; } Result;
 typedef struct { char pad[0x20]; int f20,f24,f28,f2c,f30,f34,f38,f3c,f40,f44,f48,f4c,f50,f54,f58,f5c; } Source;
 extern void *Task_PostLocked(int size, int align, int flags);
-extern void Fill32(int val, void *dst, int size);
 extern int func_0200ae70(Obj2 *p);
 extern int func_0200b194(int a, int b, int c);
 extern int func_0200b1bc(E8 *base, int a1, int addend, unsigned count);

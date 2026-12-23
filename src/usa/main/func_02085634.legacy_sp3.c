@@ -1,6 +1,7 @@
+#include <nnsys/g3d_ge.h>
+
 struct State { unsigned flags; int pad[11]; int sx, sy; };
 extern void (*data_02102280[])(int *, struct State *);
-extern void func_02084d24(int cmd, void *src, int n);
 void func_02085634(struct State *p) {
     int b[19];
     if (p->flags & 8) b[0] = 0x101610;
@@ -20,7 +21,7 @@ void func_02085634(struct State *p) {
         b[7] = (long long)p->sy * b[7] >> 12;
         b[15] = (long long)p->sy * b[15] >> 12;
     }
-    func_02084d24(b[0], (int *)&b + 1, 0x12);
+    NNS_G3dGeBufferOP_N(b[0], (int *)&b + 1, 0x12);
 }
 
 

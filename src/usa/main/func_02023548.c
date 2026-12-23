@@ -1,3 +1,6 @@
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int x,y,z; } Vec;
@@ -12,18 +15,7 @@ extern int func_020228b8(char *base,State *state,Vec *out);
 extern int func_02023e64(Obj *o);
 extern int func_02023ed4(char *p);
 extern int func_02023ef8(struct F02023f4c *self);
-extern void func_0208c7c8(u32 v);
-extern void func_0208c7e4(u32 a,u32 b,u32 c);
 extern int func_0208cba8(void);
-extern void func_0208cebc(int);
-extern void func_0208cf48(int);
-extern void func_0208cfd4(int v);
-extern void func_0208d050(int v);
-extern void func_0208d0fc(int a0);
-extern void func_0208d314(int v);
-extern void func_0208d408(int v);
-extern void func_0208d944(int);
-extern void func_02094410(int,int,int);
 int func_02023548(Obj *o) {
     u32 *start = o->pc;
     int stop = 0;
@@ -31,18 +23,18 @@ int func_02023548(Obj *o) {
         switch (*o->pc >> 24) {
         case 0x20:
             func_02005910();
-            func_0208d0fc(0x1ff);
-            func_02094410(0,0x6800000,0xa4000);
+            GX_SetBankForLCDC(0x1ff);
+            MIi_CpuClearFast(0,0x6800000,0xa4000);
             func_0208cba8();
-            func_0208d944(0x60);
-            func_0208d408(3);
-            func_0208d314(0x10);
-            func_0208d050(4);
-            func_0208cfd4(8);
-            func_0208cf48(0x80);
-            func_0208cebc(0x100);
-            func_0208c7e4(1,0,1);
-            func_0208c7c8(0);
+            GX_SetBankForBG(0x60);
+            GX_SetBankForTex(3);
+            GX_SetBankForTexPltt(0x10);
+            GX_SetBankForSubBG(4);
+            GX_SetBankForSubOBJ(8);
+            GX_SetBankForSubBGExtPltt(0x80);
+            GX_SetBankForSubOBJExtPltt(0x100);
+            GX_SetGraphicsMode(1,0,1);
+            GXS_SetGraphicsMode(0);
             o->pc++;
             break;
         case 0x21:

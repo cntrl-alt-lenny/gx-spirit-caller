@@ -1,7 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
 
-extern char data_ov002_022cf16c[];
 extern int func_0202f9e8(int x);
 
 struct Arg {
@@ -17,19 +15,11 @@ struct Arg {
     u16 _p5 : 1;
 };
 
-struct Row {
-    u32 _a : 13;
-    u32 lo : 1;
-    u32 _b : 8;
-    u32 hi : 8;
-    u32 _c : 2;
-};
-
 int func_ov002_02220904(struct Arg *p, u16 *q)
 {
     int key = p->key;
-    struct Row *row = (struct Row *)(data_ov002_022cf16c + (p->player & 1) * 0x868 + 0x30 + p->kind * 20);
-    if (key != row->hi * 2 + row->lo) {
+    Ov002CardWord *row = &data_ov002_022cf16c.players[p->player & 1].slots[p->kind].card;
+    if (key != row->index * 2 + row->player) {
         return 0;
     }
     if (q != 0) {

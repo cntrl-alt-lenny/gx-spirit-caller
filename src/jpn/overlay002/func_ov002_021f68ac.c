@@ -1,14 +1,13 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Flags { u16 bit0:1; u16 rest:15; };
 struct Self { u16 id; struct Flags flags; u16 pad[2]; u16 count; };
 struct F021f4a4c_F2 { u16 bit0:1; u16 fld5:5; u16 rest:10; };
 struct F021f4a4c_Self { u16 pad0; struct F021f4a4c_F2 f2; };
 struct Ov002Self { u16 f0; u16 b0:1; };
 struct State { char pad[0x5b4]; int step; };
-struct Request { char pad[0xd44]; u32 count; char pad2[0x28]; int a,b,c; };
 extern struct State data_ov002_022ce1a8;
-extern struct Request data_ov002_022d008c;
+
 extern int func_ov002_021b3dec(int arg0,int arg1,int arg2);
 extern int func_ov002_021f495c(struct F021f4a4c_Self *self,int unused1);
 extern int func_ov002_021ca5b8(int arg0,int arg1);
@@ -49,7 +48,7 @@ int func_ov002_021f68ac(struct Self *self,int arg1) {
             return 0;
         case 2:
             if (func_ov002_0225930c()) {
-                func_ov002_021de55c((int)self,data_ov002_022d008c.a,data_ov002_022d008c.b+data_ov002_022d008c.c,0);
+                func_ov002_021de55c((int)self,data_ov002_022cf08c.selectedPlayer,data_ov002_022cf08c.selectedArea+data_ov002_022cf08c.selectedIndex,0);
                 self->count++;
                 if (self->count==3) return 1;
                 data_ov002_022ce1a8.step--;
@@ -69,11 +68,11 @@ int func_ov002_021f68ac(struct Self *self,int arg1) {
             data_ov002_022ce1a8.step++;
             return 0;
         case 2:
-            for(i=0;i<data_ov002_022d008c.count;i++) {
+            for(i=0;i<data_ov002_022cf08c.dialogResult;i++) {
                 u32 *p=func_ov002_021aff6c(i+1);
                 func_ov002_021d8038(self->flags.bit0,p,0);
             }
-            self->count=data_ov002_022d008c.count;
+            self->count=data_ov002_022cf08c.dialogResult;
             data_ov002_022ce1a8.step++;
             return 0;
         }

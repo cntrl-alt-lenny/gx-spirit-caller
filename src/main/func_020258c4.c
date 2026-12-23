@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct { int w[26]; } Header;
 typedef struct { int w[11]; } Config;
 typedef struct { int x,y,z; } Vec;
@@ -20,7 +22,6 @@ typedef struct {
     unsigned short h160,h162,h164,h166,h168;
     unsigned short flags;
 } Obj;
-extern void Fill32(int value, void *dst, int size);
 extern int func_02025f00(Obj *o);
 int func_020258c4(Obj *o, Config *c) {
     Header saved;

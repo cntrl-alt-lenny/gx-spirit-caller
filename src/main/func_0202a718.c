@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+
 typedef unsigned short u16;
 typedef struct {
     char pad0[0x68];
@@ -14,16 +17,14 @@ typedef struct {
     u16 enabled : 1;
     u16 visible : 1;
 } Obj;
-extern void func_0208c884(u16 *a0, int a1);
 extern int func_0202abdc(Obj *o);
-extern void func_0208e318(int *out, int a, int b, int c, int d);
 extern void func_0208e29c(u16 *ptr, int a, int b, int c, int d, int brightness);
 int func_0202a718(Obj *o) {
     if (o->enabled) {
         switch (o->mode) {
         case 1:
-            func_0208c884((u16 *)0x0400006c, (short)(o->x68 >> 4));
-            func_0208c884((u16 *)0x0400106c, (short)(o->x6c >> 4));
+            GXx_SetMasterBrightness_((u16 *)0x0400006c, (short)(o->x68 >> 4));
+            GXx_SetMasterBrightness_((u16 *)0x0400106c, (short)(o->x6c >> 4));
             break;
         case 2: {
             int x0 = o->x74 >> 4;
@@ -64,13 +65,13 @@ int func_0202a718(Obj *o) {
             switch (o->engine) {
             case 0:
                 switch (o->blend) {
-                case 0: func_0208e318((int *)0x04000050, a, b, c, d); break;
+                case 0: G2x_SetBlendAlpha_((int *)0x04000050, a, b, c, d); break;
                 case 1: func_0208e29c((u16 *)0x04000050, a, b, c, d, brightness); break;
                 }
                 break;
             case 1:
                 switch (o->blend) {
-                case 0: func_0208e318((int *)0x04001050, a, b, c, d); break;
+                case 0: G2x_SetBlendAlpha_((int *)0x04001050, a, b, c, d); break;
                 case 1: func_0208e29c((u16 *)0x04001050, a, b, c, d, brightness); break;
                 }
                 break;

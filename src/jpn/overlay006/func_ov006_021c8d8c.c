@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     int resource;
     int unk4;
@@ -24,7 +26,6 @@ extern int func_02006bf0(void *p, int a, int b);
 extern int func_0201d428(Obj *o);
 extern int func_0201d6a4(int arg);
 extern int func_0201e564(Obj *o);
-extern void func_020943b0(int unused0, int unused1, int unused2);
 int func_ov006_021c8d8c(int *obj) {
     Entry *entry;
     int resource;
@@ -46,7 +47,7 @@ int func_ov006_021c8d8c(int *obj) {
     desc.x = obj[15] << 5;
     desc.y = obj[16] << 5;
     func_0201e564(&desc);
-    func_020943b0(func_0201d6a4(resource), obj[14], 0x480);
+    MIi_CpuCopy16(func_0201d6a4(resource), obj[14], 0x480);
     Task_Invoke((void *)resource);
     return 1;
 }

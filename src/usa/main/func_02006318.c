@@ -21,8 +21,8 @@
  * (same pattern as Task_InvokeLockedIrq in #198).
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
+
 extern int  Task_PostLocked(void *arg0, int arg1, int arg2);
 
 int func_02006318(void *p) {

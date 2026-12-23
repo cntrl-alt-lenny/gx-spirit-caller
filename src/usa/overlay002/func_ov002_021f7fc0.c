@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct Self {
     unsigned short f0;
     unsigned short side : 1;
@@ -6,9 +8,8 @@ struct Self {
     unsigned short rest : 4;
 };
 struct State { char pad[0x5b4]; int state; };
-struct Entry { int first; char pad[0x864]; };
 extern struct State data_ov002_022ce1a8;
-extern struct Entry data_ov002_022cf098[];
+
 extern void func_ov002_021dec40(unsigned short *p, int arg1);
 extern void func_ov002_021d7b50(void *arg0, int arg1);
 int func_ov002_021f7fc0(struct Self *self) {
@@ -21,7 +22,7 @@ int func_ov002_021f7fc0(struct Self *self) {
         return 0;
     }
     case 1:
-        if (data_ov002_022cf098[self->side & 1].first != 0) {
+        if (data_ov002_022cf08c.players[self->side & 1].handCount != 0) {
             func_ov002_021d7b50((void *)self->side, 0);
             return 0;
         }
@@ -31,4 +32,3 @@ int func_ov002_021f7fc0(struct Self *self) {
     }
     return 1;
 }
-

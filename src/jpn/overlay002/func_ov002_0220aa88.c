@@ -1,16 +1,5 @@
-typedef struct {
-    unsigned int pad0 : 13;
-    unsigned int lo : 1;
-    unsigned int pad1 : 8;
-    unsigned int hi : 8;
-    unsigned int pad2 : 2;
-    int w1, w2, w3, w4;
-} Slot;
+#include "../game/ov002_duel.h"
 
-extern int data_ov002_022cf09c[];
-extern int data_ov002_022cf098[];
-extern char data_ov002_022cf08c[];
-extern int data_ov002_022d008c[];
 extern int func_ov002_021bad9c(int a, int b, int c);
 extern int func_ov002_021bbdcc(int side);
 
@@ -26,19 +15,17 @@ typedef struct {
 
 int func_ov002_0220aa88(Arg *p) {
     unsigned int side = p->side;
-    unsigned int off = (side & 1) * 0x868;
-    if (*(unsigned int *)((char *)data_ov002_022cf09c + off) < 2) return 0;
-    if (data_ov002_022d008c[0xcf8 / 4] != 0) {
+    if (data_ov002_022cf08c.players[side & 1].deckCount < 2) return 0;
+    if (data_ov002_022cf08c.phase != 0) {
         if (func_ov002_021bad9c(1 - side, 0x178b, -1) != 0) return 0;
     }
     {
         unsigned int s2 = p->side;
-        unsigned int off2 = (s2 & 1) * 0x868;
-        Slot *s;
+        Ov002Slot *s;
         int r;
-        if (*(int *)((char *)data_ov002_022cf098 + off2) != 0) return 0;
-        s = (Slot *)(data_ov002_022cf08c + off2 + 0x30 + p->idx * 0x14);
+        if (data_ov002_022cf08c.players[s2 & 1].handCount != 0) return 0;
+        s = &data_ov002_022cf08c.players[s2 & 1].slots[p->idx];
         r = func_ov002_021bbdcc(s2);
-        return r == (s->lo + (s->hi << 1) == p->val);
+        return r == (s->card.player + (s->card.index << 1) == p->val);
     }
 }

@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned int a, b;
     unsigned char _pad8[0x14];
@@ -12,13 +15,10 @@ typedef union {
 typedef struct { char _pad0[0x24]; bitfield_24_t f_24; } obj_t;
 typedef struct { char pad[0x24]; unsigned int f24; } Arg_02005188;
 
-extern void *Vram_GetBankBaseCD(void);
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02094504(int value, void *dest, int size);
 extern void func_02001cd0(obj_t *p, unsigned int a, unsigned int b);
 extern int func_0202b100(int a0);
 extern void func_02005188(Arg_02005188 *a0, int a1, int a2, int a3, int a4, int a5);
-extern void *func_0208e200(void);
 extern unsigned int data_02102c90[];
 extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } data_02104f4c;
 
@@ -37,10 +37,10 @@ void func_ov002_022ab0a4(int *self, unsigned int value) {
         value = (unsigned short)value;
         base = Vram_GetBankBaseCD();
         func_02001d0c((state_t *)data_02102c90, 62, 2);
-        func_02094504(0, base + 64, 0x1f00);
+        MIi_CpuClearFast(0, base + 64, 0x1f00);
         func_02001cd0((obj_t *)data_02102c90, 15 - colour, 0);
         func_02005188((Arg_02005188 *)data_02102c90, func_0202b100(value), (int)(base + 64), 1, 3, 12);
-        dest = (unsigned short *)((char *)func_0208e200() + band * 64);
+        dest = (unsigned short *)((char *)G2S_GetBG0ScrPtr() + band * 64);
         tile = 1;
         for (y = 0; y < 2; y++) {
             for (x = 0; x < 32; x++)
@@ -64,7 +64,7 @@ void func_ov002_022ab0a4(int *self, unsigned int value) {
         if (self[6] == limit)
             return;
         self[6] = limit;
-        dest = (unsigned short *)((char *)func_0208e200() + band * 64);
+        dest = (unsigned short *)((char *)G2S_GetBG0ScrPtr() + band * 64);
         tile = limit + 1;
         for (y = 0; y < 2; y++) {
             for (x = 0; x < 32; x++)
@@ -73,6 +73,6 @@ void func_ov002_022ab0a4(int *self, unsigned int value) {
         }
     } else {
         self[0] = 0;
-        func_02094504(0, (char *)func_0208e200() + band * 64, 0x80);
+        MIi_CpuClearFast(0, (char *)G2S_GetBG0ScrPtr() + band * 64, 0x80);
     }
 }

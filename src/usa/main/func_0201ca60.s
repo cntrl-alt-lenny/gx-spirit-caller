@@ -7,9 +7,9 @@
         .extern data_0218fdfc
         .extern data_0218fe2c
         .extern data_0219012c
-        .extern func_02092660
-        .extern func_020926d0
-        .extern func_020943b0
+        .extern OS_UnlockMutex
+        .extern OS_LockMutex
+        .extern MIi_CpuCopy16
         .global func_0201ca60
         .arm
 func_0201ca60:
@@ -18,7 +18,7 @@ func_0201ca60:
     ldr r0, _LIT0
     mov r6, r1
     mov r5, r2
-    bl func_020926d0
+    bl OS_LockMutex
     ldr r0, _LIT1
     ldr r4, _LIT2
     ldr r3, [r0, #0x1c]
@@ -44,7 +44,7 @@ func_0201ca60:
     sub r2, r6, #0x2
     add r1, r1, #0x2
     add r1, r4, r1
-    bl func_020943b0
+    bl MIi_CpuCopy16
     ldr r0, _LIT1
     ldr r3, _LIT3
     ldr r1, [r0]
@@ -64,7 +64,7 @@ func_0201ca60:
     add r0, r7, #0x2
     add r1, r4, r1
     sub r2, r6, #0x2
-    bl func_020943b0
+    bl MIi_CpuCopy16
     ldrh r0, [r7]
     strh r0, [r4]
     b .L_e0
@@ -72,7 +72,7 @@ func_0201ca60:
     mov r0, r7
     mov r1, r4
     mov r2, r6
-    bl func_020943b0
+    bl MIi_CpuCopy16
 .L_e0:
     ldr r0, _LIT1
     ldr r4, _LIT3
@@ -86,7 +86,7 @@ func_0201ca60:
     str r1, [r0]
 .L_108:
     ldr r0, _LIT0
-    bl func_02092660
+    bl OS_UnlockMutex
     ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _LIT0: .word data_0218fdfc
 _LIT1: .word data_0218fddc

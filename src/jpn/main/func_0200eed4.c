@@ -2,8 +2,8 @@
  * func_0200ed9c dispatch, and on a non-null result with a non-null
  * src it records the src pointer @0x98 and the flag @0x9c. */
 
-extern void Copy32(void *dst, void *src, int n);
-extern void Fill32(int value, void *dest, int count);
+#include <nitro/mi.h>
+
 extern void *func_0200ed2c(void);
 extern int func_0200ed9c(void *p);
 

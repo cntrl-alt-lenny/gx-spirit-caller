@@ -1,0 +1,14 @@
+#include <nitro/mi.h>
+#include <nitro/mi_dma.h>
+
+extern unsigned char *data_021a6260;
+extern int data_021023bc;
+void GX_LoadTexPltt(const void *source, unsigned int offset, unsigned int size) {
+    unsigned char *destination = data_021a6260 + offset;
+    int channel = data_021023bc;
+    if (channel != -1) {
+        MI_DmaCopy32Async(channel, source, destination, size, 0, 0);
+    } else {
+        Copy32(source, destination, size);
+    }
+}

@@ -1,21 +1,12 @@
-/*
- * Cross-project port:
- *   upstream: pokediamond:arm9/lib/NitroSDK/src/CTRDG_common.c
- *   function: CTRDG_IsOptionCartridge
- *   target:   CTRDG_IsOptionCartridge (0x020a60c0, size 0x3c)
- *
- * Compiles with `.legacy.c` routing (mwcc 1.2/sp2p3 — exact SP match
- * to pokediamond's NitroSDK build flags). Brief 070 D1 callee remap.
- */
-
-
-
 #include <nitro/types.h>
-#include <nitro/types.h>
-extern int func_020a5f8c();  // CTRDG_IsExisting
-extern int func_020a60a8();  // CTRDGi_IsAgbCartridgeAtInit
 
-BOOL CTRDG_IsOptionCartridge(void)
-{
-    return (func_020a5f8c() && !func_020a60a8());
+extern int func_020a5f8c(void); /* the cartridge from start-up is still in the slot */
+extern int func_020a60a8(void); /* bit 0 of the cartridge flags at 0x027ffc35 */
+
+/* Whether the slot holds a cartridge without that bit. */
+BOOL CTRDG_IsOptionCartridge(void) {
+    if (func_020a5f8c() && !func_020a60a8()) {
+        return TRUE;
+    }
+    return FALSE;
 }

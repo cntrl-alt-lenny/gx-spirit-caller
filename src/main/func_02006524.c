@@ -1,3 +1,5 @@
+#include <nitro/os_sync.h>
+
 typedef struct { char pad[0x64]; unsigned int flag; } Ctx;
 typedef struct {
     Ctx *ctx;
@@ -13,7 +15,6 @@ typedef struct {
 /* One object, but the original only matches when it is declared as an array. */
 extern State data_02103da4[];
 extern unsigned char data_027e0000[];
-extern void func_020919d8(Ctx *ctx);
 
 /* V-blank interrupt: count the frame, tell the OS it was handled (0x027e3ff8 is
  * the interrupt check flag in DTCM), run the installed callbacks. */
@@ -24,5 +25,5 @@ void func_02006524(void) {
     if (data_02103da4->callback314 != 0) data_02103da4->callback314();
     if (data_02103da4->callback310 != 0) data_02103da4->callback310();
     if (data_02103da4->callback30c != 0) data_02103da4->callback30c();
-    func_020919d8(data_02103da4->ctx);
+    OS_WakeupThreadDirect(data_02103da4->ctx);
 }

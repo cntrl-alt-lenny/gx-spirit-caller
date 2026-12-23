@@ -1,8 +1,9 @@
 /* func_0200ad0c — mul-index init: store id, post a task, Fill32 the buffer, clear fields.
    f_c is stored then RELOADED for the second arg0*0x284 (arg0 reg dead) -> read s->f_c. */
 
+#include <nitro/mi.h>
+
 extern void *Task_PostLocked(int size, int align, int flags);
-extern void Fill32(int val, void *dst, int n);
 extern void func_0200ac44(void);
 extern int  data_02186b00;
 

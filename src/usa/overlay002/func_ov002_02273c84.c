@@ -1,9 +1,9 @@
+#include "../game/ov002_duel.h"
 #include "../game/ov002_selection.h"
 
 struct Phase { u32 phase:8; u32 count:8; u32 rest:16; };
-struct Global { char pad[0xd44]; unsigned int limit; char pad2[0x28]; int a,b,c; };
 extern struct Phase data_ov002_022cd238;
-extern struct Global data_ov002_022d008c;
+
 extern int data_ov002_022cd664[];
 extern char *func_0202b798(int idx);
 extern char *func_0202b7dc(int idx);
@@ -73,7 +73,7 @@ int func_ov002_02273c84(void) {
   return 0;
  case 2:
   data_ov002_022cd238.count++;
-  if(data_ov002_022d008c.limit>=data_ov002_022cd220.part1) {
+  if(data_ov002_022cf08c.dialogResult>=data_ov002_022cd220.part1) {
    func_ov002_021d8038(data_ov002_022cd220.player,func_ov002_021aff6c(data_ov002_022cd220.part1),0);
    return 0;
   }
@@ -86,7 +86,7 @@ int func_ov002_02273c84(void) {
     data_ov002_022cd220.phase=4; return 0;
    }
    break;
-  case 0x18b4: data_ov002_022cd220.list[0]=data_ov002_022d008c.limit; break;
+  case 0x18b4: data_ov002_022cd220.list[0]=data_ov002_022cf08c.dialogResult; break;
   }
   func_ov002_021e2b6c();
   data_ov002_022cd220.count=0;
@@ -99,7 +99,7 @@ int func_ov002_02273c84(void) {
   return 0;
  case 6:
   if(func_ov002_0225930c()) {
-   func_ov002_021de4e4(data_ov002_022d008c.a,data_ov002_022d008c.b+data_ov002_022d008c.c,0);
+   func_ov002_021de4e4(data_ov002_022cf08c.selectedPlayer,data_ov002_022cf08c.selectedArea+data_ov002_022cf08c.selectedIndex,0);
    data_ov002_022cd238.count--;
    if(data_ov002_022cd220.part1==0) {
     data_ov002_022cd220.phase=3; return 0;
@@ -110,5 +110,3 @@ int func_ov002_02273c84(void) {
  }
  return 0;
 }
-
-

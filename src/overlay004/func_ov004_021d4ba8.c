@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 struct FlagBits { unsigned char value:3; };
 extern char data_02104f4c[];
 extern char data_02105989[];
@@ -7,7 +9,6 @@ extern void *func_0203268c(void);
 struct Obj_02033654;
 extern int func_02033654(struct Obj_02033654 *p);
 extern int func_02049684(int a, int b);
-extern char *func_020aadf8(char *dst, const char *src);
 extern void func_ov004_021c9d8c(int x);
 extern int func_ov004_021c9d9c(void);
 extern void func_ov004_021d7c00(int arg0);
@@ -31,7 +32,7 @@ void func_ov004_021d4ba8(void *rec) {
     struct { unsigned char flag; char text[23]; int value; } msg;
     if (take_flag(p)) {
         msg.flag = ((struct FlagBits *)(data_02104f4c + 0xa3c))->value;
-        func_020aadf8(msg.text, data_02105989);
+        strcpy(msg.text, data_02105989);
         msg.value = *(int *)(data_02104f4c + 0xa64);
         func_02049684((int)&msg, 0x1c);
         if (*(int *)(data_ov004_0220b500 + 0x48) == 0) {

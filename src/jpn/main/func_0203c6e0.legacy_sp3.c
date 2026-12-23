@@ -1,3 +1,5 @@
+#include <runtime/string_compare.h>
+
 typedef struct {
     unsigned char name[6];
     unsigned short length;
@@ -15,7 +17,6 @@ typedef struct {
     unsigned char selected;
 } State;
 extern State *data_0219d8d8;
-extern int func_020aaf60(unsigned char *s1, unsigned char *s2, int n);
 
 int func_0203c6e0(void) {
     State *base;
@@ -32,7 +33,7 @@ int func_0203c6e0(void) {
     count = base->count;
     for (i = 0; i < count; i++) {
         if (i != selected && base->slots[i].status < 6) {
-            if (func_020aaf60(name, names[i].name, base->records[i].length) == 0) return 2;
+            if (strncmp(name, names[i].name, base->records[i].length) == 0) return 2;
         }
     }
     return 1;

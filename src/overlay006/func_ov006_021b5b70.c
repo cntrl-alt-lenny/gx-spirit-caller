@@ -2,7 +2,8 @@
  * data_ov006_0224f398 into locals, clear data_ov006_0224f38c's f0xc/
  * f0x10, then dispatch on the first word: 1 => configure+init a
  * resource; 2 => configure two params then init with the second word. */
-extern void Copy32(void *a, void *b, int n);
+#include <nitro/mi.h>
+
 extern int data_ov006_0224f398[2];
 extern char data_ov006_0225e068[];
 extern int data_ov006_0224f38c[];

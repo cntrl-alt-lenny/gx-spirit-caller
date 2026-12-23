@@ -2,6 +2,9 @@
 #ifndef OV006_CORE_H
 #define OV006_CORE_H
 
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef unsigned char  u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
@@ -29,8 +32,8 @@ extern int func_ov006_021c688c(void *obj);    /* [sketch] struct accessor: reads
 /* --- shared main-arm9 utilities (NOT ov006-local; already in the tree) --
  * The reachable cohort leans heavily on these (NitroSDK / engine helpers) —
  * they are named/matched in main; `extern` from the existing decls, do not
- * redeclare here. Top: func_02001d48 (x18), func_0208dcb4 (x13),
- * func_02094410 (x11), func_02001d78/_02001cec/_02005538/_02006bf0/_02006e00
+ * redeclare here. Top: func_02001d48 (x18), G2S_GetBG3CharPtr (x13),
+ * MIi_CpuClearFast (x11), func_02001d78/_02001cec/_02005538/_02006bf0/_02006e00
  * (x9), func_0202165c/_0202160c/_02004f3c (x8).
  */
 
@@ -117,7 +120,7 @@ extern void func_02007188(int, int, void *);
 
 
 /* --- "full init" family (7 members, the headline) ----------------------
- * int f(int a): bind 4 VRAM banks via func_02094410, reset engines, configure
+ * int f(int a): bind 4 VRAM banks via MIi_CpuClearFast, reset engines, configure
  * the 2D engines one of two ways per `a`, blank main DISPCNT mode, switch the
  * sub engine into display mode, prime two render flags, arm frame/HBlank IRQs,
  * then `state[2] = a; return 1`. ~0x220 each; CLONE-BY-ONE-WORD — members differ
@@ -204,8 +207,6 @@ extern void func_02006e1c(int h);                       /* release handle (main)
  *     local the LOWEST sp offset). Members differ in 2 globals + 2 consts
  *     (field base +829/+845, slot +5/+9).
  * Store-scheduling siblings 021ca56c / 021c10bc wall (ship-as-.s). */
-extern void OS_SPrintf(void *out, void *a, int b);   /* record descriptor build (main) */
-extern int  func_02094410(int a, void *b, int c);        /* region clear (main) */
 
 /* --- guard + switch (jump-table) shape --------------------------------
  * A switch on a dense 0..3 range compiles to `cmp #3; addls pc,pc,sel<<2`
@@ -235,7 +236,7 @@ extern void func_ov006_021caf24(int *arr);  /* clears 0225e018, lazy-allocs 5 sl
 extern void func_ov006_021b9df8(void *p, int a, int b);   /* node register */
 
 /* --- centred-text-layout family (5: 021c465c/46c0/bf348/6798/4b20) -----
- * q=func_0208dcb4(); 02001cec(buf,pal,3); 02001d48(mode); 02001d78(buf,5);
+ * q=G2S_GetBG3CharPtr(); 02001cec(buf,pal,3); 02001d48(mode); 02001d78(buf,5);
  * g=func_0202c06c(glyph); func_02004f3c(buf,g,(char*)q+64,
  *   X - func_02005538(g,12,5)/2, 5|12, 12); 02001d78(buf,-1).  Members vary:
  * buf offset, palette, glyph (literal / table[obj[n]] / obj[n]+const), X.   */

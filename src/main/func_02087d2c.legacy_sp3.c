@@ -17,10 +17,10 @@
  * routes through 1.2/sp4 which emits `stmfd sp!, {lr}; sub sp, #4`
  * for 8-byte stack alignment (vs mwcc 2.0's `push {r3, lr}`).
  */
-extern void func_02095200(unsigned char x);
+extern void SND_SetPlayerTempoRatio(unsigned char x);
 
 void func_02087d2c(unsigned char **pp) {
     unsigned char *p = *pp;
     if (p == 0) return;
-    func_02095200(p[60]);
+    SND_SetPlayerTempoRatio(p[60]);
 }

@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char func_02082494;
+extern char NNSi_G3dAnmBlendVis;
 
-void *data_021021ac = &func_02082494;
+void *data_021021ac = &NNSi_G3dAnmBlendVis;

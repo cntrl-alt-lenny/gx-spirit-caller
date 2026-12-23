@@ -2,11 +2,11 @@
  * callee.
  */
 
-extern int func_0207e844(void *p);
-extern int func_0207fcbc(void *p);
+extern int NNS_G2dTickAnimCtrl(void *p);
+extern int ApplyCurrentAnimResult_(void *p);
 
 int NNS_G2dTickCellAnimation(void *p, int unused1) {
-    int r = func_0207e844(p);
+    int r = NNS_G2dTickAnimCtrl(p);
     if (r == 0) return r;
-    return func_0207fcbc(p);
+    return ApplyCurrentAnimResult_(p);
 }

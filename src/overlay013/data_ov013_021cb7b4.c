@@ -1,42 +1,19 @@
-/* data_ov013_021cb7b4 (360 bytes, 4-aligned).
- *
- * cm-data-inference-3: sole consumer func_ov013_021ca7cc.s (a permanent
- * reg-alloc-wall .s) indexes the first
- * 24 bytes with a runtime 4-bit field (`data_ov013_021cbc3c[0x154] & 0xf,
- * minus 1`) scaled by lsl #0x2 (stride 4) -- 6 records of 4 bytes.
- * byte0 is a sentinel-gated small enum (-1 = none, skips to a fallback
- * path); byte1/byte2 are message-selector indices (+0x51d/+0x521,
- * forwarded to func_0202c0c0's text-pointer lookup -- the two id runs
- * decode as clean consecutive sequences, corroborating the split); byte3
- * is never read by any shift/mask in the consumer.
- *
- * The remaining 336 bytes have NO consumer of any kind (the sole
- * consumer only ever touches offsets 0-23) -- left as raw bytes per
- * this project's "do not force a struct type onto insufficient
- * evidence" convention. relocs.txt shows the raw region is dense with
- * embedded pointers into a still-uncarved sibling data region
- * (data_ov013_021cb920..021cbb00), a lead for a future item, not
- * evidence for typing it now.
- *
- * Byte content is an exact reinterpretation of the same bytes previously
- * shipped as `const unsigned char data_ov013_021cb7b4[360]` --
- * mechanically parsed out of the previous literal and round-trip-
- * verified, never hand-transcribed.
- */
+/* The menus of the objects in the player's room (RoomMenus in ov013_core.h). Behind them stand 336
+ * bytes that nothing in this overlay reads; most are addresses of paths of the map and the room. */
 typedef struct {
-    signed char kind;         /* -1 = sentinel/none; else func_ov000_021ae394's arg0 */
-    signed char titleMsgIdx;   /* + 0x51d -> func_0202c0c0() text-pointer lookup */
-    signed char bodyMsgIdx;     /* + 0x521 -> func_0202c0c0() text-pointer lookup */
-    signed char reserved;         /* never read by the sole consumer */
-} Ov013PageConfirmEntry;
+    signed char size;               /* for func_ov000_021ae394; -1: no menu */
+    signed char heading;            /* text 0x51d + this */
+    signed char choices;            /* text 0x521 + this */
+    signed char unused;
+} RoomMenu;
 
 typedef struct {
-    Ov013PageConfirmEntry entries[6]; /* offset 0x00, 24 bytes -- STRONG evidence */
-    unsigned char unclaimed[336];     /* offset 0x18, 336 bytes -- no consumer, raw */
-} Record021cb7b4;
+    RoomMenu menus[6];
+    unsigned char rest[336];
+} RoomMenus;
 
-const Record021cb7b4 data_ov013_021cb7b4 = {
-    .entries = {
+const RoomMenus data_ov013_021cb7b4 = {
+    .menus = {
         { -1, 0, 0, 0 },
         { 2, 1, 1, 0 },
         { -1, 0, 0, 0 },
@@ -44,7 +21,7 @@ const Record021cb7b4 data_ov013_021cb7b4 = {
         { 0, 2, 2, 0 },
         { 1, 3, 3, 0 },
     },
-    .unclaimed = {
+    .rest = {
         0xe4, 0xba, 0x1c, 0x02, 0xe4, 0xba, 0x1c, 0x02, 0xe4, 0xba, 0x1c, 0x02,
         0xe4, 0xba, 0x1c, 0x02, 0xe4, 0xba, 0x1c, 0x02, 0xe4, 0xba, 0x1c, 0x02,
         0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00,

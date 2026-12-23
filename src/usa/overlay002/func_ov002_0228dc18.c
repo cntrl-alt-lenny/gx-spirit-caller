@@ -1,16 +1,13 @@
-struct Ov002Slot {
-    unsigned int id : 13;
-};
+#include "../game/ov002_duel.h"
 
-extern char data_ov002_022cf08c[];
 extern int func_0202b89c(int id);
 
 int func_ov002_0228dc18(int arg0, int arg1) {
-    struct Ov002Slot *slot;
+    Ov002CardWord *slot;
     unsigned id;
     int result;
 
-    slot = (struct Ov002Slot *)(data_ov002_022cf08c + (arg0 & 1) * 0x868 + arg1 * 0x14 + 0x30);
+    slot = &data_ov002_022cf08c.players[arg0 & 1].slots[arg1].card;
     id = slot->id;
     if (id == 0x17de)
         return 0x4e20;

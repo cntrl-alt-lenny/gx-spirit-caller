@@ -1,14 +1,16 @@
-/* func_02018ae0: returns 1 if r0 != 2, otherwise leaves the result of
- * `cmp r1, #7` in the flags for the CALLER to branch on directly --
- * no C return value carries this (C has no way to "return flags"),
- * so this can't be expressed in portable C at all.
- */
+/* func_02018ae0: always 1. Mode 2 looks at the index, but the answer for 7 is the same. The
+ * compiler keeps that comparison only because it is a switch. */
+int func_02018ae0(int mode, int index) {
+    int allowed = 1;
 
-asm void func_02018ae0(void) {
-    nofralloc
-    cmp     r0, #0x2
-    mov     r0, #0x1
-    bxne    lr
-    cmp     r1, #0x7
-    bx      lr
+    switch (mode) {
+    case 2:
+        switch (index) {
+        case 7:
+            allowed = 1;
+            break;
+        }
+        break;
+    }
+    return allowed;
 }

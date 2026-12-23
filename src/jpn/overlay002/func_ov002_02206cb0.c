@@ -1,10 +1,12 @@
 /* func_ov002_02206cb0: ability-gated slot lookup. self->f4 bits[6:14] is
  * an ability id passed to func_ov002_021ca4dc; self->f2 bits[6:11] must be
- * type 0x16 or 0x1b. self->f_14 is a packed Ov002Slot word validated
+ * type 0x16 or 0x1b. self->f_14 is a packed F14Word validated
  * against self->f2's player bit plus 4 more field checks, then its
- * slot_id (bits 0-8) indexes data_ov002_022d0170 for a 13-bit node id
+ * slot_id (bits 0-8) indexes the duel's records for a 13-bit node id
  * passed to func_0202df24.
  */
+#include "../game/ov002_duel.h"
+
 typedef struct {
     unsigned short player : 1;  /* bit 0 */
     unsigned short pad1_5 : 5;  /* bits 1-5 */
@@ -38,10 +40,6 @@ typedef struct {
     F14Word f14;   /* +0x14 */
 } Self02206da0;
 
-struct Ov002Slot0250 { unsigned short id : 13; unsigned short _pad : 3; };
-
-extern char data_ov002_022d0170[];
-
 extern int func_ov002_021ca4dc(int ability);
 extern int func_0202df24(int id, int code);
 
@@ -72,8 +70,7 @@ int func_ov002_02206cb0(Self02206da0 *self)
     }
 
     {
-        struct Ov002Slot0250 *node =
-            (struct Ov002Slot0250 *)(data_ov002_022d0170 + self->f14.slot_id * 4);
+        Ov002CardRecord *node = &data_ov002_022cf08c.records[self->f14.slot_id];
         return func_0202df24(node->id, 0x1691);
     }
 

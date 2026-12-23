@@ -13,15 +13,9 @@
  *     mov   r0, #0x0
  *     bx    lr
  */
-
-typedef struct {
-    char         _pad0[0xd94];
-    int          f_d94;
-} state_ov002_0226bad0_t;
-
-extern state_ov002_0226bad0_t data_ov002_022d016c;
+#include "game/ov002_duel.h"
 
 int func_ov002_0226bad0(int a, int b) {
-    if (a != data_ov002_022d016c.f_d94 && b == 0xb) return 0x800;
+    if (a != data_ov002_022cf16c.requestPlayer && b == 0xb) return 0x800;
     return 0;
 }

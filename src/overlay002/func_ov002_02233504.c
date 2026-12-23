@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
 
 typedef struct {
     u16 a;
@@ -8,12 +7,6 @@ typedef struct {
     u16 n0 : 8;
     u16 n : 8;
 } Arg;
-
-typedef struct {
-    u32 v : 13;
-} Ent;
-
-extern char data_ov002_022cf16c[];
 
 extern int func_ov002_0223df38(Arg *, int, int *);
 extern int func_ov002_021c2084(Arg *, int, int, int);
@@ -33,7 +26,7 @@ int func_ov002_02233504(Arg *arg)
         }
         lo = v & 0xff;
         hi = (((u16)v) >> 8) & 0xff;
-        if (((Ent *)(data_ov002_022cf16c + (lo & 1) * 0x868 + hi * 0x14 + 0x30))->v == 0) {
+        if (data_ov002_022cf16c.players[lo & 1].slots[hi].card.id == 0) {
             continue;
         }
         if (func_ov002_021c2084(arg, lo, hi, 1) != 0) {

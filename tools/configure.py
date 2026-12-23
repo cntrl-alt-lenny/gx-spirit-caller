@@ -3,8 +3,8 @@
 """
 Generates build.ninja for the Yu-Gi-Oh! GX Spirit Caller decompilation.
 
-Layout follows dqix (https://github.com/StanHash/dqix), with two project-
-specific divergences:
+Adapted from zeldaret/ph (CC0, https://github.com/zeldaret/ph; see THIRD-PARTY.md),
+by way of dqix (https://github.com/StanHash/dqix). Two project-specific divergences:
 
   1. The clean baserom lives at orig/baserom_<version>.nds (not extract/),
      keeping user-supplied input separate from dsd's extraction output.
@@ -18,11 +18,13 @@ Usage:
 import argparse
 import fnmatch
 import hashlib
+import io
 import os
 import re
 import shlex
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 import ninja_syntax
 
@@ -390,20 +392,33 @@ def verify_baserom(version: str) -> Path:
 # Project object
 # --------------------------------------------------------------------------- #
 
+class LinkInputs(NamedTuple):
+    """What the link step reads besides the objects built from source."""
+
+    script: str
+    """Linker script; written by the `lcf` rule."""
+    object_list: str
+    """Names of all objects to link; written by the `lcf` rule."""
+    delink_stamp: str
+    """Says that the objects cut from the baserom are there."""
+
+
 class Project:
-    def __init__(self, game_version: str):
-        self.game_version = game_version
-        self.game_config = config_path / game_version
+    """One region's paths, all relative to the repository root."""
+
+    def __init__(self, region: str):
+        self.game_version = region
+        self.game_config = config_path / region
 
         if not self.game_config.is_dir():
             print(
-                f"\nWARNING: config/{game_version}/ not found. Run `dsd init` after extracting\n"
+                f"\nWARNING: config/{region}/ not found. Run `dsd init` after extracting\n"
                 f"  the baserom, or let `ninja` drive the extract and run configure.py again.\n",
                 file=sys.stderr,
             )
 
-        self.game_build = build_path / game_version
-        self.game_extract = extract_path / game_version
+        self.game_build = build_path / region
+        self.game_extract = extract_path / region
 
         self.delinks_files = get_config_files(self.game_config, "delinks.txt")
         self.relocs_files = get_config_files(self.game_config, "relocs.txt")
@@ -427,19 +442,22 @@ class Project:
     def build_rom_config(self) -> Path:
         return self.game_build / "build" / "rom_config.yaml"
 
+    def output_of(self, source_file: Path, suffix: str) -> str:
+        """The file built from `source_file`: same place under the build
+        folder, with `suffix` in place of the source's last extension."""
+        return str((self.game_build / source_file).with_suffix(suffix))
+
     def source_object_files(self) -> list[str]:
-        return [
-            str(self.game_build / source_file.with_suffix(".o"))
-            for source_file in get_source_files(
-                [src_path, libs_path], region=self.game_version,
-            )
-        ]
+        sources = get_source_files([src_path, libs_path], region=self.game_version)
+        return [self.output_of(source_file, ".o") for source_file in sources]
 
-    def arm9_lcf(self) -> Path:
-        return self.game_build / "arm9.lcf"
-
-    def arm9_objects_txt(self) -> Path:
-        return self.game_build / "objects.txt"
+    def link_inputs(self) -> LinkInputs:
+        # `dsd lcf` takes no output paths: it always writes these two names.
+        return LinkInputs(
+            script=str(self.game_build / "arm9.lcf"),
+            object_list=str(self.game_build / "objects.txt"),
+            delink_stamp=str(self.arm9_delink_stamp()),
+        )
 
     def arm9_delink_stamp(self) -> Path:
         """Declared completion marker for the dsd delink side-effect tree.
@@ -453,9 +471,6 @@ class Project:
     def arm9_o(self) -> Path:
         return self.game_build / "arm9.o"
 
-    def arm9_delinks(self) -> Path:
-        return self.game_build / "delinks"
-
     def objdiff_report(self) -> Path:
         return self.game_build / "report.json"
 
@@ -464,14 +479,26 @@ class Project:
 # Ninja generation
 # --------------------------------------------------------------------------- #
 
+def dsd_command(subcommand: str, *options: str) -> str:
+    """A command line for the dsd CLI; empty options are left out."""
+    return " ".join(filter(None, (DSD, subcommand, *options)))
+
+
+# Tells dsd which region to work on; each build edge sets the variable.
+DSD_REGION = "--config-path $config_path"
+
+
 def main():
+    region = args.version
     if not args.skip_sha1:
-        verify_baserom(args.version)
+        verify_baserom(region)
 
-    project = Project(args.version)
+    project = Project(region)
 
-    with build_ninja_path.open("w") as file:
-        n = ninja_syntax.Writer(file)
+    # The file is written in one go at the end, so an error half-way
+    # leaves the previous build.ninja as it was.
+    with io.StringIO() as graph:
+        n = ninja_syntax.Writer(graph)
 
         n.rule(
             name="download_tool",
@@ -487,7 +514,9 @@ def main():
 
         n.rule(
             name="extract",
-            command=f"{DSD} rom extract --rom $in --output-path $output_path $arm7_bios_flag"
+            command=dsd_command(
+                "rom extract", "--rom $in", "--output-path $output_path", "$arm7_bios_flag",
+            ),
         )
         n.newline()
 
@@ -527,7 +556,7 @@ def main():
         n.rule(
             name="delink",
             command=_wrap_chain_for_windows(
-                f"{DSD} delink --config-path $config_path"
+                dsd_command("delink", DSD_REGION) +
                 f" && {PYTHON} {patch_align} --dir $delinks_dir"
                 f" && {PYTHON} tools/touch_stamp.py $delink_stamp"
             ),
@@ -535,7 +564,7 @@ def main():
         n.newline()
 
         mwcc_cmd = f'{WINE_ENV}{WINE} "{MWCC_BY_SUFFIX[".c"][0]}" {CC_FLAGS} {CC_INCLUDES} $cc_flags -d $game_version -MD -c $in -o $basedir'
-        mwcc_implicit = [CC]
+        mwcc_implicit = [MWCC_BY_SUFFIX[".c"][0]]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
             # WINE_ENV also prefixes this call: `VAR=val cmd1 && cmd2` only
@@ -713,7 +742,7 @@ def main():
             # v0.11+ `dsd lcf` writes to conventional paths under the build dir:
             # build/<ver>/arm9.lcf and build/<ver>/objects.txt. No CLI paths needed.
             command=_wrap_chain_for_windows(
-                f"{DSD} lcf -c $config_path"
+                dsd_command("lcf", "-c $config_path") +
                 f" && {PYTHON} {patch_lcf} $lcf_file"
                 f" --also-segments .ov004"
                 f" && {PYTHON} {patch_objects}"
@@ -807,7 +836,7 @@ def main():
         n.rule(
             name="rom_config",
             command=_wrap_chain_for_windows(
-                f"{DSD} rom config --elf $in --config $config_path"
+                dsd_command("rom config", "--elf $in", "--config $config_path") +
                 f" && {PYTHON} {patch_ov004}"
                 f" --binary $ov004_bin"
                 f" --relocs $ov004_relocs"
@@ -862,8 +891,7 @@ def main():
         n.rule(
             name="rom_build",
             command=_wrap_chain_for_windows(
-                f"{DSD} rom build --config $in --rom $out "
-                f"$arm7_bios_flag"
+                dsd_command("rom build", "--config $in", "--rom $out", "$arm7_bios_flag") +
                 f" && {PYTHON} {patch_header_crc}"
                 f" --rom $out"
                 f" --orig $orig_rom"
@@ -873,7 +901,7 @@ def main():
 
         n.rule(
             name="objdiff",
-            command=f"{DSD} objdiff --config-path $config_path {DSD_OBJDIFF_ARGS}"
+            command=dsd_command("objdiff", DSD_REGION, DSD_OBJDIFF_ARGS),
         )
         n.newline()
 
@@ -934,13 +962,13 @@ def main():
 
         n.rule(
             name="check_modules",
-            command=f"{DSD} check modules --config-path $config_path --fail"
+            command=dsd_command("check modules", DSD_REGION, "--fail"),
         )
         n.newline()
 
         n.rule(
             name="check_symbols",
-            command=f"{DSD} check symbols --config-path $config_path --elf-path $elf_path --fail"
+            command=dsd_command("check symbols", DSD_REGION, "--elf-path $elf_path", "--fail"),
         )
         n.newline()
 
@@ -962,7 +990,7 @@ def main():
         )
         n.newline()
 
-        add_download_tool_builds(n)
+        add_tool_downloads(n)
         add_extract_build(n, project)
         add_delink_and_lcf_builds(n, project)
         add_mwcc_builds(
@@ -981,23 +1009,24 @@ def main():
         add_progress_build(n, project)
         add_heatmap_build(n, project)
 
+        build_ninja_path.write_text(graph.getvalue())
 
-def add_download_tool_builds(n: ninja_syntax.Writer):
+
+class ToolDownload(NamedTuple):
+    """One run of tools/download_tool.py."""
+
+    tool: str
+    tag: str
+    path: Path | str
+    outputs: str | list[str]
+
+
+def tool_downloads() -> list[ToolDownload]:
+    """The tools this host needs and the user did not point us to."""
+    downloads = []
     if args.dsd is None:
-        n.build(
-            rule="download_tool",
-            outputs=DSD,
-            variables={"tool": "dsd", "tag": DSD_VERSION, "path": DSD},
-        )
-        n.newline()
-
-    n.build(
-        rule="download_tool",
-        outputs=OBJDIFF,
-        variables={"tool": "objdiff", "tag": OBJDIFF_VERSION, "path": OBJDIFF},
-    )
-    n.newline()
-
+        downloads.append(ToolDownload("dsd", DSD_VERSION, DSD, DSD))
+    downloads.append(ToolDownload("objdiff", OBJDIFF_VERSION, OBJDIFF, OBJDIFF))
     if args.compiler is None:
         # The mwccarm `latest` bundle ships every published 1.2 + 2.0
         # SP under `tools/mwccarm/<series>/<sp>/`, so a single
@@ -1009,19 +1038,20 @@ def add_download_tool_builds(n: ninja_syntax.Writer):
         # docs/research/style-a-epilogue.md and
         # docs/research/sp3-routing-decision.md for the per-tier
         # sweeps that motivated each routing.
-        n.build(
-            rule="download_tool",
-            outputs=[CC, LD, ASM, LEGACY_CC, LEGACY_SP3_CC, SP1P2_CC, THUMB_CC],
-            variables={"tool": "mwccarm", "tag": "latest", "path": tools_path},
-        )
-        n.newline()
-
-    # wibo is Linux-only; macOS uses a system-installed `wine`, so no download rule there.
+        bundle = [CC, LD, ASM, LEGACY_CC, LEGACY_SP3_CC, SP1P2_CC, THUMB_CC]
+        downloads.append(ToolDownload("mwccarm", "latest", tools_path, bundle))
+    # wibo is Linux-only; macOS uses a system-installed `wine`, so no download there.
     if platform.system == "linux" and WINE == DEFAULT_WIBO_PATH:
+        downloads.append(ToolDownload("wibo", WIBO_VERSION, WINE, WINE))
+    return downloads
+
+
+def add_tool_downloads(n: ninja_syntax.Writer):
+    for download in tool_downloads():
         n.build(
             rule="download_tool",
-            outputs=WINE,
-            variables={"tool": "wibo", "tag": WIBO_VERSION, "path": WINE},
+            outputs=download.outputs,
+            variables={"tool": download.tool, "tag": download.tag, "path": download.path},
         )
         n.newline()
 
@@ -1039,9 +1069,7 @@ def add_extract_build(n: ninja_syntax.Writer, project: Project):
 
 
 def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
-    lcf_file = str(project.arm9_lcf())
-    objects_file = str(project.arm9_objects_txt())
-    delink_file = str(project.arm9_delink_stamp())
+    link = project.link_inputs()
     elf_file = str(project.arm9_o())
     # Brief 134: pass the ov004 + main .bin / relocs paths to
     # the mwld rule so the post-link patchers (veneer-splice for
@@ -1066,7 +1094,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     # bisected at the `data_ov004_021ded69` Variant A claim.
     arm9_map = f"{elf_file}.xMAP"
     n.build(
-        inputs=project.source_object_files() + [lcf_file, objects_file, delink_file],
+        inputs=[*project.source_object_files(), *link],
         implicit=[
             LD,
             "tools/patch_ov004_veneers.py",
@@ -1094,8 +1122,8 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
         implicit_outputs=arm9_map,
         variables={
             "target_dir": str(project.game_build),
-            "objects_file": objects_file,
-            "lcf_file": lcf_file,
+            "objects_file": link.object_list,
+            "lcf_file": link.script,
             "ov004_bin": ov004_bin,
             "ov004_relocs": ov004_relocs,
             "ov004_delinks": ov004_delinks,
@@ -1267,12 +1295,10 @@ def add_mwcc_builds(
         )
         n.newline()
 
-        extension = source_file.suffix
-        ctx_file = str(project.game_build / source_file.with_suffix(f".ctx{extension}"))
         n.build(
             inputs=str(source_file),
             rule="m2ctx",
-            outputs=ctx_file,
+            outputs=project.output_of(source_file, ".ctx" + source_file.suffix),
         )
         n.newline()
 
@@ -1527,26 +1553,23 @@ def is_asm(name):
 def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
     n.comment("Delink ELF binaries when any delinks.txt file is modified")
     rom_config = str(project.baserom_config())
-    delinks_path = project.arm9_delinks()
-    delink_stamp = str(project.arm9_delink_stamp())
+    link = project.link_inputs()
     n.build(
         inputs=project.dsd_configs() + [rom_config],
         implicit=[DSD, "tools/patch_section_align.py", "tools/touch_stamp.py"],
         rule="delink",
-        outputs=delink_stamp,
+        outputs=link.delink_stamp,
         variables={
             "config_path": str(project.arm9_config_yaml()),
-            "delinks_dir": str(delinks_path),
-            "delink_stamp": delink_stamp,
+            "delinks_dir": os.path.dirname(link.delink_stamp),
+            "delink_stamp": link.delink_stamp,
         },
     )
     n.newline()
 
-    n.build(inputs=delink_stamp, rule="phony", outputs="delink")
+    n.build(inputs=link.delink_stamp, rule="phony", outputs="delink")
     n.newline()
 
-    lcf_file = project.arm9_lcf()
-    objects_file = project.arm9_objects_txt()
     n.build(
         inputs=project.delinks_files + [rom_config],
         implicit=[
@@ -1555,12 +1578,12 @@ def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
             "tools/patch_objects_legacy.py",
         ],
         rule="lcf",
-        outputs=[str(lcf_file), str(objects_file)],
+        outputs=[link.script, link.object_list],
         variables={
             "config_path": str(project.arm9_config_yaml()),
             "config_dir": str(project.game_config),
-            "lcf_file": str(lcf_file),
-            "objects_file": str(objects_file),
+            "lcf_file": link.script,
+            "objects_file": link.object_list,
         },
     )
     n.newline()

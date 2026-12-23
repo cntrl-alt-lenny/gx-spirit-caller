@@ -8,7 +8,7 @@ int func_ov004_021fcacc(void) {
     func_ov004_021fcc30(3);
     s = data_ov004_02293c68;
     mode = s->callback(s->key, s);
-    result = func_020a08f4(func_ov004_021fca84, mode, data_ov004_02293c68->key);
+    result = WM_SetWEPKey(func_ov004_021fca84, mode, data_ov004_02293c68->key);
     if (result == 2) {
         return 1;
     }

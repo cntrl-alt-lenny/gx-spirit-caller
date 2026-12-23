@@ -4,9 +4,9 @@
  * 0x021aa…0x021ad).
  *
  * Two sub-objects drive most of it:
- *   data_ov009_021adb74 — the scene/board controller (021ab768 builds it,
+ *   gOv009_Keypad — the scene/board controller (021ab768 builds it,
  *                         021ab830 steps it, 021ad65c tears it down).
- *   data_ov009_021adb20 — the input/panel object (021ab6d4 enables it,
+ *   gOv009_Display — the input/panel object (021ab6d4 enables it,
  *                         021ab24c polls it, 021ab294/021ad65c drive it).
  * Both are passed by pointer; methods index int fields (o[0x8] surface,
  * o[0xc] frame, o[0x10] live flag, o[0x18] selection, o[0x24] state,
@@ -18,8 +18,8 @@
 #ifndef OV009_CORE_H
 #define OV009_CORE_H
 
-extern char data_ov009_021adb74[];
-extern char data_ov009_021adb20[];
+extern char gOv009_Keypad[];
+extern char gOv009_Display[];
 
 /* Reshape levers re-proven / refined this wave:
  *  (1) BRANCH-TO-SHARED-RETURN (021ab66c, re-proven from ov003 021ccd1c): a guard

@@ -18,7 +18,8 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
+#include <nitro/mi.h>
+
 extern char data_ov000_021c7530[];
 
 void func_ov000_021ab21c(void) {

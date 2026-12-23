@@ -1,4 +1,7 @@
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nnsys/g3d_glb.h>
 
 typedef struct { unsigned int a,b,c; } triple_020822a0_t;
 typedef struct { unsigned int a,b,c; } triple_020822c8_t;
@@ -17,18 +20,13 @@ extern void func_ov004_021ca0a4(Ov004SpriteSheet *self,int a,int x,int y,int pri
 extern int func_02037208(int a,int b,int c,int d);
 typedef struct { int f0, f4; short next, f0a; } Node;
 extern Node *func_02005dac(int which, int slot_i);
-extern void func_020944a4(int unused0,int unused1,int unused2);
 extern void *func_0202c9b0(void);
 extern int func_0202cdf8(void);
 extern void func_ov004_021d03ec(int a);
 extern void MTX_Identity33_(struct Mtx33 *mtx);
-extern void MI_Copy36B(const void *pSrc,void *pDest);
 extern void func_020822a0(const triple_020822a0_t *src);
 extern void func_020822c8(const triple_020822c8_t *src);
-extern void func_020822f0(void);
-extern void func_02084aec(struct Obj *o);
-extern int func_0208e1cc(void);
-extern int func_0208e014(void);
+extern void NNS_G3dDraw(struct Obj *o);
 extern int func_0201d014(void);
 extern int func_02021c28(void);
 
@@ -69,7 +67,7 @@ int func_ov004_021d2628(void) {
         int size=((s->selectedCard[1]+10)*1024+65536)/128;
         *(u32 *)&obj=0x80702000 | (y&255);
         obj.attr2=0x2c00 | size;
-        func_020944a4((int)&obj,(int)func_02005dac(2,0),6);
+        MIi_CpuCopy16((int)&obj,(int)func_02005dac(2,0),6);
     }
     func_ov004_021ca0a4(&s->sprites,2,224,164,1,touch);
     if(func_0202c9b0()!=0) {
@@ -90,13 +88,13 @@ int func_ov004_021d2628(void) {
         data_021a18b8.flags&=~0xa4u;
         func_020822a0(&a);
         func_020822c8(&b);
-        func_020822f0();
-        func_02084aec((struct Obj *)data_ov004_0220b500.modelState);
+        NNS_G3dGlbFlushP();
+        NNS_G3dDraw((struct Obj *)data_ov004_0220b500.modelState);
         if(func_0202cdf8()!=0) {
             func_ov004_021ca0a4(&s->sprites,2,227,0,0,(s->unk3c8c==1)+2);
         }
     } else {
-        u16 *p=(u16 *)func_0208e1cc();
+        u16 *p=(u16 *)G2_GetBG1ScrPtr();
         int t=(func_0201d014()*4+1)|0x5000;
         p[30]=t;
         p[31]=t+1;
@@ -116,10 +114,10 @@ int func_ov004_021d2628(void) {
         for(col=0;col<4;col++) {
             if(first)tile=s->cardTiles[0][(first-1)*4+offset+col];
             else tile=s->tiles[107+offset+col];
-            ((Map *)((u16 *)func_0208e014()+offset))->a[col]=tile;
+            ((Map *)((u16 *)G2_GetBG3ScrPtr()+offset))->a[col]=tile;
             if(second)tile=s->cardTiles[1][(second-1)*4+offset+col];
             else tile=s->tiles[113+offset+col];
-            ((Map *)((u16 *)func_0208e014()+offset))->b[col]=tile;
+            ((Map *)((u16 *)G2_GetBG3ScrPtr()+offset))->b[col]=tile;
         }
     }
     return func_02021c28();

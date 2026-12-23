@@ -1,11 +1,11 @@
 #include "ov008_core.h"
+#include <nitro/os_format.h>
 
 extern void func_ov008_021b1998(int);
 extern void func_ov008_021b1ad8(int);
 extern void func_ov008_021b1c14(void);
 extern int func_02021660(int, int, int);
 extern void func_020216b0(int, int, int);
-extern void OS_SPrintf(void *out, void *a, int b);
 extern char data_021040ac[];
 extern char data_ov008_021b2718[];
 extern char data_ov008_021b272c[];

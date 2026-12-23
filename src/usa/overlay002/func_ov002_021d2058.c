@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
 
 typedef struct {
     u16 keys;
@@ -10,13 +9,7 @@ typedef struct {
     int state;
 } Ov002State;
 
-typedef struct {
-    u32 flags;
-    char pad[0x868 - 4];
-} Ov002Slot;
-
 extern Ov002State data_ov002_022ce870;
-extern Ov002Slot data_ov002_022cf1a8[];
 
 extern int func_ov002_021b99c8(int a, int b);
 extern int func_ov002_0229acd0(int a, int b, int c, int d);
@@ -39,7 +32,7 @@ void func_ov002_021d2058(void)
     case 1:
         if (r >= 0) {
             func_ov002_0229acd0(0x11, idx, r, 0);
-            data_ov002_022cf1a8[idx & 1].flags |= 4;
+            data_ov002_022cf08c.players[idx & 1].slots[11].flags |= 4;
         }
         data_ov002_022ce870.state++;
         break;

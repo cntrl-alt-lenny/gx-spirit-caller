@@ -1,11 +1,10 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
 struct Phase { u32 phase:8; u32 rest:24; };
-struct Global { char pad[0xd44]; int result; };
-struct Command { u16 side:1; u16 slot:4; u16 spare:9; u16 flag:1; u16 kind:1; };
 extern struct Phase data_ov002_022cd318;
 extern int data_ov002_022cd744[];
-extern struct Global data_ov002_022d016c;
+
 extern int func_02030608(int a);
 extern void func_ov002_021ae638(int p, unsigned int b, unsigned int c);
 extern void func_ov002_021d479c(u16 a, u16 b, u16 c, u16 d);
@@ -21,7 +20,7 @@ int func_ov002_022796ec(void) {
  case 0:
   if(s->mode == 2) {
    if(data_ov002_022cd744[s->player] == 1)
-    data_ov002_022d016c.result = func_ov002_022862cc(s->player,s->card,s->active,s->count,(int)s->list,1);
+    data_ov002_022cf16c.dialogResult = func_ov002_022862cc(s->player,s->card,s->active,s->count,(int)s->list,1);
    else func_ov002_021ae638(0xf7,s->index,s->active);
   }
   data_ov002_022cd318.phase++;
@@ -30,7 +29,7 @@ int func_ov002_022796ec(void) {
   int mask;
   int i;
   if(s->mode == 2) {
-   s->mode = data_ov002_022d016c.result;
+   s->mode = data_ov002_022cf16c.dialogResult;
    if(s->mode == 0) s->active = 1;
   }
   if(s->active) func_ov002_021d479c((s->player ? 0x8000 : 0) | 0x60,s->card,s->mode,6);
@@ -87,8 +86,3 @@ int func_ov002_022796ec(void) {
   return 0;
  }
 }
-
-
-
-
-

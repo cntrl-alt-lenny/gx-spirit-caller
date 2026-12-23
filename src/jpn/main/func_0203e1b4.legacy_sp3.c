@@ -1,3 +1,5 @@
+#include <runtime/string_compare.h>
+
 typedef struct {
     char          _0[0xc];
     unsigned char name[0x20];
@@ -11,13 +13,12 @@ typedef struct {
 
 extern unsigned char data_020beb50[];
 extern void *func_0203c8b0(int a0);
-extern int func_020aaf60(void *a, void *h, unsigned int n);
 
 int func_0203e1b4(entry_0203e204_t *rec) {
     game_0203e204_t *g = func_0203c8b0(0x10);
 
     if (g->mode == 0 || g->mode == 6) {
-        if (func_020aaf60(rec->name, data_020beb50, 8) == 0) {
+        if (strncmp(rec->name, data_020beb50, 8) == 0) {
             return 8;
         }
     }

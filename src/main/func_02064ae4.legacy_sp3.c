@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct { unsigned char len; unsigned char family; unsigned short port; int address; } SockAddr;
 typedef struct { void **items; int count; int extra; int a3; int a4; } Obj;
 typedef struct { void **items; int count; } Self02054684;
@@ -25,7 +27,6 @@ extern int func_02064d48(int *p);
 extern int func_02064d58(int **a0, int **a1);
 extern int func_02064d88(T_02064d88 *p, unsigned int divisor);
 extern int func_02064dfc(char *name, int *addr, unsigned short *port);
-extern void *func_020a73d4(void *dst, int value, int size);
 static inline void clear_address(int value, void *p) { int *q = p; q[0] = value; q[1] = value; }
 int func_02064ae4(State **out, char *name, int size1, int size2, int param) {
     State *s;
@@ -39,7 +40,7 @@ int func_02064ae4(State **out, char *name, int size1, int size2, int param) {
     if (func_02064dfc(name, &address, &port) == 0) return 4;
     s = (State *)func_020453e8(0x44);
     if (s == 0) return 1;
-    func_020a73d4(s, 0, 0x44);
+    memset(s, 0, 0x44);
     s->sock = -1;
     s->size2 = size2;
     s->size1 = size1;

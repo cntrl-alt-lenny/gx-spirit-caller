@@ -2,9 +2,10 @@
  * base and its two derived cursors (+0xc header, +payload), then allocate the
  * task slot sized to (count+1)*2 and register the double-buffered command list.
  * (ov005_core.h) */
+#include <nitro/mi.h>
+
 extern int  func_ov005_021ab0fc(void *);
 extern int  Task_PostLocked(int, int, int);
-extern void func_0209448c(int, int, int);
 void func_ov005_021aafac(void *o, char *buf) {
     *(char **)((char *)o + 0x4) = buf;
     *(char **)((char *)o + 0x8) = buf + 0xc;
@@ -14,6 +15,6 @@ void func_ov005_021aafac(void *o, char *buf) {
     {
         int n = func_ov005_021ab0fc(o) + 1;
         int slot = *(int *)((char *)o + 0x10);
-        func_0209448c(0, slot, n * 2);
+        MIi_CpuClear16(0, slot, n * 2);
     }
 }

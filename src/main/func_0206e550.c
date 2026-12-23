@@ -1,4 +1,4 @@
-/* func_0206e550: thunk — `func_0206e530(data_0219ed48, arg)`.
+/* func_0206e550: thunk — `SOCLi_SocketUnregisterList(data_0219ed48, arg)`.
  *
  *     ldr ip, =
  *     mov r1, r0
@@ -6,9 +6,9 @@
  *     bx ip
  */
 
-extern int func_0206e530(void *data, int arg);
+extern int SOCLi_SocketUnregisterList(void *data, int arg);
 extern char data_0219ed48[];
 
 int func_0206e550(int arg) {
-    return func_0206e530(data_0219ed48, arg);
+    return SOCLi_SocketUnregisterList(data_0219ed48, arg);
 }

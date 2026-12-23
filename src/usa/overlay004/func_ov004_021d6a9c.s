@@ -8,8 +8,8 @@
         .extern data_02104bd0
         .extern data_02104dcc
         .extern data_02104e6c
-        .extern data_ov000_021b21c8
-        .extern data_ov000_021b2214
+        .extern func_ov006_021b21c8
+        .extern Ov023_RunNameEntryScene
         .extern data_ov004_02209e5c
         .extern data_ov004_0220b2a0
         .extern data_ov004_0220e2a0
@@ -25,9 +25,9 @@
         .extern func_0201cfec
         .extern func_0201cffc
         .extern func_0202c06c
-        .extern func_0208c79c
+        .extern GXx_SetMasterBrightness_
         .extern func_0208e2f4
-        .extern func_02094410
+        .extern MIi_CpuClearFast
         .extern func_ov004_021d6330
         .extern func_ov004_021d637c
         .extern func_ov004_021d86ac
@@ -40,10 +40,10 @@ func_ov004_021d6a9c:
     ldr r0, _LIT0
     mov r1, #0x0
     ldr r4, _LIT1
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT2
     mov r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     mov r1, #0x3f
     ldr r0, _LIT3
     sub r2, r1, #0x4f
@@ -147,11 +147,11 @@ func_ov004_021d6a9c:
     mov r0, #0x0
     mov r1, #0x5000000
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r1, _LIT10
     mov r0, #0x0
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT11
     mvn r1, #0x0
     str r1, [r0, #0xbac]
@@ -253,5 +253,5 @@ _LIT13: .word data_ov004_02209e5c
 _LIT14: .word data_02104bce
 _LIT15: .word data_02104bd0
 _LIT16: .word func_020125e8
-_LIT17: .word data_ov000_021b21c8
-_LIT18: .word data_ov000_021b2214
+_LIT17: .word func_ov006_021b21c8
+_LIT18: .word Ov023_RunNameEntryScene

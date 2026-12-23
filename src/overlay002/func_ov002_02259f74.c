@@ -16,18 +16,15 @@
  * 1-arg pass-through (function takes 1 arg, helper takes 1 arg) —
  * keeps r0 reserved for incoming arg, forces pool to r1.
  *
- * The unsigned comparison form comes from declaring f3320 as
+ * The unsigned comparison form comes from declaring `phase` as
  * `unsigned int` (movhi is unsigned higher). With signed int, mwcc
  * would emit `movgt` (signed greater-than) — wrong predicate.
  */
-struct FuncOv00202259f74PoolStruct {
-    char pad[3320];
-    unsigned int f3320;
-};
-extern struct FuncOv00202259f74PoolStruct data_ov002_022d016c;
+#include "game/ov002_duel.h"
+
 extern int func_ov002_02259f98(int x);
 
 int func_ov002_02259f74(int x) {
-    if (data_ov002_022d016c.f3320 > 3) return 0;
+    if (data_ov002_022cf16c.phase > 3) return 0;
     return func_ov002_02259f98(x);
 }

@@ -1,14 +1,11 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Ov002Self { u16 f0, f2; u16 pad:2; u16 disabled:1; u16 rest:13; };
 struct node;
 struct Node;
 struct State { char pad[0x5a8]; int action; };
-struct Row { unsigned id:13; unsigned rest:19; char pad[16]; };
-struct Table { char pad[0x30]; struct Row rows[1]; };
 extern struct State data_ov002_022ce288;
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a2[];
-extern char data_ov002_022cf1a4[];
+
 extern u16 func_ov002_0223de94(struct node *, int);
 extern int func_ov002_0223df38(struct Node *, int, int *);
 extern int func_ov002_021d63fc(struct Ov002Self *, int, int, int);
@@ -23,20 +20,18 @@ extern void func_ov002_021e2b3c();
 /* The original passes no argument; the definition only has an unused parameter. */
 extern void func_ov002_021e2c5c();
 int func_ov002_02213974(struct Ov002Self *self) {
- int packed, player, row, sideoff, rowoff, id;
+ int packed, player, row, id;
  if (self->disabled) return 0;
  packed = func_ov002_0223de94((struct node *)self, 0);
  player = packed & 0xff;
  row = (int)(u16)packed >> 8;
  row = row & 0xff;
- sideoff = (player & 1) * 0x868;
- rowoff = (short)row * 20;
- id = ((struct Table *)(data_ov002_022cf16c + sideoff))->rows[(short)row].id;
+ id = data_ov002_022cf16c.players[player & 1].slots[(short)row].card.id;
  switch (data_ov002_022ce288.action) {
  case 0x80:
   if (func_ov002_0223df38((struct Node *)self, 0, 0) &&
-      *(u16 *)(data_ov002_022cf1a2 + sideoff + rowoff) != 0 &&
-      *(u16 *)(data_ov002_022cf1a4 + sideoff + rowoff) == 0) {
+      data_ov002_022cf16c.players[player & 1].slots[(short)row].value != 0 &&
+      data_ov002_022cf16c.players[player & 1].slots[(short)row].active == 0) {
    func_ov002_021e2b3c();
    func_ov002_021d63fc(self, player, row, 1);
    func_ov002_021e2d94(player, row, 2, 1);
@@ -60,5 +55,3 @@ int func_ov002_02213974(struct Ov002Self *self) {
  }
  return 0;
 }
-
-

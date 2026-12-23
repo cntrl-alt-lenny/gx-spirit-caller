@@ -2,6 +2,9 @@
  * step and the exit. The overlay's state is defined here. It is one object:
  * func_ov004_021cab44 clears all 0x609c bytes of it with one call. */
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
 
 Ov004Scene data_ov004_0220b500 = {0};
 
@@ -93,10 +96,6 @@ extern void func_0202c1ac(void);
 extern void func_02032624(void *);
 extern int func_02034810(void);
 extern int func_020373cc(int,int,int,int);
-extern void func_0208c884(u16 *,int);
-extern void func_0208c8b0(u32);
-extern void func_0208c8cc(u32,u32,u32);
-extern void func_0208c940(void);
 extern int func_0208cc90(void);
 extern int func_0208ced4(void);
 extern int func_0208cee8(void);
@@ -104,25 +103,7 @@ extern int func_0208cefc(void);
 extern int func_0208cf20(void);
 extern int func_0208cf44(void);
 extern int func_0208cf58(void);
-extern void func_0208cfa4(int);
-extern void func_0208d030(int);
-extern void func_0208d0bc(int);
-extern void func_0208d138(int);
-extern void func_0208d1e4(int);
-extern void func_0208d6f4(int);
-extern void func_0208d7ac(int);
-extern void func_0208d8c0(int);
-extern void func_0208da2c(int);
-extern int func_0208ddec(void);
-extern int func_0208de94(void);
-extern int func_0208df0c(void);
-extern int func_0208e120(void);
-extern u16 *func_0208e1cc(void);
 extern void func_0208e2f4(u16 *,int,int);
-extern void func_0208e318(int *,int,int,int,int);
-extern void func_02094504(int,void *,int);
-extern void func_02094550(int *,int *,unsigned int);
-extern void func_020945f4(void *,int,unsigned int);
 extern void func_ov004_021c9eec(void);
 extern void func_ov004_021c9f94(void *);
 extern void func_ov004_021c9fcc(void *,int,int,int,int);
@@ -165,9 +146,9 @@ void func_ov004_021ca198(void)
             for (x = 0; x < 4; x++) {
                 u16 v;
                 if (a != 0) v = state->tiles[(a-1)*4 + y + x + 0x400]; else v = 0;
-                ((u16 *)func_0208e120() + y + x)[0x106] = v;
+                ((u16 *)G2_GetBG2ScrPtr() + y + x)[0x106] = v;
                 if (b != 0) v = state->tiles[(b-1)*4 + y + x + 0x480]; else v = 0;
-                ((u16 *)func_0208e120() + y + x)[0x116] = v;
+                ((u16 *)G2_GetBG2ScrPtr() + y + x)[0x116] = v;
             }
         }
         for (row = 0; row < 10; row++) {
@@ -175,7 +156,7 @@ void func_ov004_021ca198(void)
             for (x = 0; x < 10; x++) {
                 u16 v;
                 if (digit < 9) v = state->tiles[(digit / 3)*320 + (digit % 3)*10 + y + x]; else v = 0;
-                ((u16 *)func_0208e120() + y + x)[0x8b] = v;
+                ((u16 *)G2_GetBG2ScrPtr() + y + x)[0x8b] = v;
             }
         }
     } else {
@@ -189,9 +170,9 @@ void func_ov004_021ca198(void)
             for (x = 0; x < 4; x++) {
                 u16 v;
                 if (a != 0) v = state->tiles[(a-1)*4 + y + x]; else v = 0;
-                ((u16 *)func_0208e120() + y + x)[0x6b] = v;
+                ((u16 *)G2_GetBG2ScrPtr() + y + x)[0x6b] = v;
                 if (b != 0) v = state->tiles[(b-1)*4 + y + x + 0x200]; else v = 0;
-                ((u16 *)func_0208e120() + y + x)[0x71] = v;
+                ((u16 *)G2_GetBG2ScrPtr() + y + x)[0x71] = v;
             }
         }
     }
@@ -206,7 +187,7 @@ void func_ov004_021ca4f8(void) {
     char *text;
     char *dest;
     func_0208cf58(); func_0208cf44(); func_0208cf20(); func_0208cefc(); func_0208cee8(); func_0208ced4();
-    func_0208da2c(2); func_0208d8c0(1); func_0208d7ac(0x40); func_0208d6f4(0x20);
+    GX_SetBankForBG(2); GX_SetBankForOBJ(1); GX_SetBankForBGExtPltt(0x40); GX_SetBankForOBJExtPltt(0x20);
     REG32(0x04000000) = (REG32(0x04000000) & 0xffcfffef) | 0x200010;
     func_0201d5c0(4,2);
     func_ov004_021c9fcc(&data_ov004_0220b500.background,(int)data_ov004_02209adc,1,0x3400,0);
@@ -224,11 +205,11 @@ void func_ov004_021ca4f8(void) {
     REG16(0x0400000e)=(REG16(0x0400000e)&~3)|3;
     REG32(0x0400001c)=0;
     REG16(0x0400000e)=(REG16(0x0400000e)&0x43)|0x684;
-    func_02094504(0,(void *)func_0208ddec(),0x40);
+    MIi_CpuClearFast(0,(void *)G2_GetBG3CharPtr(),0x40);
     REG16(0x0400000c)=(REG16(0x0400000c)&~3)|3;
     REG32(0x04000018)=0;
     REG16(0x0400000c)=(REG16(0x0400000c)&0x43)|0x490;
-    func_02094504(0,(void *)func_0208de94(),0x40);
+    MIi_CpuClearFast(0,(void *)G2_GetBG2CharPtr(),0x40);
     if (self->unk40) {
         func_0201d47c(&b);
         b.resource=func_02006c0c(data_ov004_02209b24,4,0);
@@ -264,19 +245,19 @@ void func_ov004_021ca4f8(void) {
     REG16(0x0400000a)=(REG16(0x0400000a)&~3)|3;
     REG32(0x04000014)=0;
     REG16(0x0400000a)=(REG16(0x0400000a)&0x43)|0x21c;
-    func_02094504(0,(void *)func_0208df0c(),0x20);
+    MIi_CpuClearFast(0,(void *)G2_GetBG1CharPtr(),0x20);
     func_02001bc8(colors,0x3860,0x779b);
-    func_02094550((int *)colors,(int *)0x05000040,0x20);
-    func_02094550(data_020b4728,(int *)0x05000000,0x20);
+    MIi_CpuCopyFast((int *)colors,(int *)0x05000040,0x20);
+    MIi_CpuCopyFast(data_020b4728,(int *)0x05000000,0x20);
     func_02001d68(data_02104f4c.mode);
     func_02001d0c(&data_02102c90,0x20,2);
     text=func_0202c0c0(self->unk40+0x3ca);
-    dest=(char *)func_0208df0c();
-    func_02094504(0,dest+0x20,0x800);
+    dest=(char *)G2_GetBG1CharPtr();
+    MIi_CpuClearFast(0,dest+0x20,0x800);
     func_02004f58(&data_02102c90,text,dest+0x20,0x80-func_020054a4(text,0xc)/2,4,0xc);
-    func_02001e94((Dims02001e94 *)&data_02102c90,func_0208e1cc()+0x260,1,2);
+    func_02001e94((Dims02001e94 *)&data_02102c90,G2_GetBG1ScrPtr()+0x260,1,2);
     REG32(0x04000000)=(REG32(0x04000000)&~0x1f00)|0x1e00;
-    func_0208c940();
+    GX_DispOn();
     data_021040ac.lastMusic=data_021040ac.music;
     data_021040ac.music=0x27;
     func_020373cc(0x27,1,0,-1);
@@ -284,22 +265,22 @@ void func_ov004_021ca4f8(void) {
 
 int func_ov004_021cab44(void) {
     Ov004Scene *p=&data_ov004_0220b500;
-    func_020945f4(p,0,sizeof(Ov004Scene));
+    MI_CpuFill8(p,0,sizeof(Ov004Scene));
     func_02032624((void *)1);
     data_ov004_0220b500.fade = 16;
-    func_0208c884((u16 *)0x0400006c,-data_ov004_0220b500.fade);
-    func_0208c884((u16 *)0x0400106c,-data_ov004_0220b500.fade);
-    func_0208e318((int *)0x04000050,1,63,16,0);
+    GXx_SetMasterBrightness_((u16 *)0x0400006c,-data_ov004_0220b500.fade);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c,-data_ov004_0220b500.fade);
+    G2x_SetBlendAlpha_((int *)0x04000050,1,63,16,0);
     REG16(0x04001050)=0;
     REG16(0x04000304)|=0x8000;
     func_0200592c();
-    func_0208d1e4(0x1ff);
-    func_02094504(0,(void *)0x06800000,0xa4000);
+    GX_SetBankForLCDC(0x1ff);
+    MIi_CpuClearFast(0,(void *)0x06800000,0xa4000);
     func_0208cc90();
-    func_02094504(0xc0,(void *)0x07000000,0x400);
-    func_02094504(0xc0,(void *)0x07000400,0x400);
-    func_02094504(0,(void *)0x05000000,0x400);
-    func_02094504(0,(void *)0x05000400,0x400);
+    MIi_CpuClearFast(0xc0,(void *)0x07000000,0x400);
+    MIi_CpuClearFast(0xc0,(void *)0x07000400,0x400);
+    MIi_CpuClearFast(0,(void *)0x05000000,0x400);
+    MIi_CpuClearFast(0,(void *)0x05000400,0x400);
     REG32(0x04000000)&=~0x1f00;
     REG32(0x04001000)&=~0x1f00;
     REG32(0x04000000)&=~0xe000;
@@ -310,19 +291,19 @@ int func_ov004_021cab44(void) {
     func_0202adf8((int)data_ov004_0220b500.text);
     func_0202ae1c(data_02104f4c.mode);
     func_0202c070(data_02104f4c.mode);
-    func_0208c8cc(1,0,0);
-    func_0208d138(4);func_0208d0bc(8);func_0208d030(0x80);func_0208cfa4(0x100);func_0208c8b0(0);
+    GX_SetGraphicsMode(1,0,0);
+    GX_SetBankForSubBG(4);GX_SetBankForSubOBJ(8);GX_SetBankForSubBGExtPltt(0x80);GX_SetBankForSubOBJExtPltt(0x100);GXS_SetGraphicsMode(0);
     REG32(0x04001000)=(REG32(0x04001000)&0xffcfffef)|0x200010;
     func_0201d5c0(9,2);
     { u32 bits=(REG32(0x04001000)&0x1f00)>>8; REG32(0x04001000)=(REG32(0x04001000)&~0x1f00)|((bits|16)<<8); }
     func_ov004_021d8648(data_ov004_022915e8);
-    func_0208c940();
+    GX_DispOn();
     REG32(0x04001000)|=0x10000;
     func_ov004_021c9eec();
     func_0201e7e0();func_02005bfc(1);func_02005bfc(2);
     func_020092e0(data_ov004_0220b500.records);
     func_0208e2f4((u16 *)0x04001050,28,-16);
-    func_0208c884((u16 *)0x0400106c,0);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c,0);
     switch((int)func_0201d040()) { case 1: case 2:
         func_ov004_021d8798(data_ov004_022915e8,func_0202c0c0(0xe8),1);
         { int n=data_021040ac.recordIndex;
@@ -337,7 +318,7 @@ int func_ov004_021cab44(void) {
         }
         func_02008888();func_ov004_021d8cd0(data_ov004_022915e8); break;
     }
-    func_0208c884((u16 *)0x0400106c,-p->fade);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c,-p->fade);
     REG16(0x04001050)=0;
     return 1;
 }
@@ -420,9 +401,9 @@ int func_ov004_021cb060(void) {
     func_02005e20(2);
     func_02005ca0(1);
     func_02005ca0(2);
-    func_0208e318((int *)0x04000050, 1, 0x3f, 16, 0);
-    func_0208c884((unsigned short *)0x0400006c, -s->fade);
-    func_0208c884((unsigned short *)0x0400106c, -s->fade);
+    G2x_SetBlendAlpha_((int *)0x04000050, 1, 0x3f, 16, 0);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400006c, -s->fade);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400106c, -s->fade);
     return 0;
 }
 
@@ -438,8 +419,8 @@ int func_ov004_021cb290(void) {
     Deck *dst;
     func_0208e2f4((volatile u16 *)0x04000050,63,-16);
     func_0208e2f4((volatile u16 *)0x04001050,63,-16);
-    func_0208c884((u16 *)0x0400006c,0);
-    func_0208c884((u16 *)0x0400106c,0);
+    GXx_SetMasterBrightness_((u16 *)0x0400006c,0);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c,0);
     func_ov004_021c9f94(&data_ov004_0220b500.sprites);
     func_02005c60(1);
     func_02005c60(2);

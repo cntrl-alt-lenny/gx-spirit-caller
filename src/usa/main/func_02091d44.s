@@ -1,4 +1,4 @@
-; func_02091d44 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OS_InitThread — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -12,11 +12,11 @@
         .extern data_021a6548
         .extern data_027e0000
         .extern OSi_IdleThreadProc
-        .extern func_0209162c
-        .extern func_02091c3c
-        .global func_02091d44
+        .extern OS_SetSwitchThreadCallback
+        .extern OS_CreateThread
+        .global OS_InitThread
         .arm
-func_02091d44:
+OS_InitThread:
     stmdb sp!, {r4, r5, r6, lr}
     sub sp, sp, #0x8
     ldr r3, _LIT0
@@ -71,7 +71,7 @@ func_02091d44:
     strh r0, [r1]
     strh r0, [r1, #0x2]
     str r1, [r3]
-    bl func_0209162c
+    bl OS_SetSwitchThreadCallback
     mov r2, #0xc8
     str r2, [sp]
     mov ip, #0x1f
@@ -80,7 +80,7 @@ func_02091d44:
     ldr r3, _LIT14
     mov r2, #0x0
     str ip, [sp, #0x4]
-    bl func_02091c3c
+    bl OS_CreateThread
     ldr r0, _LIT12
     mov r2, #0x20
     mov r1, #0x1

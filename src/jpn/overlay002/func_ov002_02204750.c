@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 typedef struct {
     u16 id;
     u16 side:1;
@@ -14,16 +14,13 @@ typedef struct {
     u32 slot:4;
     u32 extra:18;
 } Entry;
-typedef struct { u32 value:13; u32 rest:19; } Value;
 extern int IsValue12D3Or147E(int a0);
 extern int func_ov002_021b8718(Entry *a);
-typedef struct { Value value; char pad[16]; } Card;
- typedef struct { int life; char pad[44]; Card cards[105]; char tail[4]; } Player;
-extern Player data_ov002_022cf08c[];
+
 int func_ov002_02204750(Entry *a, Entry *b) {
     if (b) {
         if (!IsValue12D3Or147E(b->id) && func_ov002_021b8718(b)) {
-            if (data_ov002_022cf08c[(a->side ^ a->flip) & 1].life > 800)
+            if (data_ov002_022cf08c.players[(a->side ^ a->flip) & 1].lifePoints > 800)
                 return 2;
         }
     } else {
@@ -35,8 +32,8 @@ int func_ov002_02204750(Entry *a, Entry *b) {
             unsigned int owner = a->owner;
 
             unsigned int slot = a->slot;
-            if (data_ov002_022cf08c[owner & 1].cards[slot].value.value) {
-                if (data_ov002_022cf08c[(a->side ^ a->flip) & 1].life > 800)
+            if (data_ov002_022cf08c.players[owner & 1].slots[slot].card.id) {
+                if (data_ov002_022cf08c.players[(a->side ^ a->flip) & 1].lifePoints > 800)
                     return 2;
             }
             return 0;
@@ -45,8 +42,3 @@ int func_ov002_02204750(Entry *a, Entry *b) {
     }
     return a->state != 3;
 }
-
-
-
-
-

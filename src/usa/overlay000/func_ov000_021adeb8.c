@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/std.h>
+
 typedef union { unsigned int word; struct { unsigned int lo:17, f_a:4, f_b:4, hi:7; } b; } bitfield_24_t;
 typedef struct { char _pad0[0x24]; bitfield_24_t f_24; } obj_t;
 typedef struct { unsigned int a,b; unsigned char _pad8[0x14]; struct { unsigned int low8:8; unsigned int:24; }; unsigned char _pad20[4]; struct { unsigned int:17; unsigned int mid4:4; unsigned int:11; }; } state_t;
@@ -12,8 +15,6 @@ extern void func_02001e74(Dims02001e94 *, unsigned short *, int, int);
 extern void func_02005358(void *, char *, int, int, int, int);
 extern int func_0201d460(int);
 extern int func_0201d4dc(int);
-extern void func_02094410(int, int, int);
-extern char *STD_CopyString(char *, const char *);
 extern void func_ov000_021ab3dc(int, int);
 extern int func_ov000_021adc44(char *, int, int);
 extern char *func_ov000_021ade0c(char *, int, char *);
@@ -43,8 +44,8 @@ void func_ov000_021adeb8(char *text, char *lines) {
 
     if (data_ov000_021c74ac.enabled) offset = *(int *)(m+0x268) + 0x100;
     else offset = 0x20;
-    func_02094410(0, func_0201d460(2), 0x800);
-    func_02094410(0, offset + func_0201d4dc(2), 0x2800);
+    MIi_CpuClearFast(0, func_0201d460(2), 0x800);
+    MIi_CpuClearFast(0, offset + func_0201d4dc(2), 0x2800);
     if (text) {
         vram = func_0201d4dc(2);
         func_02001cec((state_t *)(m+0x1e0), 0x20, 2);

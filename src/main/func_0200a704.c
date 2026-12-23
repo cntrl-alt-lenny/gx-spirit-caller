@@ -3,10 +3,11 @@
  * first snapshot differs from what was previously stored, then commit the
  * fresh snapshots back and run the deferred-task drain func_0202af40. */
 
+#include <nitro/mi.h>
+
 extern void func_0202ae1c(int flag);
 extern void func_0200a488(int *out1, int *out2);
 extern void func_0202af40(void);
-extern void Copy32(void *src, void *dst, int n);
 
 typedef struct {
     char _pad_00[0x14];

@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
 typedef struct { void *task; int f4, f8, fc; short f10; unsigned short f12, flags, f16; int f18; char tail[12]; } Desc;
 typedef struct { int f0, a[3], pad[3], b[3], f28, f2c; } Self;
@@ -8,8 +11,6 @@ extern void *func_02006c0c(void *, int, int);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Desc *o);
 extern void Task_Invoke(void *p);
-extern int OS_SPrintf(char *, const char *, ...);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 void func_ov002_022ae7b4(Self *self) {
  int i;
  void *task;
@@ -51,7 +52,7 @@ void func_ov002_022ae7b4(Self *self) {
   Task_Invoke(task);
   dest+=0x800;
  }
- func_02094550(data_020b4728,(int *)0x050006e0,0x20);
+ MIi_CpuCopyFast(data_020b4728,(int *)0x050006e0,0x20);
  for(j=0;j<2;j++) {
   task=func_02006c0c(data_ov002_022ca4c8[j],4,0);
   func_0201d47c((Obj *)&d);

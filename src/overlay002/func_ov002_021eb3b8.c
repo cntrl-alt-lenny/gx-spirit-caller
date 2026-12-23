@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short f0;
     unsigned short flag0 : 1;
@@ -10,21 +12,15 @@ typedef struct {
     unsigned int slot : 4;
     unsigned int : 18;
 } Card021c1e44;
-typedef struct { unsigned int cnt : 13; unsigned int : 19; } Bits;
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
+
 extern int func_ov002_021c1ef0(void *a0, int a1, int a2);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
 extern int func_ov002_021c8470(int a, int b);
 extern int func_ov002_021c84a8(int a, int b);
 int func_ov002_021eb3b8(Card021c1e44 *a0, int a1, int a2) {
-    int side;
-    int idx;
     if (a1 == a0->flag0) return 0;
-    side = (a1 & 1) * 0x868;
-    idx = a2 * 0x14;
-    if (((Bits *)(data_ov002_022cf16c + side + 0x30 + idx))->cnt == 0) return 0;
-    if (*(unsigned short *)(data_ov002_022cf1a4 + side + idx) == 0) return 0;
+    if (data_ov002_022cf16c.players[a1 & 1].slots[a2].card.id == 0) return 0;
+    if (data_ov002_022cf16c.players[a1 & 1].slots[a2].active == 0) return 0;
     if (func_ov002_021c1ef0(a0, a1, a2) == 0) return 0;
     if (func_ov002_021c1e44(a0, a1, a2) != 0) return 0;
     if ((unsigned short)(a0->kind + 0xfffa) <= 1) {

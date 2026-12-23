@@ -1,23 +1,22 @@
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021c97ac(int player, int kind, int index);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
-typedef struct { unsigned a:13; unsigned flag:1; unsigned b:6; unsigned f20:1; unsigned f21:1; unsigned id:8; unsigned c:2; } Flags;
-typedef struct { char pad[0x1c]; int count; char pad2[0x5b0]; Flags entry[166]; } Bank;
-extern Bank data_ov002_022cf08c[];
+
 int func_ov002_0226366c(int player) {
     int i;
     for (i = 0; i < 2; i++) {
         int j;
         int id = player ^ i;
-        Bank *bank = &data_ov002_022cf08c[id & 1];
-        for (j = bank->count - 1; j >= 0; j--) {
-            Flags *f = &bank->entry[j];
-            if (f->a == 0x16be && f->f21 == 0 && f->f20 == 0 && func_ov002_021c97ac(id, 15, j)) {
-                unsigned packed = ((unsigned)(id << 31) & 0x80000000) | 0x4f0000 | 0xa000000 | (unsigned short)f->a;
-                if (func_ov002_021e2fc4(packed, (unsigned short)(f->id * 2 + f->flag), 0))
+        Ov002Player *bank = &data_ov002_022cf08c.players[id & 1];
+        for (j = bank->removedCount - 1; j >= 0; j--) {
+            Ov002CardWord *f = &bank->removed[j];
+            if (f->id == 0x16be && f->used == 0 && f->unk20 == 0 && func_ov002_021c97ac(id, 15, j)) {
+                unsigned packed = ((unsigned)(id << 31) & 0x80000000) | 0x4f0000 | 0xa000000 | (unsigned short)f->id;
+                if (func_ov002_021e2fc4(packed, (unsigned short)(f->index * 2 + f->player), 0))
                     return 0;
             }
         }
     }
     return 1;
 }
-

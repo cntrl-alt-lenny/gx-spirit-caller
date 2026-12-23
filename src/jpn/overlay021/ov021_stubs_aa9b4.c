@@ -1,8 +1,8 @@
-/* ov021 ctor/dtor pair — referenced by __sinit_ov021_021abd50
- * (src/overlay021/sinit_ov021_021abd50.c). Both `bx lr`. */
+#include "../game/ov021_core.h"
 
-void func_ov021_021aa8d4(void) {
+/* The start-up code calls the first one and registers the second. Both do nothing. */
+void Ov021_ConstructStaffRoll(StaffRoll *roll) {
 }
 
-void func_ov021_021aa8d8(void) {
+void Ov021_DestructStaffRoll(StaffRoll *roll) {
 }

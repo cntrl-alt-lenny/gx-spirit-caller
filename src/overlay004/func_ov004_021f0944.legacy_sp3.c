@@ -17,8 +17,8 @@ void func_ov004_021f0944(UiTask *task, void *arg) {
     if (data_ov004_02293bd4->scrolled == 0) {
         return;
     }
-    line = func_0208bde0(data_ov004_02293bd0, 29);
-    y = func_0208bd88(data_ov004_02293bd0, 29) - 0x33;
+    line = FX_DivS32(data_ov004_02293bd0, 29);
+    y = FX_ModS32(data_ov004_02293bd0, 29) - 0x33;
     SetBg0Offset(0, y);
     SetBg2Offset(0, y + data_ov004_02209614[line]);
     data_ov004_02293bd4->scrolled = 0;

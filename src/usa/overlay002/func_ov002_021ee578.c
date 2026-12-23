@@ -1,45 +1,22 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
 
 struct Self {
     u16 f0;
     u16 b0 : 1;
 };
 
-struct Entry {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-    char pad[16];
-};
-struct Player {
-    char pad[0x30];
-    struct Entry cards[5];
-    char tail[0x868 - 0x30 - 100];
-};
-struct Half {
-    u16 v;
-    char pad[18];
-};
-struct HalfPlayer {
-    struct Half s[5];
-    char tail[0x868 - 100];
-};
-
-extern struct Player data_ov002_022cf08c[];
-extern struct HalfPlayer data_ov002_022cf0c2[];
-extern struct HalfPlayer data_ov002_022cf0c4[];
-
 int func_ov002_021ee578(struct Self *self, int player, int idx) {
     if (idx >= 5) {
         return 0;
     }
-    if (data_ov002_022cf08c[player & 1].cards[idx].id == 0) {
+    if (data_ov002_022cf08c.players[player & 1].slots[idx].card.id == 0) {
         return 0;
     }
     if (player == self->b0) {
         return 0;
     }
-    if (data_ov002_022cf0c4[player & 1].s[idx].v == 0) {
+    if (data_ov002_022cf08c.players[player & 1].slots[idx].active == 0) {
         return 0;
     }
-    return data_ov002_022cf0c2[player & 1].s[idx].v == 0;
+    return data_ov002_022cf08c.players[player & 1].slots[idx].value == 0;
 }

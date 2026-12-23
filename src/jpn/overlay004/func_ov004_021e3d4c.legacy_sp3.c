@@ -1,10 +1,10 @@
 #include "ov004_wifi.h"
+#include <nitro/wm_state.h>
 
 extern const u8 data_ov004_02208d9c[][4];
 extern const UiPoint data_ov004_02208d98;
 
-extern int func_0209e35c(void);
-extern int func_0209e404(void);
+extern int WM_GetLinkLevel(void);
 
 #define REG_IME (*(volatile u16 *)0x04000208)
 
@@ -32,8 +32,8 @@ void func_ov004_021e3d4c(UiTask *task, void *arg) {
     int level = 0;
     u16 irq = DisableIrq();
 
-    if (func_0209e404() != 0x8000) {
-        level = func_0209e35c();
+    if (WM_GetAllowedChannel() != 0x8000) {
+        level = WM_GetLinkLevel();
     }
     RestoreIrq(irq);
 

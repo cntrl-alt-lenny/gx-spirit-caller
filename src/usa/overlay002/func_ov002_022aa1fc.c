@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { union { u32 attr; struct { u32 y:8, rs:2, mode:2, rest:20; } bits; }; u16 tile; u16 pad; } Sprite;
@@ -6,7 +8,6 @@ extern struct { int pad; unsigned pad0:3; unsigned mode:2; } data_02104e6c;
 extern int data_ov002_022cd65c[];
 extern char data_ov002_022d0e4c[];
 extern char data_ov002_022d0eb8[];
-extern int func_0207ef74(void *, const void *, int);
 extern int func_ov002_021ca618(int idx);
 void func_ov002_022aa1fc(void) {
     int digits[4];
@@ -44,7 +45,7 @@ void func_ov002_022aa1fc(void) {
         if (digits[i] >= 0) {
             s.tile = (s.tile & ~0x3ff) | ((digits[i] * 128 + 0x8980) / 128);
             s.attr = ((unsigned)((x + ((i >= 2 ? 1 : 0) << 1)) << 23) >> 7) | ((s.attr & 0xfe00ff00) | (y & 0xff));
-            func_0207ef74(data_ov002_022d0eb8, &s, 1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &s, 1);
         }
         x += 5;
     }
@@ -71,7 +72,7 @@ void func_ov002_022aa1fc(void) {
         if (digits[i] >= 0) {
             s.tile = (s.tile & ~0x3ff) | ((digits[i] * 128 + 0x8980) / 128);
             s.attr = ((unsigned)((x + ((i >= 2 ? 1 : 0) << 1)) << 23) >> 7) | ((s.attr & 0xfe00ff00) | (y & 0xff));
-            func_0207ef74(data_ov002_022d0eb8, &s, 1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &s, 1);
         }
         x += 5;
     }
@@ -79,6 +80,6 @@ void func_ov002_022aa1fc(void) {
     s.attr = (s.attr & 0xfe00ff00) | (ybase & 0xff) | ((unsigned)(xbase << 23) >> 7);
     s.attr = ((s.attr & 0x3fff3fff) | 0x80000000) & ~0xc00;
     s.tile = (s.tile & ~0xf000) | 0xc000;
-    func_0207ef74(data_ov002_022d0eb8, &s, 1);
+    NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &s, 1);
 }
 

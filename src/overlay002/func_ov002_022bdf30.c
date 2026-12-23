@@ -1,4 +1,5 @@
-extern int Fill32(int val, void *dst, int size);
+#include <nitro/mi.h>
+
 extern int func_ov002_022bdfb4(void *a, void *b);
 extern int func_020059b0(void *buf, char *base, unsigned short val, int size, int (*fn)(void *, void *));
 extern int data_020c7ac0;

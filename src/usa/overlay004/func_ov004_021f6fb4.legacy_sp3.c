@@ -6,7 +6,7 @@ void func_ov004_021f6fb4(const u16 *src, int x, int len, int rows)
     int i;
 
     for (i = 0; i < rows; i++) {
-        func_020943b0(src, dst, len * 2);
+        MIi_CpuCopy16(src, dst, len * 2);
         src += 0x20;
         dst += 0x40;
     }

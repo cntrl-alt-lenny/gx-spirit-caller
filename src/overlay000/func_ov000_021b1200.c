@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 struct Settings {
     unsigned int pad;
     unsigned mode:3;
@@ -15,7 +17,6 @@ extern unsigned char data_ov000_021c7c8c[0x1f8c];
 extern unsigned char data_ov000_021c7c50[];
 extern unsigned char data_ov000_021c7c44[];
 
-extern void Fill32(unsigned int value, void *dest, unsigned int size);
 extern void func_ov000_021b3230(unsigned int mode);
 extern int func_ov000_021b2220(void);
 extern int func_0202adf8(int a0);

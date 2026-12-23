@@ -1,9 +1,10 @@
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 extern unsigned char *data_021a98fc;
 extern u8 data_021026e0;
-extern void func_020945f4(void *, int, unsigned int);
 extern void func_02094688(const void *, void *, unsigned int);
 extern void *func_020a5c80(void *, void *);
 extern int func_020a2cbc(int a, int b, int c);
@@ -17,7 +18,7 @@ int func_020a0f38(int unused0) {
     u8 current;
     unsigned char *base;
     void *dest;
-    func_020945f4(counts, 0, 16);
+    MI_CpuFill8(counts, 0, 16);
     base = data_021a98fc;
     for (i = 1; i <= 15; i++) {
         if (*(int *)(base + 0x14e8 + (i-1)*4) == 5)

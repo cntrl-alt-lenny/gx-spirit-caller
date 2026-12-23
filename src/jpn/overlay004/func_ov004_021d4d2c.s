@@ -26,7 +26,7 @@
         .extern func_02033cec
         .extern func_02033d28
         .extern OS_SPrintf
-        .extern func_020aae1c
+        .extern strcat
         .extern func_ov004_021cddf0
         .extern func_ov004_021d3e64
         .extern func_ov004_021d86ac
@@ -107,26 +107,26 @@ func_ov004_021d4d2c:
     add r0, sp, #0x0
     bne .L_144
     ldr r1, _LIT13
-    bl func_020aae1c
+    bl strcat
     ldr r0, _LIT6
     ldr r1, _LIT14
     ldr r2, [r0, #0x34]
     add r0, sp, #0x0
     ldr r1, [r1, r2, lsl #0x2]
-    bl func_020aae1c
+    bl strcat
     b .L_170
 .L_144:
     ldr r1, _LIT15
-    bl func_020aae1c
+    bl strcat
     ldr r0, _LIT6
     ldr r1, _LIT14
     ldr r2, [r0, #0x34]
     add r0, sp, #0x0
     ldr r1, [r1, r2, lsl #0x2]
-    bl func_020aae1c
+    bl strcat
     ldr r1, _LIT16
     add r0, sp, #0x0
-    bl func_020aae1c
+    bl strcat
 .L_170:
     add r0, r4, #0x3000
     ldr r0, [r0, #0xca0]
@@ -134,7 +134,7 @@ func_ov004_021d4d2c:
     bne .L_18c
     ldr r1, _LIT17
     add r0, sp, #0x0
-    bl func_020aae1c
+    bl strcat
 .L_18c:
     bl func_02032638
     add r2, sp, #0x0

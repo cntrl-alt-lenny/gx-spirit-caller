@@ -1,14 +1,13 @@
-/* func_ov002_022b3434: Checks obj->field_4 != 0, and if so also obj->field_c != 0 -- the result is left as a raw value/condition-code in r0, not a clean 0/1 C boolean, so this ships as asm.
- * Ships as asm -- verbatim transcription of the original
- * instructions; the exact register/branch shape isn't reliably
- * reachable from natural C without risking a mismatch.
- */
+/* func_ov002_022b3434: does nothing. The original still makes both tests, without using the result;
+ * what they guarded is not in this build. func_ov002_022b303c also passes unkc, which is not used. */
+typedef struct {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkc;
+} Display;
 
-asm void func_ov002_022b3434(int unused0, int unused1) {
-    nofralloc
-    ldr r1, [r0, #0x4]
-    cmp r1, #0x0
-    ldrne r0, [r0, #0xc]
-    cmpne r0, #0x0
-    bx lr
+void func_ov002_022b3434(Display *display, int unused) {
+    if (display->unk4 == 0) return;
+    if (display->unkc == 0) return;
 }

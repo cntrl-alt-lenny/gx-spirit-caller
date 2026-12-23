@@ -7,7 +7,7 @@
         .extern data_02104e3c
         .extern func_020067dc
         .extern func_020069d8
-        .extern func_02092784
+        .extern DC_StoreAll
         .extern FS_UnloadOverlay
         .global func_02006a1c
         .arm
@@ -50,7 +50,7 @@ func_02006a1c:
     movne r0, #0x0
     orr r7, r7, r0
 .L_8c:
-    bl func_02092784
+    bl DC_StoreAll
     cmp r7, #0x0
     ldmneia sp!, {r3, r4, r5, r6, r7, pc}
     ldr r0, [r4, #0x10]

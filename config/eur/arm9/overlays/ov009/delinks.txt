@@ -8,7 +8,7 @@
 src/overlay009/ov009_stubs_aa4a0.c:
     complete
     .text start:0x021aa4a0 end:0x021aa4a8
-src/overlay009/func_ov009_021aa4a8.c:
+src/overlay009/Ov009_OpenDialog.c:
     complete
     .text start:0x021aa4a8 end:0x021aa59c
 
@@ -22,16 +22,16 @@ src/overlay009/func_ov009_021aa4a8.c:
 
 
 
-src/overlay009/func_ov009_021aa59c.c:
+src/overlay009/Ov009_CloseDialog.c:
     complete
     .text start:0x021aa59c end:0x021aa5d8
-src/overlay009/func_ov009_021aa5d8.c:
+src/overlay009/Ov009_UpdateDialog.c:
     complete
     .text start:0x021aa5d8 end:0x021aaaec
-src/overlay009/func_ov009_021aaaec.c:
+src/overlay009/Ov009_DrawDialogCursor.c:
     complete
     .text start:0x021aaaec end:0x021aacc4
-src/overlay009/func_ov009_021aacc4.c:
+src/overlay009/Ov009_LayOutDialog.c:
     complete
     .text start:0x021aacc4 end:0x021ab1b4
 src/overlay009/ov009_stubs_ab1b4.c:
@@ -48,10 +48,10 @@ src/overlay009/ov009_stubs_ab1b4.c:
 
 
 
-src/overlay009/func_ov009_021ab1bc.c:
+src/overlay009/Ov009_InitDisplay.c:
     complete
     .text start:0x021ab1bc end:0x021ab324
-src/overlay009/ov009_021ab324.c:
+src/overlay009/Ov009_EndDisplay.c:
     complete
     .text start:0x021ab324 end:0x021ab32c
 
@@ -65,14 +65,14 @@ src/overlay009/ov009_021ab324.c:
 
 
 
-src/overlay009/func_ov009_021ab32c.c:
+src/overlay009/Ov009_UpdateDisplay.c:
     complete
     .text start:0x021ab32c end:0x021ab374
 
-src/overlay009/func_ov009_021ab374.c:
+src/overlay009/Ov009_DrawDisplay.c:
     complete
     .text start:0x021ab374 end:0x021ab74c
-src/overlay009/func_ov009_021ab74c.c:
+src/overlay009/Ov009_SetDisplayCard.c:
     complete
     .text start:0x021ab74c end:0x021ab7b4
 
@@ -80,7 +80,7 @@ src/overlay009/func_ov009_021ab7b4.c:
     complete
     .text start:0x021ab7b4 end:0x021ab838
 
-src/overlay009/ov009_021ab838.c:
+src/overlay009/Ov009_GetDisplayCard.c:
     complete
     .text start:0x021ab838 end:0x021ab840
 
@@ -108,71 +108,71 @@ src/overlay009/ov009_stubs_ab840.c:
 
 
 
-src/overlay009/func_ov009_021ab848.c:
+src/overlay009/Ov009_InitKeypad.c:
     complete
     .text start:0x021ab848 end:0x021ab8c8
 
 
-src/overlay009/func_ov009_021ab8c8.c:
+src/overlay009/Ov009_EndKeypad.c:
     complete
     .text start:0x021ab8c8 end:0x021ab910
 
-src/overlay009/func_ov009_021ab910.c:
+src/overlay009/Ov009_UpdateKeypad.c:
     complete
     .text start:0x021ab910 end:0x021ab9f8
-src/overlay009/func_ov009_021ab9f8.c:
+src/overlay009/Ov009_DrawKeypad.c:
     complete
     .text start:0x021ab9f8 end:0x021ac214
-src/overlay009/func_ov009_021ac214.c:
+src/overlay009/Ov009_LoadKeypadGraphics.c:
     complete
     .text start:0x021ac214 end:0x021ac458
-src/overlay009/func_ov009_021ac458.c:
+src/overlay009/Ov009_IsButtonTouched.c:
     complete
     .text start:0x021ac458 end:0x021ac4d0
 
-src/overlay009/func_ov009_021ac4d0.c:
+src/overlay009/Ov009_RunKeypad.c:
     complete
     .text start:0x021ac4d0 end:0x021ace60
-src/overlay009/func_ov009_021ace60.c:
+src/overlay009/Ov009_FindTouchedKey.c:
     complete
     .text start:0x021ace60 end:0x021acf1c
-src/overlay009/func_ov009_021acf1c.c:
+src/overlay009/Ov009_GetKeyCode.c:
     complete
     .text start:0x021acf1c end:0x021acff8
-src/overlay009/func_ov009_021acff8.c:
+src/overlay009/Ov009_CheckPassword.c:
     complete
     .text start:0x021acff8 end:0x021ad1bc
-src/overlay009/func_ov009_021ad1bc.c:
+src/overlay009/Ov009_IsCardAvailable.c:
     complete
     .text start:0x021ad1bc end:0x021ad204
 
-src/overlay009/ov009_021ad204.c:
+src/overlay009/Ov009_GetCardPrice.c:
     complete
     .text start:0x021ad204 end:0x021ad214
 
-src/overlay009/func_ov009_021ad214.c:
+src/overlay009/Ov009_PulseColours.c:
     complete
     .text start:0x021ad214 end:0x021ad32c
-src/overlay009/func_ov009_021ad32c.c:
+src/overlay009/Ov009_InitPassword.c:
     complete
     .text start:0x021ad32c end:0x021ad6bc
-src/overlay009/func_ov009_021ad6bc.c:
+src/overlay009/Ov009_RunPassword.c:
     complete
     .text start:0x021ad6bc end:0x021ad73c
 
-src/overlay009/func_ov009_021ad73c.c:
+src/overlay009/Ov009_FinishPassword.c:
     complete
     .text start:0x021ad73c end:0x021ad7d4
 
-src/overlay009/func_ov009_021ad7d4.c:
+src/overlay009/Ov009_RunPasswordScene.c:
     complete
     .text start:0x021ad7d4 end:0x021ad82c
 
-src/overlay009/data/data_ov009_021ad82c.c:
+src/overlay009/data/gOv009_CursorTiles.c:
     complete
     .rodata start:0x021ad82c end:0x021ad83c
 
-src/overlay009/data/data_ov009_021ad84c.c:
+src/overlay009/data/gOv009_CursorColours.c:
     complete
     .rodata start:0x021ad84c end:0x021ad858
 
@@ -218,34 +218,34 @@ src/overlay009/sinit_ov009_021ad8c0.c:
 
 
 
-src/overlay009/data/data_ov009_021ada18.c:
+src/overlay009/data/gOv009_Buttons.c:
     complete
     .data start:0x021ada18 end:0x021ada1c
-src/overlay009/data/data_ov009_021ada90.c:
+src/overlay009/data/gOv009_LeftButton.c:
     complete
     .data start:0x021ada90 end:0x021ada9c
 
-src/overlay009/data/data_ov009_021ada9c.c:
+src/overlay009/data/gOv009_RightButton.c:
     complete
     .data start:0x021ada9c end:0x021adaa8
 
-src/overlay009/data/data_ov009_021adaa8.c:
+src/overlay009/data/gOv009_OkButton.c:
     complete
     .data start:0x021adaa8 end:0x021adab4
 
-src/overlay009/data/data_ov009_021adab4.c:
+src/overlay009/data/gOv009_EraseAllButton.c:
     complete
     .data start:0x021adab4 end:0x021adac0
 
-src/overlay009/data/data_ov009_021adac0.c:
+src/overlay009/data/gOv009_BackButton.c:
     complete
     .data start:0x021adac0 end:0x021adacc
 
-src/overlay009/data/data_ov009_021adacc.c:
+src/overlay009/data/gOv009_PageButton.c:
     complete
     .data start:0x021adacc end:0x021adad8
 
-src/overlay009/data/data_ov009_021adad8.c:
+src/overlay009/data/gOv009_MoneyIcon.c:
     complete
     .data start:0x021adad8 end:0x021adae4
 
@@ -253,7 +253,7 @@ src/overlay009/bss/data_ov009_bss.s:
     complete
     .bss start:0x021adbc0 end:0x021adc00
 
-src/overlay009/data_ov009_021adc00.c:
+src/overlay009/gOv009_Display.c:
     complete
     .bss start:0x021adc00 end:0x021adc48
 
@@ -261,11 +261,11 @@ src/overlay009/bss/data_ov009_bss_3.s:
     complete
     .bss start:0x021adc48 end:0x021adc54
 
-src/overlay009/data_ov009_021adc54.c:
+src/overlay009/gOv009_Keypad.c:
     complete
     .bss start:0x021adc54 end:0x021adc94
 
-src/overlay009/data_ov009_021adc94.c:
+src/overlay009/gOv009_Password.c:
     complete
     .bss start:0x021adc94 end:0x021adc9c
 

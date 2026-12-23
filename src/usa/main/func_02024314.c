@@ -17,7 +17,7 @@ typedef struct {
 
 extern Big data_020be648;
 extern Small data_020be630;
-extern void func_0208bf64(short *a, short *b);
+extern void VEC_Fx16Normalize(short *a, short *b);
 
 int func_02024314(Obj *o) {
     Big big = data_020be648;
@@ -30,7 +30,7 @@ int func_02024314(Obj *o) {
     arg = src;
     dst = o->v;
     for (i = 0; i < 4; i++) {
-        func_0208bf64(arg, src);
+        VEC_Fx16Normalize(arg, src);
         *(Tri *)dst = *(Tri *)src;
         dst[3] = small.v[i];
         src += 3;

@@ -1,18 +1,14 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 typedef struct { u16 id; u16 side:1, zone:5, tag:6, mode:2, flip:1, rest:1; u16 unused:6, key:9, spare:1; } Card;
 typedef struct { int pad; int side; } Context;
-typedef struct { char pad[0xcec]; int side; char pad2[8]; int state; char pad3[0x84]; int message; } State;
 typedef struct { char pad[0x5d4]; u32 count; char pad2[4]; unsigned char tags[32]; } List;
 typedef struct { u32 index:9, rest:23; } Value;
-typedef struct { u16 id:13, rest:3; u16 pad; } Entry;
-typedef struct { int value; char pad[0x864]; } Player;
 extern Context data_ov002_022cd65c;
-extern State data_ov002_022d008c;
+
 extern List data_ov002_022ce1a8;
 extern Value data_ov002_022ce7a4[];
-extern Entry data_ov002_022d0170[];
-extern Player data_ov002_022cf098[];
+
 extern unsigned int func_0202b824(int id);
 extern unsigned int func_0202b86c(int id);
 extern int func_0202e1e0(int x);
@@ -53,7 +49,7 @@ int func_ov002_021fc948(Card *self) {
         if((u16)(pair>>16)) { if(func_ov002_021b3e2c((unsigned char)pair,(unsigned char)((u16)pair>>8),0x1944) == 0) { } else FAIL }
         else { if(func_ov002_021b3dec((unsigned char)pair,(unsigned char)((u16)pair>>8),0x1944)) FAIL }
     }
-    if(func_ov002_021b3ef8(data_ov002_022d008c.side,11,0x15ff,self->key)) FAIL
+    if(func_ov002_021b3ef8(data_ov002_022cf08c.turnPlayer,11,0x15ff,self->key)) FAIL
     if(func_0202f994(self->id)==1) { if(func_ov002_021baf88(0x148e)) FAIL }
     if(func_ov002_021bb338(0x168a)) { if(func_ov002_021f3ab0((u16 *)self)) FAIL }
     if(!func_0202e1e0(self->id) || (self->zone >= 5 && self->zone <= 10)) {
@@ -62,13 +58,13 @@ int func_ov002_021fc948(Card *self) {
     } else { if(func_ov002_021b3ef8(side,11,0x1679,1)) FAIL }
     if(self->mode==0 || self->mode==3) {
         flags=func_ov002_021b77d8(self->id);
-        if(data_ov002_022d008c.state) {
+        if(data_ov002_022cf08c.phase) {
             if(flags&1) { if(func_ov002_021bad9c(1-side,0x178b,-1)) FAIL }
             if(flags&2) { if(func_ov002_021bad9c(side,0x178b,-1) == 0) { } else FAIL }
         } else {
-            if(func_ov002_021b3ffc(data_ov002_022d008c.side,11,0x1885,0)) {
-                if(flags&1) { if(side==data_ov002_022d008c.side) FAIL }
-                if(flags&2) { if(side!=data_ov002_022d008c.side) FAIL }
+            if(func_ov002_021b3ffc(data_ov002_022cf08c.turnPlayer,11,0x1885,0)) {
+                if(flags&1) { if(side==data_ov002_022cf08c.turnPlayer) FAIL }
+                if(flags&2) { if(side!=data_ov002_022cf08c.turnPlayer) FAIL }
             }
         }
     }
@@ -104,7 +100,7 @@ int func_ov002_021fc948(Card *self) {
     if(self->mode==0 && func_0202b824(self->id)==22) {
         if(func_ov002_021b2fcc(self->side,self->zone,0x1390)) FAIL
         if(func_ov002_021b3dec(self->side,11,0x13bd)) FAIL
-        if(data_ov002_022cf098[(1-self->side)&1].value==0) {
+        if(data_ov002_022cf08c.players[(1-self->side)&1].handCount==0) {
             if(func_ov002_021bad9c(1-self->side,0x1910,-1)) FAIL
         }
         if(func_0202b86c(self->id)==5) { if(func_ov002_021bad9c(1-self->side,0x1722,-1)) FAIL }
@@ -113,13 +109,13 @@ int func_ov002_021fc948(Card *self) {
     if(self->mode==0 && func_0202b824(self->id)==23) {
         for(i=0;i<data_ov002_022ce1a8.count;i++) {
             if(data_ov002_022ce1a8.tags[i]==6) {
-                switch(data_ov002_022d0170[data_ov002_022ce7a4[i].index].id) {
+                switch(data_ov002_022cf08c.records[data_ov002_022ce7a4[i].index].id) {
                 case 0x182f: case 0x1830: case 0x1831: case 0x1832: FAIL
                 }
             }
         }
         if(func_ov002_021b3dec(0,11,0x188e)) FAIL
-        if(data_ov002_022d008c.state==3) {
+        if(data_ov002_022cf08c.phase==3) {
             if(func_ov002_021bad9c(1-self->side,0x1833,-1)) FAIL
             if(func_ov002_021bad9c(1-self->side,0x1834,-1)) FAIL
             if(func_ov002_021b3dec(0,11,0x19bb)) FAIL
@@ -132,13 +128,6 @@ int func_ov002_021fc948(Card *self) {
     }
     return 0;
 reject:
-    if(side == data_ov002_022cd65c.side) data_ov002_022d008c.message = 20;
+    if(side == data_ov002_022cd65c.side) data_ov002_022cf08c.unk1d80 = 20;
     return 1;
 }
-
-
-
-
-
-
-

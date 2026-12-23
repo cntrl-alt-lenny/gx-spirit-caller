@@ -12,7 +12,7 @@
  * precedents.
  */
 
-extern void func_02094410(int arg0, void *arg1, int arg2);
+extern void MIi_CpuClearFast(int arg0, void *arg1, int arg2);
 extern void func_02005be0(int arg0);
 extern void func_02005ec4(void);
 extern void func_02001a14(int arg0);
@@ -69,7 +69,7 @@ int func_ov008_021aa86c(void) {
     if (data_02103fcc.fb70 == 0) {
         unsigned short f38;
 
-        func_02094410(0, data_ov008_021b2660_alias, 0x640);
+        MIi_CpuClearFast(0, data_ov008_021b2660_alias, 0x640);
         f38 = (unsigned short)data_02103fcc.f38;
         data_ov008_021b2660.f8 = (int)f38;
         func_02005be0(3);

@@ -1,9 +1,8 @@
+#include "../game/ov002_duel.h"
+
 struct self_t { unsigned short id; unsigned short b0:1; unsigned short rest:15; unsigned short f4; unsigned short f6; };
-struct Bits { unsigned int val:13; unsigned int rest:19; };
 struct Event { unsigned int pad:9; unsigned int player:1; unsigned int idx:4; unsigned int flag:1; unsigned int blocked:1; unsigned int other:1; unsigned int rest:15; };
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
-extern char data_ov002_022cf0c2[];
+
 extern char data_ov002_022ce1a8[];
 extern struct Event data_ov002_022ce7a4[];
 extern int func_ov002_021c1e10(struct self_t *self, int player, int idx);
@@ -11,18 +10,15 @@ extern int func_ov002_021f08f8(struct self_t *self, int player, int idx);
 typedef int (*Callback02257888)(struct self_t *self, int player, int idx);
 extern int func_ov002_022577a0(void *self, Callback02257888 fn, int target);
 int func_ov002_021f21f8(struct self_t *self, int player, int idx) {
-    int off, off2;
     unsigned int i;
     unsigned char *p;
     struct Event *event;
     unsigned int count;
     if (((unsigned int)self->f6 << 16 >> 24) == 0) {
-        off = (player & 1) * 0x868;
-        off2 = idx * 20;
-        if (((struct Bits *)(data_ov002_022cf08c + off + 0x30 + off2))->val == 0) return 0;
+        if (data_ov002_022cf08c.players[player & 1].slots[idx].card.id == 0) return 0;
         if (idx >= 5) return 0;
-        if (*(unsigned short *)(data_ov002_022cf0c4 + off + off2) != 0) return 0;
-        if (*(unsigned short *)(data_ov002_022cf0c2 + off + off2) == 0) return 0;
+        if (data_ov002_022cf08c.players[player & 1].slots[idx].active != 0) return 0;
+        if (data_ov002_022cf08c.players[player & 1].slots[idx].value == 0) return 0;
         if (func_ov002_021c1e10(self, player, idx) == 0) return 0;
         p = (unsigned char *)data_ov002_022ce1a8;
         i = 0;
@@ -47,9 +43,3 @@ int func_ov002_021f21f8(struct self_t *self, int player, int idx) {
     }
     return 0;
 }
-
-
-
-
-
-

@@ -1,3 +1,6 @@
+#include <nitro/os_irq.h>
+#include <nitro/os_sync.h>
+
 typedef struct Node {
     struct Node *next;
     unsigned int active : 1;
@@ -16,12 +19,8 @@ typedef struct {
 } Context;
 extern Context *data_021a9840;
 /* The IRQ primitive returns the old mask in r0 despite its assembly C wrapper. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int unused0);
 extern int func_020a5784(void);
 extern void func_02093b08(void);
-extern int func_0209172c(void *p);
-extern void func_020918f0(ctx_020919d8_t *ctx);
 
 void func_020a55c8(Node *node, int value, void *arg, unsigned int priority) {
     Context *ctx = data_021a9840;
@@ -32,7 +31,7 @@ void func_020a55c8(Node *node, int value, void *arg, unsigned int priority) {
     if (!func_020a5784()) func_02093b08();
     if (node->active) func_02093b08();
     if (priority > 31) {
-        current = func_0209172c(ctx);
+        current = OS_GetThreadPriority(ctx);
         if (priority == 32) priority = current ? current - 1 : 0;
         else if (priority == 33) priority = current < 31 ? current + 1 : 31;
         else if (priority == 34) priority = current;
@@ -46,7 +45,7 @@ void func_020a55c8(Node *node, int value, void *arg, unsigned int priority) {
     if (ctx->head == 0) {
         if (node == &ctx->sentinel) data_021a9840 = 0;
         ctx->head = node;
-        func_020918f0((ctx_020919d8_t *)ctx);
+        OS_WakeupThreadDirect((ctx_020919d8_t *)ctx);
     } else {
         cur = ctx->head;
         if (node == &ctx->sentinel) {

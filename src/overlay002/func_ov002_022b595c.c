@@ -1,3 +1,8 @@
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+#include <runtime/string.h>
+#include <runtime/string_compare.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { u16 a:1, b:5, c:8, d:1, e:1; } Packed;
@@ -40,7 +45,6 @@ extern ObjA16 data_ov002_022d11bc;
 extern Board data_ov002_022d1410;
 extern Slot_ov002_022bdb88 data_ov002_022d28fc[];
 /* Copy32 uses r0, r1 and r2 for source, destination and byte count. */
-extern void Copy32(const void *,void *,int);
 extern void func_020212cc(void *);
 extern int func_020215d8(void *p);
 extern int func_02021660(Obj *o,int key,int idx);
@@ -54,9 +58,6 @@ extern void *func_0202c9b0(void);
 extern int func_0202e310(int unused0);
 extern int func_02036590(unsigned int id,int arg);
 extern int func_02037dc0(int modeArg,int arg1,int arg2);
-extern int func_020a978c(char *,const char *,...);
-extern char *func_020aadf8(char *dst,const char *src);
-extern int func_020aaf40(const unsigned char *,const unsigned char *);
 extern char *func_ov002_0229da60(struct F0229da60 *,int);
 extern int func_ov002_022a1784(ObjA16 *s);
 extern void *func_ov002_022a6324(char *base,int idx,int type,int sub);
@@ -226,8 +227,8 @@ void func_ov002_022b595c(State *self) {
                         packed.a=(u16)a; packed.b=(u16)b; packed.c=0; packed.d=0; packed.e=0;
                         self->current[i]=packed;
                         /* self->effects[i+3].name; the member form does not match. */
-                        func_020a978c((char *)self->effects+(offset+120),data_ov002_022ccfd8,c->id);
-                        func_020a978c(self->effects[2].name,data_ov002_022ccfec);
+                        sprintf((char *)self->effects+(offset+120),data_ov002_022ccfd8,c->id);
+                        sprintf(self->effects[2].name,data_ov002_022ccfec);
                         self->d44=1;
                         break;
                     }
@@ -335,7 +336,7 @@ void func_ov002_022b595c(State *self) {
             flags|=1;
             j=c->faceUp?c->id:0;
             if(prev&256) {item->id=j;prev&=~256;}
-            else if(j!=item->id) {func_020a978c(item->name,data_ov002_022cd000,j);flags|=256;}
+            else if(j!=item->id) {sprintf(item->name,data_ov002_022cd000,j);flags|=256;}
             func_ov002_022b867c((char *)self,owner,11,n+start,&tmp);
             if(self->state==21 && self->ce0==owner) {
                 int y=tmp.y+(-64*self->cdc)/256;
@@ -382,7 +383,7 @@ void func_ov002_022b595c(State *self) {
                 flags|=1;if(c->rotated) flags|=16;
                 j=c->faceUp?c->id:0;
                 if(prev&256) {item->id=j;prev&=~256;}
-                else if(j!=item->id) {func_020a978c(item->name,data_ov002_022cd000,j);flags|=256;}
+                else if(j!=item->id) {sprintf(item->name,data_ov002_022cd000,j);flags|=256;}
                 if(!(item->flags&512) || (u32)(i-12)<=3) {
                     func_ov002_022b867c((char *)self,owner,i,0,&tmp);
                     SET(handle,3,tmp.x);SET(handle,4,tmp.y);SET(handle,5,tmp.z);
@@ -469,7 +470,7 @@ void func_ov002_022b595c(State *self) {
                 prev&=~256;
                 self->ids[slot]=self->pending[slot];
             } else if(j!=self->ids[slot]) {
-                func_020a978c(item->name,data_ov002_022ccfd8,j);
+                sprintf(item->name,data_ov002_022ccfd8,j);
                 self->pending[slot]=j;flags|=256;
             }
             j=self->state;
@@ -508,8 +509,8 @@ void func_ov002_022b595c(State *self) {
                 else if(func_0202224c(1)&2) statResult=-1;
                 else statResult=func_ov002_022b88c4((Context *)self,c->id,!c->rotated,owner==(data_ov002_022cd73c.player^1),item->name,owner,i);
                 if(statResult>=0) {
-                    if(func_020aaf40((unsigned char *)item,(unsigned char *)self->names+slot*32)) {
-                        flags|=256;func_020aadf8((char *)self->names+slot*32,item->name);
+                    if(strcmp((unsigned char *)item,(unsigned char *)self->names+slot*32)) {
+                        flags|=256;strcpy((char *)self->names+slot*32,item->name);
                     }
                     flags|=4096;
                     if(statResult&256) flags|=(statResult&255)==0?8192:16384;

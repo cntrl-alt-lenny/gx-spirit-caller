@@ -1,23 +1,23 @@
-/* func_02036010: 3-call sandwich. Calls func_020954b4() to get
- * a saved value, then func_02095584(1) (intermediate), then
- * func_020954f4(saved). Returns last call's result.
+/* func_02036010: 3-call sandwich. Calls SND_GetCurrentCommandTag() to get
+ * a saved value, then SND_FlushCommand(1) (intermediate), then
+ * SND_WaitForCommandProc(saved). Returns last call's result.
  *
  *     stmdb sp!, {r4, lr}
- *     bl    func_020954b4
+ *     bl    SND_GetCurrentCommandTag
  *     mov   r4, r0
  *     mov   r0, #0x1
- *     bl    func_02095584
+ *     bl    SND_FlushCommand
  *     mov   r0, r4
- *     bl    func_020954f4
+ *     bl    SND_WaitForCommandProc
  *     ldmia sp!, {r4, pc}
  */
 
-extern int func_020954b4(void);
-extern int func_02095584(int x);
-extern int func_020954f4(int x);
+extern int SND_GetCurrentCommandTag(void);
+extern int SND_FlushCommand(int x);
+extern int SND_WaitForCommandProc(int x);
 
 int func_02036010(void) {
-    int saved = func_020954b4();
-    func_02095584(1);
-    return func_020954f4(saved);
+    int saved = SND_GetCurrentCommandTag();
+    SND_FlushCommand(1);
+    return SND_WaitForCommandProc(saved);
 }

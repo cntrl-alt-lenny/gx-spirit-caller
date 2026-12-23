@@ -1,6 +1,5 @@
-struct Ov002Slot { unsigned int id : 13; unsigned int rest : 19; };
-extern char data_ov002_022cf08c[];
-extern unsigned int data_ov002_022cf09c[];
+#include "../game/ov002_duel.h"
+
 extern int func_0202e1e0(int x);
 extern int func_0202eee4(int a0);
 extern unsigned int func_0202b854(int id);
@@ -9,10 +8,10 @@ extern void func_ov002_02253370(int player, int kind, int idx);
 void func_ov002_02250458(int player) {
     int b0 = player & 1;
     unsigned int idx = 0;
-    unsigned int cnt = *(unsigned int *)((char *)data_ov002_022cf09c + b0 * 0x868);
+    unsigned int cnt = data_ov002_022cf08c.players[b0].deckCount;
     if (cnt > idx) {
-        struct Ov002Slot *row = (struct Ov002Slot *)(data_ov002_022cf08c + b0 * 0x868 + 0x260);
-        char *base = data_ov002_022cf08c + b0 * 0x868;
+        Ov002CardWord *row = data_ov002_022cf08c.players[b0].deck;
+        Ov002Player *base = &data_ov002_022cf08c.players[b0];
         do {
             int id = row->id;
             if (func_0202e1e0(id) != 0 && func_0202eee4(id) != 0 && (int)func_0202b854(id) <= 4) {
@@ -20,6 +19,6 @@ void func_ov002_02250458(int player) {
             }
             idx++;
             row++;
-        } while (idx < *(unsigned int *)(base + 0x10));
+        } while (idx < base->deckCount);
     }
 }

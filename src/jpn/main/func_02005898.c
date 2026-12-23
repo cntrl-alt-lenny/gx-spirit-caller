@@ -13,12 +13,13 @@
  * distinct data struct (not OSi_IrqCheckBuf from #178).
  */
 
-extern unsigned int func_02090574(unsigned int value);
+#include <nitro/os_irq.h>
+
 extern char data_02103fcc[];
 
 void func_02005898(void) {
     volatile unsigned int *reg_ie = (volatile unsigned int *)0x04000210;
-    func_02090574(*reg_ie & ~1u);
+    OS_SetIrqMask(*reg_ie & ~1u);
     *(int *)(data_02103fcc + 0x4) = 0;
-    func_02090574(*reg_ie | 1u);
+    OS_SetIrqMask(*reg_ie | 1u);
 }

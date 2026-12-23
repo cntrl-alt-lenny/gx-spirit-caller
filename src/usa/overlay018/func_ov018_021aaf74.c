@@ -1,4 +1,4 @@
-/* func_ov018_021aaf74: per-frame D-pad handler for the count field at oam+0x4.
+/* Ov018_ReadMenuKeys: per-frame D-pad handler for the count field at oam+0x4.
  * On the 0x1 key, play the confirm SFX and raise bit 1 of the OAM ctrl word.
  * Otherwise, while the ready-bit (bit 0) is clear: key 0x40 decrements the
  * count (floor 0), key 0x80 increments it (ceil 1); either fires the tick SFX
@@ -10,11 +10,11 @@ typedef struct {
 } OamCtl;
 
 extern char data_02104acc[];
-extern char data_ov018_021ad7c8[];
+extern char gOv018_Title[];
 extern void func_020371b8(int a, int b, int c, int d);
 
-void func_ov018_021aaf74(void) {
-    char *oam = data_ov018_021ad7c8;
+void Ov018_ReadMenuKeys(void) {
+    char *oam = gOv018_Title;
     unsigned short in;
     unsigned short in2;
     in = *(unsigned short *)(data_02104acc + 0x54);

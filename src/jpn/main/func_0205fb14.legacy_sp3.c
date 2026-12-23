@@ -18,7 +18,7 @@ extern int func_020551dc(void *self, int flag);
 extern void func_02058560(int *self, int state, int flag);
 extern int func_0205ff4c(void *p, char *msg);
 extern void func_0205ff60(int *a0, int a1, int a2);
-extern hostent_0206ebe8_t *func_0206eb74(char *name);
+extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern char data_02100d00[], data_02100d40[], data_02100d70[], data_02101008[], data_02101030[], data_02101064[], data_02101094[], data_021010b4[];
 int func_0205fb14(int *self, Req *req) {
@@ -44,7 +44,7 @@ int func_0205fb14(int *self, Req *req) {
         func_02058560(self, 3, 1);
         return 3;
     }
-    host = func_0206eb74(data_02100d00);
+    host = SOC_GetHostByName(data_02100d00);
     if (host == 0) {
         func_0205ff60(self, 5, (int)data_02101064);
         func_02058560(self, 3, 1);

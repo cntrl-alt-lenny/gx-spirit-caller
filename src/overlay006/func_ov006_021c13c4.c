@@ -1,13 +1,14 @@
 /* func_ov006_021c13c4: build+submit a command record for entry `arg1` (else
  * clear its region); return 1. (0201e5b8 command-record family — conditional,
  * fields scaled from `slot`. n=3 with 021c13c4/021c148c.) */
-extern void OS_SPrintf(void *out, void *a, int b);
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 extern int  func_02006c0c(void *p, int b, int c);
 extern void func_0201d47c(void *cmd);
 extern void func_0201e5b8(void *cmd);
 extern void Task_Invoke(int h);
-extern char *func_0208dd9c(void);
-extern int  func_02094504(int a, void *b, int c);
 extern int  data_ov006_021cb680[];
 extern char data_ov006_021cdd90[];
 int func_ov006_021c13c4(void *q, int arg1, int slot) {
@@ -26,7 +27,7 @@ int func_ov006_021c13c4(void *q, int arg1, int slot) {
         func_0201e5b8(cmd);
         Task_Invoke(h);
     } else {
-        func_02094504(0, func_0208dd9c() + (((slot << 2) + 845) << 5), 128);
+        MIi_CpuClearFast(0, G2S_GetBG3CharPtr() + (((slot << 2) + 845) << 5), 128);
     }
     return 1;
 }

@@ -218,7 +218,7 @@ extern void func_ov004_02200acc(UiTask *task, UiTaskFunc func);
  * without the attribute was found that matches. func_ov004_021f9874 and
  * func_ov004_021ef8e4 rely on it as well, but would also match with the pointer
  * kept in a local variable. */
-extern int func_020a7440(const void *a, const void *b, u32 size) __attribute__((pure));
+extern int memcmp(const void *a, const void *b, u32 size) __attribute__((pure));
 
 /* Allocates zeroed memory. */
 extern void *func_ov004_021ff97c(u32 size, int align);

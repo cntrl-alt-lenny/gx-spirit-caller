@@ -1,5 +1,6 @@
+#include <nitro/mi.h>
+
 extern void *func_020498f0(void);
-extern void func_020945f4(void *, int, unsigned int);
 extern unsigned char data_0219dc94[];
 
 struct State {
@@ -14,7 +15,7 @@ int func_0204f8f0(unsigned char **out)
 {
     int i;
     if (!func_020498f0()) return 0;
-    func_020945f4(data_0219dc94, 0, 0x20);
+    MI_CpuFill8(data_0219dc94, 0, 0x20);
     for (i = 0; i <= ((struct State *)func_020498f0())->count; i++) {
         if (!(((struct State *)func_020498f0())->mask &
               (1 << ((struct State *)func_020498f0())->entries[i]))) break;

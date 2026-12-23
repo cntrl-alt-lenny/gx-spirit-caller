@@ -1,7 +1,8 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct { int f0, f4; short next, f0a; } Node;
 extern Node *func_02005dac(int which, int slot_i);
-extern void func_020944a4(int unused0, int unused1, int unused2);
 extern int data_020c68f8[][2];
 extern int data_020c68fc[][2];
 typedef struct {
@@ -35,7 +36,7 @@ int func_020294c0(Obj *o) {
   dst = func_02005dac(1, o->slot);
  else
   dst = func_02005dac(2, o->slot);
- func_020944a4((int)&s, (int)dst, 6);
+ MIi_CpuCopy16((int)&s, (int)dst, 6);
  return 1;
 }
 

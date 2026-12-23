@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct Node Node;
 struct Node {
@@ -16,7 +18,6 @@ typedef struct { u32 start,end; } Range;
 typedef struct { Node pools[5][64]; Node *heads[3]; Node *special; Node *other; u32 count; Range ranges[3]; } Globals;
 extern Globals data_0218cae8;
 /* Fill32's assembly definition has a placeholder void signature; it accepts three arguments. */
-extern void Fill32(u32 value, void *dest, u32 size);
 extern Node *func_0200fa74(Node *n, Node *at);
 extern void func_02010e98(void);
 static inline int findRange(Globals *g, Query *q) {

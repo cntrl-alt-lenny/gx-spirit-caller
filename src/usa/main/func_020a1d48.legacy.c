@@ -1,7 +1,6 @@
 /* func_020a1d48: IRQ-bracketed store of arg to (data->p + 0x1000)->f_4e4. */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
 
 typedef struct {
     char _pad[0x14e4];

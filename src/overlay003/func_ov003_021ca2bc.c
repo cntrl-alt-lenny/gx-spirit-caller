@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+
 typedef unsigned short u16;
 typedef struct { unsigned int a,b; unsigned char pad8[20]; unsigned int low8:8; unsigned int :24; unsigned char pad20[4]; unsigned int :17; unsigned int mid4:4; unsigned int :11; } state_t;
 typedef struct { void *task; int f4,f8,size; u16 count, row; unsigned short mode:4, flag:1, spare:11; unsigned short low:15,high:1; unsigned x:7,y:7,z:3,bank:3,rest:12; char tail[12]; } Obj;
@@ -19,14 +22,6 @@ extern int func_0201e5b8(Obj *);
 extern void func_0201ef90(int *,int *,int *,int,int,int,Req *,int,int,Out *);
 extern char *func_0202c0c0(int id);
 extern int func_02034784(void);
-extern int Vram_GetBankBaseE(void);
-extern int func_0208df0c(void);
-extern int func_0208e1ac(void);
-extern int func_0208e1cc(void);
-extern int func_0208e200(void);
-extern int func_0208e220(void);
-extern void func_02094504(int,void *,unsigned int);
-extern void func_02094550(int *,int *,unsigned int);
 extern int func_020aaddc(const char *);
 extern void func_ov003_021ca254(void *,int);
 extern void Bg_FillTileRect(int,short *,int,int,int,int);
@@ -79,9 +74,9 @@ int func_ov003_021ca2bc(Layout *base) {
     char *text;
     int tile;
     labels=data_ov003_021cf0dc;
-    func_02094550(data_020b4728,(int *)0x05000000,0x20);
+    MIi_CpuCopyFast(data_020b4728,(int *)0x05000000,0x20);
     func_02001bc8(palette,0x3ff,0);
-    func_02094550((int *)palette,(int *)0x05000020,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000020,0x20);
     func_0201d47c(&obj);
     obj.task=func_02006c0c(data_ov003_021cf208,4,0);
     obj.mode=3; obj.size=0x180; obj.count=0x60;
@@ -108,38 +103,38 @@ int func_ov003_021ca2bc(Layout *base) {
         Task_Invoke(obj.task);
         color=2;
         {
-            short *map=(short *)(func_0208e1cc()+0xde); char *text;
+            short *map=(short *)((char *)G2_GetBG1ScrPtr()+0xde); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6cc);
-            func_02005088(&data_02102c90,text,func_0208df0c()+0x1a80,color,3,10);
+            func_02005088(&data_02102c90,text,G2_GetBG1CharPtr()+0x1a80,color,3,10);
             Bg_FillTileRect((int)base,map,0xd4,6,2,1);
         }
         {
-            short *map=(short *)(func_0208e1cc()+0x21e); char *text;
+            short *map=(short *)((char *)G2_GetBG1ScrPtr()+0x21e); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6cd);
-            func_02005088(&data_02102c90,text,func_0208df0c()+0x1c00,color,3,10);
+            func_02005088(&data_02102c90,text,G2_GetBG1CharPtr()+0x1c00,color,3,10);
             Bg_FillTileRect((int)base,map,0xe0,6,2,1);
         }
         if(data_02104c68[side]==0) {
-            short *map=(short *)(func_0208e1cc()+0x35e); char *text;
+            short *map=(short *)((char *)G2_GetBG1ScrPtr()+0x35e); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6ce);
-            func_02005088(&data_02102c90,text,func_0208df0c()+0x1d80,color,3,10);
+            func_02005088(&data_02102c90,text,G2_GetBG1CharPtr()+0x1d80,color,3,10);
             Bg_FillTileRect((int)base,map,0xec,6,2,1);
         } else {
-            short *map=(short *)(func_0208e1cc()+0x35c); char *text;
+            short *map=(short *)((char *)G2_GetBG1ScrPtr()+0x35c); char *text;
             func_02001d0c(&data_02102c90,6,3);
-            func_02094504(0,(void *)(func_0208df0c()+0x1f00),0x240);
+            MIi_CpuClearFast(0,(void *)(G2_GetBG1CharPtr()+0x1f00),0x240);
             if(data_02104f4c.chan==0) color+=8;
             text=func_0202c0c0(0x6d0);
-            func_02005088(&data_02102c90,text,func_0208df0c()+0x1f00,color,10,10);
+            func_02005088(&data_02102c90,text,G2_GetBG1CharPtr()+0x1f00,color,10,10);
             Bg_FillTileRect((int)base,map,0xf8,6,3,1);
         }
         {
             int width; short *map;
             color=0;
-            map=(short *)(func_0208e1cc()+0x15a);
+            map=(short *)((char *)G2_GetBG1ScrPtr()+0x15a);
             text=func_ov003_021ccd80((int)base,1);
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
@@ -153,30 +148,30 @@ int func_ov003_021ca2bc(Layout *base) {
                 }
                 width=func_020054a4(text1,12);
                 if(144-width>=20) color+=20; else color+=142-width;
-                func_02005088(&data_02102c90,text1,func_0208df0c()+0x2140,color+6,1,12);
+                func_02005088(&data_02102c90,text1,G2_GetBG1CharPtr()+0x2140,color+6,1,12);
             } else {
                 if(144-width>=20) color+=20; else color+=142-width;
-                func_02005088(&data_02102c90,text,func_0208df0c()+0x2140,color+6,1,12);
+                func_02005088(&data_02102c90,text,G2_GetBG1CharPtr()+0x2140,color+6,1,12);
             }
             Bg_FillTileRect((int)base,map,0x10a,20,2,0);
         }
         {
-            int x=0; short *map=(short *)(func_0208e1cc()+0x29a); char *text; int width;
+            int x=0; short *map=(short *)((char *)G2_GetBG1ScrPtr()+0x29a); char *text; int width;
             text=func_ov003_021ccdb8((int)base,1);
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
             if(width>144) {text=func_0202c0c0(0);width=func_020054a4((const char *)text,12);}
             if(144-width>=20) x+=20; else x+=142-width;
-            func_02005088(&data_02102c90,text,func_0208df0c()+0x2640,x+6,1,12);
+            func_02005088(&data_02102c90,text,G2_GetBG1CharPtr()+0x2640,x+6,1,12);
             Bg_FillTileRect((int)base,map,0x132,20,2,0);
         }
         if(data_02104c68[side]==0) {
-            int x=0; char *text = func_ov003_021ccdf0((int)base,1); short *map=(short *)(func_0208e1cc()+0x3da); int width;
+            int x=0; char *text = func_ov003_021ccdf0((int)base,1); short *map=(short *)((char *)G2_GetBG1ScrPtr()+0x3da); int width;
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
             if(width>144) {text=func_0202c0c0(0);width=func_020054a4((const char *)text,12);}
             if(144-width>=20) x+=20; else x+=142-width;
-            func_02005088(&data_02102c90,text,func_0208df0c()+0x2b40,x+6,1,12);
+            func_02005088(&data_02102c90,text,G2_GetBG1CharPtr()+0x2b40,x+6,1,12);
             Bg_FillTileRect((int)base,map,0x15a,20,2,0);
         } else {
             int rank; char *text; short *map; int width;
@@ -184,10 +179,10 @@ int func_ov003_021ca2bc(Layout *base) {
             if(rank>5) rank=5;
             func_02001d68(0);
             text=labels.v[rank];
-            map=(short *)(func_0208e1cc()+0x36a);
+            map=(short *)((char *)G2_GetBG1ScrPtr()+0x36a);
             func_02001d0c(&data_02102c90,10,3);
             width=func_020054a4((const char *)text,12);
-            func_02005088(&data_02102c90,text,func_0208df0c()+0x3040,(80-width)/2,9,12);
+            func_02005088(&data_02102c90,text,G2_GetBG1CharPtr()+0x3040,(80-width)/2,9,12);
             Bg_FillTileRect((int)base,map,0x182,10,3,0);
             func_02001d68(data_02104f4c.chan);
         }
@@ -198,14 +193,14 @@ int func_ov003_021ca2bc(Layout *base) {
     func_0201e5b8(&obj);
     Task_Invoke(obj.task);
     {
-        short *map=(short *)func_0208e220(); int i;
+        short *map=(short *)G2_GetBG0ScrPtr(); int i;
         for(i=0;i<0x300;i++) *map++=0x200a;
     }
     *(volatile int *)0x04000014=0x140;
     *(volatile int *)0x04000018=0x140;
-    func_02094550(data_020b4728,(int *)0x05000400,0x20);
+    MIi_CpuCopyFast(data_020b4728,(int *)0x05000400,0x20);
     func_02001bc8(palette,0x3ff,0);
-    func_02094550((int *)palette,(int *)0x05000420,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000420,0x20);
     func_02001d68(data_02104f4c.chan);
     func_0201d47c(&obj);
     obj.task=func_02006c0c(data_ov003_021cf27c,4,0);
@@ -233,29 +228,29 @@ int func_ov003_021ca2bc(Layout *base) {
         Task_Invoke(obj.task);
         color=2;
         {
-            short *map=(short *)(func_0208e1ac()+0xde); char *text;
+            short *map=(short *)((char *)G2S_GetBG1ScrPtr()+0xde); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6cc);
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x1a80,color,3,10);
             Bg_FillTileRect((int)base,map,0xd4,6,2,1);
         }
         {
-            short *map=(short *)(func_0208e1ac()+0x21e); char *text;
+            short *map=(short *)((char *)G2S_GetBG1ScrPtr()+0x21e); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6cd);
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x1c00,color,3,10);
             Bg_FillTileRect((int)base,map,0xe0,6,2,1);
         }
         if(data_02104c68[side]==0) {
-            short *map=(short *)(func_0208e1ac()+0x35e); char *text;
+            short *map=(short *)((char *)G2S_GetBG1ScrPtr()+0x35e); char *text;
             func_02001d0c(&data_02102c90,6,2);
             text=func_0202c0c0(0x6ce);
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x1d80,color,3,10);
             Bg_FillTileRect((int)base,map,0xec,6,2,1);
         } else {
-            short *map=(short *)(func_0208e1ac()+0x35c); char *text;
+            short *map=(short *)((char *)G2S_GetBG1ScrPtr()+0x35c); char *text;
             func_02001d0c(&data_02102c90,6,3);
-            func_02094504(0,(void *)(Vram_GetBankBaseE()+0x1f00),0x240);
+            MIi_CpuClearFast(0,(void *)(Vram_GetBankBaseE()+0x1f00),0x240);
             if(data_02104f4c.chan==0) color+=8;
             text=func_0202c0c0(0x6d0);
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x1f00,color,10,10);
@@ -263,7 +258,7 @@ int func_ov003_021ca2bc(Layout *base) {
         }
         {
             int width; short *map;
-            map=(short *)(func_0208e1ac()+0x15a);
+            map=(short *)((char *)G2S_GetBG1ScrPtr()+0x15a);
             text=func_ov003_021ccd80((int)base,0);
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
@@ -285,7 +280,7 @@ int func_ov003_021ca2bc(Layout *base) {
             Bg_FillTileRect((int)base,map,0x10a,20,2,0);
         }
         {
-            int x=0; short *map=(short *)(func_0208e1ac()+0x29a); char *text; int width;
+            int x=0; short *map=(short *)((char *)G2S_GetBG1ScrPtr()+0x29a); char *text; int width;
             text=func_ov003_021ccdb8((int)base,0);
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
@@ -295,7 +290,7 @@ int func_ov003_021ca2bc(Layout *base) {
             Bg_FillTileRect((int)base,map,0x132,20,2,0);
         }
         if(data_02104c68[side]==0) {
-            int x=0; char *text = func_ov003_021ccdf0((int)base,0); short *map=(short *)(func_0208e1ac()+0x3da); int width;
+            int x=0; char *text = func_ov003_021ccdf0((int)base,0); short *map=(short *)((char *)G2S_GetBG1ScrPtr()+0x3da); int width;
             func_02001d0c(&data_02102c90,20,2);
             width=func_020054a4((const char *)text,12);
             if(width>144) {text=func_0202c0c0(0);width=func_020054a4((const char *)text,12);}
@@ -308,7 +303,7 @@ int func_ov003_021ca2bc(Layout *base) {
             if(rank>5) rank=5;
             func_02001d68(0);
             text=labels.v[rank];
-            map=(short *)(func_0208e1ac()+0x36a);
+            map=(short *)((char *)G2S_GetBG1ScrPtr()+0x36a);
             func_02001d0c(&data_02102c90,10,3);
             width=func_020054a4((const char *)text,12);
             func_02005088(&data_02102c90,text,Vram_GetBankBaseE()+0x3040,(80-width)/2,9,12);
@@ -322,7 +317,7 @@ int func_ov003_021ca2bc(Layout *base) {
     func_0201e5b8(&obj);
     Task_Invoke(obj.task);
     {
-        short *map=(short *)func_0208e200(); int i;
+        short *map=(short *)G2S_GetBG0ScrPtr(); int i;
         for(i=0;i<0x300;i++) *map++=0x200a;
     }
     *(volatile int *)0x04001014=0x140;
@@ -330,39 +325,39 @@ int func_ov003_021ca2bc(Layout *base) {
     paths[0]=buffers[0]; paths[1]=buffers[1]; paths[2]=buffers[2]; paths[3]=buffers[3];
     {
         char *text; int i; unsigned j,k;
-        func_02094504(0,image,0x400);
+        MIi_CpuClearFast(0,image,0x400);
         func_02001d0c(&data_02102c90,16,2);
         text=func_0202c0c0(0xcd);
         func_02005088(&data_02102c90,text,(int)image,2,2,12);
         tile=32;
         for(i=0,j=0,k=0;i<8;j+=512,k++,i+=2) {
             int source=((int)k*256)/2;
-            func_02094550((int *)((char *)image+source),(int *)((char *)0x06400000+tile*32+(int)j/2),0x80);
-            func_02094550((int *)((char *)&image[128]+source),(int *)((char *)0x06400000+tile*32+((i+1)*256)/2),0x80);
-            func_02094550((int *)((char *)image+source),(int *)((char *)0x06600000+tile*32+(int)j/2),0x80);
-            func_02094550((int *)((char *)&image[128]+source),(int *)((char *)0x06600000+tile*32+((i+1)*256)/2),0x80);
+            MIi_CpuCopyFast((int *)((char *)image+source),(int *)((char *)0x06400000+tile*32+(int)j/2),0x80);
+            MIi_CpuCopyFast((int *)((char *)&image[128]+source),(int *)((char *)0x06400000+tile*32+((i+1)*256)/2),0x80);
+            MIi_CpuCopyFast((int *)((char *)image+source),(int *)((char *)0x06600000+tile*32+(int)j/2),0x80);
+            MIi_CpuCopyFast((int *)((char *)&image[128]+source),(int *)((char *)0x06600000+tile*32+((i+1)*256)/2),0x80);
         }
     }
     {
         char *text; int i; unsigned j,k;
-        func_02094504(0,image,0x400);
+        MIi_CpuClearFast(0,image,0x400);
         func_02001d0c(&data_02102c90,16,2);
         text=func_0202c0c0(0xce);
         func_02005088(&data_02102c90,text,(int)image,2,2,12);
         tile=64;
         for(i=0,j=0,k=0;i<8;j+=512,k++,i+=2) {
             int source=((int)k*256)/2;
-            func_02094550((int *)((char *)image+source),(int *)((char *)0x06400000+tile*32+(int)j/2),0x80);
-            func_02094550((int *)((char *)&image[128]+source),(int *)((char *)0x06400000+tile*32+((i+1)*256)/2),0x80);
-            func_02094550((int *)((char *)image+source),(int *)((char *)0x06600000+tile*32+(int)j/2),0x80);
-            func_02094550((int *)((char *)&image[128]+source),(int *)((char *)0x06600000+tile*32+((i+1)*256)/2),0x80);
+            MIi_CpuCopyFast((int *)((char *)image+source),(int *)((char *)0x06400000+tile*32+(int)j/2),0x80);
+            MIi_CpuCopyFast((int *)((char *)&image[128]+source),(int *)((char *)0x06400000+tile*32+((i+1)*256)/2),0x80);
+            MIi_CpuCopyFast((int *)((char *)image+source),(int *)((char *)0x06600000+tile*32+(int)j/2),0x80);
+            MIi_CpuCopyFast((int *)((char *)&image[128]+source),(int *)((char *)0x06600000+tile*32+((i+1)*256)/2),0x80);
         }
     }
-    func_02094550(data_020b4728,(int *)0x05000340,0x20);
-    func_02094550(data_020b4728,(int *)0x05000740,0x20);
+    MIi_CpuCopyFast(data_020b4728,(int *)0x05000340,0x20);
+    MIi_CpuCopyFast(data_020b4728,(int *)0x05000740,0x20);
     func_02001bc8(palette,0x3ff,0);
-    func_02094550((int *)palette,(int *)0x05000360,0x20);
-    func_02094550((int *)palette,(int *)0x05000760,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000360,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000760,0x20);
     {
         int i;
         for(i=0;i<2;i++) {

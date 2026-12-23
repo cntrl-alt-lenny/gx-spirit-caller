@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct {
@@ -15,7 +17,6 @@ extern int func_0201e5b8(Obj *o);
 extern void *func_02006c0c(void *, int, int);
 extern void Task_Invoke(void *);
 extern int func_02037208(int, int, int, int);
-extern int OS_SPrintf(char *, const char *, ...);
 extern void func_ov002_0229a414(int flag);
 extern void func_ov002_022a392c(void);
 extern void func_ov002_022a3f44(void);

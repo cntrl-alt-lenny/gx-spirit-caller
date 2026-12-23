@@ -1,3 +1,5 @@
+#include <nitro/wcm.h>
+
 struct S0219dad0 {
     int field_0;            /* 0x0 */
     unsigned short field_4; /* 0x4 */
@@ -8,7 +10,6 @@ struct S0219dad0 {
 
 extern struct S0219dad0 *data_0219d9f0;
 extern int func_0203cc08(void);
-extern int func_0207b510(void);
 
 void func_0204569c(void) {
     struct S0219dad0 *p = data_0219d9f0;
@@ -25,7 +26,7 @@ void func_0204569c(void) {
     if (p->field_6 == 0) {
         return;
     }
-    if (func_0207b510() == 9) {
+    if (WCM_GetPhase() == 9) {
         return;
     }
     data_0219d9f0->field_6 = 0;

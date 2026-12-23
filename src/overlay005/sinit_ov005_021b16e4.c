@@ -1,9 +1,9 @@
 /* __sinit_ov005_021b16e4: CodeWarrior per-TU static-initializer stub.
  *
  *     stmdb sp!, {r3, lr}
- *     ldr   r0, =data_ov005_021b1d4c      ; address of the constructed object
+ *     ldr   r0, =gOv005_ScrollBar      ; address of the constructed object
  *     bl    func_ov005_021aa4a4           ; ctor(&obj)
- *     ldr   r0, =data_ov005_021b1d4c
+ *     ldr   r0, =gOv005_ScrollBar
  *     ldr   r1, =func_ov005_021aa4a8      ; dtor to register
  *     ldr   r2, =data_ov005_021b1d40      ; atexit-chain slot
  *     bl    __register_global_object     ; CW runtime's dtor-chain registrar
@@ -27,14 +27,14 @@ extern void func_ov005_021aa4a4(void *obj);
 extern void func_ov005_021aa4a8(void *obj);
 
 extern char data_ov005_021b1d40[];
-extern char data_ov005_021b1d4c[];
+extern char gOv005_ScrollBar[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov005_021b16e4(void) {
-    func_ov005_021aa4a4(data_ov005_021b1d4c);
-    __register_global_object(data_ov005_021b1d4c, func_ov005_021aa4a8, data_ov005_021b1d40);
+    func_ov005_021aa4a4(gOv005_ScrollBar);
+    __register_global_object(gOv005_ScrollBar, func_ov005_021aa4a8, data_ov005_021b1d40);
 }
 
 #pragma section INIT end

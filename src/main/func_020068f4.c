@@ -1,22 +1,13 @@
-/* func_020068f4: load global field + reroute arg + tail-call.
- *
- *     ldr   r1, .L_0200690c       ; r1 = &data_02104f1c
- *     ldr   ip, .L_02006910       ; ip = func_0207d320
- *     mov   r2, r0
- *     ldr   r0, [r1, #0x1c]
- *     ldr   r1, .L_02006914       ; r1 = func_020068b4 (callback)
- *     bx    ip
- */
+/* func_020068f4: free every block of the heap that belongs to `group` (func_020068b4 tests each). */
+typedef struct {
+    char pad0[0x1c];
+    void *heap;
+} State;
 
-extern void func_0207d320(int p, int callback, int orig_arg, int unused);
-extern void func_020068b4(void);
+extern State data_02104f1c;
+extern int func_020068b4(void *block, void *heap, int group);
+extern void func_0207d320(void *heap, int (*visit)(void *block, void *heap, int group), int group);
 
-asm void func_020068f4(int arg) {
-    nofralloc
-    ldr   r1, =0x02104f1c
-    ldr   ip, =func_0207d320
-    mov   r2, r0
-    ldr   r0, [r1, #0x1c]
-    ldr   r1, =func_020068b4
-    bx    ip
+void func_020068f4(int group) {
+    func_0207d320(data_02104f1c.heap, func_020068b4, group);
 }

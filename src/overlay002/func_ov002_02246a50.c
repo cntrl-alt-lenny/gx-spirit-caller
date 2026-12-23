@@ -1,8 +1,9 @@
+#include "game/ov002_duel.h"
+
 struct Arg1 { unsigned short f0; unsigned short flags; char pad[20]; };
 struct State { char p0[0x484]; int index; char p1[0x14c]; int active; char p2[0xbc]; int step; int special; };
-struct Global { char p0[0xd44]; int ready; char p1[8]; int status; int retry; char p2[12]; int choice; char p3[8]; int a; int b; int c; };
 extern struct State data_ov002_022ce288;
-extern struct Global data_ov002_022d016c;
+
 extern void *data_ov002_022cd73c[];
 extern int data_ov002_022cd744[];
 extern struct Arg1 data_ov002_022ce588[];
@@ -78,13 +79,13 @@ int func_ov002_02246a50(void) {
   data_ov002_022ce288.step = 2;
   return 0;
  case 2:
-  if (data_ov002_022d016c.ready == 0) {
+  if (data_ov002_022cf16c.dialogResult == 0) {
    func_ov002_021b1458(0x10,0,0,0);
    data_ov002_022ce288.active = 0;
    return 1;
   }
   data_ov002_022ce288.step++;
-  data_ov002_022d016c.status = 0;
+  data_ov002_022cf16c.selectionDone = 0;
   return 0;
  case 3:
   if (data_ov002_022ce288.special != 0) func_ov002_022592b8(5);
@@ -92,25 +93,24 @@ int func_ov002_02246a50(void) {
   data_ov002_022ce288.step++;
   return 0;
  case 4:
-  if (data_ov002_022d016c.status == 0) {
+  if (data_ov002_022cf16c.selectionDone == 0) {
    data_ov002_022ce288.step = 5;
    return 0;
   }
-  if (data_ov002_022d016c.choice != 3) {
-   data_ov002_022d016c.retry = 1;
+  if (data_ov002_022cf16c.selectedAction != 3) {
+   data_ov002_022cf16c.actionRunning = 1;
    data_ov002_022ce288.step--;
    return 0;
   }
-  data_ov002_022d016c.status = 0;
+  data_ov002_022cf16c.selectionDone = 0;
   data_ov002_022ce288.step = 10;
   return 0;
  case 10:
   if (data_ov002_022ce288.special != 0)
-   func_ov002_021b1458(0x11,(unsigned short)data_ov002_022d016c.a,(unsigned short)data_ov002_022d016c.b,(unsigned short)data_ov002_022d016c.c);
+   func_ov002_021b1458(0x11,(unsigned short)data_ov002_022cf16c.selectedPlayer,(unsigned short)data_ov002_022cf16c.selectedArea,(unsigned short)data_ov002_022cf16c.selectedIndex);
   else
-   func_ov002_021b1458(0xe,(unsigned short)data_ov002_022d016c.a,(unsigned short)data_ov002_022d016c.b,(unsigned short)data_ov002_022d016c.c);
+   func_ov002_021b1458(0xe,(unsigned short)data_ov002_022cf16c.selectedPlayer,(unsigned short)data_ov002_022cf16c.selectedArea,(unsigned short)data_ov002_022cf16c.selectedIndex);
   return 1;
  }
  return 1;
 }
-

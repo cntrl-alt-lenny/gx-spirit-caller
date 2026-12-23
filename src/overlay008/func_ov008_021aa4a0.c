@@ -1,5 +1,5 @@
 /* SWAR popcount (no calls, no data refs — pure leaf). Instruction-
- * identical twin of ov017 func_ov017_021b2280 — same C, same recipe.
+ * identical twin of ov017 Ov017_CountBits — same C, same recipe.
  * Operand order matters: the HIGH-mask term comes first in each `+` so
  * mwcc pool-loads the high mask and derives the low one via `lsr` in the
  * AND's operand-2 (the orig materialisation direction). */

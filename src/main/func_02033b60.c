@@ -1,4 +1,5 @@
-extern int func_02053170(void *p);
+#include <nitro/dwc_friend.h>
+
 extern int func_02033a80(signed char *p, int key);
 extern int func_02033ac0(void *p0, void *slot, int r2, int r3val, int last);
 
@@ -6,7 +7,7 @@ void func_02033b60(void *p0, void *p1, int p2, int p3, int p4) {
     int off = p3 * 12;
     void *combined = (char *)p1 + off;
 
-    if (func_02053170(combined) == 0) {
+    if (DWC_IsValidFriendData(combined) == 0) {
         return;
     }
 

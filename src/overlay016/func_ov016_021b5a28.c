@@ -2,8 +2,8 @@
  * reset their scroll offsets, clear arg->f_8. Returns 1.
  *
  * Byte-identical clones at:
- *   ov017|0x021b7b5c  func_ov017_021b7b5c
- *   ov019|0x021b56f8  func_ov019_021b56f8
+ *   ov017|0x021b7b5c  Ov017_CloseDialog
+ *   ov019|0x021b56f8  Ov019_CloseDialog
  *
  *     stmfd sp!, {r3, lr}
  *     mov   lr, #0x0

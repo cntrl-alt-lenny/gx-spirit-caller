@@ -1,4 +1,5 @@
-extern void Fill32(int value, void *dest, int size);
+#include <nitro/mi.h>
+
 extern unsigned int func_0202b08c(int id);
 extern int func_0202b95c(int id);
 extern int func_0202bacc(int a);

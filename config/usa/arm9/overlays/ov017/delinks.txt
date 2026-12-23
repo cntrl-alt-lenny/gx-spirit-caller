@@ -5,76 +5,76 @@
     .data       start:0x021b7f20 end:0x021b8420 kind:data align:32
     .bss        start:0x021b8420 end:0x021b89c0 kind:bss align:32
 
-src/usa/overlay017/func_ov017_021b21ec.c:
+src/usa/overlay017/Ov017_InitCloset.c:
     complete
     .text start:0x021b21ec end:0x021b2adc
-src/usa/overlay017/func_ov017_021b2adc.c:
+src/usa/overlay017/Ov017_UpdateCloset.c:
     complete
     .text start:0x021b2adc end:0x021b2b48
 
-src/usa/overlay017/func_ov017_021b2b48.c:
+src/usa/overlay017/Ov017_FinishCloset.c:
     complete
     .text start:0x021b2b48 end:0x021b2b8c
 
-src/usa/overlay017/func_ov017_021b2b8c.c:
+src/usa/overlay017/Ov017_RunClosetScene.c:
     complete
     .text start:0x021b2b8c end:0x021b2be4
 
-src/usa/overlay017/func_ov017_021b2be4.c:
+src/usa/overlay017/Ov017_IsTouchInRect.c:
     complete
     .text start:0x021b2be4 end:0x021b2c5c
 
-src/usa/overlay017/func_ov017_021b2c5c.c:
+src/usa/overlay017/Ov017_IsReleaseInRect.c:
     complete
     .text start:0x021b2c5c end:0x021b2cd4
 
 src/usa/overlay017/ov017_stubs_b2dd4.c:
     complete
     .text start:0x021b2cd4 end:0x021b2cdc
-src/usa/overlay017/func_ov017_021b2cdc.c:
+src/usa/overlay017/Ov017_InitMenu.c:
     complete
     .text start:0x021b2cdc end:0x021b2fd4
-src/usa/overlay017/func_ov017_021b2fd4.c:
+src/usa/overlay017/Ov017_FreeMenuSprites.c:
     complete
     .text start:0x021b2fd4 end:0x021b302c
 
-src/usa/overlay017/func_ov017_021b302c.c:
+src/usa/overlay017/Ov017_AddMenuSprites.c:
     complete
     .text start:0x021b302c end:0x021b32dc
-src/usa/overlay017/func_ov017_021b32dc.c:
+src/usa/overlay017/Ov017_UpdateMenu.c:
     complete
     .text start:0x021b32dc end:0x021b33c4
-src/usa/overlay017/func_ov017_021b33c4.s:
+src/usa/overlay017/func_ov017_021b33c4.c:
     complete
     .text start:0x021b33c4 end:0x021b3ba8
-src/usa/overlay017/func_ov017_021b3ba8.c:
+src/usa/overlay017/Ov017_ReadMenuInput.c:
     complete
     .text start:0x021b3ba8 end:0x021b3d6c
-src/usa/overlay017/func_ov017_021b3d6c.c:
+src/usa/overlay017/Ov017_PressMenuButton.c:
     complete
     .text start:0x021b3d6c end:0x021b3ea4
-src/usa/overlay017/func_ov017_021b3ea4.c:
+src/usa/overlay017/Ov017_AddSprite.c:
     complete
     .text start:0x021b3ea4 end:0x021b3f5c
 
-src/usa/overlay017/func_ov017_021b3f5c.c:
+src/usa/overlay017/Ov017_AddSpriteAt.c:
     complete
     .text start:0x021b3f5c end:0x021b3f90
 
-src/usa/overlay017/func_ov017_021b3f90.c:
+src/usa/overlay017/Ov017_AddButtonSprite.c:
     complete
     .text start:0x021b3f90 end:0x021b3fd8
 
-src/usa/overlay017/func_ov017_021b3fd8.c:
+src/usa/overlay017/Ov017_AddNumberSprites.c:
     complete
     .text start:0x021b3fd8 end:0x021b40fc
-src/usa/overlay017/func_ov017_021b40fc.c:
+src/usa/overlay017/Ov017_AddPlayTimeSprites.c:
     complete
     .text start:0x021b40fc end:0x021b4234
-src/usa/overlay017/func_ov017_021b4234.c:
+src/usa/overlay017/Ov017_DrawSpriteText.c:
     complete
     .text start:0x021b4234 end:0x021b43d4
-src/usa/overlay017/func_ov017_021b43d4.c:
+src/usa/overlay017/Ov017_AddTextSprites.c:
     complete
     .text start:0x021b43d4 end:0x021b4468
 src/usa/overlay017/ov017_stubs_b4568.c:
@@ -83,33 +83,33 @@ src/usa/overlay017/ov017_stubs_b4568.c:
 src/usa/overlay017/func_ov017_021b4470.c:
     complete
     .text start:0x021b4470 end:0x021b4cb0
-src/usa/overlay017/func_ov017_021b4cb0.c:
+src/usa/overlay017/Ov017_CloseList.c:
     complete
     .text start:0x021b4cb0 end:0x021b4cf8
 
-src/usa/overlay017/func_ov017_021b4cf8.s:
+src/usa/overlay017/Ov017_AddListSprites.c:
     complete
     .text start:0x021b4cf8 end:0x021b5030
-src/usa/overlay017/func_ov017_021b5030.s:
+src/usa/overlay017/Ov017_UpdateList.c:
     complete
     .text start:0x021b5030 end:0x021b5ce8
 
-src/usa/overlay017/func_ov017_021b5ce8.c:
+src/usa/overlay017/Ov017_PressListButton.c:
     complete
     .text start:0x021b5ce8 end:0x021b5e24
-src/usa/overlay017/func_ov017_021b5e24.c:
+src/usa/overlay017/Ov017_ShowEffectWindow.c:
     complete
     .text start:0x021b5e24 end:0x021b601c
-src/usa/overlay017/func_ov017_021b601c.c:
+src/usa/overlay017/Ov017_HideEffectWindow.c:
     complete
     .text start:0x021b601c end:0x021b60dc
-src/usa/overlay017/func_ov017_021b60dc.c:
+src/usa/overlay017/Ov017_DrawSpiritEffect.c:
     complete
     .text start:0x021b60dc end:0x021b6164
-src/usa/overlay017/func_ov017_021b6164.c:
+src/usa/overlay017/Ov017_GetChoiceName.c:
     complete
     .text start:0x021b6164 end:0x021b62ec
-src/usa/overlay017/func_ov017_021b62ec.c:
+src/usa/overlay017/Ov017_GetTouchedRow.c:
     complete
     .text start:0x021b62ec end:0x021b636c
 
@@ -119,59 +119,59 @@ src/usa/overlay017/func_ov017_021b636c.c:
 src/usa/overlay017/func_ov017_021b6510.c:
     complete
     .text start:0x021b6510 end:0x021b65a8
-src/usa/overlay017/func_ov017_021b65a8.s:
+src/usa/overlay017/Ov017_SetScrollBar.c:
     complete
     .text start:0x021b65a8 end:0x021b6674
-src/usa/overlay017/func_ov017_021b6674.c:
+src/usa/overlay017/Ov017_SendPlayerPalettes.c:
     complete
     .text start:0x021b6674 end:0x021b6704
 src/usa/overlay017/ov017_stubs_b6804.c:
     complete
     .text start:0x021b6704 end:0x021b670c
-src/usa/overlay017/func_ov017_021b670c.c:
+src/usa/overlay017/Ov017_InitPlayer.c:
     complete
     .text start:0x021b670c end:0x021b72a8
     .data start:0x021b8128 end:0x021b8138
 
-src/usa/overlay017/func_ov017_021b72a8.c:
+src/usa/overlay017/Ov017_LoadClothes.c:
     complete
     .text start:0x021b72a8 end:0x021b7390
 
-src/usa/overlay017/func_ov017_021b7390.c:
+src/usa/overlay017/Ov017_LoadDisk.c:
     complete
     .text start:0x021b7390 end:0x021b7478
 
-src/usa/overlay017/func_ov017_021b7478.c:
+src/usa/overlay017/Ov017_LoadSpirit.c:
     complete
     .text start:0x021b7478 end:0x021b758c
 
-src/usa/overlay017/func_ov017_021b758c.c:
+src/usa/overlay017/Ov017_DrawTitle.c:
     complete
     .text start:0x021b758c end:0x021b7638
 src/usa/overlay017/ov017_stubs_b7738.c:
     complete
     .text start:0x021b7638 end:0x021b7640
-src/usa/overlay017/func_ov017_021b7640.c:
+src/usa/overlay017/Ov017_OpenDialog.c:
     complete
     .text start:0x021b7640 end:0x021b7a5c
-src/usa/overlay017/func_ov017_021b7a5c.c:
+src/usa/overlay017/Ov017_CloseDialog.c:
     complete
     .text start:0x021b7a5c end:0x021b7aa0
-src/usa/overlay017/func_ov017_021b7aa0.c:
+src/usa/overlay017/Ov017_UpdateDialog.c:
     complete
     .text start:0x021b7aa0 end:0x021b7cac
-src/usa/overlay017/func_ov017_021b7cac.c:
+src/usa/overlay017/Ov017_AddDialogSprites.c:
     complete
     .text start:0x021b7cac end:0x021b7d7c
-src/usa/overlay017/data_ov017_021b8420.c:
+src/usa/overlay017/gOv017_SceneState.c:
     complete
     .bss start:0x021b8420 end:0x021b8428
 
-src/usa/overlay017/data_ov017_021b857c.c:
+src/usa/overlay017/gOv017_ChoiceName.c:
     complete
     .bss start:0x021b857c end:0x021b867c
 
-src/usa/overlay017/data_ov017_021b8694.c:
+src/usa/overlay017/gOv017_NcerPath.c:
     complete
     .bss start:0x021b8694 end:0x021b86d4
 
@@ -187,6 +187,22 @@ src/usa/overlay017/bss/data_ov017_bss_021b86d4.s:
     complete
     .bss start:0x021b86d4 end:0x021b89c0
 
-src/usa/overlay017/func_ov017_021b2180.c:
+src/usa/overlay017/Ov017_CountBits.c:
     complete
     .text start:0x021b2180 end:0x021b21ec
+
+src/usa/overlay017/sinit_ov017_021b7e5c.c:
+    complete
+    .init start:0x021b7e5c end:0x021b7e88
+
+src/usa/overlay017/sinit_ov017_021b7e88.c:
+    complete
+    .init start:0x021b7e88 end:0x021b7eb4
+
+src/usa/overlay017/sinit_ov017_021b7eb4.c:
+    complete
+    .init start:0x021b7eb4 end:0x021b7ee0
+
+src/usa/overlay017/sinit_ov017_021b7ee0.c:
+    complete
+    .init start:0x021b7ee0 end:0x021b7f0c

@@ -1,6 +1,6 @@
 /* data_ov016_021b8e34 (40 bytes, 4-aligned): retyped from opaque bytes to
  * a struct{short a,b,c,d}[5] record table as part of cm-data-inference-8.
- * Byte-identical to sibling data_ov019_021b5a28 (same 4-field/8-byte-stride
+ * Byte-identical to sibling gOv019_ScrollBarAreas (same 4-field/8-byte-stride
  * record shape, same computed-stride evidence class already shipped for
  * ov006/ov017/ov019 in this campaign) -- likely a shared duel-field-layout
  * table reused verbatim across overlays.

@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef struct { char pad[0x18]; u8 type, f19, channels, f1b; u16 rate, f1e; int f20, f24, f28, f2c, f30; int f34; int f38, f3c; } Info;
@@ -13,16 +15,15 @@ typedef struct { char pad[0xba]; short count; } CallbackObj;
 typedef struct { CallbackObj *owner; } OwnerArg;
 extern int Mod(int,int);
 extern void *func_0203a7fc(int a0);
-extern void *func_02089114(int idx);
-extern unsigned int func_02089024(unsigned int idx);
+extern void *NNS_SndArcGetStrmInfo(int idx);
+extern unsigned int NNS_SndArcGetFileOffset(unsigned int idx);
 extern int func_0203ba80(obj_0203bad0_t *o);
 extern void func_0203ba50(state_0203baa0_t *p);
-extern void func_02094410(int,void *,unsigned int);
 struct S88350;
-extern int func_02088268(struct S88350 *p, int mode, int buf, int total, int a4, int a5, int a6, int a7);
+extern int NNS_SndStrmSetup(struct S88350 *p, int mode, int buf, int total, int a4, int a5, int a6, int a7);
 extern void func_0203b9d4(int active,int unused,int *pos,int value,int arg4,OwnerArg ownerArg);
-extern void func_02088144(T_0208822c *p,int index,int a1);
-extern int func_02088214(struct Obj *o);
+extern void NNS_SndStrmSetChannelPan(T_0208822c *p,int index,int a1);
+extern int NNS_SndStrmStart(struct Obj *o);
 /* This caller passes two extra arguments absent from the current callee C definition. */
 extern int func_0203c5d0(char *p, int volume, int frames);
 int func_0203bd9c(Obj *o) {
@@ -33,7 +34,7 @@ int func_0203bd9c(Obj *o) {
  unsigned int time;
  int i,j; Point *q; int base;
  Info *info; int mode; int n,step;
- e=func_02089114(o->fac);
+ e=NNS_SndArcGetStrmInfo(o->fac);
  if(e != 0) {
   raw=func_0203a7fc(e->id);
   if(raw != 0) {
@@ -52,7 +53,7 @@ int func_0203bd9c(Obj *o) {
    o->f9e=0; o->fa0=o->fa4=0x4000; o->faa=0;
    for(i=0;i<16;i++) { ((Trail *)(o->buffer+0x40))[i].value=0; ((Trail *)(o->buffer+0x40))[i].flag=0xff; }
    o->fc0=0; o->fb4=0;
-   o->f68=func_02089024(e->id);
+   o->f68=NNS_SndArcGetFileOffset(e->id);
    o->fbd=e->value;
    o->fb8=o->info->channels;
    o->fba=0; o->fbf=o->fc2=0; o->fbe=2; o->fb6=0x100;
@@ -64,17 +65,17 @@ int func_0203bd9c(Obj *o) {
     default: goto done;
    }
    if(func_0203ba80((obj_0203bad0_t *)o)) {
-    func_02094410(0,o->data,o->fb8<<11);
-    result=func_02088268((struct S88350 *)((char *)o+4),mode,(int)o->data,o->fb8<<11,o->info->f1e,4,(int)func_0203b9d4,(int)o);
+    MIi_CpuClearFast(0,o->data,o->fb8<<11);
+    result=NNS_SndStrmSetup((struct S88350 *)((char *)o+4),mode,(int)o->data,o->fb8<<11,o->info->f1e,4,(int)func_0203b9d4,(int)o);
     if(result == 0) func_0203ba50((state_0203baa0_t *)o);
     else {
-     func_02088144((T_0208822c *)((char *)o+4),0,0x40);
+     NNS_SndStrmSetChannelPan((T_0208822c *)((char *)o+4),0,0x40);
      if(o->info->channels==2) {
-      func_02088144((T_0208822c *)((char *)o+4),0,0);
-      func_02088144((T_0208822c *)((char *)o+4),1,0x7f);
+      NNS_SndStrmSetChannelPan((T_0208822c *)((char *)o+4),0,0);
+      NNS_SndStrmSetChannelPan((T_0208822c *)((char *)o+4),1,0x7f);
      }
      o->fb0 &= ~0x2000;
-     func_02088214((struct Obj *)((char *)o+4));
+     NNS_SndStrmStart((struct Obj *)((char *)o+4));
      func_0203c5d0((char *)o,0x7f,0);
     }
    }

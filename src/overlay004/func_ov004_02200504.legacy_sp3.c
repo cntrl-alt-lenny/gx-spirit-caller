@@ -14,7 +14,7 @@ UiTiles *func_ov004_02200504(int screen, int size, int fromHead, int *outPos) {
     block = func_ov004_021fe914(data_ov004_02293cb4[screen].pool);
     count = ((size + 3) & ~3) >> 2;
     block->count = count;
-    irq = func_020905dc(1);
+    irq = OS_DisableIrqMask(1);
 
     if (fromHead) {
         for (cur = &data_ov004_02293cb4[screen].first;
@@ -52,6 +52,6 @@ UiTiles *func_ov004_02200504(int screen, int size, int fromHead, int *outPos) {
         }
     }
     *outPos = block->tile;
-    func_02090624(irq);
+    OS_EnableIrqMask(irq);
     return block;
 }

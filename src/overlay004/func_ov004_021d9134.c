@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int kind, unk4, side, height, y, unk14, flags; } Window;
@@ -10,7 +12,6 @@ extern Node *func_02005dac(int which, int slot_i);
 extern void func_02006110(int *out_a, int *out_b);
 extern void *func_020061ac(void);
 extern void func_0208b0f0(int unused0, int unused1, int unused2);
-extern void func_020944a4(int unused0, int unused1, int unused2);
 int func_ov004_021d9134(Window *w) {
     int touchX, touchY;
     Sprite sprite;
@@ -45,7 +46,7 @@ int func_ov004_021d9134(Window *w) {
                 sprite.attr = (sprite.attr & 0xfe00ff00) | ((y - 18) & 255) | 0x400000;
                 sprite.attr = (sprite.attr & 0xc1fffcff) | 0x300 | 0x3e000000;
             }
-            func_020944a4((int)&sprite, (int)func_02005dac(2, 0), 6);
+            MIi_CpuCopy16((int)&sprite, (int)func_02005dac(2, 0), 6);
         } else if (mode == 4) {
             scaleOrTop = y + 5;
             func_02006110(&touchX, &touchY);
@@ -66,7 +67,7 @@ int func_ov004_021d9134(Window *w) {
                 }
                 sprite.attr = base | (((x - 4) & 511) << 16);
                 sprite.tile = (tile / 128) | 0x400;
-                func_020944a4((int)&sprite, (int)func_02005dac(2, 0), 6);
+                MIi_CpuCopy16((int)&sprite, (int)func_02005dac(2, 0), 6);
                 side = 1 - side;
                 i++;
             } while (i < 2);

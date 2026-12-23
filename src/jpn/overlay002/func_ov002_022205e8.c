@@ -1,14 +1,10 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 struct Node; struct node;
 struct Self { u16 id; u16 side:1; u16 slot:5; u16 rest2:10; u16 a:2; u16 blocked:1; u16 rest4:13; u16 f6; u16 f8; u16 f10; u16 f12; };
-struct Entry { unsigned id:13; unsigned rest:19; char tail[16]; };
-struct Player { char pad[0x30]; struct Entry cards[10]; char tail[1904]; };
 struct State { char pad[0x5a8]; int state; };
-struct Global { char pad[0xcec]; int side; };
 extern struct State data_ov002_022ce1a8;
-extern struct Global data_ov002_022d008c;
-extern struct Player data_ov002_022cf08c[];
+
 extern int func_ov002_0223de48(struct Node *self,int idx,int *out);
 extern u16 func_ov002_0223dda4(struct node *self,int idx);
 extern int func_ov002_021c2544(int side,int slot,int id);
@@ -33,14 +29,11 @@ int func_ov002_022205e8(struct Self *self,struct Self *other) {
    return 0x7f;
   case 0x7f:
    for(i=0;i<2;i++) {
-    struct Entry *card; char *flagsPtr;
-    side=data_ov002_022d008c.side^i;
-    card=&data_ov002_022cf08c[side&1].cards[5];
-    flagsPtr=(char *)&data_ov002_022cf08c[side&1]+0x64;
-    for(j=5;j<10;j++,card++,flagsPtr+=20) {
-     if(card->id && func_ov002_021c2544(side,j,card->id) && !func_ov002_021b3414(lo,hi,side,j)) {
+    side=data_ov002_022cf08c.turnPlayer^i;
+    for(j=5;j<10;j++) {
+     if(data_ov002_022cf08c.players[side&1].slots[j].card.id && func_ov002_021c2544(side,j,data_ov002_022cf08c.players[side&1].slots[j].card.id) && !func_ov002_021b3414(lo,hi,side,j)) {
       if(func_ov002_021b39e0(side,j,lo,hi)) {
-       unsigned flags=*(unsigned *)(flagsPtr+0x40);
+       unsigned flags=data_ov002_022cf08c.players[side&1].slots[j].flags;
        if(((flags>>1)|(flags>>2))&1) {
         if(side==other->side && j==other->slot) other->f8=self->f8;
        } else {
@@ -60,9 +53,3 @@ int func_ov002_022205e8(struct Self *self,struct Self *other) {
  }
  return 0;
 }
-
-
-
-
-
-

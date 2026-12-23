@@ -1,12 +1,13 @@
+#include <nitro/g2.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
 typedef struct { int state, index, step, timer; } Sequence;
 extern int func_02037208(int, int, int, int);
 extern void func_0208b0f0(int, int, int);
-extern void func_0208b0fc(int, int, int);
-extern void func_0208b108(int *, int *, int, int);
-extern void func_0208e318(int *, int, int, int, int);
+extern void MTX_Rot22_(int, int, int);
+extern void MTX_ScaleApply22(int *, int *, int, int);
 extern void func_0208e2f4(volatile u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern void func_ov002_022a57b8(int *, unsigned int, int);
@@ -26,11 +27,11 @@ void func_ov002_022a3b84(Sequence *p) {
             p->timer++;
             scale = 0x1000 - left * 3072 / 16;
             index = ((u16)((t << 16) / 8) >> 4) * 2;
-            func_0208b0fc((int)&m, data_020bef80[index], data_020bef80[index + 1]);
+            MTX_Rot22_((int)&m, data_020bef80[index], data_020bef80[index + 1]);
         }
-        func_0208b108(m._, m._, scale, scale);
+        MTX_ScaleApply22(m._, m._, scale, scale);
         G2x_SetBGyAffine_((u32)data_ov002_022d0fb4, &m, 128, 20, 0, -56);
-        func_0208e318((int *)0x04000050, 4, 63, t, left);
+        G2x_SetBlendAlpha_((int *)0x04000050, 4, 63, t, left);
         {
             u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00)>>8;
             *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits|4)<<8);
@@ -48,7 +49,7 @@ void func_ov002_022a3b84(Sequence *p) {
         scale = 0x1000 - left * 3072 / 16;
         func_0208b0f0((int)&m, scale, scale);
         G2x_SetBGyAffine_((u32)data_ov002_022d0fc4, &m, 128, 20, 0, -96);
-        func_0208e318((int *)0x04000050, 8, 63, t, left);
+        G2x_SetBlendAlpha_((int *)0x04000050, 8, 63, t, left);
         {
             u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00)>>8;
             *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits|8)<<8);

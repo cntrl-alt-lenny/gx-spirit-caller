@@ -1,13 +1,12 @@
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { char pad[0x18]; u32 f18; char pad1[4]; u32 f20; } state_02001d98_t;
 typedef struct { int a,b,first,count,e,f,g; signed char marks[4]; unsigned int compact:1; unsigned int rest:31; } Row;
 typedef struct { int a; int text[15]; int mode; char pad44[12]; int tab; char pad54[12]; int card; char pad64[32]; int refresh; char pad88[24]; Row rows[5]; } Screen;
-extern void *func_0208dd9c(void);
-extern int func_0208df94(void);
 /* The assembly Fill32 entry consumes value, destination and byte count. */
-extern void Fill32(int value, void *dest, int size);
-extern void func_02094504(int,void*,int);
 extern void func_02094688(const void*,void*,int);
 extern void func_02001d68(int);
 extern void func_02001d98(state_02001d98_t*,int);
@@ -37,8 +36,8 @@ extern int func_ov006_021c148c(void*,int,int);
 extern int data_ov006_0225e138[];
 extern char data_ov006_0224f448[];
 extern struct { int a; unsigned int language:3; unsigned int rest:29; } data_02104f4c;
-#define TILE(row,off,val) (((u16 *)(func_0208df94() + ((row)<<8)))[off] = (val))
-#define TILEINDEX(row,index,off,val) ((((u16 (*)[128])func_0208df94())[row] + (index))[off] = (val))
+#define TILE(row,off,val) (((u16 *)((char *)G2S_GetBG3ScrPtr() + ((row)<<8)))[off] = (val))
+#define TILEINDEX(row,index,off,val) ((((u16 (*)[128])G2S_GetBG3ScrPtr())[row] + (index))[off] = (val))
 #define ICON(k,x,y) func_ov006_021cb158(data_ov006_0225e138,3,(k),(x),(y))
 #define COUNT(kind) func_ov006_021b6f50(base,(kind),card)
 #define TEXT(s,x,y) func_02005088(p->text,(int)(s),(int)(vram+0x40),(x),(y),12)
@@ -51,13 +50,13 @@ int func_ov006_021bf844(Screen *p) {
     char *vram;
     Row *entry;
     int col,n,i,j,k,card;
-    vram=func_0208dd9c();
+    vram=G2S_GetBG3CharPtr();
     entry=&p->rows[p->tab];
     if(p->tab==4 && p->refresh==0) {
-        func_02094504(0,vram+0x2440,0x3000);
+        MIi_CpuClearFast(0,vram+0x2440,0x3000);
     } else {
         for(i=0;i<32;i++) Fill32(0,vram+0x1444+i*32,28);
-        func_02094504(0,vram+0x1840,0x3c00);
+        MIi_CpuClearFast(0,vram+0x1840,0x3c00);
     }
     { int band;
     for(band=0;band<4;band++) {

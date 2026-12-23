@@ -9,7 +9,7 @@ void func_ov004_021fe828(int file, int index, UiOam *dst) {
 
     Fill32(0, color, sizeof(color));
     for (i = 0; i < count; i++) {
-        func_020944a4(src, color, 6);
+        MIi_CpuCopy16(src, color, 6);
         Copy32(color, dst, sizeof(color));
         src += 6;
         dst++;

@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short f0;
     unsigned short flag0 : 1;
@@ -6,11 +8,7 @@ typedef struct {
 } Card021c1e44;
 typedef Card021c1e44 Card;
 struct node { char pad[8]; unsigned short arr8[5]; unsigned short f18; };
-struct Slot { unsigned int id:13; unsigned int rest:19; char pad[16]; };
-struct Board { char pad[0x30]; struct Slot slots[5]; char tail[0x7d4]; };
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
-extern char data_ov002_022cf1a2[];
+
 extern int func_ov002_021c1e44(Card021c1e44 *, int, int);
 extern int func_ov002_021c2084(Card *, int, int, int);
 extern int func_ov002_021c8940(int player, int slot);
@@ -24,15 +22,11 @@ extern unsigned short func_ov002_0223de94(struct node *, int);
 extern int func_ov002_021c93cc(int, int, int);
 extern unsigned int func_0202b890(int);
 int func_ov002_021e9ac4(Card *self, int player, int idx) {
-    int side;
-    int slot;
     int kind;
     unsigned short id;
     if (idx >= 5) return 0;
-    slot = idx * 20;
-    side = (player & 1) * 0x868;
-    if (((struct Board *)data_ov002_022cf16c)[player & 1].slots[idx].id == 0) return 0;
-    if (*(unsigned short *)(data_ov002_022cf1a4 + side + slot) == 0) return 0;
+    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) return 0;
+    if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) return 0;
     if (func_ov002_021c1e44(self, player, idx) != 0) return 0;
     if (func_ov002_021c2084(self, player, idx, 0) == 0) return 0;
     kind = func_ov002_021c8940(player, idx);
@@ -56,7 +50,7 @@ int func_ov002_021e9ac4(Card *self, int player, int idx) {
         }
         return 0;
     case 0x1977:
-        if (*(unsigned short *)(data_ov002_022cf1a2 + side + slot) != 0) return 0;
+        if (data_ov002_022cf16c.players[player & 1].slots[idx].value != 0) return 0;
         return func_ov002_021c84e0(player, idx) == 3;
     case 0x197d: return func_ov002_021c93cc(player, idx, *(unsigned short *)((char *)self + 8));
     case 0x1b45:
@@ -70,6 +64,3 @@ int func_ov002_021e9ac4(Card *self, int player, int idx) {
     }
     return 0;
 }
-
-
-

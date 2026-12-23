@@ -27,8 +27,9 @@
  * reverse-allocation order (r6=p, r5=idx, r4=val).
  */
 
+#include <nitro/mi.h>
+
 extern int  Task_PostLocked(void *arg0, int arg1, int arg2);
-extern void Fill32(int v, void *dst, int size);
 
 typedef struct {
     char  _pad[0x280];

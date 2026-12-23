@@ -4,23 +4,11 @@
  * two render flags, and arm the frame/HBlank IRQs; finally stash the arg in the
  * state struct's +8 word. Returns 1. 0x220 "full init" family — 7 members
  * differing ONLY in the trailing per-state struct pointer (ov006_core.h). */
-extern void func_02094504(int, int, int);
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
 extern void func_0200592c(void);
-extern void func_0208d1e4(int);
 extern void func_0208cc90(void);
-extern void func_0208da2c(int);
-extern void func_0208d4f0(int);
-extern void func_0208d3fc(int);
-extern void func_0208d138(int);
-extern void func_0208d0bc(int);
-extern void func_0208d030(int);
-extern void func_0208cfa4(int);
-extern void func_0208c8cc(int, int, int);
-extern void func_0208c8b0(int);
-extern void func_0208d8c0(int);
-extern void func_0208d7ac(int);
-extern void func_0208d6f4(int);
-extern void func_0208c940(void);
 extern void func_02021064(void);
 extern void func_02021190(int, int);
 extern void func_020211b4(int, int);
@@ -32,39 +20,39 @@ extern int  data_020c3e48[];
 extern int  data_ov006_0224f1fc[];
 
 int func_ov006_021b359c(int a) {
-    func_02094504(0xc0, 0x7000000, 0x400);
-    func_02094504(0xc0, 0x7000400, 0x400);
-    func_02094504(0, 0x5000000, 0x400);
-    func_02094504(0, 0x5000400, 0x400);
+    MIi_CpuClearFast(0xc0, 0x7000000, 0x400);
+    MIi_CpuClearFast(0xc0, 0x7000400, 0x400);
+    MIi_CpuClearFast(0, 0x5000000, 0x400);
+    MIi_CpuClearFast(0, 0x5000400, 0x400);
     func_0200592c();
-    func_0208d1e4(0x1ff);
-    func_02094504(0, 0x6800000, 0xa4000);
+    GX_SetBankForLCDC(0x1ff);
+    MIi_CpuClearFast(0, 0x6800000, 0xa4000);
     func_0208cc90();
     if (a != 0) {
-        func_0208da2c(0x60);
-        func_0208d4f0(3);
-        func_0208d3fc(0x10);
-        func_0208d138(4);
-        func_0208d0bc(8);
-        func_0208d030(0x80);
-        func_0208cfa4(0x100);
-        func_0208c8cc(1, 0, 1);
-        func_0208c8b0(0);
+        GX_SetBankForBG(0x60);
+        GX_SetBankForTex(3);
+        GX_SetBankForTexPltt(0x10);
+        GX_SetBankForSubBG(4);
+        GX_SetBankForSubOBJ(8);
+        GX_SetBankForSubBGExtPltt(0x80);
+        GX_SetBankForSubOBJExtPltt(0x100);
+        GX_SetGraphicsMode(1, 0, 1);
+        GXS_SetGraphicsMode(0);
     } else {
-        func_0208da2c(1);
-        func_0208d8c0(2);
-        func_0208d7ac(0x20);
-        func_0208d6f4(0x40);
-        func_0208d138(4);
-        func_0208d0bc(8);
-        func_0208d030(0x80);
-        func_0208cfa4(0x100);
-        func_0208c8cc(1, 0, 0);
-        func_0208c8b0(0);
+        GX_SetBankForBG(1);
+        GX_SetBankForOBJ(2);
+        GX_SetBankForBGExtPltt(0x20);
+        GX_SetBankForOBJExtPltt(0x40);
+        GX_SetBankForSubBG(4);
+        GX_SetBankForSubOBJ(8);
+        GX_SetBankForSubBGExtPltt(0x80);
+        GX_SetBankForSubOBJExtPltt(0x100);
+        GX_SetGraphicsMode(1, 0, 0);
+        GXS_SetGraphicsMode(0);
     }
     *(volatile unsigned short *)0x04000304 |= 0x8000;
     *(volatile unsigned long *)0x04000000 &= ~0x1f00;
-    func_0208c940();
+    GX_DispOn();
     *(volatile unsigned long *)0x04001000 &= ~0x1f00;
     *(volatile unsigned long *)0x04001000 |= 0x10000;
     data_02103da0[0] = 1;

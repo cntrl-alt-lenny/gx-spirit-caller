@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 struct F02201564_F2 {
     unsigned short bit0 : 1;
     unsigned short pad  : 5;
@@ -15,17 +17,10 @@ struct F02201564_Self {
     unsigned int f14_hi : 18;
 };
 
-struct F02201564_Ent {
-    unsigned char pad[0x30];
-    unsigned int v : 13;
-    unsigned int rest : 19;
-};
-
-extern unsigned char data_ov002_022cf16c[];
 extern int func_ov002_021bcd80(unsigned int bit0, int key);
 
 int func_ov002_02201564(struct F02201564_Self *self, int arg) {
-    struct F02201564_Ent *p;
+    Ov002Slot *p;
     if (arg != 0) {
         return 0;
     }
@@ -33,8 +28,8 @@ int func_ov002_02201564(struct F02201564_Self *self, int arg) {
     case 0x1f:
     case 0x20:
     case 0x21:
-        p = (struct F02201564_Ent *)(data_ov002_022cf16c + (self->a & 1) * 0x868 + self->b * 0x14);
-        if (p->v == 0) {
+        p = &data_ov002_022cf16c.players[self->a & 1].slots[self->b];
+        if (p->card.id == 0) {
             return 0;
         }
         return func_ov002_021bcd80(self->f2.bit0, (unsigned short)((unsigned char)self->a | ((unsigned char)self->b << 8))) != 0;

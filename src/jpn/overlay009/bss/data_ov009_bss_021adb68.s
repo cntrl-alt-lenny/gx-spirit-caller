@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_ov009_021adb68
-data_ov009_021adb68:
+        .global gOv009_KeypadDestructor
+gOv009_KeypadDestructor:
         .space 0xc

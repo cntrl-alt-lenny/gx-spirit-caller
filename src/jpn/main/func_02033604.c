@@ -18,14 +18,14 @@ typedef struct {
     int n;                   /* +0xea4 */
 } Obj_02033654;
 
-extern int func_020530fc(Elem_02033654 *e);
+extern int DWC_IsValidFriendData(Elem_02033654 *e);
 
 int func_02033604(Obj_02033654 *p)
 {
     int i;
     int count = 0;
     for (i = 0; i < p->n; i++) {
-        if (func_020530fc(&p->base[i]))
+        if (DWC_IsValidFriendData(&p->base[i]))
             count++;
     }
     return count;

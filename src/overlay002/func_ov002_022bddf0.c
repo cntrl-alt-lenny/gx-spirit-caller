@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -8,7 +10,6 @@ typedef struct {
 
 extern Rec data_020c9694[];
 extern u32 data_020c9690;
-extern void Fill32(u32 v, void *dst, u32 n);
 extern u16 func_0202bcb0(int a);
 extern int func_020059b0(void *key, void *table, u32 count, u32 stride, void *cmp);
 extern int func_ov002_022bde80(void);

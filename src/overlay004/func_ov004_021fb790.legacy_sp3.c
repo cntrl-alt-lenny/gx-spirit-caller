@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern void func_020939a4(u8 *out);
+extern void OS_GetOwnerInfo(u8 *out);
 extern void func_020a1e3c(void *callback);
 extern int func_020a3e34(int arg0, int arg1);
 extern int func_020a3f48(void *work, ConsoleInfo *user, u32 arg2, u32 arg3, u32 arg4);
@@ -9,7 +9,7 @@ void func_ov004_021fb790(u32 arg0, u32 arg1) {
     ConsoleInfo info;
     OwnerInfo owner;
 
-    func_020939a4((u8 *)&owner);
+    OS_GetOwnerInfo((u8 *)&owner);
     info.favoriteColor = owner.favoriteColor;
     info.nameLength = owner.nickNameLength;
     func_02094688(owner.nickName, info.name, owner.nickNameLength << 1);

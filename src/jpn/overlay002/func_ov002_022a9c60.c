@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int x,y; } Vec;
@@ -17,7 +19,6 @@ extern void func_ov002_022a6cc8(Vec *,void *,int,int,int);
 extern unsigned int func_02006178(void);
 /* The original passes self although the C definition has no parameters. */
 extern int func_ov002_022a8558();
-extern int func_0207ef74(void *,Sprite *,int);
 extern int func_ov002_022a69c0(struct Obj *self);
 extern int func_ov002_022a6aa0(char *self);
 void func_ov002_022a9c60(char *self) {
@@ -44,7 +45,7 @@ void func_ov002_022a9c60(char *self) {
             sprite.tile = (sprite.tile & ~0xf000) | 0x1000;
             n = ((n / 16)&1)*0x400 + 0xb980;
             sprite.tile = (sprite.tile & ~0x3ff) | (n/128);
-            func_0207ef74(data_ov002_022d0eb8,&sprite,1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&sprite,1);
         } else {
             a = ((*(u32 *)(self+0x580)>>1)&3)*0x200;
             b = (*(u32 *)(self+0x580)&3)*0x200;
@@ -60,7 +61,7 @@ void func_ov002_022a9c60(char *self) {
                         sprite.attr = (sprite.attr & 0xfe00ff00) | ((pos2.y-16)&255) | (((pos2.x-16)&511)<<16);
                         n=tile+0xb980+((j<10)<<11);
                         sprite.tile=(sprite.tile & ~0x3ff)|(n/128);
-                        func_0207ef74(data_ov002_022d0eb8,&sprite,1);
+                        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&sprite,1);
                     }
                 }
                 if (i==((Bits *)(self+0x594))->side && ((Bits *)(self+0x594))->index==11 && func_02006178()!=0 && func_ov002_022a8558(self)!=0) sel=((Bits *)(self+0x594))->offset;
@@ -76,7 +77,7 @@ void func_ov002_022a9c60(char *self) {
                         sprite.attr=(sprite.attr & 0xfe00ff00) | ((pos.y-16)&255) | (((pos.x-16)&511)<<16);
                         n=tile+0xb980;
                         sprite.tile=(sprite.tile & ~0x3ff)|(n/128);
-                        func_0207ef74(data_ov002_022d0eb8,&sprite,1);
+                        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&sprite,1);
                     }
                 }
                 side+=0xcc;
@@ -90,7 +91,7 @@ void func_ov002_022a9c60(char *self) {
     cursor.attr=(((cp.x-16)&511)<<16) | (((cp.y-16)&255) | 0x80000000);
     cursor.tile=0x400;
     if (((Bits *)(self+0x590))->index<=9) cursor.tile=(cursor.tile & ~0x3ff)|4;
-    func_0207ef74(data_ov002_022d0eb8,&cursor,1);
+    NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&cursor,1);
     if(func_ov002_022a69c0((struct Obj *)self)!=0) {
         colors[0]=31; colors[1]=24; colors[2]=28; colors[3]=31; colors[4]=3; colors[5]=18;
     } else {

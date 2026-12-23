@@ -9,15 +9,10 @@
  *     mov   r3, #0x0
  *     bx    ip
  */
+#include "game/ov002_duel.h"
 
-typedef struct {
-    char         _pad0[0xcec];
-    int          f_cec;
-} state_ov002_0226b204_t;
-
-extern state_ov002_0226b204_t data_ov002_022d016c;
 extern void func_ov002_0226acf8(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
 
 void func_ov002_0226b204(unsigned int arg) {
-    func_ov002_0226acf8(data_ov002_022d016c.f_cec, 0x14, arg & 0xffffu, 0);
+    func_ov002_0226acf8(data_ov002_022cf16c.turnPlayer, 0x14, arg & 0xffffu, 0);
 }

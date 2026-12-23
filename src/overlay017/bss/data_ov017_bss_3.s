@@ -1,28 +1,25 @@
-; Cluster A wave 4 — overlay 017 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 7 .bss symbols, range 0x021b87d4..0x021b8ac0.
-; split from the original cluster to carve out matched symbols (fragment 3 of 3, cm-bss-convert-6).
+; Variables of overlay 17 that start at zero.
 
         .bss
 
-        .global data_ov017_021b87d4
-data_ov017_021b87d4:
+        .global gOv017_NanrPath
+gOv017_NanrPath:
         .space 0x40
-        .global data_ov017_021b8814
-data_ov017_021b8814:
+        .global gOv017_NcgrPath
+gOv017_NcgrPath:
         .space 0x40
-        .global data_ov017_021b8854
-data_ov017_021b8854:
+        .global gOv017_NclrPath
+gOv017_NclrPath:
         .space 0x40
-        .global data_ov017_021b8894
-data_ov017_021b8894:
+        .global gOv017_Player
+gOv017_Player:
         .space 0x100
         .global data_ov017_021b8994
 data_ov017_021b8994:
         .space 0xfc
-        .global data_ov017_021b8a90
-data_ov017_021b8a90:
+        .global gOv017_DialogDestructor
+gOv017_DialogDestructor:
         .space 0xc
-        .global data_ov017_021b8a9c
-data_ov017_021b8a9c:
+        .global gOv017_Dialog
+gOv017_Dialog:
         .space 0x24

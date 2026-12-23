@@ -12,7 +12,7 @@ void func_ov004_021e7774(void) {
 
     data_ov004_02293b28 = func_ov004_021ff97c(sizeof(AossParams), 4);
     data_ov004_02293b24 = 0;
-    func_0209448c(0, &user, sizeof(user));
+    MIi_CpuClear16(0, &user, sizeof(user));
     user.kind = 0x50;
     user.nameLength = 0xc;
     func_02094688(data_ov004_022093e8, user.name, 0xc);

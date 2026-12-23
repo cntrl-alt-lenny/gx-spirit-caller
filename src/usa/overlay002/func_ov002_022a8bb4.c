@@ -1,10 +1,11 @@
 /* func_ov002_022a8bb4: lazily build a 2x10 "eligible" bitmask at
  * self+0x618 (func_ov002_021bc1a8(i,j)==0), then for every set bit post a
  * packed position record (from func_ov002_022a6cc8's two out-params) to
- * data_ov002_022d0eb8 via func_0207ef74. */
+ * data_ov002_022d0eb8 via NNS_G2dEntryOamManagerOam. */
+#include <nnsys/g2d.h>
+
 extern int func_ov002_021bc1a8(int a, int b);
 extern int func_ov002_022a6cc8(int *out, void *self, int a, int b, int c);
-extern void func_0207ef74(void *queue, void *event, int n);
 extern char data_ov002_022d0eb8[];
 
 struct Ov002EvtBuild {
@@ -48,7 +49,7 @@ void func_ov002_022a8bb4(char *self) {
                 b.packed = (b.packed & 0xfe00ff00) |
                            ((b.outY - 0x10) & 0xff) |
                            (unsigned)((b.outX - 0x10) << 23) >> 7;
-                func_0207ef74(data_ov002_022d0eb8, &b.packed, 1);
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &b.packed, 1);
             }
         }
     }

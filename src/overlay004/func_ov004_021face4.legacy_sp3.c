@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
-
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
 
 int func_ov004_021face4(int idx)
 {

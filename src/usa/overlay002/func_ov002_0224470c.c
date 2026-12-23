@@ -1,11 +1,10 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 id; u16 side:1; u16 pad:15; u16 x4; struct { u16 low:8; u16 high:8; } x6; char p[12]; u32 a:9; u32 b:1; u32 c:1; u32 d:1; u32 rest:20; };
 struct State { char pad[0x5b8]; int state; };
-struct Request { char pad[0xd44]; int ready; char pad2[0x28]; int player; int slot; int extra; };
 extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
-extern struct Request data_ov002_022d008c;
+
 extern int func_ov002_021ae3a4(int x);
 extern void func_ov002_0223dbd0(struct Self *self, int side, int slot);
 extern int func_ov002_0223fc8c(void *arg0, int arg1, int arg2);
@@ -16,7 +15,7 @@ int func_ov002_0224470c(struct Self *self) {
     switch (data_ov002_022ce1a8.state) {
     case 0:
         if (self->side != self->d && self->side == self->b && func_ov002_022576f4(self)) {
-            if (data_ov002_022cd664[self->side] == 1) data_ov002_022d008c.ready = 1;
+            if (data_ov002_022cd664[self->side] == 1) data_ov002_022cf08c.dialogResult = 1;
             else func_ov002_021ae3a4(0x13a);
             data_ov002_022ce1a8.state++;
             return 0;
@@ -24,14 +23,14 @@ int func_ov002_0224470c(struct Self *self) {
         return 1;
     case 1:
     case 4:
-        if (!data_ov002_022d008c.ready) return 1;
+        if (!data_ov002_022cf08c.dialogResult) return 1;
         func_ov002_02259274(self->side, self->id, (int)func_ov002_0223fc8c);
         data_ov002_022ce1a8.state++;
         return 0;
     case 2:
     case 5:
         if (func_ov002_0225930c()) {
-            func_ov002_0223dbd0(self, data_ov002_022d008c.player, data_ov002_022d008c.slot + data_ov002_022d008c.extra);
+            func_ov002_0223dbd0(self, data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
             if (func_ov002_022576f4(self) >= 2 && self->x6.high < 2) {
                 data_ov002_022ce1a8.state++;
                 return 0;
@@ -41,12 +40,10 @@ int func_ov002_0224470c(struct Self *self) {
         data_ov002_022ce1a8.state -= 2;
         return 0;
     case 3:
-        if (data_ov002_022cd664[self->side] == 1) data_ov002_022d008c.ready = 1;
+        if (data_ov002_022cd664[self->side] == 1) data_ov002_022cf08c.dialogResult = 1;
         else func_ov002_021ae3a4(0x13b);
         data_ov002_022ce1a8.state++;
         return 0;
     default: return 0;
     }
 }
-
-

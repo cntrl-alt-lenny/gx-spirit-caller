@@ -1,3 +1,4 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
 struct Node {
@@ -6,14 +7,8 @@ struct Node {
  unsigned short :2; unsigned short blocked:1; unsigned short :3; unsigned short key:9; unsigned short :1;
  unsigned short pad[3]; unsigned short enabled;
 };
-struct Key { u32 id:13; u32 flag:1; u32 :8; u32 kind:8; u32 :2; };
-struct Slot { char pad0[12]; u32 count; char pad[32]; struct { struct Key key; char pad[16]; } entries[12]; struct Key keys[466]; };
-struct Count { u32 count; char pad[0x864]; };
 struct State { char pad[0x5a8]; int state; };
-struct Choice { char pad[0xd0]; u32 flags; char pad2[0xc7c]; int active; char pad3[16]; int mode; };
-extern struct Slot data_ov002_022cf16c[];
-extern struct Count data_ov002_022cf178[];
-extern struct Choice data_ov002_022d016c;
+
 extern struct State data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
@@ -30,16 +25,16 @@ int func_ov002_0221671c(struct Node *self) {
  if (self->blocked) return 0;
  side = self->side;
  key = self->key;
- if (key != data_ov002_022cf16c[side & 1].entries[self->index].key.kind * 2 + data_ov002_022cf16c[side & 1].entries[self->index].key.flag) return 0;
- if (data_ov002_022d016c.flags & 1) return 0;
+ if (key != data_ov002_022cf16c.players[side & 1].slots[self->index].card.index * 2 + data_ov002_022cf16c.players[side & 1].slots[self->index].card.player) return 0;
+ if (data_ov002_022cf16c.flags & 1) return 0;
  if (self->enabled == 0) return 0;
  switch(data_ov002_022ce288.state) {
  case 0x80: {
  unsigned i, count=0;
- unsigned limit = data_ov002_022cf178[side & 1].count;
+ unsigned limit = data_ov002_022cf16c.players[side & 1].handCount;
  for (i=0; i < limit; i++) {
- if (func_ov002_0226eb48(self->side, data_ov002_022cf16c[self->side & 1].keys[i].kind * 2 + data_ov002_022cf16c[self->side & 1].keys[i].flag)) count++;
- limit = data_ov002_022cf16c[self->side & 1].count;
+ if (func_ov002_0226eb48(self->side, data_ov002_022cf16c.players[self->side & 1].hand[i].index * 2 + data_ov002_022cf16c.players[self->side & 1].hand[i].player)) count++;
+ limit = data_ov002_022cf16c.players[self->side & 1].handCount;
  }
  if(count == 0) return 0x78;
  func_ov002_021ae400(self->side,0x27);
@@ -52,9 +47,9 @@ int func_ov002_0221671c(struct Node *self) {
  else func_ov002_022592b8(6);
  return 0x7e;
  case 0x7e:
- if(data_ov002_022d016c.active == 0) return 0x80;
- if(data_ov002_022d016c.mode != 4 && data_ov002_022d016c.mode != 6) return 0x7f;
- func_ov002_02271a78(data_ov002_022d016c.mode == 4 ? 1 : 0,0,0);
+ if(data_ov002_022cf16c.selectionDone == 0) return 0x80;
+ if(data_ov002_022cf16c.selectedAction != 4 && data_ov002_022cf16c.selectedAction != 6) return 0x7f;
+ func_ov002_02271a78(data_ov002_022cf16c.selectedAction == 4 ? 1 : 0,0,0);
  return 0x7d;
  case 0x7d:
  if(data_ov002_022cd300.flag3) return 0x7f;
@@ -70,10 +65,3 @@ int func_ov002_0221671c(struct Node *self) {
  }
  return 0;
 }
-
-
-
-
-
-
-

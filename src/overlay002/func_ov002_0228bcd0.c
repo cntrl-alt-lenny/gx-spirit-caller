@@ -1,14 +1,12 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
+
 typedef struct { u16 id; u16 side:1, zone:5, tag:6, mode:2, flip:1, rest:1; u16 pad4:6, code:9, rest4:1; char pad[14]; u32 value; } Card;
 struct Card97050;
 typedef struct { u16 side:1; u16 rest:15; char pad[22]; } Flag;
 typedef struct { int id; int (*test)(Card *, Card *); } Request;
-typedef struct { u32 id:13, bit13:1, rest:8, byte22:8, end:2; char pad[16]; } Row;
 extern char data_ov002_022ce288[];
 extern char data_ov002_022ce58a[];
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022d016c[];
+
 extern unsigned int func_0202b878(int id);
 extern unsigned int func_0202b8c0(int id);
 extern int func_0203158c(int x);
@@ -37,18 +35,16 @@ int func_ov002_0228bcd0(int side, Request *req, Card *other) {
         }
         if (func_0202b8c0(id) == 4 && func_ov002_021c3ae4(side, 0x19a3)) {
             int k = 5;
-            char *base = data_ov002_022cf16c + (side & 1) * 0x868 + 0x64;
-            Row *row = (Row *)(data_ov002_022cf16c + (side & 1) * 0x868 + 0x94);
-            for (; k < 10; k++, base += 20, row++) {
-                if (id == func_ov002_021b9ecc(side, k) && *(u16 *)(base + 0x38) == 0) {
+            for (; k < 10; k++) {
+                if (id == func_ov002_021b9ecc(side, k) && data_ov002_022cf16c.players[side & 1].slots[k].active == 0) {
                     Card card = {0};
                     card.id = (u16)id;
                     card.side = (u16)side;
                     card.zone = (u16)k;
-                    card.code = (u16)(row->bit13 + (row->byte22 << 1));
+                    card.code = (u16)(data_ov002_022cf16c.players[side & 1].slots[k].card.player + (data_ov002_022cf16c.players[side & 1].slots[k].card.index << 1));
                     card.flip = 0;
                     if (func_ov002_021fc3e8(&card, other)) {
-                        *(int *)(data_ov002_022d016c + 0xd6c) = side;
+                        data_ov002_022cf16c.selectionPlayer = side;
                         func_ov002_02259774(side, k, 0, 3);
                         return 1;
                     }
@@ -57,25 +53,21 @@ int func_ov002_0228bcd0(int side, Request *req, Card *other) {
         }
     }
     for (j = 0; j < 2; j++) {
-        char *base;
-        Row *row;
         player = side ^ j;
-        base = data_ov002_022cf16c + (player & 1) * 0x868;
-        row = (Row *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x30);
-        for (i = 0; i <= 10; base += 20, row++, i++) {
+        for (i = 0; i <= 10; i++) {
             if (id == func_ov002_021b9ecc(player, i)) {
-                if (player == side || (func_0203158c(id) && *(u16 *)(base + 0x38))) {
+                if (player == side || (func_0203158c(id) && data_ov002_022cf16c.players[player & 1].slots[i].active)) {
                     Card card = {0};
                     int valid;
                     card.id = (u16)id;
                     card.side = (u16)player;
                     card.zone = (u16)i;
-                    card.code = (u16)(row->bit13 + (row->byte22 << 1));
+                    card.code = (u16)(data_ov002_022cf16c.players[player & 1].slots[i].card.player + (data_ov002_022cf16c.players[player & 1].slots[i].card.index << 1));
                     card.flip = player != side;
-                    if (*(u16 *)(base + 0x38)) valid = func_ov002_021fc1a0(&card, other);
+                    if (data_ov002_022cf16c.players[player & 1].slots[i].active) valid = func_ov002_021fc1a0(&card, other);
                     else valid = func_ov002_021fc3e8(&card, other);
                     if (valid && !func_ov002_02297050((struct Card97050 *)&card) && req->test(&card, other)) {
-                        *(int *)(data_ov002_022d016c + 0xd6c) = side;
+                        data_ov002_022cf16c.selectionPlayer = side;
                         func_ov002_02259774(player, i, 0, 3);
                         return 1;
                     }
@@ -85,20 +77,17 @@ int func_ov002_0228bcd0(int side, Request *req, Card *other) {
     }
     index = func_ov002_021c3b60(side, req->id);
     if (index >= 0 && func_ov002_022819d4(side)) {
-        Row *row = (Row *)(data_ov002_022cf16c + (side & 1) * 0x868 + 0x120 + index * 4);
+        Ov002CardWord *row = &data_ov002_022cf16c.players[side & 1].hand[index];
         Card card = {0};
         card.id = id;
         card.side = (u16)side;
         card.zone = 11;
-        card.code = (u16)(row->bit13 + (row->byte22 << 1));
+        card.code = (u16)(row->player + (row->index << 1));
         if (func_ov002_021fc3e8(&card, other) && !func_ov002_02297050((struct Card97050 *)&card) && req->test(&card, other)) {
-            *(int *)(data_ov002_022d016c + 0xd6c) = side;
+            data_ov002_022cf16c.selectionPlayer = side;
             func_ov002_02259774(side, 11, index, 3);
             return 1;
         }
     }
     return 0;
 }
-
-
-

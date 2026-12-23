@@ -1,0 +1,55 @@
+#include <nitro/mi.h>
+#include <nitro/os_irq.h>
+#include <nitro/os_sync.h>
+
+extern int CARD_CheckEnabled(void);
+extern int CARDi_TryReadCardDma(void *);
+extern void CARD_WaitRomAsync(void *);
+extern void CARDi_SetTask(int);
+extern void CARDi_ReadRomSyncCore(void *);
+typedef struct { char p0[0x1c]; int b,c,d,a; char p2c[0xc]; int e,f; char p40[0xc4]; int owner; char p108[4]; char queue[8]; int flags; } Core;
+extern Core data_021a84c0;
+extern int data_021a8ae0;
+extern char data_021a8b00[];
+extern int data_021a63d0[];
+void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g) {
+    Core *const base = &data_021a84c0;
+    void *request = data_021a8b00;
+    int saved;
+    int flags;
+    CARD_CheckEnabled();
+    saved = OS_DisableIrq();
+    flags = base->flags;
+    while (flags & 4) {
+        OS_SleepThread(base->queue);
+        flags = base->flags;
+    }
+    base->flags |= 4;
+    base->e = (int)e;
+    base->f = (int)f;
+    OS_RestoreIrq(saved);
+    base->a = a;
+    base->b = b + data_021a8ae0;
+    base->c = (int)c;
+    base->d = d;
+    if (a <= 3) MI_StopDma(a);
+    if (CARDi_TryReadCardDma(request)) {
+        if (g) return;
+        CARD_WaitRomAsync((void *)g);
+        return;
+    }
+    if (g) {
+        CARDi_SetTask((int)CARDi_ReadRomSyncCore);
+        return;
+    }
+    base->owner = data_021a63d0[1];
+    CARDi_ReadRomSyncCore(base);
+}
+
+
+
+
+
+
+
+

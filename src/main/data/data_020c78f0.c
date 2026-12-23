@@ -1,17 +1,5 @@
-/* data_020c78f0 (24 bytes, 4-aligned): resource-manifest header record.
- * Consumer: src/overlay021/func_ov021_021aaadc.c:12,22 (already-matched C,
- * "Ov021_BuildGlyphLayout")
- * -- `*(int *)o = func_020211c8(data_020c78f0);`, treats it as an opaque
- * resource base pointer, no per-field access visible in this consumer.
- * relocs.txt: offset+0x04 -> 0x020c7908 (= this symbol's own end
- * address, self+0x18); offset+0x0c -> 0x020c7a04. Both already have
- * kind:data(any) placeholder names. Offsets 0x00/0x08/0x10/0x14 have no
- * relocations. Field labels (tag/count) are inferred from the symmetric
- * 0xf1/0xf0 high-byte pattern and payload-pointer positioning, not
- * consumer-proven -- the one known reader doesn't dereference individual
- * fields.
- * Not const: original section is .data (delinks.txt line 4), not .rodata.
- */
+/* The script of the staff roll; Ov021_OpenStaffRoll starts it. Each pair is a list of commands and
+ * a number. */
 extern char data_020c7908[];
 extern char data_020c7a04[];
 

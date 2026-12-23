@@ -6,7 +6,7 @@ void func_ov004_021e38fc(const char *name, UiLoadFunc callback)
     void *buf;
 
     buf = func_ov004_021fdb14(func_ov004_021e3944(name), &size, 4);
-    func_0209281c(buf, size);
+    DC_FlushRange(buf, size);
     callback(buf, 0, size);
     func_ov004_021fdad8(buf);
 }

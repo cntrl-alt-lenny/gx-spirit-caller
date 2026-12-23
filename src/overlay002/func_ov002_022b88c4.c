@@ -1,8 +1,9 @@
+#include <runtime/stdio.h>
+#include <runtime/string.h>
+
 typedef struct { int pad[4]; int tick; } Context;
 typedef struct { short id; unsigned char a, b, c, d; unsigned short flags; } Entry;
 extern int func_ov002_022b9388(int unused, int arg1, int arg2, int arg3, int arg4);
-extern int func_020a978c(char *, const char *, ...);
-extern char *func_020aaf10(char *dst, const char *src);
 extern int data_ov002_022ccc1c[], data_ov002_022ccc28[], data_ov002_022ccc38[];
 extern char data_ov002_022cd014[];
 extern char data_ov002_022cd018[];
@@ -32,12 +33,12 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
             int flags = entry->flags;
             if (flags & 4) {
                 if (ctx->tick % 40 == 0) {
-                    func_020a978c(buf, data_ov002_022cd014);
+                    sprintf(buf, data_ov002_022cd014);
                     result = 256;
                 }
             } else if (flags & 16) {
                 if (ctx->tick % 40 == 0) {
-                    func_020a978c(buf, data_ov002_022cd018);
+                    sprintf(buf, data_ov002_022cd018);
                     result = ctx->tick / 40 % 2 + 256;
                 }
             } else {
@@ -63,15 +64,15 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
                     }
                     if (frame >= 0) {
                         if (slotOrForced != 0 && (flags & 2)) frame = 0;
-                        func_020a978c(buf, data_ov002_022cd01c, frame + 1);
-                        if (frame == 0 && (entry->flags & 2)) func_020aaf10(buf, data_ov002_022cd024);
+                        sprintf(buf, data_ov002_022cd01c, frame + 1);
+                        if (frame == 0 && (entry->flags & 2)) strcat(buf, data_ov002_022cd024);
                         result = 0;
                     }
                 } else if (ctx->tick % 40 == 0) {
                     frame = ctx->tick / 40 % count;
                     if (slotOrForced != 0 && (flags & 2)) frame = 0;
-                    func_020a978c(buf, data_ov002_022cd01c, count == 1 ? frame : frame + 1);
-                    if (frame == 0 && (entry->flags & 2)) func_020aaf10(buf, data_ov002_022cd024);
+                    sprintf(buf, data_ov002_022cd01c, count == 1 ? frame : frame + 1);
+                    if (frame == 0 && (entry->flags & 2)) strcat(buf, data_ov002_022cd024);
                     result = 0;
                 }
             }
@@ -79,12 +80,12 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
             int flags = entry->flags;
             if (flags & 4) {
                 if (ctx->tick % 40 == 0) {
-                    func_020a978c(buf, data_ov002_022cd014);
+                    sprintf(buf, data_ov002_022cd014);
                     result = 257;
                 }
             } else if (flags & 32) {
                 if (ctx->tick % 40 == 0) {
-                    func_020a978c(buf, data_ov002_022cd028);
+                    sprintf(buf, data_ov002_022cd028);
                     result = ctx->tick / 40 % 2 + 256;
                 }
             } else {
@@ -110,15 +111,15 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
                     }
                     if (frame >= 0) {
                         if (slotOrForced != 0 && (flags & 2)) frame = 0;
-                        func_020a978c(buf, data_ov002_022cd02c, frame + 1);
-                        if (frame == 0 && (entry->flags & 2)) func_020aaf10(buf, data_ov002_022cd024);
+                        sprintf(buf, data_ov002_022cd02c, frame + 1);
+                        if (frame == 0 && (entry->flags & 2)) strcat(buf, data_ov002_022cd024);
                         result = 0;
                     }
                 } else if (ctx->tick % 40 == 0) {
                     frame = ctx->tick / 40 % count;
                     if (slotOrForced != 0 && (flags & 2)) frame = 0;
-                    func_020a978c(buf, data_ov002_022cd02c, count == 1 ? frame : frame + 1);
-                    if (frame == 0 && (entry->flags & 2)) func_020aaf10(buf, data_ov002_022cd024);
+                    sprintf(buf, data_ov002_022cd02c, count == 1 ? frame : frame + 1);
+                    if (frame == 0 && (entry->flags & 2)) strcat(buf, data_ov002_022cd024);
                     result = 0;
                 }
             }
@@ -127,53 +128,53 @@ int func_ov002_022b88c4(Context *ctx, int id, int active, int side, char *out, i
         if (side != 0) {
             if (entry->flags & 8) {
                 if (ctx->tick % 40 == 0) {
-                    func_020a978c(buf, data_ov002_022cd034);
+                    sprintf(buf, data_ov002_022cd034);
                     result = 256;
                 }
             } else if (entry->flags & 64) {
                 if (ctx->tick % 40 == 0) {
-                    func_020a978c(buf, data_ov002_022cd038);
+                    sprintf(buf, data_ov002_022cd038);
                     result = ctx->tick / 40 % 2 + 256;
                 }
             } else {
                 count = entry->c;
                 if (count == 3) {
                     if (ctx->tick % 20 == 0) {
-                        func_020a978c(buf, data_ov002_022cd03c, data_ov002_022ccc38[ctx->tick / 20 % 4] + 1);
+                        sprintf(buf, data_ov002_022cd03c, data_ov002_022ccc38[ctx->tick / 20 % 4] + 1);
                         result = 0;
                     }
                 } else if (ctx->tick % 40 == 0) {
                     frame = ctx->tick / 40 % count;
-                    func_020a978c(buf, data_ov002_022cd03c, count == 1 ? frame : frame + 1);
+                    sprintf(buf, data_ov002_022cd03c, count == 1 ? frame : frame + 1);
                     result = 0;
                 }
             }
         } else {
             if (entry->flags & 8) {
                 if (ctx->tick % 40 == 0) {
-                    func_020a978c(buf, data_ov002_022cd034);
+                    sprintf(buf, data_ov002_022cd034);
                     result = 257;
                 }
             } else if (entry->flags & 128) {
                 if (ctx->tick % 40 == 0) {
-                    func_020a978c(buf, data_ov002_022cd044);
+                    sprintf(buf, data_ov002_022cd044);
                     result = ctx->tick / 40 % 2 + 256;
                 }
             } else {
                 count = entry->d;
                 if (count == 3) {
                     if (ctx->tick % 20 == 0) {
-                        func_020a978c(buf, data_ov002_022cd048, data_ov002_022ccc38[ctx->tick / 20 % 4] + 1);
+                        sprintf(buf, data_ov002_022cd048, data_ov002_022ccc38[ctx->tick / 20 % 4] + 1);
                         result = 0;
                     }
                 } else if (ctx->tick % 40 == 0) {
                     frame = ctx->tick / 40 % count;
-                    func_020a978c(buf, data_ov002_022cd048, count == 1 ? frame : frame + 1);
+                    sprintf(buf, data_ov002_022cd048, count == 1 ? frame : frame + 1);
                     result = 0;
                 }
             }
         }
     }
-    if (result >= 0) func_020a978c(out, data_ov002_022cd050, entry->id, buf);
+    if (result >= 0) sprintf(out, data_ov002_022cd050, entry->id, buf);
     return result;
 }

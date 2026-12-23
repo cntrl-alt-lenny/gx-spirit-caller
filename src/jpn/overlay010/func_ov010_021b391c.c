@@ -2,6 +2,11 @@
  * The three variables below belong to this file. The functions here reach the
  * later two by an offset from the first, which mwccarm does only for variables
  * defined in the same file; every other file uses data_ov010_021b8c44 alone. */
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nnsys/fnd.h>
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct {
@@ -42,20 +47,11 @@ extern struct { char pad[0xb6c]; int index; char padb70[0x30]; int fieldba0; } d
 extern struct { char pad[0x1c]; int field; } data_02104e3c;
 extern struct { int pad; u32 flags:3; u32 rest:29; } data_02104e6c;
 /* Fill32 is an assembly fill routine with value, destination and size in r0-r2. */
-extern void Fill32(int value, void *dest, int size);
-extern void func_0207ddc8(Heap *heap, int a, int b);
 extern void func_02005910(void);
-extern void func_0208d0fc(int a0);
-extern void func_02094410(int value, void *dest, unsigned int size);
 extern int func_0208cba8(void);
-extern void func_0208d944(int v);
-extern void func_0208d7d8(int v);
-extern void func_0208d6c4(int v);
-extern void func_0208c7e4(u32 a, u32 b, u32 c);
 extern void func_02005be0(int flags);
-extern void func_0207f338(void);
 extern int func_0207f050(void *p, int start, int count, int bank);
-extern void func_0207e7d0(Loader *self);
+extern void NNS_G2dInitAnimCtrl(Loader *self);
 extern void func_02001a14(int mask);
 extern int func_0202ada4(int a0);
 extern void func_0202adc8(int arg0);
@@ -66,13 +62,8 @@ extern void func_ov010_021b2af8(void);
 extern void func_ov010_021b31ac(int a, int b, int c);
 extern void func_ov010_021b5798(void);
 extern void func_ov010_021b789c(void);
-extern void func_0208c79c(u16 *reg, int value);
-extern void func_0208c858(void);
 extern int func_ov010_021b5b3c(void);
 extern int func_ov010_021b7c60(void);
-extern void func_0207eb80(Sprites *s);
-extern void func_0207ecac(Sprites *s);
-extern int func_0207ef74(Sprites *s, u16 *p, int count);
 extern u16 data_ov010_021b8cb4[];
 extern int func_ov010_021b3068(u16 **out, int tile, int level);
 extern int func_ov010_021b5c88(void);
@@ -93,21 +84,21 @@ int func_ov010_021b391c(int mode) {
     *(volatile u32 *)0x04000000 &= ~0x1f00;
     *(volatile u16 *)0x04000050 = 0;
     Fill32(0, &data_ov010_021b8c44, sizeof(View));
-    func_0207ddc8(&data_ov010_021b8c08, data_02104e3c.field, 4);
+    NNS_FndInitAllocatorForExpHeap(&data_ov010_021b8c08, data_02104e3c.field, 4);
     func_02005910();
-    func_0208d0fc(0x1ff);
-    func_02094410(0, (void *)0x06800000, 0xa4000);
+    GX_SetBankForLCDC(0x1ff);
+    MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
     func_0208cba8();
     *(volatile u16 *)0x04000304 |= 0x8000;
-    func_02094410(0x200, (void *)0x07000000, 0x400);
-    func_02094410(0, (void *)0x05000000, 0x400);
-    func_0208d944(1);
+    MIi_CpuClearFast(0x200, (void *)0x07000000, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
+    GX_SetBankForBG(1);
     *(volatile u32 *)0x04000000 &= ~0x07000000;
     *(volatile u32 *)0x04000000 &= ~0x38000000;
-    func_0208d0fc(2);
-    func_0208d7d8(0x30);
-    func_0208d6c4(0x40);
-    func_0208c7e4(1,0,0);
+    GX_SetBankForLCDC(2);
+    GX_SetBankForOBJ(0x30);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetGraphicsMode(1,0,0);
     bg = (volatile u16 *)0x04000008;
     value = bg[0];
     value &= 0x43;
@@ -128,9 +119,9 @@ int func_ov010_021b391c(int mode) {
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & 0xffcfffef) | 0x10;
     *(volatile u32 *)0x04000000 &= 0xffbfff9f;
     func_02005be0(1);
-    func_0207f338();
+    NNS_G2dInitOamManagerModule();
     func_0207f050(&data_ov010_021b8c44.sprites,0,0x80,0);
-    func_0207e7d0(&data_ov010_021b8c18);
+    NNS_G2dInitAnimCtrl(&data_ov010_021b8c18);
     func_02001a14(15);
     func_0202ada4((int)data_ov010_021b8c44.text);
     data_ov010_021b8c44.text[0] = data_02104e6c.flags;
@@ -159,8 +150,8 @@ int func_ov010_021b3b58(void) {
     }
     data_ov010_021b8c44.fadeLength = 81920;
     data_ov010_021b8c44.fade = 81920;
-    func_0208c79c((u16 *)0x0400006c, -16);
-    func_0208c79c((u16 *)0x0400106c, -16);
+    GXx_SetMasterBrightness_((u16 *)0x0400006c, -16);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c, -16);
     return 1;
 }
 
@@ -173,13 +164,13 @@ int func_ov010_021b3be4(void) {
     *(volatile u16 *)0x0400000a = (*(volatile u16 *)0x0400000a & ~3) | 1;
     *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & ~3) | 2;
     *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & ~3) | 3;
-    func_0208c858();
+    GX_DispOn();
     v = data_ov010_021b8c44.fade - 4096;
     data_ov010_021b8c44.fade = v;
     if (v < 0) view->fade = 0;
-    func_0208c79c((u16 *)0x0400006c, -(view->fade << 4) / view->fadeLength);
+    GXx_SetMasterBrightness_((u16 *)0x0400006c, -(view->fade << 4) / view->fadeLength);
     if (view->fade == 0) {
-        func_0208c79c((u16 *)0x0400006c, 0);
+        GXx_SetMasterBrightness_((u16 *)0x0400006c, 0);
         ret = 1;
     }
     switch (view->mode) {
@@ -195,15 +186,15 @@ int func_ov010_021b3cd8(void) {
     int ret = 0;
     View *view = &data_ov010_021b8c44;
     int count = 0;
-    func_0207ecac(&data_ov010_021b8c44.sprites);
-    func_0207eb80(&data_ov010_021b8c44.sprites);
+    NNS_G2dApplyOamManagerToHW(&data_ov010_021b8c44.sprites);
+    NNS_G2dResetOamManagerBuffer(&data_ov010_021b8c44.sprites);
     count += func_ov010_021b3068(&out, 0, data_ov010_021b8c44.blend);
     switch (data_ov010_021b8c44.mode) {
     case 1: ret = func_ov010_021b5c88(); break;
     case 2: ret = func_ov010_021b7dac(); break;
     case 3: break;
     }
-    if (count > 0) func_0207ef74(&view->sprites, data_ov010_021b8cb4, (u16)count);
+    if (count > 0) NNS_G2dEntryOamManagerOam(&view->sprites, data_ov010_021b8cb4, (u16)count);
     if (ret == 1) {
         data_ov010_021b8c44.fadeLength = 0x14000;
         data_ov010_021b8c44.fade = 0x14000;
@@ -220,12 +211,12 @@ int func_ov010_021b3da0(void) {
     data_ov010_021b8c44.fade = v;
     if (v < 0) view->fade = 0;
     v = -(view->fade << 4) / view->fadeLength;
-    func_0208c79c((u16 *)0x0400006c, -16 - v);
+    GXx_SetMasterBrightness_((u16 *)0x0400006c, -16 - v);
     if (view->fade == 0) {
         v = *(unsigned int *)reg;
         v &= ~0x1f00;
         *(unsigned int *)reg = v;
-        func_0208c79c((u16 *)(reg + 0x6c), -16);
+        GXx_SetMasterBrightness_((u16 *)(reg + 0x6c), -16);
         ret = 1;
     }
     switch (view->mode) {

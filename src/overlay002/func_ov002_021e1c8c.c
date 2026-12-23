@@ -1,12 +1,9 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_duel.h"
+
 struct Card { u32 id:13; u32 lo:1; u32 middle:8; u32 hi:8; u32 end:2; };
 union Event { u32 value; struct EventBits { u32 index:9; u32 side:1; u32 yes:1; u32 other:1; u32 kind:4; u32 rest:16; } b; };
-struct Player { char pad[0xf8]; struct Card card; char tail[0x76c]; };
-struct Global { char pad[0xcec]; int side; char gap[8]; int flag; };
-extern struct Player data_ov002_022cf16c[];
-extern struct Global data_ov002_022d016c;
+
+
 extern unsigned int func_0202b878(int id);
 extern int func_0202e234(int x);
 extern int func_0202e2c8(int unused0);
@@ -60,7 +57,7 @@ void func_ov002_021e1c8c(int side,int tag,int unused,struct Card *card,int mode)
  break;
  case 0x1a62:
  if(!disabled) {
- u8 n=(owner==data_ov002_022d016c.side)+1;
+ u8 n=(owner==data_ov002_022cf16c.turnPlayer)+1;
  func_ov002_021e276c(owner,(u16)id,(u16)(1|(n<<4)),(u16)(card->lo+(card->hi<<1)));
  }
  break;
@@ -72,7 +69,7 @@ void func_ov002_021e1c8c(int side,int tag,int unused,struct Card *card,int mode)
  int i;
  for(i=0;i<2;i++) {
  if(func_ov002_021baca8(i,10,0x169f)) {
- func_ov002_021e30b4((((u32)i<<31)&0x80000000)|0x3c000000|(((owner!=i)<<24)&0x1000000)|0x2a169f,(u16)(data_ov002_022cf16c[i&1].card.lo+(data_ov002_022cf16c[i&1].card.hi<<1)),event.value);
+ func_ov002_021e30b4((((u32)i<<31)&0x80000000)|0x3c000000|(((owner!=i)<<24)&0x1000000)|0x2a169f,(u16)(data_ov002_022cf16c.players[i&1].slots[10].card.player+(data_ov002_022cf16c.players[i&1].slots[10].card.index<<1)),event.value);
  }
  }
  }
@@ -80,7 +77,7 @@ void func_ov002_021e1c8c(int side,int tag,int unused,struct Card *card,int mode)
  int i;
  for(i=0;i<2;i++) {
  if(func_ov002_021baca8(i,10,0x187f)) {
- func_ov002_021e30b4((((u32)i<<31)&0x80000000)|0x3c000000|(((owner!=i)<<24)&0x1000000)|0x2a187f,(u16)(data_ov002_022cf16c[i&1].card.lo+(data_ov002_022cf16c[i&1].card.hi<<1)),event.value);
+ func_ov002_021e30b4((((u32)i<<31)&0x80000000)|0x3c000000|(((owner!=i)<<24)&0x1000000)|0x2a187f,(u16)(data_ov002_022cf16c.players[i&1].slots[10].card.player+(data_ov002_022cf16c.players[i&1].slots[10].card.index<<1)),event.value);
  }
  }
  }
@@ -107,14 +104,14 @@ void func_ov002_021e1c8c(int side,int tag,int unused,struct Card *card,int mode)
  case 0x1522:
  if(side==owner && active && mode) {
  int n;
- if(owner==data_ov002_022d016c.side) n=(data_ov002_022d016c.flag!=0)<<1; else n=1;
+ if(owner==data_ov002_022cf16c.turnPlayer) n=(data_ov002_022cf16c.phase!=0)<<1; else n=1;
  func_ov002_021e276c(owner,(u16)id,(u16)(1|((u8)(n&15)<<4)),(u16)(card->lo+(card->hi<<1)));
  }
  break;
  case 0x185c:
  if(active) {
  int n;
- if(owner==data_ov002_022d016c.side) n=(data_ov002_022d016c.flag!=0)<<1; else n=1;
+ if(owner==data_ov002_022cf16c.turnPlayer) n=(data_ov002_022cf16c.phase!=0)<<1; else n=1;
  func_ov002_021e276c(owner,(u16)id,(u16)(1|((u8)(n&15)<<4)),(u16)(card->lo+(card->hi<<1)));
  }
  break;

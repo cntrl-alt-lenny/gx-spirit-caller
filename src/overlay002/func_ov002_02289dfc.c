@@ -1,16 +1,10 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct F02291248_F2 { u16 bit0:1; u16 pad:5; u16 tag6:6; u16 rest:4; };
 struct F02291248_Self { u16 f0; struct F02291248_F2 f2; };
-struct Card { unsigned id:13; unsigned rest:19; u16 pad; u16 state; u16 active; u16 pad2; int tail[2]; };
-struct Player { int life; char pad[44]; struct Card cards[5]; char tail[2004]; };
 struct State { int side; int target; int pad[5]; int slot; int targetslot; };
-struct States { u16 state; char pad[18]; };
-struct StatePlayer { struct States slots[107]; int pad[3]; };
-struct IntPlayer { int n; char pad[2148]; };
 extern struct State data_ov002_022cd3f4;
-extern struct Player data_ov002_022cf16c[];
-extern struct StatePlayer data_ov002_022cf1a2[];
-extern struct IntPlayer data_ov002_022cf178[];
+
 extern int func_0202b8f0(int unused0);
 extern int func_0202ed90(int a0);
 extern int func_ov002_021b9ecc(int a, int b);
@@ -45,18 +39,18 @@ int func_ov002_02289dfc(struct F02291248_Self *self, struct F02291248_Self *cont
  case 0x1330: def-=500; break;
  case 0x13ee: atk-=700; break;
  case 0x1492: atk=func_ov002_021c325c(owner)*100; break;
- case 0x14eb: atk=-func_0202b8f0(data_ov002_022cf16c[target&1].cards[targetslot].id)/2; break;
+ case 0x14eb: atk=-func_0202b8f0(data_ov002_022cf16c.players[target&1].slots[targetslot].card.id)/2; break;
  case 0x14be:
- atk=-data_ov002_022cf16c[owner&1].life;
- if(func_ov002_0227d27c(data_ov002_022cf16c[target&1].cards[targetslot].id)) return 0;
- if(data_ov002_022cf1a2[target&1].slots[targetslot].state) {
+ atk=-data_ov002_022cf16c.players[owner&1].lifePoints;
+ if(func_ov002_0227d27c(data_ov002_022cf16c.players[target&1].slots[targetslot].card.id)) return 0;
+ if(data_ov002_022cf16c.players[target&1].slots[targetslot].value) {
  if(atk<=-800) atk=-800;
  }
  break;
  case 0x15a6: if(!func_ov002_02291248(self,context)) return 0; atk=500; break;
  case 0x1882: atk=func_ov002_021bbc58(owner,11)*200; break;
  case 0x192d: atk=1500; break;
- case 0x16e3: def=data_ov002_022cf178[(1-owner)&1].n*200; atk=def; break;
+ case 0x16e3: def=data_ov002_022cf16c.players[(1-owner)&1].handCount*200; atk=def; break;
  case 0x1763: def-=4000; break;
  case 0x1514: atk=500; break;
  case 0x153d: atk=200; def=500; break;
@@ -64,25 +58,25 @@ int func_ov002_02289dfc(struct F02291248_Self *self, struct F02291248_Self *cont
  if(side!=target) {
  if(side==owner) {
  int count=0;
- if(!data_ov002_022cf1a2[side&1].slots[slot].state && func_ov002_022575c8((int)self,side,slot)) {
+ if(!data_ov002_022cf16c.players[side&1].slots[slot].value && func_ov002_022575c8((int)self,side,slot)) {
  for(i=0;i<=4;i++) {
- if(func_ov002_022575c8((int)self,owner,i) && !data_ov002_022cf16c[owner&1].cards[i].state)
- count+=1+(data_ov002_022cf16c[owner&1].cards[i].id==0x18fc);
+ if(func_ov002_022575c8((int)self,owner,i) && !data_ov002_022cf16c.players[owner&1].slots[i].value)
+ count+=1+(data_ov002_022cf16c.players[owner&1].slots[i].card.id==0x18fc);
  }
  if(func_ov002_021bc22c(1-owner,1)+1<count) return 1;
  }
  } else {
- if(!data_ov002_022cf1a2[target&1].slots[targetslot].state && func_ov002_022575c8((int)self,side,slot)) {
+ if(!data_ov002_022cf16c.players[target&1].slots[targetslot].value && func_ov002_022575c8((int)self,side,slot)) {
  int a=func_ov002_021c8470(target,targetslot);
  int b=func_ov002_021c8470(side,slot);
- if(a*2-b>=data_ov002_022cf16c[(1-owner)&1].life) return 1;
+ if(a*2-b>=data_ov002_022cf16c.players[(1-owner)&1].lifePoints) return 1;
  }
  }
  }
  break;
  case 0x167b:
  for(i=0;i<=4;i++) {
- if(i!=targetslot && data_ov002_022cf16c[owner&1].cards[i].active) def+=func_ov002_021c84c4(owner,i);
+ if(i!=targetslot && data_ov002_022cf16c.players[owner&1].slots[i].active) def+=func_ov002_021c84c4(owner,i);
  }
  break;
  case 0x1853:
@@ -114,12 +108,12 @@ int func_ov002_02289dfc(struct F02291248_Self *self, struct F02291248_Self *cont
  }
  if(owner==side && atk!=0) {
  int a=func_ov002_021c8470(side,slot);
- if(atk+a>=data_ov002_022cf16c[(1-owner)&1].life) return 1;
+ if(atk+a>=data_ov002_022cf16c.players[(1-owner)&1].lifePoints) return 1;
  }
  } else {
  if(side!=target && (atk|def)) {
  if(owner==target) {
- int state=data_ov002_022cf1a2[owner&1].slots[targetslot].state;
+ int state=data_ov002_022cf16c.players[owner&1].slots[targetslot].value;
  int a=func_ov002_021c8470((1-owner),slot);
  int b;
  int change;
@@ -137,10 +131,10 @@ int func_ov002_02289dfc(struct F02291248_Self *self, struct F02291248_Self *cont
  switch(func_ov002_021b9ecc(owner,targetslot)) {
  case 0x1292: return 1;
  }
- if(damage>=data_ov002_022cf16c[(1-owner)&1].life) return 1;
+ if(damage>=data_ov002_022cf16c.players[(1-owner)&1].lifePoints) return 1;
  }
  } else {
- int state=data_ov002_022cf1a2[(1-owner)&1].slots[targetslot].state;
+ int state=data_ov002_022cf16c.players[(1-owner)&1].slots[targetslot].value;
  int a=func_ov002_021c8470(owner,slot);
  int b;
  int change;
@@ -150,7 +144,7 @@ int func_ov002_02289dfc(struct F02291248_Self *self, struct F02291248_Self *cont
  else change=positive(atk)+positive(-atk);
  if(a<=b && a+change>b) return 1;
  if(!state) {
- int life=data_ov002_022cf16c[(1-owner)&1].life;
+ int life=data_ov002_022cf16c.players[(1-owner)&1].lifePoints;
  if(a-b<life && a+change-b>=life) return 1;
  }
  }

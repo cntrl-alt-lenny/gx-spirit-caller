@@ -5,7 +5,7 @@ typedef struct Obj {
     void (*onInit)(struct Obj *);
 } Obj;
 
-extern void func_0208ecd8(int a, int b, int c, int d, int e, int f, int g, int h, int *out);
+extern void G3i_OrthoW_(int a, int b, int c, int d, int e, int f, int g, int h, int *out);
 extern void func_02011178(Obj *self, int *m2);
 
 int func_02010eb8(Obj *self) {
@@ -14,7 +14,7 @@ int func_02010eb8(Obj *self) {
     if (self->onInit != 0) {
         self->onInit(self);
     }
-    func_0208ecd8(-0x70000, 0x70000, -0x80000, 0x80000, -0x400000, 0x400000, 0x400000, 1, buf);
+    G3i_OrthoW_(-0x70000, 0x70000, -0x80000, 0x80000, -0x400000, 0x400000, 0x400000, 1, buf);
     self->m[0] = buf[0];
     self->m[1] = buf[1];
     self->m[2] = buf[2];

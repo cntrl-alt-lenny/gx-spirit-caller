@@ -1,4 +1,5 @@
-extern void Fill32(unsigned value, void *dest, unsigned size);
+#include <nitro/mi.h>
+
 extern void Task_InvokeLocked(void *p);
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 

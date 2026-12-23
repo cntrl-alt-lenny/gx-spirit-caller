@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct {
     u16 id;
     u16 side:1, zone:5, tag:6, mode:2, flip:1, rest:1;
@@ -6,13 +7,9 @@ typedef struct {
     unsigned int value;
 } Card;
 typedef struct { int pad; int side; } Context;
-typedef struct { char pad[0xd80]; int message; } State;
-typedef struct { u16 id; char pad[18]; } Entry;
-typedef struct { Entry entries[107]; char pad[12]; } Player;
 typedef struct { char pad[0x5d4]; unsigned int count; char pad2[4]; unsigned char tags[32]; unsigned int values[32]; } List;
 extern Context data_ov002_022cd65c;
-extern State data_ov002_022d008c;
-extern Player data_ov002_022cf0c4[];
+
 extern List data_ov002_022ce1a8;
 extern int func_0202e1e0(int x);
 extern int func_0202e2ec(int unused0);
@@ -26,10 +23,10 @@ int func_ov002_021fc0b0(Card *self, Card *other) {
     unsigned int i;
     int pair;
     int side = self->side ^ self->flip;
-    if (side == data_ov002_022cd65c.side) data_ov002_022d008c.message = 4;
+    if (side == data_ov002_022cd65c.side) data_ov002_022cf08c.unk1d80 = 4;
     if (self->id == 0) return 0;
     self->mode = 3;
-    if (data_ov002_022cf0c4[self->side & 1].entries[self->zone].id == 0) return 0;
+    if (data_ov002_022cf08c.players[self->side & 1].slots[self->zone].active == 0) return 0;
     if (func_ov002_02257454(self->id) == 0) return 0;
     if (self->flip) {
         if (func_02031538(self->id) == 0) return 0;
@@ -55,5 +52,3 @@ int func_ov002_021fc0b0(Card *self, Card *other) {
     }
     return 0;
 }
-
-

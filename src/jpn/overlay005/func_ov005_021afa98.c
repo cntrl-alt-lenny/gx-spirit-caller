@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <runtime/string_compare.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { unsigned unk; unsigned mode:3; unsigned rest:29; } Global;
@@ -5,14 +8,12 @@ extern Global data_02104e6c;
 extern u8 data_ov005_021b1b8c[], data_ov005_021b1b90[], data_ov005_021b1b94[], data_ov005_021b1b98[], data_ov005_021b1b9c[];
 extern char data_ov005_021b1ba0[], data_ov005_021b1bb4[], data_ov005_021b1bc8[], data_ov005_021b1bdc[];
 extern int func_020aace8(const char *s);
-extern int func_020aaf60(unsigned char *s1, unsigned char *s2, int n);
 extern void *func_02006bf0(const char *, int, int);
 extern void Task_Invoke(void *p);
-extern void func_02094410(int, void *, unsigned int);
 #define BE(p) ((((const u8 *)(p))[0] << 8) + ((const u8 *)(p))[1])
 static inline int compare(u8 *s, u8 *words, int off)
 {
- return func_020aaf60(s, words + off, func_020aace8((char *)words + off));
+ return strncmp(s, words + off, func_020aace8((char *)words + off));
 }
 int func_ov005_021afa98(void *unused, const char *text)
 {
@@ -36,14 +37,14 @@ int func_ov005_021afa98(void *unused, const char *text)
     u8 *word;
     pos = (low + high) / 2;
     word = &words[index[pos]];
-    cmp = func_020aaf60((u8 *)text + i * 2, word, func_020aace8((char *)word));
+    cmp = strncmp((u8 *)text + i * 2, word, func_020aace8((char *)word));
     if (cmp == 0) { Task_Invoke(words); Task_Invoke(index); return 0; }
     if (cmp < 0) high = pos - 1; else low = pos + 1;
    }
    Task_Invoke(words); Task_Invoke(index);
    if (flag != 0 && repeat == 0) {
     int j, valid;
-    func_02094410(0, buf, 32);
+    MIi_CpuClearFast(0, buf, 32);
     words = func_02006bf0(data_ov005_021b1bc8, 4, 0);
     index = func_02006bf0(data_ov005_021b1bdc, 4, 0);
     j = 0; valid = 1;
@@ -64,7 +65,7 @@ int func_ov005_021afa98(void *unused, const char *text)
      u8 *word;
      pos = (low + high) / 2;
      word = &words[index[pos]];
-     cmp = func_020aaf60((u8 *)buf, word, func_020aace8((char *)word));
+     cmp = strncmp((u8 *)buf, word, func_020aace8((char *)word));
      if (cmp == 0) { Task_Invoke(words); Task_Invoke(index); return 0; }
      if (cmp < 0) high = pos - 1; else low = pos + 1;
     }

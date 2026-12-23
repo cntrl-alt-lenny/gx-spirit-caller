@@ -1,3 +1,7 @@
+#include <nitro/fs.h>
+#include <nitro/os_sync.h>
+#include <nnsys/fnd.h>
+
 typedef struct { int f_0, f_4; unsigned short h_8, h_a; } state_4cl_t;
 typedef struct { int f_0, f_4; unsigned short f_8, f_a; } state_021_4set_t;
 typedef struct { int a, b; } Pair;
@@ -26,36 +30,30 @@ extern Entry data_0219d388[8];
 extern unsigned char data_0219d9a8[16];
 extern struct { int a; char *b; } data_0219d068;
 extern char data_0219d088[];
-extern void func_0207d1b8(state_4cl_t *p, unsigned short v);
-extern void func_0207d12c(char *r0, char *r1);
-extern void func_0208904c(pair_0208904c_t *out);
-extern void func_02098388(Obj_t *obj);
-extern int func_02098088(Self *self, Pair p);
-extern void func_020885a0(struct Obj *o);
+extern void NNS_SndArcGetFileID(pair_0208904c_t *out);
+extern int FS_OpenFileFast(Self *self, Pair p);
+extern void NNS_SndStrmInit(struct Obj *o);
 extern void func_020385bc(state_021_4set_t *p, int v);
-extern int func_02097ff0(int *self);
 extern void func_0203c16c(void);
-extern void func_02091d24(char *ctx, void (*entry)(void), int arg, char *stack, int size, int priority);
 typedef struct { char _pad[0x64]; unsigned int flag; } ctx_020919d8_t;
-extern void func_020919d8(ctx_020919d8_t *ctx);
 void func_0203abe0(int priority) {
     Entry *p = data_0219d388;
     int i;
     char *q;
     Pair pair;
     Self ctx;
-    func_0207d1b8(&data_0219d070, 0);
-    func_0207d1b8(&data_0219d07c, 0);
+    NNS_FndInitList(&data_0219d070, 0);
+    NNS_FndInitList(&data_0219d07c, 0);
     q = data_0219d148[0];
-    for (i=0; i<24; i++,q+=24) func_0207d12c((char *)&data_0219d07c,q);
-    func_0208904c(&pair);
-    func_02098388((Obj_t *)&ctx);
-    func_02098088(&ctx,pair);
+    for (i=0; i<24; i++,q+=24) NNS_FndAppendListObject((char *)&data_0219d07c,q);
+    NNS_SndArcGetFileID(&pair);
+    FS_InitFile((Obj_t *)&ctx);
+    FS_OpenFileFast(&ctx,pair);
     for (i=0; i<16; i++) data_0219d9a8[i]=0;
     for (i=0; i<8; i++,p++) {
         p->fbc=i;
         p->f60=p->f64=*(int *)((char *)&ctx+0x24);
-        func_020885a0((struct Obj *)p->obj);
+        NNS_SndStrmInit((struct Obj *)p->obj);
         p->fb0=0;
         p->f74=0; p->f78=0; p->f7c=0; p->f80=0; p->f84=0;
         p->fc1=0;
@@ -63,10 +61,10 @@ void func_0203abe0(int priority) {
         func_020385bc(&p->f94,127);
         func_020385bc(&p->fa0,64);
     }
-    func_02097ff0((int *)&ctx);
+    FS_CloseFile((int *)&ctx);
     data_0219d068.a=0;
-    func_02091d24(data_0219d088,func_0203c16c,0,data_0219d068.b+0x600,0x600,priority);
-    func_020919d8((ctx_020919d8_t *)data_0219d088);
+    OS_CreateThread(data_0219d088,func_0203c16c,0,data_0219d068.b+0x600,0x600,priority);
+    OS_WakeupThreadDirect((ctx_020919d8_t *)data_0219d088);
 }
 
 

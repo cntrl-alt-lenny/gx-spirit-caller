@@ -1,7 +1,7 @@
 #include "game/ov004_core.h"
+#include <nitro/mi.h>
+#include <nitro/g2.h>
 
-extern int func_0208e0a0(void);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 void func_ov004_021cb834(int a, int b) {
     Ov004Scene *s = &data_ov004_0220b500;
     int j, i, k;
@@ -14,13 +14,13 @@ void func_ov004_021cb834(int a, int b) {
     }
     v = (a * 0x30) % 256;
     if (v <= 0xd0) {
-        dst = func_0208e0a0() + (v / 8) * 64;
-        func_02094550((int *)s->panelTiles, (int *)dst, 0x180);
+        dst = (char *)G2S_GetBG2ScrPtr() + (v / 8) * 64;
+        MIi_CpuCopyFast((int *)s->panelTiles, (int *)dst, 0x180);
         return;
     }
-    dst = func_0208e0a0() + (v / 8) * 64;
+    dst = (char *)G2S_GetBG2ScrPtr() + (v / 8) * 64;
     n = 256 - v;
     m = (n * 32) / 8;
-    func_02094550((int *)s->panelTiles, (int *)dst, m * 2);
-    func_02094550((int *)(s->panelTiles + m), (int *)func_0208e0a0(), ((48 - n) * 32 / 8) * 2);
+    MIi_CpuCopyFast((int *)s->panelTiles, (int *)dst, m * 2);
+    MIi_CpuCopyFast((int *)(s->panelTiles + m), (int *)G2S_GetBG2ScrPtr(), ((48 - n) * 32 / 8) * 2);
 }

@@ -1,17 +1,13 @@
-; Cluster A .bss wave 3 — overlay 009 (brief 120).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 3 .bss symbols, range 0x021adbc0..0x021adc00.
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-2).
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-6).
+; The dialog, and the entries of the dialog and the display in the list of objects to destroy.
 
         .bss
 
-        .global data_ov009_021adbc0
-data_ov009_021adbc0:
+        .global gOv009_DialogDestructor
+gOv009_DialogDestructor:
         .space 0xc
-        .global data_ov009_021adbcc
-data_ov009_021adbcc:
+        .global gOv009_Dialog
+gOv009_Dialog:
         .space 0x28
-        .global data_ov009_021adbf4
-data_ov009_021adbf4:
+        .global gOv009_DisplayDestructor
+gOv009_DisplayDestructor:
         .space 0xc

@@ -1,6 +1,7 @@
 /* func_ov006_021c6c00: zero-fill ov006 data + clear obj[0x38], return 1. */
 
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
+#include <nitro/mi.h>
+
 extern char data_ov006_0225deb4[];
 
 int func_ov006_021c6c00(void *obj) {

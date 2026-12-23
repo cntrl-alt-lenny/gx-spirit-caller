@@ -1,5 +1,6 @@
+#include <nitro/mi.h>
+
 extern char *GetSystemWork(void);
-extern void Copy32(void *dest, void *src, int len);
 extern void func_0201bddc(char *a);
 
 int func_0201bea8(char *a) {

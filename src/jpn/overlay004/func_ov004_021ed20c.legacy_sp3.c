@@ -22,7 +22,7 @@ void func_ov004_021ed20c(void) {
             func_ov004_021f8988(6);
             func_ov004_021ec6bc();
         } else {
-            index = data_ov004_0229394c + func_0208bcf8(data_ov004_02293950, 0x1c);
+            index = data_ov004_0229394c + FX_DivS32(data_ov004_02293950, 0x1c);
             if (data_ov004_02293954->networks[index].security == 2) {
                 func_ov004_021f8988(9);
                 func_ov004_021f7650();

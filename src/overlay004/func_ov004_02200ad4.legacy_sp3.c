@@ -10,13 +10,13 @@ UiTask *func_ov004_02200ad4(int index, UiTaskFunc a, void *b, u8 priority, u8 fl
     node->arg = b;
     node->priority = priority;
     node->ownsArg = flag;
-    irq = func_020905dc(1);
+    irq = OS_DisableIrqMask(1);
     for (it = data_ov004_02293cec[index].first.next;; it = it->next) {
         if (priority < it->priority) {
             func_ov004_02200224(it, node);
             break;
         }
     }
-    func_02090624(irq);
+    OS_EnableIrqMask(irq);
     return node;
 }

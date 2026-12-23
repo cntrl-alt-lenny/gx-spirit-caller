@@ -2,25 +2,25 @@
 
         .bss
 
-        .global data_ov017_021b86d4
-data_ov017_021b86d4:
+        .global gOv017_NanrPath
+gOv017_NanrPath:
         .space 0x40
-        .global data_ov017_021b8714
-data_ov017_021b8714:
+        .global gOv017_NcgrPath
+gOv017_NcgrPath:
         .space 0x40
-        .global data_ov017_021b8754
-data_ov017_021b8754:
+        .global gOv017_NclrPath
+gOv017_NclrPath:
         .space 0x40
-        .global data_ov017_021b8794
-data_ov017_021b8794:
+        .global gOv017_Player
+gOv017_Player:
         .space 0x100
         .global data_ov017_021b8894
 data_ov017_021b8894:
         .space 0xfc
-        .global data_ov017_021b8990
-data_ov017_021b8990:
+        .global gOv017_DialogDestructor
+gOv017_DialogDestructor:
         .space 0xc
-        .global data_ov017_021b899c
-data_ov017_021b899c:
+        .global gOv017_Dialog
+gOv017_Dialog:
         .space 0x24
 

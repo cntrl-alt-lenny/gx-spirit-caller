@@ -21,17 +21,17 @@ int func_ov004_021df240(int priority, int count, void (*report)(WarpStatus *stat
         data_ov004_02292608 = -1;
         return data_ov004_02292608;
     }
-    if (func_02091678() != 1) {
+    if (OS_IsThreadAvailable() != 1) {
         data_ov004_02292608 = -9;
         return data_ov004_02292608;
     }
-    func_02091d24(&data_ov004_022926c8, func_ov004_021e0fb4, 0, data_ov004_022925c0 + (data_ov004_0220a344 & ~7), data_ov004_0220a344, priority);
+    OS_CreateThread(&data_ov004_022926c8, func_ov004_021e0fb4, 0, data_ov004_022925c0 + (data_ov004_0220a344 & ~7), data_ov004_0220a344, priority);
     data_ov004_022925c8 = 1;
     data_ov004_0220a348 = func_ov004_021df42c() + 60000;
     data_ov004_022925a0 = 0;
     __builtin__clear(&data_ov004_02292788, sizeof(data_ov004_02292788));
     func_ov004_021df114();
-    func_020919d8(&data_ov004_022926c8);
+    OS_WakeupThreadDirect(&data_ov004_022926c8);
     data_ov004_022925f4 = 1;
     return 1;
 }

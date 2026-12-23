@@ -1,3 +1,5 @@
+#include <runtime/string_compare.h>
+
 typedef unsigned char u8;
 typedef struct {
     char _pad_18[0x18];
@@ -11,13 +13,12 @@ typedef struct {
 extern Context0206b8fc *data_0219ebf4;
 extern int data_02101d18;
 extern int func_02068a40(Obj02068ab4 *self, int b, int c);
-extern int func_020aae4c(const u8 *a, const u8 *b);
 
 int func_0206b888(Obj02068ab4 **a, Obj02068ab4 **b) {
     int first;
     int second;
     int result;
-    result = func_020aae4c((const u8 *)func_02068a40(*a, data_0219ebf4->field_498, (int)&data_02101d18), (const u8 *)func_02068a40(*b, data_0219ebf4->field_498, (unsigned int)&data_02101d18));
+    result = strcmp((const u8 *)func_02068a40(*a, data_0219ebf4->field_498, (int)&data_02101d18), (const u8 *)func_02068a40(*b, data_0219ebf4->field_498, (unsigned int)&data_02101d18));
     if (data_0219ebf4->field_49c == 0) result = -result;
     return result;
 }

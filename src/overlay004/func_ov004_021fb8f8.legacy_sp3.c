@@ -5,7 +5,7 @@ int func_ov004_021fb8f8(void) {
         func_02093bfc();
     }
     func_ov004_021fcc30(3);
-    if (func_0209efe8(func_ov004_021fc2e8) == 2) {
+    if (WM_End(func_ov004_021fc2e8) == 2) {
         return 1;
     }
     func_ov004_021fcc30(9);

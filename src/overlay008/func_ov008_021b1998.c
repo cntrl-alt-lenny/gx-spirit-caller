@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned int a, b;
     unsigned char pad8[0x14];
@@ -8,10 +11,6 @@ typedef struct {
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void func_02005088(int a0, char *a1, int a2, int a3, int a4, int a5);
 extern char *func_0202c44c(int idx);
-extern char *func_0208df0c(void);
-extern int *func_0208e1cc(void);
-extern void func_02094504(int, void *, int);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 extern int data_02102c90[];
 extern int *data_ov008_021b270c;
 void func_ov008_021b1998(void) {
@@ -20,8 +19,8 @@ void func_ov008_021b1998(void) {
     int n;
     int i, j;
     unsigned short tile;
-    base = func_0208df0c();
-    func_02094504(0, base + 0x220, 0x1800);
+    base = G2_GetBG1CharPtr();
+    MIi_CpuClearFast(0, base + 0x220, 0x1800);
     func_02001d0c((state_t *)data_02102c90, 0x40, 3);
     func_02005088((int)data_02102c90, func_0202c44c(data_ov008_021b270c[4]), (int)(base + 0x220), 5, 6, 12);
     n = 0;
@@ -35,7 +34,7 @@ void func_ov008_021b1998(void) {
             tiles[i][j] = tile;
         }
     }
-    func_02094550((int *)tiles, func_0208e1cc(), 0xc0);
+    MIi_CpuCopyFast((int *)tiles, G2_GetBG1ScrPtr(), 0xc0);
     data_ov008_021b270c[8] = 0;
 }
 

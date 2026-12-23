@@ -1,8 +1,8 @@
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern char *data_021a98fc;
-extern void func_02094504(int, void *, int);
-extern void func_020945f4(void *, int, int);
 extern void func_020a0978(int, int);
 extern int func_020a0a4c(void);
 extern void func_020a112c(int);
@@ -25,8 +25,8 @@ void func_020a16f4(int event, u16 *arg) {
  case 1:
   if(arg[8] && arg[8]<16) {
    H(data_021a98fc+2*(arg[8]-1),0x148a)=0;
-   func_020945f4(data_021a98fc+0x14a8+4*(arg[8]-1),0,4);
-   func_020945f4(data_021a98fc+0x1340+22*(arg[8]-1),0,22);
+   MI_CpuFill8(data_021a98fc+0x14a8+4*(arg[8]-1),0,4);
+   MI_CpuFill8(data_021a98fc+0x1340+22*(arg[8]-1),0,22);
    func_020a5d08(arg[8]);
    H(data_021a98fc+2*(arg[8]-1),0x1754)=0;
    {
@@ -83,7 +83,7 @@ void func_020a16f4(int event, u16 *arg) {
  }
  if(event==17) {
   void (*callback)(int,int,int)=*(void (**)(int,int,int))(data_021a98fc+0x14e4);
-  func_02094504(0,data_021a98fc,0x7d00);
+  MIi_CpuClearFast(0,data_021a98fc,0x7d00);
   data_021a98fc=0;
   if(callback) callback(0,12,0);
  }

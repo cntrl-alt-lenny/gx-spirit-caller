@@ -1,4 +1,6 @@
 #include "game/ov004_core.h"
+#include <nitro/os_format.h>
+#include <runtime/string.h>
 
 typedef struct { int f0, f4; short next, f0a; } Node;
 typedef struct {
@@ -20,8 +22,6 @@ extern void *func_02006c0c(signed char *,int,int);
 extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Obj *);
-extern signed long OS_SPrintf(signed char *,const signed char *,...);
-extern int func_020a7440(unsigned char *,unsigned char *,int);
 extern void func_ov004_021ca0a4(Ov004SpriteSheet *,int,int,int,int,int);
 extern void func_ov004_021d9ef0(int,int,int,int);
 extern void func_ov004_021d9fc4(int,void *,int);
@@ -46,7 +46,7 @@ void func_ov004_021db148(int idx) {
  Sprite sprite;
  e=&data_ov004_0220b500.list[slot];
  if(kind) {
-  if(func_020a7440((unsigned char *)&b->drawn[slot],(unsigned char *)e,32)) {
+  if(memcmp((unsigned char *)&b->drawn[slot],(unsigned char *)e,32)) {
    int type;
    void *file;
    if(kind>=4000) {

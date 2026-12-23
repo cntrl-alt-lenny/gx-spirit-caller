@@ -3,7 +3,7 @@
 extern u16 data_ov004_02293bb0;
 
 void func_ov004_021ed0f0(void) {
-    int first = func_0208bde0(data_ov004_02293bb0, 0x1c);
+    int first = FX_DivS32(data_ov004_02293bb0, 0x1c);
     int count = data_ov004_02293bb4->visibleCount;
     int index;
     int i;

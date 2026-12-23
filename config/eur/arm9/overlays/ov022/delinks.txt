@@ -4,71 +4,71 @@
     .data       start:0x021ab9a0 end:0x021abaa0 kind:data align:32
     .bss        start:0x021abaa0 end:0x021acc40 kind:bss align:32
 
-src/overlay022/func_ov022_021aa4a0.c:
+src/overlay022/Ov022_VBlank.c:
     complete
     .text start:0x021aa4a0 end:0x021aa540
 
-src/overlay022/func_ov022_021aa540.c:
+src/overlay022/Ov022_LoadBackground.c:
     complete
     .text start:0x021aa540 end:0x021aa680
 
-src/overlay022/func_ov022_021aa680.c:
+src/overlay022/Ov022_SetBackgroundSaturation.c:
     complete
     .text start:0x021aa680 end:0x021aa6e0
 
-src/overlay022/func_ov022_021aa6e0.c:
+src/overlay022/Ov022_AddCellSprites.c:
     complete
     .text start:0x021aa6e0 end:0x021aa758
 
-src/overlay022/func_ov022_021aa758.c:
+src/overlay022/Ov022_InitGameOver.c:
     complete
     .text start:0x021aa758 end:0x021aaa34
 
-src/overlay022/func_ov022_021aaa34.c:
+src/overlay022/Ov022_LoadGameOverGraphics.c:
     complete
     .text start:0x021aaa34 end:0x021aabe8
 
-src/overlay022/func_ov022_021aabe8.c:
+src/overlay022/Ov022_FadeInGameOver.c:
     complete
     .text start:0x021aabe8 end:0x021aadf0
 
-src/overlay022/func_ov022_021aadf0.c:
+src/overlay022/Ov022_AnimateGameOver.c:
     complete
     .text start:0x021aadf0 end:0x021ab330
 
-src/overlay022/func_ov022_021ab330.c:
+src/overlay022/Ov022_FadeOutGameOver.c:
     complete
     .text start:0x021ab330 end:0x021ab3f0
 
-src/overlay022/func_ov022_021ab3f0.c:
+src/overlay022/Ov022_FinishGameOver.c:
     complete
     .text start:0x021ab3f0 end:0x021ab460
 
-src/overlay022/func_ov022_021ab460.c:
+src/overlay022/Ov022_RunGameOverScene.c:
     complete
     .text start:0x021ab460 end:0x021ab4b0
 
-src/overlay022/func_ov022_021ab4b0.c:
+src/overlay022/Ov022_Rgb555ToHsv.c:
     complete
     .text start:0x021ab4b0 end:0x021ab5c8
 
-src/overlay022/func_ov022_021ab5c8.c:
+src/overlay022/Ov022_HsvToRgb555.c:
     complete
     .text start:0x021ab5c8 end:0x021ab760
 
-src/overlay022/func_ov022_021ab760.c:
+src/overlay022/Ov022_AdjustSaturation.c:
     complete
     .text start:0x021ab760 end:0x021ab804
 
-src/overlay022/func_ov022_021ab804.c:
+src/overlay022/Ov022_AdjustBrightness.c:
     complete
     .text start:0x021ab804 end:0x021ab8a8
 
-src/overlay022/data_ov022_021ab8a8.c:
+src/overlay022/gOv022_LetterWidths.c:
     complete
     .rodata start:0x021ab8a8 end:0x021ab8e4
 
-src/overlay022/data_ov022_021ab8e4.c:
+src/overlay022/gOv022_Messages.c:
     complete
     .rodata start:0x021ab8e4 end:0x021ab98c
 
@@ -76,7 +76,7 @@ src/overlay022/data_ov022_021ab9a0.c:
     complete
     .data start:0x021ab9a0 end:0x021ab9bc
 
-src/overlay022/data_ov022_021ab9bc.c:
+src/overlay022/gOv022_GameOverSteps.c:
     complete
     .data start:0x021ab9bc end:0x021ab9d8
 

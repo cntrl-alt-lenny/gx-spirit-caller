@@ -1,11 +1,11 @@
-; func_02099af4 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; CPi_RestoreContext — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_02099af4
+        .global CPi_RestoreContext
         .arm
-func_02099af4:
+CPi_RestoreContext:
     stmfd sp!, {r4}
     ldr r1, _LIT0
     ldmia r0, {r2, r3, r4, ip}

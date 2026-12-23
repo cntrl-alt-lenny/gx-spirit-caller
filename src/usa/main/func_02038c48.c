@@ -1,3 +1,5 @@
+#include <nnsys/snd_arc.h>
+
 typedef struct Obj02038c98 {
     char          pad_14[0x14];
     int           f14;   /* +0x14 */
@@ -6,11 +8,10 @@ typedef struct Obj02038c98 {
 } Obj02038c98;
 
 extern int  func_0207d230(void *p);
-extern unsigned int func_02088f3c(unsigned int idx);
-extern void func_02095fb8(void *a);
-extern void func_02095f6c(void *a);
+extern void SND_DestroyBank(void *a);
+extern void SND_DestroyWaveArc(void *a);
 extern int  data_0219b250;
-extern int  func_0207d370(int a, void *b);
+extern int  NNS_FndFreeToExpHeap(int a, void *b);
 
 int func_02038c48(Obj02038c98 *obj, int flag) {
     func_0207d230(obj);
@@ -19,8 +20,8 @@ int func_02038c48(Obj02038c98 *obj, int flag) {
         case 0:
             break;
         case 1:
-            if (func_02088f3c(obj->f14) != 0) {
-                func_02095fb8((char *)obj + 0x20);
+            if (NNS_SndArcGetFileAddress(obj->f14) != 0) {
+                SND_DestroyBank((char *)obj + 0x20);
             }
             break;
         case 3:
@@ -30,11 +31,11 @@ int func_02038c48(Obj02038c98 *obj, int flag) {
             break;
         case 2:
         case 7:
-            if (func_02088f3c(obj->f14) != 0) {
-                func_02095f6c((char *)obj + 0x20);
+            if (NNS_SndArcGetFileAddress(obj->f14) != 0) {
+                SND_DestroyWaveArc((char *)obj + 0x20);
             }
             break;
         }
     }
-    return func_0207d370(data_0219b250, obj);
+    return NNS_FndFreeToExpHeap(data_0219b250, obj);
 }

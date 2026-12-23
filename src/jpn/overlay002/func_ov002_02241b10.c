@@ -1,8 +1,8 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 id; u16 player:1; u16 rest:15; };
 struct SelfDE04;
-struct Slot { unsigned pad:13; unsigned low:1; unsigned mid:8; unsigned high:8; unsigned end:2; };
-extern char data_ov002_022cf08c[];
+
 extern int func_ov002_021c2d54(int player, int arg1);
 extern void func_ov002_0223dd14(struct SelfDE04 *self, int arg1, int arg2, int arg3);
 int func_ov002_02241b10(struct Self *self) {
@@ -24,8 +24,8 @@ int func_ov002_02241b10(struct Self *self) {
     for (i = 0; i < 3; i++) {
         idx = func_ov002_021c2d54(self->player, ids[i]);
         if (idx >= 0) {
-            struct Slot *slots = (struct Slot *)(data_ov002_022cf08c + (self->player & 1) * 0x868 + 0x418);
-            func_ov002_0223dd14((struct SelfDE04 *)self, self->player, 0xe, slots[idx].high * 2 + slots[idx].low);
+            Ov002CardWord *slots = data_ov002_022cf08c.players[self->player & 1].grave;
+            func_ov002_0223dd14((struct SelfDE04 *)self, self->player, 0xe, slots[idx].index * 2 + slots[idx].player);
         } else {
             return -1;
         }

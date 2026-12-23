@@ -16,19 +16,19 @@
         .extern data_0219f2d8
         .extern data_0219f458
         .extern data_021a62f0
-        .extern func_0206f418
-        .extern func_0206f488
-        .extern func_0206f5b0
-        .extern func_02070190
-        .extern func_02070f28
-        .extern func_02070f40
-        .extern func_02073650
-        .extern func_020743b0
-        .extern func_02074514
+        .extern dhcp_release_server
+        .extern dhcp_request_server
+        .extern dhcp_discover_server
+        .extern set_fixed_ip
+        .extern CPS_SocUnRegister
+        .extern CPS_SocRegister
+        .extern send_arprequest
+        .extern reset_network_vars
+        .extern CPSi_SslPeriodical
         .extern func_02091680
-        .extern func_020918f0
-        .extern func_02092fc8
-        .extern func_02094500
+        .extern OS_WakeupThreadDirect
+        .extern OS_GetTick
+        .extern MI_CpuFill8
         .global func_0206fd98
         .arm
 func_0206fd98:
@@ -39,7 +39,7 @@ func_0206fd98:
     ldr r0, _LIT1
     mov r2, #0x64
     str r1, [r3]
-    bl func_02094500
+    bl MI_CpuFill8
     ldr r0, _LIT1
     mov r3, #0x180
     ldr r2, _LIT2
@@ -48,7 +48,7 @@ func_0206fd98:
     str r2, [r0, #0x40]
     str r3, [r0, #0x48]
     str r1, [r0, #0x4c]
-    bl func_02070f40
+    bl CPS_SocRegister
     mov fp, #0x0
     mov r0, #0x1
     str r0, [sp]
@@ -91,7 +91,7 @@ func_0206fd98:
     ldr r0, [r0]
     cmp r0, #0x0
     bne .L_394
-    bl func_02092fc8
+    bl OS_GetTick
     mov r9, r0, lsr #0x10
     ldr r0, _LIT5
     orr r9, r9, r1, lsl #0x10
@@ -109,7 +109,7 @@ func_0206fd98:
     beq .L_13c
     cmp fp, #0x0
     bne .L_224
-    bl func_02070190
+    bl set_fixed_ip
     ldr fp, [sp, #0xc]
     b .L_224
 .L_13c:
@@ -128,16 +128,16 @@ func_0206fd98:
     strne r1, [r0]
     ldrne r0, [sp, #0x14]
     strne r0, [sp, #0x4]
-    bl func_0206f5b0
+    bl dhcp_discover_server
     cmp r0, #0x0
     beq .L_194
     ldr r1, [sp, #0x18]
     add r0, sp, #0x4c
-    bl func_0206f488
+    bl dhcp_request_server
     cmp r0, #0x0
     bne .L_1a0
 .L_194:
-    bl func_02070190
+    bl set_fixed_ip
     ldr fp, [sp, #0x1c]
     b .L_224
 .L_1a0:
@@ -146,7 +146,7 @@ func_0206fd98:
 .L_1a8:
     ldr r1, [sp, #0x24]
     add r0, sp, #0x4c
-    bl func_0206f488
+    bl dhcp_request_server
     cmp r0, #0x0
     bne .L_224
     ldr r0, [sp, #0x4c]
@@ -156,7 +156,7 @@ func_0206fd98:
 .L_1cc:
     ldr r1, [sp, #0x10]
     add r0, sp, #0x4c
-    bl func_0206f488
+    bl dhcp_request_server
     cmp r0, #0x0
     ldrne fp, [sp, #0x28]
     bne .L_224
@@ -164,7 +164,7 @@ func_0206fd98:
     cmp r0, #0x3c
     bcs .L_224
     ldr r0, [sp, #0x1c]
-    bl func_020743b0
+    bl reset_network_vars
     ldr r0, [sp, #0x30]
     ldr fp, [sp, #0x2c]
     str r0, [sp, #0x4c]
@@ -172,7 +172,7 @@ func_0206fd98:
     b .L_224
 .L_20c:
     ldr r0, [sp, #0x34]
-    bl func_020743b0
+    bl reset_network_vars
     ldr r0, [sp, #0x3c]
     ldr fp, [sp, #0x38]
     str r0, [sp, #0x4c]
@@ -204,7 +204,7 @@ func_0206fd98:
     subs r1, r1, #0x1
     str r1, [sp]
     bne .L_290
-    bl func_02073650
+    bl send_arprequest
     ldr r0, [sp, #0x44]
     str r0, [sp]
 .L_290:
@@ -245,7 +245,7 @@ func_0206fd98:
     strb r4, [r0, #0x8]
     str r4, [r0, #0x4]
     ldr r0, [r0]
-    bl func_020918f0
+    bl OS_WakeupThreadDirect
 .L_320:
     ldr r7, [r7, #0x68]
     cmp r7, #0x0
@@ -272,7 +272,7 @@ func_0206fd98:
     cmp r7, #0x8
     blt .L_334
     mov r0, r9
-    bl func_02074514
+    bl CPSi_SslPeriodical
     ldr r0, _LIT13
     ldr r0, [r0]
     cmp r0, #0x0
@@ -286,9 +286,9 @@ func_0206fd98:
     bne .L_3b0
     cmp fp, #0x3
     beq .L_3b0
-    bl func_0206f418
+    bl dhcp_release_server
 .L_3b0:
-    bl func_02070f28
+    bl CPS_SocUnRegister
     add sp, sp, #0x54
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     bx lr

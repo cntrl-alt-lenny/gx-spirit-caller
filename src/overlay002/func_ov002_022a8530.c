@@ -3,11 +3,12 @@
  * flags -1) and kick it via Task_Invoke. Matches the established
  * "spawn a game task" idiom used by func_ov002_022a822c.c and the
  * ov006 021c1*.c family (buf[0x28] cmd record, u16 kind-nibble patch). */
+#include <nitro/os_format.h>
+
 typedef unsigned char  u8;
 typedef unsigned short u16;
 
 extern char data_ov002_022cc364[];
-extern void OS_SPrintf(void *out, void *fmt);
 extern int func_02006c0c(void *a, int b, int c);
 extern void func_0201d47c(void *a);
 extern void func_0201e5b8(void *a);

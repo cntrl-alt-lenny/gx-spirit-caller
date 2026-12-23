@@ -20,7 +20,7 @@ void func_ov004_021ed5a8(void) {
     case 2:
         if (data_ov004_02293bb4->delay == 0) {
             func_ov004_021e3bb8();
-            data_ov004_02293bb0 = func_0208bde0(func_ov004_021f7900() * data_ov004_02293bb4->maxScroll,
+            data_ov004_02293bb0 = FX_DivS32(func_ov004_021f7900() * data_ov004_02293bb4->maxScroll,
                                                data_ov004_02293bb4->count);
             func_ov004_021ed0f0();
             data_ov004_02293bb4->delay = 4;
@@ -29,11 +29,11 @@ void func_ov004_021ed5a8(void) {
     case 3:
         data_ov004_02293bb4->disabled = 0;
         func_ov004_021e3638();
-        data_ov004_02293bb0 = func_0208bde0(func_ov004_021f7900() * data_ov004_02293bb4->maxScroll,
+        data_ov004_02293bb0 = FX_DivS32(func_ov004_021f7900() * data_ov004_02293bb4->maxScroll,
                                            data_ov004_02293bb4->count);
         func_ov004_021f8be8(0x13);
         func_ov004_021ed0f0();
-        remainder = func_0208bd88(data_ov004_02293bb0, 0x1c);
+        remainder = FX_ModS32(data_ov004_02293bb0, 0x1c);
         if (remainder == 0) {
             func_ov004_021ecbe4();
         } else if (remainder < 0xe) {

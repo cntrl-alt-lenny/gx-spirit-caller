@@ -1,19 +1,10 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
 
-typedef struct Node {
-    u16 pad[3];
-    u16 next;
-} Node;
-
-extern u16 data_ov002_022cf0c6[];
-extern Node data_ov002_022d0570[];
-
-Node *func_ov002_021b4204(u32 a, u32 b, int (*cb)(Node *, u32), u32 arg) {
-    u16 idx = *(u16 *)((char *)data_ov002_022cf0c6 + (a & 1) * 0x868 + b * 0x14);
-    Node *n;
+Ov002Node *func_ov002_021b4204(u32 a, u32 b, int (*cb)(Ov002Node *, u32), u32 arg) {
+    u16 idx = data_ov002_022cf08c.players[a & 1].slots[b].chain;
+    Ov002Node *n;
     while (idx != 0) {
-        n = &data_ov002_022d0570[idx];
+        n = &data_ov002_022cf08c.nodes[idx];
         idx = n->next;
         if (cb(n, arg) != 0) {
             return n;

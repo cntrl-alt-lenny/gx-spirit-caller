@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nnsys/g2d.h>
+
 typedef struct { int keys[0x35]; int vals[0x35]; } Tbl;
 typedef struct {
     signed char active, pad, angle, view;
@@ -10,12 +13,9 @@ extern short data_020bee8c[];
 extern int data_ov002_022d0f2c[];
 extern char data_ov002_022d0eb8[];
 extern Tbl data_ov002_022d0f34;
-extern int func_0207eea8(void *, int *);
-extern int func_0207ef74(void *, void *, int);
 /* The existing assembly wrapper declares no operands, but consumes r0-r2. */
-extern void func_0208b014(int *, int, int);
-extern void func_0208b020(int *in, int *out, int m01, int m23);
-extern void func_0208e230(int *out, int a, int b, int c, int d);
+extern void MTX_Rot22_(int *, int, int);
+extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 extern int func_ov002_0229cfa0(Tbl *tbl, int key);
 extern int func_ov002_0229d1b8(void *arg0);
 
@@ -50,12 +50,12 @@ void func_ov002_0229d4b0(Node *p) {
         }
     } else {
         int c;
-        func_0208b014(matrix, data_020bee8c[((p->angle << 11) >> 4) * 2], data_020bee8c[((p->angle << 11) >> 4) * 2 + 1]);
+        MTX_Rot22_(matrix, data_020bee8c[((p->angle << 11) >> 4) * 2], data_020bee8c[((p->angle << 11) >> 4) * 2 + 1]);
         c = data_020bee8c[(((int)(((unsigned)p->view << 29) >> 17)) >> 4) * 2 + 1];
         if (c < 0) c = -c;
-        func_0208b020(matrix, scaled, 0x1000000 / c, 0x1000);
+        MTX_ScaleApply22(matrix, scaled, 0x1000000 / c, 0x1000);
         flags |= 0x100;
-        affine = func_0207eea8(data_ov002_022d0eb8, scaled);
+        affine = NNS_G2dEntryOamManagerAffine(data_ov002_022d0eb8, scaled);
     }
     tile = func_ov002_0229cfa0(&data_ov002_022d0f34, (p->view + 4) % 16 < 8 ? 0 : p->key);
     priority = 2 - (func_ov002_0229d1b8(p) > 0);
@@ -65,9 +65,9 @@ void func_ov002_0229d4b0(Node *p) {
         if (a < 0) a = -a;
         sprite.attr = (sprite.attr & ~0xc00) | 0x400;
         sprite.tile &= ~0xf000;
-        func_0208e230((int *)0x04001050, 0, 0x3f, a, 16-a);
+        G2x_SetBlendAlpha_((int *)0x04001050, 0, 0x3f, a, 16-a);
     }
-    func_0207ef74(data_ov002_022d0eb8, &sprite, 1);
+    NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &sprite, 1);
 }
 
 

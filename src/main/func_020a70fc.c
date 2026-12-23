@@ -17,7 +17,7 @@ typedef struct Entry {
     int f28;
 } Entry;
 extern int func_020a6ce0(void);
-extern int func_020a6dc4(Entry *p, int *out);
+extern int __flush_buffer(Entry *p, int *out);
 int func_020a70fc(Entry *p) {
     if (p == 0) return func_020a6ce0();
     if (p->error != 0 || p->state == 0) return -1;
@@ -28,7 +28,7 @@ int func_020a70fc(Entry *p) {
         p->action = 0;
         return 0;
     }
-    if (func_020a6dc4(p, 0) != 0) {
+    if (__flush_buffer(p, 0) != 0) {
         p->error = 1;
         p->f28 = 0;
         return -1;

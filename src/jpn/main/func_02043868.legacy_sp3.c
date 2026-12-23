@@ -1,4 +1,5 @@
-extern void func_02094500(void *, int, unsigned int);
+#include <nitro/mi.h>
+
 extern void func_02094688(const void *, void *, unsigned int);
 extern signed char *data_020feb68;
 int func_02043868(const unsigned char *src, unsigned int len, char *dst, unsigned int capacity) {
@@ -17,7 +18,7 @@ int func_02043868(const unsigned char *src, unsigned int len, char *dst, unsigne
         int bits = n * 8;
         count = bits / 6 + (bits % 6 ? 1 : 0);
         if (n >= 3) n = 3;
-        func_02094500(buf, 0, 3);
+        MI_CpuFill8(buf, 0, 3);
         func_02094688(src, buf, n);
         out[0] = data_020feb68[buf[0] >> 2];
         if (count < 2) out[1] = 0x2a;

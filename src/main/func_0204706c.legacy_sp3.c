@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 struct State {
     char pad0[0x24];
     int state;
@@ -16,8 +18,6 @@ extern int func_020459c4(unsigned short *arr);
 extern void func_020466f4(int arg);
 extern void func_020480b4(int a, int b);
 extern void func_0205396c(void *a);
-extern void func_0209448c();
-extern void func_020944a4();
 
 int func_0204706c(unsigned short *text, int unused, int a, int b)
 {
@@ -29,10 +29,10 @@ int func_0204706c(unsigned short *text, int unused, int a, int b)
     if (text == 0 || *text == 0) {
         len = 0;
     } else {
-        func_0209448c(0, data_0219daec->text, 0x34);
+        MIi_CpuClear16(0, data_0219daec->text, 0x34);
         if ((unsigned int)func_020459c4(text) > 25) len = 25;
         else len = func_020459c4(text);
-        func_020944a4(text, data_0219daec->text, len * 2);
+        MIi_CpuCopy16(text, data_0219daec->text, len * 2);
     }
     data_0219daec->text[len] = 0;
     if (func_02045678() != 4) {

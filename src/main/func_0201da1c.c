@@ -1,3 +1,5 @@
+#include <nitro/os_cache.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct {
@@ -18,7 +20,6 @@ typedef struct { char pad[10]; unsigned char type; char padb; int size; u16 widt
 typedef struct { unsigned int tile:10, unused:6, attr:16; } Entry;
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 extern void Task_InvokeLocked(void *p);
-extern void func_02092904(void *a, int b);
 extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
 extern int func_0201d910(int a0, int sel, int a2, int a3);
 void func_0201da1c(Obj *o, Data *d) {
@@ -31,7 +32,7 @@ void func_0201da1c(Obj *o, Data *d) {
     if (d->size == 0) return;
     buf = (u16 *)Task_PostLocked((void *)0x2000,4,0);
     shift = o->mode ? 9 : 5;
-    func_02092904(src,d->size);
+    DC_FlushRange(src,d->size);
     base = _u32_div_f(o->offset, (o->mode + 1) << 5);
     if (o->packed) {
         int i;

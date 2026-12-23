@@ -1,3 +1,5 @@
+#include <nitro/os_sync.h>
+
 typedef struct Obj {
     char           _pad_00[0xb0];
     unsigned short fb0;
@@ -7,8 +9,6 @@ typedef struct Obj {
 extern int data_0219b28c;
 extern Obj data_0219d2a8[];
 extern int func_0203b7e0(Obj *p);
-extern void func_020926d0(void *mutex);
-extern void func_02092660(void *mutex);
 
 int func_0203c38c(void) {
     int i;
@@ -17,7 +17,7 @@ int func_0203c38c(void) {
     Obj *o = data_0219d2a8;
     int r;
 
-    func_020926d0(&data_0219b28c);
+    OS_LockMutex(&data_0219b28c);
     count = 0;
     min = 0x10000;
     for (i = 0; i < 8; i++, o++) {
@@ -29,7 +29,7 @@ int func_0203c38c(void) {
             count++;
         }
     }
-    func_02092660(&data_0219b28c);
+    OS_UnlockMutex(&data_0219b28c);
     if (count == 0) {
         return 0;
     }

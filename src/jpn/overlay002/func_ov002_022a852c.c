@@ -1,27 +1,16 @@
-/* mov r3, #0x4
- *     str r3, [r0, #0x620]
- *     str r1, [r0, #0x630]
- *     str r2, [r0, #0x634]
- *     mov r0, #0x31
- *     ldr ip, =func_020371b8
- *     sub r1, r0, #0x32
- *     mov r2, #0x0
- *     mov r3, #0x1
- *     bx  ip
- */
+/* func_ov002_022a852c: put the menu into state 4 with two values and play sound 0x31. */
+typedef struct {
+    char pad0[0x620];
+    int state;
+    char pad624[0xc];
+    int unk630, unk634;
+} Menu;
 
-extern void func_020371b8(int a, int b, int c, int d);
+extern int func_020371b8(int id, int b, int c, int d);
 
-asm void func_ov002_022a852c(int p, int b, int c) {
-    nofralloc
-    mov r3, #0x4
-    str r3, [r0, #0x620]
-    str r1, [r0, #0x630]
-    str r2, [r0, #0x634]
-    mov r0, #0x31
-    ldr ip, =func_020371b8
-    sub r1, r0, #0x32
-    mov r2, #0x0
-    mov r3, #0x1
-    bx  ip
+void func_ov002_022a852c(Menu *menu, int a, int b) {
+    menu->state = 4;
+    menu->unk630 = a;
+    menu->unk634 = b;
+    func_020371b8(0x31, -1, 0, 1);
 }

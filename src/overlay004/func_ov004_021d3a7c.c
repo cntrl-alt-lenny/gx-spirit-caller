@@ -1,7 +1,8 @@
 #include <nitro/types.h>
+#include <nitro/os_format.h>
+
 extern char *func_ov004_021c9d60(int a, int b);
 extern char *func_0202c0c0(int id);
-extern s32 OS_SNPrintf(s8 *buffer, s32 bufsz, const s8 *format, ...);
 extern const s8 data_ov004_02209f74[];
 extern const s8 data_ov004_02209f80[];
 

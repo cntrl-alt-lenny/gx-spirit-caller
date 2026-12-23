@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 typedef struct Card {
  u16 id;
  u16 side:1, slot:5, kind:6, pad2:2, flipped:1, pad3:1;
@@ -7,12 +7,8 @@ typedef struct Card {
  u16 pad[3]; u16 count;
 } Card;
 struct Entry { u32 id:13, flag:1, pad:8, value:8, tail:2; int rest[4]; };
-struct Bank { char pad[0x30]; struct Entry entries[11]; char tail[0x75c]; };
 struct State { char pad[0x5a8]; int state; int index; };
-extern struct Bank data_ov002_022cf08c[];
-struct KindEntry { int kind; int pad[4]; };
-struct KindBank { struct KindEntry entries[11]; char tail[0x78c]; };
-extern struct KindBank data_ov002_022cf0c8[];
+
 extern struct State data_ov002_022ce1a8;
 extern int func_ov002_021bcf50(int self);
 extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
@@ -39,10 +35,10 @@ int func_ov002_0222da60(Card *self, int arg1) {
  if (self->kind == 5) {
   side = self->side;
   slot = self->slot;
-  kind = data_ov002_022cf0c8[side & 1].entries[slot].kind;
+  kind = data_ov002_022cf08c.players[side & 1].slots[slot].counter;
   card = 1;
   dest = func_ov002_021bcf50(side);
-  if (self->value != data_ov002_022cf08c[self->side & 1].entries[self->slot].value * 2 + data_ov002_022cf08c[self->side & 1].entries[self->slot].flag) return 0;
+  if (self->value != data_ov002_022cf08c.players[self->side & 1].slots[self->slot].card.index * 2 + data_ov002_022cf08c.players[self->side & 1].slots[self->slot].card.player) return 0;
   switch (kind) { case 0: card = 0x17ae; break; case 1: card = 0x17ad; break; }
   switch (data_ov002_022ce1a8.state) {
   case 128:
@@ -71,7 +67,7 @@ int func_ov002_0222da60(Card *self, int arg1) {
   case 120:
    if (kind < 2) func_ov002_021d8fd0(side,slot,kind+1);
    if (func_ov002_021bab58(side,0x17ae) >= 0 && func_ov002_021bab58(side,0x17ad) >= 0) {
-    func_ov002_021e2fc4(((side << 31) & 0x80000000) | 0x200000 | ((slot << 16) & 0x1f0000) | self->id,(u16)(data_ov002_022cf08c[side & 1].entries[slot].value * 2 + data_ov002_022cf08c[side & 1].entries[slot].flag),0);
+    func_ov002_021e2fc4(((side << 31) & 0x80000000) | 0x200000 | ((slot << 16) & 0x1f0000) | self->id,(u16)(data_ov002_022cf08c.players[side & 1].slots[slot].card.index * 2 + data_ov002_022cf08c.players[side & 1].slots[slot].card.player),0);
    }
    return 0;
   case 110: func_ov002_021e26d0(side,1); return 109;
@@ -82,5 +78,3 @@ int func_ov002_0222da60(Card *self, int arg1) {
  } else if (self->count != 0) return func_ov002_02211a74(self,arg1);
  return 0;
 }
-
-

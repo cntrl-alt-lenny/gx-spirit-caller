@@ -1,17 +1,13 @@
-; Cluster A wave 4 — overlay 019 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 3 .bss symbols, range 0x021b6334..0x021b6848.
-; split from the original single-TU cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-1).
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-4).
+; Variables of overlay 19 that start at zero.
 
         .bss
 
-        .global data_ov019_021b6334
-data_ov019_021b6334:
+        .global gOv019_TextBuffer
+gOv019_TextBuffer:
         .space 0x500
-        .global data_ov019_021b6834
-data_ov019_021b6834:
+        .global gOv019_PortraitPalettes
+gOv019_PortraitPalettes:
         .space 0x8
-        .global data_ov019_021b683c
-data_ov019_021b683c:
+        .global gOv019_InfoDestructor
+gOv019_InfoDestructor:
         .space 0xc

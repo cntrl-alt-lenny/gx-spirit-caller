@@ -1,3 +1,5 @@
+#include <nitro/vec.h>
+
 typedef struct { int x, y, z; } v3i_t;
 typedef struct {
     v3i_t position, tangent;
@@ -10,8 +12,6 @@ typedef struct {
     unsigned ready : 1;
 } Curve;
 
-extern void func_0208c428(v3i_t *a, v3i_t *b, v3i_t *result);
-extern void func_0208c1a0(int *v, int *out);
 extern void func_ov000_021b3c78(v3i_t *out, Curve *curve, int i);
 extern v3i_t func_ov000_021b3d9c(Curve *curve, int i);
 
@@ -26,12 +26,12 @@ void func_ov000_021b397c(Curve *curve) {
     v3i_t next, prev;
 
     for (i = 1; i < curve->used - 1; i++) {
-        func_0208c428(&curve->points[i + 1].position, &curve->points[i].position, &next);
-        func_0208c428(&curve->points[i - 1].position, &curve->points[i].position, &prev);
-        func_0208c1a0(&next.x, &next.x);
-        func_0208c1a0(&prev.x, &prev.x);
-        func_0208c428(&next, &prev, &curve->points[i].tangent);
-        func_0208c1a0(&curve->points[i].tangent.x, &curve->points[i].tangent.x);
+        VEC_Subtract(&curve->points[i + 1].position, &curve->points[i].position, &next);
+        VEC_Subtract(&curve->points[i - 1].position, &curve->points[i].position, &prev);
+        VEC_Normalize(&next.x, &next.x);
+        VEC_Normalize(&prev.x, &prev.x);
+        VEC_Subtract(&next, &prev, &curve->points[i].tangent);
+        VEC_Normalize(&curve->points[i].tangent.x, &curve->points[i].tangent.x);
     }
     {
         v3i_t first;

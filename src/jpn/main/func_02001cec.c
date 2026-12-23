@@ -21,6 +21,8 @@
  *     pop   {r4, r5, r6, pc}
  */
 
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned int a;                       /* +0x00 */
     unsigned int b;                       /* +0x04 */
@@ -36,8 +38,6 @@ typedef struct {
         unsigned int      : 11;
     };
 } state_t;
-
-extern void Fill32(int value, void *dest, int size);
 
 void func_02001cec(state_t *p, int a, int b) {
     Fill32(0, p, 52);

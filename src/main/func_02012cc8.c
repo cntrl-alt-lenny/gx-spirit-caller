@@ -1,4 +1,8 @@
 #include <nitro/types.h>
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct {
  char p0[0x38]; u32 f38; char p3c[0xb30];
  int state; u32 row; int drawn; u32 digit; char p7c[8];
@@ -22,9 +26,6 @@ extern int func_0202adf8(int);
 extern void func_0202c070(int);
 extern int func_020117dc(void),func_020119f4(int),func_02011b84(void),func_02011b8c(int);
 extern void func_02001d0c(state_t*,int,int),func_02001d68(int);
-extern int func_0208df0c(void);
-extern void func_02094504(int,int,int);
-extern s32 OS_SPrintf(s8*,const s8*,...);
 extern char *func_0202c0c0(int id);
 extern char *func_02011a14(int i);
 /* The first two arguments are the context and text pointers; the definition of 4f88 spells both as int. */
@@ -71,7 +72,7 @@ int func_02012cc8(void) {
  }
  { State *menu; int j, line=0; int n;
  func_02001d0c(&data_02102c90,32,24);
- func_02094504(0,func_0208df0c(),0x8000); func_02001d68(0);
+ MIi_CpuClearFast(0,G2_GetBG1CharPtr(),0x8000); func_02001d68(0);
  menu=&S;
  for(j=0;j<2;j++) {
  char *name;
@@ -83,7 +84,7 @@ int func_02012cc8(void) {
  if(menu->bbc[j]==0) name=data_02105989; else name=func_0202c0c0(menu->bbc[j]+0x578);
  OS_SPrintf(buf,data_020c58dc,j,n,name,func_02011a14(n));
  }
- func_02004f58(&data_02102c90,buf,func_0208df0c(),16,(line+1)*10,10);
+ func_02004f58(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+1)*10,10);
  line++;
  }
  func_02001d68(0);
@@ -92,24 +93,24 @@ int func_02012cc8(void) {
  case 1: OS_SPrintf(buf,data_020c5904); break;
  case 2: OS_SPrintf(buf,data_020c5918); break;
  }
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+1)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+1)*10,10);
  if(S.c48<2) OS_SPrintf(buf,data_020c592c,S.c48); else OS_SPrintf(buf,data_020c5934);
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+2)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+2)*10,10);
  OS_SPrintf(buf,data_020c5954,S.bb0?data_020c5944:data_020c594c);
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+3)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+3)*10,10);
  OS_SPrintf(buf,data_020c5960,S.c38);
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+4)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+4)*10,10);
  OS_SPrintf(buf,data_020c596c,data_020c4ee8[S.b88]);
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+5)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+5)*10,10);
  OS_SPrintf(buf,data_020c5974,data_020c4fe8[S.b84]);
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+6)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+6)*10,10);
  OS_SPrintf(buf,data_020c597c,func_02011b8c(S.b8c));
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+7)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+7)*10,10);
  OS_SPrintf(buf,data_020c5994,S.flag0?data_020c598c:data_020c5990);
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+8)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+8)*10,10);
  OS_SPrintf(buf,data_020c59ac,S.flag1?data_020c598c:data_020c5990);
- func_02004f88(&data_02102c90,buf,func_0208df0c(),16,(line+9)*10,10);
- func_02004f88(&data_02102c90,data_020c59c0,func_0208df0c(),0,(S.row+1)*10,10);
+ func_02004f88(&data_02102c90,buf,G2_GetBG1CharPtr(),16,(line+9)*10,10);
+ func_02004f88(&data_02102c90,data_020c59c0,G2_GetBG1CharPtr(),0,(S.row+1)*10,10);
  }
  }
  if(PAD.pressed&0xc00) { func_020125ac(0); S.state++; }

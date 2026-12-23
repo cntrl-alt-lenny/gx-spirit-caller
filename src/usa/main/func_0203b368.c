@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { short sample; unsigned char index, sub; int pad[2]; } State;
@@ -13,7 +15,6 @@ extern int func_0203ae9c(obj_0203aeec_t *, out_0203aeec_t *, int, int);
 extern void func_0203b2a4(adpcm_0203b2f4_t *, const unsigned char *, int);
 extern void func_01ff8098(const unsigned char *, short *, int, int, State *);
 extern void func_0203aef4(void *);
-extern void func_02094500(void *, int, u32);
 
 static inline void save_state(Obj *self, State *state, int next) {
     Data *data = self->data;
@@ -42,7 +43,7 @@ static inline void clear_tail(Obj *self, Stream *stream, short **buffers) {
         u32 bytes = count * 2;
         int used = 0x100 - count;
         do {
-            func_02094500(buffers[i] + used, 0, bytes);
+            MI_CpuFill8(buffers[i] + used, 0, bytes);
             i++;
         } while (i < self->channels);
     }

@@ -1,11 +1,10 @@
+#include "../game/ov002_duel.h"
+
 typedef struct { unsigned short flags, kind, id, count; unsigned char pad[0x804]; int active; int state; } State;
 typedef struct { unsigned short player:1, kind:4, id:9, type:2; } Record;
 typedef struct { unsigned char pad[0x494]; volatile int index; } History;
 extern State data_ov002_022ce870;
-extern char data_ov002_022cf0a0[];
-extern char data_ov002_022cf0a8[];
-typedef struct { unsigned short id:13, type:2, rest:1; unsigned short extra; } Card;
-extern Card data_ov002_022d0170[];
+
 extern History data_ov002_022ce1a8;
 extern unsigned short data_ov002_022ce640[];
 extern int func_ov002_021b98d4(int player, int id);
@@ -25,13 +24,13 @@ void func_ov002_021cda84(void) {
     switch (data_ov002_022ce870.state) {
     case 0:
         if (t == 14) {
-            if (func_ov002_021b98d4(f, v) != *(int *)(data_ov002_022cf0a0 + (f & 1) * 0x868) - 1) {
+            if (func_ov002_021b98d4(f, v) != data_ov002_022cf08c.players[f & 1].graveCount - 1) {
                 func_ov002_021c2b74(f, (unsigned short)v);
                 func_ov002_0229acd0(0x16, f, t, v);
             }
         }
         if (t == 15) {
-            if (func_ov002_021b9950(f, v) != *(int *)(data_ov002_022cf0a8 + (f & 1) * 0x868) - 1) {
+            if (func_ov002_021b9950(f, v) != data_ov002_022cf08c.players[f & 1].removedCount - 1) {
                 func_ov002_021c2c54(f, (unsigned short)v);
                 func_ov002_0229acd0(0x16, f, t, v);
             }
@@ -44,7 +43,7 @@ void func_ov002_021cda84(void) {
             rec.player = (unsigned short)f;
             rec.kind = (unsigned short)t;
             rec.id = (unsigned short)v;
-            rec.type = data_ov002_022d0170[rec.id].type;
+            rec.type = data_ov002_022cf08c.records[rec.id].count;
             data_ov002_022ce640[data_ov002_022ce1a8.index] = *(unsigned short *)&rec;
             data_ov002_022ce1a8.index = (data_ov002_022ce1a8.index + 1) & 0x7f;
         }
@@ -58,5 +57,3 @@ void func_ov002_021cda84(void) {
         break;
     }
 }
-
-

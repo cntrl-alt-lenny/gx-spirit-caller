@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 struct Ov000Curve {
     unsigned active : 1;
     unsigned enabled : 1;
@@ -18,7 +20,6 @@ struct Ov000Curve {
     unsigned extra;
 };
 /* Fill32's assembly implementation consumes r0-r2. */
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
 void func_ov000_021abd50(struct Ov000Curve *p, int start, int base, int type,
                       int a, int b, int c, int hi, int margin) {
     Fill32(0, p, 0x14);

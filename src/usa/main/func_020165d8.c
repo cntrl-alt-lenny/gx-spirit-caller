@@ -6,7 +6,6 @@ extern unsigned short func_02019000(void);
 extern unsigned int func_020195b8(void);
 extern int func_02019630(void);
 extern void func_0201aa7c(int id);
-/* Assembly body consumes r0 despite its void parameter list. */
 extern void func_0201aab4(int id);
 extern void func_0201b6c8(int arg);
 extern void func_0201b6f0(int a0);

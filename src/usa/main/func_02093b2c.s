@@ -1,12 +1,12 @@
-; func_02093b2c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; MIi_CheckDma0SourceAddress — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern func_02093b08
-        .global func_02093b2c
+        .global MIi_CheckDma0SourceAddress
         .arm
-func_02093b2c:
+MIi_CheckDma0SourceAddress:
     stmfd sp!, {lr}
     sub sp, sp, #0x4
     cmp r0, #0x0

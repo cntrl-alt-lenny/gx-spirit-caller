@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short id;
     unsigned short side : 1;
@@ -7,21 +9,14 @@ typedef struct {
     unsigned short value : 9;
     unsigned short rest5 : 1;
 } Card;
-typedef struct {
-    unsigned int pad0 : 13;
-    unsigned int low : 1;
-    unsigned int pad1 : 8;
-    unsigned int high : 8;
-    unsigned int pad2 : 2;
-} Slot;
-extern char data_ov002_022cf16c[];
+
 extern unsigned int func_0202b8c0(int id);
 extern int func_0202e234(int x);
 int func_ov002_0228af60(Card *self, Card *arg) {
     if (arg == 0) return 0;
     if (arg->side == self->side && arg->slot >= 5 && arg->slot < 10) {
-        Slot *s = (Slot *)(data_ov002_022cf16c + (arg->side & 1) * 0x868 + 0x30 + arg->slot * 0x14);
-        if (s->high * 2 + s->low == arg->value &&
+        Ov002CardWord *s = &data_ov002_022cf16c.players[arg->side & 1].slots[arg->slot].card;
+        if (s->index * 2 + s->player == arg->value &&
             func_0202e234(arg->id) == 0 &&
             func_0202b8c0(arg->id) != 3 &&
             func_0202b8c0(arg->id) != 4) {

@@ -1,9 +1,10 @@
+#include "game/ov002_duel.h"
+
 extern int func_ov002_021c38c4(int player, int slot);
 extern int func_ov002_0226eb5c(int player, int slot, int mode, int arg);
-extern char data_ov002_022d0250[];
-struct SmallSlot { unsigned short id:13; unsigned short rest:3; };
+
 int func_ov002_0227d8c4(int player, int slot, int flag) {
-    int id = ((struct SmallSlot *)(data_ov002_022d0250 + slot * 4))->id;
+    int id = data_ov002_022cf16c.records[slot].id;
     int count = func_ov002_021c38c4(player, slot);
     int mask;
     switch (id) {

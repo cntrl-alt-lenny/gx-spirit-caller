@@ -19,7 +19,7 @@ typedef struct {
 } state_02005d0c_t;
 
 extern state_02005d0c_t data_02103c8c;
-extern int func_02094410(int a, int b, int c);
+extern int MIi_CpuClearFast(int a, int b, int c);
 
 int func_02005cf0(int kind) {
     int arg;
@@ -28,5 +28,5 @@ int func_02005cf0(int kind) {
     case 2: arg = data_02103c8c.f_4; break;
     default: arg = 0; break;
     }
-    return func_02094410(0xc0, arg, 0x400);
+    return MIi_CpuClearFast(0xc0, arg, 0x400);
 }

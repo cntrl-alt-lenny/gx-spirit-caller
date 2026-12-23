@@ -1,10 +1,11 @@
+#include <nitro/mi.h>
+
 typedef struct { int f0, f4; short next, f0a; } Node;
 typedef struct { int state, f4, side, height, y, f14; unsigned flags; } State;
 typedef struct { unsigned attr; unsigned short tile; } Sprite;
 extern Node *func_02005d90(int which, int slot_i);
 extern void func_020060f4(int *out_a, int *out_b);
 extern void *func_02006190(void);
-extern void func_020943b0(int unused0, int unused1, int unused2);
 int func_ov005_021b1280(State *s)
 {
     int y, inside, offset;
@@ -25,7 +26,7 @@ int func_ov005_021b1280(State *s)
             if (func_02006190() && inside) tile = 47;
             sprite.attr = ((y - 2) & 255) | 0xc0614000;
             sprite.tile = tile | 0x6400;
-            func_020943b0((int)&sprite, (int)func_02005d90(2, 0), 6);
+            MIi_CpuCopy16((int)&sprite, (int)func_02005d90(2, 0), 6);
             break;
         }
         case 2: {
@@ -51,7 +52,7 @@ int func_ov005_021b1280(State *s)
                 }
                 sprite.attr = ((y - 2) & 255) | 0xc0004000 | (((x - 4) & 511) << 16);
                 sprite.tile = tile | 0x6400;
-                func_020943b0((int)&sprite, (int)func_02005d90(2, 0), 6);
+                MIi_CpuCopy16((int)&sprite, (int)func_02005d90(2, 0), 6);
                 side = 1 - side;
                 step += 8;
             }

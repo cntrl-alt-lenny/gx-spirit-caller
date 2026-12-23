@@ -1,6 +1,6 @@
 #include "ov008_core.h"
 
-extern int func_02094410(int a, void *b, int c);
+extern int MIi_CpuClearFast(int a, void *b, int c);
 extern void func_0208e2f4(int a, int b, int c);
 extern char data_ov008_021b2ca0[];
 extern char data_ov008_021b2ca0_alias[];
@@ -11,7 +11,7 @@ int func_ov008_021ac1cc(void) {
     volatile unsigned int *bldcnt;
     unsigned int t;
 
-    func_02094410(0, data_ov008_021b2ca0, 8);
+    MIi_CpuClearFast(0, data_ov008_021b2ca0, 8);
 
     dispcnt = (volatile unsigned int *)0x4001000;
     t = (*dispcnt & 0x1f00) >> 8;

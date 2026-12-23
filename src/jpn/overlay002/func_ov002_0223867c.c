@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Obj1074c {
     u16 id;
     u16 a:1;
@@ -9,25 +9,15 @@ struct Obj1074c {
     u16 value:9;
     u16 high:1;
 };
-typedef struct {
-    u32 low:13;
-    u32 bit:1;
-    u32 middle:8;
-    u32 value:8;
-    u32 high:2;
-} Entry;
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
+
 extern int func_ov002_02257a60(void *p, void *q);
 /* The original passes q as a second argument; the current C definition ignores it. */
 extern int func_ov002_0221065c(struct Obj1074c *self, void *q);
 int func_ov002_0223867c(struct Obj1074c *self, void *q)
 {
-    Entry *entry = (Entry *)(data_ov002_022cf08c + (self->a & 1) * 0x868 + 0x30 + self->index * 0x14);
-    if (self->value != entry->value * 2 + entry->bit) return 0;
-    if (*(u16 *)(data_ov002_022cf0c4 + (self->a & 1) * 0x868 + self->index * 0x14) == 0) return 0;
+    Ov002CardWord *entry = &data_ov002_022cf08c.players[self->a & 1].slots[self->index].card;
+    if (self->value != entry->index * 2 + entry->player) return 0;
+    if (data_ov002_022cf08c.players[self->a & 1].slots[self->index].active == 0) return 0;
     if (func_ov002_02257a60(self, q) == 0) return 0;
     return func_ov002_0221065c(self, q);
 }
-
-

@@ -4,17 +4,17 @@
 
         .bss
 
-        .global data_ov018_021ad780
-data_ov018_021ad780:
+        .global gOv018_Allocator
+gOv018_Allocator:
         .space 0x10
-        .global data_ov018_021ad790
-data_ov018_021ad790:
+        .global gOv018_PaletteProxy
+gOv018_PaletteProxy:
         .space 0x14
-        .global data_ov018_021ad7a4
-data_ov018_021ad7a4:
+        .global gOv018_ImageProxy
+gOv018_ImageProxy:
         .space 0x24
-        .global data_ov018_021ad7c8
-data_ov018_021ad7c8:
+        .global gOv018_Title
+gOv018_Title:
         .space 0x10
         .global data_ov018_021ad7d8
 data_ov018_021ad7d8:

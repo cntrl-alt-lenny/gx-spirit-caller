@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef struct { int f0; char pad[8]; int fc, f10; } Self0229f354;
 typedef struct { int x, y; } Pair0229f354;
 typedef struct { char pad[4]; int f4; char pad8[0x2c]; int f34; } ObjA16;
@@ -9,7 +11,6 @@ extern int func_ov002_022a16b0(ObjA16 *s);
 extern void func_ov002_0229f354(Pair0229f354 *out, Self0229f354 *self);
 extern void func_ov002_022a2a40(Pair0229f354 *out, Menu *s, int i);
 extern void func_ov002_0229f7e8(Menu *s);
-extern int func_0207f05c(void *, void *, int);
 extern char data_ov002_022d0f98[];
 extern struct { char pad[0xd0]; int state; } data_ov002_022d0f2c;
 extern struct { char pad[0xcf8]; int x; } data_ov002_022d016c;
@@ -28,7 +29,7 @@ void func_ov002_022a2b2c(Menu *s) {
   int y = func_ov002_022a16b0((ObjA16 *)s) + s->row * 8;
   int x = data_ov002_022d016c.x * 4 + 4;
   sprite(&coords.o,x*8,y,0xb980);
-  func_0207f05c(data_ov002_022d0f98, &coords.o, 1);
+  NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &coords.o, 1);
   if (s->focus < 0) return;
   if (func_02006194() && !s->button[s->focus].f4) return;
   { Button *button = &s->button[s->focus];
@@ -41,7 +42,7 @@ void func_ov002_022a2b2c(Menu *s) {
     int x = coords.p.x - 16;
     int tile = ((a + 1) * 512 + 0xb980) / 128;
     sprite(&coords.o,x,y,(a+1)*512+0xb980); }
-  func_0207f05c(data_ov002_022d0f98, &coords.o, 1);
+  NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &coords.o, 1);
   return;
  }
  switch(s->mode) {
@@ -51,7 +52,7 @@ void func_ov002_022a2b2c(Menu *s) {
   { int y = coords.q.y + func_ov002_022a16b0((ObjA16 *)s) - 16;
     int x = coords.q.x - 16;
     sprite(&coords.o,x,y,0xc980); }
-  func_0207f05c(data_ov002_022d0f98, &coords.o, 1);
+  NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &coords.o, 1);
   if (s->f4c) {
    int i;
    for(i=0; i<20; i++) if(s->mask & (1 << (i+1))) break;
@@ -59,7 +60,7 @@ void func_ov002_022a2b2c(Menu *s) {
    { int y = coords.q.y + func_ov002_022a16b0((ObjA16 *)s) - 16;
      int x = coords.q.x - 16;
      coords.o.attr = (coords.o.attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16); }
-   func_0207f05c(data_ov002_022d0f98, &coords.o, 1);
+   NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &coords.o, 1);
   }
   break;
  case 11: return;
@@ -76,7 +77,7 @@ void func_ov002_022a2b2c(Menu *s) {
    int x = r.x - a/2 - 1;
    coords.o.attr = ((x & 511) << 16) | ((y & 255) | 0xc0004000);
    coords.o.tile = tile | 0xa000; }
- func_0207f05c(data_ov002_022d0f98, &coords.o, 1);
+ NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &coords.o, 1);
 }
 
 

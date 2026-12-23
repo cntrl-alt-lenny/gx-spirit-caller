@@ -1,3 +1,5 @@
+#include <runtime/string_compare.h>
+
 typedef struct {
     char           _0[0xa];
     unsigned short len;
@@ -13,7 +15,6 @@ typedef struct {
 } item_0203d258_t;
 
 extern int func_0203d2e8(entry_0203d258_t *rec);
-extern int func_020ab054(void *a, void *h, unsigned int n);
 
 int func_0203d258(entry_0203d258_t *rec, int n, item_0203d258_t *items) {
     int r;
@@ -34,7 +35,7 @@ int func_0203d258(entry_0203d258_t *rec, int n, item_0203d258_t *items) {
         name = rec->name;
         key = len;
         do {
-            if (key == items->len && func_020ab054(name, items->name, len) == 0) {
+            if (key == items->len && strncmp(name, items->name, len) == 0) {
                 return items->kind;
             }
             i++;

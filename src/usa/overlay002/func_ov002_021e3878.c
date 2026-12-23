@@ -1,11 +1,10 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Arg1 { u16 f0; u16 bit0:1; u16 pad:13; u16 bit14:1; u16 pad2:1; };
 struct State { char p0[0x480]; int f480; char p1[0x1f8]; int state; int f680; int f684; int f688; int f68c; };
-struct Dialog { char p[0xd44]; int f44; int f48; int f4c; int f50; int f54; int f58; int f5c; int f60; int f64; int f68; int f6c; int f70; int f74; };
 struct Flags { char p[0x300]; u32 pad:5; u32 ready:1; u32 rest:26; };
 extern struct State data_ov002_022ce1a8;
-extern struct Dialog data_ov002_022d008c;
+
 extern struct Flags data_ov002_022cd888;
 extern int data_ov002_022cd664[];
 extern unsigned int data_ov002_022ca8b8;
@@ -55,18 +54,18 @@ int func_ov002_021e3878(struct Arg1 *p,int side) {
   }
   return 0;
  case 2:
-  if(data_ov002_022d008c.f44==0) return 1;
+  if(data_ov002_022cf08c.dialogResult==0) return 1;
   data_ov002_022ce1a8.state=10;
-  data_ov002_022d008c.f50=0;
+  data_ov002_022cf08c.selectionDone=0;
   return 0;
  case 10:
   func_ov002_022591d0(5);
   data_ov002_022ce1a8.state++;
   return 0;
  case 11:
-  if(data_ov002_022d008c.f50==0) { data_ov002_022ce1a8.state=5; return 0; }
-  if(data_ov002_022d008c.f64!=3) {
-   data_ov002_022d008c.f54=1;
+  if(data_ov002_022cf08c.selectionDone==0) { data_ov002_022ce1a8.state=5; return 0; }
+  if(data_ov002_022cf08c.selectedAction!=3) {
+   data_ov002_022cf08c.actionRunning=1;
    data_ov002_022ce1a8.state--;
    return 0;
   }
@@ -87,19 +86,18 @@ int func_ov002_021e3878(struct Arg1 *p,int side) {
   func_ov002_021d46ac((u16)((side?0x8000:0)|0x62),(u16)(side!=(p->bit0 ^ p->bit14)),0,0);
   data_ov002_022ce1a8.state++;
  case 31:
-  switch(data_ov002_022d008c.f74) {
+  switch(data_ov002_022cf08c.selectedArea) {
   case 11:
-   if(func_0202e1e0(data_ov002_022d008c.f5c)) func_ov002_022581cc((int)p);
+   if(func_0202e1e0(data_ov002_022cf08c.selectedId)) func_ov002_022581cc((int)p);
    else func_ov002_022582cc(1,1,(int)p);
    break;
   case 12: case 13: case 14: case 15: break;
   default: func_ov002_02258080((int)p); break;
   }
-  if(data_ov002_022d008c.f50!=0) return 0;
+  if(data_ov002_022cf08c.selectionDone!=0) return 0;
   data_ov002_022ce1a8.f688=0;
   data_ov002_022ce1a8.f68c=1;
   return 1;
  default: return 1;
  }
 }
-

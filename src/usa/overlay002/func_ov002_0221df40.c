@@ -13,7 +13,6 @@ extern int func_ov002_0223de48(void *self, int arg1, int *arg2);
 extern int func_ov002_021de3e8(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021d5918(struct Ov002Self *arg0, int arg1, int arg2, int arg3, u16 arg4, u16 arg5);
 extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-/* Assembly wrapper consumes r0 and r1 despite its void parameter spelling. */
 extern void func_ov002_0226b02c(int player, int idx);
 extern struct { char pad[0x5a8]; int mode; } data_ov002_022ce1a8;
 int func_ov002_0221df40(struct Ov002Self *self) {

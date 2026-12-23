@@ -1,7 +1,7 @@
-/* func_0200a9f4: minimal pass-through thunk to func_02035954. */
+/* func_0200a9f4: calls func_02035954, one step of the sound. */
 
-extern void func_02035954(void *p);
+extern void func_02035954(void);
 
-void func_0200a9f4(void *p) {
-    func_02035954(p);
+void func_0200a9f4(void) {
+    func_02035954();
 }

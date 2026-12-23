@@ -24,10 +24,10 @@ void func_ov004_021ef8e4(void) {
     data_ov004_02293bbc = func_ov004_021ff97c(sizeof(DigitScreen), 4);
     func_ov004_021e78e0(&purpose, 0);
     readers.read[purpose](data_ov004_02293bbc->digits);
-    if (func_020a7440(data_ov004_02293bbc->digits, data_ov004_0220ad30, 3) != 0) {
+    if (memcmp(data_ov004_02293bbc->digits, data_ov004_0220ad30, 3) != 0) {
         data_ov004_02293bbc->position = 3;
     } else {
-        func_020945f4(data_ov004_02293bbc->digits, 0, DIGITS_COUNT);
+        MI_CpuFill8(data_ov004_02293bbc->digits, 0, DIGITS_COUNT);
         data_ov004_02293bbc->position = 0;
     }
     func_ov004_021ef80c();

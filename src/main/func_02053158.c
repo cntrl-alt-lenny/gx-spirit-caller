@@ -1,7 +1,7 @@
-/* func_02053158: minimal pass-through thunk to func_020532f4. */
+/* func_02053158: minimal pass-through thunk to DWCi_Acc_CreateUserData. */
 
-extern void func_020532f4(void *p);
+extern void DWCi_Acc_CreateUserData(void *p);
 
 void func_02053158(void *p) {
-    func_020532f4(p);
+    DWCi_Acc_CreateUserData(p);
 }

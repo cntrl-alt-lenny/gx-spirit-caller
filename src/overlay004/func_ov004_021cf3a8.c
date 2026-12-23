@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct { int scale; int mode; int unused[2]; void *entry; } Record;
 typedef struct { unsigned int a,b; unsigned char pad8[0x14]; struct { unsigned int low8:8; unsigned int:24; }; unsigned char pad20[4]; struct { unsigned int:17; unsigned int mid4:4; unsigned int:11; }; } state_t;
 extern char data_ov004_0220b500[];
@@ -6,8 +9,6 @@ extern void func_ov004_021ca0a4(Record *, int, int, int, int, int);
 extern int func_ov004_021ceb6c(void);
 extern int func_ov004_021ce9b8(void);
 extern void func_02001d0c(state_t *, int, int);
-extern int func_0208de4c(void);
-extern void func_02094504(int, int, int);
 extern char *func_0202c0c0(int id);
 extern int func_020054a4(char *, int);
 extern void func_02004f58(int, char *, int, int, int, int);
@@ -46,8 +47,8 @@ void func_ov004_021cf3a8(void) {
         int x;
         *(int *)(b+0x238) = func_ov004_021ce9b8();
         func_02001d0c(&data_02102c90,20,12);
-        base=func_0208de4c()+0xe20;
-        func_02094504(0,base+0x2680,0x780);
+        base=G2S_GetBG2CharPtr()+0xe20;
+        MIi_CpuClearFast(0,base+0x2680,0x780);
         text=func_0202c0c0(*(int *)(b+0x238)+229);
         x=(160-func_020054a4(text,12))/2;
         if(x<=0)x=0;

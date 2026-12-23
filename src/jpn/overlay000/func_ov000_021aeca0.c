@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nnsys/g2d.h>
+
 typedef struct { char pad[0x1c]; unsigned int f_1c; } state_1c_t;
 typedef struct { char pad[0x20]; unsigned low:22, bit_22:1, high:9; } state_t;
 typedef union { unsigned raw; struct { unsigned timer:8, idle:1, bit9:1, bit10:1, bit11:1, rest:20; } b; } Control;
@@ -26,8 +29,6 @@ extern int func_02001e3c(void *);
 extern unsigned int func_02001e64(state_t *);
 extern int func_02005598(Obj *);
 extern void *func_0201ea4c(int,void *,void *,int,int,int,int,int,int,int,int,int);
-extern int NNS_G2dTickCellAnimation(void *,int);
-extern void func_02094410(int,void *,unsigned);
 extern void func_ov000_021ab3dc(int,int);
 extern void func_ov000_021ab40c(int,int);
 extern void func_ov000_021ab4f8(int,int,int);
@@ -106,7 +107,7 @@ void func_ov000_021aeca0(void) {
   if(s->control.b.bit9) {
    if(v) func_02001da4((state_1c_t *)&s->sub,0);
    else if(!func_02001e3c(&s->sub)) {
-    func_02094410(0,s->sub.buffer,0x1880);
+    MIi_CpuClearFast(0,s->sub.buffer,0x1880);
     s->sub.remaining=0;
     s->sub.fc=s->sub.other;
    }

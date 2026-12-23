@@ -1,12 +1,10 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 struct S021ff3bc { u16 w0; u16 bit0:1; u16 pad1:13; u16 bit14:1; u16 pad15:1; };
 struct Node0223def4 { char pad[8]; u16 arr8[5]; u16 f18; };
 struct State { char pad[0x5a8]; int state; };
-struct Card { unsigned id:13; unsigned side:1; unsigned rest:18; };
-struct Player { char pad[0x418]; struct Card cards[276]; };
 extern struct State data_ov002_022ce1a8;
-extern struct Player data_ov002_022cf08c[];
+
 extern int func_ov002_021ff2cc(struct S021ff3bc *, int);
 extern int func_ov002_0223de04(struct Node0223def4 *, int);
 extern unsigned int func_ov002_021b939c(int);
@@ -23,7 +21,7 @@ int func_ov002_02223f54(struct S021ff3bc *self, int unused) {
    int kind=(u8)((u16)word >> 8);
    int index=(u16)(word >> 16);
    if(kind==14 && func_ov002_021c3304(self->bit0,lo,index)) {
-    func_ov002_0227acc8(self->bit0,&data_ov002_022cf08c[lo & 1].cards[index],1,0);
+    func_ov002_0227acc8(self->bit0,&data_ov002_022cf08c.players[lo & 1].grave[index],1,0);
    }
   }
   return 0x7f;
@@ -34,8 +32,8 @@ int func_ov002_02223f54(struct S021ff3bc *self, int unused) {
    if(kind==14) {
     int lo=(u8)word;
     int index=(u16)(word >> 16);
-    struct Card *card=&data_ov002_022cf08c[lo & 1].cards[index];
-    func_ov002_021d8038(card->side,card,self->bit0 != card->side);
+    Ov002CardWord *card = &data_ov002_022cf08c.players[lo & 1].grave[index];
+    func_ov002_021d8038(card->player,card,self->bit0 != card->player);
    }
   }
   return 0x7e;

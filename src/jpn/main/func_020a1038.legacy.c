@@ -1,6 +1,6 @@
 extern unsigned char *data_021a981c;
 extern unsigned int data_021a9760;
-extern unsigned short *func_0209e430(int,int);
+extern unsigned short *WM_ReadMPData(int,int);
 extern void func_020a10f0(unsigned short *,int);
 void func_020a1038(int arg) {
  unsigned short i; unsigned char *p;
@@ -10,7 +10,7 @@ void func_020a1038(int arg) {
  }
  data_021a9760=0;
  for(i=1;i<=15;i++) {
-  unsigned short *r=func_0209e430(arg,i);
+  unsigned short *r=WM_ReadMPData(arg,i);
   if(r && *r!=0xffff && *r!=0) func_020a10f0(r,i);
  }
 }

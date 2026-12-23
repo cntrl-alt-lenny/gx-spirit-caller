@@ -1,11 +1,11 @@
+#include <nitro/os_irq.h>
+
 typedef struct { unsigned char pad[0x1d1f]; unsigned char tag; unsigned char pad20; unsigned char index; unsigned char pad22[0x1e]; void *handle; void *file; unsigned char pad48[6]; unsigned short status; unsigned char pad50[2]; unsigned char active; unsigned char pad53; unsigned char *ptr; unsigned char *ptr2; } View;
 typedef struct { int f0; unsigned short *f4; void *f8,*fc,*f10; int f14; unsigned char f18; } Input;
 typedef struct node_020a333c { char _pad[0x4bc]; struct node_020a333c *next; } node_020a333c_t;
 extern unsigned char *data_021a981c;
 extern unsigned char data_021a9764;
 /* The IRQ primitive returns the saved mask in r0. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int unused0);
 extern int func_020a3540(void);
 extern void func_020a22a0(void *,void *);
 extern void func_02094688(const void *,void *,int);

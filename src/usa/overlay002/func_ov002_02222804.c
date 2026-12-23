@@ -1,11 +1,9 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct { u16 f0; u16 flag0:1; u16 field:5; u16 value:6; u16 :4; } Card021c1e44;
 struct State { char pad[0x5a8]; int state; };
-struct Other { char pad[0xcec]; int flag; };
-struct Ready { int ready; char pad[0x864]; };
 extern struct State data_ov002_022ce1a8;
-extern struct Other data_ov002_022d008c;
-extern struct Ready data_ov002_022cf098[];
+
 extern void func_ov002_021d46ac(u16 a0, u16 a1, u16 a2, u16 a3);
 extern void func_ov002_021d70f0(int a, int b, int c);
 extern int func_ov002_021de944(int a, int b);
@@ -25,25 +23,24 @@ int func_ov002_02222804(Card021c1e44 *self) {
         return 0x7f;
     case 0x7f:
         for (i=0; i<2; i++)
-            func_ov002_021d46ac((u16)(((data_ov002_022d008c.flag ^ i) ? 0x8000 : 0) | 0x5a), 1, 0, 0);
+            func_ov002_021d46ac((u16)(((data_ov002_022cf08c.turnPlayer ^ i) ? 0x8000 : 0) | 0x5a), 1, 0, 0);
         return 0x7e;
     case 0x7e:
-        { int side = data_ov002_022d008c.flag;
-        if (data_ov002_022cf098[side & 1].ready == 0) return 0x7d;
+        { int side = data_ov002_022cf08c.turnPlayer;
+        if (data_ov002_022cf08c.players[side & 1].handCount == 0) return 0x7d;
         func_ov002_021d70f0(side, 0, 1); }
         return 0x7e;
     case 0x7d:
-        { int side = 1-data_ov002_022d008c.flag;
-        if (data_ov002_022cf098[side & 1].ready == 0) return 0x7c;
+        { int side = 1-data_ov002_022cf08c.turnPlayer;
+        if (data_ov002_022cf08c.players[side & 1].handCount == 0) return 0x7c;
         func_ov002_021d70f0(side, 0, 1); }
         return 0x7d;
     case 0x7c:
-        for (i=0; i<2; i++) func_ov002_021e277c(data_ov002_022d008c.flag ^ i);
+        for (i=0; i<2; i++) func_ov002_021e277c(data_ov002_022cf08c.turnPlayer ^ i);
         return 0x7b;
     case 0x7b:
-        for (i=0; i<2; i++) func_ov002_021e0f5c(data_ov002_022d008c.flag ^ i, 5);
+        for (i=0; i<2; i++) func_ov002_021e0f5c(data_ov002_022cf08c.turnPlayer ^ i, 5);
         return 0;
     default: return 0;
     }
 }
-

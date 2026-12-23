@@ -1,0 +1,27 @@
+#include "../game/match_record.h"
+
+extern void func_0204ea5c(int a, int b, int c, int d, int *e, int f);
+extern int func_0204d3c4(void);
+extern long long OS_GetTick(void);
+
+int func_0204b7dc(int a0, int a1) {
+    int extra;
+    int flag;
+    if (a1 == 13) {
+        extra = func_0204987c()->unk204;
+        flag = 1;
+    } else {
+        flag = 0;
+    }
+    func_0204ea5c(a1, a0, 0, 0, &extra, flag);
+    if (func_0204d3c4() != 0) {
+        return 0;
+    }
+    {
+        MatchRecord *h = func_0204987c();
+        long long v = OS_GetTick();
+        h->unk1e0 = (int)v;
+        h->unk1e4 = (int)(v >> 32);
+    }
+    return 1;
+}

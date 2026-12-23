@@ -1,8 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct { char pad[0xd3c]; int field_d3c; } Control;
+#include "game/ov002_duel.h"
+
 typedef struct { u16 state; char pad[0x80a]; int active; } Work;
-extern Control data_ov002_022d016c;
+
 extern Work data_ov002_022ce950;
 extern void func_ov002_021d0f48(void);
 extern void func_ov002_021d1250(void);
@@ -109,7 +108,7 @@ extern void func_ov002_021d1c1c(void);
 extern void func_ov002_021d1ce8(void);
 
 void func_ov002_021d48f4(void) {
-    data_ov002_022d016c.field_d3c = 1;
+    data_ov002_022cf16c.recheckField = 1;
     switch (data_ov002_022ce950.state & 0xfff) {
     case 1: func_ov002_021d0f48(); return;
     case 2: func_ov002_021d1250(); return;

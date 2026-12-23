@@ -3,10 +3,10 @@ typedef struct { int w[12]; } blob48_02023214_t;
 typedef struct { char pad[0x68]; struct Vec eye, target, up, offset; char pad98[0x36]; unsigned short active:1; unsigned short rest:15; } Camera;
 typedef struct { blob48_02023214_t a,b; struct Vec eye,target,up; char pad84[0x1c]; float f; } State;
 extern void *func_0201107c(int i);
-extern void func_0208ea58(struct Vec *eye, struct Vec *up, struct Vec *target, int load, int *out);
+extern void G3i_LookAt_(struct Vec *eye, struct Vec *up, struct Vec *target, int load, int *out);
 extern void func_0208b218(int *in, int *out);
 extern int func_020231c0(const blob48_02023214_t *src);
-extern void func_0208eeec(int,int,int,int,int,int,int,int *);
+extern void G3i_PerspectiveW_(int,int,int,int,int,int,int,int *);
 extern blob48_02023214_t data_02186a20;
 int func_02023a14(Camera *p) {
     blob48_02023214_t m, t;
@@ -18,7 +18,7 @@ int func_02023a14(Camera *p) {
     p->offset.x <<= 4; p->offset.y <<= 4; p->offset.z <<= 4;
     eye.x = p->eye.x + p->offset.x; eye.y = p->eye.y + p->offset.y; eye.z = p->eye.z + p->offset.z;
     target.x = p->target.x + p->offset.x; target.y = p->target.y + p->offset.y; target.z = p->target.z + p->offset.z;
-    func_0208ea58(&eye, &p->up, &target, 1, m.w);
+    G3i_LookAt_(&eye, &p->up, &target, 1, m.w);
     s = func_0201107c(0);
     s->a = m; s->b = m;
     s->eye = eye; s->target = target; s->up = p->up;
@@ -31,7 +31,7 @@ int func_02023a14(Camera *p) {
     data_02186a20 = t;
     *(volatile int *)0x04000440 = 0;
     *(volatile int *)0x04000454 = 0;
-    func_0208eeec(0x800,0xddb,0x1555,0x100,0x800000,0x1000,1,0);
+    G3i_PerspectiveW_(0x800,0xddb,0x1555,0x100,0x800000,0x1000,1,0);
     *(volatile int *)0x04000440 = 3;
     *(volatile int *)0x04000454 = 0;
     p->eye.x >>= 4; p->eye.y >>= 4; p->eye.z >>= 4;

@@ -1,5 +1,5 @@
 extern int func_020aace8(const char *s);
-extern int func_020aed48(const unsigned short *s);
+extern int wcslen(const unsigned short *s);
 extern int func_02041578(char *self, const char *s, const void *src, unsigned int size);
 extern int func_02040988(char *, const void *);
 extern int func_0204063c(char *, const char *, int);
@@ -28,8 +28,8 @@ int func_0203f770(char *self, const char *s, const unsigned short *wide) {
         if (func_02041578(self, data_020fe4e8, data_020fe4e4, func_020aace8(data_020fe4e4)))
             return 8;
     }
-    if (func_020aed48(wide) != 0) {
-        if (func_02041578(self, data_020fe4f0, wide, func_020aed48(wide) * 2))
+    if (wcslen(wide) != 0) {
+        if (func_02041578(self, data_020fe4f0, wide, wcslen(wide) * 2))
             return 8;
     }
     return 0;

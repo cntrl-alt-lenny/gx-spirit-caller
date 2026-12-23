@@ -4,14 +4,14 @@
     .data       start:0x021ab8c0 end:0x021ab9c0 kind:data align:32
     .bss        start:0x021ab9c0 end:0x021acb60 kind:bss align:32
 
-src/jpn/overlay022/func_ov022_021aa460.c:
+src/jpn/overlay022/Ov022_LoadBackground.c:
     complete
     .text start:0x021aa460 end:0x021aa5a0
 
 src/jpn/overlay022/func_ov022_021aa5a0.c:
     complete
     .text start:0x021aa5a0 end:0x021aa600
-src/jpn/overlay022/func_ov022_021aa600.c:
+src/jpn/overlay022/Ov022_AddCellSprites.c:
     complete
     .text start:0x021aa600 end:0x021aa678
 src/jpn/overlay022/func_ov022_021aa678.c:
@@ -20,38 +20,38 @@ src/jpn/overlay022/func_ov022_021aa678.c:
 src/jpn/overlay022/func_ov022_021aa954.c:
     complete
     .text start:0x021aa954 end:0x021aab08
-src/jpn/overlay022/func_ov022_021aab08.c:
+src/jpn/overlay022/Ov022_FadeInGameOver.c:
     complete
     .text start:0x021aab08 end:0x021aad10
-src/jpn/overlay022/func_ov022_021aad10.c:
+src/jpn/overlay022/Ov022_AnimateGameOver.c:
     complete
     .text start:0x021aad10 end:0x021ab250
 
-src/jpn/overlay022/func_ov022_021ab250.c:
+src/jpn/overlay022/Ov022_FadeOutGameOver.c:
     complete
     .text start:0x021ab250 end:0x021ab310
-src/jpn/overlay022/func_ov022_021ab310.c:
+src/jpn/overlay022/Ov022_FinishGameOver.c:
     complete
     .text start:0x021ab310 end:0x021ab380
-src/jpn/overlay022/func_ov022_021ab380.c:
+src/jpn/overlay022/Ov022_RunGameOverScene.c:
     complete
     .text start:0x021ab380 end:0x021ab3d0
-src/jpn/overlay022/func_ov022_021ab3d0.c:
+src/jpn/overlay022/Ov022_Rgb555ToHsv.c:
     complete
     .text start:0x021ab3d0 end:0x021ab4e8
-src/jpn/overlay022/func_ov022_021ab4e8.c:
+src/jpn/overlay022/Ov022_HsvToRgb555.c:
     complete
     .text start:0x021ab4e8 end:0x021ab680
-src/jpn/overlay022/func_ov022_021ab680.c:
+src/jpn/overlay022/Ov022_AdjustSaturation.c:
     complete
     .text start:0x021ab680 end:0x021ab724
-src/jpn/overlay022/func_ov022_021ab724.c:
+src/jpn/overlay022/Ov022_AdjustBrightness.c:
     complete
     .text start:0x021ab724 end:0x021ab7c8
 src/jpn/overlay022/bss/data_ov022_bss.s:
     complete
     .bss start:0x021ab9c0 end:0x021acb60
 
-src/jpn/overlay022/func_ov022_021aa3c0.c:
+src/jpn/overlay022/Ov022_VBlank.c:
     complete
     .text start:0x021aa3c0 end:0x021aa460
