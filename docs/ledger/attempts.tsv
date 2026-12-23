@@ -20797,3 +20797,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0209226c	main	108	legacy	factory	parked	85.2	asm-int	PROVISIONAL:inline-asm	factory-1223-H3	
 0x0209226c	main	108	legacy_sp3	factory	parked	85.2	asm-int	PROVISIONAL:inline-asm	factory-1223-H3	
 0x020216c8	main	620	default	factory	shipped	100	n/a		factory-1223-H3	
+0x02044528	main	232	legacy_sp3	factory	shipped	100	n/a		factory-1223-H3	

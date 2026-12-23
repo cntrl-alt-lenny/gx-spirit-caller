@@ -8306,7 +8306,7 @@ src/main/func_020444e4.c:
     complete
     .text start:0x020444e4 end:0x02044528
 
-src/main/func_02044528.s:
+src/main/func_02044528.legacy_sp3.c:
     complete
     .text start:0x02044528 end:0x02044610
 
