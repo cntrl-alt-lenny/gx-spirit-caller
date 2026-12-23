@@ -400,7 +400,6 @@ eur	src/main/func_020447d8.legacy_sp3.c	wrong-target	.text+0xfc original ABS32 d
 eur	src/main/func_020489c4.c	wrong-target	.text+0x30 original ABS32 data_020ff924+0x0 built ABS32 data_020ff920+0x4
 eur	src/main/func_0205fe18.c	wrong-target	.text+0xa0 original ABS32 data_021011d4+0x0 built ABS32 data_021011d0+0x4
 eur	src/main/func_02060a3c.legacy_sp3.c	wrong-target	.text+0x8c original ABS32 data_021013dc+0x0 built ABS32 data_021013d8+0x4
-eur	src/main/func_0207845c.s	wrong-target	.text+0x38 original ABS32 data_021020b5+0x0 built ABS32 data_021020b4+0x1
 eur	src/main/func_02080280.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
 eur	src/main/func_02080280.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
 eur	src/main/func_02080280.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
