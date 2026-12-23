@@ -16130,7 +16130,7 @@ src/main/func_0208e1ac.c:
     complete
     .text start:0x0208e1ac end:0x0208e1cc
 
-src/main/func_0208e1cc.s:
+src/main/func_0208e1cc.c:
     complete
     .text start:0x0208e1cc end:0x0208e200
 
