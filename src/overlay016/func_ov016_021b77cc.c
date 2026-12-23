@@ -17,7 +17,7 @@ extern void func_02001bc8(unsigned short *, unsigned short, unsigned short);
 extern void func_02001d0c(state_t *,int,int);
 extern void func_02005088(void *,int,int,int,int,int);
 extern int func_020054a4(int,int);
-extern void func_02005800(int);
+extern void func_02005800(void (*callback)(void));
 extern void *func_02006c0c(void *,int,int);
 extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *);
@@ -185,6 +185,6 @@ int func_ov016_021b77cc(char *self) {
   u32 bits=(*(volatile u32 *)0x04000000 & 0x1f00)>>8;
   *(volatile u32 *)0x04000000=(*(volatile u32 *)0x04000000 & ~0x1f00)|((bits|0x16)<<8);
  }
- func_02005800((int)func_ov016_021b7718);
+ func_02005800(func_ov016_021b7718);
  return 1;
 }

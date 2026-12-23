@@ -25,7 +25,7 @@ extern void func_0201d5c0(int,int);
 extern void func_0208c940(void),func_0201e7e0(void);
 extern void func_02005bfc(int);
 extern int func_020092e0(Entry *);
-extern void func_02005800(int);
+extern void func_02005800(void (*callback)(void));
 extern void func_ov004_021d5d84(void);
 extern int func_ov004_021d8648(char *);
 extern u64 func_0203467c(void),func_ov004_021d5ce4(void);
@@ -80,7 +80,7 @@ int func_ov004_021d5dc8(void) {
     R(0x04001000)|=0x10000;
     func_0201e7e0();func_02005bfc(1);func_02005bfc(2);
     func_020092e0(data_ov004_0220f228);
-    func_02005800((int)func_ov004_021d5d84);
+    func_02005800(func_ov004_021d5d84);
     func_ov004_021d8648(data_ov004_022915e8);
     func_0203467c();func_ov004_021d5ce4();
     I(p,0x4c)=1; I(p,0x48)=1;

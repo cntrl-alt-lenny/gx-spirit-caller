@@ -11,7 +11,7 @@ typedef struct {
     short values[35];
 } State;
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 /* Division helper returns quotient in r0 and remainder in r1. */
 extern long long func_020b3870(int numerator, int denominator);
 extern int func_ov006_021c9c54(int *base, int x, int y);

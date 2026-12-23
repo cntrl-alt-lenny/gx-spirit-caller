@@ -6,7 +6,7 @@ extern struct Side data_ov002_022cf16c[];
 extern int func_ov002_0223df38(struct S022297e0 *self, int a, u32 *out);
 extern int func_ov002_0225764c(struct S022297e0 *self, int a, int b);
 extern int func_ov002_021c84c4(int bit, int i);
-extern int func_ov002_021d59cc(int a, int b, int c, int d, u16 e);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_022297e0(struct S022297e0 *self) {
     u32 v;
     if (func_ov002_0223df38(self, 0, &v)) {

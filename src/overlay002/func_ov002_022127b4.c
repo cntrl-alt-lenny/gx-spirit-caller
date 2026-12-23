@@ -32,7 +32,7 @@ extern int data_ov002_022cd744[];
 extern int func_ov002_021b00d0(int a);
 extern void func_ov002_021ae664(int a);
 extern void func_ov002_0226b22c(int player, int field6, int c, int d);
-extern void func_ov002_021d59cc(int player, int field6, int c, int d, int e);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_022127b4(void *arg0_raw) {
     struct RecF4Bit2 *f4 = (struct RecF4Bit2 *)((char *)arg0_raw + 4);

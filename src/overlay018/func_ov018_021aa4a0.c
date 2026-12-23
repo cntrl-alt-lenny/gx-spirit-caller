@@ -82,7 +82,7 @@ extern void func_02001e40(void *,int *,int *);
 extern void func_02004f58(state_t *,int,int,int,int,int);
 extern void func_02005088(state_t *,int,int,int,int,int);
 extern int func_020054a4(int,int);
-extern void func_02005800(int value);
+extern void func_02005800(void (*callback)(void));
 extern void func_020058b4(void);
 extern void func_0200592c(void);
 extern void func_02005bfc(int flags);
@@ -542,7 +542,7 @@ int func_ov018_021ab1c4(void) {
         st->option=0;
     }
     data_021040ac[0].result=0;
-    func_02005800((int)func_ov018_021aa4a0);
+    func_02005800(func_ov018_021aa4a0);
     st->mode=0;
     return 1;
 }

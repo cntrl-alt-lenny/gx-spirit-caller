@@ -13,7 +13,7 @@ extern void func_02001bc8(unsigned short *out,unsigned short c1,unsigned short c
 extern void func_02001d0c(state_t *p,int a,int b);
 extern void func_02005088(void *a,int b,int c,int d,int e,int f);
 extern int func_020054a4(int text,int size);
-extern void func_02005800(int value);
+extern void func_02005800(void (*callback)(void));
 extern int func_0202c0c0(int id);
 extern int func_0208df0c(void);
 extern int func_0208df60(void);
@@ -69,7 +69,7 @@ int func_ov019_021b4660(char *self) {
         func_ov019_021b4c74((int *)self);
         func_ov019_021b4fdc(self);
         { unsigned int planes=(*(volatile unsigned int *)0x04000000 & 0x1f00)>>8; *(volatile unsigned int *)0x04000000=(*(volatile unsigned int *)0x04000000 & ~0x1f00) | ((planes | 0x13)<<8); }
-        func_02005800((int)func_ov019_021b4560);
+        func_02005800(func_ov019_021b4560);
     }
     return 1;
 }

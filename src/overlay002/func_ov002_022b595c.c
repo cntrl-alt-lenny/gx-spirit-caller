@@ -28,10 +28,15 @@ typedef struct State {
 typedef Vec triple_02023d44_t;
 typedef struct { char p[0x68]; Vec a,b,c; } src_02023d44_t;
 typedef struct {short neighbour[2],order;} Zone;
+/* How a card is drawn in the detail view, and in the pop-up over the field. */
+typedef struct { short id,kind,sub,x,y,z,tx,ty,tz,scale,pad20; char pad22; unsigned char frame; } Detail;
+typedef struct { short id,kind,scale,angle,x,y,z,rx,ry,rz; char pad20[12]; int frame; } Popup;
 extern Zone data_ov002_022cccbc[];
 extern char data_ov002_022ccfd8[],data_ov002_022ccfec[],data_ov002_022cd000[];
 extern struct {int mode,player;} data_ov002_022cd73c;
-extern char data_ov002_022d0e70[],data_ov002_022d0f2c[],data_ov002_022d11bc[];
+extern int data_ov002_022d0e70;
+extern struct { char pad[0xd8]; int music; } data_ov002_022d0f2c;
+extern ObjA16 data_ov002_022d11bc;
 extern Board data_ov002_022d1410;
 extern Slot_ov002_022bdb88 data_ov002_022d28fc[];
 /* Copy32 uses r0, r1 and r2 for source, destination and byte count. */
@@ -39,9 +44,8 @@ extern void Copy32(const void *,void *,int);
 extern void func_020212cc(void *);
 extern int func_020215d8(void *p);
 extern int func_02021660(Obj *o,int key,int idx);
-extern void func_020216b0(void *p,int unused1,int unused2);
-/* The existing C thunk is incorrectly void: 02022270 and this caller use r0. */
-extern int func_020216bc(void *p,int unused1);
+extern void func_020216b0(void *p,int index,int value);
+extern int func_020216bc(void *p,int index);
 extern int func_02022234(unsigned int idx,unsigned int v);
 extern int func_0202224c(int idx);
 extern int func_02023d44(src_02023d44_t *,triple_02023d44_t *,triple_02023d44_t *,triple_02023d44_t *);
@@ -64,11 +68,6 @@ extern int func_ov002_022b9420(int unused,int id,int arg2,int player,int stackAr
 extern int func_ov002_022b94b8(int arg0,int arg1,int arg2,int arg3,int arg4);
 extern int func_ov002_022bdb88(Slot_ov002_022bdb88 *,int,unsigned int,int *,int *);
 extern int func_ov002_022bc2b4(int value);
-#define I(p,o) (*(int *)((char *)(p)+(o)))
-#define S(p,o) (*(short *)((char *)(p)+(o)))
-#define H(p,o) (*(u16 *)((char *)(p)+(o)))
-#define B(p,o) (*(unsigned char *)((char *)(p)+(o)))
-#define P(p,o) (*(Packed *)((char *)(p)+(o)))
 #define GET(p,k,i) (void *)func_02021660((p)->main,k,i)
 #define SUBGET(p,k,i) (void *)func_02021660((p)->sub,k,i)
 #define SET(h,k,v) func_020216b0(h,k,v)
@@ -125,7 +124,7 @@ void func_ov002_022b595c(State *self) {
     Card *card;
     int ready;
     src_02023d44_t *scene;
-    long slot;
+    long slot;           /* the type s32 has in the SDK; int moves the stack slots */
     int statResult;
     Hand *handList;
     int show,hidden;
@@ -157,7 +156,7 @@ void func_ov002_022b595c(State *self) {
     scene=(src_02023d44_t *)func_02021660(self->main,1,0);
     func_02023d44(scene,&camera,0,0);
     ready=func_02025840((Obj *)func_02021660(self->sub,3,10));
-    switch ((unsigned)self->state) {
+    switch (self->state) {
     case 1: func_ov002_022b95cc(self); break;
     case 2: func_ov002_022b9da4((char *)self); break;
     case 3: func_ov002_022bade4((char *)self); break;
@@ -226,6 +225,7 @@ void func_ov002_022b595c(State *self) {
                         self->tasks[i]=(Obj *)func_ov002_022bdb88(data_ov002_022d28fc,50,i,&tmp.x,0);
                         packed.a=(u16)a; packed.b=(u16)b; packed.c=0; packed.d=0; packed.e=0;
                         self->current[i]=packed;
+                        /* self->effects[i+3].name; the member form does not match. */
                         func_020a978c((char *)self->effects+(offset+120),data_ov002_022ccfd8,c->id);
                         func_020a978c(self->effects[2].name,data_ov002_022ccfec);
                         self->d44=1;
@@ -258,7 +258,7 @@ void func_ov002_022b595c(State *self) {
     if(self->c50>0) {
         if(--self->c50==0) {
             func_02036590(func_ov002_022bc2b4(self->c4c),480);
-            func_02037dc0(I(data_ov002_022d0f2c,0xd8),127,480);
+            func_02037dc0(data_ov002_022d0f2c.music,127,480);
         }
     }
     if(self->cd4>0) self->cd4--;
@@ -305,7 +305,7 @@ void func_ov002_022b595c(State *self) {
         flags=0;flags|=3;
         if(selected.b==11) {
             flags|=64;
-            if(!func_0202c9b0() || !func_ov002_022a1784((ObjA16 *)data_ov002_022d11bc)) flags|=8;
+            if(!func_0202c9b0() || !func_ov002_022a1784(&data_ov002_022d11bc)) flags|=8;
         } else if(selected.b<=4 || (selected.b>=5 && selected.b<=9)) flags|=128;
         if(selected.b==11) {SET(handle,3,pos.x);SET(handle,4,pos.y);SET(handle,5,pos.z+1);}
         else {SET(handle,3,pos.x);SET(handle,4,pos.y+2);SET(handle,5,pos.z+1);}
@@ -459,7 +459,7 @@ void func_ov002_022b595c(State *self) {
                 case 0: if(func_0202c9b0()) inspect=1; break;
                 }
                 if(inspect) {
-                    if((owner==data_ov002_022cd73c.player && zone!=13) || I(data_ov002_022d0e70,0)==3) hidden=1;
+                    if((owner==data_ov002_022cd73c.player && zone!=13) || data_ov002_022d0e70==3) hidden=1;
                 }
                 if(!hidden)show=0;
             }
@@ -478,7 +478,7 @@ void func_ov002_022b595c(State *self) {
             else if(k==0 && self->cd4>0 && ((owner==self->from.a && self->from.b==zone) || (owner==self->to.a && zone==self->to.b)) && zone!=11 && !special) self->visible[slot]=0;
             else if(j==20 && self->c60==2 && zone==13) self->visible[slot]=0;
             else if(j==22 && self->cec && self->ce8==owner && (self->ce4&(1<<zone))) self->visible[slot]=0;
-            else if(func_0202c9b0() && func_ov002_022a1784((ObjA16 *)data_ov002_022d11bc)) self->visible[slot]=0;
+            else if(func_0202c9b0() && func_ov002_022a1784(&data_ov002_022d11bc)) self->visible[slot]=0;
             else self->visible[slot]=1;
         } else self->visible[slot]=0;
         if(self->visible[slot]) alpha=31;
@@ -539,7 +539,7 @@ void func_ov002_022b595c(State *self) {
         }
     }
     {
-    char *detail;
+    Detail *detail;
     int v;
     void *handle;
     int flags,prev;
@@ -553,8 +553,8 @@ void func_ov002_022b595c(State *self) {
         self->c34=-1;self->c38=-1;self->c3c=0;self->detail=selected;SET(handle,0,0);
     } else if(face) {
         j=card->id;
-        detail=(char *)func_ov002_022b9420((int)self,j,1,selected.a,selected.b);
-        v=S(detail,0);
+        detail=(Detail *)func_ov002_022b9420((int)self,j,1,selected.a,selected.b);
+        v=detail->id;
         flags|=1;
         j=func_0202e310(v);
         if(j)flags|=8192;
@@ -564,12 +564,12 @@ void func_ov002_022b595c(State *self) {
         } else if((flags^self->c3c)&16)flags|=2048;
         if(prev&256) {prev&=~256;self->c34=self->c38;}
         else if(v!=self->c34) {self->c38=v;flags|=256;}
-        else if(ready && self->c34==self->c38 && S(detail,2)!=func_0202224c(21)) {self->c38=v;flags|=256;}
+        else if(ready && self->c34==self->c38 && detail->kind!=func_0202224c(21)) {self->c38=v;flags|=256;}
         if(!self->cd8) {
-            SET(handle,14,S(detail,2));SET(handle,15,S(detail,4));SET(handle,13,B(detail,23));
+            SET(handle,14,detail->kind);SET(handle,15,detail->sub);SET(handle,13,detail->frame);
             j=flags&16;
-            SET(handle,3,pos.x+(j?S(detail,12):S(detail,6)));SET(handle,4,pos.y+(j?S(detail,14):S(detail,8)));SET(handle,5,pos.z+((j?S(detail,16):S(detail,10))-6));
-            SET(handle,10,S(detail,18));self->detail=selected;flags|=512;
+            SET(handle,3,pos.x+(j?detail->tx:detail->x));SET(handle,4,pos.y+(j?detail->ty:detail->y));SET(handle,5,pos.z+((j?detail->tz:detail->z)-6));
+            SET(handle,10,detail->scale);self->detail=selected;flags|=512;
         }
     } else {
         if(!self->cd8) {
@@ -586,11 +586,11 @@ void func_ov002_022b595c(State *self) {
     int flags;
     handle=SUBGET(self,3,11);flags=0;
     if(self->d1c) {
-        char *detail=(char *)func_ov002_022b94b8((int)self,self->d14,0,-1,-1);
+        Popup *popup=(Popup *)func_ov002_022b94b8((int)self,self->d14,0,-1,-1);
         flags|=1;
-        SET(handle,14,S(detail,2));SET(handle,13,I(detail,32));
-        SET(handle,3,pos.x+S(detail,8));SET(handle,4,pos.y+S(detail,10));SET(handle,5,pos.z+S(detail,12));
-        SET(handle,6,S(detail,14));SET(handle,7,S(detail,16));SET(handle,8,S(detail,18));SET(handle,10,S(detail,4));SET(handle,12,S(detail,6));
+        SET(handle,14,popup->kind);SET(handle,13,popup->frame);
+        SET(handle,3,pos.x+popup->x);SET(handle,4,pos.y+popup->y);SET(handle,5,pos.z+popup->z);
+        SET(handle,6,popup->rx);SET(handle,7,popup->ry);SET(handle,8,popup->rz);SET(handle,10,popup->scale);SET(handle,12,popup->angle);
     }
     SET(handle,0,flags);
     if(self->d1c)self->d1c=0;

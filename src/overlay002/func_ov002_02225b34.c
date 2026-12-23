@@ -9,7 +9,7 @@ extern struct { char pad[0x5a8]; int state; } data_ov002_022ce288;
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021af9d0(int a, int b, int c, int d);
 extern int *func_ov002_021afb74(void);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021e1aec(int arg0, int arg1, int arg2);
 extern int func_ov002_021e286c(int arg0);
 extern int func_ov002_0225368c(int ctx, int card_id, int arg2);

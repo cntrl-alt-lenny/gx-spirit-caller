@@ -12,7 +12,7 @@ extern void *func_ov002_022a6324(char *base,int idx,int type,int sub);
 extern int func_ov002_022b94b8(int,int,int,int,int);
 extern int func_ov002_022b9420(int,int,int,int,int);
 extern int func_02021660(Obj *o,int key,int idx);
-extern void func_020216b0(void *p,int unused1,int unused2);
+extern void func_020216b0(void *p,int index,int value);
 extern int func_0202224c(int idx);
 extern int func_0202e310(int unused0);
 extern int func_02037208(int,int,int,int);

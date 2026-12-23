@@ -1,4 +1,4 @@
-extern int func_020224c0(char *base, int mode, int val);
+extern int func_020224c0(void *base, int mode, int val);
 extern int func_02022260(void *p, int idx, unsigned int v);
 extern int func_02022234(unsigned int idx, unsigned int v);
 extern int Rand_Next(void);
@@ -6,7 +6,7 @@ extern int Rand_Next(void);
 extern long long func_020b3870(int numerator, int denominator);
 extern const short data_020bef80[];
 
-int func_020222a0(char *base, int op, int idx, int rhs) {
+int func_020222a0(void *base, int op, int idx, int rhs) {
     int value = rhs;
     rhs = func_020224c0(base, 1, idx);
     switch (op) {

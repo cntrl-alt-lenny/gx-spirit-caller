@@ -10,7 +10,7 @@ extern char data_ov002_022ce288[];
 extern void func_ov002_0223db04(struct Self *self, unsigned int side, unsigned int slot);
 extern void func_ov002_021d86fc(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_021b9ecc(int side, int slot);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 void func_ov002_0223dcc0(struct Self *self, int side, int slot) {
     unsigned int index = self->f6.b.low;
     int card;

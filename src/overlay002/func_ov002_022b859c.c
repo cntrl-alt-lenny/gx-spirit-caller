@@ -8,7 +8,7 @@ extern char data_ov002_022d1410[];
 extern short data_ov002_022cccc0[][3];
 extern int func_02021660(Obj *o, int key, int idx);
 /* The thunk is declared void in its C file, but this caller consumes r0. */
-extern int func_020216bc(void *p, int unused1);
+extern int func_020216bc(void *p, int index);
 extern int func_02025880(Obj02025880 *arg0);
 int func_ov002_022b859c(Obj **p)
 {

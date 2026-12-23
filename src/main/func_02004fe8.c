@@ -1,6 +1,6 @@
 extern void func_02001ef4(void *p, int x, int y);
 extern int func_02004ef4(int a, int b, int c, int d, int e, int f, void *fn);
-extern int func_02003b18(void);
+extern void func_02003b18(int *, int, int, int, int, int);
 extern int func_02003ac0(void);
 
 void func_02004fe8(void *a, int b, int c, int d, int e, int f) {

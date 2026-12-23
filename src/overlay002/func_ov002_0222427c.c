@@ -10,7 +10,7 @@ extern struct Table data_ov002_022cf16c[];
 extern int data_ov002_022cf178[];
 extern int data_ov002_022d016c[];
 extern int func_ov002_021b4120(int arg0, int arg1, int arg2);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 /* This caller supplies two arguments; the thunk overwrites r2. */
 extern int func_ov002_021e104c();
 extern void func_ov002_0226af38(int arg0, int arg1, int arg2);
