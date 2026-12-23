@@ -15,6 +15,10 @@ hand-edit or `batch_sha1.py`, confirm via gate) once `c_path` is already
 the delinks.txt TU's active entry. `text_size` is read from that now-active
 entry directly (not the old `.s` header, which no longer exists post-flip).
 
+A file that holds several functions gets one row per function: symbols.txt
+says where each one starts inside the entry's `.text`, the same split
+`validate_attempts.py` checks the sizes against.
+
 Usage:
     python tools/record_shipped.py src/main/func_02012345.c [--region eur]
         [--brief cm-main-wall-filtered-sweep-1-batch1 --shape ... ]
@@ -22,12 +26,15 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import bisect
 import re
 import sys
 from pathlib import Path
 
 from batch_sha1 import ROOT, _is_already_applied
 from park_one import _ATTEMPTS_REL, _ledger_identity, _record_attempt, _validate_ledger
+from parsers import parse_delinks_file
+from validate_attempts import _function_starts
 
 
 def _text_size_active(delinks_path: Path, c_rel: str) -> str:
@@ -49,6 +56,29 @@ def _text_size_active(delinks_path: Path, c_rel: str) -> str:
                 return str(int(match.group(2), 16) - int(match.group(1), 16))
         break
     return "unknown"
+
+
+def _functions_active(delinks_path: Path, c_rel: str) -> list[tuple[str, str]] | None:
+    """(address, size) of each function in the now-active TU's `.text`, or
+    None when it holds no more than one and the TU's own span is the size."""
+    starts = _function_starts(delinks_path.with_name("symbols.txt"))
+    _sections, tus = parse_delinks_file(delinks_path)
+    functions: list[tuple[str, str]] = []
+    for tu in tus:
+        if tu["source"] != c_rel:
+            continue
+        for name, begin, end in tu["sections"]:
+            if name != ".text":
+                continue
+            inside = starts[
+                bisect.bisect_left(starts, begin):bisect.bisect_left(starts, end)
+            ]
+            functions += [
+                (f"0x{first:08x}", str(after - first))
+                for first, after in zip(inside, inside[1:] + [end])
+            ]
+        break
+    return functions if len(functions) > 1 else None
 
 
 def record_shipped(
@@ -81,10 +111,10 @@ def record_shipped(
         print(f"ERROR: attempts ledger preflight failed: {exc}", file=sys.stderr)
         return 1
 
-    text_size = _text_size_active(delinks_path, c_rel)
     _record_attempt(
         c_rel,
-        text_size=text_size,
+        text_size=_text_size_active(delinks_path, c_rel),
+        functions=_functions_active(delinks_path, c_rel),
         tier=tier,
         shape=shape,
         match_pct=match_pct,
