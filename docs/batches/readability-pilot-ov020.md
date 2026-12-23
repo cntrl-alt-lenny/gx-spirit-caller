@@ -125,7 +125,7 @@ No partial names. About 60 structure members got a name.
 
 | Old | New | Evidence | How sure |
 |---|---|---|---|
-| `func_020a6afc` | `STD_CopyString` | Same code and place as in `std_string.c` of the SDK, which zeldaret/st has; all seven functions of that file stand here in reverse order | sure |
+| `func_020a6afc` | `STD_CopyString` | Same code and place as in `std_string.c` of the SDK, which zeldaret/st has; five functions of that file stand here, 0x020a69d0 to 0x020a6afc, in reverse order | sure |
 | `func_020a6a28` | `STD_SearchString` | The same source | sure |
 | `func_0207e3bc` | `NNS_G2dGetAnimSequenceByIdx` | Bounds check on the bank count, then base + index * 16 | sure |
 | `func_0207e638` | `NNS_G2dGetCellDataByIdx` | Bounds check, then the 8 or 16-byte entry by the bank attribute | sure |
