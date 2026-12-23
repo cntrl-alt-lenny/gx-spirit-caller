@@ -4,6 +4,7 @@ extern u8 data_ov004_02293b6c;
 extern u8 data_ov004_02293b70;
 extern UiOam *data_ov004_02293b78;
 extern UiPoint data_ov004_02209444;
+/* The members by their own symbols: check_references.py refuses base + offset. */
 extern const UiRectColumn data_ov004_02209490[];
 extern const UiRectColumn data_ov004_02209492[];
 extern const UiRectColumn data_ov004_02209494[];

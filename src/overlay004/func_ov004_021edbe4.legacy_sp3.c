@@ -1,8 +1,5 @@
 #include "ov004_wifi.h"
 
-#define NETWORK_ROWS 5
-#define SECURITY_KINDS 3
-#define SIGNAL_LEVELS 4
 #define OAM_CHAR_MASK 0x3ff
 
 extern const u8 data_ov004_022094b4[SECURITY_KINDS];    /* cells of the padlocks */

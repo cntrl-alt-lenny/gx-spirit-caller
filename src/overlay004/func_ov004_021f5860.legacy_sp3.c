@@ -6,6 +6,7 @@ extern s8 data_ov004_02293bfc;      /* entry the cursor is on */
 extern s8 data_ov004_02293bf8;      /* entry it goes back to when it leaves the first one */
 extern u8 data_ov004_02293c00;      /* whether an entry was chosen */
 extern const s8 data_ov004_022097a8[];      /* by language: place of the number in the message */
+/* The members by their own symbols: check_references.py refuses base + offset. */
 /* Where the frame is drawn: left, top, right and bottom. */
 extern const UiRectColumn data_ov004_02209828[2][MENU_ENTRIES];
 extern const UiRectColumn data_ov004_0220982a[2][MENU_ENTRIES];

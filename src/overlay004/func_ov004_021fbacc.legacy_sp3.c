@@ -3,10 +3,10 @@
 extern char data_ov004_0220b2f0[];
 extern char data_ov004_0220b320[];
 
-extern int func_0209ffa8(void *state, void *out, void *block);
+extern int func_0209ffa8(WMDataSharingInfo *info, void *data, WMDataSet *set);
 
 int func_ov004_021fbacc(void *out) {
-    int result = func_0209ffa8(data_ov004_02293c68->dataSharing.data, out, data_ov004_02293c68->dataSet);
+    int result = func_0209ffa8(&data_ov004_02293c68->dataSharing, out, &data_ov004_02293c68->dataSet);
     if (result == 7) {
         if (data_ov004_02293c64 != 0) {
             data_ov004_02293c64(0x8000000, data_ov004_0220b2f0);

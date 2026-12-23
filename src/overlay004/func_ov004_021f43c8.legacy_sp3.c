@@ -3,6 +3,7 @@
 extern const u8 data_ov004_022096f0[4];
 /* Corners of the three connections, then of their erase buttons. */
 extern const UiPoint data_ov004_0220971c[2 * SLOT_COUNT];
+/* The members by their own symbols: check_references.py refuses base + offset. */
 extern const UiPointColumn data_ov004_0220971e[2 * SLOT_COUNT];     /* their y */
 
 /* Erases a connection once the player has said yes. */

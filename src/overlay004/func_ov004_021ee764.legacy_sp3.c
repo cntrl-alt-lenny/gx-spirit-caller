@@ -1,10 +1,8 @@
-/* What the keyboard types besides characters. */
-
 #include "ov004_wifi.h"
 
+/* What the keyboard types besides characters and TYPED_DELETE. */
 enum {
     TYPED_NOTHING = 0,
-    
     TYPED_CANCEL = 0x82,
     TYPED_ENTER = 0x83,
     TYPED_SPACE_GLYPH = 0xe01d

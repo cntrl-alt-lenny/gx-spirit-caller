@@ -451,6 +451,28 @@ typedef struct {
     u8 id;
 } ShareParams;
 
+/* States of the link to the other console. */
+enum {
+    LINK_START = 1,         /* nothing has begun */
+    LINK_SEARCH = 3,
+    LINK_FOUND = 5,         /* a console asks for the program */
+    LINK_JOINING = 8,       /* waiting for the program sent to answer */
+    LINK_JOINED = 9,
+    LINK_SENDING = 10,
+    LINK_SENT = 11,
+    LINK_DONE = 12,
+    LINK_LEFT = 13,         /* the console found is gone before the download */
+    LINK_STOPPED = 20,
+    LINK_BREAK_OFF = 21,
+    LINK_BROKEN_OFF = 23,   /* after LINK_BREAK_OFF, or a download that stopped */
+    LINK_END = 24,
+    LINK_ENDED = 26,        /* after LINK_END: the wireless is off again */
+    LINK_FAIL = 27,
+    LINK_FAILED = 29,       /* after LINK_FAIL: the wireless is off again */
+    LINK_UNKNOWN = 31,
+    LINK_CLOSED = 34
+};
+
 typedef struct {
     u8 sendBuffer[0x100];
     Packet received[2];
@@ -488,7 +510,7 @@ typedef struct {
     u8 reserved1e296[2];
     void (*callback)(int event);
     UiTask *task;
-    u8 cancelled;
+    u8 missedEvent;         /* something happened while there was no callback */
     u8 closing;
 } SettingsMove;
 
@@ -547,7 +569,7 @@ extern void func_0209448c(int value, void *dst, u32 size);
 extern void func_020944a4(const void *src, void *dst, u32 size);
 extern void func_02094504(int value, void *dst, u32 size);
 extern void func_02094550(const void *src, void *dst, u32 size);
-extern void func_020945f4(void *dst, int value, u32 size);
+extern void func_020945f4(void *dst, u8 value, u32 size);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern void Copy32(const void *src, void *dst, int size);
 extern void Fill32(int value, void *dst, int size);
@@ -581,8 +603,8 @@ extern int func_0209f070(void *work, void (*callback)(Callback *callback), int d
 extern int func_0209f21c(void (*callback)(Callback *callback));
 extern int func_0209f404(void (*callback)(WMStartMPCallback *callback), void *recvBuffer, int recvSize,
                          void *sendBuffer, u16 sendSize, u16 frequency);
-extern int func_020a05f8(void *keySet);
-extern int func_020a0604(void *keySet, int port);
+extern int func_020a05f8(void *keySharing);
+extern int func_020a0604(void *keySharing, int port);
 extern int func_020a0630(void (*callback)(MeasureCallback *callback), int edThreshold, int carrierSense,
                          int channel, u16 time);
 extern int func_020a08f4(void (*callback)(Callback *callback), int mode, void *key);

@@ -6,8 +6,9 @@ extern const u8 data_ov004_02209910[];
 
 extern u64 func_020930b0(void);
 
-/* Ends the search three seconds after it began and reports whether the
- * connectors heard were registered (1), new (0) or both (2). */
+/* Ends the search three seconds after it began and reports what was heard:
+ * 0 no connector, 1 only registered ones, 2 registered and new ones. If only
+ * new ones were heard, nothing is reported. */
 void func_ov004_021f9874(UiTask *task, void *arg) {
     int i;
     BOOL registered;

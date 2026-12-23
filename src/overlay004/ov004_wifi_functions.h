@@ -134,7 +134,7 @@ extern void func_ov004_021e8314(UiTask *task, void *arg);
 extern void func_ov004_021e8350(void);
 extern void func_ov004_021e8370(void (*callback)(int event));
 extern void func_ov004_021e8460(void *block);
-extern void *func_ov004_021e846c(u32 size);
+extern void *func_ov004_021e846c(int size);
 extern void func_ov004_021e847c(WarpStatus *status);
 extern void func_ov004_021e8494(void);
 extern int func_ov004_021e84c0(void);

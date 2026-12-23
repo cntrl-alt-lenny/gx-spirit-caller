@@ -6,6 +6,7 @@ extern const u8 data_ov004_02208f70[];                      /* buttons in each l
 extern const u8 data_ov004_02208f90[][BAR_BUTTONS];         /* place of each button */
 extern const u8 data_ov004_02208f80[][BAR_BUTTONS];         /* its cell; the next is it pressed */
 extern const UiPoint data_ov004_02208f78[BAR_BUTTONS];      /* corner of each place */
+/* The members by their own symbols: check_references.py refuses base + offset. */
 extern const UiPointColumn data_ov004_02208f7a[BAR_BUTTONS]; /* its y */
 extern const UiPoint data_ov004_02208f6c;                   /* size of a button */
 

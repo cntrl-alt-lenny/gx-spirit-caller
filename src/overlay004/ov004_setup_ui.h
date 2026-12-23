@@ -35,8 +35,10 @@ typedef struct {
     u16 height;
 } UiArea;
 
-/* One member of a table of points or rectangles, for the tables whose members
- * have symbols of their own: entry i is [i][0]. */
+/* One member of a table of points or rectangles: entry i is [i][0]. For tables
+ * whose members dsd gave symbols of their own: the table's name and an offset
+ * link to the same bytes, but tools/check_references.py accepts only the
+ * symbol the original names, unless the table is a proven object. */
 typedef u16 UiPointColumn[2];
 typedef u16 UiRectColumn[4];
 

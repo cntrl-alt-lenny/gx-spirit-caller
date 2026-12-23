@@ -3,6 +3,7 @@
 extern u8 data_ov004_022099a4[][2];
 extern const u8 data_ov004_0220998c[][2];
 extern const UiPoint data_ov004_02209a0c[][2];
+/* The members by their own symbols: check_references.py refuses base + offset. */
 extern const UiPointColumn data_ov004_02209a0e[][2];
 
 void func_ov004_021fa208(int i)

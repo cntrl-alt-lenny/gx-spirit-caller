@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern int func_ov004_021df240(int priority, int count, void (*report)(WarpStatus *status), void *(*alloc)(u32 size),
+extern int func_ov004_021df240(int priority, int count, void (*report)(WarpStatus *status), void *(*alloc)(int size),
                                void (*release)(void *p), int stackSize);
 
 void func_ov004_021e85a8(void)

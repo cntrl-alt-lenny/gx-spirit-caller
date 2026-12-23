@@ -1,7 +1,7 @@
-/* Draws the frame of one item of the list; a choice between yes and no has
- * two. */
 #include "ov004_wifi.h"
 
+/* Draws the frame of one item of the list; a choice between yes and no has
+ * two. */
 void func_ov004_021f1438(int item, int row) {
     WifiProfile *profile = func_ov004_021f8b00();
     int kind;

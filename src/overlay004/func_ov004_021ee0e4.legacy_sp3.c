@@ -1,7 +1,7 @@
-/* Whether the text will do: a name must not be empty, a key must have the
- * length of one and be typed in hexadecimal if it is a long one. */
 #include "ov004_wifi.h"
 
+/* Whether the text will do: a name must not be empty, a key must have the
+ * length of one and be typed in hexadecimal if it is a long one. */
 BOOL func_ov004_021ee0e4(void) {
     int purpose;
     int step;

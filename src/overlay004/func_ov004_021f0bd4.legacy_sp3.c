@@ -1,4 +1,3 @@
-        /* the whole screen */
 #include "ov004_wifi.h"
 
 extern const UiArea data_ov004_022095f0;        /* an item in the first row */

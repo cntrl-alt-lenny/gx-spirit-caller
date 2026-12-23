@@ -1,5 +1,6 @@
 #include "ov004_wifi.h"
 
+/* The members by their own symbols: check_references.py refuses base + offset. */
 extern const UiPointColumn data_ov004_02209378[];
 extern const UiPointColumn data_ov004_0220937a[];
 

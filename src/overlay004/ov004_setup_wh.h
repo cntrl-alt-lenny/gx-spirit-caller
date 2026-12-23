@@ -70,8 +70,30 @@ typedef struct {
     u16 state;
 } WMStartMPCallback;
 
+/* What each console sent, for one round: who takes part, who has answered, and
+ * the pieces in the order of the consoles' numbers. */
 typedef struct {
-    u32 data[0x208];
+    u16 aidBitmap;
+    u16 receivedBitmap;
+    u16 data[254];
+} WMDataSet;
+
+/* The library's work area for sharing data. Key sharing uses the same. */
+typedef struct {
+    WMDataSet ds[4];
+    u16 seqNum[4];
+    u16 writeIndex;
+    u16 sendIndex;
+    u16 readIndex;
+    u16 aidBitmap;
+    u16 dataLength;
+    u16 stationNumber;
+    u16 dataSetLength;
+    u16 port;
+    u16 doubleMode;
+    u16 currentSeqNum;
+    u16 state;
+    u16 reserved[1];
 } WMDataSharingInfo;
 
 typedef struct WhWork {
@@ -100,8 +122,8 @@ typedef struct WhWork {
     u8 reserved13b4[0xc];
     u8 key[0x20];
     WMDataSharingInfo dataSharing;
-    u8 dataSet[0x200];
-    u8 keySet[4];
+    WMDataSet dataSet;
+    WMDataSharingInfo keySharing;
 } WhWork;
 
 typedef void (*WhTraceFunc)(u32 mask, const char *format, ...);

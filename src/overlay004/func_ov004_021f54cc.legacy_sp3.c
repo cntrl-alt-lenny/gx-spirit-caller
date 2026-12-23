@@ -4,6 +4,7 @@
 
 extern s8 data_ov004_02293bfc;                                  /* entry the cursor is on */
 extern const UiRect data_ov004_022097e8[2][MENU_ENTRIES];       /* where each entry is touched */
+/* The members by their own symbols: check_references.py refuses base + offset. */
 /* Where the frame is drawn: left, top, right and bottom. */
 extern const UiRectColumn data_ov004_02209828[2][MENU_ENTRIES];
 extern const UiRectColumn data_ov004_0220982a[2][MENU_ENTRIES];

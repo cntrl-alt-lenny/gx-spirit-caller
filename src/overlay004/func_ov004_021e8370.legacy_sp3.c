@@ -5,7 +5,7 @@ extern const ShareParams data_ov004_0220a87c;
 void func_ov004_021e8370(void (*arg)(int event)) {
     data_ov004_02293b54 = func_ov004_021ff9a0(0x1e2a4, 0x20);
     data_ov004_02293b54->callback = arg;
-    data_ov004_02293b54->cancelled = 0;
+    data_ov004_02293b54->missedEvent = 0;
     data_ov004_02293b54->closing = 0;
     {
         ShareParams params = data_ov004_0220a87c;

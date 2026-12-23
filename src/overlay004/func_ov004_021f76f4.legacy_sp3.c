@@ -1,7 +1,6 @@
-/* What the stylus does with a scroll bar. */
-
 #include "ov004_wifi.h"
 
+/* What the stylus does with a scroll bar. */
 enum {
     BAR_IDLE,
     BAR_DRAGGED,

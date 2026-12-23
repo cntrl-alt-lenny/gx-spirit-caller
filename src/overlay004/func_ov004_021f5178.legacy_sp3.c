@@ -3,6 +3,7 @@
 #define MENU_ENTRIES 4
 
 extern signed char data_ov004_022097c8[][4][4];
+/* The members by their own symbols: check_references.py refuses base + offset. */
 extern const UiRectColumn data_ov004_02209828[2][MENU_ENTRIES];
 extern const UiRectColumn data_ov004_0220982a[2][MENU_ENTRIES];
 extern const UiRectColumn data_ov004_0220982c[2][MENU_ENTRIES];
