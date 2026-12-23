@@ -1,4 +1,5 @@
-/* func_ov002_02296b28: brief 230 C-39d — if(helper1(bit0,0x19fd)) return helper2(bit0,DATA)>0; else 0.
+/* func_ov002_02296b28: if(helper1(bit0,0x19fd)) return helper2(bit0,DATA)>0;
+ * else 0.
  *
  * Pool LIT1 = 0x19fd = 6653.
  * Pool LIT2 = 0x0202f430 = struct/data address (passed as integer arg).

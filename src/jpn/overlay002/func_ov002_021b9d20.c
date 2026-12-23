@@ -1,6 +1,6 @@
 /* func_ov002_021b9d20: guarded per-player 0x868 read (Cluster A). If
  * func_02031084 accepts the current func_ov002_021b9dec handle, returns the
- * int at row arg1 of player (arg0&1)'s cf1a8 table; else 0. */
+ * int at row arg1 of player (arg0&1)'s cf0c8 table; else 0. */
 extern int data_ov002_022cf0c8[];
 extern int func_ov002_021b9dec(int a, int b);
 extern int func_02031084(int a);

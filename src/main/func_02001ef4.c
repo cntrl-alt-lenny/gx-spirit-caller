@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02001ef4 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     D: two adjacent :4 bitfields, chained orr -> single str (C-22)
- *   risk:       reshape-able: matched func_02001c98 sibling. Main risk = the temp-register choice in orr chain (ip/r3 pairing) could rotate, a permuter-class tail; but the bitfield shapes the bic+orr correctly. struct-guessed: f_24 offset.
- *   confidence: high
- */
 /* func_02001ef4: two adjacent 4-bit inserts into *p[0x24], single store.
  *   p->f_24.f_a = (r1 & 0xf) << 8   -> bits 8..11  (bic #0xf00)
  *   p->f_24.f_b = (r2 & 0xf) << 12  -> bits 12..15 (bic #0xf000)

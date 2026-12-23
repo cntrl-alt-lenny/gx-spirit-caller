@@ -1,12 +1,6 @@
 /* func_ov011_021cdab8: 1-bit bitfield extractor at `data_ov011_021d3f20 + 0x2ac`,
  * bit 17.
  *
- *     ldr r0, .L_021cdb90
- *     ldr r0, [r0, #0x2ac]
- *     mov r0, r0, lsl #0xe          ; << 14
- *     mov r0, r0, lsr #0x1f         ; >> 31 (extract 1 bit)
- *     bx  lr
- *
  * Net: (x >> 17) & 1.
  */
 

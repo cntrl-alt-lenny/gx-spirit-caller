@@ -1,12 +1,4 @@
-/* func_0200857c: returns 1 iff `data_02104e5c.f_c >= 0` (signed).
- *
- *     ldr r0, .L_020085b0
- *     ldr r0, [r0, #0xc]
- *     cmp r0, #0x0
- *     movge r0, #0x1
- *     movlt r0, #0x0
- *     bx  lr
- */
+/* func_0200857c: returns 1 iff `data_02104e5c.f_c >= 0` (signed). */
 
 typedef struct {
     char _pad[0xc];

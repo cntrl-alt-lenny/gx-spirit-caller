@@ -9,7 +9,7 @@
  *     bx  lr
  *  .L_02070f40: .word data_021a63d0
  *
- * Same `data_021a63d0.ptr_4` chain as brief-020 func_02071010, but
+ * Same `data_021a63d0.ptr_4` chain as func_02071010, but
  * with a null-check on the pointer field at +0xa4 before zero-ing
  * its target.
  */

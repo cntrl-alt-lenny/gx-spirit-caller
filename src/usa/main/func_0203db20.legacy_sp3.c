@@ -1,9 +1,3 @@
-/* func_0203db20: dispatch on func_0207b510()'s state (13-way, 0-12, all
- * cases listed to force jump-table lowering per C-87); most handlers'
- * return values are discarded and the function returns 0, except state
- * 0 (returns 1 with no call) and state 11 (calls func_0203c80c(0) and
- * returns -1). Style B epilogue with a pure-padding sub sp,#4 (no r3
- * spill, no real local) => legacy_sp3 routing. */
 extern int  func_0207b510(void);
 extern int  func_0207c124(void);
 extern void func_0207bde0(void);

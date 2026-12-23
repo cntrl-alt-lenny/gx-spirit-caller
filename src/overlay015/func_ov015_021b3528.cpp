@@ -189,17 +189,17 @@ char *func_0202c0c0(int id);
 int func_02037208(int id, int volume, int pan, int flag);
 void func_02038ad4(void *file, void *dest, int size);
 void func_0207deb0(Heap *heap, int a, int b);
-int func_0207e3bc(Archive *archive, u32 index);
-int func_0207e638(int *layout, u32 index);
+int NNS_G2dGetAnimSequenceByIdx(Archive *archive, u32 index);
+int NNS_G2dGetCellDataByIdx(int *layout, u32 index);
 void func_0207e8b8(Loader *loader);
 void func_0207ec68(Sprites *sprites);
 void func_0207ed94(Sprites *sprites);
 int func_0207f05c(Sprites *sprites, Oam *entries, u16 count);
 int func_0207f138(Sprites *sprites, u16 first, u16 count, int side);
 void func_0207f420(void);
-void func_0207fce0(Animation *animation, int speed);
-int func_0207fd28(Animation *animation, int time);
-void func_0207fd60(Animation *animation, int cell, int *layout);
+void NNS_G2dSetCellAnimationSpeed(Animation *animation, int speed);
+int NNS_G2dTickCellAnimation(Animation *animation, int time);
+void NNS_G2dInitCellAnimation(Animation *animation, int cell, int *layout);
 void func_0208c884(int reg, int level);
 void func_0208c8cc(u32 a, u32 b, u32 c);
 void func_0208c940(void);
@@ -222,8 +222,8 @@ void func_02097ea4(void *file, int name, int mode);
 void func_02097ff0(void *file);
 void func_02098038(void *file, void *path);
 void func_02098388(void *file);
-void func_020a6afc(char *dest, const char *src);
-char *func_020a6a28(char *s, const char *part);
+void STD_CopyString(char *dest, const char *src);
+char *STD_SearchString(char *s, const char *part);
 void *func_02006c0c(const char *path, int align, int flags);
 void func_ov005_021aaf08(Items *items);
 void func_ov005_021aaf40(Items *items);
@@ -351,8 +351,8 @@ static const char data_ov015_021b5b0c[8] = "JEGFIS";
 
 /* Write the name of mail file "file" in the current language to path. */
 void func_ov015_021b3528(char *path, int file) {
-    func_020a6afc(path, data_ov015_021b5cbc[file]);
-    *func_020a6a28(path, data_ov015_021b5d30) = data_ov015_021b5b0c[data_02104f4c.language];
+    STD_CopyString(path, data_ov015_021b5cbc[file]);
+    *STD_SearchString(path, data_ov015_021b5d30) = data_ov015_021b5b0c[data_02104f4c.language];
 }
 
 /* Load the text table and the titles. */
@@ -421,7 +421,7 @@ int func_ov015_021b3718(char *dest, char *src) {
             if (src[1] == 'p') {
                 int length = Strlen(data_02105989);
                 if (dest != 0) {
-                    func_020a6afc(dest, data_02105989);
+                    STD_CopyString(dest, data_02105989);
                     dest += length;
                 }
                 count += length;
@@ -911,13 +911,13 @@ int func_ov015_021b4ba0(void) {
         for (i = 0; i < 3; i++) {
             switch (i) {
             case 0:
-                func_0207fd60(&screen->animation, func_0207e3bc(screen->archive, data_ov015_021b5ae8[data_02104f4c.language][i]), screen->layout);
-                func_0207fce0(&screen->animation, 0x1000);
+                NNS_G2dInitCellAnimation(&screen->animation, NNS_G2dGetAnimSequenceByIdx(screen->archive, data_ov015_021b5ae8[data_02104f4c.language][i]), screen->layout);
+                NNS_G2dSetCellAnimationSpeed(&screen->animation, 0x1000);
                 screen->animation.playing = 1;
                 screen->images[i] = screen->animation.image;
                 break;
             default:
-                screen->images[i] = func_0207e638(screen->layout, data_ov015_021b5ae8[data_02104f4c.language][i]);
+                screen->images[i] = NNS_G2dGetCellDataByIdx(screen->layout, data_ov015_021b5ae8[data_02104f4c.language][i]);
                 break;
             }
         }
@@ -1161,7 +1161,7 @@ int func_ov015_021b52c4(void) {
         }
     }
     if (screen->file != 0) {
-        func_0207fd28(&screen->animation, 0x1000);
+        NNS_G2dTickCellAnimation(&screen->animation, 0x1000);
         screen->images[0] = screen->animation.image;
     }
     screen->mode = next;

@@ -1,7 +1,4 @@
-/* func_ov002_022219c8: C-39 — two guards (f0==0x14c0, bits4-7@2==0),
- * then helper(arg1->bit0, self->f4 >> 1); return 0.
- *
- *     push  {r3, lr}
+/* push  {r3, lr}
  *     ldrh  r2, [r0, #0x0] ; cmp r2, #0x14c0 ; bne .L
  *     ldrh  r2, [r0, #0x2] ; lsl r2, r2, #0x18 ; lsrs r2, r2, #0x1c ; bne .L
  *     ldrh  r2, [r1, #0x2] ; ldrh r1, [r0, #0x4]

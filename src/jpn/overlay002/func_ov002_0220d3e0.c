@@ -1,4 +1,4 @@
-/* func_ov002_0220d3e0: guard func_ov002_021ca1d8(bit0)==0 -> 0. If cf17c
+/* func_ov002_0220d3e0: guard func_ov002_021ca1d8(bit0)==0 -> 0. If cf09c
  * per-player int is 0, resolve val=func_ov002_0223f5dc(self) and guard
  * func_ov002_02253600(bit0,f0,val)==0 -> 0. Else return 1. */
 typedef unsigned short u16;
@@ -6,7 +6,7 @@ struct S0220d4d0F2 { u16 bit0 : 1; u16 pad : 15; };
 struct S0220d4d0 { u16 f0; struct S0220d4d0F2 f2; };
 
 extern char data_ov002_022cf09c[];
-extern int func_ov002_021ca1d8(int bit0);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_0223f5dc(struct S0220d4d0 *self);
 extern int func_ov002_02253600(int bit0, unsigned short f0, int val);
 

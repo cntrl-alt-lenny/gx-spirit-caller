@@ -1,5 +1,5 @@
 /* func_02032a00: stack-arg dispatcher — `((arg4)->fn_edc)()` if non-null.
- * Variant of brief-029 func_02032a18 with offset 0xedc instead of 0xee0,
+ * Variant of func_02032a18 with offset 0xedc instead of 0xee0,
  * and indexes through r3 (4th caller arg) rather than via stack.
  *
  *     stmdb sp!, {r3, lr}

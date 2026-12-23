@@ -1,4 +1,4 @@
-/* func_ov002_021cafa4: reset subsystem 0 (two clears) and zero the ce950 scalar
+/* func_ov002_021cafa4: reset subsystem 0 (two clears) and zero the ce870 scalar
  * at +2060. */
 #include "ov002_core.h"
 extern void func_ov002_021ab784(int a);

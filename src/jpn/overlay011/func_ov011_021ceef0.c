@@ -1,5 +1,5 @@
-/* func_ov011_021ceef0: read two u16s from data_021d33bc (+0x52,+0x54),
- * <<12, and scatter into data_021d4000 fields in the asm's store order:
+/* func_ov011_021ceef0: read two u16s from data_021d32cc (+0x52,+0x54),
+ * <<12, and scatter into data_021d3f20 fields in the asm's store order:
  *   h0=[33bc+0x52]<<12; h1=[33bc+0x54]<<12;
  *   [4000+0x258]=h0; [4000+0x25c]=h1; [4000+0x254]=0x1000;
  *   [4000+0x2ac] &= ~0x20000;  [4000+0x26c]=h0; [4000+0x270]=h1

@@ -1,8 +1,8 @@
 typedef unsigned short u16;
 
-extern char data_ov006_021cb5ec[];
-extern char data_ov006_021cb66c[];
-extern char data_ov006_021cb68c[];
+extern unsigned short data_ov006_021cb5ec[];
+extern unsigned short data_ov006_021cb66c[];
+extern unsigned short data_ov006_021cb68c[];
 
 extern int func_02001cec(void *p, int a, int b);
 extern int func_02001e74(void *p, int a, int b, int c);

@@ -3,15 +3,13 @@
  * brief 296; consolidated to this single build copy in brief 298).
  *
  * THE canonical header — include it from ov002 TUs and trim per file.
- * Brief 298 merged the brief-296 research copy here and deleted the
- * docs/research/ duplicate; future edits go straight to this file.
+ * Future edits go straight to this file.
  *
  * Every type / signature below is PROVEN: compiled into a sample family
  * member under the exact build.ninja ov002 cflags (mwcc 2.0/sp1p5) and
  * byte-compared against the delinked orig .o (bl/pool relocs modulo).
  * Provenance per entry: [memberN] = N sample members byte-verified
- * (briefs 286/296); [shipped] = already a matched .c/.s on main. See
- * docs/research/brief-286-ov002-core-header.md + brief-296 for the tables.
+ * (briefs 286/296); [shipped] = already a matched .c/.s on main.
  */
 #ifndef OV002_CORE_H
 #define OV002_CORE_H
@@ -228,7 +226,7 @@ extern u16  data_ov002_022ce720[];   /* node fallback ring (mod 128) [shipped 02
  * sites narrow the field with a lsl/lsr shift pair while the majority
  * read it as a plain word; the emitted type follows the majority
  * (matches every already-shipped reference checked), but the minority
- * sites are worth a second look — see docs/research/brief-609-struct-bank.md. */
+ * sites are worth a second look. */
 
 /* Mined by tools/build_struct_bank.py from 55 observed offsets across
  * 2077 access sites (brief 609). +0xce4 is func_ov002_021b009c's proven
@@ -302,7 +300,7 @@ struct Ov002D016c {
 /* Mined the same way, 45 observed offsets across 1945 access sites.
  * +0x69c has the same majority-vote-vs-minority-narrowed shape as
  * d016c's two flagged offsets above (23/24 unnarrowed, 1/24 narrows to
- * u16) -- kept `int`, see docs/research/brief-609-struct-bank.md. */
+ * u16) -- kept `int`. */
 struct Ov002Ce288 {
     char _pad0[2];
     u16 f_2;
@@ -384,8 +382,8 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
 
 /* =======================================================================
  * §VERIFIED — brief 348 deep-drain wave 1 (19 picks, EUR/USA/JPN ninja sha1 OK).
- * Per-pick table in docs/research/brief-348-ov002-deep-drain-wave1.md. The
- * small accessor/forwarder/predicate tier (0x24-0x28) is RICHLY matchable-C:
+ * The small accessor/forwarder/predicate tier (0x24-0x28) is RICHLY
+ * matchable-C:
  * 19/20 attempted matched on the first or second pass; the apparent reg-misses
  * are all the PASS-THROUGH LEVER, not reg-walls.
  *
@@ -421,7 +419,6 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
 
 /* =======================================================================
  * §VERIFIED — brief 350 deep-drain wave 2 (17 picks, EUR/USA/JPN ninja sha1 OK).
- * Per-pick table in docs/research/brief-350-ov002-deep-drain-wave2.md.
  *
  * KEY FINDING — the 0x2c-0x40 tier SPLITS into two sub-classes:
  *  (a) clean forwarders / predicates (wave-1 shapes: tail-call arg-pack, guard +
@@ -464,9 +461,8 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
 
 /* =======================================================================
  * §VERIFIED — brief 352 deep-drain wave 3 (16 picks, EUR/USA/JPN ninja sha1 OK).
- * Per-pick table in docs/research/brief-352-ov002-deep-drain-wave3.md. The
- * "select the fast sub-tier" strategy held: 16 of ~22 attempted (the misses are
- * the codegen-finicky sub-tier, deferred as planned).
+ * The "select the fast sub-tier" strategy held: 16 of ~22 attempted (the
+ * misses are the codegen-finicky sub-tier, deferred as planned).
  *
  * NEW — INDIRECT-DISPATCH FAMILY (02257594/c54/ca8): resolve a record, then
  * tail-`blx` a handler stored in it:
@@ -502,9 +498,9 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
 
 /* =======================================================================
  * §VERIFIED — brief 354 deep-drain wave 4 (14 picks, EUR/USA/JPN ninja sha1 OK).
- * Per-pick table in docs/research/brief-354-ov002-deep-drain-wave4.md. HARDER
- * tier this wave (0x3c-0x44): the easy forwarder/predicate shapes thin and the
- * codegen-finicky class grows, so yield landed at the target floor (14).
+ * HARDER tier this wave (0x3c-0x44): the easy forwarder/predicate shapes thin
+ * and the codegen-finicky class grows, so yield landed at the target floor
+ * (14).
  *
  * FAMILY SWEEP (reloc-grep the gap objs for callers of a sink):
  *  - func_02257464 (indirect-dispatch resolver): 12 callers, but the SIMPLE
@@ -544,8 +540,7 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
 /* =======================================================================
  * §VERIFIED — brief 356 deep-drain wave 5 (12 picks, EUR/USA/JPN ninja sha1 OK).
  * The LAST pure-easy select wave: the ≤0x38 vein is now exhausted (27 uncarved
- * ≤0x38 remain, ~half catalogued finicky-defers). Per-pick table + the full
- * exhaustion census in docs/research/brief-356-ov002-deep-drain-wave5.md.
+ * ≤0x38 remain, ~half catalogued finicky-defers).
  *
  * NEW levers (two of them PARTIALLY UN-WALL formerly-deferred classes):
  *  - DISPATCH-ORDER INVERSION: a 2-way `if (k > N) special(); else default()` where
@@ -586,8 +581,7 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
 /* =======================================================================
  * §VERIFIED — brief 358 ov002 ROUTING/CONVERSION pass (6 `.c` + 17 `.s`,
  * EUR/USA/JPN ninja sha1 OK). Converted 27 catalogued backlog funcs; the
- * breakdown sizes the real matchable-vs-walled split. Full report in
- * docs/research/brief-358-ov002-routing-pass.md.
+ * breakdown sizes the real matchable-vs-walled split.
  *
  * RECOVERY BREAKDOWN:
  *  - C-via-lever = 6 (byte-pack arg-pack family via the (u8) cast).
@@ -631,8 +625,7 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
  * matched byte-identical once drafted with a typed struct member instead of
  * the pointer-cast arithmetic ("reg-mirror"/"predicate-vs-branch"/
  * "mirror-no-sink") the original investigation used. Same root cause as
- * every other reversal in that sweep — see
- * docs/research/cm-overlay-small-sweep-2026-07-24.md. The remaining .s
+ * every other reversal in that sweep. The remaining .s
  * picks above are unverified against this lever; treat as unconfirmed, not
  * settled, until individually re-checked.
  * ======================================================================= */
@@ -640,8 +633,7 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
 /* =======================================================================
  * §VERIFIED — brief 360 ov002 byte-pack drain wave (2 `.c`, EUR/USA/JPN
  * ninja sha1 OK). VEIN RECALIBRATION: the byte-pack class is far thinner
- * than 358's "~30-50" (that was the whole arg-pack family). Full report in
- * docs/research/brief-360-ov002-bytepack-drain.md.
+ * than 358's "~30-50" (that was the whole arg-pack family).
  *
  * MEASUREMENT (117 uncarved func_021d479c callers):
  *  - byte-pack-payload (orr ...,lsl#8) = 15, but ALL LARGE (0xd0-0x1560)

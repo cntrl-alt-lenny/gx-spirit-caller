@@ -2,7 +2,7 @@
  * (bits[5:1]), mode (bits[13:12]). mode!=0 forwards to
  * func_ov002_021b3fb8(b0,idx,self->f0). mode==0 gates on
  * func_ov002_021bc538(b0) then a per-(b0&1)-row check of
- * data_ov002_022cf0a4/cf17c. */
+ * data_ov002_022cf0a4/cf09c. */
 typedef struct {
     unsigned short f0;
     unsigned short b0 : 1;

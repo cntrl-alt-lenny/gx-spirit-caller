@@ -1,5 +1,5 @@
 /* func_ov002_021ee554: family 0b94bd45 — extract the high byte of the
- * u16 at +6; if non-zero tail func_021e9ac4 else func_021ea390.
+ * u16 at +6; if non-zero tail func_021e99d4 else func_021ea2a0.
  *
  *     push  {r3, lr}
  *     ldrh  r3, [r0, #0x6]

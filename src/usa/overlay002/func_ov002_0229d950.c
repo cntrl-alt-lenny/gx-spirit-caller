@@ -1,6 +1,4 @@
-/* func_ov002_0229d950: C-42 — helper + return char* + (arg - field) * 20.
- *
- *   push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
+/* push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
  *   bl func_ov002_0229d90c(self)
  *   ldr r1, [r5, #0xa8]; mov r0, #0x14
  *   sub r1, r4, r1; mla r0, r1, r0, r5  ; r0 = (arg - self->fa8) * 20 + self

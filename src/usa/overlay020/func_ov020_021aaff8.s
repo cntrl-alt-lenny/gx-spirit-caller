@@ -1,16 +1,16 @@
-; func_ov020_021aaff8 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_ShowQuestionPage — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adf80
-        .extern data_ov020_021adfc8
+        .extern gOv020_Allocator
+        .extern gOv020_Quiz
         .extern func_0208e118
         .extern func_02094398
-        .extern func_020b377c
-        .global func_ov020_021aaff8
+        .extern _s32_div_f
+        .global Ov020_ShowQuestionPage
         .arm
-func_ov020_021aaff8:
+Ov020_ShowQuestionPage:
     stmdb sp!, {r4, r5, r6, r7, r8, lr}
     mov r8, r0
     ldr r4, _LIT0
@@ -33,7 +33,7 @@ func_ov020_021aaff8:
     add r1, r3, #0x1
     add r5, r2, #0x100
     mov r6, #0x55
-    bl func_020b377c
+    bl _s32_div_f
     mov r8, r1
     ldr r0, _LIT3
     add r1, r8, r8, lsl #0x4
@@ -77,7 +77,7 @@ func_ov020_021aaff8:
 .L_ec:
     mov r0, r8
     ldmia sp!, {r4, r5, r6, r7, r8, pc}
-_LIT0: .word data_ov020_021adfc8
-_LIT1: .word data_ov020_021adf80
+_LIT0: .word gOv020_Quiz
+_LIT1: .word gOv020_Allocator
 _LIT2: .word 0x78787879
 _LIT3: .word 0x000001cb

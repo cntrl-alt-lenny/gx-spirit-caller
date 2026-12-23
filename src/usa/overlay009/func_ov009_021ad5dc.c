@@ -1,5 +1,5 @@
 /* func_ov009_021ad5dc: per-frame step for the pair of sub-objects. Steps the
- * state machine (021ab910 on 021adc54) and poller (021ab32c on 021adc00),
+ * state machine (021ab830 on 021adb74) and poller (021ab24c on 021adb20),
  * runs the fixed pre/post update calls, programs the master-bright register
  * 0x4000540 = data_02103cc0 | (data_020c3d68 << 1), and returns 1 only when
  * BOTH sub-steps reported done. (ov009_core.h) */

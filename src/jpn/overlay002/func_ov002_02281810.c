@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02281920 (ov002, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guard-chain return-1 predication; u16 arg cast; !=0 tail
- *   risk:       none material — VERIFIED byte-exact. Single early-returns predicate (movne#1) as orig has, not branch.
- *   confidence: high
- */
 extern int func_ov002_021ba5ec(int a, unsigned short b);
 extern int func_ov002_021c3a04(int a, unsigned short b);
 extern int func_ov002_021c2e44(int a, int b);

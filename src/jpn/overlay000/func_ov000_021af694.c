@@ -1,15 +1,5 @@
 /* func_ov000_021af694: clear bits in global->f_28 and global->f_2c, then
  * OR-in 0x18000000 into f_2c.
- *
- *     ldr   r0, .L_021af7a4           ; data_021c758c
- *     ldr   r1, [r0, #0x28]
- *     bic   r1, r1, #0xff0
- *     str   r1, [r0, #0x28]
- *     ldr   r1, [r0, #0x2c]
- *     bic   r1, r1, #0x3c000000
- *     orr   r1, r1, #0x18000000
- *     str   r1, [r0, #0x2c]
- *     bx    lr
  */
 
 typedef struct {

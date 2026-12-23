@@ -1,0 +1,31 @@
+typedef struct {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    char pad10[0x1c - 0x10];
+    int f1c;
+} State;
+
+extern unsigned short data_021a8354;
+extern State data_021a8358;
+extern void func_02096134(void);
+extern int func_02096318(int a0, int a1);
+extern void func_02096340(int a0, void *cb);
+extern void func_0209b4ec(void);
+
+void func_0209bbe8(void) {
+    if (data_021a8354 != 0) {
+        return;
+    }
+    data_021a8354 = 1;
+    data_021a8358.f0 = 0;
+    data_021a8358.f4 = 0;
+    data_021a8358.f1c = 0;
+    data_021a8358.f8 = 0;
+    data_021a8358.fc = 0;
+    func_02096134();
+    while (func_02096318(5, 1) == 0) {
+    }
+    func_02096340(5, func_0209b4ec);
+}

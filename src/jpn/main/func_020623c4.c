@@ -13,10 +13,8 @@
  *     str   r0, [r1, #16]
  *     pop   {r4, pc}
  *
- * Brief 244 pattern 6 (pointer-double-store reg choice). Recipe:
- * `int func + return helper_ret` form (gotcha 8 family). Keeps the
- * helper's return value "live" until the end, forcing the 2nd
- * reload to a different register from r0.
+ * `int func + return helper_ret` form (gotcha 8 family). Keeps the helper's return value "live" until
+ * the end, forcing the 2nd reload to a different register from r0.
  */
 struct Func02062438Target {
     char pad[12];
@@ -26,7 +24,7 @@ struct Func02062438Target {
 
 extern int func_020647f0(void);
 
-int func_020623c4(int arg0, struct Func02062438Target **pp) {
+int func_020623c4(int arg0, struct Func02062438Target **pp, int unused2, int unused3) {
     int r = func_020647f0();
     if (r) return r;
     (*pp)->f12 = 2;

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0202c374 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     3x guard+Task_InvokeLocked+clear via .p1, reload-per-use
- *   risk:       global reload each use (ldr;ldr[#4];ldr) must reproduce; matched sibling func_0202c158 validates the shape
- *   confidence: high
- */
 /* func_0202c374: three null-check Task_InvokeLocked + clear blocks on
  * data_0219a85c.p1->{slot0@0, slot1@4, slot2@8}. Reloads the global each
  * use; last block uses predicated early-return (ldmeqia). */

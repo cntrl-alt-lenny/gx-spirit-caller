@@ -1,4 +1,4 @@
-/* data_ov004_02209bb8 (28 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_02209bb8 (28 bytes, 4-aligned).
  * relocs.txt: from:0x021cab1c kind:load to:0x02209bb8 -- consumer
  * func_ov004_021ca4f8.s loads this address and passes it as a filename
  * argument (r0) to func_02006c0c, one of 7 sibling asset-path-string

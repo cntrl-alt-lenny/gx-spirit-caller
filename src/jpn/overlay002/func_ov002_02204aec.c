@@ -1,7 +1,4 @@
-/* func_ov002_02204aec: C-39b 2-bitfield helper + early-return + tail-call.
- *
- * Sibling shape of 02296bc0 with different helpers and cmp threshold.
- */
+/* Sibling shape of 02296ab0 with different helpers and cmp threshold. */
 
 struct F02204bdc_F2 {
     unsigned short bit0   : 1;

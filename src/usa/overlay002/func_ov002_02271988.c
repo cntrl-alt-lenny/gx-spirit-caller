@@ -1,4 +1,4 @@
-/* func_ov002_02271988: dispatch func_022718f4 with the active pair and a 2-or-arg0
+/* func_ov002_02271988: dispatch func_02271804 with the active pair and a 2-or-arg0
  * selector, then clear the +3408 latch and return 1. */
 #include "ov002_core.h"
 extern int func_ov002_02271804(int a, int b, int c, int d);

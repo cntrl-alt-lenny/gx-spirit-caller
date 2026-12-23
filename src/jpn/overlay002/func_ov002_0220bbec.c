@@ -1,5 +1,3 @@
-/* func_ov002_0220bbec: C-39b helper1(bit0, f4_field9) sign-check + tail. */
-
 struct F0220bcdc_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
 struct F0220bcdc_F4 {
     unsigned short pad6   : 6;

@@ -1,4 +1,4 @@
-/* func_ov006_021b6ba0: guard via 021b6ad8, then return a region-selected field
+/* func_ov006_021b6ba0: guard via 021b69d8, then return a region-selected field
  * (or -1). */
 extern int func_ov006_021b69d8(void *a, int sel, int idx, int d);
 int func_ov006_021b6ba0(char *base, int sel, int idx) {

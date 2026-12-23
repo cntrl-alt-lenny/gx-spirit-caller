@@ -1,6 +1,6 @@
 /* func_ov002_02200358: gate on func_ov002_021ff1d8's result vs the
- * cf17c counter for self's own player, else fall back to checking the
- * OTHER player's cf178 counter. */
+ * cf09c counter for self's own player, else fall back to checking the
+ * OTHER player's cf098 counter. */
 #include "ov002_core.h"
 
 extern int func_ov002_021ff1d8(struct Ov002Self *self, int arg1);

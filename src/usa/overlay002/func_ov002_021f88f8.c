@@ -1,5 +1,5 @@
-/* func_ov002_021f88f8: return -1 if 021ff500(arg0, arg1) fails, else forward
- * to 021f4a84. */
+/* func_ov002_021f88f8: return -1 if 021ff410(arg0, arg1) fails, else forward
+ * to 021f4994. */
 extern int func_ov002_021ff410(void *arg0, int arg1);
 extern int func_ov002_021f4994(void *arg0, int arg1);
 

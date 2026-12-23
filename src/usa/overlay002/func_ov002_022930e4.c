@@ -1,5 +1,5 @@
-/* func_ov002_022930e4: family 86235 sibling of 02203db4 — fnptr
- * func_0202e3d8, tail helper func_022930ec.
+/* func_ov002_022930e4: family 86235 sibling of 02203cc4 — fnptr
+ * func_0202e3d8, tail helper func_02292fdc.
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0 ; ldrh r0, [r5, #0x2] ; mov r4, r1

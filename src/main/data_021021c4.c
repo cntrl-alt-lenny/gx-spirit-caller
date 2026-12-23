@@ -1,4 +1,4 @@
-/* D-1 wave 3: jump_table (3 pointers, 0xc bytes) */
+/* jump_table (3 pointers, 0xc bytes) */
 extern char func_02085664;
 extern char func_02085d24;
 extern char func_0208610c;

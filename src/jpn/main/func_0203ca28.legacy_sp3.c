@@ -1,5 +1,4 @@
 /* func_0203ca28: gated dispatch — bit-test/clear in ctx->flags then callback.
- * (C-24 family: preserve-3-args + helper + masked-flag-dispatch.)
  *
  *     push  {r4, r5, r6, lr}
  *     mov   r6, r0

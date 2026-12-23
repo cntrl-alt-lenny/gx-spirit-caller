@@ -14,7 +14,7 @@
  * **r2** (orig). With 1-arg, mwcc allocates r1.
  *
  * The bitfield layout puts `field2` at bits 12-13 of f2 — same
- * shape as 02206608 (brief 239).
+ * shape as 02206608.
  */
 struct FuncOv002022951a4Self {
     unsigned short f0;

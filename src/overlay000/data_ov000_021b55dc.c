@@ -1,20 +1,16 @@
 /* data_ov000_021b55dc (2 bytes) + data_ov000_021b55de (6 bytes):
  * restock-census carve wave 5 Part 2, TU-composition backward-absorption
- * carve. Recipe: docs/research/alignment-wall-tu-composition-recipe.md
- * (2+ adjacent symbols, declared as separate named globals of their own
- * types, in address order, in one TU, work when the composed span is
- * 4-aligned at BOTH the start and the end).
+ * carve. Recipe: 2+ adjacent symbols, declared as separate named globals of
+ * their own types, in address order, in one TU, work when the composed span is
+ * 4-aligned at BOTH the start and the end.
  *
- * Wave 4's census screen (docs/research/data/cm-restock-carve-4-2026-08-08.md
- * Part 1, row "ov000: 021b55de") declined data_ov000_021b55de as an
+ * Wave 4's census screen declined data_ov000_021b55de as an
  * "Isolated single symbol, start misaligned, no adjacent misaligned
  * partner" -- true as far as it went: data_ov000_021b55dc's own start
  * (0x021b55dc, %4==0) is NOT misaligned, so it never appeared in that
- * census's population of misaligned candidates at all (absent from
- * docs/research/data/cm-data-restock-census-2026-08-03.md entirely; only
- * `_021b55de` appears there, row 186). This wave's re-examination of
- * config/eur/arm9/overlays/ov000/symbols.txt directly (rather than the
- * census's misaligned-only filter) found _021b55dc is a real,
+ * census's population of misaligned candidates at all. This wave's
+ * re-examination of config/eur/arm9/overlays/ov000/symbols.txt directly
+ * (rather than the census's misaligned-only filter) found _021b55dc is a real,
  * individually-addressed symbol immediately BEFORE _021b55de, and that
  * composing the two produces a span 4-aligned at both ends:
  *   - data_ov000_021b55dc: addr 0x021b55dc (%4==0), deduced size 2 bytes
@@ -56,12 +52,9 @@
  * data_ov000_021b55dc: relocs.txt:238 `from:0x021ad8d8 kind:load
  * to:0x021b55dc module:overlay(0)` -- the sole reloc, a literal-pool
  * load inside func_ov000_021ad660 (Ov000_SetupMainVram,
- * src/overlay000/func_ov000_021ad660.s, SHIP/HIGH per
- * docs/research/map/overlay000.md:108; confirmed intractable -- a
- * scheduling wall, not a data-typing gap -- per
- * docs/research/retriage/Ov000Deep.md's "0x021AD660 + 0x021AD8DC"
- * writeup). _LIT15 (line 196) loads the symbol's address into r4 (line
- * 149); the function's single-iteration loop (r8 pinned to 0 by
+ * src/overlay000/func_ov000_021ad660.s; confirmed intractable -- a scheduling
+ * wall, not a data-typing gap). _LIT15 (line 196) loads the symbol's address
+ * into r4 (line 149); the function's single-iteration loop (r8 pinned to 0 by
  * `cmp r8,#0x1; bcc .L_244` at lines 176/178) then does, verbatim
  * (lines 165-169):
  *     add r0, r4, r8, lsl #0x1      ; r0 = &data_ov000_021b55dc[0]
@@ -73,7 +66,7 @@
  * and forwarded as (a1, a2) to func_ov000_021ac508(ctx, a1, a2) --
  * MATCHED/HIGH, src/overlay000/func_ov000_021ac508.c, proposed name
  * Ov000_SetObjTwoBytes ("inserts two bytes (a1, a2) into p[1] at byte
- * offsets 2 and 3", docs/research/map/overlay000.md:66):
+ * offsets 2 and 3"):
  *     void func_ov000_021ac508(int *p, int a1, int a2) {
  *         unsigned char b1 = a1, b2 = a2;
  *         p[1] = (p[1] & ~0xff0000u) | (((unsigned)b1 << 24) >> 8);
@@ -86,10 +79,9 @@
  * data_ov000_021b55de: relocs.txt:266 `from:0x021adb54 kind:load
  * to:0x021b55de module:overlay(0)` -- the sole reloc, inside
  * func_ov000_021ad8dc (Ov000_SetupMainVramAlt,
- * src/overlay000/func_ov000_021ad8dc.s, SHIP/MED per
- * docs/research/map/overlay000.md:109; the diff-verified structural twin
- * of _021ad660 above -- identical body, parallel data table, per
- * Ov000Deep.md). _LIT15 (line 196) loads the symbol's address into r4
+ * src/overlay000/func_ov000_021ad8dc.s; the diff-verified structural twin of
+ * _021ad660 above -- identical body, parallel data table). _LIT15 (line 196)
+ * loads the symbol's address into r4
  * (line 149); same single-iteration loop shape, lines 165-169:
  *     add r0, r4, r8, lsl #0x1      ; r0 = &data_ov000_021b55de[0]
  *     ldrb r2, [r0, #0x1]           ; r2 = byte at +0x1 (0x00)

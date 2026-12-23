@@ -1,4 +1,4 @@
-
+/* n has to be unsigned to match. */
 typedef unsigned short u16;
 struct Ov002Self { u16 f0; u16 b0:1; u16 b1_5:5; u16 b6_11:6; u16 b12_15:4; };
 extern int func_ov002_021ff230(struct Ov002Self *self);

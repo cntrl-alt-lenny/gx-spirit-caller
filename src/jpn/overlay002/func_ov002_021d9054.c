@@ -1,5 +1,5 @@
 /* func_ov002_021d9054: gated dispatch. If func_02030e50(func_ov002_021b9dec(arg0,arg1))
- * is 0, return 0. Else if arg2 != 0, tail-call the 021d479c arg-pack with
+ * is 0, return 0. Else if arg2 != 0, tail-call the 021d46ac arg-pack with
  * kind 0x3b and tag 1. Else, require func_ov002_021b9af4(arg0,arg1) nonzero,
  * then tail-call the same arg-pack with tag 0. */
 #include "ov002_core.h"

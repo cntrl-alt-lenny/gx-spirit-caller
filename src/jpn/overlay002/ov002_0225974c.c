@@ -1,12 +1,4 @@
-/* func_ov002_0225974c: clear two distant fields of data_ov002_022d008c.
- *
- *     ldr r0, .L_02259848
- *     mov r1, #0x0
- *     str r1, [r0, #0xd48]
- *     str r1, [r0, #0xd64]
- *     bx  lr
- *  .L_02259848: .word data_ov002_022d008c
- */
+/* func_ov002_0225974c: clear two distant fields of data_ov002_022d008c. */
 
 typedef struct {
     char _pad_d48[0xd48];

@@ -1,6 +1,4 @@
-/* func_02034310: C-42 — helper-check (returns ptr) + memset-helper at +0x448.
- *
- *   push {r3, lr}
+/* push {r3, lr}
  *   bl func_02034134()
  *   cmp r0, #0; popeq
  *   add r0, r0, #0x48; add r0, r0, #0x400      ; ptr + 0x448 (split immediate)

@@ -1,7 +1,4 @@
-/* func_ov002_0228b784: C-39e simplest variant — helper1 takes only `self`
- * (no bit-extract). 52 B, 13 ARM insns.
- *
- * Orig shape:
+/* Orig shape:
  *
  *     push  {r3, r4, r5, lr}
  *     movs  r4, r1                    ; arg1 in r4, set flags
@@ -16,9 +13,6 @@
  *     mov   r1, r4
  *     bl    func_ov002_0228b4e4       ; helper2(self, arg1)
  *     pop   {r3, r4, r5, pc}
- *
- * Brief 235 C-39e simplest case. See `func_ov002_0228b700.c` for
- * the recipe rationale.
  */
 
 struct Func0228b894Self {

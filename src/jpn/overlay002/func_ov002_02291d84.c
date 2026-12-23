@@ -1,6 +1,4 @@
-/* func_ov002_02291d84: C-39b helper1(self) cond + helper2(1-bit0, 0, 1) gt-check.
- *
- *   if (helper1(self) != 0) {
+/* if (helper1(self) != 0) {
  *       if (helper2(1 - bit0, 0, 1) > 0) return 1;
  *   }
  *   return 0;

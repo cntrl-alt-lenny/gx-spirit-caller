@@ -1,9 +1,6 @@
-/* func_ov011_021d104c: documented wall (ov011_core.h brief-313:
- * "load-/mul-dest reg-numbering 2-reg swap"). If func_ov011_021d0f38()==1,
- * derive a mode-band table row (data_ov011_021d325a + modeIdx*0x72) and
- * read two u16 fields at +0x52/+0x54, scaled <<12, into *outX/*outY.
- * Otherwise index a fixed per-id table (data_ov011_021d4580, stride 0x28)
- * and copy its first two words directly.
+/* If func_ov011_021d0f38()==1, derive a mode-band table row (data_ov011_021d325a + modeIdx*0x72) and
+ * read two u16 fields at +0x52/+0x54, scaled <<12, into *outX/*outY. Otherwise index a fixed per-id
+ * table (data_ov011_021d4580, stride 0x28) and copy its first two words directly.
  */
 extern int func_ov011_021d0f38(void);
 extern char data_ov011_021d4580[];

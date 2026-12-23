@@ -1,4 +1,4 @@
-/* Cluster D-1 — data_ov010_021b8a60 (16 bytes = 4 pointers). */
+/* data_ov010_021b8a60 (16 bytes = 4 pointers). */
 
 extern char data_ov010_021b8b2c;
 extern char data_ov010_021b8afc;

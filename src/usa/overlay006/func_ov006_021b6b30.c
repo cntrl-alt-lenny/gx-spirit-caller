@@ -1,5 +1,5 @@
-/* func_ov006_021b6b30: guard via 021b6ad8, then return a region-selected field
- * (or 0). (021b6ca0 guard+switch shape.) */
+/* func_ov006_021b6b30: guard via 021b69d8, then return a region-selected field
+ * (or 0). (021b6ba0 guard+switch shape.) */
 extern int func_ov006_021b69d8(void *a, int sel, int idx, int d);
 int func_ov006_021b6b30(char *base, int sel, int idx) {
     if (func_ov006_021b69d8(base, sel, idx, 0) == 0)

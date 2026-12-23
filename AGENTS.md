@@ -128,7 +128,7 @@ backstop, not the evidence.
 | The build path: `src/`, `libs/`, `include/`, `config/`, hand-written `.s`, or a `tools/*.py` the build or gate runs | `python3.13 tools/gate3.py --scope all --log <log>`, never piped, then the log check below: `[eur]`, `[usa]` and `[jpn]` `SHA1 PASS`, a pytest summary with no failures, `GATE PASS`, last line `gate3: GATE EXIT 0`, and no `SKIP` for a region. The gate includes the reference check and the fake-match lint. Name the commit. |
 | `config/**/delinks.txt` | `python3.13 tools/check_delink_dupes.py` clean on the merged tree. |
 | `src/` or `config/` | `python3.13 tools/check_match_invariants.py --version eur` with no errors, and `python3.13 tools/check_fake_matches.py` printing `OK`. |
-| Symbol renames | The build-path row, plus `tools/rename_symbol.py --cascade` output showing every region. |
+| Symbol renames | The build-path row, plus `tools/rename_symbol.py --cascade` output for each region renamed: a placeholder needs `--version`, one region at a time. |
 | `tools/` or `docs/` only | `python3.13 -m pytest -q tests`, `python3.13 -m unittest discover -s tests` and `ruff check .`, all clean. |
 | `AGENTS.md`, `CLAUDE.md`, `docs/state.md`, `docs/agents/`, `docs/batches/` | `python3 tools/fw.py check` with 0 errors and no new warnings. |
 | A new test | Shown red on a known-bad input before trusting it green. |

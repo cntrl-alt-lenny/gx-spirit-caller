@@ -2,7 +2,7 @@
  * border layers — program the capture control reg, clear its offset, bind the
  * capture bank, then for each of the two layers set the screen base, route the
  * active channel, and register the surface (tile bases 0x580 / 0x45). Returns 1.
- * Main-engine sibling of the sub-engine capture-arm 021aadbc. (ov021_core.h) */
+ * Main-engine sibling of the sub-engine capture-arm 021aacdc. (ov021_core.h) */
 extern int  func_0208df2c(void);
 extern void func_02094410(int, int, int);
 extern void func_0208ff04(void *, int, int);

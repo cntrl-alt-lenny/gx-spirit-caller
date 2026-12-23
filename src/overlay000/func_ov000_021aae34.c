@@ -12,7 +12,7 @@
  *     mov   r0, r4                    ; r0 = helper1's saved return
  *     pop   {r4, pc}
  *
- * Brief 237 C-42 — natural recipe `int n = helper1(x, 4, 0); helper2();
+ * Natural recipe `int n = helper1(x, 4, 0); helper2();
  * return n;`. mwcc spills n to r4 (callee-saved) because helper2 clobbers
  * r0-r3; restores r0 = r4 for the return.
  *

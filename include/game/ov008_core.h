@@ -1,4 +1,4 @@
-/* game/ov008_core.h — shared declarations for overlay 008. */
+/* game/ov008_core.h: overlay 8, buying card packs. */
 #ifndef GAME_OV008_CORE_H_
 #define GAME_OV008_CORE_H_
 

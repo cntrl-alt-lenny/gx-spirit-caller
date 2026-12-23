@@ -1,22 +1,22 @@
-/* Brief 174 bundle-extent generator output.
+/* Bundle covers [0x020ffc5c..0x020ffc70) = 20 bytes.
+ * The leading 4 zero bytes (value=0 W6-rejected candidate) and the
+ * non-zero neighbour content are claimed together so the .data
+ * section contains non-zero bytes — forcing mwcc to emit into
+ * .data instead of the default .bss for all-zero TUs.
  *
- * Anchor: data_020ffc5c @ 0x020ffc5c, size 20 bytes (5 words). Bundle terminates at the next
- * 4-aligned named symbol (0x020ffc70).
- *
- * Subsumed placeholder symbols (load relocs to these addresses resolve via
- * patch_module_literals.py post-link — brief 152 workaround #3 mechanism):
- *   - data_020ffc60 @ +0x4 (VA 0x020ffc60)
- *
- * Bundle extent chosen by tools/cluster_b_bundle_gen.py (brief 174):
- * walk forward through named symbols, pick the first 4-aligned
- * named symbol such that the bundle contains at least 1 non-zero byte
- * (so mwcc emits to .data, not .bss). Reproduces brief 152/155 hand-tuned bundles byte-for-byte.
+ * patch_module_literals.py resolves the absorbed-placeholder
+ * kind:load relocs post-link on arm9.bin.
  */
 
-unsigned int data_020ffc5c[5] = {
-    0x00000000,
-    0x61766e49,
-    0x2064696c,
-    0x636e7566,
-    0x0000002e,
+/* Zero-valued words here live in .data, not .bss. */
+#pragma explicit_zero_data on
+unsigned int data_020ffc5c[1] = {
+    0x00000000,  /* "...." */
+};
+
+unsigned int data_020ffc60[4] = {
+    0x61766e49,  /* "Inva" */
+    0x2064696c,  /* "lid " */
+    0x636e7566,  /* "func" */
+    0x0000002e,  /* "...." */
 };

@@ -1,7 +1,6 @@
 /* data_ov000_021b566c (16 bytes, 4-aligned): table of 4 DATA pointers,
  * NOT a function-pointer table despite the census's "fnptr_table" shape
- * label (docs/research/data/cm-data-restock-census-2026-08-03.md:290) --
- * verified per this wave's required cross-check: all 4 words are
+ * label -- verified per this wave's required cross-check: all 4 words are
  * confirmed real relocations (relocs.txt:637-640, `from:0x021b566c/
  * 5670/5674/5678 kind:load to:0x021b6400/6418/6430/6448`, all
  * `module:overlay(0)`), and every target is `kind:data(any)` in
@@ -26,8 +25,7 @@
  * constants 0x600/2/1/0x200 (vs 565c's 0x1e0/1/0/0x20) and
  * `mov r3,#0x1c000`.
  *
- * Independently corroborated by prior research:
- * docs/research/retriage/Ov000Deep.md:650 (the `021AD084` writeup)
+ * Independently corroborated: an earlier survey (the `021AD084` writeup)
  * already flagged "`func_0201ef90` call sites each building a ...
  * config block from `data_ov000_021b566c`/`021b567c` literal tables via
  * `ldmia`/`stmia`" as a new KB gap -- this file resolves that gap.

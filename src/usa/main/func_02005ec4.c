@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02005ec4 (main, class B) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Linear calls + guard branch; stack-scratch buffer by address
- *   risk:       buf size/alignment guessed (8B); if real arg is a typed struct the add sp/frame layout could shift.
- *   confidence: high
- */
 /* func_02005ec4: init a struct, run two calls, then branch on a probe.
  *   func_02094410(0, data_02103c94, 0x2c)
  *   func_0209a3b0()

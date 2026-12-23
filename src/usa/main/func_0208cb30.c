@@ -1,6 +1,4 @@
-/* func_0208cb30: C-41 — MMIO bit-clear + tail-call to data-dispatcher.
- *
- * Orig shape (40 B, 7 ARM insns + 3 pool words):
+/* Orig shape (40 B, 7 ARM insns + 3 pool words):
  *
  *     ldr   r2, .L_pool_0              ; r2 = 0x04001000 (DISPCNT MMIO)
  *     ldr   ip, .L_pool_1              ; ip = &func_0208cc7c (helper ptr)
@@ -13,9 +11,6 @@
  *     .word func_0208cc7c
  *     .word data_021a623c
  *
- * Brief 235 C-41 recipe — natural `*MMIO &= ~MASK; return helper(arg);`
- * form. mwcc 2.0/sp1p5 emits the orig pattern directly:
- *
  *   - The MMIO read-modify-write through `volatile` produces
  *     `ldr/bic/str`.
  *   - The trailing `return helper(arg)` with externally-pointed
@@ -25,20 +20,17 @@
  * Four picks share this shape, varying only the bit-mask (0x80000000
  * or 0x40000000), helper symbol, and data symbol:
  *
- *   - 0208cc18: bic #0x80000000, helper func_0208cc7c, data 021a631c
- *   - 0208cc40: bic #0x40000000, helper func_0208cc7c, data 021a631a
- *   - 0208ce48: bic #0x80000000, helper func_0208ce84, data 021a631c
- *   - 0208ce70: bic #0x40000000, helper func_0208ce84, data 021a631a
+ *   - 0208cb30: bic #0x80000000, helper func_0208cc7c, data 021a623c
+ *   - 0208cb58: bic #0x40000000, helper func_0208cc7c, data 021a623a
+ *   - 0208cd60: bic #0x80000000, helper func_0208ce84, data 021a623c
+ *   - 0208cd88: bic #0x40000000, helper func_0208ce84, data 021a623a
  *
  * Pool word 0x04001000 = DISPCNT (DS NDS9 display control register).
  *
- * Brief 235 piloted the broader 0x04001xxx pool corpus and found
- * this is a coherent shape-family with one recipe. Other broader
- * picks (MMIO conditional dispatch, switch-tables, multi-step
- * read/write) are heterogeneous and need per-pick recipes.
+ * Other broader picks (MMIO conditional dispatch, switch-tables, multi-step read/write) are
+ * heterogeneous and need per-pick recipes.
  *
- * Routing: plain `.c` (mwcc 2.0/sp1p5). See
- * `docs/research/brief-235-c39e-c40-broader-and-232-deferred.md`.
+ * Routing: plain `.c` (mwcc 2.0/sp1p5).
  */
 
 #define DISPCNT (*(volatile unsigned int *)0x04001000)

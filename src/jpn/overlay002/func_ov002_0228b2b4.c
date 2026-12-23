@@ -7,8 +7,7 @@
  *  - val = func_ov002_0223dda4(q, 0); b1 = byte 1 of val;
  *    return (unsigned)b1 > 10;
  *
- * Bitfield extraction uses the original's exact shift-pair widths
- * (see docs/research/codegen-walls.md C-46 extension 2).
+ * Bitfield extraction uses the original's exact shift-pair widths.
  */
 
 #define BIT0(x)  (((unsigned)((x) << 31)) >> 31)

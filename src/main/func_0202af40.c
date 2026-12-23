@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0202af40 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     repeated guard+Task_InvokeLocked+clear, reload-per-use, ptr model
- *   risk:       currently ships as .s (reg-alloc-walled); reload-each-use must reproduce; matched analog func_0202c1ac suggests it will
- *   confidence: med
- */
 /* func_0202af40: 9 repeated null-check Task_InvokeLocked + clear blocks
  * on (*data_0219a93c)->f_XX, offsets in source order:
  * 0x30,0x34,0x2c,0x38,0x08,0x04,0x0c,0x10,0x14. Last block uses the

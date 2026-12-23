@@ -1,4 +1,4 @@
-/* func_ov002_021ff264: brief 234 C-39b — tag6-check + multi-arg helper + return 1.
+/* func_ov002_021ff264: tag6-check + multi-arg helper + return 1.
  *
  * Orig (0x68):
  *   push {r3, r4, lr}; sub sp, sp, #4; mov r4, r0
@@ -11,8 +11,6 @@
  *   bl helper2(bit0, n, field9, 0, 0)
  *   cmp #0; addeq sp, #4; moveq #0; popeq    ; if h2 == 0 return 0
  *   mov r0, #1; add sp, #4; pop              ; return 1
- *
- * Brief 224 021f4a00 shape extended — tag6 check + helper1+helper2 chain.
  */
 
 struct F021ff354_F2 {
@@ -36,7 +34,7 @@ extern int func_ov002_021f3ab0(struct F021ff354_Self *self);
 extern int func_ov002_021ff05c(unsigned int bit, int n, unsigned int field9,
                                 unsigned int z0, unsigned int z1);
 
-int func_ov002_021ff264(struct F021ff354_Self *self) {
+int func_ov002_021ff264(struct F021ff354_Self *self, int unused1) {
     if (self->f2.tag6 != 0x23) {
         int n = func_ov002_021f3ab0(self);
         if (func_ov002_021ff05c(self->f2.bit0, n, self->f4.field9, 0, 0) == 0) return 0;

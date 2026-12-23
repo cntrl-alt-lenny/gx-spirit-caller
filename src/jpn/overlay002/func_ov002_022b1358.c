@@ -2,12 +2,12 @@ extern void *Task_PostLocked(int a, int b, int c);
 extern void Task_InvokeLocked(void *p);
 extern void func_02001cec(void *p, int a, int b);
 extern void func_02094410(int a, void *b, int c);
-extern int func_0200506c(void *p, int g, void *r, int x, int e, int f);
+extern int func_0200506c(void *p, char *g, void *r, int x, int e, int f);
 extern void func_0209281c(void *p, int a);
 extern void func_0208fc48(int dst, int a, int b);
 extern char data_02102bb0[];
 
-int func_ov002_022b1358(int arg0, char *arg1, int arg2) {
+int func_ov002_022b1358(char *arg0, char *arg1, int arg2) {
     void *task;
     int c1;
     int i;

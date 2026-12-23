@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203ab9c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     lock/call/unlock wrapper, identical shape, different inner
- *   risk:       inner result discarded -> void; same scheduling caveat as func_0203a898
- *   confidence: high
- */
 /* func_0203ab9c - identical wrapper to func_0203a898 around func_0203aae8 */
 
 extern int  data_0219b328;

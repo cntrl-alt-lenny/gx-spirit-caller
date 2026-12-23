@@ -17,7 +17,7 @@ typedef struct {
     void *cells[6];
     int hit[6];
 } Widget;
-extern u32 func_0207f934(void *out, u32 count, void *cell, void *matrix, int *offset, int index, int mode);
+extern u32 NNS_G2dMakeCellToOams(void *out, u32 count, void *cell, void *matrix, int *offset, int index, int mode);
 
 int func_ov015_021b2280(Widget *self, int item, int cell, Oam **oam, int *room) {
     int offset[2];
@@ -31,7 +31,7 @@ int func_ov015_021b2280(Widget *self, int item, int cell, Oam **oam, int *room) 
         offset[1] = (self->rects[0].top + self->offset) << 12;
     }
     if (self->hit[item] == 1) cell++;
-    count = func_0207f934(*oam, (u16)*room, self->cells[cell], 0, offset, 0, 0);
+    count = NNS_G2dMakeCellToOams(*oam, (u16)*room, self->cells[cell], 0, offset, 0, 0);
     *oam += count;
     *room -= count;
     return count;

@@ -9,7 +9,7 @@
  *  .L:
  *     ldrh  r1, [r5], #0x2
  *     mov   r0, r6
- *     bl    func_0207e638
+ *     bl    NNS_G2dGetCellDataByIdx
  *     add   r1, r7, r4, lsl #0x2
  *     add   r4, r4, #0x1
  *     str   r0, [r1, #0x74]
@@ -18,7 +18,7 @@
  *     pop   {r3, r4, r5, r6, r7, pc}
  */
 
-extern int func_0207e638(int ctx, unsigned short v);
+extern int NNS_G2dGetCellDataByIdx(int ctx, unsigned short v);
 
 struct D021b25f8 {
     char pad[0x74];
@@ -28,6 +28,6 @@ struct D021b25f8 {
 void func_ov010_021b25f8(struct D021b25f8 *dst, int ctx, unsigned short *src) {
     int i;
     for (i = 0; i < 6; i++) {
-        dst->arr[i] = func_0207e638(ctx, *src++);
+        dst->arr[i] = NNS_G2dGetCellDataByIdx(ctx, *src++);
     }
 }

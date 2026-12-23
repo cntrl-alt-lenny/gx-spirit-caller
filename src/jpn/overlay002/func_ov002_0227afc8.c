@@ -1,9 +1,5 @@
-/* func_ov002_0227afc8: default tier (8 callee-saved regs, even, no
- * r3-spill; genuine sub sp,#0x2c for an address-taken local buffer).
- * Scans 5 fixed row-entries of data_ov002_022cf08c (0x868 stride,
- * C-60 table family), dispatching one of two callback functions per
- * valid entry and tracking the max of a field written into a local
- * buffer by func_ov002_0227afa0.
+/* func_ov002_0227afc8: default tier (8 callee-saved regs, even, no r3-spill; genuine sub sp,#0x2c for
+ * an address-taken local buffer).
  */
 
 extern char data_ov002_022cf08c[];

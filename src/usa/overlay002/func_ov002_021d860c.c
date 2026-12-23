@@ -1,5 +1,5 @@
 /* func_ov002_021d860c: post a 0x29 event (high bit set when arg0) via
- * 021d479c, advancing arg3. */
+ * 021d46ac, advancing arg3. */
 typedef unsigned short u16;
 
 extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);

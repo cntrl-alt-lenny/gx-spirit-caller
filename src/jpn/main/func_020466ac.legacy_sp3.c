@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020466ac (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     indexed table scan + call, return flag; sp3 tier
- *   risk:       table typed void*[]; if dsd extracts data_0219da14 as char[], stride/index addressing could differ. Loop-bound 0x20 fixed.
- *   confidence: high
- */
 /* func_020466ac: scan the 32-entry pointer table data_0219da14; for
  * each non-null entry e, compare arg against func_02062424(e)[1];
  * return 1 on first match, 0 if none. sp3 routing.

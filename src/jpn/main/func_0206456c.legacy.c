@@ -1,0 +1,40 @@
+typedef struct Obj Obj;
+typedef void (*Callback)(Obj *, Obj *, int, int, int, int, int);
+struct Obj { int f0; char pad4[8]; int f0c, f10, f14, f18, f1c, f20, f24; Callback f28, f2c; };
+typedef struct { unsigned char len, family; unsigned short port; unsigned int addr; } SockAddr;
+extern void *func_02054b88(int unused0);
+extern int func_02054c34(int sock, void *buf, int len, int flags, SockAddr *to, int tolen);
+extern int func_02054f5c(int a0);
+extern int func_020615fc(Obj *self, Obj *other, int a, int b, int c, void *d, int e, int mode);
+extern int func_02063114(Obj *o, int a, short b);
+extern void func_02064450(void *a0);
+extern int *func_02064c9c(void *p, int a, short b);
+extern void func_02064d3c(char **str, int *len);
+int func_0206456c(Obj *self, int addr, short port, char *buf, int len) {
+
+    int err;
+    func_02064d3c(&buf, &len);
+    if (func_02054f5c(self->f0) == 0) return 1;
+    { SockAddr sa = {0};
+    sa.family = 2;
+    sa.port = ((port >> 8) & 0xff) | ((port << 8) & 0xff00);
+    sa.addr = addr;
+    if (func_02054c34(self->f0, buf, len, 0, &sa, 8) == -1) {
+        err = (int)func_02054b88(self->f0);
+        if (err == -15) {
+            if (func_02063114(self, addr, port) == 0) return 0;
+        } else if (err == -42 || err == -6) {
+            return 1;
+        } else if (err != -35) {
+            func_02064450(self);
+            return 0;
+        }
+    } else if (self->f28 != 0) {
+        if (func_020615fc(self, (Obj *)func_02064c9c(self, addr, port), addr, port, 0, buf, len, 1) == 0) return 0;
+    }
+    return 1;
+    }
+}
+
+
+

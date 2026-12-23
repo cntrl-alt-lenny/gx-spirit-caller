@@ -18,9 +18,9 @@ typedef struct {
     int f44;
     int f48;
     int f4c;
-} Ctx_021b289c;
+} Ctx_021b299c;
 
-int func_ov007_021b289c(Ctx_021b289c *self) {
+int func_ov007_021b289c(Ctx_021b299c *self) {
     int spr;
     int row_off;
     int row_val;

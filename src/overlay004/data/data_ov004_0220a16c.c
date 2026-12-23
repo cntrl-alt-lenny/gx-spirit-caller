@@ -1,4 +1,4 @@
-/* data_ov004_0220a16c (32 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_0220a16c (32 bytes, 4-aligned).
  * relocs.txt: from:0x021d8cb4 kind:load to:0x0220a16c -- func_ov004_021d8798
  * (same function as sibling data_ov004_0220a14c) loads this into r1 and
  * calls OS_SPrintf(sp+0x30, this, r7) immediately after the identical

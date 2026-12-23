@@ -24,8 +24,8 @@
         .extern func_0207e7d0
         .extern func_0207f050
         .extern func_0207f338
-        .extern func_0207f774
-        .extern func_0207f79c
+        .extern NNS_G2dInitImagePaletteProxy
+        .extern NNS_G2dInitImageProxy
         .extern func_0208c7e4
         .extern func_0208cba8
         .extern func_0208cf48
@@ -79,9 +79,9 @@ func_ov018_021ab0e4:
     str r2, [r1, #0x930]
     bl func_02001a14
     ldr r0, _LIT9
-    bl func_0207f79c
+    bl NNS_G2dInitImageProxy
     ldr r0, _LIT10
-    bl func_0207f774
+    bl NNS_G2dInitImagePaletteProxy
     ldr ip, _LIT11
     mov r0, #0x200
     ldrh r3, [ip]

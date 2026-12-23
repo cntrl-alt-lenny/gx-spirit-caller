@@ -1,4 +1,4 @@
-/* D-2 wave 2: scalar array (0x84 bytes)
+/* scalar array (0x84 bytes)
  *
  * cm-data-inference-3: sibling of data_ov006_021cc588 (12-byte-record
  * {short,short,int,int} shape) -- same consumer code

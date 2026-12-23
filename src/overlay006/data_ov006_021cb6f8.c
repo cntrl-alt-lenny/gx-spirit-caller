@@ -22,8 +22,7 @@
  * both symbols real and linker-visible, matching the established
  * "never delete a dsd-generated marker" precedent. Bytes independently
  * extracted from extract/eur/arm9_overlays/ov006.bin and cross-checked
- * against the neighboring already-shipped data_ov006_021cb718. See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * against the neighboring already-shipped data_ov006_021cb718.
  */
 
 const unsigned short data_ov006_021cb6f8[4] = {

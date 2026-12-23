@@ -1,4 +1,4 @@
-/* func_ov002_02291eec: brief 227 C-39 wave 2 — two-arg helper, signed-lt-2 bool.
+/* func_ov002_02291eec: two-arg helper, signed-lt-2 bool.
  *
  * Orig (0x24, 9 ARM insns):
  *
@@ -11,8 +11,6 @@
  *     movlt r0, #1                   ; signed: result < 2 → 1
  *     movge r0, #0
  *     pop   {r3, pc}
- *
- * Brief 222 C-39 bitfield recipe + signed-lt-2 bool (helper() < 2).
  */
 
 struct F02291ffc_F2 {

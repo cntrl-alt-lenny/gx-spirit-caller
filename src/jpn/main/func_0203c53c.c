@@ -10,7 +10,7 @@
 
 extern int func_0203c41c(void *p);
 
-int func_0203c53c(void **p) {
+int func_0203c53c(void **p, int unused1) {
     void *t = *p;
     if (t == 0) return (int)t;
     return func_0203c41c(t);

@@ -1,9 +1,9 @@
 /* func_ov007_021b2be8: global-table indexed getter (stride 0x20).
  *
- *     ldr r0, .L_021b2cf4          ; base = &data_ov007_021b2fbc
+ *     ldr r0, .L_021b2bf4          ; base = &data_ov007_021b2fbc
  *     ldr r0, [r0, r1, lsl #0x5]   ; r0 = *(int *)(base + idx * 0x20)
  *     bx  lr
- * .L_021b2cf4: .word data_ov007_021b2fbc
+ * .L_021b2bf4: .word data_ov007_021b2fbc
  *
  * Reads the first int of row `idx` in a 0x20-byte-per-row table at
  * `data_ov007_021b2fbc`. The first arg in r0 is unused at entry

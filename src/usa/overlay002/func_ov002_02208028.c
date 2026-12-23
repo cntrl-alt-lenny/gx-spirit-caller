@@ -1,4 +1,4 @@
-extern int func_ov002_021bb82c(int bit0, int val);
+extern int func_ov002_021bb82c(int player, int id);
 extern int func_ov002_021b3dec(int bit0, int a, int val);
 
 typedef struct {

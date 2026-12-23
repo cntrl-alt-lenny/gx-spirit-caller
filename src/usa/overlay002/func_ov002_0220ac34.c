@@ -1,4 +1,4 @@
-/* func_ov002_0220ac34: brief 234 C-39b — helper-reuse + multi-arg helper2 + tail-call.
+/* func_ov002_0220ac34: helper-reuse + multi-arg helper2 + tail-call.
  *
  * Orig (0x54):
  *   push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1

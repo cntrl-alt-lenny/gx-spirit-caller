@@ -1,4 +1,4 @@
-/* func_ov002_021f4910: brief 224 C-39 — tag6-check + bit-0 + helper.
+/* func_ov002_021f4910: tag6-check + bit-0 + helper.
  *
  * Orig shape (76 bytes):
  *
@@ -23,8 +23,7 @@
  *     mov   r0, #1
  *     pop   {r4, pc}
  *
- * Brief 222 C-39 recipe — halfword bitfield struct for the
- * field-extract operations. Default mwcc 2.0/sp1p5.
+ * Default mwcc 2.0/sp1p5.
  */
 
 struct Func021f4a00F2 {

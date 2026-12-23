@@ -1,4 +1,4 @@
-/* func_ov002_02223cec: brief 236 — sibling of 021f97e8 (return 0 instead of 1).
+/* func_ov002_02223cec: sibling of 021f96f8 (return 0 instead of 1).
  */
 
 struct F02223ddc_F2 {

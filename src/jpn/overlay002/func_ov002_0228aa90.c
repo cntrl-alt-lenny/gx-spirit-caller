@@ -1,4 +1,4 @@
-/* func_ov002_0228aa90: brief 236 C-39e — sibling of 0228ab68 (cmp #23).
+/* func_ov002_0228aa90: sibling of 0228aa58 (cmp #23).
  *
  * Same shape, helper != 23 check.
  */

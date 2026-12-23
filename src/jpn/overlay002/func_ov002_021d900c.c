@@ -1,4 +1,4 @@
-/* func_ov002_021d900c: post a 0x3A event (high bit set when arg0) via 021d479c,
+/* func_ov002_021d900c: post a 0x3A event (high bit set when arg0) via 021d46ac,
  * arg1 byte | 0x100, arg2 split low/high. */
 typedef unsigned short u16;
 extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);

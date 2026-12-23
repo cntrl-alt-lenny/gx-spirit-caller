@@ -2,8 +2,8 @@
  * func_02081708) by a per-step increment, optionally biasing the position
  * argument via func_0207ff10 depending on two flag bits (0x800 / 0x400),
  * accumulating a running total (a2) each pass. */
-extern int func_0207ff10(char **a, int b, int c, int d);
-extern void func_02081708(void *a0, int a1, int a2, int a3, int a4, int *a5);
+extern int func_0207ff10(char **a, int b, const char *c, const char **d);
+extern void func_02081708(void *a0, int a1, int a2, int a3, const char *a4, const char **a5);
 
 struct S020816f4 {
     int pad0;
@@ -12,10 +12,10 @@ struct S020816f4 {
     int field_c;
 };
 
-void func_0208160c(struct S020816f4 *a0, int a1, int a2, int a3, int a4, int flags, int x0) {
+void func_0208160c(struct S020816f4 *a0, int a1, int a2, int a3, int a4, int flags, const char *x0) {
     char step = (*a0->field_4)[1];
     int inc = a0->field_c + step;
-    int x = x0;
+    const char *x = x0;
     if (x == 0) {
         return;
     }

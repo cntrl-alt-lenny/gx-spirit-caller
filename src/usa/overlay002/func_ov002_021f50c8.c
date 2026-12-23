@@ -1,4 +1,4 @@
-/* func_ov002_021f50c8: tag6 bitfield + helper-tail (brief 242 recipe).
+/* func_ov002_021f50c8: tag6 bitfield + helper-tail.
  *
  *     push {r3, lr}
  *     ldrh r2, [r0, #2]; lsl/lsr → tag6

@@ -593,6 +593,23 @@ class TestRetrieveFewshot(unittest.TestCase):
             retrieve_fewshot("eur", "some.o", "func_target", k=3,
                              corpus_path=self.root / "does-not-exist.jsonl")
 
+    def test_missing_files_do_not_use_up_the_places(self):
+        # The best matches can all be files that a later batch deleted.
+        real = self._write_c("src/real.c", "int real(void) { return 1; }\n")
+        self._write_corpus([
+            {"name": f"func_ghost{n}", "module": "ov001", "addr": n,
+             "c_path": f"src/ghost{n}.c", "mnemonics": "push pop"} for n in range(3)
+        ] + [{"name": "func_real", "module": "ov001", "addr": 0x1000,
+              "c_path": real, "mnemonics": "push mov mov mov mov"}])
+        with mock.patch("m2c_feed.subprocess.run") as run:
+            run.return_value = mock.Mock(
+                stdout="00000000 <func_target>:\n   0:\te92d4008 \tpush\t{r3, lr}\n"
+                       "   4:\te8bd8008 \tpop\t{r3, pc}\n")
+            with mock.patch("m2c_feed.ROOT", self.root):
+                results = retrieve_fewshot("eur", "some.o", "func_target", k=2,
+                                           corpus_path=self.corpus_path)
+        self.assertEqual([r.name for r in results], ["func_real"])
+
     def test_missing_c_source_file_is_skipped_not_fatal(self):
         self._write_corpus([
             {"name": "func_ghost", "module": "ov001", "addr": 0x1000,

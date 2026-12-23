@@ -9,10 +9,7 @@
  *     strh  r1, [r4]             ; *dst = LIT
  *     pop   {r4, pc}
  *
- * Brief 242 C-42 sub-shape 3 (ptr-copy + helper + LIT-write).
- * Recipe gotcha: needs BOTH (a) int return type so r0 is "live"
- * post-bl, AND (b) helper takes both args (dst, src). The
- * combination forces r2 for the u16 temp and r1 for the LIT load.
+ * The combination forces r2 for the u16 temp and r1 for the LIT load.
  */
 extern int func_ov002_02257c14(unsigned short *dst, unsigned short *src);
 

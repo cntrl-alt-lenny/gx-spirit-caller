@@ -1,25 +1,8 @@
-/* func_020915e0: IRQ-bracketed saturating-pre-increment counter.
- * Returns pre-increment value; on saturation (UINT_MAX) the
- * register holding `prev` is never written, so caller observes
- * a stale value. The asm is the canonical W-A / C-9 shape from
- * brief 040's wall page.
+/* func_020915e0: IRQ-bracketed saturating-pre-increment counter. Returns pre-increment value; on
+ * saturation (UINT_MAX) the register holding `prev` is never written, so caller observes a stale
+ * value.
  *
- *     stmdb sp!, {r4, lr}
- *     bl    OS_DisableIrq
- *     ldr   r2, .L_020916fc
- *     mvn   r1, #0x0                 ; r1 = UINT_MAX cap
- *     ldr   r3, [r2, #0x0]
- *     cmp   r3, r1
- *     addlo r1, r3, #0x1              ; predicated body, 3 ops
- *     movlo r4, r3
- *     strlo r1, [r2, #0x0]
- *     bl    OS_RestoreIrq
- *     mov   r0, r4
- *     ldmia sp!, {r4, lr}
- *     bx    lr
- *  .L_020916fc: .word data_021a62dc
- *
- * **C-9 coercion (codegen-walls.md):** declare `prev`
+ * **C-9 coercion:** declare `prev`
  * UNINITIALISED. With `prev = 0;` mwcc 1.2/sp2p3 inserts a
  * spurious `mov r4, #0` (4 bytes over). The uninitialised form
  * relies on -w off to silence the warning.

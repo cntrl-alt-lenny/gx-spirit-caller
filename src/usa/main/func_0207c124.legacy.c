@@ -1,7 +1,5 @@
-/* func_0207c124: IRQ-guarded guard chain. If data_021a07ac is set and
- * its field at +0x2260 equals 1, clear data_021a07ac and return 0;
- * otherwise return 1. Never assessed as a C-match target before this
- * round (brief 655 review found no duplicate-address evidence).
+/* func_0207c124: IRQ-guarded guard chain. If data_021a07ac is set and its field at +0x2260 equals 1,
+ * clear data_021a07ac and return 0; otherwise return 1.
  */
 
 extern int OS_DisableIrq(void);

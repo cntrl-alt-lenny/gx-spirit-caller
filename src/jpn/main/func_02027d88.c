@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02027d88 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     Class D: store-order (b1,call,cc/cf,d0,b0); bind h=cc so guard+call arg share one ldrsh
- *   risk:       reshape-able: orig reuses the ldrsh cc value as both the >=0 guard and the func_0202252c arg (no reload) - the bound int h forces that; if unbound, a 2nd ldrsh diverges. Struct offsets guessed.
- *   confidence: med
- */
 /* func_02027d88 (main, class D) - teardown: clear de bit1, run func_02027e90, free
  * handle cc (if >=0) + clear cf bit0, invoke+null d0, clear de bit0. Returns 1.
  * Store-order matters: de.b1 first; then (cc>=0) free->cc=-1->cf&=~1; then d0;

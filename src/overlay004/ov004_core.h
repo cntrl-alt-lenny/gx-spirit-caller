@@ -3,7 +3,7 @@
  * large mixed ARM/THUMB overlay: the 0x021c9xxx-0x021cexxx range is ARM game
  * logic over a dominant BSS state struct; the 0x021dbxxx-0x021dexxx range is
  * THUMB utility code (string/crypto helpers) that hits the Thumb
- * section-alignment wall -> .s escape, NOT clean-C (see thumb-align-wall.md).
+ * section-alignment wall -> .s escape, NOT clean-C.
  *
  * The §VERIFIED block at the bottom is byte-proven; entries above are SKETCH.
  * STYLE like ov011: most files just `extern` the sink + data base locally and
@@ -33,8 +33,7 @@ extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
  */
 
 /* =======================================================================
- * §VERIFIED — brief 316 wave 1 (17 picks, EUR ninja sha1 OK). Per-pick table in
- * docs/research/brief-316-ov004-clean-c-wave1.md.
+ * §VERIFIED — brief 316 wave 1 (17 picks, EUR ninja sha1 OK).
  *
  * Families (clone targets for wave 2):
  *  - b500 global predicate/accessor: 021cbf38, 021ce9b8, 021d7c54, 021d9948,
@@ -60,8 +59,7 @@ extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
  * ======================================================================= */
 
 /* =======================================================================
- * §VERIFIED — brief 318 wave 2 (15 picks, EUR ninja sha1 OK). Per-pick table in
- * docs/research/brief-318-ov004-clean-c-wave2.md.
+ * §VERIFIED — brief 318 wave 2 (15 picks, EUR ninja sha1 OK).
  *
  * Families added:
  *  - id-latch sib 021da848; handle-free sib 021cfba0 (x3).
@@ -88,7 +86,7 @@ extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
 
 /* =======================================================================
  * §VERIFIED — brief 320 wave 3 (6 picks, EUR ninja sha1 OK). EASY CLEAN TIER
- * THINNING (17->15->6). Per-pick table in brief-320-ov004-clean-c-wave3.md.
+ * THINNING (17->15->6).
  *  - 021d3818 (MMIO/sound teardown), 021da91c (toggle + tail-call), 021cbf84
  *    (cell-config sib), 021d3d2c (sound+flag dispatch), 021d13dc/021cea48 (msg).
  *
@@ -109,8 +107,7 @@ extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
 
 /* =======================================================================
  * §VERIFIED — brief 393 (16 picks, 3-region ninja sha1 EUR/USA/JPN OK). The
- * real-C the Windows .s-pivot skipped (brief 364 surfaced both veins). Per-pick
- * table in docs/research/brief-393-ov004-realc.md.
+ * real-C the Windows .s-pivot skipped (brief 364 surfaced both veins).
  *
  * VEIN B — the cursor-validation + status-message FAMILY (8 ARM .c):
  *  021cc3c0 021daa48 021d2550 021cc2f0 021da978 021cec8c 021ceb6c 021d02f4.
@@ -159,8 +156,7 @@ extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
 
 /* =======================================================================
  * §VERIFIED — brief 395 (14 Thumb .c, 3-region ninja sha1 OK). Thumb-cohort
- * DRAIN wave 1 (no harness change — plain *.thumb.c, #pragma thumb on). Per-pick
- * table in docs/research/brief-395-ov004-thumb-drain-wave1.md.
+ * DRAIN wave 1 (no harness change — plain *.thumb.c, #pragma thumb on).
  *  021dbddc 021dbe40 021dbf48 021dbe78 021dd20c 021dd5f0 021dd244 021dbd34
  *  021dbd84 021dc954 021dbfd4 021dd27c 021dccc8 021dd59c.
  * NEW recipes:
@@ -189,8 +185,7 @@ extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
 
 /* =======================================================================
  * §VERIFIED — brief 397 (8 Thumb .c, 3-region ninja sha1 OK). Thumb-cohort DRAIN
- * wave 2 (the harder >=0x5c tier). Per-pick table in
- * docs/research/brief-397-ov004-thumb-drain-wave2.md.
+ * wave 2 (the harder >=0x5c tier).
  *  021dbdf4 021dc418 021dc3b8 021dc350 021dc500 021dc2cc 021dc020 021dc238.
  * The harder tier yielded because it COMPOSES the wave-1 primitives (builders +
  * RC4 orchestrators chaining 021dbddc/dbfd4/dbfa8/dbf6c/dc128/dc19c).
@@ -224,8 +219,7 @@ extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
 
 /* =======================================================================
  * §VERIFIED — brief 399 (5 Thumb .c, 3-region ninja sha1 OK). Thumb-cohort DRAIN
- * wave 3 + PIVOT-WATCH. Per-pick table in
- * docs/research/brief-399-ov004-thumb-drain-wave3.md.
+ * wave 3 + PIVOT-WATCH.
  *  021dc7bc 021dd150 021dd040 021dcf38 021dcd64 (dispatchers/handlers/orchestrator).
  * The clean CONTROL-FLOW tier is now DRAINED; the residue = data-shaping BUILDERS
  * (021dc474/c570/c664/dbc8c — matchable but high cost), jump-table walls (021dc830/

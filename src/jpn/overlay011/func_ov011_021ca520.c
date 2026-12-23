@@ -1,5 +1,5 @@
 /* func_ov011_021ca520: two independent field RMWs on the view struct.
- * ov011_core.h (brief 308) documented 3 earlier attempts at this exact
+ * ov011_core.h documented 3 earlier attempts at this exact
  * function reverting to .s (mwcc pooling the field address instead of
  * emitting [base,#off]); the offset-member struct-field convention here
  * (as opposed to pointer-cast arithmetic) reproduces the target byte-exact. */

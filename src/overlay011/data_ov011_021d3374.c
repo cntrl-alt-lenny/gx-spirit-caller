@@ -1,6 +1,5 @@
 /* data_ov011_021d3374 (2 bytes) + data_ov011_021d3376 (30 bytes):
- * restock-census carve wave 6, TU-composition carve per
- * docs/research/alignment-wall-tu-composition-recipe.md -- two adjacent
+ * restock-census carve wave 6, TU-composition carve -- two adjacent
  * symbols, address order, both-ends-4-aligned composed span
  * (0x021d3374-0x021d3394, 32 bytes, start %4==0, end %4==0).
  *
@@ -13,7 +12,7 @@
  *
  * DISCOVERY CONTEXT: this pair sits inside the same 344-byte
  * `0x021d323c`-`0x021d3394` gap as the P-48-declined
- * `data_ov011_021d323c`/`_32ba` pair (wave 5/6) and two further
+ * `data_ov011_021d323c`/`_32ba` pair and two further
  * uncarvable members, `data_ov011_021d32d8`(1B)/`_32d9`(113B)/
  * `_334a`(42B) -- that middle cell's sizes (1,113,42 in address order)
  * are non-monotonic (113->42 descends), hitting the identical P-48
@@ -49,8 +48,8 @@
  *    from:0x021d1918 kind:load to:0x021d3376) -- identical access
  *    pattern.
  * Corroborated (same bytes, computed offset instead of a direct
- * literal) by docs/research/c-match-prep/021d1080.c and 021d1110.c
- * ("cell + 0x2a" / "cell + 0x2c" fields, cell = data_ov011_021d334a +
+ * literal) by drafts of 021d1080 and 021d1110 ("cell + 0x2a" / "cell + 0x2c"
+ * fields, cell = data_ov011_021d334a +
  * row*0x72 + col*4 -- UNVERIFIED drafts, cited as corroboration only).
  *
  * data_ov011_021d3376's element [0] (this symbol's own address) is the

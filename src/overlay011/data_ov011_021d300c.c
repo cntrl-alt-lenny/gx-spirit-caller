@@ -7,9 +7,8 @@
  * Consumer: src/overlay011/func_ov011_021ceebc.s:26-33 (`ldrsh
  * r3,[lr]` / `ldrsh r3,[lr,#2]`, lr = &data_ov011_021d300c + (idx-1)*4;
  * relocs.txt from:0x021cef30 kind:load to:0x021d300c).
- * Matches docs/research/dossiers/021ceebc.md /
- * docs/research/c-match-prep/021ceebc.c verbatim ("Table entry = 4
- * bytes = 2 shorts (x,y); both <<12"; `tbl[idx*2]`/`tbl[idx*2+1]`).
+ * Table entry = 4 bytes = 2 shorts (x,y); both <<12
+ * (`tbl[idx*2]`/`tbl[idx*2+1]`).
  * .rodata ground truth -> const.
  */
 

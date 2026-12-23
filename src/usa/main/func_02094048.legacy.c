@@ -1,5 +1,5 @@
 typedef struct {
-    void *flag;
+    volatile int flag;  /* func_02094088 waits for this to clear */
     char pad[0x10 - 4];
     void (*callback)(void *);
     void *arg;
@@ -7,7 +7,7 @@ typedef struct {
 
 extern T_0209413c data_021a6630;
 
-void func_02094048(void) {
+void func_02094048(void *unused) {
     void (*callback)(void *);
     void *arg;
     data_021a6630.flag = 0;

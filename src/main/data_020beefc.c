@@ -7,7 +7,6 @@
  * are proven mathematically confined to {0,1,2,3} -- so the runtime
  * indices reaching this table are independently known to range over
  * exactly 4 values per axis, matching the 64/16=4 row count exactly.
- * See docs/queue/claude-scaffolder.md (cm-data-inference-5).
  */
 
 const int data_020beefc[4][4] = {

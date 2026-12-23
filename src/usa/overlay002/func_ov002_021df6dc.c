@@ -1,4 +1,4 @@
-/* func_ov002_021df6dc: post a 0x25 event (kind 3) via 021d479c, skipping 0 and
+/* func_ov002_021df6dc: post a 0x25 event (kind 3) via 021d46ac, skipping 0 and
  * clamping arg1 to 0xFFFF. */
 typedef unsigned short u16;
 extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);

@@ -1,6 +1,6 @@
-/* func_ov004_021d12fc: send status 15 (0201cd1c) and, while in phase 15
- * (b500.54), run the open/closed panel handler (021d0f98/021d1118); pop the
- * 02037208 toast. */
+/* func_ov004_021d12fc: send status 15 (0201ccc8) and, while in phase 15
+ * (b500.54), run the open/closed panel handler (021d0eb8/021d1038); pop the
+ * 020371b8 toast. */
 #include "ov004_core.h"
 extern void func_0201ccc8(int a, void *buf, int n);
 extern void func_ov004_021d1038(int a);

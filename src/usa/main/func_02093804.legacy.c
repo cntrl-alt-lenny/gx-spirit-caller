@@ -19,7 +19,7 @@
  *     bx    lr
  */
 
-extern short data_021a6614;
+extern volatile unsigned short data_021a6614;    /* func_01ff8624 waits for it */
 extern void func_02093b08(void);
 
 void func_02093804(int a, unsigned int b) {

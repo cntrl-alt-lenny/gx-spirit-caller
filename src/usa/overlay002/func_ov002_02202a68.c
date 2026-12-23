@@ -1,5 +1,5 @@
-/* func_ov002_02202a68: 021ff3bc-query predicate — require the query and
- * 021ca3f0(bit0, 0x1422); for f2-field6 == 0x23 gate on 021ff2b8(self, bit0)
+/* func_ov002_02202a68: 021ff2cc-query predicate — require the query and
+ * 021ca310(bit0, 0x1422); for f2-field6 == 0x23 gate on 021ff1c8(self, bit0)
  * (2 if >= 2, else 0), otherwise accept. */
 
 struct Func02202b58F2 {

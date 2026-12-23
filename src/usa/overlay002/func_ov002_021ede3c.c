@@ -1,5 +1,5 @@
 /* func_ov002_021ede3c: slot.id / accessor-guard chain to a shared
- * "return 0" tail; final value is a single bit read from cf1ac. */
+ * "return 0" tail; final value is a single bit read from cf0cc. */
 #include "ov002_core.h"
 
 extern char data_ov002_022cf0cc[];

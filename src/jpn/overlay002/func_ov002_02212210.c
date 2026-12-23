@@ -1,13 +1,13 @@
 /* func_ov002_02212210: guard func_ov002_0223de48(self,0,0)!=0. Resolve
  * byte1/byte2 from func_ov002_0223dda4(self,0)'s low/high byte; if the
- * per-player cf1a4 u16 at byte2*20 is nonzero, forward to
+ * per-player cf0c4 u16 at byte2*20 is nonzero, forward to
  * func_ov002_021d58dc(byte1,byte2,0x1119,4,0). Always returns 0. */
 typedef unsigned short u16;
 
 extern char data_ov002_022cf0c4[];
 extern int func_ov002_0223de48(void *self, int flag, int *outPtr);
 extern int func_ov002_0223dda4(void *self, int idx);
-extern int func_ov002_021d58dc(unsigned int bit, unsigned int fld, unsigned int lit, unsigned int mode, unsigned int z);
+extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_02212210(void *self) {
     if (func_ov002_0223de48(self, 0, 0) != 0) {

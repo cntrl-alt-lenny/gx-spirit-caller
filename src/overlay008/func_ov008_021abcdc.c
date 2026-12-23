@@ -21,7 +21,7 @@ extern int func_0207e840();
 typedef struct { char pad[0xc]; int f_c; } state_0207e910_t;
 extern int func_0207e910(state_0207e910_t *, ...);
 extern int func_0207fd08(void *, ...);
-extern int func_0207fd28(void *, int);
+extern int NNS_G2dTickCellAnimation(void *, int);
 void func_ov008_021abcdc(void) {
     Palette pal = data_ov008_021b23b8;
     Entry *entry;
@@ -37,7 +37,7 @@ void func_ov008_021abcdc(void) {
         func_ov008_021ab484(0x6c, 0xac, 0, 1, 0, 2, 0x400, 0);
         if (data_ov008_021b2780.timer > 0) {
             Obj *obj = data_ov008_021b2780.anim;
-            func_0207fd28(obj, 0x1000);
+            NNS_G2dTickCellAnimation(obj, 0x1000);
             if (obj->active != 0) {
                 data_ov008_021b2780.timer++;
             } else {

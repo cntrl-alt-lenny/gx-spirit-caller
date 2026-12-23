@@ -1,4 +1,4 @@
-/* func_ov015_021b2cb8: family 46f91df6 sibling of ov010_021b2db8
+/* func_ov015_021b2cb8: family 46f91df6 sibling of ov010_021b2cb8
  * (same address, overlapping overlay). Identical shape; base helper is
  * Ov015_SelectVramBank.
  *

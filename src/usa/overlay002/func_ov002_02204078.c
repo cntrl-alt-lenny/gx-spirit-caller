@@ -1,6 +1,4 @@
-/* func_ov002_02204078: C-39 + XOR of two bitfields (gotcha 4 — bit0
- * extracted first, so it is the LEFT operand). Return
- * helper(bit0 ^ bit14, bit0, b1_5) != 0.
+/* func_ov002_02204078: Return helper(bit0 ^ bit14, bit0, b1_5) != 0.
  *
  *     push  {r3, lr}
  *     ldrh  r0, [r0, #0x2]

@@ -1,14 +1,5 @@
 /* __register_global_object: CodeWarrior dtor-chain registrar.
  *
- *     ldr r3, .L_020b4310          ; r3 = &g_dtor_head
- *     ldr ip, [r3, #0x0]            ; ip = *g_dtor_head = old head
- *     str ip, [r2, #0x0]            ; node->next = old_head
- *     str r1, [r2, #0x4]            ; node->dtor = dtor
- *     str r0, [r2, #0x8]            ; node->obj  = obj
- *     str r2, [r3, #0x0]            ; *g_dtor_head = node
- *     bx lr
- * .L_020b4310: .word data_021aa3a0
- *
  * 7 ARM instructions + 1 literal-pool word = 32 bytes = 0x20. ✓
  *
  * Called by every `__sinit_*` shell as the final step of static

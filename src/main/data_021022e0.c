@@ -1,11 +1,8 @@
 /* data_021022e0 (128 bytes = 32x 4-byte slots, 4-aligned):
  * function-pointer dispatch table for func_02084dc0's object handler
- * loop (src/main/func_02084dc0.s; GROUND TRUTH section of
- * docs/research/dossiers/02084dc0.md already names this table and its
- * `Handler_02084dc0` signature -- independently re-confirmed here
- * against real relocs.txt/symbols.txt, not taken on the dossier's
- * word). func_02084dc0 reads a tag byte, indexes
- * `data_021022e0[tag & 0x1f]` (32 slots) and calls it as
+ * loop (src/main/func_02084dc0.s; the table and its `Handler_02084dc0`
+ * signature are confirmed by relocs.txt/symbols.txt). func_02084dc0 reads a
+ * tag byte, indexes `data_021022e0[tag & 0x1f]` (32 slots) and calls it as
  * `(obj, tag & 0xe0)`. Real bytes: 14 populated pointer slots followed
  * by 18 all-zero slots. Consumer: src/main/func_02084dc0.s:12
  * (`ldr r6, _LIT0`, _LIT0 = data_021022e0); relocs.txt

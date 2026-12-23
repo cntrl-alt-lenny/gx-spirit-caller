@@ -1,0 +1,108 @@
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef struct {
+    void *task;
+    int f4, f8, fc;
+    short f10, f12;
+    u16 flags;
+    u16 f16;
+    u32 f18;
+    u32 a : 8, b : 8;
+    char pad[8];
+} Obj;
+extern int func_02011730(void);
+extern void *func_02006bf0(void *, int, int);
+extern int func_0201d428(Obj *);
+extern int func_0201e564(Obj *);
+extern void Task_Invoke(void *);
+extern int func_0208ce70(void);
+extern int func_0208ce5c(void);
+extern void func_0208d944(int);
+extern void func_0208c7e4(u32, u32, u32);
+extern void func_0208c7c8(u32);
+extern int func_0208e038(void);
+extern int func_0208df2c(void);
+extern int func_0208dfb8(void);
+extern int func_0208deac(void);
+extern void func_02094410(int, int, u32);
+extern void func_0208e2f4(u16 *, int, int);
+extern void func_ov002_022b7f8c(void *, int, int);
+extern char data_ov002_022cbde4[], data_ov002_022cbe04[];
+extern char data_ov002_022cbe24[], data_ov002_022cbe40[];
+extern char data_ov002_022d1a9c[];
+
+void func_ov002_022a3e34(void) {
+    Obj x, y;
+    void *a, *b;
+    u32 flags, bank;
+    if (func_02011730()) {
+        a = func_02006bf0(data_ov002_022cbde4, 4, 0);
+        b = func_02006bf0(data_ov002_022cbe04, 4, 0);
+    } else {
+        a = func_02006bf0(data_ov002_022cbe24, 4, 0);
+        b = func_02006bf0(data_ov002_022cbe40, 4, 0);
+    }
+    func_0208e2f4((volatile u16 *)0x04000050, 0x33, -16);
+    func_0208e2f4((volatile u16 *)0x04001050, 0x33, -16);
+    {
+        u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
+        *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits | 1) << 8);
+    }
+    func_0208ce70();
+    func_0208ce5c();
+    func_0208d944(0x60);
+    func_0208c7e4(1, 5, 1);
+    *(volatile u16 *)0x0400000c &= ~3;
+    *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & 0x43) | 0x4700;
+    func_02094410(0, func_0208e038(), 0x800);
+    *(volatile u16 *)0x0400000e &= ~3;
+    *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x4f04;
+    func_02094410(0, func_0208df2c(), 0x800);
+    func_0201d428(&x);
+    flags = x.flags;
+    flags = (flags & ~0xf) | 2;
+    x.task = a;
+    x.f8 = 0;
+    x.flags = flags;
+    x.fc = 0;
+    x.f10 = 0;
+    func_0201e564(&x);
+    func_0201d428(&x);
+    x.task = b;
+    x.flags = (x.flags & ~0xf) | 3;
+    x.f8 = 0;
+    x.fc = 0;
+    x.f10 = -1;
+    func_0201e564(&x);
+    func_0208c7c8(5);
+    *(volatile u16 *)0x0400100c &= ~3;
+    *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5e10;
+    func_02094410(0, func_0208dfb8(), 0x800);
+    *(volatile u16 *)0x0400100e &= ~3;
+    *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x5f18;
+    func_02094410(0, func_0208deac(), 0x800);
+    func_0201d428(&y);
+    flags = y.flags;
+    y.f8 = 0;
+    y.fc = 0;
+    y.flags = (flags & ~0xf) | 7;
+    flags = y.flags;
+    bank = y.f18;
+    y.f10 = 0x200;
+    y.flags = flags | 0x10;
+    y.f18 = (bank & ~0x1c000) | 0x1c000;
+    y.task = a;
+    func_0201e564(&y);
+    func_0201d428(&y);
+    y.flags = (y.flags & ~0xf) | 8;
+    y.task = b;
+    y.f8 = 0;
+    y.fc = 0;
+    y.flags |= 0x10;
+    y.f18 = (y.f18 & ~0x1c000) | 0x1c000;
+    y.f10 = 0x200;
+    func_0201e564(&y);
+    Task_Invoke(a);
+    Task_Invoke(b);
+    func_ov002_022b7f8c(data_ov002_022d1a9c, 0x1a, 0);
+}

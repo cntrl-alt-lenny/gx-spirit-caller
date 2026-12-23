@@ -10,7 +10,6 @@
  * matches the already-compiling consumer's own `extern int
  * data_020bec58[];` declaration exactly -- this retype removes a
  * pre-existing cross-TU type mismatch rather than introducing one.
- * See docs/research/data/cm-data-inference-4-2026-07-25.md.
  */
 
 const int data_020bec58[13] = {

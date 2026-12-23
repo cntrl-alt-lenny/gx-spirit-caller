@@ -9,11 +9,10 @@
  * alignment padding, both zero in the committed literal). The one real
  * dereference site (src/overlay011/func_ov011_021cdc68.s) reads offset 0
  * as unsigned (id/key), offsets 2 and 4 as SIGNED halfwords, each <<12
- * before use (fixed-point x/y). NOTE: naming docs (docs/research/map/
- * NAMES.md et al.) label func_0201ac60 "Card_GetNamePtr", contradicted
+ * before use (fixed-point x/y). NOTE: naming docs label func_0201ac60
+ * "Card_GetNamePtr", contradicted
  * by this access pattern (no byte-loop/draw/copy call) -- likely stale,
  * flagged for a human to revisit, not corrected here.
- * See docs/research/data/cm-data-inference-4-2026-07-25.md.
  */
 
 typedef struct {

@@ -2,8 +2,6 @@
  * but operating on an anim struct embedded at offset 0xa0 inside a
  * larger outer object, with a NULL-pointer check up front.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
- *
  *     stmdb sp!, {r4, lr}
  *     movs  r4, r0                   ; r4 = outer; flags = (r0 == 0?)
  *     ldmeqia sp!, {r4, pc}          ; early return if outer == NULL
@@ -31,13 +29,7 @@
  *
  * See func_0203c594.c for the shared template walkthrough.
  *
- * The large-offset accesses (0xa0+) use a struct typedef to force
- * mwcc's base-plus-offset codegen — the brief-006 literal-pool
- * folding workaround from ov015_021b3f80 applies here too, though
- * more indirectly because 0xa0 still fits in ARM's 12-bit immediate
- * range (0xfff) so both styles would in theory work. The typedef
- * form is cleaner and matches how the real source almost certainly
- * declared this field.
+ * The typedef form is cleaner and matches how the real source almost certainly declared this field.
  */
 
 extern int Div(int num, int denom);

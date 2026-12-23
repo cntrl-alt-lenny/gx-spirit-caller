@@ -1,5 +1,5 @@
 /* func_0202d454: format a card value via a lookup table, submit a command
- * record (0201e5b8 family, see ov006_core.h) built around it, and invoke
+ * record (0201e564 family, see ov006_core.h) built around it, and invoke
  * the resulting task. Sibling of func_0202d370 (same buf[0x48]/cmd shape). */
 extern short data_020be8f4[];
 extern char  data_020c6c48[];

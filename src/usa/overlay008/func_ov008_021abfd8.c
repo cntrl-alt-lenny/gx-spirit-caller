@@ -1,6 +1,5 @@
 #include "ov008_core.h"
 
-extern int func_020b377c(int a, int b);
 extern void func_ov008_021ab3a4(int, int, int, int, int, int, int, int);
 
 void func_ov008_021abfd8(int a0, int a1, int a2) {
@@ -12,7 +11,7 @@ void func_ov008_021abfd8(int a0, int a1, int a2) {
                 v = 0x6d;
             } else {
                 int scaled = (a0 << 6) - a0;
-                v = v + func_020b377c(scaled, a1);
+                v = v + scaled / a1;
                 if (v < 0x2e) {
                     v = 0x2e;
                 } else if (v > 0x6d) {

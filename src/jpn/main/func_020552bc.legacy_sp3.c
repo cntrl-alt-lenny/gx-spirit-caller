@@ -1,9 +1,9 @@
 extern char data_020ffaf8;
 extern char data_020ffb18;
 extern int        func_02093100(void);
-extern void       func_020a6c60(void *file, void *msg, int zero, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern long long  func_02092fc8(void);
-extern int        func_020b3714(int lo, int hi, unsigned int c, int d);
+extern int        _ll_udiv(int lo, int hi, unsigned int c, int d);
 
 int func_020552bc(void) {
     long long v;
@@ -14,5 +14,5 @@ int func_020552bc(void) {
 
     v = func_02092fc8();
     v <<= 6;
-    return func_020b3714((int)v, (int)(v >> 32), 0x82ea, 0);
+    return _ll_udiv((int)v, (int)(v >> 32), 0x82ea, 0);
 }

@@ -12,7 +12,7 @@
  * uncarved sibling symbol in this same overlay.
  *
  * Raw address-literal casts, not `extern char X; &X` (this project's
- * usual not-yet-carved-target idiom, docs/research/cluster-d-recipe.md)
+ * usual not-yet-carved-target idiom)
  * -- deliberately, matching the precedent set by data_ov012_021cc180
  * (cm-data-inference-6): an `&symbol` reference makes mwcc emit a real
  * relocation, which places the containing global in `.data` regardless

@@ -7,11 +7,11 @@ typedef struct {
 } S021ff400;
 
 extern int func_ov002_021ff1c8(S021ff400 *, int);
-extern int func_ov002_021ca1d8(int);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_0223f5dc(S021ff400 *);
 extern int func_ov002_02253600(int, unsigned short, int);
 
-int func_ov002_021ff310(S021ff400 *p) {
+int func_ov002_021ff310(S021ff400 *p, int unused1) {
     int xorbit;
     int callresult;
     xorbit = p->bit0 ^ p->bit14;

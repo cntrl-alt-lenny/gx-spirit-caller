@@ -1,4 +1,4 @@
-/* func_ov002_0220b0d4: brief 227 C-39 wave 2 — two-arg helper, ge-2 bool.
+/* func_ov002_0220b0d4: two-arg helper, ge-2 bool.
  *
  * Orig (0x24, 9 ARM insns):
  *
@@ -12,7 +12,7 @@
  *     movlt r0, #0
  *     pop   {r3, pc}
  *
- * Brief 222 C-39 bitfield recipe + ge-2 threshold bool (helper() >= 2).
+ * Bitfield recipe + ge-2 threshold bool (helper() >= 2).
  */
 
 struct F0220b0d4_F2 {

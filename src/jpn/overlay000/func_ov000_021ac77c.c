@@ -1,4 +1,3 @@
-
 extern void Fill32(unsigned int v, void *dst, unsigned int n);
 typedef struct 
 {

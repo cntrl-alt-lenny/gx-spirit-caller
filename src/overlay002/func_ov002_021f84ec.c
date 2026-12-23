@@ -8,9 +8,7 @@
  * — pass n as helper2's second arg so mwcc keeps n live in r1,
  * then `mov + cmp` peepholes into `movs`.
  *
- * See `func_ov002_021f4cd4.c` for the recipe rationale and
- * `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`
- * for the variant matrix.
+ * See `func_ov002_021f4cd4.c` for the recipe rationale.
  */
 
 struct Func021f84ecF2 {

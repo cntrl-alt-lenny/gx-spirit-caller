@@ -9,7 +9,6 @@
  * black-to-white RGB555 grayscale ramp. Matches the exact type/idiom of
  * the immediately-adjacent, already-shipped sibling data_020b4748
  * (const unsigned short[16]), confirmed consumed the identical way.
- * See docs/research/data/cm-data-inference-4-2026-07-25.md.
  */
 
 const unsigned short data_020b4728[16] = {

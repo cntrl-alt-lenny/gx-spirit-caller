@@ -1,8 +1,6 @@
 /* cm-restock-carve-4 Part 1, run 1/2: TU-composition carve of ov019's
  * 2-symbol, both-ends-4-aligned run at 0x021b5ba0-0x021b5bc8 (40 bytes),
- * screened PASS by docs/research/data/cm-restock-carve-4-2026-08-08.md
- * Part 1 (0x021b5ba0 start%4==0, 0x021b5bc8 end%4==0). Recipe:
- * docs/research/alignment-wall-tu-composition-recipe.md; style/precedent
+ * screened PASS (0x021b5ba0 start%4==0, 0x021b5bc8 end%4==0). Style/precedent
  * model: src/overlay016/data/data_ov016_021b9000.c (same "N adjacent
  * misaligned symbols really are one dsd-split record array" shape).
  *

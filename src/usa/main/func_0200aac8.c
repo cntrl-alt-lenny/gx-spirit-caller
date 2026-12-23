@@ -18,14 +18,14 @@
  *     bl    func_0200aa44          ; r0 still = 0x2f07
  *     mov   r0, #0x0
  *     ldmia sp!, {r3, pc}
- * .L_data: .word 0x02104bac
+ * .L_data: .word 0x02104acc
  * .L_mask: .word 0x00002f07
  *
  * 15 insns + 2 pool = 0x44 bytes. Shape-clone family of 3 (differ only
  * in the bl targets):
- *   main|0x0200aae4 → bl func_0200852c + bl func_0200aa44
- *   main|0x0200ab28 → bl func_020085c8 + bl func_0200aa44
- *   main|0x0200ab6c → bl func_0200886c + bl func_0200aa44
+ *   main|0x0200aac8 → bl func_0200852c + bl func_0200aa44
+ *   main|0x0200ab0c → bl func_020085c8 + bl func_0200aa44
+ *   main|0x0200ab50 → bl func_0200886c + bl func_0200aa44
  *
  * The clones share the constant 0x2f07 — mwcc loads it once into r0 for
  * the `tst` and reuses the same register as the helper2 argument.

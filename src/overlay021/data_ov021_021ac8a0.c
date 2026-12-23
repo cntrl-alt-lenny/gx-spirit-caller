@@ -1,7 +1,7 @@
 /* Cluster D-1 — data_ov021_021ac8a0 (320 bytes = 80 pointers). */
 
 extern char data_ov021_021ac27c;
-extern void func_ov008_021ac35c(void);
+extern char data_ov021_021ac35c;
 extern char data_ov021_021ac6dc;
 extern char data_ov021_021ac6fc;
 extern char data_ov021_021ac6a4;
@@ -19,7 +19,7 @@ extern char data_ov021_021abf94;
 extern char data_ov021_021ac678;
 extern char data_ov021_021ac75c;
 extern char data_ov021_021abecc;
-extern void func_ov020_021ac4fc(void);
+extern char data_ov021_021ac4fc;
 extern char data_ov021_021ac59c;
 extern char data_ov021_021ac5d8;
 extern char data_ov021_021ac2fc;
@@ -47,7 +47,7 @@ extern char data_ov021_021ac2ec;
 extern char data_ov021_021ac34c;
 extern char data_ov021_021ac29c;
 extern char data_ov021_021ac44c;
-extern void func_ov008_021ac2ac(void);
+extern char data_ov021_021ac2ac;
 extern char data_ov021_021ac68c;
 extern char data_ov021_021ac574;
 extern char data_ov021_021ac588;
@@ -58,7 +58,7 @@ extern char data_ov021_021ac49c;
 extern char data_ov021_021ac3bc;
 extern char data_ov021_021ac600;
 extern char data_ov021_021ac0e4;
-extern void func_ov000_021ac538(void);
+extern char data_ov021_021ac538;
 extern char data_ov021_021ac4ac;
 extern char data_ov021_021ac614;
 extern char data_ov021_021ac41c;
@@ -82,7 +82,7 @@ extern char data_ov021_021ac1e0;
 
 void *data_ov021_021ac8a0[80] = {
     &data_ov021_021ac27c,
-    (void *)func_ov008_021ac35c,
+    &data_ov021_021ac35c,
     &data_ov021_021ac6dc,
     &data_ov021_021ac6fc,
     &data_ov021_021ac6a4,
@@ -101,7 +101,7 @@ void *data_ov021_021ac8a0[80] = {
     &data_ov021_021ac75c,
     &data_ov021_021abecc,
     &data_ov021_021abeb8,
-    (void *)func_ov020_021ac4fc,
+    &data_ov021_021ac4fc,
     &data_ov021_021ac59c,
     &data_ov021_021ac5d8,
     &data_ov021_021ac2fc,
@@ -129,7 +129,7 @@ void *data_ov021_021ac8a0[80] = {
     &data_ov021_021ac34c,
     &data_ov021_021ac29c,
     &data_ov021_021ac44c,
-    (void *)func_ov008_021ac2ac,
+    &data_ov021_021ac2ac,
     &data_ov021_021ac68c,
     &data_ov021_021ac574,
     &data_ov021_021ac588,
@@ -140,7 +140,7 @@ void *data_ov021_021ac8a0[80] = {
     &data_ov021_021ac3bc,
     &data_ov021_021ac600,
     &data_ov021_021ac0e4,
-    (void *)func_ov000_021ac538,
+    &data_ov021_021ac538,
     &data_ov021_021ac4ac,
     &data_ov021_021ac614,
     &data_ov021_021ac41c,

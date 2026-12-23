@@ -34,8 +34,6 @@
  * The natural recipe IS the C-39d (multi-call re-read) idiom +
  * built-in `||` short-circuit handling. mwcc 2.0/sp1p5 lowers the
  * `||` to `bne / beq` early-exits perfectly.
- *
- * See `docs/research/brief-235-c39e-c40-broader-and-232-deferred.md`.
  */
 
 struct Func02295284F2 {

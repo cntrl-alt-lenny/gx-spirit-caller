@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020062b0 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     straight-line init calls + volatile u16 read-discard then store (IME)
- *   risk:       Dead volatile ldrh at 0x4000208 may not emit unless typed volatile; arg order.
- *   confidence: med
- */
 /* func_020062b0: init sequence. func_020906cc(1, func_02006508) installs a
  * callback, then two func_0209053c calls, func_0208c8ec(1), then a volatile
  * read of IME (0x4000208, result discarded) followed by writing 1, then

@@ -1,10 +1,7 @@
-/* func_020a5a50: copy a0's mode byte into a1dst, then dispatch on it.
- * Routed via .legacy.c: no r3-spill, Style A 2-step epilogue
- * (push {r4,r5,r6,lr}; ... ldmia sp!,{r4,r5,r6,lr}; bx lr, incl.
- * predicated early returns). Cases 7/8/9 share a common "return r4" tail;
- * default returns 0 directly (does not go through the shared tail).
- * Check order (7,8,9) already matches body layout order -- no C-44
- * reordering needed here.
+/* func_020a5a50: copy a0's mode byte into a1dst, then dispatch on it. Routed via .legacy.c: no
+ * r3-spill, Style A 2-step epilogue (push {r4,r5,r6,lr}; ... ldmia sp!,{r4,r5,r6,lr}; bx lr, incl.
+ * predicated early returns). Cases 7/8/9 share a common "return r4" tail; default returns 0 directly
+ * (does not go through the shared tail).
  */
 
 typedef struct {

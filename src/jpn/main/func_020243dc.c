@@ -1,65 +1,92 @@
-/* func_020243dc -- C-34 re-audit (cm-parked-reaudit-2 batch A).
- * Literal-address-cast lever: orig has 2 distinct pool slots for
- * data_0219a80c. The symbol-form reference is a persistent pointer
- * (Fill32 dst at offset 0, later offset-0x4 read + offset-0x0 write);
- * the literal-form reference is a SHORT-LIVED pointer used immediately
- * (offset-0x4 write, offset-0x0 read, both right after the Fill32 call,
- * no loop/gap in between) -- assigned to a local pointer variable once,
- * not re-cast inline, so the nonzero-offset access doesn't fold into the
- * literal itself.
+/* func_020243dc..func_02024520: pool manager over data_0219a80c.
+ *
+ * These functions share a file because the pool header is defined here, with
+ * an initialiser. mwcc 2.0 then reads its fields through the section (.bss+0)
+ * and forms its address through the symbol, so each function holds two pool
+ * words for one address. An extern or tentative declaration merges them.
+ *
+ * SPLIT OBJECT: the real object is 0x38 bytes, 0x0219a80c-0x0219a844: this
+ * header, the record at +8 (data_0219a814), three pairs of shorts at +0x28
+ * (data_0219a834) and a counter at +0x34. So the clear of 0x38 bytes and the
+ * write at +0x34 below reach past `Pool`, into the two units that follow it.
+ * These functions also match with the whole object defined here, but
+ * func_02026f24 then has to name it as data_0219a80c+0x28, and the reference
+ * check rejects that against the original's data_0219a834.
  */
-
+typedef struct { int active; char rest[0x168]; } Entry;
+typedef struct { Entry *entries; int count; } Pool;
+extern void Fill32(int value, void *dest, unsigned int size);
+extern void *Task_PostLocked(int size, int align, int flags);
+extern void Task_InvokeLocked(void *p);
+typedef struct { int w[3]; } Blob020be754;
 typedef struct {
-    int field0; /* +0x0 */
-    int field4; /* +0x4 */
-} Overlay0219a8ec;
-
-typedef struct {
-    int w0, w1, w2; /* 12-byte raw copy source, fields unused by this fn */
-} Blob020be754;
-
-typedef struct {
-    unsigned char  byte0;  /* +0x0 */
-    char           _pad1[3];
-    unsigned short half4;  /* +0x4 */
-    unsigned short half6;  /* +0x6 */
-    char           _pad7[0x1c - 0x8];
-    int            word1c; /* +0x1c */
-} Overlay0219a8f4;
-
-extern Overlay0219a8ec data_0219a80c;
-extern Blob020be754    data_020be660;
-extern Overlay0219a8f4 data_0219a814;
-
-extern void Fill32(unsigned int value, void *dst, unsigned int size);
-extern int  Task_PostLocked(int a0, int a1, int a2);
+    unsigned char byte0;
+    char pad1[3];
+    unsigned short half4;
+    unsigned short half6;
+    char pad8[0x14];
+    int word1c;
+} Work0219a8f4;
+extern Blob020be754 data_020be660;
+extern Work0219a8f4 data_0219a814;
 extern void func_02026f24(void *a0, int a1, int a2, int a3);
+extern int func_02024594(Entry *o);
+Pool data_0219a80c = {0};
 
-int func_020243dc(int param)
+int func_020243dc(int count)
 {
-    Blob020be754 localbuf;
-    Overlay0219a8ec *p_sym = &data_0219a80c;
-    Overlay0219a8ec *p_literal = (Overlay0219a8ec *)0x0219a8ec;
-    Overlay0219a8f4 *p_f4;
+    Blob020be754 blob;
+    Pool *pool = &data_0219a80c;
+    Work0219a8f4 *work;
 
-    localbuf = data_020be660;
-
-    p_f4 = &data_0219a814;
-    Fill32(0, p_sym, 0x38);
-
-    p_literal->field4 = param;
-    if (p_literal->field0 == 0) {
-        int size = p_sym->field4 * 0x16c;
-        int handle = Task_PostLocked(size, 4, 0);
-        p_sym->field0 = handle;
-        Fill32(0, (void *)handle, size);
+    blob = data_020be660;
+    work = &data_0219a814;
+    Fill32(0, pool, 0x38);   /* the whole split object */
+    pool->count = count;
+    if (pool->entries == 0) {
+        int size = pool->count * sizeof(Entry);
+        pool->entries = Task_PostLocked(size, 4, 0);
+        Fill32(0, pool->entries, size);
     }
-
-    p_f4->byte0 = 5;
-    p_f4->half4 = 0x80;
-    p_f4->half6 = 0x80;
-    p_f4->word1c = 0;
-    func_02026f24(&localbuf, 0, 0x80, 5);
-
+    work->byte0 = 5;
+    work->half4 = 0x80;
+    work->half6 = 0x80;
+    work->word1c = 0;
+    func_02026f24(&blob, 0, 0x80, 5);
     return 1;
+}
+
+int func_02024494(void)
+{
+    Pool *pool = &data_0219a80c;
+    int i;
+    for (i = 0; i < pool->count; i++) {
+        if (pool->entries[i].active != 0) func_02024594(&pool->entries[i]);
+    }
+    if (pool->entries != 0) {
+        Task_InvokeLocked(pool->entries);
+        pool->entries = 0;
+    }
+    return 1;
+}
+
+int func_02024508(void)
+{
+    *(unsigned short *)((char *)&data_0219a80c + 0x34) = 0;   /* the counter */
+    return 1;
+}
+
+Entry *func_02024520(int value)
+{
+    Pool *pool = &data_0219a80c;
+    Entry *slot;
+    int i;
+    for (i = 0; i < pool->count; i++) {
+        if (pool->entries[i].active == 0) break;
+    }
+    if (i >= pool->count) return 0;
+    slot = &pool->entries[i];
+    Fill32(0, slot, sizeof(Entry));
+    slot->active = value;
+    return slot;
 }

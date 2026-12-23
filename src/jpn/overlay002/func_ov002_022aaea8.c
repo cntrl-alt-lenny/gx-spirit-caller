@@ -1,5 +1,5 @@
 /* func_ov002_022aaea8: if (arg1==0 || obj->f4==arg1) return; obj->f4=arg1;
- * task = func_02006bf0(&data_022cc4b4, 4, 0); base = func_0201d6bc(task);
+ * task = func_02006bf0(&data_022cc3dc, 4, 0); base = func_0201d6bc(task);
  * func_0208f838(base + (arg1-1)<<8, 0x2040, 0x100); Task_Invoke(task);
  *
  * The `arg1==0 || f4==arg1` short-circuit is the movs/ldrne/cmpne/ldmeqia

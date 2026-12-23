@@ -1,7 +1,6 @@
-/* func_ov002_02201950: brief 228 C-39 wave 3 — helper(bit0, self->f0, 0); bool tail.
+/* func_ov002_02201950: helper(bit0, self->f0, 0); bool tail.
  *
- * Variant V5, size 0x2c. Brief 227's bool-from-helper
- * recipe + arg variant. See `docs/research/brief-228-c39-wave3-sub-shapes.md`.
+ * Variant V5, size 0x2c.
  */
 
 struct F02201a40_F2 {
@@ -18,6 +17,6 @@ struct F02201a40_Self {
 
 extern int func_ov002_02253600(unsigned int bit0, unsigned int f0, unsigned int zero);
 
-int func_ov002_02201950(struct F02201a40_Self *self) {
+int func_ov002_02201950(struct F02201a40_Self *self, int unused1) {
     return func_ov002_02253600(self->f2.bit0, self->f0, 0) >= 5;
 }

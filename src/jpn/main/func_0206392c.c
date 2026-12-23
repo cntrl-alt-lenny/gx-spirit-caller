@@ -1,6 +1,4 @@
-/* func_0206392c: C-42 — null-check + struct field write + helper.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   ldr r0, [r4, #144]; cmp r0, #0; popne
  *   mov r0, #1; str r0, [r4, #144]
  *   bl func_020552bc

@@ -1,4 +1,4 @@
-/* func_ov019_021b4460: stop the two render tasks in data_b6834. For each live
+/* func_ov019_021b4460: stop the two render tasks in data_b6734. For each live
  * handle, quiesce the engine (func_0208f370), retarget the job (func_0208f2fc
  * at handle+0x28), resume (func_0208f2a4), run it locked once, and clear the
  * slot. The first slot retargets with (0x200,0x200), the second with (0,0x200).

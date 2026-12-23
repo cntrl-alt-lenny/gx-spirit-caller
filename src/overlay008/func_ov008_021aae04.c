@@ -1,7 +1,7 @@
 extern void func_ov008_021b219c(void);
 extern void func_ov008_021ab120(int *);
 extern void func_0202c1ac(void), func_0202af40(void), func_0202c3c8(void);
-extern void func_02009758(int), func_02009dec(void), func_02009e9c(void);
+extern void PlayerTitle_Unlock(int), func_02009dec(void), func_02009e9c(void);
 extern void func_0208e2f4(unsigned short *, int, int);
 extern void func_0208c884(unsigned short *, int);
 extern void func_02001ba4(void), func_02006918(void);
@@ -45,10 +45,10 @@ int func_ov008_021aae04(void) {
     }
     if (all && data_ov008_021b2780.flag) {
         data_0210674c.count++;
-        if (data_0210674c.count >= 10) func_02009758(0);
+        if (data_0210674c.count >= 10) PlayerTitle_Unlock(0);
         func_02009dec(); func_02009e9c();
     }
-    if (total >= 13) func_02009758(1);
+    if (total >= 13) PlayerTitle_Unlock(1);
     func_0208e2f4((unsigned short *)0x04001050, 0, 0);
     *(volatile unsigned short *)0x0400104a &= ~0x3f00;
     *(volatile unsigned short *)0x0400104a &= ~0x3f;

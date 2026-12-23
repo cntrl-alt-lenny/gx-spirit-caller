@@ -1,15 +1,15 @@
-; func_ov020_021ab8f0 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_AddPageButton — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adf80
-        .extern data_ov020_021adfc8
-        .extern func_0207e550
-        .extern func_ov020_021aa810
-        .global func_ov020_021ab8f0
+        .extern gOv020_Allocator
+        .extern gOv020_Quiz
+        .extern NNS_G2dGetCellDataByIdx
+        .extern Ov020_AddCellSprites
+        .global Ov020_AddPageButton
         .arm
-func_ov020_021ab8f0:
+Ov020_AddPageButton:
     stmdb sp!, {r3, r4, r5, lr}
     sub sp, sp, #0x10
     ldr r2, _LIT0
@@ -29,7 +29,7 @@ func_ov020_021ab8f0:
     mov r1, r1, lsr #0x10
     str r3, [sp, #0x8]
     str r2, [sp, #0xc]
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     mov ip, #0x0
     mov r2, r0
     mov r1, r4
@@ -38,8 +38,8 @@ func_ov020_021ab8f0:
     str ip, [sp]
     sub r4, ip, #0x1
     str r4, [sp, #0x4]
-    bl func_ov020_021aa810
+    bl Ov020_AddCellSprites
     add sp, sp, #0x10
     ldmia sp!, {r3, r4, r5, pc}
-_LIT0: .word data_ov020_021adf80
-_LIT1: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Allocator
+_LIT1: .word gOv020_Quiz

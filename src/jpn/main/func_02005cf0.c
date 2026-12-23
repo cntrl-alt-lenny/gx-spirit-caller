@@ -1,5 +1,4 @@
-/* func_02005cf0: 3-way switch + 3-arg tail-call. Same shape as wave-21's
- * func_02005c44 but with 2 fixed-arg constants (0xc0, 0x400).
+/* func_02005cf0: 3-way switch + 3-arg tail-call.
  *
  *     cmp r0, #0x1   ; beq .L_case1
  *     cmp r0, #0x2   ; beq .L_case2

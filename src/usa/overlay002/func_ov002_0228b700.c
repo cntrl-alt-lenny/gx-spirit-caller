@@ -1,6 +1,4 @@
-/* func_ov002_0228b700: C-39b null-check + helper-check + tail-call.
- *
- * Orig (56 B):
+/* Orig (56 B):
  *   stmdb sp!, {r3, r4, r5, lr}
  *   movs  r4, r1                     ; r4 = arg1, set flags
  *   mov   r5, r0                     ; r5 = self

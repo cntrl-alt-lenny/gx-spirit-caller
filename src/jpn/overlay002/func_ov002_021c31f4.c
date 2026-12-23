@@ -1,4 +1,4 @@
-/* func_ov002_021c31f4: for player (self&1), if the cf180 counter is
+/* func_ov002_021c31f4: for player (self&1), if the cf0a0 counter is
  * positive, walk the row+0x418 packed 13-bit-id array (bound at
  * row+0x14, reloaded each iteration), invoking the callback with each
  * id, counting nonzero results. */

@@ -5,10 +5,10 @@
         .text
         .extern data_02186978
         .extern func_0208e2f4
-        .extern func_020b2c38
-        .extern func_020b3074
-        .extern func_020b30a8
-        .extern func_020b30f0
+        .extern _fdiv
+        .extern _ffix
+        .extern _fflt
+        .extern _fmul
         .global func_0200ac44
         .arm
 func_0200ac44:
@@ -30,22 +30,22 @@ func_0200ac44:
     str r1, [r4]
     b .L_88
 .L_44:
-    bl func_020b30a8
+    bl _fflt
     mov r5, r0
     mov r0, r6
-    bl func_020b30a8
+    bl _fflt
     mov r1, r0
     mov r0, r5
-    bl func_020b2c38
+    bl _fdiv
     ldrsh r6, [r4, #0x8]
     ldrsh r1, [r4, #0xa]
     mov r5, r0
     sub r0, r1, r6
-    bl func_020b30a8
+    bl _fflt
     mov r1, r0
     mov r0, r5
-    bl func_020b30f0
-    bl func_020b3074
+    bl _fmul
+    bl _ffix
     add r0, r6, r0
 .L_88:
     str r0, [r4, #0x4]

@@ -1,4 +1,4 @@
-/* func_ov002_021f6288: brief 236 — interleaved 2-bitfield, helper(bit0, fld5); return 1.
+/* func_ov002_021f6288: interleaved 2-bitfield, helper(bit0, fld5); return 1.
  */
 
 struct F021f6378_F2 {

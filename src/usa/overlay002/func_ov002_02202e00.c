@@ -1,7 +1,7 @@
 /* func_ov002_02202e00: guard on self's 2-bit field (bits12-13 of +2) == 2;
  * call func_ov002_021b939c(self->+0x14 >> 3), decompose the result into
  * byte0 (low byte), byte1 (bits8-15 of the low u16) and hi (upper u16).
- * byte1 must be 0xf; then look up cf8f4[bit0(byte0)*0x868 + hi*2] and
+ * byte1 must be 0xf; then look up cf814[bit0(byte0)*0x868 + hi*2] and
  * check its low byte against 0x40. */
 #include "ov002_core.h"
 

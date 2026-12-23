@@ -19,10 +19,10 @@
  *     165-174, result fed to _s32_div_f alongside 0x28000), THEN
  *     loops ip=0..12 reading `*(short*)(recordBase + ip*2)` (line
  *     175-203, .L_244), comparing each to -1 (mvn r5,#0) and calling
- *     func_0207e638 when not -1.
+ *     NNS_G2dGetCellDataByIdx when not -1.
  *   - src/overlay022/func_ov022_021aaa34.s (relocs.txt:93): loops
  *     r9=0..12 reading `*(short*)(recordBase + r9*2)` (line 91-110,
- *     .L_3c4), same -1 sentinel compare, feeding func_0207e638.
+ *     .L_3c4), same -1 sentinel compare, feeding NNS_G2dGetCellDataByIdx.
  *   - src/overlay022/func_ov022_021aabe8.s (relocs.txt:104-105): reads
  *     `*(short*)(&data_ov022_021ab8fe + selector*28)` into r1 (line
  *     103-113) and uses it AS A LOOP BOUND (`cmp r0,r1; blt`); loops

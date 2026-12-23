@@ -1186,7 +1186,7 @@ src/main/func_0200974c.c:
 
 
 
-src/main/func_02009758.c:
+src/main/PlayerTitle_Unlock.c:
     complete
     .text start:0x02009758 end:0x020097a4
 
@@ -13670,7 +13670,7 @@ src/main/func_0207e370.c:
     complete
     .text start:0x0207e370 end:0x0207e3bc
 
-src/main/func_0207e3bc.c:
+src/main/NNS_G2dGetAnimSequenceByIdx.c:
     complete
     .text start:0x0207e3bc end:0x0207e3d4
 
@@ -13695,7 +13695,7 @@ src/main/func_0207e594.legacy_sp3.c:
     complete
     .text start:0x0207e594 end:0x0207e638
 
-src/main/func_0207e638.legacy.c:
+src/main/NNS_G2dGetCellDataByIdx.legacy.c:
     complete
     .text start:0x0207e638 end:0x0207e664
 src/main/func_0207e664.legacy_sp3.c:
@@ -13836,7 +13836,7 @@ src/main/func_0207f850.c:
 
 
 
-src/main/func_0207f85c.c:
+src/main/NNS_G2dInitImagePaletteProxy.c:
     complete
     .text start:0x0207f85c end:0x0207f87c
 
@@ -13857,7 +13857,7 @@ src/main/func_0207f87c.c:
 
 
 
-src/main/func_0207f884.c:
+src/main/NNS_G2dInitImageProxy.c:
     complete
     .text start:0x0207f884 end:0x0207f8a0
 
@@ -13881,10 +13881,10 @@ src/main/func_0207f914.legacy.c:
     complete
     .text start:0x0207f914 end:0x0207f934
 
-src/main/func_0207f934.legacy_sp3.c:
+src/main/NNS_G2dMakeCellToOams.legacy_sp3.c:
     complete
     .text start:0x0207f934 end:0x0207fce0
-src/main/func_0207fce0.c:
+src/main/NNS_G2dSetCellAnimationSpeed.c:
     complete
     .text start:0x0207fce0 end:0x0207fce8
 
@@ -13909,7 +13909,7 @@ src/main/func_0207fd08.c:
     complete
     .text start:0x0207fd08 end:0x0207fd28
 
-src/main/func_0207fd28.c:
+src/main/NNS_G2dTickCellAnimation.c:
     complete
     .text start:0x0207fd28 end:0x0207fd48
 
@@ -13917,7 +13917,7 @@ src/main/func_0207fd48.c:
     complete
     .text start:0x0207fd48 end:0x0207fd60
 
-src/main/func_0207fd60.legacy_sp3.c:
+src/main/NNS_G2dInitCellAnimation.legacy_sp3.c:
     complete
     .text start:0x0207fd60 end:0x0207fda4
 
@@ -18811,7 +18811,7 @@ src/main/Strlen.c:
     complete
     .text start:0x020a6a00 end:0x020a6a28
 
-src/main/func_020a6a28.legacy.c:
+src/main/STD_SearchString.legacy.c:
     complete
     .text start:0x020a6a28 end:0x020a6a94
 
@@ -18819,7 +18819,7 @@ src/main/func_020a6a94.legacy.c:
     complete
     .text start:0x020a6a94 end:0x020a6afc
 
-src/main/func_020a6afc.legacy.c:
+src/main/STD_CopyString.legacy.c:
     complete
     .text start:0x020a6afc end:0x020a6b30
 

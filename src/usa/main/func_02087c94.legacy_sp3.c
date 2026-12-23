@@ -6,8 +6,6 @@
  *     ldrb r0, [r0, #0x3c]
  *     bl func_0209503c(p[60])
  *     add sp, sp, #4; ldmfd sp!, {pc}
- *
- * Brief 242 sub-shape 4 sibling — .legacy_sp3.c routing tier.
  */
 extern void func_0209503c(unsigned char x);
 

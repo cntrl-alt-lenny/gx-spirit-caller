@@ -1,8 +1,8 @@
-/* func_0209bb70: sibling of func_0209bba4 (same data_021a8358 struct
+/* func_0209bb70: sibling of func_0209bab0 (same data_021a8358 struct
  * shape: one-shot init guard on f_0; if already set, return 1;
  * otherwise mark it, populate remaining fields from the args, run
  * a helper, translate its result to 0/3). See
- * func_0209bba4.legacy.c and func_0209bc20.legacy.c (which calls
+ * func_0209bab0.legacy.c and func_0209bb2c.legacy.c (which calls
  * this function with a real callback arg) for the sibling shapes
  * this is drawn from. */
 

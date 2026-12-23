@@ -1,13 +1,4 @@
-/* func_020a3540: returns 1 iff `data_021a9818.p->byte_50d == 1`.
- *
- *     ldr r0, .L_020a3650
- *     ldr r0, [r0, #0x0]
- *     ldrb r0, [r0, #0x50d]
- *     cmp r0, #0x1
- *     moveq r0, #0x1
- *     movne r0, #0x0
- *     bx  lr
- */
+/* func_020a3540: returns 1 iff `data_021a9818.p->byte_50d == 1`. */
 
 extern unsigned char *data_021a9818;
 

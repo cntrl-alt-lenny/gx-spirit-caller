@@ -1,14 +1,14 @@
-; func_ov002_022ad49c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _ZN6Slider4drawEv — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_ov002_022d0eb8
         .extern func_0207ef74
-        .extern func_020b377c
-        .global func_ov002_022ad49c
+        .extern _s32_div_f
+        .global _ZN6Slider4drawEv
         .arm
-func_ov002_022ad49c:
+_ZN6Slider4drawEv:
     stmdb sp!, {r4, lr}
     sub sp, sp, #0x8
     mov r4, r0
@@ -35,7 +35,7 @@ func_ov002_022ad49c:
     sub r1, r3, ip
     add r0, r1, r1, lsr #0x1f
     add r0, r2, r0, asr #0x1
-    bl func_020b377c
+    bl _s32_div_f
 .L_c58:
     ldr r3, [r4, #0x4]
     ldr r2, [r4, #0x2c]

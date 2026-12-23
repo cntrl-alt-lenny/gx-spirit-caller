@@ -19,7 +19,7 @@
  *     bx    lr
  *  .L_020916fc: .word data_021a63bc
  *
- * **C-9 coercion (codegen-walls.md):** declare `prev`
+ * **C-9 coercion:** declare `prev`
  * UNINITIALISED. With `prev = 0;` mwcc 1.2/sp2p3 inserts a
  * spurious `mov r4, #0` (4 bytes over). The uninitialised form
  * relies on -w off to silence the warning.

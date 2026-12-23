@@ -1,4 +1,4 @@
-/* Cluster B wave 3 brief 149 — pointer slot (brief 148 recipe). */
+/* Pointer slot. */
 
 extern char data_0210135c;
 

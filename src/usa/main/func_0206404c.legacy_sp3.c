@@ -3,7 +3,7 @@ extern void func_020610dc();
 extern int func_02062c88(void *self, void *buf1, void *buf2);
 extern int func_02064364();
 
-int func_0206404c(char *self, int unused1, int param2) {
+int func_0206404c(char *self, void *unused1, int param2) {
     char buf1[0x20];
     char buf2[0x20];
     int state;

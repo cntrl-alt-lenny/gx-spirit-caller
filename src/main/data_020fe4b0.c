@@ -6,8 +6,7 @@
  * this address, and independently cross-matched against a real file
  * already present in the extracted ROM filesystem:
  * extract/eur/files/sound/sound_data.sdat. Carved from a previously-
- * unclaimed delinks.txt gap. See docs/queue/claude-scaffolder.md
- * (cm-data-inference-5).
+ * unclaimed delinks.txt gap.
  */
 
 char data_020fe4b0[16] = "sound_data.sdat";

@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_021c6a58 (ov006, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     Paired MMIO RMW in exact store order; reload reg after each strh.
- *   risk:       4 RMW halfword stores to +0/+2 must keep the orig ldrh/strh interleave; mwcc may CSE the two reg[0] reads or reorder reg[0]/reg[1]. reshape-able (separate reads per RMW, keep store order).
- *   confidence: med
- */
 /* func_ov006_021c6a58 (ov006, D) - enable/disable handler with paired MMIO
  * RMW (store-order sensitive). On enable (arg1!=0): configure regs +0/+2 at
  * 0x0400000c, lazy-alloc, arm. On disable: free if live. Returns 1. */

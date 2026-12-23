@@ -1,7 +1,7 @@
 /* func_ov006_021b377c: per-state "enter" (long) — kick the per-state full-init
  * (arg 1), seed the first subobject with (mode 2, 0), then run the seven fixed
  * per-subobject setup calls and advance the state word to 4. Returns 1. 0x80
- * enter family, sibling of 021b3e20 / 021b4db8 (ov006_core.h). */
+ * enter family, sibling of 021b3d20 / 021b4cb8 (ov006_core.h). */
 extern void func_ov006_021b349c(int);
 extern void func_ov006_021b9df8(void *, int, int);
 extern void func_ov006_021c1450(void *);

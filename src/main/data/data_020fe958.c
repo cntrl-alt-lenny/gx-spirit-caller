@@ -4,9 +4,8 @@
  * kept as a raw byte array, not a quoted literal, for exact byte fidelity).
  * Sibling of data_020fe904.c (POST variant); the two are byte-adjacent in
  * ROM (0x020fe904 + 84 == 0x020fe958) but remain separate linker symbols.
- * Consumer: func_020417e8 (main, 196B; not yet landed as matched C -- see
- * docs/research/dossiers/020417e8.md / docs/research/c-match-prep/020417e8.c,
- * ground truth lists `_LIT2: data_020fe958` in the real literal pool).
+ * Consumer: func_020417e8 (main, 196B; `_LIT2` in its literal pool is
+ * data_020fe958).
  * Selected as the `else` branch of the same sign-string select as
  * data_020fe904: `sign = data_020fe958;` when `*(int*)(self+0x1008) != 0`.
  * relocs.txt: `from:0x020418a8 kind:load to:0x020fe958 module:main`

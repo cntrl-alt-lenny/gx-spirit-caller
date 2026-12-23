@@ -1,4 +1,4 @@
-/* func_ov017_021b7478: sibling of 021b73a8/7490 for sub-window C — skip if the
+/* func_ov017_021b7478: sibling of 021b72a8/7490 for sub-window C — skip if the
  * row count (self->+0x1d0) is 0; otherwise lay out the four cells with glyph
  * base count+0x4b (fonts 8470..84b8), fields at +0x170/+0x1c4, char-base
  * 0x16000, render-prio 0x800, handle at data_877c[8].

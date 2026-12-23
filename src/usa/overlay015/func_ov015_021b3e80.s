@@ -6,7 +6,7 @@
         .extern data_ov015_021b5d08
         .extern data_ov015_021b5d24
         .extern func_020371b8
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov005_021ac8c0
         .extern func_ov015_021b3420
         .global func_ov015_021b3e80
@@ -26,7 +26,7 @@ func_ov015_021b3e80:
     ldrsh r0, [r7, #0x2]
     mov r1, r5
     sub r0, r0, #0x24
-    bl func_020b377c
+    bl _s32_div_f
     mov r1, r0
 .L_40:
     ldr r0, [r4]

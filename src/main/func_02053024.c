@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02053024 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     12-byte ldmia/stmia struct copy to self+0x10; store self->f1c=val between copy and call (store-order); 0x400 stack buf; orr flag set last
- *   risk:       `str ip,[r4,#0x1c]` is scheduled after the stmia but before bl func_020a67cc; if mwcc sinks the f1c store past the call, order diverges. reshape-able (place `self->f1c=val;` immediately after the struct copy, before any call)
- *   confidence: med
- */
 /* func_02053024: copy header, init 0x400 crc buffer, store result + set flag.
  * r0=self, r1=src, r2=val. _LIT0 = 0xedb88320 (CRC32 reversed poly).
  */

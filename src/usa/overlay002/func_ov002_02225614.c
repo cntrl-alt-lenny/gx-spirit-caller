@@ -1,5 +1,5 @@
-/* func_ov002_02225614: if self's kind==0x16, pick a cd42c row by
- * whether self's low-9-bit id at +0x14 matches cd3f4.f_38, resolve via
+/* func_ov002_02225614: if self's kind==0x16, pick a cd34c row by
+ * whether self's low-9-bit id at +0x14 matches cd314.f_38, resolve via
  * func_ov002_021b939c, split into bytes, gate byte1<=4, then dispatch
  * func_ov002_021de3c0(self, byte0, byte1). */
 struct Ov002SelfBitKind {

@@ -1,6 +1,4 @@
-/* func_ov002_02206364: C-39b — helper-reuse via callee-saved + cross-call compare.
- *
- * Orig shape (60 B, 15 ARM insns):
+/* Orig shape (60 B, 15 ARM insns):
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0                    ; r5 = self (held across helpers)
@@ -18,16 +16,12 @@
  *     movlt r0, #0
  *     pop   {r3, r4, r5, pc}
  *
- * Brief 226 C-39b variant — n is preserved ACROSS a second call and
- * compared with its return. Because helper2 is called between n's
- * definition and use, mwcc must save n in a callee-saved register
- * (r4); self is also saved in r5 for the same reason. The trailing
- * `return n >= helper2(self)` lowers to `cmp r4, r0; movge #1; movlt
- * #0` — mwcc's standard idiom for "return bool from comparison."
+ * Because helper2 is called between n's definition and use, mwcc must save n in a callee-saved
+ * register (r4); self is also saved in r5 for the same reason. The trailing `return n >=
+ * helper2(self)` lowers to `cmp r4, r0; movge #1; movlt #0` — mwcc's standard idiom for "return bool
+ * from comparison."
  *
- * Recipe: `int n = helper1(args); return n >= helper2(self);`.
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
+ * `int n = helper1(args); return n >= helper2(self);`.
  */
 
 struct Func02206454F2 {

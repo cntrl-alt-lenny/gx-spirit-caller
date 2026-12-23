@@ -1,17 +1,14 @@
 /* data_ov016_021b9374 (0x021b9374-0x021b939c, 40 bytes total): TU-composition
- * carve of 2 adjacent 2-byte-misaligned records, per
- * docs/research/alignment-wall-tu-composition-recipe.md. Screened PASS in
- * docs/research/data/cm-restock-carve-4-2026-08-08.md Part 1 (both-ends
+ * carve of 2 adjacent 2-byte-misaligned records. Screened PASS (both-ends
  * check: start%4==0, end%4==0). Unlike the data_ov016_021b9184 run (sibling
  * file in this directory), these two symbols are NOT elements of one shared
  * array -- they are independently-addressed, differently-sized records that
  * merely happen to be adjacent and both satisfy the both-ends-4-aligned
  * composition precondition. Already noted as a pre-existing "2 HitRect
- * records, confirmed SHARED between 021b6350 and 021b6688" pair in
- * docs/research/retriage/Ov011Ov016Ov010Ov005RetriageR9.md:294-295 (that
- * doc's "HitRect" is informal/generic -- the real field evidence below
+ * records, confirmed SHARED between 021b6350 and 021b6688" pair (that
+ * "HitRect" is informal/generic -- the real field evidence below
  * shows the true shape is this address neighborhood's own 10-byte
- * Ov016TouchCellSm, not literally docs/research/types/HitRect.md's 12-byte
+ * Ov016TouchCellSm, not the 12-byte
  * x/y/w/h/pad[4]/attr type, which belongs to ov014).
  *
  * Why composition is required: data_ov016_021b9374 is a 10-byte .data
@@ -27,8 +24,7 @@
  * (data_ov016_021b939c immediately follows -- ov016_core.h documents it as
  * the unrelated "number-format glyph table (OS_SPrintf)"; out of scope.)
  *
- * Consumers (2, per docs/research/data/cm-data-restock-census-2026-08-03.md
- * readers column for both symbols -- matches exactly):
+ * Consumers (2, which matches an independent census):
  *  - src/overlay016/func_ov016_021b6350.s (whole-function .s, unmatched):
  *    loads data_ov016_021b9374 into r6 (_LIT2, relocs.txt:546,
  *    from:0x021b6674) -> `bl func_ov016_021b287c` (hit-test) -> `mov

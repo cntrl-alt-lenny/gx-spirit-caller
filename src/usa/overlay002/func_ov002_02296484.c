@@ -1,7 +1,6 @@
-/* func_ov002_02296484: brief 228 C-39 wave 3 — helper(self, 1-bit0, 1); bool tail.
+/* func_ov002_02296484: helper(self, 1-bit0, 1); bool tail.
  *
- * Variant V9b, size 0x2c. Brief 227's bool-from-helper
- * recipe + arg variant. See `docs/research/brief-228-c39-wave3-sub-shapes.md`.
+ * Variant V9b, size 0x2c.
  */
 
 struct F02296594_F2 {

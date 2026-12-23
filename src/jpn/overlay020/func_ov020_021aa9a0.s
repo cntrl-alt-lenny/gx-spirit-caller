@@ -1,16 +1,16 @@
-; func_ov020_021aa9a0 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_UpdateCursor — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adf80
-        .extern data_ov020_021adfc8
+        .extern gOv020_Allocator
+        .extern gOv020_Quiz
         .extern func_020943b0
-        .extern func_020b377c
-        .extern func_ov020_021adc44
-        .global func_ov020_021aa9a0
+        .extern _s32_div_f
+        .extern Ov020_RotateHues
+        .global Ov020_UpdateCursor
         .arm
-func_ov020_021aa9a0:
+Ov020_UpdateCursor:
     stmdb sp!, {r4, r5, r6, lr}
     mov r1, #0x28
     mul r3, r0, r1
@@ -31,7 +31,7 @@ func_ov020_021aa9a0:
     ldr r6, [r4, #0x88c]
     ldr r1, [r4, #0x888]
     mul r0, r3, r6
-    bl func_020b377c
+    bl _s32_div_f
     cmp r6, #0x0
     add r5, r5, r0
     moveq r0, #0x0
@@ -62,17 +62,17 @@ func_ov020_021aa9a0:
     mov r0, #0x168
     mul r0, r1, r0
     ldr r1, [r4, #0x8c4]
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r0, lsl #0x10
     mov r0, r0, lsr #0x10
     mov r2, r0, lsl #0x10
     ldr r1, _LIT4
     add r0, r4, #0x8a0
     orr r2, r2, #0x10
-    bl func_ov020_021adc44
+    bl Ov020_RotateHues
     ldmia sp!, {r4, r5, r6, pc}
-_LIT0: .word data_ov020_021adf80
-_LIT1: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Allocator
+_LIT1: .word gOv020_Quiz
 _LIT2: .word 0x01ff0000
 _LIT3: .word 0x04000018
 _LIT4: .word 0x05000180

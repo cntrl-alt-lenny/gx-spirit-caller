@@ -1,12 +1,12 @@
-; func_020b3720 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _ull_mod — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern .L_020b3990
-        .global func_020b3720
+        .global _ull_mod
         .arm
-func_020b3720:
+_ull_mod:
     stmdb sp!, {r4, r5, r6, r7, fp, ip, lr}
     mov r4, #0x1
     orrs r5, r3, r2

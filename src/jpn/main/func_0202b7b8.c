@@ -4,10 +4,10 @@
  * than a single add because 0x226 doesn't fit a rot-8 ARM immediate.
  */
 
-extern char *data_020c69bc;
+extern char data_020c69bc[];
 extern char *func_0202b778(int idx);
 
 char *func_0202b7b8(int idx) {
-    if (idx == 0) return (char *)&data_020c69bc;
+    if (idx == 0) return data_020c69bc;
     return func_0202b778(idx + 0x226);
 }

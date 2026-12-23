@@ -1,4 +1,4 @@
-/* func_ov002_021f5090: brief 236 — tag6 != 0x23 → helper(bit0, 0xffff, 1); return 1. */
+/* func_ov002_021f5090: tag6 != 0x23 → helper(bit0, 0xffff, 1); return 1. */
 
 struct F021f5180_F2 {
     unsigned short bit0 : 1;
@@ -11,7 +11,7 @@ struct F021f5180_Self {
     struct F021f5180_F2 f2;
 };
 
-extern int func_ov002_0226af00(unsigned int bit, unsigned int mask, unsigned int one);
+extern void func_ov002_0226af00(int arg0, unsigned short arg1, int arg2);
 
 int func_ov002_021f5090(struct F021f5180_Self *self) {
     if (self->f2.tag6 != 0x23) {

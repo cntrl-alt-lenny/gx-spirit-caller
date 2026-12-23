@@ -1,6 +1,6 @@
-/* func_ov002_02206454: C-39f self-preserved — if table[bit0] != 0,
- * return helper(bit0, 0xb, f0) == 0; else 0. Inverted polarity so the
- * v==0 path branches to the shared `return 0` (orig `beq`). */
+/* func_ov002_02206454: Inverted polarity so the v==0 path branches to the shared `return 0` (orig
+ * `beq`).
+ */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022cf09c[];

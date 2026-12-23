@@ -1,4 +1,4 @@
-#include "game/prototypes.h"
+#include "../game/prototypes.h"
 
 extern int data_021a4754;
 
@@ -12,8 +12,6 @@ extern Callback0208725c data_021a4764;
 
 extern void func_02095204(void);
 extern void func_02087b4c(void);
-extern void func_0208708c(void);
-extern void func_02087080(void *);
 
 extern signed char data_021a474c;
 extern int data_021a4750;

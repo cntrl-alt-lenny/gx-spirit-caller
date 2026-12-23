@@ -1,7 +1,7 @@
 typedef struct { int field0; int field4; int field8; char pad[6]; unsigned short field12; } T_0207f8d8;
 typedef struct { int field0; char pad[12]; unsigned short field10; unsigned short field12; } T_0207f8f8;
 typedef struct { int field0; char pad1[8]; unsigned short field0xc; unsigned short field0xe; char pad2[2]; unsigned short field12; } T_0207f914;
-extern int func_0207e638(int *o, unsigned a1);
+extern int NNS_G2dGetCellDataByIdx(int *o, unsigned a1);
 extern void *func_0207ead8(void *p);
 extern int func_0207f8c8(int *p, int x);
 extern void func_0207f8d8(T_0207f8d8 *p, int a1, int a2);
@@ -26,7 +26,7 @@ void func_0207fda4(Context *p)
     if (p->header->count == 0) return;
     item = func_0207ead8(p);
     resource = p->resource;
-    p->result = func_0207e638((int *)resource, item->id);
+    p->result = NNS_G2dGetCellDataByIdx((int *)resource, item->id);
     mode = p->config->flags & 0xff;
     func_0207f8c8(p->state, 1);
     if (mode != 0) {

@@ -2,31 +2,6 @@
  * slot-zero on `data_0219a85c->f_18` and `f_1c`. The second step
  * uses a predicated pop (`ldmeqia`) for the early-out null case.
  * Style B epilogue with r3-spill push (3 regs → push {r3, lr}).
- *
- *     stmdb sp!, {r3, lr}
- *     ldr   r0, .L_0202c204
- *     ldr   r0, [r0, #0x0]
- *     ldr   r0, [r0, #0x18]
- *     cmp   r0, #0x0
- *     beq   .L_0202c1d8
- *     bl    Task_InvokeLocked
- *     ldr   r0, .L_0202c204
- *     mov   r1, #0x0
- *     ldr   r0, [r0, #0x0]
- *     str   r1, [r0, #0x18]
- *  .L_0202c1d8:
- *     ldr   r0, .L_0202c204
- *     ldr   r0, [r0, #0x0]
- *     ldr   r0, [r0, #0x1c]
- *     cmp   r0, #0x0
- *     ldmeqia sp!, {r3, pc}
- *     bl    Task_InvokeLocked
- *     ldr   r0, .L_0202c204
- *     mov   r1, #0x0
- *     ldr   r0, [r0, #0x0]
- *     str   r1, [r0, #0x1c]
- *     ldmia sp!, {r3, pc}
- *  .L_0202c204: .word data_0219a85c
  */
 
 extern void Task_InvokeLocked(void *p);

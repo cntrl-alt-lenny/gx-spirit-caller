@@ -1,6 +1,4 @@
-/* func_ov002_021f5fec: C-42 — 2-helper sequence with same args.
- *
- *   push {r3, r4, r5, lr}
+/* push {r3, r4, r5, lr}
  *   mov r5, r0; mov r4, r1
  *   bl helper1(self, arg1)
  *   mov r0, r5; mov r1, r4

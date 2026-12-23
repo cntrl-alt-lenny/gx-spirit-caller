@@ -1,5 +1,5 @@
 /* func_02023244: 48-byte struct copy from data_0219a8ac into arg0.
- * Reverse direction of wave-18's func_02023214 (clone-twin).
+ * Reverse direction of func_02023214 (clone-twin).
  *
  *     stmdb sp!, {r3, lr}
  *     ldr   ip, .L_02023270           ; data_0219a8ac (src)

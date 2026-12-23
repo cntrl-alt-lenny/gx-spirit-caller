@@ -1,10 +1,4 @@
-/* func_ov016_021b3460: C-43 packed stack-local struct builder (brief
- * 250 Family 5, gotcha 13). Build a 12-byte packed local from the
- * args, pass &local to the helper. The three stack value args are
- * typed `int` so mwcc loads them with `ldr` (word) — narrowing to u16
- * happens on the `strh` store; the gaps at 4/10 are explicit u16 pads.
- *
- *     push  {r3, r4, lr}
+/* push  {r3, r4, lr}
  *     sub   sp, sp, #0xc
  *     ldr   r4, [sp, #0x18]      ; A (word)
  *     ldr   lr, [sp, #0x1c]      ; B

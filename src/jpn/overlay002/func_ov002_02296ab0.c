@@ -1,7 +1,4 @@
-/* func_ov002_02296ab0: C-39b 2-bitfield helper + early-return + tail-call.
- *
- * helper(bit0, multi5); if < 5 return 0; tail-call helper2(self, arg1).
- */
+/* helper(bit0, multi5); if < 5 return 0; tail-call helper2(self, arg1). */
 
 struct F02296bc0_F2 {
     unsigned short bit0   : 1;

@@ -11,7 +11,7 @@
  *
  * Routes through the DEFAULT `.c` rule (mwcc 2.0/sp1p5) — the
  * legacy 1.2/sp2p3 compiler's inline-asm parser rejects the
- * `stmdb sp!`/`ldmia sp!` syntax. See codegen-walls.md C-12.
+ * `stmdb sp!`/`ldmia sp!` syntax.
  */
 
 extern void func_020932a4(void);

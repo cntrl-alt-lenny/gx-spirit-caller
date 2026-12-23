@@ -1,7 +1,6 @@
 /* data_ov011_021d2fb4 / _021d2fbe (20 bytes, 0x021d2fb4-0x021d2fc8):
- * TU-COMPOSITION carve (see docs/research/alignment-wall-tu-composition-
- * recipe.md) -- 2 adjacent 2-byte-misaligned .rodata symbols, combined
- * span 4-aligned at both ends (start%4==0, end%4==0, size 20 == 4*5),
+ * TU-COMPOSITION carve -- 2 adjacent 2-byte-misaligned .rodata symbols,
+ * combined span 4-aligned at both ends (start%4==0, end%4==0, size 20 == 4*5),
  * carved as 2 separate named globals of the same 10-byte layout, in
  * address order, in this one TU (cm-restock-carve-4 Part 1 screen: PASS).
  *
@@ -33,15 +32,13 @@
  * BOTH are `const`.
  *
  * Both are real, independently-addressed 5-slot per-actor-slot byte-pair
- * tables (OV011_ACTOR_TABLE_COUNT = 5; docs/research/retriage/
- * OverlayEFRetriage.md, dossiers 021cb3b4.md/021cca04.md), each consumed
+ * tables (OV011_ACTOR_TABLE_COUNT = 5), each consumed
  * via `table[slot*2]` / `table[slot*2+1]` byte indexing -- not an
  * artificial pairing, and not the same record "type" as run 1 (flat
  * per-slot byte arrays, no shared struct needed):
  *
- *  - data_ov011_021d2fbe: CAMPAIGN-PREP draft docs/research/c-match-prep/
- *    021ca538.c (func_ov011_021ca538, brief 496, UNVERIFIED/unlanded)
- *    already declares `extern unsigned char data_ov011_021d2fbe[];` and
+ *  - data_ov011_021d2fbe: a draft of func_ov011_021ca538 declares `extern
+ *    unsigned char data_ov011_021d2fbe[];` and
  *    reads `buf[i][0]=data[i*2]; buf[i][1]=data[i*2+1];` for i=0..4,
  *    copying into a local `u8 buf[5][2]` used to select a Q12
  *    rotation-matrix pair by `idx=(s8)data_4000[0x2bc]-1` before calling

@@ -7,7 +7,7 @@
         .extern data_02106730
         .extern data_0210685c
         .extern data_02106914
-        .extern func_0200973c
+        .extern PlayerTitle_Unlock
         .extern func_02009788
         .extern func_02019000
         .global func_02009ff8
@@ -108,7 +108,7 @@ func_02009ff8:
     cmp r2, #0x1
     ldmneia sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
     mov r0, #0xa
-    bl func_0200973c
+    bl PlayerTitle_Unlock
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
 _LIT0: .word data_0210685c
 _LIT1: .word data_02106730

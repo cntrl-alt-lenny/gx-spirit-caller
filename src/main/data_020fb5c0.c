@@ -11,8 +11,7 @@
  * itself the address of the very next symbol, data_020fb5f0; and every
  * `ptr` value resolves to a real, already-known symbol in
  * config/eur/arm9/symbols.txt. Not `const`: the original lives in
- * `.data`, not `.rodata` (verified via delinks.txt). See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * `.data`, not `.rodata` (verified via delinks.txt).
  */
 
 extern char data_020fb6d8;

@@ -1,6 +1,4 @@
-/* func_ov002_0220664c: C-39b idiom 2 (cross-call compare) + helper3 tail.
- *
- * Orig shape (68 B, 17 ARM insns):
+/* Orig shape (68 B, 17 ARM insns):
  *
  *     push  {r4, r5, r6, lr}
  *     mov   r6, r0                    ; r6 = self (callee-saved)
@@ -18,17 +16,6 @@
  *     mov   r1, r5                    ; r1 = arg1
  *     bl    func_ov002_021ff310       ; helper3(self, arg1)
  *     pop   {r4, r5, r6, pc}
- *
- * Brief 232 deferred this pick — natural recipe ships byte-identical.
- * Brief 230 noted a "dead-store artifact" concern but the standard
- * `int n = helper1(bit0); if (n < helper2(self)) return 0; return
- * helper3(self, arg1);` form produces the exact orig shape.
- *
- * This is C-39b idiom 2 (cross-call comparison) + a trailing
- * helper3 call — the trailing call extends sub-shape B with a 3rd
- * helper for sequential dispatch.
- *
- * See `docs/research/brief-235-c39e-c40-broader-and-232-deferred.md`.
  */
 
 struct Func0220673cF2 {

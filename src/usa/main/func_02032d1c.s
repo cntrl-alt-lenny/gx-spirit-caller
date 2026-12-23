@@ -7,7 +7,7 @@
         .extern func_02033984
         .extern func_02046a74
         .extern func_02092fc8
-        .extern func_020b3714
+        .extern _ll_udiv
         .global func_02032d1c
         .arm
 func_02032d1c:
@@ -41,7 +41,7 @@ func_02032d1c:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     mov r2, r1, lsl #0x2
     orr r2, r2, r0, lsr #0x1e
     ldr r1, [r4, #0xea8]

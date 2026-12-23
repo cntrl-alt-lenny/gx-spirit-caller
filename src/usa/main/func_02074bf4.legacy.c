@@ -9,8 +9,7 @@
  * signals nonzero along the way (early return 1).
  *
  * legacy (sp2p3) routing: every exit is a separate pop{regs}+bx lr
- * (2-step, Style A) in the .s, not a fused pop{regs,pc} -- see
- * docs/research/style-a-epilogue.md.
+ * (2-step, Style A) in the .s, not a fused pop{regs,pc}.
  */
 
 typedef struct {

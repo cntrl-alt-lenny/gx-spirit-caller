@@ -11,7 +11,7 @@
  *   .case2: mov r0, #1; pop
  *   .default: mov r0, #1; pop
  *
- * Brief 244 pattern 7. Recipe: gotcha 7 — 2-arg function makes
+ * Recipe: gotcha 7 — 2-arg function makes
  * r1 live for the helper call, forcing the switch temp to r2.
  */
 struct FuncOv00202241bc4Self { char pad[12]; unsigned short f12; };

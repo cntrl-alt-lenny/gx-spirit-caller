@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020684b4 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     SETTER: str word at +0x8, strh halfword at +0xc
- *   risk:       Field offsets guessed from a single store each; the halfword is u16 — if the real field is s16 the codegen is identical so low risk.
- *   confidence: high
- */
 /* func_020684b4: leaf two-field setter. Store int arg at +0x8,
  * store halfword arg at +0xc. */
 

@@ -1,5 +1,5 @@
-/* func_ov002_021d5a90: when 021b3ecc(arg0, arg1, arg2) holds, post a 0x37
- * event via 021d479c (high bit from arg0, arg1 byte | 0x100, arg2, arg3). */
+/* func_ov002_021d5a90: when 021b3dec(arg0, arg1, arg2) holds, post a 0x37
+ * event via 021d46ac (high bit from arg0, arg1 byte | 0x100, arg2, arg3). */
 typedef unsigned short u16;
 
 extern int func_ov002_021b3dec(int a, int b, int c);

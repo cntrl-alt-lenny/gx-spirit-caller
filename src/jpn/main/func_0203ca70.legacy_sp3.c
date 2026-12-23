@@ -1,5 +1,4 @@
 /* func_0203ca70: set-bit-and-dispatch (the converse of func_0203ca28).
- * (C-24 family: 3-callee-save sp3 canonical signature.)
  *
  *     push  {r4, r5, lr}
  *     sub   sp, sp, #0x4

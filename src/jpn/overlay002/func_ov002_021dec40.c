@@ -1,6 +1,4 @@
-/* func_ov002_021dec40: C-42 — save+clear u16 field + helper + restore.
- *
- *   ldrh r4, [r5]; mov r3, #0; mov r2, #14; strh r3, [r5]
+/* ldrh r4, [r5]; mov r3, #0; mov r2, #14; strh r3, [r5]
  *   bl func_ov002_021de044(self, r1_unchanged, 14, 0)
  *   strh r4, [r5]; pop
  */

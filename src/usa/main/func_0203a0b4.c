@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203a0b4 (main, class B) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     orr operand-order guard; flag accumulate; conditional set bit
- *   risk:       r4 holds accumulator across the two calls (callee-saved) — should match; orrs vs separate cmp ordering stable
- *   confidence: high
- */
 /* func_0203a0b4: build a result flag word from two sub-queries.
  *   if ((g->h0 | g->h2) != 0 && func_02039cd8() == 1) r = 1; else r = 0;
  *   if (func_0203c38c() >= 3) { func_0203b8ac(r); r |= 0x80; }

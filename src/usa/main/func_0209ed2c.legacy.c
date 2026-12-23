@@ -1,6 +1,5 @@
-/* func_0209ed2c: guard via func_0209da94(1,2,a2) (a2 passed through
- * unmodified -- this function's own 3rd param, otherwise unused);
- * on success zeroes two fields of the func_0209dbb4() singleton,
+/* func_0209ed2c: guard via func_0209da94(1, 2), one accepted state; on
+ * success zeroes two fields of the func_0209dbb4() singleton,
  * runs func_0209dd68(8,a0) and func_0209dc3c(8,1,a1), translating a
  * zero result to 2. */
 
@@ -13,7 +12,7 @@ typedef struct {
 extern int func_0209da94(int count, ...);
 extern Obj_0209ee20_t *func_0209dbb4(void);
 extern void func_0209dd68(int a0, void *a1);
-extern int func_0209dc3c(int a0, int a1, int a2);
+extern int func_0209dc3c(int id, unsigned short count, ...);
 
 int func_0209ed2c(void *a0, int a1) {
     Obj_0209ee20_t *obj;

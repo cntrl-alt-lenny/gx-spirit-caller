@@ -1,6 +1,4 @@
-/* func_ov002_0220da70: C-39b helper(bit0, multi5, f0) == 0 → return 0; tail.
- * Sibling of 0220d5f4 with different tail-call target.
- */
+/* func_ov002_0220da70: Sibling of 0220d504 with different tail-call target. */
 
 struct F0220db60_F2 {
     unsigned short bit0   : 1;

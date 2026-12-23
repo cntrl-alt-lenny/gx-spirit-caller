@@ -1,5 +1,5 @@
-/* func_ov002_02294cf4: family 44c0a sibling of 022928d8 — helpers
- * func_021bbf50 / func_02291214.
+/* func_ov002_02294cf4: family 44c0a sibling of 022927c8 — helpers
+ * func_021bbe70 / func_02291104.
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0 ; ldrh r0, [r5, #0x2] ; mov r4, r1

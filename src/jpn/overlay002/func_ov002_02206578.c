@@ -1,6 +1,4 @@
-/* func_ov002_02206578: C-39b tag-check early-return + cross-call compare.
- *
- *   if (self->f2.tag6 == 0x23) return 1;
+/* if (self->f2.tag6 == 0x23) return 1;
  *   int n = helper(self->f2.bit0);
  *   return n >= helper2(self);
  *

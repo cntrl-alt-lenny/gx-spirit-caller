@@ -1,5 +1,5 @@
 /* func_020534b4: returns self if func_020534d4(self) is true, else 0.
- * Ships as asm: documented wall P-9 (docs/research/codegen-walls.md) --
+ * Ships as asm: documented wall P-9 --
  * the `mvnNE rN,#0`-then-`andne` mask idiom for `cond ? -1 : 0` has no
  * source-form C reproduction (90-compile 6-variant x 15-SP sweep in
  * brief 103/105 found none; mwcc always collapses to `mov + rsb` or

@@ -1,11 +1,11 @@
-; func_020b1b88 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _d2f — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b1b88
+        .global _d2f
         .arm
-func_020b1b88:
+_d2f:
     and r2, r1, #-2147483648
     mov ip, r1, lsr #0x14
     bics ip, ip, #0x800

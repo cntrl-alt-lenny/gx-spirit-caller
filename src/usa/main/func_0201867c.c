@@ -6,7 +6,7 @@
 
 extern void *GetSystemWork(void);
 
-asm void func_0201867c(void) {
+asm void func_0201867c(int unused0) {
     nofralloc
     stmdb   sp!, {r3, lr}
     bl      GetSystemWork

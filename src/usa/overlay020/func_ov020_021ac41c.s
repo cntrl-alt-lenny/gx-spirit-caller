@@ -1,9 +1,9 @@
-; func_ov020_021ac41c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_FadeInQuiz — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adfc8
+        .extern gOv020_Quiz
         .extern data_ov020_021ae008
         .extern func_0203737c
         .extern func_0207eb80
@@ -11,11 +11,11 @@
         .extern func_0207ef74
         .extern func_0208c79c
         .extern func_0208c858
-        .extern func_020b377c
-        .extern func_ov020_021ab73c
-        .global func_ov020_021ac41c
+        .extern _s32_div_f
+        .extern Ov020_AddTimeBar
+        .global Ov020_FadeInQuiz
         .arm
-func_ov020_021ac41c:
+Ov020_FadeInQuiz:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
     sub sp, sp, #0x10
     mov r6, #0x0
@@ -42,7 +42,7 @@ func_ov020_021ac41c:
     add r0, r5, #0x40
     str r3, [sp, #0x8]
     str r2, [sp, #0xc]
-    bl func_ov020_021ab73c
+    bl Ov020_AddTimeBar
     ldr r1, [sp]
     add r7, r5, #0x5c
     add r0, r1, r0
@@ -122,7 +122,7 @@ func_ov020_021ac41c:
     ldr r0, [r5, #0x87c]
     mov r0, r0, lsl #0x4
     rsb r0, r0, #0x0
-    bl func_020b377c
+    bl _s32_div_f
     mov r4, r0
     ldr r0, _LIT4
     mov r1, r4
@@ -150,7 +150,7 @@ func_ov020_021ac41c:
     mov r0, r6
     add sp, sp, #0x10
     ldmia sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_LIT0: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Quiz
 _LIT1: .word data_ov020_021ae008
 _LIT2: .word 0x04001008
 _LIT3: .word 0x04001000

@@ -1,4 +1,4 @@
-/* func_ov002_02235904: brief 236 C-39b — if-then form with 2-helper chain.
+/* func_ov002_02235904: if-then form with 2-helper chain.
  *
  * Orig (0x44):
  *   push {r4, lr}; mov r4, r0

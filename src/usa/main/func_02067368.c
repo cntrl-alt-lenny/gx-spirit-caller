@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02067368 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     null-default; guard; unsigned-compare(cmp/movcc) conditional store; tail call
- *   risk:       unsigned compare must stay cc not lt; reg holding (r0-field_ac) result may flip; field_b4 store-vs-return order
- *   confidence: med
- */
 /* func_02067368 — guarded subtract + conditional store.
  * null-default singleton; guard on +0xbc; bl returns a tick value in
  * r0; sub r0,r0,[+0xac]; cmp against 0x2710; movcc/strcc sets +0xb4=1

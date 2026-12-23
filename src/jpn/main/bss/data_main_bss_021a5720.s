@@ -1,0 +1,16 @@
+; .bss from 0x021a5720 to 0x021a5c38: objects that no C file defines yet.
+
+        .bss
+
+        .global data_021a5720
+data_021a5720:
+        .space 0x4
+        .global data_021a5724
+data_021a5724:
+        .space 0x3c
+        .global data_021a5760
+data_021a5760:
+        .space 0x4
+        .global data_021a5764
+data_021a5764:
+        .space 0x4d4

@@ -1,12 +1,11 @@
-/* func_0205d9b8: thin wrapper — dereference arg, pass to func_020b377c,
- * return its high 32 bits (`mov r0, r1` post-call). func_020b377c
- * returns s64 (low in r0, high in r1); this function extracts the
- * high half and returns it as int.
+/* func_0205d9b8: hash of an int key for a table of `size` buckets, the
+ * remainder that the compiler's _s32_div_f returns in r1. `size` arrives
+ * in r1 and goes straight to the divide.
  *
  *     stmdb sp!, {lr}
  *     sub   sp, sp, #0x4
  *     ldr   r0, [r0, #0x0]
- *     bl    func_020b377c
+ *     bl    _s32_div_f
  *     mov   r0, r1
  *     add   sp, sp, #0x4
  *     ldmfd sp!, {pc}
@@ -15,8 +14,7 @@
  *
  * **Routing: `.legacy_sp3.c` (mwcc 1.2/sp4).** The orig shape
  * `push {lr}; sub sp, #4; ...; add sp, #4; pop {pc}` is the
- * "sp3 prologue with Style B `pop {regs, pc}` epilogue" pattern
- * documented in `docs/research/sp3-routing-decision.md`.
+ * "sp3 prologue with Style B `pop {regs, pc}` epilogue" pattern.
  *
  * Routing comparison (verified empirically for this function):
  *   - `.c`       (mwcc 2.0/sp1p5): compact `push {r3, lr}; ...;
@@ -28,15 +26,8 @@
  *   - `.legacy_sp3.c` (mwcc 1.2/sp4): explicit `push {lr}; sub sp,#4;
  *                ...; add sp,#4; pop {pc}` — 7 insns, Style B epilogue.
  *                ✓ MATCH.
- *
- * Brief 198 permuter best score 315 (didn't converge); brief 201
- * manually closed via routing.
  */
 
-typedef long long s64;
-
-extern s64 func_020b377c(int x);
-
-int func_0205d9b8(int *p) {
-    return (int)(func_020b377c(*p) >> 32);
+int func_0205d9b8(int *key, int size) {
+    return *key % size;
 }

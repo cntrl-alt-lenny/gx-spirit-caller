@@ -7,7 +7,7 @@
 extern int func_0206b704(void);
 extern void func_0206b5fc(void);
 
-asm void func_02068cb0(void) {
+asm void func_02068cb0(int unused0, int unused1) {
     nofralloc
     stmdb sp!, {r4, lr}
     mov r4, r0

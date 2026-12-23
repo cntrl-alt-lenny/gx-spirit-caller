@@ -1,4 +1,4 @@
-/* func_ov010_021b2924 (brief 535, B4): touch-rect hit-test drives a
+/* func_ov010_021b2924: touch-rect hit-test drives a
  * 2-bit mode/state transition ladder, then conditionally fires a
  * callback and tail-calls func_ov010_021b27d8. Byte-identical to
  * func_ov015_021b2924 (only the overlay-local callee symbol differs).

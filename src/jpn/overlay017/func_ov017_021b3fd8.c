@@ -14,7 +14,7 @@
  *
  * Struct layout confirmed against an already-matched sibling with the
  * identical 3-call shape (func_02005d90(2,0) -> func_020943b0(buf,handle,N)):
- * see src/overlay008/func_ov008_021abb08.c's `Packed { unsigned int tag;
+ * see src/overlay008/func_ov008_021aba28.c's `Packed { unsigned int tag;
  * unsigned short param; }`, built the same way via
  * `hdr | (((unsigned)x << 23) >> 7)` for the tag word. Here sizeof rounds
  * to 8 bytes (4 + 2, aligned), matching this function's `sub sp, sp, #0x8`.

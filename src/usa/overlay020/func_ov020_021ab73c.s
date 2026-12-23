@@ -1,16 +1,16 @@
-; func_ov020_021ab73c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_AddTimeBar — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adf80
-        .extern data_ov020_021adfc8
-        .extern func_0207e550
-        .extern func_020b377c
-        .extern func_ov020_021aa810
-        .global func_ov020_021ab73c
+        .extern gOv020_Allocator
+        .extern gOv020_Quiz
+        .extern NNS_G2dGetCellDataByIdx
+        .extern _s32_div_f
+        .extern Ov020_AddCellSprites
+        .global Ov020_AddTimeBar
         .arm
-func_ov020_021ab73c:
+Ov020_AddTimeBar:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x10
     ldr r2, _LIT0
@@ -25,7 +25,7 @@ func_ov020_021ab73c:
     ldr r0, [r5, #0x884]
     sub r0, r1, r0
     mov r0, r0, lsl #0x4
-    bl func_020b377c
+    bl _s32_div_f
     mov r6, r0
 .L_40:
     mov r1, #0xc6000
@@ -49,14 +49,14 @@ func_ov020_021ab73c:
     mov r1, r0, lsl #0x10
     ldr r0, [r5, #0x924]
     mov r1, r1, lsr #0x10
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     str fp, [sp]
     mov r2, r0
     str r4, [sp, #0x4]
     mov r0, sl
     mov r1, r9
     add r3, sp, #0x8
-    bl func_ov020_021aa810
+    bl Ov020_AddCellSprites
     add r8, r8, r0
     ldr r0, [sp, #0x8]
     add r7, r7, #0x1
@@ -68,5 +68,5 @@ func_ov020_021ab73c:
     mov r0, r8
     add sp, sp, #0x10
     ldmia sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
-_LIT0: .word data_ov020_021adf80
-_LIT1: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Allocator
+_LIT1: .word gOv020_Quiz

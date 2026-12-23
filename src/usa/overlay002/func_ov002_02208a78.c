@@ -1,6 +1,4 @@
-/* func_ov002_02208a78: C-39b 4-arg helper with literal + tail-call.
- *
- *   helper1(bit0, multi5, 0x17d2); if == 0 → return 0
+/* helper1(bit0, multi5, 0x17d2); if == 0 → return 0
  *   return helper2(self, arg1);
  */
 

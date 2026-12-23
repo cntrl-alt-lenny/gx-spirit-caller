@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_022862cc (ov002, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guarded calls; local out-buf struct; stack-arg forward; x<=y
- *   risk:       none material — VERIFIED byte-exact. buf tail[0x10] tunes frame to 0x30; x/y at buf+0x14/+0x18 confirmed; arg5/arg6 are stack params.
- *   confidence: high
- */
 extern int data_ov002_022cd444;
 extern int func_ov002_0227b8c8(int a, int b, int c, int d);
 extern int func_ov002_02286000(int a, int b, int c, int d, void *out);

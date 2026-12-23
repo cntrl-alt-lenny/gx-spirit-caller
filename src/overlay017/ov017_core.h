@@ -38,7 +38,6 @@ extern char data_ov017_021b877c[];   /* render-job handle array [0/4/8]      */
 
 /* =======================================================================
  * §VERIFIED — brief 332 wave 1 (10 picks, EUR objdiff fuzzy 100% + sha1 OK).
- * Per-pick table in docs/research/brief-332-ov017-clean-c-wave1.md.
  *
  *  - scene enter/poll wrappers:  021b2c48, 021b2bdc  (call the two controllers)
  *  - touch hit-test [sibling]:   021b2ce4, 021b2d5c  (Rect{u16 x,y; u8 w,h})
@@ -73,7 +72,6 @@ extern char data_ov017_021b877c[];   /* render-job handle array [0/4/8]      */
 /* =======================================================================
  * §VERIFIED — brief 334 wave 2 (3 picks, EUR objdiff 100% + sha1 OK). The
  * easy/clean tier is DRAINED; wave 2 hit the tier transition (cf. ov015 w2).
- * Per-pick table in docs/research/brief-334-ov017-clean-c-wave2.md.
  *
  *  - cell-config sink (func_0201e964 10-arg, ov011 021cc8bc lineage): 021b3fa4
  *    (box-render sink for the matched 021b4090). func_0201e964(2, h->2c, &cfg,

@@ -73,7 +73,7 @@ extern struct Ov000Row data_ov000_021c7530[];
 /* Sinks recovered this wave (signatures byte-proven via the call sites):
  *  - func_02037208(int id, int a1, int a2, int a3)  status/notify; a1 conv. -1
  *    (mwcc derives -1 as (56-57) reusing the id reg). (021ae654, 021ae218.)
- *  - func_0207f884(void*) / func_0207f85c(void*)    scratch-record init.
+ *  - NNS_G2dInitImageProxy(void*) / NNS_G2dInitImagePaletteProxy(void*)    scratch-record init.
  *  - int func_0201ef10(int)                          maps a 5-bit field.
  *  - func_0201ee1c(int,int,int,void*,int)            5-arg (5th on the stack).
  *  - Task_InvokeLocked(int)                          locked-task dispatch.
@@ -131,9 +131,9 @@ extern struct Ov000Row data_ov000_021c7530[];
  *   obj = table[idx];                       // ldr r5,[tableptr, idx<<2]
  *   if (a1 != -1) func_0201e800(obj, (unsigned short)a1);
  *   func_0201e964(1, obj->f44, a4, 0, 0, 0, a3, a2, WIN_W, WIN_H, a5, 0);
- *   if (a1 == -1) { func_0201e7ec(obj,1); func_0207fd28(obj,4096); }
+ *   if (a1 == -1) { func_0201e7ec(obj,1); NNS_G2dTickCellAnimation(obj,4096); }
  * Sinks recovered: func_0201e800(void*,int) re-init; func_0201e964(...12 args,
- * 4 reg + 8 stack) window build; func_0201e7ec(void*,int); func_0207fd28(
+ * 4 reg + 8 stack) window build; func_0201e7ec(void*,int); NNS_G2dTickCellAnimation(
  * void*,int) free; tables data_ov000_021c760c[] / 021c7604[] (stride-4 obj
  * ptr arrays). 12-arg call: args 4..11 at sp+0..28; the 5th-incoming-arg is
  * read at [sp+56] (after push of 6 regs + sub sp,#32). See 021aca28 recipe 6. */
@@ -159,8 +159,7 @@ extern struct Ov000Row data_ov000_021c7530[];
  *       FX_Sqrt, func_0208c490 = FX_Div (variable divisor only; CONSTANT divisor
  *       inlines as the umull/mla magic = FX_Mul by a const reciprocal & MATCHES).
  *       The pure-FX_Mul/distance tier CRACKS (shipped main/func_02018f2c); these
- *       6 add FX_Div/FX_Atan2/magic-const on top → still reg-alloc-finicky.
- *       Full crib: docs/research/brief-457-peer-corpus-idiom-crib.md            */
+ *       6 add FX_Div/FX_Atan2/magic-const on top → still reg-alloc-finicky. */
  *  - command-record builders: 021ad660/021ad8dc (0x27c clone pair, dual record
  *    + MMIO + packs), 021abd50, 021af5e0 — dedicated RE.                     */
 

@@ -6,12 +6,12 @@ extern int  func_0208dcb4(void);
 extern void func_02001cec(void *, int, int);
 extern void func_02001d48(int);
 extern void func_02094410(int, int, int);
-extern int  func_02005488(int, int);
-extern void func_0200506c(void *, int, int, int, int, int);
+extern int  func_02005488(char *, int);
+extern void func_0200506c(void *, char *, int, int, int, int);
 extern int  data_ov021_021aca40[];
 extern char data_02103fcc[];
-extern int  data_ov021_021ac900[];
-extern int  data_ov021_021ac7c0[];
+extern char *data_ov021_021ac900[];
+extern char *data_ov021_021ac7c0[];
 int func_ov021_021aad88(void *o, int col, int idx) {
     int row = col % 16;
     int base = func_0208dcb4() + 0x40;
@@ -22,7 +22,8 @@ int func_ov021_021aad88(void *o, int col, int idx) {
         return 1;
     {
         int e = data_ov021_021aca40[idx];
-        int glyph, x;
+        int x;
+        char *glyph;
         if (e < 0)
             return 1;
         glyph = (*(int *)(data_02103fcc + 0x34) == 0 ? data_ov021_021ac900

@@ -5,8 +5,7 @@
  * (calls func_020881ec(a) if set), tests bit0 (calls a->field_16c(a)
  * if set, a callback), then unconditionally calls func_0208a67c(a).
  *
- * sp3 routing: consistent with the rest of this address range
- * (docs/research/style-a-epilogue.md).
+ * sp3 routing: consistent with the rest of this address range.
  */
 
 typedef struct {

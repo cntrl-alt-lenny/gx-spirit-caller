@@ -1,4 +1,4 @@
-/* func_ov011_021c9ca0: family 155423ea sibling of 021c9d60 — same
+/* func_ov011_021c9ca0: family 155423ea sibling of 021c9c80 — same
  * shape, helper func_ov000_021af334.
  *
  *     push  {r3, lr}

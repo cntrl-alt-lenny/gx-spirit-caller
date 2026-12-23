@@ -1,4 +1,4 @@
-/* func_ov002_022953ec: brief 234 — helper(bit0, 0x12d7) > 0.
+/* func_ov002_022953ec: helper(bit0, 0x12d7) > 0.
  *
  *   bl helper(bit0, 0x12d7); cmp #0; movgt #1; movle #0; pop
  */

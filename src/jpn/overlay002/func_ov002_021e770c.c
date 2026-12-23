@@ -1,8 +1,7 @@
-/* func_ov002_021e770c: 0x868 sub-row accessor wrapper (Cluster A). Guards on
- * the opponent check (player must differ from self->b0), idx range, and the
- * sub-row's f30 id, then forwards (self, player, idx) to func_ov002_021c1e10.
- * Canonical brief-282 signature: forwarding the args keeps them in r0-r2 so
- * the row temp colours r2+ (gotcha 26); f30 is a 13-bit bitfield (gotcha 25). */
+/* func_ov002_021e770c: 0x868 sub-row accessor wrapper (Cluster A). Guards on the opponent check
+ * (player must differ from self->b0), idx range, and the sub-row's f30 id, then forwards (self,
+ * player, idx) to func_ov002_021c1e10.
+ */
 
 struct self_t { char _pad[2]; unsigned short b0 : 1; unsigned short _r : 15; };
 struct subrow { char _pad[0x30]; unsigned int f30 : 13; unsigned int _hi : 19; };

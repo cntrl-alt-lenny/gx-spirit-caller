@@ -51,7 +51,7 @@ extern u32 func_0202b6b4(int id);
 extern int func_0202bb20(int a);
 extern void *func_0202be4c(int);
 extern int func_02037208(int, int, int, int);
-extern int func_0207fd28(void *, int);
+extern int NNS_G2dTickCellAnimation(void *, int);
 extern void func_0208e2f4(volatile u16 *reg, int mask, int value);
 extern void func_020944a4(int, int, int);
 extern void func_02094504(int value, void *dest, u32 size);
@@ -229,7 +229,7 @@ void func_ov008_021afec8(void) {
         }
         base += step * 2;
     }
-    for (i = 0; i < 4; i++) func_0207fd28(data_ov008_021b2780.handles[i], 0x1000);
+    for (i = 0; i < 4; i++) NNS_G2dTickCellAnimation(data_ov008_021b2780.handles[i], 0x1000);
 }
 
 int func_ov008_021b01d8(void) {

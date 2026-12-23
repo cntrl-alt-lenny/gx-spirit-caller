@@ -1,7 +1,3 @@
-/* func_02038c48: run func_0207d230's per-frame update; if flag is set,
- * dispatch on obj->f1e (8-way, all cases listed for jump-table lowering
- * per C-87) to gate func_02095fb8/func_02095f6c behind func_02088f3c;
- * always tail-forwards to func_0207d370. */
 typedef struct Obj02038c98 {
     char          pad_14[0x14];
     int           f14;   /* +0x14 */

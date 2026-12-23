@@ -1,7 +1,4 @@
-/* func_ov002_02243658: short-circuit-or-call on halfword field
- * (W-F / C-14 unblock). Predicated `moveq + ldmeqia` early-
- * return-1 when p->h_c == 0. Same C-14 2-arg pass-through trick
- * forces the cmp scratch onto r2.
+/* Predicated `moveq + ldmeqia` early- return-1 when p->h_c == 0.
  *
  *     stmdb sp!, {r3, lr}
  *     ldrh  r2, [r0, #0xc]

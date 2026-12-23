@@ -16,11 +16,8 @@
  *     mov   r0, r5          ; return count
  *     pop
  *
- * Brief 244 pattern 9 (loop counter/index reg-alloc). NEW recipe
- * gotcha 11: declare loop variable BEFORE counter — the variable
- * declared FIRST gets the lower-index callee-save register (r4).
- * Since `i` is the loop var (compared, passed to helper), it needs
- * r4 by convention; `count` is the accumulator that goes to r5.
+ * Since `i` is the loop var (compared, passed to helper), it needs r4 by convention; `count` is the
+ * accumulator that goes to r5.
  *
  * Wrong form (count first):  int count = 0; int i; for (i = 0; ...)
  *   → mwcc allocates count to r4 (wrong)

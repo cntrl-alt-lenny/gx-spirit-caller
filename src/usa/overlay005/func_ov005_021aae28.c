@@ -1,21 +1,6 @@
 /* func_ov005_021aae28: Fill32-zero a 0x1c-byte global region,
  * then set p->f_18 bit 0 (clear+set chain), zero p->f_0.
  *
- *     stmdb sp!, {r4, lr}
- *     ldr   r1, .L_021aaf3c
- *     mov   r4, r0
- *     mov   r0, #0x0
- *     mov   r2, #0x1c
- *     bl    Fill32
- *     ldr   r1, [r4, #0x18]
- *     mov   r0, #0x0
- *     bic   r1, r1, #0x1
- *     orr   r1, r1, #0x1
- *     str   r1, [r4, #0x18]
- *     str   r0, [r4, #0x0]
- *     ldmia sp!, {r4, pc}
- *  .L_021aaf3c: .word data_ov005_021b1cb4
- *
  * The bic+orr-1+orr-1 chain matches `(x & ~1) | 1`, which is
  * logically `x | 1`. mwcc 2.0/sp1p5 may simplify; if it does,
  * write the redundant clear-then-set to force the bic+orr pair.

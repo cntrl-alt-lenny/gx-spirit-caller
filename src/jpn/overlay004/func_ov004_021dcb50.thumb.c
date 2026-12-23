@@ -1,46 +1,35 @@
 #pragma thumb on
-extern char data_ov004_0220a098[];
-extern char data_ov004_022913bc[];
-extern void func_ov004_021dbc54(void *p, void *q, int n);
-extern int func_ov004_021dbaf4(void *p);
-extern int func_ov004_021dbe0c(void *p, int n, void *q, int x);
-extern unsigned func_ov004_021dbb08(int x);
-extern int func_ov004_021dcb08(int a, void *b);
-extern void *func_ov004_021de03c(int n);
-extern void func_ov004_021de028(void *p);
-extern int func_ov004_021dc024(void *a, void *b, int c, int d, void *e, void *f, int g);
-extern int func_ov004_021dbb58(int x);
-extern int func_ov004_021dd370(void);
-extern void func_ov004_021dd37c(int x);
-int func_ov004_021dcb50(char *arg0) {
-    char *q = arg0 + 24;
-    char buf[8];
-    int v, len;
-    void *mem;
-    func_ov004_021dbc54(buf, arg0 + 16, 8);
-    if (func_ov004_021dbe0c(buf, 8, data_ov004_0220a098, func_ov004_021dbaf4(data_ov004_0220a098)) == -1) {
+#include "ov004_aoss.h"
+/* Checks a message and decrypts its contents in place. */
+int func_ov004_021dcb50(AossMessage *message) {
+    u16 *cipher = (u16 *)message->data;
+    AossId id;
+    int result, size;
+    void *plain;
+    func_ov004_021dbc54(&id, &message->id, 8);
+    if (func_ov004_021dbe0c(&id, 8, data_ov004_0220a098, func_ov004_021dbaf4(data_ov004_0220a098)) == -1) {
         func_ov004_021dd37c(2);
-        return ~99;
+        return -100;
     }
-    v = func_ov004_021dcb08(func_ov004_021dbb08(*(unsigned short *)(arg0 + 6)), buf);
-    if (v != 0) return v;
-    if (func_ov004_021dbb08(*(unsigned short *)(arg0 + 6)) == 0x1000)
-        func_ov004_021dbc54(data_ov004_022913bc, buf, 8);
-    if ((func_ov004_021dbb08(*(unsigned short *)(arg0 + 12)) & 15) == 0)
+    result = func_ov004_021dcb08(func_ov004_021dbb08(message->command), &id);
+    if (result != 0) return result;
+    if (func_ov004_021dbb08(message->command) == 0x1000)
+        func_ov004_021dbc54(&data_ov004_022913bc, &id, 8);
+    if ((func_ov004_021dbb08(message->flags) & 15) == 0)
         return 0;
-    len = func_ov004_021dbb08(*(unsigned short *)q);
-    mem = func_ov004_021de03c(len);
-    if (mem == 0) {
+    size = func_ov004_021dbb08(cipher[0]);
+    plain = func_ov004_021de03c(size);
+    if (plain == 0) {
         func_ov004_021dd37c(2);
         return 100;
     }
-    if (func_ov004_021dc024(q + 4, mem, len, *(unsigned char *)(arg0 + 14), q + 2, data_ov004_022913bc, 8) < 0) {
-        func_ov004_021de028(mem);
+    if (func_ov004_021dc024((u8 *)&cipher[2], plain, size, message->checksum, (u8 *)&cipher[1], &data_ov004_022913bc, 8) < 0) {
+        func_ov004_021de028(plain);
         if (func_ov004_021dd370() == 2) return 100;
         return 200;
     }
-    func_ov004_021dbc54(q, mem, len);
-    *(short *)(arg0 + 10) = func_ov004_021dbb58((unsigned short)len);
-    func_ov004_021de028(mem);
+    func_ov004_021dbc54(cipher, plain, size);
+    message->size = func_ov004_021dbb58(size);
+    func_ov004_021de028(plain);
     return 0;
 }

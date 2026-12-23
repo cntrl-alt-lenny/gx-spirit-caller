@@ -14,11 +14,11 @@ struct SA0 {
 
 extern char data_ov002_022cf09c[];
 extern int func_ov002_021c22cc(int bit0, int field1_5);
-extern int func_ov002_021ca1d8(int bit0);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_0223f5dc(struct SA0 *self);
 extern int func_ov002_02253600(int bit0, u16 val0, int c);
 
-int func_ov002_02208b0c(struct SA0 *a0) {
+int func_ov002_02208b0c(struct SA0 *a0, int unused1) {
     int r;
 
     if (func_ov002_021c22cc(a0->bit0, a0->field1_5) == 0) {

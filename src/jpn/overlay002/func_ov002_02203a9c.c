@@ -1,10 +1,10 @@
-/* func_ov002_02203a9c (ov002): player=self->b0; guard via 021ca698(player,
- * player); pick found = 021b3ecc(player,0xb,0x14a0)!=0 ? 021bbf50(player)
- * : 021c325c(player); if found==0, go to tail. Else scan p=0..1, s=0..4:
+/* func_ov002_02203a9c (ov002): player=self->b0; guard via 021ca5b8(player,
+ * player); pick found = 021b3dec(player,0xb,0x14a0)!=0 ? 021bbe70(player)
+ * : 021c317c(player); if found==0, go to tail. Else scan p=0..1, s=0..4:
  * two independent walking pointers per player row (stride 0x14, +0x30
  * apart - same shape as func_ov002_022858d8): "row"(id, bitfield:13) and
  * "other"(f_0e at +0x38 rel. to itself = slot+8). If id && f_0e &&
- * cmp_val (=021c84e0(p,s)) and cmp_val<=found, return 2.
+ * cmp_val (=021c8400(p,s)) and cmp_val<=found, return 2.
  * Tail: mode (2-bit field at offset 12 of self->f2) ==3 ? 0 : 3. */
 typedef unsigned short u16;
 
@@ -23,7 +23,7 @@ extern int func_ov002_021ca5b8(int a, int b);
 extern int func_ov002_021b3dec(int a, int b, int c);
 extern int func_ov002_021bbe70(int a);
 extern int func_ov002_021c317c(int a);
-extern int func_ov002_021c8400(int p, int s);
+extern int func_ov002_021c8400(int player, int slot);
 
 int func_ov002_02203a9c(Self02203b8c *self)
 {

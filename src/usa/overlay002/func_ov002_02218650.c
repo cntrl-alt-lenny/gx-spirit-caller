@@ -9,8 +9,6 @@
  *     popne {r3, pc}
  *     bl    helper
  *     pop   {r3, pc}
- *
- * Brief 242 sibling of 021f9954: same 2-arg recipe forces temp to r2.
  */
 struct FuncOv00202218740Self {
     unsigned short f0;

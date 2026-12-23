@@ -1,6 +1,6 @@
 /* func_ov000_021aa700: set the active object's 4-bit facing field; if it was
  * already 4 first run the wrap handler, and if the new value is 3 mark the
- * +0x13e status word. (*021c73e0 active object.) */
+ * +0x13e status word. (*021c7300 active object.) */
 extern void func_ov000_021aa7f4(void);
 extern char data_ov000_021c7300[];
 struct Ov000ObjF {

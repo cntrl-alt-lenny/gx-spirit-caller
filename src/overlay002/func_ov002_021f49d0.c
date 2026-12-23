@@ -24,8 +24,6 @@
  * (matching orig); the reversed order `bit14 ^ bit0` emits
  * bit0-extract first — same XOR result but different instruction
  * sequence.
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
  */
 
 struct Func021f49d0F2 {

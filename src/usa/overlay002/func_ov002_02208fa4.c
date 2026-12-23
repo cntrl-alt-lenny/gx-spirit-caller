@@ -1,4 +1,4 @@
-/* func_ov002_02208fa4: brief 227 C-39 wave 2 — single-arg helper, bool-from-int.
+/* func_ov002_02208fa4: single-arg helper, bool-from-int.
  *
  * Orig (0x24, 9 ARM insns):
  *
@@ -11,8 +11,6 @@
  *     movne r0, #1
  *     moveq r0, #0
  *     pop   {r3, pc}
- *
- * Brief 222 C-39 bitfield recipe + bool-coercion of helper return.
  */
 
 struct F02209094_F2 {
@@ -27,7 +25,7 @@ struct F02209094_Self {
     struct F02209094_F2 f2;
 };
 
-extern int func_ov002_021ca1d8(unsigned int bit0);
+extern int func_ov002_021ca1d8(int a);
 
 int func_ov002_02208fa4(struct F02209094_Self *self) {
     return func_ov002_021ca1d8(self->f2.bit0) != 0;

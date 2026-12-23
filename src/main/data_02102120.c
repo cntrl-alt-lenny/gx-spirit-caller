@@ -24,8 +24,7 @@
  * non-EUR builds, pinned by tests/test_configure_regions.py), so this
  * shape change cannot affect USA or JPN bytes even in principle -- a
  * stronger, build-config-proven version of the byte-safety argument
- * used for data_ov002_022ca370 (wave 8) and data_ov002_022ca390
- * (wave 9).
+ * used for data_ov002_022ca370 and data_ov002_022ca390.
  */
 
 typedef struct {

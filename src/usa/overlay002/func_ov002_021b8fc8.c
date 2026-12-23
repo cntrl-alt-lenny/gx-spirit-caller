@@ -1,5 +1,5 @@
 /* func_ov002_021b8fc8: classify a per-player table slot (Cluster A). Reads the
- * low-13-bit id at row arg1 (+48) of player (arg0&1)'s cf16c table, maps it
+ * low-13-bit id at row arg1 (+48) of player (arg0&1)'s cf08c table, maps it
  * through func_0202de48, and returns: 1 if the mapped type is 0 or 7; for type
  * 8, whether func_ov002_021b8f20 reports clear (==0); otherwise 0. */
 

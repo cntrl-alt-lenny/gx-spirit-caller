@@ -1,5 +1,3 @@
-/* func_ov002_0220abe8: C-39 — two global-word guards, then
- * helper(bit0, bit0, b1_5). */
 typedef unsigned short u16;
 struct Sacd8 { u16 f0; u16 bit0:1; u16 b1_5:5; u16 rest:10; };
 extern char data_ov002_022d008c[];

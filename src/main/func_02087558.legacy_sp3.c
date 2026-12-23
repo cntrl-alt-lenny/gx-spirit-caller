@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02087558 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     sp3-routing; null-guard early return; 1<<field shift; pass-through + const-0 arg
- *   risk:       Must compile as .legacy_sp3.c (1.2/sp4) for sub-sp/pop-pc shape; r1 vs r2 temp reg-alloc may flip
- *   confidence: med
- */
 /* func_02087558: sp3-routing tier (stmfd {lr}; sub sp,#4; ... ldmfd {pc}).
  * Guard on self->f8; if non-zero call func_02094f14(1 << self->f0, arg, 0).
  * Sibling of func_02087528 (.legacy_sp3.c) but with a 3rd const-0 arg.

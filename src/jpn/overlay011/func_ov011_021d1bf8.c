@@ -1,4 +1,4 @@
-/* func_ov011_021d1bf8: when the secondary view is in mode 1, run 021ce4d4 and
+/* func_ov011_021d1bf8: when the secondary view is in mode 1, run 021ce410 and
  * set the low byte of 403c.unk284. */
 #include "ov011_core.h"
 extern void func_ov011_021ce410(void);

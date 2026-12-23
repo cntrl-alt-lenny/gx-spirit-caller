@@ -8,9 +8,9 @@ extern void func_02094410(int a, void *b, int c);
 extern void func_02001cec(void *a, int b, int c);
 extern void func_02001d48(int a);
 extern void func_02001d78(void *a, int b);
-extern int func_0202c06c(int a);
-extern int func_02005538(int a, int b, int c);
-extern void func_02004f3c(void *a, int b, void *c, int d, int e, int f);
+extern char *func_0202c06c(int id);
+extern int func_02005538(char *a, int b, int c);
+extern void func_02004f3c(void *a, char *b, void *c, int d, int e, int f);
 extern int data_02104e6c[];
 extern short data_ov006_021cdcbc[];
 
@@ -25,7 +25,7 @@ int func_ov006_021c4700(char *self) {
     {
         int idx = *(int *)(self + 0x60) * 4 + 1 + *(int *)(self + 0x5c);
         short tval = data_ov006_021cdcbc[idx];
-        int a = func_0202c06c(tval);
+        char *a = func_0202c06c(tval);
         int b = func_02005538(a, 0xc, 5);
         int c = 0x74 - b / 2;
         func_02004f3c(self + 0x10, a, base + 0xc40, c, 7, 0xc);

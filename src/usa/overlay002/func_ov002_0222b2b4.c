@@ -1,8 +1,3 @@
-/* func_ov002_0222b2b4: switch on data_ov002_022ce1a8.f_5a8 (state 0x78-0x80).
- * Body order follows ADDRESS order per C-44, not ascending case value:
- * case 0x80 first (.L_48), then 0x7f (.L_5c), 0x7e (.L_9c), 0x7d (.L_104),
- * 0x78 (.L_124), then 0x79-0x7c share the default body (.L_148).
- */
 typedef struct {
     unsigned short f_0;
     unsigned short f_2;
@@ -24,11 +19,11 @@ extern struct D016C data_ov002_022d008c;
 extern char data_ov002_022d0d8c[];
 
 extern int func_ov002_021bbdcc(int a);
-extern int func_ov002_02257790(Self *self, void (*fn)(void));
+extern int func_ov002_02257790(void *self, int (*fn)());
 extern void func_ov002_0226afa4(int a, unsigned short b);
 extern void func_ov002_0226af44(int a, unsigned short b, unsigned short c);
 extern void func_ov002_021debbc(Self *self, int a, int b);
-extern void func_ov002_021f2bb8(void);
+extern int func_ov002_021f2bb8(void *self, int player, int idx);
 
 int func_ov002_0222b2b4(Self *self) {
     int state = data_ov002_022ce1a8.f_5a8;

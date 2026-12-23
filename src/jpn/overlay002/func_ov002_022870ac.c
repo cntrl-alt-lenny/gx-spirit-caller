@@ -1,4 +1,4 @@
-/* func_ov002_022870ac: brief 236 C-39b — if-then form wrapping cross-call compare.
+/* func_ov002_022870ac: if-then form wrapping cross-call compare.
  *
  * Orig (0x54):
  *   push {r4, lr}; mov r4, r0

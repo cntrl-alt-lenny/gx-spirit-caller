@@ -1,5 +1,5 @@
 /* func_0207619c: double-buffer round-trip copy + validate, twice.
- * Same ctx/callback family as func_02075394.legacy.c (identical
+ * Same ctx/callback family as func_020752ac.legacy.c (identical
  * 0x3a4/0x3fc/0x58 and 0x2ec/0x348/0x5c copy shapes).
  */
 

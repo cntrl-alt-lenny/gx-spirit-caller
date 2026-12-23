@@ -1,8 +1,8 @@
-/* func_ov020_021aafcc: clear the 0xaa0-offset region of the work buffer,
+/* Ov020_ClearQuestion: clear the 0xaa0-offset region of the work buffer,
  * sized by the current page count * 0x360.
  *
- *     bl    func_0208de58
- *     ldr   r2, =data_ov020_021adf80
+ *     bl    Vram_GetBankBaseCD
+ *     ldr   r2, =gOv020_Allocator
  *     mov   r1, #0x360
  *     ldr   r3, [r2, #0x8d8]
  *     mul   r2, r3, r1
@@ -11,11 +11,11 @@
  *     bl    func_02094398
  */
 
-extern void *func_0208de58(void);
-extern char data_ov020_021adf80[];
+extern void *Vram_GetBankBaseCD(void);
+extern char gOv020_Allocator[];
 extern void func_02094398(int val, void *dest, unsigned int size);
 
-void func_ov020_021aafcc(void) {
-    char *buf = (char *)func_0208de58();
-    func_02094398(0, buf + 0xaa0, *(int *)(data_ov020_021adf80 + 0x8d8) * 0x360);
+void Ov020_ClearQuestion(void) {
+    char *buf = (char *)Vram_GetBankBaseCD();
+    func_02094398(0, buf + 0xaa0, *(int *)(gOv020_Allocator + 0x8d8) * 0x360);
 }

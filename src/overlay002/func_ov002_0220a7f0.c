@@ -3,7 +3,7 @@
  *   if (*(int*)(d016c+0xcf8) != 2)  return 0;
  *   return func_0220803c(self, x) ? 2 : 0;   (movne#2; moveq#0)
  *
- * C-14 lever (docs/research/codegen-walls.md): the orig picks r2 (not the
+ * C-14 lever: the orig picks r2 (not the
  * natural r1) for the cmp/load scratch across both predicated early
  * returns -- the target asm never sets up an extra register before the
  * final `bl`, meaning a second incoming arg `x` is already sitting in r1

@@ -1,4 +1,4 @@
-/* func_ov006_021b4048: callback-dispatch variant (brief-304 family) with a
+/* func_ov006_021b4048: callback-dispatch variant with a
  * state[4]=2 prologue and a func_020071a4 tail on the no-callback path.
  * Dispatch through the per-state callback table; on a truthy callback clear
  * the state's +4 flag and return 0. When there is no callback, kick the

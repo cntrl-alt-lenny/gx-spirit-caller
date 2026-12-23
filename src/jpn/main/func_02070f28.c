@@ -1,12 +1,4 @@
-/* func_02070f28: clear `(*data->ptr_4)->f_a4`.
- *
- *     ldr r0, .L_02071024
- *     mov r1, #0x0
- *     ldr r0, [r0, #0x4]       ; r0 = *(p + 0x4)
- *     str r1, [r0, #0xa4]      ; (*p4)->f_a4 = 0
- *     bx  lr
- *  .L_02071024: .word data_021a62f0
- */
+/* func_02070f28: clear `(*data->ptr_4)->f_a4`. */
 
 typedef struct entry_a4 {
     char _pad[0xa4];

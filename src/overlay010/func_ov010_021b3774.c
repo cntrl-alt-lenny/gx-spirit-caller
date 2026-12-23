@@ -9,8 +9,8 @@ extern unsigned int func_02006194(void);
 extern int func_02037208(int a0,int r1,int r2,int r3);
 extern int func_0207ec28(void *p);
 /* This caller passes dt in r1 in addition to the C definition's p. */
-extern int func_0207fd28(void *p, int dt);
-extern int func_0207f934(void *out, unsigned short count, void *cell, void *matrix, int *pos, int a, int b);
+extern int NNS_G2dTickCellAnimation(void *p, int dt);
+extern int NNS_G2dMakeCellToOams(void *out, unsigned short count, void *cell, void *matrix, int *pos, int a, int b);
 extern void func_ov010_021b3a14(void *p,int v);
 int func_ov010_021b3774(struct S *p,int dt,void *anim,struct Entry **out) {
  int count = func_0207ec28(anim);
@@ -50,12 +50,12 @@ int func_ov010_021b3774(struct S *p,int dt,void *anim,struct Entry **out) {
  if(p->index<p->min) p->index=p->min;
  else if(p->index>p->max) p->index=p->max;
  if(old!=p->index) func_02037208(0x38,-1,0,1);
- func_0207fd28(p,dt);
+ NNS_G2dTickCellAnimation(p,dt);
  { void *cell=p->cell;
  int used;
  pos[0]=p->x<<12;
  pos[1]=offset+((p->y+p->height*p->index)<<12);
- used=func_0207f934(*out,(unsigned short)count,cell,0,pos,0,0);
+ used=NNS_G2dMakeCellToOams(*out,(unsigned short)count,cell,0,pos,0,0);
  *out = used + *out;
  return used;
  }

@@ -24,10 +24,10 @@ typedef union {
 extern S021d2f84 data_ov002_022ce870;
 extern G73c data_ov002_022cd65c;
 extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
-extern int func_ov002_0229c6e8(int cmd);
+extern int func_ov002_0229c6e8(int arg);
 extern PackedVal *func_ov002_021afab0(int i);
 extern void func_ov002_021b1f08(int a, int b, int c, int combined);
-extern int func_ov002_021b0b24(void *self, int arg1);
+extern int func_ov002_021b0b24(int self, int arg1);
 
 void func_ov002_021d2e9c(void) {
     int bit15 = (data_ov002_022ce870.f0 & 0x8000) ? 1 : 0;
@@ -69,7 +69,7 @@ state_default:
         return;
     }
     if (bit15 == data_ov002_022cd65c.f4) {
-        func_ov002_021b0b24((void *)0x23, 1);
+        func_ov002_021b0b24(0x23, 1);
     }
     data_ov002_022ce870.f80c = 0;
 }

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200b1bc (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     setup call + COMMUTATIVE add (accumulator-operand-first) counted loop
- *   risk:       stride-8 element modeled as {int;int}; count*8 must lower to lsl#3; unsigned bcc/bls guard
- *   confidence: med
- */
 /* func_0200b1bc — setup call then counted add-loop over stride-8 elements (low word).
    add r0,r5,r0 => addend-first (commutative): write 'addend + e->v'. */
 

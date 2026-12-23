@@ -9,12 +9,8 @@
  *     str   r0, [r1, #0xd04]
  *     pop   {r3, pc}
  *
- * Brief 242 C-42 sub-shape 2 (pool-data + 2 global writes). Recipe
- * gotcha: orig allocates r1 for the pool and r0 for the literals
- * (despite r0 being "natural first choice" for a 0-arg fn). The
- * trick: function returns `1` — the last `mov r0, #1` does double-
- * duty as the field-write AND the return value, so mwcc must
- * allocate r1 (not r0) for the pool pointer.
+ * The trick: function returns `1` — the last `mov r0, #1` does double- duty as the field-write AND the
+ * return value, so mwcc must allocate r1 (not r0) for the pool pointer.
  */
 struct FuncOv002021aea58PoolStruct {
     char pad[3316];

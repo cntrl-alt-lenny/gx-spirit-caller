@@ -1,4 +1,4 @@
-; func_ov020_021aadcc — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_DrawQuestion — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -8,29 +8,29 @@
         .extern Task_PostLocked
         .extern data_02102bb0
         .extern data_02104e6c
-        .extern data_ov020_021adfc8
+        .extern gOv020_Quiz
         .extern func_02001c78
         .extern func_02001cec
         .extern func_02001d48
         .extern func_02001e20
         .extern func_02004f9c
         .extern func_02004fcc
-        .extern func_0208de58
-        .extern func_ov020_021aa3c0
-        .extern func_ov020_021aa620
-        .global func_ov020_021aadcc
+        .extern Vram_GetBankBaseCD
+        .extern Ov020_ExpandNameCodes
+        .extern Ov020_ReadQuizText
+        .global Ov020_DrawQuestion
         .arm
-func_ov020_021aadcc:
+Ov020_DrawQuestion:
     stmdb sp!, {r4, r5, r6, r7, r8, lr}
     sub sp, sp, #0x10
     mov r8, r0
     ldr r4, _LIT0
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r1, #0x0
     mov r7, r0
     mov r0, r8
     mov r2, r1
-    bl func_ov020_021aa620
+    bl Ov020_ReadQuizText
     add r0, r0, #0x4
     bic r5, r0, #0x3
     mov r0, r5
@@ -45,10 +45,10 @@ func_ov020_021aadcc:
     mov r0, r8
     mov r1, #0x0
     mov r2, r6
-    bl func_ov020_021aa620
+    bl Ov020_ReadQuizText
     mov r0, #0x0
     mov r1, r6
-    bl func_ov020_021aa3c0
+    bl Ov020_ExpandNameCodes
     add r0, r0, #0x4
     bic r5, r0, #0x3
     mov r0, r5
@@ -62,7 +62,7 @@ func_ov020_021aadcc:
     bl Fill32
     mov r0, r5
     mov r1, r6
-    bl func_ov020_021aa3c0
+    bl Ov020_ExpandNameCodes
     ldr r0, _LIT1
     mov r1, #0x1b
     mov r2, #0x100
@@ -130,6 +130,6 @@ func_ov020_021aadcc:
     bl Task_InvokeLocked
     add sp, sp, #0x10
     ldmia sp!, {r4, r5, r6, r7, r8, pc}
-_LIT0: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Quiz
 _LIT1: .word data_02102bb0
 _LIT2: .word data_02104e6c

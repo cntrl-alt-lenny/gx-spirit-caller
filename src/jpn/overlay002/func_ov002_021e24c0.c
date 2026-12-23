@@ -1,4 +1,4 @@
-/* func_ov002_021e24c0: family 3e76dd44 sibling of 021e2570 — same
+/* func_ov002_021e24c0: family 3e76dd44 sibling of 021e2480 — same
  * shape, constant 0xc.
  *
  *     push  {r3, r4, r5, r6, lr}

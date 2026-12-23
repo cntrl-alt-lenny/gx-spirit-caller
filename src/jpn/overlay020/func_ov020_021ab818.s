@@ -1,14 +1,14 @@
-; func_ov020_021ab818 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_AddRightMark — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adf80
-        .extern func_0207e550
-        .extern func_ov020_021aa810
-        .global func_ov020_021ab818
+        .extern gOv020_Allocator
+        .extern NNS_G2dGetCellDataByIdx
+        .extern Ov020_AddCellSprites
+        .global Ov020_AddRightMark
         .arm
-func_ov020_021ab818:
+Ov020_AddRightMark:
     stmdb sp!, {r3, r4, r5, lr}
     sub sp, sp, #0x10
     mov r3, #0x28
@@ -23,7 +23,7 @@ func_ov020_021ab818:
     ldr r0, [r0, #0x96c]
     mov r1, #0x2
     mov r4, r2
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     mov ip, #0x0
     mov r2, r0
     str ip, [sp]
@@ -32,7 +32,7 @@ func_ov020_021ab818:
     mov r0, r5
     mov r1, r4
     str ip, [sp, #0x4]
-    bl func_ov020_021aa810
+    bl Ov020_AddCellSprites
     add sp, sp, #0x10
     ldmia sp!, {r3, r4, r5, pc}
-_LIT0: .word data_ov020_021adf80
+_LIT0: .word gOv020_Allocator

@@ -1,4 +1,4 @@
-/* func_ov002_02212a44: brief 234 — helper(1-bit0, 2); return 0 (brief 228 V9a sibling).
+/* func_ov002_02212a44: helper(1-bit0, 2); return 0.
  *
  *   ldrh r0; mov r1, #2; lsl/lsr → bit0; rsb r0, r0, #1 → !bit0
  *   bl helper(!bit0, 2); mov r0, #0; pop

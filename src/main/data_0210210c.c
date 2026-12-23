@@ -1,4 +1,4 @@
-/* Brief 121 cluster D worked example — D-1 (dispatch / data-pointer table).
+/* D-1 (dispatch / data-pointer table).
  *
  * Pool: 1 of 98 native cluster D candidates per brief 113.
  * Address 0x0210210c, size 0x14 = 20 bytes = 5 pointers (naturally

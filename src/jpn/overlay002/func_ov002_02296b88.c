@@ -1,4 +1,4 @@
-/* func_ov002_02296b88: family 2244716a sibling of 02292a64 — same
+/* func_ov002_02296b88: family 2244716a sibling of 02292954 — same
  * shape, tail helper is func_ov002_02291104.
  *
  *     push  {r3, r4, r5, lr}

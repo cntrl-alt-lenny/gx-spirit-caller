@@ -1,10 +1,10 @@
 #include "ov004_core.h"
 
-extern int  func_ov004_021c9c80(int a, int b);
-extern void func_ov004_021d86ac(void *tag, int v, int n);
+extern char *func_ov004_021c9c80(int a, int b);
+extern void func_ov004_021d86ac(void *tag, char *v, int n);
 
 int func_ov004_021d40b0(void *arg0) {
-    int tmp;
+    char *tmp;
     int flag;
 
     if (*(int *)((char *)arg0 + 0x38) != 0) {

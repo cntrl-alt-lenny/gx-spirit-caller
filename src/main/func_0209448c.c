@@ -13,9 +13,8 @@
  *
  * Ships as `asm void`, same reason as Fill32: mwcc doesn't emit the
  * predicated `strlth {r0}` single-register conditional-store idiom
- * from any natural C loop form (see codegen-walls.md C-12, and
- * src/main/Fill32.c for the 4-byte-stride sibling with the identical
- * shape).
+ * from any natural C loop form (see src/main/Fill32.c for the 4-byte-stride
+ * sibling with the identical shape).
  */
 
 asm void func_0209448c(int value, void *dst, unsigned int size) {

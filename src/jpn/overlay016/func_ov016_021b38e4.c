@@ -5,11 +5,11 @@ extern char data_02102bb0[];
 extern int func_0208de24(void);
 extern void func_02094410(int val, int dst, int n);
 extern void func_02001cec(void *a, int b, int c);
-extern int func_0202c06c(int id);
-extern void func_02004f3c(void *a, int b, int c, int d, int e, int f);
+extern char *func_0202c06c(int id);
+extern void func_02004f3c(void *a, char *b, int c, int d, int e, int f);
 void func_ov016_021b38e4(void *arg0) {
     char *p = arg0;
-    int r;
+    char *r;
     if (*(int *)(p + 16) == *(int *)(p + 12)) return;
     *(int *)(p + 16) = *(int *)(p + 12);
     func_02094410(0, func_0208de24() + 8384, 13440);

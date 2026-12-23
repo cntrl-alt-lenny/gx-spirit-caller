@@ -1,4 +1,4 @@
-/* func_ov002_022abfc0: recovered C-42 resister (brief 254). The orig
+/* func_ov002_022abfc0: recovered C-42 resister. The orig
  * keeps 3 explicit compares; mwcc -O4 fuses an `==`-chain into a range
  * check, so use the SWITCH form (defeats the fusion — brief 254 got
  * 13/13 byte-identical).

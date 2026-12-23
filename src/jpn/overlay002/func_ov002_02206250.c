@@ -1,4 +1,4 @@
-/* func_ov002_02206250: 021ff3bc-query predicate — require the self query,
+/* func_ov002_02206250: 021ff2cc-query predicate — require the self query,
  * then report func_ov002_021ca310(self->b0, 0x1639) nonzero. */
 #include "ov002_core.h"
 

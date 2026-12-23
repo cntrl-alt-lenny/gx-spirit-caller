@@ -26,7 +26,7 @@ extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
 extern int func_ov002_0223de04(struct Node *self, int idx);
 
-int func_ov002_02216334(struct Node *self) {
+int func_ov002_02216334(struct Node *self, int unused1) {
     int n, i;
 
     n = ((u32)self->f_6 << 16) >> 24;

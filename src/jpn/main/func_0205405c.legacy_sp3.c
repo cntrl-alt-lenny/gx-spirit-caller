@@ -1,4 +1,4 @@
-extern void func_020a6c60(void *a0, void *a1, int a2, int a3);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern char data_020ffa30[];
 extern char data_020ffa24[];
 

@@ -7,9 +7,7 @@
  * reachable. table[n] spreads the 4 bits of n into 4 nibble lanes
  * (e.g. table[5] = table[0b0101] = 0x0101, table[11] = table[0b1011] =
  * 0x1101). The remaining 64 bytes have zero consumer evidence and are
- * carved separately as data_020b46a0 (still opaque). See
- * docs/research/data/cm-data-inference-3-2026-07-25.md and
- * docs/research/cm-data-020b4680-carve-2026-07-25.md.
+ * carved separately as data_020b46a0 (still opaque).
  */
 
 const unsigned short data_020b4680[16] = {

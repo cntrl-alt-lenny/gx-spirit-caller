@@ -1,10 +1,5 @@
 /* func_ov009_021ad124: two-arg thunk — forwards r1 as r0 to func_0202bfd4.
  *
- *     ldr ip, .L_021ad210
- *     mov r0, r1
- *     bx  ip
- * .L_021ad210: .word func_0202bfd4
- *
  * Takes two args, tail-calls `func_0202bfd4(arg2)`. The first arg
  * is discarded. Only one caller (func_ov009_021acf18), which
  * probably uses this as a stateless callback slot that the callee

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02000e34 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     INIT/CLEAR store-order globals + tail call passing func ptr
- *   risk:       Pool-word order/scheduling of the 3 literal loads may reorder vs orig.
- *   confidence: med
- */
 /* func_02000e34: clear three global fields (different bases), then tail-call
  * func_020057c0 with func_02001520 as its argument.
  *

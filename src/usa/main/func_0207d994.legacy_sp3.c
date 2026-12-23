@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207d994 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     two flag-gated tail calls (bit tests), sp3 frame
- *   risk:       ROUTE AS *.legacy_sp3.c (3-reg push, sub sp #4, pop pc). r5/r4 arg cache order and the second-bit early-return epilogue may differ
- *   confidence: med
- */
 /* func_0207d994 (main, class A, 0x38) — two flag-gated tail calls.
  *   push {r4,r5,lr}; sub sp,#4; mov r4,r1; mov r5,r0;
  *   ands r1,r4,#1; beq .L_1c; bl func_0207da8c;

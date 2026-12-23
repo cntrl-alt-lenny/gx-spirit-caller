@@ -7,7 +7,7 @@ typedef struct {
 extern char data_02100a84;
 extern char data_02100aa4;
 extern char data_02100ab0;
-extern void func_020a6c60(void *file, void *msg, int zero, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern void func_020a9698(void *out, void *lit3, void *arg2, int f0, int f4, int f8);
 extern void func_02057cb8(void *arg0, void *arg1, void *out2);
 

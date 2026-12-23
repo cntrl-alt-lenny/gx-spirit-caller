@@ -1,6 +1,6 @@
 extern void func_02078c48(void *dst, void *src, int n);
 extern void func_02078424(void *buf, void *src, int n);
-extern char data_02101fd4[];
+extern unsigned char data_02101fd4[64];
 
 void func_020783b0(void *a0, void *a1) {
     unsigned int field18;

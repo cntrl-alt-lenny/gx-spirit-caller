@@ -1,7 +1,7 @@
 /* func_ov002_022959f8: two-call guard, shared ret-0 (.L_1b8).
  *
- *     ldrh; b0 ; bl func_02259f74(b0); cmp#0; beq .L_1b8   -> ret != 0
- *     ldrh; 1-b0 ; bl func_021bbf50(1-b0); cmp#0; moveq#1; popeq -> if(==0) return 1
+ *     ldrh; b0 ; bl func_02259e8c(b0); cmp#0; beq .L_1b8   -> ret != 0
+ *     ldrh; 1-b0 ; bl func_021bbe70(1-b0); cmp#0; moveq#1; popeq -> if(==0) return 1
  *  .L_1b8: mov r0,#0; pop
  */
 

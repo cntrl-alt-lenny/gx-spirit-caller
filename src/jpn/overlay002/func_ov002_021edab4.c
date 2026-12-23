@@ -1,5 +1,5 @@
 /* func_ov002_021edab4: guard chain (idx range, self->b0 vs player, row-id,
- * core.h sink 021c1ef0 pass-through) then a final cd3f4 dual-field check. */
+ * core.h sink 021c1e10 pass-through) then a final cd314 dual-field check. */
 #include "ov002_core.h"
 
 int func_ov002_021edab4(struct Ov002Self *self, int player, int idx) {

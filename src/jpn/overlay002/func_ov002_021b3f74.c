@@ -1,4 +1,4 @@
-/* func_ov002_021b3f74: Cluster A 2-D 0x868 lookup → 021b3c5c(v,arg2,arg3),
+/* func_ov002_021b3f74: Cluster A 2-D 0x868 lookup → 021b3b7c(v,arg2,arg3),
  * normalised to 0/1. */
 extern unsigned short data_ov002_022cf0c6[];
 extern int func_ov002_021b3b7c(int a, int b, int c);

@@ -1,7 +1,7 @@
 /* func_ov002_02208f58: !bit0 per-player double-table OR-guard, frameless.
  *   idx = ((1 - self->b0) & 1) * 0x868;
  *   r = 1;
- *   if (*(int*)(cf178+idx)==0 && *(int*)(cf17c+idx)==0) r = 0;
+ *   if (*(int*)(cf098+idx)==0 && *(int*)(cf09c+idx)==0) r = 0;
  *   return r;     (&& gives cmpeq + conditional 2nd load reusing idx)
  */
 typedef unsigned short u16;

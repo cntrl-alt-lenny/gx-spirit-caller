@@ -10,8 +10,8 @@
  *     ldmia sp!, {pc}
  */
 
-extern int func_020453ac(int a, int b, int c, int d, int e);
+extern void *func_020453ac(int heap, void *p, int size, int d, int align);
 
-int func_02045420(int a, int b, int c, int d) {
-    return func_020453ac(a, b, c, d, 0x20);
+void *func_02045420(int heap, void *p, int size, int d) {
+    return func_020453ac(heap, p, size, d, 0x20);
 }

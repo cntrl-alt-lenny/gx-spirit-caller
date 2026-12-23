@@ -1,4 +1,4 @@
-/* Cluster D-2 — data_02101e64 (24 bytes, scalar array). */
+/* data_02101e64 (24 bytes, scalar array). */
 
 unsigned char data_02101e64[24] = {
     0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x66, 0x04, 0x00, 0x00, 0x00, 0x00,

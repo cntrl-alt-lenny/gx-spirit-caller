@@ -1,5 +1,5 @@
 /* func_ov009_021ad65c: scene-exit teardown. Tears down both sub-objects
- * (021adc54 / 021adc00), runs the seven fixed shutdown calls, blanks both
+ * (021adb74 / 021adb20), runs the seven fixed shutdown calls, blanks both
  * engines' master brightness via func_0208c79c(reg, -0x10), then either kicks
  * the deferred-exit task (func_02007188) when data_02103fcc[0x24] is set —
  * returning 0 — or reports func_02000ef8's idle state. (ov009_core.h) */

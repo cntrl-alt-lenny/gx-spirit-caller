@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02033cec (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     init store-order (f0,b4,b5 then call then b15,f18); save arg3 across call
- *   risk:       func_020a69a0 arg2 assumed = preserved entry r1; store/setup scheduling around the call may differ
- *   confidence: med
- */
 /* func_02033cec — struct init: stores + one fill call */
 
 typedef struct {

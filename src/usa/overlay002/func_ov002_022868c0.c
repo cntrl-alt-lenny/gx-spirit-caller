@@ -1,4 +1,4 @@
-/* func_ov002_022868c0: player=1-self->b0; if self->h16 (signed) >= cf16c
+/* func_ov002_022868c0: player=1-self->b0; if self->h16 (signed) >= cf08c
  * row[player] return 1; else return h14 >= h16 (unsigned). */
 
 typedef unsigned short u16;

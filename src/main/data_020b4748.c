@@ -1,4 +1,4 @@
-/* Brief 119 cluster C worked example — 16-element const u16 array (32 bytes).
+/* 16-element const u16 array (32 bytes).
  *
  * Address 0x020b4748, size exactly 32 bytes (16 × u16). Size is naturally
  * 4-byte aligned, so mwldarm's .rodata-section-size rounding doesn't add

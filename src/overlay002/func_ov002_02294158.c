@@ -1,4 +1,4 @@
-/* func_ov002_02294158: brief 236 — helper(bit0, 0xff8, -1) > 0. Sibling of 0228849c.
+/* func_ov002_02294158: helper(bit0, 0xff8, -1) > 0. Sibling of 0228849c.
  */
 
 struct F02294158_F2 {

@@ -1,0 +1,11 @@
+void func_ov015_021b22f4(void *arg0, int arg1) {
+    char *p = arg0;
+    int span = *(short *)(p + 86) - *(short *)(p + 78);
+    int q;
+    if (arg1 < *(int *)(p + 96)) arg1 = *(int *)(p + 96);
+    if (arg1 > *(int *)(p + 92)) arg1 = *(int *)(p + 92);
+    *(int *)(p + 104) = arg1;
+    if (*(int *)(p + 96) == *(int *)(p + 92)) q = 0;
+    else q = span * (arg1 - *(int *)(p + 96)) / (*(int *)(p + 92) - *(int *)(p + 96));
+    *(int *)(p + 4) = q;
+}

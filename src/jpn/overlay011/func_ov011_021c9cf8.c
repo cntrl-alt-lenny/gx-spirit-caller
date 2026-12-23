@@ -1,4 +1,4 @@
-/* func_ov011_021c9cf8: when idle (021d1d18 clear, 021cf2dc set, 403c.278 bit clear)
+/* func_ov011_021c9cf8: when idle (021d1c28 clear, 021cf218 set, 403c.278 bit clear)
  * and the 403c.260 bit is clear, run func_02006160. */
 #include "ov011_core.h"
 extern int func_ov011_021d1c28(void);

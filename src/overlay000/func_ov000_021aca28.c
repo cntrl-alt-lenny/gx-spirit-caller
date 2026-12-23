@@ -1,7 +1,7 @@
 /* func_ov000_021aca28: if the +0x98 ready bit (30) is set, build two scratch
  * records, dispatch the locked task, then clear the task slot + ready bit. */
-extern void func_0207f884(void *);
-extern void func_0207f85c(void *);
+extern void NNS_G2dInitImageProxy(void *);
+extern void NNS_G2dInitImagePaletteProxy(void *);
 extern int func_0201ef10(int);
 extern void func_0201ee1c(int, int, int, void *, int);
 extern void Task_InvokeLocked(int);
@@ -21,8 +21,8 @@ void func_ov000_021aca28(struct Ov000Task *s) {
     if (((s->flags << 1) >> 31) == 0) {
         return;
     }
-    func_0207f884(a);
-    func_0207f85c(b);
+    NNS_G2dInitImageProxy(a);
+    NNS_G2dInitImagePaletteProxy(b);
     func_0201ee1c(s->f74, s->f7c, func_0201ef10((s->flags << 15) >> 27), b,
                   s->f9c >> 16);
     Task_InvokeLocked(s->task);

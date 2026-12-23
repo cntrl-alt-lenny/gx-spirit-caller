@@ -1,5 +1,5 @@
-/* func_ov011_021d1ed8: special-case kind 0x6A under 0201a498 -> 0x2D; else map
- * kind via the 035d0 byte table and forward to 021d1f04. */
+/* func_ov011_021d1ed8: special-case kind 0x6A under 0201a464 -> 0x2D; else map
+ * kind via the 035d0 byte table and forward to 021d1e14. */
 #include "ov011_core.h"
 extern int func_0201a464(void);
 extern int func_ov011_021d1e14(int v, int arg1);

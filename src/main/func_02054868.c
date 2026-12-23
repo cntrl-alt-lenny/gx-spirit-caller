@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02054868 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     stack-buffer pipeline (declare buffers, sequential calls)
- *   risk:       mwcc may order buf0/buf1 differently or size frame !=0x68; buffer sizes guessed
- *   confidence: med
- */
 /* func_02054868: sequential pipeline over two stack buffers. buf1 (at
  * sp+0x10) is initialised by func_0207cfbc, filled by func_0207cfb0,
  * transformed into buf0 (at sp+0, 16 bytes) by func_0207cfa4, which is

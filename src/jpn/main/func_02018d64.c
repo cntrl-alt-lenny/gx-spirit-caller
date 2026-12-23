@@ -1,5 +1,5 @@
 /* func_02018d64: entry = GetSystemWork() + (func_020191dc(a0)-1)*24; return bit1
- * of entry->f16. Stride-24 family (cf. 020191dc). */
+ * of entry->f16. Stride-24 family (cf. 020191a8). */
 extern char *GetSystemWork(void);
 extern int func_020191dc(int);
 int func_02018d64(int a0){

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200ade8 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     null-guard early-return + guarded-invoke + unrolled ldr/bl chain
- *   risk:       struct padding offsets guessed (only the listed offsets are load-bearing); field types void*
- *   confidence: high
- */
 /* func_0200ade8 — null-guard then guarded-invoke pair + straight bl dispatch chain; returns 1. */
 
 extern void Task_InvokeLocked(void *t);

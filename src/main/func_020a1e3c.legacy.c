@@ -13,7 +13,7 @@
  *  .L_020a1e64: .word data_021a98fc
  *
  * Cloud verified byte-identical with sp2p3 in brief 036's research
- * note (docs/research/style-a-epilogue.md).
+ * note.
  */
 
 extern int  OS_DisableIrq(void);

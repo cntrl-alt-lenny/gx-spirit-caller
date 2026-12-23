@@ -2,7 +2,7 @@
  * (cm-data-inference-5). No consumer evidence found anywhere in the
  * project (textual grep + full relocs.txt cross-check across all 3
  * regions) -- left as a raw opaque byte array rather than guessing a
- * shape. See docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * shape.
  */
 
 const unsigned char data_020b46b8[40] = {

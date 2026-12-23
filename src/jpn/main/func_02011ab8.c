@@ -4,7 +4,7 @@ extern int func_02018f4c(void);
 extern int func_02018f5c(void);
 extern void func_020117b0(int a, int b, int c, int d, int e);
 
-void func_02011ab8(void) {
+void func_02011ab8(int unused0, int unused1) {
     int v1 = func_020191dc();
     int v3;
     int v4;

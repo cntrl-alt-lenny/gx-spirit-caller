@@ -1,4 +1,4 @@
-/* func_ov002_022381fc: brief 230 C-39d — D1 with pool literal arg.
+/* func_ov002_022381fc: D1 with pool literal arg.
  *
  *     bl helper(bit0, 3000); re-read; bl helper(!bit0, 3000); return 0
  *

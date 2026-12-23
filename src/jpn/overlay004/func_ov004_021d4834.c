@@ -1,5 +1,5 @@
-/* func_ov004_021d4834: seed a timer record's unk30 from 02033390 (16 if 1, else
- * 39), raise unk38, reset unk3C. Sibling of 021d4004/021d4238. */
+/* func_ov004_021d4834: seed a timer record's unk30 from 02033340 (16 if 1, else
+ * 39), raise unk38, reset unk3C. Sibling of 021d3f24/021d4158. */
 #include "ov004_core.h"
 extern void *func_02032638(void);
 extern int func_02033340(void *ctx);

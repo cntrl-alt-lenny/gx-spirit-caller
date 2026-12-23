@@ -1,5 +1,5 @@
-/* func_ov002_02204240: 021ff320 forwarding predicate — only when the cf016c
- * global's +0xCF8 slot is 2: require the query, then report 021ff354(self,
+/* func_ov002_02204240: 021ff230 forwarding predicate — only when the cf016c
+ * global's +0xCF8 slot is 2: require the query, then report 021ff264(self,
  * arg1) nonzero. */
 
 extern char data_ov002_022d008c[];

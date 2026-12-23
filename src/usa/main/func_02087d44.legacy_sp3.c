@@ -1,4 +1,4 @@
-/* func_02087d44: sibling of 02087d7c (different helper).
+/* func_02087d44: sibling of 02087c94 (different helper).
  *
  *     stmfd sp!, {lr}; sub sp, sp, #4
  *     ldr r0, [r0]; cmp r0, #0

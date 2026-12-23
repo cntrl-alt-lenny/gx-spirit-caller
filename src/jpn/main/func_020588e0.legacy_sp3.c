@@ -1,7 +1,7 @@
 extern int func_0206015c(void *a0, int a1, int *out);
 extern void func_0205ff60(void *a0, int a1, void *a2);
 extern void func_02058560(void *a0, int a1, int a2);
-extern void func_020a6c60(void *a0, void *a1, int a2, int a3);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern char data_02100290[];
 extern char data_021002b8[];
 extern char data_021002d0[];

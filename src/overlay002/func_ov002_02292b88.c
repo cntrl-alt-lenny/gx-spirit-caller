@@ -1,7 +1,7 @@
-/* func_ov002_02292b88: brief 228 C-39 wave 3 — single-arg helper, signed bool.
+/* func_ov002_02292b88: single-arg helper, signed bool.
  *
- * Variant V0, size 0x24. Brief 227's bool-from-helper
- * recipe + arg variant. See `docs/research/brief-228-c39-wave3-sub-shapes.md`.
+ * Variant V0, size 0x24. Bool-from-helper
+ * recipe + arg variant.
  */
 
 struct F02292b88_F2 {

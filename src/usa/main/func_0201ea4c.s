@@ -9,7 +9,7 @@
         .extern func_0201e8d4
         .extern func_0207e9f0
         .extern func_0207f7e0
-        .extern func_0207f84c
+        .extern NNS_G2dMakeCellToOams
         .extern func_020943b0
         .global func_0201ea4c
         .arm
@@ -44,7 +44,7 @@ func_0201ea4c:
     ldr r2, [sp, #0x14]
     mov r1, #0x20
     str r8, [sp, #0x10]
-    bl func_0207f84c
+    bl NNS_G2dMakeCellToOams
     ldr r1, [r7, #0x18]
     mov r6, r0
     ldr r1, [r1, #0x4]

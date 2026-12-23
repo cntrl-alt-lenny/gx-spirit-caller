@@ -1,5 +1,5 @@
-/* func_ov002_021f8508: when the pending flag (ce288+1460) is clear, run the
- * default handler (021f4a4c) first, then forward to func_ov002_021faa84. */
+/* func_ov002_021f8508: when the pending flag (ce1a8+1460) is clear, run the
+ * default handler (021f495c) first, then forward to func_ov002_021faa84. */
 #include "ov002_core.h"
 extern void func_ov002_021f495c(void *a);
 extern int func_ov002_021faa84(void *a, int b);

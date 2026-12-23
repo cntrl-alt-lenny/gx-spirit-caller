@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203624c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     GUARD chain (movs/ldmeq early-ret, ldrsb<0 ret) + clamp + two calls
- *   risk:       Struct offsets 0x5c/0x6a inferred from asm; if real struct differs offsets shift. Verified byte-exact as written.
- *   confidence: high
- */
 extern int func_02036080(void *p, int v);
 
 struct S0203624c {

@@ -1,8 +1,6 @@
 /* data_020c3bc0 (232 bytes, 4-aligned): StateMain handler-index table.
  * Sole reader: src/main/func_02000c4c.c:14,27,31,40 ("StateMain_GetHandler
- * ByIndex" per docs/research/naming-plan/main-naming.md:17; see also
- * docs/research/dossiers/02000c4c.md and docs/research/xref/DataToFunction.md
- * :149). Flat int[58]:
+ * ByIndex"). Flat int[58]:
  *   v = data_020c3bc0[idx];
  *   v == -1        -> sentinel, no handler
  *   v & 0xff000000 -> v is itself a raw code/data address; return as-is

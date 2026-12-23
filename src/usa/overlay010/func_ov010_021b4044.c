@@ -5,11 +5,11 @@ extern char data_ov010_021b8ab4[];
 extern char data_ov010_021b8b14[];
 extern char data_ov010_021b8800[];
 extern char data_02104e6c[];
-extern void func_020a6a08(void *a, int b);
-extern char *func_020a6934(void *a, void *b);
+extern void STD_CopyString(void *a, int b);
+extern char *STD_SearchString(void *a, void *b);
 void func_ov010_021b4044(void *arg0, int arg1) {
     char *p;
-    func_020a6a08(arg0, *(int *)(data_ov010_021b8ab4 + arg1 * 4));
-    p = func_020a6934(arg0, data_ov010_021b8b14);
+    STD_CopyString(arg0, *(int *)(data_ov010_021b8ab4 + arg1 * 4));
+    p = STD_SearchString(arg0, data_ov010_021b8b14);
     *p = *(signed char *)(data_ov010_021b8800 + ((unsigned int)(*(int *)(data_02104e6c + 4) << 29) >> 29));
 }

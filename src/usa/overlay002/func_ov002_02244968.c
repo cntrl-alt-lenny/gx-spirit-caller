@@ -1,4 +1,4 @@
-/* func_ov002_02244968: family 8 sibling (same helper as 02243290). */
+/* func_ov002_02244968: family 8 sibling (same helper as 022431a8). */
 struct F02244a50 {
     char pad[0x14];
     struct {

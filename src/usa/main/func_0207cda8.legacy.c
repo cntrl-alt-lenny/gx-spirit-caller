@@ -1,6 +1,5 @@
 extern unsigned char data_021a07dc;
 extern unsigned char data_021a07e0[];
-extern int func_020b377c(int num, int den);
 
 int func_0207cda8(void) {
     int sum = 0;
@@ -15,7 +14,7 @@ int func_0207cda8(void) {
         for (i = 0; i < count; i++) {
             sum += data_021a07e0[i];
         }
-        sum = func_020b377c(sum, count);
+        sum = sum / count;
     }
     return sum & 0xff;
 }

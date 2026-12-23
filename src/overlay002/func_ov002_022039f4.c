@@ -1,4 +1,4 @@
-/* func_ov002_022039f4: brief 230 C-39d — eq-check early + helper(bit0, f0, 0) != 0 tail.
+/* func_ov002_022039f4: eq-check early + helper(bit0, f0, 0) != 0 tail.
  *
  *     bl helper1(bit0); cmp #0; moveq #0; popeq
  *     ldrh r1, [r4]; mov r2, #0; ldrh r0; lsl/lsr → bit0

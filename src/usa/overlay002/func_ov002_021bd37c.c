@@ -1,4 +1,4 @@
-/* func_ov002_021bd37c: count how many slots in player (arg0&1)'s cf16c table
+/* func_ov002_021bd37c: count how many slots in player (arg0&1)'s cf08c table
  * map (via func_0202b824) to type 0x16 AND whose func_0202b86c mapping equals
  * arg1. */
 #include "ov002_core.h"

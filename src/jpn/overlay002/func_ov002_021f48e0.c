@@ -1,6 +1,4 @@
-/* func_ov002_021f48e0: C-39b — helper-reuse without sign-check.
- *
- * Orig shape (48 B, 12 ARM insns):
+/* Orig shape (48 B, 12 ARM insns):
  *
  *     push  {r4, lr}
  *     mov   r4, r0
@@ -15,17 +13,13 @@
  *     mov   r0, #1
  *     pop   {r4, pc}
  *
- * Brief 226 C-39b sub-variant — helper-reuse without a sign-check.
- * n is held in r1 across the bitfield-extract sequence and consumed
- * as helper2's second argument. No branch, no comparison.
+ * No branch, no comparison.
  *
  * Note: source-XOR operand order matters for mwcc's scheduler.
  * `self->f2.bit0 ^ self->f2.bit14` emits bit14-extract first
  * (matching orig); the reversed order `bit14 ^ bit0` emits
  * bit0-extract first — same XOR result but different instruction
  * sequence.
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
  */
 
 struct Func021f49d0F2 {

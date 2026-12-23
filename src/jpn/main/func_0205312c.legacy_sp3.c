@@ -13,6 +13,6 @@
 
 extern int func_02053614(void);
 
-int func_0205312c(void) {
+int func_0205312c(int unused0) {
     return func_02053614() == 1 ? 1 : 0;
 }

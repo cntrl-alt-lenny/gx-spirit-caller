@@ -1,4 +1,4 @@
-/* func_ov002_02204b98: brief 236 — helper(bit0, 11, 0x1846) != 0.
+/* func_ov002_02204b98: helper(bit0, 11, 0x1846) != 0.
  */
 
 struct F02204c88_F2 {

@@ -1,4 +1,4 @@
-/* func_ov011_021d0eec: sibling of 021d0f8c — store a coordinate pair into the
+/* func_ov011_021d0eec: sibling of 021d0ec8 — store a coordinate pair into the
  * two parallel stride-0x28 actor arrays at +0x4660 / +0x4664.
  *
  *     mov   r3, #0x28

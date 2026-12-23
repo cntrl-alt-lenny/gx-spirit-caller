@@ -1,9 +1,9 @@
 #pragma thumb on
-extern int func_020b377c(int a, int b);
-extern void func_ov004_021dbc54(unsigned char *p, unsigned char *q, int n);
-void func_ov004_021dbd58(unsigned char *a, int b, unsigned char *c) {
-    int h = func_020b377c(b, 2);
-    func_ov004_021dbc54(c, a + h, h);
-    func_ov004_021dbc54(c + h, a, h);
-    func_ov004_021dbc54(a, c, b);
+#include "ov004_aoss.h"
+/* Swaps the halves of the data. */
+void func_ov004_021dbd58(u8 *data, int size, u8 *buffer) {
+    int half = size / 2;
+    func_ov004_021dbc54(buffer, data + half, half);
+    func_ov004_021dbc54(buffer + half, data, half);
+    func_ov004_021dbc54(data, buffer, size);
 }

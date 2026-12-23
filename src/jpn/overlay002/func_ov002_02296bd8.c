@@ -1,4 +1,4 @@
-/* func_ov002_02296bd8: brief 234 — helper(bit0, fld5) >= 2 (interleaved 2-bitfield).
+/* func_ov002_02296bd8: helper(bit0, fld5) >= 2 (interleaved 2-bitfield).
  *
  *   ldrh r0; lsl r1, r0, #26; lsl r2, r0, #31; lsr r0, r2, #31; lsr r1, r1, #27
  *   bl helper(bit0, fld5); cmp #2; movge #1; movlt #0; pop

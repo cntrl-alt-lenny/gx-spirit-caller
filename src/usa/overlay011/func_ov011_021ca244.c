@@ -1,5 +1,5 @@
 /* func_ov011_021ca244: (re)create the view's main task — tear down the old one,
- * pick its entry from the mode-selected 38a8/38e8 table, spawn via 02006c0c,
+ * pick its entry from the mode-selected 38a8/38e8 table, spawn via 02006bf0,
  * and cache the task handle/priority/flags into 403c. */
 #include "ov011_core.h"
 extern void Task_InvokeLocked(int task);

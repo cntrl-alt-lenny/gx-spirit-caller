@@ -1,4 +1,4 @@
-/* func_ov002_021fbda0: brief 236 — helper1(bit0, f0, 1, 0); return helper2(self, arg1).
+/* func_ov002_021fbda0: helper1(bit0, f0, 1, 0); return helper2(self, arg1).
  *
  *   push {r3, r4, r5, lr}; mov r5, r0
  *   ldrh r0 (f2); mov r4, r1; ldrh r1 (f0); lsl/lsr → bit0; mov r2, #1; mov r3, #0

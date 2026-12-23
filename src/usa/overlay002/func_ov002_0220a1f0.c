@@ -1,5 +1,5 @@
 /* func_ov002_0220a1f0: only when the cf016c global's +0xCF8 slot is 2, report
- * 021b359c(opponent, 0x1318) clear. */
+ * 021b34bc(opponent, 0x1318) clear. */
 #include "ov002_core.h"
 
 extern char data_ov002_022d008c[];

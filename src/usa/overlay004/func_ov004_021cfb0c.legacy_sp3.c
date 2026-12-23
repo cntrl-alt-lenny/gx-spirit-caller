@@ -5,6 +5,8 @@
  * flag halfword at +0x10 that's -1 or 0x400 depending on `flag`), submit
  * via func_0201e564, then Task_Invoke the handle.
  */
+#include "ov004_wifi.h"
+
 extern int func_0202bdf8(int c);
 extern void func_0201d428(void *cmd);
 extern void func_0201e564(void *cmd);

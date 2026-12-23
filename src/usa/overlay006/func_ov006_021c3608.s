@@ -8,7 +8,7 @@
         .extern data_ov006_021cdd88
         .extern func_0202160c
         .extern func_0202165c
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov006_021c3608
         .arm
 func_ov006_021c3608:
@@ -167,7 +167,7 @@ func_ov006_021c3608:
     mul r0, r2, r0
     ldr r1, [r4, #0x8]
     sub r1, r1, #0x6
-    bl func_020b377c
+    bl _s32_div_f
     add r8, r8, r0
 .L_230:
     mov r0, r5

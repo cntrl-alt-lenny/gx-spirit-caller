@@ -25,7 +25,7 @@ typedef struct {
     unsigned short lo : 8;
     unsigned short hi : 8;
 } Dc0Hdr;
-extern Dc0Hdr data_ov008_021b2ca0_alias;
+extern Dc0Hdr data_ov008_021b2ca0;
 
 typedef struct {
     char _pad54[0x54];
@@ -35,7 +35,7 @@ extern Bac data_02104acc;
 
 void func_ov008_021ac128(void) {
     int flag = 0;
-    int idx = data_ov008_021b2ca0_alias.lo + data_ov008_021b2ca0_alias.hi;
+    int idx = data_ov008_021b2ca0.lo + data_ov008_021b2ca0.hi;
     Ov008Entry *entry = &data_ov008_021b2670[idx];
 
     func_ov008_021b1ce8(entry->f4);

@@ -7,8 +7,7 @@
  * table's actual body layout, same convention as func_0200111c.c).
  *
  * legacy (sp2p3) routing: every exit is a separate pop{lr}+bx lr
- * (2-step, Style A) in the .s, not a fused pop{regs,pc} -- see
- * docs/research/style-a-epilogue.md.
+ * (2-step, Style A) in the .s, not a fused pop{regs,pc}.
  */
 
 typedef struct {

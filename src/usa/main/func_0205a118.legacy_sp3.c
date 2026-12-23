@@ -1,0 +1,205 @@
+extern void *__memcpy(void *dst, const void *src, unsigned long n);
+extern char *func_02055224(char *str);
+extern int func_0205a900(int *self, int key, int value);
+extern int func_0205add8(void *a, char *b, char *c);
+extern int func_0205ae18(void *a, char *b, char *c);
+extern int func_0205ff4c(void *p, char *msg);
+extern void func_0206043c(char *dst, char *src, int n);
+extern int func_020aace8(const char *s);
+extern int func_020acd0c(const char *s);
+extern unsigned char data_020c35e0[];
+extern char data_021006e8[];
+extern char data_02100704[];
+extern char data_02100714[];
+extern char data_0210071c[];
+extern char data_0210072c[];
+extern char data_02100734[];
+extern char data_02100740[];
+extern char data_0210074c[];
+extern char data_02100758[];
+extern char data_02100764[];
+extern char data_02100770[];
+extern char data_02100788[];
+extern char data_02100798[];
+extern char data_0210079c[];
+extern char data_021007a0[];
+extern char data_021007a4[];
+extern char data_021007ac[];
+extern char data_021007b8[];
+extern char data_021007cc[];
+extern char data_021007e0[];
+extern char data_021007ec[];
+extern char data_021007f4[];
+extern char data_021007fc[];
+extern char data_02100804[];
+extern char data_0210080c[];
+extern char data_02100814[];
+extern char data_0210081c[];
+extern char data_02100824[];
+int func_0205a118(int *self, int key, char *value) {
+    int base = *self;
+    char buf[256];
+    int result;
+    if (!value) {
+        func_0205ff4c(self, data_02100704);
+        return 2;
+    }
+    switch (key) {
+    case 0x700:
+        if (!*value) { func_0205ff4c(self, data_02100704); return 2; }
+        func_0206043c(buf, value, 31);
+        func_0206043c((char *)(base + 0x110), buf, 31);
+        result = func_0205ae18(self, data_02100714, buf);
+        if (result) return result;
+        break;
+    case 0x701:
+        if (!*value) { func_0205ff4c(self, data_02100704); return 2; }
+        func_0206043c(buf, value, 21);
+        func_0206043c((char *)(base + 0x12f), buf, 21);
+        result = func_0205ae18(self, data_0210071c, buf);
+        if (result) return result;
+        break;
+    case 0x702:
+        if (!*value) { func_0205ff4c(self, data_02100704); return 2; }
+        func_0206043c(buf, value, 51);
+        func_02055224(buf);
+        func_0206043c((char *)(base + 0x144), buf, 51);
+        result = func_0205add8(self, data_0210072c, buf);
+        if (result) return result;
+        break;
+    case 0x703:
+        if (!*value) { func_0205ff4c(self, data_02100704); return 2; }
+        func_0206043c(buf, value, 31);
+        func_0206043c((char *)(base + 0x177), buf, 31);
+        result = func_0205add8(self, data_02100734, buf);
+        if (result) return result;
+        break;
+    case 0x704:
+        func_0206043c(buf, value, 31);
+        result = func_0205ae18(self, data_02100740, buf);
+        if (result) return result;
+        break;
+    case 0x705:
+        func_0206043c(buf, value, 31);
+        result = func_0205ae18(self, data_0210074c, buf);
+        if (result) return result;
+        break;
+    case 0x707:
+        func_0206043c(buf, value, 76);
+        result = func_0205ae18(self, data_02100758, buf);
+        if (result) return result;
+        break;
+    case 0x708:
+        func_0206043c(buf, value, 11);
+        result = func_0205ae18(self, data_02100764, buf);
+        if (result) return result;
+        break;
+    case 0x709:
+        if (func_020aace8(value) != 2) { func_0205ff4c(self, data_02100770); return 2; }
+        func_0206043c(buf, value, 3);
+        result = func_0205ae18(self, data_02100788, buf);
+        if (result) return result;
+        break;
+    case 0x70b:
+        {
+            int c = *value;
+            c = (c < 0 || c >= 0x80) ? c : data_020c35e0[c];
+            if ((char)c == 'M') { __memcpy(buf, data_02100798, 2); }
+            else if ((char)c == 'F') { __memcpy(buf, data_0210079c, 2); }
+            else { __memcpy(buf, data_021007a0, 2); }
+        }
+        result = func_0205ae18(self, data_021007a4, buf);
+        if (result) return result;
+        break;
+    case 0x706:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_021007ac, buf);
+        if (result) return result;
+        break;
+    case 0x70d:
+        result = func_0205a900(self, 0x70d, func_020acd0c(value));
+        if (result) return result;
+        break;
+    case 0x70e:
+        result = func_0205a900(self, 0x70e, func_020acd0c(value));
+        if (result) return result;
+        break;
+    case 0x70f:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_021007b8, buf);
+        if (result) return result;
+        break;
+    case 0x710:
+        result = func_0205a900(self, 0x710, func_020acd0c(value));
+        if (result) return result;
+        break;
+    case 0x711:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_021007cc, buf);
+        if (result) return result;
+        break;
+    case 0x712:
+        result = func_0205a900(self, 0x712, func_020acd0c(value));
+        if (result) return result;
+        break;
+    case 0x714:
+        result = func_0205a900(self, 0x714, func_020acd0c(value));
+        if (result) return result;
+        break;
+    case 0x715:
+        result = func_0205a900(self, 0x715, func_020acd0c(value));
+        if (result) return result;
+        break;
+    case 0x716:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_021007e0, buf);
+        if (result) return result;
+        break;
+    case 0x717:
+        func_0206043c(buf, value, 51);
+        result = func_0205ae18(self, data_021007ec, buf);
+        if (result) return result;
+        break;
+    case 0x718:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_021007f4, buf);
+        if (result) return result;
+        break;
+    case 0x719:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_021007fc, buf);
+        if (result) return result;
+        break;
+    case 0x71a:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_02100804, buf);
+        if (result) return result;
+        break;
+    case 0x71b:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_0210080c, buf);
+        if (result) return result;
+        break;
+    case 0x71c:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_02100814, buf);
+        if (result) return result;
+        break;
+    case 0x71d:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_0210081c, buf);
+        if (result) return result;
+        break;
+    case 0x71e:
+        func_0206043c(buf, value, 256);
+        result = func_0205ae18(self, data_02100824, buf);
+        if (result) return result;
+        break;
+    default:
+        func_0205ff4c(self, data_021006e8);
+        return 2;
+    }
+    return 0;
+}
+
+

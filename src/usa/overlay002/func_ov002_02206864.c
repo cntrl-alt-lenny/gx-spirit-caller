@@ -1,5 +1,3 @@
-/* func_ov002_02206864: C-39b helper1(bit0, 11, f0) eq-check + tail-call. */
-
 struct F02206954_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
 struct F02206954_Self { unsigned short f0; struct F02206954_F2 f2; };
 

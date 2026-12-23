@@ -1,6 +1,5 @@
 /* data_ov000_021b562c (12 bytes, 4-aligned): table of 3 DATA pointers,
- * NOT a jump table despite the census's "jump_table" shape label
- * (docs/research/data/cm-data-restock-census-2026-08-03.md:311) --
+ * NOT a jump table despite the census's "jump_table" shape label --
  * verified per this wave's required cross-check: all 3 words are
  * confirmed real relocations (relocs.txt:627-629, `from:0x021b562c/
  * 5630/5634 kind:load to:0x021b6460/6478/6490`, all `module:overlay(0)`),
@@ -57,8 +56,7 @@
  * lookup, not a fixed-offset read. Lines 68-70: the selected pointer
  * becomes arg0 to `func_02006c0c` (`mov r1,#0x4; mov r2,#0x0; bl
  * func_02006c0c`) -- the project's confirmed task-creation convention,
- * `func_02006c0c(template, 4, 0)` (docs/research/constants/
- * MainConstants.md "func_02006c0c task-creation convention"; the one
+ * `func_02006c0c(template, 4, 0)` (the one
  * shipped call site, src/overlay000/func_ov000_021aae34.c, types the
  * first argument plain `int`). This settles the shape: an indexed
  * template-pointer lookup table for a task spawn, not a switch/goto

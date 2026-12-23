@@ -1,6 +1,4 @@
-/* func_020190c8: C-42 — helper1 cond + helper2 cmp-bool tail.
- *
- *   push {r3, lr}
+/* push {r3, lr}
  *   bl func_020190b8
  *   cmp r0, #0; beq L_end
  *   bl func_0201908c

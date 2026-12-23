@@ -1,6 +1,6 @@
 /* func_ov002_022334e8: opponent (1-self->b0) per-player guard chain.
- * If cf17c[opp*0x868] is 0, bail. Else pull slot id from
- * cf16c[opp*0x868+0x260], run several guard predicates, and dispatch to
+ * If cf09c[opp*0x868] is 0, bail. Else pull slot id from
+ * cf08c[opp*0x868+0x260], run several guard predicates, and dispatch to
  * one of three tail actions depending on which guards pass. Every path
  * shares a single "return 0" epilogue. */
 #include "ov002_core.h"
@@ -15,7 +15,7 @@ extern void func_ov002_021d86ec(int a);
 extern void func_ov002_021e1304(int a, int b, int c);
 extern void func_ov002_021e2728(int a);
 extern void func_ov002_021e2c30(int a0, int a1, int a2);
-extern int func_ov002_0227acc8(int a, int b, int c, int d);
+extern int func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_022334e8(struct Ov002Self *self)
 {
@@ -39,7 +39,7 @@ int func_ov002_022334e8(struct Ov002Self *self)
             if (func_ov002_021bc538(self->b0) != 0
                 && ((int (*)(int))func_ov002_021ca1d8)(self->b0) != 0) {
                 func_ov002_0227acc8(self->b0,
-                    (int)(data_ov002_022cf08c + (((1 - self->b0) & 1) * 0x868) + 0x260), 1, 0);
+                    data_ov002_022cf08c + (((1 - self->b0) & 1) * 0x868) + 0x260, 1, 0);
                 goto end;
             }
             func_ov002_021e1304(1 - self->b0, 1, 1);

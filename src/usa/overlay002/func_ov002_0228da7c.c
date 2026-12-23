@@ -1,7 +1,7 @@
-/* func_ov002_0228da7c: minimal pass-through thunk to func_ov002_021c83ac.*/
+/* func_ov002_0228da7c: thunk to func_ov002_021c83ac. */
 
-extern void func_ov002_021c83ac(void *p);
+extern int func_ov002_021c83ac(int player, int idx);
 
-void func_ov002_0228da7c(void *p) {
-    func_ov002_021c83ac(p);
+int func_ov002_0228da7c(int player, int idx) {
+    return func_ov002_021c83ac(player, idx);
 }

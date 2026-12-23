@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200aa60 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     flag tst-guard + two call paths (6-arg, 2 stack) + Fill32
- *   risk:       func_02004f58 arg count/types guessed; 2-stack-arg ordering and data_021040ac field type assumed
- *   confidence: med
- */
 /* func_0200aa60 — flag-test branch into two call paths; returns 1. */
 
 extern unsigned char data_021040ac[];   /* field at +0x38 */

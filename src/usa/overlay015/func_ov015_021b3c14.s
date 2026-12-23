@@ -11,7 +11,7 @@
         .extern func_0200506c
         .extern func_02005488
         .extern func_0202c06c
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_ov015_021b2ff0
         .global func_ov015_021b3c14
         .arm
@@ -33,7 +33,7 @@ func_ov015_021b3c14:
     ldrh r0, [r1, #0xa]
     strh r2, [sp, #0xc]
     strh r0, [sp, #0xe]
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r6, r0
     ldrsh r1, [sp, #0xc]
     ldrsh r2, [sp, #0xe]

@@ -1,16 +1,4 @@
-/* func_ov002_02203cc4: C-39 — guard on helper1(bit0, &func_0202e748);
- * else tail helper2(self, arg). The pool word is a function pointer.
- * (family 86235)
- *
- *     push  {r3, r4, r5, lr}
- *     mov   r5, r0 ; ldrh r0, [r5, #0x2] ; mov r4, r1
- *     ldr   r1, .L_02203df0      ; .word func_0202e748
- *     lsl   r0, r0, #0x1f ; lsr r0, r0, #0x1f   ; bit0
- *     bl    func_ov002_021bbf20
- *     cmp r0, #0x0 ; moveq r0, #0x0 ; popeq {r3, r4, r5, pc}
- *     mov r0, r5 ; mov r1, r4 ; bl func_ov002_022015cc
- *     pop   {r3, r4, r5, pc}
- */
+/* func_ov002_02203cc4: The pool word is a function pointer. (family 86235) */
 
 typedef unsigned short u16;
 

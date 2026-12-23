@@ -7,7 +7,7 @@
 
 extern void func_02053308(void);
 
-asm void func_02052d68(void) {
+asm void func_02052d68(int unused0, int unused1, int unused2) {
     nofralloc
     ldr     ip, =func_02053308
     mov     r3, r0

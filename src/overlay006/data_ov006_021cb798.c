@@ -3,8 +3,7 @@
  * copy into palette RAM (0x05000400)" idiom as the shipped sibling
  * data_020b4728. Two consumers: func_ov006_021c48e0.s (_LIT7) and
  * func_ov006_021c4574.c, both confirmed via
- * config/eur/arm9/overlays/ov006/relocs.txt. See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * config/eur/arm9/overlays/ov006/relocs.txt.
  */
 
 const unsigned short data_ov006_021cb798[16] = {

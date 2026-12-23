@@ -1,5 +1,5 @@
-/* func_ov002_02208708: 021ff3bc-query predicate — require 021b3ecc(bit0, 11,
- * f0) and the cf17c per-player count slot, then return the 021ff3bc(self,
+/* func_ov002_02208708: 021ff2cc-query predicate — require 021b3dec(bit0, 11,
+ * f0) and the cf09c per-player count slot, then return the 021ff2cc(self,
  * arg1) query. */
 
 struct Func022087f8F2 {

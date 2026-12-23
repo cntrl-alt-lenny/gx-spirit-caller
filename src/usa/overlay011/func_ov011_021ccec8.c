@@ -1,8 +1,3 @@
-/* func_ov011_021ccec8: 2 field RMWs, 2 calls (021cca04, Bg_SetScroll -- both
- * void), then a post-call single-field RMW on +0x2ac. ov011_core.h (brief
- * 311) documented this exact post-call RMW as reverting to .s (mwcc fusing
- * base+off into the pool instead of [base,#off]); the offset-member
- * struct-field convention below reproduces the target byte-exact. */
 typedef unsigned int u32;
 struct View021ccf8c {
     char _pad1[0x238];

@@ -1,15 +1,15 @@
 /* func_ov002_021ff990: derive bit0/field[5:1] from self+0x2's u16 to
  * resolve an id via func_ov002_021b3538(bit0, field); split the id into
  * (lo,hi) bytes; player = bit0 ^ bit14 (a THIRD bit of the same u16) is
- * used for the rest of the gate chain (021bc8c8, 021bc68c/021bc288
- * alternation, 021ca2b8), finishing on a per-player count-table nonzero
+ * used for the rest of the gate chain (021bc7e8, 021bc5ac/021bc1a8
+ * alternation, 021ca1d8), finishing on a per-player count-table nonzero
  * test.
  */
 extern int func_ov002_021b3538(int bit0, int field);
 extern int func_ov002_021bc7e8(int player, int lo, int hi);
 extern int func_ov002_021bc5ac(int player);
 extern int func_ov002_021bc1a8(int lo, int hi);
-extern int func_ov002_021ca1d8(int player);
+extern int func_ov002_021ca1d8(int a);
 extern char data_ov002_022cf09c[];
 
 struct SelfFlags {

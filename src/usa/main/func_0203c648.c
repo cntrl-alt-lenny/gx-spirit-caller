@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203c648 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Null-guard chain with moveq early-returns; bool ==1 result
- *   risk:       Field offsets 0xac/0x1d and call return types guessed; movne/moveq bool ordering
- *   confidence: high
- */
 /* func_0203c648: chained null-guard, returns (field==1).
  *  if(!p) return 0;
  *  h = func_02089114(p->f_ac);  if(!h) return 0;

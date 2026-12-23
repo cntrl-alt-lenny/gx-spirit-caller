@@ -1,8 +1,7 @@
-/* func_ov002_02203f94 (ov002): guarded probe of two func_ov002_021ca5b8
- * partner checks (SEQUENTIAL, not else-if -- confirmed against the raw
- * disassembly: the first attempt's failure to trigger func_ov002_02253600
- * falls through into the second attempt rather than skipping it), then a
- * final bits[12:13]==0 check. C-60 table family for the guard.
+/* func_ov002_02203f94 (ov002): guarded probe of two func_ov002_021ca5b8 partner checks (SEQUENTIAL,
+ * not else-if -- confirmed against the raw disassembly: the first attempt's failure to trigger
+ * func_ov002_02253600 falls through into the second attempt rather than skipping it), then a final
+ * bits[12:13]==0 check.
  */
 
 typedef unsigned short u16;
@@ -17,7 +16,7 @@ struct S02204084 {
 };
 
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021bbb78(int bit, int k);
+extern int func_ov002_021bbb78(int player, int attr);
 extern int func_ov002_021ca5b8(int a, int b);
 extern int func_ov002_02253600(unsigned int bit, u16 a, int b);
 

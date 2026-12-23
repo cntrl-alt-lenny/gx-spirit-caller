@@ -1,4 +1,4 @@
-/* func_ov002_022881c4: brief 230 C-39d — helper(1-bit0, 11, f0) ne early + helper(bit0) < 0.
+/* func_ov002_022881c4: helper(1-bit0, 11, f0) ne early + helper(bit0) < 0.
  *
  *     bl helper1(!bit0, 11, f0); cmp #0; movne #0; popne
  *     bl helper2(bit0); cmp #0; movlt #1; movge #0; pop

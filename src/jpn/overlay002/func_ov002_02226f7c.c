@@ -1,5 +1,3 @@
-/* func_ov002_02226f7c: C-39 — if a global word == 0x80, run a bit0
- * helper; then tail helper2(self, arg). */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022ce1a8[];

@@ -1,5 +1,5 @@
-/* func_ov002_021ca710: post a 9 event carrying the ce950 high-bit flag, then a
- * 0x24 event, and clear ce950.unk80C. */
+/* func_ov002_021ca710: post a 9 event carrying the ce870 high-bit flag, then a
+ * 0x24 event, and clear ce870.unk80C. */
 #include "ov002_core.h"
 void func_ov002_021ca710(void) {
     int f = (*(unsigned short *)data_ov002_022ce870 & 0x8000) ? 1 : 0;

@@ -1,7 +1,7 @@
-/* func_0202165c: minimal pass-through thunk to func_0202220c. */
+/* func_0202165c: write entry `index` of the script's values (func_0202220c). */
 
-extern void func_0202220c(void *p);
+extern int func_0202220c(void *p, int idx, unsigned int v);
 
-void func_0202165c(void *p) {
-    func_0202220c(p);
+void func_0202165c(void *p, int index, int value) {
+    func_0202220c(p, index, value);
 }

@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02006228 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     bit1 :1 bitfield guard (proven func_02006164); bic 0x3fffffff mask; cmp>=2->1
- *   risk:       reshape-able: the asm holds &data_02103d74 in r0 across both the [0x28] read and the [0x20] read (one literal load, two ldr). If mwcc reloads the base for field20, an extra ldr literal diverges. The movge tail wants if(...>=2)return 1; not a bool cast; keep nested-if form.
- *   confidence: med
- */
 /* func_02006228: test bit1 of data_02103d74[0x28]; if set, call
  * func_020061bc(low30 of [0x20]) and return (result>=2). Else 0.
  * Bitfield read identical to matched func_02006164 (bit_1).

@@ -1,7 +1,5 @@
 /* func_0203c594: first medium-tier match — interpolation-setup helper.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
- *
  *     stmdb sp!, {r4, lr}
  *     mov   r4, r0                  ; cache obj pointer in callee-saved
  *     mov   r3, r1, lsl #0x8        ; target_q24_8 = target << 8
@@ -49,14 +47,11 @@
  *                                     at offset 0xa0 inside a larger
  *                                     outer object, with a NULL-check.
  *   func_02037c04 (0x4c)            — indexed-table variant (table
- *                                     base `data_0219b3d0`, stride
+ *                                     base `data_0219b2f0`, stride
  *                                     0x10), with a `frames -> max(1)`
  *                                     clamp instead of an early-return.
  *
- * The `blx Div` is an ARM → Thumb interworking call. `Div` is a
- * Thumb SWI thunk (brief 013's `swi 0x9`). mwcc compiles this as
- * `bl Div` at the .o level; mwldarm rewrites it to `blx` at link
- * time once it sees `Div`'s symbol marked Thumb.
+ * The `blx Div` is an ARM → Thumb interworking call.
  */
 
 extern int Div(int num, int denom);

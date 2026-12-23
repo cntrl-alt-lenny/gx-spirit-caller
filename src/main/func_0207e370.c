@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207e370 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     SETTER + call + GUARD early-return + two ordered pointer-slot stores
- *   risk:       arg0/flag types guessed; pool/literal ordering and the early-return merge (ldmeqia) must match
- *   confidence: high
- */
 /* func_0207e370: store arg into allocator base, reset, then on a flag
  * install two function-pointer slots.
  *

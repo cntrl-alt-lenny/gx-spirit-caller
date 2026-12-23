@@ -1,7 +1,6 @@
 /* data_020c59ec (68 bytes, 4-aligned): packed key word + 16-pointer table.
- * Consumer: src/main/func_0201af80.s (permanently .s, permuter-class per
- * docs/research/dossiers/0201af80.md) loads only word 0
- * (docs/research/c-match-prep/0201af80.c:41-49) and extracts three packed
+ * Consumer: src/main/func_0201af80.s (permanently .s, permuter-class) loads
+ * only word 0 and extracts three packed
  * bitfields: b=bits[7:0], c=bits[15:12], a=bits[19:12] (low nibble
  * overlaps c), compared against func_02018f80()/func_02018f90()/caller
  * arg. relocs.txt: word0 (offset+0x00) has no reloc (plain packed value);

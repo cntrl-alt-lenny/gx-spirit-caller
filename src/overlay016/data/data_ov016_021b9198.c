@@ -1,6 +1,6 @@
 /* data_ov016_021b9198 / _021b91a2 (0x021b9198-0x021b91ac, 20 bytes total):
  * TU-composition carve of 2 adjacent 2-byte-misaligned Ov016TouchCellSm
- * records, per docs/research/alignment-wall-tu-composition-recipe.md.
+ * records.
  * These are elements [2..3] of the SAME logical stride-10 touch-cell
  * array as the sibling file data_ov016_021b9184.c (elements [0..1]) and
  * the already-shipped data_ov016_021b91ac.c (elements [4..14]).
@@ -30,9 +30,8 @@
  * field-by-field citation (func_ov016_021b287c.s / func_ov016_021b28f4.s
  * hit-test bodies, func_ov016_021b3498.c draw-forward).
  *
- * Per-symbol consumer evidence (cross-checked against
- * docs/research/data/cm-data-restock-census-2026-08-03.md's independent
- * reader counts: 9198/91a2=1 reader each -- matches exactly), both from
+ * Per-symbol consumer evidence (cross-checked against an independent census
+ * of readers: 9198/91a2=1 reader each -- matches exactly), both from
  * src/overlay016/func_ov016_021b423c.s (whole-function .s, unmatched,
  * the same "case N" dispatch already documented in the sibling file):
  *  - data_ov016_021b9198 (1 reader): literal-pool slot _LIT7

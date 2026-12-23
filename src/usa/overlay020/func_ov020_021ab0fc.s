@@ -1,4 +1,4 @@
-; func_ov020_021ab0fc — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_DrawAnswer — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -16,11 +16,11 @@
         .extern func_0200506c
         .extern func_02005488
         .extern func_0208de24
-        .extern func_ov020_021aa3c0
-        .extern func_ov020_021aa620
-        .global func_ov020_021ab0fc
+        .extern Ov020_ExpandNameCodes
+        .extern Ov020_ReadQuizText
+        .global Ov020_DrawAnswer
         .arm
-func_ov020_021ab0fc:
+Ov020_DrawAnswer:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
     sub sp, sp, #0x8
     mov r8, r1
@@ -33,7 +33,7 @@ func_ov020_021ab0fc:
     add r1, r7, #0x1
     mov r2, #0x0
     mul r4, r6, r3
-    bl func_ov020_021aa620
+    bl Ov020_ReadQuizText
     add r0, r0, #0x4
     bic r6, r0, #0x3
     mov r0, r6
@@ -48,10 +48,10 @@ func_ov020_021ab0fc:
     mov r0, r8
     add r1, r7, #0x1
     mov r2, r6
-    bl func_ov020_021aa620
+    bl Ov020_ReadQuizText
     mov r0, #0x0
     mov r1, r6
-    bl func_ov020_021aa3c0
+    bl Ov020_ExpandNameCodes
     add r0, r0, #0x4
     bic r7, r0, #0x3
     mov r0, r7
@@ -65,7 +65,7 @@ func_ov020_021ab0fc:
     bl Fill32
     mov r0, r7
     mov r1, r6
-    bl func_ov020_021aa3c0
+    bl Ov020_ExpandNameCodes
     ldr r0, _LIT0
     ldr r0, [r0, #0x4]
     mov r0, r0, lsl #0x1d

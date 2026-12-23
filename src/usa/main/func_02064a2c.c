@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02064a2c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     flag-guard early-out; straight-line teardown calls; void tail
- *   risk:       func_02054dfc/02054148 arg widths assumed 32-bit; func_020552a8 no-arg; f0/f1c offsets guessed
- *   confidence: high
- */
 /* func_02064a2c: teardown.
  *   if self->f1c != 0 { self->f14 = 1; return; }
  *   func_02054dfc(self->f0);

@@ -11,6 +11,14 @@ src/jpn/overlay023/func_ov023_021b2214.c:
     complete
     .text start:0x021b2214 end:0x021b226c
 
+src/jpn/overlay023/data_ov023_021b22a0.c:
+    complete
+    .bss start:0x021b22a0 end:0x021b22a8
+
 src/jpn/overlay023/bss/data_ov023_bss.s:
     complete
-    .bss start:0x021b22a0 end:0x021b2300
+    .bss start:0x021b22a8 end:0x021b2300
+
+src/jpn/overlay023/func_ov023_021b2180.c:
+    complete
+    .text start:0x021b2180 end:0x021b21e4

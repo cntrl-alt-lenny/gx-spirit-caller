@@ -1,6 +1,6 @@
 /* func_ov006_021b4d38: per-state "step" — run the seven fixed per-subobject
  * updates, fire the per-state display-blank "enter", then advance the state
- * word to 1. Returns 1. 0x70 step family, sibling of 021b3ea0 (ov006_core.h). */
+ * word to 1. Returns 1. 0x70 step family, sibling of 021b3da0 (ov006_core.h). */
 extern void func_ov006_021caf94(void *);
 extern void func_ov006_021cab24(void *);
 extern void func_ov006_021c9de8(void *);

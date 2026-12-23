@@ -1,5 +1,5 @@
-/* func_ov011_021cca14: in view-mode 3, fetch coord (021d1080) for the 600
- * actor; if it moved, store it (230/234), run 021ccf3c, clear 270 bit-28 and
+/* func_ov011_021cca14: in view-mode 3, fetch coord (021d0fbc) for the 600
+ * actor; if it moved, store it (230/234), run 021cce78, clear 270 bit-28 and
  * return 1; else 0. */
 #include "ov011_core.h"
 extern void func_ov011_021d0fbc(int slot, int *out_x, int *out_y);

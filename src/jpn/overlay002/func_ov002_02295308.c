@@ -4,7 +4,7 @@
  * reachable from natural C without risking a mismatch.
  */
 
-extern void func_ov002_02281884(void);
+extern int func_ov002_02281884(int player, int id);
 
 asm void func_ov002_02295308(void) {
     nofralloc

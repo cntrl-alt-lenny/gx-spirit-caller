@@ -10,10 +10,8 @@
  *     mov   r0, #1
  *     pop   {r3, pc}
  *
- * Brief 241 C-42 sub-shape (cmp-dispatch, hard branch). Recipe gotcha:
- * `if (cond == 2) return h(); return 1;` collapses to `movne/popne`
- * (conditional-exec, 7 insns). Switch+case+default form forces the
- * full `bne` branch — 8 insns matching orig.
+ * `if (cond == 2) return h(); return 1;` collapses to `movne/popne` (conditional-exec, 7 insns).
+ * Switch+case+default form forces the full `bne` branch — 8 insns matching orig.
  */
 struct FuncOv00202242e30Self {
     char pad[12];

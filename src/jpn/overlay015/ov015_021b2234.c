@@ -6,7 +6,7 @@
  *     mov   r0, r4                 ; restore original arg as return
  *     ldmia sp!, {r4, pc}
  *
- * Calls `func_ov000_021aa3c0` (or whichever `*_021aa4a0` from the
+ * Calls `func_ov000_021aa3c0` (or whichever `*_021aa3c0` from the
  * active overlay set — dsd notes the reloc resolves across
  * ov000/ov002/ov005/ov008/ov009/ov018/ov020/ov021/ov022), then
  * returns the input `x` unchanged.

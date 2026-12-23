@@ -1,6 +1,4 @@
-/* func_ov002_02206794: C-39b sign-check + bool tail.
- *
- * Orig (56 B):
+/* Orig (56 B):
  *   stmdb sp!, {r4, lr}
  *   mov   r4, r0
  *   bl    func_ov002_021ff264       ; helper1(self)

@@ -2,8 +2,6 @@
  * pointer (distinct from the 0x814 getter at `func_02018b14` which
  * dereferences). Likely a sub-struct address-taker.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_5.s):
- *
  *     stmdb sp!, {r3, lr}
  *     bl    GetSystemWork
  *     add   r0, r0, #0x810

@@ -13,8 +13,6 @@
  * symbols.txt as address-only markers -- func_02090330.s references
  * them as data_020c3198+2 / data_020c3198+4 (verified identical
  * relocation targets), not as independent symbols any more.
- * See docs/research/data/cm-data-inference-3-2026-07-25.md and
- * docs/research/cm-data-020b52d8-carve-2026-07-25.md (the precedent).
  */
 
 typedef struct {

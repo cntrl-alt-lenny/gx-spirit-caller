@@ -1,4 +1,4 @@
-/* func_ov002_02259fb0: accept on either 021b3ecc or 021b4098 pending query. */
+/* func_ov002_02259fb0: accept on either 021b3dec or 021b3fb8 pending query. */
 extern int func_ov002_021b3dec(int player, int kind, int code);
 extern int func_ov002_021b3fb8(int player, int kind, int code);
 

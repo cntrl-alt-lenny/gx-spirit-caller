@@ -1,4 +1,4 @@
-/* Cluster D-1 wave 2 — data_021021d0 (16 bytes = 4 pointers). */
+/* data_021021d0 (16 bytes = 4 pointers). */
 
 extern void func_0208571c(void);
 extern void func_02085f48(void);

@@ -4,7 +4,7 @@
     .data       start:0x021b2ea0 end:0x021b3380 kind:data align:32
     .bss        start:0x021b3380 end:0x02233480 kind:bss align:32
 
-src/jpn/overlay007/func_ov007_021b21d8.s:
+src/jpn/overlay007/func_ov007_021b21d8.c:
     complete
     .text start:0x021b21d8 end:0x021b23a4
 src/jpn/overlay007/func_ov007_021b23a4.c:
@@ -15,33 +15,30 @@ src/jpn/overlay007/func_ov007_021b23e0.c:
     complete
     .text start:0x021b23e0 end:0x021b2460
 
-src/jpn/overlay007/func_ov007_021b2460.s:
+src/jpn/overlay007/ov007_stubs_b2560.c:
     complete
-    .text start:0x021b2460 end:0x021b2464
-src/jpn/overlay007/func_ov007_021b2464.s:
-    complete
-    .text start:0x021b2464 end:0x021b2468
+    .text start:0x021b2460 end:0x021b2468
 src/jpn/overlay007/ov007_021b2468.c:
     complete
     .text start:0x021b2468 end:0x021b2498
 
-src/jpn/overlay007/func_ov007_021b2498.s:
+src/jpn/overlay007/ov007_021b2498.c:
     complete
     .text start:0x021b2498 end:0x021b24a0
-src/jpn/overlay007/func_ov007_021b24a0.s:
+src/jpn/overlay007/func_ov007_021b24a0.c:
     complete
     .text start:0x021b24a0 end:0x021b2528
-src/jpn/overlay007/func_ov007_021b2528.s:
+src/jpn/overlay007/ov007_021b2528.c:
     complete
     .text start:0x021b2528 end:0x021b2530
-src/jpn/overlay007/func_ov007_021b2530.s:
+src/jpn/overlay007/func_ov007_021b2530.c:
     complete
     .text start:0x021b2530 end:0x021b2594
-src/jpn/overlay007/func_ov007_021b2594.s:
+src/jpn/overlay007/func_ov007_021b2594.c:
     complete
     .text start:0x021b2594 end:0x021b27c4
 
-src/jpn/overlay007/func_ov007_021b27c4.s:
+src/jpn/overlay007/func_ov007_021b27c4.c:
     complete
     .text start:0x021b27c4 end:0x021b2820
 src/jpn/overlay007/func_ov007_021b2820.c:
@@ -52,23 +49,20 @@ src/jpn/overlay007/func_ov007_021b289c.c:
     complete
     .text start:0x021b289c end:0x021b2990
 
-src/jpn/overlay007/func_ov007_021b2990.s:
+src/jpn/overlay007/ov007_stubs_b2a90.c:
     complete
-    .text start:0x021b2990 end:0x021b2994
-src/jpn/overlay007/func_ov007_021b2994.s:
-    complete
-    .text start:0x021b2994 end:0x021b2998
+    .text start:0x021b2990 end:0x021b2998
 src/jpn/overlay007/ov007_021b2998.c:
     complete
     .text start:0x021b2998 end:0x021b29c8
 
-src/jpn/overlay007/func_ov007_021b29c8.s:
+src/jpn/overlay007/ov007_021b29c8.c:
     complete
     .text start:0x021b29c8 end:0x021b29d0
-src/jpn/overlay007/func_ov007_021b29d0.s:
+src/jpn/overlay007/func_ov007_021b29d0.c:
     complete
     .text start:0x021b29d0 end:0x021b2a6c
-src/jpn/overlay007/func_ov007_021b2a6c.s:
+src/jpn/overlay007/ov007_021b2a6c.c:
     complete
     .text start:0x021b2a6c end:0x021b2a74
 src/jpn/overlay007/func_ov007_021b2a74.c:
@@ -95,19 +89,19 @@ src/jpn/overlay007/func_ov007_021b2c0c.c:
     complete
     .text start:0x021b2c0c end:0x021b2c3c
 
-src/jpn/overlay007/func_ov007_021b2c3c.s:
+src/jpn/overlay007/func_ov007_021b2c3c.c:
     complete
     .text start:0x021b2c3c end:0x021b2d00
 src/jpn/overlay007/func_ov007_021b2d00.c:
     complete
     .text start:0x021b2d00 end:0x021b2d84
-src/jpn/overlay007/func_ov007_021b2d84.s:
+src/jpn/overlay007/func_ov007_021b2d84.c:
     complete
     .text start:0x021b2d84 end:0x021b2de4
-src/jpn/overlay007/func_ov007_021b2de4.s:
+src/jpn/overlay007/ov007_021b2de4.c:
     complete
     .text start:0x021b2de4 end:0x021b2df0
-src/jpn/overlay007/func_ov007_021b2df0.s:
+src/jpn/overlay007/func_ov007_021b2df0.c:
     complete
     .text start:0x021b2df0 end:0x021b2e38
 src/jpn/overlay007/data/data_ov007_021b2eb0.c:
@@ -138,6 +132,18 @@ src/jpn/overlay007/data/data_ov007_021b2fc0.s:
     complete
     .data start:0x021b2fc0 end:0x021b3218
 
+src/jpn/overlay007/data_ov007_022333d0.c:
+    complete
+    .bss start:0x022333d0 end:0x02233420
+
 src/jpn/overlay007/bss/data_ov007_bss.s:
     complete
-    .bss start:0x021b3380 end:0x02233480
+    .bss start:0x021b3380 end:0x022333d0
+
+src/jpn/overlay007/bss/data_ov007_bss_02233420.s:
+    complete
+    .bss start:0x02233420 end:0x02233480
+
+src/jpn/overlay007/func_ov007_021b2180.c:
+    complete
+    .text start:0x021b2180 end:0x021b21d8

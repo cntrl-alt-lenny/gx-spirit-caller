@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020534ec (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     stack-record + hash + mask; long-long (ptr,hash) return
- *   risk:       work buffer size 0x100 vs rec at sp[0] layout must match; reg-alloc-walled per .s header; ptr->u32 cast may add a mov
- *   confidence: low
- */
 /* func_020534ec: build a small stack record {self, arg1}, hash 8 bytes of it,
  * mask the result to 7 bits, and return a 64-bit (self, hash) pair.
  *   func_020a67ec(work, 7);                 // seed/init 'work' (size 0x100)

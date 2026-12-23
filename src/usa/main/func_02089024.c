@@ -1,15 +1,4 @@
-/* func_02089024: clone of func_02088f3c; reads field at +0xc instead of +0x14.
- *
- *     ldr   r1, .L_02089130           ; data_021a5720
- *     ldr   r1, [r1, #0x0]
- *     ldr   r2, [r1, #0x84]
- *     ldr   r1, [r2, #0x8]
- *     cmp   r0, r1
- *     movhs r0, #0x0
- *     addlo r0, r2, r0, lsl #0x4
- *     ldrlo r0, [r0, #0xc]
- *     bx    lr
- */
+/* func_02089024: clone of func_02088f3c; reads field at +0xc instead of +0x14. */
 
 extern char *data_021a5720;
 

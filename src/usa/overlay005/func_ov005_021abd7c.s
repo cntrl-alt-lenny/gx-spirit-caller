@@ -19,7 +19,7 @@
         .extern func_02005488
         .extern func_02094500
         .extern Strlen
-        .extern func_020a6a08
+        .extern STD_CopyString
         .extern func_ov005_021abcd8
         .extern func_ov005_021abd24
         .global func_ov005_021abd7c
@@ -268,7 +268,7 @@ func_ov005_021abd7c:
     bl func_02094500
     ldr r1, [fp]
     mov r0, r6
-    bl func_020a6a08
+    bl STD_CopyString
     mov r0, r6
     mov r1, #0xe
     bl func_02005488
@@ -310,7 +310,7 @@ func_ov005_021abd7c:
     beq .L_468
     ldr r1, [sp, #0x8]
     sub r0, r5, #0x2
-    bl func_020a6a08
+    bl STD_CopyString
     b .L_554
 .L_468:
     ldrsb r0, [r5, #-3]
@@ -318,14 +318,14 @@ func_ov005_021abd7c:
     beq .L_48c
     ldr r1, [sp, #0x8]
     sub r0, r5, #0x3
-    bl func_020a6a08
+    bl STD_CopyString
     mov r0, #0x0
     strh r0, [r5, #-1]
     b .L_554
 .L_48c:
     ldr r1, [sp, #0x8]
     sub r0, r5, #0x2
-    bl func_020a6a08
+    bl STD_CopyString
     b .L_554
 .L_49c:
     ldrsb r8, [r5]
@@ -373,7 +373,7 @@ func_ov005_021abd7c:
 .L_540:
     ldr r1, [sp, #0x8]
     mov r0, r5
-    bl func_020a6a08
+    bl STD_CopyString
     mov r0, #0x0
     strb r0, [r5, #0x3]
 .L_554:

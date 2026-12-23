@@ -1,4 +1,4 @@
-/* func_ov002_021c83c8: twin of `_021c8470` — same callee, reads
+/* func_ov002_021c83c8: twin of `_021c8390` — same callee, reads
  * buf[+0x18]. sp3.
  */
 

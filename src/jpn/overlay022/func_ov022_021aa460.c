@@ -1,5 +1,5 @@
-extern int data_ov022_021ab8c0[];
-extern int func_02006bf0(int, int, int);
+extern void *data_ov022_021ab8c0[];
+extern int func_02006bf0(void *, int, int);
 extern void func_0201d428(void *);
 extern int func_0201d680(int);
 extern int func_0201d70c(int);
@@ -14,10 +14,10 @@ typedef struct {
     unsigned short gap16;
     int f18;
     char gap1c[0x0c];
-} BgCfg021aa460;
+} BgCfg021aa540;
 
 void func_ov022_021aa460(int index, int state, int flag, int enable) {
-    BgCfg021aa460 cfg;
+    BgCfg021aa540 cfg;
     int h = func_02006bf0(data_ov022_021ab8c0[index], 4, 0);
 
     func_0201d428(&cfg);

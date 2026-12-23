@@ -1,5 +1,5 @@
 /* func_ov002_0220cce4: branch on self+0x2's bits[13:12]. When ==2:
- * gate chain (021ca2b8, 021c3ae4, 021bcd80) then compare 021bbf50's
+ * gate chain (021ca1d8, 021c3a04, 021bcca0) then compare 021bbe70's
  * result. Otherwise: return func_ov002_021b414c(self+0x4's bits[14:6],
  * self->f0) > 0.
  */

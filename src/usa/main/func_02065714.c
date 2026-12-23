@@ -11,7 +11,7 @@ typedef struct {
     int field_10;        /* +0x10 */
 } Obj02065788;
 
-void func_02065714(void) {
+void func_02065714(int unused0) {
     Obj02065788 *self = func_02065f34();
     if (self == 0) return;
 

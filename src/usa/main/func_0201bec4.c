@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0201bec4 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Copy32 marshalling + flag set/clear (orr/bic #2) around call, field return
- *   risk:       Copy32 arg order (dest,src,len) and offsets 0x810/0x8e0/+8 assumed; reload of w->0x8e0 kept by saved r4.
- *   confidence: med
- */
 /* func_0201bec4: Copy32 into syswork + flag toggle around a callback.
  *   a = r5; w = GetSystemWork() (r4);
  *   Copy32(w+0x810, a, 0x20);   (dest, src, len)

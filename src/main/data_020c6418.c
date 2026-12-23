@@ -1,4 +1,4 @@
-/* Cluster D-1 — data_020c6418 (108 bytes = 27 pointers). */
+/* data_020c6418 (108 bytes = 27 pointers). */
 
 extern char data_020c6280;
 extern char data_020c5db4;

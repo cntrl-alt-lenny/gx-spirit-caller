@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02048c28 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     indirect call via struct fn-ptr + constant store; sp3 tier
- *   risk:       arg load order b_1d/f_30 then f_2c last must hold; *p cached (r3) across the three reads then reloaded for the store — over/under-binding could flip.
- *   confidence: med
- */
 /* func_02048c28: leaf. Through *data_0219dc80 (p), call the function
  * pointer p->f_2c with (0, (u8)p->b_1d, p->f_30); then store 2 into
  * p->f_0. sp3 routing.

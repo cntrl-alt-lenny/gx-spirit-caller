@@ -1,4 +1,4 @@
-/* func_ov002_022394c4: family e77f605c sibling of 022221a8 — same
+/* func_ov002_022394c4: family e77f605c sibling of 022220b8 — same
  * dispatch shape, case helpers func_ov002_022320f0 / func_ov002_02211208.
  *
  *     push  {r3, lr}

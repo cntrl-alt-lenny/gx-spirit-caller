@@ -42,9 +42,6 @@
  * ldrh + lsl/lsrs; movne #0; popne (if field2 != 0); fallthrough.tail:
  * bl helper2. The single bl helper2 handles both "helper != 0" and
  * "helper == 0 && field2 == 0" paths.
- *
- * See `docs/research/recipe-gotchas.md` for the general "merge
- * duplicate-call paths via &&" pattern.
  */
 
 struct Func02206608Self {

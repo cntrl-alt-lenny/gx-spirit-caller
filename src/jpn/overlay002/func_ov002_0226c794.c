@@ -1,6 +1,6 @@
 /* func_ov002_0226c794: gate on current-player match + range check, then look
  * up the slot id at (player&1)*0x868 + a1*20 + 0x30, guard against the
- * pending d0e6c+0xa2 request already matching (player,a1), then defer to
+ * pending d0d8c+0xa2 request already matching (player,a1), then defer to
  * func_ov002_021c1d40 for the final verdict.
  */
 #include "ov002_core.h"

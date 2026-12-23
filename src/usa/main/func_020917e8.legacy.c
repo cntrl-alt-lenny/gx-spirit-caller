@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020917e8 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     decl-order locals; dual-epilogue early-return; predicated head/mid splice
- *   risk:       VERIFIED 100% as *.legacy.c (mwcc 1.2/sp2p3). Reshape-able: under default 2.0/sp1p5 it is 19% (Style-B pop{pc} vs orig Style-A pop{lr};bx lr). MUST route .legacy.c.
- *   confidence: high
- */
 extern char data_021a62f0[];
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int);

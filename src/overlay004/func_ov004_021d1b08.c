@@ -13,7 +13,7 @@ extern int func_02021c28(void);
 extern void *func_0202c9b0(void);
 extern int func_0202cdf8(void);
 extern int func_02037208(int,int,int,int);
-extern int func_0207fd28(void *,int);
+extern int NNS_G2dTickCellAnimation(void *,int);
 extern void func_020822a0(const Triple *);
 extern void func_020822c8(const Triple *);
 extern void func_020822f0(void);
@@ -77,8 +77,8 @@ void func_ov004_021d1b08(void) {
         func_ov004_021cfd6c(0x20,0x8d,0);
         func_ov004_021ca128(REC,2,10,0x51,0,(state->cursorRow==0)+1);
         func_ov004_021ca128(REC,2,0xe7,0x51,0,(state->cursorRow==0)+1);
-        func_0207fd28(state->sprites.unk14,0x1000);
-        func_0207fd28(state->sprites.unk18,0x1000);
+        NNS_G2dTickCellAnimation(state->sprites.unk14,0x1000);
+        NNS_G2dTickCellAnimation(state->sprites.unk18,0x1000);
         func_ov004_021ca0a4(REC,2,0xe0,0xa4,0,state->unka0==1);
     } else {
         int base;
@@ -118,8 +118,8 @@ void func_ov004_021d1b08(void) {
         else if(t!=0)func_ov004_021d0168(state->cards[1][state->selectedCard[1]]);
         func_ov004_021ca128(REC,2,10,0x51,0,1);
         func_ov004_021ca128(REC,2,0xe7,0x51,0,1);
-        func_0207fd28(state->sprites.unk14,0x1000);
-        func_0207fd28(state->sprites.unk18,0x1000);
+        NNS_G2dTickCellAnimation(state->sprites.unk14,0x1000);
+        NNS_G2dTickCellAnimation(state->sprites.unk18,0x1000);
         func_ov004_021ca0a4(REC,2,0x2f,0x89,3,(state->unk9c==1)+10);
         func_ov004_021ca0a4(REC,2,0x84,0x89,3,(state->unka0==1)+10);
     }

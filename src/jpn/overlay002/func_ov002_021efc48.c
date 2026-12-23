@@ -1,7 +1,7 @@
 /* func_ov002_021efc48: dispatch on header field [+0xa].
- *   == 0x1706 -> tail 021e99a4
- *   == 0x1709 -> tail 021eb964
- *   else      -> tail 021ea390
+ *   == 0x1706 -> tail 021e98b4
+ *   == 0x1709 -> tail 021eb874
+ *   else      -> tail 021ea2a0
  * All three are void tail-calls taking the same args (self,player,idx in r0-r2,
  * untouched). The 0x1709 case is encoded as 0x1706+3 in the orig. */
 

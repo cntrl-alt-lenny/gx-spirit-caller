@@ -1,6 +1,6 @@
-/* func_ov002_022058e8: 021ff3bc/021ff320 predicate — require 021ff320, then
- * for a low f2 field report 021bd030(bit0) >= 0, else return 2 if the
- * 021ff3bc(self, arg1) query fires. */
+/* func_ov002_022058e8: 021ff2cc/021ff230 predicate — require 021ff230, then
+ * for a low f2 field report 021bcf50(bit0) >= 0, else return 2 if the
+ * 021ff2cc(self, arg1) query fires. */
 
 struct Func022059d8F2 {
     unsigned short bit0 : 1;

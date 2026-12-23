@@ -1,11 +1,11 @@
-; func_020b377c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _s32_div_f — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b377c
+        .global _s32_div_f
         .arm
-func_020b377c:
+_s32_div_f:
     eor ip, r0, r1
     and ip, ip, #-2147483648
     cmp r0, #0x0

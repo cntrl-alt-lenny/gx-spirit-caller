@@ -1,7 +1,3 @@
-/* func_ov002_02206a98: C-39d 021ca2b8 predicate — three guards on self->f2.bit0:
- * require 021ca2b8(bit0), require 021ca3f0(bit0, 0x1670), then report
- * 021ff2b8(self, 1 - bit0) >= 3. */
-
 struct Func02206b88F2 {
     unsigned short bit0 : 1;
     unsigned short rest : 15;
@@ -12,7 +8,7 @@ struct Func02206b88Self {
     struct Func02206b88F2 f2;
 };
 
-extern int func_ov002_021ca1d8(unsigned int bit);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ca310(unsigned int bit, int code);
 extern int func_ov002_021ff1c8(struct Func02206b88Self *self, int v);
 

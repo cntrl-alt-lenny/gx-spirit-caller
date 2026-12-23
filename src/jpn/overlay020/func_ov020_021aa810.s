@@ -1,13 +1,13 @@
-; func_ov020_021aa810 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_AddCellSprites — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern func_0207eb40
-        .extern func_0207f84c
-        .global func_ov020_021aa810
+        .extern NNS_G2dMakeCellToOams
+        .global Ov020_AddCellSprites
         .arm
-func_ov020_021aa810:
+Ov020_AddCellSprites:
     stmdb sp!, {r3, r4, r5, r6, lr}
     sub sp, sp, #0xc
     mov r5, r3
@@ -22,7 +22,7 @@ func_ov020_021aa810:
     ldr r0, [r4]
     mov r2, r6
     mov r1, r1, lsr #0x10
-    bl func_0207f84c
+    bl NNS_G2dMakeCellToOams
     cmp r0, #0x0
     beq .L_1c8
     ldr r2, [sp, #0x20]

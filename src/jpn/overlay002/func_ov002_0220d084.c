@@ -1,6 +1,4 @@
-/* func_ov002_0220d084: C-39b tag-check skip + helper + tail-call.
- *
- *   if (self->f2.tag6 != 0x23) {
+/* if (self->f2.tag6 != 0x23) {
  *       if (helper1(bit0, TAG) != 0) return 0;
  *   }
  *   return helper2(self, arg1);

@@ -1,6 +1,4 @@
-/* func_02001c78: Two adjacent 4-bit field updates at bits 17-20 and 21-24.
- * C-22 adjacent-bitfield recipe (brief 084).
- */
+/* func_02001c78: Two adjacent 4-bit field updates at bits 17-20 and 21-24. */
 
 typedef union {
     unsigned int word;

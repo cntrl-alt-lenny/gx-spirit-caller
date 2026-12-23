@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0206aac8 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     counted loop over struct int-array member at +0x84; count reload
- *   risk:       None observed: byte-exact under sp3. arr must be a struct member at 0x84 (not a hoisted ptr) so base+0x84 folds into the ldr. Route .legacy_sp3.c.
- *   confidence: high
- */
 /* func_0206aac8 -> route as func_0206aac8.legacy_sp3.c (mwcc 1.2/sp4).
  * Counted loop: for i in [0, p->f480), release p->arr[i] (the int array at
  * offset 0x84) via func_0206b408(p, p->arr[i]); then clear p->f480.

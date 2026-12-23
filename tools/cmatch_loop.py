@@ -604,6 +604,24 @@ def _reconfigure(region: str) -> None:
     )
 
 
+def _configured_region() -> str | None:
+    """The region that build.ninja was last written for."""
+    build = ROOT / "build.ninja"
+    match = re.search(r"gx-spirit-caller_(\w+)\.sha1", _read(build)) if build.is_file() else None
+    return match[1] if match else None
+
+
+def _read(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="surrogateescape")
+
+
+def _write(path: Path, text: str) -> None:
+    """Write with LF on every platform; Windows line ends would leave a
+    tracked file looking changed after it was put back."""
+    with path.open("w", encoding="utf-8", errors="surrogateescape", newline="\n") as f:
+        f.write(text)
+
+
 def displace_sibling_s(s_path: Path) -> str | None:
     """Move an already-shipped .s file's content out of the way and
     return it (None if no .s file existed).
@@ -623,7 +641,7 @@ def displace_sibling_s(s_path: Path) -> str | None:
     """
     if not s_path.is_file():
         return None
-    content = s_path.read_text()
+    content = _read(s_path)
     s_path.unlink()
     return content
 
@@ -632,7 +650,7 @@ def restore_sibling_s(s_path: Path, content: str | None) -> None:
     """Undo displace_sibling_s: put the .s file back verbatim if it was
     ever displaced (content is None otherwise — nothing to do)."""
     if content is not None:
-        s_path.write_text(content)
+        _write(s_path, content)
 
 
 def stage_source(region: str, module: str, func: str, source_text: str, *,
@@ -664,10 +682,10 @@ def stage_source(region: str, module: str, func: str, source_text: str, *,
     path = src_path(region, module, func)
     if reuse_existing and path.is_file():
         return path, False, None
-    previous_content = path.read_text() if path.is_file() else None
+    previous_content = _read(path) if path.is_file() else None
     was_new = previous_content is None
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(source_text)
+    _write(path, source_text)
     if was_new:
         _reconfigure(region)
     return path, True, previous_content
@@ -680,7 +698,7 @@ def unstage_source(path: Path, created: bool, previous_content: str | None, regi
     if not created:
         return
     if previous_content is not None:
-        path.write_text(previous_content)
+        _write(path, previous_content)
     elif path.is_file():
         path.unlink()
         _reconfigure(region)
@@ -1087,24 +1105,30 @@ class TemporaryGap:
         # until manually `git checkout`-restored. Wrapped in try/except
         # so __enter__ restores everything it already wrote before
         # re-raising, exactly like __exit__ does on a later failure.
+        # `ninja delink` splits the region that build.ninja was written for;
+        # for another one the gap objects would silently never appear.
+        regions = {path.relative_to(ROOT).parts[1] for path in self.headers_by_path
+                   if path.is_relative_to(ROOT / "config")}
+        if len(regions) == 1 and _configured_region() not in regions:
+            _reconfigure(regions.pop())
         try:
             for path, headers in self.headers_by_path.items():
-                backup = path.read_text()
+                backup = _read(path)
                 self._backups[path] = backup
                 text = backup
                 for header in headers:
                     text = _strip_tu_block(text, header)
-                path.write_text(text)
+                _write(path, text)
             _run_ninja_delink()
         except Exception:
             for path, backup in self._backups.items():
-                path.write_text(backup)
+                _write(path, backup)
             raise
         return self
 
     def __exit__(self, exc_type, exc, tb) -> None:
         for path, backup in self._backups.items():
-            path.write_text(backup)
+            _write(path, backup)
         _run_ninja_delink()
 
 

@@ -1,4 +1,4 @@
-/* func_ov002_021d7880: for arg1 >= 0, post via 021d730c with the 021c93f0
+/* func_ov002_021d7880: for arg1 >= 0, post via 021d721c with the 021c9310
  * lookup, passing (arg2 != 0) as a flag. */
 extern int func_ov002_021c9310(void *arg0, int kind, int arg1);
 extern void func_ov002_021d721c(void *arg0, int b, int c, int d, int e, int f);

@@ -10,9 +10,9 @@
  *     ldmia sp!, {pc}
  */
 
-extern int func_0206ece0(void);
+extern int func_0206ece0(int sock, const void *buf, int len, int flags);
 extern int func_02054e34(int x, int y);
 
-int func_02054c84(void) {
-    return func_02054e34(func_0206ece0(), -1);
+int func_02054c84(int sock, const void *buf, int len, int flags) {
+    return func_02054e34(func_0206ece0(sock, buf, len, flags), -1);
 }

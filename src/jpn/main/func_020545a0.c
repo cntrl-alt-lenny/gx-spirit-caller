@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020545a0 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     double null-test (assert then return-0) + accumulate loop
- *   risk:       scheduling: total=0 must hoist above assert to feed mov r2,r4; else r2,#0 emitted instead
- *   confidence: med
- */
 /* func_020545a0: NULL-assert (warns, falls through), then a SECOND
  * null-check returning 0; accumulate func_020540cc(items[i]) over the
  * array. total=0 is hoisted above the assert and reused as its r2=0
@@ -12,7 +5,7 @@
 
 extern char data_020ffaac[];   /* -> r0 */
 extern char data_020ffaa0[];   /* -> r1 */
-extern void func_020a6c60(char *file, char *expr, int zero, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern int  func_020540cc(void *item);
 
 typedef struct {

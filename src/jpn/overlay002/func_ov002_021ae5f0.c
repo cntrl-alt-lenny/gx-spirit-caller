@@ -1,4 +1,4 @@
-/* func_ov002_021ae5f0: 0229ade0 packed-event wrapper — post event 0x31/0xA
+/* func_ov002_021ae5f0: 0229acd0 packed-event wrapper — post event 0x31/0xA
  * with a u16 payload (type|0x10|flags<<8) in the high half, seq in the low. */
 #include "ov002_core.h"
 

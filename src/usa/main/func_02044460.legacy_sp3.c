@@ -7,8 +7,8 @@
  *     pop
  */
 extern int data_0219d998;
-extern int func_02043c54(int p, int lit, int arg);
+extern int func_02043c54(int p, int lit, void *arg);
 
-int func_02044460(int arg) {
+int func_02044460(void *arg) {
     return func_02043c54(data_0219d998, 0x400, arg) != 0;
 }

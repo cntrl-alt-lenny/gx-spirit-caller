@@ -1,5 +1,5 @@
 /* func_ov011_021cc310: reset the first 5 actor-table entries (stride 0x14) via
- * the 021ac770/021ac7c4 pair, then clear the 403c.268 bit-4 flag. */
+ * the 021ac690/021ac6e4 pair, then clear the 403c.268 bit-4 flag. */
 #include "ov011_core.h"
 extern void func_ov000_021ac690(void *e);
 extern void func_ov000_021ac6e4(void *e, int v);

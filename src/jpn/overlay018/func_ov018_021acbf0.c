@@ -8,7 +8,7 @@
 
 extern char data_ov018_021ad780[];
 extern char data_ov018_021ad7c8[];
-extern int func_020b377c(int num, int den);
+extern int _s32_div_f(int num, int den);
 extern void func_0208c79c(int reg, int val);
 
 int func_ov018_021acbf0(void) {
@@ -21,7 +21,7 @@ int func_ov018_021acbf0(void) {
     if (t < 0) {
         *(int *)(st + 0xc) = 0;
     }
-    v = -0x10 - func_020b377c(-(*(int *)(st + 0xc) << 4), *(int *)(st + 0x8));
+    v = -0x10 - _s32_div_f(-(*(int *)(st + 0xc) << 4), *(int *)(st + 0x8));
     func_0208c79c(0x400006c, v);
     func_0208c79c(0x400106c, v);
     if (*(int *)(st + 0xc) != 0) {

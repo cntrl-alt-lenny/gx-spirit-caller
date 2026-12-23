@@ -1,4 +1,4 @@
-/* data_ov004_02209f88 (12 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_02209f88 (12 bytes, 4-aligned).
  * relocs.txt: from:0x021d3e8c and from:0x021d4fd8 (both kind:load to
  * this address) -- two real consumers. func_ov004_021d3de4.s calls
  * func_02051ab0(ctx, this, 1) (keyed lookup). func_ov004_021d4e0c.s

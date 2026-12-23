@@ -2,37 +2,6 @@
  * Body: IRQ-bracketed 2-worker dispatch + counter increment +
  * failure cleanup.
  *
- *     stmdb sp!, {r4, r5, r6, lr}
- *     mov   r6, r0                    ; cache arg0
- *     mov   r5, r1                    ; cache arg1
- *     mov   r4, r2                    ; cache arg2
- *     bl    OS_DisableIrq
- *     mov   r1, r4, lsl #0x10         ; zero-extend arg2 to u16
- *     ldr   r2, .L_0200686c
- *     mov   r4, r0                    ; reuse r4 for saved mask
- *     ldr   r0, [r2, #0x1c]
- *     mov   r1, r1, lsr #0x10
- *     bl    func_0207d284
- *     ldr   r0, .L_0200686c
- *     mov   r1, r6
- *     ldr   r0, [r0, #0x1c]
- *     mov   r2, r5
- *     bl    func_0207d3ac
- *     mov   r5, r0                    ; reuse r5 for result
- *     mov   r0, r4
- *     bl    OS_RestoreIrq
- *     ldr   r0, .L_0200686c
- *     cmp   r5, #0x0
- *     ldr   r1, [r0, #0x18]
- *     add   r1, r1, #0x1
- *     str   r1, [r0, #0x18]
- *     bne   .L_02006864
- *     bl    func_020067dc
- *   .L_02006864:
- *     mov   r0, r5
- *     ldmia sp!, {r4, r5, r6, pc}
- *   .L_0200686c: .word data_02104e3c
- *
  * 21 insns + 1 pool word, 0x74 bytes. Register reuse is critical:
  * r4 holds arg2 initially, then saved-mask; r5 holds arg1 then
  * result. Passing arg2 as `int` (not `unsigned short`) lets mwcc

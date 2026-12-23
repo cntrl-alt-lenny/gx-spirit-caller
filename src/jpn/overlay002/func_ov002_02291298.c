@@ -1,4 +1,4 @@
-/* func_ov002_02291298: brief 227 C-39 wave 2 — single-arg helper, signed-gt bool.
+/* func_ov002_02291298: single-arg helper, signed-gt bool.
  *
  * Orig (0x24, 9 ARM insns):
  *
@@ -11,8 +11,6 @@
  *     movgt r0, #1
  *     movle r0, #0
  *     pop   {r3, pc}
- *
- * Brief 222 C-39 bitfield recipe + signed-gt bool (helper() > 0).
  */
 
 struct F022913a8_F2 {

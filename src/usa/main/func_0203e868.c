@@ -1,5 +1,5 @@
 /* func_0203e868: 64-bit "elapsed since field_cb0" delta, shifted left 6
- * and hashed via func_020b3714 (2-word arg + 2-word return, both real
+ * and hashed via _ll_udiv (2-word arg + 2-word return, both real
  * 64-bit values per ARM EABI) — read obj->field_cb0 INLINE in the same
  * expression as the func_02092fc8() call (not into a separate local),
  * or mwcc keeps it live across the call in extra callee-saved registers
@@ -17,14 +17,14 @@ typedef struct {
 } Obj0203e8b8;
 
 extern long long func_02092fc8(void);
-extern long long func_020b3714(int lo, int hi, unsigned int c, int d);
+extern long long _ll_udiv(int lo, int hi, unsigned int c, int d);
 extern int        func_0203e4f0(void *p, int a1);
 extern void       func_0203e384(int a0, int a1, int a2, int a3);
 extern char       data_020bed78[];
 
 int func_0203e868(Obj0203e8b8 *obj) {
     long long diff = (func_02092fc8() - obj->field_cb0) << 6;
-    if ((unsigned long long)func_020b3714((int)diff, (int)(diff >> 32), 0x82ea, 0) < 0x12c) {
+    if ((unsigned long long)_ll_udiv((int)diff, (int)(diff >> 32), 0x82ea, 0) < 0x12c) {
         goto ret3;
     }
     obj->field_d11 = obj->field_d11 + 2;

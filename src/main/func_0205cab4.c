@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0205cab4 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     sequential teardown calls + null-clear stores; guarded free
- *   risk:       p->+8 reloaded before each of the first two calls (no bind); if mwcc binds it the ldr-per-call flips
- *   confidence: high
- */
 /* func_0205cab4: teardown via arg1 (=p). arg0 unused.
  *   func_02054e54(p->+8, 2); func_02054e70(p->+8)
  *   free(p->+0x18); p->+0x18=0; free(p->+0x28); p->+0x28=0

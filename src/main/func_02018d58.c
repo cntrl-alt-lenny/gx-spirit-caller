@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02018d58 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     D divmod: constant-divisor /40 magic, keep n*4+20 pre-scale unsimplified
- *   risk:       reshape-able: if mwcc folds (n*4+20)/40 to (n+5)/10 the pre-scale shifts diverge; pin the literal form. Magic match itself is high-confidence.
- *   confidence: med
- */
 /* func_02018d58 (main, class D) — constant-divisor magic-divide (0x66666667 asr#4 = /40).
  * UNVERIFIED build-free draft; MED tier, expect iteration.
  * Sequence: p=r0(->r4 across calls). GetSystemWork() (side effect, result discarded).

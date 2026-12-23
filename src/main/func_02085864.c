@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02085864 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     INIT STORE-ORDER (constant stores)
- *   risk:       asm stores 0x1000 at 0x00 then 0x14 before zeros, and zeros 0x10 last; source order here matches but scheduler may reorder the two 0x1000 stores; offsets guessed.
- *   confidence: med
- */
 /* func_02085864: struct init, constant stores in asm order. */
 struct init_85864 {
     int f00;   /* +0x00 = 0x1000 */

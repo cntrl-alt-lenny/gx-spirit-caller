@@ -1,5 +1,5 @@
-/* func_ov002_02263f48: accept on either 021bb068 query, else report
- * 02263f04(arg0, 0x1481). */
+/* func_ov002_02263f48: accept on either 021baf88 query, else report
+ * 02263e1c(arg0, 0x1481). */
 extern int func_ov002_021baf88(int code);
 extern int func_ov002_02263e1c(void *arg0, int code);
 

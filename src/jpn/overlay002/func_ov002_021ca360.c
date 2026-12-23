@@ -1,10 +1,10 @@
 extern int func_020307b4(int a);
 extern int func_02030538(int a);
-extern int func_ov002_021bb82c(int a, int b);
+extern int func_ov002_021bb82c(int player, int id);
 extern int func_020317e4(int a);
 extern int func_ov002_021ca310(int a, int b);
 
-/* func_ov002_021ca360: guard chain (02030808/0203058c on arg1), then a
+/* func_ov002_021ca360: guard chain (020307b4/02030538 on arg1), then a
  * card-ID special-case dispatch: arg1 in {0x160f, 0x158b} takes the
  * L80 path, arg1 in [0x164a,0x164f] (a real 6-case switch in the
  * ground truth, all sharing one body) takes the L9c path, everything

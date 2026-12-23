@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207e8b8 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     INIT: tail-cached base, sub-init call, ordered constant field stores
- *   risk:       sub[] offset 0x1c must equal real struct; store order/constant reuse depends on mwcc keeping the literal-0 in one reg
- *   confidence: high
- */
 /* func_0207e8b8: sub-init call then eight constant field stores.
  *
  *   stmdb sp!, {r4, lr}

@@ -10,8 +10,7 @@
  * calls func_02048c28().
  *
  * Style B epilogue (pop {regs, pc}) + sub sp,#4 padding, no r3-spill ->
- * mwcc 1.2/sp4 (.legacy_sp3.c routing), not the default 2.0/sp1p5 tier
- * (see docs/research/sp3-routing-decision.md). */
+ * mwcc 1.2/sp4 (.legacy_sp3.c routing), not the default 2.0/sp1p5 tier. */
 
 typedef struct S02049430 {
     char _pad0[0x4];

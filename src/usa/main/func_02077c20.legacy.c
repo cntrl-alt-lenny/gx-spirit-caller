@@ -2,7 +2,7 @@
  * table (data_021a063c) for an active (f5a!=0) entry matching
  * (f54==param1, f58==param2). On match, copies 2 sub-regions in from
  * param0, stamps a tick-derived value at +0x50, and flags param0->
- * 0x30. Same func_02092fc8()>>16 truncation idiom as func_02073838.
+ * 0x30. Same func_02092fc8()>>16 truncation idiom as func_02073750.
  */
 
 typedef struct {

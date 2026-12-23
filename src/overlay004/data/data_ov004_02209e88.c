@@ -1,4 +1,4 @@
-/* data_ov004_02209e88 (24 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_02209e88 (24 bytes, 4-aligned).
  * relocs.txt: from:0x021d0e5c and from:0x021d3570 (both kind:load to
  * this address) -- two consumers, same two permanent GLOBAL_ASM
  * functions and identical func_02006c0c(path,4,0) call shape as

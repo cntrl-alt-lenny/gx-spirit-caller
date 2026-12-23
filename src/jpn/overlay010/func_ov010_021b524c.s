@@ -31,7 +31,7 @@
         .extern func_0209281c
         .extern func_02094410
         .extern Strlen
-        .extern func_020a6a08
+        .extern STD_CopyString
         .extern func_ov000_021ac9cc
         .extern func_ov005_021aae28
         .extern func_ov005_021aae8c
@@ -336,7 +336,7 @@ func_ov010_021b524c:
     ldr r2, [r4, r5, lsl #0x2]
     mov r1, r0
     add r0, r3, r2
-    bl func_020a6a08
+    bl STD_CopyString
     add r5, r5, #0x1
     cmp r5, #0x28
     blt .L_90c

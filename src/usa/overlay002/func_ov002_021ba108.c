@@ -1,5 +1,5 @@
 /* func_ov002_021ba108: sibling of func_ov002_021ba0c0 for the 928-list /
- * cf184 count; passes arg1 through to func_ov002_021b90e4. */
+ * cf0a4 count; passes arg1 through to func_ov002_021b90e4. */
 extern int data_ov002_022cf0a4[];
 extern char data_ov002_022cf08c[];
 extern void func_ov002_021b90e4(int *slot, int arg1);

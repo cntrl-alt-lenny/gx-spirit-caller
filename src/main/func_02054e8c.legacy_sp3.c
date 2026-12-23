@@ -1,4 +1,4 @@
-/* func_02054e8c: 6th twin of brief 047's `func_02054cf8` series.
+/* func_02054e8c: 6th twin of the `func_02054cf8` series.
  * sp3 signature.
  */
 

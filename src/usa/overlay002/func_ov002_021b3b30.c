@@ -1,4 +1,4 @@
-/* func_ov002_021b3b30: search the d0650 node chain (start id in idx) for the
+/* func_ov002_021b3b30: search the d0570 node chain (start id in idx) for the
  * first node with tag(:4 at +2) < 6 AND key0(+0) == key; return that node
  * pointer, else 0. next(+6) is loaded early and doubles as the loop index. */
 

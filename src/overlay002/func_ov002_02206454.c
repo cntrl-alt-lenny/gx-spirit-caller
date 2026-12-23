@@ -26,8 +26,6 @@
  * #0` — mwcc's standard idiom for "return bool from comparison."
  *
  * Recipe: `int n = helper1(args); return n >= helper2(self);`.
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
  */
 
 struct Func02206454F2 {

@@ -1,7 +1,4 @@
-/* func_ov002_022236b0: C-39a variant — sign-check via dead-arg
- * helper-reuse with a u32 bitfield field9 and `rsb` bit-invert.
- *
- * Orig shape (80 B, 20 ARM insns):
+/* Orig shape (80 B, 20 ARM insns):
  *
  *     push  {r4, lr}
  *     mov   r4, r0
@@ -25,15 +22,13 @@
  *     mov   r0, #0
  *     pop   {r4, pc}
  *
- * Brief 226 C-39a — same dead-arg trick as 021f4cd4 but with a u32
+ * Same dead-arg trick as 021f4be4 but with a u32
  * bitfield (field9 packed into low 9 bits of a 32-bit word at offset
  * 20) and `1 - bit0` instead of `!bit0`. The `!` operator lowers to a
  * `lsrs; moveq; movne` conditional-move pair; `1 - bit0` lowers to a
  * single `rsb`, matching the orig.
  *
  * Returns 0 (not 1 like other A picks).
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
  */
 
 struct Func022237a0F2 {

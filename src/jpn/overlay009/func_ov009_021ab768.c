@@ -2,7 +2,7 @@
  * 0x40-byte work block at data_ov009_021adb74, seeds o's fields (selection -1,
  * limit 7, flags), allocates its o[0x2c] surface (func_02021174 over
  * data_020f8a50), then builds the sub-views (func_ov009_021ac134) and arms the
- * 021adc00 panel disabled (func_ov009_021ab6d4(.,0)). Returns 1. (ov009_core.h) */
+ * 021adb20 panel disabled (func_ov009_021ab6d4(.,0)). Returns 1. (ov009_core.h) */
 extern void func_02094410(int, void *, int);
 extern int func_02021174(void *);
 extern void func_02021428(void);

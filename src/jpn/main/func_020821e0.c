@@ -1,14 +1,4 @@
-/* func_020821e0: clone of func_020821b8 against data_021a18b8.
- *
- *     ldr   r3, .L_020822e8            ; data_021a18b8
- *     ldmia r0, {r0, r1, r2}
- *     stmia r3, {r0, r1, r2}
- *     ldr   r0, .L_020822ec            ; data_021a17d8
- *     ldr   r1, [r0, #0xfc]
- *     bic   r1, r1, #0xa4
- *     str   r1, [r0, #0xfc]
- *     bx    lr
- */
+/* func_020821e0: clone of func_020821b8 against data_021a18b8. */
 
 typedef struct {
     unsigned int a, b, c;

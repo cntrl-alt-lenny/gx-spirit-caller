@@ -1,12 +1,12 @@
 /* func_ov002_02233114: dispatch on CE288.f_5a8: 0x7f sums three
- * d0e6c halfwords *100 and forwards to func_ov002_021df728; 0x80
+ * d0d8c halfwords *100 and forwards to func_ov002_021df728; 0x80
  * extracts a 5-bit field from self+2 and forwards to
  * func_ov002_0226b184, returning 0x7f; anything else returns 0. */
 #include "ov002_core.h"
 
 extern char data_ov002_022d0d8c[];
 extern int func_ov002_021df728(int self, int arg1, int arg2);
-extern int func_ov002_0226b184(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b184(int arg0, int arg1, int arg2);
 
 int func_ov002_02233114(struct Ov002Self *self) {
     if (CE288->f_5a8 == 0x7f) {

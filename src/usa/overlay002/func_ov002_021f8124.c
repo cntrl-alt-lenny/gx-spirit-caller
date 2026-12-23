@@ -1,4 +1,5 @@
-/* func_ov002_021f8124: brief 234 — int n = helper1(self); helper2(bit0, fld5, -n); return 1.
+/* func_ov002_021f8124: int n = helper1(self); helper2(bit0, fld5, -n); return
+ * 1.
  *
  *   push {r4, lr}; mov r4, r0
  *   bl helper1(self)

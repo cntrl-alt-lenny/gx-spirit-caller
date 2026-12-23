@@ -11,10 +11,10 @@
         .extern data_ov010_021b92b8
         .extern data_ov010_021b92bc
         .extern data_ov010_021b92c0
-        .extern func_0207e2d4
-        .extern func_0207e550
-        .extern func_0207fbf8
-        .extern func_0207fc78
+        .extern NNS_G2dGetAnimSequenceByIdx
+        .extern NNS_G2dGetCellDataByIdx
+        .extern NNS_G2dSetCellAnimationSpeed
+        .extern NNS_G2dInitCellAnimation
         .extern func_ov005_021ab5cc
         .extern func_ov005_021abd7c
         .extern func_ov005_021ac814
@@ -77,14 +77,14 @@ func_ov010_021b5798:
     mov r1, sl, lsl #0x1
     ldrh r1, [r1, r0]
     ldr r0, [r9, #0x15c]
-    bl func_0207e2d4
+    bl NNS_G2dGetAnimSequenceByIdx
     mov r1, r0
     ldr r2, [r9, #0x160]
     add r0, r9, #0x1cc
-    bl func_0207fc78
+    bl NNS_G2dInitCellAnimation
     mov r1, fp
     add r0, r9, #0x1cc
-    bl func_0207fbf8
+    bl NNS_G2dSetCellAnimationSpeed
     ldr r1, [r9, #0x1f8]
     str r7, [r9, #0x1d4]
     add r0, r9, sl, lsl #0x2
@@ -97,7 +97,7 @@ func_ov010_021b5798:
     mov r1, sl, lsl #0x1
     ldrh r1, [r1, r0]
     ldr r0, [r9, #0x160]
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     add r1, r9, sl, lsl #0x2
     str r0, [r1, #0x1c0]
 .L_b18:

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207c9f0 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     type guard + global store + reload + conditional/tail calls; sp2p3 tier
- *   risk:       mwcc may cache e->val instead of reloading after the global store; data_021a0894 passed as array-decay address
- *   confidence: med
- */
 /* func_0207c9f0: event handler. If e->type==0x12: store e->val (u16) to
  * data_021a0890+0x24, and if e->val==0 call func_0207afbc; then always
  * call func_02091a0c(data_021a0894). Style A epilogue with sub-sp, push

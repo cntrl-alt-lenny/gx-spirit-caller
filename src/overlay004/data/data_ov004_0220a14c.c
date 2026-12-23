@@ -1,4 +1,4 @@
-/* data_ov004_0220a14c (32 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_0220a14c (32 bytes, 4-aligned).
  * relocs.txt: from:0x021d8cb0 kind:load to:0x0220a14c -- consumer
  * func_ov004_021d8798 (GLOBAL_ASM, size 0x538) loads this into r1 and
  * calls OS_SPrintf(dest, this, r7) -- an sprintf template, not a

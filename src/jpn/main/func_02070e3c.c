@@ -1,15 +1,6 @@
 /* func_02070e3c: null-checked clear of `(*data->ptr_4)->f_a4_ptr`.
  *
- *     ldr r0, .L_02070f40
- *     ldr r0, [r0, #0x4]
- *     ldr r1, [r0, #0xa4]
- *     cmp r1, #0x0
- *     movne r0, #0x0
- *     strne r0, [r1, #0x0]
- *     bx  lr
- *  .L_02070f40: .word data_021a62f0
- *
- * Same `data_021a62f0.ptr_4` chain as brief-020 func_02070f28, but
+ * Same `data_021a62f0.ptr_4` chain as func_02070f28, but
  * with a null-check on the pointer field at +0xa4 before zero-ing
  * its target.
  */

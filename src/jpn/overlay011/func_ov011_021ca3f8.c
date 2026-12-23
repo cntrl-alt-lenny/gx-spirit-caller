@@ -1,5 +1,5 @@
-/* func_ov011_021ca3f8: fetch a point via 02006110, bias it by the view origin
- * (238/23C >> 12), and return the low nibble of 021ca400's classification. */
+/* func_ov011_021ca3f8: fetch a point via 020060f4, bias it by the view origin
+ * (238/23C >> 12), and return the low nibble of 021ca320's classification. */
 #include "ov011_core.h"
 extern void func_020060f4(int *x, int *y);
 extern int func_ov011_021ca320(int x, int y);

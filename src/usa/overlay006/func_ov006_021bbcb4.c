@@ -1,7 +1,6 @@
 /* func_ov006_021bbcb4: jump-table dispatch on p->field_40.
- * Case bodies written in body-ADDRESS order (not ascending case value),
- * per docs/research/codegen-walls.md C-44/C-47: jump-table body layout
- * follows source (case-label) order, not case value.
+ * Case bodies written in body-ADDRESS order (not ascending case value):
+ * jump-table body layout follows source (case-label) order, not case value.
  *   body order: L_1c0c (case 2,4,5,6,default) -> L_1c14 (case 0,3)
  *               -> L_1c28 (case 1)
  * All paths converge on computing r5, then:

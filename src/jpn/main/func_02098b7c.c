@@ -6,7 +6,7 @@
 
 extern char data_021a8254[];
 
-asm void func_02098b7c(void) {
+asm void func_02098b7c(int unused0, int unused1) {
     nofralloc
     sub sp, sp, #0x8
     ldr r2, =data_021a8254

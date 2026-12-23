@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020287b0 (main, class B) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     null-guard + :1 bitfield bit2 two-way branch + param-in-r0 reuse
- *   risk:       0x19a offset>0xff forces add #0x100 split (expected); field offsets guessed
- *   confidence: high
- */
 /* func_020287b0 — null-guard + bit2 two-way dispatch + clear (twin of 0x245e8) */
 typedef unsigned short u16;
 

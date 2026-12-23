@@ -1,4 +1,4 @@
-/* func_ov002_02292404: brief 230 C-39d — ne-check early + helper2(bit0, 0) >= 0 tail.
+/* func_ov002_02292404: ne-check early + helper2(bit0, 0) >= 0 tail.
  *
  *     bl helper1(bit0, LIT); cmp #0; movne #0; popne
  *     bl helper2(bit0, 0); cmp #0; movge #1; movlt #0; pop

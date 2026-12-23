@@ -1,9 +1,6 @@
-/* func_ov002_02216244: gated variant of the func_ov002_022123fc family
- * (same func_ov002_0223de48/func_ov002_02257564 mask-accumulate shape,
- * "DECL-ORDER: i+out before mask" + "(u16)out>>8 3-shift" recipe). Only
- * runs when self's field6 top byte == 3 (also the loop bound); after the
- * loop, gates the final func_ov002_021de318(self, mask) dispatch on
- * func_ov002_021b4538(mask) == 3. */
+/* Only runs when self's field6 top byte == 3 (also the loop bound); after the loop, gates the final
+ * func_ov002_021de318(self, mask) dispatch on func_ov002_021b4538(mask) == 3.
+ */
 typedef unsigned short u16;
 
 struct Self {

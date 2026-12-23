@@ -1,8 +1,4 @@
-/* func_0207a370: 5-way jump-table dispatch on self->kind (offset 2).
- * C-44 lever: case bodies must be written in .s body-ADDRESS order,
- * not case-value order -- case 0's body sits first, then the shared
- * case1/case3 body, then the shared case2/case4/default body.
- */
+/* func_0207a370: 5-way jump-table dispatch on self->kind (offset 2). */
 
 struct S0207a458 {
     unsigned char pad_00[0x2];

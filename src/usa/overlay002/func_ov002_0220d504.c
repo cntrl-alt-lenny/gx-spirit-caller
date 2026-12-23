@@ -1,5 +1,3 @@
-/* func_ov002_0220d504: C-39b helper(bit0, multi5, f0) == 0 → return 0; tail. */
-
 struct F0220d5f4_F2 {
     unsigned short bit0   : 1;
     unsigned short multi5 : 5;

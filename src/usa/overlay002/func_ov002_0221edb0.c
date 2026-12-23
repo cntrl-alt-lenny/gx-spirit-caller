@@ -1,4 +1,4 @@
-/* func_ov002_0221edb0: brief 234 — helper1(self); helper2(bit0, 0, 1); return 0.
+/* func_ov002_0221edb0: helper1(self); helper2(bit0, 0, 1); return 0.
  *
  *   push {r4, lr}; mov r4, r0
  *   bl helper1(self)                  ; r0 still = self at this point

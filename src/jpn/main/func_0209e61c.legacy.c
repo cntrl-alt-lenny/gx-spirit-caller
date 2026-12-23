@@ -1,4 +1,4 @@
-/* func_0209e61c: sibling of func_0209e450 (same func_0209dbb4()->
+/* func_0209e61c: sibling of func_0209e35c (same func_0209dbb4()->
  * field_4 "node" pattern, obj cached once). Bails 0 on
  * func_0209da94(2,7,8) failure or node[0xc]==1; otherwise returns
  * node[0x3c] (u16) rounded up to the next multiple of 0x20. */

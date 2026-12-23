@@ -1,13 +1,13 @@
-; func_ov020_021abab4 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_AddMoreArrow — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_ov020_021ae948
-        .extern func_ov020_021aa810
-        .global func_ov020_021abab4
+        .extern Ov020_AddCellSprites
+        .global Ov020_AddMoreArrow
         .arm
-func_ov020_021abab4:
+Ov020_AddMoreArrow:
     stmdb sp!, {r3, lr}
     sub sp, sp, #0x10
     ldr r2, _LIT0
@@ -25,7 +25,7 @@ func_ov020_021abab4:
     sub ip, ip, #0x1
     add r3, sp, #0x8
     str ip, [sp, #0x4]
-    bl func_ov020_021aa810
+    bl Ov020_AddCellSprites
     add sp, sp, #0x10
     ldmia sp!, {r3, pc}
 _LIT0: .word data_ov020_021ae948

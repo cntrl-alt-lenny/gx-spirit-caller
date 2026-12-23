@@ -1,6 +1,6 @@
 /* func_ov004_021ce968: confirm/cancel the active cursor (b500.22C) — if a panel
  * is open (unk44), accept only value 2 (else reject 67); otherwise commit it
- * (>=3 remaps via 021ce9b8) and broadcast the (4, v) packet + 58 toast. */
+ * (>=3 remaps via 021ce8d8) and broadcast the (4, v) packet + 58 toast. */
 #include "ov004_core.h"
 extern int func_ov004_021ce8d8(void);
 extern void func_02034838(int a, void *buf, int n);

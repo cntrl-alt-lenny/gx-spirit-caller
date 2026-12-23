@@ -1,0 +1,94 @@
+typedef struct {
+    void *task;
+    int pad04;
+    int x, y;
+    short param;
+    short pad12;
+    unsigned short mode:4;
+    unsigned short enabled:1;
+    unsigned short rest:11;
+    unsigned short low16:15;
+    unsigned short flag:1;
+    unsigned int low:14;
+    unsigned int priority:3;
+    unsigned int high:15;
+    unsigned int a:8;
+    unsigned int b:8;
+    unsigned int spare:16;
+    int tail[2];
+} Obj;
+extern int func_0201d428(Obj *o);
+extern int func_0201e564(Obj *o);
+extern void *func_02006bf0(void *, int, int);
+extern void *func_0202bdf8(int);
+extern void Task_Invoke(void *);
+extern void func_ov008_021ab2cc(void);
+extern void func_ov008_021ac27c(int, int);
+extern unsigned short data_ov008_021b2b60[];
+extern char data_ov008_021b23f0[], data_ov008_021b2408[], data_ov008_021b2428[];
+extern char data_ov008_021b2448[], data_ov008_021b2468[], data_ov008_021b247c[];
+extern char data_ov008_021b24a0[], data_ov008_021b24bc[], data_ov008_021b24dc[];
+extern char data_ov008_021b24fc[], data_ov008_021b251c[], data_ov008_021b2538[];
+void func_ov008_021ab428(void) {
+    Obj o;
+    int i;
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b23f0,4,0);
+    o.mode=3; o.y=0x800; o.x=0; o.enabled=1; o.priority=3;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b2408,4,0);
+    o.mode=6; o.y=0x2f00; o.x=0; o.param=0; o.enabled=0; o.priority=0;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b2428,4,0);
+    o.mode=8; o.y=0x2f00; o.x=0; o.flag=1; o.enabled=0; o.priority=7; o.param=-1;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b2448,4,0);
+    o.mode=7; o.y=0; o.param=-1; o.enabled=0; o.x=0; o.priority=7;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b2468,4,0);
+    o.mode=9; o.flag=1; o.param=0; o.enabled=1;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b247c,4,0);
+    o.mode=9; o.y=0x12100; o.param=0;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b24a0,4,0);
+    o.mode=9; o.y=0x13000; o.priority=7;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b24bc,4,0);
+    o.mode=9; o.y=0x13500; o.priority=7;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b24dc,4,0);
+    o.mode=9; o.y=0x13f00; o.priority=7;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b24fc,4,0);
+    o.mode=9; o.y=0x14200; o.priority=7;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b251c,4,0);
+    o.mode=9; o.y=0x14400; o.priority=7;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_02006bf0(data_ov008_021b2538,4,0);
+    o.mode=9; o.flag=1; o.param=0x20;
+    func_0201e564(&o); Task_Invoke(o.task);
+    func_0201d428(&o);
+    o.task = func_0202bdf8(0);
+    o.mode=9; o.flag=1; o.enabled=1; o.param=0x200;
+    func_0201e564(&o); Task_Invoke(o.task);
+    for(i=0;i<(data_ov008_021b2b60[45]>6?7:data_ov008_021b2b60[45]);i++)
+        func_ov008_021ac27c(i,i);
+    func_ov008_021ab2cc();
+}
+
+
+
+

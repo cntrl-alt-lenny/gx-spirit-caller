@@ -1,4 +1,5 @@
-/* func_ov002_021f4e70: brief 236 — sibling of 021f4a4c, helper(bit0, fld5, 0x1119, 3, 0); return 1. */
+/* func_ov002_021f4e70: sibling of 021f4a4c, helper(bit0, fld5, 0x1119, 3, 0);
+ * return 1. */
 
 struct F021f4e70_F2 {
     unsigned short bit0 : 1;

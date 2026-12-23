@@ -29,7 +29,7 @@
         .extern func_02067594
         .extern func_02068c98
         .extern func_02092fc8
-        .extern func_020b3714
+        .extern _ll_udiv
         .global func_02050740
         .arm
 func_02050740:
@@ -111,7 +111,7 @@ func_02050740:
     mov r0, r2, lsl #0x6
     ldr r2, _LIT0
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     cmp r1, #0x0
     ldr r1, [r4, #0x1c0]
     cmpeq r0, r1
@@ -174,7 +174,7 @@ func_02050740:
     mov r0, r2, lsl #0x6
     ldr r2, _LIT0
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     cmp r1, #0x0
     cmpeq r0, r5
     bcc .L_79c
@@ -221,7 +221,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     cmp r1, #0x0
     cmpeq r0, r5
     bls .L_79c
@@ -257,7 +257,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT3
     cmp r1, #0x0
     cmpeq r0, r2
@@ -291,7 +291,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT4
     cmp r1, #0x0
     cmpeq r0, r2
@@ -359,7 +359,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT4
     cmp r1, #0x0
     cmpeq r0, r2
@@ -382,7 +382,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT5
     cmp r1, #0x0
     cmpeq r0, r2
@@ -419,7 +419,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT6
     cmp r1, #0x0
     cmpeq r0, r2
@@ -493,7 +493,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT6
     cmp r1, #0x0
     cmpeq r0, r2
@@ -570,7 +570,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT8
     cmp r1, #0x0
     cmpeq r0, r2
@@ -620,7 +620,7 @@ func_02050740:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT2
     cmp r1, #0x0
     cmpeq r0, r2

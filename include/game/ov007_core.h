@@ -1,4 +1,4 @@
-/* game/ov007_core.h — shared declarations for overlay 007. */
+/* game/ov007_core.h: overlay 7, the viewer for monster attack effects. */
 #ifndef GAME_OV007_CORE_H_
 #define GAME_OV007_CORE_H_
 

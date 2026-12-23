@@ -1,6 +1,6 @@
 /* func_ov002_02233c3c: default tier (r3-spill: 4 callee-saved is
  * odd... wait 4 is even, but +lr=5 is odd, padded with r3).
- * Guard chain (func_ov002_0223de48/0225764c) then dispatches
+ * Guard chain (func_ov002_0223de48/02257564) then dispatches
  * func_ov002_021d5918 with a computed msec value.
  */
 

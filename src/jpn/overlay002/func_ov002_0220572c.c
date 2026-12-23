@@ -1,4 +1,4 @@
-/* func_ov002_0220572c: gate on cf17c[player]!=0, then unless self's
+/* func_ov002_0220572c: gate on cf09c[player]!=0, then unless self's
  * +2 "kind" field (bits6-11) == 0x23, run a guard chain through
  * func_ov002_021ff1d8 / func_ov002_021bbdcc / func_ov002_021ca55c. */
 #include "ov002_core.h"

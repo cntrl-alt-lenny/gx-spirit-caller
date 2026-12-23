@@ -24,7 +24,7 @@
  * NEVER read or written by the sole consumer -- kept at 4-byte-word
  * granularity (matching the file's own "4-aligned" note and the fact
  * every nonzero byte in the blob lands on a word boundary) but with no
- * semantic meaning claimed. See docs/research/data/cm-data-inference-4-2026-07-25.md.
+ * semantic meaning claimed.
  */
 
 extern char data_020fe4d0;

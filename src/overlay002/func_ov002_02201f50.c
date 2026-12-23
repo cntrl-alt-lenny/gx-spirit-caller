@@ -1,4 +1,4 @@
-/* func_ov002_02201f50: brief 230 C-39d — lt-5 early-return + helper(bit0, f0, 0) != 0 tail.
+/* func_ov002_02201f50: lt-5 early-return + helper(bit0, f0, 0) != 0 tail.
  *
  *     bl helper1(bit0); cmp #5; movlt #0; poplt
  *     ldrh r1, [r4]; mov r2, #0; ldrh r0; lsl/lsr → bit0

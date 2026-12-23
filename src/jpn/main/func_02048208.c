@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02048208 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     reload *pp before every store (write data_0219db98->f each time, no local bind)
- *   risk:       orig issues ldr r1,[r0] before EVERY store (8 reloads, r0=&pp held). If mwcc binds the deref to one reg it drops 7 ldr. reshape-able: never bind, always re-deref the global pointer as written.
- *   confidence: high
- */
 /* func_02048208 - main - class C (bind-vs-reload)
  * store arg0 into the pointer var, memset 0x260, then RELOAD *pp per field store
  * _LIT0 = data_0219db98 : global pointer object (written here)

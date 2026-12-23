@@ -1,8 +1,7 @@
 /* data_ov006_021cc3a0 (108 bytes, 4-aligned): RecordOv006_021cc588[9],
  * cm-restock-carve-1. Reuses the already-shipped RecordOv006_021cc588
  * typedef (data_ov006_021cc588.c) verbatim. Consumer func_ov006_021bd8ac.s
- * (ship-as-.s, Ov006_Battle_Resolve per docs/research/retriage/
- * Ov004Ov006DeepR8.md:2514-2555): 3-way switch on self->f40 picks one of
+ * (ship-as-.s, Ov006_Battle_Resolve): 3-way switch on self->f40 picks one of
  * 3 (indexTable,idTable) pairs; state 0/3 pairs already-typed
  * data_ov006_021cc588 with THIS table as idTable, `mov r6,#0x9` confirms
  * 9 records. Field layout confirmed by the linear-search body: ldr@+0x8

@@ -1,4 +1,4 @@
-/* data_ov004_02209aec (28 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_02209aec (28 bytes, 4-aligned).
  * relocs.txt: from:0x021caaf4 kind:load to:0x02209aec -- EUR consumer
  * func_ov004_021ca4f8.s conditionally loads this vs. sibling
  * data_ov004_02209b08 ("WF_Icons" vs "WL_Icons") on a runtime flag, then

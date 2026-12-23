@@ -2,7 +2,7 @@
  * func_020543b8(handle, &b); if found, return result->f4, else return
  * the caller-supplied fallback c. */
 
-extern void func_020a6c60(const char *file, const char *msg, int zero, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern char data_02101c88[];
 extern char data_02101c90[];
 extern void *func_020543b8(void *handle, int *outparam);

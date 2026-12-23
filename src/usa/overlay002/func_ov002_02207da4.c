@@ -1,6 +1,6 @@
 /* func_ov002_02207da4: guard D016C->f_cf8==2, guard
  * func_ov002_021bc7e8(bit0,bit0,f1_5)==0, then compare own-player vs
- * opposite-player cf16c row leading int, return own>other. */
+ * opposite-player cf08c row leading int, return own>other. */
 #include "ov002_core.h"
 
 typedef unsigned short u16;

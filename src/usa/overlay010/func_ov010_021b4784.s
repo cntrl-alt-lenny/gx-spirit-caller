@@ -6,7 +6,7 @@
         .extern data_ov010_021b90b4
         .extern data_ov010_021b9160
         .extern data_ov010_021b9170
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov005_021ab028
         .extern func_ov005_021ab778
         .extern func_ov005_021aba20
@@ -64,7 +64,7 @@ func_ov010_021b4784:
     ble .L_e4
     mov r0, r6
     mov r1, r8
-    bl func_020b377c
+    bl _s32_div_f
     cmp r1, r8, asr #0x1
     blt .L_bc
     ldr r0, [r4, #0x220]

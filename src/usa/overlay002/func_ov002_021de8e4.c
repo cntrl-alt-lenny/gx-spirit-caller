@@ -1,6 +1,4 @@
-/* func_ov002_021de8e4: C-42 — bit-set + 4-arg helper + tst-bool tail.
- *
- *   push {r4, lr}
+/* push {r4, lr}
  *   add r1, r2, r1, lsl #4
  *   mov r2, #1; mov r4, r2, lsl r1
  *   mov r1, r4; mov r2, #0xd; mov r3, #0

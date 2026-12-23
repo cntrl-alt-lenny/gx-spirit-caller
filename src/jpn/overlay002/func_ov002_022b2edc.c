@@ -1,6 +1,4 @@
-/* func_ov002_022b2edc: C-42 — store + cond-skip + helper.
- *
- *   push {r3, lr}
+/* push {r3, lr}
  *   str r1, [r0]; cmp r1, #0; popeq
  *   ldr r1, [r0, #4]
  *   bl func_ov002_022b2ef8(self, self->f4)

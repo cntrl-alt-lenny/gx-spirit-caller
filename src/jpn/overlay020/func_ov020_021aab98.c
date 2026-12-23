@@ -1,8 +1,8 @@
-/* func_ov020_021aab98: sibling of 021aab7c — load archive entry +0x10 (sel==3)
+/* Ov020_LoadAnswerBg3: sibling of 021aab7c — load archive entry +0x10 (sel==3)
  * or +0x8, set BG control (priority 3, clear mosaic, size 0x1a0), commit, free.
  */
 
-extern char data_ov020_021ade88[];
+extern char gOv020_BgFiles[];
 extern int func_02006bf0(int arc, int mode, int z);
 extern void func_0201d428(void *cfg);
 extern void func_0201e564(void *cfg);
@@ -20,11 +20,11 @@ typedef struct {
     char gap1c[0x0c];
 } BgCfg;
 
-void func_ov020_021aab98(int sel) {
+void Ov020_LoadAnswerBg3(int sel) {
     BgCfg cfg;
     int h;
-    if (sel == 3) h = func_02006bf0(*(int *)(data_ov020_021ade88 + 0x10), 4, 0);
-    else h = func_02006bf0(*(int *)(data_ov020_021ade88 + 0x8), 4, 0);
+    if (sel == 3) h = func_02006bf0(*(int *)(gOv020_BgFiles + 0x10), 4, 0);
+    else h = func_02006bf0(*(int *)(gOv020_BgFiles + 0x8), 4, 0);
     func_0201d428(&cfg);
     cfg.f14 = (cfg.f14 & ~0xf) | 3;
     cfg.f18 = cfg.f18 & ~0x1c000;

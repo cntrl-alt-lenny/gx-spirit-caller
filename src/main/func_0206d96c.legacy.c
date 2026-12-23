@@ -7,8 +7,7 @@
  * func_02092748(a->field_68+0xe0) squeezed in before the return.
  *
  * legacy (sp2p3) routing: every exit in the .s is a SEPARATE
- * pop{regs} + bx lr (2-step, Style A), not a fused pop{regs,pc} --
- * see docs/research/style-a-epilogue.md.
+ * pop{regs} + bx lr (2-step, Style A), not a fused pop{regs,pc}.
  *
  * .L_240 and .L_250/.L_26c are each reached from two independent
  * origins in the disassembly -- transcribed with goto (C-55)

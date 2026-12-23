@@ -1,4 +1,4 @@
-/* func_ov001_021ca144 — C-34 candidate (docs/research/codegen-walls.md).
+/* func_ov001_021ca144 — C-34 candidate.
  * Orig pool has two distinct .word data_ov001_021ca420 slots: slot 1 is
  * read once for the low byte (b0, a dispatch selector); slot 2 is loaded
  * separately and kept alive (callee-saved r4) for the rest of the
@@ -19,7 +19,7 @@
  * assembler can prove aliases the first.
  *
  * b1's dispatch ranges use a divide-by-60 (magic constant 0x88888889,
- * shift 5 -- verified against docs/research/*, matches the standard
+ * shift 5 -- matches the standard
  * signed-division-by-60 idiom) to compute an angle/offset argument for
  * func_ov000_021ab5ac. Callees' real signatures cross-checked against
  * already-matched siblings: func_ov000_021ab520.c (int,int),

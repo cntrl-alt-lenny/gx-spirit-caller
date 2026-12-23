@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203bb5c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Repeated free-if-nonnull then NULL store, store-order; tail null-guard
- *   risk:       func_02038c48 2nd arg=0 assumed; last block uses ldmeqia early-return form
- *   confidence: high
- */
 /* func_0203bb5c: free four optional pointers at +0x78..+0x84.
  * For each: if(p->fN){ func_02038c48(p->fN,0); p->fN=0; }
  * The last one uses the conditional-return (ldmeqia) epilogue.

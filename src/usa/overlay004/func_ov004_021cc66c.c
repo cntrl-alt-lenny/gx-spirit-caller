@@ -1,4 +1,4 @@
-/* func_ov004_021cc66c: snapshot the active record (0201d0b0) into src+? — copy
+/* func_ov004_021cc66c: snapshot the active record (0201d05c) into src+? — copy
  * its 32-byte payload into r+80 and demote a type-6 entry to 2 when r's flag is
  * clear; if no active record, zero src. Returns whether a record was live. */
 #include "ov004_core.h"

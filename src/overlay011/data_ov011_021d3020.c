@@ -1,13 +1,10 @@
 /* data_ov011_021d3020 (20 bytes, 4-aligned): 10-entry, 2-byte-stride
- * unsigned byte-pair LUT. Previously flagged but undocumented --
- * docs/research/retriage/Ov011Deep.md:658/898 already surfaced the
- * access pattern ("accessed in `021ce50c` as a 10-entry, 2-byte-stride
+ * unsigned byte-pair LUT. An earlier survey gave the access pattern
+ * ("accessed in `021ce50c` as a 10-entry, 2-byte-stride
  * LUT copied to `sp+0` via an unrolled 10-iteration byte-pair copy
  * loop... likely a small lookup table parallel to the already-
  * documented data_ov011_021d2fc8/021d2fc9 scroll-target bytes, but with
- * a different size/stride. Not previously cataloged anywhere in
- * docs/research/") without shipping it; this carve confirms and ships
- * it.
+ * a different size/stride"); confirmed here.
  *
  * Consumer: src/overlay011/func_ov011_021ce50c.s (GLOBAL_ASM whole-
  * function ship, brief 294/302 endgame -- documented "genuine wall",

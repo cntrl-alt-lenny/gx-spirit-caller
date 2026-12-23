@@ -1,5 +1,5 @@
-/* func_ov002_02200310: field6==0x23 skips the 021bb91c(0x128b) gate, then tail
- * 021ff46c(self, arg1). */
+/* func_ov002_02200310: field6==0x23 skips the 021bb83c(0x128b) gate, then tail
+ * 021ff37c(self, arg1). */
 
 struct F02200400_F2 {
     unsigned short        : 6;

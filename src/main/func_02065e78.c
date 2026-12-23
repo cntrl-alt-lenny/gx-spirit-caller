@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02065e78 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     linear-search loop + ble guard + reload global each use
- *   risk:       key vs result compare order (cmp r6,r0) may flip operands; r4 binds global but count reloads — matched
- *   confidence: med
- */
 /* func_02065e78: linear search; for i in [0,count) compare key against
  * func_020540d0(g,i); on match tail-call func_02053eb4(g,i). count via
  * func_02054140(g); guard count<=0.

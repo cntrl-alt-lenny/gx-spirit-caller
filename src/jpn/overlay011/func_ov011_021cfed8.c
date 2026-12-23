@@ -1,5 +1,5 @@
 /* func_ov011_021cfed8: stash arg0's low nibble into 4000.2B4, run the
- * 021cf2b8/021ca67c settle pair, then set the 2B0 blend to 0x28000. */
+ * 021cf1f4/021ca59c settle pair, then set the 2B0 blend to 0x28000. */
 #include "ov011_core.h"
 extern void func_ov011_021cf1f4(void);
 extern void func_ov011_021ca59c(void);

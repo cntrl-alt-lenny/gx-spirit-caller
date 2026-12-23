@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 wave 3 — data_020bead0 (136 bytes, 4-aligned).
+/* data_020bead0 (136 bytes, 4-aligned).
  *
  * cm-data-inference-3: sole consumer func_0202d558.s indexes it with a
  * runtime loop counter (0..33) scaled by lsl #0x2 (stride 4) --

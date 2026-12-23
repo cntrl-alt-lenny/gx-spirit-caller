@@ -1,4 +1,4 @@
-/* game/ov016_core.h — shared declarations for overlay 016. */
+/* game/ov016_core.h: overlay 16, the friend menu. */
 #ifndef GAME_OV016_CORE_H_
 #define GAME_OV016_CORE_H_
 

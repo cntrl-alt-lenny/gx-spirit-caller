@@ -1,6 +1,4 @@
-/* func_ov002_02291e98: C-39b helper(bit0) early-return + helper2(self,bit0) bool tail.
- *
- *   if (helper1(self->f2.bit0, TAG) == 0) return 0;
+/* if (helper1(self->f2.bit0, TAG) == 0) return 0;
  *   return helper2(self, self->f2.bit0) > 1;
  */
 

@@ -1,4 +1,4 @@
-/* func_ov002_0222b1f0: global 3-way switch (brief 262). switch+break to
+/* func_ov002_0222b1f0: global 3-way switch. switch+break to
  * a shared return 0; mwcc emits sequential cmp (no range-fusion). */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };

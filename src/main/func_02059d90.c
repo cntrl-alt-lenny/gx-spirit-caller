@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02059d90 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     INIT/CLEAR teardown; reload p->m each use (no bind)
- *   risk:       mwcc may cache p->member (r4->+0xc) in a callee-saved reg instead of reloading every use; if so the ldr-per-store pattern flips
- *   confidence: med
- */
 /* func_02059d90: repetitive free-and-null teardown. The original
  * RELOADS p->res (at +0xc) before every free/store, so do NOT bind
  * it to a local -- reference p->res->field each time.

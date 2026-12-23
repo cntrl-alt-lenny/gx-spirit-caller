@@ -1,12 +1,4 @@
-/* func_ov000_021ae368: clear top byte of data_ov000_021c74ac[0x2a8].
- *
- *     ldr r0, .L_021ae488
- *     ldr r1, [r0, #0x2a8]
- *     bic r1, r1, #0xff000000
- *     str r1, [r0, #0x2a8]
- *     bx  lr
- *  .L_021ae488: .word data_ov000_021c74ac
- */
+/* func_ov000_021ae368: clear top byte of data_ov000_021c74ac[0x2a8]. */
 
 typedef struct {
     char         _pad[0x2a8];

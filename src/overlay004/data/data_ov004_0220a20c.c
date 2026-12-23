@@ -1,4 +1,4 @@
-/* data_ov004_0220a20c (32 bytes, 4-aligned): wave 13 string retype.
+/* data_ov004_0220a20c (32 bytes, 4-aligned).
  * relocs.txt: from:0x021da818 kind:load to:0x0220a20c -- one real
  * same-overlay consumer takes this string's address (opaque region,
  * no TU of its own). Sibling of data_ov004_0220a250 (sprintf template)

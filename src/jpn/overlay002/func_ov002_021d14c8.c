@@ -8,7 +8,7 @@ typedef struct {
 
 extern state_ov002_021d15b0_t data_ov002_022ce870;
 extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
-extern int func_ov002_0229c6e8(int a);
+extern int func_ov002_0229c6e8(int arg);
 
 void func_ov002_021d14c8(void) {
     int flag = (data_ov002_022ce870.f_0 & 0x8000) ? 1 : 0;

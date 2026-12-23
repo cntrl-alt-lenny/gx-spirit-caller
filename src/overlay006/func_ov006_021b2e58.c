@@ -1,4 +1,4 @@
-/* func_ov006_021b2e58: callback-dispatch variant (brief-304 family). Dispatch
+/* func_ov006_021b2e58: callback-dispatch variant. Dispatch
  * through the per-state callback table; on a truthy callback clear the state's
  * +4 flag and return 0. When there is no callback, register the default
  * handler (func_0201261c) and return 0. gotcha 5: the no-callback path is a

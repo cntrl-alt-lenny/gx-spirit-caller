@@ -1,22 +1,4 @@
-/* func_02074638: clear flag + optional dispatch + clear pointer (sp2p3).
- *
- *     push  {r4, lr}
- *     ldr   r4, [r0, #0xc]        ; r4 = arg->p
- *     mov   r0, #0x0
- *     strb  r0, [r4, #0x455]      ; p->flag = 0
- *     ldr   r0, [r4, #0x824]      ; r0 = p->q
- *     cmp   r0, #0x0
- *     beq   .L_02074748
- *     ldr   r1, .L_02074758       ; r1 = &data_0219ee2c
- *     ldr   r1, [r1, #0x0]        ; r1 = data_0219ee2c (fn)
- *     blx   r1                    ; fn(q)
- * .L_02074748:
- *     mov   r0, #0x0
- *     str   r0, [r4, #0x824]      ; p->q = 0
- *     pop   {r4, lr}
- *     bx    lr
- * .L_02074758: .word data_0219ee2c
- */
+/* func_02074638: clear flag + optional dispatch + clear pointer (sp2p3). */
 
 typedef void (*fn_02074720_t)(void *q);
 

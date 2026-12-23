@@ -1,4 +1,4 @@
-/* func_ov002_022029f4: identical body shape to 022016bc -- kind==0x12,
+/* func_ov002_022029f4: identical body shape to 022015cc -- kind==0x12,
  * +0x14 !=0, then global word != self bit0. */
 typedef unsigned short u16;
 

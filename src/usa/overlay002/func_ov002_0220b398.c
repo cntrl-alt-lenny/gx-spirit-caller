@@ -9,7 +9,7 @@
  *  - ItemT (r5 / param2) offset 0x0 (u16 id), 0x2 (u16 bitfields: bit0
  *    unused-here / field5 = bits1-5 / field2 = bits12-13) match the
  *    already-shipped sibling struct `Card021c1e44` in
- *    src/overlay002/func_ov002_021c1e44.c bit-for-bit (same bit0:1,
+ *    src/overlay002/func_ov002_021c1d64.c bit-for-bit (same bit0:1,
  *    field:5 layout at the same struct offset, same [5,0xa) range-check
  *    idiom against the SAME callee, func_0202e1e0). offset 0x6 (u16,
  *    low byte = loop count) is local to this function.
@@ -19,7 +19,7 @@
  *    passed to that very function below). offset 0x4 bits6-14 (9-bit
  *    "filt" field) is local to this function; range 0-511 matches the
  *    "addr" value (byte_fld + bit18, max 0x1ff) computed inside
- *    func_ov002_021fef30 per docs/research/dossiers/021ff020.md.
+ *    func_ov002_021fef30.
  *
  * Callee signature notes:
  *  - func_0202de48 and func_ov002_021ff230 are each called here with
@@ -32,7 +32,7 @@
  *    each `bl`, so this TU's local prototypes are widened to match
  *    what the caller actually sets up. Precedent for exactly this
  *    pattern already exists in the tree:
- *    src/overlay002/func_ov002_021b90a8.c declares and calls
+ *    src/overlay002/func_ov002_021b8fc8.c declares and calls
  *    `func_0202de48(v)` with one int argument. The extra argument is
  *    simply unused/dead inside the real callee body (separate TU, no
  *    shared header, so no prototype-mismatch compile error).

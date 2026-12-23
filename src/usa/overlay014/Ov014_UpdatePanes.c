@@ -1,5 +1,5 @@
 /* Ov014_UpdatePanes: per-frame update for the two paired panes. Bail early
- * (reporting busy) if the transition lock at data_b5040+0x44 is held. Otherwise
+ * (reporting busy) if the transition lock at data_b4f40+0x44 is held. Otherwise
  * advance each pane (func_ov014_021b2dec / func_ov014_021b40b8, keeping their
  * "done" flags), run their post-pass, latch the lock when BOTH are done, flush
  * both layers, and return whether both finished.

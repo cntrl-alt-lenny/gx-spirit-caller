@@ -9,7 +9,7 @@
 
 extern void func_020a738c(int x);
 
-int func_020a72e0(int x) {
-    func_020a738c(x);
+void *func_020a72e0(void *x, int value, int size) {
+    func_020a738c((int)x);
     return x;
 }

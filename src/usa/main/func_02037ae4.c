@@ -1,6 +1,4 @@
-/* func_02037ae4: brief 111 — P-10 → C-29 promotion via `if (!p)` idiom.
- *
- *     stmdb sp!, {r3, lr}
+/* stmdb sp!, {r3, lr}
  *     bl    func_02037ab4
  *     cmp   r0, #0
  *     mvneq r0, #0
@@ -10,11 +8,8 @@
  *     mov   r0, r0, lsr #0x10
  *     ldmia sp!, {r3, pc}
  *
- * Brief 109 classified P-10 (over-predication of short tail vs early
- * return) as permanent at 75 compiles. Brief 111 ran permuter 1200s +
- * discovered: the recipe is JUST `if (!p)` instead of `if (p == 0)`.
- * Both are semantically identical; mwcc 2.0 compiles them differently
- * — `p == 0` triggers predicated cascade, `!p` triggers early return.
+ * Both are semantically identical; mwcc 2.0 compiles them differently — `p == 0` triggers predicated
+ * cascade, `!p` triggers early return.
  */
 
 extern void *func_02037ab4(void);

@@ -1,14 +1,14 @@
-; func_ov020_021aba4c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_AddSelectionFrame — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adf80
-        .extern func_0207e550
-        .extern func_ov020_021aa810
-        .global func_ov020_021aba4c
+        .extern gOv020_Allocator
+        .extern NNS_G2dGetCellDataByIdx
+        .extern Ov020_AddCellSprites
+        .global Ov020_AddSelectionFrame
         .arm
-func_ov020_021aba4c:
+Ov020_AddSelectionFrame:
     stmdb sp!, {r3, r4, r5, lr}
     sub sp, sp, #0x10
     mov r3, #0x28
@@ -23,7 +23,7 @@ func_ov020_021aba4c:
     ldr r0, [r0, #0x96c]
     mov r1, #0x9
     mov r4, r2
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     mvn ip, #0x0
     mov r2, r0
     str ip, [sp]
@@ -31,7 +31,7 @@ func_ov020_021aba4c:
     mov r0, r5
     mov r1, r4
     str ip, [sp, #0x4]
-    bl func_ov020_021aa810
+    bl Ov020_AddCellSprites
     add sp, sp, #0x10
     ldmia sp!, {r3, r4, r5, pc}
-_LIT0: .word data_ov020_021adf80
+_LIT0: .word gOv020_Allocator

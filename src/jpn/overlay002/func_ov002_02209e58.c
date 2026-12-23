@@ -9,7 +9,7 @@ struct Self {
 
 extern int data_ov002_022cf09c[];
 extern int func_ov002_021c22cc(int bit0, int subrow);
-extern int func_ov002_021ca1d8(int bit0);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ff1c8(void *self, int bit0);
 extern int func_ov002_021bc1a8(int bit0, int subrow);
 

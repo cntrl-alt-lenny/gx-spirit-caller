@@ -1,0 +1,19 @@
+#pragma thumb on
+#include "ov004_warp.h"
+/* Adds data to an MD5 digest. */
+void func_ov004_021dfbb4(WarpMd5 *md5, const u8 *data, u32 size) {
+    u32 i, index, part;
+    index = (md5->count[0] >> 3) & 0x3f;
+    if ((md5->count[0] += size << 3) < (size << 3)) md5->count[1]++;
+    md5->count[1] += size >> 29;
+    part = 64 - index;
+    if (size >= part) {
+        func_ov004_021df280(&md5->buffer[index], data, part);
+        func_ov004_021df2fc(md5->state, md5->buffer);
+        for (i = part; i + 63 < size; i += 64) func_ov004_021df2fc(md5->state, &data[i]);
+        index = 0;
+    } else {
+        i = 0;
+    }
+    func_ov004_021df280(&md5->buffer[index], &data[i], size - i);
+}

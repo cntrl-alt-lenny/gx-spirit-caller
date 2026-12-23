@@ -2,7 +2,7 @@
  * (decrementing a0->counter and logging if it goes negative), then
  * unconditionally release a1->field_4 and finally a1 itself. */
 
-extern void func_020a6c60(const char *msg1, const char *msg2, int a2, int a3);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern void func_02054de0(void *p, int mode);
 extern void func_02054dfc(void *p);
 extern void func_02045364(void *p);

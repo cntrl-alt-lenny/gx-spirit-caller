@@ -4,7 +4,7 @@ extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cf0cc[];
 extern int func_ov002_021b9dec(int self, int arg1);
 
-int func_ov002_021c2250(int self, int arg1) {
+int func_ov002_021c2250(int self, int arg1, int unused2) {
     int off = (self & 1) * 0x868;
     unsigned short h = *(unsigned short *)(data_ov002_022cf0c4 + off + arg1 * 20);
     if (h == 0) {

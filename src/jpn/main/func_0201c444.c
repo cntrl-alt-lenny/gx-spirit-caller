@@ -1,6 +1,6 @@
 extern char data_020b59c4[];
 extern int func_02009788(int n);
-extern int func_0200973c(int n);
+extern int PlayerTitle_Unlock(int n);
 extern int func_02019584(int a0, int a1);
 
 int func_0201c444(void) {
@@ -42,5 +42,5 @@ int func_0201c444(void) {
         }
     }
 
-    return func_0200973c(0xb);
+    return PlayerTitle_Unlock(0xb);
 }

@@ -1,6 +1,4 @@
-/* func_0207f7b8: C-42 — memset-like + field writes.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   add r1, r4, #4; mov r0, #0; mov r2, #24
  *   bl func_02094398       ; helper(0, &self->f4, 24)
  *   mov r0, #4096; str r0, [r4, #4]; str r0, [r4, #8]

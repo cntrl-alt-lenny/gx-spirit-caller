@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020807d0 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     D: store-order EXACT — f4,f8,fc,f0,f14,f18,f1c,f10 (interleaved stack reloads); fc is a byte store
- *   risk:       reshape-able: keep statements in this precise order (f0 stored AFTER fc; f10 stored LAST) or mwcc reorders the str/ldr interleave. p0..pc are extra stack params; if their declared types/widths are wrong the ldr offsets shift.
- *   confidence: med
- */
 /* func_020807d0: scatter the marshalled arg block into a struct in the asm's
  * exact store order. r0 dst, r1 a, r2 b, r3 c, then 4 stack words at sp+0/4/8/c
  * (the caller-pushed extra args) plus packed byte at sp+0 -> dst+0xc. */

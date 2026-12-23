@@ -1,4 +1,4 @@
-/* func_ov006_021b25e0: ov006 cf140 state-handler (init sequence + state=4). */
+/* func_ov006_021b25e0: ov006 cf020 state-handler (init sequence + state=4). */
 extern void func_ov006_021b2300(int a);
 extern void func_ov006_021b9df8(void *p, int a, int b);
 extern void func_ov006_021c1450(void *p);

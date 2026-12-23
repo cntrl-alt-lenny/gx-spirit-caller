@@ -7,6 +7,6 @@
  */
 
 extern int func_0202e898(void);
-int func_0202ea5c(void) {
+int func_0202ea5c(int unused0) {
     return func_0202e898() > 0;
 }

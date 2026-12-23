@@ -1,6 +1,6 @@
 /* func_ov011_021cf164: per-frame update of the 5 actor-table slots — on slot 4
- * push the mode flag via 021cf1f8, hide idle slots (021ac578) when no overlay
- * is active, and tick each via 021ac72c. */
+ * push the mode flag via 021cf134, hide idle slots (021ac498) when no overlay
+ * is active, and tick each via 021ac64c. */
 #include "ov011_core.h"
 extern void func_ov011_021cf134(int i, int on);
 extern void func_ov000_021ac498(void *e);

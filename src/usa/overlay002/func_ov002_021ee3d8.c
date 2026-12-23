@@ -13,7 +13,7 @@ extern char data_ov002_022cf08c[];
 extern char data_ov002_022ce1a8[];
 extern char data_ov002_022cf0c4[];
 extern int func_ov002_021c1d64(struct Ov002Self *self, int player, int idx);
-extern int func_ov002_021c8400(int player, int idx);
+extern int func_ov002_021c8400(int player, int slot);
 extern int func_ov002_021ee35c(int a, int b);
 extern int func_ov002_021b9dec(int player, int idx);
 extern int func_0202ed3c(void);

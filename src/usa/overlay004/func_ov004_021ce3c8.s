@@ -22,7 +22,7 @@
         .extern Task_Invoke
         .extern func_0200886c
         .extern func_02009478
-        .extern func_0200973c
+        .extern PlayerTitle_Unlock
         .extern func_0201d428
         .extern func_0201e564
         .extern func_0202c06c
@@ -321,7 +321,7 @@ func_ov004_021ce3c8:
     addne sp, sp, #0x7c
     ldmneia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
     mov r0, #0x2b
-    bl func_0200973c
+    bl PlayerTitle_Unlock
     ldr r3, _LIT16
     mov r1, #0x1c
     ldr r2, [r3, #0xa68]

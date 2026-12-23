@@ -1,5 +1,5 @@
-/* func_0201b690: SysWork stride-24 entry, low byte of f8. PERMUTER-matched
- * (brief 363): `(v<<24)>>24` peepholes to `and#0xff`; the permuter split the
+/* func_0201b690: SysWork stride-24 entry, low byte of f8. PERMUTER-matched:
+ * `(v<<24)>>24` peepholes to `and#0xff`; the permuter split the
  * shift across statements to keep the orig lsl/lsr. */
 extern char *GetSystemWork(void);
 extern int func_02019210(int);

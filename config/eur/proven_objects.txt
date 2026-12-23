@@ -21,6 +21,8 @@ overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_0229a7e8 copies 
 overlay(2)	data_ov002_022ce288	0x022ce288	0x022ce950	func_ov002_021ae7b8 clears 0x6c8 bytes from the base
 overlay(2)	data_ov002_022cf16c	0x022cf16c	0x022d0f2c	func_ov002_021ae7b8 clears 0x1dc0 bytes from the base
 overlay(4)	data_ov004_0220b500	0x0220b500	0x0221159c	func_ov004_021dba08, func_ov004_021cab44 and func_ov004_021d5dc8 each clear 0x609c bytes from the base
+overlay(4)	data_ov004_02292788	0x02292788	0x02292870	func_ov004_021df240 clears 0xe8 bytes from the base and func_ov004_021df130 copies the same 0xe8 bytes out
+overlay(4)	data_ov004_02292870	0x02292870	0x02292ac4	func_ov004_021e0ff4 clears 0x254 bytes from the base; func_ov004_021e1674 stores at +0x15c and +0x160 from the base for four entries of stride 0x28, past the labels at +0x100 and +0x164
 overlay(10)	data_ov010_021b9260	0x021b9260	0x021b9484	func_ov010_021b534c clears 0x224 bytes from the base; the overlay's start-up code registers one destructor, func_ov010_021b67ec, for the whole object
 overlay(10)	data_ov010_021b9890	0x021b9890	0x021b9bec	func_ov010_021b72c0 clears 0x35c bytes from the base; the overlay's start-up code registers one destructor, func_ov010_021b8848, for the whole object
 overlay(12)	data_ov012_021cc6dc	0x021cc6dc	0x021ccbec	func_ov012_021c9f48 clears 0x510 bytes from the base; only section padding follows

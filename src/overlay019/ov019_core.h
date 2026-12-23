@@ -1,6 +1,6 @@
 /* ov019_core.h — per-overlay vocabulary for the ov019 clean-C drain (brief 340,
- * the fresh-overlay FALLBACK after the brief-340 re-sweep pilot yielded 0; see
- * docs/research/brief-340-resweep-pilot.md). ov019 is a paired-scene quiz
+ * the fresh-overlay FALLBACK after the brief-340 re-sweep pilot yielded 0).
+ * ov019 is a paired-scene quiz
  * controller: a script-step dispatcher, two scene controllers updated in
  * lockstep, touch hit-testing, and a heavy render tier.
  *

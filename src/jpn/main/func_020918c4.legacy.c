@@ -14,8 +14,6 @@
  *     bx lr                                    ; return n (flag==1)
  * _LIT0: .word data_021a62f0
  *
- * Leaf, no stack frame -- .legacy.c per C-71.
- *
  * Loop-shape note: both checks (null, flag==1) live in the "check"
  * block reached by the initial jump; only the advance lives in the
  * loop body reached by the backedge -- a plain `while (n != 0) { if

@@ -1,0 +1,36 @@
+typedef unsigned short u16;
+extern char data_ov002_022d0576[];
+extern char data_ov002_022d0570[];
+extern char data_ov002_022cd314[];
+struct Four { u16 a, link; };
+struct Eight { u16 a, b, c, link; };
+struct State { char pad[0x10e4]; struct Four first[256]; struct Eight second[256]; };
+extern struct State data_ov002_022cf08c;
+extern void *func_ov002_0229cc4c(void *dst, int size);
+void func_ov002_021b1ca4(int index) {
+    unsigned int next;
+    int i, j;
+    char *q, *p;
+    next = *(u16 *)(data_ov002_022d0576 + index * 8);
+    func_ov002_0229cc4c(data_ov002_022d0570 + index * 8, 8);
+    q = data_ov002_022cd314;
+    i = 0;
+    do {
+        j = 0;
+        p = (char *)&data_ov002_022cf08c + (i & 1) * 0x868;
+        do {
+            if (index == *(u16 *)(p + 0x3a)) *(u16 *)(p + 0x3a) = (u16)next;
+            j++;
+            p += 0x14;
+        } while (j <= 11);
+        if (index == *(u16 *)(q + 0xce)) *(u16 *)(q + 0xce) = (u16)next;
+        i++;
+        q += 0x14;
+    } while (i < 2);
+    for (j = 1; j < 256; j++) {
+        if (index == data_ov002_022cf08c.first[j].link) data_ov002_022cf08c.first[j].link = (u16)next;
+    }
+    for (j = 1; j < 256; j++) {
+        if (index == data_ov002_022cf08c.second[j].link) data_ov002_022cf08c.second[j].link = (u16)next;
+    }
+}

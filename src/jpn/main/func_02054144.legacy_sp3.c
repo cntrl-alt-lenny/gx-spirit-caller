@@ -1,5 +1,5 @@
 extern void *func_02045398(int size);
-extern void func_020a6c60(const char *msg, const char *file, int a, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 
 extern char data_020ffa7c[];
 extern char data_020ffa24[];

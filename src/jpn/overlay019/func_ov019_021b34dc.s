@@ -8,7 +8,7 @@
         .extern data_ov019_021b5aa0
         .extern data_ov019_021b5aaa
         .extern func_020371b8
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov005_021aa3f0
         .extern func_ov019_021b26a0
         .extern func_ov019_021b3bf0
@@ -152,7 +152,7 @@ func_ov019_021b34dc:
     add r5, r0, #0x6
     ldr r1, [r4, #0x8]
     mov r0, r5
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, #0xc
     mla r0, r1, r0, r4
     mov r3, r5, lsr #0x1f
@@ -199,7 +199,7 @@ func_ov019_021b34dc:
     subs r0, r6, #0x1
     bmi .L_2d0
     ldr r1, [r4, #0x8]
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, #0xc
     mla r5, r1, r0, r4
     add r0, r6, #0x7
@@ -243,7 +243,7 @@ func_ov019_021b34dc:
     add r0, r0, r5
     add r7, r0, #0x1
     mov r0, r7
-    bl func_020b377c
+    bl _s32_div_f
     mla r0, r1, r6, r4
     mov r3, r7, lsr #0x1f
     rsb r2, r3, r7, lsl #0x1d
@@ -283,7 +283,7 @@ func_ov019_021b34dc:
     adds r0, r0, r5
     bmi .L_40c
     ldr r1, [r4, #0x8]
-    bl func_020b377c
+    bl _s32_div_f
     mla ip, r1, r6, r4
     add r0, r7, r5
     add r0, r0, #0x7
@@ -366,7 +366,7 @@ func_ov019_021b34dc:
     subs r0, r6, #0x1
     bmi .L_540
     ldr r1, [r4, #0x8]
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, #0xc
     mla r5, r1, r0, r4
     add r0, r6, #0x7
@@ -386,7 +386,7 @@ func_ov019_021b34dc:
     ldr r1, [r4, #0x8]
     add r5, r0, #0x6
     mov r0, r5
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, #0xc
     mla r0, r1, r0, r4
     mov r3, r5, lsr #0x1f
@@ -408,7 +408,7 @@ func_ov019_021b34dc:
     adds r0, r0, r5
     bmi .L_5d8
     ldr r1, [r4, #0x8]
-    bl func_020b377c
+    bl _s32_div_f
     mla ip, r1, r6, r4
     add r0, r7, r5
     add r0, r0, #0x7
@@ -435,7 +435,7 @@ func_ov019_021b34dc:
     add r0, r0, r5
     add r7, r0, #0x1
     mov r0, r7
-    bl func_020b377c
+    bl _s32_div_f
     mla r0, r1, r6, r4
     mov r3, r7, lsr #0x1f
     rsb r2, r3, r7, lsl #0x1d
@@ -462,7 +462,7 @@ func_ov019_021b34dc:
     adds r0, r0, r5
     bmi .L_69c
     ldr r1, [r4, #0x8]
-    bl func_020b377c
+    bl _s32_div_f
     mla ip, r1, r6, r4
     add r0, r7, r5
     add r0, r0, #0x7

@@ -12,7 +12,7 @@
         .extern func_0207eb80
         .extern func_0207ecac
         .extern func_0207ef74
-        .extern func_0207fc40
+        .extern NNS_G2dTickCellAnimation
         .extern func_ov005_021ac8c8
         .extern Ov015_UpdateScrollTarget
         .extern func_ov015_021b22f4
@@ -386,7 +386,7 @@ func_ov015_021b51ac:
     add r0, r5, #0x198
     add r0, r0, #0x800
     mov r1, #0x1000
-    bl func_0207fc40
+    bl NNS_G2dTickCellAnimation
     ldr r0, [r5, #0x9c4]
     str r0, [r5, #0x98c]
 .L_102c:

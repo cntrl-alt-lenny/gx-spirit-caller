@@ -1,12 +1,4 @@
-/* func_ov005_021acf10: store two args into distant fields of state, return 1.
- *
- *     ldr r2, .L_021ad02c
- *     str r0, [r2, #0x44]
- *     str r1, [r2, #0x8]
- *     mov r0, #0x1
- *     bx  lr
- *  .L_021ad02c: .word data_ov005_021b1d6c
- */
+/* func_ov005_021acf10: store two args into distant fields of state, return 1. */
 
 typedef struct {
     char _pad_8[0x8];

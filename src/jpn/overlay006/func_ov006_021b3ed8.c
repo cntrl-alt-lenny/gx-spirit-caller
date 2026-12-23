@@ -1,5 +1,5 @@
-/* func_ov006_021b3ed8: callback-dispatch family variant (state 0224f290,
- * table 021cbb50) with a state[4]=1 prologue; on no callback, publish state[6]
+/* func_ov006_021b3ed8: callback-dispatch family variant (state 0224f170,
+ * table 021cba30) with a state[4]=1 prologue; on no callback, publish state[6]
  * and post a deferred event. */
 extern int          data_ov006_0224f170[];
 extern int (*data_ov006_021cba30[])(void);

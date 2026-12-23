@@ -1,18 +1,6 @@
 /* func_02035198: gated dual-counter inc. If TOP bit of global->f_12
  * (halfword) is set, increment global->f_6 (halfword) and global->f_54
  * (word); else return.
- *
- *     ldr   r0, .L_02035214           ; data_0219b200
- *     ldrh  r1, [r0, #0x12]
- *     tst   r1, #0x8000
- *     bxeq  lr
- *     ldrh  r1, [r0, #0x6]
- *     add   r1, r1, #0x1
- *     strh  r1, [r0, #0x6]
- *     ldr   r1, [r0, #0x54]
- *     add   r1, r1, #0x1
- *     str   r1, [r0, #0x54]
- *     bx    lr
  */
 
 typedef struct {

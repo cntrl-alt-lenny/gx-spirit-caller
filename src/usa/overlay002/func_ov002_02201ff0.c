@@ -1,10 +1,10 @@
 struct Ov002SelfLocal { unsigned short f0; unsigned short b0 : 1; };
 
-extern int func_ov002_021ca1d8(int player);
+extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ff1c8(struct Ov002SelfLocal *self, int i);
 extern int func_ov002_02253600(int i, int f0, int zero);
 
-int func_ov002_02201ff0(struct Ov002SelfLocal *self) {
+int func_ov002_02201ff0(struct Ov002SelfLocal *self, int unused1) {
     int i;
     if (func_ov002_021ca1d8(self->b0) == 0) {
         return 0;

@@ -1,8 +1,6 @@
 /* data_ov002_022c9ad0 (2208 bytes, 4-aligned): retyped from opaque bytes
- * to a typed struct array as part of cm-data-inference-2 batch 3 (see
- * docs/research/data/inference-probe-main-2026-07-24.md for the general
- * methodology, and docs/research/data/Ov002DataComplete.md for an
- * independently-derived catalog that cross-confirms this exact 2-word/
+ * to a typed struct array as part of cm-data-inference-2 batch 3 (an
+ * independent catalog gave the same 2-word/
  * 8-byte shape). This is the largest of 8 near-identical "card-ID ->
  * handler-pointer pair" tables in this overlay (data_ov002_022c86b8,
  * _022c89a0 [see below, also retyped this batch], _022c8ff0, _022c9010,

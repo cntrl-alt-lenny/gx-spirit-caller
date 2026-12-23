@@ -1,4 +1,5 @@
-/* func_ov002_02296428: brief 230 C-39d — if(helper1(!bit0,1,0)) return helper2(bit0,LIT)>0; else 0.
+/* func_ov002_02296428: if(helper1(!bit0,1,0)) return helper2(bit0,LIT)>0;
+ * else 0.
  *
  *     bl helper1(!bit0, 1, 0); cmp #0; beq .fail
  *     bl helper2(bit0, 0x198e); cmp #0; movgt #1; movle #0; pop
@@ -16,7 +17,7 @@ struct F02296538_Self {
     struct F02296538_F2 f2;
 };
 extern int func_ov002_021bbff4(unsigned int v, unsigned int k1, unsigned int z);
-extern int func_ov002_02281884(unsigned int bit, unsigned int lit);
+extern int func_ov002_02281884(int player, int id);
 
 int func_ov002_02296428(struct F02296538_Self *self) {
     if (func_ov002_021bbff4(1 - self->f2.bit0, 1, 0)) {

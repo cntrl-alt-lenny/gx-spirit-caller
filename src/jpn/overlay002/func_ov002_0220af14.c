@@ -1,5 +1,5 @@
-/* func_ov002_0220af14: bail if 021c2e34(bit0, 0x12E5) is negative, else
- * forward to 021ff500(self, arg1). */
+/* func_ov002_0220af14: bail if 021c2d54(bit0, 0x12E5) is negative, else
+ * forward to 021ff410(self, arg1). */
 #include "ov002_core.h"
 
 extern int func_ov002_021c2d54(unsigned int bit, int code);

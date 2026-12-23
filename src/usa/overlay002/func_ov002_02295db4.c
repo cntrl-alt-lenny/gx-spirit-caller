@@ -1,7 +1,4 @@
-/* func_ov002_02295db4: C-39 — store helper1(bit0, b1_5) into self->fc,
- * then tail helper2(self, arg).
- *
- *     push  {r3, r4, r5, lr}
+/* push  {r3, r4, r5, lr}
  *     mov   r5, r0 ; ldrh r0, [r5, #0x2] ; mov r4, r1
  *     lsl   r2, r0, #0x1f ; lsl r1, r0, #0x1a ; lsr r0, r2, #0x1f ; lsr r1, r1, #0x1b
  *     bl    func_ov002_021b9d20    ; (bit0, b1_5)

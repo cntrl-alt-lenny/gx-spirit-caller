@@ -9,13 +9,6 @@
  *     bl    helper
  *     pop   {r3, pc}
  *
- * Brief 246: rescued from brief 245's escape list. The `movhi`
- * unsigned-compare variant is NOT a new sub-shape — it's brief 242's
- * sub-shape 2 with gotcha 7 applied at the wrong arg count. Brief
- * 245 jumped to 2-arg pass-through (pool to r2, wrong). The fix is
- * 1-arg pass-through (function takes 1 arg, helper takes 1 arg) —
- * keeps r0 reserved for incoming arg, forces pool to r1.
- *
  * The unsigned comparison form comes from declaring f3320 as
  * `unsigned int` (movhi is unsigned higher). With signed int, mwcc
  * would emit `movgt` (signed greater-than) — wrong predicate.

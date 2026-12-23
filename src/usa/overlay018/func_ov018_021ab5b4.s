@@ -28,21 +28,21 @@
         .extern func_0203737c
         .extern func_020379a8
         .extern func_02037ae4
-        .extern func_0207e2d4
-        .extern func_0207e550
+        .extern NNS_G2dGetAnimSequenceByIdx
+        .extern NNS_G2dGetCellDataByIdx
         .extern func_0207eb80
         .extern func_0207ecac
         .extern func_0207ef74
-        .extern func_0207f774
-        .extern func_0207f79c
-        .extern func_0207fbf8
-        .extern func_0207fc78
+        .extern NNS_G2dInitImagePaletteProxy
+        .extern NNS_G2dInitImageProxy
+        .extern NNS_G2dSetCellAnimationSpeed
+        .extern NNS_G2dInitCellAnimation
         .extern func_0208de78
         .extern func_0208e138
         .extern func_0208e230
         .extern func_0208e2f4
         .extern func_020943b0
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov018_021aa51c
         .extern func_ov018_021aa6b4
         .extern func_ov018_021aa7a0
@@ -161,7 +161,7 @@ func_ov018_021ab5b4:
     sub r0, r0, #0x1000
     str r0, [r4, #0xc]
     mov r0, r0, lsl #0x8
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, [r4, #0xc]
     mov r2, #0x0
     str r0, [r4, #0x924]
@@ -184,16 +184,16 @@ func_ov018_021ab5b4:
     bl func_ov018_021aa840
     ldr r0, [r4, #0x87c]
     mov r1, #0x0
-    bl func_0207e2d4
+    bl NNS_G2dGetAnimSequenceByIdx
     add r2, r4, #0x84
     mov r1, r0
     add r0, r2, #0x800
     ldr r2, [r4, #0x880]
-    bl func_0207fc78
+    bl NNS_G2dInitCellAnimation
     add r0, r4, #0x84
     add r0, r0, #0x800
     mov r1, #0x1000
-    bl func_0207fbf8
+    bl NNS_G2dSetCellAnimationSpeed
     mov r0, #0x1
     str r0, [r4, #0x88c]
     add r0, r4, #0x900
@@ -268,7 +268,7 @@ func_ov018_021ab5b4:
     sub r2, r0, #0x1000
     mov r0, r2, lsl #0x8
     str r2, [r4, #0xc]
-    bl func_020b377c
+    bl _s32_div_f
     rsb r3, r0, #0x200
     add r0, r4, #0x2c
     mov r2, #0x0
@@ -304,7 +304,7 @@ func_ov018_021ab5b4:
     sub r2, r0, #0x1000
     mov r0, r2, lsl #0x4
     str r2, [r4, #0xc]
-    bl func_020b377c
+    bl _s32_div_f
     mov r6, r0
     ldr r0, _LIT3
     mov r2, r6
@@ -363,7 +363,7 @@ func_ov018_021ab5b4:
     sub r0, r0, #0x1000
     str r0, [r4, #0xc]
     mov r0, r0, lsl #0x8
-    bl func_020b377c
+    bl _s32_div_f
     sub r3, r0, #0x100
     ldr r0, [r4, #0xc]
     mov r2, #0x0
@@ -371,7 +371,7 @@ func_ov018_021ab5b4:
     mov r0, r0, lsl #0x8
     str r3, [r4, #0x924]
     str r2, [r4, #0x928]
-    bl func_020b377c
+    bl _s32_div_f
     rsb r6, r0, #0x100
     add r0, r4, #0x2c
     mov r3, #0x0
@@ -457,9 +457,9 @@ func_ov018_021ab5b4:
     b .L_850
 .L_78c:
     ldr r0, _LIT6
-    bl func_0207f79c
+    bl NNS_G2dInitImageProxy
     ldr r0, _LIT7
-    bl func_0207f774
+    bl NNS_G2dInitImagePaletteProxy
     mov r0, #0x0
     mov r2, r0
     mov r3, r0
@@ -495,7 +495,7 @@ func_ov018_021ab5b4:
     mov r1, r6, lsl #0x10
     ldr r0, [r4, #0x880]
     mov r1, r1, lsr #0x10
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     add r1, r6, r6, lsr #0x1f
     mov r3, r6, lsr #0x1f
     rsb r2, r3, r6, lsl #0x1f
@@ -536,14 +536,14 @@ func_ov018_021ab5b4:
     sub r0, r0, #0x1000
     str r0, [r4, #0xc]
     mov r0, r0, lsl #0x8
-    bl func_020b377c
+    bl _s32_div_f
     mov r3, #0x0
     ldr r2, [r4, #0xc]
     str r0, [r4, #0x924]
     ldr r1, [r4, #0x8]
     mov r0, r2, lsl #0x8
     str r3, [r4, #0x928]
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, [r4, #0xc]
     rsb r2, r0, #0x200
     mov r0, #0x0
@@ -560,7 +560,7 @@ func_ov018_021ab5b4:
     ldr r0, [r4, #0xc]
     ldr r1, [r4, #0x8]
     mov r0, r0, lsl #0x4
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     ldr r0, _LIT3
     mov r1, #0x3
@@ -605,7 +605,7 @@ func_ov018_021ab5b4:
     ldr r0, [r4, #0xc]
     ldr r1, [r4, #0x8]
     mov r0, r0, lsl #0x4
-    bl func_020b377c
+    bl _s32_div_f
     mov r6, r0
     ldr r0, _LIT3
     mov r2, r6
@@ -636,9 +636,9 @@ func_ov018_021ab5b4:
     str r1, [r4, #0x948]
     str r1, [r4, #0x94c]
     str r1, [r4, #0x950]
-    bl func_0207f79c
+    bl NNS_G2dInitImageProxy
     ldr r0, _LIT7
-    bl func_0207f774
+    bl NNS_G2dInitImagePaletteProxy
     mov r0, #0x0
     mov r1, #0x2
     mov r2, r0
@@ -673,7 +673,7 @@ func_ov018_021ab5b4:
     mov r1, r6, lsl #0x10
     ldr r0, [r4, #0x880]
     mov r1, r1, lsr #0x10
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     add r1, r6, r6, lsr #0x1f
     mov r3, r6, lsr #0x1f
     rsb r2, r3, r6, lsl #0x1f
@@ -818,7 +818,7 @@ func_ov018_021ab5b4:
     blt .L_d74
     sub r0, r0, r2
     mov r0, r0, lsl #0x4
-    bl func_020b377c
+    bl _s32_div_f
     add r2, r4, #0x2c
     mov r6, r0
     add r1, sp, #0x1c
@@ -850,7 +850,7 @@ func_ov018_021ab5b4:
     b .L_dc8
 .L_d74:
     mov r0, r2, lsl #0x3
-    bl func_020b377c
+    bl _s32_div_f
     mov r8, #0x4000000
     ldr r1, [r8]
     add r3, r8, #0x1000
@@ -1026,7 +1026,7 @@ func_ov018_021ab5b4:
     mov r0, r2, lsl #0x3
     rsb r0, r0, #0x0
     str r2, [r4, #0xc]
-    bl func_020b377c
+    bl _s32_div_f
     mov r8, #0x4000000
     ldr r1, [r8]
     add r3, r8, #0x1000

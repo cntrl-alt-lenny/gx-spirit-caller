@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
@@ -202,20 +203,20 @@ class TestCascadeRename(unittest.TestCase):
             ):
                 _write_symbols(
                     root / "config" / region / "arm9" / "symbols.txt",
-                    ["func_0200634c kind:function(arm,size=0x2c) addr:0x0200634c"],
+                    ["Task_InvokeOld kind:function(arm,size=0x2c) addr:0x0200634c"],
                 )
                 delink_path = root / "config" / region / "arm9" / "delinks.txt"
-                source_name = "src/main/func_0200634c.c" if region == "eur" else f"src/{region}/main/func_0200634c.c"
+                source_name = "src/main/Task_InvokeOld.c" if region == "eur" else f"src/{region}/main/Task_InvokeOld.c"
                 _write_symbols(delink_path, [source_name + ":"])
                 source_dir.mkdir(parents=True, exist_ok=True)
-                (source_dir / "func_0200634c.c").write_text(
-                    "void func_0200634c(void) { func_0200634c(); }\n",
+                (source_dir / "Task_InvokeOld.c").write_text(
+                    "void Task_InvokeOld(void) { Task_InvokeOld(); }\n",
                 )
                 if region == "usa":
-                    (source_dir / "func_0200634c.s").write_text(".word 0\n")
+                    (source_dir / "Task_InvokeOld.s").write_text(".word 0\n")
 
             messages = cascade_rename(
-                "func_0200634c", "Task_InvokeLockedIrq",
+                "Task_InvokeOld", "Task_InvokeLockedIrq",
             )
 
             self.assertIn("3 symbol table(s)", messages[0])
@@ -228,10 +229,10 @@ class TestCascadeRename(unittest.TestCase):
                 self.assertIn("Task_InvokeLockedIrq kind:function", symbols)
                 renamed = source_dir / "Task_InvokeLockedIrq.c"
                 self.assertTrue(renamed.exists())
-                self.assertNotIn("func_0200634c", renamed.read_text())
+                self.assertNotIn("Task_InvokeOld", renamed.read_text())
                 delinks = (root / "config" / region / "arm9" / "delinks.txt").read_text()
                 self.assertIn("Task_InvokeLockedIrq.c:", delinks)
-                self.assertNotIn("func_0200634c.c:", delinks)
+                self.assertNotIn("Task_InvokeOld.c:", delinks)
             self.assertTrue((root / "src" / "usa" / "main" / "Task_InvokeLockedIrq.s").exists())
 
     def test_cascade_is_atomic_on_region_collision(self):
@@ -240,20 +241,20 @@ class TestCascadeRename(unittest.TestCase):
             self._setup(root)
             _write_symbols(
                 root / "config" / "eur" / "arm9" / "symbols.txt",
-                ["func_0200634c kind:function(arm,size=0x2c) addr:0x0200634c"],
+                ["Task_InvokeOld kind:function(arm,size=0x2c) addr:0x0200634c"],
             )
             _write_symbols(
                 root / "config" / "usa" / "arm9" / "symbols.txt",
-                ["func_0200634c kind:function(arm,size=0x2c) addr:0x0200634c",
+                ["Task_InvokeOld kind:function(arm,size=0x2c) addr:0x0200634c",
                  "Taken kind:function(arm,size=0x4) addr:0x02001000"],
             )
             _write_symbols(
                 root / "config" / "jpn" / "arm9" / "symbols.txt",
-                ["func_0200634c kind:function(arm,size=0x2c) addr:0x0200634c"],
+                ["Task_InvokeOld kind:function(arm,size=0x2c) addr:0x0200634c"],
             )
-            with self.assertRaises(ValueError):
-                cascade_rename("func_0200634c", "Taken")
-            self.assertIn("func_0200634c", (root / "config" / "eur" / "arm9" / "symbols.txt").read_text())
+            with self.assertRaisesRegex(ValueError, "already in use in usa"):
+                cascade_rename("Task_InvokeOld", "Taken")
+            self.assertIn("Task_InvokeOld", (root / "config" / "eur" / "arm9" / "symbols.txt").read_text())
 
     def test_region_cascade_does_not_touch_shared_source_tree(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -303,6 +304,282 @@ class TestCascadeRename(unittest.TestCase):
                 "func_02018b70",
                 (root / "src" / "main" / "func_02018b70.c").read_text(),
             )
+
+    def _put(self, root: Path, files: dict[str, str]) -> None:
+        for name, content in files.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
+
+    def _cascade_tree(self, files: dict[str, str]) -> Path:
+        """A project root with these files; every region has a symbols.txt."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self._setup(root)
+        symbols = "func_02001234 kind:function(arm,size=0x20) addr:0x02001234\n"
+        self._put(root, {
+            **{f"config/{r}/arm9/symbols.txt": symbols for r in ("eur", "usa", "jpn")},
+            **files,
+        })
+        return root
+
+    def _contents(self, root: Path) -> dict[str, bytes]:
+        return {
+            p.relative_to(root).as_posix(): p.read_bytes()
+            for p in root.rglob("*") if p.is_file()
+        }
+
+    def _assert_refused(self, root: Path, reason: str, *args) -> None:
+        before = self._contents(root)
+        with self.assertRaisesRegex(ValueError, reason):
+            cascade_rename(*args)
+        self.assertEqual(self._contents(root), before)
+
+    def test_placeholder_needs_a_region(self):
+        root = self._cascade_tree({
+            "src/main/func_02001234.c": "void func_02001234(void) {}\n",
+            "src/usa/main/func_02001234.c": "int func_02001234(int a) { return a; }\n",
+        })
+        self._assert_refused(root, "Give --version", "func_02001234", "Task_Run")
+
+        cascade_rename("func_02001234", "Task_Run", "eur")
+
+        usa = root / "src" / "usa" / "main" / "func_02001234.c"
+        self.assertIn("func_02001234", usa.read_text())
+        self.assertIn("func_02001234", (root / "config/usa/arm9/symbols.txt").read_text())
+        self.assertTrue((root / "src" / "main" / "Task_Run.c").exists())
+
+    def test_partial_name_needs_a_region(self):
+        root = self._cascade_tree({
+            f"config/{r}/arm9/symbols.txt": "Text_02005088 kind:function(arm,size=0x20) addr:0x02005088\n"
+            for r in ("eur", "usa", "jpn")
+        })
+        self._assert_refused(root, "Give --version", "Text_02005088", "Text_Draw")
+
+    def test_tier_suffixes_keep_their_tier(self):
+        for tier in (".legacy.c", ".legacy_sp3.c", ".sp1p2.c", ".thumb.c", ".c", ".s"):
+            with self.subTest(tier=tier):
+                root = self._cascade_tree({
+                    f"src/main/func_02001234{tier}": "func_02001234\n",
+                    "config/eur/arm9/delinks.txt":
+                        f"src/main/func_02001234{tier}:\n    complete\n"
+                        "    .text start:0x02001234 end:0x02001254\n",
+                })
+                cascade_rename("func_02001234", "Task_Run", "eur")
+                self.assertEqual(
+                    (root / f"src/main/Task_Run{tier}").read_text(), "Task_Run\n")
+                self.assertEqual(
+                    (root / "config/eur/arm9/delinks.txt").read_text(),
+                    f"src/main/Task_Run{tier}:\n    complete\n"
+                    "    .text start:0x02001234 end:0x02001254\n")
+
+    def test_file_named_by_address_only_is_renamed(self):
+        for symbol, unit in (
+            ("func_02001234", "src/main/main_02001234.legacy.c"),
+            ("func_ov020_021ada6c", "src/overlay020/ov020_021ada6c.c"),
+        ):
+            with self.subTest(unit=unit):
+                line = f"{symbol} kind:function(arm,size=0x8) addr:0x{symbol[-8:]}\n"
+                root = self._cascade_tree({
+                    unit: f"int {symbol}(void) {{ return 1; }}\n",
+                    "config/eur/arm9/symbols.txt": line,
+                    "config/eur/arm9/delinks.txt": f"{unit}:\n",
+                })
+                cascade_rename(symbol, "Task_Run", "eur")
+                renamed = f"{Path(unit).parent.as_posix()}/Task_Run{''.join(Path(unit).suffixes)}"
+                self.assertIn("Task_Run", (root / renamed).read_text())
+                self.assertEqual(
+                    (root / "config/eur/arm9/delinks.txt").read_text(), f"{renamed}:\n")
+
+    def test_shared_unit_is_renamed_in_every_delinks_file(self):
+        unit = "libs/nitro/func_02001234.legacy.c"
+        root = self._cascade_tree({
+            unit: "void func_02001234(void) {}\n",
+            "config/usa/arm9/symbols.txt": "func_02001200 kind:function(arm,size=0x20) addr:0x02001200\n",
+            **{f"config/{r}/arm9/delinks.txt": f"{unit}:\n" for r in ("eur", "usa")},
+        })
+        cascade_rename("func_02001234", "OS_Run", "eur")
+        for region in ("eur", "usa"):
+            self.assertEqual(
+                (root / f"config/{region}/arm9/delinks.txt").read_text(),
+                "libs/nitro/OS_Run.legacy.c:\n")
+
+    def test_refuses_a_shared_file_another_region_needs(self):
+        header = "extern void func_02001234(void);\n"
+        cases = {
+            "libs/ file": {
+                "libs/nitro/run.c": "void f(void) { func_02001234(); }\n",
+                "config/usa/arm9/delinks.txt": "libs/nitro/run.c:\n",
+            },
+            "header": {
+                "include/game/run.h": header,
+                "src/usa/main/a.c": '#include "game/run.h"\n',
+            },
+            "header through a header": {
+                "include/game/run.h": header,
+                "include/game/all.h": '#include "run.h"\n',
+                "src/usa/main/a.c": '#include "game/all.h"\n',
+            },
+        }
+        for name, files in cases.items():
+            with self.subTest(case=name):
+                root = self._cascade_tree(files)
+                self._assert_refused(
+                    root, "also used by usa", "func_02001234", "Task_Run", "eur")
+
+    def test_a_region_copy_of_a_header_is_not_the_shared_one(self):
+        header = "extern void func_02001234(void);\n"
+        files = {
+            "include/game/run.h": header,
+            "src/usa/game/run.h": header,
+            "src/usa/main/a.c": '#include "../game/run.h"\n',
+        }
+        root = self._cascade_tree(files)
+        cascade_rename("func_02001234", "Task_Run", "eur")
+        self.assertEqual(
+            (root / "include/game/run.h").read_text(), "extern void Task_Run(void);\n")
+        self.assertEqual((root / "src/usa/game/run.h").read_text(), header)
+
+        # The same copy does not hide a second file that includes the shared header.
+        root = self._cascade_tree({
+            **files, "src/usa/main/b.c": '#include "game/run.h"\n'})
+        self._assert_refused(root, "also used by usa", "func_02001234", "Task_Run", "eur")
+
+    def test_header_only_one_region_uses_is_edited(self):
+        root = self._cascade_tree({
+            "include/game/run.h": "extern void func_02001234(void);\n",
+            "src/main/a.c": '#include "game/run.h"\n',
+        })
+        cascade_rename("func_02001234", "Task_Run", "eur")
+        self.assertEqual(
+            (root / "include/game/run.h").read_text(), "extern void Task_Run(void);\n")
+
+    def test_cpp_files_are_renamed(self):
+        root = self._cascade_tree({
+            "src/main/func_02001234.cpp": 'extern "C" void func_02001234(void) {}\n',
+            "src/main/user.cpp": 'extern "C" void func_02001234(void);\n',
+            "config/eur/arm9/delinks.txt": "src/main/func_02001234.cpp:\n",
+        })
+        cascade_rename("func_02001234", "Task_Run", "eur")
+        self.assertIn("Task_Run", (root / "src/main/Task_Run.cpp").read_text())
+        self.assertIn("Task_Run", (root / "src/main/user.cpp").read_text())
+        self.assertEqual(
+            (root / "config/eur/arm9/delinks.txt").read_text(), "src/main/Task_Run.cpp:\n")
+
+    def test_refuses_names_the_cpp_compiler_makes(self):
+        symbols = "config/eur/arm9/symbols.txt"
+        base = "func_02001234 kind:function(arm,size=0x20) addr:0x02001234\n"
+        root = self._cascade_tree({
+            symbols: base + "_ZN6Slider4drawEv kind:function(arm,size=0x20) addr:0x02001300\n"})
+        self._assert_refused(root, "C\\+\\+ compiler", "_ZN6Slider4drawEv", "Slider_Draw", "eur")
+        self._assert_refused(root, "C\\+\\+ compiler", "func_02001234", "_Z3runv", "eur")
+
+        for made in ("_Z13func_02001234v", "__sinit_func_02001234.cpp"):
+            with self.subTest(made=made):
+                root = self._cascade_tree({
+                    symbols: base + f"{made} kind:function(arm,size=0x20) addr:0x02001300\n",
+                    "src/main/func_02001234.cpp": "void func_02001234() {}\n",
+                })
+                self._assert_refused(
+                    root, "part of the C\\+\\+ symbol", "func_02001234", "Task_Run", "eur")
+
+    def test_proven_objects_follow_the_rename(self):
+        row = "main\t{0}\t0x02100000\t0x02100010\tfunc_02001234 clears 0x10 bytes\n"
+        root = self._cascade_tree({
+            "config/eur/proven_objects.txt": row.format("data_02100000"),
+            "config/eur/arm9/symbols.txt": "data_02100000 kind:bss addr:0x02100000\n",
+        })
+        cascade_rename("data_02100000", "gTasks", "eur")
+        self.assertEqual(
+            (root / "config/eur/proven_objects.txt").read_text(), row.format("gTasks"))
+
+    def test_matched_pairs_corpus_follows_the_rename(self):
+        row = '{{"name":"{0}","module":"main","c_path":"src/main/{0}.c","mnemonics":"mov bx"}}\n'
+        root = self._cascade_tree({
+            "tools/corpus/matched-pairs-eur.jsonl": row.format("func_02001234") + row.format("x"),
+            "tools/corpus/matched-pairs-usa.jsonl": row.format("func_02001234"),
+            "src/main/func_02001234.c": "void func_02001234(void) {}\n",
+        })
+        cascade_rename("func_02001234", "Task_Run", "eur")
+        corpus = root / "tools/corpus"
+        self.assertEqual(
+            (corpus / "matched-pairs-eur.jsonl").read_text(),
+            row.format("Task_Run") + row.format("x"))
+        self.assertEqual(
+            (corpus / "matched-pairs-usa.jsonl").read_text(), row.format("func_02001234"))
+
+    def _failing_tree(self):
+        root = self._cascade_tree({
+            "src/main/func_02001234.c": "void func_02001234(void) {}\n",
+            "config/eur/arm9/delinks.txt": "src/main/func_02001234.c:\r\n    complete\r\n",
+        })
+        return root, {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+    def test_a_failed_write_puts_every_file_back(self):
+        # The last edit, then the file rename, fails after the others were done.
+        for target in ("_write", "rename"):
+            with self.subTest(target=target):
+                root, before = self._failing_tree()
+                real = rename_symbol._write
+
+                def write(path, text, real=real):
+                    if path.name == "delinks.txt":
+                        path.write_bytes(b"half")
+                        raise PermissionError("denied")
+                    real(path, text)
+
+                patch = (
+                    mock.patch.object(rename_symbol, "_write", write) if target == "_write"
+                    else mock.patch.object(Path, "rename", side_effect=PermissionError("denied")))
+                with patch, self.assertRaisesRegex(ValueError, "Nothing was renamed"):
+                    cascade_rename("func_02001234", "Task_Run", "eur")
+                self.assertEqual(
+                    {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}, before)
+
+    def test_a_failed_restore_names_the_files(self):
+        root, _ = self._failing_tree()
+        denied = mock.patch.object(Path, "write_bytes", side_effect=PermissionError("denied"))
+        with (denied, mock.patch.object(Path, "rename", side_effect=PermissionError("denied")),
+              self.assertRaisesRegex(ValueError, "half done.*config/eur/arm9/symbols.txt")):
+            cascade_rename("func_02001234", "Task_Run", "eur")
+
+    def test_warns_about_baseline_and_alias_lines(self):
+        unit = "eur\tsrc/main/func_02001234.c\textra-reloc\t.text+0x0 built ABS32 x"
+        detail = "eur\tsrc/main/user.c\twrong-target\t.text+0x0 built ABS32 func_02001234+0x0"
+        for line in (unit, detail):
+            with self.subTest(line=line):
+                root = self._cascade_tree({
+                    "src/main/func_02001234.c": "void func_02001234(void) {}\n",
+                    "tools/reference_baseline.txt": f"# format: 2\n{line}\n",
+                })
+                before = self._contents(root)
+                messages = cascade_rename("func_02001234", "Task_Run", "eur", dry=True)
+                self.assertIn("baseline growth", messages[0])
+                self.assertEqual(self._contents(root), before)
+                self.assertIn(
+                    "baseline growth", cascade_rename("func_02001234", "Task_Run", "eur")[0])
+
+        root = self._cascade_tree({
+            "tools/reference_baseline.txt": f"# format: 2\n{unit.replace('eur', 'usa', 1)}\n",
+            "tools/cross_region_aliases.json": '[{"name": "func_02001234"}]',
+        })
+        messages = cascade_rename("func_02001234", "Task_Run", "eur")
+        self.assertEqual(len(messages), 2)
+        self.assertIn("cross_region_aliases", messages[0])
+
+    def test_writes_lf_and_keeps_other_bytes(self):
+        root = self._cascade_tree({
+            "src/main/func_02001234.c": "/* \u2014 \u30c6 */\nvoid func_02001234(void) {}\n",
+            "config/eur/arm9/delinks.txt": "src/main/func_02001234.c:\n    complete\n",
+            "config/eur/proven_objects.txt": "main\tx\tfunc_02001234\n",
+        })
+        cascade_rename("func_02001234", "Task_Run", "eur")
+        for name, content in self._contents(root).items():
+            self.assertNotIn(b"\r", content, name)
+        self.assertEqual(
+            (root / "src/main/Task_Run.c").read_bytes(),
+            "/* \u2014 \u30c6 */\nvoid Task_Run(void) {}\n".encode())
 
     def test_not_found(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,4 +1,4 @@
-/* Cluster D-1 — data_ov015_021b5ba0 (16 bytes = 4 pointers). */
+/* data_ov015_021b5ba0 (16 bytes = 4 pointers). */
 
 extern char data_ov015_021b5c6c;
 extern void func_ov010_021b5c3c(void);

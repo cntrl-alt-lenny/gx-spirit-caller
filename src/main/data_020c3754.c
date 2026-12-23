@@ -1,7 +1,6 @@
 /* data_020c3754 (256 bytes, 4-aligned): retyped from opaque bytes via
  * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
- * cm-data-inference-probe methodology documented in
- * docs/research/data/inference-probe-main-2026-07-24.md — no .inc oracle
+ * cm-data-inference-probe methodology — no .inc oracle
  * exists for this blob). Evidence: 9 unmatched .s consumers
  * (func_02064dfc.s, func_02068a20.s, func_020a7530.s, func_020a85ec.s,
  * func_020a9960.s, func_020a9e58.s, func_020ab130.s, func_020ac46c.s,

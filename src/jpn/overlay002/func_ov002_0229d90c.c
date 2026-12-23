@@ -1,5 +1,5 @@
 /* func_ov002_0229d90c: route arg1 around the self->unkA8 boundary (an 8-wide
- * gap) into 0229d890. */
+ * gap) into 0229d780. */
 extern void func_ov002_0229d780(void *self, int idx, int arg);
 
 int func_ov002_0229d90c(void *self, int arg1) {

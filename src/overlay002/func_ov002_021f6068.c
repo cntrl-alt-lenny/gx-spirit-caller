@@ -1,4 +1,4 @@
-/* func_ov002_021f6068: brief 236 — helper(bit0, 11, 0x12a1, field9); return 1. */
+/* func_ov002_021f6068: helper(bit0, 11, 0x12a1, field9); return 1. */
 
 struct F021f6068_F2 {
     unsigned short bit0 : 1;

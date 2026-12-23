@@ -1,4 +1,4 @@
-/* func_ov006_021b2bbc: ov006 cf140 state-handler (setup seq + state=16). */
+/* func_ov006_021b2bbc: ov006 cf020 state-handler (setup seq + state=16). */
 extern void func_ov006_021b2300(int a);
 extern void func_ov006_021b5e60(void *p);
 extern void func_ov006_021b5fa4(void *p, int a, int b);

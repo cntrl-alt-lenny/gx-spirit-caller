@@ -1,4 +1,4 @@
-/* func_ov002_0223aba8: same df38/de94/764c/e2b3c/de4d8/e2c5c gate chain as
+/* func_ov002_0223aba8: same df38/de94/764c/e2a4c/de3e8/e2b6c gate chain as
  * func_ov002_022220ec, but on success looks up a slot's id (table indexed
  * by byte0&1, byte1) and classifies it via func_0202b89c before posting
  * func_ov002_021df728(self, 1-self->b0, classified). */

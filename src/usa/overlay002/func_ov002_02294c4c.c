@@ -1,8 +1,7 @@
-/* func_ov002_02294c4c: gate on func_ov002_021bb82c(self->b0, 0xfbc), then
- * scan 5 slots (idx 0..4) of the OPPOSITE row ((1-self->b0)&1), each slot at
- * row+idx*0x14+0x30 with a 13-bit id and u16 "extra" at +8. For live slots,
- * return 1 if func_ov002_021c83c8(1-self->b0, idx) <= 0x9c4 (C-39f
- * stride-reuse: 0x9c4 = 0x868+0x15c, mwcc derives the row stride from it). */
+/* func_ov002_02294c4c: gate on func_ov002_021bb82c(self->b0, 0xfbc), then scan 5 slots (idx 0..4) of
+ * the OPPOSITE row ((1-self->b0)&1), each slot at row+idx*0x14+0x30 with a 13-bit id and u16 "extra"
+ * at +8.
+ */
 typedef struct {
     unsigned short f0;
     unsigned short b0 : 1;
@@ -11,7 +10,7 @@ typedef struct {
 struct Slot2 { unsigned int id : 13; };
 
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021bb82c(int b0, int c);
+extern int func_ov002_021bb82c(int player, int id);
 extern int func_ov002_021c83c8(int a, int b);
 
 int func_ov002_02294c4c(SelfB0v2 *self) {

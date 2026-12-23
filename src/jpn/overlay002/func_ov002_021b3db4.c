@@ -1,8 +1,4 @@
-/* func_ov002_021b3db4: recovered C-42 resister (brief 254), sibling of
- * 021b3e5c — same 2-D table (base data_ov002_022cf0c6, stride 0x868),
- * tail helper func_021b3dd0.
- *
- *     push  {r4, lr}
+/* push  {r4, lr}
  *     ldr   ip, .L (0x868) ; mov lr, #0x14 ; mul lr, r1, lr
  *     ldr   r1, .L (data_ov002_022cf0c6)
  *     and   r4, r0, #0x1 ; mla r0, r4, ip, r1

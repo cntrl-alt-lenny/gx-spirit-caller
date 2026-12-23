@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020467c0 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     leaf table-scan returning index / -1; sp3 tier (no frame)
- *   risk:       leaf has no push/sub-sp; if mwcc emits a frame it diverges. data_0219da14 element type must be 4-byte for lsl#2.
- *   confidence: high
- */
 /* func_020467c0: leaf. Return the index of the first NULL slot in the
  * 32-entry pointer table data_0219da14, or -1 if all are non-null.
  *

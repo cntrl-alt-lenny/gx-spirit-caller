@@ -1,4 +1,4 @@
-
+/* i and out have to be declared before mask to match. */
 typedef unsigned short u16;
 extern int  func_ov002_0223de48(void *self, int i, int *out);
 extern int  func_ov002_02257564(void *self, int a, int b);

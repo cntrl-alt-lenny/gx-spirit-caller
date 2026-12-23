@@ -1,4 +1,5 @@
-/* func_ov002_02296538: brief 230 C-39d — if(helper1(!bit0,1,0)) return helper2(bit0,LIT)>0; else 0.
+/* func_ov002_02296538: if(helper1(!bit0,1,0)) return helper2(bit0,LIT)>0;
+ * else 0.
  *
  *     bl helper1(!bit0, 1, 0); cmp #0; beq .fail
  *     bl helper2(bit0, 0x198e); cmp #0; movgt #1; movle #0; pop

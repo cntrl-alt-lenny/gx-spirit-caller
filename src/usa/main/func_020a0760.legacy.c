@@ -1,6 +1,6 @@
 /* func_020a0760: Style A epilogue (sub sp #4 + pop{regs,lr}+bx lr) ->
  * legacy tier. Guard-chain then a dd30-family dispatch call, matching
- * the func_0209eee0/func_0209eb00 sibling shape.
+ * the func_0209edec/func_0209ea0c sibling shape.
  */
 
 extern int func_0209db3c(void);

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02068380 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     linked-list unlink: prev/cur walk + predicated splice + count--
- *   risk:       shipped-.s reg-alloc wall; the head reload (ldr r1,[r0] after prev splice) and predicated str ordering likely differ; r1 reuse for next-ptr
- *   confidence: low
- */
 /* func_02068380 — singly-linked-list unlink by key.
  * head/tail/count live at [r0+0], [r0+4], [r0+8]; node->next at +0x20.
  * Walk from head keeping prev (r2); when node==key (r1): splice

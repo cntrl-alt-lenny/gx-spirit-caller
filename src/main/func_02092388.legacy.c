@@ -1,11 +1,4 @@
-/* CAMPAIGN-PREP candidate for func_02092388 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     hoist flag=&1 and &c->sub; do/while with in-loop flag==0 return
- *   risk:       VERIFIED 100% as *.legacy.c (1.2/sp2p3). Reshape-able: route .legacy.c (default 2.0 = 21%, Style-B epilogue + r3-spill). do/while keeps out!=0 store predicated (ldrne/strne).
- *   confidence: high
- */
+/* The do/while form is needed to match. */
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int);
 extern void func_02091a8c(void *);

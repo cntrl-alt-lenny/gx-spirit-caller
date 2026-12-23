@@ -1,0 +1,58 @@
+typedef unsigned short u16;
+struct Obj { u16 id; u16 player:1; u16 pad:15; u16 low:6; u16 key:9; u16 high:1; };
+struct State { char pad[0x5a8]; int state; };
+struct Buf { char pad[0xd44]; int flag; };
+extern struct State data_ov002_022ce1a8;
+extern struct Buf data_ov002_022d008c;
+extern int data_ov002_022cd664[];
+extern char data_ov002_022cf08c[];
+extern void func_ov002_021ae320(int a, int b);
+extern int func_ov002_021ae3dc(int self, int idx);
+extern int func_ov002_021ba1b4(int player, int arg1);
+extern int func_ov002_021bc538(int arg0);
+extern int func_ov002_021ca1d8(int a);
+extern int func_ov002_021e277c(int arg0);
+extern void func_ov002_021e2a4c(int unused0);
+extern void func_ov002_021e2b6c(int unused0);
+extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
+extern void func_ov002_0226af64(int arg0);
+extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+int func_ov002_02230bec(struct Obj *self) {
+    int result, player, idx;
+    switch (data_ov002_022ce1a8.state) {
+    case 128:
+        if (!func_ov002_021bc538(self->player)) return 0;
+        if (!func_ov002_021ca1d8(self->player)) return 0;
+        result = func_ov002_022535a4(self->player, self->id, 0);
+        if (!result) {
+            func_ov002_021ae320(self->player, 13);
+            return 120;
+        }
+        func_ov002_021e2a4c(result);
+        data_ov002_022d008c.flag = 1;
+        return 126;
+    case 127:
+        if (!func_ov002_021bc538(self->player) || !func_ov002_022535a4(self->player, self->id, 0)) return 125;
+        if (data_ov002_022cd664[self->player] == 1) data_ov002_022d008c.flag = 1;
+        else func_ov002_021ae3dc(53, self->key);
+        return 126;
+    case 126:
+        if (!data_ov002_022d008c.flag) return 125;
+        player = self->player;
+        idx = func_ov002_021ba1b4(player, self->id);
+        func_ov002_0227acc8(player, data_ov002_022cf08c + (player & 1) * 0x868 + 0x260 + idx * 4, 1, 0);
+        return 127;
+    case 125:
+        result = func_ov002_021e277c(self->player);
+        func_ov002_021e2b6c(result);
+        return 0;
+    case 120:
+        func_ov002_0226af64(1 - self->player);
+        return 100;
+    case 100:
+        func_ov002_021e277c(self->player);
+        return 0;
+    }
+    return 0;
+}
+

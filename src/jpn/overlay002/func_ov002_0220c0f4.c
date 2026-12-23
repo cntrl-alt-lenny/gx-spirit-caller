@@ -1,6 +1,6 @@
-/* func_ov002_0220c0f4 (ov002): guard chain (02206a98; 021ca2b8(b0);
- * 021ca3f0(b0,0x19ba); 021bc618(b0)>=3) then a type6==0x23 fast accept,
- * else two 021bb90c OR-checks. */
+/* func_ov002_0220c0f4 (ov002): guard chain (022069a8; 021ca1d8(b0);
+ * 021ca310(b0,0x19ba); 021bc538(b0)>=3) then a type6==0x23 fast accept,
+ * else two 021bb82c OR-checks. */
 typedef unsigned short u16;
 
 typedef struct {
@@ -15,7 +15,7 @@ extern int func_ov002_022069a8(Card0220c1e4 *s);
 extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ca310(int a, int id);
 extern int func_ov002_021bc538(int a);
-extern int func_ov002_021bb82c(int a, int id);
+extern int func_ov002_021bb82c(int player, int id);
 
 int func_ov002_0220c0f4(Card0220c1e4 *s)
 {

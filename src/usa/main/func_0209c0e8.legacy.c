@@ -1,6 +1,6 @@
 /* func_0209c0e8: release-side of a refcounted resource in
- * data_021a83e0 (see func_0209c280.legacy.c for the acquire-side
- * sibling, and func_0209cae4.legacy.c / func_0209d1f0.legacy.c for
+ * data_021a83e0 (see func_0209c18c.legacy.c for the acquire-side
+ * sibling, and func_0209c9f0.legacy.c / func_0209d0fc.legacy.c for
  * other data_021a83e0 field usages). If the caller doesn't own the
  * resource (field_8 != a0) or the refcount is already 0, just runs
  * the notify helper. Otherwise notifies on an id mismatch, decrements

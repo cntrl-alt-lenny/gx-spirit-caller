@@ -13,7 +13,7 @@
  *   +0x10  func_ov002_02257c88.c   (state_ov002_02257c88_t.f_10)
  *   +0x14  func_ov002_02257ca8.c   (`r + 20`, called as fn ptr)
  *   +0x14  func_ov002_02257cdc.c   (state_ov002_02257cdc_t.f_14)
- * (docs/research header comments call this the "INDIRECT-DISPATCH FAMILY"
+ * (also called the "INDIRECT-DISPATCH FAMILY"
  * -- see src/overlay002/ov002_core.h's brief-352 section.) 193 * 24 ==
  * 4632 exactly.
  *

@@ -1,4 +1,4 @@
-/* func_0208cf20: C-41 MMIO bit-clear + tail-call (brief 235 recipe). */
+/* func_0208cf20: C-41 MMIO bit-clear + tail-call. */
 extern int func_0208cf6c(void *data);
 extern char data_021a6312[];
 int func_0208cf20(void) {

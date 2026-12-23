@@ -1,6 +1,6 @@
 /* func_ov011_021d116c: set coord-slot arg0's unk18 enable bit (bit 8) to arg1;
  * when enabling, default its 2-bit mode to 1 if the slot is idle, then run the
- * 021d11c8 settle. */
+ * 021d1104 settle. */
 #include "ov011_core.h"
 extern int func_ov011_021d0f38(int slot);
 extern void func_ov011_021d1104(int slot, int on);

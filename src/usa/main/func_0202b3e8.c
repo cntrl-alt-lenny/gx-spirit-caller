@@ -1,12 +1,5 @@
 /* func_0202b3e8: thunk — tail-call `func_0202df24(0xfa7, arg)`.
  *
- *     ldr  ip, .L_0202b44c              ; ip = &func_0202df24
- *     mov  r1, r0                        ; r1 = r0 (arg shift)
- *     ldr  r0, .L_0202b450                ; r0 = 0xfa7 (const id)
- *     bx   ip
- * .L_0202b44c: .word func_0202df24
- * .L_0202b450: .word 0xfa7
- *
  * 4 insns + 2 pool words = 0x18 bytes.
  *
  * Sibling of `func_0202b400` (0xfc9), `func_0202b418` (0xfe4),

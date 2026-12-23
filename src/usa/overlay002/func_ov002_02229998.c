@@ -18,13 +18,13 @@ extern int func_ov002_021ff2cc(void *self);
 extern int func_ov002_0223de04(void *self, int idx);
 extern int func_ov002_021b939c(void);
 extern int func_ov002_021c3304(int a, int b, int c);
-extern int func_ov002_0227acc8(int a, int b, int c, int d);
+extern int func_ov002_0227acc8(int side, void *p, int c, int d);
 
 /* func_ov002_02229998: gate on func_ov002_021ff2cc(self) and self's field6
  * top byte == 1; call func_ov002_0223de04(self, 0), then decode
  * func_ov002_021b939c()'s packed return (lo byte, mid byte via
  * (u16)>>8, hi16), requiring mid == 14; func_ov002_021c3304 gates a
- * final func_ov002_0227acc8 dispatch into the per-player cf16c table. */
+ * final func_ov002_0227acc8 dispatch into the per-player cf08c table. */
 int func_ov002_02229998(struct Self *self) {
     if (func_ov002_021ff2cc(self) == 0)
         return 0;
@@ -47,7 +47,7 @@ int func_ov002_02229998(struct Self *self) {
 
         {
             char *addr = data_ov002_022cf08c + (lo & 1) * 0x868 + 0x418 + hi16 * 4;
-            func_ov002_0227acc8(self->f2.bit0, (int)addr, 1, self->f0 << 16);
+            func_ov002_0227acc8(self->f2.bit0, addr, 1, self->f0 << 16);
         }
     }
 

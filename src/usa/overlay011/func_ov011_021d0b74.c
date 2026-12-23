@@ -1,5 +1,5 @@
 /* func_ov011_021d0b74: find the first free coord slot (unk18 bit-5 clear) of
- * 10, init it via 021d0bb0, bump the 0x19C alloc counter, return its index
+ * 10, init it via 021d0aec, bump the 0x19C alloc counter, return its index
  * (or -1 if full). */
 #include "ov011_core.h"
 extern void func_ov011_021d0aec(void *slot);

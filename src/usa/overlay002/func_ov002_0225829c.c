@@ -1,4 +1,4 @@
-/* func_ov002_0225829c: hand d016c.D70 + (D74+D78) to 0227ab9c and clear D50. */
+/* func_ov002_0225829c: hand d008c.D70 + (D74+D78) to 0227aaac and clear D50. */
 #include "ov002_core.h"
 extern void func_ov002_0227aaac(int a, int b);
 

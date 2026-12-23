@@ -10,8 +10,7 @@
  *     Ov014StepFn fn = data_ov014_021b4cc0[data_ov014_021b5040.idx];
  *     if (fn != 0) { if (fn() != 0) { idx += 1; f4 = 0; } return 0; }
  *     return 1;
- * (docs/research/dossiers-high/021b26ec.md independently confirms the
- * same two literal-pool words, data_ov014_021b5040 then
+ * (The two literal-pool words are data_ov014_021b5040 and
  * data_ov014_021b4cc0.) relocs.txt: from:0x021b2740 kind:load to:
  * 0x021b4cc0 module:overlay(14) (config/eur/arm9/overlays/ov014/
  * relocs.txt:65) -- sole reader, matches the census count of 1.

@@ -56,7 +56,8 @@ Matching one function by hand:
    (or `.sp1p2.c`), `.legacy.c` or `.legacy_sp3.c` (see [Toolchain](#toolchain) and
    [`docs/compiler-quirks.md`](docs/compiler-quirks.md), which also lists the
    codegen traps worth checking before iterating).
-3. Write the C in `src/<module>/`, or `libs/…` for SDK code, and give it its
+3. Write the C in `src/<module>/`, or `libs/…` for SDK code, in the style of
+   [`docs/source-style.md`](docs/source-style.md), and give it its
    own unit in the module's `delinks.txt` (`config/<ver>/arm9/delinks.txt`
    for main, `config/<ver>/arm9/overlays/ov<NNN>/delinks.txt` for an overlay):
 
@@ -72,8 +73,9 @@ Matching one function by hand:
    relocations resolved) or `ninja objdiff`, until it is 100%.
    `ninja build/<ver>/path/to/file.ctx.c` writes a preprocessed context to
    paste into decomp.me next to the assembly.
-5. Rename it with `python3.13 tools/rename_symbol.py --cascade func_<addr>
-   Module_FunctionName` (convention below).
+5. Rename it with `python3.13 tools/rename_symbol.py --cascade --version <ver>
+   func_<addr> Module_FunctionName` (convention below), one region at a time:
+   the same address is a different function in another region.
 6. Run the three-region gate, `python3.13 tools/gate3.py --scope all --log
    <log>`, and read its log as [`AGENTS.md`](AGENTS.md) § Evidence describes;
    then run the reference check and the fake-match lint (below).
@@ -104,8 +106,9 @@ the ledger. The ones you run yourself:
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
 | `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
 | `progress.py --version <ver>` | The progress number any report quotes |
-| `rename_symbol.py --cascade` | Renaming a symbol in every region's config and in `src/` |
-| `port_to_region.py` | Porting an EUR match to USA and JPN |
+| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version` |
+| `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it for both after EUR changed. A rename: `rename_symbol.py --version eur --cascade` first, then this for both regions |
+| `port_to_region.py` | Porting one EUR match to USA or JPN by fingerprint |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |
 | `check_match_invariants.py --version <ver>` | After changing `src/` or `config/` |
 | `validate_attempts.py`, `park_one.py`, `record_shipped.py` | Checking and writing the attempts ledger |
@@ -201,10 +204,10 @@ project Codex trusts.
   `configure.py` passes `-lang=c++` for it.
 - **Source layout:** `src/<module>/` (for example `src/overlay004/`, `src/main/`)
   is the EUR baseline. `src/<region>/` (`src/usa/`, `src/jpn/`) holds the
-  region-specific ports that `tools/port_to_region.py` produces, and `libs/`
-  is region-neutral SDK code, each library with an `include/` that
-  `configure.py` adds to `-i` automatically. `configure.py` filters the source
-  trees per region on its own.
+  region-specific ports that `tools/region_sync.py` derives from it (edit the EUR
+  file and run it again, not the port), and `libs/` is region-neutral SDK code,
+  each library with an `include/` that `configure.py` adds to `-i` automatically.
+  `configure.py` filters the source trees per region on its own.
 - **Symbols:** rename in `config/<ver>/**/symbols.txt` (convention
   `ModuleName_FunctionName`, for example `Duel_DrawCard`); never hand-edit
   `arm9/config.yaml`.

@@ -1,27 +1,4 @@
-/* func_0200852c: 7-call sequence with conditional 50-iter loop + final field set.
- *
- *     push  {r4, lr}
- *     bl    func_02007f3c
- *     bl    func_02034a18
- *     bl    func_0200857c
- *     cmp   r0, #0x0
- *     beq   .L_02008580
- *     bl    func_02008aac
- *     bl    func_02009610
- *     mov   r4, #0x0
- *   .L_02008580_loop:
- *     mov   r0, r4
- *     bl    func_02009230
- *     add   r4, r4, #0x1
- *     cmp   r4, #0x32
- *     blt   .L_02008580_loop
- *   .L_02008580:
- *     ldr   r0, .L_02008594       ; r0 = data_02104e5c
- *     mvn   r1, #0x0
- *     str   r1, [r0, #0xc]
- *     mov   r0, #0x1
- *     pop   {r4, pc}
- */
+/* func_0200852c: 7-call sequence with conditional 50-iter loop + final field set. */
 
 extern void func_02007f3c(void);
 extern void func_02034a18(void);

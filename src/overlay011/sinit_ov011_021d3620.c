@@ -15,7 +15,7 @@
  * 9 instructions × 4B + 4 literal-pool words × 4B = 52B = 0x34. ✓
  *
  * Why `asm void`, not plain C — same escape-hatch family as the ov002
- * 0x18 outlier (brief 009) and the ov010 0x48 pair above. The natural
+ * 0x18 outlier and the ov010 0x48 pair above. The natural
  * C form
  *
  *     *(int *)(data_ov011_021d4800 + 0xc) = 0;

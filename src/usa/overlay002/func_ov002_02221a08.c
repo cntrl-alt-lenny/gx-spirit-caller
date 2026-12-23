@@ -1,19 +1,4 @@
-/* func_ov002_02221a08: C-39 bit-extract, self passed LAST so the temp
- * register frees up (gotcha 7 — `mov r3, r0` to free r0 for bit0).
- * helper(bit0, 0xb, &func_02221ab8, self); return 0. The pool word is a
- * FUNCTION pointer, not data.
- *
- *     push  {r3, lr}
- *     mov   r3, r0
- *     ldrh  r0, [r3, #0x2]
- *     ldr   r2, .L_02221b20      ; .word func_ov002_022219c8
- *     mov   r1, #0xb
- *     lsl   r0, r0, #0x1f
- *     lsr   r0, r0, #0x1f        ; bit0
- *     bl    func_ov002_021b4204
- *     mov   r0, #0x0
- *     pop   {r3, pc}
- */
+/* func_ov002_02221a08: The pool word is a FUNCTION pointer, not data. */
 
 typedef unsigned short u16;
 

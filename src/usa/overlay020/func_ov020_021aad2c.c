@@ -1,4 +1,4 @@
-/* func_ov020_021aad2c: clear three 0x38-byte rows (stride 0x40) starting at
+/* Ov020_HideTitle: clear three 0x38-byte rows (stride 0x40) starting at
  * buffer+0x44.
  *
  *     bl    func_0208e118
@@ -12,7 +12,7 @@
 extern void *func_0208e118(void);
 extern void func_02094398(int val, void *dest, unsigned int size);
 
-void func_ov020_021aad2c(void) {
+void Ov020_HideTitle(void) {
     char *p = (char *)func_0208e118() + 0x44;
     int i;
     for (i = 0; i < 3; i++) {

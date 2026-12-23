@@ -1,4 +1,4 @@
-/* func_ov017_021b2c5c: sibling of 021b2ce4 — same rect hit-test but against
+/* func_ov017_021b2c5c: sibling of 021b2be4 — same rect hit-test but against
  * the alternate input source (func_0200612c / func_02006160).
  */
 

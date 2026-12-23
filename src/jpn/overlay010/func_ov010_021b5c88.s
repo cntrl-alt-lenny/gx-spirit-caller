@@ -21,7 +21,7 @@
         .extern func_0207eb80
         .extern func_0207ecac
         .extern func_0207ef74
-        .extern func_0207fc40
+        .extern NNS_G2dTickCellAnimation
         .extern func_ov005_021ab180
         .extern func_ov005_021ab194
         .extern func_ov005_021ab200
@@ -549,7 +549,7 @@ func_ov010_021b5c88:
 .L_74c:
     add r0, r8, #0x1cc
     mov r1, #0x1000
-    bl func_0207fc40
+    bl NNS_G2dTickCellAnimation
     ldr r1, [r8, #0x1f8]
     ldr r0, [sp, #0x8]
     str r1, [r8, #0x1c8]
