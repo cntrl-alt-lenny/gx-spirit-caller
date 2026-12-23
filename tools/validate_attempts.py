@@ -143,7 +143,7 @@ def _ground_truth(root: Path) -> tuple[set[str], dict[tuple[str, str], int]]:
                     bisect.bisect_left(functions, begin):bisect.bisect_left(functions, end)
                 ]
                 if len(inside) > 1:
-                    for first, after in zip(inside, inside[1:] + [end]):
+                    for first, after in zip(inside, inside[1:] + [end], strict=False):
                         sizes[(module, f"0x{first:08x}")] = after - first
     return modules, sizes
 

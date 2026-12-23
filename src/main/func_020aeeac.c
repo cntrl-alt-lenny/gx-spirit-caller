@@ -11,8 +11,6 @@ extern double func_020b21ec(double);
 extern double func_020b18c4(double, int);
 extern double func_020b1e0c(int x);
 extern double func_020b30e4(float);
-extern int _dgr(double, double);
-extern int _dleq(double, double);
 extern double data_020c3b8c[2]; /* dp_h */
 extern double data_020c3b9c[2]; /* bp */
 extern double data_020c3bac[2]; /* dp_l */

@@ -48,3 +48,52 @@ class TestRecordShipped(unittest.TestCase):
                 row = list(csv.DictReader(stream, delimiter="\t"))[0]
             self.assertEqual(row["result"], "shipped")
             self.assertEqual(row["attempts"], "3")
+
+    def test_multi_function_file_gets_one_row_per_function(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            c_rel = "src/main/func_02000020.c"
+            delinks = root / "config/eur/arm9/delinks.txt"
+            ledger = root / "docs/ledger/attempts.tsv"
+            delinks.parent.mkdir(parents=True)
+            ledger.parent.mkdir(parents=True)
+            delinks.write_text(
+                "    .text start:0x02000000 end:0x02000100 kind:code align:32\n"
+                "\n"
+                f"{c_rel}:\n"
+                "    complete\n"
+                "    .text start:0x02000020 end:0x02000060\n"
+                "    .bss start:0x02000200 end:0x02000208\n",
+                encoding="utf-8",
+            )
+            delinks.with_name("symbols.txt").write_text(
+                "func_02000020 kind:function(arm,size=0x18) addr:0x02000020\n"
+                "func_02000038 kind:function(arm,size=0x20) addr:0x02000038\n"
+                "func_02000058 kind:function(arm,size=0x8) addr:0x02000058\n"
+                "func_02000060 kind:function(arm,size=0x4) addr:0x02000060\n",
+                encoding="utf-8",
+            )
+            ledger.write_text(
+                "addr\tmodule\ttext_size\ttier\tshape\tresult\tmatch_pct\t"
+                "park_class\tpark_family\tbrief\tattempts\n",
+                encoding="utf-8",
+            )
+
+            with patch.object(record_shipped, "ROOT", root), patch.object(
+                record_shipped, "_is_already_applied", return_value=delinks
+            ), patch.object(park_one, "ROOT", root):
+                result = record_shipped.record_shipped(
+                    c_rel, "eur", brief="brief-ship",
+                )
+
+            self.assertEqual(result, 0)
+            with ledger.open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream, delimiter="\t"))
+            self.assertEqual(
+                [(r["addr"], r["text_size"], r["result"]) for r in rows],
+                [
+                    ("0x02000020", "24", "shipped"),
+                    ("0x02000038", "32", "shipped"),
+                    ("0x02000058", "8", "shipped"),
+                ],
+            )
