@@ -20774,3 +20774,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0209226c	main	108	legacy	factory	parked	85.2	asm-int	PROVISIONAL:inline-asm	factory-1217-O9	
 0x0209226c	main	108	legacy_sp3	factory	parked	17.9	asm-int	PROVISIONAL:inline-asm	factory-1217-O9	
 0x021cabbc	ov011	304	default	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1223-H3	
+0x0201f874	main	224	default	factory	parked	94.6	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-H3	
+0x0201f874	main	224	legacy	factory	parked	0	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-H3	
+0x0201f874	main	224	legacy_sp3	factory	parked	0	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-H3	
