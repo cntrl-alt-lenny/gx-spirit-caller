@@ -1,13 +1,8 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    u16 x;
-    u16 y;
-} Pos;
-
-extern Pos data_ov004_02208f68;
-extern u8 data_ov004_02208f70[];
-extern u8 data_ov004_02208f80[][2];
+extern const UiPoint data_ov004_02208f68;
+extern const u8 data_ov004_02208f70[];
+extern const u8 data_ov004_02208f80[][BAR_BUTTONS];
 
 static inline void LoadImage(UiSprite *table, int image)
 {

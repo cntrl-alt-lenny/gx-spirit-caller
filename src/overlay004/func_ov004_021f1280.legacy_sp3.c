@@ -1,9 +1,9 @@
 #include "ov004_wifi.h"
 
-extern u16 data_ov004_022095f0;
-extern u16 data_ov004_022095f8;
-extern u16 data_ov004_02209600;
-extern u8 data_ov004_0220963c[][3];
+extern const UiArea data_ov004_022095f0;
+extern const UiArea data_ov004_022095f8;
+extern const UiArea data_ov004_02209600;
+extern const u8 data_ov004_0220963c[][3];
 
 static inline void SetPosition(UiOam *oam, int x, int y)
 {
@@ -17,8 +17,8 @@ static inline void SetPriority(UiOam *oam, int prio)
 
 void func_ov004_021f1280(int a, int b, int c)
 {
-    u16 xs[5] = { data_ov004_022095f0, data_ov004_02209600, data_ov004_02209600,
-                  data_ov004_022095f8, data_ov004_022095f8 };
+    u16 xs[5] = { data_ov004_022095f0.x, data_ov004_02209600.x, data_ov004_02209600.x,
+                   data_ov004_022095f8.x, data_ov004_022095f8.x };
     UiOam **p = &data_ov004_02293bd4->frames[c];
 
     if (a == 1 || a == 2) {

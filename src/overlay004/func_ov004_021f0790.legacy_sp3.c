@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern u8 data_ov004_02209608[];
+extern const u8 data_ov004_02209608[];
 
 void func_ov004_021f0790(void) {
     WifiProfile *work;

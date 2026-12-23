@@ -4,7 +4,7 @@
 
 #define IRQ_VBLANK 0x1
 
-typedef void (*IrqHandler)(void);
+typedef void (*IrqHandler)(void *);
 
 /* What the settings program found and puts back when it ends. */
 extern IrqHandler data_ov004_02293ca8;

@@ -1,19 +1,15 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    char unk_0[0x48];
-} File;
-
-extern void func_02098388(File *file);
+extern void func_02098388(CardFile *file);
 extern int func_02098038(void *file, const char *name);
-extern int func_02097ff0(File *file);
-extern unsigned int func_020a2bf0(File *file);
-extern int func_020a2784(File *file, void *header, unsigned int size);
+extern int func_02097ff0(CardFile *file);
+extern unsigned int func_020a2bf0(CardFile *file);
+extern int func_020a2784(CardFile *file, void *header, unsigned int size);
 extern int func_020a2418(const GameInfo *in, u8 *file);
 
 int func_ov004_021fb664(const GameInfo *in) {
-    File file;
-    File *p;
+    CardFile file;
+    CardFile *p;
     int result = 0;
 
     if (in->programPath == 0) {

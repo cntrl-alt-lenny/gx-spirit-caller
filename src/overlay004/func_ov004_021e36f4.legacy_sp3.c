@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
-extern u8 data_ov004_02208f70[];
-extern u8 data_ov004_02208f80[][2];
+extern const u8 data_ov004_02208f70[];
+extern const u8 data_ov004_02208f80[][BAR_BUTTONS];
 
 void func_ov004_021e36f4(int kind)
 {

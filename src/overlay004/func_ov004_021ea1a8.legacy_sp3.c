@@ -9,13 +9,6 @@ typedef struct {
 } MapPath;
 
 typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-    unsigned short info;
-    char tail[2];
-} Record;
-
-typedef struct {
     u16 colours[16];
 } Palette;
 
@@ -24,12 +17,12 @@ extern const MapPath data_ov004_02209460;
 extern const char data_ov004_0220ab34[];
 extern const char data_ov004_0220ab4c[];
 extern void *data_ov004_02293b74;
-extern void func_02044610(Record *rec);
+extern void func_02044610(ConsoleIdentity *rec);
 
 void func_ov004_021ea1a8(void) {
     PalettePath palette = data_ov004_02209448;
     MapPath map = data_ov004_02209460;
-    Record rec;
+    ConsoleIdentity rec;
     Palette *src;
     Palette *dst;
     int i;
@@ -40,7 +33,7 @@ void func_ov004_021ea1a8(void) {
     data_ov004_02293b74 = func_ov004_021fdd74(func_ov004_021e3b58(map.name), 0, 4);
     palettes = func_ov004_021fdd74(func_ov004_021e3b58(palette.name), 0, 4);
     func_02044610(&rec);
-    if (rec.a == 0) {
+    if (rec.id == 0) {
         src = &palettes[6];
         dst = &palettes[2];
         for (i = 0; i < 2; i++) {

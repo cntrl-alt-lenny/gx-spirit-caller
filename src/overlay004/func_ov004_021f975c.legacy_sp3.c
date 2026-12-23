@@ -1,13 +1,8 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    unsigned short x;
-    unsigned short y;
-} Ov004Pos;
-
 extern unsigned char data_ov004_022098dc[][5];
 extern unsigned char data_ov004_022098ec[][5];
-extern Ov004Pos data_ov004_022098fc[];
+extern const UiPoint data_ov004_022098fc[];
 
 void func_ov004_021f975c(int type) {
     int i;

@@ -1,11 +1,11 @@
 #include "ov004_wifi.h"
 
-static inline void GetObjPosition(const UiOam *obj, u32 *x, u32 *y) {
-    *x = (obj->attr01 & 0x01ff0000) >> 16;
-    *y = obj->attr01 & 0xff;
+static inline void GetObjPosition(const UiOam *task, u32 *x, u32 *y) {
+    *x = (task->attr01 & 0x01ff0000) >> 16;
+    *y = task->attr01 & 0xff;
 }
 
-void func_ov004_021e61d4(void *obj) {
+void func_ov004_021e61d4(UiTask *task, void *arg) {
     int x;
     int y;
 
@@ -13,6 +13,6 @@ void func_ov004_021e61d4(void *obj) {
     y += 0xc;
     func_ov004_021e6508(3, y);
     if (y >= 0xc0) {
-        func_ov004_02200acc(obj, func_ov004_021e615c);
+        func_ov004_02200acc(task, func_ov004_021e615c);
     }
 }

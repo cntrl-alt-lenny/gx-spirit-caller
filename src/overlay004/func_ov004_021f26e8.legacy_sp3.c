@@ -8,7 +8,7 @@
 typedef UiCanvas UiCanvas;
 
 extern const signed char data_ov004_022095e8[];
-extern const u8 data_ov004_0220963c[];
+extern const u8 data_ov004_0220963c[][3];
 extern u8 data_ov004_02293bc8;
 
 void func_ov004_021f26e8(void) {
@@ -32,7 +32,7 @@ void func_ov004_021f26e8(void) {
 
     data_ov004_02293bd4->canvas = func_ov004_021ff18c(0, 1);
     for (i = 0; i < 7; i++) {
-        data_ov004_02293bd4->frames[i] = func_ov004_021fe7f0(0, data_ov004_0220963c[1]);
+        data_ov004_02293bd4->frames[i] = func_ov004_021fe7f0(0, data_ov004_0220963c[0][1]);
     }
 
     switch (settings->data.status) {

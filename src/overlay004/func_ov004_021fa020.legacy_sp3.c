@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern u8 data_ov004_02209974[];
+extern const u8 data_ov004_02209974[];
 
 void func_ov004_021fa020(UiTask *task, void *arg)
 {

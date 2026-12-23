@@ -1,15 +1,10 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    u16 value;
-    u16 pad[3];
-} Entry;
-
 extern const UiRect data_ov004_02209478[];
-extern Entry data_ov004_02209490[];
-extern Entry data_ov004_02209492[];
-extern Entry data_ov004_02209494[];
-extern Entry data_ov004_02209496[];
+extern const UiRectColumn data_ov004_02209490[];
+extern const UiRectColumn data_ov004_02209492[];
+extern const UiRectColumn data_ov004_02209494[];
+extern const UiRectColumn data_ov004_02209496[];
 extern u8 data_ov004_02293b6c;
 
 void func_ov004_021e9fa0(void)
@@ -20,10 +15,10 @@ void func_ov004_021e9fa0(void)
         if (func_ov004_021ffc50(&data_ov004_02209478[i])) {
             func_ov004_021e3690(1);
             data_ov004_02293b6c = i;
-            func_ov004_021e3bf8(data_ov004_02209490[data_ov004_02293b6c].value,
-                                data_ov004_02209494[data_ov004_02293b6c].value,
-                                data_ov004_02209492[data_ov004_02293b6c].value,
-                                data_ov004_02209496[data_ov004_02293b6c].value);
+            func_ov004_021e3bf8(data_ov004_02209490[data_ov004_02293b6c][0],
+                                data_ov004_02209494[data_ov004_02293b6c][0],
+                                data_ov004_02209492[data_ov004_02293b6c][0],
+                                data_ov004_02209496[data_ov004_02293b6c][0]);
             return;
         }
     }

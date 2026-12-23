@@ -11,7 +11,7 @@ extern void func_0208c98c(void);
 extern u32 func_020931e8(void);
 extern u32 func_0209361c(void);
 extern int func_0208c9d4(int enable);
-extern void func_0208c840(void);
+extern void func_0208c840();
 extern void FS_Init(u32 default_dma_no);
 extern void func_0209a4a4(void);
 extern void func_0209bcdc(void);

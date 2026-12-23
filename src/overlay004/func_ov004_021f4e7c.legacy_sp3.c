@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
-extern UiPoint data_ov004_0220971c[];
-extern unsigned char data_ov004_022096f0[];
+extern const UiPoint data_ov004_0220971c[];
+extern const u8 data_ov004_022096f0[];
 
 void func_ov004_021f4e7c(void) {
     int type;

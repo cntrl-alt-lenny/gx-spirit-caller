@@ -1,24 +1,17 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    u32 unk_00[9];
-    u32 top;
-    u32 bottom;
-    u32 unk_2c[7];
-} File;
-
 extern char data_ov004_0220b4ac[];
 
-extern void func_02098388(File *file);
-extern int func_02098038(File *file, const char *path);
+extern void func_02098388(CardFile *file);
+extern int func_02098038(void *file, const char *path);
 /* its definition has an unused fourth parameter the original does not load */
-extern int func_02097f10();
-extern int func_02097ff0(File *file);
+extern int func_02097f10(void *file, void *dst, int length);
+extern int func_02097ff0(CardFile *file);
 extern void func_020947d0(const void *src, void *dst);
 
 void *func_ov004_021fdd74(const char *path, u32 *size, int align) {
     void *buf;
-    File file;
+    CardFile file;
     int len;
     int a;
     void *out;

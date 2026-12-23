@@ -5,7 +5,7 @@ static inline void GetObjPosition(const UiOam *oam, u32 *px, u32 *py) {
     *py = oam->attr01 & 0xff;
 }
 
-void func_ov004_021e4234(struct UiTask *obj) {
+void func_ov004_021e4234(UiTask *task, void *arg) {
     int x;
     int y;
 
@@ -13,6 +13,6 @@ void func_ov004_021e4234(struct UiTask *obj) {
     y += 0xc;
     func_ov004_021e4b78(data_ov004_02293b1c->layout, 0, y);
     if (y >= 0xc0) {
-        func_ov004_02200acc(obj, func_ov004_021e4154);
+        func_ov004_02200acc(task, func_ov004_021e4154);
     }
 }

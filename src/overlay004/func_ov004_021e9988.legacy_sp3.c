@@ -6,14 +6,6 @@
 #define TEXT_FLAGS 0x480
 #define ID_GROUPS 4
 
-/* The console's Wi-Fi identity. */
-typedef struct {
-    u64 id;
-    u64 firstId;
-    u16 password;
-    char check[2];
-} Record;
-
 extern const UiArea data_ov004_02209430;    /* where the MAC address goes */
 extern const UiArea data_ov004_02209438;    /* where the identity goes */
 extern const u16 data_ov004_0220aa94[];     /* L"%02X-%02X-%02X-%02X-%02X-%02X" */
@@ -21,11 +13,11 @@ extern const u16 data_ov004_0220aad0[];     /* L"%04d-%04d-%04d-%04d" */
 extern const u16 data_ov004_0220aaf8[];     /* L"-------------------" */
 
 extern void func_02093a20(u8 *mac);
-extern void func_02044610(Record *identity);
+extern void func_02044610(ConsoleIdentity *identity);
 /* Shows the console's MAC address and Wi-Fi identity on the lower screen. */
 void func_ov004_021e9988(void) {
     u8 mac[MAC_LENGTH];
-    Record identity;
+    ConsoleIdentity identity;
     int groups[ID_GROUPS];
     u16 text[TEXT_MAX + 1];
     UiCanvas *canvas = func_ov004_021ff18c(0, 0);

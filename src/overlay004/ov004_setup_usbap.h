@@ -43,6 +43,12 @@ typedef struct {
     u16 unk_02[0x3df];
 } WirelessStatus;
 
+enum {
+    USBAP_SEARCHING,
+    USBAP_STOPPING,
+    USBAP_STOPPED
+};
+
 typedef struct {
     u8 library[0xf00];
     u8 scanBuffer[0x400];
@@ -52,7 +58,7 @@ typedef struct {
     WirelessStatus status;
     u64 scanStart;
     UiTask *task;
-    u8 state;
+    volatile u8 state;          /* the wireless callback sets it too */
     u8 found;
     u8 closed;
     u8 unk_1b87[0x19];

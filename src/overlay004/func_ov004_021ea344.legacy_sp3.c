@@ -4,10 +4,10 @@ extern u8 data_ov004_02293b6c;
 extern u8 data_ov004_02293b70;
 extern UiOam *data_ov004_02293b78;
 extern UiPoint data_ov004_02209444;
-extern u16 data_ov004_02209490[][4];
-extern u16 data_ov004_02209492[][4];
-extern u16 data_ov004_02209494[][4];
-extern u16 data_ov004_02209496[][4];
+extern const UiRectColumn data_ov004_02209490[];
+extern const UiRectColumn data_ov004_02209492[];
+extern const UiRectColumn data_ov004_02209494[];
+extern const UiRectColumn data_ov004_02209496[];
 
 static inline void SetPosition(UiOam *s, int x, int y) {
     s->attr01 = (s->attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);

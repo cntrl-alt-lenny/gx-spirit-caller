@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 typedef struct {
-    void *(*alloc)(void *unused, u32 size);
+    void *(*alloc)(int unused, u32 size);
     void (*release)(int unused, void *ptr);
     u8 unk_08;
     u8 unk_09;

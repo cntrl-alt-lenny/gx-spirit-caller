@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 extern u8 data_ov004_02293b9c;
-extern void *data_ov004_02293ba4;
+extern UiTask *data_ov004_02293ba4;
 
 void func_ov004_021ec31c(void) {
     func_ov004_021ec2d4();

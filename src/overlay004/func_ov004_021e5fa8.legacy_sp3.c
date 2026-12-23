@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-void func_ov004_021e5fa8(void *task)
+void func_ov004_021e5fa8(UiTask *task, void *arg)
 {
     int i;
 

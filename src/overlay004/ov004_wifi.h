@@ -135,6 +135,14 @@ typedef struct {
     u16 lockId;
 } FileWork;
 
+/* An open file of the main program's card library. */
+typedef struct {
+    u8 unk_00[0x24];
+    int top;
+    int bottom;
+    u8 unk_2c[0x1c];
+} CardFile;
+
 /* A palette copy that a task carries out. */
 typedef struct {
     const void *src;
@@ -149,6 +157,14 @@ typedef struct {
 } MapCopy;
 
 /* ---- The program ---- */
+
+/* The console's Wi-Fi identity. */
+typedef struct {
+    u64 id;
+    u64 firstId;
+    u16 password;
+    char check[2];
+} ConsoleIdentity;
 
 typedef struct {
     u32 low : 4;

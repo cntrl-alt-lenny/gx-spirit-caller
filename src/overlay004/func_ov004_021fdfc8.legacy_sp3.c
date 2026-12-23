@@ -10,13 +10,6 @@ typedef struct {
     int length;
 } Region;
 
-typedef struct {
-    char unk_00[0x24];
-    int top;
-    int bottom;
-    char unk_2c[0x1c];
-} File;
-
 extern const char data_ov004_02209a34[];
 extern const char data_ov004_0220b4b8[];
 extern const char data_ov004_0220b4d0[];
@@ -29,14 +22,14 @@ extern int func_02097700(Archive *archive, const char *name, int length);
 extern void func_02097810(Archive *archive);
 extern int func_02097dc4(const char *name);
 extern int func_02097f10(void *file, void *dst, int length);
-extern int func_02097ff0(File *file);
+extern int func_02097ff0(CardFile *file);
 extern int func_02098038(void *file, const char *name);
-extern void func_02098388(File *file);
+extern void func_02098388(CardFile *file);
 
 void func_ov004_021fdfc8(void) {
     Region fnt;
     Region fat;
-    File file;
+    CardFile file;
     char path[0x80];
     int base;
     unsigned size;

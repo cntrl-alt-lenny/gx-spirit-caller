@@ -1,18 +1,11 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-    unsigned short info;
-    char tail[2];
-} Record;
-
 extern unsigned char data_ov004_02293b6c;
 extern unsigned char data_ov004_02293b70;
-extern void func_02044610(Record *rec);
+extern void func_02044610(ConsoleIdentity *rec);
 
 void func_ov004_021e9ef0(void) {
-    Record rec;
+    ConsoleIdentity rec;
 
     switch (func_ov004_021e36b0()) {
     case 0:
@@ -20,7 +13,7 @@ void func_ov004_021e9ef0(void) {
         break;
     case 1:
         func_02044610(&rec);
-        if (data_ov004_02293b6c != 0 && rec.a == 0) {
+        if (data_ov004_02293b6c != 0 && rec.id == 0) {
             func_ov004_021f8be8(9);
             func_ov004_021e367c(-1);
             return;

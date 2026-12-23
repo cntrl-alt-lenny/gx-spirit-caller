@@ -17,7 +17,7 @@ typedef struct {
 } ElementList;
 
 extern u8 data_ov004_02209888[];
-extern u8 data_ov004_0220988c[];
+extern const u8 data_ov004_0220988c[];
 
 extern void func_020928cc(void *start, u32 size);
 extern ElementList func_0209e19c(BssDesc *input);

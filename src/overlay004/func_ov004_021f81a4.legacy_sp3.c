@@ -1,16 +1,10 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-    unsigned short info;
-    unsigned short counter;
-} Record;
-extern int func_02044eec(Record *rec);
-extern void *func_02043a78(Record *rec);
+extern int func_02044eec(ConsoleIdentity *rec);
+extern void *func_02043a78(ConsoleIdentity *rec);
 
 void func_ov004_021f81a4(void) {
-    Record rec;
+    ConsoleIdentity rec;
     int i;
     int k;
     void *id;

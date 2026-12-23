@@ -16,13 +16,17 @@ typedef struct {
     char aesName[33];
 } AossSettings;
 
+/* How the caller introduces itself to the access point. */
+typedef struct {
+    u8 kind;
+    u16 nameLength;     /* with the closing 0 */
+    u8 name[0x100];
+} AossUser;
+
 /* What the caller asks for, and the result. */
 typedef struct {
     u16 security;       /* wanted ciphers, then the ones received */
-    u8 kind;
-    u8 pad3;
-    u16 nameLength;     /* with the closing 0 */
-    u8 name[0x100];
+    AossUser user;
     s16 scanCount;      /* -1 in these five: the default */
     s16 scanInterval;
     s16 retryCount;

@@ -1,11 +1,6 @@
 #include "ov004_wifi.h"
 
-struct Pos {
-    u16 x;
-    u16 y;
-};
-
-extern struct Pos data_ov004_022098fc[];
+extern const UiPoint data_ov004_022098fc[];
 
 void func_ov004_021f8d9c(UiTask *task, void *arg)
 {
