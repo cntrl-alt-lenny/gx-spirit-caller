@@ -1,7 +1,7 @@
         .text
-        .global func_020b3850
+        .global _ull_mul
         .arm
-func_020b3850:
+_ull_mul:
     stmdb sp!, {r4, r5, lr}
     umull r5, r4, r0, r2
     mla r4, r0, r3, r4
