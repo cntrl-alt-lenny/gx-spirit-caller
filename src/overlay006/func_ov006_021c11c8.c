@@ -1,6 +1,6 @@
 /* func_ov006_021c11c8: allocate+submit+invoke THREE fixed command records in
  * a row (0201e5b8 command-record family, same shape as func_ov006_021c74e0).
- * NOTE: ov006_core.h (brief 312 wave 5) already names this address a
+ * NOTE: ov006_core.h already names this address a
  * "store-scheduling siblings 021ca678 / 021c11c8 wall (ship-as-.s)" — the
  * 3x repetition of the single-record template hits a scheduling wall the
  * one-shot form (021c74e0) doesn't. Attempted here for confirmation. */

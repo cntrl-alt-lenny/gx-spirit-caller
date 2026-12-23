@@ -11,7 +11,7 @@
  *     pop   {r3, pc}
  *     .word func_ov002_021e96a0
  *
- * Brief 237 C-42 — pool-loaded function pointer passed as helper arg, plus
+ * Pool-loaded function pointer passed as helper arg, plus
  * mwcc's standard `cmp + movgt/movle` bool-from-comparison tail (the same
  * pattern brief 227 wave 2 documented as "boolean-from-helper").
  *

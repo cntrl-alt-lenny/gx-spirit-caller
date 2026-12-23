@@ -1,4 +1,4 @@
-/* Cluster B pointer singleton brief 148 — code-pointer slot.
+/* Code-pointer slot.
  *
  * data_02102688 holds a 4-byte pointer to func_02099928 (an arm-
  * mode function). Same recipe shape as the data-pointer slots,

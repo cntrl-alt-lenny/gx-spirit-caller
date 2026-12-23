@@ -1,4 +1,4 @@
-/* data_ov004_02209b9c (28 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_02209b9c (28 bytes, 4-aligned).
  * relocs.txt: from:0x021cab18 kind:load to:0x02209b9c -- one real
  * consumer (func_ov004_021ca4f8.s, part of a 5-entry literal-pool run
  * of sibling data blobs). Immediate sibling of data_ov004_02209bb8

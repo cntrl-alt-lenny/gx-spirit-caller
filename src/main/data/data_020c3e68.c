@@ -1,4 +1,4 @@
-/* Cluster B pointer singleton brief 148 — data-pointer slot.
+/* Data-pointer slot.
  *
  * data_020c3e68 holds a 4-byte pointer to data_020c3e5c (12 bytes
  * earlier in the same .data run; an int constant). Pattern shared

@@ -1,4 +1,4 @@
-/* D-2 wave 2: scalar array (0x90 bytes)
+/* scalar array (0x90 bytes)
  *
  * cm-data-inference-3: retyped from opaque bytes to a typed struct
  * array. Evidence: 3 real consumers (func_ov006_021ba364.s,

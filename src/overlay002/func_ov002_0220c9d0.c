@@ -1,4 +1,4 @@
-/* func_ov002_0220c9d0: brief 234 — helper(bit0, 0x1a1a) > 0.
+/* func_ov002_0220c9d0: helper(bit0, 0x1a1a) > 0.
  *
  *   ldrh r0; ldr r1, [pc, #N] (= 0x1a1a); lsl/lsr → bit0
  *   bl helper(bit0, 0x1a1a); cmp #0; movgt #1; movle #0; pop

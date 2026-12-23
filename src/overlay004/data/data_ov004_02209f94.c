@@ -1,4 +1,4 @@
-/* data_ov004_02209f94 (60 bytes, 4-aligned): wave 13 string retype.
+/* data_ov004_02209f94 (60 bytes, 4-aligned).
  * relocs.txt: from:0x021d4188 kind:load to:0x02209f94 -- one real
  * same-overlay consumer takes this string's address (still an opaque
  * region, no C-level TU of its own yet, so the call site itself can't

@@ -1,4 +1,4 @@
-/* func_ov002_02287210: brief 236 — if-then null-check + tail-call helper(!bit0).
+/* func_ov002_02287210: if-then null-check + tail-call helper(!bit0).
  *
  *   push {r4, lr}; mov r4, r0
  *   bl helper0(self); cmp #0; moveq #0; popeq

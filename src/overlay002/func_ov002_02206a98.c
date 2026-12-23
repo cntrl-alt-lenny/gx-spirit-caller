@@ -1,4 +1,4 @@
-/* func_ov002_02206a98: brief 234 C-39b — sibling of 021ff354 (different helpers).
+/* func_ov002_02206a98: sibling of 021ff354 (different helpers).
  *
  * Same shape as func_ov002_021ff354.c — tag6 != 0x23 → helper-chain.
  */

@@ -1,4 +1,4 @@
-/* func_ov002_0228abd8: C-39f stride-reuse (brief 262). Bound 0x9c4 =
+/* func_ov002_0228abd8: C-39f stride-reuse. Bound 0x9c4 =
  * 0x868+0x15c. self stays in r0 (field->ip). */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };

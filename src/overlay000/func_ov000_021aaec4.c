@@ -11,7 +11,7 @@
  *     str   r0, [r4, #80]             ; self->field50 = 0
  *     pop   {r4, pc}
  *
- * Brief 237 C-42 — multi-call thunk with struct-field operations.
+ * Multi-call thunk with struct-field operations.
  * See `func_ov002_021b0c34.c` for the recipe rationale.
  */
 

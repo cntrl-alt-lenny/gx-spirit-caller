@@ -1,4 +1,4 @@
-/* D-1 wave 3: jump_table (3 pointers, 0xc bytes) */
+/* jump_table (3 pointers, 0xc bytes) */
 extern char func_ov014_021b2fb8;
 extern char data_ov007_021b2fbc;
 extern char data_ov007_021b2fb4;

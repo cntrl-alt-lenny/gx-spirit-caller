@@ -1,4 +1,4 @@
-/* func_ov002_0228ac50: brief 227 C-39 wave 2 — single-arg helper, gt-2 threshold bool.
+/* func_ov002_0228ac50: single-arg helper, gt-2 threshold bool.
  *
  * Orig (0x24, 9 ARM insns):
  *
@@ -12,7 +12,7 @@
  *     movle r0, #0
  *     pop   {r3, pc}
  *
- * Brief 222 C-39 bitfield recipe + gt-2 threshold bool (helper() > 2).
+ * Bitfield recipe + gt-2 threshold bool (helper() > 2).
  */
 
 struct F0228ac50_F2 {

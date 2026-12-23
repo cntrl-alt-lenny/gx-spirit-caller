@@ -1,4 +1,4 @@
-/* data_ov004_02209cc8 (32 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_02209cc8 (32 bytes, 4-aligned).
  * relocs.txt: from:0x021cd3a8 (func_ov004_021cced8's literal pool) and
  * from:0x021cd6b4 (func_ov004_021cd3b4), both kind:load to:0x02209cc8
  * -- two consumers, one with a structurally-verified C draft

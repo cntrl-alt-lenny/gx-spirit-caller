@@ -1,4 +1,4 @@
-/* func_ov002_0221a214: brief 234 — 2-helper sequence; return 0.
+/* func_ov002_0221a214: 2-helper sequence; return 0.
  *
  *   helper1(1-bit0, 1); helper2(60); return 0
  */

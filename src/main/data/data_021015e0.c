@@ -1,5 +1,4 @@
-/* Cluster B pointer singleton brief 148 — data-pointer slot
- * pointing at an already-claimed typed array.
+/* Data-pointer slot pointing at an already-claimed typed array.
  *
  * data_021015e0 holds a 4-byte pointer to data_021015e4, which is
  * already claimed in src/main/data_021015e4.c as an

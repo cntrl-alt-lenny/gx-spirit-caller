@@ -9,7 +9,7 @@
  *     bx  lr
  *  .L_02087ffc: .word data_021a4ccc
  *
- * Variant of brief-020 func_02087fc8: same stride-0x24 indexed
+ * Variant of func_02087fc8: same stride-0x24 indexed
  * 32-bit store, but the value is widened from u16 (so mwcc emits
  * `lsl 16; lsr 16` to zero-extend before the `str`).
  */

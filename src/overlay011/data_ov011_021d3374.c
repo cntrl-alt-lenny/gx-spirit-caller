@@ -13,7 +13,7 @@
  *
  * DISCOVERY CONTEXT: this pair sits inside the same 344-byte
  * `0x021d323c`-`0x021d3394` gap as the P-48-declined
- * `data_ov011_021d323c`/`_32ba` pair (wave 5/6) and two further
+ * `data_ov011_021d323c`/`_32ba` pair and two further
  * uncarvable members, `data_ov011_021d32d8`(1B)/`_32d9`(113B)/
  * `_334a`(42B) -- that middle cell's sizes (1,113,42 in address order)
  * are non-monotonic (113->42 descends), hitting the identical P-48

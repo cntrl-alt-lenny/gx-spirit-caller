@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_020bea2c (164 bytes, 4-aligned).
+/* data_020bea2c (164 bytes, 4-aligned).
  *
  * cm-data-inference-3: sole consumer func_0202d1d8.s copies the first
  * 80 bytes to a stack buffer, then indexes it with a runtime value

@@ -1,4 +1,4 @@
-/* data_ov004_02209d30 (28 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_02209d30 (28 bytes, 4-aligned).
  * relocs.txt: from:0x021ce1b0 kind:load to:0x02209d30 -- consumer
  * func_ov004_021cded0.s (_LIT14); docs/research/retriage/
  * Ov004Ov006DeepR8.md's independent reverse-engineering shows this as

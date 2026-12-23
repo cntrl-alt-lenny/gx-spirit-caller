@@ -1,4 +1,4 @@
-/* ov004 cluster sweep brief 141 — D-1 jump_table (3 pointers, 0xc bytes). */
+/* jump_table (3 pointers, 0xc bytes). */
 extern char data_ov004_02209ebc;
 extern char data_ov004_02209eb8;
 extern char data_ov004_02209eb4;

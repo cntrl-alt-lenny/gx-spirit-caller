@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 wave 3 — data_020be754 (40 bytes, 4-aligned). */
+/* data_020be754 (40 bytes, 4-aligned). */
 
 const unsigned char data_020be754[40] = {
     0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

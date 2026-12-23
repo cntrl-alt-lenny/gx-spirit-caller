@@ -1,4 +1,4 @@
-/* data_ov004_02209e10 (24 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_02209e10 (24 bytes, 4-aligned).
  * relocs.txt: from:0x021d0e40 and from:0x021d3564 (both kind:load to
  * this address) -- two real consumers (func_ov004_021d06ac.s,
  * func_ov004_021d3390.s), each `ldr r0,=this; mov r1,#4; mov r2,#0;

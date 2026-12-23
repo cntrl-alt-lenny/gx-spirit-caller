@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_ov005_021b1618 (204 bytes, 4-aligned).
+/* data_ov005_021b1618 (204 bytes, 4-aligned).
  *
  * cm-data-inference-3: real consumer func_ov005_021b0658.s computes a
  * runtime index (row*10+col, from func_ov005_021ae5a4.s's D-pad-confirm

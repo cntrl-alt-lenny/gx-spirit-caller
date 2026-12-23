@@ -1,4 +1,4 @@
-/* data_ov004_0220a12c (32 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_0220a12c (32 bytes, 4-aligned).
  * relocs.txt: from:0x021d878c kind:load to:0x0220a12c -- one real
  * consumer (func_ov004_021d8648 / Ov004_InitLockGate, permanent
  * GLOBAL_ASM). NOT part of the /Duel2D/MOBJ/ family despite proximity to

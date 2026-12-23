@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_ov002_022ca528 (28 bytes, 4-aligned). */
+/* data_ov002_022ca528 (28 bytes, 4-aligned). */
 
 const unsigned char data_ov002_022ca528[28] = {
     0x82, 0x4f, 0x00, 0x82, 0x4f, 0x00, 0x00, 0x00, 0x9b, 0x00, 0x00, 0x00,

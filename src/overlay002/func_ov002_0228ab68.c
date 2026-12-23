@@ -1,4 +1,4 @@
-/* func_ov002_0228ab68: brief 236 C-39e — canonical with helper != 22 check.
+/* func_ov002_0228ab68: canonical with helper != 22 check.
  *
  * Orig (56 B):
  *   push {r3, r4, r5, lr}

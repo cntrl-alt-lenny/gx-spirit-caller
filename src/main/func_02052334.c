@@ -8,7 +8,7 @@
  *     bx  lr
  *  .L_0205234c: .word data_0219e3ec
  *
- * Same `data_0219e3ec.p` chain as brief-022 func_0207fed4 (slot pointer);
+ * Same `data_0219e3ec.p` chain as func_0207fed4 (slot pointer);
  * here we read the byte at +0x1d of the slot.
  */
 

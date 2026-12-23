@@ -1,4 +1,4 @@
-/* Cluster D-1 wave 2 — data_02102360 (32 bytes = 8 pointers). */
+/* data_02102360 (32 bytes = 8 pointers). */
 #include "game/prototypes.h"
 
 extern void func_02085c10(void);

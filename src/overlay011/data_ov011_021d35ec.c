@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 wave 3 — data_ov011_021d35ec (52 bytes, 4-aligned). */
+/* data_ov011_021d35ec (52 bytes, 4-aligned). */
 
 const unsigned char data_ov011_021d35ec[52] = {
     0x13, 0x13, 0x13, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x13, 0x13,

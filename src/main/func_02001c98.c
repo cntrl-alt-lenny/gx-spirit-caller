@@ -1,5 +1,5 @@
 /* func_02001c98: Two adjacent 4-bit field updates at bits 17-20 and 21-24.
- * C-22 adjacent-bitfield recipe (brief 084).
+ * C-22 adjacent-bitfield recipe.
  */
 
 typedef union {

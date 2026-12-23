@@ -1,4 +1,4 @@
-/* data_ov004_0220a300 (12 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_0220a300 (12 bytes, 4-aligned).
  * Already-matched func_ov004_021dd27c.thumb.c (Net_SerializeParams,
  * which already forward-declares this as `extern char[]`, not
  * unsigned) calls verified strlen/memcpy-equivalents on this symbol;

@@ -1,4 +1,4 @@
-/* Brief 117 cluster B worked example — single .data scalar (singleton).
+/* Single .data scalar (singleton).
  *
  * Pool: 1 of 247 cluster B candidates (--cluster B per brief 113 taxonomy).
  * Address 0x020c3e48, size 4 bytes, value 1 (= 0x01 little-endian).

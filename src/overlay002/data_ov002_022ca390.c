@@ -1,7 +1,7 @@
 /* data_ov002_022ca390 (8 bytes, 4-aligned): retyped from opaque bytes to
  * const unsigned int[2] as part of cm-data-inference-9. Resolved-with-
  * caveat cross-region CONTRADICTION, same pattern as the immediately
- * preceding symbol data_ov002_022ca370 (wave 8):
+ * preceding symbol data_ov002_022ca370:
  *
  * EUR evidence is clean STRONG on its own -- 4 static access sites across
  * 3 independent byte-exact-disassembly consumers (func_ov002_0229dbc8.s,

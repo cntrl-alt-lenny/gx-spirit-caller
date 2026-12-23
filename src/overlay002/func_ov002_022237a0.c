@@ -25,7 +25,7 @@
  *     mov   r0, #0
  *     pop   {r4, pc}
  *
- * Brief 226 C-39a — same dead-arg trick as 021f4cd4 but with a u32
+ * Same dead-arg trick as 021f4cd4 but with a u32
  * bitfield (field9 packed into low 9 bits of a 32-bit word at offset
  * 20) and `1 - bit0` instead of `!bit0`. The `!` operator lowers to a
  * `lsrs; moveq; movne` conditional-move pair; `1 - bit0` lowers to a

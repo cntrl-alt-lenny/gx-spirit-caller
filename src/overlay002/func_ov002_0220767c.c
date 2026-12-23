@@ -1,4 +1,4 @@
-/* func_ov002_0220767c: brief 227 C-39 wave 2 — two-arg helper (self+bit0), gt bool.
+/* func_ov002_0220767c: two-arg helper (self+bit0), gt bool.
  *
  * Orig (0x24, 9 ARM insns):
  *
@@ -12,7 +12,7 @@
  *     movle r0, #0
  *     pop   {r3, pc}
  *
- * Brief 222 C-39 bitfield recipe + signed-gt bool (helper() > 0).
+ * Bitfield recipe + signed-gt bool (helper() > 0).
  */
 
 struct F0220767c_F2 {

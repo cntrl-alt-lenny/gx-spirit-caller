@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_ov013_021cb7b4 (360 bytes, 4-aligned).
+/* data_ov013_021cb7b4 (360 bytes, 4-aligned).
  *
  * cm-data-inference-3: sole consumer func_ov013_021ca7cc.s (a permanent
  * reg-alloc-wall .s, per SmallOverlaysRetriageR7.md) indexes the first
