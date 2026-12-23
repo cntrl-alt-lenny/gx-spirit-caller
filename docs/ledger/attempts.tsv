@@ -22359,3 +22359,26 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e2100	ov004	468	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
 0x021e2674	ov004	48	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
 0x021e26a4	ov004	56	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e42b0	ov004	124	default	factory	parked	29	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021e42b0	ov004	124	legacy	factory	parked	5.9	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021e42b0	ov004	124	legacy_sp3	factory	parked	6.2	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021ed3c8	ov004	124	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e624c	ov004	128	default	factory	parked	0	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021e624c	ov004	128	legacy	factory	parked	12.5	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021e624c	ov004	128	legacy_sp3	factory	parked	18.2	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021e3030	ov004	248	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e3030	ov004	248	legacy	factory	parked	30.8	unknown	UNCLASSIFIED:unknown	factory-1223-B1	
+0x021fff3c	ov004	264	legacy	factory	parked	73.1	unknown	UNCLASSIFIED:unknown	factory-1223-B1	
+0x021fff3c	ov004	264	legacy_sp3	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1223-B1	
+0x021f5178	ov004	248	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021fe224	ov004	268	default	factory	parked	8.4	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021fe224	ov004	268	legacy	factory	parked	6.2	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021fe224	ov004	268	legacy_sp3	factory	parked	18.1	frame-shape	PROVISIONAL:frame/epilogue	factory-1223-B1	
+0x021fbeac	ov004	248	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e9fa0	ov004	272	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021ee524	ov004	260	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021f6c58	ov004	272	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021fb190	ov004	264	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021f4f98	ov004	280	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021e3128	ov004	268	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021f83c0	ov004	280	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
