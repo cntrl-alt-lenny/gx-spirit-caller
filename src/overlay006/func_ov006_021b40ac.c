@@ -7,6 +7,7 @@ extern Settings data_02104f4c;
 extern char data_ov006_0224f2ac[], data_ov006_021cf1b0[], data_ov006_0224f448[];
 extern int data_ov006_0224f290[];
 extern State data_ov006_0225cb88;
+/* data_ov006_0225cb88.entries: symbols.txt names it on its own, and only two names match. */
 extern Entry data_ov006_0225cb98[];
 
 extern int func_0202adf8(int a0);

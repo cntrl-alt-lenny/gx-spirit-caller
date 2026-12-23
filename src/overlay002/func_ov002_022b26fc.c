@@ -27,7 +27,7 @@ typedef struct {
 typedef struct { u16 level, unk2; int points; } Partner;
 
 extern Work data_021040ac;
-extern Save data_02104f4c[];
+extern Save data_02104f4c[];                /* one object; only the array form matches */
 extern u16 data_0210599e, data_021059a4;    /* the level, and a second one */
 extern int data_021059a0, data_021059a8;    /* the points of each */
 extern Partner data_021059cc[];
@@ -88,7 +88,7 @@ void func_ov002_022b26fc(Menu *self) {
         /* The rows are reached by byte offset; indexing them does not match. */
         u32 rank;
         int *points;
-        index = (u16)PARTNER;
+        index = PARTNER;
         rank = *(u16 *)((char *)data_021059cc + (index - 1) * 8);
         if (rank > 2) rank = 2;
         points = (int *)((char *)data_021059d0 + (index - 1) * 8);

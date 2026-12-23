@@ -1,5 +1,6 @@
-extern int func_02019528(int a, int _unused, int c, int d);
+extern char *func_02019528(int id);
 
-int func_ov000_021b11f4(int a, int b, int c, int d) {
-    return func_02019528(a, b, c, d);
+/* The caller passes -1 as the second argument, which is not read. */
+char *func_ov000_021b11f4(int id, int unused) {
+    return func_02019528(id);
 }
