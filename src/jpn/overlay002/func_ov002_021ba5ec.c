@@ -1,4 +1,4 @@
-/* func_ov002_021ba5ec: for player (self&1), if the cf17c counter is
+/* func_ov002_021ba5ec: for player (self&1), if the cf09c counter is
  * positive, walk the row+0x260 packed-id array, calling
  * func_0202df24(id, arg1) for each of the row+0x10 (reloaded each
  * iteration) entries, counting nonzero results. Guard just skips the

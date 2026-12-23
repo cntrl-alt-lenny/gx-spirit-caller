@@ -1,5 +1,5 @@
 /* func_ov002_021f1414: 0x868 accessor wrapper -- idx/slot-id guards, query
- * func_0202e274(id), then cf1a4 guard, then report whether
+ * func_0202e274(id), then cf0c4 guard, then report whether
  * func_ov002_021c1d64(self,player,idx) is clear. */
 #include "ov002_core.h"
 

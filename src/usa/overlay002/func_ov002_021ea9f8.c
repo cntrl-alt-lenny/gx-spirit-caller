@@ -1,5 +1,5 @@
-/* func_ov002_021ea9f8: 0x868 accessor wrapper — proceed only if the cf1a4
- * sub-row field is clear and the adjacent cf1a2 field is set, then forward to
+/* func_ov002_021ea9f8: 0x868 accessor wrapper — proceed only if the cf0c4
+ * sub-row field is clear and the adjacent cf0c2 field is set, then forward to
  * func_ov002_021c1e10. */
 extern unsigned short data_ov002_022cf0c4[];
 extern unsigned short data_ov002_022cf0c2[];

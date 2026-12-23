@@ -1,5 +1,5 @@
 /* func_ov002_022b9278: first arg unused. Guard chain deciding whether to
- * override val to 0x1362 based on a cf1ac bit, then two chained calls to
+ * override val to 0x1362 based on a cf0cc bit, then two chained calls to
  * func_ov002_022bdc44, with a fallback branch re-testing func_0202e1e0. */
 extern int data_ov002_022cf0cc[];
 extern int func_0202e1e0(int val);

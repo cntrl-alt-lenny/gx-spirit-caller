@@ -1,5 +1,5 @@
 /* func_ov002_0226e9e0: guard on func_ov002_021bc5e4(player,arg1)>=0 (true
- * -> 1). Else scan i in [0,4]: pick func_ov002_021bc64c or _bc8c8 by
+ * -> 1). Else scan i in [0,4]: pick func_ov002_021bc64c or _bc7e8 by
  * arg1's sign (both called as (player,player,i)); if nonzero, confirm via
  * func_ov002_021bc1a8(player,i). */
 extern int func_ov002_021bc5e4(int player, int arg1);

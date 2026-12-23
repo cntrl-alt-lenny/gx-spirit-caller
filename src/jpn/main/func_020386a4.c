@@ -1,6 +1,4 @@
-/* Disassembly (build/eur/asm/_dsd_gap@main_8.s):
- *
- * The step-sign-aware clamp is what distinguishes this from
+/* The step-sign-aware clamp is what distinguishes this from
  * func_0203c594's step-is-always-positive clamp: here the ramp can
  * run in either direction, and the smallest meaningful step shares
  * the sign of delta.

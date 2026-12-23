@@ -1,4 +1,4 @@
-/* func_ov002_0220d3e0: guard func_ov002_021ca1d8(bit0)==0 -> 0. If cf17c
+/* func_ov002_0220d3e0: guard func_ov002_021ca1d8(bit0)==0 -> 0. If cf09c
  * per-player int is 0, resolve val=func_ov002_0223f5dc(self) and guard
  * func_ov002_02253600(bit0,f0,val)==0 -> 0. Else return 1. */
 typedef unsigned short u16;

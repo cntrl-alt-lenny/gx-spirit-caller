@@ -1,6 +1,6 @@
 /* func_ov002_022334e8: opponent (1-self->b0) per-player guard chain.
- * If cf17c[opp*0x868] is 0, bail. Else pull slot id from
- * cf16c[opp*0x868+0x260], run several guard predicates, and dispatch to
+ * If cf09c[opp*0x868] is 0, bail. Else pull slot id from
+ * cf08c[opp*0x868+0x260], run several guard predicates, and dispatch to
  * one of three tail actions depending on which guards pass. Every path
  * shares a single "return 0" epilogue. */
 #include "ov002_core.h"

@@ -1,5 +1,5 @@
 /* func_ov002_0221cf38: bit2 of self+4 guards; then self's field5 (bits1-5 of
- * self+2) indexes the player's cf16c sub-row array (0x30 base, 20-byte
+ * self+2) indexes the player's cf08c sub-row array (0x30 base, 20-byte
  * stride) to read a slot record whose field8:flag13 (bits22-29 / bit13) is
  * compared against self's own field9 (bits6-14 of self+4). On match, forward
  * to func_ov002_021de318(self, 0x04000400). */

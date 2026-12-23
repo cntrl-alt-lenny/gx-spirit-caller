@@ -95,6 +95,54 @@ class TestMap(unittest.TestCase):
         self.assertEqual(names.name("data_02200000"), "data_02200010")
         self.assertIsNone(names.name("func_02100008"))
 
+    def setters(self, name: str, fields: range, calls: list[tuple[int, int]], after: int) -> rs.Region:
+        """Between two unique functions a caller and a family of setters that differ in one constant."""
+        family = [(f"func_{BASE + 0x18 + 8 * i:08x}", 0, code(0xE5840000 + x)) for i, x in enumerate(fields)]
+        # The caller changed too, so it is only a similar pair.
+        return region(name, [("func_02100000", 0, code(1)), ("func_02100008", 0, code(0x100 + fields[0], 4)), *family,
+                             (f"func_{after:08x}", 0, code(0x20))],
+                      [(BASE + 8 + 4 * i, "arm_call", BASE + 0x18 + 8 * to) for i, to in calls])
+
+    def test_similar_callers_speak_against_a_wrong_twin(self):
+        # The family at EUR 0x02032f74: a field moved, so the code of one setter is that of its neighbour's twin.
+        calls = [(0, 0), (1, 1), (2, 2)]
+        eur = self.setters("eur", range(0xEC4, 0xED4, 4), calls, BASE + 0x38)
+        usa = self.setters("usa", range(0xEBC, 0xECC, 4), calls, BASE + 0x38)
+        names = mapped(eur, usa)
+        self.assertEqual(names.name("func_02100000"), "func_02100000")
+        for i in range(2):      # by its code alone EUR's first setter is the third in USA
+            self.assertIsNone(names.name(f"func_{BASE + 0x18 + 8 * i:08x}"))
+
+    def test_one_similar_caller_that_differs_does_not_outvote_the_others(self):
+        eur = self.setters("eur", range(0xEC4, 0xED4, 4), [(0, 0), (1, 0), (2, 0)], BASE + 0x38)
+        usa = self.setters("usa", range(0xEC4, 0xED4, 4), [(0, 0), (1, 0), (2, 1)], BASE + 0x38)
+        start, size = 4 * 2, 16
+        for each in (eur, usa):     # the callers differ in one word
+            base, image = each.images["main"]
+            each.images["main"] = (base, image[:start + size - 4] + each.name.ljust(4).encode() + image[start + size:])
+        self.assertEqual(mapped(eur, usa).name("func_02100018"), "func_02100018")
+
+    def test_the_order_alone_says_nothing_when_the_counts_differ(self):
+        def leaves(name: str, count: int) -> rs.Region:
+            codes = [code(1), *[code(0x50)] * count, code(0x20)]
+            return region(name, [(f"func_{BASE + 8 * i:08x}", 0, c) for i, c in enumerate(codes)])
+        names = mapped(leaves("eur", 3), leaves("usa", 2))
+        self.assertEqual([names.name(f"func_{BASE + 8 * i:08x}") for i in range(5)],
+                         ["func_02100000", None, None, None, "func_02100018"])
+        names = mapped(leaves("eur", 3), leaves("usa", 3))
+        self.assertEqual(names.name("func_02100010"), "func_02100010")
+
+    def test_a_pair_that_its_caller_contradicts_is_no_neighbour(self):
+        # 2 and 3 are constants that moved by one function: EUR's third has the code of USA's fourth.
+        def build(name: str, codes: list[bytes]) -> rs.Region:
+            return region(name, [(f"func_{BASE + 8 * i:08x}", 0, c) for i, c in enumerate(codes)],
+                          [(BASE, "arm_call", BASE + 16)])
+        leaf = code(0x50)
+        names = mapped(build("eur", [code(1), leaf, code(0x300), code(0x400), leaf, code(0x20)]),
+                       build("usa", [code(1), leaf, code(0x200), code(0x300), leaf, code(0x20)]))
+        self.assertEqual([names.name(f"func_{BASE + 8 * i:08x}") for i in (1, 2, 4)],
+                         ["func_02100008", "func_02100010", "func_02100020"])
+
 
 class TestNames(unittest.TestCase):
     def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = ""):
@@ -115,6 +163,12 @@ class TestNames(unittest.TestCase):
     def test_a_partial_name_gets_the_address_of_the_region(self):
         (renames, _), _usa = self.take("Text_02100000", "func_02100008")
         self.assertEqual(renames, {"func_02100008": "Text_02100008"})
+
+    def test_unk_with_an_address_is_a_placeholder(self):
+        (renames, _), _usa = self.take("Text_Draw", "func_02100008_unk")
+        self.assertEqual(renames, {"func_02100008_unk": "Text_Draw"})
+        (renames, _), _usa = self.take("func_02100000_unk", "func_02100008")
+        self.assertEqual(renames, {})
 
     def test_a_used_name_another_real_name_and_a_baselined_one_are_refused(self):
         for args, baseline in ((("Text_Draw", "func_02100008", ("Text_Draw", 0x02300000)), ""),
@@ -139,6 +193,19 @@ class TestText(unittest.TestCase):
                          "/* Adds one. Then stops. */\nint a;\n")
         self.assertEqual(self.text("/* Brief 123 wave 2. */\nint a; // campaign note\nint b;\n")[0],
                          "int a; \nint b;\n")
+        for note in ("Lever cm-sm64ds-lever-apply.", "Since PR\n * #126.", "Shifts (see #218 intel).",
+                     "From build/eur/asm/x.s."):
+            self.assertEqual(self.text(f"/* Adds one. {note} */\nint a;\n")[0], "/* Adds one. */\nint a;\n")
+
+    def test_short_addresses_are_translated_or_left_out(self):
+        for eur, usa in (("0x2100000", "0x2100010"), ("2100000", "2100010"), ("0x4000000", "0x4000000")):
+            self.assertEqual(self.text(f"/* Reads {eur}. */\n")[0], f"/* Reads {usa}. */\n")
+        self.names.eur.symbol_at |= {("main", 0x021CF17C): "data_021cf17c", ("main", 0x021CE950): "data_021ce950"}
+        self.names = rs.Names(self.names.eur, self.names.other,
+                              self.names.map | {("main", 0x021CF17C): ("main", 0x021CF09C)})
+        self.assertEqual(self.text("/* Clears cf17c.unk4, f2270 and 0xcf17c, 45288 times. */\n")[0],
+                         "/* Clears cf09c.unk4, f2270 and 0xcf17c, 45288 times. */\n")
+        self.assertEqual(self.text("/* Adds one. Clears ce950. */\n")[0], "/* Adds one. */\n")
 
     def test_an_unmapped_name_is_reported_unless_only_declared(self):
         used = "extern int func_02100008(void);\nint f(void) { return func_02100008(); }\n"

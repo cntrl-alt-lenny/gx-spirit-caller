@@ -1,7 +1,5 @@
 /* func_0203c594: first medium-tier match — interpolation-setup helper.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
- *
  *     stmdb sp!, {r4, lr}
  *     mov   r4, r0                  ; cache obj pointer in callee-saved
  *     mov   r3, r1, lsl #0x8        ; target_q24_8 = target << 8

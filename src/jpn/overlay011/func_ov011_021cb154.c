@@ -1,5 +1,5 @@
 /* func_ov011_021cb154: feed 021ca5e4 a mode from 021cace0(0) when either the
- * 9dd8/cc374 predicate holds or the 403c.280 bit-9 flag is set, else 0. */
+ * 9dd8/cc2b0 predicate holds or the 403c.280 bit-9 flag is set, else 0. */
 #include "ov011_core.h"
 extern int func_ov011_021c9cf8(void);
 extern int func_ov011_021cc2b0(void);

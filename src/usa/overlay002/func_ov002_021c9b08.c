@@ -1,5 +1,5 @@
 /* func_ov002_021c9b08: false if func_ov002_021bd77c rejects arg1; else whether
- * player (arg0&1)'s cf16c counter exceeds func_ov002_021baf88(0x132c) * 500. */
+ * player (arg0&1)'s cf08c counter exceeds func_ov002_021baf88(0x132c) * 500. */
 extern int func_ov002_021bd77c(int a, int b);
 extern int func_ov002_021baf88(int a);
 extern int data_ov002_022cf08c[];

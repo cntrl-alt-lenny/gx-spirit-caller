@@ -4,7 +4,7 @@
  *   k = arg1->k;                                lsl26;lsr27 = bits 1..5 (:5,
  *                                                unsigned -- movhi/ldrls tail)
  *   if (k > 4) return 0;
- *   return *(int*)(d016c + 0xd0) & 1;
+ *   return *(int*)(d008c + 0xd0) & 1;
  */
 typedef unsigned short u16;
 struct S0228bb58 { u16 f0; u16 bit0:1; u16 k:5; u16 rest:10; };

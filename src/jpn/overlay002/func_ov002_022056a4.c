@@ -1,5 +1,5 @@
 /* func_ov002_022056a4: if f6_11!=0x23, guard via func_ov002_021bb82c(bit0,
- * 0x159d)==0 -> 0. Then if the OPPOSITE-player cf178 table entry is nonzero,
+ * 0x159d)==0 -> 0. Then if the OPPOSITE-player cf098 table entry is nonzero,
  * return 1; else return func_ov002_021c3afc(bit0)!=0. */
 typedef unsigned short u16;
 struct S02205794F2 { u16 bit0 : 1; u16 f1_5 : 5; u16 f6_11 : 6; u16 pad : 4; };

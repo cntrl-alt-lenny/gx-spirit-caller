@@ -1,4 +1,4 @@
-/* func_ov002_021f011c: 0x868 accessor wrapper -- idx/slot-id/cf1a4 guards,
+/* func_ov002_021f011c: 0x868 accessor wrapper -- idx/slot-id/cf0c4 guards,
  * require func_ov002_021c1e10, then report whether self->f0 differs from
  * func_ov002_021b9dec(player,idx). */
 #include "ov002_core.h"

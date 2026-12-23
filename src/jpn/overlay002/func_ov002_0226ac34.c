@@ -1,5 +1,5 @@
 /* func_ov002_0226ac34: latch a queued command (kind/payload), copy up-to-8 coord
- * words into d0f0c, and run the dispatcher. */
+ * words into d0e2c, and run the dispatcher. */
 #include "ov002_core.h"
 extern char data_ov002_022d0e2c[];
 extern void func_ov002_0229cc60(void *dst, void *src, int n);

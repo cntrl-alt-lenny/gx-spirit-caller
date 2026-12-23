@@ -1,7 +1,7 @@
 /* func_ov002_022578c0: resolve self's record via func_ov002_0225737c; zero
  * CE288->f_5c0 unconditionally; bail (return 0) if the record is null or
  * its +8 handler is null. Else for player=0..1, idx=0..4 over the player's
- * cf16c row sub-array (stride 0x14), skip any sub-row whose +0x40 bit 2 is
+ * cf08c row sub-array (stride 0x14), skip any sub-row whose +0x40 bit 2 is
  * set, else call the record's +8 handler(self, player, idx) and count the
  * nonzero results. Returns the count. */
 #include "ov002_core.h"

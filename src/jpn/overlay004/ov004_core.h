@@ -57,7 +57,7 @@ extern char data_ov004_02291388[];   /* global lock flag (timer gate)         */
  *
  * NEW WALLS: loop strength-reduction (021d7768/021da908 — mwcc keeps a separate
  * i*N counter vs orig inline `add base,i,lsl#k`); fn-ptr-by-field reg (021d5a28);
- * magic-/1000 division (021d3d04); stack-heavy sinks (021c9fc4/cb778/cb568).
+ * magic-/1000 division (021d3d04); stack-heavy sinks (021c9fc4/cb698/cb488).
  *
  * Else clean-C ~6/wave, or pivot overlay. The 0x100-0x200 ov004 tier is untouched.
  * =======================================================================

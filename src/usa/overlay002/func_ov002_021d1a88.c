@@ -1,5 +1,5 @@
 /* func_ov002_021d1a88: retry loop querying func_ov002_0229cc34 vs a saved
- * field, driven by func_ov002_0229cc44; clears ce950.f_80c on exit. */
+ * field, driven by func_ov002_0229cc44; clears ce870.f_80c on exit. */
 typedef unsigned short u16;
 extern char data_ov002_022ce870[];
 extern void func_ov002_0229cc40(void);

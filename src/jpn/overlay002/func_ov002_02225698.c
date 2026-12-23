@@ -1,4 +1,4 @@
-/* func_ov002_02225698: dispatch on self+0xc kind (1 or 2), test the cf17c
+/* func_ov002_02225698: dispatch on self+0xc kind (1 or 2), test the cf09c
  * per-player table for self->b0 (kind 1) or the other player (kind 2), and
  * notify func_ov002_021e277c if set. Always returns 0. Both kind cases are
  * out-of-line (goto) in the original, with a trailing redundant &1 re-mask

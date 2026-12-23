@@ -1,6 +1,6 @@
 /* func_ov002_02288838: fetch a u16 via func_ov002_02215f14's output param,
- * gate on func_ov002_021c1d64(self, lo, hi), then compare cf16c[bit0] and
- * cf16c[1-bit0] against callresult/2 (signed division), and finally compare
+ * gate on func_ov002_021c1d64(self, lo, hi), then compare cf08c[bit0] and
+ * cf08c[1-bit0] against callresult/2 (signed division), and finally compare
  * the buffer's low byte against 1-bit0. */
 #include "ov002_core.h"
 

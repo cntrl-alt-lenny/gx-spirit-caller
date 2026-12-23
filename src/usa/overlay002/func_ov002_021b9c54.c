@@ -1,6 +1,6 @@
 /* func_ov002_021b9c54: gated threshold test — false unless func_02030e50 (of
  * the current handle) is nonzero, func_ov002_021b9af4 is non-negative, and that
- * value exceeds player (arg0&1)'s cf1a8 row-arg1 u16. */
+ * value exceeds player (arg0&1)'s cf0c8 row-arg1 u16. */
 extern int func_ov002_021b9dec(int a, int b);
 extern int func_02030e50(int a);
 extern int func_ov002_021b9af4(int a, int b);

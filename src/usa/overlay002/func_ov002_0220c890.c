@@ -1,4 +1,4 @@
-/* func_ov002_0220c890: kind==0x23 or (per-player cf288 word's bit18 clear)
+/* func_ov002_0220c890: kind==0x23 or (per-player cf1a8 word's bit18 clear)
  * -> return 1 (shared goto), else 0. */
 
 typedef unsigned short u16;

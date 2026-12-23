@@ -1,4 +1,4 @@
-/* func_ov002_02206d74: t = self->b0 (player); a = cf16c row[t]; b = cf16c
+/* func_ov002_02206d74: t = self->b0 (player); a = cf08c row[t]; b = cf08c
  * row[1-t]; return (a + 0x7d0 <= b). */
 #include "ov002_core.h"
 

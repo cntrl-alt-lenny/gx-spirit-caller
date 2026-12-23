@@ -1,6 +1,6 @@
-/* func_ov002_022078f4: guard on cf26c[bit0*0x868]!=0, then
+/* func_ov002_022078f4: guard on cf18c[bit0*0x868]!=0, then
  * func_ov002_021c22cc(bit0, 10); on success, re-read self->b0 fresh, look
- * up the cf16c row's +0xf8 slot id, and tail-call func_0202df24(id, 0x10f4). */
+ * up the cf08c row's +0xf8 slot id, and tail-call func_0202df24(id, 0x10f4). */
 #include "ov002_core.h"
 
 extern char data_ov002_022cf18c[];

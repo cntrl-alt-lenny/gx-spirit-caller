@@ -2,8 +2,6 @@
  * func_02018b14 getter (both touch offset 0x814 in the state
  * singleton returned by GetSystemWork).
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_5.s):
- *
  *     stmdb sp!, {r4, lr}
  *     mov   r4, r0                  ; cache incoming value
  *     bl    GetSystemWork           ; r0 = state ptr

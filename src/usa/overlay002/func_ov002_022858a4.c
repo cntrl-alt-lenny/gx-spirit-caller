@@ -1,5 +1,5 @@
 /* func_ov002_022858a4: snapshot the two 100-byte player record halves into the
- * cf19c / cfa04 backups. */
+ * cf0bc / cf924 backups. */
 #include "ov002_core.h"
 extern char data_ov002_022cf0bc[];
 extern char data_ov002_022cf924[];

@@ -1,4 +1,4 @@
-/* func_ov002_02285874: copy the two 0x64-byte cf19c/cfa04 tables into the
+/* func_ov002_02285874: copy the two 0x64-byte cf0bc/cf924 tables into the
  * two halves of `backup` via 0229cc60. */
 extern void func_ov002_0229cc60(void *dst, void *src, int n);
 extern char data_ov002_022cf0bc[];

@@ -2,7 +2,7 @@
 
 /* func_ov002_022041a0: self->sixbit must be 0x12 or 0x13; self->b0 must
  * match data_ov002_022d008c's per-player flag at +0xcec; then either
- * cd3f4 side (f0/f1c or f4/f20) must match (b0, fivebit) -> tail-call
+ * cd314 side (f0/f1c or f4/f20) must match (b0, fivebit) -> tail-call
  * func_ov002_02207f4c(self, arg1) passing the incoming arg1 through;
  * else return 0. */
 struct Self02204290 {

@@ -1,4 +1,4 @@
-/* func_ov002_022b9240: spin up the cd068 task, kick it (id -1, arg 11264), free
+/* func_ov002_022b9240: spin up the ccf74 task, kick it (id -1, arg 11264), free
  * the handle, return 1. */
 #include "ov002_core.h"
 extern char data_ov002_022ccf74[];

@@ -1,4 +1,4 @@
-/* func_ov002_0228d84c: read cf1a4 u16 and cf16c slot id at (player,idx). If
+/* func_ov002_0228d84c: read cf0c4 u16 and cf08c slot id at (player,idx). If
  * the u16 is nonzero and id==0x118a, return 3. Guard func_0202e2a4(id)!=0
  * -> 2. Else return func_ov002_0227d310(id)!=0. */
 struct Ov002Slot {

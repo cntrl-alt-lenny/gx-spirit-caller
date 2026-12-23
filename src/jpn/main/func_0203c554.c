@@ -2,8 +2,6 @@
  * but operating on an anim struct embedded at offset 0xa0 inside a
  * larger outer object, with a NULL-pointer check up front.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
- *
  *     stmdb sp!, {r4, lr}
  *     movs  r4, r0                   ; r4 = outer; flags = (r0 == 0?)
  *     ldmeqia sp!, {r4, pc}          ; early return if outer == NULL

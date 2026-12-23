@@ -1,7 +1,5 @@
 /* func_020386fc: medium-tier — short-struct variant of func_020386a4.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
- *
  * 24 ARM instructions, 0x60 bytes. Same semantics as func_020386a4,
  * but operating on an 8-byte all-halfword struct:
  *

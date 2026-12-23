@@ -1,4 +1,4 @@
-/* func_ov002_021c2a6c: remove slot `idx` from player (player&1)'s cf16c
+/* func_ov002_021c2a6c: remove slot `idx` from player (player&1)'s cf08c
  * table, shifting subsequent slots down by one via func_ov002_021b90e4.
  * Returns 0 if idx was already out of range. */
 #include "ov002_core.h"

@@ -1,4 +1,4 @@
-/* func_ov002_0220a094: r = func_ov002_021c2e44(p->f0,p->h0); t = cf17c
+/* func_ov002_0220a094: r = func_ov002_021c2e44(p->f0,p->h0); t = cf09c
  * table[p->f0]; return (unsigned)t >= r+1. */
 
 typedef unsigned short u16;

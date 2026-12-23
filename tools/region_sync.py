@@ -11,10 +11,15 @@ This tool derives them again whenever it runs, so an EUR clean-up or rename reac
 How it knows what corresponds to what. Nothing is matched by name or by distance:
 
   1. Pairs. The functions of each module are aligned in order, by size and by their original
-     bytes with every relocated word blanked. Only functions that are equal so far are pairs.
+     bytes with every relocated word blanked. Equal functions are pairs when that code is unique.
+     Repeated code needs a caller that names the function, or, where nobody calls it, its place:
+     as many functions as in EUR between the nearest unique neighbours. Else it is no pair.
   2. Map. The two functions of a pair have their relocations at the same offsets, so the n-th
      target in EUR is the n-th target in the region. Every pair votes. An address with votes for
      two places, or a place claimed by two addresses, has NO mapping: it is refused, not guessed.
+     Functions that changed but keep their relocations cannot vote, only object: if they name a
+     twin and none of them names the one in the map, that one is refused. This is needed where a
+     structure field moved, because then one setter has the code of its neighbour's twin.
   3. Proof. Each translated file is compiled on its own and compared with the region's original:
      the size and bytes of every section, every relocation against relocs.txt by name, the
      address of every name it defines. Only a file without a single difference is written.
@@ -28,14 +33,18 @@ What a run writes, for the chosen modules:
   * their `delinks.txt` entries, with the data each file owns.
   * the EUR name of a symbol where the region only has a placeholder: symbols.txt, sources, file names.
     Names go by the map, never by their text: most placeholders both regions have are different things.
+    `_unk` after an address is a placeholder too. With --module a name still changes everywhere, but
+    only files of those modules get the new file name: take names over with a run without --module.
 Comments are translated too. A sentence that names an EUR address without a counterpart, or that
-is a note about how the work was organised, is left out.
+is a note about how the work was organised, is left out. Names of types and struct fields are NOT
+translated: `Elem0202c46c` keeps its EUR address in every region.
 
 A file that is not proven is left as it is and listed with the reason (`--report`). Files that
 reach into an object by `base + offset` need that object in `config/<region>/proven_objects.txt`,
 which this tool never writes; it reports the lines it would need (`--propose-objects`).
 
 It needs `extract/<region>` (from a configured build) and the compilers in `tools/mwccarm`.
+Start --write from a clean git tree: it changes file by file, and `git restore` is the way back.
 After --write: configure, `ninja sha1`, check_references.py, check_delink_dupes.py, and once both
 regions are done `cross_region_aliases.py --write`. `port_to_region.py` ports one file by fingerprint
 and stays for that; this tool does not use it.
@@ -71,8 +80,11 @@ Key = tuple[str, int]                  # module, address
 Ranges = dict[str, tuple[int, int]]    # section -> start, end
 
 SECURE_AREA_END = 0x02000800           # BIOS thunks in a different order per region, all hand-written
-PLACEHOLDER = re.compile(r"^(?:func|data)_(?:ov\d+_)?[0-9a-f]{8}(?:_alias)?$")
+PLACEHOLDER = re.compile(r"^(?:func|data)_(?:ov\d+_)?[0-9a-f]{8}(?:_alias|_unk)?$")
 HAS_ADDRESS = re.compile(r"(?<![0-9a-f])0[12][0-9a-f]{6}(?![0-9a-f])")
+SHORT_ADDRESS = re.compile(     # 21e2818, 0x21e2818; cf17c only counts if an EUR address ends with it; f2270 is a field
+    r"(?:^0x|(?<![0-9A-Za-z]))(?:(2[0-9a-f]{6})|(?!f\d+(?![0-9a-z]))(?=[a-f]*\d)(?=\d*[a-f])([0-9a-f]{5,6}))"
+    r"(?![0-9A-Za-z])")
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 
 
@@ -218,45 +230,84 @@ def modules_of(module: str) -> list[str]:
     return [f"ov{int(i):03d}" for i in re.findall(r"\d+", module)]
 
 
+def in_place(aligned: dict[Key, Key], once: set[Key], ours: Code, theirs: Code) -> dict[Key, Key]:
+    """The aligned pairs whose place is evidence: unique code, or the same place between two unique neighbours.
+
+    Where the regions have a different number of functions between those neighbours, the order says nothing.
+    """
+    out = {}
+    for module in {m for m, _ in aligned}:
+        a, b = ({k: i for i, k in enumerate(k for k in code if k[0] == module)} for code in (ours, theirs))
+        fixed = sorted((a[k], b[v]) for k, v in aligned.items() if k in once and k[0] == module)
+        fixed = [(-1, -1), *fixed, (len(a), len(b))]
+        for key, there in aligned.items():
+            if key[0] == module:
+                n = bisect_left(fixed, (a[key], b[there]))
+                (i, j), (after, behind) = fixed[n - 1], fixed[n]
+                if key in once or (after - i == behind - j and a[key] - i == b[there] - j):
+                    out[key] = there
+    return out
+
+
 def map_addresses(eur: Region, other: Region) -> tuple[dict[Key, Key], dict[Key, Key], dict[Key, Key]]:
     """(map, equal pairs, similar pairs). The map holds an address only when every vote agrees, one to one.
 
     Many small functions have the same code, so a pair is first trusted when its code occurs once in
-    each region. The others join when all they say agrees with the map so far; the map wins over the order.
+    each region. The others join when all they say agrees with the map so far: by what a relocation of
+    a trusted pair names, else by their place (in_place). Similar pairs do not vote, they can only
+    object: when some of them name a twin and none names that of the map, the address is refused.
     """
     ours, theirs = function_code(eur), function_code(other)
     aligned, similar = align_functions(ours, theirs)
     data, other_data = data_code(eur), data_code(other)
-    once = [Counter((k[0], c) for k, c in code.items()) for code in (ours, theirs)]
-    pairs = {k: v for k, v in aligned.items() if all(count[(k[0], ours[k])] == 1 for count in once)}
+    counts = [Counter((k[0], c) for k, c in code.items()) for code in (ours, theirs)]
+    once = {k for k in aligned if all(count[(k[0], ours[k])] == 1 for count in counts)}
     says = {}
 
-    def vote(chosen: dict[Key, Key]) -> dict[Key, Key]:
+    def heard(chosen: dict[Key, Key]) -> tuple[dict[Key, set[Key]], dict[Key, set[Key]]]:
+        """What these pairs say: all of it, and only what their relocations say."""
         votes: dict[Key, set[Key]] = defaultdict(set)
+        named: dict[Key, set[Key]] = defaultdict(set)
         for pair in chosen.items():
             if pair not in says:
                 says[pair] = parallel_targets(eur, other, *pair, (ours.get(pair[0]) or data[pair[0]])[0])
-            for x, y in says[pair]:
+            for i, (x, y) in enumerate(says[pair]):
                 votes[x].add(y)
+                if i:
+                    named[x].add(y)
+        return votes, named
+
+    def agreed(votes: dict[Key, set[Key]]) -> dict[Key, Key]:
         single = {x: next(iter(v)) for x, v in votes.items() if len(v) == 1}
         claims = Counter(single.values())
         return {x: y for x, y in single.items() if claims[y] == 1}
 
-    for _ in range(10):
-        mapping = vote(pairs)
-        back = {y: x for x, y in mapping.items()}
-        joined = {}
-        for key, code in (ours | data).items():
-            there = mapping.get(key) or aligned.get(key)
-            if there is None or (theirs.get(there) or other_data.get(there)) != code:
-                continue
-            said = parallel_targets(eur, other, key, there, code[0])
-            if all(mapping.get(x, y) == y and back.get(y, x) == x for x, y in said):
-                joined[key] = there
-        if joined == pairs:
-            break
-        pairs = joined
-    return mapping, pairs, similar
+    objections = heard(similar)[1]
+    refused: set[tuple[Key, Key]] = set()
+    while True:
+        sure = {k for k in once if (k, aligned[k]) not in refused}
+        placed = in_place(aligned, sure, ours, theirs)
+        pairs = {k: placed[k] for k in sure}
+        for _ in range(10):
+            votes, named = heard(pairs)
+            mapping, called = agreed(votes), agreed(named)
+            back = {y: x for x, y in mapping.items()}
+            joined = {}
+            for key, code in (ours | data).items():
+                there = called.get(key) or placed.get(key)
+                if there is None or (key, there) in refused or (theirs.get(there) or other_data.get(there)) != code:
+                    continue
+                said = parallel_targets(eur, other, key, there, code[0])
+                if all(mapping.get(x, y) == y and back.get(y, x) == x for x, y in said):
+                    joined[key] = there
+            if joined == pairs:
+                break
+            pairs = joined
+        wrong = {(x, y) for x, y in mapping.items() if x in objections and y not in objections[x]}
+        wrong |= {(k, aligned[k]) for k in sure if mapping.get(k, aligned[k]) != aligned[k]}
+        if wrong <= refused:
+            return mapping, pairs, similar
+        refused |= wrong
 
 
 @dataclass
@@ -266,10 +317,14 @@ class Names:
     other: Region
     map: dict[Key, Key]
     places: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
+    tails: dict[tuple[str, str], set[int]] = field(default_factory=lambda: defaultdict(set))
 
     def __post_init__(self) -> None:
         for (_module, address), (_there, place) in self.map.items():
             self.places[address].add(place)
+        for module, address in self.eur.symbol_at:
+            for digits in (5, 6):
+                self.tails[(module, f"{address:08x}"[-digits:])].add(address)
 
     def name(self, eur_name: str) -> str | None:
         """The region's name for an EUR symbol; None when there is no proven counterpart."""
@@ -284,13 +339,29 @@ class Names:
         found = self.places.get(address, set())
         return next(iter(found)) if len(found) == 1 else None
 
+    def short(self, m: re.Match, module: str) -> str | None:
+        """The region's form of an address written without its first digits; as it is if it is no EUR address."""
+        digits = m[1] or m[2]
+        if m[1]:
+            found = {int(digits, 16)}
+            ends = [(min(a), max(a)) for part in (module, "main") if (a := [a for p, a in self.eur.symbol_at if p == part])]
+            if not any(max(low, SECURE_AREA_END) <= a <= high for a in found for low, high in ends):
+                return m[0]
+        else:
+            found = set() if m[0].startswith("0x") else self.tails[(module, digits)] or self.tails[("main", digits)]
+            if not found:
+                return m[0]
+        there = self.address(next(iter(found)), module) if len(found) == 1 else None
+        return None if there is None else m[0].replace(digits, f"{there:08x}"[-len(digits):])
+
 
 # --------------------------------------------------------------------------- the text
 
 PIECES = re.compile(r"""(/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')""", re.S)
 PROCESS_NOTE = re.compile(
-    r"\b(?:briefs?[- ]?\d+|brief|campaign|unverified|swarm|waves?[- ]?\d+|cm-[a-z-]+|docs/research\S*"
-    r"|iteration-expected|recipe|drained|permuter|decomper|scaffolder|C-\d\d\w*|PR #\d+)\b", re.I)
+    r"\b(?:briefs?[- ]?\d+|brief|campaign|unverified|swarm|waves?[- ]?\d+|cm-[a-z][a-z0-9-]*|docs/research\S*"
+    r"|iteration-expected|recipe|drained|permuter|decomper|scaffolder|C-\d\d\w*|(?:PR|see|issue)[\s*]+#\d+"
+    r"|build/(?:eur|usa|jpn)\S*)\b", re.I)
 EXTERN = re.compile(r"^[ \t]*extern\b[^;{}]*;[ \t]*(?:(?:/\*[^\n]*?\*/|//[^\n]*)[ \t]*)?\n", re.M)
 SENTENCE = re.compile(r"(?<=[.;:!?])\s+(?=[A-Z`(])")
 
@@ -312,6 +383,9 @@ def translate_comment(comment: str, names: Names, module: str) -> str:
                 at = HAS_ADDRESS.search(w)
                 there = names.address(int(at[0], 16), f"ov{where[1]}" if where else module)
                 new = None if there is None else w[:at.start()] + f"{there:08x}" + w[at.end():]
+            elif short := SHORT_ADDRESS.search(w):
+                there = names.short(short, module)
+                new = None if there is None else w[:short.start()] + there + w[short.end():]
             else:
                 return w
             bad = bad or new is None

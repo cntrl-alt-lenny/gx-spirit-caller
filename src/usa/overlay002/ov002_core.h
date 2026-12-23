@@ -174,7 +174,7 @@ extern void func_ov002_021b90e4(int *dst, const int *src);       /* [shipped] *d
 extern int  data_ov002_022cd664[];   /* flag table, indexed by a small id [shipped 021ae320] */
 extern u16  data_ov002_022ce640[];   /* node fallback ring (mod 128) [shipped 0223dda4] */
 
-/* d016c / ce288 are per-player FIELD tables (declared char[] above).
+/* d008c / ce1a8 are per-player FIELD tables (declared char[] above).
  *
  * The `char[]` externs above are UNTOUCHED — 20 already-matched TUs
  * here `#include "ov002_core.h"` and cast-offset into `data_ov002_022d008c`
@@ -307,19 +307,19 @@ struct Ov002Ce288 {
 #define CE288 ((struct Ov002Ce288 *)data_ov002_022ce1a8)
 
 /* hub: gate on a flag table, then post a command (84 band callers). */
-extern void func_ov002_021ae320(int a, int b);                   /* [shipped] cd744[a]?ret:0229acd0(0x31,0,b,0) */
+extern void func_ov002_021ae320(int a, int b);                   /* [shipped] cd664[a]?ret:0229acd0(0x31,0,b,0) */
 
-/* d016c-state boolean query (no args). */
+/* d008c-state boolean query (no args). */
 extern int  func_ov002_0225930c(void);                           /* [shipped] */
 
-/* d016c-field → 021d46ac arg-pack wrapper. */
+/* d008c-field → 021d46ac arg-pack wrapper. */
 extern int  func_ov002_021e277c(int arg0);                       /* [shipped] → 021d46ac(packed,...) */
 
-/* game-state tickers (no args) — read ce288/d016c, may post via 021b1490. */
+/* game-state tickers (no args) — read ce1a8/d008c, may post via 021b1490. */
 extern void func_ov002_021e2b6c(void);                           /* [shipped] */
 extern void func_ov002_021e2a4c(void);                           /* [shipped] */
 
-/* node / VBits accessor: arr8[idx] for idx<5 else ce720 ring. */
+/* node / VBits accessor: arr8[idx] for idx<5 else ce640 ring. */
 extern u16  func_ov002_0223dda4(void *node, int idx);            /* [shipped] */
 
 /* event-send sink (id, arg, out-ptr, kind). */
@@ -355,7 +355,7 @@ extern int  func_ov002_021c1fa4(struct Ov002Self *self, int player, int idx, int
  *  - 021d46ac ARG-PACK FAMILY: `func_021d46ac((u16)((arg0?0x8000:0)|KIND),
  *    (u16)arg1, tag, 0)` tail-call. Members 021d864c/8770 (kind 41), 021df618
  *    (43, tag1), 021e269c (81).
- *  - flag-compare-vs-bitfield: `if (*(int*)(d016c+3308) == self->b0)` folds the
+ *  - flag-compare-vs-bitfield: `if (*(int*)(d008c+3308) == self->b0)` folds the
  *    bitfield `>>31` into the cmp (`cmp ip,r2,lsr#31`); inline return-0 matches
  *    when it's the FIRST/only such return (02206010/34); branches when a later
  *    return-0 is shared (02216440 — defer).
@@ -395,8 +395,8 @@ extern int  func_ov002_021c1fa4(struct Ov002Self *self, int player, int idx, int
  *    `(pack(41), (u16)arg1, (u16)arg2, 0)`; 021e19fc `(pack(51), 13, (u16)arg2,
  *    (u16)arg1)`.
  *  - per-player 0x868 stride + Ov002Slot.id (32-bit holder, lsl#19;lsr#19):
- *    0228dc98 `base = cf16c + (arg0&1)*0x868; ((Ov002Slot*)(base+arg1*20+48))->id`.
- *  - pass-through arg1 (02237870/02233f6c — the d016c value lands in r2 => r1
+ *    0228dc98 `base = cf08c + (arg0&1)*0x868; ((Ov002Slot*)(base+arg1*20+48))->id`.
+ *  - pass-through arg1 (02237870/02233f6c — the d008c value lands in r2 => r1
  *    live); a `>> 1` bit-test needs an UNSIGNED holder (else `asr` not `lsr`).
  *  - load-ORDER steers reg-alloc: declare the operand the orig loads FIRST first
  *    (0220cde8: `int b=…+2152; int a=…+0;` to match `ldr r2,[+2152]` first).
@@ -417,7 +417,7 @@ extern int  func_ov002_021c1fa4(struct Ov002Self *self, int player, int idx, int
  *    — forward it (02291f10: func_02291050(arg0, arg1) -> holder to r2, matches).
  *  - u16-HOLDER slot id: `struct { u16 id : 13; }` for an ldrh-loaded id (distinct
  *    from core.h's 32-bit Ov002Slot); asymmetric index `(unsigned)(x<<23)>>21`
- *    (0220a85c/aa20, kind-8 guard + d0250 table + tail-call).
+ *    (0220a85c/aa20, kind-8 guard + d0170 table + tail-call).
  *  - DUAL-BITFIELD holder `struct { u16 b0:1; u16 :11; u16 f12:2; }` reads the u16
  *    once and extracts bit0 + a high field (02291f10/0220afa4).
  *  - value-map `r = 0; if (v <= N) r = 1; return r;` (pre-zeroed) emits `movls`

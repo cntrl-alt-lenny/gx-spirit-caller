@@ -1,4 +1,4 @@
-/* func_0209bfac: StyleA guard-then-tail -> if c0cc() return it; else tail 93bfc(). */
+/* func_0209bfac: StyleA guard-then-tail -> if c0cc() return it; else tail 93b08(). */
 extern int func_0209bfd8(void);
 extern int func_02093b08(void);
 int func_0209bfac(void) {

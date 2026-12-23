@@ -1,5 +1,5 @@
 /* func_ov002_02233114: dispatch on CE288.f_5a8: 0x7f sums three
- * d0e6c halfwords *100 and forwards to func_ov002_021df728; 0x80
+ * d0d8c halfwords *100 and forwards to func_ov002_021df728; 0x80
  * extracts a 5-bit field from self+2 and forwards to
  * func_ov002_0226b184, returning 0x7f; anything else returns 0. */
 #include "ov002_core.h"

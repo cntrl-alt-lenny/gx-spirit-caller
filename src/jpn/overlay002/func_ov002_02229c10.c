@@ -1,7 +1,7 @@
-/* func_ov002_02229c10: if the cf17c per-player slot is nonzero, notify
- * (0x21e2818/0x21d87dc), then dispatch on whether func_0202df24 accepts
- * the cf16c row's low-13-bit field + field_08, calling either
- * 0x21d8288 (accept) or 0x21e13f4 (reject).
+/* func_ov002_02229c10: if the cf09c per-player slot is nonzero, notify
+ * (0x21e2728/0x21d86ec), then dispatch on whether func_0202df24 accepts
+ * the cf08c row's low-13-bit field + field_08, calling either
+ * 0x21d8198 (accept) or 0x21e1304 (reject).
  *
  * Every *array-indexing* use of the extracted bit additionally re-masks with `& 1` on top of the
  * shift-pair (matches target's extra `and` before each `mla`/`mul`); plain call-argument uses of the

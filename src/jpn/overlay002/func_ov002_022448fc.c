@@ -1,5 +1,5 @@
 /* func_ov002_022448fc: per-player table lookup guard; if the entry is
- * zero, re-derive the two cd3f4 fields fresh (may have been mutated by
+ * zero, re-derive the two cd314 fields fresh (may have been mutated by
  * the intervening calls) and fire two more sinks. Always returns 1. */
 extern char data_ov002_022cd314[];
 extern char data_ov002_022cf0c4[];

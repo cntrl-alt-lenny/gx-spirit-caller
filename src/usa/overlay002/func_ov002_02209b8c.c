@@ -1,6 +1,6 @@
 /* func_ov002_02209b8c: optional arg1 vs self->f0 guard, then if f6_11==0x12
- * and (cd3f4[1]==bit0 && cd3f4[2]==0), guard
- * func_ov002_021b34bc(cd3f4[1],0x1318)==0 -> 2. Final: self->f2's 2-bit
+ * and (cd314[1]==bit0 && cd314[2]==0), guard
+ * func_ov002_021b34bc(cd314[1],0x1318)==0 -> 2. Final: self->f2's 2-bit
  * field at bits12-13 ==0. */
 typedef unsigned short u16;
 struct S02209c7cF2 { u16 bit0 : 1; u16 pad1_5 : 5; u16 f6_11 : 6; u16 f12_13 : 2; u16 pad14 : 2; };

@@ -2,8 +2,6 @@
  * in the state singleton returned by `GetSystemWork` (a `data_02104e78`
  * backed global, shared by 189 callers across main).
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_5.s):
- *
  *     stmdb sp!, {r3, lr}
  *     bl    GetSystemWork
  *     ldr   r0, [r0, #0x814]

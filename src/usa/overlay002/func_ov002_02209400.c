@@ -5,7 +5,7 @@
  *  - field_14 must be nonzero.
  *  - func_ov002_021c8860(data_ov002_022cd314.f0, .f1c) must == 0x12.
  *  - func_ov002_021ff2cc(p, q) must be nonzero.
- *  - cf17c[bit0] must be nonzero.
+ *  - cf09c[bit0] must be nonzero.
  *  - return func_ov002_021ff1c8(p, 1-bit0) != 0.
  */
 

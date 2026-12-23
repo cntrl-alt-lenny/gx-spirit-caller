@@ -1,7 +1,7 @@
 /* func_ov002_02203bc4: gate chain -- D016C.f_cec-derived row selector
  * must match self's kind field AND self->b0, the row's +8 field must
  * be nonzero, self's [0x14,0x16) halfwords must satisfy a<b, then
- * forward to func_ov002_021c1d64 with cd3f4's f_0/f_1c. */
+ * forward to func_ov002_021c1d64 with cd314's f_0/f_1c. */
 #include "ov002_core.h"
 
 extern char data_ov002_022cd340[];

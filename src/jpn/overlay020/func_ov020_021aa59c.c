@@ -4,8 +4,8 @@
  * 3-bit region selector.
  *
  *     ldr r2,=adfbc; ldr r1,[r2,r1,lsl#2]; bl func_020a6a08   ; (a0, path[idx])
- *     ldr r1,=ae03c; mov r0,r4; bl func_020a6934              ; p = (a0, suffix)
- *     ldr r1,=02104e6c; ldr r2,=addc0; ldr r1,[r1,#4]; lsl#1d; lsr#1d
+ *     ldr r1,=adf5c; mov r0,r4; bl func_020a6934              ; p = (a0, suffix)
+ *     ldr r1,=02104e6c; ldr r2,=adce0; ldr r1,[r1,#4]; lsl#1d; lsr#1d
  *     ldrsb r1,[r2,r1]; strb r1,[r0,#0]                       ; *p = lang[region]
  */
 

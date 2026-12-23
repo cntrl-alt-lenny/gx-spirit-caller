@@ -9,9 +9,8 @@
  *     str r1, [r0, #0x98]
  *     bx  lr
  *
- * Using the `(val << N) >> M` shift idiom (not `(val & mask) << shift`)
- * mirrors the baserom's barrel-shifter form. See ov011_021d2188 PR
- * #126 for the tst-vs-shift codegen note.
+ * Using the `(val << N) >> M` shift idiom (not `(val & mask) << shift`) mirrors the baserom's barrel-
+ * shifter form.
  */
 
 void func_ov000_021acd34(void *p, unsigned val) {

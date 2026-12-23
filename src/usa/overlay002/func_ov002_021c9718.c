@@ -1,7 +1,7 @@
 /* func_ov002_021c9718: kind dispatcher. kind in [11,15] -> 0. Otherwise if
- * (kind+extra) <= 10, read a u16 from the per-player cf1a2 table at
- * (kind+extra)*0x14. Else pick between cd4b8/cd4cc based on whether
- * (player, kind) match the cd3f4 globals, and read u16 field +6. */
+ * (kind+extra) <= 10, read a u16 from the per-player cf0c2 table at
+ * (kind+extra)*0x14. Else pick between cd3d8/cd3ec based on whether
+ * (player, kind) match the cd314 globals, and read u16 field +6. */
 extern int data_ov002_022cd314[];
 extern unsigned short data_ov002_022cd3d8[];
 extern unsigned short data_ov002_022cd3ec[];

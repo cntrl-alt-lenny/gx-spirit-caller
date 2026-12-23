@@ -3,8 +3,6 @@
  * dispatches to a worker through a global state slot, and releases
  * the lock on return.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_*.s):
- *
  * 16 ARM instructions + 1 pool word, 0x44 bytes.
  *
  * Control flow:

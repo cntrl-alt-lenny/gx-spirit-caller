@@ -863,7 +863,7 @@ extern int func_ov004_021feac4(int which);
 extern void func_ov004_021feae8(void);
 extern void func_ov004_021feafc(void);
 extern void func_ov004_021feb7c(UiCanvas *canvas, int x, int y, UiSprite *sprite, int priority);
-/* fee74 forwards r1 to the window's callback */
+/* fec14 forwards r1 to the window's callback */
 extern void func_ov004_021fec14(UiCanvas *canvas, int color);
 extern void func_ov004_021fec64(UiCanvas *canvas, int x, int y, int color, int flags,
                                  const u16 *text, int align);

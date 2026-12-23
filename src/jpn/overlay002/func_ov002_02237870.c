@@ -1,4 +1,4 @@
-/* func_ov002_02237870: 0 while paused (d016c+208 bit0) or arg0 has no timer
+/* func_ov002_02237870: 0 while paused (d008c+208 bit0) or arg0 has no timer
  * (u16 +12); else delegate to func_ov002_02211a74 (arg1 passed through). */
 #include "ov002_core.h"
 extern int func_ov002_02211a74(void *a, int b);
