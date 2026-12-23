@@ -11,11 +11,15 @@ Run locally:
 
 from __future__ import annotations
 
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
@@ -1998,6 +2002,95 @@ class TestNamedExternAndPlaceholderClassification(unittest.TestCase):
         assert is_placeholder_function_name("func_02006bf0")
         assert is_placeholder_function_name("func_ov002_022afea8")
         assert not is_placeholder_function_name("Task_Invoke")
+
+
+class TestDelinksEntrySections(unittest.TestCase):
+    """A file with several functions, or its own data, needs every range."""
+
+    EUR = {0x02000020: 0x18, 0x02000038: 0x20}
+    TARGET = {0x02000010: 0x18, 0x02000028: 0x20}
+    SECTIONS = [(".text", 0x02000020, 0x02000058), (".bss", 0x02000200, 0x02000208)]
+
+    @staticmethod
+    def _funcs(table):
+        return [
+            SimpleNamespace(name=f"func_{addr:08x}", addr=addr, size=size)
+            for addr, size in table.items()
+        ]
+
+    @staticmethod
+    def _resolution(kind, addr, target_name, **extra):
+        return Resolution(
+            SymbolRef(f"{kind}_{addr:08x}", kind, "main", addr),
+            target_name, "HIGH", "", **extra,
+        )
+
+    def _map(self, *, target=None, data=None, target_data=None):
+        return port_to_region.compute_target_sections(
+            self.SECTIONS, "main", self._funcs(self.EUR),
+            self._funcs(target or self.TARGET),
+            {0x020001F0: "data_020001f0"} if target_data is None else target_data,
+            [
+                self._resolution("func", old, f"func_{new:08x}")
+                for old, new in zip(self.EUR, target or self.TARGET)
+            ] + [data or self._resolution("data", 0x02000200, "data_020001f0")],
+        )
+
+    def test_every_range_is_emitted(self):
+        entry = port_to_region.compute_delinks_entry(
+            port_to_region.SRC_DIR / "usa/main/func_02000010.c", self._map())
+        self.assertEqual(
+            entry,
+            "src/usa/main/func_02000010.c:\n"
+            "    complete\n"
+            "    .text start:0x02000010 end:0x02000048\n"
+            "    .bss start:0x020001f0 end:0x020001f8\n",
+        )
+
+    def test_symbol_not_yet_named_in_the_target(self):
+        data = self._resolution(
+            "data", 0x02000200, "data_020001f0",
+            new_symbols_txt_line="data_020001f0 kind:bss addr:0x020001f0",
+        )
+        self.assertEqual(
+            self._map(data=data, target_data={})[1],
+            (".bss", 0x020001F0, 0x020001F8),
+        )
+
+    def test_functions_not_adjacent_in_the_target_are_refused(self):
+        with self.assertRaisesRegex(
+                port_to_region.SectionRangeError, "does not directly follow"):
+            self._map(target={0x02000010: 0x18, 0x02000040: 0x20})
+
+    def test_unresolved_data_range_is_refused(self):
+        with self.assertRaisesRegex(
+                port_to_region.SectionRangeError, r"\.bss 0x02000200"):
+            self._map(data=self._resolution("data", 0x02000200, None))
+
+    def _run_main(self):
+        source = port_to_region.SRC_DIR / "main/func_02023f7c.c"
+        out = io.StringIO()
+        with patch.object(sys, "argv", [
+            "port_to_region.py", str(source), "--target", "usa", "--dry-run",
+        ]), redirect_stdout(out), redirect_stderr(io.StringIO()):
+            code = port_to_region.main()
+        return code, out.getvalue()
+
+    def test_real_multi_function_source(self):
+        code, out = self._run_main()
+        self.assertEqual(code, 0)
+        self.assertIn(".text start:0x02023f28 end:0x0202404c", out)
+        self.assertIn(".bss start:0x0219a804 end:0x0219a80c", out)
+
+    def test_unmappable_unit_is_refused_with_a_message(self):
+        with patch.object(
+            port_to_region, "compute_target_sections",
+            side_effect=port_to_region.SectionRangeError("no twin"),
+        ):
+            code, out = self._run_main()
+        self.assertEqual(code, 4)
+        self.assertIn("REFUSED", out)
+        self.assertIn("no twin", out)
 
 
 if __name__ == "__main__":

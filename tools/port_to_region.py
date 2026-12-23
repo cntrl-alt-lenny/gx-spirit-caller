@@ -95,7 +95,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cross_region_aliases import load_blocklist  # noqa: E402
-from progress import _strip_c_comments_and_literals  # noqa: E402
+from progress import _strip_c_comments_and_literals, parse_delinks_file  # noqa: E402
 from routing_suffixes import ROUTING_SUFFIXES, split_routing_suffix  # noqa: E402, F401
 
 
@@ -1303,24 +1303,99 @@ def compute_output_path(
     return SRC_DIR / target_region / src_subdir / new_filename
 
 
+class SectionRangeError(ValueError):
+    """A section range of the EUR unit has no provable target range."""
+
+
+def eur_unit_sections(source: Path, module: str) -> list[tuple[str, int, int]]:
+    """The (section, start, end) ranges EUR's delinks.txt gives `source`.
+    Empty when the source has no entry there."""
+    delinks = (ROOT / symbols_txt_path_for("eur", module)).with_name("delinks.txt")
+    if not delinks.is_file():
+        return []
+    rel = source.resolve().relative_to(ROOT.resolve()).as_posix()
+    _module_sections, tus = parse_delinks_file(delinks)
+    for tu in tus:
+        if tu["source"] == rel:
+            return list(tu["sections"])
+    return []
+
+
+def compute_target_sections(
+    eur_sections: list[tuple[str, int, int]],
+    module: str,
+    eur_funcs: list,
+    target_funcs: list,
+    target_data: dict[int, str],
+    resolutions: list[Resolution],
+) -> list[tuple[str, int, int]]:
+    """Map every section range of an EUR unit to the target region.
+
+    A `.text` range is mapped through each function it holds, which must be
+    adjacent and in the same order in the target. Any other range is mapped
+    through the symbol at its start and keeps its size, because the C that
+    defines the object is the same. Raises SectionRangeError rather than
+    leaving a range out.
+    """
+    resolved = {
+        (r.eur_ref.kind, r.eur_ref.addr): r
+        for r in resolutions
+        if r.eur_ref.module == module and r.target_name is not None
+    }
+    funcs_by_name = {f.name: f for f in target_funcs}
+    data_by_name = {name: addr for addr, name in target_data.items()}
+    out: list[tuple[str, int, int]] = []
+    for section, start, end in eur_sections:
+        where = f"{section} 0x{start:08x}-0x{end:08x}"
+        if section == ".text":
+            inside = sorted(
+                (f for f in eur_funcs if start <= f.addr < end),
+                key=lambda f: f.addr,
+            )
+            if not inside:
+                raise SectionRangeError(f"{where}: no EUR function in the range")
+            twins = []
+            for func in inside:
+                r = resolved.get(("func", func.addr))
+                twin = funcs_by_name.get(r.target_name) if r else None
+                if twin is None:
+                    raise SectionRangeError(
+                        f"{where}: {func.name} has no target function")
+                if twins and twins[-1].addr + twins[-1].size != twin.addr:
+                    raise SectionRangeError(
+                        f"{where}: {twin.name} does not directly follow "
+                        f"{twins[-1].name} in the target")
+                twins.append(twin)
+            out.append((section, twins[0].addr, twins[-1].addr + twins[-1].size))
+            continue
+        r = resolved.get(("data", start))
+        target_start = data_by_name.get(r.target_name) if r else None
+        if target_start is None and r and r.new_symbols_txt_line:
+            target_start = int(r.new_symbols_txt_line.rsplit("addr:", 1)[1], 16)
+        if target_start is None:
+            raise SectionRangeError(
+                f"{where}: the symbol at its start has no target address")
+        out.append((section, target_start, target_start + end - start))
+    return out
+
+
 def compute_delinks_entry(
     target_path: Path,
-    target_func,
+    sections: list[tuple[str, int, int]],
 ) -> str:
-    """Emit the delinks.txt entry the decomper adds.
+    """Emit the delinks.txt entry the decomper adds, with every range.
 
     Format (matches existing config/eur/...delinks.txt convention):
 
         src/<region>/<module>/<func>.c:
             complete
             .text start:0x<addr> end:0x<addr+size>
+            .bss start:0x<addr> end:0x<addr+size>
     """
     rel = target_path.relative_to(ROOT)
-    return (
-        f"{rel}:\n"
-        f"    complete\n"
-        f"    .text start:0x{target_func.addr:08x} "
-        f"end:0x{target_func.addr + target_func.size:08x}\n"
+    return f"{rel.as_posix()}:\n    complete\n" + "".join(
+        f"    {name} start:0x{start:08x} end:0x{end:08x}\n"
+        for name, start, end in sections
     )
 
 
@@ -1843,7 +1918,40 @@ def main() -> int:
                 target_func = f
                 break
     if target_func is not None:
-        delinks_entry = compute_delinks_entry(out_path, target_func)
+        # A unit with one `.text` range and one function keeps the direct
+        # route; anything else needs every range mapped, or a refusal.
+        sections = [
+            (".text", target_func.addr, target_func.addr + target_func.size)
+        ]
+        eur_sections = eur_unit_sections(args.source, main_func_ref.module)
+        eur_funcs = eur.get(main_func_ref.module, [])
+        n_funcs = sum(
+            1 for f in eur_funcs for name, start, end in eur_sections
+            if name == ".text" and start <= f.addr < end
+        )
+        if len(eur_sections) > 1 or n_funcs > 1:
+            try:
+                sections = compute_target_sections(
+                    eur_sections, main_func_ref.module, eur_funcs,
+                    target.get(main_func_ref.module, []),
+                    target_data.get(main_func_ref.module, {}), resolutions,
+                )
+            except SectionRangeError as exc:
+                reason = (f"{args.source.name} holds {n_funcs} function(s) in "
+                          f"{len(eur_sections)} section range(s) and one of "
+                          f"them can't be mapped: {exc}")
+                if args.json:
+                    print(json.dumps({
+                        "status": "refused",
+                        "reason": reason,
+                        "resolutions": [
+                            _resolution_to_dict(r) for r in resolutions],
+                    }, indent=2))
+                else:
+                    print(f"REFUSED — {reason}. Write this unit's delinks "
+                          f"entry by hand.")
+                return 4
+        delinks_entry = compute_delinks_entry(out_path, sections)
     else:
         delinks_entry = (f"# (delinks entry unavailable — target func "
                          f"{main_func_resolution.target_name} not found)\n")
