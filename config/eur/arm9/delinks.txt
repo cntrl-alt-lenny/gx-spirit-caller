@@ -610,7 +610,7 @@ src/main/func_02002538.s:
     complete
     .text start:0x02002538 end:0x020028b8
 
-src/main/func_020028b8.s:
+src/main/func_020028b8.c:
     complete
     .text start:0x020028b8 end:0x02002c3c
 
