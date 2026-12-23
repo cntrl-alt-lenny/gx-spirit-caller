@@ -22137,3 +22137,41 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e61d4	ov004	120	default	factory	parked	0	unknown	UNCLASSIFIED:unknown	factory-1223-A2	
 0x021f1e6c	ov004	120	legacy_sp3	factory	shipped	100	n/a		factory-1223-A2	
 0x021f6d68	ov004	120	legacy_sp3	factory	shipped	100	n/a		factory-1223-A2	
+0x021e87ac	ov004	492	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021e69a8	ov004	496	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021f24d0	ov004	536	default	factory	parked	5.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A3	
+0x021f24d0	ov004	536	legacy	factory	parked	61.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A3	
+0x021f24d0	ov004	536	legacy_sp3	factory	parked	93.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A3	
+0x021ed1a4	ov004	548	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021ed868	ov004	644	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021e4b78	ov004	684	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021e4b78	ov004	684	default	factory	parked	2.3	unknown	UNCLASSIFIED:unknown	factory-1223-A3	
+0x021ed5a8	ov004	704	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021f17ec	ov004	788	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021ef38c	ov004	836	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021e7300	ov004	908	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021fd57c	ov004	1052	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021fc1d4	ov004	216	default	factory	parked	3.7	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
+0x021fc1d4	ov004	216	legacy	factory	parked	49.1	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
+0x021fc1d4	ov004	216	legacy_sp3	factory	parked	87	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
+0x021fe6d4	ov004	212	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021e3834	ov004	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021ee628	ov004	216	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021e4a10	ov004	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021f8e70	ov004	216	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021ecd50	ov004	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021f9020	ov004	216	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021ff340	ov004	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021ff0b4	ov004	216	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021f7350	ov004	224	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021e4934	ov004	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021fec44	ov004	224	default	factory	parked	0	unknown	UNCLASSIFIED:unknown	factory-1223-A3	
+0x021fec44	ov004	224	legacy	factory	parked	38.6	unknown	UNCLASSIFIED:unknown	factory-1223-A3	
+0x021fec44	ov004	224	legacy_sp3	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1223-A3	
+0x021e642c	ov004	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021f3d7c	ov004	228	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021fc054	ov004	220	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021fc054	ov004	220	default	factory	parked	89.1	unknown	UNCLASSIFIED:unknown	factory-1223-A3	
+0x021f7e28	ov004	228	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021e4154	ov004	224	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
+0x021f94b0	ov004	228	legacy_sp3	factory	shipped	100	n/a		factory-1223-A3	
