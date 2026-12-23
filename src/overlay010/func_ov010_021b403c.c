@@ -50,7 +50,6 @@ typedef struct { int offset, size; char text[1]; } Record;
 
 extern int data_0210249c;
 extern int data_020c3f54;
-extern u32 data_021067d4[8];    /* data_02104f4c.open1 */
 extern char *data_ov010_021b8bb4[3];
 extern char data_ov010_021b8c14[];
 extern signed char data_ov010_021b8900[];
@@ -266,7 +265,7 @@ char *func_ov010_021b476c(int key, int *colour, int *icon) {
     if (kind != 0) text = s->titles + data_ov010_021b91c0[kind - 0x28a];
     else text = s->labels + s->labelOffset[index];
     if (colour != 0) {
-        int open = isOpen(data_021067d4, key);
+        int open = isOpen(data_02104f4c.open1, key);
         if (open == 0) *colour = 2;
         else *colour = 0x3fff;
     }
@@ -794,7 +793,7 @@ int func_ov010_021b5d88(void) {
             int key = func_ov005_021ac9d0(s->list, s->cursor.index);
             int parent = func_ov005_021ab318(s->layout, key);
             s->savedPosition = func_ov010_021b238c(s->scroll);
-            data_021067d4[key >> 5] |= 1U << (key & 31);
+            data_02104f4c.open1[key >> 5] |= 1U << (key & 31);
             while (parent != 0) {
                 int entry;
                 closed = 0;
