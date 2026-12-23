@@ -22,7 +22,7 @@ extern int func_ov002_0228c864(int arg0, u32 mask, int (*callback)(int,int));
 extern int func_ov002_0228cb48(int a, u32 mask);
 extern int func_ov002_0228dbe4(int player, int idx);
 extern int func_ov002_0228de58(void *self, int arg1);
-extern void func_ov002_0228db8c(void *p);
+extern int func_ov002_0228db8c(int player, int idx);
 extern int func_ov002_0228dc90(int arg0, int arg1);
 void func_ov002_0228fa1c(int player, int card, Filter cb)
 {
@@ -188,7 +188,7 @@ void func_ov002_0228fa1c(int player, int card, Filter cb)
     case 0x1929:
     case 0x1abb:
     case 0x1af7:
-        slot = func_ov002_0228c864(player, mask, (int (*)(int,int))func_ov002_0228db8c);
+        slot = func_ov002_0228c864(player, mask, func_ov002_0228db8c);
         if (slot >= 0) { func_ov002_02259774(player, slot, 0, 11); return; }
         break;
     case 0x1768:

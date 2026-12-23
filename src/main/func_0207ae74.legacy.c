@@ -12,7 +12,7 @@ typedef struct {
 } func_0207ae74_t;
 
 extern void *data_021a088c;
-extern void func_0207af28(void);
+extern int func_0207af28(void);
 extern void func_0207b038(int arg);
 
 void func_0207ae74(func_0207ae74_t *self) {

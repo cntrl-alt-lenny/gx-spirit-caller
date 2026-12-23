@@ -10,7 +10,7 @@ extern int func_0202e2c8(int unused0);
 extern int func_ov002_021baca8(int a0,int a1,int a2);
 extern void func_ov002_021d479c(u16 a0,u16 a1,u16 a2,u16 a3);
 extern void func_ov002_021df62c(int arg0,int arg1,int idx);
-extern void func_ov002_021e276c(void *self,int a,int b,int c);
+extern void func_ov002_021e276c(int player,int a,int b,int c);
 extern void func_ov002_021e2d94(int a,int b,int c,int d);
 extern int func_ov002_021e30b4(int a,int b,int c);
 extern void func_ov002_02244fe4(int a,u32 b);

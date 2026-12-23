@@ -25,3 +25,9 @@ before this field was added may omit the trailing field entirely; readers
 interpret that missing value as blank. No historical attempt count is inferred.
 tools/validate_attempts.py accepts blank or a non-negative integer and rejects
 other values.
+
+merged-functions.tsv lists the pieces of functions whose symbol boundary was
+wrong and has been corrected: the address and size each piece had, and the
+function it belongs to now. Parked rows written before the correction keep their
+old size, and the validator accepts it only for a listed piece that lies inside
+that function. New rows use the corrected size.

@@ -10,11 +10,10 @@ extern void func_ov002_02253458(int player, int kind, int index);
 void func_ov002_0224dafc(int player) {
     unsigned int i = 0;
     if (i < data_ov002_022cf17c[player & 1].count) {
-        int kind = 0xd;
         do {
             int id = data_ov002_022cf16c[player & 1].cards[i].id;
             if (func_0202e234(id) && !func_0203058c(id))
-                func_ov002_02253458(player, kind, i);
+                func_ov002_02253458(player, 0xd, i);
         } while (++i < data_ov002_022cf16c[player & 1].count);
     }
 }

@@ -92,6 +92,39 @@ class TestValidateAttemptsSynthetic(unittest.TestCase):
         wrong_size = _audit(_row(text_size="28"))
         assert wrong_size.text_size_mismatches
 
+    def test_parked_rows_keep_the_size_of_a_listed_merged_piece(self) -> None:
+        sizes = {("main", "0x02000010"): 24}
+
+        def audit(row: dict, merged: set) -> validate_attempts.Audit:
+            return validate_attempts.audit_rows(
+                [row], modules={"main"}, sizes=sizes, merged=merged
+            )
+
+        head = _row(text_size="20")
+        tail = _row(addr="0x02000024", text_size="4")
+        merged = {("main", "0x02000010", 20), ("main", "0x02000024", 4)}
+        for row in (head, tail):
+            assert audit(row, set()).text_size_mismatches
+            assert not audit(row, merged).text_size_mismatches
+        assert audit(_row(text_size="16"), merged).text_size_mismatches
+        shipped = _row(text_size="20", result="shipped", match_pct="100", park_class="")
+        assert audit(shipped, merged).text_size_mismatches
+
+    def test_merged_piece_must_lie_inside_its_function(self) -> None:
+        sizes = {("main", "0x02000010"): 24}
+        header = "module\taddr\ttext_size\tmerged_into\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            assert validate_attempts._merged_pieces(root, sizes) == set()
+            table = root / validate_attempts.MERGED
+            table.parent.mkdir(parents=True)
+            table.write_text(header + "main\t0x02000024\t4\t0x02000010\n", encoding="utf-8")
+            assert validate_attempts._merged_pieces(root, sizes) == {("main", "0x02000024", 4)}
+            for bad in ("0x02000028\t4", "0x0200000c\t4", "0x02000010\t24"):
+                table.write_text(header + f"main\t{bad}\t0x02000010\n", encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    validate_attempts._merged_pieces(root, sizes)
+
     def test_unit_with_several_functions_gives_each_its_own_size(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             arm9 = Path(tmp) / "config/eur/arm9"

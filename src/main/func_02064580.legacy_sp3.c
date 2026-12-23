@@ -8,8 +8,8 @@ typedef struct Obj {
 } Obj;
 
 extern int func_0206205c(int a0, int a1);
-/* definition takes unused extra parameters; only self is passed here */
-extern void func_02064790();
+/* the definition takes unused extra parameters; only self is passed here */
+extern void func_02064790(Obj *self);
 
 int func_02064580(Obj **a, int *b) {
     Obj *obj = *a;

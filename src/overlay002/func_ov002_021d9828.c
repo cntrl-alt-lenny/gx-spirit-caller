@@ -5,7 +5,7 @@ struct Rec {u32 id:13,side:1,b14:7,disabled:1,pos:8,rest:2;};
 struct S021b4354 {struct Rec rec;u16 f4,f6,f8,head;int fc;u32 flags;};
 struct Ov002Node0650 {u16 id,kind,value,next;};
 union Event {u32 raw;struct {u32 id:9,side:1,index:4,f14:1,f15:1,f16:1,f17:1,other:1,kind:4,f23:1,rest:8;} b;};
-struct Player { char pad[48]; struct S021b4354 cards[12]; struct Rec pile[190]; struct Rec grave[276]; };
+struct Player { char pad[48]; struct S021b4354 cards[12]; struct Rec hand[80]; struct Rec deck[110]; struct Rec grave[276]; };
 struct Field { u32 value; char pad[16]; };
 struct Row { struct Field cells[12]; char pad[1912]; };
 struct Count { int count; char pad[2148]; };
@@ -33,8 +33,7 @@ typedef void Context;
 extern int func_ov002_021d9778(Link *, Context *);
 extern void func_ov002_021df62c(int,int,int);
 extern int func_ov002_021df938(int,int,int,int);
-/* The callee uses its first argument as the integer player selector. */
-extern void func_ov002_021e276c(void *,int,int,int);
+extern void func_ov002_021e276c(int,int,int,int);
 extern void func_ov002_021e2d94(int,int,int,int);
 extern int func_ov002_021e30b4(int,int,int);
 extern void func_ov002_02253928(int,int),func_ov002_02253af8(int,int),func_ov002_02253b6c(int);
@@ -283,13 +282,13 @@ break;
    if(rec->id==0x18ec && !rec->disabled) func_ov002_021e30b4(PACK(side,type,14,0x18ec,0x400000),TOKEN(rec),event.raw);
   }
   for(slot6=data_ov002_022cf178[side&1].count-1;slot6>=0;slot6--) {
-   rec=&data_ov002_022cf16c[side&1].pile[slot6];
+   rec=&data_ov002_022cf16c[side&1].hand[slot6];
    if(rec->id==0x18ec) func_ov002_021e30b4(PACK(side,type,16,0x18ec,0x400000),TOKEN(rec),event.raw);
   }
  }
  if(f16 && kind && ((self->flags>>25)&1) && func_ov002_021b3e28(side,11,0x197d)==1) {
   for(int slot8=data_ov002_022cf178[side&1].count-1;slot8>=0;slot8--) {
-   rec=&data_ov002_022cf16c[side&1].pile[slot8];
+   rec=&data_ov002_022cf16c[side&1].hand[slot8];
    if(rec->id==0x197d) func_ov002_021e30b4(PACK(side,type,16,0x197d,0x400000),TOKEN(rec),event.raw);
   }
  }
@@ -338,7 +337,9 @@ break;
   if(f15 && attr==17 && func_ov002_021bb90c(side,0x1782)) {
    for(j=5;j<=10;j++) if(func_ov002_021baca8(side,j,0x1843)) {
     func_ov002_021d59cc(side,j,0x1843,2,0);
-    
+
+    /* rec walks the player in 20-byte card steps, so rec+0x38 is cards[i].f8 (face up).
+     * Indexing cards[i] or walking a card pointer gives different code. */
     rec = (struct Rec *)&data_ov002_022cf16c[side&1];
     for(i=0;i<=4;rec=(struct Rec *)((char *)rec+20),i++) if(func_ov002_021b9ecc(side,i)==0x1782 && HALF((char *)rec,0x38) && !(WORD(data_ov002_022d016c,0xd4)&(1<<(i+(side<<4))))) func_ov002_021d59cc(side,i,(u16)((u8)side|((u8)j<<8)),8,0);
    }

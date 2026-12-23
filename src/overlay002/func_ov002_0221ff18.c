@@ -6,7 +6,7 @@ extern char data_ov002_022cf16c[];
 extern int func_ov002_021c8470(int a, int b);
 extern int func_ov002_021c84a8(int a, int b);
 extern int func_ov002_021de408(int a, int b);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern int func_ov002_0223df38(struct Card *self, int i, int *out);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 int func_ov002_0221ff18(struct Card *self) {
@@ -15,7 +15,7 @@ int func_ov002_0221ff18(struct Card *self) {
  struct Row *row;
  char *base;
  int bit, other;
- if (self->kind != 0x23) func_ov002_021e276c((void *)self->side, self->id, 1, 0);
+ if (self->kind != 0x23) func_ov002_021e276c(self->side, self->id, 1, 0);
  if (func_ov002_0223df38(self, 0, &packed)) {
   side = (unsigned char)packed;
   slot = (unsigned char)((u16)packed >> 8);
