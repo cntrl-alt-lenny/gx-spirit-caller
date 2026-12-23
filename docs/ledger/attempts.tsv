@@ -21337,3 +21337,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b534c	ov010	1356	default	factory	shipped	100	n/a		factory-1223-OV10	
 0x021b5898	ov010	932	default	factory	shipped	100	n/a		factory-1223-OV10	
 0x021b4320	ov010	856	default	factory	shipped	100	n/a		factory-1223-OV10	
+0x02275c28	ov002	660	default	factory	shipped	100	n/a		factory-1223-proven	
