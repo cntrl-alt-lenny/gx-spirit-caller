@@ -7,7 +7,7 @@ typedef struct {
     u16 kind : 6;
 } SelfExt022034f0;
 
-extern int func_ov002_021bb90c(int flag, int cmd);
+extern int func_ov002_021bb90c(int player, int id);
 
 int func_ov002_022034f0(SelfExt022034f0 *self) {
     if (self->kind == 0x23)

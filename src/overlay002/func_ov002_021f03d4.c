@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
 extern int func_ov002_021b90a8(int player, int idx);
-extern int func_ov002_021c84e0(int player, int idx);
+extern int func_ov002_021c84e0(int player, int slot);
 
 int func_ov002_021f03d4(int unused0, int player, int idx) {
     struct Ov002Slot *slot;

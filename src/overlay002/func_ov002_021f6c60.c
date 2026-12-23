@@ -20,8 +20,7 @@ extern void func_ov002_021afffc(s32 id);
 extern int func_ov002_021b3ecc(int arg0,int arg1,int arg2);
 extern int func_ov002_021bbf50(int arg0);
 extern int func_ov002_021c325c(int self);
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern void func_ov002_021d8128(int arg0,void *arg1,int arg2);
 extern int func_ov002_021de64c(int a,int b,int c,int unused3);
 extern int func_ov002_021f6940(struct Ov002Self *self,int player,int idx);

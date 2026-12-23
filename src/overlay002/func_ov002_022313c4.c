@@ -10,7 +10,7 @@ extern int func_ov002_021de4b0(int arg0, int arg1, int arg2);
 /* Original calls supply fewer arguments than the definitions' unused slots. */
 extern void func_ov002_021e2b3c();
 extern void func_ov002_021e2c5c();
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021e961c(void *self, int player, int idx);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);

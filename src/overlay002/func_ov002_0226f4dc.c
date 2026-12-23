@@ -11,8 +11,7 @@ extern int func_0202e234(int x);
 extern s32 func_ov002_021b98c4(s32 side, s32 id);
 extern s32 func_ov002_021b9aa8(u32 a, u32 b);
 extern int func_ov002_021bb068(int id);
-/* Original initializes only r0 and r1 for this four-argument thunk. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021bb91c(int arg0);
 extern int func_ov002_021bb950(int self, int arg2);
 extern int func_ov002_021bbe8c(int arg);

@@ -24,8 +24,7 @@ extern int func_ov002_021b3e28(int,int,int),func_ov002_021b3ecc(int,int,int),fun
 extern void *func_ov002_021b4354(struct S021b4354 *,int (*)(struct Ov002Node0650 *,void *),void *);
 extern int func_ov002_021b9ecc(int,int),func_ov002_021ba294(int,int),func_ov002_021baca8(int,int,int),func_ov002_021bae7c(int,int,int);
 extern int func_ov002_021bd85c(int,int);
-/* The original supplies only two argument registers at these calls. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021d59cc(int,int,int,int,u16);
 typedef struct Ov002Node0650 Link;

@@ -4,8 +4,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf178[];
 extern int func_ov002_021c1ef0(Card *card, int side, int slot);
-/* Original caller supplies only r0-r1 to the four-parameter thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 /* Original caller supplies only r0-r1 to the four-parameter thunk. */
 extern int func_ov002_021b9ea4();
 extern int func_ov002_021c1a2c(int side, int slot, int id);

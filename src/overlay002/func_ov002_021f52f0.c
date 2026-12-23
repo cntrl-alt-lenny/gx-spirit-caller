@@ -20,15 +20,13 @@ extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021b9ecc(int a, int b);
 extern int func_ov002_021c8470(int a, int b);
 extern int func_ov002_021c848c(int a, int b);
-/* Original caller supplies only two arguments to this four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern void func_ov002_021deb28(int a, int b);
 extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern int func_ov002_021ea390(struct Card *, int, int);
 extern int func_ov002_021f4a4c(struct Card *self, int unused1);
 extern int func_ov002_022575c8(int a0, int a1, int a2);
-/* Original caller supplies only two arguments to this four-argument thunk. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_0229ce5c(char *buf, int format, int text);

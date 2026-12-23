@@ -4,8 +4,8 @@ extern Tbl data_ov002_022cdc78;
 extern Ent data_ov002_022cdc88[];
 
 extern int func_ov002_0227e76c(int a);
-extern int func_ov002_02281994(int a, int b);
-extern int func_0202b9b0(int a);
+extern int func_ov002_02281994(int player, int id);
+extern int func_0202b9b0(int id);
 
 int func_ov002_0227e88c(int arg)
 {

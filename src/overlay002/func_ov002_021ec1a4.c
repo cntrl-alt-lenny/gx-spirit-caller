@@ -6,8 +6,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int func_ov002_021e7868(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021c8940(int player, int slot);
-/* Original supplies only two arguments to this four-argument thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_0202e340(int unused0);
 int func_ov002_021ec1a4(struct Ov002Self *self, int player, int idx) {
  int side, slot, kind; char *row;

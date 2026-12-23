@@ -14,8 +14,7 @@ struct Values { char pad[0xd70]; int a; int b; int c; };
 extern struct State data_ov002_022ce288;
 extern struct Values data_ov002_022d016c;
 extern int func_ov002_02243d28(struct Ov002Self *self, int player, int idx);
-/* This caller supplies only r0/r1; the thunk's four-argument definition forwards unused registers. */
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_022593a8(int a, int b, int c);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);

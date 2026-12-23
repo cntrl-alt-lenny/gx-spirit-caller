@@ -29,5 +29,7 @@ other values.
 merged-functions.tsv lists the pieces of functions whose symbol boundary was
 wrong and has been corrected: the address and size each piece had, and the
 function it belongs to now. Parked rows written before the correction keep their
-old size, and the validator accepts it only for a listed piece that lies inside
-that function. New rows use the corrected size.
+old size, and the validator accepts it only for a listed piece. The pieces of a
+function must cover it exactly, without a gap or an overlap, so every piece is
+listed even when no row mentions it. New rows use the corrected size.
+symbols.txt keeps the name of each cut-off tail as a label inside the function.

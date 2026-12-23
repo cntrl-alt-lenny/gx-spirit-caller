@@ -15,19 +15,15 @@ typedef struct { u16 code; u16 kind:4; u16 flag:4; u16 rest:8; u16 value, next; 
 extern Effect data_ov002_022d0650[];
 extern int func_ov002_021b9ecc(int,int);
 extern int func_ov002_021c8940(int player, int slot);
-/* Original supplies fewer arguments than the four-argument thunk definition. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021c8e38(int,int,int *);
 extern void func_ov002_021c46a8(int,int,Ov002CardStats *);
 extern int func_ov002_021c1ad0(int,int);
 extern int func_ov002_021c1d4c(int,int);
 extern int func_ov002_021b3ecc(int,int,int);
-/* Original supplies fewer arguments than the four-argument thunk definition. */
-extern int func_ov002_021bb90c();
-/* Original supplies fewer arguments than the four-argument thunk definition. */
-extern int func_ov002_021bbc58();
-/* Original supplies fewer arguments than the four-argument thunk definition. */
-extern int func_ov002_021bbd04();
+extern int func_ov002_021bb90c(int player, int id);
+extern int func_ov002_021bbc58(int player, int attr);
+extern int func_ov002_021bbd04(int player, int attr);
 extern int func_ov002_021c325c(int);
 extern int func_ov002_021bb91c(int);
 extern int func_ov002_021b3314(int,int);

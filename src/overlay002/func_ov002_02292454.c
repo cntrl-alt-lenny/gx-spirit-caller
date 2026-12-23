@@ -4,7 +4,7 @@
  * on the first successful chain, else 0. */
 struct Ov002Self { unsigned short f0; unsigned short b0 : 1; };
 extern int func_ov002_022575c8(struct Ov002Self *self, int bit0, int i);
-extern int func_ov002_021c84e0(int bit0, int i);
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_022536e8(int bit0, int f0, int call2result);
 
 int func_ov002_02292454(struct Ov002Self *self) {

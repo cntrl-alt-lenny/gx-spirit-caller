@@ -10,7 +10,7 @@ extern struct { char pad[0xd94]; u32 cur; } data_ov002_022d016c;
 extern struct { char pad[0xb0]; u16 value; } data_ov002_022d0e6c;
 extern char data_ov002_022cf1a4[];
 extern struct Record data_ov002_022cdc88[];
-extern unsigned short func_0202b9b0(unsigned short key);
+extern int func_0202b9b0(int id);
 extern int func_0202e234(int x);
 extern int func_0203058c(int a);
 extern int func_02030808(int a);

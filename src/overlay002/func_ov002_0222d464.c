@@ -12,7 +12,7 @@ extern int func_ov002_021d8288();
 extern int func_ov002_021e286c(int arg0);
 extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
 extern void func_ov002_0226b054(int arg0);
-extern int func_ov002_0226b194(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b194(int arg0, int arg1, int arg2);
 int func_ov002_0222d464(struct Obj *self) {
     int state = data_ov002_022ce288.state;
     int side = data_ov002_022d016c.side ^ data_ov002_022ce288.count;

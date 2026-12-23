@@ -2,6 +2,9 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef struct { u32 a, b; u32 lo, hi; u16 flags; u8 tail[2]; } State;
+/* A saved page ends with its owner and a checksum; the buffer goes on with the
+ * page read back for comparison and the checksum table. */
+typedef struct { u8 data[0xf0]; u8 owner[14]; u16 crc; u8 check[0x100]; u16 table[0x100]; } Page;
 
 extern int data_0219da78;
 extern u8 data_0219da7c[];
@@ -15,23 +18,23 @@ extern void func_02094688(const void *src, void *dst, u32 n);
 extern int func_020a6720(void *a, void *b, int c);
 extern void func_020a6858(unsigned short *table, unsigned int polynomial);
 
-int func_02044528(State *arg, u8 *buffer) {
+int func_02044528(State *arg, Page *page) {
     int i;
     int address = data_0219da78;
 
     func_02043a78(arg);
-    func_020a6858((u16 *)(buffer + 0x200), 0xa001);
+    func_020a6858(page->table, 0xa001);
     i = 0;
     do {
-        if (func_02043ca4(address, 0x100, buffer) == 0) {
+        if (func_02043ca4(address, 0x100, page) == 0) {
             func_02093bfc();
             return 0;
         }
-        func_02094688(data_0219da7c, buffer + 0xf0, 14);
-        *(u16 *)(buffer + 0xfe) = func_020a6720(buffer + 0x200, buffer, 0xfe);
+        func_02094688(data_0219da7c, page->owner, 14);
+        page->crc = func_020a6720(page->table, page, 0xfe);
         do {
-            func_02043c28(address, 0x100, buffer);
-        } while (func_02043bdc(buffer, address, 0x100, buffer + 0x100) == 0);
+            func_02043c28(address, 0x100, page);
+        } while (func_02043bdc(page, address, 0x100, page->check) == 0);
         address += 0x100;
         i++;
     } while (i < 2);

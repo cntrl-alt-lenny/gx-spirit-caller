@@ -1,63 +1,55 @@
 /* func_020a97b8: the C library's qsort, a heap sort. The epilogue after the
  * endless loop (0x020a9914) is unreachable. */
-void func_020a97b8(void *base, unsigned int count, unsigned int size, int (*compare)(const void *, const void *)) {
-    unsigned int start;
-    unsigned int child;
-    signed char *node;
-    signed char *next;
-    signed char *parent;
-    signed char *end;
-    unsigned int offset;
-    unsigned int minus;
-    unsigned int n;
-    signed char *a;
-    signed char *b;
-    signed char t;
+typedef unsigned int u32;
+
+/* The heap counts its items from 1. */
+#define ITEM(i) ((char *)base + size * ((i) - 1))
+
+static inline void swap(char *a, char *b, u32 n) {
+    char t;
+    while (n != 0) {
+        t = *a;
+        *a++ = *b;
+        *b++ = t;
+        --n;
+    }
+}
+
+void func_020a97b8(void *base, u32 count, u32 size, int (*compare)(const void *, const void *)) {
+    u32 l, r, j;
+    char *lp, *rp, *ip, *jp, *kp;
     if (count < 2) return;
-    start = (count >> 1) + 1;
-    parent = (signed char *)base + size * (start - 1);
-    end = (signed char *)base + size * (count - 1);
-    offset = start * size;
-    minus = size * -1;
-    do {
-        if (start > 1) {
-            --start;
-            offset -= size;
-            parent -= size;
+    r = count;
+    l = (r >> 1) + 1;
+    lp = ITEM(l);
+    rp = ITEM(r);
+    for (;;) {
+        if (l > 1) {
+            l--;
+            lp -= size;
         } else {
-            n = size;
-            a = end;
-            b = parent;
-            while (n != 0) {
-                t = *b;
-                *b++ = *a;
-                *a++ = t;
-                --n;
-            }
-            if (--count == 1) return;
-            end -= size;
+            swap(lp, rp, size);
+            if (--r == 1) return;
+            rp -= size;
         }
-        child = start;
-        next = (signed char *)base + (offset + minus);
-        while (count >= child * 2) {
-            child *= 2;
-            node = next;
-            next = (signed char *)base + size * (child - 1);
-            if (count > child) {
-                if (compare(next, next + size) < 0) {
-                    ++child;
-                    next += size;
+        j = l;
+        jp = ITEM(j);
+        while (j * 2 <= r) {
+            j *= 2;
+            ip = jp;
+            jp = ITEM(j);
+            if (j < r) {
+                kp = jp + size;
+                if (compare(jp, kp) < 0) {
+                    j++;
+                    jp = kp;
                 }
             }
-            if (compare(node, next) >= 0) break;
-            n = size;
-            a = next;
-            while (n != 0) {
-                t = *node;
-                *node++ = *a;
-                *a++ = t;
-                --n;
+            if (compare(ip, jp) < 0) {
+                swap(ip, jp, size);
+            } else {
+                break;
             }
         }
-    } while (1);
+    }
 }
