@@ -6,7 +6,7 @@
  * `ldrsb` (never `ldrb`) uniformly across all 3 sites indicates the
  * original element type was signed. Values themselves are all <=0x20,
  * so signed/unsigned reinterpretation changes no stored byte, only the
- * C type. See docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * C type.
  */
 
 const signed char data_020b4908[256] = {

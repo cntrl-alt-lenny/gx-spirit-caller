@@ -1,6 +1,5 @@
 /* data_ov000_021b5644 (12 bytes, 4-aligned): table of 3 DATA pointers,
- * NOT a jump table despite the census's "jump_table" shape label
- * (docs/research/data/cm-data-restock-census-2026-08-03.md:312) --
+ * NOT a jump table despite the census's "jump_table" shape label --
  * verified per this wave's required cross-check: all 3 words are
  * confirmed real relocations (relocs.txt:630-632, `from:0x021b5644/
  * 5648/564c kind:load to:0x021b6460/6478/6490`, all `module:overlay(0)`),

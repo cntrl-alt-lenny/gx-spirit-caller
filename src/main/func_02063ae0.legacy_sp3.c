@@ -9,8 +9,7 @@
  *
  * sp3 routing: clean 8-reg push {r4-r9,sl,lr} + sub sp,#0x10 in the
  * .s (no r3-spill), fused pop{regs,pc} epilogue -- the 1.2/sp3
- * signature per docs/research/style-a-epilogue.md, not the default
- * 2.0/sp1p5 tier.
+ * signature, not the default 2.0/sp1p5 tier.
  */
 
 typedef struct {

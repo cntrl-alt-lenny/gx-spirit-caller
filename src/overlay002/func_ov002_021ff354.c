@@ -1,4 +1,4 @@
-/* func_ov002_021ff354: brief 234 C-39b — tag6-check + multi-arg helper + return 1.
+/* func_ov002_021ff354: tag6-check + multi-arg helper + return 1.
  *
  * Orig (0x68):
  *   push {r3, r4, lr}; sub sp, sp, #4; mov r4, r0

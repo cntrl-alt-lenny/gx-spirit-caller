@@ -14,7 +14,7 @@
  * wholly different real analog, data_021024a0) -- moot for build safety
  * regardless, since this unprefixed src/main/ file is EUR-only by the
  * same tools/configure.py exclusion rule already used to resolve
- * data_02102120 (wave 10).
+ * data_02102120.
  */
 
 typedef void (*ModeHandlerFn)(void);

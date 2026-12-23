@@ -1,10 +1,9 @@
 /* data_ov005_021b1aa8 / _021b1ab2 (20 bytes, 0x021b1aa8-0x021b1abc):
- * TU-COMPOSITION carve (see docs/research/alignment-wall-tu-composition-
- * recipe.md) -- 2 adjacent 2-byte-misaligned .data scalars, combined span
- * 4-aligned at both ends (start%4==0, end%4==0, size 20 == 4*5), carved
- * as 2 separate named globals of the same 10-byte record type used by the
- * sibling file data_ov005_021b1a44.c, in address order, in this one TU
- * (cm-restock-carve-4 Part 1 screen: PASS).
+ * TU-COMPOSITION carve -- 2 adjacent 2-byte-misaligned .data scalars,
+ * combined span 4-aligned at both ends (start%4==0, end%4==0, size 20 ==
+ * 4*5), carved as 2 separate named globals of the same 10-byte record type
+ * used by the sibling file data_ov005_021b1a44.c, in address order, in this
+ * one TU (cm-restock-carve-4 Part 1 screen: PASS).
  *
  * SPLIT FROM A 4-SYMBOL BUNDLE: this run and _021b1a44/_021b1a76 (in the
  * sibling file data_ov005_021b1a44.c) were originally investigated and

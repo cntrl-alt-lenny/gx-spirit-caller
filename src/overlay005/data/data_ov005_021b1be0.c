@@ -4,8 +4,8 @@
  * struct-dereferenced) to two calls in the same block: first as the text
  * arg to func_020054a4 (cross-overlay naming + its own disassembly, which
  * calls a callback-based per-character iterator func_02004ef4, both point
- * to a text-width helper -- NOTE: docs/research/map/main_a.md's
- * "IRQ_SetVector" label for this same address is contradicted by both the
+ * to a text-width helper -- NOTE: the old "IRQ_SetVector" label for this same
+ * address is contradicted by both the
  * .s body and 10+ consistent overlay call sites, and should not be
  * trusted), then as the text arg to func_02004f58 -- the same two-call
  * shape the file uses immediately above for func_0202c0c0's ("glyph",

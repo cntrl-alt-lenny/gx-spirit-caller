@@ -1,4 +1,4 @@
-/* func_ov002_021f4a4c: brief 236 — helper(bit0, fld5, 0xfb6, 2, 0); return 1.
+/* func_ov002_021f4a4c: helper(bit0, fld5, 0xfb6, 2, 0); return 1.
  * 5-arg helper with stack-spilled 5th arg = 0.
  */
 

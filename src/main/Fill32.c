@@ -11,7 +11,7 @@
  * identical but byte-different (7 insns / 0x1c vs baserom's 5 insns /
  * 0x14). The store-multiple-with-one-register idiom appears to be a
  * hand-crafted tight-loop optimisation mwcc's -O4 won't reach on its
- * own (see codegen-walls.md C-12 for the general asm-void pattern).
+ * own.
  */
 
 asm void Fill32(int value, void *dst, int size) {

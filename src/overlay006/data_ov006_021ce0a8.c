@@ -12,8 +12,7 @@
  * consumers, not all by one function. relocs.txt: single load reloc in
  * the whole 196-byte span, zero interior pointer relocations. NOTE:
  * USA/JPN's own data_ov006_021ce0a8.c is a 4-byte brief-174 mechanical
- * bundle placeholder (unrelated to this EUR struct) -- checked against
- * docs/research/cross-region-symbol-aliasing-audit.md, this address is
+ * bundle placeholder (unrelated to this EUR struct) -- this address is
  * NOT among the 105 flagged aliasing-risk addresses; not itself carved
  * here (EUR-only per this campaign's phased strategy), just noted per
  * that lane's "flag real cases" request. Kept non-const, matching the

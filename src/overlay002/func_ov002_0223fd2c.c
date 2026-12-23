@@ -1,4 +1,4 @@
-/* func_ov002_0223fd2c: C-39 bit-extract base recipe (brief 252 pilot).
+/* func_ov002_0223fd2c: C-39 bit-extract base recipe.
  * Read bit 0 of the u16 bitfield at +2, pass 1 - bit0 (u16) to the
  * helper, return 1. The bitfield (not `& 1`) keeps the lsl/lsr extract;
  * the `1 - x` form (not `== 0`) avoids predication.

@@ -1,4 +1,4 @@
-/* func_ov002_02203330: brief 230 C-39d — eq-check + helper(self, bit0) ne ? 2 : 0 tail.
+/* func_ov002_02203330: eq-check + helper(self, bit0) ne ? 2 : 0 tail.
  *
  *     bl helper(self, !bit0); cmp #0; moveq #0; popeq
  *     bl helper(self, bit0); cmp #0; movne #2; moveq #0; pop

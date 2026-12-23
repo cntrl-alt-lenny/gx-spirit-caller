@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203a694 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guard chain: null checks + deref + tail call (return F(...))
- *   risk:       func_020892c4 return assumed int* (deref'd); tail call should match the final bl;ldmia
- *   confidence: high
- */
 /* func_0203a694 - resolve a1, gate on inner, tail-call func_0203a5d4 */
 
 extern int *func_020892c4(int a1);

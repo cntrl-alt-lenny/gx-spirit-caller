@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_021c6ff8 (ov006, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     Paired MMIO RMW exact store-order; separate reg reads; ptr-getters not bound.
- *   risk:       4 halfword RMW to +0/+2: mwcc may CSE the two reg[0] reads or reorder the +0 vs +2 store pair vs orig ldrh/strh interleave. reshape-able (keep reads separate, preserve store order).
- *   confidence: med
- */
 /* func_ov006_021c6ff8 (ov006, D) - paired MMIO bic/orr setup (regs +0/+2 at
  * 0x0400000c, store-order), then a linear VRAM/DMA config sequence using two
  * base-pointer getters. Returns 1. */

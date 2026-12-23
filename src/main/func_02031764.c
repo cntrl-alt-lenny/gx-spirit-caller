@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02031764 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     chained-eq membership (|| of ==), base-CSE
- *   risk:       mwcc may emit comparands as separate literals; add-from-base offsets 0xB8 and 0x180
- *   confidence: high
- */
 /* func_02031764: membership over 0x1652, 0x170A(+0xB8), 0x17D2(+0x180).
  * Common base 0x1652 held in r2, comparands via addne r1,r2,#K.
  *

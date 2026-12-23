@@ -1,4 +1,4 @@
-/* func_ov002_022964a0: brief 230 C-39d — eq-check early + helper(bit0) != 0 tail.
+/* func_ov002_022964a0: eq-check early + helper(bit0) != 0 tail.
  *
  *     bl helper1(1-bit0); cmp #0; moveq #0; popeq
  *     bl helper2(bit0); cmp #0; movne #1; moveq #0; pop

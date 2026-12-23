@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02060d8c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     counted loop; signed-char ldrsb; bind-base + reload-global-on-wrap
- *   risk:       loop-guard hoist (cmp;ble) and i++ scheduling may reorder; data_02101358 element-type (signed char*) guessed
- *   confidence: med
- */
 /* func_02060d8c: in-place XOR-decrypt of buf[0..len) against a NUL-
  * terminated key string held at the global pointer data_02101358.
  * The key pointer wraps back to the start whenever the next key byte

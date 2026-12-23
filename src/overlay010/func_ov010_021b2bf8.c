@@ -11,7 +11,7 @@
  *     .word data_ov010_021b8ce4
  *     .word data_ov010_021b8cd0
  *
- * Brief 237 C-42 — two helpers each taking an external data-symbol
+ * Two helpers each taking an external data-symbol
  * pointer (BSS data). mwcc pool-loads the addresses + emits sequential
  * calls. Natural recipe: `helper1(data1); helper2(data2);`.
  *

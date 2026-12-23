@@ -1,4 +1,4 @@
-/* func_ov002_02206fb4: brief 230 wave 4 — helper(bit0, 11, f0, 2) == 0.
+/* func_ov002_02206fb4: helper(bit0, 11, f0, 2) == 0.
  *
  *     push {r3, lr}; ldrh r3; ldrh r2 (f0); mov r1, #11
  *     lsl/lsr → bit0; mov r3, #2; bl helper(bit0, 11, f0, 2)

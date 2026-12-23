@@ -10,8 +10,7 @@
  * relocs.txt (3 relocations, one per consumer, no hidden/orphan
  * references) and the raw ROM's own static initializer, which matches
  * exactly ({-1, pad, -1}). Carved from a previously-unclaimed
- * delinks.txt gap. See docs/queue/claude-scaffolder.md
- * (cm-data-inference-5).
+ * delinks.txt gap.
  */
 
 typedef struct {

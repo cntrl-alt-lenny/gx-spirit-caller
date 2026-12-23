@@ -1,4 +1,4 @@
-/* func_ov002_021f8180: tag6 bitfield + helper-tail (brief 242 recipe). */
+/* func_ov002_021f8180: tag6 bitfield + helper-tail. */
 struct FuncOv002021f8180Self {
     unsigned short f0;
     struct {

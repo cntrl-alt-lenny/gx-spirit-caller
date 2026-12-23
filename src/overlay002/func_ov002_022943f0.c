@@ -2,7 +2,7 @@
  * func_ov002_02291160 and func_ov002_02294370 are non-zero, else 0.
  * Inverted polarity (body inside the `if`, not early-return) so the two
  * "return 0" paths share one epilogue, forcing orig's `beq` + `popne`
- * shape instead of predicated `moveq/popeq` (brief-249 gotcha).
+ * shape instead of predicated `moveq/popeq`.
  *
  *     push  {r3, r4, r5, lr}
  *     mov   r5, r0

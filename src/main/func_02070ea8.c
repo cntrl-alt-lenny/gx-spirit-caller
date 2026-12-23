@@ -8,7 +8,7 @@
  *     bx  lr
  *  .L_02070ec0: .word data_021a63d0
  *
- * Same `data_021a63d0.ptr_4->f_a4` chain as brief-020 func_02071010 /
+ * Same `data_021a63d0.ptr_4->f_a4` chain as func_02071010 /
  * brief-022 func_02070f24; here we store arg at +0x38 of the pointee.
  */
 

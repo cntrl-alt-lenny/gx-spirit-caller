@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_020bed6c (256 bytes, 4-aligned). */
+/* data_020bed6c (256 bytes, 4-aligned). */
 
 const unsigned char data_020bed6c[256] = {
     0x5c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

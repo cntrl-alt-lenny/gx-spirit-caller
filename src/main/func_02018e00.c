@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02018e00 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     D bitfield: (f&~1)|(b&1) insert, bic-result-first orr operand order
- *   risk:       reshape-able: if mwcc binds (idx-1)*24 base differently or reloads *p the and/bic/orr/str ldr-count diverges; offset 0x10 struct-guessed.
- *   confidence: med
- */
 /* func_02018e00 (main, class D) — bitfield insert bit0 into entry->f10, store-order.
  * a0=r0(->r6), b=r1(->r5). w=GetSystemWork()(->r4). idx=func_02019210(a0).
  * e = w + (idx-1)*0x18 (mla r2,(idx-1),#0x18,r4). f = *(int*)(e+0x10);

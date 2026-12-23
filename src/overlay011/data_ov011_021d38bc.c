@@ -2,7 +2,7 @@
  * "D-2 scalar array" tag to a D-1 function-pointer dispatch table (5
  * slots, NULL-terminated) as part of cm-data-inference-6. The D-2 tag
  * was a misclassification: D-2 requires zero in-range relocs and >=0x40
- * bytes (docs/research/cluster-d-recipe.md); this symbol has 4 in-range
+ * bytes; this symbol has 4 in-range
  * relocs and is only 0x14 bytes, matching the D-1 (fn-ptr table) profile
  * instead. relocs.txt confirms all 4 non-null words resolve to real
  * function symbols. Consumers (both already-matched C, computed-stride,

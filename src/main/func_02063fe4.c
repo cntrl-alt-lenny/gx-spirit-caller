@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02063fe4 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guard-chain + bool-normalize; 1-arg ignored-trailing-args thunk; bind f38
- *   risk:       1-arg func_020643d8 extern relies on inherited r0=self; loc[9] scratch + f38 bind may reload; struct offsets guessed
- *   confidence: med
- */
 /* func_02063fe4: guard-chain dispatcher.
  * self->f0c!=0 || count<0x40 || compare-fail -> bool-normalized func_020643d8(self).
  * else build a 0x24 scratch via func_02061018, validate via func_02062c74,

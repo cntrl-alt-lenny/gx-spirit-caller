@@ -28,8 +28,6 @@
  * recipe locks: `int n = helper1(...); if (n > 0) helper2(arg, n, 0, 0);`
  * The named-local n + use-as-helper2-arg forces mwcc to allocate
  * n to r1 and emit the canonical mov-cmp-ble shape.
- *
- * See `docs/research/brief-226-c39-subclass-sign-check-helper-reuse.md`.
  */
 
 struct Func021f8490F2 {

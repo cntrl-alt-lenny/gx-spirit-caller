@@ -8,8 +8,7 @@
  * `ldmltia {r2}` / `stmltia {r2}` store-multiple-with-one-register form
  * from any C `while (d < end) *d++ = *s++` pattern — it uses `ldr`/`str`
  * with post-indexed addressing and an unconditional branch. Functionally
- * identical, byte-different (see codegen-walls.md C-12 for the general
- * asm-void pattern).
+ * identical, byte-different.
  */
 
 asm void Copy32(const void *src, void *dst, int size) {

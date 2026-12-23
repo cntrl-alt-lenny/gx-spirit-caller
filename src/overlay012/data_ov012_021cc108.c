@@ -2,10 +2,10 @@
  * navigation table for the save-slot panel selector. Row = (current
  * slot nibble - 1), columns in code order = {UP, DOWN, RIGHT, LEFT}
  * target-slot values (all bytes are 1-6, matching a 6-slot UI).
- * Consumer: src/overlay012/func_ov012_021cb088.s (Ov012_HandleTouchInput
- * per docs/research/map/overlay012.md:30) -- :21-28 (12x2-byte copy
- * loop, dest sp+8) and :93-141 (D-pad branch: `tst r3,#0x40/0x80/
- * 0x10/0x20` = NDS KEY_UP/DOWN/RIGHT/LEFT bits on data_02104bac+0x54;
+ * Consumer: src/overlay012/func_ov012_021cb088.s (Ov012_HandleTouchInput) --
+ * :21-28 (12x2-byte copy loop, dest sp+8) and :93-141 (D-pad branch: `tst
+ * r3,#0x40/0x80/0x10/0x20` = NDS KEY_UP/DOWN/RIGHT/LEFT bits on
+ * data_02104bac+0x54;
  * `add r0,sp,#0x4/0x5/0x6/0x7; ldrb r0,[r0,r2,lsl#2]`, r2 = raw
  * 1-based slot nibble from data_ov012_021cc6dc+0x160); relocs.txt
  * from:0x021cb314 kind:load to:0x021cc108.

@@ -1,4 +1,4 @@
-/* func_ov002_021f650c: brief 236 — tag6 != 0x23 → helper(bit0, 1, 1, 0); return 1. */
+/* func_ov002_021f650c: tag6 != 0x23 → helper(bit0, 1, 1, 0); return 1. */
 
 struct F021f650c_F2 {
     unsigned short bit0 : 1;

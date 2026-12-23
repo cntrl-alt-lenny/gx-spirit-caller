@@ -1,7 +1,7 @@
 /* data_020be794 -- 35-entry function-pointer dispatch table (140 bytes).
  *
- * Sole consumer func_0202b4f4.s ("Card_SearchSlot" per docs/research
- * naming maps): a runtime loop with a hard `cmp r5,#0x23` (35) bound,
+ * Sole consumer func_0202b4f4.s ("Card_SearchSlot"): a runtime loop with a
+ * hard `cmp r5,#0x23` (35) bound,
  * computed-stride `[r4, r5, lsl #0x2]` indexing, `blx`-calling each
  * entry with the caller's own card handle and collecting results into
  * a 35-slot stack array. Identical loop confirmed in all 3 regions
@@ -11,8 +11,7 @@
  * kind:load, one per 4-byte slot) -- the strongest class of evidence
  * available in this project. Carved from a previously-unclaimed
  * delinks.txt gap; first 7 entries already named
- * Card_GetAttrA..Card_GetAttrG in docs/research/map/NAMES.md. See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * Card_GetAttrA..Card_GetAttrG.
  */
 
 extern int func_0202b43c(void *card);

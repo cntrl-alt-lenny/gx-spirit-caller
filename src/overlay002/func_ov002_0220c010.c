@@ -1,4 +1,4 @@
-/* func_ov002_0220c010: brief 236 C-39e — arg1-only variant (self unused).
+/* func_ov002_0220c010: arg1-only variant (self unused).
  *
  * Orig (60 B):
  *   push {r4, lr}              ; only r4 saved (no r5 → self not preserved)

@@ -1,4 +1,4 @@
-/* func_ov002_0222bf14: brief 230 C-39d wave 4 — D1 dual-call same-helper return 0.
+/* func_ov002_0222bf14: D1 dual-call same-helper return 0.
  *
  *     push  {r4, lr}; mov r4, r0
  *     ldrh r0, [r4, #2]; mov r1, #0; lsl/lsr → bit0

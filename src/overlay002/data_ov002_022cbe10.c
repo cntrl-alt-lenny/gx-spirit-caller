@@ -1,4 +1,4 @@
-/* Cluster D-1 wave 2 — data_ov002_022cbe10 (24 bytes = 6 pointers). */
+/* data_ov002_022cbe10 (24 bytes = 6 pointers). */
 
 extern char data_ov002_022cbde0;
 extern char data_ov002_022cbdec;

@@ -1,7 +1,6 @@
 /* data_020c7ac4 (124 bytes, 4-aligned): sorted {key,idx} binary-search
  * table, 31 x 4-byte entries. Consumer: src/overlay002/
- * func_ov002_022bdf30.s (still .s; docs/research/dossiers-high/
- * 022bdf30.md + docs/research/c-match-prep/022bdf30.c) -- the same
+ * func_ov002_022bdf30 -- the same
  * generic binary-search helper as data_020c9694's giant table,
  * func_020059b0(key, table, count, stride=4), count =
  * data_020c7ac0[0] (already carved, src/main/data/data_020c7ac0.c,

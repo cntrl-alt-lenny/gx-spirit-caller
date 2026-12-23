@@ -1,6 +1,6 @@
 /* func_020071c4 — C-30 (pool-DUP + shift-based bit extraction, extends
  * C-27). codegen-walls.md documents this exact function as a fully-swept
- * worked example (brief 111): dual-extern + symbols.txt alias (already
+ * worked example: dual-extern + symbols.txt alias (already
  * present: data_02104f1c_alias, confirmed genuinely defined via a
  * zero-size-split in src/main/bss/data_main_bss.s -- NOT just a
  * symbols.txt metadata line, which alone is not linker-visible) +

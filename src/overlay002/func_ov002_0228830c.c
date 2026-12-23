@@ -1,4 +1,4 @@
-/* func_ov002_0228830c: brief 230 C-39d — sign-check early-return + bool tail.
+/* func_ov002_0228830c: sign-check early-return + bool tail.
  *
  *     bl helper1(bit0); cmp r0, #0; movlt #0; poplt
  *     bl helper2(bit0); cmp r0, #1; movgt #1; movle #0; pop

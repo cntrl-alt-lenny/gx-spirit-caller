@@ -36,7 +36,7 @@
  * from another DATA symbol (this table) is dropped into
  * unresolved_loads and never counted.
  *
- * Single top-level declaration (n=1) by design: P-50 (codegen-walls.md)
+ * Single top-level declaration (n=1) by design: P-50
  * proves composed multi-*global* TUs reorder by size for n=2 differing
  * sizes and unconditionally for n>2. Emitting one array that happens
  * to CONTAIN four logical strings sidesteps that wall entirely --

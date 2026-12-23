@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_020b4bd4 (396 bytes, 4-aligned).
+/* data_020b4bd4 (396 bytes, 4-aligned).
  *
  * Retyped from opaque `const unsigned char[396]` to a 99-record,
  * 4-byte-stride struct (cm-data-inference-2 batch 2): two

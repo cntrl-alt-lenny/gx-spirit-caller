@@ -1,4 +1,4 @@
-/* ov004 cluster sweep brief 141 — D-1 fnptr_table (42 pointers, 0xa8 bytes). */
+/* fnptr_table (42 pointers, 0xa8 bytes). */
 extern char func_ov004_021d4044;
 extern char func_ov004_021d40bc;
 extern char func_ov004_021d4190;

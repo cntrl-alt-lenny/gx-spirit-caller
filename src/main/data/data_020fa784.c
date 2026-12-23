@@ -1,7 +1,7 @@
 /* data_020fa784 + data_020fa79e (26+26=52 bytes): two
  * independently-referenced string constants, composed into one TU because
  * neither is individually 4-aligned.
- * Composed TU (cm-restock-carve-11, alignment-wall-tu-composition-recipe.md):
+ * Composed TU (cm-restock-carve-11):
  * span 0x020fa784-0x020fa7b8 (52 bytes) is 4-aligned at both ends; neither
  * member is individually 4-aligned alone (Pattern 1 does not apply). Members
  * are the SAME size (26 B each) -- mwcc preserves declaration order for

@@ -11,8 +11,7 @@
  * ports exercising every index 0-11, confirms both stride and full
  * coverage. Remaining 40 bytes carved off as their own opaque symbol,
  * data_020b46b8 -- no consumer evidence covers them (this wave's own
- * method: never force a type onto insufficient evidence). See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * method: never force a type onto insufficient evidence).
  */
 
 const unsigned short data_020b46a0[12] = {

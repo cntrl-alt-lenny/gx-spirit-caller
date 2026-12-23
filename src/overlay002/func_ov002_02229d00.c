@@ -6,8 +6,7 @@
  * Bit/field extraction uses the original's exact shift-pair widths
  * (lsl #0x1f / lsr #0x1f for bit 0; lsl #0x13 / lsr #0x13 for the
  * low 13 bits) instead of a mask -- mwcc folds a plain `& MASK` into
- * a pool-constant AND, which doesn't match (see docs/research/
- * codegen-walls.md C-46 extension 2). Every *array-indexing* use of
+ * a pool-constant AND, which doesn't match. Every *array-indexing* use of
  * the extracted bit additionally re-masks with `& 1` on top of the
  * shift-pair (matches target's extra `and` before each `mla`/`mul`);
  * plain call-argument uses of the same extraction do not re-mask.

@@ -22,7 +22,7 @@
  *     movge r0, #2
  *     pop   {r4, pc}
  *
- * Brief 229 C-39d — natural-source recipe with the SAME helper called
+ * Natural-source recipe with the SAME helper called
  * twice (different args). The re-read is emitted naturally.
  *
  * Tail ternary detail: orig has `movlt #0; movge #2` (lt-then-ge);

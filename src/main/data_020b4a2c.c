@@ -17,7 +17,7 @@
  * `dsd check symbols`: data_020b4a6e landed 2 bytes past its expected
  * address, cascading a growing offset through every subsequent main
  * symbol). Two globals inside one TU lay out contiguously with no such
- * gap. See docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * gap.
  */
 
 const unsigned short data_020b4a2c[33] = {

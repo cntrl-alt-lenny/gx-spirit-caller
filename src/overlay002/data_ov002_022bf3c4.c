@@ -7,10 +7,9 @@
  * cm-data-inference-2 batches 3 and 4; data_ov002_022c357c.c's own header
  * comment explicitly names this symbol as one of "the other two, out of
  * scope for this item and left untouched" -- this wave resolves that
- * deferral. See also docs/research/data/Ov002DataComplete.md (independently
- * catalogs this exact 224-record/24-byte-stride shape) and
- * docs/research/xref/DataToFunction.md (calls this table "set B" of the
- * same 3-table dispatch directory).
+ * deferral. An independent catalog gave the same 224-record/24-byte-stride
+ * shape; another one calls this table "set B" of the
+ * same 3-table dispatch directory.
  *
  * Evidence: sole consumer is the still-unmatched
  * src/overlay002/func_ov002_02257464.s, a shared 4-way dispatcher/binary

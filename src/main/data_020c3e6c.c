@@ -1,4 +1,4 @@
-/* Cluster D-1 wave 2 — data_020c3e6c (24 bytes = 6 pointers). */
+/* data_020c3e6c (24 bytes = 6 pointers). */
 
 extern char data_020c3e50;
 extern char data_020c3e64;

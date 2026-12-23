@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02001cd0 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     D: two :4 bitfields (double RMW store), then two global full-word stores
- *   risk:       reshape-able: mirrors matched func_02001c98 recipe exactly. Risk is the double [r0,#0x24] store -- keep two separate field assignments (one combined RMW would emit one str). struct-guessed: f_24 offset inferred from .s.
- *   confidence: high
- */
 /* func_02001cd0: two adjacent 4-bit inserts into *p[0x24], plus two full
  * stores into global data_02102c7c. Hybrid of func_02001c98 (same struct).
  *   p->f_24.f_a = (r1 & 0xf) << 17  -> bits 17..20

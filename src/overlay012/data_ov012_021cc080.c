@@ -11,11 +11,9 @@
  * shape/width. Bytes 16-21 (the 6-byte lookup table) STRONG:
  * func_ov012_021ca18c.s:29-45,61-78 copies these 6 bytes to a stack
  * buffer then indexes it with a runtime value -- a genuine
- * copy-then-index array access, independently corroborated by
- * docs/research/c-match-prep/021ca18c.c's own prior reading of the
- * same disassembly. Bytes 22-27 unevidenced (visually pattern-like --
- * 0x20 then five 0x40s -- but no consumer reads them, not forced into
- * a second lookup table on pattern alone).
+ * copy-then-index array access. Bytes 22-27 unevidenced (visually
+ * pattern-like -- 0x20 then five 0x40s -- but no consumer reads them, not
+ * forced into a second lookup table on pattern alone).
  */
 
 typedef struct {

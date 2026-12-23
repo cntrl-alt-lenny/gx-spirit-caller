@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02287774 (ov002, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     loop scan; in-loop mla base; slot :13 + halfword && ; >0 ret
- *   risk:       none material — VERIFIED byte-exact. b0 read once/iter shared as index(&1)+call arg; mla recomputed in-loop; ldrneh predication for &&.
- *   confidence: high
- */
 typedef unsigned short u16;
 typedef unsigned int   u32;
 struct Self { u16 f0; u16 b0 : 1; u16 rest : 15; };

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200ad0c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     mul-index init + BIND task ptr / RELOAD f_c + STORE-ORDER tail
- *   risk:       struct offsets guessed; two arg0*0x284 muls must not CSE (relies on f_c reload); store order assumed
- *   confidence: med
- */
 /* func_0200ad0c — mul-index init: store id, post a task, Fill32 the buffer, clear fields.
    f_c is stored then RELOADED for the second arg0*0x284 (arg0 reg dead) -> read s->f_c. */
 

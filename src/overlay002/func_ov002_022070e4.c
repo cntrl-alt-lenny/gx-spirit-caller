@@ -1,4 +1,4 @@
-/* func_ov002_022070e4: brief 234 C-39b — 2 null-checks + bool tail (E5 chain).
+/* func_ov002_022070e4: 2 null-checks + bool tail (E5 chain).
  *
  * Orig (0x60):
  *   bl helper1(self); cmp #0; moveq #0; popeq

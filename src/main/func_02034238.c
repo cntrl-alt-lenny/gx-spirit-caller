@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02034238 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guard (ldmeqia) + nested guarded calls + global store 0
- *   risk:       func_02046ae0 modeled no-arg here (vs 020338b8 1-arg); data_0219b2dc assumed int global
- *   confidence: high
- */
 /* func_02034238 — guarded calls then clear a global */
 
 extern int  func_02034184(void);

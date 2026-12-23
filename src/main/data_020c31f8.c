@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_020c31f8 (256 bytes, 4-aligned).
+/* data_020c31f8 (256 bytes, 4-aligned).
  *
  * Retyped from opaque `const unsigned char[256]` to
  * `const short data_020c31f8[128]` (cm-data-inference-2 batch 2):

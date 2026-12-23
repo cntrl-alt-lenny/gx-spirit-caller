@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02058038 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     stack-buffer format then tail call (wrapper)
- *   risk:       stack frame must size to 0x14; buffer-passed-as-&buf[0] must yield add r0,sp,#0; reg cache of r0/r1 order may differ
- *   confidence: med
- */
 /* func_02058038: small wrapper. Format a 0x14 stack record via
  * func_020a978c, then call func_02058070(arg0, arg1, &record).
  *   stmdb {r4,r5,lr}; sub sp,#0x14; mov r4,r1; mov r5,r0

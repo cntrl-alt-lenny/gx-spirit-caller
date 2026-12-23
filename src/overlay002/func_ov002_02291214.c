@@ -1,7 +1,7 @@
-/* func_ov002_02291214: brief 228 C-39 wave 3 — int n = helper1(self); helper2(bit0, f0, n) <CMP> N.
+/* func_ov002_02291214: int n = helper1(self); helper2(bit0, f0, n) <CMP> N.
  *
- * Variant Shape_alpha, size 0x34. Brief 227's bool-from-helper
- * recipe + arg variant. See `docs/research/brief-228-c39-wave3-sub-shapes.md`.
+ * Variant Shape_alpha, size 0x34. Bool-from-helper
+ * recipe + arg variant.
  */
 
 struct F02291214_F2 {

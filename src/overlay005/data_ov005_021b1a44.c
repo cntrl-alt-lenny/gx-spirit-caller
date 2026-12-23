@@ -1,9 +1,9 @@
 /* data_ov005_021b1a44 / _021b1a76 (100 bytes, 0x021b1a44-0x021b1aa8):
- * TU-COMPOSITION carve (see docs/research/alignment-wall-tu-composition-
- * recipe.md) -- 2 adjacent 2-byte-misaligned .data symbols, combined span
- * 4-aligned at both ends (start%4==0, end%4==0, size 100 == 4*25), carved
- * as 2 separate named globals of ONE shared 10-byte record type, in
- * address order, in this one TU (cm-restock-carve-4 Part 1 screen: PASS).
+ * TU-COMPOSITION carve -- 2 adjacent 2-byte-misaligned .data symbols,
+ * combined span 4-aligned at both ends (start%4==0, end%4==0, size 100 ==
+ * 4*25), carved as 2 separate named globals of ONE shared 10-byte record
+ * type, in address order, in this one TU (cm-restock-carve-4 Part 1 screen:
+ * PASS).
  *
  * SPLIT FROM A 4-SYMBOL BUNDLE: this run and _021b1aa8/_021b1ab2 (now
  * data_ov005_021b1aa8.c) were originally investigated and drafted as ONE
@@ -65,9 +65,8 @@
  *    walk data_ov005_021b1a44[0..2] reading x/y/f6/f8 each iteration and
  *    forwarding to func_0201e964; direct single-record reads of
  *    data_ov005_021b1ab2 and data_ov005_021b1a76[0] follow the identical
- *    pattern. See also docs/research/retriage/
- *    Ov011Ov016Ov010Ov005RetriageR9.md:69 ("4 small hit-rect tables
- *    passed to CardList_HitTestScreenB (021aeefc)").
+ *    pattern. An earlier survey calls them "4 small hit-rect tables
+ *    passed to CardList_HitTestScreenB (021aeefc)".
  *
  * data_ov005_021b1a44[3],[4] and data_ov005_021b1a76[1..4] were not
  * individually traced to a specific reading call site in the two

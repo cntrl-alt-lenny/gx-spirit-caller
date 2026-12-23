@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200ae70 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     null-guard early-return + 8x unrolled guarded-invoke (explicit fields, not a loop)
- *   risk:       low — offsets 0x0..0x1c are contiguous and certain; must stay unrolled (no for-loop)
- *   confidence: high
- */
 /* func_0200ae70 — null-guard then 8 unrolled null-checked invokes on fields 0x0..0x1c. */
 
 extern void Task_InvokeLocked(void *t);

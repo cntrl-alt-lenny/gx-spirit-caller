@@ -1,4 +1,4 @@
-/* func_ov002_02294b64: multi-helper-pre (brief 262). Inline unsigned
+/* func_ov002_02294b64: multi-helper-pre. Inline unsigned
  * deref keeps (x<<19)>>19 as lsl;lsr (named temp folds it to and #mask).
  * invert-polarity for the shared return 0. */
 typedef unsigned short u16;

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_022806a4 (ov002, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guard early-returns + global store + tail flag store
- *   risk:       data_ov002_022cd524 typed as scalar int; if real symbol is array[], decl harmless (offset 0). VERIFIED byte-exact.
- *   confidence: high
- */
 extern int func_ov002_0225368c(int a, int b, int c);
 extern int func_ov002_0227f03c(int a, int b, int c);
 extern void func_ov002_021afb64(void);

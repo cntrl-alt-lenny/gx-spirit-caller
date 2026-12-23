@@ -1,5 +1,5 @@
 /* func_0206e580: linked-list insert at head — `new->next_7c = *head;
- * *head = new;`. Variant of brief-029 func_0209a918 with the next
+ * *head = new;`. Variant of func_0209a918 with the next
  * pointer at offset 0x7c instead of 0x8, and no null-check on the
  * head pointer.
  *

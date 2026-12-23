@@ -17,9 +17,7 @@
  * (which is why brief 216's plain `.c` attempt at 0% fuzzy
  * failed — it routed under default 2.0/sp1p5).
  *
- * Brief 225 sub-pattern of C-38 family (Wall 2 sibling). See
- * `docs/research/brief-225-c39-subpatterns-and-c38-deferred.md`
- * for the methodology + variant matrix.
+ * Brief 225 sub-pattern of C-38 family (Wall 2 sibling).
  *
  * Recipe: chained `(u16)(u8)*ptr` cast read via `.legacy.c`
  * routing. mwcc 1.2/sp2p3 emits the redundant casts literally

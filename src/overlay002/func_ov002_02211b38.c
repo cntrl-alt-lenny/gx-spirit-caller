@@ -1,4 +1,4 @@
-/* func_ov002_02211b38: brief 234 — helper(bit0, field9, 1); return 0 (2-bitfield).
+/* func_ov002_02211b38: helper(bit0, field9, 1); return 0 (2-bitfield).
  *
  *   ldrh r1 (f2); ldrh r0 (f4); mov r2, #1
  *   lsl r3, r1, #31; lsl r1, r0, #17; lsr r0, r3, #31; lsr r1, r1, #23

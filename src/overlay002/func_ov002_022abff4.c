@@ -1,4 +1,4 @@
-/* func_ov002_022abff4: recovered C-42 resister (brief 254), sibling of
+/* func_ov002_022abff4: recovered C-42 resister, sibling of
  * 022abfc0 — same switch-form recipe, tail helper func_021afc54.
  *
  *     push  {r3, lr}

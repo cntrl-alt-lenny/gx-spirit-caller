@@ -9,7 +9,7 @@
  * sites use a raw numeric-literal cast of the symbol's address instead
  * of the symbol name, so mwcc pool-materializes it as a distinct
  * literal rather than CSE'ing it with the plain symbol reference used
- * at the element-read sites. See docs/research/codegen-walls.md C-34.
+ * at the element-read sites.
  */
 #include "ov016_core.h"
 

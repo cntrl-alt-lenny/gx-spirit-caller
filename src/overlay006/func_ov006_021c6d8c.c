@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_021c6d8c (ov006, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     Linear call dispatch; first callee takes obj via still-live r0; store arg early.
- *   risk:       low-risk linear sequence; only likely diverge is whether mwcc keeps r0=obj live for the first call or re-moves it (mov r0,r4). reshape-able (any extra mov r0,r4 is benign/byte-identical anyway).
- *   confidence: med
- */
 /* func_ov006_021c6d8c (ov006, D) - linear open/close dispatch. arg1 stored at
  * +0x3c; on open run 6 sub-inits + lazy-alloc + 0202227c; on close free + one
  * reset call. First sub-init uses r0=obj implicitly. Returns 1. */

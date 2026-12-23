@@ -1,4 +1,4 @@
-/* func_ov002_0229591c: brief 227 C-39 wave 2 — two-arg helper, eq-0 bool.
+/* func_ov002_0229591c: two-arg helper, eq-0 bool.
  *
  * Orig (0x24, 9 ARM insns):
  *
@@ -12,7 +12,7 @@
  *     movne r0, #0
  *     pop   {r3, pc}
  *
- * Brief 222 C-39 bitfield recipe + inverted bool (helper() == 0).
+ * Bitfield recipe + inverted bool (helper() == 0).
  */
 
 struct F0229591c_F2 {

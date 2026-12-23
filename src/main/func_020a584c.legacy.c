@@ -21,8 +21,6 @@
  * movne/moveq materialisation that the shape needs.
  *
  * Routing: `.legacy.c` -> mwcc 1.2/sp2p3 (Style A epilogue tier).
- * See `docs/research/bit-test-0-or-1-idiom.md` for the full variant
- * matrix that pinned this idiom.
  */
 
 int func_020a584c(int *p) {

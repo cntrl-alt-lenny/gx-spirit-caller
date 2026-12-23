@@ -1,4 +1,4 @@
-/* func_ov002_02292914: brief 230 wave 4 — helper(1-bit0, 1, 0) > 0 (single-bl variant).
+/* func_ov002_02292914: helper(1-bit0, 1, 0) > 0 (single-bl variant).
  *
  *     push {r3, lr}
  *     ldrh r0; mov r1, #1; mov r2, #0

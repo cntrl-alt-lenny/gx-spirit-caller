@@ -22,7 +22,7 @@
  *     pop   {r4, pc}
  *     .word 0x000014f8
  *
- * Brief 229 C-39d — same natural-source recipe as 02204f28 but with
+ * Same natural-source recipe as 02204f28 but with
  * two DIFFERENT helpers and a pool-loaded literal arg. mwcc 2.0 emits
  * the re-read of `self->f2.bit0` across the helper1 call without any
  * CSE-defeat idiom in the source.

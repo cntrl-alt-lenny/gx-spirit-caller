@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_ov012_021cc1e8 (160 bytes, 4-aligned).
+/* data_ov012_021cc1e8 (160 bytes, 4-aligned).
  *
  * cm-data-inference-3: sole consumer func_ov012_021ca450.s copies all
  * 160 bytes to a stack temp, then computes a genuinely 2D address

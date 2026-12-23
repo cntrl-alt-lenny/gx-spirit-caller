@@ -1,4 +1,4 @@
-/* Cluster D-2 — data_ov006_021cc0f4 (36 bytes).
+/* data_ov006_021cc0f4 (36 bytes).
  *
  * cm-data-inference-3: sibling of data_ov006_021cc588 (12-byte-record
  * {short,short,int,int} shape) -- same consumer code selects between

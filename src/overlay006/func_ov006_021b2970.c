@@ -1,4 +1,4 @@
-/* func_ov006_021b2970: cf140-guard multi-call (brief 270 16/16). gotcha 1 return r. */
+/* func_ov006_021b2970: cf140-guard multi-call. gotcha 1 return r. */
 extern int func_ov006_021c19ec(void *);
 extern void func_ov006_021b2668(void);
 extern void func_ov006_021c1cb8(void *);

@@ -13,9 +13,8 @@
  *
  * sp3 routing: clean 3-reg push {r4,r5,lr} + explicit sub sp,#4 in
  * the .s (no r3-spill), fused pop{regs,pc} epilogue -- the 1.2/sp3
- * signature (docs/research/style-a-epilogue.md), not the default
- * 2.0/sp1p5 tier. Confirmed empirically: the exact same C compiled
- * under 2.0/sp1p5 produces a spurious r3-spill instead of the
+ * signature, not the default 2.0/sp1p5 tier. Confirmed empirically: the exact
+ * same C compiled under 2.0/sp1p5 produces a spurious r3-spill instead of the
  * original's sub sp,#4 pattern; under 1.2/sp3 it reproduces it.
  *
  * .L_174 is reached from two independent origins (b8<=0 directly, OR

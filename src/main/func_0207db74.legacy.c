@@ -16,8 +16,6 @@
  * store offset into a single `[r0, #0x2c]` and skips the add.
  *
  * Routing: `.legacy.c` -> mwcc 1.2/sp2p3.
- * Worked example for `docs/research/wall-2-leaf-no-pool-reg-alloc.md`
- * Recipe C — previously documented but not shipped.
  */
 
 void func_0207db74(void *p) {

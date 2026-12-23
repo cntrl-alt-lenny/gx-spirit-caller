@@ -1,7 +1,6 @@
 /* data_ov000_021b569c (24 bytes, 4-aligned): table of 6 DATA pointers
  * (with 2 repeated values), NOT a function-pointer table despite the
- * census's "fnptr_table" shape label
- * (docs/research/data/cm-data-restock-census-2026-08-03.md:283) --
+ * census's "fnptr_table" shape label --
  * verified per this wave's required cross-check: all 6 words are
  * confirmed real relocations (relocs.txt:649-654, `from:0x021b569c/
  * 56a0/56a4/56a8/56ac/56b0 kind:load to:0x021b64f0/6520/6520/653c/
@@ -33,8 +32,8 @@
  * 565c/566c/567c/568c, despite the superficially similar ldmia/stmia
  * bulk-copy prologue.
  *
- * This refines a prior finding: docs/research/retriage/Ov000Deep.md:998
- * flagged this table as "structurally identical in USAGE (ldmia/stmia
+ * This refines a prior finding, which called this table "structurally
+ * identical in USAGE (ldmia/stmia
  * copy pattern) to the already-known data_ov000_021b566c/021b567c
  * blocks" -- true only for the copy step. Direct disassembly (this
  * wave) shows the copy is immediately followed by an indexed

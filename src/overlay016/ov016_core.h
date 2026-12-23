@@ -30,8 +30,7 @@ extern char data_ov016_021b9708[];
 extern char data_ov016_021b9720[];
 
 /* =======================================================================
- * §VERIFIED — brief 324 wave 1 (15 picks, EUR/USA/JPN ninja sha1 OK). Per-pick
- * table in docs/research/brief-324-ov016-clean-c-wave1.md.
+ * §VERIFIED — brief 324 wave 1 (15 picks, EUR/USA/JPN ninja sha1 OK).
  *
  * Families:
  *  - row-group rebuild PAIR-OF-FOUR: 021b8a30/894c/8b10/8bf4 (N=0..3) — register
@@ -76,7 +75,7 @@ extern char data_ov016_021b9720[];
 
 /* =======================================================================
  * §VERIFIED — brief 326 wave 2 / consolidate (4 picks, EUR/USA/JPN ninja sha1
- * OK). Per-pick table in docs/research/brief-326-ov016-clean-c-wave2.md.
+ * OK).
  *
  * Picks (the remaining clean mid-tier composites):
  *  - 021b398c: list-object rebuild — the SAME 10-arg func_0201ef90 template as the

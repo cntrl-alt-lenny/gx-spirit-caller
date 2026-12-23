@@ -17,7 +17,7 @@
  * .data-resident: config/eur/arm9/overlays/ov008/delinks.txt `.data
  *   start:0x021b2440 end:0x021b2780` (this symbol opens the section) --
  *   NOT const.
- * NOTE: docs/research/data/OverlayDataGlobs.md describes this address as
+ * NOTE: an old catalog describes this address as
  * "ov008 BSS Block A ... at least 0xb6c bytes (large array)" -- that
  * appears to conflate this 16-byte table with the unrelated
  * `data_021040ac + 0xb6c` field (the actual dispatch-index counter, read

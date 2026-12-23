@@ -9,7 +9,7 @@
  * (func_020117e4.s) that uses the returned bracket index as one of
  * exactly 8 field selectors into the already-typed Record020b4d60[87]
  * array. Signed `lt`/`ge` comparisons throughout confirm element type
- * `int`, not unsigned. See docs/research/data/cm-data-inference-4-2026-07-25.md.
+ * `int`, not unsigned.
  */
 
 const int data_020b4a0c[8] = {

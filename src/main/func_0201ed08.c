@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0201ed08 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     MUL by const + TAIL CALL via bx (leaf)
- *   risk:       mwcc may emit mul r0,r0,#0x54 form or reorder mov #4/#0; tail bx requires leaf TCO to fire
- *   confidence: high
- */
 /* func_0201ed08: index -> Task_PostLocked(index * 0x54, 4, 0) as a tail call
  * (leaf, no frame -> bx). 0x54 is materialized then multiplied (mul r1,r0,r1). */
 

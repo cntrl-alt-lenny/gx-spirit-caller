@@ -1,4 +1,4 @@
-/* func_ov002_021f4a00: brief 224 C-39 — tag6-check + bit-0 + helper.
+/* func_ov002_021f4a00: tag6-check + bit-0 + helper.
  *
  * Orig shape (76 bytes):
  *

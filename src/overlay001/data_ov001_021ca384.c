@@ -5,8 +5,7 @@
  * symbol: `extern Ov001StepFn data_ov001_021ca384[]; ... Ov001StepFn fn =
  * data_ov001_021ca384[data_021040ac.fb6c]; if (fn != 0) { if (fn() != 0)
  * data_021040ac.fb6c += 1; ... }` (relocs.txt ov001:67 from:0x021ca344
- * kind:load to:0x021ca384). Independently confirmed by
- * docs/research/retriage/SmallOverlaysRetriageR7.md:270-296.
+ * kind:load to:0x021ca384).
  * Each element is itself a proven relocation (relocs.txt ov001:76-79):
  *   from:0x021ca384 to:0x021c9d60 -> func_ov001_021c9d60 (not yet split
  *     out of the ov001 gap region into its own delinked file, but a

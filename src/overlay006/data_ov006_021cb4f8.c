@@ -1,4 +1,4 @@
-/* Cluster C Pattern 1 — data_ov006_021cb4f8 (32 bytes). */
+/* data_ov006_021cb4f8 (32 bytes). */
 
 const unsigned char data_ov006_021cb4f8[32] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

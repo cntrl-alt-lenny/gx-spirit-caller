@@ -4,8 +4,7 @@
  * runtime-variable indices, each explicitly masked `and rX,rX,#0x7`
  * before an `lsl #0x2` word load -- the mod-8 mask directly proves 8
  * valid entries (not just size-inferred). Each word is used as a
- * `(default & ~mask) | (override & mask)` bitfield-merge constant. See
- * docs/queue/claude-scaffolder.md (cm-data-inference-5).
+ * `(default & ~mask) | (override & mask)` bitfield-merge constant.
  */
 
 const unsigned int data_020bef3c[8] = {

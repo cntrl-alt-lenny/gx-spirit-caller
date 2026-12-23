@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_021f6304 (ov002, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     (u8) byte-pack lever + f14 bitfields (asym), non-shifted operand-first
- *   risk:       struct-guessed: f14 (+0x14) bitfield offsets b9@bit9 / f10@bit10 inferred from shifts — confirm against real struct. Codegen itself BYTE-MATCHES (verified compile); supersedes brief 229's .s verdict.
- *   confidence: high
- */
 /* func_ov002_021f6304: pack two f14 bitfields into a u16 arg, 0226aff0(f2.bit0,
  * packed, 1); return 1. cls D (C-39c byte-pack).
  *   packed = (u16)((u8)f14.b9 | ((u8)f14.f10 << 8));

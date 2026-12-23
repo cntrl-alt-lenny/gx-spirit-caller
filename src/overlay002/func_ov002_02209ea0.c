@@ -1,4 +1,5 @@
-/* func_ov002_02209ea0: brief 236 — int n = helper(bit0, fld5); self->fc = n; return n > 0. */
+/* func_ov002_02209ea0: int n = helper(bit0, fld5); self->fc = n; return n >
+ * 0. */
 
 struct F02209ea0_F2 {
     unsigned short bit0 : 1;

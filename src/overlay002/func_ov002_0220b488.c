@@ -19,7 +19,7 @@
  *    passed to that very function below). offset 0x4 bits6-14 (9-bit
  *    "filt" field) is local to this function; range 0-511 matches the
  *    "addr" value (byte_fld + bit18, max 0x1ff) computed inside
- *    func_ov002_021ff020 per docs/research/dossiers/021ff020.md.
+ *    func_ov002_021ff020.
  *
  * Callee signature notes:
  *  - func_0202de9c and func_ov002_021ff320 are each called here with

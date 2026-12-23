@@ -9,8 +9,7 @@
  * Consumer: func_0209bf34 (date-struct validate + days-since-epoch),
  * src/main/func_0209bf34.s:34,36 (_LIT0, `data_021026a4[month]`)
  * (relocs.txt:17385 from:0x0209bfc0 kind:load to:0x021026a4
- * module:main). A campaign-prep candidate at
- * docs/research/c-match-prep/0209bf34.c independently inferred the same
+ * module:main). A draft of the consumer independently inferred the same
  * shape/semantics but typed it `const int[]`; per section discipline
  * (delinks.txt line 4, this address is inside .data) the real
  * declaration here must NOT be const.

@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0208b108 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     D: smull+lsr12|lsl20 => (int)((s64)mult*x>>12); runtime mult, explicit 64-bit
- *   risk:       reshape-able: the >>12 of a 64-bit product is exactly smull;lsr#0xc;orr lsl#0x14. Risk is operand order in smull (mult,x vs x,mult) and whether mwcc reuses out-ptr writes in [0,4,8,c] order; both follow source.
- *   confidence: med
- */
 /* func_0208b108 (main, class D): 4-lane Q20.12 fixed-point multiply.
  * For each of 4 ints at [r0+0,4,8,c], compute (s64)mult * x >> 12 and
  * store to [r1+...]. First two lanes use mult=r2 (arg2), last two r3.

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0202aba0 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     field stores (word=0 + u16 bic) + two calls, store order
- *   risk:       struct offsets guessed; same widths as 0202ab64; bic vs orr is the only delta
- *   confidence: high
- */
 /* func_0202aba0: twin of func_0202ab64 but word @0xd8=0 and u16 @0xea
  * &= ~2 (bic). Then func_0202abdc(self), zero u16 @0xde/@0xe0,
  * func_0202acec(self), return 1. */

@@ -5,8 +5,7 @@
  * &data_0219adb8 argument to func_02034754 (slot A, symbol) and the final
  * `.field_4 = 1` store (slot B, literal in the .s workaround) -- the
  * registered alias `data_0219adb8_alias` (already in symbols.txt/BSS,
- * added alongside the USA fix) splits them (docs/research/codegen-walls.md
- * C-34).
+ * added alongside the USA fix) splits them.
  */
 
 extern void *data_0219adb8;

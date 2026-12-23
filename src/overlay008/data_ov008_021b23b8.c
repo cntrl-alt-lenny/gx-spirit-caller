@@ -1,8 +1,7 @@
 /* data_ov008_021b23b8 (8 bytes, 4-aligned): 4-entry u16 constant table,
  * copied halfword-by-halfword into a local buffer and forwarded to
  * func_ov008_021ab008 (Ov008_BlendPixelRow, RGB555 colour-blend loop) by
- * func_ov008_021abcdc (Ov008_DrawFieldOverlay) -- per docs/research/map/
- * overlay008.md naming.
+ * func_ov008_021abcdc (Ov008_DrawFieldOverlay).
  * Consumer: src/overlay008/func_ov008_021abcdc.s:25-38 (`_LIT0`, declared
  *   :251; `ldrh r4,[r2]` / `ldrh r3,[r2,#2]` / `ldrh ip,[r2,#4]` /
  *   `ldrh r4,[r2,#6]` copy all 4 halfwords to a stack buffer before

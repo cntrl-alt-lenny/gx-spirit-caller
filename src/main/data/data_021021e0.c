@@ -3,7 +3,7 @@
  * deferred from brief 155 PR #584).
  *
  * Bundle covers [0x021021e0..0x021021e8) = 8 bytes. Originally a
- * 4-byte single-int TU (brief 143 wave 1) holding `0x2a`; extended
+ * 4-byte single-int TU holding `0x2a`; extended
  * to absorb the adjacent 4-byte value=0 placeholder so it lands in
  * .data instead of mwcc-routing to .bss.
  *

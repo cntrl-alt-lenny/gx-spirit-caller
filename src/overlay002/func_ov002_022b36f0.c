@@ -14,7 +14,7 @@
  *     str   r1, [r0, #60]
  *     pop
  *
- * Brief 244 pattern 10. Recipe: gotcha 7 — 3-arg helper
+ * Recipe: gotcha 7 — 3-arg helper
  * (self, idx, arg2) keeps r0-r2 "live" for the call, forcing the
  * indexed-temp to r3 instead of reusing r0.
  */

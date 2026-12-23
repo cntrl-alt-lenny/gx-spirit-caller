@@ -1,6 +1,6 @@
 /* data_020c78f0 (24 bytes, 4-aligned): resource-manifest header record.
  * Consumer: src/overlay021/func_ov021_021aaadc.c:12,22 (already-matched C,
- * "Ov021_BuildGlyphLayout" per docs/research/map/overlay007.md/NAMES.md)
+ * "Ov021_BuildGlyphLayout")
  * -- `*(int *)o = func_020211c8(data_020c78f0);`, treats it as an opaque
  * resource base pointer, no per-field access visible in this consumer.
  * relocs.txt: offset+0x04 -> 0x020c7908 (= this symbol's own end

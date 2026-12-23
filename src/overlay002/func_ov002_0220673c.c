@@ -27,8 +27,6 @@
  * This is C-39b idiom 2 (cross-call comparison) + a trailing
  * helper3 call — the trailing call extends sub-shape B with a 3rd
  * helper for sequential dispatch.
- *
- * See `docs/research/brief-235-c39e-c40-broader-and-232-deferred.md`.
  */
 
 struct Func0220673cF2 {

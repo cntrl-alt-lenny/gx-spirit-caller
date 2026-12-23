@@ -1,4 +1,4 @@
-/* func_ov002_0220b420: C-39f stride-reuse (brief 262). Bound 0xbb8 =
+/* func_ov002_0220b420: C-39f stride-reuse. Bound 0xbb8 =
  * 0x868+0x350 derived from the live stride by mwcc. */
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };

@@ -26,9 +26,6 @@
  *   - `(p->f2 & 1) ? 1 : 0` ... → `ands #1` (collapsed)
  *   - `((unsigned)p->f2 << 31) >> 31` → also collapses
  *   - **u16 bitfield `bit0 : 1`** → `lsl #31; lsr #31` MATCH
- *
- * See `docs/research/brief-222-c39-non-leaf-bitfield.md` for
- * the full variant matrix + family scope.
  */
 
 struct Func0223fd10Self {

@@ -1,4 +1,4 @@
-/* func_ov002_02203840: brief 227 C-39 wave 2 — single-arg helper, signed-ge bool.
+/* func_ov002_02203840: single-arg helper, signed-ge bool.
  *
  * Orig (0x24, 9 ARM insns):
  *
@@ -12,7 +12,7 @@
  *     movlt r0, #0
  *     pop   {r3, pc}
  *
- * Brief 222 C-39 bitfield recipe + signed-ge bool (helper() >= 0).
+ * Bitfield recipe + signed-ge bool (helper() >= 0).
  */
 
 struct F02203840_F2 {

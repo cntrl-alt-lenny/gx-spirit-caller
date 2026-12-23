@@ -1,4 +1,5 @@
-/* func_ov002_0229663c: brief 230 C-39d — helper1(self, !bit0, 1) != 0 → 1; helper2(self, !bit0) > 1.
+/* func_ov002_0229663c: helper1(self, !bit0, 1) != 0 → 1; helper2(self, !bit0)
+ * > 1.
  *
  *     bl helper1(self, 1-bit0, 1); cmp #0; movne #1; popne
  *     bl helper2(self, 1-bit0); cmp #1; movgt #1; movle #0; pop

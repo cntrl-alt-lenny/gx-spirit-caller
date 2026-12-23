@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207f420 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Straight-line call sequence, arg order val/dest/size per sibling
- *   risk:       prologue (sub sp,#4) implies legacy_sp3 routing; pool dedup of repeated literals (0xffff, 0xc0) must mirror orig
- *   confidence: high
- */
 /* func_0207f420: nine straight-line fill calls.
  *
  *   func_0209448c(val, dest, size) -- val=r0, dest=r1, size=r2

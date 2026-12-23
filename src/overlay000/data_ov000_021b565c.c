@@ -1,7 +1,6 @@
 /* data_ov000_021b565c (16 bytes, 4-aligned): table of 4 DATA pointers,
  * NOT a function-pointer table despite the census's "fnptr_table" shape
- * label (docs/research/data/cm-data-restock-census-2026-08-03.md:289) --
- * verified per this wave's required cross-check: all 4 words are
+ * label -- verified per this wave's required cross-check: all 4 words are
  * confirmed real relocations (relocs.txt:633-636, `from:0x021b565c/
  * 5660/5664/5668 kind:load to:0x021b6558/6574/6590/65ac`, all
  * `module:overlay(0)`), and every target is `kind:data(any)` in

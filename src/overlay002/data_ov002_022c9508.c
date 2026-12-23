@@ -1,7 +1,6 @@
 /* data_ov002_022c9508 (1480 bytes): retyped from an opaque byte array to
  * its real record struct (cm-data-inference-2 batch 4, following up
- * cm-data-inference-probe's structural-inference methodology -- see
- * docs/research/data/inference-probe-main-2026-07-24.md).
+ * cm-data-inference-probe's structural-inference methodology).
  *
  * A matched consumer, src/overlay002/func_ov002_02297c3c.legacy_sp3.c
  * (already shipped/matched, cm-overlay-small-sweep), already defines and
@@ -23,9 +22,7 @@
  * already-shipped consumer keeps its own independent local
  * `struct Rec02297c3c` definition unmodified -- struct tags are
  * per-TU in C, and this codebase's established convention is duplicate
- * independent local declarations across TUs rather than a shared header
- * (see docs/research/data/struct-array-initializer-mwcc.md's "Symbol/type
- * naming" section, and the data_020b5b80 precedent there). */
+ * independent local declarations across TUs rather than a shared header. */
 
 struct Rec02297c3c {
     unsigned int a;

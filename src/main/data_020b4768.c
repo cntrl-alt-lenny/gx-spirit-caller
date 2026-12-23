@@ -8,7 +8,6 @@
  * the object physically cannot be anything but one word). func_0202b0e0
  * indexes the genuinely 8-byte-strided data_0219a93c.p0->entries_30[]
  * array; this scalar is that array's element count (value 1460).
- * See docs/research/data/cm-data-inference-4-2026-07-25.md.
  */
 
 const int data_020b4768 = 1460;

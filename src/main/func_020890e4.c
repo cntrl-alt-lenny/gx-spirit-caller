@@ -1,4 +1,4 @@
-/* func_020890e4: clone of wave-17 func_02089024 / 0208910c family at
+/* func_020890e4: clone of func_02089024 / 0208910c family at
  * field offset +0x10 (vs +0x14 / +0xc). Bounds-checked struct-array
  * lookup via data_021a5800.
  *

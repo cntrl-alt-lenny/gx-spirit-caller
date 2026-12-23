@@ -13,7 +13,7 @@
  *     531/527). relocs.txt:198 `from:0x021ac210 kind:load to:0x021adacc
  *     module:overlay(9)`.
  *  2. func_ov009_021ac4d0.s (Ov009_Scene_Update), state 2 (.L_8dc,
- *     "animate-out" per docs/research/map/overlay009.md), also inside an
+ *     "animate-out"), also inside an
  *     `if (func_0202cdf8()) { ... }` guard: line 647 `ldr r1,_LIT6` /
  *     `_LIT6: .word data_ov009_021adacc` (line 691), `bl
  *     func_ov009_021ac458` at line 649 (AABB hit-test). relocs.txt:300

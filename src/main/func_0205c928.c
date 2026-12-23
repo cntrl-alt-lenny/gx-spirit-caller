@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0205c928 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     straight-line repeated MMIO-toggle calls (fixed masks)
- *   risk:       low; only risk is mwcc reordering the independent calls, but data deps via r4 keep order; mask immediates are MOV-encodable
- *   confidence: high
- */
 /* func_0205c928: straight-line sequence of toggle calls on arg0.
  *   func_02055204(p, 0x4000); ...0x8000;0x10000;0x20000;0x40000
  *   func_020551b8(p, 0x4000); ...0x8000;0x10000

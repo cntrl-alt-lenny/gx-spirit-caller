@@ -1,7 +1,7 @@
-/* ov014: trivial `bx lr` stubs — brief 004 wave.
+/* ov014: trivial `bx lr` stubs.
  *
  * Each is an empty function mwcc emits as a single `bx lr`. See
- * src/overlay006/ov006_stubs_*.c (brief 004 wave 1) for the
+ * src/overlay006/ov006_stubs_*.c for the
  * bucketing convention.
  */
 

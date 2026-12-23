@@ -24,8 +24,6 @@
  * The natural source `int r = helper1(); if (r == 0) return r;` makes
  * mwcc treat r as the return value, avoiding the extra `moveq r0, #0`
  * that `return 0;` would emit.
- *
- * See `docs/research/brief-237-hard-tier-landscape-survey.md`.
  */
 
 extern int func_ov002_0226e46c(void);

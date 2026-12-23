@@ -1,7 +1,6 @@
 /* data_020c2f80 (260 bytes, 4-aligned): retyped from opaque bytes via
  * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
- * cm-data-inference-probe methodology documented in
- * docs/research/data/inference-probe-main-2026-07-24.md — no .inc oracle
+ * cm-data-inference-probe methodology — no .inc oracle
  * exists for this blob). Evidence: 1 unmatched .s consumer
  * (func_0208c490.s), 2 access sites (`idx = helperResult>>5`, then
  * `idx*2` / `ldrsh` — a signed halfword load, hence `short` not

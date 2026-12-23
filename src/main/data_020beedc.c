@@ -8,7 +8,7 @@
  * applied to 2 runtime size arguments -- mathematically bounded to
  * {0,1,2,3} in all 3 functions independently. 4*4*2=32 bytes, exact fit,
  * no slack. relocs.txt confirms exactly 3 loads (one per consumer), zero
- * embedded pointers. See docs/research/data/cm-data-inference-4-2026-07-25.md.
+ * embedded pointers.
  */
 
 const unsigned char data_020beedc[4][4][2] = {

@@ -6,9 +6,9 @@
  * Consumer: src/overlay011/func_ov011_021cd190.s:22 (`ldrb ip,[r3,ip]`,
  * r3=&data_ov011_021d35c8, ip=id-1; relocs.txt from:0x021cd1f0
  * kind:load to:0x021d35c8).
- * Corroborated by docs/research/c-match-prep/021cd190.c ("shift =
- * data_021d35c8[id-1] - 1"), which already types this
- * `extern unsigned char data_ov011_021d35c8[];` -- reused verbatim.
+ * Corroborated by a draft of that function ("shift =
+ * data_021d35c8[id-1] - 1"), which types this `extern unsigned char
+ * data_ov011_021d35c8[];`.
  * .rodata ground truth -> const.
  */
 

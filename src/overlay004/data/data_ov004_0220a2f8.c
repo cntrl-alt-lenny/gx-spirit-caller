@@ -1,4 +1,4 @@
-/* data_ov004_0220a2f8 (8 bytes, 4-aligned): wave 14 string retype.
+/* data_ov004_0220a2f8 (8 bytes, 4-aligned).
  * Already-matched, byte-verified consumer func_ov004_021dbd08 (a real
  * strlen: `for (i=0; s[i]!=0; i++) {} return i;`) is called directly on
  * this symbol in func_ov004_021dd27c.thumb.c (Net_SerializeParams),
