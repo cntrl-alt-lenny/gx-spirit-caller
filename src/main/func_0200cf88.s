@@ -11,7 +11,7 @@
         .extern func_0208e420
         .extern func_020928e8
         .extern _fadd
-        .extern func_020b2c68
+        .extern _fgr
         .extern _fdiv
         .extern _ffix
         .extern _fflt
@@ -371,7 +371,7 @@ func_0200cf88:
     mov r1, #0x0
     ldr r0, [r2, r0, lsl #0x2]
     str r0, [r4, r8, lsl #0x2]
-    bl func_020b2c68
+    bl _fgr
     mov r0, r9
     ldr r1, [r4, r8, lsl #0x2]
     bls .L_560

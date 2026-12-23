@@ -12168,7 +12168,7 @@ src/main/func_0206b8fc.legacy_sp3.c:
     complete
     .text start:0x0206b8fc end:0x0206b96c
 
-src/main/func_0206b96c.c:
+src/main/func_0206b96c.legacy_sp3.c:
     complete
     .text start:0x0206b96c end:0x0206ba4c
 
@@ -19805,11 +19805,11 @@ src/main/_dneq.s:
     complete
     .text start:0x020b2bdc end:0x020b2c68
 
-src/main/func_020b2c68.s:
+src/main/_fgr.s:
     complete
     .text start:0x020b2c68 end:0x020b2cc4
 
-src/main/func_020b2cc4.s:
+src/main/_fls.s:
     complete
     .text start:0x020b2cc4 end:0x020b2d20
 
