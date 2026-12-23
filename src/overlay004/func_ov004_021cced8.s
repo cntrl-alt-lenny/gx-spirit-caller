@@ -10,7 +10,6 @@
         .extern data_ov004_02209cc8
         .extern data_ov004_02209ce8
         .extern data_ov004_0220b500
-        .extern data_ov004_0220b5b8
         .extern func_02001d68
         .extern func_02005dac
         .extern func_02006b10
@@ -346,7 +345,7 @@ func_ov004_021cced8:
     add sp, sp, #0x58
     ldmia sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _LIT0: .word 0x66666667
-_LIT1: .word data_ov004_0220b5b8
+_LIT1: .word data_ov004_0220b500+0xb8
 _LIT2: .word data_ov004_0220b500
 _LIT3: .word data_ov004_02209c70
 _LIT4: .word data_ov004_02209c8c

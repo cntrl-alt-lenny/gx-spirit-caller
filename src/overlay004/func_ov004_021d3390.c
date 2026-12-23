@@ -13,8 +13,6 @@ typedef struct Obj {
     u32 unk20, unk24;
 } Obj;
 extern char data_ov004_02209e10[], data_ov004_02209e88[];
-extern int data_ov004_022109d8[];
-extern int data_ov004_0220b500[];
 extern void func_ov004_021cfe08(void);
 extern void func_ov004_021d0168(int);
 extern void *func_02006c0c(void *, int, int);
@@ -29,6 +27,11 @@ static inline void layers(volatile u32 *reg, u32 mask) {
     u32 bits = (*reg & 0x1f00) >> 8;
     *reg = (*reg & ~0x1f00) | ((bits | mask) << 8);
 }
+extern struct {
+    char pad0[0x54d8];
+    int tiles[1];
+} data_ov004_0220b500;
+
 void func_ov004_021d3390(void) {
     Obj a;
     Obj b;
@@ -42,7 +45,7 @@ void func_ov004_021d3390(void) {
     a.layer = 3;
     a.offset = 0x1800;
     a.mode = 3;
-    resource = data_ov004_022109d8;
+    resource = data_ov004_0220b500.tiles;
     a.dest = (u32)resource;
     a.enabled = 1;
     a.size = 0;
@@ -70,6 +73,6 @@ void func_ov004_021d3390(void) {
         bits &= ~4;
         *reg = (*reg & ~0x1f00) | ((bits | 8) << 8);
     }
-    data_ov004_0220b500[0] = 0;
+    ((int *)&data_ov004_0220b500)[0] = 0;
     func_ov004_021d0168(1);
 }

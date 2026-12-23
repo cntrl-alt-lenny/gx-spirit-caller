@@ -6,7 +6,6 @@ typedef struct { unsigned int a,b,c; } triple_020822c8_t;
 struct Mtx33 { int v[9]; };
 struct Obj;
 typedef struct { char pad[0xd6]; u16 a[6],b[6]; } Map;
-extern Record data_ov004_02211490[];
 extern char data_02104f4c[];
 typedef struct {
  int frame;
@@ -18,15 +17,15 @@ typedef struct {
  u16 anim1[128];
  char pad5458[0x156]; u16 idle0[6]; u16 idle1[6];
  char pad55c6[0x9ca]; Record record;
+ char pad5fa4[0xa4]; int model[21];
 } State;
-extern char data_ov004_0220b500[];
+extern State data_ov004_0220b500;
 typedef struct { char pad[0xfc]; u32 flags; } Flags;
 extern Flags data_021a18b8;
 extern short data_020bef80[];
 extern triple_020822a0_t data_ov004_02200e00;
 extern triple_020822c8_t data_ov004_02200df4;
 extern char data_021a1974[];
-extern struct Obj data_ov004_02211548;
 extern int func_ov004_021d2550(void);
 extern void func_ov004_021ca0a4(Record *self,int a,int x,int y,void *p,int index);
 extern int func_02037208(int a,int b,int c,int d);
@@ -48,7 +47,7 @@ extern int func_0201d014(void);
 extern int func_02021c28(void);
 
 int func_ov004_021d2628(void) {
-    State *s = (State *)data_ov004_0220b500;
+    State *s = &data_ov004_0220b500;
     int touch, x, n, value;
 
     int rec;
@@ -59,7 +58,7 @@ int func_ov004_021d2628(void) {
     int first, second, phase, row, col, offset;
     u16 tile;
     touch=func_ov004_021d2550();
-    rec=(int)data_ov004_02211490;
+    rec=(int)&data_ov004_0220b500.record;
     func_ov004_021ca0a4((Record *)rec,2,8,9,(void *)2,13);
     func_ov004_021ca0a4((Record *)rec,2,10,10,(void *)2,14);
     {
@@ -106,7 +105,7 @@ int func_ov004_021d2628(void) {
         func_020822a0(&a);
         func_020822c8(&b);
         func_020822f0();
-        func_02084aec(&data_ov004_02211548);
+        func_02084aec((struct Obj *)data_ov004_0220b500.model);
         if(func_0202cdf8()!=0) {
             func_ov004_021ca0a4(&s->record,2,227,0,0,(s->flag==1)+2);
         }

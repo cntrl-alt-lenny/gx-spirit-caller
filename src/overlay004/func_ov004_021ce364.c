@@ -9,7 +9,6 @@ typedef struct Bank {
     Record rec[60];
 } Bank;
 extern Bank data_ov004_0220b500;
-extern Record data_ov004_0220f228[];
 extern int func_02052cdc(void *a, void *b);
 /* The existing void definition omits the pointer passed by this caller. */
 extern int func_02053170();
@@ -17,7 +16,7 @@ extern void func_02094688(const void *src, void *dst, unsigned size);
 int func_ov004_021ce364(Record *p) {
     int i;
     Bank *base = &data_ov004_0220b500;
-    Record *q = data_ov004_0220f228;
+    Record *q = data_ov004_0220b500.rec;
 
     int best;
     unsigned min;
@@ -54,6 +53,3 @@ int func_ov004_021ce364(Record *p) {
     func_02094688(p, &base->rec[best], 0x54);
     return best;
 }
-
-
-

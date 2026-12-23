@@ -1,5 +1,4 @@
 extern int data_ov004_022915e8;
-extern char data_ov004_0220e500[];
 extern void *func_0203268c(void);
 struct func_02033488_struct;
 extern int func_02033488(struct func_02033488_struct *p);
@@ -19,16 +18,20 @@ static inline unsigned int is_busy(void) {
     if (data_ov004_022915e8 != 0) result = 1; else result = 0;
     return result;
 }
+extern struct {
+    char pad0[0x3000];
+    char menu[0xc68];
+} data_ov004_0220b500;
+
 void func_ov004_021d49b4(void *rec) {
     char *p = rec;
     if (take_flag(rec) != 0) {
         func_ov004_021d8798(&data_ov004_022915e8, func_ov004_021c9d60(0, 0x15), 0x12);
     }
     if (is_busy() != 0) return;
-    *(int *)(data_ov004_0220e500 + 0xccc) = 1;
+    *(int *)(data_ov004_0220b500.menu + 0xccc) = 1;
     func_02033488(func_0203268c());
     *(int *)(p + 0x30) = 0x22;
     *(int *)(p + 0x38) = 1;
     *(int *)(p + 0x3c) = 0;
 }
-

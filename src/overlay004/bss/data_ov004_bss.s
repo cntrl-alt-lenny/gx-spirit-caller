@@ -1,67 +1,8 @@
-; Cluster A .bss wave 2 — overlay 4 (brief 118).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 47 .bss symbols, range 0x0220b500..0x0229164c.
-; split from the original cluster to carve out matched symbols (fragment 1 of 3, cm-bss-convert-2).
+; Overlay 004 .bss symbols from 0x0221159c to 0x0229164c. The state before them
+; (data_ov004_0220b500) is defined in func_ov004_021ca198.c.
 
         .bss
 
-        .global data_ov004_0220b500
-data_ov004_0220b500:
-        .space 0x4
-        .global data_ov004_0220b504
-data_ov004_0220b504:
-        .space 0x64
-        .global data_ov004_0220b568
-data_ov004_0220b568:
-        .space 0x50
-        .global data_ov004_0220b5b8
-data_ov004_0220b5b8:
-        .space 0x2f48
-        .global data_ov004_0220e500
-data_ov004_0220e500:
-        .space 0xc68
-        .global data_ov004_0220f168
-data_ov004_0220f168:
-        .space 0x3c
-        .global data_ov004_0220f1a4
-data_ov004_0220f1a4:
-        .space 0x30
-        .global data_ov004_0220f1d4
-data_ov004_0220f1d4:
-        .space 0x54
-        .global data_ov004_0220f228
-data_ov004_0220f228:
-        .space 0x13b0
-        .global data_ov004_022105d8
-data_ov004_022105d8:
-        .space 0x400
-        .global data_ov004_022109d8
-data_ov004_022109d8:
-        .space 0x604
-        .global data_ov004_02210fdc
-data_ov004_02210fdc:
-        .space 0x3fc
-        .global data_ov004_022113d8
-data_ov004_022113d8:
-        .space 0x20
-        .global data_ov004_022113f8
-data_ov004_022113f8:
-        .space 0x98
-        .global data_ov004_02211490
-data_ov004_02211490:
-        .space 0x98
-        .global data_ov004_02211528
-data_ov004_02211528:
-        .space 0x10
-        .global data_ov004_02211538
-data_ov004_02211538:
-        .space 0xc
-        .global data_ov004_02211544
-data_ov004_02211544:
-        .space 0x4
-        .global data_ov004_02211548
-data_ov004_02211548:
-        .space 0x54
         .global data_ov004_0221159c
 data_ov004_0221159c:
         .space 0x3ac

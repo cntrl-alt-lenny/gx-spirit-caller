@@ -1,7 +1,5 @@
 typedef struct { int scale; int mode; int unused[2]; void *entry; } Record;
 typedef struct { char pad[0x54]; int state; int timer; char pad2[0x34]; int selected; char pad3[8]; int flag9c; int flaga0; } State;
-extern State data_ov004_0220b500;
-extern int data_ov004_0220e500[];
 extern int func_0202c0c0(int id);
 extern void func_ov004_021c9dd4(void *, void *, int, int);
 extern void func_ov004_021c9ef0(int selfv);
@@ -13,13 +11,19 @@ extern void func_ov004_021d7564(void);
 extern void func_ov004_021d7c84(void);
 extern void func_ov004_021d7f2c(void);
 #define F(o) (*(int *)((char *)b + (o)))
+extern struct {
+    State head;
+    char pad3000[0x3000 - sizeof(State)];
+    int menu[1];
+} data_ov004_0220b500;
+
 int func_ov004_021d83b0(void) {
-    State *b = &data_ov004_0220b500;
+    State *b = &data_ov004_0220b500.head;
     int i;
     int v;
     F(0xa0) = 0;
     F(0x9c) = 0;
-    data_ov004_0220e500[0x323] = 0;
+    data_ov004_0220b500.menu[0x323] = 0;
     switch (F(0x54)) {
     case 2:
         F(0x58) += 8;
@@ -70,5 +74,3 @@ int func_ov004_021d83b0(void) {
     func_ov004_021c9dd4((void *)0x05000638, (char *)b + 0x5ef0, 4, 0x00600100);
     return 0;
 }
-
-

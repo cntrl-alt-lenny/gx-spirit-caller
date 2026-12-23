@@ -4,12 +4,11 @@ typedef struct { int f0,f4; short next,f0a; } Node;
 typedef struct { int scale,mode,unused[2]; void *entry; } Record;
 typedef struct { unsigned int a,b,c; } Triple;
 struct Obj;
-typedef struct { int tick; char p4[0x50]; int mode; char p58[8]; int busy; char p64[0x38]; int a9c,aa0; char pa4[0x3b68]; int counts[2],cards[2][10],selected[2],flags[2],transition[2],unknown,cursor,selection,unk88,status; char tail[0x15c8]; u16 anim[2][128]; char gap[0x156]; u16 still[128]; char end[0x8e2]; Record rec; void *obj0,*obj1; } State; extern State data_ov004_0220b500;
+typedef struct { int tick; char p4[0x50]; int mode; char p58[8]; int busy; char p64[0x38]; int a9c,aa0; char pa4[0x3b68]; int counts[2],cards[2][10],selected[2],flags[2],transition[2],unknown,cursor,selection,unk88,status; char tail[0x15c8]; u16 anim[2][128]; char gap[0x156]; u16 still[128]; char end[0x8e2]; Record rec; void *obj0,*obj1; char p5fac[0x9c]; int model[21]; } State; extern State data_ov004_0220b500;
 extern const Triple data_ov004_02200e0c, data_ov004_02200e24;
 extern short data_020bef80[];
 extern char data_021a1974[];
 extern struct { char pad[0xfc]; u32 flags; } data_021a18b8;
-extern struct Obj data_ov004_02211548;
 extern Node *func_02005dac(int,int);
 extern int func_0201d014(void);
 extern int func_02021c28(void);
@@ -145,7 +144,7 @@ void func_ov004_021d1b08(void) {
         func_020822a0(&v);
         func_020822c8(&w);
         func_020822f0();
-        func_02084aec(&data_ov004_02211548);
+        func_02084aec((struct Obj *)data_ov004_0220b500.model);
         if(func_0202cdf8()!=0)func_ov004_021ca0a4(REC,2,0xe3,0,0,(state->status==1)+2);
     } else {
         u16 *p=func_0208e1cc();

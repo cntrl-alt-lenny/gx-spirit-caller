@@ -7,7 +7,6 @@
         .extern data_ov004_0220a18c
         .extern data_ov004_0220a1a4
         .extern data_ov004_0220b500
-        .extern data_ov004_02211490
         .extern data_ov004_022915e8
         .extern func_02001bc8
         .extern func_02001d0c
@@ -224,7 +223,7 @@ _LIT1: .word 0x00003860
 _LIT2: .word 0x0000779b
 _LIT3: .word 0x05000400
 _LIT4: .word data_ov004_0220a18c
-_LIT5: .word data_ov004_02211490
+_LIT5: .word data_ov004_0220b500+0x5f90
 _LIT6: .word data_ov004_0220a1a4
 _LIT7: .word data_ov004_022915e8
 _LIT8: .word data_02102c90

@@ -45,33 +45,11 @@ src/overlay004/func_ov004_021ca128.c:
     complete
     .text start:0x021ca128 end:0x021ca198
 
-src/overlay004/func_ov004_021ca198.s:
+src/overlay004/func_ov004_021ca198.c:
     complete
-    .text start:0x021ca198 end:0x021ca4f8
+    .text start:0x021ca198 end:0x021cb518
+    .bss start:0x0220b500 end:0x0221159c
 
-src/overlay004/func_ov004_021ca4f8.s:
-    complete
-    .text start:0x021ca4f8 end:0x021cab44
-
-src/overlay004/func_ov004_021cab44.s:
-    complete
-    .text start:0x021cab44 end:0x021caedc
-
-src/overlay004/func_ov004_021caedc.c:
-    complete
-    .text start:0x021caedc end:0x021cb060
-
-src/overlay004/func_ov004_021cb060.s:
-    complete
-    .text start:0x021cb060 end:0x021cb278
-
-src/overlay004/func_ov004_021cb278.c:
-    complete
-    .text start:0x021cb278 end:0x021cb290
-
-src/overlay004/func_ov004_021cb290.s:
-    complete
-    .text start:0x021cb290 end:0x021cb518
 src/overlay004/func_ov004_021cb518.c:
     complete
     .text start:0x021cb518 end:0x021cb568
@@ -1397,7 +1375,7 @@ src/overlay004/data/data_ov004_0220a33c.c:
 
 src/overlay004/bss/data_ov004_bss.s:
     complete
-    .bss start:0x0220b500 end:0x0229164c
+    .bss start:0x0221159c end:0x0229164c
 
 src/overlay004/data_ov004_0229164c.c:
     complete

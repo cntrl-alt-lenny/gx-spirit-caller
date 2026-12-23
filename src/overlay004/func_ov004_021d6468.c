@@ -2,7 +2,6 @@ typedef struct { int a,b,c; } Header;
 typedef struct { Header header; unsigned rank; char pad[0x38]; int active; int value; unsigned char x,y,z,pad2; } Record;
 typedef struct { char pad[0x3cd0]; int changed; char pad2[0x54]; Record rec[60]; } State;
 extern State data_ov004_0220b500;
-extern Record data_ov004_0220f228[];
 extern void *func_02034344(void);
 extern void func_02034360(void);
 extern void *func_0203268c(void);
@@ -16,7 +15,7 @@ void func_ov004_021d6468(Record *out) {
     int count=0;
     State *base=&data_ov004_0220b500;
     State *p=base;
-    Record *q=data_ov004_0220f228;
+    Record *q=data_ov004_0220b500.rec;
     for(i=0;i<60;p=(State *)((char *)p+0x54),q++,i++) {
         if(map && map[i]) {
             Record *dst;
@@ -64,7 +63,3 @@ void func_ov004_021d6468(Record *out) {
         }
     }
 }
-
-
-
-

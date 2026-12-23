@@ -12,7 +12,6 @@
         .extern func_ov023_021b2314
         .extern data_ov004_0220a0bc
         .extern data_ov004_0220b500
-        .extern data_ov004_0220e500
         .extern data_ov004_022915e8
         .extern func_02000ef8
         .extern func_020057dc
@@ -241,7 +240,7 @@ _LIT1: .word data_ov004_0220b500
 _LIT2: .word 0x0400106c
 _LIT3: .word 0x04000050
 _LIT4: .word 0x04001050
-_LIT5: .word data_ov004_0220e500
+_LIT5: .word data_ov004_0220b500+0x3000
 _LIT6: .word 0x04001000
 _LIT7: .word data_ov004_022915e8
 _LIT8: .word data_02104f4c

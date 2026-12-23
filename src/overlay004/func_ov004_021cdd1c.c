@@ -10,12 +10,16 @@
  *  .L_pool: .word data_ov004_02211490
  */
 
-extern char data_ov004_02211490[];
 extern int func_ov004_021cb278(void);
 extern void func_ov004_021c9f94(void *p);
 
+extern struct {
+    char pad0[0x5f90];
+    char cursor[0x38];
+} data_ov004_0220b500;
+
 int func_ov004_021cdd1c(void) {
     func_ov004_021cb278();
-    func_ov004_021c9f94(data_ov004_02211490);
+    func_ov004_021c9f94(data_ov004_0220b500.cursor);
     return 1;
 }

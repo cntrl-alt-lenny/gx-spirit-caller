@@ -1,16 +1,25 @@
 /* func_ov004_021da91c: toggle the e500.C90 page flag (mirrored to b500.3C90);
  * on enable also clear the b500.74/7C/78 cursors. Tail-calls the 02037208 toast. */
-#include "ov004_core.h"
 extern void func_02037208(int a, int b, int c, int d);
+typedef struct {
+    char pad0[0x74];
+    int unk74;
+    int unk78;
+    int unk7c;
+    char pad80[0x3c10];
+    int unk3c90;
+} State;
+extern State data_ov004_0220b500;
+
 void func_ov004_021da91c(void) {
-    char *b = data_ov004_0220b500;
-    if (*(int *)(data_ov004_0220e500 + 0xC90) != 0) {
-        *(int *)(b + 0x3C90) = 0;
+    State *b = &data_ov004_0220b500;
+    if (data_ov004_0220b500.unk3c90 != 0) {
+        b->unk3c90 = 0;
     } else {
-        *(int *)(b + 0x3C90) = 1;
-        *(int *)(b + 0x74) = 0;
-        *(int *)(b + 0x7C) = 0;
-        *(int *)(b + 0x78) = 0;
+        b->unk3c90 = 1;
+        b->unk74 = 0;
+        b->unk7c = 0;
+        b->unk78 = 0;
     }
     func_02037208(58, -1, 0, 1);
 }

@@ -16,12 +16,7 @@
 
 /* --- dominant data bases (extern char foo[]; base+off is the address) ----- */
 extern char data_ov004_0220b500[];   /* primary BSS state struct             */
-extern char data_ov004_0220b568[];   /* parallel table, indexed [idx << 2]   */
-extern char data_ov004_02211490[];   /* record A (init/reset target)         */
-extern char data_ov004_02211538[];   /* record B (init target)               */
 extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
-extern char data_ov004_0220e500[];   /* secondary state struct               */
-extern char data_ov004_0220f228[];   /* f228 record array (stride 84)        */
 
 /* --- data_ov004_0220b500 field map (byte offsets; § = byte-verified) ------
  *   +0x84    current-id latch (set-if-changed, then func_021c9ef0(id+219))  §

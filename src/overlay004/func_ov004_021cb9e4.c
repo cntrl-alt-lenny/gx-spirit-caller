@@ -30,16 +30,20 @@ extern void func_ov004_021ca4f8(void);
 extern void func_ov004_021cb63c(int,int,int);
 extern void func_ov004_021cbf60(void *self);
 extern int func_ov004_021d8648(char *self);
-extern char data_ov004_0220b500[];
 extern struct { u32 first; unsigned int mode:3; unsigned int rest:29; } data_02104f4c;
 extern signed char data_ov004_02209bd4[],data_ov004_02209be8[],data_ov004_02209c00[],data_ov004_02209c14[],data_ov004_02209c2c[],data_ov004_02209c4c[],data_ov004_02209c60[];
-extern char data_ov004_022105d8[],data_ov004_022915e8[];
+extern char data_ov004_022915e8[];
 #define STATE(o) (*(int *)(self + (o)))
 static inline void layers(volatile u32 *reg, u32 mask, int on) {
     u32 bits = (*reg & 0x1f00) >> 8;
     if (on) *reg = (*reg & ~0x1f00) | ((bits | mask) << 8);
     else *reg = (*reg & ~0x1f00) | ((bits & ~mask) << 8);
 }
+extern struct {
+    char pad0[0x50d8];
+    char sheet[0x400];
+} data_ov004_0220b500;
+
 void func_ov004_021cb9e4(void) {
     Obj a;
     signed char name[32];
@@ -52,7 +56,7 @@ void func_ov004_021cb9e4(void) {
     int i;
     layers((volatile u32 *)0x04000000,14,0);
     layers((volatile u32 *)0x04001000,6,0);
-    self = data_ov004_0220b500;
+    self = (char *)&data_ov004_0220b500;
     STATE(0x44) = 0;
     func_ov004_021ca4f8();
     func_02001d68(data_02104f4c.mode);
@@ -66,7 +70,7 @@ void func_ov004_021cb9e4(void) {
     a.resource = resource;
     a.flags = (a.flags & ~15) | 7;
     a.offset = 0x5040;
-    a.dest = (int)data_ov004_022105d8;
+    a.dest = (int)data_ov004_0220b500.sheet;
     a.size = 0x80;
     func_0201e5b8(&a);
     Task_Invoke((void *)resource);
@@ -147,9 +151,3 @@ void func_ov004_021cb9e4(void) {
     STATE(0x94)=0;
     STATE(0x8c)=0;
 }
-
-
-
-
-
-
