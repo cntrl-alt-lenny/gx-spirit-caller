@@ -19549,7 +19549,7 @@ src/main/func_020ab0c4.c:
     complete
     .text start:0x020ab0c4 end:0x020ab130
 
-src/main/func_020ab130.s:
+src/main/func_020ab130.c:
     complete
     .text start:0x020ab130 end:0x020ac37c
 
