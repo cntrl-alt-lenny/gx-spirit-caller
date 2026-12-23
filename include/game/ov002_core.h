@@ -1,4 +1,4 @@
-/* game/ov002_core.h — shared declarations for overlay 002. */
+/* game/ov002_core.h: overlay 2, the duel. */
 #ifndef GAME_OV002_CORE_H_
 #define GAME_OV002_CORE_H_
 

@@ -1,4 +1,4 @@
-/* game/ov019_core.h — shared declarations for overlay 019. */
+/* game/ov019_core.h: overlay 19, the duelist list. */
 #ifndef GAME_OV019_CORE_H_
 #define GAME_OV019_CORE_H_
 
