@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 extern int func_020469b4(void);
 extern void *func_020498f0(void);
 extern void func_020498dc(int x);
@@ -7,7 +9,6 @@ extern void func_02050054(void *a0, void *a1);
 extern int func_02062530(int *p);
 /* This caller passes a handle although the current callee C ignores it. */
 extern void func_02065788(int handle);
-extern unsigned long long func_020930b0(void);
 
 #define B(off) (*(unsigned char *)((char *)func_020498f0() + (off)))
 #define I(off) (*(int *)((char *)func_020498f0() + (off)))
@@ -38,7 +39,7 @@ int func_0204fcc0(void *a, int b, int unused2) {
         void *p;
         func_020498dc(0x12);
         p = func_020498f0();
-        t = func_020930b0();
+        t = OS_GetTick();
         *(int *)((char *)p + 0x1f0) = (int)t;
         *(int *)((char *)p + 0x1f4) = (int)(t >> 32);
     } else {

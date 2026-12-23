@@ -1,12 +1,12 @@
 typedef unsigned int u32;
 extern int func_0202d9a4(void);
 extern void func_0208e7a8(void);
-extern void func_0208ebf0(int, int, int, int, int, int, int, int, void *);
+extern void G3i_OrthoW_(int, int, int, int, int, int, int, int, void *);
 void func_ov004_021d030c(int a) {
     volatile u32 *p = (volatile u32 *)0x04000444;
     if (!func_0202d9a4()) return;
     func_0208e7a8();
-    func_0208ebf0(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
     p[0] = 0;
     p[11] = 0x33000;
     p[11] = 0x60000;

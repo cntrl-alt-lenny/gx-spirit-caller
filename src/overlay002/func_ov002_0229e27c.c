@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef struct {
     signed char active, pad, angle, view;
     short status, x, y;
@@ -12,7 +14,6 @@ extern int data_ov002_022cd73c[];
 extern int data_ov002_022ca390[];
 extern char data_ov002_022d0f98[];
 extern void func_ov002_0229d5c0(Node *p);
-extern int func_0207f05c(void *, void *, int);
 static inline void position(Sprite *s, int x, int y) {
     unsigned int flags = data_02104f4c.flags;
     if (flags & 1) x -= 24;
@@ -40,7 +41,7 @@ void func_ov002_0229e27c(Obj *p) {
         }
         position(&s, x, y);
         s.tile = (s.tile & 0xfffffc00) | (((p->phase == -1) * 512 + 1024) / 128);
-        func_0207f05c(data_ov002_022d0f98, &s, 1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &s, 1);
     }
     if (has_next(p)) {
         int x, y;
@@ -54,7 +55,7 @@ void func_ov002_0229e27c(Obj *p) {
         }
         position(&s, x, y);
         s.tile = (s.tile & 0xfffffc00) | (((p->phase == 1) * 512 + 1024) / 128);
-        func_0207f05c(data_ov002_022d0f98, &s, 1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &s, 1);
     }
     p->phase = 0;
 }

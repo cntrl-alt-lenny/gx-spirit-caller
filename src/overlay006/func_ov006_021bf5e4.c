@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct { char _pad0[0x18]; unsigned int f_18; char _pad1[4]; unsigned int f_20; } state_02001d98_t;
 typedef struct { int f0,f4,f8,fc,f10,pad14,pad18,pad1c; unsigned flag:1; unsigned rest:31; } Ov006Slot;
 typedef struct { char pad[0x6240]; int busy; } Deck;
@@ -11,8 +15,6 @@ typedef struct {
     char pad54[0xa0 - 0x54];
     Ov006Slot slots[5];
 } Ov006Work;
-extern void *func_0208dd9c(void);
-extern void func_02094504(int value, void *dest, int size);
 extern int func_ov006_021bd6bc(Ov006Work *obj, int sel);
 extern unsigned short func_ov006_021b6d1c(Deck *p, int sel, int idx, int flag);
 extern unsigned int func_0202b6cc(int id);
@@ -22,7 +24,6 @@ extern int func_020092c8(unsigned int bit);
 extern int func_0202bc00(int a);
 extern char *func_0202c0c0(int id);
 extern char *func_0202c44c(int idx);
-extern int OS_SPrintf(char *buffer, const char *format, ...);
 extern void func_02004f58(void *a, char *text, int c, int d, int e, int f);
 extern int func_02005554(char *text, int a1, int a2);
 extern Deck data_ov006_0224f448;
@@ -31,7 +32,7 @@ extern struct { int pad; unsigned int mode:3; } data_02104f4c;
 
 int func_ov006_021bf5e4(Ov006Work *w) {
     Deck *deck = &data_ov006_0224f448;
-    int buf = (int)func_0208dd9c() + 0x40;
+    int buf = (int)G2S_GetBG3CharPtr() + 0x40;
     Ov006Slot *slot = &w->slots[w->sel];
     char *s1;
     char *s2;
@@ -41,7 +42,7 @@ int func_ov006_021bf5e4(Ov006Work *w) {
     char text[64];
 
     if (w->state != 6) return 1;
-    func_02094504(0, (void *)(buf + 0x5400), 0x1000);
+    MIi_CpuClearFast(0, (void *)(buf + 0x5400), 0x1000);
     if (deck->busy != 0) return 1;
     idx = func_ov006_021bd6bc(w, w->sel);
     if (idx < 0) return 1;

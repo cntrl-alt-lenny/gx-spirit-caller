@@ -8,7 +8,7 @@ int func_ov004_021de4e0(void *(*alloc)(int size), void (*release)(void *p)) {
     int running = 1;
     u32 message;
     int irq;
-    func_0209252c(&data_ov004_02292190, data_ov004_02292180, 4);
+    OS_InitMessageQueue(&data_ov004_02292190, data_ov004_02292180, 4);
     if (alloc == 0 || release == 0) return -1;
     irq = OS_DisableIrq();
     data_ov004_02292170 = alloc;
@@ -20,7 +20,7 @@ int func_ov004_021de4e0(void *(*alloc)(int size), void (*release)(void *p)) {
         running = 0;
     }
     while (running) {
-        func_020923d8(&data_ov004_02292190, &message, 1);
+        OS_ReceiveMessage(&data_ov004_02292190, &message, 1);
         switch (message) {
         case 4:
         case 5:

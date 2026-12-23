@@ -18,8 +18,8 @@
  * See `func_ov002_021b0c34.c` for the recipe rationale.
  */
 
-extern int NNS_G2dInitImageProxy(void *arg);
-extern int NNS_G2dInitImagePaletteProxy(void *arg);
+#include <nnsys/g2d_load.h>
+
 extern char data_ov010_021b8ce4[];
 extern char data_ov010_021b8cd0[];
 

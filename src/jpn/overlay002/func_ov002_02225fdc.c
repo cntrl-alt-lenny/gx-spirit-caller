@@ -1,9 +1,9 @@
+#include "../game/ov002_duel.h"
+
 struct Input { unsigned short code; unsigned short side:1; unsigned short rest:15; };
 struct State { char pad[0x5a8]; int state; int count; int flag; };
-struct Card { unsigned int pad:13; unsigned int side:1; unsigned int rest:18; };
 extern struct State data_ov002_022ce1a8;
-extern unsigned char data_ov002_022cf098[];
-extern unsigned char data_ov002_022cf08c[];
+
 extern int func_ov002_021d70f0(int, int, int);
 extern int func_ov002_021e277c(int);
 /* This caller supplies only r0 and r1 to the four-argument thunk. */
@@ -19,8 +19,8 @@ int func_ov002_02225fdc(struct Input *self) {
         data_ov002_022ce1a8.count = 0;
         data_ov002_022ce1a8.flag = 0;
     case 0x7f:
-        if (*(int *)(data_ov002_022cf098 + (side & 1) * 0x868)) {
-            if (side != ((struct Card *)(data_ov002_022cf08c + (side & 1) * 0x868 + 0x120))->side) {
+        if (data_ov002_022cf08c.players[side & 1].handCount) {
+            if (side != data_ov002_022cf08c.players[side & 1].hand[0].player) {
                 data_ov002_022ce1a8.flag = 1;
                 if (self->code != 0x17f3) data_ov002_022ce1a8.count++;
             } else { data_ov002_022ce1a8.count++; }
@@ -38,4 +38,3 @@ int func_ov002_02225fdc(struct Input *self) {
     }
     return 0;
 }
-

@@ -1,3 +1,8 @@
+#include <nitro/mi.h>
+#include <nitro/os_irq.h>
+#include <nitro/os_sync.h>
+#include <nnsys/fnd.h>
+
 typedef struct { int f_0; char pad[6]; unsigned short h_a; } state_0_a_t;
 typedef struct { void *head, *tail; unsigned short count, offset; } List;
 typedef struct Stream { char p0[4]; short produced; char p6[0x1a]; unsigned int pos; short consumed; char p26[6]; unsigned int saved; char p30[8]; unsigned int saved2; } Stream;
@@ -6,16 +11,6 @@ typedef struct self_t { char p0[0x70]; unsigned int end; Info *info; Stream *str
 typedef struct Node { char p0[8]; self_t *self; int *dest[2]; unsigned int size; } Node;
 extern char data_0219b36c[], data_0219d070[], data_0219d07c[];
 /* The assembly return is used despite the existing definition's void type. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int unused0);
-extern int func_0207cfdc(state_0_a_t *p, char *q);
-extern void func_0207cff4(List *list, void *node);
-extern void func_0207d12c(char *r0, char *r1);
-extern void func_02091a8c(void *q);
-extern void func_020927b8(char *self);
-extern void func_02092748(void *self);
-extern void func_02094504(int value, int *dst, unsigned int count);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void func_0203af44(void *p);
 extern int func_0203b774(self_t *self, int a1, int a2);
 void func_0203c16c(void) {
@@ -26,18 +21,18 @@ void func_0203c16c(void) {
     unsigned int size;
     Node *node;
     for (;;) {
-        func_02091a8c(0);
+        OS_SleepThread(0);
         for (;;) {
-            func_020927b8(data_0219b36c);
+            OS_LockMutex(data_0219b36c);
             irq = OS_DisableIrq();
-            node = (Node *)func_0207cfdc((state_0_a_t *)data_0219d070, 0);
+            node = (Node *)NNS_FndGetNextListObject((state_0_a_t *)data_0219d070, 0);
             if (node) {
                 node->self->count--;
-                func_0207cff4((List *)data_0219d070, node);
+                NNS_FndRemoveListObject((List *)data_0219d070, node);
             }
             OS_RestoreIrq(irq);
             if (!node) {
-                func_02092748(data_0219b36c);
+                OS_UnlockMutex(data_0219b36c);
                 break;
             }
             self = node->self;
@@ -58,7 +53,7 @@ void func_0203c16c(void) {
                 if (!(self->flags & 0x4000) || (self->flags & 5)) {
                     i = 0;
                     do {
-                        func_02094504(0, node->dest[i], size);
+                        MIi_CpuClearFast(0, node->dest[i], size);
                         i++;
                     } while (i < self->info->channels);
                     if (!(self->flags & 0x4000)) stream->consumed++;
@@ -75,7 +70,7 @@ void func_0203c16c(void) {
                         slot = (unsigned int)stream->consumed << 29;
                         offset = 0;
                         do {
-                            func_02094550((int *)(self->buffer + offset + (slot >> 20)), node->dest[channel], size);
+                            MIi_CpuCopyFast((int *)(self->buffer + offset + (slot >> 20)), node->dest[channel], size);
                             offset += 0x1000;
                             channel++;
                         } while (channel < self->channels);
@@ -97,9 +92,9 @@ void func_0203c16c(void) {
                 }
             }
             irq = OS_DisableIrq();
-            func_0207d12c(data_0219d07c, (char *)node);
+            NNS_FndAppendListObject(data_0219d07c, (char *)node);
             OS_RestoreIrq(irq);
-            func_02092748(data_0219b36c);
+            OS_UnlockMutex(data_0219b36c);
         }
     }
 }

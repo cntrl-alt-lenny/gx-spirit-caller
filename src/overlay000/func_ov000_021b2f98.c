@@ -1,4 +1,5 @@
-extern int OS_SPrintf(char *buf, const char *fmt, ...);
+#include <nitro/os_format.h>
+
 extern int func_02006b10(void *arg);
 extern const char data_ov000_021c7328[];
 extern const char data_ov000_021c7340[];

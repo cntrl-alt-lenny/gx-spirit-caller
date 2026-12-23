@@ -12,7 +12,6 @@ typedef struct {
 } Card;
 extern unsigned int func_0202b878(int id);
 extern int func_ov002_021bae7c(int player, int id, int except);
-/* The assembly thunk tail-calls an int-returning function with two arguments. */
 extern int func_ov002_021b4254(int index, int id);
 extern char data_ov002_022cf16c[];
 int func_ov002_021f3458(Card *card)

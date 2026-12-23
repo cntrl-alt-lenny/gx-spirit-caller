@@ -1,8 +1,9 @@
+#include <nitro/os_time.h>
+
 typedef unsigned long long u64;
 struct Tail { u64 time; int b; int a; };
 struct Obj { char pad[0xeb0]; unsigned int interval; unsigned int flags; };
 extern int func_02046ae0(void);
-extern u64 func_020930b0(void);
 extern u64 _ll_udiv(u64, u64);
 /* The thunk's current void declaration loses the underlying integer return
  * from func_02046a1c, which this caller consumes. */
@@ -17,9 +18,9 @@ void func_02032d70(struct Obj *p) {
     if (func_02046ae0() <= 1) return;
     if (p->interval == 0) return;
     if (q->b == 0 || q->a == 0) return;
-    elapsed = func_020930b0() - q->time;
+    elapsed = OS_GetTick() - q->time;
     elapsed = _ll_udiv(elapsed << 6, 0x82ea) << 2;
     if (elapsed < p->interval) return;
     func_020339d4((obj_020339d4_t *)p, func_02033858(p), q->a, q->b);
-    q->time = func_020930b0();
+    q->time = OS_GetTick();
 }

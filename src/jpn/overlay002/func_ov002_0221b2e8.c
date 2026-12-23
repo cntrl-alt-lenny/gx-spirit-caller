@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct node {
     u16 kind;
     u16 owner:1; u16 slot:5; u16 rest:10;
@@ -9,12 +10,9 @@ struct node {
 };
 struct Node;
 struct State { char pad[0x5a8]; int state; };
-struct Saved { char pad[0xd44]; int value; };
-struct Ready { char pad[0xb2]; u16 value; };
 extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
-extern struct Saved data_ov002_022d008c;
-extern struct Ready data_ov002_022d0d8c;
+
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
@@ -31,7 +29,7 @@ int func_ov002_0221b2e8(struct node *self, int arg) {
             pair = func_ov002_0223dda4(self, 0);
             if (func_ov002_02257564((int)self, (unsigned char)pair, (unsigned char)((u16)pair >> 8))) {
                 if (data_ov002_022cd664[self->owner] == 1)
-                    data_ov002_022d008c.value = func_ov002_021afff0(2);
+                    data_ov002_022cf08c.dialogResult = func_ov002_021afff0(2);
                 else
                     func_ov002_021ae584(0x38);
                 return 0x7f;
@@ -39,13 +37,11 @@ int func_ov002_0221b2e8(struct node *self, int arg) {
         }
         return 0;
     case 0x7f:
-        func_ov002_0226b13c(self->owner, self->slot, 1, data_ov002_022d008c.value);
+        func_ov002_0226b13c(self->owner, self->slot, 1, data_ov002_022cf08c.dialogResult);
         return 0x7e;
     case 0x7e:
-        if (data_ov002_022d0d8c.value == 0) return 0;
+        if (data_ov002_022cf08c.replyValues[1] == 0) return 0;
         return func_ov002_0220e65c(self, arg);
     }
     return 0;
 }
-
-

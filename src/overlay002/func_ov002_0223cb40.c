@@ -1,11 +1,10 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 typedef struct { u32 id:13; u32 bit:1; u32 pad:8; u32 value:8; u32 top:2; } Card;
 typedef struct { u16 id; u16 side:1; u16 pad:13; u16 flip:1; u16 top:1; } Self;
 struct State { char pad0[0x494]; u32 start; u16 entries[128]; char pad1[0x10]; int state; char pad2[0xf0]; int key; int value; u32 max; int unk; u32 count; int flag; int slots[5]; };
-struct Other { char pad[0xd44]; u32 count; };
 extern struct State data_ov002_022ce288;
-extern struct Other data_ov002_022d016c;
+
 extern int func_02031684(int x);
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021af9d0(int player,int phase,int card,int arg);
@@ -80,7 +79,7 @@ int func_ov002_0223cb40(Self *self, void *other)
         u32 i, n;
         Card *p;
         u32 id;
-        for (i=0; i < (n=data_ov002_022d016c.count); i++) {
+        for (i=0; i < (n=data_ov002_022cf16c.dialogResult); i++) {
             func_ov002_021afffc(i+1);
             id = ((Card *)func_ov002_021afb74())->id;
             if (func_ov002_021afba0() == 14) func_ov002_0223b5cc(id,1);
@@ -103,12 +102,3 @@ int func_ov002_0223cb40(Self *self, void *other)
     default: return func_ov002_0223be40(self);
     }
 }
-
-
-
-
-
-
-
-
-

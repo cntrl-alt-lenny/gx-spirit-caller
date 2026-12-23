@@ -3,7 +3,8 @@
  * releases the old built object, rebuilds it (layer 2, depth 2048), stores the
  * handle at data_021bb1a4+28. */
 #include "ov016_core.h"
-extern void OS_SPrintf(void *a, void *b, int c);
+#include <nitro/os_format.h>
+
 extern void func_0201ef3c(int a, void *b, void *c);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(void *a, void *b, void *c, int d, int e, int f, void *g, int h, int i, void *j);

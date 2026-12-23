@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct { unsigned int a,b; unsigned char pad8[20]; unsigned int low8:8; unsigned int:24; unsigned char pad20[4]; unsigned int:17; unsigned int mid4:4; unsigned int:11; } state_t;
 typedef struct { unsigned int file; int unk4; int unk8; unsigned int addr; short size; unsigned short unk12; union { unsigned short bits; struct { unsigned short mode:4, flag:1, rest:11; }; }; char pad16[6]; unsigned int a:8,b:8; int tail[2]; } Obj;
 typedef struct { int pad[3]; int height; int y; int unk14; int mode; } State;
@@ -12,11 +16,6 @@ extern void Task_Invoke(void *p);
 extern int func_0201d428(Obj *o);
 extern int func_0201e564(Obj *o);
 extern char *func_0202c06c(int id);
-extern void *Vram_GetBankBaseCD(void);
-extern void *func_0208e0c4(void);
-extern void *func_0208e118(void);
-extern int OS_SPrintf(char *buffer,const char *format,...);
-extern void func_02094410(int a,void *b,int c);
 #define BG0 (*(volatile unsigned int *)0x04001010)
 #define BG1 (*(volatile unsigned int *)0x04001014)
 #define DISP (*(volatile unsigned int *)0x04001000)
@@ -29,11 +28,11 @@ int func_ov005_021b0a28(State *p,int flags,char *text) {
     int version,rows,tile,enable;
     unsigned short *map;
 
-    func_02094410(0,data_ov005_021b214c,32);
-    func_02094410(0,func_0208e118(),1024);
-    func_02094410(0,func_0208e0c4(),1024);
+    MIi_CpuClearFast(0,data_ov005_021b214c,32);
+    MIi_CpuClearFast(0,G2S_GetBG0ScrPtr(),1024);
+    MIi_CpuClearFast(0,G2S_GetBG1ScrPtr(),1024);
     vram=(int)Vram_GetBankBaseCD()+0x640;
-    func_02094410(0,(void *)(vram+0x4000),0x1c00);
+    MIi_CpuClearFast(0,(void *)(vram+0x4000),0x1c00);
     func_02001cec(data_02102bb0,28,8);
     func_0200506c(data_02102bb0,text,(int)(vram+0x4000),2,2,12);
     p->mode=flags;
@@ -84,7 +83,7 @@ int func_ov005_021b0a28(State *p,int flags,char *text) {
     }
     }
     { int next,y,x;
-    map=(unsigned short *)((char *)func_0208e118()+0x44);
+    map=(unsigned short *)((char *)G2S_GetBG0ScrPtr()+0x44);
     next=0x232;
     rows=p->height/8;
     if(p->height%8) rows++;
@@ -94,7 +93,7 @@ int func_ov005_021b0a28(State *p,int flags,char *text) {
     }
     }
     { int y,x; unsigned short *border;
-    border=(unsigned short *)((char *)func_0208e0c4()+2);
+    border=(unsigned short *)((char *)G2S_GetBG1ScrPtr()+2);
     for(y=0;y<rows+2;y++) {
         for(x=0;x<30;x++) {
             switch(x) {

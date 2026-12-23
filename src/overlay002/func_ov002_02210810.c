@@ -1,11 +1,9 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 typedef struct { u16 id; u16 a:1; u16 b:13; u16 c:1; u16 d:1; } S021ff3bc;
 struct State { char pad[0x5a8]; int state, count, selected; };
-struct Command { char pad[0xd44]; int ready; char pad2[0x30]; int slot; };
-struct Player { char pad[0x120]; int cards[0x1d2]; };
 extern struct State data_ov002_022ce288;
-extern struct Command data_ov002_022d016c;
-extern struct Player data_ov002_022cf16c[];
+
 extern int data_ov002_022cd744[];
 extern char *func_0202b7ec(int);
 extern char *func_0202b830(int);
@@ -43,7 +41,7 @@ int func_ov002_02210810(S021ff3bc *self, int arg1) {
  case 127:
   if (!func_ov002_021ff46c(self,arg1)) return 100;
   if (data_ov002_022cd744[self->a]==1) {
-   data_ov002_022d016c.ready=1;
+   data_ov002_022cf16c.dialogResult=1;
   } else if (data_ov002_022ce288.count==0) {
    int type=0;
    int attr=0;
@@ -65,22 +63,22 @@ int func_ov002_02210810(S021ff3bc *self, int arg1) {
     if (attr) func_ov002_0229ce5c(buf,(const char *)0x24,func_0202b830(attr));
     func_ov002_021ae400(self->a,(int)buf);
    } else func_ov002_021ae400(player,0x11e);
-   data_ov002_022d016c.ready=1;
+   data_ov002_022cf16c.dialogResult=1;
   } else func_ov002_021ae484(0x23);
   return 126;
  case 126:
-  if (!data_ov002_022d016c.ready) return 100;
+  if (!data_ov002_022cf16c.dialogResult) return 100;
   if (data_ov002_022cd744[player]==1) func_ov002_02290500(player,self->id,func_ov002_022107b4);
   else func_ov002_022592ec((int)func_ov002_022107b4);
   return 125;
  case 125:
   if (func_ov002_022593f4()) {
-   int slot=data_ov002_022d016c.slot;
+   int slot=data_ov002_022cf16c.selectedIndex;
    int special=0;
-   int *cards;
+   Ov002CardWord *cards;
    if (self->id==0x165b) special=1;
    data_ov002_022ce288.selected=func_ov002_021bc6c4(player);
-   cards=data_ov002_022cf16c[player & 1].cards;
+   cards=data_ov002_022cf16c.players[player & 1].hand;
    func_ov002_0227adb8(player,&cards[slot],1,(u16)special|((unsigned)self->id<<16));
    if (++data_ov002_022ce288.count>=count) return 100;
   }

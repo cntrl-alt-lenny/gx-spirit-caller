@@ -1,12 +1,13 @@
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 extern int func_0204e9b8(int, int, int, const int *, int);
 /* The caller consumes r0, although the existing C definition declares void. */
 extern int func_0204e914(void *, int, void *, char *);
-extern int OS_SNPrintf(char *, int, const char *, ...);
 extern void func_02094688(const void *, void *, int);
 /* Copy32's existing definition has a void parameter list; the machine routine takes three arguments. */
-extern void Copy32(const void *, void *, int);
-extern unsigned long long func_020930b0(void);
 extern char data_020ff968[];
 extern char data_020ff9e8[];
 int func_0204ead0(unsigned char type, void *arg1, int arg2, int arg3, const int *values, int count) {
@@ -39,7 +40,7 @@ int func_0204ead0(unsigned char type, void *arg1, int arg2, int arg3, const int 
         *(void **)((char *)func_020498f0() + 0x454) = arg1;
         *(int *)((char *)func_020498f0() + 0x458) = count;
         g = func_020498f0();
-        *(unsigned long long *)(g + 0x45c) = func_020930b0();
+        *(unsigned long long *)(g + 0x45c) = OS_GetTick();
         if (values != 0 && count != 0) {
             void *dest = (char *)func_020498f0() + 0x3d4;
             Copy32(values, dest, count * 4);

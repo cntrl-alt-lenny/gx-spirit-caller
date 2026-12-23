@@ -1,20 +1,20 @@
 typedef struct { int a, b, count; unsigned int enabled:1; unsigned int rest:31; } Record;
 typedef struct { short row[5][4]; } Table;
 typedef struct { int mode, a, b, c, d; char pad[0x20]; short row[5][4]; } State;
-extern State data_ov005_021b1d4c;
+extern State gOv005_ScrollBar;
 extern const Table data_ov006_021cb7b8;
 /* Original caller passes a pointer although the C callee takes no arguments. */
-extern int func_ov005_021aa4b0();
+extern int Ov005_ClearScrollBar();
 int func_ov006_021c426c(char *self) {
     Record *rec = (Record *)(self + 0x9c) + *(int *)(self + 0x64);
 
     int i;
     if (rec->enabled) {
-        State *state = &data_ov005_021b1d4c;
+        State *state = &gOv005_ScrollBar;
         Table table = data_ov006_021cb7b8;
 
-        func_ov005_021aa4b0(&data_ov005_021b1d4c);
-        data_ov005_021b1d4c.mode = 0;
+        Ov005_ClearScrollBar(&gOv005_ScrollBar);
+        gOv005_ScrollBar.mode = 0;
         for (i = 0; i < 5; i++) {
             state->row[i][0] = table.row[i][0];
             state->row[i][1] = table.row[i][1];

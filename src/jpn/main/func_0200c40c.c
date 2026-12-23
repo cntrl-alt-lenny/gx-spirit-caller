@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef struct { u16 *data; void *size; int field8; } Entry;
 typedef struct {
@@ -6,7 +8,6 @@ typedef struct {
  char pad80[0x1f4]; u16 *backup; int index; int busy;
 } State;
 /* Copy32 is an assembly implementation with three argument registers. */
-extern void Copy32(const void *src, void *dst, unsigned int size);
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 int func_0200c40c(State *s, int index, int amount) {
  Entry *e;

@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
 
 struct SA0 {
     u16 pad0;
@@ -11,23 +11,13 @@ struct SA0 {
     u16 rest2 : 1;
 };
 
-struct Ent {
-    unsigned int pad0 : 13;
-    unsigned int lo : 1;
-    unsigned int pad1 : 8;
-    unsigned int hi : 8;
-    unsigned int pad2 : 2;
-    int rest[4];
-};
-
-extern char data_ov002_022cf16c[];
 extern int func_ov002_021b9e00(int a, int b);
 extern int func_ov002_021b4098(int a, int b, int c);
 extern int func_ov002_02208bfc(struct SA0 *a, int b);
 
 int func_ov002_0220940c(struct SA0 *a, int b) {
-    struct Ent *e = (struct Ent *)(data_ov002_022cf16c + (a->bit0 & 1) * 0x868 + 0x30);
-    if (a->f6_14 != e[a->f1_5].hi * 2 + e[a->f1_5].lo) {
+    Ov002Slot *e = data_ov002_022cf16c.players[a->bit0 & 1].slots;
+    if (a->f6_14 != e[a->f1_5].card.index * 2 + e[a->f1_5].card.player) {
         return 0;
     }
     if (a->f6_11 == 0x19) {

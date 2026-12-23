@@ -1,34 +1,33 @@
-/* func_02052c58: 3-way dispatcher on func_02053688(arg1) (fresh call
- * each time, never cached). func_0205370c returns a 64-bit value
+/* func_02052c58: 3-way dispatcher on DWCi_Acc_GetFlag_DataType(arg1) (fresh call
+ * each time, never cached). DWCi_Acc_GetFriendKey returns a 64-bit value
  * (occupies r0:r1), so func_02053488's 2nd arg (a local buffer
  * address) naturally lands in r2, not r1 -- no extra register move
  * needed, matching the target's instruction sequence exactly.
  */
+
+#include <nitro/dwc_friend.h>
 
 typedef struct {
     char _pad[0x24];
     int f24;
 } Arg0Struct02052c58;
 
-extern int func_02053688(void *a);
-extern int func_02053650(void *a);
-extern long long func_0205370c(void *a);
 extern int func_02053488(long long a, void *buf);
-extern int func_0205337c(void *a, int b, void *buf);
+extern int DWCi_Acc_LoginIdToUserName(void *a, int b, void *buf);
 
 int func_02052c58(Arg0Struct02052c58 *arg0, void *arg1) {
     char local[0x24];
     int v;
 
-    if (func_02053688(arg1) == 3) {
-        return func_02053650(arg1);
+    if (DWCi_Acc_GetFlag_DataType(arg1) == 3) {
+        return DWC_IsBuddyFriendData(arg1);
     }
-    if (func_02053688(arg1) == 2) {
-        return func_02053488(func_0205370c(arg1), local);
+    if (DWCi_Acc_GetFlag_DataType(arg1) == 2) {
+        return func_02053488(DWCi_Acc_GetFriendKey(arg1), local);
     }
-    v = func_02053688(arg1);
+    v = DWCi_Acc_GetFlag_DataType(arg1);
     if (v != 1) {
         return v;
     }
-    return func_0205337c(arg1, arg0->f24, local + 0xd);
+    return DWCi_Acc_LoginIdToUserName(arg1, arg0->f24, local + 0xd);
 }

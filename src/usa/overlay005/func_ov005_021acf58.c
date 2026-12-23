@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <runtime/string.h>
+
 typedef unsigned int u32;
 typedef struct {
     int f0, f4;
@@ -14,8 +17,6 @@ typedef struct {
 typedef struct { int f0; unsigned int language:3; unsigned int rest:29; } Settings;
 extern Settings data_02104e6c;
 extern char data_ov005_021b1d6c[];
-extern void func_02094410(int value, void *dst, unsigned int size);
-extern char *func_020aad04(char *dst, const char *src);
 extern int func_020aace8(const char *s);
 extern int func_02005488(const unsigned int *c, int font);
 extern int func_ov005_021af1d4(State *p);
@@ -26,10 +27,10 @@ int func_ov005_021acf58(State *p) {
     unsigned int mode = p->mode;
     unsigned int ch;
     int i;
-    func_02094410(0, data_ov005_021b1d6c, 0x3d4);
+    MIi_CpuClearFast(0, data_ov005_021b1d6c, 0x3d4);
     p->source = source;
     p->mode = mode;
-    func_020aad04(p->text, p->source);
+    strcpy(p->text, p->source);
     func_ov005_021af1d4(p);
     if (data_02104e6c.language == 0) {
         p->length = (unsigned int)func_020aace8(p->text) >> 1;

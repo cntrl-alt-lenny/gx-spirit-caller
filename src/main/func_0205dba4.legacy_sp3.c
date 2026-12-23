@@ -1,3 +1,7 @@
+#include <runtime/stdio.h>
+#include <runtime/string.h>
+#include <runtime/string_compare.h>
+
 typedef unsigned char u8;
 typedef struct { void (*fn)(void *, void *, int); int user; } Pair;
 typedef struct { signed char *data; int unk4; int size; int used; } SendBuffer;
@@ -42,11 +46,6 @@ extern int func_020602c4(char *line, char *key, char *out, int size);
 extern int func_020603cc(char **ctx, char *line, int check);
 extern void func_020604b0(char *dst, char *src, int n);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
-extern void *func_020a73d4(void *dst, int value, int size);
-extern char *func_020aadf8(char *dst, const char *src);
-extern int func_020aaf40(const u8 *a, const u8 *b);
-extern unsigned char *func_020ab0c4(unsigned char *haystack, const unsigned char *needle);
-extern int func_020ace00(const char *s);
 
 extern char data_02100e20[], data_02100e50[], data_02100e5c[], data_02100e60[];
 extern char data_02100e8c[], data_02100e98[], data_02100ea4[], data_02100eb0[];
@@ -212,7 +211,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                 func_020585d4(ctx, 3, 0);
                 return 3;
             }
-            if (func_020ab0c4((u8 *)d->response.data, (u8 *)data_02100fa0) != 0) {
+            if (strstr((u8 *)d->response.data, (u8 *)data_02100fa0) != 0) {
                 pos = 0;
                 req->state = 5;
                 if (func_020603cc((char **)ctx, d->response.data, 1) != 0) {
@@ -230,14 +229,14 @@ int func_0205dba4(Owner **ctx, Src *req) {
                     do {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
-                        if (func_020aaf40((u8 *)key, (u8 *)data_02100fd4) == 0) {
+                        if (strcmp((u8 *)key, (u8 *)data_02100fd4) == 0) {
                             r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                             if (r != 0) return r;
-                            if (func_020aaf40((u8 *)key, (u8 *)data_02100fdc) == 0) {
-                                if (func_020aaf40((u8 *)value, (u8 *)data_02100f90) != 0) result.status = 0x600;
+                            if (strcmp((u8 *)key, (u8 *)data_02100fdc) == 0) {
+                                if (strcmp((u8 *)value, (u8 *)data_02100f90) != 0) result.status = 0x600;
                             }
                             searchDone = 1;
-                        } else if (func_020aaf40((u8 *)key, (u8 *)data_02100fe4) == 0) {
+                        } else if (strcmp((u8 *)key, (u8 *)data_02100fe4) == 0) {
                             result.count++;
                             result.entries = (Entry *)func_020453cc(result.entries, result.count * 0xac);
                             if (result.entries == 0) {
@@ -245,20 +244,20 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 return 1;
                             }
                             entry = &result.entries[result.count - 1];
-                            func_020a73d4(entry, 0, 0xac);
-                            entry->id = func_020ace00(value);
+                            memset(entry, 0, 0xac);
+                            entry->id = atol(value);
                             {
                                 inner = 0;
                                 do {
                                     int previous = pos;
                                     r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                                     if (r != 0) return r;
-                                    if (func_020aaf40((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->a, value, 0x1f);
-                                    else if (func_020aaf40((u8 *)key, (u8 *)data_02100ff0) == 0) func_020604b0(entry->b, value, 0x15);
-                                    else if (func_020aaf40((u8 *)key, (u8 *)data_02100ffc) == 0) func_020604b0(entry->c, value, 0x1f);
-                                    else if (func_020aaf40((u8 *)key, (u8 *)data_02101008) == 0) func_020604b0(entry->d, value, 0x1f);
-                                    else if (func_020aaf40((u8 *)key, (u8 *)data_02101014) == 0) func_020604b0(entry->e, value, 0x33);
-                                    else if (func_020aaf40((u8 *)key, (u8 *)data_02100fe4) == 0 || func_020aaf40((u8 *)key, (u8 *)data_02100fd4) == 0) {
+                                    if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->a, value, 0x1f);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02100ff0) == 0) func_020604b0(entry->b, value, 0x15);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02100ffc) == 0) func_020604b0(entry->c, value, 0x1f);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02101008) == 0) func_020604b0(entry->d, value, 0x1f);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02101014) == 0) func_020604b0(entry->e, value, 0x33);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02100fe4) == 0 || strcmp((u8 *)key, (u8 *)data_02100fd4) == 0) {
                                         inner = 1;
                                         pos = previous;
                                     }
@@ -284,7 +283,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                     if (cb2.fn != 0) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
-                        if (func_020aaf40((u8 *)key, (u8 *)data_02101044) != 0) {
+                        if (strcmp((u8 *)key, (u8 *)data_02101044) != 0) {
                             func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
                             func_020585d4(ctx, 3, 1);
                             return 3;
@@ -311,13 +310,13 @@ int func_0205dba4(Owner **ctx, Src *req) {
                             return 1;
                         }
                         p->zero = 0;
-                        func_020aadf8(p->name, d->a5c);
+                        strcpy(p->name, d->a5c);
                         p->count = 0;
                         p->names = 0;
                         p->values = 0;
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
-                        if (func_020aaf40((u8 *)key, (u8 *)data_02101048) != 0) {
+                        if (strcmp((u8 *)key, (u8 *)data_02101048) != 0) {
                             func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
                             func_020585d4(ctx, 3, 1);
                             return 3;
@@ -326,7 +325,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         do {
                             r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                             if (r != 0) return r;
-                            if (func_020aaf40((u8 *)key, (u8 *)data_02100fe8) == 0) {
+                            if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) {
                                 char **names = (char **)func_020453cc(p->names, (p->count + 1) * 4);
                                 char *name;
                                 if (names == 0) {
@@ -342,7 +341,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 p->names[p->count] = name;
                                 func_020604b0(p->names[p->count], value, 0x1f);
                                 p->count++;
-                            } else if (func_020aaf40((u8 *)key, (u8 *)data_02100ff0) == 0) {
+                            } else if (strcmp((u8 *)key, (u8 *)data_02100ff0) == 0) {
                                 if (p->count > 0) {
                                     char **values = (char **)func_020453cc(p->values, p->count * 4);
                                     char *v;
@@ -359,7 +358,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                     p->values[p->count - 1] = v;
                                     func_020604b0(p->values[p->count - 1], value, 0x15);
                                 }
-                            } else if (func_020aaf40((u8 *)key, (u8 *)data_0210104c) == 0) done = 1;
+                            } else if (strcmp((u8 *)key, (u8 *)data_0210104c) == 0) done = 1;
                             else {
                                 func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
                                 func_020585d4(ctx, 3, 1);
@@ -385,8 +384,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         do {
                             r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                             if (r != 0) return r;
-                            if (func_020aaf40((u8 *)key, (u8 *)data_02101054) == 0) recordsDone = 1;
-                            else if (func_020aaf40((u8 *)key, (u8 *)data_0210105c) == 0) {
+                            if (strcmp((u8 *)key, (u8 *)data_02101054) == 0) recordsDone = 1;
+                            else if (strcmp((u8 *)key, (u8 *)data_0210105c) == 0) {
                                 Record *entry;
                                 int inner;
                                 records->count++;
@@ -396,18 +395,18 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                     return 1;
                                 }
                                 entry = &records->records[records->count - 1];
-                                func_020a73d4(entry, 0, 0x128);
+                                memset(entry, 0, 0x128);
                                 entry->value = 1;
-                                entry->id = func_020ace00(value);
+                                entry->id = atol(value);
                                 inner = 0;
                                 do {
                                     int previous = pos;
                                     r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                                     if (r != 0) return r;
-                                    if (func_020aaf40((u8 *)key, (u8 *)data_02101060) == 0) func_020604b0(entry->text, value, 0x100);
-                                    else if (func_020aaf40((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->name, value, 0x1f);
-                                    if (func_020aaf40((u8 *)key, (u8 *)data_02101068) == 0) entry->value = func_020ace00(value);
-                                    else if (func_020aaf40((u8 *)key, (u8 *)data_0210105c) == 0 || func_020aaf40((u8 *)key, (u8 *)data_02101054) == 0) {
+                                    if (strcmp((u8 *)key, (u8 *)data_02101060) == 0) func_020604b0(entry->text, value, 0x100);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->name, value, 0x1f);
+                                    if (strcmp((u8 *)key, (u8 *)data_02101068) == 0) entry->value = atol(value);
+                                    else if (strcmp((u8 *)key, (u8 *)data_0210105c) == 0 || strcmp((u8 *)key, (u8 *)data_02101054) == 0) {
                                         pos = previous;
                                         inner = 1;
                                     }
@@ -426,12 +425,12 @@ int func_0205dba4(Owner **ctx, Src *req) {
                     if (cb5.fn != 0) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
-                        if (func_020aaf40((u8 *)key, (u8 *)data_02101074) != 0) {
+                        if (strcmp((u8 *)key, (u8 *)data_02101074) != 0) {
                             func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
                             func_020585d4(ctx, 3, 1);
                             return 3;
                         }
-                        int a = func_020ace00(value);
+                        int a = atol(value);
                         int b;
                         Numbers *p;
                         if (a != 0) {
@@ -443,7 +442,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 func_020585d4(ctx, 3, 1);
                                 return 3;
                             }
-                            b = func_020ace00(value);
+                            b = atol(value);
                         }
                         p = (Numbers *)func_020453e8(8);
                         if (p == 0) {
@@ -460,12 +459,12 @@ int func_0205dba4(Owner **ctx, Src *req) {
                     if (cb6.fn != 0) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
-                        if (func_020aaf40((u8 *)key, (u8 *)data_02101080) != 0) {
+                        if (strcmp((u8 *)key, (u8 *)data_02101080) != 0) {
                             func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
                             func_020585d4(ctx, 3, 1);
                             return 3;
                         }
-                        int a = func_020ace00(value);
+                        int a = atol(value);
                         int b;
                         Numbers *p;
                         if (a != 0) owner->f418 = a;
@@ -476,7 +475,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 return 3;
                             }
                             b = 0;
-                        } else b = func_020ace00(value);
+                        } else b = atol(value);
                         p = (Numbers *)func_020453e8(8);
                         if (p == 0) {
                             func_0205ffc0(ctx, data_02100e20);
@@ -500,7 +499,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         entriesResult->entries = 0;
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
-                        if (func_020aaf40((u8 *)key, (u8 *)data_02101084) != 0) {
+                        if (strcmp((u8 *)key, (u8 *)data_02101084) != 0) {
                             func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
                             func_020585d4(ctx, 3, 1);
                             return 3;
@@ -509,8 +508,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         do {
                             r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                             if (r != 0) return r;
-                            if (func_020aaf40((u8 *)key, (u8 *)data_0210108c) == 0) entriesDone = 1;
-                            else if (func_020aaf40((u8 *)key, (u8 *)data_02101094) == 0) {
+                            if (strcmp((u8 *)key, (u8 *)data_0210108c) == 0) entriesDone = 1;
+                            else if (strcmp((u8 *)key, (u8 *)data_02101094) == 0) {
                                 Entry *entry;
                                 Entry *entries = (Entry *)func_020453cc(entriesResult->entries, (entriesResult->count + 1) * 0xac);
                                 if (entries == 0) {
@@ -519,21 +518,21 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 }
                                 entriesResult->entries = entries;
                                 entry = &entriesResult->entries[entriesResult->count];
-                                func_020a73d4(entry, 0, 0xac);
+                                memset(entry, 0, 0xac);
                                 entriesResult->count++;
-                                entry->id = func_020ace00(value);
+                                entry->id = atol(value);
                                 {
                                     int inner = 0;
                                     do {
                                         int previous = pos;
                                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                                         if (r != 0) return r;
-                                        if (func_020aaf40((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->a, value, 0x1f);
-                                        else if (func_020aaf40((u8 *)key, (u8 *)data_02100ff0) == 0) func_020604b0(entry->b, value, 0x15);
-                                        else if (func_020aaf40((u8 *)key, (u8 *)data_02101098) == 0) func_020604b0(entry->c, value, 0x1f);
-                                        else if (func_020aaf40((u8 *)key, (u8 *)data_021010a0) == 0) func_020604b0(entry->d, value, 0x1f);
-                                        else if (func_020aaf40((u8 *)key, (u8 *)data_02101014) == 0) func_020604b0(entry->e, value, 0x33);
-                                        else if (func_020aaf40((u8 *)key, (u8 *)data_02101094) == 0 || func_020aaf40((u8 *)key, (u8 *)data_0210108c) == 0) {
+                                        if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->a, value, 0x1f);
+                                        else if (strcmp((u8 *)key, (u8 *)data_02100ff0) == 0) func_020604b0(entry->b, value, 0x15);
+                                        else if (strcmp((u8 *)key, (u8 *)data_02101098) == 0) func_020604b0(entry->c, value, 0x1f);
+                                        else if (strcmp((u8 *)key, (u8 *)data_021010a0) == 0) func_020604b0(entry->d, value, 0x1f);
+                                        else if (strcmp((u8 *)key, (u8 *)data_02101014) == 0) func_020604b0(entry->e, value, 0x33);
+                                        else if (strcmp((u8 *)key, (u8 *)data_02101094) == 0 || strcmp((u8 *)key, (u8 *)data_0210108c) == 0) {
                                             inner = 1;
                                             pos = previous;
                                         }
@@ -563,12 +562,12 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         p->names = 0;
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
-                        if (func_020aaf40((u8 *)key, (u8 *)data_021010a8) != 0) {
+                        if (strcmp((u8 *)key, (u8 *)data_021010a8) != 0) {
                             func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
                             func_020585d4(ctx, 3, 1);
                             return 3;
                         }
-                        p->count = func_020ace00(value);
+                        p->count = atol(value);
                         p->names = (char **)func_020453e8(p->count * 4);
                         if (p->names == 0) {
                             func_0205ffc0(ctx, data_02100e20);
@@ -578,7 +577,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         do {
                             r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                             if (r != 0) return r;
-                            if (func_020aaf40((u8 *)key, (u8 *)data_02100fe8) == 0) {
+                            if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) {
                                 p->names[count] = (char *)func_020453e8(0x15);
                                 if (p->names[count] == 0) {
                                     func_0205ffc0(ctx, data_02100e20);
@@ -586,7 +585,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 }
                                 func_020604b0(p->names[count], value, 0x15);
                                 count++;
-                            } else if (func_020aaf40((u8 *)key, (u8 *)data_021010ac) == 0) {
+                            } else if (strcmp((u8 *)key, (u8 *)data_021010ac) == 0) {
                                 if (count != p->count) func_020a6d54(data_021010b4, data_02100e50, 0, 0x515);
                                 p->count = count;
                                 done = 1;

@@ -1,7 +1,8 @@
+#include <nnsys/g2d.h>
+
 extern int data_02104f4c[];
 extern const int data_ov002_022ca510[];
 extern unsigned char data_ov002_022d0f98[];
-extern int func_0207f05c(void *, const void *, int);
 typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
 void func_ov002_022b02d4(int *arg) {
     Sprite s;
@@ -20,7 +21,7 @@ void func_ov002_022b02d4(int *arg) {
         if (i == arg[2]) s.tile = (s.tile & ~0x3ff) | 0x60;
         else if (i == arg[1]) s.tile = (s.tile & ~0x3ff) | 0x58;
         else s.tile = (s.tile & ~0x3ff) | ((0x1400 + i * 0x400) / 128);
-        func_0207f05c(data_ov002_022d0f98, &s, 1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &s, 1);
         y += data_ov002_022ca510[i];
     }
 }

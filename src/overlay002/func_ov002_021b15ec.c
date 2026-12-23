@@ -1,11 +1,10 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
+
 struct Record { u16 id; u16 owner:1; u16 pad:13; u16 toggle:1; u16 spare:1; u16 bit0:1; u16 bit1:1; u16 more:4; u16 index:9; u16 last:1; u16 rest[9]; };
 struct Cmd { u16 cmd; u16 a[383]; union { u32 flags; struct { u32 busy:1; u32 rest:31; } bits; } f; };
 struct State { char p0[0x480]; int count; int selected; char p1[0x120]; int f5a8; char p2[0x28]; int n; int f5d8; unsigned char kinds[32]; u32 values[32]; char p3[0x10]; int f68c; int f690; int f694; int f698; };
-struct Global { char p0[0xd10]; int done; char p1[0x58]; int side; char p2[0x1c]; int f8c; };
 extern struct Cmd data_ov002_022cd968;
-extern struct Global data_ov002_022d016c;
+
 extern struct State data_ov002_022ce288;
 extern struct { int pad; int side; } data_ov002_022cd73c;
 extern struct Record data_ov002_022ce588[];
@@ -13,7 +12,6 @@ extern struct { u16 first; u16 second; u16 third; u16 rest[381]; } data_ov002_02
 extern u16 data_ov002_022cd96c[];
 extern char data_ov002_022cd300[], data_ov002_022d0f1c[];
 extern struct { char pad[12]; u16 c; u16 e; } data_ov002_022cdc68;
-extern struct { u16 flags; u16 pad; } data_ov002_022d0250[];
 extern int func_0202e234(int x);
 extern int func_ov002_021ae754(void);
 extern void *func_ov002_021b1ce0(void);
@@ -48,7 +46,7 @@ int func_ov002_021b15ec(void) {
     size = func_ov002_0229cd08((int)&data_ov002_022cd968);
     if (size == 0) {
         if (!func_ov002_0229cd34() || func_ov002_021b1ce0()) {
-            data_ov002_022d016c.done=1; return 0;
+            data_ov002_022cf16c.linkEnded=1; return 0;
         }
         return 1;
     }
@@ -89,7 +87,7 @@ int func_ov002_021b15ec(void) {
         } return 1;
     case 13: data_ov002_022cd968.f.flags |= 0x20; return 1;
     case 14:
-        data_ov002_022d016c.side=data_ov002_022cd73c.side^1;
+        data_ov002_022cf16c.selectionPlayer=data_ov002_022cd73c.side^1;
         func_ov002_02259774(data_ov002_022cd96a.first,data_ov002_022cd96a.second,data_ov002_022cd96a.third,3);
         data_ov002_022ce288.f68c=1;
         data_ov002_022cd968.f.flags |= 0x20; return 1;
@@ -103,13 +101,13 @@ int func_ov002_021b15ec(void) {
         data_ov002_022cd968.f.flags |= 0x10; return 1;
     case 16: data_ov002_022cd968.f.flags |= 0x20; return 1;
     case 17:
-        data_ov002_022d016c.side=data_ov002_022cd73c.side^1;
+        data_ov002_022cf16c.selectionPlayer=data_ov002_022cd73c.side^1;
         func_ov002_02259774(data_ov002_022cd96a.first,data_ov002_022cd96a.second,data_ov002_022cd96a.third,3);
         data_ov002_022ce288.f68c=1;
         data_ov002_022cd968.f.flags |= 0x20; return 1;
     case 30:
         func_ov002_0226ad24(data_ov002_022cd73c.side,data_ov002_022cd968.a[0],data_ov002_022cd96c,8);
-        data_ov002_022d016c.f8c=1; return 1;
+        data_ov002_022cf16c.requestRemote=1; return 1;
     case 31:
         COPY(data_ov002_022d0f1c,&data_ov002_022cd96a,16);
         data_ov002_022cd968.f.flags |= 0x200; return 1;
@@ -136,7 +134,7 @@ int func_ov002_021b15ec(void) {
         COPY(rec,data_ov002_022cd96c,24);
         if (!rec->bit1) {
             if (!func_0202e234(rec->id) && data_ov002_022cd73c.side==(rec->owner ^ rec->toggle))
-                data_ov002_022d0250[rec->index].flags |= 0x8000;
+                *(u16 *)&data_ov002_022cf16c.records[rec->index] |= 0x8000;
             func_ov002_021b0c54(rec,data_ov002_022ce288.selected);
         }
         if (!func_ov002_021fd928(rec)) { func_ov002_021b1458(25,0,0,0); return 1; }
@@ -151,12 +149,7 @@ int func_ov002_021b15ec(void) {
     case 6: return 1;
     case 7: func_ov002_021d48a8(data_ov002_022cd968.a[0],data_ov002_022cd968.a[1],data_ov002_022cd968.a[2],data_ov002_022cd968.a[3]); return 1;
     case 8: data_ov002_022cd968.f.flags |= 8; return 1;
-    case 1: data_ov002_022d016c.done=1; return 0;
-    default: func_ov002_021b1458(1,0,0,0); data_ov002_022d016c.done=1; return 0;
+    case 1: data_ov002_022cf16c.linkEnded=1; return 0;
+    default: func_ov002_021b1458(1,0,0,0); data_ov002_022cf16c.linkEnded=1; return 0;
     }
 }
-
-
-
-
-

@@ -5,8 +5,7 @@
  * Style A epilogue → routed via .legacy.c (mwcc 1.2/sp2p3).
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
 
 typedef struct list_node {
     struct list_node *next;

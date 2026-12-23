@@ -3,6 +3,8 @@
  * One file because the page state is defined here, with an initialiser: mwcc
  * 2.0 then reads its fields through .bss+0 and forms its address through the
  * symbol, which is where the two pool words for one address come from. */
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { char pad[4]; u16 page:8, cursor:8; u16 count:8, selected:8; u16 delta; char pada[2]; u32 bits[2]; int flags; u32 total; } State;
@@ -30,8 +32,6 @@ extern u32 func_02006164(void);
 extern u32 func_0200617c(void);
 extern u32 func_02006194(void);
 extern int func_02037208(int, int, int, int);
-extern void func_020944a4(int unused0, int unused1, int unused2);
-extern void func_02094504(int value, void *dest, int size);
 extern int func_ov008_021aa578(int, int, int, int);
 extern void func_ov008_021ab484(int x, int y, int row, int col, int cell, int scale, int priority, int mode);
 extern void func_ov008_021aba3c(int, int);
@@ -48,7 +48,7 @@ void func_ov008_021adaa8(int keep)
     int index;
     u16 count;
 
-    func_02094504(0, &data_ov008_021b2dc8, sizeof(State));
+    MIi_CpuClearFast(0, &data_ov008_021b2dc8, sizeof(State));
     if (keep != 0) return;
     index = data_ov008_021b2dc0.index;
     count = data_ov008_021b279c[index].count;
@@ -199,7 +199,7 @@ void func_ov008_021ae3a0(int a) {
         x = spacing * ((i%5)*2+1)-4;
         y = (i/5)*70+ybase;
         obj.attr = ((y-offset)&255) | 0xc000a000 | ((x & 0x1ff) << 16);
-        func_020944a4((int)&obj, (int)func_02005dac(2,0), 8);
+        MIi_CpuCopy16((int)&obj, (int)func_02005dac(2,0), 8);
         if (i == data_ov008_021b2dc8.cursor && a == 0) func_ov008_021aba3c(x-2,y-2);
         if (data_ov008_021b2dc8.bits[index/32] & (1 << (index%32))) func_ov008_021ab484(x+4,y+16-offset,0,0,28,2,1024,3);
         index++;

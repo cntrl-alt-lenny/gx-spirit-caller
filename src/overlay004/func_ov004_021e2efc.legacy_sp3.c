@@ -15,8 +15,8 @@ static inline void setPosition(UiOam *sprite, int x, int y) {
 void func_ov004_021e2efc(UiTask *task, void *arg) {
     int index;
 
-    data_ov004_02293ac4->frame = func_0208bd88(data_ov004_02293ac4->frame + 1, 0x28);
-    index = func_0208bde0(data_ov004_02293ac4->frame, 5) + 0x47;
+    data_ov004_02293ac4->frame = FX_ModS32(data_ov004_02293ac4->frame + 1, 0x28);
+    index = FX_DivS32(data_ov004_02293ac4->frame, 5) + 0x47;
     func_ov004_021fe828(0, index, data_ov004_02293ac4->oam);
     data_ov004_02293ac4->oam->attr2 = (data_ov004_02293ac4->oam->attr2 & ~0xc00) | 0x400;
     setMode(data_ov004_02293ac4->oam, 0, data_ov004_02208f60[data_ov004_02293ac4->type]);

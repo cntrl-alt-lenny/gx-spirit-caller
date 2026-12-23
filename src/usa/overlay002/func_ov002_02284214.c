@@ -1,6 +1,7 @@
-struct Slot13 { unsigned int id:13; char pad[16]; };
+#include "../game/ov002_duel.h"
+
 struct Entry { char pad[0x28]; int value; };
-extern char data_ov002_022cf08c[], data_ov002_022cf0cc[], data_ov002_022cf0c2[], data_ov002_022cf0c4[];
+
 extern char data_ov002_022cd444[], data_ov002_022cd46c[], data_ov002_022cd470[];
 extern int func_ov002_021b9dec(int, int);
 extern int func_ov002_021bd868(int, int);
@@ -11,11 +12,11 @@ int func_ov002_02284214(int player, int idx, int target, int flag) {
     int direct = target > 4;
     int opponent = 1-player;
     int life;
-    if (!((*(unsigned int *)(data_ov002_022cf0cc + (player&1)*0x868 + idx*0x14) >> 6)&1)) {
+    if (!((data_ov002_022cf08c.players[player&1].slots[idx].flags >> 6)&1)) {
         switch (func_ov002_021b9dec(player,idx)) {
         case 0x1115:
-            if (!func_ov002_021c023c(player,idx) || *(int *)(data_ov002_022cd46c+player*0xdc+idx*0x2c) < *(int *)(data_ov002_022cf08c+(opponent&1)*0x868)) {
-                if (flag && *(int *)(data_ov002_022cf08c+(player&1)*0x868)>4000) return 0;
+            if (!func_ov002_021c023c(player,idx) || *(int *)(data_ov002_022cd46c+player*0xdc+idx*0x2c) < data_ov002_022cf08c.players[opponent&1].lifePoints) {
+                if (flag && data_ov002_022cf08c.players[player&1].lifePoints>4000) return 0;
             }
             break;
         case 0x128f: case 0x12a0:
@@ -23,17 +24,17 @@ int func_ov002_02284214(int player, int idx, int target, int flag) {
                 int i;
                 int value = *(int *)(data_ov002_022cd46c+player*0xdc+idx*0x2c);
                 int found=0;
-                struct Slot13 *slot=(struct Slot13 *)(data_ov002_022cf08c+(player&1)*0x868+0x30);
+                Ov002Slot *slot = data_ov002_022cf08c.players[player&1].slots;
                 struct Entry *entry=(struct Entry *)(data_ov002_022cd444+player*0xdc);
                 for(i=0;i<5;i++,slot++,entry++) {
-                    if(slot->id && entry->value < value) found=1;
+                    if(slot->card.id && entry->value < value) found=1;
                 }
                 if(!found) return 0;
             }
             break;
         case 0x1419: case 0x1566: case 0x15d2: case 0x1912: case 0x1915:
             if(!direct) {
-                if(*(unsigned short *)(data_ov002_022cf0c2+(opponent&1)*0x868+target*0x14)) {
+                if(data_ov002_022cf08c.players[opponent&1].slots[target].value) {
                     if(*(int *)(data_ov002_022cd470+opponent*0xdc+target*0x2c)<1900) return 0;
                 } else {
                     int v=*(int *)(data_ov002_022cd46c+opponent*0xdc+target*0x2c);
@@ -42,11 +43,11 @@ int func_ov002_02284214(int player, int idx, int target, int flag) {
             }
             break;
         case 0x13a7:
-            if(*(unsigned short *)(data_ov002_022cf0c2+(opponent&1)*0x868+target*0x14)) return 0;
-            if(*(int *)(data_ov002_022cf08c+(player&1)*0x868)<=2000) return 0;
+            if(data_ov002_022cf08c.players[opponent&1].slots[target].value) return 0;
+            if(data_ov002_022cf08c.players[player&1].lifePoints<=2000) return 0;
             break;
         case 0x14d7:
-            if(*(unsigned short *)(data_ov002_022cf0c2+(opponent&1)*0x868+target*0x14)) return 0;
+            if(data_ov002_022cf08c.players[opponent&1].slots[target].value) return 0;
             break;
         case 0x182d:
             if(direct) return 1;
@@ -54,16 +55,15 @@ int func_ov002_02284214(int player, int idx, int target, int flag) {
         case 0x16bf: return 1;
         }
     }
-    life=*(int *)(data_ov002_022cf08c+(player&1)*0x868);
+    life=data_ov002_022cf08c.players[player&1].lifePoints;
     if(life>=300) life=300;
     if(!direct) {
-        if(func_ov002_021b9dec(opponent,target)==0x148a && *(unsigned short *)(data_ov002_022cf0c4+(opponent&1)*0x868+target*0x14)) {
+        if(func_ov002_021b9dec(opponent,target)==0x148a && data_ov002_022cf08c.players[opponent&1].slots[target].active) {
             int i;
-            char *row=data_ov002_022cf08c+(opponent&1)*0x868;
-            for(i=0;i<=4;i++,row+=0x14) {
+            for(i=0;i<=4;i++) {
                 int id=func_ov002_021b9dec(opponent,i);
                 if(id) {
-                    if(!*(unsigned short *)(row+0x38) || id!=0x148a) return 0;
+                    if(!data_ov002_022cf08c.players[opponent&1].slots[i].active || id!=0x148a) return 0;
                 }
             }
         }
@@ -74,7 +74,7 @@ int func_ov002_02284214(int player, int idx, int target, int flag) {
     } else {
         char *row=data_ov002_022cd46c+player*0xdc;
         int off=idx*0x2c;
-        if(*(int *)(row+off)>=*(int *)(data_ov002_022cf08c+(opponent&1)*0x868)) return 1;
+        if(*(int *)(row+off)>=data_ov002_022cf08c.players[opponent&1].lifePoints) return 1;
         switch(func_ov002_021b9dec(player,idx)) {
         case 0x1419: case 0x14d6: case 0x1566: case 0x15d2: case 0x1912: case 0x1915: case 0x1993: case 0x1a52: case 0x1a61: case 0x1a78:
             break;
@@ -87,5 +87,3 @@ int func_ov002_02284214(int player, int idx, int target, int flag) {
     }
     return 1;
 }
-
-

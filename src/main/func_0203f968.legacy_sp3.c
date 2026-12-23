@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { const char *key; char *value; } KeyValue;
 typedef struct { char pad[0x1a34]; KeyValue entries[0x20]; } Table;
 extern char *data_0219d9d4;
@@ -6,10 +8,9 @@ extern char data_020fe5dc[], data_020fe5e4[], data_020fe5f0[], data_020fe5fc[];
 extern char data_020fe604[], data_020fe60c[], data_020fe618[], data_020fe624[];
 extern char *func_02040de8(Table *table, const char *key);
 extern int func_020434e4(const char *s);
-extern int func_020ace00(const char *s);
 extern int func_02040d94(void *self, const char *key, char *buf, unsigned size);
 extern int func_02040d54(int arg0, int arg1, int arg2, int arg3);
-extern int func_020acd38(const char *str, char **endptr, int base);
+extern int strtol(const char *str, char **endptr, int base);
 extern int func_020aaddc(const char *s);
 
 int func_0203f968(void) {
@@ -20,7 +21,7 @@ int func_0203f968(void) {
     if (end != 0) func_020434e4(end);
     end = 0;
     data_021aa460 = 0;
-    status = func_020ace00(func_02040de8(*(Table **)(data_0219d9d4 + 0x1314), data_020fe5e4));
+    status = atol(func_02040de8(*(Table **)(data_0219d9d4 + 0x1314), data_020fe5e4));
     if (data_021aa460 == 0x22) {
         *(int *)(data_0219d9d4 + 0x1008) = 0x4e85;
         return 12;
@@ -33,7 +34,7 @@ int func_0203f968(void) {
         *(int *)(data_0219d9d4 + 0x1008) = 0x4e85;
         return 14;
     }
-    value = func_020acd38(data_0219d9d4 + 0x100c, &end, 10);
+    value = strtol(data_0219d9d4 + 0x100c, &end, 10);
     if (end != data_0219d9d4 + 0x100c + func_020aaddc(data_0219d9d4 + 0x100c)) {
         *(int *)(data_0219d9d4 + 0x1008) = 0x4e85;
         return 12;

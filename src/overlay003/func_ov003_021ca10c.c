@@ -3,14 +3,14 @@
  * drop the 2D engines, clear both BGxCNT blocks and reset both blend regs, mix
  * the page seed into the RNG, and re-register the default vblank handler.
  * Returns 1. (ov003_core.h) */
+#include <nitro/gx.h>
+
 extern void func_ov003_021cbb78(void *);
 extern void func_02005c60(int);
 extern void func_02001ba4(void);
 extern void func_0202c1ac(void);
 extern void func_0202af40(void);
 extern void func_02006918(void);
-extern void func_0208c8cc(int, int, int);
-extern void func_0208c8b0(int);
 extern void func_0208e2f4(int, int, int);
 extern void func_020057dc(void (*)(void));
 extern void func_0201261c(void);
@@ -28,8 +28,8 @@ int func_ov003_021ca10c(void) {
     func_0202c1ac();
     func_0202af40();
     func_02006918();
-    func_0208c8cc(1, 0, 1);
-    func_0208c8b0(0);
+    GX_SetGraphicsMode(1, 0, 1);
+    GXS_SetGraphicsMode(0);
     {
         volatile unsigned long *a = (volatile unsigned long *)0x04000014;
         volatile unsigned long *b = (volatile unsigned long *)0x04001010;

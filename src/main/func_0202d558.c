@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+
 typedef unsigned short u16;
 typedef struct { unsigned int a,b; char pad8[0x14]; unsigned int low8:8; unsigned int:24; char pad20[4]; unsigned int:17; unsigned int mid4:4; unsigned int:11; } state_t;
 typedef struct { unsigned int f_0, f_4; } Dims02001e94;
@@ -25,8 +28,6 @@ extern void func_0202d2dc(int a);
 extern void func_0202d3c4(int a0);
 extern void func_0202d4a8(int a0, int a1);
 extern int func_0202e234(int x);
-extern void func_02094504(int value, void *dst, int size);
-extern int func_020a978c(char *dst, const char *fmt, ...);
 
 void func_0202d558(void) {
     char atkText[0x20];
@@ -47,12 +48,12 @@ void func_0202d558(void) {
         icon[0x21] = 0x210a;
     }
     base = func_0201d530(data_0219ad48.fg) + 0x1e60;
-    func_02094504(0, (void *)base, 0x280);
+    MIi_CpuClearFast(0, (void *)base, 0x280);
     func_02001d0c(&data_02102c90, 10, 2);
     func_02005088(&data_02102c90, func_0202b830(func_0202b890(data_0219ad48.id)), base, 2, 2, 12);
     func_02001e94((Dims02001e94 *)&data_02102c90, (u16 *)(func_0201d4b4(data_0219ad48.fg) + 0x584), 0xf3, 1);
     base = func_0201d530(data_0219ad48.fg) + 0x1a20;
-    func_02094504(0, (void *)base, 0x440);
+    MIi_CpuClearFast(0, (void *)base, 0x440);
     if (func_0202e234(data_0219ad48.id) != 0) {
         int old;
         int def;
@@ -62,9 +63,9 @@ void func_0202d558(void) {
         atk = func_0202b950(data_0219ad48.id);
         def = func_0202b980(data_0219ad48.id);
         if (atk == 0xffff) __memcpy(atkText, data_020c6d44, 9);
-        else func_020a978c(atkText, data_020c6d50, atk);
+        else sprintf(atkText, data_020c6d50, atk);
         if (def == 0xffff) __memcpy(defText, data_020c6d58, 9);
-        else func_020a978c(defText, data_020c6d64, def);
+        else sprintf(defText, data_020c6d64, def);
         func_02001d0c(&data_02102c90, 0x11, 2);
         func_02001d84(&data_02102c90, 8, 0);
         data_02102c7c = 1;

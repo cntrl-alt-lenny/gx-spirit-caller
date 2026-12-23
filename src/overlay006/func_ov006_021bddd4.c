@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     int cmd;
     int a;
@@ -6,7 +8,6 @@ typedef struct {
 
 extern char data_ov006_0224f448[];
 extern char data_ov006_0225e068[];
-extern void Copy32(const void *src, void *dst, int n);
 extern int func_ov006_021be0b0(char *self, int from, int to);
 extern int func_ov006_021bcb94(char *self, int a, int b);
 extern int func_ov006_021bf01c(char *self);

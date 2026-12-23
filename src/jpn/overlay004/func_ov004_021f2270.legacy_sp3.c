@@ -36,8 +36,7 @@ extern const char data_ov004_0220ab6c[];            /* "char/jb3List.nsc.l" */
 
 /* Upload to the bottom display: characters of the fourth background, and its
  * screen. */
-extern void func_0208f630(void *src, int offset, u32 size);
-extern void func_0208f970(void *src, int offset, u32 size);
+extern void GX_LoadBG3Char(const void *src, unsigned int offset, unsigned int size);
 
 static inline void *LoadFile(const char *path) {
     const char *name = func_ov004_021e3944(path);
@@ -53,11 +52,11 @@ void func_ov004_021f2270(void) {
 
     REG_BG2CNT = REG_BG2CNT & (BGCNT_PRIORITY | BGCNT_MOSAIC) | 14 << BGCNT_SCREEN_SHIFT |
                  6 << BGCNT_CHARS_SHIFT;
-    func_ov004_021e38fc(data_ov004_0220ab28, func_0208fe34);
-    func_ov004_021e38fc(data_ov004_0220ab3c, func_0208f630);
-    func_ov004_021e38fc(data_ov004_0220ab54, func_0208f700);
-    func_ov004_021e38fc(palette.path, func_0208ff04);
-    func_ov004_021e38fc(data_ov004_0220ab6c, func_0208f970);
+    func_ov004_021e38fc(data_ov004_0220ab28, GX_LoadOBJPltt);
+    func_ov004_021e38fc(data_ov004_0220ab3c, GX_LoadBG3Char);
+    func_ov004_021e38fc(data_ov004_0220ab54, GX_LoadBG2Char);
+    func_ov004_021e38fc(palette.path, GX_LoadBGPltt);
+    func_ov004_021e38fc(data_ov004_0220ab6c, GX_LoadBG3Scr);
     data_ov004_02293974->map = LoadFile(map.path);
     func_ov004_021f7054(data_ov004_02293974->map);
     func_ov004_021f700c();

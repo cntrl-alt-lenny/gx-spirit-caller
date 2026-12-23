@@ -12,6 +12,7 @@
  * at the element-read sites.
  */
 #include "ov016_core.h"
+#include <nitro/os_format.h>
 
 extern void Task_InvokeLocked(void *p);
 extern void func_ov016_021b8a30(void *arg0, void **arg1);
@@ -19,7 +20,6 @@ extern void func_ov016_021b894c(void *arg0, void **arg1);
 extern void func_ov016_021b8b10(void *arg0, void **arg1);
 extern void func_ov016_021b8bf4(void *arg0, void **arg1);
 extern void func_ov016_021b8cd8(void *arg0, void **arg1);
-extern void OS_SPrintf(void *out, void *fmt);
 extern void func_0201ef3c(int a, void *b, void *c);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(void *a, void *b, void *c, int d, int e, int f,

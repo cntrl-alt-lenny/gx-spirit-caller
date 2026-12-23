@@ -1,10 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct node { char _pad[8]; u16 arr8[5]; u16 f18; };
 typedef struct { u16 id; u16 side:1; u16 rest:15; u16 pad4; u16 count:8; u16 rest6:8; } Obj;
-typedef struct { u32 id:13; u32 rest:19; char pad[16]; } Entry;
-extern char data_ov002_022cf08c[];
+
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_0202e1e0(int x);
 extern int func_0202e2a4(int unused0);
@@ -21,7 +19,7 @@ int func_ov002_0228b7b8(Obj *self, Obj *other)
         side = (u8)pair;
         slot = (u8)((u16)pair >> 8);
         if (side == self->side && slot <= 4) {
-            id = ((Entry *)(data_ov002_022cf08c + (side & 1) * 0x868 + slot * 0x14 + 0x30))->id;
+            id = data_ov002_022cf08c.players[side & 1].slots[slot].card.id;
             if (func_0202e1e0(id) != 0 && func_0202e2a4(id) == 0) {
                 if (func_ov002_021c1008(side, slot, 1) == self->side) return 1;
             }
@@ -29,4 +27,3 @@ int func_ov002_0228b7b8(Obj *self, Obj *other)
     }
     return 0;
 }
-

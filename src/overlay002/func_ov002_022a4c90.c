@@ -1,3 +1,8 @@
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct {
@@ -15,11 +20,6 @@ extern void *func_02006c0c(void *, int, int);
 extern void Task_Invoke(void *);
 extern int func_02037208(int, int, int, int);
 extern void func_0208b0f0(int, int, int);
-extern void func_0208c8b0(unsigned int);
-extern int func_0208df94(void);
-extern int func_0208e0a0(void);
-extern void func_02094504(int, int, unsigned int);
-extern int OS_SPrintf(char *, const char *, ...);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern char data_ov002_022cbf68[];
 extern char data_ov002_022d0fd4[];
@@ -31,13 +31,13 @@ void func_ov002_022a4c90(int *p) {
     struct Mtx22 m;
 
     int mode, x, y;
-    func_0208c8b0(5);
+    GXS_SetGraphicsMode(5);
     *(volatile u16 *)0x0400100c &= ~3;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5e10;
-    func_02094504(0, func_0208e0a0(), 0x800);
+    MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
     *(volatile u16 *)0x0400100e &= ~3;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x5f18;
-    func_02094504(0, func_0208df94(), 0x800);
+    MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
     OS_SPrintf(buf, data_ov002_022cbf68, p[1]);
     func_0201d47c(&o);
     o.task = func_02006c0c(buf, 4, 0);

@@ -1,10 +1,4 @@
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
-
-struct Slot {
-    unsigned int lo : 13;
-    unsigned int rest : 19;
-};
+#include "game/ov002_duel.h"
 
 struct Obj {
     char pad0[2];
@@ -14,14 +8,14 @@ struct Obj {
 
 int func_ov002_021f1d54(struct Obj *obj, unsigned int player, unsigned int kind)
 {
-    struct Slot *slot;
+    Ov002CardWord *slot;
 
-    slot = (struct Slot *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x30 + kind * 20);
-    if (slot->lo == 0) {
+    slot = &data_ov002_022cf16c.players[player & 1].slots[kind].card;
+    if (slot->id == 0) {
         return 0;
     }
     if (obj->player == player) {
         return 0;
     }
-    return *(unsigned short *)(data_ov002_022cf1a4 + (player & 1) * 0x868 + kind * 20) == 0;
+    return data_ov002_022cf16c.players[player & 1].slots[kind].active == 0;
 }

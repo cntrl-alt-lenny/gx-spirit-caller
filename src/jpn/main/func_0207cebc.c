@@ -1,7 +1,7 @@
-/* func_0207cebc: minimal pass-through thunk to func_02098fec. */
+/* func_0207cebc: minimal pass-through thunk to DGT_Hash1GetDigest_R. */
 
-extern void func_02098fec(void *p);
+extern void DGT_Hash1GetDigest_R(void *p);
 
 void func_0207cebc(void *p) {
-    func_02098fec(p);
+    DGT_Hash1GetDigest_R(p);
 }

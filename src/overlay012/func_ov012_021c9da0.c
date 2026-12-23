@@ -2,6 +2,14 @@
  * The original reaches the members of the state through data_ov012_021cc6a0, the variable before it.
  * mwccarm does that only in the file that defines both, so these functions belong together. */
 #include "game/ov012_state.h"
+#include <nitro/g3.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <nnsys/fnd.h>
+#include <nnsys/g2d.h>
+#include <nnsys/g3d_glb.h>
+#include <nnsys/gfd.h>
 
 typedef unsigned short u16;
 typedef struct { int x, y, z; } Vec;
@@ -80,30 +88,8 @@ extern char *func_0202c0c0(int id);
 extern void func_0202c1ac(void);
 extern int func_02037208(int, int, int, int);
 extern int func_020373cc(int, int, int, int);
-extern void func_0207deb0(Ov012Heap *heap, int a, int b);
-extern void func_0207e124(unsigned int slots, int callbacks);
-extern void func_0207e370(int size, int flag);
-extern void NNS_G2dTickCellAnimation(void *p, int value);
-extern void func_0208232c(void);
-extern void func_0208c8b0(unsigned int v);
-extern void func_0208c8cc(u32 a, u32 b, u32 c);
-extern void func_0208c940(void);
 extern int func_0208cc90(void);
-extern void func_0208cfa4(int v);
-extern void func_0208d030(int v);
-extern void func_0208d0bc(int v);
-extern void func_0208d138(int v);
-extern void func_0208d1e4(int);
-extern void func_0208d6f4(int v);
-extern void func_0208d7ac(int v);
-extern void func_0208d8c0(int v);
-extern void func_0208da2c(u16 v);
-extern void func_0208e5ec(int, int, short, int, int);
-extern void func_0208e7ac(void);
-extern void func_02094504(int value, void *dst, int size);
-extern void Fill32(int value, void *dst, int size);
 extern char *GetSystemWork(void);
-extern int OS_SPrintf(char *buffer, const char *format, ...);
 extern void Task_Invoke(void *p);
 extern void Task_InvokeLocked(void *p);
 
@@ -250,34 +236,34 @@ void func_ov012_021c9e1c(void) {
 int func_ov012_021c9f48(void) {
     Fill32(0,&data_ov012_021cc6dc,sizeof(Ov012State));
     func_0200592c();
-    func_0208d1e4(0x1ff);
-    func_02094504(0,(void *)0x6800000,0xa4000);
+    GX_SetBankForLCDC(0x1ff);
+    MIi_CpuClearFast(0,(void *)0x6800000,0xa4000);
     func_0208cc90();
-    func_02094504(0xc0,(void *)0x7000000,0x400);
-    func_02094504(0,(void *)0x5000000,0x400);
+    MIi_CpuClearFast(0xc0,(void *)0x7000000,0x400);
+    MIi_CpuClearFast(0,(void *)0x5000000,0x400);
     func_ov000_021ab21c();
-    func_0208e7ac();
-    func_0208da2c(1);
-    func_0208d7ac(0x40);
-    func_0208d8c0(2);
-    func_0208d6f4(0x20);
-    func_0208c8cc(1,0,0);
+    G3X_InitMtxStack();
+    GX_SetBankForBG(1);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForOBJExtPltt(0x20);
+    GX_SetGraphicsMode(1,0,0);
     func_ov000_021ab4bc(0,0x12);
     *(volatile u16 *)0x4000060 &= 0xffffcffd;
     *(volatile u16 *)0x4000060 = (*(volatile u16 *)0x4000060 & ~0x3000) | 0x10;
     *(volatile u16 *)0x4000060 &= 0xcffb;
     *(volatile u16 *)0x4000060 = (*(volatile u16 *)0x4000060 & ~0x3000) | 8;
     *(volatile u32 *)0x4000540 = 2;
-    func_0208e5ec(0,0x1f,0x7fff,0x3f,0);
+    G3X_SetClearColor(0,0x1f,0x7fff,0x3f,0);
     *(volatile u32 *)0x4000580 = 0xbfff0000;
-    func_0207deb0(&data_ov012_021cc6dc.heap,*(int *)(data_02104f1c+0x1c),4);
-    func_0207e124(2,1);
-    func_0207e370(0x10000,1);
-    func_0208d138(4);
-    func_0208d0bc(8);
-    func_0208d030(0x80);
-    func_0208cfa4(0x100);
-    func_0208c8b0(0);
+    NNS_FndInitAllocatorForExpHeap(&data_ov012_021cc6dc.heap,*(int *)(data_02104f1c+0x1c),4);
+    NNS_GfdInitFrmTexVramManager(2,1);
+    NNS_GfdInitFrmPlttVramManager(0x10000,1);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBGExtPltt(0x80);
+    GX_SetBankForSubOBJExtPltt(0x100);
+    GXS_SetGraphicsMode(0);
     func_ov000_021ab4bc(1,0x11);
     *(volatile u16 *)0x4000304 &= ~0x8000;
     *(volatile u32 *)0x4000000 = (*(volatile u32 *)0x4000000 & 0xffcfffef) | 0x200010;
@@ -289,7 +275,7 @@ int func_ov012_021c9f48(void) {
     func_ov000_021aae54();
     func_02005bfc(1);
     func_02005bfc(2);
-    func_0208232c();
+    NNS_G3dGlbInit();
     data_ov012_021cc6dc.shown = 0xff;
     data_ov012_021cc6dc.x=0;
     data_ov012_021cc6dc.y=0;
@@ -452,7 +438,7 @@ void func_ov012_021ca6dc(void) {
     Task_Invoke(sprite.picture);
     state->picture = 0;
     func_ov000_021ab4bc(0, 1);
-    func_0208c8cc(1, 0, 0);
+    GX_SetGraphicsMode(1, 0, 0);
 }
 
 void func_ov012_021ca814(int mode) {
@@ -545,7 +531,7 @@ int func_ov012_021ca964(void) {
  if(func_0200a40c()==0) {func_ov000_021ac538(entry,0);func_ov000_021ac560(entry,0);}
  else if(p->sound==0) func_ov000_021ac508(entry,a,0);
  }
- func_02005800(func_ov012_021c9d8c);func_ov012_021c9e1c();func_0208c940();
+ func_02005800(func_ov012_021c9d8c);func_ov012_021c9e1c();GX_DispOn();
  *(volatile unsigned *)0x04001000 |= 0x10000;
  func_ov000_021b282c(1);
  if(((SysFlags *)(GetSystemWork()+0x900))->mode!=0) ((SysFlags *)(GetSystemWork()+0x900))->mode=0;

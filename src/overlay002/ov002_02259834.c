@@ -1,4 +1,5 @@
-/* func_ov002_02259834: clear two distant fields of data_ov002_022d016c.
+/* func_ov002_02259834: clear selectionKind and selectedAction
+ * of data_ov002_022cf16c (the pool holds data_ov002_022d016c, 0x1000 further on).
  *
  *     ldr r0, .L_02259848
  *     mov r1, #0x0
@@ -7,17 +8,9 @@
  *     bx  lr
  *  .L_02259848: .word data_ov002_022d016c
  */
-
-typedef struct {
-    char _pad_d48[0xd48];
-    int  f_d48;
-    char _pad_d4c[0xd64 - 0xd48 - 4];
-    int  f_d64;
-} ov002_d016c_t;
-
-extern ov002_d016c_t data_ov002_022d016c;
+#include "game/ov002_duel.h"
 
 void func_ov002_02259834(void) {
-    data_ov002_022d016c.f_d48 = 0;
-    data_ov002_022d016c.f_d64 = 0;
+    data_ov002_022cf16c.selectionKind = 0;
+    data_ov002_022cf16c.selectedAction = 0;
 }

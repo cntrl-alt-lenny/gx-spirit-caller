@@ -11,7 +11,7 @@
  * (#217/#219).
  */
 
-extern void OSi_PostIrqEvent(int event);
+#include <nitro/os_irq.h>
 
 void OSi_IrqHandlerDma2(void) {
     OSi_PostIrqEvent(2);

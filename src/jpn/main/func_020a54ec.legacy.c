@@ -1,8 +1,8 @@
+#include <nitro/os_irq.h>
+
 typedef struct {
     int a, b, c, active;
 } Entry;
-extern int OS_DisableIrq(void); /* The assembly primitive returns the old IRQ mask in r0. */
-extern void OS_RestoreIrq(int unused0);
 extern void func_02093b08(void);
 
 void func_020a54ec(char *ctx, int a, int b, int c, int active) {

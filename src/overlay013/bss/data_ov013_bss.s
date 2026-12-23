@@ -1,20 +1,18 @@
-; Cluster A wave 4 — overlay 013 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 5 .bss symbols, range 0x021cbc00..0x021cc1e0.
+; Variables of overlay 13 that start at zero. The labels behind gOv013_Work are places inside it.
 
         .bss
 
-        .global data_ov013_021cbc00
-data_ov013_021cbc00:
+        .global gOv013_Scene
+gOv013_Scene:
         .space 0x3c
-        .global data_ov013_021cbc3c
-data_ov013_021cbc3c:
+        .global gOv013_Work
+gOv013_Work:
         .space 0x70
-        .global data_ov013_021cbcac
-data_ov013_021cbcac:
+        .global gOv013_Allocator
+gOv013_Allocator:
         .space 0x114
-        .global data_ov013_021cbdc0
-data_ov013_021cbdc0:
+        .global gOv013_MenuText
+gOv013_MenuText:
         .space 0x25c
         .global data_ov013_021cc01c
 data_ov013_021cc01c:

@@ -11,7 +11,7 @@ extern Ids data_0219d9d8;
 extern int func_02040e3c(void *, int);
 extern int func_0203f968(void);
 extern int func_02044e58(Ids *ids, void *arg);
-extern int func_02044ea8(void *arg);
+extern int DWCi_AUTH_MakeWiFiID(void *arg);
 extern int func_02044cb8(Ids *ids);
 
 int func_0203fc70(void) {
@@ -52,7 +52,7 @@ int func_0203fc70(void) {
             *(int *)(data_0219d9d4 + 0x1008) = 0x4e8c;
             return 17;
         }
-        func_02044ea8((void *)(((unsigned int)p + 0x1f) & ~0x1f));
+        DWCi_AUTH_MakeWiFiID((void *)(((unsigned int)p + 0x1f) & ~0x1f));
         free(data_020fe640, p, 0);
         *(int *)(data_0219d9d4 + 0x1008) = 0x4e8c;
         return 17;

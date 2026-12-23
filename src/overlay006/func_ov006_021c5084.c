@@ -1,6 +1,7 @@
 /* func_ov006_021c5084: clear a scratch buffer, reset two slots, stash the
  * handle arg, and hand off to the builder; return 1. */
-extern void Fill32(int v, void *dst, int n);
+#include <nitro/mi.h>
+
 extern void func_ov006_021c5b00(int *a);
 extern char data_ov006_0225dc34[];
 int func_ov006_021c5084(int *a, int handle) {

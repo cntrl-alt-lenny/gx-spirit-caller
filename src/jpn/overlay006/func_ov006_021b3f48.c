@@ -7,7 +7,7 @@
 extern void func_02007188(int, int, void *);
 extern int data_ov006_0224f170[];
 extern int (*data_ov006_021cba30[])(void);
-extern char data_ov006_021cb438[];
+extern int func_ov004_021cb438(void);
 int func_ov006_021b3f48(void) {
     data_ov006_0224f170[4] = 2;
     {
@@ -18,6 +18,6 @@ int func_ov006_021b3f48(void) {
             return 0;
         }
     }
-    func_02007188(4, 1, data_ov006_021cb438);
+    func_02007188(4, 1, func_ov004_021cb438);
     return 1;
 }

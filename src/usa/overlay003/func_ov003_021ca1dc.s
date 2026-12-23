@@ -40,13 +40,13 @@
         .extern func_0202c06c
         .extern func_02034734
         .extern Vram_GetBankBaseE
-        .extern func_0208de24
-        .extern func_0208e0c4
-        .extern func_0208e0e4
-        .extern func_0208e118
-        .extern func_0208e138
-        .extern func_02094410
-        .extern func_0209445c
+        .extern G2_GetBG1CharPtr
+        .extern G2S_GetBG1ScrPtr
+        .extern G2_GetBG1ScrPtr
+        .extern G2S_GetBG0ScrPtr
+        .extern G2_GetBG0ScrPtr
+        .extern MIi_CpuClearFast
+        .extern MIi_CpuCopyFast
         .extern func_020aace8
         .extern func_ov003_021ca174
         .extern Bg_FillTileRect
@@ -69,7 +69,7 @@ func_ov003_021ca1dc:
     ldr r0, _LIT1
     mov r1, #0x5000000
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, _LIT2
     add r0, sp, #0xe8
     mov r2, #0x0
@@ -77,7 +77,7 @@ func_ov003_021ca1dc:
     ldr r1, _LIT3
     add r0, sp, #0xe8
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     add r0, sp, #0x108
     bl func_0201d428
     ldr r0, _LIT4
@@ -202,7 +202,7 @@ func_ov003_021ca1dc:
     ldr r0, [sp, #0x108]
     bl Task_Invoke
     mov r5, #0x2
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     mov r6, r0
     ldr r0, _LIT9
     mov r1, #0x6
@@ -211,7 +211,7 @@ func_ov003_021ca1dc:
     ldr r0, _LIT10
     bl func_0202c06c
     mov r4, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r2, r0, #0x1a80
     mov r0, #0x3
     str r0, [sp]
@@ -230,7 +230,7 @@ func_ov003_021ca1dc:
     mov r2, #0xd4
     mov r3, #0x6
     bl Bg_FillTileRect
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     add r4, r0, #0x1e
     ldr r0, _LIT9
     mov r1, #0x6
@@ -239,7 +239,7 @@ func_ov003_021ca1dc:
     ldr r0, _LIT11
     bl func_0202c06c
     mov r6, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r2, r0, #0x1c00
     mov r0, #0x3
     str r0, [sp]
@@ -262,7 +262,7 @@ func_ov003_021ca1dc:
     ldr r0, [r0, r9, lsl #0x2]
     cmp r0, #0x0
     bne .L_3a0
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     add r4, r0, #0x5e
     ldr r0, _LIT9
     mov r1, #0x6
@@ -271,7 +271,7 @@ func_ov003_021ca1dc:
     ldr r0, _LIT12
     bl func_0202c06c
     mov r5, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r2, r0, #0x1d80
     mov r0, #0x3
     str r0, [sp]
@@ -292,17 +292,17 @@ func_ov003_021ca1dc:
     bl Bg_FillTileRect
     b .L_434
 .L_3a0:
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     mov r4, r0
     ldr r0, _LIT9
     mov r1, #0x6
     mov r2, #0x3
     bl func_02001cec
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r1, r0, #0x1f00
     mov r0, #0x0
     mov r2, #0x240
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT13
     ldr r0, [r0, #0x4]
     mov r0, r0, lsl #0x1d
@@ -311,7 +311,7 @@ func_ov003_021ca1dc:
     addeq r5, r5, #0x8
     bl func_0202c06c
     mov r6, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     add r2, r0, #0x1f00
     mov r0, #0xa
     str r0, [sp]
@@ -331,7 +331,7 @@ func_ov003_021ca1dc:
     bl Bg_FillTileRect
 .L_434:
     mov sl, #0x0
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     add r0, r0, #0x5a
     str r0, [sp, #0x70]
     ldr r0, [sp, #0x18]
@@ -396,7 +396,7 @@ func_ov003_021ca1dc:
     addge sl, sl, #0x14
     rsblt r0, r0, #0x8e
     addlt sl, sl, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     mov r3, r0
     mov r2, #0x1
     str r2, [sp]
@@ -414,7 +414,7 @@ func_ov003_021ca1dc:
     addge sl, sl, #0x14
     rsblt r0, r0, #0x8e
     addlt sl, sl, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     mov r3, r0
     mov r2, #0x1
     mov r1, r4
@@ -436,7 +436,7 @@ func_ov003_021ca1dc:
     mov r3, #0x14
     str r4, [sp, #0x4]
     bl Bg_FillTileRect
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     add r6, r0, #0x9a
     ldr r0, [sp, #0x18]
     mov r1, #0x1
@@ -454,7 +454,7 @@ func_ov003_021ca1dc:
     addge r4, r4, #0x14
     rsblt r0, r0, #0x8e
     addlt r4, r4, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     mov r3, r0
     mov r2, #0x1
     mov r1, r5
@@ -483,7 +483,7 @@ func_ov003_021ca1dc:
     mov r6, #0x0
     bl func_ov003_021cccb4
     mov r5, r0
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     add r4, r0, #0xda
     ldr r0, _LIT9
     mov r1, #0x14
@@ -497,7 +497,7 @@ func_ov003_021ca1dc:
     addge r6, r6, #0x14
     rsblt r0, r0, #0x8e
     addlt r6, r6, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     mov r3, r0
     mov r2, #0x1
     mov r1, r5
@@ -531,7 +531,7 @@ func_ov003_021ca1dc:
     bl func_02001d48
     add r0, sp, #0xd0
     ldr r6, [r0, r4, lsl #0x2]
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     add r4, r0, #0x6a
     ldr r0, _LIT9
     mov r1, #0xa
@@ -541,7 +541,7 @@ func_ov003_021ca1dc:
     mov r1, #0xc
     bl func_02005488
     mov r5, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     rsb r2, r5, #0x50
     add r2, r2, r2, lsr #0x1f
     mov r3, r2, asr #0x1
@@ -589,7 +589,7 @@ func_ov003_021ca1dc:
     bl func_0201e564
     ldr r0, [sp, #0x108]
     bl Task_Invoke
-    bl func_0208e138
+    bl G2_GetBG0ScrPtr
     ldr r1, _LIT16
     mov r2, #0x0
 .L_82c:
@@ -604,7 +604,7 @@ func_ov003_021ca1dc:
     ldr r1, _LIT18
     mov r2, #0x20
     str r4, [r3, #0x4]
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, _LIT2
     add r0, sp, #0xe8
     mov r2, #0x0
@@ -612,7 +612,7 @@ func_ov003_021ca1dc:
     ldr r1, _LIT19
     add r0, sp, #0xe8
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r0, _LIT13
     ldr r0, [r0, #0x4]
     mov r0, r0, lsl #0x1d
@@ -741,7 +741,7 @@ func_ov003_021ca1dc:
     ldr r0, [sp, #0x108]
     bl Task_Invoke
     mov r9, #0x2
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     mov r5, r0
     ldr r0, _LIT9
     mov r1, #0x6
@@ -769,7 +769,7 @@ func_ov003_021ca1dc:
     mov r2, #0xd4
     mov r3, #0x6
     bl Bg_FillTileRect
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     add r4, r0, #0x1e
     ldr r0, _LIT9
     mov r1, #0x6
@@ -801,7 +801,7 @@ func_ov003_021ca1dc:
     ldr r0, [r0, r8, lsl #0x2]
     cmp r0, #0x0
     bne .L_bd8
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     add r4, r0, #0x5e
     ldr r0, _LIT9
     mov r1, #0x6
@@ -831,7 +831,7 @@ func_ov003_021ca1dc:
     bl Bg_FillTileRect
     b .L_c6c
 .L_bd8:
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     mov r4, r0
     ldr r0, _LIT9
     mov r1, #0x6
@@ -841,7 +841,7 @@ func_ov003_021ca1dc:
     add r1, r0, #0x1f00
     mov r0, #0x0
     mov r2, #0x240
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT13
     ldr r0, [r0, #0x4]
     mov r0, r0, lsl #0x1d
@@ -869,7 +869,7 @@ func_ov003_021ca1dc:
     mov r3, #0x6
     bl Bg_FillTileRect
 .L_c6c:
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     add r0, r0, #0x5a
     str r0, [sp, #0x74]
     ldr r0, [sp, #0x18]
@@ -974,7 +974,7 @@ func_ov003_021ca1dc:
     mov r3, #0x14
     str r4, [sp, #0x4]
     bl Bg_FillTileRect
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     add r6, r0, #0x9a
     ldr r0, [sp, #0x18]
     mov r1, r4
@@ -1021,7 +1021,7 @@ func_ov003_021ca1dc:
     mov r1, r6
     bl func_ov003_021cccb4
     mov r5, r0
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     add r4, r0, #0xda
     ldr r0, _LIT9
     mov r1, #0x14
@@ -1087,7 +1087,7 @@ _LIT21: .word data_ov003_021cf158
     bl func_02001d48
     add r0, sp, #0xd0
     ldr r6, [r0, r4, lsl #0x2]
-    bl func_0208e0c4
+    bl G2S_GetBG1ScrPtr
     add r4, r0, #0x6a
     ldr r0, _LIT9
     mov r1, #0xa
@@ -1146,7 +1146,7 @@ _LIT21: .word data_ov003_021cf158
     bl func_0201e564
     ldr r0, [sp, #0x108]
     bl Task_Invoke
-    bl func_0208e118
+    bl G2S_GetBG0ScrPtr
     ldr r1, _LIT16
     mov r2, #0x0
 .L_10ac:
@@ -1169,7 +1169,7 @@ _LIT21: .word data_ov003_021cf158
     str r5, [sp, #0x84]
     str r4, [sp, #0x88]
     str r3, [sp, #0x8c]
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT9
     mov r1, #0x10
     mov r2, #0x2
@@ -1205,7 +1205,7 @@ _LIT21: .word data_ov003_021cf158
     mov r0, r9
     add r1, fp, r4, asr #0x1
     mov r2, #0x80
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     add r0, sp, #0x330
     add sl, r0, r5, asr #0x1
     add r0, r6, #0x1
@@ -1215,17 +1215,17 @@ _LIT21: .word data_ov003_021cf158
     mov r0, sl
     add r1, r1, r5, asr #0x1
     mov r2, #0x80
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, [sp, #0x5c]
     mov r0, r9
     add r1, r1, r4, asr #0x1
     mov r2, #0x80
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, [sp, #0x60]
     mov r0, sl
     add r1, r1, r5, asr #0x1
     mov r2, #0x80
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     add r6, r6, #0x2
     add r7, r7, #0x200
     add r8, r8, #0x1
@@ -1234,7 +1234,7 @@ _LIT21: .word data_ov003_021cf158
     add r1, sp, #0x130
     mov r0, #0x0
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, _LIT9
     mov r1, #0x10
     mov r2, #0x2
@@ -1270,7 +1270,7 @@ _LIT21: .word data_ov003_021cf158
     mov r0, r9
     add r1, fp, r4, asr #0x1
     mov r2, #0x80
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     add r0, sp, #0x330
     add sl, r0, r5, asr #0x1
     add r0, r6, #0x1
@@ -1280,17 +1280,17 @@ _LIT21: .word data_ov003_021cf158
     mov r0, sl
     add r1, r1, r5, asr #0x1
     mov r2, #0x80
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, [sp, #0x68]
     mov r0, r9
     add r1, r1, r4, asr #0x1
     mov r2, #0x80
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, [sp, #0x6c]
     mov r0, sl
     add r1, r1, r5, asr #0x1
     mov r2, #0x80
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     add r6, r6, #0x2
     add r7, r7, #0x200
     add r8, r8, #0x1
@@ -1299,11 +1299,11 @@ _LIT21: .word data_ov003_021cf158
     ldr r0, _LIT1
     ldr r1, _LIT23
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r0, _LIT1
     ldr r1, _LIT24
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, _LIT2
     add r0, sp, #0xe8
     mov r2, #0x0
@@ -1311,11 +1311,11 @@ _LIT21: .word data_ov003_021cf158
     ldr r1, _LIT25
     add r0, sp, #0xe8
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r1, _LIT26
     add r0, sp, #0xe8
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r0, [sp, #0x18]
     mov r5, #0x0
     add fp, r0, #0x11c

@@ -165,7 +165,7 @@ src/overlay008/func_ov008_021aceac.c:
     complete
     .text start:0x021aceac end:0x021acfa0
 
-src/overlay008/func_ov008_021acfa0.s:
+src/overlay008/func_ov008_021acfa0.c:
     complete
     .text start:0x021acfa0 end:0x021ad018
 

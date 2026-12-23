@@ -7,7 +7,7 @@ void func_ov004_021f0ec4(const u8 *name, int row) {
     int i;
     int y;
 
-    func_02094500(line, 0, sizeof(line));
+    MI_CpuFill8(line, 0, sizeof(line));
     length = func_ov004_022004e0(name, 0x20);
     count = length <= 16 ? length : 16;
     for (i = 0; i < count; i++) {
@@ -27,7 +27,7 @@ void func_ov004_021f0ec4(const u8 *name, int row) {
         return;
     }
 
-    func_02094500(line, 0, sizeof(line));
+    MI_CpuFill8(line, 0, sizeof(line));
     count = length - 16;
     for (i = 0; i < count; i++) {
         if (name[i + 16] == ' ') {

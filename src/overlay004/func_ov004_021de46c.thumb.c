@@ -24,10 +24,10 @@ int func_ov004_021de46c(AossScanList **out) {
     if (desc == 0) return -1;
     buffer = desc;
     if (func_ov004_021deb84(0, 0, 0, 0x30bffe) != 0) {
-        func_0209360c(&alarm);
-        func_02093454(&alarm, MS_TO_TICKS(8000), func_ov004_021de7e4, (void *)19);
+        OS_CreateAlarm(&alarm);
+        OS_SetAlarm(&alarm, MS_TO_TICKS(8000), func_ov004_021de7e4, (void *)19);
         do {
-            func_020924c0(&data_ov004_022923f0, &message, 1);
+            OS_ReceiveMessage(&data_ov004_022923f0, &message, 1);
             switch (message) {
             case 19:
                 if (!ending) {
@@ -76,7 +76,7 @@ int func_ov004_021de46c(AossScanList **out) {
         }
 stop:
         func_020933bc(&alarm);
-        while (func_020924c0(&data_ov004_022923f0, &message, 0) == 1) {}
+        while (OS_ReceiveMessage(&data_ov004_022923f0, &message, 0) == 1) {}
     }
     data_ov004_022923dc(buffer);
     return result;

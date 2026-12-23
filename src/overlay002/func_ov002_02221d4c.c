@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
 
 struct Arg {
     u16 pad0;
@@ -11,16 +10,6 @@ struct Arg {
     u16 pad4b : 1;
 };
 
-struct Row {
-    u32 pad0 : 13;
-    u32 lo : 1;
-    u32 pad1 : 8;
-    u32 hi : 8;
-    u32 pad2 : 2;
-};
-
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
 extern char data_ov002_022ce288[];
 extern int func_ov002_021b3ecc(int a, int b, int c);
 extern void func_ov002_021e276c(int a, int b, int c, int d);
@@ -30,12 +19,12 @@ int func_ov002_02221d4c(struct Arg *a, int b) {
     int side = a->side;
     int idx = a->idx;
     int key = a->key;
-    struct Row *row = (struct Row *)(data_ov002_022cf16c + (side & 1) * 0x868 + 0x30 + idx * 20);
+    Ov002CardWord *row = &data_ov002_022cf16c.players[side & 1].slots[idx].card;
 
-    if (key != row->hi * 2 + row->lo) {
+    if (key != row->index * 2 + row->player) {
         return 0;
     }
-    if (*(u16 *)(data_ov002_022cf1a4 + (side & 1) * 0x868 + idx * 20) == 0) {
+    if (data_ov002_022cf16c.players[side & 1].slots[idx].active == 0) {
         return 0;
     }
     if (*(int *)(data_ov002_022ce288 + 0x5a8) == 0x80) {

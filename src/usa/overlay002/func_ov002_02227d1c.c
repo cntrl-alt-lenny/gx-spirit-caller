@@ -1,11 +1,10 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 a; u16 player:1; u16 rest:15; };
 struct State { char pad[0x5a8]; int state; };
-struct Card { unsigned int id:13; unsigned int rest:19; };
-struct Side { char pad[0x260]; struct Card card; char tail[0x604]; };
 extern struct State data_ov002_022ce1a8;
 extern char data_ov002_022cf09c[];
-extern struct Side data_ov002_022cf08c[];
+
 extern int func_0202e1e0(int x);
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021ba500(int idx);
@@ -23,7 +22,7 @@ extern void func_ov002_021e2b6c(int unused0);
 extern void func_ov002_0226af64(int arg0);
 int func_ov002_02227d1c(struct Self *self) {
     int player;
-    struct Side *side;
+    Ov002Player *side;
     int id;
     int state = data_ov002_022ce1a8.state;
     switch(state) {
@@ -37,13 +36,13 @@ int func_ov002_02227d1c(struct Self *self) {
     case 125:
         player = self->player;
         if (*(int *)(data_ov002_022cf09c + (player & 1) * 0x868) != 0) {
-            side = &data_ov002_022cf08c[player & 1];
-            id = side->card.id;
+            side = &data_ov002_022cf08c.players[player & 1];
+            id = side->deck[0].id;
             func_ov002_021df618(player, id);
             if (func_ov002_021c97ac(player, 13, 0) == 0) func_ov002_021e2728(player);
             func_ov002_021d86ec(player);
             if (func_0202e1e0(id) == 0) {
-                func_ov002_021d8198(player, &side->card);
+                func_ov002_021d8198(player, side->deck);
                 return 124;
             }
             func_ov002_021e1304(player, 1, 0);
@@ -65,4 +64,3 @@ int func_ov002_02227d1c(struct Self *self) {
     }
     return 0;
 }
-

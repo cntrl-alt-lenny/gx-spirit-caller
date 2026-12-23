@@ -1,7 +1,8 @@
+#include <nitro/os_format.h>
+#include <runtime/string_compare.h>
+
 extern int func_020416a8(void *arg0, const char *arg1, const char *arg2);
-extern char *func_020aafd0(char *haystack, char *needle);
 extern int func_020aace8(const char *s);
-extern void OS_SNPrintf(void *buf, int bufsz, void *fmt, int arg0);
 
 extern char data_020fe710[];
 extern char data_020fe8dc[];
@@ -20,7 +21,7 @@ int func_02041f80(void *arg0) {
     }
 
     haystack = *(char **)((char *)arg0 + 0x19f4);
-    found = func_020aafd0(haystack, data_020fe710);
+    found = strstr(haystack, data_020fe710);
     y = func_020aace8(found + 4);
     if (y != 0) {
         OS_SNPrintf(buf, 7, data_020fe8f0, y);

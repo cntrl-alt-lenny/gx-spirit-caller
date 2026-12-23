@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef struct {
     int w0;
     int *p;
@@ -10,7 +12,6 @@ extern char data_020c6a64[];
 extern Slot data_0219a85c;
 extern int func_0202c374(int a);
 extern int *func_02006bf0(char *a, int b, int c);
-extern void OS_SPrintf(char *buf, char *fmt, char *arg);
 
 void func_0202c21c(int a) {
     char b1[0x20];

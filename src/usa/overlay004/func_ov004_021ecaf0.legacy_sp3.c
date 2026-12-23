@@ -12,7 +12,7 @@ void func_ov004_021ecaf0(UiTask *task, void *arg) {
     } else {
         data_ov004_02293950 = 0;
     }
-    rem = func_0208bca0(data_ov004_02293950, 0x1c);
+    rem = FX_ModS32(data_ov004_02293950, 0x1c);
     if (rem == 0x18) {
         func_ov004_021ece90();
         return;
@@ -25,7 +25,7 @@ void func_ov004_021ecaf0(UiTask *task, void *arg) {
     if (rem != 0) {
         return;
     }
-    func_ov004_021f7680(func_0208bcf8(data_ov004_02293950 * data_ov004_02293954->count,
+    func_ov004_021f7680(FX_DivS32(data_ov004_02293950 * data_ov004_02293954->count,
                                       data_ov004_02293954->maxScroll));
     func_ov004_021f7668();
     func_ov004_021ec984();

@@ -1,12 +1,8 @@
-/* ov009 ctor/dtor pair — both `bx lr` stubs referenced by
- * __sinit_ov009_021ad788 (src/overlay009/sinit_ov009_021ad788.c).
- *
- * The underlying C++ class has a trivial constructor and a trivial
- * destructor; mwcc still emits the one-instruction stub for each.
- * Same shape as the ov005_stubs_* files in src/overlay005/. */
+#include "../game/ov009_core.h"
 
-void func_ov009_021aa3c0(void) {
+/* The start-up code calls the first one and registers the second. Both do nothing. */
+void Ov009_ConstructDialog(Dialog *dialog) {
 }
 
-void func_ov009_021aa3c4(void) {
+void Ov009_DestroyDialog(Dialog *dialog) {
 }

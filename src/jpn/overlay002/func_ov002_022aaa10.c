@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/os_format.h>
+
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
 typedef struct {
  void *task; int f4; void *src; int dst;
@@ -13,15 +16,13 @@ extern void *func_02006bf0(void *, int, int);
 extern void Task_Invoke(void *);
 extern int func_0201d428(Obj *);
 extern int func_0201e564(Desc *);
-extern void *func_0208e118(void);
-extern int OS_SPrintf(signed char *, const signed char *, ...);
 void func_ov002_022aaa10(void *self, int value) {
  unsigned short buf[24][32];
  Desc d;
  signed char name[0x20];
  unsigned short *pixels;
  int page, dx, dy, row, col;
- pixels=func_0208e118();
+ pixels=G2S_GetBG0ScrPtr();
  func_0201d428((Obj *)&d);
  if (value==0) {
   value=*(unsigned int *)(data_02103fcc+0xb84)%49;

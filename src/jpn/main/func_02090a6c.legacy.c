@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 extern int data_021a62d4;
 typedef struct { unsigned int word; unsigned short owner; unsigned short status; } Shared;
 /* Thunks ignore r3; this caller supplies only r0-r2. */
@@ -5,7 +7,6 @@ extern int func_02090a08();
 extern int func_02090968();
 /* Assembly helpers use r0 for delay and r0-r2 for fill. */
 extern void WaitByLoop(int count);
-extern void Fill32(unsigned int value, void *dest, unsigned int size);
 void func_02090a6c(void) {
 
     if (data_021a62d4 != 0) return;

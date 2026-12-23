@@ -44,7 +44,7 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   time and sp3 reads two before it stores the first.
 - **Cause:** the patch level. The tier used 1.2/sp3 until December 2026. 1.2/sp4
   gives the same object, relocations included, for all 1,469 `.legacy_sp3.c`
-  files of the three regions, and it also matches `func_020830ac`,
+  files of the three regions, and it also matches `NNSi_G3dFuncSbc_NODEMIX`,
   `func_0204757c` and `func_0203cd38`, which are not exact on sp3.
 - **Do:** compile a draft that was stuck on sp3 again before you change it.
 - **Tier:** 1.2/sp4.
@@ -64,9 +64,6 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **Do:** nothing, `.thumb.c` compiles with 1.2/base. The `.legacy.c` tier stays
   on 1.2/sp2p3: three of its files declare `__memcpy` with a `const` source,
   which 1.2/base refuses.
-- **Watch:** `tools/fastmatch.py` reports a false DIFF for many exact Thumb
-  files, because it splits the original's literal pool words in two. Trust
-  `ninja sha1`, or compare the bytes and relocations.
 - **Tier:** 1.2/base.
 - **Source:** `func_ov004_021dcbf0` and `THUMB_MWCC_VERSION` in
   `tools/configure.py`.
@@ -96,9 +93,10 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   the same code as sp1p5 for every one of the 10,248 EUR files on the default
   tier except one. It also turned ten stuck functions (7,024 bytes) into exact
   matches, and none of the 157 unsolved functions with a draft scored worse.
+  By now 14 functions match only there.
 - **Do:** compile the same C as `.sp1p2.c`. Do this before reshaping any draft
-  that is stuck on the default tier. Use the suffix only when the same source
-  does not match on the default tier.
+  that is stuck on the default tier; `cmatch_loop.py` does it by itself. Use
+  the suffix only when the same source does not match on the default tier.
 - **Exception:** `func_ov002_02254d94` matches on sp1p5 only. The target has
   `mul r1, r8, r1` at +0x118 where sp1p2 gives `smulbb r1, r8, r1`, and no
   spelling tried so far changes that. It is why the default is still sp1p5.
@@ -174,6 +172,28 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **Tier:** none (analysis).
 - **Source:** `docs/research/codegen-walls.md` C-32.
 
+## What a symptom means
+
+From two studies of 23 December 2026: one watched the compiler at work, the
+other compared public projects. The last column names a function that shows it.
+
+| You see | It means | Example |
+|---|---|---|
+| A global word stays in a register through a loop (2.0) | It is a variable of its own, not a member of a struct | `func_02008024` |
+| Several variables share one address word | The original file defines them; 2.0 then stores all but the last in reverse order, and the last one after them | `func_02008024` |
+| `rsb` reads a register that nothing sets | 2.0/sp1p2 loses a term of `(x << 12) * 255`. Write that expression and use `.sp1p2.c` | `func_ov000_021afb10` |
+| An address is held over a call, outside a loop | It is a string literal written in place. The address of anything else, the same text as an `extern` array included, is formed again | `func_ov002_0229f7e8` |
+| An address is loaded again inside a loop | It is a local pointer to the table that got no register | `func_0201eaa0` |
+| Constants stay inside a loop (1.2) | More than one block enters the loop, or it is not entered directly | `func_0205cbb8` |
+| Constants have left a loop that should keep them | A call in the loop passes an address as `int`. Declare the parameter as a pointer | `func_0205cbb8` |
+| Two loads keep their source order against the scheduler | Both are `volatile` | `func_0204f0a8` |
+| An address is split into two parts | The parts show the real structure inside the structure | `func_02032998` |
+| The right side of a sum comes first (1.2) | That is the compiler's order of evaluation | `GetCharIndex1D` |
+| Load, store, load, store before a call | The arguments are separate | `func_0205cbb8`, call of `func_0205fd94` |
+| Load, load, store, store before a call | A structure is copied or passed by value | `func_0205cbb8`, `callback` |
+| A test whose result is not used | An `if` whose body was compiled out | `func_020186b0`, `func_ov002_022b3434` |
+| One instruction that C cannot express, such as `clz` | A one-line inline helper in the original, not a function in assembly. Whether we write such helpers is not decided | `NNS_G2dCharCanvasInitForOBJ1D` |
+
 ## Source shape
 
 ### Pool words: one too many, or one too few
@@ -204,10 +224,14 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 
 - **See:** the target reads a field twice, or again right after storing it;
   you get one load.
-- **Cause:** common-subexpression elimination, even with no aliasing.
-- **Do:** make that one struct member `volatile`, not the whole struct or
-  pointer. Re-reading through an output pointer, not a local, does the same
-  for out-parameters.
+- **Cause:** common-subexpression elimination, even with no aliasing. It does
+  not merge two reads if only one of them goes through a pointer to `const`.
+- **Do:** for one field read twice in a row, read it once through a `const`
+  pointer, as a small inline accessor does: `getIndex` in `func_02035954`.
+  Without the `const` there, one load is gone. If the original repeats the load
+  in several functions, make that one struct member `volatile`, not the whole
+  struct or pointer (`mode` in `func_02045d0c`). Re-reading through an output
+  pointer, not a local, does the same for out-parameters.
 - **Tier:** all.
 - **Source:** `docs/research/codegen-walls.md` C-3 and C-73, and
   `docs/research/reshape-recipes/lever-payoff.md` rank 2.
@@ -215,14 +239,19 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 ### Same instructions, different registers
 
 - **See:** a register-letter swap and nothing else.
-- **Cause:** the allocator follows declaration order, operand order and which
-  argument registers are still live.
+- **Cause:** the allocator follows fixed rules. Values are numbered: first the
+  parameters, then the optimiser's temporaries, the named locals (2.0: the
+  first declared gets the highest number; 1.2: the last declared) and the
+  unnamed temporaries. Higher numbers choose first and take the lowest free
+  register.
 - **Do:** reorder the declarations to the target's order, swap commutative
   operands, keep the incoming arguments live the way the target does, cast
-  pointer arithmetic to integers to control the base register. Stop after a
-  few tries: a swap that survives these is a documented plateau, not worth
-  more attempts.
-- **Tier:** 2.0 mainly; 1.2/sp2p3 has its own plateau.
+  pointer arithmetic to integers to control the base register. If the swap
+  survives a few tries, more variants do not help, but it is no dead end
+  either: the cause is then mostly outside the function's own text. Check the
+  declarations of the callees, whether a variable belongs to this file, and
+  the other compiler tiers.
+- **Tier:** all.
 - **Source:** `docs/research/codegen-walls.md` C-56, C-57, C-81, P-4, P-11 and
   P-15.
 
@@ -263,7 +292,7 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   `ldr rN, =data_label` pseudo-ops place literal pools differently from mwcc,
   which once broke every module in the rebuild.
 - **Do:** start from an existing `.s`: `src/main/Div.s` for a SWI,
-  `src/main/func_02000950.s` for coprocessor access. Write literal pools out
+  `src/main/MIi_UncompressBackward.s` for coprocessor access. Write literal pools out
   by hand.
 - **Tier:** mwasmarm 2.0/sp1p5.
 - **Source:** `docs/research/codegen-walls.md` C-8 and

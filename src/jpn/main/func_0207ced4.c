@@ -1,7 +1,7 @@
-/* func_0207ced4: minimal pass-through thunk to func_020991a4. */
+/* func_0207ced4: minimal pass-through thunk to DGT_Hash1Reset. */
 
-extern void func_020991a4(void *p);
+extern void DGT_Hash1Reset(void *p);
 
 void func_0207ced4(void *p) {
-    func_020991a4(p);
+    DGT_Hash1Reset(p);
 }

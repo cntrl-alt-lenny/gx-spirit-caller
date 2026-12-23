@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int f0; char pad[8]; int fc,f10; } Self0229f354;
@@ -14,9 +17,6 @@ extern struct { unsigned short key:13; unsigned short rest:3; u16 pad; } data_ov
 extern Tbl data_ov002_022d0f34;
 extern char data_ov002_022d0eb8[];
 extern struct { int f0,f4; } data_ov002_022d0f2c;
-extern int func_0207ef74(void *,void *,int);
-extern int func_0208deac(void);
-extern void func_0208e230(int *,int,int,int,int);
 extern void *func_ov002_022476f0(void);
 extern unsigned short func_ov002_0226b300(void);
 extern int func_ov002_0229cfa0(Tbl *,int);
@@ -50,7 +50,7 @@ void func_ov002_022a2e48(Menu *s) {
     j=frame(&s->button[0]);
     x=coords.p.x-16+j;
     pos(&coords.o,x,y);
-    func_0207ef74(data_ov002_022d0eb8,&coords.o,1);
+    NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&coords.o,1);
     { Pair0229f354 t; int y,x,enabled; func_ov002_0229f244(&t,(Self0229f354 *)&s->button[1]); x=t.x; y=t.y; enabled=active(&s->button[1]); coords.p.x=x; coords.p.y=y; if(enabled) j=!(s->button[1].state & 4); else j=s->button[1].f4; }
     y=coords.p.y+func_ov002_022a15a0((ObjA16 *)s)-17; y+=j;
     j=frame(&s->button[1]);
@@ -58,7 +58,7 @@ void func_ov002_022a2e48(Menu *s) {
     pos(&coords.o,x,y);
     coords.o.attr=((u32)data_ov002_022d0f2c.f4<<25) | (0x100 | (coords.o.attr & 0xc1fffcff));
     if(flag==0) tile(&coords.o,(u32)func_ov002_0229cfa0(&data_ov002_022d0f34,0)>>7);
-    func_0207ef74(data_ov002_022d0eb8,&coords.o,1);
+    NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&coords.o,1);
   }
   break;
  case 3: {
@@ -69,28 +69,28 @@ void func_ov002_022a2e48(Menu *s) {
   x=spacing*s->index+32;
   y=func_ov002_022a15a0((ObjA16 *)s)+(s->row<<3);
   set(&o,x,y,0x19b);
-  func_0207ef74(data_ov002_022d0eb8,&o,1);
+  NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
   y=func_ov002_022a15a0((ObjA16 *)s)+(s->row<<3);
   pos(&o,x+32,y); tile(&o,0x19f);
-  func_0207ef74(data_ov002_022d0eb8,&o,1);
+  NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
   for(i=s->index+1;i<s->count;i++) {
    loopx=i*spacing+32;
    y=func_ov002_022a15a0((ObjA16 *)s)+(s->row<<3);
    pos(&o,loopx,y); tile(&o,0x193);
-   func_0207ef74(data_ov002_022d0eb8,&o,1);
+   NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
    y=func_ov002_022a15a0((ObjA16 *)s)+(s->row<<3);
    pos(&o,loopx+32,y); tile(&o,0x197);
-   func_0207ef74(data_ov002_022d0eb8,&o,1);
+   NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
   }
   { int k, loopx;
   for(k=s->index-1;k>=0;k--) {
    loopx=k*spacing+32;
    y=func_ov002_022a15a0((ObjA16 *)s)+(s->row<<3);
    pos(&o,loopx,y); tile(&o,0x193);
-   func_0207ef74(data_ov002_022d0eb8,&o,1);
+   NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
    y=func_ov002_022a15a0((ObjA16 *)s)+(s->row<<3);
    pos(&o,loopx+32,y); tile(&o,0x197);
-   func_0207ef74(data_ov002_022d0eb8,&o,1);
+   NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
   }
   }
   break;
@@ -105,12 +105,12 @@ void func_ov002_022a2e48(Menu *s) {
   u32 i;
   j=(int)func_ov002_022476f0();
   for(i=0;(u32)i<s->bits-j;i++) {
-   ((u16 *)func_0208deac()+i)[13]=s->c;
-   ((u16 *)func_0208deac()+i)[45]=s->d;
+   ((u16 *)G2S_GetBG3ScrPtr()+i)[13]=s->c;
+   ((u16 *)G2S_GetBG3ScrPtr()+i)[45]=s->d;
   }
   for(;(u32)i<s->bits;i++) {
-   ((u16 *)func_0208deac()+i)[13]=s->a;
-   ((u16 *)func_0208deac()+i)[45]=s->b;
+   ((u16 *)G2S_GetBG3ScrPtr()+i)[13]=s->a;
+   ((u16 *)G2S_GetBG3ScrPtr()+i)[45]=s->b;
   }
   break;
  }
@@ -121,10 +121,10 @@ void func_ov002_022a2e48(Menu *s) {
  if(s->mode==11) {
   if(s->f28>0) s->f3c=1;
   *(volatile u32 *)0x04001018=(((s->f28-17)<<16)&0x01ff0000)|0x1ef;
-  func_0208e230((int *)0x04001050,8,63,s->timer,16-s->timer);
+  G2x_SetBlendAlpha_((int *)0x04001050,8,63,s->timer,16-s->timer);
  } else {
   *(volatile u32 *)0x04001018=((-y<<16)&0x01ff0000);
-  func_0208e230((int *)0x04001050,12,63,s->timer,16-s->timer);
+  G2x_SetBlendAlpha_((int *)0x04001050,12,63,s->timer,16-s->timer);
  }
  if(s->mode==32) {
   *(volatile u32 *)0x0400101c=pack(((int)data_02104e6c.b2%2?24:0)-4,-y);

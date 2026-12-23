@@ -11,7 +11,7 @@ struct obj_02066d44 {
 };
 
 extern char data_02101698[];
-extern void func_020aab90(int a0, int a1, ...);
+extern void sscanf(int a0, int a1, ...);
 
 static inline unsigned int Swap32_02066d44(unsigned int x) {
     return ((x >> 24) & 0xff) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | ((x << 24) & 0xff000000);
@@ -22,7 +22,7 @@ void func_02066cd0(obj_02066d44_t *o, char *s) {
     unsigned int port;
     unsigned short p;
 
-    func_020aab90((int)s, (int)data_02101698, &addr, &port);
+    sscanf((int)s, (int)data_02101698, &addr, &port);
     p = port;
     addr = Swap32_02066d44(addr);
     if (addr == 0 || p == 0) {

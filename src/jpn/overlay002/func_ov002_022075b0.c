@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct F2 {
     unsigned short bit0 : 1;
     unsigned short rest : 15;
@@ -23,13 +25,6 @@ struct Other {
     unsigned short cnthi : 8;
 };
 
-struct Ent {
-    unsigned short id : 13;
-    unsigned short rest : 3;
-    unsigned short pad;
-};
-
-extern struct Ent data_ov002_022d0170[];
 extern int func_0202e1e0(int x);
 extern int func_ov002_0223dda4(struct Other *o, int i);
 extern int func_ov002_0223de04(struct Other *o, int i);
@@ -42,7 +37,7 @@ int func_ov002_022075b0(struct Self *self, struct Other *other) {
         return 0;
     for (i = 0; i < other->cnt; i++) {
         if (((((unsigned short)func_ov002_0223dda4(other, i)) >> 8) & 0xff) == 0xe) {
-            if (func_0202e1e0(data_ov002_022d0170[func_ov002_0223de04(other, i)].id) != 0)
+            if (func_0202e1e0(data_ov002_022cf08c.records[func_ov002_0223de04(other, i)].id) != 0)
                 return 1;
         }
     }

@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct Card {
     unsigned short w0;
     unsigned short side : 1;
@@ -14,13 +16,6 @@ struct Card {
     unsigned int f23 : 1;
 };
 
-struct Slot {
-    unsigned short id : 13;
-    unsigned short pad : 3;
-    unsigned short other;
-};
-
-extern struct Slot data_ov002_022d0170[];
 extern int func_0202b824(int id);
 extern int func_ov002_021bcf04(int a, int b);
 
@@ -30,7 +25,7 @@ int func_ov002_0220d768(struct Card *c)
     int n;
     if (c->kind == 0x16 || c->kind == 0x1b) {
         if (c->f9 == c->side && !c->f23 && c->f15 && c->nib == 0xe) {
-            if (func_0202b824(data_ov002_022d0170[c->idx].id) == 9) {
+            if (func_0202b824(data_ov002_022cf08c.records[c->idx].id) == 9) {
                 n = 0;
                 for (i = 5; i < 10; i++) {
                     if (func_ov002_021bcf04(1 - c->side, i) != 0)

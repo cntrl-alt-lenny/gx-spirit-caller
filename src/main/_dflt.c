@@ -1,7 +1,7 @@
 /* _dflt: signed int -> double bit construction (softfp: r0=low,
  * r1=high), sibling of _dfltu with sign handling. Ships as asm:
  * CLZ-dependent end to end, no C-reachable clz idiom (see
- * src/main/func_02079e4c.c). Leaf, no stack frame.
+ * src/main/WcmCountBits.c). Leaf, no stack frame.
  *
  *     ands   r2, r0, #-2147483648
  *     rsbmi  r0, r0, #0x0

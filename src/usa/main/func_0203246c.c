@@ -5,8 +5,7 @@
  * Returns void. Style B epilogue.
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
 
 typedef struct {
     unsigned int   head;

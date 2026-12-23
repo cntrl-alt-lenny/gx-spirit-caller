@@ -1,20 +1,20 @@
-/* __sinit_ov017_021b7f88: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv017_List before the program starts and registers its destructor.
+ * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov017_021b4568(void *obj);
-extern void func_ov017_021b456c(void *obj);
+extern void Ov017_ConstructList(void *obj);
+extern void Ov017_DestructList(void *obj);
 
-extern char data_ov017_021b8604[];
-extern char data_ov017_021b8610[];
+extern char gOv017_ListDestructor[];
+extern char gOv017_List[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov017_021b7f88(void) {
-    func_ov017_021b4568(data_ov017_021b8610);
-    __register_global_object(data_ov017_021b8610, func_ov017_021b456c, data_ov017_021b8604);
+    Ov017_ConstructList(gOv017_List);
+    __register_global_object(gOv017_List, Ov017_DestructList, gOv017_ListDestructor);
 }
 
 #pragma section INIT end

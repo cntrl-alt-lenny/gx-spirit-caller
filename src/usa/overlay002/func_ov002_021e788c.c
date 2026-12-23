@@ -1,9 +1,7 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct S021e7918 { u16 id; u16 b0:1; u16 bits1_5:5; u16 spare:6; u16 mode:2; u16 top:2; u16 pad4:6; u16 serial:9; u16 top4:1; };
-struct Slot { unsigned int id:13; unsigned int flag:1; unsigned int pad:8; unsigned int serial:8; unsigned int high:2; };
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c0[];
-extern char data_ov002_022cf0c4[];
+
 extern int func_0202de48(int unused0);
 extern int func_0202df24(int a, int b);
 extern int func_0202e810(int id);
@@ -21,18 +19,16 @@ extern int func_ov002_021c8870(int player, int slot, int exclude);
 extern int func_ov002_021c92ec(int a, int b, int bit);
 extern int func_ov002_021e7828(struct S021e7918 *self, int a, int b);
 int func_ov002_021e788c(struct S021e7918 *self, int player, int idx) {
-    int stride = (player & 1) * 0x868;
-    char *base = data_ov002_022cf08c + stride + 0x30;
-    int offset = idx * 20;
-    int id = ((struct Slot *)(base + offset))->id;
+    Ov002Slot *base = data_ov002_022cf08c.players[player & 1].slots;
+    int id = base[idx].card.id;
     unsigned int source = self->bits1_5;
     int type;
     int card;
-    int arg = source <= 10 ? *(u16 *)(data_ov002_022cf0c0 + (self->b0 & 1) * 0x868 + source * 20) : 0;
+    int arg = source <= 10 ? data_ov002_022cf08c.players[self->b0 & 1].slots[source].serial : 0;
     type = func_ov002_021c8870(player, idx, arg);
     if (idx >= 5) return 0;
-    if (((struct Slot *)(base + offset))->id == 0) return 0;
-    if (*(u16 *)(data_ov002_022cf0c4 + stride + offset) == 0) return 0;
+    if (base[idx].card.id == 0) return 0;
+    if (data_ov002_022cf08c.players[player & 1].slots[idx].active == 0) return 0;
     card = func_ov002_021b9dec(player, idx);
     switch (self->id) {
     case 0x1231: case 0x1514:
@@ -139,11 +135,11 @@ int func_ov002_021e788c(struct S021e7918 *self, int player, int idx) {
         if (card != 0x190b) return -(card == 0x15d8);
         return self->b0 != player ? -1 : 1;
     case 0x1693:
-        if (((struct Slot *)(data_ov002_022cf08c + stride + 0x30 + offset))->serial * 2 + ((struct Slot *)(data_ov002_022cf08c + stride + 0x30 + offset))->flag == self->serial) return 0;
+        if (data_ov002_022cf08c.players[player & 1].slots[idx].card.index * 2 + data_ov002_022cf08c.players[player & 1].slots[idx].card.player == self->serial) return 0;
         if (func_ov002_021e7828(self, player, idx) == 0) return 0;
         return self->b0 != player ? -1 : 1;
     case 0x1825:
-        if (((struct Slot *)(data_ov002_022cf08c + stride + 0x30 + offset))->serial * 2 + ((struct Slot *)(data_ov002_022cf08c + stride + 0x30 + offset))->flag == self->serial) return 0;
+        if (data_ov002_022cf08c.players[player & 1].slots[idx].card.index * 2 + data_ov002_022cf08c.players[player & 1].slots[idx].card.player == self->serial) return 0;
         if (type != 7) return 0;
         if (func_ov002_021e7828(self, player, idx) == 0) return 0;
         return self->b0 != player ? -1 : 1;

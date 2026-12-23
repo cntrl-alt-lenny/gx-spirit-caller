@@ -5,7 +5,9 @@
  *   struct { int w0; unsigned chan : 3; } data_02104e6c;
  */
 
-extern void Fill32(int val, void *dst, int n);
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+
 extern char data_ov006_0224f328[];
 extern char data_ov006_021cbd98[];
 extern char data_ov006_021cbdac[];
@@ -14,7 +16,6 @@ extern struct { int w0; unsigned chan : 3; } data_02104e6c;
 extern void func_ov006_021b8c30(void *self);
 extern void func_ov006_021b8af4(void *self);
 extern char *func_0202c06c(int id);
-extern void func_020a9698(void *dst, char *v);
 extern void func_02011b68(void *dst, void *src);
 extern void func_ov006_021b7e6c(void *self);
 extern void func_ov006_021b7d80(void *self);
@@ -44,7 +45,7 @@ int func_ov006_021b65c4(unsigned char *self) {
 
     self[0] = (unsigned char)data_02104e6c.chan;
     t = func_0202c06c(0x486);
-    func_020a9698(self + 1, t);
+    sprintf(self + 1, t);
 
     func_02011b68(self + 0x1c, data_ov006_021cbd98);
     func_ov006_021b7e6c(self);

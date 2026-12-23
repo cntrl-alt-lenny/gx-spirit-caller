@@ -1,11 +1,11 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct { int pad[3]; int count; } State;
 extern int func_02036540(unsigned int id, int arg);
-extern void *func_0208e138(void);
-extern void *func_0208e118(void);
-extern void func_02094410(int value, void *dest, unsigned int size);
 int func_ov003_021cbdb8(State *s) {
-    unsigned short *a = func_0208e138();
-    unsigned short *b = func_0208e118();
+    unsigned short *a = G2_GetBG0ScrPtr();
+    unsigned short *b = G2S_GetBG0ScrPtr();
     int n, y, x;
     if (s->count == 0) func_02036540(0x8f00000, 0x20);
     s->count += s->count < 0x40;
@@ -17,8 +17,8 @@ int func_ov003_021cbdb8(State *s) {
         }
     }
     if (s->count < 0x40) return 0;
-    func_02094410(0, a, 0x800);
-    func_02094410(0, b, 0x800);
+    MIi_CpuClearFast(0, a, 0x800);
+    MIi_CpuClearFast(0, b, 0x800);
     s->count = 0;
     return 1;
 }

@@ -1,6 +1,12 @@
 #ifndef OV004_WIFI_H
 #define OV004_WIFI_H
 
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
+#include <nitro/os_format.h>
+#include <nitro/os_irq.h>
+
 /* Types and functions shared by the Wi-Fi settings program, the ARM code of
  * overlay 004 from 0x021e2ce8 to 0x02200b5c. Fields named unk_ or reserved are
  * not understood yet. Each function has the prototype of its definition. */
@@ -120,7 +126,7 @@ typedef struct {
 } SoundWork;
 
 /* Copies a file that was read to the screen's memory. */
-typedef void (*UiLoadFunc)(void *src, int offset, u32 size);
+typedef void (*UiLoadFunc)(const void *src, unsigned int offset, unsigned int size);
 
 /* The program's own archive of files, read from the card. */
 typedef struct {
@@ -567,60 +573,41 @@ extern const UiRect data_ov004_022097f0;        /* the whole screen */
 /* ---- Main program ---- */
 
 /* Remainder and quotient. */
-extern int func_0208bca0(int numer, int denom);
-extern int func_0208bcf8(int numer, int denom);
-/* Interrupts: enable and disable by mask; both return the mask before. */
-extern u32 func_020904f4(u32 mask);
-extern u32 func_0209053c(u32 mask);
+extern int FX_ModS32(int numer, int denom);
+extern int FX_DivS32(int numer, int denom);
 extern void func_02091680(u32 milliseconds);
-/* Writes a piece of memory out of the cache. */
-extern void func_0209281c(void *addr, u32 size);
 /* Stops the program. */
 extern void func_02093b08(void);
-/* Fill and copy: by halfword, by word, by byte. */
-extern void func_02094398(int value, void *dst, u32 size);
-extern void func_020943b0(const void *src, void *dst, u32 size);
-extern void func_02094410(int value, void *dst, u32 size);
-extern void func_0209445c(const void *src, void *dst, u32 size);
-extern void func_02094500(void *dst, u8 value, u32 size);
+/* Copies by byte; the other fills and copies are in <nitro/mi.h>. */
 extern void func_02094688(const void *src, void *dst, u32 size);
-extern void Copy32(const void *src, void *dst, int size);
-extern void Fill32(int value, void *dst, int size);
 /* Formats text in 16-bit characters. */
-extern int func_020aecb0(u16 *dst, u32 size, const u16 *format, ...);
-extern int OS_SPrintf(char *dst, const char *format, ...);
+extern int swprintf(u16 *dst, u32 size, const u16 *format, ...);
 
 /* Copies to the screens' memory: palettes, characters, maps, sprites. */
-extern void func_0208f700(void *src, int offset, u32 size);
-extern void func_0208f768(void *src, int offset, u32 size);
-extern void func_0208f7d0(void *src, int offset, u32 size);
-extern void func_0208fa40(void *src, int offset, u32 size);
-extern void func_0208faa8(void *src, int offset, u32 size);
-extern void func_0208fb10(void *src, int offset, u32 size);
-extern void func_0208fb78(void *src, int offset, u32 size);
-extern void func_0208fc48(void *src, int offset, u32 size);
-extern void func_0208fca8(void *src, int offset, u32 size);
-extern void func_0208fdcc(void *src, int offset, u32 size);
-extern void func_0208fe34(void *src, int offset, u32 size);
-extern void func_0208fe9c(void *src, int offset, u32 size);
-extern void func_0208ff04(void *src, int offset, u32 size);
+extern void GX_LoadBG2Char(const void *src, unsigned int offset, unsigned int size);
+extern void GXS_LoadBG1Char(const void *src, unsigned int offset, unsigned int size);
+extern void GX_LoadBG1Char(const void *src, unsigned int offset, unsigned int size);
+extern void GX_LoadBG2Scr(const void *src, unsigned int offset, unsigned int size);
+extern void GXS_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
+extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
+extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
 
 /* Wireless library: everything answers through a callback. */
-extern int func_0209e828(void (*callback)(Callback *callback), u32 aid);
-extern int func_0209ecd4(void (*callback)(Callback *callback));
-extern int func_0209ed1c(void (*callback)(WMStartParentCallback *callback));
-extern int func_0209edec(void (*callback)(Callback *callback), WMParentParam *param);
-extern int func_0209eef4(void (*callback)(Callback *callback));
-extern int func_0209ef3c(void (*callback)(Callback *callback));
-extern int func_0209ef7c(void *work, void (*callback)(Callback *callback), int dma);
-extern int func_0209f128(void (*callback)(Callback *callback));
-extern int func_0209f310(void (*callback)(WMStartMPCallback *callback), void *recvBuffer, int recvSize,
+extern int WM_Disconnect(void (*callback)(Callback *callback), u32 aid);
+extern int WM_EndParent(void (*callback)(Callback *callback));
+extern int WM_StartParent(void (*callback)(WMStartParentCallback *callback));
+extern int WM_SetParentParameter(void (*callback)(Callback *callback), WMParentParam *param);
+extern int WM_End(void (*callback)(Callback *callback));
+extern int WM_Reset(void (*callback)(Callback *callback));
+extern int WM_Initialize(void *work, void (*callback)(Callback *callback), int dma);
+extern int WM_EndMP(void (*callback)(Callback *callback));
+extern int WM_StartMP(void (*callback)(WMStartMPCallback *callback), void *recvBuffer, int recvSize,
                          void *sendBuffer, u16 sendSize, u16 frequency);
-extern int func_020a0504(void *keySharing);
-extern int func_020a0510(void *keySharing, int port);
-extern int func_020a053c(void (*callback)(MeasureCallback *callback), int edThreshold, int carrierSense,
+extern int WM_EndKeySharing(void *keySharing);
+extern int WM_StartKeySharing(void *keySharing, int port);
+extern int WM_MeasureChannel(void (*callback)(MeasureCallback *callback), int edThreshold, int carrierSense,
                          int channel, u16 time);
-extern int func_020a0800(void (*callback)(Callback *callback), int mode, void *key);
+extern int WM_SetWEPKey(void (*callback)(Callback *callback), int mode, void *key);
 extern void func_020a38f8(void);
 
 /* ---- Overlay 004 ---- */

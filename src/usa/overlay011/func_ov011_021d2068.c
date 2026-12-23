@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct { u32 value:4; u32 rest:28; } entry_t;
 typedef struct {
@@ -11,8 +13,6 @@ typedef struct {
 } state_t;
 extern void Task_InvokeLocked(void *p);
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
-extern void Fill32(u32 value, void *dest, u32 size);
-extern void Copy32(const void *src, void *dest, u32 size);
 extern int func_02006bf0(void *name, int align, int flags);
 extern int func_0201d6a4(int arg);
 void func_ov011_021d2068(state_t *p, void *name) {

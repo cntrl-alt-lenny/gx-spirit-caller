@@ -1,3 +1,5 @@
+#include <nitro/gx_load.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
@@ -6,7 +8,6 @@ extern int func_0201d47c(Obj *o);
 extern void *func_02006c0c(void *, int, int);
 extern int func_0201e5b8(Desc *);
 extern void Task_Invoke(void *p);
-extern void func_0208ff84(void *a, int b, u32 n);
 extern void *data_ov002_022cbab4[];
 extern char data_ov002_022cbb70[], data_ov002_022cbb8c[], data_020b4728[];
 typedef struct { int f0; char pad4[0x64]; int f68; int f6c; int f70; char pad74[0x120]; int f194; struct { int f0; char gap[20]; int f18; int f1c; } arr[3]; } Self;
@@ -62,7 +63,7 @@ void func_ov002_0229f57c(Self *self) {
     c.f10=0xc00;
     func_0201e5b8(&c);
     Task_Invoke(c.task);
-    func_0208ff84(data_020b4728,0,0x20);
+    GXS_LoadBGPltt(data_020b4728,0,0x20);
 }
 
 

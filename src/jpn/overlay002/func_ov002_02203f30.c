@@ -1,18 +1,14 @@
-/* func_ov002_02203f30: Tail-calls func_ov002_021b3fb8 with the low bit of obj->field_2 plus two fixed constant args (0xb, 0x14c0).
- * Ships as asm -- verbatim transcription of the original
- * instructions; the exact register/branch shape isn't reliably
- * reachable from natural C without risking a mismatch.
- */
+/* func_ov002_02203f30: func_ov002_021b3fb8 for the card's own player, kind 11 and card 0x14c0. */
+typedef unsigned short u16;
 
-extern void func_ov002_021b3fb8(void);
+typedef struct {
+    u16 id;
+    u16 player : 1;
+    u16 rest : 15;
+} Card;
 
-asm void func_ov002_02203f30(void) {
-    nofralloc
-    ldrh r0, [r0, #0x2]
-    ldr ip, =func_ov002_021b3fb8
-    mov r1, #0xb
-    mov r0, r0, lsl #0x1f
-    mov r2, #0x14c0
-    mov r0, r0, lsr #0x1f
-    bx ip
+extern int func_ov002_021b3fb8(int player, int kind, int id);
+
+int func_ov002_02203f30(Card *self) {
+    return func_ov002_021b3fb8(self->player, 11, 0x14c0);
 }

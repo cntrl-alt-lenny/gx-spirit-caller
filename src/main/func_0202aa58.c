@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     int w[26];
 } Hdr;
@@ -16,8 +18,6 @@ typedef struct {
     char pade4[0xea - 0xe4];
     unsigned short b0 : 1;
 } Obj;
-
-extern void Fill32(int v, void *dst, int n);
 
 int func_0202aa58(Obj *o) {
     Hdr saved;

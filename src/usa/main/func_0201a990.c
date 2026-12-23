@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef unsigned long long u64;
 struct Table { int a[12]; };
 struct Rng { u64 state; u64 mult; u64 add; };
@@ -5,7 +7,6 @@ extern struct Table data_020b59c4;
 extern struct Rng data_02102b84;
 extern const char data_020c5bc8[];
 extern const char data_020c5be8[];
-extern int OS_SPrintf(char *, const char *, ...);
 
 void func_0201a990(int id, char *out) {
     struct Table table = data_020b59c4;

@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef struct { int x, y; } Point;
 typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
 typedef struct {
@@ -10,7 +12,6 @@ typedef struct {
 extern void func_ov002_0229e930(Point *out, int side, int type);
 extern void func_ov002_0229d4b0(void *obj);
 extern int func_ov002_0229d1b8(void *arg0);
-extern int func_0207ef74(void *ctx, Sprite *sprites, int count);
 extern unsigned char data_ov002_022d0eb8[];
 extern int data_ov002_022cd65c[];
 void func_ov002_0229e74c(Object *obj) {
@@ -29,7 +30,7 @@ void func_ov002_0229e74c(Object *obj) {
         int tile = (((value % 10) << 7) + 0x3600) / 128;
         digit.attr = y | ((x & 0x1ff) << 16);
         digit.tile = tile | 0x5400;
-        func_0207ef74(data_ov002_022d0eb8, &digit, 1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &digit, 1);
         value /= 10;
         x -= 4;
       } while (value != 0);
@@ -47,7 +48,7 @@ void func_ov002_0229e74c(Object *obj) {
         x = p.x - 16;
         icon.attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x80000000);
         icon.tile = ((count << 9) + 0x800) / 128 | 0x2800;
-        func_0207ef74(data_ov002_022d0eb8, &icon, 1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &icon, 1);
     }
 }
 

@@ -1,14 +1,9 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct Bits { u32 id:13; u32 rest:19; };
-struct Slot { struct Bits card; u16 strength; u16 active; u16 present; u16 pad3a; u32 w3c; u32 flags; };
+#include "game/ov002_duel.h"
+
 struct Maxima { int v[5][2]; };
-struct Ctx { char pad[0xcec]; int player; };
 extern struct Maxima data_ov002_022be184;
 extern const int data_ov002_022be170[5];
-struct Player { char pad[0x30]; struct Slot cards[10]; char tail[0x770]; };
-extern struct Player data_ov002_022cf16c[];
-extern struct Ctx data_ov002_022d016c;
+
 extern int func_ov002_021b9ecc(int a, int b);
 extern int func_ov002_021c1d28(int a, int b, int c);
 extern int func_ov002_021c1e20(int a, int b, int c);
@@ -28,29 +23,29 @@ int func_ov002_02254154(void)
     int player, slot, side, best, id, value, valid, n;
     for (player = 0; player < 2; player++) {
         for (slot = 0; slot < 5; slot++) {
-            u32 f = data_ov002_022cf16c[player & 1].cards[slot].flags;
+            u32 f = data_ov002_022cf16c.players[player & 1].slots[slot].flags;
             int a = (f >> 6) & 1;
             int b = ((f >> 1) | (f >> 2)) & 1;
-            int h = data_ov002_022cf16c[player & 1].cards[slot].present;
+            int h = data_ov002_022cf16c.players[player & 1].slots[slot].active;
             int r = h & ~a;
             if (r & ~b) {
                 if (func_ov002_021b9ecc(player, slot) == 0x1704) {
                     count++;
-                    maxima.v[4][player] = maxima.v[4][player] > data_ov002_022cf16c[player & 1].cards[slot].strength ? maxima.v[4][player] : data_ov002_022cf16c[player & 1].cards[slot].strength;
+                    maxima.v[4][player] = maxima.v[4][player] > data_ov002_022cf16c.players[player & 1].slots[slot].serial ? maxima.v[4][player] : data_ov002_022cf16c.players[player & 1].slots[slot].serial;
                 }
             }
         }
         for (slot = 5; slot < 10; slot++) {
-            u32 f = data_ov002_022cf16c[player & 1].cards[slot].flags;
+            u32 f = data_ov002_022cf16c.players[player & 1].slots[slot].flags;
             int a = (f >> 6) & 1;
             int b = ((f >> 1) | (f >> 2)) & 1;
-            int h = data_ov002_022cf16c[player & 1].cards[slot].present;
+            int h = data_ov002_022cf16c.players[player & 1].slots[slot].active;
             int r = h & ~a;
             if (r & ~b) {
                 for (kind = 0; kind < 4; kind++) {
                     if (data_ov002_022be170[kind] == func_ov002_021b9ecc(player, slot)) {
                         count++;
-                        maxima.v[kind][player] = maxima.v[kind][player] > data_ov002_022cf16c[player & 1].cards[slot].strength ? maxima.v[kind][player] : data_ov002_022cf16c[player & 1].cards[slot].strength;
+                        maxima.v[kind][player] = maxima.v[kind][player] > data_ov002_022cf16c.players[player & 1].slots[slot].serial ? maxima.v[kind][player] : data_ov002_022cf16c.players[player & 1].slots[slot].serial;
                     }
                 }
             }
@@ -59,7 +54,7 @@ int func_ov002_02254154(void)
     if (count == 0) return 0;
     for (player = 0; player < 2; player++) {
         for (slot = 0; slot <= 4; slot++) {
-            if (data_ov002_022cf16c[player & 1].cards[slot].card.id != 0 && data_ov002_022cf16c[player & 1].cards[slot].present != 0 && !((data_ov002_022cf16c[player & 1].cards[slot].flags >> 1 | data_ov002_022cf16c[player & 1].cards[slot].flags >> 2) & 1)) {
+            if (data_ov002_022cf16c.players[player & 1].slots[slot].card.id != 0 && data_ov002_022cf16c.players[player & 1].slots[slot].active != 0 && !((data_ov002_022cf16c.players[player & 1].slots[slot].flags >> 1 | data_ov002_022cf16c.players[player & 1].slots[slot].flags >> 2) & 1)) {
                 chosen[player][slot] = 0;
                 best = -1;
                 for (kind = 0; kind < 5; kind++) {
@@ -96,13 +91,13 @@ int func_ov002_02254154(void)
         if (maxima.v[kind][0] >= 0 || maxima.v[kind][1] >= 0) {
             n = 0;
             for (side = 0; side < 2; side++) {
-                player = data_ov002_022d016c.player ^ side;
+                player = data_ov002_022cf16c.turnPlayer ^ side;
                 for (slot = 0; slot <= 4; slot++) {
-                    if (data_ov002_022cf16c[player & 1].cards[slot].card.id != 0 && data_ov002_022cf16c[player & 1].cards[slot].present != 0 && data_ov002_022be170[kind] == chosen[player][slot]) {
+                    if (data_ov002_022cf16c.players[player & 1].slots[slot].card.id != 0 && data_ov002_022cf16c.players[player & 1].slots[slot].active != 0 && data_ov002_022be170[kind] == chosen[player][slot]) {
                         valid = 0;
                         switch (data_ov002_022be170[kind]) {
-                        case 0x10ef: case 0x17a6: valid = data_ov002_022cf16c[player & 1].cards[slot].active == 0; break;
-                        case 0x1704: case 0x15fb: case 0x197b: valid = data_ov002_022cf16c[player & 1].cards[slot].active; break;
+                        case 0x10ef: case 0x17a6: valid = data_ov002_022cf16c.players[player & 1].slots[slot].value == 0; break;
+                        case 0x1704: case 0x15fb: case 0x197b: valid = data_ov002_022cf16c.players[player & 1].slots[slot].value; break;
                         }
                         if (valid) {
                             if (n++ == 0) func_ov002_021df680(-1, data_ov002_022be170[kind]);

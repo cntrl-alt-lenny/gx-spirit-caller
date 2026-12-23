@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 typedef struct {
     u16 pad0;
     u16 side : 1;
@@ -9,22 +9,15 @@ typedef struct {
     u16 hi6 : 8;
     u16 w8;
 } Obj;
-typedef struct { u32 id : 13; u32 rest : 19; } Bits;
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
+
 extern int func_ov002_021c8390(int a, int b);
 int func_ov002_021eaf80(Obj *p, int a, int b) {
-    int off;
-    int off2;
     if (b >= 5) return 0;
     if (a == p->side) return 0;
-    off = (a & 1) * 0x868;
-    off2 = b * 0x14;
-    if (((Bits *)(data_ov002_022cf08c + off + 0x30 + off2))->id == 0) return 0;
-    if (*(u16 *)(data_ov002_022cf0c4 + off + off2) == 0) return 0;
+    if (data_ov002_022cf08c.players[a & 1].slots[b].card.id == 0) return 0;
+    if (data_ov002_022cf08c.players[a & 1].slots[b].active == 0) return 0;
     if (p->hi6 != 0) {
         return p->w8 == func_ov002_021c8390(a, b);
     }
     return 1;
 }
-

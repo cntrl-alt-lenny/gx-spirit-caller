@@ -1,3 +1,8 @@
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+#include <nitro/g2.h>
+
 typedef struct { unsigned int a,b; char pad[0x14]; struct { unsigned int low8:8; unsigned int :24; }; char pad2[4]; struct { unsigned int :17; unsigned int mid4:4; unsigned int :11; }; } state_t;
 typedef struct { char pad[0x18]; unsigned int f18; char pad1[4]; unsigned int f20; } state_02001d98_t;
 typedef struct { unsigned int f0,f4; } Dims02001e94;
@@ -14,11 +19,6 @@ extern void func_02005088(void *,char *,int,int,int,int);
 extern int func_02005554(char *,int,int);
 extern int func_0202b100(int);
 extern char *func_0202c0c0(int id);
-extern int func_0208de4c(void);
-extern int func_0208e0a0(void);
-extern void func_0208ff84(void *,int,unsigned int);
-extern void func_02094504(int,int,int);
-extern int func_020a978c(char *, const char *, ...);
 int func_ov006_021ca6f4(Self *self) {
     char buf[256];
     Entry *entry;
@@ -30,18 +30,18 @@ int func_ov006_021ca6f4(Self *self) {
     else entry = (Entry *)data_ov006_021cee4e + self->index;
     x = (entry->x + entry->w + 7) / 8;
     y = (entry->y + entry->h + 7) / 8;
-    func_02094504(0, func_0208e0a0(), 0x800);
+    MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
     func_02001d0c(&self->state, x, y);
-    func_02001e94((Dims02001e94 *)&self->state, (unsigned short *)func_0208e0a0(), self->tile, self->palette);
-    dst = func_0208de4c() + self->tile * 32;
+    func_02001e94((Dims02001e94 *)&self->state, (unsigned short *)G2S_GetBG2ScrPtr(), self->tile, self->palette);
+    dst = G2S_GetBG2CharPtr() + self->tile * 32;
     tiles = x * y;
-    func_02094504(0, dst, tiles * 32);
+    MIi_CpuClearFast(0, dst, tiles * 32);
     text = 0;
     if (entry->text) {
         text = func_0202c0c0(entry->text);
-        if (entry->type == 1) func_020a978c(buf, text, func_0202b100(self->arg));
-        else if (entry->type == 2) func_020a978c(buf, text, self->arg + 1);
-        else func_020a978c(buf, text);
+        if (entry->type == 1) sprintf(buf, text, func_0202b100(self->arg));
+        else if (entry->type == 2) sprintf(buf, text, self->arg + 1);
+        else sprintf(buf, text);
         text = buf;
     }
     if (text) {
@@ -61,9 +61,9 @@ int func_ov006_021ca6f4(Self *self) {
     }
     if (entry->kind) {
         func_02001d0c(&self->state,32,4);
-        func_02001e94((Dims02001e94 *)&self->state,(unsigned short *)(func_0208e0a0() + (self->height - 4) * 64), self->tile + tiles,self->palette);
-        buttons = func_0208de4c() + (self->tile + tiles) * 32;
-        func_02094504(0,buttons,0x1000);
+        func_02001e94((Dims02001e94 *)&self->state,(unsigned short *)((char *)G2S_GetBG2ScrPtr() + (self->height - 4) * 64), self->tile + tiles,self->palette);
+        buttons = G2S_GetBG2CharPtr() + (self->tile + tiles) * 32;
+        MIi_CpuClearFast(0,buttons,0x1000);
         count = self->count;
         if (entry->kind == 1) ids = (short *)data_ov006_021cec06;
         else if (entry->kind == 2) ids = (short *)data_ov006_021cec04;
@@ -78,7 +78,7 @@ int func_ov006_021ca6f4(Self *self) {
             func_02001d98((state_02001d98_t *)&self->state,-1);
         }
     }
-    func_0208ff84(data_020b4728,self->palette * 32,32);
+    GXS_LoadBGPltt(data_020b4728,self->palette * 32,32);
     return 1;
 }
 

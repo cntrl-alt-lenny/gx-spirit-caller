@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct File {
     int f0;
     unsigned int pad0 : 2;
@@ -20,10 +22,9 @@ typedef struct File {
 } File;
 
 extern int func_020acd20(File *p, int a);
-extern void func_020a6ca0(File *p);
-extern int func_020a6cd0(File *p, unsigned int *out);
-extern char *func_020a7320(char *s, int c, unsigned int n);
-extern void *func_020a7274(char *dst, char *src, unsigned int n);
+extern void __prep_buffer(File *p);
+extern int __flush_buffer(File *p, unsigned int *out);
+extern char *__memrchr(char *s, int c, unsigned int n);
 extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
 
 unsigned int func_020a6d58(char *dst, unsigned int size, unsigned int count, File *p) {
@@ -43,7 +44,7 @@ unsigned int func_020a6d58(char *dst, unsigned int size, unsigned int count, Fil
     full = (p->flagA == 0 || p->kind == 2 || p->kind == 1);
     if (p->state == 0 && (p->sub & 2)) {
         p->state = 1;
-        func_020a6ca0(p);
+        __prep_buffer(p);
     }
     if (p->state != 1) {
         p->error = 1;
@@ -60,20 +61,20 @@ unsigned int func_020a6d58(char *dst, unsigned int size, unsigned int count, Fil
                 chunk = n;
             }
             if (p->kind == 1 && chunk != 0) {
-                found = func_020a7320(dst, 10, chunk);
+                found = __memrchr(dst, 10, chunk);
                 if (found != 0) {
                     chunk = found + 1 - dst;
                 }
             }
             if (chunk != 0) {
-                func_020a7274(p->bufPtr, dst, chunk);
+                memcpy(p->bufPtr, dst, chunk);
                 dst += chunk;
                 n -= chunk;
                 p->bufPtr += chunk;
                 p->avail -= chunk;
             }
             if (p->avail == 0 || found != 0 || p->kind == 0) {
-                if (func_020a6cd0(p, 0) != 0) {
+                if (__flush_buffer(p, 0) != 0) {
                     p->error = 1;
                     n = 0;
                     p->avail = 0;
@@ -89,7 +90,7 @@ unsigned int func_020a6d58(char *dst, unsigned int size, unsigned int count, Fil
         p->bufStart = dst;
         p->bufSize = n;
         p->bufPtr = dst + n;
-        if (func_020a6cd0(p, &chunk) == 0) {
+        if (__flush_buffer(p, &chunk) == 0) {
             total += chunk;
         } else {
             p->error = 1;
@@ -97,7 +98,7 @@ unsigned int func_020a6d58(char *dst, unsigned int size, unsigned int count, Fil
         }
         p->bufStart = oldStart;
         p->bufSize = oldSize;
-        func_020a6ca0(p);
+        __prep_buffer(p);
         p->avail = 0;
     }
     if (p->kind != 2) {

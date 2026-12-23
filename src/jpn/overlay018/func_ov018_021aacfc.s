@@ -1,20 +1,20 @@
-; func_ov018_021aacfc — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov018_ReadMenuTouch — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_02104e6c
-        .extern data_ov018_021ad20c
-        .extern data_ov018_021ad218
-        .extern data_ov018_021ad224
-        .extern data_ov018_021ad230
-        .extern data_ov018_021ad7c8
+        .extern gOv018_NewGameWidths
+        .extern gOv018_SelectedNewGameWidths
+        .extern gOv018_ContinueWidths
+        .extern gOv018_SelectedContinueWidths
+        .extern gOv018_Title
         .extern func_02006110
         .extern func_02006148
         .extern func_020371b8
-        .global func_ov018_021aacfc
+        .global Ov018_ReadMenuTouch
         .arm
-func_ov018_021aacfc:
+Ov018_ReadMenuTouch:
     stmdb sp!, {r3, r4, r5, lr}
     sub sp, sp, #0x18
     ldr r4, _LIT0
@@ -175,9 +175,9 @@ func_ov018_021aacfc:
     blt .L_1b8
     add sp, sp, #0x18
     ldmia sp!, {r3, r4, r5, pc}
-_LIT0: .word data_ov018_021ad7c8
+_LIT0: .word gOv018_Title
 _LIT1: .word data_02104e6c
-_LIT2: .word data_ov018_021ad230
-_LIT3: .word data_ov018_021ad224
-_LIT4: .word data_ov018_021ad218
-_LIT5: .word data_ov018_021ad20c
+_LIT2: .word gOv018_SelectedContinueWidths
+_LIT3: .word gOv018_ContinueWidths
+_LIT4: .word gOv018_SelectedNewGameWidths
+_LIT5: .word gOv018_NewGameWidths

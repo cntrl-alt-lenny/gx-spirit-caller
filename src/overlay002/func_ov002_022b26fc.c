@@ -2,6 +2,8 @@
  * missing for the next one, the same for the partner if there is one, the money,
  * the scroll arrows and bar, and the labels. Numbers are drawn from the right,
  * one digit at a time. */
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { u16 from, to, current; } Area;
@@ -34,13 +36,12 @@ extern Partner data_021059cc[];
 extern struct { int points, next; } data_021059d0[];  /* the .points of each partner */
 extern u16 data_ov002_022cc822[][4];        /* points needed, by partner and level */
 extern State data_ov002_022d0f98;
-extern int func_020117ac(int i);
+extern int Player_GetNextLevelExp(int i);
 extern int func_02034784(void);
-extern int func_0207f05c(State *s, void *values, int count);
 extern void func_ov002_022b2660(int x, int y, int z, int s);
 
 #define PARTNER ((data_02104f4c->partner & 0x1f00000) >> 20)
-#define DRAW func_0207f05c(&data_ov002_022d0f98, &sprite, 1)
+#define DRAW NNS_G2dEntryOamManagerOam(&data_ov002_022d0f98, &sprite, 1)
 
 static inline void setPos(Sprite *p, int x, int y) {
     p->attr = (p->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
@@ -73,7 +74,7 @@ void func_ov002_022b26fc(Menu *self) {
     } while (n != 0);
     {
         int cursor, value;
-        value = func_020117ac(*level) - *base;
+        value = Player_GetNextLevelExp(*level) - *base;
         if (value < 0) value = 0;
         cursor = 0xc0;
         do {

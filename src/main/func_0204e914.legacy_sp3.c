@@ -12,7 +12,8 @@
  *   func_0205538c(a, c, buf);
  */
 
-extern int OS_SNPrintf(char *buffer, int bufsz, const char *format, ...);
+#include <nitro/os_format.h>
+
 extern int func_020aaddc(const char *s);
 extern void func_02094688(const void *src, void *dst, int n);
 extern void func_0205538c(void *a, void *c, char *buf);

@@ -1,6 +1,7 @@
 /* func_ov000_021acddc: zero-fill state + install 2 function pointers. */
 
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
+#include <nitro/mi.h>
+
 extern char data_ov000_021c74e4[];
 extern void func_ov000_021ad580(void);
 extern void func_ov000_021acfa4(void);

@@ -4,7 +4,7 @@ typedef struct Ov000V3 {
 
 struct Path;
 extern void func_ov000_021b3ac0(Vec *out, const struct Path *path, int t);
-extern int func_0208bf3c(int x);
+extern int FX_Sqrt(int x);
 
 static inline int square(int x) {
     return (int)(((long long)x * x + 0x800) >> 12);
@@ -15,7 +15,7 @@ static inline int distance(const Vec *a, const Vec *b) {
     int y = a->y - b->y;
     int z = a->z - b->z;
 
-    return func_0208bf3c(square(x) + square(y) + square(z));
+    return FX_Sqrt(square(x) + square(y) + square(z));
 }
 
 int func_ov000_021b3ebc(const struct Path *path, short start, short end, short step) {

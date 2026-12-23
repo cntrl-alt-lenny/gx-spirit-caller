@@ -1,17 +1,8 @@
-/*
- * Cross-project port:
- *   upstream: pokediamond:arm9/lib/NitroSDK/src/MI_swap.c
- *   function: MI_SwapWord
- *   target:   MI_SwapWord (0x020947c8, size 0x8)
- *
- * Compiles with `.legacy.c` routing (mwcc 1.2/sp2p3 — exact SP match
- * to pokediamond's NitroSDK build flags). Brief 070 D1 callee remap.
- */
-
-
 #include <nitro/types.h>
-asm u32 MI_SwapWord(register u32 setData, register vu32 * destp)
-{
-    swp setData, setData, [destp]
-    bx lr
+
+/* Writes value to dst and returns what was there, in one step that nothing can interrupt. C has
+ * no word for the swap instruction. */
+asm u32 MI_SwapWord(u32 value, volatile u32 *dst) {
+    swp     r0, r0, [r1]
+    bx      lr
 }

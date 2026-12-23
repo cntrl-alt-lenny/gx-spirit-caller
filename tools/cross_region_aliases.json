@@ -520,22 +520,6 @@
     "jpn_kind": "bss"
   },
   {
-    "module": "ov010",
-    "name": "data_ov010_021b92b8",
-    "addr": "0x021b92b8",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov010",
-    "name": "data_ov010_021b98f0",
-    "addr": "0x021b98f0",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov011",
     "name": "data_ov011_021d3f20",
     "addr": "0x021d3f20",
@@ -560,24 +544,8 @@
     "jpn_kind": "bss"
   },
   {
-    "module": "ov012",
-    "name": "data_ov012_021cc6a0",
-    "addr": "0x021cc6a0",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov012",
-    "name": "data_ov012_021cc78c",
-    "addr": "0x021cc78c",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov013",
-    "name": "data_ov013_021cbb20",
+    "name": "gOv013_PathShopTome",
     "addr": "0x021cbb20",
     "eur_kind": "data",
     "usa_kind": "bss",
@@ -641,7 +609,7 @@
   },
   {
     "module": "ov017",
-    "name": "data_ov017_021b8470",
+    "name": "gOv017_PathBustupNcer",
     "addr": "0x021b8470",
     "eur_kind": "data",
     "usa_kind": "bss",
@@ -649,7 +617,7 @@
   },
   {
     "module": "ov017",
-    "name": "data_ov017_021b867c",
+    "name": "gOv017_ChoiceName",
     "addr": "0x021b867c",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -657,7 +625,7 @@
   },
   {
     "module": "ov017",
-    "name": "data_ov017_021b8794",
+    "name": "gOv017_NcerPath",
     "addr": "0x021b8794",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -665,7 +633,7 @@
   },
   {
     "module": "ov017",
-    "name": "data_ov017_021b8894",
+    "name": "gOv017_Player",
     "addr": "0x021b8894",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -676,30 +644,6 @@
     "name": "data_ov018_021ad7a4",
     "addr": "0x021ad7a4",
     "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov020",
-    "name": "gOv020_QuizSteps",
-    "addr": "0x021adf80",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov020",
-    "name": "gOv020_SpriteNanrFiles",
-    "addr": "0x021adfa4",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov020",
-    "name": "data_ov020_021ae948",
-    "addr": "0x021ae948",
-    "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },

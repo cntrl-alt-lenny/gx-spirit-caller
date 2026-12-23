@@ -1,20 +1,20 @@
-/* __sinit_ov014_021b4c70: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv014_Dialog before the program starts and registers its destructor.
+ * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov014_021b44e0(void *obj);
-extern void func_ov014_021b44e4(void *obj);
+extern void Ov014_ConstructDialog(void *obj);
+extern void Ov014_DestructDialog(void *obj);
 
-extern char data_ov014_02235150[];
-extern char data_ov014_0223515c[];
+extern char gOv014_DialogDestructor[];
+extern char gOv014_Dialog[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov014_021b4c70(void) {
-    func_ov014_021b44e0(data_ov014_0223515c);
-    __register_global_object(data_ov014_0223515c, func_ov014_021b44e4, data_ov014_02235150);
+    Ov014_ConstructDialog(gOv014_Dialog);
+    __register_global_object(gOv014_Dialog, Ov014_DestructDialog, gOv014_DialogDestructor);
 }
 
 #pragma section INIT end

@@ -1,11 +1,12 @@
 /* func_0203e9ac: sp3-tier (no r3-spill, sub sp,#4, pop{regs,pc}
  * single-step). Allocates a 0x10-byte object, then per mode (3/4/5)
- * fetches a position pair via func_020930b0 (returned in r0:r1) and
+ * fetches a position pair via OS_GetTick (returned in r0:r1) and
  * dispatches func_0203e3d4 with mode-specific offsets/table lookups.
  */
 
+#include <nitro/os_time.h>
+
 extern void *func_0203c900(int size);
-extern long long func_020930b0(void);
 extern int func_0203e3d4(void *a, void *b, int c, int d);
 extern char data_020bee6c[];
 
@@ -14,7 +15,7 @@ void func_0203e9ac(int mode) {
 
     switch (mode) {
     case 3: {
-        long long v = func_020930b0();
+        long long v = OS_GetTick();
         signed char sb;
         *(int *)(obj + 0xcb0) = (int)v;
         *(int *)(obj + 0xcb4) = (int)(v >> 32);
@@ -23,7 +24,7 @@ void func_0203e9ac(int mode) {
         break;
     }
     case 4: {
-        long long v = func_020930b0();
+        long long v = OS_GetTick();
         unsigned char idx;
         int ip;
         unsigned short h;
@@ -36,7 +37,7 @@ void func_0203e9ac(int mode) {
         break;
     }
     case 5: {
-        long long v = func_020930b0();
+        long long v = OS_GetTick();
         unsigned char idx;
         signed char sb;
         *(int *)(obj + 0xcb0) = (int)v;

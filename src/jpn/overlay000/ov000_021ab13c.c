@@ -3,7 +3,8 @@
  * DISPCNT_B engine-control registers).
  */
 
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
+#include <nitro/mi.h>
+
 extern char data_ov000_021c7450[];
 
 void func_ov000_021ab13c(void) {

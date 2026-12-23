@@ -1,6 +1,5 @@
 #include "ov004_wifi.h"
-
-extern int func_020ace00(const char *s);
+#include <runtime/stdio.h>
 
 int func_ov004_021ef2f0(int limit)
 {
@@ -20,5 +19,5 @@ int func_ov004_021ef2f0(int limit)
         }
         buf[i] = ' ';
     }
-    return func_020ace00((const char *)buf) >= limit;
+    return atol((const char *)buf) >= limit;
 }

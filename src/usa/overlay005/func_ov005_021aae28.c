@@ -6,7 +6,8 @@
  * write the redundant clear-then-set to force the bic+orr pair.
  */
 
-extern void Fill32(int v, void *dst, int size);
+#include <nitro/mi.h>
+
 extern char data_ov005_021b1cb4[];
 
 typedef struct {

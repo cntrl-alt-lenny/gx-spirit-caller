@@ -1,3 +1,6 @@
+#include <nitro/fs.h>
+#include <nitro/os_cache.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -31,12 +34,7 @@ extern Font data_02102c28[];
 extern u8 data_02102c6c[][0x80];
 extern u8 data_02103c6c[];
 
-extern void func_02098294(Obj_t *obj);
-extern int func_02097f44(void *p, void *arg);
-extern int func_02097db0(obj_t *p, int val, int mode);
-extern void func_0209281c(void *p, int n);
 extern int func_02038a84(strm_t *strm, void *buf, int len);
-extern int func_02097efc(int *self);
 
 u8 *func_020038a0(int code, int size) {
     int len = size * size / 2;
@@ -64,13 +62,13 @@ u8 *func_020038a0(int code, int size) {
         data_02102b9c[3] = (i + 1) % 32;
         data_02102be4[i] = code;
         data_02103c6c[i] = size;
-        func_02098294((Obj_t *)file);
-        func_02097f44(file, data_020c3c00[font]);
-        func_02097db0((obj_t *)file, offset, 0);
+        FS_InitFile((Obj_t *)file);
+        FS_OpenFile(file, data_020c3c00[font]);
+        FS_SeekFile((obj_t *)file, offset, 0);
         buf = data_02102c6c[i];
-        func_0209281c(buf, 0x80);
+        DC_FlushRange(buf, 0x80);
         func_02038a84((strm_t *)file, buf, len);
-        func_02097efc(file);
+        FS_CloseFile(file);
         return buf;
     }
     return (u8 *)(offset + (unsigned int)data_02102c28[font].base);

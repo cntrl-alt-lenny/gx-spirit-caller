@@ -1,7 +1,11 @@
-/* func_0202ada4: store + tail Fill32(0, a0, 60). */
-extern int Fill32(void *dst, int value, int size);
+/* func_0202ada4: remembers the object at 0x0 of data_0219a85c and clears it (60 bytes).
+ * It returns nothing, but it is an int: Ov017_InitCloset and func_ov010_021b6714 do not match when
+ * it is declared void. */
+#include <nitro/mi.h>
+
 extern char data_0219a85c[];
-int func_0202ada4(int a0) {
-    *(int *)data_0219a85c = a0;
-    return Fill32(0, a0, 60);
+
+int func_0202ada4(void *a0) {
+    *(void **)data_0219a85c = a0;
+    Fill32(0, a0, 60);
 }

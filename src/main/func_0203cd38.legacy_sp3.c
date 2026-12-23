@@ -1,6 +1,8 @@
 /* func_0203cd38: create the wireless access point search. Allocates its five
  * blocks through the caller's functions, clears them, copies the settings and
  * starts the wireless manager. Returns 1, or 0 when that did not start. */
+#include <nitro/mi.h>
+
 typedef int (*AllocFn)(int block, int size);
 typedef void (*FreeFn)(int block, void *p, int size);
 
@@ -48,11 +50,10 @@ extern Callbacks *data_0219d9c4;
 extern Context *data_0219d9c8;
 
 /* Hand-written assembly that takes these three arguments. */
-extern void Fill32(int value, void *dest, int size);
 extern void func_0203c968(void);                    /* frees the blocks */
 extern int func_0203cac0(int block, int size);      /* allocates one */
-extern int func_020446f0(int search);
-extern int func_0207c280(void *buffer, unsigned int size);
+extern int DWCi_BM_GetApInfo(int search);
+extern int WCM_Init(void *buffer, unsigned int size);
 
 int func_0203cd38(Settings *settings, int unused) {
     Context *ctx;
@@ -87,9 +88,9 @@ int func_0203cd38(Settings *settings, int unused) {
     callbacks->unk8 = 0;
     search->unkC = settings->unkA;
     search->unkC4 = settings->unkB;
-    func_020446f0((int)search);
+    DWCi_BM_GetApInfo((int)search);
 
-    result = func_0207c280(data_0219d9bc, 0x2300);
+    result = WCM_Init(data_0219d9bc, 0x2300);
     if (result == 1 || result >= 4) {
         func_0203c968();
         return 0;

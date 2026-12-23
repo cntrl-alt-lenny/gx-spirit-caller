@@ -4,7 +4,7 @@ int func_ov004_021fc0f0(void) {
     int result;
 
     func_ov004_021fc9d0(3);
-    result = func_0209ef3c(func_ov004_021fc0bc);
+    result = WM_Reset(func_ov004_021fc0bc);
     if (result == 2) {
         return 1;
     }

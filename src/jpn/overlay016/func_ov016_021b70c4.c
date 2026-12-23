@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
  void *ptr; int p4,p8; int dest; unsigned short p10,p12;
  unsigned short mode:4, flag:1, rest14:11;
@@ -21,7 +23,6 @@ extern void Task_Invoke(void *p);
 extern void func_ov016_021b388c(void *a,void *b);
 extern void func_ov016_021b7398(void *a0,void *a1,int a2,char *a3,char *a4);
 extern void func_02001ba8(unsigned short *out,unsigned short c1,unsigned short c2);
-extern void func_0209445c(int *src,int *dst,unsigned int count);
 void func_ov016_021b70c4(Input *arg) {
  Obj o;
  Quad q;
@@ -60,5 +61,5 @@ void func_ov016_021b70c4(Input *arg) {
    func_ov016_021b7398(arg,(void *)j,i,canvas,text);
  }
  func_02001ba8(colors,0x2800,0x76f4);
- func_0209445c((int *)colors,(int *)0x050006a0,32);
+ MIi_CpuCopyFast((int *)colors,(int *)0x050006a0,32);
 }

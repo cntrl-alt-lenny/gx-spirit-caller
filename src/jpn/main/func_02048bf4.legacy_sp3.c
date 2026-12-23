@@ -13,12 +13,11 @@ extern int func_0204880c(int value);
 extern int func_02048950(int a);
 extern int func_02048a94(void *arr, int count, int target);
 extern int func_02049118(int index);
-/* Assembly thunk forwards the entry and output pointer to func_02053308. */
-extern void func_02052d68(int context, void *entry, void *out);
-extern void func_02052d80(void *self, int a1);
-extern int func_02052e90(int context, Entry *request);
-extern void func_02053560(int a0);
-extern int func_020535dc(int a0);
+extern void DWC_LoginIdToUserName(int context, void *entry, void *out);
+extern void DWC_SetGsProfileId(void *self, int a1);
+extern int DWC_GetGsProfileId(int context, Entry *request);
+extern void DWCi_SetBuddyFriendData(int a0);
+extern int DWC_IsBuddyFriendData(int a0);
 extern int func_020555e0(void **self, int key);
 extern int func_020556c4(void **a0, int a1, int *out);
 extern int func_02055744(void **self, int index, void *out);
@@ -38,10 +37,10 @@ void func_02048bf4(Entry *entries, int count) {
             for (j=0; j<count; j++) {
                 if (item.key == func_02049118(j)) {
                     int offset = j * 12;
-                    if (!func_020535dc((int)entries + offset)) {
+                    if (!DWC_IsBuddyFriendData((int)entries + offset)) {
                         void *slot = (char *)entries + offset;
-                        func_02052d80(slot,item.key);
-                        func_02053560((int)slot);
+                        DWC_SetGsProfileId(slot,item.key);
+                        DWCi_SetBuddyFriendData((int)slot);
                         data_0219dba0->changed=1;
                     }
                     break;
@@ -63,8 +62,8 @@ void func_02048bf4(Entry *entries, int count) {
                 if (i == -1) func_02048950(key);
             }
         } else {
-            if (func_02052e90(func_02048094(),&entries[data_0219dba0->index]) == -1) {
-                func_02052d68(func_02048094(),&entries[data_0219dba0->index],&small);
+            if (DWC_GetGsProfileId(func_02048094(),&entries[data_0219dba0->index]) == -1) {
+                DWC_LoginIdToUserName(func_02048094(),&entries[data_0219dba0->index],&small);
                 {
                     State *state = data_0219dba0;
                     func_02055ce4((Conn **)state->conn,0,0,0,0,(int)&small,0,0,(StatusCb)func_020485a8,(void *)state->index);

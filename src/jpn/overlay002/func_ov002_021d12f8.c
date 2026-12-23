@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
 
 typedef struct {
     u16 flags;
@@ -8,13 +8,8 @@ typedef struct {
     int f80c;
 } State;
 
-typedef struct {
-    char pad[0xd0];
-    int fd0;
-} Other;
-
 extern State data_ov002_022ce870;
-extern Other data_ov002_022d008c;
+
 extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
 
 void func_ov002_021d12f8(void)
@@ -22,9 +17,9 @@ void func_ov002_021d12f8(void)
     u16 f4 = data_ov002_022ce870.f4;
     u16 f2 = data_ov002_022ce870.f2;
     if (f4 != 0) {
-        data_ov002_022d008c.fd0 = data_ov002_022d008c.fd0 | (1 << f2);
+        data_ov002_022cf08c.flags = data_ov002_022cf08c.flags | (1 << f2);
     } else {
-        data_ov002_022d008c.fd0 = data_ov002_022d008c.fd0 & ~(1 << f2);
+        data_ov002_022cf08c.flags = data_ov002_022cf08c.flags & ~(1 << f2);
     }
     func_ov002_0229acd0(0x24, 0, 0, 0);
     data_ov002_022ce870.f80c = 0;

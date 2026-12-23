@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
 
 struct F2498_H {
     u16 b0 : 1;
@@ -23,10 +22,6 @@ struct F2498_Self {
     struct F2498_W w;
 };
 
-struct F2498_Slot { unsigned int id : 13; char pad[16]; };
-struct F2498_Player { char pad[0x30]; struct F2498_Slot slot[11]; char pad2[0x868 - 0x30 - 11 * 20]; };
-
-extern struct F2498_Player data_ov002_022cf16c[];
 extern int func_0202e234(int x);
 extern int IsValue12D3Or147E(int x);
 
@@ -40,7 +35,7 @@ int func_ov002_02201498(struct F2498_Self *self, struct F2498_Self *p) {
     }
     k = self->h.f6;
     if (k != 0x1f && k != 0x20 && k != 0x21) goto end;
-    if (data_ov002_022cf16c[self->w.player & 1].slot[self->w.idx].id != 0) return 1;
+    if (data_ov002_022cf16c.players[self->w.player & 1].slots[self->w.idx].card.id != 0) return 1;
 end:
     return 0;
 }

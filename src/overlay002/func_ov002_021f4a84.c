@@ -1,13 +1,13 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Card {
  u16 id;
  u16 player:1; u16 slot:5; u16 pad:8; u16 other:1; u16 top:1;
  u16 pad4:6; u16 index:9; u16 top4:1;
 };
 struct State { char pad[0x5b4]; int state; };
-struct Result { char pad[0xd44]; int value; };
 extern struct State data_ov002_022ce288;
-extern struct Result data_ov002_022d016c;
+
 extern int data_ov002_022cd744[];
 extern int func_ov002_021fdc08(struct Card *self);
 extern void func_ov002_021ae400(int a, int b);
@@ -26,7 +26,7 @@ int func_ov002_021f4a84(struct Card *self, void *arg) {
   }
   if (!func_ov002_02257b48(self,arg)) return -1;
   if (data_ov002_022cd744[player] == 1) {
-   data_ov002_022d016c.value = func_ov002_0227ddf8(self);
+   data_ov002_022cf16c.dialogResult = func_ov002_0227ddf8(self);
   } else {
    int message = 0xfa;
    switch(self->id) {
@@ -41,7 +41,7 @@ int func_ov002_021f4a84(struct Card *self, void *arg) {
   ++data_ov002_022ce288.state;
   return 0;
  case 1:
-  if (data_ov002_022d016c.value == 0) {
+  if (data_ov002_022cf16c.dialogResult == 0) {
    switch(self->id) {
     case 0x1445: case 0x17c9: case 0x17cc: case 0x18ec:
     case 0x190a: case 0x197d: case 0x1a28: break;
@@ -56,4 +56,3 @@ int func_ov002_021f4a84(struct Card *self, void *arg) {
  }
  return 1;
 }
-

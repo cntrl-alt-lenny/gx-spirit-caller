@@ -1,40 +1,19 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
 
-struct Slot {
-    u32 id : 13;
-    u32 pad : 19;
-    u32 rest[4];
-};
-struct Flag {
-    u32 w0;
-    u32 w1;
-    u32 w2;
-    u32 w3;
-    u32 w4;
-};
-struct Cnt {
-    u16 n;
-    u16 pad[9];
-};
 struct Hdr {
     u16 w0;
     u16 side : 1;
     u16 rest : 15;
 };
 
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
-extern char data_ov002_022cf0cc[];
 extern int func_0202b824(int id);
 extern int func_ov002_021c1e10(void *a, int b, int c);
 
 int func_ov002_021edfa4(struct Hdr *a, u32 side, u32 slot) {
-    u32 off = (side & 1) * 0x868;
-    char *base = data_ov002_022cf08c + off;
-    struct Slot *s = (struct Slot *)(base + 0x30) + slot;
+    Ov002Player *base = &data_ov002_022cf08c.players[side & 1];
+    Ov002Slot *s = &base->slots[slot];
 
-    if (s->id == 0) {
+    if (s->card.id == 0) {
         return 0;
     }
     if (side == a->side) {
@@ -43,12 +22,12 @@ int func_ov002_021edfa4(struct Hdr *a, u32 side, u32 slot) {
     if ((int)slot < 5 || (int)slot > 10) {
         return 0;
     }
-    if ((((struct Flag *)(data_ov002_022cf0cc + off))[slot].w0 >> 9 & 1) == 0) {
-        if (func_0202b824(s->id) == 0x17) {
+    if ((data_ov002_022cf08c.players[side & 1].slots[slot].flags >> 9 & 1) == 0) {
+        if (func_0202b824(s->card.id) == 0x17) {
             return 0;
         }
     }
-    if (((struct Cnt *)(data_ov002_022cf0c4 + off))[slot].n == 0) {
+    if (data_ov002_022cf08c.players[side & 1].slots[slot].active == 0) {
         return 0;
     }
     return func_ov002_021c1e10(a, side, slot) != 0;

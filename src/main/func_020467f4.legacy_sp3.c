@@ -23,7 +23,8 @@
  * the {pc} variant directly.
  */
 
-extern void Fill32(int v, void *dst, int size);
+#include <nitro/mi.h>
+
 extern char data_0219daf4[];
 extern char data_0219db74[];
 

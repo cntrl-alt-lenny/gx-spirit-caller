@@ -12,7 +12,7 @@ typedef struct {
 
 /* As in 021b3d9c, the void stub leaves the quotient in r0. */
 extern int func_0208bfa8(int, int);
-extern void func_0208c45c(v3i_t *a, v3i_t *b, v3i_t *result);
+extern void VEC_Add(v3i_t *a, v3i_t *b, v3i_t *result);
 extern void func_ov000_021b3c78(v3i_t *out, Curve *curve, int i);
 extern v3i_t func_ov000_021b3d9c(Curve *curve, int i);
 
@@ -44,7 +44,7 @@ void func_ov000_021b4014(Curve *curve) {
         b.x = ((long long)b.x * curve->points[i - 1].duration + 0x800) >> 12;
         b.y = ((long long)b.y * curve->points[i - 1].duration + 0x800) >> 12;
         b.z = ((long long)b.z * curve->points[i - 1].duration + 0x800) >> 12;
-        func_0208c45c(&a, &b, &sum);
+        VEC_Add(&a, &b, &sum);
         left = curve->points[i - 1].duration;
         right = curve->points[i].duration;
         sum.x = func_0208bfa8(sum.x, left + right);

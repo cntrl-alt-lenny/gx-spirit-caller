@@ -15,8 +15,8 @@
  * source-charset transcoding risk (same reasoning as
  * data_ov004_02209fd0.c's Shift-JIS convention, generalized to
  * UTF-16LE).
- * Consumer: func_020ad96c (%a/%A wide hexfloat formatter),
- * src/main/func_020ad96c.s:57 (_LIT1, `func_020aee58(dst,
+ * Consumer: double2hex__wide (%a/%A wide hexfloat formatter),
+ * src/main/double2hex__wide.s:57 (_LIT1, `wcscpy(dst,
  * data_02102aa4)` -- a u16-stride wide strcpy, taken on the
  * value-is-zero path) (relocs.txt:18608 from:0x020adcdc kind:load
  * to:0x02102aa4 module:main).

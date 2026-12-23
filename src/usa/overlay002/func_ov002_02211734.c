@@ -1,9 +1,9 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Card { u16 id; u16 side : 1; u16 rest : 15; };
 struct State { char pad[0x5a8]; int mode; };
-struct Side { int value; char pad[0x864]; };
 extern struct State data_ov002_022ce1a8;
-extern struct Side data_ov002_022cf09c[];
+
 extern int data_ov002_022cd664[];
 extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_021af8f0(int a, int b, int c, int d);
@@ -17,7 +17,7 @@ int func_ov002_02211734(struct Card *c) {
     }
     switch (data_ov002_022ce1a8.mode) {
     case 0x80:
-        if (data_ov002_022cf09c[c->side & 1].value == 0) return 0;
+        if (data_ov002_022cf08c.players[c->side & 1].deckCount == 0) return 0;
         if (data_ov002_022cd664[c->side] == 1) return 0;
         func_ov002_021ae320(c->side, 0xf5);
         return 0x7f;

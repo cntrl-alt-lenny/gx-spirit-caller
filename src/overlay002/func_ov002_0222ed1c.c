@@ -1,14 +1,6 @@
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
-extern int func_ov002_022101c4(void *self, int a1);
+#include "game/ov002_duel.h"
 
-struct W {
-    unsigned int pad0 : 13;
-    unsigned int lo : 1;
-    unsigned int pad1 : 8;
-    unsigned int hi : 8;
-    unsigned int pad2 : 2;
-};
+extern int func_ov002_022101c4(void *self, int a1);
 
 struct S {
     unsigned short a;
@@ -21,12 +13,12 @@ struct S {
 };
 
 int func_ov002_0222ed1c(struct S *self, int a1) {
-    struct W *w = (struct W *)(data_ov002_022cf16c + (self->side & 1) * 0x868 + 0x30 + self->idx * 20);
+    Ov002CardWord *w = &data_ov002_022cf16c.players[self->side & 1].slots[self->idx].card;
 
-    if (self->key != w->hi * 2 + w->lo) {
+    if (self->key != w->index * 2 + w->player) {
         return 0;
     }
-    if (*(unsigned short *)(data_ov002_022cf1a4 + (self->side & 1) * 0x868 + self->idx * 20) == 0) {
+    if (data_ov002_022cf16c.players[self->side & 1].slots[self->idx].active == 0) {
         return 0;
     }
     return func_ov002_022101c4(self, a1);

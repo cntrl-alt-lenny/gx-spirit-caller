@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct { short x, y; } point_t;
 
 typedef struct {
@@ -37,8 +39,6 @@ extern Entry *func_ov000_021b49ec(Context *ctx, Entries *entries, point_t pos);
 extern void Task_InvokeLocked(void *p);
 /* This caller passes a byte size and uses the returned buffer. */
 extern void *Task_PostLocked(int size, int align, int flags);
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
-extern void Copy32(const void *src, void *dest, int size_bytes);
 /* Unsigned division returns the remainder in the upper word. */
 extern unsigned long long _u32_div_f(unsigned value, unsigned divisor);
 

@@ -30,7 +30,7 @@ extern char data_ov008_021b2670[];
 /* --- sinks the reachable cohort leans on (extern, already named) -------- */
 /* func_0201e564 / func_02006e00 — command-record build/commit (cf. ov006).
  * func_020371b8(id,a1,a2,a3) — status/notify (cf. ov000/ov004).
- * func_02005d90 / func_020943b0 / func_02094410 — VRAM helpers.
+ * func_02005d90 / MIi_CpuCopy16 / MIi_CpuClearFast — VRAM helpers.
  * _s32_div_f — signed divide (write `/` or `%`). func_0201d428 — record alloc.
  * func_ov008_021aa3c0 — 32-bit popcount leaf (called by the stride-52 family).
  * func_ov008_021aecd8 / 021aed30 — sibling helpers (call 021aa460). */

@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 typedef struct Node_0200fa90 Node_0200fa90;
 struct Node_0200fa90 { Node_0200fa90 *next, *prev; int f8; unsigned int key; };
 typedef struct list_node { struct list_node *prev, *next; } list_node_t;
@@ -6,10 +9,6 @@ typedef struct { char pad[0x8]; int field8; } Arg0200fdc0;
 extern Node_0200fa90 *func_0200fa74(Node_0200fa90 *, Node_0200fa90 *);
 extern int List_Unlink(list_node_t *);
 extern Node0200fdc0 *func_0200fda4(Arg0200fdc0 *);
-extern void func_0208ff60(void);
-extern void func_0209002c(void);
-extern void func_0208ffb8(const void *, unsigned int, unsigned int);
-extern void func_0209281c(const void *, unsigned int);
 typedef struct { const void *source; unsigned int size; int key; } Entry;
 typedef struct {
     char pad0[0x1c]; Entry *entries;
@@ -36,10 +35,10 @@ int func_0200c2dc(void) {
             key = object->key;
 
 
-            func_0209281c(entry->source, entry->size);
-            func_0209002c();
-            func_0208ffb8(entry->source, key, entry->size);
-            func_0208ff60();
+            DC_FlushRange(entry->source, entry->size);
+            GX_BeginLoadTexPltt();
+            GX_LoadTexPltt(entry->source, key, entry->size);
+            GX_EndLoadTexPltt();
             node = (Node_0200fa90 *)func_0200fda4((Arg0200fdc0 *)entry);
             node->key = (node->key & 0xfff) | (key << 12);
             entry->key = key;

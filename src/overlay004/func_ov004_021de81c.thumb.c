@@ -2,7 +2,7 @@
 #include "ov004_aoss.h"
 /* Fills with the halfword at `value`. */
 static inline void Fill16(const void *value, void *dst, u32 n) {
-    func_0209448c(*(const u16 *)value, dst, n);
+    MIi_CpuClear16(*(const u16 *)value, dst, n);
 }
 
 /* Puts the name of the network to join into the description. */

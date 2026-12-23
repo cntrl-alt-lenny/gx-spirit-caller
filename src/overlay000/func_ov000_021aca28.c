@@ -1,7 +1,7 @@
 /* func_ov000_021aca28: if the +0x98 ready bit (30) is set, build two scratch
  * records, dispatch the locked task, then clear the task slot + ready bit. */
-extern void NNS_G2dInitImageProxy(void *);
-extern void NNS_G2dInitImagePaletteProxy(void *);
+#include <nnsys/g2d_load.h>
+
 extern int func_0201ef10(int);
 extern void func_0201ee1c(int, int, int, void *, int);
 extern void Task_InvokeLocked(int);

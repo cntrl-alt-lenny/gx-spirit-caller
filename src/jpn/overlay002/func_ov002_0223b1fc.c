@@ -1,16 +1,16 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Obj { u16 pad; u16 player:1; u16 :15; };
 struct State { char pad[0x5a8]; int state; int count; };
-struct Player { char pad[0xcec]; int player; };
 extern struct State data_ov002_022ce1a8;
-extern struct Player data_ov002_022d008c;
+
 /* Original callers supply only two arguments to this four-parameter thunk. */
 extern int func_ov002_021e0f5c();
 extern void func_ov002_021e2a4c(int unused0);
 extern void func_ov002_021e2b6c(int unused0);
 extern void func_ov002_0226ac6c(int a, int b, int c, int d);
 int func_ov002_0223b1fc(struct Obj *self) {
-    int player = data_ov002_022d008c.player ^ data_ov002_022ce1a8.count;
+    int player = data_ov002_022cf08c.turnPlayer ^ data_ov002_022ce1a8.count;
     switch (data_ov002_022ce1a8.state) {
     case 0x80:
         func_ov002_021e0f5c(self->player, 1);
@@ -30,4 +30,3 @@ int func_ov002_0223b1fc(struct Obj *self) {
     }
     return 0;
 }
-

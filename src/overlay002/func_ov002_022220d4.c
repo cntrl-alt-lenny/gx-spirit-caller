@@ -1,8 +1,9 @@
+#include "game/ov002_duel.h"
+
 struct Self { unsigned short id; unsigned short bit : 1; unsigned short rest : 15; unsigned short pad[3]; unsigned short flag; };
 struct State { char pad[0x5a8]; int state; };
-struct Command { char pad[0xd70]; int a; int b; int c; };
 extern struct State data_ov002_022ce288;
-extern struct Command data_ov002_022d016c;
+
 extern int func_ov002_022577dc(void *self);
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
@@ -19,7 +20,7 @@ int func_ov002_022220d4(struct Self *self, int arg) {
         return 0x7f;
     case 0x7f:
         if (func_ov002_022593f4()) {
-            if (func_ov002_021de910((int)self, data_ov002_022d016c.a, data_ov002_022d016c.b + data_ov002_022d016c.c)) return 0x7e;
+            if (func_ov002_021de910((int)self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex)) return 0x7e;
             return 0;
         }
         return 0x80;

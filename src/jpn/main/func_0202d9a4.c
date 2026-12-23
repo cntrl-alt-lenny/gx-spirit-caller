@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { u32 a,b; char pad8[0x14]; unsigned int low8:8; unsigned int:24; char pad20[4]; unsigned int:17; unsigned int mid4:4; unsigned int:11; } state_t;
@@ -29,7 +31,6 @@ extern void func_0202d184(int x);
 extern int func_0202e1e0(int x);
 extern int func_02034734(void);
 extern int func_020347c0(void);
-extern int func_020a9698(char *dst,const char *fmt,...);
 int func_0202d9a4(void) {
  char buf[0x40];
  int base;
@@ -103,7 +104,7 @@ int func_0202d9a4(void) {
     if(a==0) s=data_020c6c8c; else s=func_0202b798(a);
     t=func_0202b778(0x20d);
     u=func_0202b7b8(b);
-    func_020a9698(buf,data_020c6c90,t,s,u,func_0202b778(0x20e));
+    sprintf(buf,data_020c6c90,t,s,u,func_0202b778(0x20e));
     func_0200506c((int)&data_0219ac98,buf,base+0x2000,2,4,12);
    }
    data_0219ac68.flags|=0x800000;

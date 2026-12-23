@@ -1,5 +1,6 @@
 /* Copy32's assembly definition omits its three arguments. */
-extern void Copy32(const void *src, void *dst, int size);
+#include <nitro/mi.h>
+
 extern int func_ov006_021b7cfc(void *self);
 extern int func_ov006_021b7e80(void *self);
 extern int func_ov006_021b7bb0(char *self, int b);

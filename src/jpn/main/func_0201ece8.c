@@ -5,7 +5,7 @@
  *     bl func_0201ecd4(arg1)
  *     movs r4, r0; beq L_zero
  *     mov r1, r5
- *     bl func_0207e57c(h, arg0)
+ *     bl NNS_G2dGetUnpackedCellBank(h, arg0)
  *     cmp r0, #0; mov r0, r4; popne   ; return h if h2 != 0
  *     bl Task_InvokeLocked(h)
  *     L_zero: mov r0, #0; pop
@@ -14,13 +14,13 @@
  * with identical shape, different helper2.
  */
 extern int func_0201ecd4(int arg1);
-extern int func_0207e57c(int h, int arg0);
+extern int NNS_G2dGetUnpackedCellBank(int h, int arg0);
 extern void Task_InvokeLocked(int h);
 
 int func_0201ece8(int arg0, int arg1) {
     int h = func_0201ecd4(arg1);
     if (h != 0) {
-        if (func_0207e57c(h, arg0) != 0) return h;
+        if (NNS_G2dGetUnpackedCellBank(h, arg0) != 0) return h;
         Task_InvokeLocked(h);
     }
     return 0;

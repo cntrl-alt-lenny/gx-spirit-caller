@@ -15,7 +15,7 @@ int func_ov004_021f0bd4(void) {
     if (!func_ov004_021ffc50(&data_ov004_02209a50)) {
         return ADDRESS_ITEM_NONE;
     }
-    line = func_0208bde0(data_ov004_02293bd0, ADDRESS_ROW_HEIGHT);
+    line = FX_DivS32(data_ov004_02293bd0, ADDRESS_ROW_HEIGHT);
     area = data_ov004_022095f0;
     for (i = 0; i < ADDRESS_ROWS; i++) {
         if (line != 2 && line != 6) {
@@ -26,7 +26,7 @@ int func_ov004_021f0bd4(void) {
         area.y += ADDRESS_ROW_HEIGHT;
         line++;
     }
-    line = func_0208bde0(data_ov004_02293bd0, ADDRESS_ROW_HEIGHT);
+    line = FX_DivS32(data_ov004_02293bd0, ADDRESS_ROW_HEIGHT);
     for (i = 0; i < ADDRESS_ROWS; i++) {
         if (line == 2) {
             area = data_ov004_02209600;
@@ -43,7 +43,7 @@ int func_ov004_021f0bd4(void) {
         }
         line++;
     }
-    line = func_0208bde0(data_ov004_02293bd0, ADDRESS_ROW_HEIGHT);
+    line = FX_DivS32(data_ov004_02293bd0, ADDRESS_ROW_HEIGHT);
     for (i = 0; i < ADDRESS_ROWS; i++) {
         if (line == 6) {
             area = data_ov004_02209600;

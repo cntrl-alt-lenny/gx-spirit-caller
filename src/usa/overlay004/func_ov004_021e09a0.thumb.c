@@ -17,7 +17,7 @@ int func_ov004_021e09a0(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keyS
     if (count < 2) return 0;
     rounds = func_ov004_021e04a8(roundKeys, key, keySize * 8);
     __memcpy(block[0], in, 8);
-    func_020a7274(out, in + 8, size - 1);
+    memcpy(out, in + 8, size - 1);
     for (j = 5; j >= 0; j--) {
         for (i = count; i > 0; i--) {
             t = Swap64((u64)count * j + i);
@@ -27,6 +27,6 @@ int func_ov004_021e09a0(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keyS
             __memcpy(out + (i - 1) * 8, block[1], 8);
         }
     }
-    if (func_020a734c(check, block, 8) != 0) result = 0;
+    if (memcmp(check, block, 8) != 0) result = 0;
     return result;
 }

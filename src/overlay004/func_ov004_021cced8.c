@@ -1,6 +1,8 @@
 /* func_ov004_021cced8: draw one row of the first list: its picture, its two lines of text and its button.
  * The texts and the picture are made again only when the entry is not the one already on screen. */
 #include "game/ov004_core.h"
+#include <nitro/os_format.h>
+#include <runtime/string.h>
 
 typedef struct { int unk0, unk4; short next, unka; } Node;
 typedef struct {
@@ -23,8 +25,6 @@ extern void *func_02006c0c(void *path, int align, int flags);
 extern void Task_Invoke(void *task);
 extern int func_0201d47c(Picture *picture);
 extern int func_0201e5b8(Picture *picture);
-extern int OS_SPrintf(char *buffer, const char *format, ...);
-extern int func_020a7440(u8 *a, u8 *b, int count);
 extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, int priority, int index);
 extern void func_ov004_021cb568(int x, int y, int w, int h);
 extern void func_ov004_021cb63c(int index, char *text, int width);
@@ -43,7 +43,7 @@ void func_ov004_021cced8(int index) {
     int y, top, icon;
     void *file;
     if (kind) {
-        if (func_020a7440((u8 *)&s->drawn[row], (u8 *)entry, 32) != 0) {
+        if (memcmp((u8 *)&s->drawn[row], (u8 *)entry, 32) != 0) {
             if (kind >= 4000) {
                 func_02001d68(entry->lang);
                 func_ov004_021cb63c(row + 1, (char *)entry->name.chars, 128);

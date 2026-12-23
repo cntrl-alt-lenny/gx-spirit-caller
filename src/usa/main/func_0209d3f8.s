@@ -1,14 +1,14 @@
-; func_0209d3f8 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; CARDi_CheckPulledOutCore — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern OS_DisableIrq
         .extern OS_RestoreIrq
-        .extern func_0209d4f0
-        .global func_0209d3f8
+        .extern CARDi_PulledOutCallback
+        .global CARDi_CheckPulledOutCore
         .arm
-func_0209d3f8:
+CARDi_CheckPulledOutCore:
     stmdb sp!, {r4, lr}
     sub sp, sp, #0x8
     ldr r1, _LIT0
@@ -28,7 +28,7 @@ func_0209d3f8:
     mov r0, #0xe
     mov r1, #0x11
     mov r2, #0x0
-    bl func_0209d4f0
+    bl CARDi_PulledOutCallback
     mov r0, r4
     bl OS_RestoreIrq
     add sp, sp, #0x8

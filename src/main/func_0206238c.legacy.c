@@ -13,6 +13,8 @@
  * themselves are never referenced by name.
  */
 
+#include <runtime/string.h>
+
 struct Block4_0206238c {
     int w0, w1, w2, w3;
 };
@@ -28,7 +30,6 @@ struct S0206238c {
 
 extern void func_02064db0(int *out1, int *out2);
 extern int func_020453e8(int a);
-extern void *func_020a7368(void *dst, signed char *src, int count);
 extern void func_02061150(void *arg);
 extern void *func_02061018(void *dst, void *src);
 extern void func_02062d88(void *self, void *arg);
@@ -42,7 +43,7 @@ int func_0206238c(struct S0206238c *a, int b, int c, int *d) {
         if (a->field_38 == 0) {
             return 1;
         }
-        func_020a7368((void *)a->field_38, (signed char *)b, c);
+        memcpy((void *)a->field_38, (signed char *)b, c);
         a->field_3c = c;
     }
 

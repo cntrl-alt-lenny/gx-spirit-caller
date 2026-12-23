@@ -1,13 +1,13 @@
-; func_02000a78 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; init_cp15 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_027e0000
         .extern data_027e0021
-        .global func_02000a78
+        .global init_cp15
         .arm
-func_02000a78:
+init_cp15:
     mrc p15, 0, r0, c1, c0, 0
     ldr r1, _LIT0
     bic r0, r0, r1

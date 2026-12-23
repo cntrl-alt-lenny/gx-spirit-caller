@@ -1,17 +1,12 @@
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern void func_020945f4(void *, int, int);
-extern void func_0208c884(unsigned short *, int);
 extern void func_0200592c(void);
-extern void func_02094504(int, void *, int);
 extern void func_0200197c(int, int, int);
 extern void func_02001d68(int);
 extern int func_0202adf8(int);
-extern void func_0208d138(int);
-extern void func_0208d0bc(int);
-extern void func_0208d030(int);
-extern void func_0208cfa4(int);
-extern void func_0208c8b0(unsigned int);
 extern int func_ov004_021d8648(char *);
 extern void func_0208e2f4(u16 *, int, int);
 extern char *func_0202c0c0(int id);
@@ -28,7 +23,6 @@ extern void Task_InvokeLocked(void *);
 extern void func_020062cc(void);
 extern void func_0200a994(void);
 extern void func_02093820(void);
-extern void func_0208c940(void);
 extern char data_ov004_0220b500[];
 extern char data_ov004_0221159c[];
 typedef struct { u32 word0; unsigned int mode : 3; unsigned int rest : 29; } Settings;
@@ -40,27 +34,27 @@ int func_ov004_021dba08(void) {
     int flags;
     int mode;
     int task;
-    func_020945f4(data_ov004_0220b500, 0, 0x609c);
+    MI_CpuFill8(data_ov004_0220b500, 0, 0x609c);
     *(int *)(data_ov004_0220b500 + 0x5c) = 16;
-    func_0208c884((u16 *)0x0400006c, -*(int *)(data_ov004_0220b500 + 0x5c));
-    func_0208c884((u16 *)0x0400106c, -*(int *)(data_ov004_0220b500 + 0x5c));
+    GXx_SetMasterBrightness_((u16 *)0x0400006c, -*(int *)(data_ov004_0220b500 + 0x5c));
+    GXx_SetMasterBrightness_((u16 *)0x0400106c, -*(int *)(data_ov004_0220b500 + 0x5c));
     *(volatile u16 *)0x04000304 |= 0x8000;
     func_0200592c();
-    func_02094504(0, (void *)0x05000400, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
     *(volatile u32 *)0x04001000 &= ~0x1f00;
     *(volatile u32 *)0x04001000 &= ~0xe000;
     func_0200197c(4, (int)data_ov004_0221159c, 0x80000);
     func_02001d68(data_02104f4c.mode);
     func_0202adf8((int)data_ov004_022915a0);
-    func_0208d138(4);
-    func_0208d0bc(8);
-    func_0208d030(0x80);
-    func_0208cfa4(0x100);
-    func_0208c8b0(0);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBGExtPltt(0x80);
+    GX_SetBankForSubOBJExtPltt(0x100);
+    GXS_SetGraphicsMode(0);
     *(volatile u32 *)0x04001000 |= 0x10000;
     func_ov004_021d8648(data_ov004_022915e8);
     func_0208e2f4((volatile u16 *)0x04001050, 0x1c, -16);
-    func_0208c884((u16 *)0x0400106c, 0);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c, 0);
     func_ov004_021d8798(data_ov004_022915e8, func_0202c0c0(0xe8), 1);
     func_02008888();
     func_ov004_021d8cd0(data_ov004_022915e8);
@@ -91,7 +85,7 @@ int func_ov004_021dba08(void) {
     func_020062cc();
     func_0200a994();
     func_02093820();
-    func_0208c940();
+    GX_DispOn();
     *(volatile u32 *)0x04001000 |= 0x10000;
     return 1;
 }

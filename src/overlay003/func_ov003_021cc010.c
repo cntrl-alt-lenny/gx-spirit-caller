@@ -1,9 +1,9 @@
-extern void *func_0208e220(void);
-extern void *func_0208e200(void);
+#include <nitro/g2.h>
+
 typedef struct { int pad[3]; int count; } State;
 int func_ov003_021cc010(State *s) {
-    unsigned short *a = func_0208e220();
-    unsigned short *b = func_0208e200();
+    unsigned short *a = G2_GetBG0ScrPtr();
+    unsigned short *b = G2S_GetBG0ScrPtr();
     int y, x;
     s->count += s->count < 64;
     for (y = 23; y >= 0; y--) {

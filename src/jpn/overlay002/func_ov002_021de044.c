@@ -1,9 +1,7 @@
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Arg { unsigned short value; unsigned short side:1; unsigned short pad:13; unsigned short flip:1; unsigned short last:1; };
-struct State { char pad[0xd4]; u32 mask; int flags; char pad2[0xc10]; int side; };
-struct Slot { unsigned int id:13; unsigned int rest:19; char pad[16]; };
-extern struct State data_ov002_022d008c;
-extern char data_ov002_022cf08c[];
+
 extern unsigned int func_ov002_021dbe24(int a, unsigned int mask, int b, int c);
 extern int func_ov002_021b2fcc(int a, int b, int c);
 extern int func_ov002_021b3dec(int a, int b, int c);
@@ -23,15 +21,15 @@ u32 func_ov002_021de044(struct Arg *arg, u32 mask, int kind, int flags)
     u32 saved;
     int base;
     int position;
-    struct Slot *slot;
+    Ov002Slot *slot;
     int player, index;
-    saved = data_ov002_022d008c.mask;
+    saved = data_ov002_022cf08c.leavingSlots;
     selected = func_ov002_021dbe24((int)arg, mask, kind, (flags & 2) != 0);
     excluded = 0;
 
     if (flags & 2) {
         for (i = 0; i < 2; i++) {
-            side = data_ov002_022d008c.side ^ i;
+            side = data_ov002_022cf08c.turnPlayer ^ i;
             base = side << 4;
             for (j = 0, bit = base; j <= 4; bit++, j++) {
                 if (selected & (1 << bit)) {
@@ -50,42 +48,36 @@ u32 func_ov002_021de044(struct Arg *arg, u32 mask, int kind, int flags)
         }
     }
     for (i = 0; i < 2; i++) {
-        j = data_ov002_022d008c.side ^ i;
+        j = data_ov002_022cf08c.turnPlayer ^ i;
         for (bit = 0, side = j << 4; bit <= 10; side++, bit++) {
             if (selected & (1 << side))
                 func_ov002_021dbea8(j, bit, flags, arg->value, j != arg->side);
         }
     }
-    if (data_ov002_022d008c.mask != 0) {
+    if (data_ov002_022cf08c.leavingSlots != 0) {
         func_ov002_021fe2e4();
-        data_ov002_022d008c.flags = func_ov002_021ca43c();
+        data_ov002_022cf08c.removeInstead = func_ov002_021ca43c();
         func_ov002_021e2a4c();
-        data_ov002_022d008c.mask = saved | (selected ^ excluded);
+        data_ov002_022cf08c.leavingSlots = saved | (selected ^ excluded);
         for (i = 0; i < 2; i++) {
-            char *row;
-            player = data_ov002_022d008c.side ^ i;
-            row = data_ov002_022cf08c + (player & 1) * 0x868;
+            Ov002Player *row;
+            player = data_ov002_022cf08c.turnPlayer ^ i;
+            row = &data_ov002_022cf08c.players[player & 1];
             position = player << 4;
-            slot = (struct Slot *)(row + 0x30);
+            slot = row->slots;
             for (index = 0; index <= 10; position++, slot++, index++) {
                 if (selected & (1 << position)) {
                     int code;
-                    if (func_0202e274(slot->id) != 0 && (kind == 11 || kind == 13))
+                    if (func_0202e274(slot->card.id) != 0 && (kind == 11 || kind == 13))
                         code = 12;
                     else
                         code = kind;
-                    data_ov002_022d008c.mask &= ~(1 << position);
+                    data_ov002_022cf08c.leavingSlots &= ~(1 << position);
                     func_ov002_021dd860(player, index, code, flags + (player != (arg->side ^ arg->flip)) + 0x10000, arg->value);
                 }
             }
         }
         func_ov002_021e2b6c();
     }
-    return data_ov002_022d008c.mask ^ saved;
+    return data_ov002_022cf08c.leavingSlots ^ saved;
 }
-
-
-
-
-
-

@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct { short x, y; } point_t;
 typedef struct { point_t pos; int a, b; } node_t;
@@ -11,8 +13,6 @@ extern void func_ov011_021d2028(int *obj, u32 *out_high, u32 *out_low);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 /* These assembly primitives consume r0-r2 despite their void definitions. */
-extern void Fill32(u32 value, void *dest, u32 size);
-extern void Copy32(const void *src, void *dest, u32 size);
 static inline void append(list_t *list, const node_t *node) {
     if (list->count >= list->capacity) {
         int bytes;

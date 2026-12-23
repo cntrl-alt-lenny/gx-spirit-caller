@@ -1,39 +1,20 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 f0; u16 b0:1; u16 pad:15; u16 low:6; u16 value:9; u16 high:1; };
-struct Slot { unsigned int id:13; unsigned int bit13:1; unsigned int pad:8; unsigned int value:8; unsigned int high:2; };
-struct Entry { struct Slot slot; char pad[16]; };
-struct Row { char pad[0x30]; struct Entry entries[11]; };
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
-extern char data_ov002_022cf0cc[];
+
 extern unsigned int func_0202b824(int id);
 extern int func_ov002_021c1e10(struct Self *self, int player, int idx);
 int func_ov002_021ee614(struct Self *self, int player, int idx) {
-    int ioff = idx * 0x14;
-    int poff = (player & 1) * 0x868;
-    struct Row *row = (struct Row *)((unsigned int)data_ov002_022cf08c + poff);
-    unsigned int id = row->entries[idx].slot.id;
+    unsigned int id = data_ov002_022cf08c.players[player & 1].slots[idx].card.id;
     if (id == 0) return 0;
     if (player != self->b0) return 0;
     if (idx < 5 || idx > 10) return 0;
-    if ((*(unsigned int *)(data_ov002_022cf0cc + poff + ioff) >> 9 & 1) == 0) {
+    if ((data_ov002_022cf08c.players[player & 1].slots[idx].flags >> 9 & 1) == 0) {
         if (func_0202b824(id) == 23) return 0;
     }
-    if (*(u16 *)(data_ov002_022cf0c4 + poff + ioff) == 0) return 0;
+    if (data_ov002_022cf08c.players[player & 1].slots[idx].active == 0) return 0;
     {
-        struct Slot *slot = (struct Slot *)(data_ov002_022cf08c + poff + 0x30 + ioff);
-        if (slot->value * 2 + slot->bit13 == self->value) return 0;
+        if (data_ov002_022cf08c.players[player & 1].slots[idx].card.index * 2 + data_ov002_022cf08c.players[player & 1].slots[idx].card.player == self->value) return 0;
     }
     return func_ov002_021c1e10(self, player, idx) != 0;
 }
-
-
-
-
-
-
-
-
-
-
-

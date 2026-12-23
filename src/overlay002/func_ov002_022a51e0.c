@@ -1,5 +1,9 @@
 #include <nitro/fx_mtx.h>
 #include <nitro/types.h>
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
 typedef struct {
  void *task; int f4,f8,fc; short f10,f12;
  unsigned short bg:4,enable:1,unused:11;
@@ -14,17 +18,8 @@ extern void Task_Invoke(void *);
 extern int func_02037208(int,int,int,int);
 extern int func_0208cf58(void);
 extern int func_0208cf44(void);
-extern void func_0208da2c(int);
-extern void func_0208c8cc(u32,u32,u32);
-extern void func_0208c8b0(unsigned int);
-extern int func_0208e120(void);
-extern int func_0208de94(void);
-extern int func_0208e0a0(void);
-extern int func_0208de4c(void);
-extern void func_02094504(int,int,unsigned int);
 extern void func_0208b0f0(int,int,int);
 extern void G2x_SetBGyAffine_(u32,const struct Mtx22 *,fx32,fx32,fx32,fx32);
-extern void func_0208e318(int *,int,int,int,int);
 extern void func_ov002_022b303c(char *,int);
 extern char data_ov002_022cbf84[],data_ov002_022cbfa0[],data_ov002_022cbfbc[],data_ov002_022cbfd4[];
 extern char data_ov002_022d0fb4[],data_ov002_022d0fd4[],data_ov002_022d1af8[];
@@ -50,18 +45,18 @@ void func_ov002_022a51e0(int *p) {
   if (++p[3]<4) return;
   p[2]++; p[3]=0; break;
  case 1:
-  func_0208cf58(); func_0208cf44(); func_0208da2c(0x60);
-  func_0208c8cc(1,5,1);
+  func_0208cf58(); func_0208cf44(); GX_SetBankForBG(0x60);
+  GX_SetGraphicsMode(1,5,1);
   H(0x0400000c)&=~3;
   H(0x0400000c)=(H(0x0400000c)&0x43)|0x4700;
-  func_02094504(0,func_0208e120(),0x800);
-  func_02094504(0,func_0208de94(),0x40);
+  MIi_CpuClearFast(0,G2_GetBG2ScrPtr(),0x800);
+  MIi_CpuClearFast(0,G2_GetBG2CharPtr(),0x40);
   if(sub) {
-   func_0208c8b0(5);
+   GXS_SetGraphicsMode(5);
    H(0x0400100c)&=~3;
    H(0x0400100c)=(H(0x0400100c)&0x43)|0x5e10;
-   func_02094504(0,func_0208e0a0(),0x800);
-   func_02094504(0,func_0208de4c(),0x40);
+   MIi_CpuClearFast(0,G2S_GetBG2ScrPtr(),0x800);
+   MIi_CpuClearFast(0,G2S_GetBG2CharPtr(),0x40);
   }
   func_0201d47c(&o);
   o.task=func_02006c0c(file,4,0);
@@ -87,12 +82,12 @@ void func_ov002_022a51e0(int *p) {
   func_0208b0f0((int)&m,scale,scale);
   half=height/2; y=-(0x60-half);
   G2x_SetBGyAffine_((u32)data_ov002_022d0fb4,&m,0x80,half,0,y);
-  func_0208e318((int *)0x04000050,4,0x3f,n,remaining);
+  G2x_SetBlendAlpha_((int *)0x04000050,4,0x3f,n,remaining);
   planes=(W(0x04000000)&0x1f00)>>8;
   W(0x04000000)=(W(0x04000000)&~0x1f00)|((planes|4)<<8);
   if(sub) {
    G2x_SetBGyAffine_((u32)data_ov002_022d0fd4,&m,0x80,half,0,y);
-   func_0208e318((int *)0x04001050,4,0x3f,n,remaining);
+   G2x_SetBlendAlpha_((int *)0x04001050,4,0x3f,n,remaining);
    planes=(W(0x04001000)&0x1f00)>>8;
    W(0x04001000)=(W(0x04001000)&~0x1f00)|((planes|4)<<8);
   }
@@ -103,8 +98,8 @@ void func_ov002_022a51e0(int *p) {
   p[2]++; p[3]=0; break;
  case 4:
   p[3]++; n=16-p[3]; remaining=16-n;
-  func_0208e318((int *)0x04000050,4,0x3f,n,remaining);
-  if(sub) func_0208e318((int *)0x04001050,4,0x3f,n,remaining);
+  G2x_SetBlendAlpha_((int *)0x04000050,4,0x3f,n,remaining);
+  if(sub) G2x_SetBlendAlpha_((int *)0x04001050,4,0x3f,n,remaining);
   if(p[3]<16) return;
   p[2]++; p[3]=0; break;
  case 5:

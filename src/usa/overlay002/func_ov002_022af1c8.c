@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int x,y; } Point;
@@ -12,8 +14,6 @@ extern struct { char pad[0xc8]; int fc8, fcc,fd0; } data_ov002_022d0e4c;
 extern char data_02103fcc[];
 extern unsigned int func_02006178(void);
 extern int func_0202cda4(void);
-extern int func_0207eea8(void *, int *);
-extern int func_0207ef74(void *,void *,int);
 extern void func_0208b008(int unused0,int unused1,int unused2);
 extern void func_ov002_022a6cc8(Point *,char *,int,int,int);
 extern int func_ov002_022ae148(int);
@@ -44,13 +44,13 @@ void func_ov002_022af1c8(struct Cache *s) {
             for(j=0;j<s->count;j++) {
                 pos(&o,p.x-s->count*12/2+j*12,p.y-26);
                 tile(&o,(((s->entries[j]<<7)+0x3b00))/128);
-                func_0207ef74(data_ov002_022d0eb8,&o,1);
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
             }
         } else {
             int scale,affine,width,y,adjust;
             scale=0x9000 / (9-s->f28);
             func_0208b008((int)m,scale,scale);
-            affine=func_0207eea8(data_ov002_022d0eb8,m);
+            affine=NNS_G2dEntryOamManagerAffine(data_ov002_022d0eb8,m);
             width=0x19000 / scale;
             adjust=-(33-width)/2;
             y=p.y-14-width-(32-width)/2;
@@ -65,7 +65,7 @@ void func_ov002_022af1c8(struct Cache *s) {
                 o.tile = (o.tile & ~0x3ff) | ((0x5880 + (frame << 9)) / 128);
                 o.attr&=~0xc00;
                 o.style.palette=1;
-                func_0207ef74(data_ov002_022d0eb8,&o,1);
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
                 if(y-12>=0 && s->f30==0) {
                     int x=p.x-s->count*25/2+s->index*25+12;
                     if(x-s->f34/2<0) x=s->f34/2;
@@ -77,7 +77,7 @@ void func_ov002_022af1c8(struct Cache *s) {
                     for(i=0;i<3;i++) {
                         pos(&o,x-s->f34/2+i*32,y-12);
                         tile(&o,(0x5c80+(i<<8))/128);
-                        func_0207ef74(data_ov002_022d0eb8,&o,1);
+                        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
                     }
                 }
             }
@@ -91,7 +91,7 @@ void func_ov002_022af1c8(struct Cache *s) {
                 if(s->index==i && (s->f40 || s->f44)) blink=1-(s->f44/2)%2;
                 pos(&o,p.x-width*s->count/2+i*width+adjust,y);
                 tile(&o,((func_ov002_022ae238(s,s->entries[i])+(blink<<10)))/128);
-                func_0207ef74(data_ov002_022d0eb8,&o,1);
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
             }
             o.attr&=0xc1fffcff;
             if(s->f28) s->f28--;
@@ -109,16 +109,16 @@ void func_ov002_022af1c8(struct Cache *s) {
             selected = s->f38==0 && s->f40!=0;
             selected |= data_ov002_022d0e4c.fc8;
             tile(&o,(selected*1024+0x5f80)/128);
-            func_0207ef74(data_ov002_022d0eb8,&o,1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
             if(func_ov002_022ae148(0)) {
                 pos(&o,xoff,yoff-21);
                 tile(&o,(((s->f38==4 && s->f40!=0)*1024+0x7f80))/128);
-                func_0207ef74(data_ov002_022d0eb8,&o,1);
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
             }
             if(!func_0202cda4()) return;
             pos(&o,231,16-((NEXT/2)<<4));
             tile(&o,(((s->f38==1 && s->f40!=0)*1024+0x6780))/128);
-            func_0207ef74(data_ov002_022d0eb8,&o,1);
+            NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
         }
     } else {
         yoff=171-((field/2)<<4);
@@ -126,9 +126,9 @@ void func_ov002_022af1c8(struct Cache *s) {
         o.tile=0x2400;
         pos(&o,xoff,yoff);
         tile(&o,(((s->f38==2)*1024+0x6f80))/128);
-        func_0207ef74(data_ov002_022d0eb8,&o,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
         pos(&o,xoff,yoff-21);
         tile(&o,(((s->f38==3)*1024+0x7780))/128);
-        func_0207ef74(data_ov002_022d0eb8,&o,1);
+        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8,&o,1);
     }
 }

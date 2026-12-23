@@ -9,7 +9,7 @@ typedef struct { int type; union { struct { int a,b; } pos; unsigned long long p
 extern unsigned short data_02104bac[];
 extern int data_021040ac[];
 typedef struct { int a,top,limit,d,row,f,drag; } Slider;
-extern Slider data_ov005_021b1d4c;
+extern Slider gOv005_ScrollBar;
 extern char data_ov006_0224f448[];
 extern int data_ov006_0225df3c[],data_ov006_0225e068[];
 extern char data_ov006_0225e100[];
@@ -22,7 +22,7 @@ extern int func_0202bb20(int),func_0202bb54(int);
 extern int func_02034784(void),func_020347b8(void);
 extern int func_02036590(unsigned int,int);
 extern int func_02037208(int,int,int,int);
-extern void func_ov005_021aa4d0(void *);
+extern void Ov005_UpdateScrollBar(void *);
 extern unsigned short func_ov006_021b6d1c(char *,int,int,int);
 extern short func_ov006_021b6f18(char *,int,int,int);
 extern int func_ov006_021b6f50(char *,int,unsigned short);
@@ -70,7 +70,7 @@ int func_ov006_021ba364(char *self) {
  int refresh=0;
  int update=0;
  int redraw=0;
- Slider *slider=&data_ov005_021b1d4c;
+ Slider *slider=&gOv005_ScrollBar;
  char *cards=data_ov006_0224f448;
  int *menu=data_ov006_0225df3c;
  int *dialog=data_ov006_0225e068;
@@ -186,7 +186,7 @@ int func_ov006_021ba364(char *self) {
    func_02006110(&x,&y);
    slot=(Slot *)(self+0xa0)+F(0x50);
    if(slot->scroll) {
-    i=slot->f8; func_ov005_021aa4d0(slider); slot->f8=slider->top; slot->f4=slider->row;
+    i=slot->f8; Ov005_UpdateScrollBar(slider); slot->f8=slider->top; slot->f4=slider->row;
     if(slot->f8!=i) refresh=1;
     if(slider->drag) goto finishInput;
    }

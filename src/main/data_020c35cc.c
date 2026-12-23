@@ -2,7 +2,7 @@
  * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
  * against config/eur/arm9/relocs.txt for every relocated word (9/9
  * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_020965ac.s (opaque .word literal load); census shape=fnptr_table --
+ * Reader: FSi_TranslateCommand.s (opaque .word literal load); census shape=fnptr_table --
  * verified per-word below, not assumed.
  */
 

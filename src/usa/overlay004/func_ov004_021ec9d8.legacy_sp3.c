@@ -7,7 +7,7 @@
 
 #define LIST_TOP 50
 
-extern int func_0208bca0(int dividend, int divisor);
+extern int FX_ModS32(int dividend, int divisor);
 
 /* Has the background of the rows follow them when the list has scrolled. */
 void func_ov004_021ec9d8(UiTask *task, void *arg) {
@@ -16,7 +16,7 @@ void func_ov004_021ec9d8(UiTask *task, void *arg) {
     if (!data_ov004_02293954->scrolled) {
         return;
     }
-    y = func_0208bca0(data_ov004_02293950, NETWORK_ROW_HEIGHT) - LIST_TOP;
+    y = FX_ModS32(data_ov004_02293950, NETWORK_ROW_HEIGHT) - LIST_TOP;
     REG_BG0OFS = y << BGOFS_Y_SHIFT & BGOFS_Y_MASK;
     REG_BG2OFS = y << BGOFS_Y_SHIFT & BGOFS_Y_MASK;
     data_ov004_02293954->scrolled = FALSE;

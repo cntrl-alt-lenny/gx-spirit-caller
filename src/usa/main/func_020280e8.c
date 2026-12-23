@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 typedef struct {
     char pad0[0x74];
     unsigned int w74;
@@ -13,15 +16,11 @@ typedef struct {
     unsigned short b2 : 1;
 } Obj;
 
-extern void func_0209281c(int a, int c);
-extern void func_0208f4c4(void);
-extern void func_0208f444(int a, int b, int c);
-extern void func_0208f3e0(void);
-extern void func_0208ff04(int a, int b, int c);
+extern void GX_BeginLoadBGExtPltt(void);
+extern void GX_LoadBGExtPltt(int a, int b, int c);
+extern void GX_EndLoadBGExtPltt(void);
 extern void func_0208f280(void);
-extern void func_0208f20c(int a, int b, int c);
 extern void func_0208f1c0(void);
-extern void func_0208fe9c(int a, int b, int c);
 
 int func_020280e8(Obj *o, int a, int b, int c) {
     int r4;
@@ -33,18 +32,18 @@ int func_020280e8(Obj *o, int a, int b, int c) {
     } else {
         r4 = o->w74 & 1;
     }
-    func_0209281c(a, c);
+    DC_FlushRange(a, c);
     switch (o->hd4) {
     case 0:
     case 1:
     case 2:
     case 3:
         if (r4) {
-            func_0208f4c4();
-            func_0208f444(a, b, c);
-            func_0208f3e0();
+            GX_BeginLoadBGExtPltt();
+            GX_LoadBGExtPltt(a, b, c);
+            GX_EndLoadBGExtPltt();
         } else {
-            func_0208ff04(a, b, c);
+            GX_LoadBGPltt(a, b, c);
         }
         break;
     case 4:
@@ -53,10 +52,10 @@ int func_020280e8(Obj *o, int a, int b, int c) {
     case 7:
         if (r4) {
             func_0208f280();
-            func_0208f20c(a, b, c);
+            GXS_LoadBGExtPltt(a, b, c);
             func_0208f1c0();
         } else {
-            func_0208fe9c(a, b, c);
+            GXS_LoadBGPltt(a, b, c);
         }
         break;
     }

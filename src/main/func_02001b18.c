@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef struct {
     int a;
     int b;
@@ -8,7 +10,6 @@ extern char *data_020c3cd8[];
 extern Pair_02001b18 data_020b46e0[];
 extern void func_02001ba4(void);
 extern int func_02006c0c(char *buf, int a, int b);
-extern int OS_SPrintf(char *buf, const char *fmt, ...);
 
 void func_02001b18(int mask) {
     char buf[32];

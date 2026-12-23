@@ -1,12 +1,13 @@
-/* func_ov002_021f09e8: 0x868 accessor wrapper — guard sub-row f30, opponent
+/* func_ov002_021f09e8: slot accessor wrapper — guard the slot's card.id, opponent
  * (player != self->b0), idx, then forward to func_ov002_021c1ef0. */
+#include "game/ov002_duel.h"
+
 struct self_t { char _pad[2]; unsigned short b0 : 1; unsigned short _r : 15; };
-struct subrow { char _pad[0x30]; unsigned int f30 : 13; unsigned int _hi : 19; };
-extern char data_ov002_022cf16c[];
+
 extern int func_ov002_021c1ef0(struct self_t *self, int player, int idx);
 int func_ov002_021f09e8(struct self_t *self, int player, int idx) {
-    struct subrow *sr = (struct subrow *)(data_ov002_022cf16c + (player & 1) * 0x868 + idx * 20);
-    if (sr->f30 == 0)
+    Ov002Slot *sr = &data_ov002_022cf16c.players[player & 1].slots[idx];
+    if (sr->card.id == 0)
         return 0;
     if (player != self->b0)
         return 0;

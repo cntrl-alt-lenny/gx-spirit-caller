@@ -2,6 +2,8 @@
  * record per finished request, dispatched on its request number. It starts the
  * next request (func_020a34e8 reports a request that could not start) and
  * passes the news on to the library user's callback. */
+#include <nitro/os_time.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -68,17 +70,16 @@ extern Work *data_021a9818;
 extern Shared *data_021a981c;
 extern int data_02102620;
 
-extern void func_02093720(int unused0);
 extern void func_02093b08(void);
-extern int func_0209e6fc(int id, void (*cb)(Event *), int arg);
-extern int func_0209e7dc(void *arg);
-extern int func_0209ed2c(void *a0, int a1);
-extern int func_0209edec(int arg0, ctx_0209eee0_t *c);
-extern int func_0209eef4(int a0);
-extern int func_0209f37c(void *a0, void *a1, int a2, int a3, u16 a4, u16 a5, u16 a6, int a7, int a8, int a9, int a10);
-extern int func_020a0628(int a, int b);
+extern int WM_SetPortCallback(int id, void (*cb)(Event *), int arg);
+extern int WM_SetIndCallback(void *arg);
+extern int WMi_StartParentEx(void *a0, int a1);
+extern int WM_SetParentParameter(int arg0, ctx_0209eee0_t *c);
+extern int WM_End(int a0);
+extern int WM_StartMPEx(void *a0, void *a1, int a2, int a3, u16 a4, u16 a5, u16 a6, int a7, int a8, int a9, int a10);
+extern int WM_SetBeaconIndication(int a, int b);
 extern void func_020a34e8(u16 a, int b);
-extern void func_020a52f0(void);
+extern void MBi_OnInitializeDone(void);
 extern int func_020a5364(void);
 
 void func_020a4a78(Event *ev) {
@@ -87,25 +88,25 @@ void func_020a4a78(Event *ev) {
         if (ev->status != 0) {
             data_021a9818->fn(0x100, ev);
         } else {
-            func_020a52f0();
+            MBi_OnInitializeDone();
         }
         break;
     case 0x1d:
         if (ev->status != 0) {
             data_021a9818->fn(0x100, ev);
         } else {
-            func_020a34e8(7, func_0209edec((int)func_020a4a78, &data_021a9818->params));
+            func_020a34e8(7, WM_SetParentParameter((int)func_020a4a78, &data_021a9818->params));
         }
         break;
     case 7:
         data_021a9818->fn(0x15, ev);
-        func_020a34e8(0x19, func_020a0628((int)func_020a4a78, 1));
+        func_020a34e8(0x19, WM_SetBeaconIndication((int)func_020a4a78, 1));
         break;
     case 0x19:
         if (ev->status != 0) {
             data_021a9818->fn(0x100, ev);
         } else {
-            func_020a34e8(8, func_0209ed2c(func_020a4a78, data_02102620));
+            func_020a34e8(8, WMi_StartParentEx(func_020a4a78, data_02102620));
         }
         break;
     case 8:
@@ -125,7 +126,7 @@ void func_020a4a78(Event *ev) {
             if (data_021a9818->f528 == 0 && data_021a981c->f131c == 0) {
                 data_021a981c->f131c = 1;
                 /* the plain comparison, without ? 1 : 0, does not match */
-                func_020a34e8(14, func_0209f37c(func_020a4a78, data_021a9818->f504, data_021a9818->f51a,
+                func_020a34e8(14, WM_StartMPEx(func_020a4a78, data_021a9818->f504, data_021a9818->f51a,
                     (int)data_021a9818->buffer, data_021a9818->f518, data_021a9818->f52c == 0 ? 1 : 0,
                     0, 0, 0, 1, 1));
             } else if (func_020a5364() != 0) {
@@ -172,7 +173,7 @@ void func_020a4a78(Event *ev) {
                     if (used >= 2) break;
                 }
             }
-            if (used == 1) func_02093720(0x32c8);
+            if (used == 1) OS_SpinWait(0x32c8);
         }
         data_021a9818->f50c = 0;
         if (ev->status == 0) {
@@ -193,12 +194,12 @@ void func_020a4a78(Event *ev) {
             } else {
                 data_021a9818->f52a = 0;
                 data_021a9818->f528 = 0;
-                func_020a34e8(2, func_0209eef4((int)func_020a4a78));
+                func_020a34e8(2, WM_End((int)func_020a4a78));
             }
             break;
         }
-        func_0209e6fc(1, 0, 0);
-        func_0209e7dc(0);
+        WM_SetPortCallback(1, 0, 0);
+        WM_SetIndCallback(0);
         /* fall through */
     case 2:
         if (ev->status != 0) {

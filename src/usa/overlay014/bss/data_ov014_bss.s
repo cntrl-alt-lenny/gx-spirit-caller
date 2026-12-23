@@ -2,14 +2,14 @@
 
         .bss
 
-        .global data_ov014_021b4f40
-data_ov014_021b4f40:
+        .global gOv014_Scene
+gOv014_Scene:
         .space 0x8
-        .global data_ov014_021b4f48
-data_ov014_021b4f48:
+        .global gOv014_GameText
+gOv014_GameText:
         .space 0x40
-        .global data_ov014_021b4f88
-data_ov014_021b4f88:
+        .global gOv014_FontMemory
+gOv014_FontMemory:
         .space 0x58c
         .global data_ov014_021b5514
 data_ov014_021b5514:
@@ -101,6 +101,6 @@ data_ov014_0222194d:
         .global data_ov014_0223194e
 data_ov014_0223194e:
         .space 0x363a
-        .global data_ov014_02234f88
-data_ov014_02234f88:
+        .global gOv014_MenuDestructor
+gOv014_MenuDestructor:
         .space 0xc

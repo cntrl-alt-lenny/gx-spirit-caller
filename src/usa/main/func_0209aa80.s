@@ -1,4 +1,4 @@
-; func_0209aa80 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; PM_GoSleepMode — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -7,22 +7,22 @@
         .extern OS_RestoreIrq
         .extern data_021a82f8
         .extern data_021a8300
-        .extern func_020904f4
-        .extern func_02090574
-        .extern func_02093720
+        .extern OS_DisableIrqMask
+        .extern OS_SetIrqMask
+        .extern OS_SpinWait
         .extern OS_Halt
-        .extern func_0209a760
-        .extern func_0209a954
-        .extern func_0209a990
-        .extern func_0209acf0
-        .extern func_0209ad68
+        .extern PMi_ExecuteList
+        .extern PM_GetLCDPower
+        .extern PMi_SetLCDPower
+        .extern PM_GetBackLight
+        .extern PM_ForceToPowerOff
         .extern func_0209ae54
         .extern func_0209af20
-        .extern func_0209b0ec
+        .extern PMi_SendSleepStart
         .extern func_020a5f8c
-        .global func_0209aa80
+        .global PM_GoSleepMode
         .arm
-func_0209aa80:
+PM_GoSleepMode:
     stmdb sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x1c
     ldr r3, _LIT0
@@ -31,7 +31,7 @@ func_0209aa80:
     mov r9, r1
     mov fp, r2
     mov r8, #0x0
-    bl func_0209a760
+    bl PMi_ExecuteList
     ldr r1, _LIT1
     mov r0, r8
     ldrh r4, [r1]
@@ -39,10 +39,10 @@ func_0209aa80:
     bl OS_DisableIrq
     str r0, [sp]
     ldr r0, _LIT2
-    bl func_020904f4
+    bl OS_DisableIrqMask
     str r0, [sp, #0x4]
     mov r0, #0x40000
-    bl func_02090574
+    bl OS_SetIrqMask
     ldr r0, [sp]
     bl OS_RestoreIrq
     ldr r2, _LIT1
@@ -66,11 +66,11 @@ func_0209aa80:
     mov r1, #0x4000000
     ldr r7, [r1]
     ldr r6, [r0]
-    bl func_0209a954
+    bl PM_GetLCDPower
     str r0, [sp, #0x8]
     add r0, sp, #0xc
     add r1, sp, #0x10
-    bl func_0209acf0
+    bl PM_GetBackLight
     mov r0, #0x2
     mov r1, #0x0
     bl func_0209ae54
@@ -118,12 +118,12 @@ func_0209aa80:
 .L_15c:
     mov r0, r5
     mov r1, r9
-    bl func_0209b0ec
+    bl PMi_SendSleepStart
     cmp r0, #0x0
     bne .L_15c
     bl OS_Halt
     ldr r0, _LIT6
-    bl func_02093720
+    bl OS_SpinWait
     ands r0, sl, #0x8
     beq .L_194
     ldr r0, _LIT7
@@ -140,7 +140,7 @@ func_0209aa80:
     mov r1, r0
     mov r2, r0
     mov r3, #0x0
-    bl func_0209a990
+    bl PMi_SetLCDPower
     b .L_1c8
 .L_1c0:
     mov r0, #0x1
@@ -153,7 +153,7 @@ func_0209aa80:
 .L_1d8:
     bl OS_DisableIrq
     ldr r0, [sp, #0x4]
-    bl func_02090574
+    bl OS_SetIrqMask
     ldr r0, [sp]
     bl OS_RestoreIrq
     ldr r1, _LIT1
@@ -161,11 +161,11 @@ func_0209aa80:
     ldrh r0, [r1]
     strh r4, [r1]
     beq .L_204
-    bl func_0209ad68
+    bl PM_ForceToPowerOff
 .L_204:
     ldr r0, _LIT8
     ldr r0, [r0]
-    bl func_0209a760
+    bl PMi_ExecuteList
     add sp, sp, #0x1c
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     bx lr

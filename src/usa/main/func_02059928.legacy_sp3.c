@@ -14,7 +14,7 @@ extern int func_02054d44(int sock, SockAddr *addr, unsigned char len);
 extern void *func_02054b88(int unused0);
 extern void func_0205ff60(int *a0, int a1, int a2);
 extern void func_02058560(Owner **pp, int a, int b);
-extern Host *func_0206eb74(char *name);
+extern Host *SOC_GetHostByName(char *name);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern char data_02100230[], data_021002d0[], data_02100504[], data_0210052c[], data_02100560[], data_02100588[], data_021005b4[], data_021005e4[], data_02100618[], data_02100638[];
 #define FAIL(msg) { func_0205ff60((int *)pp, 5, (int)msg); func_02058560(pp, 3, 1); return 3; }
@@ -44,7 +44,7 @@ int func_02059928(Owner **pp, Node *node) {
     socket = ctx->sock;
     if (socket == -1) FAIL(data_02100504)
     if (func_020551dc((void *)socket, 0) == 0) FAIL(data_0210052c)
-    host = func_0206eb74(data_02100230);
+    host = SOC_GetHostByName(data_02100230);
     if (host == 0) FAIL(data_021005e4)
     clear_addr(&addr);
     addr.b[1] = 2;

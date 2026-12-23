@@ -3,8 +3,7 @@
  * that are obtained automatically are left blank. */
 
 #include "ov004_wifi.h"
-
-extern void *func_020a73d4(void *dst, int value, int size);
+#include <runtime/string.h>
 
 void func_ov004_021f158c(int item, int row) {
     WifiProfile *settings = func_ov004_021f8b00();
@@ -33,8 +32,8 @@ void func_ov004_021f158c(int item, int row) {
         if (settings->data.wepFormat == 1) {
             length /= 2;
         }
-        func_020945f4(stars, 0, sizeof(stars));
-        func_020a73d4(stars, '*', length);
+        MI_CpuFill8(stars, 0, sizeof(stars));
+        memset(stars, '*', length);
         func_ov004_021f1124(stars, row);
         break;
     }

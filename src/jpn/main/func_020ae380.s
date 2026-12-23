@@ -1,24 +1,24 @@
-; func_020ae380 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; __wpformatter — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_02102a20
-        .extern func_020a70f0
-        .extern func_020a7174
-        .extern func_020a72f4
+        .extern mbtowc
+        .extern mbstowcs
+        .extern memchr
         .extern func_020aace8
         .extern FindU16InArray
-        .extern func_020acdcc
-        .extern func_020ad344
-        .extern func_020ad594
-        .extern func_020ad878
-        .extern func_020add34
-        .extern func_020aed48
-        .extern func_020aed84
-        .global func_020ae380
+        .extern parse_format__wide
+        .extern long2str__wide
+        .extern longlong2str__wide
+        .extern double2hex__wide
+        .extern float2str__wide
+        .extern wcslen
+        .extern wcschr
+        .global __wpformatter
         .arm
-func_020ae380:
+__wpformatter:
     stmdb sp!, {r0, r1, r2, r3}
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x430
@@ -34,12 +34,12 @@ func_020ae380:
 .L_30:
     mov r0, fp
     mov r1, #0x25
-    bl func_020aed84
+    bl wcschr
     str r0, [sp, #0xc]
     cmp r0, #0x0
     bne .L_84
     mov r0, fp
-    bl func_020aed48
+    bl wcslen
     movs r2, r0
     add r4, r4, r2
     beq .L_8d0
@@ -73,7 +73,7 @@ func_020ae380:
     ldr r0, [sp, #0xc]
     add r1, r1, #0x64
     add r2, sp, #0x20
-    bl func_020acdcc
+    bl parse_format__wide
     ldrh r1, [sp, #0x26]
     mov fp, r0
     cmp r1, #0x61
@@ -203,7 +203,7 @@ func_020ae380:
     ldr r0, [sp, #0x10]
     ldr r1, [sp, #0x14]
     add r2, sp, #0x430
-    bl func_020ad594
+    bl longlong2str__wide
     movs r6, r0
     beq .L_73c
     b .L_2d4
@@ -214,7 +214,7 @@ func_020ae380:
     add r1, sp, #0x430
     mov r0, sl
     ldmia r5, {r2, r3}
-    bl func_020ad344
+    bl long2str__wide
     movs r6, r0
     beq .L_73c
 .L_2d4:
@@ -291,7 +291,7 @@ func_020ae380:
     ldr r0, [sp, #0x10]
     ldr r1, [sp, #0x14]
     add r2, sp, #0x430
-    bl func_020ad594
+    bl longlong2str__wide
     movs r6, r0
     beq .L_73c
     b .L_410
@@ -302,7 +302,7 @@ func_020ae380:
     add r1, sp, #0x430
     mov r0, sl
     ldmia r5, {r2, r3}
-    bl func_020ad344
+    bl long2str__wide
     movs r6, r0
     beq .L_73c
 .L_410:
@@ -333,7 +333,7 @@ func_020ae380:
     mov r0, r7
     mov r1, r6
     add r2, sp, #0x430
-    bl func_020add34
+    bl float2str__wide
     movs r6, r0
     beq .L_73c
     add r0, sp, #0x400
@@ -363,7 +363,7 @@ func_020ae380:
     mov r0, r7
     mov r1, r6
     add r2, sp, #0x430
-    bl func_020ad878
+    bl double2hex__wide
     movs r6, r0
     beq .L_73c
     add r0, sp, #0x400
@@ -411,7 +411,7 @@ func_020ae380:
     b .L_788
 .L_594:
     mov r0, r6
-    bl func_020aed48
+    bl wcslen
     mov r7, r0
     b .L_788
 .L_5a4:
@@ -441,7 +441,7 @@ func_020ae380:
     mov r0, r5
     mov r2, r6
     mov r1, #0x0
-    bl func_020a72f4
+    bl memchr
     cmp r0, #0x0
     subne r6, r0, r5
     b .L_624
@@ -453,7 +453,7 @@ func_020ae380:
     add r0, sp, #0x30
     mov r1, r5
     mov r2, r6
-    bl func_020a7174
+    bl mbstowcs
     movs r7, r0
     bmi .L_73c
     add r6, sp, #0x30
@@ -522,7 +522,7 @@ func_020ae380:
     mov r0, r6
     mov r2, #0x1
     strb r3, [sp, #0x18]
-    bl func_020a70f0
+    bl mbtowc
     mov r7, r0
     b .L_788
 .L_728:
@@ -533,7 +533,7 @@ func_020ae380:
     b .L_788
 .L_73c:
     ldr r0, [sp, #0xc]
-    bl func_020aed48
+    bl wcslen
     movs r5, r0
     beq .L_774
     ldr r1, [sp, #0xc]

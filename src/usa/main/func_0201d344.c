@@ -7,12 +7,12 @@
  */
 /* func_0201d344: straight-line init sequence.
  *   data_020c5cd0 = 1; func_020207c0(&data_020c5cd0); (r0 reused as ptr)
- *   func_0209e7dc(func_0201c95c);
+ *   WM_SetIndCallback(func_0201c95c);
  *   func_02020ad0(func_0201cf00);
  *   func_02005820(func_0201ce40);
  *   func_020203d8(0x306);
- *   func_0209275c(data_0218fdfc);
- *   func_0209275c(data_0218fe14);
+ *   OS_InitMutex(data_0218fdfc);
+ *   OS_InitMutex(data_0218fe14);
  *   func_0201d028();
  */
 
@@ -27,17 +27,17 @@ extern void func_02005820(void *fp);
 extern void func_020207c0(int *p);
 extern void func_02020ad0(void *fp);
 extern void func_020203d8(int x);
-extern void func_0209275c(void *p);
-extern void func_0209e7dc(void *fp);
+extern void OS_InitMutex(void *p);
+extern void WM_SetIndCallback(void *fp);
 
 void func_0201d344(void) {
     data_020c5cd0 = 1;
     func_020207c0(&data_020c5cd0);
-    func_0209e7dc(func_0201c95c);
+    WM_SetIndCallback(func_0201c95c);
     func_02020ad0(func_0201cf00);
     func_02005820(func_0201ce40);
     func_020203d8(0x306);
-    func_0209275c(data_0218fdfc);
-    func_0209275c(data_0218fe14);
+    OS_InitMutex(data_0218fdfc);
+    OS_InitMutex(data_0218fe14);
     func_0201d028();
 }

@@ -1,25 +1,9 @@
-/* and r3, r3, #0xff
- *     and r2, r2, #0xff
- *     orr r2, r3, r2, lsl #0x8
- *     mov r3, r2, lsl #0x10
- *     mov r2, r1
- *     ldr ip, =func_ov002_0226ac08
- *     mov r3, r3, lsr #0x10
- *     mov r1, #0x9
- *     bx  ip
- */
+/* func_ov002_0226af1c: send command 9 with a value and two bytes packed into one halfword. */
+typedef unsigned char u8;
+typedef unsigned short u16;
 
-extern void func_ov002_0226ac08(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
+extern void func_ov002_0226ac08(int player, int command, u16 a, u16 b);
 
-asm void func_ov002_0226af1c(int p, int q, int b, int c) {
-    nofralloc
-    and r3, r3, #0xff
-    and r2, r2, #0xff
-    orr r2, r3, r2, lsl #0x8
-    mov r3, r2, lsl #0x10
-    mov r2, r1
-    ldr ip, =func_ov002_0226ac08
-    mov r3, r3, lsr #0x10
-    mov r1, #0x9
-    bx  ip
+void func_ov002_0226af1c(int player, u16 a, int high, int low) {
+    func_ov002_0226ac08(player, 9, a, (u8)low | ((u8)high << 8));
 }

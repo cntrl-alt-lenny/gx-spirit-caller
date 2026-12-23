@@ -1,7 +1,7 @@
 /* func_020322fc: IRQ-bracketed global u32 getter — `return *data_0219b1d4`. */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
+
 extern int  data_0219b1d4;
 
 int func_020322fc(void) {

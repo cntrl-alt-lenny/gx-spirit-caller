@@ -2,7 +2,7 @@
  * src/overlay005/ + ov005 delinks.txt + this header.
  *
  * Shared sinks (already named in main): func_02006e00 / Task_InvokeLocked
- * (command-record/task), func_02094410 (VRAM clear), _s32_div_f (signed divide
+ * (command-record/task), MIi_CpuClearFast (VRAM clear), _s32_div_f (signed divide
  * lookup), func_0202c06c (glyph), func_0201eee8 (flush).
  */
 #ifndef OV005_CORE_H

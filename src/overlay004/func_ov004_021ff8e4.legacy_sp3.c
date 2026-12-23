@@ -1,12 +1,12 @@
 #include "ov004_wifi.h"
 
-extern void func_0207d458(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 
 void func_ov004_021ff8e4(int p) {
-    unsigned int old = func_020905dc(1);
+    unsigned int old = OS_DisableIrqMask(1);
     if (p == 0) {
         return;
     }
-    func_0207d458(data_ov004_02293c88, p);
-    func_02090624(old);
+    NNS_FndFreeToExpHeap(data_ov004_02293c88, p);
+    OS_EnableIrqMask(old);
 }

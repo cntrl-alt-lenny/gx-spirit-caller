@@ -1,3 +1,5 @@
+#include <nitro/gx.h>
+
 typedef struct {
     void *f0;
     int f4, f8, fc;
@@ -15,7 +17,6 @@ extern char data_ov011_021d3f5c[];
 extern int func_0201d428(Obj *o);
 extern int func_0201e564(Obj *o);
 extern void Task_Invoke(void *p);
-extern void func_0208c7e4(unsigned int a, unsigned int b, unsigned int c);
 extern void Bg_SetScroll(void);
 void func_ov011_021cb198(void) {
     Obj cfg;
@@ -49,7 +50,7 @@ void func_ov011_021cb198(void) {
         func_0201e564(&cfg);
         Task_Invoke(cfg.f0);
         *(int *)(s + 0x298) = 0;
-        func_0208c7e4(1, *(int *)(s + 0x264) == 1 ? 0 : 3, 0);
+        GX_SetGraphicsMode(1, *(int *)(s + 0x264) == 1 ? 0 : 3, 0);
     }
     Bg_SetScroll();
 }

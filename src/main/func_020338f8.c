@@ -33,8 +33,8 @@
  * intermediate) byte-matches at all 10 mwcc 2.0/* SPs.
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int saved);
+#include <nitro/os_irq.h>
+
 extern int  func_02046ae0(void);
 
 struct s338f8 {

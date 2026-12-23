@@ -1,16 +1,9 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 id; u16 side:1; u16 index:5; u16 rest:10; u16 pad4:6; u16 card:9; u16 pad5:1; u16 pad6; u16 masks[2]; u16 count; };
-struct Slot { u32 id:13; u32 flag:1; u32 pad:8; u32 sub:8; u32 end:2; char rest[16]; };
-struct Player { char pad[0x30]; struct Slot slots[5]; char tail[0x7d4]; };
 struct State { char pad[0x5a8]; int state; int remaining; };
-struct Command { char pad[0xd70]; int side; int row; int column; };
 extern struct State data_ov002_022ce1a8;
-extern struct Player data_ov002_022cf08c[];
-struct Counter { u16 value; char pad[18]; };
-struct Counts { struct Counter entries[5]; char pad[0x804]; };
-extern struct Counts data_ov002_022cf0c4[];
-extern struct Command data_ov002_022d008c;
+
 extern int func_0202ea74(int id);
 extern int func_0202f524(void *self);
 extern int func_ov002_021bbf20(int player, int (*fn)(int));
@@ -48,8 +41,8 @@ int func_ov002_022320f0(struct Self *self) {
         offset = 0x868 * (side & 1);
         index = self->index * 20;
         count = n;
-        if (data_ov002_022cf08c[self->side & 1].slots[self->index].sub * 2 + data_ov002_022cf08c[self->side & 1].slots[self->index].flag == self->card) {
-            if (data_ov002_022cf0c4[self->side & 1].entries[self->index].value) count--;
+        if (data_ov002_022cf08c.players[self->side & 1].slots[self->index].card.index * 2 + data_ov002_022cf08c.players[self->side & 1].slots[self->index].card.player == self->card) {
+            if (data_ov002_022cf08c.players[self->side & 1].slots[self->index].active) count--;
         }
         mode = 0;
         break;
@@ -77,8 +70,8 @@ int func_ov002_022320f0(struct Self *self) {
         return 0x7d;
     case 0x7d:
         if (func_ov002_0225930c()) {
-            int side = data_ov002_022d008c.side;
-            int bit = data_ov002_022d008c.row + data_ov002_022d008c.column;
+            int side = data_ov002_022cf08c.selectedPlayer;
+            int bit = data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex;
             self->masks[side] |= 1 << bit;
             func_ov002_021d864c(side, bit);
             if (--data_ov002_022ce1a8.remaining) return 0x7f;
@@ -92,11 +85,3 @@ int func_ov002_022320f0(struct Self *self) {
     }
     return 0;
 }
-
-
-
-
-
-
-
-

@@ -1,11 +1,11 @@
-; func_02092184 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OS_InitContext — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_02092184
+        .global OS_InitContext
         .arm
-func_02092184:
+OS_InitContext:
     add r1, r1, #0x4
     str r1, [r0, #0x40]
     str r2, [r0, #0x44]

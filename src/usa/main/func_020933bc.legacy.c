@@ -1,3 +1,5 @@
+#include <nitro/os_irq.h>
+
 typedef unsigned long long u64;
 typedef struct Alarm Alarm;
 struct Alarm {
@@ -12,9 +14,7 @@ struct Alarm {
 };
 extern struct { Alarm *head; Alarm *tail; } data_021a65f4;
 /* The IRQ primitive returns its previous mask in r0. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int unused0);
-extern void func_0209359c(Alarm *a);
+extern void OSi_SetTimer(Alarm *a);
 void func_020933bc(Alarm *a) {
     int irq = OS_DisableIrq();
     Alarm *next;
@@ -32,7 +32,7 @@ void func_020933bc(Alarm *a) {
     else {
         data_021a65f4.head = next;
         if (next != 0)
-            func_0209359c(next);
+            OSi_SetTimer(next);
     }
     a->handler = 0;
     a->period = 0;

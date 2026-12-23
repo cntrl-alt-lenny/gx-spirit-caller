@@ -4,11 +4,11 @@
 
         .text
         .extern data_020bec28
-        .extern func_020441d8
-        .extern func_02044204
-        .extern func_02044280
-        .extern func_020442a8
-        .extern func_020a734c
+        .extern DWC_BACKUPlCheckAddress
+        .extern DWC_BACKUPlCheckIp
+        .extern DWC_BACKUPlCheckSsid
+        .extern DWCi_BACKUPlConvMaskAddr
+        .extern memcmp
         .global func_02044788
         .arm
 func_02044788:
@@ -25,7 +25,7 @@ func_02044788:
     movhi r0, #0x0
     ldmhiia sp!, {r4, pc}
     add r0, r4, #0x40
-    bl func_02044280
+    bl DWC_BACKUPlCheckSsid
     cmp r0, #0x0
     addeq sp, sp, #0x8
     moveq r0, #0x0
@@ -33,11 +33,11 @@ func_02044788:
     ldr r1, _LIT0
     add r0, r4, #0xc0
     mov r2, #0x4
-    bl func_020a734c
+    bl memcmp
     cmp r0, #0x0
     beq .L_b0
     add r0, r4, #0xc4
-    bl func_020441d8
+    bl DWC_BACKUPlCheckAddress
     cmp r0, #0x0
     addeq sp, sp, #0x8
     moveq r0, #0x0
@@ -48,10 +48,10 @@ func_02044788:
     movhi r0, #0x0
     ldmhiia sp!, {r4, pc}
     add r1, sp, #0x0
-    bl func_020442a8
+    bl DWCi_BACKUPlConvMaskAddr
     add r1, sp, #0x0
     add r0, r4, #0xc0
-    bl func_02044204
+    bl DWC_BACKUPlCheckIp
     cmp r0, #0x0
     addeq sp, sp, #0x8
     moveq r0, #0x0
@@ -60,15 +60,15 @@ func_02044788:
     ldr r1, _LIT0
     add r0, r4, #0xc8
     mov r2, #0x4
-    bl func_020a734c
+    bl memcmp
     cmp r0, #0x0
     beq .L_f0
     add r0, r4, #0xc8
-    bl func_020441d8
+    bl DWC_BACKUPlCheckAddress
     cmp r0, #0x0
     bne .L_f0
     add r0, r4, #0xcc
-    bl func_020441d8
+    bl DWC_BACKUPlCheckAddress
     cmp r0, #0x0
     addeq sp, sp, #0x8
     moveq r0, #0x0

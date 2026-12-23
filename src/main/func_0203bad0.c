@@ -9,7 +9,7 @@ typedef struct {
 extern unsigned char data_020bec1c[];
 extern signed char data_0219d9a8[];
 extern void *func_02088d7c(void);
-extern int func_02088540(void *a, int count, unsigned char *slots);
+extern int NNS_SndStrmAllocChannel(void *a, int count, unsigned char *slots);
 
 int func_0203bad0(obj_0203bad0_t *o) {
     unsigned int c;
@@ -51,5 +51,5 @@ int func_0203bad0(obj_0203bad0_t *o) {
         o->slots[0] = 0xff;
         return 0;
     }
-    return func_02088540(o->f4, o->count, o->slots) != 0;
+    return NNS_SndStrmAllocChannel(o->f4, o->count, o->slots) != 0;
 }

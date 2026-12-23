@@ -1,17 +1,18 @@
+#include "../game/ov002_duel.h"
+
 extern int data_02103fcc[];
-extern int data_ov002_022d008c[];
+
 extern int data_ov002_022cd65c[];
 extern int data_02104b88[];
 extern int data_ov002_022d0e4c[];
-struct Player { int life; char pad[0x864]; };
-extern struct Player data_ov002_022cf08c[];
+
 int func_ov002_02299c24(void)
 {
     int base = 8;
     int result = 13;
     int opponent, adjustment, player, difference;
     int state = data_02103fcc[738];
-    if (state == 2 || data_ov002_022d008c[829] != 0xffff)
+    if (state == 2 || data_ov002_022cf08c.timeUpTurn != 0xffff)
         return 12;
     if (state == 3) return 27;
     player = data_ov002_022cd65c[1];
@@ -45,7 +46,7 @@ int func_ov002_02299c24(void)
     case 8: case 10: adjustment = 1; break;
     case 9: case 11: adjustment = -1; break;
     }
-    difference = data_ov002_022cf08c[opponent & 1].life - data_ov002_022cf08c[player & 1].life;
+    difference = data_ov002_022cf08c.players[opponent & 1].lifePoints - data_ov002_022cf08c.players[player & 1].lifePoints;
     if (difference >= 3000 || (difference >= 1000 && adjustment < 0))
         return base + 1;
     if (difference > -3000) {
@@ -53,7 +54,3 @@ int func_ov002_02299c24(void)
     }
     return base;
 }
-
-
-
-

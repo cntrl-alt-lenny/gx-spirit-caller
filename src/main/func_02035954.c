@@ -1,0 +1,268 @@
+/* func_02035954: one step of the sound. Takes 1 to 4 as the number of ticks gone by, steps the
+ * three volume fades that apply to all, then walks the 28 sound slots: it starts those that wait
+ * (flag 0x4000), and for those that play it steps the fades and the command stream, and releases
+ * them when they are done. */
+#include "game/types.h"
+#include <nitro/os_sync.h>
+
+typedef struct { int current, target; short step, frames; } Anim;
+typedef struct { short current, target, step, frames; } ShortAnim;
+typedef struct { u16 active, unused; ShortAnim ch[16]; } Group;
+typedef struct { u8 kind, flags; u16 id; u8 pad4[2]; u8 param; u8 pad7[5]; } Def;
+typedef struct { char pad[0x56]; signed char count; char pad57; u8 state; } Context;
+typedef struct S0203624c Obj;
+struct S0203624c {
+    Context *ctx;
+    void *handle;
+    u8 *stream;
+    Anim pitch;
+    short base;
+    u16 speed, fade;
+    u16 index;
+    signed char elapsed;
+    u8 command;
+    char pad22[2];
+    signed char pan;
+    char pad25;
+    signed char volume;
+    char pad27[2];
+    u8 a, b;
+    signed char delay;
+    char pad2c[8];
+    u32 id;
+    char pad38[8];
+    Anim anim;
+    char pad4c[12];
+    u16 spatial;
+    char pad5a[2];
+    Obj *link;
+    char pad60[8];
+    u16 flags;
+    signed char slot;
+    char pad6b[8];
+    signed char active;
+    char pad74[4];
+};
+typedef struct {
+    char pad0[6];
+    u16 tick;
+    short count;
+    char pada[8];
+    u16 flags;
+    char pad14[0x20];
+    Def *defs;
+    char pad38[0xb7];
+    u8 spatial;
+} Global;
+typedef struct { Anim anim; int pad; } GlobalAnim;
+typedef struct { char pad[0x64]; u32 flag; } ctx_020919d8_t;
+typedef struct { char pad[0xb0]; u16 field; } Obj0203c70c;
+typedef struct { void *inner; } Outer_02087df4;
+struct Obj;
+struct Func02087558Self;
+extern Global data_0219b2e0;
+extern Obj data_0219b760[];
+extern GlobalAnim data_0219b3d0[];
+extern Group data_0219b550[];
+extern ctx_020919d8_t data_0219b490;
+extern void func_02034b2c(void);
+extern void func_02035218(Obj *);
+extern int func_020353cc(Obj *, int);
+extern int func_020354bc(Obj *);
+extern void func_020358cc(Obj *);
+extern void func_0203624c(Obj *, int);
+extern int func_02036298(int, int);
+extern int func_020367dc(u32, Obj *);
+extern int func_02037328(Obj *);
+extern int func_02037ac4(void);
+extern void func_02037c54(int, int, u16);
+extern int func_02037dc0(int, int, int);
+extern int func_02037fe4(int, int, u16);
+extern int func_020380dc(int, int, int, int);
+extern int func_02038168(int, int);
+/* The original passes only two of the four arguments. */
+extern int func_0203824c();
+extern int func_0203825c();
+extern int func_020385f8(Anim *);
+extern int func_02038674(ShortAnim *);
+extern int func_02038810(int, u32, int, u16);
+extern void func_0203ad44(void);
+extern int func_0203bdec(void *);
+extern int func_0203c6e4(void *);
+extern int func_0203c70c(Obj0203c70c *);
+extern void NNS_SndMain(void);
+extern int NNS_SndWaveOutIsPlaying(struct Obj *);
+extern void NNS_SndWaveOutSetVolume(struct Func02087558Self *, int);
+extern void func_02087df4(Outer_02087df4 *, int, int);
+extern int NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int);
+extern int NNS_SndArcPlayerStartSeqEx(void *, int, int, int, int);
+extern int func_020954d4(void);
+
+/* The original loads the index twice in a row. The compiler does that when only one of the two goes
+ * through a pointer to const, and merges them otherwise. */
+static inline u16 getIndex(const Obj *p) { return p->index; }
+
+void func_02035954(void) {
+    int i, n;
+    int changed;
+    Obj *p = data_0219b760;
+
+    if (data_0219b2e0.flags & 0x8000) {
+        i = data_0219b2e0.tick;
+        if (i == 0) i = 1;
+        if (i > 4) i = 4;
+        data_0219b2e0.tick = i;
+        changed = 0;
+        for (i = 0; i < 3; i++)
+            if (func_020385f8(&data_0219b3d0[i].anim)) changed = 1;
+        if (func_020954d4() < 0xdc) {
+            func_0203ad44();
+            if (func_020954d4() < 0xc0) {
+                for (n = 0; n < 28; n++, p++) {
+                    int mode;
+                    Def *d;
+                    u16 *speed;   /* a pointer: the original copies the tested value for the call */
+
+                    if (p->slot < 0) continue;
+                    if ((data_0219b2e0.spatial & 0x80) && (p->spatial & 0x80)) func_02035218(p);
+                    if (p->delay != 0) p->delay -= data_0219b2e0.tick;
+                    mode = (p->id >> 20) & 15;
+                    if (p->ctx && p->ctx->state != 1) {
+                        if (p->ctx->state == 4) {
+                            p->ctx->state = 3;
+                            if (p->id & 0x1000000) {
+                                if (!func_020367dc(p->id, p)) func_02036298((int)p, 0);
+                            } else if (!func_02037328(p)) {
+                                p->ctx->count--;
+                                if (p->ctx->count <= 0) func_02036298((int)p, 0);
+                            }
+                        }
+                        continue;
+                    }
+                    if (p->flags & 0x4000) {
+                        if (mode == 4 && !func_0203c6e4(p->handle)) continue;
+                        p->flags &= ~0x4000;
+                        if (p->flags & 0x800) continue;
+                        d = &data_0219b2e0.defs[(u16)p->id];
+                        func_020353cc(p, 0);
+                        if (p->slot < 0) continue;
+                        /* The jumps to setup and apply: the original has each block once. */
+                        switch (mode) {
+                        case 2:
+                        case 3:
+                            if (!NNS_SndArcPlayerStartSeqArcEx(&p->handle, p->slot, -1, -1, d->id, d->param)) {
+                                continue;
+                            }
+                            goto setup;
+                        case 1:
+                            if (!NNS_SndArcPlayerStartSeqEx(&p->handle, p->slot, -1, d->kind & 0x7f, d->id)) {
+                                continue;
+                            }
+                            if (p->slot < 4) {
+                                Group *group = &data_0219b550[p->slot];
+                                int channel;
+                                for (channel = 0; channel < 16; channel++) {
+                                    int value = group->ch[channel].current >> 8;
+                                    if (value != 127) func_02038810((int)p, channel, value, 0);
+                                }
+                            }
+setup:
+                            if (p->base) func_020380dc((int)p, p->base, p->pitch.frames, 0);
+                            speed = &p->speed;
+                            if (p->speed) func_02038168((int)p, *speed);
+                            if (p->a) func_0203824c((int)p, p->a);
+                            if (p->b) func_0203825c((int)p, p->b);
+apply:
+                            func_02037dc0((int)p, p->volume, p->fade);
+                            if (p->pan != 0x40) func_02037fe4((int)p, p->pan, 0);
+                            if ((p->flags & 0x100) && p->link) {
+                                if (p->link->link == p) {
+                                    p->link->link = 0;
+                                    func_0203624c(p->link, p->fade);
+                                }
+                                p->link = 0;
+                                p->flags &= ~0x100;
+                            }
+                            break;
+                        case 4:
+                            if (!func_0203bdec(p->handle)) {
+                                func_0203624c(p, 0);
+                                continue;
+                            }
+                            goto apply;
+                        }
+                        if (d->flags >> 4) {
+                            int value = (15 - (d->flags >> 4)) * 127 >> 4;
+                            data_0219b2e0.count++;
+                            func_02037c54(0, value, 8);
+                        }
+                        continue;
+                    }
+                    if (p->flags & 0x2800) continue;
+                    if (mode == 5 && func_020385f8(&p->anim)) {
+                        NNS_SndWaveOutSetVolume(p->handle, p->anim.current >> 8);
+                        if (p->anim.current == 0 && (p->flags & 0x400)) {
+                            func_02036298((int)p, 0);
+                            continue;
+                        }
+                    }
+                    if (n < 4 && data_0219b550[n].active) {
+                        ShortAnim *a = data_0219b550[n].ch;
+                        int bit = 1;
+                        int mask = data_0219b550[n].active;
+                        while (mask) {
+                            if (mask & 1) {
+                                if (!func_02038674(a)) data_0219b550[n].active &= ~bit;
+                                func_02087df4((Outer_02087df4 *)&p->handle, (u16)bit,
+                                              a->current >> 8);
+                            }
+                            bit <<= 1;
+                            a++;
+                            mask >>= 1;
+                        }
+                    }
+                    if (func_020354bc(p)) continue;
+                    if (p->slot < 0) continue;
+                    if (func_020385f8(&p->pitch)) {
+                        func_020380dc((int)p, (short)(p->pitch.current >> 8), 0, 0);
+                    }
+                    if (changed & 1) func_02037dc0((int)p, p->volume, 0);
+                    if (p->active) func_020358cc(p);
+                    if (!(p->flags & 1) && p->stream && p->index) {
+                        u8 *s = p->stream + getIndex(p);
+                        int elapsed = p->elapsed + data_0219b2e0.tick;
+                        while (1) {
+                            int v = *s;
+                            if (v == 255) {
+                                p->command = 0;
+                                p->index = 0;
+                                break;
+                            }
+                            p->command = v & 7;
+                            if (elapsed < (v >> 3)) break;
+                            elapsed -= v >> 3;
+                            /* Not an if: the original stores the zero again. */
+                            if (p->command != 7) {
+                                p->command = p->command ? p->command | 0x80 : p->command;
+                            }
+                            p->index++;
+                            s++;
+                        }
+                        p->elapsed = elapsed;
+                    }
+                    if (mode == 4) {
+                        if (!(p->flags & 1) && func_0203c70c(p->handle)) func_02036298((int)p, -1);
+                    } else if (mode == 5) {
+                        if (!NNS_SndWaveOutIsPlaying(p->handle)) func_02036298((int)p, -1);
+                    } else if (!p->handle) {
+                        func_02036298((int)p, -1);
+                    }
+                }
+                if ((data_0219b2e0.flags & 8) && func_02037ac4()) OS_WakeupThreadDirect(&data_0219b490);
+                if ((data_0219b2e0.flags & 0x2000) && !func_02037328(0)) func_02034b2c();
+            }
+        }
+        NNS_SndMain();
+    }
+    data_0219b2e0.tick = 0;
+}

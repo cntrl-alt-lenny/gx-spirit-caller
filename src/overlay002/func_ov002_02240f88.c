@@ -1,9 +1,9 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Self { u16 code; struct { u16 side:1; u16 rest:15; } flags; };
 struct State { char pad[0x48c]; void *current; char pad2[0x128]; int step; };
-struct Request { char pad[0xd70]; int side; int slot; int extra; };
 extern struct State data_ov002_022ce288;
-extern struct Request data_ov002_022d016c;
+
 extern int func_0202b100(int a0);
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_0223dcc0(struct Self *self, int side, int slot);
@@ -31,7 +31,7 @@ int func_ov002_02240f88(struct Self *self, u16 *arg) {
         return 0;
     case 1:
         if (func_ov002_022593f4()) {
-            func_ov002_0223dcc0(self, data_ov002_022d016c.side, data_ov002_022d016c.slot + data_ov002_022d016c.extra);
+            func_ov002_0223dcc0(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
             data_ov002_022ce288.step++;
             return 0;
         } else {
@@ -44,4 +44,3 @@ int func_ov002_02240f88(struct Self *self, u16 *arg) {
     }
     return 0;
 }
-

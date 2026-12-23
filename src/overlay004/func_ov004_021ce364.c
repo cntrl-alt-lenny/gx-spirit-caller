@@ -1,8 +1,8 @@
 #include "game/ov004_core.h"
+#include <nitro/dwc_friend.h>
 
-extern int func_02052cdc(void *a, void *b);
+extern int DWC_IsEqualFriendData(void *a, void *b);
 /* The existing void definition omits the pointer passed by this caller. */
-extern int func_02053170();
 extern void func_02094688(const void *src, void *dst, unsigned size);
 int func_ov004_021ce364(Ov004Record *p) {
     int i;
@@ -12,7 +12,7 @@ int func_ov004_021ce364(Ov004Record *p) {
     int best;
     unsigned min;
     for (i = 0; i < 60; i++, q++) {
-        if (func_02052cdc(p, q)) {
+        if (DWC_IsEqualFriendData(p, q)) {
             p->wins = base->records[i].wins;
             p->losses = base->records[i].losses;
             p->draws = base->records[i].draws;
@@ -23,7 +23,7 @@ int func_ov004_021ce364(Ov004Record *p) {
     }
     q = base->records;
     for (i = 0; i < 60; i++, q++) {
-        if (!func_02053170(q)) break;
+        if (!DWC_IsValidFriendData(q)) break;
     }
     if (i < 60) {
         p->active = 1;

@@ -7,7 +7,7 @@
  *     bx  ip
  */
 
-extern void Fill32(int val, void *dst, int count);
+#include <nitro/mi.h>
 
 extern char data_02186a58[];
 

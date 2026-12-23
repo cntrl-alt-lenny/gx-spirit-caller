@@ -1,4 +1,6 @@
 /* Clear the block, set the item limit and mark all 256 items as free. */
+#include <nitro/mi.h>
+
 typedef struct { int id; int v[3]; } Item;
 typedef struct {
     int unk0;
@@ -11,7 +13,6 @@ typedef struct {
 } Block;
 Block data_02197434 = {0};
 extern int data_021040ac[];
-extern void Fill32(int value, void *dest, int size);
 
 int func_02021b38(int count) {
     Block *block = &data_02197434;

@@ -1,0 +1,20 @@
+#include <nitro/os_irq.h>
+
+typedef struct Node {
+    int key;
+    struct Node *next;
+} Node;
+
+extern int FSi_GetPackedName(void);
+extern Node *data_021a8308;
+
+Node *FS_FindArchive(int unused0, int unused1) {
+    int key = FSi_GetPackedName();
+    int irqState = OS_DisableIrq();
+    Node *node = data_021a8308;
+    while (node != 0 && node->key != key) {
+        node = node->next;
+    }
+    OS_RestoreIrq(irqState);
+    return node;
+}

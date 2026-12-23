@@ -1,26 +1,17 @@
+#include "../game/ov002_duel.h"
 #include "ov002_core.h"
 
-struct Wd {
-    u32 cnt : 13;
-    u32 : 19;
-    char _p[0x10];
-};
-
 int func_ov002_021ebee0(struct Ov002Self *self, unsigned player, int idx) {
-    int off;
-    int o;
-    struct Wd *w;
+    Ov002Slot *w;
 
     if (idx >= 5) {
         return 0;
     }
-    off = (player & 1) * 0x868;
-    o = idx * 0x14;
-    w = (struct Wd *)(data_ov002_022cf08c + off + 0x30 + o);
-    if (w->cnt == 0) {
+    w = &data_ov002_022cf08c.players[player & 1].slots[idx];
+    if (w->card.id == 0) {
         return 0;
     }
-    if (*(u16 *)(data_ov002_022cf0c4 + off + o) == 0) {
+    if (data_ov002_022cf08c.players[player & 1].slots[idx].active == 0) {
         return 0;
     }
     if (func_ov002_021c1d64(self, player, idx) != 0) {

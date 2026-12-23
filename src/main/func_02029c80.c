@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 typedef unsigned int u32;
 typedef struct {
     char pad0[0x84];
@@ -11,14 +14,8 @@ typedef struct {
 } Obj;
 
 extern void func_0208f1c4(void);
-extern void func_0208f210(void *a, int b, int n);
 extern void func_0208f284(void);
 extern void func_0208f38c(void);
-extern void func_0208f3e4(void *a, int b, int n);
-extern void func_0208f458(void);
-extern void func_0208feb4(void *a, int b, u32 n);
-extern void func_0208ff1c(void *a, int b, u32 n);
-extern void func_02092904(void *p, int n);
 
 int func_02029c80(Obj *o, void *a, int b, int c)
 {
@@ -28,22 +25,22 @@ int func_02029c80(Obj *o, void *a, int b, int c)
     } else {
         v = o->flags90 & 1;
     }
-    func_02092904(a, c);
+    DC_FlushRange(a, c);
     if (o->screen == 0) {
         if (v) {
-            func_0208f458();
-            func_0208f3e4(a, b, c);
+            GX_BeginLoadOBJExtPltt();
+            GX_LoadOBJExtPltt(a, b, c);
             func_0208f38c();
         } else {
-            func_0208ff1c(a, b, c);
+            GX_LoadOBJPltt(a, b, c);
         }
     } else {
         if (v) {
             func_0208f284();
-            func_0208f210(a, b, c);
+            GXS_LoadOBJExtPltt(a, b, c);
             func_0208f1c4();
         } else {
-            func_0208feb4(a, b, c);
+            GXS_LoadOBJPltt(a, b, c);
         }
     }
     return 1;

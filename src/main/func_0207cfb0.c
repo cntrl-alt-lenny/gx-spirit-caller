@@ -1,7 +1,7 @@
-/* func_0207cfb0: minimal pass-through thunk to func_020991a4. */
+/* func_0207cfb0: minimal pass-through thunk to DGT_Hash1SetSource. */
 
-extern void func_020991a4(void *p);
+extern void DGT_Hash1SetSource(void *p);
 
 void func_0207cfb0(void *p) {
-    func_020991a4(p);
+    DGT_Hash1SetSource(p);
 }

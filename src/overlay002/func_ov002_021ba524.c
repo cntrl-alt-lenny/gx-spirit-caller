@@ -1,26 +1,24 @@
-struct Player { char pad[0x18]; unsigned int count; char pad2[0x384]; int slots[306]; };
-struct Count { unsigned int count; char pad[0x864]; };
-extern struct Player data_ov002_022cf16c[];
-extern struct Count data_ov002_022cf184[];
+#include "game/ov002_duel.h"
+
 extern void func_ov002_021b91c4(int *dst, const int *src);
 extern int func_ov002_021b91f8(int *a, int *b);
 int func_ov002_021ba524(int player, int *value) {
     unsigned int index = 0;
     player &= 1;
-    if (index < data_ov002_022cf184[player].count) {
+    if (index < data_ov002_022cf16c.players[player].extraCount) {
         do {
-            if (func_ov002_021b91f8(&data_ov002_022cf16c[player].slots[index], value)) {
-                --data_ov002_022cf184[player].count;
-                if (index < data_ov002_022cf184[player].count) {
+            if (func_ov002_021b91f8((int *)&data_ov002_022cf16c.players[player].extra[index], value)) {
+                --data_ov002_022cf16c.players[player].extraCount;
+                if (index < data_ov002_022cf16c.players[player].extraCount) {
                     do {
-                        func_ov002_021b91c4(&data_ov002_022cf16c[player].slots[index], &data_ov002_022cf16c[player].slots[index + 1]);
+                        func_ov002_021b91c4((int *)&data_ov002_022cf16c.players[player].extra[index], (int *)&data_ov002_022cf16c.players[player].extra[index + 1]);
                         ++index;
-                    } while (index < data_ov002_022cf16c[player].count);
+                    } while (index < data_ov002_022cf16c.players[player].extraCount);
                 }
                 return 1;
             }
             ++index;
-        } while (index < data_ov002_022cf16c[player].count);
+        } while (index < data_ov002_022cf16c.players[player].extraCount);
     }
     return 0;
 }

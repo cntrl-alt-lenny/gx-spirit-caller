@@ -1,17 +1,19 @@
-extern void func_02094398(int, int, int);
-extern void func_02092874(void);
-extern void func_02093110(void);
-extern void func_02093544(void);
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nitro/os_time.h>
+#include <nitro/rtc.h>
+#include <nitro/pxi.h>
+
+extern void OS_Init(void);
+extern void OS_InitAlarm(void);
 extern void func_0208c758(void);
-extern void func_0208c91c(void);
+extern void GX_Init(void);
 /* This caller supplies no argument although the C thunk takes a pointer. */
-extern void func_02096134();
-extern void func_0209bbe8(void);
 extern void func_02005ec4(void);
 extern void func_020062b0(void);
 extern void FS_Init(int);
-extern unsigned int func_02092b90(unsigned int);
-extern unsigned int func_02092ba4(unsigned int);
+extern unsigned int OS_GetArenaLo(unsigned int);
+extern unsigned int OS_GetArenaHi(unsigned int);
 extern void func_0200a978(void);
 extern void func_02006934(void);
 extern int func_020349f8(void);
@@ -24,11 +26,8 @@ extern int func_02001520(void);
 extern void func_020057c0(void *);
 extern void *func_0209bed4(void);
 extern void func_02007fd8(void);
-extern void func_0208d0fc(int);
-extern void func_02094410(int, void *, int);
 extern int func_0208cba8(void);
 extern void func_02084f6c(int *);
-extern int func_0208c8ec(int);
 extern void func_0209372c(void);
 extern void *func_02008598(void);
 extern void func_02020fc4(void);
@@ -40,22 +39,22 @@ extern struct State data_02103cc4;
 extern int data_02186a1c;
 extern int data_02103cc8;
 void func_02006378(void) {
-    func_02094398(0, (int)data_02103fcc, 0xe70);
-    func_02092874();
-    func_02093110();
-    func_02093544();
+    MIi_CpuClear16(0, (int)data_02103fcc, 0xe70);
+    OS_Init();
+    OS_InitTick();
+    OS_InitAlarm();
     func_0208c758();
     data_021023bc = 1;
-    func_0208c91c();
-    func_02096134();
-    func_0209bbe8();
+    GX_Init();
+    PXI_Init();
+    RTC_Init();
     *(unsigned short *)0x04000304 &= ~0x8000;
     func_02005ec4();
     data_02103cc4.f0 = data_021a62f0[1];
     func_020062b0();
     FS_Init(2);
-    func_02092b90(4);
-    func_02092ba4(4);
+    OS_GetArenaLo(4);
+    OS_GetArenaHi(4);
     func_0200a978();
     func_02006934();
     func_020349f8();
@@ -71,11 +70,11 @@ void func_02006378(void) {
     }
     func_02007fd8();
     *(unsigned short *)0x04000304 = (*(unsigned short *)0x04000304 & 0xfffffdf1) | 0x20e;
-    func_0208d0fc(0x1ff);
-    func_02094410(0, (void *)0x06800000, 0xa4000);
+    GX_SetBankForLCDC(0x1ff);
+    MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
     func_0208cba8();
     func_02084f6c(&data_02103cc8);
-    func_0208c8ec(1);
+    GX_VBlankIntr(1);
     func_0209372c();
     if (func_02008598()) func_02020fc4();
 }

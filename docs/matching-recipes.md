@@ -3,6 +3,12 @@
 Every proof below was compared word for word with the EUR ROM and passes
 `tools/fastmatch.py eur <file>`.
 
+Exit code 3 of that tool ("PARTLY CHECKED") is not a match yet: do what its NEXT
+STEP line says. For an open overlay, show which one is meant and correct
+relocs.txt; for a short section, check the size of the last object. Then build
+the ROM: only its SHA-1 is proof. The tool cannot see a vanished name or a
+missing alignment when the other file concerned is not built yet.
+
 ## 1. Two pool words with the same address (C-34)
 
 **Rule.** Define the object in the same file, above the function, **with an
@@ -59,7 +65,7 @@ do {
 } while (value != 0);
 ```
 
-Proof: `func_020a7ac0`, `func_020ad438` (`/ %`); `func_020a85ec`, `func_020ade28` (`<` on doubles).
+Proof: `long2str`, `long2str__wide` (`/ %`); `float2str`, `float2str__wide` (`<` on doubles).
 A `<` on doubles answers in the CPU flags (`bl _dls; bcs`), so no explicit call can ever match it.
 
 | EUR address | Name | | EUR address | Name |
@@ -70,7 +76,7 @@ A `<` on doubles answers in the CPU flags (`bl _dls; bcs`), so no explicit call 
 | 020b2a10 | `_dleq` | | 020b3a7c | `_u32_div_f` |
 
 Seen but not renamed: 020b3870 = `_s32_div_f` (one draft; 151 files use the old name).
-In the maths library itself (`func_020aeeac`, `func_020b1188`) keep explicit calls: operators
+In the maths library itself (`__ieee754_pow`, `__dec2num`) keep explicit calls: operators
 change the register order there.
 
 ## 3. Right bytes, "wrong symbol"
@@ -85,13 +91,13 @@ if (!text)  text  = data_02102b00;
 if (!bytes) bytes = (char *)data_02102b04;    /* not data_02102b00 + 2 */
 ```
 
-Proof: `func_020ae474`, `func_020aeeac`, `func_0206b0c4`. It does not always work: some labels
+Proof: `__wpformatter`, `__ieee754_pow`, `func_0206b0c4`. It does not always work: some labels
 fall inside a real array or struct and are not variables. Leave such a function in assembly.
 
 ## 4. Try all four compiler tiers before calling a draft stuck
 
 Fourteen "stuck" drafts were exact on another tier: `func_0206b0c4` (`.legacy_sp3.c`),
-`func_02093b00` (`.legacy.c`) and twelve on `.sp1p2.c`, such as `func_02003400`. See "One word
+`OS_GetLowEntropyData` (`.legacy.c`) and twelve on `.sp1p2.c`, such as `func_02003400`. See "One word
 too long on 2.0/sp1p5" in [compiler-quirks.md](compiler-quirks.md).
 
 ## 5. Changing one bit of a 16-bit hardware register
@@ -107,7 +113,7 @@ compiler move the next call's arguments above the write; the local stops that.
     power |= 0x8000;                 /* not REG16(0x04000304) |= 0x8000 */
     REG16(0x04000304) = power;
 }
-func_0208c8cc(1, 0, 0);
+GX_SetGraphicsMode(1, 0, 0);
 ```
 
 Proof: `func_ov017_021b22ec`. No effect on the drafts of ov022_021aa758 or ov002_0229f9a4.

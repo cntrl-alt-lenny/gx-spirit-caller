@@ -9,18 +9,15 @@
  *     bl    helper
  *     pop   {r3, pc}
  *
- * The unsigned comparison form comes from declaring f3320 as
+ * The unsigned comparison form comes from declaring `phase` as
  * `unsigned int` (movhi is unsigned higher). With signed int, mwcc
  * would emit `movgt` (signed greater-than) — wrong predicate.
  */
-struct FuncOv00202259f74PoolStruct {
-    char pad[3320];
-    unsigned int f3320;
-};
-extern struct FuncOv00202259f74PoolStruct data_ov002_022d008c;
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_02259eb0(int x);
 
 int func_ov002_02259e8c(int x) {
-    if (data_ov002_022d008c.f3320 > 3) return 0;
+    if (data_ov002_022cf08c.phase > 3) return 0;
     return func_ov002_02259eb0(x);
 }

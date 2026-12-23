@@ -1,27 +1,20 @@
-typedef unsigned int u32;
-struct State { char pad[0xc]; u32 count; };
-extern char data_ov002_022cf08c[];
-extern u32 data_ov002_022cf098[];
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_0223b774(int a, int b, int c);
 void *func_ov002_0223b970(int a)
 {
     u32 i;
-    u32 offset = (a & 1) * 0x868;
     i = 0;
-    if (i < *(u32 *)((char *)data_ov002_022cf098 + offset)) {
-        struct State *state = (struct State *)(data_ov002_022cf08c + offset);
+    if (i < data_ov002_022cf08c.players[a & 1].handCount) {
         do {
             if (func_ov002_0223b774(a, 11, i))
-                return (void *)((u32)data_ov002_022cf08c + offset + 0x120 + i * 4);
+                return &data_ov002_022cf08c.players[a & 1].hand[i];
             i++;
-        } while (i < state->count);
+        } while (i < data_ov002_022cf08c.players[a & 1].handCount);
     }
     for (i = 0; (int)i <= 4; i++) {
         if (func_ov002_0223b774(a, i, 0))
-            return (void *)((u32)data_ov002_022cf08c + offset + 0x30 + i * 0x14);
+            return &data_ov002_022cf08c.players[a & 1].slots[i];
     }
     return 0;
 }
-
-
-

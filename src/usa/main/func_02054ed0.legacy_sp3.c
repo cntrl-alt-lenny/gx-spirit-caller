@@ -11,8 +11,8 @@ extern char *data_0219e418[2];
 extern int data_0219e404;
 extern char *data_0219e3ec[];
 extern char data_020ffb24[];
-extern int func_0206e100(void);
-extern void func_0206e5fc(unsigned int v, unsigned char *dst);
+extern int SOCL_GetHostID(void);
+extern void SOC_U32to4U8(unsigned int v, unsigned char *dst);
 
 HostEnt *func_02054ed0(void) {
     data_0219e3f4.h_name = data_020ffb24;
@@ -21,7 +21,7 @@ HostEnt *func_02054ed0(void) {
     data_0219e3f4.h_length = 0;
     data_0219e3f4.h_addr_list = data_0219e418;
     data_0219e404 = 0;
-    func_0206e5fc(func_0206e100(), (unsigned char *)&data_0219e404);
+    SOC_U32to4U8(SOCL_GetHostID(), (unsigned char *)&data_0219e404);
     if (data_0219e404 == 0) {
         return 0;
     }

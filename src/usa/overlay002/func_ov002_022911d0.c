@@ -1,14 +1,9 @@
+#include "../game/ov002_duel.h"
+
 struct Obj {
     unsigned short pad0;
     unsigned short side : 1;
 };
-
-struct Side {
-    int val;
-    char pad[0x864];
-};
-
-extern struct Side data_ov002_022cf08c[2];
 
 extern int func_ov002_021bad9c(int a, int b, int c);
 extern int func_ov002_021c3a04(int a, int b);
@@ -31,7 +26,7 @@ int func_ov002_022911d0(struct Obj *obj)
     if (vals[other] == 0) {
         return 0;
     }
-    if (data_ov002_022cf08c[other & 1].val <= vals[other]) {
+    if (data_ov002_022cf08c.players[other & 1].lifePoints <= vals[other]) {
         return 1;
     }
     a = func_ov002_021c3a04(side, 0x159b);

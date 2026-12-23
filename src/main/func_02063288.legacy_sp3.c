@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct Obj Obj;
 struct Obj {
     char pad0[0xc];
@@ -18,7 +20,6 @@ extern int func_02064208(int *o, void *a, int b);
 extern int func_020643d8(void *self);
 extern int func_02063854(int *self, int type, unsigned char *data, int len);
 extern int func_02063548(int *o, int kind, unsigned char *p, int len);
-extern int func_020a7440(void *a, void *b, int n);
 
 int func_02063288(Obj *self, unsigned char *data, int len, int a, short b) {
     int *entry;
@@ -33,7 +34,7 @@ int func_02063288(Obj *self, unsigned char *data, int len, int a, short b) {
             return 0;
         }
     }
-    if (len > 2 && func_020a7440(data, &data_02101530, 2) == 0) {
+    if (len > 2 && memcmp(data, &data_02101530, 2) == 0) {
         flag = 1;
     } else {
         flag = 0;
@@ -78,7 +79,7 @@ int func_02063288(Obj *self, unsigned char *data, int len, int a, short b) {
         return 1;
     }
     if (flag != 0 && len >= 4) {
-        if (func_020a7440(data + 2, &data_02101530, 2) == 0) {
+        if (memcmp(data + 2, &data_02101530, 2) == 0) {
             data += 2;
             len -= 2;
             flag = 0;

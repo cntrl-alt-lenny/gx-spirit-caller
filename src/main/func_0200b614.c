@@ -1,6 +1,7 @@
+#include <nitro/mi.h>
+
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 /* Assembly implementation uses three argument registers despite its void definition. */
-extern void Fill32(int value, void *dest, int size);
 
 typedef struct { int value; int unused; char *a; char *b; } Item;
 typedef struct { int value; unsigned short a, b; Item **items; } Entry;

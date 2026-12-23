@@ -1,6 +1,7 @@
+#include <nitro/mi.h>
+
 extern void *Task_PostLocked(int size, int align, int flags);
 /* Fill32 is assembly with a three argument calling convention. */
-extern void Fill32(int value, void *dst, int size);
 typedef struct { unsigned short a, b; void *data; } Item;
 typedef struct { int kind, value; unsigned short a, b; Item **items; } Entry;
 typedef struct { int count; Entry **entries; } List;

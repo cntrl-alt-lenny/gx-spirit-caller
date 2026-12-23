@@ -2,9 +2,9 @@ func_ov005_021aa4a0 kind:function(arm,size=0x4) addr:0x021aa4a0
 func_ov005_021aa4a4 kind:function(arm,size=0x4) addr:0x021aa4a4
 func_ov005_021aa4a8 kind:function(arm,size=0x4) addr:0x021aa4a8
 func_ov005_021aa4ac kind:function(arm,size=0x4) addr:0x021aa4ac
-func_ov005_021aa4b0 kind:function(arm,size=0x20) addr:0x021aa4b0
-func_ov005_021aa4d0 kind:function(arm,size=0x9d8) addr:0x021aa4d0
-func_ov005_021aaea8 kind:function(arm,size=0x58) addr:0x021aaea8
+Ov005_ClearScrollBar kind:function(arm,size=0x20) addr:0x021aa4b0
+Ov005_UpdateScrollBar kind:function(arm,size=0x9d8) addr:0x021aa4d0
+Ov005_GetScrollThumbPosition kind:function(arm,size=0x58) addr:0x021aaea8
 func_ov005_021aaf00 kind:function(arm,size=0x4) addr:0x021aaf00
 func_ov005_021aaf04 kind:function(arm,size=0x4) addr:0x021aaf04
 func_ov005_021aaf08 kind:function(arm,size=0x38) addr:0x021aaf08
@@ -182,7 +182,7 @@ data_ov005_021b1cdc kind:data(any) addr:0x021b1cdc
 data_ov005_021b1cf0 kind:data(any) addr:0x021b1cf0
 data_ov005_021b1d10 kind:data(any) addr:0x021b1d10
 data_ov005_021b1d40 kind:bss addr:0x021b1d40
-data_ov005_021b1d4c kind:bss addr:0x021b1d4c
+gOv005_ScrollBar kind:bss addr:0x021b1d4c
 data_ov005_021b1da8 kind:bss addr:0x021b1da8
 data_ov005_021b1db4 kind:bss addr:0x021b1db4
 data_ov005_021b1dd0 kind:bss addr:0x021b1dd0

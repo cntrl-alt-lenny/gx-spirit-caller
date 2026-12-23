@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Self {
     u16 id;
     u16 side:1; u16 rest2:15;
@@ -7,9 +8,8 @@ struct Self {
     u16 value;
 };
 struct State { char pad[0x5a8]; int mode; int mask; };
-struct Command { char pad[0xd70]; int side; int slot; int extra; };
 extern struct State data_ov002_022ce288;
-extern struct Command data_ov002_022d016c;
+
 extern int func_ov002_02216004(unsigned short *p, unsigned short *out);
 extern int func_ov002_022577dc(void *self);
 extern int func_ov002_02257704(void *self);
@@ -48,8 +48,8 @@ int func_ov002_02216180(struct Self *self, int unused1) {
         return 0x78;
     case 0x7e: {
         if (func_ov002_022593f4() == 0) return 0x7f;
-        int sum = data_ov002_022d016c.slot + data_ov002_022d016c.extra;
-        int side = data_ov002_022d016c.side;
+        int sum = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
+        int side = data_ov002_022cf16c.selectedPlayer;
         data_ov002_022ce288.mask = 1 << (sum + (side << 4));
         return 0x78;
     }
@@ -60,7 +60,3 @@ int func_ov002_02216180(struct Self *self, int unused1) {
         return 0;
     }
 }
-
-
-
-

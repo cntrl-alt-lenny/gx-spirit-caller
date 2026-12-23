@@ -3,9 +3,9 @@ typedef struct {
     int pos;
 } strm_t;
 
-extern int func_02091590(void);
+extern int OS_IsThreadAvailable(void);
 extern unsigned int func_02093100(void);
-extern unsigned int func_02093534(void);
+extern unsigned int OS_IsAlarmAvailable(void);
 extern int func_02038934(int *pos, void *buf, int len, int flag);
 
 int func_02038a84(strm_t *strm, void *buf, int len) {
@@ -14,7 +14,7 @@ int func_02038a84(strm_t *strm, void *buf, int len) {
     int n;
     int flag = 1;
 
-    if (!func_02091590() || !func_02093100() || !func_02093534()) {
+    if (!OS_IsThreadAvailable() || !func_02093100() || !OS_IsAlarmAvailable()) {
         flag = 0;
     }
 

@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef struct {
     unsigned char _pad00[0xd];
     unsigned char field_d;
@@ -7,7 +9,6 @@ typedef struct {
 } State;
 
 extern void *func_0204987c(void);
-extern int OS_SNPrintf(char *, int, const char *, ...);
 extern void func_02045bd4(const char *key, const char *value, char *out, int sep);
 extern int func_02045b8c(const char *key, const char *value, char *out, int sep);
 extern int func_02048fc4(int id, char *a, char *b);

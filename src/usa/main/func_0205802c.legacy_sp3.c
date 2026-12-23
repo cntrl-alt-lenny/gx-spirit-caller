@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct {
     char *data;
     int cap;
@@ -7,7 +9,6 @@ typedef struct {
 extern void *func_0204537c(void *p, int size);
 extern int func_0205ff4c(void *p, char *msg);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern void *func_020a7274(void *dst, signed char *src, int count);
 extern char data_02100160[];
 extern char data_020ffff0[];
 extern char data_02100170[];
@@ -41,7 +42,7 @@ int func_0205802c(int *ctx, StrBuf *b, signed char *src, int count) {
             return 1;
         }
     }
-    func_020a7274(data + len, src, count);
+    memcpy(data + len, src, count);
     data[len + count] = 0;
     b->len += count;
     b->cap = cap;

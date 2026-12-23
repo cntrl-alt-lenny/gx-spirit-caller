@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_duel.h"
+
 struct node {
  u16 kind;
  u16 owner:1; u16 slot:5; u16 category:6; u16 mode:2; u16 rest:2;
@@ -7,10 +7,7 @@ struct node {
  u16 count:8; u16 rest6:8;
  u16 arr8[5]; u16 f18; int f20;
 };
-struct Card { unsigned id:13; unsigned rest:19; };
-struct Entry { unsigned id:13; unsigned rest:19; char pad[16]; };
-struct Player { char pad[48]; struct Entry cards[5]; char tail[2004]; };
-extern char data_ov002_022cf16c[];
+
 extern int func_ov002_021c8470(int a, int b);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_022579a8(void *self);
@@ -141,8 +138,7 @@ int func_ov002_021b4be4(struct node *self) {
  case 0x188c:
  for (i=0; i<=4; i++) {
  int player = 1-self->owner;
- char *p = data_ov002_022cf16c + (player & 1)*0x868 + i*0x14;
- if (((struct Card *)(p+0x30))->id && *(u16 *)(p+0x38)) {
+ if (data_ov002_022cf16c.players[player & 1].slots[i].card.id && data_ov002_022cf16c.players[player & 1].slots[i].active) {
  int result=0;
  switch (self->kind) {
  case 0x123b: result=func_ov002_021c8470(player,i)>=0x5dc; break;
@@ -205,7 +201,7 @@ int func_ov002_021b4be4(struct node *self) {
  {
  int slot=self->slot % 5;
  int player=1-self->owner;
- if (((struct Player *)data_ov002_022cf16c)[player & 1].cards[4-slot].id) return 1;
+ if (data_ov002_022cf16c.players[player & 1].slots[4-slot].card.id) return 1;
  }
  break;
  case 0x1517:
@@ -220,5 +216,3 @@ int func_ov002_021b4be4(struct node *self) {
  }
  return 0;
 }
-
-

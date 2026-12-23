@@ -1,7 +1,7 @@
-/* func_0206ecb4: minimal pass-through thunk to func_0206de68. */
+/* func_0206ecb4: minimal pass-through thunk to SOCL_Close. */
 
-extern void func_0206de68(void *p);
+extern void SOCL_Close(void *p);
 
 void func_0206ecb4(void *p) {
-    func_0206de68(p);
+    SOCL_Close(p);
 }

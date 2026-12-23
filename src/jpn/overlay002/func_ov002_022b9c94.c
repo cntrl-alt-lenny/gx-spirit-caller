@@ -4,6 +4,8 @@
  * func_ov002_021c7e68 reports for each side, stage 3 plays the effects and
  * hands the damage to the life display, stage 6 clears up. Returns 1 while
  * running and 0 when it is over. Field names are descriptive guesses. */
+#include <runtime/stdio.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 /* long, as in the SDK; with int, or with the _Bool below as an int, other bytes come out. */
@@ -74,7 +76,6 @@ extern int func_0202160c(Obj *obj, int key, int idx);
 extern void func_0202165c(void *part, int field, int value);
 extern int func_020221e0(unsigned int idx, unsigned int value);
 extern int func_020371b8(int sound, int a, int b, int c);
-extern int func_020a9698(char *dst, const char *format, ...);
 extern void *func_ov002_022a61e8(char *board, int player, int type, int sub);
 extern CardView *func_ov002_022b9310(State *self, int id, int fallback, int player, int type);
 extern int func_ov002_022b9434(State *self, int side, int frame);
@@ -246,7 +247,7 @@ int func_ov002_022b9c94(State *self) {
                 shown = i == 0 ? id : otherId;
             else
                 shown = i == 0 ? otherId : id;
-            func_020a9698(self->names[i], data_ov002_022ccee4, shown);
+            sprintf(self->names[i], data_ov002_022ccee4, shown);
         }
         self->active = 1;
         self->waiting = 0;

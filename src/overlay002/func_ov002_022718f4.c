@@ -1,11 +1,10 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
-struct Entry { unsigned short card:13; unsigned short rest:3; unsigned short other; };
-extern struct Entry data_ov002_022d0250[];
 extern int func_ov002_021bb068(int id);
 void func_ov002_022718f4(int player, int index, int mode, int count) {
     data_ov002_022cd300.player = player;
-    data_ov002_022cd300.card = data_ov002_022d0250[index].card;
+    data_ov002_022cd300.card = data_ov002_022cf16c.records[index].id;
     data_ov002_022cd300.index = index;
     data_ov002_022cd300.savedCard = 0;
     data_ov002_022cd300.flag2 = (unsigned short)(count > 0);

@@ -1,4 +1,4 @@
-/* data_02102b08 (64 bytes): powers of ten 10^1..10^8, used by func_020b1188
+/* data_02102b08 (64 bytes): powers of ten 10^1..10^8, used by __dec2num
  * (relocs.txt from:0x020b17a0). Split from the old 72-byte data_02102b00
  * bundle, whose first two words are separate empty strings. */
 double data_02102b08[8] = {

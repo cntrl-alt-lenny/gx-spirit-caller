@@ -8,6 +8,6 @@ int func_ov004_021e1b9c(int socket, const void *data, int size) {
     to.family = 2;
     to.address = 0xffffffff;
     to.port = WARP_SWAP16(0xe601);
-    func_0206e5fc(func_0206e100(), ownAddress);
+    SOC_U32to4U8(SOCL_GetHostID(), ownAddress);
     return func_ov004_021e1be0(socket, &to, ownAddress, data, size);
 }

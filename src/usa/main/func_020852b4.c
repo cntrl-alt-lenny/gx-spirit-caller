@@ -1,4 +1,4 @@
-/* func_020852b4: iterate i = 0..(arg0->f_18 - 1) and call func_02085334
+/* func_020852b4: iterate i = 0..(arg0->f_18 - 1) and call NNS_G3dMdlSetMdlCullMode
  * on each index. Returns void; early-exits when f_18 is zero.
  *
  *     stmfd sp!, {r4, r5, r6, lr}
@@ -12,14 +12,14 @@
  *     mov   r0, r6                ; helper(arg0, i, arg1)
  *     mov   r1, r4
  *     mov   r2, r5
- *     bl    func_02085334
+ *     bl    NNS_G3dMdlSetMdlCullMode
  *     ldrb  r0, [r6, #0x18]
  *     add   r4, r4, #1
  *     cmp   r4, r0
  *     bcc   .L_loop
  *     ldmfd sp!, {r4, r5, r6, pc}
  *
- * 16 insns = 0x40 bytes. Sibling func_020852f4 calls func_02085378
+ * 16 insns = 0x40 bytes. Sibling func_020852f4 calls NNS_G3dMdlSetMdlLightEnableFlag
  * instead (same shape, different helper).
  *
  * f_18 is `u8` so the loop reload uses `ldrb`. The early-return uses
@@ -33,11 +33,11 @@ typedef struct {
     u8 f_18;
 } state_0208539c_t;
 
-extern void func_02085334(state_0208539c_t *p, int i, int arg2);
+extern void NNS_G3dMdlSetMdlCullMode(state_0208539c_t *p, int i, int arg2);
 
 void func_020852b4(state_0208539c_t *p, int arg1) {
     u32 i;
     for (i = 0; i < p->f_18; i++) {
-        func_02085334(p, i, arg1);
+        NNS_G3dMdlSetMdlCullMode(p, i, arg1);
     }
 }

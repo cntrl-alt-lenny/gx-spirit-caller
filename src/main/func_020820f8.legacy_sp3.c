@@ -12,11 +12,11 @@ typedef struct {
 
 extern state_021a18b8_t data_021a18b8;
 extern state_021a18b8_t data_021a19e8;
-extern void func_02082138(void);
+extern void calcSrtCameraMtx_(void);
 
 state_021a18b8_t *func_020820f8(void) {
     if (!(data_021a18b8.f_fc & 0x80)) {
-        func_02082138();
+        calcSrtCameraMtx_();
         data_021a18b8.f_fc |= 0x80;
     }
     return &data_021a19e8;

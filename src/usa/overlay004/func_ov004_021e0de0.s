@@ -17,7 +17,7 @@
         .extern data_ov004_02292864
         .extern data_ov004_02293064
         .extern func_0206ec40
-        .extern func_0206ed08
+        .extern SOC_RecvFrom
         .extern func_0206ee2c
         .extern func_0206ee58
         .extern func_02091680
@@ -192,7 +192,7 @@ func_ov004_021e0de0:
     ldr r1, _LIT6
     ldr r2, _LIT7
     mov r3, #0x4
-    bl func_0206ed08
+    bl SOC_RecvFrom
     cmp r0, #0x0
     bgt .L_134
     b .L_3e4
@@ -251,7 +251,7 @@ func_ov004_021e0de0:
     ldr r1, _LIT6
     ldr r2, _LIT7
     mov r3, #0x4
-    bl func_0206ed08
+    bl SOC_RecvFrom
     cmp r0, #0x0
     ble .L_212
     ldr r0, _LIT6
@@ -364,7 +364,7 @@ func_ov004_021e0de0:
     ldr r1, _LIT6
     ldr r2, _LIT7
     mov r3, #0x4
-    bl func_0206ed08
+    bl SOC_RecvFrom
     cmp r0, #0x0
     ble .L_2da
     ldr r0, _LIT6

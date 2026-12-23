@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Node0223def4 {
     u16 f0;
     u16 player:1; u16 rest2:15;
@@ -7,15 +8,8 @@ struct Node0223def4 {
     u16 arr8[5];
     u16 f18;
 };
-typedef struct {
-    unsigned int pad2:13;
-    unsigned int lo:1;
-    unsigned int pad1:8;
-    unsigned int hi:8;
-    unsigned int pad0:2;
-} Entry;
 extern char data_ov002_022ce1a8[];
-extern char data_ov002_022cf08c[];
+
 extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
 extern int func_ov002_021b98d4(int player, int id);
 extern int func_ov002_021d7178(int player, int id, int flag);
@@ -35,8 +29,8 @@ int func_ov002_022345c0(struct Node0223def4 *self) {
         if (self->count) {
             i = func_ov002_021b98d4(self->player, func_ov002_0223de04(self, self->count - 1));
             if (i >= 0) {
-                Entry *p = (Entry *)(data_ov002_022cf08c + (self->player & 1) * 0x868 + 0x418);
-                func_ov002_021d7178(self->player, p[i].hi * 2 + p[i].lo, 1);
+                Ov002CardWord *p = data_ov002_022cf08c.players[self->player & 1].grave;
+                func_ov002_021d7178(self->player, p[i].index * 2 + p[i].player, 1);
             }
             self->count = (u16)(self->count + 0xffff);
             return 0x7f;
@@ -51,4 +45,3 @@ int func_ov002_022345c0(struct Node0223def4 *self) {
     }
     return 0;
 }
-

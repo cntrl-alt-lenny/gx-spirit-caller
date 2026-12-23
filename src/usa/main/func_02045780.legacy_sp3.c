@@ -2,6 +2,8 @@
  * hand it to func_0203cce8; two distinct early-exit guards.
  */
 
+#include <nitro/mi.h>
+
 struct S0219dad0 {
     unsigned char pad_00[0x4];
     unsigned short field_4; /* 0x4 */
@@ -19,7 +21,6 @@ struct LocalBuf02045828 {
 };
 
 extern struct S0219dad0 *data_0219d9f0;
-extern void func_02094500(void *ptr, int val, int count);
 extern void *func_0204547c(int arg0, int arg1);
 extern void func_0204543c(int a, int b, int c);
 extern int func_0203cce8(void *buf, int flag);
@@ -35,7 +36,7 @@ void func_02045780(void) {
         return;
     }
 
-    func_02094500(&localBuf, 0, 0xc);
+    MI_CpuFill8(&localBuf, 0, 0xc);
     localBuf.b1 = (unsigned char)data_0219d9f0->field_8;
     localBuf.b2 = (unsigned char)data_0219d9f0->field_a;
     localBuf.cb1 = func_0204547c;

@@ -31,7 +31,7 @@ extern int func_0208cc40(void);
 extern int func_0208cc18(void);
 extern int func_0208cca4(void);
 extern int func_0208cc90(void);
-extern void func_0208d204(int v);
+extern void GX_SetBankForARM7(int v);
 
 void func_ov004_02200980(void)
 {
@@ -48,6 +48,6 @@ void func_ov004_02200980(void)
     data_ov004_02293cb8.subObjExtPltt = func_0208cc18();
     data_ov004_02293cb8.arm7 = func_0208cca4();
     data_ov004_02293cb8.lcdc = func_0208cc90();
-    func_0208d204(data_ov004_02293cb8.arm7);
+    GX_SetBankForARM7(data_ov004_02293cb8.arm7);
     func_ov004_022007b8();
 }

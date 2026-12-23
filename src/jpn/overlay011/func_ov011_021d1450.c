@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct { unsigned lo:10, mode:2, flag:1, hi:19; int f4; short next, f0a; } Node;
 typedef struct { unsigned a:2, pad:8, toggle:1, id:8, kind:8, rest:5; } Bits;
 typedef struct { unsigned a:5, pad:1, active:1, pad2:2, trigger:1, state:2, rest:20; } Flags;
@@ -13,7 +15,6 @@ extern char *GetSystemWork(void);
 extern void *func_02018b8c(int);
 extern void func_ov011_021d1370(void *,int);
 extern Node *func_02005d90(int,int);
-extern void func_02094398(int,int,int);
 void func_ov011_021d1450(Self *s) {
     int pos[2]; int y; Node *n;
     if (!s->flags.active) return;
@@ -46,7 +47,7 @@ void func_ov011_021d1450(Self *s) {
     y = (pos[1] >> 12) - 50;
     if (y >= 240 || y <= -16) return;
     n=func_02005d90(1,0x11);
-    func_02094398(0,(int)n,6);
+    MIi_CpuClear16(0,(int)n,6);
     n->f4 = (n->f4 & ~0x3ff) | ((s->f10 >> 7) & 0x3ff);
     n->f4 = (n->f4 & ~0xf000) | (((s->f14 >> 9) & 15) << 12);
     n->f4 = (n->f4 & ~0xc00) | 0x800;

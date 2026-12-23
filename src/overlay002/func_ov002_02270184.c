@@ -1,9 +1,8 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
 typedef struct Slot { u32 id:13; u32 player:1; u32 rest:18; u32 pad; u16 active; u8 tail[10]; } Slot;
-typedef struct Row { char pad[0x30]; Slot slots[10]; } Row;
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
+
 extern unsigned int func_0202b878(int id);
 extern unsigned int func_0202b890(int id);
 extern int func_0202f500(int x);
@@ -34,7 +33,7 @@ int func_ov002_02270184(int player,int index,int offset) {
     for(count=5,pos=100;count<10;count++,pos+=20) {
      int side=data_ov002_022cd300.player;
      char *row;
-     row=data_ov002_022cf16c+(side&1)*0x868;
+     row=(char *)&data_ov002_022cf16c.players[side&1];
      if(func_02031838(data_ov002_022cd300.card)==((Slot *)(row+pos+0x30))->id && *(u16 *)(pos+(row+0x38))!=0) {
       if(func_ov002_021b34f4(player,slot,side,count)==0) found=1;
      }
@@ -48,13 +47,13 @@ int func_ov002_02270184(int player,int index,int offset) {
    break;
   case 0x194c:
    if(player!=data_ov002_022cd300.player) {
-    if(*(u16 *)(data_ov002_022cf1a4+(player&1)*0x868+slot*20)==0) return 0;
+    if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return 0;
    }
    if(func_ov002_021c8470(player,slot)<2000) return 0;
    break;
   case 0x1a40:
    if(player!=data_ov002_022cd300.player) {
-    if(*(u16 *)(data_ov002_022cf1a4+(player&1)*0x868+slot*20)==0) return 0;
+    if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return 0;
    }
    if(func_ov002_021c93cc(player,slot,func_0202b890(id))==0) return 0;
    break;
@@ -62,13 +61,13 @@ int func_ov002_02270184(int player,int index,int offset) {
    if(data_ov002_022cd300.savedCard==id) {
     int side=data_ov002_022cd300.player;
     if(player!=side) return 0;
-    if(side==((Slot *)(data_ov002_022cf16c+(player&1)*0x868+slot*20+0x30))->player) return 0;
+    if(side==data_ov002_022cf16c.players[player&1].slots[slot].card.player) return 0;
    }
    break;
   case 0x1b2d:
    if(data_ov002_022cd300.savedCard==id) {
     if(player!=data_ov002_022cd300.player) {
-     if(*(u16 *)(data_ov002_022cf1a4+(player&1)*0x868+slot*20)==0) return 0;
+     if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return 0;
     }
     if(func_0202f500(func_ov002_021b9ecc(player,slot))==0) return 0;
    }
@@ -89,5 +88,3 @@ int func_ov002_02270184(int player,int index,int offset) {
  }
  return 0x800;
 }
-
-

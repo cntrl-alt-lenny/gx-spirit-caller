@@ -2,7 +2,7 @@
 
 extern unsigned char data_ov004_02293b6c;
 extern unsigned char data_ov004_02293b70;
-extern void func_02044610(ConsoleIdentity *rec);
+extern void DWCi_BM_GetWiFiInfo(ConsoleIdentity *rec);
 
 void func_ov004_021e9ef0(void) {
     ConsoleIdentity rec;
@@ -12,7 +12,7 @@ void func_ov004_021e9ef0(void) {
         func_ov004_021f8be8(7);
         break;
     case 1:
-        func_02044610(&rec);
+        DWCi_BM_GetWiFiInfo(&rec);
         if (data_ov004_02293b6c != 0 && rec.id == 0) {
             func_ov004_021f8be8(9);
             func_ov004_021e367c(-1);

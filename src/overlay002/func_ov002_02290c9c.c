@@ -1,9 +1,6 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
-struct Card { u32 id:13; u32 bit13:1; u32 pad:8; u32 slot:8; u32 rest:2; };
-struct State { char pad[12]; u32 count; char pad2[272]; struct Card cards[1]; };
-extern char data_ov002_022cf16c[];
-extern u32 data_ov002_022cf178[];
 extern int data_ov002_022cd524;
 extern int func_ov002_0226eb5c(int, int, int, int);
 extern int func_ov002_0227b960(int arg0, int arg1, int arg2, int arg3);
@@ -12,15 +9,14 @@ extern int func_0202f9e8(int);
 extern unsigned int func_0202b8a8(int id);
 extern int func_0202e234(int x);
 void func_ov002_02290c9c(int arg) {
-    u32 offset = (arg & 1) * 0x868;
     u32 i;
     int id, flags, result;
     data_ov002_022cd524 = arg;
-    i=0; if (i < *(u32 *)((char *)data_ov002_022cf178+offset)) do {
-        id = ((struct State *)(data_ov002_022cf16c+offset))->cards[i].id;
+    i=0; if (i < data_ov002_022cf16c.players[arg & 1].handCount) do {
+        id = data_ov002_022cf16c.players[arg & 1].hand[i].id;
         switch (id) {
         case 0x1386: case 0x1387: case 0x1388: case 0x13b5: case 0x154b: case 0x1905:
-            flags = func_ov002_0226eb5c(arg, ((struct State *)(data_ov002_022cf16c+offset))->cards[i].bit13 + (((struct State *)(data_ov002_022cf16c+offset))->cards[i].slot << 1), 1, data_ov002_022cd300.option);
+            flags = func_ov002_0226eb5c(arg, data_ov002_022cf16c.players[arg & 1].hand[i].player + (data_ov002_022cf16c.players[arg & 1].hand[i].index << 1), 1, data_ov002_022cd300.option);
             if (flags) {
                 result = func_ov002_0227b960(arg,id,0,0);
                 if (result) { if (!(flags & 0x40)) result=0; }
@@ -31,21 +27,21 @@ void func_ov002_02290c9c(int arg) {
             break;
         }
         i++;
-    } while (i < ((struct State *)(data_ov002_022cf16c+offset))->count);
-    i=0; if (i < *(u32 *)((char *)data_ov002_022cf178+offset)) do {
-        if (func_0202f9e8(((struct State *)(data_ov002_022cf16c+offset))->cards[i].id)) {
-            flags=func_ov002_0226eb5c(arg, ((struct State *)(data_ov002_022cf16c+offset))->cards[i].bit13 + (((struct State *)(data_ov002_022cf16c+offset))->cards[i].slot << 1), 1, data_ov002_022cd300.option);
+    } while (i < data_ov002_022cf16c.players[arg & 1].handCount);
+    i=0; if (i < data_ov002_022cf16c.players[arg & 1].handCount) do {
+        if (func_0202f9e8(data_ov002_022cf16c.players[arg & 1].hand[i].id)) {
+            flags=func_ov002_0226eb5c(arg, data_ov002_022cf16c.players[arg & 1].hand[i].player + (data_ov002_022cf16c.players[arg & 1].hand[i].index << 1), 1, data_ov002_022cd300.option);
             if (flags & 0x40) {
                 func_ov002_02259774(arg,0xb,i,6); return;
             }
         }
         i++;
-    } while (i < ((struct State *)(data_ov002_022cf16c+offset))->count);
-    { int cardid, bits; struct Card *p; struct State *state; u32 j;
-    j=0; if (j < *(u32 *)((char *)data_ov002_022cf178+offset)) { state=(struct State *)(data_ov002_022cf16c+offset); p=state->cards; do {
-        cardid=(*p).id;
+    } while (i < data_ov002_022cf16c.players[arg & 1].handCount);
+    { int cardid, bits; Ov002CardWord *p; Ov002Player *state; u32 j;
+    j=0; if (j < data_ov002_022cf16c.players[arg & 1].handCount) { state=&data_ov002_022cf16c.players[arg & 1]; p=state->hand; do {
+        cardid=p->id;
         if ((int)func_0202b8a8(cardid)>=5) {
-            bits=func_ov002_0226eb5c(arg, (*p).bit13 + ((*p).slot << 1), 1, data_ov002_022cd300.option);
+            bits=func_ov002_0226eb5c(arg, p->player + (p->index << 1), 1, data_ov002_022cd300.option);
             if (bits) {
                 result=func_ov002_0227b960(arg,cardid,0,0);
                 if (result) { if (!(bits & 0x40)) result=0; }
@@ -54,13 +50,13 @@ void func_ov002_02290c9c(int arg) {
             }
         }
         j++; p++;
-    } while (j < state->count); }
+    } while (j < state->handCount); }
     }
-    { int cardid, bits; struct Card *p; struct State *state; u32 j;
-    j=0; if (j < *(u32 *)((char *)data_ov002_022cf178+offset)) { state=(struct State *)(data_ov002_022cf16c+offset); p=state->cards; do {
-        cardid=(*p).id;
+    { int cardid, bits; Ov002CardWord *p; Ov002Player *state; u32 j;
+    j=0; if (j < data_ov002_022cf16c.players[arg & 1].handCount) { state=&data_ov002_022cf16c.players[arg & 1]; p=state->hand; do {
+        cardid=p->id;
         if (func_0202e234(cardid)) {
-            bits=func_ov002_0226eb5c(arg, (*p).bit13 + ((*p).slot << 1), 1, data_ov002_022cd300.option);
+            bits=func_ov002_0226eb5c(arg, p->player + (p->index << 1), 1, data_ov002_022cd300.option);
             if (bits) {
                 result=func_ov002_0227b960(arg,cardid,0,0);
                 if (result) { if (!(bits & 0x40)) result=0; }
@@ -69,8 +65,6 @@ void func_ov002_02290c9c(int arg) {
             }
         }
         j++; p++;
-    } while (j < state->count); }
+    } while (j < state->handCount); }
     }
 }
-
-

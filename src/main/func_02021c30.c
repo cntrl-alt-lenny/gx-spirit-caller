@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned *script;
     int timer;
@@ -10,7 +12,6 @@ typedef struct {
 } Block;
 extern Block data_02197434;
 /* Fill32 is implemented in assembly and uses r0-r2. */
-extern void Fill32(int value, void *dest, int size);
 Entry *func_02021c30(unsigned *script) {
     Block *base;
     Entry *entries;

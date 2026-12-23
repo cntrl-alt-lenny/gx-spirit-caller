@@ -1,7 +1,7 @@
-/* func_0201e7a0: minimal pass-through thunk to func_0207e80c. */
+/* func_0201e7a0: minimal pass-through thunk to NNS_G2dGetAnimCtrlCurrentFrame. */
 
-extern void func_0207e80c(void *p);
+extern void NNS_G2dGetAnimCtrlCurrentFrame(void *p);
 
 void func_0201e7a0(void *p) {
-    func_0207e80c(p);
+    NNS_G2dGetAnimCtrlCurrentFrame(p);
 }

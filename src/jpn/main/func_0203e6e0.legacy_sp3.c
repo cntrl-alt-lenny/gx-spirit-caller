@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 typedef unsigned long long u64;
 typedef struct { unsigned char a,b,c; unsigned char low:7; unsigned char done:1; } Flag;
 typedef struct {
@@ -10,12 +12,11 @@ typedef struct {
  char padd10[2];
  unsigned char count;
 } Game;
-extern u64 func_02092fc8(void);
 extern u64 _ll_udiv(u64, u64);
 extern int func_0203e4f0(Game *, int);
 extern void func_0203e384(int, int, int, int);
 int func_0203e6e0(Game *g) {
- if (_ll_udiv((func_02092fc8() - g->time) << 6, 0x82ea) >= 150 || g->flags[g->index].done == 1) {
+ if (_ll_udiv((OS_GetTick() - g->time) << 6, 0x82ea) >= 150 || g->flags[g->index].done == 1) {
   g->flags[g->index].done = 1;
   while (g->index < g->count) {
    if (!g->flags[g->index].done) break;
@@ -25,7 +26,7 @@ int func_0203e6e0(Game *g) {
    g->index = 0;
    return func_0203e4f0(g, 4);
   }
-  g->time = func_02092fc8();
+  g->time = OS_GetTick();
   func_0203e384((int)((char *)g + 0x474 + g->index * 0xc0), (int)((char *)g + 0x47c + g->index * 0xc0), *(unsigned short *)((char *)g + 0x4a6 + g->index * 0xc0) - 1, 0x300000);
  }
  return 4;

@@ -2,7 +2,7 @@
  * dt (clamped at 0, clearing +0xc), push the 31-step scaled brightness to the
  * master-bright register (up direction), and once the level reaches 0 release
  * the +0x8 handle and report done. Sibling of the fade-out 021b4740 (ov015). */
-extern void func_0208e230(int, int, int, int, int);
+extern void G2x_SetBlendAlpha_(int, int, int, int, int);
 extern int  _s32_div_f(int, int);
 extern char data_ov015_021b5d08[];
 extern char data_ov015_021b5d24[];
@@ -15,7 +15,7 @@ int func_ov015_021b45b0(int dt) {
     {
         int level = *(int *)(s + 0xc);
         int p = _s32_div_f(level * 31, *(int *)(s + 0x8));
-        func_0208e230(0x4001050, 0x11, 8, p, 0x1f - p);
+        G2x_SetBlendAlpha_(0x4001050, 0x11, 8, p, 0x1f - p);
     }
     if (*(int *)(s + 0xc) == 0) {
         *(int *)(s + 0x8) = 0;

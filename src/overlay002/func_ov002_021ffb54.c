@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short field_00;
     unsigned short player : 1;
@@ -6,12 +8,6 @@ typedef struct {
     unsigned short rest : 4;
 } obj_021ffb54_t;
 
-typedef struct {
-    unsigned int word0;
-    unsigned char pad[0x864];
-} ent_021ffb54_t;
-
-extern ent_021ffb54_t data_ov002_022cf288[];
 extern int func_ov002_021ff2b8(obj_021ffb54_t *p, int idx);
 extern int func_ov002_021ca2b8(int a);
 extern int func_ov002_021ca3f0(int a, int b);
@@ -31,7 +27,7 @@ int func_ov002_021ffb54(obj_021ffb54_t *p) {
     }
 
     if (p->kind != 0x23) {
-        if ((data_ov002_022cf288[p->player & 1].word0 >> 16) & 1) {
+        if ((data_ov002_022cf16c.players[p->player & 1].slots[11].flags >> 16) & 1) {
             return 0;
         }
     }

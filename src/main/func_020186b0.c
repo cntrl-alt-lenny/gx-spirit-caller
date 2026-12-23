@@ -1,17 +1,13 @@
-/* func_020186b0: bit 0 extract of GetSystemWork()->field_0x8d8.
- * Already documented as a wall: mwcc's `(v << 31) >> 31` optimizes to
- * `and r0, r0, #1` (1 insn) instead of the baserom's 2-insn
- * lsl+lsr-with-flags shape. Ships as asm to match exactly.
- */
+/* func_020186b0: the last of the 45 steps that func_020186c8 calls, and an empty one. The original
+ * still makes the test that the other steps start with, without using the result. */
+typedef struct {
+    char pad0[0x8d8];
+    unsigned int unk8d8 : 1;
+    unsigned int rest : 31;
+} SystemWork;
 
-extern void *GetSystemWork(void);
+extern SystemWork *GetSystemWork(void);
 
-asm void func_020186b0(int unused0) {
-    nofralloc
-    stmdb   sp!, {r3, lr}
-    bl      GetSystemWork
-    ldr     r0, [r0, #0x8d8]
-    mov     r0, r0, lsl #0x1f
-    movs    r0, r0, lsr #0x1f
-    ldmia   sp!, {r3, pc}
+void func_020186b0(int *unused) {
+    if (GetSystemWork()->unk8d8 == 0) return;
 }

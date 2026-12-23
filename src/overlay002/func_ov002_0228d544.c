@@ -1,11 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct Card { u32 id : 13; u32 rest : 19; };
-struct Player { char pad[0xc]; u32 count; char pad10[0x110]; struct Card cards[0x1d2]; };
-struct Count { u32 count; char pad[0x864]; };
-extern struct Player data_ov002_022cf16c[];
-extern struct Count data_ov002_022cf178[];
-extern char data_ov002_022d016c[];
+#include "game/ov002_duel.h"
+
 extern unsigned int func_0202b8a8(int id);
 extern int func_0202b9b0(int id);
 extern int func_0203058c(int a);
@@ -26,14 +20,14 @@ int func_ov002_0228d544(int player, int (*check)(int, int, int), int flag, int l
     int id;
 
     i = 0;
-    if (i < data_ov002_022cf178[player & 1].count) {
+    if (i < data_ov002_022cf16c.players[player & 1].handCount) {
         do {
             if (!check(player, 11, i))
                 continue;
-            id = data_ov002_022cf16c[player & 1].cards[i].id;
+            id = data_ov002_022cf16c.players[player & 1].hand[i].id;
             if ((int)func_0202b8a8(id) > 4 && func_0203058c(id) == 0) {
                 if (best < 0 ||
-                    (int)func_0202b8a8(id) > (int)func_0202b8a8(data_ov002_022cf16c[player & 1].cards[best].id))
+                    (int)func_0202b8a8(id) > (int)func_0202b8a8(data_ov002_022cf16c.players[player & 1].hand[best].id))
                     best = i;
             }
             switch (id) {
@@ -60,14 +54,14 @@ int func_ov002_0228d544(int player, int (*check)(int, int, int), int flag, int l
                 if (other < 0 || func_ov002_021b00d0(2))
                     other = i;
             }
-        } while (++i < data_ov002_022cf16c[player & 1].count);
+        } while (++i < data_ov002_022cf16c.players[player & 1].handCount);
     }
     if (func_ov002_021c3b60(player, 0x12ea) > -1 || func_ov002_021c3b60(player, 0x1366) > -1 ||
         func_ov002_021c3b60(player, 0x1a12) > -1 || func_ov002_0228c3d4(player, 0x137d)) {
         if (best >= 0)
             return best;
     }
-    if (func_ov002_021c2f24(player, 0x179a) && *(int *)(data_ov002_022d016c + 0xcf8) != 5) {
+    if (func_ov002_021c2f24(player, 0x179a) && data_ov002_022cf16c.phase != 5) {
         if (special2 >= 0)
             return special2;
     }

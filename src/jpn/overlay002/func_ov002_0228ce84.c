@@ -1,9 +1,9 @@
+#include "../game/ov002_duel.h"
+
 extern unsigned int func_ov002_021afff0(unsigned int x);
 extern int func_ov002_02281494(int a, int b);
 extern int func_ov002_0228c474(int a, unsigned int b, int c, int d);
 extern int func_ov002_0228ca38(int a, unsigned int mask);
-typedef struct { unsigned int id : 13; unsigned int rest : 19; } CardBits;
-extern unsigned char data_ov002_022cf08c[];
 
 int func_ov002_0228ce84(int a, unsigned int mask) {
     int buf[11];
@@ -29,7 +29,7 @@ int func_ov002_0228ce84(int a, unsigned int mask) {
     }
     for (i = 0; i < count; i++) {
         v = buf[i];
-        unsigned int card = ((CardBits *)(data_ov002_022cf08c + (a & 1) * 0x868 + v * 20 + 0x30))->id;
+        unsigned int card = data_ov002_022cf08c.players[a & 1].slots[v].card.id;
         if (func_ov002_02281494(card, 0)) {
             rejected |= 1u << (v + a * 16);
         }
@@ -40,8 +40,3 @@ int func_ov002_0228ce84(int a, unsigned int mask) {
     }
     return func_ov002_0228ca38(a, mask);
 }
-
-
-
-
-

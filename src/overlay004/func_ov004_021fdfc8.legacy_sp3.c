@@ -4,6 +4,8 @@
  * slots and makes the new archive the current directory. */
 
 #include "ov004_wifi.h"
+#include <nitro/fs.h>
+#include <nitro/os_lock.h>
 
 typedef struct {
     int offset;
@@ -14,17 +16,12 @@ extern const char data_ov004_02209a34[];
 extern const char data_ov004_0220b4b8[];
 extern const char data_ov004_0220b4d0[];
 
-extern int func_02090868(void);
-extern void func_02097238(Archive *archive, int (*proc)(void *archive, int command), u32 flags);
-extern unsigned func_020973fc(Archive *archive, void *p, unsigned limit);
-extern int func_020975f0(Archive *archive, int base, int fat, int fatSize, int fnt, int fntSize, void *read, void *write);
-extern int func_02097700(Archive *archive, const char *name, int length);
-extern void func_02097810(Archive *archive);
-extern int func_02097dc4(const char *name);
-extern int func_02097f10(void *file, void *dst, int length);
-extern int func_02097ff0(CardFile *file);
-extern int func_02098038(void *file, const char *name);
-extern void func_02098388(CardFile *file);
+extern void FS_SetArchiveProc(Archive *archive, int (*proc)(void *archive, int command), u32 flags);
+extern unsigned FS_LoadArchiveTables(Archive *archive, void *p, unsigned limit);
+extern int FS_LoadArchive(Archive *archive, int base, int fat, int fatSize, int fnt, int fntSize, void *read, void *write);
+extern int FS_RegisterArchiveName(Archive *archive, const char *name, int length);
+extern void FS_InitArchive(Archive *archive);
+extern int FS_ChangeDir(const char *name);
 
 void func_ov004_021fdfc8(void) {
     Region fnt;
@@ -36,33 +33,33 @@ void func_ov004_021fdfc8(void) {
 
     data_ov004_02293c70 = func_ov004_021ff97c(sizeof(FileWork), 4);
 
-    func_02098388(&file);
-    if (!func_02098038(&file, data_ov004_0220b4b8)) {
+    FS_InitFile(&file);
+    if (!FS_OpenFile(&file, data_ov004_0220b4b8)) {
         func_02093bfc();
     }
-    data_ov004_02293c70->lockId = func_02090868();
+    data_ov004_02293c70->lockId = OS_GetLockID();
 
     base = file.top;
-    func_02097f10(&file, &fnt, 8);
-    func_02097f10(&file, &fat, 8);
-    func_02097ff0(&file);
+    FS_ReadFile(&file, &fnt, 8);
+    FS_ReadFile(&file, &fat, 8);
+    FS_CloseFile(&file);
 
-    func_02097810(&data_ov004_02293c70->archive);
-    if (!func_02097700(&data_ov004_02293c70->archive, data_ov004_02209a34, 3)) {
+    FS_InitArchive(&data_ov004_02293c70->archive);
+    if (!FS_RegisterArchiveName(&data_ov004_02293c70->archive, data_ov004_02209a34, 3)) {
         func_02093bfc();
     }
-    func_02097238(&data_ov004_02293c70->archive, func_ov004_021fdec4, 0x602);
-    if (!func_020975f0(&data_ov004_02293c70->archive, base, fat.offset, fat.length,
+    FS_SetArchiveProc(&data_ov004_02293c70->archive, func_ov004_021fdec4, 0x602);
+    if (!FS_LoadArchive(&data_ov004_02293c70->archive, base, fat.offset, fat.length,
                        fnt.offset, fnt.length, func_ov004_021fde80, func_ov004_021fde68)) {
         func_02093bfc();
     }
 
-    size = func_020973fc(&data_ov004_02293c70->archive, 0, 0);
+    size = FS_LoadArchiveTables(&data_ov004_02293c70->archive, 0, 0);
     data_ov004_02293c70->tables = func_ov004_021ff9a0(size, 4);
-    func_020973fc(&data_ov004_02293c70->archive, data_ov004_02293c70->tables, size);
+    FS_LoadArchiveTables(&data_ov004_02293c70->archive, data_ov004_02293c70->tables, size);
 
     data_ov004_02293c70->pool = func_ov004_021fe9f0(0x20, data_ov004_02293c70->slots, 4);
 
     OS_SPrintf(path, data_ov004_0220b4d0, data_ov004_02209a34);
-    func_02097dc4(path);
+    FS_ChangeDir(path);
 }

@@ -4,10 +4,7 @@
  *
  * cm-bss-convert-9. Derived directly from this game's own codegen, not
  * copied from an external reference. `func_02098478` (src/main/,
- * already vendored as `FS_Init` -> `FSi_InitRom` per the existing
- * `libs/nitro/FS_Init.legacy.c`, itself citing upstream
- * pokediamond:arm9/lib/NitroSDK/src/FS_file.c -- the real file where
- * NitroSDK's FSArchive lives) branches on a boot-device-type flag and
+ * called by `FS_Init`) branches on a boot-device-type flag and
  * installs one of two backend function-pointer sets into this object.
  * Field roles, cross-validated across ~7 already-matched/shipped
  * consumers:

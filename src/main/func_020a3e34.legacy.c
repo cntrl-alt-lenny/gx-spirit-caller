@@ -3,8 +3,8 @@
  * otherwise stamp the slot fields and return 1.
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int saved);
+#include <nitro/os_irq.h>
+
 extern char *data_021a98f8;
 extern int  func_020a3ed8(int a, int b, int c);
 

@@ -1,9 +1,10 @@
+#include <nnsys/g3d_ge.h>
+
 typedef long long s64;
 struct Obj { int flags; char pad[0x2c]; int sx; int sy; };
 struct Matrix { int v[14]; };
 struct Command { int cmd; int mode; struct Matrix m; int zero; int scale; int type; };
 extern void (*data_021022a0[8])(struct Matrix *, struct Obj *);
-extern void func_02084d24(int cmd, void *src, int n);
 void func_0208637c(struct Obj *p)
 {
     struct Command c;
@@ -25,7 +26,7 @@ void func_0208637c(struct Obj *p)
         c.m.v[5] = (int)(((s64)p->sy * c.m.v[5]) >> 12);
         c.m.v[13] = (int)(((s64)p->sy * c.m.v[13]) >> 12);
     }
-    func_02084d24(c.cmd, (int *)&c + 1, 0x12);
+    NNS_G3dGeBufferOP_N(c.cmd, (int *)&c + 1, 0x12);
 }
 
 

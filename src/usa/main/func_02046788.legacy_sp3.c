@@ -2,7 +2,8 @@
  * bytes). Style A push + Style B pop = sp3 signature.
  */
 
-extern void Fill32(int v, void *dst, int size);
+#include <nitro/mi.h>
+
 extern char data_0219da14[];
 extern char data_0219da94[];
 

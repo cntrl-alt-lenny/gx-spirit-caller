@@ -6,7 +6,7 @@ extern int func_020190b8(void);
 extern int func_020190c8(void);
 extern void func_02018a04(unsigned int value);
 extern void func_02018a30(void);
-extern int func_02019584(int a0, int a1);
+extern int Duelist_GetRecord(int a0, int a1);
 extern unsigned int func_020195b8(void);
 extern int func_02019668(void);
 extern void func_0201b774(void);
@@ -17,8 +17,8 @@ void func_02013e18(int *o) {
     if (((struct Bit0 *)(sw + 0x8d8))->b == 0) return;
     switch (*(int *)(sw + 0x920)) {
     case 1:
-        if (func_02019584(13, 0) <= 0) return;
-        if (func_02019584(14, 0) <= 0) return;
+        if (Duelist_GetRecord(13, 0) <= 0) return;
+        if (Duelist_GetRecord(14, 0) <= 0) return;
         if (func_020190c8() == 0) return;
         if (func_02013990() == 5) o[2] = 0x40100;
         return;

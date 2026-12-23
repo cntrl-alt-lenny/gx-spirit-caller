@@ -1,38 +1,19 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct {
-    u32 id : 13;
-    u32 rest : 19;
-} Flags;
-typedef struct {
-    Flags f;
-    u16 pad4;
-    u16 b;
-    u16 a;
-    u16 pad;
-    u32 pad2;
-    u32 pad3;
-} Slot;
-typedef struct {
-    char pad[0x30];
-    Slot slots[5];
-    char pad2[0x7d4];
-} Side;
-extern Side data_ov002_022cf08c[];
+#include "../game/ov002_duel.h"
+
 int func_ov002_021bbff4(int side, int x, int y)
 {
-    Side *s = data_ov002_022cf08c;
+    Ov002Player *s = data_ov002_022cf08c.players;
     int count = 0;
     int i;
     s += side & 1;
     for (i = 0; i < 5; i++) {
-        if (s->slots[i].f.id != 0) {
+        if (s->slots[i].card.id != 0) {
             int a = 0;
             int b = 0;
-            if (x == 0 || s->slots[i].a != 0) {
+            if (x == 0 || s->slots[i].active != 0) {
                 a = 1;
             }
-            if (y == 0 || s->slots[i].b == 0) {
+            if (y == 0 || s->slots[i].value == 0) {
                 b = 1;
             }
             if (a != 0 && b != 0) {
@@ -42,5 +23,3 @@ int func_ov002_021bbff4(int side, int x, int y)
     }
     return count;
 }
-
-

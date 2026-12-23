@@ -1,26 +1,14 @@
-typedef unsigned int u32;
-typedef int s32;
-
-typedef struct {
-    u32 pad0[6];
-    u32 count;
-    u32 pad1[0x3a0 / 4 - 7];
-    u32 entries[1];
-} Ov2Side;
-
-extern char data_ov002_022cf08c[];
-extern u32 data_ov002_022cf0a4[];
+#include "../game/ov002_duel.h"
 
 s32 func_ov002_021b985c(s32 side, s32 id)
 {
     u32 i = 0;
-    u32 offs = (side & 1) * 0x868;
 
-    if (i < *(u32 *)((char *)data_ov002_022cf0a4 + offs)) {
-        Ov2Side *s = (Ov2Side *)(data_ov002_022cf08c + offs);
-        u32 *p = s->entries;
+    if (i < data_ov002_022cf08c.players[side & 1].extraCount) {
+        Ov002Player *s = &data_ov002_022cf08c.players[side & 1];
+        Ov002CardWord *p = s->extra;
         do {
-            u32 v = *p;
+            u32 v = *(u32 *)p;
             u32 hi = (v << 2) >> 24;
             u32 lo = (v << 18) >> 31;
             if (id == (s32)(hi * 2 + lo)) {
@@ -28,7 +16,7 @@ s32 func_ov002_021b985c(s32 side, s32 id)
             }
             i++;
             p++;
-        } while (i < s->count);
+        } while (i < s->extraCount);
     }
     return -1;
 }

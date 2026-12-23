@@ -4,7 +4,7 @@ extern int func_02013980(void);
 extern void func_02018a04(unsigned int value);
 extern void func_02018a30(void);
 extern unsigned short func_02019000(void);
-extern int func_02019584(int a0, int a1);
+extern int Duelist_GetRecord(int a0, int a1);
 extern unsigned int func_020195b8(void);
 extern void func_0201960c(unsigned int value);
 extern int func_02019630(void);
@@ -21,8 +21,8 @@ void func_02014038(int *o) {
     switch (*(int *)(sw + 0x920)) {
     case 1:
         if ((unsigned int)func_02019000() < (unsigned int)(*(int *)(sw + 0x8dc) + 3)) return;
-        if (func_02019584(0x42, 0) < 2) return;
-        if (func_02019584(0x41, 0) < 2) return;
+        if (Duelist_GetRecord(0x42, 0) < 2) return;
+        if (Duelist_GetRecord(0x41, 0) < 2) return;
         if (func_0201b7a0(o) != 4) return;
         if (func_02013980() != 2) return;
         func_0201ab70(1);
@@ -69,8 +69,8 @@ void func_02014038(int *o) {
         o[2] = 0x50300;
         return;
     case 4:
-        if (func_02019584(8, 0) < 2) return;
-        if (func_02019584(9, 0) < 2) return;
+        if (Duelist_GetRecord(8, 0) < 2) return;
+        if (Duelist_GetRecord(9, 0) < 2) return;
         if (func_0201b7a0(o) != 4) return;
         o[2] = 0x50400;
         func_0201b774();

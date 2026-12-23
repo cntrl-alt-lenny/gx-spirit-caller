@@ -1,7 +1,7 @@
 /* func_0203e868: 64-bit "elapsed since field_cb0" delta, shifted left 6
  * and hashed via _ll_udiv (2-word arg + 2-word return, both real
  * 64-bit values per ARM EABI) — read obj->field_cb0 INLINE in the same
- * expression as the func_02092fc8() call (not into a separate local),
+ * expression as the OS_GetTick() call (not into a separate local),
  * or mwcc keeps it live across the call in extra callee-saved registers
  * the target never uses. If the hash's unsigned 64-bit value is small,
  * bail returning 3 (shared via goto with the tail's own return 3 — a
@@ -16,14 +16,14 @@ typedef struct {
     volatile signed char  field_d11;  /* +0xd11 */
 } Obj0203e8b8;
 
-extern long long func_02092fc8(void);
+extern long long OS_GetTick(void);
 extern long long _ll_udiv(int lo, int hi, unsigned int c, int d);
 extern int        func_0203e4f0(void *p, int a1);
 extern void       func_0203e384(int a0, int a1, int a2, int a3);
 extern char       data_020bed78[];
 
 int func_0203e868(Obj0203e8b8 *obj) {
-    long long diff = (func_02092fc8() - obj->field_cb0) << 6;
+    long long diff = (OS_GetTick() - obj->field_cb0) << 6;
     if ((unsigned long long)_ll_udiv((int)diff, (int)(diff >> 32), 0x82ea, 0) < 0x12c) {
         goto ret3;
     }
@@ -31,7 +31,7 @@ int func_0203e868(Obj0203e8b8 *obj) {
     if (obj->field_d11 >= 0xd) {
         return func_0203e4f0(obj, 3);
     }
-    obj->field_cb0 = func_02092fc8();
+    obj->field_cb0 = OS_GetTick();
     func_0203e384((int)(data_020bed78 + 0x10), (int)(data_020bed78 + 0x18), obj->field_d11, 0x200000);
 ret3:
     return 3;

@@ -1,6 +1,6 @@
-extern void *func_0208dd9c(void);
-extern void func_02094504(int value, void *dst, int size);
-extern void Fill32(int value, void *dst, int size);
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 extern int func_ov006_021cb0d8(int *dst, int *src, int v);
 extern int func_ov006_021cb158(int *dst, int kind, int digit, int x, int y);
 extern int data_ov006_0225e138[];
@@ -12,7 +12,7 @@ typedef struct { char pad[4]; int data[15]; int flag; char pad3[12]; int mode; }
 
 int func_ov006_021c0c14(Work *w) {
     int *ctx = data_ov006_0225e138;
-    char *vram = func_0208dd9c();
+    char *vram = G2S_GetBG3CharPtr();
     int divisor;
     int y;
     int j;
@@ -21,7 +21,7 @@ int func_ov006_021c0c14(Work *w) {
     int x;
     int i;
 
-    func_02094504(0, vram + 0x1040, 0x400);
+    MIi_CpuClearFast(0, vram + 0x1040, 0x400);
     for (x = 0; x < 32; x++) Fill32(0, vram + 0x1440 + x * 32, 4);
     if (w->mode == 4) return 1;
     func_ov006_021cb0d8(ctx, w->data, (int)(vram + 0x40));

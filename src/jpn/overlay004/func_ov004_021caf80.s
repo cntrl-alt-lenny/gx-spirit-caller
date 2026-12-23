@@ -7,8 +7,8 @@
         .extern func_02005c84
         .extern func_02005e04
         .extern func_0201d3ac
-        .extern func_0208c79c
-        .extern func_0208e230
+        .extern GXx_SetMasterBrightness_
+        .extern G2x_SetBlendAlpha_
         .extern func_ov004_021cb904
         .extern func_ov004_021cd9ac
         .extern func_ov004_021cdc3c
@@ -159,15 +159,15 @@ func_ov004_021caf80:
     mov r1, #0x1
     mov r2, #0x3f
     mov r3, #0x10
-    bl func_0208e230
+    bl G2x_SetBlendAlpha_
     ldr r0, _LIT3
     ldr r1, [r4, #0x5c]
     rsb r1, r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r1, [r4, #0x5c]
     ldr r0, _LIT4
     rsb r1, r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     mov r0, #0x0
     add sp, sp, #0x4
     ldmia sp!, {r3, r4, pc}

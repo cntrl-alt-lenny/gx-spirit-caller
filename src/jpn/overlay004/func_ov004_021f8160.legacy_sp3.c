@@ -6,7 +6,7 @@ void func_ov004_021f8160(const WarpSettings *src)
     int size;
     int i;
 
-    func_02094500(s, 0, 0xef);
+    MI_CpuFill8(s, 0, 0xef);
     func_02094688(src, s->data.ssid, 0x20);
     switch (src->security) {
     case 1:
@@ -31,7 +31,7 @@ void func_ov004_021f8160(const WarpSettings *src)
         func_02094688(src->wepKeys[i], s->data.wepKeys[i], size);
     }
     s->data.status = 2;
-    func_02094500(s->subnetMask, 0, 4);
+    MI_CpuFill8(s->subnetMask, 0, 4);
     s->autoAddress = 1;
     s->autoDns = 1;
     func_ov004_021f8278();

@@ -1,5 +1,5 @@
-; data_0210228c (12 bytes, 4-aligned): VecFx32 -- write-only runtime
-; scratch, the per-axis scale magnitude vector for func_02083aa8's
+; data_0210228c (12 bytes, 4-aligned): fx32 x, y, z -- write-only runtime
+; scratch, the per-axis scale magnitude vector for NNSi_G3dFuncSbc_BB's
 ; (dispatch table data_021022e0 slot 7) matrix decomposition; bytes
 ; 0x30-0x3b of the contiguous 60-byte GX param region documented in
 ; data_02102280.s (holds the GX FIFO MTX_SCALE args).

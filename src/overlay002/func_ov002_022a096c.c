@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int pad[2]; u32 flags; int padc[9]; int row; } Self;
@@ -8,8 +11,6 @@ extern void *func_02006c0c(void *, int, int);
 extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Desc *);
-extern int func_0208e0a0(void);
-extern void func_02094504(int, void *, unsigned int);
 void func_ov002_022a096c(Self *self) {
  u32 d[10];
  int row = self->row;
@@ -17,8 +18,8 @@ void func_ov002_022a096c(Self *self) {
  int tile;
  int i;
  tile=row*26+1;
- map=(u16 *)(func_0208e0a0()+(row<<6));
- func_02094504(0,map,(18-row)<<6);
+ map=(u16 *)((char *)G2S_GetBG2ScrPtr()+(row<<6));
+ MIi_CpuClearFast(0,map,(18-row)<<6);
  func_0201d47c((Obj *)&d);
  (*(void **)d)=func_02006c0c(data_ov002_022cbd14,4,0);
  (*(u16 *)((char *)d+0x14))=((*(u16 *)((char *)d+0x14)) & ~15)|7;

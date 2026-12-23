@@ -2,12 +2,12 @@
 
         .bss
 
-        .global data_ov019_021b6234
-data_ov019_021b6234:
+        .global gOv019_TextBuffer
+gOv019_TextBuffer:
         .space 0x500
-        .global data_ov019_021b6734
-data_ov019_021b6734:
+        .global gOv019_PortraitPalettes
+gOv019_PortraitPalettes:
         .space 0x8
-        .global data_ov019_021b673c
-data_ov019_021b673c:
+        .global gOv019_InfoDestructor
+gOv019_InfoDestructor:
         .space 0xc

@@ -11,7 +11,7 @@ extern void func_0201b590(void);
 extern void func_0201b608(void);
 extern int func_0201b694(int);
 extern int func_0201b730(void);
-extern int func_0208be54(int);
+extern int FX_Sqrt(int);
 extern int func_ov011_021ca320(int,int);
 extern void func_ov011_021cdae8(int);
 extern int func_ov011_021cdb14(int);
@@ -41,7 +41,7 @@ static inline int tooNear(int n, int x, int y) {
   func_ov011_021d0fbc(j,&px,&py);
   dy=(((y<<4)+8)<<12)-py;
   dx=(((x<<4)+8)<<12)-px;
-  if(func_0208be54((int)(((s64)dx*dx+0x800)>>12)+(int)(((s64)dy*dy+0x800)>>12))<0x1e000) return 1;
+  if(FX_Sqrt((int)(((s64)dx*dx+0x800)>>12)+(int)(((s64)dy*dy+0x800)>>12))<0x1e000) return 1;
  }
  return 0;
 }
@@ -77,7 +77,7 @@ void func_ov011_021cdba4(void) {
      if((y<<4)+8<minY) continue;
      dy=(((y<<4)+8)<<12)-state->y;
      dx=(((x<<4)+8)<<12)-state->x;
-     if(func_0208be54((int)(((s64)dx*dx+0x800)>>12)+(int)(((s64)dy*dy+0x800)>>12))<0x80000) continue;
+     if(FX_Sqrt((int)(((s64)dx*dx+0x800)>>12)+(int)(((s64)dy*dy+0x800)>>12))<0x80000) continue;
      near=tooNear(slot,x,y);
      if(near) continue;
      if((tile1&0xf0)!=0 || tile1!=tile2) continue;

@@ -1,0 +1,16 @@
+#include <nitro/pxi.h>
+
+extern int data_021a9944,data_021a9948; extern int (*data_021a994c)(int);
+extern unsigned char data_021a9a20[];
+extern void func_020a60fc(void),func_020a622c(void);
+extern int PXI_IsCallbackReady(int,int); extern void PXI_SetFifoRecvCallback(int,int);
+extern void CTRDGi_CallbackForInitModuleInfo(int,int); extern void CTRDGi_PulledOutCallback(int,int); extern void CTRDGi_CallbackForSetPhi(void);
+extern void CTRDGi_InitTaskThread(void *); extern void CTRDG_Enable(int);
+void CTRDG_Init(void) {
+ if(data_021a9944) return;
+ data_021a9944=1; func_020a60fc(); data_021a9948=0; PXI_Init();
+ while(PXI_IsCallbackReady(13,1)==0) {}
+ PXI_SetFifoRecvCallback(13,(int)CTRDGi_CallbackForInitModuleInfo); func_020a622c(); PXI_SetFifoRecvCallback(13,0);
+ PXI_SetFifoRecvCallback(13,(int)CTRDGi_PulledOutCallback); data_021a994c=0;
+ CTRDGi_InitTaskThread(data_021a9a20); PXI_SetFifoRecvCallback(17,(int)CTRDGi_CallbackForSetPhi); CTRDG_Enable(0);
+}

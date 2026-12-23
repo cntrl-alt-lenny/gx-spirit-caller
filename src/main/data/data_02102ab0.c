@@ -5,10 +5,10 @@
  * must start 4-byte aligned). Second of the 9-member special-float-
  * value string family; see data_02102aa4's header comment for the
  * family layout and type-convention rationale.
- * Consumers: func_020ad96c (%a/%A hexfloat), src/main/func_020ad96c.s:75
+ * Consumers: double2hex__wide (%a/%A hexfloat), src/main/double2hex__wide.s:75
  * (_LIT2, uppercase-format branch) (relocs.txt:18609 from:0x020adce0
- * kind:load to:0x02102ab0 module:main); also func_020ade28 (%e/%f/%g
- * decimal), src/main/func_020ade28.s:100 (_LIT2) (relocs.txt:18634
+ * kind:load to:0x02102ab0 module:main); also float2str__wide (%e/%f/%g
+ * decimal), src/main/float2str__wide.s:100 (_LIT2) (relocs.txt:18634
  * from:0x020ae450 kind:load to:0x02102ab0 module:main).
  * Not const: original section is .data (delinks.txt line 4), not .rodata.
  */

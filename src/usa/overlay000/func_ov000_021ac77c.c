@@ -1,4 +1,5 @@
-extern void Fill32(unsigned int v, void *dst, unsigned int n);
+#include <nitro/mi.h>
+
 typedef struct 
 {
   char _pad0[0x98];

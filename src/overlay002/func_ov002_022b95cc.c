@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { int key, val, pad; } Ent;
 typedef struct { char pad0[0x14]; int n; Ent ents[1]; } Obj;
 typedef union { unsigned short raw; struct { unsigned short player:1, type:5, sub:8, rest:2; } b; } Packed;
@@ -17,7 +19,6 @@ extern int func_0202224c(int idx);
 extern int func_0202e310(int unused0);
 extern int func_02037208(int,int,int,int);
 extern int func_02037dc0(int,int,int);
-extern int func_020a978c(char *,const char *,...);
 extern int func_ov002_022bdb88(Effect *,int,int,void *,int);
 static inline int special(int id) {
     int yes=1;
@@ -61,8 +62,8 @@ int func_ov002_022b95cc(State *s) {
         else msg=0x3e;
         func_ov002_022bdb88(e,msg,enabled,&s->c80,0);
         if(s->c58==2) {
-            func_020a978c((char *)s+0x924,data_ov002_022ccfd8,s->id);
-            func_020a978c((char *)s+0x94c,data_ov002_022ccfec);
+            sprintf((char *)s+0x924,data_ov002_022ccfd8,s->id);
+            sprintf((char *)s+0x94c,data_ov002_022ccfec);
             s->state=5; s->timer=0;
         } else { s->state=2; s->timer=0; }
         break;

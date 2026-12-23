@@ -1,3 +1,6 @@
+#include <nitro/os_time.h>
+#include <nitro/wcm.h>
+
 typedef struct { char _pad[0xd0b]; unsigned char b_d0b; } state_d0b_t;
 typedef struct { char _pad[0xd0b]; unsigned char field:2; } S_0203d6c4;
 typedef unsigned char u8;
@@ -12,11 +15,9 @@ typedef struct {
 } Game;
 extern int func_0203d6a8(state_d0b_t *p);
 extern int func_0203d6c4(S_0203d6c4 *p);
-extern int func_0207b5f8(void);
-extern int func_0207b9c0(Record *record, Options *options, unsigned int flags);
-extern unsigned long long func_020930b0(void);
+extern int WCM_ConnectAsync(Record *record, Options *options, unsigned int flags);
 int func_0203d888(Game *g) {
- int state = func_0207b5f8();
+ int state = WCM_GetPhase();
  Record *r = &g->records[g->self];
  int flags;
  if (state == 3) {
@@ -33,9 +34,9 @@ int func_0203d888(Game *g) {
     g->count = 0; g->states[g->self].state = 4; return 9;
    } else if (g->count == 3) g->flags &= ~0xc;
   }
-  func_0207b9c0(r, &g->options, flags | func_0203d6a8((state_d0b_t *)g));
+  WCM_ConnectAsync(r, &g->options, flags | func_0203d6a8((state_d0b_t *)g));
  } else if (state == 9) {
-  g->count = 0; g->time = func_020930b0(); return 10;
+  g->count = 0; g->time = OS_GetTick(); return 10;
  }
  return 8;
 }

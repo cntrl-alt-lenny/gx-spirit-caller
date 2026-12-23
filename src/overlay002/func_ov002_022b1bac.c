@@ -2,6 +2,10 @@
  * 16-row ring, unless that row already shows it. Returns how many rows the
  * line took (a label too wide for one row continues on the next), or 0 when
  * the line does not apply. */
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+#include <nitro/g2.h>
+
 typedef struct { unsigned int f_0, f_4; } Dims02001e94;
 typedef struct {
     Dims02001e94 size;
@@ -44,10 +48,6 @@ extern void func_02001e94(Dims02001e94 *size, unsigned short *dst, int tile, int
 extern void func_02005088(Text *text, const char *string, char *dst, int x, int y, int font);
 extern unsigned int func_02011780(int i);
 extern const char *func_0202c0c0(int id);
-extern int func_0208de4c(void);
-extern int func_0208e0a0(void);
-extern void func_02094504(int value, void *dst, int size);
-extern int func_020a978c(char *dst, const char *format, ...);
 extern int func_ov002_022b03f4(int v);
 extern int func_ov002_022b18a0(State *p, int kind);
 
@@ -71,17 +71,17 @@ int func_ov002_022b1bac(State *p, int index, int kind)
             index = (index - 1) & 15;
         }
         p->cards[index + 0x60] = kind;
-        dst = (char *)func_0208de4c() + 0x40 + index * 0x680;
+        dst = (char *)G2S_GetBG2CharPtr() + 0x40 + index * 0x680;
         func_02001d0c(&data_02102c90, 26, 2);
-        func_02094504(0, dst, 0x680);
+        MIi_CpuClearFast(0, dst, 0x680);
         if (kind == 1 && RULE == 4) {
             int rate, bonus;
             rate = data_0210594c[0x4c] * 4 + 102;
             bonus = func_02011780(data_021040ac[0x2e9]);
-            func_020a978c(rateText, data_ov002_022cc8e0, func_0202c0c0(kind + 0x838), bonus, rate);
+            sprintf(rateText, data_ov002_022cc8e0, func_0202c0c0(kind + 0x838), bonus, rate);
             func_02005088(&data_02102c90, rateText, dst, 1, 2, 12);
         } else if (kind == 0x75 && RULE == 1) {
-            func_020a978c(amountText, data_ov002_022cc8e0, func_0202c0c0(kind + 0x838), p->amount, data_0210594c[0x40] * 4 + 102);
+            sprintf(amountText, data_ov002_022cc8e0, func_0202c0c0(kind + 0x838), p->amount, data_0210594c[0x40] * 4 + 102);
             func_02005088(&data_02102c90, amountText, dst, 1, 2, 12);
         } else {
             switch (kind) {
@@ -104,11 +104,11 @@ int func_ov002_022b1bac(State *p, int index, int kind)
         else if (func_ov002_022b03f4(kind - 4))
             color = 2;
         if (!func_02001e5c(&data_02102c90) || data_02102c90.width >= 182 || kind == 1 || kind == 2) {
-            func_02001e94(&data_02102c90.size, (unsigned short *)(func_0208e0a0() + index * 128), index * 52 + 2, color);
+            func_02001e94(&data_02102c90.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
             index = (index + 1) & 15;
             p->cards[index + 0x60] = kind | 0x8000;
-            dst = (char *)func_0208de4c() + 0x40 + index * 0x680;
-            func_02094504(0, dst, 0x680);
+            dst = (char *)G2S_GetBG2CharPtr() + 0x40 + index * 0x680;
+            MIi_CpuClearFast(0, dst, 0x680);
             if (!func_02001e5c(&data_02102c90))
                 func_02005088(&data_02102c90, data_02102c90.rest, dst, 1, 2, 12);
             rows++;
@@ -127,7 +127,7 @@ int func_ov002_022b1bac(State *p, int index, int kind)
             } while (value != 0);
             func_02001d68(data_02104f4c.mode);
         }
-        func_02001e94(&data_02102c90.size, (unsigned short *)(func_0208e0a0() + index * 128), index * 52 + 2, color);
+        func_02001e94(&data_02102c90.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
     }
     return rows;
 }

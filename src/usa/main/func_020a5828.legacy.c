@@ -1,3 +1,5 @@
+#include <nitro/os_irq.h>
+
 typedef struct Task Task;
 struct Task {
     Task *next;
@@ -10,12 +12,10 @@ typedef struct {
     Task * volatile head;
     Task sentinel;
 } Context;
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int state);
-extern int func_0209172c(void *p);
-extern int func_02091734(char *a0, void *a1);
-extern void func_020919a4(void *q);
-extern void func_02091c10(void);
+extern int OS_GetThreadPriority(void *p);
+extern int OS_SetThreadPriority(char *a0, void *a1);
+extern void OS_SleepThread(void *q);
+extern void OS_ExitThread(void);
 void func_020a5828(Context *ctx) {
     Task *task;
     int saved;
@@ -27,28 +27,28 @@ void func_020a5828(Context *ctx) {
     for (;;) {
         saved = OS_DisableIrq();
         while (ctx->head == 0) {
-            func_02091734((char *)ctx, 0);
-            func_020919a4(0);
+            OS_SetThreadPriority((char *)ctx, 0);
+            OS_SleepThread(0);
         }
         task = ctx->head;
         ctx->head = ctx->head->next;
-        func_02091734((char *)ctx, (void *)(task->flags >> 1));
+        OS_SetThreadPriority((char *)ctx, (void *)(task->flags >> 1));
         OS_RestoreIrq(saved);
         if (task->run != 0) task->run(task);
         saved2 = OS_DisableIrq();
         done = task->done;
-        current = func_0209172c(ctx);
+        current = OS_GetThreadPriority(ctx);
         if (ctx->head == 0) desired = 0;
         else if (current < (ctx->head->flags >> 1)) desired = ctx->head->flags >> 1;
         else desired = current;
-        if (desired != current) func_02091734((char *)ctx, (void *)desired);
+        if (desired != current) OS_SetThreadPriority((char *)ctx, (void *)desired);
         task->next = 0;
         task->flags &= ~1u;
         if (done != 0) done(task);
         if (task == &ctx->sentinel) break;
         OS_RestoreIrq(saved2);
     }
-    func_02091c10();
+    OS_ExitThread();
 }
 
 

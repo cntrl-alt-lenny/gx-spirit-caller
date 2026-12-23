@@ -2,6 +2,10 @@
  * area of each row, and the swap of the list's two background pages.
  * C++ like the original: 021b173c, this part of the overlay's static constructor, constructs
  * data_ov005_021b1ddc with 021ab3e0 and registers its destructor. */
+#include <nitro/mi.h>
+#include <nitro/std.h>
+#include <runtime/string_size.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef volatile unsigned short vu16;
@@ -81,7 +85,6 @@ extern TextState data_02102c90;
 extern char data_ov005_021b17e0[], data_ov005_021b17e4[]; /* the ellipsis: Shift-JIS and ASCII */
 void Task_InvokeLocked(void *p);
 int Task_PostLocked(void *size, int align, int flags);
-int Strlen(char *s);
 void func_02001c98(unsigned int a, unsigned int b);
 void func_02001d0c(TextState *p, int a, int b);
 void func_02001d68(int language);
@@ -90,8 +93,6 @@ int func_02001e54(void *p);
 int func_02004fb8(TextState *a, char *text, int x, int y, int font);
 void func_02004fe8(TextState *a, char *text, int buffer, int x, int y, int font);
 int func_020054a4(char *text, int font);
-void func_020945f4(void *p, int value, int size);
-char *STD_CopyString(char *dst, const char *src);
 void func_ov005_021abdb8(List *list, int page, int y, int height);
 void func_ov005_021abe04(void *list, int y, int key, int height);
 void func_ov005_021abe5c(List *s);
@@ -119,14 +120,14 @@ void func_ov005_021abe5c(List *s) {
     func_02001d0c(&data_02102c90, s->width, 32);
     func_02001d68(data_02104f4c.language);
     func_02001c98(15, 1);
-    func_020945f4(rect, 0, (s->height * 8 / 16 + 2) * 12);
+    MI_CpuFill8(rect, 0, (s->height * 8 / 16 + 2) * 12);
     if (s->icons) {
         int i;
         for (i = 0; i < s->icons * (s->height * 8 / 16 + 2); i++) {
             s->sprites[i].tile.tile = 0x3fff;
         }
     }
-    func_020945f4(s->keys, 0, (s->height * 8 / 16 + 2) * 4);
+    MI_CpuFill8(s->keys, 0, (s->height * 8 / 16 + 2) * 4);
 
     for (; entry->key != 0; entry++, y += 16) {
         if (y > s->scroll + (s->y1 - s->y0)) break;
@@ -164,7 +165,7 @@ void func_ov005_021abe5c(List *s) {
                 int endx, endy;
 
                 data_02102c90.unk22 = 1;
-                func_020945f4(buf, 0, len + 4);
+                MI_CpuFill8(buf, 0, len + 4);
                 STD_CopyString(buf, entry->text);
                 endx = tx + func_020054a4(buf, 14) + 1;
                 if (endx >= s->x1 - s->x0) {

@@ -1,55 +1,62 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/types.h"
 
-u32 func_02094a20(const u8 *startp, const u8 *nextp, u32 remainSize, u16 *offset)
-{
-    const u8 *searchp;
-    const u8 *headp;
-    const u8 *searchHeadp;
-    u16 maxOffset;
-    u8 maxLength = 2;
-    u8 tmpLength;
+enum {
+    WINDOW_SIZE = 4096,
+    MIN_DISTANCE = 2,
+    MIN_RUN = 3,
+    MAX_RUN = 18
+};
 
-    if (remainSize < 3) {
+/* Searches the 4 KB before `pos` for the longest run of bytes that repeats the data at `pos`.
+ * Returns its length (3 to 18) and stores how far back it starts, or returns 0 without storing.
+ * Of equally long runs the farthest one wins. */
+u32 func_02094a20(const u8 *begin, const u8 *pos, u32 left, u16 *outDistance) {
+    const u8 *candidate;
+    const u8 *ahead;
+    const u8 *behind;
+    u16 bestDistance;
+    u8 best = MIN_RUN - 1;
+    u8 run;
+
+    if (left < MIN_RUN) {
         return 0;
     }
-    searchp = nextp - 0x1000;
-    if (searchp < startp) {
-        searchp = startp;
+    candidate = pos - WINDOW_SIZE;
+    if (candidate < begin) {
+        candidate = begin;
     }
-    while (nextp - searchp >= 2) {
-        headp = nextp;
-        while (headp[0] != searchp[0] || headp[1] != searchp[1] || headp[2] != searchp[2]) {
-            searchp++;
-            if (nextp - searchp < 2) {
-                goto search_end;
+    while (pos - candidate >= MIN_DISTANCE) {
+        ahead = pos;
+        while (ahead[0] != candidate[0] || ahead[1] != candidate[1] || ahead[2] != candidate[2]) {
+            candidate++;
+            if (pos - candidate < MIN_DISTANCE) {
+                goto done;
             }
         }
-        tmpLength = 3;
-        searchHeadp = searchp + 3;
-        headp += 3;
-        while ((u32)(headp - nextp) < remainSize && *headp == *searchHeadp) {
-            tmpLength++;
-            headp++;
-            searchHeadp++;
-            if (tmpLength == 18) {
+        behind = candidate + MIN_RUN;
+        ahead += MIN_RUN;
+        run = MIN_RUN;
+        while (ahead - pos < left && *ahead == *behind) {
+            run++;
+            ahead++;
+            behind++;
+            if (run == MAX_RUN) {
                 break;
             }
         }
-        if (tmpLength > maxLength) {
-            maxOffset = (u16)(nextp - searchp);
-            maxLength = tmpLength;
-            if (tmpLength == 18) {
+        if (run > best) {
+            best = run;
+            bestDistance = pos - candidate;
+            if (run == MAX_RUN) {
                 break;
             }
         }
-        searchp++;
+        candidate++;
     }
-search_end:
-    if (maxLength < 3) {
+done:
+    if (best < MIN_RUN) {
         return 0;
     }
-    *offset = maxOffset;
-    return maxLength;
+    *outDistance = bestDistance;
+    return best;
 }

@@ -3,6 +3,10 @@
  * One file because the page state is defined here, with an initialiser: mwcc
  * 2.0 then reads its fields through .bss+0 and forms its address through the
  * symbol, which is where the two pool words for one address come from. */
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <nnsys/g2d.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct {
@@ -37,7 +41,6 @@ extern Stats data_02105f4c;
 extern const signed char data_ov008_021b26dc[];
 extern char data_ov008_021b26f0[];
 
-extern int OS_SPrintf(signed char *buffer, const signed char *format, ...);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_Invoke(void *p);
 extern void *func_02005dac(int, int);
@@ -51,10 +54,7 @@ extern u32 func_0202b6b4(int id);
 extern int func_0202bb20(int a);
 extern void *func_0202be4c(int);
 extern int func_02037208(int, int, int, int);
-extern int NNS_G2dTickCellAnimation(void *, int);
 extern void func_0208e2f4(volatile u16 *reg, int mask, int value);
-extern void func_020944a4(int, int, int);
-extern void func_02094504(int value, void *dest, u32 size);
 extern int func_ov008_021aa540(int idx);
 extern int func_ov008_021aa578(int, int, int, int);
 extern void func_ov008_021ab484(int, int, int, int, int, int, int, int);
@@ -150,7 +150,7 @@ void func_ov008_021afca4(int a0, int a1, int index) {
         }
         sprite.attr = 0x80002000 | (unsigned char)y | (((x + 3) & 0x1ff) << 16);
         sprite.tile = ((pos << 3) + 0x2f3) | 0x1400;
-        func_020944a4((int)&sprite, (int)func_02005dac(2, 0), 8);
+        MIi_CpuCopy16((int)&sprite, (int)func_02005dac(2, 0), 8);
         kind = (int)func_0202b6b4(card);
         if (kind > 0) {
             switch (kind) {
@@ -195,10 +195,10 @@ void func_ov008_021afec8(void) {
         top = y - 0x14;
         sprite.attr = 0x80262000 | (unsigned char)top;
         sprite.tile = (tile + 0x2ab) | 0x400;
-        func_020944a4((int)&sprite, (int)func_02005dac(2, 0), 8);
+        MIi_CpuCopy16((int)&sprite, (int)func_02005dac(2, 0), 8);
         sprite.tile = (tile + 0x2b3) | 0x400;
         sprite.attr = 0x80266000 | (unsigned char)(y + 0xc);
-        func_020944a4((int)&sprite, (int)func_02005dac(2, 0), 8);
+        MIi_CpuCopy16((int)&sprite, (int)func_02005dac(2, 0), 8);
         if (func_02006194() && data_ov008_021b2de4.timer == 0 && data_ov008_021b2de4.busy == 0) {
             if (func_ov008_021aa578(0x26, top, 0x3a, y + 0x14)) {
                 int old2 = data_ov008_021b2de4.selected;
@@ -237,7 +237,7 @@ int func_ov008_021b01d8(void) {
     int i, slot;
     unsigned int amount, layers;
 
-    func_02094504(0, &data_ov008_021b2de4, sizeof(State));
+    MIi_CpuClearFast(0, &data_ov008_021b2de4, sizeof(State));
     layers = (*(volatile unsigned int *)0x04001000 & 0x1f00) >> 8;
     layers &= ~8u;
     layers |= 2;

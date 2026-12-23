@@ -1,6 +1,6 @@
 #include <nitro/types.h>
+#include <nitro/os_format.h>
 
-extern s32 OS_SPrintf(s8 *buffer, const s8 *format, ...);
 extern int func_02006b10(void *arg);
 extern const u16 data_ov000_021b57fc[][16];
 extern const char *data_ov000_021be6dc[];

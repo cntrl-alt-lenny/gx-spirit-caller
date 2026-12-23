@@ -1,4 +1,5 @@
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned active : 1;
     unsigned enabled : 1;

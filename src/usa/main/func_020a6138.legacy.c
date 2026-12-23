@@ -1,20 +1,20 @@
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
+#include <nitro/os_irq.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { int field_0; int field_4; } A1_t;
 struct s_020a5f10 { int f0; int f4; };
-extern unsigned int func_02090574(unsigned int value);
 extern void func_020a5d9c(void *a0, A1_t *a1);
-extern void func_020a5d74(int a0, int *a1);
-extern int func_020a5e1c(struct s_020a5f10 *self);
-extern void func_020a5e50(int *out);
+extern void CTRDGi_UnlockByProcessor(int a0, int *a1);
+extern int CTRDGi_RestoreAccessCycle(struct s_020a5f10 *self);
+extern void CTRDGi_ChangeLatestAccessCycle(int *out);
 extern int func_020a5f8c(void);
 extern void func_020a5d10(int arg);
-extern void func_020927e4(void *, int);
-extern void func_020927b0(void);
-extern void func_02093ec4(int, const void *, void *, int);
+extern void DC_FlushAll(void);
 /* Assembly thunks consume the argument registers shown at their call sites. */
-extern void Copy32(const void *, void *, int);
 extern void WaitByLoop(int);
 extern int data_021a985c;
 extern u16 data_021a9858[];
@@ -33,18 +33,18 @@ void func_020a6138(void) {
  if (data_021a985c != 0) return;
  data_021a985c = 1;
  if ((*(volatile u16 *)0x04000300 & 1) == 0) return;
- old = func_02090574(0x40000);
+ old = OS_SetIrqMask(0x40000);
  ime = *(volatile u16 *)0x04000208;
  *(volatile u16 *)0x04000208 = 1;
  func_020a5d9c((void *)data_021a9858[1], &irq);
  bit = (*(volatile u16 *)0x04000204 & 0x8000) >> 15;
- func_020a5e50((int *)&saved);
+ CTRDGi_ChangeLatestAccessCycle((int *)&saved);
  *(volatile u16 *)0x04000204 &= ~0x8000;
- func_020927e4((void *)((int)&data_021a9880 + 0x80), 0x40);
- func_02093ec4(1, (void *)0x08000080, (u8 *)&data_021a9880 + 0x80, 0x40);
+ DC_InvalidateRange((void *)((int)&data_021a9880 + 0x80), 0x40);
+ MI_DmaCopy16(1, (void *)0x08000080, (u8 *)&data_021a9880 + 0x80, 0x40);
  *(volatile u16 *)0x04000204 = (*(volatile u16 *)0x04000204 & ~0x8000) | (bit << 15);
- func_020a5e1c(&saved);
- func_020a5d74(data_021a9858[1], (int *)&irq);
+ CTRDGi_RestoreAccessCycle(&saved);
+ CTRDGi_UnlockByProcessor(data_021a9858[1], (int *)&irq);
  if (*(u8 *)0x027fff9b != 0 || *(u8 *)0x027fff9a == 0) {
   RomInfo *rom = &data_021a9880;
   Shared *shared = (Shared *)0x027ffc30;
@@ -56,12 +56,12 @@ void func_020a6138(void) {
   *(u8 *)0x027fff9a = 1;
  }
  Copy32((const void *)0xffff0020, data_021a9884, 0x9c);
- func_020927b0();
+ DC_FlushAll();
  func_020a5d10((((u32)&data_021a9880 - 0x02000000) >> 5 << 6) | 1);
  while(data_021a9858[0] != 1) WaitByLoop(1);
  *(volatile u16 *)0x04000208;
  *(volatile u16 *)0x04000208 = ime;
- func_02090574(old);
+ OS_SetIrqMask(old);
 }
 
 

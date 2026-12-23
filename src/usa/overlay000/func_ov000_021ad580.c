@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct {
@@ -36,14 +39,12 @@ extern char data_020b4654[];
 extern void Task_InvokeLocked(void *p);
 extern int func_0201d428(Obj *o);
 extern int func_0201d460(int sel);
-extern void func_02094410(unsigned value, int dest, unsigned size);
 extern void *func_02006bf0(void *p, int a, int b);
 extern int func_0201e564(Obj *o);
 extern void func_0201e78c(void);
 extern void func_0201ef3c(int *, int *, int *, int, int, int, Req *, int, int, Out *);
-extern void func_0208fe34(void *a, int b, u32 n);
-extern void func_ov000_021b3228_unk(void *,int,int,int,int,int,int,int,int,int);
-extern void func_ov000_021b330c_unk(void *,Vec);
+extern void func_ov000_021b3228(void *,int,int,int,int,int,int,int,int,int);
+extern void func_ov000_021b330c(void *,Vec);
 extern void func_ov000_021ac398(State *p, unsigned x, unsigned y, unsigned a, unsigned b);
 extern void func_ov000_021ac450(void *p, int v);
 extern void func_ov000_021ac428(int *p, int a1, int a2);
@@ -56,7 +57,7 @@ void func_ov000_021ad580(unsigned arg) {
     void *object;
     *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & 0x43) | 0x700;
     *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x600;
-    func_02094410(0,func_0201d460(2),0x800);
+    MIi_CpuClearFast(0,func_0201d460(2),0x800);
     *(volatile u32 *)0x04000018 = 0;
     *(volatile u32 *)0x0400001c = 0;
     func_0201d428(&o);
@@ -72,9 +73,9 @@ void func_ov000_021ad580(unsigned arg) {
     Task_InvokeLocked(o.resource);
     data_ov000_021c74ac.index=arg;
     object=data_ov000_021c755c;
-    func_ov000_021b3228_unk(object,0x20,2,0x1d400,1,0,0x10,0xe,0xa,5);
-    func_ov000_021b330c_unk(object,data_ov000_021b555c);
-    func_0208fe34(data_020b4654,0x1c0,0x20);
+    func_ov000_021b3228(object,0x20,2,0x1d400,1,0,0x10,0xe,0xa,5);
+    func_ov000_021b330c(object,data_ov000_021b555c);
+    GX_LoadOBJPltt(data_020b4654,0x1c0,0x20);
     req=data_ov000_021b5598;
     func_0201e78c();
     func_0201ef3c(data_ov000_021c74e4,data_ov000_021c74e8,data_ov000_021c752c,0x1dc00,0x1e0,1,&req,0,0x20,data_ov000_021c74ac.out);

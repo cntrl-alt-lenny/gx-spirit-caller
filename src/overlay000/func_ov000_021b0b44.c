@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -40,11 +44,8 @@ extern State data_ov000_021c75c4;
 extern char data_ov000_021c7a40[];
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
-extern int func_0208e0a0(void);
 extern void func_0208f2a8(void);
-extern void func_0208f2f4(void *a, int b, int n);
 extern void func_0208f368(void);
-extern void func_02094504(int value, int dest, int size);
 extern void func_ov000_021ae2cc(int n);
 
 void func_ov000_021b0b44(void) {
@@ -54,7 +55,7 @@ void func_ov000_021b0b44(void) {
 
     if (data_ov000_021c758c.active && t->upload) {
         func_0208f368();
-        func_0208f2f4(data_ov000_021c7a40, 0x4000, 0x200);
+        GXS_LoadBGExtPltt(data_ov000_021c7a40, 0x4000, 0x200);
         func_0208f2a8();
         t->upload = 0;
     }
@@ -91,7 +92,7 @@ void func_ov000_021b0b44(void) {
         part.enabled = 1;
         part.palette = s->alternate ? 2 : -1;
         part.flags |= 0x8000;
-        func_02094504(0, func_0208e0a0(), 0x100);
+        MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x100);
         func_0201e5b8(&part);
         s->previous = s->current;
         s->alternate = 0;

@@ -1,22 +1,22 @@
-/* func_0207fc20: guarded follow-up call. If func_0207e828(p)
+/* func_0207fc20: guarded follow-up call. If NNS_G2dSetAnimCtrlCurrentFrame(p)
  * returns 0, return that value (predicated `ldmeqia`). Else
- * call func_0207fcbc(p).
+ * call ApplyCurrentAnimResult_(p).
  *
  *     stmdb sp!, {r4, lr}
  *     mov   r4, r0
- *     bl    func_0207e828
+ *     bl    NNS_G2dSetAnimCtrlCurrentFrame
  *     cmp   r0, #0x0
  *     ldmeqia sp!, {r4, pc}
  *     mov   r0, r4
- *     bl    func_0207fcbc
+ *     bl    ApplyCurrentAnimResult_
  *     ldmia sp!, {r4, pc}
  */
 
-extern int func_0207e828(void *p);
-extern int func_0207fcbc(void *p);
+extern int NNS_G2dSetAnimCtrlCurrentFrame(void *p);
+extern int ApplyCurrentAnimResult_(void *p);
 
 int func_0207fc20(void *p, int unused1) {
-    int r = func_0207e828(p);
+    int r = NNS_G2dSetAnimCtrlCurrentFrame(p);
     if (r == 0) return r;
-    return func_0207fcbc(p);
+    return ApplyCurrentAnimResult_(p);
 }

@@ -11,17 +11,17 @@ typedef struct {
     char pad2[6];
     unsigned short flags;
 } Flags;
-extern Data data_ov017_021b8794;
+extern Data gOv017_Player;
 extern Flags data_ov017_021b8894;
 
-int func_ov017_021b6510(int *arg) {
+int Ov017_RestoreChoice(int *arg) {
     switch (arg[1]) {
     case 0:
-        data_ov017_021b8794.paletteA = arg[0x18];
+        gOv017_Player.paletteA = arg[0x18];
         data_ov017_021b8894.flags = 4;
         break;
     case 1:
-        data_ov017_021b8794.paletteB = arg[0x18];
+        gOv017_Player.paletteB = arg[0x18];
         data_ov017_021b8894.flags = 8;
         break;
     case 2:
@@ -29,7 +29,7 @@ int func_ov017_021b6510(int *arg) {
         data_ov017_021b8894.flags = 0x10;
         break;
     case 3:
-        data_ov017_021b8794.value = arg[0x18];
+        gOv017_Player.value = arg[0x18];
         data_ov017_021b8894.flags = 0x40;
         break;
     }

@@ -1,6 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 typedef struct Card {
     u16 id;
     u16 side:1; u16 slot:5; u16 kind:6; u16 pad2:4;
@@ -9,8 +8,7 @@ typedef struct Card {
     u16 effect;
     u16 owner:1; u16 unused:15;
 } Card;
-typedef struct { u32 lo:13; u32 b:1; u32 mid:8; u32 a:8; u32 hi:2; char pad[16]; } Slot;
-extern char data_ov002_022cf08c[];
+
 extern int func_ov002_021b3538(int player, int idx);
 extern int func_ov002_021c1c48(int a, int b, int c);
 /* The original caller tests r0; the existing void definition loses this return. */
@@ -25,10 +23,10 @@ extern int func_ov002_02219e8c(Card *self, int arg1);
 int func_ov002_022142a4(Card *self, int arg1) {
     int player, idx;
     int pair;
-    Slot *slot;
+    Ov002Slot *slot;
     if (self->kind == 2) {
-        slot = (Slot *)(data_ov002_022cf08c + (self->side & 1) * 0x868 + 0x30);
-        if (self->value != slot[self->slot].a * 2 + slot[self->slot].b) return 0;
+        slot = data_ov002_022cf08c.players[self->side & 1].slots;
+        if (self->value != slot[self->slot].card.index * 2 + slot[self->slot].card.player) return 0;
         func_ov002_021e2a4c();
         pair = func_ov002_021b3538(self->side, self->slot);
         player = (u8)pair;
@@ -45,5 +43,3 @@ int func_ov002_022142a4(Card *self, int arg1) {
     }
     return func_ov002_02219e8c(self, arg1);
 }
-
-

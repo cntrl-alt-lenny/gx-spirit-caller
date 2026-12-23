@@ -1,3 +1,6 @@
+#include <nitro/fs.h>
+#include <nitro/os_cache.h>
+
 typedef struct {
     int unused;
     int frame;
@@ -17,12 +20,8 @@ extern char data_020c6a4c[];
 extern char data_0219a948[];
 
 extern unsigned short func_0202b0b4(int id);
-extern void func_02098388(void *obj);
 extern int func_0202b12c(void *obj, void *a1);
-extern int func_02097ea4(void *obj, int val, int mode);
-extern int func_02092904(void *a, int b);
 extern int func_02038ad4(void *a, void *b, int c);
-extern int func_02097ff0(void *obj);
 
 void *func_0202b294(int cardId) {
     char localbuf[0x48];
@@ -31,12 +30,12 @@ void *func_0202b294(int cardId) {
     int start = rec->frame;
     int duration = rec[1].frame - start;
 
-    func_02098388(localbuf);
+    FS_InitFile(localbuf);
     func_0202b12c(localbuf, data_020c6a4c);
-    func_02097ea4(localbuf, start, 0);
-    func_02092904(data_0219a948, 0x400);
+    FS_SeekFile(localbuf, start, 0);
+    DC_FlushRange(data_0219a948, 0x400);
     func_02038ad4(localbuf, data_0219a948, duration);
-    func_02097ff0(localbuf);
+    FS_CloseFile(localbuf);
 
     return data_0219a948;
 }

@@ -1,3 +1,6 @@
+#include <nitro/dwc_friend.h>
+#include <runtime/string_compare.h>
+
 typedef unsigned char u8;
 typedef struct { int words[3]; } Entry;
 typedef struct { char pad[0x14]; int count; Entry *entries; } State;
@@ -6,13 +9,9 @@ extern State *data_0219dba0;
 extern int func_02048094(void);
 extern int func_02048984(Entry *table, int count, int key);
 extern void func_02048f38(int index);
-extern void func_02052d68(int context, void *entry, char *out);
-extern void func_02052d80(void *self, int a1);
-extern int func_02052e90(int context, void *entry);
-extern void func_02053560(void *p);
+extern void DWC_LoginIdToUserName(int context, void *entry, char *out);
+extern int DWC_GetGsProfileId(int context, void *entry);
 extern int func_020535d0(void *p);
-extern int func_020535dc(void *p);
-extern int func_020aae4c(const u8 *a, const u8 *b);
 void func_020482a0(void *obj, Request *req) {
     int i;
     int found = 0;
@@ -26,20 +25,20 @@ void func_020482a0(void *obj, Request *req) {
         offset = 0;
         do {
             if (func_020535d0((char *)data_0219dba0->entries + offset) == 1) {
-                func_02052d68(func_02048094(), (char *)data_0219dba0->entries + offset, buf);
-                if (func_020aae4c((const u8 *)buf, req->name) == 0) {
-                    func_02052d80((char *)data_0219dba0->entries + offset, req->id);
-                    func_02053560((char *)data_0219dba0->entries + offset);
+                DWC_LoginIdToUserName(func_02048094(), (char *)data_0219dba0->entries + offset, buf);
+                if (strcmp((const u8 *)buf, req->name) == 0) {
+                    DWC_SetGsProfileId((char *)data_0219dba0->entries + offset, req->id);
+                    DWCi_SetBuddyFriendData((char *)data_0219dba0->entries + offset);
                     found = 1;
                 }
             } else if (func_020535d0((char *)data_0219dba0->entries + offset) == 3 || func_020535d0((char *)data_0219dba0->entries + offset) == 2) {
-                if (func_020535dc((char *)data_0219dba0->entries + offset) == 1) {
+                if (DWC_IsBuddyFriendData((char *)data_0219dba0->entries + offset) == 1) {
                     ok = 0;
                 } else {
                     id = req->id;
-                    if (id == func_02052e90(func_02048094(), (char *)data_0219dba0->entries + offset)) {
-                        func_02052d80((char *)data_0219dba0->entries + offset, id);
-                        func_02053560((char *)data_0219dba0->entries + offset);
+                    if (id == DWC_GetGsProfileId(func_02048094(), (char *)data_0219dba0->entries + offset)) {
+                        DWC_SetGsProfileId((char *)data_0219dba0->entries + offset, id);
+                        DWCi_SetBuddyFriendData((char *)data_0219dba0->entries + offset);
                         found = 1;
                     }
                 }

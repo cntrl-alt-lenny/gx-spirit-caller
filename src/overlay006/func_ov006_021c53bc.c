@@ -5,14 +5,14 @@ typedef struct { char pad[0x44]; int action, selected, index, active, f54; Hit s
 typedef struct { char pad[0x54]; unsigned short pressed, held; } Keys;
 typedef struct { int a, scroll, max, d, pos, e, busy; } Global;
 extern Keys data_02104bac;
-extern Global data_ov005_021b1d4c;
+extern Global gOv005_ScrollBar;
 extern int data_ov006_0225deb4[];
 extern void func_02006110(int *, int *);
 extern unsigned int func_02006164(void);
 extern unsigned int func_0200617c(void);
 extern unsigned int func_02006194(void);
 extern int func_02037208(int, int, int, int);
-extern int func_ov005_021aa4d0(Global *);
+extern int Ov005_UpdateScrollBar(Global *);
 extern int func_ov006_021c5a5c(char *);
 extern int func_ov006_021c5df0(void *);
 extern int func_ov006_021c5f44(Self *);
@@ -28,7 +28,7 @@ extern int func_ov006_021c6f94(void *, int);
 
 static inline int scrollRow(Row *row, Global *g, int *changed) {
     int old = row->scroll;
-    func_ov005_021aa4d0(g);
+    Ov005_UpdateScrollBar(g);
     row->scroll = g->scroll;
     row->pos = g->pos;
     if (row->scroll != old) *changed = 1;
@@ -39,7 +39,7 @@ int func_ov006_021c53bc(Self *obj) {
     int pressed = data_02104bac.pressed, held = data_02104bac.held;
     int x, y, same;
     Hit hit;
-    Global *g = &data_ov005_021b1d4c;
+    Global *g = &gOv005_ScrollBar;
     int changed = 0;
     Row *row;
     Row previous;

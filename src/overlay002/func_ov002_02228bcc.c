@@ -1,14 +1,11 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_duel.h"
+
 struct node { u16 kind; u16 owner:1; u16 slot:5; u16 category:6; u16 mode:2; u16 rest:2; u16 unused:6; u16 number:9; u16 last:1; u16 low:8; u16 count:8; u16 arr8[5]; u16 f18; unsigned f20; };
 struct Arg;
 struct Node;
-struct Row { unsigned id:13; unsigned flag:1; unsigned pad:8; unsigned value:8; unsigned rest:2; u16 f4, f6, f8, f10; unsigned f12, f16; };
-struct Player { char pad[48]; struct Row cards[11]; char tail[1884]; };
-struct Entry { u16 id:13; u16 rest:3; u16 other; };
-extern struct Player data_ov002_022cf16c[];
+
 extern int data_ov002_022ce288[];
-extern struct Entry data_ov002_022d0250[];
+
 extern int func_0202e234(int x);
 extern int func_0202e2f8(int unused0);
 extern int func_ov002_021b947c(int);
@@ -37,17 +34,17 @@ int func_ov002_02228bcc(struct node *self) {
     int side=(u8)pair;
     int slot=(u8)((u16)pair >> 8);
     if(func_ov002_0225764c((int)self,side,slot) && func_ov002_021de678((struct Arg *)self,side,slot,0x2000)) {
-     if(!func_0202e2f8(data_ov002_022cf16c[side & 1].cards[slot].id)) {
-      int a=data_ov002_022cf16c[side & 1].cards[slot].f8;
-      int b=data_ov002_022cf16c[side & 1].cards[slot].f6;
+     if(!func_0202e2f8(data_ov002_022cf16c.players[side & 1].slots[slot].card.id)) {
+      int a=data_ov002_022cf16c.players[side & 1].slots[slot].active;
+      int b=data_ov002_022cf16c.players[side & 1].slots[slot].value;
       int c=func_ov002_021c10e8(side,slot,1);
-      int number=data_ov002_022cf16c[side & 1].cards[slot].value*2+data_ov002_022cf16c[side & 1].cards[slot].flag;
+      int number=data_ov002_022cf16c.players[side & 1].slots[slot].card.index*2+data_ov002_022cf16c.players[side & 1].slots[slot].card.player;
       totals[side]=(number << 3) + (c << 2) + (b << 1) + a;
      }
     }
    }
   }
-  if(data_ov002_022cf16c[self->owner & 1].cards[self->slot].value*2+data_ov002_022cf16c[self->owner & 1].cards[self->slot].flag == self->number) {
+  if(data_ov002_022cf16c.players[self->owner & 1].slots[self->slot].card.index*2+data_ov002_022cf16c.players[self->owner & 1].slots[self->slot].card.player == self->number) {
    int j; for(j=0;j<2;j++) func_ov002_021d59cc(self->owner,self->slot,self->kind,3,(u16)totals[j]);
   }
   func_ov002_021e2c5c();
@@ -80,8 +77,8 @@ int func_ov002_02228bcc(struct node *self) {
     int packed=(u16)(self->f20 >> ((1-side)*16));
     int number=packed>>3;
     int flag=(packed>>2)&1;
-    if(!func_0202e234(data_ov002_022d0250[number].id)) func_ov002_021de480(side,self->arr8[side],0,self->kind);
-    else if(side!=flag) { int index=self->arr8[side]; func_ov002_021e2d94(side,index,0,!(data_ov002_022cf16c[side&1].cards[index].f16&1)); }
+    if(!func_0202e234(data_ov002_022cf16c.records[number].id)) func_ov002_021de480(side,self->arr8[side],0,self->kind);
+    else if(side!=flag) { int index=self->arr8[side]; func_ov002_021e2d94(side,index,0,!(data_ov002_022cf16c.players[side&1].slots[index].flags&1)); }
    }
   }
   return 0;

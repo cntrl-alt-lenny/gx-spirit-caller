@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
 
 struct S {
     u16 f0;
@@ -11,19 +11,7 @@ struct State {
     int state;
 };
 
-struct Count {
-    int count;
-    char pad[0x864];
-};
-
-struct Player {
-    char pad0[0x120];
-    int list[(0x868 - 0x120) / 4];
-};
-
 extern struct State data_ov002_022ce288;
-extern struct Count data_ov002_022cf178[];
-extern struct Player data_ov002_022cf16c[];
 
 extern void func_ov002_021e2b3c(int unused0);
 extern int func_ov002_02257704(void *self);
@@ -39,8 +27,8 @@ int func_ov002_0222742c(struct S *self) {
         return 0x7f;
     case 0x7f: {
         int player = 1 - self->bit0;
-        if (data_ov002_022cf178[player & 1].count != 0) {
-            func_ov002_021d7c1c(player, data_ov002_022cf16c[player & 1].list, 0);
+        if (data_ov002_022cf16c.players[player & 1].handCount != 0) {
+            func_ov002_021d7c1c(player, data_ov002_022cf16c.players[player & 1].hand, 0);
             return 0x7f;
         }
         func_ov002_021e2c5c(player);

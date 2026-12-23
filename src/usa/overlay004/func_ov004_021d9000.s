@@ -6,7 +6,7 @@
         .extern func_02005d90
         .extern func_020060f4
         .extern func_02006190
-        .extern func_020943b0
+        .extern MIi_CpuCopy16
         .global func_ov004_021d9000
         .arm
 func_ov004_021d9000:
@@ -64,7 +64,7 @@ func_ov004_021d9000:
     mov r1, r0
     add r0, sp, #0x0
     mov r2, #0x6
-    bl func_020943b0
+    bl MIi_CpuCopy16
     b .L_588
 .L_470:
     cmp r1, #0x4
@@ -136,7 +136,7 @@ func_ov004_021d9000:
     mov r1, r0
     add r0, sp, #0x0
     mov r2, #0x6
-    bl func_020943b0
+    bl MIi_CpuCopy16
     add r5, r5, #0x1
     rsb r6, r6, #0x1
     add r7, r7, #0x800

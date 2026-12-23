@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct { unsigned short top, selected; char pad[0xa4]; unsigned short count, timer; int active, cursor, complete; } State;
 typedef struct { char pad[0x634]; int flags; } Context;
 typedef struct { char pad[0x38]; int value; } Global;
@@ -6,7 +8,6 @@ extern State data_ov008_021b2cc4;
 extern Context data_ov008_021b2660;
 extern Global data_02103fcc;
 extern Node *func_02005d90(int which, int slot_i);
-extern void func_020943b0(int unused0, int unused1, int unused2);
 extern void func_ov008_021ab3a4(int x, int y, int row, int col, int cell, int scale, int priority, int mode);
 extern void func_ov008_021abbfc(void);
 extern void func_ov008_021abfd8(int a0, int a1, int a2);
@@ -32,7 +33,7 @@ void func_ov008_021b08f0(void) {
   if (tile == 3) tile = 2;
   sprite.attr = 0x80e320a4;
   sprite.tile = (tile * 8 + 0x293) | 0x3000;
-  func_020943b0((int)&sprite, (int)func_02005d90(2,0), 8);
+  MIi_CpuCopy16((int)&sprite, (int)func_02005d90(2,0), 8);
  }
  if (func_ov008_021b2288())
   func_ov008_021ab3a4(0xe3,0,0,0,(data_ov008_021b2660.flags & 0x400) ? 0x18 : 0x17,2,0x400,0);

@@ -1,12 +1,11 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct { u16 player:1; u16 kind:5; u16 index:8; u16 b14:1; u16 b15:1; } Loc;
 typedef struct { u16 player:1; u16 kind:5; u16 index:10; } Input;
 typedef struct Rec { u32 id:13; u32 flag13:1; u32 b14:1; u32 mode:2; u32 b17:1; u32 b18:1; u32 b19:1; u32 b20:1; u32 b21:1; u32 hi:8; u32 top:2; } Card;
 typedef struct { u16 a; Input src,dst; u16 flags; char pad[0x804]; int active,state; int unused; Card card; } State;
-typedef struct { int value; char pad[0x864]; } Player;
 extern State data_ov002_022ce870;
-extern Player data_ov002_022cf098[],data_ov002_022cf09c[],data_ov002_022cf0a0[],data_ov002_022cf0a4[],data_ov002_022cf0a8[],data_ov002_022cf1a8[];
+
 extern Card data_ov002_022cf088;
 extern int data_ov002_022cd65c[];
 extern unsigned int func_0202b854(int id);
@@ -59,7 +58,7 @@ void func_ov002_021cba94(void) {
         card->mode = mode;
         if (dk == 14 && !func_0202e2a4(card->id)) {
             if (kind < 5 && !(flags & 8) && func_0202e1e0(card->id)) {
-                if (player == dp) data_ov002_022cf1a8[player & 1].value |= 0x2000000;
+                if (player == dp) data_ov002_022cf08c.players[player & 1].slots[11].flags |= 0x2000000;
                 if ((int)func_0202b854(card->id) >= 8) func_ov002_021b1e40(player,11,1,0x165a,0);
                 func_ov002_021c2854(0,0x14bf,1 << (card->flag13 << 3));
                 func_ov002_021c2854(1,0x14bf,1 << (card->flag13 << 3));
@@ -83,11 +82,11 @@ void func_ov002_021cba94(void) {
             if (kind <= 4 && (dk == 11 || dk == 13)) func_ov002_021b0b24(0x2a,1);
         }
         switch (dk) {
-        case 13: if (di > 0) di = data_ov002_022cf09c[dp & 1].value; break;
-        case 12: if (di > 0) di = data_ov002_022cf0a4[dp & 1].value; break;
-        case 14: if (di > 0) di = data_ov002_022cf0a0[dp & 1].value; break;
-        case 15: if (di > 0) di = data_ov002_022cf0a8[dp & 1].value; break;
-        case 11: di = data_ov002_022cf098[dp & 1].value; func_ov002_021c9a4c(dp,2,1); break;
+        case 13: if (di > 0) di = data_ov002_022cf08c.players[dp & 1].deckCount; break;
+        case 12: if (di > 0) di = data_ov002_022cf08c.players[dp & 1].extraCount; break;
+        case 14: if (di > 0) di = data_ov002_022cf08c.players[dp & 1].graveCount; break;
+        case 15: if (di > 0) di = data_ov002_022cf08c.players[dp & 1].removedCount; break;
+        case 11: di = data_ov002_022cf08c.players[dp & 1].handCount; func_ov002_021c9a4c(dp,2,1); break;
         }
         from.player = (u16)player;
         from.kind = (u16)kind;

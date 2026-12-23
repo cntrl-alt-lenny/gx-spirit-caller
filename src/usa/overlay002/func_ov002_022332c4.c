@@ -1,11 +1,10 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct node { u16 id; u16 side:1; u16 rest:15; u16 pad[4]; u16 result; };
 struct Node;
-struct Player { char pad[0x120]; unsigned cards[466]; };
 extern struct { char pad[0x5a8]; int mode; } data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
-extern struct Player data_ov002_022cf08c[];
-extern struct { char pad[0xd78]; int index; } data_ov002_022d008c;
+
 extern int func_ov002_0223de48(struct Node *, int, int *);
 extern u16 func_ov002_0223dda4(struct node *, int);
 extern int func_ov002_02257564(int, int, int);
@@ -40,9 +39,8 @@ int func_ov002_022332c4(struct node *self) {
   return 0x7e;
  case 0x7e:
   if (!func_ov002_0225930c()) return 0x7f;
-  func_ov002_0227acc8(self->side,&data_ov002_022cf08c[self->side & 1].cards[data_ov002_022d008c.index],1,self->id << 16);
+  func_ov002_0227acc8(self->side,&data_ov002_022cf08c.players[self->side & 1].hand[data_ov002_022cf08c.selectedIndex],1,self->id << 16);
   return 0;
  }
  return 0;
 }
-

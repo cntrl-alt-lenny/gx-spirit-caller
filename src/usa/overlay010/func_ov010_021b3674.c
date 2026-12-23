@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 struct Entry { int a,b; };
 struct S {
  char pad0[0x2c]; void *cell; char pad30[0x24];
@@ -7,13 +9,11 @@ struct S {
 extern void func_020060f4(int *out_a, int *out_b);
 extern unsigned int func_02006178(void);
 extern int func_020371b8(int a0,int r1,int r2,int r3);
-extern int func_0207eb40(void *p);
 /* This caller passes dt in r1 in addition to the C definition's p. */
-extern int NNS_G2dTickCellAnimation(void *p, int dt);
 extern int NNS_G2dMakeCellToOams(void *out, unsigned short count, void *cell, void *matrix, int *pos, int a, int b);
 extern void func_ov010_021b3914(void *p,int v);
 int func_ov010_021b3674(struct S *p,int dt,void *anim,struct Entry **out) {
- int count = func_0207eb40(anim);
+ int count = NNS_G2dGetOamManagerOamCapacity(anim);
  int timer = p->timer;
  int offset;
  int old = p->index;

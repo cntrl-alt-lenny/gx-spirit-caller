@@ -1,7 +1,7 @@
-extern char data_020b59c4[];
+extern unsigned char data_020b5940[];
 extern int func_02009788(int n);
 extern int PlayerTitle_Unlock(int n);
-extern int func_02019584(int a0, int a1);
+extern int Duelist_GetRecord(int a0, int a1);
 
 int func_0201c444(void) {
     unsigned char buf[13];
@@ -15,7 +15,7 @@ int func_0201c444(void) {
     {
         unsigned int n = 6;
         unsigned char *dst = buf;
-        unsigned char *src = (unsigned char *)(data_020b59c4 + 0x54);
+        unsigned char *src = data_020b5940;
         do {
             dst[0] = src[0];
             dst[1] = src[1];
@@ -32,9 +32,9 @@ int func_0201c444(void) {
         unsigned char *p = buf;
         for (j = 0; j < 13; j++, p++) {
             byte = *p;
-            int a = func_02019584(byte, 2);
-            int b = func_02019584(byte, kind0);
-            int c = func_02019584(byte, 1);
+            int a = Duelist_GetRecord(byte, 2);
+            int b = Duelist_GetRecord(byte, kind0);
+            int c = Duelist_GetRecord(byte, 1);
             int sum = a + (b + c);
             if (sum == 0) {
                 return sum;

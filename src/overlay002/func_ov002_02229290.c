@@ -1,13 +1,10 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Self { u16 f0; u16 b0:1; u16 rest:15; };
 typedef struct { char pad0[2]; unsigned short bit0:1; unsigned short pad1:15; } S021ef92c;
 struct State { char pad[0x5a8]; int state; int index; };
-struct Command { char pad[0xd44]; int ready; char pad2[0x28]; int a; int b; int c; };
-struct Row { char pad[12]; unsigned int count; char rest[0x858]; };
 extern struct State data_ov002_022ce288;
-extern struct Command data_ov002_022d016c;
-extern struct Row data_ov002_022cf16c[];
-extern unsigned int data_ov002_022cf178[];
+
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021ae484(int x);
@@ -32,10 +29,10 @@ int func_ov002_02229290(struct Self *self) {
     case 0x80:
         if (func_ov002_021ca2b8(self->b0) == 0) return 0;
         if (func_ov002_022577dc(self) == 0) return 0;
-        count = *(unsigned int *)((char *)data_ov002_022cf178 + (self->b0 & 1) * 0x868);
+        count = data_ov002_022cf16c.players[self->b0 & 1].handCount;
         for (i = 0; i < count; i++) {
             if (func_ov002_0225368c(self->b0,self->f0,i) != 0) return 0x7f;
-            count = data_ov002_022cf16c[self->b0 & 1].count;
+            count = data_ov002_022cf16c.players[self->b0 & 1].handCount;
         }
         return 0;
     case 0x7f:
@@ -44,7 +41,7 @@ int func_ov002_02229290(struct Self *self) {
         return 0x7e;
     case 0x7e:
         if (func_ov002_022593f4() == 0) return 0x7f;
-        func_ov002_021debe0((int)self,data_ov002_022d016c.a,data_ov002_022d016c.b + data_ov002_022d016c.c);
+        func_ov002_021debe0((int)self,data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
         return 0x7d;
     case 0x7d:
         if (data_ov002_022cd744[self->b0] == 1) {
@@ -56,26 +53,24 @@ int func_ov002_02229290(struct Self *self) {
         return 0x7c;
     case 0x7c:
         if (func_ov002_022593f4() == 0) return 0x7d;
-        data_ov002_022ce288.index = data_ov002_022d016c.c;
+        data_ov002_022ce288.index = data_ov002_022cf16c.selectedIndex;
         return 0x7b;
     case 0x7b:
-        func_ov002_0227adb8(self->b0,(char *)&data_ov002_022cf16c[self->b0 & 1] + 0x120 + data_ov002_022ce288.index * 4,1,self->f0 << 16);
+        func_ov002_0227adb8(self->b0,&data_ov002_022cf16c.players[self->b0 & 1].hand[data_ov002_022ce288.index],1,self->f0 << 16);
         return 0x7a;
     case 0x7a:
         if (func_ov002_02257878(self,func_ov002_021e961c) == 0) return 0;
-        if (data_ov002_022cd744[self->b0] == 1) data_ov002_022d016c.ready = 1;
+        if (data_ov002_022cd744[self->b0] == 1) data_ov002_022cf16c.dialogResult = 1;
         else func_ov002_021ae484(0x68);
         return 0x79;
     case 0x79:
-        if (data_ov002_022d016c.ready == 0) return 0;
+        if (data_ov002_022cf16c.dialogResult == 0) return 0;
         func_ov002_022593a8(self->b0,self->f0,(int)func_ov002_021e961c);
         return 0x78;
     case 0x78:
         if (func_ov002_022593f4() == 0) return 0x7a;
-        func_ov002_021de4b0((int)self,data_ov002_022d016c.a,data_ov002_022d016c.b + data_ov002_022d016c.c);
+        func_ov002_021de4b0((int)self,data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
         return 0;
     default: return 0;
     }
 }
-
-

@@ -1,4 +1,6 @@
 #include "runtime/intrinsics.h"
+#include <runtime/string.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -12,7 +14,6 @@ extern int func_02065ca4(int a);
 extern u32 func_02065cd8(void);
 extern int func_02065d4c(int sock, unsigned int addr, int port, void *buf, int len);
 extern int func_020aace8(const char *s);
-extern char *func_020aad04(char *dst, const char *src);
 void func_02065a58(Context *p) {
     u8 buffer[88];
     int len, sock;
@@ -36,7 +37,7 @@ void func_02065a58(Context *p) {
     buffer[18] = addr;
     buffer[19] = 0;
     buffer[20] = 0;
-    func_020aad04((char *)&buffer[21], data_0219e354);
+    strcpy((char *)&buffer[21], data_0219e354);
     len = func_020aace8(data_0219e354) + 22;
     if (b->flag && p->f14 == 0) {
         b->kind = 0;

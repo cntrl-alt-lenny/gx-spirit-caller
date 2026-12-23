@@ -1,42 +1,30 @@
+#include "game/ov002_duel.h"
 #include "ov002_core.h"
-
-typedef unsigned char u8;
-
-struct Rec0650 {
-    u16 f0;
-    unsigned short kind : 4;
-    unsigned short _pad2 : 12;
-    u16 f4;
-    u16 next;
-};
-
-extern char data_ov002_022cf1a6[];
-extern struct Rec0650 data_ov002_022d0650[];
 
 int func_ov002_021b34f4(int row_sel, int col_idx, int lo_want, int hi_want)
 {
-    struct Ov002Slot *slot;
+    Ov002CardWord *slot;
     unsigned int field;
     u16 idx;
-    char *row;
+    Ov002Slot *row;
 
-    row = (char *)data_ov002_022cf16c + (row_sel & 1) * 0x868 + 0x30;
-    slot = (struct Ov002Slot *)(row + col_idx * 20);
+    row = data_ov002_022cf16c.players[row_sel & 1].slots;
+    slot = &row[col_idx].card;
     if (slot->id == 0)
         return 0;
 
-    idx = *(u16 *)((char *)data_ov002_022cf1a6 + (row_sel & 1) * 0x868 + col_idx * 20);
+    idx = data_ov002_022cf16c.players[row_sel & 1].slots[col_idx].chain;
     if (idx == 0)
         goto not_found;
 
     do {
-        struct Rec0650 *rec = &data_ov002_022d0650[idx];
+        Ov002Node *rec = &data_ov002_022cf16c.nodes[idx];
         u16 next;
 
         field = rec->kind;
         next = rec->next;
         if (field >= 6) {
-            u16 f0 = rec->f0;
+            u16 f0 = rec->pair;
             u8 lo_byte = f0;
             u8 hi_byte = f0 >> 8;
             if (lo_byte == lo_want && hi_byte == hi_want)

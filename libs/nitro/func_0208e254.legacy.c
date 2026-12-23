@@ -1,28 +1,25 @@
-/* func_0208e254: ported from pokediamond arm9/lib/NitroSDK/src/GX_g2.c::G2x_ChangeBlendBrightness_
- * brief 069 wave 1 — cross-project byte-identical port.
- * Renamed symbols: (none)
- */
-
 #include <nitro/types.h>
 
+/* Bits 6 and 7 of the blend control register choose the effect; the brightness is two registers
+ * on. */
+#define EFFECT_MASK 0xc0
+#define EFFECT_BRIGHTER 0x80
+#define EFFECT_DARKER 0xc0
 
+/* Sets the brightness, negative for darker. The effect changes only from brighter to darker or
+ * back; any other effect that is set stays. */
+void func_0208e254(u16 *reg, s32 brightness) {
+    u16 control = *reg;
 
-void func_0208e254(u16 *ptr, fx32 brightness){
-    u32 temp = *ptr;
-    if (brightness < 0)
-    {
-        if ((temp & 0xC0) == 0x80)
-        {
-            ptr[0] = (u16)((temp & ~0xC0) | 0xC0);
+    if (brightness < 0) {
+        if ((control & EFFECT_MASK) == EFFECT_BRIGHTER) {
+            *reg = (control & ~EFFECT_MASK) | EFFECT_DARKER;
         }
-        ptr[2] = (u16)(-brightness);
-    }
-    else
-    {
-        if ((temp & 0xC0) == 0xC0)
-        {
-            ptr[0] = (u16)((temp & ~0xC0) | 0x80);
+        reg[2] = -brightness;
+    } else {
+        if ((control & EFFECT_MASK) == EFFECT_DARKER) {
+            *reg = (control & ~EFFECT_MASK) | EFFECT_BRIGHTER;
         }
-        ptr[2] = (u16)brightness;
+        reg[2] = brightness;
     }
 }

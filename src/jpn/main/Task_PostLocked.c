@@ -9,6 +9,9 @@
  * free r4 for reuse.
  */
 
+#include <nitro/os_irq.h>
+#include <nnsys/fnd_heap.h>
+
 typedef struct {
     char _pad_00[0x18];
     int  counter;
@@ -16,10 +19,7 @@ typedef struct {
 } manager_t;
 
 extern manager_t data_02104e3c;
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int saved);
 extern void func_0207d284(void *ctx, unsigned short arg);
-extern int  func_0207d3ac(void *ctx, void *arg0, int arg1);
 extern void func_020067dc(void);
 
 int Task_PostLocked(void *arg0, int arg1, int arg2) {
@@ -27,7 +27,7 @@ int Task_PostLocked(void *arg0, int arg1, int arg2) {
     int result;
 
     func_0207d284(data_02104e3c.handler_ctx, (unsigned short)arg2);
-    result = func_0207d3ac(data_02104e3c.handler_ctx, arg0, arg1);
+    result = NNS_FndAllocFromExpHeapEx(data_02104e3c.handler_ctx, arg0, arg1);
     OS_RestoreIrq(saved);
 
     data_02104e3c.counter++;

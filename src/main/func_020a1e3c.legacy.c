@@ -16,8 +16,7 @@
  * note.
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
 
 typedef struct {
     char _pad[0x14e4];

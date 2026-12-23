@@ -16,7 +16,7 @@ void func_ov004_021ef12c(void) {
         if (data_ov004_0229395c->digits[data_ov004_0229395c->position * 3 + 2] == 0) {
             data_ov004_0229395c->position--;
         }
-        func_02094500(&data_ov004_0229395c->digits[data_ov004_0229395c->position * 3], 0, 3);
+        MI_CpuFill8(&data_ov004_0229395c->digits[data_ov004_0229395c->position * 3], 0, 3);
         if (data_ov004_0229395c->position == 0 && data_ov004_0229395c->digits[2] == 0) {
             func_ov004_021e7088(0);
         }

@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 typedef struct {
     u16 w0;
     u16 bit0 : 1;
@@ -10,9 +10,8 @@ typedef struct {
     u16 count;
 } S021ff3bc;
 struct State { char pad[0x5a8]; int state; int index; };
-struct Other { char pad[0xd44]; int count; };
 extern struct State data_ov002_022ce288;
-extern struct Other data_ov002_022d016c;
+
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021af9d0(int player, int phase, int card, int arg);
 extern u32 *func_ov002_021b004c(int id);
@@ -51,7 +50,7 @@ int func_ov002_0222df4c(S021ff3bc *self, int arg1) {
         return 126;
     case 126:
         data_ov002_022ce288.index = 0;
-        n = data_ov002_022d016c.count;
+        n = data_ov002_022cf16c.dialogResult;
         p->count = n;
         func_ov002_021e2b3c();
         return 125;
@@ -79,12 +78,3 @@ int func_ov002_0222df4c(S021ff3bc *self, int arg1) {
     }
     return 0;
 }
-
-
-
-
-
-
-
-
-

@@ -3,7 +3,7 @@ extern void func_0200a250(int v);
 extern int func_02013990(void);
 extern int func_020190b8(void);
 extern int func_02019198(void);
-extern int func_02019584(int a, int b);
+extern int Duelist_GetRecord(int a, int b);
 extern int func_020195b8(void);
 extern int func_0201960c(int v);
 extern int func_02019630(void);
@@ -35,7 +35,7 @@ void func_02015604(int *o) {
         *(int *)(sw + 0x924) = 4;
     case 4:
         if (func_02019198() >= 0xb &&
-            func_02019584(0xf, 0) >= 1 &&
+            Duelist_GetRecord(0xf, 0) >= 1 &&
             func_020190b8() != 0 &&
             func_02013990() >= 5) {
             func_0201ab70(7);

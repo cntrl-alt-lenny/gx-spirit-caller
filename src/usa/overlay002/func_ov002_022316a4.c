@@ -1,3 +1,4 @@
+#include "../game/ov002_duel.h"
 #include "ov002_core.h"
 
 struct Node794 {
@@ -6,18 +7,6 @@ struct Node794 {
     char _pad[8];
     u16 fc;      /* +0xc */
 };
-
-struct Slot518 {
-    unsigned int id     : 13;  /* bits 0-12 */
-    unsigned int flag13 : 1;   /* bit 13 */
-    unsigned int _pad   : 8;   /* bits 14-21 */
-    unsigned int sub    : 8;   /* bits 22-29 */
-    unsigned int _pad2  : 2;   /* bits 30-31 */
-};
-
-struct SlotU16_794 { u16 id : 13; };
-
-extern char data_ov002_022d0170[];
 
 extern int func_ov002_0223de48(void *self, int a, int b);
 extern int func_ov002_02257564(int a, int b, int c);
@@ -48,8 +37,8 @@ int func_ov002_022316a4(struct Node794 *self, int arg1) {
             goto case80_fail;
 
         {
-            struct Slot518 *slot = (struct Slot518 *)((char *)data_ov002_022cf08c + (bit & 1) * 0x868 + 0x30 + field * 20);
-            CE288->f_5ac = slot->sub * 2 + slot->flag13;
+            Ov002CardWord *slot = &data_ov002_022cf08c.players[bit & 1].slots[field].card;
+            CE288->f_5ac = slot->index * 2 + slot->player;
         }
 
         func_ov002_021de820((int)self, bit, field);
@@ -62,7 +51,7 @@ int func_ov002_022316a4(struct Node794 *self, int arg1) {
         int r = func_ov002_021b99c8(self->b0, CE288->f_5ac);
         if (r < 0)
             return 0;
-        self->fc = (u16)func_0202b854(((struct SlotU16_794 *)(data_ov002_022d0170 + CE288->f_5ac * 4))->id);
+        self->fc = (u16)func_0202b854(data_ov002_022cf08c.records[CE288->f_5ac].id);
         if (func_ov002_021ff37c(self, arg1) != 0)
             return 0x7d;
         return 0;
@@ -81,7 +70,7 @@ int func_ov002_022316a4(struct Node794 *self, int arg1) {
         if (func_ov002_0225930c() == 0)
             return 0x7d;
         func_ov002_0227acc8(self->b0,
-            (char *)data_ov002_022cf08c + (self->b0 & 1) * 0x868 + 0x120 + D016C->f_d78 * 4,
+            &data_ov002_022cf08c.players[self->b0 & 1].hand[data_ov002_022cf08c.selectedIndex],
             1, self->f0 << 16);
         return 0;
 

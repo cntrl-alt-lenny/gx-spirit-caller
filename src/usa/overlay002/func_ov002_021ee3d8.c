@@ -1,17 +1,12 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
 
 struct Ov002Self {
     u16 f0;
     u16 b0 : 1;
 };
 
-struct Ov002Slot {
-    unsigned int id : 13;
-};
-
-extern char data_ov002_022cf08c[];
 extern char data_ov002_022ce1a8[];
-extern char data_ov002_022cf0c4[];
+
 extern int func_ov002_021c1d64(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021c8400(int player, int slot);
 extern int func_ov002_021ee35c(int a, int b);
@@ -19,8 +14,7 @@ extern int func_ov002_021b9dec(int player, int idx);
 extern int func_0202ed3c(void);
 
 int func_ov002_021ee3d8(struct Ov002Self *self, int player, int idx) {
-    int off;
-    struct Ov002Slot *slot;
+    Ov002CardWord *slot;
     u16 f0;
 
     if (player != self->b0) {
@@ -30,8 +24,7 @@ int func_ov002_021ee3d8(struct Ov002Self *self, int player, int idx) {
         return 0;
     }
 
-    off = (player & 1) * 0x868;
-    slot = (struct Ov002Slot *)(data_ov002_022cf08c + off + 0x30 + idx * 0x14);
+    slot = &data_ov002_022cf08c.players[player & 1].slots[idx].card;
     if (slot->id == 0) {
         return 0;
     }
@@ -45,19 +38,19 @@ int func_ov002_021ee3d8(struct Ov002Self *self, int player, int idx) {
             int r;
             int j;
             int count = 0;
-            struct Ov002Slot *row;
+            Ov002Slot *row;
 
             r = func_ov002_021c8400(player, idx);
             if (r == 0) {
                 return 0;
             }
 
-            row = (struct Ov002Slot *)(data_ov002_022cf08c + off + 0x30);
-            for (j = 0; j <= 4; j++, row = (struct Ov002Slot *)((char *)row + 0x14)) {
+            row = data_ov002_022cf08c.players[player & 1].slots;
+            for (j = 0; j <= 4; j++, row++) {
                 if (idx == j) {
                     continue;
                 }
-                if (row->id != 0) {
+                if (row->card.id != 0) {
                     u16 result = (u16)func_ov002_021c8400(player, j);
                     unsigned int v = *(unsigned int *)(data_ov002_022ce1a8 + 0x494) + count;
                     u16 *dst = (u16 *)(data_ov002_022ce1a8 + ((v << 25) >> 24));
@@ -69,7 +62,7 @@ int func_ov002_021ee3d8(struct Ov002Self *self, int player, int idx) {
             return func_ov002_021ee35c(count - 1, *(u16 *)((char *)self + 0xc) - r);
         }
         case 0x1a05: {
-            u16 gate = *(u16 *)(data_ov002_022cf0c4 + off + idx * 0x14);
+            u16 gate = data_ov002_022cf08c.players[player & 1].slots[idx].active;
             if (gate != 0) {
                 func_ov002_021b9dec(player, idx);
                 return func_0202ed3c() == 0 ? 1 : 0;

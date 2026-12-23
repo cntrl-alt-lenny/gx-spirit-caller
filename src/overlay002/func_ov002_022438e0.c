@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 struct S022438e0 {
     char pad0[2];
     struct {
@@ -13,14 +15,8 @@ struct G288 {
     int state;
 };
 
-struct G16c {
-    char pad[0xd44];
-    int flag;
-};
-
 extern struct G288 data_ov002_022ce288;
 extern int data_ov002_022cd744[];
-extern struct G16c data_ov002_022d016c;
 
 extern int func_ov002_021ff500();
 extern int func_ov002_021ae484(int a);
@@ -34,14 +30,14 @@ int func_ov002_022438e0(struct S022438e0 *self, int b) {
         switch (data_ov002_022ce288.state) {
         case 0:
             if (data_ov002_022cd744[self->w2.b0] == 1) {
-                data_ov002_022d016c.flag = 1;
+                data_ov002_022cf16c.dialogResult = 1;
             } else {
                 func_ov002_021ae484(0x2f);
             }
             data_ov002_022ce288.state++;
             return 0;
         case 1:
-            if (data_ov002_022d016c.flag == 0) {
+            if (data_ov002_022cf16c.dialogResult == 0) {
                 return 1;
             }
             data_ov002_022ce288.state = 0;

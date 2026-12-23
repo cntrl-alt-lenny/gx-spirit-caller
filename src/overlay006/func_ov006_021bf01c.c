@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct { char pad[0x18]; unsigned int f18; char pad2[4]; unsigned int f20; } state_02001d98_t;
 extern void func_02001d68(int arg);
 extern void func_02001d84(void *p,int b,int c);
@@ -5,13 +9,10 @@ extern void func_02001d98(state_02001d98_t *p,int v);
 extern void func_02004f58(int a,char *b,int c,int d,int e,int f);
 extern int func_020054f0(int a0,int a1,int a2);
 extern int func_02005554(char *a0,int a1,int a2);
-extern void *func_0208dd9c(void);
-extern void func_02094504(int a,void *b,int c);
 extern char *func_0202c0c0(int id);
 /* This caller supplies a third argument although the C callee ignores it. */
 extern int func_ov006_021b9dec(int unused,int x,int value);
 extern int func_ov006_021b9e08(int unused,int x,int value);
-extern int OS_SPrintf(char *dst,const char *fmt,...);
 extern char data_ov006_0224f448[];
 extern unsigned short data_ov006_02257548[];
 extern struct { int pad; unsigned int mode:3; } data_02104f4c;
@@ -20,10 +21,10 @@ int func_ov006_021bf01c(char *obj) {
     char number[32];
     char *buf;
     char *str = data_ov006_0224f448;
-    buf = func_0208dd9c();
+    buf = G2S_GetBG3CharPtr();
     int diff = data_ov006_02257548[0x36] - data_ov006_02257548[0x3b];
     int width,x,y;
-    func_02094504(0,buf+0x40,0x1000);
+    MIi_CpuClearFast(0,buf+0x40,0x1000);
     func_02001d68(data_02104f4c.mode);
     if (data_02104f4c.mode == 0) func_02001d84(obj+4,9,0);
     else func_02001d98((state_02001d98_t *)(obj+4),5);

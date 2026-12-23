@@ -1,13 +1,12 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 struct Rec { unsigned id:13; unsigned flag13:1; unsigned mid:8; unsigned hi:8; };
 typedef struct { unsigned id:13; unsigned owner:1; unsigned f14:1; unsigned f15:2; unsigned f17:1; unsigned f18:1; unsigned f19:1; unsigned f20:1; unsigned f21:1; unsigned hi:8; unsigned rest:2; } Card;
 typedef struct { u16 flags, kind, dest, arg; char pad[0x804]; int active,state,pad814; Card card; } State;
 typedef struct { u16 player:1; u16 kind:5; u16 extra:8; u16 flag:1; u16 mode:1; } Record;
-typedef struct { unsigned flags; char pad[0x864]; } Player;
 extern State data_ov002_022ce870;
 extern struct Rec data_ov002_022cf088;
-extern Player data_ov002_022cf1a8[];
+
 extern int data_ov002_022cd65c[];
 extern unsigned int func_0202b854(int id);
 extern int func_0202e1e0(int x);
@@ -73,7 +72,7 @@ void func_ov002_021cdcec(void) {
  if(is15) p->f21=0;
  if(dk==14 && !func_0202e2a4(p->id)) {
  if(slot<5 && high==0 && func_0202e1e0(p->id)) {
- if(side==p->owner) data_ov002_022cf1a8[side&1].flags|=0x2000000;
+ if(side==p->owner) data_ov002_022cf08c.players[side&1].slots[11].flags|=0x2000000;
  if((int)func_0202b854(p->id)>=8) func_ov002_021b1e40(side,11,1,0x165a,0);
  func_ov002_021c2854(0,0x14bf,1<<(p->owner<<3));
  func_ov002_021c2854(1,0x14bf,1<<(p->owner<<3));

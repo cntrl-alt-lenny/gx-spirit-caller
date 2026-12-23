@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+
 typedef struct { unsigned int a, b; unsigned char pad8[0x14]; struct { unsigned int low8:8; unsigned int :24; }; unsigned char pad20[4]; struct { unsigned int :17; unsigned int mid4:4; unsigned int :11; }; } state_t;
 extern state_t data_02102c90[];
 typedef struct { unsigned int value; unsigned int mode:3; unsigned int :29; } Settings;
@@ -7,10 +11,7 @@ extern void func_02001d68(int);
 extern void func_02001d0c(state_t *, int, int);
 extern void func_02005088(void *, char *, int, int, int, int);
 extern char *func_0202c0c0(int id);
-extern char *func_0208df0c(void);
-extern void func_02094504(int, void *, int);
 extern int func_020054a4(char *, int);
-extern int func_020a978c(unsigned char *, const char *, ...);
 void func_ov016_021b83a0(char *self, char *entry) {
  unsigned short out[16]; unsigned char a[16], b[16];
  int j, i, m, y, n, x;
@@ -20,8 +21,8 @@ void func_ov016_021b83a0(char *self, char *entry) {
  func_02001d68(*(unsigned char *)(entry+0x10));
  func_02001d0c(data_02102c90, 0x10, 2);
  if (*(signed char *)(entry+0x11) == 0) s = func_0202c0c0(0); else s = entry+0x11;
- func_02094504(0, func_0208df0c()+0x4080, 0x400);
- buffer = func_0208df0c();
+ MIi_CpuClearFast(0, G2_GetBG1CharPtr()+0x4080, 0x400);
+ buffer = G2_GetBG1CharPtr();
  func_02005088(data_02102c90, s, (int)(buffer+0x4080), 2, 1, 12);
  x=0;
  func_02001d68(*(unsigned char *)(entry+0x26));
@@ -29,8 +30,8 @@ void func_ov016_021b83a0(char *self, char *entry) {
  if (*(signed char *)(entry+0x27)) t = entry+0x27; else t = func_0202c0c0(0);
  n=func_020054a4(t,12);
  if (0x90-n >= 0x14) x+=0x14; else x+=0x8e - n;
- func_02094504(0, func_0208df0c()+0x4480, 0x500);
- buffer = func_0208df0c();
+ MIi_CpuClearFast(0, G2_GetBG1CharPtr()+0x4480, 0x500);
+ buffer = G2_GetBG1CharPtr();
  func_02005088(data_02102c90, t, (int)(buffer+0x4480),x+6,1,12);
  y=0;
  func_02001d68(data_02104f4c.mode);
@@ -38,15 +39,15 @@ void func_ov016_021b83a0(char *self, char *entry) {
  if (*(int *)(entry+0x44)) u=func_0202c0c0(*(int *)(self+0x1d4)+0x76c); else u=func_0202c0c0(0);
  m=func_020054a4(u,12);
  if (0x90-m >= 0x14) y+=0x14; else y+=0x8e - m;
- func_02094504(0,func_0208df0c()+0x4980,0x500);
- buffer = func_0208df0c();
+ MIi_CpuClearFast(0,G2_GetBG1CharPtr()+0x4980,0x500);
+ buffer = G2_GetBG1CharPtr();
  func_02005088(data_02102c90, u, (int)(buffer+0x4980),y+6,1,12);
  func_02001d68(0);
  func_02001d0c(data_02102c90,4,2);
- func_02094504(0,func_0208df0c()+0x5500,0x100);
+ MIi_CpuClearFast(0,G2_GetBG1CharPtr()+0x5500,0x100);
  if (!*(int *)(entry+0x44)) v=(unsigned short *)func_0202c0c0(0); else {
    i=0;
-   func_020a978c(a,data_ov016_021b9454,*(unsigned short *)(entry+0x40));
+   sprintf(a,data_ov016_021b9454,*(unsigned short *)(entry+0x40));
    while (a[i]) {
        out[i] = ((a[i] + 0x1f) << 8) | 0x82;
        i++;
@@ -54,13 +55,13 @@ void func_ov016_021b83a0(char *self, char *entry) {
    out[i]=0; v=out;
  }
  n=func_020054a4((char *)v,12);
- buffer = func_0208df0c();
+ buffer = G2_GetBG1CharPtr();
  func_02005088(data_02102c90, (char *)v, (int)(buffer+0x5500),(0x20-n)/2,3,12);
  func_02001d0c(data_02102c90,4,2);
- func_02094504(0,func_0208df0c()+0x5600,0x100);
+ MIi_CpuClearFast(0,G2_GetBG1CharPtr()+0x5600,0x100);
  if (!*(int *)(entry+0x44)) w=(unsigned short *)func_0202c0c0(0); else {
    j=0;
-   func_020a978c(b,data_ov016_021b9454,*(unsigned short *)(entry+0x42));
+   sprintf(b,data_ov016_021b9454,*(unsigned short *)(entry+0x42));
    while (b[j]) {
        out[j] = ((b[j] + 0x1f) << 8) | 0x82;
        j++;
@@ -68,7 +69,7 @@ void func_ov016_021b83a0(char *self, char *entry) {
    out[j]=0; w=out;
  }
  n=func_020054a4((char *)w,12);
- buffer = func_0208df0c();
+ buffer = G2_GetBG1CharPtr();
  func_02005088(data_02102c90, (char *)w, (int)(buffer+0x5600),(0x20-n)/2,3,12);
  func_02001d68(data_02104f4c.mode);
 }

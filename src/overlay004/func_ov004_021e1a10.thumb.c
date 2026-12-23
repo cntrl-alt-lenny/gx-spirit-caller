@@ -12,7 +12,7 @@ int func_ov004_021e1a10(WarpPacket *packet, int type, u8 *out, const u8 *key) {
         func_ov004_021e0bb4(out, message, size, key, 16);
         size -= 8;
     } else {
-        func_020a7368(out, message, size);
+        memcpy(out, message, size);
     }
     return size;
 }

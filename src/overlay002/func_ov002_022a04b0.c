@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+
 typedef unsigned short u16;
 typedef struct {
     void *task;
@@ -18,8 +21,6 @@ extern void *func_02006c0c(void *buf, int a, int b);
 extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Obj *);
 extern void Task_Invoke(void *p);
-extern int func_0208df94(void);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 
 void func_ov002_022a04b0(Self *o, int n) {
     Obj d;
@@ -63,7 +64,7 @@ void func_ov002_022a04b0(Self *o, int n) {
     Task_Invoke(d.task);
     if (flag) return;
     if (o->kind == 0x20) {
-        func_02094550(o->buf0, (int *)func_0208df94(), 0x80);
+        MIi_CpuCopyFast(o->buf0, (int *)G2S_GetBG3ScrPtr(), 0x80);
         return;
     }
     {
@@ -71,14 +72,14 @@ void func_ov002_022a04b0(Self *o, int n) {
         int i;
         int dest;
         o->f34 = n;
-        func_02094550(o->buf0, (int *)func_0208df94(), 0x40);
+        MIi_CpuCopyFast(o->buf0, (int *)G2S_GetBG3ScrPtr(), 0x40);
         m = n - 2;
         i = 0;
         for (; i < m; i++) {
-            dest = func_0208df94() + ((i + 1) << 6);
-            func_02094550(o->buf1, (int *)dest, 0x40);
+            dest = (char *)G2S_GetBG3ScrPtr() + ((i + 1) << 6);
+            MIi_CpuCopyFast(o->buf1, (int *)dest, 0x40);
         }
-        dest = func_0208df94() + ((i + 1) << 6);
-        func_02094550(o->buf2, (int *)dest, 0x40);
+        dest = (char *)G2S_GetBG3ScrPtr() + ((i + 1) << 6);
+        MIi_CpuCopyFast(o->buf2, (int *)dest, 0x40);
     }
 }

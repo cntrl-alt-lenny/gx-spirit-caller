@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 extern int func_020469b4(void);
 extern void func_0204bb5c(int, int);
@@ -8,7 +10,6 @@ extern void func_0204c40c(int);
 /* This caller passes the entry in r0 although the existing C callee ignores it. */
 extern int func_0204cb54(int entry);
 extern int func_0204cc20(int a0);
-extern long long func_020930b0(void);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
 #define F(t,o) (*(t *)((char *)func_020498f0() + (o)))
 typedef struct { char pad[0x2d0]; unsigned char slots[32]; } Slots;
@@ -16,7 +17,7 @@ int func_0204b8d0(void) {
     unsigned long long elapsed;
     int i;
     if (F(int,0x1a0) == 9 || F(int,0x1a0) == 16 || F(int,0x1a0) == 17) {
-        unsigned long long now = func_020930b0();
+        unsigned long long now = OS_GetTick();
         elapsed = _ll_udiv((now - F(unsigned long long,0x1e0)) << 6, 0x82ea);
     } else return 1;
     switch (F(int,0x1a0)) {
@@ -44,7 +45,7 @@ int func_0204b8d0(void) {
                         long long now;
                         F(unsigned char,0x1ab) = 0;
                         p = func_020498f0();
-                        now = func_020930b0();
+                        now = OS_GetTick();
                         *(int *)(p+0x1e0) = (int)now;
                         *(int *)(p+0x1e4) = (int)(now >> 32);
                     } else {

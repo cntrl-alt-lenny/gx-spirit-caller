@@ -4,8 +4,8 @@
  * nesting is defense-in-depth or a legacy shape).
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
+
 extern void Task_InvokeLocked(void *p);
 
 void Task_InvokeLockedIrq(void *p) {

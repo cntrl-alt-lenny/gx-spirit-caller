@@ -4,11 +4,11 @@
  * family map). Non-const: main's .data spans 0x020c3bc0-0x02102c60
  * (delinks.txt line 4).
  * Consumers (relocs.txt from:/to: proven; transitive callee
- * func_020aee58.s, halfword copy loop):
- *   - func_020ad96c.s:116 (_LIT7, decl :266) -- %a/%A hexfloat
+ * wcscpy.s, halfword copy loop):
+ *   - double2hex__wide.s:116 (_LIT7, decl :266) -- %a/%A hexfloat
  *     formatter, negative-NaN + lowercase branch.
  *     relocs.txt: from:0x020adcf4 kind:load to:0x02102ae4 module:main.
- *   - func_020ade28.s:155 (_LIT7, decl :470) -- %e/%f/%g decimal
+ *   - float2str__wide.s:155 (_LIT7, decl :470) -- %e/%f/%g decimal
  *     formatter, negative-NaN + lowercase branch.
  *     relocs.txt: from:0x020ae464 kind:load to:0x02102ae4 module:main.
  * Region-checked: NOT referenced by USA/JPN's func_020b0684.s (that

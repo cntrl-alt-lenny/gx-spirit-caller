@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern int func_0209e7dc(void *arg);
+extern int WM_SetIndCallback(void *arg);
 
 void func_ov004_021fbae8(Callback *result)
 {
@@ -11,7 +11,7 @@ void func_ov004_021fbae8(Callback *result)
         func_ov004_021fc9d0(0xa);
         return;
     }
-    error = func_0209e7dc(func_ov004_021fbba0);
+    error = WM_SetIndCallback(func_ov004_021fbba0);
     if (error != 0) {
         func_ov004_021fc9b0(error);
         func_ov004_021fc9d0(0xa);

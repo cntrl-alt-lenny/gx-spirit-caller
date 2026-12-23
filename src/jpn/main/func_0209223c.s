@@ -1,12 +1,12 @@
-; func_0209223c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OS_LoadContext — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_02099af4
-        .global func_0209223c
+        .extern CPi_RestoreContext
+        .global OS_LoadContext
         .arm
-func_0209223c:
+OS_LoadContext:
     stmdb sp!, {r0, lr}
     add r0, r0, #0x48
     ldr r1, _LIT0
@@ -23,4 +23,4 @@ func_0209223c:
     ldmia r0, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, sp, lr}^
     nop
     subs pc, lr, #0x4
-_LIT0: .word func_02099af4
+_LIT0: .word CPi_RestoreContext

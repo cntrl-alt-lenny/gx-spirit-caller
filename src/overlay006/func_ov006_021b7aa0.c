@@ -1,8 +1,9 @@
 /* func_ov006_021b7aa0: sibling of func_ov006_021b60a4 — same guard +
  * switch(mode) Copy32/func_020124a4 dispatch, but tail-calls
  * func_ov006_021b7b78 instead of the longer per-slot refresh loop. */
+#include <nitro/mi.h>
+
 extern int func_ov006_021b6ad8(char *p, int mode, int slot, int arg3);
-extern void Copy32(void *dst, void *src, int n);
 extern void func_020124a4(int slot, char *p);
 extern int func_ov006_021b7b78(void *p);
 extern char data_02105a4c[];

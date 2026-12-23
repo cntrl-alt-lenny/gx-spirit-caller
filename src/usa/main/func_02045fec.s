@@ -8,11 +8,11 @@
         .extern data_0219da0c
         .extern func_020491fc
         .extern func_020500cc
-        .extern func_020a734c
+        .extern memcmp
         .extern func_020aace8
-        .extern func_020aadcc
+        .extern strncpy
         .extern Strchr
-        .extern func_020acbac
+        .extern strtoul
         .global func_02045fec
         .arm
 func_02045fec:
@@ -44,7 +44,7 @@ func_02045fec:
     mov r2, r0
     ldr r1, _LIT0
     mov r0, r4
-    bl func_020a734c
+    bl memcmp
     cmp r0, #0x0
     addne sp, sp, #0xc
     ldmneia sp!, {r4, r5, r6, r7, pc}
@@ -58,14 +58,14 @@ func_02045fec:
     add r0, sp, #0x0
     mov r1, r4
     mov r2, r7
-    bl func_020aadcc
+    bl strncpy
     cmp r7, #0xa
     addhi sp, sp, #0xc
     ldmhiia sp!, {r4, r5, r6, r7, pc}
     add r0, sp, #0x0
     mov r1, #0x0
     mov r2, #0xa
-    bl func_020acbac
+    bl strtoul
     cmp r0, #0x3
     addne sp, sp, #0xc
     ldmneia sp!, {r4, r5, r6, r7, pc}
@@ -76,7 +76,7 @@ func_02045fec:
     mov r2, r0
     ldr r1, _LIT1
     mov r0, r4
-    bl func_020a734c
+    bl memcmp
     cmp r0, #0x0
     addne sp, sp, #0xc
     ldmneia sp!, {r4, r5, r6, r7, pc}

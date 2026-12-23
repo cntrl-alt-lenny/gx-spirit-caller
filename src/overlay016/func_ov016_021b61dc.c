@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct {
  unsigned int a,b; unsigned char pad8[0x14];
  struct { unsigned int low8:8; unsigned int:24; };
@@ -13,8 +16,6 @@ extern char data_ov016_021b9740[];
 extern state_t data_02102c90;
 extern State data_ov016_021bb2c4;
 extern StateC data_ov016_021bb3c4;
-extern void func_02094504(int value, void *dest, int size);
-extern char *func_0208df60(void);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern char *func_0202c0c0(int id);
 extern int func_020054a4(char *text, int font);
@@ -25,13 +26,13 @@ int func_ov016_021b61dc(Input *p) {
  char *table = data_ov016_021b9740;
  void *text;
  char *bg;
- func_02094504(0,data_ov016_021bac64,0x28);
+ MIi_CpuClearFast(0,data_ov016_021bac64,0x28);
  p->field10=0;
  p->field24=0;
- func_02094504(0,func_0208df60()+0x40,0x580);
+ MIi_CpuClearFast(0,G2_GetBG0CharPtr()+0x40,0x580);
  func_02001d0c(&data_02102c90,0x16,2);
  text=func_0202c0c0(0x6b9);
- bg=func_0208df60();
+ bg=G2_GetBG0CharPtr();
  func_02005088((int)&data_02102c90,text,(int)(bg+0x40),(0xb0-func_020054a4(func_0202c0c0(0x6b9),0xc))/2+1,2,0xc);
  for(p->count=0;p->count<0x3c;p->count++) {
   if (*(int *)(table+p->count*0x54+0x8c)==0) break;

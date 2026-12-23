@@ -1,15 +1,14 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Node { u16 id; u16 player:1; u16 pad:13; u16 other:1; u16 top:1; u16 pad4:6; u16 field:9; u16 top4:1; };
-struct Record { u32 card:13; u32 bit:1; u32 pad:8; u32 value:8; u32 pad2:2; };
-extern char data_ov002_022cf08c[];
+
 extern int func_ov002_021b939c(u32 key);
 extern int func_ov002_021bc538(int arg0);
 extern int func_ov002_021c3528(int a, int b, int c);
 extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ca4dc(int arg0);
 extern void func_ov002_021d80e4(u32 arg0, u32 arg1);
-extern void func_ov002_0227ab74(int a, struct Record *b, int c, int d, u32 e);
+extern void func_ov002_0227ab74(int a, Ov002CardWord *b, int c, int d, u32 e);
 int func_ov002_0222a598(struct Node *self) {
  int player = self->player ^ self->other;
  int packed = func_ov002_021b939c(self->field);
@@ -21,12 +20,10 @@ int func_ov002_0222a598(struct Node *self) {
    u16 id = self->id;
    int mode = 2;
    if (id == 0x16be) mode = 0;
-   func_ov002_0227ab74(player, (struct Record *)(data_ov002_022cf08c + (side & 1) * 0x868 + 0x5d0) + index, 1, mode, (u32)id << 16);
+   func_ov002_0227ab74(player, &data_ov002_022cf08c.players[side & 1].removed[index], 1, mode, (u32)id << 16);
   } else {
    if (func_ov002_021ca4dc(self->field) != 0) func_ov002_021d80e4(side, self->field);
   }
  }
  return 0;
 }
-
-

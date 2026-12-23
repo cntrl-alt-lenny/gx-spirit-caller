@@ -1,3 +1,8 @@
+#include <nitro/os_sync.h>
+#include <runtime/stdio.h>
+#include <runtime/string.h>
+#include <runtime/string_compare.h>
+
 typedef unsigned char u8;
 typedef void *(*Alloc)(const char *, int);
 typedef void (*Free)(void *, void *, int);
@@ -28,13 +33,8 @@ extern int func_02041578(char *,const char *,const void *,unsigned);
 extern void func_0204185c(char *);
 extern void func_02041eb4(void *,int);
 extern int func_02041f80(void *),func_02042018(char *,Params *);
-extern void func_02042140(int),func_020445c0(Record *),func_02091680(unsigned int);
-extern int func_0209172c(void *);
-extern void func_02091a0c(char *);
+extern void func_02042140(int),DWCi_BM_GetWiFiInfo(Record *),func_02091680(unsigned int);
 extern int func_020aace8(const char *);
-extern char *func_020aadcc(char *,const char *,unsigned);
-extern int func_020aae4c(const u8 *,const u8 *);
-extern int func_020acd0c(const char *);
 #define I(p,o) (*(int *)((char *)(p)+(o)))
 #define P(p,o) (*(char **)((char *)(p)+(o)))
 #define CLOSE(n) { func_0204185c(data_0219d91c); func_02042140(n); goto cleanup; }
@@ -67,15 +67,15 @@ void func_02042188(void) {
         I(data_0219d910,0x1004)=-2;
         if(func_02042018(data_0219d91c,&data_0219d920)) CLOSE(1)
         if(func_02041f80(data_0219d91c)) CLOSE(1)
-        func_02041eb4(data_0219d91c,func_0209172c(data_021a62f0[1])-1);
-        if(I(data_0219d91c,0x1ba0)) func_02091a0c(data_0219d91c+0x1b34);
+        func_02041eb4(data_0219d91c,OS_GetThreadPriority(data_021a62f0[1])-1);
+        if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
         switch(I(data_0219d91c,0x1020)) {
         case 2: I(data_0219d910,0x1004)=-1;
         default: CLOSE(3)
         case 8: break;
         }
         if(func_02040dec(data_0219d91c,0)!=1) CLOSE(2)
-        code=func_020acd0c(func_02040d98((Table *)data_0219d91c,data_020fe9e0));
+        code=atol(func_02040d98((Table *)data_0219d91c,data_020fe9e0));
         if(data_021aa380==0x22) STATUS(2)
         if(code!=200) {
             if(code==302) {
@@ -89,7 +89,7 @@ void func_02042188(void) {
                 data_0219d920.alloc=alloc;
                 data_0219d920.free=free;
                 data_0219d920.timeout=20000;
-                if(func_020aae4c((u8 *)data_020fe47c,(u8 *)data_020fe9ec)) data_0219d920.flag=1;
+                if(strcmp((u8 *)data_020fe47c,(u8 *)data_020fe9ec)) data_0219d920.flag=1;
                 if(func_02042018(data_0219d91c,&data_0219d920)) CLOSE(1)
                 if(!func_02040c48(info) || !func_0204063c(data_0219d91c,info,1)) CLOSE(8)
                 if(func_02041578(data_0219d91c,data_020fea0c,data_020fea14,7) ||
@@ -97,8 +97,8 @@ void func_02042188(void) {
                 free(data_020fea2c,P(data_0219d910,0x1118),0);
                 P(data_0219d910,0x1118)=0;
                 if(func_02041f80(data_0219d91c)) CLOSE(1)
-                func_02041eb4(data_0219d91c,func_0209172c(data_021a62f0[1])-1);
-                if(I(data_0219d91c,0x1ba0)) func_02091a0c(data_0219d91c+0x1b34);
+                func_02041eb4(data_0219d91c,OS_GetThreadPriority(data_021a62f0[1])-1);
+                if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
                 switch(I(data_0219d91c,0x1020)) {
                 case 2: I(data_0219d910,0x1004)=-1;
                 default: CLOSE(3)
@@ -111,11 +111,11 @@ void func_02042188(void) {
             P(data_0219d910,0x1114)=alloc(data_020fe95c,func_020aace8(s)+1);
             copy=P(data_0219d910,0x1114);
             if(!copy) CLOSE(4)
-            func_020aadcc(copy,s,func_020aace8(s));
+            strncpy(copy,s,func_020aace8(s));
             } else CLOSE(10)
         }
         func_0204185c(data_0219d91c);
-        func_020445c0(&rec);
+        DWCi_BM_GetWiFiInfo(&rec);
         if(rec.a==0) {
             I(data_0219d910,0x1004)=-3;
             *(unsigned short *)&data_0219d93c=0;
@@ -148,7 +148,7 @@ void func_02042188(void) {
         data_0219d920.size=0x1000;
         data_0219d920.timeout=40000;
         data_0219d920.url=data_020fe47c;
-        if(func_020aae4c((u8 *)data_020fe47c,(u8 *)data_020fe9ec)) data_0219d920.flag=1;
+        if(strcmp((u8 *)data_020fe47c,(u8 *)data_020fe9ec)) data_0219d920.flag=1;
         if(func_02042018(data_0219d91c,&data_0219d920)) CLOSE(1)
         if(!func_02040c48(info) || !func_0204063c(data_0219d91c,info,1)) CLOSE(8)
         if(func_02041578(data_0219d91c,data_020fea0c,data_020fea4c,5) ||
@@ -156,8 +156,8 @@ void func_02042188(void) {
         free(data_020fe978,P(data_0219d910,0x1114),0);
         P(data_0219d910,0x1114)=0;
         if(func_02041f80(data_0219d91c)) CLOSE(1)
-        func_02041eb4(data_0219d91c,func_0209172c(data_021a62f0[1])-1);
-        if(I(data_0219d91c,0x1ba0)) func_02091a0c(data_0219d91c+0x1b34);
+        func_02041eb4(data_0219d91c,OS_GetThreadPriority(data_021a62f0[1])-1);
+        if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
         switch(I(data_0219d91c,0x1020)) {
         case 3:
             func_0204185c(data_0219d91c);
@@ -168,7 +168,7 @@ void func_02042188(void) {
         case 8: break;
         }
         if(func_02040dec(data_0219d91c,0)!=1) CLOSE(2)
-        code=func_020acd0c(func_02040d98((Table *)data_0219d91c,data_020fe9e0));
+        code=atol(func_02040d98((Table *)data_0219d91c,data_020fe9e0));
         if(data_021aa380==0x22) CLOSE(2)
         if(code!=200) {
             func_0204185c(data_0219d91c);
@@ -176,7 +176,7 @@ void func_02042188(void) {
             STATUS(2)
         }
         if(func_02040d44(data_0219d91c,data_020fea5c,tiny,4)<=0) CLOSE(9)
-        n=func_020acd0c(tiny);
+        n=atol(tiny);
         if(data_021aa380==0x22) CLOSE(9)
         if(data_0219d914==1 && n==114) { I(data_0219d910,0x1004)=0; STATUS(11) }
         if(n>=100) CLOSE(6)
@@ -204,7 +204,7 @@ void func_02042188(void) {
             n=func_02040d44(data_0219d91c,data_020fea74,delay,ndelay+1);
             if(n<0) CLOSE(9)
             delay[n]=0;
-            n=func_020acd0c(delay);
+            n=atol(delay);
             if(data_021aa380==0x22) CLOSE(9)
             wait=n*1000;
             if(wait>180000) wait=180000;
@@ -220,8 +220,8 @@ void func_02042188(void) {
         if(func_02042018(data_0219d91c,&data_0219d920)) CLOSE(1)
         if(func_020414dc(data_0219d91c,body)) CLOSE(8)
         if(func_02041f80(data_0219d91c)) CLOSE(1)
-        func_02041eb4(data_0219d91c,func_0209172c(data_021a62f0[1])-1);
-        if(I(data_0219d91c,0x1ba0)) func_02091a0c(data_0219d91c+0x1b34);
+        func_02041eb4(data_0219d91c,OS_GetThreadPriority(data_021a62f0[1])-1);
+        if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
         switch(I(data_0219d91c,0x1020)) {
         case 2: I(data_0219d910,0x1004)=-1;
         default: CLOSE(3)
@@ -233,7 +233,7 @@ void func_02042188(void) {
         P(data_0219d910,0x1118)=alloc(data_020fe9c0,func_020aace8(s)+1);
         copy=P(data_0219d910,0x1118);
         if(!copy) CLOSE(4)
-        func_020aadcc(copy,s,func_020aace8(s));
+        strncpy(copy,s,func_020aace8(s));
         func_0204185c(data_0219d91c);
         func_02091680(wait);
     }

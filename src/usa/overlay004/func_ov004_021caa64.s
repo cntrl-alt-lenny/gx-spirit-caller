@@ -26,20 +26,20 @@
         .extern func_0202c01c
         .extern func_0202c06c
         .extern func_020325d0
-        .extern func_0208c79c
-        .extern func_0208c7c8
-        .extern func_0208c7e4
-        .extern func_0208c858
+        .extern GXx_SetMasterBrightness_
+        .extern GXS_SetGraphicsMode
+        .extern GX_SetGraphicsMode
+        .extern GX_DispOn
         .extern func_0208cba8
-        .extern func_0208cebc
-        .extern func_0208cf48
-        .extern func_0208cfd4
-        .extern func_0208d050
-        .extern func_0208d0fc
-        .extern func_0208e230
+        .extern GX_SetBankForSubOBJExtPltt
+        .extern GX_SetBankForSubBGExtPltt
+        .extern GX_SetBankForSubOBJ
+        .extern GX_SetBankForSubBG
+        .extern GX_SetBankForLCDC
+        .extern G2x_SetBlendAlpha_
         .extern func_0208e2f4
-        .extern func_02094410
-        .extern func_02094500
+        .extern MIi_CpuClearFast
+        .extern MI_CpuFill8
         .extern func_ov004_021c9e0c
         .extern func_ov004_021d855c
         .extern func_ov004_021d86ac
@@ -53,7 +53,7 @@ func_ov004_021caa64:
     ldr r2, _LIT1
     mov r0, r4
     mov r1, #0x0
-    bl func_02094500
+    bl MI_CpuFill8
     mov r0, #0x1
     bl func_020325d0
     mov r3, #0x10
@@ -61,19 +61,19 @@ func_ov004_021caa64:
     ldr r0, _LIT3
     rsb r1, r3, #0x0
     str r3, [r2, #0x5c]
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r1, _LIT2
     ldr r0, _LIT4
     ldr r1, [r1, #0x5c]
     rsb r1, r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     mov r0, #0x0
     str r0, [sp]
     ldr r0, _LIT5
     mov r1, #0x1
     mov r2, #0x3f
     mov r3, #0x10
-    bl func_0208e230
+    bl G2x_SetBlendAlpha_
     mov r2, #0x0
     ldr r0, _LIT6
     ldr r1, _LIT7
@@ -83,28 +83,28 @@ func_ov004_021caa64:
     strh r0, [r1]
     bl func_02005910
     ldr r0, _LIT8
-    bl func_0208d0fc
+    bl GX_SetBankForLCDC
     mov r0, #0x0
     mov r1, #0x6800000
     mov r2, #0xa4000
-    bl func_02094410
+    bl MIi_CpuClearFast
     bl func_0208cba8
     mov r0, #0xc0
     mov r1, #0x7000000
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r0, #0xc0
     ldr r1, _LIT9
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r0, #0x0
     mov r1, #0x5000000
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r0, #0x0
     ldr r1, _LIT10
     mov r2, #0x400
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r1, #0x4000000
     ldr r0, [r1]
     add r2, r1, #0x1000
@@ -145,17 +145,17 @@ func_ov004_021caa64:
     mov r0, #0x1
     mov r1, #0x0
     mov r2, r1
-    bl func_0208c7e4
+    bl GX_SetGraphicsMode
     mov r0, #0x4
-    bl func_0208d050
+    bl GX_SetBankForSubBG
     mov r0, #0x8
-    bl func_0208cfd4
+    bl GX_SetBankForSubOBJ
     mov r0, #0x80
-    bl func_0208cf48
+    bl GX_SetBankForSubBGExtPltt
     mov r0, #0x100
-    bl func_0208cebc
+    bl GX_SetBankForSubOBJExtPltt
     mov r0, #0x0
-    bl func_0208c7c8
+    bl GXS_SetGraphicsMode
     ldr r3, _LIT14
     ldr r1, _LIT15
     ldr r2, [r3]
@@ -177,7 +177,7 @@ func_ov004_021caa64:
     orr r1, r2, r1, lsl #0x8
     str r1, [r3]
     bl func_ov004_021d855c
-    bl func_0208c858
+    bl GX_DispOn
     ldr r1, _LIT14
     ldr r0, [r1]
     orr r0, r0, #0x10000
@@ -196,7 +196,7 @@ func_ov004_021caa64:
     bl func_0208e2f4
     ldr r0, _LIT4
     mov r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     bl func_0201cfec
     cmp r0, #0x1
     cmpne r0, #0x2
@@ -257,7 +257,7 @@ func_ov004_021caa64:
     ldr r1, [r4, #0x5c]
     ldr r0, _LIT4
     rsb r1, r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT6
     mov r1, #0x0
     strh r1, [r0]

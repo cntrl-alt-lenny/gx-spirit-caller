@@ -1,13 +1,11 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 f0; u16 player:1; u16 rest:15; u16 f4,f6,value,count; };
-struct Key { u32 id:13; u32 b:1; u32 pad:8; u32 a:8; u32 top:2; };
 struct State { char pad[0x5a8]; int phase; };
-struct Command { char pad[0xd78]; int index; };
 extern struct State data_ov002_022ce1a8;
-extern struct Command data_ov002_022d008c;
+
 extern int data_ov002_022cd664[];
-extern char data_ov002_022cf08c[];
+
 extern int func_ov002_02257a60(void *p, void *q);
 extern void func_ov002_021ae320(int a,int b);
 extern int func_ov002_022106c4(int a,int b,int c);
@@ -40,11 +38,11 @@ int func_ov002_02235390(struct Self *self,void *q) {
         return 126;
     case 126:
         {
-            struct Key *key;
+            Ov002CardWord *key;
             if (!func_ov002_0225930c()) return 128;
-            key=(struct Key *)(data_ov002_022cf08c+(self->player&1)*0x868+0x120);
-            key+=data_ov002_022d008c.index;
-            self->value=key->a*2+key->b;
+            key=data_ov002_022cf08c.players[self->player&1].hand;
+            key+=data_ov002_022cf08c.selectedIndex;
+            self->value=key->index*2+key->player;
             self->count=func_ov002_021c37e4(self->player,self->value)*2;
             func_ov002_021e269c(self->player,self->value);
             return 125;
@@ -58,7 +56,7 @@ int func_ov002_02235390(struct Self *self,void *q) {
         return 123;
     case 123:
         func_ov002_021d8038(self->player,func_ov002_021afa94(),0);
-        self->count-=func_0202b854(((struct Key *)func_ov002_021afa94())->id);
+        self->count-=func_0202b854(((Ov002CardWord *)func_ov002_021afa94())->id);
         return self->count ? 124 : 122;
     case 122:
         func_ov002_021e267c(self->player,self->f0,1,self->value);

@@ -7,7 +7,7 @@
  * sequence IS the NitroSDK `FX_Mul` macro, confirmed verbatim from the
  * bit-identical compiler (RushRE/SonicRushAdventure-Decomp, mwccarm 2.0/sp1p5):
  *   FX_Mul(v1,v2) = (fx32)(((s64)(v1)*(v2) + 0x800LL) >> 12)   [FX32_SHIFT=12]
- * func_0208bf3c is FX_Sqrt(fx32). Operand-identical to baserom.
+ * FX_Sqrt is FX_Sqrt(fx32). Operand-identical to baserom.
  */
 
 typedef signed int s32;
@@ -17,11 +17,11 @@ typedef s32 fx32;
 #define FX_Mul(v1, v2) (fx32)(((s64)(v1) * (v2) + 0x800LL) >> 12)
 
 extern char *GetSystemWork(void);
-extern fx32 func_0208bf3c(fx32 x);   /* FX_Sqrt */
+extern fx32 FX_Sqrt(fx32 x);   /* FX_Sqrt */
 
 fx32 SysWork_GetPointDistance(void) {
     char *p = GetSystemWork();
     fx32 dy = *(fx32 *)(p + 0x914) - *(fx32 *)(p + 0x90c);
     fx32 dx = *(fx32 *)(p + 0x910) - *(fx32 *)(p + 0x908);
-    return func_0208bf3c(FX_Mul(dx, dx) + FX_Mul(dy, dy));
+    return FX_Sqrt(FX_Mul(dx, dx) + FX_Mul(dy, dy));
 }

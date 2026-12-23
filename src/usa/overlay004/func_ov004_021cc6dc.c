@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 extern char data_ov004_0220b2a0[];
 typedef struct { char pad[0x60]; short value; } Half; extern Half data_02104ccc;
 typedef struct { char pad[0xbcc]; signed char a; unsigned char b; char pad2[0x186]; int count; } Global; extern Global data_02103fcc;
@@ -10,7 +12,6 @@ extern Flags data_02104e6c;
 extern int func_ov004_021cc66c(int, void *);
 extern unsigned char func_0202b998(int);
 extern int func_020371b8(int,int,int,int);
-extern char *func_020aad04(char *, const char *);
 extern void func_0201d0c0(int);
 extern char *func_0202c06c(int id);
 extern int func_ov004_021d86ac(void *,char *,int);
@@ -36,15 +37,15 @@ void func_ov004_021cc6dc(int n) {
    First *p = (First *)&rec;
    data_02103fcc.a=p->a;
    data_02103fcc.b=data_02104e6c.value;
-   func_020aad04(data_02104b9a,p->name);
-   func_020aad04(data_02104bb4,data_021058a9);
+   strcpy(data_02104b9a,p->name);
+   strcpy(data_02104bb4,data_021058a9);
    F(0x44)=1;
    func_0201d0c0(n);
   } else {
    data_02103fcc.a=rec.second.a;
    data_02103fcc.b=data_02104e6c.value;
-   func_020aad04(data_02104b9a,rec.second.name);
-   func_020aad04(data_02104bb4,data_021058a9);
+   strcpy(data_02104b9a,rec.second.name);
+   strcpy(data_02104bb4,data_021058a9);
    F(0x44)=0;
    func_0201d0c0(n);
   }

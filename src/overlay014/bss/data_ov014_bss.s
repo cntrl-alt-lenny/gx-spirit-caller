@@ -1,18 +1,15 @@
-; Cluster A .bss wave 3 — overlay 014 (brief 120).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 34 .bss symbols, range 0x021b5040..0x02235094.
-; split from the original cluster to carve out matched symbols (fragment 1 of 3, cm-bss-convert-6).
+; Variables of overlay 14 that start at zero. The labels behind gOv014_FontMemory are places inside it.
 
         .bss
 
-        .global data_ov014_021b5040
-data_ov014_021b5040:
+        .global gOv014_Scene
+gOv014_Scene:
         .space 0x8
-        .global data_ov014_021b5048
-data_ov014_021b5048:
+        .global gOv014_GameText
+gOv014_GameText:
         .space 0x40
-        .global data_ov014_021b5088
-data_ov014_021b5088:
+        .global gOv014_FontMemory
+gOv014_FontMemory:
         .space 0x58c
         .global data_ov014_021b5614
 data_ov014_021b5614:
@@ -104,6 +101,6 @@ data_ov014_0222194d:
         .global data_ov014_0223194e
 data_ov014_0223194e:
         .space 0x373a
-        .global data_ov014_02235088
-data_ov014_02235088:
+        .global gOv014_MenuDestructor
+gOv014_MenuDestructor:
         .space 0xc

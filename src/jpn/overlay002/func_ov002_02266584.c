@@ -1,24 +1,19 @@
-typedef unsigned int u32;
-struct Record { u32 card:13; u32 bit:1; u32 pad:8; u32 value:8; u32 pad2:2; u32 rest[4]; };
-struct Player { char pad[0x30]; struct Record records[5]; char tail[0x7d4]; };
-struct State { char pad[0xd28]; u32 index; };
-extern struct Player data_ov002_022cf08c[];
-extern struct State data_ov002_022d008c;
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021babc8(int a0, int a1, int a2);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
 int func_ov002_02266584(int player, int arg) {
-    while (data_ov002_022d008c.index < 5) {
-        u32 i = data_ov002_022d008c.index;
+    while (data_ov002_022cf08c.scanIndex < 5) {
+        u32 i = data_ov002_022cf08c.scanIndex;
         if (func_ov002_021babc8(player, i, arg)) {
-            struct Record *rec = &data_ov002_022cf08c[player & 1].records[i];
+            Ov002Slot *rec = &data_ov002_022cf08c.players[player & 1].slots[i];
             if (func_ov002_021e2fc4(((u32)player << 31 & 0x80000000) | 0x4200000 | ((i << 16) & 0x1f0000) | (unsigned short)arg,
-                (unsigned short)(rec->value * 2 + rec->bit), 0)) {
-                data_ov002_022d008c.index++;
+                (unsigned short)(rec->card.index * 2 + rec->card.player), 0)) {
+                data_ov002_022cf08c.scanIndex++;
                 return 0;
             }
         }
-        ++data_ov002_022d008c.index;
+        ++data_ov002_022cf08c.scanIndex;
     }
     return 1;
 }
-

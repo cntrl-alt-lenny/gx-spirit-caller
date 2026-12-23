@@ -15,10 +15,12 @@
  *     mov   r0, r4
  *     mov   r1, #0x0
  *     mov   r2, #0x10
- *     bl    func_020945f4         ; func_020945f4(p, 0, 0x10)
+ *     bl    MI_CpuFill8         ; MI_CpuFill8(p, 0, 0x10)
  *     pop   {r4, pc}
  * .L_020414ac: .word data_020fe8c0
  */
+
+#include <nitro/mi.h>
 
 typedef void (*fn_02041470_t)(void *a, int v, int z);
 typedef struct {
@@ -27,7 +29,6 @@ typedef struct {
 } ctx_02041470_t;
 
 extern void *data_020fe8c0;
-extern void func_020945f4(void *p, int b, int c);
 
 void func_02041470(ctx_02041470_t *ctx, int *p) {
     int v = *p;
@@ -35,5 +36,5 @@ void func_02041470(ctx_02041470_t *ctx, int *p) {
     if (v != 0) {
         fn(&data_020fe8c0, v, 0);
     }
-    func_020945f4(p, 0, 0x10);
+    MI_CpuFill8(p, 0, 0x10);
 }

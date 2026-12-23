@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-extern char data_ov002_022cf1ac[], data_ov002_022cf1a4[], data_ov002_022cf1a8[];
+#include "game/ov002_duel.h"
+
 struct State { char pad[0xd40]; u32 counter; };
 extern struct State data_ov002_022d016c;
 extern int func_ov002_021b9ecc(int a, int b);
@@ -16,13 +16,11 @@ extern int func_020312a0(int x);
 extern void func_ov002_021d91e0(int a,int b,int c);
 extern void func_ov002_021d93e0(int a,int b,int c);
 void func_ov002_021d899c(int a,int b,int c) {
-    int off = (a & 1) * 0x868;
-    int row = b * 20;
     int id;
-    if (c == ((*(u32 *)(data_ov002_022cf1ac + off + row) >> 6) & 1)) return;
+    if (c == ((data_ov002_022cf16c.players[a & 1].slots[b].flags >> 6) & 1)) return;
     id = func_ov002_021b9ecc(a,b);
     func_ov002_021e2d94(a,b,6,c);
-    if (*(unsigned short *)(data_ov002_022cf1a4 + off + row) == 0) return;
+    if (data_ov002_022cf16c.players[a & 1].slots[b].active == 0) return;
     if (b <= 4) {
         if (c != 0) {
             switch (id) {
@@ -68,12 +66,11 @@ void func_ov002_021d899c(int a,int b,int c) {
     }
     if (c != 0) {
         if (func_020310d8(id) != 0) {
-            int v = *(int *)(data_ov002_022cf1a8 + off + row);
+            int v = data_ov002_022cf16c.players[a & 1].slots[b].counter;
             if (v != 0) func_ov002_021d91e0(a,b,-v);
         } else if (func_020312a0(id) != 0) {
-            int v = *(int *)(data_ov002_022cf1a8 + off + row);
+            int v = data_ov002_022cf16c.players[a & 1].slots[b].counter;
             if (v != 0) func_ov002_021d93e0(a,b,-v);
         }
     }
 }
-

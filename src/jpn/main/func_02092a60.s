@@ -5,7 +5,7 @@
         .text
         .extern data_021a654c
         .extern data_027e0000
-        .extern func_02092280
+        .extern OS_GetConsoleType
         .global func_02092a60
         .arm
 func_02092a60:
@@ -31,7 +31,7 @@ func_02092a60:
     ldr r0, [r0]
     cmp r0, #0x0
     beq .L_60
-    bl func_02092280
+    bl OS_GetConsoleType
     and r0, r0, #0x3
     cmp r0, #0x1
     bne .L_70

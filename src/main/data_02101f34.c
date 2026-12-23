@@ -1,7 +1,7 @@
 /* data_02101f34 -- MD5 message-schedule index table (the "g" function),
  * one 16-entry row per compression round (64 bytes, 4x16).
  *
- * Sole consumer func_02077fd8.s (MD5 compression/transform): 4 rounds,
+ * Sole consumer CPSi_md5_block.s (MD5 compression/transform): 4 rounds,
  * each advancing the table base pointer by 16 bytes and reading all 16
  * entries via a runtime loop counter (computed-stride), with a hard
  * `cmp ctr,#0x4` bound proving exactly 4x16=64 elements from the

@@ -1,7 +1,8 @@
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u16 id; u8 count; u8 pad; } Entry;
-extern void Fill32(unsigned int value, void *dest, unsigned int size);
 extern void func_02094688(const void *src, void *dest, unsigned int size);
 int func_ov006_021b805c(char *base) {
 

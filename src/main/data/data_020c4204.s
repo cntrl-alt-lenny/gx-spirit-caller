@@ -35,13 +35,13 @@
         .extern data_020c3fa8
         .extern func_0200aa00
         .extern data_020c4198
-        .extern data_ov006_021d0afc
+        .extern func_ov011_021d0afc
         .extern data_020c3fd0
-        .extern data_ov006_021cc01c
+        .extern func_ov012_021cc01c
         .extern data_020c3ffc
-        .extern data_ov006_021cb700
+        .extern Ov013_RunAcademyScene
         .extern data_020c4044
-        .extern data_ov006_021d0b4c
+        .extern func_ov011_021d0b4c
         .extern data_020c4080
         .extern func_ov008_021aafa4
         .extern data_020c408c
@@ -49,29 +49,29 @@
         .extern data_020c4138
         .extern func_ov010_021b4028
         .extern data_020c4098
-        .extern data_ov000_021b5a14
+        .extern func_ov015_021b5a14
         .extern data_020c3fb0
-        .extern data_ov000_021b5a64
+        .extern func_ov015_021b5a64
         .extern data_020c4020
-        .extern func_ov009_021ad7d4
+        .extern Ov009_RunPasswordScene
         .extern data_020c402c
-        .extern func_ov000_021ace14
+        .extern Ov018_RunTitleScene
         .extern data_020c3fd8
-        .extern func_ov000_021aa4a0
+        .extern Ov021_RunCreditsScene
         .extern data_020c4038
-        .extern func_ov022_021ab460
+        .extern Ov022_RunGameOverScene
         .extern data_020c4168
-        .extern func_ov019_021b26d0
+        .extern Ov019_RunDuelistListScene
         .extern data_020c41dc
-        .extern func_ov014_021b26ec
+        .extern Ov014_RunCharaMakeScene
         .extern data_020c405c
-        .extern data_ov009_021ada1c
+        .extern Ov020_RunQuizScene
         .extern data_020c3ff0
-        .extern data_ov009_021ada6c
+        .extern Ov020_RunQuizCheckScene
         .extern data_020c41f0
         .extern func_ov016_021b2824
         .extern data_020c4108
-        .extern func_ov017_021b2c8c
+        .extern Ov017_RunClosetScene
         .extern data_020c4118
         .extern data_020c41b8
         .extern func_ov004_021d6ed0
@@ -80,7 +80,7 @@
         .extern data_020c4008
         .extern func_0200ac3c
         .extern data_020c40a8
-        .extern data_ov000_021b5614
+        .extern func_ov006_021b5614
         .extern data_020c4148
         .extern func_0200aae4
         .extern data_020c40c8
@@ -139,16 +139,16 @@ data_020c4204:
         .word func_0200aa00
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c4198
-        .word data_ov006_021d0afc
+        .word func_ov011_021d0afc
         .byte 0x0b, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c3fd0
-        .word data_ov006_021cc01c
+        .word func_ov012_021cc01c
         .byte 0x0c, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c3ffc
-        .word data_ov006_021cb700
+        .word Ov013_RunAcademyScene
         .byte 0x0d, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c4044
-        .word data_ov006_021d0b4c
+        .word func_ov011_021d0b4c
         .byte 0x0b, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c4080
         .word func_ov008_021aafa4
@@ -160,40 +160,40 @@ data_020c4204:
         .word func_ov010_021b4028
         .byte 0x05, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00
         .word data_020c4098
-        .word data_ov000_021b5a14
+        .word func_ov015_021b5a14
         .byte 0x05, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00
         .word data_020c3fb0
-        .word data_ov000_021b5a64
+        .word func_ov015_021b5a64
         .byte 0x05, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00
         .word data_020c4020
-        .word func_ov009_021ad7d4
+        .word Ov009_RunPasswordScene
         .byte 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c402c
-        .word func_ov000_021ace14
+        .word Ov018_RunTitleScene
         .byte 0x12, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c3fd8
-        .word func_ov000_021aa4a0
+        .word Ov021_RunCreditsScene
         .byte 0x15, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c4038
-        .word func_ov022_021ab460
+        .word Ov022_RunGameOverScene
         .byte 0x16, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c4168
-        .word func_ov019_021b26d0
+        .word Ov019_RunDuelistListScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00
         .word data_020c41dc
-        .word func_ov014_021b26ec
+        .word Ov014_RunCharaMakeScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00
         .word data_020c405c
-        .word data_ov009_021ada1c
+        .word Ov020_RunQuizScene
         .byte 0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c3ff0
-        .word data_ov009_021ada6c
+        .word Ov020_RunQuizCheckScene
         .byte 0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c41f0
         .word func_ov016_021b2824
         .byte 0x05, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00
         .word data_020c4108
-        .word func_ov017_021b2c8c
+        .word Ov017_RunClosetScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00
         .word data_020c4118
         .word func_ov007_021b2280
@@ -208,7 +208,7 @@ data_020c4204:
         .word func_0200ac3c
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c40a8
-        .word data_ov000_021b5614
+        .word func_ov006_021b5614
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4148
         .word func_0200aae4

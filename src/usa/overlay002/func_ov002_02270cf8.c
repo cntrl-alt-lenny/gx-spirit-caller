@@ -1,8 +1,6 @@
+#include "../game/ov002_duel.h"
 #include "../game/ov002_selection.h"
 
-struct Entry { unsigned short field; char pad[18]; };
-struct Player { struct Entry cards[5]; char tail[2052]; };
-extern struct Player data_ov002_022cf0c4[];
 extern int func_ov002_021b9dec(int player, int idx);
 extern int func_ov002_021bc1a8(int a, int b);
 extern int func_ov002_021bc538(int arg0);
@@ -14,7 +12,7 @@ int func_ov002_02270cf8(int player, int a, int b) {
  if (func_ov002_021bc7e8(data_ov002_022cd220.player, player, sum) == 0) return 0;
  if (func_ov002_021b9dec(player, sum) != data_ov002_022cd220.count + 0x1119) return 0;
  if (player != data_ov002_022cd220.player) {
-  if (data_ov002_022cf0c4[player & 1].cards[sum].field == 0) return 0;
+  if (data_ov002_022cf08c.players[player & 1].slots[sum].active == 0) return 0;
  }
  if (func_ov002_021bc538(data_ov002_022cd220.player) == 0) {
   if (player == data_ov002_022cd220.player) {

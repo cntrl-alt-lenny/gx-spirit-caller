@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
 
 struct Event {
     u16 id;
@@ -10,48 +10,17 @@ struct Event {
     u16 pad3 : 1;
 };
 
-struct Word {
-    unsigned int id : 13;
-    unsigned int half : 1;
-    unsigned int pad : 8;
-    unsigned int level : 8;
-    unsigned int pad2 : 2;
-};
-
-struct Entry {
-    struct Word info;
-    char pad[16];
-};
-
-struct Player {
-    char pad[0x30];
-    struct Entry cards[5 + 6];
-    char tail[0x868 - 0x30 - 11 * 0x14];
-};
-
-struct Slot {
-    u16 value;
-    char pad[18];
-};
-
-struct Side {
-    struct Slot slots[11];
-    char tail[0x868 - 11 * 0x14];
-};
-
-extern struct Player data_ov002_022cf08c[];
-extern struct Side data_ov002_022cf0c4[];
 extern int func_ov002_0222187c(void *self, struct Event *event);
 
 int func_ov002_02221d4c(struct Event *self, struct Event *event) {
     int player = self->player;
     int idx = self->idx;
-    struct Word *w = &data_ov002_022cf08c[player & 1].cards[idx].info;
+    Ov002CardWord *w = &data_ov002_022cf08c.players[player & 1].slots[idx].card;
 
-    if (self->value != w->level * 2 + w->half) {
+    if (self->value != w->index * 2 + w->player) {
         return 0;
     }
-    if (data_ov002_022cf0c4[player & 1].slots[idx].value == 0) {
+    if (data_ov002_022cf08c.players[player & 1].slots[idx].active == 0) {
         return 0;
     }
     return func_ov002_0222187c(self, event);

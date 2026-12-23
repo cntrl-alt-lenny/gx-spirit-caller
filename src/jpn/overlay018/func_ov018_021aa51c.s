@@ -1,20 +1,20 @@
-; func_ov018_021aa51c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov018_LoadBackground — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_02103fcc
-        .extern data_ov018_021ad658
-        .extern data_ov018_021ad780
-        .extern data_ov018_021ad7c8
+        .extern gOv018_BgFiles
+        .extern gOv018_Allocator
+        .extern gOv018_Title
         .extern data_ov018_021ae154
         .extern func_02006bf0
         .extern Task_Invoke
         .extern func_0201d428
         .extern func_0201e564
-        .global func_ov018_021aa51c
+        .global Ov018_LoadBackground
         .arm
-func_ov018_021aa51c:
+Ov018_LoadBackground:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
     ldr r4, _LIT0
     mov r9, r0
@@ -119,8 +119,8 @@ func_ov018_021aa51c:
     orr r1, r1, #0x8
     strh r1, [r0, #0xb4]
     ldmia sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_LIT0: .word data_ov018_021ad780
-_LIT1: .word data_ov018_021ad7c8
+_LIT0: .word gOv018_Allocator
+_LIT1: .word gOv018_Title
 _LIT2: .word data_ov018_021ae154
 _LIT3: .word data_02103fcc
-_LIT4: .word data_ov018_021ad658
+_LIT4: .word gOv018_BgFiles

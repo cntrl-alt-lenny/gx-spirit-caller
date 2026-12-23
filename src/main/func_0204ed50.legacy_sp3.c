@@ -14,7 +14,7 @@ extern int func_02068998(state_b15_t *);
 extern unsigned short func_020689b8(unsigned short *);
 extern int func_020689dc(void *);
 extern int func_02068ca0(void *);
-extern unsigned int func_0206eb08(void);
+extern unsigned int SOC_GetHostID(void);
 
 int func_0204ed50(int mode, unsigned int value, void *item) {
     int index = *((unsigned char *)func_020498f0() + 0x14);
@@ -34,7 +34,7 @@ int func_0204ed50(int mode, unsigned int value, void *item) {
                 flag = 0;
             }
         } else {
-            unsigned int code = (u16)func_0206eb08();
+            unsigned int code = (u16)SOC_GetHostID();
             if ((code & 0xffff) == 0xa8c0 ||
                 ((code & 0xff) == 0xac && (code & 0xff00) >= 0x1000 && (code & 0xff00) <= 0x1f00) ||
                 (code & 0xff) == 0x10) {
@@ -51,7 +51,7 @@ int func_0204ed50(int mode, unsigned int value, void *item) {
         } else {
             int args[2];
             int r;
-            args[0] = func_0206eb08();
+            args[0] = SOC_GetHostID();
             args[1] = func_02062528(**(void ***)((char *)func_020498f0() + 4));
             r = func_0204ead0(6, *(void **)((char *)func_020498f0() + index * 4 + 0xf4),
                 func_020689dc(item), func_020689b8(item), args, 2);

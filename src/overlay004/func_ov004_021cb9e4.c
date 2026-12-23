@@ -1,4 +1,8 @@
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
 
 typedef struct Obj {
     int resource, unused, dest, offset;
@@ -7,7 +11,6 @@ typedef struct Obj {
     u16 flags;
     char tail[18];
 } Obj;
-extern void Fill32(unsigned int value, void *dest, int size_bytes);
 extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short c2);
 extern void func_02001d68(int arg);
 extern int func_02006c0c(void *, int, int);
@@ -16,13 +19,6 @@ extern int func_0201d47c(Obj *o);
 extern int func_0201d760(int arg);
 extern int func_0201e5b8(Obj *o);
 extern char *func_0202c0c0(int id);
-extern void func_0208c940(void);
-extern void *func_0208dd9c(void);
-extern int func_0208de4c(void);
-extern int func_0208e0a0(void);
-extern int OS_SPrintf(signed char *, const signed char *, ...);
-extern void func_02094504(int, int, int);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void func_ov000_021abd50(Ov000Curve *p, int start, int base, int type, int a, int b, int c, int hi, int margin);
 extern void func_ov004_021c9fcc(void *rec, int a, int b, int c, int d);
 extern void func_ov004_021ca4f8(void);
@@ -57,8 +53,8 @@ void func_ov004_021cb9e4(void) {
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | 3;
     *(volatile u32 *)0x04001018 = 0;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x4410;
-    func_02094504(0,func_0208de4c(),0x20);
-    func_02094504(0,func_0208e0a0(),0x1000);
+    MIi_CpuClearFast(0,G2S_GetBG2CharPtr(),0x20);
+    MIi_CpuClearFast(0,G2S_GetBG2ScrPtr(),0x1000);
     resource = func_02006c0c(data_ov004_02209bd4,4,0);
     func_0201d47c(&a);
     a.resource = resource;
@@ -92,7 +88,7 @@ void func_ov004_021cb9e4(void) {
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
     *(volatile u32 *)0x0400101c = 0;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x604;
-    func_02094504(0,(int)func_0208dd9c(),0x40);
+    MIi_CpuClearFast(0,(int)G2S_GetBG3CharPtr(),0x40);
     resource = func_02006c0c(data_ov004_02209c14,4,0);
     func_0201d47c(&b);
     b.resource = resource;
@@ -113,9 +109,9 @@ void func_ov004_021cb9e4(void) {
     func_0201e5b8(&c);
     Task_Invoke((void *)resource);
     func_02001bc8(colors,0x7fff,0x3128);
-    func_02094550((int *)colors,(int *)0x05000640,0x20);
+    MIi_CpuCopyFast((int *)colors,(int *)0x05000640,0x20);
     func_02001bc8(colors,0x3860,0x779b);
-    func_02094550((int *)colors,(int *)0x05000660,0x20);
+    MIi_CpuCopyFast((int *)colors,(int *)0x05000660,0x20);
     func_ov004_021cbf60(0);
     for (i=0;i<3;i++) func_ov004_021cb63c(i+6,func_0202c0c0(i+0x3b8),0x80);
     resource = func_02006c0c(data_ov004_02209c4c,4,0);
@@ -126,13 +122,13 @@ void func_ov004_021cb9e4(void) {
     d.dest = 0;
     d.size = 0x20;
     func_0201e5b8(&d);
-    func_02094550((int *)func_0201d760(resource),(int *)self->palette,0x20);
+    MIi_CpuCopyFast((int *)func_0201d760(resource),(int *)self->palette,0x20);
     Task_Invoke((void *)resource);
     func_ov004_021c9fcc(&self->sprites,(int)data_ov004_02209c60,2,0x8080,1);
     func_ov004_021d8648(data_ov004_022915e8);
     layers((volatile u32 *)0x04000000,14,1);
     layers((volatile u32 *)0x04001000,12,1);
-    func_0208c940();
+    GX_DispOn();
     *(volatile u32 *)0x04001000 |= 0x10000;
     Fill32(0,self->drawn,sizeof(self->drawn));
     self->selection=-1;

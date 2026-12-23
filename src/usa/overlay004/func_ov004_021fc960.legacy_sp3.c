@@ -4,7 +4,7 @@ int func_ov004_021fc960(void) {
     int result;
 
     func_ov004_021fc9d0(3);
-    result = func_0209edec(func_ov004_021fc8dc, &data_ov004_02293a08->parentParam);
+    result = WM_SetParentParameter(func_ov004_021fc8dc, &data_ov004_02293a08->parentParam);
     if (result == 2) {
         return 1;
     }

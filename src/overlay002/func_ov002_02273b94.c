@@ -1,12 +1,5 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
-
-struct D016cLocal {
-    char _pad[0xd70];
-    int f_d70;
-    char _pad2[4];
-    int f_d78;
-};
-extern struct D016cLocal data_ov002_022d016c;
 
 struct Cd318Local {
     unsigned int low_byte : 8;
@@ -52,7 +45,7 @@ L_74:
 
 L_a0:
     if (func_ov002_022593f4() == 0) goto L_c0;
-    func_ov002_021d7a1c(data_ov002_022d016c.f_d70, data_ov002_022d016c.f_d78);
+    func_ov002_021d7a1c(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedIndex);
     goto L_ec;
 L_c0:
     data_ov002_022cd318.low_byte = data_ov002_022cd318.low_byte - 1;

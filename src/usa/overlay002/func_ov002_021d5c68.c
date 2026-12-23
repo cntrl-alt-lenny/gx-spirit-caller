@@ -1,16 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct Card { unsigned id:13; unsigned bit13:1; unsigned rest14:8; unsigned value:8; unsigned rest30:2; };
-struct Entry { struct Card card; char pad[16]; };
-struct Player { char pad[48]; struct Entry cards[5]; char tail[2004]; };
-struct Flags { u32 flags; char pad[16]; };
-struct FlagPlayer { struct Flags cards[5]; char tail[2052]; };
-struct Counts { u16 count; char pad[18]; };
-struct CountPlayer { struct Counts cards[5]; char tail[2052]; };
-extern struct Player data_ov002_022cf08c[];
-extern struct FlagPlayer data_ov002_022cf0cc[];
-extern struct CountPlayer data_ov002_022cf0c4[];
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021b9dec(int a, int b);
 extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);
 extern int func_ov002_021d8fd0(int flag, int arg1, int arg2);
@@ -24,7 +13,7 @@ void func_ov002_021d5c68(int flag, u16 a, u16 b, int mode) {
  int q=(u8)b;
  int y=(u8)(b>>8);
  if(mode==10) {
-  switch(data_ov002_022cf08c[p&1].cards[x].card.id) {
+  switch(data_ov002_022cf08c.players[p&1].slots[x].card.id) {
   case 0x13ea:
    func_ov002_021d8fd0(p,x,1-q);
    break;
@@ -33,17 +22,17 @@ void func_ov002_021d5c68(int flag, u16 a, u16 b, int mode) {
  }
  func_ov002_021d46ac((u16)((flag?0x8000:0)|0x42),a,b,(u16)mode);
  {
- u32 f=data_ov002_022cf0cc[q&1].cards[y].flags;
+ u32 f=data_ov002_022cf08c.players[q&1].slots[y].flags;
  int s=(f>>6)&1;
  int t=((f>>1)|(f>>2))&1;
- int h=data_ov002_022cf0c4[q&1].cards[y].count;
+ int h=data_ov002_022cf08c.players[q&1].slots[y].active;
  int r=h & ~s;
  if(r & ~t) {
   switch(func_ov002_021b9dec(q,y)) {
   case 0x13c3: {
-   struct Card *c=&data_ov002_022cf08c[q&1].cards[y].card;
+   Ov002CardWord *c = &data_ov002_022cf08c.players[q&1].slots[y].card;
    int id=func_ov002_021b9dec(q,y);
-   u16 index=(u16)(c->value*2+c->bit13);
+   u16 index=(u16)(c->index*2+c->player);
    u32 packed=(((u32)q<<31)&0x80000000)|0x200000;
    packed |= 0x30000000;
    packed |= (y<<16)&0x1f0000;

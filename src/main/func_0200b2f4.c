@@ -1,4 +1,4 @@
-extern void Fill32(int val, void *dest, int size);
+#include <nitro/mi.h>
 
 typedef struct {
     int field0;

@@ -1,7 +1,7 @@
 /* OSi_PostIrqEvent: pop one entry from the irq-event queue at slot `idx`.
  * Calls the registered callback (if any), sets the OS-tracked bit at
  * `0x027e3ff8` (DTCM kernel IRQ state), then stops if the entry
- * is marked to stay enabled, or switches the interrupt off with func_020905dc(mask).
+ * is marked to stay enabled, or switches the interrupt off with OS_DisableIrqMask(mask).
  *
  *     stmdb sp!, {r4, r5, lr}
  *     sub   sp, sp, #0x4
@@ -34,7 +34,7 @@
  *     ldmneia sp!, {r4, r5, lr}
  *     bxne  lr                       ; done if flags[idx] is nonzero
  *     mov   r0, r5
- *     bl    func_020905dc            ; else hand off to dispatch
+ *     bl    OS_DisableIrqMask            ; else hand off to dispatch
  *     add   sp, sp, #0x4
  *     ldmfd sp!, {r4, r5, lr}
  *     bx    lr
@@ -72,9 +72,9 @@
  */
 
 #include "game/irq_callback.h"
+#include <nitro/os_irq.h>
 
 extern unsigned short data_021024a0[];      /* slot → bit-shift table */
-extern int            func_020905dc(int mask);
 
 void OSi_PostIrqEvent(int idx) {
     int mask = 1 << data_021024a0[idx];
@@ -88,5 +88,5 @@ void OSi_PostIrqEvent(int idx) {
         block[0xffe] = block[0xffe] | mask;
     }
     if (data_021a6354[idx].enabled != 0) return;
-    func_020905dc(mask);
+    OS_DisableIrqMask(mask);
 }

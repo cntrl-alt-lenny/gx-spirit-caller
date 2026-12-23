@@ -7,8 +7,8 @@
  * func_0202af40/func_0202c070/func_0202c1ac (all already-matched,
  * same call chain). +0x20..+0x2b has no accessor found in any matched
  * or raw-.s code checked -- an honest gap, not a guess. Reused across
- * ov006 and ov021 (data_ov021_021ace8c runs the identical call chain,
- * confirmed via src/overlay021/Audio_Init.c). */
+ * ov006 and ov021 (gOv021_GameText runs the identical call chain,
+ * confirmed via src/overlay021/Ov021_LoadTexts.c). */
 typedef struct {
     int   chan;        /* +0x00: written only in func_0202ae1c's chan>=0 path */
     void *h04, *h08, *h0c, *h10, *h14; /* +0x04..+0x14 */

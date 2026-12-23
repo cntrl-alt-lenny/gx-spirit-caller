@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 typedef struct {
     unsigned char active, mode, flag, pad;
     int value, count, state;
@@ -8,7 +10,6 @@ extern unsigned char data_0219dc8c[];
 extern void *func_020498f0(void);
 /* The existing void definition drops the allocator result used here in r0. */
 extern void *func_020454cc(int arg0, int arg1);
-extern unsigned long long func_020930b0(void);
 int func_0205190c(int mode, void *arg) {
     Timer *p = arg;
     if (func_020498f0() == 0) return 1;
@@ -28,8 +29,8 @@ int func_0205190c(int mode, void *arg) {
         data_0219dc84->value = p->value;
         data_0219dc84->count = 0;
         data_0219dc84->state = 0;
-        data_0219dc84->start = func_020930b0();
-        data_0219dc84->tick = func_020930b0();
+        data_0219dc84->start = OS_GetTick();
+        data_0219dc84->tick = OS_GetTick();
         return 0;
     case 1:
         if (*(int *)p != 0) data_0219dc8c[0] = 1;

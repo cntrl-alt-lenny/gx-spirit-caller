@@ -2,7 +2,7 @@
  *
  * dsd split this single 96-byte (16-record) table into 3 sub-symbols
  * by literal-pool address (data_020c3198/9a/9c), because the sole
- * consumer (func_02090330, GLOBAL_ASM/no-match .s) loads a pointer to
+ * consumer (GX_BeginLoadTex, GLOBAL_ASM/no-match .s) loads a pointer to
  * each FIELD offset within the same record separately, not the record
  * base. The first 4 bytes (record 0's field0/field1) sat in an
  * unclaimed delinks.txt gap with no owning file -- dsd auto-filled them
@@ -10,7 +10,7 @@
  * a real source file. Structurally identical to the already-shipped
  * cm-data-020b52d8-carve precedent, except the sole consumer stays .s
  * (never matched to C), so data_020c319a/data_020c319c remain in
- * symbols.txt as address-only markers -- func_02090330.s references
+ * symbols.txt as address-only markers -- GX_BeginLoadTex.s references
  * them as data_020c3198+2 / data_020c3198+4 (verified identical
  * relocation targets), not as independent symbols any more.
  */

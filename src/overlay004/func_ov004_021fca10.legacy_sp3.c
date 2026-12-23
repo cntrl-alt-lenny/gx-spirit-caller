@@ -6,7 +6,7 @@ int func_ov004_021fca10(void) {
     if ((unsigned int)(data_ov004_02293c68->state - 4) <= 2) {
         return 1;
     }
-    result = func_0209ee10(func_ov004_021fc864);
+    result = WM_StartParent(func_ov004_021fc864);
     if (result != 2) {
         func_ov004_021fcc10(result);
         return 0;

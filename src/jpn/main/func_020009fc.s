@@ -1,11 +1,11 @@
-; func_020009fc — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; do_autoload — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020009fc
+        .global do_autoload
         .arm
-func_020009fc:
+do_autoload:
     ldr r0, _LIT0
     ldr r1, [r0]
     ldr r2, [r0, #0x4]

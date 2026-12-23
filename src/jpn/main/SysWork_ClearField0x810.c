@@ -19,8 +19,9 @@
  * order vs libc memset is dsd-normalized here as a raw extern.
  */
 
+#include <nitro/mi.h>
+
 extern char *GetSystemWork(void);
-extern void Fill32(int value, void *dest, int count);
 
 void SysWork_ClearField0x810(void) {
     Fill32(0, GetSystemWork() + 0x810, 0x20);

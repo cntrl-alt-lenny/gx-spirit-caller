@@ -1,7 +1,8 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef enum { FIRST, SECOND } Selection;
 /* Copy32's assembly definition omits its three arguments. */
-extern void Copy32(const void *src, void *dst, int size);
 extern int func_ov006_021b5ee4(char *base);
 extern int func_ov006_021b78ac(void *p, int slot);
 extern int func_ov006_021b7920(void *self, int idx);

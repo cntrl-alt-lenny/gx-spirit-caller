@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 typedef struct {
     void **object;
     unsigned int state;
@@ -10,7 +12,6 @@ extern int func_02045230(void);
 extern void func_02047978(void);
 extern void func_02048040(int, int);
 extern int func_02055f78(void **a0);
-extern unsigned long long func_02092fc8(void);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned int, int);
 
 void func_020480b0(void) {
@@ -27,7 +28,7 @@ void func_020480b0(void) {
         if (data_0219db98->object != 0 && *data_0219db98->object != 0)
             func_02055f78(data_0219db98->object);
         if (data_0219db98->active != 0) {
-            diff = (func_02092fc8() - data_0219db98->tick) << 6;
+            diff = (OS_GetTick() - data_0219db98->tick) << 6;
             if (_ll_udiv(diff, 0x82ea, 0) > 0xea60) {
                 func_02048040(6, -0xee8e);
                 data_0219db98->active = 0;

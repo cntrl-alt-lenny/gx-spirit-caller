@@ -1,6 +1,6 @@
+#include "../game/match_record.h"
 #include <nitro/types.h>
 
-extern void *func_0204987c(void);
 extern s32 func_0204b20c(s32);
 
 s32 func_0204c310(s32 *a0, u32 a1) {

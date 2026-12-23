@@ -1,7 +1,7 @@
-; data_02102280 (12 bytes, 4-aligned): VecFx32 (libs/nitro/include/
-; nitro/fx_vec.h) -- write-only runtime scratch, NOT constant transform
+; data_02102280 (12 bytes, 4-aligned): three fixed-point words
+; (x, y, z) -- write-only runtime scratch, NOT constant transform
 ; data despite living in .data: the translation (row 3) of a 4-row
-; matrix buffer assembled on-stack by func_02083aa8 (dispatch table
+; matrix buffer assembled on-stack by NNSi_G3dFuncSbc_BB (dispatch table
 ; data_021022e0 slot 7) ahead of a GX FIFO MTX_MULT_4x3 command.
 ; See docs/research/data/cm-restock-carve-2-2026-08-08.md for the full
 ; consumer/relocation writeup (relocs.txt from:0x02083dac).

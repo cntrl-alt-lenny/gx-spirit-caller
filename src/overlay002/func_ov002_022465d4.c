@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 extern int func_0202e234(int x);
 extern int func_ov002_021ae4a0(int x, int y);
 extern void func_ov002_021af9d0(int player, int phase, int card, int arg);
@@ -17,10 +19,9 @@ struct State {
  char pad0[0x5d4]; int active; char pad1[4]; unsigned char kind;
  char pad2[0xa3]; int step; union { int index; void *ptr; } player; int running; int result;
 };
-struct Global { char pad0[0xcec]; int player; char pad1[0x54]; int ready; char pad2[8]; int status; char pad3[8]; int card; int value; int choice; char pad4[8]; int side; int index; };
 struct Flags { char pad[0x300]; unsigned int unused:5; unsigned int done:1; unsigned int rest:26; };
 extern struct State data_ov002_022ce288;
-extern struct Global data_ov002_022d016c;
+
 extern struct Flags data_ov002_022cd968;
 extern int data_ov002_022cd744[];
 extern char data_ov002_022cacbc[];
@@ -63,22 +64,22 @@ int func_ov002_022465d4(void) {
   }
   return 1;
  case 2:
-  if (data_ov002_022d016c.ready == 0) { data_ov002_022ce288.step = 50; return 1; }
+  if (data_ov002_022cf16c.dialogResult == 0) { data_ov002_022ce288.step = 50; return 1; }
   data_ov002_022ce288.step = 10;
-  data_ov002_022d016c.status = 0;
+  data_ov002_022cf16c.selectionDone = 0;
   return 1;
  case 10:
   func_ov002_022592b8(4);
   data_ov002_022ce288.step++;
   return 1;
  case 11:
-  if (data_ov002_022d016c.status == 0) { data_ov002_022ce288.step = 5; return 1; }
-  switch (data_ov002_022d016c.choice) {
+  if (data_ov002_022cf16c.selectionDone == 0) { data_ov002_022ce288.step = 5; return 1; }
+  switch (data_ov002_022cf16c.selectedAction) {
   case 3:
    data_ov002_022ce288.step = 30;
    return 1;
   case 1:
-   func_ov002_021af9d0(data_ov002_022d016c.side, data_ov002_022d016c.index - 11, -1, data_ov002_022d016c.index);
+   func_ov002_021af9d0(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea - 11, -1, data_ov002_022cf16c.selectedArea);
    data_ov002_022ce288.step--;
    return 1;
   default:
@@ -97,34 +98,28 @@ int func_ov002_022465d4(void) {
   data_ov002_022ce288.step = 30;
   return 1;
  case 30:
-  switch (data_ov002_022d016c.index) {
+  switch (data_ov002_022cf16c.selectedArea) {
   case 11:
-   if (func_0202e234(data_ov002_022d016c.card) != 0) func_ov002_022582b4(0);
+   if (func_0202e234(data_ov002_022cf16c.selectedId) != 0) func_ov002_022582b4(0);
    else func_ov002_022583b4(1, 0, 0);
    break;
   case 12: case 13: case 14: case 15:
-   func_ov002_02258500(0, data_ov002_022d016c.side, data_ov002_022d016c.index);
+   func_ov002_02258500(0, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea);
    break;
   default:
    func_ov002_02258168(0);
    break;
   }
-  if (data_ov002_022d016c.status != 0) return 1;
+  if (data_ov002_022cf16c.selectionDone != 0) return 1;
   data_ov002_022ce288.result = 1;
   data_ov002_022ce288.running = 0;
   return 1;
  case 50:
   data_ov002_022ce288.player.index = 1 - (int)player;
-  if (data_ov002_022ce288.player.index != data_ov002_022d016c.player) { data_ov002_022ce288.step = 0; return 1; }
+  if (data_ov002_022ce288.player.index != data_ov002_022cf16c.turnPlayer) { data_ov002_022ce288.step = 0; return 1; }
   data_ov002_022ce288.active = 0;
   data_ov002_022ce288.running = 0;
   return 1;
  }
  return 1;
 }
-
-
-
-
-
-

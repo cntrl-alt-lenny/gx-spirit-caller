@@ -1,6 +1,4 @@
-extern void func_02098388(void *buf);
-extern int  func_02098038(void *buf, int arg);
-extern void func_02097ff0(void *buf);
+#include <nitro/fs.h>
 
 struct Buf_207dca8 {
     char _pad8[8];
@@ -16,10 +14,10 @@ int func_0207dca8(int arg)
     int result;
 
     result = 0;
-    func_02098388(&buf);
-    if (func_02098038(&buf, arg) != 0) {
+    FS_InitFile(&buf);
+    if (FS_OpenFile(&buf, arg) != 0) {
         result = buf.f8[0x64 / 4] + buf.f24;
-        func_02097ff0(&buf);
+        FS_CloseFile(&buf);
     }
     return result;
 }

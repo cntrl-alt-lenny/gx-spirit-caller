@@ -13,7 +13,7 @@ extern const u16 data_ov004_0220a870[];     /* L"%04d-%04d-%04d-%04d" */
 extern const u16 data_ov004_0220a898[];     /* L"-------------------" */
 
 extern void func_02093a20(u8 *mac);
-extern void func_020445c0(ConsoleIdentity *identity);
+extern void DWCi_BM_GetWiFiInfo(ConsoleIdentity *identity);
 /* Shows the console's MAC address and Wi-Fi identity on the lower screen. */
 void func_ov004_021e9774(void) {
     u8 mac[MAC_LENGTH];
@@ -25,12 +25,12 @@ void func_ov004_021e9774(void) {
     int i;
 
     func_02093a20(mac);
-    func_020aecb0(text, LINE_LENGTH, data_ov004_0220a834, mac[0], mac[1], mac[2], mac[3], mac[4],
+    swprintf(text, LINE_LENGTH, data_ov004_0220a834, mac[0], mac[1], mac[2], mac[3], mac[4],
                   mac[5]);
     func_ov004_021fec2c(canvas, data_ov004_022091d0.x, data_ov004_022091d0.y,
                         data_ov004_022091d0.width, data_ov004_022091d0.height, TEXT_COLOR,
                         TEXT_FLAGS, text);
-    func_020445c0(&identity);
+    DWCi_BM_GetWiFiInfo(&identity);
     id = identity.id;
     if (id != 0) {
         groups[3] = id % 10 * 1000;
@@ -39,10 +39,10 @@ void func_ov004_021e9774(void) {
             groups[2 - i] = id % 10000;
             id /= 10000;
         }
-        func_020aecb0(text, LINE_LENGTH, data_ov004_0220a870, groups[0], groups[1], groups[2],
+        swprintf(text, LINE_LENGTH, data_ov004_0220a870, groups[0], groups[1], groups[2],
                       groups[3]);
     } else {
-        func_020aecb0(text, LINE_LENGTH, data_ov004_0220a898);
+        swprintf(text, LINE_LENGTH, data_ov004_0220a898);
     }
     func_ov004_021fec2c(canvas, data_ov004_022091d8.x, data_ov004_022091d8.y,
                         data_ov004_022091d8.width, data_ov004_022091d8.height, TEXT_COLOR,

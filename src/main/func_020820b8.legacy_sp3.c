@@ -1,5 +1,5 @@
 /* func_020820b8: lazy-init a global state slot. Read data_021a18b8.f_fc;
- * if bit 7 is clear, call func_02082138() then set bit 7 on
+ * if bit 7 is clear, call calcSrtCameraMtx_() then set bit 7 on
  * data_021a1a18.f_fc. Always return &data_021a1a18.
  *
  *     stmfd sp!, {lr}
@@ -8,7 +8,7 @@
  *     ldr   r0, [r0, #0xfc]        ; r0 = data_021a18b8.f_fc
  *     ands  r0, r0, #0x80
  *     bne   .L_done
- *     bl    func_02082138
+ *     bl    calcSrtCameraMtx_
  *     ldr   r0, .L_dst             ; r0 = &data_021a1a18
  *     ldr   r1, [r0, #0xfc]
  *     orr   r1, r1, #0x80
@@ -39,11 +39,11 @@ typedef struct {
 
 extern state_021a18b8_t data_021a18b8;
 extern state_021a18b8_t data_021a1a18;
-extern void func_02082138(void);
+extern void calcSrtCameraMtx_(void);
 
 state_021a18b8_t *func_020820b8(void) {
     if (!(data_021a18b8.f_fc & 0x80)) {
-        func_02082138();
+        calcSrtCameraMtx_();
         data_021a18b8.f_fc |= 0x80;
     }
     return &data_021a1a18;

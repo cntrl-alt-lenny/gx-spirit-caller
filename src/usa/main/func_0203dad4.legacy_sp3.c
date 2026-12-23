@@ -1,10 +1,10 @@
-extern int func_0206df1c(void);
+extern int SOCL_CalmDown(void);
 extern int func_0206e73c(void);
 
 int func_0203dad4(void) {
     int r;
 
-    if (func_0206df1c() != 0) {
+    if (SOCL_CalmDown() != 0) {
         return 0;
     }
     r = func_0206e73c();

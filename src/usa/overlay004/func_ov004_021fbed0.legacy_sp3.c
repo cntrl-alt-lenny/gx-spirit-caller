@@ -1,9 +1,8 @@
 #include "ov004_wifi.h"
-
-extern int func_0209e404(void);
+#include <nitro/wm_state.h>
 
 int func_ov004_021fbed0(u16 channel) {
-    int mask = func_0209e404();
+    int mask = WM_GetAllowedChannel();
 
     if (mask == 0x8000) {
         func_ov004_021fc9b0(3);

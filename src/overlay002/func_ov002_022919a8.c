@@ -1,13 +1,12 @@
+#include "game/ov002_duel.h"
+
 typedef struct { unsigned short id; unsigned short side:1; } Card;
-typedef struct { unsigned int field0:13; unsigned int pad13:1; unsigned int bit14:1; unsigned int pad15:17; } S021b9ba0;
-typedef struct { unsigned int id:13; unsigned int rest:19; char pad[16]; } Entry;
-typedef struct { char pad[0x30]; Entry slots[5]; char tail[0x7d4]; } Table;
-extern Table data_ov002_022cf16c[];
+
 extern int data_ov002_022cdc88[];
 extern int func_0202b8f0(int unused0);
 /* The original passes the card ID despite the current void definition. */
 extern int func_0202b920(int id);
-extern int func_ov002_021b9ba0(S021b9ba0 *p);
+extern int func_ov002_021b9ba0(Ov002CardWord *p);
 extern int func_ov002_021bbf50(int arg0);
 extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_021ca2b8(int a);
@@ -21,12 +20,12 @@ int func_ov002_022919a8(Card *card) {
     if (func_ov002_021bbf50(1-card->side) != 0) return 0;
     for (i=0; i<=4; i++) {
         if (func_ov002_022575c8((int)card, card->side, i)) {
-            if (func_ov002_021b9ba0((S021b9ba0 *)&data_ov002_022cf16c[card->side & 1].slots[i])) {
-                Table *base = &data_ov002_022cf16c[card->side & 1];
-                unsigned flags = *(unsigned *)(base->slots[i].pad+12);
+            if (func_ov002_021b9ba0(&data_ov002_022cf16c.players[card->side & 1].slots[i].card)) {
+                Ov002Player *base = &data_ov002_022cf16c.players[card->side & 1];
+                unsigned flags = base->slots[i].flags;
                 if (((flags>>22)&1)+((flags>>23)&1)) {
-                    unsigned v = *(unsigned *)&base->slots[i];
-                    int id = base->slots[i].id;
+                    unsigned v = *(u32 *)&base->slots[i].card;
+                    int id = base->slots[i].card.id;
                     int pos = ((v<<2)>>24)*2+((v<<18)>>31);
                     int n = func_ov002_0223b468(id);
                     int a = func_0202b8f0(id);
@@ -43,5 +42,3 @@ int func_ov002_022919a8(Card *card) {
     }
     return 0;
 }
-
-

@@ -1,5 +1,6 @@
+#include <nnsys/snd_arc_info.h>
+
 extern int func_01ff8000(int *pos, int offset, void *buf, int count);
-extern void *func_020893f0(void);
 extern int data_0219c488;
 typedef struct Slot { unsigned short v; unsigned short w; } Slot;
 extern Slot *data_0219b2fc;
@@ -21,7 +22,7 @@ int func_02038e58(int *pos, unsigned id, char *dst, int size, int off, int base)
     if (((id >> 20) & 0xf) == 0xd) {
         id = data_0219b2fc[id & 0x3f].v;
     }
-    t = ((Obj *)func_020893f0())->tbl;
+    t = ((Obj *)NNS_SndArcGetCurrent())->tbl;
     if (id >= t->cnt) return -1;
     e = &t->e[id];
     rem = e->b - off;

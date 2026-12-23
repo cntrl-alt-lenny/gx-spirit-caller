@@ -1,5 +1,6 @@
 /* Fill32 is an assembly implementation with the ABI (value, destination, size). */
-extern void Fill32(unsigned int value, void *dest, unsigned int size);
+#include <nitro/mi.h>
+
 extern unsigned char data_ov006_0225c4dc[];
 extern unsigned int data_021040ac[];
 /* The original reloads these bytes on each loop iteration. */

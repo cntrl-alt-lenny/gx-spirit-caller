@@ -1,3 +1,5 @@
+#include <nitro/g3.h>
+
 typedef struct { int m[12]; } Mtx;
 struct s_020115a8 { int a,z0,z1,z2,b,z3,z4,z5,c,z6,z7,z8; };
 typedef struct { int m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23; } mtx33_t;
@@ -19,7 +21,6 @@ extern void func_020115e0(mtx33_t *m,int tx,int ty,int tz);
 extern void func_02011620(int *m,int angle);
 extern void func_02011688(int *m,int angle);
 extern void func_020116ec(int *m,int angle);
-extern void func_0208e420(void *m);
 void func_0200c874(Obj *obj,int idx,Mtx *a,Mtx *b) {
  char *baseB;
  Mtx *baseA;
@@ -70,11 +71,11 @@ void func_0200c874(Obj *obj,int idx,Mtx *a,Mtx *b) {
   for(i=0;i<obj->count;i++) {
    if(idx==obj->indices[i]) {
     *(volatile int *)0x04000440=2;
-    func_0208e420((Mtx *)(baseB+matrixOffset));
+    G3_LoadMtx43((Mtx *)(baseB+matrixOffset));
     *(volatile int *)0x0400044c=i;
     *(volatile int *)0x04000440=1;
     func_02011100(((Mtx *)((char *)baseA+matrixOffset))->m,obj->shift);
-    func_0208e420((Mtx *)((char *)baseA+matrixOffset));
+    G3_LoadMtx43((Mtx *)((char *)baseA+matrixOffset));
     *(volatile int *)0x0400044c=i;
     break;
    }

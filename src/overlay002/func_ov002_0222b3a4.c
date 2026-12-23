@@ -3,6 +3,8 @@
  * case 0x80 first (.L_48), then 0x7f (.L_5c), 0x7e (.L_9c), 0x7d (.L_104),
  * 0x78 (.L_124), then 0x79-0x7c share the default body (.L_148).
  */
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short f_0;
     unsigned short f_2;
@@ -14,14 +16,7 @@ struct CE288 {
     int f_5ac;
 };
 
-struct D016C {
-    char pad[0xcec];
-    int f_cec;
-};
-
 extern struct CE288 data_ov002_022ce288;
-extern struct D016C data_ov002_022d016c;
-extern char data_ov002_022d0e6c[];
 
 extern int func_ov002_021bbeac(int a);
 extern int func_ov002_02257878(void *self, int (*fn)());
@@ -36,7 +31,7 @@ int func_ov002_0222b3a4(Self *self) {
 
     switch (state) {
     case 0x80: {
-        data_ov002_022ce288.f_5ac = data_ov002_022d016c.f_cec;
+        data_ov002_022ce288.f_5ac = data_ov002_022cf16c.turnPlayer;
         return 0x7f;
     }
     case 0x7f: {
@@ -60,13 +55,13 @@ int func_ov002_0222b3a4(Self *self) {
         return 0x7d;
     }
     case 0x7d: {
-        unsigned short v = *(unsigned short *)(data_ov002_022d0e6c + 0xb0);
+        unsigned short v = data_ov002_022cf16c.replyValues[0];
         int b = (v >> 8) & 0xff;
         func_ov002_021decac(self, f5ac, b);
         return 0x7e;
     }
     case 0x78:
-        if (f5ac != data_ov002_022d016c.f_cec) {
+        if (f5ac != data_ov002_022cf16c.turnPlayer) {
             return 0;
         }
         data_ov002_022ce288.f_5ac = f5ac ^ 1;

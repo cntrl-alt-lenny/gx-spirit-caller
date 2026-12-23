@@ -1,6 +1,11 @@
 /* The mail screen: the list of mails, the text of the chosen one, and the fades between them.
  * C++ like the original: 021b5b40 constructs data_ov015_021b5e44 and registers its destructor. */
 #include <runtime/sinit.h>
+#include <nitro/fs.h>
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+#include <nitro/std.h>
+#include <runtime/string_size.h>
 
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -164,7 +169,6 @@ extern const char data_ov015_021b5d30[];
 
 void Fill32(int value, void *dest, int size);
 void Copy32(const void *src, void *dest, int size);
-int Strlen(const char *s);
 void Task_Invoke(void *p);
 void Task_InvokeLocked(void *p);
 void *Task_PostLocked(int size, int align, int flags);
@@ -188,41 +192,34 @@ int func_0202adf8(int *text);
 char *func_0202c0c0(int id);
 int func_02037208(int id, int volume, int pan, int flag);
 void func_02038ad4(void *file, void *dest, int size);
-void func_0207deb0(Heap *heap, int a, int b);
+void NNS_FndInitAllocatorForExpHeap(Heap *heap, int a, int b);
 int NNS_G2dGetAnimSequenceByIdx(Archive *archive, u32 index);
 int NNS_G2dGetCellDataByIdx(int *layout, u32 index);
-void func_0207e8b8(Loader *loader);
-void func_0207ec68(Sprites *sprites);
-void func_0207ed94(Sprites *sprites);
-int func_0207f05c(Sprites *sprites, Oam *entries, u16 count);
+void NNS_G2dInitAnimCtrl(Loader *loader);
+void NNS_G2dResetOamManagerBuffer(Sprites *sprites);
+void NNS_G2dApplyOamManagerToHW(Sprites *sprites);
+int NNS_G2dEntryOamManagerOam(Sprites *sprites, Oam *entries, u16 count);
 int func_0207f138(Sprites *sprites, u16 first, u16 count, int side);
-void func_0207f420(void);
+void NNS_G2dInitOamManagerModule(void);
 void NNS_G2dSetCellAnimationSpeed(Animation *animation, int speed);
 int NNS_G2dTickCellAnimation(Animation *animation, int time);
 void NNS_G2dInitCellAnimation(Animation *animation, int cell, int *layout);
-void func_0208c884(int reg, int level);
-void func_0208c8cc(u32 a, u32 b, u32 c);
-void func_0208c940(void);
+void GXx_SetMasterBrightness_(int reg, int level);
+void GX_SetGraphicsMode(u32 a, u32 b, u32 c);
+void GX_DispOn(void);
 int func_0208cc90(void);
-void func_0208d030(u16 bank);
-void func_0208d0bc(u16 bank);
-void func_0208d138(u16 bank);
-void func_0208d1e4(int banks);
-void func_0208d7ac(u16 bank);
-void func_0208d8c0(u16 bank);
-void func_0208da2c(int mode);
-void func_0208e318(int reg, int first, int second, int a, int b);
+void GX_SetBankForSubBGExtPltt(u16 bank);
+void GX_SetBankForSubOBJ(u16 bank);
+void GX_SetBankForSubBG(u16 bank);
+void GX_SetBankForLCDC(int banks);
+void GX_SetBankForBGExtPltt(u16 bank);
+void GX_SetBankForOBJ(u16 bank);
+void GX_SetBankForBG(int mode);
+void G2x_SetBlendAlpha_(int reg, int first, int second, int a, int b);
 void func_0208f2a8(void);
-void func_0208f2f4(void *src, int offset, int size);
 void func_0208f368(void);
-void func_02092904(void *p, int size);
-void func_02094504(int value, int dest, int size);
-void func_020945f4(void *dest, int value, int size);
-void func_02097ea4(void *file, int name, int mode);
-void func_02097ff0(void *file);
-void func_02098038(void *file, void *path);
-void func_02098388(void *file);
-void STD_CopyString(char *dest, const char *src);
+void MIi_CpuClearFast(int value, int dest, int size);
+void MI_CpuFill8(void *dest, int value, int size);
 char *STD_SearchString(char *s, const char *part);
 void *func_02006c0c(const char *path, int align, int flags);
 void func_ov005_021aaf08(Items *items);
@@ -384,13 +381,13 @@ int func_ov015_021b3614(int index, void *dest) {
     offset = row[2];
     size = row[3];
     if (dest == 0) return size;
-    func_02098388(file);
+    FS_InitFile(file);
     func_ov015_021b3528(path, 2);
-    func_02098038(file, path);
-    func_02097ea4(file, offset, 0);
-    func_02092904(dest, 0x200);
+    FS_OpenFile(file, path);
+    FS_SeekFile(file, offset, 0);
+    DC_FlushRange(dest, 0x200);
     func_02038ad4(file, dest, size);
-    func_02097ff0(file);
+    FS_CloseFile(file);
     return size;
 }
 
@@ -468,7 +465,7 @@ void func_ov015_021b37fc(int id, char **tiles) {
     data_ov015_021b5e44.picture.width = 26;
     size = func_ov015_021b3718(0, source);
     text = (char *)Task_PostLocked(size + 1, 4, 0);
-    func_020945f4(text, 0, size + 1);
+    MI_CpuFill8(text, 0, size + 1);
     func_ov015_021b3718(text, source);
     {
         BgControl control = getSubBg0Control();
@@ -804,7 +801,7 @@ int func_ov015_021b46c8(int time) {
     if (fade < 0) screen->fade = 0;
     {
         int level = screen->fade * 31 / screen->fadeLength;
-        func_0208e318(0x04001050, 0x11, 8, level, 31 - level);
+        G2x_SetBlendAlpha_(0x04001050, 0x11, 8, level, 31 - level);
     }
     if (screen->fade == 0) {
         screen->fadeLength = 0;
@@ -821,7 +818,7 @@ int func_ov015_021b4740(int time) {
     if (fade < 0) screen->fade = 0;
     {
         int level = screen->fade * 31 / screen->fadeLength;
-        func_0208e318(0x04001050, 0x11, 8, 31 - level, level);
+        G2x_SetBlendAlpha_(0x04001050, 0x11, 8, 31 - level, level);
     }
     if (screen->fade != 0) return 0;
     *(vu16 *)0x04001050 = 0;
@@ -835,40 +832,40 @@ int func_ov015_021b47cc(void) {
     int i, count;
     Mail *mail;
     Fill32(0, screen, sizeof(Screen));
-    func_0207deb0(&data_ov015_021b5e34, data_02104f1c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&data_ov015_021b5e34, data_02104f1c.heap, 4);
     func_0200592c();
-    func_0208d1e4(0x1ff);
-    func_02094504(0, 0x06800000, 0xa4000);
+    GX_SetBankForLCDC(0x1ff);
+    MIi_CpuClearFast(0, 0x06800000, 0xa4000);
     func_0208cc90();
-    func_0207e8b8(&data_ov015_021b5e44.loader);
+    NNS_G2dInitAnimCtrl(&data_ov015_021b5e44.loader);
     func_02001a34(15);
     Ov015_RegisterCallbacks();
     *(vu16 *)0x04000304 |= 0x8000;
-    func_02094504(0x200, 0x07000000, 0x400);
-    func_02094504(0, 0x05000000, 0x400);
-    func_0208da2c(1);
+    MIi_CpuClearFast(0x200, 0x07000000, 0x400);
+    MIi_CpuClearFast(0, 0x05000000, 0x400);
+    GX_SetBankForBG(1);
     setCharOffset(0);
     setScreenOffset(0);
-    func_0208d8c0(0x30);
-    func_0208d7ac(0x40);
-    func_0208c8cc(1, 0, 0);
+    GX_SetBankForOBJ(0x30);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetGraphicsMode(1, 0, 0);
     *(vu16 *)0x0400000e = (*(vu16 *)0x0400000e & 0x43) | 0x784;
     *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & 0xffcfffef) | 0x10;
     func_02005bfc(1);
-    func_0207f420();
+    NNS_G2dInitOamManagerModule();
     func_0207f138(&data_ov015_021b5e44.banks[0].sprites, 0, 0x80, 0);
-    func_02094504(0x200, 0x07000400, 0x400);
-    func_02094504(0, 0x05000400, 0x400);
-    func_0208d138(4);
-    func_0208d0bc(8);
-    func_0208d030(0x80);
+    MIi_CpuClearFast(0x200, 0x07000400, 0x400);
+    MIi_CpuClearFast(0, 0x05000400, 0x400);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBGExtPltt(0x80);
     *(vu16 *)0x04001008 = (*(vu16 *)0x04001008 & 0x43) | 0xd10;
     *(vu16 *)0x0400100a = (*(vu16 *)0x0400100a & 0x43) | 0xf00;
     *(vu16 *)0x0400100c = (*(vu16 *)0x0400100c & 0x43) | 0x1f88;
     *(vu16 *)0x0400100e = (*(vu16 *)0x0400100e & 0x43) | 0x1f88;
     func_02005bfc(2);
     *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & 0xffcfffef) | 0x200010;
-    func_0207f420();
+    NNS_G2dInitOamManagerModule();
     func_0207f138(&data_ov015_021b5e44.banks[1].sprites, 0, 0x80, 1);
     func_ov015_021b3578(&data_ov015_021b5e44.table, &data_ov015_021b5e44.strings);
     data_ov015_021b5e44.bar = &data_ov015_021b5d4c;
@@ -978,16 +975,16 @@ int func_ov015_021b4ba0(void) {
         func_0208f368();
         for (j = 0; j < 8; j++) {
             func_02001bc8(palette, colors.colors[j], 0);
-            func_02092904(palette, 0x20);
-            func_0208f2f4(palette, 0x100 + j * 0x20, 0x20);
+            DC_FlushRange(palette, 0x20);
+            GXS_LoadBGExtPltt(palette, 0x100 + j * 0x20, 0x20);
         }
     }
     func_0208f2a8();
     data_0210249c = saved;
     data_ov015_021b5e44.fadeLength = 0x14000;
     data_ov015_021b5e44.fade = 0x14000;
-    func_0208c884(0x0400006c, -16);
-    func_0208c884(0x0400106c, -16);
+    GXx_SetMasterBrightness_(0x0400006c, -16);
+    GXx_SetMasterBrightness_(0x0400106c, -16);
     screen->bar->disabled = 1;
     screen->cursor.disabled = 1;
     return 1;
@@ -1002,15 +999,15 @@ int func_ov015_021b50b8(void) {
     int i;
     int level;
     for (i = 0; i < 2; i++) {
-        func_0207ed94(&data_ov015_021b5e44.banks[i].sprites);
-        func_0207ec68(&data_ov015_021b5e44.banks[i].sprites);
+        NNS_G2dApplyOamManagerToHW(&data_ov015_021b5e44.banks[i].sprites);
+        NNS_G2dResetOamManagerBuffer(&data_ov015_021b5e44.banks[i].sprites);
     }
     out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
     out = screen->banks[1].entries;
     counts[1] += func_ov015_021b405c(&screen->banks[1].sprites, &out);
     counts[1] += func_ov015_021b2924(&screen->button, &screen->banks[1].sprites, &out);
     for (i = 0; i < 2; i++) {
-        if (counts[i] > 0) func_0207f05c(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
+        if (counts[i] > 0) NNS_G2dEntryOamManagerOam(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
     }
     setPlanes(0x18);
     setSubPlanes(0x1f);
@@ -1018,16 +1015,16 @@ int func_ov015_021b50b8(void) {
     *(vu16 *)0x0400100a = (*(vu16 *)0x0400100a & ~3);
     *(vu16 *)0x0400100c = (*(vu16 *)0x0400100c & ~3) | 1;
     *(vu16 *)0x0400100e = (*(vu16 *)0x0400100e & ~3) | 3;
-    func_0208c940();
+    GX_DispOn();
     *(vu32 *)0x04001000 |= 0x10000;
     screen->fade -= 0x1000;
     if (screen->fade < 0) screen->fade = 0;
     level = -(screen->fade << 4) / screen->fadeLength;
-    func_0208c884(0x0400006c, level);
-    func_0208c884(0x0400106c, level);
+    GXx_SetMasterBrightness_(0x0400006c, level);
+    GXx_SetMasterBrightness_(0x0400106c, level);
     if (screen->fade == 0) {
-        func_0208c884(0x0400006c, 0);
-        func_0208c884(0x0400106c, 0);
+        GXx_SetMasterBrightness_(0x0400006c, 0);
+        GXx_SetMasterBrightness_(0x0400106c, 0);
         screen->bar->disabled = 0;
         screen->cursor.disabled = 0;
         screen->mode = 2;
@@ -1045,8 +1042,8 @@ int func_ov015_021b52c4(void) {
     Oam *out;
     int counts[2] = { 0, 0 };
     for (i = 0; i < 2; i++) {
-        func_0207ed94(&data_ov015_021b5e44.banks[i].sprites);
-        func_0207ec68(&data_ov015_021b5e44.banks[i].sprites);
+        NNS_G2dApplyOamManagerToHW(&data_ov015_021b5e44.banks[i].sprites);
+        NNS_G2dResetOamManagerBuffer(&data_ov015_021b5e44.banks[i].sprites);
     }
     out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
     out = screen->banks[1].entries;
@@ -1097,7 +1094,7 @@ int func_ov015_021b52c4(void) {
     }
     counts[1] += func_ov015_021b2924(&screen->button, &screen->banks[1].sprites, &out);
     for (i = 0; i < 2; i++) {
-        if (counts[i] > 0) func_0207f05c(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
+        if (counts[i] > 0) NNS_G2dEntryOamManagerOam(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
     }
     if (func_02006194() == 0) {
         switch (screen->mode) {
@@ -1177,26 +1174,26 @@ int func_ov015_021b5818(void) {
     int i;
     int level;
     for (i = 0; i < 2; i++) {
-        func_0207ed94(&data_ov015_021b5e44.banks[i].sprites);
-        func_0207ec68(&data_ov015_021b5e44.banks[i].sprites);
+        NNS_G2dApplyOamManagerToHW(&data_ov015_021b5e44.banks[i].sprites);
+        NNS_G2dResetOamManagerBuffer(&data_ov015_021b5e44.banks[i].sprites);
     }
     out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
     out = screen->banks[1].entries;
     counts[1] += func_ov015_021b405c(&screen->banks[1].sprites, &out);
     counts[1] += func_ov015_021b2924(&screen->button, &screen->banks[1].sprites, &out);
     for (i = 0; i < 2; i++) {
-        if (counts[i] > 0) func_0207f05c(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
+        if (counts[i] > 0) NNS_G2dEntryOamManagerOam(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
     }
     screen->fade -= 0x1000;
     if (screen->fade < 0) screen->fade = 0;
     level = -16 - -(screen->fade << 4) / screen->fadeLength;
-    func_0208c884(0x0400006c, level);
-    func_0208c884(0x0400106c, level);
+    GXx_SetMasterBrightness_(0x0400006c, level);
+    GXx_SetMasterBrightness_(0x0400106c, level);
     if (screen->fade == 0) {
         setPlanes(0);
-        func_0208c884(0x0400006c, -16);
+        GXx_SetMasterBrightness_(0x0400006c, -16);
         setSubPlanes(0);
-        func_0208c884(0x0400106c, -16);
+        GXx_SetMasterBrightness_(0x0400106c, -16);
         done = 1;
     }
     return done;

@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned int a, b;
     unsigned char _pad8[0x14];
@@ -16,8 +18,6 @@ extern state_t data_02102c90;
 extern Flags data_02104f4c;
 extern int func_0201d530(int sel);
 extern int func_0201d4b4(int sel);
-extern void func_02094504(int value, void *dest, unsigned int count);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern int *func_0202b1a8(int a);
 extern int func_0202b100(int a0);
@@ -30,8 +30,8 @@ void func_0202cffc(void) {
     int y;
     int x;
     base = func_0201d530(data_0219ad48.f68);
-    func_02094504(0, (void *)func_0201d4b4(data_0219ad48.f68), 0xc0);
-    func_02094504(0, (void *)(base + 0x220), 0x1800);
+    MIi_CpuClearFast(0, (void *)func_0201d4b4(data_0219ad48.f68), 0xc0);
+    MIi_CpuClearFast(0, (void *)(base + 0x220), 0x1800);
     func_02001d0c(&data_02102c90, 0x40, 3);
     if (data_02104f4c.mode == 0) {
         func_0202ce78((signed char *)func_0202b1a8(data_0219ad48.f4), base + 0x220, 1, 1, 12);
@@ -51,6 +51,6 @@ void func_0202cffc(void) {
             tiles[y][x] = tile;
         }
     }
-    func_02094550((int *)tiles, (int *)func_0201d4b4(data_0219ad48.f68), 0xc0);
+    MIi_CpuCopyFast((int *)tiles, (int *)func_0201d4b4(data_0219ad48.f68), 0xc0);
     data_0219ad48.f10 = 0;
 }

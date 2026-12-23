@@ -8,10 +8,10 @@ typedef struct {
                                * unresolved global "kind==2" dispatch shared with unrelated code */
     int          f1c;         /* +0x1c */
     char         pad_20[4];   /* +0x20-0x23: unconfirmed, true gap */
-    int          f24;         /* +0x24: cross-confirmed by matched func_020534d0.c's own `f_24` */
+    int          f24;         /* +0x24: cross-confirmed by matched DWC_CheckFriendKey.c's own `f_24` */
     char         pad_28[0x14];/* +0x28-0x3b: unconfirmed, true gap */
     unsigned int crc32;       /* +0x3c: CRC-32/IEEE (poly 0xedb88320) over bytes 0x0-0x3b,
-                               * verified by func_020530a0 */
+                               * verified by DWC_CheckUserData */
 } Packet02105b70;
 
 Packet02105b70 data_02105a90;

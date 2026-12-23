@@ -1,3 +1,5 @@
+#include <runtime/string_compare.h>
+
 typedef unsigned char u8;
 typedef struct Obj {
     void *resource;
@@ -14,7 +16,6 @@ typedef struct Table { Pair rows[2][3]; } Table;
 extern const unsigned int data_ov001_021ca268[2][6];
 extern int data_02103fcc[];
 extern const u8 data_ov001_021ca324[];
-extern int func_020aae4c(const u8 *a, const u8 *b);
 extern int func_0201d428(Obj *o);
 extern void *func_02006bf0(const u8 *name, int align, int flags);
 extern int func_0201e564(Obj *o);
@@ -25,7 +26,7 @@ void func_ov001_021c9e44(int index) {
     Obj second;
     int row = data_02103fcc[13] != 0;
     const u8 *name = table.rows[row][index].second;
-    if (func_020aae4c(name, data_ov001_021ca324) != 0) {
+    if (strcmp(name, data_ov001_021ca324) != 0) {
         func_0201d428(&first);
         first.resource = func_02006bf0(name, 4, 0);
         first.f14 = 0;

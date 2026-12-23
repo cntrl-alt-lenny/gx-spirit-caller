@@ -5,9 +5,9 @@
         .text
         .extern data_02103fcc
         .extern data_02104c18
-        .extern data_ov000_021b333c
-        .extern data_ov000_021b3ed8
-        .extern data_ov000_021b3f48
+        .extern func_ov006_021b333c
+        .extern func_ov006_021b3ed8
+        .extern func_ov006_021b3f48
         .extern data_ov004_0220b2a0
         .extern data_ov004_02211230
         .extern func_02000ef8
@@ -23,7 +23,7 @@
         .extern func_0202aeec
         .extern func_0202c158
         .extern func_020325d0
-        .extern func_0208c79c
+        .extern GXx_SetMasterBrightness_
         .extern func_0208e2f4
         .extern func_ov004_021c9eb4
         .global func_ov004_021cb1b0
@@ -41,10 +41,10 @@ func_ov004_021cb1b0:
     bl func_0208e2f4
     ldr r0, _LIT3
     mov r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT4
     mov r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT5
     bl func_ov004_021c9eb4
     mov r0, #0x1
@@ -199,7 +199,7 @@ _LIT6: .word data_ov004_0220b2a0
 _LIT7: .word data_02103fcc
 _LIT8: .word 0x38e38e39
 _LIT9: .word func_020125e8
-_LIT10: .word data_ov000_021b3ed8
-_LIT11: .word data_ov000_021b3f48
+_LIT10: .word func_ov006_021b3ed8
+_LIT11: .word func_ov006_021b3f48
 _LIT12: .word data_02104c18
-_LIT13: .word data_ov000_021b333c
+_LIT13: .word func_ov006_021b333c

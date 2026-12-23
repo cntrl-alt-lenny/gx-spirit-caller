@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct { unsigned int a,b; unsigned char pad8[20]; unsigned int low8:8; unsigned int:24; unsigned char pad20[4]; unsigned int:17; unsigned int mid4:4; unsigned int:11; } state_t;
 typedef struct { unsigned int file; int unk4; int unk8; unsigned int addr; short size; unsigned short unk12; union { unsigned short bits; struct { unsigned short mode:4, flag:1, rest:11; }; }; char pad16[6]; unsigned int a:8,b:8; int tail[2]; } Obj;
 typedef struct { int mode,state,active,hit,unk10,height,y,step; } State;
@@ -13,12 +17,6 @@ extern void Task_Invoke(void *p);
 extern int func_0201d428(Obj *o);
 extern int func_0201e564(Obj *o);
 extern char *func_0202c06c(int id);
-extern void *Vram_GetBankBaseCD(void);
-extern void *func_0208e0c4(void);
-extern void *func_0208e118(void);
-extern int OS_SPrintf(char *buffer,const char *format,...);
-extern void func_02094410(int a,void *b,int c);
-extern void func_0209445c(int *src,int *dst,unsigned int count);
 #define BG0 (*(volatile unsigned int *)0x04001010)
 #define BG1 (*(volatile unsigned int *)0x04001014)
 #define DISP (*(volatile unsigned int *)0x04001000)
@@ -29,13 +27,13 @@ int func_ov016_021b53f0(State *p,int flags,char *text) {
     int version,rows,tile,enable;
     unsigned short *map;
 
-    func_02094410(0,data_ov016_021baad8,32);
-    func_02094410(0,func_0208e118(),1024);
-    func_02094410(0,func_0208e0c4(),1024);
+    MIi_CpuClearFast(0,data_ov016_021baad8,32);
+    MIi_CpuClearFast(0,G2S_GetBG0ScrPtr(),1024);
+    MIi_CpuClearFast(0,G2S_GetBG1ScrPtr(),1024);
     p->mode=flags&15;
     p->active=1;
     vram=(int)Vram_GetBankBaseCD();
-    func_02094410(0,(void *)(vram+0x1f00),0x3800);
+    MIi_CpuClearFast(0,(void *)(vram+0x1f00),0x3800);
     func_02001cec(data_02102bb0,28,16);
     func_0200506c(data_02102bb0,text,(int)(vram+0x1f00),2,2,12);
     version=1;
@@ -54,7 +52,7 @@ int func_ov016_021b53f0(State *p,int flags,char *text) {
     obj.flag=0; obj.size=0;
     func_0201e564(&obj);
     Task_Invoke((void *)obj.file);
-    func_0209445c(data_020b4634,(int *)0x05000400,32);
+    MIi_CpuCopyFast(data_020b4634,(int *)0x05000400,32);
     p->height=*(int *)((char *)data_02102bb0+12)+12;
     switch(p->mode) {
     case 1: {
@@ -87,7 +85,7 @@ int func_ov016_021b53f0(State *p,int flags,char *text) {
     }
     }
     { int next,y,x;
-    map=(unsigned short *)((char *)func_0208e118()+0x44);
+    map=(unsigned short *)((char *)G2S_GetBG0ScrPtr()+0x44);
     next=248;
     rows=p->height/8;
     if(p->height%8) rows++;
@@ -97,7 +95,7 @@ int func_ov016_021b53f0(State *p,int flags,char *text) {
     }
     }
     { int y,x; unsigned short *border;
-    border=(unsigned short *)((char *)func_0208e0c4()+2);
+    border=(unsigned short *)((char *)G2S_GetBG1ScrPtr()+2);
     for(y=0;y<rows+2;y++) {
         for(x=0;x<30;x++) {
             switch(x) {

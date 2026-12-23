@@ -9,7 +9,7 @@ typedef struct { int field_0; void *field_4; } State;
 extern State *data_0219dba0;
 extern int func_02047790(void);
 extern int func_02048094(void);
-extern int func_02052e90(context_t *self, state_v_t *p);
+extern int DWC_GetGsProfileId(context_t *self, state_v_t *p);
 extern int func_020556c4(void **a0, int a1, int *out);
 extern int func_02055744(int *self, int index, Output *out);
 int func_02048880(state_v_t *entry, Output *out) {
@@ -18,7 +18,7 @@ int func_02048880(state_v_t *entry, Output *out) {
     enum { FALSE, TRUE } result;
     if (data_0219dba0 == 0 || func_02047790() == 0) return 0;
     /* The context accessor exposes its pointer value as an integer. */
-    id = func_02052e90((context_t *)func_02048094(), entry);
+    id = DWC_GetGsProfileId((context_t *)func_02048094(), entry);
     if (id > 0) {
         if (func_020556c4(data_0219dba0->field_4, id, &index) != 0) return 0;
     }

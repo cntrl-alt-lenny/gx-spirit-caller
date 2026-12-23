@@ -1,13 +1,10 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_duel.h"
+
 struct Card { unsigned id:13; unsigned rest:19; };
 struct Entry { struct Card card; u16 priority; u16 pad; u16 active; u16 node; int value; unsigned flags; };
 struct View { char pad[48]; struct Entry first; char gap[80]; struct Entry back; };
-struct Player { char pad[48]; struct Entry cards[5]; struct Entry back[5]; char tail[1904]; };
 struct Node { u16 key; u16 kind:4; u16 rest:12; u16 value; u16 next; };
-extern struct Player data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
-extern char data_ov002_022cf1a6[];
+
 extern struct Node data_ov002_022d0650[];
 extern unsigned int func_0202b878(int id);
 extern int func_ov002_021c1ad0(int self, int idx);
@@ -19,10 +16,8 @@ extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_021c8950(int player,int slot,int exclude) {
  int i,side;
  int max,result;
- int off=(player&1)*0x868;
- int index=slot*20;
  max=0;
- int id=data_ov002_022cf16c[player&1].cards[slot].card.id;
+ int id=data_ov002_022cf16c.players[player&1].slots[slot].card.id;
  int mask=func_ov002_021c1ad0(player,slot);
  int mask2=func_ov002_021c1d4c(player,slot);
 
@@ -32,13 +27,13 @@ int func_ov002_021c8950(int player,int slot,int exclude) {
  if(id==0) return 0;
  result=func_0202b878(id);
  if(slot>=5) return (u16)result;
- if(*(u16 *)(data_ov002_022cf1a4+off+index)==0) return (u16)result;
+ if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return (u16)result;
  if(id==0x19ed) {
   int pair=func_ov002_021b3618(player,slot);
   if(pair!=0xffff) return func_ov002_021c8940((u8)pair,(u8)((u16)pair>>8));
  }
  for(side=0;side<2;side++) {
-  p=(struct View *)&data_ov002_022cf16c[side&1];
+  p=(struct View *)&data_ov002_022cf16c.players[side&1];
   i=0;
   blocked=mask2 & ((player!=side)+1);
   for(;i<5;i++) {
@@ -51,7 +46,7 @@ int func_ov002_021c8950(int player,int slot,int exclude) {
    p=(struct View *)((char *)p+20);
   }
  }
- side=*(u16 *)(data_ov002_022cf1a6+off+index);
+ side=data_ov002_022cf16c.players[player&1].slots[slot].chain;
  if(side) do {
   struct Node *n=&data_ov002_022d0650[side];
   int key=n->key;
@@ -82,11 +77,9 @@ int func_ov002_021c8950(int player,int slot,int exclude) {
    }
    break;
   case 10: {
-   struct View *q;
-   q=(struct View *)((char *)&data_ov002_022cf16c[owner&1]+pos*20);
    {
-    int other=q->first.card.id;
-    if(other && ((q->first.active & ~((q->first.flags>>6)&1)) & ~(((q->first.flags>>1)|(q->first.flags>>2))&1)) && q->first.priority>max && exclude!=q->first.priority) {
+    int other=data_ov002_022cf16c.players[owner&1].slots[pos].card.id;
+    if(other && ((data_ov002_022cf16c.players[owner&1].slots[pos].active & ~((data_ov002_022cf16c.players[owner&1].slots[pos].flags>>6)&1)) & ~(((data_ov002_022cf16c.players[owner&1].slots[pos].flags>>1)|(data_ov002_022cf16c.players[owner&1].slots[pos].flags>>2))&1)) && data_ov002_022cf16c.players[owner&1].slots[pos].serial>max && exclude!=data_ov002_022cf16c.players[owner&1].slots[pos].serial) {
      switch(func_0202b878(other)) {
      case 0x17:
       if((mask2 & ((player!=owner)+1))<=0) break;
@@ -95,7 +88,7 @@ int func_ov002_021c8950(int player,int slot,int exclude) {
       if((mask & ((player!=owner)+1))>0) continue;
       break;
      }
-     if(other==0x149f) {max=q->first.priority;result=1;}
+     if(other==0x149f) {max=data_ov002_022cf16c.players[owner&1].slots[pos].serial;result=1;}
     }
    }
    break;

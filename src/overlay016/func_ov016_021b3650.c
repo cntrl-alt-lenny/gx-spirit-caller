@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+
 typedef struct { unsigned int a,b; unsigned char pad[0x14]; struct {unsigned int low8:8; unsigned int:24;}; unsigned char pad20[4]; struct {unsigned int:17; unsigned int mid4:4; unsigned int:11;}; } state_t;
 typedef struct {
     void *task;
@@ -26,10 +29,6 @@ extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Obj *);
 extern char *func_0202c0c0(int id);
-extern int func_0208df60(void);
-extern int func_0208e1cc(void);
-extern void func_02094504(int,void *,unsigned int);
-extern void func_02094550(int *,int *,unsigned int);
 extern void func_ov016_021b39e4(void *);
 extern void func_ov016_021b398c(void *,void *);
 extern void func_ov016_021b296c(int,char *,char *,int);
@@ -44,10 +43,10 @@ int func_ov016_021b3650(void *arg) {
     int tile;
     int y,x;
     unsigned int enabled;
-    func_02094504(0,(void *)(func_0208df60()+0x40),0x580);
+    MIi_CpuClearFast(0,(void *)(G2_GetBG0CharPtr()+0x40),0x580);
     func_02001d0c(&data_02102c90,0x16,2);
     text=func_0202c0c0(0x6b8);
-    base=func_0208df60();
+    base=G2_GetBG0CharPtr();
     func_02005088((int)&data_02102c90,text,base+0x40,(0xb0-func_020054a4(func_0202c0c0(0x6b8),12))/2+1,2,12);
     *(volatile unsigned short *)0x0400000c=(*(volatile unsigned short *)0x0400000c & 0x43)|0x4304;
     func_0201d47c(&obj);
@@ -57,9 +56,9 @@ int func_ov016_021b3650(void *arg) {
     obj.size=0x60;
     func_0201e5b8(&obj);
     Task_Invoke(obj.task);
-    tiles=(unsigned short *)(func_0208e1cc()+0x182);
+    tiles=(unsigned short *)((char *)G2_GetBG1ScrPtr()+0x182);
     tile=0x106;
-    func_02094550(data_020b4728,(int *)0x5000000,0x20);
+    MIi_CpuCopyFast(data_020b4728,(int *)0x5000000,0x20);
     for (y = 0; y < 14; y++) {
         for (x = 0; x < 30; x++) {
             tiles[x] = tile;
@@ -85,11 +84,11 @@ int func_ov016_021b3650(void *arg) {
     func_ov016_021b296c(0x298,buffer,func_0202c0c0(0x6af),0x800);
     func_ov016_021b296c(0x27c,buffer,func_0202c0c0(0x6b8),0x600);
     func_02001bc8(palette,0x44e1,0x76f4);
-    func_02094550((int *)palette,(int *)0x05000620,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000620,0x20);
     func_02001bc8(palette,0x44e1,0x7f2a);
-    func_02094550((int *)palette,(int *)0x05000640,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000640,0x20);
     func_02001bc8(palette,0x44e1,0x7a8e);
-    func_02094550((int *)palette,(int *)0x05000660,0x20);
+    MIi_CpuCopyFast((int *)palette,(int *)0x05000660,0x20);
     enabled=(*(volatile unsigned int *)0x04000000 & 0x1f00)>>8;
     *(volatile unsigned int *)0x04000000=(*(volatile unsigned int *)0x04000000 & ~0x1f00)|((enabled|7)<<8);
     enabled=(*(volatile unsigned int *)0x04001000 & 0x1f00)>>8;

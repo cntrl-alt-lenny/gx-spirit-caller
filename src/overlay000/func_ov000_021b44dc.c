@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     int data[2];
     signed int key:20;
@@ -21,8 +23,6 @@ typedef struct {
 /* The allocator receives a byte count and returns the new buffer. */
 extern void *Task_PostLocked(unsigned size, int alignment, int flags);
 extern void Task_InvokeLocked(void *p);
-extern void Fill32(unsigned value, void *dest, unsigned size);
-extern void Copy32(const void *src, void *dest, unsigned size);
 
 static inline unsigned int before(Entry *entries, int a, int b) {
     int result;

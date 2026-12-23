@@ -1,4 +1,7 @@
 #include "game/ov004_core.h"
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
 
 typedef struct {
     unsigned int a, b;
@@ -12,9 +15,6 @@ extern void Task_InvokeLocked(void *p);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
 extern int func_020054a4(char *text, int size);
-extern void func_02094504(int value, int dest, int size);
-extern void func_02092904(int addr, int size);
-extern void func_0208fd30(int src, int offset, int size);
 extern state_t data_02102c90;
 
 void func_ov004_021cb63c(int index, char *text, int width) {
@@ -22,17 +22,17 @@ void func_ov004_021cb63c(int index, char *text, int width) {
     int buffer = Task_PostLocked((void *)size, 4, 0);
     int x;
     int i;
-    func_02094504(0, buffer, size);
+    MIi_CpuClearFast(0, buffer, size);
     func_02001d0c(&data_02102c90, width / 8, 2);
     int *entry = &data_ov004_0220b500.textWidths[index];
     *entry = func_020054a4(text, 12);
     x = width / 2 - *entry / 2;
     if (x < 0) x = 0;
     func_02004f58((int)&data_02102c90, text, buffer, x, 1, 12);
-    func_02092904(buffer, size);
+    DC_FlushRange(buffer, size);
     for (i = 0; i < width / 32; i++) {
-        func_0208fd30(buffer + i * 128, (index * width << 4) / 2 + 0xc80 + i * 256, 128);
-        func_0208fd30(buffer + i * 128 + size / 2, (index * width << 4) / 2 + 0xc80 + (i * 2 + 1) * 128, 128);
+        GXS_LoadOBJ(buffer + i * 128, (index * width << 4) / 2 + 0xc80 + i * 256, 128);
+        GXS_LoadOBJ(buffer + i * 128 + size / 2, (index * width << 4) / 2 + 0xc80 + (i * 2 + 1) * 128, 128);
     }
     Task_InvokeLocked((void *)buffer);
 }

@@ -1,11 +1,11 @@
-; func_020907d8 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OS_ReleaseLockID — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020907d8
+        .global OS_ReleaseLockID
         .arm
-func_020907d8:
+OS_ReleaseLockID:
     ldr r3, _LIT0
     cmp r0, #0x60
     addpl r3, r3, #0x4

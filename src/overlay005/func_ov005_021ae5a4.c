@@ -11,7 +11,7 @@ typedef struct { u16 x,y; u8 w,h; u16 f6,f8; } Touch;
 typedef struct { char pad[0x52]; u16 active, pressed, repeat; } Input;
 extern Input data_02104bac;
 extern Global data_02104f4c;
-extern int data_ov005_021b1d4c[];
+extern int gOv005_ScrollBar[];
 typedef struct { u16 v[5]; } RectData;
 /* Four gradient colours, then the default rectangle at index 4.
  * The symbol itself is only 10 halfwords (see data_ov005_021b1568.c). The bound
@@ -23,8 +23,8 @@ extern Touch data_ov005_021b1aa8, data_ov005_021b1ab2, data_ov005_021b1a76;
 typedef struct { int state, hover, choice, height, offset, timer, flags; } Dialog;
 extern Dialog data_ov005_021b224c;
 extern int func_02037208(int,int,int,int);
-extern int func_ov005_021aa4d0(void *);
-extern int func_ov005_021aaea8(void *);
+extern int Ov005_UpdateScrollBar(void *);
+extern int Ov005_GetScrollThumbPosition(void *);
 extern int func_ov005_021aeefc(int,struct Ov005Rect *);
 extern void func_ov005_021af090(State *);
 extern int func_ov005_021af8ec(State *,unsigned);
@@ -45,7 +45,7 @@ static inline void restore(State *s) {
  func_02037208(0x56,-1,0,1);
 }
 int func_ov005_021ae5a4(State *s) {
- int *slider=data_ov005_021b1d4c;
+ int *slider=gOv005_ScrollBar;
  switch(s->state) {
  case 0:
   if(data_02104bac.active) {
@@ -96,7 +96,7 @@ int func_ov005_021ae5a4(State *s) {
    int row,col,yy,xx,i,j; Touch *t;
    RectData r;
    r=*(const RectData *)&data_ov005_021b1568[4];
-   if(s->rows>6) {func_ov005_021aa4d0(slider);s->scroll=slider[1];s->scrollValue=func_ov005_021aaea8(slider);}
+   if(s->rows>6) {Ov005_UpdateScrollBar(slider);s->scroll=slider[1];s->scrollValue=Ov005_GetScrollThumbPosition(slider);}
    for(row=0,yy=26;row<6;row++,yy+=19) {
     for(col=0,xx=16;col<10;col++,xx+=21) {
      r.v[0]=xx;r.v[1]=yy;

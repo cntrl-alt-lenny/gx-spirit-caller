@@ -1,4 +1,6 @@
 #include "game/ov020_core.h"
+#include <nitro/std.h>
+#include <runtime/string_size.h>
 
 typedef struct {
     int unk00;
@@ -7,8 +9,6 @@ typedef struct {
 
 extern Save data_02104f4c;
 
-extern int Strlen(const char *string);
-extern char *STD_CopyString(char *dest, const char *src);
 extern char *func_0202b100(int card);           /* the name of a card */
 extern char *func_0202c208(int type);           /* the name of a monster type, from 1 */
 extern char *func_0202c228(int attribute);      /* the name of an attribute, from 1 */

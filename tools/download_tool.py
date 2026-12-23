@@ -1,4 +1,7 @@
-"""Download the project's external tools and verify extracted executables."""
+"""Download the project's external tools and verify extracted executables.
+
+Parts are adapted from zeldaret/ph (CC0, https://github.com/zeldaret/ph); see THIRD-PARTY.md.
+"""
 from __future__ import annotations
 
 import argparse

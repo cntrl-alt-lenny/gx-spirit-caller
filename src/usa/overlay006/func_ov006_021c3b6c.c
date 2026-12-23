@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef struct { int key, val, pad; } Ent;
 typedef struct { char pad[0x14]; int n; Ent ents[1]; } Obj;
 typedef struct { int first, offset, c, d; } Entry;
@@ -7,7 +9,6 @@ extern void func_0202165c(void *, int, int);
 extern int func_02023134(void);
 /* The original caller passes the card ID; the current callee C ignores it. */
 extern unsigned char func_0202b998(int card);
-extern int OS_SPrintf(char *, const char *, ...);
 extern int func_ov006_021b5fa4(char *, int, int);
 extern int func_ov006_021b69d8(char *, int, int, int);
 extern unsigned short func_ov006_021b6c00(char *, int, int);

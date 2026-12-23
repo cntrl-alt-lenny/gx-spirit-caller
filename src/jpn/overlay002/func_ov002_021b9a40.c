@@ -1,21 +1,13 @@
-/* func_ov002_021b9a40: search a 4-byte-stride table (u16 id:13 at +0) for
- * id==arg0; if found and bit15 is set, return TRUE. Scans indices 0..0xfe. */
-
-typedef struct {
-    unsigned short id : 13;
-    unsigned short _pad : 2;
-    unsigned short active : 1;
-    unsigned short _pad2;
-} Entry;
-
-extern Entry data_ov002_022d0174[];
+/* func_ov002_021b9a40: search records[1..0xff] for id==arg0; if found and
+ * known is set, return TRUE. */
+#include "../game/ov002_duel.h"
 
 int func_ov002_021b9a40(int id) {
     int i;
-    Entry *e = data_ov002_022d0174;
+    Ov002CardRecord *e = &data_ov002_022cf08c.records[1];
     for (i = 1; i < 0x100; i++, e++) {
         if (e->id == id) {
-            if (e->active) return 1;
+            if (e->known) return 1;
         }
     }
     return 0;

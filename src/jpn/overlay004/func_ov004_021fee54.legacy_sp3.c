@@ -21,11 +21,11 @@ void func_ov004_021fee54(UiTask *task, void *arg)
     }
     if (flag == &data_ov004_02293a24->dirty[0]) {
         size = (data_ov004_022097e8[0].width * data_ov004_022097e8[0].height) << 5;
-        func_0209281c(data_ov004_02293a24->canvases[0].chars, size);
+        DC_FlushRange(data_ov004_02293a24->canvases[0].chars, size);
         func_0208f8a0(data_ov004_02293a24->canvases[0].chars, data_ov004_022097e4[0] << 5, size);
     } else {
         size = (data_ov004_022097e8[1].width * data_ov004_022097e8[1].height) << 5;
-        func_0209281c(data_ov004_02293a24->canvases[1].chars, size);
+        DC_FlushRange(data_ov004_02293a24->canvases[1].chars, size);
         func_0208f838(data_ov004_02293a24->canvases[1].chars, data_ov004_022097e4[1] << 5, size);
     }
     *flag = 0;

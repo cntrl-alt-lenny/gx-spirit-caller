@@ -5,7 +5,7 @@
 
 extern void *func_0203c8b0(int a0);
 extern void func_0203ed84(void *a0, void *a1, void *a2);
-extern int func_0206e748(void *a0);
+extern int SOC_Startup(void *a0);
 extern void func_0203c80c(int a0);
 
 extern int data_0219ebfc;
@@ -17,7 +17,7 @@ int func_0203efe0(void *a0) {
     func_0203ed84(h1, a0, h4);
     data_0219ebfc = 4;
 
-    if (func_0206e748(h4) == 0) {
+    if (SOC_Startup(h4) == 0) {
         return 0xc;
     }
 

@@ -5,32 +5,32 @@
     .data       start:0x021b8020 end:0x021b8520 kind:data align:32
     .bss        start:0x021b8520 end:0x021b8ac0 kind:bss align:32
 
-src/overlay017/func_ov017_021b2280.c:
+src/overlay017/Ov017_CountBits.c:
     complete
     .text start:0x021b2280 end:0x021b22ec
 
-src/overlay017/func_ov017_021b22ec.c:
+src/overlay017/Ov017_InitCloset.c:
     complete
     .text start:0x021b22ec end:0x021b2bdc
 
-src/overlay017/func_ov017_021b2bdc.c:
+src/overlay017/Ov017_UpdateCloset.c:
     complete
     .text start:0x021b2bdc end:0x021b2c48
 
-src/overlay017/func_ov017_021b2c48.c:
+src/overlay017/Ov017_FinishCloset.c:
     complete
     .text start:0x021b2c48 end:0x021b2c8c
 
-src/overlay017/func_ov017_021b2c8c.c:
+src/overlay017/Ov017_RunClosetScene.c:
     complete
     .text start:0x021b2c8c end:0x021b2ce4
 
 
-src/overlay017/func_ov017_021b2ce4.c:
+src/overlay017/Ov017_IsTouchInRect.c:
     complete
     .text start:0x021b2ce4 end:0x021b2d5c
 
-src/overlay017/func_ov017_021b2d5c.c:
+src/overlay017/Ov017_IsReleaseInRect.c:
     complete
     .text start:0x021b2d5c end:0x021b2dd4
 
@@ -48,59 +48,59 @@ src/overlay017/ov017_stubs_b2dd4.c:
 
 
 
-src/overlay017/func_ov017_021b2ddc.c:
+src/overlay017/Ov017_InitMenu.c:
     complete
     .text start:0x021b2ddc end:0x021b30d4
 
-src/overlay017/func_ov017_021b30d4.c:
+src/overlay017/Ov017_FreeMenuSprites.c:
     complete
     .text start:0x021b30d4 end:0x021b312c
 
-src/overlay017/func_ov017_021b312c.c:
+src/overlay017/Ov017_AddMenuSprites.c:
     complete
     .text start:0x021b312c end:0x021b33dc
 
-src/overlay017/func_ov017_021b33dc.c:
+src/overlay017/Ov017_UpdateMenu.c:
     complete
     .text start:0x021b33dc end:0x021b34c4
 
-src/overlay017/func_ov017_021b34c4.c:
+src/overlay017/Ov017_ShowStatus.c:
     complete
     .text start:0x021b34c4 end:0x021b3ca8
 
-src/overlay017/func_ov017_021b3ca8.c:
+src/overlay017/Ov017_ReadMenuInput.c:
     complete
     .text start:0x021b3ca8 end:0x021b3e6c
 
-src/overlay017/func_ov017_021b3e6c.c:
+src/overlay017/Ov017_PressMenuButton.c:
     complete
     .text start:0x021b3e6c end:0x021b3fa4
 
-src/overlay017/func_ov017_021b3fa4.c:
+src/overlay017/Ov017_AddSprite.c:
     complete
     .text start:0x021b3fa4 end:0x021b405c
 
-src/overlay017/func_ov017_021b405c.c:
+src/overlay017/Ov017_AddSpriteAt.c:
     complete
     .text start:0x021b405c end:0x021b4090
 
-src/overlay017/func_ov017_021b4090.c:
+src/overlay017/Ov017_AddButtonSprite.c:
     complete
     .text start:0x021b4090 end:0x021b40d8
 
-src/overlay017/func_ov017_021b40d8.c:
+src/overlay017/Ov017_AddNumberSprites.c:
     complete
     .text start:0x021b40d8 end:0x021b41fc
 
-src/overlay017/func_ov017_021b41fc.c:
+src/overlay017/Ov017_AddPlayTimeSprites.c:
     complete
     .text start:0x021b41fc end:0x021b4334
 
-src/overlay017/func_ov017_021b4334.c:
+src/overlay017/Ov017_DrawSpriteText.c:
     complete
     .text start:0x021b4334 end:0x021b44d4
 
-src/overlay017/func_ov017_021b44d4.c:
+src/overlay017/Ov017_AddTextSprites.c:
     complete
     .text start:0x021b44d4 end:0x021b4568
 
@@ -118,59 +118,59 @@ src/overlay017/ov017_stubs_b4568.c:
 
 
 
-src/overlay017/func_ov017_021b4570.c:
+src/overlay017/Ov017_OpenList.c:
     complete
     .text start:0x021b4570 end:0x021b4db0
 
-src/overlay017/func_ov017_021b4db0.c:
+src/overlay017/Ov017_CloseList.c:
     complete
     .text start:0x021b4db0 end:0x021b4df8
 
-src/overlay017/func_ov017_021b4df8.c:
+src/overlay017/Ov017_AddListSprites.c:
     complete
     .text start:0x021b4df8 end:0x021b5130
 
-src/overlay017/func_ov017_021b5130.c:
+src/overlay017/Ov017_UpdateList.c:
     complete
     .text start:0x021b5130 end:0x021b5de8
 
-src/overlay017/func_ov017_021b5de8.c:
+src/overlay017/Ov017_PressListButton.c:
     complete
     .text start:0x021b5de8 end:0x021b5f24
 
-src/overlay017/func_ov017_021b5f24.c:
+src/overlay017/Ov017_ShowEffectWindow.c:
     complete
     .text start:0x021b5f24 end:0x021b611c
 
-src/overlay017/func_ov017_021b611c.c:
+src/overlay017/Ov017_HideEffectWindow.c:
     complete
     .text start:0x021b611c end:0x021b61dc
 
-src/overlay017/func_ov017_021b61dc.c:
+src/overlay017/Ov017_DrawSpiritEffect.c:
     complete
     .text start:0x021b61dc end:0x021b6264
 
-src/overlay017/func_ov017_021b6264.c:
+src/overlay017/Ov017_GetChoiceName.c:
     complete
     .text start:0x021b6264 end:0x021b63ec
 
-src/overlay017/func_ov017_021b63ec.c:
+src/overlay017/Ov017_GetTouchedRow.c:
     complete
     .text start:0x021b63ec end:0x021b646c
 
-src/overlay017/func_ov017_021b646c.c:
+src/overlay017/Ov017_TryChoice.c:
     complete
     .text start:0x021b646c end:0x021b6610
 
-src/overlay017/func_ov017_021b6610.c:
+src/overlay017/Ov017_RestoreChoice.c:
     complete
     .text start:0x021b6610 end:0x021b66a8
 
-src/overlay017/func_ov017_021b66a8.c:
+src/overlay017/Ov017_SetScrollBar.c:
     complete
     .text start:0x021b66a8 end:0x021b6774
 
-src/overlay017/func_ov017_021b6774.c:
+src/overlay017/Ov017_SendPlayerPalettes.c:
     complete
     .text start:0x021b6774 end:0x021b6804
 
@@ -188,24 +188,24 @@ src/overlay017/ov017_stubs_b6804.c:
 
 
 
-src/overlay017/func_ov017_021b680c.c:
+src/overlay017/ov017_player.c:
     complete
     .text start:0x021b680c end:0x021b73a8
     .data start:0x021b8228 end:0x021b8238
 
-src/overlay017/func_ov017_021b73a8.c:
+src/overlay017/Ov017_LoadClothes.c:
     complete
     .text start:0x021b73a8 end:0x021b7490
 
-src/overlay017/func_ov017_021b7490.c:
+src/overlay017/Ov017_LoadDisk.c:
     complete
     .text start:0x021b7490 end:0x021b7578
 
-src/overlay017/func_ov017_021b7578.c:
+src/overlay017/Ov017_LoadSpirit.c:
     complete
     .text start:0x021b7578 end:0x021b768c
 
-src/overlay017/func_ov017_021b768c.c:
+src/overlay017/Ov017_DrawTitle.c:
     complete
     .text start:0x021b768c end:0x021b7738
 
@@ -213,35 +213,35 @@ src/overlay017/ov017_stubs_b7738.c:
     complete
     .text start:0x021b7738 end:0x021b7740
 
-src/overlay017/func_ov017_021b7740.c:
+src/overlay017/Ov017_OpenDialog.c:
     complete
     .text start:0x021b7740 end:0x021b7b5c
 
-src/overlay017/func_ov017_021b7b5c.c:
+src/overlay017/Ov017_CloseDialog.c:
     complete
     .text start:0x021b7b5c end:0x021b7ba0
 
-src/overlay017/func_ov017_021b7ba0.c:
+src/overlay017/Ov017_UpdateDialog.c:
     complete
     .text start:0x021b7ba0 end:0x021b7dac
 
-src/overlay017/func_ov017_021b7dac.c:
+src/overlay017/Ov017_AddDialogSprites.c:
     complete
     .text start:0x021b7dac end:0x021b7e7c
 
-src/overlay017/data_ov017_021b7e8c.c:
+src/overlay017/gOv017_StatusSpiritCards.c:
     complete
     .rodata start:0x021b7e8c end:0x021b7ed0
 
-src/overlay017/data_ov017_021b7ed0.c:
+src/overlay017/gOv017_ScrollBarAreas.c:
     complete
     .rodata start:0x021b7ed0 end:0x021b7ef8
 
-src/overlay017/data_ov017_021b7ef8.c:
+src/overlay017/gOv017_ListSpiritCards.c:
     complete
     .rodata start:0x021b7ef8 end:0x021b7f3c
 
-src/overlay017/data_ov017_021b7f3c.c:
+src/overlay017/gOv017_FloatOffsets.c:
     complete
     .rodata start:0x021b7f3c end:0x021b7f5c
 
@@ -301,27 +301,27 @@ src/overlay017/sinit_ov017_021b7fe0.c:
 
 
 
-src/overlay017/data_ov017_021b8020.c:
+src/overlay017/gOv017_ClosetSteps.c:
     complete
     .data start:0x021b8020 end:0x021b8030
 
-src/overlay017/data_ov017_021b80a0.c:
+src/overlay017/gOv017_ClothesButton.c:
     complete
     .data start:0x021b80a0 end:0x021b80b4
 
-src/overlay017/data_ov017_021b80b4.c:
+src/overlay017/gOv017_SpiritButton.c:
     complete
     .data start:0x021b80b4 end:0x021b80c8
 
-src/overlay017/data_ov017_021b80c8.c:
+src/overlay017/gOv017_BackButton.c:
     complete
     .data start:0x021b80c8 end:0x021b80d4
 
-src/overlay017/data_ov017_021b816c.c:
+src/overlay017/gOv017_ListOkButton.c:
     complete
     .data start:0x021b816c end:0x021b8180
 
-src/overlay017/data_ov017_021b8520.c:
+src/overlay017/gOv017_SceneState.c:
     complete
     .bss start:0x021b8520 end:0x021b8528
 
@@ -329,7 +329,7 @@ src/overlay017/bss/data_ov017_bss.s:
     complete
     .bss start:0x021b8528 end:0x021b867c
 
-src/overlay017/data_ov017_021b867c.c:
+src/overlay017/gOv017_ChoiceName.c:
     complete
     .bss start:0x021b867c end:0x021b877c
 
@@ -337,7 +337,7 @@ src/overlay017/bss/data_ov017_bss_2.s:
     complete
     .bss start:0x021b877c end:0x021b8794
 
-src/overlay017/data_ov017_021b8794.c:
+src/overlay017/gOv017_NcerPath.c:
     complete
     .bss start:0x021b8794 end:0x021b87d4
 

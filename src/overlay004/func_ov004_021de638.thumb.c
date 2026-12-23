@@ -10,7 +10,7 @@ int func_ov004_021de638(void) {
     if (data_ov004_022923dc == 0) return result;
     if (func_ov004_021dea98() == 0) return -1;
     do {
-        func_020924c0(&data_ov004_022923f0, &message, 1);
+        OS_ReceiveMessage(&data_ov004_022923f0, &message, 1);
         switch (message) {
         case 4:
         case 5:

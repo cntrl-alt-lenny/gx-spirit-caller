@@ -4,7 +4,7 @@
 
         .text
         .extern data_02104acc
-        .extern data_ov000_021b1c4c
+        .extern gOv005_ScrollBar
         .extern data_ov016_021b9214
         .extern data_ov016_021b921e
         .extern data_ov016_021b9244
@@ -17,10 +17,10 @@
         .extern func_0201d428
         .extern func_0201e564
         .extern func_020371b8
-        .extern func_0208dfb8
-        .extern func_02094410
+        .extern G2S_GetBG2ScrPtr
+        .extern MIi_CpuClearFast
         .extern _s32_div_f
-        .extern func_ov005_021aa3f0
+        .extern Ov005_UpdateScrollBar
         .extern func_ov016_021b27f4
         .extern func_ov016_021b6d9c
         .extern func_ov016_021b70c4
@@ -323,7 +323,7 @@ func_ov016_021b6534:
     cmp r0, #0x6
     ble .L_a0c
     mov r0, r6
-    bl func_ov005_021aa3f0
+    bl Ov005_UpdateScrollBar
     ldr r0, [r6, #0x4]
     str r0, [r5, #0xc]
     ldr r0, [r6, #0x18]
@@ -540,11 +540,11 @@ func_ov016_021b6534:
     ldr r0, [r5, #0x4]
     cmp r0, #0x0
     bne .L_b28
-    bl func_0208dfb8
+    bl G2S_GetBG2ScrPtr
     mov r1, r0
     mov r0, fp
     mov r2, #0x800
-    bl func_02094410
+    bl MIi_CpuClearFast
     add r0, sp, #0x4
     bl func_0201d428
     ldr r0, _LIT11
@@ -596,7 +596,7 @@ func_ov016_021b6534:
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
 _LIT0: .word data_ov016_021bb164
 _LIT1: .word data_ov016_021b9624
-_LIT2: .word data_ov000_021b1c4c
+_LIT2: .word gOv005_ScrollBar
 _LIT3: .word 0x04001000
 _LIT4: .word 0x000001ff
 _LIT5: .word 0x04000014

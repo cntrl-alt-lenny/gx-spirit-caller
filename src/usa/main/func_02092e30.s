@@ -1,12 +1,12 @@
-; func_02092e30 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; OSi_SetExContext — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_021a655c
-        .global func_02092e30
+        .global OSi_SetExContext
         .arm
-func_02092e30:
+OSi_SetExContext:
     ldr r1, _LIT0
     mrs r2, CPSR
     str r2, [r1, #0x74]

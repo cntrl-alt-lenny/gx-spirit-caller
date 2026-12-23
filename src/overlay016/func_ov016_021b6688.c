@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { u16 x, y; unsigned char w, h; } Rect;
@@ -18,7 +21,7 @@ typedef struct { unsigned char header[16], palette; char name[63]; unsigned char
 extern char data_ov016_021bb2c4[], data_ov016_021baca4[], data_ov016_021bac8c[], data_ov016_021b93a4[];
 extern char data_ov016_021b9784[];
 extern Rect data_ov016_021b9374, data_ov016_021b937e;
-extern Scroll data_ov005_021b1d4c;
+extern Scroll gOv005_ScrollBar;
 extern u16 data_02104bac[];
 extern int func_ov016_021b82e4(void *arg0);
 extern int func_ov016_021b6f08(int *p, int state);
@@ -27,10 +30,8 @@ extern void func_ov016_021b7504(void *a0, void *a1, int a2, char *a3, char *a4);
 extern int func_ov016_021b75c8(Input *arg);
 extern int func_ov016_021b7694(void *arg);
 extern int func_ov016_021b28f4(Rect *rect);
-extern int func_ov005_021aa4d0(void *state);
+extern int Ov005_UpdateScrollBar(void *state);
 extern int func_02037208(int a0, int r1, int r2, int r3);
-extern int func_0208e0a0(void);
-extern void func_02094504(int value, int dst, unsigned int size);
 extern int func_0201d47c(Obj *o);
 extern void *func_02006c0c(void *name, int heap, int mode);
 extern int func_0201e5b8(Obj *p);
@@ -55,7 +56,7 @@ int func_ov016_021b6688(void *arg) {
     int ret = 0;
     char *table = data_ov016_021b9784;
     Input *p = arg;
-    Scroll *s = &data_ov005_021b1d4c;
+    Scroll *s = &gOv005_ScrollBar;
     int i, n, m;
 
     func_ov016_021b82e4(data_ov016_021bb2c4);
@@ -120,7 +121,7 @@ int func_ov016_021b6688(void *arg) {
         } else {
             int hit;
             if (p->count > 6) {
-                func_ov005_021aa4d0(s);
+                Ov005_UpdateScrollBar(s);
                 p->top = s->pos;
                 switch (s->event) {
                 case 0:
@@ -164,7 +165,7 @@ int func_ov016_021b6688(void *arg) {
     case 2:
         if (p->frame == 0) {
             Obj resource;
-            func_02094504(0, func_0208e0a0(), 0x800);
+            MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
             func_0201d47c(&resource);
             resource.file = func_02006c0c(data_ov016_021b93a4, 4, 0);
             resource.engine = 8;

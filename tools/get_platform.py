@@ -1,3 +1,6 @@
+# Adapted from zeldaret/ph (CC0): https://github.com/zeldaret/ph
+# See THIRD-PARTY.md.
+
 import platform
 
 

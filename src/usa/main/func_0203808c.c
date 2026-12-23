@@ -19,7 +19,7 @@ typedef struct {
 
 extern ent_020380dc_t *func_02037b08(int id);
 extern int func_020386a4(void *obj, int target, int frames);
-extern void func_02087ce4(void **handle, unsigned int trackMask, int pitch);
+extern void NNS_SndPlayerSetTrackPitch(void **handle, unsigned int trackMask, int pitch);
 
 int func_0203808c(int id, int target, int frames, int relative) {
     ent_020380dc_t *e = func_02037b08(id);
@@ -38,7 +38,7 @@ int func_0203808c(int id, int target, int frames, int relative) {
     } else {
         e->base = target;
         if (!(e->flags & 0x6000)) {
-            func_02087ce4(&e->handle, 0xffff, target);
+            NNS_SndPlayerSetTrackPitch(&e->handle, 0xffff, target);
         }
     }
     return 1;

@@ -1,14 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
-
-typedef struct {
-    s32 hp;
-    u8 pad[0x868 - 4];
-} Side;
-
-extern Side data_ov002_022cf16c[];
+#include "game/ov002_duel.h"
 
 typedef struct {
     u16 a;
@@ -20,8 +10,8 @@ s32 func_ov002_02291f00(Arg *p)
 {
     u32 side = p->side;
 
-    if (data_ov002_022cf16c[(1 - side) & 1].hp <= 500) {
+    if (data_ov002_022cf16c.players[(1 - side) & 1].lifePoints <= 500) {
         return 1;
     }
-    return data_ov002_022cf16c[side & 1].hp > 0x5dc;
+    return data_ov002_022cf16c.players[side & 1].lifePoints > 0x5dc;
 }

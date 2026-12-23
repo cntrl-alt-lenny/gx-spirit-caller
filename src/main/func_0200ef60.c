@@ -2,8 +2,8 @@
  * pending-task slots (@0x18,@0x1c) invoke and clear it, stash a2 @0x27c,
  * and finalize via func_0200edb8. Returns the edb8 result. */
 
-extern void Copy32(void *dst, void *src, int n);
-extern void Fill32(int value, void *dest, int count);
+#include <nitro/mi.h>
+
 extern void Task_InvokeLocked(void *t);
 extern void *func_0200ed48(void);
 extern int func_0200edb8(void *p);

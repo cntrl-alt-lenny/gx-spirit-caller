@@ -1,4 +1,4 @@
-; func_020b1094 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; __dec2num — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -9,12 +9,12 @@
         .extern func_020aff40
         .extern func_020b0044
         .extern func_020b0290
-        .extern func_020b05e8
-        .extern func_020b0a08
-        .extern func_020b0ae8
-        .extern func_020b0bc8
-        .extern func_020b0e6c
-        .extern func_020b1760
+        .extern __str2dec
+        .extern __equals_dec
+        .extern __less_dec
+        .extern __minus_dec
+        .extern __num2dec_internal
+        .extern __fpclassifyd
         .extern _dadd
         .extern _dflt
         .extern _dfltu
@@ -23,9 +23,9 @@
         .extern _deq
         .extern _f2d
         .extern _ddiv
-        .global func_020b1094
+        .global __dec2num
         .arm
-func_020b1094:
+__dec2num:
     stmdb sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0xfc
     mov r4, r0
@@ -132,10 +132,10 @@ func_020b1094:
     ldr r1, _LIT4
     mov r2, #0x134
     ldrsh fp, [sp, #0xd8]
-    bl func_020b05e8
+    bl __str2dec
     add r0, sp, #0xb0
     add r1, sp, #0xd6
-    bl func_020b0ae8
+    bl __less_dec
     cmp r0, #0x0
     beq .L_1d0
     ldrsb r0, [r4]
@@ -250,7 +250,7 @@ func_020b1094:
     bl func_020b0044
     str r0, [sp, #0x8]
     str r1, [sp, #0xc]
-    bl func_020b1760
+    bl __fpclassifyd
     cmp r0, #0x2
     bne .L_358
     ldr r0, _LIT7
@@ -263,15 +263,15 @@ func_020b1094:
     add r0, sp, #0x8a
     add r4, sp, #0x0
     mov r5, #0x0
-    bl func_020b0e6c
+    bl __num2dec_internal
     add r0, sp, #0x8a
     add r1, sp, #0xd6
-    bl func_020b0a08
+    bl __equals_dec
     cmp r0, #0x0
     bne .L_5cc
     add r0, sp, #0x8a
     add r1, sp, #0xd6
-    bl func_020b0ae8
+    bl __less_dec
     cmp r0, #0x0
     movne r5, #0x1
     ldr r1, [sp, #0x8]
@@ -288,7 +288,7 @@ func_020b1094:
     adds r0, r0, #0x1
     adc r1, r1, #0x0
     stmia r4, {r0, r1}
-    bl func_020b1760
+    bl __fpclassifyd
     cmp r0, #0x2
     beq .L_5cc
     b .L_3f4
@@ -303,12 +303,12 @@ func_020b1094:
     ldr r1, [sp]
     ldr r2, [sp, #0x4]
     add r0, sp, #0x64
-    bl func_020b0e6c
+    bl __num2dec_internal
     cmp r5, #0x0
     beq .L_420
     add r0, sp, #0x64
     add r1, sp, #0xd6
-    bl func_020b0ae8
+    bl __less_dec
     cmp r0, #0x0
     beq .L_544
 .L_420:
@@ -316,7 +316,7 @@ func_020b1094:
     bne .L_4fc
     add r0, sp, #0xd6
     add r1, sp, #0x64
-    bl func_020b0ae8
+    bl __less_dec
     cmp r0, #0x0
     bne .L_4fc
     add r3, sp, #0x8a
@@ -394,14 +394,14 @@ func_020b1094:
     add r0, sp, #0x3e
     add r1, sp, #0xd6
     add r2, sp, #0x8a
-    bl func_020b0bc8
+    bl __minus_dec
     add r0, sp, #0x18
     add r1, sp, #0x64
     add r2, sp, #0xd6
-    bl func_020b0bc8
+    bl __minus_dec
     add r0, sp, #0x3e
     add r1, sp, #0x18
-    bl func_020b0a08
+    bl __equals_dec
     cmp r0, #0x0
     beq .L_5a8
     ldr r1, [sp, #0x8]
@@ -419,7 +419,7 @@ func_020b1094:
 .L_5a8:
     add r0, sp, #0x3e
     add r1, sp, #0x18
-    bl func_020b0ae8
+    bl __less_dec
     cmp r0, #0x0
     bne .L_5cc
     ldr r1, [sp]

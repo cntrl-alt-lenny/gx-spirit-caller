@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { int active; int id; } Pair;
 extern Pair data_ov002_022d28fc[];
 extern int data_ov002_022d1af8[];
@@ -8,7 +10,6 @@ extern int func_02022234(unsigned int idx, unsigned int v);
 extern int func_02036590(unsigned int id, int arg);
 extern int func_02037208(int a0, int r1, int r2, int r3);
 extern int func_02037dc0(int modeArg, int arg1, int arg2);
-extern int func_020a978c(char *dest, const char *format, ...);
 extern int func_ov002_022bc2b4(int value);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, void *end);
 extern char *func_ov002_022bdf30(int arg0);
@@ -31,8 +32,8 @@ int func_ov002_022bc4fc(char *self) {
         else {
             func_ov002_022bdb88(data_ov002_022d28fc, 0x3c, 0, 0, 0);
             id = *(int *)(self + 0xc5c);
-            func_020a978c(self + 0x99c, data_ov002_022ccfd8, id);
-            func_020a978c(self + 0x9c4, data_ov002_022ccfec);
+            sprintf(self + 0x99c, data_ov002_022ccfd8, id);
+            sprintf(self + 0x9c4, data_ov002_022ccfec);
         }
         entry = func_ov002_022bdf30(id);
         if (entry == 0) entry = func_ov002_022bdf30(0);

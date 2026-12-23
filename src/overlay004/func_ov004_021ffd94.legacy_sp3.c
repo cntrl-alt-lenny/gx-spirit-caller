@@ -6,22 +6,22 @@
 
 extern u8 data_ov004_02293c90;
 
-extern void func_02099c50(Touch *dst, const Touch *src);
-extern unsigned int func_02099ff0(void);
+extern void TP_GetCalibratedPoint(Touch *dst, const Touch *src);
+extern unsigned int TP_GetLatestIndexInAuto(void);
 
 void func_ov004_021ffd94(void) {
     Touch touch;
     int wasHeld = data_ov004_02293c94->penHeld ? 1 : 0;
     int i;
     u8 held = 0;
-    int index = func_02099ff0();
+    int index = TP_GetLatestIndexInAuto();
     int changed;
 
     data_ov004_02293c94->lastPoint = data_ov004_02293c94->point;
-    for (i = 0; i < 4; i++, index = func_0208bd88(index + 4, 5)) {
+    for (i = 0; i < 4; i++, index = FX_ModS32(index + 4, 5)) {
         if (data_ov004_02293c94->samples[index].touch == 1 && data_ov004_02293c94->samples[index].extra == 0) {
             held = 1;
-            func_02099c50(&touch, &data_ov004_02293c94->samples[index]);
+            TP_GetCalibratedPoint(&touch, &data_ov004_02293c94->samples[index]);
             func_ov004_021ff55c(touch.x, touch.y, &data_ov004_02293c94->point);
             break;
         }

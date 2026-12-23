@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 typedef struct {
  unsigned short id;
  unsigned short side:1, index:5, rest:10;
@@ -5,14 +7,9 @@ typedef struct {
  unsigned short f6, result;
 } Self;
 typedef struct { char pad[0x5b4]; int state; } State;
-typedef struct { unsigned int pad:13, bit:1, pad2:8, id:8, pad3:2; } Entry;
-typedef struct { char pad[12]; unsigned int count; char pad2[0x110]; Entry entries[466]; } Player;
-typedef struct { char pad[0xd44]; int result; char pad2[0x28]; unsigned int side; int f_d74; unsigned int index; } Result;
 extern State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
-extern Result data_ov002_022d008c;
-extern Player data_ov002_022cf08c[];
-extern unsigned int data_ov002_022cf098[];
+
 extern int func_ov002_021ff37c(Self *p, int unused1);
 extern int func_ov002_0227dd08(Self *p);
 extern int func_ov002_021ae3dc(int self, int idx);
@@ -31,24 +28,24 @@ int func_ov002_021fb624(Self *p, int arg1) {
  switch(data_ov002_022ce1a8.state) {
  case 0:
   if(func_ov002_021ff37c(p,arg1)==0) return -1;
-  if(data_ov002_022cd664[p->side]==1) data_ov002_022d008c.result=func_ov002_0227dd08(p);
+  if(data_ov002_022cd664[p->side]==1) data_ov002_022cf08c.dialogResult=func_ov002_0227dd08(p);
   else func_ov002_021ae3dc(250,p->slot);
   data_ov002_022ce1a8.state++;
   return 0;
  case 1:
-  if(data_ov002_022d008c.result==0) return -1;
+  if(data_ov002_022cf08c.dialogResult==0) return -1;
   func_ov002_021df53c(p->side,p->index,p->slot);
   count=0;
   i=0;
-  if(i<*(unsigned int *)((char *)data_ov002_022cf098+(p->side & 1)*0x868)) {
+  if(i<data_ov002_022cf08c.players[p->side & 1].handCount) {
    do {
     if(func_ov002_02253600(p->side,p->id,i)!=0) { last=i; count++; }
     i++;
-   } while(i<data_ov002_022cf08c[p->side & 1].count);
+   } while(i<data_ov002_022cf08c.players[p->side & 1].handCount);
   }
   if(count==0) return -1;
   if(count==1) {
-   p->result=data_ov002_022cf08c[p->side & 1].entries[last].bit + data_ov002_022cf08c[p->side & 1].entries[last].id*2;
+   p->result=data_ov002_022cf08c.players[p->side & 1].hand[last].player + data_ov002_022cf08c.players[p->side & 1].hand[last].index*2;
    data_ov002_022ce1a8.state=4;
    return 0;
   }
@@ -62,7 +59,7 @@ int func_ov002_021fb624(Self *p, int arg1) {
   return 0;
  case 3:
   if(func_ov002_0225930c()!=0) {
-   p->result=data_ov002_022cf08c[data_ov002_022d008c.side & 1].entries[data_ov002_022d008c.index].bit + data_ov002_022cf08c[data_ov002_022d008c.side & 1].entries[data_ov002_022d008c.index].id*2;
+   p->result=data_ov002_022cf08c.players[data_ov002_022cf08c.selectedPlayer & 1].hand[data_ov002_022cf08c.selectedIndex].player + data_ov002_022cf08c.players[data_ov002_022cf08c.selectedPlayer & 1].hand[data_ov002_022cf08c.selectedIndex].index*2;
    data_ov002_022ce1a8.state++;
    return 0;
   }
@@ -75,4 +72,3 @@ int func_ov002_021fb624(Self *p, int arg1) {
  }
  return 0;
 }
-

@@ -1,11 +1,8 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct { u16 f0, f2, f4; char pad[0x806]; int f80c, f810; } Ctx;
-typedef struct { unsigned int id:13; unsigned int rest:19; } Card;
-typedef struct { char pad[0x30]; struct { Card card; char pad[16]; } slots[11]; char tail[0x75c]; } Player;
 extern Ctx data_ov002_022ce870;
-extern Player data_ov002_022cf08c[];
-typedef struct { u16 id:13; u16 rest:3; u16 extra; } CardInfo;
-extern CardInfo data_ov002_022d0170[];
+
 extern int func_ov002_021b939c(int val);
 extern int func_ov002_021b9a84(int unused0);
 extern int func_ov002_0229acd0(int a, int b, int c, int d);
@@ -27,12 +24,12 @@ void func_ov002_021cfcc8(void) {
         if (flag == (result & 0xff) && f2 == (((int)(u16)result >> 8) & 0xff)) {
             hi = (u16)((unsigned int)result >> 16);
         } else if (f2 <= 10) {
-            if (data_ov002_022cf08c[flag & 1].slots[f2].card.id == 0) {
+            if (data_ov002_022cf08c.players[flag & 1].slots[f2].card.id == 0) {
                 data_ov002_022ce870.f80c = 0;
                 return;
             }
         }
-        if (f2 == 14 && data_ov002_022d0170[f4].id == 0x1571) {
+        if (f2 == 14 && data_ov002_022cf08c.records[f4].id == 0x1571) {
             unsigned int *p = (unsigned int *)func_ov002_021b9a84(f4);
             *p &= ~0x20000;
         }
@@ -45,5 +42,3 @@ void func_ov002_021cfcc8(void) {
         break;
     }
 }
-
-

@@ -10,7 +10,7 @@ void func_ov004_021ee2c4(void)
     func_ov004_021e35dc();
     func_ov004_022000b0(data_ov004_02293958->cursor);
     func_ov004_021fed98(0);
-    func_ov004_021e38fc(data_ov004_0220a9ec, func_0208fe34);
+    func_ov004_021e38fc(data_ov004_0220a9ec, GX_LoadOBJPltt);
     func_ov004_021ff5d4(1, 1);
     func_ov004_021ff5d4(0, 0x15);
     func_ov004_021e76cc(&a, &b);

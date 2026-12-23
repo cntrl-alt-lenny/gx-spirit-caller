@@ -1,8 +1,5 @@
-typedef unsigned int u32;
-typedef struct { u32 id:13; u32 rest:19; u32 pad[3]; u32 flags; } Slot;
-typedef struct { u32 id:13; u32 rest:19; } Card;
-typedef struct { u32 pad0[3]; u32 count; char pad1[0x20]; Slot slot[11]; char pad2[0x14]; Card deck[80]; char tail[0x608]; } State;
-extern State data_ov002_022cf16c[];
+#include "game/ov002_duel.h"
+
 extern unsigned int func_ov002_021b00d0(unsigned int x);
 extern unsigned int func_0202b890(int id);
 extern unsigned int func_0202b8a8(int id);
@@ -43,11 +40,11 @@ int func_ov002_0228d0ac(int player, u32 mask, int limit) {
     }
     for (b=0; b<count; b++) {
         slot=list[b];
-        if (!((data_ov002_022cf16c[player & 1].slot[slot].flags >> 6)&1)) {
+        if (!((data_ov002_022cf16c.players[player & 1].slots[slot].flags >> 6)&1)) {
             switch (func_ov002_021b9ecc(player,slot)) {
             case 0x1521: case 0x1798: case 0x17e8: case 0x17e9: case 0x1873: case 0x1874:
-                for (k=0; k<data_ov002_022cf16c[player & 1].count; k++) {
-                    id=data_ov002_022cf16c[player & 1].deck[k].id;
+                for (k=0; k<data_ov002_022cf16c.players[player & 1].handCount; k++) {
+                    id=data_ov002_022cf16c.players[player & 1].hand[k].id;
                     if ((int)func_0202b8a8(id)>=7 && !func_0203058c(id)) {
                         id=func_0202b890(id);
                         if ((u32)id==func_0202b890(func_ov002_021b9ecc(player,slot))) return slot;
@@ -58,7 +55,7 @@ int func_ov002_0228d0ac(int player, u32 mask, int limit) {
     }
     for (i=0; i<count; i++) {
         int slot=list[i];
-        switch (data_ov002_022cf16c[player & 1].slot[slot].id) {
+        switch (data_ov002_022cf16c.players[player & 1].slots[slot].card.id) {
         case 0xfd6: case 0x11e4: case 0x14f3: case 0x163f: case 0x1a8e: return slot;
         }
     }
@@ -71,7 +68,7 @@ int func_ov002_0228d0ac(int player, u32 mask, int limit) {
     }
     for (i=0; i<count; i++) {
         int slot=list[i];
-        if (func_ov002_022815a4(data_ov002_022cf16c[player & 1].slot[slot].id,0)) excluded |= 1 << (slot+baseShift);
+        if (func_ov002_022815a4(data_ov002_022cf16c.players[player & 1].slots[slot].card.id,0)) excluded |= 1 << (slot+baseShift);
     }
     result=func_ov002_0228c584(player,mask^excluded,-1,-1);
     if (limit) {

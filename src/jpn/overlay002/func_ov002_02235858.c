@@ -1,20 +1,15 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Node {
  u16 f0;
  u16 player:1; u16 slot:5; u16 rest2:10;
  u16 rest4:6; u16 value:9; u16 top4:1;
 };
-struct Key { u32 id:13; u32 b:1; u32 pad:8; u32 a:8; u32 top:2; };
 struct State { char pad[0x5a8]; int phase; };
-struct Work { char pad[0xd44]; u32 value; };
-struct Flag { char pad[0xb2]; u16 value; };
 extern struct State data_ov002_022ce1a8;
-extern struct Work data_ov002_022d008c;
-extern struct Flag data_ov002_022d0d8c;
+
 extern int data_ov002_022cd664[];
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
+
 extern int func_ov002_021ae584(int x);
 extern unsigned int func_ov002_021afff0(unsigned int x);
 extern void func_ov002_021d92f0(int a,int b,int c);
@@ -22,19 +17,19 @@ extern void func_ov002_0226b13c(int arg0,int arg1,int arg2,int arg3);
 int func_ov002_02235858(struct Node *self) {
  int player=self->player;
  int slot=self->slot;
- struct Key *key=(struct Key *)(data_ov002_022cf08c+(player&1)*0x868+0x30+slot*0x14);
- if(self->value != key->a*2+key->b) return 0;
- if(*(u16 *)(data_ov002_022cf0c4+(player&1)*0x868+slot*0x14)==0) return 0;
+ Ov002CardWord *key = &data_ov002_022cf08c.players[player&1].slots[slot].card;
+ if(self->value != key->index*2+key->player) return 0;
+ if(data_ov002_022cf08c.players[player&1].slots[slot].active==0) return 0;
  switch(data_ov002_022ce1a8.phase) {
  case 128:
-  if(data_ov002_022cd664[player]==1) data_ov002_022d008c.value=func_ov002_021afff0(2);
+  if(data_ov002_022cd664[player]==1) data_ov002_022cf08c.dialogResult=func_ov002_021afff0(2);
   else func_ov002_021ae584(0x38);
   return 127;
  case 127:
-  func_ov002_0226b13c(player,slot,1,data_ov002_022d008c.value);
+  func_ov002_0226b13c(player,slot,1,data_ov002_022cf08c.dialogResult);
   return 126;
  case 126:
-  if(data_ov002_022d0d8c.value==0) func_ov002_021d92f0(player,slot,-1);
+  if(data_ov002_022cf08c.replyValues[1]==0) func_ov002_021d92f0(player,slot,-1);
   return 0;
  }
  return 0;

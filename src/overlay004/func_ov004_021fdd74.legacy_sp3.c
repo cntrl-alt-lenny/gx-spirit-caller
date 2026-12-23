@@ -1,12 +1,8 @@
 #include "ov004_wifi.h"
+#include <nitro/fs.h>
+#include <nitro/mi.h>
 
 extern char data_ov004_0220b4ac[];
-
-extern void func_02098388(CardFile *file);
-extern int func_02098038(void *file, const char *path);
-extern int func_02097f10(void *file, void *dst, int length);
-extern int func_02097ff0(CardFile *file);
-extern void func_020947d0(const void *src, void *dst);
 
 void *func_ov004_021fdd74(const char *path, u32 *size, int align) {
     void *buf;
@@ -16,8 +12,8 @@ void *func_ov004_021fdd74(const char *path, u32 *size, int align) {
     void *out;
 
     func_ov004_021fe914(data_ov004_02293c70->pool);
-    func_02098388(&file);
-    if (!func_02098038(&file, path)) {
+    FS_InitFile(&file);
+    if (!FS_OpenFile(&file, path)) {
         func_02093bfc();
     }
     len = file.bottom - file.top;
@@ -26,8 +22,8 @@ void *func_ov004_021fdd74(const char *path, u32 *size, int align) {
     }
     a = func_ov004_021fdccc(path, data_ov004_0220b4ac, 2) ? -4 : align;
     buf = func_ov004_021ff9a0(len, a);
-    func_02097f10(&file, buf, len);
-    func_02097ff0(&file);
+    FS_ReadFile(&file, buf, len);
+    FS_CloseFile(&file);
     if (a > 0) {
         return buf;
     }
@@ -36,7 +32,7 @@ void *func_ov004_021fdd74(const char *path, u32 *size, int align) {
         *size = len;
     }
     out = func_ov004_021ff9a0(len, align);
-    func_020947d0(buf, out);
+    MI_UncompressLZ8(buf, out);
     func_ov004_021ff92c(&buf);
     return out;
 }

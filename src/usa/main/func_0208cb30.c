@@ -1,14 +1,14 @@
 /* Orig shape (40 B, 7 ARM insns + 3 pool words):
  *
  *     ldr   r2, .L_pool_0              ; r2 = 0x04001000 (DISPCNT MMIO)
- *     ldr   ip, .L_pool_1              ; ip = &func_0208cc7c (helper ptr)
+ *     ldr   ip, .L_pool_1              ; ip = &disableBankForX_ (helper ptr)
  *     ldr   r1, [r2]                   ; r1 = *MMIO
  *     ldr   r0, .L_pool_2              ; r0 = &data_021a623c (helper arg)
  *     bic   r1, r1, #0x80000000        ; clear bit 31 (BG3 enable bit)
  *     str   r1, [r2]                   ; write back
  *     bx    ip                         ; tail-call helper(arg)
  *     .word 0x04001000
- *     .word func_0208cc7c
+ *     .word disableBankForX_
  *     .word data_021a623c
  *
  *   - The MMIO read-modify-write through `volatile` produces
@@ -20,10 +20,10 @@
  * Four picks share this shape, varying only the bit-mask (0x80000000
  * or 0x40000000), helper symbol, and data symbol:
  *
- *   - 0208cb30: bic #0x80000000, helper func_0208cc7c, data 021a623c
- *   - 0208cb58: bic #0x40000000, helper func_0208cc7c, data 021a623a
- *   - 0208cd60: bic #0x80000000, helper func_0208ce84, data 021a623c
- *   - 0208cd88: bic #0x40000000, helper func_0208ce84, data 021a623a
+ *   - 0208cb30: bic #0x80000000, helper disableBankForX_, data 021a623c
+ *   - 0208cb58: bic #0x40000000, helper disableBankForX_, data 021a623a
+ *   - 0208cd60: bic #0x80000000, helper resetBankForX_, data 021a623c
+ *   - 0208cd88: bic #0x40000000, helper resetBankForX_, data 021a623a
  *
  * Pool word 0x04001000 = DISPCNT (DS NDS9 display control register).
  *
@@ -35,10 +35,10 @@
 
 #define DISPCNT (*(volatile unsigned int *)0x04001000)
 
-extern int func_0208cc7c(void *arg);
+extern int disableBankForX_(void *arg);
 extern char data_021a623c[];
 
 int func_0208cb30(void) {
     DISPCNT &= ~0x80000000;
-    return func_0208cc7c(data_021a623c);
+    return disableBankForX_(data_021a623c);
 }

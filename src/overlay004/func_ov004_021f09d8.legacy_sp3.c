@@ -6,7 +6,7 @@ void func_ov004_021f09d8(UiTask *task, void *arg) {
     func_ov004_021f78b0();
     func_ov004_021e3bb8();
     data_ov004_02293bd0 += 6;
-    rem = func_0208bd88(data_ov004_02293bd0, 29);
+    rem = FX_ModS32(data_ov004_02293bd0, 29);
     if (rem >= 6) {
         func_ov004_021f0e64();
         return;

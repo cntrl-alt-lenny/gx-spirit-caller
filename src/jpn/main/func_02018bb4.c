@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     char pad[0xc];
     unsigned int lo16 : 16;
@@ -12,7 +14,6 @@ struct W900 { unsigned int pad : 9; unsigned int f9 : 2; unsigned int b11 : 1; u
 struct W8f8 { unsigned int pad : 12; unsigned int b12 : 1; unsigned int rest : 19; };
 
 extern char *GetSystemWork(void);
-extern void Fill32(int value, void *dst, int size);
 extern void func_0201aa7c(int id);
 
 void func_02018bb4(void) {

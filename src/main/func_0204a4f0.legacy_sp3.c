@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 extern void func_020498dc(int);
 extern void func_0204a4ec(int);
@@ -19,7 +21,6 @@ extern int func_0204a9b0(int);
 extern int func_0204aaf4(int);
 extern int func_0204f0a8(int);
 extern int func_02068a20(void *,void *,int);
-extern long long func_020930b0(void);
 extern char data_020ff980[];
 #define W(p,o) (*(int *)((char *)(p)+(o)))
 #define H(p,o) (*(unsigned short *)((char *)(p)+(o)))
@@ -46,14 +47,14 @@ void func_0204a4f0(void *self, int event, int arg) {
     func_020498dc(3); W(func_020498f0(),0x204)=0;
     if (func_0204aaf4(func_0204f0a8(W(func_020498f0(),0x204)))) return; return;
    }
-   W(func_020498f0(),0xe8)=2; p=func_020498f0(); Q(p,0xec)=func_020930b0(); return;
+   W(func_020498f0(),0xe8)=2; p=func_020498f0(); Q(p,0xec)=OS_GetTick(); return;
   case 3:
    func_0204a2ec(1); func_0204a174();
    if (func_02068cb8(self)) {
     if (func_0204d438(func_0204d284(0,0))) return;
     func_020498dc(4); W(func_020498f0(),0xe8)=0; return;
    }
-   W(func_020498f0(),0xe8)=2; p=func_020498f0(); Q(p,0xec)=func_020930b0(); return;
+   W(func_020498f0(),0xe8)=2; p=func_020498f0(); Q(p,0xec)=OS_GetTick(); return;
   case 5:
    if (func_02068cb8(self)) {
     do {
@@ -79,7 +80,7 @@ void func_0204a4f0(void *self, int event, int arg) {
     }
     func_020498dc(6); if (func_0204a9b0(func_0204ed50(0,0,func_02068cc8(self,0)))) return; return;
    }
-   W(func_020498f0(),0xe8)=2; p=func_020498f0(); Q(p,0xec)=func_020930b0(); return;
+   W(func_020498f0(),0xe8)=2; p=func_020498f0(); Q(p,0xec)=OS_GetTick(); return;
   }
  }
  case 5: return;

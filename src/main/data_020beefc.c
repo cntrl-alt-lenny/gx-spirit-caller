@@ -1,6 +1,6 @@
 /* data_020beefc -- 4x4 row/column-indexed int table (64 bytes).
  *
- * Sole consumer func_0208147c.c: `data_020beefc[p[1]][p[0]]`, a real
+ * Sole consumer OBJSizeToShape.c: `data_020beefc[p[1]][p[0]]`, a real
  * matched (100%-objdiff) 2D computed-index access. Row/column bounds
  * independently corroborated: the only caller sources p[0]/p[1] from
  * the already-shipped sibling data_020beedc[4][4][2], whose own values

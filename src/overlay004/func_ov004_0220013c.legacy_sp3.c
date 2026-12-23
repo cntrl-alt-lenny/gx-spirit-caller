@@ -1,4 +1,5 @@
 #include "ov004_wifi.h"
+#include <nitro/os_irq.h>
 
 #define REG_IME (*(volatile u16 *)0x04000208)
 
@@ -11,8 +12,6 @@ extern IrqHandler data_ov004_02293ca8;
 extern u32 data_ov004_02293cac;
 
 /* Sets which interrupts are enabled, and the handler of some. */
-extern u32 func_0209065c(u32 mask);
-extern void func_020907b4(u32 mask, IrqHandler handler);
 
 /* Switches interrupts off and returns what the switch was. */
 static inline BOOL DisableInterrupts(void) {
@@ -25,6 +24,6 @@ static inline BOOL DisableInterrupts(void) {
 /* Puts the game's interrupts back. */
 void func_ov004_0220013c(void) {
     DisableInterrupts();
-    func_0209065c(data_ov004_02293cac);
-    func_020907b4(IRQ_VBLANK, data_ov004_02293ca8);
+    OS_SetIrqMask(data_ov004_02293cac);
+    OS_SetIrqFunction(IRQ_VBLANK, data_ov004_02293ca8);
 }

@@ -1,20 +1,13 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Result { int mode, result, source, target, a, b, damageA, damageB; };
 struct Damage { int amount, pad[2], player, rest; };
 struct State { int player, opponent, mode; int pad[4]; int source, target; char gap[120]; struct Damage damage[2]; char rest[108]; };
 struct Value { int value; char pad[40]; };
-struct ShortSlot { u16 value; char pad[18]; };
-struct WordSlot { u32 value; char pad[16]; };
-struct SideWord { struct WordSlot slot[5]; char tail[2052]; };
-struct SideShort { struct ShortSlot slot[5]; char tail[2052]; };
-struct PlayerValue { int value; char pad[2148]; };
 extern struct State data_ov002_022cd314;
 extern char data_ov002_022cd36c[], data_ov002_022cd370[];
 extern struct Value data_ov002_022cd468[][5], data_ov002_022cd46c[][5], data_ov002_022cd470[][5];
-extern struct SideWord data_ov002_022cf0cc[];
-extern struct SideShort data_ov002_022cf0c2[], data_ov002_022cf0c4[];
-extern struct PlayerValue data_ov002_022cf08c[];
+
 extern void func_ov002_021aa478(int, int);
 extern void func_ov002_021ab980(int, int);
 /* The matched callee is declared void, but this original caller consumes r0. */
@@ -41,8 +34,8 @@ void func_ov002_02283b60(int player, int source, int target, int flag, struct Re
  out->a = 0;
  out->b = 0;
  if (!out->mode) {
-  bits = data_ov002_022cf0cc[player & 1].slot[source].value;
-  value=data_ov002_022cf0c4[player & 1].slot[source].value;
+  bits = data_ov002_022cf08c.players[player & 1].slots[source].flags;
+  value=data_ov002_022cf08c.players[player & 1].slots[source].active;
   if ((value & ~((bits >> 6)&1)) & ~(((bits >> 1)|(bits >> 2))&1)) {
    if (func_ov002_022837f8(player,source,target)) {
     out->result=1;
@@ -72,24 +65,24 @@ void func_ov002_02283b60(int player, int source, int target, int flag, struct Re
  }
  if (out->mode) out->result=1;
  else {
-  if (!((data_ov002_022cf0cc[player & 1].slot[source].value >>6)&1)) {
+  if (!((data_ov002_022cf08c.players[player & 1].slots[source].flags >>6)&1)) {
    switch (func_ov002_021b9dec(player,source)) {
    case 0x10a6: out->b=1; out->a=1; break;
    case 0x1657: case 0x172c: if (out->a) out->b=1; break;
    case 0x13cb:
-    if (!data_ov002_022cf0c2[(1-player) & 1].slot[target].value && func_ov002_021bc14c(player,0)>1) out->damageB+=500;
+    if (!data_ov002_022cf08c.players[(1-player) & 1].slots[target].value && func_ov002_021bc14c(player,0)>1) out->damageB+=500;
     break;
    case 0x16bf: special=1; break;
    }
   }
-  bits=data_ov002_022cf0cc[(1-player) & 1].slot[target].value;
-  value=data_ov002_022cf0c4[(1-player) & 1].slot[target].value;
+  bits=data_ov002_022cf08c.players[(1-player) & 1].slots[target].flags;
+  value=data_ov002_022cf08c.players[(1-player) & 1].slots[target].active;
   if ((value & ~((bits>>6)&1)) & ~(((bits>>1)|(bits>>2))&1)) {
    switch (func_ov002_021b9dec((1-player),target)) {
    case 0x10a6: case 0x1657: out->b=1; out->a=1; break;
    case 0x172c: if (out->b) out->a=1; break;
    case 0x129a:
-    if (!data_ov002_022cf0c2[(1-player) & 1].slot[target].value) {
+    if (!data_ov002_022cf08c.players[(1-player) & 1].slots[target].value) {
      out->damageA += data_ov002_022cd46c[player][source].value;
      out->b=1;
     }
@@ -118,14 +111,14 @@ void func_ov002_02283b60(int player, int source, int target, int flag, struct Re
    }
    switch (func_ov002_021b9dec((1-player),target)) {
    case 0x129c:
-    if (func_ov002_02283ab8(player,source,1)>=1000 && data_ov002_022cf08c[player&1].value>1000 && out->damageA<=1000) out->result=1;
+    if (func_ov002_02283ab8(player,source,1)>=1000 && data_ov002_022cf08c.players[player&1].lifePoints>1000 && out->damageA<=1000) out->result=1;
     break;
    case 0x152e:
-    if (!data_ov002_022cf0c4[(1-player)&1].slot[target].value && data_ov002_022cf08c[player&1].value>1000 && out->damageA<=1000) out->result=1;
+    if (!data_ov002_022cf08c.players[(1-player)&1].slots[target].active && data_ov002_022cf08c.players[player&1].lifePoints>1000 && out->damageA<=1000) out->result=1;
     break;
    }
   }
-  if (data_ov002_022cf08c[player&1].value<=out->damageA) out->result=0;
+  if (data_ov002_022cf08c.players[player&1].lifePoints<=out->damageA) out->result=0;
   if (flag && special) out->result=1;
  }
  data_ov002_022cd314=save;

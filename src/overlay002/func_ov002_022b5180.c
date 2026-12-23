@@ -1,10 +1,9 @@
+#include <nitro/g3.h>
+#include <nitro/gx.h>
+
 extern char data_020ce380[];
 
 extern int func_0208cf58(void);
-extern void func_0208da2c(int a);
-extern void func_0208c8cc(int a, int b, int c);
-extern void func_0208e7ac(void);
-extern void func_0208e5ec(int a, int b, int c, int d, int e);
 extern void *func_020211c8(void *p);
 extern int func_0202147c(int *p);
 extern int func_0202224c(int idx);
@@ -23,14 +22,14 @@ void func_ov002_022b5180(void *r0arg, int arg1) {
 
     if (arg1 != 0) {
         func_0208cf58();
-        func_0208da2c(0x60);
-        func_0208c8cc(1, 0, 1);
-        func_0208e7ac();
+        GX_SetBankForBG(0x60);
+        GX_SetGraphicsMode(1, 0, 1);
+        G3X_InitMtxStack();
 
         *(volatile unsigned short *)0x04000060 &= 0xffffcffd;
         *(volatile unsigned short *)0x04000060 =
             (*(volatile unsigned short *)0x04000060 & ~0x3000) | 0x10;
-        func_0208e5ec(0, 0x1f, 0x7fff, 0x3f, 0);
+        G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
 
         *(volatile unsigned int *)0x04000580 = 0xbfff0000;
         *(volatile unsigned int *)0x0400044c = 0;

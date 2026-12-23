@@ -1,4 +1,8 @@
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nnsys/g2d.h>
+#include <nnsys/g3d_glb.h>
 
 typedef struct { int f0,f4; short next,f0a; } Node;
 typedef struct { unsigned int a,b,c; } Triple;
@@ -13,16 +17,10 @@ extern int func_02021c28(void);
 extern void *func_0202c9b0(void);
 extern int func_0202cdf8(void);
 extern int func_02037208(int,int,int,int);
-extern int NNS_G2dTickCellAnimation(void *,int);
 extern void func_020822a0(const Triple *);
 extern void func_020822c8(const Triple *);
-extern void func_020822f0(void);
-extern void func_02084aec(struct Obj *);
+extern void NNS_G3dDraw(struct Obj *);
 struct Mtx33; extern void MTX_Identity33_(struct Mtx33 *);
-extern int func_0208e014(void);
-extern u16 *func_0208e1cc(void);
-extern void func_020944a4(int,int,int);
-extern void MI_Copy36B(const void *,void *);
 extern void func_ov004_021ca0a4(Ov004SpriteSheet *,int,int,int,int,int);
 extern void *func_ov004_021ca128(Ov004SpriteSheet *,int,int,int,char *,int);
 extern void func_ov004_021cfd6c(int,int,int);
@@ -50,7 +48,7 @@ void func_ov004_021d1b08(void) {
                 if(j<*count) {
                     obj.a=attr|((x&511)<<16);
                     obj.b=(((j+base)*1024+0x10000)/128)|0x2400;
-                    func_020944a4((int)&obj,(int)func_02005dac(2,0),6);
+                    MIi_CpuCopy16((int)&obj,(int)func_02005dac(2,0),6);
                 } else func_ov004_021ca0a4(REC,2,slot,y,0,side+6);
             }
             if(*count!=0 && state->unk3c6c[1-side]!=0 && (state->unk3c6c[1-side]&~0x1b)!=0)
@@ -100,7 +98,7 @@ void func_ov004_021d1b08(void) {
             n=(base+state->selectedCard[(u32)side])*1024+0x10000;
             obj2.a=(unsigned char)(y-3)|0x80702000;
             obj2.b=n/128|0x2800;
-            func_020944a4((int)&obj2,(int)func_02005dac(2,0),6);
+            MIi_CpuCopy16((int)&obj2,(int)func_02005dac(2,0),6);
             if(state->busy==0 && state->cursorRow==(side==0)) {
                 func_ov004_021d1a38(0x76,y,20,26);
                 if(t==0)func_ov004_021d0168(((Ov004Scene *)cards)->cards[0][*selected]);
@@ -141,11 +139,11 @@ void func_ov004_021d1b08(void) {
         data_021a18b8.flags&=~0xa4;
         func_020822a0(&v);
         func_020822c8(&w);
-        func_020822f0();
-        func_02084aec((struct Obj *)data_ov004_0220b500.modelState);
+        NNS_G3dGlbFlushP();
+        NNS_G3dDraw((struct Obj *)data_ov004_0220b500.modelState);
         if(func_0202cdf8()!=0)func_ov004_021ca0a4(REC,2,0xe3,0,0,(state->unk3c8c==1)+2);
     } else {
-        u16 *p=func_0208e1cc();
+        u16 *p=G2_GetBG1ScrPtr();
         n=((func_0201d014()<<2)+1)|0x5000;
         p[30]=n;p[31]=n+1;p[62]=n+2;p[63]=n+3;
     }
@@ -157,10 +155,10 @@ void func_ov004_021d1b08(void) {
         for(col=0;col<4;col++) {
             if(a!=0)value=state->cardTiles[0][(a-1)*4+row*32+col];
             else value=state->tiles[107+row*32+col];
-            (((u16 *)func_0208e014())+row*32+col)[107]=value;
+            (((u16 *)G2_GetBG3ScrPtr())+row*32+col)[107]=value;
             if(b!=0)value=state->cardTiles[1][(b-1)*4+row*32+col];
             else value=state->tiles[107+6+row*32+col];
-            (((u16 *)func_0208e014())+row*32+col)[113]=value;
+            (((u16 *)G2_GetBG3ScrPtr())+row*32+col)[113]=value;
         }
     }
     func_02021c28();

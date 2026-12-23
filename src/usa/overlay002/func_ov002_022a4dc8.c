@@ -1,8 +1,9 @@
+#include <nitro/g2.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
 extern void func_0208b008(int, int, int);
-extern void func_0208e230(int *, int, int, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern char data_ov002_022d0ef4[];
 extern char data_ov002_022d0f04[];
@@ -20,7 +21,7 @@ void func_ov002_022a4dc8(int *p) {
         int scale = ((8-p[2]) << 12) / 8;
         func_0208b008((int)&m1, 0x1000, 0x1000);
         func_0208b008((int)&m2, 0x1000+scale, 0x1000+scale);
-        func_0208e230((int *)0x04001050, 8, 63, p[2]*2, 16-p[2]*2);
+        G2x_SetBlendAlpha_((int *)0x04001050, 8, 63, p[2]*2, 16-p[2]*2);
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits|8)<<8);
     } else if (p[2] < 16) {
         func_0208b008((int)&m1, 0x1000, 0x1000);
@@ -32,7 +33,7 @@ void func_ov002_022a4dc8(int *p) {
         func_0208b008((int)&m1, 0x1000, 0x1000);
         func_0208b008((int)&m2, 0x1000, 0x1000);
         elapsed = p[2]-16;
-        func_0208e230((int *)0x04001050, 4, 63, elapsed, 16-elapsed);
+        G2x_SetBlendAlpha_((int *)0x04001050, 4, 63, elapsed, 16-elapsed);
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits|12)<<8);
     } else if (p[2] < 40) {
         func_0208b008((int)&m1, 0x1000, 0x1000);
@@ -45,7 +46,7 @@ void func_ov002_022a4dc8(int *p) {
         func_0208b008((int)&m1, 0x1000+scale, 0x1000+scale);
         func_0208b008((int)&m2, 0x1000, 0x1000);
         left = 16-(p[2]-40)*2;
-        func_0208e230((int *)0x04001050, 4, 63, left, 16-left);
+        G2x_SetBlendAlpha_((int *)0x04001050, 4, 63, left, 16-left);
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits|4)<<8);
     } else {
         func_0208b008((int)&m1, 0x1000, 0x1000);

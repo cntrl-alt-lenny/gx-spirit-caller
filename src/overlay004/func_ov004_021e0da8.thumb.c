@@ -14,7 +14,7 @@ int func_ov004_021e0da8(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keyS
     count = size >> 3;
     if (count < 2) return 0;
     rounds = func_ov004_021e0880(roundKeys, key, keySize * 8);
-    func_020a7368(out + 8, in, size);
+    memcpy(out + 8, in, size);
     __memcpy(block[0], check, 8);
     for (j = 0; j < 6; j++) {
         for (i = 1; i <= count; i++) {

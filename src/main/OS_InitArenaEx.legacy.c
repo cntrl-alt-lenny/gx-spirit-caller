@@ -1,0 +1,22 @@
+extern int func_02092b48(int a);
+extern void OS_SetArenaHi(int a, int b);
+extern int func_02092a5c(int a);
+extern void OS_SetArenaLo(int a, int b);
+extern int OS_GetConsoleType(void);
+extern void OS_SetProtectionRegion1(unsigned int val);
+extern void OS_SetProtectionRegion2(unsigned int val);
+extern int data_021a662c;
+
+void OS_InitArenaEx(void) {
+    OS_SetArenaHi(2, func_02092b48(2));
+    OS_SetArenaLo(2, func_02092a5c(2));
+
+    if (data_021a662c != 0) {
+        if ((OS_GetConsoleType() & 0x3) != 1) {
+            return;
+        }
+    }
+
+    OS_SetProtectionRegion1(0x0200002b);
+    OS_SetProtectionRegion2(0x023e0021);
+}

@@ -1,22 +1,19 @@
-/* func_0208e29c: ported from pokediamond arm9/lib/NitroSDK/src/GX_g2.c::G2x_SetBlendBrightnessExt_
- * brief 069 wave 1 — cross-project byte-identical port.
- * Renamed symbols: (none)
- */
-
 #include <nitro/types.h>
 
+#define EFFECT_BRIGHTER 0x80
+#define EFFECT_DARKER 0xc0
 
-
-void func_0208e29c(u16 *ptr, fx32 a, fx32 b, fx32 c, fx32 d, fx32 brightness){
-    ptr[1] = (u16)(c | (d << 0x8));
-    if (brightness < 0)
-    {
-        ptr[0] = (u16)(0xC0 | a | (b << 0x8));
-        ptr[2] = (u16)(-brightness);
-    }
-    else
-    {
-        ptr[0] = (u16)(0x80 | a | (b << 0x8));
-        ptr[2] = (u16)brightness;
+/* Sets both groups of planes and their weights for blending, and the brightness: negative is
+ * darker. reg is the blend control register; the weights and the brightness are in the two after
+ * it. */
+void func_0208e29c(u16 *reg, s32 topPlanes, s32 bottomPlanes, s32 topWeight, s32 bottomWeight,
+                   s32 brightness) {
+    reg[1] = topWeight | (bottomWeight << 8);
+    if (brightness < 0) {
+        reg[0] = topPlanes | EFFECT_DARKER | (bottomPlanes << 8);
+        reg[2] = -brightness;
+    } else {
+        reg[0] = topPlanes | EFFECT_BRIGHTER | (bottomPlanes << 8);
+        reg[2] = brightness;
     }
 }

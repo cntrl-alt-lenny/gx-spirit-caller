@@ -925,15 +925,15 @@ src/overlay004/func_ov004_021dbd84.thumb.c:
     complete
     .text start:0x021dbd84 end:0x021dbdbc
 
-src/overlay004/func_ov004_021dbdbc.s:
+src/overlay004/func_ov004_021dbdbc.thumb.c:
     complete
     .text start:0x021dbdbc end:0x021dbdc4
 
-src/overlay004/func_ov004_021dbdc4.s:
+src/overlay004/func_ov004_021dbdc4.thumb.c:
     complete
     .text start:0x021dbdc4 end:0x021dbdd0
 
-src/overlay004/func_ov004_021dbdd0.s:
+src/overlay004/func_ov004_021dbdd0.thumb.c:
     complete
     .text start:0x021dbdd0 end:0x021dbdd8
 
@@ -1188,7 +1188,7 @@ src/overlay004/func_ov004_021de264.thumb.c:
     complete
     .text start:0x021de264 end:0x021de280
 
-src/overlay004/func_ov004_021de280.s:
+src/overlay004/func_ov004_021de280.thumb.c:
     complete
     .text start:0x021de280 end:0x021de288
 

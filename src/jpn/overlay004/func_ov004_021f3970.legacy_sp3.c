@@ -6,9 +6,9 @@ extern char data_ov004_0220ac30[];
 
 void func_ov004_021f3970(void)
 {
-    func_ov004_021e38fc(data_ov004_0220ac00, func_0208f700);
-    func_ov004_021e38fc(data_ov004_0220ac18, func_0208ff04);
-    func_ov004_021e38fc(data_ov004_0220ac30, func_0208fa40);
+    func_ov004_021e38fc(data_ov004_0220ac00, GX_LoadBG2Char);
+    func_ov004_021e38fc(data_ov004_0220ac18, GX_LoadBGPltt);
+    func_ov004_021e38fc(data_ov004_0220ac30, GX_LoadBG2Scr);
 
     *(volatile unsigned short *)0x04001008 = (*(volatile unsigned short *)0x04001008 & ~3) | 3;
     *(volatile unsigned short *)0x0400100a = (*(volatile unsigned short *)0x0400100a & ~3) | 3;

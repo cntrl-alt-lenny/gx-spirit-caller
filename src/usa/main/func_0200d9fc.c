@@ -1,3 +1,5 @@
+#include <nitro/g3.h>
+
 typedef unsigned int u32;
 struct M { int v[16]; };
 typedef struct { u32 *words; u32 size; } List;
@@ -14,9 +16,8 @@ typedef struct Obj {
  char pad80[0x24]; Anim *anim; State *states; char padac[0x1d4]; struct M **transforms;
 } Obj;
 extern int func_0200cf6c(Obj *,int);
-extern void func_0208e338(void *m);
 extern void func_0208e98c(struct M *m);
-extern void func_01ff87c0(u32,void *,u32);
+extern void MI_SendGXCommand(u32,void *,u32);
 extern signed char data_020b4814[];
 extern u32 data_021023bc;
 extern unsigned short data_02186a08[];
@@ -64,7 +65,7 @@ void func_0200d9fc(Obj *obj,int idx) {
      *(volatile u32 *)0x04000440=2;
     }
     if(!obj->matrices) {
-     func_01ff87c0(data_021023bc,obj->lists[listidx].words,obj->lists[listidx].size);
+     MI_SendGXCommand(data_021023bc,obj->lists[listidx].words,obj->lists[listidx].size);
     } else {
      u32 *words;
      int k;
@@ -76,9 +77,9 @@ void func_0200d9fc(Obj *obj,int idx) {
       if(cmd==0x14) {
        k=words[j+1];
        *(volatile u32 *)0x04000440=2;
-       func_0208e338(obj->matrices+(k*2+1)*0x30);
+       G3_LoadMtx43(obj->matrices+(k*2+1)*0x30);
        *(volatile u32 *)0x04000440=1;
-       func_0208e338(obj->matrices+k*0x60);
+       G3_LoadMtx43(obj->matrices+k*0x60);
        j+=data_020b4814[cmd]+1;
       } else {
        k=j;
@@ -88,7 +89,7 @@ void func_0200d9fc(Obj *obj,int idx) {
         if(c==0x14) break;
         k+=n+1;
        }
-       func_01ff87c0(data_021023bc,&words[j],(k-j)*4);
+       MI_SendGXCommand(data_021023bc,&words[j],(k-j)*4);
        j=k;
       }
      }

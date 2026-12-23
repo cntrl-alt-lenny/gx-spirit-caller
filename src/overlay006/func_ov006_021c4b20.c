@@ -1,6 +1,7 @@
 /* func_ov006_021c4b20: text-layout family (021c4768 shape) — palette 32, glyph
  * id from a table indexed by obj[22], emit centred at x = 128 - width/2. */
-extern void *func_0208dd9c(void);
+#include <nitro/g2.h>
+
 extern void  func_02001d0c(void *p, int a, int b);
 extern void  func_02001d68(int c);
 extern void  func_02001d98(void *p, int a);
@@ -11,7 +12,7 @@ struct Ov006Mode5 { int pad; unsigned chan : 3; };
 extern struct Ov006Mode5 data_02104f4c;
 extern char data_ov006_021cde2e[];
 int func_ov006_021c4b20(int *obj) {
-    void *q = func_0208dd9c();
+    void *q = G2S_GetBG3CharPtr();
     func_02001d0c((char *)obj + 16, 32, 3);
     func_02001d68(data_02104f4c.chan);
     func_02001d98((char *)obj + 16, 5);

@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 int func_ov004_021fc2b0(void) {
-    int result = func_0209ecd4(func_ov004_021fc280);
+    int result = WM_EndParent(func_ov004_021fc280);
     if (result == 2) {
         return 1;
     }

@@ -5,12 +5,12 @@
  *   cmp r0, #2; popeq                   ; if byte == 2 return 2 (r0 already 2)
  *   mov r0, r4; bl func_0204cbac; pop
  */
+#include "../game/match_record.h"
 
-extern unsigned char *func_0204987c(void);
 extern int func_0204cbac(void *self);
 
 int func_0204fc28(void *self) {
-    int t = func_0204987c()[416];
+    int t = func_0204987c()->unk1a0;
     if (t == 2) return t;
     return func_0204cbac(self);
 }

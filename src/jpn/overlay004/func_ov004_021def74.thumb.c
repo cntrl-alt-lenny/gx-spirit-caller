@@ -9,9 +9,9 @@ int func_ov004_021def74(void) {
         data_ov004_02292340 = 1;
         while (data_ov004_02292368 >= 1 && data_ov004_02292368 <= 5) func_02091680(100);
         func_02091680(500);
-        while (func_020919f8(&data_ov004_02292468) == 0) {
-            func_020918f0(&data_ov004_02292468);
-            func_02091a0c(&data_ov004_02292468);
+        while (OS_IsThreadTerminated(&data_ov004_02292468) == 0) {
+            OS_WakeupThreadDirect(&data_ov004_02292468);
+            OS_JoinThread(&data_ov004_02292468);
         }
         if (data_ov004_02292360 != 0) {
             data_ov004_0229233c(data_ov004_02292360);

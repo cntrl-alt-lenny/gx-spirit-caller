@@ -1,6 +1,7 @@
 /* Sets up the numbered cells of the selected page (rows x cols), one extra cell on page 4, and
  * clears the cells after the last one used. */
 #include <nitro/types.h>
+#include <nitro/os_format.h>
 
 typedef struct { int key, val, pad; } Ent;
 typedef struct { char pad[0x14]; int n; Ent ents[1]; } Obj;
@@ -27,7 +28,6 @@ extern int func_0202bb20(int a);
 extern unsigned short func_ov006_021b6d1c(char *p, int sel, int idx, int flag);
 extern int func_ov006_021b6f50(char *base, int kind, unsigned short val);
 extern int func_ov006_021be5b8(struct Object *obj);
-extern s32 OS_SPrintf(s8 *buffer, const s8 *format, ...);
 extern char data_ov006_0224f448[];
 extern const s8 data_ov006_021cdd14[];
 

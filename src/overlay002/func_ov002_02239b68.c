@@ -1,11 +1,11 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Self { u16 id; u16 player:1; u16 :15; u16 pad[2]; u16 masks[2]; u16 value; };
 struct node;
 struct Node;
 struct State { char pad[0x5a8]; int step; int count; };
-struct Command { char pad[0xd44]; int ready; char pad2[0x28]; int side; int index; int extra; };
 extern struct State data_ov002_022ce288;
-extern struct Command data_ov002_022d016c;
+
 extern int data_ov002_022cd744[];
 extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
@@ -44,20 +44,20 @@ int func_ov002_02239b68(struct Self *self) {
         if (func_ov002_02257878(self, func_ov002_021e7584) == 0) return 0x7c;
         if (data_ov002_022ce288.count == 0) {
             func_ov002_021ae400(self->player, 0x61);
-            data_ov002_022d016c.ready = 1;
+            data_ov002_022cf16c.dialogResult = 1;
         } else {
-            if (data_ov002_022cd744[self->player] == 1) data_ov002_022d016c.ready = 1;
+            if (data_ov002_022cd744[self->player] == 1) data_ov002_022cf16c.dialogResult = 1;
             else func_ov002_021ae484(0x75);
         }
         return 0x7e;
     case 0x7e:
-        if (data_ov002_022d016c.ready == 0) return 0x7c;
+        if (data_ov002_022cf16c.dialogResult == 0) return 0x7c;
         func_ov002_0225935c(self->player, self->id, (int)func_ov002_021e7584);
         return 0x7d;
     case 0x7d:
         if (func_ov002_022593f4() != 0) {
-            int side = data_ov002_022d016c.side;
-            int index = data_ov002_022d016c.index + data_ov002_022d016c.extra;
+            int side = data_ov002_022cf16c.selectedPlayer;
+            int index = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
             self->masks[side] |= 1 << index;
             func_ov002_021d873c(side, index);
             data_ov002_022ce288.count++;

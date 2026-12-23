@@ -1,6 +1,6 @@
 /* _dfltu: unsigned int -> double bit construction (softfp: r0=low,
  * r1=high). Ships as asm: mwcc has no C-reachable `clz` idiom (see
- * src/main/func_02079d64.c) and this function is CLZ-dependent end to
+ * src/main/WcmCountBits.c) and this function is CLZ-dependent end to
  * end, so a natural-C attempt can't reach the normalize step. Leaf, no
  * stack frame.
  *

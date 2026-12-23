@@ -7,7 +7,7 @@ int func_ov004_021fc480(void) {
         return 0;
     }
     func_ov004_021fcc30(3);
-    result = func_020a05f8(&data_ov004_02293c68->keySharing);
+    result = WM_EndKeySharing(&data_ov004_02293c68->keySharing);
     if (result == 2) {
         return 1;
     }

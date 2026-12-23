@@ -1,3 +1,8 @@
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct {
@@ -15,12 +20,7 @@ extern void *func_02006bf0(void *, int, int);
 extern void Task_Invoke(void *);
 extern int func_020371b8(int, int, int, int);
 extern void func_0208b008(struct Mtx22 *, int, int);
-extern void func_0208c7c8(unsigned int);
-extern int func_0208deac(void);
-extern void func_02094410(int, int, unsigned int);
-extern int OS_SPrintf(char *, const char *, ...);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern void func_0208e230(int *, int, int, int, int);
 extern char *data_ov002_022cbd1c[];
 extern char data_ov002_022cbe5c[];
 extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } data_02104e6c;
@@ -29,10 +29,10 @@ void func_ov002_022a4764(int *p) {
     Obj o;
     struct Mtx22 m;
     int mode, x, y;
-    func_0208c7c8(5);
+    GXS_SetGraphicsMode(5);
     *(volatile u16 *)0x0400100e &= ~3;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x5f18;
-    func_02094410(0, func_0208deac(), 0x800);
+    MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
     OS_SPrintf(buf, data_ov002_022cbe5c, data_ov002_022cbd1c[p[1]]);
     func_0201d428(&o);
     o.task = func_02006bf0(buf, 4, 0);
@@ -50,7 +50,7 @@ void func_ov002_022a4764(int *p) {
     y = mode / 2 ? 72 : 88;
     func_0208b008(&m, 0xc00, 0xc00);
     G2x_SetBGyAffine_(0x04001030, &m, 128, 16, -x, -y);
-    func_0208e230((int *)0x04001050, 8, 63, 0, 16);
+    G2x_SetBlendAlpha_((int *)0x04001050, 8, 63, 0, 16);
     {
         u32 bits = (*(volatile u32 *)0x04001000 & 0x1f00) >> 8;
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 8) << 8);

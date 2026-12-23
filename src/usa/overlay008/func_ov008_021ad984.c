@@ -30,8 +30,8 @@ extern u32 func_02006148(void);
 extern u32 func_02006160(void);
 extern u32 func_02006178(void);
 extern int func_020371b8(int, int, int, int);
-extern void func_020943b0(int unused0, int unused1, int unused2);
-extern void func_02094410(int value, void *dest, int size);
+extern void MIi_CpuCopy16(int unused0, int unused1, int unused2);
+extern void MIi_CpuClearFast(int value, void *dest, int size);
 extern int func_ov008_021aa498(int, int, int, int);
 extern void func_ov008_021ab3a4(int x, int y, int row, int col, int cell, int scale, int priority, int mode);
 extern void func_ov008_021ab95c(int, int);
@@ -48,7 +48,7 @@ void func_ov008_021ad984(int keep)
     int index;
     u16 count;
 
-    func_02094410(0, &data_ov008_021b2ca8, sizeof(State));
+    MIi_CpuClearFast(0, &data_ov008_021b2ca8, sizeof(State));
     if (keep != 0) return;
     index = data_ov008_021b2ca0.index;
     count = data_ov008_021b267c[index].count;
@@ -199,7 +199,7 @@ void func_ov008_021ae27c(int a) {
         x = spacing * ((i%5)*2+1)-4;
         y = (i/5)*70+ybase;
         obj.attr = ((y-offset)&255) | 0xc000a000 | ((x & 0x1ff) << 16);
-        func_020943b0((int)&obj, (int)func_02005d90(2,0), 8);
+        MIi_CpuCopy16((int)&obj, (int)func_02005d90(2,0), 8);
         if (i == data_ov008_021b2ca8.cursor && a == 0) func_ov008_021ab95c(x-2,y-2);
         if (data_ov008_021b2ca8.bits[index/32] & (1 << (index%32))) func_ov008_021ab3a4(x+4,y+16-offset,0,0,28,2,1024,3);
         index++;

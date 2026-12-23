@@ -1,4 +1,6 @@
 #include "runtime/intrinsics.h"
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct {
@@ -12,7 +14,6 @@ typedef struct {
 } Header;
 extern char data_020ff96c[];
 /* Copy32's machine routine takes src, dst and byte count. */
-extern void Copy32(const void *, void *, int);
 extern char *func_020498f0(void);
 extern char *func_02064f84(unsigned int addr, int port, char *buf);
 /* The original caller consumes r0 although the current C definition says void. */

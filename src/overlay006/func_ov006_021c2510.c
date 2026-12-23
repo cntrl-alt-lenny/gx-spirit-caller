@@ -14,14 +14,14 @@ typedef struct {
 typedef State Ov006GuardS;
 typedef State List;
 extern unsigned short data_02104bac[];
-extern int data_ov005_021b1d4c[];
+extern int gOv005_ScrollBar[];
 extern char data_ov006_0224f448[];
 extern int data_ov006_0225e068[];
 extern short data_ov006_021cde2c[][2];
 extern void func_02006110(int *,int *);
 extern unsigned int func_02006164(void),func_0200617c(void),func_02006194(void);
 extern int func_02037208(int,int,int,int);
-extern int func_ov005_021aa4d0(int *);
+extern int Ov005_UpdateScrollBar(int *);
 extern int func_ov006_021b5fe4(char *base);
 extern int func_ov006_021b6ad8(char *base,int sel,int n,int flag);
 extern int func_ov006_021c2f34(State *);
@@ -48,7 +48,7 @@ int func_ov006_021c2510(State *self) {
     int keys=data_02104bac[0x2a];
     int repeat=data_02104bac[0x2b];
     int refresh=0, redraw=0;
-    scroll=data_ov005_021b1d4c;
+    scroll=gOv005_ScrollBar;
     char *base=data_ov006_0224f448;
     int *dialog=data_ov006_0225e068;
     self->hover=-1;
@@ -88,7 +88,7 @@ int func_ov006_021c2510(State *self) {
             rec=&self->rec[self->index];
             if(rec->enabled) {
                 int previous=rec->b;
-                func_ov005_021aa4d0(scroll);
+                Ov005_UpdateScrollBar(scroll);
                 rec->b=scroll[1]; rec->a=scroll[4];
                 if(rec->b!=previous) refresh=1;
                 if(scroll[6]) goto update;

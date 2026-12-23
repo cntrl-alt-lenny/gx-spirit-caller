@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 extern int func_0202f218(int);
 extern int func_ov002_021ba6cc(int,int);
 extern int func_ov002_021bae7c(int,int,int);
@@ -21,9 +23,7 @@ extern int func_ov002_022550b8(int);
 extern int func_ov002_02280980(int);
 extern int func_ov002_02281920(int,int);
 extern int func_ov002_02281994(int player, int id);
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022d016c[];
-struct Slot { unsigned int id:13; unsigned int rest:19; char pad[16]; };
+
 int func_ov002_0227c678(int player, int level, int id) {
     switch (id) {
     case 0xfb7: case 0xfb8: case 0xfb9: case 0xfba: case 0xfbb:
@@ -46,7 +46,7 @@ int func_ov002_0227c678(int player, int level, int id) {
             if (level == 1) return 1;
             break;
         case 0x179a:
-            if (*(int *)(data_ov002_022d016c + 0xcf8) == 5) return 1;
+            if (data_ov002_022cf16c.phase == 5) return 1;
             break;
         case 0x1906:
             if (func_ov002_021ba6cc(player,id) == 0 && func_ov002_021bbd14(player,0x1907) != 0) return 1;
@@ -101,13 +101,13 @@ int func_ov002_0227c678(int player, int level, int id) {
         case 0x185d: return func_ov002_021bbf50(player) == 0;
         case 0x118a: return func_ov002_02281994(player,0x142a) == 0;
         case 0x1298: {
-            int i; int other = 1-player; struct Slot *p = (struct Slot *)(data_ov002_022cf16c + (other & 1)*0x868 + 0x94);
+            int i; int other = 1-player; Ov002Slot *p = &data_ov002_022cf16c.players[other & 1].slots[5];
             for (i=5;i<10;i++,p++) {
-                if (func_ov002_021c2624(other,i,p->id) != 0) return 0;
+                if (func_ov002_021c2624(other,i,p->card.id) != 0) return 0;
             }
-            p = (struct Slot *)(data_ov002_022cf16c + (player & 1)*0x868 + 0x94);
+            p = &data_ov002_022cf16c.players[player & 1].slots[5];
             for (i=5;i<10;i++,p++) {
-                if (func_ov002_021c2624(player,i,p->id) != 0) return 1;
+                if (func_ov002_021c2624(player,i,p->card.id) != 0) return 1;
             }
             break;
         }
@@ -137,8 +137,3 @@ int func_ov002_0227c678(int player, int level, int id) {
     }
     return 0;
 }
-
-
-
-
-

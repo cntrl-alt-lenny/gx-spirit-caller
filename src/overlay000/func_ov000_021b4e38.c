@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/os_time.h>
+
 typedef struct { int x, y; } vec_t;
 typedef struct { short x, y; } point_t;
 
@@ -51,12 +54,10 @@ typedef struct { node_t *data; int count, capacity; } list_t;
 extern struct Context *func_ov011_021d2278(void *p, vec_t goal);
 extern void func_ov000_021b4cdc(struct Context *ctx);
 /* Fill32 consumes the fill word, destination and byte count in r0-r2. */
-extern void Fill32(unsigned value, void *dest, int size);
 extern void func_ov011_021d2290(point_t *out, vec_t in);
 extern Entry *func_ov000_021b4ac4(Context *ctx, Entries *entries, point_t pos);
 extern int func_ov011_021d2330(point_t a, point_t b);
 extern void func_ov000_021b44dc(struct Context *ctx, struct Stack *stack, Entry *entry);
-extern void func_020931f8(void);
 extern int func_ov000_021b49d8(const int *data);
 extern int func_ov000_021b44b4(void *context, struct Stack *stack);
 extern int func_ov000_021b4db4(void *context, const point_t *point, vec_t in);
@@ -116,7 +117,7 @@ int func_ov000_021b4e38(struct Context *ctx, Context *map) {
         func_ov000_021b44dc(ctx, &search->indices, entry);
     }
 
-    func_020931f8();
+    OS_InitTick();
     while (!func_ov000_021b49d8((const int *)&search->indices)) {
         int index = func_ov000_021b44b4(ctx, &search->indices);
         if (func_ov000_021b4db4(search, &ctx->entries.data[index].pos, map->search.goal)) {

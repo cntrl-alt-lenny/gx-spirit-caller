@@ -1,3 +1,5 @@
+#include <nitro/gx.h>
+
 typedef struct { void *task; int pad4[2]; int mode; unsigned short size; short pad12; unsigned short flags; char pad16[6]; unsigned int a:8,b:8; char tail[8]; } Obj;
 typedef struct { char pad[8]; int f_8; } Sprite;
 typedef struct { int pad[17]; int player, opponent, side, result, ready, pad58, done; } Global;
@@ -16,7 +18,6 @@ extern int func_02034888(int,void *,int);
 extern int func_02037208(int,int,int,int);
 extern int func_0207fce8(Sprite *);
 extern int func_020a991c(void);
-extern void func_0208c884(unsigned short *,int);
 extern int func_ov003_021cc8b8(int);
 extern int func_ov003_021cca88(int);
 extern int func_ov003_021cef78(int,int,int);
@@ -74,7 +75,7 @@ int func_ov003_021cc0d8(State *s) {
     case 11: if(func_ov003_021cca88((int)s)) {func_ov003_021cef78((int)s,g->side,1);s->state=12;s->count=0;} break;
     case 12: s->count++; if(s->count==16 || s->count==32) s->phase++; if(s->phase>=2){s->state=13;s->count=0;s->phase=0;} break;
     case 13: if(s->count==0) {if(!func_02034784()) g->done=1; else {packet2=3;func_02034888(4,&packet2,2);}} s->count += (s->count<256)*4; if(s->count>=256 && g->done){s->state=14;s->count=0;} break;
-    case 14: if(s->count==0) func_02037208(144,-1,0,1); s->count += s->count<32; func_0208c884((unsigned short *)0x0400006c,(32-s->count)>>1);func_0208c884((unsigned short *)0x0400106c,(32-s->count)>>1); if(s->count>=32){func_0208c884((unsigned short *)0x0400006c,0);func_0208c884((unsigned short *)0x0400106c,0);s->state=15;s->count=0;} break;
+    case 14: if(s->count==0) func_02037208(144,-1,0,1); s->count += s->count<32; GXx_SetMasterBrightness_((unsigned short *)0x0400006c,(32-s->count)>>1);GXx_SetMasterBrightness_((unsigned short *)0x0400106c,(32-s->count)>>1); if(s->count>=32){GXx_SetMasterBrightness_((unsigned short *)0x0400006c,0);GXx_SetMasterBrightness_((unsigned short *)0x0400106c,0);s->state=15;s->count=0;} break;
     case 15: s->count += s->count<64; if(s->count>=64){s->count=0;return 1;} break;
     }
     return 0;

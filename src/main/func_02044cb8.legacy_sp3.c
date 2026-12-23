@@ -1,16 +1,14 @@
+#include <nitro/os_time.h>
+#include <nitro/rtc.h>
+
 typedef struct {
     unsigned long long a;
     unsigned long long b;
     unsigned short info;
     unsigned short counter;
 } Record;
-extern void func_02044610(Record *rec);
-extern void func_0209bcdc(void);
-extern int func_0209bc20(void *a0);
-extern int func_0209bb60(void *a0);
-extern long long func_0209bea0(void *date, void *time);
+extern void DWCi_BM_GetWiFiInfo(Record *rec);
 extern unsigned int func_020931e8(void);
-extern unsigned long long func_020930b0(void);
 extern void func_02093a20(unsigned char *out);
 extern unsigned long long func_020450d0(unsigned int, unsigned int, unsigned int, unsigned int);
 int func_02044cb8(Record *rec) {
@@ -23,14 +21,14 @@ int func_02044cb8(Record *rec) {
     unsigned int addend;
     int address;
     unsigned char flag;
-    func_02044610(rec);
-    func_0209bcdc();
-    if (func_0209bc20(date) != 0) return 0;
-    if (func_0209bb60(time) != 0) return 0;
-    seconds = func_0209bea0(date, time);
+    DWCi_BM_GetWiFiInfo(rec);
+    RTC_Init();
+    if (RTC_GetDate(date) != 0) return 0;
+    if (RTC_GetTime(time) != 0) return 0;
+    seconds = RTC_ConvertDateTimeToSecond(date, time);
     if (seconds < 0) return 0;
-    /* The original adds the address of func_020930b0 to the time without calling it. */
-    if (func_020931e8() != 0) seconds += (unsigned int)func_020930b0;
+    /* The original adds the address of OS_GetTick to the time without calling it. */
+    if (func_020931e8() != 0) seconds += (unsigned int)OS_GetTick;
     multiplier = 0x5d588b65;
     addend = 0x269ec3;
     func_02093a20(mac);

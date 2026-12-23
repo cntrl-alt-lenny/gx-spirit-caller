@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 typedef struct {
     unsigned short f_0;
     unsigned short b0 : 1;
@@ -9,14 +11,6 @@ typedef struct {
     int f_5b8;
 } Ov002Ce288_02244bb0;
 extern Ov002Ce288_02244bb0 data_ov002_022ce1a8;
-
-typedef struct {
-    char _pad0[0xd70];
-    int f_d70;
-    int f_d74;
-    int f_d78;
-} Ov002D016c_02244bb0;
-extern Ov002D016c_02244bb0 data_ov002_022d008c;
 
 extern void func_ov002_021ae320(int player, int b);
 extern int func_ov002_02244a20(void);
@@ -40,8 +34,8 @@ int func_ov002_02244ac8(Ov002Self_02244bb0 *self) {
     case 3:
     case 5:
         if (func_ov002_0225930c()) {
-            int a = data_ov002_022d008c.f_d70;
-            int b = data_ov002_022d008c.f_d74 + data_ov002_022d008c.f_d78;
+            int a = data_ov002_022cf08c.selectedPlayer;
+            int b = data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex;
             func_ov002_021d8680(a, b);
             func_ov002_0223d9e0(self, (unsigned short)((unsigned char)a | ((unsigned char)b << 8)));
             data_ov002_022ce1a8.f_5b8++;

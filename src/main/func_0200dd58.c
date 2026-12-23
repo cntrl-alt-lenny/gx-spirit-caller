@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned int _pad_low : 21;
     unsigned int count : 4;
@@ -14,7 +16,6 @@ typedef struct {
 
 extern int func_020109a8(Obj_0200dd58 *arg);
 extern int func_02010a98(Obj_0200dd58 *arg);
-extern void Fill32(int val, void *dst, int size);
 
 void func_0200dd58(Obj_0200dd58 *a) {
     a->field_60.count += 1;

@@ -5,7 +5,8 @@
  * explicitly assigned (the asm does both — odd but matches).
  */
 
-extern void Fill32(int v, void *dst, int size);
+#include <nitro/mi.h>
+
 extern char data_ov006_0225ca3c[];
 
 typedef struct {

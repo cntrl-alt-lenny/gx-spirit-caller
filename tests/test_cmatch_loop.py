@@ -116,6 +116,22 @@ class TestClassify(unittest.TestCase):
         self.assertEqual(cl.classify(None, "compile_error", 1), "iterate")
         self.assertEqual(cl.classify(None, "compile_error", 3), "park")
 
+    def test_a_right_function_in_a_wrong_file_is_not_accepted(self):
+        part = {"name": "func_a", "status": "ok", "match_percent": 100.0}
+        right = {"status": "ok", "functions": [part], "data": [], "layout": [], "partial": ["no entry"]}
+        for wrong in ({"layout": [".bss (0x4 bytes) is not in the file's delinks.txt entry"]},
+                      {"data": [{"name": ".data", "status": "ok", "match_percent": 50.0}]},
+                      {"functions": [part, {"name": "func_b", "status": "not_in_gap", "match_percent": None}]}):
+            with mock.patch.object(cl.fastmatch, "match_one", return_value={**right, **wrong}):
+                out = cl.compile_and_fastmatch(Path("x.c"), "eur", "func_a")
+            self.assertEqual(cl.classify(out["match_percent"], out["status"], 1), "iterate")
+            self.assertTrue(out["detail"])
+        with mock.patch.object(cl.fastmatch, "match_one", return_value=right):
+            out = cl.compile_and_fastmatch(Path("x.c"), "eur", "func_a")
+        self.assertEqual(cl.classify(out["match_percent"], out["status"], 1), "accept")
+        self.assertIn("NOT PROVEN YET", out["detail"])
+        self.assertIn("no entry", out["detail"])
+
     def test_not_in_gap_treated_same_as_compile_error(self):
         self.assertEqual(cl.classify(None, "not_in_gap", 1), "iterate")
         self.assertEqual(cl.classify(None, "not_in_gap", 3), "park")
@@ -938,9 +954,76 @@ class TestTemporaryGapEnterExceptionSafety(unittest.TestCase):
                 cl._run_ninja_delink = orig_run
 
 
+class TestSecondTier(unittest.TestCase):
+    """A draft that compiles but does not match on the default tier is tried as .sp1p2.c."""
+
+    FUNC = "func_02003400"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.c_path = self.root / "src" / "main" / f"{self.FUNC}.c"
+        self.second = self.c_path.with_name(f"{self.FUNC}.sp1p2.c")
+        self.compiled: list[str] = []
+
+    def run_one(self, scores: dict[str, float | None], **options) -> dict:
+        """Process FUNC with a compiler that gives `scores` by file ending."""
+        def compile_(path, _region, _func):
+            self.assertTrue(path.is_file())
+            self.assertEqual(len(list(path.parent.glob(f"{self.FUNC}.*"))), 1)
+            ending = path.name.removeprefix(self.FUNC)
+            self.compiled.append(ending)
+            return {"status": "compile_error" if scores[ending] is None else "ok",
+                    "match_percent": scores[ending], "detail": ""}
+
+        with mock.patch.multiple(
+                cl, ROOT=self.root, _reconfigure=mock.Mock(), compile_and_fastmatch=compile_,
+                build_dossier=mock.Mock(), s_routed_complete_tu=mock.Mock(return_value=None)), \
+                mock.patch.object(cl.m2c_feed, "resolve_symbol", return_value={"module": "main"}):
+            return cl.process_candidate(self.FUNC, "eur", {"candidates": {}},
+                                        source_override="int x;\n", **options)
+
+    def test_match_only_on_the_second_tier_is_accepted_under_its_name(self):
+        result = self.run_one({".c": 90.0, ".sp1p2.c": 100.0}, keep_drafts=True)
+        self.assertEqual(result["classification"], "accept")
+        self.assertEqual(self.compiled, [".c", ".sp1p2.c"])
+        self.assertTrue(self.second.is_file())
+        self.assertFalse(self.c_path.exists())
+
+    def test_no_match_on_either_keeps_the_default_result_and_name(self):
+        with mock.patch.object(cl, "enrich_with_coercion"):
+            result = self.run_one({".c": 90.0, ".sp1p2.c": 95.0}, keep_drafts=True)
+        self.assertEqual((result["classification"], result["match_percent"]), ("iterate", 90.0))
+        self.assertTrue(self.c_path.is_file())
+        self.assertFalse(self.second.exists())
+
+    def test_second_tier_is_not_tried_without_need(self):
+        for score in (100.0, None):
+            self.compiled.clear()
+            self.run_one({".c": score})
+            self.assertEqual(self.compiled, [".c"])
+
+    def test_clean_up_restores_the_file_that_was_there(self):
+        self.c_path.parent.mkdir(parents=True)
+        self.c_path.write_text("int before;\n")
+        self.run_one({".c": 90.0, ".sp1p2.c": 100.0})
+        self.assertEqual(self.c_path.read_text(), "int before;\n")
+        self.assertFalse(self.second.exists())
+
+    def test_the_gate_gets_the_name_that_is_on_disk(self):
+        self.run_one({".c": 90.0, ".sp1p2.c": 100.0}, keep_drafts=True)
+        with mock.patch.object(cl, "ROOT", self.root), \
+                mock.patch.object(cl.m2c_feed, "resolve_symbol", return_value={"module": "main"}), \
+                mock.patch.object(cl.subprocess, "run") as run:
+            run.return_value = mock.Mock(stdout="{}", stderr="", returncode=0)
+            cl.invoke_batch_sha1([self.FUNC], "eur")
+        self.assertIn(str(self.second.relative_to(self.root)), run.call_args.args[0])
+
+
 @unittest.skipUnless(_HAS_TOOLCHAIN, _SKIP_REASON)
 class TestCMatchScenarioIntegration(unittest.TestCase):
-    """End-to-end: an already-.s-matched, real ov008 candidate (the
+    """End-to-end: an already-.s-matched, real ov011 candidate (the
     scenario brief 620 exists to drain) must get a REAL attempt from
     process_candidate, not the "dossier produced no compilable source" /
     ninja "multiple rules" errors this scenario hit on first real use.
@@ -948,21 +1031,17 @@ class TestCMatchScenarioIntegration(unittest.TestCase):
     patching fixes compose correctly against the real toolchain, and
     that the tree is left exactly as found.
 
-    021acfa0 is deliberately a documented HARD candidate (ov008_core.h:
-    a permuter-probed byte-combine-builder wall, brief 403), not a soft
-    one picked to make this test look good -- its raw m2c draft, even
-    patched, genuinely fails to compile ("not a struct/union/class",
-    confirmed against real mwcc: m2c mis-models one of its fields as a
-    struct member). That is a REAL attempt (the compiler ran against
-    this function's own code and gave a real diagnostic) exactly as
-    much as a numeric sub-100% score would be -- both are "iterate",
-    both leave match_percent readable-or-None correctly; only the two
+    021cabbc is the last .s function of the overlays (a wrong label in
+    relocs.txt keeps it there), so its raw m2c draft is not expected to
+    match. A compiler diagnostic for the function's own code is a REAL
+    attempt exactly as much as a score below 100% -- both are "iterate",
+    and both leave match_percent readable-or-None correctly; only the two
     INFRA-error strings below (this scenario's actual failure mode
     before the brief-620 fixes) would mean the plumbing itself is
     broken again."""
 
-    def test_ov008_candidate_gets_a_real_score_and_tree_is_restored(self):
-        func, region, module = "func_ov008_021acfa0", "eur", "ov008"
+    def test_ov011_candidate_gets_a_real_score_and_tree_is_restored(self):
+        func, region, module = "func_ov011_021cabbc", "eur", "ov011"
         s_path = cl.src_path(region, module, func, suffix=".s")
         c_path = cl.src_path(region, module, func)
         delinks_path = cl.delinks_path_for_module(region, module)
@@ -989,7 +1068,7 @@ class TestCMatchScenarioIntegration(unittest.TestCase):
         # (compile_and_fastmatch's documented contract, cmatch_loop.py's
         # own classify() docstring: "covers a genuine low/partial match,
         # a compile error, ... alike") -- a real compiler diagnostic
-        # against 021acfa0's own code, not a missing score. Either way
+        # against 021cabbc's own code, not a missing score. Either way
         # there must be a non-empty reason on record.
         if result["match_percent"] is None:
             self.assertTrue(detail.strip(),

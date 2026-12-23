@@ -1,15 +1,14 @@
-struct Ov002Chain { unsigned short id; unsigned short flags4 : 4; unsigned short : 12; unsigned short unk4; unsigned short next; };
+#include "game/ov002_duel.h"
 
-extern struct Ov002Chain data_ov002_022d0650[];
 extern void func_ov002_021b1d84(int idx);
 
 void func_ov002_021b20cc(int idx, int id, int flag) {
     if (idx == 0) return;
     do {
-        struct Ov002Chain *e = &data_ov002_022d0650[idx];
-        unsigned flags4 = e->flags4;
+        Ov002Node *e = &data_ov002_022cf16c.nodes[idx];
+        unsigned flags4 = e->kind;
         int next = e->next;
-        if (flags4 >= 6 && e->id == id) {
+        if (flags4 >= 6 && e->pair == id) {
             func_ov002_021b1d84(idx);
             if (flag == 0) return;
         }

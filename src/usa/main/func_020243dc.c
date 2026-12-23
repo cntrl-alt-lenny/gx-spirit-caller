@@ -13,9 +13,10 @@
  * func_02026f24 then has to name it as data_0219a80c+0x28, and the reference
  * check rejects that against the original's data_0219a834.
  */
+#include <nitro/mi.h>
+
 typedef struct { int active; char rest[0x168]; } Entry;
 typedef struct { Entry *entries; int count; } Pool;
-extern void Fill32(int value, void *dest, unsigned int size);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 typedef struct { int w[3]; } Blob020be754;

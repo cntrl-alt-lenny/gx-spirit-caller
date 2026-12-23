@@ -3,6 +3,8 @@
  * bytes, returning the final d10 byte. Style B epilogue with a pure-
  * padding sub sp,#4 (no r3 spill, no real local ever touched) =>
  * legacy_sp3 routing. */
+#include <nitro/mi.h>
+
 typedef struct Obj0203e254 {
     char          pad_d0f[0xd0f];
     unsigned char f_d0f;  /* +0xd0f */
@@ -10,7 +12,6 @@ typedef struct Obj0203e254 {
 } Obj0203e254;
 
 extern void *func_0203c8b0(int a);
-extern void  Fill32(unsigned int value, void *dest, int size_bytes);
 extern int   func_0203e148(void *p);
 extern int   func_0203dea0(void *p);
 extern int   func_0203de5c(void *p);

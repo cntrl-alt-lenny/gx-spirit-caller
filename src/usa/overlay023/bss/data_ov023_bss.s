@@ -2,7 +2,7 @@
 
         .bss
 
-        .global data_ov023_021b22a8
-data_ov023_021b22a8:
+        .global gOv023_GameText
+gOv023_GameText:
         .space 0x58
 

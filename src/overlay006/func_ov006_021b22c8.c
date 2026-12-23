@@ -5,7 +5,7 @@
  * brief-304 family A; ov006_core.h §VERIFIED). */
 extern int (*data_ov006_021cbac0[])(void);
 extern int  data_ov006_021cf140[];
-extern char data_ov006_021d6ed0[];
+extern int func_ov004_021d6ed0(void);
 extern void func_020071a4(int, int, void *);
 int func_ov006_021b22c8(void) {
     int (*cb)(void) = data_ov006_021cbac0[data_ov006_021cf140[0]];
@@ -14,6 +14,6 @@ int func_ov006_021b22c8(void) {
             data_ov006_021cf140[1] = 0;
         return 0;
     }
-    func_020071a4(4, 1, data_ov006_021d6ed0);
+    func_020071a4(4, 1, func_ov004_021d6ed0);
     return 1;
 }

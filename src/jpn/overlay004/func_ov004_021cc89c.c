@@ -1,4 +1,6 @@
 #include "../game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
 
 extern int data_ov004_02291388;
 
@@ -7,8 +9,6 @@ extern void func_0201d310(void);
 extern void func_0201cffc(int x);
 extern void func_0201d330(void);
 extern void func_020371b8(int a, int b, int c, int d);
-extern void *func_0208dfb8(void);
-extern void func_02094410(int a, void *b, int c);
 
 void func_ov004_021cc89c(void) {
     Ov004Scene *t = &data_ov004_0220b2a0;
@@ -38,8 +38,8 @@ void func_ov004_021cc89c(void) {
         return;
     }
 
-    p = func_0208dfb8();
-    func_02094410(0, (char *)p + 0x200, 0x280);
+    p = G2S_GetBG2ScrPtr();
+    MIi_CpuClearFast(0, (char *)p + 0x200, 0x280);
     t->unk94 = 0;
     t->unk74 = 0;
 }

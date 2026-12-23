@@ -1,4 +1,6 @@
 #include "runtime/intrinsics.h"
+#include <runtime/string.h>
+
 typedef struct { unsigned char b[0x800]; int len; } Buffer;
 typedef struct Conn {
  int sock; char pad4[0x80]; signed char id[4]; char pad88[0x14];
@@ -16,7 +18,6 @@ extern void func_02066950(int, int, unsigned char *, int);
 extern void func_02066cd0(Conn *, char *);
 extern void func_02066d8c(void *, Buffer *, signed char *, int);
 extern void func_02066e2c(Buffer *, int, const unsigned char *);
-extern void *func_020a7274(void *, signed char *, int);
 void func_02066208(Conn *c, signed char *p, int n, void *from) {
  Buffer b;
  int i;
@@ -55,7 +56,7 @@ void func_02066208(Conn *c, signed char *p, int n, void *from) {
  case 2:
   if(n > 32) n = 32;
   b.b[0] = 5;
-  func_020a7274(b.b+b.len,payload,n);
+  memcpy(b.b+b.len,payload,n);
   b.len += n;
   break;
  case 4:

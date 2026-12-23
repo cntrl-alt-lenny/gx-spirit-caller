@@ -1,10 +1,6 @@
+#include "../game/ov002_duel.h"
 #include "../game/ov002_selection.h"
 
-struct Node { unsigned short pair; unsigned short type:4; unsigned short rest:12; unsigned short pad; unsigned short next; };
-struct Slot { unsigned int id:13; unsigned int rest:19; char pad[12]; unsigned int flags; };
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c6[];
-extern struct Node data_ov002_022d0570[];
 extern int func_ov002_021bc7e8(int a, int b, int c);
 extern int func_ov002_021b9dec(int a, int b);
 extern int func_ov002_021bc538(int arg0);
@@ -26,21 +22,19 @@ int func_ov002_02270508(int player, int a, int b) {
  case 0xfdf: limit = 4; break;
  case 0xfe9: limit = 6; break;
  }
- link = *(unsigned short *)(data_ov002_022cf0c6 + (player & 1) * 0x868 + sum * 20);
+ link = data_ov002_022cf08c.players[player & 1].slots[sum].chain;
  while (link != 0) {
-  struct Node *node = &data_ov002_022d0570[link];
-  int type = node->type;
+  Ov002Node *node = &data_ov002_022cf08c.nodes[link];
+  int type = node->kind;
   link = node->next;
   if (type == 10) {
    int pair = node->pair;
    int p = (unsigned char)pair;
    int idx = (unsigned char)(pair >> 8);
-   struct Slot *slot = (struct Slot *)(data_ov002_022cf08c + (p & 1) * 0x868 + idx * 20 + 0x30);
-   if (slot->id == 0xfee && ((slot->flags >> 6) & 1) == 0) {
+   if (data_ov002_022cf08c.players[p & 1].slots[idx].card.id == 0xfee && ((data_ov002_022cf08c.players[p & 1].slots[idx].flags >> 6) & 1) == 0) {
     if (func_ov002_021b9af4(p, idx) >= limit) return 0x800;
    }
   }
  }
  return 0;
 }
-

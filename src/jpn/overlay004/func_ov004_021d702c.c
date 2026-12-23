@@ -1,6 +1,7 @@
+#include <nitro/mi.h>
+
 typedef struct { int f0; int f4; short next; short f0a; } Node;
 extern Node *func_02005d90(int which, int slot_i);
-extern void func_020943b0(int unused0, int unused1, int unused2);
 extern unsigned char data_ov004_02200c44[];
 typedef struct { unsigned int v[4]; } Four;
 typedef union {
@@ -21,7 +22,7 @@ void func_ov004_021d702c(int x, int y, int width, int height) {
     for (i = 0; i < 4; i++) {
         obj.attr.raw = (((x + width * (i & 1)) & 0x1ff) << 16) | ((obj.attr.raw & 0xfe00ff00) | ((y + height * (i > 1 ? 1 : 0)) & 0xff));
         obj.attr.raw = flags.v[i] | (obj.attr.raw & 0xc1fffcff);
-        func_020943b0((int)&obj, (int)func_02005d90(2, 0), 6);
+        MIi_CpuCopy16((int)&obj, (int)func_02005d90(2, 0), 6);
     }
 }
 

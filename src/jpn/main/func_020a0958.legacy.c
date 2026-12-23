@@ -4,7 +4,7 @@ typedef struct {
     int kinds[15];
 } State;
 extern State *data_021a981c;
-extern void func_02094398(int, int, int);
+extern void MIi_CpuClear16(int, int, int);
 extern int func_020a0ae4(void);
 extern int func_020a0e44(int);
 extern int func_020a0ff4(int a, int b);
@@ -12,7 +12,7 @@ int func_020a0958(void) {
     u16 masks[5];
     u16 i;
     int result;
-    func_02094398(0, (int)masks, 10);
+    MIi_CpuClear16(0, (int)masks, 10);
     for (i = 1; i <= 15; i++) {
         switch (data_021a981c->kinds[i - 1]) {
         case 2: masks[0] |= 1 << i; break;

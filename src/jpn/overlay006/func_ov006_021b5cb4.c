@@ -1,7 +1,8 @@
 /* func_ov006_021b5cb4: reset a subobject, copy a 292-byte template into it at
  * +292, then run two more passes; return 1. */
+#include <nitro/mi.h>
+
 extern void func_ov006_021b7f5c(void *p);
-extern void Copy32(void *dst, void *src, int n);
 extern void func_ov006_021b8d1c(void *p);
 extern void func_ov006_021b8c6c(void *p);
 extern char data_0210596c[];

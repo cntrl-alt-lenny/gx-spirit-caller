@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct Ov002Obj {
     unsigned short f0;
     struct {
@@ -13,13 +15,7 @@ struct Ov002State {
     int step;
 };
 
-struct Ov002Slot {
-    int val;
-    char pad[0x864];
-};
-
 extern struct Ov002State data_ov002_022ce1a8;
-extern struct Ov002Slot data_ov002_022cf098[];
 
 extern void func_ov002_021e2a4c(int step);
 extern void func_ov002_021e2b6c(int side);
@@ -34,7 +30,7 @@ int func_ov002_021f9ae0(struct Ov002Obj *a, struct Ov002Obj *b) {
         return 0;
     case 1:
         side = a->f2.side;
-        if (data_ov002_022cf098[side & 1].val != 0) {
+        if (data_ov002_022cf08c.players[side & 1].handCount != 0) {
             func_ov002_021d792c(side, 0);
             return 0;
         }

@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct { char pad0[0x108]; int busy; char pad1[0x324]; int count; } State;
 typedef struct { int unk0; int value; char *first; char *second; int a; int b; } Info;
 typedef struct { int id; int unk4; Info *info; } Item;
@@ -6,7 +8,6 @@ extern int func_0205d490(int a0, int a1);
 extern int func_0205ff4c(void *p, char *msg);
 extern void func_0206043c(char *dst, char *src, int n);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern void *func_020a72e0(void *dst, int value, int size);
 extern char data_020ffbf0[], data_020ffc00[], data_020ffc10[], data_020ffc1c[];
 int func_02055744(int *self, int index, Output *out) {
     State *state;
@@ -15,7 +16,7 @@ int func_02055744(int *self, int index, Output *out) {
     int count;
     if (self == 0 || (state = (State *)*self) == 0) return 2;
     if (state->busy != 0) {
-        func_020a72e0(out, 0, 0x210);
+        memset(out, 0, 0x210);
         return 0;
     }
     if (out == 0) {

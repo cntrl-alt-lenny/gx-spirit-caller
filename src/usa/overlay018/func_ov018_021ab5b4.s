@@ -1,4 +1,4 @@
-; func_ov018_021ab5b4 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov018_RunTitle — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -7,10 +7,10 @@
         .extern data_02102bb0
         .extern data_02103fcc
         .extern data_02104e6c
-        .extern data_ov018_021ad780
-        .extern data_ov018_021ad790
-        .extern data_ov018_021ad7a4
-        .extern data_ov018_021ad7c8
+        .extern gOv018_Allocator
+        .extern gOv018_PaletteProxy
+        .extern gOv018_ImageProxy
+        .extern gOv018_Title
         .extern data_ov018_021ad7d8
         .extern func_02001ba8
         .extern func_02001c78
@@ -30,35 +30,35 @@
         .extern func_02037ae4
         .extern NNS_G2dGetAnimSequenceByIdx
         .extern NNS_G2dGetCellDataByIdx
-        .extern func_0207eb80
-        .extern func_0207ecac
-        .extern func_0207ef74
+        .extern NNS_G2dResetOamManagerBuffer
+        .extern NNS_G2dApplyOamManagerToHW
+        .extern NNS_G2dEntryOamManagerOam
         .extern NNS_G2dInitImagePaletteProxy
         .extern NNS_G2dInitImageProxy
         .extern NNS_G2dSetCellAnimationSpeed
         .extern NNS_G2dInitCellAnimation
-        .extern func_0208de78
-        .extern func_0208e138
-        .extern func_0208e230
+        .extern G2_GetBG0CharPtr
+        .extern G2_GetBG0ScrPtr
+        .extern G2x_SetBlendAlpha_
         .extern func_0208e2f4
-        .extern func_020943b0
+        .extern MIi_CpuCopy16
         .extern _s32_div_f
-        .extern func_ov018_021aa51c
-        .extern func_ov018_021aa6b4
-        .extern func_ov018_021aa7a0
-        .extern func_ov018_021aa840
-        .extern func_ov018_021aa898
-        .extern func_ov018_021aaa10
-        .extern func_ov018_021aaaf8
-        .extern func_ov018_021aac04
-        .extern func_ov018_021aac84
-        .extern func_ov018_021aacb0
-        .extern func_ov018_021aacfc
-        .extern func_ov018_021aaf74
-        .extern func_ov018_021ab05c
-        .global func_ov018_021ab5b4
+        .extern Ov018_LoadBackground
+        .extern Ov018_LoadBackground16
+        .extern Ov018_LoadSpriteGraphics
+        .extern Ov018_LoadSpriteBanks
+        .extern Ov018_FreeSpriteBanks
+        .extern Ov018_AddNewGameSprites
+        .extern Ov018_AddContinueSprites
+        .extern Ov018_AddWhirlSprites
+        .extern Ov018_CheckSkipTouch
+        .extern Ov018_CheckSkipKeys
+        .extern Ov018_ReadMenuTouch
+        .extern Ov018_ReadMenuKeys
+        .extern Ov018_ReadWarningKeys
+        .global Ov018_RunTitle
         .arm
-func_ov018_021ab5b4:
+Ov018_RunTitle:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
     sub sp, sp, #0x20
     ldr r0, _LIT0
@@ -74,9 +74,9 @@ func_ov018_021ab5b4:
     str r1, [r0, #0x9cc]
 .L_1d4:
     mov r0, r7
-    bl func_0207ecac
+    bl NNS_G2dApplyOamManagerToHW
     mov r0, r7
-    bl func_0207eb80
+    bl NNS_G2dResetOamManagerBuffer
     add r0, r7, #0x1c
     add r6, r6, #0x1
     cmp r6, #0x2
@@ -120,7 +120,7 @@ func_ov018_021ab5b4:
     strh r0, [r6]
     add r6, r6, #0x1000
     strh r0, [r6]
-    bl func_ov018_021aa51c
+    bl Ov018_LoadBackground
     add r0, r4, #0x900
     ldrh r1, [r0, #0xb4]
     mov r3, #0x100
@@ -171,7 +171,7 @@ func_ov018_021ab5b4:
     mov r3, r2
     mov r0, #0x1
     mov r1, #0x2
-    bl func_ov018_021aa7a0
+    bl Ov018_LoadSpriteGraphics
     add r1, r4, #0x880
     add r0, r4, #0x74
     add r2, r4, #0x78
@@ -181,7 +181,7 @@ func_ov018_021ab5b4:
     add r2, r2, #0x800
     add r3, r3, #0x800
     mov r0, #0x1
-    bl func_ov018_021aa840
+    bl Ov018_LoadSpriteBanks
     ldr r0, [r4, #0x87c]
     mov r1, #0x0
     bl NNS_G2dGetAnimSequenceByIdx
@@ -225,7 +225,7 @@ func_ov018_021ab5b4:
     add r1, sp, #0x1c
     add r0, r0, #0x400
     mov r2, #0x0
-    bl func_ov018_021aac04
+    bl Ov018_AddWhirlSprites
     ldr r2, [sp, #0x14]
     ldr r1, [r4, #0xc]
     add r2, r2, r0
@@ -238,7 +238,7 @@ func_ov018_021ab5b4:
     mov r2, r0
     mov r1, #0x5
     mov r3, #0x0
-    bl func_ov018_021aa51c
+    bl Ov018_LoadBackground
     add r0, r4, #0x900
     ldrh r1, [r0, #0xb4]
     mov r3, #0x100
@@ -276,7 +276,7 @@ func_ov018_021ab5b4:
     add r0, r0, #0x400
     str r3, [r4, #0x944]
     str r2, [r4, #0x948]
-    bl func_ov018_021aac04
+    bl Ov018_AddWhirlSprites
     ldr r2, [sp, #0x14]
     ldr r1, [r4, #0xc]
     add r0, r2, r0
@@ -318,7 +318,7 @@ func_ov018_021ab5b4:
     add r1, sp, #0x1c
     add r0, r0, #0x400
     mov r2, #0x0
-    bl func_ov018_021aac04
+    bl Ov018_AddWhirlSprites
     ldr r2, [sp, #0x14]
     ldr r1, [r4, #0xc]
     add r0, r2, r0
@@ -345,7 +345,7 @@ func_ov018_021ab5b4:
     add r0, r2, #0x400
     mov r2, #0x0
     str r3, [r4, #0xc]
-    bl func_ov018_021aac04
+    bl Ov018_AddWhirlSprites
     ldr r2, [sp, #0x14]
     ldr r1, [r4, #0xc]
     add r0, r2, r0
@@ -380,7 +380,7 @@ func_ov018_021ab5b4:
     rsb r2, r6, #0x0
     str r6, [r4, #0x944]
     str r3, [r4, #0x948]
-    bl func_ov018_021aac04
+    bl Ov018_AddWhirlSprites
     ldr r2, [sp, #0x14]
     ldr r1, [r4, #0xc]
     add r0, r2, r0
@@ -429,7 +429,7 @@ func_ov018_021ab5b4:
     mov r2, r1
     mov r3, r1
     mov r0, #0x2
-    bl func_ov018_021aa51c
+    bl Ov018_LoadBackground
     mov r1, #0x100
     mov r0, #0x0
     str r1, [r4, #0x924]
@@ -440,7 +440,7 @@ func_ov018_021ab5b4:
     mov r3, r2
     mov r0, #0x3
     mov r1, #0x1
-    bl func_ov018_021aa51c
+    bl Ov018_LoadBackground
     mov r1, #0x100
     mov r0, #0x0
     str r1, [r4, #0x92c]
@@ -450,7 +450,7 @@ func_ov018_021ab5b4:
     mov r0, #0x5
     mov r1, #0x6
     mov r2, #0x0
-    bl func_ov018_021aa6b4
+    bl Ov018_LoadBackground16
     mov r0, #0x0
     str r0, [r4, #0x94c]
     str r0, [r4, #0x950]
@@ -464,22 +464,22 @@ func_ov018_021ab5b4:
     mov r2, r0
     mov r3, r0
     mov r1, #0x2
-    bl func_ov018_021aa7a0
+    bl Ov018_LoadSpriteGraphics
     ldr r0, _LIT8
     mov r2, #0x20
     add r1, r0, #0x20
-    bl func_020943b0
+    bl MIi_CpuCopy16
     ldr r0, _LIT8
     add r1, r4, #0x164
     add r1, r1, #0x800
     mov r2, #0x20
-    bl func_020943b0
+    bl MIi_CpuCopy16
 .L_7d4:
     add r0, r4, #0x74
     add r1, r4, #0x78
     add r0, r0, #0x800
     add r1, r1, #0x800
-    bl func_ov018_021aa898
+    bl Ov018_FreeSpriteBanks
     add r0, r4, #0x74
     add r2, r4, #0x78
     add r3, r4, #0x7c
@@ -489,7 +489,7 @@ func_ov018_021ab5b4:
     add r3, r3, #0x800
     mov r0, #0x0
     str r6, [sp]
-    bl func_ov018_021aa840
+    bl Ov018_LoadSpriteBanks
     mov r6, #0x0
 .L_814:
     mov r1, r6, lsl #0x10
@@ -578,7 +578,7 @@ func_ov018_021ab5b4:
     mov r2, r1
     mov r3, r1
     mov r0, #0x4
-    bl func_ov018_021aa51c
+    bl Ov018_LoadBackground
     mov r0, #0x0
     str r0, [r4, #0x924]
     str r0, [r4, #0x928]
@@ -622,12 +622,12 @@ func_ov018_021ab5b4:
     mov r0, #0x5
     mov r1, #0x6
     mov r2, #0x0
-    bl func_ov018_021aa6b4
+    bl Ov018_LoadBackground16
     mov r1, #0x0
     mov r2, r1
     mov r3, r1
     mov r0, #0x4
-    bl func_ov018_021aa51c
+    bl Ov018_LoadBackground
     mov r1, #0x0
     ldr r0, _LIT6
     str r1, [r4, #0x924]
@@ -643,21 +643,21 @@ func_ov018_021ab5b4:
     mov r1, #0x2
     mov r2, r0
     mov r3, r0
-    bl func_ov018_021aa7a0
+    bl Ov018_LoadSpriteGraphics
     ldr r0, _LIT8
     mov r2, #0x20
     add r1, r0, #0x20
-    bl func_020943b0
+    bl MIi_CpuCopy16
     add r1, r4, #0x164
     ldr r0, _LIT8
     add r1, r1, #0x800
     mov r2, #0x20
-    bl func_020943b0
+    bl MIi_CpuCopy16
     add r0, r4, #0x74
     add r1, r4, #0x78
     add r0, r0, #0x800
     add r1, r1, #0x800
-    bl func_ov018_021aa898
+    bl Ov018_FreeSpriteBanks
     add r0, r4, #0x880
     add r1, r4, #0x74
     add r2, r4, #0x78
@@ -667,7 +667,7 @@ func_ov018_021ab5b4:
     add r1, r1, #0x800
     add r2, r2, #0x800
     add r3, r3, #0x800
-    bl func_ov018_021aa840
+    bl Ov018_LoadSpriteBanks
     mov r6, #0x0
 .L_ac0:
     mov r1, r6, lsl #0x10
@@ -702,14 +702,14 @@ func_ov018_021ab5b4:
     add r1, sp, #0x1c
     add r0, r0, #0x400
     str r2, [r4, #0xc]
-    bl func_ov018_021aaa10
+    bl Ov018_AddNewGameSprites
     ldr r1, [sp, #0x14]
     add r2, r4, #0x2c
     add r0, r1, r0
     str r0, [sp, #0x14]
     add r1, sp, #0x1c
     add r0, r2, #0x400
-    bl func_ov018_021aaaf8
+    bl Ov018_AddContinueSprites
     ldr r2, [sp, #0x14]
     ldr r1, [r4, #0xc]
     add r0, r2, r0
@@ -769,14 +769,14 @@ func_ov018_021ab5b4:
 .L_c38:
     add r1, sp, #0x1c
     add r0, r2, #0x400
-    bl func_ov018_021aaa10
+    bl Ov018_AddNewGameSprites
     ldr r1, [sp, #0x14]
     add r2, r4, #0x2c
     add r0, r1, r0
     str r0, [sp, #0x14]
     add r1, sp, #0x1c
     add r0, r2, #0x400
-    bl func_ov018_021aaaf8
+    bl Ov018_AddContinueSprites
     ldr r1, [sp, #0x14]
     add r0, r1, r0
     str r0, [sp, #0x14]
@@ -784,14 +784,14 @@ func_ov018_021ab5b4:
 .L_c70:
     add r1, sp, #0x1c
     add r0, r2, #0x400
-    bl func_ov018_021aaa10
+    bl Ov018_AddNewGameSprites
     ldr r1, [sp, #0x14]
     add r2, r4, #0x2c
     add r0, r1, r0
     str r0, [sp, #0x14]
     add r1, sp, #0x1c
     add r0, r2, #0x400
-    bl func_ov018_021aaaf8
+    bl Ov018_AddContinueSprites
     ldr r2, [sp, #0x14]
     ldr r1, [r4, #0xc]
     add r2, r2, r0
@@ -823,14 +823,14 @@ func_ov018_021ab5b4:
     mov r6, r0
     add r1, sp, #0x1c
     add r0, r2, #0x400
-    bl func_ov018_021aaa10
+    bl Ov018_AddNewGameSprites
     ldr r1, [sp, #0x14]
     add r2, r4, #0x2c
     add r0, r1, r0
     str r0, [sp, #0x14]
     add r1, sp, #0x1c
     add r0, r2, #0x400
-    bl func_ov018_021aaaf8
+    bl Ov018_AddContinueSprites
     ldr r1, [sp, #0x14]
     rsb r7, r6, #0x10
     add r0, r1, r0
@@ -840,13 +840,13 @@ func_ov018_021ab5b4:
     mov r2, #0x8
     mov r3, r7
     str r6, [sp]
-    bl func_0208e230
+    bl G2x_SetBlendAlpha_
     ldr r0, _LIT5
     mov r3, r7
     mov r1, #0x11
     mov r2, #0x8
     str r6, [sp]
-    bl func_0208e230
+    bl G2x_SetBlendAlpha_
     b .L_dc8
 .L_d74:
     mov r0, r2, lsl #0x3
@@ -874,9 +874,9 @@ func_ov018_021ab5b4:
     ldr r0, [r4, #0xc]
     cmp r0, #0x0
     bgt .L_1210
-    bl func_0208de78
+    bl G2_GetBG0CharPtr
     mov r6, r0
-    bl func_0208e138
+    bl G2_GetBG0ScrPtr
     mov r7, r0
     mov r1, r6
     mov r0, #0x0
@@ -1058,7 +1058,7 @@ func_ov018_021ab5b4:
     orr r7, r0, #0x1c80
     mov r0, #0x4
     strh r7, [r6]
-    bl func_ov018_021aa51c
+    bl Ov018_LoadBackground
     mov r2, #0x0
     add r0, r4, #0x900
     ldrh r1, [r0, #0xb4]
@@ -1067,14 +1067,14 @@ func_ov018_021ab5b4:
     orr r1, r1, #0x2
     strh r1, [r0, #0xb4]
     b .L_1210
-_LIT0: .word data_ov018_021ad780
-_LIT1: .word data_ov018_021ad7c8
+_LIT0: .word gOv018_Allocator
+_LIT1: .word gOv018_Title
 _LIT2: .word data_ov018_021ad7d8
 _LIT3: .word 0x04000050
 _LIT4: .word 0x04001000
 _LIT5: .word 0x04001050
-_LIT6: .word data_ov018_021ad7a4
-_LIT7: .word data_ov018_021ad790
+_LIT6: .word gOv018_ImageProxy
+_LIT7: .word gOv018_PaletteProxy
 _LIT8: .word 0x05000600
 _LIT9: .word 0x04000008
 _LIT10: .word data_02102bb0
@@ -1090,9 +1090,9 @@ _LIT18: .word 0x000003ff
     ldr r0, [r4, #0xc]
     cmp r0, #0x0
     bne .L_11f4
-    bl func_0208de78
+    bl G2_GetBG0CharPtr
     mov r6, r0
-    bl func_0208e138
+    bl G2_GetBG0ScrPtr
     mov r7, r0
     mov r1, r7
     mov r0, #0x0
@@ -1170,7 +1170,7 @@ _LIT18: .word 0x000003ff
     mov r0, r8
     mov r1, r7
     mov r2, r2, lsr #0x10
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
 .L_1240:
     add r0, r7, #0x1c
     add r1, r8, #0x1c
@@ -1199,10 +1199,10 @@ _LIT18: .word 0x000003ff
     b .L_12b4
     b .L_12b0
 .L_12a8:
-    bl func_ov018_021aac84
+    bl Ov018_CheckSkipTouch
     b .L_12b4
 .L_12b0:
-    bl func_ov018_021aacfc
+    bl Ov018_ReadMenuTouch
 .L_12b4:
     bl func_02006178
     cmp r0, #0x0
@@ -1230,13 +1230,13 @@ _LIT18: .word 0x000003ff
     b .L_132c
     b .L_1328
 .L_1318:
-    bl func_ov018_021aacb0
+    bl Ov018_CheckSkipKeys
     b .L_132c
 .L_1320:
-    bl func_ov018_021aaf74
+    bl Ov018_ReadMenuKeys
     b .L_132c
 .L_1328:
-    bl func_ov018_021ab05c
+    bl Ov018_ReadWarningKeys
 .L_132c:
     add r1, r4, #0x900
     ldrh r3, [r1, #0xb4]

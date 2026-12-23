@@ -1,6 +1,7 @@
+#include <runtime/string.h>
+
 extern int func_02057f3c(void *ctx, int sock, const void *a2, int a3, int *done, int *result, char *name);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
-extern signed char *func_020a7388(signed char *dst, signed char *src, int n);
 extern char data_021000b8[], data_021000d0[], data_021000dc[], data_021000e8[], data_021000f4[];
 struct Buffer { signed char *data; int unk4; int size; int used; };
 int func_02057980(void *ctx, int sock, struct Buffer *buf, int *out, int compact, char *name) {
@@ -22,7 +23,7 @@ int func_02057980(void *ctx, int sock, struct Buffer *buf, int *out, int compact
     } while (count != 0 && remaining != 0);
     if (compact) {
         if (total > 0) {
-            func_020a7388(data, data + total, remaining + 1);
+            memmove(data, data + total, remaining + 1);
             size -= total;
         }
     } else { used += total; }

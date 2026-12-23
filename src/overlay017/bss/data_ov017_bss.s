@@ -1,22 +1,19 @@
-; Cluster A wave 4 — overlay 017 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 5 .bss symbols, range 0x021b8528..0x021b867c.
-; split from the original cluster to carve out matched symbols (fragment 1 of 3, cm-bss-convert-6).
+; Variables of overlay 17 that start at zero.
 
         .bss
 
-        .global data_ov017_021b8528
-data_ov017_021b8528:
+        .global gOv017_GameText
+gOv017_GameText:
         .space 0x3c
-        .global data_ov017_021b8564
-data_ov017_021b8564:
+        .global gOv017_MenuDestructor
+gOv017_MenuDestructor:
         .space 0xc
-        .global data_ov017_021b8570
-data_ov017_021b8570:
+        .global gOv017_Menu
+gOv017_Menu:
         .space 0x94
-        .global data_ov017_021b8604
-data_ov017_021b8604:
+        .global gOv017_ListDestructor
+gOv017_ListDestructor:
         .space 0xc
-        .global data_ov017_021b8610
-data_ov017_021b8610:
+        .global gOv017_List
+gOv017_List:
         .space 0x6c

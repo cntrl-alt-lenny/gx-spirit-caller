@@ -1,10 +1,7 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct Slot { u16 id:13; u16 rest:3; u16 other; };
+#include "../game/ov002_duel.h"
+
 union Event { u32 value; struct { u32 slot:9; u32 player:1; u32 flag:1; u32 flip:1; u32 kind:4; u32 rest:16; } b; };
-union Command { u32 value; struct { u32 player:1; u32 kind:5; u32 slot:10; u32 rest:16; } b; };
-union Card { u32 value; struct { u32 id:16; u32 code:15; u32 player:1; } b; };
-extern struct Slot data_ov002_022d0170[];
+
 extern unsigned int func_0202b824(int id);
 extern int func_0202e274(int unused0);
 extern int func_ov002_021babc8(int a0,int a1,int a2);
@@ -17,7 +14,7 @@ extern void func_ov002_02244efc(int a,u32 b);
 void func_ov002_021e1324(int arg0,int idx,int arg2) {
     int player;
     int id;
-    id = data_ov002_022d0170[idx].id;
+    id = data_ov002_022cf08c.records[idx].id;
     player = idx & 1;
     union Event event;
 
@@ -49,7 +46,3 @@ void func_ov002_021e1324(int arg0,int idx,int arg2) {
     }
     func_ov002_02244efc(0x1c,event.value);
 }
-
-
-
-

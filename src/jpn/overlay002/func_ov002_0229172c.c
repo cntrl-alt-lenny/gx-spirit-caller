@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
 
 struct Obj183c {
     u16 f0;
@@ -7,14 +6,6 @@ struct Obj183c {
     u16 _pad : 15;
 };
 
-struct Slot183c {
-    u32 id : 13;
-    u32 _hi : 19;
-    char pad[0xc];
-    u32 flags;
-};
-
-extern char data_ov002_022cf08c[];
 extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_022574e0(struct Obj183c *obj, int player, int idx);
 extern int func_02030538(int id);
@@ -28,9 +19,8 @@ int func_ov002_0229172c(struct Obj183c *obj)
     }
     for (i = 0; i <= 4; i++) {
         if (func_ov002_022574e0(obj, obj->player, i) != 0) {
-            struct Slot183c *s = (struct Slot183c *)(data_ov002_022cf08c + (obj->player & 1) * 0x868 + i * 20 + 0x30);
-            if (((s->flags >> 22) & 1) + ((s->flags >> 23) & 1) != 0) {
-                if (func_02030538(s->id) == 0) {
+            if (((data_ov002_022cf08c.players[obj->player & 1].slots[i].flags >> 22) & 1) + ((data_ov002_022cf08c.players[obj->player & 1].slots[i].flags >> 23) & 1) != 0) {
+                if (func_02030538(data_ov002_022cf08c.players[obj->player & 1].slots[i].card.id) == 0) {
                     return 1;
                 }
             }

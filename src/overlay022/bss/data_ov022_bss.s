@@ -1,54 +1,53 @@
-; Cluster A wave 4 — overlay 022 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 16 .bss symbols, range 0x021abaa0..0x021acc40.
+; The variables of overlay 22. The labels after gOv022_GameOver are places inside it; see
+; GameOver in include/game/ov022_core.h.
 
         .bss
 
-        .global data_ov022_021abaa0
-data_ov022_021abaa0:
+        .global gOv022_Allocator
+gOv022_Allocator:
         .space 0x10
-        .global data_ov022_021abab0
-data_ov022_021abab0:
+        .global gOv022_PaletteProxy
+gOv022_PaletteProxy:
         .space 0x14
-        .global data_ov022_021abac4
-data_ov022_021abac4:
+        .global gOv022_ImageProxy
+gOv022_ImageProxy:
         .space 0x24
-        .global data_ov022_021abae8
-data_ov022_021abae8:
+        .global gOv022_GameOver
+gOv022_GameOver:
         .space 0x10
-        .global data_ov022_021abaf8
-data_ov022_021abaf8:
+        .global gOv022_UpperSprites
+gOv022_UpperSprites:
         .space 0x41c
-        .global data_ov022_021abf14
-data_ov022_021abf14:
+        .global gOv022_LowerSprites
+gOv022_LowerSprites:
         .space 0x41c
-        .global data_ov022_021ac330
-data_ov022_021ac330:
+        .global gOv022_UnusedControl
+gOv022_UnusedControl:
         .space 0x34
-        .global data_ov022_021ac364
-data_ov022_021ac364:
+        .global gOv022_AnimationBank
+gOv022_AnimationBank:
         .space 0x4
-        .global data_ov022_021ac368
-data_ov022_021ac368:
+        .global gOv022_CellBank
+gOv022_CellBank:
         .space 0x4
-        .global data_ov022_021ac36c
-data_ov022_021ac36c:
+        .global gOv022_UpperColours
+gOv022_UpperColours:
         .space 0x200
-        .global data_ov022_021ac56c
-data_ov022_021ac56c:
+        .global gOv022_LowerColours
+gOv022_LowerColours:
         .space 0x200
-        .global data_ov022_021ac76c
-data_ov022_021ac76c:
+        .global gOv022_ShownUpperColours
+gOv022_ShownUpperColours:
         .space 0x88
         .global data_ov022_021ac7f4
 data_ov022_021ac7f4:
         .space 0x178
-        .global data_ov022_021ac96c
-data_ov022_021ac96c:
+        .global gOv022_ShownLowerColours
+gOv022_ShownLowerColours:
         .space 0x134
         .global data_ov022_021acaa0
 data_ov022_021acaa0:
         .space 0x168
-        .global data_ov022_021acc08
-data_ov022_021acc08:
+        .global gOv022_LetterColours
+gOv022_LetterColours:
         .space 0x38

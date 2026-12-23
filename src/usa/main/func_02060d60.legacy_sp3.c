@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 extern int data_02101274;
 extern int data_0219e43c;
 extern signed char *data_0219e434;
@@ -10,7 +12,6 @@ extern int func_020606b4(char *cur, int remaining);
 /* This thunk forwards func_02054f8c's int result, which this caller tests. */
 extern int func_02060c1c(int);
 extern void func_02060edc(void);
-extern signed char *func_020a7294(signed char *dst, signed char *src, int n);
 
 int func_02060d60(void) {
     int n;
@@ -35,7 +36,7 @@ int func_02060d60(void) {
         used = func_020606b4((char *)data_0219e434, data_0219e430);
         if (used == data_0219e430) data_0219e430 = 0;
         else {
-            func_020a7294(data_0219e434, data_0219e434 + used, data_0219e430 - used);
+            memmove(data_0219e434, data_0219e434 + used, data_0219e430 - used);
             data_0219e430 -= used;
         }
     }

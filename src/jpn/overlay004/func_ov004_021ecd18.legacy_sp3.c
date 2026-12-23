@@ -16,7 +16,7 @@ void func_ov004_021ecd18(int index, int row) {
         y += 6;
     }
 
-    func_02094500(line, 0, sizeof(line));
+    MI_CpuFill8(line, 0, sizeof(line));
     count = length <= 16 ? length : 16;
     for (i = 0; i < count; i++) {
         line[i] = data_ov004_02293954->networks[index].ssid[i];
@@ -26,7 +26,7 @@ void func_ov004_021ecd18(int index, int row) {
         return;
     }
 
-    func_02094500(line, 0, sizeof(line));
+    MI_CpuFill8(line, 0, sizeof(line));
     count = length - 16;
     for (i = 0; i < count; i++) {
         line[i] = data_ov004_02293954->networks[index].ssid[i + 16];

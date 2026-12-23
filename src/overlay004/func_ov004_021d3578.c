@@ -1,4 +1,9 @@
 #include "game/ov004_core.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <nnsys/g3d_ge.h>
+#include <nnsys/g3d_glb.h>
 
 typedef struct { unsigned int a,b; char pad8[0x14]; struct {unsigned int low8:8;unsigned int:24;}; char pad20[4]; struct {unsigned int:17;unsigned int mid4:4;unsigned int:11;}; } state_t;
 typedef struct { unsigned int a,b,c; } triple_020822a0_t;
@@ -28,13 +33,8 @@ extern char *func_0202c0c0(int id);
 extern int func_02037208(int,int,int,int);
 extern void func_020822a0(const triple_020822a0_t *);
 extern void func_020822c8(const triple_020822c8_t *);
-extern void func_020822f0(void);
-extern void func_02084aec(struct Obj *);
-extern void func_02084fe0(void);
+extern void NNS_G3dDraw(struct Obj *);
 extern void MTX_Identity33_(struct Mtx33 *);
-extern void func_0208e318(int *,int,int,int,int);
-extern int OS_SPrintf(signed char *, const signed char *, ...);
-extern void MI_Copy36B(const void *,void *);
 extern void func_ov004_021d0168(int);
 extern void func_ov004_021d02f4(void);
 extern void func_ov004_021d03ec(int);
@@ -98,14 +98,14 @@ int func_ov004_021d3578(void) {
     data_021a18b8.flags &= ~0xa4;
     func_020822a0(&a);
     func_020822c8(&b);
-    func_020822f0();
-    func_02084aec((struct Obj *)data_ov004_0220b500.modelState);
+    NNS_G3dGlbFlushP();
+    NNS_G3dDraw((struct Obj *)data_ov004_0220b500.modelState);
     s->frame++;
-    func_020822f0();
-    func_02084fe0();
+    NNS_G3dGlbFlushP();
+    NNS_G3dGeFlushBuffer();
     *(volatile int *)0x04000540 = 0;
-    func_0208e318((int *)0x04000050,1,63,16,0);
+    G2x_SetBlendAlpha_((int *)0x04000050,1,63,16,0);
     *(volatile int *)0x04001018 = ((12-fade) << 18) & 0x01ff0000;
-    func_0208e318((int *)0x04001050,4,63,fade,16-fade);
+    G2x_SetBlendAlpha_((int *)0x04001050,4,63,fade,16-fade);
     return 0;
 }

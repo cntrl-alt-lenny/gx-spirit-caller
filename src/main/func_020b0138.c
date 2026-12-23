@@ -1,5 +1,17 @@
-/* func_020b0138: scalbn from the C library: x times 2 to the power n. */
-extern int func_020b1854(double value);
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunSoft, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ *
+ * Changed to match this game's copy of the function; from s_scalbn.c of fdlibm.
+ */
+/* func_020b0138: ldexp from the C library: x times 2 to the power n. Its body is fdlibm's scalbn. */
+extern int __fpclassifyd(double value);
 extern double func_020b0034(double magnitude, double sign);
 extern double _dmul(double a, double b);
 
@@ -9,7 +21,7 @@ double func_020b0138(double x, int n)
     int hx;
     unsigned int lx;
 
-    if (func_020b1854(x) <= 2 || x == 0.0) return x;
+    if (__fpclassifyd(x) <= 2 || x == 0.0) return x;
     hx = ((int *)&x)[1];
     lx = ((int *)&x)[0];
     k = (hx & 0x7ff00000) >> 20;

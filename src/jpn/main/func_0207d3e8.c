@@ -1,7 +1,7 @@
-/* func_0207d3e8: minimal pass-through thunk to func_0207d0e8. */
+/* func_0207d3e8: minimal pass-through thunk to NNSi_FndFinalizeHeap. */
 
-extern void func_0207d0e8(void *p);
+extern void NNSi_FndFinalizeHeap(void *p);
 
 void func_0207d3e8(void *p) {
-    func_0207d0e8(p);
+    NNSi_FndFinalizeHeap(p);
 }

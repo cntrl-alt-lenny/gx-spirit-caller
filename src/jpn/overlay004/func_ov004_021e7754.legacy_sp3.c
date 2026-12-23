@@ -1,10 +1,10 @@
 #include "ov004_wifi.h"
 
-extern void func_0208c8a4(void);
+extern void GX_DispOff(void);
 
 void func_ov004_021e7754(void)
 {
-    func_0208c8a4();
+    GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x10000;
     func_ov004_0220050c();
     func_ov004_021ffdfc();

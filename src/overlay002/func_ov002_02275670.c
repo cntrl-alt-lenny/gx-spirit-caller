@@ -1,8 +1,8 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
-struct Command { char pad[0xd70]; int a,b,c; };
 extern int data_ov002_022cd744[];
-extern struct Command data_ov002_022d016c;
+
 extern void func_ov002_021ae400(int,int);
 extern int func_ov002_021dec2c(int,int,int,unsigned short);
 /* The original calls these without setting their unused argument. */
@@ -27,7 +27,7 @@ int func_ov002_02275670(void) {
   return 0;
  case 1: case 3:
   if (!func_ov002_022593f4()) return -1;
-  data_ov002_022cd300.list[data_ov002_022cd300.count++] =(u8)data_ov002_022d016c.a | ((u8)(data_ov002_022d016c.b + data_ov002_022d016c.c) << 8);
+  data_ov002_022cd300.list[data_ov002_022cd300.count++] =(u8)data_ov002_022cf16c.selectedPlayer | ((u8)(data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex) << 8);
   data_ov002_022cd300.phase++;
   return 0;
  case 4:

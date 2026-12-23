@@ -12,7 +12,7 @@
  *     bx    lr                     ; Style A epilogue → .legacy.c
  *
  * Wraps SNDi_SetTrackParam(tracks, ..., 25, value, 1). One of 3 sibling
- * wrappers (this + func_02095130 + func_020951a8) differing only in
+ * wrappers (this + func_02095130 + SND_SetTrackVolume) differing only in
  * the constant `param` (3rd arg) and `flag` (5th arg).
  */
 

@@ -1,7 +1,7 @@
 /* data_ov006_021cb800 -- 16-entry RGB555 palette ramp (32 bytes), the
  * same "load base, n=0x20, copy into palette RAM (0x05000400)" idiom as
  * shipped sibling data_ov006_021cb738. Sole consumer func_ov006_021c669c.c:23
- * -- `func_0208ff84(data_ov006_021cb800, 0xa0, 0x20)`. Byte-identical to
+ * -- `GXS_LoadBGPltt(data_ov006_021cb800, 0xa0, 0x20)`. Byte-identical to
  * already-shipped data_ov006_021cb738 -- same ramp reused at a second
  * palette-RAM offset, not a duplicate investigation.
  */

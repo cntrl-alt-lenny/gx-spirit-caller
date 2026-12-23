@@ -1,12 +1,10 @@
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 typedef int (*Predicate)(int,int,int);
-struct Card { u32 id:13; u32 rest:19; };
-struct Player { char pad[12]; u32 count; char pad2[272]; struct Card cards[466]; };
-extern struct Player data_ov002_022cf08c[];
+
 extern char data_ov002_022cf098[];
 extern int data_ov002_022cd444;
-struct Globals { char pad[0xd6c]; int player; };
-extern struct Globals data_ov002_022d008c;
+
 extern int func_ov002_0229038c(Predicate fn);
 extern void func_ov002_0225968c(int,int,int,int);
 extern void func_ov002_0225974c(void);
@@ -38,7 +36,7 @@ void func_ov002_022903f0(int player,int kind,int (*callback)()) {
  u32 mask;
  int slot,other;
  data_ov002_022cd444=player;
- data_ov002_022d008c.player=player;
+ data_ov002_022cf08c.selectionPlayer=player;
  mask=func_ov002_0229038c(callback);
  switch(kind) {
  case 1:
@@ -103,20 +101,20 @@ void func_ov002_022903f0(int player,int kind,int (*callback)()) {
   break;
  case 0x198d:
   {
-   struct Card *card;
-   struct Player *state;
+   Ov002CardWord *card;
+   Ov002Player *state;
    u32 offset=(player&1)*0x868;
    u32 i=0;
    if(i<*(u32 *)(data_ov002_022cf098+offset)) {
-    state=&data_ov002_022cf08c[player&1];
-    card=state->cards;
+    state=&data_ov002_022cf08c.players[player&1];
+    card=state->hand;
     do {
      id=card->id;
      if(func_ov002_0227c588(player,1,id & 0xffff)==0 && func_0202b95c(id)>=3 && func_ov002_02281494(id,0)==0) {
       func_ov002_0225968c(player,11,i,11); return;
      }
      i++; card++;
-    } while(i<state->count);
+    } while(i<state->handCount);
    }
    func_ov002_0225974c(); return;
   }
@@ -135,12 +133,12 @@ void func_ov002_022903f0(int player,int kind,int (*callback)()) {
   int pass;
   for(pass=0;pass<2;pass++) {
    u32 i;
-   struct Player *state;
+   Ov002Player *state;
    int side=player^(pass==0);
-   state=&data_ov002_022cf08c[side&1];
-   u32 index=func_ov002_021afff0(state->count);
-   for(i=0;i<state->count;i++) {
-    index=_u32_div_f(index+1,((struct Player *)state)->count) >> 32;
+   state=&data_ov002_022cf08c.players[side&1];
+   u32 index=func_ov002_021afff0(state->handCount);
+   for(i=0;i<state->handCount;i++) {
+    index=_u32_div_f(index+1,((Ov002Player *)state)->handCount) >> 32;
     if(callback(side,11,index)) { func_ov002_0225968c(side,11,index,11); return; }
    }
   }

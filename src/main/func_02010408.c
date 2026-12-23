@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct { signed char type; char pad[7]; u32 start, size, start2, size2; } Query;
 typedef struct { char pad[0x60]; unsigned int a:1, dirty:1, b:23, count:5, c:2; } Arg;
@@ -5,7 +7,6 @@ typedef struct Entry { void *item; int kind; Arg *arg; unsigned int skip:1, offs
 typedef struct { char pad[0x1940]; Entry entries[256]; unsigned short unk; unsigned short index, count; } Globals;
 extern Globals data_0218cbc8;
 /* Fill32 is assembly with a void definition; its actual ABI takes value, destination, size. */
-extern void Fill32(int value, void *dst, int size);
 int func_02010408(void *item, Arg *arg, int kind, int flag) {
     Entry *entry = &data_0218cbc8.entries[data_0218cbc8.index];
     Query *q = 0;

@@ -18,8 +18,7 @@
  *     only needed once for the ldrh)
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
 
 unsigned short func_02031e3c(void *obj) {
     int saved = OS_DisableIrq();

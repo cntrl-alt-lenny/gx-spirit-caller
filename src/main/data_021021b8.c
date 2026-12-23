@@ -1,10 +1,10 @@
 /* jump_table (3 pointers, 0xc bytes) */
-extern char func_020856a0;
-extern char func_02085e74;
-extern char func_02086334;
+extern char NNSi_G3dSendJointSRTBasic;
+extern char NNSi_G3dSendJointSRTMaya;
+extern char NNSi_G3dSendJointSRTSi3d;
 
 void *data_021021b8[3] = {
-    &func_020856a0,
-    &func_02085e74,
-    &func_02086334,
+    &NNSi_G3dSendJointSRTBasic,
+    &NNSi_G3dSendJointSRTMaya,
+    &NNSi_G3dSendJointSRTSi3d,
 };

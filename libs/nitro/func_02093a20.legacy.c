@@ -1,14 +1,12 @@
-/* func_02093a20: ported from pokediamond arm9/lib/NitroSDK/src/OS_ownerInfo.c::OS_GetMacAddress
- * brief 069 wave 1 — cross-project byte-identical port.
- * Renamed symbols: {'MI_CpuCopy8': 'func_02094688'}
- */
-
 #include <nitro/types.h>
 
-extern void func_02094688();
+/* This console's network address, in the copy of its settings in main memory. */
+#define OWN_MAC_ADDRESS ((const u8 *)0x027ffcf4)
+#define MAC_ADDRESS_SIZE 6
 
+extern void func_02094688(const void *src, void *dst, u32 size); /* copies bytes */
 
-void func_02093a20(u8 *macAddress)
-{
-    func_02094688((void *)0x027FFCF4, macAddress, 0x6);
+/* Copies this console's network address to dst. */
+void func_02093a20(u8 *dst) {
+    func_02094688(OWN_MAC_ADDRESS, dst, MAC_ADDRESS_SIZE);
 }

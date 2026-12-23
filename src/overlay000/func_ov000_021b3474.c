@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct state state_t;
 
 typedef struct {
@@ -30,7 +32,6 @@ extern void func_ov000_021b342c(Object *obj, int *width, int *height);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void func_02001d68(int arg);
 extern void func_02001c98(unsigned int a, unsigned int b);
-extern void func_02094504(int value, void *dest, int size);
 extern void func_ov000_021b3414(Object *obj, int visible);
 
 void func_ov000_021b3474(Object *obj) {
@@ -43,7 +44,7 @@ void func_ov000_021b3474(Object *obj) {
     func_02001d0c(&data_02102c90, width, height);
     func_02001d68(data_02104f4c.mode);
     func_02001c98(obj->colorA, obj->colorB);
-    func_02094504(0, dest, width * height * 32);
+    MIi_CpuClearFast(0, dest, width * height * 32);
     obj->draw(&data_02102c90, obj->source, dest, 1, 1, obj->palette);
     func_ov000_021b3414(obj, 1);
 }

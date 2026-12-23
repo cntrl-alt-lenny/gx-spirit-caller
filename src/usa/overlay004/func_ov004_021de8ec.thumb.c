@@ -4,7 +4,7 @@
 int func_ov004_021de8ec(void) {
     int irq = OS_DisableIrq();
     if (data_ov004_022922f8 == 7) {
-        if (func_0207b7a0() == 3) {
+        if (WCM_DisconnectAsync() == 3) {
             data_ov004_022922f8 = 4;
             OS_RestoreIrq(irq);
             return 1;

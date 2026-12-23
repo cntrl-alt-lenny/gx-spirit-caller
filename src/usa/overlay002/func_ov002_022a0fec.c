@@ -1,3 +1,8 @@
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+#include <runtime/string.h>
+#include <nitro/g2.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { unsigned int a,b; unsigned char pad8[0x14]; struct { unsigned int low8:8; unsigned int:24; }; unsigned char pad20[4]; struct { unsigned int:17; unsigned int mid4:4; unsigned int:11; }; } state_t;
@@ -9,9 +14,6 @@ typedef struct { char pad[0x68]; int *f_68; } state_ov002_022ac028_t;
 struct S022abf88 { char pad0[4]; int f4; char pad1[0x60]; int *f68; char pad2[4]; int *f70; };
 extern state_t data_02102bb0;
 extern char data_ov002_022cbcc8[],data_ov002_022cbcd0[],data_ov002_022cbcd8[],data_ov002_022cbce0[];
-extern int func_0208dd64(void);
-extern int func_0208dfb8(void);
-extern void func_02094410(int value,void *dest,int size);
 extern void func_02001cec(state_t *p,int a,int b);
 extern void func_02001e74(Dims02001e94 *p,u16 *dst,int val,int shift);
 extern void func_0200516c(Arg_02005188 *a0,int a1,int a2,int a3,int a4,int a5);
@@ -20,8 +22,6 @@ extern int func_02005488(char *text,int font);
 extern char *func_0202b778(int idx);
 extern char *func_0202b798(int idx);
 extern char *func_0202b7dc(int idx);
-extern int func_020a9698(char *dst,const char *fmt,...);
-extern char *func_020aad04(char *dst,const char *src);
 extern int func_ov002_021afa10(void);
 extern int func_ov002_021afaf4(int idx);
 extern void func_ov002_0229ce90(char *dst,int arg1);
@@ -41,12 +41,12 @@ void func_ov002_022a0fec(Self *self,int i)
     switch(self->mode) {
     case 12:
         tile=self->count*26+1;
-        pixels=func_0208dd64()+(tile<<6);
-        func_02094410(0,(void *)pixels,(18-self->count)*0x680);
+        pixels=G2S_GetBG2CharPtr()+(tile<<6);
+        MIi_CpuClearFast(0,(void *)pixels,(18-self->count)*0x680);
         row=self->count;
-        map=func_0208dfb8()+(row<<6);
-        func_02094410(0,(void *)map,(18-row)<<6);
-        func_020a9698(text,data_ov002_022cbcc8,i);
+        map=(char *)G2S_GetBG2ScrPtr()+(row<<6);
+        MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
+        sprintf(text,data_ov002_022cbcc8,i);
         func_02001cec(&data_02102bb0,26,18);
         func_020051b0((Arg_020051cc *)&data_02102bb0,(int)text,pixels,104,4,12);
         func_02001e74((Dims02001e94 *)&data_02102bb0,(u16 *)(map+0x46),tile,0);
@@ -57,56 +57,56 @@ void func_ov002_022a0fec(Self *self,int i)
         break;
     case 5:
         tile=self->count*26+0xb9;
-        pixels=func_0208dd64()+(tile<<6);
-        func_02094410(0,(void *)pixels,(18-self->count)*0x680);
+        pixels=G2S_GetBG2CharPtr()+(tile<<6);
+        MIi_CpuClearFast(0,(void *)pixels,(18-self->count)*0x680);
         row=self->count;
-        map=func_0208dfb8()+((row+4)<<6);
-        func_02094410(0,(void *)map,(18-row)<<6);
-        func_020a9698(text,data_ov002_022cbcd0,func_0202b798(i+1));
+        map=(char *)G2S_GetBG2ScrPtr()+((row+4)<<6);
+        MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
+        sprintf(text,data_ov002_022cbcd0,func_0202b798(i+1));
         func_02001cec(&data_02102bb0,26,2);
         func_0200516c((Arg_02005188 *)&data_02102bb0,(int)text,pixels,104-func_02005488(text,12)/2,2,12);
         func_02001e74((Dims02001e94 *)&data_02102bb0,(u16 *)(map+6),tile,0);
         break;
     case 6:
         tile=self->count*26+0x49;
-        pixels=func_0208dd64()+(tile<<6);
-        func_02094410(0,(void *)pixels,(18-self->count)*0x680);
+        pixels=G2S_GetBG2CharPtr()+(tile<<6);
+        MIi_CpuClearFast(0,(void *)pixels,(18-self->count)*0x680);
         row=self->count;
-        map=func_0208dfb8()+((row+2)<<6);
-        func_02094410(0,(void *)map,(18-row)<<6);
+        map=(char *)G2S_GetBG2ScrPtr()+((row+2)<<6);
+        MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
         v=4-func_ov002_022a0e7c(self,i)*3;
-        func_020a9698(text,data_ov002_022cbcd8,v,func_0202b7dc(i+1));
+        sprintf(text,data_ov002_022cbcd8,v,func_0202b7dc(i+1));
         func_02001cec(&data_02102bb0,26,2);
         func_0200516c((Arg_02005188 *)&data_02102bb0,(int)text,pixels,104-func_02005488(text,12)/2,2,12);
         func_02001e74((Dims02001e94 *)&data_02102bb0,(u16 *)(map+6),tile,0);
         break;
     case 10:
         tile=self->count*26+1;
-        pixels=func_0208dd64()+(tile<<6);
-        func_02094410(0,(void *)pixels,(18-self->count)*0x680);
+        pixels=G2S_GetBG2CharPtr()+(tile<<6);
+        MIi_CpuClearFast(0,(void *)pixels,(18-self->count)*0x680);
         row=self->count;
-        map=func_0208dfb8()+(row<<6);
-        func_02094410(0,(void *)map,(18-row)<<6);
+        map=(char *)G2S_GetBG2ScrPtr()+(row<<6);
+        MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
         text[0]=0x40; text[1]=0x31;
-        func_020a9698(text+2,func_0202b778((u16)self->bits),i);
+        sprintf(text+2,func_0202b778((u16)self->bits),i);
         func_02001cec(&data_02102bb0,26,2);
         func_020051b0((Arg_020051cc *)&data_02102bb0,(int)text,pixels,0,2,12);
         func_02001e74((Dims02001e94 *)&data_02102bb0,(u16 *)(map+0x18),tile,0);
         break;
     case 3:
         tile=self->count*26+1;
-        pixels=func_0208dd64()+(tile<<6);
-        func_02094410(0,(void *)pixels,(18-self->count)*0x680);
+        pixels=G2S_GetBG2CharPtr()+(tile<<6);
+        MIi_CpuClearFast(0,(void *)pixels,(18-self->count)*0x680);
         row=self->count;
-        map=func_0208dfb8()+(row<<6);
-        func_02094410(0,(void *)map,(18-row)<<6);
+        map=(char *)G2S_GetBG2ScrPtr()+(row<<6);
+        MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
         v=func_ov002_021afaf4(i);
         if(v==0) return;
         if(func_ov002_022a0e7c(self,i)==0) {
             func_ov002_0229ce90(temp,(int)func_0202b778(v));
-            func_020a9698(text,data_ov002_022cbce0,temp);
+            sprintf(text,data_ov002_022cbce0,temp);
         } else {
-            func_020aad04(text,func_0202b778(v));
+            strcpy(text,func_0202b778(v));
         }
         func_02001cec(&data_02102bb0,24,18);
         func_0200516c((Arg_02005188 *)&data_02102bb0,(int)text,pixels,0,5,12);

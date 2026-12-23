@@ -4,51 +4,51 @@
 
         .bss
 
-        .global data_ov022_021ab9c0
-data_ov022_021ab9c0:
+        .global gOv022_Allocator
+gOv022_Allocator:
         .space 0x10
-        .global data_ov022_021ab9d0
-data_ov022_021ab9d0:
+        .global gOv022_PaletteProxy
+gOv022_PaletteProxy:
         .space 0x14
-        .global data_ov022_021ab9e4
-data_ov022_021ab9e4:
+        .global gOv022_ImageProxy
+gOv022_ImageProxy:
         .space 0x24
-        .global data_ov022_021aba08
-data_ov022_021aba08:
+        .global gOv022_GameOver
+gOv022_GameOver:
         .space 0x10
-        .global data_ov022_021aba18
-data_ov022_021aba18:
+        .global gOv022_UpperSprites
+gOv022_UpperSprites:
         .space 0x41c
-        .global data_ov022_021abe34
-data_ov022_021abe34:
+        .global gOv022_LowerSprites
+gOv022_LowerSprites:
         .space 0x41c
-        .global data_ov022_021ac250
-data_ov022_021ac250:
+        .global gOv022_UnusedControl
+gOv022_UnusedControl:
         .space 0x34
-        .global data_ov022_021ac284
-data_ov022_021ac284:
+        .global gOv022_AnimationBank
+gOv022_AnimationBank:
         .space 0x4
-        .global data_ov022_021ac288
-data_ov022_021ac288:
+        .global gOv022_CellBank
+gOv022_CellBank:
         .space 0x4
-        .global data_ov022_021ac28c
-data_ov022_021ac28c:
+        .global gOv022_UpperColours
+gOv022_UpperColours:
         .space 0x200
-        .global data_ov022_021ac48c
-data_ov022_021ac48c:
+        .global gOv022_LowerColours
+gOv022_LowerColours:
         .space 0x200
-        .global data_ov022_021ac68c
-data_ov022_021ac68c:
+        .global gOv022_ShownUpperColours
+gOv022_ShownUpperColours:
         .space 0x168
         .global data_ov022_021ac7f4
 data_ov022_021ac7f4:
         .space 0x98
-        .global data_ov022_021ac88c
-data_ov022_021ac88c:
+        .global gOv022_ShownLowerColours
+gOv022_ShownLowerColours:
         .space 0x134
         .global data_ov022_021ac9c0
 data_ov022_021ac9c0:
         .space 0x168
-        .global data_ov022_021acb28
-data_ov022_021acb28:
+        .global gOv022_LetterColours
+gOv022_LetterColours:
         .space 0x38

@@ -1,4 +1,6 @@
 /* The script player: eight script slots and the state they share, and the functions next to them. */
+#include <nitro/mi.h>
+
 typedef struct Obj27144 Obj27144;
 typedef struct Obj28804 Obj28804;
 typedef struct { unsigned type; void *ptr; int unk; } Entry;
@@ -16,14 +18,13 @@ typedef struct {
     int state;
     int current;
     int users;
-    void *banks[3];
+    int options[3];                 /* all callers set 0 or 1 */
     int sizes[7];
     Slot slots[8];
 } Player;
 Player data_02194340 = {0};
 
 /* Fill32 uses r0, r1 and r2 for the value, destination and size. */
-extern void Fill32(int value, void *dest, unsigned int size);
 extern void func_020216c8(Player *p);
 extern void func_02021934(Player *p);
 extern int func_02021a3c(void *slot, unsigned *p);
@@ -71,15 +72,15 @@ int func_02021158(void)
     return 1;
 }
 
-int func_02021190(int idx, void *bank)
+int func_02021190(int option, int value)
 {
-    data_02194340.banks[idx] = bank;
+    data_02194340.options[option] = value;
     return 1;
 }
 
-void *func_020211a4(int i)
+int func_020211a4(int option)
 {
-    return data_02194340.banks[i];
+    return data_02194340.options[option];
 }
 
 int func_020211b4(int idx, int size)

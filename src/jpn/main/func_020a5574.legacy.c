@@ -1,6 +1,6 @@
+#include <nitro/os_irq.h>
+
 extern char *data_021a9840;
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int saved);
 extern int func_020a5784(void);
 extern void func_020a55c8(void *a, int b, void *c, int d);
 

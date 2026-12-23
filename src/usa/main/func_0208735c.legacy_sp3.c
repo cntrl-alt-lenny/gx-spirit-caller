@@ -6,30 +6,30 @@ typedef struct Obj {
     int f10;
 } Obj;
 
-extern int func_02095c08(void);
-extern int func_020954b4(void);
-extern void func_02095584(int a);
-extern int func_020954f4(int a);
+extern int SND_GetChannelStatus(void);
+extern int SND_GetCurrentCommandTag(void);
+extern void SND_FlushCommand(int a);
+extern int SND_WaitForCommandProc(int a);
 
 int func_0208735c(Obj *o)
 {
     int t;
     int r;
     if (o->f8 == 0) {
-        r = (1 << o->f0) & func_02095c08();
+        r = (1 << o->f0) & SND_GetChannelStatus();
         if (r == 0) {
             return r;
         }
-        t = func_020954b4();
-        func_02095584(1);
-        return func_020954f4(t);
+        t = SND_GetCurrentCommandTag();
+        SND_FlushCommand(1);
+        return SND_WaitForCommandProc(t);
     }
     if (o->fc == 0) {
-        func_020954f4(o->f10);
+        SND_WaitForCommandProc(o->f10);
         o->fc = 1;
     }
     do {
-        r = (1 << o->f0) & func_02095c08();
+        r = (1 << o->f0) & SND_GetChannelStatus();
     } while (r != 0);
     return r;
 }

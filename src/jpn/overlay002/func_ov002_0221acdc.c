@@ -1,6 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct node { char _pad[8]; u16 arr8[5]; u16 f18; };
 struct Self {
  u16 id;
@@ -8,9 +7,7 @@ struct Self {
  u16 rest4:6; u16 value:9; u16 pad4:1;
  u16 f6; u16 f8; u16 fa; u16 state;
 };
-struct Slot { u32 lo:13; u32 bit:1; u32 pad:8; u32 hi:8; u32 tail:2; };
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0c4[];
+
 extern int func_ov002_0223de48(struct node *, int, int *);
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
@@ -33,15 +30,12 @@ int func_ov002_0221acdc(struct Self *self) {
   return 0;
  case 2:
   {
-   struct Slot *slot = (struct Slot *)(data_ov002_022cf08c + (self->side & 1) * 0x868 + 0x30 + self->index * 20);
-   if (self->value != slot->bit + (slot->hi << 1)) return 0;
-   if (*(u16 *)(data_ov002_022cf0c4 + (self->side & 1) * 0x868 + self->index * 20) == 0) return 0;
+   Ov002CardWord *slot = &data_ov002_022cf08c.players[self->side & 1].slots[self->index].card;
+   if (self->value != slot->player + (slot->index << 1)) return 0;
+   if (data_ov002_022cf08c.players[self->side & 1].slots[self->index].active == 0) return 0;
    func_ov002_021d8fd0(self->side, self->index, self->f8);
   }
   return 0;
  }
  return 0;
 }
-
-
-

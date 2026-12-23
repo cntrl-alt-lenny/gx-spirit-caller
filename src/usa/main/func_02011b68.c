@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 
 typedef struct {
@@ -16,7 +18,6 @@ typedef struct {
 } Src;
 
 extern Src *func_02006bf0(int a, int b, int c);
-extern void func_02094398(int val, void *dest, unsigned int size);
 extern void Task_Invoke(void *p);
 
 int func_02011b68(Out *out, int id) {
@@ -24,7 +25,7 @@ int func_02011b68(Out *out, int id) {
     u16 *p;
     unsigned int i;
 
-    func_02094398(0, out, 0x108);
+    MIi_CpuClear16(0, out, 0x108);
     out->n0 = src->n0;
     p = src->data;
     for (i = 0; i < out->n0; i++) {

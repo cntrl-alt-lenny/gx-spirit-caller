@@ -1,18 +1,11 @@
-/* func_ov002_0226ae30: Computes a 0/1/7 selector from two flag args, tail-calls func_ov002_0226ae50.
- * Ships as asm -- verbatim transcription of the original
- * instructions; the exact register/branch shape isn't reliably
- * reachable from natural C without risking a mismatch.
- */
+/* func_ov002_0226ae30: func_ov002_0226ae50 with the kind 7 if `d` is set, else 1 if `c` is set,
+ * else 0. */
+extern void func_ov002_0226ae50(int player, int b, int kind);
 
-extern void func_ov002_0226ae50(void);
+void func_ov002_0226ae30(int player, int b, int c, int d) {
+    int kind = 0;
 
-asm void func_ov002_0226ae30(int unused0, int unused1, int unused2, int unused3) {
-    nofralloc
-    cmp r2, #0x0
-    mov r2, #0x0
-    movne r2, #0x1
-    cmp r3, #0x0
-    ldr ip, =func_ov002_0226ae50
-    movne r2, #0x7
-    bx ip
+    if (c != 0) kind = 1;
+    if (d != 0) kind = 7;
+    func_ov002_0226ae50(player, b, kind);
 }

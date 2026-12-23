@@ -34,7 +34,7 @@ void func_ov004_021e4964(int page, int row, int y) {
                             y, data_ov004_022938bc->rows[row], 2);
     }
 
-    marker = func_0208bca0(row + 3, 4);
+    marker = FX_ModS32(row + 3, 4);
     for (i = 0; i < markers.count[row]; i++) {
         showSprite(data_ov004_022938bc->functionKeys[marker]);
         setPosition(data_ov004_022938bc->functionKeys[marker], data_ov004_02208dec[marker].x, y);

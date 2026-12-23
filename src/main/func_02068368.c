@@ -1,5 +1,5 @@
 /* func_02068368: clear 3 fields with a volatile-forced reload between
- * stores. Sibling of func_02092844.
+ * stores. Sibling of OS_InitMutex.
  *
  *     mov r2, #0x0
  *     str r2, [r0, #0x4]

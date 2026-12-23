@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct Owner Owner;
 extern void func_02059ca8(char *out, int n);
 extern int func_020aace8(const char *s);
@@ -5,7 +7,6 @@ extern void func_020547f4(int a0, int a1, int a2);
 extern int func_0205d554(Owner **pp, void *key, void *val, void **out);
 extern int func_02057ffc(void *ctx, void *buf, char *s);
 extern void func_02057fc4(void *a0, void *a1, int unused2);
-extern int func_020a9698(char *dst, const char *fmt, ...);
 extern char data_02100284[], data_02100328[], data_0210033c[], data_02100378[], data_02100398[], data_021003b0[], data_021003b8[], data_021003c8[], data_02100460[], data_0210046c[], data_02100478[], data_02100494[], data_0210049c[], data_021004a4[], data_021004b0[], data_021004b8[], data_021004bc[], data_021004c8[], data_021004d4[], data_0219e354[];
 
 static inline unsigned short swapPort(unsigned short port) {
@@ -26,10 +27,10 @@ int func_02059318(Owner **pp, char *arg) {
     if (arg[0xc2]) s = arg + 0xc2;
     else if (ctx[0x12f]) s = ctx + 0x12f;
     else {
-        func_020a9698(temp, data_021003b0, ctx + 0x110, ctx + 0x144);
+        sprintf(temp, data_021003b0, ctx + 0x110, ctx + 0x144);
         s = temp;
     }
-    func_020a9698(buf, data_021003b8, arg + 0xa1, data_021003c8, s, arg + 0x80, arg, arg + 0xa1);
+    sprintf(buf, data_021003b8, arg + 0xa1, data_021003c8, s, arg + 0x80, arg, arg + 0xa1);
     func_020547f4((int)buf, func_020aace8(buf), (int)hash);
     if (*(int *)(ctx + 0x100)) {
         func_0205d554(pp, ctx + 0x110, ctx + 0x144, &out);

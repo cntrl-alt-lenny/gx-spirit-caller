@@ -1,28 +1,22 @@
 /* func_0201d778: gate on arg0->field10/an embedded 3-bit signed field
  * of arg0->field18, resolve a count (arg0->field20, or arg1->field8*2
- * as a fallback), forward it to func_02092904(&arg1[0xc], count), then
+ * as a fallback), forward it to DC_FlushRange(&arg1[0xc], count), then
  * dispatch on arg0->field14's low 4-bit "kind" bitfield into 4 near-
  * identical groups -- each checks the field14 bit-4 flag: if SET, a
  * 3-call sequence (middle call gets an extra hibits<<13 term added to
  * pos); if CLEAR, a single fallback call.
  */
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
+
 extern void func_0208f1c4(void);
-extern void func_0208f210(void *a, int b, int c);
 extern void func_0208f284(void);
 extern void func_0208f2a8(void);
-extern void func_0208f2f4(void *a, int b, int c);
 extern void func_0208f368(void);
 extern void func_0208f38c(void);
-extern void func_0208f3e4(void *a, int b, int c);
-extern void func_0208f458(void);
-extern void func_0208f4c8(void);
-extern void func_0208f52c(void *a, int b, int c);
-extern void func_0208f5ac(void);
-extern void func_0208feb4(void *a, int b, int c);
-extern void func_0208ff1c(void *a, int b, int c);
-extern void func_0208ff84(void *a, int b, int c);
-extern void func_0208ffec(void *a, int b, int c);
-extern void func_02092904(void *a, int b);
+extern void GX_EndLoadBGExtPltt(void);
+extern void GX_LoadBGExtPltt(void *a, int b, int c);
+extern void GX_BeginLoadBGExtPltt(void);
 
 struct F14Bits {
     unsigned short kind : 4;
@@ -60,25 +54,25 @@ int func_0201d778(struct F0201d778 *arg0, char *arg1)
         return 0;
     }
 
-    func_02092904(arg1 + 0xc, count);
+    DC_FlushRange(arg1 + 0xc, count);
 
     switch (arg0->field14.kind) {
     case 4:
         if (arg0->field14.flag4 != 0) {
-            func_0208f458();
-            func_0208f3e4(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
+            GX_BeginLoadOBJExtPltt();
+            GX_LoadOBJExtPltt(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
             func_0208f38c();
         } else {
-            func_0208ff1c(arg1 + 0xc, arg0->field10, count);
+            GX_LoadOBJPltt(arg1 + 0xc, arg0->field10, count);
         }
         break;
     case 9:
         if (arg0->field14.flag4 != 0) {
             func_0208f284();
-            func_0208f210(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
+            GXS_LoadOBJExtPltt(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
             func_0208f1c4();
         } else {
-            func_0208feb4(arg1 + 0xc, arg0->field10, count);
+            GXS_LoadOBJPltt(arg1 + 0xc, arg0->field10, count);
         }
         break;
     case 0:
@@ -86,11 +80,11 @@ int func_0201d778(struct F0201d778 *arg0, char *arg1)
     case 2:
     case 3:
         if (arg0->field14.flag4 != 0) {
-            func_0208f5ac();
-            func_0208f52c(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
-            func_0208f4c8();
+            GX_BeginLoadBGExtPltt();
+            GX_LoadBGExtPltt(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
+            GX_EndLoadBGExtPltt();
         } else {
-            func_0208ffec(arg1 + 0xc, arg0->field10, count);
+            GX_LoadBGPltt(arg1 + 0xc, arg0->field10, count);
         }
         break;
     case 5:
@@ -99,10 +93,10 @@ int func_0201d778(struct F0201d778 *arg0, char *arg1)
     case 8:
         if (arg0->field14.flag4 != 0) {
             func_0208f368();
-            func_0208f2f4(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
+            GXS_LoadBGExtPltt(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
             func_0208f2a8();
         } else {
-            func_0208ff84(arg1 + 0xc, arg0->field10, count);
+            GXS_LoadBGPltt(arg1 + 0xc, arg0->field10, count);
         }
         break;
     default:

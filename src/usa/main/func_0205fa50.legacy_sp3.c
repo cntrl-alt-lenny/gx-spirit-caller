@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct {
     int x0;
     int x4;
@@ -16,7 +18,6 @@ typedef struct {
 
 extern int func_02045398(int a);
 extern int func_0205ff4c(void *p, char *msg);
-extern void *func_020a72e0(void *dst, int value, int size);
 extern char data_02100d40[];
 
 int func_0205fa50(void *pp, Stream **out, int id) {
@@ -26,7 +27,7 @@ int func_0205fa50(void *pp, Stream **out, int id) {
         func_0205ff4c(pp, data_02100d40);
         return 1;
     }
-    func_020a72e0(s, 0, 0x144);
+    memset(s, 0, 0x144);
     s->x0 = id;
     s->x4 = -1;
     s->x8 = 0;

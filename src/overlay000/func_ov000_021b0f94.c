@@ -1,4 +1,6 @@
 #include <nitro/types.h>
+#include <nitro/os_format.h>
+#include <runtime/string.h>
 
 typedef struct {
     const s8 *path[13];
@@ -11,9 +13,7 @@ typedef struct {
 extern const Formats data_ov000_021b5764;
 extern const SpecialFormats data_ov000_021b572c;
 extern const s8 data_ov000_021b68d0[];
-extern s32 OS_SPrintf(s8 *buffer, const s8 *format, ...);
 extern int func_02006b10(void *arg);
-extern char *func_020aadf8(char *dst, const char *src);
 extern void func_ov000_021b0f3c(int *, int *, int *);
 
 void func_ov000_021b0f94(int id, int number, int variant, int mode, s8 *buffer, int group) {
@@ -25,7 +25,7 @@ void func_ov000_021b0f94(int id, int number, int variant, int mode, s8 *buffer, 
     case 1:
     case 2:
     case 3:
-        func_020aadf8((char *)buffer, (const char *)special.path[mode]);
+        strcpy((char *)buffer, (const char *)special.path[mode]);
         break;
     case 4:
     case 5:

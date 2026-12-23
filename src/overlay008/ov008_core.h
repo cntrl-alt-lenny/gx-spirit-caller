@@ -36,7 +36,7 @@ extern char data_ov008_021b2790[];
 /* --- sinks the reachable cohort leans on (extern, already named) -------- */
 /* func_0201e5b8 / func_02006e1c — command-record build/commit (cf. ov006).
  * func_02037208(id,a1,a2,a3) — status/notify (cf. ov000/ov004).
- * func_02005dac / func_020944a4 / func_02094504 — VRAM helpers.
+ * func_02005dac / MIi_CpuCopy16 / MIi_CpuClearFast — VRAM helpers.
  * _s32_div_f — signed divide (write `/` or `%`). func_0201d47c — record alloc.
  * func_ov008_021aa4a0 — 32-bit popcount leaf (called by the stride-52 family).
  * func_ov008_021aedfc / 021aee54 — sibling helpers (call 021aa540). */
@@ -126,14 +126,7 @@ extern char data_ov008_021b2790[];
  * PARKED (kind:data(any) refs — .s would Undefined-fail the link):
  *  - 021aafa4 (block-sched wall; refs data_ov008_021b2440 kind:data);
  *  - 021b2268 guarded-setter (refs data_ov008_021b270c/275c kind:data).
- * Byte-combine builders (peephole-split class): 021acfa0 PERMUTER-PROBED
- * this wave (900s/~7k iters, base 1890 -> best 765, NO match) then shipped
- * whole-function .s. The permuter DID find the peephole dodge direction —
- * a variable shift amount (`b0 = 24; b0 = v << b0;`) survives where the
- * literal dead-var (`b0 = v << 24;` then `b0 >> 24`) copy-propagates away
- * — but the residual load-hoist/store-sink + r4-r6 spill cascade did not
- * close. Siblings ac208/aceac/adbbc stay catalogued: same root cause;
- * route them .s (all kind:data-clean) unless a longer/seeded permuter run
- * is worth it. */
+ * Byte-combine builders: all four are C now. 021acfa0 needed its records as
+ * part of the one object at data_ov008_021b2780, not as arrays of their own. */
 
 #endif /* OV008_CORE_H */

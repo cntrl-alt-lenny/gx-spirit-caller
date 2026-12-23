@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 
@@ -66,11 +70,6 @@ extern int func_02011730(void);
 extern int func_0201d428(LoadRequest *request);
 extern int func_0201e564(LoadRequest *request);
 extern int func_02034734(void);
-extern void func_0208c7c8(unsigned int);
-extern int func_0208dd64(void);
-extern int func_0208deac(void);
-extern int func_0208dfb8(void);
-extern void func_02094410(int value, void *dest, int size);
 extern int func_ov002_021afae4(void);
 extern void func_ov002_0229ef78(Button *button, int x, int y, int label, int tiles, int value);
 extern void func_ov002_022a03a0(Menu *self, int height);
@@ -134,17 +133,17 @@ void func_ov002_0229f894(Menu *self, int mode, u32 text, u32 bits) {
         if (busy < 16) busy = 16;
         data_ov002_022d0e4c.busy = busy;
     }
-    func_0208c7c8(0);
+    GXS_SetGraphicsMode(0);
     REG_SUB_BG2OFS = 0;
     REG_SUB_BG2CNT &= ~3;
     if (self->mode < 0 || self->mode == 11) REG_SUB_BG2CNT = (REG_SUB_BG2CNT & 0x43) | 0x1e10;
     else REG_SUB_BG2CNT = (REG_SUB_BG2CNT & 0x43) | 0x1e90;
-    func_02094410(0, (void *)func_0208dd64(), 0x40);
-    func_02094410(0, (void *)func_0208dfb8(), 0x800);
+    MIi_CpuClearFast(0, (void *)G2S_GetBG2CharPtr(), 0x40);
+    MIi_CpuClearFast(0, (void *)G2S_GetBG2ScrPtr(), 0x800);
     REG_SUB_BG3OFS = 0;
     REG_SUB_BG3CNT &= ~3;
     REG_SUB_BG3CNT = (REG_SUB_BG3CNT & 0x43) | 0x1f90;
-    func_02094410(0, (void *)func_0208deac(), 0x800);
+    MIi_CpuClearFast(0, (void *)G2S_GetBG3ScrPtr(), 0x800);
     func_ov002_022a0d50(self, text);
     self->f48 = 1;
     self->options = 0;
@@ -290,7 +289,7 @@ void func_ov002_0229f894(Menu *self, int mode, u32 text, u32 bits) {
         }
         func_ov002_022a03a0(self, 0);
         func_ov002_022b1434(self);
-        func_02094410(0, self->work, sizeof(self->work));
+        MIi_CpuClearFast(0, self->work, sizeof(self->work));
         func_ov002_0229ef78(&self->buttons[0], 13, 20, 9, 0xd040, 1);
         self->options = 1;
         self->selection = 0;

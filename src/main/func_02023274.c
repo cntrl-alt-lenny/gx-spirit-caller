@@ -5,6 +5,12 @@
  * and forms its address through the symbol, so each function holds two pool
  * words for one address. An extern or tentative declaration merges them.
  */
+#include <nitro/g3.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nnsys/fnd.h>
+#include <nnsys/gfd.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { void *vtable; int a, b, state; } Object;
@@ -13,21 +19,12 @@ typedef struct { Entry *entries; int count; } Pool;
 typedef struct { char pad[0x1c]; int context; } Manager;
 extern Manager data_02104f1c;
 
-extern void Fill32(int value, void *dest, unsigned int size);
 extern void *Task_PostLocked(int arg0, int arg1, int arg2);
 extern void *func_02010f84(int mode, int idx);
-extern void func_0207deb0(Object *object, int a, int b);
-extern void func_0207e124(unsigned int slots, int callbacks);
-extern void func_0207e370(int size, int flag);
-extern void func_020852cc(void);
-extern void func_0208c884(unsigned short *a0, int a1);
-extern void func_0208c8b0(unsigned int v);
-extern void func_0208c8cc(u32 a, u32 b, u32 c);
+extern void NNS_G3dInit(void);
 extern void func_0208e4d0(int arg);
-extern void func_0208e5ec(int a0, int a1, short a2, int a3, int a4);
-extern void func_0208e6ac(int a, int b, int c, short d);
-extern void func_0208e7ac(void);
-extern void func_0208e918(void);
+extern void G3X_SetFog(int a, int b, int c, short d);
+extern void G3X_Init(void);
 extern int func_02023d88(Entry *o);
 extern void Task_InvokeLocked(void *p);
 
@@ -47,26 +44,26 @@ int func_02023274(int count) {
     func_02010f84(0, 0);
     func_02010f84(1, 1);
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & 0xffcfffef) | 0x200010;
-    func_020852cc();
-    func_0207deb0(&object, data_02104f1c.context, 4);
-    func_0207e124(2, 1);
-    func_0207e370(0x8000, 1);
-    func_0208e918();
-    func_0208e7ac();
+    NNS_G3dInit();
+    NNS_FndInitAllocatorForExpHeap(&object, data_02104f1c.context, 4);
+    NNS_GfdInitFrmTexVramManager(2, 1);
+    NNS_GfdInitFrmPlttVramManager(0x8000, 1);
+    G3X_Init();
+    G3X_InitMtxStack();
     *(volatile u32 *)0x04000540 = 2;
-    func_0208c8cc(1, 0, 1);
-    func_0208c8b0(0);
+    GX_SetGraphicsMode(1, 0, 1);
+    GXS_SetGraphicsMode(0);
     flags = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((flags | 1) << 8);
-    func_0208c884((u16 *)0x0400006c, 0);
+    GXx_SetMasterBrightness_((u16 *)0x0400006c, 0);
     *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & ~3) | 2;
     *(volatile u16 *)0x04000060 &= 0xffffcffd;
     *(volatile u16 *)0x04000060 &= 0xcffb;
     *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3000) | 8;
     *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3000) | 0x10;
     *(volatile u16 *)0x04000060 &= 0xcfdf;
-    func_0208e6ac(0, 0, 0, 0);
-    func_0208e5ec(0, 0x1f, 0x7fff, 0x3f, 0);
+    G3X_SetFog(0, 0, 0, 0);
+    G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     func_0208e4d0(0);
     *(volatile u32 *)0x04000580 = 0xbfff0000;
     return 1;
@@ -82,7 +79,7 @@ int func_02023478(void)
     }
     mode = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((mode & ~1) << 8);
-    func_0208e5ec(0, 0x1f, 0x7fff, 0x3f, 0);
+    G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     return 1;
 }
 

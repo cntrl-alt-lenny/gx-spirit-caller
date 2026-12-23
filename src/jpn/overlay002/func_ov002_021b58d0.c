@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "../game/ov002_duel.h"
+
 struct node {
  u16 kind;
  u16 owner:1; u16 zone:5; u16 type:6; u16 mode:2; u16 rest:2;
@@ -8,9 +8,7 @@ struct node {
  u16 arr8[5]; u16 f18;
 };
 struct slot { u16 owner:1; u16 zone:5; u16 rest:10; };
-struct entry { unsigned value:13; unsigned rest:19; char pad[16]; };
-struct player { char pad[0x30]; struct entry entries[10]; char tail[0x770]; };
-extern struct player data_ov002_022cf08c[];
+
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_021bce20(int a);
 extern int func_ov002_0225795c(int a);
@@ -168,7 +166,7 @@ int func_ov002_021b58d0(struct node *self) {
  if (self->mode == 1) return 1;
  break;
  case 0x1afe:
- if (data_ov002_022cf08c[(1 - self->owner) & 1].entries[9 - self->zone % 5].value) return 1;
+ if (data_ov002_022cf08c.players[(1 - self->owner) & 1].slots[9 - self->zone % 5].card.id) return 1;
  break;
  case 0x1b3d: break;
  }

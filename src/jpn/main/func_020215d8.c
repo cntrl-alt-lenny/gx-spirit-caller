@@ -1,6 +1,12 @@
 /* func_020215d8: C23-noMMIO — base + index*0x618 (default tier). */
-extern char data_02194260[];
-extern char data_02194294[];
-char *func_020215d8(void) {
-    return data_02194294 + *(int *)(data_02194260 + 4) * 0x618;
+typedef struct { char pad0[0x618]; } Slot;
+extern struct {
+    int state;
+    int current;
+    char pad8[0x2c];
+    Slot slots[8];
+} data_02194260;
+
+Slot *func_020215d8(void) {
+    return &data_02194260.slots[data_02194260.current];
 }

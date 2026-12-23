@@ -1,11 +1,10 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Card { u16 id; u16 side:1; u16 slot:5; u16 rest:6; u16 state:2; u16 top:2; u16 pad:2; u16 blocked:1; u16 pad2:3; u16 number:9; u16 end:1; };
 struct Packed { unsigned low:13; unsigned flag:1; unsigned middle:8; unsigned index:8; unsigned high:2; };
-struct Row { struct Packed p; char tail[16]; };
 struct State { char pad[0x5a8]; int mode; };
 extern struct State data_ov002_022ce288;
-extern char data_ov002_022cf1a8[];
-extern char data_ov002_022cf16c[];
+
 extern void func_ov002_021ae400(int a,int b);
 extern void func_ov002_021af9d0(int player,int phase,int card,int arg);
 extern int *func_ov002_021afb74(void);
@@ -25,11 +24,11 @@ extern void func_ov002_0226b054(int arg0);
 int func_ov002_0221f2b0(struct Card *self) {
  int side=self->side, slot=self->slot;
  int dest=func_ov002_021bd030(side);
- int kind=*(int *)(data_ov002_022cf1a8+(side&1)*0x868+slot*20);
+ int kind=data_ov002_022cf16c.players[side&1].slots[slot].counter;
  int id, value;
  struct Packed *p;
  if(self->blocked) return 0;
- if(self->number != ((struct Row *)(data_ov002_022cf16c+(self->side&1)*0x868+0x30))[self->slot].p.index*2+((struct Row *)(data_ov002_022cf16c+(self->side&1)*0x868+0x30))[self->slot].p.flag) return 0;
+ if(self->number != data_ov002_022cf16c.players[self->side&1].slots[self->slot].card.index*2+data_ov002_022cf16c.players[self->side&1].slots[self->slot].card.player) return 0;
  if(self->state==0) {
   func_ov002_021d479c((u16)((self->side?0x8000:0)|0x5f),0,self->slot,0);
   return 0;
@@ -74,4 +73,3 @@ int func_ov002_0221f2b0(struct Card *self) {
  }
  return 0;
 }
-

@@ -4,7 +4,7 @@ extern void func_02033438(void *p);
 extern void func_02033464(void *p);
 extern void func_020326d0(void *p);
 extern void func_0203276c(void *p);
-extern void func_02032e18(void *p, void *q);
+extern int func_02032e18(void *context, void *p);
 extern void func_02032628(int v);
 extern void func_020325d0(int v);
 

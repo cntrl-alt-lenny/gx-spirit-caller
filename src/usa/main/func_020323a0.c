@@ -1,3 +1,5 @@
+#include <nitro/os_irq.h>
+
 typedef struct Object Object;
 typedef void (*Callback)(void *);
 struct Object {
@@ -7,8 +9,6 @@ struct Object {
     Callback callback;
 };
 /* OS_DisableIrq returns the saved IRQ mask in r0 in its assembly body. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int unused0);
 extern Object *data_0219b1d4;
 
 void func_020323a0(Object *obj) {

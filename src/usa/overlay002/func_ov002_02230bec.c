@@ -1,11 +1,11 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Obj { u16 id; u16 player:1; u16 pad:15; u16 low:6; u16 key:9; u16 high:1; };
 struct State { char pad[0x5a8]; int state; };
-struct Buf { char pad[0xd44]; int flag; };
 extern struct State data_ov002_022ce1a8;
-extern struct Buf data_ov002_022d008c;
+
 extern int data_ov002_022cd664[];
-extern char data_ov002_022cf08c[];
+
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021ae3dc(int self, int idx);
 extern int func_ov002_021ba1b4(int player, int arg1);
@@ -29,18 +29,18 @@ int func_ov002_02230bec(struct Obj *self) {
             return 120;
         }
         func_ov002_021e2a4c(result);
-        data_ov002_022d008c.flag = 1;
+        data_ov002_022cf08c.dialogResult = 1;
         return 126;
     case 127:
         if (!func_ov002_021bc538(self->player) || !func_ov002_022535a4(self->player, self->id, 0)) return 125;
-        if (data_ov002_022cd664[self->player] == 1) data_ov002_022d008c.flag = 1;
+        if (data_ov002_022cd664[self->player] == 1) data_ov002_022cf08c.dialogResult = 1;
         else func_ov002_021ae3dc(53, self->key);
         return 126;
     case 126:
-        if (!data_ov002_022d008c.flag) return 125;
+        if (!data_ov002_022cf08c.dialogResult) return 125;
         player = self->player;
         idx = func_ov002_021ba1b4(player, self->id);
-        func_ov002_0227acc8(player, data_ov002_022cf08c + (player & 1) * 0x868 + 0x260 + idx * 4, 1, 0);
+        func_ov002_0227acc8(player, &data_ov002_022cf08c.players[player & 1].deck[idx], 1, 0);
         return 127;
     case 125:
         result = func_ov002_021e277c(self->player);
@@ -55,4 +55,3 @@ int func_ov002_02230bec(struct Obj *self) {
     }
     return 0;
 }
-

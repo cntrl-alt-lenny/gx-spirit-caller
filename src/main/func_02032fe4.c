@@ -19,8 +19,7 @@
  * `saved` kept register-resident reproduces the byte pattern.
  */
 
-extern int  OS_DisableIrq(void);
-extern void OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
 
 void func_02032fe4(void *obj, int value) {
     int saved = OS_DisableIrq();

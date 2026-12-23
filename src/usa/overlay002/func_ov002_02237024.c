@@ -1,9 +1,7 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Obj { u16 a; u16 b : 1; u16 pad : 15; };
-struct Bits { unsigned id : 13; unsigned side : 1; unsigned mid : 8; unsigned hi : 8; unsigned pad : 2; };
-struct Row { char pad[0x260]; struct Bits v; char rest[0x604]; };
-extern struct Row data_ov002_022cf08c[];
-extern char data_ov002_022cf09c[];
+
 extern unsigned int func_0202b824(int id);
 extern unsigned int func_0202b86c(int id);
 extern int func_ov002_021c97ac(int a, int b, int c);
@@ -15,11 +13,10 @@ extern void func_ov002_021e267c(int player, int a, int b, int c);
 extern void func_ov002_021e2728(int a);
 int func_ov002_02237024(struct Obj *p) {
     int id, n;
-    int off = (p->b & 1) * 0x868;
-    if (*(int *)(data_ov002_022cf09c + off)) {
-        struct Bits *v = &((struct Row *)((char *)data_ov002_022cf08c + off))->v;
+    if (data_ov002_022cf08c.players[p->b & 1].deckCount) {
+        Ov002CardWord *v = data_ov002_022cf08c.players[p->b & 1].deck;
         id = v->id;
-        n = v->hi * 2 + v->side;
+        n = v->index * 2 + v->player;
         if (func_ov002_021c97ac(p->b, 13, 0) == 0) func_ov002_021e2728(p->b);
         func_ov002_021d86ec(p->b);
         if (func_0202b824(id) == 22 && func_0202b86c(id) == 0) {
@@ -31,6 +28,3 @@ int func_ov002_02237024(struct Obj *p) {
     }
     return 0;
 }
-
-
-

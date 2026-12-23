@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct {
@@ -28,8 +31,6 @@ struct State { char pad[0x260]; u32 resource; u32 unk264; u32 unk268; unsigned f
 extern struct State data_ov000_021c74e4;
 extern int func_0201d428(Obj *o);
 extern int func_0201e564(Obj *o);
-extern int func_0208dfb8(void);
-extern void func_02094410(unsigned value, int dest, unsigned size);
 void func_ov000_021ace18(int arg) {
     Obj o;
     struct State *s = &data_ov000_021c74e4;
@@ -64,7 +65,7 @@ void func_ov000_021ace18(int arg) {
     o.unk8 = 0;
     o.f14 = 7;
     o.unkc = 0x40;
-    if (arg == 0) func_02094410(0, func_0208dfb8(), 0x800);
+    if (arg == 0) MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
     s->flags |= 0x40;
     func_0201e564(&o);
 }

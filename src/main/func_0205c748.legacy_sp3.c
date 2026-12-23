@@ -3,6 +3,8 @@
  * *a0 registry's f_434 linked list.
  */
 
+#include <runtime/string.h>
+
 typedef struct node_0205c748 s_node_t;
 struct node_0205c748 {
     int f_0;
@@ -22,8 +24,7 @@ typedef struct {
 
 extern void func_0205c7d8(void);
 extern void *func_020453e8(int size);
-extern void *func_020a73d4(void *dst, int value, int size);
-extern int func_02054b9c(int a);
+extern int func_02054b9c(int *out);
 extern int func_020541b8(int a, int b, void *c);
 
 s_node_t *func_0205c748(registry_t **a0, int a1, int a2) {
@@ -32,7 +33,7 @@ s_node_t *func_0205c748(registry_t **a0, int a1, int a2) {
     if (node == 0) {
         return 0;
     }
-    func_020a73d4(node, 0, 0x40);
+    memset(node, 0, 0x40);
     node->f_0 = 0x64;
     node->f_4 = a2;
     node->f_8 = -1;

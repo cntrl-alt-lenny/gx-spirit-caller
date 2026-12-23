@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
 
 typedef struct {
     u16 pad;
@@ -6,12 +6,6 @@ typedef struct {
     u16 idx : 5;
 } Ent;
 
-typedef struct {
-    u16 flag;
-    char rest[0x12];
-} Row;
-
-extern Row data_ov002_022cf0c4[];
 extern int func_ov002_02280870(int side);
 
 int func_ov002_02293ca8(Ent *p)
@@ -25,9 +19,9 @@ int func_ov002_02293ca8(Ent *p)
     if (func_ov002_02280870(p->side) > 0) {
         return 0;
     }
-    ((Row *)((char *)data_ov002_022cf0c4 + (p->side & 1) * 0x868))[p->idx].flag = 1;
+    data_ov002_022cf08c.players[p->side & 1].slots[p->idx].active = 1;
     r = func_ov002_02280870(p->side);
-    ((Row *)((char *)data_ov002_022cf0c4 + (p->side & 1) * 0x868))[p->idx].flag = 0;
+    data_ov002_022cf08c.players[p->side & 1].slots[p->idx].active = 0;
     ret = 0;
     if (r > 0) {
         ret = 1;

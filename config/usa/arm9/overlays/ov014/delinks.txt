@@ -5,83 +5,83 @@
     .data       start:0x021b4bc0 end:0x021b4f40 kind:data align:32
     .bss        start:0x021b4f40 end:0x02235080 kind:bss align:32
 
-src/usa/overlay014/Ov014_UpdatePanes.c:
+src/usa/overlay014/Ov014_UpdateCharaMake.c:
     complete
     .text start:0x021b24b0 end:0x021b2544
 
-src/usa/overlay014/func_ov014_021b2544.c:
+src/usa/overlay014/Ov014_FinishCharaMake.c:
     complete
     .text start:0x021b2544 end:0x021b25ec
-src/usa/overlay014/func_ov014_021b25ec.c:
+src/usa/overlay014/Ov014_RunCharaMakeScene.c:
     complete
     .text start:0x021b25ec end:0x021b2644
 
 src/usa/overlay014/ov014_stubs_b2744.c:
     complete
     .text start:0x021b2644 end:0x021b264c
-src/usa/overlay014/func_ov014_021b264c.c:
+src/usa/overlay014/Ov014_InitMenu.c:
     complete
     .text start:0x021b264c end:0x021b270c
-src/usa/overlay014/func_ov014_021b270c.c:
+src/usa/overlay014/Ov014_FinishMenu.c:
     complete
     .text start:0x021b270c end:0x021b2808
 
-src/usa/overlay014/func_ov014_021b2808.c:
+src/usa/overlay014/Ov014_AddMenuSprites.c:
     complete
     .text start:0x021b2808 end:0x021b3984
     .rodata start:0x021b4af8 end:0x021b4b18
     .data start:0x021b4c48 end:0x021b4c90
 
-src/usa/overlay014/func_ov014_021b3984.c:
+src/usa/overlay014/Ov014_PulseColours.c:
     complete
     .text start:0x021b3984 end:0x021b3a9c
-src/usa/overlay014/func_ov014_021b3a9c.c:
+src/usa/overlay014/Ov014_SendPlayerPalettes.c:
     complete
     .text start:0x021b3a9c end:0x021b3b18
 src/usa/overlay014/ov014_stubs_b3c18.c:
     complete
     .text start:0x021b3b18 end:0x021b3b20
-src/usa/overlay014/func_ov014_021b3b20.legacy_sp3.c:
+src/usa/overlay014/Ov014_InitPlayer.c:
     complete
     .text start:0x021b3b20 end:0x021b3ec4
-src/usa/overlay014/func_ov014_021b3ec4.c:
+src/usa/overlay014/Ov014_FreePlayerSprites.c:
     complete
     .text start:0x021b3ec4 end:0x021b3f40
-src/usa/overlay014/func_ov014_021b3f40.c:
+src/usa/overlay014/Ov014_AddPlayerSprites.c:
     complete
     .text start:0x021b3f40 end:0x021b40b8
-src/usa/overlay014/func_ov014_021b40b8.c:
+src/usa/overlay014/Ov014_UpdatePlayer.c:
     complete
     .text start:0x021b40b8 end:0x021b4148
-src/usa/overlay014/func_ov014_021b4148.c:
+src/usa/overlay014/Ov014_GetLooks.c:
     complete
     .text start:0x021b4148 end:0x021b4194
-src/usa/overlay014/func_ov014_021b4194.c:
+src/usa/overlay014/Ov014_LoadHair.c:
     complete
     .text start:0x021b4194 end:0x021b42b8
-src/usa/overlay014/func_ov014_021b42b8.c:
+src/usa/overlay014/Ov014_LoadFace.c:
     complete
     .text start:0x021b42b8 end:0x021b43e0
 src/usa/overlay014/ov014_stubs_b44e0.c:
     complete
     .text start:0x021b43e0 end:0x021b43e8
-src/usa/overlay014/func_ov014_021b43e8.c:
+src/usa/overlay014/Ov014_OpenDialog.c:
     complete
     .text start:0x021b43e8 end:0x021b4710
-src/usa/overlay014/func_ov014_021b4710.c:
+src/usa/overlay014/Ov014_CloseDialog.c:
     complete
     .text start:0x021b4710 end:0x021b474c
-src/usa/overlay014/func_ov014_021b474c.c:
+src/usa/overlay014/Ov014_UpdateDialog.c:
     complete
     .text start:0x021b474c end:0x021b49c4
-src/usa/overlay014/func_ov014_021b49c4.c:
+src/usa/overlay014/Ov014_AddDialogSprites.c:
     complete
     .text start:0x021b49c4 end:0x021b4af8
-src/usa/overlay014/data_ov014_02234f94.c:
+src/usa/overlay014/gOv014_Menu.c:
     complete
     .bss start:0x02234f94 end:0x02234fe0
 
-src/usa/overlay014/data_ov014_02234ff4.c:
+src/usa/overlay014/gOv014_Player.c:
     complete
     .bss start:0x02234ff4 end:0x02235050
 
@@ -97,6 +97,18 @@ src/usa/overlay014/bss/data_ov014_bss_02235050.s:
     complete
     .bss start:0x02235050 end:0x02235080
 
-src/usa/overlay014/func_ov014_021b2180.c:
+src/usa/overlay014/Ov014_InitCharaMake.c:
     complete
     .text start:0x021b2180 end:0x021b24b0
+
+src/usa/overlay014/sinit_ov014_021b4b18.c:
+    complete
+    .init start:0x021b4b18 end:0x021b4b44
+
+src/usa/overlay014/sinit_ov014_021b4b44.c:
+    complete
+    .init start:0x021b4b44 end:0x021b4b70
+
+src/usa/overlay014/sinit_ov014_021b4b70.c:
+    complete
+    .init start:0x021b4b70 end:0x021b4b9c

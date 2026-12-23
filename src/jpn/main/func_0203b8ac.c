@@ -1,4 +1,7 @@
 #include <nitro/os_thread.h>
+#include <nitro/mi.h>
+#include <nitro/os_sync.h>
+
 typedef struct { char pad0[4]; short read; char pad6[0x1e]; short written; } Info;
 typedef struct Obj {
  char pad0[0x78]; Info *info; char pad7c[4]; char *buffer;
@@ -8,20 +11,17 @@ typedef struct Obj {
 typedef Obj self_t;
 typedef Obj A;
 extern char data_0219b2a4[];
-extern void func_020926d0(char *self);
-extern void func_02092660(OSMutex *mutex);
 extern Obj *func_0203b830(void);
 extern int func_0203c648(A *p);
 /* a1 is the per-channel buffer table that func_0203b368 takes as a pointer. */
 extern int func_0203b724(self_t *self, char **a1, int a2);
-extern void func_02094410(int value, void *dest, unsigned int size);
 
 void func_0203b8ac(int arg) {
  Obj *p;
  int n = 1;
  if (arg == 0) n = 4;
  while (--n >= 0) {
-  func_020926d0(data_0219b2a4);
+  OS_LockMutex(data_0219b2a4);
   p = func_0203b830();
   if (p != 0) {
    Info *info = p->info;
@@ -38,7 +38,7 @@ void func_0203b8ac(int arg) {
        int i = 0;
        int offset = 0;
        do {
-        func_02094410(0, p->buffer + offset + (slot >> 20), 0x200);
+        MIi_CpuClearFast(0, p->buffer + offset + (slot >> 20), 0x200);
         i++;
         offset += 0x1000;
        } while (i < p->count);
@@ -52,6 +52,6 @@ void func_0203b8ac(int arg) {
     }
    }
   }
-  func_02092660((OSMutex *)data_0219b2a4);
+  OS_UnlockMutex((OSMutex *)data_0219b2a4);
  }
 }

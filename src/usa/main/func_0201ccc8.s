@@ -8,8 +8,8 @@
         .extern data_0218fe6c
         .extern data_0218ff2c
         .extern func_0201ccc8
-        .extern func_02092660
-        .extern func_020926d0
+        .extern OS_UnlockMutex
+        .extern OS_LockMutex
         .extern func_02094688
         .global func_0201ccc8
         .arm
@@ -80,7 +80,7 @@ func_0201ccc8:
     ldr r0, _LIT2
     mov r1, #0x0
     strh r1, [r2]
-    bl func_020926d0
+    bl OS_LockMutex
     ldr r0, _LIT0
     ldr r1, _LIT3
     ldr r3, [r0, #0x4]
@@ -99,7 +99,7 @@ func_0201ccc8:
     ldr r0, _LIT2
     strh r9, [r3, r5]
     str r2, [r1, #0x10]
-    bl func_02092660
+    bl OS_UnlockMutex
     ldr r2, _LIT1
     mov r0, #0x1
     ldrh r1, [r2]

@@ -1,3 +1,5 @@
+#include <runtime/string_compare.h>
+
 typedef struct { char pad[0xc]; unsigned char name[0x20]; unsigned short flags; } entry_0203d2e8_t;
 typedef struct { char pad[0xc]; unsigned char name[0x20]; } entry_0203e204_t;
 typedef struct { char pad[0xa]; unsigned short len; unsigned char name[0xb4]; } entry_t;
@@ -5,7 +7,6 @@ typedef struct { unsigned char low:4; unsigned char state:4; unsigned char value
 typedef struct { char pad[0x300]; rec_t recs[10]; char pad468[8]; entry_t entries[11]; char padcb0[0x5c]; unsigned char low:6; unsigned char mode:2; char padd0d[3]; unsigned char count; char padd11[2]; unsigned char self; } game_t;
 extern int func_0203d298(entry_0203d2e8_t *rec);
 extern int func_0203e1b4(entry_0203e204_t *rec);
-extern int func_020aaf60(unsigned char *s1, unsigned char *s2, int n);
 unsigned char func_0203d690(game_t *g) {
     entry_t *e = &g->entries[g->self];
     int result = 0;
@@ -22,7 +23,7 @@ unsigned char func_0203d690(game_t *g) {
             else result = 0;
         }
         for (i = 0; i < g->count; i++) {
-            if (e->len == g->recs[i].len && func_020aaf60(e->name, g->recs[i].name, e->len) == 0) {
+            if (e->len == g->recs[i].len && strncmp(e->name, g->recs[i].name, e->len) == 0) {
                 if (n == 0) result = g->recs[i].value;
                 else { g->recs[i].state = 1; g->mode = 1; }
                 n++;

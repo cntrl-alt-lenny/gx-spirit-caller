@@ -1,12 +1,9 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 id; u16 side:1; u16 rest:15; u16 f4, f6, f8; };
 struct State { char pad[0x5a8]; int phase; };
-struct Entry { u32 id:13; u32 rest:19; };
-struct Row { char pad[0x120]; struct Entry entries[1]; };
 extern struct State data_ov002_022ce1a8;
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf098[];
+
 extern int func_0202df24(int a, int b);
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021c3a04(int arg0, int arg1);
@@ -30,11 +27,11 @@ int func_ov002_0222f34c(struct Self *self, int arg1) {
  case 0x7f:
   func_ov002_021e2a4c((int)self);
   i=0;
-  if(i<*(u32 *)(data_ov002_022cf098 + ((1-self->side)&1)*0x868)) do {
-   if(func_0202df24(((struct Row *)(data_ov002_022cf08c+((1-self->side)&1)*0x868))->entries[i].id,id)!=0)
+  if(i<data_ov002_022cf08c.players[(1-self->side)&1].handCount) do {
+   if(func_0202df24(data_ov002_022cf08c.players[(1-self->side)&1].hand[i].id,id)!=0)
     func_ov002_021d7880((void *)(1-self->side),i,1);
    i++;
-  } while(i<*(u32 *)(data_ov002_022cf08c + ((1-self->side)&1)*0x868 + 0xc));
+  } while(i<data_ov002_022cf08c.players[(1-self->side)&1].handCount);
   func_ov002_021e2b6c();
   return 0x64;
  case 0x78:
@@ -49,5 +46,3 @@ int func_ov002_0222f34c(struct Self *self, int arg1) {
  }
  return 0;
 }
-
-

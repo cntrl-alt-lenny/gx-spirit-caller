@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
-extern int func_020805b0(unsigned int x, unsigned int y);
-extern void func_02080728(void *canvas, int chars, int width, int height, int bpp);
+extern int NNSi_G2dCalcRequiredOBJ(unsigned int x, unsigned int y);
+extern void NNS_G2dCharCanvasInitForOBJ1D(void *canvas, int chars, int width, int height, int bpp);
 
 static inline int GetCharAddr(int screen, int pos)
 {
@@ -20,8 +20,8 @@ UiCanvas *func_ov004_021ff340(int screen, int width, int height, int flag, int *
     obj->height = height;
     obj->chars = func_ov004_02200504(screen, width * height, flag, &pos);
     obj->tile = pos;
-    *count = func_020805b0(width, height);
-    func_02080728(obj, GetCharAddr(screen, pos), width, height, 4);
+    *count = NNSi_G2dCalcRequiredOBJ(width, height);
+    NNS_G2dCharCanvasInitForOBJ1D(obj, GetCharAddr(screen, pos), width, height, 4);
     obj->canvas.clear(&obj->canvas, 0);
     entry = &data_ov004_02293c84->fonts[index];
     obj->text.canvas = &obj->canvas;

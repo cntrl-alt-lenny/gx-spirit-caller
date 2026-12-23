@@ -8,15 +8,11 @@
  *
  * gotcha 7: 2-arg pass-through forces pool addr to r2.
  */
-struct F022000c0Pool {
-    char pad[0xcf8];
-    int fcf8;
-};
+#include "../game/ov002_duel.h"
 
-extern struct F022000c0Pool data_ov002_022d008c;
 extern int func_ov002_021ff230(void *self, int arg);
 
 int func_ov002_021fffd0(void *self, int arg) {
-    if (data_ov002_022d008c.fcf8 != 2) return 0;
+    if (data_ov002_022cf08c.phase != 2) return 0;
     return func_ov002_021ff230(self, arg);
 }

@@ -16,6 +16,8 @@
  * at +504/+508 write the low/high halves.
  */
 
+#include <nitro/os_time.h>
+
 struct Func0204b0a8Target {
     char pad[429];
     unsigned char f429;
@@ -25,14 +27,13 @@ struct Func0204b0a8Target {
 };
 
 extern struct Func0204b0a8Target *func_020498f0(void);
-extern long long func_020930b0(void);
 
 void func_0204b0a8(void) {
     long long v;
     struct Func0204b0a8Target *p;
     func_020498f0()->f429 = 0;
     p = func_020498f0();
-    v = func_020930b0();
+    v = OS_GetTick();
     p->f504 = (int)v;
     p->f508 = (int)(v >> 32);
 }

@@ -1,0 +1,43 @@
+#include "../game/match_record.h"
+
+extern int func_020490ac(int key);
+extern int func_0204aa80(int code);
+extern void func_0204c0ac(void);
+extern int func_0204cf08(int, int, int);
+extern int func_0204f034(int);
+extern void func_0204f34c(int mode);
+typedef void (*Callback)(int, int, int, int, int, int);
+typedef struct {
+    char pad0[0x15];
+    unsigned char mode;
+    char pad1[0x1ee];
+    int key;
+    char pad2[0x254];
+    Callback callback;
+    int arg;
+} Context;
+void func_0204bed0(int action) {
+    int empty;
+    Context *saved;
+    int index;
+    if (action == 0) {
+        func_0204c0ac();
+        return;
+    }
+    func_0204f34c(action);
+    if (func_0204987c()->mode == 2 || func_0204987c()->mode == 3) {
+        empty = func_0204987c()->unk204 == 0;
+        saved = (Context *)func_0204987c();
+        index = func_020490ac(func_0204987c()->unk204);
+        saved->callback(0, 1, empty, 0, index, ((Context *)func_0204987c())->arg);
+        return;
+    }
+    if (func_0204987c()->mode == 0) {
+        if (action != 1) return;
+        if (func_0204aa80(func_0204f034(0)) != 0) return;
+    } else {
+        if (func_0204987c()->mode != 1) return;
+        if (action != 1) return;
+        func_0204cf08(0, 0, 0);
+    }
+}

@@ -9,7 +9,7 @@ int func_ov004_021de970(const u8 *bssid, const u8 *name, int nameLength, u32 cha
         for (i = 0; i < 6; i++) data_ov004_02292308[i] = *bssid++;
         data_ov004_022922f0 = data_ov004_02292308;
     } else {
-        func_02094500(data_ov004_02292308, 0xff, 6);
+        MI_CpuFill8(data_ov004_02292308, 0xff, 6);
         data_ov004_022922f0 = data_020bed88;
     }
     if (name != 0 && nameLength > 0 && nameLength <= 0x20) {
@@ -17,11 +17,11 @@ int func_ov004_021de970(const u8 *bssid, const u8 *name, int nameLength, u32 cha
         for (; i < 0x20; i++) data_ov004_02292310[i] = 0;
         data_ov004_022922f4 = data_ov004_02292310;
     } else {
-        func_02094500(data_ov004_02292310, 0xff, 0x20);
+        MI_CpuFill8(data_ov004_02292310, 0xff, 0x20);
         data_ov004_022922f4 = data_020bed90;
     }
     if (data_ov004_022922f8 == 3) {
-        if (func_0207bda8(data_ov004_022922f0, data_ov004_022922f4, data_ov004_022922e4) == 3) {
+        if (WCM_SearchAsync(data_ov004_022922f0, data_ov004_022922f4, data_ov004_022922e4) == 3) {
             data_ov004_022922f8 = 6;
             OS_RestoreIrq(irq);
             return 1;

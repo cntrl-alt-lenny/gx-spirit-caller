@@ -1,20 +1,16 @@
-typedef struct Slot {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-} Slot;
-extern unsigned char data_ov002_022cf16c[];
-extern unsigned char data_ov002_022cf180[];
+#include "game/ov002_duel.h"
+
 extern int func_0202e234(int x);
 extern int func_ov002_021b9128(int a, int b);
 extern void func_ov002_02253458(int player, int kind, int idx);
 void func_ov002_0224ddf0(int player) {
     int side = player & 1;
     unsigned int idx = 0;
-    unsigned int count = *(unsigned int *)(data_ov002_022cf180 + side * 0x868);
+    unsigned int count = data_ov002_022cf16c.players[side].graveCount;
     if (count > idx) {
         int id;
-        Slot *row = (Slot *)(data_ov002_022cf16c + side * 0x868 + 0x418);
-        unsigned char *base = data_ov002_022cf16c + side * 0x868;
+        Ov002CardWord *row = data_ov002_022cf16c.players[side].grave;
+        Ov002Player *base = &data_ov002_022cf16c.players[side];
         do {
             id = row->id;
             if (func_0202e234(id) != 0 && func_ov002_021b9128(id, 1) != 0) {
@@ -22,6 +18,6 @@ void func_ov002_0224ddf0(int player) {
             }
             idx++;
             row++;
-        } while (idx < *(unsigned int *)(base + 0x14));
+        } while (idx < base->graveCount);
     }
 }

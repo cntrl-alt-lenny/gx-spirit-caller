@@ -7,6 +7,8 @@
  * through a temporary, to match.
  */
 
+#include <nitro/os_time.h>
+
 struct S0219dc78 {
     int field_0;                     /* 0x0 */
     int field_4;                     /* 0x4 */
@@ -16,16 +18,15 @@ struct S0219dc78 {
 };
 
 extern struct S0219dc78 *data_0219dc78;
-extern void func_020aadf8(void *self, int val);
-extern long long func_020930b0(void);
+extern void strcpy(void *self, int val);
 extern int func_02055e60(int a, void *b, void *c, int d, int e, int f, int g);
 extern int func_02047fb8(int param);
 
 void func_02047de8(int a, int b, int c, int d) {
-    func_020aadf8((char *)data_0219dc78 + 0x48, a);
-    func_020aadf8((char *)data_0219dc78 + 0x148, b);
+    strcpy((char *)data_0219dc78 + 0x48, a);
+    strcpy((char *)data_0219dc78 + 0x148, b);
 
-    data_0219dc78->field_34 = func_020930b0();
+    data_0219dc78->field_34 = OS_GetTick();
     data_0219dc78->field_30 = 1;
 
     if (func_02047fb8(func_02055e60(data_0219dc78->field_0,

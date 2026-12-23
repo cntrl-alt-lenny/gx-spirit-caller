@@ -12,10 +12,10 @@ src/jpn/overlay005/ov005_021aa3d0.c:
     complete
     .text start:0x021aa3d0 end:0x021aa3f0
 
-src/jpn/overlay005/func_ov005_021aa3f0.c:
+src/jpn/overlay005/Ov005_UpdateScrollBar.c:
     complete
     .text start:0x021aa3f0 end:0x021aadc8
-src/jpn/overlay005/func_ov005_021aadc8.c:
+src/jpn/overlay005/Ov005_GetScrollThumbPosition.c:
     complete
     .text start:0x021aadc8 end:0x021aae20
 
@@ -290,7 +290,7 @@ src/jpn/overlay005/data/data_ov005_021b1b9c.c:
     complete
     .data start:0x021b1b9c end:0x021b1ba0
 
-src/jpn/overlay005/data_ov005_021b1c4c.c:
+src/jpn/overlay005/gOv005_ScrollBar.c:
     complete
     .bss start:0x021b1c4c end:0x021b1ca8
 
@@ -313,3 +313,23 @@ src/jpn/overlay005/bss/data_ov005_bss_021b1ca8.s:
 src/jpn/overlay005/bss/data_ov005_bss_021b1d60.s:
     complete
     .bss start:0x021b1d60 end:0x021b2180
+
+src/jpn/overlay005/sinit_ov005_021b15dc.c:
+    complete
+    .init start:0x021b15dc end:0x021b1608
+
+src/jpn/overlay005/sinit_ov005_021b1608.c:
+    complete
+    .init start:0x021b1608 end:0x021b1634
+
+src/jpn/overlay005/sinit_ov005_021b1634.c:
+    complete
+    .init start:0x021b1634 end:0x021b1660
+
+src/jpn/overlay005/sinit_ov005_021b1660.c:
+    complete
+    .init start:0x021b1660 end:0x021b168c
+
+src/jpn/overlay005/sinit_ov005_021b168c.c:
+    complete
+    .init start:0x021b168c end:0x021b16b8

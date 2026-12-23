@@ -1,8 +1,6 @@
 #include "ov004_wifi.h"
+#include <nitro/fs.h>
 
-extern void func_02098388(CardFile *file);
-extern int func_02098038(void *file, const char *name);
-extern int func_02097ff0(CardFile *file);
 extern unsigned int func_020a2bf0(CardFile *file);
 extern int func_020a2784(CardFile *file, void *header, unsigned int size);
 extern int func_020a2418(const GameInfo *in, u8 *file);
@@ -15,8 +13,8 @@ int func_ov004_021fb664(const GameInfo *in) {
     if (in->programPath == 0) {
         p = 0;
     } else {
-        func_02098388(&file);
-        if (!func_02098038(&file, in->programPath)) {
+        FS_InitFile(&file);
+        if (!FS_OpenFile(&file, in->programPath)) {
             return 0;
         }
         p = &file;
@@ -30,7 +28,7 @@ int func_ov004_021fb664(const GameInfo *in) {
         }
     }
     if (p == &file) {
-        func_02097ff0(&file);
+        FS_CloseFile(&file);
     }
     return result;
 }

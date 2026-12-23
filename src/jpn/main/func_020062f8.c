@@ -1,14 +1,17 @@
-/* func_020062f8: read+disable IME register, tail-call OS_DisableIrq. */
+/* func_020062f8: switch the interrupt master flag off, then disable IRQs in the processor. */
+#include <nitro/os_irq.h>
 
-typedef volatile unsigned short vu16;
-extern int OS_DisableIrq(void);
+#define REG_IME (*(volatile unsigned short *)0x04000208)
 
-asm void func_020062f8(void) {
-    nofralloc
-    ldr   r2, =0x04000208
-    ldr   ip, =OS_DisableIrq
-    ldrh  r1, [r2, #0x0]
-    mov   r0, #0x0
-    strh  r0, [r2, #0x0]
-    bx    ip
+/* Returns the old flag, which the caller here does not use; the original reads it all the same. */
+static inline int disableInterruptMaster(void) {
+    unsigned short old = REG_IME;
+
+    REG_IME = 0;
+    return old;
+}
+
+int func_020062f8(void) {
+    disableInterruptMaster();
+    return OS_DisableIrq();
 }

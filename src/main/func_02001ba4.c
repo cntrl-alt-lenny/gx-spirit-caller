@@ -11,8 +11,9 @@
  *  .L_02001bc4: .word data_02102d04
  */
 
+#include <nitro/mi.h>
+
 extern int  func_020068f4(int x);
-extern void Fill32(int v, void *dst, int size);
 extern char data_02102d04[];
 
 void func_02001ba4(void) {

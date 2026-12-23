@@ -6,10 +6,10 @@
 
 #define DISPCNT (*(volatile unsigned int *)0x04001000)
 
-extern int func_0208cd64(void *arg);
+extern int disableBankForX_(void *arg);
 extern char data_021a631a[];
 
 int func_0208cc40(void) {
     DISPCNT &= ~0x40000000;
-    return func_0208cd64(data_021a631a);
+    return disableBankForX_(data_021a631a);
 }

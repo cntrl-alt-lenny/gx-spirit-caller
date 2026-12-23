@@ -10,7 +10,7 @@
         .extern func_02060590
         .extern func_02060b10
         .extern func_02060c28
-        .extern func_020acd0c
+        .extern atol
         .global func_020609c8
         .arm
 func_020609c8:
@@ -19,12 +19,12 @@ func_020609c8:
     ldr r1, _LIT0
     mov r5, r0
     bl func_02060c28
-    bl func_020acd0c
+    bl atol
     mov r4, r0
     ldr r1, _LIT1
     mov r0, r5
     bl func_02060c28
-    bl func_020acd0c
+    bl atol
     mov r1, r0
     mov r0, #0x3
     mov r2, #0x0

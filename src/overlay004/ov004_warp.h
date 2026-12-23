@@ -1,6 +1,8 @@
 #ifndef OV004_WARP_H
 #define OV004_WARP_H
 
+#include <runtime/string.h>
+
 /* NEC's WARPSTAR client (one-button wireless set-up), the second Thumb client of
  * overlay 004: waits for an access point to open its "******" network, joins it,
  * talks to it over UDP port 0xe601 and collects the wireless settings. MD5 makes
@@ -260,21 +262,17 @@ extern int func_ov004_021e2a90(void);               /* finishes the step awaited
 extern void func_ov004_021e2b14(s16 *answer);
 
 /* The C library. */
-extern void *func_020a7368(void *dst, const void *src, int n);          /* memcpy */
-extern void *func_020a73d4(void *dst, int value, int n);                /* memset */
-extern int func_020a7440(const void *a, const void *b, int n);          /* memcmp */
 extern int func_020aaddc(const char *s);                                /* strlen */
-extern char *func_020aadf8(char *dst, const char *src);                 /* strcpy */
 
 /* The sockets. */
-extern u32 func_0206e174(void);                                         /* our address */
-extern void func_0206e670(u32 address, u8 *out);                        /* as four bytes */
+extern u32 SOCL_GetHostID(void);                                         /* our address */
+extern void SOC_U32to4U8(u32 address, u8 *out);                        /* as four bytes */
 extern int func_0206ecb4(int socket);                                   /* closes */
-extern int func_0206ed7c(int socket, void *buf, int size, int flags, WarpSockaddr *from);       /* receives */
+extern int SOC_RecvFrom(int socket, void *buf, int size, int flags, WarpSockaddr *from);       /* receives */
 extern int func_0206eea0(int socket, WarpSockaddr *address);            /* binds */
 extern int func_0206eecc(int family, int type, int protocol);           /* opens */
-extern int func_0206eccc(int socket, const void *data, int size, int flags, WarpSockaddr *to);
+extern int SOC_SendTo(int socket, const void *data, int size, int flags, WarpSockaddr *to);
 extern int func_0206e7b0(void);                                         /* ends */
-extern int func_0206e7bc(WarpSocketConfig *config);                     /* starts */
+extern int SOC_Startup(WarpSocketConfig *config);                     /* starts */
 
 #endif

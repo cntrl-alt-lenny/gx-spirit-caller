@@ -18,7 +18,7 @@
  * is itself 4-aligned, the bundle splits cleanly into two independently
  * both-ends-passing n=2 TUs instead, matching this wave's other three
  * proven n=2 shapes (see also data_ov016_021b9184.c/_9198.c and
- * data_ov017_021b80a0.c/_80b4.c, the other two n=4 groups this same
+ * gOv017_ClothesButton.c/_80b4.c, the other two n=4 groups this same
  * wave hit and split for the identical reason).
  *
  * Section: config/eur/arm9/overlays/ov005/delinks.txt:5 confirms

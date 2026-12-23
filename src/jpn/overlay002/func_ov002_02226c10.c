@@ -1,13 +1,9 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 id; u16 bit:1; u16 rest:15; };
 struct State { char pad[0x5a8]; int state; int count; };
-struct Player { char pad[0xcec]; int player; };
-struct List { char pad[0xb0]; u16 count; };
-struct Cards { char bytes[0x1db2]; u16 ids[32]; };
 extern struct State data_ov002_022ce1a8;
-extern struct Player data_ov002_022d008c;
-extern struct List data_ov002_022d0d8c;
-extern struct Cards data_ov002_022cf08c;
+
 extern int func_ov002_021b98d4(int player, int id);
 extern int func_ov002_021ca5b8(int arg0, int arg1);
 extern void func_ov002_021d8038(int arg0, void *arg1, int arg2);
@@ -17,9 +13,7 @@ extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
 extern void func_ov002_0226afa4(int arg0, int arg1);
 extern void func_ov002_0226b0a4(int arg0, int arg1, int arg2);
 int func_ov002_02226c10(struct Self *self) {
-    int player = data_ov002_022d008c.player ^ data_ov002_022ce1a8.count;
-    char *cards;
-    struct Cards *base;
+    int player = data_ov002_022cf08c.turnPlayer ^ data_ov002_022ce1a8.count;
     int i;
     int opponent;
     switch (data_ov002_022ce1a8.state) {
@@ -32,20 +26,18 @@ int func_ov002_02226c10(struct Self *self) {
         func_ov002_0226afa4(player, self->id);
         return 126;
     case 126:
-        if (data_ov002_022d0d8c.count == 0) return 100;
+        if (data_ov002_022cf08c.replyValues[0] == 0) return 100;
         func_ov002_0226b0a4(player, self->id, 3);
         return 125;
     case 125:
         i = 0;
-        if (i < data_ov002_022d0d8c.count) {
+        if (i < data_ov002_022cf08c.replyValues[0]) {
             opponent = 1-player;
-            base = &data_ov002_022cf08c;
-            cards = base->bytes + (opponent & 1)*0x868 + 0x418;
             do {
-                int index = func_ov002_021b98d4(opponent, base->ids[i]);
-                func_ov002_021d8038(opponent, cards + index*4, 1);
+                int index = func_ov002_021b98d4(opponent, data_ov002_022cf08c.replyValues[i + 1]);
+                func_ov002_021d8038(opponent, &data_ov002_022cf08c.players[opponent & 1].grave[index], 1);
                 i++;
-            } while (i < data_ov002_022d0d8c.count);
+            } while (i < data_ov002_022cf08c.replyValues[0]);
         }
         return 100;
     case 100:
@@ -56,6 +48,3 @@ int func_ov002_02226c10(struct Self *self) {
         return 0;
     }
 }
-
-
-

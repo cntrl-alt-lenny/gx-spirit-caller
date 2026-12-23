@@ -1,16 +1,16 @@
+#include <nitro/os_lock.h>
+
 extern void func_02000d0c(void);
 extern int Task_PostLocked(void *, int, int);
 extern void Task_InvokeLocked(void *);
 extern unsigned int func_02094b24(unsigned char *, unsigned int, unsigned char *);
 extern int func_02007240(void *, void *);
 extern void *func_02007230(void);
-extern void *func_0209c0cc(void);
-extern int func_02090868(void);
-extern void func_020908c0(unsigned short);
+extern void *CARD_IsEnabled(void);
 /* The original supplies only the handle to these four-argument thunks. */
 extern int func_0209bfe4();
 extern int func_0209bfd4();
-extern int func_0209c7dc(int,int,int,int,int,int,int,int,int);
+extern int CARDi_RequestStreamCommand(int,int,int,int,int,int,int,int,int);
 extern void func_02021008(void);
 extern unsigned char data_02104f4c[];
 typedef struct { int a, error, c, count; } State;
@@ -37,22 +37,22 @@ int func_02008888(void)
         p = data_02104f4c;
     }
     h.crc = func_02007240(p,(void *)h.size);
-    if (func_0209c0cc() != 0) {
-        handle = func_02090868();
+    if (CARD_IsEnabled() != 0) {
+        handle = OS_GetLockID();
         if (handle != -3) {
             func_0209bfe4(handle & 0xffff);
-            error = data_02104f3c.error |= !func_0209c7dc(0,(int)&status,4,0,0,0,6,1,0);
+            error = data_02104f3c.error |= !CARDi_RequestStreamCommand(0,(int)&status,4,0,0,0,6,1,0);
             for (status = 0; status < 2 && error == 0; status++) {
                 data_02104f3c.count++;
                 address = data_02104f3c.count % 8;
                 address = (address << 14) + 0x20000;
-                error = data_02104f3c.error |= !func_0209c7dc((int)&h,address,16,0,0,0,7,10,2);
+                error = data_02104f3c.error |= !CARDi_RequestStreamCommand((int)&h,address,16,0,0,0,7,10,2);
                 if (error) break;
-                error = data_02104f3c.error |= !func_0209c7dc((int)p,address+16,h.size,0,0,0,7,10,2);
+                error = data_02104f3c.error |= !CARDi_RequestStreamCommand((int)p,address+16,h.size,0,0,0,7,10,2);
                 if (error) break;
             }
             func_0209bfd4((unsigned short)handle);
-            func_020908c0((unsigned short)handle);
+            OS_ReleaseLockID((unsigned short)handle);
         }
     }
     Task_InvokeLocked((void *)task);

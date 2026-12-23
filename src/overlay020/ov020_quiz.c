@@ -7,6 +7,15 @@
  *
  * Times are in frames with 12 fraction bits, and so are the positions of sprites in pixels. */
 #include "game/ov020_core.h"
+#include <nitro/fs.h>
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
+#include <nitro/std.h>
+#include <nnsys/fnd.h>
+#include <nnsys/g2d_load.h>
+#include <runtime/stdio.h>
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG0CNT (*(volatile u16 *)0x04000008)
@@ -339,25 +348,13 @@ extern TextState data_02102c90;
 
 /* Memory and files. In spite of their names the Task_ functions are the allocator: PostLocked
  * allocates, Invoke and InvokeLocked free. */
-extern void Fill32(int value, void *dest, int size);
-extern void func_0209448c(int value, void *dest, int size);         /* fills 16 bits at a time */
-extern void func_02094504(int value, void *dest, int size);         /* fills 32 bytes at a time */
-extern void func_020944a4(const void *src, void *dest, int size);   /* copies 16 bits at a time */
-extern void func_02092904(void *start, int size);                   /* flushes the data cache */
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_Invoke(void *block);
 extern void Task_InvokeLocked(void *block);
-extern void func_0207deb0(Allocator *allocator, int heap, int alignment);
 extern void *func_02006c0c(void *path, int align, int flags);   /* loads a file into new memory */
-extern void func_02098388(File *file);                              /* initialises */
-extern int func_02098038(File *file, const char *path);             /* opens */
-extern int func_02097ea4(File *file, int offset, int origin);       /* seeks */
 extern int func_02038ad4(File *file, void *dest, int size);         /* reads */
-extern int func_02097ff0(File *file);                               /* closes */
 
 /* Texts */
-extern char *STD_CopyString(char *dest, const char *src);
-extern int func_020a978c(char *dest, const char *format, ...);      /* sprintf */
 extern int func_0202adf8(int *gameText);        /* gives the texts of the game a place to live */
 extern void func_0202ae1c(int language);        /* loads them */
 extern char *func_0202c0c0(int id);             /* a text of the game */
@@ -391,43 +388,25 @@ extern void *func_0201edac(void **picture, int file);       /* loads an ncgr fil
 extern void *func_0201ede4(void **colours, int file);       /* loads an nclr file */
 extern int func_0201ed74(AnimationBank **bank, int file);   /* loads an nanr file */
 extern int func_0201ed3c(CellBank **bank, int file);        /* loads an ncer file */
-extern void NNS_G2dInitImageProxy(int *proxy);
-extern void NNS_G2dInitImagePaletteProxy(int *proxy);
-extern void func_0207f610(void *picture, int offset, int vram, int *proxy);   /* to video memory */
-extern void func_0207f510(void *colours, int offset, int vram, int *proxy);   /* the same */
 extern int NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, u32 index);
 extern int NNS_G2dGetCellDataByIdx(CellBank *bank, u32 index);
-extern void func_0207e8b8(AnimationControl *control);       /* initialises */
+extern void NNS_G2dInitAnimCtrl(AnimationControl *control);       /* initialises */
 extern void NNS_G2dInitCellAnimation(CellAnimation *animation, int sequence, CellBank *bank);
 extern void NNS_G2dSetCellAnimationSpeed(CellAnimation *animation, int speed);
 extern int NNS_G2dTickCellAnimation(CellAnimation *animation, int frames);
 extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, int cell, void *matrix, int *position,
     u16 affine, int doubleSize);
-extern void func_0207f420(void);                            /* empties both lists of sprites */
+extern void NNS_G2dInitOamManagerModule(void);                            /* empties both lists of sprites */
 extern int func_0207f138(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
-extern int func_0207ec28(SpriteManager *manager);           /* how many sprites are free */
-extern int func_0207f05c(SpriteManager *manager, Sprite *sprites, u16 count);       /* adds */
-extern void func_0207ed94(SpriteManager *manager);          /* sends the last frame */
-extern void func_0207ec68(SpriteManager *manager);          /* starts a new frame */
+extern int NNS_G2dGetOamManagerOamCapacity(SpriteManager *manager);           /* how many sprites are free */
+extern int NNS_G2dEntryOamManagerOam(SpriteManager *manager, Sprite *sprites, u16 count);       /* adds */
+extern void NNS_G2dApplyOamManagerToHW(SpriteManager *manager);          /* sends the last frame */
+extern void NNS_G2dResetOamManagerBuffer(SpriteManager *manager);          /* starts a new frame */
 
 /* Screens and video memory */
-extern char *Vram_GetBankBaseCD(void);          /* tiles of BG0 of the sub engine */
-extern void *func_0208e200(void);               /* map of BG0 of the sub engine */
-extern int func_0208df0c(void);                 /* tiles of BG1 of the main engine */
-extern void *func_0208e1cc(void);               /* map of BG1 of the main engine */
 extern void func_0200592c(void);                /* resets the video memory and the scrolling */
 extern void func_02005bfc(int engines);
-extern void func_0208c884(u16 *reg, int value); /* brightness, -16 (black) to 16 */
-extern void func_0208c8cc(u32 display, u32 bgMode, u32 use3d);
-extern void func_0208c940(void);                /* main engine on */
-extern void func_0208d1e4(int banks);           /* video memory for the processor */
 extern int func_0208cc90(void);                 /* and no longer */
-extern void func_0208da2c(int banks);           /* for backgrounds of the main engine */
-extern void func_0208d8c0(int banks);           /* for its sprites */
-extern void func_0208d138(int banks);           /* for backgrounds of the sub engine */
-extern void func_0208d0bc(int banks);           /* for its sprites */
-extern void func_0208d7ac(int banks);           /* for extended palettes of the main engine */
-extern void func_0208d030(int banks);           /* for those of the sub engine */
 
 extern int func_020a991c(void);                 /* rand */
 extern void PlayerTitle_Unlock(int title);
@@ -455,13 +434,13 @@ int Ov020_ReadQuizText(int question, int part, char *dest) {
     if (size <= 0) {
         *dest = 0;
     } else {
-        func_02098388(&file);
+        FS_InitFile(&file);
         Ov020_MakeQuizPath(path, part + QUIZ_FILE_TEXTS);
-        func_02098038(&file, path);
-        func_02097ea4(&file, offset, 0);
-        func_02092904(dest, 0x200);
+        FS_OpenFile(&file, path);
+        FS_SeekFile(&file, offset, 0);
+        DC_FlushRange(dest, 0x200);
         func_02038ad4(&file, dest, size);
-        func_02097ff0(&file);
+        FS_CloseFile(&file);
     }
 
     return size;
@@ -503,7 +482,7 @@ int Ov020_GetTouchedAnswer(void) {
  * priority or palette when that argument is negative. */
 u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, int cell, int *position,
     int priority, int palette) {
-    u32 count = NNS_G2dMakeCellToOams(*out, (u16)func_0207ec28(manager), cell, 0, position, 0, 0);
+    u32 count = NNS_G2dMakeCellToOams(*out, (u16)NNS_G2dGetOamManagerOamCapacity(manager), cell, 0, position, 0, 0);
 
     if (count != 0) {
         Sprite *sprite = *out;
@@ -539,7 +518,7 @@ void Ov020_LoadCursorBg(void) {
     load.layer = load.layer & ~EXTENDED_PALETTE;
     func_0201e5b8(&load);
     Task_Invoke(file);
-    func_020944a4(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.cursorColours, 0x20);
+    MIi_CpuCopy16(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.cursorColours, 0x20);
 }
 
 /* Puts the cursor on an answer, or on its way there. Its colours cycle when time is short. */
@@ -564,7 +543,7 @@ void Ov020_UpdateCursor(int answer) {
     REG_BG2OFS = ((-y << 16) & 0x01ff0000) | 0x1fc;
 
     if (!q->timeIsShort) {
-        func_020944a4(q->cursorColours, BG_PALETTE(CURSOR_PALETTE), 0x20);
+        MIi_CpuCopy16(q->cursorColours, BG_PALETTE(CURSOR_PALETTE), 0x20);
     } else {
         q->hueTimer -= ONE_FRAME;
         if (q->hueTimer < 0) {
@@ -637,7 +616,7 @@ void Ov020_DrawTitle(void) {
 
     Fill32(0, title, 0x40);
     if (gOv020_Quiz.round <= ROUNDS) {
-        func_020a978c(title, func_0202c0c0(TEXT_QUESTION_NUMBER), q->round);
+        sprintf(title, func_0202c0c0(TEXT_QUESTION_NUMBER), q->round);
     } else {
         STD_CopyString(title, func_0202c0c0(TEXT_RESULT));
     }
@@ -651,11 +630,11 @@ void Ov020_DrawTitle(void) {
 }
 
 void Ov020_HideTitle(void) {
-    char *entry = (char *)func_0208e200() + MAP_OFFSET(2, 1);
+    char *entry = (char *)G2S_GetBG0ScrPtr() + MAP_OFFSET(2, 1);
     int i;
 
     for (i = 0; i < TITLE_ROWS; i++) {
-        func_0209448c(0, entry, TITLE_COLUMNS * 2);
+        MIi_CpuClear16(0, entry, TITLE_COLUMNS * 2);
         entry += MAP_ROW_SIZE;
     }
 }
@@ -670,7 +649,7 @@ void Ov020_ShowTitle(void) {
     int x;
     int y;
 
-    entry = (char *)func_0208e200() + MAP_OFFSET(2, 1);
+    entry = (char *)G2S_GetBG0ScrPtr() + MAP_OFFSET(2, 1);
     tile = TITLE_TILE;
     for (y = 0; y < TITLE_ROWS; y++) {
         for (x = 0; x < TITLE_COLUMNS; x++) {
@@ -724,11 +703,11 @@ void Ov020_DrawQuestion(int question) {
 }
 
 void Ov020_HideQuestion(void) {
-    char *entry = (char *)func_0208e200() + 3 * 2 + 4 * MAP_ROW_SIZE;
+    char *entry = (char *)G2S_GetBG0ScrPtr() + 3 * 2 + 4 * MAP_ROW_SIZE;
     int i;
 
     for (i = 0; i < PAGE_ROWS; i++) {
-        func_0209448c(0, entry, QUESTION_COLUMNS * 2);
+        MIi_CpuClear16(0, entry, QUESTION_COLUMNS * 2);
         entry += MAP_ROW_SIZE;
     }
 }
@@ -736,7 +715,7 @@ void Ov020_HideQuestion(void) {
 void Ov020_ClearQuestion(void) {
     char *tiles = Vram_GetBankBaseCD();
 
-    func_0209448c(0, tiles + QUESTION_TILE * 0x20,
+    MIi_CpuClear16(0, tiles + QUESTION_TILE * 0x20,
         gOv020_Quiz.questionRows * (QUESTION_COLUMNS * 0x20));
 }
 
@@ -744,7 +723,7 @@ void Ov020_ClearQuestion(void) {
  * last row of a page is the first of the next. */
 int Ov020_ShowQuestionPage(int page) {
     Quiz *q = &gOv020_Quiz;
-    char *entry = (char *)func_0208e200() + MAP_OFFSET(3, 4);
+    char *entry = (char *)G2S_GetBG0ScrPtr() + MAP_OFFSET(3, 4);
     int tile = QUESTION_TILE;
     int total = gOv020_Quiz.questionRows;
     int remainder = total % PAGE_STEP;
@@ -767,7 +746,7 @@ int Ov020_ShowQuestionPage(int page) {
         entry += MAP_ROW_SIZE - QUESTION_COLUMNS * 2;
     }
     for (; y < PAGE_ROWS; y++) {
-        func_0209448c(0, entry, QUESTION_COLUMNS * 2);
+        MIi_CpuClear16(0, entry, QUESTION_COLUMNS * 2);
         entry += MAP_ROW_SIZE;
     }
     return page;
@@ -783,7 +762,7 @@ void Ov020_DrawAnswer(int place, int question, int answer) {
     int y;
     int textSize;
 
-    tiles = (char *)func_0208df0c() + 0x20;
+    tiles = (char *)G2_GetBG1CharPtr() + 0x20;
     offset = place * ANSWER_SIZE;
     size = (Ov020_ReadQuizText(question, answer + PART_ANSWERS, 0) + 4) & ~3;
     rawText = Task_PostLocked(size, 4, 0);
@@ -816,7 +795,7 @@ void Ov020_DrawAnswer(int place, int question, int answer) {
 
 /* In the next four functions the first argument, the number of answers, is not used. */
 void Ov020_ShowAnswer(int count, int place) {
-    int map = (int)func_0208e1cc();
+    int map = (int)G2_GetBG1ScrPtr();
     int entry = (place * 5 + 4) * MAP_COLUMNS + 5;
     int tile = 1;
     int x, y;
@@ -834,22 +813,22 @@ void Ov020_ShowAnswer(int count, int place) {
 }
 
 void Ov020_HideAnswer(int count, int place) {
-    u16 *entry = (u16 *)func_0208e1cc() + ((place * 5 + 4) * MAP_COLUMNS + 5);
+    u16 *entry = (u16 *)G2_GetBG1ScrPtr() + ((place * 5 + 4) * MAP_COLUMNS + 5);
     int i;
 
     for (i = 0; i < ANSWER_ROWS; i++) {
-        func_0209448c(0, entry, ANSWER_COLUMNS * 2);
+        MIi_CpuClear16(0, entry, ANSWER_COLUMNS * 2);
         entry += MAP_COLUMNS;
     }
 }
 
 void Ov020_ClearAnswer(int count, int place) {
-    Fill32(0, (char *)func_0208df0c() + 0x20 + place * ANSWER_SIZE, ANSWER_SIZE);
+    Fill32(0, (char *)G2_GetBG1CharPtr() + 0x20 + place * ANSWER_SIZE, ANSWER_SIZE);
 }
 
 /* Like Ov020_ShowAnswer, in grey: for the wrong answers. */
 void Ov020_ShowAnswerDimmed(int count, int place) {
-    int map = (int)func_0208e1cc();
+    int map = (int)G2_GetBG1ScrPtr();
     int entry = (place * 5 + 4) * MAP_COLUMNS + 5;
     int tile = 1;
     int x, y;
@@ -888,7 +867,7 @@ void Ov020_DrawResultNumber(int round) {
         round = ROUNDS - 1;
     }
     Fill32(0, text, 12);
-    func_020a978c(text, gOv020_ResultNumberFormat, round + 1);
+    sprintf(text, gOv020_ResultNumberFormat, round + 1);
     func_02004fe8(&data_02102c90, text, tiles + QUESTION_TILE * 0x20,
         (round * 2 / ROUNDS) * 108 + 1, (round % 5) * 28 + 8, 14);
 }
@@ -931,10 +910,10 @@ void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
     void *coloursFile;
 
     pictureFile = func_0201edac(&picture, gOv020_SpriteNcgrFiles[set].file);
-    func_0207f610(picture, pictureOffset, vram, gOv020_ImageProxy);
+    NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv020_ImageProxy);
     Task_Invoke(pictureFile);
     coloursFile = func_0201ede4(&colours, gOv020_SpriteNclrFiles[set].file);
-    func_0207f510(colours, coloursOffset, vram, gOv020_PaletteProxy);
+    NNS_G2dLoadPalette(colours, coloursOffset, vram, gOv020_PaletteProxy);
     Task_Invoke(coloursFile);
 }
 
@@ -1083,33 +1062,33 @@ int Ov020_InitQuiz(void) {
     REG_DISPCNT = REG_DISPCNT & ~PLANES_MASK;
     REG_DB_DISPCNT = REG_DB_DISPCNT & ~PLANES_MASK;
     Fill32(0, q, sizeof(Quiz));
-    func_0207deb0(&gOv020_Allocator, data_02104f1c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv020_Allocator, data_02104f1c.heap, 4);
     NNS_G2dInitImageProxy(gOv020_ImageProxy);
     NNS_G2dInitImagePaletteProxy(gOv020_PaletteProxy);
     func_0200592c();
 
     /* Clear the video memory, both lists of sprites and the palettes. */
-    func_0208d1e4(VRAM_ALL_BANKS);
-    func_02094504(0, (void *)0x06800000, 0xa4000);
+    GX_SetBankForLCDC(VRAM_ALL_BANKS);
+    MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
     func_0208cc90();
-    func_0207e8b8(&gOv020_Quiz.unusedControl);
-    func_02094504(ATTR0_HIDDEN, (void *)0x07000000, 0x400);
-    func_02094504(ATTR0_HIDDEN, (void *)0x07000400, 0x400);
-    func_02094504(0, (void *)0x05000000, 0x400);
-    func_02094504(0, (void *)0x05000400, 0x400);
-    func_0208da2c(VRAM_A);
-    func_0208d8c0(VRAM_B);
-    func_0208d138(VRAM_C);
-    func_0208d0bc(VRAM_D);
-    func_0208d7ac(VRAM_G);
-    func_0208d030(VRAM_H);
+    NNS_G2dInitAnimCtrl(&gOv020_Quiz.unusedControl);
+    MIi_CpuClearFast(ATTR0_HIDDEN, (void *)0x07000000, 0x400);
+    MIi_CpuClearFast(ATTR0_HIDDEN, (void *)0x07000400, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
+    GX_SetBankForBG(VRAM_A);
+    GX_SetBankForOBJ(VRAM_B);
+    GX_SetBankForSubBG(VRAM_C);
+    GX_SetBankForSubOBJ(VRAM_D);
+    GX_SetBankForBGExtPltt(VRAM_G);
+    GX_SetBankForSubBGExtPltt(VRAM_H);
     {
         /* The main engine shows the lower screen. */
         u16 power = REG_POWCNT1;
         power = power & ~0x8000;
         REG_POWCNT1 = power;
     }
-    func_0208c8cc(1, 0, 0);
+    GX_SetGraphicsMode(1, 0, 0);
     {
         volatile u16 *bg = &REG_BG0CNT;
         bg[0] = (bg[0] & BGCNT_KEEP) | (BG_TILES(0) | BG_MAP(30) | BG_256_COLOURS | BG_SLOT_PLUS_2);
@@ -1133,7 +1112,7 @@ int Ov020_InitQuiz(void) {
 
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0207f420();
+    NNS_G2dInitOamManagerModule();
     func_0207f138(&gOv020_Quiz.screens[0].manager, 0, 128, 0);
     func_0207f138(&gOv020_Quiz.screens[1].manager, 0, 128, 1);
     gOv020_Quiz.phase = PHASE_FADE_IN;
@@ -1214,7 +1193,7 @@ int Ov020_InitQuiz(void) {
                 cur += counts[j];
             }
         }
-        func_020944a4(list, q->questions, sizeof(q->questions));
+        MIi_CpuCopy16(list, q->questions, sizeof(q->questions));
         for (i = 0; i < 100; i++) {
             u16 from = func_020a991c() % ROUNDS;
             u16 to = func_020a991c() % ROUNDS;
@@ -1296,8 +1275,8 @@ int Ov020_LoadQuizGraphics(void) {
     Ov020_LoadUpperBg();
     gOv020_Quiz.phaseLength = FRAMES(30);
     gOv020_Quiz.phaseTimer = FRAMES(30);
-    func_0208c884(REG_MASTER_BRIGHT, -16);
-    func_0208c884(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     return 1;
 }
 
@@ -1312,15 +1291,15 @@ int Ov020_FadeInQuiz(void) {
     int brightness;
 
     for (i = 0; i < 2; screen++, i++) {
-        func_0207ed94(&screen->manager);
-        func_0207ec68(&screen->manager);
+        NNS_G2dApplyOamManagerToHW(&screen->manager);
+        NNS_G2dResetOamManagerBuffer(&screen->manager);
     }
     out[0] = q->screens[0].sprites;
     out[1] = q->screens[1].sprites;
     counts[0] += Ov020_AddTimeBar(&q->screens[0].manager, out);
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
-            func_0207f05c(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
+            NNS_G2dEntryOamManagerOam(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
         }
     }
 
@@ -1335,7 +1314,7 @@ int Ov020_FadeInQuiz(void) {
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~BGCNT_PRIORITY) | 1;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & ~BGCNT_PRIORITY) | 2;
     REG_DB_BG3CNT = (REG_DB_BG3CNT & ~BGCNT_PRIORITY) | 3;
-    func_0208c940();
+    GX_DispOn();
     REG_DB_DISPCNT |= 0x10000;                  /* sub engine on */
 
     q->phaseTimer -= ONE_FRAME;
@@ -1343,11 +1322,11 @@ int Ov020_FadeInQuiz(void) {
         q->phaseTimer = 0;
     }
     brightness = -(q->phaseTimer << 4) / q->phaseLength;
-    func_0208c884(REG_MASTER_BRIGHT, brightness);
-    func_0208c884(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
     if (q->phaseTimer == 0) {
-        func_0208c884(REG_MASTER_BRIGHT, 0);
-        func_0208c884(REG_DB_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
         q->phase = PHASE_CLEAR;
         func_020373cc(0x1b, 1, 0, -1);
         done = 1;
@@ -1380,8 +1359,8 @@ int Ov020_RunQuizRounds(void) {
     Screen *screen = gOv020_Quiz.screens;
 
     for (i = 0; i < 2; i++) {
-        func_0207ed94(&screen->manager);
-        func_0207ec68(&screen->manager);
+        NNS_G2dApplyOamManagerToHW(&screen->manager);
+        NNS_G2dResetOamManagerBuffer(&screen->manager);
         screen++;
     }
 
@@ -1692,7 +1671,7 @@ int Ov020_RunQuizRounds(void) {
     }
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
-            func_0207f05c(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
+            NNS_G2dEntryOamManagerOam(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
         }
     }
     {
@@ -1809,8 +1788,8 @@ int Ov020_FadeOutQuiz(void) {
     int brightness;
 
     for (i = 0; i < 2; i++) {
-        func_0207ed94(&screen->manager);
-        func_0207ec68(&screen->manager);
+        NNS_G2dApplyOamManagerToHW(&screen->manager);
+        NNS_G2dResetOamManagerBuffer(&screen->manager);
         screen++;
     }
     out[0] = q->screens[0].sprites;
@@ -1819,7 +1798,7 @@ int Ov020_FadeOutQuiz(void) {
     counts[1] += Ov020_AddResultMarks(ROUNDS - 1, &q->screens[1].manager, &out[1]);
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
-            func_0207f05c(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
+            NNS_G2dEntryOamManagerOam(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
         }
     }
 
@@ -1828,13 +1807,13 @@ int Ov020_FadeOutQuiz(void) {
         q->phaseTimer = 0;
     }
     brightness = -16 - -(q->phaseTimer << 4) / q->phaseLength;
-    func_0208c884(REG_MASTER_BRIGHT, brightness);
-    func_0208c884(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
     if (!q->phaseTimer) {
         setPlanes(0);
-        func_0208c884(REG_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
         REG_DB_DISPCNT &= ~PLANES_MASK;
-        func_0208c884(REG_DB_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
         done = 1;
     }
     return done;

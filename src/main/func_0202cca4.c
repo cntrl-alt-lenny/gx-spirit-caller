@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct {
     int f0, f4;
     char pad8[0xc];
@@ -16,14 +18,13 @@ extern void func_0202cffc(void);
 extern void func_0202d194(int a);
 extern void func_0202d1d8(int a);
 extern void func_0202d558(void);
-extern void func_02094504(int, int, int);
 void func_0202cca4(int a) {
     if (data_0219ad48.f0 == 0) return;
     data_0219ad48.f24 = a > 0 ? 1 : 0;
     if (a == 1) a = 0;
     if (data_0219ad48.f24 == 0) {
         if (data_0219ad48.f4 != a) {
-            func_02094504(0, func_0201d4b4(data_0219ad48.f68), 0xc0);
+            MIi_CpuClearFast(0, func_0201d4b4(data_0219ad48.f68), 0xc0);
         }
         data_0219ad48.f4 = a;
         func_0202d1d8(0);

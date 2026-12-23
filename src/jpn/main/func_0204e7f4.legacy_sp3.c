@@ -1,4 +1,5 @@
-extern char *Strchr(const char *s, int c);
+#include <runtime/string_size.h>
+
 extern void func_02094688(const void *src, void *dst, int n);
 
 int func_0204e7f4(char *out, char *path, int count) {

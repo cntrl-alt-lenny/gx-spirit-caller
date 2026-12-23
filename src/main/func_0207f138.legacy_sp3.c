@@ -17,7 +17,7 @@ typedef struct {
 } Bank;
 extern Bank data_021a08f4[];
 extern u16 data_021a08f0;
-extern void func_0209448c(int, int, int);
+extern void MIi_CpuClear16(int, int, int);
 
 static inline int all_free(u16 *table, u16 from, u16 to) {
     u16 *p = (u16 *)((char *)table + from * 2);
@@ -30,7 +30,7 @@ static inline int all_free(u16 *table, u16 from, u16 to) {
 }
 
 static inline void reserve(u16 *table, u16 from, u16 to, u16 id) {
-    func_0209448c(id, (int)table + from * 2, (to - from) * 2);
+    MIi_CpuClear16(id, (int)table + from * 2, (to - from) * 2);
 }
 
 static inline u16 *extra_table(int index) {

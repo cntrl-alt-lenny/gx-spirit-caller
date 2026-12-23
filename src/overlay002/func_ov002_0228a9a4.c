@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_duel.h"
+
 struct node {
     u16 f0;
     u16 side:1;
@@ -11,9 +11,7 @@ struct node {
     u16 arr8[5];
     u16 f18;
 };
-struct Card { unsigned int id:13; unsigned int rest:19; char pad[16]; };
-struct Player { char pad[0x30]; struct Card cards[11]; char tail[0x75c]; };
-extern struct Player data_ov002_022cf16c[];
+
 extern int func_ov002_021b59b0(struct node *);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
@@ -30,7 +28,7 @@ int func_ov002_0228a9a4(struct node *a, struct node *b)
             u8 side = r;
             u16 v = r;
             int type = (v >> 8) & 0xff;
-            unsigned int id = data_ov002_022cf16c[side & 1].cards[type].id;
+            unsigned int id = data_ov002_022cf16c.players[side & 1].slots[type].card.id;
             switch (id) {
             case 0x10dd: case 0x12fe: case 0x12ff: case 0x1435: case 0x14de: case 0x15f1:
                 return 0;
@@ -47,5 +45,3 @@ int func_ov002_0228a9a4(struct node *a, struct node *b)
         return 1;
     }
 }
-
-

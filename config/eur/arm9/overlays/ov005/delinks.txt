@@ -19,15 +19,15 @@ src/overlay005/ov005_stubs.c:
 
 
 
-src/overlay005/ov005_021aa4b0.c:
+src/overlay005/Ov005_ClearScrollBar.c:
     complete
     .text start:0x021aa4b0 end:0x021aa4d0
 
-src/overlay005/func_ov005_021aa4d0.c:
+src/overlay005/Ov005_UpdateScrollBar.c:
     complete
     .text start:0x021aa4d0 end:0x021aaea8
 
-src/overlay005/func_ov005_021aaea8.c:
+src/overlay005/Ov005_GetScrollThumbPosition.c:
     complete
     .text start:0x021aaea8 end:0x021aaf00
 
@@ -594,7 +594,7 @@ src/overlay005/bss/data_ov005_bss.s:
     complete
     .bss start:0x021b1d40 end:0x021b1d4c
 
-src/overlay005/data_ov005_021b1d4c.c:
+src/overlay005/gOv005_ScrollBar.c:
     complete
     .bss start:0x021b1d4c end:0x021b1da8
 

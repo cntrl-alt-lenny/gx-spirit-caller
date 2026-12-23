@@ -3,7 +3,7 @@
  * 0xf0000000. Same family as src/main/data_020fb5c0.c / data_020f7a00.c;
  * local per-file typedef mirrors that precedent. Kind sequence (1,2,6,6)
  * matches sibling data_020f85d0.c (different pointer targets).
- * Consumer: src/overlay009/func_ov009_021ab848.c:7,12,24
+ * Consumer: src/overlay009/Ov009_InitKeypad.c:7,12,24
  * (already-matched C):
  *     extern int func_020211c8(void *);
  *     extern char data_020f8b30[];

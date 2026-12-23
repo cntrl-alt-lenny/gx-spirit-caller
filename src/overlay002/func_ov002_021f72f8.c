@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
  unsigned short id;
  unsigned short side:1;
@@ -8,9 +10,8 @@ typedef struct {
  unsigned short count;
 } Self;
 typedef struct { char pad[0x5b4]; int state; } State;
-typedef struct { char pad[0xd6c]; int side, row, index, extra; } Command;
 extern State data_ov002_022ce288;
-extern Command data_ov002_022d016c;
+
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021ded30(unsigned short *p, int arg1);
@@ -31,7 +32,7 @@ int func_ov002_021f72f8(Self *self, Self *other) {
   data_ov002_022ce288.state++;
  case 1:
   if (data_ov002_022cd744[self->side] == 1 && self->side == other->side && func_ov002_022575c8((int)self,other->side,other->index)) {
-   data_ov002_022d016c.side=self->side;
+   data_ov002_022cf16c.selectionPlayer=self->side;
    func_ov002_02259774(other->side,other->index,0,0xb);
    data_ov002_022ce288.state++;
    return 0;
@@ -41,9 +42,9 @@ int func_ov002_021f72f8(Self *self, Self *other) {
   return 0;
  case 2:
   if (func_ov002_022593f4()) {
-   row=data_ov002_022d016c.row;
-   index=data_ov002_022d016c.index;
-   extra=data_ov002_022d016c.extra;
+   row=data_ov002_022cf16c.selectedPlayer;
+   index=data_ov002_022cf16c.selectedArea;
+   extra=data_ov002_022cf16c.selectedIndex;
    self->count++;
    index += extra;
    self->masks[row] |= 1 << index;
@@ -72,5 +73,3 @@ int func_ov002_021f72f8(Self *self, Self *other) {
  }
  return 1;
 }
-
-

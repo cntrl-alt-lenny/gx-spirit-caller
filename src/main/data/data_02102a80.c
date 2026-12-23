@@ -1,8 +1,8 @@
 /* data_02102a80 (8 bytes, 4-aligned): string constant.
  * "-NAN" (4 chars + NUL, zero-padded to 8 bytes (automatic from array size
  * > literal length)).
- * Reader(s): func_020a7fec (relocs.txt from:0x020a84b4 kind:load
- * to:0x02102a80); func_020a85ec (relocs.txt from:0x020a8d3c kind:load
+ * Reader(s): double2hex (relocs.txt from:0x020a84b4 kind:load
+ * to:0x02102a80); float2str (relocs.txt from:0x020a8d3c kind:load
  * to:0x02102a80).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02102a80-0x02102a88.

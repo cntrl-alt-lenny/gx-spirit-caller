@@ -9,9 +9,9 @@ extern void func_ov016_021b3594(void *a0, int a1, int a2, Ov016Rect *a3, int a4,
 extern void func_ov016_021b3560(void *a0, int a1, int a2, u16 a3, int A, int B, int C);
 extern void func_ov016_021b2a8c(int x, int y, u16 tile, int palette, int width);
 extern void func_ov016_021b6074(int x, int y, int palette, int tile);
-extern int func_ov005_021aaea8(void *o);
+extern int Ov005_GetScrollThumbPosition(void *o);
 extern char data_ov016_021bb2c4[];
-extern Ov005CardListAnim data_ov005_021b1d4c;
+extern Ov005CardListAnim gOv005_ScrollBar;
 extern char data_ov016_021bab44[];
 extern Ov016Rect data_ov016_021b9374, data_ov016_021b937e;
 extern int data_ov016_021bac38[];
@@ -22,7 +22,7 @@ static inline int isActive(Ov016Rect *rect) {
     return on;
 }
 int func_ov016_021b6350(Ov016List *p) {
-    Ov005CardListAnim *state = &data_ov005_021b1d4c;
+    Ov005CardListAnim *state = &gOv005_ScrollBar;
     Ov016Rect *rect;
     int on;
     int y, textY;
@@ -41,7 +41,7 @@ int func_ov016_021b6350(Ov016List *p) {
         func_ov016_021b3560(data_ov016_021bab44, 3, on, 232, 131, 2, 1);
         on = 0;
         if (state->zoneState == 1) on = 1;
-        func_ov016_021b3560(data_ov016_021bab44, 4, on, 232, func_ov005_021aaea8(state), 2, 1);
+        func_ov016_021b3560(data_ov016_021bab44, 4, on, 232, Ov005_GetScrollThumbPosition(state), 2, 1);
     }
     func_ov016_021b3560(data_ov016_021bab44, 0, -1, 132, p->cursor * 24 + 8, 2, 1);
     for (i = 0, y = 13, textY = 12; i < (p->count > 6 ? 6 : p->count); i++) {

@@ -6,7 +6,7 @@
  *     mov   r4, r0                ; r4 = ctx
  *     mov   r1, r5                ; r1 = arg0
  *     bl    func_02033858         ; func_02033858(ctx, arg0)? no — ctx is r0
- *     ldr   r1, [r4, #0xf0c]      ; r1 = ctx->fn
+ *     ldr   r1, [r4, #0xf04]      ; r1 = ctx->fn
  *     cmp   r1, #0x0
  *     popeq {r3, r4, r5, pc}
  *     mov   r0, r5                ; r0 = arg0
@@ -17,8 +17,8 @@
 typedef void (*fn_02032cfc_t)(void *a);
 
 typedef struct {
-    char            _pad[0xf0c];
-    fn_02032cfc_t   fn;          /* +0xf0c */
+    char            _pad[0xf04];
+    fn_02032cfc_t   fn;          /* +0xf04 */
 } ctx_02032cfc_t;
 
 extern ctx_02032cfc_t *func_02032638(void);

@@ -23,7 +23,7 @@ extern int Div(int numerator, int denominator);
 extern int Sqrt(int value);
 extern int func_02037dc0(int modeArg, void *arg1, void *arg2);
 extern int func_02037fe4(int id, int volume, unsigned short frames);
-extern int func_0208c66c(int y, int x);
+extern int FX_Atan2Idx(int y, int x);
 void func_02035218(Obj *self) {
     int x, y;
     unsigned int distance;
@@ -69,7 +69,7 @@ void func_02035218(Obj *self) {
     if (old && !(flags & 0x20)) return;
     pan = 0x40;
     if (distance > 1 && distance >= listener->nearDist) {
-        pan = func_0208c66c(ny,nx);
+        pan = FX_Atan2Idx(ny,nx);
         if (pan >= 0x8000) pan = 0x10000-pan;
         pan >>= 8;
         if (pan > 0x7f) pan = 0x7f;

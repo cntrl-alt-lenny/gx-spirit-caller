@@ -1,9 +1,9 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 struct St { u16 f0; u16 bit:1; u16 field:5; u16 rest:10; u16 pad[2]; u16 id; u16 mask; u16 count; };
 struct State { char pad[0x5b4]; int step; };
-struct Result { char pad[0xd70]; int player; int base; int idx; };
 extern struct State data_ov002_022ce1a8;
-extern struct Result data_ov002_022d008c;
+
 extern void func_ov002_021ae320(int a,int b);
 extern void func_ov002_021af8f0(int a,int b,int c,int d);
 extern int *func_ov002_021afa94(void);
@@ -43,9 +43,9 @@ int func_ov002_021f9dc4(struct St *p) {
         if (func_ov002_0225930c()!=0) {
             int idx, base, i, player, id, n;
             id=p->id;
-            player=data_ov002_022d008c.player;
-            base=data_ov002_022d008c.base;
-            idx=data_ov002_022d008c.idx;
+            player=data_ov002_022cf08c.selectedPlayer;
+            base=data_ov002_022cf08c.selectedArea;
+            idx=data_ov002_022cf08c.selectedIndex;
             n=func_ov002_0223b378(id);
 
             for (i=0;i<n;i++) {
@@ -73,5 +73,3 @@ int func_ov002_021f9dc4(struct St *p) {
     default: return 1;
     }
 }
-
-

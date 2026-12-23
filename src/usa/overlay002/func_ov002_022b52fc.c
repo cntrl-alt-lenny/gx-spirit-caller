@@ -3,7 +3,7 @@ extern int func_0202d9a4(void);
 extern int func_ov002_022a1674(void *p);
 extern int func_ov002_022b848c(void *p);
 extern void func_0208e7a8(void);
-extern void func_0208ebf0(int,int,int,int,int,int,int,int,void *);
+extern void G3i_OrthoW_(int,int,int,int,int,int,int,int,void *);
 extern char data_ov002_022d10dc[];
 extern char data_ov002_022d1a9c[];
 #define HW(a) (*(volatile u32 *)(a))
@@ -13,7 +13,7 @@ void func_ov002_022b52fc(u32 *obj) {
         if (func_ov002_022b848c(data_ov002_022d1a9c) != 0) return;
     }
     func_0208e7a8();
-    func_0208ebf0(0,0xc0000,0,0x100000,-0x400000,0x400000,0x400000,1,0);
+    G3i_OrthoW_(0,0xc0000,0,0x100000,-0x400000,0x400000,0x400000,1,0);
     HW(0x04000444) = 0;
     HW(0x04000470) = 0x32000;
     HW(0x04000470) = 0x5c000;

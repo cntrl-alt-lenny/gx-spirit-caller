@@ -1,9 +1,10 @@
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <runtime/string.h>
+
 extern int *func_0202c8e8(void);
 extern int func_ov002_022b83b0(void *a, void *b, void *c);
-extern void OS_SPrintf(char *buf, const char *fmt, ...);
 extern int func_ov002_022a1674(void *p);
-extern void Fill32(int v, void *dst, int n);
-extern void func_020aad04(char *dst, char *src);
 extern void func_02022b20(void *p);
 extern void func_0202cc50(int a);
 extern void func_0202cdd0(void);
@@ -27,7 +28,7 @@ void func_ov002_022b51d4(int *obj, int idx) {
         OS_SPrintf(name, data_ov002_022ccad4, idx);
         if (func_ov002_022a1674(data_ov002_022d10dc) != 0) {
             Fill32(0, buf, 0x3c);
-            func_020aad04(buf + 4, name);
+            strcpy(buf + 4, name);
             *(int *)(buf + 0x24) = obj[1];
             *(int *)(buf + 0x28) = obj[2];
             func_02022b20(buf);

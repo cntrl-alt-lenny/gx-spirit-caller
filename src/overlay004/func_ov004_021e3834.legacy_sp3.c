@@ -12,7 +12,7 @@ BOOL func_ov004_021e3834(int id, int pos, int value)
     if (data_ov004_02293acc != 0) {
         return 0;
     }
-    func_ov004_021e3b10(data_ov004_0220a40c, func_0208fc60);
+    func_ov004_021e3b10(data_ov004_0220a40c, GXS_LoadBG0Scr);
     *(volatile int *)0x04001010 = 0x01920000;
     win = func_ov004_021ff18c(1, 0);
     text = func_ov004_021e7ec8(data_ov004_02293b5c, id, pos, value);

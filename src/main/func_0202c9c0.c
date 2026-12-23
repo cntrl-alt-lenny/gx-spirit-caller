@@ -1,3 +1,6 @@
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef struct {
     void *resource;
@@ -24,9 +27,6 @@ extern int func_0202c770(int sel);
 extern void func_0202c7e8(unsigned int layer, unsigned int x, unsigned int y);
 extern int func_0201d530(int sel);
 extern int func_0201d4b4(int sel);
-extern void func_02094504(int value, int dest, u32 size);
-extern void func_0208ff84(void *a, int b, u32 n);
-extern void func_0208ffec(void *src, int off, u32 n);
 extern void *func_02006c0c(void *name, int type, int flags);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
@@ -51,16 +51,16 @@ void func_0202c9c0(int active) {
     data_0219ad48.x = -1;
     data_0219ad48.y = -1;
     func_0202c7e8(data_0219ad48.layer1, 0, 0);
-    func_02094504(0, func_0201d530(data_0219ad48.layer1), 0x20);
-    func_02094504(0, func_0201d4b4(data_0219ad48.layer1), 0x600);
+    MIi_CpuClearFast(0, func_0201d530(data_0219ad48.layer1), 0x20);
+    MIi_CpuClearFast(0, func_0201d4b4(data_0219ad48.layer1), 0x600);
     func_0202c7e8(data_0219ad48.layer2, -4, 0);
-    func_02094504(0, func_0201d4b4(data_0219ad48.layer2), 0x600);
+    MIi_CpuClearFast(0, func_0201d4b4(data_0219ad48.layer2), 0x600);
     if (func_0202c730(data_0219ad48.layer1)) {
-        func_0208ff84(data_020b4728, 0, 0x20);
-        func_0208ff84(data_020b4728, 0x20, 0x20);
+        GXS_LoadBGPltt(data_020b4728, 0, 0x20);
+        GXS_LoadBGPltt(data_020b4728, 0x20, 0x20);
     } else {
-        func_0208ffec(data_020b4728, 0, 0x20);
-        func_0208ffec(data_020b4728, 0x20, 0x20);
+        GX_LoadBGPltt(data_020b4728, 0, 0x20);
+        GX_LoadBGPltt(data_020b4728, 0x20, 0x20);
     }
     {
         Obj o;

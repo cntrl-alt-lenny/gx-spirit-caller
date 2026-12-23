@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 extern void func_020498dc(int);
 extern int func_02049038(int, char *, char *);
@@ -19,7 +21,6 @@ extern void func_020673dc(Mgr *);
 extern int func_02068cd8(char *);
 typedef struct F02068f54 F02068f54;
 extern void func_02068f54(F02068f54 *);
-extern long long func_020930b0(void);
 extern char data_020ff9c4[];
 extern unsigned char data_0219dc8c[];
 #define B(o) (*(unsigned char *)((char *)func_020498f0()+(o)))
@@ -67,7 +68,7 @@ void func_0204c40c(unsigned int action) {
                     long long t;
                     W(0xe8)=2;
                     p=func_020498f0();
-                    t=func_020930b0();
+                    t=OS_GetTick();
                     *(int *)(p+0xec)=(int)t;
                     *(int *)(p+0xf0)=(int)(t>>32);
                 } else if(B(0x15)==1) {

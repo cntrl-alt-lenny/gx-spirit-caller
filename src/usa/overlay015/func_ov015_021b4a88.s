@@ -19,11 +19,11 @@
         .extern NNS_G2dGetCellDataByIdx
         .extern NNS_G2dSetCellAnimationSpeed
         .extern NNS_G2dInitCellAnimation
-        .extern func_0208c79c
+        .extern GXx_SetMasterBrightness_
         .extern func_0208f1c0
-        .extern func_0208f20c
+        .extern GXS_LoadBGExtPltt
         .extern func_0208f280
-        .extern func_0209281c
+        .extern DC_FlushRange
         .extern func_ov005_021ab5cc
         .extern func_ov005_021abd7c
         .extern func_ov005_021ac814
@@ -330,11 +330,11 @@ func_ov015_021b4a88:
     bl func_02001ba8
     mov r0, r7
     mov r1, r4
-    bl func_0209281c
+    bl DC_FlushRange
     mov r0, r7
     mov r1, sl
     mov r2, fp
-    bl func_0208f20c
+    bl GXS_LoadBGExtPltt
     add sl, sl, #0x20
     add r8, r8, #0x1
     cmp r8, #0x8
@@ -349,10 +349,10 @@ func_ov015_021b4a88:
     mvn r1, #0xf
     str r2, [r4]
     str r5, [r3, #0x28]
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT20
     mvn r1, #0xf
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r2, [r9, #0x848]
     mov r0, #0x1
     ldr r1, [r2, #0x70]

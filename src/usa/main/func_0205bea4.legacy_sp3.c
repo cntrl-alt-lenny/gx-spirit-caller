@@ -1,10 +1,11 @@
+#include <runtime/string.h>
+
 typedef struct { int a,b; } Pair;
 typedef struct { char pad[0x1a0]; int val; char pad2[0x274]; int mode; } Owner;
 typedef struct { int type, x4, x8; Pair key; int x14,x18,value; } Src;
 extern int func_02045398(int a);
 extern int func_0205ff4c(void *p, char *msg);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern void *func_020a72e0(void *dst, int value, int size);
 extern int func_020584b4(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern char data_021009f4[],data_021009f8[],data_02100a28[],data_02100a38[],data_02100a4c[],data_02100a60[];
 int func_0205bea4(Owner **pp, Src *src) {
@@ -18,7 +19,7 @@ int func_0205bea4(Owner **pp, Src *src) {
  case 0:
  p=(int *)func_02045398(0x20);
  if (!p) { func_0205ff4c(pp,data_02100a28); return 1; }
- func_020a72e0(p,0,0x20); p[0]=src->value;
+ memset(p,0,0x20); p[0]=src->value;
  if (o->mode==0x201) { p[1]=o->val; o->val=0; }
  result=func_020584b4(pp,key,(int)p,src,0); if(result) return result; break;
  case 1:
@@ -30,7 +31,7 @@ int func_0205bea4(Owner **pp, Src *src) {
  case 2:
  p=(int *)func_02045398(0x204);
  if (!p) { func_0205ff4c(pp,data_02100a28); return 1; }
- func_020a72e0(p,0,0x204); p[0]=src->value;
+ memset(p,0,0x204); p[0]=src->value;
  result=func_020584b4(pp,key,(int)p,src,0); if(result) return result; break;
  case 3:
  p=(int *)func_02045398(0x10);

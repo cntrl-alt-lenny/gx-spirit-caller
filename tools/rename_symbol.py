@@ -16,6 +16,7 @@ Usage:
     python tools/rename_symbol.py <old_name> <new_name> --dry
     python tools/rename_symbol.py <old_name> <new_name> --cascade
     python tools/rename_symbol.py func_0200634c <new_name> --cascade --version eur
+    python tools/rename_symbol.py --batch names.tsv --version eur [--dry]
 
 Safety checks:
   - Without --cascade, <old_name> must exist in exactly ONE symbols.txt
@@ -41,7 +42,11 @@ Safety checks:
   - <new_name> must be a valid C identifier
     (`[A-Za-z_][A-Za-z0-9_]*`).
 
-Without --cascade only symbols.txt changes; update the source yourself.
+--batch renames many symbols of one region at once: one plan, the same checks, one write.
+Each line of the file is `<old_name><TAB><new_name>`; a line starting with `#` is skipped. All
+names change at the same moment, every problem is listed, and one problem refuses the batch.
+
+Without --cascade or --batch only symbols.txt changes; update the source yourself.
 relocs.txt never needs a change: it holds addresses, not names.
 
 Exit codes:
@@ -112,24 +117,23 @@ def find_symbol(name: str, version_filter: str | None) -> list[tuple[Path, int]]
 
 def rewrite_first_token(path: Path, line_no: int, old: str, new: str) -> None:
     """Replace the first token of line `line_no` (1-indexed) in `path`."""
-    _write(path, _with_first_token(path, line_no, old, new))
+    _write(path, _with_first_tokens(path, [(line_no, old)], {old: new}))
 
 
-def _with_first_token(path: Path, line_no: int, old: str, new: str) -> str:
-    """The text of `path` with `new` as the first token of line `line_no`.
-    Asserts the first token is `old`; everything after the first token is
+def _with_first_tokens(path: Path, hits: list[tuple[int, str]], names: dict[str, str]) -> str:
+    """The text of `path` with the new name as the first token of each (line, old name).
+    Asserts that the first token is the old name; everything after it is
     preserved verbatim."""
-    content = _read(path)
-    lines = content.splitlines(keepends=True)
-    target = lines[line_no - 1]
-    lead_len = len(target) - len(target.lstrip())
-    leading = target[:lead_len]
-    after_old = target[lead_len + len(old):]
-    assert target[lead_len:lead_len + len(old)] == old, (
-        f"token mismatch at {path}:{line_no} "
-        f"(expected {old!r} as first token)"
-    )
-    lines[line_no - 1] = leading + new + after_old
+    lines = _read(path).splitlines(keepends=True)
+    for line_no, old in hits:
+        target = lines[line_no - 1]
+        lead_len = len(target) - len(target.lstrip())
+        end = lead_len + len(old)
+        assert target[lead_len:end] == old, (
+            f"token mismatch at {path}:{line_no} "
+            f"(expected {old!r} as first token)"
+        )
+        lines[line_no - 1] = target[:lead_len] + names[old] + target[end:]
     return "".join(lines)
 
 
@@ -143,7 +147,7 @@ _INCLUDE_RE = re.compile(r'^\s*#\s*include\s*["<]([^">]+)[">]', re.MULTILINE)
 class Plan:
     """Every edit of one cascade. Building it writes nothing."""
 
-    symbols: list[tuple[Path, int]] = field(default_factory=list)
+    symbols: list[tuple[Path, int, str]] = field(default_factory=list)
     renames: list[tuple[Path, Path]] = field(default_factory=list)
     sources: list[Path] = field(default_factory=list)
     delinks: list[Path] = field(default_factory=list)
@@ -177,39 +181,28 @@ def _delinks_files(region: str) -> list[Path]:
     return sorted((CONFIG / region).rglob("delinks.txt"))
 
 
-def _uses_shared_file(region: str, shared: Path) -> bool:
-    """Does `region` compile this libs/ file, or include this header?"""
-    unit = _relative(shared)
-    if any(f"{unit}:" in _read(path).splitlines() for path in _delinks_files(region)):
-        return True
-    pending = [*_region_files(region), *_files(ROOT / "libs"), *_files(ROOT / "include")]
-    known = {os.path.normpath(path) for path in pending}
-
-    def target(path: Path, name: str) -> str:
-        """The file beside `path` that the text names, else only the file name."""
-        beside = os.path.normpath(path.parent / name)
-        return beside if beside in known else Path(name).name
-
-    # Follow headers that include the header. A region has its own copy of some
-    # headers, so the file name alone decides only when the path leads nowhere.
-    includes = {
-        path: {target(path, name) for name in _INCLUDE_RE.findall(_read(path))}
-        for path in pending
-    }
-    names = {os.path.normpath(shared), shared.name}
-    while True:
-        users = [path for path, found in includes.items() if found & names]
-        if any(path.is_relative_to(ROOT / "src") for path in users):
-            return True
-        units = {f"{_relative(path)}:" for path in users}
-        if any(units & set(_read(path).splitlines()) for path in _delinks_files(region)):
-            return True
-        headers = [path for path in users if path.suffix in (".h", ".hpp", ".inc")]
-        grown = names | {os.path.normpath(path) for path in headers}
-        grown |= {path.name for path in headers}
-        if grown == names:
-            return False
-        names = grown
+def _shared_files_used(region: str) -> set[Path]:
+    """The libs/ files that `region` compiles, and the headers that its files include."""
+    shared = [*_files(ROOT / "libs"), *_files(ROOT / "include")]
+    units = {line for path in _delinks_files(region) for line in _read(path).splitlines()}
+    used = {path for path in shared if f"{_relative(path)}:" in units}
+    by_name: dict[str, list[Path]] = {}
+    for path in shared:
+        by_name.setdefault(path.name, []).append(path)
+    # Follow headers that include a header: the file beside the including one (a region has its
+    # own copy of some headers, src/usa/game/), or else any shared file of that name.
+    pending = [*_region_files(region), *used]
+    while pending:
+        source = pending.pop()
+        for name in _INCLUDE_RE.findall(_read(source)):
+            beside = Path(os.path.normpath(source.parent / name))
+            for path in [beside] if beside.is_file() else by_name.get(Path(name).name, []):
+                if path not in by_name.get(path.name, []):
+                    continue
+                if path not in used:
+                    used.add(path)
+                    pending.append(path)
+    return used
 
 
 def _file_stems(name: str) -> tuple[str, ...]:
@@ -218,33 +211,45 @@ def _file_stems(name: str) -> tuple[str, ...]:
     return (name, f"{match[1] or 'main_'}{match[2]}") if match else (name,)
 
 
-def _word(name: str) -> re.Pattern[str]:
-    return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])")
+_WORD_RE = re.compile(r"[A-Za-z0-9_]+")
 
 
-def _refuse_cpp_names(old: str, new: str, regions: tuple[str, ...]) -> None:
+def _words(text: str) -> set[str]:
+    return set(_WORD_RE.findall(text))
+
+
+def _rename_words(text: str, names: dict[str, str]) -> str:
+    return _WORD_RE.sub(lambda match: names.get(match[0], match[0]), text)
+
+
+def _cpp_problems(names: dict[str, str], regions: tuple[str, ...]) -> list[str]:
     """C++ symbols are made from the source, so a word swap cannot rename them."""
-    for name in (old, new):
-        if name.startswith("_Z") or ".cpp" in name:
-            raise ValueError(
-                f"'{name}' is made by the C++ compiler from the class, function or file "
-                "name. Change that name in the .cpp file, then rename the symbols.txt "
-                "line without --cascade"
-            )
+    problems = [
+        f"'{name}' is made by the C++ compiler from the class, function or file "
+        "name. Change that name in the .cpp file, then rename the symbols.txt "
+        "line without --cascade"
+        for pair in names.items() for name in pair
+        if name.startswith("_Z") or ".cpp" in name
+    ]
     for region in regions:
         for symbols in sorted((CONFIG / region).rglob("symbols.txt")):
             for line in _read(symbols).splitlines():
                 name = line.split(None, 1)[0] if line.strip() else ""
-                if (name.startswith("_Z") and old in name) or (
-                    name.startswith(f"__sinit_{old}.")
-                ):
-                    raise ValueError(
-                        f"'{old}' is also part of the C++ symbol '{name}' in {region}, "
-                        "which the compiler makes; rename both by hand"
-                    )
+                if not name.startswith(("_Z", "__sinit_")):
+                    continue
+                problems += [
+                    f"'{old}' is also part of the C++ symbol '{name}' in {region}, "
+                    "which the compiler makes; rename both by hand"
+                    for old in names
+                    if (name.startswith("_Z") and old in name)
+                    or name.startswith(f"__sinit_{old}.")
+                ]
+    return problems
 
 
-def _baseline_warnings(old: str, regions: tuple[str, ...], renamed: list[Path]) -> list[str]:
+def _baseline_warnings(
+    names: dict[str, str], regions: tuple[str, ...], renamed: list[Path],
+) -> list[str]:
     """Names in these files are compared as text, so a rename changes the lines."""
     warnings: list[str] = []
     units = {_relative(path) for path in renamed}
@@ -254,79 +259,124 @@ def _baseline_warnings(old: str, regions: tuple[str, ...], renamed: list[Path]) 
             fields = line.split("\t")
             if line.startswith("#") or len(fields) < 4 or fields[0] not in regions:
                 continue
-            if fields[1] in units or _word(old).search(fields[3]):
+            if fields[1] in units or names.keys() & _words(fields[3]):
                 warnings.append(
                     "this rename changes a reference-baseline line, which counts as "
                     f"baseline growth: {' '.join(fields)}"
                 )
     aliases = ROOT / "tools" / "cross_region_aliases.json"
-    if aliases.is_file() and any(row.get("name") == old for row in json.loads(_read(aliases))):
-        warnings.append(
-            f"'{old}' is in tools/cross_region_aliases.json; regenerate it with "
-            "tools/cross_region_aliases.py --write"
-        )
+    listed = {row.get("name") for row in json.loads(_read(aliases))} if aliases.is_file() else set()
+    warnings += [
+        f"'{old}' is in tools/cross_region_aliases.json; regenerate it with "
+        "tools/cross_region_aliases.py --write"
+        for old in names if old in listed
+    ]
     return warnings
 
 
-def _corpus_changes(old: str, new: str, plan: Plan) -> dict[str, str]:
-    """The JSON fields of tools/corpus/ that a rename changes, as text."""
-    changes = {f'"name":"{old}"': f'"name":"{new}"'}
-    for source, destination in plan.renames:
-        changes[f'"c_path":"{_relative(source)}"'] = f'"c_path":"{_relative(destination)}"'
-    return changes
+_CORPUS_RE = re.compile(r'"(name|c_path)":"([^"]*)"')
 
 
-def _cascade_plan(old: str, new: str, version_filter: str | None) -> Plan:
-    """Validate the whole rename and return its edits."""
-    if version_filter is None and ADDRESS_RE.search(old):
-        raise ValueError(
-            f"'{old}' contains an address, so it can be a different object in each region. "
-            "Give --version, and rename the twins (tools/find_region_siblings.py) one "
-            "region at a time"
-        )
-    regions = (version_filter,) if version_filter else REGIONS
-    _refuse_cpp_names(old, new, regions)
-    plan = Plan()
+def _corpus_text(text: str, names: dict[str, str], plan: Plan) -> str:
+    """tools/corpus/ text with the JSON fields that the renames change."""
+    paths = {_relative(source): _relative(destination) for source, destination in plan.renames}
 
-    for region in regions:
-        old_hits = find_symbol(old, region)
-        new_hits = find_symbol(new, region)
+    def field_text(match: re.Match[str]) -> str:
+        new = (names if match[1] == "name" else paths).get(match[2], match[2])
+        return f'"{match[1]}":"{new}"'
+
+    return _CORPUS_RE.sub(field_text, text)
+
+
+def _symbol_problems(names: dict[str, str], region: str, plan: Plan) -> list[str]:
+    """Add this region's symbols.txt lines to the plan; return what forbids the renames."""
+    hits: dict[str, list[tuple[Path, int]]] = {}
+    wanted = names.keys() | set(names.values())
+    for path in sorted((CONFIG / region).rglob("symbols.txt")):
+        for line_no, line in enumerate(_read(path).splitlines(), start=1):
+            token = line.split(None, 1)[0] if line.strip() else "#"
+            if token in wanted:
+                hits.setdefault(token, []).append((path, line_no))
+    problems: list[str] = []
+    for old, new in names.items():
+        old_hits, new_hits = hits.get(old, []), hits.get(new, [])
         if len(old_hits) > 1:
             locations = ", ".join(f"{_relative(p)}:{line}" for p, line in old_hits)
-            raise ValueError(f"symbol '{old}' is ambiguous in {region}: {locations}")
+            problems.append(f"symbol '{old}' is ambiguous in {region}: {locations}")
         if old_hits and new_hits:
             locations = ", ".join(f"{_relative(p)}:{line}" for p, line in new_hits)
-            raise ValueError(f"target name '{new}' already in use in {region}: {locations}")
-        plan.symbols.extend(old_hits)
-        proven = CONFIG / region / "proven_objects.txt"
-        if proven.is_file() and _word(old).search(_read(proven)):
-            plan.proven.append(proven)
-    if not plan.symbols:
-        raise ValueError(f"symbol '{old}' not found in selected region(s)")
+            problems.append(f"target name '{new}' already in use in {region}: {locations}")
+        plan.symbols.extend((path, line_no, old) for path, line_no in old_hits)
+    return problems
 
-    shared = [*_files(ROOT / "libs"), *_files(ROOT / "include")]
-    stems = _file_stems(old)
-    others = [r for r in REGIONS if r not in regions and find_symbol(old, r)]
-    for path in [*(p for r in regions for p in _region_files(r)), *shared]:
-        in_text = bool(_word(old).search(_read(path)))
+
+def _source_problems(names: dict[str, str], regions: tuple[str, ...], plan: Plan) -> list[str]:
+    """Add the source edits and file renames to the plan; return what forbids them."""
+    shared = {*_files(ROOT / "libs"), *_files(ROOT / "include")}
+    stems = {stem: old for old in names for stem in _file_stems(old)}
+    others = {
+        region: {line.split(None, 1)[0] for path in (CONFIG / region).rglob("symbols.txt")
+                 for line in _read(path).splitlines() if line.strip()} & names.keys()
+        for region in REGIONS if region not in regions
+    }
+    used: dict[str, set[Path]] = {}
+    problems: list[str] = []
+    taken: dict[str, Path] = {}
+    for path in [*(p for r in regions for p in _region_files(r)), *sorted(shared)]:
+        touched = names.keys() & _words(_read(path))
         # The name, then the tier and the extension: func_X.legacy_sp3.c
-        stem = next((s for s in stems if path.name.startswith(s + ".")), None)
-        if not in_text and not stem:
+        stem = path.name.split(".", 1)[0]
+        named = stems.get(stem)
+        if touched:
+            plan.sources.append(path)
+        if not touched and not named:
             continue
         if path in shared:
-            for other in others:
-                if _uses_shared_file(other, path):
-                    raise ValueError(
-                        f"{_relative(path)} is also used by {other}, which has its own "
-                        f"'{old}'; settle that file by hand first"
+            for region, own in others.items():
+                clash = sorted(own & (touched | ({named} if named else set())))
+                if clash and path in used.setdefault(region, _shared_files_used(region)):
+                    problems.append(
+                        f"{_relative(path)} is also used by {region}, which has its own "
+                        f"{', '.join(repr(name) for name in clash)}; settle that file by hand first"
                     )
-        if in_text:
-            plan.sources.append(path)
-        if stem:
-            destination = path.with_name(new + path.name[len(stem):])
-            if destination.exists():
-                raise ValueError(f"cascade filename collision: {_relative(destination)}")
+        if named:
+            destination = path.with_name(names[named] + path.name[len(stem):])
+            # Some file systems do not tell upper and lower case apart.
+            key = _relative(destination).lower()
+            if destination.exists() or key in taken:
+                problems.append(f"cascade filename collision: {_relative(destination)}")
+            taken[key] = path
             plan.renames.append((path, destination))
+    return problems
+
+
+def _cascade_plan(names: dict[str, str], version_filter: str | None) -> Plan:
+    """Validate all renames together and return their edits."""
+    regions = (version_filter,) if version_filter else REGIONS
+    problems = [
+        f"'{old}' contains an address, so it can be a different object in each region. "
+        "Give --version, and rename the twins (tools/find_region_siblings.py) one "
+        "region at a time"
+        for old in names if version_filter is None and ADDRESS_RE.search(old)
+    ]
+    if problems:
+        raise ValueError("\n".join(problems))
+    problems = _cpp_problems(names, regions)
+    plan = Plan()
+    for region in regions:
+        problems += _symbol_problems(names, region, plan)
+        proven = CONFIG / region / "proven_objects.txt"
+        if proven.is_file() and names.keys() & _words(_read(proven)):
+            plan.proven.append(proven)
+    found = {old for _, _, old in plan.symbols}
+    problems += [
+        f"symbol '{old}' not found in selected region(s)" for old in names if old not in found
+    ]
+    if problems:
+        raise ValueError("\n".join(problems))
+    problems = _source_problems(names, regions, plan)
+    if problems:
+        raise ValueError("\n".join(problems))
 
     units = {f"{_relative(source)}:" for source, _ in plan.renames}
     if units:
@@ -335,26 +385,26 @@ def _cascade_plan(old: str, new: str, version_filter: str | None) -> Plan:
             path for region in REGIONS for path in _delinks_files(region)
             if units & set(_read(path).splitlines())
         ]
-    changes = _corpus_changes(old, new, plan)
     for region in regions:
         corpus = ROOT / "tools" / "corpus" / f"matched-pairs-{region}.jsonl"
-        if corpus.is_file() and any(text in _read(corpus) for text in changes):
-            plan.corpora.append(corpus)
-    plan.warnings = _baseline_warnings(old, regions, [source for source, _ in plan.renames])
+        if corpus.is_file():
+            text = _read(corpus)
+            if _corpus_text(text, names, plan) != text:
+                plan.corpora.append(corpus)
+    plan.warnings = _baseline_warnings(names, regions, [source for source, _ in plan.renames])
     return plan
 
 
-def _new_texts(old: str, new: str, plan: Plan) -> dict[Path, str]:
+def _new_texts(names: dict[str, str], plan: Plan) -> dict[Path, str]:
     """The new content of every file that the plan edits."""
-    texts = {path: _with_first_token(path, line, old, new) for path, line in plan.symbols}
+    symbols: dict[Path, list[tuple[int, str]]] = {}
+    for path, line_no, old in plan.symbols:
+        symbols.setdefault(path, []).append((line_no, old))
+    texts = {path: _with_first_tokens(path, hits, names) for path, hits in symbols.items()}
     for path in [*plan.sources, *plan.proven]:
-        texts[path] = _word(old).sub(new, _read(path))
-    changes = _corpus_changes(old, new, plan)
+        texts[path] = _rename_words(_read(path), names)
     for path in plan.corpora:
-        text = _read(path)
-        for before, after in changes.items():
-            text = text.replace(before, after)
-        texts[path] = text
+        texts[path] = _corpus_text(_read(path), names, plan)
     units = {f"{_relative(src)}:": f"{_relative(dst)}:" for src, dst in plan.renames}
     for path in plan.delinks:
         texts[path] = "\n".join(units.get(line, line) for line in _read(path).split("\n"))
@@ -398,7 +448,14 @@ def cascade_rename(
     old: str, new: str, version_filter: str | None = None, dry: bool = False,
 ) -> list[str]:
     """Apply a validated symbol + source cascade, or return its dry plan."""
-    plan = _cascade_plan(old, new, version_filter)
+    return cascade_rename_many({old: new}, version_filter, dry)
+
+
+def cascade_rename_many(
+    names: dict[str, str], version_filter: str | None = None, dry: bool = False,
+) -> list[str]:
+    """The same for many symbols: one plan, one write, all or nothing."""
+    plan = _cascade_plan(names, version_filter)
     warnings = [f"WARNING: {text}" for text in plan.warnings]
     if dry:
         return [
@@ -408,21 +465,49 @@ def cascade_rename(
             f"proven_objects={len(plan.proven)} corpora={len(plan.corpora)}",
         ]
 
-    _apply(_new_texts(old, new, plan), plan.renames)
+    _apply(_new_texts(names, plan), plan.renames)
+    what = f"{len(names)} symbols"
+    if len(names) == 1:
+        [(old, new)] = names.items()
+        what = f"'{old}' -> '{new}'"
     return [
         *warnings,
-        f"Renamed '{old}' -> '{new}' with cascade: "
-        f"{len(plan.symbols)} symbol table(s), {len(plan.sources)} source file(s), "
+        f"Renamed {what} with cascade: "
+        f"{len({path for path, _, _ in plan.symbols})} symbol table(s), {len(plan.sources)} source file(s), "
         f"{len(plan.renames)} filename(s), {len(plan.delinks)} delink file(s), "
         f"{len(plan.proven)} proven-object file(s), {len(plan.corpora)} corpus file(s)",
     ]
 
 
-def cascade_main(
-    old: str, new: str, version_filter: str | None, dry: bool,
-) -> int:
+def read_batch(path: Path) -> dict[str, str]:
+    """The renames of a --batch file, checked against each other."""
+    names: dict[str, str] = {}
+    problems: list[str] = []
+    seen: dict[str, str] = {}
+    for line_no, line in enumerate(_read(path).splitlines(), start=1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        fields = line.split("\t")
+        if len(fields) != 2 or not IDENT_RE.match(fields[0]) or not IDENT_RE.match(fields[1]):
+            problems.append(f"line {line_no}: not '<old_name><TAB><new_name>': {line!r}")
+            continue
+        old, new = fields
+        if old in names:
+            problems.append(f"line {line_no}: '{old}' is renamed twice")
+        if new in seen:
+            problems.append(f"line {line_no}: '{new}' is also the new name of '{seen[new]}'")
+        names[old] = new
+        seen[new] = old
+    if not names and not problems:
+        problems.append("no renames in the file")
+    if problems:
+        raise ValueError("\n".join(problems))
+    return names
+
+
+def cascade_main(names: dict[str, str], version_filter: str | None, dry: bool) -> int:
     try:
-        for message in cascade_rename(old, new, version_filter, dry):
+        for message in cascade_rename_many(names, version_filter, dry):
             print(message)
         return 0
     except (OSError, ValueError) as exc:
@@ -434,8 +519,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(
         description="Rename one symbol in dsd config and optionally its source cascade"
     )
-    ap.add_argument("old_name", help="Current symbol name, e.g. func_020abcde")
-    ap.add_argument("new_name", help="Target symbol name, e.g. Duel_DrawCard")
+    ap.add_argument("old_name", nargs="?", help="Current symbol name, e.g. func_020abcde")
+    ap.add_argument("new_name", nargs="?", help="Target symbol name, e.g. Duel_DrawCard")
     ap.add_argument(
         "--version",
         choices=REGIONS,
@@ -451,7 +536,25 @@ def main() -> int:
         action="store_true",
         help="Also rename in the source, file names, delinks.txt and proven_objects.txt",
     )
+    ap.add_argument(
+        "--batch",
+        type=Path,
+        metavar="FILE",
+        help="Cascade every '<old_name><TAB><new_name>' line of FILE as one rename; needs --version",
+    )
     args = ap.parse_args()
+
+    if args.batch:
+        if args.old_name or not args.version:
+            ap.error("--batch takes its names from the file, and needs --version")
+        try:
+            names = read_batch(args.batch)
+        except (OSError, ValueError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        return cascade_main(names, args.version, args.dry)
+    if not args.new_name:
+        ap.error("give <old_name> and <new_name>, or --batch FILE")
 
     if not IDENT_RE.match(args.new_name):
         print(
@@ -466,7 +569,7 @@ def main() -> int:
         return 1
 
     if args.cascade:
-        return cascade_main(args.old_name, args.new_name, args.version, args.dry)
+        return cascade_main({args.old_name: args.new_name}, args.version, args.dry)
 
     old_hits = find_symbol(args.old_name, args.version)
     if len(old_hits) == 0:

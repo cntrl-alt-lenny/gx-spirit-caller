@@ -3,8 +3,9 @@
  * instead of lsl (size scale isn't a power of 2).
  */
 
+#include <nitro/mi.h>
+
 extern int  Task_PostLocked(void *arg0, int arg1, int arg2);
-extern void Fill32(int v, void *dst, int size);
 
 void *func_0200bc8c(int n) {
     void *p;

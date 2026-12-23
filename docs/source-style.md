@@ -26,6 +26,9 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
 5. **Types and headers.** What two files use goes to `include/game/`; what one file uses stays in it.
    One object, one type, with its size and the offsets that help. If a file only matches with its own
    view of a type, keep it and say why.
+   Many library functions are declared in `libs/*/include` (`<nitro/mi.h>`, `<nnsys/g2d.h>`,
+   `<runtime/string.h>`): include the header instead of an `extern` line. If the file then no longer
+   matches, keep the line and add it to `docs/ledger/library-declarations-kept.tsv`.
 6. **Constants.** Characters as characters, counts and pixels in decimal, masks and addresses in hex,
    `sizeof` for sizes (it is unsigned, which can change a comparison). `enum` for a set of values,
    `#define` for one, `UPPER_SNAKE` for both. `REG_…` for registers, `REG_DB_…` for those of the sub
@@ -38,10 +41,9 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
    only to match gets one line with the reason; try the plain form first, it often matches too. No
    assembly listings, no brief, wave or campaign notes, nothing "unverified" on matched code.
 9. **Files.** One function: the file has its name. A whole subject: `ovNNN_subject.c`. Split or join
-   only on evidence of the original file, as a change of its own. `fastmatch.py` cannot check a
-   renamed file with several functions yet: use a full build with `ninja sha1`. Keep `.legacy`,
-   `.legacy_sp3`, `.sp1p2` and `.thumb`: they choose the compiler. In `.cpp`, class and parameter
-   types are part of the symbol; the rename tool refuses those names.
+   only on evidence of the original file, as a change of its own. Keep `.legacy`, `.legacy_sp3`,
+   `.sp1p2` and `.thumb`: they choose the compiler. In `.cpp`, class and parameter types are part of
+   the symbol; the rename tool refuses those names.
 
 Done means: a newcomer can say what each function does without a list of addresses, every new name
 has its evidence, all three ROMs rebuild, and no baseline grew.

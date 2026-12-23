@@ -2,9 +2,9 @@
 
         .bss
 
-        .global data_ov019_021b5d28
-data_ov019_021b5d28:
+        .global gOv019_GameText
+gOv019_GameText:
         .space 0x3c
-        .global data_ov019_021b5d64
-data_ov019_021b5d64:
+        .global gOv019_ListDestructor
+gOv019_ListDestructor:
         .space 0xc

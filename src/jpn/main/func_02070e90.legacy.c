@@ -1,6 +1,6 @@
 extern char data_021a62f0[];
 extern int data_0219ee3c;
-extern int func_02070fa4(void);
+extern int CPS_SocGetEport(void);
 
 void func_02070e90(int a0, int a1, int a2) {
     char *obj = *(char **)(*(char **)(data_021a62f0 + 4) + 0xa4);
@@ -18,5 +18,5 @@ void func_02070e90(int a0, int a1, int a2) {
         *(short *)(obj + 0xa) = (short)a0;
         return;
     }
-    *(short *)(obj + 0xa) = (short)func_02070fa4();
+    *(short *)(obj + 0xa) = (short)CPS_SocGetEport();
 }

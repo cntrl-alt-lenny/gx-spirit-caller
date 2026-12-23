@@ -18,6 +18,9 @@
 #ifndef OV006_CORE_H
 #define OV006_CORE_H
 
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef unsigned char  u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
@@ -49,8 +52,8 @@ extern int func_ov006_021c6998(void *obj);    /* [sketch] struct accessor: reads
 /* --- shared main-arm9 utilities (NOT ov006-local; already in the tree) --
  * The reachable cohort leans heavily on these (NitroSDK / engine helpers) —
  * they are named/matched in main; `extern` from the existing decls, do not
- * redeclare here. Top: func_02001d68 (x18), func_0208dd9c (x13),
- * func_02094504 (x11), func_02001d98/_02001d0c/_02005554/_02006c0c/_02006e1c
+ * redeclare here. Top: func_02001d68 (x18), G2S_GetBG3CharPtr (x13),
+ * MIi_CpuClearFast (x11), func_02001d98/_02001d0c/_02005554/_02006c0c/_02006e1c
  * (x9), func_020216b0/_02021660/_02004f58 (x8).
  */
 
@@ -142,7 +145,7 @@ extern int  func_ov006_021c15a4(void *);      /* probe B (returns status) */
  *   021b2e58: state 0224f1b0 / table 021cbb08 — else func_020057dc(
  *             func_0201261c); return 0;
  *   021b4048: state 0224f290 / table 021cbb50, state[4]=2 prologue — else
- *             func_020071a4(4, 1, &data_ov006_021cb518); return 1; */
+ *             func_020071a4(4, 1, func_ov004_021cb518); return 1; */
 extern int (*data_ov006_021cbb08[])(void);     /* dispatch table — 021b2e58 */
 extern void func_020057dc(void (*cb)(void));   /* default-handler register */
 extern void func_0201261c(void);
@@ -159,7 +162,7 @@ extern void func_020071a4(int, int, void *);
  * ======================================================================= */
 
 /* --- "full init" family (7 members, the headline) ----------------------
- * int f(int a): bind 4 VRAM banks via func_02094504, reset engines, configure
+ * int f(int a): bind 4 VRAM banks via MIi_CpuClearFast, reset engines, configure
  * the 2D engines one of two ways per `a`, blank main DISPCNT mode, switch the
  * sub engine into display mode, prime two render flags, arm frame/HBlank IRQs,
  * then `state[2] = a; return 1`. ~0x220 each; CLONE-BY-ONE-WORD — members differ
@@ -262,8 +265,6 @@ extern void func_02006e1c(int h);                       /* release handle (main)
  *     local the LOWEST sp offset). Members differ in 2 globals + 2 consts
  *     (field base +829/+845, slot +5/+9).
  * Store-scheduling siblings 021ca678 / 021c11c8 wall (ship-as-.s). */
-extern void OS_SPrintf(void *out, void *a, int b);   /* record descriptor build (main) */
-extern int  func_02094504(int a, void *b, int c);        /* region clear (main) */
 
 /* --- guard + switch (jump-table) shape --------------------------------
  * A switch on a dense 0..3 range compiles to `cmp #3; addls pc,pc,sel<<2`
@@ -296,7 +297,7 @@ extern void func_ov006_021cb030(int *arr);  /* clears 0225e138, lazy-allocs 5 sl
 extern void func_ov006_021b9ef8(void *p, int a, int b);   /* node register */
 
 /* --- centred-text-layout family (5: 021c4768/46c0/bf454/6798/4b20) -----
- * q=func_0208dd9c(); 02001d0c(buf,pal,3); 02001d68(mode); 02001d98(buf,5);
+ * q=G2S_GetBG3CharPtr(); 02001d0c(buf,pal,3); 02001d68(mode); 02001d98(buf,5);
  * g=func_0202c0c0(glyph); func_02004f58(buf,g,(char*)q+64,
  *   X - func_02005554(g,12,5)/2, 5|12, 12); 02001d98(buf,-1).  Members vary:
  * buf offset, palette, glyph (literal / table[obj[n]] / obj[n]+const), X.   */

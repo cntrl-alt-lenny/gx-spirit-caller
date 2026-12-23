@@ -1,4 +1,5 @@
 #include "game/ov004_core.h"
+#include <runtime/string.h>
 
 typedef struct {
     char pad[0xa3c];
@@ -9,7 +10,6 @@ typedef struct {
 } State;
 extern char data_02104f4c[];
 extern char data_02105989[];
-extern char *func_020aadf8(char *dst, const char *src);
 extern int func_ov004_021da978(void);
 extern int func_ov004_021daa48(void);
 void func_ov004_021dab1c(void) {
@@ -22,7 +22,7 @@ void func_ov004_021dab1c(void) {
         b->list[0].kind = 5;
         b->list[0].lang = ((State *)data_02104f4c)->kind;
         b->list[0].word.packed = ((State *)data_02104f4c)->value;
-        func_020aadf8(b->list[0].name.chars, data_02105989);
+        strcpy(b->list[0].name.chars, data_02105989);
         for (i = 1; i < 5; i++) {
             b->list[i].kind = 0;
         }

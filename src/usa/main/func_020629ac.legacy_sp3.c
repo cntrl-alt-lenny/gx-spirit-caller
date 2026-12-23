@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct {
     char *data;
     int cap;
@@ -18,13 +20,12 @@ extern int func_0206220c(obj_02062280_t *o, int a, int b);
 extern void func_020612c8(buf_0206133c_t *b, int off, int n);
 extern void func_02061364(buf_020613d8_t *b, signed char *src, int n);
 extern int func_020614bc(void *p);
-extern int func_020a734c(unsigned char *p0, unsigned char *p1, int count);
 extern unsigned char data_02101450[];
 
 int func_020629ac(obj_02062280_t *o, unsigned char *src, int len) {
     int total;
     char *start;
-    if (len < 2 || func_020a734c(src, data_02101450, 2) != 0) {
+    if (len < 2 || memcmp(src, data_02101450, 2) != 0) {
         if (func_0206220c(o, (int)src, len) == 0) { return 0; }
         return 1;
     }

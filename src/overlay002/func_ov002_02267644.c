@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 typedef struct {
     u32 id:13;
     u32 flag:1;
@@ -12,12 +12,11 @@ typedef struct {
     u32 tail[2];
 } Entry;
 typedef struct { unsigned char pad[0x30]; Entry entries[5]; unsigned char tail[0x7d4]; } Player;
-extern Player data_ov002_022cf16c[];
-extern struct { unsigned char pad[0xd28]; u32 index; } data_ov002_022d016c;
+
 extern int func_ov002_021b9ecc(int a, int b);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
 int func_ov002_02267644(u32 a) {
-    u32 i = data_ov002_022d016c.index;
+    u32 i = data_ov002_022cf16c.scanIndex;
     Player *p;
     int id;
     u32 offset;
@@ -25,7 +24,7 @@ int func_ov002_02267644(u32 a) {
     u32 base;
     if (i < 5) {
         stride = 0x868;
-        base = (u32)data_ov002_022cf16c;
+        base = (u32)&data_ov002_022cf16c.players[0];
         offset = stride * (a & 1);
         p = (Player *)(offset + base);
         do {
@@ -38,20 +37,13 @@ int func_ov002_02267644(u32 a) {
                 if (p->entries[i].active != 0) {
                     func_ov002_021e30b4(((u32)a << 31 & 0x80000000) | 0x04200000 | ((i << 16) & 0x1f0000) | (u16)id,
                         (u16)(p->entries[i].flag + (p->entries[i].value << 1)), 0);
-                    data_ov002_022d016c.index++;
+                    data_ov002_022cf16c.scanIndex++;
                     return 0;
                 }
                 break;
             }
-            i = ++data_ov002_022d016c.index;
+            i = ++data_ov002_022cf16c.scanIndex;
         } while (i < 5);
     }
     return 1;
 }
-
-
-
-
-
-
-

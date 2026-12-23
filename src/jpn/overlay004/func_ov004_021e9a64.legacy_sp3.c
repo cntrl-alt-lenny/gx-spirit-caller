@@ -9,9 +9,9 @@ extern unsigned char data_ov004_0229390c;
 
 void func_ov004_021e9a64(int dir) {
     if (dir == 1) {
-        data_ov004_0229390c = func_0208bca0(data_ov004_0229390c + 2, 3);
+        data_ov004_0229390c = FX_ModS32(data_ov004_0229390c + 2, 3);
     } else {
-        data_ov004_0229390c = func_0208bca0(data_ov004_0229390c + 1, 3);
+        data_ov004_0229390c = FX_ModS32(data_ov004_0229390c + 1, 3);
     }
     func_ov004_021f8988(8);
     func_ov004_021e39e4(data_ov004_02209230[data_ov004_0229390c][0],

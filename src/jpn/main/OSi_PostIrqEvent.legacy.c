@@ -1,7 +1,7 @@
 /* OSi_PostIrqEvent: pop one entry from the irq-event queue at slot `idx`.
  * Calls the registered callback (if any), sets the OS-tracked bit at
  * `0x027e3ff8` (DTCM kernel IRQ state), then either returns the
- * post-action flag (when non-zero) or hands off to func_020904f4(mask).
+ * post-action flag (when non-zero) or hands off to OS_DisableIrqMask(mask).
  *
  *     stmdb sp!, {r4, r5, lr}
  *     sub   sp, sp, #0x4
@@ -34,7 +34,7 @@
  *     ldmneia sp!, {r4, r5, lr}
  *     bxne  lr                       ; return flags[idx] if nonzero
  *     mov   r0, r5
- *     bl    func_020904f4            ; else hand off to dispatch
+ *     bl    OS_DisableIrqMask            ; else hand off to dispatch
  *     add   sp, sp, #0x4
  *     ldmfd sp!, {r4, r5, lr}
  *     bx    lr
@@ -83,7 +83,7 @@ extern unsigned char  data_021a6274[];      /* irq callback table, stride 12 */
 extern unsigned char  data_021a6278[];      /* irq post-action flag table */
 extern unsigned char  data_021a627c[];      /* irq callback-arg table */
 extern unsigned short data_021023c0[];      /* slot → bit-shift table */
-extern int            func_020904f4(int mask);
+extern int            OS_DisableIrqMask(int mask);
 
 int OSi_PostIrqEvent(int idx) {
     int off = idx * 12;
@@ -101,5 +101,5 @@ int OSi_PostIrqEvent(int idx) {
         int v = *(int *)&data_021a6278[off];
         if (v != 0) return v;
     }
-    return func_020904f4(mask);
+    return OS_DisableIrqMask(mask);
 }

@@ -1,10 +1,11 @@
+#include <nitro/os_format.h>
+
 extern char data_ov002_022cba64[];
 extern struct { char *name; int pad; } data_ov002_022ca2c8[];
 extern int func_02006bf0(void *, int, int);
 extern int func_0201d428(void *);
 extern void func_0201e564(void *);
 extern void Task_Invoke(int);
-extern void OS_SPrintf(char *, const char *, ...);
 
 typedef struct {
     int f0;

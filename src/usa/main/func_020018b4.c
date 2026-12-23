@@ -1,9 +1,10 @@
+#include <nitro/os_format.h>
+
 extern int data_02102c24[][2];
 extern char *data_020c3be8[];
 extern int data_020b45ec[][2];
 extern void func_02001b84(void);
 extern int func_02006bf0(char *buf, int a, int b);
-extern int OS_SPrintf(char *buf, const char *fmt, ...);
 
 void func_020018b4(int mask) {
     char buf[32];

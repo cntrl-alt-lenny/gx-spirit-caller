@@ -4,6 +4,8 @@
  * Never returns except on an unexpected NULL message.
  */
 
+#include <nitro/os_sync.h>
+
 typedef struct {
     void *f_0;
     int f_4;
@@ -21,19 +23,18 @@ typedef struct {
 } vtable_t;
 
 extern int data_021a512c;
-extern int func_020923d8(void *q, void **out, int flags);
-extern void func_020927e4(int a, int b);
+extern void DC_InvalidateRange(int a, int b);
 
 void func_02088538(void) {
     void *msg;
     for (;;) {
-        func_020923d8(&data_021a512c, &msg, 1);
+        OS_ReceiveMessage(&data_021a512c, &msg, 1);
         msg_t *m = msg;
         if (m == 0) {
             return;
         }
-        func_020927e4(m->f_c, m->f_4);
-        func_020927e4(m->f_10, m->f_4);
+        DC_InvalidateRange(m->f_c, m->f_4);
+        DC_InvalidateRange(m->f_10, m->f_4);
         vtable_t *vt = m->f_0;
         vt->f_34(m->f_c, m->f_10, m->f_4, vt->f_8, vt->f_38);
     }

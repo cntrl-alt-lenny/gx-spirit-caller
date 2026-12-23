@@ -5,7 +5,7 @@
         .text
         .extern data_02103fcc
         .extern data_02104acc
-        .extern data_ov000_021b1c4c
+        .extern gOv005_ScrollBar
         .extern data_ov006_021cbfd4
         .extern data_ov006_021cc358
         .extern data_ov006_021cc468
@@ -25,7 +25,7 @@
         .extern func_02034768
         .extern func_02036540
         .extern func_020371b8
-        .extern func_ov005_021aa3f0
+        .extern Ov005_UpdateScrollBar
         .extern func_ov006_021b6c1c
         .extern func_ov006_021b6e18
         .extern func_ov006_021b6e50
@@ -525,7 +525,7 @@ func_ov006_021ba264:
     beq .L_6ac
     mov r0, fp
     ldr r4, [r5, #0x8]
-    bl func_ov005_021aa3f0
+    bl Ov005_UpdateScrollBar
     ldr r0, [fp, #0x4]
     str r0, [r5, #0x8]
     ldr r0, [fp, #0x10]
@@ -1145,7 +1145,7 @@ func_ov006_021ba264:
     str r0, [r9, #0x48]
     b .L_1298
 _LIT0: .word data_02104acc
-_LIT1: .word data_ov000_021b1c4c
+_LIT1: .word gOv005_ScrollBar
 _LIT2: .word data_ov006_0225de1c
 _LIT3: .word data_ov006_0224f328
 _LIT4: .word data_ov006_0225df48

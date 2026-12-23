@@ -1,7 +1,7 @@
-/* func_020454bc: minimal pass-through thunk to func_0207ce40. */
+/* func_020454bc: minimal pass-through thunk to WCM_GetLinkLevel. */
 
-extern void func_0207ce40(void *p);
+extern void WCM_GetLinkLevel(void *p);
 
 void func_020454bc(void *p) {
-    func_0207ce40(p);
+    WCM_GetLinkLevel(p);
 }

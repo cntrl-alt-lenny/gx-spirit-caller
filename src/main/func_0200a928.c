@@ -1,6 +1,7 @@
+#include <nitro/mi.h>
+
 extern unsigned char data_02104f4c[];
 extern void func_0200a7a4(int *buf);
-extern void Copy32(void *src, void *dst, int size);
 
 int func_0200a928(void) {
     unsigned char *base = data_02104f4c;

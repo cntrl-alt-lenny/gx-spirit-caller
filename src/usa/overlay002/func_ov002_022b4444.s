@@ -7,7 +7,7 @@
         .extern data_ov002_022cd65c
         .extern data_ov002_022d008c
         .extern data_ov002_022d0e9c
-        .extern func_0207ef74
+        .extern NNS_G2dEntryOamManagerOam
         .extern func_020a9828
         .global func_ov002_022b4444
         .arm
@@ -61,7 +61,7 @@ func_ov002_022b4444:
     add r1, sp, #0x4
     mov r2, #0x1
     strh r6, [sp, #0x8]
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
 .L_c0:
     ldr r0, [sl, #0x54]
     cmp r0, #0x80
@@ -95,7 +95,7 @@ func_ov002_022b4444:
     mov r0, r5
     add r1, sp, #0xc
     mov r2, #0x1
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
     add r8, r8, #0x1
     cmp r8, #0x2
     blt .L_30
@@ -193,7 +193,7 @@ func_ov002_022b4444:
     mov r0, fp
     add r1, sp, #0xc
     mov r2, #0x1
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
     mov r1, r9
     smull r0, r9, r7, r1
     mov r0, r1, lsr #0x1f
@@ -226,7 +226,7 @@ func_ov002_022b4444:
     add r1, sp, #0xc
     mov r2, #0x1
     strh r3, [sp, #0x10]
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
     ldr r2, [sp, #0xc]
     ldr r1, _LIT5
     ldr r0, _LIT1
@@ -235,7 +235,7 @@ func_ov002_022b4444:
     str r2, [sp, #0xc]
     add r1, sp, #0xc
     mov r2, #0x1
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
     ldr r0, [sl, #0x1c]
     ldr r1, [sl, #0xc]
     cmp r0, #0x80

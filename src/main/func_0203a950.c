@@ -1,3 +1,6 @@
+#include <nitro/os_irq.h>
+#include <nnsys/fnd.h>
+
 typedef struct Obj02038c98 {
     char pad14[0x14]; int f14; char pad1e[6]; unsigned char f1e;
 } Obj02038c98;
@@ -14,12 +17,9 @@ typedef struct { void *head, *tail; unsigned short count, offset; } List;
 extern char data_0219c480[];
 extern List data_0219c494;
 /* IRQ primitive returns the saved CPSR mask in r0, as read by this caller. */
-extern int OS_DisableIrq(void);
-extern void OS_RestoreIrq(int unused0);
 extern void *func_0203a84c(int a0);
-extern void func_0207cff4(List *list, void *node);
 extern int func_02038c98(Obj02038c98 *obj, int flag);
-extern void func_02095e28(char *param0, int param1, int param2);
+extern void SND_SetWaveDataAddress(char *param0, int param1, int param2);
 
 void func_0203a950(Context *ctx)
 {
@@ -49,7 +49,7 @@ void func_0203a950(Context *ctx)
                     *(int *)((char *)entry->owner + 4) = 0;
                     entry->owner = 0;
                 }
-                func_0207cff4(&data_0219c494, entry);
+                NNS_FndRemoveListObject(&data_0219c494, entry);
                 func_02038c98((Obj02038c98 *)entry, 1);
                 *child = 0;
             }
@@ -63,9 +63,9 @@ void func_0203a950(Context *ctx)
                     *(int *)((char *)entry->owner + 4) = 0;
                     entry->owner = 0;
                 }
-                func_0207cff4(&data_0219c494, entry);
+                NNS_FndRemoveListObject(&data_0219c494, entry);
                 func_02038c98((Obj02038c98 *)entry, 1);
-                func_02095e28(parent + 0x20, i, 0);
+                SND_SetWaveDataAddress(parent + 0x20, i, 0);
                 *child = 0;
             }
             child++;
@@ -73,7 +73,7 @@ void func_0203a950(Context *ctx)
         }
         OS_RestoreIrq(saved);
     }
-    func_0207cff4(&data_0219c494, ctx->node);
+    NNS_FndRemoveListObject(&data_0219c494, ctx->node);
     func_02038c98((Obj02038c98 *)ctx->node, 1);
     ctx->node = 0;
 }

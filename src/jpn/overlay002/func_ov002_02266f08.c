@@ -1,37 +1,28 @@
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021babc8(int player, int idx, int arg);
 extern void func_ov002_021df53c(int player, int idx, int val);
 extern int func_ov002_021df848(int player, int val, int a, int b);
-
-extern char data_ov002_022d008c[];
-extern char data_ov002_022cf08c[];
-
-struct Slot {
-    unsigned int lo : 13;
-    unsigned int bit : 1;
-    unsigned int mid : 8;
-    unsigned int hi : 8;
-    unsigned int rest : 2;
-};
 
 int func_ov002_02266f08(int player)
 {
     unsigned int i;
 
-    i = *(int *)(data_ov002_022d008c + 0xd28);
+    i = data_ov002_022cf08c.scanIndex;
     if (i < 10) {
         do {
             int side = player ^ (i / 5);
             int idx = i % 5 + 5;
             if (func_ov002_021babc8(side, idx, 0x1406) != 0) {
-                struct Slot *s = (struct Slot *)(data_ov002_022cf08c + (side & 1) * 0x868 + 0x30 + idx * 20);
-                func_ov002_021df53c(side, idx, s->hi * 2 + s->bit);
+                Ov002CardWord *s = &data_ov002_022cf08c.players[side & 1].slots[idx].card;
+                func_ov002_021df53c(side, idx, s->index * 2 + s->player);
                 func_ov002_021df848(player, 500, player != side, 0x1406);
-                i = *(int *)(data_ov002_022d008c + 0xd28);
-                *(int *)(data_ov002_022d008c + 0xd28) = i + 1;
+                i = data_ov002_022cf08c.scanIndex;
+                data_ov002_022cf08c.scanIndex = i + 1;
                 return 0;
             }
-            i = *(int *)(data_ov002_022d008c + 0xd28) + 1;
-            *(int *)(data_ov002_022d008c + 0xd28) = i;
+            i = data_ov002_022cf08c.scanIndex + 1;
+            data_ov002_022cf08c.scanIndex = i;
         } while (i < 10);
     }
     return 1;

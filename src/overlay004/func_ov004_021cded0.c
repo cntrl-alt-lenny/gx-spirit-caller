@@ -1,4 +1,7 @@
 #include "game/ov004_core.h"
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <runtime/stdio.h>
 
 typedef struct {
     u32 resource, unk4, unk8, unkc;
@@ -50,9 +53,6 @@ extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
 extern char *func_0202c0c0(int id);
 extern int func_02034844(void);
-extern int OS_SPrintf(char *, char *, ...);
-extern void func_02094550(void *, int, int);
-extern int func_020a978c(char *, char *, ...);
 extern void func_ov004_021cdd38(int, char *);
 
 void func_ov004_021cded0(int player) {
@@ -66,7 +66,7 @@ void func_ov004_021cded0(int player) {
     int w;
     if (player == 0) {
         func_02001bc8(pal, 0x7fff, 0x1ce7);
-        func_02094550(pal, 0x05000300, 0x20);
+        MIi_CpuCopyFast(pal, 0x05000300, 0x20);
     }
     if (c->panelTimer[player] > 0) return;
     if (player == 0) {
@@ -80,11 +80,11 @@ void func_ov004_021cded0(int player) {
     if (c->unk40 != 0 && c->screen == 1) {
         if (player != 0) r5 = data_021040ac.f_ba4;
         else r5 = data_0210594c.f58;
-        func_020a978c(name, data_ov004_02209d08, func_0202c0c0(0x6c7), r5);
+        sprintf(name, data_ov004_02209d08, func_0202c0c0(0x6c7), r5);
     } else {
         if (player != 0) r5 = data_021040ac.f_ba4;
         else r5 = data_0210594c.f52;
-        func_020a978c(name, data_ov004_02209d08, func_0202c0c0(0x6c6), r5);
+        sprintf(name, data_ov004_02209d08, func_0202c0c0(0x6c6), r5);
     }
     func_ov004_021cdd38(player + 2, name);
     if (data_ov004_0220b500.unk44 != 0) {

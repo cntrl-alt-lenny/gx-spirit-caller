@@ -30,7 +30,7 @@ typedef struct {
     unsigned short b;
 } Out;
 
-extern int func_02096fb4(Req *req, Out *out, int size);
+extern int FSi_ReadTable(Req *req, Out *out, int size);
 
 int func_02096e70(Self *self) {
     Ctx *ctx = self->ctx;
@@ -40,7 +40,7 @@ int func_02096e70(Self *self) {
     int result;
     req.ctx = ctx;
     req.addr = ctx->base + src->idx * 8;
-    result = func_02096fb4(&req, &out, 8);
+    result = FSi_ReadTable(&req, &out, 8);
     if (result == 0) {
         self->dst = *src;
         if (src->cnt == 0 && src->f8 == 0) {

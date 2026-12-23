@@ -1,3 +1,6 @@
+/* Derived from the RSA Data Security, Inc. MD5 Message-Digest Algorithm (md5c.c in RFC 1321).
+ * Copyright (C) 1991-2, RSA Data Security, Inc. Created 1991. All rights reserved.
+ * The full notice and licence are in THIRD-PARTY.md. */
 #pragma thumb on
 #include "ov004_warp.h"
 /* Adds data to an MD5 digest. */

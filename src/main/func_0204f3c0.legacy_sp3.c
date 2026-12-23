@@ -4,18 +4,17 @@
  * per-store re-fetch — ground truth: func_020498f0.c). mode==2 sets one
  * field from another context's byte and dispatches func_020498dc(1 or
  * 0xa) depending on two more context byte checks. Non-2 modes zero a
- * second common block plus a handful of Fill32/func_0209448c/
- * func_020945f4 bulk-zero calls. mode==1 (checked after that second
+ * second common block plus a handful of Fill32/MIi_CpuClear16/
+ * MI_CpuFill8 bulk-zero calls. mode==1 (checked after that second
  * block) dispatches func_020498dc(3 or 4) or returns bare depending on
  * a context byte; any other mode zeroes a final block and returns.
  */
 
+#include <nitro/mi.h>
+
 extern void *func_020498f0(void);
 extern void func_020498dc(int mode);
 extern int func_020459f0(int a);
-extern void Fill32(int val, void *dest, unsigned int size);
-extern void func_0209448c(int val, void *dest, unsigned int size);
-extern void func_020945f4(void *p, int b, int c);
 
 void func_0204f3c0(int mode) {
     *(char *)((char *)func_020498f0() + 0xc) = 0;
@@ -94,12 +93,12 @@ void func_0204f3c0(int mode) {
     *(int *)((char *)func_020498f0() + 0x208) = 0;
     *(int *)((char *)func_020498f0() + 0x2f0) = 0;
     Fill32(0, (char *)func_020498f0() + 0x24, 0x80);
-    func_0209448c(0, (char *)func_020498f0() + 0xa4, 0x40);
+    MIi_CpuClear16(0, (char *)func_020498f0() + 0xa4, 0x40);
     Fill32(0, (char *)func_020498f0() + 0xf4, 0x80);
     Fill32(0, (char *)func_020498f0() + 0x194, 0xc);
     Fill32(0, (char *)func_020498f0() + 0x210, 0x80);
-    func_0209448c(0, (char *)func_020498f0() + 0x290, 0x40);
-    func_020945f4((char *)func_020498f0() + 0x2d0, 0, 0x20);
+    MIi_CpuClear16(0, (char *)func_020498f0() + 0x290, 0x40);
+    MI_CpuFill8((char *)func_020498f0() + 0x2d0, 0, 0x20);
     Fill32(0, (char *)func_020498f0() + 0x348, 0x84);
 
     if (mode == 1) {

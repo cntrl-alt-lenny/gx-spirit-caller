@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short a:1;
     unsigned short b:5;
@@ -17,8 +19,7 @@ typedef struct {
     char pad[0x10];
     unsigned int bits[4];
 } state_t;
-typedef struct { unsigned int card:13; unsigned int rest:19; } card_t;
-extern char data_ov002_022cf16c[];
+
 extern int func_ov002_021c988c(int side, int kind, int index);
 extern void func_ov002_0229d184(obj_t *p, int arg1, bits_t *arg2);
 void func_ov002_0229d890(state_t *s, int index, int clear) {
@@ -40,7 +41,7 @@ void func_ov002_0229d890(state_t *s, int index, int clear) {
 
         if (index + i >= s->count) p->f_0 = 0;
         else {
-            card = ((card_t *)(data_ov002_022cf16c + (s->side & 1) * 0x868 + (index + i) * 4 + 0x120))->card;
+            card = data_ov002_022cf16c.players[s->side & 1].hand[index + i].id;
             n = index + i;
             active = func_ov002_021c988c(s->side, 11, n) || ((s->bits[(unsigned int)n >> 5] >> (n & 31)) & 1);
             flags.a = (unsigned short)s->side;
@@ -53,13 +54,3 @@ void func_ov002_0229d890(state_t *s, int index, int clear) {
     }
     s->base = index;
 }
-
-
-
-
-
-
-
-
-
-

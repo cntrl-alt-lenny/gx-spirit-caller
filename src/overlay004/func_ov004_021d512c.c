@@ -1,4 +1,5 @@
 #include "game/ov004_core.h"
+#include <nitro/mi.h>
 
 typedef struct { unsigned char f_0, f_1, f_2, f_3; int f_4, f_8, f_c, f_10; } obj_02033c2c_t;
 struct Arg { unsigned char field_0; signed char field_1, field_2; char _pad3; int field_4, field_8; };
@@ -7,7 +8,6 @@ extern void *func_0203268c(void);
 extern void func_02033c2c(obj_02033c2c_t *p, int b, int c, int flag, int e, int f);
 extern void func_02033c74(struct Arg *arg0, int arg1, int arg2, int arg3);
 extern void func_02033d28(unsigned char *p);
-extern void func_020945f4(void *p, int value, unsigned int size);
 void func_ov004_021d512c(void *selfv) {
     char *self = selfv;
     int changed = 0;
@@ -19,7 +19,7 @@ void func_ov004_021d512c(void *selfv) {
         flag = 1;
     } else { flag = 0; }
     if (flag) {
-        func_020945f4(self + 0x358, 0, 0xf0);
+        MI_CpuFill8(self + 0x358, 0, 0xf0);
         func_02033c2c((obj_02033c2c_t *)(self + 0x344), 8, 0x1e, 0, (int)(self + 0x358), (int)(self + 0x448));
         self[0x261] = 0;
         self[0x260] = 0;

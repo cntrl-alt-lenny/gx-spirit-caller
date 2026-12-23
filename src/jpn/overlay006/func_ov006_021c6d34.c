@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 extern char data_02103fcc[];
 extern char data_ov006_021ce07c[];
 extern char data_ov006_021ce090[];
@@ -7,7 +9,6 @@ extern int  func_ov006_021c70d4(void *p, int a);
 extern int  func_ov006_021c71bc(void *p);
 extern int  func_0202160c(int a, int b, int c);
 extern void func_0202165c(int a, int b, int c);
-extern void func_020a9698(void *dst, void *fmt, int val);
 
 int func_ov006_021c6d34(int *self, int arg1, int arg2) {
     char *s = (char *)self;
@@ -44,7 +45,7 @@ int func_ov006_021c6d34(int *self, int arg1, int arg2) {
             void *chosen = (*(int *)(data_02103fcc + 0x34) == 0)
                 ? (void *)data_ov006_021ce07c
                 : (void *)data_ov006_021ce090;
-            func_020a9698(s + 0x58, chosen, *(int *)(s + 0x38));
+            sprintf(s + 0x58, chosen, *(int *)(s + 0x38));
         }
     }
 

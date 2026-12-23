@@ -1,6 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/ov002_duel.h"
+
 struct Ov002Self {
  u16 f0; u16 b0:1; u16 rest2:15;
  u16 pad4:2; u16 blocked:1; u16 rest4:13;
@@ -9,13 +8,10 @@ struct Ov002Self {
 };
 struct Self; struct Node; struct node; struct Record;
 struct Slot { u16 side:1; u16 kind:4; u16 number:9; u16 state:2; };
-struct Row { u32 id:13; u32 bit:1; u32 pad:8; u32 value:8; u32 rest:2; u16 pad4, face, active; char tail[10]; };
-struct Side { char pad[0x30]; struct Row rows[5]; char tail[2004]; };
 struct Ent { u32 number:9; u32 side:1; u32 slot:4; u32 face:1; u32 active:1; u32 flag:1; u32 flag2:1; u32 rest:14; };
 struct Global { char pad[0x5a8]; int state; int count; int value; };
 extern struct Global data_ov002_022ce288;
-extern struct Side data_ov002_022cf16c[];
-extern char data_ov002_022cf1a2[], data_ov002_022cf1a4[];
+
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021af9d0(int player, int phase, int card, int arg);
 extern int *func_ov002_021afb74(void);
@@ -42,7 +38,7 @@ extern void func_ov002_0226b054(int arg0);
 extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, u32 e);
 int func_ov002_02218fa8(struct Ov002Self *self, int arg1) {
  struct Ent entry;
- int packed, count, idx, off, rowoff;
+ int packed, count, idx;
  int i, j, event;
  if (self->blocked) return 0;
  switch (data_ov002_022ce288.state) {
@@ -62,11 +58,9 @@ int func_ov002_02218fa8(struct Ov002Self *self, int arg1) {
   func_ov002_021af9d0(self->b0, 8, self->f0, 0); return 124;
  case 124:
   idx = self->arr8[0];
-  off = (self->b0 & 1)*0x868;
-  rowoff = idx*20;
-  data_ov002_022ce288.value = *(u16 *)(data_ov002_022cf1a4+off+rowoff)+(*(u16 *)(data_ov002_022cf1a2+off+rowoff)<<1);
+  data_ov002_022ce288.value = data_ov002_022cf16c.players[self->b0 & 1].slots[idx].active+(data_ov002_022cf16c.players[self->b0 & 1].slots[idx].value<<1);
   if (func_ov002_021bb068(0x135d)) {
-   if (*(u16 *)(data_ov002_022cf1a2+(self->b0 & 1)*0x868+self->arr8[0]*20) == 0)
+   if (data_ov002_022cf16c.players[self->b0 & 1].slots[self->arr8[0]].value == 0)
     func_ov002_021d6808(self, self->b0, self->arr8[0], 0, 0);
   } else func_ov002_021d6c98(self, self->b0, self->arr8[0]);
   data_ov002_022ce288.count = 0; return 123;
@@ -93,9 +87,9 @@ int func_ov002_02218fa8(struct Ov002Self *self, int arg1) {
    idx = self->arr8[j];
    entry.side = self->b0;
    entry.slot = idx;
-   entry.active = data_ov002_022cf16c[self->b0 & 1].rows[idx].active;
-   entry.face = data_ov002_022cf16c[self->b0 & 1].rows[idx].face;
-   entry.number = data_ov002_022cf16c[self->b0 & 1].rows[idx].value*2+data_ov002_022cf16c[self->b0 & 1].rows[idx].bit;
+   entry.active = data_ov002_022cf16c.players[self->b0 & 1].slots[idx].active;
+   entry.face = data_ov002_022cf16c.players[self->b0 & 1].slots[idx].value;
+   entry.number = data_ov002_022cf16c.players[self->b0 & 1].slots[idx].card.index*2+data_ov002_022cf16c.players[self->b0 & 1].slots[idx].card.player;
    entry.flag = 0; entry.flag2 = 0;
    if (entry.number == self->saved) {
     if (data_ov002_022ce288.value != entry.active+(entry.face<<1)) {
@@ -114,4 +108,3 @@ int func_ov002_02218fa8(struct Ov002Self *self, int arg1) {
  default: return 0;
  }
 }
-

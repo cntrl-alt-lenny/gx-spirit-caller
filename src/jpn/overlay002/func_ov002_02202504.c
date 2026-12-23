@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct Self {
     char pad[0x14];
     unsigned int low : 9;
@@ -5,21 +7,15 @@ struct Self {
     unsigned int slot : 4;
     unsigned int rest : 18;
 };
-struct Entry { unsigned int id : 13; unsigned int rest : 19; char pad[16]; };
-struct Player { char pad[48]; struct Entry cards[5]; char tail[2004]; };
-struct Stat { unsigned short v; char pad[18]; };
-struct PlayerStat { struct Stat s[5]; char tail[0x868 - 100]; };
 
-extern struct Player data_ov002_022cf08c[];
-extern struct PlayerStat data_ov002_022cf0c4[];
 extern int func_ov002_021c8390(int a, int b);
 
 int func_ov002_02202504(struct Self *self) {
     int player = self->player;
     int slot = self->slot;
-    if (data_ov002_022cf08c[player & 1].cards[slot].id == 0)
+    if (data_ov002_022cf08c.players[player & 1].slots[slot].card.id == 0)
         return 0;
-    if (data_ov002_022cf0c4[player & 1].s[slot].v == 0)
+    if (data_ov002_022cf08c.players[player & 1].slots[slot].active == 0)
         return 0;
     return func_ov002_021c8390(player, slot) <= 0x578;
 }

@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef struct {
     char pad0[8];
     void *ptrs[24];
@@ -14,7 +16,6 @@ typedef struct {
     Q q;
 } Obj;
 
-extern void NNS_G2dTickCellAnimation(void *v, int x);
 extern int func_0201e790(void *v);
 extern void func_0201e7ac(void *v, int x);
 extern void func_0201e798(void *v, int x);

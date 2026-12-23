@@ -4,132 +4,132 @@
     .data       start:0x021abdc0 end:0x021acda0 kind:data align:32
     .bss        start:0x021acda0 end:0x0222d000 kind:bss align:32
 
-src/jpn/overlay021/func_ov021_021aa3c0.c:
+src/jpn/overlay021/Ov021_RunCreditsScene.c:
     complete
     .text start:0x021aa3c0 end:0x021aa434
 
-src/jpn/overlay021/Audio_Init.c:
+src/jpn/overlay021/Ov021_LoadTexts.c:
     complete
     .text start:0x021aa434 end:0x021aa4c0
 
-src/jpn/overlay021/func_ov021_021aa4c0.c:
+src/jpn/overlay021/Ov021_FreeTexts.c:
     complete
     .text start:0x021aa4c0 end:0x021aa4ec
 
-src/jpn/overlay021/func_ov021_021aa4ec.c:
+src/jpn/overlay021/Ov021_InitScreens.c:
     complete
     .text start:0x021aa4ec end:0x021aa6f8
-src/jpn/overlay021/func_ov021_021aa6f8.c:
+src/jpn/overlay021/Ov021_CloseScreens.c:
     complete
     .text start:0x021aa6f8 end:0x021aa740
 
-src/jpn/overlay021/func_ov021_021aa740.c:
+src/jpn/overlay021/Ov021_UpdateScripts.c:
     complete
     .text start:0x021aa740 end:0x021aa768
 
-src/jpn/overlay021/func_ov021_021aa768.c:
+src/jpn/overlay021/Ov021_DrawScripts.c:
     complete
     .text start:0x021aa768 end:0x021aa7b8
 
-src/jpn/overlay021/func_ov021_021aa7b8.c:
+src/jpn/overlay021/Ov021_StartCredits.c:
     complete
     .text start:0x021aa7b8 end:0x021aa7f4
 
-src/jpn/overlay021/func_ov021_021aa7f4.c:
+src/jpn/overlay021/Ov021_FinishCredits.c:
     complete
     .text start:0x021aa7f4 end:0x021aa828
 
-src/jpn/overlay021/Scene_Update.c:
+src/jpn/overlay021/Ov021_RunCredits.c:
     complete
     .text start:0x021aa828 end:0x021aa8d4
 
 src/jpn/overlay021/ov021_stubs_aa9b4.c:
     complete
     .text start:0x021aa8d4 end:0x021aa8dc
-src/jpn/overlay021/func_ov021_021aa8dc.c:
+src/jpn/overlay021/Ov021_InitStaffRoll.c:
     complete
     .text start:0x021aa8dc end:0x021aa91c
 
-src/jpn/overlay021/func_ov021_021aa91c.c:
+src/jpn/overlay021/Ov021_EndStaffRoll.c:
     complete
     .text start:0x021aa91c end:0x021aa960
 
-src/jpn/overlay021/func_ov021_021aa960.c:
+src/jpn/overlay021/Ov021_UpdateStaffRoll.c:
     complete
     .text start:0x021aa960 end:0x021aa9f4
 
 src/jpn/overlay021/ov021_021aa9f4.c:
     complete
     .text start:0x021aa9f4 end:0x021aa9fc
-src/jpn/overlay021/func_ov021_021aa9fc.c:
+src/jpn/overlay021/Ov021_OpenStaffRoll.c:
     complete
     .text start:0x021aa9fc end:0x021aaa9c
 
-src/jpn/overlay021/func_ov021_021aaa9c.c:
+src/jpn/overlay021/Ov021_ScrollStaffRoll.c:
     complete
     .text start:0x021aaa9c end:0x021aac7c
-src/jpn/overlay021/func_ov021_021aac7c.c:
+src/jpn/overlay021/Ov021_ShowStaffRoll.c:
     complete
     .text start:0x021aac7c end:0x021aacdc
-src/jpn/overlay021/func_ov021_021aacdc.c:
+src/jpn/overlay021/Ov021_InitStaffRollLayer.c:
     complete
     .text start:0x021aacdc end:0x021aad88
 
-src/jpn/overlay021/func_ov021_021aad88.c:
+src/jpn/overlay021/Ov021_DrawStaffRollLine.c:
     complete
     .text start:0x021aad88 end:0x021aae74
 
 src/jpn/overlay021/ov021_stubs_aaf54.c:
     complete
     .text start:0x021aae74 end:0x021aae7c
-src/jpn/overlay021/func_ov021_021aae7c.c:
+src/jpn/overlay021/Ov021_InitPairGame.c:
     complete
     .text start:0x021aae7c end:0x021aaf7c
-src/jpn/overlay021/func_ov021_021aaf7c.c:
+src/jpn/overlay021/Ov021_EndPairGame.c:
     complete
     .text start:0x021aaf7c end:0x021aafb0
 
-src/jpn/overlay021/func_ov021_021aafb0.c:
+src/jpn/overlay021/Ov021_UpdatePairGame.c:
     complete
     .text start:0x021aafb0 end:0x021ab068
 
 src/jpn/overlay021/ov021_021ab068.c:
     complete
     .text start:0x021ab068 end:0x021ab070
-src/jpn/overlay021/func_ov021_021ab070.c:
+src/jpn/overlay021/Ov021_DealCards.c:
     complete
     .text start:0x021ab070 end:0x021ab31c
-src/jpn/overlay021/func_ov021_021ab31c.c:
+src/jpn/overlay021/Ov021_ChooseCard.c:
     complete
     .text start:0x021ab31c end:0x021ab5e0
-src/jpn/overlay021/func_ov021_021ab5e0.c:
+src/jpn/overlay021/Ov021_CompareCards.c:
     complete
     .text start:0x021ab5e0 end:0x021ab8f0
 
-src/jpn/overlay021/func_ov021_021ab8f0.c:
+src/jpn/overlay021/Ov021_TurnCard.c:
     complete
     .text start:0x021ab8f0 end:0x021ab938
-src/jpn/overlay021/func_ov021_021ab938.c:
+src/jpn/overlay021/Ov021_PickCards.c:
     complete
     .text start:0x021ab938 end:0x021ab9c0
-src/jpn/overlay021/func_ov021_021ab9c0.c:
+src/jpn/overlay021/Ov021_ShuffleCards.c:
     complete
     .text start:0x021ab9c0 end:0x021aba60
-src/jpn/overlay021/func_ov021_021aba60.c:
+src/jpn/overlay021/Ov021_GetRandom.c:
     complete
     .text start:0x021aba60 end:0x021aba8c
-src/jpn/overlay021/func_ov021_021aba8c.c:
+src/jpn/overlay021/Ov021_ShowPairGame.c:
     complete
     .text start:0x021aba8c end:0x021abae8
-src/jpn/overlay021/func_ov021_021abae8.c:
+src/jpn/overlay021/Ov021_InitPairGameLayer.c:
     complete
     .text start:0x021abae8 end:0x021abbcc
 
-src/jpn/overlay021/func_ov021_021abbcc.c:
+src/jpn/overlay021/Ov021_DrawCardName.c:
     complete
     .text start:0x021abbcc end:0x021abc98
 
-src/jpn/overlay021/func_ov021_021abc98.c:
+src/jpn/overlay021/Ov021_DrawScore.c:
     complete
     .text start:0x021abc98 end:0x021abd50
 
@@ -137,11 +137,11 @@ src/jpn/overlay021/data/data_ov021_021aca40.s:
     complete
     .data start:0x021aca40 end:0x021acd3c
 
-src/jpn/overlay021/data_ov021_021acda0.c:
+src/jpn/overlay021/gOv021_Credits.c:
     complete
     .bss start:0x021acda0 end:0x021acdac
 
-src/jpn/overlay021/data_ov021_021acdac.c:
+src/jpn/overlay021/gOv021_GameText.c:
     complete
     .bss start:0x021acdac end:0x021acde8
 
@@ -149,7 +149,7 @@ src/jpn/overlay021/data_ov021_021ad6f4.c:
     complete
     .bss start:0x021ad6f4 end:0x021ad7fc
 
-src/jpn/overlay021/data_ov021_0222ce64.c:
+src/jpn/overlay021/gOv021_PairGame.c:
     complete
     .bss start:0x0222ce64 end:0x0222d000
 
@@ -160,3 +160,11 @@ src/jpn/overlay021/bss/data_ov021_bss.s:
 src/jpn/overlay021/bss/data_ov021_bss_021ad7fc.s:
     complete
     .bss start:0x021ad7fc end:0x0222ce64
+
+src/jpn/overlay021/sinit_ov021_021abd50.c:
+    complete
+    .init start:0x021abd50 end:0x021abd7c
+
+src/jpn/overlay021/sinit_ov021_021abd7c.c:
+    complete
+    .init start:0x021abd7c end:0x021abda8

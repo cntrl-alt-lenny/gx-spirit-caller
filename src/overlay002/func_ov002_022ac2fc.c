@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { int f0,f4,f8,fc,f10,f14,f18,f1c; } Obj0229f088;
 typedef struct { char pad[4]; int f4; char pad8[0x2c]; int f34; } ObjA16;
 struct State {
@@ -12,7 +14,6 @@ struct State {
     int f234,f238,f23c,f240;
 };
 extern char *func_0202b7cc(int idx);
-extern int func_020a978c(char *, const char *, ...);
 extern int func_ov002_021afaf0(void);
 extern int func_ov002_021afbc4(void);
 extern void func_ov002_0229f088(Obj0229f088 *obj,int a,int b,int idx,int c,int d);
@@ -36,11 +37,11 @@ void func_ov002_022ac2fc(struct State *self,int kind) {
         text=func_0202b7cc(0x24e);
     } else if (kind >= 8 && kind <= 0x26) {
         fmt=func_0202b7cc(0x250);
-        func_020a978c(buf,fmt,func_ov002_021afaf0());
+        sprintf(buf,fmt,func_ov002_021afaf0());
         text=buf;
     } else if (kind >= 0x29 && kind <= 0x47) {
         fmt=func_0202b7cc(0x251);
-        func_020a978c(buf,fmt,func_ov002_021afaf0());
+        sprintf(buf,fmt,func_ov002_021afaf0());
         text=buf;
     } else if (kind == 0x48) {
         text=func_0202b7cc(0x252);

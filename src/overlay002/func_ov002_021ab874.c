@@ -1,11 +1,11 @@
+#include "game/ov002_duel.h"
+
 struct Pair { int side, slot; };
 struct Event { int side, slot; int unused[2]; int id; char tail[36]; };
 struct Action { int active; struct Pair from, to; };
 struct State { char pad[44]; struct Event events[2]; struct Action actions[2]; };
-struct Entry { char pad[16]; unsigned flags; };
-struct Player { char pad[48]; struct Entry entries[5]; char tail[2004]; };
 extern struct State data_ov002_022cd3f4;
-extern struct Player data_ov002_022cf16c[];
+
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
 void func_ov002_021ab874(struct Pair *a, struct Pair *b, int c) {
  int which = data_ov002_022cd3f4.actions[0].active != 0;
@@ -26,7 +26,7 @@ void func_ov002_021ab874(struct Pair *a, struct Pair *b, int c) {
    switch (data_ov002_022cd3f4.events[i].id) {
    case 0x14a4:
    case 0x1639:
-   if (!((data_ov002_022cf16c[data_ov002_022cd3f4.events[i].side & 1].entries[data_ov002_022cd3f4.events[i].slot].flags >> 6)&1)) {
+   if (!((data_ov002_022cf16c.players[data_ov002_022cd3f4.events[i].side & 1].slots[data_ov002_022cd3f4.events[i].slot].flags >> 6)&1)) {
    done=1;
    if (a->side != data_ov002_022cd3f4.events[i].side) data_ov002_022cd3f4.actions[which].to.slot=a->slot;
    else data_ov002_022cd3f4.actions[which].to.slot=5;

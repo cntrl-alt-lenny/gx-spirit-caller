@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int index; u16 first,last,previous,other,pad0c,saved; int pad10,active; } State;
@@ -42,8 +44,6 @@ extern void func_ov002_022b4f94(void *p);
 extern void func_ov002_022b52fc(u32 *obj);
 extern void func_ov002_022b7f88(void *p);
 extern void func_ov002_022bda74(void *p);
-extern void func_0207ecac(State *p);
-extern void func_0207eb80(State *s);
 extern int func_02037ae4(void);
 int func_ov002_0229a87c(void) {
     int result, i;
@@ -84,10 +84,10 @@ int func_ov002_0229a87c(void) {
     func_ov002_022bda74(data_ov002_022d281c);
     func_02021104();
     func_0200e9a8();
-    func_0207ecac(&data_ov002_022d0e9c);
-    func_0207ecac(&data_ov002_022d0eb8);
-    func_0207eb80(&data_ov002_022d0e9c);
-    func_0207eb80(&data_ov002_022d0eb8);
+    NNS_G2dApplyOamManagerToHW(&data_ov002_022d0e9c);
+    NNS_G2dApplyOamManagerToHW(&data_ov002_022d0eb8);
+    NNS_G2dResetOamManagerBuffer(&data_ov002_022d0e9c);
+    NNS_G2dResetOamManagerBuffer(&data_ov002_022d0eb8);
     *(volatile u32 *)0x04000540=(data_020c3d68 << 1) | data_02103cc0;
     if(result) return func_02037ae4() < 42;
     return 0;

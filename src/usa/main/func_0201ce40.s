@@ -12,8 +12,8 @@
         .extern func_0201c948
         .extern func_0201cf4c
         .extern func_02020b24
-        .extern func_02092660
-        .extern func_020926d0
+        .extern OS_UnlockMutex
+        .extern OS_LockMutex
         .extern func_02094688
         .global func_0201ce40
         .arm
@@ -47,7 +47,7 @@ func_0201ce40:
     ldr r2, _LIT5
     bl func_02020b24
     ldr r0, _LIT6
-    bl func_020926d0
+    bl OS_LockMutex
     ldr r1, _LIT0
     ldr r0, _LIT6
     ldr r2, [r1, #0x4]
@@ -57,7 +57,7 @@ func_0201ce40:
     ldr r2, [r1, #0x10]
     sub r2, r2, #0x1
     str r2, [r1, #0x10]
-    bl func_02092660
+    bl OS_UnlockMutex
     ldmia sp!, {r3, pc}
 _LIT0: .word data_0218fddc
 _LIT1: .word data_020c5cd0

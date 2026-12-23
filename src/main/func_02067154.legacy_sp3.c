@@ -4,8 +4,8 @@ typedef struct {
 } T_02067154;
 
 extern int func_02054c0c(int a0);
-extern T_02067154 *func_0206ebe8(int a0);
-extern int func_020aaf40(void *p, int x);
+extern T_02067154 *SOC_GetHostByName(int a0);
+extern int strcmp(void *p, int x);
 extern char data_02101784[];
 
 int func_02067154(int arg0, int b, void *cptr, int *d) {
@@ -22,8 +22,8 @@ int func_02067154(int arg0, int b, void *cptr, int *d) {
         *(int *)(c + 4) = 0;
     }
 
-    if (*(int *)(c + 4) == -1 && func_020aaf40((void *)arg0, (int)data_02101784) != 0) {
-        p = func_0206ebe8(arg0);
+    if (*(int *)(c + 4) == -1 && strcmp((void *)arg0, (int)data_02101784) != 0) {
+        p = SOC_GetHostByName(arg0);
         if (p == 0) {
             return 0;
         }

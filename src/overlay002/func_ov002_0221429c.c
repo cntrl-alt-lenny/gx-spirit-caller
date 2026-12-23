@@ -1,3 +1,4 @@
+#include "game/ov002_duel.h"
 #include "ov002_core.h"
 
 struct Self0221429c {
@@ -10,12 +11,6 @@ struct Self0221429c {
     u16 skip : 1;
 };
 
-struct Slot0221429c {
-    u32 id : 13;
-    u32 _rest : 19;
-    char _pad[0x10];
-};
-
 extern int func_ov002_021c8470(int player, int idx);
 extern int func_ov002_021de408(void *self, int mask);
 extern int func_ov002_021df818(void *self, int player, int n);
@@ -24,7 +19,7 @@ extern void func_ov002_021e2d94(int player, int idx, int a, int b);
 int func_ov002_0221429c(struct Self0221429c *self) {
     int i;
     int sum;
-    struct Slot0221429c *slot;
+    Ov002Slot *slot;
 
     if (self->skip) {
         return 0;
@@ -32,8 +27,8 @@ int func_ov002_0221429c(struct Self0221429c *self) {
     if (self->kind == 2) {
         sum = 0;
         for (i = 0; i < 5; i++) {
-            slot = (struct Slot0221429c *)(data_ov002_022cf16c + (self->player & 1) * 0x868 + 0x30);
-            if (slot[i].id != 0) {
+            slot = data_ov002_022cf16c.players[self->player & 1].slots;
+            if (slot[i].card.id != 0) {
                 sum += func_ov002_021c8470(self->player, i);
             }
         }

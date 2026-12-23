@@ -1,24 +1,17 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_core.h"
 
-typedef struct { u16 pair:16; u16 kind:4; u16 mode:4; u16 rest:8; u16 unused; u16 next; } Node;
-typedef struct { u32 id:13; u32 rest:19; int words[4]; } Entry;
-typedef struct { char pad[0x30]; Entry cards[11]; char tail[0x75c]; } Player;
-extern Player data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
-extern char data_ov002_022cf1a6[];
-extern char data_ov002_022cf1ac[];
-extern Node data_ov002_022d0650[];
 extern unsigned int func_0202b8c0(int id);
 extern int func_ov002_021b9ecc(int player, int idx);
 extern int func_ov002_021baca8(int a0, int a1, int a2);
 extern u32 func_ov002_021c3e40(Ov002CardStats *card, int side, int index, int other, int slot);
 extern u32 func_ov002_021c4158(Ov002CardStats *ctx, int player, int slot, int other, int target);
 int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int index) {
-    int n = *(u16 *)(data_ov002_022cf1a6 + (side & 1)*0x868 + slot*20);
+    int n = data_ov002_022cf16c.players[side & 1].slots[slot].chain;
     while (n) {
-        Node *p = &data_ov002_022d0650[n];
+        Ov002Node *p = &data_ov002_022cf16c.nodes[n];
         int b;
-        int pair = p->pair;
+        int pair = (p->pair & 0xffff);
         int a = (u8)pair;
         b = (u8)((u16)pair >> 8);
         n = p->next;
@@ -31,17 +24,17 @@ int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int 
                 switch (func_ov002_021b9ecc(a,b)) {
                 case 0x1280: case 0x128a: case 0x1743: return 4;
                 case 0xff9: return 5;
-                case 0x1a7c: if(p->mode) return 5; break;
+                case 0x1a7c: if(p->unk2) return 5; break;
                 }
-                if (func_0202b8c0(data_ov002_022cf16c[a & 1].cards[b].id) == 4) return 2;
+                if (func_0202b8c0(data_ov002_022cf16c.players[a & 1].slots[b].card.id) == 4) return 2;
                 else return 6;
             }
             break;
         }
     }
-    if (slot < 5 && *(u16 *)(data_ov002_022cf1a4 + (side & 1)*0x868 + slot*20)) {
-        u32 f = *(u32 *)(data_ov002_022cf1ac + (other & 1)*0x868 + index*20);
-        u32 h = *(u16 *)(data_ov002_022cf1a4 + (other & 1)*0x868 + index*20);
+    if (slot < 5 && data_ov002_022cf16c.players[side & 1].slots[slot].active) {
+        u32 f = data_ov002_022cf16c.players[other & 1].slots[index].flags;
+        u32 h = data_ov002_022cf16c.players[other & 1].slots[index].active;
         if ((h & ~((f >> 6)&1)) & ~(((f >> 1) | (f >> 2)) & 1)) {
             if (index == 10) {
                 if (func_ov002_021c3e40(ctx,other,index,side,slot)) return 3;

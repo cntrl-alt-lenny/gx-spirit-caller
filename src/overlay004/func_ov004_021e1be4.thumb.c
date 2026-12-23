@@ -12,7 +12,7 @@ int func_ov004_021e1be4(WarpPacket *packet, int type, WarpMessage *message, int 
         func_ov004_021e0da8(packet->message, (u8 *)message, size, key, 16);
         size += 8;
     } else {
-        func_020a7368(packet->message, message, size);
+        memcpy(packet->message, message, size);
     }
     __builtin__clear(packet, 6);
     packet->type = WARP_SWAP16(type);

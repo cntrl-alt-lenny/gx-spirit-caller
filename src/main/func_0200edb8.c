@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct Obj Obj;
 typedef Obj Arg;
 typedef struct { char pad[0x20]; int value; } Entry;
@@ -17,7 +19,6 @@ struct Obj {
     char pad6[0x10];
 };
 extern int data_02186ae8[];
-extern void Fill32(int value, void *dst, int size);
 extern int func_0201083c(Arg *arg);
 extern void func_0200da18(Obj *obj, int idx);
 extern int func_0200ade8(Obj *p);

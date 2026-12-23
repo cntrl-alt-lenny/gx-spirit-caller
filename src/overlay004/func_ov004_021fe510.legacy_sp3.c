@@ -10,7 +10,7 @@ UiSprite *func_ov004_021fe510(int screen, int count, int fromHead) {
     u32 irq;
 
     block = func_ov004_021fe914(data_ov004_02293c74[screen].pool);
-    irq = func_020905dc(1);
+    irq = OS_DisableIrqMask(1);
 
     if (fromHead) {
         for (cur = &data_ov004_02293c74[screen].first;
@@ -47,7 +47,7 @@ UiSprite *func_ov004_021fe510(int screen, int count, int fromHead) {
             func_02093bfc();
         }
     }
-    func_02090624(irq);
+    OS_EnableIrqMask(irq);
     block->count = count;
     return block;
 }

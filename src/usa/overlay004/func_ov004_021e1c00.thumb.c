@@ -30,8 +30,8 @@ int func_ov004_021e1c00(void) {
             result = -2;
             goto end;
         }
-        func_02093524(&alarm);
-        func_0209336c(&alarm, MS_TO_TICKS(2000), func_ov004_021e23a4, (void *)19);
+        OS_CreateAlarm(&alarm);
+        OS_SetAlarm(&alarm, MS_TO_TICKS(2000), func_ov004_021e23a4, (void *)19);
         running = 1;
         count = 0;
         do {
@@ -48,7 +48,7 @@ int func_ov004_021e1c00(void) {
                     if (networks > count) {
                         count = networks;
                         func_020933bc(&alarm);
-                        func_0209336c(&alarm, MS_TO_TICKS(2000), func_ov004_021e23a4, (void *)19);
+                        OS_SetAlarm(&alarm, MS_TO_TICKS(2000), func_ov004_021e23a4, (void *)19);
                     }
                     break;
                 case 10:
@@ -77,7 +77,7 @@ int func_ov004_021e1c00(void) {
             goto end;
         }
         for (i = 0, desc = data_ov004_0229238c; i < count; i++, desc++) {
-            func_020a7274(found->entries[n].name, desc->name, 0x20);
+            memcpy(found->entries[n].name, desc->name, 0x20);
             found->entries[n].nameLength = desc->nameLength;
             found->entries[n].name[desc->nameLength] = 0;
             found->entries[n].encrypted = (desc->capabilities & 0x10) ? 1 : 0;
@@ -90,13 +90,13 @@ int func_ov004_021e1c00(void) {
             if (n != 0) {
                 entry = &found->entries[index];
                 data_ov004_02292348 = index;
-                func_020aad04(data_ov004_02292444, (char *)entry->name);
+                strcpy(data_ov004_02292444, (char *)entry->name);
                 __memcpy(&data_ov004_022923bc, &entry->bssid, sizeof(data_ov004_022923bc));
                 func_ov004_021df160(text, &data_ov004_022923bc);
                 break;
             }
         }
-        func_020a7274(before, found, size);
+        memcpy(before, found, size);
         data_ov004_02292368 = 2;
         func_ov004_021def00();
     }

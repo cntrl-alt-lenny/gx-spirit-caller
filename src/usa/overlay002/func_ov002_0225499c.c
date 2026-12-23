@@ -1,25 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-struct Card { unsigned id:13; unsigned rest:19; };
-struct Slot {
-    struct Card card;
-    int pad4;
-    u16 h8;
-    u16 pad_a;
-    int pad_c;
-    unsigned f10;
-};
-struct Player { char pad[0x30]; struct Slot slot[5]; char tail[0x7d4]; };
-struct Ctx {
-    char pad[0xd0];
-    unsigned flags;
-    char pad_d4[0xc18];
-    int turn;
-    char pad_cf0[0x3c];
-    unsigned phase;
-};
-extern struct Ctx data_ov002_022d008c;
-extern struct Player data_ov002_022cf08c[];
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021babc8(int a0, int a1, int a2);
 extern int func_ov002_021b2fcc(int arg0, int arg1, int arg2);
 extern int func_ov002_021bd514(int a, int b);
@@ -33,11 +13,11 @@ int func_ov002_0225499c(void)
     int a, b;
     int player;
 
-    if ((data_ov002_022d008c.flags & 1) && data_ov002_022d008c.phase < 9) {
+    if ((data_ov002_022cf08c.flags & 1) && data_ov002_022cf08c.battleStep < 9) {
         return 0;
     }
     for (a = 0; a < 2; a++) {
-        player = data_ov002_022d008c.turn ^ a;
+        player = data_ov002_022cf08c.turnPlayer ^ a;
         for (b = 0; b < 5; b++) {
             if (func_ov002_021babc8(player, b, 0x1343)) {
                 int src = (u8)player | ((u8)b << 8);
@@ -45,9 +25,9 @@ int func_ov002_0225499c(void)
                 int p, i;
                 for (p = 0; p < 2; p++) {
                     for (i = 0; i < 5; i++) {
-                        if (data_ov002_022cf08c[p & 1].slot[i].card.id
-                            && data_ov002_022cf08c[p & 1].slot[i].h8
-                            && !(((data_ov002_022cf08c[p & 1].slot[i].f10 >> 1) | (data_ov002_022cf08c[p & 1].slot[i].f10 >> 2)) & 1)
+                        if (data_ov002_022cf08c.players[p & 1].slots[i].card.id
+                            && data_ov002_022cf08c.players[p & 1].slots[i].active
+                            && !(((data_ov002_022cf08c.players[p & 1].slots[i].flags >> 1) | (data_ov002_022cf08c.players[p & 1].slots[i].flags >> 2)) & 1)
                             && !func_ov002_021b2fcc(p, i, 0x1343)) {
                             if (func_ov002_021bd514(p, i)) {
                                 mask |= 1 << (i + p * 16);
@@ -58,7 +38,7 @@ int func_ov002_0225499c(void)
                     }
                 }
                 if (mask) {
-                    int side = data_ov002_022d008c.turn ^ (func_ov002_021bad9c(data_ov002_022d008c.turn, 0x1343, -1) == 0);
+                    int side = data_ov002_022cf08c.turnPlayer ^ (func_ov002_021bad9c(data_ov002_022cf08c.turnPlayer, 0x1343, -1) == 0);
                     func_ov002_021df590(-1, 0x1343);
                     func_ov002_021de32c(side, 0x1343, mask);
                     return 1;

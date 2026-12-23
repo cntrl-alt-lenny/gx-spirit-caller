@@ -1,8 +1,4 @@
-struct F0220C830_Ent {
-    unsigned short v : 13;
-    unsigned short rest : 3;
-    unsigned short pad;
-};
+#include "game/ov002_duel.h"
 
 struct F0220C830_F14 {
     unsigned int idx  : 9;
@@ -26,7 +22,6 @@ struct F0220C830_Self {
     struct F0220C830_F14 f14;
 };
 
-extern struct F0220C830_Ent data_ov002_022d0250[];
 extern int func_0202e234(int x);
 
 int func_ov002_0220c830(struct F0220C830_Self *self) {
@@ -37,7 +32,7 @@ int func_ov002_0220c830(struct F0220C830_Self *self) {
         if (self->f14.kind != 0xe) {
             return 0;
         }
-        return func_0202e234(data_ov002_022d0250[self->f14.idx].v) != 0;
+        return func_0202e234(data_ov002_022cf16c.records[self->f14.idx].id) != 0;
     }
     return 0;
 }

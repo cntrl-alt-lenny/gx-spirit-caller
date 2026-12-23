@@ -1,29 +1,17 @@
+#include "../game/ov002_duel.h"
 #include "ov002_core.h"
-
-struct Ent {
-    u32 a : 13;
-    u32 b : 1;
-    u32 c : 8;
-    u32 f : 8;
-    u32 d : 2;
-};
-
-struct Slot {
-    char pad[0x3a0];
-    struct Ent ent[1];
-};
 
 extern int func_ov002_021ba230();
 extern int func_ov002_0226f3ec(int player, int val);
 
 int func_ov002_02259900(int player) {
     int idx;
-    struct Ent *e;
+    Ov002CardWord *e;
 
     idx = func_ov002_021ba230(player);
     if (idx < 0) {
         return 0;
     }
-    e = &((struct Slot *)(data_ov002_022cf08c + (player & 1) * 0x868))->ent[idx];
-    return func_ov002_0226f3ec(player, e->f * 2 + e->b);
+    e = &data_ov002_022cf08c.players[player & 1].extra[idx];
+    return func_ov002_0226f3ec(player, e->index * 2 + e->player);
 }

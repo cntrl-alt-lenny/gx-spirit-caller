@@ -1,0 +1,25 @@
+# Objects that the original code shows to be ONE object, although dsd gave labels inside them their own names.
+# Only inside these ranges does tools/check_references.py accept "base + offset" for an inner label.
+# Good evidence: one fill or copy of exactly this size from the base, one index over whole records, or functions
+# far apart in the module that all reach the end through the base. NOT enough: a few neighbouring functions that reach
+# past a label. mwccarm also does that for separate variables defined in the same file (it adds to the file's first one).
+# Fields, separated by one tab: module, base symbol, start, end (first address after), evidence in the original.
+# Write a size as "0x1c bytes": the tool compares it with the range. Format and checks: tools/proven_objects.py. Every added line loosens a check, so review it like code.
+main	data_020c30a4	0x020c30a4	0x020c3104	GX_BeginLoadTex loads three halfwords (+0, +2, +4) with one index and stride 6; the index is a mask of the four VRAM banks A to D, which GX_SetBankForTex stores and dispatches on with 0xf as its limit, so 16 records, 0x60 bytes; record n names the banks of mask n, and data_020c3104 after it is another table with its own users
+main	data_02101fd4	0x02101fd4	0x02102014	CPSi_sha1_result reads 0x38 - n or 0x78 - n bytes (n is 0 to 0x3f) from the base in one call, at most 0x40 bytes; data_02102014, a pointer with its own user, follows there
+main	data_02104e6c	0x02104e6c	0x02106978	func_02007f3c clears 0x1b0c bytes from the base; func_0200886c passes the same 0x1b0c bytes from the base to one compressor call
+main	data_0218cae8	0x0218cae8	0x0218fc30	func_0200f838 clears 0x3148 bytes from the base
+main	data_02194260	0x02194260	0x02197354	func_02021064 and func_02021010 each clear 0x30f4 bytes from the base
+main	data_02197354	0x02197354	0x0219a7fc	func_02021ae4 clears 0x34a8 bytes from the base
+main	data_021a6274	0x021a6274	0x021a62d4	OS_SetIrqFunction and OS_GetIrqFunction index entries 0 to 3 and 4 to 7 from the base with stride 12, both bounded, and OSi_PostIrqEvent takes one index for all 8 entries (its eight callers, the DMA and timer handlers, pass 0 to 7), 0x60 bytes together; data_021a62d4 after it is a flag with its own user
+main	data_021a832c	0x021a832c	0x021a8354	PM_Init loops over 5 entries of stride 8 from the base, and PMi_CommonCallback reaches +0 and +4 with one index bounded to 0..4, so 0x28 bytes; data_021a8354 after it is a flag with its own user
+overlay(2)	data_ov002_022c8258	0x022c8258	0x022c8280	func_ov002_02264a9c loads +0 and +4 with one index, limited to 0..4, and stride 8: 5 records, 0x28 bytes; data_ov002_022c8280 after it has its own user
+overlay(2)	data_ov002_022cd220	0x022cd220	0x022cd23c	func_ov002_021ae6d8 clears 0x1c bytes from the base; func_ov002_021e7328, func_ov002_02271188 and many others reach the last word, +0x18, through the base
+overlay(2)	data_ov002_022cd314	0x022cd314	0x022cd444	func_ov002_021ae6d8 clears 0x130 bytes from the base
+overlay(2)	data_ov002_022cd65c	0x022cd65c	0x022cd888	func_ov002_0229a6d8 copies 0x22c bytes to the base and func_ov002_0229aa5c copies the same 0x22c bytes back; func_ov002_021ae6d8, func_ov002_021b0950 and func_ov002_022b0348 reach the last word, +0x228, through the base
+overlay(2)	data_ov002_022ce1a8	0x022ce1a8	0x022ce870	func_ov002_021ae6d8 clears 0x6c8 bytes from the base
+overlay(2)	data_ov002_022cf08c	0x022cf08c	0x022d0e4c	func_ov002_021ae6d8 clears 0x1dc0 bytes from the base
+overlay(4)	data_ov004_0220b2a0	0x0220b2a0	0x0221133c	func_ov004_021db7f4, func_ov004_021caa64 and func_ov004_021d5cdc each clear 0x609c bytes from the base
+overlay(12)	data_ov012_021cc5fc	0x021cc5fc	0x021ccb0c	func_ov012_021c9e68 clears 0x510 bytes from the base; only section padding follows
+overlay(10)	data_ov010_021b9160	0x021b9160	0x021b9384	func_ov010_021b524c clears 0x224 bytes from the base; the overlay's start-up code registers one destructor, func_ov010_021b66ec, for the whole object
+overlay(10)	data_ov010_021b9790	0x021b9790	0x021b9aec	func_ov010_021b71c0 clears 0x35c bytes from the base; the overlay's start-up code registers one destructor, func_ov010_021b8748, for the whole object

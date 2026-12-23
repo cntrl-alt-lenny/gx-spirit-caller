@@ -32,23 +32,23 @@
         .extern func_0201e564
         .extern func_0202c06c
         .extern func_0203737c
-        .extern func_0208c858
+        .extern GX_DispOn
         .extern func_0208cdec
         .extern func_0208ce00
         .extern func_0208ce14
         .extern func_0208ce38
         .extern func_0208ce5c
         .extern func_0208ce70
-        .extern func_0208d60c
-        .extern func_0208d6c4
-        .extern func_0208d7d8
-        .extern func_0208d944
-        .extern func_0208dd04
-        .extern func_0208ddac
-        .extern func_0208de24
-        .extern func_0208e0e4
-        .extern func_02094410
-        .extern func_0209445c
+        .extern GX_SetBankForOBJExtPltt
+        .extern GX_SetBankForBGExtPltt
+        .extern GX_SetBankForOBJ
+        .extern GX_SetBankForBG
+        .extern G2_GetBG3CharPtr
+        .extern G2_GetBG2CharPtr
+        .extern G2_GetBG1CharPtr
+        .extern G2_GetBG1ScrPtr
+        .extern MIi_CpuClearFast
+        .extern MIi_CpuCopyFast
         .extern func_ov004_021c9eec
         .global func_ov004_021ca418
         .arm
@@ -63,13 +63,13 @@ func_ov004_021ca418:
     bl func_0208ce00
     bl func_0208cdec
     mov r0, #0x2
-    bl func_0208d944
+    bl GX_SetBankForBG
     mov r0, #0x1
-    bl func_0208d7d8
+    bl GX_SetBankForOBJ
     mov r0, #0x40
-    bl func_0208d6c4
+    bl GX_SetBankForBGExtPltt
     mov r0, #0x20
-    bl func_0208d60c
+    bl GX_SetBankForOBJExtPltt
     mov r3, #0x4000000
     ldr r2, [r3]
     ldr r1, _LIT1
@@ -124,11 +124,11 @@ func_ov004_021ca418:
     orr r0, r0, #0x284
     orr r0, r0, #0x400
     strh r0, [r2]
-    bl func_0208dd04
+    bl G2_GetBG3CharPtr
     mov r1, r0
     mov r0, #0x0
     mov r2, #0x40
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r2, _LIT8
     mov r0, #0x0
     ldrh r1, [r2]
@@ -140,11 +140,11 @@ func_ov004_021ca418:
     and r0, r0, #0x43
     orr r0, r0, #0x490
     strh r0, [r2]
-    bl func_0208ddac
+    bl G2_GetBG2CharPtr
     mov r1, r0
     mov r0, #0x0
     mov r2, #0x40
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r0, [r4, #0x40]
     mov r5, #0x40
     cmp r0, #0x0
@@ -359,11 +359,11 @@ func_ov004_021ca418:
     and r0, r0, #0x43
     orr r0, r0, #0x21c
     strh r0, [r2]
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     mov r1, r0
     mov r0, #0x0
     mov r2, #0x20
-    bl func_02094410
+    bl MIi_CpuClearFast
     ldr r1, _LIT18
     ldr r2, _LIT19
     add r0, sp, #0x8
@@ -371,11 +371,11 @@ func_ov004_021ca418:
     ldr r1, _LIT20
     add r0, sp, #0x8
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r0, _LIT21
     mov r1, #0x5000000
     mov r2, #0x20
-    bl func_0209445c
+    bl MIi_CpuCopyFast
     ldr r0, _LIT22
     ldr r0, [r0, #0x4]
     mov r0, r0, lsl #0x1d
@@ -390,12 +390,12 @@ func_ov004_021ca418:
     add r0, r0, #0x300
     bl func_0202c06c
     mov r5, r0
-    bl func_0208de24
+    bl G2_GetBG1CharPtr
     mov r4, r0
     mov r0, #0x0
     add r1, r4, #0x20
     mov r2, #0x800
-    bl func_02094410
+    bl MIi_CpuClearFast
     mov r0, r5
     mov r1, #0xc
     bl func_02005488
@@ -410,7 +410,7 @@ func_ov004_021ca418:
     mov r1, r5
     add r2, r4, #0x20
     bl func_02004f3c
-    bl func_0208e0e4
+    bl G2_GetBG1ScrPtr
     add r1, r0, #0x4c0
     ldr r0, _LIT23
     mov r2, #0x1
@@ -421,7 +421,7 @@ func_ov004_021ca418:
     bic r0, r0, #0x1f00
     orr r0, r0, #0x1e00
     str r0, [r1]
-    bl func_0208c858
+    bl GX_DispOn
     ldr r4, _LIT24
     mov r2, #0x0
     ldr r0, [r4, #0xb7c]

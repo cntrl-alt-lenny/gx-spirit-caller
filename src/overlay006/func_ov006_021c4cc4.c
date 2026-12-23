@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct state_t state_t;
 typedef struct state_02001d98_t state_02001d98_t;
 extern void func_02001d0c(state_t *, int, int);
@@ -8,9 +12,6 @@ extern int func_02005554(char *, int, int);
 extern unsigned int func_02011b38(int);
 extern int func_02019210(int);
 extern char *func_0202c0c0(int id);
-extern void *func_0208dd9c(void);
-extern void func_02094504(int, void *, int);
-extern int OS_SPrintf(char *, const char *, ...);
 extern int func_ov006_021b6ad8(char *, int, int, int);
 extern char *func_ov006_021b6be0(char *, int, int);
 extern int func_ov006_021b6ca0(char *, int, int);
@@ -30,7 +31,7 @@ typedef struct {
 
 int func_ov006_021c4cc4(List *self) {
     char *base = data_ov006_0224f448;
-    char *vram = (char *)func_0208dd9c() + 0x5440;
+    char *vram = (char *)G2S_GetBG3CharPtr() + 0x5440;
     char *p;
     enum { FIRST, SECOND } sel;
     int a, b, id, i, index, found;
@@ -39,7 +40,7 @@ int func_ov006_021c4cc4(List *self) {
     char *s1;
     char buf[64];
 
-    func_02094504(0, vram, 0xc00);
+    MIi_CpuClearFast(0, vram, 0xc00);
     func_02001d0c((state_t *)self->state, 0x20, 0x12);
     sel = !self->selection ? FIRST : SECOND;
     if (sel != SECOND) return 1;

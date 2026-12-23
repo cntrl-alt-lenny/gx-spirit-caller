@@ -1,12 +1,12 @@
-; func_02084278 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; NNSi_G3dFuncSbc_MAT — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern data_0210210c
-        .global func_02084278
+        .global NNSi_G3dFuncSbc_MAT
         .arm
-func_02084278:
+NNSi_G3dFuncSbc_MAT:
     stmdb sp!, {r4, r5, r6, lr}
     mov r4, r0
     ldr r5, [r4, #0x8]

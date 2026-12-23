@@ -1,9 +1,5 @@
-typedef struct { unsigned int id:13; unsigned int low:1; unsigned int pad:8; unsigned int high:8; unsigned int rest:2; } Slot;
-struct State { char pad[0xd78]; int result; char pad2[0x20]; int phase; };
-struct Counts { char pad[0xa2]; unsigned short card; char pad2[0xc]; unsigned short value, count, id; };
-extern struct State data_ov002_022d008c;
-extern struct Counts data_ov002_022d0d8c;
-extern char data_ov002_022cf08c[], data_ov002_022cf098[];
+#include "../game/ov002_duel.h"
+
 extern int data_ov002_022cd664[];
 extern int func_0202b0ac(int a0);
 extern void func_ov002_021ae320(int a, int b);
@@ -14,21 +10,21 @@ extern int func_ov002_0226bd54(int side, int kind, int index);
 extern void func_ov002_022903f0(int side, int id, int callback);
 extern void func_ov002_0229cd4c(char *out, int format, int text);
 int func_ov002_0226beb8(int side, int id) {
-    unsigned short card = data_ov002_022d0d8c.card;
+    unsigned short card = data_ov002_022cf08c.requestValues[1];
     unsigned int i, found;
-    Slot *slot;
+    Ov002CardWord *slot;
     char buffer[256];
-    switch(data_ov002_022d008c.phase) {
+    switch(data_ov002_022cf08c.requestState) {
     case 0:
         found = 0;
-        data_ov002_022d0d8c.value = 0;
-        data_ov002_022d0d8c.count = 0;
-        data_ov002_022d0d8c.id = id;
+        data_ov002_022cf08c.replyValues[0] = 0;
+        data_ov002_022cf08c.replyValues[1] = 0;
+        data_ov002_022cf08c.replyValues[2] = id;
         i = found;
-        if (i < *(unsigned int *)(data_ov002_022cf098 + (side&1)*0x868)) do {
+        if (i < data_ov002_022cf08c.players[side&1].handCount) do {
             if (func_ov002_0226bd54(side, 0xb, i)) { found = 1; break; }
             i++;
-        } while (i < *(unsigned int *)(data_ov002_022cf08c + (side&1)*0x868 + 0xc));
+        } while (i < data_ov002_022cf08c.players[side&1].handCount);
         if (!found) return 1;
         switch (id) {
         case 0x135b: break;
@@ -44,24 +40,22 @@ int func_ov002_0226beb8(int side, int id) {
         }
         if (data_ov002_022cd664[side] == 1) func_ov002_022903f0(side, id, (int)func_ov002_0226bd54);
         else func_ov002_02259204((int)func_ov002_0226bd54);
-        data_ov002_022d008c.phase++;
+        data_ov002_022cf08c.requestState++;
         return 0;
     case 1:
         if (func_ov002_0225930c()) {
-            data_ov002_022d0d8c.value = data_ov002_022d008c.result;
-            slot = (Slot *)(data_ov002_022cf08c + (side&1)*0x868 + 0x120) + data_ov002_022d008c.result;
-            data_ov002_022d0d8c.count = slot->high*2 + slot->low;
-            data_ov002_022d008c.phase++;
+            data_ov002_022cf08c.replyValues[0] = data_ov002_022cf08c.selectedIndex;
+            slot = &data_ov002_022cf08c.players[side&1].hand[data_ov002_022cf08c.selectedIndex];
+            data_ov002_022cf08c.replyValues[1] = slot->index*2 + slot->player;
+            data_ov002_022cf08c.requestState++;
             return 0;
         }
-        data_ov002_022d008c.phase--;
+        data_ov002_022cf08c.requestState--;
         return 0;
     case 2:
-        func_ov002_021d86b4(side, 0xb, data_ov002_022d0d8c.count);
-        data_ov002_022d008c.phase++;
+        func_ov002_021d86b4(side, 0xb, data_ov002_022cf08c.replyValues[1]);
+        data_ov002_022cf08c.requestState++;
         return 0;
     }
     return 1;
 }
-
-

@@ -4,6 +4,7 @@
  * its signal level and the kind of security it uses. */
 
 #include "ov004_wifi.h"
+#include <nitro/os_cache.h>
 
 typedef struct {
     u8 type;
@@ -19,14 +20,13 @@ typedef struct {
 extern u8 data_ov004_02209888[];
 extern const u8 data_ov004_0220988c[];
 
-extern void func_020928cc(void *start, u32 size);
-extern ElementList func_0209e19c(BssDesc *input);
+extern ElementList WM_GetOtherElements(BssDesc *input);
 
 void func_ov004_021f7a34(ScanCallback *result) {
     Network *found = data_ov004_02293c2c->found;
     int i;
 
-    func_020928cc(data_ov004_02293c2c->scanBuf, 0x400);
+    DC_InvalidateRange(data_ov004_02293c2c->scanBuf, 0x400);
 
     for (i = 0; i < result->bssCount; i++) {
         BssDesc *bss = result->bss[i];
@@ -37,13 +37,13 @@ void func_ov004_021f7a34(ScanCallback *result) {
         }
 
         for (slot = 0; slot < 20; slot++) {
-            if (func_020a7440(bss->bssid, found[slot].bssid, 6) == 0) {
+            if (memcmp(bss->bssid, found[slot].bssid, 6) == 0) {
                 break;
             }
         }
         if (slot == 20) {
             for (slot = 0; slot < 20; slot++) {
-                if (func_020a7440(found[slot].bssid, data_ov004_0220988c, 6) == 0) {
+                if (memcmp(found[slot].bssid, data_ov004_0220988c, 6) == 0) {
                     break;
                 }
             }
@@ -64,7 +64,7 @@ void func_ov004_021f7a34(ScanCallback *result) {
             int count;
 
             found[slot].security = 1;
-            list = func_0209e19c(bss);
+            list = WM_GetOtherElements(bss);
             count = list.count;
             for (j = 0; j < count; j++) {
                 if (list.entries[j].type == 0x30) {
@@ -72,7 +72,7 @@ void func_ov004_021f7a34(ScanCallback *result) {
                     break;
                 }
                 if (list.entries[j].type == 0xdd && list.entries[j].length >= 4 &&
-                    func_020a7440(list.entries[j].data, data_ov004_02209888, 4) == 0) {
+                    memcmp(list.entries[j].data, data_ov004_02209888, 4) == 0) {
                     found[slot].security = 2;
                     break;
                 }

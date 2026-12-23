@@ -8,14 +8,14 @@
  *     mov   r0, r1
  *     mov   r1, r2
  *     mov   r2, r3
- *     bl    func_0209445c
+ *     bl    MIi_CpuCopyFast
  *     mov   r0, #0x1
  *     pop   {r3, pc}
  */
 
-extern void func_0209445c(int x, int y, int z);
+#include <nitro/mi.h>
 
 int func_0200b20c(int a, int b, int c) {
-    func_0209445c(b, a, c * 0x68);
+    MIi_CpuCopyFast(b, a, c * 0x68);
     return 1;
 }

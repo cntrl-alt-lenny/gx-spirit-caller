@@ -45,8 +45,8 @@
  *
  * Sibling picks shipping the same recipe (decomper followup):
  *   - Vram_GetBankBaseCD: same shape, pool 0x04001008 (VRAMCNT_C/D)
- *   - func_0208e1ac: mask 0x1f00, asr #8, lsl #0xb, pool 0x0400100a
- *   - func_0208e200: same as e1ac with pool 0x04001008
+ *   - G2S_GetBG1ScrPtr: mask 0x1f00, asr #8, lsl #0xb, pool 0x0400100a
+ *   - G2S_GetBG0ScrPtr: same as e1ac with pool 0x04001008
  *
  * Routing: plain `.c` (mwcc 2.0/sp1p5).
  */

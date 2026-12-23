@@ -1,3 +1,5 @@
+#include <nitro/g2.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { int pad[2]; u32 flags; int padc[9]; int row; int pad2[24]; int area; } Self;
@@ -8,7 +10,6 @@ extern void Task_Invoke(void *);
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Desc *);
-extern int func_0208df94(void);
 void func_ov002_022a0654(Self *self) {
  Desc d;
  int screen;
@@ -42,7 +43,7 @@ void func_ov002_022a0654(Self *self) {
   if ((self->flags >> i) & 1) {
    for (j = 0; j < 4; j++) {
     for (k = 0; k < 4; k++) {
-     u16 *map = (u16 *)func_0208df94();
+     u16 *map = (u16 *)G2S_GetBG3ScrPtr();
      int tile = k + offset + 0x2e1 + j * 24;
      u32 col = k + x;
      u32 y = self->row + j;

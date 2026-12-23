@@ -1,3 +1,5 @@
+#include <nitro/gx_load.h>
+
 extern void func_02006110(int *out_a, int *out_b);
 extern void func_0200612c(int *out_a, int *out_b);
 extern unsigned int func_0200617c(void);
@@ -5,7 +7,6 @@ extern unsigned int func_02006194(void);
 extern void *func_02006c0c(void *ptr, int a, int b);
 extern void Task_Invoke(void *p);
 extern void *func_0201d738(void *self);
-extern void func_0208fd30(void *src, int offset, unsigned int size);
 extern int func_ov002_0225984c(void);
 extern int func_ov002_022aecd0(void *p, int a);
 extern int func_ov002_022b00fc(int *self, int arg1, int arg2, int arg3);
@@ -34,7 +35,7 @@ void func_ov002_022b0198(int *p) {
     if (old != hit) {
         void *task = func_02006c0c(data_ov002_022cc804, 4, 0);
         char *base = func_0201d738(task);
-        func_0208fd30(base + ((p[2] - 2) << 10), 0x3000, 0x400);
+        GXS_LoadOBJ(base + ((p[2] - 2) << 10), 0x3000, 0x400);
         Task_Invoke(task);
     }
     if (func_0200617c() == 0) return;

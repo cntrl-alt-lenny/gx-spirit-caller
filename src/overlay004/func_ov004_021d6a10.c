@@ -1,10 +1,10 @@
 #include "game/ov004_core.h"
+#include <nitro/gx.h>
 
 typedef struct { int state, hover, choice, height, y, timer, mode; } Dialog;
 extern Dialog data_ov004_022915e8;
 extern void func_02005ca0(int which);
 extern void func_02005e20(int which);
-extern void func_0208c884(unsigned short *a0, int a1);
 extern void func_ov004_021ca198(void);
 extern void func_ov004_021ce1ec(void);
 extern int func_ov004_021d6734(void);
@@ -41,8 +41,8 @@ int func_ov004_021d6a10(void) {
     func_02005e20(2);
     func_02005ca0(1);
     func_02005ca0(2);
-    func_0208c884((unsigned short *)0x0400006c, -b->fade);
-    func_0208c884((unsigned short *)0x0400106c, -b->fade);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400006c, -b->fade);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400106c, -b->fade);
     if (b->fade == 16) {
         switch (b->screen) {
         case 1: func_ov004_021d8608(); break;

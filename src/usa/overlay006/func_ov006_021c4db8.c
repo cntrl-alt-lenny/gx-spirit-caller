@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 extern char data_ov006_021cdd0c[];
 
 typedef struct {
@@ -6,8 +9,6 @@ typedef struct {
 } S_02104f4c_t;
 extern S_02104f4c_t data_02104e6c;
 
-extern void *func_0208dcb4(void);
-extern void func_02094410(int a, void *b, int c);
 extern void func_02001cec(void *ctx, int mode, int n);
 extern void func_02001d48(int val);
 extern void func_02001d78(void *ctx, int val);
@@ -16,11 +17,11 @@ extern int func_02005538(char *handle, int a, int b);
 extern void func_02004f3c(void *ctx, char *a, void *b, int c, int d, int e);
 
 int func_ov006_021c4db8(char *a) {
-    char *p = (char *)func_0208dcb4() + 0x2040 + 0x4000;
+    char *p = (char *)G2S_GetBG3CharPtr() + 0x2040 + 0x4000;
     int v;
     int mode;
 
-    func_02094410(0, p, 0xc00);
+    MIi_CpuClearFast(0, p, 0xc00);
 
     v = *(short *)(data_ov006_021cdd0c + *(int *)(a + 0x58) * 4);
     mode = (v == 2) ? 2 : 1;

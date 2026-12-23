@@ -1,4 +1,5 @@
-extern void Fill32(unsigned int value, void *dst, int size);
+#include <nitro/mi.h>
+
 extern char data_ov006_0224f328[];
 /* The original caller passes an unused base argument to the void-parameter definition. */
 extern int func_ov006_021b8c30();

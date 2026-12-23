@@ -1,0 +1,11 @@
+/* OSi_EnterDmaCallback: set the callback for a DMA interrupt and switch that interrupt on. After the callback it
+ * goes back to what it was before this call. */
+#include "../game/irq_callback.h"
+#include <nitro/os_irq.h>
+
+void OSi_EnterDmaCallback(int channel, IrqCallback callback, void *arg) {
+    unsigned int mask = 1 << (channel + 8);
+    data_021a6274[channel].callback = callback;
+    data_021a6274[channel].arg = arg;
+    data_021a6274[channel].enabled = OS_EnableIrqMask(mask) & mask;
+}

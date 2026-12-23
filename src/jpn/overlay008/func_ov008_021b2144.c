@@ -3,6 +3,8 @@
  * fields, then sprintf the new value into obj+0x70.
  */
 
+#include <nitro/os_format.h>
+
 typedef struct {
     char _pad0[4];
     int field_4;
@@ -15,7 +17,6 @@ typedef struct {
 extern Ov008Obj *data_ov008_021b25ec;
 extern int func_0202160c(int a, int b, int c);
 extern void func_0202165c(int a, int b, int c);
-extern void OS_SPrintf(void *out, void *fmt, int val);
 extern char data_ov008_021b263c[];
 
 void func_ov008_021b2144(int a0, int a1) {

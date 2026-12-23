@@ -17,7 +17,7 @@
         .extern func_02004f9c
         .extern func_02004fcc
         .extern func_02005488
-        .extern func_02094500
+        .extern MI_CpuFill8
         .extern Strlen
         .extern STD_CopyString
         .extern func_ov005_021abcd8
@@ -79,7 +79,7 @@ func_ov005_021abd7c:
     mov r2, r2, asr #0x4
     add r5, r2, #0x2
     mul r2, r5, r3
-    bl func_02094500
+    bl MI_CpuFill8
     ldrh r0, [r9, #0x5c]
     mov r0, r0, lsl #0x1a
     movs r0, r0, lsr #0x1e
@@ -127,7 +127,7 @@ func_ov005_021abd7c:
     mov r2, r2, asr #0x4
     add r2, r2, #0x2
     mov r2, r2, lsl #0x2
-    bl func_02094500
+    bl MI_CpuFill8
     ldr r0, [fp, #0x4]
     cmp r0, #0x0
     beq .L_834
@@ -265,7 +265,7 @@ func_ov005_021abd7c:
     orr r5, r5, #0x800000
     str r5, [r3, #0x20]
     mov r6, r0
-    bl func_02094500
+    bl MI_CpuFill8
     ldr r1, [fp]
     mov r0, r6
     bl STD_CopyString

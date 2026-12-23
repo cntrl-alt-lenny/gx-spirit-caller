@@ -1,11 +1,11 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Self { u16 id; u16 side:1; u16 rest:15; };
 struct F02203330_Self;
 struct S022420ec;
 struct State { char pad[0x5b8]; int step; };
-struct Command { char pad[0xd70]; int side, slot, extra; };
 extern struct State data_ov002_022ce288;
-extern struct Command data_ov002_022d016c;
+
 extern int data_ov002_022cd744[];
 /* This caller forwards the incoming r1, unused by the recovered callee. */
 extern int func_ov002_02203330(struct F02203330_Self *self, void *other);
@@ -57,7 +57,7 @@ int func_ov002_0224215c(struct Self *self, void *other) {
     case 1:
     case 3:
         if (func_ov002_022593f4() != 0) {
-            func_ov002_0223dcc0(self, data_ov002_022d016c.side, data_ov002_022d016c.slot + data_ov002_022d016c.extra);
+            func_ov002_0223dcc0(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
             data_ov002_022ce288.step++;
             return 0;
         }

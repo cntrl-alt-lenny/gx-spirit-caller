@@ -1,7 +1,8 @@
+#include <nitro/os_time.h>
+
 extern void *data_0219e30c;
 extern int func_02046804(void *a);
 extern void func_02094688(void *a, int b, int c);
-extern long long func_02092fc8(void);
 
 void func_020520ec(void *self, void *arg1, int arg2) {
     int idx = func_02046804(self);
@@ -27,5 +28,5 @@ void func_020520ec(void *self, void *arg1, int arg2) {
     if (*(int *)(row + 0x2c) == 0) {
         return;
     }
-    *(long long *)(row + 0x24) = func_02092fc8();
+    *(long long *)(row + 0x24) = OS_GetTick();
 }

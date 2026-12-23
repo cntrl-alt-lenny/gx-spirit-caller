@@ -1,16 +1,11 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct { int id; int kind; int (*test)(int, int); int (*action)(int, unsigned int); } Entry;
-typedef struct { u16 id; u16 type:4; u16 mode:4; u16 rest:8; u16 value; u16 next; } Node;
 typedef struct { u32 id:13; u32 player:1; u32 rest:18; } Card;
 typedef struct { int pad[3]; unsigned count; Card cards[256]; u16 kinds[256]; } Output;
 extern Entry data_ov002_022c808c[];
 extern char data_ov002_022ce1a8[];
-extern char data_ov002_022d008c[];
-extern char data_ov002_022cf1a2[];
-typedef struct { u16 value:13; u16 rest:3; u16 pad; } Info;
-extern Info data_ov002_022d0170[];
-extern Node data_ov002_022d0570[];
+
 extern Output data_ov002_022cdb98;
 extern int func_ov002_021b98d4(int player, int id);
 extern void *func_ov002_021c9310(int player, int kind, int extra);
@@ -35,19 +30,19 @@ void func_ov002_02259a64(int player, int unused, int kind) {
         }
         }
     }
-    if (*(int *)(data_ov002_022d008c+0xcec)==player &&
-        (*(int *)(data_ov002_022d008c+0xcf8)==2 || *(int *)(data_ov002_022d008c+0xcf8)==4) &&
+    if (data_ov002_022cf08c.turnPlayer==player &&
+        (data_ov002_022cf08c.phase==2 || data_ov002_022cf08c.phase==4) &&
         !blocked && kind==14) {
-        i=*(u16 *)(data_ov002_022cf1a2+(player&1)*0x868);
+        i=data_ov002_022cf08c.players[player&1].slots[11].chain;
         if (i) {
             blocked=(((u32)player<<31)&0x80000000)|0x464e0000;
             do {
-                Node *p=&data_ov002_022d0570[i];
+                Ov002Node *p = &data_ov002_022cf08c.nodes[i];
                 i=p->next;
-                if (p->type==1 && p->id==0x1a04 && p->mode==0) {
+                if (p->kind==1 && p->pair==0x1a04 && p->unk2==0) {
                     int value=p->value;
                     if (func_ov002_021b98d4(player,value)>=0) {
-                        if (func_ov002_021fd72c(blocked | (u16)(int)data_ov002_022d0170[value].value, (u16)value,0))
+                        if (func_ov002_021fd72c(blocked | (u16)(int)data_ov002_022cf08c.records[value].id, (u16)value,0))
                             list[count++]=-value;
                     }
                 }
@@ -86,7 +81,3 @@ void func_ov002_02259a64(int player, int unused, int kind) {
         }
     }
 }
-
-
-
-

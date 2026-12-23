@@ -1,3 +1,5 @@
+#include <nitro/wcm.h>
+
 typedef struct {
     unsigned char f0;
     unsigned char kind;
@@ -18,18 +20,17 @@ typedef struct {
 } game_0203e2f0_t;
 
 extern void *func_0203c900(int a0);
-extern int func_0207b5f8(void);
 extern void func_0203e9ac(int mode);
-extern int func_0207bc20(void);
-extern void func_0207b888(void);
-extern void func_0207b62c(void);
+extern int WCM_EndSearchAsync(void);
+extern void WCM_DisconnectAsync(void);
+extern void WCM_TerminateAsync(void);
 extern void func_0203c85c(int a0);
 
 int func_0203e2f0(void) {
     game_0203e2f0_t *g = func_0203c900(0x10);
     unsigned int r = 9;
 
-    switch (func_0207b5f8()) {
+    switch (WCM_GetPhase()) {
     case 3:
         r = g->state;
         if (g->link == 1) {
@@ -40,13 +41,13 @@ int func_0203e2f0(void) {
         }
         break;
     case 6:
-        func_0207bc20();
+        WCM_EndSearchAsync();
         break;
     case 9:
-        func_0207b888();
+        WCM_DisconnectAsync();
         break;
     case 12:
-        func_0207b62c();
+        WCM_TerminateAsync();
         func_0203c85c(4);
         r = 0x11;
         break;

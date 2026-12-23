@@ -1,9 +1,8 @@
-/* func_02068df0 -> route as func_02068df0.legacy_sp3.c (mwcc 1.2/sp4).
- * Stack-arg marshalling forwarder: passes r0-r3 through and forwards the
- * three stacked incoming args, injecting the constant 0x80 as the 7th arg.
- * VERIFIED byte-exact vs target under sp3 (push {lr}; sub sp,#0x14). */
-extern void func_02068e24(int a0, int a1, int a2, int a3, int s0, int s1, int s2, int s3);
+/* func_02068df0: func_02068e24 with the flags 0x80. */
+extern int func_02068e24(char *self, int async, int value, unsigned char *items, int count,
+                         const char *text, int flags, int arg);
 
-void func_02068df0(int a0, int a1, int a2, int a3, int a4, int a5, int a6) {
-    func_02068e24(a0, a1, a2, a3, a4, a5, 0x80, a6);
+int func_02068df0(char *self, int async, int value, unsigned char *items, int count,
+                  const char *text, int arg) {
+    return func_02068e24(self, async, value, items, count, text, 0x80, arg);
 }

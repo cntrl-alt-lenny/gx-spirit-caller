@@ -68,7 +68,7 @@ int func_ov004_021e0ff4(void) {
             }
             from.length = sizeof(from);
             func_ov004_021e1840(&data_ov004_0229263c, &from);
-            if (func_0206ed7c(socket, &data_ov004_022932c4, PACKET_SIZE, 4, &from) <= 0) break;
+            if (SOC_RecvFrom(socket, &data_ov004_022932c4, PACKET_SIZE, 4, &from) <= 0) break;
             if (func_ov004_021e1a70(&data_ov004_022932c4, &data_ov004_022925e0) == 0) break;
             data_ov004_0220a348 = func_ov004_021df42c() + 30000;
             data_ov004_022925ac = 5;
@@ -88,7 +88,7 @@ int func_ov004_021e0ff4(void) {
                 done = 1;
                 break;
             }
-            if (func_0206ed7c(socket, &data_ov004_022932c4, PACKET_SIZE, 4, &from) > 0
+            if (SOC_RecvFrom(socket, &data_ov004_022932c4, PACKET_SIZE, 4, &from) > 0
                 && func_ov004_021e1a10(&data_ov004_022932c4, 3, (u8 *)&data_ov004_02292ac4,
                                        (u8 *)&data_ov004_0229263c) != 0) {
                 value = func_ov004_021e1ca8(&data_ov004_02292ac4, &type, &length);
@@ -117,7 +117,7 @@ int func_ov004_021e0ff4(void) {
             data_ov004_022925ac = 8;
             break;
         case 8:         /* wait for the settings */
-            if (func_0206ed7c(socket, &data_ov004_022932c4, PACKET_SIZE, 4, &from) > 0
+            if (SOC_RecvFrom(socket, &data_ov004_022932c4, PACKET_SIZE, 4, &from) > 0
                 && (data_ov004_022925c4 = func_ov004_021e1a10(&data_ov004_022932c4, 5,
                                                                (u8 *)&data_ov004_02292ac4,
                                                                data_ov004_02292664)) != 0

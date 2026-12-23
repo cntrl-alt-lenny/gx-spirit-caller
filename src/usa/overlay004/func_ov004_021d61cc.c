@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef unsigned short u16;
 struct S12_02052e30 { int w0, w1, w2; };
 struct S02052e30 { unsigned char pad_00[4]; struct S12_02052e30 sub; unsigned char pad_10[12]; int field_1c; };
@@ -8,21 +10,20 @@ extern unsigned char data_02104e6c[];
 extern char data_0210586c[];
 extern char data_021058a9[], data_0210596d[];
 extern struct S02052e30 data_02105a90;
-extern char *func_020aad04(char *dst, const char *src);
-extern void func_02052dbc(struct S02052e30 *a, struct S12_02052e30 *b);
+extern void DWC_CreateExchangeToken(struct S02052e30 *a, struct S12_02052e30 *b);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern int func_02034838(int p0, void *p1, int p2);
 int func_ov004_021d61cc(int value) {
     Packet packet;
     Record record;
     packet.cmd = value;
-    func_02052dbc(&data_02105a90, &record.base);
+    DWC_CreateExchangeToken(&data_02105a90, &record.base);
     record.a = *(u16 *)(data_0210586c + 0x52);
     record.b = *(u16 *)(data_0210586c + 0x58);
     record.mode = ((struct Mode *)(data_02104e6c + 0xa3c))->mode;
-    func_020aad04(record.name, data_021058a9);
+    strcpy(record.name, data_021058a9);
     record.flag = data_02104e6c[0xb00];
-    func_020aad04(record.name2, data_0210596d);
+    strcpy(record.name2, data_0210596d);
     record.c = *(int *)(data_02104e6c + 0xa64);
     record.f = record.g = record.h = 0;
     record.d = 1;

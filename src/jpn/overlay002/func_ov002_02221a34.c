@@ -1,15 +1,12 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Self { u16 id; u16 side:1; u16 rest:15; u16 f4; u16 low:8; u16 count:8; u16 masks[2]; u16 cost; u16 saved; };
 struct State { char pad[0x5a8]; int state; int count; };
-struct Request { char pad[0xd70]; int side; int base; int offset; };
-struct Entry { u16 id:13; u16 rest:3; u16 extra; };
 struct Node0223def4 { char pad[8]; u16 arr8[5]; u16 f18; };
 typedef struct { u16 w0; u16 bit0:1; u16 pad1:13; u16 bit14:1; u16 pad15:1; } S021ff3bc;
 struct Self0220e650;
 extern struct State data_ov002_022ce1a8;
-extern struct Request data_ov002_022d008c;
-extern struct Entry data_ov002_022d0170[];
+
 extern unsigned int func_0202b854(int id);
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021b939c(int key);
@@ -42,7 +39,7 @@ int func_ov002_02221a34(struct Self *self, int unused1) {
             kind = ((u16)packed >> 8) & 0xff;
             index = (u16)((u32)packed >> 16);
             if (kind == 0xe && func_ov002_021c3304(self->side, self->side, index) != 0) {
-                self->cost = func_0202b854(data_ov002_022d0170[key].id);
+                self->cost = func_0202b854(data_ov002_022cf08c.records[key].id);
                 self->saved = self->masks[0];
                 if (func_ov002_022576f4(self) != 0) return 0x7f;
             }
@@ -59,8 +56,8 @@ int func_ov002_02221a34(struct Self *self, int unused1) {
         return 0x7d;
     case 0x7d:
         if (func_ov002_0225930c() != 0) {
-            side = data_ov002_022d008c.side;
-            slot = data_ov002_022d008c.base + data_ov002_022d008c.offset;
+            side = data_ov002_022cf08c.selectedPlayer;
+            slot = data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex;
             self->masks[side] |= 1 << slot;
             self->cost -= func_ov002_021c8400(side, slot);
             func_ov002_021d864c(side, slot);

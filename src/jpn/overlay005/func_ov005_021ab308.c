@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef struct {
  void *a; int b,c;
@@ -12,22 +15,11 @@ typedef struct {
  u16 pad5e; int items; int f64,f68; void *callback;
 } Obj;
 typedef struct { unsigned int a,b; char pad[44]; } state_t;
-extern void Fill32(int,void *,int);
 extern int Task_PostLocked(void *,int,int);
-extern void func_02094500(int,int,int);
-extern void func_02094410(int,int,int);
 extern void func_02001ba8(unsigned short *,unsigned short,unsigned short);
 extern void func_02001c78(unsigned int,unsigned int);
 extern void func_02001cec(state_t *,int,int);
 extern void func_02001d48(int);
-extern void *Vram_GetBankBaseCD(void);
-extern void *Vram_GetBankBaseE(void);
-extern void *func_0208dcb4(void);
-extern int func_0208dd64(void);
-extern int func_0208deac(void);
-extern int func_0208dfb8(void);
-extern void *func_0208e0c4(void);
-extern void *func_0208e118(void);
 extern int func_ov005_021ab01c(void *);
 extern void func_ov005_021ab5cc(Obj *);
 extern void func_ov005_021abba8(int *,int);
@@ -47,24 +39,24 @@ void func_ov005_021ab308(Obj *p,void *a,short *rect,int mode,int pal,void *callb
  p->h=((rect[3]-rect[1]+7)>>3)+4;
  p->flags.mode=(u16)mode;
  switch(p->flags.mode) {
- case 0: p->vram0=(int)Vram_GetBankBaseCD()+0x20; p->vram2=(int)func_0208e118(); break;
- case 1: p->vram0=(int)Vram_GetBankBaseE()+0x20; p->vram2=(int)func_0208e0c4(); break;
- case 2: p->vram0=func_0208dd64()+0x20; p->vram2=func_0208dfb8(); break;
- case 3: p->vram0=(int)func_0208dcb4()+0x20; p->vram2=func_0208deac(); break;
+ case 0: p->vram0=(int)Vram_GetBankBaseCD()+0x20; p->vram2=(int)G2S_GetBG0ScrPtr(); break;
+ case 1: p->vram0=(int)Vram_GetBankBaseE()+0x20; p->vram2=(int)G2S_GetBG1ScrPtr(); break;
+ case 2: p->vram0=G2S_GetBG2CharPtr()+0x20; p->vram2=G2S_GetBG2ScrPtr(); break;
+ case 3: p->vram0=(int)G2S_GetBG3CharPtr()+0x20; p->vram2=G2S_GetBG3ScrPtr(); break;
  }
  p->flags.b3=0;
  n=(p->h*8)/16+2;
  p->buf0=Task_PostLocked((void *)(n*12),4,0);
- func_02094500(p->buf0,0,((p->h*8)/16+2)*12);
+ MI_CpuFill8(p->buf0,0,((p->h*8)/16+2)*12);
  p->buf1=Task_PostLocked((void *)(((p->h*8)/16+2)*4),4,0);
- func_02094500(p->buf1,0,((p->h*8)/16+2)*4);
+ MI_CpuFill8(p->buf1,0,((p->h*8)/16+2)*4);
  p->items=Task_PostLocked((void *)((func_ov005_021ab01c(p->a)+1)*16),4,0);
  func_ov005_021ab5cc(p);
  func_02001cec(&data_02102bb0,p->w,p->h);
  func_02001d48(data_02104e6c.mode);
  func_ov005_021abba8((int *)p,0);
  func_ov005_021abba8((int *)p,1);
- func_02094410(0,p->vram2,0x800);
+ MIi_CpuClearFast(0,p->vram2,0x800);
  func_02001ba8((unsigned short *)(0x5000400+(p->pal<<5)),0x7fff,0);
  func_02001c78(15,1);
  p->f54=0; p->f50=0; p->f4c=0;

@@ -1,7 +1,8 @@
+#include <nnsys/g2d.h>
+
 extern int func_0201e790(void *p);
 extern void func_0201e798(void *p, int value);
 extern void func_0201e7ac(void *p, int unused1);
-extern int NNS_G2dTickCellAnimation(void *p, int unused1);
 extern short data_020bee8c[][2];
 struct State {
     char pad0[8];

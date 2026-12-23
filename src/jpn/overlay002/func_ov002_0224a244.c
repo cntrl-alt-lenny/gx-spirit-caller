@@ -1,24 +1,20 @@
-typedef unsigned int u32;
-struct Card { u32 id:13; u32 pad13:5; u32 f18:1; u32 pad19:1; u32 f20:1; u32 pad21:11; };
-struct Player { char pad[0x14]; u32 count; char pad18[0x400]; struct Card cards[276]; };
-struct Count { u32 count; char rest[0x864]; };
-extern struct Player data_ov002_022cf08c[];
-extern struct Count data_ov002_022cf0a0[];
+#include "../game/ov002_duel.h"
+
 extern unsigned int func_0202b824(int id);
 extern void func_ov002_02253370(int player, int area, int index);
 
 void func_ov002_0224a244(int player) {
     u32 i = 0;
-    struct Card *card;
+    Ov002CardWord *card;
 
-    if (data_ov002_022cf0a0[player & 1].count > i) {
-        card = data_ov002_022cf08c[player & 1].cards;
+    if (data_ov002_022cf08c.players[player & 1].graveCount > i) {
+        card = data_ov002_022cf08c.players[player & 1].grave;
         do {
-            if (func_0202b824(card->id) == 0x16 && card->f18 && !card->f20) {
+            if (func_0202b824(card->id) == 0x16 && card->unk18 && !card->unk20) {
                 func_ov002_02253370(player, 14, i);
             }
             i++;
             card++;
-        } while (i < data_ov002_022cf08c[player & 1].count);
+        } while (i < data_ov002_022cf08c.players[player & 1].graveCount);
     }
 }

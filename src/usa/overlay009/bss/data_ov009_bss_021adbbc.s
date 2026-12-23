@@ -2,11 +2,11 @@
 
         .bss
 
-        .global data_ov009_021adbbc
-data_ov009_021adbbc:
+        .global gOv009_GameText
+gOv009_GameText:
         .space 0x3c
-        .global data_ov009_021adbf8
-data_ov009_021adbf8:
+        .global gOv009_FontBuffer
+gOv009_FontBuffer:
         .space 0x320a
         .global data_ov009_021b0e02
 data_ov009_021b0e02:

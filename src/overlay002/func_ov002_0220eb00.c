@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_duel.h"
+
 struct Self {
     u16 id;
     u16 side:1, slot:5, kind:6, phase:2, flip:1, pad:1;
@@ -10,11 +10,8 @@ struct Self {
         struct { unsigned index:9, flag9:1, pad10:8, flag18:1, rest:13; } bits;
     } extra;
 };
-struct Row { u16 id:13, rest:3; u16 other; };
-struct Player { int value; char pad[2148]; };
 extern char data_ov002_022cd3f4[], data_ov002_022ce288[];
-extern struct Player data_ov002_022cf16c[], data_ov002_022cf178[], data_ov002_022cf180[], data_ov002_022cf184[], data_ov002_022cf188[];
-extern struct Row data_ov002_022d0250[];
+
 extern unsigned int func_0202b8a8(int);
 extern int func_0202b8f0(int), func_0202b920(int), func_0202e234(int), func_0202e2f8(int), func_0202eac8(int);
 /* The callback receives an id in r0; its C definition ignores that argument. */
@@ -239,11 +236,11 @@ void func_ov002_0220eb00(struct Self *self, int *out) {
         out[side] = func_ov002_021bbf50(side) * -500;
         break;
     case 0x1307:
-        out[target] = data_ov002_022cf178[target & 1].value * -200;
+        out[target] = data_ov002_022cf16c.players[target & 1].handCount * -200;
         break;
     case 0x161d:
         side = 1 - side;
-        out[side] = data_ov002_022cf178[side & 1].value * -400;
+        out[side] = data_ov002_022cf16c.players[side & 1].handCount * -400;
         break;
     case 0x1421:
         if (self->a8) out[1 - side] = -500;
@@ -256,7 +253,7 @@ void func_ov002_0220eb00(struct Self *self, int *out) {
         break;
     case 0x15f4:
         side = 1 - side;
-        out[side] = (data_ov002_022cf178[side & 1].value + func_ov002_021bbeac(side)) * -200;
+        out[side] = (data_ov002_022cf16c.players[side & 1].handCount + func_ov002_021bbeac(side)) * -200;
         break;
     case 0x129a:
         out[1 - side] = -func_ov002_021c8470(*(int *)data_ov002_022cd3f4, *(int *)(data_ov002_022cd3f4+0x1c));
@@ -274,31 +271,31 @@ void func_ov002_0220eb00(struct Self *self, int *out) {
     case 0x193b:
     case 0x1943:
     case 0x19d3:
-        out[1 - side] = -func_0202b8f0(data_ov002_022d0250[self->extra.bits.index].id);
+        out[1 - side] = -func_0202b8f0(data_ov002_022cf16c.records[self->extra.bits.index].id);
         break;
     case 0x170b:
     case 0x1987:
     case 0x19e0:
-        out[side] = func_0202b8f0(data_ov002_022d0250[self->extra.bits.index].id);
+        out[side] = func_0202b8f0(data_ov002_022cf16c.records[self->extra.bits.index].id);
         break;
     case 0x1a23:
-        out[side] = func_0202b920(data_ov002_022d0250[self->extra.bits.index].id);
+        out[side] = func_0202b920(data_ov002_022cf16c.records[self->extra.bits.index].id);
         break;
     case 0x17c7:
-        out[1 - side] = -func_0202b8f0(data_ov002_022d0250[self->extra.bits.index].id)/2;
+        out[1 - side] = -func_0202b8f0(data_ov002_022cf16c.records[self->extra.bits.index].id)/2;
         break;
     case 0x17c8:
-        out[1 - side] = -func_0202b920(data_ov002_022d0250[self->extra.bits.index].id)/2;
+        out[1 - side] = -func_0202b920(data_ov002_022cf16c.records[self->extra.bits.index].id)/2;
         break;
     case 0x18d0:
-        out[1 - side] = -func_0202b920(data_ov002_022d0250[self->extra.bits.index].id);
+        out[1 - side] = -func_0202b920(data_ov002_022cf16c.records[self->extra.bits.index].id);
         break;
     case 0x174a:
     case 0x174b:
-        out[1 - side] = func_0202b8a8(data_ov002_022d0250[self->extra.bits.index].id) * -500;
+        out[1 - side] = func_0202b8a8(data_ov002_022cf16c.records[self->extra.bits.index].id) * -500;
         break;
     case 0x1792:
-        out[side] = func_0202b8a8(data_ov002_022d0250[self->extra.bits.index].id) * 300;
+        out[side] = func_0202b8a8(data_ov002_022cf16c.records[self->extra.bits.index].id) * 300;
         break;
     case 0x16c5:
         out[1 - side] = -1500;
@@ -316,10 +313,10 @@ void func_ov002_0220eb00(struct Self *self, int *out) {
         out[1 - side] = -2000;
         break;
     case 0x1804:
-        out[target] = data_ov002_022cf180[target & 1].value * -100;
+        out[target] = data_ov002_022cf16c.players[target & 1].graveCount * -100;
         break;
     case 0x188b:
-        out[target] = data_ov002_022cf188[target & 1].value * -300;
+        out[target] = data_ov002_022cf16c.players[target & 1].removedCount * -300;
         break;
     case 0x1761:
         out[1 - side] = -500;
@@ -330,7 +327,7 @@ void func_ov002_0220eb00(struct Self *self, int *out) {
         break;
     case 0x173f:
         t = 1 - side;
-        v = data_ov002_022cf16c[side & 1].value-data_ov002_022cf16c[t & 1].value;
+        v = data_ov002_022cf16c.players[side & 1].lifePoints-data_ov002_022cf16c.players[t & 1].lifePoints;
         out[t] = -(v < 0 ? 0 : v);
         break;
     case 0x1767:
@@ -372,7 +369,7 @@ void func_ov002_0220eb00(struct Self *self, int *out) {
         break;
     case 0x19cf:
         side = 1 - side;
-        out[side] = data_ov002_022cf184[side & 1].value * -100;
+        out[side] = data_ov002_022cf16c.players[side & 1].extraCount * -100;
         break;
     case 0x1a40:
         out[0] = func_ov002_021bcf00(0) * 500-1000;
@@ -381,7 +378,7 @@ void func_ov002_0220eb00(struct Self *self, int *out) {
         out[1] = out[1] > 0 ? 0 : out[1];
         break;
     case 0x1a71:
-        out[side] = data_ov002_022cf178[(1 - side) & 1].value * 500;
+        out[side] = data_ov002_022cf16c.players[(1 - side) & 1].handCount * 500;
         break;
     case 0x1aad:
         if (self->phase == 2) out[1 - side] = -1000;

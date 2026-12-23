@@ -1,10 +1,12 @@
 /* func_0203953c: find-or-create record. If data_0219c480.f_4 is set, tail
- * calls func_02089024(p0) directly. Otherwise computes (r6,r7) selector
+ * calls NNS_SndArcGetFileAddress(p0) directly. Otherwise computes (r6,r7) selector
  * bits from p2's 0x400/0x200 flags, looks up an existing record via
  * func_0203a84c (bumps its f_1c counter if found), else allocates+inits a
- * new one via func_020890e4/func_02038c84 and optionally posts it via
- * func_02038e58/func_02089008 when p2&0x8000 is set.
+ * new one via NNS_SndArcGetFileSize/func_02038c84 and optionally posts it via
+ * func_02038e58/NNS_SndArcSetFileAddress when p2&0x8000 is set.
  */
+#include <nnsys/fnd.h>
+
 typedef unsigned char u8;
 
 typedef struct {
@@ -35,17 +37,16 @@ extern void *func_02038c84(int a, int b, int c);
 extern int func_02038e58(int a, int b, void *c, int d, int e, int f);
 extern void func_02038fb0(Rec *t);
 extern void *func_0203a84c(int a0);
-extern void func_0207d12c(void *a, void *b);
-extern unsigned int func_02089008(int idx, void *arg);
-extern unsigned int func_02089024(unsigned int idx);
-extern unsigned int func_020890e4(unsigned int idx);
+extern unsigned int NNS_SndArcSetFileAddress(int idx, void *arg);
+extern unsigned int NNS_SndArcGetFileAddress(unsigned int idx);
+extern unsigned int NNS_SndArcGetFileSize(unsigned int idx);
 
 void *func_0203953c(int p0, int p1, int p2) {
     Rec *rec;
     int r6, r7;
 
     if (data_0219c480.f_4 != 0) {
-        return (void *)func_02089024(p0);
+        return (void *)NNS_SndArcGetFileAddress(p0);
     }
 
     if (p2 & 0x400) {
@@ -61,7 +62,7 @@ void *func_0203953c(int p0, int p1, int p2) {
     if (rec != 0) {
         rec->f_1c = rec->f_1c + 1;
     } else {
-        unsigned int r4 = func_020890e4(p0);
+        unsigned int r4 = NNS_SndArcGetFileSize(p0);
         if (r4 == 0) return 0;
 
         rec = (Rec *)func_02038c84(data_0219b330, r4 + 0x20, r6 << 5);
@@ -81,9 +82,9 @@ void *func_0203953c(int p0, int p1, int p2) {
                 return 0;
             }
             rec->f_1d = 1;
-            func_02089008(p0, rec->f_20);
+            NNS_SndArcSetFileAddress(p0, rec->f_20);
         }
-        func_0207d12c(&data_0219c494, rec);
+        NNS_FndAppendListObject(&data_0219c494, rec);
     }
 
     data_0219c480.f_0 = 0x81;

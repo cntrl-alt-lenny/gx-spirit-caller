@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
 
 typedef struct Node {
     u16 f0;
@@ -8,8 +7,6 @@ typedef struct Node {
     u16 f6;
 } Node;
 
-extern u16 data_ov002_022d0172[];
-extern char data_ov002_022cf08c[];
 extern Node data_ov002_022d0570[];
 
 extern int func_ov002_021b98d4(int a, int b);
@@ -21,13 +18,13 @@ void func_ov002_02249e80(int self, int unused, int idx)
     int r;
     Node *tbl;
     u32 n;
-    char *base;
+    Ov002Player *base;
 
-    n = data_ov002_022d0172[idx * 2];
+    n = data_ov002_022cf08c.records[idx].unk2;
     if (n == 0) {
         return;
     }
-    base = data_ov002_022cf08c + (self & 1) * 0x868;
+    base = &data_ov002_022cf08c.players[self & 1];
     tbl = data_ov002_022d0570;
     do {
         Node *p = &tbl[n];
@@ -36,7 +33,7 @@ void func_ov002_02249e80(int self, int unused, int idx)
             r = func_ov002_021b98d4(self, p->f4);
             if (r >= 0) {
                 if (func_ov002_021c3304(self, self, r) != 0) {
-                    if (((*(u32 *)(base + r * 4 + 0x418) << 15) >> 30) != 0) {
+                    if ((base->grave[r].unk15) != 0) {
                         func_ov002_02253370(self, 14, r);
                     }
                 }

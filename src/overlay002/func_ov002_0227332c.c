@@ -1,11 +1,8 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
-struct Slot { unsigned int id:13; unsigned int lo:1; unsigned int mid:8; unsigned int hi:8; unsigned int top:2; char pad[16]; };
-struct Global { char pad[0xd70]; int player; int base; int offset; };
 extern int data_ov002_022cd744[];
-struct Player { char pad0[0x30]; struct Slot slots[11]; char pad10c[0x75c]; };
-extern struct Player data_ov002_022cf16c[];
-extern struct Global data_ov002_022d016c;
+
 extern int func_0202b100(int a0);
 extern void func_ov002_0229ce5c(char *dst, int format, int text);
 extern void func_ov002_021ae400(int a, int b);
@@ -30,9 +27,9 @@ int func_ov002_0227332c(void) {
         return 0;
     case 1:
         if (func_ov002_022593f4()) {
-            int player = data_ov002_022d016c.player;
-            int sum = data_ov002_022d016c.base + data_ov002_022d016c.offset;
-            func_ov002_0229ade0(0x28, player, sum, data_ov002_022cf16c[player & 1].slots[sum].hi * 2 + data_ov002_022cf16c[player & 1].slots[sum].lo);
+            int player = data_ov002_022cf16c.selectedPlayer;
+            int sum = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
+            func_ov002_0229ade0(0x28, player, sum, data_ov002_022cf16c.players[player & 1].slots[sum].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[sum].card.player);
             data_ov002_022cd300.list[data_ov002_022cd300.count] = (unsigned char)player | ((unsigned char)sum << 8);
             if (++data_ov002_022cd300.count >= 3) return 1;
             data_ov002_022cd300.phase--;

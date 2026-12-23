@@ -1,4 +1,6 @@
 #include <nitro/os_thread.h>
+#include <nitro/os_cache.h>
+#include <nitro/os_sync.h>
 
 typedef struct {
     unsigned short f0, f2, f4;
@@ -31,10 +33,7 @@ extern OSMutex data_0219b36c;
 extern OSMutex data_0219b384;
 extern Obj data_0219d388[];
 
-extern void func_020927b8(char *self);
-extern void func_02092748(OSMutex *mutex);
 extern int func_02038c84(int a, int b, int unused2);
-extern void func_02092904(int address, int size);
 extern void func_0203bbac(Obj *p);
 
 int func_0203bc28(Obj **owner, int index, int id, int arg) {
@@ -45,8 +44,8 @@ int func_0203bc28(Obj **owner, int index, int id, int arg) {
     int size;
 
     data_0219b328 = 1;
-    func_020927b8((char *)&data_0219b384);
-    func_020927b8((char *)&data_0219b36c);
+    OS_LockMutex((char *)&data_0219b384);
+    OS_LockMutex((char *)&data_0219b36c);
     o = &data_0219d388[index];
     o->f74 = 0;
     o->f78 = 0;
@@ -64,40 +63,40 @@ int func_0203bc28(Obj **owner, int index, int id, int arg) {
     buf = func_02038c84(data_0219b330, 0xe0, -32);
     if (!buf) goto fail;
     o->f78 = buf;
-    func_02092904(buf, 0xe0);
+    DC_FlushRange(buf, 0xe0);
 
     size = (count << 11) + 0x20;
     buf = func_02038c84(data_0219b330, size, -32);
     if (!buf) goto fail;
     o->f7c = buf;
-    func_02092904(buf, size);
+    DC_FlushRange(buf, size);
 
     size = (count << 12) + 0x20;
     buf = func_02038c84(data_0219b330, size, -32);
     if (!buf) goto fail;
     o->f80 = buf;
-    func_02092904(buf, size);
+    DC_FlushRange(buf, size);
 
     if (entry->flags & 0x20) {
         size = (count << 10) + 0x20;
         buf = func_02038c84(data_0219b330, size, -32);
         if (!buf) goto fail;
         o->f84 = buf;
-        func_02092904(buf, size);
+        DC_FlushRange(buf, size);
     }
 
     o->owner = owner;
     *owner = o;
     o->fb0 = 0xa000;
-    func_02092748(&data_0219b36c);
-    func_02092748(&data_0219b384);
+    OS_UnlockMutex(&data_0219b36c);
+    OS_UnlockMutex(&data_0219b384);
     data_0219b328 = 0;
     return 1;
 
 fail:
     func_0203bbac(o);
-    func_02092748(&data_0219b36c);
-    func_02092748(&data_0219b384);
+    OS_UnlockMutex(&data_0219b36c);
+    OS_UnlockMutex(&data_0219b384);
     data_0219b328 = 0;
     return 0;
 }

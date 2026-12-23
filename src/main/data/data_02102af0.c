@@ -3,11 +3,11 @@
  * data_02102ac8 (see that file for the full family map). Non-const:
  * main's .data spans 0x020c3bc0-0x02102c60 (delinks.txt line 4).
  * Consumers (relocs.txt from:/to: proven; transitive callee
- * func_020aee58.s, halfword copy loop):
- *   - func_020ad96c.s:124 (_LIT8, decl :267) -- %a/%A hexfloat
+ * wcscpy.s, halfword copy loop):
+ *   - double2hex__wide.s:124 (_LIT8, decl :267) -- %a/%A hexfloat
  *     formatter, positive-NaN + uppercase (r6==0x41) branch.
  *     relocs.txt: from:0x020adcf8 kind:load to:0x02102af0 module:main.
- *   - func_020ade28.s:171 (_LIT8, decl :471) -- %e/%f/%g decimal
+ *   - float2str__wide.s:171 (_LIT8, decl :471) -- %e/%f/%g decimal
  *     formatter, positive-NaN + uppercase branch.
  *     relocs.txt: from:0x020ae468 kind:load to:0x02102af0 module:main.
  *

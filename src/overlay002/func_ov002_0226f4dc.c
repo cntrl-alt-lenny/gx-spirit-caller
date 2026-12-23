@@ -1,12 +1,7 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef struct { unsigned short id:13; unsigned short rest:3; unsigned short pad; } Card;
-extern Card data_ov002_022d0250[];
+#include "game/ov002_duel.h"
+
 extern int data_ov002_022cd73c[];
-typedef struct { char pad[0xcec]; int player; char pad2[8]; int phase; char pad3[0x84]; int error; } State;
-extern State data_ov002_022d016c;
-extern char data_ov002_022cf178[];
-extern char data_ov002_022cf16c[];
+
 extern int func_0202e234(int x);
 extern s32 func_ov002_021b98c4(s32 side, s32 id);
 extern s32 func_ov002_021b9aa8(u32 a, u32 b);
@@ -41,16 +36,16 @@ extern int func_ov002_0226e580(int player, int card);
 extern int func_ov002_0226e6e0(int player, int card);
 extern int func_ov002_0226ead0(int player, int arg1);
 int func_ov002_0226f4dc(int player, int index) {
-    int card = data_ov002_022d0250[index].id;
+    int card = data_ov002_022cf16c.records[index].id;
     int flags = 0;
     if (card == 0) return flags;
     if (func_0202e234(card) == 0) return flags;
     if (func_ov002_021bd85c(card, -1) != 0) {
-        if (player == data_ov002_022cd73c[1]) data_ov002_022d016c.error = 0x10;
+        if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0x10;
         return 0;
     }
     if (func_ov002_021ca2b8(player) == 0) {
-        if (player == data_ov002_022cd73c[1]) data_ov002_022d016c.error = 0x11;
+        if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0x11;
         return 0;
     }
     if (func_ov002_021ca3f0(player, card) == 0) return flags;
@@ -69,21 +64,21 @@ int func_ov002_0226f4dc(int player, int index) {
     case 0x1b4c:
     case 0x1b4d:
     case 0x1b4e:
-        if (data_ov002_022d016c.phase != 2 && data_ov002_022d016c.phase != 4) return 0;
-        if (data_ov002_022d016c.player != player) return 0;
+        if (data_ov002_022cf16c.phase != 2 && data_ov002_022cf16c.phase != 4) return 0;
+        if (data_ov002_022cf16c.turnPlayer != player) return 0;
         break;
     case 0x196b:
     case 0x196c:
     case 0x196d:
     case 0x196e:
         if (func_ov002_021b9aa8(player, index) < 0) {
-            if (data_ov002_022d016c.phase != 2 && data_ov002_022d016c.phase != 4) return 0;
-            if (data_ov002_022d016c.player != player) return 0;
+            if (data_ov002_022cf16c.phase != 2 && data_ov002_022cf16c.phase != 4) return 0;
+            if (data_ov002_022cf16c.turnPlayer != player) return 0;
             break;
         }
     default:
         if (func_ov002_021c9be8(player, card) == 0) {
-            if (player == data_ov002_022cd73c[1]) data_ov002_022d016c.error = 0x17;
+            if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0x17;
             return 0;
         }
         break;
@@ -96,20 +91,20 @@ int func_ov002_0226f4dc(int player, int index) {
         if (func_ov002_021bc618(player) && func_ov002_021bbf50(player) + 1 < func_ov002_021bbf50(1 - player)) flags |= 4;
         break;
     case 0x164c:
-        if (func_ov002_021bc618(player) && *(unsigned int *)(data_ov002_022cf178 + (player & 1) * 0x868) <= 1 && func_ov002_021bb90c(player, 0x165e)) flags |= 4;
+        if (func_ov002_021bc618(player) && data_ov002_022cf16c.players[player & 1].handCount <= 1 && func_ov002_021bb90c(player, 0x165e)) flags |= 4;
         break;
     case 0x17c7:
     case 0x17c8:
-        if (func_ov002_021bc618(player) && func_ov002_021bb91c(0x17bf) && *(int *)(data_ov002_022cf16c + (player & 1) * 0x868) > func_ov002_021bb068(0x132c) * 500 + 500) flags |= 4;
+        if (func_ov002_021bc618(player) && func_ov002_021bb91c(0x17bf) && data_ov002_022cf16c.players[player & 1].lifePoints > func_ov002_021bb068(0x132c) * 500 + 500) flags |= 4;
         break;
     case 0x1806:
-        if (func_ov002_021bc618(player) && *(unsigned int *)(data_ov002_022cf178 + (player & 1) * 0x868) > 1) flags |= 4;
+        if (func_ov002_021bc618(player) && data_ov002_022cf16c.players[player & 1].handCount > 1) flags |= 4;
         break;
     case 0x18f6:
         if (func_ov002_021bc618(player) && func_ov002_021bbf50(player) == 0 && func_ov002_021bbf50(1-player) != 0) flags |= 4;
         break;
     case 0x18f9:
-        if (func_ov002_021bc618(player) && *(unsigned int *)(data_ov002_022cf178 + (player & 1) * 0x868) == 1) flags |= 4;
+        if (func_ov002_021bc618(player) && data_ov002_022cf16c.players[player & 1].handCount == 1) flags |= 4;
         break;
     case 0x196b:
     case 0x196c:
@@ -220,21 +215,21 @@ int func_ov002_0226f4dc(int player, int index) {
         switch (func_ov002_021c38c4(player, index)) {
         case 0: case 1: case 2: case 3: case 4:
             if (func_ov002_021bc618(player) == 0) {
-                if (player == data_ov002_022cd73c[1]) data_ov002_022d016c.error = 0xb;
+                if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0xb;
             } else flags |= 4;
             break;
         case 5: case 6:
             if (func_ov002_021bcd80(player, -1) < 1) {
-                if (player == data_ov002_022cd73c[1]) data_ov002_022d016c.error = 0;
+                if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0;
             } else if (func_ov002_0226ead0(player, 1) == 0) {
-                if (player == data_ov002_022cd73c[1]) data_ov002_022d016c.error = 0xb;
+                if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0xb;
             } else flags |= 4;
             break;
         default:
             if (func_ov002_021bcd80(player, -1) < 2) {
-                if (player == data_ov002_022cd73c[1]) data_ov002_022d016c.error = 0;
+                if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0;
             } else if (func_ov002_0226ead0(player, 1) == 0) {
-                if (player == data_ov002_022cd73c[1]) data_ov002_022d016c.error = 0xb;
+                if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0xb;
             } else flags |= 4;
             break;
         }

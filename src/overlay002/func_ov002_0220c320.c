@@ -1,7 +1,7 @@
 /* func_ov002_0220c320 (ov002): only for type6 == 0xf with the +0x14 word's
  * bit 21 equal to the card's side bit: both checks must pass, then report
- * whether that side's 022cf17c count is non-zero. */
-typedef unsigned short u16;
+ * whether that side's deckCount is non-zero. */
+#include "game/ov002_duel.h"
 
 struct Self0220c320 {
     u16 id;
@@ -15,12 +15,6 @@ struct Self0220c320 {
     unsigned int rest14 : 10;
 };
 
-struct Player022cf17c {
-    int count;
-    unsigned char rest[0x864];
-};
-
-extern struct Player022cf17c data_ov002_022cf17c[];
 extern int func_ov002_021ff354(struct Self0220c320 *self, int arg1);
 extern int func_ov002_021ff3bc(struct Self0220c320 *self, int arg1);
 
@@ -32,7 +26,7 @@ int func_ov002_0220c320(struct Self0220c320 *self, int arg1) {
             return 0;
         if (func_ov002_021ff354(self, arg1) == 0)
             return 0;
-        return data_ov002_022cf17c[self->b0 & 1].count != 0;
+        return data_ov002_022cf16c.players[self->b0 & 1].deckCount != 0;
     }
     return 0;
 }

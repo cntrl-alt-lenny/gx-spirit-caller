@@ -1,3 +1,6 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
 typedef struct {
     unsigned int a;
     unsigned int b;
@@ -24,18 +27,15 @@ extern state_t data_02102bb0;
 extern T02104f4c data_02104e6c;
 extern void func_02001cec(state_t *p, int a, int b);
 extern void func_02001d48(int arg);
-extern void *Vram_GetBankBaseE(void);
-extern void func_02094410(int a, void *b, int c);
 extern char *func_0202c06c(int id);
 extern int func_02005488(char *a, int b);
 extern void func_02004f3c(void *p, char *b, void *c, int d, int e, int f);
-extern void *func_0208e0c4(void);
 extern void func_02001e74(void *p, void *dst, int val, int shift);
 
 void func_ov004_021d0450(int id) {
     func_02001cec(&data_02102bb0, 0x20, 2);
     func_02001d48(data_02104e6c.low3);
-    func_02094410(0, (char *)Vram_GetBankBaseE() + 0xda0, 0x800);
+    MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + 0xda0, 0x800);
 
     if (id != 0) {
         char *r5 = func_0202c06c(id);
@@ -43,6 +43,6 @@ void func_ov004_021d0450(int id) {
         int val = func_02005488(r5, 0xc);
 
         func_02004f3c(&data_02102bb0, r5, (char *)r4 + 0xda0, 0x80 - val / 2, 2, 0xc);
-        func_02001e74(&data_02102bb0, (char *)func_0208e0c4() + 0x280, 0x6d, 1);
+        func_02001e74(&data_02102bb0, (char *)G2S_GetBG1ScrPtr() + 0x280, 0x6d, 1);
     }
 }

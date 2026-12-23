@@ -1,8 +1,9 @@
 #include "runtime/intrinsics.h"
+#include <runtime/stdio.h>
+
 typedef struct { char _0[0x18]; int table; } rec_02068b54_t;
 extern void func_02068ae0(rec_02068b54_t *rec, int name, int value);
 extern int func_0206b3d8(signed char *s, int n);
-extern int func_020a9698(char *dst, const char *fmt, ...);
 extern int func_020aace8(const char *s);
 extern const char data_02101c74[];
 typedef struct { unsigned char a, b; } BytePair;
@@ -54,7 +55,7 @@ void func_020685b4(rec_02068b54_t *rec, signed char *p, int n) {
             for(col=0;col<count;col++) {
                 len=func_0206b3d8(p,n);
                 if(len<0) return;
-                func_020a9698(buf,data_02101c74,key,row);
+                sprintf(buf,data_02101c74,key,row);
                 func_02068ae0(rec,(int)buf,(int)p);
                 p+=len;
                 n-=len;

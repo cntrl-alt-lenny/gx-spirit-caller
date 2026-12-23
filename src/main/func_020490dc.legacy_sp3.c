@@ -8,6 +8,8 @@
  * single `ldr r2,_LIT0; ldr r2,[r2]`) -- re-dereferencing the global
  * separately for each store adds an extra load and diverges.
  */
+#include <nitro/os_time.h>
+
 typedef struct S020490dc {
     char _pad[0x8];
     unsigned int field_8;
@@ -16,7 +18,6 @@ typedef struct S020490dc {
 } S020490dc;
 
 extern S020490dc *data_0219dc80;
-extern long long func_020930b0(void);
 
 void func_020490dc(void) {
     long long t;
@@ -24,7 +25,7 @@ void func_020490dc(void) {
     S020490dc *g2;
     if (g == 0) return;
     g->field_8 = 0;
-    t = func_020930b0();
+    t = OS_GetTick();
     g2 = data_0219dc80;
     g2->field_c = (unsigned int)t;
     g2->field_10 = (unsigned int)(t >> 32);

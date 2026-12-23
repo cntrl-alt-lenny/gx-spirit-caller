@@ -14,9 +14,10 @@
  *     ldmia sp!, {r4, pc}
  */
 
+#include <nnsys/g2d.h>
+
 extern char data_ov011_021d3f20[];
 extern int func_0201e790(int handle);
-extern void NNS_G2dTickCellAnimation(int handle, int flags);
 
 void func_ov011_021cc280(void) {
     int handle = *(int *)(data_ov011_021d3f20 + 0x174);

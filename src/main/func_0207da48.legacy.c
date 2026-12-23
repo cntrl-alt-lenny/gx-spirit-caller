@@ -15,7 +15,7 @@
  *     bx lr
  *
  * Leaf, no stack frame -- routed .legacy.c per C-71 (this round's
- * canary + func_0207d37c/func_0208c9d4 all needed it too). The guard
+ * canary + func_0207d37c/GX_VBlankIntr all needed it too). The guard
  * must be an explicit subtraction tested against 0 (`subs`), not a
  * plain `!=` (which folds to a result-discarding `cmp`) -- otherwise
  * everything else here matched on the first structural draft (a

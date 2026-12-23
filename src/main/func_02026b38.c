@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct Cont0200afc8 Cont0200afc8;
 typedef struct Src13 Src13;
 typedef struct Dst13 Dst13;
@@ -24,7 +26,6 @@ extern int func_02021660(LookupObj *o, int key, int idx);
 extern int func_0207dca8(int arg);
 extern int func_0207dcf8(void *self);
 extern int func_0207dd20(Archive *self, const char *name, Header *file);
-extern int func_020a978c(char *out, const char *fmt, ...);
 extern const char data_020c68ec[];
 extern const char data_020c68f0[];
 int func_02026b38(Main *o, int idx, unsigned int flags, Info *info)
@@ -56,7 +57,7 @@ int func_02026b38(Main *o, int idx, unsigned int flags, Info *info)
             p->flags &= ~1;
         }
         if (info->name80 != 0) {
-            func_020a978c(name, data_020c68f0, info->name80);
+            sprintf(name, data_020c68f0, info->name80);
             p->w10->w80 = func_0200b59c((Src13 *)func_0207dca8((int)name));
             p->flags |= 1;
             func_0200f044((Obj_0200f044 *)p->w10, 0, 0, 1);
@@ -70,7 +71,7 @@ int func_02026b38(Main *o, int idx, unsigned int flags, Info *info)
             p->flags &= ~4;
         }
         if (info->name88 != 0) {
-            func_020a978c(name, data_020c68f0, info->name88);
+            sprintf(name, data_020c68f0, info->name88);
             p->w10->w88 = (Cont0200afc8 *)func_0200b614((Header *)func_0207dca8((int)name));
             p->flags |= 4;
             func_0200f13c((Obj *)p->w10, 0, 0, 1);

@@ -1,4 +1,4 @@
-/* Reader: func_020991e4.s (opaque .word literal load) */
+/* Reader: DGT_Hash2CalcHmac.s (opaque .word literal load) */
 
 unsigned int data_021025ac[6] = {
     0x00000014,

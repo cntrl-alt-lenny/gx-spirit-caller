@@ -84,18 +84,8 @@ extern "C" {
 /* ------------------------------------------------------------------------
  * Vector / matrix types
  *
- * Full struct bodies live in `nitro/fx_vec.h` + `nitro/fx_mtx.h`
- * (vendored as part of brief 072 D6). Pre-D6 these were forward
- * decls only; cross-project ports of FX_* / GX_* functions need
- * the full layouts to compile `.x` / `_[i]` member access.
- *
- * Mirror pokediamond's dual struct-tag + typedef-alias pattern:
- *
- *     typedef struct Vecx32 { ... } VecFx32;
- *
- * Both `Vecx32` and `VecFx32` resolve to the same struct
- * (upstream uses both spellings in different places). */
-#include <nitro/fx_vec.h>
+ * The matrices that our code uses are in `nitro/fx_mtx.h`. No file needs a
+ * vector type yet. */
 #include <nitro/fx_mtx.h>
 
 /* ------------------------------------------------------------------------

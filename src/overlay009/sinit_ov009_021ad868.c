@@ -1,20 +1,15 @@
-/* __sinit_ov009_021ad868: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
-
 #include <runtime/sinit.h>
+#include "game/ov009_core.h"
 
-extern void func_ov009_021aa4a0(void *obj);
-extern void func_ov009_021aa4a4(void *obj);
-
-extern char data_ov009_021adbc0[];
-extern char data_ov009_021adbcc[];
+extern char gOv009_DialogDestructor[];      /* the entry in the list of objects to destroy */
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov009_021ad868(void) {
-    func_ov009_021aa4a0(data_ov009_021adbcc);
-    __register_global_object(data_ov009_021adbcc, func_ov009_021aa4a4, data_ov009_021adbc0);
+    Ov009_ConstructDialog(&gOv009_Dialog);
+    __register_global_object(&gOv009_Dialog, (void (*)(void *))Ov009_DestroyDialog,
+        gOv009_DialogDestructor);
 }
 
 #pragma section INIT end

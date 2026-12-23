@@ -1,14 +1,14 @@
-/* func_ov018_021ab05c: shoulder-button handler (sibling of 021ab054). The 0x8
+/* Ov018_ReadWarningKeys: shoulder-button handler (sibling of 021ab054). The 0x8
  * key plays its SFX and raises bit 1 of the OAM ctrl word; the 0x2 key plays
  * its SFX and raises bit 2. Either clears the repeat latch at oam+0x984.
  */
 
 extern char data_02104acc[];
-extern char data_ov018_021ad7c8[];
+extern char gOv018_Title[];
 extern void func_020371b8(int a, int b, int c, int d);
 
-void func_ov018_021ab05c(void) {
-    char *oam = data_ov018_021ad7c8;
+void Ov018_ReadWarningKeys(void) {
+    char *oam = gOv018_Title;
     unsigned short in;
     in = *(unsigned short *)(data_02104acc + 0x54);
     if (in & 8) {

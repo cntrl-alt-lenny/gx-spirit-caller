@@ -37,7 +37,7 @@ void func_ov004_021f1920(void) {
         data_ov004_02293970 = func_ov004_021f76a0() * 145 / 55;
         func_ov004_021f8988(0x13);
         func_ov004_021f14c8();
-        offset = func_0208bca0(data_ov004_02293970, 29);
+        offset = FX_ModS32(data_ov004_02293970, 29);
         if (offset == 0) {
             func_ov004_021f0530();
         } else if (offset < 16) {

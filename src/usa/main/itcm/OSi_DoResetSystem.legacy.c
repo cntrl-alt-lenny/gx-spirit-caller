@@ -1,0 +1,15 @@
+/* Restart the console: wait until the other processor has confirmed the reset, load the program
+ * again from the card, and jump to the restart code. */
+
+/* volatile because OSi_CommonCallback sets it while the loop below waits: OS_InitReset registers that
+ * callback for messages of the other processor, which arrive by interrupt. */
+extern volatile unsigned short data_021a6614;
+extern void OSi_ReloadRomData(void);
+extern void OSi_DoBoot(void);
+
+void OSi_DoResetSystem(void) {
+    while (!data_021a6614) {}
+    *(volatile unsigned short *)0x04000208 = 0;
+    OSi_ReloadRomData();
+    OSi_DoBoot();
+}

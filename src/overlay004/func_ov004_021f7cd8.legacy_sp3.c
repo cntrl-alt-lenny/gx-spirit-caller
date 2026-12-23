@@ -11,7 +11,7 @@ int func_ov004_021f7cd8(Network **out) {
     *out = data_ov004_02293c2c->found;
     network = *out;
     for (i = 0; i < NETWORK_MAX; i++) {
-        if (func_020a7440(network->bssid, data_ov004_0220988c, NETWORK_MAC_LENGTH) != 0) {
+        if (memcmp(network->bssid, data_ov004_0220988c, NETWORK_MAC_LENGTH) != 0) {
             count++;
         }
         network++;

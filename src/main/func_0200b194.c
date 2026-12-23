@@ -7,14 +7,14 @@
  *     mov   r0, r1                ; r0 = b
  *     mov   r1, r2                ; r1 = a
  *     mov   r2, r3                ; r2 = c * 0x58
- *     bl    func_02094550
+ *     bl    MIi_CpuCopyFast
  *     mov   r0, #0x1
  *     pop   {r3, pc}
  */
 
-extern void func_02094550(int x, int y, int z);
+#include <nitro/mi.h>
 
 int func_0200b194(int a, int b, int c) {
-    func_02094550(b, a, c * 0x58);
+    MIi_CpuCopyFast(b, a, c * 0x58);
     return 1;
 }

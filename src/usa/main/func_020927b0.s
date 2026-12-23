@@ -1,11 +1,11 @@
-; func_020927b0 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; DC_FlushAll — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020927b0
+        .global DC_FlushAll
         .arm
-func_020927b0:
+DC_FlushAll:
     mov ip, #0x0
     mov r1, #0x0
 .L_8:

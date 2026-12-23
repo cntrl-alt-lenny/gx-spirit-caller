@@ -120,14 +120,14 @@ int func_ov010_021b4194(int kind, int id) {
     int offset;
     if (kind == 0) offset = (id << 4) + 4;
     else offset = (id << 4) + 0xc;
-    func_02098388(&stream);
-    func_020945f4(name, 0, 0x20);
+    FS_InitFile(&stream);
+    MI_CpuFill8(name, 0, 0x20);
     func_ov010_021b4144(name, 0);
-    func_02098038(&stream, name);
-    func_02097ea4(&stream, offset, 0);
-    func_02092904(&size, 4);
+    FS_OpenFile(&stream, name);
+    FS_SeekFile(&stream, offset, 0);
+    DC_FlushRange(&size, 4);
     func_02038ad4(&stream, &size, 4);
-    func_02097ff0(&stream);
+    FS_CloseFile(&stream);
     return size;
 }
 
@@ -140,25 +140,25 @@ int func_ov010_021b421c(int kind, Record *dest, int id) {
     int size;
     if (kind == 0) index = id << 4;
     else index = (id << 4) + 8;
-    func_02098388(&stream);
-    func_020945f4(name, 0, 0x20);
+    FS_InitFile(&stream);
+    MI_CpuFill8(name, 0, 0x20);
     func_ov010_021b4144(name, 0);
-    func_02098038(&stream, name);
-    func_02097ea4(&stream, index, 0);
-    func_02092904(dest, 0x200);
+    FS_OpenFile(&stream, name);
+    FS_SeekFile(&stream, index, 0);
+    DC_FlushRange(dest, 0x200);
     func_02038ad4(&stream, dest, 8);
-    func_02097ff0(&stream);
+    FS_CloseFile(&stream);
     offset = dest->offset;
     size = dest->size;
     if (size == 0) return 0;
-    func_02098388(&stream);
-    func_020945f4(name, 0, 0x20);
+    FS_InitFile(&stream);
+    MI_CpuFill8(name, 0, 0x20);
     func_ov010_021b4144(name, kind + 1);
-    func_02098038(&stream, name);
-    func_02097ea4(&stream, offset, 0);
-    func_02092904(dest, 0x200);
+    FS_OpenFile(&stream, name);
+    FS_SeekFile(&stream, offset, 0);
+    DC_FlushRange(dest, 0x200);
     func_02038ad4(&stream, dest, size);
-    func_02097ff0(&stream);
+    FS_CloseFile(&stream);
     return size;
 }
 
@@ -206,7 +206,7 @@ void func_ov010_021b4320(int key, char **pixels) {
     Copy32(*pixels, vram + 64, page->width << 11);
     for (y = 0; y < 32; y++) page->row[y] = -1;
     func_ov010_021b2ddc(4);
-    map = func_0208e200();
+    map = G2S_GetBG0ScrPtr();
     tile = 1;
     count = page->height < 32 ? page->height : 32;
     map++;
@@ -468,10 +468,10 @@ int func_ov010_021b4fdc(int step) {
     blend = current * 16 / total;
     *(volatile u16 *)0x04001008 |= 0x40;
     inverse = 16 - blend;
-    func_0208e318((int *)0x04001050, 17, 8, blend, inverse);
+    G2x_SetBlendAlpha_((int *)0x04001050, 17, 8, blend, inverse);
     *(volatile u16 *)0x0400000a |= 0x40;
     *(volatile u16 *)0x0400000c |= 0x40;
-    func_0208e318((int *)0x04000050, 6, 8, blend, inverse);
+    G2x_SetBlendAlpha_((int *)0x04000050, 6, 8, blend, inverse);
     if (s->flags.cardShown == 0 && s->flags.cardLoading == 0) {
         data_ov010_021b8d44.blend = 0;
     } else {
@@ -511,10 +511,10 @@ int func_ov010_021b5168(int step) {
     blend = current * 16 / total;
     *(volatile u16 *)0x04001008 |= 0x40;
     inverse = 16 - blend;
-    func_0208e318((int *)0x04001050, 17, 8, inverse, blend);
+    G2x_SetBlendAlpha_((int *)0x04001050, 17, 8, inverse, blend);
     *(volatile u16 *)0x0400000a |= 0x40;
     *(volatile u16 *)0x0400000c |= 0x40;
-    func_0208e318((int *)0x04000050, 6, 8, inverse, blend);
+    G2x_SetBlendAlpha_((int *)0x04000050, 6, 8, inverse, blend);
     if (s->flags.cardShown == 0 && s->flags.cardLoading == 0) {
         data_ov010_021b8d44.blend = 0;
     } else {
@@ -569,11 +569,11 @@ int func_ov010_021b534c(void) {
     u16 id;
     showLayers(0);
     Fill32(0, s, sizeof(Screen));
-    func_02094504(0x200, (void *)0x07000400, 0x400);
-    func_02094504(0, (void *)0x05000400, 0x400);
-    func_0208d138(4);
-    func_0208d0bc(8);
-    func_0208d030(0x80);
+    MIi_CpuClearFast(0x200, (void *)0x07000400, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBGExtPltt(0x80);
     *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & 0x43) | 0xd10;
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 0xf00;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x1f88;
@@ -586,14 +586,14 @@ int func_ov010_021b534c(void) {
     func_0208f368();
     for (i = 0; i < 8; i++) {
         func_02001bc8(ramp, colours.v[i * 2], colours.v[i * 2 + 1]);
-        func_02092904(ramp, 0x20);
-        func_0208f2f4(ramp, 0x100 + i * 0x20, 0x20);
+        DC_FlushRange(ramp, 0x20);
+        GXS_LoadBGExtPltt(ramp, 0x100 + i * 0x20, 0x20);
     }
     func_0208f2a8();
     data_0210249c = saved;
     func_02005bfc(2);
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & 0xffcfffef) | 0x200010;
-    func_0207f420();
+    NNS_G2dInitOamManagerModule();
     func_0207f138(&s->sprites, 0, 0x80, 1);
     *(volatile u16 *)0x04001008 &= ~0x40;
     *(volatile unsigned char *)0x0400104c = 0;
@@ -720,7 +720,7 @@ int func_ov010_021b5898(void) {
 int func_ov010_021b5c3c(void) {
     SpriteEntry *out = data_ov010_021b9484;
     Screen *s = &data_ov010_021b9260;
-    int brightness = func_0208c844((volatile u16 *)0x0400006c);
+    int brightness = GXx_GetMasterBrightness_((volatile u16 *)0x0400006c);
     int total;
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1f00;
     ((volatile BgControl *)0x04001008)->priority = 2;
@@ -732,13 +732,13 @@ int func_ov010_021b5c3c(void) {
     *(volatile u32 *)0x04001018 = 0;
     *(volatile u32 *)0x0400101c = 0;
     *(volatile u32 *)0x04001000 |= 0x10000;
-    func_0207ed94(&data_ov010_021b9260.sprites);
-    func_0207ec68(&data_ov010_021b9260.sprites);
+    NNS_G2dApplyOamManagerToHW(&data_ov010_021b9260.sprites);
+    NNS_G2dResetOamManagerBuffer(&data_ov010_021b9260.sprites);
     total = 0;
     total += func_ov010_021b4884(&out);
     total += func_ov010_021b2924(&data_ov010_021b9260.back, &data_ov010_021b9260.sprites, &out);
-    if (total > 0) func_0207f05c(&s->sprites, data_ov010_021b9484, (u16)total);
-    func_0208c884((u16 *)0x0400106c, brightness);
+    if (total > 0) NNS_G2dEntryOamManagerOam(&s->sprites, data_ov010_021b9484, (u16)total);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c, brightness);
     if (data_ov010_021b8d44.fade == 0) {
         int mode = 2;
         s->scroll->disabled = 0;
@@ -780,8 +780,8 @@ int func_ov010_021b5d88(void) {
     out = data_ov010_021b9484;
     mode = data_ov010_021b9260.mode;
     s = &data_ov010_021b9260;
-    func_0207ed94(&data_ov010_021b9260.sprites);
-    func_0207ec68(&data_ov010_021b9260.sprites);
+    NNS_G2dApplyOamManagerToHW(&data_ov010_021b9260.sprites);
+    NNS_G2dResetOamManagerBuffer(&data_ov010_021b9260.sprites);
     switch (data_ov010_021b9260.mode) {
     case 2:
         total += func_ov010_021b4884(&out);
@@ -896,7 +896,7 @@ int func_ov010_021b5d88(void) {
         break;
     }
     total += func_ov010_021b2924(&s->back, &s->sprites, &out);
-    if (total > 0) func_0207f05c(&s->sprites, data_ov010_021b9484, (u16)total);
+    if (total > 0) NNS_G2dEntryOamManagerOam(&s->sprites, data_ov010_021b9484, (u16)total);
     if (func_02006194() == 0) {
         switch (s->mode) {
         case 2:
@@ -950,16 +950,16 @@ int func_ov010_021b6514(void) {
     Screen *s = &data_ov010_021b9260;
     SpriteEntry *out = data_ov010_021b9484;
     int total = 0;
-    int brightness = func_0208c844((volatile u16 *)0x0400006c);
-    func_0207ed94(&data_ov010_021b9260.sprites);
-    func_0207ec68(&data_ov010_021b9260.sprites);
+    int brightness = GXx_GetMasterBrightness_((volatile u16 *)0x0400006c);
+    NNS_G2dApplyOamManagerToHW(&data_ov010_021b9260.sprites);
+    NNS_G2dResetOamManagerBuffer(&data_ov010_021b9260.sprites);
     total += func_ov010_021b4884(&out);
     total += func_ov010_021b2924(&data_ov010_021b9260.back, &data_ov010_021b9260.sprites, &out);
-    if (total > 0) func_0207f05c(&s->sprites, data_ov010_021b9484, (u16)total);
-    func_0208c884((u16 *)0x0400106c, brightness);
+    if (total > 0) NNS_G2dEntryOamManagerOam(&s->sprites, data_ov010_021b9484, (u16)total);
+    GXx_SetMasterBrightness_((u16 *)0x0400106c, brightness);
     if (data_ov010_021b8d44.fade == 0) {
         *(volatile u32 *)0x04001000 &= ~0x1f00;
-        func_0208c884((u16 *)0x0400106c, -16);
+        GXx_SetMasterBrightness_((u16 *)0x0400106c, -16);
     }
     return 1;
 }

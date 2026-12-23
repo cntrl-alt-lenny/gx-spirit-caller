@@ -1,22 +1,18 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Self { u16 id; };
-struct Id { u32 id:13; };
 struct Entry { u32 :9; u32 side:1; u32 slot:4; u32 :18; };
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
+
 extern char data_ov002_022ce288[];
 extern struct Entry data_ov002_022ce884[];
 extern int func_ov002_021c1ef0(struct Self *, int, int);
 extern int func_ov002_021c8470(int a, int b);
 extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_021eae2c(struct Self *self, int player, int idx) {
-    int off = (player & 1) * 0x868;
-    int o = idx * 0x14;
     unsigned int i;
-    if (((struct Id *)(data_ov002_022cf16c + off + 0x30 + o))->id == 0) return 0;
+    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) return 0;
     if (idx >= 5) return 0;
-    if (*(u16 *)(data_ov002_022cf1a4 + off + o) == 0) return 0;
+    if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) return 0;
     if (func_ov002_021c1ef0(self, player, idx) == 0) return 0;
     switch (self->id) {
     case 0x12cd:
@@ -34,8 +30,3 @@ int func_ov002_021eae2c(struct Self *self, int player, int idx) {
     }
     return 0;
 }
-
-
-
-
-

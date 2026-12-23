@@ -1,6 +1,8 @@
 /* Draws the marker next to each card of a sorted list, up to six rows: the
  * short name for the text sorts, or an icon and a number for the value sorts.
  * Each row owns eight tiles of character data on the sub screen. */
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 
 typedef struct { u8 pixels[64]; } Tile;
@@ -23,7 +25,6 @@ extern unsigned int func_0202b854(int id);
 extern int func_0202b89c(int id);
 extern int func_0202b8cc(int id);
 extern int func_0202e1e0(int id);
-extern void func_02094410(int value, void *dst, int size);
 extern int func_ov002_021afae4(void);
 extern int func_ov002_022abe4c(CardList *list, int index);
 extern void func_ov002_022ac4d4(u8 *dst, int x, int width, u8 *src);
@@ -56,7 +57,7 @@ void func_ov002_022ac540(CardList *list) {
             void *row;       /* dst itself in the calls does not match */
             const int *name = (const int *)func_0202b0ac(id);
 
-            func_02094410(0, dst, 8 * sizeof(Tile));
+            MIi_CpuClearFast(0, dst, 8 * sizeof(Tile));
             *(int *)text = *name;   /* the first four characters */
             row = dst;
             /* shorten the name until it fits */
@@ -75,7 +76,7 @@ void func_ov002_022ac540(CardList *list) {
                 u8 *digit;
                 int x, value;
 
-                func_02094410(0, dst, 8 * sizeof(Tile));
+                MIi_CpuClearFast(0, dst, 8 * sizeof(Tile));
                 x = 26;
                 value = 0;
                 switch (list->sort) {

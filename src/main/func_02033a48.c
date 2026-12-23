@@ -1,39 +1,34 @@
+#include <nitro/os_time.h>
+
 struct s338f8 {
     char _pad[0xeb4];
     int flag_eb4;
 };
-struct Tail {
-    char _pad[0xc04];
+
+struct Timer {
+    unsigned int low;
     unsigned int high;
-    int a;
-    int b;
+    int unk8;
+    int unkc;
 };
+
 struct TimerState {
     char _pad[0xf14];
-    unsigned int low;
+    struct Timer timer;
 };
+
 extern int func_020338f8(struct s338f8 *p);
-extern unsigned long long func_020930b0(void);
-void func_02033a48(struct TimerState *p, int a, int b)
-{
-    struct Tail *q;
 
-
+/* Note the present time and two values, unless func_020338f8 refuses. */
+void func_02033a48(struct TimerState *p, int a, int b) {
+    struct Timer *timer;
     unsigned long long time;
+
     if (func_020338f8((struct s338f8 *)p) != 0) return;
-    q = (struct Tail *)(unsigned long long)((unsigned int)p + 0x314);
-    time = func_020930b0();
-    p->low = (unsigned int)time;
-    q->high = (unsigned int)(time >> 32);
-    q->a = a;
-    q->b = b;
+    timer = &p->timer;
+    time = OS_GetTick();
+    p->timer.low = (unsigned int)time;
+    timer->high = (unsigned int)(time >> 32);
+    timer->unk8 = a;
+    timer->unkc = b;
 }
-
-
-
-
-
-
-
-
-

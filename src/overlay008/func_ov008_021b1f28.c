@@ -1,6 +1,6 @@
 #include "ov008_core.h"
+#include <nitro/g2.h>
 
-extern int func_0208de94(void);
 extern void func_02005088(void *, char *, void *, int, int, int);
 extern int func_02001e5c(void *);
 extern void func_ov008_021b1d08(int);
@@ -17,7 +17,7 @@ void func_ov008_021b1f28(void) {
     }
 
     if ((*(int **)data_ov008_021b270c)[26] != 0) {
-        ret = func_0208de94();
+        ret = G2_GetBG2CharPtr();
         o = *(int **)data_ov008_021b270c;
         func_02005088((char *)o + 0x28, (char *)o[20], (char *)ret + 0x24e0, 6, o[13], 0xc);
 

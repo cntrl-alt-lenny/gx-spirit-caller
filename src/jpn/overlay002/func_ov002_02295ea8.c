@@ -1,16 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 pad : 21;
-    u32 flag : 1;
-    u32 rest : 10;
-} Entry;
-
-typedef struct {
-    Entry e[105];
-    char pad[0x868 - 105 * 4];
-} Bank;
+#include "../game/ov002_duel.h"
 
 typedef struct {
     u16 a;
@@ -21,7 +9,6 @@ typedef struct {
     u16 rest : 2;
 } Obj;
 
-extern Bank data_ov002_022cf0cc[];
 extern int func_ov002_022579d0(Obj *o, int v);
 
 int func_ov002_02295ea8(Obj *o)
@@ -29,7 +16,7 @@ int func_ov002_02295ea8(Obj *o)
     int r;
     u32 s = o->side & 1;
     u32 i = o->idx;
-    if (((u32 *)((char *)&data_ov002_022cf0cc[s] + i * 0x14))[0] >> 21 & 1) {
+    if (data_ov002_022cf08c.players[s].slots[i].flags >> 21 & 1) {
         return 0;
     }
     o->state = 1;

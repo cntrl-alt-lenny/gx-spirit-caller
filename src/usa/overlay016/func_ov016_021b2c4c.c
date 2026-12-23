@@ -3,6 +3,8 @@
  * One file because the button rectangles are defined here: mwcc 2.0 then
  * reads their fields through .data+0 and forms their address through the
  * symbol, which is where the two pool words for one address come from. */
+#include <nitro/gx.h>
+
 typedef unsigned short u16;
 typedef struct { u16 x, y; unsigned char w, h; u16 w2, h2; } Rect;
 typedef struct { int state, phase, timer, page; char pad[0x88]; u16 flags; } Menu;
@@ -20,7 +22,6 @@ extern void *func_02006190(void);
 extern int func_02009478(void *p);
 extern char *func_0202c06c(int id);
 extern int func_020371b8(int a0, int r1, int r2, int r3);
-extern void func_0208c79c(u16 *a0, int a1);
 extern int func_ov016_021b277c(Rect *rect);
 extern int func_ov016_021b27f4(Rect *rect);
 extern void func_ov016_021b298c(int x, int y, int tile, int palette, int width);
@@ -116,8 +117,8 @@ int func_ov016_021b2e6c(Menu *p) {
             if (p->timer == 8) func_02009478(base + 0x44);
             if (p->timer >= 0x30) {
                 if (p->timer == 0x30) func_020371b8(0x42, -1, 0, 1);
-                func_0208c79c((unsigned short *)0x0400006c, 0x30 - p->timer);
-                func_0208c79c((unsigned short *)0x0400106c, 0x30 - p->timer);
+                GXx_SetMasterBrightness_((unsigned short *)0x0400006c, 0x30 - p->timer);
+                GXx_SetMasterBrightness_((unsigned short *)0x0400106c, 0x30 - p->timer);
             }
             if (p->timer >= 0x40) done = 1;
         }
@@ -125,8 +126,8 @@ int func_ov016_021b2e6c(Menu *p) {
         switch (p->state) {
         case 0:
             p->timer++;
-            func_0208c79c((unsigned short *)0x0400006c, p->timer - 0x10);
-            func_0208c79c((unsigned short *)0x0400106c, p->timer - 0x10);
+            GXx_SetMasterBrightness_((unsigned short *)0x0400006c, p->timer - 0x10);
+            GXx_SetMasterBrightness_((unsigned short *)0x0400106c, p->timer - 0x10);
             if (p->timer >= 0x10) {
                 p->state = 1;
                 p->timer = 0;
@@ -141,8 +142,8 @@ int func_ov016_021b2e6c(Menu *p) {
             break;
         case 2:
             p->timer++;
-            func_0208c79c((unsigned short *)0x0400006c, -p->timer);
-            func_0208c79c((unsigned short *)0x0400106c, -p->timer);
+            GXx_SetMasterBrightness_((unsigned short *)0x0400006c, -p->timer);
+            GXx_SetMasterBrightness_((unsigned short *)0x0400106c, -p->timer);
             if (p->timer >= 0x10) done = 1;
             break;
         }

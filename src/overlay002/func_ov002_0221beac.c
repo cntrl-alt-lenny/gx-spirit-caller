@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 typedef struct {
     u16 f0;
     u16 side : 1;
@@ -10,9 +11,8 @@ typedef struct {
     u16 slot;
 } State;
 typedef struct { char pad[0x48c]; State *state; } Global;
-typedef struct { unsigned int id : 13; unsigned int rest : 19; } Card;
 extern Global data_ov002_022ce288;
-extern char data_ov002_022cf16c[];
+
 extern int func_0202e234(int x);
 extern int func_ov002_021ca440(int arg0, int arg1);
 int func_ov002_0221beac(int side, int kind, int slot) {
@@ -20,7 +20,7 @@ int func_ov002_0221beac(int side, int kind, int slot) {
     int card;
     int flag;
     if (side == state->side && kind == 0xb) {
-        card = ((Card *)(data_ov002_022cf16c + (side & 1) * 0x868 + slot * 4 + 0x120))->id;
+        card = data_ov002_022cf16c.players[side & 1].hand[slot].id;
         flag = 0;
         switch (state->mode) {
         case 0:

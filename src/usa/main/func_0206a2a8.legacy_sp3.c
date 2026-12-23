@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct {
     int f0;
     unsigned short f4;
@@ -22,7 +24,6 @@ typedef struct {
 extern int func_0206a8e4(int a0);
 extern int func_0206a73c(T_0206b7d8 *, unsigned char *, int);
 extern int func_0206a84c(signed char *s, int n);
-extern int func_020a734c(unsigned char *p0, unsigned char *p1, int count);
 extern void func_0206a6b0(T_0206b7d8 *, unsigned char *, int, int *, unsigned short *);
 extern rec_020684c8_t *func_02068454(int unused, int a, unsigned short b);
 extern int func_0206840c(int arg);
@@ -45,7 +46,7 @@ int func_0206a2a8(T_0206b7d8 *ctx, unsigned char *s, int n) {
     if (flags & 0x80) {
         if (func_0206a84c((signed char *)(s + size), n - size) == 0) return 0;
     }
-    if (func_020a734c(s + 1, data_02101cec, 4) == 0) return -1;
+    if (memcmp(s + 1, data_02101cec, 4) == 0) return -1;
     func_0206a6b0(ctx, s, n, &value, &kind);
     rec = func_02068454((int)ctx, value, kind);
     if (func_0206840c((int)rec) != 0) return -2;

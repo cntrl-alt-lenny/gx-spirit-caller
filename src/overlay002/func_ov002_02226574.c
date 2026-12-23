@@ -1,15 +1,10 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_duel.h"
+
 struct Input { u16 code; u16 side:1; u16 pad:11; u16 mode:2; u16 rest:2; char gap[16]; unsigned flags; };
-struct Row { unsigned id:13; unsigned side:1; unsigned pad:8; unsigned field:8; unsigned rest:2; char tail[16]; };
-struct Entry { u16 id:13; u16 rest:3; u16 other; };
 struct State { char pad[0x5a8]; int state; int count; };
 struct node;
 struct Node;
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a2[];
-extern int data_ov002_022cf1ac[];
-extern struct Entry data_ov002_022d0250[];
+
 extern struct State data_ov002_022ce288;
 extern int func_0202e234(int);
 extern int func_0202e2f8(int);
@@ -33,13 +28,11 @@ int func_ov002_02226574(struct Input *self) {
             int side = (u8)pair;
             int slot = (u8)((u16)pair >> 8);
             if (func_ov002_0225764c((int)self,side,slot)) {
-                unsigned offset = (side & 1) * 0x868;
-                int stride = slot * 20;
-                struct Row *row = (struct Row *)(data_ov002_022cf16c + offset + 0x30);
-                int number = ((struct Row *)((char *)row + stride))->field * 2 + ((struct Row *)((char *)row + stride))->side;
+                Ov002Slot *row = data_ov002_022cf16c.players[side & 1].slots;
+                int number = row[slot].card.index * 2 + row[slot].card.player;
                 if (!func_ov002_021de678(self,side,slot,0x2000)) return 0;
-                if (!func_0202e2f8(((struct Row *)((char *)row + stride))->id)) {
-                    u16 value = *(u16 *)(data_ov002_022cf1a2 + offset + stride);
+                if (!func_0202e2f8(row[slot].card.id)) {
+                    u16 value = data_ov002_022cf16c.players[side & 1].slots[slot].value;
                     func_ov002_021e276c(self->side,self->code,1,(u16)(func_ov002_021c10e8(side,slot,1) * 4 + number * 8 + value * 2 + 1));
                 }
             }
@@ -52,7 +45,7 @@ int func_ov002_02226574(struct Input *self) {
         unsigned b = ((self->flags >> 1) & 1);
         unsigned a = (self->flags & 1);
         unsigned pair = func_ov002_021b947c(slot);
-        int id = data_ov002_022d0250[slot].id;
+        int id = data_ov002_022cf16c.records[slot].id;
         switch (data_ov002_022ce288.state) {
         case 0x80: {
             int low = (u8)pair;
@@ -71,16 +64,10 @@ int func_ov002_02226574(struct Input *self) {
             if (!func_0202e234(id)) {
                 func_ov002_021de480(side,data_ov002_022ce288.count,0,self->code);
             } else if (side != c) {
-                func_ov002_021e2d94(side,data_ov002_022ce288.count,0,!(*(unsigned *)((char *)data_ov002_022cf1ac + (side & 1) * 0x868 + data_ov002_022ce288.count * 20) & 1));
+                func_ov002_021e2d94(side,data_ov002_022ce288.count,0,!(data_ov002_022cf16c.players[side & 1].slots[data_ov002_022ce288.count].flags & 1));
             }
             return 0;
         }
     }
     return 0;
 }
-
-
-
-
-
-

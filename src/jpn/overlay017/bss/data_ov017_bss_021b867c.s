@@ -2,9 +2,9 @@
 
         .bss
 
-        .global data_ov017_021b867c
-data_ov017_021b867c:
+        .global gOv017_PlayerPalettes
+gOv017_PlayerPalettes:
         .space 0xc
-        .global data_ov017_021b8688
-data_ov017_021b8688:
+        .global gOv017_PlayerDestructor
+gOv017_PlayerDestructor:
         .space 0xc

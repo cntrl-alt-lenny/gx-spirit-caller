@@ -1,3 +1,4 @@
+#include "../game/ov002_duel.h"
 #include "ov002_core.h"
 
 struct Self02236814Arg {
@@ -14,27 +15,18 @@ struct Self02236814Arg {
     u16 _pad15 : 1;
 };
 
-struct Row02236814 {
-    u32 _p0 : 13;
-    u32 lo : 1;
-    u32 _p1 : 8;
-    u32 hi : 8;
-    u32 _p2 : 2;
-};
-
-extern char data_ov002_022cf08c[];
 extern void func_ov002_021d8814(int player, int idx, int value);
 extern int func_ov002_021de820(int a, int b, int c);
 
 int func_ov002_02236724(int arg0, struct Self02236814Arg *self) {
-    struct Row02236814 *row;
+    Ov002CardWord *row;
 
     self->bit1 = 1;
     self->bit2 = self->bit1;
     self->bit3 = self->bit2;
 
-    row = (struct Row02236814 *)(data_ov002_022cf08c + (self->b0 & 1) * 0x868 + 0x30 + self->idx5 * 20);
-    if (row->hi * 2 + row->lo == self->val9) {
+    row = &data_ov002_022cf08c.players[self->b0 & 1].slots[self->idx5].card;
+    if (row->index * 2 + row->player == self->val9) {
         func_ov002_021d8814(self->b0, self->idx5, self->val9);
         func_ov002_021de820(arg0, self->b0, self->idx5);
     }

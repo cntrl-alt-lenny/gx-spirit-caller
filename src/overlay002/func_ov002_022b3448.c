@@ -1,4 +1,7 @@
 #include <nitro/types.h>
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
 typedef struct { void *file; int f4, f8, fc; short f10, f12; unsigned short f14; char tail[0x12]; } Config;
 typedef struct { int v[6]; } Table;
@@ -6,9 +9,7 @@ extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Config *o);
 extern void *func_02006c0c(const char *name, int heap, int flag);
 extern void *func_0201d738(void *self);
-extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void Task_Invoke(void *p);
-extern s32 OS_SPrintf(s8 *buffer, const s8 *format, ...);
 extern Table data_ov002_022ca778, data_ov002_022ca760;
 extern int data_ov002_022cd73c[];
 extern s8 data_ov002_022ccaf8[], data_ov002_022ccb18[];
@@ -36,7 +37,7 @@ void func_ov002_022b3448(char *self, int kind) {
     src = func_0201d738(cfg.file);
     for (y = 0; y < 5; y++) {
         for (x = 0; x < 2; x++) {
-            func_02094550((int *)(src + (x * 5 + y) * 128), (int *)(0x6400000 + (y * 2 + x) * 128) + 0xa60, 128);
+            MIi_CpuCopyFast((int *)(src + (x * 5 + y) * 128), (int *)(0x6400000 + (y * 2 + x) * 128) + 0xa60, 128);
         }
     }
     Task_Invoke(cfg.file);

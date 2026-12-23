@@ -1,13 +1,12 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 typedef struct S { int f0,f4,f8,fc,f10; int pad14[6]; int f2c,f30,f34; } S;
 struct G { int f0,f4,f8,fc,f10,f14,f18,f1c,f20,f24; };
-struct State { char pad[0xd30]; int step; };
 struct Bits { u32 id:9,side:1,slot:4,flag:1,face:1,a:1,b:1,rest:14; };
 typedef union { struct Bits b; u32 raw; } Extra;
 extern S data_ov002_022cd420[];
 extern struct G data_ov002_022cd3f4;
-extern struct State data_ov002_022d016c;
+
 extern int func_0202f9e8(int);
 extern int func_ov002_021badb0(S *);
 extern int func_ov002_021c8940(int player, int slot);
@@ -29,14 +28,14 @@ int func_ov002_0225e870(int side) {
     int flag;
     Extra extra;
     if (data_ov002_022cd3f4.f8 != 0) return 1;
-    switch (data_ov002_022d016c.step) {
+    switch (data_ov002_022cf16c.battleStepState) {
     case 0:
         if (func_ov002_02254a84() != 0) return 0;
         if (func_ov002_022561e0() != 0) return 0;
         packed = pack(other, data_ov002_022cd3f4.f20, q->f10);
         if (q->f10 == 0x1770 && data_ov002_022cd3f4.f24 != 0)
             func_ov002_021e30b4(packed,(u16)q->fc,0);
-        data_ov002_022d016c.step++;
+        data_ov002_022cf16c.battleStepState++;
         return 0;
     case 1:
         packed = pack(side, data_ov002_022cd3f4.f1c, p->f10);

@@ -3,7 +3,7 @@
 extern char data_ov004_0220afe0[];
 
 void func_ov004_021f601c(void) {
-    func_ov004_021e3b10(data_ov004_0220afe0, func_0208fb28);
+    func_ov004_021e3b10(data_ov004_0220afe0, GX_LoadBG2Scr);
     *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & ~3) | 3;
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & ~3) | 3;
     *(volatile u16 *)0x0400000a = (*(volatile u16 *)0x0400000a & ~3) | 3;

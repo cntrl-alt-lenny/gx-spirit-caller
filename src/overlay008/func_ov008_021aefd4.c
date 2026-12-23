@@ -1,3 +1,5 @@
+#include <nitro/os_format.h>
+
 typedef struct {
     void *task;
     int pad04[2];
@@ -19,7 +21,6 @@ extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
 extern void *func_02006c0c(void *name, int heap, int flags);
 extern void Task_Invoke(void *p);
-extern int OS_SPrintf(signed char *buffer, const signed char *format, ...);
 typedef struct { unsigned short id; char pad[0x32]; } Entry;
 extern Entry data_ov008_021b2790[];
 typedef struct { char pad[0x34]; int mode; } State;

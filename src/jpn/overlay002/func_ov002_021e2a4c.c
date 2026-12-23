@@ -8,6 +8,7 @@
  * out-of-line (else), matching the orig block order (mwcc emits the if-body
  * inline and the else branch out-of-line).
  */
+#include "../game/ov002_duel.h"
 
 struct ce288 {
     char _a[1484];
@@ -18,18 +19,17 @@ struct ce288 {
     char _b[172];
     int f1672;
 };
-struct d016c { char _a[3308]; int f3308; char _b[28]; int f3340; };
 
 extern struct ce288 data_ov002_022ce1a8;
-extern struct d016c data_ov002_022d008c;
+
 extern int data_ov002_022cd664[];
 extern int func_ov002_021b1490(int a, int b, unsigned short *c, int d);
 
 void func_ov002_021e2a4c(int unused0) {
     unsigned short local;
     if (data_ov002_022ce1a8.f1496 != 0) return;
-    if (data_ov002_022d008c.f3340 == 0 ||
-        data_ov002_022cd664[data_ov002_022d008c.f3308] != 2) {
+    if (data_ov002_022cf08c.linked == 0 ||
+        data_ov002_022cd664[data_ov002_022cf08c.turnPlayer] != 2) {
         int old = data_ov002_022ce1a8.f1484;
         data_ov002_022ce1a8.f1484 = old + 1;
         if (old != 0) return;

@@ -1,3 +1,5 @@
+#include <nnsys/g3d_ge.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -10,8 +12,7 @@ struct Ctx {
  struct Mat *out; char padb8[0x1c]; u8 *data; char padd8[0x10];
  void (*decode)(struct Mat *,short *,u8 *,int); void (*emit)(struct Mat *); char padf0[0x3c]; struct Mat local;
 };
-extern void func_02084d24(int cmd,void *src,int n);
-extern void func_020946c4(void *dst);
+extern void MI_Zero36B(void *dst);
 extern u8 data_020bee68[][4];
 extern u8 data_020bee69[][4];
 extern u8 data_020bee6a[][4];
@@ -33,7 +34,7 @@ void func_02083cf0(struct Ctx *c,int mode)
   if (mode==0x40 || mode==0x60) len++;
   if (mode==0x20 || mode==0x60) {
    len++;
-   if (!(c->flags & 0x100)) { int v=c->pc[4]; func_02084d24(0x14,&v,1); }
+   if (!(c->flags & 0x100)) { int v=c->pc[4]; NNS_G3dGeBufferOP_N(0x14,&v,1); }
   }
   c->pc += len;
   return;
@@ -42,7 +43,7 @@ void func_02083cf0(struct Ctx *c,int mode)
   int v;
   len++;
   if (mode==0x40) v=c->pc[4]; else v=c->pc[5];
-  if (!(c->flags & 0x100)) func_02084d24(0x14,&v,1);
+  if (!(c->flags & 0x100)) NNS_G3dGeBufferOP_N(0x14,&v,1);
  }
  c->out=&c->local;
  if(c->cb!=0) st=c->state; else st=0;
@@ -68,7 +69,7 @@ void func_02083cf0(struct Ctx *c,int mode)
     else if(*h&8) {
      axis=(*h&0xf0)>>4;
      x=p[0]; y=p[1];
-     func_020946c4(mat->m);
+     MI_Zero36B(mat->m);
      mat->m[axis]=(*h&0x100)?-0x1000:0x1000;
      p+=2;
      mat->m[data_020bee68[axis][0]]=x;
@@ -96,7 +97,7 @@ void func_02083cf0(struct Ctx *c,int mode)
  if(st==3) { c->flags &= ~0x40; c->cb(c); busy=c->flags&0x40; } else busy=0;
  if(mode==0x20 || mode==0x60) {
   len++;
-  if(busy==0 && !(c->flags&0x100)) { int v=c->pc[4]; func_02084d24(0x13,&v,1); }
+  if(busy==0 && !(c->flags&0x100)) { int v=c->pc[4]; NNS_G3dGeBufferOP_N(0x13,&v,1); }
  }
  c->pc+=len;
 }

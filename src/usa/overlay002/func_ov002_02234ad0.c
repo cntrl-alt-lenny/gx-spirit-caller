@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
+
 typedef struct Card {
     u16 id;
     u16 side : 1;
@@ -13,16 +14,15 @@ typedef struct Card {
     u16 owner : 1;
     u16 unused6 : 15;
 } Card;
-struct State { char pad[0xd0]; unsigned int flags; };
 struct Positions { int side0; int side1; int pad[5]; int pos0; int pos1; };
-extern struct State data_ov002_022d008c;
+
 extern struct Positions data_ov002_022cd314;
 extern int func_ov002_021de318(int a, int b);
 extern int func_ov002_021df728(Card *card, int side, int amount);
 extern void func_ov002_021e2a4c(int unused0);
 extern void func_ov002_021e2b6c(int unused0);
 int func_ov002_02234ad0(Card *card) {
-    unsigned int flags = data_ov002_022d008c.flags;
+    unsigned int flags = data_ov002_022cf08c.flags;
     int mask = 0;
     int result;
     if (flags & 1) return 0;

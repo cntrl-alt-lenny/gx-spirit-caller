@@ -1,33 +1,28 @@
-typedef struct { unsigned card:13; unsigned flag:1; unsigned pad:8; unsigned count:8; unsigned rest:2; } Card;
-typedef struct { unsigned packed; unsigned pad; unsigned short value; char pad2[6]; unsigned flags; } Slot;
-typedef struct { char pad[0x30]; Slot slots[5]; char tail[0x7d4]; } Bank;
-typedef struct { char pad[0xd28]; unsigned index; } State;
-extern char data_ov002_022cf16c[];
-extern State data_ov002_022d016c;
+#include "game/ov002_duel.h"
+
 extern int func_ov002_021b9ecc(int player, int slot);
 extern int func_0202e2c8(int unused0);
 extern int func_0202ed04(int id);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
 int func_ov002_02263c64(int self, int arg) {
     unsigned i;
-    for (i = data_ov002_022d016c.index; i < 10; i = ++data_ov002_022d016c.index) {
+    for (i = data_ov002_022cf16c.scanIndex; i < 10; i = ++data_ov002_022cf16c.scanIndex) {
         int player;
         unsigned slot = i % 5;
         player = self ^ (i / 5);
         unsigned card;
-        Bank *base = (Bank *)((player & 1) * 0x868 + (int)data_ov002_022cf16c);
-        unsigned offset = slot * 20;
-        char *p = (char *)base + 0x30;
-        card = ((Card *)(p + offset))->card;
+        Ov002Player *base = &data_ov002_022cf16c.players[player & 1];
+        Ov002Slot *p = base->slots;
+        card = p[slot].card.id;
         int id = func_ov002_021b9ecc(player, slot);
         if (func_0202e2c8(card) && func_0202ed04(id)) {
-            unsigned flags = *(unsigned *)((char *)base + offset + 0x40);
-            unsigned value = *(unsigned short *)((char *)base + offset + 0x38);
+            unsigned flags = base->slots[slot].flags;
+            unsigned value = base->slots[slot].active;
             value &= ~((flags >> 6) & 1);
             if (value & ~(((flags >> 1) | (flags >> 2)) & 1)) {
                 unsigned field;
                 unsigned sign;
-                Card *w = (Card *)(p + offset);
+                Ov002CardWord *w = &p[slot].card;
                 unsigned short param;
                 sign = player << 31;
                 field = slot << 16;
@@ -36,9 +31,9 @@ int func_ov002_02263c64(int self, int arg) {
                 sign |= 0xa200000;
                 field &= 0x1f0000;
                 packed = (unsigned short)id | (sign | field);
-                param = w->count * 2 + w->flag;
+                param = w->index * 2 + w->player;
                 if (func_ov002_021e30b4(packed, (unsigned short)param, arg)) {
-                    ++data_ov002_022d016c.index;
+                    ++data_ov002_022cf16c.scanIndex;
                     return 0;
                 }
             }
@@ -46,14 +41,3 @@ int func_ov002_02263c64(int self, int arg) {
     }
     return 1;
 }
-
-
-
-
-
-
-
-
-
-
-

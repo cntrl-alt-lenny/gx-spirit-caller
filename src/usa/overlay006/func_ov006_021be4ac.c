@@ -1,9 +1,10 @@
+#include <nitro/mi.h>
+
 extern char data_ov006_0224f328[];
 extern unsigned short func_ov006_021b6c00(char *base, int idx, int flag);
 extern unsigned short func_ov006_021b6c1c(char *p, int sel, int idx, int flag);
 extern int func_ov006_021b8d4c(char *p, int card, int mode, int flag);
 extern int func_ov006_021b8e7c(void *p);
-extern void func_02094500(void *p, int value, unsigned size);
 struct Entry { int a,b,start,count,pages,e,f; unsigned char status[4]; unsigned mode:1; unsigned more:1; unsigned rest:30; };
 struct Object { char pad[0x40]; int busy; char gap[12]; int selection; char gap2[76]; struct Entry entries[5]; };
 int func_ov006_021be4ac(struct Object *obj) {
@@ -17,7 +18,7 @@ int func_ov006_021be4ac(struct Object *obj) {
     entry->more = entry->pages > limit;
     if (obj->busy == 0) {
         if (entry->mode) {
-            func_02094500(entry->status,0,4);
+            MI_CpuFill8(entry->status,0,4);
         } else {
             for (i=0;i<limit;i++) {
                 int card=func_ov006_021b6c1c(base,obj->selection,entry->start+i,entry->mode);

@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Obj {
  u16 first;
  u16 side:1; u16 slot:5; u16 unused2:10;
@@ -12,8 +13,7 @@ extern void func_ov002_021e2550(void *self, int a, int b, int c);
 extern void func_ov002_021e2570(int a, int b, int c);
 extern int func_ov002_021e286c(int arg0);
 extern int data_ov002_022cd3f4[];
-struct Player { char pad[0x120]; int cards[466]; };
-extern struct Player data_ov002_022cf16c[];
+
 int func_ov002_022304d4(struct Obj *self, struct Obj *other) {
  unsigned int packed;
  int kind;
@@ -33,8 +33,8 @@ int func_ov002_022304d4(struct Obj *self, struct Obj *other) {
  } else if (kind == 11) {
   int side = other->side;
   int index = (u16)(packed >> 16);
-  struct Player *row = &data_ov002_022cf16c[side & 1];
-  func_ov002_021e2550(side, (u16)index, (int)&row->cards[(u16)index], side != self->side);
+  Ov002Player *row = &data_ov002_022cf16c.players[side & 1];
+  func_ov002_021e2550(side, (u16)index, (int)&row->hand[(u16)index], side != self->side);
  } else if (kind == 13) {
   int side = packed & 0xff;
   func_ov002_021e2570(side, (u16)(packed >> 16), side != self->side);
@@ -42,5 +42,3 @@ int func_ov002_022304d4(struct Obj *self, struct Obj *other) {
  }
  return 0;
 }
-
-

@@ -1,7 +1,8 @@
-/* ov009 ctor/dtor pair — referenced by __sinit_ov009_021ad8c0. */
+#include "game/ov009_core.h"
 
-void func_ov009_021ab840(void) {
+/* The start-up code calls the first one and registers the second. Both do nothing. */
+void Ov009_ConstructKeypad(Keypad *keypad) {
 }
 
-void func_ov009_021ab844(void) {
+void Ov009_DestroyKeypad(Keypad *keypad) {
 }

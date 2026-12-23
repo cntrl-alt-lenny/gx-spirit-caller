@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_duel.h"
+
 struct Obj {
  u16 id;
  u16 side:1; u16 rest2:15;
@@ -7,9 +7,7 @@ struct Obj {
 };
 struct Slot { u32 id:13; u32 rest:19; char pad[4]; u16 active; char tail[10]; };
 extern char data_ov002_022ce1a8[];
-extern char data_ov002_022d0d8c[];
-struct Player { char pad[0x30]; struct Slot slots[5]; char tail[0x7d4]; };
-extern struct Player data_ov002_022cf08c[];
+
 extern char *func_0202b7dc(int idx);
 extern void func_ov002_021ae350(int a, const char *src);
 extern int func_ov002_021c92ec(int a, int b, int bit);
@@ -24,19 +22,19 @@ int func_ov002_0221a768(struct Obj *self) {
   func_ov002_0226b000(self->side, self->id, 2, 0xff);
   return 0x7f;
  case 0x7f:
-  func_ov002_0226b000(1-self->side, self->id, 1, *(u16 *)(data_ov002_022d0d8c+0xb0));
+  func_ov002_0226b000(1-self->side, self->id, 1, data_ov002_022cf08c.replyValues[0]);
   return 0x7e;
  case 0x7e:
-  func_ov002_021ae350(self->side, func_0202b7dc(*(u16 *)(data_ov002_022d0d8c+0xb2)));
+  func_ov002_021ae350(self->side, func_0202b7dc(data_ov002_022cf08c.replyValues[1]));
   return 0x7d;
  case 0x7d:
-  bit = *(u16 *)(data_ov002_022d0d8c+0xb2);
+  bit = data_ov002_022cf08c.replyValues[1];
   mask = 0;
   for (i=0;i<2;i++) {
    if (i) side=self->side; else side=1-self->side;
    for (j=0;j<5;j++) {
-    
-    if (data_ov002_022cf08c[side&1].slots[j].id && data_ov002_022cf08c[side&1].slots[j].active) {
+
+    if (data_ov002_022cf08c.players[side&1].slots[j].card.id && data_ov002_022cf08c.players[side&1].slots[j].active) {
      if (func_ov002_021c92ec(side,j,bit)) mask |= 1 << (side*16+j);
     }
    }
@@ -46,4 +44,3 @@ int func_ov002_0221a768(struct Obj *self) {
  }
  return 0;
 }
-

@@ -2,7 +2,7 @@
  * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
  * cm-data-inference-probe methodology — no .inc oracle
  * exists for this blob). Evidence: 2 unmatched .s consumers
- * (func_020acec0.s, func_020ade28.s), 6 total access sites, every one
+ * (parse_format__wide.s, float2str__wide.s), 6 total access sites, every one
  * `base + idx*2` for a runtime-variable idx, all `ldrh` (unsigned
  * halfword loads) — a genuine stride-2, 256-record, single-u16-field
  * table, not a fixed-offset read. Content corroboration: the low 128

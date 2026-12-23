@@ -1,16 +1,20 @@
+#include <nitro/mi.h>
+
 typedef void *(*fn_02032e38_t)(void *a, int b);
 typedef struct { char _pad[0xebc]; fn_02032e38_t fn; } ctx_02032e38_t;
+typedef struct { char pad[0x80]; void *entries; } Inner;
+typedef struct { char pad[0xdfc]; Inner inner; } Context;
+
 extern void *func_02032e38(ctx_02032e38_t *ctx, int size, int align);
-extern void func_020945f4(void *dst, int val, unsigned int size);
-typedef struct { char pad[0xc80]; void *entries[1]; } state_t;
-int func_020326d4(ctx_02032e38_t *obj, int count) {
-    state_t *state = (state_t *)((char *)obj + 0x1fc);
-    void **entries = state->entries;
+
+int func_020326d4(Context *ctx, int count) {
+    Inner *inner = &ctx->inner;
     int size;
-    if (*entries != 0) return -1;
+
+    if (inner->entries != 0) return -1;
     size = count * 12;
-    *entries = func_02032e38(obj, size, 4);
-    if (*entries == 0) return -1;
-    func_020945f4(*entries, 0, size);
+    inner->entries = func_02032e38((ctx_02032e38_t *)ctx, size, 4);
+    if (inner->entries == 0) return -1;
+    MI_CpuFill8(inner->entries, 0, size);
     return 0;
 }

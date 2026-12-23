@@ -6,11 +6,11 @@ typedef struct {
 } Conn;
 
 extern int func_0205ff4c(void *p, char *msg);
-extern int func_02056ac4(Conn **pp, int a1, int a2, int a3);
+extern int func_02056ac4(Conn **pp, int a1, int a2, char *a3);
 extern char data_020ffb30[];
 extern char data_020ffb84[];
 
-int func_02055318(Conn **pp, int a1, int a2) {
+int func_02055318(Conn **pp, int a1, char *a2) {
     Conn *c;
 
     if (pp == 0 || (c = *pp) == 0) {

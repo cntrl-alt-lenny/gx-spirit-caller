@@ -1,11 +1,11 @@
-; func_02099ab4 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; CP_SaveContext — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_02099ab4
+        .global CP_SaveContext
         .arm
-func_02099ab4:
+CP_SaveContext:
     ldr r1, _LIT0
     stmfd sp!, {r4}
     ldmia r1, {r2, r3, r4, ip}

@@ -1,10 +1,11 @@
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { unsigned char pad[0x19]; unsigned char mode; unsigned char pad1[6]; u32 start, end, base; } Info;
 typedef struct { u32 pos; short sequence; unsigned char pad[6]; u32 offset; u16 sample; unsigned char tail[14]; } Stream;
 typedef struct { unsigned char pad[0x60]; int handles[2]; u32 base, stereo, limit; Info *info; Stream *streams; unsigned char pad7c[0x34]; u16 flags, samples; unsigned char padb4[4]; u16 channels; unsigned char padba[4]; unsigned char stride; } Obj;
 extern int func_01ff8000(int *pos, int offset, void *buf, int count);
-extern void func_020945f4(void *dst, int value, u32 count);
 int func_0203af58(Obj *self, char **buffers, int index) {
     int i = 0;
     Stream *base = &self->streams[index];
@@ -44,7 +45,7 @@ int func_0203af58(Obj *self, char **buffers, int index) {
                 stream->offset = self->info->start;
                 if (self->info->mode == 0) {
                     int remain = samples - count;
-                    if (remain > 0) func_020945f4(dest + bytes, 0, remain * stride);
+                    if (remain > 0) MI_CpuFill8(dest + bytes, 0, remain * stride);
                     done = samples;
                     stream->sample = (u16)samples;
                     stream->offset = self->info->end;

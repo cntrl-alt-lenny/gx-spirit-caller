@@ -1,11 +1,11 @@
-; func_02092784 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; DC_StoreAll — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_02092784
+        .global DC_StoreAll
         .arm
-func_02092784:
+DC_StoreAll:
     mov r1, #0x0
 .L_4:
     mov r0, #0x0

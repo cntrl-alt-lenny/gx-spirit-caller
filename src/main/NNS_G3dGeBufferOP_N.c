@@ -1,0 +1,39 @@
+/* data_021a4824 is volatile because the original reloads it at each of three
+ * tests; a plain int is CSE'd by both compiler tiers and no longer matches. */
+#include <nitro/mi.h>
+
+struct Buf { int count; int data[1]; };
+
+extern struct Buf *data_021a4820;
+extern volatile int data_021a4824;
+
+extern void NNS_G3dGeWaitSendDL(void);
+extern void NNS_G3dGeFlushBuffer(void);
+
+void NNS_G3dGeBufferOP_N(int cmd, void *src, int n)
+{
+    if (data_021a4820 != 0) {
+        if (data_021a4824 != 0) {
+            int idx = data_021a4820->count;
+            if ((unsigned)(idx + 1 + n) <= 0xc0) {
+                data_021a4820->count = idx + 1;
+                data_021a4820->data[idx] = cmd;
+                if (n == 0) {
+                    return;
+                }
+                MIi_CpuCopyFast(src, &data_021a4820->data[data_021a4820->count], n * 4);
+                data_021a4820->count += n;
+                return;
+            }
+        }
+        if (data_021a4820->count != 0) {
+            NNS_G3dGeFlushBuffer();
+        } else if (data_021a4824 != 0) {
+            NNS_G3dGeWaitSendDL();
+        }
+    } else if (data_021a4824 != 0) {
+        NNS_G3dGeWaitSendDL();
+    }
+    *(int *)0x04000400 = cmd;
+    MIi_CpuSend32(src, (void *)0x04000400, n * 4);
+}

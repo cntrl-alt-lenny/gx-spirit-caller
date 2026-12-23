@@ -1,6 +1,6 @@
 /* _fflt: int-to-float software conversion (round-to-nearest-even),
  * using `clz` for mantissa normalization. mwcc 2.0 has no clz idiom
- * recognition (see func_02079d64.c), so a plain C cast/loop won't
+ * recognition (see WcmCountBits.c), so a plain C cast/loop won't
  * reproduce this; ships as inline asm, direct transliteration of the
  * target disassembly.
  */

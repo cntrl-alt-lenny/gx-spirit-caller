@@ -1,29 +1,26 @@
 #include <nitro/os_thread.h>
+#include <nitro/cps_soc.h>
+#include <nitro/mi.h>
+#include <nitro/os_sync.h>
+#include <nitro/os_time.h>
+
 extern char data_020fe78c[];
 extern int data_0219ef1c;
-extern void func_02041520(void);
+extern unsigned int func_02041520(unsigned int errors);
 extern int func_02041ca8(void *);
 extern int func_02041da8(void *);
 extern void func_02041dbc(char *);
 extern int func_02041e18(char *);
 extern void func_0207034c(void);
-extern int func_0207039c(void);
-extern unsigned int func_02070430(int,int);
-extern void func_0207092c(int);
-extern int func_02070a38(int *);
-extern void func_02070bac(void);
-extern void func_02070c40(void);
-extern int func_02070d34(void);
-extern void func_02070f24(void);
-extern void func_02070f44(void);
+extern int CPS_SocGetLength(void);
+extern unsigned int CPS_SocWrite(int,int);
+extern int CPS_SocRead(int *);
+extern void CPS_TcpClose(void);
+extern void CPS_TcpShutdown(void);
+extern int CPS_TcpConnect(void);
 extern void func_02070f78(int,int,int);
-extern void func_02071010(void);
-extern void func_020746ec(int);
-extern void func_02077a88(int,int);
-extern void func_02092748(OSMutex *);
-extern void func_020927b8(char *);
-extern long long func_020930b0(void);
-extern void func_020945f4(void *,int,int);
+extern void CPS_SetSsl(int);
+extern void CPS_SetRootCa(int,int);
 extern void func_02094688(const void *,void *,int);
 extern int func_020aaddc(const char *);
 extern unsigned long long _ll_udiv(unsigned long long,unsigned long long);
@@ -48,22 +45,22 @@ void func_02041978(char *self) {
     func_02041dbc(self);
     address = func_02041da8(self);
     if (address == 0) { *(int *)(self + 0x1020) = 2; return; }
-    func_02070f44();
+    CPS_SocUse();
     if (*(int *)(self + 0x112c) == 1) {
-        func_020945f4(conn,0,0x830);
-        *(void (**)(void))(conn + 0x810) = func_02041520;
+        MI_CpuFill8(conn,0,0x830);
+        *(unsigned int (**)(unsigned int errors))(conn + 0x810) = func_02041520;
         *(int *)(conn + 0x800) = *(int *)(self + 0x1124);
         *(char **)(settings + 0xc) = conn;
-        func_02077a88((int)data_020fe78c,11);
-        func_020746ec(1);
+        CPS_SetRootCa((int)data_020fe78c,11);
+        CPS_SetSsl(1);
     }
     func_02070f78(0,*(unsigned short *)(self + 0x1130),address);
-    if (func_02070d34() != 0) {
+    if (CPS_TcpConnect() != 0) {
         *(int *)(self + 0x1020) = 3;
-        func_02070f24(); func_02071010(); return;
+        CPS_SocRelease(); CPS_SocUnRegister(); return;
     }
     request = *(char **)(self + 0x19f4);
-    count = (int)func_02070430((int)request,func_020aaddc(request));
+    count = (int)CPS_SocWrite((int)request,func_020aaddc(request));
     if (count <= 0) { *(int *)(self + 0x1020) = 5; }
     else {
         func_0207034c();
@@ -71,16 +68,16 @@ void func_02041978(char *self) {
         else {
             buf->cur = buf->data;
             buf->end = buf->data + buf->size;
-            start = func_020930b0();
+            start = OS_GetTick();
             for (;;) {
                 if (data_0219ef1c == 0) { *(int *)(self + 0x1020) = 5; goto cleanup; }
-                count = func_0207039c();
+                count = CPS_SocGetLength();
                 if (count < 0) {
                     break;
                 }
                 if (count > 0) {
-                    start = func_020930b0();
-                    src = (char *)func_02070a38(&count);
+                    start = OS_GetTick();
+                    src = (char *)CPS_SocRead(&count);
                     if (src == 0) {
                         break;
                     }
@@ -89,26 +86,26 @@ void func_02041978(char *self) {
                     buf->cur += n;
                     *buf->cur = 0;
                     if (parsed == 1) {
-                        func_020927b8(self + 0x1a14);
+                        OS_LockMutex(self + 0x1a14);
                         *(int *)(self + 0x1a30) += n;
-                        func_02092748((OSMutex *)(self + 0x1a14));
+                        OS_UnlockMutex((OSMutex *)(self + 0x1a14));
                     } else parsed = func_02041ca8(self);
                     if ((unsigned int)count > (unsigned int)n) {
-                        func_0207092c(count);
+                        CPS_SocConsume(count);
                         break;
                     }
-                    func_0207092c(n);
+                    CPS_SocConsume(n);
                 }
                 if (*(int *)(self + 0x1a2c) >= 0 && *(int *)(self + 0x1a30) >= *(int *)(self + 0x1a2c)) {
                     break;
                 }
-                if (_ll_udiv((func_020930b0() - start) << 6,33514) > (unsigned long long)(long long)timeout) { *(int *)(self + 0x1020) = 6; goto cleanup; }
+                if (_ll_udiv((OS_GetTick() - start) << 6,33514) > (unsigned long long)(long long)timeout) { *(int *)(self + 0x1020) = 6; goto cleanup; }
                 if (func_02041e18(self) == 0) { *(int *)(self + 0x1020) = 7; goto cleanup; }
             }
-            func_02070c40(); func_02070bac(); func_02070f24(); func_02071010();
+            CPS_TcpShutdown(); CPS_TcpClose(); CPS_SocRelease(); CPS_SocUnRegister();
             *(int *)(self + 0x1020) = 8; return;
         }
     }
 cleanup:
-    func_02070c40(); func_02070bac(); func_02070f24(); func_02071010();
+    CPS_TcpShutdown(); CPS_TcpClose(); CPS_SocRelease(); CPS_SocUnRegister();
 }

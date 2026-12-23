@@ -1,3 +1,5 @@
+#include <runtime/stdio.h>
+
 typedef struct { int active; int id; } Pair;
 extern Pair data_ov002_022d281c[];
 extern int data_ov002_022d1a18[];
@@ -6,7 +8,6 @@ extern int data_ov002_022ccb54[];
 extern char data_ov002_022ccee4[];
 extern int func_020371b8(int a0, int r1, int r2, int r3);
 extern int func_02037d70(int modeArg, void *arg1, void *arg2);
-extern int func_020a9698(char *dest, const char *format, ...);
 extern int func_ov002_022bda78(Pair *array, int id, int flags, void *position, int arg);
 static inline int contains(int i, Pair *p) {
     for (; i < 16; i++, p++) {
@@ -30,7 +31,7 @@ int func_ov002_022bc970(char *self) {
             func_ov002_022bda78(data_ov002_022d281c, 0x15, 0, 0, 0);
             dest = self + 0x924;
             for (i = 0; i < 5; i++, dest += 0x28) {
-                func_020a9698(dest, data_ov002_022ccee4, data_ov002_022ccb54[i]);
+                sprintf(dest, data_ov002_022ccee4, data_ov002_022ccb54[i]);
             }
             *(int *)(self + 0xc60) = 2;
             *(int *)(self + 0xc64) = 0;

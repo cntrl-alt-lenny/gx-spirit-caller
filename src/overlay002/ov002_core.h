@@ -21,7 +21,9 @@ typedef unsigned int   u32;
 /* --- per-player core: 0x868 bytes/player, indexed (player & 1) ---------
  * The dominant Cluster-A globals. Stride between players is 0x868; index
  * a player's region with (player & 1) * 0x868 as a BYTE offset.            */
-#ifdef M2C_CONTEXT_BUILD
+#ifdef GAME_OV002_DUEL_H_
+/* game/ov002_duel.h came first and has declared data_ov002_022cf16c. */
+#elif defined(M2C_CONTEXT_BUILD)
 /* Mined by tools/build_struct_bank.py from 17 observed offsets across 51 access sites (brief 613). */
 struct Ov002022cf16c {
     /* omitted overlapping field at +0x0 */

@@ -1,10 +1,8 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
 extern int data_ov002_022cd744[];
-extern struct { char pad[0xd44]; int result; char pad2[0x28]; int side, index, extra; } data_ov002_022d016c;
-struct Slot { u32 id:13; u32 bit:1; u32 spare2:8; u32 value:8; u32 spare3:2; char pad[16]; };
-struct Player { char pad[0x30]; struct Slot cards[11]; char tail[0x75c]; };
-extern struct Player data_ov002_022cf16c[];
+
 extern int func_ov002_021ae484(int x);
 extern void func_ov002_022592ec(int arg0);
 extern int func_ov002_022593f4(void);
@@ -19,13 +17,13 @@ int func_ov002_022745f0(void) {
  case 0:
   data_ov002_022cd300.phase++;
  case 1:
-  if(data_ov002_022cd744[data_ov002_022cd300.player] == 1) data_ov002_022d016c.result = 1;
+  if(data_ov002_022cd744[data_ov002_022cd300.player] == 1) data_ov002_022cf16c.dialogResult = 1;
   else { func_ov002_0229cf10(buf, (const char *)2, 2); func_ov002_021ae484((int)buf); }
   data_ov002_022cd300.count = 0;
   data_ov002_022cd300.phase++;
   return 0;
  case 2:
-  if(data_ov002_022d016c.result == 0) return -1;
+  if(data_ov002_022cf16c.dialogResult == 0) return -1;
  case 4:
   if(data_ov002_022cd744[data_ov002_022cd300.player] == 1)
    func_ov002_02290500(data_ov002_022cd300.player, data_ov002_022cd300.card, func_ov002_02271524);
@@ -35,9 +33,9 @@ int func_ov002_022745f0(void) {
  case 3:
  case 5:
   if(func_ov002_022593f4() != 0) {
-   side = data_ov002_022d016c.side;
-   index = data_ov002_022d016c.index + data_ov002_022d016c.extra;
-   func_ov002_0229ade0(0x28, side, index, data_ov002_022cf16c[side & 1].cards[index].value * 2 + data_ov002_022cf16c[side & 1].cards[index].bit);
+   side = data_ov002_022cf16c.selectedPlayer;
+   index = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
+   func_ov002_0229ade0(0x28, side, index, data_ov002_022cf16c.players[side & 1].slots[index].card.index * 2 + data_ov002_022cf16c.players[side & 1].slots[index].card.player);
    data_ov002_022cd300.list[data_ov002_022cd300.count++] = (u8)side | ((u8)index << 8);
    data_ov002_022cd300.phase++;
    return 0;

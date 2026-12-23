@@ -1,19 +1,19 @@
-; func_ov018_021ab414 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov018_FadeInTitle — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov018_021ad780
-        .extern data_ov018_021ad7c8
+        .extern gOv018_Allocator
+        .extern gOv018_Title
         .extern func_0203737c
         .extern func_020379a8
         .extern func_02037ae4
-        .extern func_0208c79c
-        .extern func_0208c858
+        .extern GXx_SetMasterBrightness_
+        .extern GX_DispOn
         .extern _s32_div_f
-        .global func_ov018_021ab414
+        .global Ov018_FadeInTitle
         .arm
-func_ov018_021ab414:
+Ov018_FadeInTitle:
     stmdb sp!, {r3, r4, r5, lr}
     ldr r0, _LIT0
     ldr r4, _LIT1
@@ -74,7 +74,7 @@ func_ov018_021ab414:
     bic r0, r0, #0x3
     orr r0, r0, #0x3
     strh r0, [r1, #0x6]
-    bl func_0208c858
+    bl GX_DispOn
     ldr r1, _LIT3
     ldr r0, [r1]
     orr r0, r0, #0x10000
@@ -93,20 +93,20 @@ func_ov018_021ab414:
     mov r5, r0
     ldr r0, _LIT4
     mov r1, r5
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT5
     mov r1, r5
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, [r4, #0xc]
     cmp r0, #0x0
     movne r0, #0x0
     ldmneia sp!, {r3, r4, r5, pc}
     ldr r0, _LIT4
     mov r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT5
     mov r1, #0x0
-    bl func_0208c79c
+    bl GXx_SetMasterBrightness_
     ldr r0, _LIT0
     mov r1, #0x3c000
     str r1, [r0, #0x50]
@@ -114,8 +114,8 @@ func_ov018_021ab414:
     mov r0, #0x1
     str r0, [r4]
     ldmia sp!, {r3, r4, r5, pc}
-_LIT0: .word data_ov018_021ad780
-_LIT1: .word data_ov018_021ad7c8
+_LIT0: .word gOv018_Allocator
+_LIT1: .word gOv018_Title
 _LIT2: .word 0x04001008
 _LIT3: .word 0x04001000
 _LIT4: .word 0x0400006c

@@ -1,3 +1,6 @@
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct {
@@ -9,15 +12,12 @@ typedef struct {
 typedef struct { char pad[0x914]; u32 mode; } StateAlias;
 extern State data_0218cae8;
 extern StateAlias data_0218dae8;
-extern void func_0208d408(int v);
-extern void func_0208d314(int v);
 /* Fill32's assembly definition has a placeholder void signature; callers pass three arguments. */
-extern void Fill32(u32 value, void *dest, u32 size);
 int func_0200f838(u16 a, u16 b, u32 size, u32 source, u32 arg)
 {
     State *s = &data_0218cae8;
-    func_0208d408(a);
-    func_0208d314(b);
+    GX_SetBankForTex(a);
+    GX_SetBankForTexPltt(b);
     Fill32(0, s, 0x3148);
     data_0218dae8.mode = 1;
     switch (a) {

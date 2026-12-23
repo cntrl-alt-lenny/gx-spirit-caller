@@ -1,10 +1,11 @@
+#include <runtime/string.h>
+
 extern char data_02101cd0[], data_02101d18[], data_02101d38[], data_02101d48[];
 extern int data_0219e310;
 struct F0206b568;
 extern void func_0206b4f4(struct F0206b568 *self);
 /* Original caller explicitly supplies ctx to this singleton getter. */
 extern void *func_02068b94(void *ctx);
-extern char *func_020aad04(char *dst, const char *src);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern void func_0206a2a0(void *p, int value);
 extern int func_020552bc(void);
@@ -20,9 +21,9 @@ void func_0206b2a8(unsigned char *ctx, char *a, char *b, char *c,
     *(int *)(ctx + 0) = 1;
     func_0206b4f4((struct F0206b568 *)ctx);
     func_02068b94(ctx);
-    func_020aad04((char *)ctx + 0xc, a);
-    func_020aad04((char *)ctx + 0x30, b);
-    func_020aad04((char *)ctx + 0x54, c);
+    strcpy((char *)ctx + 0xc, a);
+    strcpy((char *)ctx + 0x30, b);
+    strcpy((char *)ctx + 0x54, c);
     *(int *)(ctx + 0x488) = callback;
     *(int *)(ctx + 0x48c) = 0;
     if (callback == 0)

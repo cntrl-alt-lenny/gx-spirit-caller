@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct list_node { struct list_node *prev; struct list_node *next; } list_node_t;
 typedef struct Node {
     list_node_t link;
@@ -15,7 +17,6 @@ typedef struct { char pad[0x1900]; Node *buckets[3]; Node *list; Node *other; un
 extern Globals data_0218cae8;
 extern int List_Unlink(list_node_t *node);
 /* The assembly implementation accepts value, destination and byte count. */
-extern void Fill32();
 extern void func_02010e98(void);
 int func_02010024(void *arg, Node *node, int kind) {
     Query *q = 0;

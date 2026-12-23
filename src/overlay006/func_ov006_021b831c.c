@@ -5,7 +5,7 @@
  * tail always copies one more halfword cell (position keyed by arg1) from
  * one of two sources (again chosen by arg2) to the same destination bank.
  * Returns 1. */
-extern void Copy32(void *src, void *dst, int n);
+#include <nitro/mi.h>
 
 int func_ov006_021b831c(char *base, int sel, int bank) {
     char *src, *dst;

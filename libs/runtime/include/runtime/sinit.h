@@ -14,9 +14,8 @@
  * than copy-pasting the extern into each of the 44 TUs.
  *
  * Provisional name: `__register_global_object`. This is the
- * CodeWarrior runtime library's canonical name for this routine
- * (identical spelling across pokediamond, pokeplatinum, and
- * NitroSDK-Decomp). When the decomper renames `func_020b42f4 →
+ * CodeWarrior runtime library's canonical name for this routine.
+ * When the decomper renames `func_020b42f4 →
  * __register_global_object` via `tools/rename_symbol.py`, every
  * include of this header resolves to the correct symbol
  * automatically — no per-TU `.c` edits needed because the address is

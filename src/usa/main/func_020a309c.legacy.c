@@ -17,8 +17,8 @@ extern unsigned char data_021a97a0[];
 /* No parameter list: the definition takes (int, void *, unsigned int, int,
  * unsigned short, unsigned char), but this caller stores the fifth argument
  * without narrowing it to 16 bits, which that prototype would force. */
-extern int func_020a0698();
-extern void func_020a31f0(void);
+extern int WM_SetGameInfo();
+extern void MBi_ClearSendStatus(void);
 extern unsigned int func_020a35c0(void);
 extern int func_020a35d4(void);
 int func_020a309c(void) {
@@ -27,7 +27,7 @@ int func_020a309c(void) {
 
     if (data_021a9770.first == 0) {
         d = func_020a35d4();
-        func_020a0698(0, data_021a97a0, 0x70, d, func_020a35c0(), 8);
+        WM_SetGameInfo(0, data_021a97a0, 0x70, d, func_020a35c0(), 8);
         return 0;
     }
     if (data_021a9770.current == 0 || data_021a9770.current->next == 0) {
@@ -36,7 +36,7 @@ int func_020a309c(void) {
         p = data_021a9770.current->next;
     }
     data_021a9770.current = p;
-    func_020a31f0();
+    MBi_ClearSendStatus();
     data_021a9770.field_e = data_021a9770.current->field_4b4;
     data_021a9770.state = 2;
     return 1;

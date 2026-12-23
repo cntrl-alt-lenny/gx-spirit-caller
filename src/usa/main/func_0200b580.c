@@ -1,7 +1,8 @@
 /* func_0200b580 — alloc a 0x18 task, zero it, then store six fields (base+off and plain). */
 
+#include <nitro/mi.h>
+
 extern void *Task_PostLocked(int size, int align, int flags);
-extern void Fill32(int val, void *dst, int n);
 
 typedef struct {
     char _p[0x18];

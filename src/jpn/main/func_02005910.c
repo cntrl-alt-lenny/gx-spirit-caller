@@ -1,21 +1,21 @@
 /* func_02005910: shutdown/reset sequence. 11 subsystem teardown calls,
- * then func_0208c7e4(1,0,0), func_0208c7c8(0), then zero a block of
+ * then GX_SetGraphicsMode(1,0,0), GXS_SetGraphicsMode(0), then zero a block of
  * display MMIO. r1 reaches 0x4001010 via +0x1000 from the 0x4000010 base;
  * 0x4001014 is a separate literal (engine B block).
  */
+#include <nitro/gx.h>
+
 extern void func_0208ce70(void);
 extern void func_0208cdc4(void);
 extern void func_0208ce5c(void);
 extern void func_0208cdb0(void);
 extern void func_0208ce38(void);
 extern void func_0208ce14(void);
-extern void func_0208cd88(void);
-extern void func_0208cd60(void);
+extern void GX_ResetBankForSubBGExtPltt(void);
+extern void GX_ResetBankForSubOBJExtPltt(void);
 extern void func_0208ce00(void);
 extern void func_0208cdec(void);
 extern void func_0208cdd8(void);
-extern void func_0208c7e4(int a, int b, int c);
-extern void func_0208c7c8(int a);
 
 void func_02005910(void) {
     volatile int *b = (volatile int *)0x4001014;
@@ -26,13 +26,13 @@ void func_02005910(void) {
     func_0208cdb0();
     func_0208ce38();
     func_0208ce14();
-    func_0208cd88();
-    func_0208cd60();
+    GX_ResetBankForSubBGExtPltt();
+    GX_ResetBankForSubOBJExtPltt();
     func_0208ce00();
     func_0208cdec();
     func_0208cdd8();
-    func_0208c7e4(1, 0, 0);
-    func_0208c7c8(0);
+    GX_SetGraphicsMode(1, 0, 0);
+    GXS_SetGraphicsMode(0);
 
     *(volatile int *)0x4000010 = 0;
     *(volatile int *)0x4000014 = 0;

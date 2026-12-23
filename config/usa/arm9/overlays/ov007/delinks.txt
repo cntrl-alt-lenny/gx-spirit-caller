@@ -147,3 +147,11 @@ src/usa/overlay007/bss/data_ov007_bss_02233420.s:
 src/usa/overlay007/func_ov007_021b2180.c:
     complete
     .text start:0x021b2180 end:0x021b21d8
+
+src/usa/overlay007/sinit_ov007_021b2e38.c:
+    complete
+    .init start:0x021b2e38 end:0x021b2e64
+
+src/usa/overlay007/sinit_ov007_021b2e64.c:
+    complete
+    .init start:0x021b2e64 end:0x021b2e90

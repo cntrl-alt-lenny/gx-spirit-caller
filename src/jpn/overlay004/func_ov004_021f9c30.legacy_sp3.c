@@ -5,31 +5,30 @@
  * returns 0 otherwise. */
 
 #include "ov004_wifi.h"
+#include <nitro/os_time.h>
+#include <nitro/wm_state.h>
 
 extern const u8 data_ov004_022096b8[];
 extern const ScanParam data_ov004_022096c4;
 
-extern u64 func_02092fc8(void);
-extern void func_020938b0(u8 *out);
-extern u16 func_0209e214(void);
-extern int func_0209e694(void *status);
+extern void OS_GetOwnerInfo(u8 *out);
 
 int func_ov004_021f9c30(UsbApCallback callback) {
     OwnerInfo owner;
 
     data_ov004_022939e0 = func_ov004_021ff71c(sizeof(UsbApSearch), 0x20);
     data_ov004_022939e0->callback = callback;
-    data_ov004_022939e0->scanStart = func_02092fc8();
+    data_ov004_022939e0->scanStart = OS_GetTick();
 
-    if (func_0209ef7c(data_ov004_022939e0, func_ov004_021f9a34, 3) == 2) {
+    if (WM_Initialize(data_ov004_022939e0, func_ov004_021f9a34, 3) == 2) {
         do {
-            func_0209e694(&data_ov004_022939e0->status);
+            WM_ReadStatus(&data_ov004_022939e0->status);
         } while (data_ov004_022939e0->status.state != 2);
 
         data_ov004_022939e0->scan = data_ov004_022096c4;
         data_ov004_022939e0->scan.scanBuf = data_ov004_022939e0->scanBuffer;
-        data_ov004_022939e0->scan.maxChannelTime = func_0209e214();
-        func_020938b0((u8 *)&owner);
+        data_ov004_022939e0->scan.maxChannelTime = WM_GetDispersionScanPeriod();
+        OS_GetOwnerInfo((u8 *)&owner);
         func_02094688(data_ov004_022096b8, data_ov004_022939e0->scan.name.id, 8);
         data_ov004_022939e0->scan.name.searching = 1;
         func_02094688(owner.nickName, data_ov004_022939e0->scan.name.nickname,

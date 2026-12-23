@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef struct { unsigned int w[26]; } Prefix;
 typedef struct {
     short h0;
@@ -23,7 +25,6 @@ struct F02023f4c {
     unsigned short fcc;
 };
 /* Fill32's assembly definition has no C parameters; its ABI uses r0-r2. */
-extern void Fill32(unsigned int value, void *dest, unsigned int size);
 extern int func_02023eb8(Flags *o);
 extern int func_02023f28(char *p);
 extern int func_02023f4c(struct F02023f4c *self);

@@ -1,3 +1,7 @@
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
 typedef struct {
     void *resource;
     unsigned char pad4[8];
@@ -16,15 +20,11 @@ typedef struct {
     unsigned char tail[8];
 } Obj;
 extern char data_ov016_021b9020[], data_ov016_021b9040[], data_ov016_021bab44[];
-extern void func_02094504(int value, void *dst, unsigned int count);
 extern int func_0201d47c(Obj *o);
 extern void *func_02006c0c(void *name, int heap, int flag);
 extern int func_0201e5b8(Obj *o);
 extern void Task_Invoke(void *p);
 extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short c2);
-extern void func_02094550(int *src, int *dst, unsigned int count);
-extern unsigned short *func_0208e220(void);
-extern void func_0208c884(unsigned short *a0, int a1);
 extern int func_ov016_021b3650(void *p);
 int func_ov016_021b2b2c(void *p) {
     Obj obj;
@@ -32,7 +32,7 @@ int func_ov016_021b2b2c(void *p) {
     unsigned short *map;
     unsigned short tile;
     int i, j;
-    func_02094504(0, data_ov016_021bab44, 0x9c);
+    MIi_CpuClearFast(0, data_ov016_021bab44, 0x9c);
     func_0201d47c(&obj);
     obj.resource = func_02006c0c(data_ov016_021b9020, 4, 0);
     obj.engine = 3;
@@ -43,8 +43,8 @@ int func_ov016_021b2b2c(void *p) {
     func_0201e5b8(&obj);
     Task_Invoke(obj.resource);
     func_02001bc8(palette, 0, 0x7fff);
-    func_02094550((int *)palette, (int *)0x05000040, 0x20);
-    map = func_0208e220() + 10;
+    MIi_CpuCopyFast((int *)palette, (int *)0x05000040, 0x20);
+    map = G2_GetBG0ScrPtr() + 10;
     tile = 2;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 22; j++) {
@@ -62,8 +62,8 @@ int func_ov016_021b2b2c(void *p) {
     obj.mode = 3;
     func_0201e5b8(&obj);
     Task_Invoke(obj.resource);
-    func_0208c884((unsigned short *)0x0400006c, -16);
-    func_0208c884((unsigned short *)0x0400106c, -16);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400006c, -16);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400106c, -16);
     *(unsigned int *)0x04000000 = (*(unsigned int *)0x04000000 & ~0x1f00) | 0x1800;
     *(unsigned int *)0x04001000 = (*(unsigned int *)0x04001000 & ~0x1f00) | 0x1800;
     func_ov016_021b3650(p);

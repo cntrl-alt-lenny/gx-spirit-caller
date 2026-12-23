@@ -5,12 +5,12 @@
  * 0x02102aa4/ab0/abc are carved separately (Group F1). Non-const:
  * main's .data spans 0x020c3bc0-0x02102c60 (delinks.txt line 4).
  * Consumers (relocs.txt from:/to: proven; transitive callee
- * func_020aee58.s -- an ldrh/strh halfword copy loop that stops at
+ * wcscpy.s -- an ldrh/strh halfword copy loop that stops at
  * the first 0x0000 unit):
- *   - func_020ad96c.s:88 (_LIT4, decl :263) -- %a/%A hexfloat
+ *   - double2hex__wide.s:88 (_LIT4, decl :263) -- %a/%A hexfloat
  *     formatter, positive-infinity + uppercase (r6==0x41) branch.
  *     relocs.txt: from:0x020adce8 kind:load to:0x02102ac8 module:main.
- *   - func_020ade28.s:121 (_LIT4, decl :467) -- %e/%f/%g decimal
+ *   - float2str__wide.s:121 (_LIT4, decl :467) -- %e/%f/%g decimal
  *     formatter, positive-infinity + uppercase (ctype bit 0x200 of
  *     data_020c398c) branch.
  *     relocs.txt: from:0x020ae458 kind:load to:0x02102ac8 module:main.

@@ -1,9 +1,10 @@
+#include <nitro/gx.h>
+
 extern void func_ov008_021b219c(void);
 extern void func_ov008_021ab120(int *);
 extern void func_0202c1ac(void), func_0202af40(void), func_0202c3c8(void);
 extern void PlayerTitle_Unlock(int), func_02009dec(void), func_02009e9c(void);
 extern void func_0208e2f4(unsigned short *, int, int);
-extern void func_0208c884(unsigned short *, int);
 extern void func_02001ba4(void), func_02006918(void);
 extern int data_ov008_021b2d34[];
 extern unsigned char data_02104f4c[];
@@ -53,8 +54,8 @@ int func_ov008_021aae04(void) {
     *(volatile unsigned short *)0x0400104a &= ~0x3f00;
     *(volatile unsigned short *)0x0400104a &= ~0x3f;
     *(volatile unsigned int *)0x04001000 &= ~0xe000;
-    func_0208c884((unsigned short *)0x0400006c, 0);
-    func_0208c884((unsigned short *)0x0400106c, 0);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400006c, 0);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400106c, 0);
     func_02001ba4(); func_02006918();
     return 1;
 }

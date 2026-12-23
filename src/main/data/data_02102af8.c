@@ -5,11 +5,11 @@
  * data_02102b00 at 0x02102b00). Non-const: main's .data spans
  * 0x020c3bc0-0x02102c60 (delinks.txt line 4).
  * Consumers (relocs.txt from:/to: proven; transitive callee
- * func_020aee58.s, halfword copy loop):
- *   - func_020ad96c.s:129 (_LIT9, decl :268) -- %a/%A hexfloat
+ * wcscpy.s, halfword copy loop):
+ *   - double2hex__wide.s:129 (_LIT9, decl :268) -- %a/%A hexfloat
  *     formatter, positive-NaN + lowercase branch.
  *     relocs.txt: from:0x020adcfc kind:load to:0x02102af8 module:main.
- *   - func_020ade28.s:176 (_LIT9, decl :472) -- %e/%f/%g decimal
+ *   - float2str__wide.s:176 (_LIT9, decl :472) -- %e/%f/%g decimal
  *     formatter, positive-NaN + lowercase branch.
  *     relocs.txt: from:0x020ae46c kind:load to:0x02102af8 module:main.
  *

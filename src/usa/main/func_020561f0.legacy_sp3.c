@@ -1,3 +1,7 @@
+#include <runtime/stdio.h>
+#include <runtime/string.h>
+#include <runtime/string_compare.h>
+
 typedef struct { signed char *data; int unk4; int size; int used; } SendBuffer;
 typedef struct { unsigned char *data; int size; int used; } RecvBuffer;
 typedef struct Session { char pad[0x1d4]; int sock, state; RecvBuffer recv; int unk1e8; unsigned char *line; int capacity; SendBuffer send; } Session;
@@ -18,11 +22,6 @@ extern int func_0205ff4c(void *p, char *msg);
 extern void func_0205ff60(int *a0, int a1, int a2);
 extern int func_02060358(char **ctx, char *line, int check);
 extern void func_02060430(int a, ...);
-extern void *func_020a7274(void *dst, signed char *src, int count);
-extern signed char *func_020a7294(signed char *dst, signed char *src, int n);
-extern int func_020aaf60(unsigned char *s1, unsigned char *s2, int n);
-extern unsigned char *func_020aafd0(unsigned char *haystack, const unsigned char *needle);
-extern int func_020acd0c(const char *s);
 extern char data_020ffd74[], data_020ffd78[];
 extern unsigned char data_020ffda4[], data_020ffdac[], data_020ffdc8[], data_020ffdd0[], data_020ffdf8[], data_020ffe00[], data_020ffe08[], data_020ffe38[];
 extern char data_020ffdb8[];
@@ -44,7 +43,7 @@ int func_020561f0(int *ctx) {
             func_02058560(ctx, 3, 1);
             return 3;
         }
-        while ((p = func_020aafd0(s->recv.data, data_020ffda4)) != 0) {
+        while ((p = strstr(s->recv.data, data_020ffda4)) != 0) {
             *p = 0;
             func_02060430((int)ctx, data_020ffdac, s->recv.data);
             length = p - s->recv.data;
@@ -60,14 +59,14 @@ int func_020561f0(int *ctx) {
                 }
                 s->line = newbuf;
             }
-            func_020a7274(s->line, (signed char *)s->recv.data, length + 1);
+            memcpy(s->line, (signed char *)s->recv.data, length + 1);
             s->recv.used -= (p + 7) - s->recv.data;
-            func_020a7294((signed char *)s->recv.data, (signed char *)(p + 7), s->recv.used + 1);
+            memmove((signed char *)s->recv.data, (signed char *)(p + 7), s->recv.used + 1);
             p = s->line;
             {
-                unsigned char *q = func_020aafd0(p, data_020ffdc8);
+                unsigned char *q = strstr(p, data_020ffdc8);
                 if (q != 0) {
-                    int key = func_020acd0c((char *)q + 4);
+                    int key = atol((char *)q + 4);
                     if (func_0205bc98((Root2 **)ctx, &node, key) == 0) {
                         func_02060430((int)ctx, data_020ffdd0, key);
                     } else {
@@ -77,10 +76,10 @@ int func_020561f0(int *ctx) {
                 } else {
                     if (func_02060358((char **)ctx, (char *)p, 1) != 0) return 4;
                     p = s->line;
-                    if (func_020aaf60(p, data_020ffdf8, 4) == 0) {
+                    if (strncmp(p, data_020ffdf8, 4) == 0) {
                         result = func_02056ca8(ctx, p);
                         if (result != 0) return result;
-                    } else if (func_020aaf60(p, data_020ffe00, 10) != 0) {
+                    } else if (strncmp(p, data_020ffe00, 10) != 0) {
                         func_02060430((int)ctx, data_020ffe08);
                     }
                 }

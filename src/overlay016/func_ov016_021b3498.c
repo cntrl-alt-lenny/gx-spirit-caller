@@ -2,10 +2,11 @@
  * optionally set its palette (arg2), build it via the 12-arg object builder, and
  * (when a palette was given) show + flip it. */
 #include "ov016_core.h"
+#include <nnsys/g2d.h>
+
 extern void func_0201e800(int obj, int pal);
 extern void func_0201e964(int a, int b, void *coords, int d, int e, int f, int g, int h, int i, int j, int k, int l);
 extern void func_0201e7ec(int obj, int a);
-extern void NNS_G2dTickCellAnimation(int obj, int a);
 void func_ov016_021b3498(void *arg0, int arg1, int arg2, unsigned short *arg3) {
     char *p = arg0;
     int coords[2];

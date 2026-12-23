@@ -3,7 +3,6 @@ extern void func_02018a38(unsigned int value);
 extern void func_02018a64(void);
 extern unsigned int func_020195ec(void);
 extern int func_02019664(void);
-/* Assembly implementation consumes r0 despite its void parameter list. */
 extern void func_0201aaf4(int value);
 extern void func_0201b708(int arg);
 extern void func_0201b730(int a0);

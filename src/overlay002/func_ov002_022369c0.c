@@ -1,9 +1,10 @@
+#include "game/ov002_duel.h"
+
 struct Arg { unsigned short id; unsigned short side:1; unsigned short pad:13; unsigned short other:1; unsigned short top:1; };
 struct Global { char pad[0x5a8]; int state; };
-struct Mode { char pad[0xd44]; int value; };
 struct Record { unsigned int card:13; unsigned int bit:1; unsigned int pad:8; unsigned int value:8; unsigned int top:2; };
 extern struct Global data_ov002_022ce288;
-extern struct Mode data_ov002_022d016c;
+
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021ae4bc(int self, int idx);
@@ -36,18 +37,18 @@ int func_ov002_022369c0(struct Arg *p, int unused) {
     case 0x7d:
         if (func_ov002_021ff3bc(p, unused) != 0 && func_ov002_021ca440(side, ((struct Record *)func_ov002_021afb74())->card) != 0) {
             if (data_ov002_022cd744[side] == 1) {
-                data_ov002_022d016c.value = ((struct Record *)func_ov002_021afb74())->card == 0x18aa;
+                data_ov002_022cf16c.dialogResult = ((struct Record *)func_ov002_021afb74())->card == 0x18aa;
             } else {
                 r = (struct Record *)func_ov002_021afb74();
                 func_ov002_021ae4bc(0x35, ((struct Record *)func_ov002_021afb74())->value * 2 + r->bit);
             }
             return 0x7c;
         } else {
-            data_ov002_022d016c.value = 0;
+            data_ov002_022cf16c.dialogResult = 0;
             return 0x7c;
         }
     case 0x7c:
-        if (data_ov002_022d016c.value != 0) {
+        if (data_ov002_022cf16c.dialogResult != 0) {
             func_ov002_0227adb8(side, func_ov002_021afb74(), 1, (unsigned int)p->id << 16);
         } else {
             func_ov002_021d8288(side, (int)func_ov002_021afb74());
@@ -62,4 +63,3 @@ int func_ov002_022369c0(struct Arg *p, int unused) {
     }
     return 0;
 }
-

@@ -1,3 +1,5 @@
+#include <nnsys/g2d.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { int x, y; } Vec;
@@ -8,7 +10,6 @@ extern struct { char pad[0x38]; u32 flags; } data_021040ac;
 extern char data_ov002_022d0f98[];
 extern void func_ov002_021c820c(int side, int index, u16 *out);
 extern void func_ov002_022a6e04(Vec *out, void *self, int side, int index, int offset);
-extern int func_0207f05c(void *ctx, Sprite *sprite, int count);
 void func_ov002_022a9b6c(char *self) {
     int i, j;
     int v; char *p;
@@ -32,7 +33,7 @@ void func_ov002_022a9b6c(char *self) {
                 sprite.attr = (((pos.x - 8) & 0x1ff) << 16) | (((pos.y - 8) & 0xff) | 0x40002000);
                 sprite.tile = (tile / 128) | 0x1400;
                 sprite.pos.y = pos.y;
-                func_0207f05c(data_ov002_022d0f98, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
             }
         }
         p += 0x16;

@@ -1,16 +1,16 @@
-; func_02074ce4 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; CPSi_SslListen — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_02070b9c
-        .extern func_02070ddc
-        .extern func_02074d70
-        .extern func_02077ea4
-        .extern func_020784e4
-        .global func_02074ce4
+        .extern CPSi_TcpShutdownRaw
+        .extern CPSi_TcpListenRaw
+        .extern ssl_listen_try
+        .extern CPSi_md5_init
+        .extern CPSi_sha1_init
+        .global CPSi_SslListen
         .arm
-func_02074ce4:
+CPSi_SslListen:
     stmdb sp!, {r4, r5, r6, r7, r8, r9, lr}
     sub sp, sp, #0x4
     mov r9, r0
@@ -21,16 +21,16 @@ func_02074ce4:
     mov r6, #0x1
 .L_110:
     mov r0, r9
-    bl func_02070ddc
+    bl CPSi_TcpListenRaw
     strb r7, [r8, #0x455]
     str r7, [r8, #0x1d4]
     mov r0, r5
     strb r6, [r8, #0x454]
-    bl func_020784e4
+    bl CPSi_sha1_init
     mov r0, r4
-    bl func_02077ea4
+    bl CPSi_md5_init
     mov r0, r9
-    bl func_02074d70
+    bl ssl_listen_try
     cmp r0, #0x0
     moveq r0, #0x8
     addeq sp, sp, #0x4
@@ -38,7 +38,7 @@ func_02074ce4:
     ldmeqia sp!, {r4, r5, r6, r7, r8, r9, lr}
     bxeq lr
     mov r0, r9
-    bl func_02070b9c
+    bl CPSi_TcpShutdownRaw
     ldrh r0, [r9, #0x1a]
     strh r0, [r9, #0x18]
     ldr r0, [r9, #0x20]

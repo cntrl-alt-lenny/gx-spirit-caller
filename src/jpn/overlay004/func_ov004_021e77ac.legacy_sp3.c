@@ -33,15 +33,15 @@ typedef volatile u32 vu32;
 #define BGCNT_PRIORITY 0x3
 
 /* GX_DispOn/Off, banks of video memory, graphics mode, brightness, blending. */
-extern int func_0208c8ec(int on);
-extern void func_0208d944(int banks);
-extern void func_0208d7d8(int banks);
-extern void func_0208d050(int banks);
-extern void func_0208cfd4(int banks);
-extern void func_0208c7e4(u32 displayMode, u32 bgMode, u32 bg0As);
-extern void func_0208c7c8(u32 bgMode);
-extern void func_0208c79c(vu16 *brightnessRegister, int brightness);
-extern void func_0208c858(void);
+extern int GX_VBlankIntr(int on);
+extern void GX_SetBankForBG(int banks);
+extern void GX_SetBankForOBJ(int banks);
+extern void GX_SetBankForSubBG(int banks);
+extern void GX_SetBankForSubOBJ(int banks);
+extern void GX_SetGraphicsMode(u32 displayMode, u32 bgMode, u32 bg0As);
+extern void GXS_SetGraphicsMode(u32 bgMode);
+extern void GXx_SetMasterBrightness_(vu16 *brightnessRegister, int brightness);
+extern void GX_DispOn(void);
 
 extern void func_ov004_021ff20c(void);
 extern void func_ov004_022001c0(void);
@@ -226,13 +226,13 @@ static inline void GXS_DispOn(void) {
 
 /* Sets up both displays for the settings program. */
 void func_ov004_021e77ac(void) {
-    func_0208c8ec(0);
-    func_0208d944(1);
-    func_0208d7d8(2);
-    func_0208c7e4(1, 0, 0);
+    GX_VBlankIntr(0);
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(2);
+    GX_SetGraphicsMode(1, 0, 0);
     GX_SetVisiblePlane(0);
     GX_SetVisibleWnd(0);
-    func_0208c79c(REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
     GX_SetOBJVRamModeChar(OBJ_1D_128K);
     G2_BG0Mosaic(FALSE);
     G2_BG1Mosaic(FALSE);
@@ -243,12 +243,12 @@ void func_ov004_021e77ac(void) {
     G2_SetBG2Offset(0, 0);
     G2_SetBG3Offset(0, 0);
     func_0208e2f4(REG_BLDCNT, 0x3f, 0x10);
-    func_0208d050(0x80);
-    func_0208cfd4(0x100);
-    func_0208c7c8(0);
+    GX_SetBankForSubBG(0x80);
+    GX_SetBankForSubOBJ(0x100);
+    GXS_SetGraphicsMode(0);
     GXS_SetVisiblePlane(0);
     GXS_SetVisibleWnd(0);
-    func_0208c79c(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
     GXS_SetOBJVRamModeChar(OBJ_1D_32K);
     G2S_BG0Mosaic(FALSE);
     G2S_BG1Mosaic(FALSE);
@@ -274,7 +274,7 @@ void func_ov004_021e77ac(void) {
     func_ov004_022001c0();
     func_ov004_02200420();
     func_ov004_021fe474();
-    func_0208c858();
+    GX_DispOn();
     GXS_DispOn();
-    func_0208c8ec(1);
+    GX_VBlankIntr(1);
 }

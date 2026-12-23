@@ -1,7 +1,7 @@
 /* data_02101f28 (4 bytes, 4-aligned): string constant.
  * "A" (1 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).
- * Reader(s): func_02076764 (relocs.txt from:0x020767bc kind:load
+ * Reader(s): create_master_secret (relocs.txt from:0x020767bc kind:load
  * to:0x02101f28).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02101f28-0x02101f2c.

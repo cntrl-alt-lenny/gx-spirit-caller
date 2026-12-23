@@ -6,7 +6,7 @@
         .extern data_ov004_0220b2a0
         .extern func_02005d90
         .extern func_020347c0
-        .extern func_0208e038
+        .extern G2_GetBG2ScrPtr
         .global func_ov004_021ca0b8
         .arm
 func_ov004_021ca0b8:
@@ -89,7 +89,7 @@ func_ov004_021ca0b8:
     add r0, r0, #0x5c00
     ldrh sl, [r0, #0xd8]
 .L_128:
-    bl func_0208e038
+    bl G2_GetBG2ScrPtr
     add r0, r0, r8, lsl #0x1
     add r0, r0, r9, lsl #0x1
     add r0, r0, #0x200
@@ -101,7 +101,7 @@ func_ov004_021ca0b8:
     add r0, r0, #0x5d00
     ldrh sl, [r0, #0xd8]
 .L_154:
-    bl func_0208e038
+    bl G2_GetBG2ScrPtr
     add r0, r0, r8, lsl #0x1
     add r0, r0, r9, lsl #0x1
     add r0, r0, #0x200
@@ -144,7 +144,7 @@ func_ov004_021ca0b8:
     add r0, r0, #0x5400
     ldrh sl, [r0, #0xd8]
 .L_1f4:
-    bl func_0208e038
+    bl G2_GetBG2ScrPtr
     add r0, r0, r7, lsl #0x1
     add r0, r0, r9, lsl #0x1
     add r0, r0, #0x100
@@ -210,7 +210,7 @@ func_ov004_021ca0b8:
     add r0, r0, #0x5400
     ldrh sl, [r0, #0xd8]
 .L_2e4:
-    bl func_0208e038
+    bl G2_GetBG2ScrPtr
     add r0, r0, r8, lsl #0x1
     add r0, r0, r9, lsl #0x1
     strh sl, [r0, #0xd6]
@@ -221,7 +221,7 @@ func_ov004_021ca0b8:
     add r0, r0, #0x5800
     ldrh sl, [r0, #0xd8]
 .L_30c:
-    bl func_0208e038
+    bl G2_GetBG2ScrPtr
     add r0, r0, r8, lsl #0x1
     add r0, r0, r9, lsl #0x1
     strh sl, [r0, #0xe2]

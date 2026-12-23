@@ -1,3 +1,4 @@
+#include "../game/ov002_duel.h"
 #include "ov002_core.h"
 
 struct Ov002SelfBitKind {
@@ -12,14 +13,9 @@ struct Ov002F14Id {
     unsigned int id9 : 9;
 };
 
-struct SmallSlot2 {
-    unsigned short id : 13;
-    unsigned short rest : 3;
-};
-
 extern char data_ov002_022cd314[];
 extern char data_ov002_022cd34c[];
-extern char data_ov002_022d0170[];
+
 extern int func_ov002_021b939c(int a);
 extern int func_ov002_021c8390(int a, int b);
 extern int func_0202b89c(int id);
@@ -53,7 +49,7 @@ int func_ov002_0222be60(struct Ov002SelfBitKind *self) {
         if (byte1 <= 4) {
             r0 = func_ov002_021c8390((unsigned char)result, byte1);
         } else {
-            struct SmallSlot2 *slot = (struct SmallSlot2 *)(data_ov002_022d0170 + rec * 4);
+            Ov002CardRecord *slot = &data_ov002_022cf08c.records[rec];
             r0 = func_0202b89c(slot->id);
         }
         func_ov002_021df728(self, 1 - self->b0, r0);

@@ -1,4 +1,5 @@
-extern void Fill32(unsigned int value, void *dest, unsigned int size);
+#include <nitro/mi.h>
+
 struct TextState;
 extern void func_02005374(struct TextState *, int, int, int, int, int);
 

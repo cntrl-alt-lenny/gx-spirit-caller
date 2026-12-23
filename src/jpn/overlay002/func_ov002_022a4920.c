@@ -1,8 +1,9 @@
+#include <nitro/g2.h>
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
 extern void func_0208b008(int, int, int);
-extern void func_0208e230(int *, int, int, int, int);
 extern void func_0208e2f4(u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 /* The original passes two arguments to this no-prototype SDK stub. */
@@ -22,7 +23,7 @@ void func_ov002_022a4920(int *p) {
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 8) << 8);
         left = 16 - ++p[2];
         scale = 0x1000 - (left << 10) / 8;
-        func_0208e230((int *)0x04001050, 8, 63, p[2], left);
+        G2x_SetBlendAlpha_((int *)0x04001050, 8, 63, p[2], left);
         func_0208b008((int)&m, scale, scale);
         G2x_SetBGyAffine_((u32)data_ov002_022d0f04, &m, 128, 16, -x, -y);
         p[3] = 0;
@@ -43,7 +44,7 @@ void func_ov002_022a4920(int *p) {
     } else if (p[2] < 24) {
         int left;
         left = (24 - ++p[2]) * 2;
-        func_0208e230((int *)0x04001050, 8, 63, left, 16-left);
+        G2x_SetBlendAlpha_((int *)0x04001050, 8, 63, left, 16-left);
     } else {
         u32 bits = (*(volatile u32 *)0x04001000 & 0x1f00) >> 8;
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits & ~8) << 8);

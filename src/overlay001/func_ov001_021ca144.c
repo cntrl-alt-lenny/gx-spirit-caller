@@ -24,7 +24,7 @@
  * func_ov000_021ab5ac. Callees' real signatures cross-checked against
  * already-matched siblings: func_ov000_021ab520.c (int,int),
  * func_ov000_021ab6cc.c (void)->int, func_ov001_021ca074.c
- * (func_ov001_021c9f24 takes int), Ov013_SetPage.c (func_ov000_021ab8f8
+ * (func_ov001_021c9f24 takes int), Ov013_GoToPlace.c (func_ov000_021ab8f8
  * takes void); func_ov000_021ab5ac's own .s (still unmatched) confirms
  * (int idx, int val) writing a bitfield at row[idx]+0x8.
  *
@@ -106,7 +106,9 @@ int func_ov001_021ca144(void) {
         break;
     }
     case 0xa:
-        if (func_ov000_021ab6cc() != 0) flag = 1;
+        if (func_ov000_021ab6cc() != 0) {
+            flag = 1;
+        }
         break;
     }
 

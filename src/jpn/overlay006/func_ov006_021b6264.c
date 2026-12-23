@@ -1,4 +1,5 @@
-extern void Fill32(int value, void *dest, int size);
+#include <nitro/mi.h>
+
 /* The original caller supplies self although this initializer ignores it. */
 extern int func_ov006_021b8c30();
 extern int func_ov006_021b8af4(void *self);

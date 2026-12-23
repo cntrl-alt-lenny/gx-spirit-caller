@@ -5,7 +5,7 @@
  * 021b21c8 (ov006_core.h §VERIFIED). */
 extern int (*data_ov006_021cba00[])(void);
 extern int  data_ov006_0224f0dc[];
-extern char data_ov006_021cb438[];
+extern int func_ov004_021cb438(void);
 extern void func_02007188(int, int, void *);
 int func_ov006_021b333c(void) {
     int (*cb)(void) = data_ov006_021cba00[data_ov006_0224f0dc[0]];
@@ -14,6 +14,6 @@ int func_ov006_021b333c(void) {
             data_ov006_0224f0dc[1] = 0;
         return 0;
     }
-    func_02007188(4, 1, data_ov006_021cb438);
+    func_02007188(4, 1, func_ov004_021cb438);
     return 0;
 }

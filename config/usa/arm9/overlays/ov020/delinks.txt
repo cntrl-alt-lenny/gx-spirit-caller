@@ -12,143 +12,6 @@ src/usa/overlay020/Ov020_LoadQuizIndex.c:
     complete
     .text start:0x021aa5ec end:0x021aa620
 
-src/usa/overlay020/func_ov020_021aa620.c:
-    complete
-    .text start:0x021aa620 end:0x021aa6cc
-src/usa/overlay020/func_ov020_021aa6cc.c:
-    complete
-    .text start:0x021aa6cc end:0x021aa72c
-
-src/usa/overlay020/func_ov020_021aa72c.c:
-    complete
-    .text start:0x021aa72c end:0x021aa810
-src/usa/overlay020/func_ov020_021aa810.s:
-    complete
-    .text start:0x021aa810 end:0x021aa908
-src/usa/overlay020/func_ov020_021aa908.c:
-    complete
-    .text start:0x021aa908 end:0x021aa9a0
-
-src/usa/overlay020/func_ov020_021aa9a0.s:
-    complete
-    .text start:0x021aa9a0 end:0x021aaa9c
-src/usa/overlay020/func_ov020_021aaa9c.c:
-    complete
-    .text start:0x021aaa9c end:0x021aab10
-
-src/usa/overlay020/func_ov020_021aab10.c:
-    complete
-    .text start:0x021aab10 end:0x021aab98
-
-src/usa/overlay020/func_ov020_021aab98.c:
-    complete
-    .text start:0x021aab98 end:0x021aac30
-
-src/usa/overlay020/func_ov020_021aac30.s:
-    complete
-    .text start:0x021aac30 end:0x021aad2c
-src/usa/overlay020/func_ov020_021aad2c.c:
-    complete
-    .text start:0x021aad2c end:0x021aad68
-
-src/usa/overlay020/func_ov020_021aad68.c:
-    complete
-    .text start:0x021aad68 end:0x021aad84
-
-src/usa/overlay020/func_ov020_021aad84.s:
-    complete
-    .text start:0x021aad84 end:0x021aadcc
-src/usa/overlay020/func_ov020_021aadcc.s:
-    complete
-    .text start:0x021aadcc end:0x021aaf8c
-src/usa/overlay020/func_ov020_021aaf8c.c:
-    complete
-    .text start:0x021aaf8c end:0x021aafcc
-
-src/usa/overlay020/func_ov020_021aafcc.c:
-    complete
-    .text start:0x021aafcc end:0x021aaff8
-
-src/usa/overlay020/func_ov020_021aaff8.s:
-    complete
-    .text start:0x021aaff8 end:0x021ab0fc
-src/usa/overlay020/func_ov020_021ab0fc.s:
-    complete
-    .text start:0x021ab0fc end:0x021ab284
-src/usa/overlay020/func_ov020_021ab284.s:
-    complete
-    .text start:0x021ab284 end:0x021ab2e8
-src/usa/overlay020/func_ov020_021ab2e8.c:
-    complete
-    .text start:0x021ab2e8 end:0x021ab338
-
-src/usa/overlay020/func_ov020_021ab338.c:
-    complete
-    .text start:0x021ab338 end:0x021ab35c
-
-src/usa/overlay020/func_ov020_021ab35c.s:
-    complete
-    .text start:0x021ab35c end:0x021ab3c0
-src/usa/overlay020/func_ov020_021ab3c0.s:
-    complete
-    .text start:0x021ab3c0 end:0x021ab4e4
-src/usa/overlay020/func_ov020_021ab4e4.s:
-    complete
-    .text start:0x021ab4e4 end:0x021ab628
-src/usa/overlay020/func_ov020_021ab628.c:
-    complete
-    .text start:0x021ab628 end:0x021ab6b8
-src/usa/overlay020/func_ov020_021ab6b8.c:
-    complete
-    .text start:0x021ab6b8 end:0x021ab6fc
-
-src/usa/overlay020/func_ov020_021ab6fc.c:
-    complete
-    .text start:0x021ab6fc end:0x021ab73c
-
-src/usa/overlay020/func_ov020_021ab73c.s:
-    complete
-    .text start:0x021ab73c end:0x021ab818
-src/usa/overlay020/func_ov020_021ab818.s:
-    complete
-    .text start:0x021ab818 end:0x021ab884
-src/usa/overlay020/func_ov020_021ab884.c:
-    complete
-    .text start:0x021ab884 end:0x021ab8f0
-src/usa/overlay020/func_ov020_021ab8f0.s:
-    complete
-    .text start:0x021ab8f0 end:0x021ab974
-src/usa/overlay020/func_ov020_021ab974.c:
-    complete
-    .text start:0x021ab974 end:0x021ab9e0
-src/usa/overlay020/func_ov020_021ab9e0.c:
-    complete
-    .text start:0x021ab9e0 end:0x021aba4c
-src/usa/overlay020/func_ov020_021aba4c.s:
-    complete
-    .text start:0x021aba4c end:0x021abab4
-src/usa/overlay020/func_ov020_021abab4.s:
-    complete
-    .text start:0x021abab4 end:0x021abb08
-src/usa/overlay020/func_ov020_021abb08.s:
-    complete
-    .text start:0x021abb08 end:0x021ac2b4
-src/usa/overlay020/func_ov020_021ac2b4.s:
-    complete
-    .text start:0x021ac2b4 end:0x021ac41c
-src/usa/overlay020/func_ov020_021ac41c.s:
-    complete
-    .text start:0x021ac41c end:0x021ac63c
-src/usa/overlay020/func_ov020_021ac63c.s:
-    complete
-    .text start:0x021ac63c end:0x021ad6a0
-
-src/usa/overlay020/func_ov020_021ad6a0.s:
-    complete
-    .text start:0x021ad6a0 end:0x021ad830
-src/usa/overlay020/func_ov020_021ad830.s:
-    complete
-    .text start:0x021ad830 end:0x021ad93c
 src/usa/overlay020/Ov020_RunQuizScene.c:
     complete
     .text start:0x021ad93c end:0x021ad98c
@@ -169,8 +32,9 @@ src/usa/overlay020/data/data_ov020_021adf5c.c:
     complete
     .data start:0x021adf5c end:0x021adf60
 
-src/usa/overlay020/bss/data_ov020_bss.s:
+src/usa/overlay020/func_ov020_021aa620.c:
     complete
+    .text start:0x021aa620 end:0x021ad93c
     .bss start:0x021adf80 end:0x021aea20
 
 src/usa/overlay020/Ov020_ExpandNameCodes.c:

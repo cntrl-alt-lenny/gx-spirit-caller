@@ -1,15 +1,5 @@
+#include "game/ov002_duel.h"
 #include "ov002_core.h"
-
-struct Rec0650 {
-    u16 f0;
-    unsigned short kind : 4;
-    unsigned short _pad2 : 12;
-    u16 f4;
-    u16 next;
-};
-
-extern char data_ov002_022cf1a6[];
-extern struct Rec0650 data_ov002_022d0650[];
 
 int func_ov002_021b3314(int player, int idx)
 {
@@ -17,19 +7,19 @@ int func_ov002_021b3314(int player, int idx)
     u16 cur;
 
     count = 0;
-    cur = *(u16 *)(data_ov002_022cf1a6 + (player & 1) * 0x868 + idx * 0x14);
+    cur = data_ov002_022cf16c.players[player & 1].slots[idx].chain;
     if (cur == 0)
         return count;
 
     do {
-        struct Rec0650 *rec = &data_ov002_022d0650[cur];
+        Ov002Node *rec = &data_ov002_022cf16c.nodes[cur];
         u16 next = rec->next;
 
         if (rec->kind >= 10) {
-            u16 f0 = rec->f0;
+            u16 f0 = rec->pair;
             u8 side = f0;
             u8 slot = f0 >> 8;
-            struct Ov002Slot *s = (struct Ov002Slot *)(data_ov002_022cf16c + (side & 1) * 0x868 + slot * 0x14 + 0x30);
+            Ov002CardWord *s = &data_ov002_022cf16c.players[side & 1].slots[slot].card;
             if (s->id != 0)
                 count++;
         }

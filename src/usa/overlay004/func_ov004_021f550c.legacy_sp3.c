@@ -13,9 +13,9 @@ extern void *data_ov004_022939a4;
 void func_ov004_021f550c(void) {
     PathName path = data_ov004_02209550;
 
-    func_ov004_021e38fc(data_ov004_0220acf8, func_0208f700);
-    func_ov004_021e38fc(data_ov004_0220ad10, func_0208ff04);
-    func_ov004_021e38fc(data_ov004_0220ad28, func_0208fa40);
+    func_ov004_021e38fc(data_ov004_0220acf8, GX_LoadBG2Char);
+    func_ov004_021e38fc(data_ov004_0220ad10, GX_LoadBGPltt);
+    func_ov004_021e38fc(data_ov004_0220ad28, GX_LoadBG2Scr);
     data_ov004_022939a4 = func_ov004_021fdb14(func_ov004_021e3944(path.name), 0, 4);
 
     *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & ~3) | 3;

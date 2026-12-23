@@ -1,7 +1,7 @@
-/* func_0206e7b0: minimal pass-through thunk to func_0206e0c4; its callers use the result. */
+/* func_0206e7b0: minimal pass-through thunk to SOCL_Cleanup; its callers use the result. */
 
-extern int func_0206e0c4(void);
+extern int SOCL_Cleanup(void);
 
 int func_0206e7b0(void) {
-    return func_0206e0c4();
+    return SOCL_Cleanup();
 }

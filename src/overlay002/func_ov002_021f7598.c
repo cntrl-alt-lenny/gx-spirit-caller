@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
  unsigned short id;
  unsigned short side:1;
@@ -7,19 +9,8 @@ typedef struct {
  unsigned short count;
 } Self;
 typedef struct { char pad[0x5b4]; int state; } State;
-typedef struct { char pad[0xd70]; int side, row, extra; } Command;
-typedef struct {
- unsigned int pad0:13;
- unsigned int flag:1;
- unsigned int pad1:8;
- unsigned int value:8;
- unsigned int pad2:2;
- char pad[16];
-} Entry;
 extern State data_ov002_022ce288;
-extern Command data_ov002_022d016c;
-extern char data_ov002_022cf17c[];
-extern char data_ov002_022cf16c[];
+
 extern int func_ov002_022577dc(void *self);
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
@@ -32,9 +23,9 @@ int func_ov002_021f7598(Self *self) {
  int row;
  int count;
  unsigned int limit;
- Entry *entry;
+ Ov002Slot *entry;
  count = func_ov002_022577dc(self);
- limit = *(unsigned int *)(data_ov002_022cf17c + ((1-self->side)&1)*0x868);
+ limit = data_ov002_022cf16c.players[(1-self->side)&1].deckCount;
  if ((unsigned int)count >= limit) count = limit;
  switch (data_ov002_022ce288.state) {
  case 0:
@@ -51,11 +42,11 @@ int func_ov002_021f7598(Self *self) {
   return 0;
  case 2:
   if (func_ov002_022593f4()) {
-   side=data_ov002_022d016c.side;
-   row=data_ov002_022d016c.row;
-   row+=data_ov002_022d016c.extra;
-   entry=(Entry *)(data_ov002_022cf16c+(side&1)*0x868+0x30);
-   func_ov002_0229ade0(0x28,side,row,entry[row].value*2+entry[row].flag);
+   side=data_ov002_022cf16c.selectedPlayer;
+   row=data_ov002_022cf16c.selectedArea;
+   row+=data_ov002_022cf16c.selectedIndex;
+   entry=data_ov002_022cf16c.players[side&1].slots;
+   func_ov002_0229ade0(0x28,side,row,entry[row].card.index*2+entry[row].card.player);
    self->masks[side]|=1<<row;
    self->count++;
    if (self->count >= count) data_ov002_022ce288.state++;
@@ -75,5 +66,3 @@ int func_ov002_021f7598(Self *self) {
  }
  return 0;
 }
-
-

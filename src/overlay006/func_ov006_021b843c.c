@@ -1,7 +1,7 @@
 /* func_ov006_021b843c: per-index bank clear dispatcher. Fill32-clears one of
  * 5 fixed regions (offset depends on `mode`), then zeroes 1 or 2 parallel
  * u16 flag slots at (idx*2 + fixed base), depending on `mode`. Return 1. */
-extern void Fill32(int val, void *dst, int size);
+#include <nitro/mi.h>
 
 int func_ov006_021b843c(void *self, int idx, int mode)
 {

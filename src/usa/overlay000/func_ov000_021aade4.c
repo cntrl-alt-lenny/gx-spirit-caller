@@ -4,7 +4,7 @@
  *     mov   r4, r0                    ; save self
  *     bl    func_ov000_021aadd8       ; helper1(self)
  *     ldr   r0, [r4, #80]             ; r0 = self->field50
- *     bl    func_ov000_021b3724_unk   ; helper2(self->field50)
+ *     bl    func_ov000_021b3724   ; helper2(self->field50)
  *     mov   r0, #0
  *     str   r0, [r4, #80]             ; self->field50 = 0
  *     pop   {r4, pc}
@@ -18,10 +18,10 @@ struct Func021aaec4Self {
 };
 
 extern int func_ov000_021aadd8(struct Func021aaec4Self *self);
-extern int func_ov000_021b3724_unk(int x);
+extern int func_ov000_021b3724(int x);
 
 void func_ov000_021aade4(struct Func021aaec4Self *self) {
     func_ov000_021aadd8(self);
-    func_ov000_021b3724_unk(self->field50);
+    func_ov000_021b3724(self->field50);
     self->field50 = 0;
 }

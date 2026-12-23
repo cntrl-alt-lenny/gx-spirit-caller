@@ -16,10 +16,10 @@ extern int data_021a9768;
 extern void (*data_021a976c)(u32);
 extern u8 data_021a97b0[];
 extern u16 data_021a97a8[];
-extern void func_02094398(int,int,int);
-extern void func_020943b0(int,int,int);
+extern void MIi_CpuClear16(int,int,int);
+extern void MIi_CpuCopy16(int,int,int);
 extern u16 func_020a2b80(void *,int);
-extern int func_020a0698(int,void *,unsigned int,int,unsigned short,unsigned char);
+extern int WM_SetGameInfo(int,void *,unsigned int,int,unsigned short,unsigned char);
 extern void func_020a2ea8(void);
 void func_020a2c04(int a, unsigned short b, unsigned char c) {
  int i; unsigned int count; u8 *dst; int offset; u32 changed; int mask;
@@ -35,14 +35,14 @@ void func_020a2c04(int a, unsigned short b, unsigned char c) {
  data_021a97a0.fielde=data_021a9770.source->field35c;
  if(data_021a9768==0 && data_021a976c) data_021a976c(data_021a9770.source->value);
  for(i=0;i<8;i++) data_021a97a0.tail[i]=data_021a9770.source->pad4a8[i];
- func_02094398(0,(int)data_021a97b0,0x58);
+ MIi_CpuClear16(0,(int)data_021a97b0,0x58);
  count=0;
  dst=data_021a97b0;
  changed=(u16)(data_021a9770.source->sent ^ data_021a9770.source->bits);
  for(i=0,offset=0;i<15;i++,offset+=0x16) {
   mask=2<<i;
   if(changed & mask) {
-   func_020943b0((int)((u8 *)data_021a9770.source->entries+offset),(int)dst,0x16);
+   MIi_CpuCopy16((int)((u8 *)data_021a9770.source->entries+offset),(int)dst,0x16);
    dst+=0x16;
    count++;
    data_021a9770.source->sent |= mask;
@@ -53,7 +53,7 @@ void func_020a2c04(int a, unsigned short b, unsigned char c) {
  data_021a97a0.checksum=0;
  data_021a97a0.checksum=func_020a2b80(data_021a97a8,0x68);
  if(data_021a9770.source->sent==data_021a9770.source->bits) data_021a9770.state=1;
- func_020a0698(0,&data_021a97a0,0x70,a,b,c|3);
+ WM_SetGameInfo(0,&data_021a97a0,0x70,a,b,c|3);
  if(data_021a9768==1 && data_021a976c) data_021a976c(data_021a9770.source->value);
 }
 

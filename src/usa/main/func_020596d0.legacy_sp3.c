@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 typedef struct { char pad0[0x10c]; int mode; char name[0x1f]; char text[0x15]; char path[0x33]; char extra[0x1f]; char pad1[0x42]; int state; } Owner;
 typedef struct { int f0, f4, active, fc, f10, f14, id, status; void *next; } Node;
 extern int func_02045398(int a);
@@ -10,7 +12,6 @@ extern int func_0205bdec(void *obj, int a1, int a2, void **out, int a4, int a5, 
 extern int func_0205bea4(Owner **pp, Node *node);
 extern int func_0205ff4c(void *p, char *msg);
 extern void func_0206043c(char *dst, char *src, int n);
-extern void *func_020a72e0(void *dst, int value, int size);
 extern char data_021004dc[], data_021004f0[], data_02100424[];
 int func_020596d0(Owner **pp, char *name, char *text, char *path, char *extra, char *a, char *b, char *c, int mode, int flag, int active, int callback, int arg) {
     Owner *ctx = *pp;
@@ -38,7 +39,7 @@ int func_020596d0(Owner **pp, char *name, char *text, char *path, char *extra, c
     func_02055224(ctx->path);
     buf = (char *)func_02045398(0x308);
     if (buf == 0) { func_0205ff4c(pp, data_02100424); return 1; }
-    func_020a72e0(buf, 0, 0x308);
+    memset(buf, 0, 0x308);
     *(int *)(buf + 0x304) = flag;
     if (*(signed char *)a != 0 && *(signed char *)b != 0) {
         func_0206043c(buf + 0xc2, a, 0x100);

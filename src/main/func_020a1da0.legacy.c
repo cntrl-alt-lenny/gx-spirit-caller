@@ -1,5 +1,5 @@
-extern int OS_DisableIrq(void);
-extern int OS_RestoreIrq(int mask);
+#include <nitro/os_irq.h>
+
 extern char *data_021a98fc;
 extern int func_020a099c(unsigned int x);
 extern void func_02094688(const void *src, void *dst, unsigned int size);

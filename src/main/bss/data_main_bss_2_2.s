@@ -9,6 +9,7 @@
 
         .bss
 
+        .balign 32
         .global data_02191e20
 data_02191e20:
         .space 0x10

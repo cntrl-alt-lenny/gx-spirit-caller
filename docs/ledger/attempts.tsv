@@ -1865,7 +1865,7 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02019940	main	280	default	64-bit-multiply PRNG-style routine using m2c pseudo-ops (MULTU_HI/M2C_CARRY) that are not real C; also an uninitialized saved_reg_r6 read and int-vs-s16*-pointer confusion on the same variable -- needs real intrinsic expansion, not a declaration-only fix	parked	unknown	structural	PROVISIONAL:structural	cm-257-320-drain-4	1
 0x0201e964	main	316	default	uninitialized saved_reg_r6/r7-style entry read (removed to let the compiler leave it genuinely unset on the early-return path) + byte-vs-element pointer-arithmetic fix on a struct-array index; compiles at 0.0% match, prologue register set now diverges (77w vs 79w) -- root cause not isolated	parked	0.0	structural	PROVISIONAL:structural	cm-257-320-drain-4	2
 0x020214ac	main	300	default	pointer arithmetic on values m2c typed as s32 (var_r5/var_r7 dereferenced with -> despite being declared s32) plus struct-size-scaled offset math (&data_02194340 + 0x34, var_r7 += 0xC) that needs explicit byte-pointer casts throughout -- needs real struct-layout + stride derivation	parked	unknown	structural	PROVISIONAL:structural	cm-257-320-drain-4	1
-0x020397e0	main	316	default	"m2c could not resolve a stack local field read (raw ""sp24"" identifier, likely an offset into the sp0 struct written by func_02098038) -- needs the real stack-struct layout derived, not a declaration-only fix"	parked	unknown	structural	PROVISIONAL:structural	cm-257-320-drain-4	1
+0x020397e0	main	316	default	"m2c could not resolve a stack local field read (raw ""sp24"" identifier, likely an offset into the sp0 struct written by FS_OpenFile) -- needs the real stack-struct layout derived, not a declaration-only fix"	parked	unknown	structural	PROVISIONAL:structural	cm-257-320-drain-4	1
 0x0203c46c	main	288	default	struct-padding-gap + int*-vs-int retype fixes applied (unk0 as int*, byte-cast +4 pointer arith); compiles at 4.0%, unkB0 needs u16/s16 width (orig uses LDRH) not int -- root cause narrowed but not closed	parked	4.0	structural	PROVISIONAL:structural	cm-257-320-drain-4	2
 0x0203b8fc	main	296	default	7-field struct with scattered offsets (0x4..0xC1, one at an odd non-4-aligned byte offset) needing padding-gap + width derivation, plus an int-to-struct-pointer retype (temp_r4=arg0->unk78 then dereferenced) -- real struct-layout work, not attempted this round beyond the raw skeleton	parked	7.89	structural	PROVISIONAL:structural	cm-257-320-drain-4	1
 0x0203d888	main	316	default	irregular switch + m2c SECOND_REG() 64-bit-return-split pseudo-op + struct-size-scaled pointer offsets (arg0 + 0x470, arg0 + (idx*4)) needing byte-pointer casts -- real struct-layout + intrinsic-expansion work, not attempted this round beyond the raw skeleton	parked	2.15	structural	PROVISIONAL:structural	cm-257-320-drain-4	1
@@ -22624,3 +22624,73 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e15a4	ov004	208	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-thumb	
 0x021e1674	ov004	460	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-thumb	
 0x021e1e14	ov004	748	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-thumb	
+0x021ae70c	ov002	72	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021b4254	ov002	28	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021e2e18	ov002	32	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021ec094	ov002	124	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021eec48	ov002	144	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021efc64	ov002	144	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021f0174	ov002	152	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021f15a8	ov002	132	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021f8244	ov002	76	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02204020	ov002	32	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0224bdd4	ov002	124	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0224c620	ov002	124	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0224ea54	ov002	96	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0226ae30	ov002	32	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0226b00c	ov002	40	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0226b11c	ov002	32	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x022912c8	ov002	24	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02295418	ov002	32	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x022a8668	ov002	44	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x022b3434	ov002	20	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02006314	main	32	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x020068f4	main	36	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x020186b0	main	24	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0201aaf4	main	56	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02032724	main	36	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x020379c4	main	40	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x020b18c4	main	44	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021acadc	ov005	116	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021dbdbc	ov004	8	thumb	wrapper, new C file	shipped	100	n/a		factory-1223-solved	
+0x021dbdc4	ov004	12	thumb	wrapper, new C file	shipped	100	n/a		factory-1223-solved	
+0x021dbdd0	ov004	8	thumb	wrapper, new C file	shipped	100	n/a		factory-1223-solved	
+0x021de280	ov004	8	thumb	wrapper, new C file	shipped	100	n/a		factory-1223-solved	
+0x02041520	main	12	legacy_sp3	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02052ddc	main	24	legacy_sp3	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x020534b4	main	32	legacy_sp3	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x020536bc	main	12	legacy_sp3	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02054840	main	40	legacy_sp3	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02068d24	main	44	legacy_sp3	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02078ebc	main	12	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02079e20	main	44	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0207cfc8	main	20	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0207dee0	main	24	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0207f4f8	main	24	legacy_sp3	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0208bf14	main	40	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02092368	main	24	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x0209640c	main	40	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02098c70	main	40	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02099c38	main	24	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x020b1840	main	20	legacy	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x02098a4c	main	276	legacy	factory	shipped	100	n/a		factory-1223-solved	
+0x0200a014	main	392	default	factory	shipped	100	n/a		factory-1223-solved	
+0x0201eaa0	main	616	default	factory	shipped	100	n/a		factory-1223-solved	
+0x02032998	main	68	default	factory	shipped	100	n/a		factory-1223-solved	
+0x02035954	main	1696	default	factory	shipped	100	n/a		factory-1223-solved	
+0x0203eca4	main	136	legacy_sp3	factory	shipped	100	n/a		factory-1223-solved	
+0x0208fd30	main	96	legacy	factory	shipped	100	n/a		factory-1223-solved	
+0x020a6924	main	172	legacy	factory	shipped	100	n/a		factory-1223-solved	
+0x021b2be8	ov002	356	default	factory	shipped	100	n/a		factory-1223-solved	
+0x02008024	main	1316	default	factory	shipped	100	n/a		factory-1223-solved	
+0x02045d0c	main	892	legacy_sp3	factory	shipped	100	n/a		factory-1223-solved	
+0x02046094	main	360	legacy_sp3	factory	shipped	100	n/a		factory-1223-solved	
+0x0204f0a8	main	472	legacy_sp3	factory	shipped	100	n/a		factory-1223-solved	
+0x0205cbb8	main	648	legacy_sp3	factory	shipped	100	n/a		factory-1223-solved	
+0x0229f7e8	ov002	444	default	factory	shipped	100	n/a		factory-1223-solved	
+0x021afb10	ov000	472	sp1p2	factory	shipped	100	n/a		factory-1223-solved	
+0x02018b14	main	20	default	asm body, now C	shipped	100	n/a		factory-1223-solved	
+0x021aa4c4	ov000	244	default	factory	shipped	100	n/a		factory-1223-solved	
+0x0208610c	main	552	legacy_sp3	factory	shipped	100	n/a		factory-1223-solved	
+0x021acfa0	ov008	120	default	factory	shipped	100	n/a		factory-1223-solved	
+0x02032724	main	36	default	pointer to the array member	shipped	100	n/a		factory-1223-region-diffs	1

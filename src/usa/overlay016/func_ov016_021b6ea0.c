@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+
 typedef struct { int a, b, count, value; } Input;
 typedef struct { int state, b, count, value, selection; int pad[4]; int previous; } Menu;
 typedef struct { char data[0x54]; } Entry;
@@ -11,9 +14,6 @@ typedef union { int words[128]; short halves[256]; } Display;
 extern Display data_ov016_021bb164;
 extern Display data_ov016_021bb264;
 extern int func_020371b8(int a0, int r1, int r2, int r3);
-extern int func_0208dfb8(void);
-extern void func_02094410(int value, int dst, int size);
-extern void func_02094500(void *dst, int value, int size);
 extern void func_02094688(void *src, void *dst, int size);
 extern void func_ov016_021b7398(void *a0, void *a1, int a2, char *a3, char *a4);
 extern int func_ov016_021b745c(Input *arg);
@@ -26,7 +26,7 @@ void func_ov016_021b6ea0(Menu *arg) {
     p = &data_ov016_021b9624[i];
     *(int *)(data_ov016_021ba5e0 + 0x3f4) = 1;
     for (; i < arg->count; i++, p++) {
-        if (i == arg->count - 1) func_02094500(p, 0, 0x54);
+        if (i == arg->count - 1) MI_CpuFill8(p, 0, 0x54);
         else func_02094688(p + 1, p, 0x54);
     }
     if (--arg->count == 0) {
@@ -46,7 +46,7 @@ void func_ov016_021b6ea0(Menu *arg) {
                 func_ov016_021b7398(arg, p, i, data_ov016_021bab44, data_ov016_021bab2c);
         } else {
             if (n < 6)
-                func_02094410(0, func_0208dfb8() + ((n * 3 + 1) << 6), 0xc0);
+                MIi_CpuClearFast(0, (char *)G2S_GetBG2ScrPtr() + ((n * 3 + 1) << 6), 0xc0);
             p = table->entries;
             for (i = 0; i < (arg->count > 6 ? 6 : arg->count); p++, i++)
                 func_ov016_021b7398(arg, p, i, data_ov016_021bab44, data_ov016_021bab2c);

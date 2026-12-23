@@ -1,8 +1,10 @@
 /* func_ov004_02200844: put back the VRAM bank assignment that
  * func_ov004_02200980 saved, then clear blending and BG scroll on both
- * screens and call func_0209aa64(1). */
+ * screens and call PM_SetLCDPower(1). */
 
 #include "ov004_wifi.h"
+#include <nitro/gx.h>
+#include <nitro/pm.h>
 
 struct SavedBanks {
     int bg;
@@ -27,19 +29,7 @@ extern int func_0208cd3c(void);
 extern int func_0208cc7c(void);
 extern int func_0208cc68(void);
 
-extern void func_0208da2c(int v);
-extern void func_0208d8c0(int v);
-extern void func_0208d7ac(int v);
-extern void func_0208d6f4(int v);
-extern void func_0208d4f0(int v);
-extern void func_0208d3fc(int v);
-extern void func_0208d2bc(int v);
-extern void func_0208d138(int v);
-extern void func_0208d0bc(int v);
-extern void func_0208d030(int v);
-extern void func_0208cfa4(int v);
-extern void func_0208d1e4(int a0);
-extern int func_0209aa64(int arg0);
+extern void GX_SetBankForClearImage(int v);
 
 void func_ov004_02200844(void)
 {
@@ -49,18 +39,18 @@ void func_ov004_02200844(void)
     func_0208cc68();
     func_ov004_022007b8();
 
-    func_0208da2c(data_ov004_02293cb8.bg);
-    func_0208d8c0(data_ov004_02293cb8.obj);
-    func_0208d7ac(data_ov004_02293cb8.bgExtPltt);
-    func_0208d6f4(data_ov004_02293cb8.objExtPltt);
-    func_0208d4f0(data_ov004_02293cb8.tex);
-    func_0208d3fc(data_ov004_02293cb8.texPltt);
-    func_0208d2bc(data_ov004_02293cb8.clearImage);
-    func_0208d138(data_ov004_02293cb8.subBg);
-    func_0208d0bc(data_ov004_02293cb8.subObj);
-    func_0208d030(data_ov004_02293cb8.subBgExtPltt);
-    func_0208cfa4(data_ov004_02293cb8.subObjExtPltt);
-    func_0208d1e4(data_ov004_02293cb8.lcdc);
+    GX_SetBankForBG(data_ov004_02293cb8.bg);
+    GX_SetBankForOBJ(data_ov004_02293cb8.obj);
+    GX_SetBankForBGExtPltt(data_ov004_02293cb8.bgExtPltt);
+    GX_SetBankForOBJExtPltt(data_ov004_02293cb8.objExtPltt);
+    GX_SetBankForTex(data_ov004_02293cb8.tex);
+    GX_SetBankForTexPltt(data_ov004_02293cb8.texPltt);
+    GX_SetBankForClearImage(data_ov004_02293cb8.clearImage);
+    GX_SetBankForSubBG(data_ov004_02293cb8.subBg);
+    GX_SetBankForSubOBJ(data_ov004_02293cb8.subObj);
+    GX_SetBankForSubBGExtPltt(data_ov004_02293cb8.subBgExtPltt);
+    GX_SetBankForSubOBJExtPltt(data_ov004_02293cb8.subObjExtPltt);
+    GX_SetBankForLCDC(data_ov004_02293cb8.lcdc);
 
     *(volatile u16 *)0x04000050 = 0;
     *(volatile u16 *)0x04001050 = 0;
@@ -73,5 +63,5 @@ void func_ov004_02200844(void)
     *(volatile u32 *)0x04001018 = 0;
     *(volatile u32 *)0x0400101c = 0;
 
-    func_0209aa64(1);
+    PM_SetLCDPower(1);
 }

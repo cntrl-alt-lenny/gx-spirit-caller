@@ -1,17 +1,16 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 typedef struct S { int pad0[2]; int f8, fc, f10; int pad14[8]; int f34; } S;
 struct Packed { u32 amount:16, side:1, slot:4, flag:1, other:4, unused:6; };
 typedef union { struct Packed b; u32 packed; } Packed;
 struct Pending { u32 amount; int side, slot, flag, other; };
 struct Card { u32 lo:13, hi:19; };
 struct Globals { int f0, f4, f8; char p0[8]; int f14; int f18, f1c, f20; char p1[0x78]; struct Pending pending[2]; struct Card c4; char p2[0x10]; struct Card d8; };
-struct State { char p[0xcec]; int side; char q[8]; int phase; char r[0x34]; int step; };
 struct Request { u16 card; u16 side:1, rest:15; int fields[5]; };
 extern struct Globals data_ov002_022cd3f4;
 extern S data_ov002_022cd420[];
 extern struct Pending data_ov002_022cd490[];
-extern struct State data_ov002_022d016c;
+
 extern int func_ov002_021b4120(int,int,int);
 extern int func_ov002_021badb0(S *);
 extern void func_ov002_021d5b80(int,int,int,int);
@@ -29,7 +28,7 @@ int func_ov002_0225e32c(int side) {
     int other = data_ov002_022cd3f4.f4;
     S *q = &data_ov002_022cd420[1-side];
     int i;
-    switch(data_ov002_022d016c.step) {
+    switch(data_ov002_022cf16c.battleStepState) {
     case 0:
         if(data_ov002_022cd3f4.f14 == 0) {
             Packed event;
@@ -50,10 +49,10 @@ int func_ov002_0225e32c(int side) {
             }
             func_ov002_021e2c5c();
         }
-        data_ov002_022d016c.step++;
+        data_ov002_022cf16c.battleStepState++;
         return 0;
     case 1:
-        data_ov002_022d016c.step++;
+        data_ov002_022cf16c.battleStepState++;
         return 0;
     case 2:
         func_ov002_021e2b3c();
@@ -62,7 +61,7 @@ int func_ov002_0225e32c(int side) {
             if(func_ov002_021badb0(p)) func_ov002_021d5b80(side,data_ov002_022cd3f4.f1c,0x12ac,1);
             break;
         case 0x13cb:
-            if(data_ov002_022cd3f4.f8 == 0 && data_ov002_022d016c.side == side && data_ov002_022d016c.phase == 3 && q->pad14[6] == 0)
+            if(data_ov002_022cd3f4.f8 == 0 && data_ov002_022cf16c.turnPlayer == side && data_ov002_022cf16c.phase == 3 && q->pad14[6] == 0)
                 func_ov002_021e30b4(((u32)side << 31 & 0x80000000) | 0x1e200000 | (((u32)data_ov002_022cd3f4.f1c << 16) & 0x1f0000) | (u16)p->f10,(u16)p->fc,0);
             break;
         }
@@ -77,7 +76,7 @@ int func_ov002_0225e32c(int side) {
             func_ov002_021e30b4(((u32)other << 31 & 0x80000000) | 0x1e200000 | (((u32)data_ov002_022cd3f4.f20 << 16) & 0x1f0000) | (u16)q->f10,(u16)q->fc,0);
         for(i=0; i<2; i++) func_ov002_021dfa80(&data_ov002_022cd490[i]);
         for(i=0; i<2; i++) {
-            int who = data_ov002_022d016c.side ^ i;
+            int who = data_ov002_022cf16c.turnPlayer ^ i;
             int n = func_ov002_021b4120(who,11,0x1589);
             if(n > 0) func_ov002_021df938(1-who,n,1,0x1589);
         }
@@ -105,10 +104,8 @@ int func_ov002_0225e32c(int side) {
             }
         }
         func_ov002_021e2c5c();
-        data_ov002_022d016c.step++;
+        data_ov002_022cf16c.battleStepState++;
         return 0;
     }
     return 1;
 }
-
-

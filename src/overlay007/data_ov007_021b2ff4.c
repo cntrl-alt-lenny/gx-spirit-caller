@@ -1,10 +1,10 @@
 /* data_ov007_021b2ff4 (132 bytes, 4-aligned): Shift-JIS OS_SPrintf-style
- * message template for func_020a978c -- a multi-line result/score-
+ * message template for sprintf -- a multi-line result/score-
  * breakdown format string with repeated "(%d)%s" substitution slots and
  * one literal ASCII run ("SELECT+..."). Single NUL only at the very last
  * byte (offset 0x83); newlines (0x0a) separate the logical lines.
  * Consumer: src/overlay007/func_ov007_021b299c.c:5,35 (`extern int
- *   data_ov007_021b2ff4[]; ... func_020a978c(buf, data_ov007_021b2ff4,
+ *   data_ov007_021b2ff4[]; ... sprintf(buf, data_ov007_021b2ff4,
  *   self->f3c, handle, ...)`) -- proven by
  *   config/eur/arm9/overlays/ov007/relocs.txt:100
  *   `from:0x021b2a8c kind:load to:0x021b2ff4 module:overlay(7)`.

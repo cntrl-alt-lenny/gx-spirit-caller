@@ -1,3 +1,5 @@
+#include <nitro/fx_div.h>
+
 typedef unsigned short u16;
 typedef short s16;
 typedef long long s64;
@@ -23,9 +25,6 @@ typedef struct In {
     u16 h;
 } In;
 
-extern void func_0208bd50(int a, int b);
-extern int func_0208bdf0(void);
-
 void func_020867e4(Out *o, In *p)
 {
     int x = p->w << 12;
@@ -34,16 +33,16 @@ void func_020867e4(Out *o, In *p)
     int u;
     int w;
     int h;
-    func_0208bd50(y, x);
+    FX_DivAsync(y, x);
     o->f0 = p->b;
     o->f14 = p->b;
-    o->f4 = (p->a * func_0208bdf0()) >> 12;
-    func_0208bd50(x, y);
+    o->f4 = (p->a * FX_GetDivResult()) >> 12;
+    FX_DivAsync(x, y);
     w = p->w;
     h = p->h;
     u = p->f28 * h + ((0 - h) << 11);
     t = ((0 - w) << 11) - p->f24 * w;
     o->f30 = (int)(((s64)p->b * t - (s64)p->a * u) >> 8) + (w << 15);
     o->f34 = (int)(((s64)p->a * t + (s64)p->b * u) >> 8) + (p->h << 15);
-    o->f10 = ((0 - p->a) * func_0208bdf0()) >> 12;
+    o->f10 = ((0 - p->a) * FX_GetDivResult()) >> 12;
 }

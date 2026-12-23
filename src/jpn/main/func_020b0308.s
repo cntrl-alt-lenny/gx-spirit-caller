@@ -1,11 +1,11 @@
-; func_020b0308 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; __dorounddecup — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b0308
+        .global __dorounddecup
         .arm
-func_020b0308:
+__dorounddecup:
     add r3, r0, #0x5
     add r1, r3, r1
     sub ip, r1, #0x1

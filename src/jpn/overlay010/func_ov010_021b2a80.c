@@ -9,25 +9,18 @@
  *   b .L_2cc            ; default -> 0
  *   b .L_28c .L_294 .L_29c .L_2a4 .L_2ac .L_2b4 .L_2bc .L_2c4   ; idx 0..7
  */
-extern int func_0208deac(void);
-extern int func_0208df2c(void);
-extern int func_0208dfb8(void);
-extern int func_0208e038(void);
-extern int func_0208e0c4(void);
-extern int func_0208e0e4(void);
-extern int func_0208e118(void);
-extern int func_0208e138(void);
+#include <nitro/g2.h>
 
 int func_ov010_021b2a80(int x) {
     switch (x) {
-    case 0: return func_0208e138();
-    case 1: return func_0208e0e4();
-    case 2: return func_0208e038();
-    case 3: return func_0208df2c();
-    case 4: return func_0208e118();
-    case 5: return func_0208e0c4();
-    case 6: return func_0208dfb8();
-    case 7: return func_0208deac();
+    case 0: return G2_GetBG0ScrPtr();
+    case 1: return G2_GetBG1ScrPtr();
+    case 2: return G2_GetBG2ScrPtr();
+    case 3: return G2_GetBG3ScrPtr();
+    case 4: return G2S_GetBG0ScrPtr();
+    case 5: return G2S_GetBG1ScrPtr();
+    case 6: return G2S_GetBG2ScrPtr();
+    case 7: return G2S_GetBG3ScrPtr();
     default: return 0;
     }
 }

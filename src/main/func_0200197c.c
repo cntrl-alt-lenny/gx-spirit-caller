@@ -5,7 +5,8 @@
  * arg2), record the running offset into data_02102d04[i][j], then round
  * offset up to the next multiple of 4 after adding the call's result + 3.
  */
-extern void OS_SPrintf(void *out, void *a, int b);
+#include <nitro/os_format.h>
+
 extern int func_02006ef0(void *buf, int a, int b);
 extern void *data_020c3cd0[2];
 extern int data_02102d04[9][2];

@@ -1,8 +1,5 @@
-typedef unsigned short u16;
-struct Entry { char pad0[8]; u16 count; char pad[10]; };
-struct Player { char pad[48]; struct Entry cards[11]; char tail[1884]; };
-extern struct Player data_ov002_022cf08c[2];
-extern char data_ov002_022d008c[];
+#include "../game/ov002_duel.h"
+
 extern int func_ov002_021b9d20(int arg0, int arg1);
 extern void func_ov002_021d90f0(int a, int b, int c);
 
@@ -11,9 +8,9 @@ int func_ov002_022281a0(void) {
     int j;
     int i;
     for (i = 0; i < 2; i++) {
-        player = *(int *)(data_ov002_022d008c + 0xcec) ^ i;
+        player = data_ov002_022cf08c.turnPlayer ^ i;
         for (j = 0; j <= 10; j++) {
-            if (data_ov002_022cf08c[player & 1].cards[j].count) {
+            if (data_ov002_022cf08c.players[player & 1].slots[j].active) {
                 int v = func_ov002_021b9d20(player, j);
                 if (v)
                     func_ov002_021d90f0(player, j, -v);

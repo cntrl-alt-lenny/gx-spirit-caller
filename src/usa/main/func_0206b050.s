@@ -10,9 +10,9 @@
         .extern func_02054dfc
         .extern func_02054e18
         .extern func_0206b184
-        .extern func_0206eb74
-        .extern func_020a9698
-        .extern func_020aad04
+        .extern SOC_GetHostByName
+        .extern sprintf
+        .extern strcpy
         .global func_0206b050
         .arm
 func_0206b050:
@@ -28,13 +28,13 @@ func_0206b050:
     cmp r1, #0x0
     beq .L_38
     add r0, sp, #0x8
-    bl func_020aad04
+    bl strcpy
     b .L_48
 .L_38:
     ldr r1, _LIT1
     add r0, sp, #0x8
     add r2, r4, #0xc
-    bl func_020a9698
+    bl sprintf
 .L_48:
     ldr r1, _LIT2
     mov r2, #0x2
@@ -47,7 +47,7 @@ func_0206b050:
     cmp r0, r1
     bne .L_b4
     add r0, sp, #0x8
-    bl func_0206eb74
+    bl SOC_GetHostByName
     cmp r0, #0x0
     addeq sp, sp, #0x88
     moveq r0, #0x2

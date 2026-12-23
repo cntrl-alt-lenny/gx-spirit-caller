@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 typedef unsigned long long u64;
 typedef struct {
     char *buffer;
@@ -28,7 +30,6 @@ extern int func_02051f1c(int unused0);
 extern void func_0205230c(int self, int a, int b, int c);
 extern unsigned char func_02052350(int idx);
 extern void *func_0205236c(int idx);
-extern u64 func_020930b0(void);
 extern u64 _ll_udiv(u64, u64);
 void func_02052424(void) {
     unsigned char *list;
@@ -45,7 +46,7 @@ void func_02052424(void) {
         if (func_020469d0(id)) {
             rec = func_0205236c(id);
             if (data_0219e3ec->timer && rec->interval) {
-                now = func_020930b0();
+                now = OS_GetTick();
                 if ((unsigned int)_ll_udiv((now - rec->tick) << 6, 0x82ea) > rec->interval) {
                     data_0219e3ec->timer(id);
                     rec->tick = now;

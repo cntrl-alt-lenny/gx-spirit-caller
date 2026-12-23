@@ -1,20 +1,20 @@
-/* __sinit_ov017_021b7f5c: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv017_Menu before the program starts and registers its destructor.
+ * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov017_021b2dd4(void *obj);
-extern void func_ov017_021b2dd8(void *obj);
+extern void Ov017_ConstructMenu(void *obj);
+extern void Ov017_DestructMenu(void *obj);
 
-extern char data_ov017_021b8564[];
-extern char data_ov017_021b8570[];
+extern char gOv017_MenuDestructor[];
+extern char gOv017_Menu[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov017_021b7f5c(void) {
-    func_ov017_021b2dd4(data_ov017_021b8570);
-    __register_global_object(data_ov017_021b8570, func_ov017_021b2dd8, data_ov017_021b8564);
+    Ov017_ConstructMenu(gOv017_Menu);
+    __register_global_object(gOv017_Menu, Ov017_DestructMenu, gOv017_MenuDestructor);
 }
 
 #pragma section INIT end

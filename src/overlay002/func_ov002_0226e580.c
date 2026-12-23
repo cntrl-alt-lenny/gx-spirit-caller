@@ -1,5 +1,5 @@
-typedef struct { unsigned int id:13; unsigned int rest:19; unsigned int pad[4]; } Slot;
-extern char data_ov002_022cf16c[];
+#include "game/ov002_duel.h"
+
 extern int func_ov002_0226e46c(int value);
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
 extern int func_ov002_021ca2b8(int a);
@@ -15,15 +15,15 @@ int func_ov002_0226e580(int player, int card) {
     int count = func_ov002_0226e46c(card);
     int flag = func_ov002_021b3ecc(player, 11, 0x14a0);
     int i;
-    Slot *slot;
+    Ov002Slot *slot;
     int result;
     if (func_ov002_021ca2b8(player) == 0) return 0;
     if (func_ov002_021ca698(player, player) == 0) return 0;
     if (func_ov002_021bc618(player) == 0 && flag == 0) return 0;
     if (flag != 0) {
-        slot = (Slot *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x30);
+        slot = data_ov002_022cf16c.players[player & 1].slots;
         for (i = 0; i < 5; i++, slot++) {
-            if (slot->id != 0) {
+            if (slot->card.id != 0) {
                 if (card == 0x1466 || card == 0x18b4 || card == 0x19ca) {
                     int value = func_ov002_021c8940(player, i);
                     result = value == func_0202b878(card);

@@ -1,11 +1,11 @@
-; func_020946dc — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; MI_UncompressLZ8 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020946dc
+        .global MI_UncompressLZ8
         .arm
-func_020946dc:
+MI_UncompressLZ8:
     stmdb sp!, {r4, r5, r6, lr}
     ldr r5, [r0], #0x4
     mov r2, r5, lsr #0x8

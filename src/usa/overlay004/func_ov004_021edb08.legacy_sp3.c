@@ -18,7 +18,7 @@ void func_ov004_021edb08(void) {
         type = 2;
     }
     if (type != 0) {
-        position = func_0208bcf8(data_ov004_02293950 * data_ov004_02293954->count, data_ov004_02293954->maxScroll);
+        position = FX_DivS32(data_ov004_02293950 * data_ov004_02293954->count, data_ov004_02293954->maxScroll);
     }
     func_ov004_021f76f4(type, 0x55, 0xec, 0x3f, position);
 }

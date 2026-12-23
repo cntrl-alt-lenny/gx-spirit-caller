@@ -1,15 +1,15 @@
 /* ov021's reachable cohort looks like an ov006-style state machine: per-state enter / finalize / step
  * methods over a central state word + two subobjects.
  *
- * Central state object: data_ov021_021acda0 (the state word; set 1/4/... by the
- * enter/finalize methods). Subobjects: data_ov021_0222cdf4, data_ov021_0222ce64.
+ * Central state object: gOv021_Credits (the state word; set 1/4/... by the
+ * enter/finalize methods). Subobjects: gOv021_StaffRoll, gOv021_PairGame.
  */
 #ifndef OV021_CORE_H
 #define OV021_CORE_H
 
-extern int  data_ov021_021acda0[];
-extern char data_ov021_0222cdf4[];
-extern char data_ov021_0222ce64[];
+extern int  gOv021_Credits[];
+extern char gOv021_StaffRoll[];
+extern char gOv021_PairGame[];
 
 
 /* NEW reshape lever (021aa828, 60%->100%): when a loop function rotates the

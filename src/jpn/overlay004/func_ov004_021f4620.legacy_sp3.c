@@ -32,7 +32,7 @@ void func_ov004_021f4620(void) {
     func_ov004_021e39a4();
     func_ov004_021e35dc();
     func_ov004_021fdad8(data_ov004_02293994->background);
-    func_ov004_021e38fc(data_ov004_0220ac88, func_0208fe34);
+    func_ov004_021e38fc(data_ov004_0220ac88, GX_LoadOBJPltt);
     func_ov004_021ff5d4(1, 1);
     func_ov004_021ff5d4(0, 0x14);
 

@@ -6,7 +6,7 @@ int func_ov004_021e1410(void) {
     int result = 1;
     int i;
     char buffer[0x21];
-    func_020aadf8(data_ov004_02292788.name, data_ov004_02292870.settings.name);
+    strcpy(data_ov004_02292788.name, data_ov004_02292870.settings.name);
     switch (data_ov004_02292870.settings.security) {
     case 0:
         data_ov004_02292788.security = 0;
@@ -19,7 +19,7 @@ int func_ov004_021e1410(void) {
         data_ov004_02292788.keyIndex = data_ov004_02292870.settings.keyIndex;
         for (i = 0; i < 4; i++) {
             char *key = buffer;     /* with `buffer` used directly the registers differ */
-            func_020a7368(key, data_ov004_02292870.settings.keys[i].key, 0x20);
+            memcpy(key, data_ov004_02292870.settings.keys[i].key, 0x20);
             key[0x20] = 0;
             switch ((u32)func_020aaddc(key)) {
             case 0:

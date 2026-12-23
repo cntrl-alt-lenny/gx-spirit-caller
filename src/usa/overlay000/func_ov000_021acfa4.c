@@ -1,3 +1,7 @@
+#include <nitro/gx.h>
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct {
@@ -27,16 +31,12 @@ extern char data_ov000_021b6504[], data_ov000_021b6520[], data_020b4654[];
 extern Req data_ov000_021b5578, data_ov000_021b5568;
 extern void func_ov000_021ab40c(int idx,int val);
 extern void func_ov000_021ab818(void);
-extern void func_0208c7c8(unsigned int v);
 extern int func_0201d460(int sel);
 extern int func_0201d4dc(int sel);
-extern void func_02094410(unsigned value,int dest,unsigned size);
 extern int func_02006bf0(void *,int,int);
 extern void func_ov000_021ace18(int arg);
 extern int func_0201d428(Obj *o);
 extern int func_0201e564(Obj *o);
-extern void func_0208ff04(void *src,int off,unsigned int n);
-extern void func_0208fe9c(void *a,int b,u32 n);
 extern void func_0201eee8(state_0201ef3c_t *p,void **tasks1,void **tasks2);
 extern void func_0201e78c(void);
 extern void func_0201ef3c(int *a0,int *a1,int *a2,int a3,int s0,int s1,Req *r,int s3,int s4,Out *out);
@@ -49,11 +49,11 @@ int func_ov000_021acfa4(void) {
     State *s=&data_ov000_021c74e4;
     func_ov000_021ab40c(1,12);
     func_ov000_021ab818();
-    func_0208c7c8(0);
+    GXS_SetGraphicsMode(0);
     *(volatile u16 *)0x0400100c=(*(volatile u16 *)0x0400100c & 0x43)|0x184;
     *(volatile u16 *)0x0400100e=(*(volatile u16 *)0x0400100e & 0x43)|0x310;
-    func_02094410(0,func_0201d460(7),0x800);
-    func_02094410(0,func_0201d460(8),0x800);
+    MIi_CpuClearFast(0,func_0201d460(7),0x800);
+    MIi_CpuClearFast(0,func_0201d460(8),0x800);
     data_ov000_021c74ac.resource=func_02006bf0(data_ov000_021b6504,4,0);
     func_ov000_021ace18(1);
     if ((data_ov000_021c74ac.f2ac <<25 >>31)==0) {
@@ -69,8 +69,8 @@ int func_ov000_021acfa4(void) {
         s->resource=o.resource;
         s->flags|=0x20;
     }
-    func_0208ff04(data_020b4654,0x1a0,0x20);
-    func_0208fe9c(data_020b4654,0,0x20);
+    GX_LoadBGPltt(data_020b4654,0x1a0,0x20);
+    GXS_LoadBGPltt(data_020b4654,0,0x20);
     if ((s->flags <<27 >>31)==0) {
         s->flags|=0x10;
         if(s->p0) func_0201eee8(s->p0,s->tasks,(void **)&s->out);
@@ -82,8 +82,8 @@ int func_ov000_021acfa4(void) {
         func_0201e78c();
         func_0201ef3c((int *)&s->p0,&s->f4,(int *)s->tasks40,0x1c400,0x1a0,1,&req2,0,0x20,&s->out68);
     }
-    func_02094410(0,func_0201d460(8),0x800);
-    func_02094410(0,func_0201d4dc(8),0x20);
+    MIi_CpuClearFast(0,func_0201d460(8),0x800);
+    MIi_CpuClearFast(0,func_0201d4dc(8),0x20);
     if((data_ov000_021c74ac.f2b0 <<15 >>31)==0) func_ov000_021af304();
     else func_ov000_021ad384(0);
     *(volatile u32 *)0x04001018=0x1c00000;

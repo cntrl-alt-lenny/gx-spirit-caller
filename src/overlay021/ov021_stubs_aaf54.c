@@ -1,8 +1,8 @@
-/* ov021 ctor/dtor pair — referenced by __sinit_ov021_021abe5c.
- * Both `bx lr`. */
+#include "game/ov021_core.h"
 
-void func_ov021_021aaf54(void) {
+/* The start-up code calls the first one and registers the second. Both do nothing. */
+void Ov021_ConstructPairGame(PairGame *game) {
 }
 
-void func_ov021_021aaf58(void) {
+void Ov021_DestructPairGame(PairGame *game) {
 }

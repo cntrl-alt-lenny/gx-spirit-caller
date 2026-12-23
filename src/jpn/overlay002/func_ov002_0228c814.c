@@ -1,14 +1,4 @@
-struct Player {
-    char pad0[0xc];
-    unsigned int count;
-    char pad1[0x868 - 0x10];
-};
-struct Count {
-    unsigned int count;
-    char pad[0x864];
-};
-extern struct Player data_ov002_022cf08c[];
-extern struct Count data_ov002_022cf098[];
+#include "../game/ov002_duel.h"
 
 int func_ov002_0228c814(int side, int (*filter)(int, int, unsigned int), int (*score)(int, unsigned int))
 {
@@ -20,7 +10,7 @@ int func_ov002_0228c814(int side, int (*filter)(int, int, unsigned int), int (*s
     max = 0;
     i = 0;
 
-    if (i < data_ov002_022cf098[side & 1].count) {
+    if (i < data_ov002_022cf08c.players[side & 1].handCount) {
         do {
             if (filter(side, 0xb, i)) {
                 int value = score(side, i);
@@ -30,7 +20,7 @@ int func_ov002_0228c814(int side, int (*filter)(int, int, unsigned int), int (*s
                 }
             }
             i++;
-        } while (i < data_ov002_022cf08c[side & 1].count);
+        } while (i < data_ov002_022cf08c.players[side & 1].handCount);
     }
     return result;
 }

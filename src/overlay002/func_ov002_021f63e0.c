@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 typedef struct {
     unsigned short id;
     unsigned short bit : 1;
@@ -8,11 +10,8 @@ typedef struct {
     unsigned short result;
 } Self;
 typedef struct { char pad[0x5b4]; int state; } Global;
-typedef struct { char pad[0xd70]; int slot, index, offset; } Request;
-typedef struct { char pad[0x30]; unsigned int value : 13; unsigned int rest : 19; } Entry;
 extern Global data_ov002_022ce288;
-extern Request data_ov002_022d016c;
-extern char data_ov002_022cf16c[];
+
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021decdc(void *arg0, int arg1, int arg2);
 extern int func_ov002_022575c8(int a0, int a1, int a2);
@@ -28,9 +27,9 @@ int func_ov002_021f63e0(Self *p) {
         return 0;
     case 1:
         if (func_ov002_022593f4()) {
-            int slot = data_ov002_022d016c.slot;
-            int index = data_ov002_022d016c.index + data_ov002_022d016c.offset;
-            p->result = ((Entry *)(data_ov002_022cf16c + (slot & 1) * 0x868 + index * 0x14))->value;
+            int slot = data_ov002_022cf16c.selectedPlayer;
+            int index = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
+            p->result = data_ov002_022cf16c.players[slot & 1].slots[index].card.id;
             func_ov002_021decdc(p, slot, index);
             return 1;
         }

@@ -7,9 +7,9 @@
         .extern data_ov004_02292710
         .extern data_ov004_02292774
         .extern data_ov004_0229280c
-        .extern func_020a7274
+        .extern memcpy
         .extern func_020aace8
-        .extern func_020aad04
+        .extern strcpy
         .extern func_ov004_021e1390
         .global func_ov004_021e11fc
         .thumb
@@ -20,7 +20,7 @@ func_ov004_021e11fc:
     str r0, [sp]
     ldr r0, _LIT0
     ldr r1, _LIT1
-    bl func_020aad04
+    bl strcpy
     ldr r1, _LIT1
     ldr r0, [r1, #0x2c]
     cmp r0, #0x3
@@ -69,7 +69,7 @@ func_ov004_021e11fc:
     add r0, r5, #0x0
     add r1, r7, #0x0
     mov r2, #0x20
-    bl func_020a7274
+    bl memcpy
     ldr r1, [sp, #0x8]
     add r0, sp, #0x30
     strb r1, [r0]

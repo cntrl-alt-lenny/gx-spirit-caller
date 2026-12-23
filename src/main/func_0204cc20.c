@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 extern void *func_020498f0(void);
 extern void func_020498dc(int x);
 extern int func_0204b850(int a0, int a1);
@@ -8,7 +10,6 @@ extern int func_0204cf7c(int a, int b, int c);
 extern void func_02065788(int unused0);
 typedef struct Mgr Mgr;
 extern void func_020673dc(Mgr *m);
-extern long long func_020930b0(void);
 #define B(o) (*(unsigned char *)((char *)func_020498f0() + (o)))
 #define W(o) (*(int *)((char *)func_020498f0() + (o)))
 typedef struct { char pad[0xf4]; int entries[32]; } EntryCtx;
@@ -45,7 +46,7 @@ int func_0204cc20(int a0) {
         func_020498dc(3);
         W(0xe8) = 2;
         p = func_020498f0();
-        time = func_020930b0();
+        time = OS_GetTick();
         *(int *)(p + 0xec) = (int)time;
         *(int *)(p + 0xf0) = (int)(time >> 32);
     } else if (B(0x15) == 1) {

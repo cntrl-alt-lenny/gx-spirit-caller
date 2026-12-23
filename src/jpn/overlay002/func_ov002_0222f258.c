@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 struct F222f348_Self {
     unsigned short f0;
     struct {
@@ -13,18 +15,7 @@ struct F222f348_State {
     int flag;
 };
 
-struct F222f348_Ent {
-    char pad[0x120];
-    struct {
-        unsigned int a : 13;
-        unsigned int bit : 1;
-        unsigned int b : 18;
-    } f;
-};
-
 extern struct F222f348_State data_ov002_022ce1a8;
-extern char data_ov002_022cf08c[];
-extern int data_ov002_022cf098[];
 
 extern void func_ov002_021d70f0(int a, int b, int c);
 extern int func_ov002_021e277c(int a);
@@ -36,9 +27,8 @@ int func_ov002_0222f258(struct F222f348_Self *self) {
     case 0x80:
         data_ov002_022ce1a8.flag = 0;
     case 0x7f: {
-        int off = (p & 1) * 0x868;
-        if (*(int *)((char *)data_ov002_022cf098 + off) != 0) {
-            if (p != ((struct F222f348_Ent *)(data_ov002_022cf08c + off))->f.bit) {
+        if (data_ov002_022cf08c.players[p & 1].handCount != 0) {
+            if (p != data_ov002_022cf08c.players[p & 1].hand[0].player) {
                 data_ov002_022ce1a8.flag = 1;
             }
             func_ov002_021d70f0(p, 0, 1);

@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 typedef unsigned long long u64;
 typedef struct { unsigned char state:4; unsigned char rest:4; char pad[3]; int value; char pad8[0x1c]; } Slot;
 typedef struct {
@@ -12,14 +14,13 @@ typedef struct {
  char padd12[3];
  unsigned char round;
 } Game;
-extern u64 func_02092fc8(void);
 extern u64 _ll_udiv(u64, u64);
 extern int func_0203e4f0(Game *, int);
 extern signed char func_0203ea58(int);
 extern void func_0203e384(int, int, int, int);
 extern char data_020bed88[];
 int func_0203e5c0(Game *g) {
- if (_ll_udiv((func_02092fc8() - g->time) << 6, 0x82ea) >= 150 || g->slots[g->index].state == 1) {
+ if (_ll_udiv((OS_GetTick() - g->time) << 6, 0x82ea) >= 150 || g->slots[g->index].state == 1) {
   g->slots[g->index].state = 0;
   g->index++;
   if (g->count <= g->index) {
@@ -31,7 +32,7 @@ int func_0203e5c0(Game *g) {
    g->round = 0;
    return func_0203e4f0(g, 5);
   }
-  g->time = func_02092fc8();
+  g->time = OS_GetTick();
   func_0203e384((int)data_020bed88, (int)&g->slots[g->index].value, g->selected, 0x300000);
  }
  return 5;

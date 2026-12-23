@@ -1,3 +1,5 @@
+#include <runtime/string_compare.h>
+
 typedef struct { int a; int b; } Pair;
 typedef struct Owner Owner;
 typedef struct { char _pad0[0x18]; int x18; } Src;
@@ -8,7 +10,6 @@ extern int func_02045398(int a);
 extern int func_0205ff4c(void *p, char *msg);
 extern void func_0205ff60(int *a0, int a1, int a2);
 extern int func_02060358(char **ctx, char *line, int check);
-extern int func_020aaf60(unsigned char *s1, unsigned char *s2, int n);
 extern void func_02058560(void *a0, int a1, int a2);
 extern int func_020584b4(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern void func_0205bce4(Owner **pp, Item *item);
@@ -21,7 +22,7 @@ int func_0205fe48(Owner **pp, Entry *entry, char *line) {
     int *p;
     int result;
     if (func_02060358((char **)pp, line, 1) != 0) return 4;
-    if (func_020aaf60((unsigned char *)line, data_0210110c, 4) != 0) {
+    if (strncmp((unsigned char *)line, data_0210110c, 4) != 0) {
         func_0205ff60((int *)pp, 1, (int)data_02101114);
         func_02058560(pp, 3, 1);
         return 3;

@@ -1,12 +1,10 @@
-typedef unsigned short u16;
+#include "game/ov002_duel.h"
+
 struct Self { u16 id; u16 pad[3]; u16 slots[2]; };
 struct Context { char pad[0x5a8]; int state; int index; };
-struct Player { char pad[0xcec]; int player; };
-struct Selection { char pad[0xb2]; u16 id; };
 struct Record;
 extern struct Context data_ov002_022ce288;
-extern struct Player data_ov002_022d016c;
-extern struct Selection data_ov002_022d0e6c;
+
 extern int func_ov002_021b9b64(int unused0);
 extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_021ca2b8(int a);
@@ -19,7 +17,7 @@ extern void func_ov002_0226b054(int arg0);
 extern void func_ov002_0226b194(int arg0, int arg1, int arg2);
 extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, unsigned int e);
 int func_ov002_0222f7b4(struct Self *self) {
- int side = data_ov002_022d016c.player ^ data_ov002_022ce288.index;
+ int side = data_ov002_022cf16c.turnPlayer ^ data_ov002_022ce288.index;
  switch (data_ov002_022ce288.state) {
  case 0x80:
   data_ov002_022ce288.index = 0;
@@ -33,7 +31,7 @@ int func_ov002_0222f7b4(struct Self *self) {
   func_ov002_0226b194(side, self->id, 0);
   return 0x7e;
  case 0x7e:
-  self->slots[side] = data_ov002_022d0e6c.id;
+  self->slots[side] = data_ov002_022cf16c.replyValues[1];
   return 0x78;
  case 0x79:
   func_ov002_0226b054(1-side);
@@ -51,8 +49,8 @@ int func_ov002_0222f7b4(struct Self *self) {
   if (++data_ov002_022ce288.index < 2) return 0x77;
   return 0x6e;
  case 0x6e:
-  func_ov002_021e286c(data_ov002_022d016c.player);
-  func_ov002_021e286c(1-data_ov002_022d016c.player);
+  func_ov002_021e286c(data_ov002_022cf16c.turnPlayer);
+  func_ov002_021e286c(1-data_ov002_022cf16c.turnPlayer);
   func_ov002_021e2c5c();
   return 0;
  }

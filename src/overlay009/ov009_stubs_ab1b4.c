@@ -1,7 +1,8 @@
-/* ov009 ctor/dtor pair — referenced by __sinit_ov009_021ad894. */
+#include "game/ov009_core.h"
 
-void func_ov009_021ab1b4(void) {
+/* The start-up code calls the first one and registers the second. Both do nothing. */
+void Ov009_ConstructDisplay(Display *display) {
 }
 
-void func_ov009_021ab1b8(void) {
+void Ov009_DestroyDisplay(Display *display) {
 }

@@ -1,8 +1,9 @@
+#include "../game/ov002_duel.h"
+
 typedef struct { unsigned short f0; unsigned short f2; } Self;
 typedef struct { char pad[0x5b8]; int state; } State;
-typedef struct { char pad[0xd70]; int d70, d74, d78; } Scratch;
 extern State data_ov002_022ce1a8;
-extern Scratch data_ov002_022d008c;
+
 extern int func_ov002_022576f4(void *self);
 extern void func_ov002_0229ce00(char *dst, const char *fmt, int val);
 extern void func_ov002_021ae320(int a, int b);
@@ -24,7 +25,7 @@ int func_ov002_02242704(Self *self) {
     case 1:
     case 3:
         if (func_ov002_0225930c() != 0) {
-            func_ov002_0223dbd0(self, data_ov002_022d008c.d70, data_ov002_022d008c.d74 + data_ov002_022d008c.d78);
+            func_ov002_0223dbd0(self, data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
             data_ov002_022ce1a8.state++;
             return 0;
         } else {

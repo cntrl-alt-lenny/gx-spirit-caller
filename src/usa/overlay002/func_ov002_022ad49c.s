@@ -4,7 +4,7 @@
 
         .text
         .extern data_ov002_022d0eb8
-        .extern func_0207ef74
+        .extern NNS_G2dEntryOamManagerOam
         .extern _s32_div_f
         .global _ZN6Slider4drawEv
         .arm
@@ -70,7 +70,7 @@ _ZN6Slider4drawEv:
     ldr r0, _LIT2
     add r1, sp, #0x0
     mov r2, #0x1
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
     ldr r0, [r4, #0x8]
     ldr r2, [sp]
     add r1, r0, #0x3
@@ -101,7 +101,7 @@ _ZN6Slider4drawEv:
     ldr r0, _LIT2
     add r1, sp, #0x0
     mov r2, #0x1
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
     ldr r0, [r4, #0x8]
     ldr r3, [r4, #0x4]
     add r1, r0, #0x3
@@ -135,7 +135,7 @@ _ZN6Slider4drawEv:
     add r1, sp, #0x0
     mov r2, #0x1
     strh r3, [sp, #0x4]
-    bl func_0207ef74
+    bl NNS_G2dEntryOamManagerOam
     add sp, sp, #0x8
     ldmia sp!, {r4, pc}
 _LIT0: .word 0x80006400

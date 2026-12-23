@@ -1,5 +1,6 @@
+#include <nitro/mi.h>
+
 extern int func_ov006_021b6ad8(char *p, int mode, int slot, int arg3);
-extern void Copy32(void *dst, void *src, int n);
 extern void func_020124a4(int slot, char *p);
 extern void func_ov006_021b7cfc(char *p);
 extern void func_ov006_021b7e80(char *p);
