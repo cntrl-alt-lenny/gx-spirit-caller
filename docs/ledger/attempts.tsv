@@ -21365,3 +21365,12 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020a4b6c	main	2168	default	factory	parked	1.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
 0x020a4b6c	main	2168	legacy	factory	parked	82.3	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
 0x020a4b6c	main	2168	legacy_sp3	factory	parked	7	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
+0x021dbc8c	ov004	124	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc0ac	ov004	60	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc474	ov004	140	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc570	ov004	244	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc998	ov004	206	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dcbcc	ov004	34	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dce74	ov004	194	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021de134	ov004	264	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021de5fc	ov004	60	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
