@@ -1,7 +1,7 @@
 extern void func_02001d68(int arg);
 extern void *func_0203268c(void);
 extern int func_0203320c(int *self);
-extern int func_ov004_021d8798(void *a, void *b, int c);
+extern int func_ov004_021d8798(void *a, char *b, int c);
 extern int data_021040ac[];
 typedef struct { unsigned int pad; unsigned int mode:3; unsigned int rest:29; } Settings;
 extern Settings data_02104f4c;

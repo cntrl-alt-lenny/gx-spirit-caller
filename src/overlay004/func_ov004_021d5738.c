@@ -3,8 +3,8 @@
 struct func_02033488_struct;
 extern void *func_0203268c(void);
 extern int func_02033488(struct func_02033488_struct *p);
-extern int func_ov004_021c9d60(int a, int b);
-extern int func_ov004_021d8798(void *s, int text, int flags);
+extern char *func_ov004_021c9d60(int a, int b);
+extern int func_ov004_021d8798(void *s, char *text, int flags);
 extern void func_ov004_021d7c00(int arg0);
 extern int data_ov004_022915e8[];
 

@@ -4,8 +4,8 @@
 #include "ov004_core.h"
 extern void func_0208e2f4(void *reg, int a, int b);
 extern void func_0208c884(void *reg, int v);
-extern int func_0202c0c0(int id);
-extern void func_ov004_021d8798(void *tag, int v, int n);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d8798(void *tag, char *v, int n);
 extern void func_02008888(void);
 extern void func_ov004_021d8cd0(void *rec);
 extern void func_02021bac(void);

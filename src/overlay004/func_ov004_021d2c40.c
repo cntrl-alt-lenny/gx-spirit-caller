@@ -5,7 +5,7 @@ extern int func_0201cbd8(int a, void *b);
 extern int func_0201cd1c(int a, unsigned short *b, int c);
 extern int func_0201cfe0(void);
 extern int func_0202c028(int a);
-extern char *func_0202c0c0(int a);
+extern char *func_0202c0c0(int id);
 extern int func_02037208(int a, int b, int c, int d);
 extern int OS_SPrintf(char *out, const char *fmt, ...);
 extern void func_ov004_021cfbec(int id, int flag);

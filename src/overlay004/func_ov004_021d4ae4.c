@@ -6,8 +6,8 @@ typedef struct {
 } Ctx;
 extern char data_ov004_022915e8[];
 extern Ctx *func_0203268c(void);
-extern int func_0202c0c0(int id);
-extern int func_ov004_021d8798(void *p, int value, int flags);
+extern char *func_0202c0c0(int id);
+extern int func_ov004_021d8798(void *p, char *value, int flags);
 extern int func_ov004_021d3d2c(void *rec, int flags);
 extern void func_ov004_021d8cd0(void *rec);
 

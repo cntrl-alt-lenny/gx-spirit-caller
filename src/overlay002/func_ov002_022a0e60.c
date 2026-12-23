@@ -8,7 +8,7 @@ extern int func_0208de4c(void);
 extern int func_0208e0a0(void);
 extern void func_02001d0c(state_t *p,int a,int b);
 extern void func_02001e94(Dims02001e94 *p,unsigned short *dst,int val,int shift);
-extern void func_02005088(int a0,int a1,int a2,int a3,int a4,int a5);
+extern void func_02005088(int a0,char *a1,int a2,int a3,int a4,int a5);
 extern void func_02005188(Arg_02005188 *a0,int a1,int a2,int a3,int a4,int a5);
 extern char *func_0202b7cc(int idx);
 extern void func_02094504(int value,void *dest,int size);
@@ -22,7 +22,7 @@ void func_ov002_022a0e60(Self *self,u32 text)
         if (self->mode < 0) {
             func_02001d0c(&data_02102c90,0x1a,2);
             func_02094504(0,(void *)(base+0x40),0x680);
-            func_02005088((int)&data_02102c90,text,base+0x40,4,1,0xc);
+            func_02005088((int)&data_02102c90,(char *)text,base+0x40,4,1,0xc);
             func_02001e94((Dims02001e94 *)&data_02102c90,(unsigned short *)(func_0208e0a0()+0x46),2,0);
         } else {
             func_02001d0c(&data_02102c90,0x1a,0x12);

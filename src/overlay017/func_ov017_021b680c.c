@@ -100,7 +100,7 @@ extern void func_0201e7e0(void);
 extern void *func_0201e964(int which, void *src, void *offset, int index, int mode, void *matrix, int slot, int priority, int tile, int palette, int objmode, int mosaic);
 extern void func_0201ef3c(void *state, Bank **bank, int *loaded);
 extern void func_0201ef90(void **state, void **b, Bank **bank, int tiles, int colors, int f, char **paths, int h, int size, int *loaded);
-extern char *func_0202c0c0(int index);
+extern char *func_0202c0c0(int id);
 extern char *func_0208df0c(void);
 extern char *func_0208df60(void);
 extern char *func_0208e1cc(void);

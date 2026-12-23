@@ -10,10 +10,10 @@ extern void func_02001d0c(state_t *, int, int);
 extern void func_02001d68(int);
 extern void func_02001d98(state_02001d98_t *, int);
 extern void func_02001e94(Dims02001e94 *, unsigned short *, int, int);
-extern void func_02005088(void *,int,int,int,int,int);
-extern int func_02005554(int,int,int);
+extern void func_02005088(void *,char *,int,int,int,int);
+extern int func_02005554(char *,int,int);
 extern int func_0202b100(int);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_0208de4c(void);
 extern int func_0208e0a0(void);
 extern void func_0208ff84(void *,int,unsigned int);
@@ -23,7 +23,8 @@ int func_ov006_021ca6f4(Self *self) {
     char buf[256];
     Entry *entry;
     short *ids;
-    int i, count, xpos, text, x, y, dst, tiles;
+    int i, count, xpos, x, y, dst, tiles;
+    char *text;
     int buttons;
     if (data_02104f4c.mode == 0) entry = (Entry *)data_ov006_021cec0a + self->index;
     else entry = (Entry *)data_ov006_021cee4e + self->index;
@@ -38,10 +39,10 @@ int func_ov006_021ca6f4(Self *self) {
     text = 0;
     if (entry->text) {
         text = func_0202c0c0(entry->text);
-        if (entry->type == 1) func_020a978c(buf, (char *)text, func_0202b100(self->arg));
-        else if (entry->type == 2) func_020a978c(buf, (char *)text, self->arg + 1);
-        else func_020a978c(buf, (char *)text);
-        text = (int)buf;
+        if (entry->type == 1) func_020a978c(buf, text, func_0202b100(self->arg));
+        else if (entry->type == 2) func_020a978c(buf, text, self->arg + 1);
+        else func_020a978c(buf, text);
+        text = buf;
     }
     if (text) {
         if (entry->type == 2) func_02001d68(*(unsigned char *)self->arg);

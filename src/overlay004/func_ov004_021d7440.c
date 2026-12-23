@@ -1,14 +1,14 @@
 #include "ov004_core.h"
 
-extern int  func_0202c0c0(int id);
-extern void func_ov004_021d6f20(int a, int b, int c);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d6f20(int a, char *b, int c);
 extern char data_021040ac[];
 
 void func_ov004_021d7440(int arg0) {
     char *base;
     int i;
-    int t;
-    int v;
+    int n;
+    char *v;
 
     base = data_ov004_0220b500;
 
@@ -25,13 +25,12 @@ void func_ov004_021d7440(int arg0) {
     }
 
     if (arg0 < 0 || arg0 == 1) {
-        t = *(int *)(base + 0x3c98);
-        if (t != 0) {
-            v = 3;
+        if (*(int *)(base + 0x3c98) != 0) {
+            n = 3;
         } else {
-            v = *(int *)(data_021040ac + 0x34);
+            n = *(int *)(data_021040ac + 0x34);
         }
-        v = func_0202c0c0(v + 0xdb + 0x300);
+        v = func_0202c0c0(n + 0xdb + 0x300);
         func_ov004_021d6f20(6, v, 0x80);
     }
 

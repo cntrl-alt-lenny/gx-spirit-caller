@@ -7,7 +7,7 @@ typedef struct {
 } state_t;
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void func_02001d68(int arg);
-extern void func_02005088(int a0, int a1, int a2, int a3, int a4, int a5);
+extern void func_02005088(int a0, char *a1, int a2, int a3, int a4, int a5);
 extern char *func_0202c46c(int idx);
 extern int func_0208ddec(void);
 extern void func_02094504(int value, void *dest, int size);
@@ -36,7 +36,7 @@ int func_ov006_021c71e0(Object *obj, int flag)
     func_02001d68(data_02104f4c.flags);
     if (!(flag && (text = obj->cached) && *text))
         text = func_0202c46c(obj->id);
-    func_02005088((int)&obj->state, (int)text, base, 6, 4, 12);
+    func_02005088((int)&obj->state, text, base, 6, 4, 12);
     obj->cached = obj->text;
     if (flag) active = 1; else { text = obj->cached; active = 0; if (text && *text) active = 1; }
     obj->active = active;

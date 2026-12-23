@@ -24,7 +24,7 @@ extern void func_02001bc8(u16 *,u16,u16);
 extern void func_02005bfc(int);
 extern void func_0200a7a4(u32 *);
 extern int func_0202adf8(int);
-extern char *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern void func_0207f138(void *,int,int,int);
 extern void func_0207f420(void);
 extern void func_0208d030(u16);

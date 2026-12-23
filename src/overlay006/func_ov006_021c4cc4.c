@@ -3,11 +3,11 @@ typedef struct state_02001d98_t state_02001d98_t;
 extern void func_02001d0c(state_t *, int, int);
 extern void func_02001d68(int);
 extern void func_02001d98(state_02001d98_t *, int);
-extern void func_02004f58(int, int, int, int, int, int);
-extern int func_02005554(int, int, int);
+extern void func_02004f58(int, char *, int, int, int, int);
+extern int func_02005554(char *, int, int);
 extern unsigned int func_02011b38(int);
 extern int func_02019210(int);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern void *func_0208dd9c(void);
 extern void func_02094504(int, void *, int);
 extern int OS_SPrintf(char *, const char *, ...);
@@ -34,7 +34,9 @@ int func_ov006_021c4cc4(List *self) {
     char *p;
     enum { FIRST, SECOND } sel;
     int a, b, id, i, index, found;
-    int s1, s2, x;
+    int x;
+    char *s2;
+    char *s1;
     char buf[64];
 
     func_02094504(0, vram, 0xc00);
@@ -56,11 +58,11 @@ int func_ov006_021c4cc4(List *self) {
         func_02001d68((unsigned char)*p);
         func_02001d98((state_02001d98_t *)self->state, 5);
         s1 = func_0202c0c0(0x49c);
-        if (index == 0) s2 = (int)data_02105989;
+        if (index == 0) s2 = data_02105989;
         else s2 = func_0202c0c0(index + 0x578);
         if (data_02104f4c.chan == 0) {
             OS_SPrintf(buf, data_ov006_021ce07c, s1, s2);
-            func_02004f58((int)self->state, (int)buf, (int)vram, 6, 6, 12);
+            func_02004f58((int)self->state, buf, (int)vram, 6, 6, 12);
         } else {
             func_02004f58((int)self->state, s1, (int)vram, 6, 0, 12);
             x = 0xaa - func_02005554(s2, 12, 5);

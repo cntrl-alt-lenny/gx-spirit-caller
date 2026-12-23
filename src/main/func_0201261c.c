@@ -24,13 +24,14 @@ extern int func_ov004_021cb518(void),func_ov004_021d6ed0(void),func_ov003_021ca1
 extern int func_02034784(void),func_020347b8(void),func_020117dc(void),func_02000ef8(void);
 extern void func_020071a4(int,int,int);
 extern void func_02012454(int,u8 *);
-extern int func_020119dc(int),func_02011a14(int);
+extern int func_020119dc(int);
+extern char *func_02011a14(int i);
 extern u32 func_02011a7c(int);
 extern int func_02011b9c(Out *,int);
 extern void func_02011c6c(Out *,u32);
 extern int func_0202adf8(int);
 extern void func_0202ae1c(int),func_0202af40(void);
-extern char *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern char *func_020aadf8(char *,const char *);
 extern char *func_020aaec0(char *,const char *,u32);
 extern int func_020aaddc(const char *);
@@ -55,7 +56,7 @@ int func_0201261c(void) {
      if (!id) { func_02012454(i,data_02105a4c); data_021040ac.ba4=data_0210594c[0x29]; }
      else if (id<func_020117dc()) {
       func_02011b9c(out,func_020119dc(id));
-      func_020aadf8(buffer,(char *)func_02011a14(id));
+      func_020aadf8(buffer,func_02011a14(id));
       bytes[0xc02]=data_02104f4c.lang;
       data_021040ac.ba4=func_02011a7c(id);
      } else {

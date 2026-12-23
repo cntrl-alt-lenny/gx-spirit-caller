@@ -23,8 +23,8 @@ extern void func_02094504(int, void *, int);
 extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short c2);
 extern void func_ov004_021c9fcc(void *rec, int a, int b, int c, int d);
-extern int func_0202c0c0(int);
-extern void func_ov004_021d6f20(int, int, int);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d6f20(int, char *, int);
 extern int func_ov004_021d7854(void);
 extern void func_ov004_021c9ef0(int selfv);
 extern char data_ov004_0220b500[];
@@ -37,7 +37,8 @@ void func_ov004_021d7910(void) {
     char *base = data_ov004_0220b500;
     int resource;
     int i;
-    int v;
+    char *v;
+    int found;
     unsigned int display;
     *(int *)(base + 0x6c) = 0;
     *(int *)(base + 0x68) = 0;
@@ -93,9 +94,9 @@ void func_ov004_021d7910(void) {
     }
     *(int *)(base + 0x90) = 0;
     if (*(int *)(base + 0x54) > 1) *(int *)(base + 0x54) = 3;
-    v = func_ov004_021d7854();
-    *(int *)(base + 0x3cc8) = v;
-    *(int *)(base + 0x3ca0) = v;
+    found = func_ov004_021d7854();
+    *(int *)(base + 0x3cc8) = found;
+    *(int *)(base + 0x3ca0) = found;
     *(int *)(base + 0x3c90) = 0;
     func_ov004_021c9ef0(0);
 }

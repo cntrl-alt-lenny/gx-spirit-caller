@@ -30,8 +30,8 @@ extern void func_02001e94(Dims02001e94 *p,u16 *dst,int val,int shift);
 extern void func_0208ff84(void *a,int b,u32 n);
 extern void *func_0208e1ac(void);
 extern int func_0208df0c(void);
-extern int func_0202c0c0(int index);
-extern void func_02004f58(int a,int b,int c,int d,int e,int f);
+extern char *func_0202c0c0(int id);
+extern void func_02004f58(int a,char *b,int c,int d,int e,int f);
 extern void func_0202af40(void);
 #define REG32(a) (*(volatile u32 *)(a))
 #define REG16(a) (*(volatile u16 *)(a))
@@ -39,7 +39,7 @@ void func_02020d84(int arg) {
     char buffer[60];
     int tile;
     int vram;
-    int text;
+    char *text;
     func_02001ba4();
     func_02006918();
     func_020058b4();
