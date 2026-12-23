@@ -52,7 +52,7 @@ extern void func_020945f4(void *dst, int value, u32 size);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern u16 func_0209e124(void);
 extern int func_0209e450(void);
-extern void func_0209e8d0(void (*callback)(void));
+extern int func_0209e8d0(void (*callback)(void));
 extern int func_020a7440(const void *a, const void *b, u32 size);
 
 extern u8 data_02191e20[PACKET_SIZE] __attribute__((aligned(32)));  /* the packet being sent */

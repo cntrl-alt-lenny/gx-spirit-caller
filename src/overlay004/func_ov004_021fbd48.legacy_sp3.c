@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern void *func_0209e8d0(void *arg);
+extern int func_0209e8d0(void *arg);
 
 void func_ov004_021fbd48(Callback *result)
 {
@@ -11,7 +11,7 @@ void func_ov004_021fbd48(Callback *result)
         func_ov004_021fcc30(0xa);
         return;
     }
-    error = (int)func_0209e8d0(func_ov004_021fbe00);
+    error = func_0209e8d0(func_ov004_021fbe00);
     if (error != 0) {
         func_ov004_021fcc10(error);
         func_ov004_021fcc30(0xa);

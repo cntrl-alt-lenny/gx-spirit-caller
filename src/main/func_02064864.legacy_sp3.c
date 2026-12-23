@@ -30,7 +30,7 @@ typedef struct {
 extern int func_02064a88();
 extern int func_020453b4();
 extern int *func_02064d10(void *p, int a, short b);
-extern int func_020a73d4(int x, int unused1, int unused2);
+extern void *func_020a73d4(void *dst, int value, int size);
 extern int func_02055330(void);
 extern int func_02061540(char *s, void *param1);
 extern void *func_020541b8(int elemSize, int count, int extra);
@@ -42,7 +42,7 @@ int func_02064864(Owner *owner, int **out, int key, short kind) {
     if (func_02064d10(owner, key, kind) != 0) return 5;
     entry = (Entry *)func_02064a88();
     if (entry != 0) {
-        func_020a73d4((int)entry, 0, 0xa0);
+        func_020a73d4(entry, 0, 0xa0);
         entry->key = key;
         entry->kind = kind;
         entry->owner = owner;

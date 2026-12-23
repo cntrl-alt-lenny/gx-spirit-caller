@@ -29,12 +29,12 @@ typedef struct {
 
 extern int   OS_DisableIrq(void);
 extern void  OS_RestoreIrq(int saved);
-extern void *func_0209dc8c(void);
+extern int func_0209dc8c(void);
 extern obj_0209e8d0_t *func_0209dca8(void);
 
-void *func_0209e8d0(void *arg) {
+int func_0209e8d0(void *arg) {
     int saved = OS_DisableIrq();
-    void *r = func_0209dc8c();
+    int r = func_0209dc8c();
     if (r != 0) {
         OS_RestoreIrq(saved);
         return r;

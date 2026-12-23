@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern int func_020a6720(int a, int b, int c);
+extern int func_020a6720(void *table, void *data, int length);
 extern int func_02044424(char *dst, int *flags, void *arg);
 
 void func_ov004_021f8034(int index) {
@@ -31,7 +31,7 @@ void func_ov004_021f8034(int index) {
     for (i = 0; i < 4; i++) {
         if (flags[i]) {
             data_ov004_02293c30->pages[i].crc = func_020a6720(
-                (int)data_ov004_02293c30->crcTable, (int)&data_ov004_02293c30->pages[i], 0xfe);
+                data_ov004_02293c30->crcTable, &data_ov004_02293c30->pages[i], 0xfe);
         }
     }
 

@@ -2,7 +2,7 @@ extern unsigned char *data_021a98f8,*data_021a98fc;
 extern unsigned short data_021a98f0; extern int data_021a98f4;
 typedef struct Callback Callback;
 extern int func_0209f070(void *buffer, void (*callback)(Callback *), int dma);
-extern void *func_0209e8d0(void *); extern void func_020a3830(unsigned int); extern void func_020a53e4(void);
+extern int func_0209e8d0(void *); extern void func_020a3830(unsigned int); extern void func_020a53e4(void);
 int func_020a3d34(void) {
  int r;
  *(unsigned short *)(data_021a98f8+0x528)=0;

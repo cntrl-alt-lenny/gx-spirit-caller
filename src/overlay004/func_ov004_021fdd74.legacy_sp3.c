@@ -4,7 +4,6 @@ extern char data_ov004_0220b4ac[];
 
 extern void func_02098388(CardFile *file);
 extern int func_02098038(void *file, const char *path);
-/* its definition has an unused fourth parameter the original does not load */
 extern int func_02097f10(void *file, void *dst, int length);
 extern int func_02097ff0(CardFile *file);
 extern void func_020947d0(const void *src, void *dst);

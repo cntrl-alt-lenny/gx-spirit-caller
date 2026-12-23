@@ -42,7 +42,7 @@ extern int func_020602c4(char *line, char *key, char *out, int size);
 extern int func_020603cc(char **ctx, char *line, int check);
 extern void func_020604b0(char *dst, char *src, int n);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
-extern int func_020a73d4(int x, int unused1, int unused2);
+extern void *func_020a73d4(void *dst, int value, int size);
 extern char *func_020aadf8(char *dst, const char *src);
 extern int func_020aaf40(const u8 *a, const u8 *b);
 extern unsigned char *func_020ab0c4(unsigned char *haystack, const unsigned char *needle);
@@ -245,7 +245,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 return 1;
                             }
                             entry = &result.entries[result.count - 1];
-                            func_020a73d4((int)entry, 0, 0xac);
+                            func_020a73d4(entry, 0, 0xac);
                             entry->id = func_020ace00(value);
                             {
                                 inner = 0;
@@ -396,7 +396,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                     return 1;
                                 }
                                 entry = &records->records[records->count - 1];
-                                func_020a73d4((int)entry, 0, 0x128);
+                                func_020a73d4(entry, 0, 0x128);
                                 entry->value = 1;
                                 entry->id = func_020ace00(value);
                                 inner = 0;
@@ -519,7 +519,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 }
                                 entriesResult->entries = entries;
                                 entry = &entriesResult->entries[entriesResult->count];
-                                func_020a73d4((int)entry, 0, 0xac);
+                                func_020a73d4(entry, 0, 0xac);
                                 entriesResult->count++;
                                 entry->id = func_020ace00(value);
                                 {

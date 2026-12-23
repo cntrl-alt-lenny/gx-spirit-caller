@@ -4,7 +4,7 @@
 
 #include "ov004_wifi.h"
 
-extern int func_020a73d4(int dst, int value, int size);
+extern void *func_020a73d4(void *dst, int value, int size);
 
 void func_ov004_021f158c(int item, int row) {
     WifiProfile *settings = func_ov004_021f8b00();
@@ -34,7 +34,7 @@ void func_ov004_021f158c(int item, int row) {
             length /= 2;
         }
         func_020945f4(stars, 0, sizeof(stars));
-        func_020a73d4((int)stars, '*', length);
+        func_020a73d4(stars, '*', length);
         func_ov004_021f1124(stars, row);
         break;
     }

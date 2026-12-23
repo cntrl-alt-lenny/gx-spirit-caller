@@ -14,13 +14,13 @@ extern void func_0209448c(int, int, int);
 extern void func_02094688(const void *, void *, u32);
 extern u16 func_0209e124(void);
 extern u32 func_020a4180(void);
-int func_020a3f48(u32 address, Input *input, u32 arg2, u32 arg3, u32 arg4) {
+int func_020a3f48(void *work, Input *input, u32 arg2, u32 arg3, u32 arg4) {
     u8 *p, *q;
     int saved, i;
     u16 *out;
     if (data_021a98fc != 0 && *(u16 *)(data_021a98fc + 0x1316) != 0)
         return 2;
-    p = (u8 *)((address + 0x1f) & ~0x1f);
+    p = (u8 *)(((u32)work + 0x1f) & ~0x1f);
     q = (u8 *)(((u32)p + 0x1e1f) & ~0x1f);
     if (arg3 == 0x10000) arg3 = func_0209e124();
     saved = OS_DisableIrq();

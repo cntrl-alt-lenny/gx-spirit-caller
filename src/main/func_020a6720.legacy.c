@@ -1,7 +1,7 @@
-extern void func_020a6810(int a, unsigned short *out, int b, int c);
+extern void func_020a6810(unsigned short *table, unsigned short *state_ptr, unsigned char *data, unsigned int len);
 
-int func_020a6720(int a, int b, int c) {
+int func_020a6720(void *table, void *data, int length) {
     unsigned short out = 0;
-    func_020a6810(a, &out, b, c);
+    func_020a6810(table, &out, data, length);
     return out;
 }

@@ -377,7 +377,20 @@ typedef struct {
     u16 crcTable[0x100];
 } WirelessSettings;
 
+/* What the console's settings say about its owner (OSOwnerInfo in the SDK). */
+typedef struct {
+    u8 language;
+    u8 favoriteColor;
+    u8 birthMonth;
+    u8 birthDay;
+    u16 nickName[10];
+    u16 nickNameLength;
+    u16 comment[26];
+    u16 commentLength;
+} OwnerInfo;
+
 /* Sending the program to other consoles (the parent's side). */
+
 /* What a console says about its owner (MBUserInfo in the SDK). */
 typedef struct {
     u8 favoriteColor : 4;

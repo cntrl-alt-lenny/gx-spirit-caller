@@ -71,7 +71,7 @@ extern int data_02102700;
 extern void func_02093814(int unused0);
 extern void func_02093bfc(void);
 extern int func_0209e7f0(int id, void (*cb)(Event *), int arg);
-extern void *func_0209e8d0(void *arg);
+extern int func_0209e8d0(void *arg);
 extern int func_0209ee20(void *a0, int a1);
 extern int func_0209eee0(int arg0, ctx_0209eee0_t *c);
 extern int func_0209efe8(int a0);

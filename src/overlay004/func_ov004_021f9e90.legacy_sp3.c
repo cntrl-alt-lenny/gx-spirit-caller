@@ -6,17 +6,6 @@
 
 #include "ov004_wifi.h"
 
-typedef struct {
-    u8 language;
-    u8 color;
-    u8 month;
-    u8 day;
-    u16 nickname[10];
-    u16 nicknameLength;
-    u16 comment[26];
-    u16 commentLength;
-} OwnerInfo;
-
 extern const u8 data_ov004_02209918[];
 extern const ScanParam data_ov004_02209924;
 
@@ -43,8 +32,8 @@ int func_ov004_021f9e90(UsbApCallback callback) {
         func_020939a4((u8 *)&owner);
         func_02094688(data_ov004_02209918, data_ov004_02293c40->scan.name.id, 8);
         data_ov004_02293c40->scan.name.searching = 1;
-        func_02094688(owner.nickname, data_ov004_02293c40->scan.name.nickname,
-                      owner.nicknameLength * 2);
+        func_02094688(owner.nickName, data_ov004_02293c40->scan.name.nickname,
+                      owner.nickNameLength * 2);
 
         if (func_ov004_021f9e50()) {
             data_ov004_02293c40->task = func_ov004_02200b60(0, func_ov004_021f9874, 0, 0x78);

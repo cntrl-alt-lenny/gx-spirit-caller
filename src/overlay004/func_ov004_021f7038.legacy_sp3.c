@@ -1,16 +1,5 @@
 #include "ov004_wifi.h"
 
-typedef struct {
-    unsigned char language;
-    unsigned char favoriteColor;
-    unsigned char birthMonth;
-    unsigned char birthDay;
-    unsigned short nickName[10];
-    unsigned short nickNameLength;
-    unsigned short comment[26];
-    unsigned short commentLength;
-} OwnerInfo;
-
 extern unsigned char data_ov004_02293c18;
 extern void func_020939a4(unsigned char *out);
 
