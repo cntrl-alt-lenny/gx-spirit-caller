@@ -9705,7 +9705,7 @@ src/main/func_020536c8.c:
 
 
 
-src/main/func_020536d0.s:
+src/main/func_020536d0.legacy_sp3.c:
     complete
     .text start:0x020536d0 end:0x02053704
 
