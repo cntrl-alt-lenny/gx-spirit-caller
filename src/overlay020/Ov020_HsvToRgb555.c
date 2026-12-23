@@ -1,6 +1,6 @@
 typedef unsigned short u16;
 
-u16 func_ov020_021adb8c(int h, int s, int v) {
+u16 Ov020_HsvToRgb555(int h, int s, int v) {
     int hh = h * 6;
     int F = hh % 360;
     int sector = ((h << 8) / 60) >> 8;

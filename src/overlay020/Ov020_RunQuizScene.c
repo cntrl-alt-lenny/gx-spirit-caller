@@ -1,4 +1,4 @@
-/* func_ov020_021ada1c: step the current audio-dispatch phase fn-ptr;
+/* Ov020_RunQuizScene: step the current audio-dispatch phase fn-ptr;
  * advance the cursor only if the handler reports non-zero (done). */
 typedef struct {
     char _pad[0xb6c];
@@ -8,10 +8,10 @@ typedef struct {
 typedef int (*Ov020StepFn)(void);
 
 extern GlobalAudioState data_021040ac;
-extern Ov020StepFn data_ov020_021adf80[];
+extern Ov020StepFn gOv020_QuizSteps[];
 
-int func_ov020_021ada1c(void) {
-    Ov020StepFn fn = data_ov020_021adf80[data_021040ac.fb6c];
+int Ov020_RunQuizScene(void) {
+    Ov020StepFn fn = gOv020_QuizSteps[data_021040ac.fb6c];
     if (fn != 0) {
         if (fn() != 0) {
             data_021040ac.fb6c += 1;

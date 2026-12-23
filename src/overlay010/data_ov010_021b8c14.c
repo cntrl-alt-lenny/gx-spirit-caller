@@ -10,7 +10,7 @@
  * to:0x021b8c14).
  * Same "one-char placeholder, found-then-stamped" idiom recurs in
  * src/overlay015/func_ov015_021b3528.c (data_ov015_021b5d30) and
- * src/overlay020/func_ov020_021aa67c.c (data_ov020_021ae03c) -- both
+ * src/overlay020/Ov020_MakeQuizPath.c (gOv020_LanguageMark) -- both
  * still uncarved siblings of this family. Plain char (matches the
  * existing consumer's own `extern char data_ov010_021b8c14[];`
  * declaration); kept non-const (.data ground truth).

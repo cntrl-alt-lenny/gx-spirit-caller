@@ -1,4 +1,4 @@
-/* func_ov020_021aa67c: build the file path for archive entry idx into the
+/* Ov020_MakeQuizPath: build the file path for archive entry idx into the
  * caller's string buffer — set the base path (entry idx of the path table),
  * append the suffix table, and write the language byte for the current
  * 3-bit region selector.
@@ -9,18 +9,18 @@
  *     ldrsb r1,[r2,r1]; strb r1,[r0,#0]                       ; *p = lang[region]
  */
 
-extern const char *data_ov020_021adfbc[];
-extern char data_ov020_021ae03c[];
-extern char data_ov020_021addc0[];
+extern const char *gOv020_QuizFiles[];
+extern char gOv020_LanguageMark[];
+extern char gOv020_LanguageLetters[];
 extern char *func_020a6afc(char *dst, const char *src);
 extern char *func_020a6a28(char *s, const char *part);
 
 typedef struct { char gap0[4]; unsigned int region : 3; } RegionSel;
 extern RegionSel data_02104f4c;
 
-void func_ov020_021aa67c(char *a0, int idx) {
+void Ov020_MakeQuizPath(char *a0, int idx) {
     char *p;
-    func_020a6afc(a0, data_ov020_021adfbc[idx]);
-    p = func_020a6a28(a0, data_ov020_021ae03c);
-    *p = data_ov020_021addc0[data_02104f4c.region];
+    func_020a6afc(a0, gOv020_QuizFiles[idx]);
+    p = func_020a6a28(a0, gOv020_LanguageMark);
+    *p = gOv020_LanguageLetters[data_02104f4c.region];
 }

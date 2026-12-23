@@ -1,5 +1,5 @@
 
-void func_ov020_021ada74(int rgb555, int *h_out, int *s_out, int *v_out) {
+void Ov020_Rgb555ToHsv(int rgb555, int *h_out, int *s_out, int *v_out) {
     int r = (rgb555 & 0x1f) << 3;
     int g = (rgb555 & 0x3e0) >> 2;
     int b = (rgb555 & 0x7c00) >> 7;

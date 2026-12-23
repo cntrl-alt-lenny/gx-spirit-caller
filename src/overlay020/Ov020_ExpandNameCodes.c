@@ -5,7 +5,7 @@ extern char *func_0202c228(int id);
 extern char *func_020a6afc(char *dst, const char *src);
 extern char data_02104f4c[];
 
-int func_ov020_021aa4a0(void *arg0, signed char *arg1) {
+int Ov020_ExpandNameCodes(void *arg0, signed char *arg1) {
     signed char *p;
     char *out;
     int total;

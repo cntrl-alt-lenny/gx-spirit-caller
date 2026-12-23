@@ -26,9 +26,9 @@ extern void func_0209448c(int val, void *dest, unsigned int size);  /* DMA-ish f
 extern void Fill32(int v, void *dst, int size);
 
 /* --- dominant data bases ------------------------------------------------ */
-/* The quiz state, data_ov020_021ae060 to 021ae0a8, belongs to
- * func_ov020_021aa700.c, which holds every function that uses it. */
-extern char data_ov020_021adf68[];   /* file-path / archive handle table     */
+/* The quiz state, gOv020_Allocator to 021ae0a8, belongs to
+ * Ov020_ReadQuizText.c, which holds every function that uses it. */
+extern char gOv020_BgFiles[];   /* file-path / archive handle table     */
 
 /* --- shared NitroSDK / engine sinks (already named in the tree) ---------
  *   func_02006c0c(arc, mode, 0) -> handle     open archive file
@@ -36,7 +36,7 @@ extern char data_ov020_021adf68[];   /* file-path / archive handle table     */
  *   func_0201d47c(&bgcfg) / func_0201e5b8(&bgcfg)   read / commit BG config
  *   func_02006110(&x, &y)                      read the touch/cursor point
  *   func_0207e638(set, kind) -> spr            acquire an OBJ display item
- *   func_ov020_021aa8f0(a1, a2, spr, *pair, z0, z1)   OBJ position dispatch
+ *   Ov020_AddCellSprites(a1, a2, spr, *pair, z0, z1)   OBJ position dispatch
  */
 
 /* =======================================================================
