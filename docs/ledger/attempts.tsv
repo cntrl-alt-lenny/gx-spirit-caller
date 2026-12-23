@@ -21134,3 +21134,9 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020ad688	main	740	default	factory	parked	75.7	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
 0x020ad688	main	740	legacy	factory	parked	1.1	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
 0x020ad688	main	740	legacy_sp3	factory	parked	1.1	reg-alloc	PROVISIONAL:register-allocation	factory-1223-B2	
+0x0201ff98	main	320	default	factory	parked	97.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B5	
+0x0201ff98	main	320	legacy	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B5	
+0x0201ff98	main	320	legacy_sp3	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B5	
+0x02020914	main	272	default	factory	parked	11	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-B5	
+0x02020914	main	272	legacy	factory	parked	9.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-B5	
+0x02020914	main	272	legacy_sp3	factory	parked	10.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-B5	
