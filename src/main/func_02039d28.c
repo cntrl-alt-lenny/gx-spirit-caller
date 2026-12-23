@@ -5,9 +5,10 @@
  * The request flags are volatile because they must be set from outside the
  * loop below: this function clears 0x80 and then tests it on every pass, and
  * nothing the loop calls sets it. func_0203953c and func_02039180, among
- * others, store 0x81 there when a request is queued, and neither takes the OSMutex at data_0219b384 that this function holds; nor
- * does the path to them from func_02035954 (func_020354bc, func_0203a194 with
- * mode 0, func_0203a5d4). That those run on another thread is inferred.
+ * others, store 0x81 there when a request is queued, and neither takes the
+ * OSMutex at data_0219b384 that this function holds; nor does the path to them
+ * from func_02035954 (func_020354bc, func_0203a194 with mode 0, func_0203a5d4).
+ * That those run on another thread is inferred.
  *
  * func_02038c54 unlocks the mutex itself before it returns 1, so the two early
  * returns after it do not.
