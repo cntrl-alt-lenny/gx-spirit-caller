@@ -6,7 +6,7 @@ int func_ov004_021de5fc(void) {
     int running;
     int result = -1;
     u32 message;
-    if (func_ov004_021deb01_unk() != 0) {
+    if (func_ov004_021deb00() != 0) {
         running = 1;
         do {
             func_020924c0(&data_ov004_022923f0, &message, 1);

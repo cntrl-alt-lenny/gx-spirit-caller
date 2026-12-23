@@ -1,0 +1,19 @@
+; func_ov004_021f016c - byte-exact ARM disassembly of EUR overlay 4.
+
+        .text
+        .extern func_ov004_021e7958
+        .extern func_ov004_021efcbc
+        .extern func_ov004_021efcf8
+        .extern func_ov004_021f00d0
+        .global func_ov004_021f016c
+        .arm
+func_ov004_021f016c:
+    stmdb sp!, {lr}
+    sub sp, sp, #0x4
+    bl func_ov004_021f00d0
+    bl func_ov004_021efcf8
+    ldr r0, _LIT0
+    bl func_ov004_021e7958
+    add sp, sp, #0x4
+    ldmia sp!, {pc}
+_LIT0: .word func_ov004_021efcbc

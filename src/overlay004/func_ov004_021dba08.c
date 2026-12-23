@@ -23,7 +23,7 @@ extern void func_02006314(void);
 extern void func_02045618(void);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void func_020458d8(int);
-extern void func_ov004_021e7e30_unk(int, int, int);
+extern void func_ov004_021e7e30(int, int, int);
 extern void Task_InvokeLocked(void *);
 extern void func_020062cc(void);
 extern void func_0200a994(void);
@@ -86,7 +86,7 @@ int func_ov004_021dba08(void) {
     }
     if (mode == 0) flags = 0x10;
     else if (flags == 0x10) flags = 0;
-    func_ov004_021e7e30_unk(task, mode, flags);
+    func_ov004_021e7e30(task, mode, flags);
     Task_InvokeLocked((void *)task);
     func_020062cc();
     func_0200a994();

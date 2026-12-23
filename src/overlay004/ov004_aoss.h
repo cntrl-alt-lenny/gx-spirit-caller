@@ -302,20 +302,20 @@ typedef struct {
 
 typedef struct AossMessageQueue AossMessageQueue;
 extern AossMessageQueue data_ov004_022923f0;
-extern void data_ov004_021de7e5(void *message);      /* alarm: posts the message */
+extern void func_ov004_021de7e4(void *message);      /* alarm: posts the message */
 extern int func_020924c0(AossMessageQueue *queue, u32 *message, int flags);
 extern void func_0209360c(AossAlarm *alarm);
 extern void func_02093454(AossAlarm *alarm, u64 delay, void (*handler)(void *), void *arg);
 extern void func_020933bc(AossAlarm *alarm);
 
-extern void func_ov004_021de80d_unk(AossScanList *out, AossBssDesc *desc, int joined);
-extern void func_ov004_021de81d_unk(AossJoin *join, AossBssDesc *desc);
-extern void func_ov004_021de851_unk(AossBssDesc *desc, AossScanEntry *entry);
-extern int func_ov004_021de9e9_unk(AossBssDesc *desc, void *wepKey, u32 mode);
-extern int func_ov004_021deb01_unk(void);
-extern int func_ov004_021deb41_unk(void);
-extern int func_ov004_021deb85_unk(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
-extern int func_ov004_021dec99_unk(AossBssDesc *desc, int count);
+extern void func_ov004_021de80c(AossScanList *out, AossBssDesc *desc, int joined);
+extern void func_ov004_021de81c(AossJoin *join, AossBssDesc *desc);
+extern void func_ov004_021de850(AossBssDesc *desc, AossScanEntry *entry);
+extern int func_ov004_021de9e8(AossBssDesc *desc, void *wepKey, u32 mode);
+extern int func_ov004_021deb00(void);
+extern int func_ov004_021deb40(void);
+extern int func_ov004_021deb84(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
+extern int func_ov004_021dec98(AossBssDesc *desc, int count);
 extern int func_ov004_021de5fc(void);
 extern int func_ov004_021de288(AossJoin *join, AossScanList *out);
 extern int func_ov004_021de46c(AossScanList **out);
