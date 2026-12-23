@@ -1,3 +1,5 @@
+#include "game/irq_callback.h"
+
 typedef unsigned int u32;
 typedef void (*Callback)(void *);
 struct State {
@@ -12,8 +14,7 @@ extern struct State data_021a6710;
 extern void func_02093c90(int channel, unsigned int mode);
 extern void func_02093c20(int channel, int source, u32 size, int direction);
 extern void func_02093dc8(int ch);
-extern void func_020906dc(int channel, void (*callback)(void), int arg);
-extern void func_0209413c(void);
+extern void func_0209413c(void *unused);
 extern void func_01ff8770(int ch, int sad, int dad, int ctrl);
 void func_0209417c(int channel, int source, u32 size, Callback callback, void *arg) {
     if (size == 0) {

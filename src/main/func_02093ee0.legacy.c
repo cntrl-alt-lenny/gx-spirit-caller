@@ -1,9 +1,10 @@
+#include "game/irq_callback.h"
+
 extern void func_02093dc8(int);
-extern void func_020906dc(int, void (*)(int), int);
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int);
 extern void func_01ff86c4(int, int, int, int);
-void func_02093ee0(int channel, int destination, int value, unsigned int size, void (*callback)(int), int arg) {
+void func_02093ee0(int channel, int destination, int value, unsigned int size, IrqCallback callback, void *arg) {
     int saved;
     if (!size) { if (callback) callback(arg); return; }
     func_02093dc8(channel);

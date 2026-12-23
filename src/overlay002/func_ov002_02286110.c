@@ -1,4 +1,3 @@
-/* This caller passes a second argument beyond the current C definition. */
 #include "game/ov002_selection.h"
 
 extern void func_ov002_02285984(void *buf, int a);

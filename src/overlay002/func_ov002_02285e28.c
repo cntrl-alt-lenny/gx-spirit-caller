@@ -1,13 +1,14 @@
-/* func_ov002_02285e28: which hand card the computer should summon with tributes, or -1. It tries each card
- * on a saved copy of the player and keeps the one with the best result. */
+/* func_ov002_02285e28: which card in the hand is best for the computer to summon, or -1. `flag` is 1 for cards that
+ * need tributes only, 0 for cards that need none, -1 for any card. The first five slots of both players are saved,
+ * each card is tried on the real duel state, and the saved slots are put back. */
 #include "game/ov002_core.h"
 #include "game/ov002_duel.h"
 
 typedef struct {
     char pad[0x1d4];
-    u32 unk1d4;                     /* set by the trial, like the next two */
-    int own;
-    int other;
+    u32 otherRemoved;               /* 0x1d4: the opponent's cards removed; func_ov002_02285be0 counts them */
+    int ownCards;                   /* 0x1d8: cards left in the first five slots after the trial */
+    int otherCards;
 } TrialState;
 
 extern TrialState data_ov002_022cd524;
@@ -34,7 +35,7 @@ int func_ov002_02285e28(int player, int flag) {
     int i;
     int best = -1;
     int score = func_ov002_02285d68(player);
-    int kept = data_ov002_022cd524.unk1d4;
+    u32 kept = data_ov002_022cd524.otherRemoved;
     int slot;
     int n;
     int result;
@@ -82,21 +83,21 @@ int func_ov002_02285e28(int player, int flag) {
             func_ov002_021c4c9c(player, slot, &stats);
         }
         result = func_ov002_02285be0(player);
-        data_ov002_022cd524.own = func_ov002_021bbf50(player);
-        data_ov002_022cd524.other = func_ov002_021bbf50(1 - player);
+        data_ov002_022cd524.ownCards = func_ov002_021bbf50(player);
+        data_ov002_022cd524.otherCards = func_ov002_021bbf50(1 - player);
         used = data_ov002_022cf16c.players[player & 1].slots[slot].flags >> 22 & 1;
         func_ov002_022859b4(backup, player);
         if (slot >= 0 && stats.attack >= 900 && used != 0) {
             if (score < result) {
                 better = 1;
             }
-            if (result == score && kept < data_ov002_022cd524.unk1d4) {
-                if (data_ov002_022cd524.own != 0) {
+            if (result == score && kept < data_ov002_022cd524.otherRemoved) {
+                if (data_ov002_022cd524.ownCards != 0) {
                     better = 1;
                 }
             }
             if (better) {
-                kept = data_ov002_022cd524.unk1d4;
+                kept = data_ov002_022cd524.otherRemoved;
                 score = result;
                 best = i;
             }

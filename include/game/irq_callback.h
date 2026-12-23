@@ -16,4 +16,7 @@ typedef struct {
 
 extern IrqCallbackInfo data_021a6354[8];
 
+extern void func_02090690(unsigned long timer, IrqCallback callback, void *arg);
+extern void func_020906dc(int channel, IrqCallback callback, void *arg);
+
 #endif /* GAME_IRQ_CALLBACK_H_ */

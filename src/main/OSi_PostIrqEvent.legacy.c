@@ -1,7 +1,7 @@
 /* OSi_PostIrqEvent: pop one entry from the irq-event queue at slot `idx`.
  * Calls the registered callback (if any), sets the OS-tracked bit at
- * `0x027e3ff8` (DTCM kernel IRQ state), then either returns the
- * post-action flag (when non-zero) or hands off to func_020905dc(mask).
+ * `0x027e3ff8` (DTCM kernel IRQ state), then stops if the entry
+ * is marked to stay enabled, or switches the interrupt off with func_020905dc(mask).
  *
  *     stmdb sp!, {r4, r5, lr}
  *     sub   sp, sp, #0x4
@@ -32,7 +32,7 @@
  *     cmp   r0, #0x0
  *     addne sp, sp, #0x4
  *     ldmneia sp!, {r4, r5, lr}
- *     bxne  lr                       ; return flags[idx] if nonzero
+ *     bxne  lr                       ; done if flags[idx] is nonzero
  *     mov   r0, r5
  *     bl    func_020905dc            ; else hand off to dispatch
  *     add   sp, sp, #0x4
@@ -61,7 +61,7 @@
  * mwcc emits `blx` for an indirect call through a function pointer.
  *
  * **`addne / ldmneia / bxne` predicated-return chain** — mwcc 1.2/sp2p3's
- * natural shape for `if (...) return v;` followed by a fall-through call.
+ * natural shape for `if (...) return;` followed by a fall-through call.
  *
  * **Reg-alloc trigger — `int mask = 1 << shift;` MUST be a single
  * expression.** With `int mask = 1; ...; mask <<= shift;` (two-statement
@@ -76,7 +76,7 @@
 extern unsigned short data_021024a0[];      /* slot → bit-shift table */
 extern int            func_020905dc(int mask);
 
-int OSi_PostIrqEvent(int idx) {
+void OSi_PostIrqEvent(int idx) {
     int mask = 1 << data_021024a0[idx];
     IrqCallback callback = data_021a6354[idx].callback;
     data_021a6354[idx].callback = 0;
@@ -87,6 +87,6 @@ int OSi_PostIrqEvent(int idx) {
         volatile int *block = (volatile int *)0x027e0000;
         block[0xffe] = block[0xffe] | mask;
     }
-    if (data_021a6354[idx].enabled != 0) return data_021a6354[idx].enabled;
-    return func_020905dc(mask);
+    if (data_021a6354[idx].enabled != 0) return;
+    func_020905dc(mask);
 }

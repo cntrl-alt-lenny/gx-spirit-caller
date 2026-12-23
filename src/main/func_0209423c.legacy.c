@@ -13,7 +13,7 @@ extern State data_021a6710;
 extern unsigned int func_020905dc(unsigned int mask);
 extern void func_020907b4(unsigned int mask, void (*callback)(void));
 
-void func_0209423c(void) {
+void func_0209423c(void *unused) {
     void (*callback)(void *);
     void *arg;
     func_020905dc(0x200000);
