@@ -1,11 +1,12 @@
-typedef void (*IrqCallback)(int);
+#include "game/irq_callback.h"
+
 extern unsigned short data_021a66c0;
 extern unsigned int data_021a66c4;
 extern unsigned int data_021a66c8[2];
 extern void func_02093084(int bit);
 extern void func_020907b4(unsigned int mask, IrqCallback callback);
 extern unsigned int func_02090624(unsigned int mask);
-extern void func_02093160(int);
+extern void func_02093160(void *);
 
 static inline void setup_timer(volatile unsigned short *control,
                                volatile unsigned short *count) {

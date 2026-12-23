@@ -1,5 +1,5 @@
-struct State { unsigned int player:1; unsigned int pad:7; unsigned int card:15; unsigned int rest:9; };
-extern struct State data_ov002_022cd300;
+#include "game/ov002_selection.h"
+
 extern char data_ov002_022cf1a4[];
 extern int func_0202df78(int a, int b);
 extern int func_0202f164(int x);

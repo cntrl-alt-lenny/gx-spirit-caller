@@ -1,6 +1,6 @@
-struct State { unsigned int player:1; unsigned int rest:31; int pad4; unsigned char count; char pad9; unsigned short list[1]; };
+#include "game/ov002_selection.h"
+
 struct Card { unsigned int id:13; unsigned int rest:19; };
-extern struct State data_ov002_022cd300;
 extern int data_ov002_022c85f8[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf16c[];
@@ -17,7 +17,7 @@ int func_ov002_02270fcc(int player, int a, int b) {
  if (func_ov002_021bc618(data_ov002_022cd300.player) == 0) {
   flag = 1;
   for (i = 0; i < data_ov002_022cd300.count; i++) {
-   int pair = func_ov002_021b9830(data_ov002_022cd300.list[i]);
+   int pair = func_ov002_021b9830(data_ov002_022cd300.refs[i]);
    if (pair >= 0 && (unsigned char)pair == data_ov002_022cd300.player) {
     if (func_ov002_021bc288((unsigned char)pair, (unsigned char)((unsigned short)pair >> 8)) != 0) flag = 0;
    }

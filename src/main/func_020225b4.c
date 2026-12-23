@@ -1,29 +1,21 @@
 typedef struct {
-    int field0;
-    char pad[12];
-} Elem0219747c;
-
-typedef struct {
-    int f0;
+    int id;
     int v[3];
-} Slot;
-
+} Item;
 typedef struct {
     char pad0[0x48];
-    Slot slots[256];
-} Pool;
-
-extern Elem0219747c data_0219747c[];
-extern Pool data_02197434;
+    Item items[256];
+} Block;
+extern Block data_02197434;
 
 int func_020225b4(int idx, int *src, int n) {
     int i;
-    Pool *p = &data_02197434;
-    if (data_0219747c[idx].field0 < 0) {
+    Block *block = &data_02197434;
+    if (data_02197434.items[idx].id < 0) {
         return 0;
     }
     for (i = 0; i < n; i++) {
-        p->slots[idx].v[i] = src[i];
+        block->items[idx].v[i] = src[i];
     }
     return 1;
 }

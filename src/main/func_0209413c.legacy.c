@@ -7,7 +7,7 @@ typedef struct {
 
 extern T_0209413c data_021a6710;
 
-void func_0209413c(void) {
+void func_0209413c(void *unused) {
     void (*callback)(void *);
     void *arg;
     data_021a6710.flag = 0;

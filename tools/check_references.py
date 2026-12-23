@@ -28,6 +28,14 @@ A relocation's target is the symbol's name when it is undefined in the unit
 unit, so a local label and a section symbol that land on the same place
 compare equal. Debug sections are ignored.
 
+One spelling is accepted beyond that. dsd names every address a pool word
+loads, so it splits one large object into a base symbol and inner labels, while
+C with a struct says `base + offset`. For the objects listed with evidence in
+`config/<region>/proven_objects.txt` (`tools/proven_objects.py` has the format and
+its checks), a built `base + offset` equals the original's inner label at that
+same address. Every other wrong-target is unchanged, a listed object that no
+reference needs is a failure, and `--list` prints each reference accepted so.
+
 Existing differences are listed in `tools/reference_baseline.txt`, ONE LINE PER
 DIFFERENCE (format 2, `tools/baseline_file.py`): `region<TAB>unit<TAB>kind<TAB>detail`,
 the detail naming the section offset and both relocations. The check fails on a
@@ -42,8 +50,9 @@ Usage:
     python tools/check_references.py --version eur --list
     python tools/check_references.py --version eur --prune-baseline
 
-Exit codes: 0 clean against the baseline, 1 new or stale differences,
-2 missing inputs (no build for the region, or a delinked object missing).
+Exit codes: 0 clean against the baseline, 1 new or stale differences or an
+unused proven object, 2 missing inputs (no build for the region, or a delinked
+object missing) or an invalid proven-objects list.
 """
 from __future__ import annotations
 
@@ -56,6 +65,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_file  # noqa: E402
+import proven_objects  # noqa: E402
 from progress import parse_delinks_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -229,6 +239,18 @@ def compare_objects(region: str, unit: str, original: ObjectRelocs,
     return diffs
 
 
+def accepted_by(diff: Difference, objects: list[proven_objects.ProvenObject],
+                ) -> proven_objects.ProvenObject | None:
+    """The listed object that makes both sides of `diff` one address, or None."""
+    a, b = diff.original, diff.built
+    if a is None or b is None or a.type != R_ARM_ABS32 or b.type != R_ARM_ABS32:
+        return None
+    for obj in objects:
+        if obj.accepts(a.target, a.addend, b.target, b.addend):
+            return obj
+    return None
+
+
 def built_units(root: Path, region: str) -> list[str]:
     units: list[str] = []
     for delinks in sorted((root / "config" / region).rglob("delinks.txt")):
@@ -287,6 +309,14 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     regions = tuple(dict.fromkeys(args.version))
     baseline_path = args.baseline or root / BASELINE
+    objects: dict[str, list[proven_objects.ProvenObject]] = {}
+    try:
+        for region in regions:
+            objects[region] = proven_objects.load(root, region)
+    except proven_objects.ProvenObjectsError as exc:
+        print(f"check_references: {exc}", file=sys.stderr)
+        return 2
+    accepted: list[tuple[Difference, proven_objects.ProvenObject]] = []
     diffs: list[Difference] = []
     problems: list[str] = []
     for region in regions:
@@ -294,12 +324,19 @@ def main(argv: list[str] | None = None) -> int:
             problems.append(f"[{region}] no build/{region}/delinks: build the region first")
             continue
         region_diffs, region_problems = check_region(root, region)
-        diffs += region_diffs
+        for d in region_diffs:
+            obj = accepted_by(d, objects[region])
+            if obj is None:
+                diffs.append(d)
+            else:
+                accepted.append((d, obj))
         problems += region_problems
 
     if args.list:
         for d in diffs:
             print(d.describe())
+        for d, obj in accepted:
+            print(f"ACCEPTED inside {obj.base}: {d.describe()}")
     for p in problems:
         print(f"  INPUT: {p}")
     if problems:
@@ -333,7 +370,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  NEW: {described[key].describe()}")
     for r, u, k, detail in stale:
         print(f"  STALE: [{r}] {u}: {k} at {detail} - delete the line, or run --prune-baseline")
-    if new or stale:
+    used = Counter((d.region, obj.base) for d, obj in accepted)
+    unused = [(r, obj.base) for r in regions for obj in objects[r] if not used[(r, obj.base)]]
+    if any(objects.values()):
+        print(f"  proven objects: {sum(map(len, objects.values()))} listed, "
+              f"{len(accepted)} references accepted as base + offset")
+    for r, base in unused:
+        print(f"  UNUSED: [{r}] {base} in {proven_objects.FILE_NAME} - no reference needs it, delete the line")
+    if new or stale or unused:
         print("check_references: FAIL")
         return 1
     print("check_references: OK")

@@ -1,6 +1,6 @@
+#include "game/ov002_selection.h"
+
 struct Slot { unsigned int id:13; unsigned int rest:19; char pad[16]; };
-struct State { unsigned int player:1; unsigned int pad:7; unsigned int card:15; unsigned int rest:9; };
-extern struct State data_ov002_022cd300;
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_021bc288(int a, int b);

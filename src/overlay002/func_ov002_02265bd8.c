@@ -14,7 +14,7 @@ extern int data_ov002_022cd524;
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
 extern void func_ov002_021d479c(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
 extern void func_ov002_021e2d20(int arg0, int arg1, int arg2);
-extern void func_ov002_0229cd5c(void *dst, int size);
+extern void *func_ov002_0229cd5c(void *dst, int size);
 int func_ov002_02265bd8(void) {
     int side = data_ov002_022d016c.side;
     switch (data_ov002_022d016c.state) {
@@ -35,4 +35,3 @@ int func_ov002_02265bd8(void) {
     }
     return 1;
 }
-

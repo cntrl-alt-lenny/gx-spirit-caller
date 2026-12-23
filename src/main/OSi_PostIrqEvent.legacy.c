@@ -1,7 +1,7 @@
 /* OSi_PostIrqEvent: pop one entry from the irq-event queue at slot `idx`.
  * Calls the registered callback (if any), sets the OS-tracked bit at
- * `0x027e3ff8` (DTCM kernel IRQ state), then either returns the
- * post-action flag (when non-zero) or hands off to func_020905dc(mask).
+ * `0x027e3ff8` (DTCM kernel IRQ state), then stops if the entry
+ * is marked to stay enabled, or switches the interrupt off with func_020905dc(mask).
  *
  *     stmdb sp!, {r4, r5, lr}
  *     sub   sp, sp, #0x4
@@ -32,7 +32,7 @@
  *     cmp   r0, #0x0
  *     addne sp, sp, #0x4
  *     ldmneia sp!, {r4, r5, lr}
- *     bxne  lr                       ; return flags[idx] if nonzero
+ *     bxne  lr                       ; done if flags[idx] is nonzero
  *     mov   r0, r5
  *     bl    func_020905dc            ; else hand off to dispatch
  *     add   sp, sp, #0x4
@@ -51,12 +51,6 @@
  * [base, #4/#8/#12]` form (base-folding peephole); mwcc 1.2/sp2p3
  * lacks the peephole. Route as `.legacy.c`.
  *
- * **Source-shape rule (brief 199 recipe):** declare each clustered
- * symbol as its own `extern <T> <name>[]` and use BYTE-OFFSET indexing
- * (`&data_021a6354[idx * 12]`) so mwcc emits `mul #12` directly instead
- * of `mul #3; lsl #2`. The byte-offset register `r4 = idx * 12` is then
- * shared across all three table accesses (orig pattern).
- *
  * **DTCM IRQ state at `0x027e3ff8`.** The `add r0, #0x3000; ldr [r0,
  * #0xff8]` split is forced by ARM's 12-bit ldr-offset limit (0xff8 is
  * the largest valid immediate; the remaining 0x3000 has to be added
@@ -67,7 +61,7 @@
  * mwcc emits `blx` for an indirect call through a function pointer.
  *
  * **`addne / ldmneia / bxne` predicated-return chain** — mwcc 1.2/sp2p3's
- * natural shape for `if (...) return v;` followed by a fall-through call.
+ * natural shape for `if (...) return;` followed by a fall-through call.
  *
  * **Reg-alloc trigger — `int mask = 1 << shift;` MUST be a single
  * expression.** With `int mask = 1; ...; mask <<= shift;` (two-statement
@@ -77,29 +71,22 @@
  * `mask` in callee-saved r5 from the first use, matching orig.
  */
 
-typedef void (*OSi_IrqHandler)(int arg);
+#include "game/irq_callback.h"
 
-extern unsigned char  data_021a6354[];      /* irq callback table, stride 12 */
-extern unsigned char  data_021a6358[];      /* irq post-action flag table */
-extern unsigned char  data_021a635c[];      /* irq callback-arg table */
 extern unsigned short data_021024a0[];      /* slot → bit-shift table */
 extern int            func_020905dc(int mask);
 
-int OSi_PostIrqEvent(int idx) {
-    int off = idx * 12;
+void OSi_PostIrqEvent(int idx) {
     int mask = 1 << data_021024a0[idx];
-    OSi_IrqHandler cb = *(OSi_IrqHandler *)&data_021a6354[off];
-    *(int *)&data_021a6354[off] = 0;
-    if (cb != 0) {
-        cb(*(int *)&data_021a635c[off]);
+    IrqCallback callback = data_021a6354[idx].callback;
+    data_021a6354[idx].callback = 0;
+    if (callback != 0) {
+        callback(data_021a6354[idx].arg);
     }
     {
         volatile int *block = (volatile int *)0x027e0000;
         block[0xffe] = block[0xffe] | mask;
     }
-    {
-        int v = *(int *)&data_021a6358[off];
-        if (v != 0) return v;
-    }
-    return func_020905dc(mask);
+    if (data_021a6354[idx].enabled != 0) return;
+    func_020905dc(mask);
 }

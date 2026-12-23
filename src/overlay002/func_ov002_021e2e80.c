@@ -20,7 +20,7 @@ extern Entry data_ov002_022ce588[];
 extern void func_ov002_021b1570(int a, int b, void *c, int n);
 extern int func_ov002_021b97d4(int a, u32 b);
 extern int func_ov002_021e2e18(int a);
-extern void func_ov002_0229cd5c(void *dst, int size);
+extern void *func_ov002_0229cd5c(void *dst, int size);
 void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
     int n;
     int i;
@@ -69,21 +69,3 @@ void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
     entry->indexbits = (entry->indexbits & 0xffff803f) | ((u32)index << 23 >> 17);
     entry->value = value;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
