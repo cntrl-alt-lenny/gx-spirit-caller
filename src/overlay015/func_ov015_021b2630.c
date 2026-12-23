@@ -1,4 +1,5 @@
 typedef struct { short left, top, right, bottom; } Rect;
+typedef struct { unsigned short attr[4]; } Oam;
 typedef struct {
     int field0, offset;
     char pad8[0x10];
@@ -9,15 +10,15 @@ typedef struct {
     unsigned int flag0:1;
     unsigned int flag1:1;
     unsigned int other:30;
-    int cells[6];
+    void *cells[6];
     int hit[6];
 } Widget;
 extern void func_02006110(int *out_a, int *out_b);
 extern unsigned int func_02006194(void);
 extern unsigned short func_0207ec28(void *);
 extern int func_ov005_021aa4d0(Widget *);
-extern int func_ov015_021b2280(Widget *, int, int, char **, int *);
-int func_ov015_021b2630(Widget *self, void *rng, char **dst)
+extern int func_ov015_021b2280(Widget *, int, int, Oam **, int *);
+int func_ov015_021b2630(Widget *self, void *rng, Oam **dst)
 {
     int remaining = func_0207ec28(rng);
     int x, y;

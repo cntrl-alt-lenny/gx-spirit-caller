@@ -11,7 +11,6 @@ void func_01ff8098(const unsigned char *in, short *out, int count, int start, St
     int word;
     int i = 0;
     const int *next = (const int *)in;
-    int diff;
 
     start &= 7;
     if (start != 0) {
@@ -24,7 +23,7 @@ void func_01ff8098(const unsigned char *in, short *out, int count, int start, St
     for (; i < count; i++) {
         if ((i & 7) == 0)
             word = *next++;
-        diff = data_027e0010[word & 7][index];
+        int diff = data_027e0010[word & 7][index];
         if (word & 8) {
             sample -= diff;
             if (sample < -0x8000)

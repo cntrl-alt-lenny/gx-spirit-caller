@@ -4,6 +4,8 @@
  * constant pair.
  */
 
+typedef signed long s32;
+
 extern int data_ov002_022ccb8c;
 extern int data_ov002_022ccba8;
 extern int func_02006c0c(int *data, int a, int b);
@@ -12,7 +14,7 @@ extern void func_0201e5b8(void *in);
 extern void Task_Invoke(int task);
 extern void func_02037208(int a, int b, int c, int d);
 
-void func_ov002_022b3784(char *self, int idx, int val, int mode) {
+void func_ov002_022b3784(char *self, s32 idx, int val, int mode) {
     char *p;
     char local[0x28];
 

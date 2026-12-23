@@ -6,6 +6,7 @@
  * running and 0 when it is over. Field names are descriptive guesses. */
 typedef unsigned char u8;
 typedef unsigned short u16;
+/* long, as in the SDK; with int, or with the _Bool below as an int, other bytes come out. */
 typedef unsigned long u32;
 typedef signed long s32;
 
@@ -214,8 +215,8 @@ int func_ov002_022b9da4(State *self) {
             int damage[2];
             damage[0] = (u16)self->damage;
             damage[1] = (u16)(self->damage >> 16);
-            self->hit[0] = data_ov002_022cd3f4.sides[0].hit || damage[0] > 0 ? 1 : 0;
-            self->hit[1] = data_ov002_022cd3f4.sides[1].hit || damage[1] > 0 ? 1 : 0;
+            self->hit[0] = data_ov002_022cd3f4.sides[0].hit || damage[0] > 0;
+            self->hit[1] = data_ov002_022cd3f4.sides[1].hit || damage[1] > 0;
             self->answered = self->hit[first];
             if (self->hit[mine])
                 flags |= 2;
@@ -331,9 +332,9 @@ int func_ov002_022b9da4(State *self) {
                         continue;
                     if (func_ov002_021c7f48(stats, player, type, owner, zone) != 1)
                         continue;
-                    entry->b.player = (u16)owner;
-                    entry->b.type = (u16)zone;
-                    entry->b.sub = (u16)(base + icons[j]);
+                    entry->b.player = owner;
+                    entry->b.type = zone;
+                    entry->b.sub = base + icons[j];
                     count++;
                     entry++;
                 }
