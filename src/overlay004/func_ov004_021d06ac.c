@@ -73,6 +73,7 @@ static inline void showItems(Menu *b) {
     int j, i;
     func_ov004_021cfbec(20, 0);
     for (i = 0; i < 2; i++) {
+        /* b->count[i] (offset 0x3c0c); the member form changes the code. */
         for (j = 0; j < ((int *)b + i)[0xf03]; j++)
             func_ov004_021cfbec(j + i * 10, b->items[i][j]);
     }

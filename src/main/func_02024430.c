@@ -4,6 +4,14 @@
  * an initialiser. mwcc 2.0 then reads its fields through the section (.bss+0)
  * and forms its address through the symbol, so each function holds two pool
  * words for one address. An extern or tentative declaration merges them.
+ *
+ * SPLIT OBJECT: the real object is 0x38 bytes, 0x0219a8ec-0x0219a924: this
+ * header, the record at +8 (data_0219a8f4), three pairs of shorts at +0x28
+ * (data_0219a914) and a counter at +0x34. So the clear of 0x38 bytes and the
+ * write at +0x34 below reach past `Pool`, into the two units that follow it.
+ * These functions also match with the whole object defined here, but
+ * func_02026f78 then has to name it as data_0219a8ec+0x28, and the reference
+ * check rejects that against the original's data_0219a914.
  */
 typedef struct { int active; char rest[0x168]; } Entry;
 typedef struct { Entry *entries; int count; } Pool;
@@ -33,7 +41,7 @@ int func_02024430(int count)
 
     blob = data_020be754;
     work = &data_0219a8f4;
-    Fill32(0, pool, 0x38);   /* the header and the work area behind it */
+    Fill32(0, pool, 0x38);   /* the whole split object */
     pool->count = count;
     if (pool->entries == 0) {
         int size = pool->count * sizeof(Entry);
@@ -64,7 +72,7 @@ int func_020244e8(void)
 
 int func_0202455c(void)
 {
-    *(unsigned short *)((char *)&data_0219a8ec + 0x34) = 0;
+    *(unsigned short *)((char *)&data_0219a8ec + 0x34) = 0;   /* the counter */
     return 1;
 }
 

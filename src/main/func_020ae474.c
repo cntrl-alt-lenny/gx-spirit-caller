@@ -115,6 +115,8 @@ int func_020ae474(int (*write)(void *, const u16 *, unsigned int), void *ctx, co
                 args++; bytes = (char *)args[-1];
                 if (!bytes) bytes = (char *)(data_02102b04);
                 if (f.alternate) {
+                    /* Original library bug, kept: this reads the length from
+                     * `text`, but only `bytes` was set for this argument. */
                     count = *text & 0xff;
                     if (f.precision_set && count > f.precision) count = f.precision;
                 } else if (f.precision_set) {
