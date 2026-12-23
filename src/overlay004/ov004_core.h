@@ -19,6 +19,8 @@ extern char data_ov004_0220b500[];   /* primary BSS state struct             */
 extern char data_ov004_022915e8[];   /* global lock flag (timer gate)         */
 
 /* --- data_ov004_0220b500 field map (byte offsets; § = byte-verified) ------
+ *   The agreed layout is Ov004Scene in include/game/ov004_core.h. Files that
+ *   include this header still use byte offsets into the same object.
  *   +0x84    current-id latch (set-if-changed, then func_021c9ef0(id+219))  §
  *   +0x228   active flag (!=0 gate)                                          §
  *   +0x230   mode word (== 3 check)                                         §

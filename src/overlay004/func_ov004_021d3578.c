@@ -1,14 +1,14 @@
+#include "game/ov004_core.h"
+
 typedef struct { unsigned int a,b; char pad8[0x14]; struct {unsigned int low8:8;unsigned int:24;}; char pad20[4]; struct {unsigned int:17;unsigned int mid4:4;unsigned int:11;}; } state_t;
 typedef struct { unsigned int a,b,c; } triple_020822a0_t;
 typedef triple_020822a0_t triple_020822c8_t;
 struct Mtx33 { int v[9]; };
 struct Obj;
-typedef struct { int frame; char p4[0x44]; int f48; char p4c[8]; int f54; int f58; int busy; char p60[0x5fe8]; int model[21]; } State;
 typedef struct { char pad[0xd54]; int value; } Game;
 typedef struct { char pad[0x60]; unsigned short id; } Id;
 typedef struct { int unused; unsigned int language:3; unsigned int:29; } Settings;
 typedef struct { char pad[0xfc]; unsigned int flags; } Render;
-extern State data_ov004_0220b500;
 extern Game data_021040ac;
 extern Id data_02104dac;
 extern int data_ov004_022915e8[];
@@ -47,17 +47,17 @@ int func_ov004_021d3578(void) {
     triple_020822a0_t a;
     triple_020822c8_t b;
     struct Mtx33 m;
-    State *s = &data_ov004_0220b500;
+    Ov004Scene *s = &data_ov004_0220b500;
     int count;
     int id;
     count = data_021040ac.value;
     id = data_02104dac.id;
     int fade;
     int v;
-    if (s->busy) return 0;
+    if (s->fade) return 0;
     if (s->frame >= 64 && active() == 0) {
-        s->f48 = 0;
-        s->f54 = 1;
+        s->nextScreen = 0;
+        s->step = 1;
         return 0;
     }
     if (s->frame < 32) {
@@ -99,7 +99,7 @@ int func_ov004_021d3578(void) {
     func_020822a0(&a);
     func_020822c8(&b);
     func_020822f0();
-    func_02084aec((struct Obj *)data_ov004_0220b500.model);
+    func_02084aec((struct Obj *)data_ov004_0220b500.modelState);
     s->frame++;
     func_020822f0();
     func_02084fe0();

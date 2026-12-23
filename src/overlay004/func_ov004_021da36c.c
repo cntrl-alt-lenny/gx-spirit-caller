@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov004_core.h"
+
 typedef struct Obj { void *handle; int f4; int f8; int fc; short size; short unused; unsigned short kind; char pad[0x10]; } Obj;
 struct Ov000Curve;
 extern void func_02001d68(int arg);
@@ -25,13 +25,9 @@ extern struct { u32 f0; unsigned mode:3; unsigned rest:29; } data_02104f4c;
 extern signed char data_ov004_0220a1b4[],data_ov004_0220a1c8[],data_ov004_0220a1e0[],data_ov004_0220a1f4[],data_ov004_0220a20c[],data_ov004_0220a22c[],data_ov004_0220a240[];
 extern int data_ov004_02200e00[];
 extern int data_ov004_02200ec8[];
-extern struct {
-    char pad0[0x50d8];
-    char sheet[0x400];
-} data_ov004_0220b500;
 
 void func_ov004_021da36c(void) {
-    char *self = (char *)&data_ov004_0220b500;
+    Ov004Scene *self = &data_ov004_0220b500;
     char a[0x28];
     signed char name[32];
     char b[0x28];
@@ -50,7 +46,7 @@ void func_ov004_021da36c(void) {
     func_02094504(0,(void *)func_0208e0a0(),0x1000);
     h=func_02006c0c(data_ov004_0220a1b4,4,0);
     func_0201d47c((Obj *)a);
-    addr=(int)data_ov004_0220b500.sheet;
+    addr=(int)data_ov004_0220b500.panelTiles;
     offset=0x5040;
     mode=*(u16 *)(a+20);
     *(int *)(a+12)=offset;
@@ -79,7 +75,7 @@ void func_ov004_021da36c(void) {
     *(void **)(a)=h;
     *(u16 *)(a+20)=(*(u16 *)(a+20) & ~0xf)|7;
     *(int *)(a+12)=0x7040;
-    *(int *)(a+8)=(int)(self+0x5258);
+    *(int *)(a+8)=(int)self->cardTiles;
     *(u16 *)(a+16)=0x80;
     func_0201e5b8((Obj *)a);
     Task_Invoke(h);
@@ -126,21 +122,21 @@ void func_ov004_021da36c(void) {
     *(int *)(d+8)=0;
     *(u16 *)(d+16)=0x20;
     func_0201e5b8((Obj *)d);
-    func_02094550((int *)func_0201d760((int)h),(int *)(self+0x5ed8),0x20);
+    func_02094550((int *)func_0201d760((int)h),(int *)self->palette,0x20);
     Task_Invoke(h);
-    func_ov004_021c9fcc(self+0x5f90,(int)data_ov004_0220a240,2,0x8480,1);
-    Fill32(0,self+0x158,0xa0);
+    func_ov004_021c9fcc(&self->sprites,(int)data_ov004_0220a240,2,0x8480,1);
+    Fill32(0,self->drawn,sizeof(self->drawn));
     i=0;
-    *(int *)(self+0x54)=i;
+    self->step=i;
     offset=i-1;
-    *(int *)(self+0x90)=offset;
-    *(int *)(self+0xa8)=offset;
-    *(int *)(self+0xac)=offset;
-    *(int *)(self+0xb0)=offset;
-    *(int *)(self+0x88)=offset;
-    *(int *)(self+0x98)=2;
-    *(int *)(self+0xa0)=i;
-    *(int *)(self+0x3c90)=i;
-    *(int *)(self+0x3c94)=i;
-    func_ov000_021abd50((struct Ov000Curve *)(self+0x1f8),0xe4,0x22,0x1a,0x9d,0x14,0x14,*(int *)(self+0x98)*6,0x14);
+    self->selection=offset;
+    self->unka8=offset;
+    self->unkac=offset;
+    self->action=offset;
+    self->selectedRow=offset;
+    self->unk98=2;
+    self->unka0=i;
+    self->unk3c90=i;
+    self->choices[0]=i;
+    func_ov000_021abd50((struct Ov000Curve *)self->curves,0xe4,0x22,0x1a,0x9d,0x14,0x14,self->unk98*6,0x14);
 }

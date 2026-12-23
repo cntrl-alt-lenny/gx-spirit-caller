@@ -1,10 +1,9 @@
+#include "game/ov004_core.h"
+
 typedef struct { unsigned char pad, state, limit, count; } Status;
 typedef struct { unsigned char id; char name[23]; int value; char pad[0xe4]; int active; } Slot;
 typedef struct { char pad[0x350]; Status *status; char pad2[4]; signed char map[60][4]; Slot slots[60]; } State;
-typedef struct { unsigned char id; char name[51]; int value; char pad[28]; } Record;
-typedef struct { char pad[0x3cd0]; int changed; char pad2[0x64]; Record records[60]; } Data;
 extern State *data_ov004_0229159c;
-extern Data data_ov004_0220b500;
 extern void Fill32(int value, void *dest, unsigned size);
 extern void func_ov004_021d6468(void *p);
 extern char *func_020aadf8(char *dst, const char *src);
@@ -13,7 +12,7 @@ static inline int is_ready(Status *p) {
     return 0;
 }
 int func_ov004_021d38c4(int index, int *out) {
-    Data *data;
+    Ov004Scene *data;
     int rec;
     Status *status;
     int state;
@@ -41,7 +40,7 @@ int func_ov004_021d38c4(int index, int *out) {
         State *s = data_ov004_0229159c;
         if (s->slots[index].active) {
             Slot *slot = &s->slots[index];
-            data->changed = data->records[rec].value == 0;
+            data->recordsChanged = data->records[rec].value == 0;
             data->records[rec].id = slot->id;
             data->records[rec].value = slot->value;
             func_020aadf8(data->records[rec].name, slot->name);
@@ -52,8 +51,3 @@ int func_ov004_021d38c4(int index, int *out) {
     }
     return 1;
 }
-
-
-
-
-

@@ -1,7 +1,5 @@
 #include "game/ov004_core.h"
 
-struct G_e500 { char pad[0xc90]; int c90; };
-struct G_b500 { char pad[0x48]; int f48; };
 
 extern void *func_0203268c(void);
 extern int func_02033770(void *p, int a);
@@ -10,20 +8,15 @@ extern int func_02033808(void *p, int set);
 
 static inline int pressed(unsigned int mask) { return (*(unsigned int *)((char *)func_0203268c() + 0xeb4) & mask) ? 1 : 0; }
 
-extern struct {
-    struct G_b500 head;
-    char pad3000[0x3000 - sizeof(struct G_b500)];
-    struct G_e500 menu;
-} data_ov004_0220b500;
 
 void func_ov004_021d5004(Ov004State *p) {
     int flag;
-    struct G_b500 *s;
+    Ov004Scene *s;
     if (p->entered) { p->entered = 0; flag = 1; } else flag = 0;
     if (flag) p->message = 0;
     if (p->message == 0) p->message = func_02033770(func_0203268c(), 2);
-    s = &data_ov004_0220b500.head;
-    if ((data_ov004_0220b500.menu.c90 == 0 || s->f48 == 1) &&
+    s = &data_ov004_0220b500;
+    if ((data_ov004_0220b500.unk3c90 == 0 || s->nextScreen == 1) &&
         func_020337fc(func_0203268c()) != 0) return;
     if (p->message == 0) return;
     if (pressed(0x1000) != 1) return;
@@ -32,7 +25,7 @@ void func_ov004_021d5004(Ov004State *p) {
         p->state = 0x20;
         p->entered = 1;
         p->step = 0;
-    } else if (s->f48 == 1) {
+    } else if (s->nextScreen == 1) {
         p->state = 0x18;
         p->entered = 1;
         p->step = 0;

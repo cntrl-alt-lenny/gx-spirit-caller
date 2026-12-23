@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov004_core.h"
+
 struct state_t;
 struct Dims02001e94;
 typedef struct Obj {
@@ -16,23 +16,11 @@ typedef struct Obj {
     int tail[2];
 } Obj;
 typedef struct {
-    char pad[0x44];
-    int active;
-    char pad48[0x14];
-    int field5c;
-    char pad60[0x3bac];
-    int count[2];
-    int items[2][10];
-    int field64[2], field6c[2], field74[2];
-    int field7c, field80, selection;
-} Menu;
-typedef struct {
     u32 first;
     u32 mode:3, rest:29;
     char pad[0xa34];
     unsigned char language:3;
 } Settings;
-extern char data_ov004_0220b500[];
 extern char data_ov004_02209e10[], data_ov004_02209e28[], data_ov004_02209e44[], data_ov004_02209e60[], data_ov004_02209e70[], data_ov004_02209e88[], data_ov004_02209ea0[];
 extern Settings data_02104f4c;
 extern char data_02102c90[];
@@ -69,13 +57,13 @@ static inline void layers(volatile u32 *reg, u32 mask, int on) {
     if (on) *reg = (*reg & ~0x1f00) | ((bits | mask) << 8);
     else *reg = (*reg & ~0x1f00) | ((bits & ~mask) << 8);
 }
-static inline void showItems(Menu *b) {
+static inline void showItems(Ov004Scene *b) {
     int j, i;
     func_ov004_021cfbec(20, 0);
     for (i = 0; i < 2; i++) {
-        /* b->count[i] (offset 0x3c0c); the member form changes the code. */
+        /* b->cardCount[i] (offset 0x3c0c); the member form changes the code. */
         for (j = 0; j < ((int *)b + i)[0xf03]; j++)
-            func_ov004_021cfbec(j + i * 10, b->items[i][j]);
+            func_ov004_021cfbec(j + i * 10, b->cards[i][j]);
     }
 }
 void func_ov004_021d06ac(void) {
@@ -84,17 +72,17 @@ void func_ov004_021d06ac(void) {
     Obj e;
     u16 pal2[16];
     int h;
-    Menu *b = (Menu *)data_ov004_0220b500;
+    Ov004Scene *b = &data_ov004_0220b500;
     int i;
     int text, base;
     for (i = 0; i < 2; i++) {
-        b->field64[i] = 0;
-        b->field6c[i] = 0;
-        b->field74[i] = 0;
-        b->field7c = 0;
+        b->selectedCard[i] = 0;
+        b->unk3c6c[i] = 0;
+        b->unk3c74[i] = 0;
+        b->unk3c7c = 0;
     }
-    b->field80 = 0;
-    b->selection = b->count[0] <= 0 ? 2 : 0;
+    b->cursor = 0;
+    b->cursorRow = b->cardCount[0] <= 0 ? 2 : 0;
     func_ov004_021cfe08();
     *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & ~3) | 3;
     *(volatile u32 *)0x0400001c = 0;
@@ -103,18 +91,18 @@ void func_ov004_021d06ac(void) {
     a.resource = func_02006c0c(data_ov004_02209e10, 4, 0);
     a.flags = (a.flags & ~0xf) | 3;
     a.offset = 0x1800;
-    a.dest = (int)b + 0x54d8;
+    a.dest = (int)b->tiles;
     a.settings = (a.settings & ~0x1c000) | 0xc000;
     a.flags |= 0x10;
     a.size = 0;
     func_0201e5b8(&a);
     Task_Invoke((void *)a.resource);
-    func_02094550((int *)((char *)b + 0x54d8), (int *)func_0208e014(), 0x600);
+    func_02094550((int *)(b->tiles), (int *)func_0208e014(), 0x600);
     func_0201d47c(&a);
     a.resource = func_02006c0c(data_ov004_02209e28, 4, 0);
     a.f.layer = 3;
     a.offset = 0;
-    a.dest = (int)((char *)b + 0x5258);
+    a.dest = (int)(b->cardTiles[0]);
     a.s.mode = 3;
     a.f.enabled = 1;
     a.size = 0x200;
@@ -124,16 +112,16 @@ void func_ov004_021d06ac(void) {
     a.resource = func_02006c0c(data_ov004_02209e44, 4, 0);
     a.flags = (a.flags & ~0xf) | 3;
     a.offset = 0xc00;
-    a.dest = (int)((char *)b + 0x5358);
+    a.dest = (int)(b->cardTiles[1]);
     a.settings = (a.settings & ~0x1c000) | 0xc000;
     a.flags |= 0x10;
     a.size = 0x400;
     func_0201e5b8(&a);
     Task_Invoke((void *)a.resource);
     layers((volatile u32 *)0x04000000, 8, 1);
-    if (((Menu *)data_ov004_0220b500)->active) {
-        b->field5c = 0;
-        func_ov004_021c9fcc((char *)b + 0x5f90, (int)data_ov004_02209e60, 2, 0xc00, 1);
+    if (data_ov004_0220b500.unk44) {
+        b->fade = 0;
+        func_ov004_021c9fcc(&b->sprites, (int)data_ov004_02209e60, 2, 0xc00, 1);
         showItems(b);
         return;
     }
@@ -187,7 +175,7 @@ void func_ov004_021d06ac(void) {
     func_02005088(data_02102c90, text, base + 0x6e0, (128 - func_020054a4((void *)text, 12)) / 2 + 3, 5, 12);
     func_02001e94(data_02102c90, (u16 *)func_0208e1ac() + 0x281, 0x37, 0);
     func_02001d68(data_02104f4c.mode);
-    func_ov004_021d0530((void *)((b->selection ? 9 : 12) + 0x3b6));
+    func_ov004_021d0530((void *)((b->cursorRow ? 9 : 12) + 0x3b6));
     layers((volatile u32 *)0x04001000, 14, 1);
     h = func_02006c0c(data_ov004_02209ea0, 4, 0);
     func_0201d47c(&e);
@@ -197,9 +185,9 @@ void func_ov004_021d06ac(void) {
     e.dest = 0;
     e.size = 0x20;
     func_0201e5b8(&e);
-    func_02094550((int *)func_0201d760(h), (int *)((char *)b + 0x5ed8), 0x20);
+    func_02094550((int *)func_0201d760(h), (int *)b->palette, 0x20);
     Task_Invoke((void *)h);
-    func_ov004_021c9fcc((char *)b + 0x5f90, (int)data_ov004_02209e60, 2, 0xc80, 1);
+    func_ov004_021c9fcc(&b->sprites, (int)data_ov004_02209e60, 2, 0xc80, 1);
     func_02001bc8(pal2, 0x3040, 0x7fff);
     func_02094550((int *)pal2, (int *)0x05000640, 0x20);
     func_ov004_021cfc64(0, func_0202c0c0(0x3be));

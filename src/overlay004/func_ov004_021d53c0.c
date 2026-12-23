@@ -17,8 +17,6 @@ typedef struct {
     int c48;
 } State;
 typedef struct { char p0[0xa3c]; unsigned char a3c : 3; } Save;
-typedef struct { char pad[0xc94]; int c94; } Config;
-typedef struct { char pad[0x78]; int f78; } Link;
 
 extern int data_0219b2dc;
 extern State data_021040ac;
@@ -35,11 +33,6 @@ extern void func_02012454(int index, unsigned char *src);
 extern int func_ov004_021d62b8(int value);
 extern void func_ov004_021d3a58(Ov004State *p, int a1, int a2);
 
-extern struct {
-    Link head;
-    char pad3000[0x3000 - sizeof(Link)];
-    Config menu;
-} data_ov004_0220b500;
 
 void func_ov004_021d53c0(Ov004State *self) {
     int flag;
@@ -57,7 +50,7 @@ void func_ov004_021d53c0(Ov004State *self) {
         data_02104cec[me] = 0;
         data_02104cec[1 - me] = 2;
         data_021040ac.ba0 = 0;
-        data_021040ac.b88 = data_ov004_0220b500.menu.c94;
+        data_021040ac.b88 = data_ov004_0220b500.choices[0];
         data_021040ac.bb0 = 1;
         data_021040ac.bb4 = data_021040ac.b88 == 0 ? -1 : 0x23280;
         data_021040ac.bc4[0] = 0;
@@ -78,6 +71,6 @@ void func_ov004_021d53c0(Ov004State *self) {
         self->step = 0;
         return;
     }
-    if (data_ov004_0220b500.head.f78 == 0) return;
+    if (data_ov004_0220b500.unk78 == 0) return;
     func_ov004_021d3a58(self, 0x25, 0x78);
 }

@@ -1,3 +1,5 @@
+#include "game/ov004_core.h"
+
 extern char data_ov004_022915e8[], data_021040ac[];
 extern unsigned char data_02105a4c[];
 extern int func_020347b8(void);
@@ -22,35 +24,9 @@ extern void func_ov004_021cedf8(void), func_ov004_021cf600(void), func_ov004_021
 extern void func_ov004_021d8798(void *, char *, int);
 extern void func_ov004_021d8cd0(void *), func_ov004_021d8d58(void *), func_ov004_021d9134(void *);
 static inline int active(void *p) { int result; if (*(int *)p != 0) result=1; else result=0; return result; }
-typedef struct {
-    char pad0[0x44];
-    int unk44;
-    int nextScreen;
-    char pad4c[0x8];
-    int step;
-    int unk58;
-    int fade;
-    char pad60[0x20];
-    int unk80;
-    char pad84[0x8];
-    int unk8c;
-    char pad90[0x190];
-    int unk220;
-    int unk224;
-    int unk228;
-    int unk22c;
-    int unk230;
-    int unk234;
-    char pad238[0x39a0];
-    int unk3bd8;
-    char pad3bdc[0x30];
-    int cardCount;
-    int unk3c10;
-} State;
-extern State data_ov004_0220b500;
 static inline int mode(void) { return data_ov004_0220b500.unk44; }
 int func_ov004_021cf638(void) {
-    State *b;
+    Ov004Scene *b;
     unsigned short msg;
     unsigned short choice[2];
     struct { unsigned short type; unsigned char data[0x124]; } p2;
@@ -58,7 +34,7 @@ int func_ov004_021cf638(void) {
     data_ov004_0220b500.unk3bd8=-1;
     b=&data_ov004_0220b500;
     if (func_020347b8()==0) {
-        b->nextScreen=0; b->step=0; b->unk58=0; b->unk8c=0;
+        b->nextScreen=0; b->step=0; b->transition=0; b->slide=0;
         if (func_0202046c()!=0) { func_0201d364(); func_0201d050(0); }
         else func_0201d384();
         switch(active(data_ov004_022915e8)) { case 0: break; default: func_ov004_021d8cd0(data_ov004_022915e8); break; }
@@ -85,7 +61,7 @@ int func_ov004_021cf638(void) {
                         b->unk234=1;
                         if(b->unk22c==2) {
                             func_0201d050((void *)3);
-                            b->nextScreen=3; b->step=14; b->unk3c10=0; b->cardCount=0;
+                            b->nextScreen=3; b->step=14; b->cardCount[1]=0; b->cardCount[0]=0;
                         }
                     } else { b->unk228=0; b->unk224=0; }
                 }
@@ -112,7 +88,7 @@ int func_ov004_021cf638(void) {
                             func_0201d050((void *)2); b->step=7; func_ov004_021c9ef0(0xd4);
                             func_02012454(func_02034844()==0,data_02105a4c); break;
                         case 2:
-                            func_0201d050((void *)3); b->nextScreen=3; b->step=14; b->unk3c10=0; b->cardCount=0; break;
+                            func_0201d050((void *)3); b->nextScreen=3; b->step=14; b->cardCount[1]=0; b->cardCount[0]=0; break;
                         case 3:
                             func_0201d050((void *)4); b->nextScreen=8; b->step=18; break;
                         case 4:
@@ -149,10 +125,3 @@ int func_ov004_021cf638(void) {
     func_ov004_021ca198(); func_ov004_021d9134(data_ov004_022915e8); func_ov004_021ce1ec();
     return 0;
 }
-
-
-
-
-
-
-

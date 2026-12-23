@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov004_core.h"
+
 typedef struct { void *vtable; int a,b,state; } Object;
 typedef struct { char pad[0x54]; } state_0208205c_t;
 typedef struct { char pad[0x18]; unsigned char f_18; } state_0208539c_t;
@@ -48,14 +48,6 @@ static inline void setBg1Control(int size, int color, int screen, int tiles) {
 static inline void setBg2Control(int size, int color, int screen, int tiles) {
     *(volatile u16 *)0x0400000c = (u16)((*(volatile u16 *)0x0400000c & 0x43) | (size << 14) | (color << 7) | (screen << 8) | (tiles << 2));
 }
-extern struct {
-    char pad0[0x6028];
-    Object object;
-    int handle[1];
-    char pad603c[0x8];
-    char *text[1];
-    state_0208205c_t anim;
-} data_ov004_0220b500;
 
 void func_ov004_021cfe08(void) {
     u16 colors[16];
@@ -72,7 +64,7 @@ void func_ov004_021cfe08(void) {
     *(volatile u32 *)0x04000540 = 2;
     *(volatile u32 *)0x04000580 = 0xbfff0000;
     func_0208e5ec(0,0,0x7fff,0x3f,0);
-    func_0207deb0(&data_ov004_0220b500.object,*(int *)(data_02104f1c+0x1c),4);
+    func_0207deb0((Object *)&data_ov004_0220b500.heap,*(int *)(data_02104f1c+0x1c),4);
     func_0207e124(2,1); func_0207e370(0x4000,1);
     func_020931f8(); func_0208232c();
     func_0208ecd8(0,0xc0000,0,0x100000,-0x400000,0x400000,0x400000,0,data_021a18c0);
@@ -84,12 +76,12 @@ void func_ov004_021cfe08(void) {
     SetPackedField9C(7,0,2,0,0x1f,0x800);
     func_020822f0(); func_02084fe0();
     *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & ~3) | 2;
-    slot = (u32)data_ov004_0220b500.handle;
+    slot = (u32)&data_ov004_0220b500.model;
     *(int *)slot = func_ov000_021aae34((int)data_ov004_02209de0);
     p = func_020854e4((state_chain_t *)*(int *)slot);
-    slot2 = (u32)data_ov004_0220b500.text;
+    slot2 = (u32)&data_ov004_0220b500.modelData;
     *(char **)slot2 = p + *(int *)(p + *(u16 *)(p+0xe) + 0xc);
-    func_0208205c(&data_ov004_0220b500.anim,(int)*(char **)slot2);
+    func_0208205c((state_0208205c_t *)data_ov004_0220b500.modelState,(int)*(char **)slot2);
     func_0208539c((state_0208539c_t *)*(char **)slot2,3);
     func_020853dc((state_020853dc_t *)*(char **)slot2,3);
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x300;

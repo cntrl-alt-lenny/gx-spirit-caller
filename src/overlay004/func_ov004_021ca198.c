@@ -1,35 +1,9 @@
 /* The deck-choice overlay's main scene: tile animation, set-up, the per-frame
  * step and the exit. The overlay's state is defined here. It is one object:
  * func_ov004_021cab44 clears all 0x609c bytes of it with one call. */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct {
-    char pad0[12];
-    u32 value;
-    char pad10[0x38];
-    int active;
-    char pad4c[4];
-    u8 wins, losses, draws, unused;
-} Entry;
-typedef struct {
-    int frame;
-    int text[15];
-    int unk40, unk44;
-    int nextScreen, screen;
-    int unk50, step, unk58, fade, reset;
-    char pad64[0x3ba8];
-    u32 count[2];
-    u32 cards[2][10];
-    char pad3c64[0xc4];
-    Entry records[60];
-    char pad50d8[0x400];
-    u16 tiles[0x500];               /* tile maps; unk40 picks the layout */
-    int palette[8];
-    char background[0x98];
-    char cursor[0x10c];
-} State;
-State data_ov004_0220b500 = {0};
+#include "game/ov004_core.h"
+
+Ov004Scene data_ov004_0220b500 = {0};
 
 typedef struct { int f0, f4; short next, f0a; } Node;
 typedef struct { int header; short value; } Packet;
@@ -97,7 +71,7 @@ extern void func_02006918(void);
 extern void *func_02006c0c(void *,int,int);
 extern void func_020071a4(int,int,int);
 extern int func_02008888(void);
-extern int func_020092e0(Entry *);
+extern int func_020092e0(Ov004Record *);
 extern int func_02009494(void *);
 extern int func_0201261c(void);
 extern int func_0201cfa0(void);
@@ -173,7 +147,7 @@ extern void func_ov004_021d8cd0(void *);
 void func_ov004_021ca198(void)
 {
     Packet p;
-    State *state = &data_ov004_0220b500;
+    Ov004Scene *state = &data_ov004_0220b500;
     int random = func_02034810();
     p.value = (random << 8) / 128;
     p.header = 0x40f02000;
@@ -224,7 +198,7 @@ void func_ov004_021ca198(void)
 }
 
 void func_ov004_021ca4f8(void) {
-    State *self = &data_ov004_0220b500;
+    Ov004Scene *self = &data_ov004_0220b500;
     char *name;
     Image a;
     Image b;
@@ -235,7 +209,7 @@ void func_ov004_021ca4f8(void) {
     func_0208da2c(2); func_0208d8c0(1); func_0208d7ac(0x40); func_0208d6f4(0x20);
     REG32(0x04000000) = (REG32(0x04000000) & 0xffcfffef) | 0x200010;
     func_0201d5c0(4,2);
-    func_ov004_021c9fcc(data_ov004_0220b500.background,(int)data_ov004_02209adc,1,0x3400,0);
+    func_ov004_021c9fcc(&data_ov004_0220b500.background,(int)data_ov004_02209adc,1,0x3400,0);
     func_0201d47c(&a);
     if (data_ov004_0220b500.unk40 != 0)
         name = data_ov004_02209aec;
@@ -309,8 +283,8 @@ void func_ov004_021ca4f8(void) {
 }
 
 int func_ov004_021cab44(void) {
-    State *p=&data_ov004_0220b500;
-    func_020945f4(p,0,sizeof(State));
+    Ov004Scene *p=&data_ov004_0220b500;
+    func_020945f4(p,0,sizeof(Ov004Scene));
     func_02032624((void *)1);
     data_ov004_0220b500.fade = 16;
     func_0208c884((u16 *)0x0400006c,-data_ov004_0220b500.fade);
@@ -369,7 +343,7 @@ int func_ov004_021cab44(void) {
 }
 
 int func_ov004_021caedc(void) {
-    State *s = &data_ov004_0220b500;
+    Ov004Scene *s = &data_ov004_0220b500;
     if (func_0201cfa0() != 0) {
         switch ((unsigned)func_0201d040()) {
         case 4: s->nextScreen = 1; s->step = 0x13; break;
@@ -379,15 +353,12 @@ int func_ov004_021caedc(void) {
             int i;
             unsigned j;
             Deck *src = data_02104cf8;
-            State *dst = s;
             for (i = 0; i < 2; i++) {
-
                 count = src->count;
-                s->count[i] = count;
+                s->cardCount[i] = count;
                 for (j = 0; j < count; j++)
-                    dst->cards[0][j] = src->cards[j];
+                    s->cards[i][j] = src->cards[j];
                 src++;
-                dst = (State *)((char *)dst + 0x28);
             }
             s->nextScreen = 3; s->step = 0x11;
             break;
@@ -402,7 +373,7 @@ int func_ov004_021caedc(void) {
         }
     } else {
         if (func_0201d060() != 0) {
-            s->nextScreen = 0; s->step = 0; s->unk58 = 0;
+            s->nextScreen = 0; s->step = 0; s->transition = 0;
             func_0201d050(0);
         } else { s->nextScreen = 0; s->step = 1; }
     }
@@ -411,8 +382,8 @@ int func_ov004_021caedc(void) {
 }
 
 int func_ov004_021cb060(void) {
-    State *s = &data_ov004_0220b500;
-    s->reset = 0;
+    Ov004Scene *s = &data_ov004_0220b500;
+    s->busy = 0;
     if (s->nextScreen != s->screen) {
         if (++s->fade > 16) {
             s->fade = 16;
@@ -456,21 +427,20 @@ int func_ov004_021cb060(void) {
 }
 
 int func_ov004_021cb278(void) {
-    func_ov004_021c9f94(data_ov004_0220b500.background);
+    func_ov004_021c9f94(&data_ov004_0220b500.background);
     return 1;
 }
 
 int func_ov004_021cb290(void) {
-    State *src = &data_ov004_0220b500;
+    Ov004Scene *src = &data_ov004_0220b500;
     int i;
     u32 j;
     Deck *dst;
-    State *row;
     func_0208e2f4((volatile u16 *)0x04000050,63,-16);
     func_0208e2f4((volatile u16 *)0x04001050,63,-16);
     func_0208c884((u16 *)0x0400006c,0);
     func_0208c884((u16 *)0x0400106c,0);
-    func_ov004_021c9f94(data_ov004_0220b500.cursor);
+    func_ov004_021c9f94(&data_ov004_0220b500.sprites);
     func_02005c60(1);
     func_02005c60(2);
     func_02001ba4();
@@ -513,14 +483,12 @@ int func_ov004_021cb290(void) {
         return 0;
     case 7:
         dst=data_02104cf8;
-        row=src;
         for(i=0;i<2;i++) {
-            dst->count=src->count[i];
+            dst->count=src->cardCount[i];
             for(j=0;j<dst->count;j++) {
-                dst->cards[j]=row->cards[0][j];
+                dst->cards[j]=src->cards[i][j];
             }
             dst++;
-            row=(State *)((char *)row+sizeof(src->cards[0]));
         }
         func_020071a4(5,6,(int)func_ov006_021b343c);
         return 0;

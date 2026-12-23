@@ -1,3 +1,5 @@
+#include "game/ov004_core.h"
+
 typedef struct {
     unsigned int a, b;
     unsigned char _pad8[0x14];
@@ -15,10 +17,6 @@ extern void func_02004f58(int a, int b, int c, int d, int e, int f);
 extern void func_02092904(void *p, int size);
 extern void func_0208fd30(void *p, int dest, int size);
 
-extern struct {
-    char pad0[0x3ca4];
-    int slots[1];
-} data_ov004_0220b500;
 
 void func_ov004_021d6f20(int slot, int text, int width) {
     int *measured;
@@ -29,7 +27,7 @@ void func_ov004_021d6f20(int slot, int text, int width) {
     buf = Task_PostLocked((void *)size, 4, 0);
     func_02094504(0, (void *)buf, size);
     func_02001d0c(&data_02102c90, width / 8, 2);
-    measured = &data_ov004_0220b500.slots[slot];
+    measured = &data_ov004_0220b500.textWidths[slot];
     *measured = func_020054a4(text, 0xc);
     x = width / 2 - *measured / 2;
     if (x < 0) x = 0;

@@ -1,5 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov004_core.h"
+
 typedef struct Obj {
     void *resource;
     u32 unused;
@@ -27,10 +27,6 @@ static inline void layers(volatile u32 *reg, u32 mask) {
     u32 bits = (*reg & 0x1f00) >> 8;
     *reg = (*reg & ~0x1f00) | ((bits | mask) << 8);
 }
-extern struct {
-    char pad0[0x54d8];
-    int tiles[1];
-} data_ov004_0220b500;
 
 void func_ov004_021d3390(void) {
     Obj a;
@@ -73,6 +69,6 @@ void func_ov004_021d3390(void) {
         bits &= ~4;
         *reg = (*reg & ~0x1f00) | ((bits | 8) << 8);
     }
-    ((int *)&data_ov004_0220b500)[0] = 0;
+    data_ov004_0220b500.frame = 0;
     func_ov004_021d0168(1);
 }

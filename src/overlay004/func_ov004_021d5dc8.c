@@ -1,22 +1,6 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov004_core.h"
+
 typedef unsigned long long u64;
-typedef struct { char pad0[12]; u32 value; char pad10[56]; int active; char pad4c[4]; u8 wins, losses, draws, unused; } Entry;
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    char pad44[4];
-    int nextScreen, screen;
-    char pad50[4];
-    int step;
-    char pad58[4];
-    int fade;
-    char pad60[0x3cc8];
-    Entry records[60];
-    char pad50d8[0xfc4];
-} State;
-extern State data_ov004_0220b500;
 extern char data_ov004_0221159c[], data_ov004_022915a0[], data_ov004_022915e8[], data_021040ac[], data_02104eac[];
 typedef struct { int f0; unsigned int mode:3; unsigned int rest:29; char pad8[0xa4c]; int a54; int a58; int a5c; int a60; } System;
 extern System data_02104f4c;
@@ -37,7 +21,7 @@ extern void func_0208c8b0(u32);
 extern void func_0201d5c0(int,int);
 extern void func_0208c940(void),func_0201e7e0(void);
 extern void func_02005bfc(int);
-extern int func_020092e0(Entry *);
+extern int func_020092e0(Ov004Record *);
 extern void func_02005800(int);
 extern void func_ov004_021d5d84(void);
 extern int func_ov004_021d8648(char *);
@@ -59,8 +43,8 @@ extern int func_020338b8(obj_020338b8_t *);
 #define R(a) (*(volatile u32 *)(a))
 #define S(a) (*(volatile u16 *)(a))
 int func_ov004_021d5dc8(void) {
-    State *p = &data_ov004_0220b500;
-    func_020945f4(p,0,sizeof(State));
+    Ov004Scene *p = &data_ov004_0220b500;
+    func_020945f4(p,0,sizeof(Ov004Scene));
     p->unk40=1;
     p->fade=16;
     func_0208c884((u16 *)0x0400006c,-p->fade);
