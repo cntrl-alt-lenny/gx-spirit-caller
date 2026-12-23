@@ -30,7 +30,7 @@ extern char data_ov011_021d4670[];   /* parallel coord array X', stride 0x28 */
 extern char data_ov011_021d4674[];   /* parallel coord array Y', stride 0x28 */
 
 /* --- data_ov011_021d4000 field map (byte offsets; § = byte-verified) ----
- *   +0x114 / +0x118  handle ptrs, freed via func_0207fd28(h, 0x1000)   §
+ *   +0x114 / +0x118  handle ptrs, freed via NNS_G2dTickCellAnimation(h, 0x1000)   §
  *   +0x174           handle ptr, guarded-freed                         §
  *   +0x238 / +0x23c  view origin x / y (fixed-point .12)
  *   +0x258..+0x270   prev / limit coords
@@ -43,7 +43,7 @@ extern char data_ov011_021d4674[];   /* parallel coord array Y', stride 0x28 */
  * (data_ov011_021d403c mirrors many of these for the second view.)        */
 
 /* --- shared sinks (already in the tree; `extern` from existing decls) ----
- *   func_0207fd28(handle, flags)        free/release a handle (flags 0x1000)
+ *   NNS_G2dTickCellAnimation(handle, flags)        free/release a handle (flags 0x1000)
  *   func_0201e7e4/7ec/7f4/800/80c(h)    handle/cell-engine accessors
  *   func_0201e964 / func_0201eaa0(...)  cell-config sinks (stack-arg heavy)
  *   func_02018bc0(id)  -> actor*        resolve an actor record by id
@@ -59,7 +59,7 @@ extern char data_ov011_021d4674[];   /* parallel coord array Y', stride 0x28 */
  * docs/research/brief-308-ov011-clean-c-wave1.md.
  *
  * Families that recur (clone targets for wave 2):
- *  - guarded handle-free:        021cc250, 021cc344  (func_0207fd28)
+ *  - guarded handle-free:        021cc250, 021cc344  (NNS_G2dTickCellAnimation)
  *  - single-field RMW bitfield:  021cf2b8, 021cfaf8, 021cfb24
  *  - call-wrapper / forwarder:   021cdbac, 021cf1f8, 021d2d6c, 021cdc3c
  *  - guard + call sequence:      021cd638, 021d1b48
@@ -120,7 +120,7 @@ extern char data_ov011_021d4674[];   /* parallel coord array Y', stride 0x28 */
  *  - func_0201ef90(&f0, &f1, &f2, 0x6800, …, &data_3138[(arg0-1)*16], …):
  *    021cd048  [address-of-field args: `s + 0xBC` -> `add r0,r4,#188`]
  * Handle tables: 021d4110/4120/4140/4154/4174 and ov000 021c75cc, indexed
- * [idx<<2]; h->unk2C at +0x2C; release via func_0207fd28(h, 0x1000).
+ * [idx<<2]; h->unk2C at +0x2C; release via NNS_G2dTickCellAnimation(h, 0x1000).
  *
  * Recipe levers proven this wave:
  *  - for(;;){ if(!cond) break; … } defeats mwcc while-loop ROTATION (top-test

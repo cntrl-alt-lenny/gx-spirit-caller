@@ -411,8 +411,8 @@ int func_ov010_021b72c0(void) {
         }
         s->labels = Task_PostLocked(total, 4, 0);
         Fill32(0, s->labels, total);
-        for (i = 0; i < 77; i++) func_020a6afc(s->titles + s->titleOffset[i], func_0202c0c0(i + 0x7e4));
-        for (i = 0; i < 3; i++) func_020a6afc(s->labels + s->labelOffset[i], func_0202c0c0(ids.v[i]));
+        for (i = 0; i < 77; i++) Strcpy(s->titles + s->titleOffset[i], func_0202c0c0(i + 0x7e4));
+        for (i = 0; i < 3; i++) Strcpy(s->labels + s->labelOffset[i], func_0202c0c0(ids.v[i]));
         func_ov005_021ab3e8(s->list, s->layout, &area, 0, 15, func_ov010_021b6a00);
         s->list->columns = 2;
         func_ov005_021acacc(s->list, func_ov010_021b6b58);
@@ -454,13 +454,13 @@ int func_ov010_021b799c(void) {
     for (i = 0; i < 5; i++) {
         switch (i) {
         case 4:
-            func_0207fd60(&s->icon, func_0207e3bc(s->cells, frameCells[data_02104f4c.language][i]), s->tiles);
-            func_0207fce0(&s->icon, 0x1000);
+            NNS_G2dInitCellAnimation(&s->icon, NNS_G2dGetAnimSequenceByIdx(s->cells, frameCells[data_02104f4c.language][i]), s->tiles);
+            NNS_G2dSetCellAnimationSpeed(&s->icon, 0x1000);
             s->icon.visible = 1;
             s->frames[i] = s->icon.frame;
             break;
         default:
-            s->frames[i] = func_0207e638(s->tiles, frameCells[data_02104f4c.language][i]);
+            s->frames[i] = NNS_G2dGetCellDataByIdx(s->tiles, frameCells[data_02104f4c.language][i]);
             break;
         }
     }
@@ -691,7 +691,7 @@ int func_ov010_021b7eac(void) {
         } break;
         }
     }
-    func_0207fd28(&s->icon, 0x1000);
+    NNS_G2dTickCellAnimation(&s->icon, 0x1000);
     s->frames[4] = s->icon.frame;
     s->mode = mode;
     return result;

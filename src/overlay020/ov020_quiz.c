@@ -144,7 +144,7 @@ extern u32 func_02006164(void);
 extern u32 func_0200617c(void);
 extern void *func_020061ac(void);
 extern void *func_02006c0c(void *path, int align, int flags);
-extern void func_02009758(int id);
+extern void PlayerTitle_Unlock(int id);
 extern int func_0201d47c(Load *load);
 extern int func_0201e5b8(Load *load);
 extern int func_0201ed3c(int **tiles, int file);
@@ -159,8 +159,8 @@ extern int func_02037208(int id, int b, int c, int d);
 extern int func_020373cc(int a, int b, int c, int d);
 extern int func_02038ad4(Stream *stream, void *dest, int size);
 extern void func_0207deb0(Heap *heap, int parent, int b);
-extern int func_0207e3bc(Cells *cells, u32 index);
-extern int func_0207e638(int *tiles, u32 index);
+extern int NNS_G2dGetAnimSequenceByIdx(Cells *cells, u32 index);
+extern int NNS_G2dGetCellDataByIdx(int *tiles, u32 index);
 extern void func_0207e8b8(CellState *state);
 extern int func_0207ec28(Sprites *s);
 extern void func_0207ec68(Sprites *s);
@@ -170,12 +170,12 @@ extern int func_0207f138(Sprites *s, u16 first, u16 count, int bank);
 extern void func_0207f420(void);
 extern void func_0207f510(void *data, int b, int kind, int *out);
 extern void func_0207f610(void *data, int b, int kind, int *out);
-extern void func_0207f85c(int *p);
-extern void func_0207f884(int *p);
-extern u32 func_0207f934(SpriteEntry *out, u32 count, int cell, void *matrix, int *position, u16 index, int large);
-extern void func_0207fce0(Animation *a, int value);
-extern int func_0207fd28(Animation *a, int step);
-extern void func_0207fd60(Animation *a, int cell, int *tiles);
+extern void NNS_G2dInitImagePaletteProxy(int *p);
+extern void NNS_G2dInitImageProxy(int *p);
+extern u32 NNS_G2dMakeCellToOams(SpriteEntry *out, u32 count, int cell, void *matrix, int *position, u16 index, int large);
+extern void NNS_G2dSetCellAnimationSpeed(Animation *a, int value);
+extern int NNS_G2dTickCellAnimation(Animation *a, int step);
+extern void NNS_G2dInitCellAnimation(Animation *a, int cell, int *tiles);
 extern void func_0208c884(u16 *reg, int value);
 extern void func_0208c8cc(u32 a, u32 b, u32 c);
 extern void func_0208c940(void);
@@ -199,7 +199,7 @@ extern int func_02097ff0(Stream *stream);
 extern int func_02098038(Stream *stream, const char *name);
 extern void func_02098388(Stream *stream);
 extern int func_020a978c(char *dest, const char *format, ...);
-extern char *func_020a6afc(char *dest, const char *src);
+extern char *Strcpy(char *dest, const char *src);
 extern int func_020a991c(void);
 extern void Ov020_LoadSpriteGraphics(int set, int kind, int b, int c);
 extern int Ov020_ExpandNameCodes(void *dest, signed char *src);
@@ -266,7 +266,7 @@ int Ov020_GetTouchedAnswer(void) {
 
 /* Adds one cell; a negative priority or palette keeps the cell's own. */
 u32 Ov020_AddCellSprites(Sprites *s, SpriteEntry **out, int cell, int *position, int priority, int palette) {
-    u32 n = func_0207f934(*out, (u16)func_0207ec28(s), cell, 0, position, 0, 0);
+    u32 n = NNS_G2dMakeCellToOams(*out, (u16)func_0207ec28(s), cell, 0, position, 0, 0);
     if (n != 0) {
         SpriteEntry *p = *out;
         u32 i;
@@ -378,7 +378,7 @@ void Ov020_DrawTitle(void) {
     if (gOv020_Quiz.round <= 10) {
         func_020a978c(title, func_0202c0c0(0x6eb), q->round);
     } else {
-        func_020a6afc(title, func_0202c0c0(0x6ec));
+        Strcpy(title, func_0202c0c0(0x6ec));
     }
     func_02001d0c(&data_02102c90, 0x1c, 3);
     func_02001d68(data_02104f4c.language);
@@ -590,8 +590,8 @@ void Ov020_DrawResultNumber(int index) {
     func_02001d68(0);
     func_02001c98(15, 1);
     if (index < 0) {
-        func_0207f884(gOv020_ImageProxy);
-        func_0207f85c(gOv020_PaletteProxy);
+        NNS_G2dInitImageProxy(gOv020_ImageProxy);
+        NNS_G2dInitImagePaletteProxy(gOv020_PaletteProxy);
         Ov020_LoadSpriteGraphics(0, 2, 0, 0);
         Ov020_ShowQuestionPage(0);
         return;
@@ -617,9 +617,9 @@ int Ov020_AddResultMarks(int last, Sprites *s, SpriteEntry **out) {
         position[0] = (0x48 + (i * 2 / 10) * 0x6c) << 12;
         position[1] = (0x24 + (i % 5) * 0x1c) << 12;
         if (answer <= 1) {
-            cell = func_0207e638(q->tiles[0], 2);
+            cell = NNS_G2dGetCellDataByIdx(q->tiles[0], 2);
         } else {
-            cell = func_0207e638(q->tiles[0], 3);
+            cell = NNS_G2dGetCellDataByIdx(q->tiles[0], 3);
             position[0] += 0x1000;
             position[1] += 0x1000;
         }
@@ -678,7 +678,7 @@ int Ov020_AddTimeBar(Sprites *s, SpriteEntry **out) {
         if (i == 0) kind = 4;
         else if (i == 15) kind = 6;
         else kind = 5;
-        total += Ov020_AddCellSprites(s, out, func_0207e638(q->tiles[0], (u16)kind), position, 0, -1);
+        total += Ov020_AddCellSprites(s, out, NNS_G2dGetCellDataByIdx(q->tiles[0], (u16)kind), position, 0, -1);
         position[0] -= 0xa000;
     }
     return total;
@@ -689,14 +689,14 @@ int Ov020_AddRightMark(int place, Sprites *s, SpriteEntry **out) {
     int position[2];
     position[0] = 0xb000;
     position[1] = (place * 0x28 + 0x23) << 12;
-    return Ov020_AddCellSprites(s, out, func_0207e638(gOv020_Quiz.tiles[0], 2), position, 0, -1);
+    return Ov020_AddCellSprites(s, out, NNS_G2dGetCellDataByIdx(gOv020_Quiz.tiles[0], 2), position, 0, -1);
 }
 
 int Ov020_AddWrongMark(int place, Sprites *s, SpriteEntry **out) {
     int position[2];
     position[0] = 0xc000;
     position[1] = (place * 0x28 + 0x24) << 12;
-    return Ov020_AddCellSprites(s, out, func_0207e638(gOv020_Quiz.tiles[0], 3), position, 0, -1);
+    return Ov020_AddCellSprites(s, out, NNS_G2dGetCellDataByIdx(gOv020_Quiz.tiles[0], 3), position, 0, -1);
 }
 
 /* The button for the next page. */
@@ -706,28 +706,28 @@ int Ov020_AddPageButton(Sprites *s, SpriteEntry **out) {
     u16 cell = gOv020_Quiz.pressed == 1 ? 1 : 0;
     position[0] = 0xd8000;
     position[1] = 0;
-    return Ov020_AddCellSprites(s, out, func_0207e638(q->tiles[0], cell), position, 0, -1);
+    return Ov020_AddCellSprites(s, out, NNS_G2dGetCellDataByIdx(q->tiles[0], cell), position, 0, -1);
 }
 
 int Ov020_AddRightBar(int place, Sprites *s, SpriteEntry **out) {
     int position[2];
     position[0] = 0x24000;
     position[1] = (place * 0x28 + 0x1e) << 12;
-    return Ov020_AddCellSprites(s, out, func_0207e638(gOv020_Quiz.tiles[0], 8), position, 3, -1);
+    return Ov020_AddCellSprites(s, out, NNS_G2dGetCellDataByIdx(gOv020_Quiz.tiles[0], 8), position, 3, -1);
 }
 
 int Ov020_AddWrongBar(int place, Sprites *s, SpriteEntry **out) {
     int position[2];
     position[0] = 0x24000;
     position[1] = (place * 0x28 + 0x1e) << 12;
-    return Ov020_AddCellSprites(s, out, func_0207e638(gOv020_Quiz.tiles[0], 7), position, 3, -1);
+    return Ov020_AddCellSprites(s, out, NNS_G2dGetCellDataByIdx(gOv020_Quiz.tiles[0], 7), position, 3, -1);
 }
 
 int Ov020_AddSelectionFrame(int place, Sprites *s, SpriteEntry **out) {
     int position[2];
     position[0] = 0x3000;
     position[1] = (place * 0x28 + 0x1a) << 12;
-    return Ov020_AddCellSprites(s, out, func_0207e638(gOv020_Quiz.tiles[0], 9), position, -1, -1);
+    return Ov020_AddCellSprites(s, out, NNS_G2dGetCellDataByIdx(gOv020_Quiz.tiles[0], 9), position, -1, -1);
 }
 
 int Ov020_AddMoreArrow(Sprites *s, SpriteEntry **out) {
@@ -753,8 +753,8 @@ int Ov020_InitQuiz(void) {
     *(volatile u32 *)0x04001000 = *(volatile u32 *)0x04001000 & ~0x1f00;
     Fill32(0, q, sizeof(Quiz));
     func_0207deb0(&gOv020_Allocator, data_02104f1c.heap, 4);
-    func_0207f884(gOv020_ImageProxy);
-    func_0207f85c(gOv020_PaletteProxy);
+    NNS_G2dInitImageProxy(gOv020_ImageProxy);
+    NNS_G2dInitImagePaletteProxy(gOv020_PaletteProxy);
     func_0200592c();
     func_0208d1e4(0x1ff);
     func_02094504(0, (void *)0x06800000, 0xa4000);
@@ -922,8 +922,8 @@ int Ov020_LoadQuizGraphics(void) {
         if (j < count) {
             a = &q->animations[i];
             do {
-                func_0207fd60(a, func_0207e3bc(q->cells[i], (u16)j), q->tiles[i]);
-                func_0207fce0(a, 0x1000);
+                NNS_G2dInitCellAnimation(a, NNS_G2dGetAnimSequenceByIdx(q->cells[i], (u16)j), q->tiles[i]);
+                NNS_G2dSetCellAnimationSpeed(a, 0x1000);
                 a->visible = 1;
                 a++;
                 j++;
@@ -1298,7 +1298,7 @@ int func_ov020_021ac71c(void) {
             if (j < n) {
                 animation = &q->animations[k];
                 do {
-                    func_0207fd28(animation, 0x1000);
+                    NNS_G2dTickCellAnimation(animation, 0x1000);
                     j++;
                     animation++;
                 } while (j < n);
@@ -1444,9 +1444,9 @@ int Ov020_FinishQuiz(void) {
     }
     if (data_021040ac.count == 10) {
         Save *save = &data_02104f4c;
-        func_02009758(16);
+        PlayerTitle_Unlock(16);
         if (data_02104f4c.perfect < 0x7fff) save->perfect++;
-        if (save->perfect >= 10) func_02009758(17);
+        if (save->perfect >= 10) PlayerTitle_Unlock(17);
     }
     if (q->index != 0) {
         Task_Invoke(q->index);

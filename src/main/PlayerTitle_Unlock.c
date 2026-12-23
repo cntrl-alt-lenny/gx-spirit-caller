@@ -6,7 +6,7 @@ typedef struct {
 extern unsigned int data_021059b8[];
 extern State_02009758 data_02104f3c;
 
-void func_02009758(int n) {
+void PlayerTitle_Unlock(int n) {
     int idx = n / 32;
     int bit = n % 32;
 

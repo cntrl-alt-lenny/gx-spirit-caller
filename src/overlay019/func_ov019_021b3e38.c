@@ -6,7 +6,7 @@ typedef struct { u16 x, y, pad, h, w; } Params;
 extern void func_0201e7ec(void *p, int value);
 /* Original caller supplies a second argument omitted by the existing C thunk. */
 extern void func_0201e800(void *p, u16 value);
-extern int func_0207fd28(void *p, int unused1);
+extern int NNS_G2dTickCellAnimation(void *p, int unused1);
 extern void *func_0201e964(int, void *, int *, int, int, int, int, int, int, int, int, int);
 void func_ov019_021b3e38(Context *ctx, int index, int value, Params *p) {
     Object *obj;
@@ -19,6 +19,6 @@ void func_ov019_021b3e38(Context *ctx, int index, int value, Params *p) {
     func_0201e964(2, obj->data, pos, 0, 0, 0, p->w, p->h, 0, 0, 0, 0);
     if (value != -1) return;
     func_0201e7ec(obj, 1);
-    func_0207fd28(obj, 0x1000);
+    NNS_G2dTickCellAnimation(obj, 0x1000);
 }
 

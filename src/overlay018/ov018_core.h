@@ -1,6 +1,6 @@
 /* ov018_core.h — per-overlay vocabulary for the ov018 clean-C drain
  * (brief 336 wave 1, the fresh overlay opened after ov017 wave 2). ov018 is a
- * gauge/menu UI controller: a cell-run draw family (func_0207f934 / 0207ec28),
+ * gauge/menu UI controller: a cell-run draw family (NNS_G2dMakeCellToOams / 0207ec28),
  * D-pad + confirm handlers over an OAM shadow block, and a screen-fade
  * countdown. Picked over ov019 / ov003 for the richest CLONE FAMILIES — the
  * cell-config draw, the bind-base OAM-flag op, and the BG-config builder each
@@ -57,8 +57,8 @@ extern char data_ov018_021ad738[]; /* cell-archive id table [mode<<5 + n*4]  */
  *   021acda0  confirm-state tick — bind-base + OamCtl.b0 (==1) + state switch
  *   021accc8  fade countdown — _s32_div_f divmod + direct-MMIO + const-reuse
  *   021ab054  D-pad count handler — bind-base flag ops, const-reuse -1, op-order
- *   021aaa88  cell-run draw (func_0207f934) — RETURNS the drawn count
- *   021aace4  gauge cell draw (func_0207f934 sibling) — RETURNS the count
+ *   021aaa88  cell-run draw (NNS_G2dMakeCellToOams) — RETURNS the drawn count
+ *   021aace4  gauge cell draw (NNS_G2dMakeCellToOams sibling) — RETURNS the count
  *   021aaaf0  gauge-row dispatcher — OamCtl guard + ternary + switch; calls
  *             021aaa88 / 021aa9b8 / 021aaa3c
  *

@@ -21,7 +21,7 @@ extern void *func_02006c0c(void *,int,int);
 extern void Task_Invoke(void *);
 extern int func_02008888(void);
 extern void func_02009494(void *);
-extern void func_02009758(int);
+extern void PlayerTitle_Unlock(int);
 extern int func_0201d47c(Obj *);
 extern void func_0201e5b8(Obj *);
 extern char *func_0202c0c0(int id);
@@ -136,7 +136,7 @@ void func_ov004_021ce4a8(void) {
  func_02034888(3,&packet,2);
  if(self->unk44) {
   if(data_02104f4c.flags&0x800000)return;
-  func_02009758(43);
+  PlayerTitle_Unlock(43);
   data_02104f4c.flags|=0x800;
   data_02104f4c.flags|=0x800000;
   func_0208e2f4((u16 *)0x04001050,28,-16);

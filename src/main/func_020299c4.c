@@ -14,7 +14,7 @@ typedef struct {
     Q q;
 } Obj;
 
-extern void func_0207fd28(void *v, int x);
+extern void NNS_G2dTickCellAnimation(void *v, int x);
 extern int func_0201e7e4(void *v);
 extern void func_0201e800(void *v, int x);
 extern void func_0201e7ec(void *v, int x);
@@ -43,7 +43,7 @@ int func_020299c4(Obj *o) {
         if (a != 0) {
             continue;
         }
-        func_0207fd28(v, 0x1000);
+        NNS_G2dTickCellAnimation(v, 0x1000);
         if (func_0201e7e4(v) != 0) {
             continue;
         }

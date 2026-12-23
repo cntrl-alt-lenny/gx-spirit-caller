@@ -1,11 +1,11 @@
 /* data_ov010_021b8c14 (12 bytes, 4-aligned): single-character placeholder
- * template ("#") searched via func_020a6a28 (a strstr(a,b)-equivalent --
- * traced transitively from src/main/func_020a6a28.s: scans `a` byte by
+ * template ("#") searched via Strstr (a strstr(a,b)-equivalent --
+ * traced transitively from src/main/Strstr.s: scans `a` byte by
  * byte for NUL-terminated pattern `b`, returns a pointer to the match).
  * Only byte 0 (0x23 = '#') is load-bearing; everything after the
  * NUL terminator is unread padding.
  * Consumer: src/overlay010/func_ov010_021b4144.c:13
- * (Ov010_BindGlyphTemplate: `p = func_020a6a28(arg0, data_ov010_021b8c14);
+ * (Ov010_BindGlyphTemplate: `p = Strstr(arg0, data_ov010_021b8c14);
  * *p = <computed glyph byte>;`; relocs.txt from:0x021b4188 kind:load
  * to:0x021b8c14).
  * Same "one-char placeholder, found-then-stamped" idiom recurs in

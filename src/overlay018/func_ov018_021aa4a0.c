@@ -107,8 +107,8 @@ extern int func_020373cc(int,int,int,int);
 extern int func_020379f8(int);
 extern int func_02037b34(void);
 extern void func_0207deb0(Heap *heap,int a,int b);
-extern int func_0207e3bc(Archive *,u32);
-extern int func_0207e638(int *,unsigned);
+extern int NNS_G2dGetAnimSequenceByIdx(Archive *,u32);
+extern int NNS_G2dGetCellDataByIdx(int *,unsigned);
 extern void func_0207e8b8(Loader *self);
 extern int func_0207ec28(int glyph);
 extern void func_0207ec68(Cell *);
@@ -118,12 +118,12 @@ extern int func_0207f138(void *p,int a,int b,int c);
 extern void func_0207f420(void);
 extern void func_0207f510(int s, int b, int c, void *d);
 extern void func_0207f610(int s, int b, int c, void *d);
-extern void func_0207f85c(int *);
-extern void func_0207f884(int *);
-extern int func_0207f934(Sprite *out, u32 count, void *cell, void *matrix, int *offset, u16 index, int mode);
-extern void func_0207fce0(void *,int);
-extern void func_0207fd28(void *pal, int len);
-extern void func_0207fd60(int *,void *,int);
+extern void NNS_G2dInitImagePaletteProxy(int *);
+extern void NNS_G2dInitImageProxy(int *);
+extern int NNS_G2dMakeCellToOams(Sprite *out, u32 count, void *cell, void *matrix, int *offset, u16 index, int mode);
+extern void NNS_G2dSetCellAnimationSpeed(void *,int);
+extern void NNS_G2dTickCellAnimation(void *pal, int len);
+extern void NNS_G2dInitCellAnimation(int *,void *,int);
 extern void func_0208c884(int reg, int val);
 extern void func_0208c8cc(u32 a,u32 b,u32 c);
 extern void func_0208c940(void);
@@ -277,7 +277,7 @@ int func_ov018_021aaa88(Bank *bank, Sprite **a1, int a2, int a3, int a4) {
     int ret;
     pos[0] = a3 << 12;
     pos[1] = a4 << 12;
-    ret = func_0207f934(*a1, (unsigned short)r, (void *)a2, 0, pos, 0, 0);
+    ret = NNS_G2dMakeCellToOams(*a1, (unsigned short)r, (void *)a2, 0, pos, 0, 0);
     *a1 += ret;
     return ret;
 }
@@ -356,10 +356,10 @@ int func_ov018_021aace4(Bank *bank, Sprite **a1, int a2) {
     int pos[2];
     int r = func_0207ec28((int)bank);
     int ret;
-    func_0207fd28(data_ov018_021ad8a8.animation, 0x1000);
+    NNS_G2dTickCellAnimation(data_ov018_021ad8a8.animation, 0x1000);
     pos[0] = (a2 + 0x80) << 12;
     pos[1] = 0x60000;
-    ret = func_0207f934(*a1, (unsigned short)r, (void *)data_ov018_021ad8a8.animation[11], 0, pos, 0, 0);
+    ret = NNS_G2dMakeCellToOams(*a1, (unsigned short)r, (void *)data_ov018_021ad8a8.animation[11], 0, pos, 0, 0);
     *a1 += ret;
     return ret;
 }
@@ -508,8 +508,8 @@ int func_ov018_021ab1c4(void) {
     func_0202adf8((int)data_ov018_021ad8a8.text);
     data_ov018_021ad8a8.text[0] = getLanguage();
     func_02001a34(0xc);
-    func_0207f884(data_ov018_021ad884);
-    func_0207f85c(data_ov018_021ad870);
+    NNS_G2dInitImageProxy(data_ov018_021ad884);
+    NNS_G2dInitImagePaletteProxy(data_ov018_021ad870);
     *(volatile u16 *)0x04000304 |= 0x8000;
     func_02094504(0x200,(void *)0x07000000,0x400);
     func_02094504(0,(void *)0x05000000,0x400);
@@ -638,8 +638,8 @@ int func_ov018_021ab694(void) {
         if(base->time<=0) {
             func_ov018_021aa880(1,2,0,0);
             func_ov018_021aa920(1,(int *)&base->tiles,(int *)&base->cells,(int)&base->archive,(int)&base->layout);
-            func_0207fd60(base->animation,(void *)func_0207e3bc(base->archive,0),(int)base->layout);
-            func_0207fce0(base->animation,0x1000); base->animation[2]=1; base->flags.next=1;
+            NNS_G2dInitCellAnimation(base->animation,(void *)NNS_G2dGetAnimSequenceByIdx(base->archive,0),(int)base->layout);
+            NNS_G2dSetCellAnimationSpeed(base->animation,0x1000); base->animation[2]=1; base->flags.next=1;
         } break;
     case 5:
         if(base->time==base->duration) {func_02037208(0xc8,-1,0,1);showLayers(D1,0x10);}
@@ -673,14 +673,14 @@ int func_ov018_021ab694(void) {
         case 4:func_ov018_021aa5fc(3,1,0,0);base->offsets[1][0]=0x100;base->offsets[1][1]=0;break;
         case 3:func_ov018_021aa794(5,6,0);base->offsets[5][0]=0;base->offsets[5][1]=0;break;
         case 2:
-            func_0207f884(data_ov018_021ad884);func_0207f85c(data_ov018_021ad870);
+            NNS_G2dInitImageProxy(data_ov018_021ad884);NNS_G2dInitImagePaletteProxy(data_ov018_021ad870);
             func_ov018_021aa880(0,2,0,0);
             func_020944a4((void *)0x05000600,0x05000620,0x20);
             func_020944a4((void *)0x05000600,(int)base->palette,0x20);
         case 1:
             func_ov018_021aa978(&base->tiles,&base->cells);
             func_ov018_021aa920(0,(int *)&base->tiles,(int *)&base->cells,(int)&base->archive,(int)&base->layout);
-            for(i=0;i<4;i++) base->entries[i/2][i%2]=func_0207e638(base->layout,(u16)i);
+            for(i=0;i<4;i++) base->entries[i/2][i%2]=NNS_G2dGetCellDataByIdx(base->layout,(u16)i);
             break;
         }
         if(base->time<=0) base->flags.next=1; break;
@@ -699,11 +699,11 @@ int func_ov018_021ab694(void) {
         if(base->time==base->duration) {
             func_ov018_021aa794(5,6,0);func_ov018_021aa5fc(4,0,0,0);
             base->offsets[0][0]=0;base->offsets[0][1]=0;base->offsets[4][0]=0;base->offsets[4][1]=0;base->offsets[5][0]=0;base->offsets[5][1]=0;
-            func_0207f884(data_ov018_021ad884);func_0207f85c(data_ov018_021ad870);
+            NNS_G2dInitImageProxy(data_ov018_021ad884);NNS_G2dInitImagePaletteProxy(data_ov018_021ad870);
             func_ov018_021aa880(0,2,0,0);func_020944a4((void *)0x05000600,0x05000620,0x20);func_020944a4((void *)0x05000600,(int)base->palette,0x20);
             func_ov018_021aa978(&base->tiles,&base->cells);
             func_ov018_021aa920(0,(int *)&base->tiles,(int *)&base->cells,(int)&base->archive,(int)&base->layout);
-            for(i=0;i<4;i++) base->entries[i/2][i%2]=func_0207e638(base->layout,(u16)i);
+            for(i=0;i<4;i++) base->entries[i/2][i%2]=NNS_G2dGetCellDataByIdx(base->layout,(u16)i);
             *D0=(*D0 & ~0x1f00)|0x900;*D1=(*D1 & ~0x1f00)|0x1a00;
         }
         base->time-=0x1000;count[1]+=func_ov018_021aaaf0(&base->banks[1],ptr+1);count[1]+=func_ov018_021aabd8(&base->banks[1],ptr+1);

@@ -35,7 +35,7 @@ extern char gOv020_BgFiles[];   /* file-path / archive handle table     */
  *   func_02006e1c(handle)                      free/close a handle
  *   func_0201d47c(&bgcfg) / func_0201e5b8(&bgcfg)   read / commit BG config
  *   func_02006110(&x, &y)                      read the touch/cursor point
- *   func_0207e638(set, kind) -> spr            acquire an OBJ display item
+ *   NNS_G2dGetCellDataByIdx(set, kind) -> spr            acquire an OBJ display item
  *   Ov020_AddCellSprites(a1, a2, spr, *pair, z0, z1)   OBJ position dispatch
  */
 
@@ -67,7 +67,7 @@ extern char gOv020_BgFiles[];   /* file-path / archive handle table     */
  *    value uses a different temp. Brief 330 tried 3 levers (handle-temp,
  *    field-temp, param-reuse-in-place) — ALL 59%, identical codegen. Genuine
  *    scheduling reorder. (021ab8f8/964/aba54/abac0/abb2c [params: add-const,
- *    pair[0], func_0207e638 kind, z0]; 021abb94 [struct-read variant])
+ *    pair[0], NNS_G2dGetCellDataByIdx kind, z0]; 021abb94 [struct-read variant])
  *  - script-step dispatcher 021ada1c: gotcha-20 block layout (predicated
  *    return-1 vs forward-branch) + post-call field-address pooling on the
  *    +0xb6c re-read.

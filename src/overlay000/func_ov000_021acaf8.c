@@ -1,7 +1,7 @@
 extern int func_0201e7e4(void *p);
 extern void func_0201e7ec(void *p, int value);
 extern void func_0201e800(void *p, int unused1);
-extern int func_0207fd28(void *p, int unused1);
+extern int NNS_G2dTickCellAnimation(void *p, int unused1);
 extern short data_020bef80[][2];
 struct State {
     char pad0[8];
@@ -39,7 +39,7 @@ void func_ov000_021acaf8(struct State *s) {
                 func_0201e800(*p, 0);
                 func_0201e7ec(*p, 1);
             } else {
-                func_0207fd28(*p, 0x1000);
+                NNS_G2dTickCellAnimation(*p, 0x1000);
             }
         } else {
             func_0201e800(*p, 0);

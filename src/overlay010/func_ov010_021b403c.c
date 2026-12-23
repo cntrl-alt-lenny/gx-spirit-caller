@@ -108,8 +108,8 @@ int func_ov010_021b4090(int index, int key) {
 
 /* The name of one of the three text files, with the language's letter in it. */
 void func_ov010_021b4144(char *name, int file) {
-    func_020a6afc(name, data_ov010_021b8bb4[file]);
-    *func_020a6a28(name, data_ov010_021b8c14) = data_ov010_021b8900[data_02104f4c.language];
+    Strcpy(name, data_ov010_021b8bb4[file]);
+    *Strstr(name, data_ov010_021b8c14) = data_ov010_021b8900[data_02104f4c.language];
 }
 
 /* The size of a title (kind 0) or of a text. */
@@ -634,7 +634,7 @@ int func_ov010_021b534c(void) {
     Fill32(0, s->titles, titlesSize);
     s->labels = Task_PostLocked(labelsSize, 4, 0);
     Fill32(0, s->labels, labelsSize);
-    for (i = 0; i < 40; i++) func_020a6afc(s->titles + data_ov010_021b91c0[i], func_0202c0c0(i + 0x28a));
+    for (i = 0; i < 40; i++) Strcpy(s->titles + data_ov010_021b91c0[i], func_0202c0c0(i + 0x28a));
     for (i = 0; i <= last; i++) func_ov010_021b421c(0, (Record *)(s->labels + s->labelOffset[i]), i);
     func_ov005_021ab3e8(s->list, s->layout, &area, 0, 15, func_ov010_021b476c);
     s->list->columns = 4;
@@ -661,13 +661,13 @@ int func_ov010_021b5898(void) {
     for (i = 0; i < 3; i++) {
         switch (i) {
         case 2:
-            func_0207fd60(&s->icon, func_0207e3bc(s->cells, frameCells[data_02104f4c.language][i]), s->tiles);
-            func_0207fce0(&s->icon, 0x1000);
+            NNS_G2dInitCellAnimation(&s->icon, NNS_G2dGetAnimSequenceByIdx(s->cells, frameCells[data_02104f4c.language][i]), s->tiles);
+            NNS_G2dSetCellAnimationSpeed(&s->icon, 0x1000);
             s->icon.visible = 1;
             s->frames[i] = s->icon.frame;
             break;
         default:
-            s->frames[i] = func_0207e638(s->tiles, frameCells[data_02104f4c.language][i]);
+            s->frames[i] = NNS_G2dGetCellDataByIdx(s->tiles, frameCells[data_02104f4c.language][i]);
             break;
         }
     }
@@ -939,7 +939,7 @@ int func_ov010_021b5d88(void) {
             }
         }
     }
-    func_0207fd28(&s->icon, 0x1000);
+    NNS_G2dTickCellAnimation(&s->icon, 0x1000);
     s->frames[2] = s->icon.frame;
     s->mode = mode;
     return leave;

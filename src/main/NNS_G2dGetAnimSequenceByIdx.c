@@ -1,4 +1,4 @@
-/* func_0207e3bc: bound-checked indexed load — if `idx < p->h_0` then
+/* NNS_G2dGetAnimSequenceByIdx: bound-checked indexed load — if `idx < p->h_0` then
  * return `*(int *)(p->p_4 + idx*16)`; else return 0.
  *
  *     ldrh  r2, [r0, #0x0]
@@ -18,7 +18,7 @@ typedef struct {
     char           *p_4;
 } state_arr_t;
 
-int func_0207e3bc(state_arr_t *p, unsigned int idx) {
+int NNS_G2dGetAnimSequenceByIdx(state_arr_t *p, unsigned int idx) {
     if (p->h_0 > idx) {
         return (int)(p->p_4 + idx * 16);
     }

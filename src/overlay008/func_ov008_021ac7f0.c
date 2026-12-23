@@ -13,7 +13,7 @@ extern void func_ov008_021ac658(int x,int y,int value);
 extern void func_ov008_021ac718(int x,int y,int value,int variant);
 extern unsigned int func_ov008_021aa4a0(unsigned int x);
 /* This caller supplies an additional scale argument beyond the C definition. */
-extern int func_0207fd28(void *p, ...);
+extern int NNS_G2dTickCellAnimation(void *p, ...);
 void func_ov008_021ac7f0(void) {
     int x, i, step, n;
     Packed p;
@@ -56,7 +56,7 @@ void func_ov008_021ac7f0(void) {
         if (idx != 0) idx--;
 
 
-        for (i=0;i<2;i++) func_0207fd28(((void **)data_ov008_021b2780)[idx*2+i+0x171], 0x1000);
+        for (i=0;i<2;i++) NNS_G2dTickCellAnimation(((void **)data_ov008_021b2780)[idx*2+i+0x171], 0x1000);
     }
 }
 

@@ -13,7 +13,7 @@ extern void func_02005374(void *, char *, int, int, int, int);
 extern int func_0201d4b4(int);
 extern int func_0201d530(int);
 extern void func_02094504(int, int, int);
-extern char *func_020a6afc(char *, const char *);
+extern char *Strcpy(char *, const char *);
 extern void func_ov000_021ab4bc(int, int);
 extern int func_ov000_021add24(char *, int, int);
 extern char *func_ov000_021adf18(char *, int, char *);
@@ -56,7 +56,7 @@ void func_ov000_021adfc4(char *text, char *lines) {
     if (lines) {
         next = offset + 0x800;
         destAddr = next + func_0201d530(2);
-        func_020a6afc(m+0x9c, lines);
+        Strcpy(m+0x9c, lines);
         i = 0;
         if (i < ((Flags *)(m+0x26c))->value+2) {
             tile = next>>5;

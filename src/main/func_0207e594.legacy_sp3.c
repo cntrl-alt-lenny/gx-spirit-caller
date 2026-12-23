@@ -15,7 +15,7 @@ typedef struct {
     int f4;
 } Item;
 extern int func_0207e6bc(Hdr *h);
-extern Item *func_0207e638(Hdr *h, unsigned int i);
+extern Item *NNS_G2dGetCellDataByIdx(Hdr *h, unsigned int i);
 extern void func_0207e6ac(int p);
 
 void func_0207e594(Hdr *h) {
@@ -25,7 +25,7 @@ void func_0207e594(Hdr *h) {
     h->f4 = h->f4 + (int)h;
     base = func_0207e6bc(h);
     for (i = 0; i < h->count; i++) {
-        Item *it = func_0207e638(h, i);
+        Item *it = NNS_G2dGetCellDataByIdx(h, i);
         it->f4 = it->f4 + base;
     }
     if (h->fc != 0) {

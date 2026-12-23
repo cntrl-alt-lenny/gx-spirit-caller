@@ -2,7 +2,7 @@ extern int Strlen(void);
 extern int func_0202b100(int a0);
 extern char *func_0202c208(int id);
 extern char *func_0202c228(int id);
-extern char *func_020a6afc(char *dst, const char *src);
+extern char *Strcpy(char *dst, const char *src);
 extern char data_02104f4c[];
 
 int Ov020_ExpandNameCodes(void *arg0, signed char *arg1) {
@@ -36,7 +36,7 @@ int Ov020_ExpandNameCodes(void *arg0, signed char *arg1) {
                     func_0202b100(b + a);
                     n = Strlen();
                     if (out != 0) {
-                        func_020a6afc(out, (char *)func_0202b100(b + a));
+                        Strcpy(out, (char *)func_0202b100(b + a));
                         out += n;
                     }
                     total += n;
@@ -48,7 +48,7 @@ int Ov020_ExpandNameCodes(void *arg0, signed char *arg1) {
                     func_0202c228(b + a);
                     n = Strlen();
                     if (out != 0) {
-                        func_020a6afc(out, func_0202c228(b + a));
+                        Strcpy(out, func_0202c228(b + a));
                         out += n;
                     }
                     total += n;
@@ -60,7 +60,7 @@ int Ov020_ExpandNameCodes(void *arg0, signed char *arg1) {
                     func_0202c208(b + a);
                     n = Strlen();
                     if (out != 0) {
-                        func_020a6afc(out, func_0202c208(b + a));
+                        Strcpy(out, func_0202c208(b + a));
                         out += n;
                     }
                     total += n;

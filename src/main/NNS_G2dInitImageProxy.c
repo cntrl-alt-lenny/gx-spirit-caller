@@ -1,4 +1,4 @@
-/* func_0207f884: fill 3 ints starting at `*r0` with -1 each.
+/* NNS_G2dInitImageProxy: fill 3 ints starting at `*r0` with -1 each.
  *
  *     mov r2, #0x0
  *     mvn r1, #0x0           ; r1 = -1
@@ -13,7 +13,7 @@
  * the pointer — register-indexed store with shift.
  */
 
-void func_0207f884(int *p) {
+void NNS_G2dInitImageProxy(int *p) {
     int i;
     for (i = 0; i < 3; i++) {
         p[i] = -1;

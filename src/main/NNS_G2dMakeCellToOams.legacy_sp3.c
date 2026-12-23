@@ -55,7 +55,7 @@ static inline void setEffect(Oam *p, u32 e, u16 idx) {
 static inline void copyOam(Oam *d, const Entry *s) {
     d->h[0]=s->h[0]; d->h[1]=s->h[1]; d->h[2]=s->h[2];
 }
-u32 func_0207f934(Oam *out, u32 count, const Cell *cell, const Mtx *m, const Vec *offset, u16 idx, int dbl) {
+u32 NNS_G2dMakeCellToOams(Oam *out, u32 count, const Cell *cell, const Mtx *m, const Vec *offset, u16 idx, int dbl) {
     u16 i;
     if(count>=cell->count) count=cell->count;
     for(i=0;i<count;i++) {
