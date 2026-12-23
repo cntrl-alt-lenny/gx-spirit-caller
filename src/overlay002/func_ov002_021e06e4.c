@@ -22,7 +22,7 @@ extern int func_ov002_021d5c50(int a,int b,int c,int d);
 extern void func_ov002_021df680(int a,int b);
 extern void func_ov002_021df6d4(int a,int b);
 extern int func_ov002_021df708(int a,int b);
-extern void func_ov002_021e276c(void *self,int a,int b,int c);
+extern void func_ov002_021e276c(int player,int a,int b,int c);
 extern int func_ov002_021e278c(int a,int b);
 /* Original leaves the unused argument of these two helpers unset. */
 extern void func_ov002_021e2b3c();
@@ -33,8 +33,7 @@ extern int func_ov002_021fbf30(int a);
 extern void func_ov002_02244fe4(int a,u32 b);
 extern void func_ov002_022538bc(int a,int b,int c);
 #define INDEX(p) ((p)->low + ((p)->high << 1))
-int func_ov002_021e06e4(void *self, int count, int reason) {
-    int player = (int)self;
+int func_ov002_021e06e4(int player, int count, int reason) {
     int a,b,special,any,overflow;
     unsigned long offset;
     u32 other;
@@ -81,13 +80,13 @@ int func_ov002_021e06e4(void *self, int count, int reason) {
                 func_ov002_021df708(player,id);
                 func_ov002_021e278c(player,INDEX(p));
                 if(a && func_0202e234(id) && func_0202b8f0(id)>=0x5dc)
-                    func_ov002_021e276c(self,0x123b,2,(u16)INDEX(p));
+                    func_ov002_021e276c(player,0x123b,2,(u16)INDEX(p));
                 if(b && func_0202e234(id) && func_0202b950(id)<=0x5dc) {
                     if(!func_ov002_021b3fd8(player,11,0x12a1,INDEX(p)))
-                        func_ov002_021e276c(self,0x188c,2,(u16)INDEX(p));
+                        func_ov002_021e276c(player,0x188c,2,(u16)INDEX(p));
                 }
                 if(special && func_0202b878(id)==0x16)
-                    func_ov002_021e276c(self,0x1209,2,(u16)INDEX(p));
+                    func_ov002_021e276c(player,0x1209,2,(u16)INDEX(p));
             }
             switch(p->id) {
             case 0x12a1:

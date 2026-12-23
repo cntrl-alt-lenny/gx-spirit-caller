@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
 extern int func_ov002_021c325c(int b0);
-extern int func_ov002_021c84e0(int notb0, int idx);
+extern int func_ov002_021c84e0(int player, int slot);
 
 struct Self02287d94 { unsigned short f0; unsigned short b0 : 1; };
 

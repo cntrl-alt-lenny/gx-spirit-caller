@@ -11,13 +11,12 @@ extern int func_ov002_021bbf50(int arg0);
 extern int func_ov002_021bcb10(int self, int id, int check);
 extern int func_ov002_021bcf00(int a);
 extern int func_ov002_021bbd14(int self, int arg2);
-extern int func_ov002_02281994(void *arg0, int arg1);
+extern int func_ov002_02281994(int player, int id);
 extern int func_ov002_021bcd80(int self, int excludeKey);
-extern int func_ov002_022536e8(void *self, int arg1, int arg2);
+extern int func_ov002_022536e8(int player, int arg1, int arg2);
 extern int func_ov002_02271a78(int arg0, int arg1, int arg2);
-int func_ov002_02298f78(void *self) {
+int func_ov002_02298f78(int player) {
     int offset;
-    int player = (int)self;
     unsigned int i;
     int id, accept;
 
@@ -50,8 +49,8 @@ int func_ov002_02298f78(void *self) {
                 case 0x1905: accept = func_ov002_021bbd14(player, id) == 0; break;
                 case 0x19bc:
                     if (func_ov002_021bbd14(player, 0x1870) != 0 ||
-                        (func_ov002_02281994(self, 0x18f6) != 0 &&
-                        (func_ov002_02281994(self, 0x12e5) != 0 || func_ov002_02281994(self, 0x18fe) != 0))) accept = 1;
+                        (func_ov002_02281994(player, 0x18f6) != 0 &&
+                        (func_ov002_02281994(player, 0x12e5) != 0 || func_ov002_02281994(player, 0x18fe) != 0))) accept = 1;
                     else accept = 0;
                     break;
                 case 0x1870:
@@ -59,7 +58,7 @@ int func_ov002_02298f78(void *self) {
                     else accept = 0;
                     break;
                 case 0x185d:
-                    if (func_ov002_021bcd80(player, -1) != 0 && func_ov002_022536e8(self, id, 0) != 0) accept = 1;
+                    if (func_ov002_021bcd80(player, -1) != 0 && func_ov002_022536e8(player, id, 0) != 0) accept = 1;
                     else accept = 0;
                     break;
                 }

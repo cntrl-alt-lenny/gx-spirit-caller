@@ -11,7 +11,7 @@ extern Table data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int func_0202e310(int unused0);
 extern int func_ov002_021b359c(int self, int arg1);
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 int func_ov002_02205080(Obj *self, Obj *other) {
     int side, slot;
     char *entry;

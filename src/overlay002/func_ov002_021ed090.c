@@ -1,7 +1,8 @@
 typedef struct {
+    unsigned short id;
     unsigned short flag : 1;
     unsigned short rest : 15;
-} Hdr;
+} Self;
 
 typedef struct {
     unsigned int id : 13;
@@ -19,10 +20,10 @@ extern Player data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1a2[];
 
-int func_ov002_021ed090(void *a0, int a1, int a2) {
+int func_ov002_021ed090(Self *self, int a1, int a2) {
     unsigned int cnt = data_ov002_022cf16c[a1 & 1].slots[a2].id;
 
-    if (a1 != 1 - ((Hdr *)((char *)a0 + 2))->flag) {
+    if (a1 != 1 - self->flag) {
         return 0;
     }
     if (a2 >= 5) {

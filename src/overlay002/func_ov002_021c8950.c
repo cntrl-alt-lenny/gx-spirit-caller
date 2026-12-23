@@ -15,8 +15,7 @@ extern int func_ov002_021c1d4c(int self, int idx);
 extern int func_ov002_021b3618(int player, int idx);
 extern int func_ov002_021baca8(int a0,int a1,int a2);
 extern int func_ov002_021b3fd8(int arg0,int arg1,int arg2,int arg3);
-/* The original sets only r0 and r1 for this four-parameter thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_021c8950(int player,int slot,int exclude) {
  int i,side;
  int max,result;

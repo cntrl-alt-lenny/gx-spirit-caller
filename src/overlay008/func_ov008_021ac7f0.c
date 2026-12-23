@@ -6,7 +6,6 @@ extern char data_ov008_021b2c80[];
 typedef struct { int pad; unsigned short index:8; unsigned short rest:8; } Selection;
 extern Selection data_ov008_021b2dc0;
 extern char data_ov008_021b2780[];
-extern int func_020b3870(int, int);
 extern int func_02005dac(int, int);
 extern void func_020944a4(int unused0, int unused1, int unused2);
 extern void func_ov008_021ac5d0(int x,int y,int mode);
@@ -20,7 +19,7 @@ void func_ov008_021ac7f0(void) {
     Packed p;
     n = *(unsigned short *)(data_ov008_021b2c80 + 0x5a);
     if ((unsigned int)n > 6) n = 6;
-    x = func_020b3870(240,n * 2);
+    x = 240 / (n * 2);
     i=0;
     if (n > 0) {
     step = x * 2;

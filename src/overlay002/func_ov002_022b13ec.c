@@ -2,7 +2,6 @@ extern int data_ov002_022d016c[];
 extern short data_ov002_022ca59c[];
 extern short data_ov002_022ca59e[];
 extern int func_ov002_022b0484(int);
-extern int func_020b3870(int, int);
 
 int func_ov002_022b13ec(int arg)
 {
@@ -22,7 +21,7 @@ int func_ov002_022b13ec(int arg)
     value = func_ov002_022b0484(arg);
     if (value >= data_ov002_022ca59c[arg * 2]) {
         factor = data_ov002_022ca59e[arg * 2];
-        factor = factor > 0 ? value * factor : func_020b3870(value, -factor);
+        factor = factor > 0 ? value * factor : value / -factor;
         return factor;
     }
     return 0;

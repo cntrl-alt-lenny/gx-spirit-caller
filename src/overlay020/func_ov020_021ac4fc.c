@@ -8,7 +8,6 @@ extern void func_0207ed94(State *s);
 extern int func_0207f05c(State *s, void *p, u16 n);
 extern int func_ov020_021ab81c(int a0, int *a1);
 extern void func_0208c940(void);
-extern int func_020b3870(int numerator, int denominator);
 extern void func_0208c884(unsigned short *a0, int a1);
 extern int func_020373cc(int a, int b, int c, int d);
 int func_ov020_021ac4fc(void) {
@@ -48,7 +47,7 @@ int func_ov020_021ac4fc(void) {
     *(volatile u32 *)0x04001000 |= 0x10000;
     *(int *)(base + 0x87c) -= 0x1000;
     if (*(int *)(base + 0x87c) < 0) *(int *)(base + 0x87c) = 0;
-    value = func_020b3870(-(*(int *)(base + 0x87c) << 4), *(int *)(base + 0x878));
+    value = -(*(int *)(base + 0x87c) << 4) / *(int *)(base + 0x878);
     func_0208c884((u16 *)0x0400006c, value);
     func_0208c884((u16 *)0x0400106c, value);
     if (*(int *)(base + 0x87c) == 0) {

@@ -35,8 +35,6 @@ extern int func_0201d47c(Obj *o);
 extern void *func_02006c0c(void *name, int heap, int mode);
 extern int func_0201e5b8(Obj *p);
 extern void Task_Invoke(void *p);
-/* Signed divmod runtime: quotient in the low word, remainder in the high word. */
-extern long long func_020b3870(int, int);
 
 static inline int getMainPlanes(void) { return (*(volatile u32 *)0x04000000 & 0x1f00) >> 8; }
 static inline void setMainPlanes(int planes) { *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | (planes << 8); }
@@ -45,7 +43,7 @@ static inline void setSubPlanes(int planes) { *(volatile u32 *)0x04001000 = (*(v
 
 #define SOUND() func_02037208(0x38, -1, 0, 1)
 static inline void drawCard(Input *p, char *table, int index, int row) {
-    char *card = table + (int)(func_020b3870(index, p->count) >> 32) * 0x54;
+    char *card = table + index % p->count * 0x54;
     int slot = row % 8;
     func_ov016_021b7504(p, card, slot, data_ov016_021baca4, data_ov016_021bac8c);
 }

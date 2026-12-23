@@ -6,7 +6,7 @@ typedef struct {
     unsigned short list1[15];
     unsigned short list2[1];
 } Entries;
-extern unsigned short func_0202b9b0(unsigned short key);
+extern int func_0202b9b0(int id);
 extern Entries data_02105a68;
 
 int func_ov004_021d7854(void) {

@@ -28,7 +28,7 @@ struct F02208560_Self {
     struct F02208560_F2 f2;
 };
 
-extern int func_ov002_021bb90c(unsigned int bit, unsigned short f0);
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_022577dc(struct F02208560_Self *self);
 
 int func_ov002_02208560(struct F02208560_Self *self) {

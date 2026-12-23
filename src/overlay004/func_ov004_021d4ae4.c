@@ -1,10 +1,5 @@
-typedef struct {
-    char pad0[0x30];
-    int state;
-    int pad34;
-    int armed;
-    int timer;
-} Rec;
+#include "game/ov004_core.h"
+
 typedef struct {
     char pad0[0xeb4];
     unsigned int flags;
@@ -16,10 +11,10 @@ extern int func_ov004_021d8798(void *p, int value, int flags);
 extern int func_ov004_021d3d2c(void *rec, int flags);
 extern void func_ov004_021d8cd0(void *rec);
 
-static inline int take_flag(Rec *p) {
+static inline int take_flag(Ov004State *p) {
     int result;
-    if (p->armed != 0) {
-        p->armed = 0;
+    if (p->entered != 0) {
+        p->entered = 0;
         result = 1;
     } else result = 0;
     return result;
@@ -33,15 +28,15 @@ static inline int test_100(void) {
     return 0;
 }
 
-static inline void arm(Rec *p) {
-    p->armed = 1;
-    p->timer = 0;
+static inline void arm(Ov004State *p) {
+    p->entered = 1;
+    p->step = 0;
 }
 static inline void flush(void) {
     func_ov004_021d8cd0(data_ov004_022915e8);
 }
 
-void func_ov004_021d4ae4(Rec *p) {
+void func_ov004_021d4ae4(Ov004State *p) {
     if (take_flag(p)) {
         func_ov004_021d8798(data_ov004_022915e8, func_0202c0c0(0x66a), 0);
     }

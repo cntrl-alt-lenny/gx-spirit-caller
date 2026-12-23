@@ -14,7 +14,7 @@ extern int func_ov002_02212b58(void *self, int arg);
 extern void func_ov002_021af9d0(int player, int phase, int card, int arg);
 extern int func_ov002_021ae514(int self, int a, int b, int c, int d, u32 flags);
 extern void func_ov002_021d479c(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
-extern int func_ov002_0226b0d0(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b0d0(int arg0, int arg1, int arg2);
 int func_ov002_02228890(struct Self *self, int arg) {
     switch (self->mode) {
     case 1:

@@ -9,7 +9,6 @@ extern int func_ov002_021bd6c8(int);
 extern int func_ov002_021b3ecc(int, int, int);
 extern int func_ov002_021bbf50(int);
 extern int func_ov002_021b4054(int, int, int, int);
-/* The original consumes r0 here; the existing void definition omits that return. */
 extern int func_ov002_021b314c(int, int, int);
 extern int func_ov002_021b3e28(int, int, int);
 extern int func_ov002_021b4120(int, int, int);

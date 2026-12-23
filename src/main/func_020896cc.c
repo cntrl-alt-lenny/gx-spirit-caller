@@ -16,14 +16,14 @@ typedef struct {
 } Manager;
 extern Manager *data_021a5800;
 extern int func_020894e0(Manager *self, int a, int b);
-extern int func_0209815c(int a2, int name);
+extern int func_0209815c(Pair *out, const char *name);
 extern int func_02098088(Self *self, Pair p);
 extern void func_02098388(Obj_t *obj);
-void func_020896cc(Manager *self, int name, int a, int b) {
+void func_020896cc(Manager *self, const char *name, int a, int b) {
     self->field8c = 0;
     self->field84 = 0;
     self->field88 = 0;
-    if (func_0209815c((int)&self->pair, name) == 0) return;
+    if (func_0209815c(&self->pair, name) == 0) return;
     func_02098388((Obj_t *)self->io);
     if (func_02098088((Self *)self->io, self->pair) == 0) return;
     self->state = 1;

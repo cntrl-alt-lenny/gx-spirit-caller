@@ -15,6 +15,11 @@ hand-edit or `batch_sha1.py`, confirm via gate) once `c_path` is already
 the delinks.txt TU's active entry. `text_size` is read from that now-active
 entry directly (not the old `.s` header, which no longer exists post-flip).
 
+The tier is the one the file name selects (`.legacy.c`, `.legacy_sp3.c`,
+`.thumb.c`, or `default` for a plain `.c`), because that suffix is what picks
+the compiler. `--tier` is only a cross-check: a value that contradicts the
+file name is refused.
+
 A file that holds several functions gets one row per function: symbols.txt
 says where each one starts inside the entry's `.text`, the same split
 `validate_attempts.py` checks the sizes against.
@@ -34,7 +39,14 @@ from pathlib import Path
 from batch_sha1 import ROOT, _is_already_applied
 from park_one import _ATTEMPTS_REL, _ledger_identity, _record_attempt, _validate_ledger
 from parsers import parse_delinks_file
+from routing_suffixes import split_routing_suffix
 from validate_attempts import _function_starts
+
+
+def _tier_from_path(c_rel: str) -> str:
+    """The compiler tier the file name routes to, as the ledger spells it."""
+    _stem, suffix = split_routing_suffix(c_rel.removesuffix(".c"))
+    return suffix.removeprefix(".") or "default"
 
 
 def _text_size_active(delinks_path: Path, c_rel: str) -> str:
@@ -85,12 +97,20 @@ def record_shipped(
     c_rel: str,
     region: str,
     *,
-    tier: str = "default",
+    tier: str | None = None,
     shape: str = "unknown",
     match_pct: str = "100",
     brief: str = "unknown",
     attempts: int | str = "",
 ) -> int:
+    routed_tier = _tier_from_path(c_rel)
+    if tier is not None and tier != routed_tier:
+        print(
+            f"ERROR: --tier {tier} contradicts {c_rel}, whose name selects "
+            f"the {routed_tier} tier.",
+            file=sys.stderr,
+        )
+        return 1
     delinks_path = _is_already_applied(c_rel, region)
     if delinks_path is None:
         print(
@@ -115,7 +135,7 @@ def record_shipped(
         c_rel,
         text_size=_text_size_active(delinks_path, c_rel),
         functions=_functions_active(delinks_path, c_rel),
-        tier=tier,
+        tier=routed_tier,
         shape=shape,
         match_pct=match_pct,
         park_class="n/a",
@@ -130,7 +150,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("c_path", help="Path to the shipped .c file (relative to repo root, or absolute)")
     parser.add_argument("--region", default="eur", choices=("eur", "usa", "jpn"))
-    parser.add_argument("--tier", default="default")
+    parser.add_argument(
+        "--tier", default=None,
+        help="Optional cross-check; the file suffix decides the tier",
+    )
     parser.add_argument("--shape", default="unknown")
     parser.add_argument("--match-pct", default="100")
     parser.add_argument("--brief", default="unknown")

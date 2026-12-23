@@ -1,4 +1,5 @@
-void func_02078f08(char *dst, unsigned short *src, int n)
+/* Every caller also passes the buffer capacity; it is not used here. */
+void func_02078f08(unsigned char *dst, unsigned short *src, int n, int capacity)
 {
     dst += n - 1;
     for (; n > 1; n -= 2) {

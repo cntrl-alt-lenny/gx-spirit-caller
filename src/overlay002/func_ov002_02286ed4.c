@@ -4,14 +4,14 @@ extern struct Player data_ov002_022cf16c[];
 extern int func_ov002_022576d8(int arg0);
 extern int func_ov002_0228c864(int arg0, unsigned int mask, int (*callback)(int, int));
 extern int func_ov002_021c848c(int a, int b);
-extern void func_ov002_0228db8c(void *p);
+extern int func_ov002_0228db8c(int player, int idx);
 
 int func_ov002_02286ed4(struct Self *self) {
     int mask;
     int result;
     self->b15 = 1;
     mask = func_ov002_022576d8((int)self);
-    result = func_ov002_0228c864(1 - self->b0, mask, (void *)func_ov002_0228db8c);
+    result = func_ov002_0228c864(1 - self->b0, mask, func_ov002_0228db8c);
     self->b15 = 0;
     if (result >= 0) {
         int value = func_ov002_021c848c(1 - self->b0, result);

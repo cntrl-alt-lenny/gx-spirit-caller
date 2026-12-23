@@ -10,7 +10,6 @@ struct F022afb8c_Self {
     int f44;
 };
 
-extern int func_020b3870(int a, int b);
 
 void func_ov002_022afb8c(struct F022afb8c_Self *self, int n) {
     int span;
@@ -28,5 +27,5 @@ void func_ov002_022afb8c(struct F022afb8c_Self *self, int n) {
     }
     self->f18 = n;
     base = self->f40;
-    self->f3c = base + func_020b3870(n * (self->f44 - base) + (self->f34 - self->f30) / 2, self->f34 - self->f30);
+    self->f3c = base + (n * (self->f44 - base) + (self->f34 - self->f30) / 2) / (self->f34 - self->f30);
 }

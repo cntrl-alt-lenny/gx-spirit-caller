@@ -1,11 +1,20 @@
 extern void func_02093b00(unsigned int *buf);
-extern void func_02044c60(int *buf);
-extern void func_020536d0(void *self, int a, int b);
+typedef struct {
+    unsigned long long a;
+    unsigned long long b;
+    int useFirst;
+} Ids;
+typedef struct {
+    int flags;
+    int idLow;
+} Node;
+extern void func_02044c60(Ids *ids);
+extern void func_020536d0(Node *node, unsigned long long id);
 extern void func_020536c8(void *self, int hi);
 extern void func_02053600(void *self, int flag);
 
 void func_02053230(void *self) {
-    int buf2[5];
+    Ids ids;
     unsigned int buf[8];
     unsigned int i;
     unsigned long long seed;
@@ -17,11 +26,11 @@ void func_02053230(void *self) {
     }
     seed = buf[7];
 
-    func_02044c60(buf2);
-    if (buf2[4] != 0) {
-        func_020536d0(self, buf2[0], buf2[1]);
+    func_02044c60(&ids);
+    if (ids.useFirst != 0) {
+        func_020536d0(self, ids.a);
     } else {
-        func_020536d0(self, buf2[2], buf2[3]);
+        func_020536d0(self, ids.b);
     }
 
     result = seed * 0x5d588b656c078965ULL + 0x269ec3ULL;

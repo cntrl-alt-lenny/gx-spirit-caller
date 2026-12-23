@@ -10,10 +10,10 @@ typedef struct {
     short elapsed;
 } FadeState;
 FadeState data_02186a58 = {0};
-extern float func_020b319c(int x);
-extern float func_020b2d2c(float a, float b);
-extern float func_020b31e4(float a, float b);
-extern int func_020b3168(float x);
+extern float _fflt(int x);
+extern float _fdiv(float a, float b);
+extern float _fmul(float a, float b);
+extern int _ffix(float x);
 extern void func_0208e2f4(volatile u16 *ptr, fx32 a, fx32 brightness);
 void func_0200ac60(void) {
     FadeState *p = &data_02186a58;
@@ -27,9 +27,9 @@ void func_0200ac60(void) {
         p->active = 0;
         p->value = p->end;
     } else {
-        ratio = func_020b2d2c(func_020b319c(p->elapsed), func_020b319c(duration));
+        ratio = _fdiv(_fflt(p->elapsed), _fflt(duration));
         start = p->start;
-        p->value = start + func_020b3168(func_020b31e4(ratio, func_020b319c(p->end - start)));
+        p->value = start + _ffix(_fmul(ratio, _fflt(p->end - start)));
     }
     func_0208e2f4((volatile unsigned short *)0x4000050, 3, p->value);
 }

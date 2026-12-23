@@ -1,14 +1,15 @@
+#include "game/ov004_core.h"
+
 extern int func_ov004_021c9d60(int a, int b);
 extern int func_ov004_021d8798(void *ctx, int value, int flags);
 extern void *func_0203268c(void);
 extern void func_02033278(char *a0);
 extern int data_ov004_022915e8[];
 
-int func_ov004_021d441c(void *rec) {
-    char *p = rec;
+int func_ov004_021d441c(Ov004State *p) {
     int flag;
-    if (*(int *)(p + 0x38) != 0) {
-        *(int *)(p + 0x38) = 0;
+    if (p->entered != 0) {
+        p->entered = 0;
         flag = 1;
     } else {
         flag = 0;
@@ -21,13 +22,13 @@ int func_ov004_021d441c(void *rec) {
     if (flag) return flag;
     if (1 - data_ov004_022915e8[2]) {
         func_02033278(func_0203268c());
-        *(int *)(p + 0x30) = 10;
-        *(int *)(p + 0x38) = 1;
-        *(int *)(p + 0x3c) = 0;
+        p->state = 10;
+        p->entered = 1;
+        p->step = 0;
         return 0;
     }
-    *(int *)(p + 0x30) = 4;
-    *(int *)(p + 0x38) = 1;
-    *(int *)(p + 0x3c) = 0;
+    p->state = 4;
+    p->entered = 1;
+    p->step = 0;
     return 0;
 }

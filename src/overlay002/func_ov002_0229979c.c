@@ -6,8 +6,7 @@ extern int func_ov002_021bd948(int, int);
 extern int func_ov002_021bdc94(int a, int b);
 extern void func_ov002_0227ab9c(int, int);
 extern int func_ov002_021bb068(int);
-/* The original caller supplies only two arguments to this four-parameter thunk. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021d6870(int, int, int, int, int, int);
 int func_ov002_0229979c(int a, int b, int c)
 {

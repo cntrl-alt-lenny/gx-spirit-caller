@@ -6,7 +6,6 @@ typedef struct { unsigned short width, height; } Cell;
 typedef struct { char pad[12]; Cell **cells; } Group;
 typedef struct { unsigned int count; Group **groups; } Data;
 typedef struct { char pad[0x90]; Data *data; Entry *entries; } Obj;
-extern int func_020b3870(int numerator, int denominator);
 int func_0200f2ac(Obj *o, unsigned int mode, int val, int flag) {
     if (o != 0 && o->data != 0) {
         unsigned int i;
@@ -27,7 +26,7 @@ int func_0200f2ac(Obj *o, unsigned int mode, int val, int flag) {
 
                     if (height > 0 && val < height * width) {
                         e->values[j].value = val;
-                        e->values[j].quotient = func_020b3870(val, height);
+                        e->values[j].quotient = val / height;
                     } else {
                         e->values[j].value = 0;
                         e->values[j].quotient = 0;

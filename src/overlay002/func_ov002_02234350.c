@@ -3,7 +3,7 @@ extern int func_0202eac8(int);
 extern int func_ov002_021bc000(int player, int (*fn)(int));
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
 extern void func_ov002_021d479c(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern char data_ov002_022d016c[];
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
@@ -26,7 +26,7 @@ int func_ov002_02234350(Card021c1e44 *self) {
             }
         }
     }
-    func_ov002_021e276c((void *)self->bit, self->f0, 1, 0);
+    func_ov002_021e276c(self->bit, self->f0, 1, 0);
     return 0;
 }
 

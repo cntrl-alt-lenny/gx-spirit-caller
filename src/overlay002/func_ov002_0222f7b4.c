@@ -16,7 +16,7 @@ extern void func_ov002_021e2b3c(int unused0);
 extern void func_ov002_021e2c5c();
 extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
 extern void func_ov002_0226b054(int arg0);
-extern int func_ov002_0226b194(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b194(int arg0, int arg1, int arg2);
 extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, unsigned int e);
 int func_ov002_0222f7b4(struct Self *self) {
  int side = data_ov002_022d016c.player ^ data_ov002_022ce288.index;

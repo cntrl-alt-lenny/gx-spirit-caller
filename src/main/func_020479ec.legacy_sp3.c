@@ -24,7 +24,7 @@ extern u64 func_020930b0(void);
 extern void func_020945f4(void *,int,unsigned int);
 extern void func_02094688(const void *,void *,unsigned int);
 extern void func_020aadf8(char *,const char *);
-extern u64 func_020b3808(u64,u64);
+extern u64 _ll_udiv(u64,u64);
 void func_020479ec(void) {
     struct { int code; char pad[0x46]; char a[0x12d]; char b[0x4d]; } first;
     int second[113];
@@ -43,7 +43,7 @@ void func_020479ec(void) {
         }
     } else {
         if (func_020402ec()==0) return;
-        if (func_020b3808((func_020930b0()-*(u64 *)(data_0219dc78+0x28))<<6,0x82ea)>0x2710) {
+        if (_ll_udiv((func_020930b0()-*(u64 *)(data_0219dc78+0x28))<<6,0x82ea)>0x2710) {
             func_02040258(second);
             func_0204037c();
             func_0204548c(0,*(int *)(data_0219dc78+0x24),0);

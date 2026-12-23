@@ -13,10 +13,8 @@ extern char data_ov002_022d016c[];
 extern int func_ov002_021b9ecc(int a,int b);
 extern int func_0202f9e8(int a);
 extern int func_ov002_021bbf50(int arg0);
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021bb90c();
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021bbc58();
+extern int func_ov002_021bb90c(int player, int id);
+extern int func_ov002_021bbc58(int player, int attr);
 extern void func_ov002_021c4c9c(int a,int b,int *out);
 extern int func_ov002_0227b174(int player,int attack,int defense);
 /* Existing callee C has a conflicting void/pointer signature; this caller reads r0. */

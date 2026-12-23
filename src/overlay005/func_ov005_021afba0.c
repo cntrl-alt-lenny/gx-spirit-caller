@@ -17,7 +17,7 @@ static inline int compare(u8 *s, u8 *words, int off)
 int func_ov005_021afba0(void *unused, const char *text)
 {
  int len, i, k, flag, count;
- u8 *words; int repeat; int pos, low, high; u16 *index; int cmp; int start;
+ u8 *words; int repeat; int pos, low, high; u16 *index; int cmp;
  char buf[32];
  len = func_020aaddc(text); flag = 0;
  if (data_02104f4c.mode == 0) {
