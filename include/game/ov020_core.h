@@ -24,8 +24,8 @@ extern Ov020Step gOv020_QuizSteps[];
 /* The steps, in order. */
 extern int Ov020_InitQuiz(void);
 extern int Ov020_LoadQuizGraphics(void);
-extern int func_ov020_021ac4fc(void);           /* fades in */
-extern int func_ov020_021ac71c(void);           /* runs the ten rounds */
+extern int Ov020_FadeInQuiz(void);
+extern int Ov020_RunQuizRounds(void);
 extern int Ov020_FadeOutQuiz(void);
 extern int Ov020_FinishQuiz(void);
 

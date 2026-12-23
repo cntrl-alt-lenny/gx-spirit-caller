@@ -1302,7 +1302,7 @@ int Ov020_LoadQuizGraphics(void) {
 }
 
 /* Third step: one frame of the fade from black. */
-int func_ov020_021ac4fc(void) {
+int Ov020_FadeInQuiz(void) {
     int i;
     Quiz *q = &gOv020_Quiz;
     int done = 0;
@@ -1370,7 +1370,7 @@ static inline void setPhaseLength(int time) {
 
 /* Fourth step: one frame of the ten rounds and the result. First the input, then what the phase
  * does in every frame, the sprites, and last the change to the next phase. */
-int func_ov020_021ac71c(void) {
+int Ov020_RunQuizRounds(void) {
     Quiz *q = &gOv020_Quiz;
     int touchHandled = 0;
     int done = 0;

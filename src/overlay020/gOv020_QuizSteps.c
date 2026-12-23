@@ -4,8 +4,8 @@
 Ov020Step gOv020_QuizSteps[7] = {
     Ov020_InitQuiz,
     Ov020_LoadQuizGraphics,
-    func_ov020_021ac4fc,
-    func_ov020_021ac71c,
+    Ov020_FadeInQuiz,
+    Ov020_RunQuizRounds,
     Ov020_FadeOutQuiz,
     Ov020_FinishQuiz,
     0,
