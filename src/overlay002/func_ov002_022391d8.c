@@ -20,7 +20,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int func_ov002_021de678(void *self, int player, int row, int mask);
 extern int func_ov002_021c10e8(int player, int row, int mode);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 int func_ov002_022391d8(struct Self *self) {
     if (self->kind == 1) {
         int player = self->player;
@@ -35,7 +35,7 @@ int func_ov002_022391d8(struct Self *self) {
         if (func_ov002_021de678(self, player, row, 0x2000) != 0) {
             int result = func_ov002_021c10e8(self->player, self->row, 1);
             unsigned short index = (self->field << 3) + (result << 2) + 1;
-            func_ov002_021e276c((void *)self->player, self->id, 0x21, index);
+            func_ov002_021e276c(self->player, self->id, 0x21, index);
         }
     }
     return 0;

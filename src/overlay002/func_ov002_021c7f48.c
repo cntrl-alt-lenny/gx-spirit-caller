@@ -1,11 +1,8 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_core.h"
+
 typedef struct { u16 pair:16; u16 kind:4; u16 mode:4; u16 rest:8; u16 unused; u16 next; } Node;
 typedef struct { u32 id:13; u32 rest:19; int words[4]; } Entry;
 typedef struct { char pad[0x30]; Entry cards[11]; char tail[0x75c]; } Player;
-typedef struct { int pad; int kind; int pad2; int flags; int pad3[5]; int inhibit; } Card;
-typedef struct { int f0, field, f8; u32 flags; int f10[5]; int mask24, mask28; } Context;
 extern Player data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1a6[];
@@ -14,9 +11,9 @@ extern Node data_ov002_022d0650[];
 extern unsigned int func_0202b8c0(int id);
 extern int func_ov002_021b9ecc(int player, int idx);
 extern int func_ov002_021baca8(int a0, int a1, int a2);
-extern u32 func_ov002_021c3e40(Card *card, int side, int index, int other, int slot);
-extern u32 func_ov002_021c4158(Context *ctx, int player, int slot, int other, int target);
-int func_ov002_021c7f48(void *ctx, int side, int slot, int other, int index) {
+extern u32 func_ov002_021c3e40(Ov002CardStats *card, int side, int index, int other, int slot);
+extern u32 func_ov002_021c4158(Ov002CardStats *ctx, int player, int slot, int other, int target);
+int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int index) {
     int n = *(u16 *)(data_ov002_022cf1a6 + (side & 1)*0x868 + slot*20);
     while (n) {
         Node *p = &data_ov002_022d0650[n];

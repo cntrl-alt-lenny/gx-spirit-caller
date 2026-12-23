@@ -1,7 +1,7 @@
-/* func_020334c0: minimal pass-through thunk to func_0204559c. */
+/* func_020334c0: thunk to func_0204559c, which takes no argument. */
 
-extern void func_0204559c(void *p);
+extern int func_0204559c(void);
 
-void func_020334c0(void *p) {
-    func_0204559c(p);
+int func_020334c0(void *p) {
+    return func_0204559c();
 }

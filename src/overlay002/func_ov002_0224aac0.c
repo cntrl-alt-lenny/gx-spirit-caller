@@ -1,20 +1,17 @@
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf180[];
-extern void func_ov002_02253458(int player, int kind, int idx);
 struct Slot { unsigned id:13; unsigned a:2; unsigned state:2; unsigned rest:15; };
+struct Player { char pad0[0x14]; unsigned int count; char pad18[0x400]; struct Slot cards[276]; };
+struct Count { unsigned int count; char pad[0x864]; };
+extern struct Player data_ov002_022cf16c[];
+extern struct Count data_ov002_022cf180[];
+extern void func_ov002_02253458(int player, int kind, int idx);
+
 void func_ov002_0224aac0(int player) {
-    unsigned int idx = 0;
-    struct Slot *row;
-    char *base;
-    int side = player & 1;
-    if (*(unsigned int *)((unsigned int)data_ov002_022cf180 + 0x868 * side) <= idx) return;
-    base = (char *)((unsigned int)data_ov002_022cf16c + 0x868 * side);
-    row = (struct Slot *)(data_ov002_022cf16c + 0x868 * side + 0x418);
-    do {
-        if (row->state == 2) {
-            func_ov002_02253458(player, 14, idx);
-        }
-        idx++;
-        row++;
-    } while (idx < *(unsigned int *)(base + 0x14));
+    unsigned int i = 0;
+    if (data_ov002_022cf180[player & 1].count > i) {
+        do {
+            if (data_ov002_022cf16c[player & 1].cards[i].state == 2)
+                func_ov002_02253458(player, 14, i);
+            i++;
+        } while (i < data_ov002_022cf16c[player & 1].count);
+    }
 }

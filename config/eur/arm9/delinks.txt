@@ -610,7 +610,7 @@ src/main/func_02002538.s:
     complete
     .text start:0x02002538 end:0x020028b8
 
-src/main/func_020028b8.s:
+src/main/func_020028b8.c:
     complete
     .text start:0x020028b8 end:0x02002c3c
 
@@ -618,7 +618,7 @@ src/main/func_02002c3c.c:
     complete
     .text start:0x02002c3c end:0x02002ffc
 
-src/main/func_02002ffc.s:
+src/main/func_02002ffc.c:
     complete
     .text start:0x02002ffc end:0x02003400
 
@@ -1210,7 +1210,7 @@ src/main/func_02009a68.c:
     complete
     .text start:0x02009a68 end:0x02009ab0
 
-src/main/func_02009ab0.s:
+src/main/func_02009ab0.c:
     complete
     .text start:0x02009ab0 end:0x02009dec
 
@@ -5312,7 +5312,7 @@ src/main/func_0202bcb0.c:
     complete
     .text start:0x0202bcb0 end:0x0202be4c
 
-src/main/func_0202be4c.s:
+src/main/func_0202be4c.c:
     complete
     .text start:0x0202be4c end:0x0202befc
 src/main/func_0202befc.c:
@@ -7350,7 +7350,7 @@ src/main/func_020399dc.c:
     complete
     .text start:0x020399dc end:0x02039d28
 
-src/main/func_02039d28.s:
+src/main/func_02039d28.c:
     complete
     .text start:0x02039d28 end:0x0203a104
 
@@ -9175,7 +9175,7 @@ src/main/func_0204f798.legacy_sp3.c:
     complete
     .text start:0x0204f798 end:0x0204f820
 
-src/main/func_0204f820.s:
+src/main/func_0204f820.legacy_sp3.c:
     complete
     .text start:0x0204f820 end:0x0204f8f0
 src/main/func_0204f8f0.legacy_sp3.c:
@@ -10280,7 +10280,7 @@ src/main/func_02059d90.c:
     complete
     .text start:0x02059d90 end:0x02059e5c
 
-src/main/func_02059e5c.s:
+src/main/func_02059e5c.legacy_sp3.c:
     complete
     .text start:0x02059e5c end:0x02059f38
 
@@ -12407,7 +12407,7 @@ src/main/func_0206ddc0.legacy.c:
     complete
     .text start:0x0206ddc0 end:0x0206de68
 
-src/main/func_0206de68.s:
+src/main/func_0206de68.legacy.c:
     complete
     .text start:0x0206de68 end:0x0206df54
 
@@ -14260,11 +14260,11 @@ src/main/func_0207ed94.legacy_sp3.c:
     complete
     .text start:0x0207ed94 end:0x0207ef90
 
-src/main/func_0207ef90.s:
+src/main/func_0207ef90.legacy_sp3.c:
     complete
     .text start:0x0207ef90 end:0x0207f05c
 
-src/main/func_0207f05c.s:
+src/main/func_0207f05c.legacy_sp3.c:
     complete
     .text start:0x0207f05c end:0x0207f138
 
@@ -17800,7 +17800,7 @@ src/main/func_02097ff0.legacy.c:
     complete
     .text start:0x02097ff0 end:0x02098038
 
-src/main/func_02098038.s:
+src/main/func_02098038.legacy.c:
     complete
     .text start:0x02098038 end:0x02098088
 
@@ -18357,7 +18357,7 @@ src/main/func_0209c0cc.c:
 
 
 
-src/main/func_0209c0dc.s:
+src/main/func_0209c0dc.legacy.c:
     complete
     .text start:0x0209c0dc end:0x0209c1dc
 
@@ -19038,7 +19038,7 @@ src/main/func_020a3e34.legacy.c:
     complete
     .text start:0x020a3e34 end:0x020a3ed8
 
-src/main/func_020a3ed8.s:
+src/main/func_020a3ed8.legacy.c:
     complete
     .text start:0x020a3ed8 end:0x020a3f48
 
@@ -19214,7 +19214,7 @@ src/main/func_020a6444.legacy.c:
     complete
     .text start:0x020a6444 end:0x020a6514
 
-src/main/func_020a6514.s:
+src/main/func_020a6514.legacy.c:
     complete
     .text start:0x020a6514 end:0x020a6600
 
@@ -19419,7 +19419,7 @@ src/main/func_020a85ec.c:
     complete
     .text start:0x020a85ec end:0x020a8d50
 
-src/main/func_020a8d50.s:
+src/main/func_020a8d50.c:
     complete
     .text start:0x020a8d50 end:0x020a9574
 src/main/func_020a9574.c:
@@ -19442,7 +19442,7 @@ src/main/func_020a9764.c:
     complete
     .text start:0x020a9764 end:0x020a978c
 
-src/main/func_020a978c.s:
+src/main/func_020a978c.c:
     complete
     .text start:0x020a978c end:0x020a97b8
 
@@ -19631,7 +19631,7 @@ src/main/func_020b007c.c:
     complete
     .text start:0x020b007c end:0x020b0138
 
-src/main/func_020b0138.s:
+src/main/func_020b0138.c:
     complete
     .text start:0x020b0138 end:0x020b0384
 
@@ -19686,7 +19686,7 @@ src/main/func_020b0cbc.c:
     complete
     .text start:0x020b0cbc end:0x020b0f60
 
-src/main/func_020b0f60.s:
+src/main/func_020b0f60.c:
     complete
     .text start:0x020b0f60 end:0x020b10e0
 
@@ -21800,9 +21800,13 @@ src/main/data/data_020c6a88.c:
     complete
     .data start:0x020c6a88 end:0x020c6a9c
 
-src/main/data/data_020c6a9c.c:
+src/main/data/data_020c6a9c.s:
     complete
-    .data start:0x020c6a9c end:0x020c6ab4
+    .data start:0x020c6a9c end:0x020c6aa0
+
+src/main/data/data_020c6aa0.c:
+    complete
+    .data start:0x020c6aa0 end:0x020c6ab4
 
 src/main/data/data_020c6ab4.c:
     complete
@@ -27637,7 +27641,11 @@ src/main/data/data_02102a90.c:
 
 src/main/data/data_02102a94.c:
     complete
-    .data start:0x02102a94 end:0x02102aa0
+    .data start:0x02102a94 end:0x02102a98
+
+src/main/data/data_02102a98.s:
+    complete
+    .data start:0x02102a98 end:0x02102aa0
 
 src/main/data/data_02102aa0.c:
     complete

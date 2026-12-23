@@ -1,3 +1,5 @@
+#include "game/ov004_core.h"
+
 typedef struct {
     char p0[0xb88];
     int b88;
@@ -31,7 +33,7 @@ extern int func_02046ae0(void);
 extern char *func_020aadf8(char *dst, const char *src);
 extern void func_02012454(int index, unsigned char *src);
 extern int func_ov004_021d62b8(int value);
-extern void func_ov004_021d3a58(int *p, int a1, int a2);
+extern void func_ov004_021d3a58(Ov004State *p, int a1, int a2);
 
 extern struct {
     Link head;
@@ -39,11 +41,10 @@ extern struct {
     Config menu;
 } data_ov004_0220b500;
 
-void func_ov004_021d53c0(void *selfv) {
-    char *self = (char *)selfv;
+void func_ov004_021d53c0(Ov004State *self) {
     int flag;
-    if (*(int *)(self + 0x38) != 0) {
-        *(int *)(self + 0x38) = 0;
+    if (self->entered != 0) {
+        self->entered = 0;
         flag = 1;
     } else {
         flag = 0;
@@ -72,11 +73,11 @@ void func_ov004_021d53c0(void *selfv) {
         }
     }
     if (func_02046ae0() < 2) {
-        *(int *)(self + 0x30) = 0x27;
-        *(int *)(self + 0x38) = 1;
-        *(int *)(self + 0x3c) = 0;
+        self->state = 0x27;
+        self->entered = 1;
+        self->step = 0;
         return;
     }
     if (data_ov004_0220b500.head.f78 == 0) return;
-    func_ov004_021d3a58((int *)self, 0x25, 0x78);
+    func_ov004_021d3a58(self, 0x25, 0x78);
 }

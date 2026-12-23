@@ -1,27 +1,21 @@
+#include "game/ov004_core.h"
+
 extern void func_ov004_021d3c88(void);
 
-typedef struct {
-    char pad00[0x30];
-    int unk30;
-    char pad34[4];
-    int unk38;
-    unsigned int unk3c;
-} Rec;
-
-static inline int take_flag(Rec *rec) {
-    if (rec->unk38 != 0) {
-        rec->unk38 = 0;
+static inline int take_flag(Ov004State *rec) {
+    if (rec->entered != 0) {
+        rec->entered = 0;
         return 1;
     }
     return 0;
 }
 
-void func_ov004_021d48bc(Rec *rec) {
+void func_ov004_021d48bc(Ov004State *rec) {
     if (take_flag(rec)) {
         func_ov004_021d3c88();
     }
-    if (++rec->unk3c < 8) return;
-    rec->unk30 = 0x29;
-    rec->unk38 = 1;
-    rec->unk3c = 0;
+    if (++rec->step < 8) return;
+    rec->state = 0x29;
+    rec->entered = 1;
+    rec->step = 0;
 }
