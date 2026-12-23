@@ -21371,3 +21371,10 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021b2280	ov014	816	default	unknown	shipped	100	n/a		factory-1223-B2	
 0x021b2280	ov015	180	default	unknown	shipped	100	n/a		factory-1223-B2	
 0x021b2280	ov019	912	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8000	itcm	152	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8098	itcm	232	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8414	itcm	304	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8544	itcm	224	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8624	itcm	64	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8664	itcm	96	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff87c0	itcm	172	legacy	unknown	shipped	100	n/a		factory-1223-B2	
