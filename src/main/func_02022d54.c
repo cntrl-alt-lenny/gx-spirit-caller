@@ -1,23 +1,26 @@
 typedef struct { char pad[0xc]; int a; short b; } Sub;
 typedef struct { int type; char pad[0x20]; int a,b; Sub *sub; int c,d; int tail; } Entry;
 typedef struct { int type, id, mode; } Query;
-typedef struct { char pad[0x74]; short end, start; } Queue;
-extern Queue data_0219a834;
-extern char data_02197434[];
+typedef struct {
+    char pad0[0x12b4];
+    Entry entries[0x90];
+    short end, start;
+} Block;
+extern Block data_02197434;
 int func_02022d54(Query *q) {
-    char *base = data_02197434;
+    Block *block = &data_02197434;
     int i;
     Entry *e;
     int kind;
     int end;
     int found;
-    if (data_0219a834.start != data_0219a834.end) {
-    i = ((Queue *)(base + 0x3400))->start;
-    end = ((Queue *)(base + 0x3400))->end;
+    if (data_02197434.start != data_02197434.end) {
+    i = block->start;
+    end = block->end;
     if (i != end) {
     kind = q->type;
     do {
-        e = &((Entry *)(base + 0x12b4))[i];
+        e = &block->entries[i];
         found = 0;
         switch (kind) {
         case 0:
@@ -52,8 +55,3 @@ int func_02022d54(Query *q) {
     }
     return 0;
 }
-
-
-
-
-

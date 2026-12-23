@@ -18,9 +18,12 @@ typedef struct {
     unsigned int w[12];   /* 48 bytes */
 } blob48_02023214_t;
 
-extern blob48_02023214_t data_0219a8ac;
+extern struct {
+    char pad0[0x3478];
+    blob48_02023214_t blob;
+} data_02197434;
 
 int func_02023214(const blob48_02023214_t *src) {
-    data_0219a8ac = *src;
+    data_02197434.blob = *src;
     return 1;
 }

@@ -1,8 +1,14 @@
 /* func_020215ec: C23-noMMIO -> p=base+idx*0x618; p->f8|=a0; return p->f4!=0. */
-extern char data_02194340[];
-extern char data_02194374[];
+typedef struct { int unk0; int script; int flags; char padc[0x60c]; } Slot;
+extern struct {
+    int state;
+    int current;
+    char pad8[0x2c];
+    Slot slots[8];
+} data_02194340;
+
 int func_020215ec(int a0) {
-    char *p = data_02194374 + *(int *)(data_02194340 + 4) * 0x618;
-    *(int *)(p + 8) |= a0;
-    return *(int *)(p + 4) != 0;
+    Slot *slot = &data_02194340.slots[data_02194340.current];
+    slot->flags |= a0;
+    return slot->script != 0;
 }

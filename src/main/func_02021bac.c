@@ -1,33 +1,25 @@
+typedef struct { int script; char pad4[0x64]; } Entry;
 typedef struct {
-    char pad0[0xb0];
+    char pad0[0x1048];
+    Entry entries[1];
     int count;
-} Tail;
-
-typedef struct {
-    char pad0[0x48];
-    int f48;
-} Ent;
-
-extern char data_02197434[];
-extern Tail data_02198434;
+} Block;
+extern Block data_02197434;
 extern void func_02021cbc(void *e);
 
 int func_02021bac(void) {
-    char *q;
-    int i;
-    char *p;
-    char *base = data_02197434;
-    i = 0;
-    if (data_02198434.count > 0) {
-        p = base + 0x48 + 0x1000;
-        q = base + 0x1000;
+    Block *block = &data_02197434;
+    int i = 0;
+    Entry *entry;
+    if (data_02197434.count > 0) {
+        entry = block->entries;
         do {
-            if (*(int *)p != 0) {
-                func_02021cbc(p);
+            if (entry->script != 0) {
+                func_02021cbc(entry);
             }
             i++;
-            p += 0x68;
-        } while (i < ((Tail *)q)->count);
+            entry++;
+        } while (i < block->count);
     }
     return 1;
 }

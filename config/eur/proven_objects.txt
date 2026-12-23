@@ -1,14 +1,19 @@
 # Objects that the original code shows to be ONE object, although dsd gave labels inside them their own names.
 # Only inside these ranges does tools/check_references.py accept "base + offset" for an inner label.
+# Good evidence: one fill or copy of exactly this size from the base, one index over whole records, or functions
+# far apart in the module that all reach the end through the base. NOT enough: a few neighbouring functions that reach
+# past a label. mwccarm also does that for separate variables defined in the same file (it adds to the file's first one).
 # Fields, separated by one tab: module, base symbol, start, end (first address after), evidence in the original.
 # Format and checks: tools/proven_objects.py. Every added line loosens a check, so review it like code.
 main	data_020c3198	0x020c3198	0x020c31f8	func_02090330 loads three halfwords (+0, +2, +4) with one index and stride 6; 16 such records end where the next symbol starts
-main	data_02104f3c	0x02104f3c	0x02106a58	func_02007f58 reaches +0xa70 through the base and clears 0x1b0c bytes from +0x10, which ends exactly here; func_02008888 saves that same block
+main	data_02104f4c	0x02104f4c	0x02106a58	func_02007f58 clears 0x1b0c bytes from the base; func_02008888 saves the same block
 main	data_0218cbc8	0x0218cbc8	0x0218fd10	func_0200f854 clears 0x3148 bytes from the base
+main	data_02194340	0x02194340	0x02197434	func_020210b8 clears 0x30f4 bytes from the base
+main	data_02197434	0x02197434	0x0219a8dc	func_02021b38 clears 0x34a8 bytes from the base
 overlay(2)	data_ov002_022c8368	0x022c8368	0x022c8390	func_ov002_02264b84 loads +0 and +4 with one index, stride 8, for 5 records
 overlay(2)	data_ov002_022cd300	0x022cd300	0x022cd31c	func_ov002_021ae7b8 clears 0x1c bytes from the base
 overlay(2)	data_ov002_022cd3f4	0x022cd3f4	0x022cd524	func_ov002_021ae7b8 clears 0x130 bytes from the base
-overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_021ae7b8 writes the last word, +0x228, through the base and clears the next object, which starts at +0x22c; func_ov002_021aea7c uses +4 and +0x10 on both sides of the label
+overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_021b0a30, func_ov002_021d0fa0, func_ov002_02269534 and func_ov002_022b0484, far apart, all reach the last word, +0x228, through the base; func_ov002_021ae7b8 clears the next object from +0x22c
 overlay(2)	data_ov002_022ce288	0x022ce288	0x022ce950	func_ov002_021ae7b8 clears 0x6c8 bytes from the base
 overlay(2)	data_ov002_022cf16c	0x022cf16c	0x022d0f2c	func_ov002_021ae7b8 clears 0x1dc0 bytes from the base
 overlay(4)	data_ov004_0220b500	0x0220b500	0x0221159c	func_ov004_021dba08 clears 0x609c bytes from the base

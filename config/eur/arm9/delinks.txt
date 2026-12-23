@@ -1226,7 +1226,7 @@ src/main/func_02009f50.c:
     complete
     .text start:0x02009f50 end:0x0200a014
 
-src/main/func_0200a014.c:
+src/main/func_0200a014.s:
     complete
     .text start:0x0200a014 end:0x0200a19c
 
@@ -4286,47 +4286,15 @@ src/main/func_020210b8.c:
 
 src/main/func_0202111c.c:
     complete
-    .text start:0x0202111c end:0x02021158
-
-src/main/func_02021158.c:
-    complete
-    .text start:0x02021158 end:0x02021190
-
-src/main/func_02021190.c:
-    complete
-    .text start:0x02021190 end:0x020211a4
-
-
-
-
-
-src/main/func_020211a4.c:
-    complete
-    .text start:0x020211a4 end:0x020211b4
+    .text start:0x0202111c end:0x0202147c
+    .bss start:0x02194340 end:0x02197434
 
 
 
 
 
 
-src/main/func_020211b4.c:
-    complete
-    .text start:0x020211b4 end:0x020211c8
 
-
-
-
-
-src/main/func_020211c8.c:
-    complete
-    .text start:0x020211c8 end:0x020212cc
-
-src/main/func_020212cc.s:
-    complete
-    .text start:0x020212cc end:0x0202142c
-src/main/func_0202142c.c:
-    complete
-    .text start:0x0202142c end:0x0202147c
 
 src/main/func_0202147c.c:
     complete
@@ -4397,9 +4365,10 @@ src/main/func_02021b28.c:
     complete
     .text start:0x02021b28 end:0x02021b38
 
-src/main/func_02021b38.s:
+src/main/func_02021b38.c:
     complete
     .text start:0x02021b38 end:0x02021bac
+    .bss start:0x02197434 end:0x0219a8dc
 
 
 
@@ -27875,9 +27844,6 @@ src/main/data/data_02193440.c:
     complete
     .bss start:0x02193440 end:0x02194340
 
-src/main/bss/data_main_bss_3.s:
-    complete
-    .bss start:0x02194340 end:0x0219a8dc
 
 src/main/data/data_0219a8f4.c:
     complete
