@@ -22613,3 +22613,9 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e79c0	ov004	796	legacy_sp3	unknown	shipped	100	n/a		factory-1223-A1	
 0x021f24d0	ov004	536	legacy_sp3	unknown	shipped	100	n/a		factory-1223-A1	
 0x021fa898	ov004	856	legacy_sp3	unknown	shipped	100	n/a		factory-1223-A1	
+0x021de638	ov004	188	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-thumb	
+0x021de6f4	ov004	240	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-thumb	
+0x021dece4	ov004	132	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-thumb	
+0x021ded68	ov004	940	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-thumb	
+0x021e2a90	ov004	132	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-thumb	
+0x021e2b14	ov004	1000	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-thumb	
