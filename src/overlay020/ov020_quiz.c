@@ -159,8 +159,8 @@ enum {
     SOUND_QUIZ_NO = 0xbe
 };
 
-/* The spirits that help in a quiz, and how many they are at most. */
-enum { SPIRIT_MORE_TIME = 2, SPIRIT_EASIER = 8, SPIRITS = 32 };
+/* The spirits that help in a quiz, and the size of the table: entry 0 and spirits 1 to 16. */
+enum { SPIRIT_MORE_TIME = 2, SPIRIT_EASIER = 8, SPIRITS = 17 };
 
 /* A sprite as the hardware wants it. */
 typedef struct {
@@ -296,7 +296,7 @@ typedef struct {
     u32 unka64;                     /* bits 20 to 24: the spirit that is with the player */
     char pada68[0x10];
     Spirit spirits[SPIRITS];        /* 0xa78 */
-    char padb78[0xf40];
+    char padb00[0xfb8];
     u32 questionsSeen[10];          /* 0x1ab8: one bit for each question */
     u32 questionsSolved[10];
     u16 perfectQuizzes;             /* 0x1b08 */
@@ -1543,7 +1543,7 @@ int func_ov020_021ac71c(void) {
         break;
     }
     case PHASE_CHOOSE: {
-        /* From 4 sixteenths of the time on there is a sound at each sixteenth. */
+        /* Below five sixteenths of the time there is a sound at each sixteenth. */
         int previous = (q->timeLeft << 4) / q->timeLimit;
         int current;
         q->timeLeft -= ONE_FRAME;
