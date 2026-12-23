@@ -2035,7 +2035,7 @@ src/overlay004/func_ov004_021e800c.s:
     complete
     .text start:0x021e800c end:0x021e82b8
 
-src/overlay004/func_ov004_021e82b8.s:
+src/overlay004/func_ov004_021e82b8.legacy_sp3.c:
     complete
     .text start:0x021e82b8 end:0x021e82d4
 
