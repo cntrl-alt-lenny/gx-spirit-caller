@@ -1,4 +1,4 @@
-/* game/ov018_core.h — shared declarations for overlay 018. */
+/* game/ov018_core.h: overlay 18, the title screen. */
 #ifndef GAME_OV018_CORE_H_
 #define GAME_OV018_CORE_H_
 
