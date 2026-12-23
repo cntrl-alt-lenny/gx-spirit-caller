@@ -20992,3 +20992,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021e4ba8	ov002	9724	default	factory	shipped	100	n/a		factory-1223-C1	
 0x021e4ba8	ov002	9724	legacy	factory	parked	0.6	unknown	UNCLASSIFIED:unknown	factory-1223-C1	
 0x021e4ba8	ov002	9724	legacy_sp3	factory	parked	0.6	unknown	UNCLASSIFIED:unknown	factory-1223-C1	
+0x020830ac	main	1644	default	factory	parked	2.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C1	
+0x020830ac	main	1644	legacy	factory	parked	72.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C1	
+0x020830ac	main	1644	legacy_sp3	factory	parked	77.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C1	
