@@ -1999,7 +1999,7 @@ src/overlay004/func_ov004_021e7cdc.s:
     complete
     .text start:0x021e7cdc end:0x021e7dac
 
-src/overlay004/func_ov004_021e7dac.s:
+src/overlay004/func_ov004_021e7dac.legacy_sp3.c:
     complete
     .text start:0x021e7dac end:0x021e7e30
 
