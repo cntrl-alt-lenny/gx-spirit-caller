@@ -18129,7 +18129,7 @@ src/main/func_0209a0a4.legacy.c:
     complete
     .text start:0x0209a0a4 end:0x0209a1b8
 
-src/main/func_0209a1b8.s:
+src/main/func_0209a1b8.legacy.c:
     complete
     .text start:0x0209a1b8 end:0x0209a210
 
