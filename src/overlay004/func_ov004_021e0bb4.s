@@ -3,7 +3,7 @@
         .text
         .extern func_020a7368
         .extern func_020a7440
-        .extern func_020b3850
+        .extern _ull_mul
         .extern func_ov004_021dfe74
         .extern func_ov004_021e06bc
         .extern func_ov004_021e0b68
@@ -84,7 +84,7 @@ func_ov004_021e0bb4:
     ldr r1, [sp, #0x24]
     ldr r2, [sp, #0x10]
     asr r3, r2, #0x1f
-    bl func_020b3850
+    bl _ull_mul
     str r0, [sp, #0x28]
     str r1, [sp, #0x8]
 .L_94:

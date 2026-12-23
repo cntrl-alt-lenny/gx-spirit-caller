@@ -1211,51 +1211,51 @@ src/overlay004/func_ov004_021de6f4.s:
     complete
     .text start:0x021de6f4 end:0x021de7e4
 
-src/overlay004/func_ov004_021de7e4.s:
+src/overlay004/func_ov004_021de7e4.thumb.c:
     complete
     .text start:0x021de7e4 end:0x021de7f8
 
-src/overlay004/func_ov004_021de7f8.s:
+src/overlay004/func_ov004_021de7f8.thumb.c:
     complete
     .text start:0x021de7f8 end:0x021de80c
 
-src/overlay004/func_ov004_021de80c.s:
+src/overlay004/func_ov004_021de80c.thumb.c:
     complete
     .text start:0x021de80c end:0x021de81c
 
-src/overlay004/func_ov004_021de81c.s:
+src/overlay004/func_ov004_021de81c.thumb.c:
     complete
     .text start:0x021de81c end:0x021de84e
 
-src/overlay004/func_ov004_021de850.s:
+src/overlay004/func_ov004_021de850.thumb.c:
     complete
     .text start:0x021de850 end:0x021de8f0
 
-src/overlay004/func_ov004_021de8f0.s:
+src/overlay004/func_ov004_021de8f0.thumb.c:
     complete
     .text start:0x021de8f0 end:0x021de9e8
 
-src/overlay004/func_ov004_021de9e8.s:
+src/overlay004/func_ov004_021de9e8.thumb.c:
     complete
     .text start:0x021de9e8 end:0x021dea98
 
-src/overlay004/func_ov004_021dea98.s:
+src/overlay004/func_ov004_021dea98.thumb.c:
     complete
     .text start:0x021dea98 end:0x021deb00
 
-src/overlay004/func_ov004_021deb00.s:
+src/overlay004/func_ov004_021deb00.thumb.c:
     complete
     .text start:0x021deb00 end:0x021deb40
 
-src/overlay004/func_ov004_021deb40.s:
+src/overlay004/func_ov004_021deb40.thumb.c:
     complete
     .text start:0x021deb40 end:0x021deb84
 
-src/overlay004/func_ov004_021deb84.s:
+src/overlay004/func_ov004_021deb84.thumb.c:
     complete
     .text start:0x021deb84 end:0x021dec98
 
-src/overlay004/func_ov004_021dec98.s:
+src/overlay004/func_ov004_021dec98.thumb.c:
     complete
     .text start:0x021dec98 end:0x021dece2
 
@@ -1267,43 +1267,43 @@ src/overlay004/func_ov004_021ded68.s:
     complete
     .text start:0x021ded68 end:0x021df114
 
-src/overlay004/func_ov004_021df114.s:
+src/overlay004/func_ov004_021df114.thumb.c:
     complete
     .text start:0x021df114 end:0x021df130
 
-src/overlay004/func_ov004_021df130.s:
+src/overlay004/func_ov004_021df130.thumb.c:
     complete
     .text start:0x021df130 end:0x021df148
 
-src/overlay004/func_ov004_021df148.s:
+src/overlay004/func_ov004_021df148.thumb.c:
     complete
     .text start:0x021df148 end:0x021df188
 
-src/overlay004/func_ov004_021df188.s:
+src/overlay004/func_ov004_021df188.thumb.c:
     complete
     .text start:0x021df188 end:0x021df240
 
-src/overlay004/func_ov004_021df240.s:
+src/overlay004/func_ov004_021df240.thumb.c:
     complete
     .text start:0x021df240 end:0x021df374
 
-src/overlay004/func_ov004_021df374.s:
+src/overlay004/func_ov004_021df374.thumb.c:
     complete
     .text start:0x021df374 end:0x021df3b0
 
-src/overlay004/func_ov004_021df3b0.s:
+src/overlay004/func_ov004_021df3b0.thumb.c:
     complete
     .text start:0x021df3b0 end:0x021df3ea
 
-src/overlay004/func_ov004_021df3ec.s:
+src/overlay004/func_ov004_021df3ec.thumb.c:
     complete
     .text start:0x021df3ec end:0x021df400
 
-src/overlay004/func_ov004_021df400.s:
+src/overlay004/func_ov004_021df400.thumb.c:
     complete
     .text start:0x021df400 end:0x021df42c
 
-src/overlay004/func_ov004_021df42c.s:
+src/overlay004/func_ov004_021df42c.thumb.c:
     complete
     .text start:0x021df42c end:0x021df450
 
@@ -1371,7 +1371,7 @@ src/overlay004/func_ov004_021e0da8.s:
     complete
     .text start:0x021e0da8 end:0x021e0fb4
 
-src/overlay004/func_ov004_021e0fb4.s:
+src/overlay004/func_ov004_021e0fb4.thumb.c:
     complete
     .text start:0x021e0fb4 end:0x021e0ff4
 
@@ -1455,35 +1455,35 @@ src/overlay004/func_ov004_021e2100.s:
     complete
     .text start:0x021e2100 end:0x021e22d4
 
-src/overlay004/func_ov004_021e22d4.s:
+src/overlay004/func_ov004_021e22d4.thumb.c:
     complete
     .text start:0x021e22d4 end:0x021e233c
 
-src/overlay004/func_ov004_021e233c.s:
+src/overlay004/func_ov004_021e233c.thumb.c:
     complete
     .text start:0x021e233c end:0x021e2490
 
-src/overlay004/func_ov004_021e2490.s:
+src/overlay004/func_ov004_021e2490.thumb.c:
     complete
     .text start:0x021e2490 end:0x021e24f0
 
-src/overlay004/func_ov004_021e24f0.s:
+src/overlay004/func_ov004_021e24f0.thumb.c:
     complete
     .text start:0x021e24f0 end:0x021e25b8
 
-src/overlay004/func_ov004_021e25b8.s:
+src/overlay004/func_ov004_021e25b8.thumb.c:
     complete
     .text start:0x021e25b8 end:0x021e25c4
 
-src/overlay004/func_ov004_021e25c4.s:
+src/overlay004/func_ov004_021e25c4.thumb.c:
     complete
     .text start:0x021e25c4 end:0x021e2600
 
-src/overlay004/func_ov004_021e2600.s:
+src/overlay004/func_ov004_021e2600.thumb.c:
     complete
     .text start:0x021e2600 end:0x021e2640
 
-src/overlay004/func_ov004_021e2640.s:
+src/overlay004/func_ov004_021e2640.thumb.c:
     complete
     .text start:0x021e2640 end:0x021e2674
 
@@ -1495,31 +1495,31 @@ src/overlay004/func_ov004_021e26a4.s:
     complete
     .text start:0x021e26a4 end:0x021e26dc
 
-src/overlay004/func_ov004_021e26dc.s:
+src/overlay004/func_ov004_021e26dc.thumb.c:
     complete
     .text start:0x021e26dc end:0x021e26e8
 
-src/overlay004/func_ov004_021e26e8.s:
+src/overlay004/func_ov004_021e26e8.thumb.c:
     complete
     .text start:0x021e26e8 end:0x021e27e0
 
-src/overlay004/func_ov004_021e27e0.s:
+src/overlay004/func_ov004_021e27e0.thumb.c:
     complete
     .text start:0x021e27e0 end:0x021e2890
 
-src/overlay004/func_ov004_021e2890.s:
+src/overlay004/func_ov004_021e2890.thumb.c:
     complete
     .text start:0x021e2890 end:0x021e28f8
 
-src/overlay004/func_ov004_021e28f8.s:
+src/overlay004/func_ov004_021e28f8.thumb.c:
     complete
     .text start:0x021e28f8 end:0x021e2938
 
-src/overlay004/func_ov004_021e2938.s:
+src/overlay004/func_ov004_021e2938.thumb.c:
     complete
     .text start:0x021e2938 end:0x021e2a44
 
-src/overlay004/func_ov004_021e2a44.s:
+src/overlay004/func_ov004_021e2a44.thumb.c:
     complete
     .text start:0x021e2a44 end:0x021e2a8e
 
