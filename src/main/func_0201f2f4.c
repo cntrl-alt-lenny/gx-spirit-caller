@@ -2,7 +2,7 @@
  * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
  * runs ninja + objdiff, and tweaks per the risk note if <100%.
  *   recipe:     range-test early return + (!=2) guard + strh global writes
- *   risk:       func_0209ee10 1-arg proto vs real 4-arg; f_4/f_a/f_30 offsets & strh widths guessed
+ *   risk:       f_4/f_a/f_30 offsets & strh widths guessed
  *   confidence: med
  */
 /* func_0201f2f4: state compare + conditional global writes. If

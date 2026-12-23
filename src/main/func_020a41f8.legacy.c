@@ -116,8 +116,7 @@ extern int func_0209ecc8(int a0, Msg *msg);
 extern int func_0209efe8(int a0);
 extern int func_0209f470(void *a0, void *a1, int a2, int a3, u16 a4, u16 a5, u16 a6, int a7, int a8, int a9, int a10);
 extern int func_020a06b0(int a, int b, int c, int d, u16 e);
-/* Declared with int parameters, as the matched callers do: the original passes the result unnarrowed. */
-extern void func_020a35dc(int a, int b);
+extern void func_020a35dc(u16 a, int b);
 extern int func_020a3a2c(void);
 extern int func_020a5458(void);
 extern int func_020a54c0(Msg *p);
