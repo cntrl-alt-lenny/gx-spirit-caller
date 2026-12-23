@@ -9966,7 +9966,7 @@ src/main/func_02054c78.legacy_sp3.c:
     complete
     .text start:0x02054c78 end:0x02054ca8
 
-src/main/func_02054ca8.s:
+src/main/func_02054ca8.legacy_sp3.c:
     complete
     .text start:0x02054ca8 end:0x02054cf8
 
