@@ -3083,7 +3083,7 @@ src/overlay004/func_ov004_021ef138.s:
     complete
     .text start:0x021ef138 end:0x021ef1e0
 
-src/overlay004/func_ov004_021ef1e0.s:
+src/overlay004/func_ov004_021ef1e0.legacy_sp3.c:
     complete
     .text start:0x021ef1e0 end:0x021ef28c
 
