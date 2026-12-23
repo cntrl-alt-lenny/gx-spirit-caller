@@ -1,5 +1,4 @@
 #pragma thumb on
-extern int _s32_div_f(int a, int b);
 extern void *func_ov004_021de250(int n);
 extern void func_ov004_021de23c(void *p);
 extern void func_ov004_021dbfd4(int a, void *b, int c, int d, int e);
@@ -8,7 +7,7 @@ extern void func_ov004_021dbf6c(void *a, int b, void *c);
 int func_ov004_021dc020(void *arg0, int arg1, int arg2, int arg3) {
     void *p, *q;
     int i;
-    p = func_ov004_021de250(_s32_div_f(arg1, 2));
+    p = func_ov004_021de250(arg1 / 2);
     if (p == 0) return -1;
     q = func_ov004_021de250(arg1);
     if (q == 0) {

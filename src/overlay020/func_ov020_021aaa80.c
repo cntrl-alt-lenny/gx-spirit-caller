@@ -15,7 +15,6 @@ typedef struct {
 } State;
 extern char data_ov020_021ae060[];
 extern State data_ov020_021ae0a8;
-extern int _s32_div_f(int, int);
 extern void func_020944a4(int unused0, int unused1, int unused2);
 extern void func_ov020_021add24(u16 *src, u16 *dst, unsigned int packed);
 void func_ov020_021aaa80(int index) {
@@ -27,7 +26,7 @@ void func_ov020_021aaa80(int index) {
         p->progress -= 0x1000;
         if (p->progress < 0) p->progress = 0;
         progress = p->progress;
-        y += _s32_div_f(delta * progress, p->duration);
+        y += delta * progress / p->duration;
         if (progress == 0) p->duration = 0;
     }
     *(volatile unsigned int *)0x04000018 = ((-y << 16) & 0x01ff0000) | 0x1fc;
@@ -37,7 +36,7 @@ void func_ov020_021aaa80(int index) {
         p->phase -= 0x1000;
         if (p->phase < 0) p->phase = p->period;
         func_ov020_021add24(p->palette, (u16 *)0x05000180,
-            ((unsigned int)(u16)_s32_div_f(p->phase * 360, p->period) << 16) | 0x10);
+            ((unsigned int)(u16)(p->phase * 360 / p->period) << 16) | 0x10);
     }
 }
 

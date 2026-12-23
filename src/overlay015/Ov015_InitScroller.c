@@ -5,7 +5,6 @@
 extern int  func_0207e3bc(int, int);
 extern void func_0207fd60(void *, int, int);
 extern void func_0207fce0(void *, int);
-extern int  _s32_div_f(int, int);
 void Ov015_InitScroller(void *o, int src, int arg) {
     func_0207fd60(o, func_0207e3bc(src, 0), arg);
     func_0207fce0(o, 0x1000);
@@ -19,5 +18,5 @@ void Ov015_InitScroller(void *o, int src, int arg) {
     *(short *)((char *)o + 0x5a) = 0xc0;
     *(int *)((char *)o + 0x60) = 0;
     *(int *)((char *)o + 0x64) =
-        _s32_div_f(0xc0, *(short *)((char *)o + 0x6c)) - 1;
+        0xc0 / *(short *)((char *)o + 0x6c) - 1;
 }

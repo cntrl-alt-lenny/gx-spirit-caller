@@ -3,7 +3,6 @@ extern unsigned short func_ov006_021b6d00(char *base, int idx, int flag);
 extern unsigned short func_ov006_021b6d1c(char *p, int sel, int idx, int flag);
 extern int func_ov006_021b8e4c(char *p, int card, int mode, int flag);
 extern int func_ov006_021b8f7c(void *p);
-extern int _s32_div_f(int a, int b);
 extern void func_020945f4(void *p, int value, unsigned size);
 struct Entry { int a,b,start,count,pages,e,f; unsigned char status[4]; unsigned mode:1; unsigned more:1; unsigned rest:30; };
 struct Object { char pad[0x40]; int busy; char gap[12]; int selection; char gap2[76]; struct Entry entries[5]; };
@@ -14,7 +13,7 @@ int func_ov006_021be5b8(struct Object *obj) {
     entry->count = func_ov006_021b6d00(base,obj->selection,obj->selection == 0 ? 0 : entry->mode);
     step = entry->mode ? 10 : 1;
     limit = obj->selection == 4 ? 3 : 4;
-    entry->pages = entry->mode ? _s32_div_f(entry->count + step - 1, step) : entry->count;
+    entry->pages = entry->mode ? (entry->count + step - 1) / step : entry->count;
     entry->more = entry->pages > limit;
     if (obj->busy == 0) {
         if (entry->mode) {

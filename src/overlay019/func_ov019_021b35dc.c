@@ -13,10 +13,8 @@ extern int func_ov019_021b3cf0(List *,int);
 extern void func_ov019_021b40d4(int,int,int);
 extern int func_ov019_021b4258(int *);
 extern int func_ov019_021b4324(char *);
-/* Integer remainder uses the compiler's signed divmod runtime, _s32_div_f. */
-extern long long _s32_div_f(int,int);
 #define SOUND(n) func_02037208(n,-1,0,1)
-#define DRAW(n,k) func_ov019_021b40d4((int)p,p->entries[(int)(_s32_div_f((n),p->count)>>32)].id,(k)%8)
+#define DRAW(n,k) func_ov019_021b40d4((int)p,p->entries[(n) % p->count].id,(k)%8)
 #define UPDATE() func_ov019_021b4258((int *)p)
 #define CHANGE() func_ov019_021b3cf0(p,2)
 int func_ov019_021b35dc(List *p) {

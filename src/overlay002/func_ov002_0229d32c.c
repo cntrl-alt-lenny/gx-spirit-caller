@@ -6,7 +6,6 @@ extern struct { int pad, side; } data_ov002_022cd73c;
 extern char data_ov002_022d1410[];
 extern void func_ov002_0229d2ec(arg0_0229d2ec_t *p);
 extern void func_ov002_022a6e04(Point *, char *, int, int, int);
-extern int _s32_div_f(int, int);
 void func_ov002_0229d32c(Node *p) {
     Point cp, cp0, out, out0;
     if (p->active == 0) return;
@@ -25,8 +24,8 @@ void func_ov002_0229d32c(Node *p) {
         }
         func_ov002_022a6e04(&out,data_ov002_022d1410,p->flags.a,p->flags.b,p->flags.c);
         cp=out;
-        p->x=cp.x+_s32_div_f(p->status*(p->x-cp.x),p->status+1);
-        p->y=cp.y+_s32_div_f(p->status*(p->y-cp.y),p->status+1);
+        p->x=cp.x+p->status*(p->x-cp.x) / (p->status+1);
+        p->y=cp.y+p->status*(p->y-cp.y) / (p->status+1);
         p->status--;
         if (p->status == 0) func_ov002_0229d2ec((arg0_0229d2ec_t *)p);
     } else {

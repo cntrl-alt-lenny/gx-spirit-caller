@@ -9,7 +9,6 @@ extern struct { char pad[0x18]; int mode; } data_ov005_021b1d4c;
 extern int func_02021660(Obj *,int,int);
 extern void func_020216b0(void *,int,int);
 extern int func_0202bbdc(int);
-extern int _s32_div_f(int,int);
 extern unsigned short func_ov006_021b6d1c(char *,int,int,int);
 extern int func_ov006_021b7ce0(int,int,int);
 /* The existing void thunk declaration omits the return value consumed here. */
@@ -76,7 +75,7 @@ int func_ov006_021bc45c(Context *ctx,int a,int b,int c,int d) {
   if(disabled) flags|=4;
   obj=(void *)func_02021660(ctx->obj,5,i+43);
   x=item->x; y=item->y;
-  if(slot->active && i==21) {int scale=ctx->player==4?39:71; y+=_s32_div_f(slot->f8*scale,slot->f10-limit);}
+  if(slot->active && i==21) {int scale=ctx->player==4?39:71; y+=slot->f8*scale / (slot->f10-limit);}
   func_020216b0(obj,2,i); func_020216b0(obj,3,x); func_020216b0(obj,4,y);
   func_020216b0(obj,17,item->w); func_020216b0(obj,18,item->h); func_020216b0(obj,12,item->kind); func_020216b0(obj,13,style); func_020216b0(obj,0,flags);
  }

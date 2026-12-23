@@ -1,4 +1,3 @@
-extern int _s32_div_f(int a, int b);
 void func_ov015_021b2490(void *arg0, int arg1) {
     char *p = arg0;
     int span = *(short *)(p + 0x56) - *(short *)(p + 0x4e);
@@ -17,5 +16,5 @@ void func_ov015_021b2490(void *arg0, int arg1) {
         *(int *)(p + 0xc) = span;
         return;
     }
-    *(int *)(p + 0xc) = _s32_div_f(span * *(int *)(p + 0x64), distance * 2);
+    *(int *)(p + 0xc) = span * *(int *)(p + 0x64) / (distance * 2);
 }

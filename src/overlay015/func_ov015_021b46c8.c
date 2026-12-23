@@ -3,7 +3,6 @@
  * master-bright register (up direction), and once the level reaches 0 release
  * the +0x8 handle and report done. Sibling of the fade-out 021b4740 (ov015). */
 extern void func_0208e318(int, int, int, int, int);
-extern int  _s32_div_f(int, int);
 extern char data_ov015_021b5e28[];
 extern char data_ov015_021b5e44[];
 int func_ov015_021b46c8(int dt) {
@@ -14,7 +13,7 @@ int func_ov015_021b46c8(int dt) {
         *(int *)(s + 0xc) = 0;
     {
         int level = *(int *)(s + 0xc);
-        int p = _s32_div_f(level * 31, *(int *)(s + 0x8));
+        int p = level * 31 / *(int *)(s + 0x8);
         func_0208e318(0x4001050, 0x11, 8, p, 0x1f - p);
     }
     if (*(int *)(s + 0xc) == 0) {

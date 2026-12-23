@@ -17,7 +17,6 @@ struct Context {
 
 extern struct State data_ov000_021c8c8c;
 extern struct Context data_ov000_021c7c8c;
-extern int _s32_div_f(int a, int b);
 extern void func_ov000_021ab62c(int idx, int a, int b);
 extern void func_ov000_021ab5d8(int idx, int a, int b);
 
@@ -29,7 +28,7 @@ int func_ov000_021b2c50(int *args) {
     state->previous = state->current;
     state->current = args[1];
     state->remaining = 0xff;
-    ctx->state.step = args[2] ? _s32_div_f(0xff, args[2]) : 0xff;
+    ctx->state.step = args[2] ? 0xff / args[2] : 0xff;
     ctx->state.mask = 0;
 
     low = args[0] & 0xff;

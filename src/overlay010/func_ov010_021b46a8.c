@@ -1,5 +1,5 @@
 /* func_ov010_021b46a8: get a threshold n from func_ov005_021ac9c8; if
- * positive, compute a velocity v via _s32_div_f. Bail early unless
+ * positive, compute a velocity v by a division. Bail early unless
  * a global mode field is 2, and unless the remaining span (a1->f6-a1->f2)
  * is >= n. If v already equals the cached field_e0, just set a status
  * bit; otherwise re-target via func_ov010_021b3a14 and dispatch
@@ -31,7 +31,6 @@ typedef struct {
 extern Data9260 data_ov010_021b9260;
 
 extern int func_ov005_021ac9c8(int h);
-extern int _s32_div_f(int a, int b);
 extern void func_ov010_021b3a14(void *p, int v);
 extern int func_02037208(int a, int b, int c, int d);
 
@@ -41,7 +40,7 @@ void func_ov010_021b46a8(int a0, Arg1T *a1) {
     int v = 0;
 
     if (n > 0) {
-        v = _s32_div_f(a1->f2 - 0x24, n);
+        v = (a1->f2 - 0x24) / n;
     }
 
     if (d->field_4 != 2) return;

@@ -8,9 +8,8 @@ typedef struct {
     unsigned int : 16;
 } State;
 extern State data_ov000_021c758c;
-extern int _s32_div_f(int, int);
 void func_ov000_021aed38(int input, int divisor) {
     data_ov000_021c758c.input = input;
     data_ov000_021c758c.mode = 255;
-    data_ov000_021c758c.value = _s32_div_f(255, divisor);
+    data_ov000_021c758c.value = 255 / divisor;
 }

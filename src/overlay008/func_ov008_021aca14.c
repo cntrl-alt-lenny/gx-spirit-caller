@@ -1,6 +1,5 @@
 extern char data_ov008_021b2780[];
 extern char data_ov008_021b2c80[];
-extern int _s32_div_f(int, int);
 extern void func_ov008_021ab484(int x, int y, int row, int col, int cell, int scale, int priority, int mode);
 void func_ov008_021aca14(int value, int max) {
     int x = 40;
@@ -11,7 +10,7 @@ void func_ov008_021aca14(int value, int max) {
     if (value == 0) x = 40;
     else if (value == max) x = 190;
     else {
-        x += _s32_div_f(150 * value, max);
+        x += 150 * value / max;
         if (x < 40) x = 40;
         else if (x > 190) x = 190;
     }

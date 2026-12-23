@@ -24,7 +24,6 @@ extern Settings data_0219ecec;
 /* Assembly primitive returns the previous IRQ mask in r0. */
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int unused0);
-extern int _s32_div_f(int numerator, int denominator);
 
 int func_0206d404(int size) {
     Limits *limits = data_021a63d0.context->limits;
@@ -47,7 +46,7 @@ int func_0206d404(int size) {
     }
     OS_RestoreIrq(saved);
     if (quantum > 0) {
-        count = _s32_div_f(size, quantum);
+        count = size / quantum;
         if (count > 0) return quantum * count;
     }
     return size;

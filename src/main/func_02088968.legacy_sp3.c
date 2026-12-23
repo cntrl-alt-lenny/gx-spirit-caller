@@ -31,7 +31,6 @@ extern void func_02094e90(int,int,int,int,int,int,int,int,int,int);
 extern void func_02094fa0(int,int,int,int,int);
 extern void func_02094fe4(int,int,int,int,int,int,int);
 extern void func_020950a0(int,int,int,int);
-extern int _s32_div_f(int,int);
 extern unsigned int _u32_div_f(unsigned int,unsigned int);
 int func_02088968(int mode, char *a, char *b, unsigned int size, int kind, int x, int y, int flag, int divisor1, int height, int p, int q, int divisor2, void (*enabled)(char *, char *, int, int, int), int extra)
 {
@@ -45,7 +44,7 @@ int func_02088968(int mode, char *a, char *b, unsigned int size, int kind, int x
     func_02092904(b, size);
 
     is8 = kind == 1;
-    width = _s32_div_f(0xffb0ff, divisor1);
+    width = 0xffb0ff / divisor1;
     if (enabled != 0) {
         int blocks; unsigned int amount = size;
         if (!is8) amount >>= 1;

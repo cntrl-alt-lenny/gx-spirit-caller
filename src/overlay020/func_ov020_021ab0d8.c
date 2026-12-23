@@ -1,8 +1,6 @@
 extern void *func_0208e200(void);
 /* The assembly fill routine consumes value, destination, and byte count. */
 extern void func_0209448c(int, void *, unsigned int);
-/* Division returns quotient in r0 and remainder in r1. */
-extern long long _s32_div_f(int, int);
 extern char data_ov020_021ae060[];
 extern char data_ov020_021ae0a8[];
 
@@ -14,7 +12,7 @@ int func_ov020_021ab0d8(int page) {
     int remainder = total % 17;
     int rows;
     int y, x;
-    page = (int)(_s32_div_f(page, (total - remainder) / 17 + 1) >> 32);
+    page = page % ((total - remainder) / 17 + 1);
     tile += page * 0x1cb;
     if (total - page * 17 < 18)
         rows = *(int *)(state + 0x890) - page * 17;

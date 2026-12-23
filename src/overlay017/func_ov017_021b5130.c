@@ -23,11 +23,9 @@ extern char *func_ov017_021b6264(Menu *p,int index);
 extern int func_ov017_021b63ec(int *arg);
 extern int func_ov017_021b646c(Menu *p);
 extern int func_ov017_021b66a8(int *arg);
-/* Runtime signed divide: quotient in the low word, remainder in the high word. */
-extern long long _s32_div_f(int numerator, int denominator);
 
 static inline void DrawRow(Menu *p, char *buf, char *text,int slot, int item) {
-    int index = (int)(_s32_div_f(item, p->count) >> 32);
+    int index = item % p->count;
     long long wrapped = slot % 7;
     int row = (int)wrapped;
     if (p->mode != 2) {
@@ -40,13 +38,13 @@ static inline void DrawRow(Menu *p, char *buf, char *text,int slot, int item) {
 }
 
 static inline void DrawLoopRow(Menu *p, char *buf, char *text, int slot, int item) {
-    long long divided = _s32_div_f(item, p->count);
+    int index = item % p->count;
     int row = slot % 7;
     if (p->mode != 2) {
-        func_ov017_021b4334((unsigned short)(row * 14 + 0x288), buf, func_ov017_021b6264(p, (int)(divided >> 32)), 0x700, 1);
+        func_ov017_021b4334((unsigned short)(row * 14 + 0x288), buf, func_ov017_021b6264(p, index), 0x700, 1);
     } else {
-        func_ov017_021b4334((unsigned short)(row * 14 + 0x288), buf, func_ov017_021b6264(p, (int)(divided >> 32)), 0x600, 0);
-        OS_SPrintf((signed char *)text, (const signed char *)func_0202c0c0(0x6ca), data_02104f4c.entries[p->choices[(unsigned long long)divided >> 32]].value + 1);
+        func_ov017_021b4334((unsigned short)(row * 14 + 0x288), buf, func_ov017_021b6264(p, index), 0x600, 0);
+        OS_SPrintf((signed char *)text, (const signed char *)func_0202c0c0(0x6ca), data_02104f4c.entries[p->choices[index]].value + 1);
         func_ov017_021b4334((unsigned short)(row * 12 + 0x2ea), buf, text, 0x200, 0);
     }
 }

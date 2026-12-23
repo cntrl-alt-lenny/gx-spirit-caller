@@ -8,7 +8,6 @@ extern void func_0207ec68(State *s);
 extern void func_0207ed94(State *s);
 extern int func_0207f05c(State *s, void *p, u16 count);
 extern void func_0208c884(unsigned short *a0, int a1);
-extern int _s32_div_f(int num, int den);
 extern int func_ov020_021ab5c4(int count, void *a, Entry **out);
 extern int func_ov020_021ab81c(int a0, int *a1);
 
@@ -25,7 +24,7 @@ int func_ov020_021ad780(void) {
     char *entries;
     char *dest;
     int brightness;
-    unsigned int control;
+    int control;
     Display *display = (Display *)0x04000000;
     for (i=0;i<2;i++) {
         func_0207ed94((State *)state);
@@ -46,7 +45,7 @@ int func_ov020_021ad780(void) {
     *(int *)(base+0x87c) -= 0x1000;
     if (*(int *)(base+0x87c)<0) *(int *)(base+0x87c)=0;
     control = *(int *)(base+0x87c);
-    brightness=-16-_s32_div_f(-(control<<4),*(int *)(base+0x878));
+    brightness=-16 - -(control<<4) / *(int *)(base+0x878);
     func_0208c884((u16 *)0x0400006c,brightness);
     func_0208c884((u16 *)0x0400106c,brightness);
     if (!*(int *)(base+0x87c)) {

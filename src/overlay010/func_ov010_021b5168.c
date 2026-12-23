@@ -3,7 +3,6 @@ typedef struct { int a, b, current, total; char pad[0x210]; struct { unsigned lo
 extern Context data_ov010_021b91b4;
 extern State data_ov010_021b9260;
 extern struct { char pad[0x60]; int blend; } data_ov010_021b8d44;
-extern int _s32_div_f(int a, int b);
 extern void func_0208e318(int *out, int a, int b, int c, int d);
 int func_ov010_021b5168(int amount) {
     State *s = &data_ov010_021b9260;
@@ -12,8 +11,8 @@ int func_ov010_021b5168(int amount) {
     if (data_ov010_021b91b4.timer < 0) s->current = 0;
     current = s->current;
     total = s->total;
-    shade = _s32_div_f(current*15,total);
-    blend = _s32_div_f(current*16,total);
+    shade = current*15 / total;
+    blend = current*16 / total;
     *(volatile unsigned short *)0x04001008 |= 0x40;
     inverse = 16-blend;
     func_0208e318((int *)0x04001050,17,8,inverse,blend);

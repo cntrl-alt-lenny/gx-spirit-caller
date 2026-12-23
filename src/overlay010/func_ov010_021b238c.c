@@ -1,7 +1,6 @@
 /* func_ov010_021b238c: if the scroll window's dirty bit (unk70 bit0) is set,
  * recompute unk68 = lo + v*(hi-lo)/span and clear the bit; return unk68. */
 #include "ov010_core.h"
-extern int _s32_div_f(int a, int b);
 int func_ov010_021b238c(void *arg0) {
     char *p = arg0;
     int span = *(short *)(p + 86) - *(short *)(p + 78);
@@ -10,7 +9,7 @@ int func_ov010_021b238c(void *arg0) {
         int hi = *(int *)(p + 92);
         int lo = *(int *)(p + 96);
         if (lo == hi) *(int *)(p + 104) = lo;
-        else *(int *)(p + 104) = lo + _s32_div_f(v * (hi - lo), span);
+        else *(int *)(p + 104) = lo + v * (hi - lo) / span;
         *(int *)(p + 112) &= ~1;
     }
     return *(int *)(p + 104);

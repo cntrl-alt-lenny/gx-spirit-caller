@@ -1,7 +1,6 @@
 extern int func_020540d0(int *p, int a3);
 extern int func_02053b38(int a1, int v, int diff, int f8, int a2, int *pflag);
 extern int func_02053ba4(int a1, int v, int diff, int f8, int a2);
-extern int _s32_div_f(int a0, int f8);
 
 int func_02053d10(int *p, int a1, int a2, int a3, int a5) {
     int flag = 1;
@@ -31,7 +30,7 @@ body:
     if (flag == 0) {
         goto fail2;
     }
-    return _s32_div_f(result - p[5], p[2]);
+    return (result - p[5]) / p[2];
 fail2:
     return -1;
 }

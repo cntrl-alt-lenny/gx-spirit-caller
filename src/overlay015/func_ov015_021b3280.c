@@ -13,7 +13,6 @@ typedef struct {
 extern u16 func_0207ec28(State *s);
 extern unsigned int func_02006194(void);
 extern void func_02006110(int *out_a, int *out_b);
-extern int _s32_div_f(int, int);
 extern void func_ov015_021b3520(void *p, int v);
 extern int func_02037208(int a0, int a1, int a2, int a3);
 extern int func_0207fd28(void *p, int unused1);
@@ -49,7 +48,7 @@ int func_ov015_021b3280(Obj *o, int dt, State *s, Entry **out) {
    if (func_02006194()) {
     func_02006110(&x, &y);
     if (x >= o->left && x <= o->right && y >= o->top && y <= o->bottom)
-     func_ov015_021b3520(o, _s32_div_f(y - o->top, o->step));
+     func_ov015_021b3520(o, (y - o->top) / o->step);
     o->mode = 4;
    } else o->mode = 1;
   } else o->mode = 1;

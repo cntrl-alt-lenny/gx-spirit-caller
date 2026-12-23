@@ -18,7 +18,6 @@ extern int func_ov010_021b238c(void *arg0);
 extern void func_ov010_021b23f4(void *arg0, int arg1);
 /* This caller supplies the object in r0 beyond the callee C definition. */
 extern int func_ov005_021ac9c8(void *obj);
-extern long long _s32_div_f(int a,int b);
 extern void func_ov005_021abc68(void *obj,int a,int b);
 extern void func_ov005_021abe5c(void *p);
 extern void func_ov005_021ac91c(Map *o);
@@ -42,7 +41,7 @@ int func_ov010_021b4884(void *out) {
  } else if(g->obj->state==0) {
   n=func_ov005_021ac9c8(g->obj);
   if(n>0) {
-   rem=(int)(_s32_div_f(pos,n)>>32);
+   rem=pos % n;
    if(rem >= (n>>1)) { pos+=n; g->dirty=1; pos-=rem; }
    else if(rem>0) { pos-=rem; g->dirty=1; }
    func_ov010_021b23f4(g->scroll,pos);

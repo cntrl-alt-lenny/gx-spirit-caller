@@ -150,7 +150,7 @@ extern char data_ov004_0220f228[];   /* f228 record array (stride 84)        */
  *  The cohort is a crypto/util library: XOR (021dbfa8), table CRC-32
  *  (021dc0e8 byte loop / 021dc128 finalize `^0xFFFFFFFF`), RC4 PRGA (021dc154),
  *  keystream-XOR (021dc19c), interleave (021dbf6c), init-seq (021dbecc).
- *  Recipes: divmod helpers _s32_div_f (q=`extern int`->r0) / _u32_div_f
+ *  Recipes: signed `/` and `%` compile to _s32_div_f; explicit _u32_div_f
  *  (rem=`extern long long`->`(int)(x>>32)`=r1); keystream XOR needs a TEMP
  *  (`uchar k=f(); dst[i]=k^src[i]`) to put k in r1 not r0 (reg-alloc); CRC
  *  finalize `(uchar)(crc ^ 0xFFFFFFFF)`. dcheck: drop trailing literal-pool
@@ -172,9 +172,7 @@ extern char data_ov004_0220f228[];   /* f228 record array (stride 84)        */
  *    sink (p5 on stack). `void f(int a,b,c,d,uchar*e,int g){*e=g;sink(a,b,c,d,e);}`
  *    keeps a-d in r0-3 (no movs), spills e to sp[0]. (Was the un-decodable
  *    "stack-arg" class.)
- *  - COMBINED long-long DIVMOD decl: a TU needing BOTH q and rem of the same
- *    helper declares it ONCE `extern long long _s32_div_f(int,int)`; q=`(int)x`
- *    (r0), rem=`(int)(x>>32)` (r1). (021dbfd4.)
+ *  - signed DIVMOD: write `/` and `%`; the compiler calls _s32_div_f. (021dbfd4.)
  *  - dispatch-order INVERSION (021dd20c/021dbf48): orig branches the equal/<=0
  *    case FORWARD to a shared `return 0` -> write `if(NOT-that){body}return 0;`.
  *  - POST-INCREMENT placement (021dbfd4): `buf[i]^=key[ki++]` emits ki++ right

@@ -32,7 +32,6 @@ extern u32 func_02006194(void);
 extern int func_02037208(int, int, int, int);
 extern void func_020944a4(int unused0, int unused1, int unused2);
 extern void func_02094504(int value, void *dest, int size);
-extern int _s32_div_f(int, int);
 extern int func_ov008_021aa578(int, int, int, int);
 extern void func_ov008_021ab484(int x, int y, int row, int col, int cell, int scale, int priority, int mode);
 extern void func_ov008_021aba3c(int, int);
@@ -126,8 +125,8 @@ void func_ov008_021adc44(void) {
     n -= data_ov008_021b2dc8.page * 5;
     if (n > 10) n = 10;
     if (data_ov008_021b279c[data_ov008_021b2dc0.index].count > 10)
-        spacing = _s32_div_f(0xc8, (n > 5 ? 5 : n) * 2);
-    else spacing = _s32_div_f(0xe8, (n > 5 ? 5 : n) * 2);
+        spacing = 0xc8 / ((n > 5 ? 5 : n) * 2);
+    else spacing = 0xe8 / ((n > 5 ? 5 : n) * 2);
     for (i = 0; i < n; i++) {
         left = spacing * (i % 5 * 2 + 1) - 4; top = rows + i / 5 * 0x46;
         if (func_ov008_021aa578(left, top, left + 0x20, top + 0x40)) {
@@ -192,8 +191,8 @@ void func_ov008_021ae3a0(int a) {
         if (count > 10) count = 10;
         if (data_ov008_021b2dc8.cursor > count - 1) data_ov008_021b2dc8.cursor = (unsigned short)(count-1);
     }
-    if ((unsigned int)n > 10) spacing = _s32_div_f(200, (count > 5 ? 5 : count)*2);
-    else spacing = _s32_div_f(232, (count > 5 ? 5 : count)*2);
+    if ((unsigned int)n > 10) spacing = 200 / ((count > 5 ? 5 : count)*2);
+    else spacing = 232 / ((count > 5 ? 5 : count)*2);
     if (tile > 7) tile -= 8;
     for (i=0; i<count; i++) {
         obj.tile = (unsigned short)((tile*16 + 659) | 0xc00);

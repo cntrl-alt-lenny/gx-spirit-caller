@@ -1,5 +1,4 @@
 extern void func_02067140(unsigned char *a, unsigned char *b);
-extern long long _s32_div_f(int numerator, int denominator);
 
 void func_02066ee0(unsigned char *key, int keylen, unsigned char *data, int len) {
     unsigned char s[256];
@@ -10,7 +9,7 @@ void func_02066ee0(unsigned char *key, int keylen, unsigned char *data, int len)
     j = 0;
     for (n = 0; n < 256; n++) {
         j = (j + (s[n] + key[k])) % 256;
-        k = (int)(_s32_div_f(k + 1, keylen) >> 32);
+        k = (k + 1) % keylen;
         func_02067140(&s[n], &s[j]);
     }
     k = 0;

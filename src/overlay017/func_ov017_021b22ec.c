@@ -14,7 +14,7 @@ extern int func_0202adf8(int);
 extern void func_0202ae1c(int),func_0202c070(int);
 extern void func_0208c884(u16 *,int);
 extern u32 func_0202b0e0(int);
-extern int func_0202de9c(int),func_0202e2f8(int),func_0202bb20(int),func_0202bb54(int),_s32_div_f(int,int);
+extern int func_0202de9c(int),func_0202e2f8(int),func_0202bb20(int),func_0202bb54(int);
 extern u32 func_ov017_021b2280(u32);
 extern void func_ov017_021b680c(void *),func_ov017_021b2ddc(void *);
 extern char data_ov017_021b8528[],data_ov017_021b8894[],data_ov017_021b8570[];
@@ -84,13 +84,13 @@ int func_ov017_021b22ec(void) {
    }
   }
  }
- if(total0==0)p0=0;else p0=_s32_div_f(own0*100,total0);
- if(total1==0)p1=0;else p1=_s32_div_f(own1*100,total1);
- if(total2==0)p2=0;else p2=_s32_div_f(own2*100,total2);
- {int total=total0+total1+total2;int owned=own0+own1+own2;if(total==0)pa=0;else pa=_s32_div_f(owned*100,total);}
- if(seen0==0)seen0=0;else seen0=_s32_div_f(seen0*100,total0);
- if(seen1==0)total1=0;else total1=_s32_div_f(seen1*100,total1);
- if(seen2==0)total2=0;else total2=_s32_div_f(seen2*100,total2);
+ if(total0==0)p0=0;else p0=own0*100 / total0;
+ if(total1==0)p1=0;else p1=own1*100 / total1;
+ if(total2==0)p2=0;else p2=own2*100 / total2;
+ {int total=total0+total1+total2;int owned=own0+own1+own2;if(total==0)pa=0;else pa=owned*100 / total;}
+ if(seen0==0)seen0=0;else seen0=seen0*100 / total0;
+ if(seen1==0)total1=0;else total1=seen1*100 / total1;
+ if(seen2==0)total2=0;else total2=seen2*100 / total2;
  if(p0>=80)func_02009758(7);if(p1>=80)func_02009758(5);if(p2>=80)func_02009758(6);if(pa>=100)func_02009758(4);
  if(seen0>=50)func_02009758(18);if(seen0>=100)func_02009758(19);
  if(total1>=50)func_02009758(20);if(total1>=100)func_02009758(21);

@@ -16,7 +16,6 @@ extern struct { char pad[0xd44]; int value; } data_ov002_022d016c;
 extern void Task_InvokeLocked(void *p);
 extern unsigned int func_0200617c(void);
 extern unsigned int func_02006194(void);
-extern long long _s32_div_f(int numerator,int denominator);
 extern int func_ov002_021afaf0(void);
 extern void *func_ov002_021afbc4(void);
 extern void func_ov002_021aff4c(int index,int value);
@@ -87,9 +86,9 @@ void func_ov002_022a215c(Menu *s) {
   for(i=0;i<s->options;i++) if(ready(&s->buttons[i])) {
    if(waiting(&s->buttons[i])) return;
    switch(i) {
-   case 0: s->index=(int)(_s32_div_f(s->index+s->count-1,s->count)>>32); func_ov002_022a10fc((Self *)s,s->index); break;
+   case 0: s->index=(s->index+s->count-1) % s->count; func_ov002_022a10fc((Self *)s,s->index); break;
    case 1: func_ov002_022a28a0((struct S022abf88 *)s); break;
-   case 2: s->index=(int)(_s32_div_f(s->index+1,s->count)>>32); func_ov002_022a10fc((Self *)s,s->index); break;
+   case 2: s->index=(s->index+1) % s->count; func_ov002_022a10fc((Self *)s,s->index); break;
    } return;
   } break;
  case 10:

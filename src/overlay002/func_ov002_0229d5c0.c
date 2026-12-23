@@ -16,7 +16,6 @@ extern int func_0207f05c(void *, void *, int);
 extern void func_0208b0fc(int *, int, int);
 extern void func_0208b108(int *in, int *out, int m01, int m23);
 extern void func_0208e318(int *out, int a, int b, int c, int d);
-extern int _s32_div_f(int, int);
 extern int func_ov002_0229d0b0(Tbl *tbl, int key);
 extern int func_ov002_0229d2c8(void *arg0);
 
@@ -54,7 +53,7 @@ void func_ov002_0229d5c0(Node *p) {
         func_0208b0fc(matrix, data_020bef80[((p->angle << 11) >> 4) * 2], data_020bef80[((p->angle << 11) >> 4) * 2 + 1]);
         c = data_020bef80[(((int)(((unsigned)p->view << 29) >> 17)) >> 4) * 2 + 1];
         if (c < 0) c = -c;
-        func_0208b108(matrix, scaled, _s32_div_f(0x1000000, c), 0x1000);
+        func_0208b108(matrix, scaled, 0x1000000 / c, 0x1000);
         flags |= 0x100;
         affine = func_0207ef90(data_ov002_022d0f98, scaled);
     }

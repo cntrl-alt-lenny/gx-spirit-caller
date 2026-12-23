@@ -6,7 +6,6 @@ typedef struct { short x,y; int pad; short a,b; int c,d,e,f; } Display;
 typedef struct { Obj *obj; char pad[0x48]; int index; char pad2[0x18]; int selected; Row rows[1]; } Self;
 extern int func_02021660(Obj *o, int key, int idx);
 extern void func_020216b0(void *p, int unused1, int unused2);
-extern int _s32_div_f(int, int);
 extern int func_ov006_021c6f24(state_3c_40_t *p);
 extern state_3c_40_t data_ov006_0225deb4;
 extern Display data_ov006_021ce0a8[];
@@ -30,7 +29,7 @@ int func_ov006_021c5f44(Self *self) {
             else color = d->d;
         } else color = d->d;
         x = d->x; y = d->y;
-        if (row->flag && i == 6) y += _s32_div_f(row->b * 70, row->c - 6);
+        if (row->flag && i == 6) y += row->b * 70 / (row->c - 6);
         func_020216b0(h,2,i);
         func_020216b0(h,3,x);
         func_020216b0(h,4,y);

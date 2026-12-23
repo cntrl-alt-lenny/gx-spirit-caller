@@ -5,8 +5,6 @@ typedef struct { char pad0[0xc]; Obj *obj; char pad10[0x54]; int index; char pad
 extern int func_02021660(Obj *, int, int);
 extern void func_020216b0(void *, int, int);
 extern int func_02023188(void);
-/* Division returns the quotient in r0 and the remainder in r1. */
-extern unsigned long long _s32_div_f(int a, int b);
 /* The original caller passes the card ID; the current callee C ignores it. */
 extern unsigned char func_0202b9ec(int card);
 extern int OS_SPrintf(char *, const char *, ...);
@@ -76,18 +74,18 @@ int func_ov006_021c3c78(State *self, int enabled) {
         switch (group) {
         case 0:
             if (count0 <= 40) columns = 10; else columns = scaled;
-            remainder = (int)(_s32_div_f(index, columns) >> 32);
-            x = (int)_s32_div_f(remainder * 180, columns - 1) + 38;
-            y = (int)_s32_div_f(index, columns) * 28 + 19;
+            remainder = index % columns;
+            x = remainder * 180 / (columns - 1) + 38;
+            y = index / columns * 28 + 19;
             depth = columns - remainder;
             break;
         case 1:
             columns = count1; if (columns <= 10) columns = 10;
-            x = (int)_s32_div_f(index * 180, columns - 1) + 38; depth = 15 - index; y = 140;
+            x = index * 180 / (columns - 1) + 38; depth = 15 - index; y = 140;
             break;
         case 2:
             columns = count2; if (columns <= 10) columns = 10;
-            x = (int)_s32_div_f(index * 180, columns - 1) + 38; depth = 30 - index; y = 175;
+            x = index * 180 / (columns - 1) + 38; depth = 30 - index; y = 175;
             break;
         }
         func_020216b0(handle, 2, i);
