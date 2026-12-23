@@ -4,7 +4,7 @@
  * storing val at idx via func_02054218. */
 extern char data_020ffa24[];
 extern char data_020ffa5c[];
-extern void  func_020a6c60(char *file, char *expr, int zero, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern void *func_0205405c(void *arr, int idx);
 extern void  func_02054218(void *arr, void *val, int idx);
 extern void  func_02054244(void *arr);                    /* grow */

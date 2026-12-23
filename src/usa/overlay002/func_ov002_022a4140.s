@@ -16,7 +16,7 @@
         .extern func_0208e230
         .extern func_0208e2f4
         .extern G2x_SetBGyAffine_
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_022b2edc
         .global func_ov002_022a4140
         .arm
@@ -74,7 +74,7 @@ func_ov002_022a4140:
     bl func_0208b014
     rsb r1, r4, #0x20
     mov r0, #0x10000
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     add r0, sp, #0x8
     mov r3, r2

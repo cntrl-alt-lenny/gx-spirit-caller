@@ -12,7 +12,7 @@
  * DIFFERENT function than ov008's at the same address — they never co-exist.
  *
  * Shared sinks (already named in main): func_02006e1c / Task_InvokeLocked
- * (command-record/task), func_02094504 (VRAM clear), func_020b377c (scale
+ * (command-record/task), func_02094504 (VRAM clear), _s32_div_f (scale
  * lookup), func_0202c0c0 (glyph), func_0201ef3c (flush).
  */
 #ifndef OV005_CORE_H

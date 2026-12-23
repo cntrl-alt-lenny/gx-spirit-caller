@@ -1,6 +1,4 @@
-/* func_02068ee0: C-42 — 3-helper void thunk with struct offset.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   add r0, r4, #76; bl func_0206a9bc   ; (&self + 76)
  *   mov r0, r4; bl func_02068058        ; (self)
  *   mov r0, r4; bl func_02045364        ; (self)

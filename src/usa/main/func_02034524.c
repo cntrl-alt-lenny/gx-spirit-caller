@@ -1,6 +1,4 @@
-/* func_02034524: C-42 — 7-helper void thunk.
- *
- *   push {r3, lr}
+/* push {r3, lr}
  *   bl func_02032638; bl func_0203315c; bl func_020322fc; bl func_020323a0
  *   bl func_02031e58; bl func_02032074; mov r0, #0; bl func_02034124; pop
  */

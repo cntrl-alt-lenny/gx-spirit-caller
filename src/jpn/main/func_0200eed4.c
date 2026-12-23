@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200eed4 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     alloc/copy + flag-guard + conditional field stores + tail-return
- *   risk:       Copy32(o,p) direction per asm; &&-store keeps r0 as edb8 return (no extra mov); field offsets 0x98/0x9c guessed
- *   confidence: high
- */
 /* func_0200eed4: like func_0200ee8c but a flag (a2==1) gates the
  * func_0200ed9c dispatch, and on a non-null result with a non-null
  * src it records the src pointer @0x98 and the flag @0x9c. */

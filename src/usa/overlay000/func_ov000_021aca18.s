@@ -8,7 +8,7 @@
         .extern func_0201e798
         .extern func_0201e7ac
         .extern func_0207fc40
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov000_021aca18
         .arm
 func_ov000_021aca18:
@@ -81,7 +81,7 @@ func_ov000_021aca18:
     orr r2, r3, r2
     mov r0, r0, lsl #0xe
     str r2, [sl, #0x9c]
-    bl func_020b377c
+    bl _s32_div_f
     mov r1, r0, asr #0x4
     ldr r0, _LIT0
     mov r1, r1, lsl #0x2

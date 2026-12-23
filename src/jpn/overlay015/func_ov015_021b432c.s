@@ -7,7 +7,7 @@
         .extern data_ov015_021b5d08
         .extern data_ov015_021b5d24
         .extern data_ov015_021b6708
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern Ov015_UpdateScrollTarget
         .extern func_ov015_021b23f4
         .extern func_ov015_021b2530
@@ -68,7 +68,7 @@ func_ov015_021b432c:
     cmp sl, r0
     beq .L_4f0
     ldr r8, [r6, #0xa38]
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     ldrh r2, [r4, #0xec]
     mov r1, r9
     mul r1, r2, r1

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207e6f0 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     SCAN loop: BIND count once, reload elem stride, u16 i, ptr return
- *   risk:       needs legacy_sp3 compiler routing for stmfd{lr}+sub sp,#4 frame; binding/i-truncation may differ on mwcc 2.0
- *   confidence: med
- */
 /* func_0207e6f0: linear scan over an offset-linked element list.
  *
  *   stmfd sp!, {lr}

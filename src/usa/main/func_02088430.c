@@ -1,6 +1,4 @@
-/* func_02088430: C-42 — null-check + helper(field) + zero fields.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   ldr r0, [r4, #68]; cmp r0, #0; popeq
  *   bl func_020872e4
  *   mov r0, #0; str r0, [r4, #68]; str r0, [r4, #72]; pop

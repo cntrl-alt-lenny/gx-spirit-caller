@@ -8,10 +8,7 @@
  * f_14), then -- if f_1c < f_14 (signed) -- marks f_1e=3 and increments
  * f_1f. Finally, if f_1f (unsigned) < 2, returns; else clears f_1f and
  * calls func_02048bb4().
- *
- * Style B epilogue (pop {regs, pc}) + sub sp,#4 padding, no r3-spill ->
- * mwcc 1.2/sp4 (.legacy_sp3.c routing), not the default 2.0/sp1p5 tier
- * (see docs/research/sp3-routing-decision.md). */
+ */
 
 typedef struct S02049430 {
     char _pad0[0x4];

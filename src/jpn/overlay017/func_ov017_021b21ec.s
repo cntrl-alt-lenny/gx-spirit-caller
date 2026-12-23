@@ -41,7 +41,7 @@
         .extern func_0208e230
         .extern func_0208e2f4
         .extern func_02094410
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov017_021b2180
         .extern func_ov017_021b2cdc
         .extern func_ov017_021b670c
@@ -358,7 +358,7 @@ func_ov017_021b21ec:
     mov r0, #0x64
     mul r0, r1, r0
     ldr r1, [sp, #0x18]
-    bl func_020b377c
+    bl _s32_div_f
     str r0, [sp, #0x8]
 .L_534:
     cmp r4, #0x0
@@ -369,7 +369,7 @@ func_ov017_021b21ec:
     mov r0, #0x64
     mul r0, r1, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     str r0, [sp, #0x4]
 .L_55c:
     cmp r5, #0x0
@@ -378,7 +378,7 @@ func_ov017_021b21ec:
     mov r0, #0x64
     mul r0, fp, r0
     mov r1, r5
-    bl func_020b377c
+    bl _s32_div_f
     mov r8, r0
 .L_57c:
     ldr r0, [sp, #0x18]
@@ -392,7 +392,7 @@ func_ov017_021b21ec:
     beq .L_5b0
     mov r0, #0x64
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     mov r9, r0
 .L_5b0:
     cmp sl, #0x0
@@ -401,7 +401,7 @@ func_ov017_021b21ec:
     mov r0, #0x64
     mul r0, sl, r0
     ldr r1, [sp, #0x18]
-    bl func_020b377c
+    bl _s32_div_f
     mov sl, r0
 .L_5d0:
     cmp r6, #0x0
@@ -410,7 +410,7 @@ func_ov017_021b21ec:
     mov r0, #0x64
     mul r0, r6, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     mov r4, r0
 .L_5f0:
     cmp r7, #0x0
@@ -419,7 +419,7 @@ func_ov017_021b21ec:
     mov r0, #0x64
     mul r0, r7, r0
     mov r1, r5
-    bl func_020b377c
+    bl _s32_div_f
     mov r5, r0
 .L_610:
     ldr r0, [sp, #0x8]

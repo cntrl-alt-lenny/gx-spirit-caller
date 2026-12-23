@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0205d92c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guarded nested free+null teardown, store-order, mid call
- *   risk:       single-arg free decl vs real 4-arg func_02045364; nested loads keep r4 base — reload-vs-bind matches asm here
- *   confidence: med
- */
 /* func_0205d92c: teardown. If p->_0x8 is set, free its _0x8 and _0xc subobjects
  * (nulling each), then free _0x8 itself and null it. Then func_02059d1c(p),
  * free _0x10 (null), free _0x18 (null).  func_02045364 is the free helper

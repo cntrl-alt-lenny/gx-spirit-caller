@@ -4,7 +4,7 @@
 
         .text
         .extern data_ov008_021b2cc4
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov008_021aba28
         .extern func_ov008_021abac0
         .global func_ov008_021afb08
@@ -18,7 +18,7 @@ func_ov008_021afb08:
     movhi r0, #0x3
     mov r1, r0, lsl #0x1
     mov r0, #0x8a
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, _LIT0
     mov r2, r0, lsl #0x1
     mov r3, #0x15

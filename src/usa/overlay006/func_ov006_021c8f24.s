@@ -5,7 +5,7 @@
         .text
         .extern func_0202160c
         .extern func_0202165c
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov006_021c9b48
         .global func_ov006_021c8f24
         .arm
@@ -23,11 +23,11 @@ func_ov006_021c8f24:
     bge .L_fc
     mov r0, r6
     mov r1, r5
-    bl func_020b377c
+    bl _s32_div_f
     mov r4, r1
     mov r1, r5
     mov r0, r6
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     ldr r0, [r9, #0x88]
     ldr r1, [r9, #0x8c]

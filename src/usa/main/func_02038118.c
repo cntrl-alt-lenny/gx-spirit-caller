@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02038118 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guarded resolve; 4-bit field test; setter; conditional tail call
- *   risk:       v preserved in r4 across call follows from callee-saved param; field offsets guessed; strh r4 implies v stored as-is (int param)
- *   confidence: med
- */
 /* func_02038118: resolve id via func_02037b08, validate a 4-bit field,
  * write arg, optionally notify, return 1/0.
  *

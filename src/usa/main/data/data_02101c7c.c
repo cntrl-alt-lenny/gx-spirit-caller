@@ -1,20 +1,17 @@
-/* Brief 174 bundle-extent generator output.
- *
- * Anchor: data_02101c7c @ 0x02101c7c, size 12 bytes (3 words). Bundle terminates at the next
- * 4-aligned named symbol (0x02101c88).
- *
- * Subsumed placeholder symbols (load relocs to these addresses resolve via
- * patch_module_literals.py post-link — brief 152 workaround #3 mechanism):
- *   - data_02101c80 @ +0x4 (VA 0x02101c80)
- *
- * Bundle extent chosen by tools/cluster_b_bundle_gen.py (brief 174):
- * walk forward through named symbols, pick the first 4-aligned
- * named symbol such that the bundle contains at least 1 non-zero byte
- * (so mwcc emits to .data, not .bss). Reproduces brief 152/155 hand-tuned bundles byte-for-byte.
+/* Bundle covers [0x02101c7c..0x02101c88) = 12 bytes.
+ * The leading 4 zero bytes (value=0 W6-rejected candidate) and the
+ * non-zero neighbour content are claimed together so the .data
+ * section contains non-zero bytes — forcing mwcc to emit into
+ * .data instead of the default .bss for all-zero TUs.
  */
 
-unsigned int data_02101c7c[3] = {
-    0x00000000,
-    0x676e6970,
-    0x00000000,
+/* Zero-valued words here live in .data, not .bss. */
+#pragma explicit_zero_data on
+unsigned int data_02101c7c[1] = {
+    0x00000000,  /* "...." */
+};
+
+unsigned int data_02101c80[2] = {
+    0x676e6970,  /* "ping" */
+    0x00000000,  /* "...." */
 };

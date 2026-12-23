@@ -30,8 +30,8 @@
         .extern func_0208e0e4
         .extern func_02094410
         .extern func_0209445c
-        .extern func_020b3714
-        .extern func_020b3720
+        .extern _ll_udiv
+        .extern _ull_mod
         .global func_ov016_021b3a14
         .arm
 func_ov016_021b3a14:
@@ -379,7 +379,7 @@ func_ov016_021b3a14:
     mov r1, r9
     mov r2, r5
     mov r3, r4
-    bl func_020b3720
+    bl _ull_mod
     ldr r2, [sl, #0x4]
     mov r1, r9
     orr r0, r2, r0, lsl r8
@@ -387,7 +387,7 @@ func_ov016_021b3a14:
     mov r0, r6
     mov r2, fp
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     add r7, r7, #0x1
     mov r6, r0
     mov r9, r1
@@ -404,7 +404,7 @@ func_ov016_021b3a14:
     mov r1, r9
     mov r2, r5
     mov r3, r4
-    bl func_020b3720
+    bl _ull_mod
     ldr r2, [sl, #0x8]
     mov r1, r9
     orr r0, r2, r0, lsl r8
@@ -412,7 +412,7 @@ func_ov016_021b3a14:
     mov r0, r6
     mov r2, fp
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     add r7, r7, #0x1
     mov r6, r0
     mov r9, r1

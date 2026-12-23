@@ -2,7 +2,7 @@
 
         .text
         .extern func_02092fc8
-        .extern func_020b3714
+        .extern _ll_udiv
         .global func_ov004_021df218
         .thumb
 func_ov004_021df218:
@@ -15,7 +15,7 @@ func_ov004_021df218:
     lsl r0, r0, #0x6
     ldr r2, _LIT0
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     add sp, #0x4
     pop {r3}
     bx r3

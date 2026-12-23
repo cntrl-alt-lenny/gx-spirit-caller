@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02037918 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     halfword RMW bit-set; stack-arg call; fn-ptr arg; return &global
- *   risk:       obj/handle types guessed; eval order placing b in callee reg for both stack-arg and a+b should hold but reg-alloc could flip
- *   confidence: med
- */
 /* func_02037918: set a status bit, dispatch a timed/queued worker with
  * a function-pointer callback, then poke a second routine; return the
  * manager pointer.

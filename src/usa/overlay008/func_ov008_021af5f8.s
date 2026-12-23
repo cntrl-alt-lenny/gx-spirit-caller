@@ -7,7 +7,7 @@
         .extern data_ov008_021b2cc4
         .extern func_020221e0
         .extern func_0202bacc
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern Ov008_Rand
         .extern func_ov008_021aecd8
         .extern func_ov008_021af3a0
@@ -111,7 +111,7 @@ func_ov008_021af5f8:
     beq .L_188
     bl Ov008_Rand
     mov r1, sl
-    bl func_020b377c
+    bl _s32_div_f
     add r2, sp, #0x1c
     ldr r1, [r2, r1, lsl #0x2]
     mov r0, r8, lsl #0x1
@@ -120,7 +120,7 @@ func_ov008_021af5f8:
 .L_188:
     bl Ov008_Rand
     mov r1, r7
-    bl func_020b377c
+    bl _s32_div_f
     add r2, sp, #0x10c
     ldr r1, [r2, r1, lsl #0x2]
     mov r0, r8, lsl #0x1
@@ -176,7 +176,7 @@ func_ov008_021af5f8:
     beq .L_274
     bl Ov008_Rand
     mov r1, sl
-    bl func_020b377c
+    bl _s32_div_f
     add r2, sp, #0x1c
     ldr r1, [r2, r1, lsl #0x2]
     mov r0, r8, lsl #0x1
@@ -188,7 +188,7 @@ func_ov008_021af5f8:
 .L_27c:
     bl Ov008_Rand
     mov r1, r7
-    bl func_020b377c
+    bl _s32_div_f
     ldr r0, [fp, r1, lsl #0x2]
     cmp r8, #0x0
     strh r0, [r9, r4]

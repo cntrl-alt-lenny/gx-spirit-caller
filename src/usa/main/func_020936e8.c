@@ -1,0 +1,16 @@
+/* func_020936e8: set both the IRQ (bit 7) and FIQ (bit 6) mask bits of
+ * CPSR, disabling both interrupt classes atomically. Returns the
+ * previous values of bits 6+7 as r0. Companion to OS_DisableIrq, which
+ * only touches the IRQ bit (likely OS_DisableIrqFiq's real NitroSDK
+ * identity, but not renamed here — see func_020936a8.c for why a bare
+ * .s -> .c conversion doesn't also rename).
+ */
+
+asm void func_020936e8(void) {
+    nofralloc
+    mrs     r0, cpsr
+    orr     r1, r0, #0xc0
+    msr     cpsr_c, r1
+    and     r0, r0, #0xc0
+    bx      lr
+}

@@ -1,9 +1,4 @@
-/* func_02046778: compute address &data_0219da14[i] with stride 4.
- *
- * Final residual from brief 017's 41-member cluster (PR #247 + #248
- * matched 34). 3-insn 0x10 with a shape distinct from the other 4 in
- * the cluster.
- */
+/* func_02046778: compute address &data_0219da14[i] with stride 4. */
 
 extern char data_0219da14[];
 

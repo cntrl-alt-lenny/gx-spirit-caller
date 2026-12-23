@@ -19,10 +19,10 @@
  *     pop   {r4, r5, r6, pc}
  */
 
-extern int func_02057ffc(int *a, int p, int n);
+extern int func_02057ffc(void *ctx, void *buf, char *s);
 
-int func_0205add8(int *a, int b, int c) {
-    int base = *a;          /* kept in a callee-saved reg across both calls */
+int func_0205add8(void *a, char *b, char *c) {
+    char *base = *(char **)a;        /* kept in a callee-saved reg across both calls */
     int r = func_02057ffc(a, base + 0x450, b);
     if (r != 0) return r;
     r = func_02057ffc(a, base + 0x450, c);

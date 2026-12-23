@@ -1,7 +1,7 @@
 extern char data_02101164;
 extern char data_02101258;
 extern char data_02101268;
-extern void func_020a6c60(void *file, void *msg, int zero, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern void func_020aadcc(void *dst, void *src, int n);
 
 void func_0206043c(char *dst, char *src, int n) {

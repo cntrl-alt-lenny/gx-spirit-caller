@@ -1,4 +1,4 @@
-/* func_02089b24: family 4c88563e sibling of 02089bd4 — same shape,
+/* func_02089b24: family 4c88563e sibling of 02089aec — same shape,
  * second/third helpers are func_02094d44 / func_02095fb8.
  *
  *     push  {r4, r5, lr}

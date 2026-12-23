@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203a698 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guard chain + u16 field arg + bool-normalize (!=0)
- *   risk:       node f0/f4 offsets guessed; movs r4,r0 early-return and movne/moveq normalize should match
- *   confidence: high
- */
 /* func_0203a698 - resolve a1, two gated calls, return func_0203a644(...)!=0 */
 
 typedef struct {

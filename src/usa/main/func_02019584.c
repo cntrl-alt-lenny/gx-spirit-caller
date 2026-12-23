@@ -1,6 +1,4 @@
-/* func_02019584: SysWork stride-24 entry byte (entry[a1+20]). PERMUTER-matched
- * (brief 363): the commutative `e+a1` add-order is mwcc-canonicalised; the
- * permuter found the var-reuse form that flips it. */
+/* func_02019584: SysWork stride-24 entry byte (entry[a1+20]). */
 extern char *GetSystemWork(void);
 extern int func_020191dc(int);
 int func_02019584(int a0, int a1)

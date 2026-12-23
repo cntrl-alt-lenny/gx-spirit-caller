@@ -1,11 +1,11 @@
-; func_020b375c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _ull_mul — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b375c
+        .global _ull_mul
         .arm
-func_020b375c:
+_ull_mul:
     stmdb sp!, {r4, r5, lr}
     umull r5, r4, r0, r2
     mla r4, r0, r3, r4

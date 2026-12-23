@@ -1,6 +1,4 @@
-/* func_02068b20: C-42 — deref + field+helper + zero + helper.
- *
- *   push {r4, lr}; ldr r4, [r0]
+/* push {r4, lr}; ldr r4, [r0]
  *   ldr r0, [r4, #24]; bl func_02054610
  *   mov r1, #0; mov r0, r4; str r1, [r4, #24]
  *   bl func_02045364; pop

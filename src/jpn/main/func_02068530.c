@@ -1,6 +1,4 @@
-/* func_02068530: C-42 — 2-helper sequence with struct field args.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   ldr r1, [r4]; mov r0, #0; bl func_0206b408       ; (0, self->f0)
  *   ldr r1, [r4, #4]; mov r0, #0; bl func_0206b408   ; (0, self->f4)
  *   pop

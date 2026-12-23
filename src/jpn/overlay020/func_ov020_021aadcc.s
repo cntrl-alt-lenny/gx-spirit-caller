@@ -15,7 +15,7 @@
         .extern func_02001e20
         .extern func_02004f9c
         .extern func_02004fcc
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_ov020_021aa3c0
         .extern func_ov020_021aa620
         .global func_ov020_021aadcc
@@ -25,7 +25,7 @@ func_ov020_021aadcc:
     sub sp, sp, #0x10
     mov r8, r0
     ldr r4, _LIT0
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r1, #0x0
     mov r7, r0
     mov r0, r8

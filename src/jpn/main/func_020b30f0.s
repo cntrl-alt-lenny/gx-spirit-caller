@@ -1,11 +1,11 @@
-; func_020b30f0 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _fmul — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b30f0
+        .global _fmul
         .arm
-func_020b30f0:
+_fmul:
     eor r2, r0, r1
     and r2, r2, #-2147483648
     mov ip, #0xff

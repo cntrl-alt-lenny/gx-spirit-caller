@@ -1,6 +1,4 @@
-/* func_02064338: C-42 — null-check + helper with literals.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   bl func_02062888(self)
  *   cmp r0, #0; moveq r0, #0; popeq    ; orig HAS moveq -> use `return 0`
  *   mov r0, r4; mov r1, #1; mov r2, #4

@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0201c5f8 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Three accessor calls, commutative sum (x0+x1 then +x2) + conditional tail call
- *   risk:       Sum operand order add(x0,x1) then add(x2,..) must match; call-order x2,x0,x1 preserved by temps.
- *   confidence: med
- */
 /* func_0201c5f8: sum of three accessor calls, conditional tail call.
  *   a = r6; GetSystemWork() (discarded);
  *   x2 = func_02019584(a, 2);

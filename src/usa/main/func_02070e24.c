@@ -1,12 +1,4 @@
-/* func_02070e24: copy `(*data->ptr_4)->f_a4` into `arg->f_a4`.
- *
- *     ldr r1, .L_02070f20
- *     ldr r1, [r1, #0x4]       ; r1 = *(p + 0x4) — pointer field
- *     ldr r1, [r1, #0xa4]      ; r1 = src->f_a4
- *     str r1, [r0, #0xa4]      ; arg->f_a4 = r1
- *     bx  lr
- *  .L_02070f20: .word data_021a62f0
- */
+/* func_02070e24: copy `(*data->ptr_4)->f_a4` into `arg->f_a4`. */
 
 typedef struct entry_a4 {
     char _pad[0xa4];

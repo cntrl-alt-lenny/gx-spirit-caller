@@ -1,4 +1,4 @@
-/* func_0205ae18: family 14b92c28 sibling of 0205ae4c — same shape,
+/* func_0205ae18: family 14b92c28 sibling of 0205add8 — same shape,
  * offset 0x440.
  *
  *     push  {r4, r5, r6, lr}
@@ -19,10 +19,10 @@
  *     pop   {r4, r5, r6, pc}
  */
 
-extern int func_02057ffc(int *a, int p, int n);
+extern int func_02057ffc(void *ctx, void *buf, char *s);
 
-int func_0205ae18(int *a, int b, int c) {
-    int base = *a;
+int func_0205ae18(void *a, char *b, char *c) {
+    char *base = *(char **)a;
     int r = func_02057ffc(a, base + 0x440, b);
     if (r != 0) return r;
     r = func_02057ffc(a, base + 0x440, c);

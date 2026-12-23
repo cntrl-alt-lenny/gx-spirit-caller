@@ -1,15 +1,6 @@
 /* func_020821b8: copy a 12-byte triple from arg0 to a global; clear bits
  * 0xa4 of a separate global's f_fc field. Inline ldm/stm struct copy
  * (C-2a form).
- *
- *     ldr   r3, .L_020822c0            ; data_021a18c4 (dst triple)
- *     ldmia r0, {r0, r1, r2}            ; src triple → r0..r2
- *     stmia r3, {r0, r1, r2}            ; store to dst
- *     ldr   r0, .L_020822c4            ; data_021a17d8 (state)
- *     ldr   r1, [r0, #0xfc]
- *     bic   r1, r1, #0xa4
- *     str   r1, [r0, #0xfc]
- *     bx    lr
  */
 
 typedef struct {

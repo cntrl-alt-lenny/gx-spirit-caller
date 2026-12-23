@@ -9,7 +9,7 @@
         .extern func_0202b690
         .extern func_0202bacc
         .extern func_0202e2a4
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov006_021c59f4
         .arm
 func_ov006_021c59f4:
@@ -72,7 +72,7 @@ func_ov006_021c59f4:
     mov r0, #0x3e8
     mul r0, r5, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
 .L_e4:
     str r0, [r8, #0x4]
     add r0, r5, r7
@@ -117,7 +117,7 @@ func_ov006_021c59f4:
     mov r0, #0x3e8
     mul r0, r8, r0
     mov r1, r7
-    bl func_020b377c
+    bl _s32_div_f
 .L_188:
     stmib r9, {r0, r8}
     str r7, [r9, #0xc]

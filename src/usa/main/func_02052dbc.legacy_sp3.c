@@ -1,8 +1,8 @@
 /* func_02052dbc: zero b (12B), then either struct-copy a's sub-object
  * into b (fast path) or route b through func_02053640/func_0205358c.
  *
- * func_0205311c is a tail-call thunk to func_020531a0 elsewhere (its own
- * file declares it void), but its compiled tail-branch leaves func_020531a0's
+ * func_0205311c is a tail-call thunk to func_0205312c elsewhere (its own
+ * file declares it void), but its compiled tail-branch leaves func_0205312c's
  * real return value in r0 for this caller to test -- declare it int-
  * returning here to capture that.
  */

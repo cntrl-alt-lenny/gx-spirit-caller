@@ -30,7 +30,7 @@
         .extern func_0201e564
         .extern func_0202c06c
         .extern func_0208dcb4
-        .extern func_0208de04
+        .extern Vram_GetBankBaseE
         .extern func_0208df2c
         .extern func_0208e0c4
         .extern func_02094410
@@ -354,7 +354,7 @@ func_ov004_021d05cc:
     mov r1, #0x12
     mov r2, #0x3
     bl func_02001cec
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     add r1, r0, #0x20
     mov r0, #0x0
     mov r2, #0x6c0
@@ -367,7 +367,7 @@ func_ov004_021d05cc:
     mov r1, #0x1a
     mul r6, r0, r1
     ldr r7, _LIT17
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     mov r4, r0
     add r0, r7, r6
     mov r1, #0xc
@@ -394,7 +394,7 @@ func_ov004_021d05cc:
     mov r1, #0x12
     mov r2, #0x3
     bl func_02001cec
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     add r1, r0, #0x6e0
     mov r0, #0x0
     mov r2, #0x6c0
@@ -405,7 +405,7 @@ func_ov004_021d05cc:
     mov r0, r0, lsr #0x1d
     bl func_02001d48
     ldr r6, _LIT19
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     mov r4, r0
     mov r0, r6
     mov r1, #0xc

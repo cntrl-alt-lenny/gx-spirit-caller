@@ -10,7 +10,7 @@
         .extern data_ov006_0225e018
         .extern func_0208dcb4
         .extern func_02094410
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov006_021cafcc
         .extern func_ov006_021cb04c
         .global func_ov006_021c0b08
@@ -92,10 +92,10 @@ func_ov006_021c0b08:
     mov r0, #0xa
     mul r1, r5, r0
     mov r0, r8
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r5
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     mov r0, r4
     mov r1, #0x2

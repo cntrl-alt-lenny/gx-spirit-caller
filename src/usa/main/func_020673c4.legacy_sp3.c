@@ -10,19 +10,6 @@
  * After the mode dispatch, a final elapsed-time check against
  * a->field_b0 either returns the literal 20000 or calls
  * func_020661b0(a) and returns its result.
- *
- * sp3 routing: clean 3-reg push {r4,r5,lr} + explicit sub sp,#4 in
- * the .s (no r3-spill), fused pop{regs,pc} epilogue -- the 1.2/sp3
- * signature (docs/research/style-a-epilogue.md), not the default
- * 2.0/sp1p5 tier. Confirmed empirically: the exact same C compiled
- * under 2.0/sp1p5 produces a spurious r3-spill instead of the
- * original's sub sp,#4 pattern; under 1.2/sp3 it reproduces it.
- *
- * .L_174 is reached from two independent origins (b8<=0 directly, OR
- * b8>0-but-delta-too-small) and .L_1d4 similarly merges 3 origins --
- * transcribed with goto (C-55) directly mirroring the disassembly's
- * CFG rather than reconstructed nested if/else, since natural
- * predicate-in-place nesting can't reproduce a genuinely merged label.
  */
 
 typedef struct {

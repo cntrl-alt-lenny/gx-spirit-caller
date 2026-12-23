@@ -29,7 +29,7 @@
         .extern func_02094410
         .extern func_02094688
         .extern func_020aace8
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov006_021b6c1c
         .extern func_ov006_021b6e50
         .extern func_ov006_021c11f0
@@ -809,10 +809,10 @@ func_ov006_021bf738:
     mov r1, #0xa
     mul r1, r7, r1
     mov r0, r5
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r7
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r0, #0x29
     add fp, r0, #0x300
     b .L_b80
@@ -856,10 +856,10 @@ func_ov006_021bf738:
 .L_bfc:
     mov r0, r6
     mul r1, r7, fp
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r7
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r0, #0x29
     add sl, r0, #0x300
     b .L_c24
@@ -1242,10 +1242,10 @@ func_ov006_021bf738:
 .L_11b8:
     mul r1, r4, fp
     mov r0, r5
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r0, #0x29
     add sl, r0, #0x300
     b .L_11e0
@@ -1300,10 +1300,10 @@ _LIT11: .word 0x66666667
 .L_1288:
     mul r1, r7, r4
     mov r0, r6
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r7
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r0, #0x29
     add sl, r0, #0x300
     b .L_12b0

@@ -13,10 +13,7 @@
  *     add   sp, sp, #4
  *     ldmfd sp!, {pc}
  *
- * Brief 246: rescued from brief 245's escape list. Brief 245
- * misdiagnosed this as an objdiff scoring quirk — actual issue is a
- * reg-alloc divergence (r1 vs r2 for the temp). Standard gotcha 7
- * application with a 2-arg pass-through to the helper.
+ * Standard gotcha 7 application with a 2-arg pass-through to the helper.
  */
 struct Func02087528Self { int f0; int pad4; int f8; };
 

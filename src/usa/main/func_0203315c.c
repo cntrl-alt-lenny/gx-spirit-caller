@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0203315c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     null guard (movs+ldmeqia) + linear call sequence
- *   risk:       func_02032e18(p,p) 2nd arg assumed = p; trailing calls assumed take 0
- *   confidence: high
- */
 /* func_0203315c — linear teardown sequence, null-guarded */
 
 extern void func_02033438(void *p);

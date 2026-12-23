@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207c488 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     predicated-return guarded accessor (&& chain); sp2p3 tier
- *   risk:       the && may emit beq-skip instead of the asm's predicated hi-return; head load width assumed word
- *   confidence: high
- */
 /* func_0207c488: guarded accessor -> returns list head (f2270->f4) when
  * f2270!=0 && count>0xc, else 0. Style A epilogue with sub-sp, single
  * push {lr} only (no callee regs needed; func_0207b450 is the only call,

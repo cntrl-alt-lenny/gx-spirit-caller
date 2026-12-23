@@ -19,9 +19,6 @@
  *     orr   r0, r0, #0xff               ; bits 0-7 = 0xff
  *     str   r0, [r4, #0x1c]
  *     pop   {r4, r5, r6, pc}
- *
- * The bic+orr pair on each 4-byte slot is C-22 (adjacent-bitfield)
- * routing — declare each bit window as a separate struct member.
  */
 
 typedef struct {

@@ -24,7 +24,7 @@
         .extern func_0208dd64
         .extern func_0208dfb8
         .extern func_02094410
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov006_021b6e18
         .extern func_ov006_021b9b98
         .extern func_ov006_021c7f5c
@@ -374,10 +374,10 @@ func_ov006_021c81a0:
 .L_50c:
     mul r1, r7, fp
     mov r0, r6
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r7
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     mov r0, r5
     mov r1, #0x2

@@ -7,7 +7,7 @@
         .extern data_ov008_021b2b60
         .extern func_0202b690
         .extern func_0202bacc
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov008_021aa510
         .arm
 func_ov008_021aa510:
@@ -48,7 +48,7 @@ func_ov008_021aa510:
     beq .L_8c
     mul r0, r9, r4
     mov r1, r8
-    bl func_020b377c
+    bl _s32_div_f
 .L_8c:
     str r0, [sl, #0x14]
     ldrh r0, [r5, #0x5a]

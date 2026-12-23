@@ -16,7 +16,7 @@
         .extern func_0201d428
         .extern func_0201e564
         .extern func_0202c06c
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_0208e0c4
         .extern func_0208e118
         .extern OS_SPrintf
@@ -43,7 +43,7 @@ func_ov005_021b0a28:
     mov r0, #0x0
     mov r2, #0x400
     bl func_02094410
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     add r4, r0, #0x640
     mov r0, #0x0
     add r1, r4, #0x4000

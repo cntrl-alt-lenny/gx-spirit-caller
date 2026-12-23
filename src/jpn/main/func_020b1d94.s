@@ -1,11 +1,11 @@
-; func_020b1d94 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _dmul — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b1d94
+        .global _dmul
         .arm
-func_020b1d94:
+_dmul:
     stmdb sp!, {r4, r5, r6, r7, lr}
     eor lr, r1, r3
     and lr, lr, #-2147483648

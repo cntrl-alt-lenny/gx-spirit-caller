@@ -13,7 +13,7 @@
         .extern func_02036540
         .extern func_0207eea8
         .extern func_0207ef74
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov022_021aa5a0
         .extern func_ov022_021aa600
         .extern func_ov022_021ab680
@@ -148,14 +148,14 @@ func_ov022_021aad10:
 .L_94c:
     rsb r1, r7, #0x1e000
     mov r0, #0x1e000000
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, #0x0
     str r0, [sp, #0x40]
     ldr r1, [r6]
     mov r0, r7, lsl #0xb
     str r2, [sp, #0x44]
     str r2, [sp, #0x48]
-    bl func_020b377c
+    bl _s32_div_f
     mov r1, #0x80000
     rsb r0, r0, #0x1000
     str r0, [sp, #0x4c]

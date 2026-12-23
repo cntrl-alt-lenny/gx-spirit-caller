@@ -2,6 +2,6 @@
 
 extern void func_0207fc20(void *p);
 
-void func_0201e7ac(void *p) {
+void func_0201e7ac(void *p, int unused1) {
     func_0207fc20(p);
 }

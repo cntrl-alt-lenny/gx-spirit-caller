@@ -1,4 +1,4 @@
-extern void func_0206b9d8(void);
+extern int func_0206b9d8(void *a, void *b);
 extern void func_0206b8f8(void);
 extern void func_0206b888(void);
 extern void func_0206b818(void);

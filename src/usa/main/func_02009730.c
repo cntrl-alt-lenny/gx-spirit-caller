@@ -1,7 +1,7 @@
 /* func_02009730: minimal pass-through thunk to func_02018b24. */
 
-extern void func_02018b24(void *p);
+extern unsigned int func_02018b24(void);
 
-void func_02009730(void *p) {
-    func_02018b24(p);
+unsigned int func_02009730(void) {
+    return func_02018b24();
 }

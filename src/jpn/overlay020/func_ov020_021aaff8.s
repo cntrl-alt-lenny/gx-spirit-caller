@@ -7,7 +7,7 @@
         .extern data_ov020_021adfc8
         .extern func_0208e118
         .extern func_02094398
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov020_021aaff8
         .arm
 func_ov020_021aaff8:
@@ -33,7 +33,7 @@ func_ov020_021aaff8:
     add r1, r3, #0x1
     add r5, r2, #0x100
     mov r6, #0x55
-    bl func_020b377c
+    bl _s32_div_f
     mov r8, r1
     ldr r0, _LIT3
     add r1, r8, r8, lsl #0x4

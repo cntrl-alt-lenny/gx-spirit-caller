@@ -1,4 +1,4 @@
-/* func_0209f5a4: sibling of func_0209f21c. guard via
+/* func_0209f5a4: sibling of func_0209f128. guard via
  * func_0209da94(1,0xb); bails 3 if node[0x10]==0; otherwise notifies
  * via func_0209dd68(0x13,a0) and submits func_0209dc3c(0x13,0),
  * translating a zero result to 2. */

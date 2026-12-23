@@ -10,7 +10,7 @@
         .extern func_020060f4
         .extern func_02006148
         .extern func_020371b8
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov008_021aa498
         .extern func_ov008_021ac3f0
         .extern func_ov008_021acc24
@@ -249,7 +249,7 @@ func_ov008_021acef4:
     cmp r4, #0x6
     movhi r4, #0x6
     mov r1, r4, lsl #0x1
-    bl func_020b377c
+    bl _s32_div_f
     mul r1, r0, r4
     add r2, r0, #0x8
     add r1, r2, r1, lsl #0x1

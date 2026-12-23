@@ -7,7 +7,7 @@
         .extern func_02006110
         .extern func_02006148
         .extern func_02006178
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_022afa50
         .extern func_ov002_022afad0
         .global func_ov002_022afbb4
@@ -57,7 +57,7 @@ func_ov002_022afbb4:
     sub r1, r3, ip
     add r0, r1, r1, lsr #0x1f
     add r0, r2, r0, asr #0x1
-    bl func_020b377c
+    bl _s32_div_f
 .L_b4:
     str r0, [r4, #0x18]
 .L_b8:
@@ -121,7 +121,7 @@ func_ov002_022afbb4:
     sub r1, r3, ip
     add r0, r1, r1, lsr #0x1f
     add r0, r2, r0, asr #0x1
-    bl func_020b377c
+    bl _s32_div_f
 .L_1a8:
     ldr r1, [r4, #0x2c]
     ldr r2, [sp]

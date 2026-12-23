@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02032294 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     CLASS C: hoist next=node->f4 (r6) before the guard; const k=2 in r4 outside loop.
- *   risk:       movs r7,r0 fuses the head!=0 test with the load; the `mov r4,#2` loop-invariant const must hoist out of the loop (matches asm). If mwcc sinks the 2 into the call site, one mov moves. reshape-able (hoist invariant).
- *   confidence: med
- */
 /* func_02032294: walk a list; for each node, if (node->f10 & 2) and
  * node->f14==0, call func_02031f1c(node, 2) then func_02031e68(head, node).
  * head=r0(r7); first node = head->f8; next = node->f4; stop when next==0.

@@ -1,5 +1,5 @@
 /* func_0200b140: NULL-check + Task_InvokeLocked wrapper — one of 5
- * identical siblings at 0x0200af08..0x0200b178. Caller convention
+ * identical siblings at 0x0200aeec..0x0200b15c. Caller convention
  * matches a per-subsystem dispatcher table.
  *
  *     stmdb sp!, {r3, lr}

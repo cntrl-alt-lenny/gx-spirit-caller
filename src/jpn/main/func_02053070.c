@@ -1,6 +1,4 @@
-/* func_02053070: C-42 — helper-check + signed field check + bool tail.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   add r0, r4, #0x10
  *   bl func_0205312c(&self->f10)
  *   cmp r0, #0; beq L0

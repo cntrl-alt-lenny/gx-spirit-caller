@@ -1,6 +1,4 @@
-/* func_02018d98: SysWork stride-24 entry, bit 0 of f16. PERMUTER-matched
- * (brief 363): `(v<<31)>>31` peepholes to `and#1` under 2.0; the permuter
- * routed the shift amount through vars to keep the orig lsl/lsr. */
+/* func_02018d98: SysWork stride-24 entry, bit 0 of f16. */
 extern char *GetSystemWork(void);
 extern int func_020191dc(int);
 int func_02018d98(int a0)

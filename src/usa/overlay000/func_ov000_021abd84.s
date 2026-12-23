@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_020b3988
+        .extern _u32_div_f
         .global func_ov000_021abd84
         .arm
 func_ov000_021abd84:
@@ -26,7 +26,7 @@ func_ov000_021abd84:
     mul r2, r3, r1
     rsb r1, ip, r0, lsr #0x10
     add r0, r2, r1, lsr #0x1
-    bl func_020b3988
+    bl _u32_div_f
     ldr r1, [r5]
     mov r1, r1, lsl #0x8
     add r1, r4, r1, lsr #0x17

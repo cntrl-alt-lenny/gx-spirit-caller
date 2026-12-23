@@ -10,7 +10,7 @@
         .extern func_020927e4
         .extern func_02092fc8
         .extern func_02096264
-        .extern func_020b3714
+        .extern _ll_udiv
         .global func_02043cec
         .arm
 func_02043cec:
@@ -312,7 +312,7 @@ func_02043cec:
     orr r1, r1, r2, lsr #0x1a
     mov r0, r2, lsl #0x6
     ldr r2, _LIT12
-    bl func_020b3714
+    bl _ll_udiv
     cmp r1, #0x0
     cmpeq r0, #0xfa0
     bls .L_488

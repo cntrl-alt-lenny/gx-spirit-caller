@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020347c0 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     switch dispatch (cmp#1/cmp#2) + tail-return calls + default 0
- *   risk:       callee returns treated as int (tail bl;ldmia) — exact unless they are void with different r0 handling
- *   confidence: high
- */
 /* func_020347c0 — mode dispatch to two calls */
 
 extern int func_020325e0(void);

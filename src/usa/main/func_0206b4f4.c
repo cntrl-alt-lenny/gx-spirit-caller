@@ -1,6 +1,4 @@
-/* func_0206b4f4: C-42 — single helper + struct field stores.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   mov r0, #4; mov r1, #100; mov r2, #0
  *   bl func_02054144(4, 100, 0)
  *   str r0, [r4, #4]

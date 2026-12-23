@@ -29,19 +29,8 @@
  *     ldmia sp!, {r4, lr}
  *     bx    lr
  *
- * **Variable-index C-23 extension — `&base[expr]` forces pool load.**
- * The brief 199 recipe (`volatile int *block; block[CONST_INDEX]`)
- * works for constant-index MMIO. For VARIABLE-index access
- * (`block[ch * 3 + 2]`), mwcc 1.2/sp2p3 will constant-fold and inline
- * the base as `add rN, rN, #0x04000000; ldr [rN, #0xb0]` — losing the
- * pool entry.
- *
- * The brief 203 extension: use `volatile int *dma_ctrl = &dma_base[expr];`
- * (explicit address-of of an array element) — mwcc treats this as a
- * REAL pointer computation that needs the base in a register, so the
- * base is loaded from the pool. Mirror for stores: use byte-offset
- * pointer arithmetic `*(volatile int *)((char *)dma_base + ch*12 + N)`
- * for offsets where the pool-loaded base should be reused.
+ * Mirror for stores: use byte-offset pointer arithmetic `*(volatile int *)((char *)dma_base + ch*12 +
+ * N)` for offsets where the pool-loaded base should be reused.
  *
  * **First write uses different base (`0x04000000`)** — the DMAxSAD
  * register is written via `add r2, ip, #0x04000000; str [r2, #0xb0]`

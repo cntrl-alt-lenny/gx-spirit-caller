@@ -10,7 +10,7 @@
  *     bl Task_InvokeLocked(h)
  *     L_zero: mov r0, #0; pop
  *
- * Sibling family: 4 picks (0201ed3c, 0201ed74, 0201edac, 0201ede4)
+ * Sibling family: 4 picks (0201ece8, 0201ed20, 0201ed58, 0201ed90)
  * with identical shape, different helper2.
  */
 extern int func_0201ecd4(int arg1);

@@ -24,7 +24,7 @@ extern state_t data_02102bb0;
 extern T02104f4c data_02104e6c;
 extern void func_02001cec(state_t *p, int a, int b);
 extern void func_02001d48(int arg);
-extern void *func_0208de04(void);
+extern void *Vram_GetBankBaseE(void);
 extern void func_02094410(int a, void *b, int c);
 extern int func_0202c06c(void *self);
 extern int func_02005488(int a, int b);
@@ -35,11 +35,11 @@ extern void func_02001e74(void *p, void *dst, int val, int shift);
 void func_ov004_021d0450(void *self) {
     func_02001cec(&data_02102bb0, 0x20, 2);
     func_02001d48(data_02104e6c.low3);
-    func_02094410(0, (char *)func_0208de04() + 0xda0, 0x800);
+    func_02094410(0, (char *)Vram_GetBankBaseE() + 0xda0, 0x800);
 
     if (self != 0) {
         int r5 = func_0202c06c(self);
-        void *r4 = func_0208de04();
+        void *r4 = Vram_GetBankBaseE();
         int val = func_02005488(r5, 0xc);
 
         func_02004f3c(&data_02102bb0, r5, (char *)r4 + 0xda0, 0x80 - val / 2, 2, 0xc);

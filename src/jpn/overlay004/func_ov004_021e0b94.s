@@ -2,7 +2,7 @@
 
         .text
         .extern func_020a7274
-        .extern func_020b375c
+        .extern _ull_mul
         .extern func_ov004_021e0088
         .extern func_ov004_021e066c
         .extern func_ov004_021e0954
@@ -90,7 +90,7 @@ func_ov004_021e0b94:
     ldr r1, [sp, #0x20]
     ldr r2, [sp, #0x10]
     asr r3, r2, #0x1f
-    bl func_020b375c
+    bl _ull_mul
     str r0, [sp, #0x24]
     str r1, [sp, #0x8]
 .L_a2:

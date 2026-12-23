@@ -1,0 +1,114 @@
+typedef struct Obj Obj;
+struct Func0208758cSelf;
+
+typedef struct {
+    int current;
+    int target;
+    unsigned short step_incr;
+    unsigned short frames_left;
+    int _reserved;
+} anim_linear_t;
+
+typedef struct Entry {
+    int handle;
+    void *obj;
+    void *extra;
+    char pad0c[0x28];
+    unsigned int id;
+    char pad38[8];
+    anim_linear_t fade;
+    char pad50[0xc];
+    struct Entry *linked;
+    char pad60[8];
+    unsigned short flags;
+    signed char slot;
+    char pad6b[2];
+    signed char index;
+    signed char same;
+    signed char group;
+    char pad70[4];
+    short f74;
+    char pad76[2];
+} Entry;
+
+extern int func_02035fa4(unsigned char *obj);
+extern int func_02036010(void);
+extern void func_02036c18(void);
+extern void func_02036c1c(Entry *p, int clear);
+extern int func_020371fc(void);
+extern int func_020386a4(anim_linear_t *obj, int target, unsigned short frames);
+extern int func_0203c53c(void **p, int unused1);
+extern int func_0208735c(Obj *o);
+extern void func_020874a4(struct Func0208758cSelf *self);
+extern int func_020874e0(unsigned int *p);
+/* Both wrappers forward r1 to their callees (020950dc and 0208786c). */
+extern void func_02087d44(unsigned char **pp, int value);
+extern void func_02087dc8(int **pp);
+extern void func_02087e3c(void **handle, int frames);
+
+void func_02036030(Entry *p, unsigned short frames) {
+    int kind;
+
+    if (p->slot < 0) return;
+    if (p->flags & 0x4003) frames = 0;
+    p->flags &= ~0x101f;
+    kind = (p->id >> 20) & 15;
+    if (frames == 0) {
+        switch (kind) {
+        case 1:
+            func_02087e3c(&p->obj, 0);
+            func_02087dc8((int **)&p->obj);
+            func_02036010();
+            func_02035fa4((unsigned char *)p);
+            break;
+        case 3:
+            func_02087e3c(&p->obj, 0);
+            func_02087dc8((int **)&p->obj);
+            func_02036010();
+            func_02035fa4((unsigned char *)p);
+            break;
+        case 2:
+            func_02087e3c(&p->obj, 0);
+            func_02087dc8((int **)&p->obj);
+            func_02036010();
+            func_02035fa4((unsigned char *)p);
+            break;
+        case 4:
+            func_0203c53c(&p->obj, 0);
+            func_02035fa4((unsigned char *)p);
+            break;
+        case 5:
+            func_020874a4(p->obj);
+            func_020874e0(p->obj);
+            func_0208735c(p->obj);
+            break;
+        }
+        func_02036c1c(p, 1);
+        p->slot = -1;
+        p->handle = 0;
+        p->index = p->same = -1;
+        p->group = -1;
+        p->f74 = 0;
+        p->id = 0;
+        p->flags = 0;
+        p->extra = p->linked = 0;
+        func_020371fc();
+        func_02036c18();
+    } else {
+        p->flags |= 0x400;
+        switch (kind) {
+        case 1:
+        case 2:
+        case 3:
+            func_02087e3c(&p->obj, frames);
+            func_02087d44((unsigned char **)&p->obj, 0);
+            break;
+        case 4:
+            func_0203c53c(&p->obj, frames);
+            break;
+        case 5:
+            func_020386a4(&p->fade, 0, frames);
+            break;
+        }
+    }
+}

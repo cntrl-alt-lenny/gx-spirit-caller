@@ -1,13 +1,4 @@
-/* func_02052764: same shape as func_02052724 on f_604.
- *
- *     ldr r1, .L_020527f4
- *     ldr r1, [r1, #0x0]
- *     cmp r1, #0x0
- *     moveq r0, #0x0
- *     strne r0, [r1, #0x604]
- *     movne r0, #0x1
- *     bx  lr
- */
+/* func_02052764: same shape as func_02052724 on f_604. */
 
 typedef struct {
     char _pad_0[0x604];

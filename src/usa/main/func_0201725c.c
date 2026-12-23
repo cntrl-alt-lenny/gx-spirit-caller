@@ -1,7 +1,6 @@
 /* func_0201725c: read pointer field at offset 0xbb8 of `data_02103fcc`.
  *
- * Sibling of func_020085b8 (offset 0). Brief 017 cluster propagation +
- * literal-substitution exception (offset = 0xbb8).
+ * Sibling of func_020085b8 (offset 0).
  *
  *     ldr r0, .L_xxxx
  *     ldr r0, [r0, #0xbb8]

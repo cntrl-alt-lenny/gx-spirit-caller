@@ -12,7 +12,7 @@
 extern int func_020361fc(int x);
 extern int func_02036260(void);
 
-int func_02036248(int x) {
+int func_02036248(int x, int unused1) {
     if (x == 0) return x;
     func_020361fc(x);
     return func_02036260();

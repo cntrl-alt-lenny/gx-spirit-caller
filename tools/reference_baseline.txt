@@ -5128,10 +5128,6 @@ jpn	src/jpn/main/func_020068d8.c	missing-reloc	.text+0x18 original ABS32 data_02
 jpn	src/jpn/main/func_02006934.c	missing-reloc	.text+0x9c original ABS32 data_02104e3c+0x0 built none
 jpn	src/jpn/main/func_020069d8.c	wrong-target	.text+0x3c original ABS32 data_020c3da8+0x0 built ABS32 data_020c3da4+0x4
 jpn	src/jpn/main/func_020071a8.c	wrong-target	.text+0x50 original ABS32 data_02104e3c+0x0 built ABS32 data_02104e3c_alias+0x0
-jpn	src/jpn/main/func_0200c858.s	missing-reloc	.text+0x1b0 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_0200c858.s	missing-reloc	.text+0x2b8 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_0200cb34.s	missing-reloc	.text+0x1d8 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_0200cb34.s	missing-reloc	.text+0x2e0 original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_0201a738.c	wrong-target	.text+0xa0 original ABS32 data_020b5a3c+0x0 built ABS32 data_020b59c4+0x78
 jpn	src/jpn/main/func_0201c444.c	wrong-target	.text+0xc4 original ABS32 data_020b5940+0x0 built ABS32 data_020b59c4+0x54
 jpn	src/jpn/main/func_0201ccc8.s	missing-reloc	.text+0x6c original PC24 .text-0x8 built none
@@ -5139,50 +5135,21 @@ jpn	src/jpn/main/func_0201ccc8.s	missing-reloc	.text+0xb4 original PC24 .text-0x
 jpn	src/jpn/main/func_020210c8.c	missing-reloc	.text+0x34 original ABS32 data_02194260+0x0 built none
 jpn	src/jpn/main/func_02021104.c	missing-reloc	.text+0x30 original ABS32 data_02194260+0x0 built none
 jpn	src/jpn/main/func_020213d8.c	missing-reloc	.text+0x48 original ABS32 data_02194260+0x0 built none
-jpn	src/jpn/main/func_020243dc.c	missing-reloc	.text+0xb4 original ABS32 data_0219a80c+0x0 built none
-jpn	src/jpn/main/func_0202864c.c	wrong-target	.text+0xb0 original ABS32 data_0219a84c+0x0 built ABS32 data_0219a92c_alias+0x0
-jpn	src/jpn/main/func_0202a178.c	missing-reloc	.text+0x70 original ABS32 data_0219a854+0x0 built none
-jpn	src/jpn/main/func_0202bdf8.s	wrong-target	.text+0xa8 original ABS32 data_020c69c0+0x0 built ABS32 data_020c69bc+0x4
 jpn	src/jpn/main/func_0203e868.c	wrong-target	.text+0x9c original ABS32 data_020bed88+0x0 built ABS32 data_020bed78+0x10
 jpn	src/jpn/main/func_0203e868.c	wrong-target	.text+0xa0 original ABS32 data_020bed90+0x0 built ABS32 data_020bed78+0x18
 jpn	src/jpn/main/func_0203e95c.legacy_sp3.c	wrong-target	.text+0xec original ABS32 data_020bed88+0x0 built ABS32 data_020bee1c+0x10
 jpn	src/jpn/main/func_0203e95c.legacy_sp3.c	wrong-target	.text+0xf0 original ABS32 data_020bed90+0x0 built ABS32 data_020bee1c+0x18
 jpn	src/jpn/main/func_02045fec.s	wrong-target	.text+0x15c original ABS32 data_020ff82c+0x0 built ABS32 data_020ff828+0x4
 jpn	src/jpn/main/func_02048950.s	wrong-target	.text+0x30 original ABS32 data_020ff844+0x0 built ABS32 data_020ff840+0x4
-jpn	src/jpn/main/func_020491fc.s	wrong-target	.text+0x58 original ABS32 data_020ff848+0x0 built ABS32 data_020ff840+0x8
-jpn	src/jpn/main/func_02055f10.s	wrong-target	.text+0x64 original ABS32 data_020ffc60+0x0 built ABS32 data_020ffc5c+0x4
-jpn	src/jpn/main/func_0205c1e4.s	wrong-target	.text+0xe4 original ABS32 data_02100a94+0x0 built ABS32 data_02100a90+0x4
 jpn	src/jpn/main/func_0205fda4.c	wrong-target	.text+0xa0 original ABS32 data_021010f4+0x0 built ABS32 data_021010f0+0x4
 jpn	src/jpn/main/func_020609c8.s	wrong-target	.text+0x8c original ABS32 data_021012fc+0x0 built ABS32 data_021012f8+0x4
-jpn	src/jpn/main/func_02064d88.s	wrong-target	.text+0x178 original ABS32 data_02101478+0x0 built ABS32 data_02101474+0x4
-jpn	src/jpn/main/func_02066774.s	wrong-target	.text+0x1d8 original ABS32 data_02101690+0x0 built ABS32 data_0210168c+0x4
-jpn	src/jpn/main/func_020689ac.s	wrong-target	.text+0x8c original ABS32 data_02101c80+0x0 built ABS32 data_02101c7c+0x4
 jpn	src/jpn/main/func_0206b050.s	wrong-target	.text+0x12c original ABS32 data_02101d1c+0x0 built ABS32 data_02101d18+0x4
-jpn	src/jpn/main/func_020772b0.s	missing-reloc	.text+0x210 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_020772b0.s	missing-reloc	.text+0x3fc original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_020772b0.s	missing-reloc	.text+0x470 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_020772b0.s	missing-reloc	.text+0x4d0 original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_02078374.s	wrong-target	.text+0x38 original ABS32 data_02101fd5+0x0 built ABS32 data_02101ed4+0x101
-jpn	src/jpn/main/func_0207de38.s	wrong-target	.text+0x174 original ABS32 data_02102070+0x0 built ABS32 data_02102024+0x4c
-jpn	src/jpn/main/func_0207de38.s	wrong-target	.text+0x178 original ABS32 data_02102058+0x0 built ABS32 data_02102024+0x34
-jpn	src/jpn/main/func_0207de38.s	wrong-target	.text+0x180 original ABS32 data_0210202c+0x0 built ABS32 data_02102024+0x8
-jpn	src/jpn/main/func_0207dfc0.s	wrong-target	.text+0x78 original ABS32 data_02102040+0x0 built ABS32 data_02102024+0x1c
-jpn	src/jpn/main/func_0207e0dc.s	wrong-target	.text+0x48 original ABS32 data_02102040+0x0 built ABS32 data_02102024+0x1c
-jpn	src/jpn/main/func_0207e0dc.s	wrong-target	.text+0x4c original ABS32 data_0210202c+0x0 built ABS32 data_02102024+0x8
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_020819f8.s	missing-reloc	.text+0x4c original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_020827cc.s	wrong-target	.text+0x36c original ABS32 data_02102104+0x0 built ABS32 data_02102100+0x4
 jpn	src/jpn/main/func_02084278.s	wrong-target	.text+0x7c original ABS32 data_02102110+0x0 built ABS32 data_0210210c+0x4
-jpn	src/jpn/main/func_0209be40.s	wrong-target	.text+0x8c original ABS32 data_021025c4+0x0 built ABS32 data_021025ac+0x18
-jpn	src/jpn/main/func_0209d194.s	missing-reloc	.text+0x74 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_020a6bec.s	wrong-target	.text+0x64 original ABS32 data_02102638+0x0 built ABS32 data_02102624+0x14
-jpn	src/jpn/main/func_020a8c5c.s	wrong-target	.text+0x81c original ABS32 data_021029b8+0x0 built ABS32 data_021029b4+0x4
-jpn	src/jpn/main/func_020a8c5c.s	wrong-target	.text+0x820 original ABS32 data_021029bc+0x0 built ABS32 data_021029b4+0x8
-jpn	src/jpn/main/func_020a94f0.s	wrong-target	.text+0x100 original ABS32 data_02102684+0x0 built ABS32 data_02102624+0x60
 jpn	src/jpn/main/func_020ae380.s	wrong-target	.text+0x8ec original ABS32 data_02102a24+0x0 built ABS32 data_02102a20+0x4
-jpn	src/jpn/main/func_020b0684.s	missing-reloc	.text+0x29c original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_020b1094.s	wrong-target	.text+0x618 original ABS32 data_02102a28+0x0 built ABS32 data_02102a20+0x8
 jpn	src/jpn/overlay001/func_ov001_021ca064.c	wrong-target	.text+0x18c original ABS32 data_ov001_021ca340+0x0 built ABS32 data_ov001_021ca340_alias+0x0
 jpn	src/jpn/overlay002/func_ov002_021b4b04.s	missing-reloc	.text+0xcdc original PC24 .text-0x8 built none
@@ -5305,10 +5272,6 @@ usa	src/usa/main/func_02006934.c	missing-reloc	.text+0x9c original ABS32 data_02
 usa	src/usa/main/func_02006934.c	wrong-target	.text+0xa0 original ABS32 data_02104e3c+0x0 built ABS32 data_02104e3c_alias+0x0
 usa	src/usa/main/func_020069d8.c	wrong-target	.text+0x3c original ABS32 data_020c3da8+0x0 built ABS32 data_020c3da4+0x4
 usa	src/usa/main/func_020071a8.c	wrong-target	.text+0x50 original ABS32 data_02104e3c+0x0 built ABS32 data_02104e3c_alias+0x0
-usa	src/usa/main/func_0200c858.s	missing-reloc	.text+0x1b0 original PC24 .text-0x8 built none
-usa	src/usa/main/func_0200c858.s	missing-reloc	.text+0x2b8 original PC24 .text-0x8 built none
-usa	src/usa/main/func_0200cb34.s	missing-reloc	.text+0x1d8 original PC24 .text-0x8 built none
-usa	src/usa/main/func_0200cb34.s	missing-reloc	.text+0x2e0 original PC24 .text-0x8 built none
 usa	src/usa/main/func_0201a738.c	wrong-target	.text+0xa0 original ABS32 data_020b5a3c+0x0 built ABS32 data_020b59c4+0x78
 usa	src/usa/main/func_0201c444.c	wrong-target	.text+0xc4 original ABS32 data_020b5940+0x0 built ABS32 data_020b59c4+0x54
 usa	src/usa/main/func_0201ccc8.s	missing-reloc	.text+0x6c original PC24 .text-0x8 built none
@@ -5316,50 +5279,21 @@ usa	src/usa/main/func_0201ccc8.s	missing-reloc	.text+0xb4 original PC24 .text-0x
 usa	src/usa/main/func_020210c8.c	missing-reloc	.text+0x34 original ABS32 data_02194260+0x0 built none
 usa	src/usa/main/func_02021104.c	missing-reloc	.text+0x30 original ABS32 data_02194260+0x0 built none
 usa	src/usa/main/func_020213d8.c	missing-reloc	.text+0x48 original ABS32 data_02194260+0x0 built none
-usa	src/usa/main/func_020243dc.c	missing-reloc	.text+0xb4 original ABS32 data_0219a80c+0x0 built none
-usa	src/usa/main/func_0202864c.c	wrong-target	.text+0xb0 original ABS32 data_0219a84c+0x0 built ABS32 data_0219a92c_alias+0x0
-usa	src/usa/main/func_0202a178.c	missing-reloc	.text+0x70 original ABS32 data_0219a854+0x0 built none
-usa	src/usa/main/func_0202bdf8.s	wrong-target	.text+0xa8 original ABS32 data_020c69c0+0x0 built ABS32 data_020c69bc+0x4
 usa	src/usa/main/func_0203e868.c	wrong-target	.text+0x9c original ABS32 data_020bed88+0x0 built ABS32 data_020bed78+0x10
 usa	src/usa/main/func_0203e868.c	wrong-target	.text+0xa0 original ABS32 data_020bed90+0x0 built ABS32 data_020bed78+0x18
 usa	src/usa/main/func_0203e95c.legacy_sp3.c	wrong-target	.text+0xec original ABS32 data_020bed88+0x0 built ABS32 data_020bee1c+0x10
 usa	src/usa/main/func_0203e95c.legacy_sp3.c	wrong-target	.text+0xf0 original ABS32 data_020bed90+0x0 built ABS32 data_020bee1c+0x18
 usa	src/usa/main/func_02045fec.s	wrong-target	.text+0x15c original ABS32 data_020ff82c+0x0 built ABS32 data_020ff828+0x4
 usa	src/usa/main/func_02048950.s	wrong-target	.text+0x30 original ABS32 data_020ff844+0x0 built ABS32 data_020ff840+0x4
-usa	src/usa/main/func_020491fc.s	wrong-target	.text+0x58 original ABS32 data_020ff848+0x0 built ABS32 data_020ff840+0x8
-usa	src/usa/main/func_02055f10.s	wrong-target	.text+0x64 original ABS32 data_020ffc60+0x0 built ABS32 data_020ffc5c+0x4
-usa	src/usa/main/func_0205c1e4.s	wrong-target	.text+0xe4 original ABS32 data_02100a94+0x0 built ABS32 data_02100a90+0x4
 usa	src/usa/main/func_0205fda4.c	wrong-target	.text+0xa0 original ABS32 data_021010f4+0x0 built ABS32 data_021010f0+0x4
 usa	src/usa/main/func_020609c8.s	wrong-target	.text+0x8c original ABS32 data_021012fc+0x0 built ABS32 data_021012f8+0x4
-usa	src/usa/main/func_02064d88.s	wrong-target	.text+0x178 original ABS32 data_02101478+0x0 built ABS32 data_02101474+0x4
-usa	src/usa/main/func_02066774.s	wrong-target	.text+0x1d8 original ABS32 data_02101690+0x0 built ABS32 data_0210168c+0x4
-usa	src/usa/main/func_020689ac.s	wrong-target	.text+0x8c original ABS32 data_02101c80+0x0 built ABS32 data_02101c7c+0x4
 usa	src/usa/main/func_0206b050.s	wrong-target	.text+0x12c original ABS32 data_02101d1c+0x0 built ABS32 data_02101d18+0x4
-usa	src/usa/main/func_020772b0.s	missing-reloc	.text+0x210 original PC24 .text-0x8 built none
-usa	src/usa/main/func_020772b0.s	missing-reloc	.text+0x3fc original PC24 .text-0x8 built none
-usa	src/usa/main/func_020772b0.s	missing-reloc	.text+0x470 original PC24 .text-0x8 built none
-usa	src/usa/main/func_020772b0.s	missing-reloc	.text+0x4d0 original PC24 .text-0x8 built none
 usa	src/usa/main/func_02078374.s	wrong-target	.text+0x38 original ABS32 data_02101fd5+0x0 built ABS32 data_02101ed4+0x101
-usa	src/usa/main/func_0207de38.s	wrong-target	.text+0x174 original ABS32 data_02102070+0x0 built ABS32 data_02102024+0x4c
-usa	src/usa/main/func_0207de38.s	wrong-target	.text+0x178 original ABS32 data_02102058+0x0 built ABS32 data_02102024+0x34
-usa	src/usa/main/func_0207de38.s	wrong-target	.text+0x180 original ABS32 data_0210202c+0x0 built ABS32 data_02102024+0x8
-usa	src/usa/main/func_0207dfc0.s	wrong-target	.text+0x78 original ABS32 data_02102040+0x0 built ABS32 data_02102024+0x1c
-usa	src/usa/main/func_0207e0dc.s	wrong-target	.text+0x48 original ABS32 data_02102040+0x0 built ABS32 data_02102024+0x1c
-usa	src/usa/main/func_0207e0dc.s	wrong-target	.text+0x4c original ABS32 data_0210202c+0x0 built ABS32 data_02102024+0x8
 usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
 usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
 usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
-usa	src/usa/main/func_020819f8.s	missing-reloc	.text+0x4c original PC24 .text-0x8 built none
-usa	src/usa/main/func_020827cc.s	wrong-target	.text+0x36c original ABS32 data_02102104+0x0 built ABS32 data_02102100+0x4
 usa	src/usa/main/func_02084278.s	wrong-target	.text+0x7c original ABS32 data_02102110+0x0 built ABS32 data_0210210c+0x4
-usa	src/usa/main/func_0209be40.s	wrong-target	.text+0x8c original ABS32 data_021025c4+0x0 built ABS32 data_021025ac+0x18
-usa	src/usa/main/func_0209d194.s	missing-reloc	.text+0x74 original PC24 .text-0x8 built none
-usa	src/usa/main/func_020a6bec.s	wrong-target	.text+0x64 original ABS32 data_02102638+0x0 built ABS32 data_02102624+0x14
-usa	src/usa/main/func_020a8c5c.s	wrong-target	.text+0x81c original ABS32 data_021029b8+0x0 built ABS32 data_021029b4+0x4
-usa	src/usa/main/func_020a8c5c.s	wrong-target	.text+0x820 original ABS32 data_021029bc+0x0 built ABS32 data_021029b4+0x8
-usa	src/usa/main/func_020a94f0.s	wrong-target	.text+0x100 original ABS32 data_02102684+0x0 built ABS32 data_02102624+0x60
 usa	src/usa/main/func_020ae380.s	wrong-target	.text+0x8ec original ABS32 data_02102a24+0x0 built ABS32 data_02102a20+0x4
-usa	src/usa/main/func_020b0684.s	missing-reloc	.text+0x29c original PC24 .text-0x8 built none
 usa	src/usa/main/func_020b1094.s	wrong-target	.text+0x618 original ABS32 data_02102a28+0x0 built ABS32 data_02102a20+0x8
 usa	src/usa/overlay001/func_ov001_021ca064.c	wrong-target	.text+0x18c original ABS32 data_ov001_021ca340+0x0 built ABS32 data_ov001_021ca340_alias+0x0
 usa	src/usa/overlay002/func_ov002_021b4b04.s	missing-reloc	.text+0xcdc original PC24 .text-0x8 built none

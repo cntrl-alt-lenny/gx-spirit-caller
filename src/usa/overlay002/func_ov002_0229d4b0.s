@@ -12,7 +12,7 @@
         .extern func_0208b014
         .extern func_0208b020
         .extern func_0208e230
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_0229cfa0
         .extern func_ov002_0229d1b8
         .global func_ov002_0229d4b0
@@ -94,7 +94,7 @@ func_ov002_0229d4b0:
     mov r0, #0x1000000
     cmp r1, #0x0
     rsblt r1, r1, #0x0
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     add r0, sp, #0x1c
     add r1, sp, #0xc

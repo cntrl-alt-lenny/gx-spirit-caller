@@ -3,7 +3,7 @@
 #include "ov010_core.h"
 extern void func_0208c858(void);
 extern void func_0208c79c(int reg, int val);
-extern int func_020b377c(int a, int b);
+extern int _s32_div_f(int a, int b);
 extern void func_ov010_021b5b3c(void);
 extern void func_ov010_021b7c60(void);
 int func_ov010_021b3be4(void) {
@@ -20,7 +20,7 @@ int func_ov010_021b3be4(void) {
     v = *(int *)(data_ov010_021b8c08 + 160) - 4096;
     *(int *)(data_ov010_021b8c08 + 160) = v;
     if (v < 0) *(int *)(d + 100) = 0;
-    func_0208c79c(0x0400006c, func_020b377c(-(*(int *)(d + 100) << 4), *(int *)(d + 104)));
+    func_0208c79c(0x0400006c, _s32_div_f(-(*(int *)(d + 100) << 4), *(int *)(d + 104)));
     if (*(int *)(d + 100) == 0) {
         func_0208c79c(0x0400006c, 0);
         ret = 1;

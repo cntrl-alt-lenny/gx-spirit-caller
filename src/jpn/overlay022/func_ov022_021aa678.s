@@ -34,7 +34,7 @@
         .extern func_0208d7d8
         .extern func_0208d944
         .extern func_02094410
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov022_021aa3c0
         .global func_ov022_021aa678
         .arm
@@ -171,7 +171,7 @@ func_ov022_021aa678:
     mul r1, r3, r1
     ldrsh r1, [r2, r1]
     mov r0, #0x28000
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, _LIT17
     mov ip, #0x0
     ldr r5, [r1, #0x4]

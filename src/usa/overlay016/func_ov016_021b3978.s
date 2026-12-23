@@ -3,8 +3,8 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_020b3714
-        .extern func_020b3720
+        .extern _ll_udiv
+        .extern _ull_mod
         .global func_ov016_021b3978
         .arm
 func_ov016_021b3978:
@@ -22,7 +22,7 @@ func_ov016_021b3978:
     mov r1, r9
     mov r2, fp
     mov r3, #0x0
-    bl func_020b3720
+    bl _ull_mod
     umull r2, r1, r0, r7
     adds r0, r6, r2
     mov r0, r0, lsl #0x10
@@ -31,7 +31,7 @@ func_ov016_021b3978:
     mov r1, r9
     mov r2, #0xa
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     mov r5, r0
     mul r0, r7, r4
     mov r9, r1

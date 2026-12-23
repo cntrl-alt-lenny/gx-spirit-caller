@@ -9,7 +9,8 @@
 extern int func_0204569c(void);
 extern int func_02045730(void);
 
-int func_020332f4(void) {
+/* Every caller passes the func_02032638() object; it is not used here. */
+int func_020332f4(void *p) {
     func_0204569c();
     return func_02045730();
 }

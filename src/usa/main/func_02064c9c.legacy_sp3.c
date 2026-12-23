@@ -8,16 +8,13 @@
  *   bl func_020543b8
  *   cmp r0,#0; ldrne r0,[r0]; moveq r0,#0           ; res ? *res : 0
  *
- * C-74: the local block reserves 0xa4 (164) bytes though only ~10 are
- * ever written -- the callee's true reserved span, not just the
- * visibly-touched bytes. Padding a same-scope array forces the frame
- * size without changing what's written.
+ * Padding a same-scope array forces the frame size without changing what's written.
  */
 
 typedef struct {
     int   field0;   /* +0x0  (r1) */
     short field4;   /* +0x4  (r2, strh) */
-    char  _reserved[0xa4 - 0x4 - 0x8]; /* callee's true reserved span (C-74) */
+    char  _reserved[0xa4 - 0x4 - 0x8]; 
 } Key;
 
 extern int *func_020543b8(void *ctx, Key **wrapper);

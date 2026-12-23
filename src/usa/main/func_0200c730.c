@@ -1,12 +1,4 @@
-/* CAMPAIGN-PREP candidate for func_0200c730 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     shifted-mask set/clear; negative-idx mvn/mov as ?-1:0; field at 0x78
- *   risk:       reshape-able: the value?-1:0 may emit mov/mov instead of asm mvnne/moveq; if so write `if(value)f=-1;else f=0;` if-assign form
- *   confidence: high
- */
-/* func_0200c730 @ 0x0200c74c (main, class D)
+/* func_0200c730 @ 0x0200c730 (main, class D)
  * bit set/clear clone, field at offset 0x78.
  * r0 = obj, r1 = bit index (signed), r2 = value (set vs clear). returns 1.
  *

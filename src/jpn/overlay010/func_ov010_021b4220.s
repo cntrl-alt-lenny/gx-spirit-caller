@@ -18,7 +18,7 @@
         .extern func_02001e20
         .extern func_02004f9c
         .extern func_020051f4
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_0208e118
         .extern func_ov005_021ab2d4
         .extern func_ov010_021b22f4
@@ -43,7 +43,7 @@ func_ov010_021b4220:
     mov r0, r0, asr #0x10
     mov r0, r0, lsl #0x10
     mov r8, r0, lsr #0x10
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r1, #0x0
     mov r7, r0
     mov r0, r4

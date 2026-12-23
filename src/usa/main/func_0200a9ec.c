@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200a9ec (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     :3 unsigned bitfield RMW; (field+1)%6 via /6 umull magic; single base bind
- *   risk:       %6 lowers to umull 0xaaaaaaab + mul/sub; if mwcc picks a different reciprocal sequence or reloads data_02104e6c base the divmod/ldr diverge. reshape-able / struct-guessed.
- *   confidence: med
- */
 /* func_0200a9ec: increment a 3-bit field (mod 6) packed in low bits of the
    dword at data_02104e6c+0x4; return 1. */
 

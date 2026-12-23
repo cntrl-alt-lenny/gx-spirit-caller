@@ -6,7 +6,7 @@
         .extern data_ov020_021adf80
         .extern data_ov020_021adfc8
         .extern func_020943b0
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov020_021adc44
         .global func_ov020_021aa9a0
         .arm
@@ -31,7 +31,7 @@ func_ov020_021aa9a0:
     ldr r6, [r4, #0x88c]
     ldr r1, [r4, #0x888]
     mul r0, r3, r6
-    bl func_020b377c
+    bl _s32_div_f
     cmp r6, #0x0
     add r5, r5, r0
     moveq r0, #0x0
@@ -62,7 +62,7 @@ func_ov020_021aa9a0:
     mov r0, #0x168
     mul r0, r1, r0
     ldr r1, [r4, #0x8c4]
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r0, lsl #0x10
     mov r0, r0, lsr #0x10
     mov r2, r0, lsl #0x10

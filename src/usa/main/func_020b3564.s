@@ -1,12 +1,12 @@
-; func_020b3564 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _ll_sdiv — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_020b377c
-        .global func_020b3564
+        .extern _s32_div_f
+        .global _ll_sdiv
         .arm
-func_020b3564:
+_ll_sdiv:
     stmdb sp!, {r4, r5, r6, r7, fp, ip, lr}
     eor r4, r1, r3
     mov r4, r4, asr #0x1
@@ -23,7 +23,7 @@ func_020b3564:
     orrs r6, r5, r6
     bne .L_54
     mov r1, r2
-    bl func_020b377c
+    bl _s32_div_f
     ands r4, r4, #0x1
     movne r0, r1
     mov r1, r0, asr #0x1f

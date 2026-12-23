@@ -9,7 +9,7 @@
         .extern func_02001cec
         .extern func_0200516c
         .extern func_0202b778
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_0208e118
         .extern func_02094410
         .extern func_ov002_021b0008
@@ -53,7 +53,7 @@ func_ov002_022ab158:
     addeq sp, sp, #0x8
     ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
     str r1, [r6]
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r7, r0
     ldr r0, _LIT2
     mov r1, #0x3e

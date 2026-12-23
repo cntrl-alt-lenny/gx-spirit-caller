@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207dd84 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     magic-compare validator: two early-out guards + ==0x100 bool, leaf
- *   risk:       two literal-pool words must land in order (0x4352414e, 0x0000fffe); ldrh sign/zero of f4 read; movne/moveq bool tail shape; field offsets guessed
- *   confidence: med
- */
 /* func_0207dd84 (main, class A, 0x44) — magic-compare validator returning bool.
  *   ldr r2,[r0]; ldr r1,=0x4352414e; cmp r2,r1; movne r0,#0; bxne lr;
  *   ldrh r2,[r0,#4]; ldr r1,=0x0000fffe; cmp r2,r1; movne r0,#0; bxne lr;

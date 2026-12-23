@@ -11,7 +11,7 @@
         .extern data_ov006_0225e018
         .extern func_0208dcb4
         .extern func_02094410
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov006_021b6c00
         .extern func_ov006_021cafcc
         .extern func_ov006_021cb04c
@@ -165,10 +165,10 @@ func_ov006_021c0cbc:
     mov r1, #0xa
     mul r1, r4, r1
     mov r0, r7
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, [sp, #0x28]
     mov r2, r0
     str r1, [sp]
@@ -181,10 +181,10 @@ func_ov006_021c0cbc:
     mov r1, #0xa
     mul r1, r4, r1
     mov r0, r7
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     mov r0, sl
     mov r1, #0x0
@@ -240,10 +240,10 @@ func_ov006_021c0cbc:
 .L_320:
     mul r1, r7, r9
     mov r0, r4
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r1
     mov r1, r7
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     mov r0, sl
     mov r1, #0x2

@@ -1,0 +1,36 @@
+/* func_020b0044: scalbn from the C library: x times 2 to the power n. */
+extern int func_020b1760(double value);
+extern double func_020aff40(double magnitude, double sign);
+extern double _dmul(double a, double b);
+
+double func_020b0044(double x, int n)
+{
+    int k;
+    int hx;
+    unsigned int lx;
+
+    if (func_020b1760(x) <= 2 || x == 0.0) return x;
+    hx = ((int *)&x)[1];
+    lx = ((int *)&x)[0];
+    k = (hx & 0x7ff00000) >> 20;
+    if (k == 0) {
+        if ((lx | (hx & 0x7fffffff)) == 0) return x;
+        x = _dmul(x, 18014398509481984.0);
+        hx = ((int *)&x)[1];
+        k = ((hx & 0x7ff00000) >> 20) - 54;
+        if (n < -50000) return _dmul(1.0e-300, x);
+    }
+    if (k == 0x7ff) return x + x;
+    k = k + n;
+    if (k > 0x7fe) return _dmul(1.0e300, func_020aff40(1.0e300, x));
+    if (k > 0) {
+        ((int *)&x)[1] = (hx & 0x800fffff) | (k << 20);
+        return x;
+    }
+    if (k <= -54) {
+        if (n > 50000) return _dmul(1.0e300, func_020aff40(1.0e300, x));
+        return _dmul(1.0e-300, func_020aff40(1.0e-300, x));
+    }
+    ((int *)&x)[1] = (hx & 0x800fffff) | ((k + 54) << 20);
+    return _dmul(5.55111512312578270212e-17, x);
+}

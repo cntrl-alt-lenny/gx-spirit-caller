@@ -20,7 +20,7 @@
         .extern func_0207ef74
         .extern func_0207fc40
         .extern func_020a9828
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov020_021aa6cc
         .extern func_ov020_021aa72c
         .extern func_ov020_021aa9a0
@@ -492,14 +492,14 @@ func_ov020_021ac63c:
     ldr r0, [r5, #0x884]
     ldr r1, [r5, #0x880]
     mov r0, r0, lsl #0x4
-    bl func_020b377c
+    bl _s32_div_f
     ldr r2, [r5, #0x884]
     ldr r1, [r5, #0x880]
     sub r2, r2, #0x1000
     mov r4, r0
     mov r0, r2, lsl #0x4
     str r2, [r5, #0x884]
-    bl func_020b377c
+    bl _s32_div_f
     cmp r0, #0x5
     ldrlt r1, [r5, #0xa50]
     orrlt r1, r1, #0x100
@@ -821,7 +821,7 @@ func_ov020_021ac63c:
 .L_1678:
     mov r0, #0x14
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     ldr r2, [r5, #0x87c]
     mov r1, #0x14
     sub r4, r2, #0x1000
@@ -829,7 +829,7 @@ func_ov020_021ac63c:
     mul r0, r4, r1
     ldr r1, [r5, #0x878]
     str r4, [r5, #0x87c]
-    bl func_020b377c
+    bl _s32_div_f
     cmp r4, #0x0
     sub r0, r0, #0xa
     bge .L_16e0
@@ -1037,14 +1037,14 @@ func_ov020_021ac63c:
     add r1, r5, r1, lsl #0x1
     add r1, r1, #0x800
     ldrh r1, [r1, #0xca]
-    bl func_020b377c
+    bl _s32_div_f
     mov r7, r1
     bl func_020a9828
     ldr r1, [r5, #0x8c8]
     add r1, r5, r1, lsl #0x1
     add r1, r1, #0x800
     ldrh r1, [r1, #0xca]
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r4, r7, lsl #0x1
     add r1, r4, r1, lsl #0x1
     add r0, r0, #0x900

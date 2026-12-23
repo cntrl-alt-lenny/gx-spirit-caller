@@ -12,7 +12,7 @@ extern int  func_02096264(int a, int b, int c);
 extern void func_02092484(void *a, void *b, int c);
 extern int data_021a8c50;
 
-int func_0209dc3c(int arg0, unsigned short count, int arg2, int arg3) {
+int func_0209dc3c(int arg0, unsigned short count, int arg2, int arg3, int unused4, int unused5) {
     int *p;
     int i;
     int r;

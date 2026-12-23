@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_020b3988
+        .extern _u32_div_f
         .global func_ov000_021abde8
         .arm
 func_ov000_021abde8:
@@ -29,5 +29,5 @@ func_ov000_021abde8:
     sub r1, r2, r0, lsr #0x18
     add r0, r1, r1, lsr #0x1f
     add r0, r4, r0, asr #0x1
-    bl func_020b3988
+    bl _u32_div_f
     ldmia sp!, {r4, pc}

@@ -5,26 +5,6 @@
  *
  * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
  *
- *     stmdb sp!, {r4, lr}
- *     ldr   r3, .L_02037c9c         ; r3 = &data_0219b2f0[0]
- *     cmp   r2, #0x0                ; compare arg frames
- *     add   r4, r3, r0, lsl #0x4    ; r4 = &data_0219b2f0[index]
- *     mov   r3, r1, lsl #0x8        ; r3 = target_q24_8
- *     moveq r2, #0x1                ; frames == 0 ? -> 1
- *     str   r3, [r4, #0x4]          ; entry->target
- *     strh  r2, [r4, #0xa]          ; entry->frames_left (clamped)
- *     cmp   r2, #0x0                ; dead re-check (r2 is now nonzero)
- *     ldmeqia sp!, {r4, pc}         ; — unreachable branch
- *     ldr   r0, [r4, #0x0]          ; entry->current
- *     mov   r1, r2
- *     sub   r0, r3, r0
- *     blx   Div
- *     cmp   r0, #0x0
- *     moveq r0, #0x1
- *     strh  r0, [r4, #0x8]          ; entry->step_incr
- *     ldmia sp!, {r4, pc}
- *     .L_02037c9c: .word data_0219b2f0
- *
  * 18 ARM instructions + 1 literal-pool word, 0x4c bytes.
  *
  * Differences from func_0203c594:

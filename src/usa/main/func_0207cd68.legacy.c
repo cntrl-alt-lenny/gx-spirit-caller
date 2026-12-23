@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0207cd68 (main, class B) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     unsigned threshold ladder -> movcs/bcs cascade; sp2p3 tier
- *   risk:       mwcc may reorder thresholds or use a table; ladder must keep descending-test order; ret reg r1->r0 move
- *   confidence: high
- */
 /* func_0207cd68: threshold ladder (class B) returning 0/1/2/3 by unsigned
  * thresholds of func_0207cda8(). cmp/movcs/bcs cascade == if/else-if with
  * UNSIGNED compares (>=). Style A epilogue with sub-sp, push {lr} ->

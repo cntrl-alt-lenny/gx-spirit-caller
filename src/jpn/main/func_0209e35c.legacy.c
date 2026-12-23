@@ -1,5 +1,5 @@
-/* func_0209e35c: sibling of func_0209e788 (func_0209db98 early-out)
- * and func_0209e628/func_0209f514 (func_0209dbb4()->field_4 "node"
+/* func_0209e35c: sibling of func_0209e694 (func_0209db98 early-out)
+ * and func_0209e534/func_0209f420 (func_0209dbb4()->field_4 "node"
  * pointer, re-read fresh before each func_020927e4-guarded access).
  * func_0209dbb4() is called ONCE and cached in "obj" (matching the
  * shipped sibling shape) -- obj->field_4 is re-read fresh at each

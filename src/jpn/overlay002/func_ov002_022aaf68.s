@@ -9,10 +9,10 @@
         .extern func_02001cec
         .extern func_0200516c
         .extern func_0202b0ac
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_0208e118
         .extern func_02094410
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov002_022aaf68
         .arm
 func_ov002_022aaf68:
@@ -38,7 +38,7 @@ func_ov002_022aaf68:
     str r5, [r6]
     mov r8, r0, lsr #0x10
     mov r5, r1, lsr #0x10
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r7, r0
     ldr r0, _LIT1
     mov r1, #0x3e
@@ -98,7 +98,7 @@ func_ov002_022aaf68:
     mov r1, r0, lsl #0x3
     add r0, r2, #0x1
     add r1, r1, #0x60
-    bl func_020b377c
+    bl _s32_div_f
     str r1, [r6, #0x14]
     mov r0, r1, asr #0x2
     ldr r3, [r6, #0x1c]

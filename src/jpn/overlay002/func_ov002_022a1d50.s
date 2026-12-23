@@ -8,7 +8,7 @@
         .extern data_ov002_022d0e4c
         .extern data_ov002_022d19bc
         .extern func_020371b8
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_021afae4
         .extern func_ov002_0229f0d0
         .extern func_ov002_022a0e7c
@@ -128,7 +128,7 @@ func_ov002_022a1d50:
     ldr r1, [r6, #0x194]
     add r0, r4, r1
     sub r0, r0, #0x1
-    bl func_020b377c
+    bl _s32_div_f
     str r1, [r6, #0x14]
     b .L_75c
 .L_64c:
@@ -179,7 +179,7 @@ func_ov002_022a1d50:
 .L_6ec:
     ldr r1, [r6, #0x194]
     add r0, r4, #0x1
-    bl func_020b377c
+    bl _s32_div_f
     str r1, [r6, #0x14]
     b .L_75c
 .L_700:
@@ -190,7 +190,7 @@ func_ov002_022a1d50:
     ldr r1, [r6, #0x24]
     add r0, r1, r1, lsr #0x1f
     add r0, r5, r0, asr #0x1
-    bl func_020b377c
+    bl _s32_div_f
     mov r0, r6
     str r1, [r6, #0x20]
     bl func_ov002_022a0fec

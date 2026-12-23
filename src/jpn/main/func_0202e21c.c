@@ -1,6 +1,6 @@
 extern int func_0202b884(void);
 
-int func_0202e21c(void)
+int func_0202e21c(int unused0)
 {
     switch (func_0202b884()) {
     case 1:

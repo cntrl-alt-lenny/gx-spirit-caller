@@ -1,23 +1,4 @@
-/* func_0206cc48: critsec — disable, conditional dispatch, restore (sp2p3 .legacy.c).
- *
- *     push  {r4, r5, r6, lr}
- *     ldr   r6, [r0, #0x64]
- *     bl    OS_DisableIrq
- *     ldr   r4, [r6, #0xf8]
- *     mov   r5, r0
- *     cmp   r4, #0x0
- *     beq   .L_0206cce8
- *     mov   r1, #0x0
- *     mov   r0, r4
- *     str   r1, [r6, #0xf8]
- *     bl    func_02070844
- * .L_0206cce8:
- *     mov   r0, r5
- *     bl    OS_RestoreIrq
- *     mov   r0, r4
- *     pop   {r4, r5, r6, lr}
- *     bx    lr
- */
+/* func_0206cc48: critsec — disable, conditional dispatch, restore (sp2p3 .legacy.c). */
 
 typedef struct inner_0206ccbc {
     char    _pad[0xf8];

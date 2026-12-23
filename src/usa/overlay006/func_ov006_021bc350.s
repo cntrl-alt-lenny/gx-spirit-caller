@@ -15,7 +15,7 @@
         .extern func_0202160c
         .extern func_0202165c
         .extern func_0202bb88
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov006_021b6c1c
         .extern func_ov006_021b7be0
         .extern func_ov006_021c6ad0
@@ -455,7 +455,7 @@ func_ov006_021bc350:
     ldr r2, [r7, #0x10]
     ldr r1, [sp, #0xc]
     sub r1, r2, r1
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, [sp, #0x2c]
     add r0, r1, r0
     str r0, [sp, #0x2c]

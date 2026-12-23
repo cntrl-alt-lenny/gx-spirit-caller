@@ -5,7 +5,7 @@
         .text
         .extern data_ov015_021b5d08
         .extern data_ov015_021b5d24
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov005_021ab028
         .extern func_ov005_021ab778
         .extern func_ov005_021aba20
@@ -65,7 +65,7 @@ func_ov015_021b3f44:
     ble .L_ec
     mov r0, r6
     mov r1, r9
-    bl func_020b377c
+    bl _s32_div_f
     cmp r1, r9, asr #0x1
     blt .L_c4
     ldr r0, [r4, #0xa84]

@@ -6,7 +6,7 @@
         .extern data_ov002_022ca48c
         .extern data_ov002_022ca48e
         .extern data_ov002_022d008c
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_022b0348
         .global func_ov002_022b12b0
         .arm
@@ -47,7 +47,7 @@ func_ov002_022b12b0:
     mulgt r1, r0, r1
     bgt .L_ff4
     rsb r1, r1, #0x0
-    bl func_020b377c
+    bl _s32_div_f
     mov r1, r0
 .L_ff4:
     mov r0, r1

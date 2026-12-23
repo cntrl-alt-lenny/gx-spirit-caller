@@ -10,7 +10,7 @@
         .extern func_02023134
         .extern func_0202b998
         .extern OS_SPrintf
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov006_021b5fa4
         .extern func_ov006_021b69d8
         .extern func_ov006_021b6c00
@@ -184,17 +184,17 @@ func_ov006_021c3b6c:
     ldrgt r4, [sp, #0x10]
     mov r0, r5
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     mov r6, r1
     mov r0, #0xb4
     mul r0, r6, r0
     sub r1, r4, #0x1
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r0, #0x26
     str r0, [sp, #0x28]
     mov r0, r5
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     sub r1, r4, r6
     str r1, [sp, #0x20]
     mov r1, #0x1c
@@ -209,7 +209,7 @@ func_ov006_021c3b6c:
     sub r1, r0, #0x1
     mov r0, #0xb4
     mul r0, r5, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r0, #0x26
     str r0, [sp, #0x28]
     rsb r0, r5, #0xf
@@ -224,7 +224,7 @@ func_ov006_021c3b6c:
     sub r1, r0, #0x1
     mov r0, #0xb4
     mul r0, r5, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r0, #0x26
     str r0, [sp, #0x28]
     rsb r0, r5, #0x1e

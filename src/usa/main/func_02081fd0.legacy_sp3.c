@@ -17,8 +17,8 @@
  *     ldr   r0, .L_dst             ; r0 = &data_021a1938 (the return value)
  *     add   sp, sp, #0x4
  *     ldmfd sp!, {pc}
- * .L_src:  .word 0x021a18b8
- * .L_dst:  .word 0x021a1a18
+ * .L_src:  .word 0x021a17d8
+ * .L_dst:  .word 0x021a1938
  *
  * 14 insns + 2 pool = 0x40 bytes. Sibling func_02082010 differs only in
  * the second pool word (data_021a1908 instead of data_021a1938).

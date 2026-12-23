@@ -13,7 +13,7 @@
         .extern func_0202c06c
         .extern func_020371b8
         .extern OS_SPrintf
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov005_021aa3f0
         .extern func_ov017_021b2c5c
         .extern func_ov017_021b4234
@@ -168,7 +168,7 @@ func_ov017_021b5030:
     str r5, [r4, #0xc]
     ldr r1, [r4, #0x14]
     add r0, r5, #0x5
-    bl func_020b377c
+    bl _s32_div_f
     add r8, r5, #0x6
     ldr r3, _LIT5
     ldr r7, [r4, #0x4]
@@ -258,7 +258,7 @@ func_ov017_021b5030:
     subs r0, r5, #0x1
     bmi .L_7a0
     ldr r1, [r4, #0x14]
-    bl func_020b377c
+    bl _s32_div_f
     add r8, r5, #0x7
     ldr r3, _LIT5
     ldr r7, [r4, #0x4]
@@ -387,7 +387,7 @@ func_ov017_021b5030:
     subs r0, r5, #0x1
     bmi .L_e30
     ldr r1, [r4, #0x14]
-    bl func_020b377c
+    bl _s32_div_f
     add r8, r5, #0x7
     ldr r3, _LIT5
     ldr r7, [r4, #0x4]
@@ -465,7 +465,7 @@ func_ov017_021b5030:
     adds r0, r0, r8
     bmi .L_ab0
     ldr r1, [r4, #0x14]
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r9, r8
     ldr r2, _LIT5
     add r0, r0, #0x7
@@ -538,7 +538,7 @@ func_ov017_021b5030:
     ldr r5, [r4, #0xc]
     ldr r1, [r4, #0x14]
     add r0, r5, #0x5
-    bl func_020b377c
+    bl _s32_div_f
     add r8, r5, #0x6
     ldr r3, _LIT5
     ldr r7, [r4, #0x4]
@@ -615,7 +615,7 @@ func_ov017_021b5030:
     ldr r1, [r4, #0x14]
     add r0, r9, #0x1
     add r0, r0, r8
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r9, r8
     ldr r2, _LIT5
     add r0, r0, #0x2
@@ -696,7 +696,7 @@ func_ov017_021b5030:
     adds r0, r0, r8
     bmi .L_e24
     ldr r1, [r4, #0x14]
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r9, r8
     ldr r2, _LIT5
     add r0, r0, #0x7

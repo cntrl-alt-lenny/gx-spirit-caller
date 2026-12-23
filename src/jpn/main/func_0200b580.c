@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0200b580 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     alloc + null-guard + STORE-ORDER field stores (base+off vs plain)
- *   risk:       src/dst offsets guessed; store order assumed to match source order; alloc-null guard via movs result
- *   confidence: med
- */
 /* func_0200b580 — alloc a 0x18 task, zero it, then store six fields (base+off and plain). */
 
 extern void *Task_PostLocked(int size, int align, int flags);

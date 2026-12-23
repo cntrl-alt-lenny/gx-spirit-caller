@@ -14,8 +14,8 @@
         .extern func_02001d48
         .extern func_0208dcb4
         .extern func_0208dd64
-        .extern func_0208de04
-        .extern func_0208de58
+        .extern Vram_GetBankBaseE
+        .extern Vram_GetBankBaseCD
         .extern func_0208deac
         .extern func_0208dfb8
         .extern func_0208e0c4
@@ -88,14 +88,14 @@ func_ov005_021ab308:
     b .L_11c
     b .L_134
 .L_ec:
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     add r0, r0, #0x20
     str r0, [r5, #0x18]
     bl func_0208e118
     str r0, [r5, #0x20]
     b .L_148
 .L_104:
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     add r0, r0, #0x20
     str r0, [r5, #0x18]
     bl func_0208e0c4

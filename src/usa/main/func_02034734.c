@@ -1,6 +1,4 @@
-/* func_02034734: C-42 — 3-way switch on helper return.
- *
- *   push {r3, lr}
+/* push {r3, lr}
  *   bl func_020325e0
  *   cmp r0, #1; beq L1
  *   cmp r0, #2; beq L2

@@ -8,17 +8,6 @@
  * `func_0202b2c8`, `func_0202b2e8`, …) all go through the same
  * `data_0219a85c.p0->...` shape with different field offsets.
  *
- *     cmp   r0, #0xfa0
- *     movlt r0, #0x0
- *     bxlt  lr
- *     ldr   r1, .L_0202b0dc          ; &data_0219a85c
- *     sub   r0, r0, #0xfa0
- *     ldr   r1, [r1, #0x0]           ; r1 = data_0219a85c.p0
- *     mov   r0, r0, lsl #0x1         ; id_off * sizeof(u16)
- *     ldr   r1, [r1, #0x34]          ; r1 = p0->table_34
- *     ldrh  r0, [r1, r0]
- *     bx    lr
- *
  * 10 insns + 1 pool word = 0x2c bytes.
  *
  * Note the interleaving: `sub` fills the load-use gap between the

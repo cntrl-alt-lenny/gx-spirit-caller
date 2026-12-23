@@ -11,10 +11,8 @@
  *     add   sp, sp, #4
  *     pop   {r4, r5, pc}
  *
- * Brief 241 C-42 sub-shape (legacy_sp3 + dup-helper). The helper
- * is called twice (re-reads the pointer each time — TBAA
- * conservatism). Routes through *.legacy_sp3.c for the `sub sp,
- * sp, #4` prologue + style A pop.
+ * The helper is called twice (re-reads the pointer each time — TBAA conservatism). Routes through
+ * *.legacy_sp3.c for the `sub sp, sp, #4` prologue + style A pop.
  */
 struct Func02049f38Target {
     char pad[26];

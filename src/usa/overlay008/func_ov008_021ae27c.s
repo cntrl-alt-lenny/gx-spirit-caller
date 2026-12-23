@@ -8,7 +8,7 @@
         .extern data_ov008_021b2ca8
         .extern func_02005d90
         .extern func_020943b0
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov008_021ab3a4
         .extern func_ov008_021ab95c
         .global func_ov008_021ae27c
@@ -96,7 +96,7 @@ func_ov008_021ae27c:
     movle r0, r5
     mov r1, r0, lsl #0x1
     mov r0, #0xc8
-    bl func_020b377c
+    bl _s32_div_f
     str r0, [sp, #0x10]
     b .L_8c0
 .L_8a4:
@@ -105,7 +105,7 @@ func_ov008_021ae27c:
     movle r0, r5
     mov r1, r0, lsl #0x1
     mov r0, #0xe8
-    bl func_020b377c
+    bl _s32_div_f
     str r0, [sp, #0x10]
 .L_8c0:
     cmp r7, #0x7

@@ -10,10 +10,6 @@
  *     mov   r0, r0, lsl #0x10
  *     mov   r0, r0, lsr #0x10
  *     ldmia sp!, {r3, pc}
- *
- * 6 ARM instructions, 0x18 bytes. The `(x << 16) >> 16` shift-shift
- * idiom is mwcc-ARM's standard codegen for `(unsigned short)x` — see
- * brief 013's shift-shift note.
  */
 
 extern char *GetSystemWork(void);

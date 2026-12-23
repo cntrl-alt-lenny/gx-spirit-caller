@@ -1,6 +1,4 @@
-/* func_0202f524: C-42 — conditional helper2 + literal-1 + tail-call.
- *
- *   push {r4, lr}; mov r4, r0
+/* push {r4, lr}; mov r4, r0
  *   bl func_0202ea74         ; helper1(self)
  *   cmp r0, #0; movne r0, #1; popne          ; if != 0, return 1
  *   mov r0, r4

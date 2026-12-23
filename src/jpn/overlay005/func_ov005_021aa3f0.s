@@ -7,7 +7,7 @@
         .extern func_02006148
         .extern func_02006160
         .extern func_02006178
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov005_021aa3f0
         .arm
 func_ov005_021aa3f0:
@@ -56,7 +56,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r8
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r1, r8, r0
     b .L_d4
 .L_b8:
@@ -65,7 +65,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r9
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r1, r9, r0
 .L_d4:
     ldr r0, [sp]
@@ -82,7 +82,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r4
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r3, r4, r0
     b .L_130
 .L_114:
@@ -91,7 +91,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r9
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r3, r9, r0
 .L_130:
     ldrsh r1, [r7, #0x52]
@@ -122,7 +122,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r9
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r1, r9, r0
     b .L_1c4
 .L_1a4:
@@ -132,7 +132,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r8
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r1, r8, r0
 .L_1c4:
     ldr r0, [sp, #0x4]
@@ -148,7 +148,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r9
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r3, r9, r0
     b .L_220
 .L_200:
@@ -158,7 +158,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r4
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     add r3, r4, r0
 .L_220:
     ldrsh r1, [r7, #0x50]
@@ -239,7 +239,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r4
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
     b .L_36c
 .L_350:
     ldrsh r4, [r7, #0x4c]
@@ -248,7 +248,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r4
     mul r0, r2, r0
-    bl func_020b377c
+    bl _s32_div_f
 .L_36c:
     cmp r6, #0x0
     add r0, r4, r0
@@ -313,7 +313,7 @@ func_ov005_021aa3f0:
     sub r0, r0, r8
     mul r0, r1, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     b .L_47c
 .L_45c:
     ldrsh r8, [r7, #0x4c]
@@ -323,7 +323,7 @@ func_ov005_021aa3f0:
     sub r0, r0, r8
     mul r0, r1, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
 .L_47c:
     cmp r9, #0x0
     ldreqsh r1, [r7, #0x4e]
@@ -344,7 +344,7 @@ func_ov005_021aa3f0:
     mov r1, r4
     sub r0, r0, sl
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
     b .L_4e4
 .L_4cc:
     ldrsh sl, [r7, #0x4c]
@@ -352,7 +352,7 @@ func_ov005_021aa3f0:
     mov r1, r4
     sub r0, r0, sl
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
 .L_4e4:
     add r1, sl, r0
     add r0, r8, r5
@@ -365,7 +365,7 @@ func_ov005_021aa3f0:
     mov r1, r4
     sub r0, r0, r5
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
     b .L_530
 .L_518:
     ldrsh r5, [r7, #0x4c]
@@ -373,7 +373,7 @@ func_ov005_021aa3f0:
     mov r1, r4
     sub r0, r0, r5
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
 .L_530:
     add r0, r5, r0
     sub r5, r0, r8
@@ -384,14 +384,14 @@ func_ov005_021aa3f0:
     ldrsh r0, [r7, #0x56]
     mov r1, r4
     sub r0, r0, sl
-    bl func_020b377c
+    bl _s32_div_f
     b .L_56c
 .L_558:
     ldrsh sl, [r7, #0x4c]
     ldrsh r0, [r7, #0x54]
     mov r1, r4
     sub r0, r0, sl
-    bl func_020b377c
+    bl _s32_div_f
 .L_56c:
     cmp r9, #0x0
     ldreqsh r1, [r7, #0x4e]
@@ -407,7 +407,7 @@ func_ov005_021aa3f0:
     sub r0, r0, r1
     mul r0, r4, r0
     mov r1, r6
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, [r7, #0x30]
     cmp r0, r1
     beq .L_9cc
@@ -519,7 +519,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r5
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
     b .L_774
 .L_758:
     ldrsh r5, [r7, #0x4c]
@@ -528,7 +528,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r5
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
 .L_774:
     add r0, r5, r0
     cmp r6, r0
@@ -543,7 +543,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r6
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
     b .L_7c8
 .L_7ac:
     ldrsh r6, [r7, #0x4c]
@@ -552,7 +552,7 @@ func_ov005_021aa3f0:
     ldr r1, [r7, #0x8]
     sub r0, r0, r6
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
 .L_7c8:
     add r0, r6, r0
     cmp r5, r0
@@ -614,7 +614,7 @@ func_ov005_021aa3f0:
     sub r0, r0, r6
     mul r0, r5, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     b .L_8d4
 .L_8b4:
     ldrsh r6, [r7, #0x4c]
@@ -624,7 +624,7 @@ func_ov005_021aa3f0:
     sub r0, r0, r6
     mul r0, r5, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
 .L_8d4:
     ldrsh r1, [r7, #0x52]
     add r2, r6, r0
@@ -644,7 +644,7 @@ func_ov005_021aa3f0:
     sub r0, r0, r8
     mul r0, r5, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     b .L_940
 .L_920:
     ldrsh r8, [r7, #0x4c]
@@ -654,7 +654,7 @@ func_ov005_021aa3f0:
     sub r0, r0, r8
     mul r0, r5, r0
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
 .L_940:
     ldrsh r1, [r7, #0x50]
     add r2, r8, r0

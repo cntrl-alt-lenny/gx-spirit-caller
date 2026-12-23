@@ -7,7 +7,7 @@
         .extern data_ov010_021b90b4
         .extern data_ov010_021b9160
         .extern data_ov010_021b92d0
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_ov010_021b228c
         .extern func_ov010_021b23f4
         .extern func_ov010_021b2530
@@ -61,7 +61,7 @@ func_ov010_021b4c58:
     cmp sl, r0
     beq .L_6d8
     ldr r8, [r5]
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     ldrh r2, [r5, #0x4]
     mov r3, r9
     mov r1, r0

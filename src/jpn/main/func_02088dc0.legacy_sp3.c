@@ -1,4 +1,4 @@
-/* func_02088dc0: sibling of 02088e6c (f4 != 1 check). */
+/* func_02088dc0: sibling of 02088d84 (f4 != 1 check). */
 struct F02088ea8 {
     void *f0;
     int f4;

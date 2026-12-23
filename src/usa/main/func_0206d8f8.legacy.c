@@ -5,22 +5,6 @@
  * before finally calling func_0206d7e0(a,b,c,d,e,dispatch_flag) and
  * returning its result -- with a trailing, result-discarded call to
  * func_02092660(a->field_68+0xe0) squeezed in before the return.
- *
- * legacy (sp2p3) routing: every exit in the .s is a SEPARATE
- * pop{regs} + bx lr (2-step, Style A), not a fused pop{regs,pc} --
- * see docs/research/style-a-epilogue.md.
- *
- * .L_240 and .L_250/.L_26c are each reached from two independent
- * origins in the disassembly -- transcribed with goto (C-55)
- * mirroring the CFG directly rather than reconstructed nesting.
- * The f&4 / field_72 dispatch also needed exact branch-polarity
- * matching (C-55): the fallthrough block is func_020925a4, not
- * func_020926d0 -- a combined `(f&4)||(field_72==0)` if/goto produces
- * the opposite layout. field_70 is read twice in two adjacent ifs
- * (C-51 style, `&4` then `&8`); mwcc CSEs a plain double read into one
- * load, so the volatile cast forces the original's two separate
- * ldrsh instructions. a->field_68+0xe0 is likewise recomputed at
- * each of its 3 use sites rather than cached in one `p`.
  */
 
 typedef struct {
@@ -36,9 +20,9 @@ extern int func_0206e430(void);
 extern int func_020925a4(void *p);
 extern int func_020926d0(void *p);
 extern int func_02092660(void *p);
-extern int func_0206d7e0(Obj_0206d96c_t *a, int b, int c, int d, int e, int flag);
+extern int func_0206d7e0(Obj_0206d96c_t *a, char *b, int c, unsigned short d, int e, int flag);
 
-int func_0206d8f8(Obj_0206d96c_t *a, int b, int c, int d, int e, int f) {
+int func_0206d8f8(Obj_0206d96c_t *a, char *b, int c, unsigned short d, int e, int f) {
     int ok;
     int result;
     void *p;

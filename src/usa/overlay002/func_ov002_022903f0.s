@@ -8,7 +8,7 @@
         .extern data_ov002_022cf098
         .extern data_ov002_022d008c
         .extern func_0202b95c
-        .extern func_020b3988
+        .extern _u32_div_f
         .extern func_ov002_021afff0
         .extern func_ov002_021bb82c
         .extern func_ov002_021c3a04
@@ -502,7 +502,7 @@ func_ov002_022903f0:
 .L_69c:
     add r0, r8, #0x1
     ldr r1, [r6, #0xc]
-    bl func_020b3988
+    bl _u32_div_f
     mov r8, r1
     mov r0, r7
     mov r1, r4

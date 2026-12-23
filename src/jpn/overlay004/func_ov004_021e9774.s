@@ -9,8 +9,8 @@
         .extern func_020445c0
         .extern func_02093a20
         .extern func_020aecb0
-        .extern func_020b3714
-        .extern func_020b3720
+        .extern _ll_udiv
+        .extern _ull_mod
         .extern func_ov004_021feb4c
         .extern func_ov004_021fec2c
         .extern func_ov004_021fef2c
@@ -65,7 +65,7 @@ func_ov004_021e9774:
     mov r0, r9
     mov r1, sl
     mov r2, #0xa
-    bl func_020b3720
+    bl _ull_mod
     mov r1, #0x3e8
     umull r4, r1, r0, r1
     mov r0, r9
@@ -73,7 +73,7 @@ func_ov004_021e9774:
     mov r3, #0x0
     mov r2, #0xa
     str r4, [sp, #0x3c]
-    bl func_020b3714
+    bl _ll_udiv
     mov r9, r0
     mov sl, r1
     mov r8, #0x0
@@ -86,14 +86,14 @@ func_ov004_021e9774:
     mov r1, sl
     mov r2, r7
     mov r3, r6
-    bl func_020b3720
+    bl _ull_mod
     rsb r1, r8, #0x2
     str r0, [r5, r1, lsl #0x2]
     mov r0, r9
     mov r1, sl
     mov r2, r7
     mov r3, r4
-    bl func_020b3714
+    bl _ll_udiv
     mov r9, r0
     mov sl, r1
     add r8, r8, #0x1

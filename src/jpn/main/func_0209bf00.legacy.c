@@ -1,5 +1,5 @@
 /* func_0209bf00: 2-call composition. func_02090840(p) (discard);
- * return func_0209c0e8(p, 1). Style A epilogue → .legacy.c.
+ * func_0209c0e8(p, 1). Style A epilogue → .legacy.c.
  *
  *     stmdb sp!, {r4, lr}
  *     mov   r4, r0
@@ -11,10 +11,10 @@
  *     bx    lr
  */
 
-extern int func_02090840(void *p);
-extern int func_0209c0e8(void *p, int x);
+extern int func_02090840(int lockId);
+extern void func_0209c0e8(int lockId, int target);
 
-int func_0209bf00(void *p) {
-    func_02090840(p);
-    return func_0209c0e8(p, 1);
+void func_0209bf00(unsigned short lockId) {
+    func_02090840(lockId);
+    func_0209c0e8(lockId, 1);
 }

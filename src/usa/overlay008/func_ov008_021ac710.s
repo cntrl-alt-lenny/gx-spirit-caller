@@ -10,7 +10,7 @@
         .extern func_02005d90
         .extern func_0207fc40
         .extern func_020943b0
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov008_021aa3c0
         .extern func_ov008_021ac4f0
         .extern func_ov008_021ac578
@@ -26,7 +26,7 @@ func_ov008_021ac710:
     cmp r7, #0x6
     movhi r7, #0x6
     mov r1, r7, lsl #0x1
-    bl func_020b377c
+    bl _s32_div_f
     mov r4, r0
     cmp r7, #0x0
     mov r5, #0x0

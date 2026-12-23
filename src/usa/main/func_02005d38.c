@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02005d38 (main, class D, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     class D: if/else-if switch (cmp #1/#2), mla idx*12, store-order dst-then-slot
- *   risk:       reshape-able: switch lowering — mwcc may emit a jump/branch table or reorder the two cmp tests vs the asm's linear cmp#1/beq;cmp#2/beq;b. If it diverges, force order with nested if/else as written or explicit switch.
- *   confidence: med
- */
 /* func_02005d38: select base table by arg2, then index two short arrays.
  *   base = (arg2==1)? data_02103c8c[0] : (arg2==2)? data_02103c8c[1] : 0;
  *   slot = (s16*)((char*)base + 0xa02 + arg1*2);

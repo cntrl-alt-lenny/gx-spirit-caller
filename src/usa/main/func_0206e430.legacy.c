@@ -1,4 +1,4 @@
-/* func_0206e430: twin of func_0206e474 — table symbol data_0219ec68,
+/* func_0206e430: twin of func_0206e400 — table symbol data_0219ec68,
  * inverted result polarity (0 on hit vs. 1 on hit-or-skip). */
 
 extern int func_0206e490(int g, int a0);

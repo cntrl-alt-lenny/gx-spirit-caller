@@ -39,7 +39,7 @@
         .extern func_0201ef3c
         .extern func_0202c06c
         .extern func_02034734
-        .extern func_0208de04
+        .extern Vram_GetBankBaseE
         .extern func_0208de24
         .extern func_0208e0c4
         .extern func_0208e0e4
@@ -750,7 +750,7 @@ func_ov003_021ca1dc:
     ldr r0, _LIT10
     bl func_0202c06c
     mov r4, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     add r2, r0, #0x1a80
     mov r0, #0x3
     str r0, [sp]
@@ -778,7 +778,7 @@ func_ov003_021ca1dc:
     ldr r0, _LIT11
     bl func_0202c06c
     mov r5, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     add r2, r0, #0x1c00
     mov r0, #0x3
     str r0, [sp]
@@ -810,7 +810,7 @@ func_ov003_021ca1dc:
     ldr r0, _LIT12
     bl func_0202c06c
     mov r5, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     add r2, r0, #0x1d80
     mov r0, #0x3
     str r0, [sp]
@@ -837,7 +837,7 @@ func_ov003_021ca1dc:
     mov r1, #0x6
     mov r2, #0x3
     bl func_02001cec
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     add r1, r0, #0x1f00
     mov r0, #0x0
     mov r2, #0x240
@@ -850,7 +850,7 @@ func_ov003_021ca1dc:
     addeq r9, r9, #0x8
     bl func_0202c06c
     mov r5, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     add r2, r0, #0x1f00
     mov r0, #0xa
     str r0, [sp]
@@ -934,7 +934,7 @@ func_ov003_021ca1dc:
     addge r9, r9, #0x14
     rsblt r0, r0, #0x8e
     addlt r9, r9, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     mov r3, r0
     mov r2, #0x1
     str r2, [sp]
@@ -952,7 +952,7 @@ func_ov003_021ca1dc:
     addge r9, r9, #0x14
     rsblt r0, r0, #0x8e
     addlt r9, r9, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     mov r3, r0
     mov r2, #0x1
     str r2, [sp]
@@ -992,7 +992,7 @@ func_ov003_021ca1dc:
     addge r4, r4, #0x14
     rsblt r0, r0, #0x8e
     addlt r4, r4, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     mov r3, r0
     mov r2, #0x1
     mov r1, r5
@@ -1035,7 +1035,7 @@ func_ov003_021ca1dc:
     addge r6, r6, #0x14
     rsblt r0, r0, #0x8e
     addlt r6, r6, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     mov r3, r0
     mov r2, #0x1
     mov r1, r5
@@ -1097,7 +1097,7 @@ _LIT21: .word data_ov003_021cf158
     mov r1, #0xc
     bl func_02005488
     mov r5, r0
-    bl func_0208de04
+    bl Vram_GetBankBaseE
     rsb r2, r5, #0x50
     add r2, r2, r2, lsr #0x1f
     mov r3, r2, asr #0x1

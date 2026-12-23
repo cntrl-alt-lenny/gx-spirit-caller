@@ -10,7 +10,7 @@
         .extern func_0207eea8
         .extern func_0207ef74
         .extern func_0208b008
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_022a3a74
         .extern func_ov002_022a4140
         .global func_ov002_022a58b0
@@ -147,7 +147,7 @@ func_ov002_022a58b0:
     bge .L_22c
     add r1, r0, #0x1
     mov r0, #0x10000
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     add r0, sp, #0x20
     mov r1, #0x1000
@@ -167,7 +167,7 @@ func_ov002_022a58b0:
     ble .L_274
     rsb r1, r0, #0x61
     mov r0, #0x10000
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r0
     add r0, sp, #0x10
     mov r1, #0x1000

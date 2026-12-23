@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0206f3e8 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     post-indexed *p++ byte-skip loop, pointer return
- *   risk:       loop rotation / cmp placement may differ; `p+1` then return vs in-place ++ could reorder the add; do-while vs while head
- *   confidence: med
- */
 /* func_0206f3e8 (main, class A): tiny byte-stream skip scanner, leaf.
  * Post-indexed loads; returns advanced char* pointer.
  *

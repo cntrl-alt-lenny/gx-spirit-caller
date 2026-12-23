@@ -1,7 +1,7 @@
 /* func_020752ac: allocate an 0x83-byte packet via data_0219ee00, build a
  * fixed header + several copy/dispatch sub-calls against ctx (param0->0xc),
  * then submit the packet via data_0219ee2c and return its result.
- * Same ctx/callback family as func_02075928/func_02074720 (.legacy.c). */
+ * Same ctx/callback family as func_02075840/func_02074638 (.legacy.c). */
 typedef struct {
     char pad[0x454];
     unsigned char f_454;

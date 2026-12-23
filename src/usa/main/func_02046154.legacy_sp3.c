@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02046154 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     guard-chain early-returns + void tail call; sp3 tier
- *   risk:       r1=second-arg assumption; if a/p arg roles swap, reg mismatch. Three reloads of field_4 must match.
- *   confidence: high
- */
 /* func_02046154: dispatch on (*arg).field_4 against three magic
  * constants; if any matches, early-return; else tail-call
  * func_02046494(3). sp3 routing (push {lr} + sub sp,#4 + pop {pc}).

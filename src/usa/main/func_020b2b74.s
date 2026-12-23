@@ -1,11 +1,11 @@
-; func_020b2b74 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _fgr — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b2b74
+        .global _fgr
         .arm
-func_020b2b74:
+_fgr:
     mov r3, #-16777216
     cmp r3, r0, lsl #0x1
     cmpcs r3, r1, lsl #0x1

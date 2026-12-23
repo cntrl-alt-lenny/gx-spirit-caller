@@ -15,14 +15,14 @@
         .extern func_020b0bc8
         .extern func_020b0e6c
         .extern func_020b1760
-        .extern func_020b1870
-        .extern func_020b1d18
-        .extern func_020b1d58
-        .extern func_020b1d94
-        .extern func_020b22ac
-        .extern func_020b2a5c
-        .extern func_020b2ff0
-        .extern func_020b3b84
+        .extern _dadd
+        .extern _dflt
+        .extern _dfltu
+        .extern _dmul
+        .extern _dsub
+        .extern _deq
+        .extern _f2d
+        .extern _ddiv
         .global func_020b1094
         .arm
 func_020b1094:
@@ -70,7 +70,7 @@ func_020b1094:
     ldr r0, _LIT2
     ldrne r4, _LIT1
     ldr r0, [r0]
-    bl func_020b2ff0
+    bl _f2d
     mov r2, r5
     mov r3, r4
     bl func_020aff40
@@ -145,7 +145,7 @@ func_020b1094:
     ldr r0, _LIT2
     ldrne r4, _LIT1
     ldr r0, [r0]
-    bl func_020b2ff0
+    bl _f2d
     mov r2, r5
     mov r3, r4
     bl func_020aff40
@@ -155,7 +155,7 @@ func_020b1094:
     add r1, sp, #0xdb
     ldrb r0, [r1]
     add r8, r1, #0x1
-    bl func_020b1d58
+    bl _dfltu
     str r0, [sp, #0x8]
     str r1, [sp, #0xc]
     cmp r8, r5
@@ -184,16 +184,16 @@ func_020b1094:
     ldr r2, [r3, #-8]
     ldr r0, [sp, #0x8]
     ldr r3, [r3, #-4]
-    bl func_020b1d94
+    bl _dmul
     mov r4, r0
     mov r9, r1
     mov r0, r6
-    bl func_020b1d58
+    bl _dfltu
     mov r2, r0
     mov r3, r1
     mov r0, r4
     mov r1, r9
-    bl func_020b1870
+    bl _dadd
     cmp r6, #0x0
     mov r6, r0
     mov sl, r1
@@ -202,7 +202,7 @@ func_020b1094:
     mov r1, r9
     mov r2, r6
     mov r3, sl
-    bl func_020b2a5c
+    bl _deq
     beq .L_2a8
 .L_294:
     str r6, [sp, #0x8]
@@ -214,7 +214,7 @@ func_020b1094:
     cmp fp, #0x0
     bge .L_2ec
     rsb r0, fp, #0x0
-    bl func_020b1d18
+    bl _dflt
     mov r3, r1
     mov r2, r0
     ldr r1, _LIT6
@@ -224,13 +224,13 @@ func_020b1094:
     mov r3, r1
     ldr r0, [sp, #0x8]
     ldr r1, [sp, #0xc]
-    bl func_020b3b84
+    bl _ddiv
     str r0, [sp, #0x8]
     str r1, [sp, #0xc]
     b .L_324
 .L_2ec:
     mov r0, fp
-    bl func_020b1d18
+    bl _dflt
     mov r3, r1
     mov r2, r0
     ldr r1, _LIT6
@@ -240,7 +240,7 @@ func_020b1094:
     mov r3, r1
     ldr r0, [sp, #0x8]
     ldr r1, [sp, #0xc]
-    bl func_020b1d94
+    bl _dmul
     str r0, [sp, #0x8]
     str r1, [sp, #0xc]
 .L_324:
@@ -434,7 +434,7 @@ func_020b1094:
     ldr r2, [sp, #0x8]
     ldr r3, [sp, #0xc]
     mov r1, r0
-    bl func_020b22ac
+    bl _dsub
     str r0, [sp, #0x8]
     str r1, [sp, #0xc]
 .L_5f4:

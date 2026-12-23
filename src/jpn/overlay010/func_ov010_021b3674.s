@@ -9,7 +9,7 @@
         .extern func_0207eb40
         .extern func_0207f84c
         .extern func_0207fc40
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov010_021b3914
         .global func_ov010_021b3674
         .arm
@@ -98,7 +98,7 @@ func_ov010_021b3674:
     bgt .L_154
     ldrsh r1, [r9, #0x6c]
     sub r0, r2, r3
-    bl func_020b377c
+    bl _s32_div_f
     mov r1, r0
     mov r0, r9
     bl func_ov010_021b3914

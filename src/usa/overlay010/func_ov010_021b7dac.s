@@ -30,7 +30,7 @@
         .extern func_0207ecac
         .extern func_0207ef74
         .extern func_0207fc40
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_ov005_021ab180
         .extern func_ov005_021ab2c0
         .extern func_ov005_021ab2d4
@@ -111,7 +111,7 @@ func_ov010_021b7dac:
     add r0, r7, r0
     add r0, r4, r0, lsl #0x2
     ldr r8, [r0, #0x210]
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r7, r0
     add r0, r9, r8
     mov r1, #0xe
@@ -191,7 +191,7 @@ func_ov010_021b7dac:
     bl func_02005598
     cmp r0, #0x1
     bne .L_3c4
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r7, r0
     ldr r0, _LIT5
     mov r1, #0x1a

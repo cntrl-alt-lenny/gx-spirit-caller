@@ -1,9 +1,9 @@
-; func_020b3988 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _u32_div_f — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b3988
+        .global _u32_div_f
         .global .L_020b3988
         .global .L_020b398c
         .global .L_020b3990
@@ -126,7 +126,7 @@
         .global .L_020b3b64
         .global .L_020b3b68
         .arm
-func_020b3988:
+_u32_div_f:
 .L_020b3988:
     cmp r1, #0x0
 .L_020b398c:

@@ -4,6 +4,8 @@
  * field_10 -- the last passed on the stack as the 5th arg),
  * translating a zero result to 2. */
 
+typedef struct Callback Callback;
+
 typedef struct {
     int field_0;
     int field_4;
@@ -16,15 +18,15 @@ extern void func_0209dd68(int a0, int a1);
 extern Obj_0209f070_t *func_0209dbb4(void);
 extern int func_0209dc3c(int a0, int a1, int a2, int a3, int a4);
 
-int func_0209ef7c(int a0, int a1, int a2) {
+int func_0209ef7c(void *buffer, void (*callback)(Callback *), int dma) {
     Obj_0209f070_t *obj;
-    int result = func_0209dffc(a0, a2);
+    int result = func_0209dffc((int)buffer, dma);
 
     if (result != 0) {
         return result;
     }
 
-    func_0209dd68(0, a1);
+    func_0209dd68(0, (int)callback);
     obj = func_0209dbb4();
     result = func_0209dc3c(0, 3, obj->field_0, obj->field_4, obj->field_10);
 

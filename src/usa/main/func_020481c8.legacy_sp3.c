@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020481c8 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     fn-pointer-arg call + global-reload field stores; sp3 tier
- *   risk:       func_02047b94 first arg is the func ADDRESS (decays from name) — must not be called. Reload between the two stores must match (two ldr [p]).
- *   confidence: high
- */
 /* func_020481c8: call func_02047b94(&func_02047e14, 0) (passes the
  * address of func_02047e14 as a callback), then set fields of
  * *data_0219db98: f_4 = 1, f_30 = 0. sp3 routing.

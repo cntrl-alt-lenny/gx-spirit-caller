@@ -1,11 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02091924 (main, class C, MED tier) — brief 496.
- * UNVERIFIED + ITERATION-EXPECTED: the MED tier rarely first-build-matches.
- * The campaign drops this into src/, runs ninja + objdiff, and applies the
- * risk note below (these usually need 1+ reshape or a permuter/.s fallback).
- *   recipe:     if(head){while(head)...} store-then-reload f7c=f80 and head=f04
- *   risk:       VERIFIED 100% as *.legacy.c (1.2/sp2p3); the f80->f7c and f04->head reload + sub sp,#4 frame only appear under 1.2. Reshape-able: route .legacy.c (default 2.0 = 31%, elides the reloads).
- *   confidence: high
- */
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int);
 extern void func_02091ea0(void);

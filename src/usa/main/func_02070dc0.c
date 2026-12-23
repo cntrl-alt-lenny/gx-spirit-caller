@@ -1,16 +1,4 @@
-/* func_02070dc0: null-checked store of arg at offset 0x38 of pointer-chain.
- *
- *     ldr r1, .L_02070ec0
- *     ldr r1, [r1, #0x4]
- *     ldr r1, [r1, #0xa4]
- *     cmp r1, #0x0
- *     strne r0, [r1, #0x38]
- *     bx  lr
- *  .L_02070ec0: .word data_021a62f0
- *
- * Same `data_021a62f0.ptr_4->f_a4` chain as brief-020 func_02070f28 /
- * brief-022 func_02070e3c; here we store arg at +0x38 of the pointee.
- */
+/* func_02070dc0: null-checked store of arg at offset 0x38 of pointer-chain. */
 
 typedef struct {
     char _pad[0x38];

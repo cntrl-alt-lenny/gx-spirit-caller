@@ -16,7 +16,7 @@
         .extern func_0204d3c4
         .extern func_0204ea5c
         .extern func_02092fc8
-        .extern func_020b3714
+        .extern _ll_udiv
         .global func_0204ab88
         .arm
 func_0204ab88:
@@ -113,7 +113,7 @@ func_0204ab88:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, _LIT2
     mul r2, r4, r2
     cmp r1, r2, asr #0x1f
@@ -216,7 +216,7 @@ func_0204ab88:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, [r4, #0x4]
     cmp r1, #0x0
     cmpeq r0, r2
@@ -238,7 +238,7 @@ func_0204ab88:
     orr r1, r1, r3, lsr #0x1a
     mov r0, r3, lsl #0x6
     mov r3, #0x0
-    bl func_020b3714
+    bl _ll_udiv
     ldr r2, [r4, #0x4]
     cmp r1, #0x0
     cmpeq r0, r2, lsr #0x2

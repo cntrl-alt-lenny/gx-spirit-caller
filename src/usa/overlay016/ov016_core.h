@@ -9,13 +9,13 @@
  * DECIMAL. m2c_feed mislabels main-image 0x0210xxxx syms with the ov016 prefix
  * — use the bare name. GATE = 3-region ninja sha1 (NOT ninja check).
  *
- * DIVMOD — func_020b377c is the runtime signed divmod (q in r0, rem in r1).
+ * DIVMOD — _s32_div_f is the runtime signed divmod (q in r0, rem in r1).
  *   *** Do NOT use the C `/` or `%` operators *** — mwcc emits `bl _s32_div_f`,
  *   UNDEFINED in this link. It passes dcheck (bl target masked) but FAILS
  *   `ninja sha1` at LINK. Always call the helper explicitly:
- *     QUOTIENT:  extern int       func_020b377c(int a, int b);  ->  r0
- *     REMAINDER: extern long long func_020b377c(int a, int b);
- *                rem = (int)(func_020b377c(a, b) >> 32);          ->  r1 (high word)
+ *     QUOTIENT:  extern int       _s32_div_f(int a, int b);  ->  r0
+ *     REMAINDER: extern long long _s32_div_f(int a, int b);
+ *                rem = (int)(_s32_div_f(a, b) >> 32);          ->  r1 (high word)
  */
 #ifndef OV016_CORE_H
 #define OV016_CORE_H
@@ -65,7 +65,7 @@ extern char data_ov016_021b95c0[];
  *  4. 10-arg func_0201ef90(a, a+4, a+8, r3const, sp0const, 1, arg1, 1, -1, guard)
  *     — the -1 is `mov #1; sub #2` (reuse the prior 1) (8a30 family).
  *  5. constant-divisor `/10`/`%10` inline as smull-magic (0x66666667) and MATCH
- *     — only VARIABLE divisors need the explicit func_020b377c (see DIVMOD).
+ *     — only VARIABLE divisors need the explicit _s32_div_f (see DIVMOD).
  *  6. `+1723` auto-splits to `add #187; add #1536` (mwcc, deterministic order).
  *
  * WALLS (deferred; permuter/.s tail):

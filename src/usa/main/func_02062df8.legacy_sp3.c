@@ -2,7 +2,7 @@
  * func_0206220c with a rebased offset; on success clear field_90 and
  * return 1, else return 0. */
 
-extern void func_020a6c60(const char *file, const char *msg, int zero, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern int func_020540cc(void *handle);
 extern void *func_0205405c(void *handle, int idx);
 extern int func_0206220c(void *self, int a, int b);

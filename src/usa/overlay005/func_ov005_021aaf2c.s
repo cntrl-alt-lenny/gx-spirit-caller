@@ -5,7 +5,7 @@
         .text
         .extern Fill32
         .extern Task_PostLocked
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov005_021aaecc
         .global func_ov005_021aaf2c
         .arm
@@ -58,7 +58,7 @@ func_ov005_021aaf2c:
     mov r0, r9
     mov r1, r5
     str r7, [r8, #0x4]
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r1, #0x1
     str r0, [r8, #0x8]
     str r6, [r8, #0xc]

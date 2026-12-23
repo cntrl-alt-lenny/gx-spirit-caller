@@ -20,7 +20,7 @@
         .extern data_ov002_022ccf5c
         .extern func_020a9698
         .extern func_020aae1c
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_022b9278
         .global func_ov002_022b87b4
         .arm
@@ -266,7 +266,7 @@ func_ov002_022b87b4:
     smull r1, r0, r5, r6
     mov r1, r9
     add r0, r3, r0, asr #0x4
-    bl func_020b377c
+    bl _s32_div_f
     mov r5, r1
     cmp r4, #0x0
     beq .L_39c
@@ -505,7 +505,7 @@ func_ov002_022b87b4:
     smull r1, r0, r5, r6
     mov r1, sl
     add r0, r3, r0, asr #0x4
-    bl func_020b377c
+    bl _s32_div_f
     mov r5, r1
     cmp r4, #0x0
     beq .L_714
@@ -613,7 +613,7 @@ func_ov002_022b87b4:
     smull r1, r0, r5, r6
     mov r1, r4
     add r0, r3, r0, asr #0x4
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r1
     cmp r4, #0x1
     ldr r1, _LIT18
@@ -703,7 +703,7 @@ func_ov002_022b87b4:
     smull r1, r0, r5, r6
     mov r1, r4
     add r0, r3, r0, asr #0x4
-    bl func_020b377c
+    bl _s32_div_f
     mov r2, r1
     cmp r4, #0x1
     ldr r1, _LIT20

@@ -1,5 +1,4 @@
 /* func_020190b8: hard-tier forwarder — chains two void-returning calls.
- * Sibling of func_02013980 (brief 010's two-call chain template).
  *
  * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
  *

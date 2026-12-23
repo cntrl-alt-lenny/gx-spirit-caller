@@ -1,0 +1,9 @@
+/* func_02068968: u32 getter at offset 0x0.
+ *
+ *     ldr r0, [r0, #0x0]
+ *     bx  lr
+ */
+
+int func_02068968(void *p) {
+    return *(int *)p;
+}

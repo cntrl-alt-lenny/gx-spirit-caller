@@ -1,9 +1,4 @@
-/* func_020a373c: write u16 to data_021a9820+0x6.
- *
- * Final residual from brief 017's 41-member cluster (PR #247 + #248
- * matched 34). 3-insn 0x10 with a shape distinct from the other 4 in
- * the cluster.
- */
+/* func_020a373c: write u16 to data_021a9820+0x6. */
 
 extern char data_021a9820[];
 

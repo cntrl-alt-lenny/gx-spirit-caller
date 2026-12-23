@@ -19,10 +19,10 @@
 
 extern void func_0209281c(int c, int roundedA);
 extern void DC_WaitWriteBufferEmpty(void);
-extern int func_020a35e8(int c, int a, int b);
+extern int func_020a35e8(void *data, int size, int mask);
 
 int func_020a2bc8(int a, int b, int c) {
     func_0209281c(c, (a + 0x1f) & ~0x1f);
     DC_WaitWriteBufferEmpty();
-    return func_020a35e8(c, a, b);
+    return func_020a35e8((void *)c, a, b);
 }

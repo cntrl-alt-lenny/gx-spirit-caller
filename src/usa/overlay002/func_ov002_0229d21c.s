@@ -5,7 +5,7 @@
         .text
         .extern data_ov002_022cd65c
         .extern data_ov002_022d1330
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_0229d1dc
         .extern func_ov002_022a6cc8
         .global func_ov002_0229d21c
@@ -109,7 +109,7 @@ func_ov002_0229d21c:
     mul r0, r1, r0
     add r1, r1, #0x1
     str r2, [sp, #0x20]
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, [sp, #0x1c]
     ldr r5, [sp, #0x20]
     add r0, r1, r0
@@ -119,7 +119,7 @@ func_ov002_0229d21c:
     sub r0, r0, r5
     mul r0, r1, r0
     add r1, r1, #0x1
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r5, r0
     strh r0, [r4, #0x8]
     ldrsh r0, [r4, #0x4]

@@ -6,7 +6,7 @@
         .extern data_020b4a28
         .extern data_020b4c6c
         .extern func_020a9828
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_020117b0
         .arm
 func_020117b0:
@@ -68,7 +68,7 @@ func_020117b0:
 .L_cc:
     bl func_020a9828
     mov r1, r5
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r4, r1, lsl #0x1
     ldrh r0, [r0, #0x2]
     ldmia sp!, {r3, r4, r5, pc}
@@ -104,14 +104,14 @@ func_020117b0:
     ldmeqia sp!, {r3, r4, r5, pc}
     bl func_020a9828
     mov r1, r5
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r4, r1, lsl #0x1
     ldrh r0, [r0, #0x2]
     ldmia sp!, {r3, r4, r5, pc}
 .L_164:
     bl func_020a9828
     mov r1, r5
-    bl func_020b377c
+    bl _s32_div_f
     add r0, r4, r1, lsl #0x1
     ldrh r0, [r0, #0x2]
     ldmia sp!, {r3, r4, r5, pc}

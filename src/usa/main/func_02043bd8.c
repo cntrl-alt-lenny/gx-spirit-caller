@@ -1,4 +1,4 @@
-/* func_02043bd8: sibling of func_02043b70 -- same spin-wait/callback
+/* func_02043bd8: sibling of func_02043b20 -- same spin-wait/callback
  * kickoff preamble, an extra init call over the caller's two objects,
  * then an infinite busy-loop that returns 1 as soon as func_02043cec
  * signals done. */

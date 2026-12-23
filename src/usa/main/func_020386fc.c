@@ -2,32 +2,6 @@
  *
  * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
  *
- *     stmdb sp!, {r3, r4, r5, lr}
- *     mov   r3, r1, lsl #0x8            ; r3 = target << 8 (32-bit, kept for delta)
- *     mov   r1, r3, lsl #0x10           ;
- *     mov   r5, r0                       ; cache obj
- *     mov   r0, r1, asr #0x10           ; r0 = (short)(target << 8) — sign-extend idiom
- *     strh  r0, [r5, #0x2]              ; obj->target = truncated short
- *     strh  r2, [r5, #0x6]              ; obj->frames_left = frames
- *     cmp   r2, #0x0
- *     streqh r0, [r5, #0x0]             ; if frames == 0: obj->current = target
- *     moveq r0, #0x0
- *     ldmeqia sp!, {r3, r4, r5, pc}
- *     ldrsh r0, [r5, #0x0]              ; r0 = sign_extend(obj->current)
- *     mov   r1, r2
- *     sub   r4, r3, r0                  ; delta = target_q8_8(32-bit) - current
- *     mov   r0, r4
- *     blx   Div
- *     cmp   r0, #0x0
- *     bne   .L_020387a0
- *     mov   r0, #0x1
- *     cmp   r4, #0x0
- *     sublt r0, r0, #0x2                ; signed clamp: -1 for negative delta
- *   .L_020387a0:
- *     strh  r0, [r5, #0x4]              ; obj->step_incr = step
- *     mov   r0, #0x1
- *     ldmia sp!, {r3, r4, r5, pc}
- *
  * 24 ARM instructions, 0x60 bytes. Same semantics as func_020386a4,
  * but operating on an 8-byte all-halfword struct:
  *

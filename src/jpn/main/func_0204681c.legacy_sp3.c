@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0204681c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     null-guard + table scan returning entry; sp3 tier
- *   risk:       match arm must RELOAD data_0219da14 base (ldreq twice) — writing data_0219da14[i] not e should force it; could instead reuse e and mismatch.
- *   confidence: med
- */
 /* func_0204681c: guard on global pointer data_0219da0c; then scan the
  * 32-entry pointer table data_0219da14, returning the first entry e
  * whose func_02062424(e)[1] equals arg, else 0. sp3 routing.

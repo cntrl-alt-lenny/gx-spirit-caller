@@ -14,13 +14,9 @@
  *     bx lr
  * _LIT0: .word data_021a8140
  *
- * Leaf, no stack frame -- .legacy.c per C-71. Pointer-strength-
- * reduced iteration (base pointer += 0xc each pass, C-65), not
- * array indexing. The "0" value is its own register, initialized
- * as a copy of the loop counter's start value (mirrors the
- * func_020442f8 `sh = i` pattern). Register-alloc note: `i`/`zero`
- * must be DECLARED before `p` -- declaring `p` first swaps which
- * of the two ends up in r1 vs r2 throughout, identical logic
+ * The "0" value is its own register, initialized as a copy of the loop counter's start value (mirrors
+ * the func_020442a8 `sh = i` pattern). Register-alloc note: `i`/`zero` must be DECLARED before `p` --
+ * declaring `p` first swaps which of the two ends up in r1 vs r2 throughout, identical logic
  * otherwise.
  */
 

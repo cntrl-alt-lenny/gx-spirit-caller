@@ -1,6 +1,6 @@
 /* func_0206c09c: result = arg0 + func_0206c24c(arg2); populates arg1
  * via func_0209252c/func_0209275c, dispatches a timed worker via
- * func_02091c3c (same 6-arg shape as func_02037968.c's established
+ * func_02091c3c (same 6-arg shape as func_02037918.c's established
  * signature) with a func_0206bd00 callback, pokes func_020918f0, and
  * returns the computed pointer.
  */

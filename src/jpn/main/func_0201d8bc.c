@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0201d8bc (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     GUARD tail-call + jump-table forwarding args; case4=fall-through
- *   risk:       the 0xfff00000 mask must come from rsb of #0x100000; arg-shuffle reg order (r4-r7) may differ
- *   confidence: high
- */
 /* func_0201d8bc: early-out wrapper then jump-table dispatch (cmp #8) forwarding
  * (a0, a2, a3) to one of 9 handlers. case 4 + default fall off the end (bare
  * return, value = leftover) -- so NO trailing 'return 0'. First: if the high

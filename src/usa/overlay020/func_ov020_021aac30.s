@@ -14,7 +14,7 @@
         .extern func_0200506c
         .extern func_02005488
         .extern func_0202c06c
-        .extern func_0208de58
+        .extern Vram_GetBankBaseCD
         .extern func_020a6a08
         .extern func_020a9698
         .global func_ov020_021aac30
@@ -23,7 +23,7 @@ func_ov020_021aac30:
     stmdb sp!, {r3, r4, r5, lr}
     sub sp, sp, #0x48
     ldr r5, _LIT0
-    bl func_0208de58
+    bl Vram_GetBankBaseCD
     mov r4, r0
     add r1, sp, #0x8
     mov r0, #0x0

@@ -1,7 +1,4 @@
-/* func_02032fac: IRQ-bracketed u32 setter at obj[0xed4]. One of
- * 8 siblings at 0x02032f74..0x02033038.
- *
- *     stmdb sp!, {r3, r4, r5, lr}
+/* stmdb sp!, {r3, r4, r5, lr}
  *     mov   r5, r0
  *     mov   r4, r1
  *     bl    OS_DisableIrq              ; r0 = saved mask

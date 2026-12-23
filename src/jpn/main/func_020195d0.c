@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020195d0 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     GetSystemWork + mla-stride base, three byte-field adds (accumulator order)
- *   risk:       mla base `(idx-1)*0x18+base` may fuse/split differently; 3 ldrb adds must accumulate f15+f14 then +f16 in this exact order
- *   confidence: med
- */
 /* func_020195d0: GetSystemWork table-element byte sum. r0 = idx. Element =
  * work_base + (idx-1)*0x18 (mla r2,(idx-1),#0x18,base). Returns the sum of the
  * three unsigned bytes at +0x14,+0x15,+0x16. asm accumulates add r0,r1(f14),r0(f15)

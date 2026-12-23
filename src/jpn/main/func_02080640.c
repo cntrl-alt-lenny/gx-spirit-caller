@@ -1,7 +1,7 @@
 /* func_02080640: data_020bede8[capped_log2(a3)][capped_log2(a2)] row-table
  * lookup (see data_020bede8.c), forwarding to func_020807d0 with the two
  * looked-up bytes packed into a word. Ships as inline asm: mwcc has no
- * clz idiom recognition (see func_02079e4c.c / func_020b319c.c), so no
+ * clz idiom recognition (see func_02079d64.c / _fflt.c), so no
  * natural C loop reliably emits the `clz`/`rsb` capped-log2 pair; this is
  * a direct transliteration of the target disassembly.
  */

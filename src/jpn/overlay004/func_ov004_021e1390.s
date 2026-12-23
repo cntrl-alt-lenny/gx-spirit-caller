@@ -1,7 +1,7 @@
 ; func_ov004_021e1390 - byte-exact Thumb disassembly of JPN overlay 4.
 
         .text
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov004_021e1390
         .thumb
 func_ov004_021e1390:
@@ -98,7 +98,7 @@ func_ov004_021e1390:
 .L_a2:
     add r0, r5, #0x0
     mov r1, #0x2
-    bl func_020b377c
+    bl _s32_div_f
     cmp r1, #0x0
     bne .L_b2
     lsl r4, r4, #0x4
@@ -106,7 +106,7 @@ func_ov004_021e1390:
 .L_b2:
     add r0, r5, #0x0
     mov r1, #0x2
-    bl func_020b377c
+    bl _s32_div_f
     strb r4, [r6, r0]
     ldr r4, [sp, #0x4]
 .L_be:

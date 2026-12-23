@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020870c4 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Clean call sequence; pool-literal reuse (0xffff x3); result cached across call
- *   risk:       mwcc may load 0xffff per-use or reorder mov r1/r2; result-cache reg (r4) alloc could differ
- *   confidence: med
- */
 /* func_020870c4: clean boot/init call sequence with constant args.
  * The 0xffff literal is pool-loaded once and reused for the first three
  * args of func_02094f3c (r0=r1=r2=0xffff, r3=0). func_020954b4's return

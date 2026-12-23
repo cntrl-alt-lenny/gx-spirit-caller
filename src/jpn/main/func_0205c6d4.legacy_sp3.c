@@ -22,7 +22,7 @@ typedef struct {
 
 extern void func_0205c764(void);
 extern void *func_02045398(int size);
-extern void func_020a72e0(void *ptr, int val, int size);
+extern void *func_020a72e0(void *dst, int value, int size);
 extern int func_02054b28(int a);
 extern int func_02054144(int a, int b, void *c);
 

@@ -5,7 +5,7 @@
         .text
         .extern data_ov002_022ce870
         .extern data_ov002_022cf098
-        .extern func_020b3988
+        .extern _u32_div_f
         .extern func_ov002_0229acd0
         .global func_ov002_021d1fc8
         .arm
@@ -37,7 +37,7 @@ func_ov002_021d1fc8:
     add r3, r0, #0x1
     mov r0, r0, lsr #0x1
     str r3, [r2, #0x810]
-    bl func_020b3988
+    bl _u32_div_f
     mov r3, r1
     mov r1, r4
     mov r0, #0x7

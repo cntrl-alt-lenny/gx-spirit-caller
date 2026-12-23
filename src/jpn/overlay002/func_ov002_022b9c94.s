@@ -25,7 +25,7 @@
         .extern func_020221e0
         .extern func_020371b8
         .extern func_020a9698
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov002_021c4bbc
         .extern func_ov002_021c7e68
         .extern func_ov002_022a61e8
@@ -805,7 +805,7 @@ func_ov002_022b9c94:
     ble .L_1324
     mov r0, fp
     mov r1, r4
-    bl func_020b377c
+    bl _s32_div_f
     str r0, [sp, #0x28]
 .L_1324:
     mov r2, r7

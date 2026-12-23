@@ -12,7 +12,7 @@
         .extern func_020060f4
         .extern func_02006148
         .extern func_020371b8
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov008_021aa498
         .extern func_ov008_021ad96c
         .extern func_ov008_021ada98
@@ -268,7 +268,7 @@ func_ov008_021adb20:
     movle r0, r8
     mov r1, r0, lsl #0x1
     mov r0, #0xc8
-    bl func_020b377c
+    bl _s32_div_f
     b .L_3cc
 .L_3b4:
     cmp r8, #0x5
@@ -276,7 +276,7 @@ func_ov008_021adb20:
     movle r0, r8
     mov r1, r0, lsl #0x1
     mov r0, #0xe8
-    bl func_020b377c
+    bl _s32_div_f
 .L_3cc:
     mov sl, r0
     cmp r8, #0x0

@@ -1,16 +1,3 @@
-/* func_020a20e8: mode-dispatch (*modeptr) memory-range commit.
- *   mode 0: validate src->base28/size28 against [0x2000000,0x22c0000);
- *           on failure, assert and bail. On success, commit into *out
- *           and clear out->fc bit0.
- *   mode 1: validate src->base38/size38 against two disjoint windows
- *           ([0x2000000,0x23fe800) and [0x37f8000,0x380f000)); on
- *           failure, assert but still commit. If the sub-range check
- *           says "accumulate", commit via *acc instead of a plain copy.
- *           out->fc: clear then set bit0.
- *   mode 2: unconditional literal commit (0x160 / 0x027ffe00).
- *   default: no-op.
- */
-
 typedef struct {
     char _pad_28[0x28];
     unsigned int base28;   /* +0x28 */

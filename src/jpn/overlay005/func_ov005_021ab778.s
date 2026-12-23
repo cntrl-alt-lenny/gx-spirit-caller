@@ -7,7 +7,7 @@
         .extern func_02006148
         .extern func_0207eb40
         .extern func_0207f84c
-        .extern func_020b377c
+        .extern _s32_div_f
         .global func_ov005_021ab778
         .arm
 func_ov005_021ab778:
@@ -43,7 +43,7 @@ func_ov005_021ab778:
     ldr r0, [sl, #0x4c]
     sub r0, r1, r0
     mul r0, r4, r0
-    bl func_020b377c
+    bl _s32_div_f
     ldr r1, [sl, #0x58]
     add r0, r1, r0
     str r0, [sl, #0x34]

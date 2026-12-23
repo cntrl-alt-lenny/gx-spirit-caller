@@ -12,6 +12,6 @@
 
 extern int *func_0205405c(int x);
 
-int func_0206b5d0(int *p) {
+int func_0206b5d0(int *p, int unused1) {
     return *func_0205405c(p[1]);
 }

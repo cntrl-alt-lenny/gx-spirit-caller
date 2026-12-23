@@ -1,12 +1,4 @@
-/* func_02046948: returns `data->p ? data->p->f_24 : 0` (null-checked deref).
- *
- *     ldr r0, .L_020469cc
- *     ldr r0, [r0, #0x0]
- *     cmp r0, #0x0
- *     ldrne r0, [r0, #0x24]
- *     moveq r0, #0x0
- *     bx  lr
- */
+/* func_02046948: returns `data->p ? data->p->f_24 : 0` (null-checked deref). */
 
 typedef struct {
     char _pad[0x24];

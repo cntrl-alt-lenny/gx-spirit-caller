@@ -3,32 +3,6 @@
  * size to 4 bytes and adds a 4-byte header, advances head; if
  * the new head reaches/passes the buffer size, wraps to 0.
  * Returns void. Style B epilogue.
- *
- *     stmdb sp!, {r4, lr}
- *     movs  r4, r0
- *     ldmeqia sp!, {r4, pc}              ; null guard
- *     bl    OS_DisableIrq
- *     ldr   r3, [r4, #0x0]                ; head
- *     ldr   r1, [r4, #0x4]                ; tail
- *     cmp   r3, r1
- *     beq   .L_02032514                    ; empty: skip
- *     ldr   r2, [r4, #0xc]                ; buf
- *     ldr   r1, [r4, #0x8]                ; size
- *     add   r2, r2, r3
- *     ldrh  r2, [r2, #0x2]                ; entry length (u16)
- *     add   r2, r2, #0x3
- *     bic   r2, r2, #0x3                  ; align(4)
- *     add   r2, r2, #0x4                  ; + 4-byte header
- *     add   r2, r3, r2                    ; new head
- *     cmp   r2, r1
- *     moveq r2, #0x0
- *     beq   .L_02032510
- *     movhi r2, #0x0
- *  .L_02032510:
- *     str   r2, [r4, #0x0]
- *  .L_02032514:
- *     bl    OS_RestoreIrq
- *     ldmia sp!, {r4, pc}
  */
 
 extern int  OS_DisableIrq(void);

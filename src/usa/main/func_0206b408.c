@@ -2,7 +2,7 @@
  * not found, else decrement its refcount; once it hits zero, tear it
  * down via func_02054454. */
 
-extern void func_020a6c60(const char *file, const char *msg, int zero, int line);
+extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern void *func_02068b94(void *unused);
 extern void *func_020543b8(void *handle, int *outparam);
 extern void func_02054454(void *handle, int *outparam);

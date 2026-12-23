@@ -1,14 +1,5 @@
 /* func_0202c3f8: stride-8 indexed table read on `data_0219a85c.p1`.
  *
- *     ldr r1, .L_0202c468
- *     mov r0, r0, lsl #0x1
- *     ldr r2, [r1, #0x4]              ; r2 = data->p1
- *     ldmia r2, {r1, r2}              ; r1 = p1->table; r2 = p1->base
- *     ldr r0, [r1, r0, lsl #0x2]      ; r0 = table[idx * 2]
- *     add r0, r2, r0
- *     bx  lr
- *  .L_0202c468: .word data_0219a85c
- *
  * Sibling of func_0202b778 on the inner pointer at offset 4 (instead
  * of the offset-0 anchor `p0`). The compound `lsl #1` + `lsl #2` is
  * mwcc's emit for `idx * 2` indexed by an int* — `int*` access scales

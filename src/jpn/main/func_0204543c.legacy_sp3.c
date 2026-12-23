@@ -1,14 +1,5 @@
 /* func_0204543c: blx-thunk through function pointer
  * data_0219d9e8. 8 insns. sp3 signature (sub sp #4 + pop {pc}).
- *
- *     stmdb sp!, {lr}
- *     sub   sp, sp, #0x4
- *     ldr   r3, .L_020454a8
- *     ldr   r3, [r3, #0x0]
- *     blx   r3
- *     add   sp, sp, #0x4
- *     ldmia sp!, {pc}
- *  .L_020454a8: .word data_0219d9e8
  */
 
 /* The function pointer call uses r3 in the target (not r0).

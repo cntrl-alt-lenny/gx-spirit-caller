@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02068d7c (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     stack-arg forwarder + injected constant; tail call
- *   risk:       None observed: compiled byte-exact under sp3. Must route .legacy_sp3.c, NOT default sp1p5 (sp1p5 r3-spills).
- *   confidence: high
- */
 /* func_02068d7c -> route as func_02068d7c.legacy_sp3.c (mwcc 1.2/sp4).
  * Stack-arg marshalling forwarder: passes r0-r3 through and forwards the
  * three stacked incoming args, injecting the constant 0x80 as the 7th arg.

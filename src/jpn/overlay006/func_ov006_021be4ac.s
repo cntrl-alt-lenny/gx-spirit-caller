@@ -5,7 +5,7 @@
         .text
         .extern data_ov006_0224f328
         .extern func_02094500
-        .extern func_020b377c
+        .extern _s32_div_f
         .extern func_ov006_021b6c00
         .extern func_ov006_021b6c1c
         .extern func_ov006_021b8d4c
@@ -42,7 +42,7 @@ func_ov006_021be4ac:
     beq .L_78
     add r0, r0, r1
     sub r0, r0, #0x1
-    bl func_020b377c
+    bl _s32_div_f
 .L_78:
     str r0, [r7, #0x10]
     cmp r0, r9

@@ -11,10 +11,7 @@
  *     bl    helper2
  *     pop   {r3, r4, r5, pc}
  *
- * Brief 241 C-42 sub-shape (clamp). Key recipe gotcha: mwcc lowers
- * `n <= 0 → movle` (with separate sub + cmp) but `n < 0 → subs +
- * movmi` (combined subs setting flags). Match orig's `<=` form to
- * get sub+cmp+movle.
+ * Match orig's `<=` form to get sub+cmp+movle.
  */
 
 extern int func_0202b998(void);

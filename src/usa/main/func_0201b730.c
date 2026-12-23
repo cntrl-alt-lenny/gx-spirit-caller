@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_0201b730 (main, class B) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     Bind-base GetSystemWork; guard skip; orr accumulate; mvn/and field read tail
- *   risk:       func_02013980 declared int here (matched def is void) - harmless across TUs; orr operand order (mask first) must hold for r4 dest.
- *   confidence: high
- */
 /* func_0201b730: build a clear-mask from two helper calls (unless gated), then
  * AND it out of the system-work flag word at +0x8f4 and return the result.
  *   sys = GetSystemWork();          (bound in r5)

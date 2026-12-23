@@ -1,11 +1,11 @@
-; func_020b2a5c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; _deq — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020b2a5c
+        .global _deq
         .arm
-func_020b2a5c:
+_deq:
     mov ip, #0x200000
     cmn ip, r1, lsl #0x1
     bcs .L_240

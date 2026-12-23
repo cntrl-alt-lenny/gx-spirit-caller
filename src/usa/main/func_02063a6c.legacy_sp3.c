@@ -6,11 +6,6 @@
  * sanity recount, updates an auxiliary range at a->field_44 via
  * func_02061364, then does extra bookkeeping via func_020628b8 that
  * differs depending on whether the collection was empty beforehand.
- *
- * sp3 routing: clean 8-reg push {r4-r9,sl,lr} + sub sp,#0x10 in the
- * .s (no r3-spill), fused pop{regs,pc} epilogue -- the 1.2/sp3
- * signature per docs/research/style-a-epilogue.md, not the default
- * 2.0/sp1p5 tier.
  */
 
 typedef struct {
@@ -32,13 +27,13 @@ typedef struct {
 extern int func_02053ed4(int handle, void *info, void *cb);
 extern Elem_02063ae0_t *func_0205405c(int handle, int index);
 extern int func_020540cc(int handle);
-extern int func_02061364(void *rangeptr, int d, int arg5);
+extern void func_02061364(void *rangeptr, void *src, int n);
 extern int func_020614bc(void *rangeptr);
 extern int func_020628b8(Obj_02063ae0_t *a, unsigned short b, unsigned short c);
 extern void func_02063c1c(void);
 extern int func_0206440c(int a, int b);
 
-int func_02063a6c(Obj_02063ae0_t *a, int b, int c, int d, int arg5, int *out) {
+int func_02063a6c(Obj_02063ae0_t *a, int b, int c, void *d, int arg5, int *out) {
     int count = func_020540cc(a->field_5c);
     int i;
 
