@@ -1,4 +1,5 @@
 /* THE canonical header — include it from ov002 TUs and trim per file.
+ * Future edits go straight to this file.
  *
  * Every type / signature below is PROVEN: compiled into a sample family member under the exact
  * build.ninja ov002 cflags (mwcc 2.0/sp1p5) and byte-compared against the delinked orig .o (bl/pool
@@ -185,6 +186,20 @@ extern u16  data_ov002_022ce640[];   /* node fallback ring (mod 128) [shipped 02
  * standard-C syntax check on exactly this pattern confirms it errors).
  * The ~5 existing files that already want struct-style access instead
  * don't include core.h at all today, for the same reason.
+ *
+ * So the structs below are reached through a cast-pointer macro, not a
+ * redeclared extern — semantically identical to what every existing
+ * `*(TYPE *)(data_ov002_022d008c + N)` site already does by hand, just
+ * through one shared, comprehensively-mined layout instead of
+ * re-deriving a partial view (or a from-scratch `struct g016c { ... }`)
+ * per file:
+ *     D016C->rand_state             // was *(int*)(data_ov002_022d008c+0xce4)
+ *     CE288->f_5a8                  // was *(int*)(data_ov002_022ce1a8+0x5a8)
+ * Two offsets in each struct (marked below) had a MINORITY of access
+ * sites narrow the field with a lsl/lsr shift pair while the majority
+ * read it as a plain word; the emitted type follows the majority
+ * (matches every already-shipped reference checked), but the minority
+ * sites are worth a second look.
  */
 
 struct Ov002D016c {
@@ -250,6 +265,10 @@ struct Ov002D016c {
 };
 #define D016C ((struct Ov002D016c *)data_ov002_022d008c)
 
+/* Mined the same way, 45 observed offsets across 1945 access sites.
+ * +0x69c has the same majority-vote-vs-minority-narrowed shape as
+ * d008c's two flagged offsets above (23/24 unnarrowed, 1/24 narrows to
+ * u16) -- kept `int`. */
 struct Ov002Ce288 {
     char _pad0[2];
     u16 f_2;
@@ -459,6 +478,8 @@ extern int  func_ov002_021c1fa4(struct Ov002Self *self, int player, int idx, int
  * .s picks: 02267ea8 021efc48 0220d6d0 022058ac 021f9508 0220c1d0 02201d48
  *   02205cd8 0220ce1c 022abe4c 0220cf08 02273a2c 022575f0 0223b2dc 021b90f0
  *   021b9ac0 021d59c4.
+ *
+ * Same root cause as every other reversal in that sweep.
  */
 
 /* VEIN RECALIBRATION: the byte-pack class is far thinner than 358's "~30-50" (that was the whole arg-

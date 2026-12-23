@@ -1,4 +1,4 @@
-/* func_ov020_021aaf8c: clear eighteen 0x36-byte rows (stride 0x40) starting at
+/* Ov020_HideQuestion: clear eighteen 0x36-byte rows (stride 0x40) starting at
  * buffer+0x106 (sibling of 021aae0c).
  *
  *     bl    func_0208e118
@@ -13,7 +13,7 @@
 extern void *func_0208e118(void);
 extern void func_02094398(int val, void *dest, unsigned int size);
 
-void func_ov020_021aaf8c(void) {
+void Ov020_HideQuestion(void) {
     char *p = (char *)func_0208e118() + 6 + 0x100;
     int i;
     for (i = 0; i < 0x12; i++) {

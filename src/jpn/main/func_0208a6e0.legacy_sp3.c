@@ -4,6 +4,8 @@
  * data_021a5760+0x4c8), and in between: tests bit1 of a->field_110
  * (calls func_020881ec(a) if set), tests bit0 (calls a->field_16c(a)
  * if set, a callback), then unconditionally calls func_0208a67c(a).
+ *
+ * sp3 routing: consistent with the rest of this address range.
  */
 
 typedef struct {

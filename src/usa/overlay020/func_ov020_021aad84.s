@@ -1,12 +1,12 @@
-; func_ov020_021aad84 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_ShowTitle — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern func_0208e118
-        .global func_ov020_021aad84
+        .global Ov020_ShowTitle
         .arm
-func_ov020_021aad84:
+Ov020_ShowTitle:
     stmdb sp!, {r3, lr}
     bl func_0208e118
     mov lr, #0x0

@@ -1,4 +1,6 @@
-/* Orig (0x24, 9 ARM insns):
+/* func_ov002_02287bc0: single-arg helper, inverted bool.
+ *
+ * Orig (0x24, 9 ARM insns):
  *
  *     push  {r3, lr}
  *     ldrh  r0, [r0, #2]

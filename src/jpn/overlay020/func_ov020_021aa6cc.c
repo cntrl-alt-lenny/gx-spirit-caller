@@ -1,4 +1,4 @@
-/* func_ov020_021aa6cc: point-in-rect test — is the touch point inside the
+/* Ov020_IsTouchInRect: point-in-rect test — is the touch point inside the
  * rect (rx, ry, w, h)?
  *
  *     add r0,sp,#4; add r1,sp,#0; bl func_020060f4   ; reads x->[sp+4], y->[sp+0]
@@ -9,7 +9,7 @@
 
 extern void func_020060f4(int *out_x, int *out_y);
 
-int func_ov020_021aa6cc(int rx, int ry, int w, int h) {
+int Ov020_IsTouchInRect(int rx, int ry, int w, int h) {
     int x, y;
     func_020060f4(&x, &y);
     if (x >= rx && y >= ry && x <= rx + w && y <= ry + h) return 1;

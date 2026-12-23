@@ -1,4 +1,6 @@
-/* Orig (0x24, 9 ARM insns):
+/* func_ov002_0228ab40: single-arg helper, gt-2 threshold bool.
+ *
+ * Orig (0x24, 9 ARM insns):
  *
  *     push  {r3, lr}
  *     ldrh  r0, [r0, #2]

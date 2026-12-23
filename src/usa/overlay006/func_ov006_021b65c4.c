@@ -1,7 +1,7 @@
 /* func_ov006_021b65c4: overlay006 init/setup routine.
  * data_02104e6c layout is established ground truth, reused verbatim from
  * many already-matched sibling files (func_ov008_021aa86c.c,
- * overlay021/*.c, overlay020/func_ov020_021aa59c.c):
+ * overlay021/*.c, overlay020/Ov020_MakeQuizPath.c):
  *   struct { int w0; unsigned chan : 3; } data_02104e6c;
  */
 

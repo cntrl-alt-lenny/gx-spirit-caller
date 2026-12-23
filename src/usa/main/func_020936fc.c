@@ -4,6 +4,10 @@
  * function's saved-mask result), mirroring the OS_DisableIrq/
  * OS_RestoreIrq pairing (likely OS_RestoreIrqFiq's real NitroSDK
  * identity, but not renamed here — see func_020936a8.c for why).
+ *
+ * mrs/msr are privileged CPSR-access instructions with no C equivalent
+ * — ships as `asm void` + `nofralloc`, same technique as
+ * src/main/OS_DisableIrq.c.
  */
 
 asm void func_020936fc(void) {

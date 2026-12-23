@@ -4,7 +4,7 @@ extern char *GetSystemWork(void);
 extern void func_02094410(int,void *,int);
 extern void func_02005910(void),func_02005ec4(void);
 extern int func_0208cba8(void);
-extern void func_0208d0fc(int),func_02005be0(int),func_02001a14(int),func_02001d48(int),func_0200973c(int);
+extern void func_0208d0fc(int),func_02005be0(int),func_02001a14(int),func_02001d48(int),PlayerTitle_Unlock(int);
 extern void func_0208e230(int *,int,int,int,int);
 extern void func_0208e2f4(void *,int,int);
 extern void func_0208c7e4(u32,u32,u32),func_0208d944(int),func_0208c7c8(u32);
@@ -91,29 +91,29 @@ int func_ov017_021b21ec(void) {
  if(seen0==0)seen0=0;else seen0=seen0*100 / total0;
  if(seen1==0)total1=0;else total1=seen1*100 / total1;
  if(seen2==0)total2=0;else total2=seen2*100 / total2;
- if(p0>=80)func_0200973c(7);if(p1>=80)func_0200973c(5);if(p2>=80)func_0200973c(6);if(pa>=100)func_0200973c(4);
- if(seen0>=50)func_0200973c(18);if(seen0>=100)func_0200973c(19);
- if(total1>=50)func_0200973c(20);if(total1>=100)func_0200973c(21);
- if(total2>=50)func_0200973c(22);if(total2>=100)func_0200973c(23);
+ if(p0>=80)PlayerTitle_Unlock(7);if(p1>=80)PlayerTitle_Unlock(5);if(p2>=80)PlayerTitle_Unlock(6);if(pa>=100)PlayerTitle_Unlock(4);
+ if(seen0>=50)PlayerTitle_Unlock(18);if(seen0>=100)PlayerTitle_Unlock(19);
+ if(total1>=50)PlayerTitle_Unlock(20);if(total1>=100)PlayerTitle_Unlock(21);
+ if(total2>=50)PlayerTitle_Unlock(22);if(total2>=100)PlayerTitle_Unlock(23);
  {u32 a=data_0210586c[0x29],b=data_0210586c[0x2c];max=b;if(b<=a)max=a;}
- if(max>=5)func_0200973c(28);if(max>=10)func_0200973c(29);if(max>=20)func_0200973c(30);if(max>=30)func_0200973c(31);if(max>=40)func_0200973c(32);
+ if(max>=5)PlayerTitle_Unlock(28);if(max>=10)PlayerTitle_Unlock(29);if(max>=20)PlayerTitle_Unlock(30);if(max>=30)PlayerTitle_Unlock(31);if(max>=40)PlayerTitle_Unlock(32);
  { int sums[3]={0,0,0};
  rec=GetSystemWork()+0x18;
  for(k=1;k<0x57;k++,rec+=0x18) {for(j=0;j<3;j++)sums[j]+=(unsigned char)rec[j-4];}
  sums[0]+=data_02104e6c.count0;
  sums[1]+=data_02104e6c.count1;
  sums[2]+=data_02104e6c.count2;
- if(sums[0]+sums[1]+sums[2]>=100)func_0200973c(25);
- if(sums[0]>=500)func_0200973c(26);if(sums[1]>=100)func_0200973c(27);
+ if(sums[0]+sums[1]+sums[2]>=100)PlayerTitle_Unlock(25);
+ if(sums[0]>=500)PlayerTitle_Unlock(26);if(sums[1]>=100)PlayerTitle_Unlock(27);
  }
  total0=func_ov017_021b2180(data_02104e6c.flags);
  total1=func_ov017_021b2180((u16)data_02104e6c.flagsHi&0x7f);
  total2=func_ov017_021b2180(data_02104e6c.flagsLo&0x7ff);
- if(total0>=8)func_0200973c(12);if(total0>=16)func_0200973c(14);
- if(total1>=3)func_0200973c(34);if(total1>=7)func_0200973c(35);
- if(total2>=5)func_0200973c(36);if(total2>=11)func_0200973c(37);
+ if(total0>=8)PlayerTitle_Unlock(12);if(total0>=16)PlayerTitle_Unlock(14);
+ if(total1>=3)PlayerTitle_Unlock(34);if(total1>=7)PlayerTitle_Unlock(35);
+ if(total2>=5)PlayerTitle_Unlock(36);if(total2>=11)PlayerTitle_Unlock(37);
  total0=0;for(i=0;i<16;i++)if(data_02104e6c.entries[i].n>=2)total0++;
- if(total0>=8)func_0200973c(13);if(total0>=16)func_0200973c(15);
+ if(total0>=8)PlayerTitle_Unlock(13);if(total0>=16)PlayerTitle_Unlock(15);
  func_ov017_021b670c(data_ov017_021b8794);func_ov017_021b2cdc(data_ov017_021b8470);
  return 1;
 }

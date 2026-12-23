@@ -1,7 +1,7 @@
 extern void func_020060f4(int *, int *);
 extern void func_0200612c(int *, int *);
 extern unsigned int func_02006160(void);
-extern void func_0200973c(int);
+extern void PlayerTitle_Unlock(int);
 extern void func_0202ba40(int, int);
 extern int func_0202bbbc(int, int);
 extern int func_020371b8(int, int, int, int);
@@ -48,9 +48,9 @@ int func_ov009_021aa4f8(int *o) {
                         func_0202ba40(func_ov009_021ab758(data_ov009_021adb20), 1);
                         func_0202bbbc(func_ov009_021ab758(data_ov009_021adb20), 1);
                         { unsigned short *counter = (unsigned short *)data_021066cc; unsigned short count = *counter + 1; *counter = count; }
-                        if ((*(unsigned short *)data_021066cc) >= 10) func_0200973c(2);
+                        if ((*(unsigned short *)data_021066cc) >= 10) PlayerTitle_Unlock(2);
                         { unsigned short *counter = (unsigned short *)data_021066ca; unsigned short count = *counter + data_ov009_021adb74; *counter = count; }
-                        if ((*(unsigned short *)data_021066ca) >= 10000) func_0200973c(3);
+                        if ((*(unsigned short *)data_021066ca) >= 10000) PlayerTitle_Unlock(3);
                     }
                 } else if (keys & 2) {
                     func_020371b8(0x43, -1, 0, 1);
@@ -97,9 +97,9 @@ int func_ov009_021aa4f8(int *o) {
                         func_0202ba40(func_ov009_021ab758(data_ov009_021adb20), 1);
                         func_0202bbbc(func_ov009_021ab758(data_ov009_021adb20), 1);
                         { unsigned short *counter = (unsigned short *)data_021066cc; unsigned short count = *counter + 1; *counter = count; }
-                        if ((*(unsigned short *)data_021066cc) >= 10) func_0200973c(2);
+                        if ((*(unsigned short *)data_021066cc) >= 10) PlayerTitle_Unlock(2);
                         { unsigned short *counter = (unsigned short *)data_021066ca; unsigned short count = *counter + data_ov009_021adb74; *counter = count; }
-                        if ((*(unsigned short *)data_021066ca) >= 10000) func_0200973c(3);
+                        if ((*(unsigned short *)data_021066ca) >= 10000) PlayerTitle_Unlock(3);
                     }
                 }
                 break;

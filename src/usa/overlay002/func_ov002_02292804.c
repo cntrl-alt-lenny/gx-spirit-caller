@@ -1,4 +1,6 @@
-/* push {r3, lr}
+/* func_ov002_02292804: helper(1-bit0, 1, 0) > 0 (single-bl variant).
+ *
+ *     push {r3, lr}
  *     ldrh r0; mov r1, #1; mov r2, #0
  *     lsl/lsr → bit0; rsb → 1-bit0
  *     bl helper(1-bit0, 1, 0); cmp #0; movgt #1; movle #0; pop

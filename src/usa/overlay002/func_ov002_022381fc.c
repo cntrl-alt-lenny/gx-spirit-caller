@@ -1,4 +1,6 @@
-/* bl helper(bit0, 3000); re-read; bl helper(!bit0, 3000); return 0
+/* func_ov002_022381fc: D1 with pool literal arg.
+ *
+ *     bl helper(bit0, 3000); re-read; bl helper(!bit0, 3000); return 0
  *
  * Pool literal 0x00000bb8 = 3000.
  */

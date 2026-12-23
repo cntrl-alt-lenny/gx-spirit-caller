@@ -1,4 +1,6 @@
-/* push {r4, lr}; mov r4, r0
+/* func_ov002_0221edb0: helper1(self); helper2(bit0, 0, 1); return 0.
+ *
+ *   push {r4, lr}; mov r4, r0
  *   bl helper1(self)                  ; r0 still = self at this point
  *   ldrh r0, [r4, #2]; mov r1, #0; mov r2, #1; lsl/lsr → bit0
  *   bl helper2(bit0, 0, 1)

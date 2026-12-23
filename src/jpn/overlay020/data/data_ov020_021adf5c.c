@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov020_021adf5c = 0x23;
+int gOv020_LanguageMark = 0x23;

@@ -29,7 +29,7 @@
         .extern func_0207eb80
         .extern func_0207ecac
         .extern func_0207ef74
-        .extern func_0207fc40
+        .extern NNS_G2dTickCellAnimation
         .extern Vram_GetBankBaseCD
         .extern func_ov005_021ab180
         .extern func_ov005_021ab2c0
@@ -465,7 +465,7 @@ func_ov010_021b7dac:
 .L_614:
     add r0, r4, #0x180
     mov r1, #0x1000
-    bl func_0207fc40
+    bl NNS_G2dTickCellAnimation
     ldr r1, [r4, #0x1ac]
     mov r0, r6
     str r1, [r4, #0x17c]

@@ -1,3 +1,4 @@
+/* Same as func_0200a670, for the halfwords at +0xd2 and data_0210672e. */
 extern unsigned short data_0210665c[];
 extern unsigned short data_0210672e[];
 

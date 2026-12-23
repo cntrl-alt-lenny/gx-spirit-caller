@@ -1,4 +1,6 @@
-/* Orig (0x24, 9 ARM insns):
+/* func_ov002_02201384: two-arg helper (self+bit0), bool-from-int.
+ *
+ * Orig (0x24, 9 ARM insns):
  *
  *     push  {r3, lr}
  *     ldrh  r1, [r0, #2]              ; r1 = raw, r0 = self preserved

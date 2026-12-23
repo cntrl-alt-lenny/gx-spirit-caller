@@ -1,4 +1,7 @@
-/* Variant Shape_alpha, size 0x34. */
+/* func_ov002_02295034: int n = helper1(self); helper2(bit0, f0, n) <CMP> N.
+ *
+ * Variant Shape_alpha, size 0x34.
+ */
 
 struct F02295144_F2 {
     unsigned short bit0 : 1;

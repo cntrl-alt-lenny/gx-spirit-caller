@@ -1,4 +1,6 @@
-/* Orig (0x20, 8 ARM insns):
+/* func_ov002_021f8c00: three-arg helper (self+bit0+10), return 1.
+ *
+ * Orig (0x20, 8 ARM insns):
  *
  *     push  {r3, lr}
  *     ldrh  r1, [r0, #2]              ; r1 = raw, r0 = self preserved

@@ -1,4 +1,6 @@
-/* Orig (0x54):
+/* func_ov002_0220ac34: helper-reuse + multi-arg helper2 + tail-call.
+ *
+ * Orig (0x54):
  *   push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
  *   bl helper1(self)
  *   mov r3, #0; str r3, [sp]                 ; stack-spilled 5th arg = 0

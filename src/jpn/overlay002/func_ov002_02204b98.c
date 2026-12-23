@@ -1,3 +1,6 @@
+/* func_ov002_02204b98: helper(bit0, 11, 0x1846) != 0.
+ */
+
 struct F02204c88_F2 {
     unsigned short bit0 : 1;
     unsigned short rest : 15;

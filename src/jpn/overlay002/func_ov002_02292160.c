@@ -1,4 +1,6 @@
-/* bl helper1(bit0, 11, f0); cmp #0; movne #0; popne
+/* func_ov002_02292160: helper(bit0, 11, f0) ne early + helper(self, bit0) > 6.
+ *
+ *     bl helper1(bit0, 11, f0); cmp #0; movne #0; popne
  *     bl helper2(self, bit0); cmp #6; movgt #1; movle #0; pop
  *
  * Note: no `rsb` before helper1 — uses bit0 directly (not !bit0).

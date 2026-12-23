@@ -1,4 +1,6 @@
-/* bl helper1(bit0); cmp #0; moveq #0; popeq
+/* func_ov002_02295ab0: helper(bit0)==0 early + helper(bit0, fld5, 1) != 0.
+ *
+ *     bl helper1(bit0); cmp #0; moveq #0; popeq
  *     ldrh r0; mov r2, #1; lsl r1, r0, #26; lsl r3, r0, #31; lsr r0, r3, #31; lsr r1, r1, #27
  *     bl helper2(bit0, fld5, 1); cmp #0; movne #1; moveq #0; pop
  */

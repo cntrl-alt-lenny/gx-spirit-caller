@@ -1,4 +1,6 @@
-/* bl helper1(bit0); cmp #0; beq .fail
+/* func_ov002_02292834: helper(bit0)==0 early + helper(!bit0, 1, 0) > 0.
+ *
+ *     bl helper1(bit0); cmp #0; beq .fail
  *     bl helper2(!bit0, 1, 0); cmp #0; movgt #1; movle #0; pop
  *     .fail: mov r0, #0; pop
  */

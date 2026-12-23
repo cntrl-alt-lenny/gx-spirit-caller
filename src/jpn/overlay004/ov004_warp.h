@@ -68,6 +68,36 @@ typedef struct {
     u8 items[1];
 } WarpMessage;
 
+/* A WEP key as received. */
+typedef struct {
+    int isBinary;       /* otherwise text */
+    int length;
+    char key[0x20];
+} WarpReceivedKey;
+
+typedef struct {
+    char text[0x40];
+    int unk40[2];
+} WarpReceivedWpaKey;
+
+/* The settings as received. */
+typedef struct {
+    char name[0x20];
+    u8 unk20[0xc];
+    int security;       /* 0 none, 1 WEP, 2 and 3 WPA */
+    int keyIndex;
+    u8 unk34[0x28];
+    WarpReceivedKey keys[4];
+    WarpReceivedWpaKey wpaKey;
+} WarpReceivedSettings;
+
+/* 0x254 bytes: func_ov004_021e0de0 clears it whole. */
+typedef struct {
+    u8 unk0[0x100];
+    WarpReceivedSettings settings;
+    u8 unk244[0x10];
+} WarpReceived;
+
 /* A packet: the message, open or wrapped, then the sum of all bytes. */
 typedef struct {
     u16 type;
@@ -117,7 +147,17 @@ extern const WarpKinds data_ov004_0220a0f8;
 extern const WarpTag data_ov004_0220a1a4;           /* "WARP" */
 extern WarpMac data_ov004_022923b4;                 /* our address */
 extern WarpMac data_ov004_022923bc;                 /* the access point's */
+extern char data_ov004_02292444[0x24];              /* the name of its network */
 extern WarpMessage data_ov004_02292864;
+extern int data_ov004_02292364;                     /* its size */
+extern WarpPacket data_ov004_02293064;              /* the packet sent or received */
+extern int data_ov004_02292344;                     /* the size of the one sent */
+extern int data_ov004_0229234c;                     /* where the exchange has come to */
+extern WarpFirstKey data_ov004_022923dc;
+extern u8 data_ov004_02292404[8];                   /* the later key: the access point's half, then ours */
+extern u8 data_ov004_0229240c[16];                  /* the MD5 sum our half is taken from */
+extern u8 data_ov004_02292330;                      /* 1 when the settings had a name */
+extern WarpReceived data_ov004_02292610;            /* what the access point sent */
 
 extern void func_ov004_021def00(void);
 extern int func_ov004_021def1c(WarpSettings *out);
@@ -131,6 +171,10 @@ extern void *func_ov004_021df1ec(int count, int size);
 extern u32 func_ov004_021df218(void);               /* the time in milliseconds */
 extern void func_ov004_021e0da0(void *unused);
 extern int func_ov004_021e0de0(void);
+extern int func_ov004_021e11fc(void);
+extern int func_ov004_021e1390(u8 *out, const char *text, int length);
+extern int func_ov004_021e1460(WarpMessage *message);
+extern int func_ov004_021e1c00(void);
 
 /* MD5. */
 extern const u8 data_ov004_0220a10c[64];            /* the padding: 0x80, then zeros */
@@ -150,7 +194,7 @@ extern int func_ov004_021e09a0(u8 *out, const u8 *in, u32 size, const u8 *key, u
 extern int func_ov004_021e0b94(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
 
 /* The messages. */
-extern int func_ov004_021e162c(WarpFirstKey *key);
+extern int func_ov004_021e162c(WarpFirstKey *key, WarpSockaddr *unused);
 extern int func_ov004_021e1748(u8 *mac);
 extern int func_ov004_021e1758(WarpPacket *packet);
 extern int func_ov004_021e17fc(WarpPacket *packet, int type, u8 *out, const u8 *key);
@@ -220,10 +264,15 @@ extern void *func_020a7274(void *dst, const void *src, int n);          /* memcp
 extern void *func_020a72e0(void *dst, int value, int n);                /* memset */
 extern int func_020a734c(const void *a, const void *b, int n);          /* memcmp */
 extern int func_020aace8(const char *s);                                /* strlen */
+extern char *func_020aad04(char *dst, const char *src);                 /* strcpy */
 
 /* The sockets. */
 extern u32 func_0206e100(void);                                         /* our address */
 extern void func_0206e5fc(u32 address, u8 *out);                        /* as four bytes */
+extern int func_0206ec40(int socket);                                   /* closes */
+extern int func_0206ed08(int socket, void *buf, int size, int flags, WarpSockaddr *from);       /* receives */
+extern int func_0206ee2c(int socket, WarpSockaddr *address);            /* binds */
+extern int func_0206ee58(int family, int type, int protocol);           /* opens */
 extern int func_0206ec58(int socket, const void *data, int size, int flags, WarpSockaddr *to);
 extern int func_0206e73c(void);                                         /* ends */
 extern int func_0206e748(WarpSocketConfig *config);                     /* starts */

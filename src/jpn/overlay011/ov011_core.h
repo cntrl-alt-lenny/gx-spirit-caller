@@ -19,7 +19,7 @@ extern char data_ov011_021d4590[];   /* parallel coord array X', stride 0x28 */
 extern char data_ov011_021d4594[];   /* parallel coord array Y', stride 0x28 */
 
 /* --- data_ov011_021d3f20 field map (byte offsets; § = byte-verified) ----
- *   +0x114 / +0x118  handle ptrs, freed via func_0207fc40(h, 0x1000)   §
+ *   +0x114 / +0x118  handle ptrs, freed via NNS_G2dTickCellAnimation(h, 0x1000)   §
  *   +0x174           handle ptr, guarded-freed                         §
  *   +0x238 / +0x23c  view origin x / y (fixed-point .12)
  *   +0x258..+0x270   prev / limit coords
@@ -32,7 +32,7 @@ extern char data_ov011_021d4594[];   /* parallel coord array Y', stride 0x28 */
  * (data_ov011_021d3f5c mirrors many of these for the second view.)        */
 
 /* --- shared sinks (already in the tree; `extern` from existing decls) ----
- *   func_0207fc40(handle, flags)        free/release a handle (flags 0x1000)
+ *   NNS_G2dTickCellAnimation(handle, flags)        free/release a handle (flags 0x1000)
  *   func_0201e790/7ec/7f4/800/80c(h)    handle/cell-engine accessors
  *   func_0201e910 / func_0201ea4c(...)  cell-config sinks (stack-arg heavy)
  *   func_02018b8c(id)  -> actor*        resolve an actor record by id
@@ -60,7 +60,7 @@ extern char data_ov011_021d4594[];   /* parallel coord array Y', stride 0x28 */
  *  - func_0201ef3c(&f0, &f1, &f2, 0x6800, …, &data_3138[(arg0-1)*16], …):
  *    021ccf84  [address-of-field args: `s + 0xBC` -> `add r0,r4,#188`]
  * Handle tables: 021d4030/4120/4140/4154/4174 and ov000 021c74ec, indexed
- * [idx<<2]; h->unk2C at +0x2C; release via func_0207fc40(h, 0x1000).
+ * [idx<<2]; h->unk2C at +0x2C; release via NNS_G2dTickCellAnimation(h, 0x1000).
  */
 
 /* `(x + ((x>>11)>>>20)) >> 12`) — write the plain `expr / 4096` (021cc750, which 1-reg-walled on an

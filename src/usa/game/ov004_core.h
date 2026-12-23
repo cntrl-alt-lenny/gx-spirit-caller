@@ -1,4 +1,4 @@
-/* game/ov004_core.h — shared declarations for overlay 004. */
+/* game/ov004_core.h: overlay 4, wireless and Wi-Fi screens. */
 #ifndef GAME_OV004_CORE_H_
 #define GAME_OV004_CORE_H_
 

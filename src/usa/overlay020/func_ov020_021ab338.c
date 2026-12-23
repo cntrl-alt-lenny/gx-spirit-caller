@@ -1,4 +1,4 @@
-/* func_ov020_021ab338: Fill32-clear the 0xc80-byte slot `idx` of the work
+/* Ov020_ClearAnswer: Fill32-clear the 0xc80-byte slot `idx` of the work
  * buffer (base + 0x20 + idx*0xc80).
  *
  *     mov   r4, r1
@@ -13,6 +13,6 @@
 extern int func_0208de24(void);
 extern void Fill32(int v, void *dst, int size);
 
-void func_ov020_021ab338(int page, int idx) {
+void Ov020_ClearAnswer(int page, int idx) {
     Fill32(0, (char *)func_0208de24() + 0x20 + idx * 0xc80, 0xc80);
 }

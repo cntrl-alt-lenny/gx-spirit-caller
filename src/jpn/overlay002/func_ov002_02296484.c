@@ -1,4 +1,7 @@
-/* Variant V9b, size 0x2c. */
+/* func_ov002_02296484: helper(self, 1-bit0, 1); bool tail.
+ *
+ * Variant V9b, size 0x2c.
+ */
 
 struct F02296594_F2 {
     unsigned short bit0 : 1;

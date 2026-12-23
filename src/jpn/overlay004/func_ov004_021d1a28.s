@@ -16,7 +16,7 @@
         .extern func_0202c95c
         .extern func_0202cda4
         .extern func_020371b8
-        .extern func_0207fc40
+        .extern NNS_G2dTickCellAnimation
         .extern func_020821b8
         .extern func_020821e0
         .extern func_02082208
@@ -288,12 +288,12 @@ func_ov004_021d1a28:
     mov r1, #0x1000
     add r0, r0, #0x5000
     ldr r0, [r0, #0xfa4]
-    bl func_0207fc40
+    bl NNS_G2dTickCellAnimation
     ldr r0, _LIT0
     mov r1, #0x1000
     add r0, r0, #0x5000
     ldr r0, [r0, #0xfa8]
-    bl func_0207fc40
+    bl NNS_G2dTickCellAnimation
     ldr r0, _LIT0
     mov r1, #0x0
     ldr r0, [r0, #0xa0]
@@ -497,12 +497,12 @@ func_ov004_021d1a28:
     mov r1, #0x1000
     add r0, r0, #0x5000
     ldr r0, [r0, #0xfa4]
-    bl func_0207fc40
+    bl NNS_G2dTickCellAnimation
     ldr r0, _LIT0
     mov r1, #0x1000
     add r0, r0, #0x5000
     ldr r0, [r0, #0xfa8]
-    bl func_0207fc40
+    bl NNS_G2dTickCellAnimation
     ldr r0, _LIT0
     mov r1, #0x3
     ldr r0, [r0, #0x9c]

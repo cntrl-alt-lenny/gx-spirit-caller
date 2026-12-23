@@ -2,7 +2,7 @@ extern char *GetSystemWork(void);
 typedef struct { unsigned char ids[38]; } IdList;
 extern const IdList data_020b5972;
 extern int func_02009788(int n);
-extern void func_0200973c(int n);
+extern void PlayerTitle_Unlock(int n);
 extern int func_02019318(int a);
 extern int func_02019584(int a0, int a1);
 
@@ -19,5 +19,5 @@ void func_0201c560(int id) {
             if (func_02019584(func_02019318(*p), kind) == 0) return;
         }
     }
-    func_0200973c(0x18);
+    PlayerTitle_Unlock(0x18);
 }

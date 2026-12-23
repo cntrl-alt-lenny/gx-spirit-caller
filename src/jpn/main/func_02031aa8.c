@@ -1,3 +1,4 @@
+/* Unlinks node from a doubly linked list. */
 struct N_02031afc {
     struct N_02031afc *prev; /* +0x0 */
     struct N_02031afc *next; /* +0x4 */

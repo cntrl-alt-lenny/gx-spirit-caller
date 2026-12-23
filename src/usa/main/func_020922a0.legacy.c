@@ -1,3 +1,4 @@
+/* The do/while form is needed to match. */
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int);
 extern void func_020919a4(void *);

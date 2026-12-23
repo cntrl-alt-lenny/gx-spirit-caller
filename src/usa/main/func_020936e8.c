@@ -4,6 +4,10 @@
  * only touches the IRQ bit (likely OS_DisableIrqFiq's real NitroSDK
  * identity, but not renamed here — see func_020936a8.c for why a bare
  * .s -> .c conversion doesn't also rename).
+ *
+ * mrs/msr are privileged CPSR-access instructions with no C equivalent
+ * — ships as `asm void` + `nofralloc`, same technique as
+ * src/main/OS_DisableIrq.c.
  */
 
 asm void func_020936e8(void) {

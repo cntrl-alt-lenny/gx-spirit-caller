@@ -32,7 +32,7 @@
         .extern func_0208d050
         .extern func_02094410
         .extern Strlen
-        .extern func_020a6a08
+        .extern STD_CopyString
         .extern func_ov000_021ac9cc
         .extern func_ov005_021aae28
         .extern func_ov005_021aae8c
@@ -380,7 +380,7 @@ func_ov010_021b71c0:
     ldr r2, [r1, #0x210]
     mov r1, r0
     add r0, r3, r2
-    bl func_020a6a08
+    bl STD_CopyString
     add r4, r4, #0x1
     cmp r4, #0x4d
     blt .L_4a8
@@ -394,7 +394,7 @@ func_ov010_021b71c0:
     ldr r2, [r1, #0x348]
     mov r1, r0
     add r0, r3, r2
-    bl func_020a6a08
+    bl STD_CopyString
     add r5, r5, #0x1
     cmp r5, #0x3
     blt .L_4e0

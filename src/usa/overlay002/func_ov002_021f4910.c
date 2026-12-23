@@ -1,4 +1,6 @@
-/* Orig shape (76 bytes):
+/* func_ov002_021f4910: tag6-check + bit-0 + helper.
+ *
+ * Orig shape (76 bytes):
  *
  *     push  {r4, lr}
  *     mov   r4, r0

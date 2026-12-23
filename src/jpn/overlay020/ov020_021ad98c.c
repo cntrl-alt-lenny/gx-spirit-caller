@@ -1,7 +1,4 @@
-/* func_ov020_021ad98c: const-return 1.
- *
- *     mov r0, #0x1
- *     bx  lr
- */
-
-int func_ov020_021ad98c(void) { return 1; }
+/* The second entry of the overlay in the table of scenes: finished at once. */
+int Ov020_RunQuizCheckScene(void) {
+    return 1;
+}

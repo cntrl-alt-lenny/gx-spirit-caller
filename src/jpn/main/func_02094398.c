@@ -3,6 +3,11 @@
  * size_bytes). r0 = fill value (low halfword used), r1 = dest pointer, r2 = count in bytes. Loop
  * writes 2 bytes per iteration. size_bytes is expected to be a multiple of 2 — callers guarantee
  * alignment, same contract as Fill32.
+ *
+ * Ships as `asm void`, same reason as Fill32: mwcc doesn't emit the
+ * predicated `strlth {r0}` single-register conditional-store idiom
+ * from any natural C loop form (see src/main/Fill32.c for the 4-byte-stride
+ * sibling with the identical shape).
  */
 
 asm void func_02094398(int value, void *dst, unsigned int size) {

@@ -1,4 +1,6 @@
-/* push {r4, lr}; mov r4, r0
+/* func_ov002_0222f558: helper1(self); helper2(bit0, fld5, f0, 1); return 0.
+ *
+ *   push {r4, lr}; mov r4, r0
  *   bl helper1(self)
  *   ldrh r0 (f2); ldrh r2 (f0); mov r3, #1
  *   lsl ip, r0, #31; lsl r1, r0, #26; lsr r0; lsr r1

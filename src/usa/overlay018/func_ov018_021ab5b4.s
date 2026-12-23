@@ -28,15 +28,15 @@
         .extern func_0203737c
         .extern func_020379a8
         .extern func_02037ae4
-        .extern func_0207e2d4
-        .extern func_0207e550
+        .extern NNS_G2dGetAnimSequenceByIdx
+        .extern NNS_G2dGetCellDataByIdx
         .extern func_0207eb80
         .extern func_0207ecac
         .extern func_0207ef74
-        .extern func_0207f774
-        .extern func_0207f79c
-        .extern func_0207fbf8
-        .extern func_0207fc78
+        .extern NNS_G2dInitImagePaletteProxy
+        .extern NNS_G2dInitImageProxy
+        .extern NNS_G2dSetCellAnimationSpeed
+        .extern NNS_G2dInitCellAnimation
         .extern func_0208de78
         .extern func_0208e138
         .extern func_0208e230
@@ -184,16 +184,16 @@ func_ov018_021ab5b4:
     bl func_ov018_021aa840
     ldr r0, [r4, #0x87c]
     mov r1, #0x0
-    bl func_0207e2d4
+    bl NNS_G2dGetAnimSequenceByIdx
     add r2, r4, #0x84
     mov r1, r0
     add r0, r2, #0x800
     ldr r2, [r4, #0x880]
-    bl func_0207fc78
+    bl NNS_G2dInitCellAnimation
     add r0, r4, #0x84
     add r0, r0, #0x800
     mov r1, #0x1000
-    bl func_0207fbf8
+    bl NNS_G2dSetCellAnimationSpeed
     mov r0, #0x1
     str r0, [r4, #0x88c]
     add r0, r4, #0x900
@@ -457,9 +457,9 @@ func_ov018_021ab5b4:
     b .L_850
 .L_78c:
     ldr r0, _LIT6
-    bl func_0207f79c
+    bl NNS_G2dInitImageProxy
     ldr r0, _LIT7
-    bl func_0207f774
+    bl NNS_G2dInitImagePaletteProxy
     mov r0, #0x0
     mov r2, r0
     mov r3, r0
@@ -495,7 +495,7 @@ func_ov018_021ab5b4:
     mov r1, r6, lsl #0x10
     ldr r0, [r4, #0x880]
     mov r1, r1, lsr #0x10
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     add r1, r6, r6, lsr #0x1f
     mov r3, r6, lsr #0x1f
     rsb r2, r3, r6, lsl #0x1f
@@ -636,9 +636,9 @@ func_ov018_021ab5b4:
     str r1, [r4, #0x948]
     str r1, [r4, #0x94c]
     str r1, [r4, #0x950]
-    bl func_0207f79c
+    bl NNS_G2dInitImageProxy
     ldr r0, _LIT7
-    bl func_0207f774
+    bl NNS_G2dInitImagePaletteProxy
     mov r0, #0x0
     mov r1, #0x2
     mov r2, r0
@@ -673,7 +673,7 @@ func_ov018_021ab5b4:
     mov r1, r6, lsl #0x10
     ldr r0, [r4, #0x880]
     mov r1, r1, lsr #0x10
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     add r1, r6, r6, lsr #0x1f
     mov r3, r6, lsr #0x1f
     rsb r2, r3, r6, lsl #0x1f

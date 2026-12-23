@@ -1,4 +1,4 @@
-; func_ov020_021abb08 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_InitQuiz — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -10,10 +10,10 @@
         .extern data_02104e6c
         .extern data_0210586c
         .extern data_ov020_021adce8
-        .extern data_ov020_021adf80
-        .extern data_ov020_021adf90
-        .extern data_ov020_021adfa4
-        .extern data_ov020_021adfc8
+        .extern gOv020_Allocator
+        .extern gOv020_PaletteProxy
+        .extern gOv020_ImageProxy
+        .extern gOv020_Quiz
         .extern data_ov020_021adfcc
         .extern data_ov020_021ae008
         .extern data_ov020_021ae424
@@ -28,8 +28,8 @@
         .extern func_0207e7d0
         .extern func_0207f050
         .extern func_0207f338
-        .extern func_0207f774
-        .extern func_0207f79c
+        .extern NNS_G2dInitImagePaletteProxy
+        .extern NNS_G2dInitImageProxy
         .extern func_0208c7e4
         .extern func_0208cba8
         .extern func_0208cf48
@@ -43,11 +43,11 @@
         .extern func_02094410
         .extern func_020a9828
         .extern _s32_div_f
-        .extern func_ov020_021aa5ec
-        .extern func_ov020_021aa620
-        .global func_ov020_021abb08
+        .extern Ov020_LoadQuizIndex
+        .extern Ov020_ReadQuizText
+        .global Ov020_InitQuiz
         .arm
-func_ov020_021abb08:
+Ov020_InitQuiz:
     stmdb sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x1c
     mov r1, #0x4000000
@@ -69,9 +69,9 @@ func_ov020_021abb08:
     mov r2, #0x4
     bl func_0207ddc8
     ldr r0, _LIT4
-    bl func_0207f79c
+    bl NNS_G2dInitImageProxy
     ldr r0, _LIT5
-    bl func_0207f774
+    bl NNS_G2dInitImagePaletteProxy
     bl func_02005910
     ldr r0, _LIT6
     bl func_0208d0fc
@@ -274,7 +274,7 @@ func_ov020_021abb08:
     blt .L_308
     add r0, r7, #0x24c
     add r0, r0, #0x800
-    bl func_ov020_021aa5ec
+    bl Ov020_LoadQuizIndex
     add r3, sp, #0x10
     mov r2, #0x0
     mov r0, #0x20c
@@ -459,7 +459,7 @@ func_ov020_021abb08:
     ldrh r0, [r0, #0xd4]
     mov r1, #0x2
     mov r2, #0x0
-    bl func_ov020_021aa620
+    bl Ov020_ReadQuizText
     cmp r0, #0x0
     beq .L_63c
     bl func_020a9828
@@ -479,7 +479,7 @@ func_ov020_021abb08:
     ldrh r0, [r0, #0xd4]
     mov r1, #0x6
     mov r2, #0x0
-    bl func_ov020_021aa620
+    bl Ov020_ReadQuizText
     cmp r0, #0x0
     beq .L_6f4
     ldrh r3, [sp]
@@ -535,12 +535,12 @@ func_ov020_021abb08:
     mov r0, #0x1
     add sp, sp, #0x1c
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
-_LIT0: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Quiz
 _LIT1: .word 0x00000a54
 _LIT2: .word data_02104e3c
-_LIT3: .word data_ov020_021adf80
-_LIT4: .word data_ov020_021adfa4
-_LIT5: .word data_ov020_021adf90
+_LIT3: .word gOv020_Allocator
+_LIT4: .word gOv020_ImageProxy
+_LIT5: .word gOv020_PaletteProxy
 _LIT6: .word 0x000001ff
 _LIT7: .word data_ov020_021ae8a8
 _LIT8: .word 0x07000400
@@ -557,7 +557,7 @@ _LIT18: .word 0x00003def
 _LIT19: .word 0x050005e0
 _LIT20: .word data_ov020_021adfcc
 _LIT21: .word data_02104e6c
-_LIT22: .word data_ov020_021adf80
+_LIT22: .word gOv020_Allocator
 _LIT23: .word 0xffcfffef
 _LIT24: .word data_ov020_021ae008
 _LIT25: .word data_ov020_021ae424

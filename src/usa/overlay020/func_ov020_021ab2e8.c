@@ -1,4 +1,4 @@
-/* func_ov020_021ab2e8: clear four 0x32-byte rows (stride 0x40) at the per-idx
+/* Ov020_HideAnswer: clear four 0x32-byte rows (stride 0x40) at the per-idx
  * tile slot base + ((idx*5+4)*32+5)*2.
  *
  *     mov   r4, r1
@@ -12,7 +12,7 @@
 extern int func_0208e0e4(void);
 extern void func_02094398(int val, void *dest, unsigned int size);
 
-void func_ov020_021ab2e8(int page, int idx) {
+void Ov020_HideAnswer(int page, int idx) {
     char *p = (char *)(func_0208e0e4() + ((idx * 5 + 4) * 32 + 5) * 2);
     int i;
     for (i = 0; i < 4; i++) {

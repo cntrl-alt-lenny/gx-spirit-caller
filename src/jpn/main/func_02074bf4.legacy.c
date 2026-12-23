@@ -7,6 +7,9 @@
  * target->field_30). Both paths converge on setting
  * target->field_455=8 and returning 0, unless func_02074e0c(a)
  * signals nonzero along the way (early return 1).
+ *
+ * legacy (sp2p3) routing: every exit is a separate pop{regs}+bx lr
+ * (2-step, Style A) in the .s, not a fused pop{regs,pc}.
  */
 
 typedef struct {

@@ -1,4 +1,6 @@
-/* ldrh r1 (f4); ldrh r3 (f2); ldrh r2 (f0)
+/* func_ov002_02207054: helper(bit0, 11, f0, field9) == 0.
+ *
+ *   ldrh r1 (f4); ldrh r3 (f2); ldrh r2 (f0)
  *   lsl r1, #17; lsl r0, r3, #31; lsr r3, r1, #23 (= field9); lsr r0 (= bit0); mov r1, #11
  *   bl helper(bit0, 11, f0, field9); cmp #0; moveq #1; movne #0; pop
  */

@@ -4,11 +4,11 @@
     .data       start:0x021add00 end:0x021adf80 kind:data align:32
     .bss        start:0x021adf80 end:0x021aea20 kind:bss align:32
 
-src/usa/overlay020/func_ov020_021aa59c.c:
+src/usa/overlay020/Ov020_MakeQuizPath.c:
     complete
     .text start:0x021aa59c end:0x021aa5ec
 
-src/usa/overlay020/func_ov020_021aa5ec.c:
+src/usa/overlay020/Ov020_LoadQuizIndex.c:
     complete
     .text start:0x021aa5ec end:0x021aa620
 
@@ -149,20 +149,20 @@ src/usa/overlay020/func_ov020_021ad6a0.s:
 src/usa/overlay020/func_ov020_021ad830.s:
     complete
     .text start:0x021ad830 end:0x021ad93c
-src/usa/overlay020/func_ov020_021ad93c.c:
+src/usa/overlay020/Ov020_RunQuizScene.c:
     complete
     .text start:0x021ad93c end:0x021ad98c
 
 src/usa/overlay020/ov020_021ad98c.c:
     complete
     .text start:0x021ad98c end:0x021ad994
-src/usa/overlay020/func_ov020_021ad994.c:
+src/usa/overlay020/Ov020_Rgb555ToHsv.c:
     complete
     .text start:0x021ad994 end:0x021adaac
-src/usa/overlay020/func_ov020_021adaac.c:
+src/usa/overlay020/Ov020_HsvToRgb555.c:
     complete
     .text start:0x021adaac end:0x021adc44
-src/usa/overlay020/func_ov020_021adc44.c:
+src/usa/overlay020/Ov020_RotateHues.c:
     complete
     .text start:0x021adc44 end:0x021adce0
 src/usa/overlay020/data/data_ov020_021adf5c.c:
@@ -173,6 +173,6 @@ src/usa/overlay020/bss/data_ov020_bss.s:
     complete
     .bss start:0x021adf80 end:0x021aea20
 
-src/usa/overlay020/func_ov020_021aa3c0.c:
+src/usa/overlay020/Ov020_ExpandNameCodes.c:
     complete
     .text start:0x021aa3c0 end:0x021aa59c

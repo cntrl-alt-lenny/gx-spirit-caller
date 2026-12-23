@@ -1,4 +1,6 @@
-/* push  {r4, lr}; mov r4, r0
+/* func_ov002_0222be24: D1 dual-call same-helper return 0.
+ *
+ *     push  {r4, lr}; mov r4, r0
  *     ldrh r0, [r4, #2]; mov r1, #0; lsl/lsr → bit0
  *     bl    helper(bit0, 0)
  *     ldrh r0, [r4, #2]; mov r1, #0; lsl/lsr → bit0; rsb r0, r0, #1 → !bit0

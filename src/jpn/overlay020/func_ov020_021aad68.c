@@ -1,4 +1,4 @@
-/* func_ov020_021aad68: call + Fill32 zero-fill at +0x20 offset
+/* Ov020_ClearTitle: call + Fill32 zero-fill at +0x20 offset
  * for 0xa80 bytes. Style B.
  *
  *     stmdb sp!, {r3, lr}
@@ -13,6 +13,6 @@
 extern char *Vram_GetBankBaseCD(int x);
 extern void Fill32(int v, void *dst, int size);
 
-void func_ov020_021aad68(int x) {
+void Ov020_ClearTitle(int x) {
     Fill32(0, Vram_GetBankBaseCD(x) + 0x20, 0xa80);
 }

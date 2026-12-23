@@ -1,4 +1,7 @@
-/* push {r4, lr}; mov r4, r0
+/* func_ov002_021f8124: int n = helper1(self); helper2(bit0, fld5, -n); return
+ * 1.
+ *
+ *   push {r4, lr}; mov r4, r0
  *   bl helper1(self)
  *   ldrh r1, [r4, #2]; rsb r2, r0, #0 (= -n)
  *   lsl r0, r1, #31; lsl r1, r1, #26; lsr r0; lsr r1 (multi-bitfield)

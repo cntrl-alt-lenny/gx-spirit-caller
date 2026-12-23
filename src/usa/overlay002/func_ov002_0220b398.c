@@ -5,6 +5,22 @@
  * finally scans item's slot list (via func_ov002_0223dda4) for a slot
  * whose (bit0, field5) pair matches self->f2's (player, field5) pair.
  *
+ * Struct-offset provenance:
+ *  - ItemT (r5 / param2) offset 0x0 (u16 id), 0x2 (u16 bitfields: bit0
+ *    unused-here / field5 = bits1-5 / field2 = bits12-13) match the
+ *    already-shipped sibling struct `Card021c1e44` in
+ *    src/overlay002/func_ov002_021c1d64.c bit-for-bit (same bit0:1,
+ *    field:5 layout at the same struct offset, same [5,0xa) range-check
+ *    idiom against the SAME callee, func_0202e1e0). offset 0x6 (u16,
+ *    low byte = loop count) is local to this function.
+ *  - SelfT (r6 / param1) offset 0x2 (bit0 "player" + bits1-5 "field5")
+ *    matches struct Func021ff320F2/Func021ff320Self in
+ *    src/overlay002/func_ov002_021ff230.c exactly (same self pointer,
+ *    passed to that very function below). offset 0x4 bits6-14 (9-bit
+ *    "filt" field) is local to this function; range 0-511 matches the
+ *    "addr" value (byte_fld + bit18, max 0x1ff) computed inside
+ *    func_ov002_021fef30.
+ *
  * Callee signature notes:
  *  - func_0202de48 and func_ov002_021ff230 are each called here with
  *    one MORE argument than their own shipped definitions declare

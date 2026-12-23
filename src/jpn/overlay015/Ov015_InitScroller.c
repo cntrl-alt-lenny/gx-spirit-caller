@@ -2,12 +2,12 @@
  * window with the supplied bounds, set the 0x1000 mode, then seed the default
  * window geometry (0..0x100 x 0..0xc0, step 0x10) and the derived +0x64 row
  * count. (ov015) */
-extern int  func_0207e2d4(int, int);
-extern void func_0207fc78(void *, int, int);
-extern void func_0207fbf8(void *, int);
+extern int  NNS_G2dGetAnimSequenceByIdx(int, int);
+extern void NNS_G2dInitCellAnimation(void *, int, int);
+extern void NNS_G2dSetCellAnimationSpeed(void *, int);
 void Ov015_InitScroller(void *o, int src, int arg) {
-    func_0207fc78(o, func_0207e2d4(src, 0), arg);
-    func_0207fbf8(o, 0x1000);
+    NNS_G2dInitCellAnimation(o, NNS_G2dGetAnimSequenceByIdx(src, 0), arg);
+    NNS_G2dSetCellAnimationSpeed(o, 0x1000);
     *(int *)((char *)o + 0x8) = 1;
     *(int *)((char *)o + 0x5c) = 0;
     *(short *)((char *)o + 0x6c) = 0x10;

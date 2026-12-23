@@ -1,4 +1,6 @@
-/* push {r3, lr}; ldrh r1 (raw); ldrh r2 (f0)
+/* func_ov002_02209040: helper(bit0, fld5, f0) != 0 (2-bitfield interleaved).
+ *
+ *     push {r3, lr}; ldrh r1 (raw); ldrh r2 (f0)
  *     lsl r0, r1, #31; lsl r1, r1, #26; lsr r0, r0, #31; lsr r1, r1, #27
  *     bl helper(bit0, fld5, f0); cmp #0; movne #1; moveq #0; pop
  */

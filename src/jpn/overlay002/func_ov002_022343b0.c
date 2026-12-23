@@ -1,4 +1,6 @@
-/* ldrh r0; mov r2, #0; mov r3, r2 (=0); lsl/lsr → bit0; mov r1, #1
+/* func_ov002_022343b0: helper(bit0, 1, 0, 0); return 0.
+ *
+ *   ldrh r0; mov r2, #0; mov r3, r2 (=0); lsl/lsr → bit0; mov r1, #1
  *   bl helper(bit0, 1, 0, 0); mov r0, #0; pop
  */
 

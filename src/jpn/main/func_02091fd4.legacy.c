@@ -1,3 +1,5 @@
+/* Inserts node into a singly linked list, ascending by unsigned key.
+ * cur has to be declared before prev and head to match. */
 extern char data_021a62f0[];
 typedef struct Node { char _pad00[0x68]; struct Node *next; char _pad6c[0x70-0x6c]; unsigned int key; } Node;
 void func_02091fd4(Node *node){

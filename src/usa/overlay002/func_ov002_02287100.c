@@ -1,4 +1,6 @@
-/* push {r4, lr}; mov r4, r0
+/* func_ov002_02287100: if-then null-check + tail-call helper(!bit0).
+ *
+ *   push {r4, lr}; mov r4, r0
  *   bl helper0(self); cmp #0; moveq #0; popeq
  *   ldrh r0; lsl/lsr → bit0; rsb → !bit0
  *   bl helper(!bit0)            ; tail-call (no mov r0, #N after)

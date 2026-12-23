@@ -1,4 +1,9 @@
-/* Each is an empty function mwcc emits as a single `bx lr`. */
+/* ov019: trivial `bx lr` stubs.
+ *
+ * Each is an empty function mwcc emits as a single `bx lr`. See
+ * src/overlay006/ov006_stubs_*.c for the
+ * bucketing convention.
+ */
 
 void func_ov019_021b4558(void) {
 }

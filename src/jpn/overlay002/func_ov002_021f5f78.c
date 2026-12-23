@@ -1,3 +1,5 @@
+/* func_ov002_021f5f78: helper(bit0, 11, 0x12a1, field9); return 1. */
+
 struct F021f6068_F2 {
     unsigned short bit0 : 1;
     unsigned short rest : 15;

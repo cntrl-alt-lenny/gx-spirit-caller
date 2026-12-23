@@ -4,9 +4,11 @@
  * size_bytes is expected to be a multiple of 4 — callers guarantee
  * alignment, same contract as Fill32.
  *
- * Ships as `asm void` (like Fill32): mwcc-ARM -O4 won't emit the `ldmltia {r2}` / `stmltia {r2}`
- * store-multiple-with-one-register form from any C `while (d < end) *d++ = *s++` pattern — it uses
- * `ldr`/`str` with post-indexed addressing and an unconditional branch.
+ * Ships as `asm void` (like Fill32): mwcc-ARM -O4 won't emit the
+ * `ldmltia {r2}` / `stmltia {r2}` store-multiple-with-one-register form
+ * from any C `while (d < end) *d++ = *s++` pattern — it uses `ldr`/`str`
+ * with post-indexed addressing and an unconditional branch. Functionally
+ * identical, byte-different.
  */
 
 asm void Copy32(const void *src, void *dst, int size) {

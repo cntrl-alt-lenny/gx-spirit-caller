@@ -26,7 +26,7 @@ extern int func_02001e3c(void *);
 extern unsigned int func_02001e64(state_t *);
 extern int func_02005598(Obj *);
 extern void *func_0201ea4c(int,void *,void *,int,int,int,int,int,int,int,int,int);
-extern int func_0207fc40(void *,int);
+extern int NNS_G2dTickCellAnimation(void *,int);
 extern void func_02094410(int,void *,unsigned);
 extern void func_ov000_021ab3dc(int,int);
 extern void func_ov000_021ab40c(int,int);
@@ -115,7 +115,7 @@ void func_ov000_021aeca0(void) {
    if((s->control.b.bit11 && (func_02001e64((state_t *)&s->sub)||func_02001e3c(&s->sub))) || s->control.b.bit10) {
     void *obj=s->objects[s->control.b.bit10 ? 2:1];
     int pos[2]; pos[0]=0xe7000; pos[1]=0xa8000;
-    func_0207fc40(obj,0x1000);
+    NNS_G2dTickCellAnimation(obj,0x1000);
     func_0201ea4c(2,obj,pos,0,0,0,17,0,0x1c000,0x600,0,0);
    }
   }

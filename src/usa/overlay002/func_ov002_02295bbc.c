@@ -1,4 +1,6 @@
-/* bl helper1(1-bit0); cmp r0, #2; movlt #0; poplt
+/* func_ov002_02295bbc: sign-check<2 early + helper(bit0) != 0 tail.
+ *
+ *     bl helper1(1-bit0); cmp r0, #2; movlt #0; poplt
  *     bl helper2(bit0); cmp r0, #0; movne #1; moveq #0; pop
  */
 

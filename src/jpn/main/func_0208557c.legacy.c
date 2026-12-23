@@ -1,6 +1,9 @@
-/* Simplest variant: guarded by mask bit 0x4, either sets a status bit on obj or field-by-field copies
- * a 3-word (x/y/z-shaped) block from src into obj+0x4..0xc, then unconditionally ORs 0x18 into obj's
- * flags word.
+/* func_0208557c: one of a 3-entry dispatch table (data_021020e4 — with
+ * func_02085c3c and func_02086024; they share the (obj, src, arg, mask)
+ * signature). Simplest variant: guarded by mask bit 0x4, either sets a
+ * status bit on obj or field-by-field copies a 3-word (x/y/z-shaped)
+ * block from src into obj+0x4..0xc, then unconditionally ORs 0x18 into
+ * obj's flags word.
  *
  * Matches on the mwcc 1.2/sp2p3 tier (.legacy.c), not the default
  * 2.0/sp1p5 — the codegen lever tested here is field-by-field

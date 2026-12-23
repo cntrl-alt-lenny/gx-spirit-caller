@@ -7,6 +7,12 @@
  * Copy16's natural name (matching Fill32/Copy32's convention), but not
  * renamed here — see func_02094398.c for why (a rename attempt here
  * broke the link across ~10 callers).
+ *
+ * Ships as `asm void`, same reason as Copy32: mwcc doesn't emit the
+ * predicated `ldrlth`/`strlth` single-register conditional load/store
+ * idiom from any natural C loop form (see src/main/Copy32.c for the
+ * 4-byte-stride sibling with the identical
+ * shape).
  */
 
 asm void func_020943b0(const void *src, void *dst, unsigned int size) {

@@ -1,4 +1,7 @@
-/* Bounds-checked struct-array lookup via data_021a5720. */
+/* func_02088ffc: clone of func_02088f3c / 02089024 family at
+ * field offset +0x10 (vs +0x14 / +0xc). Bounds-checked struct-array
+ * lookup via data_021a5720.
+ */
 
 extern char *data_021a5720;
 

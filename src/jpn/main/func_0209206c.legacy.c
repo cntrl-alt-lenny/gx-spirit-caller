@@ -1,3 +1,5 @@
+/* Unlinks target from a doubly linked list; returns it, or 0 if it is not there.
+ * Matches only with `break`; `return cur` adds a second exit. */
 typedef struct Node {
     char         _pad00[0x7c];
     struct Node *prev;   /* +0x7c */

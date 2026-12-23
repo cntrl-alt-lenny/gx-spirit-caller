@@ -12,8 +12,8 @@ typedef struct {
     int f4;
 } Out;
 
-extern void func_0207f79c(int *p);
-extern void func_0207f774(int *p);
+extern void NNS_G2dInitImageProxy(int *p);
+extern void NNS_G2dInitImagePaletteProxy(int *p);
 extern int func_0201ece8(int arg0, int arg1);
 extern int func_0201ed20(int arg0, int arg1);
 extern int func_0201ed58(int arg0, int arg1);
@@ -31,8 +31,8 @@ void func_0201ef3c(int *a0, int *a1, int *a2, int a3, int s0, int s1, Req *r,
     int t0c[5];
     int h;
 
-    func_0207f79c(t20);
-    func_0207f774(t0c);
+    NNS_G2dInitImageProxy(t20);
+    NNS_G2dInitImagePaletteProxy(t0c);
     if (r->f0 != 0 && r->f4 != 0) {
         out->f0 = func_0201ece8((int)a1, r->f0);
         out->f4 = func_0201ed20((int)a0, r->f4);

@@ -1,27 +1,27 @@
-; func_ov020_021ab3c0 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_DrawResultNumber — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
         .extern Fill32
         .extern data_02102bb0
-        .extern data_ov020_021adf60
-        .extern data_ov020_021adf80
-        .extern data_ov020_021adf90
-        .extern data_ov020_021adfa4
+        .extern gOv020_ResultNumberFormat
+        .extern gOv020_Allocator
+        .extern gOv020_PaletteProxy
+        .extern gOv020_ImageProxy
         .extern func_02001c78
         .extern func_02001cec
         .extern func_02001d48
         .extern func_02004fcc
-        .extern func_0207f774
-        .extern func_0207f79c
+        .extern NNS_G2dInitImagePaletteProxy
+        .extern NNS_G2dInitImageProxy
         .extern Vram_GetBankBaseCD
         .extern func_020a9698
-        .extern func_ov020_021aaff8
-        .extern func_ov020_021ab628
-        .global func_ov020_021ab3c0
+        .extern Ov020_ShowQuestionPage
+        .extern Ov020_LoadSpriteGraphics
+        .global Ov020_DrawResultNumber
         .arm
-func_ov020_021ab3c0:
+Ov020_DrawResultNumber:
     stmdb sp!, {r4, r5, lr}
     sub sp, sp, #0x14
     mov r5, r0
@@ -41,16 +41,16 @@ func_ov020_021ab3c0:
     cmp r5, #0x0
     bge .L_7c
     ldr r0, _LIT2
-    bl func_0207f79c
+    bl NNS_G2dInitImageProxy
     ldr r0, _LIT3
-    bl func_0207f774
+    bl NNS_G2dInitImagePaletteProxy
     mov r0, #0x0
     mov r2, r0
     mov r3, r0
     mov r1, #0x2
-    bl func_ov020_021ab628
+    bl Ov020_LoadSpriteGraphics
     mov r0, #0x0
-    bl func_ov020_021aaff8
+    bl Ov020_ShowQuestionPage
     add sp, sp, #0x14
     ldmia sp!, {r4, r5, pc}
 .L_7c:
@@ -90,9 +90,9 @@ func_ov020_021ab3c0:
     bl func_02004fcc
     add sp, sp, #0x14
     ldmia sp!, {r4, r5, pc}
-_LIT0: .word data_ov020_021adf80
+_LIT0: .word gOv020_Allocator
 _LIT1: .word data_02102bb0
-_LIT2: .word data_ov020_021adfa4
-_LIT3: .word data_ov020_021adf90
-_LIT4: .word data_ov020_021adf60
+_LIT2: .word gOv020_ImageProxy
+_LIT3: .word gOv020_PaletteProxy
+_LIT4: .word gOv020_ResultNumberFormat
 _LIT5: .word 0x66666667

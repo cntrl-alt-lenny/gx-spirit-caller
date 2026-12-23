@@ -1,7 +1,3 @@
-/* Stream init/register: zero two header words in *out, then
- * init->open(data)->write->copy(out,8)->close->clean-DC(out,8). r4 = func_0202b060()<<3 held across
- * the write; r5 = out (arg1) held across stores+copy+clean.
- */
 extern char data_020c6980[];
 extern int  func_0202b060(void);
 extern void func_02038a84(void *strm, void *buf, int len);

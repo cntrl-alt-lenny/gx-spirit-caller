@@ -1,14 +1,14 @@
-; func_ov020_021ab4e4 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_AddResultMarks — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adfc8
-        .extern func_0207e550
-        .extern func_ov020_021aa810
-        .global func_ov020_021ab4e4
+        .extern gOv020_Quiz
+        .extern NNS_G2dGetCellDataByIdx
+        .extern Ov020_AddCellSprites
+        .global Ov020_AddResultMarks
         .arm
-func_ov020_021ab4e4:
+Ov020_AddResultMarks:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x10
     movs sl, r0
@@ -64,12 +64,12 @@ func_ov020_021ab4e4:
     ldr r0, [r5, #0x924]
     bgt .L_200
     mov r1, #0x2
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     mov r2, r0
     b .L_224
 .L_200:
     mov r1, #0x3
-    bl func_0207e550
+    bl NNS_G2dGetCellDataByIdx
     mov r2, r0
     ldr r1, [sp, #0x8]
     ldr r0, [sp, #0xc]
@@ -83,7 +83,7 @@ func_ov020_021ab4e4:
     mov r0, r9
     mov r1, fp
     add r3, sp, #0x8
-    bl func_ov020_021aa810
+    bl Ov020_AddCellSprites
     add r7, r7, #0x1
     add r6, r6, r0
     add r8, r8, #0x2
@@ -93,6 +93,6 @@ func_ov020_021ab4e4:
     mov r0, r6
     add sp, sp, #0x10
     ldmia sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
-_LIT0: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Quiz
 _LIT1: .word 0x0000ffff
 _LIT2: .word 0x66666667

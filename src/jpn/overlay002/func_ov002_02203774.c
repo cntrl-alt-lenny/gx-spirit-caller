@@ -1,4 +1,6 @@
-/* bl helper1(bit0); cmp #0; moveq #0; popeq
+/* func_ov002_02203774: eq-check early + helper2(bit0, fld5) tail.
+ *
+ *     bl helper1(bit0); cmp #0; moveq #0; popeq
  *     ldrh r0; lsl r1, r0, #26; lsl r2, r0, #31; lsr r0, r2, #31; lsr r1, r1, #27
  *     bl helper2(bit0, fld5); cmp #0; movne #1; moveq #0; pop
  *

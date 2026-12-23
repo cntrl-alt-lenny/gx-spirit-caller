@@ -5,7 +5,7 @@
         .text
         .extern data_021058a9
         .extern Strlen
-        .extern func_020a6a08
+        .extern STD_CopyString
         .global func_ov015_021b3618
         .arm
 func_ov015_021b3618:
@@ -43,7 +43,7 @@ func_ov015_021b3618:
     beq .L_84
     mov r0, r5
     mov r1, r6
-    bl func_020a6a08
+    bl STD_CopyString
     add r5, r5, r8
 .L_84:
     add r7, r7, r8

@@ -34,6 +34,7 @@ extern void func_02091a0c(OSThread *thread);                            /* OS_Jo
 extern int func_020919f8(OSThread *thread);                             /* OS_IsThreadTerminated */
 extern void func_020926d0(OSMutex *mutex);                              /* OS_LockMutex */
 extern void func_02092660(OSMutex *mutex);                              /* OS_UnlockMutex */
+extern void func_0209252c(OSMessageQueue *queue, u32 *messages, int count);     /* OS_InitMessageQueue */
 extern int func_02092484(OSMessageQueue *queue, void *message, int flags);      /* OS_SendMessage */
 extern int func_020923d8(OSMessageQueue *queue, u32 *message, int flags);       /* OS_ReceiveMessage */
 extern void func_02093524(OSAlarm *alarm);                              /* OS_CreateAlarm */
@@ -79,6 +80,7 @@ typedef struct {
 extern const u8 data_020bed88[6];                                       /* WCM_Bssid_Any */
 extern const u8 data_020bed90[0x20];                                    /* WCM_Essid_Any */
 extern int func_0207c198(void *work, int size);                         /* WCM_Init */
+extern int func_0207c124(void);                                         /* WCM_Finish */
 extern int func_0207beec(WCMConfig *config, void (*handler)(s16 *answer));      /* WCM_StartupAsync */
 extern int func_0207bde0(void);                                         /* WCM_CleanupAsync */
 extern int func_0207bda8(const u8 *bssid, const u8 *name, u32 option);  /* WCM_SearchAsync */

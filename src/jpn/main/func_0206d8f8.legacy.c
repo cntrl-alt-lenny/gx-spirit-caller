@@ -5,6 +5,9 @@
  * before finally calling func_0206d7e0(a,b,c,d,e,dispatch_flag) and
  * returning its result -- with a trailing, result-discarded call to
  * func_02092660(a->field_68+0xe0) squeezed in before the return.
+ *
+ * legacy (sp2p3) routing: every exit in the .s is a SEPARATE
+ * pop{regs} + bx lr (2-step, Style A), not a fused pop{regs,pc}.
  */
 
 typedef struct {

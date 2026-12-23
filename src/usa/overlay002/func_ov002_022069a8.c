@@ -1,4 +1,7 @@
-/* Same shape as func_ov002_021ff264.c — tag6 != 0x23 → helper-chain. */
+/* func_ov002_022069a8: sibling of 021ff264 (different helpers).
+ *
+ * Same shape as func_ov002_021ff264.c — tag6 != 0x23 → helper-chain.
+ */
 
 struct F02206a98_F2 {
     unsigned short bit0 : 1;

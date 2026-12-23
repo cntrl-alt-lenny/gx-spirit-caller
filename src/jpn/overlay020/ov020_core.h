@@ -19,17 +19,17 @@ extern void func_02094398(int val, void *dest, unsigned int size);  /* DMA-ish f
 extern void Fill32(int v, void *dst, int size);
 
 /* --- dominant data bases ------------------------------------------------ */
-/* The quiz state, data_ov020_021adf80 to 021adfc8, belongs to
- * func_ov020_021aa620.c, which holds every function that uses it. */
-extern char data_ov020_021ade88[];   /* file-path / archive handle table     */
+/* The quiz state, gOv020_Allocator to 021adfc8, belongs to
+ * Ov020_ReadQuizText.c, which holds every function that uses it. */
+extern char gOv020_BgFiles[];   /* file-path / archive handle table     */
 
 /* --- shared NitroSDK / engine sinks (already named in the tree) ---------
  *   func_02006bf0(arc, mode, 0) -> handle     open archive file
  *   func_02006e00(handle)                      free/close a handle
  *   func_0201d428(&bgcfg) / func_0201e564(&bgcfg)   read / commit BG config
  *   func_020060f4(&x, &y)                      read the touch/cursor point
- *   func_0207e550(set, kind) -> spr            acquire an OBJ display item
- *   func_ov020_021aa810(a1, a2, spr, *pair, z0, z1)   OBJ position dispatch
+ *   NNS_G2dGetCellDataByIdx(set, kind) -> spr            acquire an OBJ display item
+ *   Ov020_AddCellSprites(a1, a2, spr, *pair, z0, z1)   OBJ position dispatch
  */
 
 /* Shapes that yield clean C here:

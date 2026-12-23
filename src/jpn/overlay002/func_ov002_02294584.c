@@ -1,4 +1,6 @@
-/* bl helper1(bit0); cmp #0; beq .fail
+/* func_ov002_02294584: if(helper1) return helper2(bit0,1,1)>0; else 0.
+ *
+ *     bl helper1(bit0); cmp #0; beq .fail
  *     ldrh; mov r1, #1; mov r2, r1; lsl/lsr → bit0; bl helper2(bit0, 1, 1)
  *     cmp #0; movgt #1; movle #0; pop
  *     .fail: mov r0, #0; pop

@@ -3,7 +3,7 @@
 extern void *data_ov011_021d4074[];
 extern void func_0201e7ac(void *cell, int unused1);
 extern void func_0201e798(void *cell, int value);
-extern int func_0207fc40(void *cell, int unused1);
+extern int NNS_G2dTickCellAnimation(void *cell, int unused1);
 extern void *func_0201ea4c(int which, void *cell, int *offset, int index, int mode, int matrix, int slot,
                            int priority, int tile, int palette, int objmode, int mosaic);
 
@@ -14,5 +14,5 @@ void func_ov011_021cd018(int id, int tag, int priority, int slot, int *offset, i
     func_0201ea4c(1, cell, offset, (unsigned short)index, 0, matrix, slot, priority, 0x6800, 0xe0, objmode, 0);
     if (tag != -1) return;
     func_0201e798(cell, 1);
-    func_0207fc40(cell, 0x1000);
+    NNS_G2dTickCellAnimation(cell, 0x1000);
 }

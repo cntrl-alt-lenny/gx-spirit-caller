@@ -1,4 +1,4 @@
-/* func_ov020_021ab6fc: family ae6bf115 sibling of ov010_021b35a4.
+/* Ov020_FreeSpriteBanks: family ae6bf115 sibling of ov010_021b35a4.
  * Identical shape — free-and-null two pointer slots via Task_Invoke.
  *
  *     push  {r3, r4, r5, lr}
@@ -22,7 +22,7 @@
 
 extern void Task_Invoke(void *p);
 
-void func_ov020_021ab6fc(void **a, void **b) {
+void Ov020_FreeSpriteBanks(void **a, void **b) {
     if (*a != 0) {
         Task_Invoke(*a);
         *a = 0;

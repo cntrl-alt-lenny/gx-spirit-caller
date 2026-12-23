@@ -1,4 +1,4 @@
-; func_ov020_021ad830 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_FinishQuiz — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -6,15 +6,15 @@
         .extern data_02103fcc
         .extern data_02104e6c
         .extern data_0210696c
-        .extern data_ov020_021adfc8
+        .extern gOv020_Quiz
         .extern data_ov020_021ae8d4
         .extern data_ov020_021ae8dc
         .extern Task_Invoke
-        .extern func_0200973c
-        .extern func_ov020_021ab6fc
-        .global func_ov020_021ad830
+        .extern PlayerTitle_Unlock
+        .extern Ov020_FreeSpriteBanks
+        .global Ov020_FinishQuiz
         .arm
-func_ov020_021ad830:
+Ov020_FinishQuiz:
     stmdb sp!, {r3, r4, r5, r6, r7, lr}
     ldr r4, _LIT0
     ldr r6, _LIT1
@@ -23,7 +23,7 @@ func_ov020_021ad830:
 .L_1d3c:
     mov r0, r7
     mov r1, r6
-    bl func_ov020_021ab6fc
+    bl Ov020_FreeSpriteBanks
     add r5, r5, #0x1
     cmp r5, #0x2
     add r6, r6, #0x4
@@ -53,7 +53,7 @@ func_ov020_021ad830:
     bne .L_1df8
     mov r0, #0x10
     ldr r5, _LIT4
-    bl func_0200973c
+    bl PlayerTitle_Unlock
     ldr r1, _LIT5
     ldr r0, _LIT6
     ldrh r1, [r1, #0x8]
@@ -69,7 +69,7 @@ func_ov020_021ad830:
     cmp r0, #0xa
     bcc .L_1df8
     mov r0, #0x11
-    bl func_0200973c
+    bl PlayerTitle_Unlock
 .L_1df8:
     ldr r0, [r4, #0xa4c]
     cmp r0, #0x0
@@ -80,7 +80,7 @@ func_ov020_021ad830:
 .L_1e10:
     mov r0, #0x1
     ldmia sp!, {r3, r4, r5, r6, r7, pc}
-_LIT0: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Quiz
 _LIT1: .word data_ov020_021ae8dc
 _LIT2: .word data_ov020_021ae8d4
 _LIT3: .word data_02103fcc

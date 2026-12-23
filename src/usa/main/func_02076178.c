@@ -1,3 +1,4 @@
+/* Adds 1 to the 8-byte big-endian number that ends just before p. */
 void func_02076178(unsigned char *p)
 {
     int n = 8;

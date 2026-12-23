@@ -1,4 +1,9 @@
-/* func_02070e3c: null-checked clear of `(*data->ptr_4)->f_a4_ptr`. */
+/* func_02070e3c: null-checked clear of `(*data->ptr_4)->f_a4_ptr`.
+ *
+ * Same `data_021a62f0.ptr_4` chain as func_02070f28, but
+ * with a null-check on the pointer field at +0xa4 before zero-ing
+ * its target.
+ */
 
 typedef struct {
     char  _pad[0xa4];

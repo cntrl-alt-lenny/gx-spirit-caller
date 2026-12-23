@@ -1,4 +1,6 @@
-/* bl helper(self, !bit0); cmp #0; moveq #0; popeq
+/* func_ov002_02203240: eq-check + helper(self, bit0) ne ? 2 : 0 tail.
+ *
+ *     bl helper(self, !bit0); cmp #0; moveq #0; popeq
  *     bl helper(self, bit0); cmp #0; movne #2; moveq #0; pop
  */
 

@@ -8,6 +8,8 @@
  *  - func_ov002_021e2a4c();
  *  - if (func_ov002_0220e428(p)) { df728(p,!bit0_of_f02,r5); df728(p,bit0_of_f02,r5); }
  *  - func_ov002_021e2b6c(); return 0.
+ *
+ * Bitfield extraction uses the original's exact shift-pair widths.
  */
 #include "ov002_core.h"
 

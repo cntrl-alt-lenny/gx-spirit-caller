@@ -1,3 +1,4 @@
+/* func_ov002_021fb024: tag6 bitfield + helper-tail. */
 struct FuncOv002021fb114Self {
     unsigned short f0;
     struct {

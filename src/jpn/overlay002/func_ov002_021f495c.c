@@ -1,3 +1,7 @@
+/* func_ov002_021f495c: helper(bit0, fld5, 0xfb6, 2, 0); return 1.
+ * 5-arg helper with stack-spilled 5th arg = 0.
+ */
+
 struct F021f4a4c_F2 {
     unsigned short bit0 : 1;
     unsigned short fld5 : 5;

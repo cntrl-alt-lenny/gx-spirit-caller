@@ -1,20 +1,20 @@
-; func_ov020_021ad6a0 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_FadeOutQuiz — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_ov020_021adfc8
+        .extern gOv020_Quiz
         .extern data_ov020_021ae008
         .extern func_0207eb80
         .extern func_0207ecac
         .extern func_0207ef74
         .extern func_0208c79c
         .extern _s32_div_f
-        .extern func_ov020_021ab4e4
-        .extern func_ov020_021ab73c
-        .global func_ov020_021ad6a0
+        .extern Ov020_AddResultMarks
+        .extern Ov020_AddTimeBar
+        .global Ov020_FadeOutQuiz
         .arm
-func_ov020_021ad6a0:
+Ov020_FadeOutQuiz:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
     sub sp, sp, #0x10
     mov r6, #0x0
@@ -41,7 +41,7 @@ func_ov020_021ad6a0:
     add r0, r5, #0x40
     str r3, [sp, #0x8]
     str r2, [sp, #0xc]
-    bl func_ov020_021ab73c
+    bl Ov020_AddTimeBar
     ldr r2, [sp]
     add r1, r5, #0x5c
     add r3, r2, r0
@@ -49,7 +49,7 @@ func_ov020_021ad6a0:
     add r1, r1, #0x400
     mov r0, #0x9
     str r3, [sp]
-    bl func_ov020_021ab4e4
+    bl Ov020_AddResultMarks
     ldr r1, [sp, #0x4]
     add r7, r5, #0x5c
     add r0, r1, r0
@@ -114,7 +114,7 @@ func_ov020_021ad6a0:
     mov r0, r6
     add sp, sp, #0x10
     ldmia sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_LIT0: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Quiz
 _LIT1: .word data_ov020_021ae008
 _LIT2: .word 0x0400006c
 _LIT3: .word 0x0400106c

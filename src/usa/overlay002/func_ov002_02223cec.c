@@ -1,3 +1,6 @@
+/* func_ov002_02223cec: sibling of 021f96f8 (return 0 instead of 1).
+ */
+
 struct F02223ddc_F2 {
     unsigned short bit0 : 1;
     unsigned short fld5 : 5;

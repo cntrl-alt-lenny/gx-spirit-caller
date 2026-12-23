@@ -3,9 +3,13 @@
  * the cf08c row's low-13-bit field + field_08, calling either
  * 0x21d8198 (accept) or 0x21e1304 (reject).
  *
- * Every *array-indexing* use of the extracted bit additionally re-masks with `& 1` on top of the
- * shift-pair (matches target's extra `and` before each `mla`/`mul`); plain call-argument uses of the
- * same extraction do not re-mask.
+ * Bit/field extraction uses the original's exact shift-pair widths
+ * (lsl #0x1f / lsr #0x1f for bit 0; lsl #0x13 / lsr #0x13 for the
+ * low 13 bits) instead of a mask -- mwcc folds a plain `& MASK` into
+ * a pool-constant AND, which doesn't match. Every *array-indexing* use of
+ * the extracted bit additionally re-masks with `& 1` on top of the
+ * shift-pair (matches target's extra `and` before each `mla`/`mul`);
+ * plain call-argument uses of the same extraction do not re-mask.
  */
 #include "ov002_core.h"
 

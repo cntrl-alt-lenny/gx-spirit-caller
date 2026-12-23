@@ -1,3 +1,4 @@
+/* cur has to be read before the first test to match. */
 extern char data_021a62f0[];
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int);

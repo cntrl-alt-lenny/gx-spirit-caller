@@ -609,7 +609,7 @@ src/jpn/main/func_02009730.c:
     complete
     .text start:0x02009730 end:0x0200973c
 
-src/jpn/main/func_0200973c.c:
+src/jpn/main/PlayerTitle_Unlock.c:
     complete
     .text start:0x0200973c end:0x02009788
 src/jpn/main/func_02009788.c:
@@ -8816,7 +8816,7 @@ src/jpn/main/func_0207e150.legacy_sp3.c:
 src/jpn/main/func_0207e288.c:
     complete
     .text start:0x0207e288 end:0x0207e2d4
-src/jpn/main/func_0207e2d4.c:
+src/jpn/main/NNS_G2dGetAnimSequenceByIdx.c:
     complete
     .text start:0x0207e2d4 end:0x0207e2ec
 src/jpn/main/func_0207e2ec.legacy_sp3.c:
@@ -8832,7 +8832,7 @@ src/jpn/main/func_0207e464.legacy_sp3.c:
 src/jpn/main/func_0207e4ac.legacy_sp3.c:
     complete
     .text start:0x0207e4ac end:0x0207e550
-src/jpn/main/func_0207e550.legacy.c:
+src/jpn/main/NNS_G2dGetCellDataByIdx.legacy.c:
     complete
     .text start:0x0207e550 end:0x0207e57c
 src/jpn/main/func_0207e57c.legacy_sp3.c:
@@ -8935,13 +8935,13 @@ src/jpn/main/func_0207f528.legacy_sp3.c:
 src/jpn/main/func_0207f768.c:
     complete
     .text start:0x0207f768 end:0x0207f774
-src/jpn/main/func_0207f774.c:
+src/jpn/main/NNS_G2dInitImagePaletteProxy.c:
     complete
     .text start:0x0207f774 end:0x0207f794
 src/jpn/main/func_0207f794.c:
     complete
     .text start:0x0207f794 end:0x0207f79c
-src/jpn/main/func_0207f79c.c:
+src/jpn/main/NNS_G2dInitImageProxy.c:
     complete
     .text start:0x0207f79c end:0x0207f7b8
 src/jpn/main/func_0207f7b8.c:
@@ -8961,10 +8961,10 @@ src/jpn/main/func_0207f810.legacy.c:
 src/jpn/main/func_0207f82c.legacy.c:
     complete
     .text start:0x0207f82c end:0x0207f84c
-src/jpn/main/func_0207f84c.legacy_sp3.c:
+src/jpn/main/NNS_G2dMakeCellToOams.legacy_sp3.c:
     complete
     .text start:0x0207f84c end:0x0207fbf8
-src/jpn/main/func_0207fbf8.c:
+src/jpn/main/NNS_G2dSetCellAnimationSpeed.c:
     complete
     .text start:0x0207fbf8 end:0x0207fc00
 src/jpn/main/func_0207fc00.c:
@@ -8975,7 +8975,7 @@ src/jpn/main/func_0207fc20.c:
     complete
     .text start:0x0207fc20 end:0x0207fc40
 
-src/jpn/main/func_0207fc40.c:
+src/jpn/main/NNS_G2dTickCellAnimation.c:
     complete
     .text start:0x0207fc40 end:0x0207fc60
 
@@ -8983,7 +8983,7 @@ src/jpn/main/func_0207fc60.c:
     complete
     .text start:0x0207fc60 end:0x0207fc78
 
-src/jpn/main/func_0207fc78.legacy_sp3.c:
+src/jpn/main/NNS_G2dInitCellAnimation.legacy_sp3.c:
     complete
     .text start:0x0207fc78 end:0x0207fcbc
 src/jpn/main/func_0207fcbc.legacy_sp3.c:
@@ -12578,13 +12578,13 @@ src/jpn/main/func_020a68dc.legacy.c:
 src/jpn/main/Strlen.c:
     complete
     .text start:0x020a690c end:0x020a6934
-src/jpn/main/func_020a6934.legacy.c:
+src/jpn/main/STD_SearchString.legacy.c:
     complete
     .text start:0x020a6934 end:0x020a69a0
 src/jpn/main/func_020a69a0.legacy.c:
     complete
     .text start:0x020a69a0 end:0x020a6a08
-src/jpn/main/func_020a6a08.legacy.c:
+src/jpn/main/STD_CopyString.legacy.c:
     complete
     .text start:0x020a6a08 end:0x020a6a3c
 src/jpn/main/func_020a6a3c.c:

@@ -1,4 +1,6 @@
-/* bl helper1(1-bit0); cmp #0; moveq #0; popeq
+/* func_ov002_02296390: eq-check early + helper(bit0) != 0 tail.
+ *
+ *     bl helper1(1-bit0); cmp #0; moveq #0; popeq
  *     bl helper2(bit0); cmp #0; movne #1; moveq #0; pop
  */
 

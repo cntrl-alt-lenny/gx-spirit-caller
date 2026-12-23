@@ -1,4 +1,9 @@
-/* ldr r2, [r0, #0x0]
+/* func_0206e50c: linked-list insert at head — `new->next_7c = *head;
+ * *head = new;`. Variant of func_0209a824 with the next
+ * pointer at offset 0x7c instead of 0x8, and no null-check on the
+ * head pointer.
+ *
+ *     ldr r2, [r0, #0x0]
  *     str r2, [r1, #0x7c]
  *     str r1, [r0, #0x0]
  *     bx  lr

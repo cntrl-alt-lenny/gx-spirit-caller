@@ -1,3 +1,5 @@
+/* func_ov002_02207a4c: E5 chain helper1(bit0) eq early + tail. */
+
 struct F02207b3c_F2 {
     unsigned short bit0 : 1;
     unsigned short rest : 15;

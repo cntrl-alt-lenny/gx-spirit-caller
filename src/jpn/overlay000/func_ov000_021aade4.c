@@ -8,6 +8,8 @@
  *     mov   r0, #0
  *     str   r0, [r4, #80]             ; self->field50 = 0
  *     pop   {r4, pc}
+ *
+ * Multi-call thunk with struct-field operations.
  */
 
 struct Func021aaec4Self {

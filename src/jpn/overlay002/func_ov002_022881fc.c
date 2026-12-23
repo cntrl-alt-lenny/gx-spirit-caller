@@ -1,4 +1,6 @@
-/* bl helper1(bit0); cmp r0, #0; movlt #0; poplt
+/* func_ov002_022881fc: sign-check early-return + bool tail.
+ *
+ *     bl helper1(bit0); cmp r0, #0; movlt #0; poplt
  *     bl helper2(bit0); cmp r0, #1; movgt #1; movle #0; pop
  *
  * if (helper1(bit0) < 0) return 0; return helper2(bit0) > 1;

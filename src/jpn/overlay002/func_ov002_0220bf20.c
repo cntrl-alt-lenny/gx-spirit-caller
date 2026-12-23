@@ -1,4 +1,6 @@
-/* Orig (60 B):
+/* func_ov002_0220bf20: arg1-only variant (self unused).
+ *
+ * Orig (60 B):
  *   push {r4, lr}              ; only r4 saved (no r5 → self not preserved)
  *   movs r4, r1                ; r4 = arg1, flags
  *   moveq r0, #0

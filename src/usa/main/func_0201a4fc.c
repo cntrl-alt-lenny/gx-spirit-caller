@@ -1,4 +1,3 @@
-/* GetSystemWork() called for side effect, result unused. */
 extern char data_02105e6c[];
 extern char *GetSystemWork(void);
 extern int func_0201a4a8(void);

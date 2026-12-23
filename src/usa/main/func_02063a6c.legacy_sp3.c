@@ -6,6 +6,10 @@
  * sanity recount, updates an auxiliary range at a->field_44 via
  * func_02061364, then does extra bookkeeping via func_020628b8 that
  * differs depending on whether the collection was empty beforehand.
+ *
+ * sp3 routing: clean 8-reg push {r4-r9,sl,lr} + sub sp,#0x10 in the
+ * .s (no r3-spill), fused pop{regs,pc} epilogue -- the 1.2/sp3
+ * signature, not the default 2.0/sp1p5 tier.
  */
 
 typedef struct {

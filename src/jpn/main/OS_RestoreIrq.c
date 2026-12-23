@@ -3,7 +3,10 @@
  * CPSR bit 7 (I bit), and returns the pre-restore value of that bit —
  * letting callers chain nested disable/restore pairs.
  *
- * Standard NitroSDK identity confirmed by verbatim match with other NDS decomps.
+ * mrs/msr are privileged CPSR-access instructions with no C equivalent,
+ * same as OS_DisableIrq — ships as `asm void` + `nofralloc` (see
+ * src/main/func_020931ac.c). Standard
+ * NitroSDK identity confirmed by verbatim match with other NDS decomps.
  */
 
 asm void OS_RestoreIrq(int unused0) {

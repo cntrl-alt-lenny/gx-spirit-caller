@@ -1,3 +1,4 @@
+/* func_0206fbb8: Family G conditional fill. */
 extern void func_02094500(void *ptr, int val, unsigned count);
 int func_0206fbb8(int a0, unsigned a1, int a2, unsigned a3) {
     if (a3 < a1) {

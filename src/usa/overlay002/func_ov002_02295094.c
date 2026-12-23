@@ -8,6 +8,9 @@
  *     popne {r3, pc}         ; if field2 != 0: return 1
  *     bl    helper
  *     pop   {r3, pc}
+ *
+ * The bitfield layout puts `field2` at bits 12-13 of f2 — same
+ * shape as 02206518.
  */
 struct FuncOv002022951a4Self {
     unsigned short f0;

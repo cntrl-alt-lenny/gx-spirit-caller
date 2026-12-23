@@ -55,7 +55,7 @@ extern struct Ov000Row data_ov000_021c7450[];
 /* Sinks recovered this wave (signatures byte-proven via the call sites):
  *  - func_020371b8(int id, int a1, int a2, int a3)  status/notify; a1 conv. -1
  *    (mwcc derives -1 as (56-57) reusing the id reg). (021ae548, 021ae10c.)
- *  - func_0207f79c(void*) / func_0207f774(void*)    scratch-record init.
+ *  - NNS_G2dInitImageProxy(void*) / NNS_G2dInitImagePaletteProxy(void*)    scratch-record init.
  *  - int func_0201eebc(int)                          maps a 5-bit field.
  *  - func_0201edc8(int,int,int,void*,int)            5-arg (5th on the stack).
  *  - Task_InvokeLocked(int)                          locked-task dispatch.

@@ -1,13 +1,13 @@
 /* func_ov010_021b3564: build a sprite-cell record arg0 — bind cell 0207e2d4 to
  * it (0207fc78), free its handle (0207fbf8), and seed the geometry fields. */
 #include "ov010_core.h"
-extern int func_0207e2d4(int a, int b);
-extern void func_0207fc78(void *a, int b, int c);
-extern void func_0207fbf8(void *a, int b);
+extern int NNS_G2dGetAnimSequenceByIdx(int a, int b);
+extern void NNS_G2dInitCellAnimation(void *a, int b, int c);
+extern void NNS_G2dSetCellAnimationSpeed(void *a, int b);
 void func_ov010_021b3564(void *arg0, int arg1, int arg2) {
     char *p = arg0;
-    func_0207fc78(arg0, func_0207e2d4(arg1, 0), arg2);
-    func_0207fbf8(arg0, 4096);
+    NNS_G2dInitCellAnimation(arg0, NNS_G2dGetAnimSequenceByIdx(arg1, 0), arg2);
+    NNS_G2dSetCellAnimationSpeed(arg0, 4096);
     *(int *)(p + 8) = 1;
     *(int *)(p + 92) = 0;
     *(short *)(p + 108) = 16;

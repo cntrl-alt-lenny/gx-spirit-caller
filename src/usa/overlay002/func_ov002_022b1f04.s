@@ -16,7 +16,7 @@
         .extern data_ov002_022d0e4c
         .extern data_ov002_022d1320
         .extern func_02006148
-        .extern func_0200973c
+        .extern PlayerTitle_Unlock
         .extern func_02011778
         .extern func_0202ba40
         .extern func_02034734
@@ -214,7 +214,7 @@ func_ov002_022b1f04:
     cmp r1, r0
     bcc .L_d80
     mov r0, #0x8
-    bl func_0200973c
+    bl PlayerTitle_Unlock
 .L_d80:
     ldr r0, [sl, #0x50]
     mov r1, r0, lsr #0x1f

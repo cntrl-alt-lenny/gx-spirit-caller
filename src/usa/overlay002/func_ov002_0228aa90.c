@@ -1,4 +1,7 @@
-/* Same shape, helper != 23 check. */
+/* func_ov002_0228aa90: sibling of 0228aa58 (cmp #23).
+ *
+ * Same shape, helper != 23 check.
+ */
 
 struct F0228aba0_Self {
     unsigned short pad0;

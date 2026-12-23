@@ -1,4 +1,5 @@
-/* func_02070e5c: q = global->f4->fa4; if non-null, point q->f0 back at f4 and clear f8/f44/f60/f38. */
+/* func_02070e5c: q = global->f4->fa4; if non-null, point q->f0 back at f4 and
+ * clear f8/f44/f60/f38. (Shares data_021a62f0 with func_02070f00.) */
 extern char data_021a62f0[];
 void func_02070e5c(void){
     char *p = *(char **)(data_021a62f0 + 4);

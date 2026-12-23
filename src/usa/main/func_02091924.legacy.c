@@ -1,3 +1,4 @@
+/* The copies through f80 and f04 are needed: the original stores, then reloads. */
 extern int OS_DisableIrq(void);
 extern void OS_RestoreIrq(int);
 extern void func_02091ea0(void);

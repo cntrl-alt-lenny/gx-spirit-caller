@@ -1,3 +1,6 @@
+/* func_ov002_021f4d80: sibling of 021f495c, helper(bit0, fld5, 0x1119, 3, 0);
+ * return 1. */
+
 struct F021f4e70_F2 {
     unsigned short bit0 : 1;
     unsigned short fld5 : 5;

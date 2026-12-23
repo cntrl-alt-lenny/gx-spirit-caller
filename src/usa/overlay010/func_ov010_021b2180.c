@@ -1,4 +1,4 @@
-extern int func_0207f84c(void *dst, unsigned short count, void *cell, void *matrix, int *position, int attr, int flag);
+extern int NNS_G2dMakeCellToOams(void *dst, unsigned short count, void *cell, void *matrix, int *position, int attr, int flag);
 
 int func_ov010_021b2180(void *arg0, int index, int cell, char **dst, int *remaining) {
     char *p = arg0;
@@ -12,7 +12,7 @@ int func_ov010_021b2180(void *arg0, int index, int cell, char **dst, int *remain
         position[1] = (*(short *)(p + 0x36) + *(int *)(p + 4)) << 12;
     }
     if (*(int *)(p + 0x8c + index * 4) == 1) cell++;
-    count = func_0207f84c(*dst, (unsigned short)*remaining, *(void **)(p + 0x74 + cell * 4), 0, position, 0, 0);
+    count = NNS_G2dMakeCellToOams(*dst, (unsigned short)*remaining, *(void **)(p + 0x74 + cell * 4), 0, position, 0, 0);
     *dst += count * 8;
     *remaining -= count;
     return count;

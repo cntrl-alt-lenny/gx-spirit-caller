@@ -1,3 +1,4 @@
+/* func_ov006_021b2870: cf020-guard multi-call. gotcha 1 return r. */
 extern int func_ov006_021c18e0(void *);
 extern void func_ov006_021b2568(void);
 extern void func_ov006_021c1bac(void *);

@@ -1,9 +1,9 @@
-/* func_ov020_021aa908: sibling of 021aab7c — load archive entry +0x14, set BG
+/* Ov020_LoadCursorBg: sibling of 021aab7c — load archive entry +0x14, set BG
  * control (priority 2, clear mosaic, fc=0x20, size 0x180), commit, free, then
  * blit a 0x20-byte palette via func_020943b0.
  */
 
-extern char data_ov020_021ade88[];
+extern char gOv020_BgFiles[];
 extern char data_ov020_021ae868[];
 extern int func_02006bf0(int arc, int mode, int z);
 extern void func_0201d428(void *cfg);
@@ -23,9 +23,9 @@ typedef struct {
     char gap1c[0x0c];
 } BgCfg;
 
-void func_ov020_021aa908(void) {
+void Ov020_LoadCursorBg(void) {
     BgCfg cfg;
-    int h = func_02006bf0(*(int *)(data_ov020_021ade88 + 0x14), 4, 0);
+    int h = func_02006bf0(*(int *)(gOv020_BgFiles + 0x14), 4, 0);
     func_0201d428(&cfg);
     cfg.f14 = (cfg.f14 & ~0xf) | 2;
     cfg.f18 = cfg.f18 & ~0x1c000;

@@ -1,4 +1,6 @@
-/* Orig (0x68):
+/* func_ov002_021ff264: tag6-check + multi-arg helper + return 1.
+ *
+ * Orig (0x68):
  *   push {r3, r4, lr}; sub sp, sp, #4; mov r4, r0
  *   ldrh r1; lsl #20; lsr #26 → tag6 (bits 6-11)
  *   cmp r1, #0x23; beq <end-with-1>

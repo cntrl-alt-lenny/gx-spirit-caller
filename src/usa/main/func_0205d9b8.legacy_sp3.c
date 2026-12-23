@@ -12,6 +12,10 @@
  *
  * 7 insns / 0x1c bytes.
  *
+ * **Routing: `.legacy_sp3.c` (mwcc 1.2/sp4).** The orig shape
+ * `push {lr}; sub sp, #4; ...; add sp, #4; pop {pc}` is the
+ * "sp3 prologue with Style B `pop {regs, pc}` epilogue" pattern.
+ *
  * Routing comparison (verified empirically for this function):
  *   - `.c`       (mwcc 2.0/sp1p5): compact `push {r3, lr}; ...;
  *                pop {r3, pc}` — 5 insns, uses r3 as alignment pad.

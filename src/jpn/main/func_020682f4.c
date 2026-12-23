@@ -1,4 +1,5 @@
-/* func_020682f4: clear 3 fields with a volatile-forced reload between stores.
+/* func_020682f4: clear 3 fields with a volatile-forced reload between
+ * stores. Sibling of func_0209275c.
  *
  *     mov r2, #0x0
  *     str r2, [r0, #0x4]

@@ -1,4 +1,7 @@
-/* Variant V0, size 0x24. */
+/* func_ov002_022957e8: single-arg helper, signed bool.
+ *
+ * Variant V0, size 0x24.
+ */
 
 struct F022958f8_F2 {
     unsigned short bit0 : 1;

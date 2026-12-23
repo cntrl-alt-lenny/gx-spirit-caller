@@ -1,4 +1,5 @@
-/* Sibling of 0228838c. */
+/* func_ov002_02294048: helper(bit0, 0xff8, -1) > 0. Sibling of 0228838c.
+ */
 
 struct F02294158_F2 {
     unsigned short bit0 : 1;

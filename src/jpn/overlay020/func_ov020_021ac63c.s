@@ -1,4 +1,4 @@
-; func_ov020_021ac63c — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov020_RunQuizRounds — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -6,9 +6,9 @@
         .extern data_02104acc
         .extern data_02104e6c
         .extern data_0210586c
-        .extern data_ov020_021adcf0
-        .extern data_ov020_021adf80
-        .extern data_ov020_021adfc8
+        .extern gOv020_AnimationCounts
+        .extern gOv020_Allocator
+        .extern gOv020_Quiz
         .extern data_ov020_021ae008
         .extern func_02006148
         .extern func_02006160
@@ -18,40 +18,40 @@
         .extern func_0207eb80
         .extern func_0207ecac
         .extern func_0207ef74
-        .extern func_0207fc40
+        .extern NNS_G2dTickCellAnimation
         .extern func_020a9828
         .extern _s32_div_f
-        .extern func_ov020_021aa6cc
-        .extern func_ov020_021aa72c
-        .extern func_ov020_021aa9a0
-        .extern func_ov020_021aab10
-        .extern func_ov020_021aab98
-        .extern func_ov020_021aac30
-        .extern func_ov020_021aad2c
-        .extern func_ov020_021aad68
-        .extern func_ov020_021aad84
-        .extern func_ov020_021aadcc
-        .extern func_ov020_021aaf8c
-        .extern func_ov020_021aafcc
-        .extern func_ov020_021aaff8
-        .extern func_ov020_021ab0fc
-        .extern func_ov020_021ab284
-        .extern func_ov020_021ab2e8
-        .extern func_ov020_021ab338
-        .extern func_ov020_021ab35c
-        .extern func_ov020_021ab3c0
-        .extern func_ov020_021ab4e4
-        .extern func_ov020_021ab73c
-        .extern func_ov020_021ab818
-        .extern func_ov020_021ab884
-        .extern func_ov020_021ab8f0
-        .extern func_ov020_021ab974
-        .extern func_ov020_021ab9e0
-        .extern func_ov020_021aba4c
-        .extern func_ov020_021abab4
-        .global func_ov020_021ac63c
+        .extern Ov020_IsTouchInRect
+        .extern Ov020_GetTouchedAnswer
+        .extern Ov020_UpdateCursor
+        .extern Ov020_LoadAnswerBg0
+        .extern Ov020_LoadAnswerBg3
+        .extern Ov020_DrawTitle
+        .extern Ov020_HideTitle
+        .extern Ov020_ClearTitle
+        .extern Ov020_ShowTitle
+        .extern Ov020_DrawQuestion
+        .extern Ov020_HideQuestion
+        .extern Ov020_ClearQuestion
+        .extern Ov020_ShowQuestionPage
+        .extern Ov020_DrawAnswer
+        .extern Ov020_ShowAnswer
+        .extern Ov020_HideAnswer
+        .extern Ov020_ClearAnswer
+        .extern Ov020_ShowAnswerDimmed
+        .extern Ov020_DrawResultNumber
+        .extern Ov020_AddResultMarks
+        .extern Ov020_AddTimeBar
+        .extern Ov020_AddRightMark
+        .extern Ov020_AddWrongMark
+        .extern Ov020_AddPageButton
+        .extern Ov020_AddRightBar
+        .extern Ov020_AddWrongBar
+        .extern Ov020_AddSelectionFrame
+        .extern Ov020_AddMoreArrow
+        .global Ov020_RunQuizRounds
         .arm
-func_ov020_021ac63c:
+Ov020_RunQuizRounds:
     stmdb sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x14
     mov r4, #0x0
@@ -90,7 +90,7 @@ func_ov020_021ac63c:
     mov r1, #0x0
     mov r2, #0x23
     mov r3, #0x19
-    bl func_ov020_021aa6cc
+    bl Ov020_IsTouchInRect
     cmp r0, #0x1
     bne .L_c74
     ldr r0, [r5, #0xa50]
@@ -113,7 +113,7 @@ func_ov020_021ac63c:
     mov r1, #0x0
     mov r2, #0x23
     mov r3, #0x19
-    bl func_ov020_021aa6cc
+    bl Ov020_IsTouchInRect
     cmp r0, #0x1
     moveq r0, #0x1
     ldr r1, [r5, #0xa50]
@@ -149,7 +149,7 @@ func_ov020_021ac63c:
     mov r0, r0, lsl #0x18
     movs r0, r0, lsr #0x1f
     bne .L_d90
-    bl func_ov020_021aa72c
+    bl Ov020_GetTouchedAnswer
     mvn r1, #0x0
     cmp r0, r1
     beq .L_d90
@@ -178,7 +178,7 @@ func_ov020_021ac63c:
     mov r0, r0, lsr #0x1f
     cmp r0, #0x1
     bne .L_d90
-    bl func_ov020_021aa72c
+    bl Ov020_GetTouchedAnswer
     mvn r1, #0x0
     cmp r0, r1
     ldrne r8, [r5, #0x898]
@@ -288,10 +288,10 @@ func_ov020_021ac63c:
     mov r0, r0, lsr #0x1f
     cmp r0, #0x1
     bne .L_ee0
-    bl func_ov020_021aaf8c
+    bl Ov020_HideQuestion
     ldr r0, [r5, #0x894]
     add r0, r0, #0x1
-    bl func_ov020_021aaff8
+    bl Ov020_ShowQuestionPage
     str r0, [r5, #0x894]
     mov r0, #0x35
     sub r1, r0, #0x36
@@ -319,10 +319,10 @@ func_ov020_021ac63c:
     b .L_12d0
     b .L_152c
 .L_f2c:
-    bl func_ov020_021aad2c
-    bl func_ov020_021aad68
-    bl func_ov020_021aaf8c
-    bl func_ov020_021aafcc
+    bl Ov020_HideTitle
+    bl Ov020_ClearTitle
+    bl Ov020_HideQuestion
+    bl Ov020_ClearQuestion
     ldr r1, [r5, #0x8c8]
     mov r4, #0x0
     sub r0, r1, #0x1
@@ -336,13 +336,13 @@ func_ov020_021ac63c:
     add r0, r0, #0x800
     ldrh r0, [r0, #0xca]
     mov r1, r4
-    bl func_ov020_021ab2e8
+    bl Ov020_HideAnswer
     ldr r0, [r5, #0x8c8]
     mov r1, r4
     add r0, r5, r0, lsl #0x1
     add r0, r0, #0x800
     ldrh r0, [r0, #0xca]
-    bl func_ov020_021ab338
+    bl Ov020_ClearAnswer
     ldr r1, [r5, #0x8c8]
     add r4, r4, #0x1
     add r0, r5, r1, lsl #0x1
@@ -369,8 +369,8 @@ func_ov020_021ac63c:
     ldr r0, [r5, #0x878]
     cmp r1, r0
     bne .L_ff0
-    bl func_ov020_021aac30
-    bl func_ov020_021aad84
+    bl Ov020_DrawTitle
+    bl Ov020_ShowTitle
 .L_ff0:
     ldr r0, [r5, #0x87c]
     sub r0, r0, #0x1000
@@ -418,9 +418,9 @@ func_ov020_021ac63c:
     add r0, r5, r0, lsl #0x1
     add r0, r0, #0x900
     ldrh r0, [r0, #0xd4]
-    bl func_ov020_021aadcc
+    bl Ov020_DrawQuestion
     ldr r0, [r5, #0x894]
-    bl func_ov020_021aaff8
+    bl Ov020_ShowQuestionPage
     ldr r0, [r5, #0x890]
     ldr r1, [r5, #0xa50]
     cmp r0, #0x12
@@ -447,9 +447,9 @@ func_ov020_021ac63c:
     cmp r0, #0x3
     bne .L_1740
     mov r0, #0x3
-    bl func_ov020_021aab10
+    bl Ov020_LoadAnswerBg0
     mov r0, #0x3
-    bl func_ov020_021aab98
+    bl Ov020_LoadAnswerBg3
     b .L_1740
 .L_1120:
     ldr r3, [r5, #0x8c8]
@@ -469,13 +469,13 @@ func_ov020_021ac63c:
     ldrh r2, [r0, #0xe0]
     mov r0, r6
     mov r1, r4
-    bl func_ov020_021ab0fc
+    bl Ov020_DrawAnswer
     ldr r0, [r5, #0x8c8]
     mov r1, r6
     add r0, r5, r0, lsl #0x1
     add r0, r0, #0x800
     ldrh r0, [r0, #0xca]
-    bl func_ov020_021ab284
+    bl Ov020_ShowAnswer
     ldr r3, [r5, #0x8c8]
     add r6, r6, #0x1
     add r0, r5, r3, lsl #0x1
@@ -529,7 +529,7 @@ func_ov020_021ac63c:
     cmp r0, #0x0
     ble .L_1248
     ldr r0, [r5, #0x898]
-    bl func_ov020_021aa9a0
+    bl Ov020_UpdateCursor
     b .L_1740
 .L_1248:
     ldr r0, [r5, #0x8c8]
@@ -552,7 +552,7 @@ func_ov020_021ac63c:
 .L_128c:
     add r2, sp, #0xc
     add r1, r5, #0x40
-    bl func_ov020_021aba4c
+    bl Ov020_AddSelectionFrame
     ldr r1, [sp, #0x4]
     add r0, r1, r0
     str r0, [sp, #0x4]
@@ -599,7 +599,7 @@ func_ov020_021ac63c:
     add r0, r0, #0x800
     ldrh r0, [r0, #0xca]
     mov r1, r9
-    bl func_ov020_021ab35c
+    bl Ov020_ShowAnswerDimmed
     ldr r0, [r5, #0x8c8]
     add r0, r5, r0, lsl #0x1
     add r0, r0, #0xa00
@@ -663,21 +663,21 @@ func_ov020_021ac63c:
     mov r0, r6
     bhi .L_145c
     add r1, r5, #0x40
-    bl func_ov020_021ab974
+    bl Ov020_AddRightBar
     ldr r1, [sp, #0x4]
     mov r2, r4
     add r1, r1, r0
     str r1, [sp, #0x4]
     mov r0, r6
     add r1, r5, #0x40
-    bl func_ov020_021ab818
+    bl Ov020_AddRightMark
     ldr r1, [sp, #0x4]
     add r0, r1, r0
     str r0, [sp, #0x4]
     b .L_14a4
 .L_145c:
     add r1, r5, #0x40
-    bl func_ov020_021ab9e0
+    bl Ov020_AddWrongBar
     ldr r1, [r5, #0x8c8]
     ldr r2, [sp, #0x4]
     add r1, r5, r1, lsl #0x1
@@ -690,7 +690,7 @@ func_ov020_021ac63c:
     mov r0, r6
     mov r2, r4
     add r1, r5, #0x40
-    bl func_ov020_021ab884
+    bl Ov020_AddWrongMark
     ldr r1, [sp, #0x4]
     add r0, r1, r0
     str r0, [sp, #0x4]
@@ -712,7 +712,7 @@ func_ov020_021ac63c:
     beq .L_14f4
     add r2, sp, #0xc
     add r1, r5, #0x40
-    bl func_ov020_021aba4c
+    bl Ov020_AddSelectionFrame
     ldr r1, [sp, #0x4]
     add r0, r1, r0
     str r0, [sp, #0x4]
@@ -724,9 +724,9 @@ func_ov020_021ac63c:
     mov r1, #0x0
     mov r0, #0x4
     str r1, [r5, #0x884]
-    bl func_ov020_021aab10
+    bl Ov020_LoadAnswerBg0
     mov r0, #0x4
-    bl func_ov020_021aab98
+    bl Ov020_LoadAnswerBg3
     ldr r0, [r5, #0xa50]
     orr r0, r0, #0x4
     str r0, [r5, #0xa50]
@@ -736,10 +736,10 @@ func_ov020_021ac63c:
     ldr r2, [r5, #0x87c]
     cmp r2, r1
     bne .L_1678
-    bl func_ov020_021aad2c
-    bl func_ov020_021aad68
-    bl func_ov020_021aaf8c
-    bl func_ov020_021aafcc
+    bl Ov020_HideTitle
+    bl Ov020_ClearTitle
+    bl Ov020_HideQuestion
+    bl Ov020_ClearQuestion
     ldr r1, [r5, #0x8c8]
     mov r4, #0x0
     sub r0, r1, #0x1
@@ -753,13 +753,13 @@ func_ov020_021ac63c:
     add r0, r0, #0x800
     ldrh r0, [r0, #0xca]
     mov r1, r4
-    bl func_ov020_021ab2e8
+    bl Ov020_HideAnswer
     ldr r0, [r5, #0x8c8]
     mov r1, r4
     add r0, r5, r0, lsl #0x1
     add r0, r0, #0x800
     ldrh r0, [r0, #0xca]
-    bl func_ov020_021ab338
+    bl Ov020_ClearAnswer
     ldr r1, [r5, #0x8c8]
     add r4, r4, #0x1
     add r0, r5, r1, lsl #0x1
@@ -779,7 +779,7 @@ func_ov020_021ac63c:
     str r3, [r5, #0x898]
     str r3, [r5, #0x88c]
     str r1, [r5, #0x888]
-    bl func_ov020_021ab3c0
+    bl Ov020_DrawResultNumber
     ldr r2, _LIT4
     mov r3, #0x0
     mov r0, #0x1
@@ -810,10 +810,10 @@ func_ov020_021ac63c:
     ldr r0, [r5, #0x8c8]
     add r0, r0, #0x1
     str r0, [r5, #0x8c8]
-    bl func_ov020_021aac30
-    bl func_ov020_021aad84
+    bl Ov020_DrawTitle
+    bl Ov020_ShowTitle
     mov r0, #0x0
-    bl func_ov020_021ab3c0
+    bl Ov020_DrawResultNumber
     ldr r0, [r5, #0x87c]
     sub r0, r0, #0x1000
     str r0, [r5, #0x87c]
@@ -837,7 +837,7 @@ func_ov020_021ac63c:
     add r1, r0, #0x400
     add r2, sp, #0x10
     mov r0, #0x9
-    bl func_ov020_021ab4e4
+    bl Ov020_AddResultMarks
     ldr r2, [sp, #0x8]
     ldr r1, [r5, #0xa50]
     add r2, r2, r0
@@ -859,7 +859,7 @@ func_ov020_021ac63c:
     bgt .L_1720
 .L_170c:
     mov r0, r6
-    bl func_ov020_021ab3c0
+    bl Ov020_DrawResultNumber
     add r6, r6, #0x1
     cmp r6, r4
     ble .L_170c
@@ -868,14 +868,14 @@ func_ov020_021ac63c:
     add r2, sp, #0x10
     mov r0, r4
     add r1, r1, #0x400
-    bl func_ov020_021ab4e4
+    bl Ov020_AddResultMarks
     ldr r1, [sp, #0x8]
     add r0, r1, r0
     str r0, [sp, #0x8]
 .L_1740:
     add r1, sp, #0xc
     add r0, r5, #0x40
-    bl func_ov020_021ab73c
+    bl Ov020_AddTimeBar
     ldr r1, [r5, #0xa50]
     ldr r2, [sp, #0x4]
     mov r1, r1, lsl #0x1a
@@ -894,7 +894,7 @@ func_ov020_021ac63c:
     orr r0, r1, r0, lsl #0x8
     str r0, [r2]
     ldr r0, [r5, #0x898]
-    bl func_ov020_021aa9a0
+    bl Ov020_UpdateCursor
     b .L_17bc
 .L_179c:
     ldr r1, [r2]
@@ -913,14 +913,14 @@ func_ov020_021ac63c:
     bne .L_1804
     add r1, sp, #0xc
     add r0, r5, #0x40
-    bl func_ov020_021ab8f0
+    bl Ov020_AddPageButton
     ldr r1, [sp, #0x4]
     add r2, r5, #0x5c
     add r3, r1, r0
     add r1, sp, #0x10
     add r0, r2, #0x400
     str r3, [sp, #0x4]
-    bl func_ov020_021abab4
+    bl Ov020_AddMoreArrow
     ldr r1, [sp, #0x8]
     add r0, r1, r0
     str r0, [sp, #0x8]
@@ -960,7 +960,7 @@ func_ov020_021ac63c:
 .L_1878:
     mov r0, r6
     mov r1, r4
-    bl func_0207fc40
+    bl NNS_G2dTickCellAnimation
     add r9, r9, #0x1
     cmp r9, r7
     add r6, r6, #0x54
@@ -1134,13 +1134,13 @@ func_ov020_021ac63c:
     mov r0, #0x8
     str r0, [r5]
     b .L_1b88
-_LIT0: .word data_ov020_021adfc8
+_LIT0: .word gOv020_Quiz
 _LIT1: .word data_ov020_021ae008
 _LIT2: .word data_02104acc
 _LIT3: .word 0x0000ffff
 _LIT4: .word data_02104e6c
-_LIT5: .word data_ov020_021adcf0
-_LIT6: .word data_ov020_021adf80
+_LIT5: .word gOv020_AnimationCounts
+_LIT6: .word gOv020_Allocator
 _LIT7: .word data_0210586c
 .L_1b20:
     ldr r0, [r5, #0x8c8]
