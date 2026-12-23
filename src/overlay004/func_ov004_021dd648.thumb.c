@@ -1,14 +1,5 @@
 #pragma thumb on
 #include "ov004_aoss.h"
-/* The whole set-up: finds and joins the access point's set-up network, then
- * exchanges the three requests with it, joining again whenever the answer
- * brought a new address. The result goes to params->result. */
-typedef struct {
-    s16 count;
-    s16 interval;
-} Attempts;
-
-extern Attempts data_ov004_0220a298;    /* {-1, -1} */
 
 static inline int Fail(AossParams *params, int result) {
     params->result = result;
@@ -16,9 +7,12 @@ static inline int Fail(AossParams *params, int result) {
     return -1;
 }
 
+/* The whole set-up: finds and joins the access point's set-up network, then
+ * exchanges the three requests with it, joining again whenever the answer
+ * brought a new address. The result goes to params->result. */
 int func_ov004_021dd648(AossParams *params) {
-    Attempts scan = data_ov004_0220a298;
-    Attempts retry = {0, 0};
+    AossAttempts scan = data_ov004_0220a298;
+    AossAttempts retry = {0, 0};
     int enable = 1;
     int failures = 0;
     AossSockaddr from;
@@ -187,11 +181,11 @@ int func_ov004_021dd648(AossParams *params) {
         next = func_ov004_021dd150(state, packet, &failures, ids, data_ov004_0220a294);
         if (next == 100) {
             result = 0;
-            goto done;
+            break;
         }
         if (next == -1) {
             result = -1;
-            goto done;
+            break;
         }
         if (state != next) {
             if (next == 2) {
@@ -250,7 +244,7 @@ int func_ov004_021dd648(AossParams *params) {
             else if (next == 1) func_ov004_021dd590(16);
             else func_ov004_021dd590(17);
             result = -1;
-            goto done;
+            break;
         }
         func_ov004_021de280(retry.interval);
     }
