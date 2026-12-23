@@ -21428,3 +21428,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02285e28	ov002	744	legacy_sp3	factory	parked	3.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
 0x0208aa98	main	504	legacy_sp3	factory	shipped	100	n/a		factory-1223-C3	
 0x021e8b88	ov004	40	legacy_sp3	factory	shipped	100	n/a		factory-1223-B3	
+0x021e9384	ov004	156	legacy_sp3	factory	shipped	100	n/a		factory-1223-B3	
