@@ -21082,3 +21082,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0227f03c	ov002	5736	default	factory	shipped	100	n/a		factory-1223-C3	
 0x0227f03c	ov002	5736	legacy_sp3	factory	parked	3.2	unknown	UNCLASSIFIED:unknown	factory-1223-C3	
 0x0227f03c	ov002	5736	legacy	factory	parked	3.3	unknown	UNCLASSIFIED:unknown	factory-1223-C3	
+0x0200cf88	main	2704	default	factory	parked	61.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
+0x0200cf88	main	2704	legacy	factory	parked	5.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
+0x0200cf88	main	2704	legacy_sp3	factory	parked	2.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C3	
