@@ -2011,7 +2011,7 @@ src/overlay004/func_ov004_021e7ec8.s:
     complete
     .text start:0x021e7ec8 end:0x021e7f04
 
-src/overlay004/func_ov004_021e7f04.s:
+src/overlay004/func_ov004_021e7f04.legacy_sp3.c:
     complete
     .text start:0x021e7f04 end:0x021e7f24
 
