@@ -595,7 +595,10 @@ def find_gap_by_delinked_object(c_path: Path, func: str, region: str) -> Path | 
 # Word comparison
 # ---------------------------------------------------------------------------
 
-_HDR   = re.compile(r"^[0-9a-f]+ <(\S+)>:")
+_HDR   = re.compile(r"^([0-9a-f]+) <(\S+)>:")
+# A sized function in the `objdump -t` table: address, seven flag columns with
+# F (function) in the last, section, size, name.
+_SIZED = re.compile(r"^([0-9a-f]{8}) .{6}F \.text\s+([0-9a-f]{8})\s+(?:\.hidden\s+)?(\S+)$")
 # Thumb instructions disassemble as 4 hex digits (2 bytes), ARM ones and
 # literal-pool `.word` entries as 8 (4 bytes) -- try 8 FIRST so a pool word
 # inside an otherwise-Thumb function isn't mis-split into two 4-digit halves.
@@ -611,7 +614,7 @@ _RELOC = re.compile(r"^\s+([0-9a-f]+):\s+R_ARM")
 
 
 def _objdump_text(obj: Path) -> str:
-    return _run_objdump(["-d", "-r", "--architecture=armv5te"], obj)
+    return _run_objdump(["-t", "-d", "-r", "--architecture=armv5te"], obj)
 
 
 def _parse_words(text: str, func: str) -> list[tuple[str, bool]]:
@@ -620,6 +623,8 @@ def _parse_words(text: str, func: str) -> list[tuple[str, bool]]:
     dsd delink splits each function at internal labels (.L_xxxxxxxx for
     default-blocks, switch tails, const pools). Spanning these continuations
     ensures whole-function matches read as 100% instead of a false near-miss.
+    A named label (`kind:label` in symbols.txt) is spanned too, when the symbol
+    table in `text` gives the function a size that reaches past it.
 
     After resolve_elf_relocs(), is_reloc is False for every word (reloc
     sections are stripped), so match_percent() never wildcards — the
@@ -628,16 +633,25 @@ def _parse_words(text: str, func: str) -> list[tuple[str, bool]]:
     words: list[list] = []
     relocs: set[int] = set()
     capturing = False
+    start = end = 0
+    sizes: dict[str, int] = {}
     for line in text.splitlines():
+        ms = _SIZED.match(line)
+        if ms:
+            sizes[ms.group(3)] = int(ms.group(2), 16)
+            continue
         m = _HDR.match(line)
         if m:
-            name = m.group(1)
+            addr, name = int(m.group(1), 16), m.group(2)
             if name == func:
                 capturing = True
+                start, end = addr, addr + sizes.get(func, 0)
                 words, relocs = [], set()
                 continue
             if capturing and name.startswith(".L"):
                 continue    # internal sublabel — keep spanning
+            if capturing and start < addr < end:
+                continue    # named label inside the function's own size
             if capturing:
                 break       # next real function
             continue
