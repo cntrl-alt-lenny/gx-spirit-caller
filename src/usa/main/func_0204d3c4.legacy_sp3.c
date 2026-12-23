@@ -1,5 +1,5 @@
 /* func_0204d3c4: dispatch on func_0204987c()->f21 — 0 -> func_0204aa80(a0),
- * else func_0204ab14(a0). SP3 tier (1.2/sp3). */
+ * else func_0204ab14(a0). legacy_sp3 tier (1.2/sp4). */
 extern unsigned char *func_0204987c(void);
 extern void func_0204aa80(int);
 extern void func_0204ab14(int);

@@ -16,7 +16,7 @@
  * insn count matched 15v15) up to r3 (target) — a full byte-exact
  * fix, not just a partial nudge.
  *
- * Only mwcc 1.2/sp3 (`.legacy_sp3.c`) reproduces the prologue shape
+ * Only `.legacy_sp3.c` (mwcc 1.2/sp4) reproduces the prologue shape
  * (`stmfd sp!,{lr}; sub sp,sp,#4` / `add sp,sp,#4; ldmfd sp!,{pc}`
  * Style-B epilogue); 2.0/sp1p5 and 1.2/sp2p3 both emit a different,
  * non-matching insn sequence/count. Same routing tier as the callee.

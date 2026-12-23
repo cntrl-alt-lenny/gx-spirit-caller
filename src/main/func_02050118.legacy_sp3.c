@@ -1,4 +1,4 @@
-/* func_02050118: 2x helper-returns-ptr + 2 strb writes (mwcc 1.2/sp3).
+/* func_02050118: 2x helper-returns-ptr + 2 strb writes (mwcc 1.2/sp4).
  *
  *     stmfd sp!, {lr}
  *     sub   sp, sp, #4
