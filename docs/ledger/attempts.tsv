@@ -21130,3 +21130,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02247b6c	ov002	1892	default	factory	shipped	100	n/a		factory-1223-objects	
 0x021dc1cc	ov004	108	legacy	factory	shipped	100	n/a		factory-1223-objects	
 0x021dd2c8	ov004	136	legacy	factory	shipped	100	n/a		factory-1223-objects	
+0x021aa758	ov022	732	default	factory	shipped	100	n/a		factory-1223-objects	
+0x021aabe8	ov022	520	default	factory	shipped	100	n/a		factory-1223-objects	
