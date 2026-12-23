@@ -2719,7 +2719,7 @@ src/overlay004/func_ov004_021ebd98.s:
     complete
     .text start:0x021ebd98 end:0x021ebd9c
 
-src/overlay004/func_ov004_021ebd9c.s:
+src/overlay004/func_ov004_021ebd9c.legacy_sp3.c:
     complete
     .text start:0x021ebd9c end:0x021ebde4
 
