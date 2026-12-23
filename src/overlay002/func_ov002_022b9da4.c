@@ -366,8 +366,8 @@ int func_ov002_022b9da4(State *self) {
                     if (count <= 5) {
                         offset = i * 16;
                     } else {
-                        int share = i * 80 / count;
-                        offset = share;
+                        offset = i * 80;
+                        offset /= count;
                     }
                     func_020216b0(part, 3, x);
                     func_020216b0(part, 4, y + offset);
