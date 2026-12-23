@@ -1,4 +1,4 @@
-/* func_ov006_021b2c5c: ov006 cf140 state-handler (teardown seq + state=5). */
+/* func_ov006_021b2c5c: ov006 cf020 state-handler (teardown seq + state=5). */
 extern void func_ov006_021caf94(void *p);
 extern void func_ov006_021cab24(void *p);
 extern void func_ov006_021c9de8(void *p);

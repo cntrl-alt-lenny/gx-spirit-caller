@@ -6,8 +6,6 @@
  * getter/setter/bitfield wrappers; this match closes out the root
  * accessor itself.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_5.s):
- *
  * 2 ARM instructions + 1 literal-pool word, 0xc bytes.
  *
  * Naming: "SystemWork" follows Nintendo-era convention (Work = state

@@ -1,6 +1,6 @@
 /* func_ov002_021b1c68: count entries in an 8-byte-stride table whose low-4-bit
- * field (a :4 bitfield) is nonzero, starting at d065a (== d056c+0xee). Head is
- * read via d056c+0xee (distinct literal); the loop pre-increments by 8. Returns
+ * field (a :4 bitfield) is nonzero, starting at d057a (== d048c+0xee). Head is
+ * read via d048c+0xee (distinct literal); the loop pre-increments by 8. Returns
  * count (>=1); 1 if the head's field is already 0. */
 
 typedef unsigned short u16;

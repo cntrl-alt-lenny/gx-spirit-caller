@@ -1,4 +1,4 @@
-/* func_ov002_0220cde8: 1 iff the two row scalars (cf16c+0 / +2152) differ by at
+/* func_ov002_0220cde8: 1 iff the two row scalars (cf08c+0 / +2152) differ by at
  * least 8000 in either direction. */
 #include "ov002_core.h"
 int func_ov002_0220cde8(void) {

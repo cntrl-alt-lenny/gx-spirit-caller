@@ -8,11 +8,6 @@
  * documented idiom as ov002_core.h's bitfield-container convention).
  * Matches on the mwcc 1.2/sp2p3 tier (.legacy.c), not the default
  * 2.0/sp1p5.
- *
- * Surfaced while sweeping the sm64ds "field-by-field copy + guard"
- * lever (cm-sm64ds-lever-apply) -- that lever doesn't apply here (no
- * struct/vector copy anywhere in this function), but the candidate
- * shipped anyway via this unrelated bitfield-typing fix.
  */
 typedef unsigned char u8;
 typedef unsigned int u32;

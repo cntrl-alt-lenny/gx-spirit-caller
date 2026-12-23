@@ -3,8 +3,6 @@
  * (`data_0219b2f0`, 0x10 bytes per entry), and clamps a zero-frame
  * caller to 1 frame rather than returning early.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
- *
  * 18 ARM instructions + 1 literal-pool word, 0x4c bytes.
  *
  * Differences from func_0203c594:

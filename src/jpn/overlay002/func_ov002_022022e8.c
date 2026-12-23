@@ -1,6 +1,6 @@
 /* func_ov002_022022e8: self+0x14 holds a (player:bit9, idx:bits10-13)
  * pair; bail if that player matches self->b0. Else gate on the row's
- * Ov002Slot.id (cf16c+player*0x868+idx*20+0x30) and a cf1a4 u16 flag,
+ * Ov002Slot.id (cf08c+player*0x868+idx*20+0x30) and a cf0c4 u16 flag,
  * then threshold func_ov002_021c83c8(player, idx) <= 2000. */
 #include "ov002_core.h"
 

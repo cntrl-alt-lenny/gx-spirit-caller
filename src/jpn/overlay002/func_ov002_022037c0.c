@@ -1,4 +1,4 @@
-/* func_ov002_022037c0: only when the global phase (d016c+3320) is 2 or 4, run
+/* func_ov002_022037c0: only when the global phase (d008c+3320) is 2 or 4, run
  * func_ov002_02206690 (arg1 passed through); else 0. */
 #include "ov002_core.h"
 extern int func_ov002_02206690(int a, int b);

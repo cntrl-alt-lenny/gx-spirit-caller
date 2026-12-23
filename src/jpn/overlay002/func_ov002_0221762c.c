@@ -1,6 +1,6 @@
 /* func_ov002_0221762c: gate self->f4.bit2, then switch on
  * CE288->f_5a8 (0x7e/0x7f/0x80) to dispatch func_ov002_021e2b6c,
- * func_ov002_0226ac6c, or (gated by the per-player cf178 count)
+ * func_ov002_0226ac6c, or (gated by the per-player cf098 count)
  * func_ov002_021e2a4c + func_ov002_0226ae48. */
 #include "ov002_core.h"
 

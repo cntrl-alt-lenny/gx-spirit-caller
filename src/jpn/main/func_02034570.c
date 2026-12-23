@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_02034570 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     init zero-store order (30,34,3c,38) + return-value-chained setup calls; fn-ptr pool order
- *   risk:       first arg of each setup call assumed = prior call's return (chaining); literal-pool order depends on first-use sequence
- *   confidence: med
- */
 /* func_02034570 — subsystem init: zero fields + chained setup calls */
 
 typedef struct {

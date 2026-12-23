@@ -1,5 +1,5 @@
 /* func_ov002_0220043c: 021ff2cc-query predicate — require the query and a set
- * cf17c slot, bail if f2's 6-bit field isn't 0x23 while the cf288 slot's bit16
+ * cf09c slot, bail if f2's 6-bit field isn't 0x23 while the cf1a8 slot's bit16
  * is set, else accept. */
 
 struct Func0220052cF2 {

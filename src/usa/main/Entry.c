@@ -9,8 +9,6 @@
  * hooks, then tail-calls `main` with `lr = 0xffff0000` so that if
  * main ever returns the CPU jumps into the BIOS exception area.
  *
- * Full disassembly (from build/eur/asm/_dsd_gap@main_8.s):
- *
  *         mov r0, #0x0                   ; fill value = 0
  *         ldr r1, =data_027e0000         ; dst = main RAM base
  *         mov r2, #0x4000                ; count = 0x4000 bytes

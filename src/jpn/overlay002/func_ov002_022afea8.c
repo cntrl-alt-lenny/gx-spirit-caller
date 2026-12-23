@@ -1,5 +1,5 @@
 /* func_ov002_022afea8: set arg0->f_4=7, spin up a func_02006bf0(4,0) task
- * from data_ov002_022cc6bc, tag a 0x201e5b8 command record (kind 9 then
+ * from data_ov002_022cc6bc, tag a 0x201e564 command record (kind 9 then
  * |0x10, tag 0x1400, flags 0x200) and kick it via Task_Invoke. Same
  * "spawn a game task" idiom as func_ov002_022a83f4 / func_ov002_022a80f0. */
 typedef unsigned char  u8;

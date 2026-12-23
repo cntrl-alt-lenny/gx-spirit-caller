@@ -1,7 +1,7 @@
 /* func_ov002_02257564: guarded fp-member dispatch with a 2-D 0x868 gate
  * (16 band-callers). Fetches the current handler via func_ov002_0225737c;
  * if it has an f8 callback and the per-player/per-slot gate bit (bit 2 of
- * the cf1ac 0x868 table entry) is clear, invokes it. f1472 is raised for
+ * the cf0cc 0x868 table entry) is clear, invokes it. f1472 is raised for
  * the duration as a re-entrancy flag.
  */
 

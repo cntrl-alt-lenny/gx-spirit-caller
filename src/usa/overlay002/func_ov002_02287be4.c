@@ -1,5 +1,5 @@
 /* func_ov002_02287be4: if D016C->f_cec == self->b0 return 0. Else scan 11
- * sub-rows (i=0..10) of the self->b0 player's cf16c row: for a nonzero
+ * sub-rows (i=0..10) of the self->b0 player's cf08c row: for a nonzero
  * Ov002Slot.id at row+i*0x14+0x30 whose row+i*0x14+0x40 bit 6 is clear, call
  * func_ov002_02267d0c(id) and return 1 if its result is >0. Returns 0 if no
  * sub-row qualifies. */

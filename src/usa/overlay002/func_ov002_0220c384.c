@@ -1,5 +1,5 @@
 /* func_ov002_0220c384: if self->kind==5, gate on
- * func_ov002_021ca5b8(self->b0, self->b0)!=0 and on the player-cf180
+ * func_ov002_021ca5b8(self->b0, self->b0)!=0 and on the player-cf0a0
  * count (indexed by self->b0) being nonzero; returns 1 whenever kind!=5
  * or both gates pass, 0 if either gate fails. */
 #include "ov002_core.h"

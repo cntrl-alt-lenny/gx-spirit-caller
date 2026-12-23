@@ -1,5 +1,5 @@
 /* func_ov002_02281918: if (arg1==11) test whether the :13 id-bitfield of
- * cf16c-row's arr120[arg2] resolves (via func_0202b824) to 0x16. */
+ * cf08c-row's arr120[arg2] resolves (via func_0202b824) to 0x16. */
 
 typedef unsigned int u32;
 

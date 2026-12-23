@@ -1,4 +1,4 @@
-/* func_ov002_021b2f78: cd3f4-indexed cd4c2 read forwarded to the 6-arg sink
+/* func_ov002_021b2f78: cd314-indexed cd3e2 read forwarded to the 6-arg sink
  * func_ov002_021b2ddc (mode 0). */
 struct g3f4 { int f0; char _a[24]; int f28; };
 extern struct g3f4 data_ov002_022cd314;

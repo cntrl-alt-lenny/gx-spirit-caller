@@ -41,19 +41,19 @@ extern char data_ov020_021ade88[];   /* file-path / archive handle table     */
  */
 
 /* - BG-CONFIG BUILDER family (4): 021aaa9c (seed), 021aab10, 021aab98,
- *    021aa908. Open archive entry via func_02006bf0(*(adf68+off),4,0); fill a
+ *    021aa908. Open archive entry via func_02006bf0(*(ade88+off),4,0); fill a
  *    0x28-byte stack BgCfg via func_0201d428(&cfg); set f14 (u16 priority/
  *    mosaic nibble), f18 (int char-base, & ~0x1c000 | base), optional fc/f10;
  *    commit func_0201e564(&cfg); free func_02006e00(h). LEVER: the field STORE
  *    ORDER must match the orig (`f0` before the 2nd `f14` write) — a plain
  *    statement reorder flipped 93%->100%. cfg escapes (& passed to d47c) so
- *    mwcc re-reads f14 between the two writes (no volatile needed). aabf0/aac78
+ *    mwcc re-reads f14 between the two writes (no volatile needed). aab10/aab98
  *    select the archive offset by a 2-call if/else (branch-tail duplication).
  *  - 021aa59c: path/lang-byte builder; the 3-bit region selector at
  *    data_02104e6c+4 MUST be a real bitfield (`unsigned r:3`) to get orig's
  *    lsl#29;lsr#29 (a plain `& 7` folds to `and #7`; gotcha 25).
  *  - 021ab6b8: 2-call layout-metrics accessor (per-row params at
- *    adfa4/adfa8[a0], stride 0x10; 5th arg on the stack).
+ *    adec4/adec8[a0], stride 0x10; 5th arg on the stack).
  * =======================================================================
  */
 

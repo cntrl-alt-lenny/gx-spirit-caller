@@ -1,5 +1,5 @@
 /* func_ov002_021eabf4: query whether player's sub-row `idx` is a live,
- * enabled slot with id!=0 (idx<5, cf1a4 flag set), then defer to
+ * enabled slot with id!=0 (idx<5, cf0c4 flag set), then defer to
  * func_ov002_021b8f20(player, idx) for the final boolean. */
 #include "ov002_core.h"
 

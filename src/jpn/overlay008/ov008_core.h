@@ -48,12 +48,12 @@ extern char data_ov008_021b2670[];
 
 /* Families banked (recipes proven this wave):
  *  - GUARDED-CALL / DISPATCH: `o=*021b25ec; if(o->fN) sink(o->fM);` and the
- *    `if(f()!=0 && a0) g(); h();` short-circuit chain (021b2120/b1ef4/b2028/
- *    b219c). gotcha: a TERMINAL `if(cond) f();` may compile to popeq-return
+ *    `if(f()!=0 && a0) g(); h();` short-circuit chain (021b2120/b1dd0/b1f04/
+ *    b2078). gotcha: a TERMINAL `if(cond) f();` may compile to popeq-return
  *    where the orig branch-skips (021b20dc 1-insn near-miss).
  *  - SCAN-LOOP: `for(i;26){k=25-i; if(540(k)){sum-=540(k); if(thr>=sum)return
  *    k;}}` — declare the loop counter BEFORE the accumulator to match reg
- *    numbering (021aecd8/aee54; the latter returns thr-sum).
+ *    numbering (021aecd8/aed30; the latter returns thr-sum).
  *  - INIT-SEQUENCE: chained `g(f(...), ..)` + a small `for(i;6) init(i+1,tbl)`
  *    (021aed88).
  *  - CLAMP+SCALE+MLA: `v=u16; if(v>N)v=N; r=C/(int)(v<<1); sink(a0*(r<<1)

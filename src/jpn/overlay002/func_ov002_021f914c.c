@@ -1,6 +1,6 @@
 /* func_ov002_021f914c: func_ov002_021b939c(field9) result decomposed into
  * byte1 (gate <=4) and hi u16; if hi!=0, dispatch func_ov002_021df1d4 with
- * a flag from comparing cd3f4.f_4/f_20 against self->b0/field5; else
+ * a flag from comparing cd314.f_4/f_20 against self->b0/field5; else
  * forward to func_ov002_021dea38(bit0, field5). Always returns 1. */
 #include "ov002_core.h"
 

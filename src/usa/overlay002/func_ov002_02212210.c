@@ -1,6 +1,6 @@
 /* func_ov002_02212210: guard func_ov002_0223de48(self,0,0)!=0. Resolve
  * byte1/byte2 from func_ov002_0223dda4(self,0)'s low/high byte; if the
- * per-player cf1a4 u16 at byte2*20 is nonzero, forward to
+ * per-player cf0c4 u16 at byte2*20 is nonzero, forward to
  * func_ov002_021d58dc(byte1,byte2,0x1119,4,0). Always returns 0. */
 typedef unsigned short u16;
 

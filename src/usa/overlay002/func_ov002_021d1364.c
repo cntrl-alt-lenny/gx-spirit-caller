@@ -1,6 +1,6 @@
 /* func_ov002_021d1364: toggle bit f2 of data_ov002_022cf1a8's per-flag
  * ((f0 bit15) & 1)-selected row, set if f4 is nonzero else cleared. Then
- * posts func_ov002_0229acd0(0x24,0,0,0) and clears ce950.f80c. */
+ * posts func_ov002_0229acd0(0x24,0,0,0) and clears ce870.f80c. */
 #include "ov002_core.h"
 
 extern char data_ov002_022cf1a8[];

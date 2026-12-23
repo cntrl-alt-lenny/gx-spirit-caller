@@ -3,9 +3,6 @@
  *     ldr r0, [r0, #0x20]
  *     mov r0, r0, lsl #0x9
  *     mov r0, r0, lsr #0x1f       ; (x << 9) >> 31 = bit 22
- *
- * Uses bit-field syntax to pin shift-shift codegen (mwcc optimizes
- * `(x >> 22) & 1` to AND otherwise — see #218 intel).
  */
 
 typedef struct {

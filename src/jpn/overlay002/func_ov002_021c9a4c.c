@@ -1,4 +1,4 @@
-/* func_ov002_021c9a4c: set/clear bit arg1 of player (arg0&1)'s cf288 flag word
+/* func_ov002_021c9a4c: set/clear bit arg1 of player (arg0&1)'s cf1a8 flag word
  * (arg2 != 0 = set). */
 extern int data_ov002_022cf1a8[];
 void func_ov002_021c9a4c(int arg0, int arg1, int arg2) {

@@ -1,6 +1,6 @@
-/* func_ov002_022aea24: flag = (d0f2c->+0xc8 == 0); dispatch func_020371b8
- * with either (0x56,-1,0,1) [flag set, plus a d1af8+4 zero-store] or
- * (0x42,-1,0,1); notify func_ov002_0229a304(flag); clamp d0f2c->+0xd4 to
+/* func_ov002_022aea24: flag = (d0e4c->+0xc8 == 0); dispatch func_020371b8
+ * with either (0x56,-1,0,1) [flag set, plus a d1a18+4 zero-store] or
+ * (0x42,-1,0,1); notify func_ov002_0229a304(flag); clamp d0e4c->+0xd4 to
  * >=8; zero self->+0x38; set self->+0x40=1. */
 extern int func_020371b8(int a, int b, int c, int d);
 extern void func_ov002_0229a304(int a);

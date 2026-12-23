@@ -1,8 +1,6 @@
 /* func_0202e1e0: first non-trivial hard-tier match — two-condition
  * guard with a delegated call. Real control flow, not a forwarder.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_*.s):
- *
  * 9 ARM instructions, 0x24 bytes.
  *
  * The conditional-execution predicate `movlt / ldmltia` encodes the second return point: if the LT

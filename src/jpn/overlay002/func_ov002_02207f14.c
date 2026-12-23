@@ -1,5 +1,5 @@
 /* func_ov002_02207f14: 0 unless active (func_ov002_02208e10); then 1 iff the
- * scored metric (func_ov002_021c83c8 of cd3f4+4/+32) reaches 2000. */
+ * scored metric (func_ov002_021c83c8 of cd314+4/+32) reaches 2000. */
 #include "ov002_core.h"
 extern int func_ov002_02208e10(void);
 extern int func_ov002_021c83c8(int a, int b);

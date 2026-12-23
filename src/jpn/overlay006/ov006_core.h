@@ -234,7 +234,7 @@ extern void func_ov006_021cab04(void *p);   /* 021cab24 in some members */
 extern void func_ov006_021caf24(int *arr);  /* clears 0225e018, lazy-allocs 5 slots */
 extern void func_ov006_021b9df8(void *p, int a, int b);   /* node register */
 
-/* --- centred-text-layout family (5: 021c465c/46c0/bf454/6798/4b20) -----
+/* --- centred-text-layout family (5: 021c465c/46c0/bf348/6798/4b20) -----
  * q=func_0208dcb4(); 02001cec(buf,pal,3); 02001d48(mode); 02001d78(buf,5);
  * g=func_0202c06c(glyph); func_02004f3c(buf,g,(char*)q+64,
  *   X - func_02005538(g,12,5)/2, 5|12, 12); 02001d78(buf,-1).  Members vary:

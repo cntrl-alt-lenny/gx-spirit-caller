@@ -1,4 +1,4 @@
-/* func_ov002_021d19d4: if data_ov002_022ce870.f810 is 0, seed d016c.f_cf4
+/* func_ov002_021d19d4: if data_ov002_022ce870.f810 is 0, seed d008c.f_cf4
  * from f_cf0 (only when f2==0), fire a 0x3d command carrying f2, and
  * increment f810. Otherwise, clear f80c only if func_ov002_0229c6e8(0x3d)
  * reports 0. */

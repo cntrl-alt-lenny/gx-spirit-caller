@@ -26,7 +26,7 @@ extern char data_ov000_021c7300[];   /* int** -> active object */
 
 /* Big config struct (byte offsets): +0x1ac(428) active flag, +0x20c(524),
  * +0x2a4(676) mode-bits word (mask 0x807fffff, set bit23/bit25), +0x2a8(680),
- * +0x2ac(684), +0x2b0(688) packed config. Used by 021adabc/af420/af3f0/adb70. */
+ * +0x2ac(684), +0x2b0(688) packed config. Used by 021adabc/af334/af304/ada90. */
 extern char data_ov000_021c74ac[];
 extern char data_ov000_021c74e4[];   /* parallel config: +0x174(372) callback fp, +0x264(612) base */
 extern char data_ov000_021c7690[];   /* a subsystem-state flag (021aec0c) */

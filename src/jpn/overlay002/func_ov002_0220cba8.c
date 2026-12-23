@@ -1,7 +1,7 @@
 /* func_ov002_0220cba8: gate on self's packed "kind" field (bits [11:6] of the
  * u16 at +2) == 0x12, then on data_ov002_022cd314.f_4 matching self's bit0
  * flag and f_8==0, then on func_0202ed3c(func_ov002_021b9dec(f_4,f_20))
- * being nonzero; finally checks the per-(f_4&1)-row, f_20-indexed cf1a2/cf1a4
+ * being nonzero; finally checks the per-(f_4&1)-row, f_20-indexed cf0c2/cf0c4
  * sub-slot pair (20-byte stride), matching the established
  * data_ov002_022cf0c2/1a4 accessor idiom (func_ov002_021ea9f8 etc). */
 typedef struct {

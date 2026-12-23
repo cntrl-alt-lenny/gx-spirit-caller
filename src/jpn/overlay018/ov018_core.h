@@ -29,7 +29,7 @@ extern char data_ov018_021ad658[]; /* cell-archive id table [mode<<5 + n*4]  */
  *   +0x008 (int) fade step    +0x00c (int) fade level
  *   +0x8e0 [idx<<2] glyph-handle table (idx = mode 0/1)
  *   +0x964 OAM cell region (built as +0x164 then +0x800; func_020943b0 dst)
- *   +0x966 cell-attr slot (forwarder target, ad8a8+0x66+0x900)
+ *   +0x966 cell-attr slot (forwarder target, ad7c8+0x66+0x900)
  *   +0x984 (int) repeat/redraw latch (zeroed on every input edge)
  *   +0x9b4 (u16) OamCtl word (bit0 ready, bit1, bit2 redraw)
  * data_ov018_021ad780: +0x50/+0x54 scroll/fade-timer, +0x8f8 attr word,

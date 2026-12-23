@@ -1,4 +1,4 @@
-/* func_ov002_021e72b4: ce288-keyed dispatcher — the first matching gate
+/* func_ov002_021e72b4: ce1a8-keyed dispatcher — the first matching gate
  * decides which sub-handler (or constant) is returned. */
 #include "ov002_core.h"
 

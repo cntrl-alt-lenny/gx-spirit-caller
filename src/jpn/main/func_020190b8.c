@@ -1,7 +1,5 @@
 /* func_020190b8: hard-tier forwarder — chains two void-returning calls.
  *
- * Disassembly (build/eur/asm/_dsd_gap@main_8.s):
- *
  *     stmdb sp!, {r3, lr}
  *     bl    func_0201908c
  *     bl    func_0201909c

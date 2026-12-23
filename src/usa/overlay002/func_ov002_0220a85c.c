@@ -1,5 +1,5 @@
 /* func_ov002_0220a85c: when arg0's kind (bits 6..11 of +2) is 8, look up its
- * referenced slot id (d0250 table) and query func_0202e274; else 0. */
+ * referenced slot id (d0170 table) and query func_0202e274; else 0. */
 #include "ov002_core.h"
 extern char data_ov002_022d0170[];
 extern int func_0202e274(int id);

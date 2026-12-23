@@ -1,7 +1,7 @@
 /* func_ov019_021b48a8: scene-B teardown. Sync the engine (func_02005898), then
  * for each of the two staged edits (at +0x54 and +0xb0) flush it via
  * func_0201eee8 and clear its pending/dirty pair; after each, if the matching
- * task handle in data_b6834 is live, run it locked. Returns 1.
+ * task handle in data_b6734 is live, run it locked. Returns 1.
  */
 
 extern void func_02005898(void);

@@ -1,4 +1,4 @@
-/* func_ov002_021bd194: for i=0..9 over player's cf16c row, if slot.id!=0
+/* func_ov002_021bd194: for i=0..9 over player's cf08c row, if slot.id!=0
  * and the +0x38 flag u16!=0: for i<5 additionally require
  * func_ov002_021b8eec(player,i); then count func_0202b824(id)==0x17.
  * Tracks id_ptr and row as two separate incrementing pointers (matching

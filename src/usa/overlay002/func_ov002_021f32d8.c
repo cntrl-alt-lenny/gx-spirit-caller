@@ -1,5 +1,5 @@
-/* func_ov002_021f32d8: leaf guard chain, idx must ==10; cf1a4 u16!=0; bit6 of
- * cf1ac word clear; slot id == 0x1a0c. First arg (self) is unused. */
+/* func_ov002_021f32d8: leaf guard chain, idx must ==10; cf0c4 u16!=0; bit6 of
+ * cf0cc word clear; slot id == 0x1a0c. First arg (self) is unused. */
 #include "ov002_core.h"
 
 extern char data_ov002_022cf0cc[];
