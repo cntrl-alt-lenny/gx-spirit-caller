@@ -20797,3 +20797,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02078f08	main	72	legacy	factory	shipped	100	n/a		factory-1222-L6	
 0x02078f08	main	72	default	factory	parked	55.6	unknown	UNCLASSIFIED:unknown	factory-1222-L6	
 0x0208e1cc	main	52	default	factory	shipped	100	n/a		factory-1223-L6	
+0x02052704	main	40	legacy	factory	shipped	100	n/a		factory-1223-L6	
+0x02052704	main	40	default	factory	parked	20	unknown	UNCLASSIFIED:unknown	factory-1223-L6	
