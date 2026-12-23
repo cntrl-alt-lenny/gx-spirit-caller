@@ -32,7 +32,7 @@ void func_ov002_021d0028(void) {
    if(flag) {
     if(data_ov002_022ce950.phase==0) {
      u16 count = data_ov002_022cf16c.players[player & 1].slots[slot].counter;
-     data_ov002_022cf16c.players[player & 1].slots[slot].counter = data_ov002_022cf16c.players[player & 1].slots[slot].counter + 1;
+     data_ov002_022cf16c.players[player & 1].slots[slot].counter++;
      Ov002CardWord *card = &data_ov002_022cf16c.players[player & 1].slots[slot].card;
      func_ov002_0229ade0(0x23,(u16)((u8)player|((u8)slot<<8)),count+1,card->index*2+card->player);
      data_ov002_022ce950.phase++;

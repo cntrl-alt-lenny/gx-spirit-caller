@@ -1,9 +1,7 @@
 /* func_ov004_021cced8: draw one row of the first list: its picture, its two lines of text and its button.
- * The texts and the picture are made again only when the entry is not the one already on screen.
- * C++: the entry is copied member by member at the end, which is how C++ copies a structure like this. */
+ * The texts and the picture are made again only when the entry is not the one already on screen. */
 #include "game/ov004_core.h"
 
-extern "C" {
 typedef struct { int unk0, unk4; short next, unka; } Node;
 typedef struct {
     void *resource;
@@ -29,12 +27,10 @@ extern int OS_SPrintf(char *buffer, const char *format, ...);
 extern int func_020a7440(u8 *a, u8 *b, int count);
 extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, int priority, int index);
 extern void func_ov004_021cb568(int x, int y, int w, int h);
-extern void func_ov004_021cb63c(int index, int text, int width);
+extern void func_ov004_021cb63c(int index, char *text, int width);
 extern void func_ov004_021cb778(int x, int y, int tile, int pal, int width);
 extern void func_ov004_021cb834(int a, int b);
 extern void func_ov004_021cb940(int index);
-void func_ov004_021cced8(int index);
-}
 
 void func_ov004_021cced8(int index) {
     int row = index % 5;
@@ -50,24 +46,24 @@ void func_ov004_021cced8(int index) {
         if (func_020a7440((u8 *)&s->drawn[row], (u8 *)entry, 32) != 0) {
             if (kind >= 4000) {
                 func_02001d68(entry->lang);
-                func_ov004_021cb63c(row + 1, (int)entry->name.chars, 128);
+                func_ov004_021cb63c(row + 1, (char *)entry->name.chars, 128);
                 s->showAlias[row] = 0;
             } else if (kind == 1) {
                 func_02001d68(entry->word.s.lang);
-                func_ov004_021cb63c(row + 1, (int)entry->word.s.text, 128);
+                func_ov004_021cb63c(row + 1, (char *)entry->word.s.text, 128);
                 s->showAlias[row] = 1;
             } else if (kind == 3) {
                 if (s->showAlias[row]) {
                     func_02001d68(entry->word.s.lang);
-                    func_ov004_021cb63c(row + 1, (int)entry->word.s.text, 128);
+                    func_ov004_021cb63c(row + 1, (char *)entry->word.s.text, 128);
                 } else {
                     func_02001d68(entry->lang);
-                    func_ov004_021cb63c(row + 1, (int)entry->name.chars, 128);
+                    func_ov004_021cb63c(row + 1, (char *)entry->name.chars, 128);
                     s->showAlias[row] = 0;
                 }
             } else {
                 func_02001d68(entry->lang);
-                func_ov004_021cb63c(row + 1, (int)entry->name.chars, 128);
+                func_ov004_021cb63c(row + 1, (char *)entry->name.chars, 128);
                 s->showAlias[row] = 0;
             }
             icon = 1;
@@ -112,7 +108,10 @@ void func_ov004_021cced8(int index) {
         func_ov004_021ca0a4(&s->sprites, 2, s->slide + 61, y - s->scroll, 3, icon);
         if (s->slide == 0 && s->busy == 0 && index == s->selection)
             func_ov004_021cb568(s->slide + 61, y - s->scroll, 133, 24);
-        s->drawn[row] = *entry;
+        s->drawn[row].kind = entry->kind;
+        s->drawn[row].word = entry->word;
+        s->drawn[row].lang = entry->lang;
+        s->drawn[row].name = entry->name;
     } else {
         if (s->drawn[row].kind == 0) return;
         s->drawn[row].kind = 0;

@@ -135,7 +135,7 @@ src/overlay004/func_ov004_021cca30.c:
     complete
     .text start:0x021cca30 end:0x021cced8
 
-src/overlay004/func_ov004_021cced8.cpp:
+src/overlay004/func_ov004_021cced8.c:
     complete
     .text start:0x021cced8 end:0x021cd3b4
 

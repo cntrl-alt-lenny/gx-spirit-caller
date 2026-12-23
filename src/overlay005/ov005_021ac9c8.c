@@ -7,6 +7,6 @@
  * gives us a better name.
  */
 
-int func_ov005_021ac9c8(void) {
+int func_ov005_021ac9c8(void *list) {
     return 0x10;
 }

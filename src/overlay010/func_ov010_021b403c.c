@@ -38,10 +38,7 @@ typedef struct {
     Page page;
     int frames[3];
     Animation icon;
-    union {
-        u32 all;
-        struct { u32 redraw:1, reselect:1, back:1, next:1, confirm:1, cardLoading:1, cardShown:1, rest:25; } bit;
-    } flags;
+    struct { u32 redraw:1, reselect:1, back:1, next:1, confirm:1, cardLoading:1, cardShown:1, rest:25; } flags;
 } Screen;
 
 typedef struct { u16 priority:2, base:4, mosaic:1, colours:1, screen:5, slot:1, size:2; } BgLayout;
@@ -95,13 +92,13 @@ int func_ov010_021b4090(int index, int key) {
     if (key < 0) wanted = func_ov005_021ac9d0(s->list, index);
     if (func_ov005_021ab384(s->layout, wanted, 2) != 0) {
         func_ov005_021ab354(s->layout, wanted, 2);
-        s->flags.all |= 2;
+        s->flags.reselect = 1;
         opened = 0;
     } else {
         func_ov005_021ab32c(s->layout, wanted, 2);
         opened = 1;
     }
-    s->flags.all = (s->flags.all & ~1) | 1;
+    s->flags.redraw = 1;
     func_02037208(86, -1, 0, 1);
     func_ov010_021b2450(s->scroll, 0, func_ov010_021b403c());
     func_ov005_021ab6ac(s->list);
@@ -229,9 +226,9 @@ void func_ov010_021b4320(int key, char **pixels) {
     page->count = 0;
 }
 
-void func_ov010_021b4678(void) { data_ov010_021b9260.flags.all |= 4; }
+void func_ov010_021b4678(void) { data_ov010_021b9260.flags.back = 1; }
 
-void func_ov010_021b4690(void) { data_ov010_021b9260.flags.all |= 8; }
+void func_ov010_021b4690(void) { data_ov010_021b9260.flags.next = 1; }
 
 /* The list calls this when an entry is touched. */
 void func_ov010_021b46a8(int key, Rect *touched) {
@@ -242,7 +239,7 @@ void func_ov010_021b46a8(int key, Rect *touched) {
     if (s->mode != 2) return;
     if (touched->bottom - touched->top < row) return;
     if (index == s->cursor.index) {
-        s->flags.all |= 0x10;
+        s->flags.confirm = 1;
         return;
     }
     func_ov010_021b3a14(&s->cursor, index);
@@ -288,25 +285,25 @@ int func_ov010_021b4884(SpriteEntry **out) {
     total += func_ov010_021b2630(data_ov010_021b9260.scroll, &data_ov010_021b9260.sprites, out);
     position = func_ov010_021b238c(data_ov010_021b9260.scroll);
     if (data_ov010_021b9260.scroll->active) {
-        s->flags.bit.redraw = 1;
+        s->flags.redraw = 1;
     } else if (s->list->state == 0) {
         count = func_ov005_021ac9c8(s->list);
         if (count > 0) {
             rest = position % count;
             if (rest >= (count >> 1)) {
                 position += count;
-                s->flags.bit.redraw = 1;
+                s->flags.redraw = 1;
                 position -= rest;
             } else if (rest > 0) {
                 position -= rest;
-                s->flags.bit.redraw = 1;
+                s->flags.redraw = 1;
             }
             func_ov010_021b23f4(s->scroll, position);
         }
     }
     func_ov005_021abc68(s->list, 0, position);
-    if (s->flags.bit.redraw == 1) {
-        s->flags.bit.redraw = 0;
+    if (s->flags.redraw == 1) {
+        s->flags.redraw = 0;
         func_ov005_021abe5c(s->list);
         func_ov005_021ac91c(s->list);
     }
@@ -315,9 +312,9 @@ int func_ov010_021b4884(SpriteEntry **out) {
     if (moved == 1) {
         func_ov005_021abc74(s->list, &x, &y);
         func_ov010_021b23f4(s->scroll, y);
-        s->flags.bit.redraw = 1;
+        s->flags.redraw = 1;
     }
-    if (s->flags.bit.reselect == 1 && !s->flags.bit.redraw) {
+    if (s->flags.reselect == 1 && !s->flags.redraw) {
         count = func_ov005_021ac984(s->list);
         for (position = 0; position < count; position++) {
             if (s->wanted == func_ov005_021ac9d0(s->list, position)) {
@@ -325,7 +322,7 @@ int func_ov010_021b4884(SpriteEntry **out) {
                 break;
             }
         }
-        s->flags.bit.reselect = 0;
+        s->flags.reselect = 0;
     }
     count = func_ov005_021ab108(s->layout, 4);
     count--;
@@ -342,8 +339,8 @@ int func_ov010_021b4ae0(void) {
     if (data_ov010_021b9260.cursor.state == 1 && s->list->state == 0) {
         index = s->cursor.index;
         key = func_ov005_021ac9d0(s->list, index);
-        if (data_02104bac.pressed & 2) s->flags.all |= 4;
-        else if (data_02104bac.pressed & 1) s->flags.all |= 0x10;
+        if (data_02104bac.pressed & 2) s->flags.back = 1;
+        else if (data_02104bac.pressed & 1) s->flags.confirm = 1;
         else if ((data_02104bac.held & 0x40) && index >= 0) {
             if (!func_ov010_021b3998(&s->cursor)) func_ov005_021aca30(s->list, 0x8000);
         } else if ((data_02104bac.held & 0x80) && index < func_ov005_021ab108(s->layout, 4) - 1) {
@@ -371,7 +368,7 @@ int func_ov010_021b4ae0(void) {
                         s->wanted = parent;
                         parent = func_ov005_021ac9dc(s->list, parent);
                         func_ov010_021b23f4(s->scroll, parent * func_ov005_021ac9c8(s->list));
-                        s->flags.bit.redraw = 1;
+                        s->flags.redraw = 1;
                         func_ov010_021b3a14(&s->cursor, 0);
                     }
                     func_02037208(0x38, -1, 0, 1);
@@ -383,6 +380,7 @@ int func_ov010_021b4ae0(void) {
 }
 
 /* The text row that belongs in map row i. */
+/* The unsigned cast is needed: without it the additions come out in another order. */
 #define LINE ((int)((u32)i + (scroll >> 3)))
 
 /* Scrolls and draws the text page. Returns how many sprites it used. */
@@ -430,7 +428,7 @@ int func_ov010_021b4e6c(void) {
     int changed = 0;
     if (max < 0) max = 0;
     if (data_02104bac.pressed & 2) {
-        s->flags.all |= 4;
+        s->flags.back = 1;
     } else if ((data_02104bac.repeat & 0x40) && page->scroll > min) {
         page->scroll -= page->step;
         changed = 1;
@@ -452,8 +450,8 @@ int func_ov010_021b4e6c(void) {
         if (page->step > 12) page->step = 12;
     }
     if (changed == 1) func_ov010_021b23f4(s->scroll, page->scroll);
-    if (s->flags.bit.cardShown == 1) {
-        if (data_02104bac.pressed & 0x800) s->flags.all |= 8;
+    if (s->flags.cardShown == 1) {
+        if (data_02104bac.pressed & 0x800) s->flags.next = 1;
     }
     return mode;
 }
@@ -474,7 +472,7 @@ int func_ov010_021b4fdc(int step) {
     *(volatile u16 *)0x0400000a |= 0x40;
     *(volatile u16 *)0x0400000c |= 0x40;
     func_0208e318((int *)0x04000050, 6, 8, blend, inverse);
-    if (s->flags.bit.cardShown == 0 && s->flags.bit.cardLoading == 0) {
+    if (s->flags.cardShown == 0 && s->flags.cardLoading == 0) {
         data_ov010_021b8d44.blend = 0;
     } else {
         u32 layers = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
@@ -517,7 +515,7 @@ int func_ov010_021b5168(int step) {
     *(volatile u16 *)0x0400000a |= 0x40;
     *(volatile u16 *)0x0400000c |= 0x40;
     func_0208e318((int *)0x04000050, 6, 8, inverse, blend);
-    if (s->flags.bit.cardShown == 0 && s->flags.bit.cardLoading == 0) {
+    if (s->flags.cardShown == 0 && s->flags.cardLoading == 0) {
         data_ov010_021b8d44.blend = 0;
     } else {
         u32 layers = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
@@ -829,10 +827,10 @@ int func_ov010_021b5d88(void) {
             setBackground(layer.size, layer.colours, layer.screen, layer.base, layer.slot);
             setBackgroundOffset(0, -0x24);
             func_ov010_021b4320(key, &s->page.pixels);
-            if ((int)(u16)card >= 0xfa0) s->flags.bit.cardLoading = 1;
-            else s->flags.bit.cardLoading = 0;
+            if ((int)(u16)card >= 0xfa0) s->flags.cardLoading = 1;
+            else s->flags.cardLoading = 0;
         }
-        if (s->flags.bit.cardLoading == 1) {
+        if (s->flags.cardLoading == 1) {
             int key = func_ov005_021ac9d0(s->list, s->cursor.index);
             int card;
             func_ov005_021ab318(s->layout, key);
@@ -840,22 +838,22 @@ int func_ov010_021b5d88(void) {
             if (s->fadeLength == s->fade) func_ov010_021b2df8(card);
             func_0202d9f8();
             if (func_0202c93c()->phase == 0) {
-                s->flags.bit.cardLoading = 0;
-                s->flags.bit.cardShown = 1;
+                s->flags.cardLoading = 0;
+                s->flags.cardShown = 1;
             }
         }
         total += func_ov010_021b4d58(&out);
         if (func_ov010_021b5168(0x1000) == 1) {
-            if (s->flags.bit.cardLoading == 0) {
+            if (s->flags.cardLoading == 0) {
                 mode = 5;
                 s->scroll->disabled = 0;
             }
         }
         break;
     case 5:
-        if (s->flags.bit.cardShown == 1) {
-            if (s->flags.bit.next == 1) {
-                s->flags.bit.next = 0;
+        if (s->flags.cardShown == 1) {
+            if (s->flags.next == 1) {
+                s->flags.next = 0;
                 func_0202ce24();
             }
             func_0202d9a0();
@@ -879,11 +877,11 @@ int func_ov010_021b5d88(void) {
             func_ov010_021b2ddc(4);
             layer.colours = 0;
             setBackground(layer.size, layer.colours, layer.screen, layer.base, layer.slot);
-            s->flags.bit.redraw = 1;
+            s->flags.redraw = 1;
             func_ov005_021ab6ac(s->list);
-            if (s->flags.bit.cardShown == 1) {
+            if (s->flags.cardShown == 1) {
                 func_0202c9c0(0);
-                s->flags.bit.cardShown = 0;
+                s->flags.cardShown = 0;
             }
             mode = 1;
         }
@@ -909,7 +907,7 @@ int func_ov010_021b5d88(void) {
             break;
         }
     }
-    if (s->flags.bit.back == 1) {
+    if (s->flags.back == 1) {
         func_02037208(0x42, -1, 0, 1);
         switch (s->mode) {
         case 2:
@@ -920,13 +918,13 @@ int func_ov010_021b5d88(void) {
             break;
         case 5:
             startFade(0x10000);
-            s->flags.bit.back = 0;
+            s->flags.back = 0;
             mode = 6;
             break;
         }
     }
-    if (s->flags.bit.confirm == 1) {
-        s->flags.bit.confirm = 0;
+    if (s->flags.confirm == 1) {
+        s->flags.confirm = 0;
         if (s->mode == 2) {
             int index = s->cursor.index;
             int key = func_ov005_021ac9d0(s->list, index);

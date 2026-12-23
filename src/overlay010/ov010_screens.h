@@ -204,7 +204,6 @@ extern void func_ov005_021abc74(List *list, int *x, int *position);
 extern void func_ov005_021abe5c(List *list);
 extern void func_ov005_021ac91c(List *list);
 extern int func_ov005_021ac984(List *list);
-/* Returns a constant, so its definition takes nothing; the callers pass a list. */
 extern int func_ov005_021ac9c8(List *list);
 extern int func_ov005_021ac9d0(List *list, int index);
 extern int func_ov005_021ac9dc(List *list, int key);

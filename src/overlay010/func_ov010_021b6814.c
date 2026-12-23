@@ -10,8 +10,6 @@
 
 extern struct { char pad[0xb8c]; int card; char padb90[0xc]; int jump; } data_021040ac;
 extern int data_020c3f4c;
-extern u32 data_021067f4[2];    /* data_02104f4c.owned2 */
-extern u32 data_02106804[2];    /* data_02104f4c.open2 */
 
 typedef struct {
     int mode;
@@ -36,10 +34,7 @@ typedef struct {
     char *titles;
     int labelOffset[3];
     char *labels;
-    union {
-        u32 all;
-        struct { u32 redraw:1, reselect:1, back:1, next:1, confirm:1, rest:27; } bit;
-    } flags;
+    struct { u32 redraw:1, reselect:1, back:1, next:1, confirm:1, rest:27; } flags;
 } Screen;
 
 static const Rect titleArea = {0, 1, 0x1c, 2};
@@ -78,13 +73,13 @@ int func_ov010_021b6868(int index, int key) {
     if (key < 0) wanted = func_ov005_021ac9d0(s->list, index);
     if (func_ov005_021ab384(s->layout, wanted, 2) != 0) {
         func_ov005_021ab354(s->layout, wanted, 2);
-        s->flags.all |= 2;
+        s->flags.reselect = 1;
         opened = 0;
     } else {
         func_ov005_021ab32c(s->layout, wanted, 2);
         opened = 1;
     }
-    s->flags.all = (s->flags.all & ~1) | 1;
+    s->flags.redraw = 1;
     func_02037208(86, -1, 0, 1);
     func_ov010_021b2450(s->scroll, 0, func_ov010_021b6814());
     func_ov005_021ab6ac(s->list);
@@ -130,7 +125,7 @@ char *func_ov010_021b6a00(int key, int *colour, int *icon) {
         if (func_ov005_021ab260(s->layout, key) == 0) {
             if (func_ov005_021ab384(s->layout, key, 8) == 0) {
                 int open = 1;
-                if (!(data_02106804[id >> 5] & (1U << (id & 31)))) open = 0;
+                if (!(data_02104f4c.open2[id >> 5] & (1U << (id & 31)))) open = 0;
                 if (open == 1) *icon = 2;
                 else *icon = 3;
             } else *icon = 0x3fff;
@@ -151,7 +146,7 @@ void func_ov010_021b6b58(int key, Rect *touched) {
     if (s->mode != 2) return;
     if (touched->bottom - touched->top < row) return;
     if (index == s->cursor.index) {
-        s->flags.all |= 0x10;
+        s->flags.confirm = 1;
         return;
     }
     func_ov010_021b3a14(&s->cursor, index);
@@ -161,9 +156,9 @@ void func_ov010_021b6b58(int key, Rect *touched) {
 
 int func_ov010_021b6c00(void) { return func_02037208(0x38, -1, 0, 1); }
 
-void func_ov010_021b6c1c(void) { data_ov010_021b9890.flags.all |= 4; }
+void func_ov010_021b6c1c(void) { data_ov010_021b9890.flags.back = 1; }
 
-void func_ov010_021b6c34(void) { data_ov010_021b9890.flags.all |= 8; }
+void func_ov010_021b6c34(void) { data_ov010_021b9890.flags.next = 1; }
 
 /* Moves and draws the list. Returns how many sprites it used. */
 int func_ov010_021b6c4c(SpriteEntry **out) {
@@ -174,25 +169,25 @@ int func_ov010_021b6c4c(SpriteEntry **out) {
     total = 0;
     total += func_ov010_021b2630(data_ov010_021b9890.scroll, &data_ov010_021b9890.sprites, out);
     position = func_ov010_021b238c(data_ov010_021b9890.scroll);
-    if (data_ov010_021b9890.scroll->active != 0) s->flags.bit.redraw = 1;
+    if (data_ov010_021b9890.scroll->active != 0) s->flags.redraw = 1;
     else if (s->list->state == 0) {
         count = func_ov005_021ac9c8(s->list);
         if (count > 0) {
             int rest = position % count;
             if (rest >= (count >> 1)) {
                 position += count;
-                s->flags.bit.redraw = 1;
+                s->flags.redraw = 1;
                 position -= rest;
             } else if (rest > 0) {
                 position -= rest;
-                s->flags.bit.redraw = 1;
+                s->flags.redraw = 1;
             }
             func_ov010_021b23f4(s->scroll, position);
         }
     }
     func_ov005_021abc68(s->list, 0, position);
-    if (s->flags.bit.redraw == 1) {
-        s->flags.bit.redraw = 0;
+    if (s->flags.redraw == 1) {
+        s->flags.redraw = 0;
         func_ov005_021abe5c(s->list);
         func_ov005_021ac91c(s->list);
     }
@@ -202,10 +197,10 @@ int func_ov010_021b6c4c(SpriteEntry **out) {
         if (moved == 1) {
             func_ov005_021abc74(s->list, &x, &y);
             func_ov010_021b23f4(s->scroll, y);
-            s->flags.bit.redraw = 1;
+            s->flags.redraw = 1;
         }
     }
-    if (s->flags.bit.reselect == 1 && s->flags.bit.redraw == 0) {
+    if (s->flags.reselect == 1 && s->flags.redraw == 0) {
         count = func_ov005_021ac984(s->list);
         for (position = 0; position < count; position++) {
             if (s->wanted == func_ov005_021ac9d0(s->list, position)) {
@@ -213,7 +208,7 @@ int func_ov010_021b6c4c(SpriteEntry **out) {
                 break;
             }
         }
-        s->flags.bit.reselect = 0;
+        s->flags.reselect = 0;
     }
     func_ov010_021b3734(&s->cursor, 0, func_ov005_021ab108(s->layout, 2) - 1);
     return total + func_ov010_021b3774(&s->cursor, 0x1000, &s->sprites, out);
@@ -228,9 +223,9 @@ int func_ov010_021b6e84(void) {
         index = s->cursor.index;
         key = func_ov005_021ac9d0(s->list, index);
         if (data_02104bac.pressed & 2) {
-            s->flags.all |= 4;
+            s->flags.back = 1;
         } else if (data_02104bac.pressed & 1) {
-            s->flags.all |= 0x10;
+            s->flags.confirm = 1;
         } else if ((data_02104bac.held & 0x40) && s->cursor.index >= 0) {
             if (func_ov010_021b3998(&s->cursor) == 0) func_ov005_021aca30(s->list, 0x8000);
         } else if ((data_02104bac.held & 0x80) &&
@@ -260,7 +255,7 @@ int func_ov010_021b6e84(void) {
                         s->wanted = parent;
                         parent = func_ov005_021ac9dc(s->list, parent);
                         func_ov010_021b23f4(s->scroll, parent * func_ov005_021ac9c8(s->list));
-                        s->flags.bit.redraw = 1;
+                        s->flags.redraw = 1;
                         func_ov010_021b3a14(&s->cursor, 0);
                     }
                     func_02037208(0x38, -1, 0, 1);
@@ -282,9 +277,9 @@ int func_ov010_021b7128(void) {
     u16 pressed = data_02104bac.pressed;
     int mode = data_ov010_021b9890.mode;
     Screen *s = &data_ov010_021b9890;
-    if (pressed & 2) s->flags.all |= 4;
-    else if (pressed & 1) s->flags.all |= 0x10;
-    if (s->flags.bit.next == 1) s->flags.all |= 0x10;
+    if (pressed & 2) s->flags.back = 1;
+    else if (pressed & 1) s->flags.confirm = 1;
+    if (s->flags.next == 1) s->flags.confirm = 1;
     return mode;
 }
 
@@ -360,7 +355,7 @@ int func_ov010_021b72c0(void) {
         func_ov005_021aaf08(&data_ov005_021b1db4);
         func_ov005_021aaf6c(data_ov010_021b9890.layout, data_020c3f4c);
         func_0200a7a4(bits);
-        Copy32(bits, data_021067f4, 8);
+        Copy32(bits, data_02104f4c.owned2, 8);
         for (i = 1; i <= func_ov005_021ab0fc(s->layout); i++) {
             int id;
             func_ov005_021ab3a0(s->layout, i);
@@ -622,7 +617,7 @@ int func_ov010_021b7eac(void) {
         if (func_ov010_021b718c(0x1000) == 0) total += func_ov010_021b7104(&out);
         else if (s->choice == -1) {
             func_ov010_021b2ddc(4);
-            s->flags.bit.redraw = 1;
+            s->flags.redraw = 1;
             func_ov005_021ab6ac(s->list);
             s->scroll->disabled = 0;
             s->cursor.disabled = 0;
@@ -649,9 +644,9 @@ int func_ov010_021b7eac(void) {
         case 5: mode = func_ov010_021b7128(); break;
         }
     }
-    if (s->flags.bit.back == 1) {
+    if (s->flags.back == 1) {
         func_02037208(66, -1, 0, 1);
-        s->flags.bit.back = 0;
+        s->flags.back = 0;
         switch (s->mode) {
         case 2:
             s->scroll->disabled = 1;
@@ -666,14 +661,14 @@ int func_ov010_021b7eac(void) {
             break;
         }
     }
-    if (s->flags.bit.confirm == 1) {
+    if (s->flags.confirm == 1) {
         int key, index, id;
         index = s->cursor.index;
         key = func_ov005_021ac9d0(s->list, index);
         func_ov005_021ab3a0(s->layout, key);
         func_ov005_021ab3b4(s->layout, key);
         id = (u16)func_ov005_021ab3b4(data_ov010_021b9890.layout, key);
-        s->flags.bit.confirm = 0;
+        s->flags.confirm = 0;
         switch (s->mode) {
         case 2:
             if (func_ov005_021ab260(s->layout, key) == 0) {
@@ -686,7 +681,7 @@ int func_ov010_021b7eac(void) {
             break;
         case 5: {
             int open = 1;
-            if (!(data_02106804[id >> 5] & (1u << (id & 31)))) open = 0;
+            if (!(data_02104f4c.open2[id >> 5] & (1u << (id & 31)))) open = 0;
             s->choice = id;
             if (open != 0) s->count = 0;
             else s->count = func_ov010_021b69b4(key) + 1;
