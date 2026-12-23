@@ -526,7 +526,7 @@ src/overlay004/func_ov004_021d49b4.c:
     complete
     .text start:0x021d49b4 end:0x021d4a48
 
-src/overlay004/func_ov004_021d4a48.s:
+src/overlay004/func_ov004_021d4a48.c:
     complete
     .text start:0x021d4a48 end:0x021d4ad4
 
@@ -546,7 +546,7 @@ libs/nitro/func_ov004_021d4ae0.legacy.c:
     complete
     .text start:0x021d4ae0 end:0x021d4ae4
 
-src/overlay004/func_ov004_021d4ae4.s:
+src/overlay004/func_ov004_021d4ae4.c:
     complete
     .text start:0x021d4ae4 end:0x021d4ba8
 
@@ -574,7 +574,7 @@ src/overlay004/func_ov004_021d512c.c:
     complete
     .text start:0x021d512c end:0x021d52a0
 
-src/overlay004/func_ov004_021d52a0.s:
+src/overlay004/func_ov004_021d52a0.c:
     complete
     .text start:0x021d52a0 end:0x021d5318
 
@@ -614,7 +614,7 @@ src/overlay004/func_ov004_021d5838.c:
     complete
     .text start:0x021d5838 end:0x021d5a10
 
-src/overlay004/func_ov004_021d5a10.s:
+src/overlay004/func_ov004_021d5a10.c:
     complete
     .text start:0x021d5a10 end:0x021d5a90
 

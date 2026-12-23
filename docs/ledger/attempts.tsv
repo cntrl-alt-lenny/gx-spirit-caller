@@ -20866,3 +20866,36 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02090574	main	52	default	factory	parked	92.3	instruction-selection	PROVISIONAL:instruction-selection	factory-1222-L2	
 0x02090574	main	52	legacy	factory	parked	0	instruction-selection	PROVISIONAL:instruction-selection	factory-1222-L2	
 0x02090574	main	52	legacy_sp3	factory	parked	0	instruction-selection	PROVISIONAL:instruction-selection	factory-1222-L2	
+0x02006c0c	main	528	default	factory	shipped	100	n/a		factory-1222-L3	
+0x021d4ae4	ov004	196	default	factory	shipped	100	n/a		factory-1222-L3	
+0x021d4ae4	ov004	196	legacy_sp3	factory	parked	12	unknown	UNCLASSIFIED:unknown	factory-1222-L3	
+0x021d4ae4	ov004	196	legacy	factory	parked	11.5	unknown	UNCLASSIFIED:unknown	factory-1222-L3	
+0x021be2d8	ov002	172	default	factory	shipped	100	n/a		factory-1222-L3	
+0x02201614	ov002	168	default	factory	shipped	100	n/a		factory-1222-L3	
+0x0224e0dc	ov002	168	default	factory	shipped	100	n/a		factory-1222-L3	
+0x0224a32c	ov002	164	default	factory	parked	90.2	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x0224a32c	ov002	164	legacy	factory	parked	6.8	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x0224a32c	ov002	164	legacy_sp3	factory	parked	66.7	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x0224df78	ov002	160	default	factory	shipped	100	n/a		factory-1222-L3	
+0x02246ecc	ov002	156	default	factory	shipped	100	n/a		factory-1222-L3	
+0x02246ecc	ov002	156	legacy	factory	parked	4.8	unknown	UNCLASSIFIED:unknown	factory-1222-L3	
+0x02246ecc	ov002	156	legacy_sp3	factory	parked	33.3	unknown	UNCLASSIFIED:unknown	factory-1222-L3	
+0x0224a580	ov002	152	default	factory	shipped	100	n/a		factory-1222-L3	
+0x02248a1c	ov002	148	default	factory	shipped	100	n/a		factory-1222-L3	
+0x021d4a48	ov004	140	default	factory	shipped	100	n/a		factory-1222-L3	
+0x0224a4f8	ov002	136	default	factory	shipped	100	n/a		factory-1222-L3	
+0x0224f824	ov002	136	default	factory	shipped	100	n/a		factory-1222-L3	
+0x0224c160	ov002	132	default	factory	shipped	100	n/a		factory-1222-L3	
+0x021d5a10	ov004	128	default	factory	shipped	100	n/a		factory-1222-L3	
+0x021d52a0	ov004	120	default	factory	shipped	100	n/a		factory-1222-L3	
+0x02064580	main	96	legacy_sp3	factory	shipped	100	n/a		factory-1222-L3	
+0x02064580	main	96	default	factory	parked	54.2	unknown	UNCLASSIFIED:unknown	factory-1222-L3	
+0x02054ca8	main	80	default	factory	parked	4.5	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x02054ca8	main	80	legacy	factory	parked	61.9	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x02054ca8	main	80	legacy_sp3	factory	parked	70	reg-alloc	PROVISIONAL:register-allocation	factory-1222-L3	
+0x020536d0	main	52	default	factory	parked	0	reg-alloc	PROVISIONAL:register-allocation	factory-1223-L3	
+0x020536d0	main	52	legacy	factory	parked	38.5	reg-alloc	PROVISIONAL:register-allocation	factory-1223-L3	
+0x020536d0	main	52	legacy_sp3	factory	parked	30.8	reg-alloc	PROVISIONAL:register-allocation	factory-1223-L3	
+0x020a3308	main	52	legacy_sp3	factory	shipped	100	n/a		factory-1223-L3	
+0x020a3308	main	52	default	factory	parked	53.9	unknown	UNCLASSIFIED:unknown	factory-1223-L3	
+0x020a3308	main	52	legacy	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1223-L3	
