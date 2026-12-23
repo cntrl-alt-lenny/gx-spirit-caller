@@ -156,8 +156,8 @@ def _merged_pieces(
     """(module, addr, size) of each piece that a corrected symbol boundary retired.
 
     The ledger is append-only, so a row parked before the correction keeps the
-    size it was measured at. A listed piece counts only while it lies inside
-    the function it became part of and is smaller than it.
+    size it was measured at. The pieces of a function must tile it exactly:
+    two or more, end to end from its first byte to its last.
     """
     path = root / MERGED
     if not path.is_file():
@@ -168,13 +168,29 @@ def _merged_pieces(
             raise ValueError(f"{path}: expected header {MERGED_FIELDS!r}")
         entries = list(reader)
     pieces: set[tuple[str, str, int]] = set()
+    by_function: dict[tuple[str, str], list[tuple[int, int]]] = {}
     for entry in entries:
-        whole = sizes.get((entry["module"], entry["merged_into"]))
         start, size = int(entry["addr"], 16), int(entry["text_size"])
-        first = int(entry["merged_into"], 16)
-        if whole is None or size >= whole or not first <= start <= first + whole - size:
-            raise ValueError(f"{path}: {entry['addr']} is not a piece of {entry['merged_into']}")
+        by_function.setdefault((entry["module"], entry["merged_into"]), []).append((start, size))
         pieces.add((entry["module"], entry["addr"], size))
+    for (module, merged_into), parts in by_function.items():
+        whole = sizes.get((module, merged_into))
+        if whole is None:
+            raise ValueError(f"{path}: {module} {merged_into} is not a known function")
+        position = int(merged_into, 16)
+        end = position + whole
+        for start, size in sorted(parts):
+            if start != position or size <= 0:
+                raise ValueError(
+                    f"{path}: the pieces of {module} {merged_into} do not tile it: "
+                    f"expected one at {position:#010x}, got {start:#010x} ({size} bytes)"
+                )
+            position += size
+        if position != end or len(parts) < 2:
+            raise ValueError(
+                f"{path}: the pieces of {module} {merged_into} do not tile it: "
+                f"{len(parts)} piece(s) end at {position:#010x}, the function at {end:#010x}"
+            )
     return pieces
 
 

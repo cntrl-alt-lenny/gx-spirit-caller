@@ -110,7 +110,7 @@ class TestValidateAttemptsSynthetic(unittest.TestCase):
         shipped = _row(text_size="20", result="shipped", match_pct="100", park_class="")
         assert audit(shipped, merged).text_size_mismatches
 
-    def test_merged_piece_must_lie_inside_its_function(self) -> None:
+    def test_merged_pieces_must_tile_their_function(self) -> None:
         sizes = {("main", "0x02000010"): 24}
         header = "module\taddr\ttext_size\tmerged_into\n"
         with tempfile.TemporaryDirectory() as tmp:
@@ -118,12 +118,32 @@ class TestValidateAttemptsSynthetic(unittest.TestCase):
             assert validate_attempts._merged_pieces(root, sizes) == set()
             table = root / validate_attempts.MERGED
             table.parent.mkdir(parents=True)
-            table.write_text(header + "main\t0x02000024\t4\t0x02000010\n", encoding="utf-8")
-            assert validate_attempts._merged_pieces(root, sizes) == {("main", "0x02000024", 4)}
-            for bad in ("0x02000028\t4", "0x0200000c\t4", "0x02000010\t24"):
-                table.write_text(header + f"main\t{bad}\t0x02000010\n", encoding="utf-8")
-                with self.assertRaises(ValueError):
-                    validate_attempts._merged_pieces(root, sizes)
+
+            def pieces(*parts: tuple[int, int], into: str = "0x02000010") -> set:
+                rows = "".join(f"main\t{a:#010x}\t{n}\t{into}\n" for a, n in parts)
+                table.write_text(header + rows, encoding="utf-8")
+                return validate_attempts._merged_pieces(root, sizes)
+
+            head, tail = (0x02000010, 20), (0x02000024, 4)
+            expected = {("main", "0x02000010", 20), ("main", "0x02000024", 4)}
+            assert pieces(head, tail) == expected
+            assert pieces(tail, head) == expected
+            bad_tables = {
+                "tail missing": [head],
+                "head missing": [tail],
+                "whole function": [(0x02000010, 24)],
+                "gap": [(0x02000010, 16), tail],
+                "overlap": [head, (0x02000020, 8)],
+                "past the end": [head, (0x02000024, 8)],
+                "before the start": [(0x0200000C, 4), head, tail],
+                "extra piece inside": [head, tail, (0x02000014, 8)],
+                "empty piece": [head, (0x02000024, 0), tail],
+            }
+            for name, parts in bad_tables.items():
+                with self.subTest(name), self.assertRaises(ValueError):
+                    pieces(*parts)
+            with self.assertRaises(ValueError):
+                pieces(head, tail, into="0x02000030")
 
     def test_unit_with_several_functions_gives_each_its_own_size(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
