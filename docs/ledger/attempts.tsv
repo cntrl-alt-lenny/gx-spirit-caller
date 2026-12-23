@@ -21299,3 +21299,5 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x020212cc	main	352	default	factory	parked	99.9	structural	PROVISIONAL:structural	factory-1223-A5	
 0x020212cc	main	352	legacy	factory	parked	3.1	structural	PROVISIONAL:structural	factory-1223-A5	
 0x020212cc	main	352	legacy_sp3	factory	parked	6.4	structural	PROVISIONAL:structural	factory-1223-A5	
+0x0200bd90	main	356	default	nine modulo table lookups	shipped	100	n/a		factory-1222-R2	
+0x02054ad0	main	48	legacy_sp3	random number in a range	shipped	100	n/a		factory-1222-R2	

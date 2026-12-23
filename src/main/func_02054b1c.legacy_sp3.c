@@ -9,6 +9,6 @@
 extern int data_020ffbd4;
 extern int func_02054b44(int n);
 
-void func_02054b1c(void) {
-    data_020ffbd4 = func_02054b44(data_020ffbd4);
+int func_02054b1c(void) {
+    return data_020ffbd4 = func_02054b44(data_020ffbd4);
 }

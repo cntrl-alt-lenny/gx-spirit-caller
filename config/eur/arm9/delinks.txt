@@ -1579,7 +1579,7 @@ src/main/func_0200bd58.c:
     complete
     .text start:0x0200bd58 end:0x0200bd90
 
-src/main/func_0200bd90.s:
+src/main/func_0200bd90.c:
     complete
     .text start:0x0200bd90 end:0x0200bef4
 
@@ -9916,7 +9916,7 @@ src/main/func_02054a30.legacy_sp3.c:
     complete
     .text start:0x02054a30 end:0x02054ad0
 
-src/main/func_02054ad0.s:
+src/main/func_02054ad0.legacy_sp3.c:
     complete
     .text start:0x02054ad0 end:0x02054b00
 
