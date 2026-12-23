@@ -1,7 +1,7 @@
 #pragma thumb on
 #include "ov004_warp.h"
 /* Makes the key of the first messages. */
-int func_ov004_021e1840(WarpFirstKey *key) {
+int func_ov004_021e1840(WarpFirstKey *key, WarpSockaddr *unused) {
     WarpMac bssid;
     WarpMac own;
     char ownText[0x20];
