@@ -14,7 +14,7 @@
  *     bx  ip
  */
 
-extern void func_ov002_0226acf8(int p, int x, int q, unsigned short packed);
+extern void func_ov002_0226acf8(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
 
 asm void func_ov002_0226b00c(int p, int q, int b, int c) {
     nofralloc

@@ -13,13 +13,13 @@ extern void func_02091a8c(void *);
 typedef struct Container {
     char          _pad00[0x08];
     char          sub[0x08];   /* +0x08 sub-struct passed by &  */
-    int          *base;        /* +0x10 array base             */
+    void        **base;        /* +0x10 array base             */
     char          _pad14[0x18 - 0x14];
     int           index;       /* +0x18                        */
     int           count;       /* +0x1c                        */
 } Container;
 
-int func_02092388(Container *c, int *out, int flagarg)
+int func_02092388(Container *c, void **out, int flagarg)
 {
     int irq = OS_DisableIrq();
     if (c->count == 0) {

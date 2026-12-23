@@ -97,3 +97,55 @@ class TestRecordShipped(unittest.TestCase):
                     ("0x02000058", "8", "shipped"),
                 ],
             )
+
+    def _ship(self, c_name: str, *arguments: str) -> tuple[int, list[dict[str, str]]]:
+        """Run the command line on one shipped file; return its exit code and
+        the ledger rows."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            c_rel = f"src/main/{c_name}"
+            delinks = root / "config/eur/arm9/delinks.txt"
+            ledger = root / "docs/ledger/attempts.tsv"
+            delinks.parent.mkdir(parents=True)
+            ledger.parent.mkdir(parents=True)
+            delinks.write_text(
+                f"{c_rel}:\n"
+                "    complete\n"
+                "    .text start:0x02000020 end:0x02000038\n",
+                encoding="utf-8",
+            )
+            ledger.write_text(
+                "addr\tmodule\ttext_size\ttier\tshape\tresult\tmatch_pct\t"
+                "park_class\tpark_family\tbrief\tattempts\n",
+                encoding="utf-8",
+            )
+            with patch.object(record_shipped, "ROOT", root), patch.object(
+                record_shipped, "_is_already_applied", return_value=delinks
+            ), patch.object(park_one, "ROOT", root):
+                result = record_shipped.main([c_rel, *arguments])
+            with ledger.open(newline="", encoding="utf-8") as stream:
+                return result, list(csv.DictReader(stream, delimiter="\t"))
+
+    def test_tier_comes_from_the_file_suffix(self) -> None:
+        for c_name, tier in (
+            ("func_02000020.c", "default"),
+            ("func_02000020.legacy.c", "legacy"),
+            ("func_02000020.legacy_sp3.c", "legacy_sp3"),
+            ("func_02000020.thumb.c", "thumb"),
+        ):
+            for arguments in ((), ("--tier", tier)):
+                with self.subTest(c_name=c_name, arguments=arguments):
+                    result, rows = self._ship(c_name, *arguments)
+                    self.assertEqual(result, 0)
+                    self.assertEqual([row["tier"] for row in rows], [tier])
+
+    def test_contradicting_tier_is_refused(self) -> None:
+        for c_name, tier in (
+            ("func_02000020.legacy.c", "default"),
+            ("func_02000020.legacy_sp3.c", "legacy"),
+            ("func_02000020.c", "legacy_sp3"),
+        ):
+            with self.subTest(c_name=c_name, tier=tier):
+                result, rows = self._ship(c_name, "--tier", tier)
+                self.assertEqual(result, 1)
+                self.assertEqual(rows, [])

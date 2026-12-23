@@ -5,8 +5,7 @@ extern char data_ov002_022cf1a2[];
 extern char data_ov002_022d016c[];
 extern int func_ov002_021b9ecc(int, int);
 extern int func_ov002_021b3ecc(int, int, int);
-/* Original caller supplies only r0 and r1 to this four-argument thunk. */
-extern int func_ov002_021bbc58();
+extern int func_ov002_021bbc58(int player, int attr);
 extern int func_ov002_021bd5f4(int, int);
 extern int func_0202f050(int);
 u32 func_ov002_021c4158(Ov002CardStats *ctx, int player, int slot, int other, int target) {

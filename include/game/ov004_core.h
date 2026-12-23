@@ -7,7 +7,8 @@
 /* Overlay 004 screen state. The first 0x30 bytes are the task node that
  * func_02031d0c releases. A handler runs its entry code once when `entered` is
  * set, and moves on by writing the next state, setting `entered` and clearing
- * `step`. */
+ * `step`. Partial: the object goes on past 0x264, to 0x448 at least (the five
+ * widgets func_ov004_021d4e0c keeps from 0x27c). */
 typedef struct {
     char node[0x30];
     int state;          /* 0x30 */

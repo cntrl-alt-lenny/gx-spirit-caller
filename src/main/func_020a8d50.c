@@ -5,7 +5,7 @@
 #define ARG(type) (ap += sizeof(type), *(type *)(ap - sizeof(type)))
 typedef unsigned char u8;
 typedef struct { u8 pad, sign, precision, alternate, length, conversion; int width, limit; } Format;
-extern const unsigned short data_02102a98[]; /* L"" */
+extern unsigned short data_02102a98[];       /* L"" */
 extern char data_02102a9c[];                 /* "" */
 extern char *Strchr(char *, int);
 extern int func_020aaddc(const char *);
@@ -53,7 +53,7 @@ int func_020a8d50(int (*write)(void *, const char *, int), void *context, char *
             else { value = ARG(int); }
             if (f.length == 2) value = (short)value;
             if (f.length == 1) value = (signed char)value;
-            if (f.length == 4 || f.length == 6) { text = func_020a7d0c(wide, buffer + 512, f); if (text) { size = buffer + 511 - text; } else goto conversion_error; }
+            if (f.length == 4 || f.length == 6) { text = func_020a7d0c(wide, buffer + 512, f); if (text) { /* formatted */ } else goto conversion_error; }
             else { text = func_020a7ac0(value, buffer + 512, f); if (!text) goto conversion_error; }
             size = buffer + 511 - text;
             break;
@@ -66,7 +66,7 @@ int func_020a8d50(int (*write)(void *, const char *, int), void *context, char *
             else { value = ARG(unsigned int); }
             if (f.length == 2) value = (unsigned short)value;
             if (f.length == 1) value = (unsigned char)value;
-            if (f.length == 4 || f.length == 6) { text = func_020a7d0c(wide, buffer + 512, f); if (text) { size = buffer + 511 - text; } else goto conversion_error; }
+            if (f.length == 4 || f.length == 6) { text = func_020a7d0c(wide, buffer + 512, f); if (text) { /* formatted */ } else goto conversion_error; }
             else { text = func_020a7ac0(value, buffer + 512, f); if (!text) goto conversion_error; }
             size = buffer + 511 - text;
             break;

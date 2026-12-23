@@ -11,7 +11,7 @@ struct F021f5180_Self {
     struct F021f5180_F2 f2;
 };
 
-extern int func_ov002_0226aff0(unsigned int bit, unsigned int mask, unsigned int one);
+extern void func_ov002_0226aff0(int arg0, unsigned short arg1, int arg2);
 
 int func_ov002_021f5180(struct F021f5180_Self *self) {
     if (self->f2.tag6 != 0x23) {

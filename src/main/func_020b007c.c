@@ -1,4 +1,4 @@
-extern double func_020b1e88(double, double);
+extern double _dmul(double, double);
 double func_020b007c(double x, int *eptr)
 {
     int hx, ix, lx;
@@ -9,7 +9,7 @@ double func_020b007c(double x, int *eptr)
     if (ix >= 0x7ff00000 || ((ix | lx) == 0))
         return x;
     if (ix < 0x100000) {
-        x = func_020b1e88(x, 18014398509481984.0);
+        x = _dmul(x, 18014398509481984.0);
         *eptr = -54;
         hx = ((int *)&x)[1];
     ix = hx & 0x7fffffff;

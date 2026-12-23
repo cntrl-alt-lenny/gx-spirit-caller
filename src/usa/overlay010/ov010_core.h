@@ -25,18 +25,18 @@ extern char data_ov010_021b98f0[];   /* config record                       */
 extern char data_ov010_021b98a8[];   /* config record                       */
 
 /* --- shared sinks (extern from existing decls) ----------------------------
- *   func_020b3870(a, b)                 signed divmod helper (see DIVMOD below)
+ *   func_020b377c(a, b)                 signed divmod helper (see DIVMOD below)
  *   func_ov005_021ac9c8 / 021ab108      ov005 metric accessors
  *   func_ov005_021ab318/3a0/3b4(h, x)   ov005 handle ops
  *
- * DIVMOD — func_020b3870 is the runtime signed divmod (q in r0, rem in r1).
+ * DIVMOD — func_020b377c is the runtime signed divmod (q in r0, rem in r1).
  *   *** Do NOT use the C `/` or `%` operators *** — mwcc emits `bl _s32_div_f`,
  *   which is UNDEFINED in this link (mwldarm: Undefined "_s32_div_f"). It passes
  *   dcheck (the bl target is masked) but FAILS `ninja sha1` at link. Always call
  *   the helper explicitly:
- *     QUOTIENT:  extern int       func_020b3870(int a, int b);  ->  r0
- *     REMAINDER: extern long long func_020b3870(int a, int b);
- *                rem = (int)(func_020b3870(a, b) >> 32);          ->  r1 (high word)
+ *     QUOTIENT:  extern int       func_020b377c(int a, int b);  ->  r0
+ *     REMAINDER: extern long long func_020b377c(int a, int b);
+ *                rem = (int)(func_020b377c(a, b) >> 32);          ->  r1 (high word)
  *   (s64 `>>32` reproduces the orig's direct-r1 use, no extra mov — 403c/6814.)
  */
 
@@ -45,7 +45,7 @@ extern char data_ov010_021b98a8[];   /* config record                       */
  * table in docs/research/brief-322-ov010-clean-c-wave1.md.
  *
  * Families:
- *  - struct-compute scroll math (divmod quotient, explicit func_020b3870):
+ *  - struct-compute scroll math (divmod quotient, explicit func_020b377c):
  *    021b36e4, 021b39c0, 021b23f4 (clamp+lerp), 021b238c (dirty-bit lerp).
  *  - row-round height (divmod REMAINDER, s64 >>32): 021b403c (mgr-B, *4),
  *    021b6814 (mgr-A, *2) — n += r - n%r rounds up to a whole row.
@@ -57,7 +57,7 @@ extern char data_ov010_021b98a8[];   /* config record                       */
  *    (table-bind), 021b2df8 (task-init), 021b3664 (sprite-cell init).
  *
  * RECIPES banked (wave 1):
- *  1. DIVMOD via explicit func_020b3870 (see header block above) — the wave's
+ *  1. DIVMOD via explicit func_020b377c (see header block above) — the wave's
  *     single biggest gotcha; the `/`,`%` operators link-fail.
  *  2. LOOP: a `while (h != stop) { h = next(...); ... }` reproduces orig's
  *     guard+do-while. An out-param the callee fills 12 bytes wide must be a

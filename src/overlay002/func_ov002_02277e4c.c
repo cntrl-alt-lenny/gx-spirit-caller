@@ -17,8 +17,7 @@ extern int func_ov002_021baca8(int,int,int);
 extern int func_ov002_021bad58(int,int);
 extern int func_ov002_021bae7c(int,int,int);
 extern int func_ov002_021bb068(int);
-/* This caller supplies r0-r1 only, while the C thunk has four parameters. */
-extern int func_ov002_021c84e0();
+extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021c93cc(int,int,int);
 extern void func_ov002_021d479c(u16,u16,u16,u16);
 extern int func_ov002_021de480(int,int,int,int);

@@ -5,8 +5,10 @@
  *     bx  ip
  */
 
-extern int func_ov002_02257888(int a, int b, int c, int d);
+typedef int (*Callback02257888)(void *self, int player, int idx);
 
-int func_ov002_02257878(int a, int b, int _unused2, int d) {
-    return func_ov002_02257888(a, b, ~0x0, d);
+extern int func_ov002_02257888(void *self, Callback02257888 fn, int target);
+
+int func_ov002_02257878(void *self, Callback02257888 fn) {
+    return func_ov002_02257888(self, fn, -1);
 }

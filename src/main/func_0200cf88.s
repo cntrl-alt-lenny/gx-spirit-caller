@@ -10,14 +10,14 @@
         .extern func_0200cf64
         .extern func_0208e420
         .extern func_020928e8
-        .extern func_020b2754
+        .extern _fadd
         .extern func_020b2c68
-        .extern func_020b2d2c
-        .extern func_020b3168
-        .extern func_020b319c
-        .extern func_020b31e4
-        .extern func_020b33d0
-        .extern func_020b3870
+        .extern _fdiv
+        .extern _ffix
+        .extern _fflt
+        .extern _fmul
+        .extern _fsub
+        .extern _s32_div_f
         .global func_0200cf88
         .arm
 func_0200cf88:
@@ -178,7 +178,7 @@ func_0200cf88:
     ldrh r1, [r7, #0x2]
     mov r0, r0, lsl #0xc
     mov r0, r0, asr #0x16
-    bl func_020b3870
+    bl _s32_div_f
     ldr r1, [r8]
     and r0, r0, r4, lsr #0x16
     and r1, r1, r4
@@ -375,17 +375,17 @@ func_0200cf88:
     mov r0, r9
     ldr r1, [r4, r8, lsl #0x2]
     bls .L_560
-    bl func_020b31e4
+    bl _fmul
     mov r1, r0
     mov r0, #0x3f000000
-    bl func_020b2754
+    bl _fadd
     b .L_56c
 .L_560:
-    bl func_020b31e4
+    bl _fmul
     mov r1, #0x3f000000
-    bl func_020b33d0
+    bl _fsub
 .L_56c:
-    bl func_020b3168
+    bl _ffix
     add r1, sp, #0x94
     str r0, [r1, r8, lsl #0x2]
     add r8, r8, #0x1
@@ -402,13 +402,13 @@ func_0200cf88:
     add r4, r0, r1, lsl #0x5
 .L_5a8:
     ldr r0, [sp, #0xa4]
-    bl func_020b319c
+    bl _fflt
     ldr r1, _LIT7
-    bl func_020b2d2c
+    bl _fdiv
     mov r1, r0
     mov r0, #0x41000000
-    bl func_020b31e4
-    bl func_020b3168
+    bl _fmul
+    bl _ffix
     mov r0, r0, lsl #0x10
     mov r0, r0, lsr #0x10
     mov r0, r0, asr #0x4
@@ -487,7 +487,7 @@ func_0200cf88:
     ldr r1, [sp, #0x10]
     rsb r0, r0, #0x0
     mul r0, r8, r0
-    bl func_020b3870
+    bl _s32_div_f
     str r0, [sp, #0x68]
     mov r0, #0x0
     str r0, [sp, #0x6c]
@@ -497,7 +497,7 @@ func_0200cf88:
     mov r2, r0
     ldr r0, [sp, #0x10]
     mul r0, r2, r0
-    bl func_020b3870
+    bl _s32_div_f
     ldr r9, [sp, #0x94]
     ldr r2, [sp, #0x4]
     ldr r1, [sp, #0x8]

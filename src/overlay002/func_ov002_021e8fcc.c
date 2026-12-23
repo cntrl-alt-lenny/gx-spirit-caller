@@ -4,8 +4,7 @@ typedef struct { unsigned short id; unsigned short side:1; unsigned short field:
 extern char data_ov002_022cf16c[], data_ov002_022cf1a4[], data_ov002_022cf1ac[];
 extern int func_ov002_021c1ef0(Card *, int, int);
 extern int func_ov002_021c1e44(Card *, int, int);
-/* Original caller supplies only two arguments to the four-parameter thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern int func_ov002_021c84a8(int, int);
 extern int func_ov002_021b39c4(int, int, int);
 extern int func_ov002_021b9ecc(int, int);

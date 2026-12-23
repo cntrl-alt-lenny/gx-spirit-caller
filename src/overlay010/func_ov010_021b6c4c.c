@@ -18,8 +18,6 @@ extern int func_ov010_021b238c(void *arg0);
 extern void func_ov010_021b23f4(void *arg0,int arg1);
 /* This caller also passes the list pointer in r0. */
 extern int func_ov005_021ac9c8(void *obj);
-/* Signed division returns quotient in r0 and remainder in r1. */
-extern long long func_020b3870(int a,int b);
 extern void func_ov005_021abc68(void *obj,int a,int b);
 extern void func_ov005_021abe5c(void *p);
 extern void func_ov005_021ac91c(Map *o);
@@ -43,7 +41,7 @@ int func_ov010_021b6c4c(struct Entry **out) {
     else if (*(int *)((char *)p->list + 0x54) == 0) {
         count = func_ov005_021ac9c8(p->list);
         if (count > 0) {
-            int rem = (int)(func_020b3870(position,count) >> 32);
+            int rem = position % count;
             if (rem >= (count >> 1)) {
                 position += count;
                 p->dirty = 1;

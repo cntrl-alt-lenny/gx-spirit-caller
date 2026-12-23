@@ -7,9 +7,7 @@ extern struct Player data_ov002_022cf16c[];
 extern struct Count data_ov002_022cf178[];
 extern char data_ov002_022d016c[];
 extern unsigned int func_0202b8a8(int id);
-/* No parameter list: this caller passes the int id without narrowing it to the
- * definition's unsigned short. */
-extern unsigned short func_0202b9b0();
+extern int func_0202b9b0(int id);
 extern int func_0203058c(int a);
 extern unsigned int func_ov002_021b00d0(unsigned int x);
 extern int func_ov002_021c2f24(int player, int id);

@@ -1,12 +1,11 @@
-/* func_0205da2c: thin wrapper — dereference arg, pass to func_020b3870,
- * return its high 32 bits (`mov r0, r1` post-call). func_020b3870
- * returns s64 (low in r0, high in r1); this function extracts the
- * high half and returns it as int.
+/* func_0205da2c: hash of an int key for a table of `size` buckets, the
+ * remainder that the compiler's _s32_div_f returns in r1. `size` arrives
+ * in r1 and goes straight to the divide.
  *
  *     stmdb sp!, {lr}
  *     sub   sp, sp, #0x4
  *     ldr   r0, [r0, #0x0]
- *     bl    func_020b3870
+ *     bl    _s32_div_f
  *     mov   r0, r1
  *     add   sp, sp, #0x4
  *     ldmfd sp!, {pc}
@@ -33,10 +32,6 @@
  * manually closed via routing.
  */
 
-typedef long long s64;
-
-extern s64 func_020b3870(int x);
-
-int func_0205da2c(int *p) {
-    return (int)(func_020b3870(*p) >> 32);
+int func_0205da2c(int *key, int size) {
+    return *key % size;
 }

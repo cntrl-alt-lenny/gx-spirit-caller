@@ -92,6 +92,59 @@ class TestValidateAttemptsSynthetic(unittest.TestCase):
         wrong_size = _audit(_row(text_size="28"))
         assert wrong_size.text_size_mismatches
 
+    def test_parked_rows_keep_the_size_of_a_listed_merged_piece(self) -> None:
+        sizes = {("main", "0x02000010"): 24}
+
+        def audit(row: dict, merged: set) -> validate_attempts.Audit:
+            return validate_attempts.audit_rows(
+                [row], modules={"main"}, sizes=sizes, merged=merged
+            )
+
+        head = _row(text_size="20")
+        tail = _row(addr="0x02000024", text_size="4")
+        merged = {("main", "0x02000010", 20), ("main", "0x02000024", 4)}
+        for row in (head, tail):
+            assert audit(row, set()).text_size_mismatches
+            assert not audit(row, merged).text_size_mismatches
+        assert audit(_row(text_size="16"), merged).text_size_mismatches
+        shipped = _row(text_size="20", result="shipped", match_pct="100", park_class="")
+        assert audit(shipped, merged).text_size_mismatches
+
+    def test_merged_pieces_must_tile_their_function(self) -> None:
+        sizes = {("main", "0x02000010"): 24}
+        header = "module\taddr\ttext_size\tmerged_into\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            assert validate_attempts._merged_pieces(root, sizes) == set()
+            table = root / validate_attempts.MERGED
+            table.parent.mkdir(parents=True)
+
+            def pieces(*parts: tuple[int, int], into: str = "0x02000010") -> set:
+                rows = "".join(f"main\t{a:#010x}\t{n}\t{into}\n" for a, n in parts)
+                table.write_text(header + rows, encoding="utf-8")
+                return validate_attempts._merged_pieces(root, sizes)
+
+            head, tail = (0x02000010, 20), (0x02000024, 4)
+            expected = {("main", "0x02000010", 20), ("main", "0x02000024", 4)}
+            assert pieces(head, tail) == expected
+            assert pieces(tail, head) == expected
+            bad_tables = {
+                "tail missing": [head],
+                "head missing": [tail],
+                "whole function": [(0x02000010, 24)],
+                "gap": [(0x02000010, 16), tail],
+                "overlap": [head, (0x02000020, 8)],
+                "past the end": [head, (0x02000024, 8)],
+                "before the start": [(0x0200000C, 4), head, tail],
+                "extra piece inside": [head, tail, (0x02000014, 8)],
+                "empty piece": [head, (0x02000024, 0), tail],
+            }
+            for name, parts in bad_tables.items():
+                with self.subTest(name), self.assertRaises(ValueError):
+                    pieces(*parts)
+            with self.assertRaises(ValueError):
+                pieces(head, tail, into="0x02000030")
+
     def test_unit_with_several_functions_gives_each_its_own_size(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             arm9 = Path(tmp) / "config/eur/arm9"
@@ -117,6 +170,23 @@ class TestValidateAttemptsSynthetic(unittest.TestCase):
             ("main", "0x02000028"): 0x28,
             ("main", "0x02000050"): 0x10,
         }
+
+    def test_cpp_unit_counts_like_a_c_unit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            arm9 = Path(tmp) / "config/eur/arm9"
+            arm9.mkdir(parents=True)
+            (arm9 / "delinks.txt").write_text(
+                "    .text start:0x02000000 end:0x02000100 kind:code align:32\n\n"
+                "src/main/func_02000010.cpp:\n    complete\n"
+                "    .text start:0x02000010 end:0x02000050\n",
+                encoding="utf-8",
+            )
+            (arm9 / "symbols.txt").write_text(
+                "func_02000010 kind:function(arm,size=0x40) addr:0x02000010\n",
+                encoding="utf-8",
+            )
+            _modules, sizes = validate_attempts._ground_truth(Path(tmp))
+        assert sizes == {("main", "0x02000010"): 0x40}
 
     def test_attempts_accepts_blank_or_integer_and_rejects_other_values(self) -> None:
         assert not _audit(_row(attempts="")).schema_errors

@@ -410,8 +410,7 @@ eur	src/main/func_02080280.s	missing-reloc	.text+0x304 original PC24 .text-0x8 b
 eur	src/main/func_02090330.s	wrong-target	.text+0x68 original ABS32 data_020c319a+0x0 built ABS32 data_020c3198+0x2
 eur	src/main/func_02090330.s	wrong-target	.text+0x6c original ABS32 data_020c319c+0x0 built ABS32 data_020c3198+0x4
 eur	src/main/func_0209085c.s	missing-reloc	.text+0x8 original ABS32 func_020909b0+0x0 built none
-eur	src/main/func_020ab130.s	wrong-target	.text+0xfe0 original ABS32 data_020c3881+0x0 built ABS32 data_020c387c+0x5
-eur	src/main/func_020b3814.s	missing-reloc	.text+0x24 original PC24 .L_020b3a84-0x8 built none
+eur	src/main/_ull_mod.s	missing-reloc	.text+0x24 original PC24 .L_020b3a84-0x8 built none
 eur	src/overlay000/data_ov000_021b562c.c	missing-reloc	.rodata+0x0 original ABS32 data_ov000_021b6460+0x0 built none
 eur	src/overlay000/data_ov000_021b562c.c	missing-reloc	.rodata+0x4 original ABS32 data_ov000_021b6478+0x0 built none
 eur	src/overlay000/data_ov000_021b562c.c	missing-reloc	.rodata+0x8 original ABS32 data_ov000_021b6490+0x0 built none
@@ -4879,8 +4878,6 @@ eur	src/overlay002/func_ov002_021d479c.c	wrong-target	.text+0x88 original ABS32 
 eur	src/overlay002/func_ov002_021d479c.c	wrong-target	.text+0x8c original ABS32 data_ov002_022ce95a+0x0 built ABS32 data_ov002_022ce950+0xa
 eur	src/overlay002/func_ov002_021d479c.c	wrong-target	.text+0x90 original ABS32 data_ov002_022ce95c+0x0 built ABS32 data_ov002_022ce950+0xc
 eur	src/overlay002/func_ov002_021d479c.c	wrong-target	.text+0x94 original ABS32 data_ov002_022ce95e+0x0 built ABS32 data_ov002_022ce950+0xe
-eur	src/overlay002/func_ov002_022476e8.c	missing-reloc	.text+0xb4 original ABS32 data_ov002_022cacc0+0x0 built none
-eur	src/overlay002/func_ov002_02247ad8.c	missing-reloc	.text+0x90 original ABS32 data_ov002_022cacc0+0x0 built none
 eur	src/overlay002/func_ov002_02264b84.s	wrong-target	.text+0x15c original ABS32 data_ov002_022c836c+0x0 built ABS32 data_ov002_022c8368+0x4
 eur	src/overlay002/func_ov002_02296b28.c	missing-reloc	.text+0x54 original ABS32 func_0202f430+0x0 built none
 eur	src/overlay004/data/data_ov004_021ded69.c	missing-reloc	.rodata+0x105b original ABS32 data_ov004_0220a36c+0x0 built none

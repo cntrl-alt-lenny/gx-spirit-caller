@@ -16,7 +16,7 @@ struct F0220829c_Self {
     struct F0220829c_F2 f2;
 };
 
-extern int func_ov002_021bbd04(unsigned int bit0, unsigned int k);
+extern int func_ov002_021bbd04(int player, int attr);
 
 int func_ov002_0220829c(struct F0220829c_Self *self) {
     return func_ov002_021bbd04(self->f2.bit0, 1) > 0;

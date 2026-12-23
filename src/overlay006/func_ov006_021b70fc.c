@@ -1,5 +1,5 @@
 extern unsigned int func_0200974c(void);
-extern unsigned short func_0202b9b0(unsigned short key);
+extern int func_0202b9b0(int id);
 extern int func_ov006_021b7010(char *base, int kind, int target, int *out);
 typedef struct {
     unsigned short id;

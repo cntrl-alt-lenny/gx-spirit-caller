@@ -14,7 +14,7 @@ struct Self0220bd20 {
     u16 pad2 : 4;
 };
 
-extern int func_ov002_021bb90c(int flag0, int callArg);
+extern int func_ov002_021bb90c(int player, int id);
 
 int func_ov002_0220bd20(struct Self0220bd20 *self, int callArg)
 {

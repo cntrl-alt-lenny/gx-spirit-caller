@@ -10,7 +10,7 @@ typedef struct {
 } halfword_bit2_t;
 
 extern int func_ov002_021bcd80(int inverted, int minus_one);
-extern void func_ov002_0226aff0(int inverted, int ffff, int one);
+extern void func_ov002_0226aff0(int arg0, unsigned short arg1, int arg2);
 
 int func_ov002_02217450(void *a) {
     halfword_bit2_t *h4 = (halfword_bit2_t *)((char *)a + 4);

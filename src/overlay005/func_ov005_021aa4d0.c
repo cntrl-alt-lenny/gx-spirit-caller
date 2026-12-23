@@ -2,7 +2,6 @@ extern void func_02006110(int *, int *);
 extern unsigned int func_02006164(void);
 extern unsigned int func_0200617c(void);
 extern unsigned int func_02006194(void);
-extern int func_020b3870(int, int);
 typedef struct { short left, top, right, bottom; } Rect;
 typedef struct {
     int mode, value, max, page, offset;
@@ -13,19 +12,19 @@ typedef struct {
 static inline int position(State *p, int value) {
     if(p->mode==0) {
         short a=p->thumb.top, b=p->end.top;
-        return a+func_020b3870((b-a)*value,p->max);
+        return a+(b-a)*value / p->max;
     } else {
         short a=p->thumb.left, b=p->end.left;
-        return a+func_020b3870((b-a)*value,p->max);
+        return a+(b-a)*value / p->max;
     }
 }
 static inline int current(State *p,int mode) {
     if(mode==0) {
         short a=p->thumb.top, b=p->end.top;
-        return a+func_020b3870((b-a)*p->value,p->max);
+        return a+(b-a)*p->value / p->max;
     } else {
         short a=p->thumb.left, b=p->end.left;
-        return a+func_020b3870((b-a)*p->value,p->max);
+        return a+(b-a)*p->value / p->max;
     }
 }
 static inline void tick(State *p) {
@@ -54,16 +53,16 @@ int func_ov005_021aa4d0(void *state) {
             int bound;
             if(mode==0) {
                 topY=p->thumb.top;
-                bound=topY+func_020b3870((p->end.top-topY)*p->value,p->max);
-            } else bound=left+func_020b3870((p->end.left-left)*p->value,p->max);
+                bound=topY+(p->end.top-topY)*p->value / p->max;
+            } else bound=left+(p->end.left-left)*p->value / p->max;
             if(y>=bound) lowerY=1;
         }
         if(lowerY) {
             int bound;
             if(mode==0) {
                 int top=p->thumb.top;
-                bound=top+func_020b3870((p->end.top-top)*p->value,p->max);
-            } else bound=left+func_020b3870((p->end.left-left)*p->value,p->max);
+                bound=top+(p->end.top-top)*p->value / p->max;
+            } else bound=left+(p->end.left-left)*p->value / p->max;
             if(y<=p->thumb.bottom+bound-p->thumb.top) hit=1;
         }
     } else {
@@ -74,19 +73,19 @@ int func_ov005_021aa4d0(void *state) {
         if(y>=top && y<=p->thumb.bottom) cross=1;
         if(cross) {
             int bound;
-            if(mode==0) bound=top+func_020b3870((p->end.top-top)*p->value,p->max);
+            if(mode==0) bound=top+(p->end.top-top)*p->value / p->max;
             else {
                 leftX=p->thumb.left;
-                bound=leftX+func_020b3870((p->end.left-leftX)*p->value,p->max);
+                bound=leftX+(p->end.left-leftX)*p->value / p->max;
             }
             if(x>=bound) lowerX=1;
         }
         if(lowerX) {
             int bound;
-            if(mode==0) bound=top+func_020b3870((p->end.top-top)*p->value,p->max);
+            if(mode==0) bound=top+(p->end.top-top)*p->value / p->max;
             else {
                 int left=p->thumb.left;
-                bound=left+func_020b3870((p->end.left-left)*p->value,p->max);
+                bound=left+(p->end.left-left)*p->value / p->max;
             }
             if(x<=p->thumb.right+bound-p->thumb.left) hit=1;
         }
@@ -118,26 +117,26 @@ int func_ov005_021aa4d0(void *state) {
             delta=mode==0 ? y-p->y : x-p->x;
             span=mode==0 ? p->end.top-p->thumb.top : p->end.left-p->thumb.left;
             max = mode==0 ?
-                (start=p->thumb.top, max=p->max, base=start+func_020b3870((p->end.top-start)*p->saved_value,max), max) :
-                (start=p->thumb.left, max=p->max, base=start+func_020b3870((p->end.left-start)*p->saved_value,max), max);
+                (start=p->thumb.top, max=p->max, base=start+(p->end.top-start)*p->saved_value / max, max) :
+                (start=p->thumb.left, max=p->max, base=start+(p->end.left-start)*p->saved_value / max, max);
             if(base+delta < (mode==0 ? p->thumb.top:p->thumb.left))
                 delta=(mode==0 ? p->thumb.top:p->thumb.left)-base;
             {
                 int limit;
                 if(mode==0) {
                     short a=p->thumb.top,b=p->end.top;
-                    limit=a+func_020b3870((b-a)*max,max);
+                    limit=a+(b-a)*max / max;
                 } else {
                     short a=p->thumb.left,b=p->end.left;
-                    limit=a+func_020b3870((b-a)*max,max);
+                    limit=a+(b-a)*max / max;
                 }
                 if(base+delta>limit) {
                     if(mode==0) {
                         short a=p->thumb.top,b=p->end.top;
-                        limit=a+func_020b3870((b-a)*max,max);
+                        limit=a+(b-a)*max / max;
                     } else {
                         short a=p->thumb.left,b=p->end.left;
-                        limit=a+func_020b3870((b-a)*max,max);
+                        limit=a+(b-a)*max / max;
                     }
                     delta=limit-base;
                 }
@@ -146,10 +145,10 @@ int func_ov005_021aa4d0(void *state) {
                 int step,v,origin,moved;
                 if(mode==0) {
                     short a=p->thumb.top,b=p->end.top;
-                    step=a+func_020b3870(b-a,max);
+                    step=a+(b-a) / max;
                 } else {
                     short a=p->thumb.left,b=p->end.left;
-                    step=a+func_020b3870(b-a,max);
+                    step=a+(b-a) / max;
                 }
                 moved = base + delta;
                 if(mode==0) origin=p->thumb.top;
@@ -157,7 +156,7 @@ int func_ov005_021aa4d0(void *state) {
                 step -= origin;
                 if(mode==0) origin=p->thumb.top;
                 else origin=p->thumb.left;
-                v=func_020b3870((moved+step/2-origin)*max,span);
+                v=(moved+step/2-origin)*max / span;
                 if(v != p->last_value) {
                     p->last_value=v; p->value=v;
                     p->offset=p->saved_offset-(v-p->saved_value);
@@ -186,11 +185,11 @@ int func_ov005_021aa4d0(void *state) {
                     if(p->mode==0) {
                         int a=p->thumb.top,b=p->end.top;
                         old=p->value;
-                        pos=a+func_020b3870((b-a)*old,p->max);
+                        pos=a+(b-a)*old / p->max;
                     } else {
                         int a=p->thumb.left,b=p->end.left;
                         old=p->value;
-                        pos=a+func_020b3870((b-a)*old,p->max);
+                        pos=a+(b-a)*old / p->max;
                     }
                     hit=my<pos;
                 } else {
@@ -198,11 +197,11 @@ int func_ov005_021aa4d0(void *state) {
                     if(p->mode==0) {
                         int a=p->thumb.top,b=p->end.top;
                         old=p->value;
-                        pos=a+func_020b3870((b-a)*old,p->max);
+                        pos=a+(b-a)*old / p->max;
                     } else {
                         int a=p->thumb.left,b=p->end.left;
                         old=p->value;
-                        pos=a+func_020b3870((b-a)*old,p->max);
+                        pos=a+(b-a)*old / p->max;
                     }
                     hit=mx<pos;
                 }
@@ -226,11 +225,11 @@ int func_ov005_021aa4d0(void *state) {
                     if(p->mode==0) {
                         int a=p->thumb.top,b=p->end.top;
                         old=p->value; max=p->max;
-                        pos=a+func_020b3870((b-a)*old,max);
+                        pos=a+(b-a)*old / max;
                     } else {
                         int a=p->thumb.left,b=p->end.left;
                         old=p->value; max=p->max;
-                        pos=a+func_020b3870((b-a)*old,max);
+                        pos=a+(b-a)*old / max;
                     }
                     hit=my>p->thumb.bottom+pos-p->thumb.top;
                 } else {
@@ -238,11 +237,11 @@ int func_ov005_021aa4d0(void *state) {
                     if(p->mode==0) {
                         int a=p->thumb.top,b=p->end.top;
                         old=p->value; max=p->max;
-                        pos=a+func_020b3870((b-a)*old,max);
+                        pos=a+(b-a)*old / max;
                     } else {
                         int a=p->thumb.left,b=p->end.left;
                         old=p->value; max=p->max;
-                        pos=a+func_020b3870((b-a)*old,max);
+                        pos=a+(b-a)*old / max;
                     }
                     hit=mx>p->thumb.right+pos-p->thumb.left;
                 }

@@ -7,8 +7,7 @@ extern char data_ov002_022ce288[];
 extern int func_ov002_021b9ecc(int, int);
 extern int func_ov002_021bae7c(int, int, int);
 extern int func_ov002_021bb068(int);
-/* The C thunk has four formal parameters, but this original caller supplies only r0-r1. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_021c1ef0(Card *card, int side, int slot) {
     int off = (side & 1) * 0x868;
     int pos = slot * 0x14;

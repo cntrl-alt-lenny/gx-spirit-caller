@@ -8,7 +8,6 @@ typedef struct {
 
 extern void *func_020498f0(void);
 extern int OS_SNPrintf(char *, int, const char *, ...);
-/* key, value and out are strings; the callees' own files type them as int. */
 extern void func_02045c7c(const char *key, const char *value, char *out, int sep);
 extern int func_02045c34(const char *key, const char *value, char *out, int sep);
 extern int func_02049038(int id, char *a, char *b);

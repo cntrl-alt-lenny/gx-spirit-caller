@@ -7,7 +7,7 @@ typedef struct {
 extern int func_0206eb08(void);
 extern void func_0203eca4(void *self);
 extern unsigned long long func_020930b0(void);
-extern unsigned long long func_020b3808(unsigned long long value, unsigned int k, int flag);
+extern unsigned long long _ll_udiv(unsigned long long value, unsigned int k, int flag);
 
 int func_0203efa0(char *self) {
     if (func_0206eb08()) {
@@ -15,7 +15,7 @@ int func_0203efa0(char *self) {
         return (((bf_d0c_t *)(self + 0xd0c))->field == 1) ? 0xf : 0xd;
     } else {
         unsigned long long diff = func_020930b0() - *(unsigned long long *)(self + 0xcb0);
-        unsigned long long r = func_020b3808(diff << 6, 0x01ff6210, 0);
+        unsigned long long r = _ll_udiv(diff << 6, 0x01ff6210, 0);
         if (r < 10) {
             return 0xc;
         }
