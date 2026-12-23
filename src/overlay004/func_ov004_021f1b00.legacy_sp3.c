@@ -1,0 +1,13 @@
+extern int func_ov004_021fed24(int which);
+extern int func_ov004_021fec44(int a, int b, int c, int d);
+extern void func_ov004_021e7958(void (*callback)(void));
+extern void func_ov004_021f17ec(void);
+
+void func_ov004_021f1b00(void) {
+    if (func_ov004_021fed24(1) != 0) {
+        return;
+    }
+    func_ov004_021fec44(3, 1, 1, 8);
+    func_ov004_021fec44(3, 0, 0x1d, 8);
+    func_ov004_021e7958(func_ov004_021f17ec);
+}
