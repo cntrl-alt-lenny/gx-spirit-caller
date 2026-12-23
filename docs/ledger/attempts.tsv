@@ -21544,3 +21544,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021ee414	ov004	272	default	factory	parked	7.3	unknown	UNCLASSIFIED:unknown	factory-1223-B3	
 0x021ee414	ov004	272	legacy	factory	parked	40.6	unknown	UNCLASSIFIED:unknown	factory-1223-B3	
 0x021fb790	ov004	284	legacy_sp3	factory	shipped	100	n/a		factory-1223-B3	
+0x021f4c5c	ov004	280	legacy_sp3	factory	shipped	100	n/a		factory-1223-B3	
