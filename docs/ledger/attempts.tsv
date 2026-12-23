@@ -22326,3 +22326,36 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021ca15c	ov013	312	default	factory	shipped	100	n/a		factory-1223-T2	
 0x02006524	main	132	default	factory	shipped	100	n/a		factory-1223-T2	
 0x021b4c14	ov016	1160	sp1p2	factory	shipped	100	n/a		factory-1223-T2	
+0x021df450	ov004	42	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021df47c	ov004	22	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021df494	ov004	26	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021df4b0	ov004	46	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021df4e0	ov004	48	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021df510	ov004	2140	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021dfd6c	ov004	92	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021dfdc8	ov004	128	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021dfe48	ov004	44	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021dfe74	ov004	1064	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e029c	ov004	1056	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e06bc	ov004	452	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e0880	ov004	744	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e0b68	ov004	74	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e0bb4	ov004	500	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e0da8	ov004	524	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1840	ov004	284	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e195c	ov004	16	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e196c	ov004	164	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1a10	ov004	94	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1a70	ov004	224	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1b50	ov004	44	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1b7c	ov004	104	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1be4	ov004	196	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1ca8	ov004	56	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1ce0	ov004	84	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1d34	ov004	112	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1da4	ov004	12	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1db0	ov004	68	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e1df4	ov004	30	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e2100	ov004	468	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e2674	ov004	48	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
+0x021e26a4	ov004	56	thumb	WARPSTAR client, new C file	shipped	100	n/a		factory-1223-HTH	
