@@ -26,6 +26,8 @@ typedef struct {
 
 /* One object, but the original only matches when it is declared as an array. */
 extern View data_ov011_021d4000[];
+/* Inside the object above: the original loads both addresses, so each part has
+ * its own type here. */
 extern Needle data_ov011_021d403c;
 extern const short data_020bef80[];     /* sine and cosine pairs */
 

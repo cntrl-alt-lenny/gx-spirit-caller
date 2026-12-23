@@ -1,6 +1,6 @@
 typedef struct { int x, y; } Pair;
 typedef struct { int f0, mode; char pad8[0x28]; int row; } Menu;
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 void func_ov002_022a2a40(Pair *out, Menu *s, int i)
 {
     Pair p;
@@ -13,7 +13,7 @@ void func_ov002_022a2a40(Pair *out, Menu *s, int i)
     case 9:
     default:
         if (s->mode < 0) {
-            p.x = 0x90 - (((int)func_ov002_021afbc4() > 6 ? 6 : (int)func_ov002_021afbc4()) * 32) / 2 + i * 32;
+            p.x = 0x90 - ((func_ov002_021afbc4() > 6 ? 6 : func_ov002_021afbc4()) * 32) / 2 + i * 32;
             p.y = 0x4a;
         } else {
             p.x = i * 24 + 0x40;

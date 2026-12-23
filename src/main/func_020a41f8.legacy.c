@@ -233,7 +233,7 @@ void func_020a41f8(u16 *e) {
             s->f52a = 1;
             if (func_0209e7f0(1, func_020a4a94, 0) != 0) break;
             func_020a35dc(14, func_0209f470((void *)func_020a41f8, s->f504, s->f51a, (int)s->params,
-                s->f518, (u16)(s->f52c == 0), 0, 0, 0, 1, 1));
+                s->f518, s->f52c == 0 ? 1 : 0, 0, 0, 0, 1, 1));
             break;
         case 9:
             s->fn(10, e);

@@ -14,7 +14,7 @@ extern Flags data_021040ac;
 extern char data_ov002_022d1a9c[];
 extern struct { char pad[0xd0]; int state; } data_ov002_022d0f2c;
 extern int func_02037208(int a0,int r1,int r2,int r3);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern void func_ov002_0229f1e0(Obj *obj);
 extern int func_ov002_022a0f8c(Self *self,int i);
 extern void func_ov002_022a10fc(Menu *self,int i);
@@ -54,7 +54,7 @@ void func_ov002_022a1e60(Menu *self)
  } else if(data_02104bac.repeat & 0x10) {
   if(self->mode<0) {
    switch(self->kind) {
-   case 0: if(self->index<(int)func_ov002_021afbc4()-1) { self->index++; func_ov002_022a10fc(self,self->index); } break;
+   case 0: if(self->index<func_ov002_021afbc4()-1) { self->index++; func_ov002_022a10fc(self,self->index); } break;
    case 1: if(oldSelection<self->options) self->selection=oldSelection+1; break;
    }
   } else {

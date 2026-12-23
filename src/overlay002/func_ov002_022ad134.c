@@ -15,7 +15,7 @@ extern char data_ov002_022d1a9c[];
 extern struct { char pad[0xd0]; int state; } data_ov002_022d0f2c;
 extern int func_02037208(int a0, int r1, int r2, int r3);
 extern int func_ov002_021afaf0(void);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern void func_ov002_0229f1e0(struct Obj *obj);
 extern int func_ov002_022a0f8c(Self *self, int i);
 extern void func_ov002_022a10fc(Menu *self, int i);
@@ -64,7 +64,7 @@ void func_ov002_022ad134(Menu *p) {
     } else if (data_02104bac.repeat & 0x20) {
         switch (p->cursor) {
         case 0:
-            if (--p->index < 0) p->index = (int)func_ov002_021afbc4() - 1;
+            if (--p->index < 0) p->index = func_ov002_021afbc4() - 1;
             func_ov002_022a10fc(p, p->index);
             func_02037208(0x38, -1, 0, 3);
             break;
@@ -85,7 +85,7 @@ void func_ov002_022ad134(Menu *p) {
     } else if (data_02104bac.repeat & 0x10) {
         switch (p->cursor) {
         case 0:
-            { int count = (int)func_ov002_021afbc4();
+            { int count = func_ov002_021afbc4();
             if (++p->index >= count) p->index = 0; }
             func_ov002_022a10fc(p, p->index);
             func_02037208(0x38, -1, 0, 3);
