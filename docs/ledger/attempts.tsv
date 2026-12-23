@@ -21441,3 +21441,12 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021f7de8	ov004	64	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
 0x021eab2c	ov004	76	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
 0x021eadc8	ov004	92	legacy_sp3	factory	shipped	100	n/a		factory-1223-B1	
+0x021f5860	ov004	304	legacy_sp3	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1223-B2	
+0x021feb0c	ov004	312	legacy_sp3	factory	parked	99.9	unknown	UNCLASSIFIED:unknown	factory-1223-B2	
+0x02200844	ov004	316	legacy_sp3	factory	shipped	100	n/a		factory-1223-B2	
+0x021e8c14	ov004	336	legacy_sp3	factory	shipped	100	n/a		factory-1223-B2	
+0x021fa580	ov004	344	legacy_sp3	factory	shipped	100	n/a		factory-1223-B2	
+0x021fcdfc	ov004	348	legacy_sp3	factory	shipped	100	n/a		factory-1223-B2	
+0x021ff6d4	ov004	352	legacy_sp3	factory	shipped	100	n/a		factory-1223-B2	
+0x021ff568	ov004	364	legacy_sp3	factory	shipped	100	n/a		factory-1223-B2	
+0x021fe510	ov004	372	legacy_sp3	factory	shipped	100	n/a		factory-1223-B2	
