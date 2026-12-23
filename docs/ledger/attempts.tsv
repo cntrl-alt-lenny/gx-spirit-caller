@@ -20773,3 +20773,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0209226c	main	108	default	factory	parked	88.9	asm-int	PROVISIONAL:inline-asm	factory-1217-O9	
 0x0209226c	main	108	legacy	factory	parked	85.2	asm-int	PROVISIONAL:inline-asm	factory-1217-O9	
 0x0209226c	main	108	legacy_sp3	factory	parked	17.9	asm-int	PROVISIONAL:inline-asm	factory-1217-O9	
+0x021ab694	ov018	5684	default	factory	parked	99.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N2	
+0x021ab694	ov018	5684	legacy	factory	parked	3.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N2	
+0x021ab694	ov018	5684	legacy_sp3	factory	parked	3.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N2	
