@@ -432,6 +432,8 @@ class TestProvenObjects(_TreeCase):
             "has no evidence": [entry(evidence=" ")],
             "names no function that loads": [entry(evidence="it is obviously one object")],
             "names no function that loads ": [entry(evidence="func_02000020 loads another object")],
+            "names func_02000010, which is not a function": [
+                entry(evidence="func_02000000 clears 0x20 bytes; func_02000010 reaches the end")],
             "is not a data symbol of main at": [entry(base="data_02100004", start="0x02100004")],
             "is not a data symbol of main at ": [entry(start="0x02100004")],
             "is not a data symbol of main": [entry(base="func_02000000", start="0x02000000")],

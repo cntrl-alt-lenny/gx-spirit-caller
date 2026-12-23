@@ -23,6 +23,7 @@ address, another symbol as base, or a target at or past the end still fails.
 
 A line is an error, and the check gives no verdict, when:
   * it does not have the five fields, or the evidence is empty;
+  * its evidence names a `func_…` that is not a function of the region;
   * the base is not a data symbol of that module at exactly `start`;
   * `end` is not after `start`, or no symbol or section edge lies there (only
     the unnamed padding that rounds a section up to 32 bytes may follow);
@@ -215,6 +216,9 @@ def load(root: Path, region: str) -> list[ProvenObject]:
         for other in objects:
             if other.module == module and start < other.end and other.start < end:
                 raise fail(f"{base} overlaps {other.base}")
+        for name in re.findall(r"\bfunc_\w+", evidence):
+            if not any(m.symbols.get(name, ("",))[0] == "function" for m in modules.values()):
+                raise fail(f"the evidence for {base} names {name}, which is not a function of this region")
         by_name = loaders.get(module, {})
         if not any(start <= t < end for word in re.findall(r"\w+", evidence) for t in by_name.get(word, ())):
             raise fail(f"the evidence for {base} names no function that loads an address inside it")

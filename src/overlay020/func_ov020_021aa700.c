@@ -199,7 +199,7 @@ extern int func_02097ff0(Stream *stream);
 extern int func_02098038(Stream *stream, const char *name);
 extern void func_02098388(Stream *stream);
 extern int func_020a978c(char *dest, const char *format, ...);
-extern char *func_020a6afc(char *dest, char *src);
+extern char *func_020a6afc(char *dest, const char *src);
 extern int func_020a991c(void);
 extern void func_ov020_021ab708(int set, int kind, int b, int c);
 extern int func_ov020_021aa4a0(void *dest, signed char *src);
@@ -248,10 +248,9 @@ int func_ov020_021aa7ac(int rx, int ry, int w, int h) {
 
 /* Which answer is being touched, or -1. */
 int func_ov020_021aa80c(void) {
-    u16 *sizes = data_ov020_021ae0a8.sizes;
     Quiz *q = &data_ov020_021ae0a8;
 
-    if (sizes[data_ov020_021ae0a8.round - 1] == 4) {
+    if (q->sizes[q->round - 1] == 4) {
         int i, y;
         for (i = 0, y = 0x1c; i < 4; i++, y += 0x28) {
             if (func_ov020_021aa7ac(8, y, 0xf0, 0x24) == 1) return i;
@@ -902,7 +901,7 @@ int func_ov020_021abbe8(void) {
 /* Loads the pictures. */
 int func_ov020_021ac394(void) {
     int i, j;
-    Animation *a, *first;
+    Animation *a;
     int count;
     Quiz *q = &data_ov020_021ae0a8;
     int **tiles;
@@ -917,14 +916,11 @@ int func_ov020_021ac394(void) {
     for (i = 0; i < 2; i++, tiles++, cells++, tilesTask++, cellsTask++) {
         func_ov020_021ab798(i, cellsTask, tilesTask, cells, tiles);
     }
-    /* Set in two steps: written as one address it does not match. */
-    first = (Animation *)q;
-    first = ((Quiz *)first)->animations;
-    for (i = 0; i < 2; i++, first++) {
+    for (i = 0; i < 2; i++) {
         count = data_ov020_021addd0[i];
         j = 0;
         if (j < count) {
-            a = first;
+            a = &q->animations[i];
             do {
                 func_0207fd60(a, func_0207e3bc(q->cells[i], (u16)j), q->tiles[i]);
                 func_0207fce0(a, 0x1000);

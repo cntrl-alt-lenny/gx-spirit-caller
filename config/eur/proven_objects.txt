@@ -14,7 +14,7 @@ main	data_02197434	0x02197434	0x0219a8dc	func_02021b38 clears 0x34a8 bytes from 
 overlay(2)	data_ov002_022c8368	0x022c8368	0x022c8390	func_ov002_02264b84 loads +0 and +4 with one index, limited to 5, and stride 8: 5 records
 overlay(2)	data_ov002_022cd300	0x022cd300	0x022cd31c	func_ov002_021ae7b8 clears 0x1c bytes from the base; 32 functions reach the last word, +0x18, through the base
 overlay(2)	data_ov002_022cd3f4	0x022cd3f4	0x022cd524	func_ov002_021ae7b8 clears 0x130 bytes from the base
-overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_0229a7e8 copies 0x22c bytes to the base and func_ov002_0229ab6c copies the same 0x22c bytes back; six functions from func_ov002_021ae860 on reach the last word, +0x228, through the base
+overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_0229a7e8 copies 0x22c bytes to the base and func_ov002_0229ab6c copies the same 0x22c bytes back; six functions from func_ov002_021ae7b8 on reach the last word, +0x228, through the base
 overlay(2)	data_ov002_022ce288	0x022ce288	0x022ce950	func_ov002_021ae7b8 clears 0x6c8 bytes from the base
 overlay(2)	data_ov002_022cf16c	0x022cf16c	0x022d0f2c	func_ov002_021ae7b8 clears 0x1dc0 bytes from the base
 overlay(4)	data_ov004_0220b500	0x0220b500	0x0221159c	func_ov004_021dba08, func_ov004_021cab44 and func_ov004_021d5dc8 each clear 0x609c bytes from the base
