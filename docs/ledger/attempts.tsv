@@ -21015,3 +21015,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02254a84	ov002	480	default	factory	shipped	100	n/a		factory-1223-C1	
 0x021d0f98	ov004	384	default	factory	shipped	100	n/a		factory-1223-C1	
 0x020901cc	main	356	legacy	factory	shipped	100	n/a		factory-1223-C1	
+0x021b81dc	ov006	320	default	factory	shipped	100	n/a		factory-1223-C1	
+0x021b81dc	ov006	320	legacy_sp3	factory	parked	32.2	unknown	UNCLASSIFIED:unknown	factory-1223-C1	
+0x021b81dc	ov006	320	legacy	factory	parked	30.8	unknown	UNCLASSIFIED:unknown	factory-1223-C1	
