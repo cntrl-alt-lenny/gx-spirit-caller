@@ -111,7 +111,7 @@ typedef struct {
     Ov004ListEntry list[5];         /* 0x00b8 */
     Ov004ListEntry drawn[5];        /* 0x0158: what is on screen now */
     Ov000Curve scrollBar;           /* 0x01f8 */
-    char pad20c[0x14];
+    int showAlias[5];               /* 0x020c: one per row: the name comes from word, not from name */
     int unk220;
     int unk224;
     int unk228;
