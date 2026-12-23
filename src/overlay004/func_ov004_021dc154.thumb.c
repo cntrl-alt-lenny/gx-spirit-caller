@@ -1,15 +1,15 @@
 #pragma thumb on
-extern long long _u32_div_f(int a, int b);
-int func_ov004_021dc154(int *state) {
-    unsigned char *S = (unsigned char *)state[2];
-    int mod = state[3];
-    int i = (unsigned char)(int)(_u32_div_f(state[0] + 1, mod) >> 32);
-    unsigned char si = S[i];
-    int j = (unsigned char)(int)(_u32_div_f(si + state[1], mod) >> 32);
-    unsigned char sj = S[j];
-    state[0] = i;
-    state[1] = j;
-    S[j] = si;
-    S[i] = sj;
-    return S[(int)(_u32_div_f(si + sj, state[3]) >> 32)];
+#include "ov004_aoss.h"
+/* The next byte of the cipher stream. */
+int func_ov004_021dc154(AossCipher *cipher) {
+    u8 *state = cipher->state;
+    int i = (u8)((cipher->i + 1) % cipher->size);
+    u8 a = state[i];
+    int j = (u8)((a + cipher->j) % cipher->size);
+    u8 b = state[j];
+    cipher->i = i;
+    cipher->j = j;
+    state[j] = a;
+    state[i] = b;
+    return state[(a + b) % cipher->size];
 }

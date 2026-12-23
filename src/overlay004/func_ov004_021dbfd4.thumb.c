@@ -1,11 +1,13 @@
 #pragma thumb on
-void func_ov004_021dbfd4(int arg0, signed char *buf, int arg2, signed char *key, int arg4) {
-    int n = arg2 / 2;
-    int ki = arg0 % arg4;
+#include "ov004_aoss.h"
+/* Makes the pad of one round from the key. */
+void func_ov004_021dbfd4(int round, s8 *pad, int size, const s8 *key, int keyLength) {
+    int half = size / 2;
+    int k = round % keyLength;
     int i;
-    for (i = 0; i < n; i++) {
-        buf[i] = i;
-        buf[i] = buf[i] ^ key[ki++];
-        if (ki >= arg4) ki = 0;
+    for (i = 0; i < half; i++) {
+        pad[i] = i;
+        pad[i] = pad[i] ^ key[k++];
+        if (k >= keyLength) k = 0;
     }
 }

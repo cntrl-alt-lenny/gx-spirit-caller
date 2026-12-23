@@ -1,13 +1,13 @@
 #pragma thumb on
-
-unsigned int func_ov004_021dd628(unsigned int a0, unsigned int a1) {
-    unsigned int ab = a0 & a1;
-    unsigned int notb = ~a1;
-    unsigned int anotb = a0 & ~a1;
-    unsigned int x = ab | (anotb + 1);
-    unsigned int y = ab | notb;
-    if (x < y) {
-        return x;
-    }
-    return ab | 1;
+#include "ov004_aoss.h"
+/* An address of the same network: the next one up, or number 1 when that would
+ * be the broadcast address. */
+u32 func_ov004_021dd628(u32 address, u32 netmask) {
+    u32 network = address & netmask;
+    u32 hosts = ~netmask;
+    u32 host = address & ~netmask;
+    u32 next = network | (host + 1);
+    u32 broadcast = network | hosts;
+    if (next < broadcast) return next;
+    return network | 1;
 }

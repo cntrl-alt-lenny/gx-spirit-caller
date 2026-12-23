@@ -1,27 +1,23 @@
 #pragma thumb on
-/* func_ov004_021dcd1c: scan 6 bytes of data_ov004_0229161c for a nonzero;
- * if found, memcmp 6 bytes against arg1 (forwarded to func_ov004_021dbe78,
- * whose real signature is (unsigned char*,unsigned char*,int) -- arg1 here
- * is invisible from this function's own body except as a forwarded pointer
- * arg, confirmed by reading the callee). Else compare arg0 against 0x1000. */
-extern unsigned char data_ov004_0229161c[];
-extern int func_ov004_021dbe78(unsigned char *p0, unsigned char *p1, int count);
-
-int func_ov004_021dcd1c(int arg0, unsigned char *arg1) {
+#include "ov004_aoss.h"
+/* Checks who an answer comes from: 0 when it is the access point already
+ * answering, or the first answer to the first request; 1 for a stranger; 2 for
+ * an answer that comes too early. */
+int func_ov004_021dcd1c(int command, AossId *id) {
     int result = 0;
     int i;
-    int found = 0;
+    int known = 0;
     for (i = 0; i < 6; i++) {
-        if (data_ov004_0229161c[i] != 0) {
-            found = 1;
+        if (data_ov004_0229161c.mac[i] != 0) {
+            known = 1;
             break;
         }
     }
-    if (found) {
-        if (func_ov004_021dbe78((unsigned char *)data_ov004_0229161c, arg1, 6))
+    if (known) {
+        if (func_ov004_021dbe78(&data_ov004_0229161c, id, 6))
             result = 1;
     } else {
-        if (arg0 != 0x1000)
+        if (command != 0x1000)
             result = 2;
     }
     return result;

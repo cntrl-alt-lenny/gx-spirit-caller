@@ -1,11 +1,11 @@
 #pragma thumb on
-extern int func_ov004_021dbd1c(int x);
-extern void func_ov004_021dbe68(void *p, void *q, int n);
-int func_ov004_021dc954(unsigned char *a, void *b) {
-    unsigned char *p = a + 6;
-    int n = func_ov004_021dbd1c(*(unsigned short *)(p + 2));
-    if (n <= 0) return -1;
-    if (*p != 112) return -1;
-    func_ov004_021dbe68(b, p + 6, n);
+#include "ov004_aoss.h"
+/* Reads a block holding one text. */
+int func_ov004_021dc954(AossBlock *block, u8 *out) {
+    AossItem *item = (AossItem *)(block->data + 2);
+    int length = func_ov004_021dbd1c(item->length);
+    if (length <= 0) return -1;
+    if (item->type != 0x70) return -1;
+    func_ov004_021dbe68(out, item->value, length);
     return 0;
 }

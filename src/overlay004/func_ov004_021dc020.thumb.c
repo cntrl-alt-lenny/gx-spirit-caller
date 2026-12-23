@@ -1,25 +1,23 @@
 #pragma thumb on
-extern void *func_ov004_021de250(int n);
-extern void func_ov004_021de23c(void *p);
-extern void func_ov004_021dbfd4(int a, void *b, int c, int d, int e);
-extern void func_ov004_021dbfa8(void *a, void *b, int c);
-extern void func_ov004_021dbf6c(void *a, int b, void *c);
-int func_ov004_021dc020(void *arg0, int arg1, int arg2, int arg3) {
-    void *p, *q;
-    int i;
-    p = func_ov004_021de250(arg1 / 2);
-    if (p == 0) return -1;
-    q = func_ov004_021de250(arg1);
-    if (q == 0) {
-        func_ov004_021de23c(p);
+#include "ov004_aoss.h"
+/* Scrambles or unscrambles some data in place. */
+int func_ov004_021dc020(void *data, int size, const char *key, int keyLength) {
+    s8 *pad;
+    u8 *buffer;
+    int round;
+    pad = func_ov004_021de250(size / 2);
+    if (pad == 0) return -1;
+    buffer = func_ov004_021de250(size);
+    if (buffer == 0) {
+        func_ov004_021de23c(pad);
         return -1;
     }
-    for (i = 0; i < 2; i++) {
-        func_ov004_021dbfd4(i, p, arg1, arg2, arg3);
-        func_ov004_021dbfa8(p, arg0, arg1);
-        func_ov004_021dbf6c(arg0, arg1, q);
+    for (round = 0; round < 2; round++) {
+        func_ov004_021dbfd4(round, pad, size, (const s8 *)key, keyLength);
+        func_ov004_021dbfa8(pad, data, size);
+        func_ov004_021dbf6c(data, size, buffer);
     }
-    func_ov004_021de23c(p);
-    func_ov004_021de23c(q);
+    func_ov004_021de23c(pad);
+    func_ov004_021de23c(buffer);
     return 0;
 }
