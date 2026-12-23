@@ -109,6 +109,8 @@ def _c_to_s_rel(c_rel: str) -> str:
         if c_rel.endswith(suffix):
             return c_rel[: -len(suffix)] + ".s"
 
+    if c_rel.endswith(".cpp"):
+        return c_rel.removesuffix(".cpp") + ".s"
     if not c_rel.endswith(".c"):
         raise ValueError(f"Expected .c path, got: {c_rel}")
     return strip_routing_suffix(c_rel[:-2]) + ".s"

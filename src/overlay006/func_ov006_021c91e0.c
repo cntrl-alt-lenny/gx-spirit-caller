@@ -1,3 +1,7 @@
+/* Draw the name of the chosen item into the tiles: pick its text (from the list, or made up with
+ * a format), measure it, clear the rows it needs, draw a frame of 8x8 tiles and write the
+ * text twice, shadow first. The do loops with a running offset are kept because the same loops
+ * written with for do not match. */
 typedef struct { char pad[0x24]; unsigned int f24; } Arg_02005240;
 typedef union { unsigned int word; struct { unsigned int lo:17, f_a:4, f_b:4, hi:7; } b; } bitfield_24_t;
 typedef struct { char pad[0x24]; bitfield_24_t f_24; } obj_t;

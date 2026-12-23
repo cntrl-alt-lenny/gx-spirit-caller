@@ -8,6 +8,6 @@
  * to pokediamond's NitroSDK build flags). Brief 070 D1 callee remap.
  */
 
-void func_ov015_021b3168() {
+void func_ov015_021b3168(void *cursor) {
     return;
 }

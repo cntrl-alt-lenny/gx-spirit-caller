@@ -228,7 +228,6 @@ extern int func_ov004_021dbe40(int socket, void *buf, int size, int flags, AossS
 extern int func_ov004_021dbea0(void);
 extern int func_ov004_021dbecc(u32 address, u32 netmask, u32 gateway);
 
-/* The messages. */
 /* The ciphers. Ids are scrambled with a two-round Feistel network, contents
  * with RC4. */
 typedef struct {
@@ -249,6 +248,8 @@ extern u32 func_ov004_021dc0e8(u32 crc, const u8 *data, int size, int ready, u32
 extern int func_ov004_021dc128(const u8 *data, int size);
 extern int func_ov004_021dc238(const u8 *data, u8 *out, int size, int checksum, const u8 *seed, const void *key, int keyLength);
 extern int func_ov004_021dc2cc(const u8 *data, u8 *out, int size, s8 *checksum, void *seed, const void *key, int keyLength);
+
+/* The messages. */
 extern void func_ov004_021dc350(void *message, int size, int target, int socket);
 extern void func_ov004_021dc3b8(AossMessage *message, int command, int size, int flags, s8 checksum, s8 type, const void *id);
 extern void func_ov004_021dc418(int encrypt, void *out, const void *data, s16 *size, s16 *flags, s8 *checksum);

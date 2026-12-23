@@ -21326,6 +21326,9 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x022b26fc	ov002	2240	default	factory	shipped	100	n/a		factory-1223-C3	
 0x022b26fc	ov002	2240	legacy	factory	parked	0.7	unknown	UNCLASSIFIED:unknown	factory-1223-C3	
 0x022b26fc	ov002	2240	legacy_sp3	factory	parked	1.9	unknown	UNCLASSIFIED:unknown	factory-1223-C3	
+0x022ad5d8	ov002	524	default	factory	shipped	100	n/a		factory-1223-B7	
+0x022ad7e4	ov002	2720	default	factory	shipped	100	n/a		factory-1223-B7	
+0x022b8430	ov002	144	default	factory	shipped	100	n/a		factory-1223-B7	
 0x0200bd90	main	356	default	nine modulo table lookups	shipped	100	n/a		factory-1222-R2	
 0x02054ad0	main	48	legacy_sp3	random number in a range	shipped	100	n/a		factory-1222-R2	
 0x021ca840	ov002	752	default	factory	parked	98.9	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A5	

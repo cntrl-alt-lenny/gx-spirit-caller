@@ -18,7 +18,8 @@ typedef struct {
     int pad28[12];
     int amount;
     int pad5c[14];
-    unsigned short cards[1];
+    /* The last 16 hold the line each row shows; as an array of their own they do not match. */
+    unsigned short cards[0x60 + 16];
 } State;
 typedef struct {
     unsigned int pad0;
@@ -96,13 +97,13 @@ int func_ov002_022b1bac(State *p, int index, int kind)
             }
         }
         color = 0;
-        if ((unsigned)(kind - 1) <= 1)
+        if (kind == 1 || kind == 2)
             color = 3;
         else if (kind == 3 || kind == 0x75)
             color = 4;
         else if (func_ov002_022b03f4(kind - 4))
             color = 2;
-        if (!func_02001e5c(&data_02102c90) || data_02102c90.width >= 182 || (unsigned)(kind - 1) <= 1) {
+        if (!func_02001e5c(&data_02102c90) || data_02102c90.width >= 182 || kind == 1 || kind == 2) {
             func_02001e94(&data_02102c90.size, (unsigned short *)(func_0208e0a0() + index * 128), index * 52 + 2, color);
             index = (index + 1) & 15;
             p->cards[index + 0x60] = kind | 0x8000;
@@ -114,13 +115,11 @@ int func_ov002_022b1bac(State *p, int index, int kind)
         }
         int value = func_ov002_022b18a0(p, kind);
         if (kind == 1 || kind == 2 || kind == 0x75 || value > 0) {
-            Digit zero;
             int x;
             func_02001d68(0);
-            zero = data_ov002_022ca528;
             x = 194;
             do {
-                digit = zero;
+                digit = data_ov002_022ca528;
                 digit.bytes[1] += value % 10;
                 func_02005088(&data_02102c90, digit.bytes, dst, x, 2, 12);
                 value /= 10;

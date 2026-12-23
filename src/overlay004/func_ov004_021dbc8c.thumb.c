@@ -29,8 +29,7 @@ u16 func_ov004_021dbc8c(void) {
     if (data_ov004_0229160c == 0) {
         u32 seed = 0;
         func_ov004_021dbe5c(&time, 0, sizeof(time));
-        if (func_0209bb60(&time) == 0)
-            {
+        if (func_0209bb60(&time) == 0) {
             seed += time.hour << 10;
             seed += time.minute << 3;
             seed += time.second;

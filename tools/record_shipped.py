@@ -18,7 +18,7 @@ entry directly (not the old `.s` header, which no longer exists post-flip).
 The tier is the one the file name selects (`.legacy.c`, `.legacy_sp3.c`,
 `.sp1p2.c`, `.thumb.c`, or `default` for a plain `.c`), because that suffix is what picks
 the compiler. `--tier` is only a cross-check: a value that contradicts the
-file name is refused.
+file name is refused. A `.cpp` file always compiles in the default tier.
 
 A file that holds several functions gets one row per function: symbols.txt
 says where each one starts inside the entry's `.text`, the same split
@@ -45,6 +45,8 @@ from validate_attempts import _function_starts
 
 def _tier_from_path(c_rel: str) -> str:
     """The compiler tier the file name routes to, as the ledger spells it."""
+    if c_rel.endswith(".cpp"):
+        return "default"  # configure.py has no routed C++ rule
     _stem, suffix = split_routing_suffix(c_rel.removesuffix(".c"))
     return suffix.removeprefix(".") or "default"
 
@@ -148,7 +150,7 @@ def record_shipped(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("c_path", help="Path to the shipped .c file (relative to repo root, or absolute)")
+    parser.add_argument("c_path", help="Path to the shipped .c or .cpp file (relative to repo root, or absolute)")
     parser.add_argument("--region", default="eur", choices=("eur", "usa", "jpn"))
     parser.add_argument(
         "--tier", default=None,

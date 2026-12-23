@@ -85,6 +85,9 @@ class TestCToSRel(unittest.TestCase):
         self.assertNotEqual(result, "src/main/func_X.legacy_sp3.s")
         self.assertNotEqual(result, "src/main/func_X.legacy.s")
 
+    def test_cpp(self):
+        self.assertEqual(bs._c_to_s_rel("src/main/func_X.cpp"), "src/main/func_X.s")
+
     def test_non_c_raises(self):
         with self.assertRaises(ValueError):
             bs._c_to_s_rel("src/main/func_X.s")
