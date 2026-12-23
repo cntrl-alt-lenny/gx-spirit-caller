@@ -7,7 +7,7 @@ extern unsigned long long func_02078ebc(unsigned short *p);
 extern unsigned long long func_02078ec8(unsigned short *p);
 extern unsigned long long func_02078ed8(unsigned short *p);
 extern unsigned long long func_02078eec(unsigned short *p);
-extern unsigned long long func_020b3808(unsigned long long a, unsigned long long b);
+extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 extern void func_02079984(unsigned short *out, unsigned short *in, unsigned int multiplier, int capacity);
 extern int func_02079b0c(unsigned short *a, unsigned short *b, int n);
 extern void func_02079bbc(unsigned short *out, unsigned short *a, unsigned short *b, int capacity);
@@ -43,7 +43,7 @@ void func_02079640(unsigned short *quot, unsigned short *num, unsigned short *de
             }
             while (pos < n) {
                 func_020a7388((signed char *)(r + 1), (signed char *)r, (n * 2 - 1) * 2);
-                q = func_020b3808(func_02078eec(t + dlen), dtop);
+                q = _ll_udiv(func_02078eec(t + dlen), dtop);
                 if (q > 0xffff) q = 0xffff;
                 for (;;) {
                     func_02079984(work, den, (unsigned short)q, n);

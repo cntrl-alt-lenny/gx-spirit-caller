@@ -9,13 +9,9 @@
  * DECIMAL. m2c_feed mislabels main-image 0x0210xxxx syms with the ov016 prefix
  * — use the bare name. GATE = 3-region ninja sha1 (NOT ninja check).
  *
- * DIVMOD — func_020b3870 is the runtime signed divmod (q in r0, rem in r1).
- *   *** Do NOT use the C `/` or `%` operators *** — mwcc emits `bl _s32_div_f`,
- *   UNDEFINED in this link. It passes dcheck (bl target masked) but FAILS
- *   `ninja sha1` at LINK. Always call the helper explicitly:
- *     QUOTIENT:  extern int       func_020b3870(int a, int b);  ->  r0
- *     REMAINDER: extern long long func_020b3870(int a, int b);
- *                rem = (int)(func_020b3870(a, b) >> 32);          ->  r1 (high word)
+ * DIVMOD — _s32_div_f is the runtime signed divmod (q in r0, rem in r1). Write
+ *   the C `/` and `%` operators: mwcc calls the helper itself, for a variable
+ *   divisor.
  */
 #ifndef OV016_CORE_H
 #define OV016_CORE_H
@@ -65,7 +61,7 @@ extern char data_ov016_021b9720[];
  *  4. 10-arg func_0201ef90(a, a+4, a+8, r3const, sp0const, 1, arg1, 1, -1, guard)
  *     — the -1 is `mov #1; sub #2` (reuse the prior 1) (8a30 family).
  *  5. constant-divisor `/10`/`%10` inline as smull-magic (0x66666667) and MATCH
- *     — only VARIABLE divisors need the explicit func_020b3870 (see DIVMOD).
+ *     — only VARIABLE divisors call _s32_div_f (see DIVMOD).
  *  6. `+1723` auto-splits to `add #187; add #1536` (mwcc, deterministic order).
  *
  * WALLS (deferred; permuter/.s tail):
@@ -99,8 +95,7 @@ extern char data_ov016_021b9720[];
  *    data stride 24, ef90 consts 90112/2048, ede4 -> data_021bb1a4+28.
  *
  * RECIPE refinement: a CONSTANT divisor (/10, %10) inlines as smull-magic and
- * matches via the plain C operators — the _s32_div_f trap is VARIABLE-divisor
- * only. The `(u16 field) + k` palette arg re-reads (ldrh) per use; don't cache.
+ * matches via the plain C operators, like a VARIABLE one (_s32_div_f). The `(u16 field) + k` palette arg re-reads (ldrh) per use; don't cache.
  *
  * WALL CLASS (endgame/permuter — do NOT force, brief 326):
  *  - reg-swap pair 021b287c/28f4 (uniform r1<->r2; flipping operands inverts the

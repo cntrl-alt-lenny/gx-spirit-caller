@@ -1579,7 +1579,7 @@ src/main/func_0200bd58.c:
     complete
     .text start:0x0200bd58 end:0x0200bd90
 
-src/main/func_0200bd90.s:
+src/main/func_0200bd90.c:
     complete
     .text start:0x0200bd90 end:0x0200bef4
 
@@ -9916,7 +9916,7 @@ src/main/func_02054a30.legacy_sp3.c:
     complete
     .text start:0x02054a30 end:0x02054ad0
 
-src/main/func_02054ad0.s:
+src/main/func_02054ad0.legacy_sp3.c:
     complete
     .text start:0x02054ad0 end:0x02054b00
 
@@ -19737,23 +19737,23 @@ src/main/_dadd.s:
     complete
     .text start:0x020b1964 end:0x020b1c7c
 
-src/main/func_020b1c7c.s:
+src/main/_d2f.s:
     complete
     .text start:0x020b1c7c end:0x020b1d80
 
-src/main/func_020b1d80.s:
+src/main/_ll_ufrom_d.s:
     complete
     .text start:0x020b1d80 end:0x020b1e0c
 
-src/main/func_020b1e0c.c:
+src/main/_dflt.c:
     complete
     .text start:0x020b1e0c end:0x020b1e4c
 
-src/main/func_020b1e4c.c:
+src/main/_dfltu.c:
     complete
     .text start:0x020b1e4c end:0x020b1e88
 
-src/main/func_020b1e88.s:
+src/main/_dmul.s:
     complete
     .text start:0x020b1e88 end:0x020b21ec
 
@@ -19764,7 +19764,7 @@ src/main/_dsub.s:
     complete
     .text start:0x020b23a0 end:0x020b2754
 
-src/main/func_020b2754.s:
+src/main/_fadd.s:
     complete
     .text start:0x020b2754 end:0x020b2970
 
@@ -19813,27 +19813,27 @@ src/main/func_020b2cc4.s:
     complete
     .text start:0x020b2cc4 end:0x020b2d20
 
-src/main/func_020b2d2c.s:
+src/main/_fdiv.s:
     complete
     .text start:0x020b2d2c end:0x020b30e4
 
-src/main/func_020b30e4.s:
+src/main/_f2d.s:
     complete
     .text start:0x020b30e4 end:0x020b3168
 
-src/main/func_020b3168.s:
+src/main/_ffix.s:
     complete
     .text start:0x020b3168 end:0x020b319c
 
-src/main/func_020b319c.c:
+src/main/_fflt.c:
     complete
     .text start:0x020b319c end:0x020b31e4
 
-src/main/func_020b31e4.s:
+src/main/_fmul.s:
     complete
     .text start:0x020b31e4 end:0x020b33c4
 
-src/main/func_020b33d0.s:
+src/main/_fsub.s:
     complete
     .text start:0x020b33d0 end:0x020b3648
 
@@ -19841,15 +19841,15 @@ src/main/func_020b3648.s:
     complete
     .text start:0x020b3648 end:0x020b3658
 
-src/main/func_020b3658.s:
+src/main/_ll_sdiv.s:
     complete
     .text start:0x020b3658 end:0x020b3808
 
-src/main/func_020b3808.s:
+src/main/_ll_udiv.s:
     complete
     .text start:0x020b3808 end:0x020b3814
 
-src/main/func_020b3814.s:
+src/main/_ull_mod.s:
     complete
     .text start:0x020b3814 end:0x020b3850
 
@@ -19870,7 +19870,7 @@ src/main/func_020b3850.s:
     complete
     .text start:0x020b3850 end:0x020b3870
 
-src/main/func_020b3870.s:
+src/main/_s32_div_f.s:
     complete
     .text start:0x020b3870 end:0x020b3a7c
 
@@ -19878,7 +19878,7 @@ src/main/_u32_div_f.s:
     complete
     .text start:0x020b3a7c end:0x020b3c60
 
-src/main/func_020b3c78.s:
+src/main/_ddiv.s:
     complete
     .text start:0x020b3c78 end:0x020b41bc
 

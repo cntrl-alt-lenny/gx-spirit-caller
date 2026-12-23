@@ -38,7 +38,6 @@ extern int data_ov000_021c9bcc[];
 extern int (*data_ov000_021b68ec[])(int *);
 extern struct ArgCount data_ov000_021b6ac4[];
 extern struct Command data_ov000_021b69c4[];
-extern int func_020b3870(int, int);
 
 void func_ov000_021b1444(void) {
     struct Instruction *code = data_ov000_021c8c40.code;
@@ -135,7 +134,7 @@ void func_ov000_021b1444(void) {
             case 4: {
                 sp--;
                 lhs = &stack[sp];
-                lhs[-1] = func_020b3870(lhs[-1], stack[sp]);
+                lhs[-1] = lhs[-1] / stack[sp];
                 break;
             }
             case 5:

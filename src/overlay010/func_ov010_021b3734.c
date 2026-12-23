@@ -1,5 +1,5 @@
 /* func_ov010_021b3734: family 575ddc6a — clamp a1 to >=0, clamp a2 to
- * func_020b3870(f5a-f56, f6c, f5a)-1, store both into self.
+ * (f5a-f56)/f6c-1, store both into self.
  *
  *     push  {r4, r5, r6, lr}
  *     mov   r6, r0
@@ -10,7 +10,7 @@
  *     ldrsh r1, [r6, #0x6c]
  *     movmi r5, #0x0             ; if a1 < 0, a1 = 0
  *     sub   r0, r2, r0           ; f5a - f56
- *     bl    func_020b3870        ; (f5a-f56, f6c, f5a)
+ *     bl    _s32_div_f        ; (f5a-f56) / f6c
  *     sub   r0, r0, #0x1
  *     cmp   r4, r0
  *     movgt r4, r0               ; if a2 > r-1, a2 = r-1
@@ -33,12 +33,10 @@ struct S575 {
     short f6c;
 };
 
-extern int func_020b3870(int a, int b, int c);
-
 void func_ov010_021b3734(struct S575 *self, int a1, int a2) {
     int r;
     if (a1 < 0) a1 = 0;
-    r = func_020b3870(self->f5a - self->f56, self->f6c, self->f5a) - 1;
+    r = (self->f5a - self->f56) / self->f6c - 1;
     if (a2 > r) a2 = r;
     self->f60 = a1;
     self->f64 = a2;

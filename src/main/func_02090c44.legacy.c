@@ -9,7 +9,7 @@ extern void func_02091584(DstString *, const char *, int);
 /* The fill byte is plain (signed) char here: the pad argument is passed
  * sign-extended (lsl #24; asr #24), with no unsigned char mask. */
 extern void func_020915e4(DstString *, char, int);
-extern u64 func_020b3808(u64, u64);
+extern u64 _ll_udiv(u64, u64);
 
 typedef char *VaList;
 #define VA_ARG(ap, type) (*(type *)((ap += ((sizeof(type) + 3) & ~3)) - ((sizeof(type) + 3) & ~3)))
@@ -262,7 +262,7 @@ int func_02090c44(char *dst, unsigned int len, const char *fmt, VaList vlist) {
                     }
                 } else {
                     while (val) {
-                        u64 r = func_020b3808(val, 10);
+                        u64 r = _ll_udiv(val, 10);
                         int d = (int)(val - r * 10);
                         val = r;
                         buf[n_buf++] = (char)(d + '0');

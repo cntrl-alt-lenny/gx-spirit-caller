@@ -1,11 +1,11 @@
-/* func_020b319c: int-to-float software conversion (round-to-nearest-even),
+/* _fflt: int-to-float software conversion (round-to-nearest-even),
  * using `clz` for mantissa normalization. mwcc 2.0 has no clz idiom
  * recognition (see func_02079e4c.c), so a plain C cast/loop won't
  * reproduce this; ships as inline asm, direct transliteration of the
  * target disassembly.
  */
 
-asm float func_020b319c(int x) {
+asm float _fflt(int x) {
     nofralloc
     ands r2, r0, #0x80000000
     rsbmi r0, r0, #0x0

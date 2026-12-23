@@ -1,5 +1,4 @@
 extern int func_0207f05c(void *queue, const void *sprite, int count);
-extern int func_020b3870(int numerator, int denominator);
 extern unsigned char data_ov002_022d0f98[];
 typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
 typedef struct {
@@ -16,7 +15,7 @@ void func_ov002_022ad5d8(Obj *p) {
     s.attr = 0x80006400;
     s.tile = 0x5000;
     if (p->mode == 3) v = p->value;
-    else v = func_020b3870((p->max - p->min) * (p->position - p->start) + (p->end - p->start) / 2, p->end - p->start);
+    else v = ((p->max - p->min) * (p->position - p->start) + (p->end - p->start) / 2) / (p->end - p->start);
     x = p->x + p->offset;
     x += v;
     y = p->y + 3;

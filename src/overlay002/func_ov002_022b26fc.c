@@ -11,7 +11,6 @@ typedef struct { u16 x, y, z, pad; } Entry;
 extern State data_ov002_022d0f98;
 extern unsigned int func_020117ac(int i);
 extern int func_02034784(void);
-extern int func_020b3870(int numerator, int denominator);
 extern int func_0207f05c(State *s, Entry *values, int count);
 extern void func_ov002_022b2660(int x, int y, int z, int s);
 typedef struct { unsigned w; unsigned short h; } Raw;
@@ -116,7 +115,7 @@ void func_ov002_022b26fc(char *self) {
         DRAW;
     }
     if (*(int *)(self + 0x3c)) {
-        POS(0xe0, func_020b3870(0x39 * *(int *)(self + 0x28), (*(int *)(self + 0x24) << 4) - 0x68) + 0x20);
+        POS(0xe0, 0x39 * *(int *)(self + 0x28) / ((*(int *)(self + 0x24) << 4) - 0x68) + 0x20);
         TILE(0x10300 + ((*(int *)(self + 0x20) == 3) + 2) * 128);
         DRAW;
     }

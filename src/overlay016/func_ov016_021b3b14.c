@@ -24,8 +24,8 @@ extern int func_0208df60(void);
 extern int func_0208e1cc(void);
 extern void func_02094504(int,int,int);
 extern void func_02094550(int *,int *,u32);
-extern u64 func_020b3808(u64,u64);
-extern u64 func_020b3814(u64,u64);
+extern u64 _ll_udiv(u64,u64);
+extern u64 _ull_mod(u64,u64);
 extern state_t data_02102c90[];
 struct Mode { u32 pad; u32 mode:3; u32 other:29; };
 extern struct Mode data_02104f4c;
@@ -84,8 +84,8 @@ int func_ov016_021b3b14(char *p) {
  value=func_02052ecc(&data_02105b70);
  if(value) {
  int lo,hi;
- for(lo=0;lo<8;lo++) { *(u32 *)(p+4)|=(u32)func_020b3814(value,10)<<(lo*4); value=func_020b3808(value,10); }
- for(hi=0;hi<4;hi++) { *(u32 *)(p+8)|=(u32)func_020b3814(value,10)<<(hi*4); value=func_020b3808(value,10); }
+ for(lo=0;lo<8;lo++) { *(u32 *)(p+4)|=(u32)_ull_mod(value,10)<<(lo*4); value=_ll_udiv(value,10); }
+ for(hi=0;hi<4;hi++) { *(u32 *)(p+8)|=(u32)_ull_mod(value,10)<<(hi*4); value=_ll_udiv(value,10); }
  *(u32 *)(p+8)|=0xffff0000;
  } else { *(u32 *)(p+4)=-1; *(u32 *)(p+8)=-1; }
  *(u32 *)(p+12)=-1; *(u32 *)(p+16)=-1;

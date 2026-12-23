@@ -1,4 +1,4 @@
-/* func_020b1e4c: unsigned int -> double bit construction (softfp: r0=low,
+/* _dfltu: unsigned int -> double bit construction (softfp: r0=low,
  * r1=high). Ships as asm: mwcc has no C-reachable `clz` idiom (see
  * src/main/func_02079e4c.c) and this function is CLZ-dependent end to
  * end, so a natural-C attempt can't reach the normalize step. Leaf, no
@@ -22,7 +22,7 @@
  *     bx    lr
  */
 
-asm double func_020b1e4c(unsigned int x) {
+asm double _dfltu(unsigned int x) {
     nofralloc
     cmp r0, #0x0
     mov r1, #0x0
