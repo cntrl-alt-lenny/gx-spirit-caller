@@ -1,0 +1,26 @@
+typedef struct {
+    char pad0[0x38];
+    int unk38;
+    char pad3c[0x59 - 0x3c];
+    unsigned char unk59;
+} Work;
+
+extern unsigned short data_ov004_02293bb0;
+extern Work *data_ov004_02293bb4;
+
+extern void func_ov004_021ecd50(void);
+extern void func_ov004_021f8be8(int a);
+extern int func_ov004_02200b60(int a, void (*fn)(void), int b, int c);
+
+void func_ov004_021ec9f4(void) {
+    if (data_ov004_02293bb0 == 0) {
+        if (data_ov004_02293bb4->unk59 != 0) {
+            return;
+        }
+        func_ov004_021f8be8(9);
+        data_ov004_02293bb4->unk59 = 1;
+    } else {
+        func_ov004_021f8be8(0x13);
+        data_ov004_02293bb4->unk38 = func_ov004_02200b60(0, func_ov004_021ecd50, 0, 0x78);
+    }
+}
