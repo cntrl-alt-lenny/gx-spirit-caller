@@ -4423,7 +4423,7 @@ src/overlay004/func_ov004_021f93cc.s:
     complete
     .text start:0x021f93cc end:0x021f94b0
 
-src/overlay004/func_ov004_021f94b0.s:
+src/overlay004/func_ov004_021f94b0.legacy_sp3.c:
     complete
     .text start:0x021f94b0 end:0x021f9594
 
