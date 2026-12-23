@@ -16,10 +16,14 @@ typedef struct {
     int field_2c;
 } Ctx;
 
-extern Ctx *data_ov012_021cc7a0[];
+
+extern struct {
+    char pad0[0xc4];
+    Ctx *contexts[10];
+} data_ov012_021cc6dc;
 
 void func_ov012_021caea8(int idx, int a1, int a2, int a3, void *a4, int a5) {
-    Ctx *self = data_ov012_021cc7a0[idx];
+    Ctx *self = data_ov012_021cc6dc.contexts[idx];
 
     if (a1 != -1) {
         func_0201e800(self, a1 & 0xffff);

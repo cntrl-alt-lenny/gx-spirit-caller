@@ -24,7 +24,8 @@ address, another symbol as base, or a target at or past the end still fails.
 A line is an error, and the check gives no verdict, when:
   * it does not have the five fields, or the evidence is empty;
   * the base is not a data symbol of that module at exactly `start`;
-  * `end` is not after `start`, or no symbol or section edge lies there;
+  * `end` is not after `start`, or no symbol or section edge lies there (only
+    the unnamed padding that rounds a section up to 32 bytes may follow);
   * a function lies inside the range;
   * the range overlaps another entry;
   * the evidence names no function of the region that loads an address inside
@@ -74,6 +75,7 @@ class _Module:
     symbols: dict[str, tuple[str, int]] = field(default_factory=dict)  # name -> (kind, address)
     functions: list[tuple[int, int, str]] = field(default_factory=list)
     edges: set[int] = field(default_factory=set)
+    section_ends: set[int] = field(default_factory=set)
     loads: list[tuple[int, int, str]] = field(default_factory=list)  # from, to, target module
 
 
@@ -108,6 +110,7 @@ def _read_modules(region_config: Path) -> dict[str, _Module]:
             for m in map(_SECTION.match, delinks.read_text(encoding="utf-8").splitlines()):
                 if m:
                     mod.edges.update((int(m.group(1), 16), int(m.group(2), 16)))
+                    mod.section_ends.add(int(m.group(2), 16))
     return modules
 
 
@@ -116,6 +119,13 @@ def _function_at(mod: _Module, address: int) -> str:
     if i >= 0 and mod.functions[i][0] <= address < mod.functions[i][1]:
         return mod.functions[i][2]
     return ""
+
+
+def _ends_cleanly(mod: _Module, end: int) -> bool:
+    """A symbol or a section edge lies at `end`, or only section padding follows."""
+    rounded = (end + 31) & ~31
+    return end in mod.edges or (
+        rounded in mod.section_ends and not any(end < a < rounded for _k, a in mod.symbols.values()))
 
 
 def load(root: Path, region: str) -> list[ProvenObject]:
@@ -161,7 +171,7 @@ def load(root: Path, region: str) -> list[ProvenObject]:
             raise fail(f"{base} is not a data symbol of {module} at 0x{start:08x}")
         if end <= start:
             raise fail(f"{base} ends at or before its start")
-        if end not in mod.edges:
+        if not _ends_cleanly(mod, end):
             raise fail(f"{base} ends at 0x{end:08x}, where no symbol or section edge lies")
         inside = {n: a for n, (_k, a) in mod.symbols.items() if start < a < end}
         for name in inside:

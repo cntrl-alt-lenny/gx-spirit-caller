@@ -335,6 +335,33 @@ class TestProvenObjects(_TreeCase):
         code, out = self._main("--version", "eur", "--root", str(root))
         self.assertEqual(code, 1, out)
 
+    def test_only_section_padding_may_follow_an_end_without_a_symbol(self):
+        def run(end, section_end):
+            entry = f"main\tdata_02100030\t0x02100030\t{end}\tfunc_02000020 clears the object"
+            root = self._tree(make_elf([(0x1c, ABS32, "data_02100034")]),
+                              make_elf([(0x1c, ABS32, ("data_02100030", 4))]))
+            config = root / "config/eur"
+            (config / "arm9/symbols.txt").write_text(
+                SYMBOLS + "data_02100034 kind:bss addr:0x02100034\n", encoding="utf-8")
+            (config / "arm9/relocs.txt").write_text(RELOCS, encoding="utf-8")
+            delinks = config / "arm9/delinks.txt"
+            delinks.write_text(f"    .bss start:0x02100000 end:{section_end} kind:bss align:32\n"
+                               + delinks.read_text(encoding="utf-8"), encoding="utf-8")
+            (config / "proven_objects.txt").write_text(entry + "\n", encoding="utf-8")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                code, out = self._main("--version", "eur", "--root", str(root), "--list")
+            return code, out + err.getvalue()
+
+        code, out = run("0x02100044", "0x02100060")
+        self.assertEqual(code, 0, out)
+        # A symbol in the gap, or a section that goes on after the padding.
+        for end, section_end in (("0x02100032", "0x02100040"), ("0x02100044", "0x02100080")):
+            with self.subTest(end=end, section_end=section_end):
+                code, out = run(end, section_end)
+                self.assertEqual(code, 2, out)
+                self.assertIn("where no symbol or section edge lies", out)
+
     def test_invalid_entries_give_no_verdict(self):
         good = ENTRY.split("\t")
 

@@ -17,3 +17,4 @@ overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_021b0a30, func_o
 overlay(2)	data_ov002_022ce288	0x022ce288	0x022ce950	func_ov002_021ae7b8 clears 0x6c8 bytes from the base
 overlay(2)	data_ov002_022cf16c	0x022cf16c	0x022d0f2c	func_ov002_021ae7b8 clears 0x1dc0 bytes from the base
 overlay(4)	data_ov004_0220b500	0x0220b500	0x0221159c	func_ov004_021dba08 clears 0x609c bytes from the base
+overlay(12)	data_ov012_021cc6dc	0x021cc6dc	0x021ccbec	func_ov012_021c9f48 clears 0x510 bytes from the base; only section padding follows
