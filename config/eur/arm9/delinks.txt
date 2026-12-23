@@ -19384,7 +19384,7 @@ src/main/_ull_mod.s:
 
 
 
-src/main/func_020b3850.s:
+src/main/_ull_mul.s:
     complete
     .text start:0x020b3850 end:0x020b3870
 

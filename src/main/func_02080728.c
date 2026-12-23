@@ -12,7 +12,7 @@ extern void func_02080d38(void);
 extern void func_02080cdc(void);
 extern void func_020808f0(void);
 
-asm void func_02080728(void) {
+asm void func_02080728(void *canvas, int chars, int width, int height, int bpp) {
     nofralloc
     stmdb sp!, {r4, r5, r6, lr}
     sub sp, sp, #0x18

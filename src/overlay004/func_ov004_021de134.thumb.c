@@ -5,8 +5,8 @@ int func_ov004_021de134(AossParams *params) {
     int result;
     if (params->scanCount == 0 || params->scanCount < -1 || params->scanInterval < -1
         || params->retryCount == 0 || params->retryCount < -1 || params->retryInterval < -1
-        || params->timeout < -1 || params->nameLength == 0 || params->nameLength > 0x100
-        || params->name[params->nameLength - 1] != 0)
+        || params->timeout < -1 || params->user.nameLength == 0 || params->user.nameLength > 0x100
+        || params->user.name[params->user.nameLength - 1] != 0)
         result = -1;
     else
         result = 0;

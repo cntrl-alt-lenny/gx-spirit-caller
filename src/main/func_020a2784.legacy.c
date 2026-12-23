@@ -4,8 +4,7 @@ typedef struct { char pad[0x24]; int lo,hi,cur; char tail[0x18]; } obj_t;
 typedef struct { volatile int field_0; int field_4,field_8,field_c,field_10; char pad[4]; int field_18; volatile int field_1c; } Obj_t;
 extern Node *func_020977c0(int unused0,int unused1);
 extern int func_02097ea4(obj_t *p,int val,int mode);
-/* The fourth parameter is unused; this caller supplies only three registers. */
-extern int func_02097f10();
+extern int func_02097f10(void *file, void *dst, int length);
 extern int func_02097ff0(int *self);
 extern int func_02098104(int *self,int a1,int a2,int a3,int a4);
 extern void func_02098388(Obj_t *obj);

@@ -17,7 +17,7 @@ extern void func_0205ffd4(int *a0,int a1,int a2);
 extern int func_020602c4(char *,char *,char *,int);
 extern int func_020603cc(char **ctx,char *line,int check);
 extern void func_020604b0(char *dst,char *src,int n);
-extern int func_020a73d4(int x,int unused1,int unused2);
+extern void *func_020a73d4(void *dst, int value, int size);
 extern int func_020a7440(unsigned char *p0,unsigned char *p1,int count);
 extern int func_020a978c(char *,char *,...);
 extern int func_020aaddc(const char *s);
@@ -116,7 +116,7 @@ int func_02058a08(char **ctx,char *entry,char *line) {
                 func_0205ffc0(ctx,data_02100504);
                 return 1;
             }
-            func_020a73d4((int)obj,0,0x20);
+            func_020a73d4(obj,0,0x20);
             I(obj,4)=I(st,0x1a0);
             I(obj,0)=0;
             func_020604b0(obj+8,work.name,0x15);

@@ -4,15 +4,15 @@
 int func_ov004_021de46c(AossScanList **out) {
     int result;
     int running;
-    AossBssDesc *buffer;
-    AossBssDesc *desc;
+    WMBssDesc *buffer;
+    WMBssDesc *desc;
     AossScanList *list;
     int ending;
     int count;
     int tries;
     int i;
     u32 message;
-    AossAlarm alarm;
+    OSAlarm alarm;
 
     ending = 0;
     result = -1;
@@ -20,19 +20,19 @@ int func_ov004_021de46c(AossScanList **out) {
     count = 0;
     tries = 0;
     if (data_ov004_022923d0 == 0 || data_ov004_022923dc == 0) return -1;
-    desc = data_ov004_022923d0(0x40 * sizeof(AossBssDesc));
+    desc = data_ov004_022923d0(0x40 * sizeof(WMBssDesc));
     if (desc == 0) return -1;
     buffer = desc;
-    if (func_ov004_021deb85_unk(0, 0, 0, 0x30bffe) != 0) {
+    if (func_ov004_021deb84(0, 0, 0, 0x30bffe) != 0) {
         func_0209360c(&alarm);
-        func_02093454(&alarm, AOSS_TICKS(8000), data_ov004_021de7e5, (void *)19);
+        func_02093454(&alarm, MS_TO_TICKS(8000), func_ov004_021de7e4, (void *)19);
         do {
             func_020924c0(&data_ov004_022923f0, &message, 1);
             switch (message) {
             case 19:
                 if (!ending) {
-                    if (tries != 0) count = func_ov004_021dec99_unk(desc, 0x40);
-                    if (func_ov004_021deb41_unk() == 0) goto stop;
+                    if (tries != 0) count = func_ov004_021dec98(desc, 0x40);
+                    if (func_ov004_021deb40() == 0) goto stop;
                     ending = 1;
                 }
                 break;
@@ -41,8 +41,8 @@ int func_ov004_021de46c(AossScanList **out) {
                     if (tries < 8) {
                         tries++;
                     } else {
-                        count = func_ov004_021dec99_unk(desc, 0x40);
-                        if (func_ov004_021deb41_unk() == 0) goto stop;
+                        count = func_ov004_021dec98(desc, 0x40);
+                        if (func_ov004_021deb40() == 0) goto stop;
                         ending = 1;
                     }
                 }
@@ -71,7 +71,7 @@ int func_ov004_021de46c(AossScanList **out) {
         *out = list;
         list->count = count;
         for (i = 0; i < count; i++) {
-            func_ov004_021de851_unk(desc, &list->entries[i]);
+            func_ov004_021de850(desc, &list->entries[i]);
             desc++;
         }
 stop:

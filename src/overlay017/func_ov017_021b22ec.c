@@ -8,7 +8,7 @@ extern void func_0208d1e4(int),func_02005bfc(int),func_02001a34(int),func_02001d
 extern void func_0208e318(int *,int,int,int,int);
 extern void func_0208e2f4(void *,int,int);
 extern void func_0208c8cc(u32,u32,u32),func_0208da2c(int),func_0208c8b0(u32);
-extern void func_0208d7ac(u16),func_0208d8c0(u16),func_0208d6f4(u16),func_0208d138(u16),func_0208d0bc(u16),func_0208d030(u16),func_0208cfa4(u16);
+extern void func_0208d7ac(int),func_0208d8c0(int),func_0208d6f4(int),func_0208d138(int),func_0208d0bc(int),func_0208d030(int),func_0208cfa4(int);
 extern void func_0201d5c0(int,int);
 extern int func_0202adf8(int);
 extern void func_0202ae1c(int),func_0202c070(int);

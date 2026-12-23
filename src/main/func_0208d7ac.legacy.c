@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 extern u16 data_021a6304[];
 extern void func_0208dce4(int mask);
-void func_0208d7ac(u16 v)
+void func_0208d7ac(int v)
 {
     u16 t = data_021a6304[7];
     u16 c = data_021a6304[0];

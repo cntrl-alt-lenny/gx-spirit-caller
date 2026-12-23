@@ -20,7 +20,7 @@ extern void func_0207b038(int a0);
 extern int func_0209e0f0(int a0, int a1);
 extern int func_0209e4f8(void);
 extern int func_0209de74(void);
-extern void *func_0209e8d0(void *arg);
+extern int func_0209e8d0(void *arg);
 extern int func_0209f1b0(int a0);
 extern void func_0207ae74(func_0207ae74_t *self);
 extern void func_0207ab68(void *arg);

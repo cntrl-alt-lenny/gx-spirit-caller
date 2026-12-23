@@ -5,7 +5,7 @@ struct V810;
 extern int func_0207de6c(hdr_0207de6c_t *hdr);
 extern void func_02097810(struct V810 *self);
 extern int func_020aaddc(const char *s);
-extern int func_02097700(node_t *a0, int a1, int a2);
+extern int func_02097700(node_t *a0, const char *a1, int a2);
 extern int func_020975f0(Dev *dev, int a1, int a2, int a3, int a4, int a5, void *cb_a, void *cb_b);
 extern void func_02097668(node_t *n);
 typedef struct { unsigned int magic; int size; } Block;
@@ -34,7 +34,7 @@ int func_0207dd20(Archive *self, const char *name, Header *file)
     self->fat = fat;
     image = (unsigned int)img + 8;
     self->image = (char *)image;
-    if (func_02097700((node_t *)self, (int)name, func_020aaddc(name)) == 0) return 0;
+    if (func_02097700((node_t *)self, name, func_020aaddc(name)) == 0) return 0;
     if (func_020975f0((Dev *)self, image, (unsigned int)fat + 12 - image, fat->size - 12, (unsigned int)fnt + 8 - image, fnt->size - 8, 0, 0) != 0) return 1;
     func_02097668((node_t *)self);
     return 0;

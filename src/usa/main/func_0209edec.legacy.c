@@ -3,6 +3,8 @@
  * Style A epilogue (sub sp #4 + pop{regs,lr}+bx lr) -> legacy tier.
  */
 
+typedef struct Callback Callback;
+
 typedef struct {
     /* 0x00 */ int   f_0;      /* pointer/handle, guarded for cache-clean */
     /* 0x04 */ unsigned short f_4;     /* count/flag */
@@ -19,7 +21,7 @@ extern int  func_0209dc3c(int a, int b, void *p);
 extern void func_0209dd68(int idx, int b);
 extern void func_0209ed9c(ctx_0209eee0_t *c);
 
-int func_0209edec(int arg0, ctx_0209eee0_t *c) {
+int func_0209edec(void (*callback)(Callback *), ctx_0209eee0_t *c) {
     int r0;
     int x, y;
 
@@ -49,7 +51,7 @@ ret6:
 
 cont:
     func_0209ed9c(c);
-    func_0209dd68(7, arg0);
+    func_0209dd68(7, (int)callback);
     func_02092800(c, 0x40);
     if (c->f_4 != 0) {
         func_02092800((void *)c->f_0, c->f_4);

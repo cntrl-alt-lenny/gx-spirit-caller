@@ -20,6 +20,6 @@ static inline void Load(void *src, u32 off, u32 len) {
     DMA_COPY(src, p + off, len);
 }
 
-void func_0208fd90(void *src, u32 off, u32 len) {
+void func_0208fd90(void *src, int off, u32 len) {
     Load(src, off, len);
 }

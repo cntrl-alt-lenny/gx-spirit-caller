@@ -1,0 +1,10 @@
+#include "ov004_wifi.h"
+
+void func_ov004_021ebd60(void) {
+    if (func_ov004_021e36b0() != 0) {
+        return;
+    }
+    func_ov004_021f8b84();
+    func_ov004_021f8be8(7);
+    func_ov004_021e7958(func_ov004_021ebd20);
+}

@@ -34,8 +34,7 @@ extern void func_020896cc(Manager *self, const char *name, int a, int b);
 extern void *func_02089938(char *ptr, int size);
 extern void func_0208c840(void);
 extern int func_02097e18(void *self, int a1);
-/* The read wrapper ignores its fourth parameter; this caller supplies three. */
-extern int func_02097f10();
+extern int func_02097f10(void *file, void *dst, int length);
 extern int func_02097ff0(int *self);
 extern int func_02098088(Obj_t *self, Pair p);
 extern int func_0209815c(Pair *out, const char *name);

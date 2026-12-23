@@ -5,12 +5,7 @@
  * 004: joins the access point's "ESSID-AOSS" network, talks to it over UDP port
  * 0x5790 and collects the wireless settings it hands out. */
 
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned int u32;
-typedef unsigned long long u64;
+#include "ov004_sdk.h"
 
 /* One item of a message. `next` is the offset of the following item, 0 for the
  * last one. All numbers are big-endian. */
@@ -37,35 +32,7 @@ typedef struct {
     u32 value;
 } AossValueBlock;
 
-/* The settings handed out, as the caller gets them: keys and names closed
- * with a 0. */
-typedef struct {
-    u8 wep64Keys[4][6];
-    char wep64Name[33];
-    u8 wep128Keys[4][14];
-    char wep128Name[33];
-    char tkipKey[64];
-    char tkipName[33];
-    char aesKey[64];
-    char aesName[33];
-} AossSettings;
-
-/* What the caller asks for, and the result. */
-typedef struct {
-    u16 security;       /* wanted ciphers, then the ones received */
-    u8 kind;
-    u8 pad3;
-    u16 nameLength;     /* with the closing 0 */
-    u8 name[0x100];
-    s16 scanCount;      /* -1 in these five: the default */
-    s16 scanInterval;
-    s16 retryCount;
-    s16 retryInterval;
-    s16 timeout;
-    u8 mac[6];
-    u8 result;
-    AossSettings settings;
-} AossParams;
+#include "ov004_aoss_params.h"
 
 /* How often to try something, and the pause in milliseconds. */
 typedef struct {
@@ -129,8 +96,14 @@ typedef struct {
 /* One network found by a scan. */
 typedef struct {
     int length;
-    char name[0x4c];
-    int flags;
+    char name[0x20];
+    int channel;
+    u8 unk28[8];
+    u8 bssid[6];
+    int rateCount;
+    u8 rates[16];       /* in 500 kbit/s, 0x80: a basic rate */
+    int beaconPeriod;
+    int flags;          /* 1: an access point, 2: ad hoc */
 } AossScanEntry;
 
 typedef struct {
@@ -296,39 +269,50 @@ extern int func_ov004_021dd648(AossParams *params);
 
 /* The wireless driver. */
 typedef struct {
-    u8 unk0[0xc0];
-} AossBssDesc;
+    u16 mask;
+    u8 rate;            /* in 500 kbit/s */
+} AossRate;
 
 typedef struct {
     u8 size;            /* 1: 5 bytes, 2: 13, 3: 16 */
     u8 index;
 } AossWepHeader;
 
-typedef struct {
-    u8 state[0x2c];
-} AossAlarm;
+extern OSMessageQueue data_ov004_022923f0;
+extern void func_ov004_021de7e4(void *message);      /* alarm: posts the message */
 
-typedef struct AossMessageQueue AossMessageQueue;
-extern AossMessageQueue data_ov004_022923f0;
-extern void data_ov004_021de7e5(void *message);      /* alarm: posts the message */
-extern int func_020924c0(AossMessageQueue *queue, u32 *message, int flags);
-extern void func_0209360c(AossAlarm *alarm);
-extern void func_02093454(AossAlarm *alarm, u64 delay, void (*handler)(void *), void *arg);
-extern void func_020933bc(AossAlarm *alarm);
-
-extern void func_ov004_021de80d_unk(AossScanList *out, AossBssDesc *desc, int joined);
-extern void func_ov004_021de81d_unk(AossJoin *join, AossBssDesc *desc);
-extern void func_ov004_021de851_unk(AossBssDesc *desc, AossScanEntry *entry);
-extern int func_ov004_021de9e9_unk(AossBssDesc *desc, void *wepKey, u32 mode);
-extern int func_ov004_021deb01_unk(void);
-extern int func_ov004_021deb41_unk(void);
-extern int func_ov004_021deb85_unk(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
-extern int func_ov004_021dec99_unk(AossBssDesc *desc, int count);
+extern void func_ov004_021de80c(AossScanList *out, WMBssDesc *desc, int joined);
+extern void func_ov004_021de81c(AossJoin *join, WMBssDesc *desc);
+extern void func_ov004_021de850(WMBssDesc *desc, AossScanEntry *entry);
+extern int func_ov004_021de9e8(WMBssDesc *desc, void *wepKey, u32 mode);
+extern int func_ov004_021deb00(void);
+extern int func_ov004_021deb40(void);
+extern int func_ov004_021deb84(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
+extern int func_ov004_021dec98(WMBssDesc *desc, int count);
 extern int func_ov004_021de5fc(void);
 extern int func_ov004_021de288(AossJoin *join, AossScanList *out);
 extern int func_ov004_021de46c(AossScanList **out);
 
-/* The SDK's OS_MilliSecondsToTicks. */
-#define AOSS_TICKS(ms) ((u64)(33514 * (u64)(ms) / 64))
+/* How far the driver has come: 1 initialised, 3 idle, 5 scanning, 7 joined; 2, 4,
+ * 6 and 8 while an answer is awaited. */
+extern int data_ov004_02292558;
+extern u8 *data_ov004_02292540;                     /* the wireless manager's work */
+extern u32 data_ov004_02292544;                     /* what to scan for */
+extern WCMConfig *data_ov004_02292548;
+extern u32 data_ov004_0229254c;                     /* how to join */
+extern const u8 *data_ov004_02292550;               /* the bssid to scan for */
+extern const u8 *data_ov004_02292554;               /* the name to scan for */
+extern void (*data_ov004_0229255c)(int message, int value);
+extern WMBssDesc *data_ov004_02292560;            /* the network to join */
+extern void *data_ov004_02292564;                   /* its key, the start of the memory */
+extern u8 data_ov004_02292568[6];
+extern u8 data_ov004_02292570[0x20];
+extern const AossRate data_ov004_0220a30c[12];
+
+extern void func_ov004_021de7f8(int message, int value);        /* the driver's: posts the message */
+extern int func_ov004_021de8f0(void (*handler)(int message, int value), void *memory, int size);
+extern int func_ov004_021dea98(void);
+extern int func_ov004_021dece4(void);                           /* finishes the step awaited */
+extern void func_ov004_021ded68(s16 *answer);
 
 #endif

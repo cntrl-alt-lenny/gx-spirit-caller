@@ -15,7 +15,7 @@
  * shape).
  */
 
-asm void func_020944a4(int unused0, int unused1, int unused2) {
+asm void func_020944a4(const void *src, void *dst, unsigned int size) {
     nofralloc
     mov     ip, #0x0
 loop_top:

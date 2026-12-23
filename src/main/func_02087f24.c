@@ -1,5 +1,5 @@
 /* func_02087f24: deref-then-tail-call. tail-call
- * func_02087954(*p).
+ * func_02087954(*handle, frames); frames stays in r1.
  *
  *     ldr ip, .L_02087f30
  *     ldr r0, [r0, #0x0]
@@ -7,8 +7,8 @@
  *  .L_02087f30: .word func_02087954
  */
 
-extern int func_02087954(int x);
+extern void func_02087954(void *player, int frames);
 
-int func_02087f24(int *p) {
-    return func_02087954(*p);
+void func_02087f24(void **handle, int frames) {
+    func_02087954(*handle, frames);
 }

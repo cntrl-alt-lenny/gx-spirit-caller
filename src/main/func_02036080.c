@@ -44,7 +44,7 @@ extern int func_020875c8(unsigned int *p);
 /* Both wrappers forward r1 to their callees (020951d0 and 02087954). */
 extern void func_02087e2c(unsigned char **pp, int value);
 extern void func_02087eb0(int **pp);
-extern int func_02087f24(int *p, int frames);
+extern void func_02087f24(void **handle, int frames);
 
 void func_02036080(Entry *p, unsigned short frames) {
     int kind;
@@ -56,19 +56,19 @@ void func_02036080(Entry *p, unsigned short frames) {
     if (frames == 0) {
         switch (kind) {
         case 1:
-            func_02087f24((int *)&p->obj, 0);
+            func_02087f24(&p->obj, 0);
             func_02087eb0((int **)&p->obj);
             func_02036060();
             func_02035ff4((unsigned char *)p);
             break;
         case 3:
-            func_02087f24((int *)&p->obj, 0);
+            func_02087f24(&p->obj, 0);
             func_02087eb0((int **)&p->obj);
             func_02036060();
             func_02035ff4((unsigned char *)p);
             break;
         case 2:
-            func_02087f24((int *)&p->obj, 0);
+            func_02087f24(&p->obj, 0);
             func_02087eb0((int **)&p->obj);
             func_02036060();
             func_02035ff4((unsigned char *)p);
@@ -100,7 +100,7 @@ void func_02036080(Entry *p, unsigned short frames) {
         case 1:
         case 2:
         case 3:
-            func_02087f24((int *)&p->obj, frames);
+            func_02087f24(&p->obj, frames);
             func_02087e2c((unsigned char **)&p->obj, 0);
             break;
         case 4:

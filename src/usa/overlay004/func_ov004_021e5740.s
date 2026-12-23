@@ -1,0 +1,56 @@
+; func_ov004_021e5740 - byte-exact ARM disassembly of USA overlay 4.
+
+        .text
+        .extern data_ov004_02208e0c
+        .extern data_ov004_022938bc
+        .extern func_ov004_021e4964
+        .extern func_ov004_021e5690
+        .extern func_ov004_0220086c
+        .global func_ov004_021e5740
+        .arm
+func_ov004_021e5740:
+    stmdb sp!, {r4, lr}
+    sub sp, sp, #0x8
+    ldr r1, _LIT0
+    ldr r2, _LIT1
+    ldr lr, [r1]
+    ldr r1, _LIT2
+    ldr ip, [lr, #0x90]
+    ldrh r3, [r2, #0x62]
+    ldr r2, [ip]
+    mov r4, r0
+    and r0, r2, r1
+    mov r0, r0, lsr #0x10
+    str r0, [sp]
+    ldr r0, [ip]
+    and r0, r0, #0xff
+    sub r2, r0, #0xc
+    str r0, [sp, #0x4]
+    str r2, [sp, #0x4]
+    cmp r2, r3
+    ble .L_64
+    ldrb r0, [lr, #0x11d]
+    mov r1, #0x2
+    bl func_ov004_021e4964
+    add sp, sp, #0x8
+    ldmia sp!, {r4, pc}
+.L_64:
+    ldrb r0, [lr, #0x11d]
+    mov r2, r3
+    mov r1, #0x2
+    bl func_ov004_021e4964
+    ldr r0, _LIT0
+    mov r1, #0x3
+    ldr r0, [r0]
+    mov r2, #0xc0
+    ldrb r0, [r0, #0x11d]
+    bl func_ov004_021e4964
+    ldr r1, _LIT3
+    mov r0, r4
+    bl func_ov004_0220086c
+    add sp, sp, #0x8
+    ldmia sp!, {r4, pc}
+_LIT0: .word data_ov004_022938bc
+_LIT1: .word data_ov004_02208e0c
+_LIT2: .word 0x01ff0000
+_LIT3: .word func_ov004_021e5690

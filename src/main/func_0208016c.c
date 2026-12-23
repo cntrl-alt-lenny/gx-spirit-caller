@@ -16,10 +16,10 @@ typedef struct {
     unsigned short fa;        /* 0x0a */
 } T;
 
-extern int  func_02081988(int a, T *p);
+extern int  func_02081988(void *file, T *p);
 extern void func_02081b48(void);
 
-void func_0208016c(T *p, int arg1) {
+void func_0208016c(T *p, void *arg1) {
     int sel;
     p->f8 = (unsigned short)(func_02081988(arg1, p) - 1);
     if (p->f8 != 0)

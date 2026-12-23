@@ -19,15 +19,14 @@ typedef struct {
 } Obj_t;
 extern void func_02098388(Obj_t *obj);
 extern int func_02098104(int *self, int a1, int a2, int a3, int a4);
-/* Both calls pass only three arguments. The thunk ignores its fourth parameter. */
-extern int func_02097f10();
+extern int func_02097f10(void *file, void *dst, int length);
 extern int func_02097ff0(int *self);
 extern void func_020945f4(void *p, int v, unsigned n);
 extern int func_02097ce8(int a0, int a1, int a2, int a3);
 
 static inline void readPart(int *buf, Device *o, Table *table, char *dst) {
     if (func_02098104(buf, (int)o, table->offset, table->offset + table->length, -1)) {
-        if (func_02097f10((int)buf, (int)dst, table->length) < 0) {
+        if (func_02097f10(buf, dst, table->length) < 0) {
             func_020945f4(dst, 0, table->length);
         }
         func_02097ff0(buf);

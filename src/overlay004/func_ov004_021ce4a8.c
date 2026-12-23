@@ -64,7 +64,7 @@ void func_ov004_021ce4a8(void) {
    func_02009494(self->records);
    func_ov004_021d8cd0(data_ov004_022915e8);
    func_0208c884((u16 *)0x0400106c,-16);
-   *(u16 *)0x04001050=0;
+   *(volatile u16 *)0x04001050=0;
   }
   self->recordsChanged=0;
  }

@@ -13,7 +13,7 @@
  * used throughout the engine.
  */
 
-asm void OS_DisableIrq(void) {
+asm int OS_DisableIrq(void) {
     nofralloc
     mrs     r0, cpsr
     orr     r1, r0, #0x80

@@ -13,7 +13,7 @@
 #include <nitro/types.h>
 extern int func_0209153c();  // OS_VSPrintf
 
-s32 OS_SPrintf(s8 *buffer, const s8 *format, ...)
+s32 OS_SPrintf(char *buffer, const char *format, ...)
 {
     void *args = (void *)((u32 *)((u32)&format & ~0x3) + 1); // hack since mwccarm doesn't have <stdarg.h> apparently
     return func_0209153c(buffer, format, args);

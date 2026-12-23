@@ -1,0 +1,64 @@
+#include "ov004_wifi.h"
+
+extern u8 data_ov004_02293bac;
+extern u16 data_ov004_02293bb0;
+
+void func_ov004_021eca80(int direction) {
+    int moved = 1;
+
+    switch (data_ov004_02293bac) {
+    case 0:
+        if (direction == 1) {
+            if (data_ov004_02293bb0 == 0) {
+                data_ov004_02293bac = 4;
+            } else {
+                func_ov004_021f8be8(0x13);
+                data_ov004_02293bb4->scrollTask = func_ov004_02200b60(0, func_ov004_021ecd50, 0, 0x78);
+                return;
+            }
+        } else if (data_ov004_02293bb4->visibleCount > 1) {
+            data_ov004_02293bac++;
+        } else {
+            moved = 0;
+        }
+        break;
+    case 1:
+    case 2:
+        if (direction == 1) {
+            data_ov004_02293bac--;
+        } else if (data_ov004_02293bb4->visibleCount > data_ov004_02293bac + 1) {
+            data_ov004_02293bac++;
+        } else {
+            moved = 0;
+        }
+        break;
+    case 3:
+        if (direction == 1) {
+            data_ov004_02293bac--;
+        } else {
+            func_ov004_021ec958();
+            return;
+        }
+        break;
+    case 4:
+        if (direction == 1) {
+            moved = 0;
+        } else {
+            data_ov004_02293bb0 = 0;
+            data_ov004_02293bac = 0;
+            func_ov004_021ed0f0();
+            func_ov004_021f78e0(0);
+        }
+        break;
+    }
+
+    if (moved == 0) {
+        if (data_ov004_02293bb4->refused == 0) {
+            func_ov004_021f8be8(9);
+            data_ov004_02293bb4->refused = 1;
+        }
+    } else {
+        func_ov004_021f8be8(8);
+        func_ov004_021ecbe4();
+    }
+}

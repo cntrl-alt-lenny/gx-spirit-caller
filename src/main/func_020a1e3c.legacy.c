@@ -21,12 +21,12 @@ extern void OS_RestoreIrq(int mask);
 
 typedef struct {
     char _pad[0x14e4];
-    int  f_14e4;
+    void *f_14e4;
 } state_021a98fc_inner_t;
 
 extern state_021a98fc_inner_t *data_021a98fc;
 
-void func_020a1e3c(int arg) {
+void func_020a1e3c(void *arg) {
     int saved = OS_DisableIrq();
     data_021a98fc->f_14e4 = arg;
     OS_RestoreIrq(saved);

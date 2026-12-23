@@ -7,7 +7,7 @@
 
 extern char data_021a8394[];
 
-asm void func_02099c38(void) {
+asm void func_02099c38(int mask) {
     nofralloc
     ldr     r1, =data_021a8394
 loop_top:

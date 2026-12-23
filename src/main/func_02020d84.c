@@ -14,7 +14,7 @@ extern void func_0208d1e4(int a0);
 extern void func_02094504(int value, void *dst, int size);
 extern int func_0208cc90(void);
 extern void func_0208da2c(int a0);
-extern void func_0208d138(u16 v);
+extern void func_0208d138(int v);
 extern void func_0208c8cc(u32 a,u32 b,u32 c);
 extern void func_0208c8b0(u32 v);
 extern void func_0208c884(u16 *a0,int a1);
