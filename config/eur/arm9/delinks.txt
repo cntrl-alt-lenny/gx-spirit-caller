@@ -19023,7 +19023,7 @@ src/main/func_020a32e4.c:
     complete
     .text start:0x020a32e4 end:0x020a3308
 
-src/main/func_020a3308.s:
+src/main/func_020a3308.legacy_sp3.c:
     complete
     .text start:0x020a3308 end:0x020a333c
 
