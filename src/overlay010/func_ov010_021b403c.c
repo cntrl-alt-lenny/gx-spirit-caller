@@ -83,7 +83,7 @@ int func_ov010_021b403c(void) {
     int row = func_ov005_021ac9c8(data_ov010_021b9260.list);
     int height = row * func_ov005_021ab108(data_ov010_021b9260.layout, 4) - 151;
     if (height < 0) height = 0;
-    else height += row - (int)(func_020b3870(height, row) >> 32);
+    else height += row - height % row;
     return height;
 }
 
@@ -238,7 +238,7 @@ void func_ov010_021b46a8(int key, Rect *touched) {
     Screen *s = &data_ov010_021b9260;
     int row = func_ov005_021ac9c8(data_ov010_021b9260.list);
     int index = 0;
-    if (row > 0) index = func_020b3870(touched->top - 0x24, row);
+    if (row > 0) index = (touched->top - 0x24) / row;
     if (s->mode != 2) return;
     if (touched->bottom - touched->top < row) return;
     if (index == s->cursor.index) {
@@ -292,7 +292,7 @@ int func_ov010_021b4884(SpriteEntry **out) {
     } else if (s->list->state == 0) {
         count = func_ov005_021ac9c8(s->list);
         if (count > 0) {
-            rest = (int)(func_020b3870(position, count) >> 32);
+            rest = position % count;
             if (rest >= (count >> 1)) {
                 position += count;
                 s->flags.bit.redraw = 1;
@@ -466,8 +466,8 @@ int func_ov010_021b4fdc(int step) {
     if (data_ov010_021b9260.fade < 0) s->fade = 0;
     total = s->fadeLength;
     current = s->fade;
-    shade = func_020b3870((total - current) * 15, total);
-    blend = func_020b3870(current * 16, total);
+    shade = (total - current) * 15 / total;
+    blend = current * 16 / total;
     *(volatile u16 *)0x04001008 |= 0x40;
     inverse = 16 - blend;
     func_0208e318((int *)0x04001050, 17, 8, blend, inverse);
@@ -509,8 +509,8 @@ int func_ov010_021b5168(int step) {
     if (data_ov010_021b9260.fade < 0) s->fade = 0;
     current = s->fade;
     total = s->fadeLength;
-    shade = func_020b3870(current * 15, total);
-    blend = func_020b3870(current * 16, total);
+    shade = current * 15 / total;
+    blend = current * 16 / total;
     *(volatile u16 *)0x04001008 |= 0x40;
     inverse = 16 - blend;
     func_0208e318((int *)0x04001050, 17, 8, inverse, blend);

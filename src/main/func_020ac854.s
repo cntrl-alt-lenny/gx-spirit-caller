@@ -5,7 +5,7 @@
         .text
         .extern data_020c36d4
         .extern data_020c3754
-        .extern func_020b3808
+        .extern _ll_udiv
         .global func_020ac854
         .arm
 func_020ac854:
@@ -60,7 +60,7 @@ func_020ac854:
     mov r1, r0
     mov r3, r9, asr #0x1f
     mov r2, r9
-    bl func_020b3808
+    bl _ll_udiv
     str r0, [sp, #0xc]
     str r1, [sp, #0x8]
 .L_4b4:
@@ -184,7 +184,7 @@ func_020ac854:
     mov r3, r9, asr #0x1f
     mov r1, r0
     mov r2, r9
-    bl func_020b3808
+    bl _ll_udiv
     str r0, [sp, #0xc]
     str r1, [sp, #0x8]
 .L_668:

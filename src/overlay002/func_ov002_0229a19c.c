@@ -28,7 +28,7 @@ extern int func_02021190(int,int);
 extern int func_020211b4(int,int);
 extern void func_0200ad0c(int);
 extern int func_0200f854(u16,u16,u32,u32,u32);
-extern void func_02005800(int);
+extern void func_02005800(void (*callback)(void));
 extern void func_0202bb88(void);
 extern void func_ov002_0229a0a4(void);
 extern char data_ov002_022d0f7c[], data_ov002_022d0f98[];
@@ -76,7 +76,7 @@ int func_ov002_0229a19c(void) {
     func_020211b4(3,0x70);
     func_0200ad0c(0x70);
     func_0200f854(3,0x10,0x18000,0,0x3000);
-    func_02005800((int)func_ov002_0229a0a4);
+    func_02005800(func_ov002_0229a0a4);
     func_0202bb88();
     return 1;
 }

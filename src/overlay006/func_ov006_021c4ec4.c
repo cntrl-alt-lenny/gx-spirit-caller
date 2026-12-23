@@ -11,9 +11,9 @@ extern void func_02094504(int a, void *b, int c);
 extern void func_02001d0c(void *ctx, int mode, int n);
 extern void func_02001d68(int val);
 extern void func_02001d98(void *ctx, int val);
-extern void *func_0202c0c0(int id);
-extern int func_02005554(void *handle, int a, int b);
-extern void func_02004f58(void *ctx, void *a, void *b, int c, int d, int e);
+extern char *func_0202c0c0(int id);
+extern int func_02005554(char *handle, int a, int b);
+extern void func_02004f58(void *ctx, char *a, void *b, int c, int d, int e);
 
 int func_ov006_021c4ec4(char *a) {
     char *p = (char *)func_0208dd9c() + 0x2040 + 0x4000;

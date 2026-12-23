@@ -55,7 +55,7 @@ extern char data_ov018_021ad738[]; /* cell-archive id table [mode<<5 + n*4]  */
  *   021ab48c  MMIO scroll reset + 2 func_ov018_021aa5fc cell re-seeds
  * batch 2 (6):
  *   021acda0  confirm-state tick — bind-base + OamCtl.b0 (==1) + state switch
- *   021accc8  fade countdown — func_020b3870 divmod + direct-MMIO + const-reuse
+ *   021accc8  fade countdown — _s32_div_f divmod + direct-MMIO + const-reuse
  *   021ab054  D-pad count handler — bind-base flag ops, const-reuse -1, op-order
  *   021aaa88  cell-run draw (func_0207f934) — RETURNS the drawn count
  *   021aace4  gauge cell draw (func_0207f934 sibling) — RETURNS the count
@@ -111,7 +111,7 @@ extern char data_ov018_021ad738[]; /* cell-archive id table [mode<<5 + n*4]  */
  *     (/60 then /17) + the same +0x66/+0x900 split. Magic-constant repro is
  *     permuter-class.
  *   021ace68 (0x118) RGB555->HSV decompose: heavy min/max-chain branching + 3x
- *     func_020b3870 divmod + 3-way hue dispatch. Reconstructable but very
+ *     _s32_div_f divmod + 3-way hue dispatch. Reconstructable but very
  *     fiddly; near-permuter.
  *   021acf80 (0x198) HSV->RGB recombine: magic-multiply divisions (0xb60b60b7,
  *     0x80808081, 0x88888889) + 6-way sextant switch. Permuter-class.

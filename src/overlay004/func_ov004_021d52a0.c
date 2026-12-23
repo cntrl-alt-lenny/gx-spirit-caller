@@ -2,8 +2,8 @@
 
 extern void *func_0203268c(void);
 extern int func_020337b8(void *o, int a);
-extern int func_0202c0c0(int id);
-extern void func_ov004_021d8798(void *p, int a, int b);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d8798(void *p, char *a, int b);
 extern int func_ov004_021d3f44(Ov004State *p);
 extern int data_ov004_022915e8;
 

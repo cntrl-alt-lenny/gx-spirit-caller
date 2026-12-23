@@ -2,7 +2,7 @@ typedef struct { int x, y, z; } Vec;
 typedef struct { Vec v; short id; signed char mode; unsigned char flags; } State;
 typedef struct { unsigned int a, b, c; } Entry;
 extern void *func_02022224(void);
-extern int func_020224c0(char *base, int mode, int val);
+extern int func_020224c0(void *base, int mode, int val);
 extern int func_02022580(int arg0);
 extern void *func_02022608(int a0, int *a1);
 extern int (*data_020c6894[])(int, int, State *, Vec *, Vec *);

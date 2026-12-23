@@ -28,7 +28,8 @@ typedef struct {
     int pad1c[3];
 } Config;
 
-typedef struct { int pad[11]; int cells; } Bank;
+typedef struct { int unk0, unk4; } Cell;
+typedef struct { int pad[11]; Cell *cells; } Bank;
 typedef struct {
     void *state;
     void *unk04;
@@ -96,10 +97,10 @@ extern void Task_InvokeLocked(void *p);
 extern int func_0201d47c(Config *config);
 extern int func_0201e5b8(Config *config);
 extern void func_0201e7e0(void);
-extern int func_0201e964(int mode, int cell, int *pos, int z3, int s0, int s1, int s2, int s3, int s4, int s5, int s6, int s7);
+extern void *func_0201e964(int which, void *src, void *offset, int index, int mode, void *matrix, int slot, int priority, int tile, int palette, int objmode, int mosaic);
 extern void func_0201ef3c(void *state, Bank **bank, int *loaded);
 extern void func_0201ef90(void **state, void **b, Bank **bank, int tiles, int colors, int f, char **paths, int h, int size, int *loaded);
-extern char *func_0202c0c0(int index);
+extern char *func_0202c0c0(int id);
 extern char *func_0208df0c(void);
 extern char *func_0208df60(void);
 extern char *func_0208e1cc(void);
@@ -313,7 +314,7 @@ int func_ov017_021b7010(Screen *self) {
     pos[1] = y << 12;
     if (!(self->hidden & 4)) {
         func_0201e964(1, self->parts[0].bank->cells, pos, 0, 0, 0, 0, 3, 0, 0, 0, 0);
-        func_0201e964(1, self->parts[0].bank->cells + 8, pos, 0, 0, 0, 4, 3, 0, 0, 0, 0);
+        func_0201e964(1, &self->parts[0].bank->cells[1], pos, 0, 0, 0, 4, 3, 0, 0, 0, 0);
         func_0201e964(1, self->parts[1].bank->cells, pos, 0, 0, 0, 1, 3, 0x6000, 0x200, 0, 0);
         func_0201e964(1, self->parts[2].bank->cells, pos, 0, 0, 0, 3, 3, 0xa000, 0x400, 0, 0);
         if (!(self->hidden & 8) && self->wear != 6 && self->wear != 11) {

@@ -1,5 +1,5 @@
-/* func_ov011_021cc6dc: scale arg0 by 0xFF and feed it through 020b3870 with a
- * mode-derived shift (0x400 << (12 + (arg1==1))), then a second 020b3870 with
+/* func_ov011_021cc6dc: scale arg0 by 0xFF and feed it through 020b377c with a
+ * mode-derived shift (0x400 << (12 + (arg1==1))), then a second 020b377c with
  * a count of 3 (arg1==0) or 1. */
 #include "ov011_core.h"
 extern int func_020b377c(int a, int b);

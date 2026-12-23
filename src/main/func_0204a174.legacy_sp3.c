@@ -12,7 +12,6 @@ extern unsigned int func_020459f0(unsigned int limit);
 extern int func_02068a20(Obj02068ab4 *self, const u8 *name, int fallback);
 extern void func_02068b1c(void *p0, void *p1, int unused2);
 extern void func_02068ca8(void *p, int unused1, int unused2, int unused3);
-extern int func_020b3870(int, int);
 extern const int data_020bed38[];
 extern unsigned char data_020ff974[];
 #define LIST (*(void **)((char *)func_020498f0() + 0xe4))
@@ -39,7 +38,7 @@ void func_0204a174(void)
         if (selected == func_02068cb8(LIST) - 1) break;
         if (selected > 0) previous = bounds[selected - 1];
         else previous = 0;
-        percent = func_020b3870(data_020bed38[selected] * 100, sum);
+        percent = data_020bed38[selected] * 100 / sum;
         bounds[selected] = percent + previous;
         if (roll < (unsigned int)bounds[selected]) break;
     }

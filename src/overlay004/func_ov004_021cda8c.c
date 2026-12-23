@@ -6,7 +6,7 @@ extern void *func_0201d030(void);
 extern int func_0201d0e8(void);
 extern int func_0201d34c(void);
 extern void func_0201d398(void);
-extern void *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 /* This caller supplies a fourth argument although the callee uses only three. */
 extern void func_ov004_021c9dd4(void *, void *, int, int);
 extern void func_ov004_021ca0a4(Record *self, int a, int x, int y, int priority, int index);
@@ -19,7 +19,7 @@ extern void func_ov004_021cc97c(void);
 extern void func_ov004_021cca30(void);
 extern void func_ov004_021cd6c4(void);
 extern int func_ov004_021cd924(void);
-extern int func_ov004_021d8798(void *, void *, int);
+extern int func_ov004_021d8798(void *, char *, int);
 extern int func_ov004_021d8d58(void *);
 extern int func_ov004_021d9134(void *);
 

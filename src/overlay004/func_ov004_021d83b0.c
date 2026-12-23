@@ -1,10 +1,10 @@
 #include "game/ov004_core.h"
 
-extern int func_0202c0c0(int id);
+extern char *func_0202c0c0(int id);
 extern void func_ov004_021c9dd4(void *, void *, int, int);
 extern void func_ov004_021c9ef0(int selfv);
 extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, int priority, int index);
-extern void func_ov004_021d6f20(int a, int b, int c);
+extern void func_ov004_021d6f20(int a, char *b, int c);
 extern void func_ov004_021d71ec(void);
 extern void func_ov004_021d7440(int arg0);
 extern void func_ov004_021d7564(void);

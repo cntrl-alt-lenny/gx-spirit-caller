@@ -1,7 +1,7 @@
 #pragma thumb on
-
-void func_ov004_021dbc80(void *obj) {
-    *(int *)((char *)obj + 0x0) = 0;
-    *(short *)((char *)obj + 0x4) = 0;
-    *(short *)((char *)obj + 0x6) = 0;
+#include "ov004_aoss.h"
+void func_ov004_021dbc80(AossPoll *poll) {
+    poll->socket = 0;
+    poll->events = 0;
+    poll->result = 0;
 }

@@ -23,8 +23,8 @@ extern void func_02094504(int, void *, int);
 extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short c2);
 extern void func_ov004_021c9fcc(void *rec, int a, int b, int c, int d);
-extern int func_0202c0c0(int);
-extern void func_ov004_021d6f20(int, int, int);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d6f20(int, char *, int);
 extern int func_ov004_021d7854(void);
 extern void func_ov004_021c9ef0(int selfv);
 extern char data_ov004_0220a0c0[], data_ov004_0220a0dc[], data_ov004_0220a0f0[], data_ov004_0220a104[];
@@ -34,7 +34,8 @@ void func_ov004_021d7910(void) {
     Ov004Scene *base = &data_ov004_0220b500;
     int resource;
     int i;
-    int v;
+    char *v;
+    int found;
     unsigned int display;
     base->panelTimer[1] = 0;
     base->panelTimer[0] = 0;
@@ -90,9 +91,9 @@ void func_ov004_021d7910(void) {
     }
     base->selection = 0;
     if (base->step > 1) base->step = 3;
-    v = func_ov004_021d7854();
-    base->unk3cc8 = v;
-    base->choices[3] = v;
+    found = func_ov004_021d7854();
+    base->unk3cc8 = found;
+    base->choices[3] = found;
     base->unk3c90 = 0;
     func_ov004_021c9ef0(0);
 }

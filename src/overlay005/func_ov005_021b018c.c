@@ -10,11 +10,11 @@ extern u8 data_ov005_021b1c8c[];
 extern u8 data_ov005_021b224c[];
 extern int func_02037208(int a0, int r1, int r2, int r3);
 extern int func_020054a4(const char *, int);
-extern void *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern void func_ov005_021af090(State *);
 extern int func_ov005_021af2dc(State *);
 extern int func_ov005_021afba0(State *, const char *);
-extern void func_ov005_021b0b30(void *, int, void *);
+extern void func_ov005_021b0b30(void *, int, char *);
 static inline int small(unsigned kind) {
  int result = 0; if (kind <= 4) result = ((1 << kind) & 0x19) != 0; return result;
 }
@@ -76,7 +76,7 @@ int func_ov005_021b018c(State *s, unsigned action)
     s->text[s->pos] = 0x20;
     narrow = 0; if (s->kind <= 4) { if ((1 << s->kind) & 0x19) narrow = 1; }
     limit = narrow != 0 ? 10 : 12;
-    if (func_020054a4((char *)s->text, 12) > limit * 12) {
+    if (func_020054a4(s->text, 12) > limit * 12) {
      s->text[s->pos] = 0;
      func_02037208(0x43, -1, 0, 1);
      return 0;

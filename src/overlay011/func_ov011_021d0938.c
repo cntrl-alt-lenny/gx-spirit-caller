@@ -26,7 +26,6 @@ extern unsigned int func_ov000_021ac760(void *);
 extern unsigned func_ov000_021ae4ac(void);
 extern int func_02018b48(void);
 extern int func_ov011_021cd6e0(int, int);
-/* Its definition is typed void, but this caller consumes r0 (as func_ov011_021cc7dc does). */
 extern int func_ov011_021cc7a0(int, int);
 extern void func_020139fc(int);
 extern void func_02018b34(int);

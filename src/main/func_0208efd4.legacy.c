@@ -4,7 +4,7 @@ typedef unsigned long long u64;
 extern int func_0208bfa8(int unused0, int unused1);
 extern int func_0208bed8(void);
 extern s64 func_0208bf14(void);
-extern s64 func_020b3658(s64 numerator, s64 denominator);
+extern s64 _ll_sdiv(s64 numerator, s64 denominator);
 void func_0208efd4(int a, int b, int aspect, int nearz, int farz, int scale, int load, int *out)
 {
     int cot, x, y, z;
@@ -33,7 +33,7 @@ void func_0208efd4(int a, int b, int aspect, int nearz, int farz, int scale, int
     }
     if (out) {out[0]=x; out[5]=cot;}
     q = func_0208bf14();
-    if (scale != 0x1000) q = func_020b3658(q * scale, 0x1000);
+    if (scale != 0x1000) q = _ll_sdiv(q * scale, 0x1000);
     nf = (int)(((s64)(nearz << 1) * farz + 0x800) >> 12);
     y = (q * (farz + nearz) + 0x80000000LL) >> 32;
     z = (q * nf + 0x80000000LL) >> 32;

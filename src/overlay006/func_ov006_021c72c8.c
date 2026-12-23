@@ -6,9 +6,9 @@ extern char data_ov006_021ce1c8[],data_ov006_021ce1cc[];
 extern void func_02001d0c(state_t *,int,int);
 extern void func_02001d68(int);
 extern void func_02001d98(state_02001d98_t *,int);
-extern void func_02005088(int,int,int,int,int,int);
-extern int func_02005554(int,int,int);
-extern char *func_0202c0c0(int);
+extern void func_02005088(int,char *,int,int,int,int);
+extern int func_02005554(char *,int,int);
+extern char *func_0202c0c0(int id);
 extern int func_0208ddec(void);
 extern void func_02094504(int,int,int);
 extern int OS_SPrintf(char *,const char *,...);
@@ -38,7 +38,7 @@ int func_ov006_021c72c8(char *obj) {
             func_020aaf10(buf,data_02104f4c.chan==0 ? data_ov006_021ce1c8 : data_ov006_021ce1cc);
         }
     }
-    func_02005088((int)(obj+4),(int)buf,base+0xc20,248-func_02005554((unsigned int)buf,12,5),3,12);
+    func_02005088((int)(obj+4),buf,base+0xc20,248-func_02005554(buf,12,5),3,12);
     func_02001d98((state_02001d98_t *)(obj+4),-1);
     return 1;
 }

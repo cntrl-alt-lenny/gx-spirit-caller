@@ -14,7 +14,7 @@ extern char data_020c6d6c[], data_020c6d70[];
 extern void func_02001d0c(state_t *p,int a,int b);
 extern int func_02001e5c(void *p);
 extern void func_02001e94(Dims02001e94 *p,u16 *dst,int val,int shift);
-extern void func_02005088(int a0,int a1,int a2,int a3,int a4,int a5);
+extern void func_02005088(int a0,char *a1,int a2,int a3,int a4,int a5);
 extern int func_0201d4b4(int sel);
 extern int func_0201d530(int sel);
 extern void *func_0202b294(int cardId);
@@ -104,7 +104,7 @@ int func_0202d9f8(void) {
     t=func_0202b7cc(0x20d);
     u=func_0202b80c(b);
     func_020a978c(buf,data_020c6d70,t,s,u,func_0202b7cc(0x20e));
-    func_02005088((int)&data_0219ad78,(int)buf,base+0x2000,2,4,12);
+    func_02005088((int)&data_0219ad78,buf,base+0x2000,2,4,12);
    }
    data_0219ad48.flags|=0x800000;
    data_0219ad48.text=func_0202b294(data_0219ad48.id);
@@ -114,7 +114,7 @@ int func_0202d9f8(void) {
   break;
  }
  case 3:
-  func_02005088((int)&data_0219ad78,(int)data_0219ad48.text,base+0x2000,2,data_0219ad48.speed,12);
+  func_02005088((int)&data_0219ad78,data_0219ad48.text,base+0x2000,2,data_0219ad48.speed,12);
   if(func_02001e5c(&data_0219ad78)!=0) data_0219ad48.phase=0;
   else if(data_0219ad48.speed>0x8c) { data_0219ad48.done=1; data_0219ad48.phase=0; }
   break;

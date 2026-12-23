@@ -11,7 +11,7 @@ extern unsigned char func_020b17ac(unsigned long long value);
 extern void func_020b0778(Decimal *, int);
 extern void func_020b048c(Decimal *, u64);
 extern void func_020b0558(Decimal *, Decimal *, Decimal *);
-extern u64 func_020b1d80(double);
+extern u64 _ll_ufrom_d(double);
 void func_020b0f60(Decimal *out, double value) {
     int exponent;
     Double fraction;
@@ -40,7 +40,7 @@ void func_020b0f60(Decimal *out, double value) {
     mantissa = fraction.bits | 0x10000000000000ULL;
     shift = 53 - func_020b17ac((mantissa & -mantissa) - 1);
     func_020b0778(&power, exponent - shift);
-    func_020b048c(&digits, func_020b1d80(func_020b0138(normalized, shift)));
+    func_020b048c(&digits, _ll_ufrom_d(func_020b0138(normalized, shift)));
     func_020b0558(out, &digits, &power);
     out->sign = sign;
 }

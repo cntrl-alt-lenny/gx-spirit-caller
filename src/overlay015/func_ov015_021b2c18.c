@@ -8,16 +8,16 @@ typedef struct {
 extern state_t data_02102c90;
 extern struct { unsigned int pad; unsigned int mode:3; unsigned int:29; } data_02104f4c;
 extern int Ov015_SelectVramBank(int sel);
-extern int func_0202c0c0(int);
-extern int func_020054a4(int, int);
+extern char *func_0202c0c0(int id);
+extern int func_020054a4(char *, int);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void func_02001d68(int arg);
 extern void func_02001c98(unsigned int a, unsigned int b);
-extern void func_02005088(int a0, int a1, int a2, int a3, int a4, int a5);
+extern void func_02005088(int a0, char *a1, int a2, int a3, int a4, int a5);
 extern void func_ov015_021b30f0(int, const short *, int, int);
 
 int func_ov015_021b2c18(int kind, int bank, const short *rect, int tile, int color) {
-    int text;
+    char *text;
     int w;
     int size;
     int width;

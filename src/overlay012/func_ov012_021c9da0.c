@@ -41,7 +41,7 @@ typedef struct {
 } Sprite;
 
 extern void func_020018d4(int);
-extern void func_02005800(int);
+extern void func_02005800(void (*callback)(void));
 extern void func_020058b4(void);
 extern void func_0200592c(void);
 extern void func_02005bfc(int flags);
@@ -545,7 +545,7 @@ int func_ov012_021ca964(void) {
  if(func_0200a40c()==0) {func_ov000_021ac538(entry,0);func_ov000_021ac560(entry,0);}
  else if(p->sound==0) func_ov000_021ac508(entry,a,0);
  }
- func_02005800((int)func_ov012_021c9d8c);func_ov012_021c9e1c();func_0208c940();
+ func_02005800(func_ov012_021c9d8c);func_ov012_021c9e1c();func_0208c940();
  *(volatile unsigned *)0x04001000 |= 0x10000;
  func_ov000_021b282c(1);
  if(((SysFlags *)(GetSystemWork()+0x900))->mode!=0) ((SysFlags *)(GetSystemWork()+0x900))->mode=0;

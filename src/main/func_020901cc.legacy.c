@@ -28,7 +28,7 @@ static inline void copyAsync(int handle, const void *src, void *dst, u32 size) {
 void func_020901cc(const void *src, u32 offset, u32 size) {
     void *dst;
 
-    if (0 == data_021a634c) {
+    if (data_021a634c == 0) {
         dst = (void *)(data_021a633c + offset);
     } else if (offset + size < data_021a6350) {
         dst = (void *)(data_021a633c + offset);

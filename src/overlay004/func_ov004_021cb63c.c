@@ -10,14 +10,14 @@ typedef struct {
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 extern void Task_InvokeLocked(void *p);
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02004f58(int a, int b, int c, int d, int e, int f);
-extern int func_020054a4(int text, int size);
+extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
+extern int func_020054a4(char *text, int size);
 extern void func_02094504(int value, int dest, int size);
 extern void func_02092904(int addr, int size);
 extern void func_0208fd30(int src, int offset, int size);
 extern state_t data_02102c90;
 
-void func_ov004_021cb63c(int index, int text, int width) {
+void func_ov004_021cb63c(int index, char *text, int width) {
     int size = (width << 4) / 2;
     int buffer = Task_PostLocked((void *)size, 4, 0);
     int x;

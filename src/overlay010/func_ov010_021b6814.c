@@ -66,7 +66,7 @@ int func_ov010_021b6814(void) {
     int row = func_ov005_021ac9c8(data_ov010_021b9890.list);
     int height = row * func_ov005_021ab108(data_ov010_021b9890.layout, 2) - 151;
     if (height < 0) height = 0;
-    else height += row - (int)(func_020b3870(height, row) >> 32);
+    else height += row - height % row;
     return height;
 }
 
@@ -147,7 +147,7 @@ void func_ov010_021b6b58(int key, Rect *touched) {
     Screen *s = &data_ov010_021b9890;
     int row = func_ov005_021ac9c8(data_ov010_021b9890.list);
     int index = 0;
-    if (row > 0) index = func_020b3870(touched->top - 0x24, row);
+    if (row > 0) index = (touched->top - 0x24) / row;
     if (s->mode != 2) return;
     if (touched->bottom - touched->top < row) return;
     if (index == s->cursor.index) {
@@ -178,7 +178,7 @@ int func_ov010_021b6c4c(SpriteEntry **out) {
     else if (s->list->state == 0) {
         count = func_ov005_021ac9c8(s->list);
         if (count > 0) {
-            int rest = (int)(func_020b3870(position, count) >> 32);
+            int rest = position % count;
             if (rest >= (count >> 1)) {
                 position += count;
                 s->flags.bit.redraw = 1;
@@ -294,7 +294,7 @@ int func_ov010_021b718c(int step) {
     int half;
     data_ov010_021b9890.fade -= step;
     if (data_ov010_021b9890.fade < 0) s->fade = 0;
-    half = (int)func_020b3870(151 * s->fade, s->fadeLength) / 2;
+    half = 151 * s->fade / s->fadeLength / 2;
     *(volatile u16 *)0x04001040 = 0x4e4;
     *(volatile u16 *)0x04001044 = (((111 - half) << 8) & 0xff00) | ((111 + half) & 0xff);
     if (s->fade == 0) {
@@ -310,7 +310,7 @@ int func_ov010_021b7218(int step) {
     int half;
     data_ov010_021b9890.fade -= step;
     if (data_ov010_021b9890.fade < 0) s->fade = 0;
-    half = (int)func_020b3870(151 * (s->fadeLength - s->fade), s->fadeLength) / 2;
+    half = 151 * (s->fadeLength - s->fade) / s->fadeLength / 2;
     *(volatile u16 *)0x04001040 = 0x4e4;
     *(volatile u16 *)0x04001044 = (((111 - half) << 8) & 0xff00) | ((111 + half) & 0xff);
     if (s->fade != 0) return 0;

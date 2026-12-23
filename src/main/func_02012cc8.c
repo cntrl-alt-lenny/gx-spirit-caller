@@ -20,13 +20,14 @@ extern s8 data_020c58c4[],data_020c58b0[],data_020c58cc[],data_020c58dc[],data_0
 extern void func_020018d4(int);
 extern int func_0202adf8(int);
 extern void func_0202c070(int);
-extern int func_020117dc(void),func_020119f4(int),func_02011a14(int),func_02011b84(void),func_02011b8c(int);
+extern int func_020117dc(void),func_020119f4(int),func_02011b84(void),func_02011b8c(int);
 extern void func_02001d0c(state_t*,int,int),func_02001d68(int);
 extern int func_0208df0c(void);
 extern void func_02094504(int,int,int);
 extern s32 OS_SPrintf(s8*,const s8*,...);
-extern int func_0202c0c0(int);
-/* The first two arguments are the context and text pointers; the definitions spell the text (and 4f88's context) as int. */
+extern char *func_0202c0c0(int id);
+extern char *func_02011a14(int i);
+/* The first two arguments are the context and text pointers; the definition of 4f88 spells both as int. */
 extern void func_02004f58(void *,s8 *,int,int,int,int);
 extern void func_02004f88(void *,s8 *,int,int,int,int);
 extern void func_020125ac(int unused0);
@@ -73,13 +74,13 @@ int func_02012cc8(void) {
  func_02094504(0,func_0208df0c(),0x8000); func_02001d68(0);
  menu=&S;
  for(j=0;j<2;j++) {
- int name;
+ char *name;
  n=menu->bc4[j];
  if(n==0) { menu->bbc[j]=0; OS_SPrintf(buf,data_020c58b0,j,n,data_020c58c4,data_020c58cc); }
  else if(n<func_020117dc()) {
  menu->bbc[j]=func_020119f4(n);
  func_02001d68(data_02104f4c.bits);
- if(menu->bbc[j]==0) name=(int)data_02105989; else name=func_0202c0c0(menu->bbc[j]+0x578);
+ if(menu->bbc[j]==0) name=data_02105989; else name=func_0202c0c0(menu->bbc[j]+0x578);
  OS_SPrintf(buf,data_020c58dc,j,n,name,func_02011a14(n));
  }
  func_02004f58(&data_02102c90,buf,func_0208df0c(),16,(line+1)*10,10);

@@ -22,8 +22,8 @@ typedef struct {
 } Record020b52d0;
 
 extern const Record020b52d0 data_020b52d0[];
-extern int func_0202c0c0(int x);
+extern char *func_0202c0c0(int id);
 
-int func_02011a14(int i) {
+char *func_02011a14(int i) {
     return func_0202c0c0(data_020b52d0[i].field2 + 0x8ca);
 }

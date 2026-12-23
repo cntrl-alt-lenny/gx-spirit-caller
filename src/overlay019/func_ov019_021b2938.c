@@ -7,10 +7,10 @@ typedef struct {
 } state_t;
 extern state_t data_02102c90;
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02004f58(int a, int b, int c, int d, int e, int f);
+extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
 extern void func_02094504(int value, void *dst, int count);
 extern void func_02094550(int *src, int *dst, unsigned int count);
-void func_ov019_021b2938(int tile, char *buffer, int text, int size) {
+void func_ov019_021b2938(int tile, char *buffer, char *text, int size) {
     int width = size / 8;
     char *dst;
     char *second;

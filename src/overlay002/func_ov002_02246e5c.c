@@ -96,7 +96,7 @@ extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021ae78c(int x, int y);
 extern int func_ov002_021b0c04(int self, int arg1);
 extern int func_ov002_021b9128(int id, int kind);
-extern int func_ov002_021b947c(int);
+extern u32 func_ov002_021b947c(u32 key);
 extern int func_ov002_021bb068(int id);
 extern int func_ov002_021bc288(int a, int b);
 extern int func_ov002_021bc6c4(int arg0);
@@ -106,18 +106,17 @@ extern int func_ov002_021c1d28(int a, int b, int c);
 extern int func_ov002_021c38c4(int side, int index);
 extern int func_ov002_021c3ae4(int arg0, int arg1);
 extern int func_ov002_021c3b60(int player, int arg1);
-/* These callers supply only r0 and r1; the C thunk declares four args. */
 extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021ca2b8(int a);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
-extern void func_ov002_021d7a64(void *player, int index, int flag);
+extern void func_ov002_021d7a64(int player, int index, int flag);
 extern int func_ov002_021dec10(int a, int b);
 extern int func_ov002_021e286c(int arg0);
 extern void func_ov002_02259324(int arg0);
 extern int func_ov002_022593f4(void);
 extern int func_ov002_0227adb8(int side, void *p, int c, int d);
-extern void func_ov002_02290500(int arg0, int arg1, int arg2);
-extern void func_ov002_0229ade0(int command, ...);
+extern void func_ov002_02290500(int player, int kind, int (*callback)());
+extern int func_ov002_0229ade0(int command, ...);
 
 #define ROW(s) data_ov002_022cf16c[(s) & 1]
 #define ARR(s) ROW(s).hand
@@ -282,10 +281,7 @@ int func_ov002_022470c4(Request *arg, int side, int type, int slot) {
 }
 
 int func_ov002_02247670(int *arr, int n, int target, int budget) {
-    if (n < 0)
-        goto return_zero;
-
-    {
+    if (n >= 0) {
         int upper = target + budget;
         do {
             int v = arr[n];
@@ -302,8 +298,6 @@ int func_ov002_02247670(int *arr, int n, int target, int budget) {
             n--;
         } while (n >= 0);
     }
-
-return_zero:
     return 0;
 }
 
@@ -351,14 +345,11 @@ int func_ov002_022477e8(Request *req, int index) {
     if (req->id == 0x1698 || req->id == 0x1716 || req->id == 0x19d9) {
         id = data_ov002_022cacc0[index].id;
         for (side = 0; side < 2; side++) {
-            j = 0;
-            do {
+            for (j = 0; j < 5; j++) {
                 if (data_ov002_022cf16c[side & 1].entries[j].card.id != 0) {
                     if (func_ov002_022470c4(req, side, 0, j) != 0) return 1;
                 }
-
-                j++;
-            } while (j < 5);
+            }
         }
         i = 0;
         if (i < data_ov002_022cf178[req->side & 1].count) {
@@ -461,7 +452,7 @@ int func_ov002_02247b6c(Request *self) {
     case 0x7d:
         side = self->side;
         if (data_ov002_022cd744[side] == 1)
-            func_ov002_02290500(side, self->id, (int)func_ov002_022477a0);
+            func_ov002_02290500(side, self->id, func_ov002_022477a0);
         else func_ov002_02259324((int)func_ov002_022477a0);
         return 0x7c;
     case 0x7c:
@@ -505,8 +496,7 @@ int func_ov002_02247b6c(Request *self) {
             result = func_ov002_021b947c(data_ov002_022ce288.ring[(data_ov002_022ce288.start + j) & 0x7f]);
             i = (unsigned char)((u16)result >> 8);
             if ((u32)i <= 0xa) bits |= 1 << (i + ((unsigned char)result << 4));
-            /* The callee takes an opaque player handle and decodes it as a side. */
-            else func_ov002_021d7a64((void *)(unsigned char)result, (u16)((u32)result >> 16), 1);
+            else func_ov002_021d7a64((unsigned char)result, (u16)((u32)result >> 16), 1);
         }
         func_ov002_021dec10((int)self, bits);
         return 0x63;

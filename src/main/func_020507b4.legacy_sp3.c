@@ -5,7 +5,7 @@ extern int func_020469b4(void);
 extern void func_02067608(char *);
 extern void func_020627a8(int);
 extern u64 func_020930b0(void);
-extern u64 func_020b3808(u64,u64);
+extern u64 _ll_udiv(u64,u64);
 extern void func_02050054(int,int);
 extern int func_0204d284(int,int);
 /* The assembly consumes the dispatcher's r0 result, although its C definition returns void. */
@@ -53,7 +53,7 @@ void func_020507b4(int active) {
   if (W(C(),0x1c8)) {
    now=func_020930b0();
    a=C(); b=C();
-   if (func_020b3808((now-Q(a,0x1cc))<<6,0x82ea)>U(b,0x1c8)) {
+   if (_ll_udiv((now-Q(a,0x1cc))<<6,0x82ea)>U(b,0x1c8)) {
     W(C(),0x1c8)=0;
     if (B(C(),0x15)==3) {
      B(C(),0x1aa)++;
@@ -67,7 +67,7 @@ void func_020507b4(int active) {
   if (W(C(),0x1bc)) {
    delay=B(C(),0xd)*3000+3000;
    now=func_020930b0();
-   if (func_020b3808((now-Q(C(),0x1c0))<<6,0x82ea)>=delay) {
+   if (_ll_udiv((now-Q(C(),0x1c0))<<6,0x82ea)>=delay) {
     if (func_0204d438(func_0204d284(W(C(),0xf4),0))) return;
    }
   }
@@ -77,7 +77,7 @@ void func_020507b4(int active) {
    if (W(C(),0x1a0)==3) delay=B(C(),0xd)*3000+3000;
    else { if (W(C(),0xe8)==1) delay=1000; else delay=3000; }
    now=func_020930b0();
-   if (func_020b3808((now-Q(C(),0xec))<<6,0x82ea)>delay) {
+   if (_ll_udiv((now-Q(C(),0xec))<<6,0x82ea)>delay) {
     if (func_0204aaf4(func_0204f0a8(W(C(),0x204)))) return;
     W(C(),0xe8)=0;
    }
@@ -86,13 +86,13 @@ void func_020507b4(int active) {
  case 7:
   if (Q(C(),0x18c)!=0) {
    now=func_020930b0();
-   if (func_020b3808((now-Q(C(),0x18c))<<6,0x82ea)>25000) {
+   if (_ll_udiv((now-Q(C(),0x18c))<<6,0x82ea)>25000) {
     Q(C(),0x18c)=0;
     if (func_0204cb54(W(C(),0xf4))==0) return;
    }
   } else if (B(C(),0x3cc)==6) {
    now=func_020930b0();
-   if (func_020b3808((now-Q(C(),0x45c))<<6,0x82ea)>6000) {
+   if (_ll_udiv((now-Q(C(),0x45c))<<6,0x82ea)>6000) {
     B(C(),0x3cd)++;
     if (B(C(),0x3cd)>5) {
      func_02050118();
@@ -106,8 +106,8 @@ void func_020507b4(int active) {
   break;
  case 11:
   if (B(C(),0x3cc)==2) {
-   if ((B(C(),0x15)==0 && (now=func_020930b0(),func_020b3808((now-Q(C(),0x45c))<<6,0x82ea)>6000)) ||
-       (B(C(),0x15)!=0 && (now=func_020930b0(),func_020b3808((now-Q(C(),0x45c))<<6,0x82ea)>19000))) {
+   if ((B(C(),0x15)==0 && (now=func_020930b0(),_ll_udiv((now-Q(C(),0x45c))<<6,0x82ea)>6000)) ||
+       (B(C(),0x15)!=0 && (now=func_020930b0(),_ll_udiv((now-Q(C(),0x45c))<<6,0x82ea)>19000))) {
     func_02050118();
     a=C();
     if (func_0204cc20(W((char *)a+(B(C(),0xd)+1)*4,0xf4))==0) return;
@@ -117,7 +117,7 @@ void func_020507b4(int active) {
  case 13:
   if (B(C(),0x3cc)==8) {
    now=func_020930b0();
-   if (func_020b3808((now-Q(C(),0x45c))<<6,0x82ea)>30000) {
+   if (_ll_udiv((now-Q(C(),0x45c))<<6,0x82ea)>30000) {
     B(C(),0x3cd)++;
     if (B(C(),0x3cd)!=0) {
      func_02050118();
@@ -135,7 +135,7 @@ void func_020507b4(int active) {
  case 1:
   if (func_020469b4()==5) {
    now=func_020930b0();
-   if (func_020b3808((now-Q(C(),0x1f8))<<6,0x82ea)>30000) {
+   if (_ll_udiv((now-Q(C(),0x1f8))<<6,0x82ea)>30000) {
     if (B(C(),0x1ad)>=5) {
      if (func_0204cb54(W(C(),0xf4))==0) return;
     } else {
@@ -152,7 +152,7 @@ void func_020507b4(int active) {
  if (W(C(),0x1a0)==11 || W(C(),0x1a0)==6) {
   if (Q(C(),0x184)!=0) {
    now=func_020930b0();
-   if (func_020b3808((now-Q(C(),0x184))<<6,0x82ea)>10000)
+   if (_ll_udiv((now-Q(C(),0x184))<<6,0x82ea)>10000)
     func_02049990(1,0,0,(char *)C()+0x194);
   }
  }
@@ -162,7 +162,7 @@ void func_020507b4(int active) {
  if (P(C(),4)) func_020627a8(*(int *)P(C(),4));
  if (W(C(),0x1a0)==18) {
   now=func_020930b0();
-  if (func_020b3808((now-Q(C(),0x1f0))<<6,0x82ea)>3000) {
+  if (_ll_udiv((now-Q(C(),0x1f0))<<6,0x82ea)>3000) {
    if (func_0204be40()) return;
   }
  }

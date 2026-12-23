@@ -7,7 +7,6 @@ typedef struct {
 extern unsigned int func_0200974c(void);
 /* The original passes a card ID; the current C definition omits this input. */
 extern unsigned char func_0202b9ec();
-extern int func_020b3870(int numerator, int denominator);
 
 int func_020121b4(Record *p) {
     unsigned int middle = p->b;
@@ -90,9 +89,9 @@ int func_020121b4(Record *p) {
         }
     }
     if (left != 0) {
-        if (func_020b3870(left * 100, middle + total) == 0) return 1;
+        if ((int)(left * 100) / (int)(middle + total) == 0) return 1;
     }
-    return func_020b3870(left * 100, middle + total);
+    return (int)(left * 100) / (int)(middle + total);
 }
 
 

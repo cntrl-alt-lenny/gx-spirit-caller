@@ -28,7 +28,7 @@ extern int Task_PostLocked(void *, int, int);
 extern int func_ov000_021b1af8(const char *);
 extern int func_020ab054(unsigned char *, unsigned char *, int);
 extern char *func_020aadf8(char *, const char *);
-extern char *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern void func_0202ae1c(s32);
 extern int func_0202b100(int);
 extern void func_0202af40(void);

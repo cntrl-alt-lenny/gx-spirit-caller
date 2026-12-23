@@ -4,11 +4,11 @@ extern char data_ov004_022915e8[], data_02104f4c[];
 extern int func_0201cd1c(int, unsigned short *, int);
 extern int func_0201cfa0(void), func_0201cfe0(void), func_0201d34c(void), func_02021c0c(void);
 extern int func_0202c028(int);
-extern char *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern void func_020822f0(void), func_02084fe0(void);
 /* Original caller supplies a fourth argument, although the callee ignores it. */
 extern void func_ov004_021c9dd4(void *, void *, int, int);
-extern void func_ov004_021d0168(int), func_ov004_021d02f4(void), func_ov004_021d0530(void *), func_ov004_021d05f4(int), func_ov004_021d0e98(int);
+extern void func_ov004_021d0168(int), func_ov004_021d02f4(void), func_ov004_021d0530(int), func_ov004_021d05f4(int), func_ov004_021d0e98(int);
 extern void func_ov004_021d1360(void), func_ov004_021d13dc(void), func_ov004_021d1448(void), func_ov004_021d1b08(void), func_ov004_021d2628(void);
 extern int func_ov004_021d2aac(void), func_ov004_021d2c40(void);
 extern void func_ov004_021d8798(void *, const char *, int), func_ov004_021d8cd0(void *), func_ov004_021d8d58(void *), func_ov004_021d9134(void *);
@@ -106,7 +106,7 @@ int func_ov004_021d2ec4(void) {
                     b->unk3c74[1] = 0;
                     b->unk3c74[0] = 0;
                     ++b->step;
-                    func_ov004_021d05f4(0); func_ov004_021d0530((void *)0x3c3);
+                    func_ov004_021d05f4(0); func_ov004_021d0530(0x3c3);
                 }
                 break;
             case 15:

@@ -16,7 +16,7 @@ typedef struct { u16 count; unsigned char pad[18]; } Entry;
 typedef struct { Entry entries[1]; unsigned char tail[0x854]; } Counts;
 extern Side data_ov002_022cf16c[];
 extern Counts data_ov002_022cf1a4[];
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02211a74(Card *card)
 {
     u16 index = card->index;

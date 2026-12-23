@@ -4,8 +4,8 @@
  * fire a second transition via func_ov004_021d8cd0/func_ov004_021d3a58. */
 #include "game/ov004_core.h"
 extern int data_ov004_022915e8[];
-extern int func_0202c0c0(int id);
-extern void func_ov004_021d8798(void *rec, int b, int c);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d8798(void *rec, char *b, int c);
 extern int func_02046ac4(void);
 extern void func_ov004_021d62b8(int a);
 extern int func_02046ae0(void);
@@ -21,7 +21,7 @@ void func_ov004_021d552c(Ov004State *self) {
         flag = 0;
     }
     if (flag) {
-        int r = func_0202c0c0(0xde);
+        char *r = func_0202c0c0(0xde);
         func_ov004_021d8798(data_ov004_022915e8, r, 0);
         if (func_02046ac4() != 0) {
             func_ov004_021d62b8(0);

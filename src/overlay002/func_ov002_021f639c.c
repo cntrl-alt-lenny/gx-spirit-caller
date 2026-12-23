@@ -5,7 +5,7 @@ typedef struct {
     unsigned short pad6 : 10;
 } S021f639c;
 
-extern void func_ov002_021d59cc(int, int, unsigned short, int, int);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021f49d0(S021f639c *, int);
 
 int func_ov002_021f639c(S021f639c *p, int arg1) {

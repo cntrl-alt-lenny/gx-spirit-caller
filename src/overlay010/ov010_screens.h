@@ -179,8 +179,6 @@ extern int func_02098038(Stream *stream, char *name);
 extern void func_02098388(Stream *stream);
 extern char *func_020a6a28(char *text, char *pattern);
 extern char *func_020a6afc(char *dest, char *src);
-/* The compiler's signed division: the quotient is in r0, the remainder in r1. */
-extern long long func_020b3870(int a, int b);
 
 extern void func_ov005_021aaf08(Layout *layout);
 extern void func_ov005_021aaf40(Layout *layout);

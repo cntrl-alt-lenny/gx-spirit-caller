@@ -21325,6 +21325,9 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021d3f9c	ov002	276	default	factory	parked	66.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C1	
 0x021d3f9c	ov002	276	legacy	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C1	
 0x021d3f9c	ov002	276	legacy_sp3	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C1	
+0x020945f4	main	148	default	factory	parked	62.2	asm-int	PROVISIONAL:inline-asm	factory-1223-C1	
+0x020945f4	main	148	legacy	factory	parked	48.6	asm-int	PROVISIONAL:inline-asm	factory-1223-C1	
+0x020945f4	main	148	legacy_sp3	factory	parked	48.6	asm-int	PROVISIONAL:inline-asm	factory-1223-C1	
 0x020830ac	main	1644	default	factory	parked	1.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
 0x020830ac	main	1644	legacy	factory	parked	73.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
 0x020830ac	main	1644	legacy_sp3	factory	parked	77.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
@@ -21352,3 +21355,84 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021d3f9c	ov002	276	default	factory	shipped	100	n/a		factory-1223-proven	
 0x02285a9c	ov002	324	default	factory	shipped	100	n/a		factory-1223-proven	
 0x021cced8	ov004	1244	default	factory	shipped	100	n/a		factory-1223-proven	
+0x0200bd90	main	356	default	nine modulo table lookups	shipped	100	n/a		factory-1222-R2	
+0x02054ad0	main	48	legacy_sp3	random number in a range	shipped	100	n/a		factory-1222-R2	
+0x021ca840	ov002	752	default	factory	parked	98.9	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A5	
+0x021ca840	ov002	752	legacy	factory	parked	32.5	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A5	
+0x021ca840	ov002	752	legacy_sp3	factory	parked	41	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A5	
+0x0229f9a4	ov002	2828	default	factory	parked	99.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A5	
+0x0229f9a4	ov002	2828	legacy	factory	parked	3.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A5	
+0x0229f9a4	ov002	2828	legacy_sp3	factory	parked	4.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A5	
+0x021b2be8	ov002	356	default	factory	parked	65.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021b2be8	ov002	356	legacy	factory	parked	9.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021b2be8	ov002	356	legacy_sp3	factory	parked	38	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021d1118	ov004	332	default	factory	shipped	100	n/a		factory-1223-B2	
+0x021ca15c	ov013	312	default	factory	parked	80.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021ca15c	ov013	312	legacy	factory	parked	15.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021ca15c	ov013	312	legacy_sp3	factory	parked	15.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x02094688	main	304	default	factory	parked	67.1	asm-int	PROVISIONAL:inline-asm	factory-1223-B2	
+0x02094688	main	304	legacy	factory	parked	10.3	asm-int	PROVISIONAL:inline-asm	factory-1223-B2	
+0x02094688	main	304	legacy_sp3	factory	parked	0	asm-int	PROVISIONAL:inline-asm	factory-1223-B2	
+0x021cc194	ov011	188	default	factory	parked	78.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021cc194	ov011	188	legacy	factory	parked	32.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021cc194	ov011	188	legacy_sp3	factory	parked	34.6	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x0201d620	main	148	default	factory	shipped	100	n/a		factory-1223-B2	
+0x021b4c14	ov016	1160	default	factory	parked	82.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x021b4c14	ov016	1160	legacy	factory	parked	21.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x021b4c14	ov016	1160	legacy_sp3	factory	parked	10.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x021b40ac	ov006	756	default	factory	shipped	100	n/a		factory-1223-C2	
+0x021b40ac	ov006	756	legacy_sp3	factory	parked	1	unknown	UNCLASSIFIED:unknown	factory-1223-C2	
+0x021b40ac	ov006	756	legacy	factory	parked	1	unknown	UNCLASSIFIED:unknown	factory-1223-C2	
+0x020ad688	main	740	default	factory	parked	75.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x020ad688	main	740	legacy	factory	parked	1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x020ad688	main	740	legacy_sp3	factory	parked	1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x022ac67c	ov002	628	default	factory	parked	80.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x022ac67c	ov002	628	legacy	factory	parked	8.3	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x022ac67c	ov002	628	legacy_sp3	factory	parked	7.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x0209ab74	main	576	default	factory	parked	29.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x0209ab74	main	576	legacy	factory	parked	77.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x0209ab74	main	576	legacy_sp3	factory	parked	61.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x020a4b6c	main	2168	default	factory	parked	1.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
+0x020a4b6c	main	2168	legacy	factory	parked	82.3	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
+0x020a4b6c	main	2168	legacy_sp3	factory	parked	7	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-C3	
+0x021b44e8	ov014	808	default	factory	shipped	100	n/a		factory-1223-OV4	
+0x021d9418	ov004	780	default	factory	shipped	100	n/a		factory-1223-OV4	
+0x021ad32c	ov009	912	default	factory	parked	98.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A5	
+0x021ad32c	ov009	912	legacy	factory	parked	16.4	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A5	
+0x021ad32c	ov009	912	legacy_sp3	factory	parked	16.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-A5	
+0x021cbf28	ov011	536	default	factory	parked	79.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x021cbf28	ov011	536	legacy	factory	parked	2.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x021cbf28	ov011	536	legacy_sp3	factory	parked	2.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x021c91e0	ov006	2536	default	factory	shipped	100	n/a		factory-1223-A5	
+0x020035e8	main	488	default	factory	parked	79.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x020035e8	main	488	legacy	factory	parked	35.9	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x020035e8	main	488	legacy_sp3	factory	parked	36.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-C2	
+0x021c9d60	ov001	452	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x021c9d60	ov003	872	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x021b2280	ov014	816	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x021b2280	ov015	180	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x021b2280	ov019	912	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8000	itcm	152	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8098	itcm	232	default	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8414	itcm	304	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8544	itcm	224	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8624	itcm	64	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff8664	itcm	96	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x01ff87c0	itcm	172	legacy	unknown	shipped	100	n/a		factory-1223-B2	
+0x022b1bac	ov002	1180	default	factory	shipped	100	n/a		factory-1223-OV2	
+0x022b9da4	ov002	4160	default	factory	shipped	100	n/a		factory-1223-OV2	
+0x021dbc8c	ov004	124	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc0ac	ov004	60	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc474	ov004	140	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc570	ov004	244	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc998	ov004	206	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dcbcc	ov004	34	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dce74	ov004	194	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021de134	ov004	264	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021de5fc	ov004	60	thumb	AOSS client, new C file	shipped	100	n/a		factory-1223-R2	
+0x021dc830	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.8	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021dca68	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.9	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021dcbf0	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	89.7	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021dd648	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	99.2	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021de288	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	88.4	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	
+0x021de46c	ov004	unknown	thumb	AOSS client; exact with mwccarm 1.2/base, sp2p3 writes add pc in the switch table	parked	86.1	instruction-selection	PROVISIONAL:instruction-selection	factory-1223-R2	

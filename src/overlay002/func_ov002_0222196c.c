@@ -7,7 +7,7 @@ struct Event {
 struct Word { unsigned int id:13; unsigned int half:1; unsigned int pad:8; unsigned int level:8; unsigned int pad2:2; };
 extern char data_ov002_022cf16c[];
 extern void func_ov002_021d8904(int player, int idx, int value);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0222196c(void *self, struct Event *event) {
  event->active = 1;
  func_ov002_021d8904(event->player, event->idx, event->value);

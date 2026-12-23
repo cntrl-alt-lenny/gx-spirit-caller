@@ -1,7 +1,7 @@
 #pragma thumb on
-
-extern int func_02094688(int a, int b, int c);
-
-int func_ov004_021dbe68(int a, int b, int n) {
-    return func_02094688(b, a, n);
+#include "ov004_aoss.h"
+/* memcpy. */
+extern void func_02094688(const void *src, void *dst, u32 n);
+void func_ov004_021dbe68(void *dst, const void *src, int n) {
+    func_02094688(src, dst, n);
 }

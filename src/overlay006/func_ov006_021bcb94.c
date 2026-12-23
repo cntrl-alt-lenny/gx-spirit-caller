@@ -2,7 +2,7 @@ typedef struct { int key, val, pad; } Ent;
 typedef struct { char pad0[0x14]; int n; Ent ents[1]; } Obj;
 typedef struct { short x,y,a,b; int type, tile, pad; } Entry;
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 typedef struct { Obj *obj; char pad04[0x3c]; int mode; char pad44[0x30]; int active; } State;
 /* The countdown reader called inside this wrapper takes self in r0. */
 extern int func_ov006_021be8c4(State *self);

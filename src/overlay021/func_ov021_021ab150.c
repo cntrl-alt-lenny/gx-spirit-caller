@@ -3,7 +3,7 @@ typedef struct { char pad0[0x14]; int n; Ent ents[1]; } Obj;
 extern void *func_020211c8(unsigned int *a0);
 extern int func_0202147c(int *p);
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 extern int func_0202227c(int idx, int b);
 extern int func_020a978c(char *, const char *, ...);
 extern int func_ov021_021aba18(int *s);

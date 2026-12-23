@@ -12,13 +12,13 @@ extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 extern void Task_InvokeLocked(void *p);
 extern void func_02094504(int value, void *dest, int size);
 extern void func_02001d0c(state_t *p, int a, int b);
-extern int func_020054a4(int text, int size);
-extern void func_02004f58(int a, int b, int c, int d, int e, int f);
+extern int func_020054a4(char *text, int size);
+extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
 extern void func_02092904(void *p, int size);
 extern void func_0208fd30(void *p, int dest, int size);
 
 
-void func_ov004_021d6f20(int slot, int text, int width) {
+void func_ov004_021d6f20(int slot, char *text, int width) {
     int *measured;
     int buf;
     int x;

@@ -15,7 +15,7 @@ extern void func_0207f85c(int *p);
 extern void func_ov020_021ab708(int a0, int a1, int a2, int a3);
 extern int func_ov020_021ab0d8(int page);
 extern int func_020a978c(char *dest, const char *fmt, ...);
-extern void func_02004fe8(void *a, int b, int c, int d, int e, int f);
+extern void func_02004fe8(void *a, char *b, int c, int d, int e, int f);
 extern state_t data_02102c90;
 extern char data_ov020_021ae060[];
 extern int data_ov020_021ae084[];
@@ -39,5 +39,5 @@ void func_ov020_021ab4a0(int idx) {
     if (idx >= 10) idx = 9;
     Fill32(0, text, 12);
     func_020a978c(text, data_ov020_021ae040, idx + 1);
-    func_02004fe8(&data_02102c90, (int)text, (int)(base + 0xaa0), (idx * 2 / 10) * 108 + 1, (idx % 5) * 28 + 8, 14);
+    func_02004fe8(&data_02102c90, text, (int)(base + 0xaa0), (idx * 2 / 10) * 108 + 1, (idx % 5) * 28 + 8, 14);
 }

@@ -302,9 +302,9 @@ extern void func_ov006_021b9ef8(void *p, int a, int b);   /* node register */
  * g=func_0202c0c0(glyph); func_02004f58(buf,g,(char*)q+64,
  *   X - func_02005554(g,12,5)/2, 5|12, 12); 02001d98(buf,-1).  Members vary:
  * buf offset, palette, glyph (literal / table[obj[n]] / obj[n]+const), X.   */
-extern int  func_0202c0c0(int glyph_id);       /* glyph -> sprite (main) */
-extern int  func_02005554(int g, int a, int b);/* measure width (main) */
-extern void func_02004f58(void *buf, int g, void *base, int x, int e, int f); /* emit (main) */
+extern char *func_0202c0c0(int id);           /* text by number (main) */
+extern int  func_02005554(char *g, int a, int b);/* measure width (main) */
+extern void func_02004f58(void *buf, char *g, void *base, int x, int e, int f); /* emit (main) */
 extern void func_02001d0c(void *buf, int pal, int b);
 extern void func_02001d98(void *buf, int a);
 extern void func_02001d68(int mode);           /* mode = data_02104f4c.chan (:3) */

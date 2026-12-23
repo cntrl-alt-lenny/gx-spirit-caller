@@ -2,7 +2,7 @@
 
 extern void func_0201cd1c(int a, void *b, int c);
 extern void func_02037208(int a, int b, int c, int d);
-extern void func_ov004_021d0530(int a);
+extern void func_ov004_021d0530(int id);
 
 void func_ov004_021d1360(void) {
     Ov004Scene *b = &data_ov004_0220b500;
