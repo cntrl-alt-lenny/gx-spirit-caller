@@ -1,18 +1,7 @@
-struct State {
-    unsigned int player:1;
-    unsigned int pad1:7;
-    unsigned int selection:15;
-    unsigned int pad2:9;
-    int pad4;
-    unsigned char count;
-    char pad9[7];
-    unsigned short list[4];
-    unsigned int phase:8;
-    unsigned int phaserest:24;
-};
+#include "game/ov002_selection.h"
+
 struct Slot { unsigned int id:13; unsigned int lo:1; unsigned int mid:8; unsigned int hi:8; unsigned int top:2; char pad[16]; };
 struct Global { char pad[0xd70]; int player; int base; int offset; };
-extern struct State data_ov002_022cd300;
 extern int data_ov002_022cd744[];
 struct Player { char pad0[0x30]; struct Slot slots[11]; char pad10c[0x75c]; };
 extern struct Player data_ov002_022cf16c[];
@@ -31,7 +20,7 @@ int func_ov002_0227332c(void) {
     switch (data_ov002_022cd300.phase) {
     case 0:
         if (data_ov002_022cd744[data_ov002_022cd300.player] == 1)
-            func_ov002_02290500(data_ov002_022cd300.player, data_ov002_022cd300.selection, func_ov002_02270de8);
+            func_ov002_02290500(data_ov002_022cd300.player, data_ov002_022cd300.card, func_ov002_02270de8);
         else {
             func_ov002_0229ce5c(message, 0xd2, func_0202b100(data_ov002_022cd300.count + 0x1119));
             func_ov002_021ae400(data_ov002_022cd300.player, (int)message);

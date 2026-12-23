@@ -1,15 +1,6 @@
+#include "game/ov002_selection.h"
+
 typedef struct { unsigned int id : 13; } Slot;
-typedef struct {
-    unsigned int side : 1;
-    unsigned int pad0 : 7;
-    unsigned int card : 15;
-    unsigned int pad1 : 9;
-    int unk;
-    unsigned char count;
-    unsigned char pad2[7];
-    unsigned short list[1];
-} State;
-extern State data_ov002_022cd300;
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021bc68c(int self);
 extern int func_ov002_021bc288(int player, int idx);
@@ -25,7 +16,7 @@ int func_ov002_02275ab4(int player, int arg1, int arg2) {
     if (((Slot *)(data_ov002_022cf16c + (player & 1) * 0x868 + idx * 20 + 0x30))->id == 0) return 0;
     if (data_ov002_022cd300.count == 0) {
         if (func_ov002_021bc68c(player) == 0) {
-            if (player != data_ov002_022cd300.side) return 0;
+            if (player != data_ov002_022cd300.player) return 0;
             if (idx > 4) return 0;
             if (func_ov002_021bc288(player, idx) == 0) return 0;
         }

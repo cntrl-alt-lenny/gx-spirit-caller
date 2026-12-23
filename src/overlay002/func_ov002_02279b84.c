@@ -1,10 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct State {
- u32 side:1,slot:4,flag:1,kind:2,id:15,high:9;
- u16 flags,code; unsigned char count,distinct; char pad[12];
- u16 busy:1,p1:5,ready:1,notify:1,mode:3,rest:5;
-};
+#include "game/ov002_selection.h"
+
 struct Card { u32 id:13,side:1,pad:8,index:8,rest:2; char pad4[4]; u16 enabled; char padA[6]; u32 status; };
 struct Player { char pad[0x30]; struct Card cards[105]; char tail[4]; };
 struct Slot { u16 value; char pad[18]; };
@@ -13,7 +8,6 @@ struct Global { char pad[0xcec]; int side; };
 struct Queue { char pad[0x5cc]; int active; };
 struct Other { char pad[0x300]; u32 p:1,skip:1,rest:30; };
 typedef struct {u32 index:9,side:1,slot:4,kind:1,flag:1,a:1,b:1,distinct:2,rest:12;} Event;
-extern struct State data_ov002_022cd300;
 extern int data_ov002_022cd73c[];
 extern struct Other data_ov002_022cd968;
 extern struct Queue data_ov002_022ce288;
@@ -56,47 +50,47 @@ static inline u32 PACK(u32 p,u32 s,u32 m,u16 id) {
  return ((p<<31)&0x80000000) | ((m<<25)&0x7e000000) | 0x200000 | ((s<<16)&0x1f0000) | id;
 }
 int func_ov002_02279b84(void) {
- struct State *state=&data_ov002_022cd300;
+ Ov002Selection *state=&data_ov002_022cd300;
  int mode;
  int id;
  int enabled;
  int row;
  Event event;
- if(data_ov002_022cd300.busy) {
-  if(func_ov002_02275ebc()) data_ov002_022cd300.busy=0;
+ if(data_ov002_022cd300.flag0) {
+  if(func_ov002_02275ebc()) data_ov002_022cd300.flag0=0;
   return 1;
  }
- if(data_ov002_022cd300.ready) {
-  if(data_ov002_022cd300.notify && S.side==(data_ov002_022cd73c[1]^1)) {
+ if(data_ov002_022cd300.flag6) {
+  if(data_ov002_022cd300.flag7 && S.player==(data_ov002_022cd73c[1]^1)) {
    if(!data_ov002_022cd968.skip) return 1;
   } else {
-   switch(data_ov002_022cd300.mode) {
+   switch(data_ov002_022cd300.state) {
    case 1: if(!func_ov002_02276bb8()) return 1; break;
    case 2: if(!func_ov002_02277e4c()) return 1; break;
    case 3: if(!func_ov002_02278780()) return 1; break;
    case 4: if(!func_ov002_022796ec()) return 1; break;
    }
    row=S.slot*20;
-   id=CARD(S.side,S.slot).id;
+   id=CARD(S.player,S.slot).id;
    if(id) {
     int flags;
-    enabled=*(u16 *)((char *)data_ov002_022cf1a4+(S.side&1)*0x868+row);
+    enabled=*(u16 *)((char *)data_ov002_022cf1a4+(S.player&1)*0x868+row);
     flags=S.flags;
-    event.side=S.side;
+    event.side=S.player;
     event.slot=S.slot;
-    event.flag=S.flag;
-    event.kind=S.kind;
-    event.index=INDEX(CARD(S.side,S.slot));
+    event.flag=S.active;
+    event.kind=S.mode;
+    event.index=INDEX(CARD(S.player,S.slot));
     event.a=(flags&0x10)>0;
     event.b=(flags&1)>0;
     event.distinct=S.distinct;
-    switch(data_ov002_022cd300.mode) {
-    case 1: mode=S.flag?6:9; break;
+    switch(data_ov002_022cd300.state) {
+    case 1: mode=S.active?6:9; break;
     case 2: mode=7; break;
     default: mode=8; break;
     }
     if(flags&0x20) {
-     int p=CARD(S.side,S.slot).side;
+     int p=CARD(S.player,S.slot).side;
      int i;
      for(i=5;i<10;i++) {
       struct Card *c=data_ov002_022cf16c[p&1].cards+i;
@@ -108,8 +102,8 @@ int func_ov002_02279b84(void) {
     }
     if(enabled) {
      if(mode==8) {
-      if(S.id==0x1744) func_ov002_021e2d94(S.side,S.slot,5,1);
-      if(func_ov002_021c8940(S.side,S.slot)==2) {
+      if(S.card==0x1744) func_ov002_021e2d94(S.player,S.slot,5,1);
+      if(func_ov002_021c8940(S.player,S.slot)==2) {
        int p,i,j;
        for(j=0;j<2;j++) {
         p=data_ov002_022d016c.side^j;
@@ -121,9 +115,9 @@ int func_ov002_02279b84(void) {
         }
        }
       }
-      if(func_ov002_021c8940(S.side,S.slot)==7) func_ov002_02253b6c(0x1a51);
+      if(func_ov002_021c8940(S.player,S.slot)==7) func_ov002_02253b6c(0x1a51);
      }
-     if(!func_ov002_021c1d28(S.side,S.slot,0) && !data_ov002_022cf1a2[S.side&1].slots[S.slot].value) {
+     if(!func_ov002_021c1d28(S.player,S.slot,0) && !data_ov002_022cf1a2[S.player&1].slots[S.slot].value) {
       int p,i,j;
       for(j=0;j<2;j++) {
        p=data_ov002_022d016c.side^j;
@@ -134,7 +128,7 @@ int func_ov002_02279b84(void) {
       }
      }
      if(mode==6 || mode==8) {
-      if(func_0202df78(S.id,0xfe4) || func_0202df78(S.id,0xfe5)) {
+      if(func_0202df78(S.card,0xfe4) || func_0202df78(S.card,0xfe5)) {
        int i;
        for(i=0;i<2;i++) {
         int p=data_ov002_022d016c.side^i;
@@ -142,15 +136,15 @@ int func_ov002_02279b84(void) {
        }
       }
      }
-     if(func_ov002_021bad58(S.side,S.slot)) {
+     if(func_ov002_021bad58(S.player,S.slot)) {
       switch(id) {
       case 0x1298: case 0x12bb: case 0x14b4: case 0x14bb: case 0x157b:
       case 0x1586: case 0x1612: case 0x163f: case 0x18f9: case 0x19c2:
-       func_ov002_021e30b4(PACK(S.side,S.slot,mode,S.id),(u16)event.index,*(u32 *)&event);
+       func_ov002_021e30b4(PACK(S.player,S.slot,mode,S.card),(u16)event.index,*(u32 *)&event);
        break;
       }
      }
-     if(id==0x1a1f) func_ov002_021d59cc(S.side,S.slot,(u16)S.id,5,0);
+     if(id==0x1a1f) func_ov002_021d59cc(S.player,S.slot,(u16)S.card,5,0);
      if(mode!=7) {
       int j,i;
       for(j=0;j<2;j++) {
@@ -164,43 +158,43 @@ int func_ov002_02279b84(void) {
      if(mode!=8) {
       int i;
       for(i=0;i<=4;i++) {
-       if(func_ov002_021baca8(1-S.side,i,0x1387))
-        func_ov002_021e30b4(PACK(1-S.side,i,mode,0x1387),(u16)INDEX(CARD(1-S.side,i)),*(u32 *)&event);
+       if(func_ov002_021baca8(1-S.player,i,0x1387))
+        func_ov002_021e30b4(PACK(1-S.player,i,mode,0x1387),(u16)INDEX(CARD(1-S.player,i)),*(u32 *)&event);
       }
      }
      if(mode==6) {
       int i;
       for(i=0;i<=4;i++) {
-       if(func_ov002_021baca8(1-S.side,i,0x19a5))
-        func_ov002_021e30b4(PACK(1-S.side,i,mode,0x19a5),(u16)INDEX(CARD(1-S.side,i)),*(u32 *)&event);
+       if(func_ov002_021baca8(1-S.player,i,0x19a5))
+        func_ov002_021e30b4(PACK(1-S.player,i,mode,0x19a5),(u16)INDEX(CARD(1-S.player,i)),*(u32 *)&event);
       }
      }
     }
     func_ov002_02244fe4((u16)mode,*(u32 *)&event);
     if(enabled && mode==6) {
-     if(data_ov002_022d016c.side==S.side) {
-      int level=func_ov002_021c84e0(S.side,S.slot);
-      int count=func_ov002_021b3e94(S.side,11,0x17b0,level+1);
+     if(data_ov002_022d016c.side==S.player) {
+      int level=func_ov002_021c84e0(S.player,S.slot);
+      int count=func_ov002_021b3e94(S.player,11,0x17b0,level+1);
       if(count) {
        int i;
-       func_ov002_021df6d4(S.side,0x17b0);
+       func_ov002_021df6d4(S.player,0x17b0);
        func_ov002_021e2bd4();
-       for(i=0;i<count;i++) func_ov002_021df938(1-S.side,(level+1)*500,1,0x17b0);
+       for(i=0;i<count;i++) func_ov002_021df938(1-S.player,(level+1)*500,1,0x17b0);
        func_ov002_021e2c5c();
       }
-      func_ov002_021d5b80(S.side,11,0x17b0,1);
+      func_ov002_021d5b80(S.player,11,0x17b0,1);
      }
      if(id==0x133d || id==0x13e8) {
-      func_ov002_021df62c(S.side,S.slot,S.high);
+      func_ov002_021df62c(S.player,S.slot,S.index);
       func_ov002_021e2bd4();
-      func_ov002_021de480(S.side,S.slot,0,0);
+      func_ov002_021de480(S.player,S.slot,0,0);
       func_ov002_021e2c5c();
      }
     }
    }
-   if(data_ov002_022cd300.notify && S.side==data_ov002_022cd73c[1]) func_ov002_021b1458(0x17,0,0,0);
+   if(data_ov002_022cd300.flag7 && S.player==data_ov002_022cd73c[1]) func_ov002_021b1458(0x17,0,0,0);
   }
-  data_ov002_022cd300.ready=0;
+  data_ov002_022cd300.flag6=0;
   return 1;
  }
  return 0;

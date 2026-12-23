@@ -1,6 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov002_selection.h"
+
 struct Obj {
  u16 id;
  u16 side:1; u16 index:5; u16 rest:10;
@@ -8,14 +7,12 @@ struct Obj {
  u16 pad6:8; u16 kind:8;
 };
 struct Record { u32 card:13; u32 bit:1; u32 pad:8; u32 value:8; u32 pad2:2; };
-struct State { u32 side:1; u32 slot:4; u32 rest:27; };
 struct Node0223def4 { char pad[8]; u16 arr8[5]; u16 f18; };
 typedef struct { u16 w0; u16 bit0:1; u16 pad1:13; u16 bit14:1; u16 pad15:1; } S021ff3bc;
 struct Slot { struct Record card; char pad[16]; };
 struct Player { char pad[0x30]; struct Slot slots[11]; char tail[0x75c]; };
 extern struct Player data_ov002_022cf16c[];
 extern char data_ov002_022ce288[];
-extern struct State data_ov002_022cd300;
 extern unsigned int func_0202b8c0(int id);
 extern u32 func_ov002_021b947c(u32 key);
 extern int func_ov002_021b9b64(int unused0);

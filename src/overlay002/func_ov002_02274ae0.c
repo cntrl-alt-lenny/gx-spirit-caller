@@ -1,13 +1,4 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-struct S_cd300 {
-    u32 player_bit : 1;
-    u32 rest : 31;
-    char _pad[4];
-    u8 f_8;
-};
-extern struct S_cd300 data_ov002_022cd300;
+#include "game/ov002_selection.h"
 
 struct S_ce288 {
     char _pad[0x6a4];
@@ -27,12 +18,12 @@ int func_ov002_02274ae0(int a, int b, int c) {
     int i;
     int n = b + c;
     if (n > 10) return 0;
-    if (a != data_ov002_022cd300.player_bit) return 0;
+    if (a != data_ov002_022cd300.player) return 0;
     r4 = func_ov002_021b9ecc(a, n);
     if (r4 == 0) return 0;
     if (func_ov002_021bd710(a, n) != 0) return 0;
-    if (data_ov002_022cd300.f_8 == 0) {
-        if (func_ov002_021bc618(data_ov002_022cd300.player_bit) == 0) {
+    if (data_ov002_022cd300.count == 0) {
+        if (func_ov002_021bc618(data_ov002_022cd300.player) == 0) {
             if (func_ov002_021bc288(a, n) == 0) return 0;
         }
     }

@@ -1,11 +1,6 @@
-typedef unsigned int u32;
-struct State {
- u32 side:1; u32 spare:7; u32 id:15; u32 rest:9;
- int pad4; unsigned char count; char pad9[7]; unsigned short first,second;
- int pad14; u32 phase:8; u32 high:24;
-};
+#include "game/ov002_selection.h"
+
 struct Phase { u32 phase:8; u32 rest:24; };
-extern struct State data_ov002_022cd300;
 extern struct Phase data_ov002_022cd318;
 extern int data_ov002_022cd744[];
 extern struct { char pad[0xd70]; int a,b,c; } data_ov002_022d016c;
@@ -28,12 +23,12 @@ int func_ov002_022737dc(void) {
  u32 v;
  switch(data_ov002_022cd300.phase) {
  case 0:
-  if(data_ov002_022cd744[data_ov002_022cd300.side] == 1)
-   func_ov002_02290500(data_ov002_022cd300.side,data_ov002_022cd300.id,func_ov002_022713a8);
+  if(data_ov002_022cd744[data_ov002_022cd300.player] == 1)
+   func_ov002_02290500(data_ov002_022cd300.player,data_ov002_022cd300.card,func_ov002_022713a8);
   else {
    func_ov002_0229ce5c(text,0xda,func_0202b100(0x13e5));
    func_ov002_0229ce5c(text2,(int)text,func_0202b100(0x13e7));
-   func_ov002_021ae400(data_ov002_022cd300.side,(int)text2);
+   func_ov002_021ae400(data_ov002_022cd300.player,(int)text2);
    func_ov002_022592ec((int)func_ov002_022713a8);
   }
   data_ov002_022cd318.phase++;
@@ -48,14 +43,14 @@ int func_ov002_022737dc(void) {
   entry=&((struct Entry *)((char *)entries+0x30))[b];
   func_ov002_0229ade0(0x28,a,b,entry->value*2+entry->flag);
   data_ov002_022cd300.count=1;
-  data_ov002_022cd300.first=(unsigned char)a|((unsigned char)b<<8);
+  data_ov002_022cd300.list[0]=(unsigned char)a|((unsigned char)b<<8);
   data_ov002_022cd318.phase++;
   return 0;
  case 2:
-  if(data_ov002_022cd744[data_ov002_022cd300.side] == 1)
-   func_ov002_02290500(data_ov002_022cd300.side,data_ov002_022cd300.id,func_ov002_022713a8);
+  if(data_ov002_022cd744[data_ov002_022cd300.player] == 1)
+   func_ov002_02290500(data_ov002_022cd300.player,data_ov002_022cd300.card,func_ov002_022713a8);
   else {
-   func_ov002_021ae400(data_ov002_022cd300.side,4);
+   func_ov002_021ae400(data_ov002_022cd300.player,4);
    func_ov002_022592ec((int)func_ov002_022713a8);
   }
   data_ov002_022cd318.phase++;
@@ -70,7 +65,7 @@ int func_ov002_022737dc(void) {
    entry=&((struct Entry *)((char *)entries+0x30))[b];
    func_ov002_0229ade0(0x28,a,b,entry->value*2+entry->flag);
    data_ov002_022cd300.count=2;
-   data_ov002_022cd300.second=(unsigned char)a|((unsigned char)b<<8);
+   data_ov002_022cd300.list[1]=(unsigned char)a|((unsigned char)b<<8);
    return 1;
   }
   data_ov002_022cd300.phase=0;
@@ -79,8 +74,3 @@ int func_ov002_022737dc(void) {
  }
  return 0;
 }
-
-
-
-
-

@@ -1,23 +1,8 @@
-struct State {
-    unsigned int player:1;
-    unsigned int pad1:5;
-    unsigned int mode:2;
-    unsigned int card:15;
-    unsigned int selection:9;
-    unsigned short pad4;
-    unsigned short command;
-    unsigned char count;
-    char pad9[13];
-    unsigned short pad16:4;
-    unsigned short option:2;
-    unsigned short pad17:10;
-    unsigned int phase:8;
-    unsigned int rest:24;
-};
+#include "game/ov002_selection.h"
+
 struct Phase { unsigned int phase:8; unsigned int rest:24; };
 struct Global { char pad[0xd44]; int done; char pad2[0x28]; int player; int base; int offset; };
 struct Slot { unsigned int id:13; unsigned int lo:1; unsigned int mid:8; unsigned int hi:8; unsigned int top:2; char pad[16]; };
-extern struct State data_ov002_022cd300;
 extern struct Phase data_ov002_022cd318;
 extern struct Global data_ov002_022d016c;
 extern int data_ov002_022cd744[];
@@ -44,8 +29,8 @@ int func_ov002_022726b4(void) {
     switch (data_ov002_022cd300.phase) {
     case 0:
         mask = data_ov002_022cd300.mode ? 0x40 : 0x10;
-        if ((mask & func_ov002_0226eb5c(data_ov002_022cd300.player,data_ov002_022cd300.selection,2,data_ov002_022cd300.option)) > 0) {
-            if ((mask & func_ov002_0226eb5c(data_ov002_022cd300.player,data_ov002_022cd300.selection,0,data_ov002_022cd300.option)) > 0) {
+        if ((mask & func_ov002_0226eb5c(data_ov002_022cd300.player,data_ov002_022cd300.index,2,data_ov002_022cd300.option)) > 0) {
+            if ((mask & func_ov002_0226eb5c(data_ov002_022cd300.player,data_ov002_022cd300.index,0,data_ov002_022cd300.option)) > 0) {
                 if (data_ov002_022cd744[data_ov002_022cd300.player] == 1)
                     data_ov002_022d016c.done = 1;
                 else
@@ -56,7 +41,7 @@ int func_ov002_022726b4(void) {
         return 0;
     case 1:
         if (!data_ov002_022d016c.done) {
-            if (!data_ov002_022cd300.mode && func_0202f050(data_ov002_022cd300.card) && func_ov002_021b3fd8(data_ov002_022cd300.player,11,0x19ad,data_ov002_022cd300.selection) && func_ov002_021bc618(data_ov002_022cd300.player)) {
+            if (!data_ov002_022cd300.mode && func_0202f050(data_ov002_022cd300.card) && func_ov002_021b3fd8(data_ov002_022cd300.player,11,0x19ad,data_ov002_022cd300.index) && func_ov002_021bc618(data_ov002_022cd300.player)) {
                 data_ov002_022cd300.count = 0;
                 return 1;
             }
@@ -86,7 +71,7 @@ int func_ov002_022726b4(void) {
     }
     case 3:
         data_ov002_022cd300.count = 0;
-        data_ov002_022cd300.command = 0x19b2;
+        data_ov002_022cd300.savedCard = 0x19b2;
         return 1;
     }
     return func_ov002_02271ab4();

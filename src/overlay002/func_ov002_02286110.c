@@ -1,4 +1,6 @@
 /* This caller passes a second argument beyond the current C definition. */
+#include "game/ov002_selection.h"
+
 extern void func_ov002_02285984(int arg0, int a);
 extern void func_ov002_022859b4(void *arg0, int a);
 extern int func_ov002_02285a9c(int a, int b, int c, int n, void *entries);
@@ -10,7 +12,6 @@ extern unsigned int func_0202b8a8(int id);
 extern int func_0202b8f0(int unused0);
 /* This caller supplies the card ID, omitted by the current C definition. */
 extern int func_0202b920(int id);
-extern char data_ov002_022cd300[];
 extern char data_ov002_022ce288[];
 extern char data_ov002_022cf1a2[];
 extern char data_ov002_022cf1a8[];
@@ -21,10 +22,10 @@ void func_ov002_02286110(int a, int id, int n, void *entries, int *out)
     func_ov002_02285984((int)buf, a);
     slot = func_ov002_02285a9c(a, id, 0, n, entries);
     if (slot >= 0) {
-        if (*(unsigned short *)(data_ov002_022cd300 + 4) & 1) {
+        if (data_ov002_022cd300.flags & 1) {
             switch (id) {
             case 0x18b4:
-                *(int *)(data_ov002_022cf1a8 + (a & 1) * 0x868 + slot * 0x14) = *(unsigned short *)(data_ov002_022cd300 + 0x10) * 0x2bc;
+                *(int *)(data_ov002_022cf1a8 + (a & 1) * 0x868 + slot * 0x14) = data_ov002_022cd300.list[0] * 0x2bc;
                 break;
             case 0x18fb: {
                 int value = *(int *)(data_ov002_022ce288 + 0x6a8);
@@ -50,4 +51,3 @@ void func_ov002_02286110(int a, int id, int n, void *entries, int *out)
     }
     func_ov002_022859b4(buf, a);
 }
-

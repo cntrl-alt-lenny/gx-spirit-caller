@@ -1,6 +1,7 @@
+#include "game/ov002_selection.h"
+
 #include "ov002_core.h"
 
-extern int data_ov002_022cd300;
 extern int func_ov002_021b8fcc(int player, int idx);
 extern int func_ov002_021c23ac(int player, int idx);
 
@@ -8,7 +9,7 @@ int func_ov002_02275a14(int player, int arg1, int arg2) {
     struct Ov002Slot *slot;
     int idx = arg1 + arg2;
 
-    if (player != (int)(((unsigned)(data_ov002_022cd300 << 31)) >> 31))
+    if (player != (int)data_ov002_022cd300.player)
         return 0;
     if (idx > 10)
         return 0;

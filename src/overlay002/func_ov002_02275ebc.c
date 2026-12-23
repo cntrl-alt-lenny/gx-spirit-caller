@@ -1,12 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct State {
- u32 side:1; u32 pad0:5; u32 flags:2; u32 card:15; u32 slot:9;
- u16 unk4; u16 id; unsigned char count; unsigned char pad9[7];
- u16 list[3];
- u16 pad22:1; u16 flag:1; u16 pad23:1; u16 error:1; u16 rest:12;
-};
-extern struct State data_ov002_022cd300;
+#include "game/ov002_selection.h"
+
 extern u16 data_ov002_022cd310[];
 extern unsigned int func_0202b878(int id);
 extern int func_0202eac8(int id);
@@ -171,14 +164,14 @@ int func_ov002_02275ebc(void) {
   break;
  }
  if(result<0) {
-  data_ov002_022cd300.error=1;
+  data_ov002_022cd300.flag3=1;
   func_ov002_0229ade0(0x29,0,0,0);
   return 1;
  }
  if(result==1) {
   int special=1;
-  if(data_ov002_022cd300.id!=0x1578 && data_ov002_022cd300.id!=0x1a92) special=0;
-  player=special ^ data_ov002_022cd300.side;
+  if(data_ov002_022cd300.savedCard!=0x1578 && data_ov002_022cd300.savedCard!=0x1a92) special=0;
+  player=special ^ data_ov002_022cd300.player;
   slot=func_ov002_021bc6c4(player);
   for(i=0;i<data_ov002_022cd300.count;i++) {
    if(player==(unsigned char)data_ov002_022cd300.list[i] && func_ov002_021bc288(player,(unsigned char)(data_ov002_022cd300.list[i]>>8))) {
@@ -187,13 +180,13 @@ int func_ov002_02275ebc(void) {
    }
   }
   if(slot<0) func_ov002_0229ade0(0x29,0,0,0);
-  else if(data_ov002_022cd300.flag) func_ov002_0227adcc(data_ov002_022cd300.side,data_ov002_022cd300.slot,slot,data_ov002_022cd300.flags,data_ov002_022cd300.count);
-  else func_ov002_0227aa80(data_ov002_022cd300.side,data_ov002_022cd300.slot,slot,data_ov002_022cd300.count,data_ov002_022cd300.flags==0);
-  if(data_ov002_022cd300.card==0x1488 && data_ov002_022cd300.flag) {
+  else if(data_ov002_022cd300.flag1) func_ov002_0227adcc(data_ov002_022cd300.player,data_ov002_022cd300.index,slot,data_ov002_022cd300.mode,data_ov002_022cd300.count);
+  else func_ov002_0227aa80(data_ov002_022cd300.player,data_ov002_022cd300.index,slot,data_ov002_022cd300.count,data_ov002_022cd300.mode==0);
+  if(data_ov002_022cd300.card==0x1488 && data_ov002_022cd300.flag1) {
    u32 packed;
-   int value=func_ov002_021bc6c4(data_ov002_022cd300.side);
-   packed=((data_ov002_022cd300.side<<31) & 0x80000000) | 0x200000 | ((value<<16) & 0x1f0000) | (u16)data_ov002_022cd300.card;
-   func_ov002_021e358c(packed,(u16)data_ov002_022cd300.slot);
+   int value=func_ov002_021bc6c4(data_ov002_022cd300.player);
+   packed=((data_ov002_022cd300.player<<31) & 0x80000000) | 0x200000 | ((value<<16) & 0x1f0000) | (u16)data_ov002_022cd300.card;
+   func_ov002_021e358c(packed,(u16)data_ov002_022cd300.index);
   }
   return 1;
  }

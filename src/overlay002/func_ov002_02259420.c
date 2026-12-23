@@ -1,4 +1,5 @@
-typedef unsigned int u32;
+#include "game/ov002_selection.h"
+
 typedef struct { u32 low:13; u32 side:1; u32 middle:8; u32 index:8; u32 high:2; } Entry;
 typedef struct { char pad[0xd48]; int mode; int active; char pad2[0x30]; int error; int (*callback)(int,int,int); } State;
 extern State data_ov002_022d016c;
@@ -7,8 +8,6 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
 extern char data_ov002_022ce288[];
 extern char data_ov002_022ce588[];
-typedef struct { unsigned short low:4; unsigned short value:2; unsigned short high:10; } Flags;
-extern struct { char pad[0x16]; Flags flags; } data_ov002_022cd300;
 extern int func_ov002_021b9ecc(int a,int b);
 extern int func_ov002_02258690(int card,int player,int slot);
 extern int func_ov002_022589c0(int a,int b,int c);
@@ -59,7 +58,7 @@ int func_ov002_02259420(int a,int b,unsigned int c)
             Entry *entry;
             if (c >= *(u32 *)(data_ov002_022cf178 + (a & 1)*0x868)) return 0;
             entry = &((Entry *)(data_ov002_022cf16c + (a & 1)*0x868 + 0x120))[c];
-            return func_ov002_0226eb5c(a,entry->index*2+entry->side,1,data_ov002_022cd300.flags.value);
+            return func_ov002_0226eb5c(a,entry->index*2+entry->side,1,data_ov002_022cd300.option);
         }
         break;
     case 7: case 9:
@@ -77,5 +76,3 @@ int func_ov002_02259420(int a,int b,unsigned int c)
     }
     return 0;
 }
-
-

@@ -1,4 +1,5 @@
-typedef unsigned int u32;
+#include "game/ov002_selection.h"
+
 struct Node {
  unsigned short id;
  unsigned short side:1; unsigned short index:5; unsigned short :10;
@@ -10,12 +11,10 @@ struct Slot { char pad0[12]; u32 count; char pad[32]; struct { struct Key key; c
 struct Count { u32 count; char pad[0x864]; };
 struct State { char pad[0x5a8]; int state; };
 struct Choice { char pad[0xd0]; u32 flags; char pad2[0xc7c]; int active; char pad3[16]; int mode; };
-struct Flags { char pad[0x16]; unsigned short :3; unsigned short locked:1; unsigned short mode:2; unsigned short :10; };
 extern struct Slot data_ov002_022cf16c[];
 extern struct Count data_ov002_022cf178[];
 extern struct Choice data_ov002_022d016c;
 extern struct State data_ov002_022ce288;
-extern struct Flags data_ov002_022cd300;
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021e276c(int player, int a, int b, int c);
@@ -47,7 +46,7 @@ int func_ov002_0221671c(struct Node *self) {
  return 0x7f;
  }
  case 0x7f:
- data_ov002_022cd300.mode=0;
+ data_ov002_022cd300.option=0;
  side=self->side;
  if(data_ov002_022cd744[side] == 1) func_ov002_02290c9c(side);
  else func_ov002_022592b8(6);
@@ -58,7 +57,7 @@ int func_ov002_0221671c(struct Node *self) {
  func_ov002_02271a78(data_ov002_022d016c.mode == 4 ? 1 : 0,0,0);
  return 0x7d;
  case 0x7d:
- if(data_ov002_022cd300.locked) return 0x7f;
+ if(data_ov002_022cd300.flag3) return 0x7f;
  func_ov002_021e276c(side,self->id,1,0);
  return 0;
  case 0x78:

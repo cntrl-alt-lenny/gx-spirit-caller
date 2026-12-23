@@ -1,12 +1,7 @@
-typedef unsigned int u32;
-struct State {
- u32 player:1; u32 pad0:7; u32 card:15; u32 pad1:9;
- u32 pad4; unsigned char count; char pad9[7]; unsigned short limit; char pad12[6];
- u32 phase:8; u32 amount:8; u32 flag:8; u32 pad18:8;
-};
+#include "game/ov002_selection.h"
+
 struct Phase { u32 phase:8; u32 count:8; u32 rest:16; };
 struct Global { char pad[0xd44]; unsigned int limit; char pad2[0x28]; int a,b,c; };
-extern struct State data_ov002_022cd300;
 extern struct Phase data_ov002_022cd318;
 extern struct Global data_ov002_022d016c;
 extern int data_ov002_022cd744[];
@@ -44,11 +39,11 @@ int func_ov002_02273d74(void) {
   case 0x1466: case 0x18b4: case 0x19ca:
    text=func_0202b7ec(func_0202b878(data_ov002_022cd300.card)); break;
   case 0x16c9: case 0x16cb: case 0x16e4:
-   text=func_0202b830(data_ov002_022cd300.flag ? 2:1); break;
+   text=func_0202b830(data_ov002_022cd300.part2 ? 2:1); break;
   default:
    text=func_0202b830(func_0202b890(data_ov002_022cd300.card)); break;
   }
-  data_ov002_022cd300.amount=amount;
+  data_ov002_022cd300.part1=amount;
   if(func_ov002_021b3ecc(data_ov002_022cd300.player,11,0x14a0)) {
    if(amount>=2) {
     func_ov002_0229ce5c(tmp,0xd6,text);
@@ -68,18 +63,18 @@ int func_ov002_02273d74(void) {
  case 1:
   switch(data_ov002_022cd300.card) {
   case 0x18b4:
-   func_ov002_021af9d0(data_ov002_022cd300.player,0x47,data_ov002_022cd300.card,data_ov002_022cd300.flag);
+   func_ov002_021af9d0(data_ov002_022cd300.player,0x47,data_ov002_022cd300.card,data_ov002_022cd300.part2);
    break;
   default:
-   func_ov002_021af9d0(data_ov002_022cd300.player,(data_ov002_022cd300.amount<0x20 ? data_ov002_022cd300.amount:0x20)+6,data_ov002_022cd300.card,data_ov002_022cd300.flag);
+   func_ov002_021af9d0(data_ov002_022cd300.player,(data_ov002_022cd300.part1<0x20 ? data_ov002_022cd300.part1:0x20)+6,data_ov002_022cd300.card,data_ov002_022cd300.part2);
   }
   data_ov002_022cd318.phase++;
-  data_ov002_022cd300.amount=0;
+  data_ov002_022cd300.part1=0;
   return 0;
  case 2:
   data_ov002_022cd318.count++;
-  if(data_ov002_022d016c.limit>=data_ov002_022cd300.amount) {
-   func_ov002_021d8128(data_ov002_022cd300.player,func_ov002_021b004c(data_ov002_022cd300.amount),0);
+  if(data_ov002_022d016c.limit>=data_ov002_022cd300.part1) {
+   func_ov002_021d8128(data_ov002_022cd300.player,func_ov002_021b004c(data_ov002_022cd300.part1),0);
    return 0;
   }
   else data_ov002_022cd318.phase++;
@@ -87,11 +82,11 @@ int func_ov002_02273d74(void) {
  case 3:
   switch(data_ov002_022cd300.card) {
   case 0x16c9: case 0x16cb: case 0x16e4:
-   if(data_ov002_022cd300.flag++==0) {
+   if(data_ov002_022cd300.part2++==0) {
     data_ov002_022cd300.phase=4; return 0;
    }
    break;
-  case 0x18b4: data_ov002_022cd300.limit=data_ov002_022d016c.limit; break;
+  case 0x18b4: data_ov002_022cd300.list[0]=data_ov002_022d016c.limit; break;
   }
   func_ov002_021e2c5c();
   data_ov002_022cd300.count=0;
@@ -106,7 +101,7 @@ int func_ov002_02273d74(void) {
   if(func_ov002_022593f4()) {
    func_ov002_021de5d4(data_ov002_022d016c.a,data_ov002_022d016c.b+data_ov002_022d016c.c,0);
    data_ov002_022cd318.count--;
-   if(data_ov002_022cd300.amount==0) {
+   if(data_ov002_022cd300.part1==0) {
     data_ov002_022cd300.phase=3; return 0;
    }
   }

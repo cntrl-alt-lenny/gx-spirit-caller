@@ -1,24 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct State {
-    u32 player:1;
-    u32 pad1:7;
-    u32 selection:15;
-    u32 pad2:9;
-    int pad4;
-    u8 count;
-    char pad9[7];
-    u16 list[3];
-    u16 pad16;
-    u32 phase:8;
-    u32 phaserest:24;
-};
+#include "game/ov002_selection.h"
+
 struct Card { u32 id:13; u32 lo:1; u32 mid:8; u32 hi:8; u32 top:2; };
 struct Slot { struct Card card; char pad[16]; };
 struct Player { char pad[0x30]; struct Slot slots[11]; char rest[0x75c]; };
 struct Global { char pad[0xd70]; int player; int base; int offset; };
-extern struct State data_ov002_022cd300;
 extern int data_ov002_022cd744[];
 extern struct Player data_ov002_022cf16c[];
 extern struct Global data_ov002_022d016c;
@@ -30,12 +15,12 @@ extern int func_ov002_022717f8(int player, int arg1, int arg2);
 extern void func_ov002_02290500(int player, int kind, int (*callback)());
 extern int func_ov002_0229ade0(int a, int b, int c, int d);
 extern int func_ov002_0226d814(int id);
-static inline int addTarget(struct State *state, u16 *list, int player, int slot) {
+static inline int addTarget(Ov002Selection *state, u16 *list, int player, int slot) {
     list[state->count] = (u8)player | ((u8)slot << 8);
-    return ++state->count >= func_ov002_0226d814(state->selection);
+    return ++state->count >= func_ov002_0226d814(state->card);
 }
 int func_ov002_02272e84(void) {
-    int selection = data_ov002_022cd300.selection;
+    int selection = data_ov002_022cd300.card;
     int (*callback)(int, int, int) = func_ov002_02270ba0;
     switch (selection) { case 0x1a65: callback = func_ov002_022717f8; break; }
     switch (data_ov002_022cd300.phase) {

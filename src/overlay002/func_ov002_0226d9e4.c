@@ -1,5 +1,5 @@
-typedef struct { int value; char pad[4]; char byte8; char pad9[13]; unsigned short flags; } State;
-extern State data_ov002_022cd300;
+#include "game/ov002_selection.h"
+
 extern int func_ov002_021bc68c(int self);
 extern int func_ov002_02275860(int a0, int a1, int a2);
 extern int func_ov002_02275938(int a0, int a1, int a2);
@@ -10,14 +10,11 @@ int func_ov002_0226d9e4(int player, int id) {
     int count;
     int (*check)(int, int, int);
     int i;
-    State *g = &data_ov002_022cd300;
-    int val = g->value;
-    val = (val & ~1) | (player & 1);
-    val &= 0xff8000ff;
-    val |= ((unsigned)id << 17) >> 9;
-    g->value = val;
-    g->flags |= 2;
-    g->byte8 = 0;
+    Ov002Selection *g = &data_ov002_022cd300;
+    g->player = player;
+    g->card = id;
+    g->flag1 = 1;
+    g->count = 0;
     found = 0;
     switch (id) {
     case 0x19a3:
@@ -45,5 +42,3 @@ int func_ov002_0226d9e4(int player, int id) {
     }
     return 1;
 }
-
-

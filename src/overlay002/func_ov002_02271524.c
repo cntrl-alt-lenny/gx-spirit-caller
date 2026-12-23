@@ -1,12 +1,5 @@
-struct State {
-    unsigned int player:1;
-    unsigned int rest:31;
-    unsigned int pad;
-    unsigned char count;
-    unsigned char padding[7];
-    unsigned short entries[3];
-};
-extern struct State data_ov002_022cd300;
+#include "game/ov002_selection.h"
+
 extern int func_ov002_021bc288(int a, int b);
 extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_021bc8c8(int self, int player, int slot);
@@ -24,7 +17,7 @@ int func_ov002_02271524(int player, int a, int b) {
     } else {
         for (i = 0; i < data_ov002_022cd300.count; i++) {
             pair = (unsigned char)player | ((unsigned char)sum << 8);
-            if (pair == data_ov002_022cd300.entries[i]) return 0;
+            if (pair == data_ov002_022cd300.list[i]) return 0;
         }
     }
     return 0x800;

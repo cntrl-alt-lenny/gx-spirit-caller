@@ -1,7 +1,7 @@
-struct State { unsigned player:1; unsigned rest:31; int pad4; unsigned char count; char pad9[7]; unsigned short list[1]; };
+#include "game/ov002_selection.h"
+
 struct Entry { unsigned short field; char pad[18]; };
 struct Player { struct Entry cards[5]; char tail[2052]; };
-extern struct State data_ov002_022cd300;
 extern struct Player data_ov002_022cf1a4[];
 extern int func_ov002_021b9ecc(int player, int idx);
 extern int func_ov002_021bc288(int a, int b);
