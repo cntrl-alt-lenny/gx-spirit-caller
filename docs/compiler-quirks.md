@@ -60,7 +60,8 @@ mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3 and
   tier except one. It also turned ten stuck functions (7,024 bytes) into exact
   matches, and none of the 157 unsolved functions with a draft scored worse.
 - **Do:** compile the same C as `.sp1p2.c`. Do this before reshaping any draft
-  that is stuck on the default tier.
+  that is stuck on the default tier. Use the suffix only when the same source
+  does not match on the default tier.
 - **Exception:** `func_ov002_02254d94` matches on sp1p5 only. The target has
   `mul r1, r8, r1` at +0x118 where sp1p2 gives `smulbb r1, r8, r1`, and no
   spelling tried so far changes that. It is why the default is still sp1p5.

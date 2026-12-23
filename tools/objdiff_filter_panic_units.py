@@ -27,11 +27,12 @@ generatable today:
 
   B. **Missing .o files for unmatched `.legacy`/`.legacy_sp3`
      routing-tier functions.** dsd emits objdiff.json entries
-     for every planned routing-tier compile (the `*.legacy` and
-     `*.legacy_sp3` suffix variants for Style A epilogue +
-     `1.2/sp3` per-TU routing). Until those functions get C
-     source, no `.o` is produced and `objdiff-cli` fails to
-     open the missing target with `No such file or directory`
+     for every planned routing-tier compile (the `*.sp1p2`,
+     `*.legacy` and `*.legacy_sp3` suffix variants: 2.0/sp1p2,
+     Style A epilogue and `1.2/sp3` per-TU routing). Until
+     those functions get C source, no `.o` is produced and
+     `objdiff-cli` fails to open the missing target with
+     `No such file or directory`
      — also blocking report generation. These will resolve as
      the code-decomp wave (brief 188+) ships the matching `.c`
      files; the filter skips them cleanly in the meantime.
