@@ -91,7 +91,7 @@ extern void func_ov002_02256f38(int card);
 extern int func_ov002_0225702c(void);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 extern int func_ov002_02257cfc(struct Self02257cfc *self, int arg1);
-extern int func_ov002_0226b258(int player, int slot);
+extern void func_ov002_0226b258(int player, int slot);
 int func_ov002_021e4ba8(void) {
  int current=data_ov002_022ce288.f480-1;
  struct Record *r = &data_ov002_022ce588[current];

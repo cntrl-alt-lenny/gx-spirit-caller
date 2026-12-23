@@ -8,7 +8,7 @@ extern struct Counts data_ov002_022d0e6c;
 extern struct Result data_ov002_022d016c;
 extern int data_ov002_022cd744[];
 extern int func_ov002_021e9e58(void *, int, int);
-extern int func_ov002_0226b274(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b274(int arg0, int arg1, int arg2);
 extern int func_ov002_0225792c(void *self, int player, int (*fn)(void *, int, int));
 extern void func_ov002_021ae6a4(int p, unsigned int b, unsigned int c);
 /* Original caller supplies only r0 and r1 to this four-parameter thunk. */

@@ -10,7 +10,7 @@ extern struct Other data_ov002_022d0e6c;
 extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int func_ov002_0226b258(int player, int slot);
+extern void func_ov002_0226b258(int player, int slot);
 extern int func_ov002_0220e518(void *self);
 int func_ov002_0223a2e4(struct Self *self) {
  int ret;

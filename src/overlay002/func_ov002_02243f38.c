@@ -7,7 +7,7 @@ extern struct GValue data_ov002_022d0e6c;
 extern void func_ov002_0223dad0(struct S0223dad0 *self, unsigned short val);
 extern void func_ov002_0226b0b0(int arg0, int arg1, int arg2);
 extern void func_ov002_0226b0f0(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_0226b158();
+extern void func_ov002_0226b158(int arg0, int arg1);
 int func_ov002_02243f38(struct S0223dad0 *self) {
     switch (data_ov002_022ce288.state) {
     case 0:

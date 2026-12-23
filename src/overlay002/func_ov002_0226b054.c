@@ -4,7 +4,7 @@
  * carries the explicit & 1 (gotcha 14) and the 0x868 player stride is a mul.
  */
 
-extern int func_ov002_0226acf8(int a, int b, int c, int d);
+extern void func_ov002_0226acf8(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
 extern int data_ov002_022cf17c[];
 
 void func_ov002_0226b054(int arg0) {

@@ -13,7 +13,7 @@ struct F021f6754_Self {
     struct F021f6754_F2 f2;
 };
 
-extern int func_ov002_0226aff0(unsigned int bit, unsigned int mask, unsigned int k);
+extern void func_ov002_0226aff0(int arg0, unsigned short arg1, int arg2);
 
 int func_ov002_021f6754(struct F021f6754_Self *self) {
     func_ov002_0226aff0(self->f2.bit0, 0xffff, 2);

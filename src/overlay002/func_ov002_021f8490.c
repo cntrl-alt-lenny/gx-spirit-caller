@@ -43,7 +43,7 @@ struct Func021f8490Self {
 };
 
 extern int func_ov002_021f40f4(struct Func021f8490Self *self);
-extern int func_ov002_0226aea8(unsigned int bit, int n, unsigned int z0, unsigned int z1);
+extern void func_ov002_0226aea8(unsigned int bit, int n, unsigned int z0, unsigned int z1);
 
 int func_ov002_021f8490(struct Func021f8490Self *self) {
     int n = func_ov002_021f40f4(self);

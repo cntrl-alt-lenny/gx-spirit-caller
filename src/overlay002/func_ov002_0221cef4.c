@@ -3,7 +3,7 @@ struct node;
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_0223df38(struct node *, int, int *);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int func_ov002_0226b204(unsigned int arg);
+extern void func_ov002_0226b204(unsigned int arg);
 extern void func_ov002_021d479c(u16 a0, u16 a1, u16 a2, u16 a3);
 extern char data_ov002_022ce288[];
 extern char data_ov002_022d016c[];

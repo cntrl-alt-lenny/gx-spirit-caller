@@ -7,7 +7,7 @@ extern int func_ov002_021f40f4(unsigned short *p);
 extern int func_ov002_022575c8(int a0, int a1, int a2);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_0226aea8(int arg0, int arg1, int arg2, int arg3);
+extern void func_ov002_0226aea8(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_021fa968(Self *self) {
     switch (data_ov002_022ce288.state) {
     case 0:

@@ -10,7 +10,7 @@ extern void func_ov002_021e1870(int arg0, int idx, int arg2);
 extern int func_ov002_021e286c(int arg0);
 extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
 extern void func_ov002_0226b054(int arg0);
-extern int func_ov002_0226b194(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b194(int arg0, int arg1, int arg2);
 int func_ov002_022224e0(struct Self *self) {
     int amount = self->amount;
     int i;

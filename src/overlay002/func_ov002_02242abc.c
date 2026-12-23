@@ -6,7 +6,7 @@ extern struct State data_ov002_022ce288;
 extern struct Context data_ov002_022d0e6c;
 extern int func_ov002_021ca698(int arg0, int arg1);
 extern int func_ov002_022536e8(void *self, int arg1, int arg2);
-extern int func_ov002_0226b194(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b194(int arg0, int arg1, int arg2);
 extern void func_ov002_0223de04(struct SelfDE04 *self, int arg1, int arg2, int arg3);
 int func_ov002_02242abc(struct SelfDE04 *self) {
     if (self->fc == 0) return 1;

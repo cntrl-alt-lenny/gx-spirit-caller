@@ -24,7 +24,7 @@ extern int func_ov002_021df818(Card *card,int side,int amount);
 extern int func_ov002_021e278c(int arg0,int arg1);
 extern int func_ov002_02257594(void *arg0,int arg1);
 extern void func_ov002_0226af78(int arg0,int arg1);
-extern int func_ov002_0226b0d0(int arg0,int arg1,int arg2);
+extern void func_ov002_0226b0d0(int arg0,int arg1,int arg2);
 extern int func_ov002_02281b5c(int player,int slot);
 int func_ov002_022234e4(struct Self *self,int arg1) {
     int result;

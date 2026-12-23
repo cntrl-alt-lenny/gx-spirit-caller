@@ -10,7 +10,7 @@
  * The (u16) casts on the two int args produce the lsl#16;lsr#16 zext pairs;
  * the sink-pointer pool load is hoisted to the top (ldr ip; ...; bx ip). */
 typedef unsigned short u16;
-extern int func_ov002_0226acf8(int a, int b, int c, int d);
-int func_ov002_0226b0d0(int arg0, int arg1, int arg2) {
-    return func_ov002_0226acf8(arg0, 0x13, (u16)arg1, (u16)arg2);
+extern void func_ov002_0226acf8(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
+void func_ov002_0226b0d0(int arg0, int arg1, int arg2) {
+    func_ov002_0226acf8(arg0, 0x13, (u16)arg1, (u16)arg2);
 }

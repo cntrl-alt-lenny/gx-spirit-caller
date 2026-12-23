@@ -15,7 +15,7 @@ extern void func_ov002_021e2b3c(int unused0);
 extern void func_ov002_021e2c5c(int unused0);
 extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
 extern void func_ov002_0226b094(int arg0, int arg1);
-extern int func_ov002_0226b194(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b194(int arg0, int arg1, int arg2);
 int func_ov002_02226d00(struct Self *self) {
     int player = data_ov002_022d016c.player ^ data_ov002_022ce288.count;
     char *cards;

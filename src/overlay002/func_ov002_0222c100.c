@@ -16,7 +16,7 @@ extern int func_ov002_02257878();
 extern void func_ov002_0225935c(int a,int b,int c);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_0226ad5c(int a,int b,int c,int d);
-extern int func_ov002_0226b258(int player, int slot);
+extern void func_ov002_0226b258(int player, int slot);
 int func_ov002_0222c100(struct Arg *self) {
  switch(data_ov002_022ce288.mode) {
  case 0x80:

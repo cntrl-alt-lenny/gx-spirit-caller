@@ -10,7 +10,7 @@ extern int func_ov002_021bc618(int a);
 extern int func_ov002_021bcd80(int a,int b);
 extern int func_ov002_021ca2b8(int a);
 extern int func_ov002_0225368c(int a,int b,int c);
-extern void func_ov002_0226aff0(int a,int b,int c);
+extern void func_ov002_0226aff0(int arg0, unsigned short arg1, int arg2);
 extern int func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_02220100(S *p) {
     switch (data_ov002_022ce288.state) {

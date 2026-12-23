@@ -10,7 +10,7 @@ extern char data_ov002_022cf16c[];
 extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_021ca2b8(int a);
 extern int func_ov002_022536e8(void *self, int arg1, int arg2);
-extern int func_ov002_0226b174(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b174(int arg0, int arg1, int arg2);
 extern int func_ov002_021b99b4(int player, int id);
 extern void func_ov002_0223de04(struct SelfDE04 *self, int arg1, int arg2, int arg3);
 int func_ov002_022418a0(struct Self *self) {

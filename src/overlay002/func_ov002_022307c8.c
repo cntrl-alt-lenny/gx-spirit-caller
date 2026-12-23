@@ -16,7 +16,7 @@ extern u32 func_ov002_02257750(void *ctx, int (*cb)(void *, int, int));
 extern int func_ov002_021bae7c(int player, int id, int except);
 extern int func_ov002_021de408(int a, int b);
 extern void func_ov002_0226af38(int arg0, int arg1, int arg2);
-extern int func_ov002_0226b0d0(int arg0, int arg1, int arg2);
+extern void func_ov002_0226b0d0(int arg0, int arg1, int arg2);
 extern int func_ov002_021f4260(int id, int index);
 extern int func_ov002_021ae514(int id, int a, int b, int c, int d, int mask);
 int func_ov002_022307c8(struct Ov002Self *self) {

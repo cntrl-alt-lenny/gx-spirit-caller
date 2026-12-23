@@ -28,8 +28,8 @@ extern int func_ov002_021bae7c(int,int,int);
 extern int func_ov002_02257ab8(int,int);
 extern int func_ov002_021f4260(int,int);
 extern int func_ov002_021ae514(int,int,int,int,int,u32);
-extern int func_ov002_0226b0d0(int,int,int);
-extern void func_ov002_0226aff0(int,int,int);
+extern void func_ov002_0226b0d0(int,int,int);
+extern void func_ov002_0226aff0(int arg0, unsigned short arg1, int arg2);
 /* As in 021f639c and 021f84c8, the caller passes arg1 in r1.
  * The current C definition omits that unused second parameter. */
 extern int func_ov002_021f49d0(struct Func021f49d0Self *, int);
@@ -37,7 +37,7 @@ extern int func_ov002_021f4a4c(struct F021f4a4c_Self *,int);
 extern int func_ov002_021b3618(int,int);
 extern void func_ov002_021deb28(int,int);
 extern int func_ov002_021d59cc(int,int,int,int,unsigned short);
-extern int func_ov002_0226aea8(int,int,int,int);
+extern void func_ov002_0226aea8(int,int,int,int);
 #define STATE (data_ov002_022ce288.state)
 #define MODE (*(int *)(data_ov002_022d016c+0xcf8))
 #define SELECT (*(int *)(data_ov002_022d016c+0xd44))
