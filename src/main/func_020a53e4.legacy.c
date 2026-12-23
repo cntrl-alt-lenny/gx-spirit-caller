@@ -4,7 +4,7 @@ extern unsigned short data_021026f4;
 extern unsigned short data_021026f8;
 
 extern int func_0209e8d0(void *fn);
-extern void func_020a35dc(int cmd, int val);
+extern void func_020a35dc(unsigned short cmd, int val);
 extern int func_020a06b0(void *fn, unsigned short a, unsigned short b, unsigned short c, unsigned short d);
 extern void func_020a4b6c(void);
 

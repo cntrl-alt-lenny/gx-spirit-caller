@@ -33,7 +33,7 @@ typedef struct {
 
 extern obj_020a35dc_t *data_021a98f8;
 
-void func_020a35dc(unsigned short a, unsigned short b) {
+void func_020a35dc(unsigned short a, int b) {
     unsigned short pair[2];
     if (b == 2) return;
     if (b == 0) return;

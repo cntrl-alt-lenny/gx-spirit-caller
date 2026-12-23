@@ -21445,3 +21445,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021cd0dc	ov011	180	sp1p2	unknown	shipped	100	n/a		unknown	
 0x0200cf88	main	2704	sp1p2	unknown	shipped	100	n/a		unknown	
 0x0206b96c	main	224	legacy_sp3	unknown	shipped	100	n/a		unknown	
+0x020a4b6c	main	2168	legacy	factory	shipped	100	n/a		factory-1223-LIB1	
