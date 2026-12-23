@@ -2032,7 +2032,7 @@ class TestDelinksEntrySections(unittest.TestCase):
             {0x020001F0: "data_020001f0"} if target_data is None else target_data,
             [
                 self._resolution("func", old, f"func_{new:08x}")
-                for old, new in zip(self.EUR, target or self.TARGET)
+                for old, new in zip(self.EUR, target or self.TARGET, strict=True)
             ] + [data or self._resolution("data", 0x02000200, "data_020001f0")],
         )
 

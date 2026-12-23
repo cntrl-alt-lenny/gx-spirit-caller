@@ -75,7 +75,7 @@ def _functions_active(delinks_path: Path, c_rel: str) -> list[tuple[str, str]] |
             ]
             functions += [
                 (f"0x{first:08x}", str(after - first))
-                for first, after in zip(inside, inside[1:] + [end])
+                for first, after in zip(inside, inside[1:] + [end], strict=False)
             ]
         break
     return functions if len(functions) > 1 else None

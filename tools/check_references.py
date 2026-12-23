@@ -150,7 +150,7 @@ def read_object(path: Path) -> ObjectRelocs:
     # means the same place in both.
     placed: list[int] = []
     ends: dict[str, int] = {}
-    for name, s in zip(names, sections):
+    for name, s in zip(names, sections, strict=True):
         align = max(s[8], 1)
         start = (ends.get(name, 0) + align - 1) // align * align
         placed.append(start)
