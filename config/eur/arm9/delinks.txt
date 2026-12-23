@@ -606,7 +606,7 @@ src/main/func_02002200.c:
     complete
     .text start:0x02002200 end:0x02002538
 
-src/main/func_02002538.s:
+src/main/func_02002538.c:
     complete
     .text start:0x02002538 end:0x020028b8
 
