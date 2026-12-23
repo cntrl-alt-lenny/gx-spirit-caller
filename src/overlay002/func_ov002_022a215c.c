@@ -17,7 +17,7 @@ extern void Task_InvokeLocked(void *p);
 extern unsigned int func_0200617c(void);
 extern unsigned int func_02006194(void);
 extern int func_ov002_021afaf0(void);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern void func_ov002_021aff4c(int index,int value);
 extern void func_ov002_021aff90(int arg0);
 extern void *func_ov002_022477d8(void);
@@ -120,7 +120,7 @@ void func_ov002_022a215c(Menu *s) {
     if(s->total==func_ov002_021afaf0()) { s->selection=0; s->changed=1; }
     else {
      next=s->index+1;
-     if(next<(int)func_ov002_021afbc4() && !func_ov002_022ac028((state_ov002_022ac028_t *)s,next)) s->index++;
+     if(next<func_ov002_021afbc4() && !func_ov002_022ac028((state_ov002_022ac028_t *)s,next)) s->index++;
     }
    }
    func_ov002_022a10fc((Self *)s,s->index); break;

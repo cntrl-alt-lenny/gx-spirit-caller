@@ -243,7 +243,6 @@ void func_ov005_021abc74(List *list, int *x, int *y);
 void func_ov005_021abe5c(List *list);
 void func_ov005_021ac91c(List *list);
 int func_ov005_021ac984(List *list);
-/* Its C definition takes nothing (it returns a constant); every caller passes the list. */
 int func_ov005_021ac9c8(List *list);
 int func_ov005_021ac9d0(List *list, int row);
 void func_ov005_021aca30(List *list, int time);
@@ -723,6 +722,9 @@ int func_ov015_021b43a8(Sprites *sprites, Oam **out) {
     return used;
 }
 
+/* The i-th row on the screen. Its casts are needed: plain forms do not match. */
+#define ROW ((int)((u32)i + (scroll >> 3)))
+
 /* Scroll the text; copy the rows of tiles that came into view. */
 int func_ov015_021b4444(Sprites *sprites, Oam **out) {
     Screen *screen = &data_ov015_021b5e44;
@@ -743,15 +745,15 @@ int func_ov015_021b4444(Sprites *sprites, Oam **out) {
     if (screen->picture.previous != scroll) {
         i = 0;
         while (1) {
-            if ((int)((u32)i + (scroll >> 3)) > screen->picture.height) break;
-            slot = (u32)(int)((u32)i + (scroll >> 3)) & 31;
-            if ((int)((u32)i + (scroll >> 3)) != screen->picture.rows[slot]) {
+            if (ROW > screen->picture.height) break;
+            slot = (u32)ROW & 31;
+            if (ROW != screen->picture.rows[slot]) {
                 tiles = screen->picture.tiles;
                 vram = (char *)Vram_GetBankBaseCD();
-                Copy32(tiles + (screen->picture.width * (int)((u32)i + (scroll >> 3)) << 6),
-                       vram + ((screen->picture.width * ((int)((u32)i + (scroll >> 3)) & 31) << 6) + 0x40),
+                Copy32(tiles + (screen->picture.width * ROW << 6),
+                       vram + ((screen->picture.width * (ROW & 31) << 6) + 0x40),
                        screen->picture.width << 6);
-                screen->picture.rows[slot] = (int)((u32)i + (scroll >> 3));
+                screen->picture.rows[slot] = ROW;
             }
             if (++i >= 20) break;
         }
@@ -1003,7 +1005,7 @@ int func_ov015_021b50b8(void) {
         func_0207ed94(&data_ov015_021b5e44.banks[i].sprites);
         func_0207ec68(&data_ov015_021b5e44.banks[i].sprites);
     }
-    out = screen->banks[0].entries; /* the main screen gets no sprites here */
+    out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
     out = screen->banks[1].entries;
     counts[1] += func_ov015_021b405c(&screen->banks[1].sprites, &out);
     counts[1] += func_ov015_021b2924(&screen->button, &screen->banks[1].sprites, &out);
@@ -1046,7 +1048,7 @@ int func_ov015_021b52c4(void) {
         func_0207ed94(&data_ov015_021b5e44.banks[i].sprites);
         func_0207ec68(&data_ov015_021b5e44.banks[i].sprites);
     }
-    out = screen->banks[0].entries; /* the main screen gets no sprites here */
+    out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
     out = screen->banks[1].entries;
     switch (screen->mode) {
     case 2:
@@ -1178,7 +1180,7 @@ int func_ov015_021b5818(void) {
         func_0207ed94(&data_ov015_021b5e44.banks[i].sprites);
         func_0207ec68(&data_ov015_021b5e44.banks[i].sprites);
     }
-    out = screen->banks[0].entries; /* the main screen gets no sprites here */
+    out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
     out = screen->banks[1].entries;
     counts[1] += func_ov015_021b405c(&screen->banks[1].sprites, &out);
     counts[1] += func_ov015_021b2924(&screen->button, &screen->banks[1].sprites, &out);

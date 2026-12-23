@@ -116,8 +116,7 @@ extern int func_0209ecc8(int a0, Msg *msg);
 extern int func_0209efe8(int a0);
 extern int func_0209f470(void *a0, void *a1, int a2, int a3, u16 a4, u16 a5, u16 a6, int a7, int a8, int a9, int a10);
 extern int func_020a06b0(int a, int b, int c, int d, u16 e);
-/* Declared with int parameters, as the matched callers do: the original passes the result unnarrowed. */
-extern void func_020a35dc(int a, int b);
+extern void func_020a35dc(u16 a, int b);
 extern int func_020a3a2c(void);
 extern int func_020a5458(void);
 extern int func_020a54c0(Msg *p);
@@ -234,7 +233,7 @@ void func_020a41f8(u16 *e) {
             s->f52a = 1;
             if (func_0209e7f0(1, func_020a4a94, 0) != 0) break;
             func_020a35dc(14, func_0209f470((void *)func_020a41f8, s->f504, s->f51a, (int)s->params,
-                s->f518, (u16)(s->f52c == 0), 0, 0, 0, 1, 1));
+                s->f518, s->f52c == 0 ? 1 : 0, 0, 0, 0, 1, 1));
             break;
         case 9:
             s->fn(10, e);

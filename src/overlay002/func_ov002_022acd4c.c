@@ -17,7 +17,7 @@ extern unsigned int func_02006194(void);
 extern int func_02006228(void);
 extern int func_02037208(int,int,int,int);
 extern int func_ov002_021afaf0(void);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern int func_ov002_0229f160(struct Self0229f160 *,int,int);
 extern void func_ov002_0229f1e0(Obj *);
 extern int func_ov002_022a0f8c(Self *,int);
@@ -38,7 +38,7 @@ void func_ov002_022acd4c(State *s) {
   if(s->f28!=index) {s->f28=index; func_ov002_022ac67c(s);}
   return;
  }
- n=(int)func_ov002_021afbc4()>6 ? 6 : (int)func_ov002_021afbc4();
+ n=func_ov002_021afbc4()>6 ? 6 : func_ov002_021afbc4();
  if(y>=24 && y<40 && x>=36 && x<228) {
   index=(x-36)/24;
   if(func_02006164()) {
@@ -81,7 +81,7 @@ void func_ov002_022acd4c(State *s) {
    s->f50=0;
    return;
   }
-  if(s->f28+6<(int)func_ov002_021afbc4()) {
+  if(s->f28+6<func_ov002_021afbc4()) {
    if(++s->f50>=16) {
     s->f50=8;
     func_ov002_022a10fc(s,s->f28+6);

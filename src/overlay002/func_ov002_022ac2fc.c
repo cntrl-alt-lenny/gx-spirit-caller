@@ -14,7 +14,7 @@ struct State {
 extern char *func_0202b7cc(int idx);
 extern int func_020a978c(char *, const char *, ...);
 extern int func_ov002_021afaf0(void);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern void func_ov002_0229f088(Obj0229f088 *obj,int a,int b,int idx,int c,int d);
 extern void func_ov002_0229f9a4(struct State *,int,char *,int);
 extern void func_ov002_022ac0c0(struct State *self);
@@ -50,7 +50,7 @@ void func_ov002_022ac2fc(struct State *self,int kind) {
     func_ov002_0229f9a4(self,-kind,text,0);
     func_ov002_022ac0c0(self);
     self->f28=0;
-    self->f24=(int)func_ov002_021afbc4();
+    self->f24=func_ov002_021afbc4();
     self->f60=0;
     self->f64=0;
     func_ov002_022a04b0(self);
@@ -72,7 +72,7 @@ void func_ov002_022ac2fc(struct State *self,int kind) {
         self->f194=1;
         self->f14=0;
     }
-    if ((int)func_ov002_021afbc4()>6) {
+    if (func_ov002_021afbc4()>6) {
         if (self->f21c!=1) {
             self->f21c=1;
             self->f214=-1;
@@ -86,7 +86,7 @@ void func_ov002_022ac2fc(struct State *self,int kind) {
         self->f22c=0x90;
         self->f240=6;
         self->f230=1;
-        { int n=(int)func_ov002_021afbc4();
+        { int n=func_ov002_021afbc4();
         self->f238=0;
         self->f23c=n-6;
         self->f214=-1; }

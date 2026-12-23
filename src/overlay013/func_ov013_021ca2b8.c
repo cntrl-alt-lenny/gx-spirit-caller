@@ -1,6 +1,6 @@
 extern unsigned int func_0201ab2c(void);
 extern char *func_0202c0c0(int id);
-extern char *func_020a69d0(char *, char *);
+extern char *func_020a69d0(char *, const char *);
 extern int func_ov000_021b1e40(char *);
 extern void func_ov000_021ae394(unsigned int, int, int, unsigned int);
 extern char data_ov013_021cbdc0[];

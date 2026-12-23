@@ -1,7 +1,7 @@
-/* func_0206e7b0: minimal pass-through thunk to func_0206e0c4. */
+/* func_0206e7b0: minimal pass-through thunk to func_0206e0c4; its callers use the result. */
 
-extern void func_0206e0c4(void *p);
+extern int func_0206e0c4(void);
 
-void func_0206e7b0(void *p) {
-    func_0206e0c4(p);
+int func_0206e7b0(void) {
+    return func_0206e0c4();
 }

@@ -15,12 +15,12 @@ typedef struct {
 } state_t;
 typedef struct { int mode, hit, choice, height, y, step; } Dialog;
 
-extern state_t data_02102c90[];
+extern state_t data_02102c90;
 extern Dialog data_ov014_0223515c;
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02005088(void *a0, int a1, int a2, int a3, int a4, int a5);
-extern int func_020054a4(int text, int size);
-extern int func_0202c0c0(int id);
+extern void func_02005088(state_t *text, char *string, char *dest, int x, int y, int size);
+extern int func_020054a4(const char *text, int size);
+extern char *func_0202c0c0(int id);
 extern void *Vram_GetBankBaseCD(void);
 extern void *func_0208e1ac(void);
 extern void *func_0208e200(void);
@@ -40,13 +40,13 @@ int func_ov014_021b44e8(Dialog *p) {
     func_02094504(0, func_0208e1ac(), 0x400);
     vram = (char *)Vram_GetBankBaseCD();
     func_02094504(0, vram + 0x2940, 0x1c00);
-    func_02001d0c(data_02102c90, 28, 8);
-    func_02005088(data_02102c90, func_0202c0c0(0x6a8), (int)(vram + 0x2940), 2, 2, 12);
-    p->height = data_02102c90[0].height + 20;
+    func_02001d0c(&data_02102c90, 28, 8);
+    func_02005088(&data_02102c90, func_0202c0c0(0x6a8), vram + 0x2940, 2, 2, 12);
+    p->height = data_02102c90.height + 20;
     p->y = p->height;
-    func_02005088(data_02102c90, func_0202c0c0(29), (int)(vram + 0x2940),
+    func_02005088(&data_02102c90, func_0202c0c0(29), vram + 0x2940,
                   (112 - func_020054a4(func_0202c0c0(29), 12)) / 2, p->height, 12);
-    func_02005088(data_02102c90, func_0202c0c0(30), (int)(vram + 0x2940),
+    func_02005088(&data_02102c90, func_0202c0c0(30), vram + 0x2940,
                   (112 - func_020054a4(func_0202c0c0(30), 12)) / 2 + 112, p->height, 12);
     p->height += 12;
     {

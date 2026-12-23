@@ -1,4 +1,7 @@
-typedef struct { char pad[0x24]; unsigned int f24; } Arg_02005240;
+/* Draw the name of the chosen item into the tiles: pick its text (from the list, or made up with
+ * a format), measure it, clear the rows it needs, draw a frame of 8x8 tiles and write the
+ * text twice, shadow first. The do loops with a running offset are kept because the same loops
+ * written with for do not match. */
 typedef union { unsigned int word; struct { unsigned int lo:17, f_a:4, f_b:4, hi:7; } b; } bitfield_24_t;
 typedef struct { char pad[0x24]; bitfield_24_t f_24; } obj_t;
 typedef struct { short a, kind; unsigned char b,c,w,h; int d,e; short *items; } Entry;
@@ -15,7 +18,7 @@ extern int func_02007104(const char *, const char *);
 extern int func_020aaddc(const char *);
 extern void func_02094504(int, int, int);
 extern void func_02001cd0(obj_t *, unsigned int, unsigned int);
-extern void func_02005240(Arg_02005240 *, int, int, int, int, int);
+extern void func_02005240(obj_t *, int, int, int, int, int);
 extern int func_0202b100(int);
 extern unsigned short func_ov006_021b6d1c(char *, int, int, int);
 extern int func_ov006_021cb0d8(int *, int *, int);
@@ -41,6 +44,7 @@ int func_ov006_021c91e0(State *p) {
     if (e->items) {
         int id;
         if (index >= e->w * e->h) {
+            /* 0x3f3 or 0x3f2, written as a sum: the plain numbers do not match */
             if (p->extra) {
                 if (index == e->w * e->h) id = 0x3f1;
                 else id = (p->alt ? 9 : 8) + 0x3ea;
@@ -107,9 +111,9 @@ int func_ov006_021c91e0(State *p) {
                 }
             }
             func_02001cd0((obj_t*)p->draw,1,1);
-            func_02005240((Arg_02005240*)p->draw,(int)text,dest,left+6,(oy<<3)+5,12);
+            func_02005240((obj_t*)p->draw,(int)text,dest,left+6,(oy<<3)+5,12);
             func_02001cd0((obj_t*)p->draw,15,1);
-            func_02005240((Arg_02005240*)p->draw,(int)text,dest,left+5,(oy<<3)+4,12);
+            func_02005240((obj_t*)p->draw,(int)text,dest,left+5,(oy<<3)+4,12);
             break;
         case 2:
             i=0;
@@ -128,9 +132,9 @@ int func_ov006_021c91e0(State *p) {
             } while(i<ny);
             }
             func_02001cd0((obj_t*)p->draw,1,1);
-            func_02005240((Arg_02005240*)p->draw,(int)text,dest,262-(width+1),p->rows*20+5,12);
+            func_02005240((obj_t*)p->draw,(int)text,dest,262-(width+1),p->rows*20+5,12);
             func_02001cd0((obj_t*)p->draw,15,1);
-            func_02005240((Arg_02005240*)p->draw,(int)text,dest,261-(width+1),p->rows*20+4,12);
+            func_02005240((obj_t*)p->draw,(int)text,dest,261-(width+1),p->rows*20+4,12);
             break;
         case 3:
             i=0;
@@ -148,9 +152,9 @@ int func_ov006_021c91e0(State *p) {
             } while(i<ny);
             }
             func_02001cd0((obj_t*)p->draw,1,1);
-            func_02005240((Arg_02005240*)p->draw,(int)text,dest,(ox<<3)+6,p->rows*20+5,12);
+            func_02005240((obj_t*)p->draw,(int)text,dest,(ox<<3)+6,p->rows*20+5,12);
             func_02001cd0((obj_t*)p->draw,15,1);
-            func_02005240((Arg_02005240*)p->draw,(int)text,dest,(ox<<3)+5,p->rows*20+4,12);
+            func_02005240((obj_t*)p->draw,(int)text,dest,(ox<<3)+5,p->rows*20+4,12);
             break;
         }
     }

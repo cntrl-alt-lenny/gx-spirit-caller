@@ -171,6 +171,12 @@ class TestLegacySuffixFromSource(unittest.TestCase):
             ".legacy_sp3.o",
         )
 
+    def test_sp1p2_c(self) -> None:
+        self.assertEqual(
+            _legacy_suffix_from_source("src/main/func_abc.sp1p2.c"),
+            ".sp1p2.o",
+        )
+
     def test_thumb_c(self) -> None:
         # brief 587: was missing entirely (added to the routing tier
         # 2026-06-09, after this helper was written) — every one of

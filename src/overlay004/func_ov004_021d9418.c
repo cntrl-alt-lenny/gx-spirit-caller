@@ -30,7 +30,7 @@ extern int func_020054a4(const char *, int);
 extern void *func_02006c0c(void *, int, int);
 extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *);
-extern void func_0201e5b8(Obj *);
+extern int func_0201e5b8(Obj *);
 extern const char *func_0202c0c0(int);
 extern void *func_0208dd9c(void);
 extern int func_0208de4c(void);
@@ -41,7 +41,7 @@ extern void func_ov004_021c9ef0(int);
 extern void func_ov004_021c9fcc(void *, int, int, int, int);
 extern void func_ov004_021cded0(int);
 extern int func_ov004_021d8648(char *);
-extern void func_ov004_021d8798(void *, const char *, int);
+extern int func_ov004_021d8798(void *, const char *, int);
 void func_ov004_021d9418(void) {
     u16 pal[16];
     Obj obj;

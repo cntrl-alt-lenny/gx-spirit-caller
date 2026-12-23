@@ -7,13 +7,13 @@ int func_ov004_021dd040(int state, AossPacket *packet, int *failures, AossId *id
     int type, result;
     if (state != 0) { (*failures)++; return state; }
     message = (AossMessage *)packet->data;
-    block = (AossValueBlock *)&packet->data[24];
+    block = (AossValueBlock *)&packet->data[sizeof(AossMessage)];
     if (func_ov004_021dccc8(&ids[0], &message->id) < 0) { (*failures)++; return state; }
     if (func_ov004_021dbd1c(block->length) == 0) { (*failures)++; return state; }
     type = block->type;
     if (type == 7) {
         u32 *value = &block->value;
-        if (func_ov004_021dbd34(block->value) == -2) func_ov004_021dd590(20);
+        if (func_ov004_021dbd34(*value) == -2) func_ov004_021dd590(20);
         else if (func_ov004_021dbd34(*value) == -3) func_ov004_021dd590(21);
         else func_ov004_021dd590(24);
         return -1;

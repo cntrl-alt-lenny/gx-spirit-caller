@@ -1,5 +1,6 @@
-/* Read `count` bytes at `offset` past the file's start straight from the card, by processor
- * copy: take a card lock, drop the buffer from the data cache, read, and give the lock back.
+/* Read `count` bytes at `offset` past the file's start straight from the card, on the DMA channel
+ * in data_0219b318 (nothing else names that variable, so it stays 0): take a card lock, drop the
+ * buffer from the data cache, read, and give the lock back.
  * Answers 0 when no lock id is free. */
 typedef unsigned int u32;
 typedef unsigned short u16;

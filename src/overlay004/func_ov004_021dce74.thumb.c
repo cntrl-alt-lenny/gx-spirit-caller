@@ -6,7 +6,7 @@ int func_ov004_021dce74(int state, AossPacket *packet, int *failures, AossId *id
     AossValueBlock *block;
     if (state != 2) { (*failures)++; return state; }
     message = (AossMessage *)packet->data;
-    block = (AossValueBlock *)&packet->data[24];
+    block = (AossValueBlock *)&packet->data[sizeof(AossMessage)];
     if (func_ov004_021dccc8(&ids[2], &message->id) < 0) { (*failures)++; return state; }
     if (block->type != 7) { (*failures)++; return state; }
     if (func_ov004_021dbd1c(block->length) == 0) { (*failures)++; return state; }

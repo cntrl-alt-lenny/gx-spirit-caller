@@ -52,9 +52,9 @@ int func_ov001_021c9d60(void) {
     func_0208c8cc(1, 0, 0);
     REG32(0x04000000) &= ~0x07000000;
     REG32(0x04000000) &= ~0x38000000;
-    REG16(0x04000060) &= 0xffffcffd;
+    REG16(0x04000060) &= ~0x3002;
     REG16(0x04000060) = (REG16(0x04000060) & ~0x3000) | 0x10;
-    REG16(0x04000060) &= 0xcffb;
+    REG16(0x04000060) &= (u16)~0x3004;     /* needs the cast; the line above must not have it */
     REG16(0x04000060) = (REG16(0x04000060) & ~0x3000) | 8;
     func_0208d138(4);
     func_0208d0bc(8);
