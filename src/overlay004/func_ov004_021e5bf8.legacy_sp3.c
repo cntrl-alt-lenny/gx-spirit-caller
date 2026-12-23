@@ -14,9 +14,7 @@ extern const u16 *data_ov004_0220a660[KEYBOARD_LAYOUTS];  /* characters on the k
 /* Makes a canvas for text on sprites. */
 extern UiCanvas *func_ov004_021ff340(int display, int width, int height, int priority, int *tiles,
                                      int font);
-/* Shows a layout with its top at `y`. */
-extern void func_ov004_021e4b78(int layout, int hidden, int y);
-extern void func_ov004_021e5ab4(UiTask *task, int arg);
+extern void func_ov004_021e5ab4(UiTask *task, void *arg);
 
 /* Makes the keyboard and starts to slide it in. */
 void func_ov004_021e5bf8(void) {

@@ -21,7 +21,7 @@ void func_ov004_021fc668(WMStartMPCallback *callback) {
     switch (callback->state) {
     case WM_STATE_MP_START:
         if (data_ov004_02293c68->mode == WH_MODE_KEY_SHARE_PARENT) {
-            if (data_ov004_02293c68->state == WH_STATE_BUSY) {
+            if (data_ov004_02293c68->state == WH_STATE_CONNECTED) {
                 if (!func_ov004_021fc620()) {
                     if (data_ov004_02293c64) {
                         data_ov004_02293c64(WH_TRACE_MASK, data_ov004_0220b418);
@@ -45,7 +45,7 @@ void func_ov004_021fc668(WMStartMPCallback *callback) {
             func_ov004_021fcc30(WH_STATE_DATA_SHARING);
             return;
         }
-        func_ov004_021fcc30(WH_STATE_BUSY);
+        func_ov004_021fcc30(WH_STATE_CONNECTED);
         break;
     case WM_STATE_MPEND_IND:
         break;

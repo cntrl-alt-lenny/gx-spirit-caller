@@ -35,8 +35,7 @@ typedef struct {
     u8 dnsChoiceLit;
     u8 dnsOtherLit;
     u16 *map;
-    void *tiles;
-    void *palette;
+    void *palettes[2];
     UiCanvas *canvas;
     UiOam *rows[5];
     UiOam *choices[2];
@@ -59,8 +58,8 @@ extern u8 data_ov004_02293bcc;      /* its row on the screen */
 extern u16 data_ov004_02293bd0;     /* pixels scrolled */
 
 /* Tasks that scroll by one row, down and up. */
-extern void func_ov004_021f09d8(UiTask *task, int arg);
-extern void func_ov004_021f0a84(UiTask *task, int arg);
+extern void func_ov004_021f09d8(UiTask *task, void *arg);
+extern void func_ov004_021f0a84(UiTask *task, void *arg);
 
 extern void func_ov004_021f0410(int direction);
 

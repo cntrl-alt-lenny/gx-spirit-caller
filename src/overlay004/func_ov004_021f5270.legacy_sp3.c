@@ -2,7 +2,7 @@
 
 extern s8 data_ov004_02293bfc;      /* entry chosen on the main menu */
 extern u8 data_ov004_02293c00;      /* whether one was chosen */
-extern void *data_ov004_02293c04;   /* the menu's font */
+extern void *data_ov004_02293c04;   /* the menu's palette */
 
 /* Whether the display (1 top, 0 bottom) is still fading. */
 extern u8 func_ov004_021fed24(int display);

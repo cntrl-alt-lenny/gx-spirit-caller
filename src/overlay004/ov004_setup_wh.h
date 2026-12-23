@@ -7,7 +7,8 @@
 #include "game/types.h"
 
 enum {
-    WH_STATE_BUSY = 4,
+    WH_STATE_BUSY = 3,          /* the driver works on a request */
+    WH_STATE_CONNECTED = 4,
     WH_STATE_DATA_SHARING = 5,
     WH_STATE_KEY_SHARING = 6,
     WH_STATE_ERROR = 9
@@ -63,7 +64,11 @@ typedef struct {
     u16 reserved50;
     u16 connectedAids;
     int error;
-    u8 buffers[0x1388];
+    u32 random;
+    u16 channel;
+    u16 busyRatio;              /* lowest measured, in per cent */
+    u16 quietChannels;          /* the channels with that ratio */
+    u8 buffers[0x137e];
     WMDataSharingInfo dataSharing;
 } WhWork;
 

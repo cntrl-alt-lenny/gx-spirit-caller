@@ -1,23 +1,7 @@
-#include "ov004_setup_ui.h"
+#include "ov004_setup_networks.h"
 
-#define NETWORK_ROWS 5
-#define SECURITY_KINDS 3
-#define SIGNAL_LEVELS 4
 #define OAM_CHAR_MASK 0x3ff
 
-/* The list of networks found. */
-typedef struct {
-    u32 reserved00[4];
-    UiOam *security[NETWORK_ROWS];
-    UiOam *signal[NETWORK_ROWS];
-    u8 reserved38[10];
-    u16 securityChars[SECURITY_KINDS];
-    u16 signalChars[SIGNAL_LEVELS];
-    u8 reserved50;
-    u8 count;
-} NetworkList;
-
-extern NetworkList *data_ov004_02293bb4;
 extern const u8 data_ov004_022094b4[SECURITY_KINDS];    /* cells of the padlocks */
 extern const u8 data_ov004_022094b8[SIGNAL_LEVELS];     /* cells of the signal bars */
 

@@ -22,7 +22,7 @@ extern const UiPoint data_ov004_02208f78[BAR_BUTTONS];      /* corner of each pl
 extern const UiPointColumn data_ov004_02208f7a[BAR_BUTTONS]; /* its y */
 extern const UiPoint data_ov004_02208f6c;                   /* size of a button */
 
-extern void func_ov004_021e3128(UiTask *task, int arg);
+extern void func_ov004_021e3128(UiTask *task, void *arg);
 
 /* Looks for a button of the bar touched with the stylus. */
 void func_ov004_021e3314(void) {

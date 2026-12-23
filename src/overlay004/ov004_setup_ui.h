@@ -46,10 +46,20 @@ typedef struct {
     u16 affine;
 } UiOam;
 
+#define UI_OAM_Y_MASK 0xff
+#define UI_OAM_X_MASK 0x1ff0000
+#define UI_OAM_X_SHIFT 16
 #define UI_OAM_MODE_MASK 0x3e000300
 #define UI_OAM_HIDDEN 0x200
 #define UI_OAM_PRIORITY_MASK 0xc00
 #define UI_OAM_PRIORITY_SHIFT 10
+
+/* Where a hardware entry is. The hardware's fields are unsigned; screens that
+ * slide things past the upper edge keep signed coordinates. */
+static inline void UiOam_GetPosition(const UiOam *oam, u32 *x, u32 *y) {
+    *x = (oam->attr01 & UI_OAM_X_MASK) >> UI_OAM_X_SHIFT;
+    *y = oam->attr01 & UI_OAM_Y_MASK;
+}
 
 /* A sprite made of `count` hardware entries, in a list by priority. */
 typedef struct UiSprite {
@@ -62,9 +72,10 @@ typedef struct UiSprite {
 /* A canvas text is drawn on. */
 typedef struct UiCanvas UiCanvas;
 
-/* A function called once per frame until it is removed. */
+/* A function called once per frame until it is removed, with the argument the
+ * task was made with. */
 typedef struct UiTask UiTask;
-typedef void (*UiTaskFunc)(UiTask *task, int arg);
+typedef void (*UiTaskFunc)(UiTask *task, void *arg);
 
 typedef void (*UiScreenFunc)(void);
 
@@ -80,6 +91,8 @@ enum {
     UI_KEY_X = 0x400,
     UI_KEY_Y = 0x800
 };
+
+#define UI_SCREEN_HEIGHT 192
 
 /* The screen function called from the next frame on. */
 extern void func_ov004_021e7958(UiScreenFunc screen);
@@ -119,9 +132,14 @@ extern void func_ov004_021fe3b8(UiSprite *sprite, int index, int mode, int affin
 extern UiOam *func_ov004_021fe7f0(int display, int cell);
 extern void func_ov004_021fe828(int display, int cell, UiOam *out);
 
-/* Tasks. */
-extern UiTask *func_ov004_02200b60(int list, UiTaskFunc func, int arg, int priority);
+/* Shows layers of a display (1 top, 0 bottom). */
+extern void func_ov004_021ff890(int display, int layers);
+
+/* Tasks: added to a list, removed from it. */
+extern UiTask *func_ov004_02200b60(int list, UiTaskFunc func, void *arg, int priority);
 extern void func_ov004_02200aac(int list, UiTask *task);
+/* Has a task call another function from the next frame on. */
+extern void func_ov004_02200acc(UiTask *task, UiTaskFunc func);
 
 /* memcmp. It only reads, and the original was compiled knowing that: pointers
  * read before a call are not read again after it. */

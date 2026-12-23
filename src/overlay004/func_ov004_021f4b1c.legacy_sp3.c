@@ -1,3 +1,4 @@
+#include "ov004_setup_dialog.h"
 #include "ov004_setup_profile.h"
 #include "ov004_setup_slots.h"
 
@@ -11,8 +12,6 @@ extern int func_ov004_021e78b8(void);
 extern int func_ov004_021e78d0(void);
 extern void func_ov004_021f42b4(void);
 extern void func_ov004_021f4540(void);
-/* Opens a yes-or-no question. */
-extern void func_ov004_021fa898(int message, int answer, int sound, int number, int digit);
 
 extern void func_ov004_021e8698(void);
 extern void func_ov004_021f43c8(void);
