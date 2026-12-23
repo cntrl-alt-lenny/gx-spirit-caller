@@ -428,6 +428,24 @@ class TestCascadeRename(unittest.TestCase):
                 self._assert_refused(
                     root, "also used by usa", "func_02001234", "Task_Run", "eur")
 
+    def test_a_region_copy_of_a_header_is_not_the_shared_one(self):
+        header = "extern void func_02001234(void);\n"
+        files = {
+            "include/game/run.h": header,
+            "src/usa/game/run.h": header,
+            "src/usa/main/a.c": '#include "../game/run.h"\n',
+        }
+        root = self._cascade_tree(files)
+        cascade_rename("func_02001234", "Task_Run", "eur")
+        self.assertEqual(
+            (root / "include/game/run.h").read_text(), "extern void Task_Run(void);\n")
+        self.assertEqual((root / "src/usa/game/run.h").read_text(), header)
+
+        # The same copy does not hide a second file that includes the shared header.
+        root = self._cascade_tree({
+            **files, "src/usa/main/b.c": '#include "game/run.h"\n'})
+        self._assert_refused(root, "also used by usa", "func_02001234", "Task_Run", "eur")
+
     def test_header_only_one_region_uses_is_edited(self):
         root = self._cascade_tree({
             "include/game/run.h": "extern void func_02001234(void);\n",

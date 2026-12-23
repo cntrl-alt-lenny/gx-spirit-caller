@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -181,13 +182,21 @@ def _uses_shared_file(region: str, shared: Path) -> bool:
     unit = _relative(shared)
     if any(f"{unit}:" in _read(path).splitlines() for path in _delinks_files(region)):
         return True
-    names = {shared.name}
     pending = [*_region_files(region), *_files(ROOT / "libs"), *_files(ROOT / "include")]
-    # Follow headers that include the header, by file name.
+    known = {os.path.normpath(path) for path in pending}
+
+    def target(path: Path, name: str) -> str:
+        """The file beside `path` that the text names, else only the file name."""
+        beside = os.path.normpath(path.parent / name)
+        return beside if beside in known else Path(name).name
+
+    # Follow headers that include the header. A region has its own copy of some
+    # headers, so the file name alone decides only when the path leads nowhere.
     includes = {
-        path: {Path(name).name for name in _INCLUDE_RE.findall(_read(path))}
+        path: {target(path, name) for name in _INCLUDE_RE.findall(_read(path))}
         for path in pending
     }
+    names = {os.path.normpath(shared), shared.name}
     while True:
         users = [path for path, found in includes.items() if found & names]
         if any(path.is_relative_to(ROOT / "src") for path in users):
@@ -195,7 +204,9 @@ def _uses_shared_file(region: str, shared: Path) -> bool:
         units = {f"{_relative(path)}:" for path in users}
         if any(units & set(_read(path).splitlines()) for path in _delinks_files(region)):
             return True
-        grown = names | {path.name for path in users if path.suffix in (".h", ".hpp", ".inc")}
+        headers = [path for path in users if path.suffix in (".h", ".hpp", ".inc")]
+        grown = names | {os.path.normpath(path) for path in headers}
+        grown |= {path.name for path in headers}
         if grown == names:
             return False
         names = grown

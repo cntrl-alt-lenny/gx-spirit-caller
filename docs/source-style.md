@@ -22,6 +22,7 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
    placeholder is an address, and the same address is another function in another region. If the
    tool warns that a line of `tools/reference_baseline.txt` names the symbol, first correct the
    source of that line and prune it, or leave the symbol alone: a changed line counts as growth.
+   After a EUR rename, `tools/region_sync.py --write` gives USA and JPN the name.
 5. **Types and headers.** What two files use goes to `include/game/`; what one file uses stays in it.
    One object, one type, with its size and the offsets that help. If a file only matches with its own
    view of a type, keep it and say why.
