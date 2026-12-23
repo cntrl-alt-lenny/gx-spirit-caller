@@ -1,0 +1,11 @@
+; func_ov004_021f8038 - byte-exact ARM disassembly of USA overlay 4.
+
+        .text
+        .extern data_ov004_022939d0
+        .global func_ov004_021f8038
+        .arm
+func_ov004_021f8038:
+    ldr r0, _LIT0
+    ldr r0, [r0]
+    bx lr
+_LIT0: .word data_ov004_022939d0
