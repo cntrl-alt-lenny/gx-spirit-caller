@@ -203,8 +203,10 @@ def _tier_for(c_path: Path) -> str:
         return "sp3"
     if name.endswith(".sp1p2.c"):
         return "2.0/sp1p2"
-    if name.endswith(".legacy.c") or name.endswith(".thumb.c"):
+    if name.endswith(".legacy.c"):
         return "legacy"
+    if name.endswith(".thumb.c"):
+        return "thumb"
     return "2.0"
 
 
