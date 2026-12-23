@@ -8754,7 +8754,7 @@ src/main/func_0204861c.legacy_sp3.c:
     complete
     .text start:0x0204861c end:0x02048880
 
-src/main/func_02048880.s:
+src/main/func_02048880.legacy_sp3.c:
     complete
     .text start:0x02048880 end:0x020488f4
 
@@ -12639,7 +12639,7 @@ src/main/func_0206ecc0.c:
 
 
 
-src/main/func_0206eccc.s:
+src/main/func_0206eccc.legacy.c:
     complete
     .text start:0x0206eccc end:0x0206ed54
 
@@ -15833,7 +15833,7 @@ src/main/func_0208c8cc.legacy.c:
     complete
     .text start:0x0208c8cc end:0x0208c940
 
-src/main/func_0208c940.s:
+src/main/func_0208c940.legacy.c:
     complete
     .text start:0x0208c940 end:0x0208c98c
 
@@ -16042,7 +16042,7 @@ src/main/Vram_GetBankBaseE.c:
     complete
     .text start:0x0208deec end:0x0208df0c
 
-src/main/func_0208df0c.s:
+src/main/func_0208df0c.legacy.c:
     complete
     .text start:0x0208df0c end:0x0208df40
 
