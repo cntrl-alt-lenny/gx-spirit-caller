@@ -133,22 +133,17 @@ int func_020212cc(Slot *slot)
     Entry *entry;
     if (player->state == 0) return 1;
     if (slot->script == 0) return 0;
-    i = 0;
-    if (slot->count > 0) {
-        entry = slot->entries;
-        do {
-            switch (entry->type) {
-            case 0: func_02021cbc(entry->ptr); break;
-            case 1: func_02023574(entry->ptr); break;
-            case 2: func_020240a0(entry->ptr); break;
-            case 3: func_020245e8(entry->ptr); break;
-            case 4: func_02027144(entry->ptr); break;
-            case 5: func_02028804(entry->ptr); break;
-            case 6: func_0202a2f8(entry->ptr); break;
-            }
-            i++;
-            entry++;
-        } while (i < slot->count);
+    for (i = 0; i < slot->count; i++) {
+        entry = &slot->entries[i];
+        switch (entry->type) {
+        case 0: func_02021cbc(entry->ptr); break;
+        case 1: func_02023574(entry->ptr); break;
+        case 2: func_020240a0(entry->ptr); break;
+        case 3: func_020245e8(entry->ptr); break;
+        case 4: func_02027144(entry->ptr); break;
+        case 5: func_02028804(entry->ptr); break;
+        case 6: func_0202a2f8(entry->ptr); break;
+        }
     }
     if (slot->callback != 0) slot->callback(slot->arg);
     Fill32(0, slot, sizeof(Slot));

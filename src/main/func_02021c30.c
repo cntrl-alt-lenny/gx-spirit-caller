@@ -13,23 +13,14 @@ extern Block data_02197434;
 extern void Fill32(int value, void *dest, int size);
 Entry *func_02021c30(unsigned *script) {
     Block *base;
-    Block *p;
-    int i;
-    int count;
     Entry *entries;
     Entry *entry;
-    count = data_02197434.count;
+    int i;
     base = &data_02197434;
-    i = 0;
-    if (count > 0) {
-        p = base;
-        do {
-            if (p->entries[0].script == 0) break;
-            i++;
-            p = (Block *)((Entry *)p + 1);
-        } while (i < count);
+    for (i = 0; i < base->count; i++) {
+        if (base->entries[i].script == 0) break;
     }
-    if (i >= count) return 0;
+    if (i >= base->count) return 0;
     entries = base->entries;
     entry = &entries[i];
     Fill32(0, entry, sizeof(Entry));
