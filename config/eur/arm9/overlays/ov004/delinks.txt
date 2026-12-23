@@ -2691,7 +2691,7 @@ src/overlay004/func_ov004_021eb9a4.s:
     complete
     .text start:0x021eb9a4 end:0x021eba40
 
-src/overlay004/func_ov004_021eba40.s:
+src/overlay004/func_ov004_021eba40.legacy_sp3.c:
     complete
     .text start:0x021eba40 end:0x021ebb10
 
