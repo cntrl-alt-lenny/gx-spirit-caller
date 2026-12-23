@@ -50,7 +50,7 @@ class TestSuffixConstantInSync(unittest.TestCase):
         )
 
     def test_sp3_matches_configure_constant(self):
-        # Brief 045: third routing tier (mwcc 1.2/sp3). Pin the
+        # Brief 045: third routing tier (mwcc 1.2/sp4). Pin the
         # patcher's duplicate against configure.py's source-of-truth
         # so they don't drift.
         self.assertEqual(

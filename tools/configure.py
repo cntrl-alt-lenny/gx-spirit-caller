@@ -84,15 +84,18 @@ MWCC_VERSION = "2.0/sp1p5"
 # sweep that confirmed the boundary.
 LEGACY_MWCC_VERSION = "1.2/sp2p3"
 LEGACY_C_SUFFIX = ".legacy.c"  # filename routing convention
-# Third routing tier — mwcc 1.2/sp3. Same `push {regs, lr}; sub sp,
+# Third routing tier — mwcc 1.2/sp4. Same `push {regs, lr}; sub sp,
 # #4` prologue as sp2p3, but `pop {regs, pc}` (Style B) epilogue
 # instead of `pop {regs, lr}; bx lr` (Style A). The combination is
-# unique to sp3: neither sp1p5 (default — no sub-sp; r3-spill) nor
+# unique to sp3 and sp4: neither sp1p5 (default — no sub-sp; r3-spill) nor
 # sp2p3 (Style A epilogue) emits it. brief 044 / PR #337
 # (docs/research/sp3-routing-decision.md) verified the count and
 # justified shipping the tier; brief 042 (PR #334) verified W-B
-# (`func_020467f4`) byte-matches under sp3.
-LEGACY_SP3_MWCC_VERSION = "1.2/sp3"
+# (`func_020467f4`) byte-matches under sp3. The tier used sp3 until
+# December 2026 and the suffix keeps that name. sp4 gives the same
+# object for every file of the tier and matches functions sp3 does
+# not; see docs/compiler-quirks.md, "Loads in another order on 1.2/sp3".
+LEGACY_SP3_MWCC_VERSION = "1.2/sp4"
 LEGACY_SP3_C_SUFFIX = ".legacy_sp3.c"  # filename routing convention
 # Patch-level tier — mwcc 2.0/sp1p2, an earlier patch of the default
 # 2.0/sp1p5. The two agree on every matched default-tier unit but one
@@ -256,7 +259,7 @@ LD = os.path.join('.', str(mwcc_path / "mwldarm.exe"))
 # Legacy compiler for Style A TUs. Linker stays on MWCC_VERSION —
 # only the mwccarm.exe path differs per-TU.
 LEGACY_CC = os.path.join('.', str(mwcc_legacy_path / "mwccarm.exe"))
-# Third compiler tier — mwcc 1.2/sp3 — for TUs whose
+# Third compiler tier — mwcc 1.2/sp4 — for TUs whose
 # prologue/epilogue combination matches neither sp1p5 (default) nor
 # sp2p3 (.legacy.c). See `LEGACY_SP3_MWCC_VERSION` above for
 # rationale. Routed via `*.legacy_sp3.c` (`is_legacy_sp3_c()`).
@@ -563,7 +566,7 @@ def main():
         )
         n.newline()
 
-        # Third-tier per-TU compiler rule for sp3-unique epilogue
+        # Third-tier per-TU compiler rule for the sp3/sp4 epilogue
         # shapes (no r3-spill + sub-sp + pop-into-pc). Files routed
         # via the `*.legacy_sp3.c` suffix (`is_legacy_sp3_c()`)
         # compile through this rule. Same CC_FLAGS / CC_INCLUDES as
@@ -1208,7 +1211,7 @@ def add_mwcc_builds(
     mutually exclusive in practice but the ordering is defensive):
 
       - `*.legacy_sp3.c` → `mwcc_legacy_sp3` rule
-        (mwcc 1.2/sp3, sub-sp prologue + Style B epilogue).
+        (mwcc 1.2/sp4, sub-sp prologue + Style B epilogue).
       - `*.sp1p2.c` → `mwcc_sp1p2` rule
         (mwcc 2.0/sp1p2, an earlier patch of the default compiler).
       - `*.thumb.c` → `mwcc_thumb` rule
@@ -1486,7 +1489,7 @@ def is_legacy_c(name):
 
 
 def is_legacy_sp3_c(name):
-    """A `.legacy_sp3.c` file routes through mwcc 1.2/sp3 — the
+    """A `.legacy_sp3.c` file routes through mwcc 1.2/sp4 — the
     third compiler tier. Used for TUs whose prologue/epilogue
     combination (sub-sp + Style B pop-into-pc, no r3-spill)
     matches neither the default sp1p5 nor the sp2p3 .legacy.c

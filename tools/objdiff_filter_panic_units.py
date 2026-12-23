@@ -29,7 +29,7 @@ generatable today:
      routing-tier functions.** dsd emits objdiff.json entries
      for every planned routing-tier compile (the `*.sp1p2`,
      `*.legacy` and `*.legacy_sp3` suffix variants: 2.0/sp1p2,
-     Style A epilogue and `1.2/sp3` per-TU routing). Until
+     Style A epilogue and `1.2/sp4` per-TU routing). Until
      those functions get C source, no `.o` is produced and
      `objdiff-cli` fails to open the missing target with
      `No such file or directory`

@@ -231,7 +231,7 @@ class TestIsLegacyC(unittest.TestCase):
 
 
 class TestIsLegacySp3C(unittest.TestCase):
-    """Pin the third-tier routing predicate (mwcc 1.2/sp3). Mirrors
+    """Pin the third-tier routing predicate (mwcc 1.2/sp4). Mirrors
     TestIsLegacyC. A regression that silently mis-classifies a
     `.legacy_sp3.c` would silently break the sp3-unique-prologue
     target matches the routing exists to enable (brief 044
@@ -385,23 +385,24 @@ class TestLegacyCompilerConstants(unittest.TestCase):
 
 
 class TestLegacySp3CompilerConstants(unittest.TestCase):
-    """Pin the third-tier (sp3) version + path constants. Same
+    """Pin the third-tier (sp4) version + path constants. Same
     rationale as TestLegacyCompilerConstants — a typo would silently
     route TUs through a non-existent compiler binary."""
 
     def test_legacy_sp3_version_pinned(self):
-        # docs/research/sp3-routing-decision.md (brief 044) pins
-        # 1.2/sp3 as the third-tier discriminator.
-        self.assertEqual(configure.LEGACY_SP3_MWCC_VERSION, "1.2/sp3")
+        # The suffix names the tier's first compiler, 1.2/sp3. sp4 gives
+        # the same objects and matches functions sp3 does not; see
+        # docs/compiler-quirks.md.
+        self.assertEqual(configure.LEGACY_SP3_MWCC_VERSION, "1.2/sp4")
 
     def test_legacy_sp3_suffix_constant(self):
         self.assertEqual(configure.LEGACY_SP3_C_SUFFIX, ".legacy_sp3.c")
 
-    def test_legacy_sp3_cc_path_points_at_sp3_mwccarm(self):
+    def test_legacy_sp3_cc_path_points_at_sp4_mwccarm(self):
         # POSIX-normalize for Windows-host runs; see
         # test_default_cc_unchanged for the rationale.
         self.assertIn(
-            "mwccarm/1.2/sp3", configure.LEGACY_SP3_CC.replace("\\", "/"),
+            "mwccarm/1.2/sp4", configure.LEGACY_SP3_CC.replace("\\", "/"),
         )
         self.assertTrue(configure.LEGACY_SP3_CC.endswith("mwccarm.exe"))
 
