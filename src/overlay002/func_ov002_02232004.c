@@ -11,7 +11,7 @@ extern char data_ov002_022d0e6c[];
 extern struct Player data_ov002_022cf16c[];
 extern int func_ov002_02257594(void *arg0, int arg1);
 extern int func_ov002_022107b4(int a, int b, int c);
-extern int func_ov002_02290500(int a, int b, int (*c)(int,int,int));
+extern void func_ov002_02290500(int a, int b, int (*c)(int,int,int));
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_022592ec(int arg0);
 extern int func_ov002_022593f4(void);

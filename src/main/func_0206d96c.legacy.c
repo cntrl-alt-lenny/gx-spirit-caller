@@ -36,9 +36,9 @@ extern int func_0206e4a4(void);
 extern int func_0209268c(void *p);
 extern int func_020927b8(void *p);
 extern int func_02092748(void *p);
-extern int func_0206d854(Obj_0206d96c_t *a, int b, int c, int d, int e, int flag);
+extern int func_0206d854(Obj_0206d96c_t *a, char *b, int c, unsigned short d, int e, int flag);
 
-int func_0206d96c(Obj_0206d96c_t *a, int b, int c, int d, int e, int f) {
+int func_0206d96c(Obj_0206d96c_t *a, char *b, int c, unsigned short d, int e, int f) {
     int ok;
     int result;
     void *p;

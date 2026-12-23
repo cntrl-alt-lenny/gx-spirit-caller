@@ -1,6 +1,6 @@
 #pragma thumb on
-extern void func_0206eccc(int a, int b, int c, int d, void *e);
-void func_ov004_021dbddc(int a, int b, int c, int d, unsigned char *e, int f) {
-    *e = f;
-    func_0206eccc(a, b, c, d, e);
+extern int func_0206eccc(int sock, const void *buf, int len, int flags, void *to);
+void func_ov004_021dbddc(int sock, const void *buf, int len, int flags, unsigned char *to, int tolen) {
+    *to = tolen;
+    func_0206eccc(sock, buf, len, flags, to);
 }

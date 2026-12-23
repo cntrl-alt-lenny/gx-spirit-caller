@@ -11,10 +11,7 @@ extern int func_020212cc(Group *p);
 extern int func_02021c0c(void);
 extern int func_02021cd8(State *s);
 extern int func_020224c0(char *base, int mode, int val);
-/* First parameter is the script state: func_02022430 only forwards it to
- * func_020224c0 as `char *base`. Its definition spells it `int a`, but
- * casting the pointer to int here does not match. */
-extern int func_02022430(State *a, unsigned flags, int c, int b);
+extern int func_02022430(State *s, unsigned flags, int c, int b);
 extern int func_0202359c(Obj *o);
 extern int func_020240bc(Context *o);
 extern int func_02024630(Obj *o);

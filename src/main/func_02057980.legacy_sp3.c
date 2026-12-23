@@ -1,4 +1,4 @@
-extern int func_02057f3c(void *ctx, int sock, int a2, int a3, int *done, int *result, char *name);
+extern int func_02057f3c(void *ctx, int sock, const void *a2, int a3, int *done, int *result, char *name);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
 extern signed char *func_020a7388(signed char *dst, signed char *src, int n);
 extern char data_021000b8[], data_021000d0[], data_021000dc[], data_021000e8[], data_021000f4[];
@@ -16,7 +16,7 @@ int func_02057980(void *ctx, int sock, struct Buffer *buf, int *out, int compact
     remaining = size - used;
     if (remaining == 0) return 0;
     do {
-        result = func_02057f3c(ctx, sock, (int)(data + (used + total)), remaining, &done, &count, name);
+        result = func_02057f3c(ctx, sock, data + (used + total), remaining, &done, &count, name);
         if (result != 0) return result;
         if (count != 0) { total += count; remaining -= count; }
     } while (count != 0 && remaining != 0);

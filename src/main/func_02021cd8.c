@@ -10,7 +10,7 @@ extern int func_020215ec(int a0);
 extern int func_02022234(unsigned int idx, unsigned int v);
 extern int func_02022260(void *p, int idx, unsigned int v);
 extern int func_020222a0(char *base, int op, int idx, int rhs);
-extern int func_02022430(int a, unsigned flags, int c, int b);
+extern int func_02022430(State *s, unsigned flags, int c, int b);
 extern int func_020224c0(char *base, int mode, int val);
 int func_02021cd8(State *s) {
     int stop = 0;
@@ -89,7 +89,7 @@ int func_02021cd8(State *s) {
         case 0xfa: {
             int mode, count, val; unsigned short timeout;
             val = (short)func_020224c0((char *)s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
-            if (!func_02022430((int)s, (word >> 8) & 0xff, word & 0xff, val)) stop = 1;
+            if (!func_02022430(s, (word >> 8) & 0xff, word & 0xff, val)) stop = 1;
             else s->pc += 2;
             break;
         }
@@ -97,7 +97,7 @@ int func_02021cd8(State *s) {
             int mode, count, val; unsigned short timeout;
             val = (short)func_020224c0((char *)s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
             timeout = s->pc[1] >> 16;
-            if (func_02022430((int)s, (word >> 8) & 0xff, word & 0xff, val)) s->pc = (unsigned *)s->pc[2];
+            if (func_02022430(s, (word >> 8) & 0xff, word & 0xff, val)) s->pc = (unsigned *)s->pc[2];
             else if (s->timer < timeout) stop = 1;
             else s->pc += 3;
             break;

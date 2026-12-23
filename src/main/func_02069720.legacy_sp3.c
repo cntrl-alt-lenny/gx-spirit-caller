@@ -17,7 +17,7 @@ typedef struct obj_02069720 {
 
 extern char data_02101d98[];
 extern char data_02101db0[];
-extern int func_02054cf8(int unused0, int unused1, int unused2, int unused3);
+extern int func_02054cf8(int sock, const void *buf, int len, int flags);
 extern int func_020698fc(obj_020698fc_t *o, unsigned char *p, int len);
 extern int func_020699f4(struct S0206b670_Obj *o, unsigned char *p, int len);
 extern int func_02069a84(Obj *o, u8 *p, int len);
@@ -51,7 +51,7 @@ int func_02069720(obj_02069720_t *o) {
             ret = func_020698fc((obj_020698fc_t *)o, p + 3, n - 3);
             break;
         case 3:
-            if (func_02054cf8(o->h4b0, (int)p, n, 0) <= 0) {
+            if (func_02054cf8(o->h4b0, p, n, 0) <= 0) {
                 return 3;
             }
             break;

@@ -12,7 +12,7 @@ extern void func_ov002_021ae400(int a,int b);
 extern void func_ov002_022592ec(int arg0);
 extern int func_ov002_022593f4(void);
 extern int func_ov002_021deb84(int arg0,int arg1);
-extern int func_ov002_02290500(int a,int b,int (*fn)(int,int,int));
+extern void func_ov002_02290500(int a,int b,int (*fn)(int,int,int));
 extern int func_ov002_0229ade0(int a,int b,int c,int d);
 struct Slot { u32 id:13; u32 flag:1; u32 pad:8; u32 value:8; u32 rest:2; u32 extra[4]; };
 #define STATE (data_ov002_022d016c.state)
