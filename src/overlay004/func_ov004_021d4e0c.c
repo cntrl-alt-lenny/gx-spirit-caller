@@ -11,7 +11,7 @@ extern void func_02033d78(elem_02033d78_t *,int);
 extern int OS_SPrintf(char *,const char *,...);
 extern char *func_020aaf10(char *,const char *);
 extern void func_ov004_021cded0(int);
-extern int func_ov004_021d8798(void *,void *,int);
+extern int func_ov004_021d8798(void *,char *,int);
 extern int data_021040ac[];
 struct G594c { char pad[0x58]; unsigned short value; }; extern struct G594c data_0210594c;
 extern char *data_ov004_02209ec0[];

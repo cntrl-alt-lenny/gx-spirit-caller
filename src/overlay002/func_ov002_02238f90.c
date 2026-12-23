@@ -11,7 +11,7 @@ extern int func_0202e2f8(int);
 extern int func_ov002_021b9ecc(int, int);
 extern void func_ov002_021d5b80(int, int, int, int);
 extern int func_ov002_021d90c0(int, int, int);
-extern int func_ov002_021d59cc(int, int, int, int, u16);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02238f90(struct Self *self) {
     int player = self->player;
     int row = self->row;

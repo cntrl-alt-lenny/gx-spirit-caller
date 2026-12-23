@@ -37,7 +37,7 @@ extern void func_02009494(void *);
 extern void func_02009758(int);
 extern int func_0201d47c(Obj *);
 extern void func_0201e5b8(Obj *);
-extern const char *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_02034888(int,void *,int);
 extern void func_0208c884(u16 *,int);
 extern void *func_0208dd9c(void);

@@ -37,7 +37,7 @@ struct F021f8760_Self {
 };
 
 extern int func_ov002_021f4a84(struct F021f8760_Self *self);
-extern int func_ov002_021d59cc(unsigned int bit, unsigned int multi, int tag, int mode, int extra);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_021f8760(struct F021f8760_Self *self) {
     int r = func_ov002_021f4a84(self);

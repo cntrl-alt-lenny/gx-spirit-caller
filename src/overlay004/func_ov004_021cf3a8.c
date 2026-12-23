@@ -8,9 +8,9 @@ extern int func_ov004_021ce9b8(void);
 extern void func_02001d0c(state_t *, int, int);
 extern int func_0208de4c(void);
 extern void func_02094504(int, int, int);
-extern char *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_020054a4(char *, int);
-extern void func_02004f58(int, int, int, int, int, int);
+extern void func_02004f58(int, char *, int, int, int, int);
 void func_ov004_021cf3a8(void) {
     char *b = data_ov004_0220b500;
     int icon = func_ov004_021ceb6c();
@@ -51,7 +51,7 @@ void func_ov004_021cf3a8(void) {
         text=func_0202c0c0(*(int *)(b+0x238)+229);
         x=(160-func_020054a4(text,12))/2;
         if(x<=0)x=0;
-        func_02004f58((int)&data_02102c90,(int)text,base+0x1000,x+1,81,12);
+        func_02004f58((int)&data_02102c90,text,base+0x1000,x+1,81,12);
     }
 }
 

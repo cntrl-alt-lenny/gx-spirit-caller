@@ -9,9 +9,9 @@ extern int func_020214ac(void *p, unsigned *script);
 extern int func_020215ec(int a0);
 extern int func_02022234(unsigned int idx, unsigned int v);
 extern int func_02022260(void *p, int idx, unsigned int v);
-extern int func_020222a0(char *base, int op, int idx, int rhs);
+extern int func_020222a0(void *base, int op, int idx, int rhs);
 extern int func_02022430(State *s, unsigned flags, int c, int b);
-extern int func_020224c0(char *base, int mode, int val);
+extern int func_020224c0(void *base, int mode, int val);
 int func_02021cd8(State *s) {
     int stop = 0;
     int done = 0;
@@ -36,7 +36,7 @@ int func_02021cd8(State *s) {
             s->stack[i] = 0;
             break;
         case 0xf2:
-            if (s->timer < func_020224c0((char *)s, (word >> 16) & 0xff, (unsigned short)word)) stop = 1;
+            if (s->timer < func_020224c0(s, (word >> 16) & 0xff, (unsigned short)word)) stop = 1;
             else s->pc++;
             break;
         case 0xf5: {
@@ -51,15 +51,15 @@ int func_02021cd8(State *s) {
             int count, val; unsigned short timeout;
             mode6 = (word >> 16) & 0xff;
             val = word & 0xff;
-            if (mode6 >= 0x20) func_02022260(s, mode6 - 0x20, func_020224c0((char *)s, 1, val));
-            else if (mode6 < 0x1c) func_02022234(mode6, func_020224c0((char *)s, 1, val));
+            if (mode6 >= 0x20) func_02022260(s, mode6 - 0x20, func_020224c0(s, 1, val));
+            else if (mode6 < 0x1c) func_02022234(mode6, func_020224c0(s, 1, val));
             s->pc++;
             break;
         }
         case 0xf7: {
             int mode, count, val; unsigned short timeout;
-            val = (short)func_020224c0((char *)s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
-            func_020222a0((char *)s, (word >> 8) & 0xff, word & 0xff, val);
+            val = (short)func_020224c0(s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
+            func_020222a0(s, (word >> 8) & 0xff, word & 0xff, val);
             s->pc += 2;
             break;
         }
@@ -68,7 +68,7 @@ int func_02021cd8(State *s) {
             int count, val; unsigned short timeout;
             mode9 = (word >> 16) & 0xff;
             count = word & 0xff;
-            val = (short)func_020224c0((char *)s, 1, (word >> 8) & 0xff);
+            val = (short)func_020224c0(s, 1, (word >> 8) & 0xff);
             if (val < 0) stop = 1;
             else if (val >= count) s->pc += count + 1;
             else switch (mode9) {
@@ -88,14 +88,14 @@ int func_02021cd8(State *s) {
         }
         case 0xfa: {
             int mode, count, val; unsigned short timeout;
-            val = (short)func_020224c0((char *)s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
+            val = (short)func_020224c0(s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
             if (!func_02022430(s, (word >> 8) & 0xff, word & 0xff, val)) stop = 1;
             else s->pc += 2;
             break;
         }
         case 0xfb: {
             int mode, count, val; unsigned short timeout;
-            val = (short)func_020224c0((char *)s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
+            val = (short)func_020224c0(s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
             timeout = s->pc[1] >> 16;
             if (func_02022430(s, (word >> 8) & 0xff, word & 0xff, val)) s->pc = (unsigned *)s->pc[2];
             else if (s->timer < timeout) stop = 1;
@@ -118,7 +118,7 @@ int func_02021cd8(State *s) {
             stop = 1;
             break;
         case 0xff:
-            switch (func_020224c0((char *)s, (word >> 16) & 0xff, (unsigned short)word)) {
+            switch (func_020224c0(s, (word >> 16) & 0xff, (unsigned short)word)) {
             case 0: func_020215ec(1); break;
             case 1: func_020215ec(2); break;
             case 2: func_020215ec(4); break;

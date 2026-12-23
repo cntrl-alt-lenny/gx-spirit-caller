@@ -6,7 +6,7 @@
  *     bx    lr
  */
 
-int func_02022270(char *base, int i) {
-    short *p = (short *)(base + i * 2);
+int func_02022270(void *base, int i) {
+    short *p = (short *)((char *)base + i * 2);
     return p[4];   /* +8 bytes = p[4] for short* */
 }

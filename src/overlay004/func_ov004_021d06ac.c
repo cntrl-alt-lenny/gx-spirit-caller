@@ -43,15 +43,15 @@ extern void func_02001bc8(unsigned short *out, unsigned short c1, unsigned short
 extern void func_02001d0c(void *p, int a, int b);
 extern void func_02001d68(int arg);
 extern void func_02001e94(void *p, unsigned short *dst, int val, int shift);
-extern void func_02005088(void *a0, int a1, int a2, int a3, int a4, int a5);
-extern int func_020054a4(void *, int);
+extern void func_02005088(void *a0, char *a1, int a2, int a3, int a4, int a5);
+extern int func_020054a4(char *, int);
 extern int func_02006c0c(void *, int, int);
 extern void Task_Invoke(void *p);
 extern int func_0201cfe0(void);
 extern int func_0201d47c(Obj *o);
 extern int func_0201d760(int arg);
 extern int func_0201e5b8(Obj *o);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern void *func_0208dd9c(void);
 extern void *Vram_GetBankBaseE(void);
 extern int func_0208e014(void);
@@ -60,9 +60,9 @@ extern void func_02094504(int, void *, int);
 extern void func_02094550(int *src, int *dst, unsigned int count);
 extern void func_ov004_021c9fcc(void *rec, int a, int b, int c, int d);
 extern void func_ov004_021cfbec(int id, int flag);
-extern void func_ov004_021cfc64(int slot, int text);
+extern void func_ov004_021cfc64(int slot, char *text);
 extern void func_ov004_021cfe08(void);
-extern void func_ov004_021d0530(void *self);
+extern void func_ov004_021d0530(int id);
 extern void func_ov004_021d05f4(int enable);
 static inline void layers(volatile u32 *reg, u32 mask, int on) {
     u32 bits = (*reg & 0x1f00) >> 8;
@@ -86,7 +86,8 @@ void func_ov004_021d06ac(void) {
     int h;
     Menu *b = (Menu *)data_ov004_0220b500;
     int i;
-    int text, base;
+    int base;
+    char *text;
     for (i = 0; i < 2; i++) {
         b->field64[i] = 0;
         b->field6c[i] = 0;
@@ -175,19 +176,20 @@ void func_ov004_021d06ac(void) {
     func_02001d0c(data_02102c90, 0x12, 3);
     func_02094504(0, (char *)Vram_GetBankBaseE() + 0x20, 0x6c0);
     func_02001d68(data_02104c78[func_0201cfe0()]);
-    text = (int)data_02104c7a[func_0201cfe0()];
+    text = data_02104c7a[func_0201cfe0()];
     base = (int)Vram_GetBankBaseE();
-    func_02005088(data_02102c90, text, base + 0x20, (int)(128 - func_020054a4((void *)text, 12)) / 2 + 1, 1, 12);
+    func_02005088(data_02102c90, text, base + 0x20, (int)(128 - func_020054a4(text, 12)) / 2 + 1, 1, 12);
     func_02001e94(data_02102c90, (u16 *)((char *)func_0208e1ac() + 0x5e), 1, 0);
     func_02001d0c(data_02102c90, 0x12, 3);
     func_02094504(0, (char *)Vram_GetBankBaseE() + 0x6e0, 0x6c0);
     func_02001d68(data_02104f4c.language);
-    text = (int)data_02105989;
+    /* Without the int cast this does not match. */
+    text = (char *)(int)data_02105989;
     base = (int)Vram_GetBankBaseE();
-    func_02005088(data_02102c90, text, base + 0x6e0, (128 - func_020054a4((void *)text, 12)) / 2 + 3, 5, 12);
+    func_02005088(data_02102c90, text, base + 0x6e0, (128 - func_020054a4(text, 12)) / 2 + 3, 5, 12);
     func_02001e94(data_02102c90, (u16 *)func_0208e1ac() + 0x281, 0x37, 0);
     func_02001d68(data_02104f4c.mode);
-    func_ov004_021d0530((void *)((b->selection ? 9 : 12) + 0x3b6));
+    func_ov004_021d0530((b->selection ? 9 : 12) + 0x3b6);
     layers((volatile u32 *)0x04001000, 14, 1);
     h = func_02006c0c(data_ov004_02209ea0, 4, 0);
     func_0201d47c(&e);

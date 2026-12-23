@@ -9,7 +9,7 @@ struct Ov002SlotFull {
 };
 
 extern char data_ov002_022cd42c[];
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_0221b9f4(struct Ov002Self *self) {
     int f4 = *(int *)(data_ov002_022cd3f4 + 4);

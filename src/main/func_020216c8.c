@@ -10,7 +10,7 @@ extern int func_0202147c(int *p);
 extern int func_020212cc(Group *p);
 extern int func_02021c0c(void);
 extern int func_02021cd8(State *s);
-extern int func_020224c0(char *base, int mode, int val);
+extern int func_020224c0(void *base, int mode, int val);
 extern int func_02022430(State *s, unsigned flags, int c, int b);
 extern int func_0202359c(Obj *o);
 extern int func_020240bc(Context *o);
@@ -43,7 +43,7 @@ int func_020216c8(Manager *base) {
                             event = s->active[j];
                             if (event != 0) {
                                 word = event[0];
-                                value = (short)func_020224c0((char *)s, (word >> 16) & 0xff, (unsigned short)event[1]);
+                                value = (short)func_020224c0(s, (word >> 16) & 0xff, (unsigned short)event[1]);
                                 if (func_02022430(s, (word >> 8) & 0xff, word & 0xff, value)) {
                                     s->pc = (unsigned int *)event[2];
                                     for (j = 0; j < 4; j++) s->active[j] = 0;

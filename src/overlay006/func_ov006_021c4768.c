@@ -5,8 +5,8 @@ extern void *func_0208dd9c(void);
 extern void  func_02001d0c(void *p, int a, int b);
 extern void  func_02001d68(int c);
 extern void  func_02001d98(void *p, int a);
-extern int   func_02005554(void *p, int a, int b);
-extern void  func_02004f58(void *p, void *q, void *r, int x, int e, int f);
+extern int   func_02005554(char *p, int a, int b);
+extern void  func_02004f58(void *p, char *q, void *r, int x, int e, int f);
 extern char  data_ov006_0224f448[];
 int func_ov006_021c4768(char *obj) {
     char *p = func_ov006_021b6be0(data_ov006_0224f448, 2, 0);

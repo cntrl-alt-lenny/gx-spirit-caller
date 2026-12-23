@@ -22,7 +22,7 @@ extern void func_02001d0c(state_t *p, int a, int b);
 extern int *func_0202b1a8(int a);
 extern int func_0202b100(int a0);
 extern void func_0202ce78(signed char *p, int a, int x, int y, int spacing);
-extern void func_02005088(int a0, int a1, int a2, int a3, int a4, int a5);
+extern void func_02005088(int a0, char *a1, int a2, int a3, int a4, int a5);
 void func_0202cffc(void) {
     unsigned short tiles[3][32];
     int base;
@@ -36,7 +36,7 @@ void func_0202cffc(void) {
     if (data_02104f4c.mode == 0) {
         func_0202ce78((signed char *)func_0202b1a8(data_0219ad48.f4), base + 0x220, 1, 1, 12);
     } else {
-        func_02005088((int)&data_02102c90, func_0202b100(data_0219ad48.f4), base + 0x220, 1, 6, 12);
+        func_02005088((int)&data_02102c90, (char *)func_0202b100(data_0219ad48.f4), base + 0x220, 1, 6, 12);
     }
     data_0219ad48.f8 = (*(int *)((char *)&data_02102c90 + 8) + 6) & ~7;
     n = 0;

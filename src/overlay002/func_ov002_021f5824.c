@@ -36,7 +36,7 @@ extern int func_ov002_021f49d0(struct Func021f49d0Self *, int);
 extern int func_ov002_021f4a4c(struct F021f4a4c_Self *,int);
 extern int func_ov002_021b3618(int,int);
 extern void func_ov002_021deb28(int,int);
-extern int func_ov002_021d59cc(int,int,int,int,unsigned short);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_0226aea8(int,int,int,int);
 #define STATE (data_ov002_022ce288.state)
 #define MODE (*(int *)(data_ov002_022d016c+0xcf8))

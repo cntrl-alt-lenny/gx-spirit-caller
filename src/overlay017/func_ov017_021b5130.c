@@ -32,7 +32,7 @@ static inline void DrawRow(Menu *p, char *buf, char *text,int slot, int item) {
         func_ov017_021b4334((unsigned short)(row * 14 + 0x288), buf, func_ov017_021b6264(p, index), 0x700, 1);
     } else {
         func_ov017_021b4334((unsigned short)(row * 14 + 0x288), buf, func_ov017_021b6264(p, index), 0x600, 0);
-        OS_SPrintf((signed char *)text,(const signed char *)func_0202c0c0(0x6ca), data_021059cc[p->choices[index] - 1].value + 1);
+        OS_SPrintf((signed char *)text,func_0202c0c0(0x6ca), data_021059cc[p->choices[index] - 1].value + 1);
         func_ov017_021b4334((unsigned short)(row * 12 + 0x2ea), buf, text, 0x200, 0);
     }
 }
@@ -44,7 +44,7 @@ static inline void DrawLoopRow(Menu *p, char *buf, char *text, int slot, int ite
         func_ov017_021b4334((unsigned short)(row * 14 + 0x288), buf, func_ov017_021b6264(p, index), 0x700, 1);
     } else {
         func_ov017_021b4334((unsigned short)(row * 14 + 0x288), buf, func_ov017_021b6264(p, index), 0x600, 0);
-        OS_SPrintf((signed char *)text, (const signed char *)func_0202c0c0(0x6ca), data_02104f4c.entries[p->choices[index]].value + 1);
+        OS_SPrintf((signed char *)text, func_0202c0c0(0x6ca), data_02104f4c.entries[p->choices[index]].value + 1);
         func_ov017_021b4334((unsigned short)(row * 12 + 0x2ea), buf, text, 0x200, 0);
     }
 }

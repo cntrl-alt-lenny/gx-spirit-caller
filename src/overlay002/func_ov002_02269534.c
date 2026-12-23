@@ -48,7 +48,7 @@ extern struct Ctx data_ov002_022cd73c;
 extern void func_ov002_021b01f4(int arg0);
 extern int func_ov002_021b9ecc(int player, int idx);
 extern void func_ov002_021d479c(u16 a0, u16 a1, u16 a2, u16 a3);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, u16 arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 static inline void Sweep(int player)
 {

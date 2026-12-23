@@ -41,7 +41,7 @@ extern char data_ov004_02209cc8[];
 extern int func_0208e0a0(void);
 extern void func_02094550(void *src, void *dst, u32 count);
 extern void func_02001d68(int arg);
-extern void func_ov004_021cb63c(int index, int text, int width);
+extern void func_ov004_021cb63c(int index, char *text, int width);
 extern int OS_SPrintf(char *, const char *, ...);
 extern void *func_02006c0c(void *path, int align, int flags);
 extern int func_0201d47c(Obj *o);
@@ -68,7 +68,7 @@ void func_ov004_021cd3b4(void) {
         if (s->f94 == 0) {
             func_02094550(s->f5258, (char *)func_0208e0a0() + 0x200, 0x280);
             func_02001d68(data_021040ac.fbcd);
-            func_ov004_021cb63c(2, (int)data_02104c94, 0x80);
+            func_ov004_021cb63c(2, data_02104c94, 0x80);
             OS_SPrintf(name, data_ov004_02209cc8, (((data_021040ac.fba8 & 0x3e0) >> 5) - 1) * 10 + (data_021040ac.fba8 & 0x1f));
             resource = func_02006c0c(name, 4, 0);
             func_0201d47c(&o);
@@ -81,7 +81,7 @@ void func_ov004_021cd3b4(void) {
             Task_Invoke(resource);
             func_02001d68(data_02104f4c.mode);
             for (i = 0; i < 2; i++) {
-                func_ov004_021cb63c(i + 3, (int)func_0202c0c0(i + 0x3bb), 0x80);
+                func_ov004_021cb63c(i + 3, func_0202c0c0(i + 0x3bb), 0x80);
             }
         }
         sprite.attr = ((u32)((s->f8c + 0x17) & 0x1ff) << 16) | (((0x81 - s->fa4) & 0xff) | 0x2000 | 0xc0000000);

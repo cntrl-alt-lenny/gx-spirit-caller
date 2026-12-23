@@ -4,14 +4,14 @@ typedef struct { int pad[3]; int height; int y; int unk14; int mode; } State;
 extern state_t data_02102c90[];
 extern char data_ov005_021b224c[],data_ov005_021b1cf0[],data_ov005_021b1d10[];
 extern void func_02001d0c(state_t *p,int a,int b);
-extern void func_02005088(void *a0,int a1,int a2,int a3,int a4,int a5);
-extern int func_020054a4(int text,int size);
+extern void func_02005088(void *a0,char *a1,int a2,int a3,int a4,int a5);
+extern int func_020054a4(char *text,int size);
 extern void func_02005ee0(void);
 extern void *func_02006c0c(char *name,int heap,int flags);
 extern void Task_Invoke(void *p);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
-extern int func_0202c0c0(int id);
+extern char *func_0202c0c0(int id);
 extern void *Vram_GetBankBaseCD(void);
 extern void *func_0208e1ac(void);
 extern void *func_0208e200(void);
@@ -21,7 +21,7 @@ extern void func_02094504(int a,void *b,int c);
 #define BG1 (*(volatile unsigned int *)0x04001014)
 #define DISP (*(volatile unsigned int *)0x04001000)
 
-int func_ov005_021b0b30(State *p,int flags,int text) {
+int func_ov005_021b0b30(State *p,int flags,char *text) {
     char buf[32];
     Obj obj;
     char name1[32],name2[32];
@@ -59,15 +59,16 @@ int func_ov005_021b0b30(State *p,int flags,int text) {
         int width;
         p->height+=8;
         p->y=p->height;
-        OS_SPrintf(buf,(const char *)func_0202c0c0(31));
+        OS_SPrintf(buf,func_0202c0c0(31));
         width=func_020054a4(func_0202c0c0(31),12);
         width=(224-width)/2;
-        func_02005088(data_02102c90,(int)buf,(int)(vram+0x4000),width+2,p->height,12);
+        func_02005088(data_02102c90,buf,(int)(vram+0x4000),width+2,p->height,12);
         p->height+=12;
         break;
     }
     case 2: {
-        int button, width;
+        int width;
+        char *button;
         p->height+=8;
         p->y=p->height;
         button=func_0202c0c0(29);

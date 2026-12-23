@@ -7,7 +7,7 @@ struct Self {
 struct Slot { unsigned int id:13, flag:1, rest:8, value:8, tail:2; };
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf26c[];
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021de480(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov002_021d95fc(int arg0);
 int func_ov002_0220e988(struct Self *self) {

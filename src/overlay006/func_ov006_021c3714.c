@@ -1,7 +1,7 @@
 typedef struct { int key, val, pad; } Ent;
 typedef struct { char pad[0x14]; int n; Ent ents[1]; } Obj;
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 typedef struct { int value, count, total; unsigned active:1; unsigned other:31; } Entry;
 typedef struct { int pad0; Obj *obj; char pad8[0x50]; int mode; char pad5c[8]; int index; char pad68[0x30]; int selected; Entry entries[1]; } State;
 typedef struct { short x,y,a,b,s,t; int c,d,e,f; } Icon;

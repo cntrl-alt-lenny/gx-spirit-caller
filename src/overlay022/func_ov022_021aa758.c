@@ -35,7 +35,7 @@ extern void func_0207f420(void);
 extern int func_0207f138(void *,u16,u16,int);
 extern void func_0208d138(u16);
 extern void func_0208d030(u16);
-extern void func_02005800(int);
+extern void func_02005800(void (*callback)(void));
 extern void func_ov022_021aa4a0(void);
 #define R16(a) (*(volatile u16 *)(a))
 #define R32(a) (*(volatile u32 *)(a))
@@ -106,7 +106,7 @@ int func_ov022_021aa758(void) {
     SetSubObjMode(0x200010);
     func_0207f420();
     func_0207f138(data_ov022_021abf14,0,0x80,1);
-    func_02005800((int)func_ov022_021aa4a0);
+    func_02005800(func_ov022_021aa4a0);
     step = 0x28000 / data_ov022_021ab8fe[((Settings *)data_02104f4c)->selection].count;
     for (i = 0; i < 13; i++) {
         if (data_ov022_021ab8e4[((Settings *)data_02104f4c)->selection].slots[i] == -1)

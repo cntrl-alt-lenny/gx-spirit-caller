@@ -1,6 +1,6 @@
 extern unsigned int func_0201ab2c(void);
-extern char *func_0202c0c0(int);
-extern char *func_020a69d0(char *, int);
+extern char *func_0202c0c0(int id);
+extern char *func_020a69d0(char *, char *);
 extern int func_ov000_021b1e40(char *);
 extern void func_ov000_021ae394(unsigned int, int, int, unsigned int);
 extern char data_ov013_021cbdc0[];
@@ -32,8 +32,8 @@ void func_ov013_021ca2b8(int page) {
                 id = 0x70c + i + start;
                 state->choices[count] = index;
             }
-            func_020a69d0((char *)buffer, (int)func_0202c0c0(id));
-            func_020a69d0((char *)buffer, (int)data_ov013_021cbb1c);
+            func_020a69d0((char *)buffer, func_0202c0c0(id));
+            func_020a69d0((char *)buffer, data_ov013_021cbb1c);
             count++;
         }
         bits >>= 1;
@@ -41,8 +41,8 @@ void func_ov013_021ca2b8(int page) {
         i++;
     }
     if (page != 0 && count < 4) {
-        func_020a69d0((char *)buffer, (int)func_0202c0c0(0x70b));
-        func_020a69d0((char *)buffer, (int)data_ov013_021cbb1c);
+        func_020a69d0((char *)buffer, func_0202c0c0(0x70b));
+        func_020a69d0((char *)buffer, data_ov013_021cbb1c);
         state->choices[count] = -1;
         count++;
     }

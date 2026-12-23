@@ -1,7 +1,7 @@
 extern int func_0202224c(int idx);
-extern int func_02022270(char *base, int i);
+extern int func_02022270(void *base, int i);
 
-int func_020224c0(char *base, int mode, int val) {
+int func_020224c0(void *base, int mode, int val) {
     int r = 0;
     switch (mode) {
     case 1:

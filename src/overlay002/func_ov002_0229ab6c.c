@@ -12,7 +12,7 @@ extern char data_ov002_022cd73c[], data_02104ce4[];
 /* Copy32's assembly body takes source, destination and byte count. */
 extern void Copy32(const void *, void *, unsigned int);
 extern void func_0208c884(unsigned short *a0, int a1);
-extern void func_02005800(int value);
+extern void func_02005800(void (*callback)(void));
 extern void func_02094504(u32 value, void *dst, u32 size);
 extern int func_020210b8(void);
 extern void func_0200ad90(void);

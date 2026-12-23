@@ -5,9 +5,9 @@ typedef struct { char p0[0xeb4]; unsigned int flags; } Ctx;
 extern int data_ov004_022915e8[];
 extern void *func_0203268c(void);
 extern int func_020334c0(void *p);
-extern int func_ov004_021c9d60(int a, int b);
+extern char *func_ov004_021c9d60(int a, int b);
 extern int func_ov004_021d3d2c(void *rec, int flags);
-extern int func_ov004_021d8798(void *rec, int text, int flags);
+extern int func_ov004_021d8798(void *rec, char *text, int flags);
 
 void func_ov004_021d5638(Ov004State *self) {
     int flag;

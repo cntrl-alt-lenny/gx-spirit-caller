@@ -12,8 +12,8 @@ extern unsigned char func_0202b9ec(int);
 extern int func_02037208(int,int,int,int);
 extern char *func_020aadf8(char *, const char *);
 extern void func_0201d114(int);
-extern void *func_0202c0c0(int);
-extern int func_ov004_021d8798(void *,void *,int);
+extern char *func_0202c0c0(int id);
+extern int func_ov004_021d8798(void *,char *,int);
 #define F(o) (*(int *)(b+(o)))
 typedef union { int type; struct { int type; signed char a; char pad; char name[26]; } first; struct { int type; char pad[4]; signed char a; char name[23]; } second; } Record;
 typedef struct { int type; signed char a; char pad; char name[26]; } First;

@@ -19,7 +19,7 @@ extern void func_ov002_021af9d0(int a, int b, int c, int d);
 extern u32 *func_ov002_021b004c(int id);
 extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_021bc6c4(int arg0);
-extern int func_ov002_021d59cc(int arg0,int arg1,int arg2,int arg3,u16 arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021e2b3c(int unused0);
 /* The original leaves the unused incoming argument untouched. */
 extern void func_ov002_021e2c5c();

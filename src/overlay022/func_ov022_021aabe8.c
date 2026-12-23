@@ -1,7 +1,9 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { int pad0, pad4, duration, timer; char gap[0x1130]; int width; } State;
-typedef struct { char gap[0x50]; int a, b; } Control;
+/* 021abaa0 is the start of the block of memory that State lies in, 0x48 bytes
+ * further on: duration and timer here are the same two words as in State. */
+typedef struct { char gap[0x50]; int duration, timer; } Control;
 typedef struct { u32 language : 3; } Settings;
 typedef struct { short value; short pad[13]; } Count;
 typedef struct { short slots[13]; short count; } Record;
@@ -33,8 +35,8 @@ int func_ov022_021aabe8(void) {
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
     func_0208c940();
     *(volatile u32 *)0x04001000 |= 0x10000;
-    data_ov022_021abaa0.b -= 0x1000;
-    if (data_ov022_021abaa0.b < 0) state->timer = 0;
+    data_ov022_021abaa0.timer -= 0x1000;
+    if (data_ov022_021abaa0.timer < 0) state->timer = 0;
     blend = -(state->timer << 4) / state->duration;
     func_0208c884((u16 *)0x0400006c, blend);
     func_0208c884((u16 *)0x0400106c, blend);
@@ -44,8 +46,8 @@ int func_ov022_021aabe8(void) {
         int count;
         func_0208c884((u16 *)0x0400006c, 0);
         func_0208c884((u16 *)0x0400106c, 0);
-        data_ov022_021abaa0.a = 0;
-        data_ov022_021abaa0.b = 0;
+        data_ov022_021abaa0.duration = 0;
+        data_ov022_021abaa0.timer = 0;
         *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1100;
         count = data_ov022_021ab8fe[getLanguage()].value;
         state->width = 0;

@@ -62,7 +62,7 @@ extern int func_ov002_021c3ae4(int arg0, int arg1);
 extern int func_ov002_021c3b60(int player, int arg1);
 extern int func_ov002_021c8940(int player, int slot);
 extern void func_ov002_021d479c(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d5b80(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov002_021d6434(int player,int index,int active,int card,int extra);
 extern int func_ov002_021d6870(int player, int idx, int active, int limit, int self, int other);
