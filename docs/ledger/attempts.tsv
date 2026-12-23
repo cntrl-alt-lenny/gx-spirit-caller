@@ -21004,3 +21004,6 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x02003400	main	488	default	factory	parked	79.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
 0x02003400	main	488	legacy	factory	parked	0.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
 0x02003400	main	488	legacy_sp3	factory	parked	0.8	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021d0028	ov002	440	default	factory	parked	82	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021d0028	ov002	440	legacy	factory	parked	0	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
+0x021d0028	ov002	440	legacy_sp3	factory	parked	1.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-B2	
