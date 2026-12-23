@@ -1,12 +1,12 @@
 /* One 12-byte slot per registered id (100..253); each field of the slot
- * array has its own symbol, indexed by the same byte offset. */
+ * array has its own symbol, indexed by the same byte offset. (An array of
+ * structs compiles the same but refers to the first symbol only.) */
 extern unsigned char data_0219dcb4[]; /* id */
 extern unsigned char data_0219dcb5[]; /* value is an int */
 extern unsigned char data_0219dcb6[];
 extern unsigned char data_0219dcb8[]; /* name */
 extern unsigned char data_0219dcbc[]; /* value */
 extern void func_0204548c(int a, int b, int c);
-/* The allocator result in r0 is used by this caller. */
 extern void *func_020454cc(int arg0, int arg1);
 extern int func_0204b3d0(void);
 extern void func_02050054(int a0, int a1);

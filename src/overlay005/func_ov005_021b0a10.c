@@ -1,7 +1,8 @@
 typedef unsigned short u16;
 typedef struct { unsigned char pad[0x38]; int phase; } State;
 extern State data_021040ac;
-int func_ov005_021b0a10(int unused, u16 *dst, const u16 *src, int count)
+/* The only caller passes five arguments; the first and the last are not read. */
+int func_ov005_021b0a10(int unused, u16 *dst, const u16 *src, int count, int unused2)
 {
     int phase = data_021040ac.phase & 0x3f;
     int i;

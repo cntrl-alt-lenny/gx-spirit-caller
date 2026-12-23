@@ -19,7 +19,6 @@ struct Overlay {
 
 extern struct Ov000State data_ov000_021c8c8c;
 extern struct Overlay data_ov000_021c7c8c;
-extern int func_020b3870(int a, int b);
 extern void func_ov000_021ab520(int idx, int val);
 extern void func_ov000_021ab564(int idx, int val);
 
@@ -30,7 +29,7 @@ int func_ov000_021b2b08(int *args) {
     data_ov000_021c8c8c.previous = data_ov000_021c8c8c.current;
     data_ov000_021c8c8c.current = args[1];
     data_ov000_021c8c8c.value = 0xff;
-    overlay->state.step = args[2] ? func_020b3870(0xff, args[2]) : 0xff;
+    overlay->state.step = args[2] ? 0xff / args[2] : 0xff;
     overlay->state.mask = 0;
     if (args[0] & 0xff) {
         func_ov000_021ab564(1, 0x3f);

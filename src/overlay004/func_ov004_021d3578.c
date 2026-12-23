@@ -25,7 +25,7 @@ extern void func_02001d0c(state_t *, int, int);
 extern int func_0201d530(int);
 extern int func_0202b100(int);
 extern void func_0202ba94(int,int);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_02037208(int,int,int,int);
 extern void func_020822a0(const triple_020822a0_t *);
 extern void func_020822c8(const triple_020822c8_t *);
@@ -39,7 +39,7 @@ extern void MI_Copy36B(const void *,void *);
 extern void func_ov004_021d0168(int);
 extern void func_ov004_021d02f4(void);
 extern void func_ov004_021d03ec(int);
-extern int func_ov004_021d8798(void *,int,int);
+extern int func_ov004_021d8798(void *,char *,int);
 extern void func_ov004_021d8d58(void *);
 extern void func_ov004_021d9134(void *);
 static inline int active(void) { if (data_ov004_022915e8[0]) return 1; return 0; }
@@ -72,15 +72,15 @@ int func_ov004_021d3578(void) {
         func_02001d0c(&data_02102c90,26,7);
         func_0201d530(6);
         if (data_02104f4c.language) {
-            int format = func_0202c0c0(216);
+            char *format = func_0202c0c0(216);
             int name = func_0202b100(id);
             OS_SPrintf(buf,(const signed char *)format,count,name);
         } else {
-            int format = func_0202c0c0(216);
+            char *format = func_0202c0c0(216);
             int name = func_0202b100(id);
             OS_SPrintf(buf,(const signed char *)format,name,count);
         }
-        func_ov004_021d8798(data_ov004_022915e8,(int)buf,2);
+        func_ov004_021d8798(data_ov004_022915e8,buf,2);
         func_0202ba94(id,count);
         data_021040ac.value = 0;
         func_02037208(95,-1,0,1);

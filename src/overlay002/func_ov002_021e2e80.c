@@ -20,8 +20,7 @@ extern Entry data_ov002_022ce588[];
 extern void func_ov002_021b1570(int a, int b, void *c, int n);
 extern int func_ov002_021b97d4(int a, u32 b);
 extern int func_ov002_021e2e18(int a);
-/* Original call supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_0229cd5c();
+extern void func_ov002_0229cd5c(void *dst, int size);
 void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
     int n;
     int i;
@@ -55,7 +54,7 @@ void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
         entry = &(data_ov002_022ce288.entries)[data_ov002_022ce288.count2];
         ++data_ov002_022ce288.count2;
     }
-    func_ov002_0229cd5c((int)entry, 24);
+    func_ov002_0229cd5c(entry, 24);
     entry->id = id;
     side = (packed & 0x80000000) >> 31;
     entry->side = side;

@@ -15,7 +15,7 @@ extern int func_ov002_021ca2b8(int a);
 /* Original caller supplies two arguments to the constant-return stub. */
 extern int func_ov002_021ca2c8(int, int);
 extern int func_ov002_021ca2d0(int, int);
-extern int func_ov002_021d59cc(int, int, int, int, u16);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern u16 func_ov002_0223de94(struct node *, int);
 extern int func_ov002_0223df38(struct Node *, int, int *);
 extern int func_ov002_0225764c(int, int, int);

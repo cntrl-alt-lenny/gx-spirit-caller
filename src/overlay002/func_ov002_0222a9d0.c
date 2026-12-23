@@ -6,7 +6,7 @@ struct Node { u16 id; struct F2 f2; struct F4 f4; };
 struct Slot { u32 id:13; u32 flag:1; u32 pad:8; u32 sub:8; u32 top:2; };
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
-extern int func_ov002_021d59cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0222a9d0(struct Node *self) {
     int player = self->f2.player;
     int off = (player & 1) * 0x868;

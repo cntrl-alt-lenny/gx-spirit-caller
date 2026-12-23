@@ -13,9 +13,9 @@ typedef struct {
 } State;
 extern int func_0202224c(int idx);
 extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int unused1, int unused2);
+extern void func_020216b0(void *p, int index, int value);
 /* The forwarding thunk's result is consumed here although its C definition is void. */
-extern int func_020216bc(void *p, int unused1);
+extern int func_020216bc(void *p, int index);
 extern int func_ov021_021abcac(void *o);
 extern int func_ov021_021ab9d0(void *o);
 extern unsigned int func_02006194(void);

@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef struct { int pad[14]; int frame; } State;
 extern State data_021040ac;
-int func_ov014_021b3a84(int unused, u16 *dst, const u16 *src, int count) {
+int func_ov014_021b3a84(int unused, u16 *dst, const u16 *src, int count, int unused4) {
     int phase = data_021040ac.frame & 63;
     int i;
     for (i = 0; i < count; i++) {

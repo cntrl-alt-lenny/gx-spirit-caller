@@ -11,7 +11,7 @@ extern void func_02094504(int, void *, int);
 extern void func_02001d0c(state_t *, int, int);
 extern void func_02001d68(int);
 extern void func_02001d98(state_02001d98_t *, int);
-extern void func_02004f58(int, int, int, int, int, int);
+extern void func_02004f58(int, char *, int, int, int, int);
 extern int func_ov006_021b6ad8(char *, int, int, int);
 extern char *func_ov006_021b6be0(char *, int, int);
 extern char data_ov006_0224f448[];
@@ -39,7 +39,7 @@ int func_ov006_021c4bd4(List *self) {
             char *text = func_ov006_021b6be0(data_ov006_0224f448, sel, start + i);
             func_02001d68(*(unsigned char *)text);
             func_02001d98((state_02001d98_t *)self->state, 5);
-            func_02004f58((int)self->state, (int)(text + 1), (int)(base + 0xc40), 0x16, y, 0xc);
+            func_02004f58((int)self->state, text + 1, (int)(base + 0xc40), 0x16, y, 0xc);
             func_02001d98((state_02001d98_t *)self->state, -1);
         }
     }

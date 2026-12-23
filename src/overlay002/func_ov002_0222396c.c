@@ -6,7 +6,7 @@ extern struct State data_ov002_022ce288;
 extern struct Global data_ov002_022d016c;
 extern struct Row data_ov002_022cf16c[];
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021d59cc(int a,int b,int c,int d,unsigned short e);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d7c1c(void *a,void *b,void *c);
 extern int func_ov002_021ded1c(int a,int b);
 extern void func_ov002_021e276c(int a,int b,int c,int d);

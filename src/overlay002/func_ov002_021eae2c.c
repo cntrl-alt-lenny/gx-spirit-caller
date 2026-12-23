@@ -9,7 +9,7 @@ extern char data_ov002_022ce288[];
 extern struct Entry data_ov002_022ce884[];
 extern int func_ov002_021c1ef0(struct Self *, int, int);
 extern int func_ov002_021c8470(int a, int b);
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_021eae2c(struct Self *self, int player, int idx) {
     int off = (player & 1) * 0x868;
     int o = idx * 0x14;

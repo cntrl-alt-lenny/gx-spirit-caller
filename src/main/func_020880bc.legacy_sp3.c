@@ -17,11 +17,11 @@ struct Pair { int v; int w; };
 
 extern int data_021a5144[];
 extern struct Pair data_021a5184[];
-extern int func_020b3a7c(int a, int b);
+extern int _u32_div_f(int a, int b);
 
 void func_020880bc(struct Obj *o, void *arg)
 {
-    int t = func_020b3a7c(o->f28, o->f2c);
+    int t = _u32_div_f(o->f28, o->f2c);
     int base = t * o->f38;
     int i;
     for (i = 0; i < o->f48; i++) {

@@ -15,7 +15,7 @@ extern void func_02012454(int index, unsigned char *src);
 extern void func_020124a4(int index, unsigned char *dst);
 extern int func_02008f24(int mode, int a1, char *a2);
 extern int func_02037208(int a0, int r1, int r2, int r3);
-extern char *func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_ov004_021cf070(void), func_ov004_021ced78(void);
 extern void func_ov004_021c9ef0(int);
 extern void func_ov004_021cedf8(void), func_ov004_021cf600(void), func_ov004_021cf3a8(void), func_ov004_021ca198(void), func_ov004_021ce1ec(void);

@@ -14,11 +14,11 @@ extern void func_02001bc8(unsigned short *, unsigned short, unsigned short);
 extern void func_02094504(int, void *, int);
 extern void func_02001d68(int);
 extern void func_02001d0c(void *, int, int);
-extern void func_02005088(void *, void *, void *, int, int, int);
+extern void func_02005088(void *, char *, void *, int, int, int);
 extern void func_02001a34(int);
-extern int func_0202c0c0(int);
-extern int func_ov002_022b1494(int, char *, int);
-extern int func_020054a4(int, int);
+extern char *func_0202c0c0(int id);
+extern int func_ov002_022b1494(char *, char *, int);
+extern int func_020054a4(char *, int);
 extern int func_02034784(void);
 extern char data_ov002_022cc8a8[], data_ov002_022cc8c4[];
 extern int data_020b4728[];
@@ -71,7 +71,7 @@ void func_ov002_022b1570(State *p) {
             pos = origin;
             pos.b += i;
             func_02001d0c(data_02102c90,2,2);
-            func_02005088(data_02102c90,&pos,dst+i*0x80,1,2,12);
+            func_02005088(data_02102c90,(char *)&pos,dst+i*0x80,1,2,12);
         }
     }
     func_02001a34(0x26);

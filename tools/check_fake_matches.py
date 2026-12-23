@@ -146,6 +146,9 @@ _ASM_SUFFIX_RE = re.compile(r"\b(?:__asm__|__asm|asm)\s*\(")
 _ZERO_LITERAL = r"\(*\s*(?:0[xX]0+|0[bB]0+|0+)[uUlL]*\s*\)*|false|FALSE|!\s*(?:1|true|TRUE)"
 _ZERO_BODY_RE = re.compile(r"\s*(?:" + _ZERO_LITERAL + r")\s*\Z")
 _FUNCTION_DEF_RE = re.compile(r"\b[A-Za-z_]\w*\s*\([^;{}()]*(?:\([^;{}()]*\)[^;{}()]*)*\)\s*\{")
+# `extern "C" {` (the literal is blanked before this runs) and `namespace x {`:
+# what they hold is still at file scope.
+_LINKAGE_BLOCK_RE = re.compile(r"\bextern\s*\{|\bnamespace\b(?:\s+[A-Za-z_]\w*)?\s*\{")
 _DEFINE_RE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(\([^)]*\))?[ \t]*(.*)$")
 _TYPEDEF_RE = re.compile(r"\btypedef\b([^;{}]*);")
 _IDENT_RE = re.compile(r"[A-Za-z_]\w*")
@@ -262,8 +265,32 @@ def _name_regex(names: set[str]) -> re.Pattern[str] | None:
     return re.compile(r"(?<![\w.>])(?:" + "|".join(map(re.escape, sorted(names))) + r")\b")
 
 
+def _open_linkage_blocks(code: str) -> str:
+    """Turn the braces of every `extern "C" { ... }` and namespace into `;`.
+
+    A function inside such a block is a file-scope function; with the braces
+    left in, it looked nested and no rule saw its body. Offsets are unchanged.
+    """
+    chars = list(code)
+    for match in _LINKAGE_BLOCK_RE.finditer(code):
+        depth = 0
+        for i in range(match.end() - 1, len(code)):
+            if code[i] == "{":
+                depth += 1
+            elif code[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    chars[match.end() - 1] = chars[i] = ";"
+                    break
+    return "".join(chars)
+
+
 def _function_body_spans(code: str) -> list[tuple[int, int]]:
-    """Return (open, close) offsets of every top-level function body."""
+    """Return (open, close) offsets of every file-scope function body."""
+    return _body_spans(_open_linkage_blocks(code))
+
+
+def _body_spans(code: str) -> list[tuple[int, int]]:
     spans = []
     for match in _FUNCTION_DEF_RE.finditer(code):
         start = match.end() - 1
@@ -368,7 +395,9 @@ def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[F
         if m.group(2) == "begin":
             open_at = m.end()
         elif open_at is not None:
-            region = _mask_spans(code, bodies)[open_at:m.start()]
+            # Without the bodies inside `extern "C" {}`: a data section must
+            # not become quieter than it was before those were recognised.
+            region = _mask_spans(code, _body_spans(code))[open_at:m.start()]
             for stmt in re.finditer(r"[^;{}]*=[^;]*;", region):
                 if not re.match(r"\s*(?:extern|typedef)\b", stmt.group(0)):
                     add("data-in-pragma-section", open_at + stmt.start()

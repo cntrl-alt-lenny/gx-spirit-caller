@@ -1,7 +1,7 @@
 #pragma thumb on
-
-extern void func_020945f4(int a0, int a1);
-
-void func_ov004_021dbe5c(int a0, int a1) {
-    func_020945f4(a0, (unsigned char)a1);
+#include "ov004_aoss.h"
+/* memset. */
+extern void func_020945f4(void *dst, u8 value, u32 n);
+void func_ov004_021dbe5c(void *p, int value, int n) {
+    func_020945f4(p, value, n);
 }

@@ -11,7 +11,7 @@ extern void *__memcpy(void *dst, const void *src, unsigned long n);
 extern void func_02001d0c(state_t *p, int a, int b);
 extern void func_02001d84(void *p, int b, int c);
 extern void func_02001e94(Dims02001e94 *p, u16 *dst, int val, int shift);
-extern void func_02005088(void *a0, int a1, int a2, int a3, int a4, int a5);
+extern void func_02005088(void *a0, char *a1, int a2, int a3, int a4, int a5);
 extern int func_0201d4b4(int sel);
 extern int func_0201d530(int sel);
 extern void func_0202b360(int unused, int *out);
@@ -49,7 +49,7 @@ void func_0202d558(void) {
     base = func_0201d530(data_0219ad48.fg) + 0x1e60;
     func_02094504(0, (void *)base, 0x280);
     func_02001d0c(&data_02102c90, 10, 2);
-    func_02005088(&data_02102c90, (int)func_0202b830(func_0202b890(data_0219ad48.id)), base, 2, 2, 12);
+    func_02005088(&data_02102c90, func_0202b830(func_0202b890(data_0219ad48.id)), base, 2, 2, 12);
     func_02001e94((Dims02001e94 *)&data_02102c90, (u16 *)(func_0201d4b4(data_0219ad48.fg) + 0x584), 0xf3, 1);
     base = func_0201d530(data_0219ad48.fg) + 0x1a20;
     func_02094504(0, (void *)base, 0x440);
@@ -68,8 +68,8 @@ void func_0202d558(void) {
         func_02001d0c(&data_02102c90, 0x11, 2);
         func_02001d84(&data_02102c90, 8, 0);
         data_02102c7c = 1;
-        func_02005088(&data_02102c90, (int)atkText, base, 1, 2, 12);
-        func_02005088(&data_02102c90, (int)defText, base, 0x47, 2, 12);
+        func_02005088(&data_02102c90, atkText, base, 1, 2, 12);
+        func_02005088(&data_02102c90, defText, base, 0x47, 2, 12);
         data_02102c7c = old;
         map = (u16 *)(func_0201d4b4(data_0219ad48.fg) + 0x59c);
         func_02001e94((Dims02001e94 *)&data_02102c90, map, 0xd1, 1);
@@ -85,7 +85,7 @@ void func_0202d558(void) {
         icon[0x21] = 0x310e;
         func_02001d0c(&data_02102c90, 0xf, 2);
         text = func_0202b854(kind);
-        func_02005088(&data_02102c90, (int)text, base, 2, 2, 12);
+        func_02005088(&data_02102c90, text, base, 2, 2, 12);
         map = (u16 *)(func_0201d4b4(data_0219ad48.fg) + 0x5a0);
         func_02001e94((Dims02001e94 *)&data_02102c90, map, 0xd1, 1);
     }

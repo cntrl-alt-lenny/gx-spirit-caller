@@ -58,7 +58,7 @@ extern int func_02006c0c(char *, int, int);
 extern void Task_Invoke(int);
 extern int func_0201d47c(Obj *o);
 extern int func_0201e5b8(Obj *o);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int func_02034844(void);
 extern int OS_SPrintf(char *, char *, ...);
 extern void func_02094550(void *, int, int);

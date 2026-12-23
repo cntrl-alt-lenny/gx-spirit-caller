@@ -5,9 +5,9 @@
 extern char data_02104c68[];
 extern char data_021040ac[];
 extern void func_02001d68(int);
-extern int  func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern struct { int w0; unsigned chan : 3; } data_02104f4c;
-int func_ov003_021ccdf0(int dummy, int slot) {
+char *func_ov003_021ccdf0(int dummy, int slot) {
     int v;
     if (*(int *)(data_02104c68 + slot * 4) != 0)
         return 0;

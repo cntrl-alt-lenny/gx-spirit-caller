@@ -1,8 +1,10 @@
 /* func_ov004_021d3a58: frameless-leaf struct init (default tier). */
-void func_ov004_021d3a58(int *p, int a1, int a2) {
-    p[16] = a1;
-    p[17] = a2;
-    p[12] = 35;
-    p[14] = 1;
-    p[15] = 0;
+#include "game/ov004_core.h"
+
+void func_ov004_021d3a58(Ov004State *p, int a1, int a2) {
+    p->waitState = a1;
+    p->waitTime = a2;
+    p->state = 35;
+    p->entered = 1;
+    p->step = 0;
 }

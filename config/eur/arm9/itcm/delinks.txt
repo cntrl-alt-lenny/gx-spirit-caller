@@ -1,18 +1,46 @@
     .text       start:0x01ff8000 end:0x01ff886c kind:code align:32
     .bss        start:0x01ff8880 end:0x01ff8880 kind:bss align:32
 
+src/main/itcm/func_01ff8000.c:
+    complete
+    .text start:0x01ff8000 end:0x01ff8098
+
+src/main/itcm/func_01ff8098.c:
+    complete
+    .text start:0x01ff8098 end:0x01ff8180
+
 src/main/itcm/func_01ff8400.s:
     complete
     .text start:0x01ff8400 end:0x01ff8414
+
+src/main/itcm/func_01ff8414.legacy.c:
+    complete
+    .text start:0x01ff8414 end:0x01ff8544
+
+src/main/itcm/func_01ff8544.legacy.c:
+    complete
+    .text start:0x01ff8544 end:0x01ff8624
+
+src/main/itcm/func_01ff8624.legacy.c:
+    complete
+    .text start:0x01ff8624 end:0x01ff8664
+
+src/main/itcm/func_01ff8664.legacy.c:
+    complete
+    .text start:0x01ff8664 end:0x01ff86c4
 
 src/main/itcm/func_01ff86c4.legacy.c:
     complete
     .text start:0x01ff86c4 end:0x01ff86fc
 
-src/main/itcm/func_01ff86fc.s:
+src/main/itcm/func_01ff86fc.legacy.c:
     complete
     .text start:0x01ff86fc end:0x01ff8770
 
 src/main/itcm/func_01ff8770.legacy.c:
     complete
     .text start:0x01ff8770 end:0x01ff87c0
+
+src/main/itcm/func_01ff87c0.legacy.c:
+    complete
+    .text start:0x01ff87c0 end:0x01ff886c

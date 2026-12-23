@@ -13,9 +13,9 @@
  */
 
 extern char data_020c6a9c[];
-extern int  func_0202c0c0(void *p);
+extern char *func_0202c0c0(int id);
 
-int func_0202c208(char *p) {
-    if (p == 0) return (int)data_020c6a9c;
-    return func_0202c0c0(p + 0x1f4);
+char *func_0202c208(int id) {
+    if (id == 0) return data_020c6a9c;
+    return func_0202c0c0(id + 0x1f4);
 }

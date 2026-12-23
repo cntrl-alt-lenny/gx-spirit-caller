@@ -14,8 +14,8 @@
  * value. What actually forces two independent pool words is the existing
  * C-27 alias recipe: a second extern name at the identical address
  * (data_ov001_021ca420_alias, added to symbols.txt/BSS here, mirroring
- * the pre-existing data_0219a8e4_alias / data_0219a934_alias pattern used
- * for this exact shape elsewhere) that neither the compiler nor the
+ * the data_0219adb8_alias / data_ov008_021b2dc0_alias pattern used for
+ * this exact shape elsewhere) that neither the compiler nor the
  * assembler can prove aliases the first.
  *
  * b1's dispatch ranges use a divide-by-60 (magic constant 0x88888889,

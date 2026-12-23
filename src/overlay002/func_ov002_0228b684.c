@@ -8,7 +8,7 @@ extern char data_ov002_022d016c[];
 extern int func_ov002_021bcf18(int side, int a, int b, int c);
 extern int func_ov002_0228b5f4(Obj *a, Obj *b);
 extern unsigned int func_0202b8c0(int id);
-extern unsigned short func_0202b9b0(unsigned short key);
+extern int func_0202b9b0(int id);
 extern int func_ov002_022815a4(int id, int flag);
 int func_ov002_0228b684(Obj *a, Obj *b)
 {

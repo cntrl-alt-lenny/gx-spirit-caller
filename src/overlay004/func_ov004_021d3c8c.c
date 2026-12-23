@@ -3,8 +3,8 @@ extern char data_ov004_0220b500[];
 extern char data_ov004_022915e8[];
 
 extern int func_0203309c(void *a, unsigned int b);
-extern void *func_0202c0c0(int a);
-extern void func_ov004_021d8798(void *a, void *b, int c);
+extern char *func_0202c0c0(int id);
+extern void func_ov004_021d8798(void *a, char *b, int c);
 extern void func_02008888(void);
 extern int func_02007230(void);
 extern void func_ov004_021d8cd0(void *a);

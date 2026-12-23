@@ -64,7 +64,7 @@ extern int OS_SPrintf(char *buf, const char *fmt, ...);
 extern void func_02094504(int value, void *dst, int size);
 extern void func_02094550(int *src, int *dst, u32 count);
 extern char *func_020aadf8(char *dst, const char *src);
-extern int func_ov017_021b7740(State *p, int flags, int text);
+extern int func_ov017_021b7740(State *p, int flags, char *text);
 
 #define DISP (*(volatile u32 *)0x04001000)
 
@@ -85,7 +85,7 @@ void func_ov017_021b34c4(void) {
         *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & 0x43) | 0x9a00;
         *bg1 = (*bg1 & ~3) | 2;
         *(volatile u16 *)0x04001008 &= ~3;
-        func_ov017_021b7740(&data_ov017_021b8a9c, 1, (int)func_0202c0c0(0x6d1));
+        func_ov017_021b7740(&data_ov017_021b8a9c, 1, func_0202c0c0(0x6d1));
         return;
     }
     {

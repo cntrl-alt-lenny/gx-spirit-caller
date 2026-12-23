@@ -20,8 +20,8 @@ extern int func_0202b8f0(int), func_0202b920(int), func_0202e234(int), func_0202
 /* The callback receives an id in r0; its C definition ignores that argument. */
 extern int func_0202e258(int);
 extern int func_ov002_021b3618(int, int), func_ov002_021b4270(int, int, int);
-/* Both thunks prepare their own third argument and forward to three-argument functions. */
-extern int func_ov002_021bbc58(), func_ov002_021bbd04();
+extern int func_ov002_021bbc58(int player, int attr);
+extern int func_ov002_021bbd04(int player, int attr);
 extern int func_ov002_021bbeac(int), func_ov002_021bbf50(int), func_ov002_021bcf00(int), func_ov002_021bd364(int, int), func_ov002_021c8470(int, int);
 extern int func_ov002_021bc000(int, int (*)(int)), func_ov002_021c32d4(int, int (*)(int));
 

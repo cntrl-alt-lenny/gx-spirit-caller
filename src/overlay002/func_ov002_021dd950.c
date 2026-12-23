@@ -16,7 +16,6 @@ extern unsigned int func_0202b878(int id);
 extern unsigned int func_0202b8c0(int id);
 extern int func_0202e234(int x);
 extern int func_0202e2f8(int unused0);
-/* Existing C says void, but this caller consumes its returned r0. */
 extern int func_ov002_021b30ac(int, int, int);
 extern u16 func_ov002_021b39c4(int a, int b, int c);
 extern int func_ov002_021b3ecc(int, int, int);

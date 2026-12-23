@@ -16,12 +16,12 @@ extern char *func_0202c93c(void);
 extern void func_0202c9c0(int active);
 extern void func_02001d68(int arg);
 extern void func_02001d0c(state_t *p, int a, int b);
-extern int func_0202c0c0(int id);
+extern char *func_0202c0c0(int id);
 extern char *func_0208df0c(void);
 extern char *func_0208e1cc(void);
 extern void func_02094504(int value, void *dst, unsigned int size);
-extern int func_020054a4(int a, int b);
-extern void func_02004f58(int a, int b, int c, int d, int e, int f);
+extern int func_020054a4(char *a, int b);
+extern void func_02004f58(int a, char *b, int c, int d, int e, int f);
 extern void func_02001e94(Dims02001e94 *p, unsigned short *dst, int val, int shift);
 extern int OS_SPrintf(char *dst, const char *fmt, ...);
 /* Fill32's assembly definition has a void placeholder; its actual ABI takes three arguments. */
@@ -34,7 +34,7 @@ void func_ov004_021d0168(int value) {
     if (active != *(int *)func_0202c93c()) {
         func_0202c9c0(active);
         if (active == 0) {
-            int text;
+            char *text;
             char *vram;
             int width;
             func_02001d68(data_02104f4c.mode);

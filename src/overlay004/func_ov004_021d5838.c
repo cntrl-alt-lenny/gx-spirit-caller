@@ -8,7 +8,7 @@ extern void func_02033554(Obj02033554 *obj);
 extern int func_02034114(int p, int b);
 extern int func_02034160(unsigned int x);
 extern void func_ov004_021ce1bc(int idx);
-extern void func_ov004_021d3b74(void *rec, int arg1, int arg2, int arg3, int arg5);
+extern void func_ov004_021d3b74(void *rec, int arg1, int arg2, int arg3, char *arg5);
 extern void func_ov004_021d8cd0(void *rec);
 extern int data_ov004_0220b500[];
 extern int data_ov004_022915e8[];

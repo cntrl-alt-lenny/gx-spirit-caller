@@ -1,0 +1,92 @@
+typedef unsigned int u32;
+typedef unsigned long long u64;
+typedef struct { char pad[0x64]; u32 flag; } ctx_020919d8_t;
+typedef void (*Callback)(void *);
+typedef struct {
+    int mode;
+    void *(*alloc)(u32);
+    Callback free;
+    void (*notify)(void);
+    int (*check)(void);
+    u64 seed;
+    unsigned char *buffer;
+    unsigned int size;
+    unsigned int limit;
+    int c, d;
+} Config;
+typedef struct { u64 seed, multiplier, increment; } Random;
+extern Random data_0219ef3c;
+extern void *(*data_0219eee0)(u32);
+extern Callback data_0219ef0c;
+extern void (*data_0219eee4)(void);
+extern int (*data_0219ef14)(void);
+extern int data_0219eedc, data_0219ef00, data_0219eef0;
+extern unsigned char *data_0219ef24;
+/* Ring-buffer size, read offset and write offset: shared between threads and
+ * declared as in func_02073ac0, which re-reads them. */
+extern volatile unsigned int data_0219ef28, data_0219eefc, data_0219eef4;
+extern unsigned short data_0219eec8, data_0219eed4;
+extern unsigned char data_0219ef2c[], data_0219eec4;
+typedef struct T T;
+extern T data_0219f178, data_0219f0b8;
+extern int data_021a0700[], data_0219ff00[];
+extern int data_02101ea0;
+/* The original supplies an unused address to this empty, unprototyped callee. */
+extern void func_02000b60();
+extern u64 func_020930b0(void);
+/* Empty fallback shared by the callback slots, defined without a prototype. */
+extern void func_02074458();
+extern int func_02074450(void);
+extern void func_02093a20(unsigned char *);
+extern void func_0207113c(void);
+extern void func_0206fe0c(void);
+extern void func_02091d24(T *, int, int, int *, int, int);
+extern void func_020919d8(ctx_020919d8_t *);
+
+static inline void initRandom(Random *r, u64 seed) {
+    r->seed = seed;
+    r->multiplier = 0x5d588b656c078965ULL;
+    r->increment = 0x269ec3;
+}
+
+static inline u32 randomBelow(Random *r, u32 max) {
+    r->seed = r->multiplier * r->seed + r->increment;
+    return (u32)(((r->seed >> 32) * max) >> 32);
+}
+
+void func_02074194(Config *p) {
+    func_02000b60((void *)0x02000bec);
+    if (p->seed) {
+        initRandom(&data_0219ef3c, p->seed);
+    } else {
+        initRandom(&data_0219ef3c, func_020930b0());
+    }
+    if (p->alloc && p->free) {
+        data_0219eee0 = p->alloc;
+        data_0219ef0c = p->free;
+    } else {
+        data_0219eee0 = (void *(*)(u32))func_02074458;
+        data_0219ef0c = func_02074458;
+    }
+    data_0219eedc = p->mode;
+    if (p->limit) data_0219eec8 = p->limit;
+    else data_0219eec8 = 0x5b4;
+    data_0219ef00 = p->c;
+    data_0219eef0 = p->d;
+    if (p->notify) data_0219eee4 = p->notify;
+    else data_0219eee4 = func_02074458;
+    if (p->check) data_0219ef14 = p->check;
+    else data_0219ef14 = func_02074450;
+    data_0219ef24 = p->buffer;
+    data_0219ef28 = p->size;
+    data_0219eefc = 0;
+    data_0219eef4 = 0;
+    data_0219ef3c.seed = data_0219ef3c.multiplier * data_0219ef3c.seed + data_0219ef3c.increment;
+    data_0219eed4 = (u32)(((data_0219ef3c.seed >> 32) * 0xf88) >> 32) + 0x400;
+    func_02093a20(data_0219ef2c);
+    data_0219eec4 = 0;
+    func_02091d24(&data_0219f178, (int)func_0207113c, 0, data_021a0700, 0x800, data_02101ea0);
+    func_02091d24(&data_0219f0b8, (int)func_0206fe0c, 0, data_0219ff00, 0x800, data_02101ea0);
+    func_020919d8((ctx_020919d8_t *)&data_0219f178);
+    func_020919d8((ctx_020919d8_t *)&data_0219f0b8);
+}

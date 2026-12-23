@@ -1,6 +1,6 @@
 typedef unsigned short u16;
 typedef struct { char pad[0xa0]; u16 id, count; char pad2[0xc]; u16 result; } Output;
-typedef struct { char pad[0xd44]; int result; char pad2[0x4c]; void *player; int pad3; int state; } State;
+typedef struct { char pad[0xd44]; int result; char pad2[0x4c]; int player; int pad3; int state; } State;
 typedef struct { char pad[0x1db0]; u16 rolls[1]; } Rolls;
 extern Output data_ov002_022d0e6c;
 extern State data_ov002_022d016c;
@@ -14,9 +14,9 @@ extern int func_ov002_021b9144(int a,int b);
 extern int func_ov002_021b9ecc(int a,int b);
 extern void func_ov002_021d479c(u16 a,u16 b,u16 c,u16 d);
 extern void func_ov002_021df6d4(int a,int b);
-extern void func_ov002_021e276c(void *self,int a,int b,int c);
+extern void func_ov002_021e276c(int player,int a,int b,int c);
 int func_ov002_0226a730(void) {
-    int player = (int)data_ov002_022d016c.player;
+    int player = data_ov002_022d016c.player;
     int count = data_ov002_022d0e6c.count + 1;
     int id = data_ov002_022d0e6c.id;
     int i;
@@ -50,7 +50,7 @@ int func_ov002_0226a730(void) {
     case 2:
         if(!data_ov002_022d016c.result) return 1;
         func_ov002_021df6d4(player,0x16a5);
-        func_ov002_021e276c((void *)player,0x16a5,2,0);
+        func_ov002_021e276c(player,0x16a5,2,0);
         data_ov002_022d016c.state=0;
         return 0;
     }

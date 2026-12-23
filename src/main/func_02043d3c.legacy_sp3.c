@@ -3,7 +3,7 @@ typedef unsigned long long u64;
 extern int func_02096358(int a, int b, int c);
 extern void func_020928cc(void *, u32);
 extern u64 func_020930b0(void);
-extern u64 func_020b3808(u64, u64);
+extern u64 _ll_udiv(u64, u64);
 /* BIOS thunk's C definition omits the r0 delay argument used by callers. */
 extern void WaitByLoop();
 extern unsigned short data_0219da70;
@@ -70,7 +70,7 @@ int func_02043d3c(u32 state, u32 a, u32 b, u32 c) {
                     else return 0;
                 } else {
                     if (!(data_0219daa0[0] & 1)) return 1;
-                    if ((data_0219daa0[0] & 0x20) || func_020b3808((func_020930b0() - start) << 6, 0x82ea) > 4000) state = 6;
+                    if ((data_0219daa0[0] & 0x20) || _ll_udiv((func_020930b0() - start) << 6, 0x82ea) > 4000) state = 6;
                     else WaitByLoop(0x4000);
                 }
                 break;

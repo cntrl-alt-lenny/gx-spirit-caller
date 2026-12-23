@@ -49,6 +49,32 @@ ARM_DUMP = """
  21ae408:\te8bd8010 \tpop\t{r4, pc}
 """
 
+LABEL_DUMP = """
+SYMBOL TABLE:
+00000000 g     F .text\t0000000c func_whole
+00000008 g       .text\t00000000 func_tail
+0000000c g     F .text\t00000004 func_next
+
+00000000 <func_whole>:
+   0:\te92d4010 \tpush\t{r4, lr}
+   4:\teafffffd \tb\t0 <func_whole>
+00000008 <func_tail>:
+   8:\te8bd8010 \tpop\t{r4, pc}
+0000000c <func_next>:
+   c:\te12fff1e \tbx\tlr
+"""
+
+
+class TestNamedLabelInsideFunction(unittest.TestCase):
+    def test_a_label_inside_the_functions_size_does_not_end_it(self):
+        words = [w for w, _ in fastmatch._parse_words(LABEL_DUMP, "func_whole")]
+        self.assertEqual(words, ["e92d4010", "eafffffd", "e8bd8010"])
+
+    def test_without_a_size_the_next_name_still_ends_the_function(self):
+        text = LABEL_DUMP.replace("0000000c func_whole", "00000000 func_whole")
+        words = [w for w, _ in fastmatch._parse_words(text, "func_whole")]
+        self.assertEqual(words, ["e92d4010", "eafffffd"])
+
 
 class TestThumbWordParsing(unittest.TestCase):
     def test_thumb_instructions_are_parsed_not_dropped(self):

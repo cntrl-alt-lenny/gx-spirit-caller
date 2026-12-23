@@ -4,7 +4,7 @@ extern char data_0219f0b8[];
 extern char data_0219f178[];
 extern int data_0219ef20;
 extern int data_0219ef24;
-extern int data_0219ef28;
+extern volatile unsigned int data_0219ef28;
 extern void func_02074134(void);
 extern void func_02091af4(void *p);
 extern void func_02091b5c(void *p);

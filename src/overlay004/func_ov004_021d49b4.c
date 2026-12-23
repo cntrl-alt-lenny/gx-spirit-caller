@@ -3,8 +3,8 @@ extern char data_ov004_0220e500[];
 extern void *func_0203268c(void);
 struct func_02033488_struct;
 extern int func_02033488(struct func_02033488_struct *p);
-extern int func_ov004_021c9d60(int a, int b);
-extern int func_ov004_021d8798(void *p, int value, int flags);
+extern char *func_ov004_021c9d60(int a, int b);
+extern int func_ov004_021d8798(void *p, char *value, int flags);
 static inline unsigned int take_flag(void *rec) {
     char *p = rec;
     int result;

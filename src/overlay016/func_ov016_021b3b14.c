@@ -8,24 +8,24 @@ typedef struct { int f0,f4; } Out;
 typedef struct { char pad[0x1c]; void *value; int unused,arg; } Object;
 extern void func_02001bc8(u16 *,u16,u16);
 extern void func_02001d0c(state_t *,int,int);
-extern void func_02004f58(void *,int,int,int,int,int);
-extern void func_02005088(void *,int,int,int,int,int);
-extern int func_020054a4(int,int);
+extern void func_02004f58(void *,char *,int,int,int,int);
+extern void func_02005088(void *,char *,int,int,int,int);
+extern int func_020054a4(char *,int);
 extern void *func_02006c0c(void *,int,int);
 extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Obj *);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(int *,int *,int *,int,int,int,Req *,int,int,Out *);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern u64 func_02052ecc(Object *);
 extern int func_0208df0c(void);
 extern int func_0208df60(void);
 extern int func_0208e1cc(void);
 extern void func_02094504(int,int,int);
 extern void func_02094550(int *,int *,u32);
-extern u64 func_020b3808(u64,u64);
-extern u64 func_020b3814(u64,u64);
+extern u64 _ll_udiv(u64,u64);
+extern u64 _ull_mod(u64,u64);
 extern state_t data_02102c90[];
 struct Mode { u32 pad; u32 mode:3; u32 other:29; };
 extern struct Mode data_02104f4c;
@@ -37,7 +37,8 @@ int func_ov016_021b3b14(char *p) {
  u16 palette[16];
  Req req;
  u16 *dst;
- int str,base,width;
+ int base,width;
+ char *str;
  u16 tile;
  int i,j;
  int row,col;
@@ -84,8 +85,8 @@ int func_ov016_021b3b14(char *p) {
  value=func_02052ecc(&data_02105b70);
  if(value) {
  int lo,hi;
- for(lo=0;lo<8;lo++) { *(u32 *)(p+4)|=(u32)func_020b3814(value,10)<<(lo*4); value=func_020b3808(value,10); }
- for(hi=0;hi<4;hi++) { *(u32 *)(p+8)|=(u32)func_020b3814(value,10)<<(hi*4); value=func_020b3808(value,10); }
+ for(lo=0;lo<8;lo++) { *(u32 *)(p+4)|=(u32)_ull_mod(value,10)<<(lo*4); value=_ll_udiv(value,10); }
+ for(hi=0;hi<4;hi++) { *(u32 *)(p+8)|=(u32)_ull_mod(value,10)<<(hi*4); value=_ll_udiv(value,10); }
  *(u32 *)(p+8)|=0xffff0000;
  } else { *(u32 *)(p+4)=-1; *(u32 *)(p+8)=-1; }
  *(u32 *)(p+12)=-1; *(u32 *)(p+16)=-1;

@@ -9,7 +9,7 @@ extern void func_0204c40c(int);
 extern int func_0204cb54(int entry);
 extern int func_0204cc20(int a0);
 extern long long func_020930b0(void);
-extern unsigned long long func_020b3808(unsigned long long, unsigned long long);
+extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
 #define F(t,o) (*(t *)((char *)func_020498f0() + (o)))
 typedef struct { char pad[0x2d0]; unsigned char slots[32]; } Slots;
 int func_0204b8d0(void) {
@@ -17,7 +17,7 @@ int func_0204b8d0(void) {
     int i;
     if (F(int,0x1a0) == 9 || F(int,0x1a0) == 16 || F(int,0x1a0) == 17) {
         unsigned long long now = func_020930b0();
-        elapsed = func_020b3808((now - F(unsigned long long,0x1e0)) << 6, 0x82ea);
+        elapsed = _ll_udiv((now - F(unsigned long long,0x1e0)) << 6, 0x82ea);
     } else return 1;
     switch (F(int,0x1a0)) {
     case 9:

@@ -1,6 +1,6 @@
 extern int func_02037208(int a0, int r1, int r2, int r3);
-extern void *func_0202c0c0(int id);
-extern void func_ov016_021b5544(void *a, int b, void *c);
+extern char *func_0202c0c0(int id);
+extern void func_ov016_021b5544(void *a, int b, char *c);
 extern struct StateA { char pad[152]; unsigned short flags; } data_ov016_021bab44;
 extern char data_ov016_021bac38[];
 extern struct StateB { char pad[476]; int position, x, unused, y, unused2, active; } data_ov016_021bb2c4;

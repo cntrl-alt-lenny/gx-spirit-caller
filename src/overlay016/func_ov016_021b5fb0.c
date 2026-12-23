@@ -6,7 +6,7 @@ extern char data_02102c90[];
 extern void func_02094504(int val, void *dst, int n);
 extern void OS_SPrintf(void *a, void *b, int c);
 extern void func_02001d0c(void *a, int b, int c);
-extern void func_02004f58(void *a, void *b, void *c, int d, int e, int f);
+extern void func_02004f58(void *a, char *b, void *c, int d, int e, int f);
 extern void func_02094550(void *a, void *b, int n);
 void func_ov016_021b5fb0(int arg0, int arg1) {
     char local[8];

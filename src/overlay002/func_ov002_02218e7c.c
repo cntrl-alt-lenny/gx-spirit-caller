@@ -8,13 +8,13 @@ extern int func_ov002_021df818(Card *card, int side, int amount);
 extern int func_ov002_021e05fc(int side, int amount);
 extern int func_ov002_021b9000(int player, int idx);
 extern int func_ov002_021eace4(void *self, int player, int idx);
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 struct Id { unsigned int id:13; unsigned int rest:19; };
 int func_ov002_02218e7c(struct Ov002Self *self) {
  int i, player, j, count;
  struct Id *id;
  char *base;
- count = func_ov002_02257878((int)self, (int)func_ov002_021eace4);
+ count = func_ov002_02257878(self, func_ov002_021eace4);
  for (i=0; i<2; i++) {
   player = *(int *)(data_ov002_022d016c+0xcec) ^ i;
   base = data_ov002_022cf16c + (player & 1)*0x868;

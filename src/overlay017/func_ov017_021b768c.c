@@ -8,16 +8,16 @@ typedef struct {
 } state_t;
 extern state_t data_02102c90;
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02005088(int a0, int a1, int a2, int a3, int a4, int a5);
-extern int func_020054a4(int text, int size);
-extern int func_0202c0c0(int index);
+extern void func_02005088(int a0, char *a1, int a2, int a3, int a4, int a5);
+extern int func_020054a4(char *text, int size);
+extern char *func_0202c0c0(int id);
 extern char *func_0208df0c(void);
 extern void func_02094504(int value, void *dest, int size);
 
 void func_ov017_021b768c(char *self) {
     int x;
     int width;
-    int text;
+    char *text;
     func_02094504(0, func_0208df0c() + 0xdc0, 0x500);
     x = 0;
     func_02001d0c(&data_02102c90, 0x14, 2);

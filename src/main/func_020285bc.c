@@ -1,43 +1,34 @@
-/* func_020285bc -- C-34 re-audit (cm-parked-reaudit-2 batch B). Same
- * init-or-grow shape as func_02026fd8 (E-08, shipped) for the
- * data_0219a92c pool (stride 0x19c instead of 0xe0), plus an extra tail
- * block: if func_020211a4(0) is set, twiddle two NDS sound-control
- * registers 0x1000 apart (mask-and-set bits 0x10/0x200000) and kick off
- * a handful of audio-init calls. Orig has two distinct pool slots for
- * data_0219a92c, split the same way E-08's already-proven recipe splits
- * data_0219a924: the ORIGINAL symbol handles the Fill32 destination
- * address plus the later count-READ/base-WRITE, and the registered
- * ALIAS (data_0219a92c_alias, newly added to symbols.txt/BSS this
- * session, same split-BSS-entry pattern as the existing
- * data_0219a924_alias / data_0219a934_alias) handles the count-WRITE and
- * base-READ (docs/research/codegen-walls.md C-34).
+/* func_020285bc..func_02028790: pool manager over data_0219a92c.
+ *
+ * These functions share a file because the pool header is defined here, with
+ * an initialiser. mwcc 2.0 then reads its fields through the section (.bss+0)
+ * and forms its address through the symbol, so each function holds two pool
+ * words for one address. An extern or tentative declaration merges them.
  */
-
-typedef struct {
-    void *base;    /* +0x0 */
-    int   count;   /* +0x4 */
-} pool_0219a92c_t;
-
-extern pool_0219a92c_t data_0219a92c;
-extern pool_0219a92c_t data_0219a92c_alias;   /* SAME address -- see symbols.txt */
-extern void Fill32(int value, void *dest, int size);
+typedef struct { int active; char rest[0x198]; } Entry;
+typedef struct { Entry *entries; int count; } Pool;
+extern void Fill32(int value, void *dest, unsigned int size);
 extern void *Task_PostLocked(int size, int align, int flags);
-extern int func_020211a4(int arg0);
+extern void Task_InvokeLocked(void *p);
+extern int func_02028804(Entry *o);extern int func_020211a4(int arg0);
 extern void func_0201d5c0(int a, int b);
 extern void func_0201e7e0(void);
 extern void func_02005bfc(int a);
+extern void func_02005c60(int a);
+extern void func_02005ca0(int a);
+extern void func_02005e20(int a);
 
-int func_020285bc(int arg0)
+Pool data_0219a92c = {0};
+
+int func_020285bc(int count)
 {
-    pool_0219a92c_t *a = &data_0219a92c;
-
-    Fill32(0, a, 8);
-    data_0219a92c_alias.count = arg0;
-    if (data_0219a92c_alias.base == 0) {
-        int size = a->count * 0x19c;
-        void *h = Task_PostLocked(size, 4, 0);
-        a->base = h;
-        Fill32(0, h, size);
+    Pool *pool = &data_0219a92c;
+    Fill32(0, pool, sizeof(Pool));
+    pool->count = count;
+    if (pool->entries == 0) {
+        int size = pool->count * sizeof(Entry);
+        pool->entries = Task_PostLocked(size, 4, 0);
+        Fill32(0, pool->entries, size);
     }
     if (func_020211a4(0) != 0) {
         unsigned int *reg0 = (unsigned int *)0x4000000;
@@ -52,4 +43,52 @@ int func_020285bc(int arg0)
         func_02005bfc(2);
     }
     return 1;
+}
+
+int func_020286a0(void)
+{
+    Pool *pool = &data_0219a92c;
+    int i;
+    for (i = 0; i < pool->count; i++) {
+        if (pool->entries[i].active != 0) func_02028804(&pool->entries[i]);
+    }
+    if (pool->entries != 0) {
+        Task_InvokeLocked(pool->entries);
+        pool->entries = 0;
+    }
+    if (func_020211a4(0) != 0) {
+        func_02005ca0(1);
+        func_02005ca0(2);
+        func_02005e20(1);
+        func_02005e20(2);
+        func_02005c60(1);
+        func_02005c60(2);
+    }
+    return 1;
+}
+
+int func_02028754(void)
+{
+    if (func_020211a4(0)) {
+        func_02005e20(1);
+        func_02005e20(2);
+        func_02005ca0(1);
+        func_02005ca0(2);
+    }
+    return 1;
+}
+
+Entry *func_02028790(int value)
+{
+    Pool *pool = &data_0219a92c;
+    Entry *slot;
+    int i;
+    for (i = 0; i < pool->count; i++) {
+        if (pool->entries[i].active == 0) break;
+    }
+    if (i >= pool->count) return 0;
+    slot = &pool->entries[i];
+    Fill32(0, slot, sizeof(Entry));
+    slot->active = value;
+    return slot;
 }

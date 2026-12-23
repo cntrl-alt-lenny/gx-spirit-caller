@@ -9,6 +9,6 @@
  * data-ref remap via parallel-reloc map.
  */
 
-void func_ov015_021b316c() {
+void func_ov015_021b316c(void *cursor) {
     return;
 }

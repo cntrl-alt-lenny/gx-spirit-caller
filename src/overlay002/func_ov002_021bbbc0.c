@@ -1,7 +1,6 @@
 struct Ov002Slot { unsigned int id : 13; };
 extern char data_ov002_022cf16c[];
-/* The original call supplies only r0 and r1 to the four-parameter thunk. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 int func_ov002_021bbbc0(int a0, int a1, int a2) {
     int i;
     int count;

@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 typedef int (*Predicate)(int,int,int);
-struct Card { u32 raw; };
+struct Card { u32 id:13; u32 rest:19; };
 struct Player { char pad[12]; u32 count; char pad2[272]; struct Card cards[466]; };
 extern struct Player data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
@@ -11,10 +11,10 @@ extern int func_ov002_0229049c(Predicate fn);
 extern void func_ov002_02259774(int,int,int,int);
 extern void func_ov002_02259834(void);
 extern int func_ov002_0227c678(int,int,int);
-extern unsigned short func_0202b9b0(unsigned short);
+extern int func_0202b9b0(int id);
 extern int func_ov002_022815a4(int,int);
 /* The unsigned division helper returns the remainder in the high word. */
-extern unsigned long long func_020b3a7c(u32, u32);
+extern unsigned long long _u32_div_f(u32, u32);
 extern u32 func_ov002_021b00d0(u32);
 extern int func_ov002_0228c864(int,u32,int (*)(int,int));
 extern int func_ov002_0228c924(int,Predicate,int (*)(int,int));
@@ -30,8 +30,7 @@ extern int func_ov002_0228dd28(int,int);
 extern void func_ov002_0228de34(void *);
 extern int func_ov002_0228deac(int,int);
 extern int func_ov002_0228deec(int,int);
-/* This caller supplies only two arguments to the four-argument thunk. */
-extern int func_ov002_021bb90c();
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_ov002_021c3ae4(int,int);
 extern int func_ov002_021c3b60(int,int);
 void func_ov002_02290500(int player,int kind,int (*callback)()) {
@@ -104,7 +103,6 @@ void func_ov002_02290500(int player,int kind,int (*callback)()) {
   break;
  case 0x198d:
   {
-   unsigned short key, bits;
    struct Card *card;
    struct Player *state;
    u32 offset=(player&1)*0x868;
@@ -113,10 +111,8 @@ void func_ov002_02290500(int player,int kind,int (*callback)()) {
     state=&data_ov002_022cf16c[player&1];
     card=state->cards;
     do {
-     bits=card->raw << 3;
-     key=bits >> 3;
-     id=key;
-     if(func_ov002_0227c678(player,1,id & 0xffff)==0 && (int)func_0202b9b0(key)>=3 && func_ov002_022815a4(id,0)==0) {
+     id=card->id;
+     if(func_ov002_0227c678(player,1,id & 0xffff)==0 && func_0202b9b0(id)>=3 && func_ov002_022815a4(id,0)==0) {
       func_ov002_02259774(player,11,i,11); return;
      }
      i++; card++;
@@ -144,7 +140,7 @@ void func_ov002_02290500(int player,int kind,int (*callback)()) {
    state=&data_ov002_022cf16c[side&1];
    u32 index=func_ov002_021b00d0(state->count);
    for(i=0;i<state->count;i++) {
-    index=func_020b3a7c(index+1,((struct Player *)state)->count) >> 32;
+    index=_u32_div_f(index+1,((struct Player *)state)->count) >> 32;
     if(callback(side,11,index)) { func_ov002_02259774(side,11,index,11); return; }
    }
   }

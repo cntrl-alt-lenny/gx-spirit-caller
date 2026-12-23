@@ -14,8 +14,8 @@ extern void func_020a71e4(int, int, int);
 extern u32 func_020ac46c(int, int, ReadProc, void *, int *, int *, int *);
 extern u64 func_020ac854(int, int, ReadProc, void *, int *, int *, int *);
 extern double func_020ab130(int, ReadProc, void *, int *, int *);
-extern float func_020b1c7c(double);
-extern double func_020b30e4(float);
+extern float _d2f(double);
+extern double _f2d(float);
 static inline int SPACE(int c) {
     if (c < 0 || c >= 128) return 0;
     return data_020c3754[c] & 0x100;
@@ -176,18 +176,18 @@ scan_unsigned:
                 ++conversions;
                 break;
             case 'a': case 'A': case 'e': case 'E': case 'f': case 'F': case 'g': case 'G':
-                if (failed) real = func_020b30e4(data_02102838);
+                if (failed) real = _f2d(data_02102838);
                 else {
                     real = func_020ab130(f.width, read, context, &count, &overflow);
                     if (!count) {
                         if (!secure) goto done;
                         failed = 1;
-                        real = func_020b30e4(data_02102838);
+                        real = _f2d(data_02102838);
                     } else chars += count;
                 }
                 if (dest) {
                     switch (f.length) {
-                    case 0: *(float *)dest = func_020b1c7c(real); break;
+                    case 0: *(float *)dest = _d2f(real); break;
                     case 8: *(double *)dest = real; break;
                     case 9: *(double *)dest = real; break;
                     }

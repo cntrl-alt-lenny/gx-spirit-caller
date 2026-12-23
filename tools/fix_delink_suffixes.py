@@ -2,7 +2,7 @@
 """Check and repair routing suffixes in ``delinks.txt`` TU headers.
 
 Routing tiers are encoded in source filenames (``.legacy.c``,
-``.legacy_sp3.c``, and ``.thumb.c``). A stale plain ``.c`` header can leave a
+``.legacy_sp3.c``, ``.sp1p2.c`` and ``.thumb.c``). A stale plain ``.c`` header can leave a
 build green while making the invariant checker unable to find the TU source.
 This preflight reports only an unambiguous routed replacement; ``--fix``
 rewrites those headers in place.

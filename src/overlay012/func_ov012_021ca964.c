@@ -9,7 +9,7 @@ typedef struct { unsigned pad:9, mode:2, bit11:1; } SysFlags;
 typedef struct { unsigned pad:16,mode:2,num:8,flag:1; } Flags;
 extern char *GetSystemWork(void);
 extern void func_020018d4(int);
-extern void func_02005800(int);
+extern void func_02005800(void (*callback)(void));
 extern int func_0200a3b8(void),func_0200a40c(void);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(int *,int *,int *,int,int,int,Req *,int,int,Out *);
@@ -87,7 +87,7 @@ int func_ov012_021ca964(void) {
  if(func_0200a40c()==0) {func_ov000_021ac538(entry,0);func_ov000_021ac560(entry,0);}
  else if(((Flags *)(p+0x16c))->flag==0) func_ov000_021ac508((int *)entry,a,0);
  }
- func_02005800((int)func_ov012_021c9d8c);func_ov012_021c9e1c();func_0208c940();
+ func_02005800(func_ov012_021c9d8c);func_ov012_021c9e1c();func_0208c940();
  *(volatile unsigned *)0x04001000 |= 0x10000;
  func_ov000_021b282c(1);
  if(((SysFlags *)(GetSystemWork()+0x900))->mode!=0) ((SysFlags *)(GetSystemWork()+0x900))->mode=0;

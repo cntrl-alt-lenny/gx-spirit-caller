@@ -11,7 +11,7 @@ extern int OS_SPrintf(signed char *, const signed char *, ...);
 extern void func_02094504(int, void *, int);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(int *, int *, int *, int, int, int, Req *, int, int, Out *);
-extern void func_02005800(int);
+extern void func_02005800(void (*callback)(void));
 extern void func_ov014_021b3b9c(void);
 int func_ov014_021b3c20(State *s) {
  signed char bufs[4][0x40];
@@ -50,7 +50,7 @@ int func_ov014_021b3c20(State *s) {
  for(i=0;i<4;i++) table[i]=bufs[i];
  func_0201e7e0();
  func_0201ef90(&s->m,&s->n,&s->o,0x12000,0x600,1,(Req *)table,1,0x200,&s->p);
- func_02005800((int)func_ov014_021b3b9c);
+ func_02005800(func_ov014_021b3b9c);
  return 1;
 }
 

@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_020ff908
+        .extern data_020ff90c
         .extern data_020ff914
         .extern data_0219daec
         .extern func_02049270
@@ -104,6 +104,6 @@ func_02046094:
     bl func_02050140
     add sp, sp, #0xc
     ldmia sp!, {r4, r5, r6, r7, pc}
-_LIT0: .word data_020ff908+0x4
+_LIT0: .word data_020ff90c
 _LIT1: .word data_020ff914
 _LIT2: .word data_0219daec

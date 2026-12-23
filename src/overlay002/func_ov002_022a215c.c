@@ -16,9 +16,8 @@ extern struct { char pad[0xd44]; int value; } data_ov002_022d016c;
 extern void Task_InvokeLocked(void *p);
 extern unsigned int func_0200617c(void);
 extern unsigned int func_02006194(void);
-extern long long func_020b3870(int numerator,int denominator);
 extern int func_ov002_021afaf0(void);
-extern void *func_ov002_021afbc4(void);
+extern int func_ov002_021afbc4(void);
 extern void func_ov002_021aff4c(int index,int value);
 extern void func_ov002_021aff90(int arg0);
 extern void *func_ov002_022477d8(void);
@@ -87,9 +86,9 @@ void func_ov002_022a215c(Menu *s) {
   for(i=0;i<s->options;i++) if(ready(&s->buttons[i])) {
    if(waiting(&s->buttons[i])) return;
    switch(i) {
-   case 0: s->index=(int)(func_020b3870(s->index+s->count-1,s->count)>>32); func_ov002_022a10fc((Self *)s,s->index); break;
+   case 0: s->index=(s->index+s->count-1) % s->count; func_ov002_022a10fc((Self *)s,s->index); break;
    case 1: func_ov002_022a28a0((struct S022abf88 *)s); break;
-   case 2: s->index=(int)(func_020b3870(s->index+1,s->count)>>32); func_ov002_022a10fc((Self *)s,s->index); break;
+   case 2: s->index=(s->index+1) % s->count; func_ov002_022a10fc((Self *)s,s->index); break;
    } return;
   } break;
  case 10:
@@ -121,7 +120,7 @@ void func_ov002_022a215c(Menu *s) {
     if(s->total==func_ov002_021afaf0()) { s->selection=0; s->changed=1; }
     else {
      next=s->index+1;
-     if(next<(int)func_ov002_021afbc4() && !func_ov002_022ac028((state_ov002_022ac028_t *)s,next)) s->index++;
+     if(next<func_ov002_021afbc4() && !func_ov002_022ac028((state_ov002_022ac028_t *)s,next)) s->index++;
     }
    }
    func_ov002_022a10fc((Self *)s,s->index); break;

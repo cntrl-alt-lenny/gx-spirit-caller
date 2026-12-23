@@ -6,7 +6,7 @@ typedef struct {
     struct { unsigned int:17; unsigned int mid4:4; unsigned int:11; };
 } state_t;
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02005088(int a0, int a1, int a2, int a3, int a4, int a5);
+extern void func_02005088(int a0, char *a1, int a2, int a3, int a4, int a5);
 extern char *func_0202c44c(int idx);
 extern char *func_0208df0c(void);
 extern int *func_0208e1cc(void);
@@ -23,7 +23,7 @@ void func_ov008_021b1998(void) {
     base = func_0208df0c();
     func_02094504(0, base + 0x220, 0x1800);
     func_02001d0c((state_t *)data_02102c90, 0x40, 3);
-    func_02005088((int)data_02102c90, (int)func_0202c44c(data_ov008_021b270c[4]), (int)(base + 0x220), 5, 6, 12);
+    func_02005088((int)data_02102c90, func_0202c44c(data_ov008_021b270c[4]), (int)(base + 0x220), 5, 6, 12);
     n = 0;
     data_ov008_021b270c[6] = (data_02102c90[2] + 6) & ~7;
     if (data_ov008_021b270c[6] <= data_ov008_021b270c[7])

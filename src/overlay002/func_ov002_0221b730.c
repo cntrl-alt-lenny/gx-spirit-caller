@@ -22,7 +22,7 @@ typedef struct {
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int data_ov002_022d016c[];
-extern int func_ov002_021d59cc(int side, int idx, u16 f0, u16 flags, int zero);
+extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_0221b730(Obj *self) {
     int side = self->side;
@@ -36,7 +36,7 @@ int func_ov002_0221b730(Obj *self) {
     }
     if (*(u16 *)(data_ov002_022cf1a4 + off + idx) != 0) {
         func_ov002_021d59cc(side, self->idx, self->f0,
-                            (((unsigned char)((data_ov002_022d016c[0xcec / 4] == side) + 1) << 4) | 2), 0);
+                            (u16)(((unsigned char)((data_ov002_022d016c[0xcec / 4] == side) + 1) << 4) | 2), 0);
     }
     return 0;
 }

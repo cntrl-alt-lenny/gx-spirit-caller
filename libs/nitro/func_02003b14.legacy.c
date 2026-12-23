@@ -8,6 +8,7 @@
  * to pokediamond's NitroSDK build flags). Brief 070 D1 callee remap.
  */
 
-void func_02003b14() {
+/* Called as the glyph drawing function when a text is only measured. */
+void func_02003b14(int *state, int a1, int a2, int a3, int a4, int a5) {
     return;
 }

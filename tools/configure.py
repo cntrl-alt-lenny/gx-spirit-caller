@@ -94,6 +94,14 @@ LEGACY_C_SUFFIX = ".legacy.c"  # filename routing convention
 # (`func_020467f4`) byte-matches under sp3.
 LEGACY_SP3_MWCC_VERSION = "1.2/sp3"
 LEGACY_SP3_C_SUFFIX = ".legacy_sp3.c"  # filename routing convention
+# Patch-level tier — mwcc 2.0/sp1p2, an earlier patch of the default
+# 2.0/sp1p5. The two agree on every matched default-tier unit but one
+# (func_ov002_02254d94, which needs sp1p5), and differ where sp1p5
+# emits an extra or reordered instruction the original does not have.
+# The project default stays sp1p5; see docs/compiler-quirks.md,
+# "One word too long on 2.0/sp1p5".
+SP1P2_MWCC_VERSION = "2.0/sp1p2"
+SP1P2_C_SUFFIX = ".sp1p2.c"  # filename routing convention
 # Thumb routing tier — the overlay's `021dbxxx`-`021ddxxx` Thumb
 # utility cohort. The original ROM compiled this Thumb code with the
 # legacy mwcc 1.2 (NOT the default 2.0/sp1p5): a call-having Thumb TU
@@ -196,6 +204,7 @@ mwcc_root            = args.compiler or tools_path / "mwccarm"
 mwcc_path            = mwcc_root / MWCC_VERSION
 mwcc_legacy_path     = mwcc_root / LEGACY_MWCC_VERSION
 mwcc_legacy_sp3_path = mwcc_root / LEGACY_SP3_MWCC_VERSION
+mwcc_sp1p2_path      = mwcc_root / SP1P2_MWCC_VERSION
 
 
 # --------------------------------------------------------------------------- #
@@ -252,6 +261,9 @@ LEGACY_CC = os.path.join('.', str(mwcc_legacy_path / "mwccarm.exe"))
 # sp2p3 (.legacy.c). See `LEGACY_SP3_MWCC_VERSION` above for
 # rationale. Routed via `*.legacy_sp3.c` (`is_legacy_sp3_c()`).
 LEGACY_SP3_CC = os.path.join('.', str(mwcc_legacy_sp3_path / "mwccarm.exe"))
+# Patch-level tier — mwcc 2.0/sp1p2. See `SP1P2_MWCC_VERSION` above.
+# Routed via `*.sp1p2.c` (`is_sp1p2_c()`).
+SP1P2_CC = os.path.join('.', str(mwcc_sp1p2_path / "mwccarm.exe"))
 # mwasmarm ships inside the same mwccarm.zip bundle we already
 # download. Used for hand-written .s assembly — the only escape
 # hatch for the Thumb section-alignment wall (see
@@ -269,6 +281,7 @@ MWCC_BY_SUFFIX = {
     LEGACY_SP3_C_SUFFIX: (LEGACY_SP3_CC, "-lang=c99"),
     THUMB_C_SUFFIX: (LEGACY_CC, "-lang=c99"),
     LEGACY_C_SUFFIX: (LEGACY_CC, "-lang=c99"),
+    SP1P2_C_SUFFIX: (SP1P2_CC, "-lang=c99"),
     ".c": (CC, "-lang=c99"),
 }
 
@@ -571,6 +584,22 @@ def main():
         )
         n.newline()
 
+        # Patch-level per-TU rule: files routed via the `*.sp1p2.c`
+        # suffix (`is_sp1p2_c()`) compile with mwcc 2.0/sp1p2. Same
+        # CC_FLAGS / CC_INCLUDES as the default `mwcc` rule; only the
+        # mwccarm.exe path differs. See SP1P2_MWCC_VERSION above.
+        mwcc_sp1p2_cmd = f'{WINE_ENV}{WINE} "{MWCC_BY_SUFFIX[SP1P2_C_SUFFIX][0]}" {CC_FLAGS} {CC_INCLUDES} $cc_flags -d $game_version -MD -c $in -o $basedir'
+        mwcc_sp1p2_implicit = [SP1P2_CC]
+        if platform.system != "windows":
+            mwcc_sp1p2_cmd += f" && {WINE_ENV}{PYTHON} {transform_dep} $basefile.d $basefile.d"
+            mwcc_sp1p2_implicit.append(transform_dep)
+        n.rule(
+            name="mwcc_sp1p2",
+            command=mwcc_sp1p2_cmd,
+            depfile="$basefile.d",
+        )
+        n.newline()
+
         # Thumb-cohort per-TU rule. Files routed via the `*.thumb.c`
         # suffix (`is_thumb_c()`) compile through the legacy mwcc
         # 1.2/sp2p3 binary (LEGACY_CC) — the only version that emits
@@ -851,7 +880,7 @@ def main():
         #   (a) `objdiff-cli` panics on code-less ELF objects
         #       (~20 `_dsd_gap@main` data-only TUs trigger the ARM
         #       arch crash at `objdiff-core/src/arch/arm.rs:130`).
-        #   (b) Unmatched `.legacy`/`.legacy_sp3` units reference
+        #   (b) Unmatched routed units (`.legacy`, `.sp1p2`) reference
         #       `.o` files that don't exist yet — `Failed to open`.
         # See `docs/research/objdiff-arm-crash-workaround.md`.
         #
@@ -860,7 +889,7 @@ def main():
         # virtual base address, strip the reloc tables, write
         # `*.resolved` sidecars and repoint the JSON at them.
         # Closes the `matched_functions` under-counting gap for
-        # every `.legacy.c` / `.legacy_sp3.c` / `.s` ship — see
+        # every tier-routed `.c` / `.s` ship — see
         # `docs/research/objdiff-fuzzy-vs-complete-metric.md`.
         #
         # Step 3 — `patch_arm_mapping_symbols.py` (brief 210):
@@ -935,6 +964,7 @@ def main():
             mwcc_implicit,
             mwcc_legacy_implicit,
             mwcc_legacy_sp3_implicit,
+            mwcc_sp1p2_implicit,
             mwcc_thumb_implicit,
         )
         add_mwasm_builds(n, project, mwasm_implicit)
@@ -965,14 +995,15 @@ def add_download_tool_builds(n: ninja_syntax.Writer):
         # The mwccarm `latest` bundle ships every published 1.2 + 2.0
         # SP under `tools/mwccarm/<series>/<sp>/`, so a single
         # download covers the default (`MWCC_VERSION`), the Style A
-        # legacy compiler (`LEGACY_MWCC_VERSION`), and the third sp3
-        # tier (`LEGACY_SP3_MWCC_VERSION`). See
+        # legacy compiler (`LEGACY_MWCC_VERSION`), the third sp3
+        # tier (`LEGACY_SP3_MWCC_VERSION`) and the patch-level tier
+        # (`SP1P2_MWCC_VERSION`). See
         # docs/research/style-a-epilogue.md and
         # docs/research/sp3-routing-decision.md for the per-tier
         # sweeps that motivated each routing.
         n.build(
             rule="download_tool",
-            outputs=[CC, LD, ASM, LEGACY_CC, LEGACY_SP3_CC],
+            outputs=[CC, LD, ASM, LEGACY_CC, LEGACY_SP3_CC, SP1P2_CC],
             variables={"tool": "mwccarm", "tag": "latest", "path": tools_path},
         )
         n.newline()
@@ -1168,6 +1199,7 @@ def add_mwcc_builds(
     mwcc_implicit: list,
     mwcc_legacy_implicit: list,
     mwcc_legacy_sp3_implicit: list,
+    mwcc_sp1p2_implicit: list,
     mwcc_thumb_implicit: list,
 ):
     """Emit one mwcc build per .c / .cpp file under src/ + libs/.
@@ -1177,6 +1209,8 @@ def add_mwcc_builds(
 
       - `*.legacy_sp3.c` → `mwcc_legacy_sp3` rule
         (mwcc 1.2/sp3, sub-sp prologue + Style B epilogue).
+      - `*.sp1p2.c` → `mwcc_sp1p2` rule
+        (mwcc 2.0/sp1p2, an earlier patch of the default compiler).
       - `*.thumb.c` → `mwcc_thumb` rule
         (mwcc 1.2/sp2p3 + `#pragma thumb on`; ARMv4T interworking
         frame for the call-having Thumb cohort).
@@ -1200,6 +1234,9 @@ def add_mwcc_builds(
         if is_legacy_sp3_c(source_file):
             rule = "mwcc_legacy_sp3"
             implicit = mwcc_legacy_sp3_implicit
+        elif is_sp1p2_c(source_file):
+            rule = "mwcc_sp1p2"
+            implicit = mwcc_sp1p2_implicit
         elif is_thumb_c(source_file):
             rule = "mwcc_thumb"
             implicit = mwcc_thumb_implicit
@@ -1456,6 +1493,14 @@ def is_legacy_sp3_c(name):
     routing. See LEGACY_SP3_C_SUFFIX above and
     docs/research/sp3-routing-decision.md (brief 044)."""
     return str(name).endswith(LEGACY_SP3_C_SUFFIX)
+
+
+def is_sp1p2_c(name):
+    """A `.sp1p2.c` file routes through mwcc 2.0/sp1p2, an earlier
+    patch of the default 2.0/sp1p5, for units the default compiles
+    with an extra or reordered instruction. See SP1P2_C_SUFFIX above
+    and docs/compiler-quirks.md."""
+    return str(name).endswith(SP1P2_C_SUFFIX)
 
 
 def is_thumb_c(name):

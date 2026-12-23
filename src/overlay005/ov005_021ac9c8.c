@@ -3,10 +3,9 @@
  *     mov r0, #0x10
  *     bx  lr
  *
- * Role unknown; keep the func_ov005_ prefix until the caller context
- * gives us a better name.
+ * The height of one row of the list. The callers pass the list, which is not read.
  */
 
-int func_ov005_021ac9c8(void) {
+int func_ov005_021ac9c8(void *list) {
     return 0x10;
 }

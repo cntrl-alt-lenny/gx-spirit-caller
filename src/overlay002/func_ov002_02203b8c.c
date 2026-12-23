@@ -23,7 +23,7 @@ extern int func_ov002_021ca698(int a, int b);
 extern int func_ov002_021b3ecc(int a, int b, int c);
 extern int func_ov002_021bbf50(int a);
 extern int func_ov002_021c325c(int a);
-extern int func_ov002_021c84e0(int p, int s);
+extern int func_ov002_021c84e0(int player, int slot);
 
 int func_ov002_02203b8c(Self02203b8c *self)
 {

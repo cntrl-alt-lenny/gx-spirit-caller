@@ -25,7 +25,7 @@ struct S0219dad0 {
 };
 
 struct LocalBuf02045828 {
-    void (*cb1)(int, int);
+    void *(*cb1)(int, int);
     void (*cb2)(int, int, int);
     unsigned char b1;
     unsigned char b2;
@@ -34,7 +34,7 @@ struct LocalBuf02045828 {
 
 extern struct S0219dad0 *data_0219dad0;
 extern void func_020945f4(void *ptr, int val, int count);
-extern void func_020454cc(int arg0, int arg1);
+extern void *func_020454cc(int arg0, int arg1);
 extern void func_0204548c(int a, int b, int c);
 extern int func_0203cd38(void *buf, int flag);
 extern void func_0204525c(int a0, int a1);

@@ -40,7 +40,7 @@ extern void *Task_PostLocked(int size, int align, int flags);
 extern void Fill32(unsigned int value, void *dest, int size_bytes);
 extern void Copy32(const void *src, void *dest, int size_bytes);
 /* Unsigned division returns the remainder in the upper word. */
-extern unsigned long long func_020b3a7c(unsigned value, unsigned divisor);
+extern unsigned long long _u32_div_f(unsigned value, unsigned divisor);
 
 static inline void setPoint(point_t *dest, point_t pos) {
     dest->x = pos.x;
@@ -78,7 +78,7 @@ Entry *func_ov000_021b4ac4(Context *ctx, Entries *entries, point_t pos) {
     entries->count++;
 
     index = entries->count - 1;
-    bucket = &ctx->buckets[func_020b3a7c(entry.pos.y * ctx->width + entry.pos.x,
+    bucket = &ctx->buckets[_u32_div_f(entry.pos.y * ctx->width + entry.pos.x,
                                        ctx->bucketCount) >> 32];
     if (bucket->count >= bucket->capacity) {
         int capacity = bucket->capacity * 2;

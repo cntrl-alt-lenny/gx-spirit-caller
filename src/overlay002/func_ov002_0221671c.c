@@ -18,7 +18,7 @@ extern struct State data_ov002_022ce288;
 extern struct Flags data_ov002_022cd300;
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_021e276c(void *self, int a, int b, int c);
+extern void func_ov002_021e276c(int player, int a, int b, int c);
 extern int func_ov002_021e27c0(int self_thing, int arg1);
 extern void func_ov002_022592b8(int arg);
 extern void func_ov002_0226b094(int arg0, int arg1);

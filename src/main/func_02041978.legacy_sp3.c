@@ -2,7 +2,7 @@
 extern char data_020fe78c[];
 extern int data_0219ef1c;
 extern void func_02041520(void);
-extern int func_02041ca8(char *);
+extern int func_02041ca8(void *);
 extern int func_02041da8(void *);
 extern void func_02041dbc(char *);
 extern int func_02041e18(char *);
@@ -26,7 +26,7 @@ extern long long func_020930b0(void);
 extern void func_020945f4(void *,int,int);
 extern void func_02094688(const void *,void *,int);
 extern int func_020aaddc(const char *);
-extern unsigned long long func_020b3808(unsigned long long,unsigned long long);
+extern unsigned long long _ll_udiv(unsigned long long,unsigned long long);
 typedef struct { char *data; char *cur; char *end; int size; } Buffer;
 void func_02041978(char *self) {
     int timeout = *(int *)(self + 0x101c);
@@ -102,7 +102,7 @@ void func_02041978(char *self) {
                 if (*(int *)(self + 0x1a2c) >= 0 && *(int *)(self + 0x1a30) >= *(int *)(self + 0x1a2c)) {
                     break;
                 }
-                if (func_020b3808((func_020930b0() - start) << 6,33514) > (unsigned long long)(long long)timeout) { *(int *)(self + 0x1020) = 6; goto cleanup; }
+                if (_ll_udiv((func_020930b0() - start) << 6,33514) > (unsigned long long)(long long)timeout) { *(int *)(self + 0x1020) = 6; goto cleanup; }
                 if (func_02041e18(self) == 0) { *(int *)(self + 0x1020) = 7; goto cleanup; }
             }
             func_02070c40(); func_02070bac(); func_02070f24(); func_02071010();

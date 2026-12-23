@@ -4,19 +4,19 @@ typedef struct { int mode,unk4,unk8,y,start,unk14,flags; } State;
 extern state_t data_02102c90;
 extern signed char data_ov004_0220a14c[],data_ov004_0220a16c[];
 extern void func_02001d0c(state_t *,int,int);
-extern void func_02005088(void *,int,int,int,int,int);
-extern int func_020054a4(int,int);
+extern void func_02005088(void *,char *,int,int,int,int);
+extern int func_020054a4(char *,int);
 extern void *func_02006c0c(signed char *,int,int);
 extern void Task_Invoke(void *);
 extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Obj *);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int id);
 extern int Vram_GetBankBaseCD(void);
 extern int func_0208e1ac(void);
 extern int func_0208e200(void);
 extern signed long OS_SPrintf(signed char *,const signed char *,...);
 extern void func_02094504(int,void *,unsigned int);
-int func_ov004_021d8798(State *s,int text,int flags) {
+int func_ov004_021d8798(State *s,char *text,int flags) {
     signed char name1[32];
     signed char name2[32];
     Obj obj;
@@ -63,15 +63,15 @@ int func_ov004_021d8798(State *s,int text,int flags) {
     s->y=data_02102c90.height+20;
     s->start=s->y;
     if (mode==2) {
-        int label=func_0202c0c0(31);
+        char *label = func_0202c0c0(31);
         func_02005088(&data_02102c90,label,base,112-func_020054a4(func_0202c0c0(31),12)/2,s->y,12);
         s->y+=12;
     } else if (mode==3) {
-        int label=func_0202c0c0(32);
+        char *label = func_0202c0c0(32);
         func_02005088(&data_02102c90,label,base,112-func_020054a4(func_0202c0c0(32),12)/2,s->y,12);
         s->y+=12;
     } else if (mode==4) {
-        int label=func_0202c0c0(29);
+        char *label = func_0202c0c0(29);
         func_02005088(&data_02102c90,label,base,(112-func_020054a4(func_0202c0c0(29),12))/2,s->y,12);
         label=func_0202c0c0(30);
         func_02005088(&data_02102c90,label,base,112+(112-func_020054a4(func_0202c0c0(30),12))/2,s->y,12);

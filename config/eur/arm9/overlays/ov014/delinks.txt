@@ -5,6 +5,10 @@
     .data       start:0x021b4cc0 end:0x021b5040 kind:data align:32
     .bss        start:0x021b5040 end:0x02235180 kind:bss align:32
 
+src/overlay014/func_ov014_021b2280.c:
+    complete
+    .text start:0x021b2280 end:0x021b25b0
+
 src/overlay014/Ov014_UpdatePanes.c:
     complete
     .text start:0x021b25b0 end:0x021b2644
@@ -38,37 +42,11 @@ src/overlay014/func_ov014_021b280c.c:
     complete
     .text start:0x021b280c end:0x021b2908
 
-src/overlay014/func_ov014_021b2908.s:
+src/overlay014/func_ov014_021b2908.c:
     complete
-    .text start:0x021b2908 end:0x021b2eec
-
-src/overlay014/func_ov014_021b2eec.c:
-    complete
-    .text start:0x021b2eec end:0x021b2fb8
-
-src/overlay014/func_ov014_021b2fb8.c:
-    complete
-    .text start:0x021b2fb8 end:0x021b3440
-
-src/overlay014/Ov014_HitTestPrimary.c:
-    complete
-    .text start:0x021b3440 end:0x021b34f0
-
-src/overlay014/Ov014_HitTestSecondary.c:
-    complete
-    .text start:0x021b34f0 end:0x021b3568
-
-src/overlay014/func_ov014_021b3568.c:
-    complete
-    .text start:0x021b3568 end:0x021b379c
-
-src/overlay014/func_ov014_021b379c.c:
-    complete
-    .text start:0x021b379c end:0x021b3938
-
-src/overlay014/func_ov014_021b3938.c:
-    complete
-    .text start:0x021b3938 end:0x021b3a84
+    .text start:0x021b2908 end:0x021b3a84
+    .rodata start:0x021b4bf8 end:0x021b4c18
+    .data start:0x021b4d48 end:0x021b4d90
 
 src/overlay014/func_ov014_021b3a84.c:
     complete
@@ -124,7 +102,7 @@ src/overlay014/ov014_stubs_b44e0.c:
     complete
     .text start:0x021b44e0 end:0x021b44e8
 
-src/overlay014/func_ov014_021b44e8.s:
+src/overlay014/func_ov014_021b44e8.c:
     complete
     .text start:0x021b44e8 end:0x021b4810
 
@@ -139,11 +117,6 @@ src/overlay014/func_ov014_021b484c.c:
 src/overlay014/func_ov014_021b4ac4.c:
     complete
     .text start:0x021b4ac4 end:0x021b4bf8
-
-
-src/overlay014/data_ov014_021b4bf8.c:
-    complete
-    .rodata start:0x021b4bf8 end:0x021b4c08
 
 
 src/overlay014/sinit_ov014_021b4c18.c:
@@ -191,30 +164,6 @@ src/overlay014/sinit_ov014_021b4c70.c:
 src/overlay014/data_ov014_021b4cc0.c:
     complete
     .data start:0x021b4cc0 end:0x021b4cd8
-
-src/overlay014/data_ov014_021b4d48.c:
-    complete
-    .data start:0x021b4d48 end:0x021b4d54
-
-src/overlay014/data_ov014_021b4d54.c:
-    complete
-    .data start:0x021b4d54 end:0x021b4d60
-
-src/overlay014/data_ov014_021b4d60.c:
-    complete
-    .data start:0x021b4d60 end:0x021b4d6c
-
-src/overlay014/data_ov014_021b4d6c.c:
-    complete
-    .data start:0x021b4d6c end:0x021b4d78
-
-src/overlay014/data_ov014_021b4d78.c:
-    complete
-    .data start:0x021b4d78 end:0x021b4d84
-
-src/overlay014/data_ov014_021b4d84.c:
-    complete
-    .data start:0x021b4d84 end:0x021b4d90
 
 src/overlay014/data_ov014_021b4f14.c:
     complete

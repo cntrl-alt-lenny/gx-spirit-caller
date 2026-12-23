@@ -20,7 +20,7 @@ extern int func_ov002_021c8470(int,int);
 extern int func_ov002_021ca2b8(int a);
 /* Original calls these thunks with fewer arguments than their forwarding definitions. */
 extern int func_ov002_021d8288();
-extern int func_ov002_02257878();
+extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021de408(int,int);
 extern void func_ov002_021deb28(int,int);
 extern int func_ov002_021df818(Card *,int,int);

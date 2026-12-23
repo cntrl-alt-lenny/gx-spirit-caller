@@ -14,7 +14,7 @@ extern int func_020ace00(const char *s);
 /* These thunks receive only r0 here, fewer arguments than their C definitions. */
 extern int func_020453b4();
 extern int func_020ac45c();
-extern float func_020b1c7c(int);
+extern float _d2f(int);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
 extern int func_0205d6bc(void **pp,int val,int *out);
 extern int func_0205d6f8(char **pp,int key);
@@ -66,9 +66,9 @@ int func_0205af90(Owner **pp,Item *item,char *line) {
     if(!func_020602c4(line,data_02100844,src.s1c,11)) src.s1c[0]=0;
     if(!func_020602c4(line,data_02100868,src.s27,3)) src.s27[0]=0;
     if(!func_020602c4(line,data_02100a2c,buf,0x40)) src.f2c=0;
-    else src.f2c=func_020b1c7c(func_020ac45c(buf));
+    else src.f2c=_d2f(func_020ac45c(buf));
     if(!func_020602c4(line,data_02100a34,buf,0x40)) src.f30=0;
-    else src.f30=func_020b1c7c(func_020ac45c(buf));
+    else src.f30=_d2f(func_020ac45c(buf));
     if(!func_020602c4(line,data_02100a3c,src.s34,0x80)) src.s34[0]=0;
     if(!func_020602c4(line,data_021007d8,buf,0x40)) { src.fb4=0; src.fb8=0; src.fbc=0; }
     else {

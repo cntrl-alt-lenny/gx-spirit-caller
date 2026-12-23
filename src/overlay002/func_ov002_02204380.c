@@ -9,8 +9,7 @@ extern int func_ov002_021ff354(struct F021ff354_Self *self, int unused1);
 extern int IsValue12D3Or147E(int a0);
 extern unsigned int func_0202b878(int id);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
-/* This caller supplies only two arguments; the thunk ignores the others. */
-extern int func_ov002_021c8940();
+extern int func_ov002_021c8940(int player, int slot);
 extern char data_ov002_022cf1a4[];
 int func_ov002_02204380(struct F021ff354_Self *self, struct Other *other) {
     if (func_ov002_021ff354(self, (int)other) && other && other->kind == 1 &&

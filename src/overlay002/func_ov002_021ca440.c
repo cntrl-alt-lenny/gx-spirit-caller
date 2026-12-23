@@ -1,6 +1,6 @@
 extern int func_02030808(int a);
 extern int func_0203058c(int a);
-extern int func_ov002_021bb90c(int a, int b);
+extern int func_ov002_021bb90c(int player, int id);
 extern int func_02031838(int a);
 extern int func_ov002_021ca3f0(int a, int b);
 

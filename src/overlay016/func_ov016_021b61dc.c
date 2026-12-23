@@ -16,9 +16,9 @@ extern StateC data_ov016_021bb3c4;
 extern void func_02094504(int value, void *dest, int size);
 extern char *func_0208df60(void);
 extern void func_02001d0c(state_t *p, int a, int b);
-extern void *func_0202c0c0(int id);
-extern int func_020054a4(void *text, int font);
-extern void func_02005088(int a0,int a1,int a2,int a3,int a4,int a5);
+extern char *func_0202c0c0(int id);
+extern int func_020054a4(char *text, int font);
+extern void func_02005088(int a0,char *a1,int a2,int a3,int a4,int a5);
 extern int func_ov016_021b75c8(Input *arg);
 extern void func_ov016_021b77cc(State *s);
 int func_ov016_021b61dc(Input *p) {
@@ -32,7 +32,7 @@ int func_ov016_021b61dc(Input *p) {
  func_02001d0c(&data_02102c90,0x16,2);
  text=func_0202c0c0(0x6b9);
  bg=func_0208df60();
- func_02005088((int)&data_02102c90,(int)text,(int)(bg+0x40),(0xb0-func_020054a4(func_0202c0c0(0x6b9),0xc))/2+1,2,0xc);
+ func_02005088((int)&data_02102c90,text,(int)(bg+0x40),(0xb0-func_020054a4(func_0202c0c0(0x6b9),0xc))/2+1,2,0xc);
  for(p->count=0;p->count<0x3c;p->count++) {
   if (*(int *)(table+p->count*0x54+0x8c)==0) break;
  }

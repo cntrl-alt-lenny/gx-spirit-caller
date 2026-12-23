@@ -1,5 +1,5 @@
 typedef unsigned short u16;
-extern int func_ov002_0226acf8(int a, int b, u16 c, u16 d);
+extern void func_ov002_0226acf8(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
 
 void func_ov002_0226ada4(int arg0, int arg1, int arg2, int arg3) {
     u16 flags = 0;
