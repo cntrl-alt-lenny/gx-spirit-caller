@@ -21446,3 +21446,8 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0200cf88	main	2704	sp1p2	factory	shipped	100	n/a		factory-1223-B5	
 0x0206b96c	main	224	legacy_sp3	factory	shipped	100	n/a		factory-1223-B5	
 0x020a4b6c	main	2168	legacy	factory	shipped	100	n/a		factory-1223-LIB1	
+0x0206cb6c	main	336	legacy	factory	shipped	100	n/a		factory-1223-T2	
+0x022ac67c	ov002	628	default	factory	shipped	100	n/a		factory-1223-T2	
+0x021cbf28	ov011	536	default	factory	shipped	100	n/a		factory-1223-T2	
+0x021ca15c	ov013	312	default	factory	shipped	100	n/a		factory-1223-T2	
+0x02006524	main	132	default	factory	shipped	100	n/a		factory-1223-T2	
