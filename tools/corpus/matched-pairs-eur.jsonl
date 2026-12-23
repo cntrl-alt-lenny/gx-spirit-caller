@@ -1135,9 +1135,9 @@
 {"name":"func_0207df18","module":"main","addr":34070296,"size":8,"c_path":"src/main/func_0207df18.c","mnemonics":"mov msr"}
 {"name":"func_0207e230","module":"main","addr":34071088,"size":8,"c_path":"src/main/func_0207e230.c","mnemonics":"mov msr"}
 {"name":"func_0207e370","module":"main","addr":34071408,"size":76,"c_path":"src/main/func_0207e370.c","mnemonics":"push ldr mov str bl cmp popeq ldr ldr ldr ldr str str pop"}
-{"name":"func_0207e3bc","module":"main","addr":34071484,"size":24,"c_path":"src/main/func_0207e3bc.c","mnemonics":"ldrh cmp ldrhi addhi movls msr"}
+{"name":"NNS_G2dGetAnimSequenceByIdx","module":"main","addr":34071484,"size":24,"c_path":"src/main/NNS_G2dGetAnimSequenceByIdx.c","mnemonics":"ldrh cmp ldrhi addhi movls msr"}
 {"name":"func_0207e540","module":"main","addr":34071872,"size":12,"c_path":"src/main/func_0207e540.c","mnemonics":"ldr msr"}
-{"name":"func_0207e638","module":"main","addr":34072120,"size":44,"c_path":"src/main/func_0207e638.legacy.c","mnemonics":"ldrh cmp movcs msrcs ldrh ands ldrne addne ldreq addeq msr"}
+{"name":"NNS_G2dGetCellDataByIdx","module":"main","addr":34072120,"size":44,"c_path":"src/main/NNS_G2dGetCellDataByIdx.legacy.c","mnemonics":"ldrh cmp movcs msrcs ldrh ands ldrne addne ldreq addeq msr"}
 {"name":"func_0207e6ac","module":"main","addr":34072236,"size":16,"c_path":"src/main/func_0207e6ac.c","mnemonics":"ldr add msr"}
 {"name":"func_0207e6e0","module":"main","addr":34072288,"size":16,"c_path":"src/main/func_0207e6e0.c","mnemonics":"ldr add str msr"}
 {"name":"func_0207e738","module":"main","addr":34072376,"size":16,"c_path":"src/main/func_0207e738.c","mnemonics":"ldr add str msr"}
@@ -1151,15 +1151,15 @@
 {"name":"func_0207f420","module":"main","addr":34075680,"size":200,"c_path":"src/main/func_0207f420.legacy_sp3.c","mnemonics":"stmfd sub ldr mov mov bl ldr mov mov bl ldr mov mov bl ldr ldr mov bl ldr ldr mov bl ldr ldr mov bl ldr ldr mov bl ldr ldr mov bl ldr ldr mov bl add ldmfd"}
 {"name":"func_0207f4e8","module":"main","addr":34075880,"size":16,"c_path":"src/main/func_0207f4e8.c","mnemonics":"ldr add msr"}
 {"name":"func_0207f850","module":"main","addr":34076752,"size":12,"c_path":"src/main/func_0207f850.c","mnemonics":"add str msr"}
-{"name":"func_0207f85c","module":"main","addr":34076764,"size":32,"c_path":"src/main/func_0207f85c.c","mnemonics":"mov mvn add add str cmp blt msr"}
+{"name":"NNS_G2dInitImagePaletteProxy","module":"main","addr":34076764,"size":32,"c_path":"src/main/NNS_G2dInitImagePaletteProxy.c","mnemonics":"mov mvn add add str cmp blt msr"}
 {"name":"func_0207f87c","module":"main","addr":34076796,"size":8,"c_path":"src/main/func_0207f87c.c","mnemonics":"str msr"}
-{"name":"func_0207f884","module":"main","addr":34076804,"size":28,"c_path":"src/main/func_0207f884.c","mnemonics":"mov mvn str add cmp blt msr"}
+{"name":"NNS_G2dInitImageProxy","module":"main","addr":34076804,"size":28,"c_path":"src/main/NNS_G2dInitImageProxy.c","mnemonics":"mov mvn str add cmp blt msr"}
 {"name":"func_0207f8a0","module":"main","addr":34076832,"size":40,"c_path":"src/main/func_0207f8a0.c","mnemonics":"push mov add mov mov bl mov str str pop"}
 {"name":"func_0207f8c8","module":"main","addr":34076872,"size":16,"c_path":"src/main/func_0207f8c8.c","mnemonics":"ldr str msr"}
-{"name":"func_0207fce0","module":"main","addr":34077920,"size":8,"c_path":"src/main/func_0207fce0.c","mnemonics":"str msr"}
+{"name":"NNS_G2dSetCellAnimationSpeed","module":"main","addr":34077920,"size":8,"c_path":"src/main/NNS_G2dSetCellAnimationSpeed.c","mnemonics":"str msr"}
 {"name":"func_0207fce8","module":"main","addr":34077928,"size":32,"c_path":"src/main/func_0207fce8.c","mnemonics":"push mov bl mov mov str bl pop"}
 {"name":"func_0207fd08","module":"main","addr":34077960,"size":32,"c_path":"src/main/func_0207fd08.c","mnemonics":"push mov bl cmp popeq mov bl pop"}
-{"name":"func_0207fd28","module":"main","addr":34077992,"size":32,"c_path":"src/main/func_0207fd28.c","mnemonics":"push mov bl cmp popeq mov bl pop"}
+{"name":"NNS_G2dTickCellAnimation","module":"main","addr":34077992,"size":32,"c_path":"src/main/NNS_G2dTickCellAnimation.c","mnemonics":"push mov bl cmp popeq mov bl pop"}
 {"name":"func_0207fd48","module":"main","addr":34078024,"size":24,"c_path":"src/main/func_0207fd48.c","mnemonics":"push mov bl mov bl pop"}
 {"name":"func_0207fea8","module":"main","addr":34078376,"size":44,"c_path":"src/main/func_0207fea8.legacy_sp3.c","mnemonics":"push sub mov mov bl mvn str str str add pop"}
 {"name":"func_0207fed4","module":"main","addr":34078420,"size":24,"c_path":"src/main/func_0207fed4.c","mnemonics":"ldr mov ldr mla msr"}
@@ -1620,10 +1620,10 @@
 {"name":"func_ov008_021aa578","module":"ov008","addr":35300728,"size":96,"c_path":"src/overlay008/func_ov008_021aa578.c","mnemonics":"push sub mov mov add add mov mov bl ldr cmp bgt cmp ble ldr cmp bgt cmp addgt movgt popgt mov add pop"}
 {"name":"func_ov021_021aa5a0","module":"ov021","addr":35300768,"size":44,"c_path":"src/overlay021/func_ov021_021aa5a0.c","mnemonics":"push bl bl bl bl ldr mov str mov pop"}
 {"name":"func_ov008_021aa5d8","module":"ov008","addr":35300824,"size":24,"c_path":"src/overlay008/func_ov008_021aa5d8.c","mnemonics":"push bl ldr str pop"}
-{"name":"func_ov020_021aa67c","module":"ov020","addr":35300988,"size":80,"c_path":"src/overlay020/func_ov020_021aa67c.c","mnemonics":"push ldr mov ldr bl ldr mov bl ldr ldr ldr lsl lsr ldrsb strb pop"}
-{"name":"func_ov020_021aa6cc","module":"ov020","addr":35301068,"size":52,"c_path":"src/overlay020/func_ov020_021aa6cc.c","mnemonics":"push sub mov add mov bl add mov mov bl str add pop"}
+{"name":"Ov020_MakeQuizPath","module":"ov020","addr":35300988,"size":80,"c_path":"src/overlay020/Ov020_MakeQuizPath.c","mnemonics":"push ldr mov ldr bl ldr mov bl ldr ldr ldr lsl lsr ldrsb strb pop"}
+{"name":"Ov020_LoadQuizIndex","module":"ov020","addr":35301068,"size":52,"c_path":"src/overlay020/Ov020_LoadQuizIndex.c","mnemonics":"push sub mov add mov bl add mov mov bl str add pop"}
 {"name":"func_ov018_021aa794","module":"ov018","addr":35301268,"size":132,"c_path":"src/overlay018/func_ov018_021aa794.c","mnemonics":"push sub ldr mov ldr ldr mov add ldr mov bl mov add bl ldrh lsl lsr bic and orr strh ldrh add str bic strh bl mov bl add pop"}
-{"name":"func_ov020_021aa7ac","module":"ov020","addr":35301292,"size":96,"c_path":"src/overlay020/func_ov020_021aa7ac.c","mnemonics":"push sub mov mov add add mov mov bl ldr cmp ldrge cmpge blt add cmp addle cmple addle movle pople mov add pop"}
+{"name":"Ov020_IsTouchInRect","module":"ov020","addr":35301292,"size":96,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push sub mov mov add add mov mov bl ldr cmp ldrge cmpge blt add cmp addle cmple addle movle pople mov add pop"}
 {"name":"func_ov021_021aa7d8","module":"ov021","addr":35301336,"size":72,"c_path":"src/overlay021/func_ov021_021aa7d8.c","mnemonics":"push mov ldr add bic str ldr bic str bl ldr ldr cmp beq bl mov pop"}
 {"name":"func_ov000_021aa7e0","module":"ov000","addr":35301344,"size":96,"c_path":"src/overlay000/func_ov000_021aa7e0.c","mnemonics":"push ldr mov ldr ldr lsl asr cmp bne bl lsl ldr asr bic and orr cmp str ldreq addeq strheq pop"}
 {"name":"func_ov018_021aa818","module":"ov018","addr":35301400,"size":104,"c_path":"src/overlay018/func_ov018_021aa818.c","mnemonics":"cmp beq ldr ldr lsl lsr msr ldr ldr cmp beq cmp beq cmp beq b mov msr mov msr mov msr mov msr"}
@@ -1641,7 +1641,7 @@
 {"name":"func_ov021_021aa9b8","module":"ov021","addr":35301816,"size":4,"c_path":"src/overlay021/ov021_stubs_aa9b4.c","mnemonics":"msr"}
 {"name":"func_ov021_021aa9bc","module":"ov021","addr":35301820,"size":64,"c_path":"src/overlay021/func_ov021_021aa9bc.c","mnemonics":"push ldr mov mov mov bl mov mov str sub mov str bl mov pop"}
 {"name":"func_ov000_021aa9cc","module":"ov000","addr":35301836,"size":84,"c_path":"src/overlay000/func_ov000_021aa9cc.c","mnemonics":"push ldr ldr str str str bl add mov strh add add bl str bl mov bl mov bl pop"}
-{"name":"func_ov020_021aa9e8","module":"ov020","addr":35301864,"size":152,"c_path":"src/overlay020/func_ov020_021aa9e8.c","mnemonics":"push sub ldr mov ldr mov bl mov add bl ldrh ldr mov bic orr strh bic ldrh mov str bic add str str strh strh bl mov bl ldr ldr mov bl add pop"}
+{"name":"Ov020_LoadCursorBg","module":"ov020","addr":35301864,"size":152,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push sub ldr mov ldr mov bl mov add bl ldrh ldr mov bic orr strh bic ldrh mov str bic add str str strh strh bl mov bl ldr ldr mov bl add pop"}
 {"name":"func_ov021_021aa9fc","module":"ov021","addr":35301884,"size":68,"c_path":"src/overlay021/func_ov021_021aa9fc.c","mnemonics":"push mov ldr cmp beq bl mov str mov mov bl ldr mov bl mov pop"}
 {"name":"func_ov000_021aaa20","module":"ov000","addr":35301920,"size":56,"c_path":"src/overlay000/func_ov000_021aaa20.c","mnemonics":"push ldr add ldr ldm add add stm add ldm stm add msr"}
 {"name":"func_ov021_021aaa40","module":"ov021","addr":35301952,"size":148,"c_path":"src/overlay021/func_ov021_021aaa40.c","mnemonics":"push mov ldr cmp beq cmp beq cmp beq b ldr cmp bne bl mov str mov str b bl ldr bl cmp bne mov str mov str str b mov pop ldr mov add str pop"}
@@ -1650,18 +1650,18 @@
 {"name":"func_ov021_021aaad4","module":"ov021","addr":35302100,"size":8,"c_path":"src/overlay021/ov021_021aaad4.c","mnemonics":"mov msr"}
 {"name":"func_ov021_021aaadc","module":"ov021","addr":35302108,"size":160,"c_path":"src/overlay021/func_ov021_021aaadc.c","mnemonics":"push mov mov str mov str str mov str str str str ldr str bl str bl ldr mov mov bl mov mov bl mov mov bl mov bl ldr mov add str ldr add str bl mov pop"}
 {"name":"func_ov018_021aaaf0","module":"ov018","addr":35302128,"size":232,"c_path":"src/overlay018/func_ov018_021aaaf0.c","mnemonics":"push sub ldr ldr ldrh lsl lsrs bne ldr mov cmp moveq movne b mov mov str add ldr mov bl mov cmp bne ldr cmp cmpne beq cmp beq b ldr bl b ldr bl b add ldr add mov bl ldr cmp bne add ldr add mov bl mov add pop"}
-{"name":"func_ov020_021aab7c","module":"ov020","addr":35302268,"size":116,"c_path":"src/overlay020/func_ov020_021aab7c.c","mnemonics":"push sub ldr mov ldr mov bl mov add bl ldrh ldr add bic orr strh ldrh bic orr orr str str strh bl mov bl add pop"}
+{"name":"Ov020_LoadUpperBg","module":"ov020","addr":35302268,"size":116,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push sub ldr mov ldr mov bl mov add bl ldrh ldr add bic orr strh ldrh bic orr orr str str strh bl mov bl add pop"}
 {"name":"func_ov018_021aabd8","module":"ov018","addr":35302360,"size":268,"c_path":"src/overlay018/func_ov018_021aabd8.c","mnemonics":"push ldr ldr ldrh ldr mov lsl lsrs bne ldr mov cmp moveq mov str add ldr mov bl mov cmp mov ble ldr add bic str ldrh cmp bic orr strh add blt cmp bne ldr cmp beq cmp beq b ldr bl b ldr bl b add ldr add mov bl ldr cmp bne add ldr add mov bl mov pop"}
-{"name":"func_ov020_021aabf0","module":"ov020","addr":35302384,"size":136,"c_path":"src/overlay020/func_ov020_021aabf0.c","mnemonics":"push sub cmp mov mov bne ldr ldr bl b ldr ldr bl mov add bl ldrh ldr add bic strh ldrh bic orr orr str str strh bl mov bl add pop"}
-{"name":"func_ov020_021aac78","module":"ov020","addr":35302520,"size":152,"c_path":"src/overlay020/func_ov020_021aac78.c","mnemonics":"push sub cmp mov mov bne ldr ldr bl b ldr ldr bl mov add bl ldrh ldr mov bic bic orr strh ldrh mov str bic add str strh str strh bl mov bl add pop"}
+{"name":"Ov020_LoadAnswerBg0","module":"ov020","addr":35302384,"size":136,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push sub cmp mov mov bne ldr ldr bl b ldr ldr bl mov add bl ldrh ldr add bic strh ldrh bic orr orr str str strh bl mov bl add pop"}
+{"name":"Ov020_LoadAnswerBg3","module":"ov020","addr":35302520,"size":152,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push sub cmp mov mov bne ldr ldr bl b ldr ldr bl mov add bl ldrh ldr mov bic bic orr strh ldrh mov str bic add str strh str strh bl mov bl add pop"}
 {"name":"func_ov018_021aace4","module":"ov018","addr":35302628,"size":128,"c_path":"src/overlay018/func_ov018_021aace4.c","mnemonics":"push sub mov mov bl mov ldr mov bl add lsl mov str str add str mov str lsl ldr str lsr ldr ldr bl ldr add str add pop"}
 {"name":"func_ov021_021aad5c","module":"ov021","addr":35302748,"size":96,"c_path":"src/overlay021/func_ov021_021aad5c.c","mnemonics":"str cmp ldr beq ldr ldr and lsr bic orr orr str b ldr ldr and lsr bic bic orr str mov msr"}
 {"name":"func_ov018_021aad64","module":"ov018","addr":35302756,"size":44,"c_path":"src/overlay018/func_ov018_021aad64.c","mnemonics":"push ldr bl cmp popeq add ldrh orr strh pop"}
 {"name":"func_ov018_021aad90","module":"ov018","addr":35302800,"size":76,"c_path":"src/overlay018/func_ov018_021aad90.c","mnemonics":"ldr ldr ldrh tst beq add ldrh orr strh msr tst msreq add ldrh orr strh msr"}
 {"name":"func_ov021_021aadbc","module":"ov021","addr":35302844,"size":172,"c_path":"src/overlay021/func_ov021_021aadbc.c","mnemonics":"push ldr mov ldrh ldr bic strh ldrh and orr orr strh ldr rsb and orr str bl mov mov mov bl mov ldr mov bl add mov mov bl mov bl bl mov add mov mov bl mov pop"}
-{"name":"func_ov020_021aae0c","module":"ov020","addr":35302924,"size":60,"c_path":"src/overlay020/func_ov020_021aae0c.c","mnemonics":"push bl mov add mov mov mov mov mov bl add cmp add blt pop"}
+{"name":"Ov020_HideTitle","module":"ov020","addr":35302924,"size":60,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push bl mov add mov mov mov mov mov bl add cmp add blt pop"}
 {"name":"func_ov000_021aae34","module":"ov000","addr":35302964,"size":32,"c_path":"src/overlay000/func_ov000_021aae34.c","mnemonics":"push mov mov bl mov bl mov pop"}
-{"name":"func_ov020_021aae48","module":"ov020","addr":35302984,"size":28,"c_path":"src/overlay020/func_ov020_021aae48.c","mnemonics":"push bl add mov mov bl pop"}
+{"name":"Ov020_ClearTitle","module":"ov020","addr":35302984,"size":28,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push bl add mov mov bl pop"}
 {"name":"func_ov000_021aae54","module":"ov000","addr":35302996,"size":28,"c_path":"src/overlay000/func_ov000_021aae54.c","mnemonics":"ldr ldr mov mov msr"}
 {"name":"func_ov021_021aae68","module":"ov021","addr":35303016,"size":236,"c_path":"src/overlay021/func_ov021_021aae68.c","mnemonics":"push sub lsr rsb mov mov add bl add add mov mov bl mov bl mov mla mov bl cmp addlt movlt poplt ldr ldr cmp addlt movlt poplt ldr ldr cmp ldreq ldrne ldr mov mov bl add asr rsb lsl add cmp str mov movlt mov mov add str bl mov add pop"}
 {"name":"func_ov000_021aae70","module":"ov000","addr":35303024,"size":48,"c_path":"src/overlay000/ov000_021aae70.c","mnemonics":"push ldr ldr cmp popeq ldr bl mov cmp bne pop"}
@@ -1680,9 +1680,9 @@
 {"name":"func_ov005_021aafac","module":"ov005","addr":35303340,"size":96,"c_path":"src/overlay005/func_ov005_021aafac.c","mnemonics":"push mov str add str ldr ldr add str bl add lsl mov mov bl str mov bl add ldr lsl mov bl pop"}
 {"name":"func_ov018_021ab054","module":"ov018","addr":35303508,"size":232,"c_path":"src/overlay018/func_ov018_021ab054.c","mnemonics":"push ldr ldr ldrh tst beq mov sub mov mov bl add mov ldrh str orr strh pop add ldrh lsl lsrs popne ldrh tst beq ldr cmp ble mov sub mov mov bl ldr mov sub str str pop tst popeq ldr cmp popge mov sub mov mov bl ldr mov add str str pop"}
 {"name":"func_ov021_021ab05c","module":"ov021","addr":35303516,"size":52,"c_path":"src/overlay021/func_ov021_021ab05c.c","mnemonics":"push mov ldr cmp beq bl mov str mov mov bl mov pop"}
-{"name":"func_ov020_021ab06c","module":"ov020","addr":35303532,"size":64,"c_path":"src/overlay020/func_ov020_021ab06c.c","mnemonics":"push bl add mov add mov mov mov mov mov bl add cmp add blt pop"}
+{"name":"Ov020_HideQuestion","module":"ov020","addr":35303532,"size":64,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push bl add mov add mov mov mov mov mov bl add cmp add blt pop"}
 {"name":"func_ov021_021ab090","module":"ov021","addr":35303568,"size":184,"c_path":"src/overlay021/func_ov021_021ab090.c","mnemonics":"push mov ldr cmp addls b b b b b ldr cmp bne bl mov str mov str b bl ldr cmp beq mov str mov str str b bl ldr cmp beq mov str mov str str b mov pop ldr mov add str pop"}
-{"name":"func_ov020_021ab0ac","module":"ov020","addr":35303596,"size":44,"c_path":"src/overlay020/func_ov020_021ab0ac.c","mnemonics":"push bl ldr mov ldr mul add mov bl pop"}
+{"name":"Ov020_ClearQuestion","module":"ov020","addr":35303596,"size":44,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push bl ldr mov ldr mul add mov bl pop"}
 {"name":"func_ov005_021ab0fc","module":"ov005","addr":35303676,"size":12,"c_path":"src/overlay005/ov005_021ab0fc.c","mnemonics":"ldr ldr msr"}
 {"name":"func_ov008_021ab120","module":"ov008","addr":35303712,"size":68,"c_path":"src/overlay008/func_ov008_021ab120.c","mnemonics":"push mov mov mov ldr cmp beq ldr add add bl str str add cmp blt pop"}
 {"name":"func_ov018_021ab13c","module":"ov018","addr":35303740,"size":136,"c_path":"src/overlay018/func_ov018_021ab13c.c","mnemonics":"push ldr ldr ldrh tst beq mov sub mov mov bl add mov ldrh str orr strh pop tst popeq mov sub mov mov bl add ldrh mov str orr strh pop"}
@@ -1701,19 +1701,19 @@
 {"name":"func_ov005_021ab3a0","module":"ov005","addr":35304352,"size":20,"c_path":"src/overlay005/ov005_021ab3a0.c","mnemonics":"ldr mov mla ldr msr"}
 {"name":"func_ov005_021ab3b4","module":"ov005","addr":35304372,"size":20,"c_path":"src/overlay005/ov005_021ab3b4.c","mnemonics":"ldr mov mla ldr msr"}
 {"name":"func_ov005_021ab3c8","module":"ov005","addr":35304392,"size":24,"c_path":"src/overlay005/func_ov005_021ab3c8.c","mnemonics":"ldr mov mla str str msr"}
-{"name":"func_ov020_021ab3c8","module":"ov020","addr":35304392,"size":80,"c_path":"src/overlay020/func_ov020_021ab3c8.c","mnemonics":"push mov bl add add lsl add mov add mov mov mov mov mov bl add cmp add blt pop"}
+{"name":"Ov020_HideAnswer","module":"ov020","addr":35304392,"size":80,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push mov bl add add lsl add mov add mov mov mov mov mov bl add cmp add blt pop"}
 {"name":"func_ov005_021ab3e0","module":"ov005","addr":35304416,"size":4,"c_path":"src/overlay005/ov005_stubs_ab3e0.c","mnemonics":"msr"}
 {"name":"func_ov005_021ab3e4","module":"ov005","addr":35304420,"size":4,"c_path":"src/overlay005/ov005_stubs_ab3e0.c","mnemonics":"msr"}
-{"name":"func_ov020_021ab418","module":"ov020","addr":35304472,"size":36,"c_path":"src/overlay020/func_ov020_021ab418.c","mnemonics":"push mov bl add mov mla mov bl pop"}
+{"name":"Ov020_ClearAnswer","module":"ov020","addr":35304472,"size":36,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push mov bl add mov mla mov bl pop"}
 {"name":"func_ov022_021ab460","module":"ov022","addr":35304544,"size":80,"c_path":"src/overlay022/func_ov022_021ab460.c","mnemonics":"push ldr ldr ldr ldr cmp beq msr cmp beq ldr ldr add str mov pop mov pop"}
 {"name":"func_ov000_021ab474","module":"ov000","addr":35304564,"size":72,"c_path":"src/overlay000/func_ov000_021ab474.c","mnemonics":"cmp beq cmp beq msr mov ldr bic orr str msr ldr ldr bic orr str msr"}
 {"name":"func_ov018_021ab48c","module":"ov018","addr":35304588,"size":104,"c_path":"src/overlay018/func_ov018_021ab48c.c","mnemonics":"push ldr mov str ldr mvn str bl ldr mvn bl mov mov mov mov bl mov mov mov mov bl mov pop"}
 {"name":"func_ov022_021ab4b0","module":"ov022","addr":35304624,"size":280,"c_path":"src/overlay022/func_ov022_021ab4b0.c","mnemonics":"push lsl and lsr and cmp asr asr movgt movle mov mov mov cmp ble cmp movgt movle b mov str cmp movgt movle cmp movgt bgt cmp movgt movle ldr cmp sub moveq beq rsb bl str movs mov beq ldr cmp bne sub mov lsl bl b cmp bne sub mov lsl bl add b cmp bne sub mov lsl bl add mov mul asrs addmi str pop"}
 {"name":"func_ov000_021ab6cc","module":"ov000","addr":35305164,"size":32,"c_path":"src/overlay000/func_ov000_021ab6cc.c","mnemonics":"ldr ldr lsl lsrs moveq movne msr"}
 {"name":"func_ov009_021ab74c","module":"ov009","addr":35305292,"size":104,"c_path":"src/overlay009/func_ov009_021ab74c.c","mnemonics":"push mov ldr cmp cmpeq beq str ldr mov mov bl mov mov mov bl mov mov mov bl ldr ldr add bl mov pop"}
-{"name":"func_ov020_021ab798","module":"ov020","addr":35305368,"size":68,"c_path":"src/overlay020/func_ov020_021ab798.c","mnemonics":"push ldr mov mov ldr mov mov bl str ldr ldr ldr bl str pop"}
+{"name":"Ov020_LoadSpriteBanks","module":"ov020","addr":35305368,"size":68,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push ldr mov mov ldr mov mov bl str ldr ldr ldr bl str pop"}
 {"name":"func_ov009_021ab7b4","module":"ov009","addr":35305396,"size":132,"c_path":"src/overlay009/func_ov009_021ab7b4.c","mnemonics":"push mov str cmp ldr beq cmp bne ldr bl str bl ldr mov mov bl add mov bl mov mov bl b cmp beq bl mov str ldr bl mov pop"}
-{"name":"func_ov020_021ab7dc","module":"ov020","addr":35305436,"size":64,"c_path":"src/overlay020/func_ov020_021ab7dc.c","mnemonics":"push mov ldr mov cmp beq bl mov str ldr cmp popeq bl mov str pop"}
+{"name":"Ov020_FreeSpriteBanks","module":"ov020","addr":35305436,"size":64,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push mov ldr mov cmp beq bl mov str ldr cmp popeq bl mov str pop"}
 {"name":"func_ov009_021ab838","module":"ov009","addr":35305528,"size":8,"c_path":"src/overlay009/ov009_021ab838.c","mnemonics":"ldr msr"}
 {"name":"func_ov009_021ab840","module":"ov009","addr":35305536,"size":4,"c_path":"src/overlay009/ov009_stubs_ab840.c","mnemonics":"msr"}
 {"name":"func_ov009_021ab844","module":"ov009","addr":35305540,"size":4,"c_path":"src/overlay009/ov009_stubs_ab840.c","mnemonics":"msr"}
@@ -1721,9 +1721,9 @@
 {"name":"func_ov002_021ab864","module":"ov002","addr":35305572,"size":16,"c_path":"src/overlay002/func_ov002_021ab864.c","mnemonics":"ldr mov msr"}
 {"name":"func_ov000_021ab8b4","module":"ov000","addr":35305652,"size":68,"c_path":"src/overlay000/func_ov000_021ab8b4.c","mnemonics":"cmp beq cmp beq msr ldr ldrh bic strh msr ldr ldrh bic strh msr"}
 {"name":"func_ov009_021ab8c8","module":"ov009","addr":35305672,"size":72,"c_path":"src/overlay009/func_ov009_021ab8c8.c","mnemonics":"push mov ldr cmp beq ldr add add bl mov str str ldr cmp beq bl mov pop"}
-{"name":"func_ov020_021ab964","module":"ov020","addr":35305828,"size":108,"c_path":"src/overlay020/func_ov020_021ab964.c","mnemonics":"push sub mov mul add lsl mov ldr mov str str ldr mov mov bl mov mov str sub add mov mov str bl add pop"}
-{"name":"func_ov020_021aba54","module":"ov020","addr":35306068,"size":108,"c_path":"src/overlay020/func_ov020_021aba54.c","mnemonics":"push sub mov mul add lsl mov ldr mov str str ldr mov mov bl mov mov str sub add mov mov str bl add pop"}
-{"name":"func_ov020_021abac0","module":"ov020","addr":35306176,"size":108,"c_path":"src/overlay020/func_ov020_021abac0.c","mnemonics":"push sub mov mul add lsl mov ldr mov str str ldr mov mov bl mov mov str sub add mov mov str bl add pop"}
+{"name":"Ov020_AddWrongMark","module":"ov020","addr":35305828,"size":108,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push sub mov mul add lsl mov ldr mov str str ldr mov mov bl mov mov str sub add mov mov str bl add pop"}
+{"name":"Ov020_AddRightBar","module":"ov020","addr":35306068,"size":108,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push sub mov mul add lsl mov ldr mov str str ldr mov mov bl mov mov str sub add mov mov str bl add pop"}
+{"name":"Ov020_AddWrongBar","module":"ov020","addr":35306176,"size":108,"c_path":"src/overlay020/ov020_quiz.c","mnemonics":"push sub mov mul add lsl mov ldr mov str str ldr mov mov bl mov mov str sub add mov mov str bl add pop"}
 {"name":"func_ov021_021abb40","module":"ov021","addr":35306304,"size":44,"c_path":"src/overlay021/func_ov021_021abb40.c","mnemonics":"ldr ldr ldr ldr mla str and msr"}
 {"name":"func_ov021_021abb6c","module":"ov021","addr":35306348,"size":92,"c_path":"src/overlay021/func_ov021_021abb6c.c","mnemonics":"str cmp mov beq ldr ldr and lsr bic orr orr str b ldr ldr and lsr bic bic orr str mov msr"}
 {"name":"func_ov021_021abbc8","module":"ov021","addr":35306440,"size":228,"c_path":"src/overlay021/func_ov021_021abbc8.c","mnemonics":"push ldr mov ldrh mov bic strh ldrh and orr orr strh str bl mov mov mov bl mov ldr mov bl add mov mov bl ldr ldr lsl lsr bl bl add add mov mov bl add mov mov bl ldr ldr lsl lsr bl bl mov add mov mov bl mov pop"}
@@ -1802,13 +1802,13 @@
 {"name":"func_ov009_021ad6bc","module":"ov009","addr":35313340,"size":128,"c_path":"src/overlay009/func_ov009_021ad6bc.c","mnemonics":"push ldr bl mov ldr bl mov bl bl ldr bl ldr bl bl bl ldr cmp ldr ldr ldr ldr orr str cmpne movne moveq pop"}
 {"name":"func_ov009_021ad73c","module":"ov009","addr":35313468,"size":152,"c_path":"src/overlay009/func_ov009_021ad73c.c","mnemonics":"push ldr bl ldr bl bl bl bl bl bl bl ldr mvn bl ldr mvn bl ldr ldr cmp beq mov ldr sub bl mov pop bl cmp moveq movne pop"}
 {"name":"func_ov009_021ad7d4","module":"ov009","addr":35313620,"size":88,"c_path":"src/overlay009/func_ov009_021ad7d4.c","mnemonics":"push ldr ldr ldr ldr cmp beq msr cmp beq ldr mov ldr add str str mov pop mov pop"}
-{"name":"func_ov020_021ada1c","module":"ov020","addr":35314204,"size":80,"c_path":"src/overlay020/func_ov020_021ada1c.c","mnemonics":"push ldr ldr ldr ldr cmp beq msr cmp beq ldr ldr add str mov pop mov pop"}
-{"name":"func_ov020_021ada6c","module":"ov020","addr":35314284,"size":8,"c_path":"src/overlay020/ov020_021ada6c.c","mnemonics":"mov msr"}
-{"name":"func_ov020_021ada74","module":"ov020","addr":35314292,"size":280,"c_path":"src/overlay020/func_ov020_021ada74.c","mnemonics":"push lsl and lsr and cmp asr asr movgt movle mov mov mov cmp ble cmp movgt movle b mov str cmp movgt movle cmp movgt bgt cmp movgt movle ldr cmp sub moveq beq rsb bl str movs mov beq ldr cmp bne sub mov lsl bl b cmp bne sub mov lsl bl add b cmp bne sub mov lsl bl add mov mul asrs addmi str pop"}
+{"name":"Ov020_RunQuizScene","module":"ov020","addr":35314204,"size":80,"c_path":"src/overlay020/Ov020_RunQuizScene.c","mnemonics":"push ldr ldr ldr ldr cmp beq msr cmp beq ldr ldr add str mov pop mov pop"}
+{"name":"Ov020_RunQuizCheckScene","module":"ov020","addr":35314284,"size":8,"c_path":"src/overlay020/Ov020_RunQuizCheckScene.c","mnemonics":"mov msr"}
+{"name":"Ov020_Rgb555ToHsv","module":"ov020","addr":35314292,"size":280,"c_path":"src/overlay020/Ov020_Rgb555ToHsv.c","mnemonics":"push lsl and lsr and cmp asr asr movgt movle mov mov mov cmp ble cmp movgt movle b mov str cmp movgt movle cmp movgt bgt cmp movgt movle ldr cmp sub moveq beq rsb bl str movs mov beq ldr cmp bne sub mov lsl bl b cmp bne sub mov lsl bl add b cmp bne sub mov lsl bl add mov mul asrs addmi str pop"}
 {"name":"func_ov008_021ada90","module":"ov008","addr":35314320,"size":24,"c_path":"src/overlay008/func_ov008_021ada90.c","mnemonics":"push bl ldr str pop"}
 {"name":"func_ov000_021adb58","module":"ov000","addr":35314520,"size":24,"c_path":"src/overlay000/ov000_021adb58.c","mnemonics":"push ldr ldr msr pop"}
 {"name":"func_ov000_021adb70","module":"ov000","addr":35314544,"size":44,"c_path":"src/overlay000/func_ov000_021adb70.c","mnemonics":"push ldr ldr ldr cmp popeq ldr msr pop"}
-{"name":"func_ov020_021adb8c","module":"ov020","addr":35314572,"size":408,"c_path":"src/overlay020/func_ov020_021adb8c.c","mnemonics":"push mov mul ldr lsr smull add add mov smull sub mul rsb smull mul smull rsb mul ldr add smull lsr add ldr lsl smull add lsr add asr add lsr add add lsr add rsb mul smull add lsr rsb add mul smull add lsr cmp add addls b b b b b b b mov mov b mov mov b mov mov mov b mov mov mov b mov mov mov b mov mov mov b mov mov mov cmp movgt cmp movgt cmp asr lsl movgt lsl and and and orr orr lsl lsr pop"}
+{"name":"Ov020_HsvToRgb555","module":"ov020","addr":35314572,"size":408,"c_path":"src/overlay020/Ov020_HsvToRgb555.c","mnemonics":"push mov mul ldr lsr smull add add mov smull sub mul rsb smull mul smull rsb mul ldr add smull lsr add ldr lsl smull add lsr add asr add lsr add add lsr add rsb mul smull add lsr rsb add mul smull add lsr cmp add addls b b b b b b b mov mov b mov mov b mov mov mov b mov mov mov b mov mov mov b mov mov mov b mov mov mov cmp movgt cmp movgt cmp asr lsl movgt lsl and and and orr orr lsl lsr pop"}
 {"name":"func_ov000_021adb9c","module":"ov000","addr":35314588,"size":64,"c_path":"src/overlay000/func_ov000_021adb9c.c","mnemonics":"push ldr ldr ldr cmp ldrne mov moveq bl add mov mov bl pop"}
 {"name":"func_ov000_021adbdc","module":"ov000","addr":35314652,"size":64,"c_path":"src/overlay000/func_ov000_021adbdc.c","mnemonics":"push ldr ldr ldr cmp ldrne mov moveq bl add mov mov bl pop"}
 {"name":"func_ov000_021adc1c","module":"ov000","addr":35314716,"size":20,"c_path":"src/overlay000/ov000_021adc1c.c","mnemonics":"ldr mov str msr"}

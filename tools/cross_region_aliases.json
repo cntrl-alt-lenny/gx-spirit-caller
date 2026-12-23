@@ -681,7 +681,7 @@
   },
   {
     "module": "ov020",
-    "name": "data_ov020_021adf80",
+    "name": "gOv020_QuizSteps",
     "addr": "0x021adf80",
     "eur_kind": "data",
     "usa_kind": "bss",
@@ -689,7 +689,7 @@
   },
   {
     "module": "ov020",
-    "name": "data_ov020_021adfa4",
+    "name": "gOv020_SpriteNanrFiles",
     "addr": "0x021adfa4",
     "eur_kind": "data",
     "usa_kind": "bss",

@@ -11,13 +11,13 @@
  *       if (i == 0x16 || i == 0x17) continue;
  *       if (func_02008d1c(1, i) == 0) return;
  *   }
- *   func_02009758(9);
+ *   PlayerTitle_Unlock(9);
  * (r4 = constant 1 first arg, hoisted out of loop.)
  */
 
 extern int func_020097a4(int x);
 extern int func_02008d1c(int a, int b);
-extern void func_02009758(int x);
+extern void PlayerTitle_Unlock(int x);
 
 void func_0201c560(void) {
     int i;
@@ -32,5 +32,5 @@ void func_0201c560(void) {
             return;
         }
     }
-    func_02009758(9);
+    PlayerTitle_Unlock(9);
 }

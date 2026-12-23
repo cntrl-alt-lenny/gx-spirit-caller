@@ -20,7 +20,7 @@ typedef struct {
 extern Global data_02104f4c;
 extern char data_02105989[];
 extern SelfT data_ov014_022350f4;
-extern void func_02009758(int n);
+extern void PlayerTitle_Unlock(int n);
 extern void func_0201ef3c(state_0201ef3c_t *p, void **tasks1, void **tasks2);
 extern char *func_020aadf8(char *dst, const char *src);
 extern unsigned int func_ov014_021b4248(SelfT *self);
@@ -37,11 +37,11 @@ int func_ov014_021b280c(char *self) {
         data_02104f4c.field_a64 = func_ov014_021b4248(&data_ov014_022350f4) | 0x52000000;
         func_020aadf8(data_02105989, self + 0xc);
         data_02104f4c.mode2 = (unsigned char)data_02104f4c.mode;
-        func_02009758(0x26);
-        func_02009758(0x27);
-        func_02009758(0x28);
-        func_02009758(0x29);
-        func_02009758(0x2a);
+        PlayerTitle_Unlock(0x26);
+        PlayerTitle_Unlock(0x27);
+        PlayerTitle_Unlock(0x28);
+        PlayerTitle_Unlock(0x29);
+        PlayerTitle_Unlock(0x2a);
         data_02104f4c.field_a78 = 0;
         data_02104f4c.field_a68 |= 0x10000;
         data_02104f4c.field_a68 |= 1;

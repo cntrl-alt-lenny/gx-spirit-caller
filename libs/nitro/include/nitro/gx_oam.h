@@ -2,7 +2,7 @@
  * nitro/gx_oam.h — hardware OAM (sprite) attribute entry (GXOamAttr).
  *
  * cm-bss-convert-8. Derived directly from this game's own codegen, not
- * copied from an external reference: `func_0207f934` (src/main/) reads
+ * copied from an external reference: `NNS_G2dMakeCellToOams` (src/main/) reads
  * a source table at an exact 6-byte stride as three consecutive `u16`
  * values (`ldrh` at +0, +2, +4 -- attr0/attr1/attr2) and writes them
  * into a destination array at an 8-byte stride. Two independent,

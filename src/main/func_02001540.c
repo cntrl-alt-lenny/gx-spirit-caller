@@ -10,7 +10,7 @@ extern void func_02000e70(void);
 extern void func_02000f84(void);
 extern int func_0200127c(void);
 extern int func_02001448(void);
-extern void func_02009758(int n);
+extern void PlayerTitle_Unlock(int n);
 extern void func_0200a26c(int a0);
 extern void func_02018b70(unsigned int value);
 extern void func_02018e88(int arg0, int arg1, int arg2);
@@ -56,7 +56,7 @@ int func_02001540(void) {
             case 30: p->state = func_02000d4c() - 1; break;
             case 32: p->state = func_02000d4c() - 1; break;
             case 34:
-                func_02009758(0x21);
+                PlayerTitle_Unlock(0x21);
                 func_02018b70(1);
                 func_0200a26c(7);
                 func_0200a26c(10);

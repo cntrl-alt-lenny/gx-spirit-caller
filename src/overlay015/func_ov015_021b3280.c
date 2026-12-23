@@ -15,8 +15,8 @@ extern unsigned int func_02006194(void);
 extern void func_02006110(int *out_a, int *out_b);
 extern void func_ov015_021b3520(void *p, int v);
 extern int func_02037208(int a0, int a1, int a2, int a3);
-extern int func_0207fd28(void *p, int unused1);
-extern int func_0207f934(void *, unsigned short, void *, void *, int *, unsigned short, int);
+extern int NNS_G2dTickCellAnimation(void *p, int unused1);
+extern int NNS_G2dMakeCellToOams(void *, unsigned short, void *, void *, int *, unsigned short, int);
 int func_ov015_021b3280(Obj *o, int dt, State *s, Entry **out) {
  int count = func_0207ec28(s);
  int offset;
@@ -56,11 +56,11 @@ int func_ov015_021b3280(Obj *o, int dt, State *s, Entry **out) {
  if (o->value < o->min) o->value = o->min;
  else if (o->value > o->max) o->value = o->max;
  if (old != o->value) func_02037208(0x38, -1, 0, 1);
- func_0207fd28(o, dt);
+ NNS_G2dTickCellAnimation(o, dt);
  sprite = o->sprite;
  pos[0] = o->left << 12;
  pos[1] = ((o->top + o->step * o->value) << 12) + offset;
- drawn = func_0207f934(*out, (u16)count, sprite, 0, pos, 0, 0);
+ drawn = NNS_G2dMakeCellToOams(*out, (u16)count, sprite, 0, pos, 0, 0);
  cursor = *out;
  cursor += drawn;
  *out = cursor;

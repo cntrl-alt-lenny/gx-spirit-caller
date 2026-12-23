@@ -4,63 +4,63 @@
     .data       start:0x021adde0 end:0x021ae060 kind:data align:32
     .bss        start:0x021ae060 end:0x021aeb00 kind:bss align:32
 
-src/overlay020/func_ov020_021aa4a0.c:
+src/overlay020/Ov020_ExpandNameCodes.c:
     complete
     .text start:0x021aa4a0 end:0x021aa67c
 
-src/overlay020/func_ov020_021aa67c.c:
+src/overlay020/Ov020_MakeQuizPath.c:
     complete
     .text start:0x021aa67c end:0x021aa6cc
 
-src/overlay020/func_ov020_021aa6cc.c:
+src/overlay020/Ov020_LoadQuizIndex.c:
     complete
     .text start:0x021aa6cc end:0x021aa700
 
-src/overlay020/func_ov020_021aa700.c:
+src/overlay020/ov020_quiz.c:
     complete
     .text start:0x021aa700 end:0x021ada1c
     .bss start:0x021ae060 end:0x021aeb00
 
-src/overlay020/func_ov020_021ada1c.c:
+src/overlay020/Ov020_RunQuizScene.c:
     complete
     .text start:0x021ada1c end:0x021ada6c
 
-src/overlay020/ov020_021ada6c.c:
+src/overlay020/Ov020_RunQuizCheckScene.c:
     complete
     .text start:0x021ada6c end:0x021ada74
 
-src/overlay020/func_ov020_021ada74.c:
+src/overlay020/Ov020_Rgb555ToHsv.c:
     complete
     .text start:0x021ada74 end:0x021adb8c
 
-src/overlay020/func_ov020_021adb8c.c:
+src/overlay020/Ov020_HsvToRgb555.c:
     complete
     .text start:0x021adb8c end:0x021add24
 
-src/overlay020/func_ov020_021add24.c:
+src/overlay020/Ov020_RotateHues.c:
     complete
     .text start:0x021add24 end:0x021addc0
 
-src/overlay020/data_ov020_021addc8.c:
+src/overlay020/gOv020_WrongAnswerTexts.c:
     complete
     .rodata start:0x021addc8 end:0x021addd0
 
-src/overlay020/data_ov020_021addd0.c:
+src/overlay020/gOv020_AnimationCounts.c:
     complete
     .rodata start:0x021addd0 end:0x021addd8
 
-src/overlay020/data_ov020_021adf68.c:
+src/overlay020/gOv020_BgFiles.c:
     complete
     .data start:0x021adf68 end:0x021adf80
 
-src/overlay020/data_ov020_021adf80.c:
+src/overlay020/gOv020_QuizSteps.c:
     complete
     .data start:0x021adf80 end:0x021adf9c
 
-src/overlay020/data_ov020_021adfa8.c:
+src/overlay020/gOv020_SpriteNcerFiles.c:
     complete
     .data start:0x021adfa8 end:0x021adfbc
 
-src/overlay020/data_ov020_021adfbc.c:
+src/overlay020/gOv020_QuizFiles.c:
     complete
     .data start:0x021adfbc end:0x021adfdc

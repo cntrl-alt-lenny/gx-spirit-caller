@@ -1,6 +1,6 @@
 /* func_ov018_021ace68: decompose a packed RGB555 pixel (r0) into HSV.
  * *h_out = hue (0-359), *s_out = saturation (0-255), *v_out = value (max channel, 0-248).
- * Same shape as the already-matched siblings func_ov022_021ab4b0.c / func_ov020_021ada74.c.
+ * Same shape as the already-matched siblings func_ov022_021ab4b0.c / Ov020_Rgb555ToHsv.c.
  */
 
 void func_ov018_021ace68(int rgb555, int *h_out, int *s_out, int *v_out) {

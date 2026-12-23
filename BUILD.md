@@ -56,7 +56,8 @@ Matching one function by hand:
    (or `.sp1p2.c`), `.legacy.c` or `.legacy_sp3.c` (see [Toolchain](#toolchain) and
    [`docs/compiler-quirks.md`](docs/compiler-quirks.md), which also lists the
    codegen traps worth checking before iterating).
-3. Write the C in `src/<module>/`, or `libs/…` for SDK code, and give it its
+3. Write the C in `src/<module>/`, or `libs/…` for SDK code, in the style of
+   [`docs/source-style.md`](docs/source-style.md), and give it its
    own unit in the module's `delinks.txt` (`config/<ver>/arm9/delinks.txt`
    for main, `config/<ver>/arm9/overlays/ov<NNN>/delinks.txt` for an overlay):
 
@@ -72,8 +73,9 @@ Matching one function by hand:
    relocations resolved) or `ninja objdiff`, until it is 100%.
    `ninja build/<ver>/path/to/file.ctx.c` writes a preprocessed context to
    paste into decomp.me next to the assembly.
-5. Rename it with `python3.13 tools/rename_symbol.py --cascade func_<addr>
-   Module_FunctionName` (convention below).
+5. Rename it with `python3.13 tools/rename_symbol.py --cascade --version <ver>
+   func_<addr> Module_FunctionName` (convention below), one region at a time:
+   the same address is a different function in another region.
 6. Run the three-region gate, `python3.13 tools/gate3.py --scope all --log
    <log>`, and read its log as [`AGENTS.md`](AGENTS.md) § Evidence describes;
    then run the reference check and the fake-match lint (below).
@@ -104,7 +106,7 @@ the ledger. The ones you run yourself:
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
 | `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
 | `progress.py --version <ver>` | The progress number any report quotes |
-| `rename_symbol.py --cascade` | Renaming a symbol in every region's config and in `src/` |
+| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version` |
 | `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it again after EUR changed |
 | `port_to_region.py` | Porting one EUR match to USA or JPN by fingerprint |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |

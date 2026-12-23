@@ -13,7 +13,7 @@ extern void func_0201e964(int mode, int h2c, void *cfg, int z3,
                           int s0, int s1, int s2, int s3,
                           int s4, int s5, int s6, int s7);
 extern void func_0201e7ec(int h, int x);
-extern void func_0207fd28(int h, int flags);
+extern void NNS_G2dTickCellAnimation(int h, int flags);
 
 void func_ov017_021b3fa4(int table, int idx, int pal, Box *box) {
     int cfg[2];
@@ -24,5 +24,5 @@ void func_ov017_021b3fa4(int table, int idx, int pal, Box *box) {
     func_0201e964(2, *(int *)(h + 0x2c), cfg, 0, 0, 0, box->f8, box->f6, 0, 0, 0, 0);
     if (pal != -1) return;
     func_0201e7ec(h, 1);
-    func_0207fd28(h, 0x1000);
+    NNS_G2dTickCellAnimation(h, 0x1000);
 }

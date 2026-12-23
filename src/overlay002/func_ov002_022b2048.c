@@ -22,7 +22,7 @@ extern u16 data_ov002_022cc822[][4];
 extern int data_ov002_022d1400[];
 extern int data_ov002_022d0f2c[];
 extern unsigned int func_02006164(void);
-extern void func_02009758(int n);
+extern void PlayerTitle_Unlock(int n);
 extern unsigned int func_020117ac(int i);
 extern void func_0202ba94(int arg0,int arg1);
 extern int func_02034784(void);
@@ -78,7 +78,7 @@ void func_ov002_022b2048(State *p) {
             if (func_02006164() != 0 || (data_02104bac[0x2a] & 1)) {
                 data_02104f4c.points += p->remaining; p->remaining = 0;
             } else { p->remaining--; data_02104f4c.points++; }
-            if (data_02104f4c.points >= 100000) func_02009758(8);
+            if (data_02104f4c.points >= 100000) PlayerTitle_Unlock(8);
             if (p->remaining % 8 == 0) func_02037208(64,-1,0,1);
             busy = 1;
         }

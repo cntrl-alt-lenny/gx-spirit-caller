@@ -83,7 +83,7 @@ extern int func_020373cc(int, int, int, int);
 extern void func_0207deb0(Ov012Heap *heap, int a, int b);
 extern void func_0207e124(unsigned int slots, int callbacks);
 extern void func_0207e370(int size, int flag);
-extern void func_0207fd28(void *p, int value);
+extern void NNS_G2dTickCellAnimation(void *p, int value);
 extern void func_0208232c(void);
 extern void func_0208c8b0(unsigned int v);
 extern void func_0208c8cc(u32 a, u32 b, u32 c);
@@ -568,7 +568,7 @@ void func_ov012_021caea8(int idx, int a1, int a2, int a3, void *a4, int a5) {
 
     if (a1 == -1) {
         func_0201e7ec(self, 1);
-        func_0207fd28(self, 0x1000);
+        NNS_G2dTickCellAnimation(self, 0x1000);
     }
 }
 

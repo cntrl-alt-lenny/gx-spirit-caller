@@ -4,9 +4,9 @@
  *
  *     push  {r3, lr}
  *     ldr   r0, [pc, #12]             ; r0 = &data_ov010_021b8ce4 (pool reloc)
- *     bl    func_0207f884             ; helper1(&data_ov010_021b8ce4)
+ *     bl    NNS_G2dInitImageProxy             ; helper1(&data_ov010_021b8ce4)
  *     ldr   r0, [pc, #8]              ; r0 = &data_ov010_021b8cd0
- *     bl    func_0207f85c             ; helper2(&data_ov010_021b8cd0)
+ *     bl    NNS_G2dInitImagePaletteProxy             ; helper2(&data_ov010_021b8cd0)
  *     pop   {r3, pc}
  *     .word data_ov010_021b8ce4
  *     .word data_ov010_021b8cd0
@@ -18,12 +18,12 @@
  * See `func_ov002_021b0c34.c` for the recipe rationale.
  */
 
-extern int func_0207f884(void *arg);
-extern int func_0207f85c(void *arg);
+extern int NNS_G2dInitImageProxy(void *arg);
+extern int NNS_G2dInitImagePaletteProxy(void *arg);
 extern char data_ov010_021b8ce4[];
 extern char data_ov010_021b8cd0[];
 
 void func_ov010_021b2bf8(void) {
-    func_0207f884(data_ov010_021b8ce4);
-    func_0207f85c(data_ov010_021b8cd0);
+    NNS_G2dInitImageProxy(data_ov010_021b8ce4);
+    NNS_G2dInitImagePaletteProxy(data_ov010_021b8cd0);
 }

@@ -13,7 +13,7 @@ typedef struct {
 extern u16 func_0207ec28(State *s);
 extern void func_02006110(int *out_a,int *out_b);
 extern unsigned int func_02006164(void);
-extern u16 func_0207f934(void *,u16,void *,void *,Vec *,u16,int);
+extern u16 NNS_G2dMakeCellToOams(void *,u16,void *,void *,Vec *,u16,int);
 int func_ov005_021ab858(Obj *p,int step,State *s,char **out) {
  int available=func_0207ec28(s);
  int changed=0;
@@ -51,7 +51,7 @@ int func_ov005_021ab858(Obj *p,int step,State *s,char **out) {
    if(item->id!=0x3fff) {
     int n;
     v.x=item->x<<12; v.y=item->y<<12;
-    n=func_0207f934(*out,(u16)available,p->images[item->id],0,&v,0,0);
+    n=NNS_G2dMakeCellToOams(*out,(u16)available,p->images[item->id],0,&v,0,0);
     available-=n;
     *out+=n*8;
     p->used+=n;

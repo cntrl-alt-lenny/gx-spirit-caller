@@ -21,7 +21,7 @@ extern void func_0207f610(Hdr1 *, int, int, int *);
 extern void func_0207f510(Hdr2 *, int, int, Out *);
 extern void Task_Invoke(void *);
 extern void Copy32(void *, void *, int);
-extern int func_0207e638(int *, unsigned);
+extern int NNS_G2dGetCellDataByIdx(int *, unsigned);
 extern void func_0208c884(unsigned short *, int);
 extern int func_020373cc(int,int,int,int);
 int func_ov022_021aaa34(void) {
@@ -39,7 +39,7 @@ int func_ov022_021aaa34(void) {
     data_ov022_021abaa0.task878 = func_0201ed3c((int)&data_ov022_021ac368,(int)data_ov022_021ab9a0[6]);
     for (i=0;i<13;i++) {
         int id = data_ov022_021ab8e4[data_02104f4c.mode].slots[i];
-        if (id != -1) state->entries[i] = func_0207e638(state->resource,(unsigned short)id);
+        if (id != -1) state->entries[i] = NNS_G2dGetCellDataByIdx(state->resource,(unsigned short)id);
     }
     data_ov022_021abaa0.duration = 0x14000;
     data_ov022_021abaa0.timer = 0x14000;

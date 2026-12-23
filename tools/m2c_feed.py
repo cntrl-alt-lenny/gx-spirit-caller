@@ -295,14 +295,14 @@ def retrieve_fewshot(region: str, obj: str, func: str, k: int,
     # corpus, where func_ names are unique (unlike raw addresses, which
     # collide across overlay-swap siblings -- see brief 604's own probe).
     self_index = next((i for i, row in enumerate(corpus) if row["name"] == func), None)
-    ranking = index.rank(query, exclude=self_index)[:k]
-
-    out = []
-    for i in ranking:
+    out: list[FewshotExample] = []
+    for i in index.rank(query, exclude=self_index):
+        if len(out) >= k:
+            break
         row = corpus[i]
         c_path = ROOT / row["c_path"]
         if not c_path.is_file():
-            continue
+            continue  # the corpus is older than the tree; take the next best
         out.append(FewshotExample(row["name"], row["module"], row["addr"],
                                    c_path.read_text()))
     return out

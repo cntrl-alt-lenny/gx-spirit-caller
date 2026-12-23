@@ -49,7 +49,8 @@ ninja sha1                        # round-trip build + verify byte-identical
 
 You supply your own clean dump; this repo never ships ROMs. Full per-OS setup,
 project layout, conventions and the toolchain table are in
-**[BUILD.md](BUILD.md)**; the rules for contributors and agents are in
+**[BUILD.md](BUILD.md)**; how the source should read is in
+**[docs/source-style.md](docs/source-style.md)**; the rules for contributors and agents are in
 **[AGENTS.md](AGENTS.md)**.
 
 ## How matching works
