@@ -26,7 +26,8 @@ typedef struct {
 } WMParentParam;
 
 enum {
-    WH_STATE_BUSY = 4,
+    WH_STATE_BUSY = 3,          /* the driver works on a request */
+    WH_STATE_CONNECTED = 4,
     WH_STATE_DATA_SHARING = 5,
     WH_STATE_KEY_SHARING = 6,
     WH_STATE_ERROR = 9
@@ -83,9 +84,9 @@ typedef struct WhWork {
     u16 connectedAids;
     int error;
     u32 random;
-    u16 aid;
     u16 channel;
-    u16 channelBitmap;
+    u16 busyRatio;              /* lowest measured, in per cent */
+    u16 quietChannels;          /* the channels with that ratio */
     u8 reserved62[0x1e];
     u8 wmBuffer[0xf00];
     u8 sendBuffer[0xe0];

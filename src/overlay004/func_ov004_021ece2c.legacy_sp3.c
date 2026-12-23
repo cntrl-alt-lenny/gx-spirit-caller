@@ -19,5 +19,5 @@ void func_ov004_021ece2c(void) {
         SetObjPosition(data_ov004_02293bb4->signal[i], 0xd2, y + 1);
         y += 0x1c;
     }
-    data_ov004_02293bb4->unk_56 = 1;
+    data_ov004_02293bb4->scrolled = 1;
 }

@@ -7,8 +7,12 @@
 
 #include "ov004_setup_ui.h"
 #include "ov004_setup_address.h"
+#include "ov004_setup_dialog.h"
 #include "ov004_setup_digits.h"
+#include "ov004_setup_fade.h"
 #include "ov004_setup_keyboard.h"
+#include "ov004_setup_networks.h"
+#include "ov004_setup_numpad.h"
 #include "ov004_setup_profile.h"
 #include "ov004_setup_slots.h"
 #include "ov004_setup_text.h"
@@ -75,19 +79,6 @@ typedef struct {
     u16 unk_02;
     int offset;
 } UiCell;
-
-/* Screen fades, one per display. */
-typedef struct {
-    UiTask *task;
-    s16 timer;
-    u16 limit;
-    u8 unk_08;
-    u8 active;
-} Fade;
-
-typedef struct {
-    Fade fades[2];
-} FadeWork;
 
 /* Text. */
 typedef struct {
@@ -286,20 +277,20 @@ typedef struct {
     void *palette;
     void *map;
     void *background;
-    UiOam *security[5];
-    UiOam *signal[5];
+    UiOam *security[NETWORK_ROWS];
+    UiOam *signal[NETWORK_ROWS];
     UiTask *scrollTask;
     UiTask *task;
     u16 maxScroll;
-    u16 securityChars[3];
-    u16 signalChars[4];
+    u16 securityChars[SECURITY_KINDS];
+    u16 signalChars[SIGNAL_LEVELS];
     s8 pressed;
     u8 visibleCount;
     u8 selected;
     u8 count;
     u8 confirmed;
     u8 delay;
-    u8 unk_56;
+    u8 scrolled;                /* the rows have moved, their background not yet */
     u8 disabled;
     u8 scrollRefused;
     u8 refused;
@@ -356,7 +347,7 @@ typedef struct ScanCallback {
 typedef struct {
     u8 wirelessWork[0xf00];
     u8 scanBuf[0x400];
-    Network found[20];
+    Network found[NETWORK_MAX];
     ScanParam scan;
     WirelessStatus status;
     u8 stopped;
@@ -511,7 +502,6 @@ extern ShareWork *data_ov004_02293c6c;
 extern FileWork *data_ov004_02293c70;
 extern UiSpriteScreen *data_ov004_02293c74;
 extern UiCell *data_ov004_02293c78[];
-extern FadeWork *data_ov004_02293c80;
 extern TextWork *data_ov004_02293c84;
 extern void *data_ov004_02293c88;       /* the heap */
 extern InputWork *data_ov004_02293c94;

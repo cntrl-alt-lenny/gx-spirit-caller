@@ -20,6 +20,8 @@ enum {
 #define KEYBOARD_ROWS 4
 #define KEYBOARD_COLUMNS 12
 #define KEYBOARD_LAYOUTS 3
+#define KEYBOARD_BUTTON_ROW KEYBOARD_ROWS
+#define KEYBOARD_SLIDE_STEP 12      /* pixels a row moves per frame */
 
 enum {
     KEYBOARD_PLAIN,
@@ -65,6 +67,8 @@ extern const UiPoint data_ov004_02209064[2];
 
 /* Moves the cursor to the key next to it: 0 left, 1 up, 2 right, 3 down. */
 extern void func_ov004_021e44b0(int direction);
+/* Moves a row to `y`: 0 to 3 the characters', 4 the two buttons'. */
+extern void func_ov004_021e4b78(int layout, int row, int y);
 /* Switches to a layout. */
 extern void func_ov004_021e4aec(int layout);
 /* Caps and shift, on or off. */

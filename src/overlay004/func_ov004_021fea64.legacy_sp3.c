@@ -1,11 +1,11 @@
 #include "ov004_wifi.h"
 
 void func_ov004_021fea64(UiTask *task, void *arg) {
-    Fade *fade = arg;
-    fade->timer++;
-    if (fade->timer < fade->limit) {
+    UiFade *fade = arg;
+    fade->frame++;
+    if (fade->frame < fade->frames) {
         return;
     }
-    fade->active = 0;
+    fade->running = 0;
     func_ov004_02200aac(1, task);
 }

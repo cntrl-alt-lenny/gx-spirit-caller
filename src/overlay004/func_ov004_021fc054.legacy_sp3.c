@@ -17,12 +17,12 @@ void func_ov004_021fc054(MeasureCallback *r) {
         data_ov004_02293c64(0x8000000, data_ov004_0220b3b8, r->channel, r->busyRatio);
     }
     channel = r->channel;
-    if (data_ov004_02293c68->channel > r->busyRatio) {
-        data_ov004_02293c68->channel = r->busyRatio;
-        data_ov004_02293c68->channelBitmap = 1 << (channel - 1);
+    if (data_ov004_02293c68->busyRatio > r->busyRatio) {
+        data_ov004_02293c68->busyRatio = r->busyRatio;
+        data_ov004_02293c68->quietChannels = 1 << (channel - 1);
     } else {
-        if (data_ov004_02293c68->channel == r->busyRatio) {
-            data_ov004_02293c68->channelBitmap |= 1 << (channel - 1);
+        if (data_ov004_02293c68->busyRatio == r->busyRatio) {
+            data_ov004_02293c68->quietChannels |= 1 << (channel - 1);
         }
     }
     ret = func_ov004_021fc130(channel + 1);
