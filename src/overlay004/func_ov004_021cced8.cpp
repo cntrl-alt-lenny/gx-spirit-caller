@@ -27,7 +27,7 @@ extern int func_0201d47c(Picture *picture);
 extern int func_0201e5b8(Picture *picture);
 extern int OS_SPrintf(char *buffer, const char *format, ...);
 extern int func_020a7440(u8 *a, u8 *b, int count);
-extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, int p, int index);
+extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, int priority, int index);
 extern void func_ov004_021cb568(int x, int y, int w, int h);
 extern void func_ov004_021cb63c(int index, int text, int width);
 extern void func_ov004_021cb778(int x, int y, int tile, int pal, int width);

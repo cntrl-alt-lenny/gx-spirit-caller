@@ -1,6 +1,6 @@
 typedef struct { int scale; int mode; int unused[2]; void *entry; } Record;
 extern char data_ov004_0220b500[];
-extern void func_ov004_021ca0a4(Record *self, int a, int x, int y, void *p, int index);
+extern void func_ov004_021ca0a4(Record *self, int a, int x, int y, int priority, int index);
 void func_ov004_021d9b98(void) {
     char *b = data_ov004_0220b500;
     int i, y;

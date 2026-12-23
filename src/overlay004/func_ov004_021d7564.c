@@ -1,6 +1,6 @@
 #include "game/ov004_core.h"
 
-extern void func_ov004_021ca0a4(Ov004SpriteSheet *self, int a, int x, int y, void *p, int index);
+extern void func_ov004_021ca0a4(Ov004SpriteSheet *self, int a, int x, int y, int priority, int index);
 extern void func_ov004_021d705c(int x, int y, int tile, int pal, int width);
 extern void func_ov004_021d7118(int x, int y, int width, int height);
 extern char data_021040ac[];
@@ -41,20 +41,20 @@ void func_ov004_021d7564(void) {
         /* &base->textWidths[i] (0x3ca4), widths[5] being the choice's text; the
          * member form does not match. */
         widths = (int *)((char *)base + (unsigned int)i * 4 + 0x3ca4);
-        func_ov004_021ca0a4(&base->sprites, 2, x + 48 - widths[5] / 2, y + 13, (void *)2, index);
-        func_ov004_021ca0a4(&base->sprites, 2, x + 64 + widths[5] / 2, y + 13, (void *)2, index);
+        func_ov004_021ca0a4(&base->sprites, 2, x + 48 - widths[5] / 2, y + 13, 2, index);
+        func_ov004_021ca0a4(&base->sprites, 2, x + 64 + widths[5] / 2, y + 13, 2, index);
         if (i == base->selection && base->unk9c != 0) {
             if (base->unk9c < 0)
-                func_ov004_021ca0a4(&base->sprites, 2, left, z, (void *)2, 14);
+                func_ov004_021ca0a4(&base->sprites, 2, left, z, 2, 14);
             else
-                func_ov004_021ca0a4(&base->sprites, 2, 182 - offset, z, (void *)2, 15);
+                func_ov004_021ca0a4(&base->sprites, 2, 182 - offset, z, 2, 15);
         }
         if (i == 3 && base->unk3cc8 != 0) {
-            func_ov004_021ca0a4(&base->sprites, 2, left, z, (void *)2, 16);
-            func_ov004_021ca0a4(&base->sprites, 2, 182 - offset, z, (void *)2, 16);
+            func_ov004_021ca0a4(&base->sprites, 2, left, z, 2, 16);
+            func_ov004_021ca0a4(&base->sprites, 2, 182 - offset, z, 2, 16);
         }
     }
     if (base->selection == 4 && base->unk9c != 0)
-        func_ov004_021ca0a4(&base->sprites, 2, 25, 151, (void *)2, 17);
+        func_ov004_021ca0a4(&base->sprites, 2, 25, 151, 2, 17);
     func_ov004_021d705c(x, 156, 4, 2, 128);
 }

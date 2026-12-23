@@ -22,7 +22,7 @@ extern int func_0201d47c(Obj *);
 extern int func_0201e5b8(Obj *);
 extern signed long OS_SPrintf(signed char *,const signed char *,...);
 extern int func_020a7440(unsigned char *,unsigned char *,int);
-extern void func_ov004_021ca0a4(Ov004SpriteSheet *,int,int,int,void *,int);
+extern void func_ov004_021ca0a4(Ov004SpriteSheet *,int,int,int,int,int);
 extern void func_ov004_021d9ef0(int,int,int,int);
 extern void func_ov004_021d9fc4(int,void *,int);
 extern void func_ov004_021da100(int,int,int,int,int);
@@ -83,13 +83,13 @@ void func_ov004_021db148(int idx) {
    sprite.tile=(pos/128)|0x2800;
    *(Sprite *)func_02005dac(2,0)=sprite;
    func_ov004_021da100(b->slide+64,y-b->scroll,slot+1,2,128);
-   func_ov004_021ca0a4(&b->sprites,2,b->slide+196,idx*48+45-b->scroll,(void *)2,(e->kind!=6 && e->kind!=5)+32);
+   func_ov004_021ca0a4(&b->sprites,2,b->slide+196,idx*48+45-b->scroll,2,(e->kind!=6 && e->kind!=5)+32);
    {
     func_ov004_021da100(b->slide+64,idx*48+59-b->scroll,(e->kind==5)+6+(e->kind==3)*2+((e->kind==2)?1:0)*3,3,128);
    }
    {
     int tile; if(e->kind!=6) tile=21; else tile=(idx==b->unka8)+12;
-    func_ov004_021ca0a4(&b->sprites,2,b->slide+61,(y=idx*48+53)-b->scroll,(void *)3,tile);
+    func_ov004_021ca0a4(&b->sprites,2,b->slide+61,(y=idx*48+53)-b->scroll,3,tile);
    }
    if(b->slide==0 && b->busy==0 && idx==b->selection) func_ov004_021d9ef0(b->slide+61,y-b->scroll,133,24);
   }

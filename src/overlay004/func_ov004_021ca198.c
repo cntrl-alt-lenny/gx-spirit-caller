@@ -58,8 +58,8 @@ extern void func_02001d0c(state_t *,int,int);
 extern void func_02001d68(int);
 extern void Task_Invoke(void *);
 extern void func_02001e94(Dims02001e94 *,u16 *,int,int);
-extern void func_02004f58(int,int,int,int,int,int);
-extern int func_020054a4(int,int);
+extern void func_02004f58(void *text, char *string, char *dest, int x, int y, int size);
+extern int func_020054a4(char *string, int size);
 extern void func_020057dc(void *);
 extern void func_0200592c(void);
 extern void func_02005bfc(int);
@@ -88,7 +88,7 @@ extern int func_0202adf8(int);
 extern void func_0202ae1c(int);
 extern void func_0202af40(void);
 extern void func_0202c070(int);
-extern int func_0202c0c0(int);
+extern char *func_0202c0c0(int);
 extern void func_0202c1ac(void);
 extern void func_02032624(void *);
 extern int func_02034810(void);
@@ -203,7 +203,7 @@ void func_ov004_021ca4f8(void) {
     Image a;
     Image b;
     u16 colors[16];
-    int text;
+    char *text;
     char *dest;
     func_0208cf58(); func_0208cf44(); func_0208cf20(); func_0208cefc(); func_0208cee8(); func_0208ced4();
     func_0208da2c(2); func_0208d8c0(1); func_0208d7ac(0x40); func_0208d6f4(0x20);
@@ -273,7 +273,7 @@ void func_ov004_021ca4f8(void) {
     text=func_0202c0c0(self->unk40+0x3ca);
     dest=(char *)func_0208df0c();
     func_02094504(0,dest+0x20,0x800);
-    func_02004f58((int)&data_02102c90,text,(int)dest+0x20,0x80-func_020054a4(text,0xc)/2,4,0xc);
+    func_02004f58(&data_02102c90,text,dest+0x20,0x80-func_020054a4(text,0xc)/2,4,0xc);
     func_02001e94((Dims02001e94 *)&data_02102c90,func_0208e1cc()+0x260,1,2);
     REG32(0x04000000)=(REG32(0x04000000)&~0x1f00)|0x1e00;
     func_0208c940();
@@ -324,7 +324,7 @@ int func_ov004_021cab44(void) {
     func_0208e2f4((u16 *)0x04001050,28,-16);
     func_0208c884((u16 *)0x0400106c,0);
     switch((int)func_0201d040()) { case 1: case 2:
-        func_ov004_021d8798(data_ov004_022915e8,(void *)func_0202c0c0(0xe8),1);
+        func_ov004_021d8798(data_ov004_022915e8,func_0202c0c0(0xe8),1);
         { int n=data_021040ac.recordIndex;
           if(n>=0) {
             switch(data_021040ac.result) {

@@ -1,6 +1,6 @@
 #include "game/ov004_core.h"
 
-extern void func_ov004_021ca0a4(Ov004SpriteSheet *self, int a, int x, int y, void *p, int index);
+extern void func_ov004_021ca0a4(Ov004SpriteSheet *self, int a, int x, int y, int priority, int index);
 extern void func_ov004_021d705c(int x, int y, int tile, int pal, int width);
 extern void func_ov004_021d7118(int x, int y, int width, int height);
 extern int func_020342f0(void);
@@ -29,7 +29,7 @@ void func_ov004_021d71ec(void) {
             if (base->unk9c != 0) index = i + 9;
         }
         if (a == 256 && i != 0 && i == base->unk3c8c) index = i * 2 + 1;
-        func_ov004_021ca0a4(&base->sprites, 2, x, y, (void *)3, index);
+        func_ov004_021ca0a4(&base->sprites, 2, x, y, 3, index);
         if (a == 0) {
             offset = 12;
             if (base->textWidths[i] > 128)
@@ -37,7 +37,7 @@ void func_ov004_021d71ec(void) {
             func_ov004_021d705c(x + offset, y + 17, i, 2, 192);
         }
         if (i == 1 && func_020342f0() != 0 && (*(int *)(data_021040ac + 0x38) & 32)) {
-            func_ov004_021ca0a4(&base->sprites, 2, x + 2, y + 2, (void *)2, 28);
+            func_ov004_021ca0a4(&base->sprites, 2, x + 2, y + 2, 2, 28);
         }
     }
 }

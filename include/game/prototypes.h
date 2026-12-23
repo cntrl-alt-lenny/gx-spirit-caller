@@ -306,7 +306,7 @@ extern void func_02012560(int, int);
 extern int func_0201397c(int);
 extern int func_02013998(int);
 extern int func_020139a0(int);
-extern void func_020139b4(void);
+extern int func_020139b4(void);
 extern void func_020139c4(void);
 extern void func_020139d4(void);
 extern int func_020139e4(int);

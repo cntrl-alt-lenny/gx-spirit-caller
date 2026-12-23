@@ -13,7 +13,7 @@ extern triple_020822a0_t data_ov004_02200e00;
 extern triple_020822c8_t data_ov004_02200df4;
 extern char data_021a1974[];
 extern int func_ov004_021d2550(void);
-extern void func_ov004_021ca0a4(Ov004SpriteSheet *self,int a,int x,int y,void *p,int index);
+extern void func_ov004_021ca0a4(Ov004SpriteSheet *self,int a,int x,int y,int priority,int index);
 extern int func_02037208(int a,int b,int c,int d);
 typedef struct { int f0, f4; short next, f0a; } Node;
 extern Node *func_02005dac(int which, int slot_i);
@@ -45,16 +45,16 @@ int func_ov004_021d2628(void) {
     u16 tile;
     touch=func_ov004_021d2550();
     rec=(int)&data_ov004_0220b500.sprites;
-    func_ov004_021ca0a4((Ov004SpriteSheet *)rec,2,8,9,(void *)2,13);
-    func_ov004_021ca0a4((Ov004SpriteSheet *)rec,2,10,10,(void *)2,14);
+    func_ov004_021ca0a4((Ov004SpriteSheet *)rec,2,8,9,2,13);
+    func_ov004_021ca0a4((Ov004SpriteSheet *)rec,2,10,10,2,14);
     {
     x=113;
     n=*(int *)(data_02104f4c+0xa60);
     if(n>9999999)n=9999999;
-    func_ov004_021ca0a4(&s->sprites,2,x,9,(void *)2,25);
+    func_ov004_021ca0a4(&s->sprites,2,x,9,2,25);
     x-=14;
     do {
-        func_ov004_021ca0a4(&s->sprites,2,x,9,(void *)2,n%10+15);
+        func_ov004_021ca0a4(&s->sprites,2,x,9,2,n%10+15);
         n/=10;
         x-=11;
     }while(n>0);
@@ -71,7 +71,7 @@ int func_ov004_021d2628(void) {
         obj.attr2=0x2c00 | size;
         func_020944a4((int)&obj,(int)func_02005dac(2,0),6);
     }
-    func_ov004_021ca0a4(&s->sprites,2,224,164,(void *)1,touch);
+    func_ov004_021ca0a4(&s->sprites,2,224,164,1,touch);
     if(func_0202c9b0()!=0) {
         int alpha=4096;
         if(s->step==15) {

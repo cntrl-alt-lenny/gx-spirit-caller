@@ -1,6 +1,5 @@
 extern int func_ov011_021caafc(int *arg0, int *arg1);
-/* Both helpers are labelled void, but this caller takes their r0 results.
- * The assembly helper reads mode and index. The forwarder returns 0201397c's result. */
+/* The assembly helper reads mode and index, and returns a value in r0. */
 extern int func_02018b14(int mode, int index);
 extern int func_020139b4(void);
 extern void func_ov000_021af4d8(int a, int b, int c);

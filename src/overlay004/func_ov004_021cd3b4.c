@@ -33,7 +33,7 @@ extern void Task_Invoke(void *p);
 extern char *func_0202c0c0(int id);
 extern Sprite *func_02005dac(int kind, int slot);
 extern void func_ov004_021cb778(int x, int y, int tile, int pal, int width);
-extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, void *p, int index);
+extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, int priority, int index);
 extern void func_ov004_021cb568(int x, int y, int w, int h);
 extern void func_02094504(int value, void *dest, int size);
 
@@ -71,8 +71,8 @@ void func_ov004_021cd3b4(void) {
         sprite.tile = 0x2881;
         *func_02005dac(2, 0) = sprite;
         func_ov004_021cb778(0x4e, 0x81 - s->scroll, 2, 2, 0x80);
-        func_ov004_021ca0a4(&s->sprites, 2, 9, 0x63 - s->scroll, (void *)3, (s->action == 1 ? 1 : 0) + 0xf);
-        func_ov004_021ca0a4(&s->sprites, 2, 0x75, 0x63 - s->scroll, (void *)3, (s->action == 2 ? 1 : 0) + 0xf);
+        func_ov004_021ca0a4(&s->sprites, 2, 9, 0x63 - s->scroll, 3, (s->action == 1 ? 1 : 0) + 0xf);
+        func_ov004_021ca0a4(&s->sprites, 2, 0x75, 0x63 - s->scroll, 3, (s->action == 2 ? 1 : 0) + 0xf);
         func_ov004_021cb778(-4, 0x68 - s->scroll, 3, 3, 0x80);
         func_ov004_021cb778(0x68, 0x68 - s->scroll, 4, 3, 0x80);
         if (s->selection == 0) {

@@ -23,7 +23,7 @@ extern int func_0208e014(void);
 extern u16 *func_0208e1cc(void);
 extern void func_020944a4(int,int,int);
 extern void MI_Copy36B(const void *,void *);
-extern void func_ov004_021ca0a4(Ov004SpriteSheet *,int,int,int,void *,int);
+extern void func_ov004_021ca0a4(Ov004SpriteSheet *,int,int,int,int,int);
 extern void *func_ov004_021ca128(Ov004SpriteSheet *,int,int,int,char *,int);
 extern void func_ov004_021cfd6c(int,int,int);
 extern void func_ov004_021d0168(int);
@@ -120,8 +120,8 @@ void func_ov004_021d1b08(void) {
         func_ov004_021ca128(REC,2,0xe7,0x51,0,1);
         func_0207fd28(state->sprites.unk14,0x1000);
         func_0207fd28(state->sprites.unk18,0x1000);
-        func_ov004_021ca0a4(REC,2,0x2f,0x89,(void *)3,(state->unk9c==1)+10);
-        func_ov004_021ca0a4(REC,2,0x84,0x89,(void *)3,(state->unka0==1)+10);
+        func_ov004_021ca0a4(REC,2,0x2f,0x89,3,(state->unk9c==1)+10);
+        func_ov004_021ca0a4(REC,2,0x84,0x89,3,(state->unka0==1)+10);
     }
     if(func_0202c9b0()!=0) {
         n=0x1000;

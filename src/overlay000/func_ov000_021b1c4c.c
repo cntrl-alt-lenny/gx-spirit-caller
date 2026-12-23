@@ -16,7 +16,6 @@ struct SystemWork {
 };
 
 extern char *func_02018b94(void);
-/* The forwarder leaves the int result of func_0201397c in r0. */
 extern int func_020139b4(void);
 extern void func_02018b34(int value);
 extern char *GetSystemWork(void);

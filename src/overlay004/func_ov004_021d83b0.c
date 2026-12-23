@@ -3,7 +3,7 @@
 extern int func_0202c0c0(int id);
 extern void func_ov004_021c9dd4(void *, void *, int, int);
 extern void func_ov004_021c9ef0(int selfv);
-extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, void *p, int index);
+extern void func_ov004_021ca0a4(Ov004SpriteSheet *sheet, int a, int x, int y, int priority, int index);
 extern void func_ov004_021d6f20(int a, int b, int c);
 extern void func_ov004_021d71ec(void);
 extern void func_ov004_021d7440(int arg0);
@@ -55,7 +55,7 @@ int func_ov004_021d83b0(void) {
     case 4: v = b->transition; break;
     default: v = 0; break;
     }
-    func_ov004_021ca0a4(&b->sprites, 2, 0xe0, 0xa4 + (v * 0x20) / 0x100, (void *)2, 0xc + (b->unka0 == 1));
+    func_ov004_021ca0a4(&b->sprites, 2, 0xe0, 0xa4 + (v * 0x20) / 0x100, 2, 0xc + (b->unka0 == 1));
     switch (b->step) {
     case 5:
         v = b->transition;

@@ -54,7 +54,6 @@ extern unsigned int func_02006194(void);
 extern void *func_02006c0c(const void *name, int align, int flags);
 extern int func_0200a3b8(void);
 extern int func_0200a40c(void);
-/* The C forwarder is typed void, but its original returns the forwarded r0. */
 extern int func_020139b4(void);
 extern int func_02018b48(void);
 extern int *func_02018b94(void);
@@ -625,10 +624,10 @@ void func_ov012_021cb088(void) {
         unsigned int keys = data_02104bac.keys;
         if (keys & 0xf0) {
             if (!p->selection) p->selection = 1;
-            else if (keys & 0x40) p->selection = nav.map[p->selection][-4];
-            else if (keys & 0x80) p->selection = nav.map[p->selection][-3];
-            else if (keys & 0x10) p->selection = nav.map[p->selection][-2];
-            else if (keys & 0x20) p->selection = nav.map[p->selection][-1];
+            else if (keys & 0x40) p->selection = (nav.map - 1)[p->selection][0];
+            else if (keys & 0x80) p->selection = (nav.map - 1)[p->selection][1];
+            else if (keys & 0x10) p->selection = (nav.map - 1)[p->selection][2];
+            else if (keys & 0x20) p->selection = (nav.map - 1)[p->selection][3];
             func_02037208(0x38, -1, 0, 1);
         } else {
             if (!(keys & 1)) return;

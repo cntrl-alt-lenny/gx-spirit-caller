@@ -25,11 +25,11 @@ int func_ov002_021fd270(Card *self, Card *other) {
     int result = 0;
     int side = self->side ^ self->flip;
     int cost;
-    if (func_ov002_021fca38(self)) return result;
+    if (func_ov002_021fca38(self)) return 0;
     if (other) {
         int rank = func_02030c7c(self->id);
-        if (rank < func_02030c7c(other->id)) return result;
-        if (other->id == 0x19a3 && !func_0202e234(self->id)) return result;
+        if (rank < func_02030c7c(other->id)) return 0;
+        if (other->id == 0x19a3 && !func_0202e234(self->id)) return 0;
     }
     cost = func_ov002_021f3458(self);
     if (self->zone == 11) cost += func_ov002_021bb068(0x132c) * 500;

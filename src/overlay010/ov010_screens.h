@@ -133,7 +133,6 @@ extern u32 func_02006194(void);
 extern void func_0200a7a4(u32 *out);
 extern void func_02012560(int a, int b);
 extern int func_0201261c(void);
-/* Declared void where it is defined, but it leaves its callee's result in r0. */
 extern int func_020139b4(void);
 extern int func_0202adf8(int *text);
 extern char *func_0202c0c0(int id);
