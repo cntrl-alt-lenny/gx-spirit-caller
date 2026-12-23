@@ -21017,3 +21017,16 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0224f7a0	ov002	132	default	factory	shipped	100	n/a		factory-1223-FX	
 0x02255148	ov002	140	default	factory	shipped	100	n/a		factory-1223-FX	
 0x02299c9c	ov002	152	default	factory	shipped	100	n/a		factory-1223-FX	
+0x0203cd38	main	448	default	factory	parked	98.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
+0x0203cd38	main	448	legacy	factory	parked	60.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
+0x0203cd38	main	448	legacy_sp3	factory	parked	83	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
+0x021b65e4	ov010	520	default	factory	parked	98.5	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
+0x021b65e4	ov010	520	legacy	factory	parked	2.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
+0x021b65e4	ov010	520	legacy_sp3	factory	parked	2.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
+0x021bc0cc	ov006	912	default	factory	parked	97.8	reg-alloc	PROVISIONAL:register-allocation	factory-1223-N3	
+0x021bc0cc	ov006	912	legacy	factory	parked	11.3	reg-alloc	PROVISIONAL:register-allocation	factory-1223-N3	
+0x021bc0cc	ov006	912	legacy_sp3	factory	parked	11.4	reg-alloc	PROVISIONAL:register-allocation	factory-1223-N3	
+0x021b50b8	ov015	524	default	factory	shipped	100	n/a		factory-1223-N3	
+0x021b47cc	ov015	980	default	factory	parked	97.1	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
+0x021b47cc	ov015	980	legacy	factory	parked	30.7	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
+0x021b47cc	ov015	980	legacy_sp3	factory	parked	27.2	reg-alloc-instr-scheduling	PROVISIONAL:register-allocation+scheduling	factory-1223-N3	
