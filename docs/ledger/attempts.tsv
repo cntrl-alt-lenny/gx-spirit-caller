@@ -21510,3 +21510,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x021fcd0c	ov004	240	default	factory	parked	1.7	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
 0x021fcd0c	ov004	240	legacy	factory	parked	17.5	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
 0x021fcd0c	ov004	240	legacy_sp3	factory	parked	75.4	reg-alloc	PROVISIONAL:register-allocation	factory-1223-A3	
+0x021f9d58	ov004	248	legacy_sp3	fastmatch-100-rejected-by-honesty-checks	parked	unknown	unknown	UNCLASSIFIED:unknown	factory-1223-A3	
