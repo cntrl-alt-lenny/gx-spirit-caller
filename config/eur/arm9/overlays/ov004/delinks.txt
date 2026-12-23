@@ -1983,7 +1983,7 @@ src/overlay004/func_ov004_021e7944.s:
     complete
     .text start:0x021e7944 end:0x021e7958
 
-src/overlay004/func_ov004_021e7958.s:
+src/overlay004/func_ov004_021e7958.legacy_sp3.c:
     complete
     .text start:0x021e7958 end:0x021e7968
 
