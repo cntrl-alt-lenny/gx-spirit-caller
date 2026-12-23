@@ -72,8 +72,9 @@ Matching one function by hand:
    relocations resolved) or `ninja objdiff`, until it is 100%.
    `ninja build/<ver>/path/to/file.ctx.c` writes a preprocessed context to
    paste into decomp.me next to the assembly.
-5. Rename it with `python3.13 tools/rename_symbol.py --cascade func_<addr>
-   Module_FunctionName` (convention below).
+5. Rename it with `python3.13 tools/rename_symbol.py --cascade --version <ver>
+   func_<addr> Module_FunctionName` (convention below), one region at a time:
+   the same address is a different function in another region.
 6. Run the three-region gate, `python3.13 tools/gate3.py --scope all --log
    <log>`, and read its log as [`AGENTS.md`](AGENTS.md) § Evidence describes;
    then run the reference check and the fake-match lint (below).
@@ -104,7 +105,7 @@ the ledger. The ones you run yourself:
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
 | `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
 | `progress.py --version <ver>` | The progress number any report quotes |
-| `rename_symbol.py --cascade` | Renaming a symbol in every region's config and in `src/` |
+| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version` |
 | `port_to_region.py` | Porting an EUR match to USA and JPN |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |
 | `check_match_invariants.py --version <ver>` | After changing `src/` or `config/` |

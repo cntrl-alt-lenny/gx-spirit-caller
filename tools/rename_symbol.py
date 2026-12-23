@@ -15,25 +15,33 @@ Usage:
     python tools/rename_symbol.py <old_name> <new_name> --version eur
     python tools/rename_symbol.py <old_name> <new_name> --dry
     python tools/rename_symbol.py <old_name> <new_name> --cascade
+    python tools/rename_symbol.py func_0200634c <new_name> --cascade --version eur
 
 Safety checks:
   - Without --cascade, <old_name> must exist in exactly ONE symbols.txt
     under config/. If it's not found or ambiguous, the tool refuses to
     edit anything.
   - --cascade plans the rename independently for each selected region,
-    then updates matching source content and filenames atomically. With
-    no --version it covers EUR, USA, and JPN.
+    then updates matching source content, filenames, delinks.txt and
+    proven_objects.txt. Nothing is written unless the whole plan is
+    valid. With no --version it covers EUR, USA, and JPN.
+  - A name that ends in an address (`func_...`, `data_...`, or a partial
+    name such as `Text_02005088`) means a different object in each
+    region, so --cascade refuses it without --version. Find the twins
+    with find_region_siblings.py and rename each region on its own.
+  - --cascade refuses names the C++ compiler makes (`_Z...`,
+    `__sinit_<file>.cpp`), and a rename that would change one of them.
+  - --cascade refuses to edit a libs/ or include/ file that another
+    region also uses while that region has its own symbol `<old_name>`.
+  - It warns when the rename changes a line of the reference baseline or
+    the cross-region alias list, which both store names.
   - <new_name> must not already be used by any other symbol anywhere
     in config/ (collisions would break the linker / objdiff).
   - <new_name> must be a valid C identifier
     (`[A-Za-z_][A-Za-z0-9_]*`).
 
-What this tool does NOT touch without --cascade:
-  - relocs.txt / delinks.txt — they reference addresses, not names;
-    no rewrite needed.
-  - src/*.c — if you wrote a function definition using the old name,
-    update the .c file yourself. A future follow-up could grep-and-
-    rewrite src/ too, but that's out of scope here.
+Without --cascade only symbols.txt changes; update the source yourself.
+relocs.txt never needs a change: it holds addresses, not names.
 
 Exit codes:
     0 - renamed (or --dry would have renamed)
@@ -44,8 +52,10 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
+from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,6 +68,26 @@ CONFIG = ROOT / "config"
 IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
+# The last part of a placeholder or partial name: an address, which is only
+# true for one region.
+ADDRESS_RE = re.compile(r"_[0-9a-f]{8}$")
+
+
+def _read(path: Path) -> str:
+    # Not the platform's default encoding: on Windows that is cp1252.
+    return path.read_text(encoding="utf-8", errors="surrogateescape")
+
+
+def _write(path: Path, text: str) -> None:
+    # LF on every platform (.editorconfig); Windows would write CRLF.
+    with path.open("w", encoding="utf-8", errors="surrogateescape", newline="\n") as f:
+        f.write(text)
+
+
+def _relative(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
 def find_symbol(name: str, version_filter: str | None) -> list[tuple[Path, int]]:
     """Return (symbols_file, line_number) for every non-comment line
     in config/**/symbols.txt whose first whitespace-separated token is
@@ -67,7 +97,7 @@ def find_symbol(name: str, version_filter: str | None) -> list[tuple[Path, int]]
         return []
     hits: list[tuple[Path, int]] = []
     for symbols_file in scope.rglob("symbols.txt"):
-        with symbols_file.open() as f:
+        with symbols_file.open(encoding="utf-8", errors="surrogateescape") as f:
             for line_no, line in enumerate(f, start=1):
                 stripped = line.strip()
                 if not stripped or stripped.startswith("#"):
@@ -82,7 +112,7 @@ def rewrite_first_token(path: Path, line_no: int, old: str, new: str) -> None:
     """Replace the first token of line `line_no` (1-indexed) in `path`
     with `new`. Asserts the first token is `old`; everything after the
     first token is preserved verbatim."""
-    content = path.read_text()
+    content = _read(path)
     lines = content.splitlines(keepends=True)
     target = lines[line_no - 1]
     lead_len = len(target) - len(target.lstrip())
@@ -93,138 +123,224 @@ def rewrite_first_token(path: Path, line_no: int, old: str, new: str) -> None:
         f"(expected {old!r} as first token)"
     )
     lines[line_no - 1] = leading + new + after_old
-    path.write_text("".join(lines))
+    _write(path, "".join(lines))
 
 
 REGIONS = ("eur", "usa", "jpn")
-SOURCE_SUFFIXES = {".c", ".s", ".h"}
+CPP_SUFFIXES = {".cpp", ".hpp"}
+SOURCE_SUFFIXES = {".c", ".s", ".h", ".inc"} | CPP_SUFFIXES
+_INCLUDE_RE = re.compile(r'^\s*#\s*include\s*["<]([^">]+)[">]', re.MULTILINE)
 
 
-def _source_files(region: str) -> list[Path]:
-    """Return source files visible to one region's compilation."""
-    paths: list[Path] = []
+@dataclass
+class Plan:
+    """Every edit of one cascade. Building it writes nothing."""
+
+    symbols: list[tuple[Path, int]] = field(default_factory=list)
+    renames: list[tuple[Path, Path]] = field(default_factory=list)
+    sources: list[Path] = field(default_factory=list)
+    delinks: list[Path] = field(default_factory=list)
+    proven: list[Path] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+
+def _files(root: Path) -> list[Path]:
+    if not root.is_dir():
+        return []
+    return sorted(p for p in root.rglob("*") if p.suffix in SOURCE_SUFFIXES and p.is_file())
+
+
+def _region_files(region: str) -> list[Path]:
+    """The src/ files that belong to one region only."""
     src_root = ROOT / "src"
-    if src_root.is_dir():
-        for path in src_root.rglob("*"):
-            if not path.is_file() or path.suffix not in SOURCE_SUFFIXES:
-                continue
-            relative = path.relative_to(src_root)
-            first = relative.parts[0] if relative.parts else ""
-            # EUR compiles the shared src/main + src/overlay* tree;
-            # USA/JPN compile their complete region-specific mirror.
-            # Do not mix the trees: the same placeholder token can name
-            # different functions at the same address in each region.
-            if region == "eur":
-                if first in ("usa", "jpn"):
-                    continue
-            elif first != region:
-                continue
-            paths.append(path)
-    for shared_root in (ROOT / "libs", ROOT / "include"):
-        if shared_root.is_dir():
-            paths.extend(
-                path for path in shared_root.rglob("*")
-                if path.is_file() and path.suffix in SOURCE_SUFFIXES
+    # EUR compiles the shared src/main + src/overlay* tree; USA/JPN compile
+    # their complete region-specific mirror. Do not mix the trees: the same
+    # placeholder token can name different functions at the same address in
+    # each region.
+    if region != "eur":
+        return _files(src_root / region)
+    return [
+        path for path in _files(src_root)
+        if path.relative_to(src_root).parts[0] not in ("usa", "jpn")
+    ]
+
+
+def _delinks_files(region: str) -> list[Path]:
+    return sorted((CONFIG / region).rglob("delinks.txt"))
+
+
+def _uses_shared_file(region: str, shared: Path) -> bool:
+    """Does `region` compile this libs/ file, or include this header?"""
+    unit = _relative(shared)
+    if any(f"{unit}:" in _read(path).splitlines() for path in _delinks_files(region)):
+        return True
+    names = {shared.name}
+    pending = [*_region_files(region), *_files(ROOT / "libs"), *_files(ROOT / "include")]
+    # Follow headers that include the header, by file name.
+    includes = {
+        path: {Path(name).name for name in _INCLUDE_RE.findall(_read(path))}
+        for path in pending
+    }
+    while True:
+        users = [path for path, found in includes.items() if found & names]
+        if any(path.is_relative_to(ROOT / "src") for path in users):
+            return True
+        units = {f"{_relative(path)}:" for path in users}
+        if any(units & set(_read(path).splitlines()) for path in _delinks_files(region)):
+            return True
+        grown = names | {path.name for path in users if path.suffix in (".h", ".hpp", ".inc")}
+        if grown == names:
+            return False
+        names = grown
+
+
+def _word(name: str) -> re.Pattern[str]:
+    return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])")
+
+
+def _replace_symbol(path: Path, old: str, new: str) -> None:
+    """Replace identifier references in a file, preserving everything else."""
+    _write(path, _word(old).sub(new, _read(path)))
+
+
+def _refuse_cpp_names(old: str, new: str, regions: tuple[str, ...]) -> None:
+    """C++ symbols are made from the source, so a word swap cannot rename them."""
+    for name in (old, new):
+        if name.startswith("_Z") or ".cpp" in name:
+            raise ValueError(
+                f"'{name}' is made by the C++ compiler from the class, function or file "
+                "name. Change that name in the .cpp file, then rename the symbols.txt "
+                "line without --cascade"
             )
-    return sorted(set(paths))
+    for region in regions:
+        for symbols in sorted((CONFIG / region).rglob("symbols.txt")):
+            for line in _read(symbols).splitlines():
+                name = line.split(None, 1)[0] if line.strip() else ""
+                if (name.startswith("_Z") and old in name) or (
+                    name.startswith(f"__sinit_{old}.")
+                ):
+                    raise ValueError(
+                        f"'{old}' is also part of the C++ symbol '{name}' in {region}, "
+                        "which the compiler makes; rename both by hand"
+                    )
 
 
-def _replace_symbol(path: Path, old: str, new: str) -> bool:
-    """Replace identifier references in a source file, preserving bytes otherwise."""
-    pattern = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(old)}(?![A-Za-z0-9_])")
-    content = path.read_text()
-    replaced = pattern.sub(new, content)
-    if replaced == content:
-        return False
-    path.write_text(replaced)
-    return True
+def _baseline_warnings(old: str, regions: tuple[str, ...], renamed: list[Path]) -> list[str]:
+    """Names in these files are compared as text, so a rename changes the lines."""
+    warnings: list[str] = []
+    units = {_relative(path) for path in renamed}
+    baseline = ROOT / "tools" / "reference_baseline.txt"
+    if baseline.is_file():
+        for line in _read(baseline).splitlines():
+            fields = line.split("\t")
+            if line.startswith("#") or len(fields) < 4 or fields[0] not in regions:
+                continue
+            if fields[1] in units or _word(old).search(fields[3]):
+                warnings.append(
+                    "this rename changes a reference-baseline line, which counts as "
+                    f"baseline growth: {' '.join(fields)}"
+                )
+    aliases = ROOT / "tools" / "cross_region_aliases.json"
+    if aliases.is_file() and any(row.get("name") == old for row in json.loads(_read(aliases))):
+        warnings.append(
+            f"'{old}' is in tools/cross_region_aliases.json; regenerate it with "
+            "tools/cross_region_aliases.py --write"
+        )
+    return warnings
 
 
-def _cascade_plan(
-    old: str, new: str, version_filter: str | None,
-) -> tuple[
-    list[tuple[Path, int]], list[tuple[Path, Path]], list[Path], list[Path]
-]:
-    """Validate and return symbol, source, and delink edits."""
+def _cascade_plan(old: str, new: str, version_filter: str | None) -> Plan:
+    """Validate the whole rename and return its edits."""
+    if version_filter is None and ADDRESS_RE.search(old):
+        raise ValueError(
+            f"'{old}' contains an address, so it can be a different object in each region. "
+            "Give --version, and rename the twins (tools/find_region_siblings.py) one "
+            "region at a time"
+        )
     regions = (version_filter,) if version_filter else REGIONS
-    symbol_edits: list[tuple[Path, int]] = []
-    source_renames: list[tuple[Path, Path]] = []
-    source_edits: list[Path] = []
-    delink_edits: list[Path] = []
-    found_old = False
+    _refuse_cpp_names(old, new, regions)
+    plan = Plan()
 
     for region in regions:
         old_hits = find_symbol(old, region)
         new_hits = find_symbol(new, region)
         if len(old_hits) > 1:
-            locations = ", ".join(f"{p.relative_to(ROOT)}:{line}" for p, line in old_hits)
+            locations = ", ".join(f"{_relative(p)}:{line}" for p, line in old_hits)
             raise ValueError(f"symbol '{old}' is ambiguous in {region}: {locations}")
-        if old_hits:
-            found_old = True
-            if new_hits:
-                locations = ", ".join(f"{p.relative_to(ROOT)}:{line}" for p, line in new_hits)
-                raise ValueError(
-                    f"target name '{new}' already in use in {region}: {locations}"
-                )
-            symbol_edits.append(old_hits[0])
-
-        for path in _source_files(region):
-            has_content = old in path.read_text()
-            has_filename = path.name.startswith(old + ".")
-            if not has_content and not has_filename:
-                continue
-            if has_content:
-                source_edits.append(path)
-            if has_filename:
-                destination = path.with_name(new + path.name[len(old):])
-                if destination.exists() and destination != path:
-                    raise ValueError(
-                        f"cascade filename collision: {destination.relative_to(ROOT)}"
-                    )
-                source_renames.append((path, destination))
-
-                old_filename = path.name
-                for delinks in (CONFIG / region / "arm9").rglob("delinks.txt"):
-                    if old_filename in delinks.read_text():
-                        delink_edits.append(delinks)
-
-    if not found_old:
+        if old_hits and new_hits:
+            locations = ", ".join(f"{_relative(p)}:{line}" for p, line in new_hits)
+            raise ValueError(f"target name '{new}' already in use in {region}: {locations}")
+        plan.symbols.extend(old_hits)
+        proven = CONFIG / region / "proven_objects.txt"
+        if proven.is_file() and _word(old).search(_read(proven)):
+            plan.proven.append(proven)
+    if not plan.symbols:
         raise ValueError(f"symbol '{old}' not found in selected region(s)")
 
-    # A source file can be visible to multiple selected regions; edit it once.
-    source_edits = list(dict.fromkeys(source_edits))
-    source_renames = list(dict.fromkeys(source_renames))
-    delink_edits = list(dict.fromkeys(delink_edits))
-    return symbol_edits, source_renames, source_edits, delink_edits
+    shared = [*_files(ROOT / "libs"), *_files(ROOT / "include")]
+    others = [r for r in REGIONS if r not in regions and find_symbol(old, r)]
+    for path in [*(p for r in regions for p in _region_files(r)), *shared]:
+        in_text = bool(_word(old).search(_read(path)))
+        # The name, then the tier and the extension: func_X.legacy_sp3.c
+        in_name = path.name.startswith(old + ".")
+        if not in_text and not in_name:
+            continue
+        if path in shared:
+            for other in others:
+                if _uses_shared_file(other, path):
+                    raise ValueError(
+                        f"{_relative(path)} is also used by {other}, which has its own "
+                        f"'{old}'; settle that file by hand first"
+                    )
+        if in_text:
+            plan.sources.append(path)
+        if in_name:
+            destination = path.with_name(new + path.name[len(old):])
+            if destination.exists():
+                raise ValueError(f"cascade filename collision: {_relative(destination)}")
+            plan.renames.append((path, destination))
+
+    units = {f"{_relative(source)}:" for source, _ in plan.renames}
+    if units:
+        # Every region: another one may build the same libs/ file.
+        plan.delinks = [
+            path for region in REGIONS for path in _delinks_files(region)
+            if units & set(_read(path).splitlines())
+        ]
+    plan.warnings = _baseline_warnings(old, regions, [source for source, _ in plan.renames])
+    return plan
 
 
 def cascade_rename(
     old: str, new: str, version_filter: str | None = None, dry: bool = False,
 ) -> list[str]:
     """Apply a validated symbol + source cascade, or return its dry plan."""
-    symbol_edits, source_renames, source_edits, delink_edits = _cascade_plan(
-        old, new, version_filter,
-    )
+    plan = _cascade_plan(old, new, version_filter)
+    warnings = [f"WARNING: {text}" for text in plan.warnings]
     if dry:
         return [
-            f"[dry] symbols={len(symbol_edits)} source_files={len(source_edits)} "
-            f"filenames={len(source_renames)} delinks={len(delink_edits)}"
+            *warnings,
+            f"[dry] symbols={len(plan.symbols)} source_files={len(plan.sources)} "
+            f"filenames={len(plan.renames)} delinks={len(plan.delinks)} "
+            f"proven_objects={len(plan.proven)}",
         ]
 
-    for path, line_no in symbol_edits:
+    for path, line_no in plan.symbols:
         rewrite_first_token(path, line_no, old, new)
-    for path in source_edits:
+    for path in [*plan.sources, *plan.proven]:
         _replace_symbol(path, old, new)
-    for source, destination in source_renames:
+    units = {f"{_relative(src)}:": f"{_relative(dst)}:" for src, dst in plan.renames}
+    for path in plan.delinks:
+        lines = _read(path).split("\n")
+        _write(path, "\n".join(units.get(line, line) for line in lines))
+    for source, destination in plan.renames:
         source.rename(destination)
-    for delinks in delink_edits:
-        _replace_symbol(delinks, old + ".c", new + ".c")
-        for source, destination in source_renames:
-            _replace_symbol(delinks, source.name, destination.name)
     return [
+        *warnings,
         f"Renamed '{old}' -> '{new}' with cascade: "
-        f"{len(symbol_edits)} symbol table(s), {len(source_edits)} source file(s), "
-        f"{len(source_renames)} filename(s), {len(delink_edits)} delink file(s)"
+        f"{len(plan.symbols)} symbol table(s), {len(plan.sources)} source file(s), "
+        f"{len(plan.renames)} filename(s), {len(plan.delinks)} delink file(s), "
+        f"{len(plan.proven)} proven-object file(s)",
     ]
 
 
@@ -248,7 +364,8 @@ def main() -> int:
     ap.add_argument("new_name", help="Target symbol name, e.g. Duel_DrawCard")
     ap.add_argument(
         "--version",
-        help="Limit search to config/<version>/ (e.g. eur)",
+        choices=REGIONS,
+        help="Limit the rename to one region; required for placeholders with --cascade",
     )
     ap.add_argument(
         "--dry",
@@ -258,7 +375,7 @@ def main() -> int:
     ap.add_argument(
         "--cascade",
         action="store_true",
-        help="Also rename matching source content and func_ADDR filenames",
+        help="Also rename in the source, file names, delinks.txt and proven_objects.txt",
     )
     args = ap.parse_args()
 
