@@ -1,6 +1,6 @@
-#include "ov004_core.h"
 #include "game/ov004_core.h"
 
+extern char data_ov004_022915e8[];
 extern int func_0202c0c0(int id);
 extern void func_ov004_021d8798(void *tag, int v, int n);
 
