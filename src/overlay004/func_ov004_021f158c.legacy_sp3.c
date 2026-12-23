@@ -2,30 +2,11 @@
  * network name, the WEP key as asterisks, or one of the addresses. Addresses
  * that are obtained automatically are left blank. */
 
-typedef unsigned char u8;
+#include "ov004_wifi.h"
 
-typedef struct {
-    u8 unk_00[0x40];
-    char ssid[0x80];
-    u8 ip[4];
-    u8 gateway[4];
-    u8 dns1[4];
-    u8 dns2[4];
-    u8 unk_d0[0x16];
-    u8 wepMode : 2;
-    u8 wepFormat : 6;
-    u8 unk_e7[9];
-    u8 netmask[4];
-    u8 unk_f4;
-    u8 autoIp;
-    u8 autoDns;
-} ConnectionSettings;
-
-extern void func_020945f4(void *dst, int value, int size);
 extern int func_020a73d4(int dst, int value, int size);
 extern void func_ov004_021f109c(u8 *address, int row);
-extern void func_ov004_021f1124(char *text, int row);
-extern ConnectionSettings *func_ov004_021f8b00(void);
+extern void func_ov004_021f1124(const u8 *name, int row);
 
 void func_ov004_021f158c(int item, int row) {
     ConnectionSettings *settings = func_ov004_021f8b00();
@@ -35,7 +16,7 @@ void func_ov004_021f158c(int item, int row) {
         func_ov004_021f1124(settings->ssid, row);
         break;
     case 1: {
-        char stars[0x21];
+        u8 stars[0x21];
         int length;
 
         switch (settings->wepMode) {

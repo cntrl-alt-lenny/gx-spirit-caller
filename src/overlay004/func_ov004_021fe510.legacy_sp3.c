@@ -28,9 +28,7 @@ extern ObjScreen *data_ov004_02293c74;
 
 extern u32 func_020905dc(u32 mask);
 extern u32 func_02090624(u32 mask);
-extern void func_02093bfc(void);
 extern void *func_ov004_021fe914(void *pool);
-extern void func_ov004_02200224(ObjBlock *next, ObjBlock *block);
 
 ObjBlock *func_ov004_021fe510(int screen, int count, int fromHead) {
     ObjBlock *block;

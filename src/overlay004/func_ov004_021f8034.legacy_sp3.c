@@ -1,27 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
-typedef struct {
-    u8 unused00[0xe7];
-    u8 status;
-    u8 unusedE8[7];
-    u8 active;
-    u8 owner[14];
-    u16 crc;
-} SettingsPage;
-
-typedef struct {
-    SettingsPage pages[4];
-    u8 unused400[0xf8];
-    u16 crcTable[0x100];
-} WirelessSettings;
-
-extern WirelessSettings *data_ov004_02293c30;
-extern void func_020945f4(void *, u8, unsigned int);
 extern int func_020a6720(int a, int b, int c);
-extern void *func_ov004_021ff9a0(int size, int alignment);
 extern int func_02044424(char *dst, int *flags, void *arg);
-extern void func_ov004_021ff92c(void **ptr);
 
 void func_ov004_021f8034(int index) {
     int flags[4];

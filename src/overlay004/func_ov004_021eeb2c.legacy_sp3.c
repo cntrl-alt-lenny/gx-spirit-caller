@@ -1,12 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    unsigned int position;
-    u16 tile : 10;
-    u16 priority : 2;
-    u16 palette : 4;
-} Sprite;
+#include "ov004_wifi.h"
 
 typedef struct {
     void *background;
@@ -19,18 +11,13 @@ extern const u8 data_ov004_02209540[2];
 extern NameEntry *data_ov004_02293bb8;
 extern int func_ov004_021e3834(int, int, int);
 extern void func_ov004_021e3ac0(int);
-extern void func_ov004_021e3e68(int);
 extern void func_ov004_021e78e0(int *, int *);
-extern void func_ov004_021e7958(void (*)(void));
 extern void func_ov004_021ee398(void);
 extern void func_ov004_021ee414(void);
 extern void func_ov004_021ee9f8(void);
 extern void func_ov004_021eea54(void);
-extern void func_ov004_021f882c(u8 *);
+extern void func_ov004_021f882c(void *dst);
 extern Sprite *func_ov004_021fe7f0(int, int);
-extern void *func_ov004_021ff18c(int, int);
-extern void *func_ov004_021ff97c(unsigned int, int);
-extern int func_ov004_02200740(const u8 *, int);
 
 void func_ov004_021eeb2c(void) {
     int mode;

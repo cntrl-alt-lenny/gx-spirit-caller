@@ -1,26 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
-typedef struct {
-    u8 name[0x20];
-    u8 unused20[8];
-    u8 status;
-    u8 flags;
-} Network;
-
-typedef struct {
-    Network *networks;
-    void *palette;
-    void *map;
-    void *background;
-    u8 unused10[0x41];
-    u8 visibleCount;
-} NetworkList;
-
-extern NetworkList *data_ov004_02293bb4;
-extern void func_020945f4(void *, u8, unsigned int);
 extern void func_ov004_021feec4(void *, int, int, int, int, const u16 *, int);
-extern int func_ov004_02200740(const u8 *, int);
 
 void func_ov004_021ecf78(int index, int row) {
     u16 line[17];

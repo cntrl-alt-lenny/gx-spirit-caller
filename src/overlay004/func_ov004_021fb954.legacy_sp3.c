@@ -1,21 +1,13 @@
-typedef unsigned char u8;
-
-typedef struct {
-    u8 unused00[0x40];
-    int state;
-    int mode;
-} WirelessContext;
+#include "ov004_wifi.h"
 
 extern const char data_ov004_0220b2a8[];
 extern const char data_ov004_0220b2cc[];
 extern void (*data_ov004_02293c64)(unsigned int, const char *, ...);
-extern WirelessContext *data_ov004_02293c68;
 extern void func_ov004_021fbaa4(void);
 extern int func_ov004_021fc444(void);
 extern int func_ov004_021fc480(void);
 extern int func_ov004_021fc5a8(void);
 extern int func_ov004_021fc5e4(void);
-extern void func_ov004_021fcc30(int);
 
 void func_ov004_021fb954(void) {
     if (data_ov004_02293c68->state == 1) {

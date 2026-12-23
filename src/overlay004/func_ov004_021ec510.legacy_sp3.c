@@ -1,12 +1,8 @@
+#include "ov004_wifi.h"
+
 extern char data_ov004_0220abdc[];
 extern char data_ov004_0220abf4[];
 extern char data_ov004_0220ac0c[];
-
-extern void func_0208f7e8(void *a, int b, unsigned int c);
-extern void func_0208ffec(void *src, int off, unsigned int n);
-extern void func_0208fb28(void *a, int b, unsigned int c);
-/* second argument is a loader callback; each one has its own prototype */
-extern void func_ov004_021e3b10(char *name, void (*load)(void *, int, unsigned int));
 
 void func_ov004_021ec510(void)
 {

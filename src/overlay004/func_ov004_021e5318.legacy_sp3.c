@@ -1,61 +1,33 @@
 /* func_ov004_021e5318: stylus release on the on-screen keyboard. The key under
  * the stylus is pressed only if it is the one first touched. */
 
-typedef signed char s8;
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 x;
-    u16 y;
-} Point;
-
-typedef struct {
-    u16 left;
-    u16 top;
-    u16 right;
-    u16 bottom;
-} Rect;
-
-typedef struct {
-    u8 unk_000[0x11c];
-    u8 pressed;
-    u8 page;
-    s8 touched;
-    u8 unk_11f[2];
-    s8 cursor;
-    u8 unk_122;
-    u8 canDelete;
-    u8 canType;
-} Keyboard;
+#include "ov004_wifi.h"
 
 extern const u8 data_ov004_02209010[];
-extern Point data_ov004_0220901c;
-extern Point data_ov004_02209020;
+extern const Point data_ov004_0220901c;
+extern const Point data_ov004_02209020;
 extern const u8 data_ov004_0220903c[];
-extern Point data_ov004_02209044[];
-extern Point data_ov004_0220904c;
-extern Point data_ov004_02209050;
-extern Point data_ov004_02209054[];
-extern Point data_ov004_0220905c;
-extern Point data_ov004_02209060;
-extern Point data_ov004_02209064[];
-extern Point data_ov004_0220906c[];
-extern Rect data_ov004_02209a50;
+extern const Point data_ov004_02209044[];
+extern const Point data_ov004_0220904c;
+extern const Point data_ov004_02209050;
+extern const Point data_ov004_02209054[];
+extern const Point data_ov004_0220905c;
+extern const Point data_ov004_02209060;
+extern const Point data_ov004_02209064[];
+extern const Point data_ov004_0220906c[];
+extern const Rect data_ov004_02209a50;
 extern const u8 *const data_ov004_0220a654[];
-extern Keyboard *data_ov004_02293b1c;
 
 extern void func_ov004_021e4934(void);
 extern void func_ov004_021e4aec(int page);
 extern void func_ov004_021e52a8(void);
 extern void func_ov004_021e52e0(void);
-extern void func_ov004_021ff510(Point *pos, Point *size, Rect *out);
-extern int func_ov004_021ffb78(Rect *rect);
+extern int func_ov004_021ffb78(const Rect *rect);
 
 void func_ov004_021e5318(void) {
     Rect rect;
-    Point *size;
-    Point *pos;
+    const Point *size;
+    const Point *pos;
     int i;
 
     data_ov004_02293b1c->pressed = 0;

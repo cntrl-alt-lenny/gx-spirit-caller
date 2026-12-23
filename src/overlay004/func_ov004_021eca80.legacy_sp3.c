@@ -1,32 +1,12 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    void *networks;
-    u8 unused04[0x34];
-    void *busy;
-    u8 unused3c[0x15];
-    u8 visibleCount;
-    u8 selected;
-    u8 count;
-    u8 confirmed;
-    u8 delay;
-    u8 unused56;
-    u8 disabled;
-    u8 unused58;
-    u8 errorPlayed;
-} NetworkList;
+#include "ov004_wifi.h"
 
 extern u8 data_ov004_02293bac;
 extern u16 data_ov004_02293bb0;
-extern NetworkList *data_ov004_02293bb4;
 extern void func_ov004_021ec958(void);
 extern void func_ov004_021ecbe4(void);
-extern void func_ov004_021ecd50(void *);
+extern void func_ov004_021ecd50(void *task);
 extern void func_ov004_021ed0f0(void);
-extern void func_ov004_021f78e0(int);
-extern void func_ov004_021f8be8(int);
-extern void *func_ov004_02200b60(int, void (*)(void *), void *, unsigned int);
+extern void func_ov004_021f78e0(void *);
 
 void func_ov004_021eca80(int direction) {
     int moved = 1;
@@ -38,7 +18,7 @@ void func_ov004_021eca80(int direction) {
                 data_ov004_02293bac = 4;
             } else {
                 func_ov004_021f8be8(0x13);
-                data_ov004_02293bb4->busy = func_ov004_02200b60(0, func_ov004_021ecd50, 0, 0x78);
+                data_ov004_02293bb4->busy = func_ov004_02200b60(0, (TaskFunc)func_ov004_021ecd50, 0, 0x78);
                 return;
             }
         } else if (data_ov004_02293bb4->visibleCount > 1) {

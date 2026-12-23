@@ -1,5 +1,4 @@
-extern void func_02093bfc(void);
-extern void func_ov004_021fcc30(int state);
+#include "ov004_wifi.h"
 
 struct Msg {
     unsigned short type;

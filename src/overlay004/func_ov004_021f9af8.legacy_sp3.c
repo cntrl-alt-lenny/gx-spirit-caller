@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
 typedef struct {
     u8 unused00[4];
@@ -24,20 +23,19 @@ typedef struct {
     u8 unused00[0x1300];
     AccessPoint points[16];
     void (*callback)(int);
-} WirelessContext;
+} SearchWork;
 
 extern u8 data_ov004_02209910[];
 extern u8 data_ov004_02209918[];
-extern WirelessContext *data_ov004_02293c40;
+extern SearchWork *data_ov004_02293c40;
 extern void func_020928cc(void *addr, unsigned int size);
-extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern int func_020a7440(unsigned char *p0, unsigned char *p1, int count);
 
 void func_ov004_021f9af8(ScanResults *results) {
     ScanDescriptor *desc;
     int i, j;
     AccessPoint *point;
-    WirelessContext *ctx;
+    SearchWork *ctx;
 
     for (i = 0; i < results->count; i++) {
         desc = results->descriptors[i];

@@ -1,33 +1,15 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
-typedef struct {
-    u16 x, y;
-} Point;
-
-typedef struct {
-    u16 left, top, right, bottom;
-} Rect;
-
-typedef struct {
-    void *panel;
-    void *label;
-    void *buttons[2];
-    u8 unused10[0xc];
-    u8 layout;
-} Dialog;
-
-extern Point data_ov004_02209968;
-extern u8 data_ov004_02209974[];
-extern u8 data_ov004_0220998c[][2];
-extern Point data_ov004_022099dc[];
-extern Point data_ov004_022099f4[];
-extern Point data_ov004_022099f6[];
-extern Point data_ov004_02209a0c[][2];
-extern Dialog *data_ov004_02293c44;
+extern const Point data_ov004_02209968;
+extern const u8 data_ov004_02209974[];
+extern const u8 data_ov004_0220998c[][2];
+extern const Point data_ov004_022099dc[];
+extern const Point data_ov004_022099f4[];
+extern const Point data_ov004_022099f6[];
+extern const Point data_ov004_02209a0c[][2];
 extern void func_ov004_021fa2c8(void *sprite, int y);
 extern void func_ov004_021fe224(void *sprite, int index, int x, int y);
-extern void func_ov004_021ff544(int left, int top, int right, int bottom, Rect *rect);
+extern void func_ov004_021ff544(int left, int top, int right, int bottom, Rect *out);
 extern void func_ov004_021ff6d4(int screen, int window, Rect *rect);
 
 void func_ov004_021fa354(int y) {

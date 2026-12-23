@@ -3,9 +3,7 @@
  * the list of up to 20, over its earlier entry when it was already seen, with
  * its signal level and the kind of security it uses. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 typedef struct {
     u8 type;
@@ -60,7 +58,6 @@ extern u8 data_ov004_0220988c[];
 extern SearchWork *data_ov004_02293c2c;
 
 extern void func_020928cc(void *start, u32 size);
-extern void func_02094688(const void *src, void *dst, u32 size);
 extern ElementList func_0209e19c(BssInfo *input);
 extern int func_020a7440(u8 *p0, u8 *p1, int count);
 

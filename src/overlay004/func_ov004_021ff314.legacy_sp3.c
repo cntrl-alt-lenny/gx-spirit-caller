@@ -1,3 +1,5 @@
+#include "ov004_wifi.h"
+
 struct Heap;
 
 struct Manager {
@@ -11,7 +13,6 @@ struct Obj {
 };
 
 extern struct Manager *data_ov004_02293c84;
-extern void func_ov004_021fe96c(struct Heap *heap, void *ptr);
 extern void func_ov004_022004bc(void *ptr);
 
 void func_ov004_021ff314(struct Obj *self) {

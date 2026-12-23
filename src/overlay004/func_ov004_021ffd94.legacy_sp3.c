@@ -2,8 +2,7 @@
  * whether the pen is held, was just put down, was just lifted, or should
  * count as a repeated press. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
 typedef struct {
     short x, y;
@@ -32,7 +31,6 @@ typedef struct {
 extern u8 data_ov004_02293c90;
 extern InputWork *data_ov004_02293c94;
 
-extern int func_0208bd88(int numer, int denom);
 extern void func_02099c50(Touch *dst, const Touch *src);
 extern unsigned int func_02099ff0(void);
 extern void func_ov004_021ff55c(u16 x, u16 y, TouchPoint *point);

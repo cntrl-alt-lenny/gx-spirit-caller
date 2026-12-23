@@ -11,19 +11,15 @@ typedef struct {
     u16 others[3];
 } FrameEdge;
 
-extern Rect data_ov004_022093f8[2];
+extern const Rect data_ov004_022093f8[2];
 extern FrameEdge data_ov004_02209408[];
 extern FrameEdge data_ov004_0220940a[];
 extern FrameEdge data_ov004_0220940c[];
 extern FrameEdge data_ov004_0220940e[];
 extern u8 data_ov004_02293b60;
 
-extern void func_ov004_021e3690(int result);
 extern void func_ov004_021e3bf8(int left, int right, int top, int bottom);
 extern void func_ov004_021e89e8(int direction);
-extern int func_ov004_021ffc50(Rect *rect);
-extern int func_ov004_021ffd4c(int keys);
-extern int func_ov004_021ffd70(int keys);
 
 void func_ov004_021e8c14(void) {
     unsigned int i;

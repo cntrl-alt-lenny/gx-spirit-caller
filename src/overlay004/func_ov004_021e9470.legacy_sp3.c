@@ -1,4 +1,5 @@
-extern int func_ov004_021fed24(int which);
+#include "ov004_wifi.h"
+
 extern void func_02093814(int count);
 extern int func_0209ae5c(void);
 

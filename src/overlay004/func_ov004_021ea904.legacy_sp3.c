@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
 #define REG_BG0CNT (*(volatile u16 *)0x04000008)
 #define REG_BG1CNT (*(volatile u16 *)0x0400000a)

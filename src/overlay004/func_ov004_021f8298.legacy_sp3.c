@@ -1,6 +1,7 @@
-extern int data_ov004_02293c30;
+#include "ov004_wifi.h"
+
 
 int func_ov004_021f8298(void)
 {
-    return data_ov004_02293c30;
+    return (int)data_ov004_02293c30;
 }

@@ -2,43 +2,16 @@
  * key was touched first, or -1; keys that are switched off only make the error
  * sound. */
 
-typedef signed char s8;
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
-typedef struct {
-    u16 x;
-    u16 y;
-} Point;
-
-typedef struct {
-    u16 left;
-    u16 top;
-    u16 right;
-    u16 bottom;
-} Rect;
-
-typedef struct {
-    u8 unk_000[0x11e];
-    s8 touched;
-    u8 unk_11f[4];
-    u8 canDelete;
-    u8 canType;
-} Keyboard;
-
-extern Point data_ov004_0220901c;
-extern Point data_ov004_02209020;
-extern Point data_ov004_02209044[];
-extern Point data_ov004_0220904c[];
-extern Point data_ov004_0220905c[];
-extern Point data_ov004_0220906c[];
-extern Rect data_ov004_02209a50;
+extern const Point data_ov004_0220901c;
+extern const Point data_ov004_02209020;
+extern const Point data_ov004_02209044[];
+extern const Point data_ov004_0220904c[];
+extern const Point data_ov004_0220905c[];
+extern const Point data_ov004_0220906c[];
+extern const Rect data_ov004_02209a50;
 extern const int data_ov004_0220a66c[];
-extern Keyboard *data_ov004_02293b1c;
-
-extern void func_ov004_021f8be8(int sound);
-extern void func_ov004_021ff510(Point *pos, Point *size, Rect *out);
-extern int func_ov004_021ffc50(Rect *rect);
 
 void func_ov004_021e5600(void) {
     Rect rect;

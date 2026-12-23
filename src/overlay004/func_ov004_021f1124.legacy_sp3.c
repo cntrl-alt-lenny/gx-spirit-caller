@@ -1,15 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "ov004_wifi.h"
 
-typedef struct {
-    u8 unused00[0x14];
-    void *background;
-} NetworkList;
-
-extern NetworkList *data_ov004_02293bd4;
-extern void func_020945f4(void *, u8, unsigned int);
 extern void func_ov004_021feec4(void *, int, int, int, int, const u16 *, int);
-extern int func_ov004_02200740(const u8 *, int);
 
 void func_ov004_021f1124(const u8 *name, int row) {
     u16 line[17];
@@ -33,7 +24,7 @@ void func_ov004_021f1124(const u8 *name, int row) {
     if (length <= 16) {
         y += 5;
     }
-    func_ov004_021feec4(data_ov004_02293bd4->background, 0x48, y, 2, 8, line, 1);
+    func_ov004_021feec4(data_ov004_02293bd4->text, 0x48, y, 2, 8, line, 1);
     if (length <= 16) {
         return;
     }
@@ -47,5 +38,5 @@ void func_ov004_021f1124(const u8 *name, int row) {
             line[i] = name[i + 16];
         }
     }
-    func_ov004_021feec4(data_ov004_02293bd4->background, 0x48, y + 12, 2, 8, line, 1);
+    func_ov004_021feec4(data_ov004_02293bd4->text, 0x48, y + 12, 2, 8, line, 1);
 }

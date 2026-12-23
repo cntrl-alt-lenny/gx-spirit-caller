@@ -1,8 +1,7 @@
-extern void *func_ov004_021ff9a0(int size, int arg1);
-extern void func_020945f4(void *dst, int val, int size);
+#include "ov004_wifi.h"
 
-void *func_ov004_021ff97c(int size, int arg1) {
-    void *p = func_ov004_021ff9a0(size, arg1);
+void *func_ov004_021ff97c(u32 size, int align) {
+    void *p = func_ov004_021ff9a0(size, align);
     func_020945f4(p, 0, size);
     return p;
 }

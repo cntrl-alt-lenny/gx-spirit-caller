@@ -1,10 +1,12 @@
+#include "ov004_wifi.h"
+
 struct Obj02200acc {
     int field_0;
     int field_4;
-    int field_8;
+    TaskFunc func;
 };
 
-void func_ov004_02200acc(struct Obj02200acc *obj, int value)
+void func_ov004_02200acc(struct Obj02200acc *obj, TaskFunc func)
 {
-    obj->field_8 = value;
+    obj->func = func;
 }

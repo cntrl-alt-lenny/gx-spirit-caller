@@ -1,11 +1,4 @@
-typedef struct {
-    char pad_000[0x648];
-    unsigned short unk_648;
-    char pad_64a[0xac8 - 0x64a];
-    int unk_ac8;
-} Ov004Work;
-
-extern Ov004Work *data_ov004_02293c6c;
+#include "ov004_wifi.h"
 
 extern void func_ov004_021fb790(int a, int b);
 

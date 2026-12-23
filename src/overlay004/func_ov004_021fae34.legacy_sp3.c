@@ -1,9 +1,7 @@
 /* func_ov004_021fae34: parent-side multiboot state callback. Tracks each
  * child's progress in the per-stage bitmaps and drives the parent state. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 typedef struct {
     u8 user[0x16];
@@ -40,13 +38,9 @@ extern ParentWork *data_ov004_02293c48;
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int mask);
-extern void func_02093bfc(void);
-extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern char *func_020a1da0(unsigned int aid);
 extern void func_020a39ec(void);
 extern int func_ov004_021face4(u16 aid);
-extern u16 func_ov004_021fae0c(void);
-extern void func_ov004_021fae20(u16 state);
 extern void func_ov004_021fb3f0(u16 aid);
 extern void func_ov004_021fb4d4(u16 aid);
 extern void func_ov004_021fb5b8(u16 aid);

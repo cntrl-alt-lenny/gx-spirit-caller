@@ -2,9 +2,7 @@
  * allocate its characters, point BG0 at them, fill in the screen map and
  * add the task that uploads the canvas when it is marked dirty. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 #define REG_G2_BG0CNT (*(volatile u16 *)0x04000008)
 #define REG_G2S_BG0CNT (*(volatile u16 *)0x04001008)
@@ -33,7 +31,7 @@ typedef struct {
     int vSpace;
 } TextCanvas;
 
-typedef struct {
+typedef struct BgText {
     CharCanvas canvas;
     TextCanvas text;
     void *chars;
@@ -64,9 +62,7 @@ extern void func_020807b8(CharCanvas *canvas, void *chars, int w, int h, int bpp
 extern void *func_0208e200(void);
 extern void *func_0208e220(void);
 extern void func_ov004_021fee74(BgText *text, int color);
-extern void func_ov004_021ff0b4(int unused, u8 *dirty);
-extern void *func_ov004_021ff9a0(u32 size, int align);
-extern void *func_ov004_02200b60(int list, void (*func)(int, u8 *), u8 *arg, int priority);
+extern void func_ov004_021ff0b4(void *task, void *arg);
 
 static inline void initTextCanvas(TextCanvas *text, CharCanvas *canvas, Font *font, int hSpace, int vSpace) {
     text->canvas = canvas;

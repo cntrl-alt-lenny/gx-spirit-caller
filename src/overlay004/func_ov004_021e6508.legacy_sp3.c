@@ -2,41 +2,10 @@
  * height while the pad slides in or out. A row holds up to three digit keys,
  * their text sprites and, on the lower rows, the wide keys. */
 
-typedef signed char s8;
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 x;
-    u16 y;
-} Point;
-
-typedef struct {
-    u32 attr01;
-    u32 attr23;
-} Sprite;
+#include "ov004_wifi.h"
 
 typedef struct ObjBlock ObjBlock;
 typedef struct TextCanvas TextCanvas;
-
-typedef struct {
-    TextCanvas *canvas[4];
-    Sprite *digits[10];
-    Sprite *smallKeys[2];
-    ObjBlock *wideKeys[2];
-    ObjBlock *texts[4];
-    u8 unk_58[8];
-    u8 pressed;
-    s8 touched;
-    u8 unk_62;
-    s8 cursor;
-    u8 unk_64[2];
-    u8 canDelete;
-    u8 canType;
-    u8 canConfirm;
-    u8 deleteHeld;
-} NumberPad;
 
 typedef struct {
     u8 count[5];
@@ -45,10 +14,9 @@ typedef struct {
 extern const RowCounts data_ov004_022092f8;
 extern const RowCounts data_ov004_02209300;
 extern const RowCounts data_ov004_02209308;
-extern Point data_ov004_02209318[];
-extern Point data_ov004_02209320[];
-extern Point data_ov004_02209350[];
-extern NumberPad *data_ov004_02293b20;
+extern const Point data_ov004_02209318[];
+extern const Point data_ov004_02209320[];
+extern const Point data_ov004_02209350[];
 
 extern void func_ov004_021fe224(ObjBlock *block, int index, int x, int y);
 extern void func_ov004_021fe3b8(ObjBlock *block, int index, int effect, int param);

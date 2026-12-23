@@ -3,33 +3,8 @@
 
 #include "ov004_wifi.h"
 
-typedef struct {
-    u16 command;
-    u16 block;
-    u8 data[0x40];
-} Packet;
-
-typedef struct {
-    u8 sendBuffer[0x100];
-    Packet received[2];
-    u8 unk_188[0x7c];
-    unsigned int timeout;
-    int hasReceived[16];
-    u8 unk_248[0x848];
-    u8 state;
-    u8 prevState;
-    u8 id;
-    u8 connected;
-    u8 unk_a94[0x1c];
-    Packet *sendPacket;
-} ShareWork;
-
-extern ShareWork *data_ov004_02293c6c;
-
-extern void func_02094688(void *src, void *dst, int size);
 extern int func_ov004_021fbacc(ShareWork *work);
 extern void *func_ov004_021fbb7c(int aid);
-extern int func_ov004_021fc2ac(void);
 extern u16 func_ov004_021fc2c0(void);
 
 void func_ov004_021fcdfc(u16 command, u16 block, void *data) {

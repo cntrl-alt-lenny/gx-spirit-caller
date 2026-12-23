@@ -3,9 +3,7 @@
  * the new block in there; halts if there is no room. The position found is
  * also written to outPos. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 typedef struct CharBlock {
     struct CharBlock *prev;
@@ -26,9 +24,7 @@ extern CharScreen *data_ov004_02293cb4;
 
 extern u32 func_020905dc(u32 mask);
 extern u32 func_02090624(u32 mask);
-extern void func_02093bfc(void);
 extern void *func_ov004_021fe914(void *pool);
-extern void func_ov004_02200224(CharBlock *next, CharBlock *block);
 
 CharBlock *func_ov004_02200504(int screen, int size, int fromHead, int *outPos) {
     CharBlock *block;

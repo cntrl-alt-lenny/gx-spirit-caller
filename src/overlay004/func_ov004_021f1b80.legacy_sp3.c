@@ -3,50 +3,18 @@
  * snaps it to a whole line, and the arrow buttons start a task that scrolls by
  * one line, with an error sound at either end of the list. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 attr0;
-    u16 attr1;
-    u16 charNo : 10;
-    u16 priority : 2;
-    u16 palette : 4;
-} Sprite;
+#include "ov004_wifi.h"
 
 typedef struct BgText BgText;
 
-typedef struct {
-    void *timerTask;
-    u8 timers[4];
-    void *files[3];
-    BgText *text;
-    Sprite *sprites[7];
-    Sprite *logo;
-    void *snapTask;
-    void *scrollTask;
-    u8 unk_40;
-    u8 dragDelay;
-    u8 unk_42;
-    u8 autoDns;
-    u8 scrolled;
-    u8 dragging;
-    u8 atEnd;
-} ScreenWork;
-
 extern u16 data_ov004_02293bd0;
-extern ScreenWork *data_ov004_02293bd4;
 
-extern int func_0208bd88(int numer, int denom);
-extern void func_ov004_021e3bb8(void);
 extern void func_ov004_021f0790(void);
-extern void func_ov004_021f09d8(int task, u8 *arg);
-extern void func_ov004_021f0a84(int task, u8 *arg);
+extern void func_ov004_021f09d8(void *task, void *arg);
+extern void func_ov004_021f0a84(void *task, void *arg);
 extern void func_ov004_021f1728(void);
-extern u8 func_ov004_021f78ec(void);
+extern int func_ov004_021f78ec(void);
 extern u8 func_ov004_021f7900(void);
-extern void func_ov004_021f8be8(int sound);
-extern void *func_ov004_02200b60(int list, void (*func)(int, u8 *), u8 *arg, int priority);
 
 void func_ov004_021f1b80(void) {
     int offset;

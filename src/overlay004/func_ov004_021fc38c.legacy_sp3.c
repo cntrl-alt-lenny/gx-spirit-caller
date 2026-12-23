@@ -1,5 +1,4 @@
-extern void func_ov004_021fcc10(int a);
-extern void func_ov004_021fcc30(int a);
+#include "ov004_wifi.h"
 
 struct Arg {
     unsigned short unk0;

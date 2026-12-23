@@ -1,15 +1,6 @@
-typedef unsigned char u8;
-
-typedef struct {
-    u8 unused00[0x14];
-    void *background;
-    u8 unused18[0x28];
-    u8 selected;
-} NetworkList;
+#include "ov004_wifi.h"
 
 extern const u8 data_ov004_02209620[];
-extern NetworkList *data_ov004_02293bd4;
-extern void func_ov004_021e7958(void (*)(void));
 extern void func_ov004_021f01cc(void);
 extern int func_ov004_021f0218(void);
 extern void func_ov004_021f03d4(void);
@@ -20,8 +11,6 @@ extern int func_ov004_021f13a4(int);
 extern void func_ov004_021f1b58(void);
 extern void func_ov004_021f1e34(int);
 extern void func_ov004_021f1e6c(int);
-extern void func_ov004_021f78b0(void);
-extern void func_ov004_021f8be8(int);
 extern void func_ov004_021fa898(int, int, int, int, int);
 
 void func_ov004_021f1ee4(int selection) {

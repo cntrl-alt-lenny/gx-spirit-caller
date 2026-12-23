@@ -3,8 +3,7 @@
  * it as an archive, loads both tables into memory, builds the pool of file
  * slots and makes the new archive the current directory. */
 
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
 
 typedef struct {
     int offset;
@@ -37,7 +36,6 @@ extern const char data_ov004_0220b4d0[];
 
 extern int OS_SPrintf(char *buf, const char *fmt, ...);
 extern int func_02090868(void);
-extern void func_02093bfc(void);
 extern void func_02097238(Archive *archive, int proc, int flags);
 extern unsigned func_020973fc(Archive *archive, void *p, unsigned limit);
 extern int func_020975f0(Archive *archive, int base, int fat, int fatSize, int fnt, int fntSize, void *read, void *write);
@@ -49,12 +47,10 @@ extern int func_02097f10();
 extern int func_02097ff0(File *file);
 extern int func_02098038(void *file, const char *name);
 extern void func_02098388(File *file);
-extern int func_ov004_021fde68();
-extern int func_ov004_021fde80();
-extern int func_ov004_021fdec4();
+extern int func_ov004_021fde68(void);
+extern int func_ov004_021fde80(Archive *archive, void *dst, u32 offset, u32 size);
+extern int func_ov004_021fdec4(Archive *archive, int command);
 extern void *func_ov004_021fe9f0(int count, void *items, int size);
-extern void *func_ov004_021ff97c(u32 size, int align);
-extern void *func_ov004_021ff9a0(u32 size, int align);
 
 void func_ov004_021fdfc8(void) {
     Region fnt;

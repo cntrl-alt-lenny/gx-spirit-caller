@@ -2,31 +2,14 @@
  * moves the cursor, A presses the key under it (keys that are switched off
  * only make the error sound) and B deletes the last character. */
 
-typedef signed char s8;
-typedef unsigned char u8;
-
-typedef struct {
-    u8 unk_00[0x60];
-    u8 pressed;
-    u8 unk_61[2];
-    s8 cursor;
-    u8 unk_64[2];
-    u8 canDelete;
-    u8 canType;
-    u8 canConfirm;
-    u8 deleteHeld;
-} NumberPad;
+#include "ov004_wifi.h"
 
 extern const u8 data_ov004_022092e0[];
 extern const u8 data_ov004_022092e4[];
 extern const u8 data_ov004_02209328[];
-extern NumberPad *data_ov004_02293b20;
 
 extern void func_ov004_021e62cc(int direction);
-extern void func_ov004_021f8be8(int sound);
 extern int func_ov004_021ffd28(int keys);
-extern int func_ov004_021ffd4c(int keys);
-extern int func_ov004_021ffd70(int keys);
 
 void func_ov004_021e679c(void) {
     if (func_ov004_021ffd4c(0x20)) {

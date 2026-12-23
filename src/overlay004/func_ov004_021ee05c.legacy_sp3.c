@@ -1,18 +1,18 @@
-struct Work {
-    int unk0;
-    unsigned long *flags;
-};
+#include "ov004_wifi.h"
 
-extern struct Work *data_ov004_02293bb8;
+typedef struct {
+    void *background;
+    Sprite *cursor;
+} NameEntry;
 
-extern int func_ov004_021fa81c(void);
-extern void func_ov004_021e7958(int value);
+extern NameEntry *data_ov004_02293bb8;
+
 extern void func_ov004_021ee96c(void);
 
 void func_ov004_021ee05c(void) {
     if (func_ov004_021fa81c()) {
         return;
     }
-    *data_ov004_02293bb8->flags &= 0xc1fffcff;
-    func_ov004_021e7958((int)func_ov004_021ee96c);
+    data_ov004_02293bb8->cursor->attr01 &= 0xc1fffcff;
+    func_ov004_021e7958(func_ov004_021ee96c);
 }

@@ -4,9 +4,8 @@
  * scanning. Returns 1 when the scan has started; frees the work area and
  * returns 0 otherwise. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "ov004_wifi.h"
+
 typedef unsigned long long u64;
 
 typedef struct {
@@ -77,16 +76,12 @@ extern SearchWork *data_ov004_02293c40;
 
 extern u64 func_020930b0(void);
 extern void func_020939a4(u8 *out);
-extern void func_02094688(const void *src, void *dst, u32 size);
 extern u16 func_0209e308(void);
 extern int func_0209e788(int *buf);
 extern int func_0209f070(int a0, int a1, int a2);
-extern void func_ov004_021f9874(int task, u8 *arg);
+extern void func_ov004_021f9874(void *task, void *arg);
 extern void func_ov004_021f9c94(Callback *arg);
 extern int func_ov004_021f9e50(void);
-extern void func_ov004_021ff92c(void **block);
-extern void *func_ov004_021ff97c(u32 size, int align);
-extern void *func_ov004_02200b60(int list, void (*func)(int, u8 *), u8 *arg, int priority);
 
 int func_ov004_021f9e90(void (*callback)(int result)) {
     OwnerInfo owner;

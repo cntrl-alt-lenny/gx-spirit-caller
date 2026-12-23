@@ -1,36 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u8 unused00[0xc];
-    u16 groupId;
-    u16 entryFlag;
-    u16 maxEntry;
-    u16 multiBootFlag;
-    u16 keySharing;
-    u16 continuousSend;
-    u16 beaconPeriod;
-    u8 unused1A[0x18];
-    u16 channel;
-    u16 parentMaxSize;
-    u16 childMaxSize;
-    u8 unused38[8];
-    int state;
-    int mode;
-    u8 unused48[0x1258];
-    int sendBufferSize;
-    int recvBufferSize;
-} WirelessContext;
+#include "ov004_wifi.h"
 
 extern const char data_ov004_0220b354[];
 extern const char data_ov004_0220b36c[];
 extern const char data_ov004_0220b384[];
 extern void (*data_ov004_02293c64)(unsigned int, const char *, ...);
-extern WirelessContext *data_ov004_02293c68;
-extern void func_02093bfc(void);
 extern unsigned short func_0209e3ac(void);
 extern int func_ov004_021fcbc0(void);
-extern void func_ov004_021fcc30(int);
 
 int func_ov004_021fbbbc(int mode, u16 groupId, u16 channel) {
     if (data_ov004_02293c68->state != 1) {
