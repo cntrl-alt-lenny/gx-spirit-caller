@@ -301,15 +301,15 @@ has_nonempty_text_section = has_addressable_text_code
 
 
 def _legacy_suffix_from_source(source_path: str) -> str | None:
-    """Infer the `.legacy.o` / `.legacy_sp3.o` / `.thumb.o` filename
-    suffix that mwcc + dsd will produce for this unit, based on the
+    """Infer the `.legacy.o` / `.legacy_sp3.o` / `.sp1p2.o` /
+    `.thumb.o` filename suffix that mwcc + dsd will produce for this unit, based on the
     source file's filename routing convention.
 
     Background: dsd emits objdiff.json entries with `target_path` /
     `base_path` stripped of the routing-tier filename infix — both
     point at a bare `<name>.o`. But mwcc compiles `<name>.legacy.c`
     to `<name>.legacy.o` (and likewise for `.legacy_sp3.c` /
-    `.thumb.c`) — so the actual artifact lives at a different
+    `.sp1p2.c` / `.thumb.c`) — so the actual artifact lives at a different
     filename than dsd advertises. Pre-brief-199 the filter dropped
     these units as "target_path missing" — pick #5
     (`func_02096434.legacy.c`, brief 199 worked example) shipped

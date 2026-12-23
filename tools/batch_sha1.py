@@ -87,13 +87,13 @@ def _rel_posix(path: Path) -> str:
 # Longest-first: each of these also ends with plain ".c", so a routing-
 # tier suffix must be tried before the bare ".c" fallback or it never
 # matches.
-_TIER_SUFFIXES = (".legacy_sp3.c", ".legacy.c", ".thumb.c")
+_TIER_SUFFIXES = (".legacy_sp3.c", ".legacy.c", ".sp1p2.c", ".thumb.c")
 
 
 def _c_to_s_rel(c_rel: str) -> str:
     """'src/main/func_X.c' → 'src/main/func_X.s'.
     Also handles the routing-tier filename suffixes (.legacy.c,
-    .legacy_sp3.c, .thumb.c): their .s revert target never carries the
+    .legacy_sp3.c, .sp1p2.c, .thumb.c): their .s revert target never carries the
     tier suffix, because a tier only selects which mwcc invocation
     compiles a .c -- a .s has no tier concept, it's assembled directly.
     Confirmed against a real ship: func_ov004_021dcd1c.thumb.c's own

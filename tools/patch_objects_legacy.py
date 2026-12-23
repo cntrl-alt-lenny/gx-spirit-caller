@@ -63,9 +63,10 @@ from parsers import parse_delinks_file  # noqa: E402
 
 LEGACY_C_SUFFIX = ".legacy.c"
 LEGACY_SP3_C_SUFFIX = ".legacy_sp3.c"
+SP1P2_C_SUFFIX = ".sp1p2.c"
 THUMB_C_SUFFIX = ".thumb.c"
 # Mirror configure.py's LEGACY_C_SUFFIX / LEGACY_SP3_C_SUFFIX /
-# THUMB_C_SUFFIX constants. Kept duplicated rather than imported
+# SP1P2_C_SUFFIX / THUMB_C_SUFFIX constants. Kept duplicated rather than imported
 # because configure.py runs argparse at module load — importing it
 # from a small post-process script would force a synthetic argv dance
 # just to use a couple of strings. The
@@ -76,7 +77,8 @@ THUMB_C_SUFFIX = ".thumb.c"
 # legacy tiers: its `mwcc_thumb` rule emits `func_X.thumb.o` but dsd
 # writes `func_X.o` into objects.txt, so mwldarm can't find it. The
 # generic rewrite below (qualifier = suffix minus `.c`) fixes
-# `.thumb.c` the same way it fixes `.legacy[_sp3].c`.
+# `.thumb.c` the same way it fixes `.legacy[_sp3].c`, and `.sp1p2.c`
+# (mwcc 2.0/sp1p2, rule `mwcc_sp1p2`) the same way again.
 
 # Order matters when checking which suffix a path ends with — the
 # longer suffix (`.legacy_sp3.c`) must be checked BEFORE the shorter
@@ -90,6 +92,7 @@ THUMB_C_SUFFIX = ".thumb.c"
 LEGACY_SUFFIXES: tuple[str, ...] = (
     LEGACY_SP3_C_SUFFIX,
     LEGACY_C_SUFFIX,
+    SP1P2_C_SUFFIX,
     THUMB_C_SUFFIX,
 )
 
