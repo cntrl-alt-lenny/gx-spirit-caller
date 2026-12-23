@@ -4395,7 +4395,7 @@ src/overlay004/func_ov004_021f9020.s:
     complete
     .text start:0x021f9020 end:0x021f90f8
 
-src/overlay004/func_ov004_021f90f8.s:
+src/overlay004/func_ov004_021f90f8.legacy_sp3.c:
     complete
     .text start:0x021f90f8 end:0x021f919c
 
