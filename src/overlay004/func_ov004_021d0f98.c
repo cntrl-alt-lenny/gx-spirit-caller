@@ -17,7 +17,7 @@ extern Save data_02104f4c;
 extern char data_ov004_022915e8[];
 extern int func_0202c028(int);
 extern void func_0202ba94(int, int);
-extern int func_0202bc24(int, int);
+extern void func_0202bc24(int, int);
 extern char *func_0202c0c0(int id);
 extern int func_ov004_021d8798(void *, char *, int);
 extern int func_02008888(void);

@@ -35,7 +35,7 @@
  * Raw address-literal casts, not `extern char X; &X` -- an `&symbol`
  * reference would force this `const` global into `.data`; ground truth
  * is `.rodata`. Precedent: data_ov011_021d2fd4.c / 021d30f8.c /
- * 021d3178.c, data_ov012_021cc180.c. None of the 4 pointer targets is
+ * 021d3178.c, gOv012_RoomFiles.c. None of the 4 pointer targets is
  * claimed in delinks.txt yet.
  */
 

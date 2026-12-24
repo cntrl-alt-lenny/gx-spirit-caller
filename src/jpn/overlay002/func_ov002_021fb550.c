@@ -30,7 +30,7 @@ int func_ov002_021fb550(struct S640 *self, int arg1) {
     unsigned short a;
     int r;
 
-    if (func_ov002_021ff2cc(self) == 0) return -1;
+    if (func_ov002_021ff2cc(self, arg1) == 0) return -1;
     v = func_ov002_021b939c(self->id);
     a = v;
     lo = v;

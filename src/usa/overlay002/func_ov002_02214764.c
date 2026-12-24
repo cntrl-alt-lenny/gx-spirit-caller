@@ -9,7 +9,7 @@ extern int func_ov002_021b99c8(u32 a, u32 b);
 extern int func_ov002_021bc538(int arg0);
 extern int func_ov002_021bc5e4(int arg0);
 extern int func_ov002_021ca1d8(int a);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021de9d8(int a, int side, int idx);
 extern int func_ov002_021df728(Card *card, int side, int amount);
 /* This caller passes a player number in r0; the thunk forwards it unchanged. */

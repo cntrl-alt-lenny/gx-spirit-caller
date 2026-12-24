@@ -9,7 +9,7 @@ typedef struct { u16 a,src,dst,id; char pad[0x804]; int active,state,unused; Car
 extern State data_ov002_022ce950;
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1ac[], data_ov002_022cf1a2[], data_ov002_022cf1a4[];
-extern int func_ov002_021b0c04(int self,int arg1);
+extern void func_ov002_021b0c04(int self,int arg1);
 extern void func_ov002_021b2e04(int from,u16 to);
 extern int func_ov002_0229ade0(int a,int b,int c,int d);
 extern int func_ov002_0229cd70(int a,int b,int c);

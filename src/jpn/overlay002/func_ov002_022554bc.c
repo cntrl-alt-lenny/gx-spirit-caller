@@ -11,7 +11,7 @@ extern unsigned int func_0202b86c(int id);
 extern int func_ov002_021b4040(int arg0,int arg1,int arg2);
 extern int func_ov002_021b8eec(int a0,int a1);
 extern int func_ov002_021bcf50(int self);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d5a90(int a,int b,int c,int d);
 extern int func_ov002_021de3c0(int a,int b,int c);
 extern int func_ov002_021deb3c(int p,int slot,int q,u16 v);

@@ -10,7 +10,7 @@ extern unsigned int func_0201b7a0(void *obj);
 extern void func_ov000_021af3ec(int a, int b, int c);
 extern void func_ov000_021b2480(int a, int b, int c);
 extern int func_ov011_021cac28(int arg);
-extern void func_ov012_021ca31c(int show);
+extern void Ov012_ShowObjectPicture(int show);
 
 int func_ov000_021b2538(int *p) {
     struct State *state = &data_ov000_021c7bac;
@@ -26,7 +26,7 @@ int func_ov000_021b2538(int *p) {
     } else if (p[1] == -1) {
         switch (state->mode) {
         case 1:
-            func_ov012_021ca31c(1);
+            Ov012_ShowObjectPicture(1);
             break;
         case 0:
             func_ov011_021cac28(1);

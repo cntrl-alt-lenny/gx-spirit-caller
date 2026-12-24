@@ -7,7 +7,7 @@
  * keeps a provably-unused read alive.
  */
 
-asm void get48bits_3(void) {
+asm unsigned long long get48bits_3(const unsigned short *last) {
     nofralloc
     ldrh    r1, [r0, #0x0]
     ldrh    r2, [r0, #-0x2]

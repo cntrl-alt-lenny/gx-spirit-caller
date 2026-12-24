@@ -20,7 +20,7 @@ extern data_ce288_02242450_t data_ov002_022ce288;
 extern void func_ov002_0229cf10(void *buf, int a, int b);
 extern void func_ov002_021ae400(int bit0, void *buf);
 extern void func_ov002_022423dc(void);
-extern int  func_ov002_022593a8(int bit0, int field00, void *fp);
+extern void func_ov002_022593a8(int bit0, int field00, void *fp);
 extern int  func_ov002_022593f4(void);
 extern void func_ov002_021d8770(int a, int b);
 extern void func_ov002_0223dad0(void *p, int packed);

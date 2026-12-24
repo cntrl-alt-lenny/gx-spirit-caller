@@ -21,7 +21,7 @@ extern int func_ov002_021ca6f8(int);
 extern void func_ov002_0229a414(int);
 extern void func_ov002_0229d32c(Node *);
 extern void func_ov002_0229e194(Obj *);
-extern int func_ov002_0229e844(char *);
+extern void func_ov002_0229e844(char *);
 extern int func_ov002_022a16fc(ObjA16 *);
 extern void *func_ov002_022a6324(char *,int,int,int);
 extern int func_ov002_022a7054(char *,int,int);

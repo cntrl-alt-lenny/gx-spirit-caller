@@ -3,7 +3,7 @@
 extern int func_ov002_021b9ecc(int a, int b);
 extern unsigned int func_0202b890(int id);
 extern int func_ov002_021c93cc(int a, int b, int bit);
-extern int func_ov002_021d5d08(int arg0, int arg1, int arg2, int arg3, u16 arg4);
+extern void func_ov002_021d5d08(int arg0, int arg1, int arg2, int arg3, u16 arg4);
 void func_ov002_021d600c(int arg0, int arg1) {
     int current = data_ov002_022cf16c.players[arg0 & 1].slots[arg1].chain;
     Ov002Node *node;

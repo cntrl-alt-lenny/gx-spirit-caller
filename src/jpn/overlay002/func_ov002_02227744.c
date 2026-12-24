@@ -9,12 +9,12 @@ struct Player { int pad, side; };
 extern struct State data_ov002_022ce1a8;
 extern struct Player data_ov002_022cd65c;
 
-extern int func_ov002_021b0b24(int self, int arg1);
+extern void func_ov002_021b0b24(int self, int arg1);
 extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
 extern int func_ov002_021bc5e4(int arg0);
 extern int func_ov002_021bcf50(int self);
 extern int func_ov002_021ca1d8(int a);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d5c68(int, int, int, int);
 extern int func_ov002_021dec64(int arg0, int arg1, int arg2, int arg3, int arg4);
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);

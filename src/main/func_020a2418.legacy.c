@@ -13,8 +13,7 @@ extern int func_020a2100(void *,void *);
 extern void func_020a34e0(char *p,Input *in,void *extra);
 extern void func_020a333c(node_020a333c_t *node);
 extern int func_020a5878(void);
-/* This caller supplies only r0, unlike the four-argument thunk definition. */
-extern int func_020a5864();
+extern void func_020a5864(void *p);
 extern void func_020a5894(char *a0,char *a1);
 int func_020a2418(Input *in,unsigned char *file) {
     unsigned char *p;
@@ -45,7 +44,7 @@ int func_020a2418(Input *in,unsigned char *file) {
     *(unsigned char **)(data_021a98fc+off+0x1d54)=file+0x1e8;
     *(unsigned char **)(data_021a98fc+off+0x1d58)=file+0x258;
     if(*(int *)(*(unsigned char **)(data_021a98fc+off+0x1d54)+0x6c)!=0 && !func_020a5878()) {
-        func_020a5864((int)(data_021a98fc+0x7ce0));
+        func_020a5864(data_021a98fc+0x7ce0);
         func_020a5894((char *)data_021a98fc+0x74e0,(char *)0x800);
     }
     ((View *)(data_021a98fc+off))->active=1;

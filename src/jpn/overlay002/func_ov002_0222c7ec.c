@@ -11,7 +11,7 @@ extern char data_ov002_022d008c[];
 extern int func_ov002_0223de48(void *self, int flag, int *out1);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
 extern int func_ov002_021c4bbc(int arg0, int arg1, void *out2);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_0222c7ec(struct Self0222c8dc *self) {
     int local1;

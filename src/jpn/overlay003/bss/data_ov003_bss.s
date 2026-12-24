@@ -2,12 +2,12 @@
 
         .bss
 
-        .global data_ov003_021cf580
-data_ov003_021cf580:
+        .global gOv003_SceneState
+gOv003_SceneState:
         .space 0x8
-        .global data_ov003_021cf588
-data_ov003_021cf588:
+        .global gOv003_GameText
+gOv003_GameText:
         .space 0x58
-        .global data_ov003_021cf5e0
-data_ov003_021cf5e0:
+        .global gOv003_JankenDestructor
+gOv003_JankenDestructor:
         .space 0xc

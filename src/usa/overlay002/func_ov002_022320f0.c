@@ -14,7 +14,7 @@ extern int func_ov002_02257790(void *self, int (*fn)());
 extern int func_ov002_021e7494(void *arg0, int arg1, int arg2);
 extern void func_ov002_02259274(int arg0, int arg1, int arg2);
 extern int func_ov002_0225930c(void);
-extern int func_ov002_021d864c(int arg0, int arg1);
+extern void func_ov002_021d864c(int arg0, int arg1);
 extern int func_ov002_021de318(int a, int b);
 extern void func_ov002_0229ce00(char *dst, const char *fmt, int val);
 extern void func_ov002_021ae320(int a, int b);

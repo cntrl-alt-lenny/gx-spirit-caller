@@ -5,7 +5,7 @@
 struct g950 { char _a[2060]; int f2060; };
 
 extern struct g950 data_ov002_022ce870;
-extern int func_ov002_021ab784(int a);
+extern void func_ov002_021ab784(int a);
 void func_ov002_021cb15c(void) {
     func_ov002_021ab784(0);
     data_ov002_022cf08c.battleStep = 9;

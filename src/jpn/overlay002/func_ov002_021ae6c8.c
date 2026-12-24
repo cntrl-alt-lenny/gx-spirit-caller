@@ -4,6 +4,6 @@
 
 extern int func_ov002_0229c6e8(int arg);
 
-int func_ov002_021ae6c8(int a, int b, int c, int d) {
+int func_ov002_021ae6c8(void) {
     return func_ov002_0229c6e8(0x31);
 }

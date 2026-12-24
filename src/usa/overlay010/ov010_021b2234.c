@@ -1,20 +1,8 @@
-/* func_ov010_021b2234: pass-through with side-call.
- *
- *     stmdb sp!, {r4, lr}
- *     mov   r4, r0                 ; cache arg in callee-saved
- *     bl    func_ov000_021aa3c0    ; cross-overlay call (discarded)
- *     mov   r0, r4                 ; restore original arg as return
- *     ldmia sp!, {r4, pc}
- *
- * Calls `func_ov000_021aa3c0` (or whichever `*_021aa3c0` from the
- * active overlay set — dsd notes the reloc resolves across
- * ov000/ov002/ov005/ov008/ov009/ov018/ov020/ov021/ov022), then
- * returns the input `x` unchanged.
- */
+#include "../game/ov010_core.h"
 
-extern int func_ov000_021aa3c0(int x);
+extern int func_ov005_021aa3c0(RangeScrollBar *bar);    /* the constructor of overlay 5's bar */
 
-int func_ov010_021b2234(int x) {
-    func_ov000_021aa3c0(x);
-    return x;
+RangeScrollBar *Ov010_ConstructScrollBar(RangeScrollBar *bar) {
+    func_ov005_021aa3c0(bar);
+    return bar;
 }

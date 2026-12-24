@@ -12,7 +12,7 @@ struct Self022286ec {
 extern int func_0202e1e0(int x);
 extern int func_ov002_021b939c(int arg0);
 extern int func_ov002_021c3304(int a, int b, int c);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_022285fc(struct Self022286ec *self) {
     int callResult;

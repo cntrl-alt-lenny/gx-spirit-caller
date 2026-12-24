@@ -2,7 +2,7 @@
  * already "released" (-1), release it, then mark released + set
  * field_10 = 4. */
 
-extern void *func_02065f34(void);
+extern void *func_02065f34(int);
 extern void func_02054dfc(void *handle);
 
 typedef struct {
@@ -11,8 +11,8 @@ typedef struct {
     int field_10;        /* +0x10 */
 } Obj02065788;
 
-void func_02065714(int unused0) {
-    Obj02065788 *self = func_02065f34();
+void func_02065714(int arg0) {
+    Obj02065788 *self = func_02065f34(arg0);
     if (self == 0) return;
 
     if (self->f0 != (void *)-1) {

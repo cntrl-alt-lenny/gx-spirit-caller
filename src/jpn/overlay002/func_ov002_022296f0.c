@@ -5,7 +5,7 @@ struct S022297e0 { u16 f0; u16 bit0:1; u16 rest:15; };
 extern int func_ov002_0223de48(struct S022297e0 *self, int a, u32 *out);
 extern int func_ov002_02257564(struct S022297e0 *self, int a, int b);
 extern int func_ov002_021c83e4(int bit, int i);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_022296f0(struct S022297e0 *self) {
     u32 v;
     if (func_ov002_0223de48(self, 0, &v)) {

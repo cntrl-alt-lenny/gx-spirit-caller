@@ -20,7 +20,7 @@ int Ov013_InitAcademy(void) {
     GX_SetBankForOBJExtPltt(VRAM_F);
     GX_SetGraphicsMode(1, 0, 0);
     func_ov000_021ab4bc(0, PLANE_BG1 | PLANE_OBJ);
-    /* No toon shading, antialiasing, no alpha test, alpha blending. */
+    /* Toon shading (not highlight), antialiasing, no alpha test, alpha blending. */
     REG_DISP3DCNT &= 0xffffcffd;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
     REG_DISP3DCNT &= 0xcffb;

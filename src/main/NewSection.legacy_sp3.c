@@ -3,7 +3,7 @@
 struct Pool { void *heap; char list[0x10]; };
 
 extern void *NNS_FndAllocFromFrmHeapEx(void *heap, int size, int align);
-extern int InitHeapSection(void *blk);
+extern void InitHeapSection(void *blk);
 
 int NewSection(struct Pool *p)
 {

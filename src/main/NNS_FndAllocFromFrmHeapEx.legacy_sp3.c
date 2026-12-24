@@ -1,7 +1,7 @@
-extern void AllocFromHead_frmheap(void *, int, int);
-extern void AllocFromTail_frmheap(void *, int, int);
+extern void *AllocFromHead_frmheap(void *, int, int);
+extern void *AllocFromTail_frmheap(void *, int, int);
 
-void NNS_FndAllocFromFrmHeapEx(char *p, int a1, int a2) {
+void *NNS_FndAllocFromFrmHeapEx(char *p, int a1, int a2) {
     int size = a1;
     char *q = p + 0x24;
 
@@ -10,8 +10,8 @@ void NNS_FndAllocFromFrmHeapEx(char *p, int a1, int a2) {
     }
     size = (size + 3) & ~3;
     if (a2 >= 0) {
-        AllocFromHead_frmheap(q, size, a2);
+        return AllocFromHead_frmheap(q, size, a2);
     } else {
-        AllocFromTail_frmheap(q, size, -a2);
+        return AllocFromTail_frmheap(q, size, -a2);
     }
 }

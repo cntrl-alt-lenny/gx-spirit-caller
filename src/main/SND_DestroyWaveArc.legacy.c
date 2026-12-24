@@ -4,8 +4,8 @@
  */
 #include <nitro/os_cache.h>
 
-extern int func_020952e4(void);
-extern int func_020952d0(void);
+extern void func_020952e4(void);
+extern void func_020952d0(void);
 
 typedef struct func_02096060_Node {
     int f_0;

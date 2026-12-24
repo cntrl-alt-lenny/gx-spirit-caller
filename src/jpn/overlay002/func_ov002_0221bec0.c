@@ -21,14 +21,14 @@ extern void func_ov002_021ae350(int a,const char *src);
 extern unsigned int func_ov002_021afff0(unsigned int x);
 extern int func_ov002_021b9a84(int unused0);
 extern void func_ov002_021d7b2c(int a, int b,void *c);
-extern int func_ov002_021d86b4(int arg0,int arg1,int arg2);
+extern void func_ov002_021d86b4(int arg0,int arg1,int arg2);
 extern int func_ov002_022027d8(State *p,int unused1);
 extern int func_ov002_0221bdbc(int side,int kind,int slot);
 extern void func_ov002_02259204(int arg0);
 extern void func_ov002_0225923c(int arg0);
 extern int func_ov002_0225930c(void);
 extern void func_ov002_0226b0c4(int arg0,int arg1,const u16 *arg2,int arg3);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 extern void func_ov002_0229ce00(char *dst,const char *fmt,int val);
 int func_ov002_0221bec0(State *self,int arg1) {
  char buf[0x100];

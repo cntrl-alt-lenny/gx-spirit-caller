@@ -6,9 +6,9 @@
  */
 #include "game/ov004_core.h"
 
-extern int func_ov004_021c9f94(void *p);
+extern void func_ov004_021c9f94(void *p);
 
 
-int func_ov004_021db860(void) {
-    return func_ov004_021c9f94(&data_ov004_0220b500.sprites);
+void func_ov004_021db860(void) {
+    func_ov004_021c9f94(&data_ov004_0220b500.sprites);
 }

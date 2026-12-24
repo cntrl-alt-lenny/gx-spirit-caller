@@ -12,7 +12,7 @@ typedef struct {
 
 typedef void (*StatusCb)(Conn **pp, Status *st, void *user);
 
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern int func_0205f7d0(Conn **pp, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, StatusCb cb, void *user);
 extern char data_020ffb74[];

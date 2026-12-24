@@ -3,7 +3,7 @@
 extern char data_ov002_022cf17c[];
 
 extern int func_0202df78(int a, int b);
-extern int func_ov002_021d8414(int arg0,int arg1,int arg2,int arg3,int arg4,int arg5,int arg6);
+extern void func_ov002_021d8414(int arg0,int arg1,int arg2,int arg3,int arg4,int arg5,int arg6);
 int func_ov002_021e1b24(int arg0,int arg1,int arg2) {
     int i;
     Ov002CardWord *p;

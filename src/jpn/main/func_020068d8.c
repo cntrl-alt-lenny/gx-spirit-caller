@@ -5,8 +5,8 @@ typedef struct {
 } State;
 
 extern State data_02104e3c;
-extern int func_02006898(void *block, void *heap, int group);
-extern void func_0207d238(void *heap, int (*visit)(void *block, void *heap, int group), int group);
+extern void func_02006898(void *block, void *heap, int group);
+extern void func_0207d238(void *heap, void (*visit)(void *block, void *heap, int group), int group);
 
 void func_020068d8(int group) {
     func_0207d238(data_02104e3c.heap, func_02006898, group);

@@ -12,7 +12,7 @@ struct Input {
 
 extern int func_ov002_0223de48(void *self, int flag, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02213eac(struct Input *p) {
  int out;
  Ov002CardWord *slot = &data_ov002_022cf08c.players[p->player & 1].slots[p->row].card;

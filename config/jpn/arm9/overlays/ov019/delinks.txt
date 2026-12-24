@@ -96,7 +96,7 @@ src/jpn/overlay019/Ov019_ShowTiles.c:
 src/jpn/overlay019/ov019_stubs_b4658.c:
     complete
     .text start:0x021b4558 end:0x021b4560
-src/jpn/overlay019/func_ov019_021b4560.s:
+src/jpn/overlay019/Ov019_InitInfo.c:
     complete
     .text start:0x021b4560 end:0x021b48a8
 src/jpn/overlay019/Ov019_FreePortraits.c:

@@ -7,6 +7,6 @@
 
 extern char func_ov000_021b18c8[];
 
-void func_ov011_021c9e8c(void) {
+void func_ov011_021c9e8c(int unused0) {
     ((void (*)(void))func_ov000_021b18c8)();
 }

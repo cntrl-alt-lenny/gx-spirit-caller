@@ -9,10 +9,10 @@
  *   pop
  */
 
-extern int func_ov002_021de134(int a, unsigned int mask, int k1);
+extern int func_ov002_021de134(int a, unsigned int mask, int k1, int);
 
-int func_ov002_021de64c(int a, int b, int c, int unused3) {
+int func_ov002_021de64c(int a, int b, int c, int arg3) {
     int bit = c + (b << 4);
     unsigned int mask = 1u << bit;
-    return (func_ov002_021de134(a, mask, 0xf) & mask) ? 1 : 0;
+    return (func_ov002_021de134(a, mask, 0xf, arg3) & mask) ? 1 : 0;
 }

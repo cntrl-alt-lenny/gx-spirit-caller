@@ -9,9 +9,9 @@ extern int func_ov002_021b99b4(int player, int id);
 extern int func_ov002_021bd030(int self);
 extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
-extern int func_ov002_021d8414(int arg0,int arg1,int arg2,int arg3,int arg4,int arg5,int arg6);
+extern void func_ov002_021d8414(int arg0,int arg1,int arg2,int arg3,int arg4,int arg5,int arg6);
 /* Original supplies three arguments; the C thunk has an unused fourth. */
-extern int func_ov002_021d5d48();
+extern void func_ov002_021d5d48();
 extern int func_ov002_021c1d28(int a,int b,int c);
 extern int func_ov002_021c1a2c(int a,int b,int c);
 extern void func_ov002_0226b11c(int unused0,int unused1);

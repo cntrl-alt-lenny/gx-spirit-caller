@@ -1,4 +1,4 @@
-extern void func_02093bfc(unsigned int);
+extern void func_02093bfc(void);
 void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode) {
     int index;
     unsigned int *control = (unsigned int *)0x040000b8;
@@ -11,6 +11,6 @@ void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode) {
         if (current == mode) continue;
         if (current == 0x08000000 && mode == 0x10000000) continue;
         if (current == 0x10000000 && mode == 0x08000000) continue;
-        if (current == 0x18000000 || current == 0x20000000 || current == 0x28000000 || current == 0x30000000 || current == 0x38000000 || current == 0x08000000 || current == 0x10000000) func_02093bfc(current);
+        if (current == 0x18000000 || current == 0x20000000 || current == 0x28000000 || current == 0x30000000 || current == 0x38000000 || current == 0x08000000 || current == 0x10000000) func_02093bfc();
     }
 }

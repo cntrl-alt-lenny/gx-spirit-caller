@@ -12,10 +12,10 @@
  */
 
 extern char data_ov011_021d40c0[];
-extern void func_ov000_021ac458(void *entry);
+extern void func_ov000_021ac458(void *entry, int);
 extern void func_ov000_021ac480(void *entry, int v);
 
 void func_ov011_021cf134(int idx, int v) {
-    func_ov000_021ac458(data_ov011_021d40c0 + idx * 0x14);
+    func_ov000_021ac458(data_ov011_021d40c0 + idx * 0x14, v);
     func_ov000_021ac480(data_ov011_021d40c0 + idx * 0x14, v);
 }

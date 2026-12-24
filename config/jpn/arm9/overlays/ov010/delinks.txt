@@ -13,19 +13,19 @@ src/jpn/overlay010/ov010_021b2248.c:
     complete
     .text start:0x021b2248 end:0x021b225c
 
-src/jpn/overlay010/func_ov010_021b225c.c:
+src/jpn/overlay010/Ov010_ClearScrollBar.c:
     complete
     .text start:0x021b225c end:0x021b228c
 
-src/jpn/overlay010/func_ov010_021b228c.c:
+src/jpn/overlay010/Ov010_GetScrollValue.c:
     complete
     .text start:0x021b228c end:0x021b22f4
 
-src/jpn/overlay010/func_ov010_021b22f4.c:
+src/jpn/overlay010/Ov010_SetScrollValue.c:
     complete
     .text start:0x021b22f4 end:0x021b2350
 
-src/jpn/overlay010/func_ov010_021b2350.c:
+src/jpn/overlay010/Ov010_SetScrollRange.c:
     complete
     .text start:0x021b2350 end:0x021b2380
 
@@ -35,29 +35,29 @@ src/jpn/overlay010/ov010_021b2380.c:
 src/jpn/overlay010/ov010_021b2388.c:
     complete
     .text start:0x021b2388 end:0x021b2390
-src/jpn/overlay010/func_ov010_021b2390.c:
+src/jpn/overlay010/Ov010_SetScrollPage.c:
     complete
     .text start:0x021b2390 end:0x021b23f4
 src/jpn/overlay010/ov010_021b23f4.c:
     complete
     .text start:0x021b23f4 end:0x021b2414
-src/jpn/overlay010/func_ov010_021b2414.c:
+src/jpn/overlay010/Ov010_PlaceScrollBarPart.c:
     complete
     .text start:0x021b2414 end:0x021b24f8
-src/jpn/overlay010/func_ov010_021b24f8.c:
+src/jpn/overlay010/Ov010_SetScrollBarCells.c:
     complete
     .text start:0x021b24f8 end:0x021b2530
 
-src/jpn/overlay010/func_ov010_021b2530.c:
+src/jpn/overlay010/Ov010_UpdateScrollBar.c:
     complete
     .text start:0x021b2530 end:0x021b26d8
-src/jpn/overlay010/func_ov010_021b26d8.c:
+src/jpn/overlay010/Ov010_AddButtonSprite.c:
     complete
     .text start:0x021b26d8 end:0x021b275c
-src/jpn/overlay010/func_ov010_021b275c.s:
+src/jpn/overlay010/Ov010_ConstructButton.c:
     complete
     .text start:0x021b275c end:0x021b2760
-src/jpn/overlay010/func_ov010_021b2760.s:
+src/jpn/overlay010/Ov010_DestructButton.c:
     complete
     .text start:0x021b2760 end:0x021b2764
 src/jpn/overlay010/ov010_021b2764.c:
@@ -73,91 +73,91 @@ src/jpn/overlay010/ov010_021b2788.c:
 src/jpn/overlay010/ov010_021b2790.c:
     complete
     .text start:0x021b2790 end:0x021b27a8
-src/jpn/overlay010/func_ov010_021b27a8.c:
+src/jpn/overlay010/Ov010_IsButtonDown.c:
     complete
     .text start:0x021b27a8 end:0x021b27f0
-src/jpn/overlay010/func_ov010_021b27f0.c:
+src/jpn/overlay010/Ov010_SetButtonCells.c:
     complete
     .text start:0x021b27f0 end:0x021b2824
 
-src/jpn/overlay010/func_ov010_021b2824.c:
+src/jpn/overlay010/Ov010_UpdateButton.c:
     complete
     .text start:0x021b2824 end:0x021b2a08
 
-src/jpn/overlay010/func_ov010_021b2a08.c:
+src/jpn/overlay010/Ov010_GetLayerTiles.c:
     complete
     .text start:0x021b2a08 end:0x021b2a80
-src/jpn/overlay010/func_ov010_021b2a80.c:
+src/jpn/overlay010/Ov010_GetLayerMap.c:
     complete
     .text start:0x021b2a80 end:0x021b2af8
 
-src/jpn/overlay010/func_ov010_021b2af8.c:
+src/jpn/overlay010/Ov010_InitSpriteProxies.c:
     complete
     .text start:0x021b2af8 end:0x021b2b18
 
-src/jpn/overlay010/func_ov010_021b2b18.c:
+src/jpn/overlay010/Ov010_DrawTitle.c:
     complete
     .text start:0x021b2b18 end:0x021b2cb8
-src/jpn/overlay010/func_ov010_021b2cb8.c:
+src/jpn/overlay010/Ov010_ClearTiles.c:
     complete
     .text start:0x021b2cb8 end:0x021b2cdc
 
-src/jpn/overlay010/func_ov010_021b2cdc.c:
+src/jpn/overlay010/Ov010_ClearMap.c:
     complete
     .text start:0x021b2cdc end:0x021b2cf8
 
-src/jpn/overlay010/func_ov010_021b2cf8.c:
+src/jpn/overlay010/Ov010_ShowCard.c:
     complete
     .text start:0x021b2cf8 end:0x021b2d44
 
-src/jpn/overlay010/func_ov010_021b2d44.c:
+src/jpn/overlay010/Ov010_UnpackCardPicture.c:
     complete
     .text start:0x021b2d44 end:0x021b3068
-src/jpn/overlay010/func_ov010_021b3068.c:
+src/jpn/overlay010/Ov010_AddCardSprites.c:
     complete
     .text start:0x021b3068 end:0x021b31ac
-src/jpn/overlay010/func_ov010_021b31ac.c:
+src/jpn/overlay010/Ov010_LoadBackground.c:
     complete
     .text start:0x021b31ac end:0x021b33dc
-src/jpn/overlay010/func_ov010_021b33dc.c:
+src/jpn/overlay010/Ov010_LoadSpriteGraphics.c:
     complete
     .text start:0x021b33dc end:0x021b3464
-src/jpn/overlay010/func_ov010_021b3464.c:
+src/jpn/overlay010/Ov010_LoadSpriteBanks.c:
     complete
     .text start:0x021b3464 end:0x021b34a4
 
-src/jpn/overlay010/func_ov010_021b34a4.c:
+src/jpn/overlay010/Ov010_FreeSpriteBanks.c:
     complete
     .text start:0x021b34a4 end:0x021b34e4
 
-src/jpn/overlay010/func_ov010_021b34e4.c:
+src/jpn/overlay010/Ov010_WriteMap.c:
     complete
     .text start:0x021b34e4 end:0x021b355c
-src/jpn/overlay010/func_ov010_021b355c.s:
+src/jpn/overlay010/Ov010_ConstructCursor.c:
     complete
     .text start:0x021b355c end:0x021b3560
-src/jpn/overlay010/func_ov010_021b3560.s:
+src/jpn/overlay010/Ov010_DestructCursor.c:
     complete
     .text start:0x021b3560 end:0x021b3564
-src/jpn/overlay010/func_ov010_021b3564.c:
+src/jpn/overlay010/Ov010_InitCursor.c:
     complete
     .text start:0x021b3564 end:0x021b35e4
 
-src/jpn/overlay010/func_ov010_021b35e4.c:
+src/jpn/overlay010/Ov010_SetCursorArea.c:
     complete
     .text start:0x021b35e4 end:0x021b3634
 
-src/jpn/overlay010/func_ov010_021b3634.c:
+src/jpn/overlay010/Ov010_SetCursorRange.c:
     complete
     .text start:0x021b3634 end:0x021b3674
 
-src/jpn/overlay010/func_ov010_021b3674.c:
+src/jpn/overlay010/Ov010_UpdateCursor.c:
     complete
     .text start:0x021b3674 end:0x021b3898
-src/jpn/overlay010/func_ov010_021b3898.c:
+src/jpn/overlay010/Ov010_MoveCursorUp.c:
     complete
     .text start:0x021b3898 end:0x021b38c0
-src/jpn/overlay010/func_ov010_021b38c0.c:
+src/jpn/overlay010/Ov010_MoveCursorDown.c:
     complete
     .text start:0x021b38c0 end:0x021b3914
 
@@ -173,32 +173,40 @@ src/jpn/overlay010/ov010_021b3f28.c:
     complete
     .text start:0x021b3f28 end:0x021b3f3c
 
-src/jpn/overlay010/func_ov010_021b391c.c:
+src/jpn/overlay010/Ov010_StartScene.c:
     complete
     .text start:0x021b391c end:0x021b3f14
     .bss start:0x021b8c08 end:0x021b8cb4
 
+src/jpn/overlay010/gOv010_ScrollBar.c:
+    complete
+    .bss start:0x021b8b2c end:0x021b8bd0
+
 src/jpn/overlay010/bss/data_ov010_bss.s:
     complete
-    .bss start:0x021b8b20 end:0x021b8c08
+    .bss start:0x021b8b20 end:0x021b8b2c
 
-src/jpn/overlay010/func_ov010_021b3f3c.c:
+src/jpn/overlay010/bss/data_ov010_bss_021b8bd0.s:
+    complete
+    .bss start:0x021b8bd0 end:0x021b8c08
+
+src/jpn/overlay010/Ov010_GetTutorialScrollMax.c:
     complete
     .text start:0x021b3f3c end:0x021b6714
     .rodata start:0x021b8770 end:0x021b8800
     .bss start:0x021b90b4 end:0x021b9784
 
-src/jpn/overlay010/func_ov010_021b6714.c:
+src/jpn/overlay010/Ov010_GetPuzzleScrollMax.c:
     complete
     .text start:0x021b6714 end:0x021b8770
     .rodata start:0x021b8808 end:0x021b887c
     .bss start:0x021b9784 end:0x021b9f00
 
-src/jpn/overlay010/bss/data_ov010_bss_021b8cb4.s:
+src/jpn/overlay010/gOv010_CardSprites.c:
     complete
     .bss start:0x021b8cb4 end:0x021b90b4
 
-src/jpn/overlay010/func_ov010_021b2180.c:
+src/jpn/overlay010/Ov010_AddScrollBarSprite.c:
     complete
     .text start:0x021b2180 end:0x021b2234
 

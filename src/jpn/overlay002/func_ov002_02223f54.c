@@ -10,7 +10,7 @@ extern int func_ov002_0223de04(struct Node0223def4 *, int);
 extern unsigned int func_ov002_021b939c(int);
 extern int func_ov002_021c3304(int a,int b,int c);
 extern int func_ov002_021ca5b8(int arg0,int arg1);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 extern void func_ov002_021d8038(int arg0,void *arg1,int arg2);
 int func_ov002_02223f54(struct S021ff3bc *self, int unused) {
  switch(data_ov002_022ce1a8.state) {

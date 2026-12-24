@@ -14,7 +14,7 @@ typedef struct Obj0203a8dc {
     unsigned int f14;  /* +0x14 */
 } Obj0203a8dc;
 
-extern int   func_02038c98(void *obj, int flag);
+extern void func_02038c98(void *obj, int flag);
 extern char  data_0219c494[];
 
 void func_0203a8dc(Obj0203a8dc *obj) {

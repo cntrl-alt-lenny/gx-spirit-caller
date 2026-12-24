@@ -14,7 +14,7 @@ struct Func022000e4Self {
 extern int func_ov002_021ca2b8(int a);
 extern char data_ov002_022cf178[];
 
-int func_ov002_022000e4(struct Func022000e4Self *self) {
+int func_ov002_022000e4(struct Func022000e4Self *self, int unused1) {
     if (func_ov002_021ca2b8(self->f2.bit0) == 0)
         return 0;
     return *(int *)(data_ov002_022cf178 + (self->f2.bit0 & 1) * 0x868) != 0;

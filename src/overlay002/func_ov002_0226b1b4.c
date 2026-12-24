@@ -3,7 +3,7 @@
  * submit it via the dispatcher func_ov002_0226ad24 with kind 0xf and count
  * arg3+1. buf is 0x10 bytes (8 u16) -> sub sp,#0x10. */
 typedef unsigned short u16;
-extern int func_ov002_0226ad24(int a, int b, void *p, int n);
+extern void func_ov002_0226ad24(int a, int b, void *p, int n);
 void func_ov002_0226b1b4(int arg0, int arg1, const u16 *arg2, int arg3) {
     u16 buf[8];
     int i;

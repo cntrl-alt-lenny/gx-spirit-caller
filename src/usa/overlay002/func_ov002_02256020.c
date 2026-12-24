@@ -1,5 +1,5 @@
 extern int func_ov002_021baf88(int);
-extern int func_ov002_021e280c(int arg0);
+extern void func_ov002_021e280c(int arg0);
 extern unsigned char data_ov002_022d008c[];
 
 int func_ov002_02256020(void)

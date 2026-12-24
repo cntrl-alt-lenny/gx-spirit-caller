@@ -12,11 +12,11 @@ src/usa/overlay008/func_ov008_021aa460.c:
     complete
     .text start:0x021aa460 end:0x021aa498
 
-src/usa/overlay008/func_ov008_021aa498.c:
+src/usa/overlay008/Ov008_IsTouched.c:
     complete
     .text start:0x021aa498 end:0x021aa4f8
 
-src/usa/overlay008/func_ov008_021aa4f8.c:
+src/usa/overlay008/Ov008_FindPacksOnSale.c:
     complete
     .text start:0x021aa4f8 end:0x021aa510
 
@@ -33,24 +33,25 @@ src/usa/overlay008/func_ov008_021aa820.c:
 src/usa/overlay008/func_ov008_021aa86c.c:
     complete
     .text start:0x021aa86c end:0x021aa9d4
+    .bss start:0x021b2660 end:0x021b2670
 src/usa/overlay008/func_ov008_021aa9d4.c:
     complete
     .text start:0x021aa9d4 end:0x021aad24
 src/usa/overlay008/func_ov008_021aad24.c:
     complete
     .text start:0x021aad24 end:0x021aaec4
-src/usa/overlay008/func_ov008_021aaec4.c:
+src/usa/overlay008/Ov008_RunPackShopScene.c:
     complete
     .text start:0x021aaec4 end:0x021aaf28
 
-src/usa/overlay008/func_ov008_021aaf28.c:
+src/usa/overlay008/Ov008_PulseColours.c:
     complete
     .text start:0x021aaf28 end:0x021ab040
-src/usa/overlay008/func_ov008_021ab040.c:
+src/usa/overlay008/Ov008_FreeSprites.c:
     complete
     .text start:0x021ab040 end:0x021ab084
 
-src/usa/overlay008/func_ov008_021ab084.c:
+src/usa/overlay008/Ov008_InitScreens.c:
     complete
     .text start:0x021ab084 end:0x021ab2cc
 src/usa/overlay008/func_ov008_021ab2cc.c:
@@ -62,53 +63,54 @@ src/usa/overlay008/func_ov008_021ab3a4.c:
 src/usa/overlay008/func_ov008_021ab428.c:
     complete
     .text start:0x021ab428 end:0x021ab95c
-src/usa/overlay008/func_ov008_021ab95c.c:
+src/usa/overlay008/Ov008_DrawPackCursor.c:
     complete
     .text start:0x021ab95c end:0x021aba28
-src/usa/overlay008/func_ov008_021aba28.c:
+src/usa/overlay008/Ov008_DrawSmallPackCursor.c:
     complete
     .text start:0x021aba28 end:0x021abac0
-src/usa/overlay008/func_ov008_021abac0.c:
+src/usa/overlay008/Ov008_DrawCardCursor.c:
     complete
     .text start:0x021abac0 end:0x021abb10
-src/usa/overlay008/func_ov008_021abb10.c:
+src/usa/overlay008/Ov008_DrawPoints.c:
     complete
     .text start:0x021abb10 end:0x021abbfc
 src/usa/overlay008/func_ov008_021abbfc.c:
     complete
     .text start:0x021abbfc end:0x021abf8c
-src/usa/overlay008/func_ov008_021abf8c.c:
+src/usa/overlay008/Ov008_GetTouchedScroll.c:
     complete
     .text start:0x021abf8c end:0x021abfd8
-src/usa/overlay008/func_ov008_021abfd8.c:
+src/usa/overlay008/Ov008_DrawScrollBar.c:
     complete
     .text start:0x021abfd8 end:0x021ac128
 src/usa/overlay008/func_ov008_021ac128.c:
     complete
     .text start:0x021ac128 end:0x021ac1cc
-src/usa/overlay008/func_ov008_021ac1cc.c:
+src/usa/overlay008/Ov008_InitPackList.c:
     complete
     .text start:0x021ac1cc end:0x021ac27c
+    .bss start:0x021b2ca0 end:0x021b2ca8
 src/usa/overlay008/func_ov008_021ac27c.c:
     complete
     .text start:0x021ac27c end:0x021ac350
-src/usa/overlay008/func_ov008_021ac350.c:
+src/usa/overlay008/Ov008_LoadPackPictures.c:
     complete
     .text start:0x021ac350 end:0x021ac3f0
-src/usa/overlay008/func_ov008_021ac3f0.legacy_sp3.c:
+src/usa/overlay008/Ov008_LoadScrolledPacks.c:
     complete
     .text start:0x021ac3f0 end:0x021ac4b0
 src/usa/overlay008/func_ov008_021ac4b0.c:
     complete
     .text start:0x021ac4b0 end:0x021ac4f0
 
-src/usa/overlay008/func_ov008_021ac4f0.c:
+src/usa/overlay008/Ov008_DrawNewSign.c:
     complete
     .text start:0x021ac4f0 end:0x021ac578
-src/usa/overlay008/func_ov008_021ac578.c:
+src/usa/overlay008/Ov008_DrawOrderedCount.c:
     complete
     .text start:0x021ac578 end:0x021ac638
-src/usa/overlay008/func_ov008_021ac638.c:
+src/usa/overlay008/Ov008_DrawStock.c:
     complete
     .text start:0x021ac638 end:0x021ac710
 src/usa/overlay008/func_ov008_021ac710.c:
@@ -126,10 +128,10 @@ src/usa/overlay008/func_ov008_021acc24.c:
 src/usa/overlay008/func_ov008_021accf0.c:
     complete
     .text start:0x021accf0 end:0x021acdcc
-src/usa/overlay008/func_ov008_021acdcc.s:
+src/usa/overlay008/func_ov008_021acdcc.c:
     complete
     .text start:0x021acdcc end:0x021ace98
-src/usa/overlay008/func_ov008_021ace98.s:
+src/usa/overlay008/func_ov008_021ace98.c:
     complete
     .text start:0x021ace98 end:0x021acef4
 src/usa/overlay008/func_ov008_021acef4.c:
@@ -141,19 +143,19 @@ src/usa/overlay008/func_ov008_021ad44c.c:
 src/usa/overlay008/func_ov008_021ad8e8.c:
     complete
     .text start:0x021ad8e8 end:0x021ad96c
-src/usa/overlay008/func_ov008_021ad96c.c:
+src/usa/overlay008/Ov008_UpdateTotalPrice.c:
     complete
     .text start:0x021ad96c end:0x021ad984
 
-src/usa/overlay008/func_ov008_021aecd8.c:
+src/usa/overlay008/Ov008_GetBoughtPack.c:
     complete
     .text start:0x021aecd8 end:0x021aed30
 
-src/usa/overlay008/func_ov008_021aed30.c:
+src/usa/overlay008/Ov008_GetBoughtCopy.c:
     complete
     .text start:0x021aed30 end:0x021aed88
 
-src/usa/overlay008/func_ov008_021aed88.c:
+src/usa/overlay008/Ov008_StartOpeningScript.c:
     complete
     .text start:0x021aed88 end:0x021aedf4
 
@@ -163,13 +165,13 @@ src/usa/overlay008/func_ov008_021aedf4.c:
 src/usa/overlay008/func_ov008_021aeeb0.c:
     complete
     .text start:0x021aeeb0 end:0x021aef84
-src/usa/overlay008/func_ov008_021aef84.c:
+src/usa/overlay008/Ov008_LoadCardPictures.c:
     complete
     .text start:0x021aef84 end:0x021af030
-src/usa/overlay008/func_ov008_021af030.c:
+src/usa/overlay008/Ov008_LoadScrolledPacksAndCards.c:
     complete
     .text start:0x021af030 end:0x021af214
-src/usa/overlay008/func_ov008_021af214.c:
+src/usa/overlay008/Ov008_LoadPacksAndCards.c:
     complete
     .text start:0x021af214 end:0x021af3a0
 src/usa/overlay008/func_ov008_021af3a0.c:
@@ -178,7 +180,7 @@ src/usa/overlay008/func_ov008_021af3a0.c:
 src/usa/overlay008/func_ov008_021af464.c:
     complete
     .text start:0x021af464 end:0x021af5f8
-src/usa/overlay008/func_ov008_021af5f8.c:
+src/usa/overlay008/Ov008_DealCards.c:
     complete
     .text start:0x021af5f8 end:0x021af910
 src/usa/overlay008/func_ov008_021b0294.c:
@@ -187,78 +189,78 @@ src/usa/overlay008/func_ov008_021b0294.c:
 src/usa/overlay008/func_ov008_021b039c.c:
     complete
     .text start:0x021b039c end:0x021b08f0
-src/usa/overlay008/func_ov008_021b08f0.c:
+src/usa/overlay008/Ov008_DrawOpeningPage.c:
     complete
     .text start:0x021b08f0 end:0x021b0aa0
 src/usa/overlay008/func_ov008_021b0aa0.c:
     complete
     .text start:0x021b0aa0 end:0x021b15d4
 
-src/usa/overlay008/func_ov008_021b15d4.c:
+src/usa/overlay008/Ov008_FinishOpeningPage.c:
     complete
     .text start:0x021b15d4 end:0x021b1780
-src/usa/overlay008/func_ov008_021b1780.c:
+src/usa/overlay008/Ov008_ShowPackInfo.c:
     complete
     .text start:0x021b1780 end:0x021b1874
-src/usa/overlay008/func_ov008_021b1874.c:
+src/usa/overlay008/Ov008_DrawPackName.c:
     complete
     .text start:0x021b1874 end:0x021b19b4
-src/usa/overlay008/func_ov008_021b19b4.c:
+src/usa/overlay008/Ov008_StartPackText.c:
     complete
     .text start:0x021b19b4 end:0x021b1af0
-src/usa/overlay008/func_ov008_021b1af0.c:
+src/usa/overlay008/Ov008_DrawPercent.c:
     complete
     .text start:0x021b1af0 end:0x021b1be4
-src/usa/overlay008/func_ov008_021b1be4.c:
+src/usa/overlay008/Ov008_DrawNextPageSign.c:
     complete
     .text start:0x021b1be4 end:0x021b1ce8
 src/usa/overlay008/ov008_021b1ce8.c:
     complete
     .text start:0x021b1ce8 end:0x021b1cfc
 
-src/usa/overlay008/func_ov008_021b1cfc.c:
+src/usa/overlay008/Ov008_SetInfoPack.c:
     complete
     .text start:0x021b1cfc end:0x021b1dbc
-src/usa/overlay008/func_ov008_021b1dbc.c:
+src/usa/overlay008/Ov008_HasMorePackText.c:
     complete
     .text start:0x021b1dbc end:0x021b1dd0
 
-src/usa/overlay008/func_ov008_021b1dd0.c:
+src/usa/overlay008/Ov008_TurnPackTextPage.c:
     complete
     .text start:0x021b1dd0 end:0x021b1e04
 
-src/usa/overlay008/func_ov008_021b1e04.c:
+src/usa/overlay008/Ov008_DrawPackText.c:
     complete
     .text start:0x021b1e04 end:0x021b1f04
-src/usa/overlay008/func_ov008_021b1f04.c:
+src/usa/overlay008/Ov008_UpdatePackInfo.c:
     complete
     .text start:0x021b1f04 end:0x021b1f40
 
-src/usa/overlay008/func_ov008_021b1f40.c:
+src/usa/overlay008/Ov008_InitInfo.c:
     complete
     .text start:0x021b1f40 end:0x021b2078
-src/usa/overlay008/func_ov008_021b2078.c:
+src/usa/overlay008/Ov008_FreeInfo.c:
     complete
     .text start:0x021b2078 end:0x021b20dc
 
-src/usa/overlay008/func_ov008_021b20dc.c:
+src/usa/overlay008/Ov008_UpdateCardText.c:
     complete
     .text start:0x021b20dc end:0x021b2120
-src/usa/overlay008/func_ov008_021b2120.c:
+src/usa/overlay008/Ov008_DrawCardText.c:
     complete
     .text start:0x021b2120 end:0x021b2144
 
-src/usa/overlay008/func_ov008_021b2144.c:
+src/usa/overlay008/Ov008_SetInfoCard.c:
     complete
     .text start:0x021b2144 end:0x021b21c0
-src/usa/overlay008/func_ov008_021b21c0.c:
+src/usa/overlay008/Ov008_ShowCardInfo.c:
     complete
     .text start:0x021b21c0 end:0x021b2288
-src/usa/overlay008/func_ov008_021b2288.c:
+src/usa/overlay008/Ov008_HasMoreCardText.c:
     complete
     .text start:0x021b2288 end:0x021b2294
 
-src/usa/overlay008/data/data_ov008_021b25f0.c:
+src/usa/overlay008/gOv008_CompleteSignJapanese.c:
     complete
     .data start:0x021b25f0 end:0x021b25f4
 
@@ -271,7 +273,7 @@ src/usa/overlay008/func_ov008_021ad984.c:
     .text start:0x021ad984 end:0x021aecd8
     .bss start:0x021b2ca8 end:0x021b2cc4
 
-src/usa/overlay008/func_ov008_021af910.c:
+src/usa/overlay008/Ov008_OpenPack.c:
     complete
     .text start:0x021af910 end:0x021b0294
     .bss start:0x021b2cc4 end:0x021b2d8c
@@ -282,16 +284,16 @@ src/usa/overlay008/data_ov008_021b2bcc.c:
 
 src/usa/overlay008/bss/data_ov008_bss.s:
     complete
-    .bss start:0x021b2660 end:0x021b2bcc
+    .bss start:0x021b2670 end:0x021b2bcc
 
 src/usa/overlay008/bss/data_ov008_bss_021b2c08.s:
     complete
-    .bss start:0x021b2c08 end:0x021b2ca8
+    .bss start:0x021b2c08 end:0x021b2ca0
 
-src/usa/overlay008/bss/data_ov008_bss_021b2d8c.s:
+src/usa/overlay008/gOv008_Info.c:
     complete
     .bss start:0x021b2d8c end:0x021b2e20
 
-src/usa/overlay008/func_ov008_021aa3c0.c:
+src/usa/overlay008/Ov008_CountBits.c:
     complete
     .text start:0x021aa3c0 end:0x021aa42c

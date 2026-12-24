@@ -48,10 +48,10 @@ src/usa/main/AutoloadCallback.c:
 src/usa/main/func_02000a78.s:
     complete
     .text start:0x02000a78 end:0x02000b60
-src/usa/main/func_02000b60.s:
+libs/nitro/func_02000b60.legacy.c:
     complete
     .text start:0x02000b60 end:0x02000b64
-src/usa/main/func_02000b64.s:
+libs/nitro/func_02000b64.legacy.c:
     complete
     .text start:0x02000b64 end:0x02000b68
 src/usa/main/main.c:
@@ -108,7 +108,7 @@ src/usa/main/func_0200111c.c:
 src/usa/main/func_0200127c.c:
     complete
     .text start:0x0200127c end:0x02001448
-src/usa/main/func_02001448.s:
+src/usa/main/func_02001448.c:
     complete
     .text start:0x02001448 end:0x02001520
 src/usa/main/func_02001520.c:
@@ -216,7 +216,7 @@ src/usa/main/func_02003a2c.c:
 src/usa/main/func_02003aa0.c:
     complete
     .text start:0x02003aa0 end:0x02003af4
-src/usa/main/func_02003af4.s:
+src/usa/main/func_02003af4.legacy.c:
     complete
     .text start:0x02003af4 end:0x02003af8
 src/usa/main/func_02003af8.c:
@@ -234,7 +234,7 @@ src/usa/main/func_02003e78.c:
 src/usa/main/func_02003efc.c:
     complete
     .text start:0x02003efc end:0x02003f50
-src/usa/main/func_02003f50.s:
+src/usa/main/func_02003f50.c:
     complete
     .text start:0x02003f50 end:0x02004668
 src/usa/main/func_02004668.c:
@@ -431,7 +431,7 @@ src/usa/main/func_02006508.c:
 src/usa/main/func_0200658c.c:
     complete
     .text start:0x0200658c end:0x020067dc
-src/usa/main/func_020067dc.s:
+src/usa/main/func_020067dc.legacy.c:
     complete
     .text start:0x020067dc end:0x020067e0
 src/usa/main/Task_PostLocked.c:
@@ -456,16 +456,9 @@ src/usa/main/func_020068fc.c:
 
 src/usa/main/func_02006934.c:
     complete
-    .text start:0x02006934 end:0x020069d8
-src/usa/main/func_020069d8.c:
+    .text start:0x02006934 end:0x02006af4
+    .bss start:0x02104e3c end:0x02104e5c
 
-    complete
-
-    .text start:0x020069d8 end:0x02006a1c
-
-src/usa/main/func_02006a1c.s:
-    complete
-    .text start:0x02006a1c end:0x02006af4
 src/usa/main/func_02006af4.c:
     complete
     .text start:0x02006af4 end:0x02006b30
@@ -556,7 +549,7 @@ src/usa/main/func_0200886c.c:
 src/usa/main/func_02008aac.c:
     complete
     .text start:0x02008aac end:0x02008bf4
-src/usa/main/func_02008bf4.s:
+src/usa/main/func_02008bf4.legacy.c:
     complete
     .text start:0x02008bf4 end:0x02008bf8
 src/usa/main/func_02008bf8.c:
@@ -741,9 +734,6 @@ src/usa/main/func_0200ac28.c:
     complete
     .text start:0x0200ac28 end:0x0200ac44
 
-src/usa/main/func_0200ac44.s:
-    complete
-    .text start:0x0200ac44 end:0x0200acf0
 src/usa/main/func_0200acf0.c:
     complete
     .text start:0x0200acf0 end:0x0200ad74
@@ -1055,7 +1045,7 @@ src/usa/main/func_02010a7c.c:
 src/usa/main/func_02010aec.c:
     complete
     .text start:0x02010aec end:0x02010e98
-src/usa/main/func_02010e98.s:
+src/usa/main/func_02010e98.legacy.c:
     complete
     .text start:0x02010e98 end:0x02010e9c
 src/usa/main/func_02010e9c.c:
@@ -1098,7 +1088,7 @@ src/usa/main/func_020116d0.c:
     complete
     .text start:0x020116d0 end:0x02011730
 
-src/usa/main/func_02011730.s:
+src/usa/main/func_02011730.c:
     complete
     .text start:0x02011730 end:0x0201174c
 src/usa/main/func_0201174c.c:
@@ -1707,7 +1697,7 @@ src/usa/main/func_0201a560.c:
 src/usa/main/func_0201a58c.c:
     complete
     .text start:0x0201a58c end:0x0201a5c0
-src/usa/main/func_0201a5c0.s:
+src/usa/main/func_0201a5c0.c:
     complete
     .text start:0x0201a5c0 end:0x0201a738
 src/usa/main/func_0201a738.c:
@@ -1886,7 +1876,7 @@ src/usa/main/func_0201bf0c.c:
 src/usa/main/func_0201bf40.c:
     complete
     .text start:0x0201bf40 end:0x0201bf74
-src/usa/main/func_0201bf74.s:
+src/usa/main/func_0201bf74.c:
     complete
     .text start:0x0201bf74 end:0x0201c144
 src/usa/main/func_0201c144.c:
@@ -1920,117 +1910,7 @@ src/usa/main/func_0201c5f8.c:
 src/usa/main/func_0201c64c.c:
     complete
     .text start:0x0201c64c end:0x0201c948
-src/usa/main/func_0201c948.c:
-    complete
-    .text start:0x0201c948 end:0x0201c95c
 
-src/usa/main/func_0201c95c.s:
-    complete
-    .text start:0x0201c95c end:0x0201c960
-src/usa/main/func_0201c960.c:
-    complete
-    .text start:0x0201c960 end:0x0201ca34
-src/usa/main/func_0201ca34.c:
-    complete
-    .text start:0x0201ca34 end:0x0201ca60
-
-src/usa/main/func_0201ca60.s:
-    complete
-    .text start:0x0201ca60 end:0x0201cb84
-src/usa/main/func_0201cb84.s:
-    complete
-    .text start:0x0201cb84 end:0x0201ccc8
-src/usa/main/func_0201ccc8.s:
-    complete
-    .text start:0x0201ccc8 end:0x0201ce40
-src/usa/main/func_0201ce40.s:
-    complete
-    .text start:0x0201ce40 end:0x0201cf00
-src/usa/main/func_0201cf00.c:
-    complete
-    .text start:0x0201cf00 end:0x0201cf34
-
-src/usa/main/func_0201cf34.c:
-    complete
-    .text start:0x0201cf34 end:0x0201cf4c
-
-src/usa/main/func_0201cf4c.c:
-    complete
-    .text start:0x0201cf4c end:0x0201cf8c
-src/usa/main/func_0201cf8c.c:
-    complete
-    .text start:0x0201cf8c end:0x0201cfa4
-
-src/usa/main/func_0201cfa4.c:
-    complete
-    .text start:0x0201cfa4 end:0x0201cfc0
-
-src/usa/main/func_0201cfc0.c:
-    complete
-    .text start:0x0201cfc0 end:0x0201cfdc
-
-src/usa/main/func_0201cfdc.c:
-    complete
-    .text start:0x0201cfdc end:0x0201cfec
-
-src/usa/main/func_0201cfec.c:
-    complete
-    .text start:0x0201cfec end:0x0201cffc
-
-src/usa/main/func_0201cffc.c:
-    complete
-    .text start:0x0201cffc end:0x0201d00c
-
-src/usa/main/func_0201d00c.c:
-    complete
-    .text start:0x0201d00c end:0x0201d028
-
-src/usa/main/func_0201d028.c:
-    complete
-    .text start:0x0201d028 end:0x0201d05c
-src/usa/main/func_0201d05c.c:
-    complete
-    .text start:0x0201d05c end:0x0201d094
-src/usa/main/func_0201d094.c:
-    complete
-    .text start:0x0201d094 end:0x0201d0c0
-src/usa/main/func_0201d0c0.c:
-    complete
-    .text start:0x0201d0c0 end:0x0201d0e0
-
-src/usa/main/func_0201d0e0.c:
-    complete
-    .text start:0x0201d0e0 end:0x0201d0fc
-
-src/usa/main/func_0201d0fc.s:
-    complete
-    .text start:0x0201d0fc end:0x0201d2f8
-src/usa/main/func_0201d2f8.c:
-    complete
-    .text start:0x0201d2f8 end:0x0201d310
-
-src/usa/main/func_0201d310.c:
-    complete
-    .text start:0x0201d310 end:0x0201d31c
-
-src/usa/main/func_0201d31c.c:
-    complete
-    .text start:0x0201d31c end:0x0201d330
-
-src/usa/main/func_0201d330.c:
-    complete
-    .text start:0x0201d330 end:0x0201d344
-
-src/usa/main/func_0201d344.c:
-    complete
-    .text start:0x0201d344 end:0x0201d3ac
-src/usa/main/func_0201d3ac.c:
-    complete
-    .text start:0x0201d3ac end:0x0201d3d4
-
-src/usa/main/func_0201d3d4.c:
-    complete
-    .text start:0x0201d3d4 end:0x0201d428
 src/usa/main/func_0201d428.c:
     complete
     .text start:0x0201d428 end:0x0201d460
@@ -2097,7 +1977,7 @@ src/usa/main/func_0201e564.c:
 src/usa/main/func_0201e618.c:
     complete
     .text start:0x0201e618 end:0x0201e78c
-src/usa/main/func_0201e78c.s:
+src/usa/main/func_0201e78c.legacy.c:
     complete
     .text start:0x0201e78c end:0x0201e790
 src/usa/main/func_0201e790.c:
@@ -3318,7 +3198,7 @@ src/usa/main/func_02032810.c:
 src/usa/main/func_02032834.c:
     complete
     .text start:0x02032834 end:0x02032944
-src/usa/main/func_02032944.s:
+src/usa/main/func_02032944.c:
     complete
     .text start:0x02032944 end:0x02032988
 src/usa/main/func_02032988.c:
@@ -3382,14 +3262,14 @@ src/usa/main/func_02032ea8.c:
 src/usa/main/func_02032ee4.c:
     complete
     .text start:0x02032ee4 end:0x02032f20
-src/usa/main/func_02032f20.s:
+src/usa/main/func_02032f20.c:
     complete
     .text start:0x02032f20 end:0x02032f3c
 src/usa/main/func_02032f3c.c:
     complete
     .text start:0x02032f3c end:0x02032f58
 
-src/usa/main/func_02032f58.s:
+src/usa/main/func_02032f58.c:
     complete
     .text start:0x02032f58 end:0x02032f74
 src/usa/main/func_02032f74.c:
@@ -3438,7 +3318,7 @@ src/usa/main/func_02033250.c:
 src/usa/main/func_020332b4.c:
     complete
     .text start:0x020332b4 end:0x020332c4
-src/usa/main/func_020332c4.s:
+src/usa/main/func_020332c4.c:
     complete
     .text start:0x020332c4 end:0x020332f4
 src/usa/main/func_020332f4.c:
@@ -3459,13 +3339,13 @@ src/usa/main/func_02033470.c:
 src/usa/main/func_0203347c.c:
     complete
     .text start:0x0203347c end:0x020334ec
-src/usa/main/func_020334ec.s:
+src/usa/main/func_020334ec.c:
     complete
     .text start:0x020334ec end:0x020334f4
-src/usa/main/func_020334f4.s:
+src/usa/main/func_020334f4.c:
     complete
     .text start:0x020334f4 end:0x020334fc
-src/usa/main/func_020334fc.s:
+src/usa/main/func_020334fc.c:
     complete
     .text start:0x020334fc end:0x02033504
 src/usa/main/func_02033504.c:
@@ -3705,7 +3585,7 @@ src/usa/main/func_020347c0.c:
 src/usa/main/func_020347f4.c:
     complete
     .text start:0x020347f4 end:0x02034834
-src/usa/main/func_02034834.s:
+src/usa/main/func_02034834.legacy.c:
     complete
     .text start:0x02034834 end:0x02034838
 src/usa/main/func_02034838.c:
@@ -3814,7 +3694,7 @@ src/usa/main/func_0203678c.c:
 src/usa/main/func_020368fc.c:
     complete
     .text start:0x020368fc end:0x02036c18
-src/usa/main/func_02036c18.s:
+src/usa/main/func_02036c18.legacy.c:
     complete
     .text start:0x02036c18 end:0x02036c1c
 src/usa/main/func_02036c1c.c:
@@ -4081,12 +3961,9 @@ src/usa/main/func_0203a88c.c:
 src/usa/main/func_0203a900.c:
     complete
     .text start:0x0203a900 end:0x0203aa98
-src/usa/main/func_0203aa98.s:
+src/usa/main/func_0203aa98.c:
     complete
-    .text start:0x0203aa98 end:0x0203ab48
-src/usa/main/func_0203ab48.s:
-    complete
-    .text start:0x0203ab48 end:0x0203ab4c
+    .text start:0x0203aa98 end:0x0203ab4c
 src/usa/main/func_0203ab4c.c:
     complete
     .text start:0x0203ab4c end:0x0203ab90
@@ -4703,7 +4580,7 @@ src/usa/main/initPage.legacy_sp3.c:
 src/usa/main/init.legacy_sp3.c:
     complete
     .text start:0x02044708 end:0x02044788
-src/usa/main/func_02044788.s:
+src/usa/main/func_02044788.legacy_sp3.c:
     complete
     .text start:0x02044788 end:0x02044888
 src/usa/main/DWC_BM_Init.legacy_sp3.c:
@@ -4879,10 +4756,10 @@ src/usa/main/func_0204664c.c:
     complete
     .text start:0x0204664c end:0x0204666c
 
-src/usa/main/func_0204666c.s:
+src/usa/main/func_0204666c.legacy.c:
     complete
     .text start:0x0204666c end:0x02046670
-src/usa/main/func_02046670.s:
+src/usa/main/func_02046670.legacy_sp3.c:
     complete
     .text start:0x02046670 end:0x020466ac
 src/usa/main/func_020466ac.legacy_sp3.c:
@@ -4971,7 +4848,7 @@ src/usa/main/func_02047110.legacy_sp3.c:
 src/usa/main/func_0204739c.legacy_sp3.c:
     complete
     .text start:0x0204739c end:0x02047510
-src/usa/main/func_02047510.s:
+src/usa/main/func_02047510.legacy_sp3.c:
     complete
     .text start:0x02047510 end:0x02047790
 src/usa/main/func_02047790.c:
@@ -5042,7 +4919,7 @@ src/usa/main/func_0204880c.legacy_sp3.c:
 src/usa/main/func_02048880.legacy_sp3.c:
     complete
     .text start:0x02048880 end:0x02048950
-src/usa/main/func_02048950.s:
+src/usa/main/func_02048950.c:
     complete
     .text start:0x02048950 end:0x02048984
 src/usa/main/func_02048984.legacy_sp3.c:
@@ -5144,7 +5021,7 @@ src/usa/main/func_0204989c.legacy_sp3.c:
 src/usa/main/func_0204991c.legacy_sp3.c:
     complete
     .text start:0x0204991c end:0x02049cf8
-src/usa/main/func_02049cf8.s:
+src/usa/main/func_02049cf8.legacy.c:
     complete
     .text start:0x02049cf8 end:0x02049cfc
 src/usa/main/func_02049cfc.legacy_sp3.c:
@@ -5167,10 +5044,10 @@ src/usa/main/func_02049ef8.c:
 src/usa/main/func_02049f00.c:
     complete
     .text start:0x02049f00 end:0x02049fa8
-src/usa/main/func_02049fa8.s:
+src/usa/main/func_02049fa8.legacy.c:
     complete
     .text start:0x02049fa8 end:0x02049fac
-src/usa/main/func_02049fac.s:
+src/usa/main/func_02049fac.legacy.c:
     complete
     .text start:0x02049fac end:0x02049fb0
 src/usa/main/func_02049fb0.legacy_sp3.c:
@@ -5182,7 +5059,7 @@ src/usa/main/func_0204a100.legacy_sp3.c:
 src/usa/main/func_0204a278.legacy_sp3.c:
     complete
     .text start:0x0204a278 end:0x0204a478
-src/usa/main/func_0204a478.s:
+src/usa/main/func_0204a478.legacy.c:
     complete
     .text start:0x0204a478 end:0x0204a47c
 src/usa/main/func_0204a47c.legacy_sp3.c:
@@ -5978,10 +5855,10 @@ src/usa/main/func_02055224.c:
 src/usa/main/func_02055268.legacy_sp3.c:
     complete
     .text start:0x02055268 end:0x020552a8
-src/usa/main/func_020552a8.s:
+src/usa/main/func_020552a8.legacy.c:
     complete
     .text start:0x020552a8 end:0x020552ac
-src/usa/main/func_020552ac.s:
+src/usa/main/func_020552ac.legacy.c:
     complete
     .text start:0x020552ac end:0x020552b0
 src/usa/main/func_020552b0.c:
@@ -6402,7 +6279,7 @@ src/usa/main/func_02060840.legacy_sp3.c:
 src/usa/main/func_020608e4.legacy_sp3.c:
     complete
     .text start:0x020608e4 end:0x020609c8
-src/usa/main/func_020609c8.s:
+src/usa/main/func_020609c8.legacy_sp3.c:
     complete
     .text start:0x020609c8 end:0x02060a60
 src/usa/main/func_02060a60.legacy_sp3.c:
@@ -7324,7 +7201,7 @@ src/usa/main/func_0206afd4.c:
 src/usa/main/func_0206aff8.legacy_sp3.c:
     complete
     .text start:0x0206aff8 end:0x0206b050
-src/usa/main/func_0206b050.s:
+src/usa/main/func_0206b050.legacy_sp3.c:
     complete
     .text start:0x0206b050 end:0x0206b184
 src/usa/main/func_0206b184.legacy_sp3.c:
@@ -7413,12 +7290,9 @@ src/usa/main/SOCLi_StartupSOCL.legacy.c:
 src/usa/main/SOCL_Startup.legacy.c:
     complete
     .text start:0x0206bcbc end:0x0206bd00
-src/usa/main/func_0206bd00.s:
+src/usa/main/SOCLi_CommandPacketHandler.legacy.c:
     complete
-    .text start:0x0206bd00 end:0x0206bda8
-src/usa/main/func_0206bda8.s:
-    complete
-    .text start:0x0206bda8 end:0x0206bdb4
+    .text start:0x0206bd00 end:0x0206bdb4
 src/usa/main/func_0206bdb4.legacy.c:
     complete
     .text start:0x0206bdb4 end:0x0206bdd0
@@ -7786,7 +7660,7 @@ src/usa/main/pad_mem.legacy.c:
 src/usa/main/dhcp_setcommon.legacy.c:
     complete
     .text start:0x0206fbf8 end:0x0206fd98
-src/usa/main/func_0206fd98.s:
+src/usa/main/func_0206fd98.legacy.c:
     complete
     .text start:0x0206fd98 end:0x02070190
 src/usa/main/set_fixed_ip.legacy.c:
@@ -8069,7 +7943,7 @@ src/usa/main/CPS_Startup.legacy.c:
 src/usa/main/default_link_is_on.c:
     complete
     .text start:0x02074368 end:0x02074370
-src/usa/main/func_02074370.s:
+libs/nitro/empty_func.legacy.c:
     complete
     .text start:0x02074370 end:0x02074374
 src/usa/main/func_02074374.legacy.c:
@@ -8116,12 +7990,9 @@ src/usa/main/CPSi_SslConnect.legacy.c:
 src/usa/main/ssl_connect_try.legacy.c:
     complete
     .text start:0x02074bf4 end:0x02074ce4
-src/usa/main/func_02074ce4.s:
+src/usa/main/CPSi_SslListen.legacy.c:
     complete
-    .text start:0x02074ce4 end:0x02074d64
-src/usa/main/func_02074d64.s:
-    complete
-    .text start:0x02074d64 end:0x02074d70
+    .text start:0x02074ce4 end:0x02074d70
 src/usa/main/ssl_listen_try.legacy.c:
     complete
     .text start:0x02074d70 end:0x02074e0c
@@ -8217,12 +8088,9 @@ src/usa/main/rcv_server_hello.legacy.c:
 src/usa/main/rcv_certificate.legacy.c:
     complete
     .text start:0x02076cf4 end:0x02076f30
-src/usa/main/func_02076f30.s:
+src/usa/main/compare_fqdn.legacy.c:
     complete
-    .text start:0x02076f30 end:0x02076fa4
-src/usa/main/func_02076fa4.s:
-    complete
-    .text start:0x02076fa4 end:0x02076fac
+    .text start:0x02076f30 end:0x02076fac
 src/usa/main/chars_till_end.legacy.c:
     complete
     .text start:0x02076fac end:0x02076fd4
@@ -8398,7 +8266,7 @@ src/usa/main/count_digits.legacy.c:
 src/usa/main/WcmCountBits.c:
     complete
     .text start:0x02079d64 end:0x02079d88
-src/usa/main/func_02079d88.s:
+libs/nitro/OsCountZeroBits.legacy.c:
     complete
     .text start:0x02079d88 end:0x02079d90
 src/usa/main/WcmWcmbReset.legacy.c:
@@ -9190,7 +9058,7 @@ src/usa/main/NNSi_G3dFuncSbc_SHP.legacy_sp3.c:
 src/usa/main/func_020841a4.legacy_sp3.c:
     complete
     .text start:0x020841a4 end:0x02084278
-src/usa/main/func_02084278.s:
+src/usa/main/NNSi_G3dFuncSbc_MAT.legacy_sp3.c:
     complete
     .text start:0x02084278 end:0x020842f8
 src/usa/main/func_020842f8.legacy_sp3.c:
@@ -9319,7 +9187,7 @@ src/usa/main/NNSi_G3dSendJointSRTMaya.legacy_sp3.c:
 src/usa/main/NNSi_G3dSendTexSRTSi3d.legacy_sp3.c:
     complete
     .text start:0x02085e60 end:0x02086024
-src/usa/main/func_02086024.s:
+src/usa/main/NNSi_G3dGetJointScaleSi3d.legacy_sp3.c:
     complete
     .text start:0x02086024 end:0x0208624c
 src/usa/main/NNSi_G3dSendJointSRTSi3d.legacy_sp3.c:
@@ -9864,7 +9732,7 @@ src/usa/main/func_0208a9b0.legacy_sp3.c:
 src/usa/main/func_0208aba8.legacy_sp3.c:
     complete
     .text start:0x0208aba8 end:0x0208ad48
-src/usa/main/func_0208ad48.s:
+src/usa/main/func_0208ad48.legacy.c:
     complete
     .text start:0x0208ad48 end:0x0208ad4c
 src/usa/main/func_0208ad4c.legacy_sp3.c:
@@ -9922,7 +9790,7 @@ src/usa/main/MTX_Concat43.legacy.c:
 src/usa/main/MTX_Inverse43.legacy.c:
     complete
     .text start:0x0208b464 end:0x0208b7f8
-src/usa/main/func_0208b7f8.s:
+libs/nitro/MTX_ScaleApply43.legacy.c:
     complete
     .text start:0x0208b7f8 end:0x0208b838
 libs/nitro/MTX_Identity44_.legacy.c:
@@ -10003,7 +9871,7 @@ src/usa/main/FX_Atan2.legacy.c:
 src/usa/main/FX_Atan2Idx.legacy.c:
     complete
     .text start:0x0208c584 end:0x0208c758
-src/usa/main/func_0208c758.s:
+src/usa/main/func_0208c758.legacy.c:
     complete
     .text start:0x0208c758 end:0x0208c75c
 src/usa/main/GXx_GetMasterBrightness_.legacy.c:
@@ -10487,7 +10355,7 @@ src/usa/main/OSi_IrqHandlerDma0.c:
 src/usa/main/OSi_PostIrqEvent.legacy.c:
     complete
     .text start:0x020903ec end:0x02090488
-src/usa/main/OS_DefaultIrqHandler.s:
+libs/nitro/OS_DefaultIrqHandler.legacy.c:
     complete
     .text start:0x02090488 end:0x0209048c
 src/usa/main/func_0209048c.s:
@@ -10614,7 +10482,7 @@ src/usa/main/OS_DisableScheduler.legacy.c:
     complete
     .text start:0x020915e0 end:0x02091618
 
-src/usa/main/func_02091618.s:
+libs/nitro/OSi_IdleThreadProc.legacy.c:
     complete
     .text start:0x02091618 end:0x0209162c
 src/usa/main/OS_SetSwitchThreadCallback.legacy.c:
@@ -10702,7 +10570,7 @@ libs/nitro/OSi_RemoveMutexLinkFromQueue.legacy.c:
 src/usa/main/OSi_RemoveSpecifiedLinkFromQueue.legacy.c:
     complete
     .text start:0x0209206c end:0x020920c0
-src/usa/main/OSi_RemoveLinkFromQueue.s:
+libs/nitro/OSi_RemoveLinkFromQueue.legacy.c:
     complete
     .text start:0x020920c0 end:0x020920f4
 libs/nitro/OSi_InsertLinkToQueue.legacy.c:
@@ -10963,7 +10831,7 @@ libs/nitro/func_02093a20.legacy.c:
     complete
     .text start:0x0209392c end:0x02093948
 
-src/usa/main/func_02093948.s:
+src/usa/main/func_02093948.legacy.c:
     complete
     .text start:0x02093948 end:0x02093950
 src/usa/main/OSi_UnlockVram.legacy.c:
@@ -10979,13 +10847,13 @@ libs/nitro/OS_Halt.legacy.c:
     complete
     .text start:0x02093afc end:0x02093b08
 
-src/usa/main/func_02093b08.s:
+src/usa/main/func_02093b08.legacy.c:
     complete
     .text start:0x02093b08 end:0x02093b1c
 src/usa/main/func_02093b1c.c:
     complete
     .text start:0x02093b1c end:0x02093b2c
-src/usa/main/func_02093b2c.s:
+src/usa/main/MIi_CheckDma0SourceAddress.legacy.c:
     complete
     .text start:0x02093b2c end:0x02093b9c
 src/usa/main/MIi_CheckAnotherAutoDMA.legacy.c:
@@ -12584,7 +12452,7 @@ src/usa/main/func_020a6c54.c:
 src/usa/main/func_020a6c60.c:
     complete
     .text start:0x020a6c60 end:0x020a6c9c
-src/usa/main/func_020a6c9c.s:
+libs/nitro/__convert_from_newlines.legacy.c:
     complete
     .text start:0x020a6c9c end:0x020a6ca0
 src/usa/main/__prep_buffer.c:
@@ -12679,12 +12547,9 @@ src/usa/main/snprintf.c:
 src/usa/main/sprintf.c:
     complete
     .text start:0x020a9698 end:0x020a96c4
-src/usa/main/func_020a96c4.s:
+src/usa/main/func_020a96c4.c:
     complete
-    .text start:0x020a96c4 end:0x020a9820
-src/usa/main/func_020a9820.s:
-    complete
-    .text start:0x020a9820 end:0x020a9828
+    .text start:0x020a96c4 end:0x020a9828
 src/usa/main/func_020a9828.c:
     complete
     .text start:0x020a9828 end:0x020a985c
@@ -12789,7 +12654,7 @@ src/usa/main/round_decimal__wide.c:
 src/usa/main/float2str__wide.c:
     complete
     .text start:0x020add34 end:0x020ae380
-src/usa/main/func_020ae380.s:
+src/usa/main/__wpformatter.c:
     complete
     .text start:0x020ae380 end:0x020aec70
 
@@ -12833,12 +12698,9 @@ src/usa/main/func_020b0290.c:
 src/usa/main/__must_round.c:
     complete
     .text start:0x020b029c end:0x020b0308
-src/usa/main/func_020b0308.s:
+src/usa/main/__dorounddecup.c:
     complete
-    .text start:0x020b0308 end:0x020b0354
-src/usa/main/func_020b0354.s:
-    complete
-    .text start:0x020b0354 end:0x020b0358
+    .text start:0x020b0308 end:0x020b0358
 src/usa/main/__rounddec.c:
     complete
     .text start:0x020b0358 end:0x020b0398
@@ -12869,7 +12731,7 @@ src/usa/main/__num2dec_internal.c:
 src/usa/main/__num2dec.c:
     complete
     .text start:0x020b0fec end:0x020b1094
-src/usa/main/func_020b1094.s:
+src/usa/main/__dec2num.c:
     complete
     .text start:0x020b1094 end:0x020b16b8
 src/usa/main/__msl_generic_count_bits64.c:
@@ -12988,7 +12850,7 @@ src/usa/main/func_020b3b84.s:
     complete
     .text start:0x020b3b84 end:0x020b40c8
 
-src/usa/main/func_020b40c8.s:
+src/usa/main/func_020b40c8.legacy.c:
     complete
     .text start:0x020b40c8 end:0x020b40cc
 src/usa/main/sys_writec.c:
@@ -14092,9 +13954,13 @@ src/usa/main/data/data_02101cf4.c:
     complete
     .data start:0x02101cf4 end:0x02101cf8
 
-src/usa/main/data/data_02101d18.c:
+src/usa/main/data/data_02101d18.s:
     complete
-    .data start:0x02101d18 end:0x02101d38
+    .data start:0x02101d18 end:0x02101d1c
+
+src/usa/main/data/data_02101d1c.c:
+    complete
+    .data start:0x02101d1c end:0x02101d38
 
 src/usa/main/data/data_02101d68.c:
     complete
@@ -14320,9 +14186,13 @@ src/usa/main/data/data_021029c0.c:
     complete
     .data start:0x021029c0 end:0x021029c4
 
-src/usa/main/data/data_02102a20.c:
+src/usa/main/data/data_02102a20.s:
     complete
-    .data start:0x02102a20 end:0x02102a68
+    .data start:0x02102a20 end:0x02102a28
+
+src/usa/main/data/data_02102a28.c:
+    complete
+    .data start:0x02102a28 end:0x02102a68
 
 src/usa/main/data/data_02102b08.c:
     complete
@@ -14594,7 +14464,7 @@ src/usa/main/func_02008008.c:
 
 src/usa/main/bss/data_main_bss.s:
     complete
-    .bss start:0x02102b80 end:0x02104e5c
+    .bss start:0x02102b80 end:0x02104e3c
 
 src/usa/main/bss/data_main_bss_02104e6c.s:
     complete
@@ -14608,17 +14478,35 @@ src/usa/main/bss/data_main_bss_02105ad0.s:
     complete
     .bss start:0x02105ad0 end:0x02105dd8
 
+src/usa/main/func_0200ac44.c:
+    complete
+    .text start:0x0200ac44 end:0x0200acf0
+    .bss start:0x02186978 end:0x02186988
+
 src/usa/main/bss/data_main_bss_02105e5c.s:
     complete
-    .bss start:0x02105e5c end:0x02186a20
+    .bss start:0x02105e5c end:0x02186978
+
+src/usa/main/bss/data_main_bss_02105e5c_02186988.s:
+    complete
+    .bss start:0x02186988 end:0x02186a20
 
 src/usa/main/bss/data_main_bss_02186a80.s:
     complete
     .bss start:0x02186a80 end:0x0218fc30
 
+src/usa/main/func_0201c948.c:
+    complete
+    .text start:0x0201c948 end:0x0201d428
+    .bss start:0x0218fddc end:0x02191d40
+
 src/usa/main/bss/data_main_bss_0218fda0.s:
     complete
-    .bss start:0x0218fda0 end:0x02191d58
+    .bss start:0x0218fda0 end:0x0218fddc
+
+src/usa/main/bss/data_main_bss_0218fda0_02191d40.s:
+    complete
+    .bss start:0x02191d40 end:0x02191d58
 
 src/usa/main/func_020210c8.c:
     complete

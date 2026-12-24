@@ -13,7 +13,7 @@ extern struct CE288 data_ov002_022ce288;
 extern char data_ov002_022d016c[];
 
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021d8770(int a, int b);
+extern void func_ov002_021d8770(int a, int b);
 struct S0223dad0;
 extern void func_ov002_0223dad0(struct S0223dad0 *self, unsigned short val);
 extern int func_ov002_02244e24(void *arg0, int arg1, int arg2);

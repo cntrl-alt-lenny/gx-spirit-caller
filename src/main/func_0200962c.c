@@ -2,8 +2,8 @@
 
 extern void *CARD_IsEnabled(void);
 /* The original calls these thunks with only r0 initialized. */
-extern int func_0209bfe4();
-extern int func_0209bfd4();
+extern void func_0209bfe4(int lock_id);
+extern void func_0209bfd4(int lock_id);
 extern int CARDi_RequestStreamCommand(int,int,int,int,int,int,int,int,int);
 extern void *func_02007230(void);
 extern void func_02021008(void);

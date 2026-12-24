@@ -1,4 +1,4 @@
-extern int func_02030b30(void);
+extern int func_02030b30(int);
 extern int func_02031630(int a0);
 extern void func_ov002_0223b494(void);
 extern int func_ov002_0223b4dc(unsigned int a0, int a1);
@@ -11,7 +11,7 @@ int func_ov002_0223bbc4(int arg0, int arg1, int *arg2) {
     int i;
 
     p = arg2;
-    if (func_02030b30() == 0) {
+    if (func_02030b30(arg0) == 0) {
         return 0;
     }
     *(int *)(data_ov002_022ce1a8 + 0x69C) = arg0;

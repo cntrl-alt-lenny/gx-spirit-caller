@@ -33,7 +33,7 @@
  *   return helper3(tag, n, 0, 0);
  */
 
-extern int func_ov002_021c3c10(void);
+extern int func_ov002_021c3c10(int);
 extern int func_ov002_021c3be8(int self_thing);
 extern int func_ov002_021d46ac(unsigned short tag, unsigned short packed,
                                 int z0, int z1);
@@ -41,7 +41,7 @@ extern int func_ov002_021d46ac(unsigned short tag, unsigned short packed,
 int func_ov002_021e26d0(int self_thing, int arg1) {
     int n;
     if (arg1 == 0) {
-        n = func_ov002_021c3c10();
+        n = func_ov002_021c3c10(self_thing);
     } else {
         n = arg1;
     }

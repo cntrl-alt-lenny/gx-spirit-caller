@@ -5,7 +5,7 @@ struct State { char pad[0x5a8]; int state; int choice; };
 extern struct State data_ov002_022ce1a8;
 
 extern void func_ov002_021ae320(int a, int b);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d7b2c(void *a,void *b,void *c);
 extern int func_ov002_021dec2c(int a,int b);
 extern void func_ov002_021e267c(int a,int b,int c,int d);

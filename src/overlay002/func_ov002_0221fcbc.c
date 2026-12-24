@@ -23,7 +23,7 @@ extern int func_ov002_022101c4(int arg0, struct Self022101c4Arg *self);
 extern int func_ov002_02257878(void *self, int (*fn)());
 extern int func_ov002_021ebf40(struct Card *, int, int);
 extern int func_ov002_021ae484(int x);
-extern int func_ov002_022593a8(int a, int b, int c);
+extern void func_ov002_022593a8(int a, int b, int c);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_021e2b3c(int unused0);
 extern int func_ov002_021de4b0(int arg0, int arg1, int arg2);

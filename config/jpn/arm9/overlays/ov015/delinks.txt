@@ -13,18 +13,18 @@ src/jpn/overlay015/ov015_021b2248.c:
     complete
     .text start:0x021b2248 end:0x021b225c
 
-src/jpn/overlay015/func_ov015_021b225c.c:
+src/jpn/overlay015/Ov015_ClearScrollBar.c:
     complete
     .text start:0x021b225c end:0x021b228c
 
-src/jpn/overlay015/Ov015_UpdateScrollTarget.c:
+src/jpn/overlay015/Ov015_GetScrollValue.c:
     complete
     .text start:0x021b228c end:0x021b22f4
 
-src/jpn/overlay015/func_ov015_021b22f4.c:
+src/jpn/overlay015/Ov015_SetScrollValue.c:
     complete
     .text start:0x021b22f4 end:0x021b2350
-src/jpn/overlay015/func_ov015_021b2350.c:
+src/jpn/overlay015/Ov015_SetScrollRange.c:
     complete
     .text start:0x021b2350 end:0x021b2380
 
@@ -34,29 +34,29 @@ src/jpn/overlay015/ov015_021b2380.c:
 src/jpn/overlay015/ov015_021b2388.c:
     complete
     .text start:0x021b2388 end:0x021b2390
-src/jpn/overlay015/func_ov015_021b2390.c:
+src/jpn/overlay015/Ov015_SetScrollPage.c:
     complete
     .text start:0x021b2390 end:0x021b23f4
 src/jpn/overlay015/ov015_021b23f4.c:
     complete
     .text start:0x021b23f4 end:0x021b2414
-src/jpn/overlay015/func_ov015_021b2414.c:
+src/jpn/overlay015/Ov015_PlaceScrollBarPart.c:
     complete
     .text start:0x021b2414 end:0x021b24f8
-src/jpn/overlay015/func_ov015_021b24f8.c:
+src/jpn/overlay015/Ov015_SetScrollBarCells.c:
     complete
     .text start:0x021b24f8 end:0x021b2530
 
-src/jpn/overlay015/func_ov015_021b2530.c:
+src/jpn/overlay015/Ov015_UpdateScrollBar.c:
     complete
     .text start:0x021b2530 end:0x021b26d8
-src/jpn/overlay015/func_ov015_021b26d8.c:
+src/jpn/overlay015/Ov015_AddButtonSprite.c:
     complete
     .text start:0x021b26d8 end:0x021b275c
-src/jpn/overlay015/func_ov015_021b275c.c:
+src/jpn/overlay015/Ov015_ConstructButton.c:
     complete
     .text start:0x021b275c end:0x021b2760
-src/jpn/overlay015/func_ov015_021b2760.c:
+src/jpn/overlay015/Ov015_DestructButton.c:
     complete
     .text start:0x021b2760 end:0x021b2764
 src/jpn/overlay015/ov015_021b2764.c:
@@ -72,186 +72,87 @@ src/jpn/overlay015/ov015_021b2788.c:
 src/jpn/overlay015/ov015_021b2790.c:
     complete
     .text start:0x021b2790 end:0x021b27a8
-src/jpn/overlay015/func_ov015_021b27a8.c:
+src/jpn/overlay015/Ov015_IsButtonDown.c:
     complete
     .text start:0x021b27a8 end:0x021b27f0
-src/jpn/overlay015/func_ov015_021b27f0.c:
+src/jpn/overlay015/Ov015_SetButtonCells.c:
     complete
     .text start:0x021b27f0 end:0x021b2824
 
-src/jpn/overlay015/func_ov015_021b2824.c:
+src/jpn/overlay015/Ov015_UpdateButton.c:
     complete
     .text start:0x021b2824 end:0x021b2a08
 
-src/jpn/overlay015/Ov015_SelectVramBank.c:
+src/jpn/overlay015/Ov015_GetLayerTiles.c:
     complete
     .text start:0x021b2a08 end:0x021b2a80
 
-src/jpn/overlay015/Ov015_SelectVramBankSub.c:
+src/jpn/overlay015/Ov015_GetLayerMap.c:
     complete
     .text start:0x021b2a80 end:0x021b2af8
 
-src/jpn/overlay015/Ov015_RegisterCallbacks.c:
+src/jpn/overlay015/Ov015_InitSpriteProxies.c:
     complete
     .text start:0x021b2af8 end:0x021b2b18
 
-src/jpn/overlay015/func_ov015_021b2b18.c:
+src/jpn/overlay015/Ov015_DrawTitle.c:
     complete
     .text start:0x021b2b18 end:0x021b2cb8
-src/jpn/overlay015/func_ov015_021b2cb8.c:
+src/jpn/overlay015/Ov015_ClearTiles.c:
     complete
     .text start:0x021b2cb8 end:0x021b2cdc
 
-src/jpn/overlay015/func_ov015_021b2cdc.c:
+src/jpn/overlay015/Ov015_ClearMap.c:
     complete
     .text start:0x021b2cdc end:0x021b2cf8
 
-src/jpn/overlay015/func_ov015_021b2cf8.c:
+src/jpn/overlay015/Ov015_LoadBackground.c:
     complete
     .text start:0x021b2cf8 end:0x021b2f28
-src/jpn/overlay015/Ov015_DrawStatusFields.c:
+src/jpn/overlay015/Ov015_LoadSpriteGraphics.c:
     complete
     .text start:0x021b2f28 end:0x021b2fb0
 
-src/jpn/overlay015/func_ov015_021b2fb0.c:
+src/jpn/overlay015/Ov015_LoadSpriteBanks.c:
     complete
     .text start:0x021b2fb0 end:0x021b2ff0
 
-src/jpn/overlay015/func_ov015_021b2ff0.c:
+src/jpn/overlay015/Ov015_WriteMap.c:
     complete
     .text start:0x021b2ff0 end:0x021b3068
-src/jpn/overlay015/func_ov015_021b3068.s:
+src/jpn/overlay015/Ov015_ConstructCursor.c:
     complete
     .text start:0x021b3068 end:0x021b306c
-src/jpn/overlay015/func_ov015_021b306c.s:
+src/jpn/overlay015/Ov015_DestructCursor.c:
     complete
     .text start:0x021b306c end:0x021b3070
-src/jpn/overlay015/Ov015_InitScroller.c:
+src/jpn/overlay015/Ov015_InitCursor.c:
     complete
     .text start:0x021b3070 end:0x021b30f0
 
-src/jpn/overlay015/func_ov015_021b30f0.c:
+src/jpn/overlay015/Ov015_SetCursorArea.c:
     complete
     .text start:0x021b30f0 end:0x021b3140
 
-src/jpn/overlay015/func_ov015_021b3140.c:
+src/jpn/overlay015/Ov015_SetCursorRange.c:
     complete
     .text start:0x021b3140 end:0x021b3180
 
-src/jpn/overlay015/func_ov015_021b3180.c:
+src/jpn/overlay015/Ov015_UpdateCursor.c:
     complete
     .text start:0x021b3180 end:0x021b33a4
-src/jpn/overlay015/func_ov015_021b33a4.c:
+src/jpn/overlay015/Ov015_MoveCursorUp.c:
     complete
     .text start:0x021b33a4 end:0x021b33cc
-src/jpn/overlay015/func_ov015_021b33cc.c:
+src/jpn/overlay015/Ov015_MoveCursorDown.c:
     complete
     .text start:0x021b33cc end:0x021b3420
 
 src/jpn/overlay015/ov015_021b3420.c:
     complete
     .text start:0x021b3420 end:0x021b3428
-src/jpn/overlay015/func_ov015_021b3428.c:
-    complete
-    .text start:0x021b3428 end:0x021b3478
 
-src/jpn/overlay015/func_ov015_021b3478.c:
-    complete
-    .text start:0x021b3478 end:0x021b34d0
-
-src/jpn/overlay015/func_ov015_021b34d0.c:
-    complete
-    .text start:0x021b34d0 end:0x021b3514
-
-src/jpn/overlay015/func_ov015_021b3514.c:
-    complete
-    .text start:0x021b3514 end:0x021b35c4
-
-src/jpn/overlay015/func_ov015_021b35c4.c:
-    complete
-    .text start:0x021b35c4 end:0x021b3618
-
-src/jpn/overlay015/func_ov015_021b3618.s:
-    complete
-    .text start:0x021b3618 end:0x021b36e4
-src/jpn/overlay015/func_ov015_021b36e4.s:
-    complete
-    .text start:0x021b36e4 end:0x021b3c14
-src/jpn/overlay015/func_ov015_021b3c14.s:
-    complete
-    .text start:0x021b3c14 end:0x021b3cfc
-src/jpn/overlay015/func_ov015_021b3cfc.s:
-    complete
-    .text start:0x021b3cfc end:0x021b3db4
-src/jpn/overlay015/func_ov015_021b3db4.s:
-    complete
-    .text start:0x021b3db4 end:0x021b3e68
-src/jpn/overlay015/ov015_021b3e68.c:
-    complete
-    .text start:0x021b3e68 end:0x021b3e80
-
-src/jpn/overlay015/func_ov015_021b3e80.s:
-    complete
-    .text start:0x021b3e80 end:0x021b3f28
-src/jpn/overlay015/ov015_021b3f28.c:
-    complete
-    .text start:0x021b3f28 end:0x021b3f44
-
-src/jpn/overlay015/func_ov015_021b3f44.s:
-    complete
-    .text start:0x021b3f44 end:0x021b4184
-src/jpn/overlay015/func_ov015_021b4184.c:
-    complete
-    .text start:0x021b4184 end:0x021b4290
-src/jpn/overlay015/func_ov015_021b4290.s:
-    complete
-    .text start:0x021b4290 end:0x021b432c
-src/jpn/overlay015/func_ov015_021b432c.s:
-    complete
-    .text start:0x021b432c end:0x021b445c
-src/jpn/overlay015/func_ov015_021b445c.s:
-    complete
-    .text start:0x021b445c end:0x021b45b0
-src/jpn/overlay015/func_ov015_021b45b0.c:
-    complete
-    .text start:0x021b45b0 end:0x021b4628
-
-src/jpn/overlay015/func_ov015_021b4628.c:
-    complete
-    .text start:0x021b4628 end:0x021b46b4
-
-src/jpn/overlay015/func_ov015_021b46b4.s:
-    complete
-    .text start:0x021b46b4 end:0x021b4a88
-src/jpn/overlay015/func_ov015_021b4a88.s:
-    complete
-    .text start:0x021b4a88 end:0x021b4fa0
-src/jpn/overlay015/func_ov015_021b4fa0.s:
-    complete
-    .text start:0x021b4fa0 end:0x021b51ac
-src/jpn/overlay015/func_ov015_021b51ac.s:
-    complete
-    .text start:0x021b51ac end:0x021b5700
-
-src/jpn/overlay015/func_ov015_021b5700.s:
-    complete
-    .text start:0x021b5700 end:0x021b588c
-src/jpn/overlay015/func_ov015_021b588c.c:
-    complete
-    .text start:0x021b588c end:0x021b58fc
-
-src/jpn/overlay015/func_ov015_021b58fc.c:
-    complete
-    .text start:0x021b58fc end:0x021b594c
-
-src/jpn/overlay015/func_ov015_021b594c.s:
-    complete
-    .text start:0x021b594c end:0x021b5954
-src/jpn/overlay015/func_ov015_021b5954.c:
-    complete
-    .text start:0x021b5954 end:0x021b5974
-
-src/jpn/overlay015/data_ov015_021b5c2c.c:
+src/jpn/overlay015/gOv015_ScrollBar.c:
     complete
     .bss start:0x021b5c2c end:0x021b5cd0
 
@@ -259,11 +160,18 @@ src/jpn/overlay015/bss/data_ov015_bss.s:
     complete
     .bss start:0x021b5c20 end:0x021b5c2c
 
+src/jpn/overlay015/func_ov015_021b3428.cpp:
+    complete
+    .text start:0x021b3428 end:0x021b5974
+    .rodata start:0x021b5974 end:0x021b59fc
+    .init start:0x021b5a28 end:0x021b5a64
+    .bss start:0x021b5d08 end:0x021b67c0
+
 src/jpn/overlay015/bss/data_ov015_bss_021b5cd0.s:
     complete
-    .bss start:0x021b5cd0 end:0x021b67c0
+    .bss start:0x021b5cd0 end:0x021b5d08
 
-src/jpn/overlay015/func_ov015_021b2180.c:
+src/jpn/overlay015/Ov015_AddScrollBarSprite.c:
     complete
     .text start:0x021b2180 end:0x021b2234
 

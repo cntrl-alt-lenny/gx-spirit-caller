@@ -18,8 +18,7 @@ extern int func_ov002_021ae484(int);
 extern void func_ov002_0226ad5c(int,int,int,int);
 extern int func_ov002_021de480(int,int,int,int);
 extern int func_ov002_021b3618(int,int);
-/* This call supplies only two arguments to the four-argument forwarding thunk. */
-extern int func_ov002_021b9ea4();
+extern int func_ov002_021b9ea4(int, int);
 extern int func_ov002_021c1e20(int,int,int);
 extern void func_ov002_021d94ac(int,int,int,int);
 extern int func_ov002_021b9bd4(int,int);

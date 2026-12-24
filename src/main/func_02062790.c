@@ -1,7 +1,7 @@
 /* func_02062790: minimal pass-through thunk to func_02062320. */
 
-extern void func_02062320(void *p);
+extern int func_02062320(void *p, int);
 
-void func_02062790(void *p, int unused1) {
-    func_02062320(p);
+int func_02062790(void *p, int arg1) {
+    return func_02062320(p, arg1);
 }

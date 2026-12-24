@@ -20,7 +20,7 @@ extern void func_ov002_021af8f0(int a, int b, int c, int d);
 extern void func_ov002_021e2a4c(int unused0);
 extern void func_ov002_021e2b6c();
 extern u32 *func_ov002_021aff6c(int id);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0222e630(S021ff400 *self, int unused1) {
     int side = self->bit0 ^ self->bit14;
     switch (data_ov002_022ce1a8.state) {

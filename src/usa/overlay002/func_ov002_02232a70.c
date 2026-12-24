@@ -23,7 +23,7 @@ extern int func_ov002_021ff2cc(S021ff3bc *p, int unused1);
 extern int func_ov002_02210014(Self02210104 *self, int arg);
 extern int func_ov002_0220e65c(void *x, int arg);
 extern int func_ov002_02214630(void *x, int arg);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 extern char data_ov002_022cf08c[];
 int func_ov002_02232a70(Self *self, int arg) {
     int index;

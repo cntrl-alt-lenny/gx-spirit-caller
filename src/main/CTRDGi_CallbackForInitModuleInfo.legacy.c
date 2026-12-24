@@ -1,4 +1,4 @@
-extern void func_02093bfc(int masked, int x);
+extern void func_02093bfc(void);
 extern unsigned short data_021a9938;
 
 void CTRDGi_CallbackForInitModuleInfo(int unused, int x) {
@@ -7,5 +7,5 @@ void CTRDGi_CallbackForInitModuleInfo(int unused, int x) {
         data_021a9938 = 1;
         return;
     }
-    func_02093bfc(masked, x);
+    func_02093bfc();
 }

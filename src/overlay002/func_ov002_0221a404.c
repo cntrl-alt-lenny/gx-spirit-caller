@@ -16,9 +16,9 @@ extern u32 func_ov002_021b947c(u32 key);
 extern int func_ov002_021b9b64(int unused0);
 extern int func_ov002_021c33e4(int a,int b,int c);
 extern int func_ov002_021c3608(int a,int b,int c);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 /* The thunk takes only three inputs here and overwrites r3. */
-extern int func_ov002_021d5d48();
+extern void func_ov002_021d5d48();
 extern void func_ov002_021e2b3c(int unused0);
 extern void func_ov002_021e2c5c(int unused0);
 extern int func_ov002_021ff3bc(S021ff3bc *p,int unused1);

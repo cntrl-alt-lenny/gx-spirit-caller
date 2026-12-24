@@ -12,7 +12,7 @@ extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_022015cc(void *arg0, int arg1);
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_0226b02c(int unused0, int unused1);
 extern int func_ov002_021be2a4(int a0, int a1, int a2);
 extern void func_ov002_021d46ac(u16 a0, u16 a1, u16 a2, u16 a3);

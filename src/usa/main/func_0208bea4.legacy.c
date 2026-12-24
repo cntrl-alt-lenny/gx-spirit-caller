@@ -11,9 +11,9 @@
 
 #include <nitro/fx_div.h>
 
-extern void FX_InvAsync(void);
+extern void FX_InvAsync(unsigned int);
 
-void func_0208bea4(void) {
-    FX_InvAsync();
-    FX_GetDivResult();
+int func_0208bea4(unsigned int arg0) {
+    FX_InvAsync(arg0);
+    return FX_GetDivResult();
 }

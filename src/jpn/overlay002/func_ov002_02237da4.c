@@ -15,7 +15,7 @@ extern int func_ov002_021c3a80(int a, int b);
 extern int func_ov002_021ff2cc(void *p, int q);
 extern int func_ov002_021ca310(int a, int b);
 extern void func_ov002_021d597c(int a, int b, int c, int d);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_02237da4(T02237e94 *p, int q) {
     int idx;

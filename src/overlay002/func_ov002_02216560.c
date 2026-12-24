@@ -12,9 +12,9 @@ struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce288;
 
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021d87a4(int arg0, int arg1, int arg2);
-extern int func_ov002_021df708(int arg0, int arg1);
-extern int func_ov002_021e278c(int arg0, int arg1);
+extern void func_ov002_021d87a4(int arg0, int arg1, int arg2);
+extern void func_ov002_021df708(int arg0, int arg1);
+extern void func_ov002_021e278c(int arg0, int arg1);
 extern int func_ov002_02216530(int a0, int a1);
 extern void func_ov002_022592ec(int arg0);
 extern int func_ov002_022593f4(void);

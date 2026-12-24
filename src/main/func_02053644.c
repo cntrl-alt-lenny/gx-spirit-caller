@@ -1,7 +1,7 @@
-/* func_02053644: minimal pass-through thunk to DWCi_Acc_GetFlag_DataType. */
+/* func_02053644: DWCi_Acc_GetFlag_DataType under another name. */
 
 #include <nitro/dwc_friend.h>
 
-void func_02053644(void *p) {
-    DWCi_Acc_GetFlag_DataType(p);
+int func_02053644(const void *friendData) {
+    return DWCi_Acc_GetFlag_DataType(friendData);
 }

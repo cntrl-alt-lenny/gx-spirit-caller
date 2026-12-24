@@ -13,9 +13,9 @@ extern int func_02007218(void);
 void func_ov004_021d6384(int index, char *src) {
     Ov004Scene *base = &data_ov004_0220b500;
     func_02094688(src + 2, &data_ov004_0220b500.opponent, 0x54);
-    data_02104c78[index] = data_ov004_0220b500.opponent.id;
-    data_021040ac.value1 = data_ov004_0220b500.opponent.value;
-    data_021040ac.value0 = base->screen == 1 ? base->opponent.unk42 : base->opponent.unk40;
+    data_02104c78[index] = data_ov004_0220b500.opponent.nameLanguage;
+    data_021040ac.value1 = data_ov004_0220b500.opponent.looks;
+    data_021040ac.value0 = base->screen == 1 ? base->opponent.wifiLevel : base->opponent.level;
     strcpy(data_02104c7a[index], base->opponent.name);
-    base->opponent.time = func_02007218();
+    base->opponent.lastMet = func_02007218();
 }

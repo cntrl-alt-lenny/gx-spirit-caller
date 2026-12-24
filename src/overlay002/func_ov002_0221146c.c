@@ -7,7 +7,7 @@ struct Self {
 };
 
 extern int func_ov002_021c8940(int player, int slot);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021e2d94(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_0221146c(struct Self *self) {
     int side, slot;

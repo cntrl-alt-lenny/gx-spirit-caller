@@ -13,7 +13,7 @@ extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 extern int func_ov002_021c2084(struct Self *, int, int, int);
 extern int func_ov002_021de64c(int a, int b, int c, int unused3);
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 int func_ov002_0221adcc(struct Self *self) {
  switch (self->state) {
  case 1:

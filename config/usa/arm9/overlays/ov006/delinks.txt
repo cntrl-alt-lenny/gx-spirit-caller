@@ -664,7 +664,7 @@ src/usa/overlay006/ov006_021ba0f0.c:
 src/usa/overlay006/func_ov006_021ba0f8.c:
     complete
     .text start:0x021ba0f8 end:0x021ba264
-src/usa/overlay006/func_ov006_021ba264.s:
+src/usa/overlay006/func_ov006_021ba264.c:
     complete
     .text start:0x021ba264 end:0x021bb848
 

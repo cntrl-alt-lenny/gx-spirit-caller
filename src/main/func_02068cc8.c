@@ -1,7 +1,7 @@
 /* func_02068cc8: thunk — `func_0206b644(p + 0x4c)`. */
 
-extern void func_0206b644(void *p);
+extern int func_0206b644(void *p, int);
 
-void func_02068cc8(void *p, int unused1) {
-    func_0206b644((char *)p + 0x4c);
+int func_02068cc8(void *p, int arg1) {
+    return func_0206b644((char *)p + 0x4c, arg1);
 }

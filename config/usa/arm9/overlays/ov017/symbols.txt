@@ -54,7 +54,7 @@ Ov017_CloseDialog kind:function(arm,size=0x44) addr:0x021b7a5c
 Ov017_UpdateDialog kind:function(arm,size=0x20c) addr:0x021b7aa0
 Ov017_AddDialogSprites kind:function(arm,size=0xd0) addr:0x021b7cac
 gOv017_PdaSpriteFiles kind:data(any) addr:0x021b7d7c
-data_ov017_021b7d8c kind:data(any) addr:0x021b7d8c
+gOv017_StatusSpiritCards kind:data(any) addr:0x021b7d8c
 gOv017_ScrollBarAreas kind:data(any) addr:0x021b7dd0
 gOv017_ListSpiritCards kind:data(any) addr:0x021b7df8
 gOv017_FloatOffsets kind:data(any) addr:0x021b7e3c
@@ -81,7 +81,7 @@ gOv017_PathClosetSitabg kind:data(any) addr:0x021b7ff0
 gOv017_PathMenuBar kind:data(any) addr:0x021b800c
 gOv017_TimeCharacters kind:data(any) addr:0x021b8028
 gOv017_PathTimeIcon kind:data(any) addr:0x021b8034
-data_ov017_021b804c kind:data(any) addr:0x021b804c
+gOv017_PathClosetSitaAlpha kind:data(any) addr:0x021b804c
 gOv017_ListOkButton kind:data(any) addr:0x021b806c
 gOv017_ListBackButton kind:data(any) addr:0x021b8076
 gOv017_PathHuku kind:data(any) addr:0x021b8080

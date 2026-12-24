@@ -6,10 +6,10 @@ struct Self {
     u16 pad:6, value:9, tail:1;
 };
 
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021de390(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov002_021d950c(int arg0);
-int func_ov002_0220e898(struct Self *self) {
+int func_ov002_0220e898(struct Self *self, int unused1) {
     int side, slot;
     Ov002Player *base = &data_ov002_022cf08c.players[self->side & 1];
     int other = 1 - self->side;

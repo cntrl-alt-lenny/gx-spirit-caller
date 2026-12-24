@@ -3,9 +3,9 @@
 typedef unsigned short u16;
 struct S { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022cf178[];
-extern int func_ov002_021c3bdc(int bit0, int v);
+extern int func_ov002_021c3bdc(int bit0);
 int func_ov002_022922c0(struct S *self) {
     int v = *(int *)(data_ov002_022cf178 + (self->bit0 & 1) * 0x868);
     if ((unsigned int)v < 3) return 0;
-    return func_ov002_021c3bdc(self->bit0, v) < 3;
+    return func_ov002_021c3bdc(self->bit0) < 3;
 }

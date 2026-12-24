@@ -4,7 +4,7 @@ extern struct G data_ov002_022cd3f4;
 extern unsigned short data_ov002_022cf1a2[];
 extern unsigned short data_ov002_022cf1a4[];
 
-int func_ov002_0220b258(struct Obj *obj) {
+int func_ov002_0220b258(struct Obj *obj, int unused1) {
     unsigned int side;
     unsigned int idx;
     if (obj->type != 0x12) {

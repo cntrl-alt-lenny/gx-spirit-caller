@@ -3,34 +3,34 @@ typedef struct {
     char pad[0xa2];
     unsigned short count;
 } State;
-extern State data_ov008_021b2cc4;
+extern State gOv008_OpeningPage;
 extern unsigned int data_ov008_021b269c[][13];
-extern void func_ov008_021abf8c(int x, int *out, int a2);
-extern int func_ov008_021aecd8(int thr);
-extern int func_ov008_021aed30(int thr);
-extern void func_ov008_021af030(int count, int direction);
-extern void func_ov008_021af214(void);
-void func_ov008_021b0294(int x) {
-    int pos = data_ov008_021b2cc4.first;
+extern void Ov008_GetTouchedScroll(int x, int *out, int a2);
+extern int Ov008_GetBoughtPack(int thr);
+extern int Ov008_GetBoughtCopy(int thr);
+extern void Ov008_LoadScrolledPacksAndCards(int count, int direction);
+extern void Ov008_LoadPacksAndCards(void);
+void Ov008_ScrollOpeningPage(int x) {
+    int pos = gOv008_OpeningPage.first;
     int old, delta;
     int bit, row, word;
-    func_ov008_021abf8c(x, &pos, data_ov008_021b2cc4.count - 3);
-    if (pos == data_ov008_021b2cc4.first) return;
-    old = data_ov008_021b2cc4.first;
-    data_ov008_021b2cc4.first = pos;
+    Ov008_GetTouchedScroll(x, &pos, gOv008_OpeningPage.count - 3);
+    if (pos == gOv008_OpeningPage.first) return;
+    old = gOv008_OpeningPage.first;
+    gOv008_OpeningPage.first = pos;
     pos = old;
-    delta = data_ov008_021b2cc4.first - pos;
+    delta = gOv008_OpeningPage.first - pos;
     if ((delta >= 0 ? delta : -delta) >= 5) {
-        func_ov008_021af214();
-    } else if (data_ov008_021b2cc4.first > pos) {
-        func_ov008_021af030(delta, 1);
+        Ov008_LoadPacksAndCards();
+    } else if (gOv008_OpeningPage.first > pos) {
+        Ov008_LoadScrolledPacksAndCards(delta, 1);
     } else {
-        func_ov008_021af030(pos - data_ov008_021b2cc4.first, 0);
+        Ov008_LoadScrolledPacksAndCards(pos - gOv008_OpeningPage.first, 0);
     }
-    bit = func_ov008_021aed30(data_ov008_021b2cc4.first + data_ov008_021b2cc4.selected);
-    row = func_ov008_021aecd8(data_ov008_021b2cc4.first + data_ov008_021b2cc4.selected);
-    word = func_ov008_021aed30(data_ov008_021b2cc4.first + data_ov008_021b2cc4.selected);
+    bit = Ov008_GetBoughtCopy(gOv008_OpeningPage.first + gOv008_OpeningPage.selected);
+    row = Ov008_GetBoughtPack(gOv008_OpeningPage.first + gOv008_OpeningPage.selected);
+    word = Ov008_GetBoughtCopy(gOv008_OpeningPage.first + gOv008_OpeningPage.selected);
     if ((data_ov008_021b269c[row][word / 32] & (1 << (bit % 32))) == 0)
-        data_ov008_021b2cc4.active = 0;
+        gOv008_OpeningPage.active = 0;
 }
 

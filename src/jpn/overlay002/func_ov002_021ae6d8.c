@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern void *func_ov002_0229cc4c(void *dst, int size);
+extern void func_ov002_0229cc4c(void *dst, int size);
 
 typedef struct A {
     int pad0[2];

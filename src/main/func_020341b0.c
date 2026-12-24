@@ -4,7 +4,7 @@ typedef struct {
     unsigned short len;
 } chunk_020341b0_t;
 
-extern int func_02032350(unsigned short id);
+extern int func_02032350(void);
 extern void func_0203251c(int h, int ctx, chunk_020341b0_t *c, unsigned short size);
 
 void func_020341b0(int ctx, unsigned char *buf, unsigned int size) {
@@ -16,7 +16,7 @@ void func_020341b0(int ctx, unsigned char *buf, unsigned int size) {
         c = (chunk_020341b0_t *)(buf + off);
         id = c->tag & 0x7ff;
         if (id != 0) {
-            func_0203251c(func_02032350(id), ctx, c, ((c->len + 3) & ~3) + 8);
+            func_0203251c(func_02032350(), ctx, c, ((c->len + 3) & ~3) + 8);
         }
     }
 }

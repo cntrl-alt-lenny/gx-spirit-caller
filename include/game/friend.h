@@ -1,0 +1,27 @@
+/* game/friend.h: a Wi-Fi friend as saved. Overlay 4 (Wi-Fi) fills the records in, and overlay 16
+ * (friend menu) shows them. func_020092e0 loads all 60 and func_02009494 saves them. */
+#ifndef GAME_FRIEND_H_
+#define GAME_FRIEND_H_
+
+#include "types.h"
+
+typedef struct { int a, b, c; } FriendKey;  /* the record of the Wi-Fi library */
+
+typedef struct {
+    FriendKey key;
+    u32 lastMet;                    /* from func_02007218: higher for who was met later */
+    u8 nameLanguage;                /* 0x10 */
+    char name[0x15];                /* the code, until the name is known */
+    u8 deckNameLanguage;            /* 0x26 */
+    char deckName[0x19];
+    u16 level;                      /* 0x40: "School Lv." */
+    u16 wifiLevel;
+    u32 looks;                      /* 0x44: LOOKS_..., 0 until they meet after the code came */
+    int isUsed;
+    u32 unk4c;                      /* kept with the results when a record is renewed */
+    u8 wins, losses, draws;         /* 0x50 */
+    u8 unk53;
+} Friend;                           /* 0x54 bytes */
+#define MAX_FRIENDS 60
+
+#endif /* GAME_FRIEND_H_ */

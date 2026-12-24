@@ -2,7 +2,7 @@
 
 extern int func_ov002_021babc8(int a0, int a1, int a2);
 extern int func_ov002_021b9dec(int a0, int a1);
-extern int func_ov002_021e349c(int arg0, int arg1);
+extern void func_ov002_021e349c(int arg0, int arg1);
 extern int func_ov002_021fd72c(unsigned int packed, unsigned short value, int extra);
 extern void func_ov002_0226afa4(int arg0, int arg1);
 

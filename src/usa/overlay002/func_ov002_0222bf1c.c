@@ -12,7 +12,7 @@ struct Arg {
 
 extern int data_ov002_022ce1a8[];
 
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_0226b168(int player, int slot);
 
 int func_ov002_0222bf1c(struct Arg *arg)

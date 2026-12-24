@@ -16,7 +16,7 @@ extern int func_ov002_0223b468(int key);
 extern void func_ov002_0223b584(void);
 extern int func_ov002_0223b5cc(int a,int b);
 extern int func_ov002_0223b6ec(int a,int b,int c);
-extern int func_ov002_0223be40(Self *self);
+extern int func_ov002_0223be40(Self *self, void *);
 /* The original final call supplies only two arguments. */
 extern int func_ov002_022536e8();
 /* The original forwards the incoming argument registers unchanged. */
@@ -99,6 +99,6 @@ int func_ov002_0223cb40(Self *self, void *other)
         data_ov002_022ce288.count = 0;
         return 0x64;
     }
-    default: return func_ov002_0223be40(self);
+    default: return func_ov002_0223be40(self, other);
     }
 }

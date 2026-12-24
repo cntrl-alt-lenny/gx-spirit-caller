@@ -8,7 +8,7 @@ typedef struct {
 extern int func_ov002_02280ce4(Obj *o, int a, int b, int c);
 extern int func_ov002_021c8390(int a, int b);
 
-int func_ov002_02294260(Obj *self) {
+int func_ov002_02294260(Obj *self, int unused1) {
     int slot = func_ov002_02280ce4(self, self->side, -1, 0);
     if (slot >= 0) {
         if (func_ov002_021c8390(self->side, slot) >= 0x514) {

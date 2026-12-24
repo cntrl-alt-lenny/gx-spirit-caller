@@ -1,8 +1,9 @@
 /* CPSi_TcpListenRaw: self->f28 = get_seqno(); self->f8 = 1;
- * old = OS_DisableIrq(); self->f4 = 1; OS_SleepThread(0, 1);
+ * old = OS_DisableIrq(); self->f4 = 1; OS_SleepThread(0);
  * OS_RestoreIrq(old). r0 = self. */
 
 #include <nitro/os_irq.h>
+#include <nitro/os_sync.h>
 
 typedef int OSIntrMode;
 
@@ -15,7 +16,6 @@ typedef struct Self {
 } Self;
 
 extern int  get_seqno(void);
-extern void OS_SleepThread(int a, int b);
 
 void CPSi_TcpListenRaw(Self *self) {
     OSIntrMode old;
@@ -23,6 +23,6 @@ void CPSi_TcpListenRaw(Self *self) {
     self->f8 = 1;
     old = OS_DisableIrq();
     self->f4 = 1;
-    OS_SleepThread(0, 1);
+    OS_SleepThread(0);
     OS_RestoreIrq(old);
 }

@@ -1,13 +1,7 @@
-; .bss from 0x021b2660 to 0x021b2bcc: objects that no C file defines yet.
+; .bss from 0x021b2670 to 0x021b2bcc: objects that no C file defines yet.
 
         .bss
 
-        .global data_ov008_021b2660
-data_ov008_021b2660:
-        .space 0x0
-        .global data_ov008_021b2660_alias
-data_ov008_021b2660_alias:
-        .space 0x10
         .global data_ov008_021b2670
 data_ov008_021b2670:
         .space 0xc

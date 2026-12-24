@@ -10,7 +10,7 @@
  * bgt/bge-to-dedicated-block pattern instead of a predicated load).
  */
 
-extern void *func_02018b60(int x);
+extern void *func_02018b60(void);
 extern void  func_02018a50(int val, int one);
 
 int func_0201a8e0(int x) {
@@ -64,7 +64,7 @@ eq_80000:
     r4 = 0x1798;
 tail:
 
-    ctx = func_02018b60(x);
+    ctx = func_02018b60();
     *(unsigned int *)((char *)ctx + 0x18) =
         (*(unsigned int *)((char *)ctx + 0x18) & 0xffff0000) | (r4 & 0xffff);
     func_02018a50(r4, 1);

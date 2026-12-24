@@ -10,8 +10,8 @@
  *     ldmia sp!, {pc}
  */
 
-extern int *func_0205405c(int x);
+extern int *func_0205405c(int x, int);
 
-int func_0206b5d0(int *p, int unused1) {
-    return *func_0205405c(p[1]);
+int func_0206b5d0(int *p, int arg1) {
+    return *func_0205405c(p[1], arg1);
 }

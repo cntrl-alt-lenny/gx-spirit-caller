@@ -15,10 +15,10 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern unsigned int *func_0202b31c(void);
+extern unsigned int *func_0202b31c(int);
 
-int func_0202b8f0(int unused0) {
-    unsigned int v = *func_0202b31c();
+int func_0202b8f0(int arg0) {
+    unsigned int v = *func_0202b31c(arg0);
     unsigned int field = (v << 0xa) >> 0x17;
     if (field == 0x1ff) return 0;
     return (int)field * 10;

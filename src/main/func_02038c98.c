@@ -2,6 +2,7 @@
  * dispatch on obj->f1e (8-way, all cases listed for jump-table lowering
  * per C-87) to gate SND_DestroyBank/SND_DestroyWaveArc behind NNS_SndArcGetFileAddress;
  * always tail-forwards to NNS_FndFreeToExpHeap. */
+#include <nnsys/fnd_heap.h>
 #include <nnsys/snd_arc.h>
 
 typedef struct Obj02038c98 {
@@ -14,10 +15,9 @@ typedef struct Obj02038c98 {
 extern int  func_0207d318(void *p);
 extern void SND_DestroyBank(void *a);
 extern void SND_DestroyWaveArc(void *a);
-extern int  data_0219b330;
-extern int  NNS_FndFreeToExpHeap(int a, void *b);
+extern void *data_0219b330;
 
-int func_02038c98(Obj02038c98 *obj, int flag) {
+void func_02038c98(Obj02038c98 *obj, int flag) {
     func_0207d318(obj);
     if (flag != 0) {
         switch (obj->f1e) {
@@ -41,5 +41,5 @@ int func_02038c98(Obj02038c98 *obj, int flag) {
             break;
         }
     }
-    return NNS_FndFreeToExpHeap(data_0219b330, obj);
+    NNS_FndFreeToExpHeap(data_0219b330, obj);
 }

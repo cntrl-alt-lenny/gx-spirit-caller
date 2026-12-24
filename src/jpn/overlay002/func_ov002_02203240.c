@@ -14,7 +14,7 @@ struct F02203330_Self {
 };
 extern int func_ov002_022579d0(struct F02203330_Self *self, unsigned int v);
 
-int func_ov002_02203240(struct F02203330_Self *self) {
+int func_ov002_02203240(struct F02203330_Self *self, int unused1) {
     if (func_ov002_022579d0(self, 1 - self->f2.bit0) == 0) return 0;
     return func_ov002_022579d0(self, self->f2.bit0) != 0 ? 2 : 0;
 }

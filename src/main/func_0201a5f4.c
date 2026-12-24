@@ -3,8 +3,7 @@ typedef struct { u32 low:9; u32 seen:1; u32 high:22; } Flags;
 typedef struct { char pad[0x8e8]; Flags flags; char gap[0x18]; u32 newbits; } Work;
 typedef struct { char pad[0x18]; u32 value:16; u32 other:16; } Entry;
 extern char *GetSystemWork(void);
-/* This caller supplies no arguments, unlike the four-parameter thunk definition. */
-extern int func_020190c0();
+extern int func_020190c0(void);
 extern int func_0201a4dc(void);
 extern int func_0201a594(void);
 extern int func_0201a3ec(void);

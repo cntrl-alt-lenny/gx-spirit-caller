@@ -5,7 +5,7 @@ extern char *func_02055298(char *str);
 extern int func_0205a974(int *self, int key, int value);
 extern int func_0205ae4c(void *a, char *b, char *c);
 extern int func_0205ae8c(void *a, char *b, char *c);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_020604b0(char *dst, char *src, int n);
 extern int func_020aaddc(const char *s);
 extern unsigned char data_020c36d4[];

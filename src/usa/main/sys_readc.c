@@ -2,7 +2,7 @@
  * sys_writec with a different selector + zero arg.
  */
 
-asm void sys_readc(void) {
+asm int sys_readc(void) {
     nofralloc
     str     lr, [sp, #-0x4]!
     mov     r1, #0x0

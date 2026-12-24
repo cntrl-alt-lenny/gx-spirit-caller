@@ -1,8 +1,7 @@
 extern char *data_0219daec;
 extern int func_02045280(void);
 extern void *func_02046888(int key);
-/* Original passes only r0; the C thunk definition has four parameters. */
-extern int func_0206255c();
+extern int func_0206255c(int);
 
 int func_02046b3c(int key) {
     void *entry;

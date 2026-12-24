@@ -1,7 +1,9 @@
 /* game/scene2d.h: what the 2D scenes share: registers, sprites, backgrounds, texts, the saved game,
- * and the functions of main for them. Overlays 9 (passwords), 13 (Duel Academy), 14 (character
- * creation), 18 (title), 21 (credits), 22 (game over) and 23 (the player's name) use it, and
- * through pda_screen.h also 17 (closet) and 19 (list of duelists).
+ * and the functions of main for them. Overlays 3 (who begins a duel), 7 (attack effects), 8 (buying
+ * packs), 9 (passwords), 10 (tutorial and duel puzzles), 12 (the player's room), 13 (Duel Academy),
+ * 14 (character creation), 15 (mail), 18 (title), 21 (credits), 22 (game over) and 23 (the player's
+ * name) use it, and through pda_screen.h also 16 (friend menu), 17 (closet) and 19 (list of
+ * duelists).
  *
  * The functions without a name have a note beside them that says what they do. */
 #ifndef GAME_SCENE2D_H_
@@ -29,6 +31,13 @@
 #define REG_BG1OFS (*(volatile u32 *)0x04000014)
 #define REG_BG2OFS (*(volatile u32 *)0x04000018)
 #define REG_BG3OFS (*(volatile u32 *)0x0400001c)
+#define REG_WIN0H (*(volatile u16 *)0x04000040)
+#define REG_WIN0V (*(volatile u16 *)0x04000044)
+#define REG_WININ (*(volatile u16 *)0x04000048)
+#define REG_WINOUT (*(volatile u16 *)0x0400004a)
+/* The size of the mosaic in both directions: the lower four bits across, the upper ones down. */
+#define REG_MOSAIC_BG (*(volatile u8 *)0x0400004c)
+#define REG_MOSAIC_OBJ (*(volatile u8 *)0x0400004d)
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
 #define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
 #define REG_POWCNT1 (*(volatile u16 *)0x04000304)
@@ -41,21 +50,37 @@
 #define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
 #define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
 #define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
+#define REG_DB_WIN0H (*(volatile u16 *)0x04001040)
+#define REG_DB_WIN0V (*(volatile u16 *)0x04001044)
+#define REG_DB_WININ (*(volatile u16 *)0x04001048)
+#define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
+#define REG_DB_MOSAIC_BG (*(volatile u8 *)0x0400104c)
+#define REG_DB_MOSAIC_OBJ (*(volatile u8 *)0x0400104d)
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
 #define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
 
 #define PLANES_MASK 0x1f00                  /* of DISPCNT */
 #define PLANES(planes) ((planes) << 8)
 enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 16 };
+#define ALL_PLANES (PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ)
 
 #define SPRITE_MAPPING_MASK 0x300010        /* of DISPCNT */
 #define SPRITE_MAPPING_1D_128K 0x200010
 #define DISPLAY_ON 0x10000                  /* of DISPCNT */
+#define WINDOWS_MASK 0xe000                 /* of DISPCNT */
+#define WINDOW_0_ON 0x2000
+#define WINDOW_0_MASK 0x3f                  /* of WININ and WINOUT: planes, and the effects */
+#define WINDOW_EFFECTS 0x20
+#define WINDOW_LIMITS(from, to) ((from) << 8 | (to))        /* of WIN0H and WIN0V, in pixels */
+#define WINDOW_OBJ 0x8000                   /* of DISPCNT: the shape of sprites is a window */
+#define WINOUT_OUTSIDE_MASK 0x3f            /* outside all windows, and inside that shape */
+#define WINOUT_OBJ_MASK 0x3f00
 
 #define LCD_SWAP 0x8000                     /* of POWCNT1: the main engine has the upper screen */
 
 /* BGCNT: where the tiles (steps of 0x4000) and the map (steps of 0x800) of a layer are. */
 #define BGCNT_PRIORITY 3
+#define BGCNT_MOSAIC 0x40
 #define BGCNT_KEEP 0x43                     /* the priority and the mosaic bit */
 #define BG_TILES(n) ((n) << 2)
 #define BG_MAP(n) ((n) << 8)
@@ -76,6 +101,7 @@ enum {
 };
 #define ALL_VRAM ((void *)0x06800000)
 #define ALL_VRAM_SIZE 0xa4000
+#define OBJ_TILES 0x06400000
 #define SUB_OBJ_TILES 0x06600000
 
 #define MAIN_OAM ((void *)0x07000000)
@@ -126,7 +152,21 @@ typedef struct {
     int goalDuelist;                /* 0x48: the map takes the player there */
     char pad04c[0xb20];
     int step;                       /* 0xb6c: of the scene that runs */
-    char padb70[0x300];
+    int part;                       /* of a step that takes more than one frame */
+    char padb74[8];
+    int music, lastMusic;           /* 0xb7c */
+    char padb84[8];
+    int puzzle;                     /* 0xb8c: the duel puzzle that was started last */
+    char padb90[0xc];
+    int duelResult;                 /* 0xb9c: 0 before a duel ends; with 1 a puzzle is solved */
+    int duelStep;                   /* 0xba0: of main's duel scene, func_020125e8 */
+    char padba4[4];
+    u32 opponentLooks;              /* 0xba8: LOOKS_... */
+    char padbac[0x90];
+    int player;                     /* 0xc3c: 0 or 1, the place of this player in tables of two */
+    char padc40[8];
+    int firstPlayer;                /* 0xc48: who begins the duel; from 2 on overlay 3 finds out */
+    char padc4c[0x224];
 } SharedState;                      /* 0xe70 bytes */
 extern SharedState data_02103fcc;
 
@@ -134,11 +174,14 @@ extern SharedState data_02103fcc;
 typedef struct {
     char pad00[0x52];
     u16 held, pressed, repeated;
+    u16 repeatedFast;               /* after the times that func_020057ac sets */
 } Keys;
 extern Keys data_02104acc;
+extern void func_020057ac(int delay, int interval);         /* frames, for repeatedFast */
 enum {
-    KEY_A = 0x1, KEY_B = 0x2, KEY_START = 0x8, KEY_RIGHT = 0x10, KEY_LEFT = 0x20, KEY_UP = 0x40,
-    KEY_DOWN = 0x80, KEY_R = 0x100, KEY_L = 0x200, KEY_Y = 0x800
+    KEY_A = 0x1, KEY_B = 0x2, KEY_SELECT = 0x4, KEY_START = 0x8, KEY_RIGHT = 0x10,
+    KEY_LEFT = 0x20, KEY_UP = 0x40, KEY_DOWN = 0x80, KEY_R = 0x100, KEY_L = 0x200, KEY_X = 0x400,
+    KEY_Y = 0x800
 };
 
 /* The saved game; only what these scenes use. Texts are saved with their language. */
@@ -148,9 +191,22 @@ typedef struct {
     int points;
 } SavedSpirit;
 typedef struct {
+    u8 state;                       /* 0: not on sale yet */
+    u8 stock;
+    u8 delivery;
+    u8 luck;                        /* Pack.luck in ov008_core.h */
+    u32 rarities[4];                /* two bits for each copy in stock */
+    int firstDay;                   /* on sale */
+    u8 percent;                     /* of its cards that the player has */
+    u8 unk19;
+    u16 pad1a;
+} SavedPack;                        /* 0x1c bytes */
+typedef struct {
     u32 playTime;                   /* frames */
     u32 language : 3, : 29;
-    char pad008[0x920];
+    char pad008[0x904];
+    u32 : 24, unk90c : 1, : 7;      /* not 0: the pack shop has new stock when nothing is left */
+    char pad910[0x18];
     u32 chapter, part;              /* 0x928: of the story */
     char pad930[0x10c];
     u8 nameLanguage : 3, : 5;       /* 0xa3c */
@@ -178,6 +234,26 @@ typedef struct {
     SavedSpirit spiritStates[16];   /* 0xa80: spirit 1 is the first one */
     u8 deckNameLanguage;            /* 0xb00 */
     char deckName[1];
+    char padb02[0xa6a];
+    SavedPack packs[26];            /* 0x156c: of cards, in the shop */
+    int unk1844;
+    int shopDay, shopTime;          /* 0x1848: when the player was last there */
+    u16 timesSoldOut;               /* 0x1850: no pack was left */
+    u16 pad1852;
+    u32 spentAtTome, spentElsewhere;        /* 0x1854: points for packs */
+    u16 shopFlags;                  /* 0x185c: SHOP_FLAG_ in ov008_core.h */
+    u16 pad185e;
+    int unk1860, unk1864;
+    /* One bit for each item of the tutorial's tree, then for each duel puzzle. */
+    u32 tutorialShown[8];           /* 0x1868: it is in the list */
+    u32 tutorialRead[8];
+    u32 puzzlesShown[2];            /* 0x18a8 */
+    u32 puzzlesPlayed[2];
+    u32 puzzlesSolved[2];
+    /* 0x18c0: one bit for each part, and one that func_0200a670 sets when it has said so. */
+    u16 tutorialComplete : 4, tutorialCompleteSaid : 4, : 8;
+    /* The same for the three difficulties, with func_0200a894; the fourth bit is always set. */
+    u16 puzzlesComplete : 4, puzzlesCompleteSaid : 4, : 8;
 } Save;
 extern Save data_02104e6c;
 
@@ -298,6 +374,7 @@ typedef struct {
 #define ATTR01_16X16 0x40000000
 #define ATTR01_32X8 0x40004000
 #define ATTR01_32X16 0x80004000
+#define ATTR01_32X32 0x80000000
 #define ATTR01_64X32 0xc0004000
 #define ATTR01_64X64 0xc0000000
 #define ATTR01_32X64 0xc0008000
@@ -362,7 +439,7 @@ typedef struct {
     char *ncer, *nanr, *ncgr, *nclr;
 } SpriteFiles;
 extern void func_02005be0(int engines);                     /* lists of sprites for the engines */
-extern int func_02005c44(int engine);                       /* frees the list */
+extern void func_02005c44(int engine);                       /* frees the list */
 extern void func_02005e04(int engine);                      /* sends the list to the hardware */
 extern void func_02005c84(int engine);                      /* empties the list */
 extern Sprite *func_02005d90(int engine, int order);        /* a new sprite in the list */
@@ -385,8 +462,13 @@ extern void *func_0201e910(int engine, int cell, int *position, int affine, int 
 typedef struct {
     u32 width, height;              /* tiles */
     int x, y;                       /* pixels: where the last text ended */
-    char pad10[0x24];
+    char pad10[0x10];
+    u32 flags;                      /* 0x20: TEXT_... */
+    int unk24;
+    char *rest;                     /* 0x28: what is still to be drawn */
+    char pad2c[8];
 } TextState;                        /* 0x34 bytes */
+#define TEXT_ONE_LINE 0x800000              /* each call draws one line of the text */
 extern TextState data_02102bb0;
 extern void func_02001a14(int fonts);           /* loads fonts, one bit for each */
 extern void func_02001b84(void);                /* frees them */
@@ -395,6 +477,7 @@ extern void func_02001c78(u32 colour, u32 shadow);
 extern void func_02001cec(TextState *text, int width, int height);  /* starts an area of tiles */
 extern void func_02001d48(int language);        /* 0 for Japanese letters */
 extern void func_02001e20(TextState *text, int *x, int *y);         /* where the text ended */
+extern int func_02001e3c(TextState *text);      /* nothing is left to draw */
 /* Writes the map for a text: its tiles in order, from the given one. */
 extern void func_02001e74(TextState *text, u16 *map, int firstTile, int palette);
 extern int func_02005488(char *string, int size);                   /* the width in pixels */

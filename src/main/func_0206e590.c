@@ -6,9 +6,9 @@
  *     bx ip
  */
 
-extern int func_0206e580(void *data, int arg);
+extern void func_0206e580(void *data, int arg);
 extern char data_0219ed48[];
 
-int func_0206e590(int arg) {
-    return func_0206e580(data_0219ed48, arg);
+void func_0206e590(int arg) {
+    func_0206e580(data_0219ed48, arg);
 }

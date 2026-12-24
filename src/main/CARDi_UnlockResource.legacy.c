@@ -8,6 +8,7 @@
  * clears field_18. Unconditionally zeroes *field_0 and restores irq. */
 
 #include <nitro/os_irq.h>
+#include <nitro/os_sync.h>
 
 typedef struct {
     int *field_0;
@@ -20,7 +21,6 @@ typedef struct {
 
 extern Data_021a84c0_t data_021a84c0;
 extern void func_02093bfc(void);
-extern void OS_WakeupThread(void *p, int v);
 
 void CARDi_UnlockResource(int a0, int a1) {
     Data_021a84c0_t *p = &data_021a84c0;
@@ -36,7 +36,7 @@ void CARDi_UnlockResource(int a0, int a1) {
         if (p->field_c == 0) {
             p->field_8 = ~2;
             p->field_18 = 0;
-            OS_WakeupThread(&p->field_10, 0);
+            OS_WakeupThread(&p->field_10);
         }
     }
 

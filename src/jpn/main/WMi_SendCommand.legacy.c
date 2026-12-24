@@ -10,14 +10,14 @@
 #include <nitro/os_sync.h>
 #include <nitro/pxi.h>
 
-extern char *WmGetCommandBuffer4Arm7(int key);
+extern char *WmGetCommandBuffer4Arm7(void);
 extern int data_021a8c50;
 
 int WMi_SendCommand(int arg0, unsigned short count, int arg2, int arg3, int unused4, int unused5) {
     int *p;
     int i;
     int r;
-    char *rec = WmGetCommandBuffer4Arm7(arg0);
+    char *rec = WmGetCommandBuffer4Arm7();
 
     if (rec == 0) {
         return 8;

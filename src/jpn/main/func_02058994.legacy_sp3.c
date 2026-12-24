@@ -16,7 +16,7 @@ extern int func_02059318(char **,char *);
 extern void func_0205bce4(Owner **pp,Item *item);
 extern void func_0205d614(T_0205d688 **p,int a1);
 extern int func_0205d684(char **pp,int key);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern void func_0205ff60(int *a0,int a1,int a2);
 extern int func_02060250(char *,char *,char *,int);
 extern int func_02060358(char **ctx,char *line,int check);

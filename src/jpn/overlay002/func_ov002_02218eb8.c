@@ -18,12 +18,12 @@ extern int *func_ov002_021afa94(void);
 extern void func_ov002_021aff1c(s32 id);
 extern int func_ov002_021baf88(int id);
 extern int func_ov002_021bc5e4(int arg0);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d6718(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern void func_ov002_021d6ba8(struct Ov002Self *self, int player, int idx);
 extern void func_ov002_021d8750(unsigned player, unsigned mask);
 extern int func_ov002_021e277c(int arg0);
-extern int func_ov002_021e2a2c(int arg0);
+extern void func_ov002_021e2a2c(int arg0);
 extern void func_ov002_021e2a4c(int unused0);
 /* Original does not supply the unused argument. */
 extern void func_ov002_021e2b6c();

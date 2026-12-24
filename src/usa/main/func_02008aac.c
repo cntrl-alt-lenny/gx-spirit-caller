@@ -1,9 +1,8 @@
 #include <nitro/os_lock.h>
 
 extern void *CARD_IsEnabled(void);
-/* These thunks accept four arguments, but this caller supplies only the handle. */
-extern int func_0209bef0();
-extern int func_0209bee0();
+extern void func_0209bef0(int lock_id);
+extern void func_0209bee0(int lock_id);
 extern int CARDi_RequestStreamCommand(int,int,int,int,int,int,int,int,int);
 extern void *func_02007214(void);
 extern void func_02020fb4(void);

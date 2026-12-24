@@ -25,7 +25,7 @@ extern void func_0205b734(CopySrc *src, Dst *dst);
 extern void func_0205bce4(Owner **pp, Item *item);
 extern int func_0205bdec(void *obj, int a1, int a2, void **out, int a4, int a5, int a6);
 extern int func_0205d648(void **pp, int val, int *out);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern char data_021006a0[];
 int func_02059ec4(Owner **pp, int value, int mode, int wait, int a, int b) {
     Owner *o = *pp;

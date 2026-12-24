@@ -9,10 +9,10 @@
 
 /* --- dominant globals (cached-base; byte-proven offsets) ---------------- */
 
-/* *data_ov008_021b25ec -> the ov008 "scene/state" object (int* to a struct).
+/* *gOv008_InfoPointer -> the ov008 "scene/state" object (int* to a struct).
  * Proven fields (byte offsets): +16 a sub-object, +92 / +104 status flags,
  * +108 a handle. Read via a cached base: `Obj *o = *(Obj**)data_..._021b25ec;`*/
-extern char data_ov008_021b25ec[];
+extern char gOv008_InfoPointer[];
 
 /* data_ov008_021b2680 / 021b2684 — parallel stride-52 row arrays (a pair; the
  * second is base+4). row[idx] at byte idx*52. */
@@ -20,11 +20,11 @@ extern char data_ov008_021b2680[];
 extern char data_ov008_021b2684[];
 
 /* other recurring globals (roles TBD as the wave proves them) */
-extern char data_ov008_021b2660[];   /* most-referenced (24x) */
-extern char data_ov008_021b2cc4[];   /* 17x */
+extern char gOv008_Shop[];   /* most-referenced (24x) */
+extern char gOv008_OpeningPage[];   /* 17x */
 extern char data_ov008_021b2b60[];   /* config struct; u16 at +90 (021ac4b0) */
-extern char data_ov008_021b2ca0[];   /* 13x */
-extern char data_ov008_021b2ca8[];
+extern char gOv008_PackList[];   /* 13x */
+extern char gOv008_CopiesPage[];
 extern char data_ov008_021b2670[];
 
 /* --- sinks the reachable cohort leans on (extern, already named) -------- */
@@ -32,8 +32,8 @@ extern char data_ov008_021b2670[];
  * func_020371b8(id,a1,a2,a3) — status/notify (cf. ov000/ov004).
  * func_02005d90 / MIi_CpuCopy16 / MIi_CpuClearFast — VRAM helpers.
  * _s32_div_f — signed divide (write `/` or `%`). func_0201d428 — record alloc.
- * func_ov008_021aa3c0 — 32-bit popcount leaf (called by the stride-52 family).
- * func_ov008_021aecd8 / 021aed30 — sibling helpers (call 021aa460). */
+ * Ov008_CountBits — 32-bit popcount leaf (called by the stride-52 family).
+ * Ov008_GetBoughtPack / 021aed30 — sibling helpers (call 021aa460). */
 
 
 /* Proven this wave:
@@ -42,7 +42,7 @@ extern char data_ov008_021b2670[];
  *    *021b25ec each access (do NOT cache) — caching adds a callee-saved push.
  *  - 021b2680 / 021b2684 stride-52 row pair; 021b2670 stride-52 rows.
  *  - 021b2cc4 +168 u16 count, +4 u16 mode; 021b2b60 +90 u16 (clamped to 6).
- *  - func_ov008_021aa460(idx) = popcount(row27a0[idx]) + popcount(row27a4[idx]).
+ *  - Ov008_GetOrderedCount(idx) = popcount(row27a0[idx]) + popcount(row27a4[idx]).
  *    021aa3c0 IS a 32-bit popcount (HIGH-mask form) — DEFERRED as a mask-
  *    scheduling near-miss (27v27, same class as ov000 021ab0d0). */
 

@@ -12,11 +12,11 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int NNS_G2dSetAnimCtrlCurrentFrame(void *p);
+extern int NNS_G2dSetAnimCtrlCurrentFrame(void *p, int);
 extern int ApplyCurrentAnimResult_(void *p);
 
-int func_0207fc20(void *p, int unused1) {
-    int r = NNS_G2dSetAnimCtrlCurrentFrame(p);
+int func_0207fc20(void *p, int arg1) {
+    int r = NNS_G2dSetAnimCtrlCurrentFrame(p, arg1);
     if (r == 0) return r;
     return ApplyCurrentAnimResult_(p);
 }

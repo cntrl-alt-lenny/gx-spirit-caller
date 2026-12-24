@@ -5,22 +5,22 @@
         .text
         .extern Task_InvokeLocked
         .extern data_ov016_021b92ac
-        .extern data_ov016_021b92f8
-        .extern data_ov016_021b9318
-        .extern data_ov016_021b9338
-        .extern data_ov016_021b9358
-        .extern data_ov016_021bb044
-        .extern data_ov016_021bb050
+        .extern gOv016_PathMisetteiNcer
+        .extern gOv016_PathMisetteiNanr
+        .extern gOv016_PathMisetteiNcgr
+        .extern gOv016_PathMisetteiNclr
+        .extern gOv016_FriendInfoDestructor
+        .extern gOv016_FriendPalettes
         .extern func_0201e78c
         .extern func_0201ed90
         .extern func_0201eee8
         .extern func_0201ef3c
         .extern OS_SPrintf
-        .extern func_ov016_021b87e0
-        .extern func_ov016_021b88c4
-        .extern func_ov016_021b89a4
-        .extern func_ov016_021b8a88
-        .extern func_ov016_021b8b6c
+        .extern Ov016_LoadFace
+        .extern Ov016_LoadHair
+        .extern Ov016_LoadClothes
+        .extern Ov016_LoadDisk
+        .extern Ov016_LoadSpirit
         .global func_ov016_021b8608
         .arm
 func_ov016_021b8608:
@@ -70,19 +70,19 @@ func_ov016_021b8608:
     and r2, r2, #0x7e000000
     mov r2, r2, lsr #0x19
     str r2, [r5, #0x1d4]
-    bl func_ov016_021b88c4
+    bl Ov016_LoadHair
     ldr r1, _LIT1
     mov r0, r5
-    bl func_ov016_021b87e0
+    bl Ov016_LoadFace
     ldr r1, _LIT1
     mov r0, r5
-    bl func_ov016_021b89a4
+    bl Ov016_LoadClothes
     ldr r1, _LIT1
     mov r0, r5
-    bl func_ov016_021b8a88
+    bl Ov016_LoadDisk
     ldr r1, _LIT1
     mov r0, r5
-    bl func_ov016_021b8b6c
+    bl Ov016_LoadSpirit
     add sp, sp, #0x1c
     ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 .L_1094:
@@ -138,11 +138,11 @@ func_ov016_021b8608:
     str r0, [r1, #0x10]
     add sp, sp, #0x1c
     ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
-_LIT0: .word data_ov016_021bb050
+_LIT0: .word gOv016_FriendPalettes
 _LIT1: .word data_ov016_021b92ac
 _LIT2: .word data_ov016_021b92ac
-_LIT3: .word data_ov016_021b92f8
-_LIT4: .word data_ov016_021b9318
-_LIT5: .word data_ov016_021b9338
-_LIT6: .word data_ov016_021b9358
-_LIT7: .word data_ov016_021bb044
+_LIT3: .word gOv016_PathMisetteiNcer
+_LIT4: .word gOv016_PathMisetteiNanr
+_LIT5: .word gOv016_PathMisetteiNcgr
+_LIT6: .word gOv016_PathMisetteiNclr
+_LIT7: .word gOv016_FriendInfoDestructor

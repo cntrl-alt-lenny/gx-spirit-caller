@@ -4,8 +4,7 @@ extern char data_ov004_02291388[], data_02103fcc[];
 extern unsigned char data_0210596c[];
 extern int func_02034768(void);
 extern void *func_02020418(void);
-/* Original call supplies no argument despite the pointer-taking definition. */
-extern void func_0201d310();
+extern void func_0201d310(void);
 extern void func_0201cffc(void *p);
 extern void func_0201d330(void);
 extern void *func_0201cfec(void);

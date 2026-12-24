@@ -18,7 +18,7 @@ extern int func_ov002_021ff2cc(struct Arg *p, int unused1);
 extern int func_ov002_0223f5dc(struct Arg *p);
 extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
 extern void func_ov002_0226af64(int arg0);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_022368d0(struct Arg *p, int unused) {
     int side = p->side ^ p->other;
     struct Record *r;

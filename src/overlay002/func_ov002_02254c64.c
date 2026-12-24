@@ -4,7 +4,7 @@ struct Bits { u32 id:13; u32 flag:1; u32 pad:8; u32 idx:8; u32 rest:2; };
 struct Slot { u32 pad[14]; u16 h38; u16 pad3a; u32 w3c; u32 w40; };
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021bae7c(int player, int id, int except);
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 extern void func_ov002_021d90fc(int arg0, int arg1, unsigned int arg2);
 extern void func_ov002_021e2d94(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);

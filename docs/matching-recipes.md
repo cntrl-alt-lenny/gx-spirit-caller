@@ -32,10 +32,10 @@ int func_02023fec(void) {
 
 Proof: `func_02023fec` in `src/main/func_02023f7c.c`. The same form is used in
 `src/main/func_02006950.c`, `func_02023274.c`, `func_02024430.c`, `func_02026fd8.c`, `func_020285bc.c`,
-`func_0202a1cc.c` and `src/overlay008/func_ov008_021adaa8.c`, `func_ov008_021afa34.c`.
+`func_0202a1cc.c` and `src/overlay008/ov008_copies_page.c`, `ov008_opening_page.c`.
 
 - `extern`, a plain `Pool x;`, `static Pool x;`, or a definition below the function never split.
-- Non-zero data works the same through `.data` (`func_ov006_021be948`, `func_ov016_021b2d4c`).
+- Non-zero data works the same through `.data` (`func_ov006_021be948`, `Ov016_AddMenuSprites`).
 - Use one local pointer. No casts, `restrict`, alias symbols or raw addresses: old
   drafts carry these as workarounds and they are what stops the match.
 - Prefer `table[i].id` to a walking pointer in search loops.
@@ -116,4 +116,4 @@ compiler move the next call's arguments above the write; the local stops that.
 GX_SetGraphicsMode(1, 0, 0);
 ```
 
-Proof: `func_ov017_021b22ec`. No effect on the drafts of ov022_021aa758 or ov002_0229f9a4.
+Proof: `Ov017_InitCloset`. No effect on the drafts of ov022_021aa758 or ov002_0229f9a4.

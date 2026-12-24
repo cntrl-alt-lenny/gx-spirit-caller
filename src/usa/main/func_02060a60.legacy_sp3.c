@@ -10,7 +10,7 @@ extern char data_021012d8[];
 extern char data_0210130c[];
 extern char *data_0219e438;
 
-void func_02060a60(void *arg) {
+void func_02060a60(void *arg, int unused1) {
     int value;
     int key;
     int index;

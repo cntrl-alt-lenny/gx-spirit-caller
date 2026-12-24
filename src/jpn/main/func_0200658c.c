@@ -26,8 +26,7 @@ extern void func_0201d3d4(void);
 extern void func_0209372c(void);
 extern void func_02091680(unsigned int);
 extern void OS_ResetSystem(void *);
-/* Original caller supplies no argument to this one-argument thunk. */
-extern void func_0200a9d8();
+extern void func_0200a9d8(void);
 extern int func_02022e90(int);
 extern int func_0200c0c8(void);
 extern int func_0200c2dc(void);

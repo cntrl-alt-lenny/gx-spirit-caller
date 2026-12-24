@@ -23,7 +23,7 @@ extern int data_ov002_022cd664[];
 extern struct CE288 data_ov002_022ce1a8;
 
 extern int func_ov002_0228de2c(Self *self, int arg1, unsigned short f0);
-extern int func_ov002_022576f4(void);
+extern int func_ov002_022576f4(Self *);
 extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_02259274(int a, int b, int c);
 extern int func_ov002_0223f4cc(Self *self, int arg1);
@@ -39,7 +39,7 @@ int func_ov002_0223fa60(Self *self, int arg1) {
     if (data_ov002_022ce1a8.f_5b8 != 0) {
         goto ret_0223f5b4;
     }
-    if (func_ov002_022576f4() == 0) {
+    if (func_ov002_022576f4(self) == 0) {
         return 1;
     }
     func_ov002_021ae320(self->bit0, 0x65);

@@ -42,16 +42,7 @@ eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x31f8 original ABS32 data
 eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3210 original ABS32 data_021618fd+0x0 built none
 eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3228 original ABS32 data_02171905+0x0 built none
 eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3240 original ABS32 data_02181906+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3258 original ABS32 data_0219190b+0x0 built none
 eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3270 original ABS32 data_021a190d+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x32a0 original ABS32 data_ov000_021c1918+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x32b8 original ABS32 data_ov006_021d1919+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3300 original ABS32 data_ov004_02201943+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3318 original ABS32 data_ov004_02211948+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3330 original ABS32 data_ov004_0222194d+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3348 original ABS32 data_ov004_0223194e+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3360 original ABS32 data_ov004_0224194f+0x0 built none
-eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3378 original ABS32 data_ov004_02251950+0x0 built none
 eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x3390 original ABS32 data_ov004_02261951+0x0 built none
 eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x33a8 original ABS32 data_ov004_02271952+0x0 built none
 eur	src/main/data/data_020c9694.c	missing-reloc	.data+0x33c0 original ABS32 data_ov004_02281955+0x0 built none
@@ -366,10 +357,7 @@ eur	src/main/data_020bf280.c	missing-reloc	.rodata+0xbac original ABS32 data_021
 eur	src/main/data_020bf280.c	missing-reloc	.rodata+0xbb0 original ABS32 data_020e0fde+0x0 built none
 eur	src/main/data_020c1f80.c	missing-reloc	.rodata+0x150 original ABS32 data_020ef022+0x0 built none
 eur	src/main/data_020c1f80.c	missing-reloc	.rodata+0x154 original ABS32 data_0215f023+0x0 built none
-eur	src/main/data_020c1f80.c	missing-reloc	.rodata+0x158 original ABS32 data_ov000_021bf024+0x0 built none
-eur	src/main/data_020c1f80.c	missing-reloc	.rodata+0x15c original ABS32 data_ov004_0221f024+0x0 built none
 eur	src/main/data_020c1f80.c	missing-reloc	.rodata+0x160 original ABS32 data_ov004_0227f025+0x0 built none
-eur	src/main/data_020c2f80.c	missing-reloc	.rodata+0x20 original ABS32 data_ov006_021d01fd+0x0 built none
 eur	src/main/data_020c35cc.c	missing-reloc	.rodata+0x0 original ABS32 func_0209703c+0x0 built none
 eur	src/main/data_020c35cc.c	missing-reloc	.rodata+0x10 original ABS32 func_02096c08+0x0 built none
 eur	src/main/data_020c35cc.c	missing-reloc	.rodata+0x14 original ABS32 func_02096848+0x0 built none
@@ -4930,9 +4918,6 @@ eur	src/overlay006/data_ov006_021cbac0.c	missing-reloc	.data+0x4 original ABS32 
 eur	src/overlay006/data_ov006_021cbac0.c	missing-reloc	.data+0x40 original ABS32 func_ov006_021b2de0+0x0 built none
 eur	src/overlay006/data_ov006_021cbac0.c	missing-reloc	.data+0x8 original ABS32 func_ov006_021b26e0+0x0 built none
 eur	src/overlay006/data_ov006_021cbac0.c	missing-reloc	.data+0xc original ABS32 func_ov006_021b2760+0x0 built none
-eur	src/overlay007/data/data_ov007_021b30c0.s	wrong-target	.data+0x23c original ABS32 data_ov007_021b3318+0x0 built ABS32 func_ov006_021b3318+0x0
-eur	src/overlay008/func_ov008_021aa94c.c	wrong-target	.text+0x154 original ABS32 data_ov008_021b2780+0x0 built ABS32 data_ov008_021b2780_alias+0x0
-eur	src/overlay008/func_ov008_021ac2ac.c	wrong-target	.text+0xac original ABS32 data_ov008_021b2dc0+0x0 built ABS32 data_ov008_021b2dc0_alias+0x0
 eur	src/overlay011/data_ov011_021d2fd4.c	missing-reloc	.rodata+0x0 original ABS32 data_ov011_021d3808+0x0 built none
 eur	src/overlay011/data_ov011_021d2fd4.c	missing-reloc	.rodata+0x4 original ABS32 data_ov011_021d37f4+0x0 built none
 eur	src/overlay011/data_ov011_021d2fd4.c	missing-reloc	.rodata+0x8 original ABS32 data_ov011_021d381c+0x0 built none
@@ -4979,58 +4964,6 @@ eur	src/overlay011/data_ov011_021d3178.c	missing-reloc	.rodata+0x8 original ABS3
 eur	src/overlay011/data_ov011_021d3178.c	missing-reloc	.rodata+0xc original ABS32 data_ov011_021d3a80+0x0 built none
 eur	src/overlay011/func_ov011_021cabbc.s	wrong-target	.text+0x12c original ABS32 data_ov011_021d3177+0x0 built ABS32 data_ov011_021d3138+0x3f
 eur	src/overlay011/sinit_ov011_021d3620.c	missing-reloc	.init+0x30 original ABS32 data_ov011_021d4800+0x0 built none
-eur	src/overlay012/data_ov012_021cc07c.c	missing-reloc	.rodata+0x0 original ABS32 func_ov012_021caf80+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x0 original ABS32 data_ov012_021cc444+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x10 original ABS32 data_ov012_021cc36c+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x14 original ABS32 data_ov012_021cc308+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x18 original ABS32 data_ov012_021cc344+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x1c original ABS32 data_ov012_021cc31c+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x20 original ABS32 data_ov012_021cc564+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x24 original ABS32 data_ov012_021cc580+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x28 original ABS32 data_ov012_021cc59c+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x2c original ABS32 data_ov012_021cc5b8+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x30 original ABS32 data_ov012_021cc504+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x34 original ABS32 data_ov012_021cc4a4+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x38 original ABS32 data_ov012_021cc4ec+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x3c original ABS32 data_ov012_021cc2a0+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x4 original ABS32 data_ov012_021cc45c+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0x8 original ABS32 data_ov012_021cc474+0x0 built none
-eur	src/overlay012/data_ov012_021cc180.c	missing-reloc	.rodata+0xc original ABS32 data_ov012_021cc48c+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x0 original ABS32 data_ov012_021cc2cc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x10 original ABS32 data_ov012_021cc2e0+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x14 original ABS32 data_ov012_021cc330+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x18 original ABS32 data_ov012_021cc2a4+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x20 original ABS32 data_ov012_021cc2cc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x24 original ABS32 data_ov012_021cc2b8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x28 original ABS32 data_ov012_021cc3a8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x2c original ABS32 data_ov012_021cc3bc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x30 original ABS32 data_ov012_021cc2e0+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x34 original ABS32 data_ov012_021cc330+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x38 original ABS32 data_ov012_021cc2a4+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x4 original ABS32 data_ov012_021cc2b8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x40 original ABS32 data_ov012_021cc2cc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x44 original ABS32 data_ov012_021cc2b8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x48 original ABS32 data_ov012_021cc3a8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x4c original ABS32 data_ov012_021cc3bc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x50 original ABS32 data_ov012_021cc2e0+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x54 original ABS32 data_ov012_021cc330+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x58 original ABS32 data_ov012_021cc2a4+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x60 original ABS32 data_ov012_021cc2cc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x64 original ABS32 data_ov012_021cc2b8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x68 original ABS32 data_ov012_021cc3a8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x6c original ABS32 data_ov012_021cc3bc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x70 original ABS32 data_ov012_021cc2e0+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x74 original ABS32 data_ov012_021cc330+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x78 original ABS32 data_ov012_021cc2a4+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x8 original ABS32 data_ov012_021cc3a8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x80 original ABS32 data_ov012_021cc2cc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x84 original ABS32 data_ov012_021cc2b8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x88 original ABS32 data_ov012_021cc3a8+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x8c original ABS32 data_ov012_021cc3bc+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x90 original ABS32 data_ov012_021cc2e0+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x94 original ABS32 data_ov012_021cc330+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0x98 original ABS32 data_ov012_021cc2a4+0x0 built none
-eur	src/overlay012/data_ov012_021cc1e8.c	missing-reloc	.rodata+0xc original ABS32 data_ov012_021cc3bc+0x0 built none
 eur	src/overlay013/data_ov013_021cb750.c	missing-reloc	.rodata+0x20 original ABS32 data_ov013_021cbb00+0x0 built none
 eur	src/overlay013/data_ov013_021cb750.c	missing-reloc	.rodata+0x24 original ABS32 data_ov013_021cba54+0x0 built none
 eur	src/overlay013/data_ov013_021cb750.c	missing-reloc	.rodata+0x34 original ABS32 data_ov013_021cbab4+0x0 built none
@@ -5099,172 +5032,39 @@ eur	src/overlay022/data_ov022_021ab9a0.c	missing-reloc	.data+0x4 original ABS32 
 eur	src/overlay022/data_ov022_021ab9a0.c	missing-reloc	.data+0xc original ABS32 data_ov022_021aba38+0x0 built none
 jpn	libs/dtcm/dtcm_data.s	missing-reloc	.data+0x94 original ABS32 data_ov004_022901f7+0x0 built none
 jpn	src/jpn/main/OSi_PostIrqEvent.legacy.c	missing-reloc	.text+0x94 original ABS32 data_027e0000+0x0 built none
-jpn	src/jpn/main/data/data_0210210c.c	missing-reloc	.data+0x4 original ABS32 func_020842f8+0x0 built none
-jpn	src/jpn/main/func_02006934.c	missing-reloc	.text+0x9c original ABS32 data_02104e3c+0x0 built none
-jpn	src/jpn/main/func_020069d8.c	wrong-target	.text+0x3c original ABS32 data_020c3da8+0x0 built ABS32 data_020c3da4+0x4
 jpn	src/jpn/main/func_020071a8.c	wrong-target	.text+0x50 original ABS32 data_02104e3c+0x0 built ABS32 data_02104e3c_alias+0x0
 jpn	src/jpn/main/func_0201a738.c	wrong-target	.text+0xa0 original ABS32 data_020b5a3c+0x0 built ABS32 data_020b59c4+0x78
-jpn	src/jpn/main/func_0201ccc8.s	missing-reloc	.text+0x6c original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_0201ccc8.s	missing-reloc	.text+0xb4 original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_0203e868.c	wrong-target	.text+0x9c original ABS32 data_020bed88+0x0 built ABS32 data_020bed78+0x10
 jpn	src/jpn/main/func_0203e868.c	wrong-target	.text+0xa0 original ABS32 data_020bed90+0x0 built ABS32 data_020bed78+0x18
 jpn	src/jpn/main/func_02045fec.s	wrong-target	.text+0x15c original ABS32 data_020ff82c+0x0 built ABS32 data_020ff828+0x4
-jpn	src/jpn/main/func_02048950.s	wrong-target	.text+0x30 original ABS32 data_020ff844+0x0 built ABS32 data_020ff840+0x4
 jpn	src/jpn/main/func_0205fda4.c	wrong-target	.text+0xa0 original ABS32 data_021010f4+0x0 built ABS32 data_021010f0+0x4
-jpn	src/jpn/main/func_020609c8.s	wrong-target	.text+0x8c original ABS32 data_021012fc+0x0 built ABS32 data_021012f8+0x4
-jpn	src/jpn/main/func_0206b050.s	wrong-target	.text+0x12c original ABS32 data_02101d1c+0x0 built ABS32 data_02101d18+0x4
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_02084278.s	wrong-target	.text+0x7c original ABS32 data_02102110+0x0 built ABS32 data_0210210c+0x4
-jpn	src/jpn/main/func_020ae380.s	wrong-target	.text+0x8ec original ABS32 data_02102a24+0x0 built ABS32 data_02102a20+0x4
-jpn	src/jpn/main/func_020b1094.s	wrong-target	.text+0x618 original ABS32 data_02102a28+0x0 built ABS32 data_02102a20+0x8
 jpn	src/jpn/overlay001/func_ov001_021ca064.c	wrong-target	.text+0x18c original ABS32 data_ov001_021ca340+0x0 built ABS32 data_ov001_021ca340_alias+0x0
 jpn	src/jpn/overlay002/func_ov002_021d46ac.c	wrong-target	.text+0x88 original ABS32 data_ov002_022ce878+0x0 built ABS32 data_ov002_022ce870+0x8
 jpn	src/jpn/overlay002/func_ov002_021d46ac.c	wrong-target	.text+0x8c original ABS32 data_ov002_022ce87a+0x0 built ABS32 data_ov002_022ce870+0xa
 jpn	src/jpn/overlay002/func_ov002_021d46ac.c	wrong-target	.text+0x90 original ABS32 data_ov002_022ce87c+0x0 built ABS32 data_ov002_022ce870+0xc
 jpn	src/jpn/overlay002/func_ov002_021d46ac.c	wrong-target	.text+0x94 original ABS32 data_ov002_022ce87e+0x0 built ABS32 data_ov002_022ce870+0xe
 jpn	src/jpn/overlay002/func_ov002_02296a18.c	missing-reloc	.text+0x54 original ABS32 func_0202f3dc+0x0 built none
-jpn	src/jpn/overlay004/func_ov004_021d3d04.s	wrong-target	.text+0xa8 original ABS32 data_ov004_02209d28+0x0 built ABS32 data_ov004_02209d24+0x4
-jpn	src/jpn/overlay004/func_ov004_021d4d2c.s	wrong-target	.text+0x1cc original ABS32 data_ov004_02209d28+0x0 built ABS32 data_ov004_02209d24+0x4
 jpn	src/jpn/overlay006/data/data_ov006_021ce530.s	wrong-target	.data+0x28c original ABS32 data_ov006_021ce0dc+0x0 built ABS32 func_ov004_021ce0dc+0x0
 jpn	src/jpn/overlay006/data/data_ov006_021ce530.s	wrong-target	.data+0x34 original ABS32 data_ov006_021ce0dc+0x0 built ABS32 func_ov004_021ce0dc+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x10 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x12c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x130 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x134 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x14 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x14c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x150 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x154 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x16c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x170 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x174 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x18c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x190 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x194 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1ac original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1b0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1b4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1cc original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1d0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1d4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1ec original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1f0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1f4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x20c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x210 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x214 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x22c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x23c original ABS32 data_ov007_021b3218+0x0 built ABS32 func_ov006_021b3218+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x24c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x250 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x254 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x2c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x30 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x34 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x6c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x70 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x74 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x8c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x90 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x94 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xac original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xb0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xb4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xc original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xcc original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xd0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xd4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xdc original ABS32 data_ov007_021b3234+0x0 built ABS32 func_ov002_021b3234+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xec original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xf0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xf4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-jpn	src/jpn/overlay008/func_ov008_021aa86c.c	wrong-target	.text+0x154 original ABS32 data_ov008_021b2660+0x0 built ABS32 data_ov008_021b2660_alias+0x0
-jpn	src/jpn/overlay008/func_ov008_021ac1cc.c	wrong-target	.text+0xac original ABS32 data_ov008_021b2ca0+0x0 built ABS32 data_ov008_021b2ca0_alias+0x0
 usa	libs/dtcm/dtcm_data.s	missing-reloc	.data+0x94 original ABS32 data_ov004_022901f7+0x0 built none
 usa	src/usa/main/OSi_PostIrqEvent.legacy.c	missing-reloc	.text+0x94 original ABS32 data_027e0000+0x0 built none
-usa	src/usa/main/data/data_0210210c.c	missing-reloc	.data+0x4 original ABS32 func_020842f8+0x0 built none
-usa	src/usa/main/func_02006934.c	missing-reloc	.text+0x9c original ABS32 data_02104e3c+0x0 built none
-usa	src/usa/main/func_02006934.c	wrong-target	.text+0xa0 original ABS32 data_02104e3c+0x0 built ABS32 data_02104e3c_alias+0x0
-usa	src/usa/main/func_020069d8.c	wrong-target	.text+0x3c original ABS32 data_020c3da8+0x0 built ABS32 data_020c3da4+0x4
 usa	src/usa/main/func_020071a8.c	wrong-target	.text+0x50 original ABS32 data_02104e3c+0x0 built ABS32 data_02104e3c_alias+0x0
 usa	src/usa/main/func_0201a738.c	wrong-target	.text+0xa0 original ABS32 data_020b5a3c+0x0 built ABS32 data_020b59c4+0x78
-usa	src/usa/main/func_0201ccc8.s	missing-reloc	.text+0x6c original PC24 .text-0x8 built none
-usa	src/usa/main/func_0201ccc8.s	missing-reloc	.text+0xb4 original PC24 .text-0x8 built none
 usa	src/usa/main/func_0203e868.c	wrong-target	.text+0x9c original ABS32 data_020bed88+0x0 built ABS32 data_020bed78+0x10
 usa	src/usa/main/func_0203e868.c	wrong-target	.text+0xa0 original ABS32 data_020bed90+0x0 built ABS32 data_020bed78+0x18
 usa	src/usa/main/func_02045fec.s	wrong-target	.text+0x15c original ABS32 data_020ff82c+0x0 built ABS32 data_020ff828+0x4
-usa	src/usa/main/func_02048950.s	wrong-target	.text+0x30 original ABS32 data_020ff844+0x0 built ABS32 data_020ff840+0x4
 usa	src/usa/main/func_0205fda4.c	wrong-target	.text+0xa0 original ABS32 data_021010f4+0x0 built ABS32 data_021010f0+0x4
-usa	src/usa/main/func_020609c8.s	wrong-target	.text+0x8c original ABS32 data_021012fc+0x0 built ABS32 data_021012f8+0x4
-usa	src/usa/main/func_0206b050.s	wrong-target	.text+0x12c original ABS32 data_02101d1c+0x0 built ABS32 data_02101d18+0x4
 usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
 usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
 usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
-usa	src/usa/main/func_02084278.s	wrong-target	.text+0x7c original ABS32 data_02102110+0x0 built ABS32 data_0210210c+0x4
-usa	src/usa/main/func_020ae380.s	wrong-target	.text+0x8ec original ABS32 data_02102a24+0x0 built ABS32 data_02102a20+0x4
-usa	src/usa/main/func_020b1094.s	wrong-target	.text+0x618 original ABS32 data_02102a28+0x0 built ABS32 data_02102a20+0x8
 usa	src/usa/overlay001/func_ov001_021ca064.c	wrong-target	.text+0x18c original ABS32 data_ov001_021ca340+0x0 built ABS32 data_ov001_021ca340_alias+0x0
 usa	src/usa/overlay002/func_ov002_021d46ac.c	wrong-target	.text+0x88 original ABS32 data_ov002_022ce878+0x0 built ABS32 data_ov002_022ce870+0x8
 usa	src/usa/overlay002/func_ov002_021d46ac.c	wrong-target	.text+0x8c original ABS32 data_ov002_022ce87a+0x0 built ABS32 data_ov002_022ce870+0xa
 usa	src/usa/overlay002/func_ov002_021d46ac.c	wrong-target	.text+0x90 original ABS32 data_ov002_022ce87c+0x0 built ABS32 data_ov002_022ce870+0xc
 usa	src/usa/overlay002/func_ov002_021d46ac.c	wrong-target	.text+0x94 original ABS32 data_ov002_022ce87e+0x0 built ABS32 data_ov002_022ce870+0xe
 usa	src/usa/overlay002/func_ov002_02296a18.c	missing-reloc	.text+0x54 original ABS32 func_0202f3dc+0x0 built none
-usa	src/usa/overlay004/func_ov004_021d3d04.s	wrong-target	.text+0xa8 original ABS32 data_ov004_02209d28+0x0 built ABS32 data_ov004_02209d24+0x4
-usa	src/usa/overlay004/func_ov004_021d4d2c.s	wrong-target	.text+0x1cc original ABS32 data_ov004_02209d28+0x0 built ABS32 data_ov004_02209d24+0x4
 usa	src/usa/overlay006/data/data_ov006_021ce530.s	wrong-target	.data+0x28c original ABS32 data_ov006_021ce0dc+0x0 built ABS32 func_ov004_021ce0dc+0x0
 usa	src/usa/overlay006/data/data_ov006_021ce530.s	wrong-target	.data+0x34 original ABS32 data_ov006_021ce0dc+0x0 built ABS32 func_ov004_021ce0dc+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x10 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x12c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x130 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x134 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x14 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x14c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x150 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x154 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x16c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x170 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x174 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x18c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x190 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x194 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1ac original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1b0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1b4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1cc original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1d0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1d4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1ec original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1f0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x1f4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x20c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x210 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x214 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x22c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x23c original ABS32 data_ov007_021b3218+0x0 built ABS32 func_ov006_021b3218+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x24c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x250 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x254 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x2c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x30 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x34 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x6c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x70 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x74 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x8c original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x90 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0x94 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xac original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xb0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xb4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xc original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xcc original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xd0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xd4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xdc original ABS32 data_ov007_021b3234+0x0 built ABS32 func_ov002_021b3234+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xec original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xf0 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay007/data/data_ov007_021b2fc0.s	wrong-target	.data+0xf4 original ABS32 data_ov007_021b2f78+0x0 built ABS32 func_ov002_021b2f78+0x0
-usa	src/usa/overlay008/func_ov008_021aa86c.c	wrong-target	.text+0x154 original ABS32 data_ov008_021b2660+0x0 built ABS32 data_ov008_021b2660_alias+0x0
-usa	src/usa/overlay008/func_ov008_021ac1cc.c	wrong-target	.text+0xac original ABS32 data_ov008_021b2ca0+0x0 built ABS32 data_ov008_021b2ca0_alias+0x0

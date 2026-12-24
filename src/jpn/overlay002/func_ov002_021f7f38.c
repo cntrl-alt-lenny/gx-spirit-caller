@@ -12,7 +12,7 @@ struct Self8028 {
 
 extern char data_ov002_022cf0c8[];
 extern int func_ov002_021e2ca4(int b0, int idx, int a, int b);
-extern int func_ov002_021d8fd0(int b0, int idx, int c);
+extern void func_ov002_021d8fd0(int b0, int idx, int c);
 
 int func_ov002_021f7f38(struct Self8028 *self) {
     self->f8 = *(int *)(data_ov002_022cf0c8 + (self->b0 & 1) * 0x868 + self->idx5 * 0x14);

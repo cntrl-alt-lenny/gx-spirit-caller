@@ -13,7 +13,7 @@ extern int func_020453e8(int a);
 extern int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern void func_020585d4(Owner **pp, int arg, int kind);
 extern void func_0205bd58(Owner **pp, Item *item);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_0205ffd4(int *a0, int a1, int a2);
 extern int func_020602c4(char *line, char *key, char *out, int size);
 extern int func_020603cc(char **ctx, char *line, int check);

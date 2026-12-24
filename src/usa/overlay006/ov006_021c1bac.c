@@ -3,6 +3,6 @@
  *     bx  lr
  */
 
-int func_ov006_021c1bac(void) {
+int func_ov006_021c1bac(int unused0) {
     return 1;
 }

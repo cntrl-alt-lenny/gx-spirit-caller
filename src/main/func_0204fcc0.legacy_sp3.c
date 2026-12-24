@@ -6,7 +6,7 @@ extern void func_020498dc(int x);
 extern int func_0204be40(void);
 extern void func_0204bf44(int x);
 extern void func_02050054(void *a0, void *a1);
-extern int func_02062530(int *p);
+extern void func_02062530(int *p);
 /* This caller passes a handle although the current callee C ignores it. */
 extern void func_02065788(int handle);
 

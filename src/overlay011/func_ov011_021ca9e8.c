@@ -6,7 +6,7 @@ extern struct State data_ov011_021d403c;
 extern unsigned char data_ov011_021d3583[];
 extern unsigned char data_ov011_021d358b[];
 extern char *func_0202c0c0(int id);
-extern int func_ov000_021adbdc(void);
+extern void func_ov000_021adbdc(void);
 extern void func_ov000_021adc1c(void);
 extern void func_ov000_021add44(char *, int);
 extern int func_ov011_021cd1fc(int);

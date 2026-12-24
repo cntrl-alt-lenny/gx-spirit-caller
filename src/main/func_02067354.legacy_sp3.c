@@ -8,9 +8,8 @@ extern Conn *data_021015e0;
 extern Conn data_021015e4;
 extern void func_02066010(Conn *c, int mode);
 extern int func_02054e70(int unused0);
-extern void func_0205531c(int);
-/* The original supplies only r0 to this four-argument thunk. */
-extern int func_020453b4();
+extern void func_0205531c(void);
+extern int func_020453b4(int);
 void func_02067354(Conn *c) {
  if (c == 0) c = data_021015e0;
  if (c->f_bc != 0) func_02066010(c, 2);
@@ -19,7 +18,7 @@ void func_02067354(Conn *c) {
  }
  c->sock = -1;
  c->f_ac = 0;
- if (c->f_c4 != 0) func_0205531c(c->f_c4);
+ if (c->f_c4 != 0) func_0205531c();
  if (c != &data_021015e4) func_020453b4((int)c);
 }
 

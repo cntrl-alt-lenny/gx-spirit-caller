@@ -4,33 +4,29 @@
  * data_021a4828, both fed the same (data_0210249c, ptr, count,
  * &simpleUnlock_, &data_021a4824) argument set. */
 
+#include <nnsys/g3d_ge.h>
+
 extern int data_0210249c;
 extern int data_021a4824;
 extern int data_021a4828;
 
-extern int NNS_G3dGeBufferOP_N(int a, void *b, int c);
 extern void simpleUnlock_(void);
-extern void NNS_G3dGeFlushBuffer(void);
-extern int MI_SendGXCommandAsync(int a, void *b, int c, void *fn, int *flag_ptr);
-extern int MI_SendGXCommandAsyncFast(int a, void *b, int c, void *fn, int *flag_ptr);
+extern void MI_SendGXCommandAsync(int a, void *b, int c, void *fn, int *flag_ptr);
+extern void MI_SendGXCommandAsyncFast(int a, void *b, int c, void *fn, int *flag_ptr);
 
-int NNS_G3dGeSendDL(void *ptr, unsigned int count)
+void NNS_G3dGeSendDL(void *ptr, unsigned int count)
 {
-    if (count < 0x100)
-        goto simple;
-    if (data_0210249c == -1)
-        goto simple;
-    goto complex;
+    if (count < 0x100 || data_0210249c == -1) {
+        NNS_G3dGeBufferOP_N(*(int *)ptr, (char *)ptr + 4, count / 4 - 1);
+        return;
+    }
 
-simple:
-    return NNS_G3dGeBufferOP_N(*(int *)ptr, (char *)ptr + 4, count / 4 - 1);
-
-complex:
     NNS_G3dGeFlushBuffer();
     data_021a4824 = 1;
 
-    if (data_021a4828 != 0)
-        return MI_SendGXCommandAsyncFast(data_0210249c, ptr, count, (void *)simpleUnlock_, &data_021a4824);
-
-    return MI_SendGXCommandAsync(data_0210249c, ptr, count, (void *)simpleUnlock_, &data_021a4824);
+    if (data_021a4828 != 0) {
+        MI_SendGXCommandAsyncFast(data_0210249c, ptr, count, (void *)simpleUnlock_, &data_021a4824);
+    } else {
+        MI_SendGXCommandAsync(data_0210249c, ptr, count, (void *)simpleUnlock_, &data_021a4824);
+    }
 }

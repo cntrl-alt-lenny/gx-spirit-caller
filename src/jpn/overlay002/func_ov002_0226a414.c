@@ -7,7 +7,7 @@ extern unsigned int func_ov002_021afff0(unsigned int x);
 extern int func_ov002_021b0a2c(int arg0);
 extern void func_ov002_021b0a74(int id,int value);
 extern int func_ov002_021b0afc(void *self,int arg);
-extern int func_ov002_021b0b24(int self,int arg1);
+extern void func_ov002_021b0b24(int self,int arg1);
 extern int func_ov002_021b3dec(int arg0,int arg1,int arg2);
 extern int func_ov002_021bad9c(int player,int id,int except);
 extern void func_ov002_021d46ac(u16 a0,u16 a1,u16 a2,u16 a3);

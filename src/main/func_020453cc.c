@@ -1,5 +1,4 @@
 /* func_020453cc: 4-arg tail-call thunk into func_02045470.
- * Sibling of func_ov010_021b4750 cluster.
  *
  *     ldr ip, .L_020453e4
  *     mov r2, r1

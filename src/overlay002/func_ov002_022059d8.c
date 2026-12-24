@@ -13,12 +13,12 @@ struct Func022059d8Self {
     struct Func022059d8F2 f2;
 };
 
-extern int func_ov002_021ff320(struct Func022059d8Self *self);
+extern int func_ov002_021ff320(struct Func022059d8Self *self, int);
 extern int func_ov002_021bd030(unsigned int bit);
 extern int func_ov002_021ff3bc(struct Func022059d8Self *self, int arg1);
 
 int func_ov002_022059d8(struct Func022059d8Self *self, int arg1) {
-    if (func_ov002_021ff320(self) == 0)
+    if (func_ov002_021ff320(self, arg1) == 0)
         return 0;
     if (self->f2.field5 <= 4)
         return func_ov002_021bd030(self->f2.bit0) >= 0;

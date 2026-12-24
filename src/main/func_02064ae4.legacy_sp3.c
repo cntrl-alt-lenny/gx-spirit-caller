@@ -11,7 +11,6 @@ typedef struct {
     char gap2[0x10]; int size1; int size2; int tail;
 } State;
 extern int func_020453e8(int a);
-/* This caller supplies only the allocation pointer to the four-argument thunk. */
 extern int func_020453b4();
 extern void func_02054148(void *p);
 extern void *func_020541b8(int elemSize, int count, int extra);

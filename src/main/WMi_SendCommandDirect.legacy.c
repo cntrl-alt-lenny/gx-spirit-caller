@@ -7,12 +7,12 @@
 #include <nitro/os_sync.h>
 #include <nitro/pxi.h>
 
-extern char *WmGetCommandBuffer4Arm7(int key);
+extern char *WmGetCommandBuffer4Arm7(void);
 extern void func_02094688(void *dst, unsigned int src, unsigned int len);
 extern int data_021a8d30;
 
 int WMi_SendCommandDirect(int a0, int a1) {
-    char *result = WmGetCommandBuffer4Arm7(a0);
+    char *result = WmGetCommandBuffer4Arm7();
     int r;
 
     if (result == 0) {

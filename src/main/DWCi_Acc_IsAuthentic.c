@@ -1,7 +1,7 @@
-/* DWCi_Acc_IsAuthentic: thunk — `DWCi_Acc_IsValidLoginId(p + 0x10)`. */
+/* DWCi_Acc_IsAuthentic: is the login ID at 0x10 a valid one? */
 
-extern void DWCi_Acc_IsValidLoginId(void *p);
+extern int DWCi_Acc_IsValidLoginId(const void *login);
 
-void DWCi_Acc_IsAuthentic(void *p) {
-    DWCi_Acc_IsValidLoginId((char *)p + 0x10);
+int DWCi_Acc_IsAuthentic(const void *p) {
+    return DWCi_Acc_IsValidLoginId((const char *)p + 0x10);
 }

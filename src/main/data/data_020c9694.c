@@ -3,18 +3,18 @@
  * candidate in this wave. Record count (614 real + 1 sentinel) is given
  * by the already-carved data_020c9690 (src/main/data/data_020c9690.c,
  * = 0x266 = 614). Stride 0x18 confirmed from 6 independent real-code
- * sites: src/overlay007/func_ov007_021b2630.s:18-23,
- * func_ov007_021b2694.s:84-88,161-166, src/overlay006/
- * func_ov006_021c1958.s:17-26, src/overlay007/func_ov007_021b2ef0.s:
+ * sites: src/overlay007/Ov007_StartMenu.s:18-23,
+ * Ov007_ReadMenuKeys.s:84-88,161-166, src/overlay006/
+ * func_ov006_021c1958.s:17-26, src/overlay007/Ov007_FindMonster.s:
  * 12-24, src/overlay002/func_ov002_022bddf0.s:41-43, and already-matched
- * src/overlay007/func_ov007_021b299c.c:22-23. Binary-searched via the
+ * src/overlay007/Ov007_WriteMenuText.c:22-23. Binary-searched via the
  * same generic helper as data_020c7ac4 (func_020059b0).
  *
  * Per-record layout (24 bytes):
  *   +0x00 id  (i16)  sort/scan key; -1 sentinel terminates linear scans
  *                    (record 614). Consumer-proven: linear scan in
- *                    func_ov006_021c1958/func_ov007_021b2ef0, direct
- *                    index in func_ov007_021b2630/_021b2694/_021b299c,
+ *                    func_ov006_021c1958/Ov007_FindMonster, direct
+ *                    index in Ov007_StartMenu/ReadMenuKeys/WriteMenuText,
  *                    binary-search key via func_020059b0.
  *   +0x02 idx (u16)  redundant self-index 0..613; no known reader, but
  *                    the value pattern (== own position) is exact for

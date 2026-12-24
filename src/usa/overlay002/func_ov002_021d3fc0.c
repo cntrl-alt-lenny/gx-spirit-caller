@@ -9,7 +9,7 @@ extern int func_0202e2bc(int unused0);
 extern int func_ov002_021b0a2c(int arg0);
 extern void func_ov002_021b0a74(int id,int value);
 extern int func_ov002_021b0afc(void *self,int arg);
-extern int func_ov002_021b0b24(int self,int arg1);
+extern void func_ov002_021b0b24(int self,int arg1);
 extern void func_ov002_021b1e40(int,int,int,int,int);
 extern int func_ov002_0229acd0(int,int,int,int);
 extern int func_ov002_0229c6e8(int arg);

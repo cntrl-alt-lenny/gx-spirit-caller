@@ -20,7 +20,7 @@ extern Entry data_ov002_022ce4a8[];
 extern void func_ov002_021b1490(int a, int b, void *c, int n);
 extern int func_ov002_021b96f4(int a, u32 b);
 extern int func_ov002_021e2d28(int a);
-extern void *func_ov002_0229cc4c(void *dst, int size);
+extern void func_ov002_0229cc4c(void *dst, int size);
 void func_ov002_021e2d90(int mode, u32 packed, int index, u32 value) {
     int n;
     int i;

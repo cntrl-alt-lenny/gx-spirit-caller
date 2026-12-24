@@ -14,7 +14,7 @@ struct S {
 extern int func_ov002_021b9dec(int a, int b);
 extern int func_0202df24(int a, int b);
 extern int func_ov002_021c1d64(void *self, int a, int b);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021e267c(int a, int b, int c, int d);
 extern int func_ov002_0220e66c(void *self, int a);
 

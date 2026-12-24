@@ -20,7 +20,7 @@ extern int func_ov002_021bbcc8(int a, int b);
 extern int func_ov002_021bc538(int a);
 extern int func_ov002_021ca1d8(int a);
 extern void func_ov002_021d7b2c(void *a, void *b, void *c);
-extern int func_ov002_021d864c(int a, int b);
+extern void func_ov002_021d864c(int a, int b);
 extern void func_ov002_021e15b4(int a, int b, int c, int d);
 extern int func_ov002_021e26d0(int a, int b);
 extern int func_ov002_021e277c(int a);

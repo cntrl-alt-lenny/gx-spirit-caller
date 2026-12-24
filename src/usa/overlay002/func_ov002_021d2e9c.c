@@ -27,7 +27,7 @@ extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
 extern int func_ov002_0229c6e8(int arg);
 extern PackedVal *func_ov002_021afab0(int i);
 extern void func_ov002_021b1f08(int a, int b, int c, int combined);
-extern int func_ov002_021b0b24(int self, int arg1);
+extern void func_ov002_021b0b24(int self, int arg1);
 
 void func_ov002_021d2e9c(void) {
     int bit15 = (data_ov002_022ce870.f0 & 0x8000) ? 1 : 0;

@@ -7,7 +7,7 @@ typedef struct Item Item;
 struct Item { char _pad0[0x20]; Item *next; };
 typedef struct { int x0; int x4; int x8; Pair key; } Entry;
 extern int func_020453e8(int a);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_0205ffd4(int *a0, int a1, int a2);
 extern int func_020603cc(char **ctx, char *line, int check);
 extern void func_020585d4(void *a0, int a1, int a2);

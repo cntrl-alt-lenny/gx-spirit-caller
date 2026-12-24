@@ -2,6 +2,6 @@
 
 extern int OSi_DoUnlockByWord(int a, int b, int c, int d);
 
-int func_02090968(int a, int b, int c, int _unused) {
+int func_02090968(int a, int b, int c) {
     return OSi_DoUnlockByWord(a, b, c, 0x0);
 }

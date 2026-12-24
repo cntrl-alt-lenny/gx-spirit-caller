@@ -5,7 +5,7 @@ struct Node { u16 pair:16; u16 kind:4; u16 rest:12; u16 pad; u16 next; };
 extern struct Node data_ov002_022d0570[];
 extern int func_ov002_021b9dec(int player,int idx);
 extern int func_ov002_021d9054(int arg0,int arg1,int arg2);
-extern int func_ov002_021d8fd0(int flag,int arg1,int arg2);
+extern void func_ov002_021d8fd0(int flag,int arg1,int arg2);
 extern int func_ov002_021e2fc4(int arg0,int arg1,int arg2);
 void func_ov002_021d6d80(int a,int b) {
  int player=a&255;

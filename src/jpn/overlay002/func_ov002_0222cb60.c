@@ -7,7 +7,7 @@ struct S {
 };
 extern char data_ov002_022ce1a8[];
 extern int func_ov002_02211a74(struct S *self, int arg);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0222cb60(struct S *self, int arg) {
     if (*(int *)(data_ov002_022ce1a8 + 0x5a8) != 1) {
         return func_ov002_02211a74(self, arg);

@@ -3,7 +3,7 @@
 extern int func_ov002_021ba310(int player, int arg1);
 extern int func_ov002_021ca2b8(int a);
 extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 
 int func_ov002_02230ff4(struct Ov002Self *self) {
     int r4;

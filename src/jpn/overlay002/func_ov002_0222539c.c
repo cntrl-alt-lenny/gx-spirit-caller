@@ -14,7 +14,7 @@ extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);
 extern int func_ov002_021d8198();
 extern void func_ov002_021e2728(int player);
 extern int func_ov002_021e277c(int arg0);
-extern int func_ov002_021e2a2c(int arg0);
+extern void func_ov002_021e2a2c(int arg0);
 extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
 extern void func_ov002_0226af64(int arg0);
 extern void func_ov002_0226afe0(int arg0, int arg1, int arg2);

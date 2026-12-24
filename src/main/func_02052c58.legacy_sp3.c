@@ -12,22 +12,21 @@ typedef struct {
     int f24;
 } Arg0Struct02052c58;
 
-extern int func_02053488(long long a, void *buf);
-extern int DWCi_Acc_LoginIdToUserName(void *a, int b, void *buf);
+extern void func_02053488(long long a, void *buf);
+extern void DWCi_Acc_LoginIdToUserName(void *a, int b, void *buf);
 
-int func_02052c58(Arg0Struct02052c58 *arg0, void *arg1) {
+void func_02052c58(Arg0Struct02052c58 *arg0, void *arg1) {
     char local[0x24];
-    int v;
 
     if (DWCi_Acc_GetFlag_DataType(arg1) == 3) {
-        return DWC_IsBuddyFriendData(arg1);
+        DWC_IsBuddyFriendData(arg1);
+        return;
     }
     if (DWCi_Acc_GetFlag_DataType(arg1) == 2) {
-        return func_02053488(DWCi_Acc_GetFriendKey(arg1), local);
+        func_02053488(DWCi_Acc_GetFriendKey(arg1), local);
+        return;
     }
-    v = DWCi_Acc_GetFlag_DataType(arg1);
-    if (v != 1) {
-        return v;
+    if (DWCi_Acc_GetFlag_DataType(arg1) == 1) {
+        DWCi_Acc_LoginIdToUserName(arg1, arg0->f24, local + 0xd);
     }
-    return DWCi_Acc_LoginIdToUserName(arg1, arg0->f24, local + 0xd);
 }

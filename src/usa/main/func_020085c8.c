@@ -10,9 +10,8 @@ extern int data_020c3f48[];
 extern int func_0200857c(void);
 extern int func_0200852c(void);
 extern void *CARD_IsEnabled(void);
-/* These callers supply only r0; the thunk definitions expose unused registers. */
-extern int func_0209bef0();
-extern int func_0209bee0();
+extern void func_0209bef0(int lock_id);
+extern void func_0209bee0(int lock_id);
 /* The original leaves the byte count in r1, supplying only r0 explicitly. */
 extern int func_02007224();
 extern void *Task_PostLocked(int size, int align, int flags);

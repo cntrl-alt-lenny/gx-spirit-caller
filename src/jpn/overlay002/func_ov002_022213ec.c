@@ -6,7 +6,7 @@ struct Self { u16 id; u16 pad[2]; u16 lo:8; u16 count:8; };
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern int func_ov002_021c83ac(int a, int b);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_022213ec(struct Self *self) {
     int a, b;
     int x, y, z, w;

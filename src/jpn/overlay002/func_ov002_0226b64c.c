@@ -4,7 +4,7 @@ extern unsigned int func_ov002_021afff0(unsigned int x);
 extern void func_ov002_021d46ac(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
 extern void func_ov002_021d7880(void *arg0, int arg1, int arg2);
 extern void func_ov002_021d7b2c(void *a, void *b, void *c);
-extern int func_ov002_021d86b4(int arg0, int arg1, int arg2);
+extern void func_ov002_021d86b4(int arg0, int arg1, int arg2);
 extern void func_ov002_021e2a4c(int unused0);
 extern void func_ov002_021e2b6c(int unused0);
 int func_ov002_0226b64c(void *side, int flag, int count, int mode) {

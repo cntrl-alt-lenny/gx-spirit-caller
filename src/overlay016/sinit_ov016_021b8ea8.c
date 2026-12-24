@@ -1,20 +1,20 @@
-/* __sinit_ov016_021b8ea8: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv016_CodeInput when the overlay is loaded and registers its destructor.
+ * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov016_021b3a70(void *obj);
-extern void func_ov016_021b3a74(void *obj);
+extern void Ov016_ConstructCodeInput(void *obj);
+extern void Ov016_DestructCodeInput(void *obj);
 
-extern char data_ov016_021babe0[];
-extern char data_ov016_021babec[];
+extern char gOv016_CodeInputDestructor[];
+extern char gOv016_CodeInput[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov016_021b8ea8(void) {
-    func_ov016_021b3a70(data_ov016_021babec);
-    __register_global_object(data_ov016_021babec, func_ov016_021b3a74, data_ov016_021babe0);
+    Ov016_ConstructCodeInput(gOv016_CodeInput);
+    __register_global_object(gOv016_CodeInput, Ov016_DestructCodeInput, gOv016_CodeInputDestructor);
 }
 
 #pragma section INIT end

@@ -8,8 +8,8 @@
  */
 
 extern int func_0206254c(void);
-extern int func_020543b8(int a, int (*b)(void), int c);
+extern void func_020543b8(int a, int (*b)(void), int c);
 
-int func_02062530(int *p) {
-    return func_020543b8(p[3], func_0206254c, 0);
+void func_02062530(int *p) {
+    func_020543b8(p[3], func_0206254c, 0);
 }

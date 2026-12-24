@@ -9,7 +9,7 @@ extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_021af8f0(int a, int b, int c, int d);
 extern u32 *func_ov002_021aff6c(int id);
 extern int func_ov002_021ca5b8(int arg0, int arg1);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d8038(int arg0, void *arg1, int arg2);
 extern int func_ov002_0223f5dc(struct Node *self);
 extern int func_ov002_022535a4(int ctx, int card_id, int arg2);

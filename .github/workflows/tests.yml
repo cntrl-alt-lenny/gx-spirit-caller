@@ -63,6 +63,13 @@ jobs:
         # real C; tolerates only tools/fake_match_baseline.txt, never growth.
         run: python tools/check_fake_matches.py
 
+      - name: No new name through an open relocation
+        # `module:overlays(0,5)` in relocs.txt means that nobody has proved
+        # which overlay the original means, and dsd takes the first. A source
+        # that names a symbol there is a warning while it stands in
+        # tools/open_relocs_baseline.txt, and a failure otherwise.
+        run: python tools/check_open_relocs.py
+
       - name: Baselines only shrink (round 005)
         # `--write-baseline` records whatever a check finds today, so on its
         # own it launders a new finding. Compare each baseline with the pull

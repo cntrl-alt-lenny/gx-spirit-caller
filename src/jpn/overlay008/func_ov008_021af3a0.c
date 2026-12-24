@@ -3,20 +3,20 @@ typedef struct {
     unsigned int bits[2];
     unsigned int tail[3];
 } Entry;
-extern Entry data_ov008_021b2660[];
+extern Entry gOv008_Shop[];
 extern unsigned int data_ov008_021b2688[][13];
-extern int func_ov008_021aecd8(int thr);
-extern int func_ov008_021aed30(int thr);
+extern int Ov008_GetBoughtPack(int thr);
+extern int Ov008_GetBoughtCopy(int thr);
 
-int func_ov008_021af3a0(int arg) {
-    int row = func_ov008_021aecd8(arg);
-    int nth = func_ov008_021aed30(arg);
+int Ov008_TakeCopyRarity(int arg) {
+    int row = Ov008_GetBoughtPack(arg);
+    int nth = Ov008_GetBoughtCopy(arg);
     int i;
     int count = 0;
     unsigned int result;
     unsigned int value;
     for (i = 0; i < 64; i++) {
-        if (data_ov008_021b2660[row].bits[i / 32] & (1 << (i % 32))) {
+        if (gOv008_Shop[row].bits[i / 32] & (1 << (i % 32))) {
             if (count == nth) break;
             count++;
         }

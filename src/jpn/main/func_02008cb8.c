@@ -20,14 +20,14 @@
  *     pop   {r4, pc}
  */
 
-extern int func_020191dc(void);
+extern int func_020191dc(int);
 extern int func_02011b04(void);
 extern int func_02008d00(int a, int b);
 extern void func_02008c68(int a, int b, int c);
 
-int func_02008cb8(void) {
+int func_02008cb8(int arg0) {
     int r;
-    func_020191dc();
+    func_020191dc(arg0);
     r = func_02011b04() - 1;
     if (r < 0) return 0;
     if (func_02008d00(1, r) != 0) return 0;

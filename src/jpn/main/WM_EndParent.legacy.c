@@ -1,4 +1,4 @@
-/* WM_EndParent: StyleA dd30-family -> db88(1,7) guard; de5c(9,a0); dd30(9,0). */
+/* WM_EndParent: StyleA WMi_SendCommand-family -> WMi_CheckStateEx(1,7) guard; WMi_SetCallbackTable(9,a0); WMi_SendCommand(9,0). */
 #include <nitro/wm.h>
 
 typedef struct Callback Callback;

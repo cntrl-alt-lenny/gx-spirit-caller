@@ -12,9 +12,9 @@ extern int func_ov002_021c988c(int player, int kind, int extra);
 /* The original supplies only two arguments to this four-argument thunk. */
 extern int func_ov002_021d8288();
 extern void func_ov002_021d87dc(int arg0);
-extern int func_ov002_021df708(int arg0, int arg1);
+extern void func_ov002_021df708(int arg0, int arg1);
 /* The original supplies only three arguments to this four-argument thunk. */
-extern int func_ov002_021e13f4();
+extern void func_ov002_021e13f4();
 extern void func_ov002_021e2818(int player);
 extern int func_ov002_021e286c(int arg0);
 extern void func_ov002_021e2b3c(int unused0);

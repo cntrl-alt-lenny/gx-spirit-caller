@@ -11,7 +11,6 @@ typedef struct {
 extern int func_02054b98(int a);
 extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
 extern void func_020a6c60(int a, int b, int c, int d);
-/* This caller supplies only r0 to the four-parameter conversion thunk. */
 extern int atol();
 extern char data_02101478[];
 extern char data_02101498[];

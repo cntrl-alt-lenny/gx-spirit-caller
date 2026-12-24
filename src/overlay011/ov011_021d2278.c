@@ -11,7 +11,7 @@
  * (probably a pointer to a subfield); when set, returns NULL.
  */
 
-int func_ov011_021d2278(void *p) {
+int func_ov011_021d2278(void *p, int unused1) {
     /* The `(x << 23) >> 31` idiom is what reproduces the baserom's
      * `mov r1, r1, lsl #0x17; movs r1, r1, lsr #0x1f` shift-shift-
      * flags sequence. Using bitwise-AND (`flags & (1u << 8)`) lets

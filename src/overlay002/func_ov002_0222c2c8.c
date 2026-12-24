@@ -7,7 +7,7 @@ extern struct State data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 extern int func_ov002_021ae680(int arg0, int arg1);
 extern int func_ov002_021e104c(int a, int b, int unused, int d);
-extern int func_ov002_021e13f4(int a, int b, int c, int unused);
+extern void func_ov002_021e13f4(int a, int b, int c, int unused);
 extern void func_ov002_0226b0b0(int arg0, int arg1, int arg2);
 extern void func_ov002_0226b258(int player, int slot);
 int func_ov002_0222c2c8(struct Arg *self) {

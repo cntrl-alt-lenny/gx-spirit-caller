@@ -3,7 +3,7 @@ extern int func_020097a4(int n);
 extern int PlayerTitle_Unlock(int n);
 extern int Duelist_GetRecord(int a0, int a1);
 
-int func_0201c498(void) {
+int func_0201c498(int unused0) {
     unsigned char buf[13];
     int r;
 

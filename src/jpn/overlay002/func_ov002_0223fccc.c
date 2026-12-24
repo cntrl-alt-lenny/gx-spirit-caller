@@ -9,7 +9,7 @@ extern int func_ov002_022576f4(void *self);
 extern void func_ov002_021ae320(int a,int b);
 extern void func_ov002_0223dbd0(struct Self *self,int side,int slot);
 extern void func_ov002_02259274(int arg0,int arg1,int arg2);
-extern int func_ov002_022592c0(int a,int b,int c);
+extern void func_ov002_022592c0(int a,int b,int c);
 extern int func_ov002_0225930c(void);
 extern void func_ov002_0229cc78(void *self,unsigned int arg1);
 extern void func_ov002_0229ce00(char *dst,const char *fmt,int val);

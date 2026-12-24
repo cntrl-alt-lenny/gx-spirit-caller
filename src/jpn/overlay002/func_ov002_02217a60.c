@@ -13,7 +13,7 @@ extern int func_ov002_021b9a84(int unused0);
 /* Original supplies only two of the thunk definition parameters. */
 extern int func_ov002_021d8198();
 /* Original omits the unused fourth thunk parameter. */
-extern int func_ov002_021e1304();
+extern void func_ov002_021e1304();
 extern void func_ov002_021e1b08(int arg0);
 extern int func_ov002_021e277c(int arg0);
 /* This caller forwards r1 as well as self; the C callee uses only self. */

@@ -1,4 +1,4 @@
-/* WM_EndScan: StyleA dd30-family -> db88(1,5) guard; de5c(11,a0); dd30(11,0). */
+/* WM_EndScan: StyleA WMi_SendCommand-family -> WMi_CheckStateEx(1,5) guard; WMi_SetCallbackTable(11,a0); WMi_SendCommand(11,0). */
 #include <nitro/wm.h>
 
 extern void WMi_SetCallbackTable(int code, int x);

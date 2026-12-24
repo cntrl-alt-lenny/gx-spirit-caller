@@ -22,7 +22,7 @@ struct Key { unsigned char id; char pad1[11]; };
 
 extern Match *func_020498f0(void);
 extern void func_0204f040(char *buf, int pid, int players, int type);
-extern int func_02068cd8(char *p);
+extern void func_02068cd8(char *p);
 extern int func_02068df0(char *self, int async, int value, unsigned char *items, int count,
                          const char *text, int arg);
 extern int OS_SNPrintf(signed char *buffer, int bufsz, const signed char *format, ...);

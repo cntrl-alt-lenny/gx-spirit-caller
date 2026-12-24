@@ -39,17 +39,17 @@ typedef struct {
 } state_0200aae4_t;
 
 extern state_0200aae4_t data_02104bac;
-extern int func_02008548(state_0200aae4_t *p);
-extern void func_0200aa60(int mask);
+extern int func_02008548(void);
+extern void func_0200aa60(void);
 
 int func_0200aae4(void) {
     if (data_02104bac.flags & 0x8) {
-        func_02008548(&data_02104bac);
+        func_02008548();
         return 1;
     }
     if (data_02104bac.flags & 0x2f07) {
         return 1;
     }
-    func_0200aa60(0x2f07);
+    func_0200aa60();
     return 0;
 }

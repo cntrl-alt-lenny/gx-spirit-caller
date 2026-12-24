@@ -1,6 +1,6 @@
-/* game/pda_screen.h: what the two screens in the style of the player's PDA share: overlay 19, the
- * list of duelists, and overlay 17, the closet. Both run together with overlay 5, whose scroll bar
- * they use.
+/* game/pda_screen.h: what the screens in the style of the player's PDA share: overlay 19, the list
+ * of duelists, overlay 17, the closet, and overlay 16, the friend menu. All run together with
+ * overlay 5, whose scroll bar they use.
  *
  * The main engine has the upper screen, the sub engine the lower one, which is touched. The sprites
  * are in /MyRoom/PDA/PDA_Obj. */
@@ -13,7 +13,7 @@
 /* Texts of the game. */
 enum { TEXT_OK = 0x1f, TEXT_LEVEL = 0x6ca };    /* the second one is "Lv.%d" */
 
-/* The sprites of the two screens: numbers of animations in PDA_Obj.LZnanr. */
+/* The sprites of the screens: numbers of animations in PDA_Obj.LZnanr. */
 enum {
     PDA_SELECTION,                  /* a blue bar behind the chosen row */
     PDA_ARROW_UP = 2,
@@ -35,6 +35,7 @@ enum {
     PDA_TITLE,
     PDA_OK,
     PDA_OK_JAPANESE,
+    PDA_ERASE,                      /* one for each language */
     PDA_NO_SPIRIT = 27,             /* PDA_SPIRIT crossed out */
     PDA_ASLEEP,                     /* a sleeping face */
     PDA_SPRITES
@@ -63,7 +64,7 @@ typedef struct {
 } Button;                           /* 10 bytes */
 
 /* A window that comes down over the lower screen: the text is on BG0, the frame on BG1. */
-enum { DIALOG_NO_BUTTON, DIALOG_OK };
+enum { DIALOG_NO_BUTTON, DIALOG_OK, DIALOG_YES_NO };
 enum { DIALOG_COMING, DIALOG_OPEN, DIALOG_GOING };
 #define DIALOG_SECOND_LOOK 0x10     /* a flag beside the buttons: the other pair of pictures */
 #define DIALOG_STEPS 8
@@ -71,12 +72,18 @@ enum { DIALOG_COMING, DIALOG_OPEN, DIALOG_GOING };
 /* The place of the OK button. */
 #define IS_ON_OK(x, y, buttonY) \
     ((x) >= 104 && (y) >= (buttonY) && (x) < 152 && (y) < (buttonY) + 18)
+/* And those of YES and NO. */
+#define IS_ON_YES(x, y, buttonY) \
+    ((x) >= 48 && (y) >= (buttonY) && (x) < 96 && (y) < (buttonY) + 18)
+#define IS_ON_NO(x, y, buttonY) \
+    ((x) >= 160 && (y) >= (buttonY) && (x) < 208 && (y) < (buttonY) + 18)
+enum { CHOICE_YES, CHOICE_NO };
 typedef struct {
     int buttons;
     int state;
     int visible;
     int touched;                    /* the button is under the touched point */
-    int unk10;
+    int choice;                     /* CHOICE_YES or CHOICE_NO, with DIALOG_YES_NO */
     int height;
     int buttonY;
     int step;

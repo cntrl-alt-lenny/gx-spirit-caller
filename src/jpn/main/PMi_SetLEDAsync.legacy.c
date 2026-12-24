@@ -1,6 +1,6 @@
-extern int PM_SendUtilityCommandAsync(int x);
+extern int PM_SendUtilityCommandAsync(int x, int, int);
 
-int PMi_SetLEDAsync(int mode) {
+int PMi_SetLEDAsync(int mode, int arg1, int arg2) {
     int val;
     switch (mode) {
     case 1:
@@ -19,5 +19,5 @@ int PMi_SetLEDAsync(int mode) {
     if (val == 0) {
         return 0xffff;
     }
-    return PM_SendUtilityCommandAsync(val);
+    return PM_SendUtilityCommandAsync(val, arg1, arg2);
 }

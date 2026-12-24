@@ -1,7 +1,7 @@
-extern int func_0202f9e8(void);
+extern int func_0202f9e8(int);
 
 int func_ov002_0227b8bc(int id) {
-    if (func_0202f9e8() != 0) {
+    if (func_0202f9e8(id) != 0) {
         return 1;
     }
     switch (id) {

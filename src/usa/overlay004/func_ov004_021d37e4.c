@@ -40,13 +40,13 @@ int func_ov004_021d37e4(int index, int *out) {
         State *s = data_ov004_0229133c;
         if (s->slots[index].active) {
             Slot *slot = &s->slots[index];
-            data->recordsChanged = data->records[rec].value == 0;
-            data->records[rec].id = slot->id;
-            data->records[rec].value = slot->value;
+            data->recordsChanged = data->records[rec].looks == 0;
+            data->records[rec].nameLanguage = slot->id;
+            data->records[rec].looks = slot->value;
             strcpy(data->records[rec].name, slot->name);
         }
-        *((unsigned char *)out + 8) = data->records[rec].id;
-        out[1] = data->records[rec].value;
+        *((unsigned char *)out + 8) = data->records[rec].nameLanguage;
+        out[1] = data->records[rec].looks;
         strcpy((char *)out + 9, data->records[rec].name);
     }
     return 1;

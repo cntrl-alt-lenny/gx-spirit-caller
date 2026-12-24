@@ -1,6 +1,6 @@
 extern void NNSi_G2dSrtcInitControl(int *p, int x);
 extern void NNS_G2dInitAnimCtrl(int *self);
-extern int NNS_G2dSetCellAnimationSequence(int *a, void *b);
+extern void NNS_G2dSetCellAnimationSequence(int *a, void *b);
 
 void NNS_G2dInitCellAnimation(int *a, void *b, int c)
 {

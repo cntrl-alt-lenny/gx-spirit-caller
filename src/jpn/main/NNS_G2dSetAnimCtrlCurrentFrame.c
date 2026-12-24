@@ -11,15 +11,15 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int SetAnimCtrlCurrentFrameImpl_(void *p);
+extern int SetAnimCtrlCurrentFrameImpl_(void *p, int);
 
 typedef struct {
     char  _pad[0xc];
     int   f_c;
 } state_0207e910_t;
 
-int NNS_G2dSetAnimCtrlCurrentFrame(state_0207e910_t *p, int unused1) {
-    int r = SetAnimCtrlCurrentFrameImpl_(p);
+int NNS_G2dSetAnimCtrlCurrentFrame(state_0207e910_t *p, int arg1) {
+    int r = SetAnimCtrlCurrentFrameImpl_(p, arg1);
     if (r != 0) {
         p->f_c = 0;
     }

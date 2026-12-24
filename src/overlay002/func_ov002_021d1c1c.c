@@ -7,8 +7,7 @@ extern int func_0202b100(int a0);
 extern void func_ov002_021ae400(int a, int b);
 extern int func_ov002_021ae484(int x);
 extern int func_ov002_021ae4a0(int x, int y);
-/* Original caller supplies no arguments to this status thunk. */
-extern int func_ov002_021ae7a8();
+extern int func_ov002_021ae7a8(void);
 extern void func_ov002_0229cd88(void *self, unsigned int arg1);
 extern void func_ov002_0229cdb8(void *self, unsigned int arg1);
 extern void func_ov002_0229ce5c(char *dst, const char *fmt, const char *str);

@@ -10,7 +10,7 @@
  * src/main/OS_DisableIrq.c.
  */
 
-asm void OS_DisableInterrupts_IrqAndFiq(void) {
+asm int OS_DisableInterrupts_IrqAndFiq(void) {
     nofralloc
     mrs     r0, cpsr
     orr     r1, r0, #0xc0

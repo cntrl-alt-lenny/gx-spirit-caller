@@ -13,8 +13,7 @@ extern void func_ov002_021aba60(int, int);
 /* The matched callee is declared void, but this original caller consumes r0. */
 extern int func_ov002_021b30ac(int arg0, int arg1, int arg2);
 extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
-/* The original passes only r0 and r1 to this four-parameter thunk. */
-extern int func_ov002_021b9eb8();
+extern int func_ov002_021b9eb8(int, int);
 extern int func_ov002_021b9ecc(int player, int idx);
 extern int func_ov002_021bae7c(int player, int id, int except);
 extern int func_ov002_021bb068(int id);

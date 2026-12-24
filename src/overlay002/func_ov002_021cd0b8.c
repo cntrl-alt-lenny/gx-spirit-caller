@@ -12,7 +12,7 @@ extern void func_ov002_021c9b80(int,int,int,int);
 extern void func_ov002_021c9b2c(int,int,int);
 extern void func_ov002_021b2be8(int,int);
 extern unsigned int func_0202b878(int);
-extern int func_ov002_021b0c04(int self,int arg1);
+extern void func_ov002_021b0c04(int self,int arg1);
 
 void func_ov002_021cd0b8(void) {
  int i;

@@ -2,7 +2,7 @@
  * fc=func_020552bc(a0->field_58)}, post it to a0->field_60's queue via
  * func_02054008, and confirm the queue's count grew by exactly 1. */
 
-extern int func_020552bc(int a0);
+extern int func_020552bc(void);
 extern int func_020540cc(void *queue);
 extern void func_02054008(void *queue, void *evt);
 
@@ -29,7 +29,7 @@ int func_02062f4c(Obj_02062fc0_t *a0, short a1, int a2) {
     evt.f0 = f58;
     evt.f4 = a2;
     evt.f8 = a1;
-    evt.fc = func_020552bc(f58);
+    evt.fc = func_020552bc();
 
     before = func_020540cc(a0->field_60);
     func_02054008(a0->field_60, &evt);

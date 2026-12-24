@@ -1,4 +1,4 @@
-/* WM_PowerOff: StyleA dd30-family -> db88(1,2) guard; de5c(6,a0); dd30(6,0). */
+/* WM_PowerOff: StyleA WMi_SendCommand-family -> WMi_CheckStateEx(1,2) guard; WMi_SetCallbackTable(6,a0); WMi_SendCommand(6,0). */
 #include <nitro/wm.h>
 
 extern void WMi_SetCallbackTable(int code, int x);

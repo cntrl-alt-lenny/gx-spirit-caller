@@ -5,7 +5,7 @@ typedef struct {
 } StrBuf;
 
 extern void *func_0204537c(void *p, int size);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern char data_020fffd8[];
 extern char data_020ffff0[];

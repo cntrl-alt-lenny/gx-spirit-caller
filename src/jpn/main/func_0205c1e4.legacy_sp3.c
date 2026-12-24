@@ -7,8 +7,7 @@ extern int func_020aace8(const char *s);
 extern int func_02057cb8(int a, int b, int c);
 extern int func_02054b28(int *out);
 extern int func_02057ce8(int a, int b, int c, int len);
-/* This caller passes three arguments, fewer than the four-argument C definition. */
-extern int func_02057dec();
+extern int func_02057dec(void *, void *, int);
 typedef struct { char pad[0x10]; int timer; } Node;
 int func_0205c1e4(void *ctx, Node *node, const char *s, int len) {
     char buf[32];

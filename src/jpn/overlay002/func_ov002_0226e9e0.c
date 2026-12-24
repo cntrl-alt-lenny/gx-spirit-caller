@@ -2,7 +2,7 @@
  * -> 1). Else scan i in [0,4]: pick func_ov002_021bc64c or _bc7e8 by
  * arg1's sign (both called as (player,player,i)); if nonzero, confirm via
  * func_ov002_021bc1a8(player,i). */
-extern int func_ov002_021bc5e4(int player, int arg1);
+extern int func_ov002_021bc5e4(int player);
 extern int func_ov002_021bc7e8(int player, int player2, int i);
 extern int func_ov002_021bc64c(int player, int player2, int i);
 extern int func_ov002_021bc1a8(int player, int i);
@@ -10,7 +10,7 @@ extern int func_ov002_021bc1a8(int player, int i);
 int func_ov002_0226e9e0(int player, int arg1) {
     int i;
 
-    if (func_ov002_021bc5e4(player, arg1) >= 0)
+    if (func_ov002_021bc5e4(player) >= 0)
         return 1;
 
     for (i = 0; i <= 4; i++) {

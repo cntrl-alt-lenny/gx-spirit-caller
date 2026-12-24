@@ -12,8 +12,7 @@ typedef struct { int a, b; char text[0x100]; } SmallMsg;
 typedef struct Owner Owner;
 typedef struct Src Src;
 extern int func_020453e8(int a);
-/* This caller supplies only r0, unlike the four-argument thunk definition. */
-extern int func_020453b4();
+extern int func_020453b4(int);
 /* The original caller consumes r0; the existing void definition loses that return. */
 extern int func_02054b9c(int *out);
 extern int func_020552dc(void *self);
@@ -21,7 +20,7 @@ extern int func_02056b38(registry_t **pp, int key, int a2, char *a3);
 extern int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern void func_020585d4(Owner **pp, int arg, int kind);
 extern int func_0205d6f8(char **pp, int key);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_0205ffd4(int *a0, int a1, int a2);
 extern int func_020602c4(char *src, char *key, char *dst, int n);
 extern void func_020604b0(char *dst, char *src, int n);

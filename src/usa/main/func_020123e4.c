@@ -4,9 +4,9 @@
  * 2-word copy. */
 
 typedef struct { int w[66]; } Rec108;   /* 66*4 = 0x108 */
-extern void func_02012180(Rec108 *p);
+extern int func_02012180(Rec108 *p);
 
-void func_020123e4(Rec108 *src) {
+int func_020123e4(Rec108 *src) {
     Rec108 t = *src;
-    func_02012180(&t);
+    return func_02012180(&t);
 }

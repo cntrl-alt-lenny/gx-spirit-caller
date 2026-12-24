@@ -1,13 +1,13 @@
+#include <nitro/g2.h>
 #include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern int data_021023bc;
-extern u8 *G2S_GetBG3ScrPtr(void *a);
 
 void func_0208f908(void *a, int b, u32 c) {
-    u8 *p = G2S_GetBG3ScrPtr(a);
+    u8 *p = (u8 *)G2S_GetBG3ScrPtr();
     int handle = data_021023bc;
     if (handle != -1 && c > 0x1c) {
         MI_DmaCopy16(handle, a, p + b, c);

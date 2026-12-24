@@ -22,7 +22,7 @@ extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021e277c(int arg0);
 extern void func_ov002_021d46ac(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
 extern void func_ov002_021e2728(int player);
-extern int func_ov002_021e2a2c(int arg0);
+extern void func_ov002_021e2a2c(int arg0);
 int func_ov002_02214a54(struct Self *self) {
  if (self->blocked) return 0;
  switch (data_ov002_022ce1a8.mode) {

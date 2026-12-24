@@ -27,7 +27,7 @@ extern void func_ov002_021d479c(u16,u16,u16,u16);
 extern void func_ov002_021d7b44(int,Ov002CardWord *,int);
 /* The wrapper's own definition types all three as void *; r0 and r2 carry the integer side and flags. */
 extern void func_ov002_021d7c1c(int,void *,int);
-extern int func_ov002_021d8184(int,void *,int);
+extern void func_ov002_021d8184(int,void *,int);
 extern u32 func_ov002_021de134(struct Arg *,u32,int,int);
 extern int func_ov002_021de8fc(int,int,int);
 extern int func_ov002_0223b468(int);
@@ -42,7 +42,7 @@ extern int func_ov002_0223bdb8(struct Ov002Self *,int);
 extern void func_ov002_02254a2c(int);
 extern void func_ov002_022592ec(int);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_0227adb8(int,void *,int,int);
+extern void func_ov002_0227adb8(int,void *,int,int);
 extern int func_ov002_0229ade0(int,int,int,int);
 extern void func_ov002_0229cf10(char *,const char *,int);
 

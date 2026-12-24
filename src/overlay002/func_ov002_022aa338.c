@@ -9,7 +9,7 @@ extern int data_ov002_022cd73c[];
 extern char data_ov002_022d0f2c[];
 extern char data_ov002_022d0f98[];
 extern int func_ov002_021ca6f8(int idx);
-void func_ov002_022aa338(void) {
+void func_ov002_022aa338(int unused0) {
     int digits[4];
     Sprite s;
     int xbase, ybase;

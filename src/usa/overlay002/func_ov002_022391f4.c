@@ -21,7 +21,7 @@ extern int func_ov002_021bc5e4(int arg0);
 extern int func_ov002_021b9a84(int unused0);
 extern void func_ov002_0227ab74(int a, Ov002CardWord *b, int c, int d, u32 e);
 extern int func_ov002_021c8390(int a, int b);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_022391f4(struct Self *self, void *arg) {
  int packed = func_ov002_0223dda4((struct node *)self, 0);
  int player = packed & 0xff;

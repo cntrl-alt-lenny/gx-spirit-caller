@@ -7,7 +7,7 @@ extern struct State data_ov002_022ce1a8;
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021dea94(int arg0, int arg1);
 extern int func_ov002_022574e0(int a0, int a1, int a2);
-extern int func_ov002_022592c0(int a, int b, int c);
+extern void func_ov002_022592c0(int a, int b, int c);
 extern int func_ov002_0225930c(void);
 int func_ov002_021f9ba4(struct Obj *self) {
     switch (data_ov002_022ce1a8.step) {

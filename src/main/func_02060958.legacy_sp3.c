@@ -8,7 +8,7 @@ extern char *strstr(char *haystack, char *needle);
 extern char data_021013b4[], data_021013b8[], data_021013bc[];
 extern char data_021013c0[], data_021013c8[], data_021013d0[], data_021013d8[];
 
-void func_02060958(char *s) {
+void func_02060958(char *s, int unused1) {
     int index, n, d, c, b, a;
     char *p;
     a = atol(func_02060c9c(s, data_021013c0));

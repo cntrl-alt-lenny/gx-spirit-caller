@@ -1,8 +1,6 @@
-/* func_ov007_021b2a6c: constant-one predicate.
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov007_core.h"
 
-int func_ov007_021b2a6c(void) {
+/* Nothing to do: the script player draws. */
+int Ov007_DrawView(EffectView *view) {
     return 1;
 }

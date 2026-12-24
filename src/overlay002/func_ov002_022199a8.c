@@ -8,9 +8,9 @@ typedef struct {
 
 extern unsigned int func_ov002_021b00d0(unsigned int x);
 extern void func_ov002_021d479c(u16 a0,u16 a1,u16 a2,u16 a3);
-extern int func_ov002_021d87a4(int arg0,int arg1,int arg2);
-extern int func_ov002_021df708(int arg0,int arg1);
-extern int func_ov002_021e278c(int arg0,int arg1);
+extern void func_ov002_021d87a4(int arg0,int arg1,int arg2);
+extern void func_ov002_021df708(int arg0,int arg1);
+extern void func_ov002_021e278c(int arg0,int arg1);
 int func_ov002_022199a8(Obj *self) {
  int idx;
  int id;

@@ -7,7 +7,7 @@ extern State data_ov002_022ce950;
 extern int data_ov002_022cf168;
 
 extern int data_ov002_022cd73c[];
-extern int func_ov002_021b0c04(int self,int arg1);
+extern void func_ov002_021b0c04(int self,int arg1);
 extern void func_ov002_021b1f20(int,int,int,int,int);
 extern int func_ov002_021b3e28(int,int,int);
 extern int func_ov002_021b3ecc(int,int,int);

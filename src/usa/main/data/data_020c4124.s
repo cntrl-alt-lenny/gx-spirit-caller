@@ -17,7 +17,7 @@
         .extern func_020125e8
         .extern data_020c3f04
         .extern func_ov006_021b2180
-        .extern func_ov007_021b2180
+        .extern Ov007_RunEffectViewerScene
         .extern data_020c3f70
         .extern func_ov006_021b2d58
         .extern data_020c3f88
@@ -37,21 +37,21 @@
         .extern data_020c40b8
         .extern func_ov011_021d0a38
         .extern data_020c3ef0
-        .extern func_ov012_021cbf3c
+        .extern Ov012_RunRoomScene
         .extern data_020c3f1c
         .extern Ov013_RunAcademyScene
         .extern data_020c3f64
         .extern func_ov011_021d0a88
         .extern data_020c3fa0
-        .extern func_ov008_021aaec4
+        .extern Ov008_RunPackShopScene
         .extern data_020c3fac
-        .extern func_ov010_021b3f14
+        .extern Ov010_RunTutorialScene
         .extern data_020c4058
-        .extern func_ov010_021b3f28
+        .extern Ov010_RunPuzzleScene
         .extern data_020c3fb8
-        .extern func_ov015_021b58fc
+        .extern Ov015_RunMailScene
         .extern data_020c3ed0
-        .extern func_ov015_021b594c
+        .extern Ov015_RunSendMailScene
         .extern data_020c3f40
         .extern Ov009_RunPasswordScene
         .extern data_020c3f4c
@@ -69,7 +69,7 @@
         .extern data_020c3f10
         .extern Ov020_RunQuizCheckScene
         .extern data_020c4110
-        .extern func_ov016_021b2724
+        .extern Ov016_RunFriendMenuScene
         .extern data_020c4028
         .extern Ov017_RunClosetScene
         .extern data_020c4038
@@ -142,7 +142,7 @@ data_020c4124:
         .word func_ov011_021d0a38
         .byte 0x0b, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c3ef0
-        .word func_ov012_021cbf3c
+        .word Ov012_RunRoomScene
         .byte 0x0c, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c3f1c
         .word Ov013_RunAcademyScene
@@ -151,19 +151,19 @@ data_020c4124:
         .word func_ov011_021d0a88
         .byte 0x0b, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c3fa0
-        .word func_ov008_021aaec4
+        .word Ov008_RunPackShopScene
         .byte 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c3fac
-        .word func_ov010_021b3f14
+        .word Ov010_RunTutorialScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00
         .word data_020c4058
-        .word func_ov010_021b3f28
+        .word Ov010_RunPuzzleScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00
         .word data_020c3fb8
-        .word func_ov015_021b58fc
+        .word Ov015_RunMailScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00
         .word data_020c3ed0
-        .word func_ov015_021b594c
+        .word Ov015_RunSendMailScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00
         .word data_020c3f40
         .word Ov009_RunPasswordScene
@@ -190,13 +190,13 @@ data_020c4124:
         .word Ov020_RunQuizCheckScene
         .byte 0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
         .word data_020c4110
-        .word func_ov016_021b2724
+        .word Ov016_RunFriendMenuScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00
         .word data_020c4028
         .word Ov017_RunClosetScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00
         .word data_020c4038
-        .word func_ov007_021b2180
+        .word Ov007_RunEffectViewerScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00
         .word data_020c40d8
         .word func_ov004_021d6de4

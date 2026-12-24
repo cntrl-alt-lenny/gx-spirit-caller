@@ -18,9 +18,9 @@ extern int func_ov002_022106c4(int a,int b,int c);
 extern int func_ov002_022535a4(int ctx,int card_id,int arg2);
 extern int func_ov002_022576f4(void *self);
 extern void func_ov002_02259204(int arg0);
-extern int func_ov002_022592c0(int a,int b,int c);
+extern void func_ov002_022592c0(int a,int b,int c);
 extern int func_ov002_0225930c(void);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 extern void func_ov002_022903f0(int a,int b,int (*c)(int,int,int));
 int func_ov002_022291a0(struct Self *self) {
     unsigned int i;

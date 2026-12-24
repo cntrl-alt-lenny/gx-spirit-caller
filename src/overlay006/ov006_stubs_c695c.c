@@ -7,7 +7,7 @@
  * canonical until a caller-context name surfaces.
  */
 
-void func_ov006_021c695c(void) {
+void func_ov006_021c695c(int unused0) {
 }
 
 void func_ov006_021c6960(void) {

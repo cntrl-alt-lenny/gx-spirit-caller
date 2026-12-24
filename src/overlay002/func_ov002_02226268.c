@@ -6,11 +6,11 @@ struct node; struct Node;
 extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd73c[];
-extern int func_ov002_021b0c04(int,int);
+extern void func_ov002_021b0c04(int,int);
 extern int func_ov002_021bc6c4(int);
 extern int func_ov002_021bd030(int);
 extern int func_ov002_021ca2b8(int a);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d5d58(int,int,int,int);
 extern int func_ov002_021de480(int,int,int,int);
 extern int func_ov002_021ded54(int,int,int,int,int);

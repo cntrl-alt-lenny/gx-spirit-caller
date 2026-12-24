@@ -20,7 +20,7 @@ extern char data_ov002_022d0d8c[];
 
 extern int func_ov002_02257a60(struct S *self, int arg1);
 extern void func_ov002_0226aec4(int arg0, int arg1);
-extern int func_ov002_021e269c(int arg0, int arg1);
+extern void func_ov002_021e269c(int arg0, int arg1);
 extern int func_ov002_021c37e4(int flag, int field);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021df728(void *self, int flag, int val);

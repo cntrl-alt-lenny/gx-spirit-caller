@@ -66,7 +66,7 @@ extern int func_020054a4(char *string, int size);
 extern void func_020057dc(void *);
 extern void func_0200592c(void);
 extern void func_02005bfc(int);
-extern int func_02005c60(int);
+extern void func_02005c60(int);
 extern void func_02005ca0(int which);
 extern Node *func_02005dac(int which, int slot_i);
 extern void func_02005e20(int which);

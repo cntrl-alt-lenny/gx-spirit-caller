@@ -1,4 +1,4 @@
-typedef void (*Fn)(int, int, int);
+typedef int (*Fn)(int, int, int);
 
 typedef struct {
     Fn fn0;
@@ -11,6 +11,6 @@ typedef struct {
 
 extern Outer_02102958 data_02102878;
 
-void mbtowc(int a0, int a1, int a2) {
-    data_02102878.inner->fn0(a0, a1, a2);
+int mbtowc(int a0, int a1, int a2) {
+    return data_02102878.inner->fn0(a0, a1, a2);
 }

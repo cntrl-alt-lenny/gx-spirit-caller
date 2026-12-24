@@ -1,12 +1,12 @@
 #include <nitro/os_sync.h>
 
-extern void *find_socket(int a, int b, int c);
-extern void  tck_send_ack(void *p, int b);
-extern void  tck_send_finack(void *p, int b);
+extern void *find_socket(int a, int b);
+extern void tck_send_ack(void *p, int b);
+extern void tck_send_finack(void *p, int b);
 extern void  tcp_send_rst(int a, int b, int c, int d);
 
 void dt_fin(int arg0, int arg1, int arg2) {
-    char *ptr = (char *)find_socket(arg0, arg1, arg2);
+    char *ptr = (char *)find_socket(arg0, arg1);
 
     if (ptr == 0) {
         return;

@@ -10,7 +10,7 @@
 
 extern void func_ov002_0220e560(void *x);
 
-int func_ov002_02214630(void *x) {
+int func_ov002_02214630(void *x, int unused1) {
     func_ov002_0220e560(x);
     return 0;
 }

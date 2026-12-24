@@ -18,7 +18,7 @@ extern Entry *data_0219b21c;
 extern owner_0207d430_t *data_0219b250;
 extern char data_0219c3b4[];
 extern unsigned short *data_0219b23c;
-extern int func_02038c34(int a, int b, int unused2);
+extern int func_02038c34(int heap, int size, int alignment);
 extern int func_02038e08(int, int, void *, int, int, int);
 extern void func_02038f60(thing_t *t);
 extern int func_02039940(int *a, Ref *b);

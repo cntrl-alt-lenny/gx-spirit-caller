@@ -48,7 +48,7 @@ extern int func_02058528(int *ctx, Callback callback, int message, void *op, int
 extern int func_0205ce40(void *ctx, Peer *peer);
 extern int func_0205fd94(int *ctx, void *peer, int type, char *headers, char *text,
                          int length);
-extern int func_0205ffc0(void *ctx, char *error);
+extern void func_0205ffc0(void *ctx, char *error);
 extern char data_02100cb8[];
 extern char data_02100cbc[];
 extern char data_02100ccc[];

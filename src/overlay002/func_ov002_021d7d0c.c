@@ -12,7 +12,7 @@ extern int func_ov002_021c2eac(int player, int id);
 extern int func_0202e2c8(int unused0);
 extern int func_0202f2e4(int x);
 extern void func_ov002_021d479c(u16 a0,u16 a1,u16 a2,u16 a3);
-extern int func_ov002_021e278c(int arg0,int arg1);
+extern void func_ov002_021e278c(int arg0,int arg1);
 extern int func_ov002_021baca8(int a0,int a1,int a2);
 extern int func_ov002_021e30b4(int arg0,int arg1,int arg2);
 extern void func_ov002_02244fe4(int a,u32 b);

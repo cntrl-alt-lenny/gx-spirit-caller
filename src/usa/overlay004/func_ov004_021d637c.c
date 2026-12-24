@@ -21,8 +21,8 @@ void func_ov004_021d637c(Ov004Record *out) {
         if(map && map[i]) {
             Ov004Record *dst;
             Ov004Scene *other=(Ov004Scene *)((Ov004Record *)base+(map[i]-1));
-            p->records[0].active=0;
-            if(p->records[0].time>other->records[0].time) {
+            p->records[0].isUsed=0;
+            if(p->records[0].lastMet>other->records[0].lastMet) {
                 dst=&other->records[0];
                 Ov004RecordKey tmp=dst->key;
                 p->records[0].wins+=other->records[0].wins;
@@ -30,7 +30,7 @@ void func_ov004_021d637c(Ov004Record *out) {
                 p->records[0].draws+=other->records[0].draws;
                 func_02094688(q,dst,0x54);
                 dst->key=tmp;
-                other->records[0].active=1;
+                other->records[0].isUsed=1;
             } else {
                 other->records[0].wins+=p->records[0].wins;
                 other->records[0].losses+=p->records[0].losses;
@@ -43,7 +43,7 @@ void func_ov004_021d637c(Ov004Record *out) {
         }
     }
     for(i=0;i<60;i++) {
-        if(!base->records[i].active) {
+        if(!base->records[i].isUsed) {
             for(count=i;count<59;count++) func_02094688(&base->records[count+1],&base->records[count],0x54);
             MI_CpuFill8(&base->records[count],0,0x54);
         }

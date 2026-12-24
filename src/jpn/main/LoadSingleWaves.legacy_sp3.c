@@ -9,7 +9,7 @@ typedef struct Rec {
     char pad6[10];
 } Rec;
 
-extern void func_02095f4c(Pair *p);
+extern void func_02095f4c(Pair *p, void *);
 extern int SND_GetNextInstData(void *q, Rec *r, Pair *t);
 extern int LoadSingleWave(void *a, int b, int c, int d);
 
@@ -18,7 +18,7 @@ int LoadSingleWaves(void *a, void *q, int key, int c, int d)
     Pair t;
     Pair p8;
     Rec r;
-    func_02095f4c(&p8);
+    func_02095f4c(&p8, q);
     t = p8;
     if (q == 0) {
         return 0;

@@ -3,7 +3,7 @@ extern unsigned func_ov000_021acd8c(void);
 extern void func_ov000_021ace18(int arg);
 extern int func_ov000_021ad308(void);
 extern unsigned func_ov000_021ad3a4(void);
-extern int func_ov000_021af304(void);
+extern void func_ov000_021af304(void);
 extern void func_ov000_021af334(void);
 
 int func_ov000_021b2360(unsigned *p) {

@@ -9,7 +9,7 @@ typedef struct {
 
 extern int func_ov002_02210014(Self *self, int arg1);
 extern void func_ov002_021d5a90(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_0226b02c(int arg0, int arg1);
 
 int func_ov002_02212ad4(Self *self, int arg1)

@@ -19,7 +19,7 @@ extern int func_ov002_021b3ef8(int,int,int,int);
 extern int func_ov002_021b9dec(int,int);
 extern int func_ov002_021babc8(int,int,int);
 extern void func_ov002_021d46ac(u16,u16,u16,u16);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021df53c(int,int,int);
 extern int func_ov002_021df848(int,int,int,int);
 extern int func_ov002_021e2fc4(int,int,int);

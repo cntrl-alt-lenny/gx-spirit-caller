@@ -23,8 +23,8 @@ extern void func_ov002_02259274(int,int,int);
 extern int func_ov002_0225930c(void);
 extern int func_ov002_021de3c0(int,int,int);
 extern int func_ov002_021bc5e4(int);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02237e68(struct Self *p, int q) {
     int pair;
     int x,y;

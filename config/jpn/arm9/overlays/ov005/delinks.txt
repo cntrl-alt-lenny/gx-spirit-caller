@@ -116,7 +116,7 @@ src/jpn/overlay005/func_ov005_021abcd8.c:
 src/jpn/overlay005/func_ov005_021abd24.c:
     complete
     .text start:0x021abd24 end:0x021abd7c
-src/jpn/overlay005/func_ov005_021abd7c.s:
+src/jpn/overlay005/func_ov005_021abd7c.cpp:
     complete
     .text start:0x021abd7c end:0x021ac814
 src/jpn/overlay005/func_ov005_021ac814.c:

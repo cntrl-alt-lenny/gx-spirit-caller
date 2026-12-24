@@ -16,7 +16,7 @@ extern int func_ov002_021c9ff4(int arg0, int arg1);
 extern int func_ov002_0223de04(void *self, int idx);
 extern int func_ov002_021b939c(void);
 extern int func_ov002_021c3304(int a, int b, int c);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_0220e560(struct Self0220e650 *self) {
     int xorFlag = self->b0 ^ self->b14;

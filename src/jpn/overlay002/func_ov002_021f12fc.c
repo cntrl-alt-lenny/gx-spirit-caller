@@ -1,6 +1,6 @@
 /* func_ov002_021f12fc: if self+0xa is set, forward straight through;
  * else guard on func_ov002_021ef948 then scan k=0..4 (skipping arg2). */
-extern int func_ov002_021ef948(void *self);
+extern int func_ov002_021ef948(void *self, int, int);
 extern int func_ov002_021efd54(void *self, int arg1, int k);
 
 int func_ov002_021f12fc(void *self, int arg1, int arg2) {
@@ -8,7 +8,7 @@ int func_ov002_021f12fc(void *self, int arg1, int arg2) {
     if (*(unsigned short *)((char *)self + 0xa) != 0) {
         return func_ov002_021efd54(self, arg1, arg2);
     }
-    if (func_ov002_021ef948(self) != 0) {
+    if (func_ov002_021ef948(self, arg1, arg2) != 0) {
         for (k = 0; k <= 4; k++) {
             if (arg2 == k) continue;
             if (func_ov002_021efd54(self, arg1, k) != 0) return 1;

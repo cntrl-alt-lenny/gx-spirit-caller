@@ -20,7 +20,7 @@ extern int func_ov002_021baf88(int id);
 extern int func_ov002_021bcf50(int self);
 extern int func_ov002_021b99c8(u32 a, u32 b);
 extern int func_ov002_02257a60(void *p, void *q);
-extern void *func_ov002_0229cc4c(void *dst, int size);
+extern void func_ov002_0229cc4c(void *dst, int size);
 int func_ov002_021fd180(Card *self, Card *other) {
     int result = 0;
     int side = self->side ^ self->flip;

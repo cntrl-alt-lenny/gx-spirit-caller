@@ -15,7 +15,7 @@ extern int func_ov002_021ba230(int,int);
 extern int func_ov002_021baf88(int);
 extern int func_ov002_021bc5e4(int);
 extern void func_ov002_021d46ac(u16,u16,u16,u16);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021e15b4(int,int,int,int);
 extern void func_ov002_021e1780(int,int,int);
 extern int func_ov002_021e277c(int);
@@ -30,7 +30,7 @@ extern int func_ov002_0223b4dc(int,int);
 extern int func_ov002_02253600(int self, int arg1, int arg2);
 extern void func_ov002_0226af64(int);
 extern void func_ov002_0226afe0(int,int,int);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 extern void func_ov002_0229ce00(char *,const char *,int);
 int func_ov002_0223d0fc(struct Self *self,int arg1) {
  char text[256];

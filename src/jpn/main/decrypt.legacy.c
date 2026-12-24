@@ -11,9 +11,9 @@
  *     bx    lr
  */
 
-extern int CPSi_rc4_crypt(void *p, int b);
+extern int CPSi_rc4_crypt(void *p, int b, int);
 
 int decrypt(char *p, int b, int c) {
-    CPSi_rc4_crypt(p + 0x1e0, b);
+    CPSi_rc4_crypt(p + 0x1e0, b, c);
     return c;
 }

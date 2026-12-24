@@ -12,7 +12,7 @@ extern u16 func_ov002_0223dda4(void *self, int idx);
 extern int func_ov002_02257564(void *self, int lo, int hi);
 extern int func_ov002_021d6ba8(void *self, int lo, int hi);
 
-int func_ov002_02221ed0(struct Self02221fc0 *self) {
+int func_ov002_02221ed0(struct Self02221fc0 *self, int unused1) {
     if (self->bit2 != 0)
         return 0;
     if (func_ov002_0223de48(self, 0, 0) == 0)

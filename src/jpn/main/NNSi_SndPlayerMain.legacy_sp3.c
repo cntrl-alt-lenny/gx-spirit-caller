@@ -9,7 +9,7 @@ extern void ShutdownPlayer(char *a0);
 extern void ForceStopSeq(struct Func02087790Obj *p);
 extern int NNSi_SndFaderIsFinished(state_8_c_t *p);
 extern void NNSi_SndFaderUpdate(state_8_c_t *p);
-extern int SND_SetPlayerVolume(int a, int b);
+extern void SND_SetPlayerVolume(int a, int b);
 extern void SND_StartPreparedSeq(int a0);
 extern int SND_IsFinishedCommandTag(unsigned int arg);
 extern int SND_GetPlayerStatus(void);

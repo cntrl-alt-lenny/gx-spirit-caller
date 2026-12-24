@@ -15,7 +15,7 @@ extern void func_0201e564(void *a);
 extern void Task_Invoke(int a);
 extern int func_ov002_022ae5dc(unsigned short *p);
 
-void func_ov002_022a80f0(void) {
+void func_ov002_022a80f0(int unused0) {
     u8 buf[0x28];
     int h;
 

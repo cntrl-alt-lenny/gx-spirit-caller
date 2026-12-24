@@ -8,8 +8,8 @@
  * 4 insns + 1 pool = 0x14 bytes.
  */
 
-extern int func_0202bbe4(int a, int n, int b);
+extern void func_0202bbe4(int a, int n, int b);
 
-int func_0202baec(int a, int b) {
-    return func_0202bbe4(a, 2, b);
+void func_0202baec(int a, int b) {
+    func_0202bbe4(a, 2, b);
 }

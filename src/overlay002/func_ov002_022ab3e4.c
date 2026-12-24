@@ -16,8 +16,7 @@ extern struct { char pad[0x38]; unsigned int f; } data_021040ac;
 extern unsigned int func_0202b878(int id),func_0202b890(int id),func_0202b8a8(int id),func_0202b8c0(int id);
 extern int func_0202b950(int unused0),func_0202b980(int unused0),func_0202e234(int x);
 extern int func_ov002_021b9bd4(int player,int idx),func_ov002_021b9dd4(int arg0,int arg1),func_ov002_021b9e00(int arg0,int arg1),func_ov002_021b9e48(int arg0,int arg1);
-/* The original supplies only r0 and r1 to this four-parameter thunk. */
-extern int func_ov002_021b9e90();
+extern int func_ov002_021b9e90(int, int);
 extern int func_ov002_021c38c4(int side,int index);
 extern void func_ov002_021c4c9c(int player,int index,int *out);
 extern int func_ov002_021c84f0(int player,int index,int mode);

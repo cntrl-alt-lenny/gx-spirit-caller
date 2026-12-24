@@ -48,7 +48,7 @@ Ov020_Rgb555ToHsv kind:function(arm,size=0x118) addr:0x021ad994
 Ov020_HsvToRgb555 kind:function(arm,size=0x198) addr:0x021adaac
 Ov020_RotateHues kind:function(arm,size=0x9c) addr:0x021adc44
 gOv020_LanguageLetters kind:data(any) addr:0x021adce0
-data_ov020_021adce8 kind:data(any) addr:0x021adce8
+gOv020_WrongAnswerTexts kind:data(any) addr:0x021adce8
 gOv020_AnimationCounts kind:data(any) addr:0x021adcf0
 gOv020_PathQuizNcgr kind:data(any) addr:0x021add00
 gOv020_PathQuizNcer kind:data(any) addr:0x021add14

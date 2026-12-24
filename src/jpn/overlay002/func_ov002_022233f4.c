@@ -16,7 +16,7 @@ extern unsigned int func_0202b824(int id);
 extern int func_0202e1e0(int x);
 extern int func_ov002_021ae434(int,int,int,int,int,int);
 extern int func_ov002_021df728(Card *card,int side,int amount);
-extern int func_ov002_021e269c(int arg0,int arg1);
+extern void func_ov002_021e269c(int arg0,int arg1);
 extern int func_ov002_022574ac(void *arg0,int arg1);
 extern void func_ov002_0226ae88(int arg0,int arg1);
 extern void func_ov002_0226afe0(int arg0,int arg1,int arg2);

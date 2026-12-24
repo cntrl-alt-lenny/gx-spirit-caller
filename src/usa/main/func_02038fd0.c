@@ -6,7 +6,7 @@ struct Entry { int a,b,c,size,e; u32 key; int offset; u8 refs,state,type,mode; }
 struct File { u8 pad[8]; int end; u8 padc[0x2c]; u32 count; int offsets[2]; };
 extern int SND_GetWaveDataAddress(char *arr, int idx);
 extern void *func_0203a7fc(int a0);
-extern int func_02038c34(int a, int b, int unused2);
+extern int func_02038c34(int heap, int size, int alignment);
 extern int func_02038e08(void *ctx, u32 key, void *dst, int size, int start, int offset);
 extern int data_0219b250;
 extern char data_0219c3b4;

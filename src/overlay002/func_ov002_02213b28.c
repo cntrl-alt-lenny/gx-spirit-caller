@@ -11,8 +11,8 @@ struct Row { unsigned id:13; unsigned low:1; unsigned pad:8; unsigned high:8; un
 extern unsigned int func_0202b878(int id);
 extern void func_ov002_021d6714(int,int,int);
 extern int func_ov002_021de4b0(int,int,int);
-extern int func_ov002_021df708(int,int);
-extern int func_ov002_021e2b1c(int);
+extern void func_ov002_021df708(int,int);
+extern void func_ov002_021e2b1c(int);
 extern int func_ov002_0223df38(struct Node *,int,int *);
 int func_ov002_02213b28(struct Input *self, struct Input *other) {
  int out;

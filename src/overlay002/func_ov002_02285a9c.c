@@ -3,7 +3,7 @@
 
 extern int func_ov002_021bc6c4(int player);
 extern int func_ov002_021c848c(int side, int slot);
-extern void *func_ov002_0229cd5c(void *dst, int size);
+extern void func_ov002_0229cd5c(void *dst, int size);
 int func_ov002_02285a9c(int player, int id, u16 value, int count, u16 *pairs)
 {
     int i;

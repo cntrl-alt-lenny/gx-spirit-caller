@@ -1,4 +1,4 @@
-extern int func_ov002_021afe98(void);
-int func_ov002_0227e65c(int unused0) {
-    return func_ov002_021afe98() > 0;
+extern int func_ov002_021afe98(int);
+int func_ov002_0227e65c(int arg0) {
+    return func_ov002_021afe98(arg0) > 0;
 }

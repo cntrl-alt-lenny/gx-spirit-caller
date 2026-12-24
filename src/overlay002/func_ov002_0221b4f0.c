@@ -16,10 +16,10 @@ struct Self_t {
 extern char data_ov002_022cf16c[];
 
 extern int func_ov002_02202680(struct Self_t *self);
-extern int func_ov002_021d5a6c(int a0, int a1, int a2, int a3);
+extern void func_ov002_021d5a6c(int a0, int a1, int a2, int a3);
 extern int func_ov002_021b99b4(int bit, int f4);
 extern int func_ov002_021c33e4(int bit, int bit2, int idx);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 
 int func_ov002_0221b4f0(struct Self_t *a0) {
     int idx;

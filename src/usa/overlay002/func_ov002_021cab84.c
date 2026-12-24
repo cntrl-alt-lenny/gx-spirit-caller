@@ -5,9 +5,8 @@ struct State {
     int step;
 };
 extern struct State data_ov002_022ce870;
-/* This caller supplies only r0 to these thunks; the other parameters are not set. */
-extern int func_ov002_021ab784();
-extern int func_ov002_021ae310();
+extern void func_ov002_021ab784(int);
+extern void func_ov002_021ae310(int);
 extern int func_ov002_0229acd0(int a, int b, int c, int d);
 extern int func_ov002_0229c6e8(int arg);
 void func_ov002_021cab84(void) {

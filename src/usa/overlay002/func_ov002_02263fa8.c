@@ -8,8 +8,8 @@
  * rot-8 immediate, so mwcc loads via pool.
  */
 
-extern int func_ov002_02263e1c(int a, int b, int c, int d);
+extern int func_ov002_02263e1c(int a, int b);
 
 int func_ov002_02263fa8(int a, int _unused, int c, int d) {
-    return func_ov002_02263e1c(a, 0x1876, c, d);
+    return func_ov002_02263e1c(a, 0x1876);
 }

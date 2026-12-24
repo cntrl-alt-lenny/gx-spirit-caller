@@ -6,9 +6,9 @@
  *     bx ip
  */
 
-extern int PMi_AppendList(void *data, int arg);
+extern void PMi_AppendList(void *data, int arg);
 extern char data_021a8300[];
 
-int func_0209a730(int arg) {
-    return PMi_AppendList(data_021a8300, arg);
+void func_0209a730(int arg) {
+    PMi_AppendList(data_021a8300, arg);
 }

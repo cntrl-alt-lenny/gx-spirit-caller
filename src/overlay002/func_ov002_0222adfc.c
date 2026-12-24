@@ -5,7 +5,7 @@ extern char data_ov002_022ce288[];
 
 extern int func_ov002_02257594(void *arg0, int arg1);
 extern int func_ov002_021e27c0(int self_thing, int arg1);
-extern int func_ov002_021e2b1c(int arg0);
+extern void func_ov002_021e2b1c(int arg0);
 extern int func_ov002_021c3ae4(int arg0, int arg1);
 extern int func_0202df78(int id, int arg);
 extern void func_ov002_0226afd0(int arg0, int arg1, int arg2);

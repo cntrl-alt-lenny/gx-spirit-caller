@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 extern int func_ov002_0223de48(void *self, int flag, int *out);
 extern int func_ov002_021baf88(int cmd);
-extern int func_ov002_021d630c(void *self, int a, int b, int c);
+extern void func_ov002_021d630c(void *self, int a, int b, int c);
 
 struct Self022177d4_F4 {
     unsigned short _pad0_1 : 2;

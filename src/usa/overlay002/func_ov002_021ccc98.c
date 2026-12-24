@@ -4,7 +4,7 @@ typedef struct { u16 flags, t, v, u; char pad[0x804]; int active, state; } State
 extern State data_ov002_022ce870;
 extern unsigned char data_ov002_022cd65c[];
 
-extern int func_ov002_021b0b24(int self, int arg1);
+extern void func_ov002_021b0b24(int self, int arg1);
 extern void func_ov002_021b1fec(int idx, u16 id, int flag);
 extern void func_ov002_021b2b08(int a, int b);
 extern int func_ov002_021b9dec(int player, int idx);

@@ -2,7 +2,7 @@
 
 struct Card { u32 id:13; u32 side:1; u32 rest:8; u32 index:8; u32 tail:2; };
 
-extern void *func_ov002_0229cd5c(void *dst, int size);
+extern void func_ov002_0229cd5c(void *dst, int size);
 extern void func_ov002_021b91c4(int *dst, const int *src);
 extern void func_ov002_021c9b80(int arg0, int arg1, int arg2, int arg3);
 

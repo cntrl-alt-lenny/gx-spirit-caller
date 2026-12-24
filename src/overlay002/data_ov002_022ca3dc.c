@@ -14,7 +14,7 @@
  * func_ov002_0229f41c.s:52-59 (`base[idx*8]`, the `attr` half only --
  * the sole consumer never reads the `ptr` half, so that field's shape
  * rests on the relocation evidence alone, same tier already accepted
- * for shipped sibling data_ov012_021cc1e8).
+ * for shipped sibling gOv012_MapPicturePaths).
  *
  * `trailer` (offset 0x88, value 3): genuinely unresolved -- no
  * relocation, no known consumer, kept as an honestly-unlabeled scalar

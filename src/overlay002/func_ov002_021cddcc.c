@@ -12,7 +12,7 @@ extern unsigned int func_0202b8a8(int id);
 extern int func_0202e234(int x);
 extern int func_0202e2f8(int unused0);
 extern int func_0202effc(int x);
-extern int func_ov002_021b0c04(int self,int arg1);
+extern void func_ov002_021b0c04(int self,int arg1);
 extern void func_ov002_021b1f20(int a0,int a1,int a2,int a3,int a4);
 extern int func_ov002_021b9128(int a,int b);
 extern void func_ov002_021b91c4(int *dst,const int *src);

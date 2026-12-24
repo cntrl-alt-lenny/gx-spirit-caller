@@ -5,8 +5,8 @@
  *     bx  ip
  */
 
-extern int func_ov002_02253458(int a, int b, int c, int d);
+extern int func_ov002_02253458(int a, int b, int c);
 
 int func_ov002_02250b34(int a, int _unused, int c, int d) {
-    return func_ov002_02253458(a, 0xb, c, d);
+    return func_ov002_02253458(a, 0xb, c);
 }

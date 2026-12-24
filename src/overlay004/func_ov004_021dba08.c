@@ -13,7 +13,7 @@ extern char *func_0202c0c0(int id);
 extern void func_ov004_021d8798(void *, char *, int);
 extern int func_02008888(void);
 extern void func_ov004_021d8cd0(void *);
-extern int func_0200a9dc(void);
+extern void func_0200a9dc(void);
 extern void func_02006314(void);
 extern void func_02045618(void);
 extern void *Task_PostLocked(int size, int align, int flags);

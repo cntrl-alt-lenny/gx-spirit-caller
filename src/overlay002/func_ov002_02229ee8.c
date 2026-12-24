@@ -14,7 +14,7 @@ extern void func_ov002_021e2c5c();
 extern int func_ov002_02229dcc(int player, int kind, int index);
 extern void func_ov002_022592ec(int arg0);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 extern void func_ov002_02290500(int player, int card, int (*callback)(int,int,int));
 int func_ov002_02229ee8(struct Context *self) {
     u32 i;

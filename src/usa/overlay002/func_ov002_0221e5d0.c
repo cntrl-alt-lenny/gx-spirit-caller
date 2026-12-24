@@ -13,7 +13,7 @@ extern int func_ov002_021ba1b4(int player,int arg1);
 extern int func_ov002_021bbe70(int arg0);
 extern int func_ov002_021c8390(int a,int b);
 extern int func_ov002_021d5918(struct Ov002Self *arg0,int arg1,int arg2,int arg3,u16 arg4,u16 arg5);
-extern int func_ov002_021d597c(int arg0,int arg1,int arg2,int arg3);
+extern void func_ov002_021d597c(int arg0,int arg1,int arg2,int arg3);
 extern int func_ov002_021d7c1c(struct Ov002Self *,int,int *);
 /* Original supplies two arguments to the four-argument forwarding thunk. */
 extern int func_ov002_021d8198();

@@ -103,7 +103,7 @@ the ledger. The ones you run yourself:
 | `gate3.py --scope all --log <log>` | The three-region check for any build-path change |
 | `check_references.py --version <ver>` | Run by the gate; by hand to list differences (`--list`) |
 | `check_fake_matches.py [--version <ver>]` | After changing `src/` or `libs/`; the gate and CI run it |
-| `check_baseline_growth.py --base <ref>` | Whether a baseline gained a line since the merge base; CI runs it |
+| `check_baseline_growth.py --base <ref>` | Whether a baseline gained a line since the merge base, renames followed; CI runs it |
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
 | `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
 | `progress.py --version <ver>` | The progress number any report quotes |
@@ -111,7 +111,9 @@ the ledger. The ones you run yourself:
 | `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it for both after EUR changed. A rename: `rename_symbol.py --version eur --cascade` first, then this for both regions |
 | `port_to_region.py` | Porting one EUR match to USA or JPN by fingerprint |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |
-| `check_relocs_kept.py --base <ref>` | After editing any `relocs.txt`: a line that is gone hides a flaw, so it needs a reason in `tools/relocs_exceptions.txt`; CI runs it |
+| `check_relocs_kept.py --base <ref>` | After editing any `relocs.txt`: a line that is gone hides a flaw, so it needs a reason in `tools/relocs_exceptions.txt`. Prints each line whose overlay was newly named, for the reviewer; CI runs it |
+| `check_call_mismatches.py [--version <ver>] [--list] [--write]` | To find calls whose arguments or result do not fit our definition of the function. A list to work from, not a check yet; `--write` renews `docs/ledger/call-mismatches.tsv` |
+| `check_open_relocs.py [--version <ver>]` | After editing `relocs.txt` or naming a symbol of another overlay: a name taken from an open `overlays(...)` line is a guess. Known ones are warnings (`tools/open_relocs_baseline.txt`, which only shrinks); CI runs it |
 | `check_match_invariants.py --version <ver>` | After changing `src/` or `config/` |
 | `validate_attempts.py`, `park_one.py`, `record_shipped.py` | Checking and writing the attempts ledger |
 | `link_baseroms.py <checkout>` | Giving a linked worktree the baseroms |
@@ -159,6 +161,8 @@ shrink and never grow:
   `--write-baseline` records today's findings and is for the first fill only:
   `tools/check_baseline_growth.py --base origin/main`, a step of the `unittest`
   job, fails a pull request whose baseline gains a line against the merge base.
+  A line that only a rename changed is the same line: the check reads names and
+  files through `symbols.txt` and `delinks.txt` (`tools/baseline_renames.py`).
 
 Agents cannot edit the paths in `tools/protected_paths.py` (checksums,
 `orig/`, ROMs, generated files, downloaded tools, the two baselines and the

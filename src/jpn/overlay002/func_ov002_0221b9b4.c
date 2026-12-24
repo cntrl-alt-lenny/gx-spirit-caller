@@ -11,8 +11,8 @@ extern int func_ov002_021b98d4(int player, int id);
 extern int func_ov002_021bcf50(int self);
 extern int func_ov002_0223de48(Obj *self, int index, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
-extern int func_ov002_021d8324(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
-extern int func_ov002_021d5c58(int a, int b, int c, int unused);
+extern void func_ov002_021d8324(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern void func_ov002_021d5c58(int a, int b, int c, int unused);
 int func_ov002_0221b9b4(Obj *self) {
     int packed;
     int a, b, index;

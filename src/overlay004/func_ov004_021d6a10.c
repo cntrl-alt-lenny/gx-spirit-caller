@@ -18,7 +18,7 @@ extern int func_ov004_021d9d58(void);
 extern void func_ov004_021d9ea4(void);
 extern void func_ov004_021da36c(void);
 extern int func_ov004_021db780(void);
-extern int func_ov004_021db860(void);
+extern void func_ov004_021db860(void);
 int func_ov004_021d6a10(void) {
     Ov004Scene *b = &data_ov004_0220b500;
     if (b->nextScreen != b->screen) {

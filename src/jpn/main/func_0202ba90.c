@@ -14,11 +14,11 @@
  * Match orig's `<=` form to get sub+cmp+movle.
  */
 
-extern int func_0202b998(void);
+extern int func_0202b998(int);
 extern void func_0202b9e4(int self, int n);
 
 void func_0202ba90(int self, int arg) {
-    int r = func_0202b998() - arg;
+    int r = func_0202b998(self) - arg;
     if (r <= 0) r = 0;
     func_0202b9e4(self, r);
 }

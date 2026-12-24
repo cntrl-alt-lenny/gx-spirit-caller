@@ -10,7 +10,7 @@ extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
 extern int func_ov002_021c194c(int side, int slot, int id);
 extern int func_ov002_021b9dec(int side, int slot);
 extern int func_ov002_021c8390(int a, int b);
-int func_ov002_02292fdc(Card021c1e44 *self) {
+int func_ov002_02292fdc(Card021c1e44 *self, int unused1) {
     int i;
     int excluded2, excluded1, minimum;
     if (func_ov002_0228c350(self->flag0) != 0) return 1;

@@ -6,9 +6,9 @@
  *     bx ip
  */
 
-extern int PMi_DeleteList(void *data, int arg);
+extern void PMi_DeleteList(void *data, int arg);
 extern char data_021a83e0[];
 
-int func_0209a7f4(int arg) {
-    return PMi_DeleteList(data_021a83e0, arg);
+void func_0209a7f4(int arg) {
+    PMi_DeleteList(data_021a83e0, arg);
 }

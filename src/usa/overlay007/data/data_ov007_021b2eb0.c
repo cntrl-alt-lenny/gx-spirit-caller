@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov007_021b2eb0 = 0xe591;
+int gOv007_TextLarge = 0xe591;

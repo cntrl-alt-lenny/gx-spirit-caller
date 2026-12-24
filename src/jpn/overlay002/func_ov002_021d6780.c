@@ -7,7 +7,7 @@ extern int func_ov002_021b9dec(int a, int b);
 extern int func_0202f994(int a);
 extern int func_ov002_021baf88(int id);
 extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d5a90(int a, int b, int c, int d);
 extern void func_ov002_021e267c(int player, int a, int b, int c);
 extern void func_ov002_021e2ca4(int a, int b, int c, int d);

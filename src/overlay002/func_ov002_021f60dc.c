@@ -8,10 +8,10 @@
  *   pop
  */
 
-extern int func_ov002_021f609c(void *self, void *arg1);
+extern int func_ov002_021f609c(void *self);
 extern int func_ov002_021f49d0(void *self, void *arg1);
 
 int func_ov002_021f60dc(void *self, void *arg1) {
-    func_ov002_021f609c(self, arg1);
+    func_ov002_021f609c(self);
     return func_ov002_021f49d0(self, arg1);
 }

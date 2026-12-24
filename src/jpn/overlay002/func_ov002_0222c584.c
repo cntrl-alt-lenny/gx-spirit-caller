@@ -13,16 +13,16 @@ extern int func_ov002_021c97ac(int player,int kind,int extra);
 extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ca360(int arg0,int arg1);
 extern void func_ov002_021d86ec(int arg0);
-extern int func_ov002_021df618(int arg0,int arg1);
+extern void func_ov002_021df618(int arg0,int arg1);
 /* Original caller supplies r0-r2; the thunk replaces r3. */
-extern int func_ov002_021e1304();
+extern void func_ov002_021e1304();
 extern void func_ov002_021e2728(int player);
 extern int func_ov002_021e277c(int arg0);
 extern void func_ov002_021e2a4c(int unused0);
 extern void func_ov002_021e2b6c(int unused0);
 extern int func_ov002_022535a4(int ctx,int card_id,int arg2);
 extern void func_ov002_0226af64(int arg0);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0222c584(struct Self *self) {
     int state = data_ov002_022ce1a8.state;
     switch (state) {

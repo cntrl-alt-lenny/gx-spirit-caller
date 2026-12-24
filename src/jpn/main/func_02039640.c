@@ -9,7 +9,7 @@ extern Ctl data_0219c3a0;
 extern Entry *data_0219b234;
 extern int data_0219b250;
 extern char data_0219c3b4[];
-extern int func_02038c34(int a, int b, ...);
+extern int func_02038c34(int heap, int size, int alignment);
 extern int func_02038e08(int a, int b, void *c, int d, int e, int f);
 extern void func_02038f60(Rec *t);
 extern void *func_0203a7fc(int a0);

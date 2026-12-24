@@ -1,4 +1,4 @@
-/* DWCi_Acc_GetFlag_DataType: return DWCi_Acc_GetFlags() & 3. sp3 signature.
+/* DWCi_Acc_GetFlag_DataType: return DWCi_Acc_GetFlags(friendData) & 3. sp3 signature.
  *
  *     stmdb sp!, {lr}
  *     sub   sp, sp, #0x4
@@ -8,8 +8,10 @@
  *     ldmia sp!, {pc}
  */
 
-extern int DWCi_Acc_GetFlags(void);
+#include <nitro/dwc_friend.h>
 
-int DWCi_Acc_GetFlag_DataType(void) {
-    return DWCi_Acc_GetFlags() & 3;
+extern unsigned int DWCi_Acc_GetFlags(const void *friendData);
+
+int DWCi_Acc_GetFlag_DataType(const void *friendData) {
+    return DWCi_Acc_GetFlags(friendData) & 3;
 }

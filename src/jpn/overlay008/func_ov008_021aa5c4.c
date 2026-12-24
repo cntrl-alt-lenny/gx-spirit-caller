@@ -4,12 +4,12 @@ extern int func_02013964(int x);
 extern void func_02009f34(void);
 extern int func_02009a4c(int n);
 extern void func_02009a94(int n);
-extern void func_ov008_021aa510(void);
+extern void Ov008_CountCollected(void);
 extern unsigned char data_02104e6c[];
 typedef struct { char pad[0xc8]; unsigned short mode; } Mode; extern Mode data_0210586c;
 typedef struct { char pad[0x848]; int old, now; } Times; extern Times data_02105e6c;
 typedef struct { char pad[0x5c]; unsigned short flags; } Flags; extern Flags data_0210666c;
-typedef struct { char pad[0xc]; int bits; char pad10[0x554]; int flag; } State; extern State data_ov008_021b2660;
+typedef struct { char pad[0xc]; int bits; char pad10[0x554]; int flag; } State; extern State gOv008_Shop;
 extern unsigned char data_ov008_021b2670[];
 typedef struct { char pad[0x5a]; unsigned short count; } Counts; extern Counts data_ov008_021b2b60;
 typedef struct {
@@ -20,7 +20,7 @@ typedef struct {
     int c,d,e,f,g;
     char pad2c[8];
 } Entry;
-void func_ov008_021aa5c4(void) {
+void Ov008_LoadPacks(void) {
     Entry *out = (Entry *)data_ov008_021b2670;
     int i;
     int now;
@@ -41,7 +41,7 @@ void func_ov008_021aa5c4(void) {
     }
     for (i=0, p=data_02104e6c; i<26; p+=0x1c,i++) {
         func_02009a4c(i+1);
-        if (data_ov008_021b2660.bits & (1<<i)) {
+        if (gOv008_Shop.bits & (1<<i)) {
             out->id=i+1;
             out->value=150;
             if (((*(unsigned int *)(data_02104e6c+0xa64) & 0x1f00000)>>20)==10) {
@@ -61,7 +61,7 @@ void func_ov008_021aa5c4(void) {
             out->f=*(int *)(p+0x157c);
             out->g=(p+0x1000)[0x56f];
             count++;
-            if (out->b!=0) data_ov008_021b2660.flag=1;
+            if (out->b!=0) gOv008_Shop.flag=1;
             out++;
         }
     }
@@ -72,7 +72,7 @@ void func_ov008_021aa5c4(void) {
         q=data_02104e6c;
         int j;
         for(j=0;j<26;j++,q+=0x1c) {
-            if (data_ov008_021b2660.bits&(1<<j)) {
+            if (gOv008_Shop.bits&(1<<j)) {
                 func_02009a94(j+1);
                 out2->c=*(int *)(q+0x1570);
                 out2->d=*(int *)(q+0x1574);
@@ -83,7 +83,7 @@ void func_ov008_021aa5c4(void) {
         }
     }
     data_ov008_021b2b60.count=count;
-    func_ov008_021aa510();
+    Ov008_CountCollected();
     data_02105e6c.old=old;
     data_02105e6c.now=now;
 }

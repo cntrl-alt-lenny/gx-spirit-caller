@@ -3,7 +3,7 @@
  * cm-data-inference-7.
  *
  * STRONG, loop-bound-proven: 6 consumers (5 in this overlay, plus
- * cross-overlay func_ov012_021cb400.s) share `base + row*0x28 +
+ * cross-overlay Ov012_PlaceMenuIcons in ov012_room.c) share `base + row*0x28 +
  * local*8` addressing (row 0-2, local 0-4 -- 15 8-byte records,
  * exactly 120/8). func_ov000_021ae69c.s:23-34,46-95 has an explicit
  * `add r7,r3,#0x2` (mode+2) loop bound, independently confirmed by

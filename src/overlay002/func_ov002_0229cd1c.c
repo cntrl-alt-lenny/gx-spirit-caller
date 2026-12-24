@@ -11,9 +11,9 @@
  * .L_0229cd30: .word func_02034888
  */
 
-extern int func_02034888(int a, int b, int c, int d);
+extern int func_02034888(int a, int b, int c);
 
 int func_ov002_0229cd1c(int a, int b, int unused, int d) {
     (void)unused;
-    return func_02034888(5, a, b, d);
+    return func_02034888(5, a, b);
 }

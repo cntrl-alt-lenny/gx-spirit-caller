@@ -6,11 +6,11 @@
 #include "game/ov002_duel.h"
 
 extern int data_ov002_022cd744[];
-extern int func_ov002_0228fa1c(void);
+extern int func_ov002_0228fa1c(int, int, int);
 
 void func_ov002_0225935c(int arg0, int arg1, int arg2) {
     if (data_ov002_022cd744[arg0] == 1) {
-        func_ov002_0228fa1c();
+        func_ov002_0228fa1c(arg0, arg1, arg2);
     } else {
         data_ov002_022cf16c.selectionKind = 8;
         data_ov002_022cf16c.selectionFilter = arg2;

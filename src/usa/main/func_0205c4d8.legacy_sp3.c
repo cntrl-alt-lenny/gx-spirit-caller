@@ -24,7 +24,7 @@ typedef struct {
 } sa_t;
 
 extern int func_0205d648(void *arg0, int junk, item_t **out);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern int func_0205ff60(void *arg0, int a, void *s);
 extern int func_02054e18(int a, int b, int c);
 extern int func_020551dc(int fd, int flag);

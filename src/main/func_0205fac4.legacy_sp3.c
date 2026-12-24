@@ -17,7 +17,7 @@ typedef struct {
 } Stream;
 
 extern int func_020453e8(int a);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern char data_02100e20[];
 
 int func_0205fac4(void *pp, Stream **out, int id) {

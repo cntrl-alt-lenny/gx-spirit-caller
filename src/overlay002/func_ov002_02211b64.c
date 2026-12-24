@@ -9,7 +9,7 @@ extern int func_0202eab0(int unused0);
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021af9d0(int player, int phase, int card, int arg);
 extern int *func_ov002_021afb74(void);
-extern int func_ov002_021b0c04(int self, int arg1);
+extern void func_ov002_021b0c04(int self, int arg1);
 extern int func_ov002_021bc6c4(int arg0);
 extern int func_ov002_021e27c0(int self_thing, int arg1);
 extern int func_ov002_021e286c(int arg0);
@@ -18,7 +18,7 @@ extern int func_ov002_021ff3bc();
 extern int func_ov002_0223f6c4(S021ff3bc *self);
 extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
 extern void func_ov002_0226b054(int arg0);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_02211b64(S021ff3bc *self, int arg1) {
     int player = self->bit0 ^ self->bit14;
     int flag;

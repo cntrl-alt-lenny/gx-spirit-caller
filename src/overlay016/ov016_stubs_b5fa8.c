@@ -1,12 +1,6 @@
-/* ov016: trivial `bx lr` stubs.
- *
- * Each is an empty function mwcc emits as a single `bx lr`. See
- * src/overlay006/ov006_stubs_*.c for the
- * bucketing convention.
- */
-
-void func_ov016_021b5fa8(void) {
+/* gOv016_Roster was a C++ object: its constructor and its destructor, both empty. */
+void Ov016_ConstructRoster(void) {
 }
 
-void func_ov016_021b5fac(void) {
+void Ov016_DestructRoster(void) {
 }

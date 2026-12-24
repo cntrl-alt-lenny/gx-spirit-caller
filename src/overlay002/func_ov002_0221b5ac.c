@@ -10,8 +10,8 @@ typedef struct {
     u16 pad4b : 1;
 } Obj;
 
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-int func_ov002_0221b5ac(Obj *self) {
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+int func_ov002_0221b5ac(Obj *self, int unused1) {
     int side = self->side;
     int idx = self->idx;
     Ov002CardWord *slot = &data_ov002_022cf16c.players[side & 1].slots[idx].card;

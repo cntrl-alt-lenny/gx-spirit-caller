@@ -13,7 +13,7 @@ extern int func_ov002_022107b4(int, int, int);
 extern void func_ov002_021ae400(int, int);
 extern void func_ov002_022592ec(int);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 extern void func_ov002_02290500(int, int, int (*)(int,int,int));
 int func_ov002_022333b4(struct node *self) {
  int v, lo, hi;

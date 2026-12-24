@@ -10,7 +10,7 @@ extern char data_020c6b1c[];
 extern char data_020c6b30[];
 extern char data_020c6b44[];
 extern Slot data_0219a93c;
-extern int func_0202c3c8(int a);
+extern int func_0202c3c8(void);
 extern int *func_02006c0c(char *a, int b, int c);
 
 void func_0202c270(int a) {
@@ -18,7 +18,7 @@ void func_0202c270(int a) {
     char b2[0x20];
     char b3[0x20];
     char *s;
-    func_0202c3c8(a);
+    func_0202c3c8();
     if (a < 0) {
         return;
     }

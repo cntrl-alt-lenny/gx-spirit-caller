@@ -8,9 +8,9 @@
  */
 
 extern int func_ov002_0227d5f8(void *self, int arg);
-extern void func_ov002_0227d684(void *self, int arg, int n);
+extern int func_ov002_0227d684(void *self, int arg, int n);
 
-void func_ov002_0227d660(void *self, int arg) {
+int func_ov002_0227d660(void *self, int arg) {
     int n = func_ov002_0227d5f8(self, arg);
-    func_ov002_0227d684(self, arg, n);
+    return func_ov002_0227d684(self, arg, n);
 }

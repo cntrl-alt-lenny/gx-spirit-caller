@@ -12,7 +12,7 @@ extern int func_ov002_021ff310(S021ff400 *p, int unused1);
 extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_021af8f0(int a, int b, int c, int d);
 extern int *func_ov002_021afa94(void);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 extern void func_ov002_021e267c(int self, int a, int b, int c);
 int func_ov002_0221e458(S021ff400 *self, int arg1) {
     switch (data_ov002_022ce1a8.state) {

@@ -6,7 +6,7 @@ extern int func_ov002_021b939c(int idx);
 extern int func_ov002_021bc538(int a);
 extern int func_ov002_021c3304(int a, int b, int c);
 extern int func_ov002_021ca1d8(int a);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 typedef struct {
     u16 f0;

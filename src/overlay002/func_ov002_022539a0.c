@@ -3,7 +3,7 @@
 extern int func_0202e234(int x);
 extern int func_ov002_021b9ecc(int a, int b);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 int func_ov002_022539a0(int a) {
     int side, j, i, lo, hi;
     if (func_0202e234(a) != 0) { lo=0; hi=4; }

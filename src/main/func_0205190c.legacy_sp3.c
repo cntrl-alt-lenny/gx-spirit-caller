@@ -10,7 +10,7 @@ extern unsigned char data_0219dc8c[];
 extern void *func_020498f0(void);
 /* The existing void definition drops the allocator result used here in r0. */
 extern void *func_020454cc(int arg0, int arg1);
-int func_0205190c(int mode, void *arg) {
+int func_0205190c(int mode, void *arg, int unused2) {
     Timer *p = arg;
     if (func_020498f0() == 0) return 1;
     if (p == 0) return 3;

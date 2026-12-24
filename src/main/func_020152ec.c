@@ -1,7 +1,6 @@
 extern char *GetSystemWork(void);
 extern unsigned short func_02019034(void);
-/* This caller supplies no arguments to the four-argument forwarding thunk. */
-extern int func_020190c0();
+extern int func_020190c0(void);
 /* The original caller consumes the result preserved by this forwarder. */
 extern int func_020190ec(void);
 extern unsigned int func_020195ec(void);

@@ -6,7 +6,7 @@
  *     movle r0, #0
  */
 
-extern int func_0202e8ec(void);
-int func_0202eab0(int unused0) {
-    return func_0202e8ec() > 0;
+extern int func_0202e8ec(int);
+int func_0202eab0(int arg0) {
+    return func_0202e8ec(arg0) > 0;
 }

@@ -5,11 +5,11 @@
  *   mov r0, #0; pop
  */
 
-extern int func_ov002_0225761c(void);
+extern int func_ov002_0225761c(void *);
 extern void func_ov002_021de80c(void *self, int n, int k);
 
 int func_ov002_022233d0(void *self) {
-    int n = func_ov002_0225761c();
+    int n = func_ov002_0225761c(self);
     func_ov002_021de80c(self, n, 2);
     return 0;
 }

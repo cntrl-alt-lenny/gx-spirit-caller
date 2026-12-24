@@ -4,4 +4,4 @@
  *     bx  lr
  */
 
-int func_ov006_021c757c(void) { return 1; }
+int func_ov006_021c757c(int unused0) { return 1; }

@@ -23,7 +23,7 @@ extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021bc538(int);
 extern int func_ov002_021ae3a4(int);
 extern void func_ov002_021e2a4c(int);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 /* The original caller supplies no arguments to this unused-argument function. */
 extern void func_ov002_021e2b6c();
 int func_ov002_0221cae8(struct Self *self) {

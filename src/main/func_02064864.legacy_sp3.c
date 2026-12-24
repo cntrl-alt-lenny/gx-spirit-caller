@@ -28,7 +28,6 @@ typedef struct {
     void *size1;
     void *size2;
 } Owner;
-/* The original supplies only r0 to these allocation/free thunks. */
 extern int func_02064a88();
 extern int func_020453b4();
 extern int *func_02064d10(void *p, int a, short b);

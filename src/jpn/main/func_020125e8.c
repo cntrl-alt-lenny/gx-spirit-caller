@@ -21,8 +21,8 @@ extern char data_02104bd0[][0x1a], data_02104b9a[][0x1a];
 extern int data_02104c0c[],data_02104b88[];
 extern u8 data_0210596c[];
 extern u16 data_0210586c[];
-extern char data_021058a9[],func_ov010_021b3f28[],func_ov006_021b2d58[];
-extern int func_ov004_021cb438(void),func_ov004_021d6de4(void),func_ov003_021ca11c(void),func_ov002_0229ac78(void);
+extern char data_021058a9[],Ov010_RunPuzzleScene[],func_ov006_021b2d58[];
+extern int func_ov004_021cb438(void),func_ov004_021d6de4(void),Ov003_RunJankenScene(void),func_ov002_0229ac78(void);
 extern int func_02034734(void),func_02034768(void),func_020117a8(void),func_02000ef8(void);
 extern void func_02007188(int,int,int);
 extern void func_02012420(int,u8 *);
@@ -89,7 +89,7 @@ int func_020125e8(void) {
   data_02103fcc.ba0++;
  case 1:
   data_02103fcc.ba0++;
-  if (data_02103fcc.c48>=2) { func_02007188(3,1,(int)func_ov003_021ca11c); return 0; }
+  if (data_02103fcc.c48>=2) { func_02007188(3,1,(int)Ov003_RunJankenScene); return 0; }
  case 2:
   func_02007188(2,-1,(int)func_ov002_0229ac78); data_02103fcc.ba0++; return 0;
  case 3:
@@ -115,7 +115,7 @@ int func_020125e8(void) {
     else func_02007188(4,1,(int)func_ov004_021d6de4);
     return 0;
    }
-   if (data_02103fcc.b88==3) { func_02007188(5,10,(int)func_ov010_021b3f28); return 0; }
+   if (data_02103fcc.b88==3) { func_02007188(5,10,(int)Ov010_RunPuzzleScene); return 0; }
    if (data_02104b88[1-data_02103fcc.c3c]!=0) func_0201ac44(data_02104b88[1-data_02103fcc.c3c]);
    func_02019560(data_02103fcc.b9c-1);
    if (func_02000ef8()!=0) return 0; else return 1;

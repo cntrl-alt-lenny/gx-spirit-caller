@@ -7,9 +7,8 @@ extern unsigned int func_02094a30(unsigned char *, unsigned int, unsigned char *
 extern int func_02007224(void *, void *);
 extern void *func_02007214(void);
 extern void *CARD_IsEnabled(void);
-/* The original supplies only the handle to these four-argument thunks. */
-extern int func_0209bef0();
-extern int func_0209bee0();
+extern void func_0209bef0(int lock_id);
+extern void func_0209bee0(int lock_id);
 extern int CARDi_RequestStreamCommand(int,int,int,int,int,int,int,int,int);
 extern void func_02020fb4(void);
 extern unsigned char data_02104e6c[];

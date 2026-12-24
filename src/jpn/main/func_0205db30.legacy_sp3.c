@@ -26,8 +26,7 @@ typedef struct { int a; int b; } Numbers;
 typedef struct { int zero; int count; Entry *entries; } Entries;
 typedef struct { int zero; int count; char **names; } Names;
 
-/* The original supplies only r0 to the free thunk. */
-extern int func_02045364();
+extern int func_02045364(int);
 extern void *func_0204537c(void *p, int size);
 extern int func_02045398(int a);
 extern void func_020552b0(void *p);
@@ -38,7 +37,7 @@ extern int func_02057ffc(void *ctx, void *buf, char *s);
 extern int func_020584b4(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern void func_02058560(Owner **pp, int arg, int kind);
 extern int func_0205f7d0(void *pp, char *a, char *b, char *c, char *d, char *e, int f, int g, int h, int i, int j);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern void func_0205ff60(int *a0, int a1, int a2);
 extern int func_0205ff8c(int *ctx, char *text, int *offset, char *key, char *value);
 extern int func_0206015c(int *ctx, int arg, int *status);

@@ -6,10 +6,10 @@
  *   pop
  */
 
-extern int func_ov002_021f5fac(void *self, void *arg1);
+extern int func_ov002_021f5fac(void *self);
 extern int func_ov002_021f48e0(void *self, void *arg1);
 
 int func_ov002_021f5fec(void *self, void *arg1) {
-    func_ov002_021f5fac(self, arg1);
+    func_ov002_021f5fac(self);
     return func_ov002_021f48e0(self, arg1);
 }

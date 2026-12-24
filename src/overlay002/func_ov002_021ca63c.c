@@ -1,7 +1,7 @@
-extern int func_ov002_021ca51c(int a, int b);
+extern int func_ov002_021ca51c(int a);
 
 int func_ov002_021ca63c(int a, int b) {
-    int flags = func_ov002_021ca51c(a, b);
+    int flags = func_ov002_021ca51c(a);
     if (flags & 1) {
         return 0;
     }

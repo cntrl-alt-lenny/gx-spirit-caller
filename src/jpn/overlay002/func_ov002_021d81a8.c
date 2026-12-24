@@ -3,7 +3,7 @@
 union Event { u32 raw; struct { u32 key:9; u32 side:1; u32 flag:1; u32 :21; } bits; };
 
 extern void func_ov002_021d46ac(u16 a0,u16 a1,u16 a2,u16 a3);
-extern int func_ov002_021e269c(int arg0,int arg1);
+extern void func_ov002_021e269c(int arg0,int arg1);
 extern int func_ov002_021e2fc4(int arg0,int arg1,int arg2);
 extern void func_ov002_02244efc(int a,u32 b);
 int func_ov002_021d81a8(int arg0, Ov002CardWord *rec, int arg2) {

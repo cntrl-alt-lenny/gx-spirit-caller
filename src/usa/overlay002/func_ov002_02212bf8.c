@@ -5,8 +5,8 @@ struct Node;
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
 extern void func_ov002_021d6624(int arg0, int arg1, int arg2);
-extern int func_ov002_021df618(int arg0, int arg1);
-extern int func_ov002_021e2a2c(int arg0);
+extern void func_ov002_021df618(int arg0, int arg1);
+extern void func_ov002_021e2a2c(int arg0);
 int func_ov002_02212bf8(struct Node *self) {
     int local;
     if (func_ov002_0223de48(self, 0, &local)) {

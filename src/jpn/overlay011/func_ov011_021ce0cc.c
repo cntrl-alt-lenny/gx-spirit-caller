@@ -22,7 +22,7 @@ extern void func_ov000_021af26c(int v);
 extern void func_ov011_021c9cc0(void);
 extern void func_ov011_021c9f5c(void);
 extern void func_ov011_021ca244(void);
-extern int func_ov011_021ca444(void);
+extern void func_ov011_021ca444(void);
 extern void func_ov011_021cace0(int);
 extern void func_ov011_021cb2f0(int);
 extern void func_ov011_021cc310(void);

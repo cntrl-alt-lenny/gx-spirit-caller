@@ -2,14 +2,14 @@
 
         .bss
 
-        .global data_ov007_021b3380
-data_ov007_021b3380:
+        .global gOv007_SceneState
+gOv007_SceneState:
         .space 0x8
-        .global data_ov007_021b3388
-data_ov007_021b3388:
+        .global gOv007_GameText
+gOv007_GameText:
         .space 0x3c
-        .global data_ov007_021b33c4
-data_ov007_021b33c4:
+        .global gOv007_FontBuffer
+gOv007_FontBuffer:
         .space 0x558
         .global data_ov007_021b391c
 data_ov007_021b391c:
@@ -131,6 +131,6 @@ data_ov007_0222194d:
         .global data_ov007_0223194e
 data_ov007_0223194e:
         .space 0x1a76
-        .global data_ov007_022333c4
-data_ov007_022333c4:
+        .global gOv007_MenuDestructor
+gOv007_MenuDestructor:
         .space 0xc

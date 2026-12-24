@@ -42,7 +42,7 @@ struct Func02206454Self {
 extern int func_ov002_021b9e00(unsigned int bit, unsigned int field5);
 extern int func_ov002_021f4194(struct Func02206454Self *self);
 
-int func_ov002_02206454(struct Func02206454Self *self) {
+int func_ov002_02206454(struct Func02206454Self *self, int unused1) {
     int n = func_ov002_021b9e00(self->f2.bit0, self->f2.field5);
     return n >= func_ov002_021f4194(self);
 }

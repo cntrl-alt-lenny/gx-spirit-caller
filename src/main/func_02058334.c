@@ -1,4 +1,4 @@
-extern int func_020453b4(); /* Original call sites supply only r0, fewer than the four-argument definition. */
+extern int func_020453b4(int);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
 extern char data_02100260[], data_02100280[], data_02100290[];
 typedef struct { int x0; int count; void *items; void *xc; void *x10; } Data;

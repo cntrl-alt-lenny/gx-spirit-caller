@@ -20,9 +20,9 @@ extern int func_ov002_021ca440(int arg0,int arg1);
 extern void func_ov002_021d87dc(int arg0);
 extern void func_ov002_021d8840(unsigned player,unsigned mask);
 extern int func_ov002_021dea34(int a,int b);
-extern int func_ov002_021df708(int arg0,int arg1);
+extern void func_ov002_021df708(int arg0,int arg1);
 /* This caller supplies three arguments to the four-parameter thunk. */
-extern int func_ov002_021e13f4();
+extern void func_ov002_021e13f4();
 extern void func_ov002_021e2818(int player);
 extern int func_ov002_021e286c(int arg0);
 /* Neither call sets r0; the defined parameter is unused. */

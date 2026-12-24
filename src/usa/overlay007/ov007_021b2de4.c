@@ -1,12 +1,6 @@
-/* func_ov007_021b2de4: zero-writer at offset 0.
- *
- *     mov r1, #0x0
- *     str r1, [r0, #0x0]
- *     bx  lr
- *
- * Sets *p = 0. One-call clear/reset.
- */
+#include "../game/ov007_core.h"
 
-void func_ov007_021b2de4(int *p) {
-    *p = 0;
+/* The script player calls this when it closes the script. */
+void Ov007_OnAttackEnd(Script **effect) {
+    *effect = 0;
 }

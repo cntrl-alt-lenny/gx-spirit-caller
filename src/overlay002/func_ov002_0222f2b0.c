@@ -1,6 +1,6 @@
 extern int func_ov002_0223df38(void *self, int flag, int *out);
 extern int func_ov002_0225764c(void *self, int a, int b);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 typedef struct {
     unsigned short bit0 : 1;

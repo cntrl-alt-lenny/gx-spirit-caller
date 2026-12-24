@@ -2,11 +2,11 @@
  * 0x1e, then tail-call func_ov002_02271ab4. */
 #include "game/ov002_selection.h"
 
-extern void func_ov002_02271ab4(void);
+extern int func_ov002_02271ab4(void);
 
-void func_ov002_02273500(void) {
+int func_ov002_02273500(void) {
     if (data_ov002_022cd300.phase == 0) {
         data_ov002_022cd300.phase = 0x1e;
     }
-    func_ov002_02271ab4();
+    return func_ov002_02271ab4();
 }

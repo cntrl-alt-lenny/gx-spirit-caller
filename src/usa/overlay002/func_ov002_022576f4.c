@@ -2,11 +2,11 @@
 
 struct Obj { char _pad[8]; int (*f8)(int, int, int); };
 
-extern struct Obj *func_ov002_0225737c(void);
+extern struct Obj *func_ov002_0225737c(void *);
 
 int func_ov002_022576f4(void *self) {
     int count = 0;
-    struct Obj *r = func_ov002_0225737c();
+    struct Obj *r = func_ov002_0225737c(self);
     int player;
 
     CE288->f_5c0 = 0;

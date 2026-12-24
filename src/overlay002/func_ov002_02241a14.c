@@ -5,7 +5,7 @@ extern int data_ov002_022ce288[];
 extern int data_ov002_022d016c[];
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021af9d0(int player, int event, int id, int arg3);
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 extern void func_ov002_0223dad0(struct S0223dad0 *self, unsigned short val);
 extern void func_ov002_0226b0d0(int arg0, int arg1, int arg2);
 int func_ov002_02241a14(struct Self *self) {

@@ -41,7 +41,7 @@ extern int func_0204a9b0(int);
 extern int func_0204aaf4(int);
 extern void func_02050054(int,int);
 extern int func_02062510(void *);
-extern int func_02062530(int *);
+extern void func_02062530(int *);
 extern void func_02065788(int);
 extern void func_020673dc(Mgr *);
 /* Thunk's preserved r0 is consumed by this caller. */

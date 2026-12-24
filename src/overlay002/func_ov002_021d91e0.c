@@ -5,7 +5,7 @@ extern int func_ov002_021b9ecc(int a, int b);
 extern int func_020310d8(int x);
 extern int func_ov002_021baca8(int a0, int a1, int a2);
 extern void func_ov002_021d479c(u16 a0, u16 a1, u16 a2, u16 a3);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
 void func_ov002_021d91e0(int a, int b, int c) {
     int v = func_ov002_021b9e00(a,b);

@@ -7,7 +7,7 @@ extern struct Global data_ov002_022ce1a8;
 extern unsigned int func_0202b83c(int id);
 extern int func_ov002_021c3afc(int idx);
 extern void func_ov002_021d7a54(int player, void *card, int flag);
-extern int func_ov002_021d8fd0(int a, int b, int c);
+extern void func_ov002_021d8fd0(int a, int b, int c);
 extern int func_ov002_021e26d0(int a, int b);
 extern void func_ov002_0226aec4(int arg0, int arg1);
 extern void func_ov002_0226afa4(int a, int b);

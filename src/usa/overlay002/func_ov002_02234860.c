@@ -18,9 +18,9 @@ extern void func_ov002_021ae320(int, int);
 extern void func_ov002_02259274(int, int, int);
 extern int func_ov002_02257564(int, int, int);
 extern int func_ov002_0225930c(void);
-extern int func_ov002_021d8324(int, int, int, int, int, int, int);
+extern void func_ov002_021d8324(int, int, int, int, int, int, int);
 extern void func_ov002_021d5c68(int, int, int, int);
-extern int func_ov002_021b0b24(int, int);
+extern void func_ov002_021b0b24(int, int);
 #define PLAYER (((Bits *)((char *)self + 2))->bit0)
 int func_ov002_02234860(struct Node0223def4 *self) {
     char buf[0x100];

@@ -5,119 +5,119 @@
     .data       start:0x021cf020 end:0x021cf580 kind:data align:32
     .bss        start:0x021cf580 end:0x021cfb00 kind:bss align:32
 
-src/usa/overlay003/func_ov003_021c9fe8.c:
+src/usa/overlay003/Ov003_UpdateJanken.c:
     complete
     .text start:0x021c9fe8 end:0x021ca02c
 
-src/usa/overlay003/func_ov003_021ca02c.c:
+src/usa/overlay003/Ov003_FinishJanken.c:
     complete
     .text start:0x021ca02c end:0x021ca11c
 
-src/usa/overlay003/func_ov003_021ca11c.c:
+src/usa/overlay003/Ov003_RunJankenScene.c:
     complete
     .text start:0x021ca11c end:0x021ca174
 
-src/usa/overlay003/func_ov003_021ca174.c:
+src/usa/overlay003/Ov003_WriteSpritePaths.c:
     complete
     .text start:0x021ca174 end:0x021ca1d4
 
-src/usa/overlay003/func_ov003_021ca1d4.s:
+src/usa/overlay003/func_ov003_021ca1d4.legacy.c:
     complete
     .text start:0x021ca1d4 end:0x021ca1d8
-src/usa/overlay003/func_ov003_021ca1d8.c:
+src/usa/overlay003/Ov003_DestructJanken.c:
     complete
     .text start:0x021ca1d8 end:0x021ca1dc
-src/usa/overlay003/func_ov003_021ca1dc.s:
+src/usa/overlay003/func_ov003_021ca1dc.c:
     complete
     .text start:0x021ca1dc end:0x021cba28
 
-src/usa/overlay003/func_ov003_021cba28.c:
+src/usa/overlay003/Ov003_FreeSprites.c:
     complete
     .text start:0x021cba28 end:0x021cbca4
-src/usa/overlay003/func_ov003_021cbca4.c:
+src/usa/overlay003/Ov003_AddSprites.c:
     complete
     .text start:0x021cbca4 end:0x021cbd3c
-src/usa/overlay003/func_ov003_021cbd3c.c:
+src/usa/overlay003/Ov003_RunJanken.c:
     complete
     .text start:0x021cbd3c end:0x021cbdb8
-src/usa/overlay003/func_ov003_021cbdb8.c:
+src/usa/overlay003/Ov003_WipeIn.c:
     complete
     .text start:0x021cbdb8 end:0x021cbec0
-src/usa/overlay003/func_ov003_021cbec0.c:
+src/usa/overlay003/Ov003_WipeOut.c:
     complete
     .text start:0x021cbec0 end:0x021cbf88
-src/usa/overlay003/func_ov003_021cbf88.c:
+src/usa/overlay003/Ov003_PlayJanken.c:
     complete
     .text start:0x021cbf88 end:0x021cc768
-src/usa/overlay003/func_ov003_021cc768.s:
+src/usa/overlay003/func_ov003_021cc768.c:
     complete
     .text start:0x021cc768 end:0x021cc94c
-src/usa/overlay003/func_ov003_021cc94c.c:
+src/usa/overlay003/Ov003_ChooseOrder.c:
     complete
     .text start:0x021cc94c end:0x021ccbe4
-src/usa/overlay003/Bg_FillTileRect.c:
+src/usa/overlay003/Ov003_WriteMap.c:
     complete
     .text start:0x021ccbe4 end:0x021ccc44
-src/usa/overlay003/func_ov003_021ccc44.c:
+src/usa/overlay003/Ov003_GetPlayerName.c:
     complete
     .text start:0x021ccc44 end:0x021ccc7c
 
-src/usa/overlay003/func_ov003_021ccc7c.c:
+src/usa/overlay003/Ov003_GetDeckName.c:
     complete
     .text start:0x021ccc7c end:0x021cccb4
 
-src/usa/overlay003/func_ov003_021cccb4.c:
+src/usa/overlay003/Ov003_GetPlayerTitle.c:
     complete
     .text start:0x021cccb4 end:0x021ccd1c
 
-src/usa/overlay003/func_ov003_021ccd1c.c:
+src/usa/overlay003/Ov003_HasSpirit.c:
     complete
     .text start:0x021ccd1c end:0x021ccd68
 
-src/usa/overlay003/func_ov003_021ccd68.c:
+src/usa/overlay003/Ov003_LoadFigure.c:
     complete
     .text start:0x021ccd68 end:0x021cd21c
-src/usa/overlay003/func_ov003_021cd21c.c:
+src/usa/overlay003/Ov003_LoadFigurePart.c:
     complete
     .text start:0x021cd21c end:0x021cd2e4
-src/usa/overlay003/func_ov003_021cd2e4.c:
+src/usa/overlay003/Ov003_AddFigure.c:
     complete
     .text start:0x021cd2e4 end:0x021cd4ec
-src/usa/overlay003/func_ov003_021cd4ec.c:
+src/usa/overlay003/Ov003_AddFigurePart.c:
     complete
     .text start:0x021cd4ec end:0x021cd6a0
-src/usa/overlay003/func_ov003_021cd6a0.c:
+src/usa/overlay003/Ov003_AddCoins.c:
     complete
     .text start:0x021cd6a0 end:0x021ce3a8
-src/usa/overlay003/func_ov003_021ce3a8.c:
+src/usa/overlay003/Ov003_AddOrderBars.c:
     complete
     .text start:0x021ce3a8 end:0x021cea48
-src/usa/overlay003/func_ov003_021cea48.c:
+src/usa/overlay003/Ov003_AddOrderText.c:
     complete
     .text start:0x021cea48 end:0x021ceae8
-src/usa/overlay003/func_ov003_021ceae8.c:
+src/usa/overlay003/Ov003_AddClock.c:
     complete
     .text start:0x021ceae8 end:0x021cecbc
-src/usa/overlay003/func_ov003_021cecbc.c:
+src/usa/overlay003/Ov003_AddSprite.c:
     complete
     .text start:0x021cecbc end:0x021ced78
-src/usa/overlay003/func_ov003_021ced78.c:
+src/usa/overlay003/Ov003_ReceiveMessage.c:
     complete
     .text start:0x021ced78 end:0x021cee3c
 
-src/usa/overlay003/func_ov003_021cee3c.c:
+src/usa/overlay003/Ov003_SendOrder.c:
     complete
     .text start:0x021cee3c end:0x021ceeb0
 
-src/usa/overlay003/func_ov003_021ceeb0.c:
+src/usa/overlay003/Ov003_IsTouchInRect.c:
     complete
     .text start:0x021ceeb0 end:0x021cef28
 
-src/usa/overlay003/func_ov003_021cef28.c:
+src/usa/overlay003/Ov003_IsReleaseInRect.c:
     complete
     .text start:0x021cef28 end:0x021cefa0
 
-src/usa/overlay003/data_ov003_021cf5ec.c:
+src/usa/overlay003/gOv003_Janken.c:
     complete
     .bss start:0x021cf5ec end:0x021cfb00
 
@@ -125,7 +125,7 @@ src/usa/overlay003/bss/data_ov003_bss.s:
     complete
     .bss start:0x021cf580 end:0x021cf5ec
 
-src/usa/overlay003/func_ov003_021c9c80.c:
+src/usa/overlay003/Ov003_InitJanken.c:
     complete
     .text start:0x021c9c80 end:0x021c9fe8
 

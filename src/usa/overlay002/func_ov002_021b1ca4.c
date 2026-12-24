@@ -2,7 +2,7 @@
 
 extern char data_ov002_022cd314[];
 
-extern void *func_ov002_0229cc4c(void *dst, int size);
+extern void func_ov002_0229cc4c(void *dst, int size);
 void func_ov002_021b1ca4(int index) {
     unsigned int next;
     int i, j;

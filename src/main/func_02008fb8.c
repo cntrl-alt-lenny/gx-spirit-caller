@@ -6,9 +6,8 @@ extern State data_02104f3c;
 extern void *func_02007230(void);
 extern int func_02007240(void *a, void *b);
 extern void func_02021008(void);
-/* Original passes only the handle to these four-argument thunks. */
-extern int func_0209bfd4();
-extern int func_0209bfe4();
+extern void func_0209bfd4(int lock_id);
+extern void func_0209bfe4(int lock_id);
 extern void *CARD_IsEnabled(void);
 extern int CARDi_RequestStreamCommand(int,int,int,int,int,int,int,int,int);
 extern void func_02008c84(int,int,int);

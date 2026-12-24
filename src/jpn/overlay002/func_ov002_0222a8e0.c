@@ -4,7 +4,7 @@ struct F2 { u16 player:1; u16 idx:5; u16 rest:10; };
 struct F4 { u16 pad:6; u16 field:9; u16 top:1; };
 struct Node { u16 id; struct F2 f2; struct F4 f4; };
 
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0222a8e0(struct Node *self) {
     int player = self->f2.player;
     int idx = self->f2.idx;

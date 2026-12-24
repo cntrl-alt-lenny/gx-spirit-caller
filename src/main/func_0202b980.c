@@ -2,10 +2,10 @@
  * variant.
  */
 
-extern unsigned int *func_0202b31c(void);
+extern unsigned int *func_0202b31c(int);
 
-int func_0202b980(int unused0) {
-    unsigned int v = *func_0202b31c();
+int func_0202b980(int arg0) {
+    unsigned int v = *func_0202b31c(arg0);
     unsigned int field = (v << 0x1) >> 0x17;
     if (field == 0x1ff) return 0xffff;
     return (int)field * 10;

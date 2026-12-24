@@ -2,56 +2,30 @@ file	header	function	declaration_kept	role	reason
 libs/nitro/func_02093bfc.legacy.c	nitro/os_irq.h	OS_DisableIrq	OS_DisableIrq(void)	not tried	libs/nitro was left alone
 src/main/AllocFromHead_frmheap.legacy_sp3.c	nitro/mi.h	Fill32	extern void Fill32(int value,unsigned int dest,unsigned int size)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/AllocFromTail_frmheap.legacy_sp3.c	nitro/mi.h	Fill32	extern void Fill32(int value,unsigned int dest,unsigned int size)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/AllocatorFreeForExpHeap.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern int NNS_FndFreeToExpHeap(int v)	cause	passes more or fewer arguments
 src/main/ApplyCurrentAnimResult_.legacy_sp3.c	nnsys/g2d.h	NNS_G2dGetCellDataByIdx	extern int NNS_G2dGetCellDataByIdx(int*o,unsigned a1)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/CARDi_TryReadCardDma.legacy.c	nitro/os_cache.h	DC_InvalidateRange	extern void DC_InvalidateRange(unsigned int addr,unsigned int len)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/CARDi_TryReadCardDma.legacy.c	nitro/os_cache.h	DC_StoreRange	extern void DC_StoreRange(unsigned int addr,unsigned int len)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/CARDi_TryReadCardDma.legacy.c	nitro/os_cache.h	DC_WaitWriteBufferEmpty	extern void DC_WaitWriteBufferEmpty(void)	follows	another function of the same header is the cause
-src/main/CARDi_UnlockResource.legacy.c	nitro/os_sync.h	OS_WakeupThread	extern void OS_WakeupThread(void*p,int v)	cause	passes more or fewer arguments
 src/main/CPS_SetThreadPriority.legacy.c	nitro/os_sync.h	OS_SetThreadPriority	extern int OS_SetThreadPriority(char*a0,void*a1)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/CPS_Startup.legacy.c	nitro/os_sync.h	OS_CreateThread	extern void OS_CreateThread(T*,int,int,int*,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/CPS_Startup.legacy.c	nitro/os_sync.h	OS_WakeupThreadDirect	extern void OS_WakeupThreadDirect(ctx_020919d8_t*)	follows	another function of the same header is the cause
-src/main/CPSi_SslCleanup.c	nitro/mi.h	MI_CpuFill8	extern int MI_CpuFill8(void*p,int a,int b)	cause	uses a return value that the function does not give
-src/main/CPSi_TcpListenRaw.legacy.c	nitro/os_sync.h	OS_SleepThread	extern void OS_SleepThread(int a,int b)	cause	passes more or fewer arguments
 src/main/CPSi_md5_result.legacy.c	nitro/cps_hash.h	CPSi_md5_calc	extern void CPSi_md5_calc(void*dst,const void*src,int len)	follows	the file defines a function of this header with its own types
 src/main/CTRDG_Init.legacy.c	nitro/pxi.h	PXI_IsCallbackReady	PXI_IsCallbackReady(int,int)	not tried	another form of declaration
-src/main/CTRDGi_InitTaskInfo.c	nitro/mi.h	MI_CpuFill8	extern int MI_CpuFill8(int a,int b,int c,int d)	cause	passes more or fewer arguments
 src/main/DWC_BM_Init.legacy_sp3.c	nitro/mi.h	MI_CpuFill8	extern void MI_CpuFill8(void*dst,int value,int size)	follows	another function of the same header is the cause
 src/main/DWC_BM_Init.legacy_sp3.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int unused0,int unused1,int unused2)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/DWC_IsBuddyFriendData.c	nitro/dwc_friend.h	DWCi_Acc_GetFlag_DataType	extern int DWCi_Acc_GetFlag_DataType(int a0)	follows	the file defines a function of this header with its own types
-src/main/DWC_IsValidFriendData.legacy_sp3.c	nitro/dwc_friend.h	DWCi_Acc_GetFlag_DataType	extern int DWCi_Acc_GetFlag_DataType(void)	cause	passes more or fewer arguments
 src/main/DWCi_Acc_CreateUserData.legacy_sp3.c	nitro/math_crc.h	MATH_CalcCRC32	extern int MATH_CalcCRC32(int a,int b,int c)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/DWCi_Acc_CreateUserData.legacy_sp3.c	nitro/math_crc.h	MATHi_CRC32InitTableRev	extern void MATHi_CRC32InitTableRev(unsigned int*table,unsigned int poly)	follows	another function of the same header is the cause
-src/main/DWCi_Acc_IsValidLoginId.legacy_sp3.c	nitro/dwc_friend.h	DWCi_Acc_GetFlag_DataType	extern int DWCi_Acc_GetFlag_DataType(void)	cause	passes more or fewer arguments
-src/main/DWCi_Acc_LoginIdToUserName.legacy_sp3.c	nitro/dwc_friend.h	DWCi_Acc_GetUserId	extern unsigned long long DWCi_Acc_GetUserId(void)	cause	passes more or fewer arguments
 src/main/DWCi_SetBuddyFriendData.c	nitro/dwc_friend.h	DWCi_Acc_GetFlag_DataType	extern int DWCi_Acc_GetFlag_DataType(int)	follows	the file defines a function of this header with its own types
-src/main/EraseSync.c	nitro/snd.h	SND_FlushCommand	extern int SND_FlushCommand(int x)	follows	another function of the same header is the cause
-src/main/EraseSync.c	nitro/snd.h	SND_GetCurrentCommandTag	extern int SND_GetCurrentCommandTag(void)	follows	another function of the same header is the cause
-src/main/EraseSync.c	nitro/snd.h	SND_WaitForCommandProc	extern int SND_WaitForCommandProc(int x)	cause	uses a return value that the function does not give
 src/main/FSi_SendCommand.legacy.c	nitro/fs_inner.h	FSi_ReleaseCommand	extern void FSi_ReleaseCommand(void*,int)	follows	the file defines a function of this header with its own types
 src/main/FSi_TranslateCommand.legacy.c	nitro/fs_inner.h	FSi_ReleaseCommand	extern void FSi_ReleaseCommand(void*self,int param2)	follows	the file defines a function of this header with its own types
 src/main/FreeCommandBuffer.legacy_sp3.c	nnsys/fnd.h	NNS_FndAppendListObject	extern void NNS_FndAppendListObject(void*g,int a0)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/G3_MultMtx33.c	nitro/mi.h	MI_Copy36B	extern int MI_Copy36B(int x)	cause	passes more or fewer arguments
-src/main/GXS_LoadBG0Scr.legacy.c	nitro/g2.h	G2S_GetBG0ScrPtr	extern u8* G2S_GetBG0ScrPtr(void*a)	cause	passes more or fewer arguments
-src/main/GXS_LoadBG1Scr.legacy.c	nitro/g2.h	G2S_GetBG1ScrPtr	extern u8* G2S_GetBG1ScrPtr(void*a)	cause	passes more or fewer arguments
-src/main/GX_LoadBG1Char.legacy.c	nitro/g2.h	G2_GetBG1CharPtr	extern u8* G2_GetBG1CharPtr(void*a)	cause	passes more or fewer arguments
-src/main/GX_LoadBG1Scr.legacy.c	nitro/g2.h	G2_GetBG1ScrPtr	extern u8* G2_GetBG1ScrPtr(void*a)	cause	passes more or fewer arguments
-src/main/GX_LoadBG2Char.legacy.c	nitro/g2.h	G2_GetBG2CharPtr	extern u8* G2_GetBG2CharPtr(void*a)	cause	passes more or fewer arguments
-src/main/GX_LoadBG2Scr.legacy.c	nitro/g2.h	G2_GetBG2ScrPtr	extern u8* G2_GetBG2ScrPtr(void*a)	cause	passes more or fewer arguments
-src/main/GX_LoadBG3Char.legacy.c	nitro/g2.h	G2_GetBG3CharPtr	extern u8* G2_GetBG3CharPtr(void*a)	cause	passes more or fewer arguments
-src/main/GX_LoadBG3Scr.legacy.c	nitro/g2.h	G2_GetBG3ScrPtr	extern u8* G2_GetBG3ScrPtr(void*a)	cause	passes more or fewer arguments
 src/main/GX_LoadBGPltt.legacy.c	nitro/mi.h	MI_DmaCopy16	extern void MI_DmaCopy16(int ch,void*src,int dst,unsigned int n)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/GX_LoadBGPltt.legacy.c	nitro/mi.h	MIi_CpuCopy16	extern void MIi_CpuCopy16(void*src,int dst,unsigned int n)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/InitHeapSection.c	nnsys/fnd.h	NNS_FndInitList	extern int NNS_FndInitList(int a,int b,int c,int d)	cause	passes more or fewer arguments
-src/main/MBi_SetParentPieceBuffer.c	nitro/mi.h	MI_CpuFill8	extern int MI_CpuFill8(int a,int b,int c)	cause	uses a return value that the function does not give
 src/main/NNS_G2dGetNewOamManagerInstance.legacy_sp3.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/NNS_G3dGeBufferOP_N.c	nnsys/g3d_ge.h	NNS_G3dGeFlushBuffer	extern void NNS_G3dGeFlushBuffer(void)	follows	the file defines a function of this header with its own types
-src/main/NNS_G3dGeSendDL.legacy_sp3.c	nnsys/g3d_ge.h	NNS_G3dGeBufferOP_N	extern int NNS_G3dGeBufferOP_N(int a,void*b,int c)	cause	uses a return value that the function does not give
-src/main/NNS_G3dGeSendDL.legacy_sp3.c	nnsys/g3d_ge.h	NNS_G3dGeFlushBuffer	extern void NNS_G3dGeFlushBuffer(void)	follows	another function of the same header is the cause
 src/main/NNS_SndArcPlayerStartSeqArc.legacy_sp3.c	nnsys/snd_arc.h	NNS_SndArcGetFileAddress	extern void* NNS_SndArcGetFileAddress(void*x)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/NNS_SndArcPlayerStartSeqArcEx.legacy_sp3.c	nnsys/snd_arc.h	NNS_SndArcGetFileAddress	extern void* NNS_SndArcGetFileAddress(void*p)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/NNSi_FndFinalizeHeap.c	nnsys/fnd.h	NNS_FndRemoveListObject	extern int NNS_FndRemoveListObject(int a,int b)	cause	uses a return value that the function does not give
-src/main/NNSi_G3dSendJointSRTMaya.legacy_sp3.c	nnsys/g3d_ge.h	NNS_G3dGeBufferOP_N	extern int NNS_G3dGeBufferOP_N(int id,char*p,int n)	cause	uses a return value that the function does not give
 src/main/NNSi_SndArcLoadFile.legacy_sp3.c	nitro/os_cache.h	DC_StoreRange	extern void DC_StoreRange(int p,int n)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/NNSi_SndArcLoadSeq.legacy_sp3.c	nnsys/snd_arc.h	NNS_SndArcGetFileAddress	extern int NNS_SndArcGetFileAddress(void*a)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/NNSi_SndFaderSet.legacy_sp3.c	nnsys/snd.h	NNSi_SndFaderGet	extern int NNSi_SndFaderGet(struct Func0208b0a4Self*self)	follows	the file defines a function of this header with its own types
@@ -66,19 +40,11 @@ src/main/OS_SetThreadPriority.legacy.c	nitro/os_sync.h	OSi_RescheduleThread	exte
 src/main/OS_UnlockMutex.legacy.c	nitro/os_sync.h	OS_WakeupThread	extern void OS_WakeupThread(Container*c)	follows	the file defines a function of this header with its own types
 src/main/OS_WakeupThread.legacy.c	nitro/os_sync.h	OSi_RescheduleThread	extern void OSi_RescheduleThread(void)	follows	the file defines a function of this header with its own types
 src/main/OS_WakeupThreadDirect.legacy.c	nitro/os_sync.h	OSi_RescheduleThread	extern void OSi_RescheduleThread(void)	follows	the file defines a function of this header with its own types
-src/main/OSi_ExitThread_Destroy.legacy.c	nitro/os_sync.h	OS_DisableScheduler	extern void OS_DisableScheduler(void*param0)	cause	passes more or fewer arguments
-src/main/OSi_ExitThread_Destroy.legacy.c	nitro/os_sync.h	OS_EnableScheduler	extern void OS_EnableScheduler(void)	follows	another function of the same header is the cause
-src/main/OSi_ExitThread_Destroy.legacy.c	nitro/os_sync.h	OS_WakeupThread	extern void OS_WakeupThread(void*param0)	follows	another function of the same header is the cause
 src/main/PM_GetLEDPatternAsync.legacy.c	nitro/pm.h	PMi_Lock	extern int PMi_Lock(void)	follows	another function of the same header is the cause
 src/main/PM_GetLEDPatternAsync.legacy.c	nitro/pm.h	PMi_SendPxiData	extern void PMi_SendPxiData(void*p)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/PMi_SendLEDPatternCommandAsync.legacy.c	nitro/pm.h	PMi_Lock	extern int PMi_Lock(int a,int b,int c)	cause	passes more or fewer arguments
-src/main/PMi_SendLEDPatternCommandAsync.legacy.c	nitro/pm.h	PMi_SendPxiData	extern void PMi_SendPxiData(int x)	follows	another function of the same header is the cause
 src/main/SND_GetChannelStatus.legacy.c	nitro/os_cache.h	DC_InvalidateRange	extern int DC_InvalidateRange(int p,int k)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/SND_GetPlayerStatus.legacy.c	nitro/os_cache.h	DC_InvalidateRange	extern int DC_InvalidateRange(int p,int k)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/SNDi_GetFinishedCommandTag.legacy.c	nitro/os_cache.h	DC_InvalidateRange	extern int DC_InvalidateRange(int p,int k)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/SOCL_WriteTo.legacy.c	nitro/os_sync.h	OS_LockMutex	extern int OS_LockMutex(void*p)	cause	uses a return value that the function does not give
-src/main/SOCL_WriteTo.legacy.c	nitro/os_sync.h	OS_TryLockMutex	extern int OS_TryLockMutex(void*p)	follows	another function of the same header is the cause
-src/main/SOCL_WriteTo.legacy.c	nitro/os_sync.h	OS_UnlockMutex	extern int OS_UnlockMutex(void*p)	follows	another function of the same header is the cause
 src/main/SOCLi_ConsumeCPSBuffer.legacy.c	nitro/cps_soc.h	CPS_SocConsume	extern void CPS_SocConsume(void*p)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/SOCLi_ExecCommandPacket.legacy.c	nitro/os_sync.h	OS_InitMessageQueue	extern void OS_InitMessageQueue(void*out1,int a1,int a2)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/SOCLi_ExecCommandPacket.legacy.c	nitro/os_sync.h	OS_ReceiveMessage	extern int OS_ReceiveMessage(void*in1,int*out,int flag)	follows	another function of the same header is the cause
@@ -93,10 +59,7 @@ src/main/SOCLi_InitCommandPipe.legacy.c	nitro/os_sync.h	OS_InitMutex	extern void
 src/main/SOCLi_InitCommandPipe.legacy.c	nitro/os_sync.h	OS_WakeupThreadDirect	extern void OS_WakeupThreadDirect(void*p)	follows	another function of the same header is the cause
 src/main/SOCLi_StartupCommandPacketQueue.legacy.c	nitro/os_sync.h	OS_InitMessageQueue	extern void OS_InitMessageQueue(void*p,int a1,int a2)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/SOCLi_StartupSocket.legacy.c	nitro/mi.h	MI_CpuFill8	extern void MI_CpuFill8(void*a,int b,void*c)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/WCMi_EntryApList.legacy.c	nitro/wcm.h	WCMi_GetSystemWork	extern void* WCMi_GetSystemWork(void*a,int b)	cause	passes more or fewer arguments
 src/main/WM_ReadStatus.legacy.c	nitro/os_cache.h	DC_InvalidateRange	extern int DC_InvalidateRange(int p,int k)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/WM_Reset.legacy.c	nitro/wm.h	WMi_CheckIdle	extern int WMi_CheckIdle(int a0)	cause	passes more or fewer arguments
-src/main/WM_Reset.legacy.c	nitro/wm.h	WMi_CheckStateEx	extern int WMi_CheckStateEx(int a,int b)	follows	another function of the same header is the cause
 src/main/WM_SetIndCallback.legacy.c	nitro/wm.h	WMi_CheckInitialized	extern int WMi_CheckInitialized(void)	follows	another function of the same header is the cause
 src/main/WM_SetIndCallback.legacy.c	nitro/wm.h	WMi_GetSystemWork	extern obj_0209e8d0_t* WMi_GetSystemWork(void)	cause	uses the returned object by its fields
 src/main/WM_StepDataSharing.legacy.c	nitro/mi.h	MIi_CpuCopy16	extern void MIi_CpuCopy16(int unused0,int unused1,int unused2)	cause	mixes numbers and addresses, or signed and unsigned text
@@ -116,10 +79,6 @@ src/main/auth_cert.legacy.c	nitro/cps_hash.h	CPSi_sha1_result	extern void CPSi_s
 src/main/date2sec.legacy.c	nitro/rtc.h	RTC_ConvertDateTimeToSecond	extern int RTC_ConvertDateTimeToSecond(void*a,void*b)	cause	code changes with the shared declaration
 src/main/date2sec.legacy.c	nitro/rtc.h	RTC_GetDate	extern void RTC_GetDate(void*a)	follows	another function of the same header is the cause
 src/main/date2sec.legacy.c	nitro/rtc.h	RTC_GetTime	extern void RTC_GetTime(void*b)	follows	another function of the same header is the cause
-src/main/func_02005d0c.c	nitro/mi.h	MIi_CpuClearFast	extern int MIi_CpuClearFast(int a,int b,int c)	cause	uses a return value that the function does not give
-src/main/func_020068b4.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern int NNS_FndFreeToExpHeap(int a,int b)	cause	uses a return value that the function does not give
-src/main/func_0201d910.c	nitro/gx_load.h	GX_LoadBG3Scr	extern int GX_LoadBG3Scr(int a0,int a1,int a2)	cause	uses a return value that the function does not give
-src/main/func_0201d910.c	nitro/mi.h	MIi_CpuCopy16	extern int MIi_CpuCopy16(int a0,int a1,int a2)	cause	uses a return value that the function does not give
 src/main/func_0201f0f4.c	nitro/mi.h	MIi_CpuCopy16	MIi_CpuCopy16(const void*src,void*dst,u32 size)	not tried	another Worker has the file
 src/main/func_0201f0f4.c	nitro/os_cache.h	DC_FlushRange	DC_FlushRange(void*start,u32 size)	not tried	another Worker has the file
 src/main/func_0201f0f4.c	nitro/os_cache.h	DC_InvalidateRange	DC_InvalidateRange(void*start,u32 size)	not tried	another Worker has the file
@@ -129,12 +88,6 @@ src/main/func_0201f0f4.c	nitro/os_irq.h	OS_RestoreIrq	OS_RestoreIrq(int state)	n
 src/main/func_0201f0f4.c	nitro/wm_state.h	WM_GetAllowedChannel	WM_GetAllowedChannel(void)	not tried	another Worker has the file
 src/main/func_0201f0f4.c	nitro/wm_state.h	WM_GetDispersionScanPeriod	WM_GetDispersionScanPeriod(void)	not tried	another Worker has the file
 src/main/func_0202d194.legacy_sp3.c	nitro/mi.h	MIi_CpuClearFast	extern void MIi_CpuClearFast(int,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/func_02032370.c	nitro/mi.h	MI_CpuFill8	extern void* MI_CpuFill8(void*dst,int val,int len)	cause	uses a return value that the function does not give
-src/main/func_02036060.c	nitro/snd.h	SND_FlushCommand	extern int SND_FlushCommand(int x)	follows	another function of the same header is the cause
-src/main/func_02036060.c	nitro/snd.h	SND_GetCurrentCommandTag	extern int SND_GetCurrentCommandTag(void)	follows	another function of the same header is the cause
-src/main/func_02036060.c	nitro/snd.h	SND_WaitForCommandProc	extern int SND_WaitForCommandProc(int x)	cause	uses a return value that the function does not give
-src/main/func_02038c84.c	nnsys/fnd_heap.h	NNS_FndAllocFromExpHeapEx	extern int NNS_FndAllocFromExpHeapEx(int a,int b)	cause	passes more or fewer arguments
-src/main/func_02038c98.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern int NNS_FndFreeToExpHeap(int a,void*b)	cause	uses a return value that the function does not give
 src/main/func_0203953c.c	nnsys/snd_arc.h	NNS_SndArcGetFileAddress	extern unsigned int NNS_SndArcGetFileAddress(unsigned int idx)	follows	another function of the same header is the cause
 src/main/func_0203953c.c	nnsys/snd_arc.h	NNS_SndArcSetFileAddress	extern unsigned int NNS_SndArcSetFileAddress(int idx,void*arg)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_0203f6a0.legacy_sp3.c	runtime/string.h	memcmp	extern int memcmp(int,void*,int)	cause	mixes numbers and addresses, or signed and unsigned text
@@ -155,7 +108,6 @@ src/main/func_02048c68.legacy_sp3.c	nitro/dwc_friend.h	DWC_IsBuddyFriendData	ext
 src/main/func_02048c68.legacy_sp3.c	nitro/dwc_friend.h	DWC_SetGsProfileId	extern void DWC_SetGsProfileId(void*self,int a1)	follows	another function of the same header is the cause
 src/main/func_02048c68.legacy_sp3.c	nitro/dwc_friend.h	DWCi_SetBuddyFriendData	extern void DWCi_SetBuddyFriendData(int a0)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_0204f0a8.legacy_sp3.c	nitro/os_format.h	OS_SNPrintf	extern int OS_SNPrintf(signed char*buffer,int bufsz,const signed char*format,...)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/func_020526b8.c	nitro/os_time.h	OS_GetTick	extern long long OS_GetTick(Elem020526b8*,int)	cause	passes more or fewer arguments
 src/main/func_02053488.legacy_sp3.c	nitro/os_format.h	OS_SNPrintf	extern void OS_SNPrintf(int,int,void*,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_0205428c.legacy_sp3.c	runtime/string.h	memcpy	extern void memcpy(int,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_020552dc.legacy_sp3.c	runtime/string.h	strcpy	extern void strcpy(int val,void*self)	cause	mixes numbers and addresses, or signed and unsigned text
@@ -173,24 +125,9 @@ src/main/func_02067154.legacy_sp3.c	runtime/string_compare.h	strcmp	extern int s
 src/main/func_02068a20.legacy_sp3.c	runtime/stdio.h	atol	extern int atol()	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_02068b1c.c	runtime/stdio.h	sprintf	extern void sprintf(rec_02068b1c_t*out,unsigned char*src)	cause	uses the returned object by its fields
 src/main/func_0207f138.legacy_sp3.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/func_0207f4e8.c	nitro/mi.h	MIi_CpuCopy16	extern int MIi_CpuCopy16(int a,int b)	cause	passes more or fewer arguments
-src/main/func_02087444.legacy_sp3.c	nitro/snd.h	SND_FlushCommand	extern void SND_FlushCommand(int a)	follows	another function of the same header is the cause
-src/main/func_02087444.legacy_sp3.c	nitro/snd.h	SND_GetCurrentCommandTag	extern int SND_GetCurrentCommandTag(void)	follows	another function of the same header is the cause
-src/main/func_02087444.legacy_sp3.c	nitro/snd.h	SND_WaitForCommandProc	extern int SND_WaitForCommandProc(int a)	cause	uses a return value that the function does not give
 src/main/func_02088620.legacy_sp3.c	nitro/os_cache.h	DC_InvalidateRange	extern void DC_InvalidateRange(int a,int b)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/func_02089e70.legacy_sp3.c	nnsys/snd_arc.h	NNS_SndArcGetFileAddress	extern int NNS_SndArcGetFileAddress(void)	cause	passes more or fewer arguments
-src/main/func_02089e70.legacy_sp3.c	nnsys/snd_arc.h	NNS_SndArcSetFileAddress	extern void NNS_SndArcSetFileAddress(void*a0,int a1)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/func_02089e70.legacy_sp3.c	nnsys/snd_arc_info.h	NNS_SndArcGetCurrent	extern int NNS_SndArcGetCurrent(void)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_02089ee8.legacy_sp3.c	nnsys/snd_arc_info.h	NNS_SndArcGetCurrent	extern int NNS_SndArcGetCurrent(void)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_0208ae34.legacy_sp3.c	nitro/os_cache.h	DC_FlushRange	extern void DC_FlushRange(int a,int b)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/func_0208f6b0.legacy.c	nitro/g2.h	G2S_GetBG3CharPtr	extern u8* G2S_GetBG3CharPtr(void*a)	cause	passes more or fewer arguments
-src/main/func_0208f780.legacy.c	nitro/g2.h	G2S_GetBG2CharPtr	extern u8* G2S_GetBG2CharPtr(void*a)	cause	passes more or fewer arguments
-src/main/func_0208f988.legacy.c	nitro/g2.h	G2_GetBG0CharPtr	extern u8* G2_GetBG0CharPtr(void*a)	cause	passes more or fewer arguments
-src/main/func_0208f9f0.legacy.c	nitro/g2.h	G2S_GetBG3ScrPtr	extern u8* G2S_GetBG3ScrPtr(void*a)	cause	passes more or fewer arguments
-src/main/func_0208fac0.legacy.c	nitro/g2.h	G2S_GetBG2ScrPtr	extern u8* G2S_GetBG2ScrPtr(void*a)	cause	passes more or fewer arguments
-src/main/func_0208fcc8.legacy.c	nitro/g2.h	G2_GetBG0ScrPtr	extern u8* G2_GetBG0ScrPtr(void*a)	cause	passes more or fewer arguments
-src/main/func_020952d0.c	nitro/os_sync.h	OS_UnlockMutex	extern int OS_UnlockMutex(void*p)	cause	uses a return value that the function does not give
-src/main/func_020952e4.c	nitro/os_sync.h	OS_LockMutex	extern int OS_LockMutex(void*p)	cause	uses a return value that the function does not give
 src/main/func_020a0a4c.legacy.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_020a2cbc.legacy.c	nitro/os_cache.h	DC_FlushRange	extern void DC_FlushRange(int c,int roundedA)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_020a2cbc.legacy.c	nitro/os_cache.h	DC_WaitWriteBufferEmpty	extern void DC_WaitWriteBufferEmpty(void)	follows	another function of the same header is the cause
@@ -205,8 +142,6 @@ src/main/func_020a3f48.legacy.c	nitro/mi.h	Fill32	extern void Fill32(int,int,int
 src/main/func_020a3f48.legacy.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_020a41f8.legacy.c	nitro/mi.h	MI_DmaCopy16	extern void MI_DmaCopy16(u32 dmaNo,u32 src,u32 dest,u32 size)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_020a41f8.legacy.c	nitro/mi.h	MIi_CpuCopy16	extern void MIi_CpuCopy16(int src,int dst,int size)	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/func_020a5654.c	nitro/mi.h	MI_CpuFill8	extern int MI_CpuFill8(int a,int b,int c,int d)	cause	passes more or fewer arguments
-src/main/func_020a5864.c	nitro/mi.h	MI_CpuFill8	extern int MI_CpuFill8(int a,int b,int c,int d)	cause	passes more or fewer arguments
 src/main/func_020a591c.legacy.c	nitro/os_sync.h	OS_ExitThread	extern void OS_ExitThread(void)	follows	another function of the same header is the cause
 src/main/func_020a591c.legacy.c	nitro/os_sync.h	OS_GetThreadPriority	extern int OS_GetThreadPriority(void*p)	follows	another function of the same header is the cause
 src/main/func_020a591c.legacy.c	nitro/os_sync.h	OS_SetThreadPriority	extern int OS_SetThreadPriority(char*a0,void*a1)	cause	mixes numbers and addresses, or signed and unsigned text
@@ -215,9 +150,6 @@ src/main/func_020a5e04.legacy.c	nitro/pxi.h	PXI_SendWordByFifo	PXI_SendWordByFif
 src/main/get_rootCA.legacy.c	runtime/string_compare.h	strcmp	extern int strcmp(int*a,void*b)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/init.legacy_sp3.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int unused0,int unused1,int unused2)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/initPage.legacy_sp3.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int unused0,int unused1,int unused2)	cause	mixes numbers and addresses, or signed and unsigned text
-src/overlay000/func_ov000_021adb9c.c	nitro/mi.h	MIi_CpuClearFast	extern int MIi_CpuClearFast(int a,void*b,int c)	cause	uses a return value that the function does not give
-src/overlay000/func_ov000_021adbdc.c	nitro/mi.h	MIi_CpuClearFast	extern int MIi_CpuClearFast(int a,void*b,int c)	cause	uses a return value that the function does not give
-src/overlay002/func_ov002_0229cd5c.c	nitro/mi.h	MI_CpuFill8	extern void* MI_CpuFill8(void*dst,int value,int size)	cause	uses a return value that the function does not give
 src/overlay002/func_ov002_022ad5d8.cpp	nnsys/g2d.h	NNS_G2dEntryOamManagerOam	NNS_G2dEntryOamManagerOam(void*queue,const void*sprite,int count)	not tried	another form of declaration
 src/overlay004/func_ov004_021cfe08.c	nitro/gx.h	GX_SetBankForBGExtPltt	GX_SetBankForBGExtPltt(int)	not tried	one line declares several functions
 src/overlay004/func_ov004_021cfe08.c	nitro/gx.h	GX_SetBankForTex	GX_SetBankForTex(int)	not tried	one line declares several functions
@@ -262,39 +194,7 @@ src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GXx_SetMasterBrightness_	GXx_Set
 src/overlay006/func_ov006_021b9dec.c	nitro/os_format.h	OS_SPrintf	extern int OS_SPrintf(int x,void*y)	cause	mixes numbers and addresses, or signed and unsigned text
 src/overlay006/func_ov006_021caea8.c	nitro/g2.h	G2S_GetBG2CharPtr	extern int G2S_GetBG2CharPtr(void)	cause	code changes with the shared declaration
 src/overlay006/func_ov006_021caea8.c	nitro/g2.h	G2S_GetBG2ScrPtr	extern int G2S_GetBG2ScrPtr(void)	follows	another function of the same header is the cause
-src/overlay008/func_ov008_021aaab4.c	nitro/g2.h	G2_GetBG1ScrPtr	G2_GetBG1ScrPtr(void)	not tried	one line declares several functions
-src/overlay008/func_ov008_021aaab4.c	nitro/g2.h	G2_GetBG2ScrPtr	G2_GetBG2ScrPtr(void)	not tried	one line declares several functions
-src/overlay010/func_ov010_021b2ddc.c	nitro/mi.h	MIi_CpuClear16	extern int MIi_CpuClear16(int a,int b,int c)	cause	uses a return value that the function does not give
-src/overlay010/ov010_021b2864.c	nitro/mi.h	Fill32	extern int Fill32(int zero_tag,int x,int sz)	cause	uses a return value that the function does not give
 src/overlay011/func_ov011_021cb574.c	nitro/gx.h	GX_DispOn	GX_DispOn(void)	not tried	one line declares several functions
-src/overlay015/func_ov015_021b2ddc.c	nitro/mi.h	MIi_CpuClear16	extern int MIi_CpuClear16(int a,int b,int c)	cause	uses a return value that the function does not give
-src/overlay015/func_ov015_021b3528.cpp	nitro/g2.h	G2x_SetBlendAlpha_	void G2x_SetBlendAlpha_(int reg,int first,int second,int a,int b)	cause	C++ is stricter about the types of the arguments
-src/overlay015/func_ov015_021b3528.cpp	nitro/g2.h	Vram_GetBankBaseCD	void* Vram_GetBankBaseCD(void)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_DispOn	void GX_DispOn(void)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_SetBankForBG	void GX_SetBankForBG(int mode)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_SetBankForBGExtPltt	void GX_SetBankForBGExtPltt(u16 bank)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_SetBankForLCDC	void GX_SetBankForLCDC(int banks)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_SetBankForOBJ	void GX_SetBankForOBJ(u16 bank)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_SetBankForSubBG	void GX_SetBankForSubBG(u16 bank)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_SetBankForSubBGExtPltt	void GX_SetBankForSubBGExtPltt(u16 bank)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_SetBankForSubOBJ	void GX_SetBankForSubOBJ(u16 bank)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GX_SetGraphicsMode	void GX_SetGraphicsMode(u32 a,u32 b,u32 c)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/gx.h	GXx_SetMasterBrightness_	void GXx_SetMasterBrightness_(int reg,int level)	cause	C++ is stricter about the types of the arguments
-src/overlay015/func_ov015_021b3528.cpp	nitro/mi.h	Copy32	void Copy32(const void*src,void*dest,int size)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/mi.h	Fill32	void Fill32(int value,void*dest,int size)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/mi.h	MI_CpuFill8	void MI_CpuFill8(void*dest,int value,int size)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nitro/mi.h	MIi_CpuClearFast	void MIi_CpuClearFast(int value,int dest,int size)	cause	C++ is stricter about the types of the arguments
-src/overlay015/func_ov015_021b3528.cpp	nnsys/fnd.h	NNS_FndInitAllocatorForExpHeap	void NNS_FndInitAllocatorForExpHeap(Heap*heap,int a,int b)	cause	C++ is stricter about the types of the arguments
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dApplyOamManagerToHW	void NNS_G2dApplyOamManagerToHW(Sprites*sprites)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dEntryOamManagerOam	int NNS_G2dEntryOamManagerOam(Sprites*sprites,Oam*entries,u16 count)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dGetAnimSequenceByIdx	int NNS_G2dGetAnimSequenceByIdx(Archive*archive,u32 index)	cause	C++ is stricter about the types of the arguments
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dGetCellDataByIdx	int NNS_G2dGetCellDataByIdx(int*layout,u32 index)	cause	C++ is stricter about the types of the arguments
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dInitCellAnimation	void NNS_G2dInitCellAnimation(Animation*animation,int cell,int*layout)	cause	C++ is stricter about the types of the arguments
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dInitOamManagerModule	void NNS_G2dInitOamManagerModule(void)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dResetOamManagerBuffer	void NNS_G2dResetOamManagerBuffer(Sprites*sprites)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dSetCellAnimationSpeed	void NNS_G2dSetCellAnimationSpeed(Animation*animation,int speed)	follows	another function of the same header is the cause
-src/overlay015/func_ov015_021b3528.cpp	nnsys/g2d.h	NNS_G2dTickCellAnimation	int NNS_G2dTickCellAnimation(Animation*animation,int time)	follows	another function of the same header is the cause
-src/overlay015/ov015_021b2864.c	nitro/mi.h	Fill32	extern int Fill32(int zero_tag,int x,int sz)	cause	uses a return value that the function does not give
 src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dApplyOamManagerToHW	extern void NNS_G2dApplyOamManagerToHW(SpriteManager*manager)	follows	another function of the same header is the cause
 src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dEntryOamManagerOam	extern int NNS_G2dEntryOamManagerOam(SpriteManager*manager,Sprite*sprites,u16 count)	follows	another function of the same header is the cause
 src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dGetAnimSequenceByIdx	extern int NNS_G2dGetAnimSequenceByIdx(AnimationBank*bank,u32 index)	follows	another function of the same header is the cause

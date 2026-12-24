@@ -2,7 +2,7 @@
 
 extern int func_0205add8(void *a, char *b, char *c);
 extern int func_0205ae18(void *a, char *b, char *c);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern char data_021006e4[];
 extern char data_021006e8[];
 extern char data_02100764[];

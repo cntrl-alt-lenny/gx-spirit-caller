@@ -33,14 +33,6 @@
   },
   {
     "module": "main",
-    "name": "data_0219190b",
-    "addr": "0x0219190b",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "data_0219b2d4",
     "addr": "0x0219b2d4",
     "eur_kind": "bss",
@@ -289,17 +281,9 @@
   },
   {
     "module": "ov003",
-    "name": "data_ov003_021cf588",
+    "name": "gOv003_BustupNcerFormat",
     "addr": "0x021cf588",
     "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov004",
-    "name": "data_ov004_02210fdc",
-    "addr": "0x02210fdc",
-    "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },
@@ -512,14 +496,6 @@
     "jpn_kind": "bss"
   },
   {
-    "module": "ov010",
-    "name": "data_ov010_021b8b2c",
-    "addr": "0x021b8b2c",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov011",
     "name": "data_ov011_021d3f20",
     "addr": "0x021d3f20",
@@ -585,23 +561,15 @@
   },
   {
     "module": "ov015",
-    "name": "data_ov015_021b5ce4",
+    "name": "gOv015_PathMailIndex",
     "addr": "0x021b5ce4",
     "eur_kind": "data",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },
   {
-    "module": "ov015",
-    "name": "data_ov015_021b5d14",
-    "addr": "0x021b5d14",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov016",
-    "name": "data_ov016_021bab44",
+    "name": "gOv016_Menu",
     "addr": "0x021bab44",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -636,14 +604,6 @@
     "name": "gOv017_Player",
     "addr": "0x021b8894",
     "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov018",
-    "name": "data_ov018_021ad7a4",
-    "addr": "0x021ad7a4",
-    "eur_kind": "data",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },

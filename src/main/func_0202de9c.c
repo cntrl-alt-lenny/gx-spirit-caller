@@ -1,10 +1,10 @@
 /* func_0202de9c: 16-case (0..15) dense switch on func_0202b8d8(), returning a
  * small constant per case (default 0). Compiles to cmp #0xf + addls pc,pc jump
  * table. Proven recipe: func_ov013_021ca618 (switch returning constants). */
-extern int func_0202b8d8(void);
+extern int func_0202b8d8(int);
 
-int func_0202de9c(int unused0) {
-    switch (func_0202b8d8()) {
+int func_0202de9c(int arg0) {
+    switch (func_0202b8d8(arg0)) {
     case 0:  return 0;
     case 1:  return 1;
     case 2:  return 3;

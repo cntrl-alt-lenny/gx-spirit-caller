@@ -7,7 +7,7 @@ typedef struct { char _pad[0x64]; unsigned int flag; } ctx_020919d8_t;
 extern A2_02072544_t *find_socket(A0_02072544_t *a0, A1_02072544_t *a1);
 extern void tcp_send_rst(void *a, void *b, void *c, int d);
 extern void parse_mss(unsigned char *packet, void *connection);
-extern int tck_send_ack(int a, int b);
+extern void tck_send_ack(int a, int b);
 static inline unsigned short Swap16(int value) { return (value >> 8) | (value << 8); }
 static inline unsigned int Read32(unsigned short *p) { return (Swap16(p[0]) << 16) | Swap16(p[1]); }
 void dt_synack(A0_02072544_t *header, unsigned short *packet, void *arg)

@@ -20,11 +20,11 @@ extern char data_021040ac[],data_ov002_022cd3f4[],data_ov002_022ce950[],data_ov0
 extern struct { int mode, player; } data_ov002_022cd73c;
 extern Card data_ov002_022d0250[];
 extern int data_ov002_022d1400[];
-extern int func_0202bb40(int,int),func_0202e234(int),func_020317e0(int),func_020373cc(int,int,int,int);
+extern void func_0202bb40(int,int);
+extern int func_0202e234(int),func_020317e0(int),func_020373cc(int,int,int,int);
 extern unsigned int func_ov002_021b947c(u16);
 extern int func_ov002_021b9e00(int,int),func_ov002_021b9e48(int,int);
-/* The original caller supplies only two registers; the C thunk has four parameters. */
-extern int func_ov002_021b9e90();
+extern int func_ov002_021b9e90(int, int);
 /* Original passes 32-bit int in case 32 without u16 narrowing; func_ov002_0229a060.c uses unsigned short. */
 extern int func_ov002_021c9504(int,int,int),func_ov002_02299d34(void),func_ov002_0229a060(int);
 extern void func_ov002_0229a414(int),func_ov002_0229a68c(int,int);

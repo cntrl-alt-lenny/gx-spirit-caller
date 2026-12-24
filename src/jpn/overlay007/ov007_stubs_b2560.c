@@ -1,11 +1,9 @@
-/* ov007: trivial `bx lr` stubs.
- *
- * Each is an empty function mwcc emits as the single-instruction `bx lr`. Not renamed: dsd's
- * `func_<module>_<addr>` is canonical until a caller-context name surfaces.
- */
+#include "../game/ov007_core.h"
 
-void func_ov007_021b2460(void) {
+/* Called for gOv007_Menu when the overlay is loaded and when its objects are destroyed. Both have
+ * nothing to do. */
+void Ov007_ConstructMenu(EffectMenu *menu) {
 }
 
-void func_ov007_021b2464(void) {
+void Ov007_DestructMenu(EffectMenu *menu) {
 }

@@ -11,7 +11,7 @@ typedef struct {
 extern int func_ov002_021b99c8(int a, int b);
 extern int func_ov002_021bc538(int arg0);
 extern int func_ov002_021ca310(int arg0, int arg1);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_0222eb60(Ov002_ec50_Self *self) {
     int r4;

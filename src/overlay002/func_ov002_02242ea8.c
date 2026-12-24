@@ -5,7 +5,7 @@
 typedef unsigned short u16;
 typedef struct { u16 f0, f2; u16 : 6; u16 field9 : 9; u16 : 1; u16 f6, f8; } Obj;
 extern int func_ov002_022575c8(void *self, int a, int b);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 void func_ov002_02242ea8(Obj *self) {
     int outer;

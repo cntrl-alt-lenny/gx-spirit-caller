@@ -19,7 +19,7 @@ extern void func_02005298(void *a, int b, int c, int d, int e, int f);
 extern void func_02005374(void *a, int b, int c, int d, int e, int f);
 extern int func_0201d4b4(int sel);
 extern int func_0201d530(int sel);
-extern int func_ov000_021adbdc(void);
+extern void func_ov000_021adbdc(void);
 extern int func_ov000_021add24(int a0,int a1,int a2);
 void func_ov000_021add44(char *arg, int flag) {
     int vram;

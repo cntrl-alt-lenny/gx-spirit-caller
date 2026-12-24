@@ -9,9 +9,9 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int func_ov002_0229d32c(void *p);
+extern void func_ov002_0229d32c(void *p);
 
-int func_ov002_0229e844(char *p) {
+void func_ov002_0229e844(char *p) {
     func_ov002_0229d32c(p);
-    return func_ov002_0229d32c(p + 0x14);
+    func_ov002_0229d32c(p + 0x14);
 }

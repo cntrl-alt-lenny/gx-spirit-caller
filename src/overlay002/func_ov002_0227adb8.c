@@ -8,8 +8,8 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int func_ov002_0227ac64(int side, void *p, int c, int d, int e);
+extern void func_ov002_0227ac64(int side, void *p, int c, int d, int e);
 
-int func_ov002_0227adb8(int side, void *p, int c, int d) {
-    return func_ov002_0227ac64(side, p, c, 2, d);
+void func_ov002_0227adb8(int side, void *p, int c, int d) {
+    func_ov002_0227ac64(side, p, c, 2, d);
 }

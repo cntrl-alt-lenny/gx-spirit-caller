@@ -7,7 +7,7 @@ extern int data_020b4674;
 extern unsigned char data_ov006_0225bdc0[];
 extern unsigned char data_ov006_0225bdc1[];
 
-int func_ov006_021b8af4(void)
+int func_ov006_021b8af4(int unused0)
 {
     int i;
     unsigned char *p;

@@ -7,7 +7,7 @@ typedef unsigned short u16;
 extern char data_ov002_022cf0c4[];
 extern int func_ov002_0223de48(void *self, int flag, int *outPtr);
 extern int func_ov002_0223dda4(void *self, int idx);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_02212210(void *self) {
     if (func_ov002_0223de48(self, 0, 0) != 0) {

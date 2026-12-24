@@ -13,7 +13,7 @@ extern int func_ov002_021e277c(int arg0);
 extern int func_ov002_0223f5dc(struct Card *a);
 extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
 extern void func_ov002_0226af64(int arg0);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_0221d198(struct Card *a) {
     int v;

@@ -18,10 +18,10 @@ extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ca310(int,int);
 extern int func_ov002_021b9dec(int,int);
 extern void func_ov002_021c4bbc(int,int,int *);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern u16 func_ov002_0223dda4(struct node *,int);
 extern int func_ov002_0223de48(struct Node *,int,int *);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_02226770(struct Input *self) {
     int pair, side, slot;
 

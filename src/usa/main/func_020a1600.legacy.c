@@ -6,7 +6,7 @@ extern char *data_021a981c;
 extern void func_020a0884(int, int);
 extern int func_020a0958(void);
 extern void func_020a1038(int);
-extern int func_020a1b04(int, int, int);
+extern void func_020a1b04(int, int, int);
 extern int func_020a3148(int, int, int);
 extern void func_020a32b4(void *, void *, int, int);
 extern unsigned char func_020a3560(void);

@@ -9,7 +9,7 @@ extern int func_ov002_021bca30(int side, int card, int flag);
 extern int func_ov002_021c37e4(int side, int index);
 /* The caller supplies a side and tests the result; the existing void/pointer definition loses both facts. */
 extern int func_ov002_0227d570(int side, int arg);
-int func_ov002_02292a9c(Self *self) {
+int func_ov002_02292a9c(Self *self, int unused1) {
     unsigned int i;
     if (func_ov002_021bca30(1 - self->side, 0, 1) > 0) {
         if (!((data_ov002_022cf08c.players[self->side & 1].slots[11].flags >> 17) & 1)) {

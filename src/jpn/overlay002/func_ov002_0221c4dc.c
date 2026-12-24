@@ -7,7 +7,7 @@ struct node;
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0221c4dc(struct Self *self) {
     unsigned int slot, side;
     slot = self->slot;

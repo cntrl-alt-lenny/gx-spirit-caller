@@ -19,14 +19,14 @@ extern void func_ov002_021af8f0(int a, int b, int c, int d);
 extern u32 *func_ov002_021aff6c(int id);
 extern int func_ov002_021bc538(int arg0);
 extern int func_ov002_021bc5e4(int arg0);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021e2a4c(int unused0);
 /* The original leaves the unused incoming argument untouched. */
 extern void func_ov002_021e2b6c();
 /* The original passes only the object, leaving the unused r1 untouched. */
 extern int func_ov002_021ff310(Obj *p, int unused1);
 extern int func_ov002_022535a4(int ctx,int card_id,int arg2);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0223829c(Obj *p, int arg1) {
     u32 side = p->bit0 ^ p->bit14;
     u32 bit = p->bit0;

@@ -1,7 +1,8 @@
-/* func_0207f4e8: thunk — pass `(a, b + 0x7000000)` to MIi_CpuCopy16. */
+/* func_0207f4e8: copies `size` bytes to an offset in the memory of the sprites. */
+#include <nitro/mi.h>
 
-extern int MIi_CpuCopy16(int a, int b);
+#define OAM 0x07000000
 
-int func_0207f4e8(int a, int b) {
-    return MIi_CpuCopy16(a, b + 0x7000000);
+void func_0207f4e8(const void *src, int offset, unsigned int size) {
+    MIi_CpuCopy16(src, (void *)(OAM + offset), size);
 }

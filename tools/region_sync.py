@@ -43,8 +43,10 @@ translated: `Elem0202c46c` keeps its EUR address in every region.
 A file that is not proven is left as it is and listed with the reason (`--report`): so C written by
 hand for a function whose original code differs from EUR's survives every run, since the EUR text can
 never be proven there. Where the code is the same, the EUR text wins over any hand-made change. A
-header that only the region has stays too, and one that says "region_sync: this region's own header"
-is never replaced by EUR's. What stays only gets the new names.
+header that says "region_sync: this region's own header" is never replaced or removed. Without that
+line, a header goes that EUR once had and has no more, if after the run no file includes it, also not
+one of a module that --module leaves out; each is listed. If that is unclear it stays, and the run says
+so. Headers go last, so that a run that stops leaves no include without its file. Any other header that only the region has stays. What stays only gets the new names.
 Files that reach into an object by `base + offset` need that object in
 `config/<region>/proven_objects.txt`. This tool only carries new names into that file and never adds
 a line; it reports the lines it would need (`--propose-objects`).
@@ -70,6 +72,7 @@ import tempfile
 import textwrap
 from bisect import bisect_left
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
@@ -372,6 +375,7 @@ PROCESS_NOTE = re.compile(
     r"|iteration-expected|recipe|drained|permuter|decomper|scaffolder|C-\d\d\w*|(?:PR|see|issue)[\s*]+#\d+"
     r"|build/(?:eur|usa|jpn)\S*)\b", re.I)
 EXTERN = re.compile(r"^[ \t]*extern\b[^;{}]*;[ \t]*(?:(?:/\*[^\n]*?\*/|//[^\n]*)[ \t]*)?\n", re.M)
+EXTERN_ANYWHERE = re.compile(r"\bextern\b[^;{}]*;")
 SENTENCE = re.compile(r"(?<=[.;:!?])\s+(?=[A-Z`(])")
 
 
@@ -425,6 +429,29 @@ def translate_comment(comment: str, names: Names, module: str) -> str:
     return "/* " + "\n".join(f" * {line}".rstrip() if i else line for i, line in enumerate(text.split("\n"))) + "\n */"
 
 
+DECLARATOR = re.compile(r"(?P<type>.*?)(?P<own>[*\s]*\b(?P<name>[A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*|\([^()]*\)\s*)*)", re.S)
+
+
+def without_declarators(declaration: str, gone: set[str]) -> str:
+    """An `extern` declaration without the names in `gone`; empty if it needs them or nothing is left."""
+    # Comments and strings become blanks of the same length, so that places in both texts agree.
+    plain = "".join(" " * len(p) if i % 2 else p for i, p in enumerate(PIECES.split(declaration)))
+    end, depth, edges = plain.index(";"), 0, [-1]
+    for at, c in enumerate(plain[:end]):
+        depth += (c in "([") - (c in ")]")
+        if c == "," and not depth:
+            edges.append(at)
+    parts = [(a + 1, b) for a, b in zip(edges, [*edges[1:], end], strict=True)]
+    found = [DECLARATOR.fullmatch(plain, a, b) for a, b in parts]
+    if None in found or any(set(WORD.findall(plain[a:b])) & gone - {m["name"]}
+                            for (a, b), m in zip(parts, found, strict=True) if m):
+        return ""
+    first = found[0].start("own") if found[0] else 0
+    kept = [declaration[first if not i else a:b] for i, ((a, b), m) in enumerate(zip(parts, found, strict=True))
+            if m and m["name"] not in gone]
+    return declaration[:first] + ",".join(kept) + declaration[end:] if kept else ""
+
+
 def translate(text: str, names: Names, module: str, own_headers: set[str],
               header: bool = False) -> tuple[str, list[str]]:
     """Translate one source or header; returns the text and the names without a counterpart."""
@@ -439,7 +466,7 @@ def translate(text: str, names: Names, module: str, own_headers: set[str],
         def drop(m: re.Match) -> str:
             here = code_words(m[0])
             gone = [w for w in here if w in unknown and (header or here[w] == count[w])]
-            return "" if gone else m[0]
+            return without_declarators(m[0], set(gone)) if gone else m[0]
         text = EXTERN.sub(drop, text)
         unknown &= set(code_words(text))
     out = []
@@ -693,7 +720,7 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
         return found
 
     while True:
-        good = settle_ranges(root, [p for p in ports if not p.problems], region)
+        good = settle_ranges(root, [p for p in ports if not p.problems], region, renames)
         # Data alone is only taken over where the region has a file for it already.
         good = [p for p in good if p.size or p.replaces]
         gone = {u for p in good for u in p.replaces}
@@ -771,10 +798,11 @@ def cut_bss(text: str, start: int, end: int, taken: list[tuple[int, int]]) -> li
             for a, b, items in left]
 
 
-def settle_ranges(root: Path, ports: list[Port], region: Region) -> list[Port]:
+def settle_ranges(root: Path, ports: list[Port], region: Region, renames: dict[str, str]) -> list[Port]:
     """Give each port the entries it replaces; drop one that would leave part of an entry uncovered.
 
-    A `.s` listing of `.bss` objects is cut around the objects that C files now define.
+    A `.s` listing of `.bss` objects is cut around the objects that C files now define; the pieces are new
+    texts and so get the new names here.
     """
     pieces: dict[tuple[str, str], list[tuple[int, int, str]]] = defaultdict(list)
     for unit, (module, ranges) in region.units.items():
@@ -800,7 +828,7 @@ def settle_ranges(root: Path, ports: list[Port], region: Region) -> list[Port]:
         for unit, wanting in users.items():
             module, ranges = region.units[unit]
             if unit.endswith(".s") and set(ranges) == {".bss"}:
-                text = (root / unit).read_text(encoding="utf-8")
+                text = substitute((root / unit).read_text(encoding="utf-8"), renames)
                 uncut = [p for p in wanting if cut_bss(text, *ranges[".bss"], [p.ranges[".bss"]]) is None]
                 for port in uncut:
                     port.problems.append(f"{unit} has no name where its .bss starts or ends")
@@ -863,16 +891,93 @@ def region_headers(root: Path, names: Names, own: set[str]) -> tuple[dict[str, s
 OWN_HEADER = "region_sync: this region's own header"
 
 
+def is_own_header(text: str) -> bool:
+    """Whether a header carries the mark, also when a comment breaks it over two lines."""
+    return OWN_HEADER in re.sub(r"[\s*/]+", " ", text)
+
+
 def without_own(root: Path, headers: dict[str, str]) -> dict[str, str]:
     """The new headers without those for which the region has written its own: EUR's text never replaces them."""
     return {path: text for path, text in headers.items() if not (root / path).is_file()
-            or OWN_HEADER not in (root / path).read_text(encoding="utf-8")}
+            or not is_own_header((root / path).read_text(encoding="utf-8"))}
 
 
 def all_headers(root: Path, region: str, headers: dict[str, str], renames: dict[str, str]) -> dict[str, str]:
     """The new headers and those only the region has, like game/match_record.h: a run leaves these in place."""
     paths = {p.relative_to(root).as_posix(): p for p in (root / "src" / region).rglob("*.h")}
     return {path: substitute(p.read_text(encoding="utf-8"), renames) for path, p in paths.items()} | headers
+
+
+INCLUDE = re.compile(r"""^[ \t]*[#.]?[ \t]*include[ \t]*["<]([^">]+)[">]""", re.M)
+
+
+def eur_had(root: Path, path: str) -> bool:
+    """The history of EUR knows this file. Without git, or without the whole history, nothing is known: False."""
+    try:
+        log = subprocess.run(["git", "log", "-1", "--format=%h", "--", path], cwd=root, capture_output=True, text=True)
+    except OSError:
+        return False
+    return log.returncode == 0 and bool(log.stdout.strip())
+
+
+def dropped_headers(root: Path, region: str, modules: set[str], headers: dict[str, str],
+                    texts: dict[str, str | None]) -> tuple[list[str], dict[str, str]]:
+    """The headers of these modules that an earlier run wrote, that EUR has no more and nobody includes.
+
+    `headers` and `texts` are what the run writes, None for a file that it removes; every other file of
+    the tree counts as it is on disk. A header stays if a file that stays includes it, however far away.
+    It also stays, and is in the second result with that file, if a file names it in a way this function
+    cannot follow: a macro, other upper and lower case, an include that leads nowhere.
+    """
+    disk = {p.relative_to(root).as_posix(): p for top in ("src", "include", "libs") for p in (root / top).rglob("*")
+            if p.suffix.lower() in (".c", ".cc", ".cpp", ".s", ".h", ".hpp", ".inc")}
+    written = {path: text for path, text in headers.items() if in_modules(path, modules)} | texts
+
+    def text_of(path: str) -> str:
+        text = written[path] if path in written else disk[path].read_text(encoding="utf-8", errors="replace")
+        return (text or "").replace("\r\n", "\n")
+
+    files = {path for path in disk.keys() | written.keys() if written.get(path, "") is not None}
+    gone = {path for path in disk if path.startswith(f"src/{region}/") and path.endswith(".h") and in_modules(path, modules)
+            and path not in headers and not is_own_header(text_of(path))
+            and not any((root / eur).is_file() for eur in eur_paths(path, region))
+            and any(eur_had(root, eur) for eur in eur_paths(path, region))}
+    unclear: dict[str, str] = {}
+    names = {os.path.basename(path).lower() for path in gone}
+    code = {}                       # file -> its text without comments, only where one of the names stands in it
+    for path in sorted(files) if gone else ():
+        text = text_of(path).replace("\\\n", "")
+        if any(name in text.lower() for name in names):
+            text = "".join(" " if piece.startswith(("/*", "//")) else piece for piece in PIECES.split(text))
+            code[path] = re.sub(r";.*", "", text) if path.lower().endswith(".s") else text
+    libs = [p.relative_to(root).as_posix() for p in sorted((root / "libs").glob("*/include"))]
+    while gone:
+        used = set()
+        for path, text in code.items():
+            if path in gone:
+                continue
+            rest = text
+            for m in INCLUDE.finditer(text):
+                name = m[1].replace("\\", "/")
+                found = {os.path.normpath(os.path.join(folder, name)).replace("\\", "/")
+                         for folder in (os.path.dirname(path), "include", *libs, f"src/{region}", "")}
+                used |= gone & found
+                if found & files:       # it is known where this one leads
+                    rest = rest.replace(m[0], "")
+            for header in sorted(gone - used):
+                if re.search(r"(?<!\w)" + re.escape(os.path.basename(header).lower()), rest.lower()):
+                    used.add(header)
+                    unclear[header] = path
+        if not used:
+            break
+        gone -= used
+    return sorted(gone), unclear
+
+
+def eur_paths(path: str, region: str) -> list[str]:
+    """Where EUR has, or had, the header that lies at `path` in the region."""
+    rest = path.removeprefix(f"src/{region}/")
+    return [f"include/{rest}"] if rest.startswith("game/") else [f"src/{rest}"]
 
 
 def baselined(root: Path, region: str) -> tuple[set[str], set[str]]:
@@ -977,11 +1082,18 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
 
         # Files of the region that stay as they are must still compile to the same with the new headers.
         gone = {u for p in good for u in p.replaces} | {p.target for p in good}
-        old = {f: "".join(p.read_text(encoding="utf-8") for p in sorted((root / f).glob("*.h")))
-               for f in {os.path.dirname(u) for u in other.units if u.startswith(f"src/{region}/")}}
-        new = {f: "".join(text for path, text in headers.items() if os.path.dirname(path) == f) for f in old}
-        stays = [Port(u, m, 0, u, r, keep_declarations(substitute((root / u).read_text(encoding="utf-8"), renames),
-                                                       *(substitute(h[os.path.dirname(u)], renames) for h in (old, new))))
+        after = all_headers(root, region, headers, renames)
+
+        def on_disk(path: str) -> str | None:
+            return (root / path).read_text(encoding="utf-8") if (root / path).is_file() else None
+
+        def declared(unit: str) -> str:
+            """The text of a file that stays, with the new names and with what its headers no longer declare."""
+            text = on_disk(unit)
+            return keep_declarations(substitute(text, renames), substitute(reached_headers(unit, text, on_disk), renames),
+                                     reached_headers(unit, text, lambda path: after.get(path) or on_disk(path)))
+
+        stays = [Port(u, m, 0, u, r, declared(u))
                  for u, (m, r) in other.units.items() if u.startswith(f"src/{region}/") and u not in gone
                  and u.endswith((".c", ".cpp")) and (not modules or m in modules)]
         for path in (root / "src" / region).rglob("*.h"):
@@ -999,13 +1111,37 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
                 port.problems.append("other bytes than before")
 
         list(pool.map(unchanged, stays))
-    return {"ports": ports, "good": good, "stays": stays, "headers": headers, "unknown": unknown,
+    texts = dict.fromkeys(gone) | {p.source: p.text for p in stays} | {p.target: p.text for p in good}
+    dropped, unclear = dropped_headers(root, region, modules, headers, texts)
+    return {"dropped": dropped, "unclear": unclear, "ports": ports, "good": good, "stays": stays, "headers": headers, "unknown": unknown,
             "renames": renames, "refused": refused, "names": names}
 
 
+def reached_headers(path: str, text: str, read: Callable[[str], str | None]) -> str:
+    """The text of the headers of the region and of include/ that a file includes, also through others."""
+    out, todo, seen = [], [(path, text)], set()
+    while todo:
+        user, content = todo.pop()
+        for name in INCLUDE.findall(content):
+            for folder in (os.path.dirname(user), "include"):
+                header = os.path.normpath(os.path.join(folder, name)).replace("\\", "/")
+                found = header if header in seen else read(header)
+                if found is not None:
+                    if header not in seen:
+                        seen.add(header)
+                        out.append(found)
+                        todo.append((header, found))
+                    break
+    return "\n".join(out)
+
+
 def keep_declarations(text: str, old: str, new: str) -> str:
-    """Give a file that stays the declarations it used from its old header and the new one lacks."""
+    """Give a file that stays the declarations it used from its old headers and the new ones lack.
+
+    `old` and `new` are what the file includes, before and after. What the file declares itself is not lost.
+    """
     used, known = set(WORD.findall("".join(PIECES.split(text)[::2]))), set(WORD.findall(new))
+    known |= {w for m in EXTERN_ANYWHERE.finditer("".join(PIECES.split(text)[::2])) for w in WORD.findall(m[0])}
     lost = [m[0].strip() for m in EXTERN.finditer(old)
             if any(HAS_ADDRESS.search(w) and w in used and w not in known for w in WORD.findall(m[0]))]
     include = list(re.finditer(r"^#include.*\n", text, re.M))
@@ -1062,6 +1198,11 @@ def write_text(path: Path, text: str) -> bool:
     return True
 
 
+def in_modules(header: str, modules: set[str]) -> bool:
+    folder = header.split("/")[2]
+    return not modules or folder == "game" or folder.replace("overlay", "ov") in modules
+
+
 def write_plan(root: Path, region: str, modules: set[str], plan: dict) -> Counter:
     done: Counter = Counter()
     good: list[Port] = plan["good"]
@@ -1085,8 +1226,7 @@ def write_plan(root: Path, region: str, modules: set[str], plan: dict) -> Counte
         if objects.is_file():
             write_text(objects, substitute(objects.read_text(encoding="utf-8"), renames))
     for path, text in plan["headers"].items():
-        folder = path.split("/")[2]
-        if not modules or folder == "game" or folder.replace("overlay", "ov") in modules:
+        if in_modules(path, modules):
             done["headers"] += write_text(root / path, text)
     for port in good:
         done["files"] += write_text(root / port.target, port.text)
@@ -1097,6 +1237,16 @@ def write_plan(root: Path, region: str, modules: set[str], plan: dict) -> Counte
         if ports:
             path = directory / "delinks.txt"
             done["delinks"] += write_text(path, new_delinks(path.read_text(encoding="utf-8"), ports))
+    # Last, and only what the tree on disk, as it now is, really does not include: a run that stops
+    # before this leaves a header too many, which the next run removes, and never an include without its file.
+    if plan["dropped"]:
+        unused = dropped_headers(root, region, modules, {}, {})[0]
+        for path in plan["dropped"]:
+            if path in unused:
+                (root / path).unlink()
+                done["headers removed"] += 1
+            else:
+                done["headers kept after all"] += 1
     return done
 
 
@@ -1152,6 +1302,10 @@ def main(argv: list[str] | None = None) -> int:
     broken = [p for p in plan["stays"] if p.problems]
     for p in broken:
         print(f"  {p.source} stays, but: {p.problems[0][:160]}")
+    for path in plan["dropped"]:
+        print(f"  {path} goes: EUR has it no more, and nobody includes it")
+    for path, user in plan["unclear"].items():
+        print(f"  {path} stays, though EUR has it no more: {user} seems to use it; look there")
     for line in plan["unknown"]:
         print(f"  unknown name in {line}")
     print(f"  {len(plan['renames'])} names to take over from EUR")

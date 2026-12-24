@@ -8,8 +8,7 @@ struct S {
     char pad488[0x28];
     int f4b0;
 };
-/* Original caller supplies only r0 despite the four-argument callee definition. */
-extern int func_020453b4();
+extern int func_020453b4(int);
 extern int func_02054e70(int unused0);
 extern void func_0206aacc(struct S *p);
 extern void func_0206ab3c(struct S *p);

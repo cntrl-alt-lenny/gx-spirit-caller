@@ -17,7 +17,7 @@ extern int func_ov002_021ca1d8(int a);
 extern void func_ov002_0226afa4(int arg0, int arg1);
 extern void func_ov002_0226b084(int arg0, int arg1, int arg2);
 extern int func_ov002_021b98d4(int player, int id);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_022202f4(S *p) {
     if (p->blocked) return 0;
     switch (data_ov002_022ce1a8.state) {

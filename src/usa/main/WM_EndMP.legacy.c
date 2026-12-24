@@ -1,4 +1,4 @@
-/* WM_EndMP: sibling of WM_GetLinkLevel/e710 family (WMi_GetSystemWork()
+/* WM_EndMP: sibling of WM_GetLinkLevel/WM_GetMPSendBufferSize family (WMi_GetSystemWork()
  * ->field_4 node). guard via WMi_CheckStateEx(2,9,0xa); bails 3 if
  * node[0xc]==0; otherwise notifies via WMi_SetCallbackTable(0x10,a0) and
  * submits WMi_SendCommand(0x10,0), translating a zero result to 2. */

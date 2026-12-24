@@ -9,9 +9,9 @@
  */
 
 extern int func_ov002_022a85a4(int x);
-extern int func_ov002_022aa338(int x);
+extern void func_ov002_022aa338(int x);
 
-int func_ov002_022a8c90(int x) {
+void func_ov002_022a8c90(int x) {
     func_ov002_022a85a4(x);
-    return func_ov002_022aa338(x);
+    func_ov002_022aa338(x);
 }

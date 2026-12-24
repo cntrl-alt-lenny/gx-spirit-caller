@@ -1,20 +1,21 @@
-/* __sinit_ov015_021b59fc: sibling of src/overlay005/sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv015_ScrollBar when the overlay is loaded and registers its destructor.
+ * src/overlay005/sinit_ov005_021b15dc.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov015_021b2234(void *obj);
-extern void func_ov015_021b2248(void *obj);
+extern void Ov015_ConstructScrollBar(void *obj);
+extern void Ov015_DestructScrollBar(void *obj);
 
-extern char data_ov015_021b5c20[];
-extern char data_ov015_021b5c2c[];
+extern char gOv015_ScrollBarDestructor[];
+extern char gOv015_ScrollBar[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov015_021b59fc(void) {
-    func_ov015_021b2234(data_ov015_021b5c2c);
-    __register_global_object(data_ov015_021b5c2c, func_ov015_021b2248, data_ov015_021b5c20);
+    Ov015_ConstructScrollBar(gOv015_ScrollBar);
+    __register_global_object(gOv015_ScrollBar, Ov015_DestructScrollBar,
+        gOv015_ScrollBarDestructor);
 }
 
 #pragma section INIT end

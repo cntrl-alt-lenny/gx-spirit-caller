@@ -16,7 +16,7 @@ extern int func_ov002_021ca1d8(int a);
 extern void func_ov002_021e2a4c(int unused0);
 extern void func_ov002_021e2b6c(int unused0);
 extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0221aea0(struct Node0223def4 *self) {
  int n;
 

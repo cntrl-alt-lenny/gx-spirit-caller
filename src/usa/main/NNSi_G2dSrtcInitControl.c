@@ -2,9 +2,9 @@
  * NNSi_G2dSrtcSetInitialValue(p, x).
  */
 
-extern int NNSi_G2dSrtcSetInitialValue(int *p, int x);
+extern void NNSi_G2dSrtcSetInitialValue(int *p);
 
-int NNSi_G2dSrtcInitControl(int *p, int x) {
+void NNSi_G2dSrtcInitControl(int *p, int x) {
     *p = x;
-    return NNSi_G2dSrtcSetInitialValue(p, x);
+    NNSi_G2dSrtcSetInitialValue(p);
 }

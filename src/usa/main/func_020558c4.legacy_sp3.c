@@ -17,7 +17,7 @@ extern void func_02045364(void *x);
 extern int func_0205d44c(item_t *item);
 extern void func_0205d600(void *arg0, item_t *item);
 extern int func_0205d648(void *arg0, int junk, item_t **out);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 
 extern char data_020ffb30[];
 

@@ -1,7 +1,7 @@
-/* func_0209bfd4: thunk — `CARDi_UnlockResource` with r1 = mov #0x2. */
+/* func_0209bfd4: `lock_id` gives back the card, which it held for target 2. */
 
-extern int CARDi_UnlockResource(int a, int b, int c, int d);
+extern void CARDi_UnlockResource(int lock_id, int target);
 
-int func_0209bfd4(int a, int _unused, int c, int d) {
-    return CARDi_UnlockResource(a, 0x2, c, d);
+void func_0209bfd4(int lock_id) {
+    CARDi_UnlockResource(lock_id, 0x2);
 }

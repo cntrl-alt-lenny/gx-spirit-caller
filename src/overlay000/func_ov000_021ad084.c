@@ -40,7 +40,7 @@ extern int func_0201e5b8(Obj *o);
 extern void func_0201ef3c(state_0201ef3c_t *p,void **tasks1,void **tasks2);
 extern void func_0201e7e0(void);
 extern void func_0201ef90(int *a0,int *a1,int *a2,int a3,int s0,int s1,Req *r,int s3,int s4,Out *out);
-extern int func_ov000_021af3f0(void);
+extern void func_ov000_021af3f0(void);
 extern void func_ov000_021ad464(unsigned int v);
 int func_ov000_021ad084(void) {
     Obj o;

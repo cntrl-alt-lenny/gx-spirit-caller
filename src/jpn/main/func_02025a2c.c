@@ -17,8 +17,8 @@ extern int func_020231f0(blob48_02023244_t *dst);
 extern void MTX_RotX33_(S0208b190 *p,int b,int a);
 extern void MTX_RotY33_(S0208b190 *p,int b,int a);
 extern void MTX_RotZ33_(S0208b190 *p,int b,int a);
-extern int G3_MultMtx33(int x);
-extern int G3_MultMtx43(int x);
+extern void G3_MultMtx33(int x);
+extern void G3_MultMtx43(int x);
 int func_02025a2c(Obj *o) {
  S0208b190 rot;
  blob48_02023244_t world;

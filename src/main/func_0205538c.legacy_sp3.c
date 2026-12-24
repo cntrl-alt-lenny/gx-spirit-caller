@@ -5,7 +5,7 @@ typedef struct {
     int x1d8;
 } Conn;
 
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern int func_02056b38(Conn **pp, int a1, int a2, char *a3);
 extern char data_020ffc10[];
 extern char data_020ffc64[];

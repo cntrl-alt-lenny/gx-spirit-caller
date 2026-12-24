@@ -5,7 +5,7 @@ struct Node { u16 id; u16 side:1; u16 row:5; u16 rest:10; u16 pad4:6; u16 number
 
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern void func_ov002_021c4bbc(int side, int row, int *out);
-extern int func_ov002_021d8fd0(int flag, int arg1, int arg2);
+extern void func_ov002_021d8fd0(int flag, int arg1, int arg2);
 int func_ov002_02214d68(struct Node *self) {
  int pair;
  int info[11];

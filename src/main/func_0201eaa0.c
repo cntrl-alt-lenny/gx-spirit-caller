@@ -50,7 +50,7 @@ extern Sprite *func_02005dac(int screen, int slot);
 extern int func_0201d5e8(int engine);
 extern int func_0201e928(int screen);
 extern short *NNS_G2dGetAnimCtrlCurrentElement(CellAnim *anim);
-extern int NNSi_G2dSrtcInitControl(int *transform, int type);
+extern void NNSi_G2dSrtcInitControl(int *transform, int type);
 extern int NNS_G2dMakeCellToOams(Sprite *out, u32 count, Cell *cell, void *matrix, int *position,
                                  int affineIndex, int doubleSize);
 

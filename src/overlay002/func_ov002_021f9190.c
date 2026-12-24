@@ -12,7 +12,7 @@ extern struct State data_ov002_022ce288;
 
 extern void func_ov002_0226b298(int arg0, int arg1, int arg2);
 extern void func_ov002_021df780(int arg0, int arg1);
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 
 int func_ov002_021f9190(struct Self *self) {
     int amount;

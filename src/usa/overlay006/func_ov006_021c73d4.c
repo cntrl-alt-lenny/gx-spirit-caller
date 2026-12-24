@@ -6,7 +6,7 @@ extern void func_0201d428(void *cmd);
 extern void func_0201e564(void *cmd);
 extern void Task_Invoke(int h);
 extern char data_ov006_021ce0b0[];
-int func_ov006_021c73d4(void) {
+int func_ov006_021c73d4(int unused0) {
     char cmd[40];
     int h = func_02006bf0(data_ov006_021ce0b0, 4, 0);
     func_0201d428(cmd);

@@ -4,7 +4,7 @@ extern void func_0204c120(void);
 extern void *func_0204ce3c(int a0);
 /* The caller consumes r0 as the result; the existing void definition loses it. */
 extern int func_0204d438(int a0);
-extern int func_02062530(int *p);
+extern void func_02062530(int *p);
 /* This caller supplies a handle although the existing definition ignores it. */
 extern void func_02065788(int handle);
 

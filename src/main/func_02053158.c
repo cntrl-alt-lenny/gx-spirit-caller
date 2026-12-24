@@ -1,7 +1,7 @@
 /* func_02053158: minimal pass-through thunk to DWCi_Acc_CreateUserData. */
 
-extern void DWCi_Acc_CreateUserData(void *p);
+extern void DWCi_Acc_CreateUserData(void *p, int);
 
-void func_02053158(void *p) {
-    DWCi_Acc_CreateUserData(p);
+void func_02053158(void *p, int arg1) {
+    DWCi_Acc_CreateUserData(p, arg1);
 }

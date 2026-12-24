@@ -11,14 +11,14 @@ struct Ov002F93a0Self {
     unsigned short f_4;
 };
 
-extern int func_ov002_0220898c(struct Ov002F93a0Self *self, int arg1);
+extern int func_ov002_0220898c(struct Ov002F93a0Self *self);
 extern int func_ov002_021f4a84(struct Ov002F93a0Self *self, int arg1);
 extern int func_ov002_021b99b4(unsigned bit, unsigned field9);
 extern int func_ov002_021d8128(int bit, void *ptr, int zero);
 
 int func_ov002_021f93a0(struct Ov002F93a0Self *self, int arg1) {
     int kind;
-    if (func_ov002_0220898c(self, arg1) == 0)
+    if (func_ov002_0220898c(self) == 0)
         return -1;
     kind = func_ov002_021f4a84(self, arg1);
     if (kind == 1) {

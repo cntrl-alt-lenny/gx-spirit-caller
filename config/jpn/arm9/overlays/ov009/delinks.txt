@@ -20,7 +20,7 @@ src/jpn/overlay009/Ov009_UpdateDialog.c:
 src/jpn/overlay009/Ov009_DrawDialogCursor.c:
     complete
     .text start:0x021aaa0c end:0x021aabe4
-src/jpn/overlay009/func_ov009_021aabe4.s:
+src/jpn/overlay009/Ov009_LayOutDialog.c:
     complete
     .text start:0x021aabe4 end:0x021ab0d4
 src/jpn/overlay009/ov009_stubs_ab1b4.c:

@@ -17,7 +17,7 @@
  * a genuine embedded pointer -- reproduced here via a real extern
  * reference (not a raw literal cast) since the ORIGINAL rom used a real
  * relocation at this offset, unlike the ov012 raw-literal-cast precedent
- * (data_ov012_021cc1e8) which was specifically justified by the
+ * (gOv012_MapPicturePaths) which was specifically justified by the
  * original having NO relocations there.
  *
  * Every other field (unk_00/24/28, reserved[7], count_4c, unk_50/54) is

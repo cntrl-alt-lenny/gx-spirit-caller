@@ -13,7 +13,7 @@ typedef struct Node {
 
 extern void *NNS_FndGetPrevListObject(void *list, void *node);
 extern void NNS_FndFreeToFrmHeap(void *p, int flags);
-extern int EraseSync(void);
+extern void EraseSync(void);
 extern int NewSection(struct Pool *p);
 
 void NNS_SndHeapClear(struct Pool *p)

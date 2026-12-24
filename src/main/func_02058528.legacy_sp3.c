@@ -24,7 +24,7 @@ typedef struct {
 } Src;
 
 extern int func_020453e8(int a);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern char data_021002a4[];
 
 int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5) {

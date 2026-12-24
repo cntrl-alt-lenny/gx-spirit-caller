@@ -24,7 +24,7 @@
  * section-placement reasoning as data_ov000_021b562c.c (an `&symbol`
  * reference would force this `const` global into `.data`, corrupting
  * the proven `.rodata` placement); precedent: data_ov011_021d2fd4.c /
- * 021d30f8.c / 021d3178.c, data_ov012_021cc180.c. Neither pointer
+ * 021d30f8.c / 021d3178.c, gOv012_RoomFiles.c. Neither pointer
  * target is claimed in delinks.txt yet.
  *
  * Consumer: func_ov000_021ad660 (src/overlay000/func_ov000_021ad660.s,

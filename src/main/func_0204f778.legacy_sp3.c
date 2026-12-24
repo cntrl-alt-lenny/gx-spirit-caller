@@ -11,8 +11,8 @@
  *     ldmia sp!, {pc}
  */
 
-extern int func_020498f0(int x);
+extern int func_020498f0(void);
 
 int func_0204f778(int x) {
-    return func_020498f0(x) == 0;
+    return func_020498f0() == 0;
 }

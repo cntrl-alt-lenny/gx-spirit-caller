@@ -24,8 +24,7 @@ extern void *NNS_G3dGetMdlSet(state_chain_t *);
 extern void NNS_G3dRenderObjInit(state_0208205c_t *,int);
 extern void func_020852b4(state_0208539c_t *,int);
 extern void func_020852f4(state_020853dc_t *,int);
-/* Caller supplies no arguments to this forwarding thunk. */
-extern int func_02021ad4();
+extern int func_02021ad4(void);
 extern int func_02021010(void);
 extern void func_02001ba8(u16 *,u16,u16);
 extern void func_0202c8f4(int,int),func_0202c96c(int),func_ov004_021d0088(int);

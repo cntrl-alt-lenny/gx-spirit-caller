@@ -101,7 +101,10 @@ class TestRelocsKept(unittest.TestCase):
     def test_an_open_overlay_may_be_named(self):
         self._write(MAIN, CALL, OPEN.replace("none", "overlay(2)"),
                     EITHER.replace("overlays(1,2)", "overlay(1)"), CONST)
-        self.assertIn("2 overlay named", self._check(0))
+        out = self._check(0)
+        self.assertIn("2 overlay named", out)
+        self.assertIn(f"  NAMED: {MAIN}: {OPEN} -> {OPEN.replace('none', 'overlay(2)')}\n", out)
+        self.assertIn(f"  NAMED: {MAIN}: {EITHER} -> {EITHER.replace('overlays(1,2)', 'overlay(1)')}\n", out)
 
     def test_an_overlay_that_does_not_fit_may_not_be_named(self):
         for old, new in ((OPEN, OPEN.replace("none", "overlay(3)")),       # no symbol there

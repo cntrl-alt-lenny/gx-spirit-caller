@@ -19,8 +19,7 @@ extern int func_ov002_021b306c(int,int,int);
 extern int func_ov002_021b3dec(int,int,int);
 extern int func_ov002_021b3ef8(int,int,int,int);
 extern int func_ov002_021b4190(int,int,int);
-/* This caller supplies only the two live arguments to the four-argument thunk. */
-extern int func_ov002_021b9dc4();
+extern int func_ov002_021b9dc4(int, int);
 extern int func_ov002_021b9f54(int,int);
 extern int func_ov002_021babc8(int,int,int);
 extern int func_ov002_021bad9c(int,int,int);

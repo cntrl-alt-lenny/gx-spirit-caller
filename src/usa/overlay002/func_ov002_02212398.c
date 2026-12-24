@@ -10,7 +10,7 @@ extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_0223f5dc(struct Self *self);
 extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
 extern int func_ov002_0227ab74(int a, int b, int c, int d, int e);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_02212398(struct Self *self) {
     switch(data_ov002_022ce1a8.mode) {
     case 0x80:

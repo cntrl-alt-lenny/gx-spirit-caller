@@ -12,74 +12,74 @@ typedef struct {
     unsigned int bits;
 } Context;
 typedef struct { unsigned short count; unsigned char pad[50]; } Entry;
-extern State data_ov008_021b2ca0;
-extern Context data_ov008_021b2660;
+extern State gOv008_PackList;
+extern Context gOv008_Shop;
 extern unsigned short data_ov008_021b2b60[];
 extern Entry data_ov008_021b267c[];
 extern void func_020060f4(int *out_a, int *out_b);
 extern unsigned int func_02006148(void);
-extern int func_ov008_021aa498(int a0, int a1, int a2, int a3);
-extern void func_ov008_021ac3f0(int count, int direction);
-extern void func_ov008_021acc24(int x);
-extern void func_ov008_021accf0(int x);
-extern void func_ov008_021acdcc(void);
-extern void func_ov008_021ace98(void);
+extern int Ov008_IsTouched(int a0, int a1, int a2, int a3);
+extern void Ov008_LoadScrolledPacks(int count, int direction);
+extern void Ov008_ScrollPackList(int x);
+extern void Ov008_ChooseTouchedColumn(int x);
+extern void Ov008_OrderAll(void);
+extern void Ov008_OrderNone(void);
 extern int func_020371b8(int a0, int r1, int r2, int r3);
-extern int func_ov008_021b1dbc(void);
-void func_ov008_021acef4(void) {
+extern int Ov008_HasMorePackText(void);
+void Ov008_TouchPackList(void) {
     int x, y;
     int count, step, end;
     func_020060f4(&x, &y);
-    if (func_ov008_021aa498(2,164,44,190)) {
-        if (func_02006148()) data_ov008_021b2660.left = 1;
-        data_ov008_021b2660.bits |= 2;
-    } else data_ov008_021b2660.left = 0;
-    if (func_ov008_021aa498(227,164,253,190)) {
-        if (func_02006148()) data_ov008_021b2660.right = 1;
-        data_ov008_021b2660.bits |= 1;
-    } else data_ov008_021b2660.right = 0;
+    if (Ov008_IsTouched(2,164,44,190)) {
+        if (func_02006148()) gOv008_Shop.left = 1;
+        gOv008_Shop.bits |= 2;
+    } else gOv008_Shop.left = 0;
+    if (Ov008_IsTouched(227,164,253,190)) {
+        if (func_02006148()) gOv008_Shop.right = 1;
+        gOv008_Shop.bits |= 1;
+    } else gOv008_Shop.right = 0;
     if (data_ov008_021b2b60[45] > 6) {
-        if (func_ov008_021aa498(19,126,40,150)) {
-            data_ov008_021b2660.bits |= 16;
+        if (Ov008_IsTouched(19,126,40,150)) {
+            gOv008_Shop.bits |= 16;
             if (data_ov008_021b2b60[44] == 0) {
-                if (data_ov008_021b2ca0.value != 0) {
-                    data_ov008_021b2ca0.value--;
-                    func_ov008_021ac3f0(1,0);
+                if (gOv008_PackList.value != 0) {
+                    gOv008_PackList.value--;
+                    Ov008_LoadScrolledPacks(1,0);
                     data_ov008_021b2b60[44] = 8;
                 }
             } else data_ov008_021b2b60[44]--;
         }
-        if (func_ov008_021aa498(2,65,10,81)) {
+        if (Ov008_IsTouched(2,65,10,81)) {
             if (data_ov008_021b2b60[44] == 0) {
-                if (data_ov008_021b2ca0.value != 0) {
-                    data_ov008_021b2ca0.value--;
-                    func_ov008_021ac3f0(1,0);
+                if (gOv008_PackList.value != 0) {
+                    gOv008_PackList.value--;
+                    Ov008_LoadScrolledPacks(1,0);
                     data_ov008_021b2b60[44] = 8;
                 }
             } else data_ov008_021b2b60[44]--;
         }
-        if (func_ov008_021aa498(214,126,235,150)) {
-            data_ov008_021b2660.bits |= 32;
+        if (Ov008_IsTouched(214,126,235,150)) {
+            gOv008_Shop.bits |= 32;
             if (data_ov008_021b2b60[44] == 0) {
-                if (data_ov008_021b2ca0.value < data_ov008_021b2b60[45] - 6) {
-                    data_ov008_021b2ca0.value = (unsigned short)(data_ov008_021b2ca0.value + 1);
-                    func_ov008_021ac3f0(1,1);
+                if (gOv008_PackList.value < data_ov008_021b2b60[45] - 6) {
+                    gOv008_PackList.value = (unsigned short)(gOv008_PackList.value + 1);
+                    Ov008_LoadScrolledPacks(1,1);
                     data_ov008_021b2b60[44] = 8;
                 }
             } else data_ov008_021b2b60[44]--;
         }
-        if (func_ov008_021aa498(246,65,254,81)) {
+        if (Ov008_IsTouched(246,65,254,81)) {
             if (data_ov008_021b2b60[44] == 0) {
-                if (data_ov008_021b2ca0.value < data_ov008_021b2b60[45] - 6) {
-                    data_ov008_021b2ca0.value = (unsigned short)(data_ov008_021b2ca0.value + 1);
-                    func_ov008_021ac3f0(1,1);
+                if (gOv008_PackList.value < data_ov008_021b2b60[45] - 6) {
+                    gOv008_PackList.value = (unsigned short)(gOv008_PackList.value + 1);
+                    Ov008_LoadScrolledPacks(1,1);
                     data_ov008_021b2b60[44] = 8;
                 }
             } else data_ov008_021b2b60[44]--;
         }
-        if (func_ov008_021aa498(40,126,214,150)) {
-            data_ov008_021b2660.bits |= 256;
-            func_ov008_021acc24(x);
+        if (Ov008_IsTouched(40,126,214,150)) {
+            gOv008_Shop.bits |= 256;
+            Ov008_ScrollPackList(x);
             data_ov008_021b2b60[44] = 0;
         }
     }
@@ -89,31 +89,31 @@ void func_ov008_021acef4(void) {
     end = step + 8;
     end += step * count * 2;
     end -= 16;
-    if (func_ov008_021aa498(step - 8,36,end,100)) {
+    if (Ov008_IsTouched(step - 8,36,end,100)) {
         if (func_02006148()) {
-            data_ov008_021b2ca0.selected = (unsigned short)(data_ov008_021b2ca0.value + data_ov008_021b2ca0.upper);
+            gOv008_PackList.selected = (unsigned short)(gOv008_PackList.value + gOv008_PackList.upper);
         }
-        func_ov008_021accf0(x);
-    } else data_ov008_021b2ca0.selected = 26;
-    if (func_ov008_021aa498(46,164,72,190)) {
-        data_ov008_021b2660.bits |= 4;
+        Ov008_ChooseTouchedColumn(x);
+    } else gOv008_PackList.selected = 26;
+    if (Ov008_IsTouched(46,164,72,190)) {
+        gOv008_Shop.bits |= 4;
         if (func_02006148()) {
-            if (data_ov008_021b267c[data_ov008_021b2ca0.value + data_ov008_021b2ca0.upper].count != 0) {
-                func_ov008_021acdcc();
+            if (data_ov008_021b267c[gOv008_PackList.value + gOv008_PackList.upper].count != 0) {
+                Ov008_OrderAll();
                 func_020371b8(58,-1,0,1);
             } else func_020371b8(67,-1,0,1);
         }
     }
-    if (func_ov008_021aa498(74,164,100,190)) {
-        data_ov008_021b2660.bits |= 8;
+    if (Ov008_IsTouched(74,164,100,190)) {
+        gOv008_Shop.bits |= 8;
         if (func_02006148()) {
-            if (data_ov008_021b267c[data_ov008_021b2ca0.value + data_ov008_021b2ca0.upper].count != 0) {
-                func_ov008_021ace98();
+            if (data_ov008_021b267c[gOv008_PackList.value + gOv008_PackList.upper].count != 0) {
+                Ov008_OrderNone();
                 func_020371b8(67,-1,0,1);
             }
         }
     }
-    if (!func_ov008_021b1dbc()) return;
-    if (!func_ov008_021aa498(227,0,256,20)) return;
-    data_ov008_021b2660.bits |= 1024;
+    if (!Ov008_HasMorePackText()) return;
+    if (!Ov008_IsTouched(227,0,256,20)) return;
+    gOv008_Shop.bits |= 1024;
 }

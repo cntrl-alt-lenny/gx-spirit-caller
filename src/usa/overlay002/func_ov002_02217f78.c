@@ -19,7 +19,7 @@ extern int func_ov002_022535a4(int ctx,int card_id,int arg2);
 extern void func_ov002_0226af64(int arg0);
 struct Record;
 extern void func_ov002_0227ab74(int a,struct Record *b,int c,int d,u32 e);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_02217f78(Card *card) {
  int side = card->side ^ card->flipped;
  if (card->blocked) return 0;

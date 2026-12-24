@@ -19,7 +19,7 @@ void func_ov011_021cef38(int mode, int x, int y) {
     u32 a, b;
     data_ov011_021d4000.next = mode;
     data_ov011_021d4000.mode = data_ov011_021d4000.next;
-    func_ov011_021ce324(1);
+    func_ov011_021ce324(1, x, y);
     a = x << 12;
     b = y << 12;
     data_ov011_021d4000.f258 = a;

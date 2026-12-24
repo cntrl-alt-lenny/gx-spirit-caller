@@ -3,7 +3,7 @@ typedef struct Card {
  u16 id; u16 side:1; u16 unused2:13; u16 flipped:1; u16 unused3:1;
  u16 unused4:5; u16 active:1; u16 unused5:10; u16 pad[9]; u16 effect; u16 owner:1; u16 unused6:15;
 } Card;
-extern int func_ov002_021d630c(struct Ov002Self *self, int arg1, int arg2, int arg3);
+extern void func_ov002_021d630c(struct Ov002Self *self, int arg1, int arg2, int arg3);
 extern int func_ov002_021df728(Card *card, int side, int amount);
 extern int func_ov002_021e050c(int side, int amount);
 extern int func_ov002_021b8f20(int player, int idx);

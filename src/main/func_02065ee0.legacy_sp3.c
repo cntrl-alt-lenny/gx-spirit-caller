@@ -8,11 +8,11 @@ extern s32 data_0219e968;
 extern void func_02065f78(void);
 
 extern int func_0205407c(int a, void *buf);
-extern int func_020540d0(int a, int b);
+extern void *func_020540d0(int a, int b);
 extern int func_02054140(int a);
 extern int func_020541b8(int size, int count, void (*fn)(void));
 
-void func_02065ee0(void)
+void *func_02065ee0(void)
 {
     u32 buf[0x10] = {0};
     int r;
@@ -22,5 +22,5 @@ void func_02065ee0(void)
 
     func_0205407c(data_0219e968, buf);
     r = func_02054140(data_0219e968);
-    func_020540d0(data_0219e968, r - 1);
+    return func_020540d0(data_0219e968, r - 1);
 }

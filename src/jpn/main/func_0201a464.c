@@ -10,8 +10,7 @@ typedef struct {
 } SystemWork;
 
 extern char *GetSystemWork(void);
-/* Original call supplies no arguments to the four-parameter forwarding thunk. */
-extern int func_0201908c();
+extern int func_0201908c(void);
 extern int func_0201a420(int arg);
 extern void func_0200a250(int a0);
 

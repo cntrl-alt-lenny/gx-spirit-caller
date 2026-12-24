@@ -160,8 +160,6 @@ extern struct Ov000Row data_ov000_021c7530[];
  *       inlines as the umull/mla magic = FX_Mul by a const reciprocal & MATCHES).
  *       The pure-FX_Mul/distance tier CRACKS (shipped main/func_02018f2c); these
  *       6 add FX_Div/FX_Atan2/magic-const on top → still reg-alloc-finicky. */
- *  - command-record builders: 021ad660/021ad8dc (0x27c clone pair, dual record
- *    + MMIO + packs), 021abd50, 021af5e0 — dedicated RE.                     */
 
 /* §VERIFIED — brief 403 route-w1: 021ac920 (the object-builder 2-byte near-
  * miss above) re-diagnosed fresh = the entry param-save/first-load interleave

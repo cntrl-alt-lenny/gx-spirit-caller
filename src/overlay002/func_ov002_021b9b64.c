@@ -1,10 +1,10 @@
 typedef unsigned short u16;
 
-extern int func_ov002_021b947c(void);
+extern int func_ov002_021b947c(int);
 extern int func_ov002_021c93f0(int b0, int b1, int hi);
 
-int func_ov002_021b9b64(int unused0) {
-    int v = func_ov002_021b947c();
+int func_ov002_021b9b64(int arg0) {
+    int v = func_ov002_021b947c(arg0);
     if (v == 0x1000)
         return 0;
     {

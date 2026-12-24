@@ -9,9 +9,9 @@
  */
 
 extern int func_020aaddc(int c);
-extern void func_02057d5c(int a, int b, int c, int r);
+extern int func_02057d5c(int a, int b, int c, int r);
 
-void func_02057d2c(int a, int b, int c) {
+int func_02057d2c(int a, int b, int c) {
     int r = func_020aaddc(c);
-    func_02057d5c(a, b, c, r);
+    return func_02057d5c(a, b, c, r);
 }

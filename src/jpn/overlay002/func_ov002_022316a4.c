@@ -17,7 +17,7 @@ extern int func_ov002_021ff37c(void *self, int arg1);
 extern void func_ov002_022903f0(int a, u16 b, void *c);
 extern void func_ov002_022106c4(void);
 extern void func_ov002_02259204(int arg0);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_022316a4(struct Node794 *self, int arg1) {
     int bit, field;

@@ -15,9 +15,9 @@ typedef struct {
     int  f_14;
 } state_ov002_02257cdc_t;
 
-extern state_ov002_02257cdc_t *func_ov002_02257464(void);
+extern state_ov002_02257cdc_t *func_ov002_02257464(void *);
 
-int func_ov002_02257cdc(void) {
-    state_ov002_02257cdc_t *p = func_ov002_02257464();
+int func_ov002_02257cdc(void *arg0) {
+    state_ov002_02257cdc_t *p = func_ov002_02257464(arg0);
     return (p != 0) && (p->f_14 != 0);
 }

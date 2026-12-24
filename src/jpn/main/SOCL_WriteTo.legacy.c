@@ -10,6 +10,8 @@
  * pop{regs} + bx lr (2-step, Style A), not a fused pop{regs,pc}.
  */
 
+#include <nitro/os_sync.h>
+
 typedef struct {
     char pad_00[0x68];
     char *field_68;
@@ -19,10 +21,7 @@ typedef struct {
     signed char field_73;
 } Obj_0206d96c_t;
 
-extern int SOCL_SocketIsInvalid(void);
-extern int OS_TryLockMutex(void *p);
-extern int OS_LockMutex(void *p);
-extern int OS_UnlockMutex(void *p);
+extern int SOCL_SocketIsInvalid(Obj_0206d96c_t *);
 extern int SOCLi_WriteBuffer(Obj_0206d96c_t *a, char *b, int c, unsigned short d, int e, int flag);
 
 int SOCL_WriteTo(Obj_0206d96c_t *a, char *b, int c, unsigned short d, int e, int f) {
@@ -32,7 +31,7 @@ int SOCL_WriteTo(Obj_0206d96c_t *a, char *b, int c, unsigned short d, int e, int
     int flag;
     char *base68;
 
-    if (SOCL_SocketIsInvalid() != 0) {
+    if (SOCL_SocketIsInvalid(a) != 0) {
         return -0x1c;
     }
 
@@ -85,7 +84,7 @@ L_26c:
 
 L_290:
     p = base68 + 0xe0;
-    result = OS_LockMutex(p);
+    OS_LockMutex(p);
     flag = 1;
 
 L_29c:

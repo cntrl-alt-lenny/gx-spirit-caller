@@ -9,7 +9,7 @@ extern int func_ov002_021ca2b8(int a);
 extern int func_ov002_021ca440(int arg0, int arg1);
 extern void func_ov002_021d7970(void *arg0, int arg1, int arg2);
 extern void func_ov002_0226af94(int arg0, int arg1, int arg2);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_0222bda8(struct Self *self) {
     int slot;
     int card;

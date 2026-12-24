@@ -1,3 +1,5 @@
+#include <nitro/snd.h>
+
 typedef struct Obj {
     int f0;
     int pad4;
@@ -7,29 +9,22 @@ typedef struct Obj {
 } Obj;
 
 extern int SND_GetChannelStatus(void);
-extern int SND_GetCurrentCommandTag(void);
-extern void SND_FlushCommand(int a);
-extern int SND_WaitForCommandProc(int a);
 
-int func_0208735c(Obj *o)
+void func_0208735c(Obj *o)
 {
-    int t;
-    int r;
     if (o->f8 == 0) {
-        r = (1 << o->f0) & SND_GetChannelStatus();
-        if (r == 0) {
-            return r;
+        int tag;
+        if (!((1 << o->f0) & SND_GetChannelStatus())) {
+            return;
         }
-        t = SND_GetCurrentCommandTag();
+        tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
-        return SND_WaitForCommandProc(t);
+        SND_WaitForCommandProc(tag);
+        return;
     }
     if (o->fc == 0) {
         SND_WaitForCommandProc(o->f10);
         o->fc = 1;
     }
-    do {
-        r = (1 << o->f0) & SND_GetChannelStatus();
-    } while (r != 0);
-    return r;
+    while ((1 << o->f0) & SND_GetChannelStatus()) {}
 }

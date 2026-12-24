@@ -4,7 +4,7 @@
  * `func_<module>_<addr>` is canonical until a caller-context name surfaces.
  */
 
-void func_ov006_021c6850(void) {
+void func_ov006_021c6850(int unused0) {
 }
 
 void func_ov006_021c6854(void) {

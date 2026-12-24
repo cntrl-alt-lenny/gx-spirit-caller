@@ -10,7 +10,7 @@ extern void func_02058654(Owner **pp, int flag);
 extern int func_02059928(Owner **pp, Node *node);
 extern int func_0205bdec(void *obj, int a1, int a2, void **out, int a4, int a5, int a6);
 extern int func_0205bea4(Owner **pp, Node *node);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern void func_0206043c(char *dst, char *src, int n);
 extern char data_021004dc[], data_021004f0[], data_02100424[];
 int func_020596d0(Owner **pp, char *name, char *text, char *path, char *extra, char *a, char *b, char *c, int mode, int flag, int active, int callback, int arg) {

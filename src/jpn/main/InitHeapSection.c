@@ -1,7 +1,6 @@
-/* InitHeapSection: thunk — `NNS_FndInitList` with r1 = mov #0x0. */
+/* InitHeapSection: makes an empty list; the two pointers stand first in each object. */
+#include <nnsys/fnd.h>
 
-extern int NNS_FndInitList(int a, int b, int c, int d);
-
-int InitHeapSection(int a, int _unused, int c, int d) {
-    return NNS_FndInitList(a, 0x0, c, d);
+void InitHeapSection(void *list) {
+    NNS_FndInitList(list, 0);
 }

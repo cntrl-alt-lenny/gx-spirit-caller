@@ -13,7 +13,7 @@ extern int func_ov002_021b947c(int key);
 extern int func_ov002_021c33e4(int a, int b, int c);
 extern int func_ov002_021c84e0(int player, int slot);
 extern int func_ov002_021ca2b8(int a);
-extern int func_ov002_021d873c(int arg0, int arg1);
+extern void func_ov002_021d873c(int arg0, int arg1);
 extern int func_ov002_021de8fc(int a, int b, int c);
 extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
 extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);

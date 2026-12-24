@@ -2,7 +2,7 @@
 extern char data_020ffc10[], data_020ffc40[], data_020ffc4c[], data_020ffd04[], data_020ffd14[], data_020ffd20[], data_020ffd30[];
 extern void func_02058038(void *a0, void *a1, int unused2);
 extern int func_02058070(void *ctx, void *buf, char *s);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_020604b0(char *dst, char *src, int n);
 typedef struct State {
     char pad0[0x108];

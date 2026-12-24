@@ -14,7 +14,7 @@ extern void func_0201d47c(void *a);
 extern void func_0201e5b8(void *a);
 extern void Task_Invoke(int a);
 
-void func_ov002_022a8530(void) {
+void func_ov002_022a8530(int unused0) {
     char sprintf_buf[0x20];
     u8 buf[0x28];
     int h;

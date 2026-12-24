@@ -10,9 +10,9 @@
  */
 
 extern void func_020139c4(int x);
-extern int  func_0201913c(int x);
+extern void func_0201913c(int x);
 
-int func_020139e4(int x) {
+void func_020139e4(int x) {
     func_020139c4(x);
-    return func_0201913c(x << 4);
+    func_0201913c(x << 4);
 }

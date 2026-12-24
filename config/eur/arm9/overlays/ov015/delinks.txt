@@ -5,11 +5,11 @@
     .data       start:0x021b5ba0 end:0x021b5d40 kind:data align:32
     .bss        start:0x021b5d40 end:0x021b68e0 kind:bss align:32
 
-src/overlay015/func_ov015_021b2280.c:
+src/overlay015/Ov015_AddScrollBarSprite.c:
     complete
     .text start:0x021b2280 end:0x021b2334
 
-src/overlay015/ov015_021b2334.c:
+src/overlay015/Ov015_ConstructScrollBar.c:
     complete
     .text start:0x021b2334 end:0x021b2348
 
@@ -23,7 +23,7 @@ src/overlay015/ov015_021b2334.c:
 
 
 
-src/overlay015/ov015_021b2348.c:
+src/overlay015/Ov015_DestructScrollBar.c:
     complete
     .text start:0x021b2348 end:0x021b235c
 
@@ -37,23 +37,23 @@ src/overlay015/ov015_021b2348.c:
 
 
 
-src/overlay015/func_ov015_021b235c.c:
+src/overlay015/Ov015_ClearScrollBar.c:
     complete
     .text start:0x021b235c end:0x021b238c
 
-src/overlay015/Ov015_UpdateScrollTarget.c:
+src/overlay015/Ov015_GetScrollValue.c:
     complete
     .text start:0x021b238c end:0x021b23f4
 
-src/overlay015/func_ov015_021b23f4.c:
+src/overlay015/Ov015_SetScrollValue.c:
     complete
     .text start:0x021b23f4 end:0x021b2450
 
-src/overlay015/func_ov015_021b2450.c:
+src/overlay015/Ov015_SetScrollRange.c:
     complete
     .text start:0x021b2450 end:0x021b2480
 
-src/overlay015/ov015_021b2480.c:
+src/overlay015/Ov015_GetScrollMin.c:
     complete
     .text start:0x021b2480 end:0x021b2488
 
@@ -67,7 +67,7 @@ src/overlay015/ov015_021b2480.c:
 
 
 
-src/overlay015/ov015_021b2488.c:
+src/overlay015/Ov015_GetScrollMax.c:
     complete
     .text start:0x021b2488 end:0x021b2490
 
@@ -81,11 +81,11 @@ src/overlay015/ov015_021b2488.c:
 
 
 
-src/overlay015/func_ov015_021b2490.c:
+src/overlay015/Ov015_SetScrollPage.c:
     complete
     .text start:0x021b2490 end:0x021b24f4
 
-src/overlay015/ov015_021b24f4.c:
+src/overlay015/Ov015_CanScroll.c:
     complete
     .text start:0x021b24f4 end:0x021b2514
 
@@ -99,23 +99,23 @@ src/overlay015/ov015_021b24f4.c:
 
 
 
-src/overlay015/func_ov015_021b2514.c:
+src/overlay015/Ov015_PlaceScrollBarPart.c:
     complete
     .text start:0x021b2514 end:0x021b25f8
 
-src/overlay015/func_ov015_021b25f8.c:
+src/overlay015/Ov015_SetScrollBarCells.c:
     complete
     .text start:0x021b25f8 end:0x021b2630
 
-src/overlay015/func_ov015_021b2630.c:
+src/overlay015/Ov015_UpdateScrollBar.c:
     complete
     .text start:0x021b2630 end:0x021b27d8
 
-src/overlay015/func_ov015_021b27d8.c:
+src/overlay015/Ov015_AddButtonSprite.c:
     complete
     .text start:0x021b27d8 end:0x021b285c
 
-src/overlay015/func_ov015_021b285c.c:
+src/overlay015/Ov015_ConstructButton.c:
     complete
     .text start:0x021b285c end:0x021b2860
 
@@ -129,7 +129,7 @@ src/overlay015/func_ov015_021b285c.c:
 
 
 
-src/overlay015/func_ov015_021b2860.c:
+src/overlay015/Ov015_DestructButton.c:
     complete
     .text start:0x021b2860 end:0x021b2864
 
@@ -143,7 +143,7 @@ src/overlay015/func_ov015_021b2860.c:
 
 
 
-src/overlay015/ov015_021b2864.c:
+src/overlay015/Ov015_ClearButton.c:
     complete
     .text start:0x021b2864 end:0x021b287c
 
@@ -157,7 +157,7 @@ src/overlay015/ov015_021b2864.c:
 
 
 
-src/overlay015/ov015_021b287c.c:
+src/overlay015/Ov015_SetButtonCallback.c:
     complete
     .text start:0x021b287c end:0x021b2888
 
@@ -171,7 +171,7 @@ src/overlay015/ov015_021b287c.c:
 
 
 
-src/overlay015/ov015_021b2888.c:
+src/overlay015/Ov015_SetButtonKind.c:
     complete
     .text start:0x021b2888 end:0x021b2890
 
@@ -185,7 +185,7 @@ src/overlay015/ov015_021b2888.c:
 
 
 
-src/overlay015/ov015_021b2890.c:
+src/overlay015/Ov015_SetButtonArea.c:
     complete
     .text start:0x021b2890 end:0x021b28a8
 
@@ -199,91 +199,91 @@ src/overlay015/ov015_021b2890.c:
 
 
 
-src/overlay015/func_ov015_021b28a8.c:
+src/overlay015/Ov015_IsButtonDown.c:
     complete
     .text start:0x021b28a8 end:0x021b28f0
 
-src/overlay015/func_ov015_021b28f0.c:
+src/overlay015/Ov015_SetButtonCells.c:
     complete
     .text start:0x021b28f0 end:0x021b2924
 
-src/overlay015/func_ov015_021b2924.c:
+src/overlay015/Ov015_UpdateButton.c:
     complete
     .text start:0x021b2924 end:0x021b2b08
 
-src/overlay015/Ov015_SelectVramBank.c:
+src/overlay015/Ov015_GetLayerTiles.c:
     complete
     .text start:0x021b2b08 end:0x021b2b80
 
-src/overlay015/Ov015_SelectVramBankSub.c:
+src/overlay015/Ov015_GetLayerMap.c:
     complete
     .text start:0x021b2b80 end:0x021b2bf8
 
-src/overlay015/Ov015_RegisterCallbacks.c:
+src/overlay015/Ov015_InitSpriteProxies.c:
     complete
     .text start:0x021b2bf8 end:0x021b2c18
 
-src/overlay015/func_ov015_021b2c18.c:
+src/overlay015/Ov015_DrawTitle.c:
     complete
     .text start:0x021b2c18 end:0x021b2db8
 
-src/overlay015/func_ov015_021b2db8.c:
+src/overlay015/Ov015_ClearTiles.c:
     complete
     .text start:0x021b2db8 end:0x021b2ddc
 
-src/overlay015/func_ov015_021b2ddc.c:
+src/overlay015/Ov015_ClearMap.c:
     complete
     .text start:0x021b2ddc end:0x021b2df8
 
-src/overlay015/func_ov015_021b2df8.c:
+src/overlay015/Ov015_LoadBackground.c:
     complete
     .text start:0x021b2df8 end:0x021b3028
 
-src/overlay015/Ov015_DrawStatusFields.c:
+src/overlay015/Ov015_LoadSpriteGraphics.c:
     complete
     .text start:0x021b3028 end:0x021b30b0
 
 
-src/overlay015/func_ov015_021b30b0.c:
+src/overlay015/Ov015_LoadSpriteBanks.c:
     complete
     .text start:0x021b30b0 end:0x021b30f0
 
-src/overlay015/func_ov015_021b30f0.c:
+src/overlay015/Ov015_WriteMap.c:
     complete
     .text start:0x021b30f0 end:0x021b3168
 
-libs/nitro/func_ov015_021b3168.legacy.c:
+src/overlay015/Ov015_ConstructCursor.c:
     complete
     .text start:0x021b3168 end:0x021b316c
 
-libs/nitro/func_ov015_021b316c.legacy.c:
+src/overlay015/Ov015_DestructCursor.c:
     complete
     .text start:0x021b316c end:0x021b3170
 
-src/overlay015/Ov015_InitScroller.c:
+src/overlay015/Ov015_InitCursor.c:
     complete
     .text start:0x021b3170 end:0x021b31f0
 
-src/overlay015/func_ov015_021b31f0.c:
+src/overlay015/Ov015_SetCursorArea.c:
     complete
     .text start:0x021b31f0 end:0x021b3240
 
-src/overlay015/func_ov015_021b3240.c:
+src/overlay015/Ov015_SetCursorRange.c:
     complete
     .text start:0x021b3240 end:0x021b3280
-src/overlay015/func_ov015_021b3280.c:
+src/overlay015/Ov015_UpdateCursor.c:
     complete
     .text start:0x021b3280 end:0x021b34a4
 
-src/overlay015/func_ov015_021b34a4.c:
+src/overlay015/Ov015_MoveCursorUp.c:
     complete
     .text start:0x021b34a4 end:0x021b34cc
 
-src/overlay015/func_ov015_021b34cc.c:
+src/overlay015/Ov015_MoveCursorDown.c:
     complete
     .text start:0x021b34cc end:0x021b3520
 
-src/overlay015/ov015_021b3520.c:
+src/overlay015/Ov015_SetCursorRow.c:
     complete
     .text start:0x021b3520 end:0x021b3528
 
@@ -297,7 +297,7 @@ src/overlay015/ov015_021b3520.c:
 
 
 
-src/overlay015/func_ov015_021b3528.cpp:
+src/overlay015/ov015_mail.cpp:
     complete
     .text start:0x021b3528 end:0x021b5a8c
     .rodata start:0x021b5a8c end:0x021b5b14
@@ -318,19 +318,19 @@ src/overlay015/sinit_ov015_021b5b14.c:
 
 
 
-src/overlay015/data_ov015_021b5ba0.c:
+src/overlay015/gOv015_SpriteFiles.c:
     complete
     .data start:0x021b5ba0 end:0x021b5bb0
 
-src/overlay015/data_ov015_021b5bb0.c:
+src/overlay015/gOv015_BackgroundFiles.c:
     complete
     .data start:0x021b5bb0 end:0x021b5bc8
 
-src/overlay015/data_ov015_021b5cbc.c:
+src/overlay015/gOv015_MailFiles.c:
     complete
     .data start:0x021b5cbc end:0x021b5cc8
 
-src/overlay015/data_ov015_021b5cc8.c:
+src/overlay015/gOv015_MailSteps.c:
     complete
     .data start:0x021b5cc8 end:0x021b5ce4
 
@@ -338,7 +338,7 @@ src/overlay015/bss/data_ov015_bss.s:
     complete
     .bss start:0x021b5d40 end:0x021b5d4c
 
-src/overlay015/data_ov015_021b5d4c.c:
+src/overlay015/gOv015_ScrollBar.c:
     complete
     .bss start:0x021b5d4c end:0x021b5df0
 

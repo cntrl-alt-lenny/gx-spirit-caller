@@ -10,7 +10,7 @@ extern char data_ov002_022cf288[], data_ov002_022cf282[], data_ov002_022d016c[];
 extern int data_ov002_022cd73c[];
 extern unsigned int func_0202b8a8(int id);
 extern int func_0202de9c(int unused0), func_0202e234(int x), func_0202e2f8(int unused0), func_0202eac8(int id), func_0202effc(int x);
-extern int func_ov002_021b0c04(int self,int arg1);
+extern void func_ov002_021b0c04(int self,int arg1);
 extern void func_ov002_021b1f20(int a0,int a1,int a2,int a3,int a4);
 extern void func_ov002_021b212c(int idx,int val,int flag);
 extern int func_ov002_021b9128(int a,int b);

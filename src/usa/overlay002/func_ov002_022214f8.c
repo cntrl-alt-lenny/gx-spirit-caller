@@ -21,7 +21,7 @@ extern int func_ov002_02253600(int,int,int);
 extern void func_ov002_02259204(int);
 extern int func_ov002_0225930c(void);
 extern void func_ov002_0226afa4(int,int);
-extern int func_ov002_0227acc8(int,void *,int,int);
+extern void func_ov002_0227acc8(int,void *,int,int);
 extern void func_ov002_022903f0(int,int,int);
 int func_ov002_022214f8(struct Input *self, struct node *node) {
     int i, mask, side, slot, v;

@@ -12,7 +12,7 @@ extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
 extern void func_ov002_0226aec4(int arg0, int arg1);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_02224d24(S021ff3bc *p, int unused) {
  switch (data_ov002_022ce1a8.state) {
  case 0x80:

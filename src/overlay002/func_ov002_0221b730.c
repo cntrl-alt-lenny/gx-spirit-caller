@@ -22,7 +22,7 @@ typedef struct {
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int data_ov002_022d016c[];
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_0221b730(Obj *self) {
     int side = self->side;

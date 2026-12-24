@@ -6,7 +6,7 @@ extern void func_0201d428(void *cmd);
 extern void func_0201e564(void *cmd);
 extern void Task_Invoke(int h);
 extern char data_ov006_021ce04c[];
-int func_ov006_021c5bf4(void) {
+int func_ov006_021c5bf4(int unused0) {
     volatile unsigned short *reg = (volatile unsigned short *)0x0400000a;
     char cmd[40];
     int h;

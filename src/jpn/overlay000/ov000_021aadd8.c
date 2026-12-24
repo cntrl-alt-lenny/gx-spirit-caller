@@ -9,8 +9,8 @@
  * mwcc produces the same trampoline bytes.
  */
 
-extern void func_ov000_021aadc0(void);
+extern void func_ov000_021aadc0(void *);
 
-void func_ov000_021aadd8(void) {
-    func_ov000_021aadc0();
+void func_ov000_021aadd8(void *arg0) {
+    func_ov000_021aadc0(arg0);
 }

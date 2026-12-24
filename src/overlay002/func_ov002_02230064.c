@@ -4,8 +4,8 @@ struct Node { u16 id; u16 owner:1; u16 slot:5; u16 rest:10; u16 low:6; u16 value
 extern char data_ov002_022ce288[];
 
 extern int func_ov002_021c92ec(int a, int b, int unused, int d);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern int func_ov002_021d90c0(int a, int b, int c);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d90c0(int a, int b, int c);
 extern void func_ov002_0226b0f0(int a, int b, int c, int d);
 int func_ov002_02230064(struct Node *self) {
  switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {

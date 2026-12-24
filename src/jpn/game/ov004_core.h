@@ -2,6 +2,7 @@
 #ifndef GAME_OV004_CORE_H_
 #define GAME_OV004_CORE_H_
 
+#include "game/friend.h"
 #include "game/types.h"
 #include "game/ov000_curve.h"
 
@@ -40,21 +41,9 @@ typedef struct {
     void *handles[2];       /* 0x90 */
 } Ov004SpriteSheet;         /* 0x98 bytes */
 
-typedef struct { int a, b, c; } Ov004RecordKey;
-
 /* One known opponent, with the player's results against them. */
-typedef struct {
-    Ov004RecordKey key;
-    u32 time;               /* 0x0c: from func_02007218; the lowest is replaced */
-    u8 id;                  /* 0x10 */
-    char name[47];
-    u16 unk40;
-    u16 unk42;
-    int value;              /* 0x44 */
-    int active;             /* 0x48 */
-    u32 unk4c;
-    u8 wins, losses, draws, unk53;
-} Ov004Record;              /* 0x54 bytes */
+typedef FriendKey Ov004RecordKey;
+typedef Friend Ov004Record;
 
 /* One row of the opponent list. */
 typedef struct {

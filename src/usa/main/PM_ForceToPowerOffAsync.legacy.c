@@ -10,9 +10,9 @@
 extern int PM_GetLCDPower(void);
 extern void PM_GetBackLight(int *out1, int *out2);
 extern void func_0209ae54(int a, int b);
-extern void PM_SendUtilityCommandAsync(int a, void *b, void *c);
+extern int PM_SendUtilityCommandAsync(int a, void *b, void *c);
 
-void PM_ForceToPowerOffAsync(void *param0, void *param1)
+int PM_ForceToPowerOffAsync(void *param0, void *param1)
 {
     int local0, local1;
 
@@ -34,5 +34,5 @@ void PM_ForceToPowerOffAsync(void *param0, void *param1)
         }
     }
 
-    PM_SendUtilityCommandAsync(0xe, param0, param1);
+    return PM_SendUtilityCommandAsync(0xe, param0, param1);
 }

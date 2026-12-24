@@ -6,8 +6,8 @@
  *     bx  ip
  */
 
-extern void func_02053018(void *p);
+extern int func_02053018(void *p);
 
-void func_020336a4(void *p) {
-    func_02053018((char *)p + 0xe3c);
+int func_020336a4(void *p) {
+    return func_02053018((char *)p + 0xe3c);
 }

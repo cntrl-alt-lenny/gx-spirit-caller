@@ -8,7 +8,7 @@
  * `stack[idx*4]` with idx derived from a magic-number `%20` division
  * (lines 23-32, `mov r3,#0x14`=20 independently confirms the count).
  * The {-1,-1} sentinel pair (indices 9-10) matches the consumer's
- * `val >= 0` guard. Byte-identical to sibling data_ov008_021b23e0 (a
+ * `val >= 0` guard. Byte-identical to sibling gOv008_NextPageFrames (a
  * separate table in a different overlay, same shared animation/ramp
  * content -- not a duplicate investigation).
  */
