@@ -1,13 +1,13 @@
 /* data_02102360 (32 bytes = 8 pointers). */
 #include "game/prototypes.h"
 
-extern void texmtxCalc_flag_(void);
-extern void texmtxCalc_flagS_(void);
-extern void texmtxCalc_flagR_(void);
-extern void texmtxCalc_flagRS_(void);
-extern void texmtxCalc_flagT_(void);
-extern void texmtxCalc_flagTS_(void);
-extern void texmtxCalc_flagTR_(void);
+extern void texmtxCalc_flag_(void *d, void *s);
+extern void texmtxCalc_flagS_(void *d, void *s);
+extern void texmtxCalc_flagR_(void *d, void *s);
+extern void texmtxCalc_flagRS_(void *d, void *s);
+extern void texmtxCalc_flagT_(void *d, void *s);
+extern void texmtxCalc_flagTS_(void *d, void *s);
+extern void texmtxCalc_flagTR_(void *d, void *s);
 
 void *data_02102360[8] = {
     (void *)texmtxCalc_flag_,

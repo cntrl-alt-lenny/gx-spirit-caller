@@ -1,0 +1,7 @@
+typedef unsigned short u16;
+struct S0220575c { u16 f0; u16 bit0:1; u16 rest:15; };
+extern char data_ov002_022cf09c[];
+int Ov002_CanActivateReasoning(struct S0220575c *self) {
+    int v = *(int *)(data_ov002_022cf09c + (self->bit0 & 1) * 0x868);
+    return v != 0;
+}

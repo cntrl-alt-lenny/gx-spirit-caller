@@ -4,7 +4,7 @@
 
 extern void *get_seqno(void);
 extern void tcp_send_handshake(void *self, int status, int n);
-extern int data_0219ef1c;
+extern int gOwnIpAddress;
 
 int CPSi_TcpConnectRaw(void *self) {
     unsigned int retry;
@@ -20,7 +20,7 @@ int CPSi_TcpConnectRaw(void *self) {
         tcp_send_handshake(self, 2, 0x18);
 
         irq = OS_DisableIrq();
-        if (data_0219ef1c != 0) {
+        if (gOwnIpAddress != 0) {
             *(int *)((char *)self + 0x4) = 1;
             OS_SleepThread(0);
         }
@@ -29,7 +29,7 @@ int CPSi_TcpConnectRaw(void *self) {
         if (*(unsigned char *)((char *)self + 0x8) == 4) {
             return 0;
         }
-        if (data_0219ef1c == 0) {
+        if (gOwnIpAddress == 0) {
             break;
         }
     }

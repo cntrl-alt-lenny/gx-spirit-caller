@@ -16,7 +16,7 @@ struct Slot {
 };
 
 extern char data_ov002_022cf16c[];
-extern s32 func_ov002_021c93cc(s32 a, s32 b, s32 c);
+extern s32 Ov002_SlotHasAttribute(s32 a, s32 b, s32 c);
 
 s32 func_ov002_022550b8(s32 player)
 {
@@ -29,7 +29,7 @@ s32 func_ov002_022550b8(s32 player)
         if (q->lo != 0 && p->h38 != 0) {
             u32 f = p->w40;
             if ((((f >> 1) | (f >> 2)) & 1) == 0) {
-                if (func_ov002_021c93cc(player, i, 1) == 0) {
+                if (Ov002_SlotHasAttribute(player, i, 1) == 0) {
                     return 1;
                 }
             }

@@ -12,11 +12,11 @@ extern void *func_0204547c(int arg0, int arg1);
 extern unsigned long long OS_GetTick(void);
 int func_02051898(int mode, void *arg) {
     Timer *p = arg;
-    if (func_0204987c() == 0) return 1;
+    if (DwcMatch_GetWork() == 0) return 1;
     if (p == 0) return 3;
     switch (mode) {
     case 0:
-        if (func_0204987c()->state == 0x13) return 1;
+        if (DwcMatch_GetWork()->state == 0x13) return 1;
         if (p->active != 0 && p->mode <= 1) return 3;
         if (data_0219dba4 == 0) {
             data_0219dba4 = func_0204547c(4, 0x20);

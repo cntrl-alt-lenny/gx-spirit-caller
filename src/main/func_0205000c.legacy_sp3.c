@@ -6,14 +6,14 @@ typedef struct {
     unsigned char field_16;
 } Ctx_0205000c;
 
-extern Ctx_0205000c *func_020498f0(void);
+extern Ctx_0205000c *DwcMatch_GetWork(void);
 extern void func_020673dc(void *);
 
 void func_0205000c(void) {
-    if (func_020498f0()->field_15 == 2) {
+    if (DwcMatch_GetWork()->field_15 == 2) {
         return;
     }
-    func_020498f0()->field_14 = 0;
-    func_020498f0()->field_16 = 0;
-    func_020673dc(func_020498f0()->field_10);
+    DwcMatch_GetWork()->field_14 = 0;
+    DwcMatch_GetWork()->field_16 = 0;
+    func_020673dc(DwcMatch_GetWork()->field_10);
 }

@@ -8,7 +8,7 @@
 /* Writes the colours for this frame: to white and back in 64 frames. */
 void Ov009_PulseColours(Keypad *keypad, u16 *dest, const u16 *colours, int count, int unused) {
     int i;
-    int phase = data_021040ac.frame & 0x3f;
+    int phase = gSharedState.frame & 0x3f;
 
     for (i = 0; i < count; i++) {
         u16 r, g, b;

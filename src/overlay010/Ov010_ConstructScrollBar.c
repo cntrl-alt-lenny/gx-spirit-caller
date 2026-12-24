@@ -1,8 +1,8 @@
 #include "game/ov010_core.h"
 
-extern int func_ov005_021aa4a0(RangeScrollBar *bar);    /* the constructor of overlay 5's bar */
+extern void Ov005_ConstructScrollBarBase(RangeScrollBar *bar);  /* of overlay 5's bar */
 
 RangeScrollBar *Ov010_ConstructScrollBar(RangeScrollBar *bar) {
-    func_ov005_021aa4a0(bar);
+    Ov005_ConstructScrollBarBase(bar);
     return bar;
 }

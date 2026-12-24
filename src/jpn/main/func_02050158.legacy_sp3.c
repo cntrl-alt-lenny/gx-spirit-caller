@@ -5,7 +5,7 @@ extern void *func_02046778(int i);
 extern void *func_020466f4(int i);
 extern int func_0204a848(int code);
 extern int func_0204cbac(int a0);
-extern void func_0204ffe0(int a0, int a1);
+extern void DwcMatch_Fail(int a0, int a1);
 extern void func_0204c398(int state);
 typedef struct { char pad[0x40]; int field_40; } Obj020624cc;
 extern void func_02062458(Obj020624cc *self, int val);
@@ -33,56 +33,56 @@ void func_02050158(Obj020624cc *obj, int action) {
     unsigned int ip;
     int port;
     int ix, iy;
-    if (!func_0204987c()) return;
-    if (func_0204987c()->state != 7 && func_0204987c()->state != 12) return;
+    if (!DwcMatch_GetWork()) return;
+    if (DwcMatch_GetWork()->state != 7 && DwcMatch_GetWork()->state != 12) return;
     if (action != 0) {
         if (action == 5) {
         return;
     } else if (action == 6) {
-        base = func_0204987c();
+        base = DwcMatch_GetWork();
         base->unkc++;
-        if (func_0204987c()->unkc > 5) {
-            func_0204987c()->unkc = 0;
-            base = func_0204987c();
-            func_0204cbac(W((char *)base + func_0204987c()->unk14*4,0xf4));
+        if (DwcMatch_GetWork()->unkc > 5) {
+            DwcMatch_GetWork()->unkc = 0;
+            base = DwcMatch_GetWork();
+            func_0204cbac(W((char *)base + DwcMatch_GetWork()->unk14*4,0xf4));
             return;
         }
-        OS_SNPrintf(buf,12,data_020ff888,func_0204987c()->unk1f8);
-        base = func_0204987c();
-        a = func_0204987c();
-        b = func_0204987c();
-        c = func_0204987c();
-        d = func_0204987c();
+        OS_SNPrintf(buf,12,data_020ff888,DwcMatch_GetWork()->unk1f8);
+        base = DwcMatch_GetWork();
+        a = DwcMatch_GetWork();
+        b = DwcMatch_GetWork();
+        c = DwcMatch_GetWork();
+        d = DwcMatch_GetWork();
         addr = func_02064f10(W((char *)a + ((Context *)b)->index*4,0x208),H((char *)c + ((Context *)d)->index*2,0x288),0);
-        result = func_0206258c(*(void **)base->unk4,0,addr,buf,-1,5000,P(func_0204987c(),8),0);
+        result = func_0206258c(*(void **)base->unk4,0,addr,buf,-1,5000,P(DwcMatch_GetWork(),8),0);
         if (result == 1) {
             func_0204a848(result);
             return;
         }
         if (result == 0) return;
-        base = func_0204987c();
-        if (func_0204cbac(W((char *)base + func_0204987c()->unk14*4,0xf4)) == 0) return;
+        base = DwcMatch_GetWork();
+        if (func_0204cbac(W((char *)base + DwcMatch_GetWork()->unk14*4,0xf4)) == 0) return;
     } else {
-        base = func_0204987c();
-        if (func_0204cbac(W((char *)base + (func_0204987c()->count+1)*4,0xf4)) == 0) return;
+        base = DwcMatch_GetWork();
+        if (func_0204cbac(W((char *)base + (DwcMatch_GetWork()->count+1)*4,0xf4)) == 0) return;
     }    } else {
         slot = func_020467c0();
         if (slot == -1) {
-            func_0204ffe0(6,0xfffeabc4);
+            DwcMatch_Fail(6,0xfffeabc4);
             return;
         }
         ptr = func_02046778(slot);
         entry = func_020466f4(slot);
         *(Obj020624cc **)ptr = obj;
-        base = func_0204987c();
+        base = DwcMatch_GetWork();
         base->count++;
         B(entry,0) = slot;
         H(entry,2) = 0;
         W(entry,4) = 0;
-        base = func_0204987c();
-        B(entry,1) = B((char *)base + func_0204987c()->count,0x2c8);
+        base = DwcMatch_GetWork();
+        B(entry,1) = B((char *)base + DwcMatch_GetWork()->count,0x2c8);
         func_02062458(obj,(int)entry);
-        if (func_0204987c()->state == 12) {
+        if (DwcMatch_GetWork()->state == 12) {
             func_0204c398(0);
             return;
         }

@@ -16,8 +16,8 @@ struct F02206fe4_Self {
     struct F02206fe4_F2 f2;
 };
 
-extern int func_ov002_022536e8(unsigned int bit0, unsigned int f0, unsigned int zero);
+extern int Ov002_CountListableCards(unsigned int bit0, unsigned int f0, unsigned int zero);
 
 int func_ov002_02206fe4(struct F02206fe4_Self *self) {
-    return func_ov002_022536e8(self->f2.bit0, self->f0, 0) >= 2;
+    return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) >= 2;
 }

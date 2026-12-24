@@ -9,16 +9,16 @@ extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
 
-extern int func_ov002_021c2f24(int player,int id);
+extern int Ov002_CountInGrave(int player,int id);
 extern int func_ov002_021f4260(int id,int index);
 extern int func_ov002_021ae514(int kind,int a,int b,int c,int d,int mask);
 extern void func_ov002_0226b0d0(int arg0,int arg1,int arg2);
-extern void func_ov002_021d90c0(int flag,int arg1,int arg2);
+extern void Ov002_QueueSetSlotCounter(int flag,int arg1,int arg2);
 extern int func_ov002_0222a9d0(struct Node *self);
 extern int func_ov002_02210104(Self02210104 *self,int unused1);
 int func_ov002_02235e0c(struct Node *self,int unused) {
     if (self->f2.kind == 6) {
-        int count=func_ov002_021c2f24(self->f2.player,self->id);
+        int count=Ov002_CountInGrave(self->f2.player,self->id);
         switch(data_ov002_022ce288.phase) {
         case 128: {
             int player=self->f2.player;
@@ -57,7 +57,7 @@ int func_ov002_02235e0c(struct Node *self,int unused) {
             if(count>3) count=3;
             data_ov002_022ce288.count++;
             if(data_ov002_022ce288.count<count) return 127;
-            func_ov002_021d90c0(self->f2.player,self->f2.idx,data_ov002_022ce288.mask);
+            Ov002_QueueSetSlotCounter(self->f2.player,self->f2.idx,data_ov002_022ce288.mask);
             return 0;
         }
     } else if (self->f2.kind==15) {

@@ -4,7 +4,7 @@ typedef struct {
 } State_02009758;
 
 extern unsigned int data_021059b8[];
-extern State_02009758 data_02104f3c;
+extern State_02009758 gSaveState;
 
 void PlayerTitle_Unlock(int n) {
     int idx = n / 32;
@@ -14,5 +14,5 @@ void PlayerTitle_Unlock(int n) {
         return;
     }
     data_021059b8[idx] |= 1 << bit;
-    data_02104f3c.dirty = 1;
+    gSaveState.dirty = 1;
 }

@@ -14,17 +14,17 @@ void Ov017_DrawSpriteText(int tile, char *buffer, char *text, int size, int flag
         fontSize = 12;
     }
     MIi_CpuClearFast(0, buffer, size);
-    func_02001d0c(&data_02102c90, width / 8, 2);
+    Text_InitArea(&gTextState, width / 8, 2);
     switch (align) {
     case TEXT_LEFT:
-        func_02005088(&data_02102c90, text, buffer, 2, 2, fontSize);
+        Text_DrawWithOutline(&gTextState, text, buffer, 2, 2, fontSize);
         break;
     case TEXT_CENTRE:
-        func_02005088(&data_02102c90, text, buffer, (width - func_020054a4(text, fontSize)) / 2, 1,
+        Text_DrawWithOutline(&gTextState, text, buffer, (width - Text_GetWidth(text, fontSize)) / 2, 1,
             fontSize);
         break;
     case TEXT_RIGHT:
-        func_02005088(&data_02102c90, text, buffer, width - func_020054a4(text, fontSize) - 2, 2,
+        Text_DrawWithOutline(&gTextState, text, buffer, width - Text_GetWidth(text, fontSize) - 2, 2,
             fontSize);
         break;
     }

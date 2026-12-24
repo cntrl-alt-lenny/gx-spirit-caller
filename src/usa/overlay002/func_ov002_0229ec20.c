@@ -18,7 +18,7 @@ typedef struct {
     bits_t flags;
     short count;
 } state_t;
-extern int func_ov002_021c9424(int player, int kind, int extra);
+extern int Ov002_GetRawCardIdAt(int player, int kind, int extra);
 extern int func_ov002_021c97ac(int player, int kind, int extra);
 extern void func_ov002_0229d074(obj_t *p, int arg1, bits_t *arg2);
 void func_ov002_0229ec20(state_t *p, entry_t *src, int force) {
@@ -40,7 +40,7 @@ void func_ov002_0229ec20(state_t *p, entry_t *src, int force) {
             flags.c = (unsigned short)(flags.b == 13 ? 1 : p->count - 2);
             flags.d = (unsigned short)func_ov002_021c97ac(flags.a, flags.b, flags.c);
             flags.e = 0;
-            func_ov002_0229d074((obj_t *)&p->second, func_ov002_021c9424(flags.a, flags.b, flags.c), &flags);
+            func_ov002_0229d074((obj_t *)&p->second, Ov002_GetRawCardIdAt(flags.a, flags.b, flags.c), &flags);
         }
     } else {
         p->second.a = src->a;

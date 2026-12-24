@@ -11,35 +11,35 @@ extern struct Ctrl data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 
 extern int func_ov002_021ae4bc(int self, int idx);
-extern int func_ov002_021ba294(int player, int arg1);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021c9df0(int arg);
-extern int func_ov002_021ca2b8(int a);
-extern int func_ov002_021df818(Card *card, int side, int amount);
-extern void func_ov002_021e05fc(int side, int amount);
-extern int func_ov002_021e286c(int arg0);
-extern void func_ov002_021e2b3c(int unused0);
-extern void func_ov002_021e2c5c(int unused0);
-extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
+extern int Ov002_FindInDeckById(int player, int arg1);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_LacksPlayerEffect1A1B(int arg);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
+extern void Ov002_QueueGainLifePoints(int side, int amount);
+extern void Ov002_QueueDeckShuffle(int arg0);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+extern int Ov002_ListCards(int ctx, int card_id, int arg2);
 extern void func_ov002_0227ac64(int a, Ov002CardWord *b, int c, int d, u32 e);
 int func_ov002_022183b8(Card *card) {
  switch (data_ov002_022ce288.state) {
  case 0x80:
   switch(card->id) {
-  case 0x1339: func_ov002_021df818(card,1-card->side,500); break;
-  case 0x133a: func_ov002_021e05fc(card->side,1000); break;
+  case 0x1339: Ov002_DealEffectDamage(card,1-card->side,500); break;
+  case 0x133a: Ov002_QueueGainLifePoints(card->side,1000); break;
   }
   return 0x7f;
  case 0x7f:
   data_ov002_022ce288.count=0;
-  if(func_ov002_021bc618(card->side)==0) return 0;
-  if(func_ov002_021ca2b8(card->side)==0) return 0;
+  if(Ov002_CountFreeMonsterZones(card->side)==0) return 0;
+  if(Ov002_CanSpecialSummon(card->side)==0) return 0;
   if(card->id==0x133a || card->id==0x136a) {
-   if(func_ov002_021c9df0(card->side)==0) return 0;
+   if(Ov002_LacksPlayerEffect1A1B(card->side)==0) return 0;
   }
-  if(func_ov002_0225368c(card->side,card->id,0)==0) return 0;
+  if(Ov002_ListCards(card->side,card->id,0)==0) return 0;
  case 0x7e:
-  if(func_ov002_021bc618(card->side)==0 || func_ov002_0225368c(card->side,card->id,0)==0) return 0x64;
+  if(Ov002_CountFreeMonsterZones(card->side)==0 || Ov002_ListCards(card->side,card->id,0)==0) return 0x64;
   if(card->id==0x136a && data_ov002_022ce288.count!=0) return 0x64;
   if(data_ov002_022cd744[card->side]==1) data_ov002_022cf16c.dialogResult=1;
   else {
@@ -51,25 +51,25 @@ int func_ov002_022183b8(Card *card) {
   return 0x7d;
  case 0x7d:
   if(data_ov002_022cf16c.dialogResult==0) return 0x64;
-  if(data_ov002_022ce288.count++==0) func_ov002_021e2b3c(data_ov002_022ce288.count);
+  if(data_ov002_022ce288.count++==0) func_ov002_021e2b3c();
   switch(card->id) {
   case 0x1339: {
    int side=card->side;
-   int index=func_ov002_021ba294(side,card->id);
+   int index=Ov002_FindInDeckById(side,card->id);
    func_ov002_0227ac64(side,&data_ov002_022cf16c.players[side&1].deck[index],1,0,0);
    break;
   }
   case 0x133a: case 0x136a: {
    int side=card->side;
-   int index=func_ov002_021ba294(side,card->id);
+   int index=Ov002_FindInDeckById(side,card->id);
    func_ov002_0227ac64(side,&data_ov002_022cf16c.players[side&1].deck[index],0,1,0);
    break;
   }
   }
   return 0x7e;
  case 0x64:
-  func_ov002_021e286c(card->side);
-  if(data_ov002_022ce288.count!=0) func_ov002_021e2c5c(data_ov002_022ce288.count);
+  Ov002_QueueDeckShuffle(card->side);
+  if(data_ov002_022ce288.count!=0) func_ov002_021e2c5c();
   return 0;
  default: return 0;
  }

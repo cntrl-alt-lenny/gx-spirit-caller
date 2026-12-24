@@ -2,16 +2,16 @@
 
         .bss
 
-        .global data_ov005_021b1d60
-data_ov005_021b1d60:
+        .global gOv005_KeyboardDestructor
+gOv005_KeyboardDestructor:
         .space 0xc
-        .global data_ov005_021b1d6c
-data_ov005_021b1d6c:
+        .global gOv005_Keyboard
+gOv005_Keyboard:
         .space 0x3d4
-        .global data_ov005_021b2140
-data_ov005_021b2140:
+        .global gOv005_DialogDestructor
+gOv005_DialogDestructor:
         .space 0xc
-        .global data_ov005_021b214c
-data_ov005_021b214c:
+        .global gOv005_Dialog
+gOv005_Dialog:
         .space 0x34
 

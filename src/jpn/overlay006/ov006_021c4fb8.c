@@ -1,8 +1,5 @@
-/* func_ov006_021c4fb8: constant-one predicate.
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c4fb8(int unused0) {
+int Ov006_FinishPackPage(PackPage *page) {
     return 1;
 }

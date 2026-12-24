@@ -1,5 +1,5 @@
 /* WcmAllocApList: allocate the first free 0xd0-byte slot of the table at
- * data_021a088c + 0x2270 and append it to the list; NULL when the table is
+ * gWcmWork + 0x2270 and append it to the list; NULL when the table is
  * missing or too small, the last slot when none is free. */
 #include <nitro/wcm.h>
 

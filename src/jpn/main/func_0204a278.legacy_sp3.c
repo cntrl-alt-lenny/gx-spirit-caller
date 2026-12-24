@@ -33,14 +33,14 @@ int func_0204a278(int arg) {
     int i = 0;
     int k;
     void *obj;
-    for (; i < func_02068c44(((Ctx *)func_0204987c())->list); i++) {
-        obj = func_02068c54(((Ctx *)func_0204987c())->list, i);
-        if (func_0204987c()->mode == 0) {
+    for (; i < func_02068c44(((Ctx *)DwcMatch_GetWork())->list); i++) {
+        obj = func_02068c54(((Ctx *)DwcMatch_GetWork())->list, i);
+        if (DwcMatch_GetWork()->mode == 0) {
             d = func_020689ac(obj, data_020ff8a0, 0);
             found = 0;
-            for (k = 1; k <= func_0204987c()->count; k++) {
-                if (d == func_0204987c()->unkf4[k]) {
-                    func_02068cb0(((Ctx *)func_0204987c())->list, obj);
+            for (k = 1; k <= DwcMatch_GetWork()->count; k++) {
+                if (d == DwcMatch_GetWork()->unkf4[k]) {
+                    func_02068cb0(((Ctx *)DwcMatch_GetWork())->list, obj);
                     found = 1;
                     i--;
                     break;
@@ -48,14 +48,14 @@ int func_0204a278(int arg) {
             }
             if (found) continue;
         }
-        if (((Ctx2 *)func_0204987c())->cb != 0) {
-            Ctx2 *p = ((Ctx2 *)func_0204987c());
-            int v = p->cb(i, func_0204987c()->unk470);
+        if (((Ctx2 *)DwcMatch_GetWork())->cb != 0) {
+            Ctx2 *p = ((Ctx2 *)DwcMatch_GetWork());
+            int v = p->cb(i, DwcMatch_GetWork()->unk470);
             if (v > 0) {
                 if (v > 0x7fffff) v = 0x7fffff;
                 func_02068aa8(obj, data_020ff894, func_02045948(0x100) | (v << 8));
             } else {
-                func_02068cb0(((Ctx *)func_0204987c())->list, obj);
+                func_02068cb0(((Ctx *)DwcMatch_GetWork())->list, obj);
                 flag = 1;
                 i--;
             }
@@ -63,9 +63,9 @@ int func_0204a278(int arg) {
             func_02068aa8(obj, data_020ff894, func_02045948(0x80));
         }
     }
-    if (arg != 0 && func_02068c44(((Ctx *)func_0204987c())->list) != 0) {
-        func_02068c34(((Ctx *)func_0204987c())->list, 0, data_020ff894, 0);
+    if (arg != 0 && func_02068c44(((Ctx *)DwcMatch_GetWork())->list) != 0) {
+        func_02068c34(((Ctx *)DwcMatch_GetWork())->list, 0, data_020ff894, 0);
     }
-    if (flag != 0 && func_02068c44(((Ctx *)func_0204987c())->list) == 0) return 0;
+    if (flag != 0 && func_02068c44(((Ctx *)DwcMatch_GetWork())->list) == 0) return 0;
     return 1;
 }

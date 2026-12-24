@@ -1,10 +1,10 @@
 ; Overlay 004 .bss symbols from 0x0221159c to 0x0229164c. The state before them
-; (data_ov004_0220b500) is defined in func_ov004_021ca198.c.
+; (gOv004_Scene) is defined in Ov004_DrawUpperScreen.c.
 
         .bss
 
-        .global data_ov004_0221159c
-data_ov004_0221159c:
+        .global gOv004_FontMemory
+gOv004_FontMemory:
         .space 0x3ac
         .global data_ov004_02211948
 data_ov004_02211948:
@@ -48,42 +48,42 @@ data_ov004_02281955:
         .global data_ov004_022901f7
 data_ov004_022901f7:
         .space 0x13a5
-        .global data_ov004_0229159c
-data_ov004_0229159c:
+        .global gOv004_WifiTask
+gOv004_WifiTask:
         .space 0x4
-        .global data_ov004_022915a0
-data_ov004_022915a0:
+        .global gOv004_CardDataWork
+gOv004_CardDataWork:
         .space 0x3c
-        .global data_ov004_022915dc
-data_ov004_022915dc:
+        .global gOv004_DialogDestructor
+gOv004_DialogDestructor:
         .space 0xc
-        .global data_ov004_022915e8
-data_ov004_022915e8:
+        .global gOv004_Dialog
+gOv004_Dialog:
         .space 0x1c
-        .global data_ov004_02291604
-data_ov004_02291604:
+        .global gOv004_AossEncrypted
+gOv004_AossEncrypted:
         .space 0x4
-        .global data_ov004_02291608
-data_ov004_02291608:
+        .global gOv004_AossScans
+gOv004_AossScans:
         .space 0x4
-        .global data_ov004_0229160c
-data_ov004_0229160c:
+        .global gOv004_AossRandomSeeded
+gOv004_AossRandomSeeded:
         .space 0x4
-        .global data_ov004_02291610
-data_ov004_02291610:
+        .global gOv004_AossJoined
+gOv004_AossJoined:
         .space 0x4
-        .global data_ov004_02291614
-data_ov004_02291614:
+        .global gOv004_AossError
+gOv004_AossError:
         .space 0x4
-        .global data_ov004_02291618
-data_ov004_02291618:
+        .global gOv004_AossPacket
+gOv004_AossPacket:
         .space 0x4
-        .global data_ov004_0229161c
-data_ov004_0229161c:
+        .global gOv004_AossPeerId
+gOv004_AossPeerId:
         .space 0x8
-        .global data_ov004_02291624
-data_ov004_02291624:
+        .global gOv004_AossRandomContext
+gOv004_AossRandomContext:
         .space 0xc
-        .global data_ov004_02291630
-data_ov004_02291630:
+        .global gOv004_AossSession
+gOv004_AossSession:
         .space 0x1c

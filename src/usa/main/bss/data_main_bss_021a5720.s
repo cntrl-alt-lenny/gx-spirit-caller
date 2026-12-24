@@ -2,8 +2,8 @@
 
         .bss
 
-        .global data_021a5720
-data_021a5720:
+        .global gSndArcCurrent
+gSndArcCurrent:
         .space 0x4
         .global data_021a5724
 data_021a5724:

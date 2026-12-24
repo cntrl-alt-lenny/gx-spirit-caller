@@ -21,7 +21,7 @@ typedef struct Obj {
     char *f8c;
 } Obj;
 
-extern Obj *data_021a5800;
+extern Obj *gSndArcCurrent;
 
 void NNS_SndArcInitOnMemory(Obj *p, char *base)
 {
@@ -36,5 +36,5 @@ void NNS_SndArcInitOnMemory(Obj *p, char *base)
         *(char **)(e + 8) = v == 0 ? 0 : base + v;
     }
     p->f30 = 0;
-    data_021a5800 = p;
+    gSndArcCurrent = p;
 }

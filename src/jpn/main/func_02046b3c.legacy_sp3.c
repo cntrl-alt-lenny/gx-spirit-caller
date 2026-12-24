@@ -1,6 +1,6 @@
-extern void *data_0219da0c;
-extern int func_02045230(void);
-extern void func_02048fc4(int a, void *b, int c);
+extern void *gDwcControl;
+extern int Dwc_HasError(void);
+extern int func_02048fc4(int a, void *b, int c);
 extern void func_02065dcc(void);
 extern void func_0204664c(int a);
 extern void func_020624bc(int a);
@@ -10,14 +10,14 @@ int func_02046b3c(void) {
     char *obj;
     int kind;
 
-    if (data_0219da0c == 0) {
+    if (gDwcControl == 0) {
         goto fail;
     }
-    if (func_02045230() != 0) {
+    if (Dwc_HasError() != 0) {
         goto fail;
     }
 
-    obj = (char *)data_0219da0c;
+    obj = (char *)gDwcControl;
     kind = *(int *)(obj + 0x24);
     if (kind == 5) {
         goto success;
@@ -41,7 +41,7 @@ success:
 
 has_flag:
     *(char *)(obj + 0x2d) = 1;
-    func_020624bc(*(int *)data_0219da0c);
-    *(char *)((char *)data_0219da0c + 0x2d) = 0;
+    func_020624bc(*(int *)gDwcControl);
+    *(char *)((char *)gDwcControl + 0x2d) = 0;
     return 0;
 }

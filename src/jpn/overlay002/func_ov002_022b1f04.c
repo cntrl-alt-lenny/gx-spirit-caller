@@ -3,8 +3,8 @@
 typedef unsigned long u32;
 typedef unsigned short u16;
 typedef struct { int p0[2]; int count; int p1[5]; int mode, n, scroll, oldscroll; int p2[7]; int stage, remaining, delay, total; int p3[14]; u16 rows[1]; } State;
-extern int data_02103fcc[];
-extern u16 data_02104acc[];
+extern int gSharedState[];
+extern u16 gKeys[];
 typedef struct { u16 level; u16 pad; u32 exp; } Rank;
 typedef struct {
     char pad0[0xa52];
@@ -17,16 +17,16 @@ typedef struct {
     char pada68[0x18];
     Rank ranks[16];
 } Save;
-extern Save data_02104e6c;
+extern Save gSave;
 extern u16 data_ov002_022cc72e[][4];
 extern int data_ov002_022d1320[];
 extern int data_ov002_022d0e4c[];
-extern unsigned int func_02006148(void);
+extern unsigned int Touch_IsPressed(void);
 extern void PlayerTitle_Unlock(int n);
 extern unsigned int Player_GetNextLevelExp(int i);
-extern void func_0202ba40(int arg0,int arg1);
-extern int func_02034734(void);
-extern int func_020371b8(int,int,int,int);
+extern void Card_Give(int arg0,int arg1);
+extern int Link_GetKind(void);
+extern int Sound_PlayEffect(int,int,int,int);
 extern unsigned short func_ov002_02299f3c(int i);
 extern int func_ov002_022a3808(int *p);
 extern void func_ov002_022a567c(int *p,unsigned int state,int index);
@@ -42,15 +42,15 @@ void func_ov002_022b1f04(State *p) {
     u32 *exp;
     int value, result, next;
     if (p->stage <= 117) {
-        if (func_02034734() == 2 && data_02103fcc[0x2eb] < 0) level = &data_02104e6c.otherLevel;
-        else level = &data_02104e6c.level;
-        if (func_02034734() == 2 && data_02103fcc[0x2eb] < 0) exp = &data_02104e6c.otherExp;
-        else exp = &data_02104e6c.exp;
-        player = (u16)((data_02104e6c.flags & 0x1f00000) >> 20);
+        if (Link_GetKind() == 2 && gSharedState[0x2eb] < 0) level = &gSave.otherLevel;
+        else level = &gSave.level;
+        if (Link_GetKind() == 2 && gSharedState[0x2eb] < 0) exp = &gSave.otherExp;
+        else exp = &gSave.exp;
+        player = (u16)((gSave.flags & 0x1f00000) >> 20);
         idx = player - 1;
-        rank = &data_02104e6c.ranks[idx];
+        rank = &gSave.ranks[idx];
         /* Steps over the Rank records two words at a time; the plain ranks[idx].exp does not match. */
-        rankExp = &data_02104e6c.ranks[0].exp;
+        rankExp = &gSave.ranks[0].exp;
         busy = 0;
         if (p->scroll + 104 < p->n * 16) { p->scroll += 2; busy = 1; }
         if (p->delay != 0) { p->delay--; busy = 1; }
@@ -58,7 +58,7 @@ void func_ov002_022b1f04(State *p) {
         else if (p->remaining != 0 && p->stage == 1) {
             p->remaining--;
             (*exp)++;
-            if (p->remaining % 8 == 0) func_020371b8(64,-1,0,1);
+            if (p->remaining % 8 == 0) Sound_PlayEffect(64,-1,0,1);
             if (Player_GetNextLevelExp(*level) <= *exp && *level < 99) {
                 (*level)++; *exp = 0; p->count++;
                 func_ov002_022a567c(data_ov002_022d1320,10,0);
@@ -67,24 +67,24 @@ void func_ov002_022b1f04(State *p) {
         } else if (p->remaining != 0 && p->stage == 2) {
             p->remaining--;
             rankExp[idx * 2]++;
-            if (p->remaining % 8 == 0) func_020371b8(64,-1,0,1);
+            if (p->remaining % 8 == 0) Sound_PlayEffect(64,-1,0,1);
             if (data_ov002_022cc72e[player][rank->level] <= rankExp[idx * 2] && rank->level < 2) {
                 rank->level++; rankExp[idx * 2] = 0;
                 func_ov002_022a567c(data_ov002_022d1320,10,0);
-                func_0202ba40(func_ov002_02299f3c(idx),1);
+                Card_Give(func_ov002_02299f3c(idx),1);
             }
             busy = 1;
         } else if (p->remaining != 0 && p->stage == 117) {
-            if (func_02006148() != 0 || (data_02104acc[0x2a] & 1)) {
-                data_02104e6c.points += p->remaining; p->remaining = 0;
-            } else { p->remaining--; data_02104e6c.points++; }
-            if (data_02104e6c.points >= 100000) PlayerTitle_Unlock(8);
-            if (p->remaining % 8 == 0) func_020371b8(64,-1,0,1);
+            if (Touch_IsPressed() != 0 || (gKeys[0x2a] & 1)) {
+                gSave.points += p->remaining; p->remaining = 0;
+            } else { p->remaining--; gSave.points++; }
+            if (gSave.points >= 100000) PlayerTitle_Unlock(8);
+            if (p->remaining % 8 == 0) Sound_PlayEffect(64,-1,0,1);
             busy = 1;
         }
         if (busy) p->mode = 0;
         else if (p->stage == 117) p->stage++;
-        else if (data_02103fcc[14] % 24 == 0) {
+        else if (gSharedState[14] % 24 == 0) {
             for (; p->stage < 117; p->stage++) {
                 value = func_ov002_022b1764(p,p->stage+1);
                 if (p->stage < 3 || p->stage+1 == 117 || value != 0) {
@@ -95,7 +95,7 @@ void func_ov002_022b1f04(State *p) {
                     } else {
                         next = p->stage+1;
                         if (next == 2) {
-                        if (((data_02104e6c.flags & 0x1f00000) >> 20) == 0) { p->stage = next; break; }
+                        if (((gSave.flags & 0x1f00000) >> 20) == 0) { p->stage = next; break; }
                         if (rank->level < 2) { p->remaining = value; p->delay = 60; }
                         else { p->remaining = 0; p->delay = 0; }
                     } else if (next == 117) { p->remaining = value; p->delay = 30; }
@@ -105,7 +105,7 @@ void func_ov002_022b1f04(State *p) {
                     if (result > 1) p->rows[p->n++] = (p->stage+1) | 0x8000;
                     p->stage++;
                     if (p->stage+1 < 117 && p->n >= 91) p->stage = 116;
-                    func_020371b8(70,-1,0,1);
+                    Sound_PlayEffect(70,-1,0,1);
                     break;
                 }
             }

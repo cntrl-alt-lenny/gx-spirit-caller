@@ -23,7 +23,7 @@ typedef struct {
     unsigned char values[32];
     int mask;
 } Context;
-extern Context *data_0219da0c;
+extern Context *gDwcControl;
 extern int func_020465b0(unsigned char *arr, int count);
 extern void func_0204664c(int arg);
 extern void func_0204f958(void);
@@ -31,27 +31,27 @@ extern void func_0204ff98(void);
 void func_020461ac(int a, int b, int c, int d, int e) {
     int i;
     if (a == 0 && b != 0) {
-        if (data_0219da0c->flag == 0) {
+        if (gDwcControl->flag == 0) {
             func_0204ff98();
             func_0204664c(3);
         }
     } else if (a == 0) {
         func_0204664c(6);
-        for (i = 0; i <= data_0219da0c->count; i++) {
-            if (data_0219da0c->current == data_0219da0c->entries[i]) {
-                data_0219da0c->selection = data_0219da0c->values[i];
+        for (i = 0; i <= gDwcControl->count; i++) {
+            if (gDwcControl->current == gDwcControl->entries[i]) {
+                gDwcControl->selection = gDwcControl->values[i];
                 break;
             }
         }
     }
-    data_0219da0c->mask = func_020465b0(data_0219da0c->values, data_0219da0c->count + 1);
+    gDwcControl->mask = func_020465b0(gDwcControl->values, gDwcControl->count + 1);
     func_0204f958();
-    if (data_0219da0c->mode == 2 || data_0219da0c->mode == 3) {
-        data_0219da0c->wide_handler(a, b, c, d, e, data_0219da0c->wide_arg);
+    if (gDwcControl->mode == 2 || gDwcControl->mode == 3) {
+        gDwcControl->wide_handler(a, b, c, d, e, gDwcControl->wide_arg);
     } else {
-        data_0219da0c->handler(a, b, data_0219da0c->handler_arg);
+        gDwcControl->handler(a, b, gDwcControl->handler_arg);
     }
-    if (a != 0 && data_0219da0c != 0 && data_0219da0c->state == 5) {
+    if (a != 0 && gDwcControl != 0 && gDwcControl->state == 5) {
         func_0204664c(3);
     }
 }

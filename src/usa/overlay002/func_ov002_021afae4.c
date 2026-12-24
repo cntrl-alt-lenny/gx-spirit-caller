@@ -1,6 +1,6 @@
 /* func_ov002_021afae4: read the count at offset 0xc of `data_ov002_022cdb98`.
  *
- * Sibling of func_020085b8 (offset 0).
+ * Sibling of Sleep_IsDisabled (offset 0).
  *
  *     ldr r0, .L_xxxx
  *     ldr r0, [r0, #0xc]

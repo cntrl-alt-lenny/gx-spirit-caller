@@ -1,0 +1,47 @@
+#include "game/ov002_duel.h"
+
+extern int Card_HasSameName(int a, int b);
+extern int Card_IsMonster(int x);
+extern int func_ov002_021c33e4(int a, int b, int c);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+void Ov002_ListCardsForSymbolOfHeritage(int a, int unused1, int unused2) {
+    int player = a & 1;
+    u32 i = 0;
+    u32 j;
+    int id;
+    u32 count;
+    Ov002CardWord *p;
+    Ov002Player *base;
+    Ov002CardWord *q;
+    Ov002CardWord *start;
+    if (i < data_ov002_022cf16c.players[player].graveCount) {
+        base = &data_ov002_022cf16c.players[(u32)player];
+        p = base->grave;
+        start = p;
+        do {
+            id = p->id;
+            if (Card_IsMonster(id) != 0) {
+                count = 0;
+                j = 0;
+
+                if (j < base->graveCount) {
+                    q = start;
+                    do {
+                        if (Card_IsMonster(id) != 0) {
+                            if (Card_HasSameName(id, q->id) != 0)
+                                count++;
+                        }
+                        j++;
+                        q++;
+                    } while (j < base->graveCount);
+                }
+                if (count == 3) {
+                    if (func_ov002_021c33e4(a, a, i) != 0)
+                        Ov002_AddToCardList(a, 14, i);
+                }
+            }
+            i++;
+            p++;
+        } while (i < base->graveCount);
+    }
+}

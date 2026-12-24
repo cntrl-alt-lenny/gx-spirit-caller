@@ -1,12 +1,12 @@
 extern char *GetSystemWork(void);
-extern int func_020139c4(void);
-extern void func_02018a38(int v);
-extern void func_02018a64(void);
-extern int func_020190ec(void);
-extern int func_020195ec(void);
-extern int func_02019640(int v);
-extern int func_0201969c(void);
-extern void func_0201b7b4(void);
+extern int SysWork_GetTimeSlot(void);
+extern void SysWork_SetMusic(int v);
+extern void SysWork_ClearMusic(void);
+extern int SysWork_IsWeekday(void);
+extern int SysWork_GetDuelResult(void);
+extern void SysWork_SetPlace(int v);
+extern int SysWork_GetDuelist(void);
+extern void SysWork_MarkStoryDay(void);
 
 struct Bit020157d4 {
     unsigned int b0 : 1;
@@ -35,17 +35,17 @@ void func_020157d4(int *o) {
     return;
 
 state1:
-    if (func_020190ec() == 0) {
+    if (SysWork_IsWeekday() == 0) {
         return;
     }
-    if (func_020139c4() == 5) {
+    if (SysWork_GetTimeSlot() == 5) {
         o[2] = 0x00130100;
     }
     return;
 
 state2:
     o[2] = 0x00130200;
-    func_02018a38(0x13);
+    SysWork_SetMusic(0x13);
     x = *(int *)(sw + 0x900);
     x |= 0x1000000;
     *(int *)(sw + 0x900) = x;
@@ -58,7 +58,7 @@ state3:
     case 1:
         *(int *)(sw + 0x924) = 5;
     case 5:
-        if (func_0201969c() == 0xf) {
+        if (SysWork_GetDuelist() == 0xf) {
             o[2] = 0x00130300;
         }
         break;
@@ -72,18 +72,18 @@ state3:
         if (((struct Bit020157d4 *)(sw + 0x8e0))->b0 != 0) {
             return;
         }
-        if (func_020195ec() != 0) {
+        if (SysWork_GetDuelResult() != 0) {
             goto nonzero;
         }
         o[2] = 0x00130305;
         if (((struct Bit020157d4 *)(sw + 0x8e0))->b1 == 0) {
             *(int *)(sw + 0x924) = *(int *)(sw + 0x924) - 1;
         }
-        func_0201b7b4();
+        SysWork_MarkStoryDay();
         x = *(int *)(sw + 0x900);
         x &= ~0x1000000;
         *(int *)(sw + 0x900) = x;
-        func_02018a64();
+        SysWork_ClearMusic();
         break;
 nonzero:
         o[2] = 0x00130303;
@@ -97,7 +97,7 @@ nonzero:
         if (((struct Bit020157d4 *)(sw + 0x8e0))->b1 != 0) {
             return;
         }
-        func_02019640(0);
+        SysWork_SetPlace(0);
         break;
     default:
         break;

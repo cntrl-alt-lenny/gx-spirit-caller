@@ -12,12 +12,11 @@ extern int data_ov002_022be02c[];
 extern int data_ov002_022be034[];
 extern struct State data_ov002_022ce1a8;
 extern char data_ov002_022cf1a8[];
-extern int func_ov002_021bc538(int arg0);
-extern int func_ov002_021c9ff4(int arg0, int arg1);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummonExceptSource(int arg0, int arg1);
 extern int func_ov002_021ca310(int arg0, int arg1);
-/* The original supplies no argument to these unused-parameter hubs. */
-extern void func_ov002_021e2a4c();
-extern void func_ov002_021e2b6c();
+extern void func_ov002_021e2a4c(void);
+extern void func_ov002_021e2b6c(void);
 extern void func_ov002_0227ab74(int a, struct Record *b, int c, int d, u32 e);
 int func_ov002_022157d0(struct Obj *p) {
  int count = 0;
@@ -34,8 +33,8 @@ int func_ov002_022157d0(struct Obj *p) {
  }
  switch (data_ov002_022ce1a8.state) {
  case 0x80:
-  if (func_ov002_021bc538(p->side) < count) return 0;
-  if (func_ov002_021c9ff4(p->side,p->id) == 0) return 0;
+  if (Ov002_CountFreeMonsterZones(p->side) < count) return 0;
+  if (Ov002_CanSpecialSummonExceptSource(p->side,p->id) == 0) return 0;
   if (func_ov002_021ca310(p->side,cards[0]) == 0) return 0;
   if (p->kind != 0x23) {
    if ((*(u32 *)(data_ov002_022cf1a8 + (p->side & 1) * 0x868) >> 16) & 1) return 0;

@@ -41,7 +41,7 @@ typedef struct {
 } Pack;                             /* 0x34 bytes */
 /* Pack.state. Both kinds of "new" have a sign; how old they are is decided in main. */
 enum { PACK_NOT_ON_SALE, PACK_OLD, PACK_NEW, PACK_NEWER, PACK_NEWEST };
-/* The names are guesses; the cards of the last one have the kinds 1 and 2 in func_0202b660. */
+/* The names are guesses; the cards of the last one have the kinds 1 and 2 in Card_GetRarity. */
 enum { RARITY_COMMON, RARITY_RARE, RARITY_SUPER_RARE, RARITY_ULTRA_RARE };
 #define TWO_BITS(n) ((n) * 2)
 #define PACK_PRICE 150
@@ -267,7 +267,7 @@ enum {
 #define ATTR01_WINDOW 0x800         /* not shown: the layers get darker there */
 #define ATTR01_256_COLOURS 0x2000
 #define COPY_SPRITE(sprite) \
-    MIi_CpuCopy16(sprite, func_02005d90(ENGINE_SUB, 0), sizeof(Sprite))
+    MIi_CpuCopy16(sprite, SpriteList_Add(ENGINE_SUB, 0), sizeof(Sprite))
 
 
 extern u32 Ov008_CountBits(u32 bits);
@@ -407,27 +407,27 @@ extern char gOv008_PathCardTexture[], data_ov008_021b263c[];                /* a
 extern char gOv008_CompleteSign[], gOv008_CompleteSignJapanese[];       /* "!" and a star */
 
 /* Main: the saved packs and the cards. PACK is a Pack.id. */
-extern int func_0201a4a8(void);                 /* who is in the store now: 1 is Tome */
-extern u32 func_020097d4(void);                 /* PackShop.packsOnSale */
-extern int func_02009a4c(int pack);             /* brings SavedPack.state up to date */
-extern void func_02009a94(int pack);            /* draws lots for SavedPack.rarities */
-extern void func_02009dd0(void);                /* plans a delivery */
-extern void func_02009e80(void);                /* and here it comes */
-extern void func_02009f34(void);                /* other customers buy something */
-extern u16 func_02019000(void);                 /* the day */
-extern u32 func_020190f0(void);                 /* the time of the day, up to 255 */
-extern int func_02013964(int time);             /* in 16 parts */
-extern void func_0202c1f8(int *packText);       /* gives the names and texts a place to live */
-extern void func_0202c21c(int language);        /* loads them */
-extern void func_0202c374(void);                /* frees them */
-extern char *func_0202c3f8(int pack);           /* the name */
-extern char *func_0202c418(int pack);           /* the text */
-extern int func_0202b690(int pack, int *cards, int max);    /* its cards, with a 0 at the end */
-extern u32 func_0202b660(int card);             /* its kind: 4, 3, 2 and 1 are special */
-extern int func_0202bacc(int card);             /* the player has it */
-extern void func_0202ba40(int card, int count); /* both give it to the player */
+extern int Store_GetClerk(void);                 /* who is in the store now: 1 is Tome */
+extern u32 PackShop_GetPacksOnSale(void);                 /* PackShop.packsOnSale */
+extern int Pack_TakeNewMark(int pack);             /* brings SavedPack.state up to date */
+extern void Pack_DrawRarities(int pack);            /* draws lots for SavedPack.rarities */
+extern void PackShop_PlanDelivery(void);                /* plans a delivery */
+extern void PackShop_TakeDelivery(void);                /* and here it comes */
+extern void PackShop_SellSome(void);                /* other customers buy something */
+extern u16 SysWork_GetDay(void);                 /* the day */
+extern u32 SysWork_GetTime(void);                 /* the time of the day, up to 255 */
+extern int Time_GetSlot(int time);             /* in 16 parts */
+extern void PackText_SetWork(int *packText);       /* gives the names and texts a place to live */
+extern void PackText_Load(int language);        /* loads them */
+extern void PackText_Free(void);                /* frees them */
+extern char *PackText_GetName(int pack);           /* the name */
+extern char *PackText_GetText(int pack);           /* the text */
+extern int Pack_ListCards(int pack, int *cards, int max);    /* its cards, with a 0 at the end */
+extern u32 Card_GetRarity(int card);             /* its kind: 4, 3, 2 and 1 are special */
+extern int Card_WasObtained(int card);             /* the player has it */
+extern void Card_Give(int card, int count); /* both give it to the player */
 extern void func_0202bb98(int card, int count);
-extern void *func_0202bdf8(int card);           /* loads its small picture; 0: the colours */
+extern void *Card_LoadSmallPicture(int card);           /* loads its small picture; 0: the colours */
 extern void *Task_PostLocked(int size, int align, int flags);       /* allocates, in fact */
 
 /* SHOP_FLAG_: the stock went down already at that time of the day. */
@@ -435,20 +435,20 @@ extern void *Task_PostLocked(int size, int align, int flags);       /* allocates
 #define SHOP_FLAG_TIME_11 0x4000
 
 /* The 3D engine of the upper screen, for the scripts */
-extern void func_0200dda8(void);                /* one frame */
-extern void func_0200e9a8(void);                /* draws */
-extern void func_0200acf0(int count);           /* makes room for objects */
-extern void func_0200ad74(void);                /* frees it */
-extern int func_0200f838(u16 textureBanks, u16 paletteBanks, u32 unk2, u32 unk3, u32 unk4);
+extern void Object3d_Update(void);                /* one frame */
+extern void Object3d_Draw(void);                /* draws */
+extern void Object3d_Init(int count);           /* makes room for objects */
+extern void Object3d_Finish(void);                /* frees it */
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 unk2, u32 unk3, u32 unk4);
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 
 /* The card text of main (/Duel2D/page_lr) */
-extern void func_0202c8f4(int layer1, int layer2);          /* sets it up */
-extern void func_0202c96c(int shown);
-extern void func_0202cc50(int card);
-extern int func_0202cda4(void);                 /* is there more text? */
-extern void func_0202cdd0(void);                /* turns the page */
-extern int func_0202d94c(void);                 /* updates */
-extern int func_0202d9a4(void);                 /* draws */
+extern void CardText_Init(int layer1, int layer2);          /* sets it up */
+extern void CardText_SetVisible(int shown);
+extern void CardText_SetCard(int card);
+extern int CardText_HasMore(void);                 /* is there more text? */
+extern void CardText_TurnPage(void);                /* turns the page */
+extern int CardText_Update(void);                 /* updates */
+extern int CardText_Draw(void);                 /* draws */
 
 #endif /* GAME_OV008_CORE_H_ */

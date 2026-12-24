@@ -9,7 +9,7 @@ int Ov013_StartPlaceScript(void) {
 
     switch (scene->work.place) {
     case PLACE_STORE:
-        switch (func_0201a4a8()) {
+        switch (Store_GetClerk()) {
         case CLERK_TOME:
             path = gOv013_PathShopTome;
             break;
@@ -20,7 +20,7 @@ int Ov013_StartPlaceScript(void) {
         }
         break;
     case PLACE_REFERENCE_ROOM:
-        if (func_0201a7e4()) {
+        if (ReferenceRoom_IsOpen()) {
             if (work->cameBack) {
                 path = gOv013_PathReferenceRet;
             } else {
@@ -35,7 +35,7 @@ int Ov013_StartPlaceScript(void) {
         break;
     }
     if (path) {
-        func_ov000_021b12cc(path);
+        Ov000_RunScriptFile(path);
     }
     return path != 0;
 }

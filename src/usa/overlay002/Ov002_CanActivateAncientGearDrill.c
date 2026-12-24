@@ -1,0 +1,24 @@
+typedef unsigned short u16;
+extern int data_ov002_022cf09c[];
+
+struct Self0220c160 {
+    u16 f_0;
+    u16 b0 : 1;
+    u16 : 5;
+    u16 kind : 6;
+    u16 : 4;
+};
+
+extern int Ov002_CountFaceUpMonstersWhere(int bit0, void *fn);
+extern int Card_IsAncientGear(int x);
+extern int func_ov002_021ff264(void *self, int arg1);
+
+int Ov002_CanActivateAncientGearDrill(struct Self0220c160 *self, int arg1) {
+    if (self->kind != 0x23) {
+        if (Ov002_CountFaceUpMonstersWhere(self->b0, (void *)Card_IsAncientGear) == 0)
+            return 0;
+    }
+    if (*(int *)((char *)data_ov002_022cf09c + (self->b0 & 1) * 0x868) == 0)
+        return 0;
+    return func_ov002_021ff264(self, arg1);
+}

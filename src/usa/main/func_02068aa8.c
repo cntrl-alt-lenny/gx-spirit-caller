@@ -5,7 +5,7 @@
 typedef struct { char _b[0x14]; } rec_02068b1c_t;
 
 extern unsigned char data_02101c9c[];
-extern void sprintf(rec_02068b1c_t *out, unsigned char *src);
+extern int sprintf(rec_02068b1c_t *out, unsigned char *src);
 extern void func_02068ae0(void *p0, void *p1, void *rec);
 
 void func_02068aa8(void *p0, void *p1, int unused2) {

@@ -12,46 +12,46 @@ src/usa/overlay000/ov000_021aa3d4.c:
     complete
     .text start:0x021aa3d4 end:0x021aa3e4
 
-src/usa/overlay000/func_ov000_021aa3e4.c:
+src/usa/overlay000/Ov000_InitCamera.c:
     complete
     .text start:0x021aa3e4 end:0x021aa4d8
-src/usa/overlay000/func_ov000_021aa4d8.c:
+src/usa/overlay000/Ov000_ApplyCameraAngles.c:
     complete
     .text start:0x021aa4d8 end:0x021aa700
-src/usa/overlay000/func_ov000_021aa700.c:
+src/usa/overlay000/Ov000_SetCameraMode.c:
     complete
     .text start:0x021aa700 end:0x021aa760
 
-src/usa/overlay000/func_ov000_021aa760.c:
+src/usa/overlay000/Ov000_SetCameraAngles.c:
     complete
     .text start:0x021aa760 end:0x021aa7b8
-src/usa/overlay000/func_ov000_021aa7b8.c:
+src/usa/overlay000/Ov000_SetCameraPosition.c:
     complete
     .text start:0x021aa7b8 end:0x021aa7f4
 
-src/usa/overlay000/func_ov000_021aa7f4.c:
+src/usa/overlay000/Ov000_FindCameraAngles.c:
     complete
     .text start:0x021aa7f4 end:0x021aa8ec
-src/usa/overlay000/func_ov000_021aa8ec.c:
+src/usa/overlay000/Ov000_SetCameraTarget.c:
     complete
     .text start:0x021aa8ec end:0x021aa940
 
-src/usa/overlay000/func_ov000_021aa940.c:
+src/usa/overlay000/Ov000_SetCameraView.c:
     complete
     .text start:0x021aa940 end:0x021aa978
 
-src/usa/overlay000/func_ov000_021aa978.c:
+src/usa/overlay000/Ov000_StartCameraMove.c:
     complete
     .text start:0x021aa978 end:0x021aa9e8
 
-src/usa/overlay000/func_ov000_021aa9e8.c:
+src/usa/overlay000/Ov000_StepCameraMove.c:
     complete
     .text start:0x021aa9e8 end:0x021aad54
-src/usa/overlay000/func_ov000_021aad54.c:
+src/usa/overlay000/Ov000_LoadModel.c:
     complete
     .text start:0x021aad54 end:0x021aad74
 
-src/usa/overlay000/func_ov000_021aad74.c:
+src/usa/overlay000/Ov000_ClearBlockList.c:
     complete
     .text start:0x021aad74 end:0x021aad90
 
@@ -70,81 +70,81 @@ src/usa/overlay000/func_ov000_021aade4.c:
     complete
     .text start:0x021aade4 end:0x021aae04
 
-src/usa/overlay000/func_ov000_021aae04.c:
+src/usa/overlay000/Ov000_RgbToHsv.c:
     complete
     .text start:0x021aae04 end:0x021aaf3c
-src/usa/overlay000/func_ov000_021aaf3c.c:
+src/usa/overlay000/Ov000_HsvToRgb.c:
     complete
     .text start:0x021aaf3c end:0x021ab0d0
-src/usa/overlay000/func_ov000_021ab0d0.c:
+src/usa/overlay000/Ov000_CountBits.c:
     complete
     .text start:0x021ab0d0 end:0x021ab13c
 src/usa/overlay000/ov000_021ab13c.c:
     complete
     .text start:0x021ab13c end:0x021ab178
 
-src/usa/overlay000/func_ov000_021ab178.c:
+src/usa/overlay000/Ov000_WriteScreenWindow.c:
     complete
     .text start:0x021ab178 end:0x021ab394
-src/usa/overlay000/func_ov000_021ab394.c:
+src/usa/overlay000/Ov000_WriteWindowMode.c:
     complete
     .text start:0x021ab394 end:0x021ab3dc
-src/usa/overlay000/func_ov000_021ab3dc.c:
+src/usa/overlay000/Ov000_ShowPlanes.c:
     complete
     .text start:0x021ab3dc end:0x021ab40c
-src/usa/overlay000/func_ov000_021ab40c.c:
+src/usa/overlay000/Ov000_HidePlanes.c:
     complete
     .text start:0x021ab40c end:0x021ab440
-src/usa/overlay000/func_ov000_021ab440.c:
+src/usa/overlay000/Ov000_AddBrightPlanes.c:
     complete
     .text start:0x021ab440 end:0x021ab484
-src/usa/overlay000/func_ov000_021ab484.c:
+src/usa/overlay000/Ov000_RemoveBrightPlanes.c:
     complete
     .text start:0x021ab484 end:0x021ab4cc
-src/usa/overlay000/func_ov000_021ab4cc.c:
+src/usa/overlay000/Ov000_SetBrightness.c:
     complete
     .text start:0x021ab4cc end:0x021ab4f8
-src/usa/overlay000/func_ov000_021ab4f8.c:
+src/usa/overlay000/Ov000_AddBlendPlanes.c:
     complete
     .text start:0x021ab4f8 end:0x021ab54c
-src/usa/overlay000/func_ov000_021ab54c.c:
+src/usa/overlay000/Ov000_RemoveBlendPlanes.c:
     complete
     .text start:0x021ab54c end:0x021ab5a8
-src/usa/overlay000/func_ov000_021ab5a8.c:
+src/usa/overlay000/Ov000_SetBlendWeights.c:
     complete
     .text start:0x021ab5a8 end:0x021ab5ec
-src/usa/overlay000/func_ov000_021ab5ec.c:
+src/usa/overlay000/Ov000_IsFadeOver.c:
     complete
     .text start:0x021ab5ec end:0x021ab60c
 
-src/usa/overlay000/func_ov000_021ab60c.c:
+src/usa/overlay000/Ov000_FadeIn.c:
     complete
     .text start:0x021ab60c end:0x021ab660
-src/usa/overlay000/func_ov000_021ab660.c:
+src/usa/overlay000/Ov000_FadeOut.c:
     complete
     .text start:0x021ab660 end:0x021ab6b8
-src/usa/overlay000/func_ov000_021ab6b8.c:
+src/usa/overlay000/Ov000_UpdateFade.c:
     complete
     .text start:0x021ab6b8 end:0x021ab770
-src/usa/overlay000/func_ov000_021ab770.c:
+src/usa/overlay000/Ov000_StopBrightnessEffect.c:
     complete
     .text start:0x021ab770 end:0x021ab7d4
-src/usa/overlay000/func_ov000_021ab7d4.c:
+src/usa/overlay000/Ov000_StopEffect.c:
     complete
     .text start:0x021ab7d4 end:0x021ab818
-src/usa/overlay000/func_ov000_021ab818.c:
+src/usa/overlay000/Ov000_UpdateScreens.c:
     complete
     .text start:0x021ab818 end:0x021abc70
-src/usa/overlay000/func_ov000_021abc70.c:
+src/usa/overlay000/Ov000_InitScrollBar.c:
     complete
     .text start:0x021abc70 end:0x021abd74
 src/usa/overlay000/ov000_021abd74.c:
     complete
     .text start:0x021abd74 end:0x021abd84
-src/usa/overlay000/func_ov000_021abd84.c:
+src/usa/overlay000/Ov000_PlaceThumb.c:
     complete
     .text start:0x021abd84 end:0x021abde8
-src/usa/overlay000/func_ov000_021abde8.c:
+src/usa/overlay000/Ov000_FindScrollValue.c:
     complete
     .text start:0x021abde8 end:0x021abe48
 src/usa/overlay000/ov000_021abe48.c:
@@ -153,31 +153,31 @@ src/usa/overlay000/ov000_021abe48.c:
 src/usa/overlay000/ov000_021abe60.c:
     complete
     .text start:0x021abe60 end:0x021abe70
-src/usa/overlay000/func_ov000_021abe70.c:
+src/usa/overlay000/Ov000_SetScrollValue.c:
     complete
     .text start:0x021abe70 end:0x021abe98
-src/usa/overlay000/func_ov000_021abe98.c:
+src/usa/overlay000/Ov000_ScrollDown.c:
     complete
     .text start:0x021abe98 end:0x021abedc
-src/usa/overlay000/func_ov000_021abedc.c:
+src/usa/overlay000/Ov000_ScrollUp.c:
     complete
     .text start:0x021abedc end:0x021abf0c
-src/usa/overlay000/func_ov000_021abf0c.c:
+src/usa/overlay000/Ov000_ScrollPageDown.c:
     complete
     .text start:0x021abf0c end:0x021abf70
-src/usa/overlay000/func_ov000_021abf70.c:
+src/usa/overlay000/Ov000_ScrollPageUp.c:
     complete
     .text start:0x021abf70 end:0x021abfb8
-src/usa/overlay000/func_ov000_021abfb8.c:
+src/usa/overlay000/Ov000_FindScrollBarPart.c:
     complete
     .text start:0x021abfb8 end:0x021ac064
-src/usa/overlay000/func_ov000_021ac064.c:
+src/usa/overlay000/Ov000_UpdateScrollBar.c:
     complete
     .text start:0x021ac064 end:0x021ac398
-src/usa/overlay000/func_ov000_021ac398.c:
+src/usa/overlay000/Ov000_InitButton.c:
     complete
     .text start:0x021ac398 end:0x021ac428
-src/usa/overlay000/func_ov000_021ac428.c:
+src/usa/overlay000/Ov000_SetButtonAnimation.c:
     complete
     .text start:0x021ac428 end:0x021ac450
 src/usa/overlay000/ov000_021ac450.c:
@@ -192,10 +192,10 @@ src/usa/overlay000/ov000_021ac470.c:
 src/usa/overlay000/ov000_021ac480.c:
     complete
     .text start:0x021ac480 end:0x021ac498
-src/usa/overlay000/func_ov000_021ac498.c:
+src/usa/overlay000/Ov000_UpdateButton.c:
     complete
     .text start:0x021ac498 end:0x021ac64c
-src/usa/overlay000/func_ov000_021ac64c.c:
+src/usa/overlay000/Ov000_DrawButton.c:
     complete
     .text start:0x021ac64c end:0x021ac670
 
@@ -217,7 +217,7 @@ src/usa/overlay000/ov000_021ac6c8.c:
 src/usa/overlay000/ov000_021ac6e4.c:
     complete
     .text start:0x021ac6e4 end:0x021ac6fc
-src/usa/overlay000/func_ov000_021ac6fc.c:
+src/usa/overlay000/Ov000_GetTextLength.c:
     complete
     .text start:0x021ac6fc end:0x021ac730
 src/usa/overlay000/func_ov000_021ac730.c:
@@ -231,36 +231,36 @@ src/usa/overlay000/func_ov000_021ac77c.c:
     complete
     .text start:0x021ac77c end:0x021ac7b0
 
-src/usa/overlay000/func_ov000_021ac7b0.c:
+src/usa/overlay000/Ov000_IsPortraitMoving.c:
     complete
     .text start:0x021ac7b0 end:0x021ac7d0
-src/usa/overlay000/func_ov000_021ac7d0.c:
+src/usa/overlay000/Ov000_LoadPortrait.c:
     complete
     .text start:0x021ac7d0 end:0x021ac840
-src/usa/overlay000/func_ov000_021ac840.c:
+src/usa/overlay000/Ov000_LoadPortraitFiles.c:
     complete
     .text start:0x021ac840 end:0x021ac948
-src/usa/overlay000/func_ov000_021ac948.c:
+src/usa/overlay000/Ov000_SendPortraitColours.c:
     complete
     .text start:0x021ac948 end:0x021ac9cc
 
-src/usa/overlay000/func_ov000_021ac9cc.c:
+src/usa/overlay000/Ov000_FreePortrait.c:
     complete
     .text start:0x021ac9cc end:0x021aca00
 
 src/usa/overlay000/ov000_021aca00.c:
     complete
     .text start:0x021aca00 end:0x021aca18
-src/usa/overlay000/func_ov000_021aca18.c:
+src/usa/overlay000/Ov000_UpdatePortrait.c:
     complete
     .text start:0x021aca18 end:0x021acb78
-src/usa/overlay000/func_ov000_021acb78.c:
+src/usa/overlay000/Ov000_DrawPortrait.c:
     complete
     .text start:0x021acb78 end:0x021acce0
 src/usa/overlay000/ov000_021acce0.c:
     complete
     .text start:0x021acce0 end:0x021accec
-src/usa/overlay000/func_ov000_021accec.c:
+src/usa/overlay000/Ov000_MovePortrait.c:
     complete
     .text start:0x021accec end:0x021acd34
 src/usa/overlay000/ov000_021acd34.c:
@@ -290,13 +290,13 @@ src/usa/overlay000/ov000_021acddc.c:
     complete
     .text start:0x021acddc end:0x021ace18
 
-src/usa/overlay000/func_ov000_021ace18.c:
+src/usa/overlay000/Ov000_LoadWindowFrame.c:
     complete
     .text start:0x021ace18 end:0x021acfa4
-src/usa/overlay000/func_ov000_021acfa4.c:
+src/usa/overlay000/Ov000_LoadWindowGraphics.c:
     complete
     .text start:0x021acfa4 end:0x021ad308
-src/usa/overlay000/func_ov000_021ad308.c:
+src/usa/overlay000/Ov000_OpenWindow.c:
     complete
     .text start:0x021ad308 end:0x021ad384
 
@@ -308,32 +308,32 @@ src/usa/overlay000/ov000_021ad3a4.c:
     complete
     .text start:0x021ad3a4 end:0x021ad3bc
 
-src/usa/overlay000/func_ov000_021ad3bc.c:
+src/usa/overlay000/Ov000_AddCursorSprite.c:
     complete
     .text start:0x021ad3bc end:0x021ad460
 
-src/usa/overlay000/func_ov000_021ad460.c:
+src/usa/overlay000/Ov000_AddButtonSprite.c:
     complete
     .text start:0x021ad460 end:0x021ad504
 
-src/usa/overlay000/func_ov000_021ad504.c:
+src/usa/overlay000/Ov000_DrawBackButton.c:
     complete
     .text start:0x021ad504 end:0x021ad580
-src/usa/overlay000/func_ov000_021ad580.c:
+src/usa/overlay000/Ov000_LoadMenuGraphics.c:
     complete
     .text start:0x021ad580 end:0x021ad7fc
-src/usa/overlay000/func_ov000_021ad7fc.c:
+src/usa/overlay000/Ov000_LoadMenuGraphicsOnBg0.c:
     complete
     .text start:0x021ad7fc end:0x021ada78
 src/usa/overlay000/ov000_021ada78.c:
     complete
     .text start:0x021ada78 end:0x021ada90
 
-src/usa/overlay000/func_ov000_021ada90.c:
+src/usa/overlay000/Ov000_RunWindowFree.c:
     complete
     .text start:0x021ada90 end:0x021adabc
 
-src/usa/overlay000/func_ov000_021adabc.c:
+src/usa/overlay000/Ov000_ClearName.c:
     complete
     .text start:0x021adabc end:0x021adafc
 
@@ -348,32 +348,32 @@ src/usa/overlay000/ov000_021adb50.c:
     complete
     .text start:0x021adb50 end:0x021adb70
 
-src/usa/overlay000/func_ov000_021adb70.c:
+src/usa/overlay000/Ov000_DrawName.c:
     complete
     .text start:0x021adb70 end:0x021adc44
-src/usa/overlay000/func_ov000_021adc44.c:
+src/usa/overlay000/Ov000_FindCentredX.c:
     complete
     .text start:0x021adc44 end:0x021adc64
 
 src/usa/overlay000/func_ov000_021adc64.c:
     complete
     .text start:0x021adc64 end:0x021ade0c
-src/usa/overlay000/func_ov000_021ade0c.c:
+src/usa/overlay000/Ov000_CopyLine.c:
     complete
     .text start:0x021ade0c end:0x021adeb8
-src/usa/overlay000/func_ov000_021adeb8.c:
+src/usa/overlay000/Ov000_DrawMenu.c:
     complete
     .text start:0x021adeb8 end:0x021ae10c
-src/usa/overlay000/func_ov000_021ae10c.c:
+src/usa/overlay000/Ov000_ReadTextKeys.c:
     complete
     .text start:0x021ae10c end:0x021ae1c0
-src/usa/overlay000/func_ov000_021ae1c0.c:
+src/usa/overlay000/Ov000_DrawChosenLabel.c:
     complete
     .text start:0x021ae1c0 end:0x021ae288
-src/usa/overlay000/func_ov000_021ae288.c:
+src/usa/overlay000/Ov000_OpenMenu.c:
     complete
     .text start:0x021ae288 end:0x021ae320
-src/usa/overlay000/func_ov000_021ae320.c:
+src/usa/overlay000/Ov000_SetMenuChoice.c:
     complete
     .text start:0x021ae320 end:0x021ae368
 src/usa/overlay000/ov000_021ae368.c:
@@ -392,28 +392,28 @@ src/usa/overlay000/ov000_021ae3b8.c:
     complete
     .text start:0x021ae3b8 end:0x021ae3cc
 
-src/usa/overlay000/func_ov000_021ae3cc.c:
+src/usa/overlay000/Ov000_MoveMenuCursor.c:
     complete
     .text start:0x021ae3cc end:0x021ae404
 
-src/usa/overlay000/func_ov000_021ae404.c:
+src/usa/overlay000/Ov000_DrawMenuCursor.c:
     complete
     .text start:0x021ae404 end:0x021ae548
-src/usa/overlay000/func_ov000_021ae548.c:
+src/usa/overlay000/Ov000_PlayCursorSound.c:
     complete
     .text start:0x021ae548 end:0x021ae590
 
 src/usa/overlay000/func_ov000_021ae590.c:
     complete
     .text start:0x021ae590 end:0x021ae870
-src/usa/overlay000/func_ov000_021ae870.c:
+src/usa/overlay000/Ov000_UpdateMenu.c:
     complete
     .text start:0x021ae870 end:0x021aebec
 src/usa/overlay000/ov000_021aebec.c:
     complete
     .text start:0x021aebec end:0x021aec0c
 
-src/usa/overlay000/func_ov000_021aec0c.c:
+src/usa/overlay000/Ov000_HasTextLeft.c:
     complete
     .text start:0x021aec0c end:0x021aec2c
 
@@ -421,10 +421,10 @@ src/usa/overlay000/ov000_021aec2c.c:
     complete
     .text start:0x021aec2c end:0x021aec4c
 
-src/usa/overlay000/func_ov000_021aec4c.c:
+src/usa/overlay000/Ov000_StartWindowWave.c:
     complete
     .text start:0x021aec4c end:0x021aeca0
-src/usa/overlay000/func_ov000_021aeca0.c:
+src/usa/overlay000/Ov000_UpdateWindow.c:
     complete
     .text start:0x021aeca0 end:0x021af24c
 
@@ -440,7 +440,7 @@ src/usa/overlay000/ov000_021af27c.c:
     complete
     .text start:0x021af27c end:0x021af28c
 
-src/usa/overlay000/func_ov000_021af28c.c:
+src/usa/overlay000/Ov000_IsWindowMoving.c:
     complete
     .text start:0x021af28c end:0x021af2cc
 
@@ -452,43 +452,43 @@ src/usa/overlay000/ov000_021af2e4.c:
     complete
     .text start:0x021af2e4 end:0x021af304
 
-src/usa/overlay000/func_ov000_021af304.c:
+src/usa/overlay000/Ov000_ShowWindow.c:
     complete
     .text start:0x021af304 end:0x021af334
 
-src/usa/overlay000/func_ov000_021af334.c:
+src/usa/overlay000/Ov000_HideWindow.c:
     complete
     .text start:0x021af334 end:0x021af390
 
-src/usa/overlay000/func_ov000_021af390.c:
+src/usa/overlay000/Ov000_IsBackgroundChanging.c:
     complete
     .text start:0x021af390 end:0x021af3d0
 
-src/usa/overlay000/func_ov000_021af3d0.c:
+src/usa/overlay000/Ov000_ClearBackground.c:
     complete
     .text start:0x021af3d0 end:0x021af3ec
 
-src/usa/overlay000/func_ov000_021af3ec.c:
+src/usa/overlay000/Ov000_ChangeBackground.c:
     complete
     .text start:0x021af3ec end:0x021af474
-src/usa/overlay000/func_ov000_021af474.c:
+src/usa/overlay000/Ov000_SetBackground.c:
     complete
     .text start:0x021af474 end:0x021af4d4
-src/usa/overlay000/func_ov000_021af4d4.c:
+src/usa/overlay000/Ov000_IsWipeDone.c:
     complete
     .text start:0x021af4d4 end:0x021af4f4
 
-src/usa/overlay000/func_ov000_021af4f4.c:
+src/usa/overlay000/Ov000_StartWipe.c:
     complete
     .text start:0x021af4f4 end:0x021af634
-src/usa/overlay000/func_ov000_021af634.c:
+src/usa/overlay000/Ov000_LoadBackgroundPalette.c:
     complete
     .text start:0x021af634 end:0x021af694
-src/usa/overlay000/func_ov000_021af694.c:
+src/usa/overlay000/Ov000_StartRisingEffect.c:
     complete
     .text start:0x021af694 end:0x021af6bc
 
-src/usa/overlay000/func_ov000_021af6bc.c:
+src/usa/overlay000/Ov000_StartSwingingEffect.c:
     complete
     .text start:0x021af6bc end:0x021af6e4
 
@@ -508,582 +508,582 @@ src/usa/overlay000/bss/data_ov000_bss.s:
     complete
     .bss start:0x021c7300 end:0x021c9c80
 
-src/usa/overlay000/func_ov000_021af6e4.sp1p2.c:
+src/usa/overlay000/Ov000_ShiftColours.sp1p2.c:
     complete
     .text start:0x021af6e4 end:0x021af9f0
 
-src/usa/overlay000/func_ov000_021af9f0.c:
+src/usa/overlay000/Ov000_SwingColours.c:
     complete
     .text start:0x021af9f0 end:0x021afa24
 
-src/usa/overlay000/func_ov000_021afbfc.c:
+src/usa/overlay000/Ov000_SetBackgroundBlend.c:
     complete
     .text start:0x021afbfc end:0x021afc24
 
-src/usa/overlay000/func_ov000_021afc24.c:
+src/usa/overlay000/Ov000_UpdateBackground.c:
     complete
     .text start:0x021afc24 end:0x021b0610
 
-src/usa/overlay000/func_ov000_021b0610.c:
+src/usa/overlay000/Ov000_GetBackground.c:
     complete
     .text start:0x021b0610 end:0x021b0660
 
-src/usa/overlay000/func_ov000_021b0660.c:
+src/usa/overlay000/Ov000_LoadBackground.c:
     complete
     .text start:0x021b0660 end:0x021b0a18
 
-src/usa/overlay000/func_ov000_021b0a18.c:
+src/usa/overlay000/Ov000_LoadChosenBackground.c:
     complete
     .text start:0x021b0a18 end:0x021b0a4c
 
-src/usa/overlay000/func_ov000_021b0a4c.c:
+src/usa/overlay000/Ov000_LoadBackgroundNow.c:
     complete
     .text start:0x021b0a4c end:0x021b0a58
 
-src/usa/overlay000/func_ov000_021b0a58.c:
+src/usa/overlay000/Ov000_SendGraphics.c:
     complete
     .text start:0x021b0a58 end:0x021b0d2c
 
-src/usa/overlay000/func_ov000_021b0d2c.c:
+src/usa/overlay000/Ov000_FreeWindow.c:
     complete
     .text start:0x021b0d2c end:0x021b0d88
 
-src/usa/overlay000/func_ov000_021b0d88.c:
+src/usa/overlay000/Ov000_WritePortraitPaths.c:
     complete
     .text start:0x021b0d88 end:0x021b0e50
 
-src/usa/overlay000/func_ov000_021b0e50.c:
+src/usa/overlay000/Ov000_AdjustBackground.c:
     complete
     .text start:0x021b0e50 end:0x021b0ea8
 
-src/usa/overlay000/func_ov000_021b0ea8.c:
+src/usa/overlay000/Ov000_WriteBackgroundFilePath.c:
     complete
     .text start:0x021b0ea8 end:0x021b10c0
 
-src/usa/overlay000/func_ov000_021b10c0.c:
+src/usa/overlay000/Ov000_WriteBackgroundPath.c:
     complete
     .text start:0x021b10c0 end:0x021b10e4
 
-src/usa/overlay000/func_ov000_021b10e4.c:
+src/usa/overlay000/Ov000_WriteBackgroundPalettePath.c:
     complete
     .text start:0x021b10e4 end:0x021b1108
 
-src/usa/overlay000/func_ov000_021b1108.c:
+src/usa/overlay000/Ov000_GetDuelistName.c:
     complete
     .text start:0x021b1108 end:0x021b1114
 
-src/usa/overlay000/func_ov000_021b1114.c:
+src/usa/overlay000/Ov000_InitScripts.c:
     complete
     .text start:0x021b1114 end:0x021b117c
 
-src/usa/overlay000/func_ov000_021b117c.c:
+src/usa/overlay000/Ov000_FreeScript.c:
     complete
     .text start:0x021b117c end:0x021b11b8
 
-src/usa/overlay000/func_ov000_021b11b8.c:
+src/usa/overlay000/Ov000_StartScript.c:
     complete
     .text start:0x021b11b8 end:0x021b12cc
 
-src/usa/overlay000/func_ov000_021b12cc.c:
+src/usa/overlay000/Ov000_RunScriptFile.c:
     complete
     .text start:0x021b12cc end:0x021b12f8
 
-src/usa/overlay000/func_ov000_021b12f8.c:
+src/usa/overlay000/Ov000_GetScript.c:
     complete
     .text start:0x021b12f8 end:0x021b1308
 
-src/usa/overlay000/func_ov000_021b1308.c:
+src/usa/overlay000/Ov000_PauseScript.c:
     complete
     .text start:0x021b1308 end:0x021b1328
 
-src/usa/overlay000/func_ov000_021b1328.c:
+src/usa/overlay000/Ov000_IsScriptPaused.c:
     complete
     .text start:0x021b1328 end:0x021b1340
 
-src/usa/overlay000/func_ov000_021b1340.c:
+src/usa/overlay000/Ov000_IsScriptDone.c:
     complete
     .text start:0x021b1340 end:0x021b1358
 
-src/usa/overlay000/func_ov000_021b1358.c:
+src/usa/overlay000/Ov000_StepScript.c:
     complete
     .text start:0x021b1358 end:0x021b179c
 
-src/usa/overlay000/func_ov000_021b179c.c:
+src/usa/overlay000/Ov000_StopLoopSound.c:
     complete
     .text start:0x021b179c end:0x021b17dc
 
-src/usa/overlay000/func_ov000_021b17dc.c:
+src/usa/overlay000/Ov000_PlayLoopSound.c:
     complete
     .text start:0x021b17dc end:0x021b1824
 
-src/usa/overlay000/func_ov000_021b1824.c:
+src/usa/overlay000/Ov000_SetAmbience.c:
     complete
     .text start:0x021b1824 end:0x021b1844
 
-src/usa/overlay000/func_ov000_021b1844.c:
+src/usa/overlay000/Ov000_UpdateAmbience.c:
     complete
     .text start:0x021b1844 end:0x021b19c8
 
-src/usa/overlay000/func_ov000_021b19c8.c:
+src/usa/overlay000/Ov000_UpdateStory.c:
     complete
     .text start:0x021b19c8 end:0x021b1a0c
 
-src/usa/overlay000/func_ov000_021b1a0c.c:
+src/usa/overlay000/Ov000_GetTextLength2.c:
     complete
     .text start:0x021b1a0c end:0x021b1a40
 
-src/usa/overlay000/func_ov000_021b1a40.c:
+src/usa/overlay000/Ov000_SetPortraitsTalking.c:
     complete
     .text start:0x021b1a40 end:0x021b1a84
 
-src/usa/overlay000/func_ov000_021b1a84.c:
+src/usa/overlay000/Ov000_CmdGetFirstSpirit.c:
     complete
     .text start:0x021b1a84 end:0x021b1a9c
 
-src/usa/overlay000/func_ov000_021b1a9c.c:
+src/usa/overlay000/Ov000_CmdMapWarp.c:
     complete
     .text start:0x021b1a9c end:0x021b1ab4
 
-src/usa/overlay000/func_ov000_021b1ab4.c:
+src/usa/overlay000/Ov000_CmdInitTarget.c:
     complete
     .text start:0x021b1ab4 end:0x021b1ac4
 
-src/usa/overlay000/func_ov000_021b1ac4.c:
+src/usa/overlay000/Ov000_CmdSetBlackRoom.c:
     complete
     .text start:0x021b1ac4 end:0x021b1af0
 
-src/usa/overlay000/func_ov000_021b1af0.c:
+src/usa/overlay000/Ov000_CmdStopMapWin.c:
     complete
     .text start:0x021b1af0 end:0x021b1b1c
 
-src/usa/overlay000/func_ov000_021b1b1c.c:
+src/usa/overlay000/Ov000_CmdStopMapBGM.c:
     complete
     .text start:0x021b1b1c end:0x021b1b3c
 
-src/usa/overlay000/func_ov000_021b1b3c.c:
+src/usa/overlay000/Ov000_CmdWaitTime.c:
     complete
     .text start:0x021b1b3c end:0x021b1b60
 
-src/usa/overlay000/func_ov000_021b1b60.c:
+src/usa/overlay000/Ov000_CmdSetDuelType.c:
     complete
     .text start:0x021b1b60 end:0x021b1c10
 
-src/usa/overlay000/func_ov000_021b1c10.c:
+src/usa/overlay000/Ov000_CmdSetNextMode.c:
     complete
     .text start:0x021b1c10 end:0x021b1c24
 
-src/usa/overlay000/func_ov000_021b1c24.c:
+src/usa/overlay000/Ov000_CmdMoveToStructure.c:
     complete
     .text start:0x021b1c24 end:0x021b1c38
 
-src/usa/overlay000/func_ov000_021b1c38.c:
+src/usa/overlay000/Ov000_CmdWaitMoveToStructure.c:
     complete
     .text start:0x021b1c38 end:0x021b1c50
 
-src/usa/overlay000/func_ov000_021b1c50.c:
+src/usa/overlay000/Ov000_CmdSaveGame.c:
     complete
     .text start:0x021b1c50 end:0x021b1ca8
 
-src/usa/overlay000/func_ov000_021b1ca8.c:
+src/usa/overlay000/Ov000_CmdGetWriteError.c:
     complete
     .text start:0x021b1ca8 end:0x021b1cc0
 
-src/usa/overlay000/func_ov000_021b1cc0.c:
+src/usa/overlay000/Ov000_CmdSetFold.c:
     complete
     .text start:0x021b1cc0 end:0x021b1cd4
 
-src/usa/overlay000/func_ov000_021b1cd4.c:
+src/usa/overlay000/Ov000_CmdGameHalt.c:
     complete
     .text start:0x021b1cd4 end:0x021b1ce4
 
-src/usa/overlay000/func_ov000_021b1ce4.c:
+src/usa/overlay000/Ov000_CmdSetFlag.c:
     complete
     .text start:0x021b1ce4 end:0x021b1cfc
 
-src/usa/overlay000/func_ov000_021b1cfc.c:
+src/usa/overlay000/Ov000_CmdGetFlag.c:
     complete
     .text start:0x021b1cfc end:0x021b1d10
 
-src/usa/overlay000/func_ov000_021b1d10.c:
+src/usa/overlay000/Ov000_CmdAddTime.c:
     complete
     .text start:0x021b1d10 end:0x021b1d24
 
-src/usa/overlay000/func_ov000_021b1d24.c:
+src/usa/overlay000/Ov000_CmdGotoNextDay.c:
     complete
     .text start:0x021b1d24 end:0x021b1d34
 
-src/usa/overlay000/func_ov000_021b1d34.c:
+src/usa/overlay000/Ov000_CmdGetTime.c:
     complete
     .text start:0x021b1d34 end:0x021b1d40
 
-src/usa/overlay000/func_ov000_021b1d40.c:
+src/usa/overlay000/Ov000_CmdSetTimeMin.c:
     complete
     .text start:0x021b1d40 end:0x021b1d54
 
-src/usa/overlay000/func_ov000_021b1d54.c:
+src/usa/overlay000/Ov000_FillInNames.c:
     complete
     .text start:0x021b1d54 end:0x021b1f88
 
-src/usa/overlay000/func_ov000_021b1f88.c:
+src/usa/overlay000/Ov000_CmdDrawText.c:
     complete
     .text start:0x021b1f88 end:0x021b2000
 
-src/usa/overlay000/func_ov000_021b2000.c:
+src/usa/overlay000/Ov000_CmdWaitText.c:
     complete
     .text start:0x021b2000 end:0x021b2018
 
-src/usa/overlay000/func_ov000_021b2018.c:
+src/usa/overlay000/Ov000_CmdName.c:
     complete
     .text start:0x021b2018 end:0x021b2070
 
-src/usa/overlay000/func_ov000_021b2070.c:
+src/usa/overlay000/Ov000_CmdNameIdx.c:
     complete
     .text start:0x021b2070 end:0x021b20ac
 
-src/usa/overlay000/func_ov000_021b20ac.c:
+src/usa/overlay000/Ov000_SetScriptMenuBack.c:
     complete
     .text start:0x021b20ac end:0x021b20cc
 
-src/usa/overlay000/func_ov000_021b20cc.c:
+src/usa/overlay000/Ov000_CmdSelect.c:
     complete
     .text start:0x021b20cc end:0x021b211c
 
-src/usa/overlay000/func_ov000_021b211c.c:
+src/usa/overlay000/Ov000_CmdWaitSelect.c:
     complete
     .text start:0x021b211c end:0x021b2128
 
-src/usa/overlay000/func_ov000_021b2128.c:
+src/usa/overlay000/Ov000_CmdGetSelResult.c:
     complete
     .text start:0x021b2128 end:0x021b2134
 
-src/usa/overlay000/func_ov000_021b2134.c:
+src/usa/overlay000/Ov000_InitPortraits.c:
     complete
     .text start:0x021b2134 end:0x021b2208
 
-src/usa/overlay000/func_ov000_021b2208.c:
+src/usa/overlay000/Ov000_CmdBustupSet.c:
     complete
     .text start:0x021b2208 end:0x021b2238
 
-src/usa/overlay000/func_ov000_021b2238.c:
+src/usa/overlay000/Ov000_CmdBustupExp.c:
     complete
     .text start:0x021b2238 end:0x021b2264
 
-src/usa/overlay000/func_ov000_021b2264.c:
+src/usa/overlay000/Ov000_CmdBustupMove.c:
     complete
     .text start:0x021b2264 end:0x021b2298
 
-src/usa/overlay000/func_ov000_021b2298.c:
+src/usa/overlay000/Ov000_CmdWaitMove.c:
     complete
     .text start:0x021b2298 end:0x021b22c4
 
-src/usa/overlay000/func_ov000_021b22c4.c:
+src/usa/overlay000/Ov000_UpdatePortraits.c:
     complete
     .text start:0x021b22c4 end:0x021b2334
 
-src/usa/overlay000/func_ov000_021b2334.c:
+src/usa/overlay000/Ov000_SendPortraits.c:
     complete
     .text start:0x021b2334 end:0x021b2360
 
-src/usa/overlay000/func_ov000_021b2360.c:
+src/usa/overlay000/Ov000_CmdWindow.c:
     complete
     .text start:0x021b2360 end:0x021b23bc
 
-src/usa/overlay000/func_ov000_021b23bc.c:
+src/usa/overlay000/Ov000_CmdWinWait.c:
     complete
     .text start:0x021b23bc end:0x021b23d4
 
-src/usa/overlay000/func_ov000_021b23d4.c:
+src/usa/overlay000/Ov000_CmdWinWave.c:
     complete
     .text start:0x021b23d4 end:0x021b23ec
 
-src/usa/overlay000/func_ov000_021b23ec.c:
+src/usa/overlay000/Ov000_FindAcademyPlace.c:
     complete
     .text start:0x021b23ec end:0x021b2480
 
-src/usa/overlay000/func_ov000_021b2480.c:
+src/usa/overlay000/Ov000_SetAcademyBackground.c:
     complete
     .text start:0x021b2480 end:0x021b2538
 
-src/usa/overlay000/func_ov000_021b2538.c:
+src/usa/overlay000/Ov000_CmdSetBg.c:
     complete
     .text start:0x021b2538 end:0x021b25ec
 
-src/usa/overlay000/func_ov000_021b25ec.c:
+src/usa/overlay000/Ov000_CmdSetBgImm.c:
     complete
     .text start:0x021b25ec end:0x021b2648
 
-src/usa/overlay000/func_ov000_021b2648.c:
+src/usa/overlay000/Ov000_CmdSetBgNow.c:
     complete
     .text start:0x021b2648 end:0x021b2690
 
-src/usa/overlay000/func_ov000_021b2690.c:
+src/usa/overlay000/Ov000_CmdSetBgRoomBtm.c:
     complete
     .text start:0x021b2690 end:0x021b26a4
 
-src/usa/overlay000/func_ov000_021b26a4.c:
+src/usa/overlay000/Ov000_CmdWaitBg.c:
     complete
     .text start:0x021b26a4 end:0x021b26bc
 
-src/usa/overlay000/func_ov000_021b26bc.c:
+src/usa/overlay000/Ov000_CmdGetBgNum.c:
     complete
     .text start:0x021b26bc end:0x021b26d4
 
-src/usa/overlay000/func_ov000_021b26d4.c:
+src/usa/overlay000/Ov000_CmdRetBg.c:
     complete
     .text start:0x021b26d4 end:0x021b270c
 
-src/usa/overlay000/func_ov000_021b270c.c:
+src/usa/overlay000/Ov000_CmdWipe.c:
     complete
     .text start:0x021b270c end:0x021b2734
 
-src/usa/overlay000/func_ov000_021b2734.c:
+src/usa/overlay000/Ov000_CmdWaitWipe.c:
     complete
     .text start:0x021b2734 end:0x021b2740
 
-src/usa/overlay000/func_ov000_021b2740.c:
+src/usa/overlay000/Ov000_SetPlace.c:
     complete
     .text start:0x021b2740 end:0x021b2760
 
-src/usa/overlay000/func_ov000_021b2760.c:
+src/usa/overlay000/Ov000_PlayPlaceMusic.c:
     complete
     .text start:0x021b2760 end:0x021b27e8
 
-src/usa/overlay000/func_ov000_021b27e8.c:
+src/usa/overlay000/Ov000_CmdPlayBGM.c:
     complete
     .text start:0x021b27e8 end:0x021b2880
 
-src/usa/overlay000/func_ov000_021b2880.c:
+src/usa/overlay000/Ov000_CmdStopBGM.c:
     complete
     .text start:0x021b2880 end:0x021b2898
 
-src/usa/overlay000/func_ov000_021b2898.c:
+src/usa/overlay000/Ov000_CmdPlaySE.c:
     complete
     .text start:0x021b2898 end:0x021b2914
 
-src/usa/overlay000/func_ov000_021b2914.c:
+src/usa/overlay000/Ov000_CmdStopSE.c:
     complete
     .text start:0x021b2914 end:0x021b29ac
 
-src/usa/overlay000/func_ov000_021b29ac.c:
+src/usa/overlay000/Ov000_CmdPlayLastBGM.c:
     complete
     .text start:0x021b29ac end:0x021b29e0
 
-src/usa/overlay000/func_ov000_021b29e0.c:
+src/usa/overlay000/Ov000_CmdPlayFirstBGM.c:
     complete
     .text start:0x021b29e0 end:0x021b2a1c
 
-src/usa/overlay000/func_ov000_021b2a1c.c:
+src/usa/overlay000/Ov000_CmdSetBright.c:
     complete
     .text start:0x021b2a1c end:0x021b2b64
 
-src/usa/overlay000/func_ov000_021b2b64.c:
+src/usa/overlay000/Ov000_CmdSetBlend.c:
     complete
     .text start:0x021b2b64 end:0x021b2ca8
 
-src/usa/overlay000/func_ov000_021b2ca8.c:
+src/usa/overlay000/Ov000_CmdSetBrightWait.c:
     complete
     .text start:0x021b2ca8 end:0x021b2cc8
 
-src/usa/overlay000/func_ov000_021b2cc8.c:
+src/usa/overlay000/Ov000_UpdateScriptFades.c:
     complete
     .text start:0x021b2cc8 end:0x021b2e78
 
-src/usa/overlay000/func_ov000_021b2e78.c:
+src/usa/overlay000/Ov000_LoadScriptByName.c:
     complete
     .text start:0x021b2e78 end:0x021b2eac
 
-src/usa/overlay000/func_ov000_021b2eac.c:
+src/usa/overlay000/Ov000_FindChapterScript.c:
     complete
     .text start:0x021b2eac end:0x021b2f18
 
-src/usa/overlay000/func_ov000_021b2f18.c:
+src/usa/overlay000/Ov000_LoadChapterScript.c:
     complete
     .text start:0x021b2f18 end:0x021b2f44
 
-src/usa/overlay000/func_ov000_021b2f44.c:
+src/usa/overlay000/Ov000_FindDuelistScript.c:
     complete
     .text start:0x021b2f44 end:0x021b2ff0
 
-src/usa/overlay000/func_ov000_021b2ff0.c:
+src/usa/overlay000/Ov000_FindScript.c:
     complete
     .text start:0x021b2ff0 end:0x021b3044
 
-src/usa/overlay000/func_ov000_021b3044.c:
+src/usa/overlay000/Ov000_LoadScript.c:
     complete
     .text start:0x021b3044 end:0x021b30a0
 
-src/usa/overlay000/func_ov000_021b30a0.c:
+src/usa/overlay000/Ov000_HasScript.c:
     complete
     .text start:0x021b30a0 end:0x021b30d4
 
-src/usa/overlay000/func_ov000_021b30d4.c:
+src/usa/overlay000/Ov000_HasDuelScript.c:
     complete
     .text start:0x021b30d4 end:0x021b3108
 
-src/usa/overlay000/func_ov000_021b3108.c:
+src/usa/overlay000/Ov000_FreeScriptTexts.c:
     complete
     .text start:0x021b3108 end:0x021b3144
 
-src/usa/overlay000/func_ov000_021b3144.c:
+src/usa/overlay000/Ov000_LoadScriptTexts.c:
     complete
     .text start:0x021b3144 end:0x021b3208
 
-src/usa/overlay000/func_ov000_021b3208.c:
+src/usa/overlay000/Ov000_GetScriptText.c:
     complete
     .text start:0x021b3208 end:0x021b3228
 
-src/usa/overlay000/func_ov000_021b3228.c:
+src/usa/overlay000/Ov000_InitLabel.c:
     complete
     .text start:0x021b3228 end:0x021b32ec
 
-src/usa/overlay000/func_ov000_021b32ec.c:
+src/usa/overlay000/Ov000_SetLabelText.c:
     complete
     .text start:0x021b32ec end:0x021b330c
 
-src/usa/overlay000/func_ov000_021b330c.c:
+src/usa/overlay000/Ov000_SetLabelPosition.c:
     complete
     .text start:0x021b330c end:0x021b3328
 
-src/usa/overlay000/func_ov000_021b3328.c:
+src/usa/overlay000/Ov000_ShowLabel.c:
     complete
     .text start:0x021b3328 end:0x021b3340
 
-src/usa/overlay000/func_ov000_021b3340.c:
+src/usa/overlay000/Ov000_GetLabelSize.c:
     complete
     .text start:0x021b3340 end:0x021b336c
 
-src/usa/overlay000/func_ov000_021b336c.c:
+src/usa/overlay000/Ov000_GetLabelTiles.c:
     complete
     .text start:0x021b336c end:0x021b3388
 
-src/usa/overlay000/func_ov000_021b3388.c:
+src/usa/overlay000/Ov000_DrawLabel.c:
     complete
     .text start:0x021b3388 end:0x021b3458
 
-src/usa/overlay000/func_ov000_021b3458.c:
+src/usa/overlay000/Ov000_UpdateLabel.c:
     complete
     .text start:0x021b3458 end:0x021b3608
 
-src/usa/overlay000/func_ov000_021b3608.c:
+src/usa/overlay000/Ov000_InitPath.c:
     complete
     .text start:0x021b3608 end:0x021b3658
 
-src/usa/overlay000/func_ov000_021b3658.c:
+src/usa/overlay000/Ov000_CreatePath.c:
     complete
     .text start:0x021b3658 end:0x021b3668
 
-src/usa/overlay000/func_ov000_021b3668.c:
+src/usa/overlay000/Ov000_AddPathPoint.c:
     complete
     .text start:0x021b3668 end:0x021b3688
 
-src/usa/overlay000/func_ov000_021b3688.c:
+src/usa/overlay000/Ov000_FinishPath.c:
     complete
     .text start:0x021b3688 end:0x021b370c
 
-src/usa/overlay000/func_ov000_021b370c.c:
+src/usa/overlay000/Ov000_GetPathPoint.c:
     complete
     .text start:0x021b370c end:0x021b3718
 
-src/usa/overlay000/func_ov000_021b3718.c:
+src/usa/overlay000/Ov000_GetPathLength.c:
     complete
     .text start:0x021b3718 end:0x021b3724
 
-src/usa/overlay000/func_ov000_021b3724.c:
+src/usa/overlay000/Ov000_FreePath.c:
     complete
     .text start:0x021b3724 end:0x021b374c
 
-src/usa/overlay000/func_ov000_021b374c.c:
+src/usa/overlay000/Ov000_FindCurvePoint.c:
     complete
     .text start:0x021b374c end:0x021b3834
 
-src/usa/overlay000/func_ov000_021b3834.c:
+src/usa/overlay000/Ov000_ReservePathPoints.c:
     complete
     .text start:0x021b3834 end:0x021b3890
 
-src/usa/overlay000/func_ov000_021b3890.c:
+src/usa/overlay000/Ov000_FindPathTangents.c:
     complete
     .text start:0x021b3890 end:0x021b39d4
 
-src/usa/overlay000/func_ov000_021b39d4.c:
+src/usa/overlay000/Ov000_FindPathPoint.c:
     complete
     .text start:0x021b39d4 end:0x021b3b8c
 
-src/usa/overlay000/func_ov000_021b3b8c.c:
+src/usa/overlay000/Ov000_FindStartTangent.c:
     complete
     .text start:0x021b3b8c end:0x021b3cb0
 
-src/usa/overlay000/func_ov000_021b3cb0.c:
+src/usa/overlay000/Ov000_FindEndTangent.c:
     complete
     .text start:0x021b3cb0 end:0x021b3dd0
 
-src/usa/overlay000/func_ov000_021b3dd0.c:
+src/usa/overlay000/Ov000_MeasurePath.c:
     complete
     .text start:0x021b3dd0 end:0x021b3f28
 
-src/usa/overlay000/func_ov000_021b3f28.c:
+src/usa/overlay000/Ov000_SmoothPathTangents.c:
     complete
     .text start:0x021b3f28 end:0x021b41bc
 
-src/usa/overlay000/func_ov000_021b41bc.c:
+src/usa/overlay000/Ov000_AppendPathPoint.c:
     complete
     .text start:0x021b41bc end:0x021b423c
 
-src/usa/overlay000/func_ov000_021b423c.c:
+src/usa/overlay000/Ov000_ScalePathTangents.c:
     complete
     .text start:0x021b423c end:0x021b43c8
 
-src/usa/overlay000/func_ov000_021b43c8.c:
+src/usa/overlay000/Ov000_PopOpenNode.c:
     complete
     .text start:0x021b43c8 end:0x021b43f0
 
-src/usa/overlay000/func_ov000_021b43f0.c:
+src/usa/overlay000/Ov000_PushOpenNode.c:
     complete
     .text start:0x021b43f0 end:0x021b466c
 
-src/usa/overlay000/func_ov000_021b466c.c:
+src/usa/overlay000/Ov000_ResortOpenNodes.c:
     complete
     .text start:0x021b466c end:0x021b48ec
 
-src/usa/overlay000/func_ov000_021b48ec.c:
+src/usa/overlay000/Ov000_IsOpenListEmpty.c:
     complete
     .text start:0x021b48ec end:0x021b4900
 
-src/usa/overlay000/func_ov000_021b4900.c:
+src/usa/overlay000/Ov000_FindNode.c:
     complete
     .text start:0x021b4900 end:0x021b49d8
 
-src/usa/overlay000/func_ov000_021b49d8.c:
+src/usa/overlay000/Ov000_FindOrAddNode.c:
     complete
     .text start:0x021b49d8 end:0x021b4bf0
 
-src/usa/overlay000/func_ov000_021b4bf0.c:
+src/usa/overlay000/Ov000_InitSearch.c:
     complete
     .text start:0x021b4bf0 end:0x021b4cc8
 
-src/usa/overlay000/func_ov000_021b4cc8.c:
+src/usa/overlay000/Ov000_IsGoal.c:
     complete
     .text start:0x021b4cc8 end:0x021b4d30
 
-src/usa/overlay000/func_ov000_021b4d30.c:
+src/usa/overlay000/Ov000_GetParentNode.c:
     complete
     .text start:0x021b4d30 end:0x021b4d4c
 
-src/usa/overlay000/func_ov000_021b4d4c.c:
+src/usa/overlay000/Ov000_SearchRoute.c:
     complete
     .text start:0x021b4d4c end:0x021b526c
 
-src/usa/overlay000/func_ov000_021b526c.c:
+src/usa/overlay000/Ov000_FreeSearch.c:
     complete
     .text start:0x021b526c end:0x021b52b4
 
-src/usa/overlay000/func_ov000_021b52b4.c:
+src/usa/overlay000/Ov000_BuildRoute.c:
     complete
     .text start:0x021b52b4 end:0x021b5414
 
-src/usa/overlay000/func_ov000_021b5414.c:
+src/usa/overlay000/Ov000_InitRouteFinder.c:
     complete
     .text start:0x021b5414 end:0x021b54f0
 
-src/usa/overlay000/func_ov000_021afa24.sp1p2.c:
+src/usa/overlay000/Ov000_TurnHue.sp1p2.c:
     complete
     .text start:0x021afa24 end:0x021afbfc

@@ -8,7 +8,7 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int func_ov002_022a8468(int x);
+extern void func_ov002_022a8468(int x);
 extern void func_ov002_022aa1fc(int x);
 
 void func_ov002_022a8b54(int x) {

@@ -6,7 +6,7 @@ typedef struct {
 } Hdr;
 
 extern int func_ov002_021c1e44(void *a0, int a1, int a2);
-extern int func_ov002_021c84e0(int player, int slot);
+extern int Ov002_GetSlotLevel(int player, int slot);
 
 int func_ov002_021ed138(void *a0, int a1, int a2) {
     unsigned int cnt = data_ov002_022cf16c.players[a1 & 1].slots[a2].card.id;
@@ -26,5 +26,5 @@ int func_ov002_021ed138(void *a0, int a1, int a2) {
     if (data_ov002_022cf16c.players[a1 & 1].slots[a2].active == 0) {
         return 0;
     }
-    return func_ov002_021c84e0(a1, a2) == 4;
+    return Ov002_GetSlotLevel(a1, a2) == 4;
 }

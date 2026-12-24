@@ -1,5 +1,5 @@
 /* func_0207fc20: guarded follow-up call. If NNS_G2dSetAnimCtrlCurrentFrame(p)
- * returns 0, return that value (predicated `ldmeqia`). Else
+ * returns 0, return (predicated `ldmeqia`). Else
  * call ApplyCurrentAnimResult_(p).
  *
  *     stmdb sp!, {r4, lr}
@@ -13,10 +13,10 @@
  */
 
 extern int NNS_G2dSetAnimCtrlCurrentFrame(void *p, int);
-extern int ApplyCurrentAnimResult_(void *p);
+extern void ApplyCurrentAnimResult_(void *p);
 
-int func_0207fc20(void *p, int arg1) {
+void func_0207fc20(void *p, int arg1) {
     int r = NNS_G2dSetAnimCtrlCurrentFrame(p, arg1);
-    if (r == 0) return r;
-    return ApplyCurrentAnimResult_(p);
+    if (r == 0) return;
+    ApplyCurrentAnimResult_(p);
 }

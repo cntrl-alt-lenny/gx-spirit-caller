@@ -12,19 +12,19 @@ struct Self {
     unsigned short pad4:1;
 };
 
-extern int func_ov002_021de678(void *self, int player, int row, int mask);
-extern int func_ov002_021c10e8(int player, int row, int mode);
-extern void func_ov002_021e276c(int player, int a, int b, int c);
+extern int Ov002_RemoveSlotAndKeepEffects(void *self, int player, int row, int mask);
+extern int Ov002_GetSlotController(int player, int row, int mode);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 int func_ov002_022391d8(struct Self *self) {
     if (self->kind == 1) {
         int player = self->player;
         int row = self->row;
         if (self->field != data_ov002_022cf16c.players[player & 1].slots[row].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[row].card.player) return 0;
         if (data_ov002_022cf16c.players[player & 1].slots[row].active == 0) return 0;
-        if (func_ov002_021de678(self, player, row, 0x2000) != 0) {
-            int result = func_ov002_021c10e8(self->player, self->row, 1);
+        if (Ov002_RemoveSlotAndKeepEffects(self, player, row, 0x2000) != 0) {
+            int result = Ov002_GetSlotController(self->player, self->row, 1);
             unsigned short index = (self->field << 3) + (result << 2) + 1;
-            func_ov002_021e276c(self->player, self->id, 0x21, index);
+            Ov002_AddPlayerEffect(self->player, self->id, 0x21, index);
         }
     }
     return 0;

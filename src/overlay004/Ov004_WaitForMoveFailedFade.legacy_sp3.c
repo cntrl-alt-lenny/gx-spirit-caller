@@ -1,0 +1,12 @@
+#include "ov004_wifi.h"
+
+void Ov004_WaitForMoveFailedFade(void) {
+    if (Ov004_IsFading(UI_TOP)) {
+        return;
+    }
+    if (Ov004_IsFading(UI_BOTTOM)) {
+        return;
+    }
+    Ov004_EnterButtonBar(UI_BAR_NO_YES);
+    Ov004_SetScreen(Ov004_WaitForMoveFailedBar);
+}

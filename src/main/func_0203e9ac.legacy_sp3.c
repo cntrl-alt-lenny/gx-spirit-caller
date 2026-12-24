@@ -7,8 +7,9 @@
 #include <nitro/os_time.h>
 
 extern void *func_0203c900(int size);
-extern int func_0203e3d4(void *a, void *b, int c, int d);
-extern char data_020bee6c[];
+extern void func_0203e3d4(void *a, void *b, int c, int d);
+extern char data_020bee7c[];
+extern char data_020bee84[];
 
 void func_0203e9ac(int mode) {
     char *obj = (char *)func_0203c900(0x10);
@@ -20,7 +21,7 @@ void func_0203e9ac(int mode) {
         *(int *)(obj + 0xcb0) = (int)v;
         *(int *)(obj + 0xcb4) = (int)(v >> 32);
         sb = *(signed char *)(obj + 0xd00 + 0x11);
-        func_0203e3d4(data_020bee6c + 0x10, data_020bee6c + 0x18, sb, 0x200000);
+        func_0203e3d4(data_020bee7c, data_020bee84, sb, 0x200000);
         break;
     }
     case 4: {
@@ -44,7 +45,7 @@ void func_0203e9ac(int mode) {
         *(int *)(obj + 0xcb4) = (int)(v >> 32);
         idx = *(unsigned char *)(obj + 0xd0f);
         sb = *(signed char *)(obj + 0xd00 + 0x11);
-        func_0203e3d4(data_020bee6c + 0x10, obj + 0x304 + idx * 0x24, sb, 0x300000);
+        func_0203e3d4(data_020bee7c, obj + 0x304 + idx * 0x24, sb, 0x300000);
         break;
     }
     }

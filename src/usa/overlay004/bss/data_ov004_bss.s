@@ -2,8 +2,8 @@
 
         .bss
 
-        .global data_ov004_0221133c
-data_ov004_0221133c:
+        .global gOv004_FontMemory
+gOv004_FontMemory:
         .space 0x60c
         .global data_ov004_02211948
 data_ov004_02211948:
@@ -47,43 +47,43 @@ data_ov004_02281955:
         .global data_ov004_022901f7
 data_ov004_022901f7:
         .space 0x1145
-        .global data_ov004_0229133c
-data_ov004_0229133c:
+        .global gOv004_WifiTask
+gOv004_WifiTask:
         .space 0x4
-        .global data_ov004_02291340
-data_ov004_02291340:
+        .global gOv004_CardDataWork
+gOv004_CardDataWork:
         .space 0x3c
-        .global data_ov004_0229137c
-data_ov004_0229137c:
+        .global gOv004_DialogDestructor
+gOv004_DialogDestructor:
         .space 0xc
-        .global data_ov004_02291388
-data_ov004_02291388:
+        .global gOv004_Dialog
+gOv004_Dialog:
         .space 0x1c
-        .global data_ov004_022913a4
-data_ov004_022913a4:
+        .global gOv004_AossEncrypted
+gOv004_AossEncrypted:
         .space 0x4
-        .global data_ov004_022913a8
-data_ov004_022913a8:
+        .global gOv004_AossScans
+gOv004_AossScans:
         .space 0x4
-        .global data_ov004_022913ac
-data_ov004_022913ac:
+        .global gOv004_AossRandomSeeded
+gOv004_AossRandomSeeded:
         .space 0x4
-        .global data_ov004_022913b0
-data_ov004_022913b0:
+        .global gOv004_AossJoined
+gOv004_AossJoined:
         .space 0x4
-        .global data_ov004_022913b4
-data_ov004_022913b4:
+        .global gOv004_AossError
+gOv004_AossError:
         .space 0x4
-        .global data_ov004_022913b8
-data_ov004_022913b8:
+        .global gOv004_AossPacket
+gOv004_AossPacket:
         .space 0x4
-        .global data_ov004_022913bc
-data_ov004_022913bc:
+        .global gOv004_AossPeerId
+gOv004_AossPeerId:
         .space 0x8
-        .global data_ov004_022913c4
-data_ov004_022913c4:
+        .global gOv004_AossRandomContext
+gOv004_AossRandomContext:
         .space 0xc
-        .global data_ov004_022913d0
-data_ov004_022913d0:
+        .global gOv004_AossSession
+gOv004_AossSession:
         .space 0x1c
 

@@ -11,7 +11,7 @@ typedef struct {
 
 /* mwcc's built-in copy: a small constant size is expanded inline */
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
-extern int func_02054ea8(int a, int b);
+extern int Gs_CheckSocketResult(int a, int b);
 extern int SOC_SendTo(int sock, const void *buf, int len, int flags, SockAddr *to);
 
 int func_02054ca8(int sock, const void *buf, int len, int flags, const SockAddr *to, int tolen) {
@@ -19,5 +19,5 @@ int func_02054ca8(int sock, const void *buf, int len, int flags, const SockAddr 
 
     __memcpy(&remote, to, sizeof(SockAddr));
     remote.len = tolen;
-    return func_02054ea8(SOC_SendTo(sock, buf, len, flags, &remote), -1);
+    return Gs_CheckSocketResult(SOC_SendTo(sock, buf, len, flags, &remote), -1);
 }

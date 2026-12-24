@@ -17,7 +17,7 @@ typedef struct {
     int  field_4;       /* +0x4 */
 } obj_020461fc_t;
 
-extern void func_02046494(int v);
+extern int func_02046494(int v);
 
 void func_02046154(int a, obj_020461fc_t *p) {
     (void)a;

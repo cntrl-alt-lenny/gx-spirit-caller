@@ -1,7 +1,7 @@
 /* OS_SelectThread: scan a global list for the node with flag==1.
  *
- *     ldr r0, _LIT0             ; r0 = &data_021a63d0
- *     ldr r0, [r0, #0x8]           ; r0 = data_021a63d0.first
+ *     ldr r0, _LIT0             ; r0 = &gOsThreadInfo
+ *     ldr r0, [r0, #0x8]           ; r0 = gOsThreadInfo.first
  *     b .L_10
  * .L_c:
  *     ldr r0, [r0, #0x68]              ; n = n->next
@@ -12,7 +12,7 @@
  *     cmp r1, #0x1
  *     bne .L_c
  *     bx lr                                    ; return n (flag==1)
- * _LIT0: .word data_021a63d0
+ * _LIT0: .word gOsThreadInfo
  *
  * Leaf, no stack frame -- .legacy.c per C-71.
  *
@@ -39,10 +39,10 @@ struct s_020919ac_head {
     struct s_020919ac_node *first;
 };
 
-extern struct s_020919ac_head data_021a63d0;
+extern struct s_020919ac_head gOsThreadInfo;
 
 struct s_020919ac_node *OS_SelectThread(void) {
-    struct s_020919ac_node *n = data_021a63d0.first;
+    struct s_020919ac_node *n = gOsThreadInfo.first;
 
     goto check;
 body:

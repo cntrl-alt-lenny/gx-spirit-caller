@@ -13,7 +13,7 @@ typedef struct {
 } Obj;
 typedef struct { char p[0x48]; int sx,sy,sz; unsigned short rx,ry,rz; short p5a; int tx,ty,tz; } Anim;
 typedef struct { char p[0xd4]; int f; } Glob;
-extern Glob data_02186a08;
+extern Glob gObject3dState;
 extern Anim data_02186a80;
 extern void func_0200bd74(Obj *obj,int idx,int shift,Anim *out);
 extern Mtx data_021882e8[],data_02186ae8[],data_0218b2e8[],data_02189ae8[];
@@ -48,7 +48,7 @@ void func_0200cb34(Obj *obj,int idx,Mtx *a,Mtx *b) {
  func_0201115c(b,(Mtx *)((char *)baseD+matrixOffset));
  an=&data_02186a80;
  func_0200bd74(obj,idx,(obj->f84<<10)>>16,an);
- if (data_02186a08.f || an->ty || an->tz) {
+ if (gObject3dState.f || an->ty || an->tz) {
   func_020115c4((mtx33_t *)&data_02186a50,an->tx,an->ty,an->tz);
   func_020111c8((Mtx *)((char *)baseA+matrixOffset),&data_02186a50,(Mtx *)((char *)baseA+matrixOffset));
  }

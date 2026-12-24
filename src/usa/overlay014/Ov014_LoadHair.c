@@ -16,15 +16,15 @@ void Ov014_LoadHair(CharaMakePlayer *player) {
         files[i] = paths[i];
     }
     if (player->parts[PART_HAIR].files[0] != 0) {
-        func_0201eee8(player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].sprite,
+        SpriteSet_Free(player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].sprite,
             player->parts[PART_HAIR].files);
         player->parts[PART_HAIR].files[1] = 0;
         player->parts[PART_HAIR].files[0] = 0;
     }
     func_0201e78c();
-    func_0201ef3c(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
+    SpriteSet_Load(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
         &player->parts[PART_HAIR].sprite, 0, 0, ENGINE_MAIN, (SpriteFiles *)files, 1, -1,
         player->parts[PART_HAIR].files);
-    file = func_0201ed90(&colours, files[3]);
+    file = SpriteFile_LoadPalette(&colours, files[3]);
     gOv014_PlayerPalettes[0] = file;
 }

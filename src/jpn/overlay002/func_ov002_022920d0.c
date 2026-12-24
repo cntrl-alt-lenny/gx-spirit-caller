@@ -2,7 +2,7 @@
 
 typedef unsigned short u16;
 
-extern int func_0202f994(int id);
+extern int Card_GetFlipKind(int id);
 
 int func_ov002_022920d0(struct Ov002Self *self) {
     int k;
@@ -12,7 +12,7 @@ int func_ov002_022920d0(struct Ov002Self *self) {
         char *row = (char *)data_ov002_022cf08c + bit0 * 0x868;
         struct Ov002Slot *slotp = (struct Ov002Slot *)(row + 0x30 + k * 0x14);
         int id = slotp->id;
-        if (func_0202f994(id) != 0) {
+        if (Card_GetFlipKind(id) != 0) {
             u16 s2b = *(u16 *)((char *)self + 2);
             int bit0b = (int)(((unsigned int)(s2b << 31)) >> 31) & 1;
             char *row2 = (char *)data_ov002_022cf08c + bit0b * 0x868;

@@ -1,13 +1,7 @@
-/* func_ov006_021ca2e4: 2-u32 setter at offsets 0x40/0x44, return 1.
- *
- *     str r1, [r0, #0x40]
- *     str r2, [r0, #0x44]
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021ca2e4(void *obj, int a, int b) {
-    *(int *)((char *)obj + 0x40) = a;
-    *(int *)((char *)obj + 0x44) = b;
+int Ov006_SetDialogTextTiles(Dialog *dialog, int tile, int palette) {
+    dialog->textTile = tile;
+    dialog->textPalette = palette;
     return 1;
 }

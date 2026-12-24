@@ -32,17 +32,17 @@ typedef struct {
     Obj_0200c594 *objs;
 } List_0200c594;
 
-extern List_0200c594 data_02186ae8;
+extern List_0200c594 gObject3dState;
 
 int func_0200c594(void) {
-    Obj_0200c594 *o = data_02186ae8.objs;
+    Obj_0200c594 *o = gObject3dState.objs;
     int i;
     Rec_0200c594 *r;
 
     if (o == 0) {
         return 0;
     }
-    for (i = 0; i < data_02186ae8.count; i++, o++) {
+    for (i = 0; i < gObject3dState.count; i++, o++) {
         if (o->f27c == 0 && o->off == 0 && o->on && o->need && o->armed) {
             r = &o->recs[o->f278];
             DC_FlushRange(r->w0, r->w1);

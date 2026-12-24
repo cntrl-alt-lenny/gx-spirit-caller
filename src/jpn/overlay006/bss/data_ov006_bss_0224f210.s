@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_ov006_0224f210
-data_ov006_0224f210:
+        .global gOv006_CardList
+gOv006_CardList:
         .space 0x14

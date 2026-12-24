@@ -11,7 +11,7 @@ typedef struct {
 } State;
 typedef unsigned char Bank[0x540];
 extern Bank data_021a0814[];
-extern int data_021023bc;
+extern int gGxDmaChannel;
 extern void MI_DmaFill32(int channel, void *ptr, int value, u32 size);
 void NNS_G2dResetOamManagerBuffer(State *s) {
     if (s->active) {
@@ -29,7 +29,7 @@ void NNS_G2dResetOamManagerBuffer(State *s) {
         ptr += 0x100;
         ptr += s->first * 8;
         DC_InvalidateRange((void *)ptr, size);
-        if (data_021023bc != -1) MI_DmaFill32(data_021023bc, (void *)ptr, 0xc0, size);
+        if (gGxDmaChannel != -1) MI_DmaFill32(gGxDmaChannel, (void *)ptr, 0xc0, size);
         else Fill32(0xc0, (void *)ptr, size);
     } else {
         u32 base = s->index;

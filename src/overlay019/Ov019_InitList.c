@@ -12,20 +12,20 @@ int Ov019_InitList(DuelistList *list) {
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     Ov019_CollectDuelists(list);
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv019_PathSensekiUe, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv019_PathSensekiUe, 4, 0);
     load.layer = LAYER_BG3;
     load.tileOffset = 0x40;
     load.useExtendedPalette = 1;
     load.paletteOffset = 0;
     load.extendedSlot = 3;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     if (list->count > 0) {
         /* The bars behind the name, the deck and the strength. */
-        func_0201d47c(&load);
-        load.file = func_02006c0c(gOv019_PathNameBar, 4, 0);
+        GraphicsLoad_Init(&load);
+        load.file = File_Load(gOv019_PathNameBar, 4, 0);
         load.layer = LAYER_BG2;
         load.tileOffset = 0x4d00;
         load.useExtendedPalette = 1;
@@ -33,14 +33,14 @@ int Ov019_InitList(DuelistList *list) {
         load.extendedSlot = 2;
         load.x = 13;
         load.y = 3;
-        func_0201e5b8(&load);
+        GraphicsLoad_Run(&load);
         load.extendedSlot = 7;
         load.keepTiles = 1;
         load.y = 8;
-        func_0201e5b8(&load);
+        GraphicsLoad_Run(&load);
 
-        func_0201d47c(&load);
-        load.file = func_02006c0c(gOv019_PathTuyosaBar, 4, 0);
+        GraphicsLoad_Init(&load);
+        load.file = File_Load(gOv019_PathTuyosaBar, 4, 0);
         load.layer = LAYER_BG2;
         load.tileOffset = 0x6640;
         load.useExtendedPalette = 1;
@@ -48,24 +48,24 @@ int Ov019_InitList(DuelistList *list) {
         load.extendedSlot = 7;
         load.x = 13;
         load.y = 13;
-        func_0201e5b8(&load);
+        GraphicsLoad_Run(&load);
         Task_Invoke(load.file);
     }
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv019_PathSensekiSita, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv019_PathSensekiSita, 4, 0);
     load.layer = LAYER_DB_BG3;
     load.tileOffset = 0x40;
     load.useExtendedPalette = 1;
     load.paletteOffset = 0;
     load.extendedSlot = 3;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     if (list->count > 0) {
         /* A plate for each row. */
-        func_0201d47c(&load);
-        load.file = func_02006c0c(gOv019_PathSensekiIta, 4, 0);
+        GraphicsLoad_Init(&load);
+        load.file = File_Load(gOv019_PathSensekiIta, 4, 0);
         load.layer = LAYER_DB_BG2;
         load.tileOffset = 0x3780;
         load.useExtendedPalette = 1;
@@ -81,17 +81,17 @@ int Ov019_InitList(DuelistList *list) {
                 load.extendedSlot = 7;
             }
             load.y = y;
-            func_0201e5b8(&load);
+            GraphicsLoad_Run(&load);
         }
     }
 
     files = gOv019_PdaSpriteFiles;
     func_0201e7e0();
-    func_0201ef90(&list->sprites.animationBank, &list->sprites.cellBank, list->sprites.sprites, 0,
+    SpriteSet_Load(&list->sprites.animationBank, &list->sprites.cellBank, list->sprites.sprites, 0,
         0, ENGINE_SUB, &files, 1, EXTENDED_PALETTE_SIZE, list->sprites.files);
-    func_02001bc8(colours, 0x2800, 0x76f4);
+    Palette_MakeGradient(colours, 0x2800, 0x76f4);
     MIi_CpuCopyFast(colours, DB_OBJ_PALETTE(0), PALETTE_SIZE);
-    func_02001bc8(colours, 0x2800, 0x6a82);
+    Palette_MakeGradient(colours, 0x2800, 0x6a82);
     MIi_CpuCopyFast(colours, DB_OBJ_PALETTE(2), PALETTE_SIZE);
 
     if (list->count > ROWS) {
@@ -119,7 +119,7 @@ int Ov019_InitList(DuelistList *list) {
         gOv019_Info.duelistChanged = 1;
         gOv019_Info.x = PORTRAIT_START_X;
     } else {
-        Ov019_OpenDialog(&gOv019_Dialog, DIALOG_OK, func_0202c0c0(TEXT_NO_DUELISTS));
+        Ov019_OpenDialog(&gOv019_Dialog, DIALOG_OK, GameText_Get(TEXT_NO_DUELISTS));
     }
     return 1;
 }

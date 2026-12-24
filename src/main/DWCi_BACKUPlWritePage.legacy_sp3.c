@@ -1,5 +1,5 @@
 extern char *data_0219da78;
-extern int func_02043c28(int a0, int a1, int a2);
+extern void func_02043c28(int a0, int a1, int a2);
 extern int verify(void *a0, void *a1, void *a2, void *a3);
 extern int func_02043b70(void);
 

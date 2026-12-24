@@ -8,10 +8,10 @@ typedef struct {
     unsigned int flags;
 } Core;
 
-extern Core data_021a84c0;
+extern Core gCartridgeState;
 
 int CARDi_WaitAsync(void) {
-    Core *const p = &data_021a84c0;
+    Core *const p = &gCartridgeState;
     int irq = OS_DisableIrq();
     if (p->flags & 4) {
         do {

@@ -4,10 +4,10 @@
 struct State { u16 flags, slot, counting, amount; char pad[0x804]; int active, phase; };
 extern struct State data_ov002_022ce870;
 extern int func_02030e50(int id);
-extern int func_ov002_021b96f4(int a,u32 b);
-extern int func_ov002_021b9dec(int player, int idx);
+extern int Ov002_FindCopyByCardId(int a,u32 b);
+extern int Ov002_GetSlotCardId(int player, int idx);
 extern int func_ov002_0229acd0(int a, int b, int c, int d);
-extern int func_ov002_0229c6e8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 void func_ov002_021cff48(void) {
  int player;
  int slot;
@@ -20,14 +20,14 @@ void func_ov002_021cff48(void) {
  amount=data_ov002_022ce870.amount;
  if(amount>0) {
   if(data_ov002_022ce870.phase==0) {
-   id=func_ov002_021b96f4(player,slot);
+   id=Ov002_FindCopyByCardId(player,slot);
    func_ov002_0229acd0(0x23,(u16)((u8)player|0x1000),amount,id);
    data_ov002_022ce870.phase++;
    return;
   }
-  if(func_ov002_0229c6e8(0x23)) return;
+  if(Ov002_IsScreenCommandBusy(0x23)) return;
  } else {
-  id=func_ov002_021b9dec(player,slot);
+  id=Ov002_GetSlotCardId(player,slot);
   if(id && func_02030e50(id)) {
    if(flag) {
     if(data_ov002_022ce870.phase==0) {
@@ -38,7 +38,7 @@ void func_ov002_021cff48(void) {
      data_ov002_022ce870.phase++;
      return;
     }
-    if(func_ov002_0229c6e8(0x23)) return;
+    if(Ov002_IsScreenCommandBusy(0x23)) return;
    } else data_ov002_022cf08c.players[player & 1].slots[slot].counter = 0;
   }
  }

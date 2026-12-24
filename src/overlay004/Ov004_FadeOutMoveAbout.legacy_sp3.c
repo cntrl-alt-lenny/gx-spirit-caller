@@ -1,0 +1,10 @@
+#include "ov004_wifi.h"
+
+void Ov004_FadeOutMoveAbout(void) {
+    if (Ov004_IsFading(UI_TOP)) {
+        return;
+    }
+    Ov004_CloseButtonBar();
+    Ov004_StartFade(UI_FADE_TO_WHITE, UI_BOTTOM, UI_SCREEN_LAYERS, 8);
+    Ov004_SetScreen(Ov004_LeaveMoveAbout);
+}

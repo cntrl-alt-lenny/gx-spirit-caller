@@ -3,7 +3,7 @@
  * copy b into a (8B), then copy b back into a (16B).
  */
 
-extern void *func_02078444(const void *src, void *dst, int n);
+extern void func_02078444(void *dst, const void *src, int size);
 extern void CPSi_md5_calc(void *dst, const void *src, int len);
 extern char data_02101f74[];
 

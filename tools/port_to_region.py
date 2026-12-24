@@ -1494,7 +1494,7 @@ def load_region_data_symbol_kinds(region: str) -> dict[str, dict[int, str]]:
 
 RELOC_FULL_RE = re.compile(
     r"^from:0x(?P<from_addr>[0-9a-fA-F]+)\s+kind:(?P<kind>\S+)\s+"
-    r"to:0x(?P<to_addr>[0-9a-fA-F]+)\s+module:(?P<to_mod>\S+)"
+    r"to:0x(?P<to_addr>[0-9a-fA-F]+)(?P<add>\s+add:\S+)?\s+module:(?P<to_mod>\S+)"
 )
 
 _OVERLAY_SINGULAR_RE = re.compile(r"^overlay\((\d+)\)$")
@@ -1534,7 +1534,9 @@ def normalize_module_name(m: str) -> str:
 def load_full_relocs(region: str) -> dict[str, dict[int, list[tuple[str, int, str]]]]:
     """Return dict[source_module] -> dict[from_addr] -> list of
     (kind, to_addr, to_module) tuples for the region. `to_module` is
-    normalized to `ovNNN` form (see `normalize_module_name`).
+    normalized to `ovNNN` form (see `normalize_module_name`). An offset
+    (`add:`) stays part of `kind`, so that two targets pair up only when
+    theirs is the same.
     """
     out: dict[str, dict[int, list[tuple[str, int, str]]]] = {}
     config_arm9 = ROOT / "config" / region / "arm9"
@@ -1551,7 +1553,7 @@ def load_full_relocs(region: str) -> dict[str, dict[int, list[tuple[str, int, st
             m = RELOC_FULL_RE.match(line)
             if m:
                 result[int(m.group("from_addr"), 16)].append((
-                    m.group("kind"),
+                    m.group("kind") + (m.group("add") or ""),
                     int(m.group("to_addr"), 16),
                     normalize_module_name(m.group("to_mod")),
                 ))

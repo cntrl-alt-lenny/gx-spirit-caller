@@ -53,8 +53,8 @@ data_021a837c:
         .global data_021a8380
 data_021a8380:
         .space 0x60
-        .global data_021a83e0
-data_021a83e0:
+        .global gCartridgeState
+gCartridgeState:
         .space 0x620
         .global data_021a8a00
 data_021a8a00:

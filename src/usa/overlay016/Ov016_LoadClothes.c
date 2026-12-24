@@ -9,15 +9,15 @@ void Ov016_LoadClothes(FriendInfo *info, SpriteFiles *paths) {
     OS_SPrintf(paths->ncgr, gOv016_PathWearNcgr, info->clothes);
     OS_SPrintf(paths->nclr, gOv016_PathWearNclr, info->clothes);
     if (info->parts[PART_CLOTHES].files[0] != 0) {
-        func_0201eee8(info->parts[PART_CLOTHES].animationBank, info->parts[PART_CLOTHES].sprites,
+        SpriteSet_Free(info->parts[PART_CLOTHES].animationBank, info->parts[PART_CLOTHES].sprites,
             info->parts[PART_CLOTHES].files);
         info->parts[PART_CLOTHES].files[1] = 0;
         info->parts[PART_CLOTHES].files[0] = 0;
     }
     func_0201e78c();
-    func_0201ef3c(&info->parts[PART_CLOTHES].animationBank, &info->parts[PART_CLOTHES].cellBank,
+    SpriteSet_Load(&info->parts[PART_CLOTHES].animationBank, &info->parts[PART_CLOTHES].cellBank,
         info->parts[PART_CLOTHES].sprites, CLOTHES_PICTURE_OFFSET,
         PART_CLOTHES * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, paths, 1, -1,
         info->parts[PART_CLOTHES].files);
-    gOv016_FriendInfoDestructor.palettes[PART_CLOTHES] = func_0201ed90(&colours, paths->nclr);
+    gOv016_FriendInfoDestructor.palettes[PART_CLOTHES] = SpriteFile_LoadPalette(&colours, paths->nclr);
 }

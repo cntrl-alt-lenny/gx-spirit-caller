@@ -14,7 +14,7 @@ struct Self02204290 {
 };
 
 extern char data_ov002_022d008c[];
-extern char data_ov002_022cd314[];
+extern char gOv002_Battle[];
 extern int func_ov002_02207f4c(struct Self02204290 *self, int arg1);
 
 int func_ov002_022041a0(struct Self02204290 *self, int arg1)
@@ -25,14 +25,14 @@ int func_ov002_022041a0(struct Self02204290 *self, int arg1)
     if (*(int *)(data_ov002_022d008c + 0xcec) != self->b0)
         return 0;
 
-    if (*(int *)(data_ov002_022cd314 + 0) == self->b0 &&
-        *(int *)(data_ov002_022cd314 + 0x1c) == self->fivebit)
+    if (*(int *)(gOv002_Battle + 0) == self->b0 &&
+        *(int *)(gOv002_Battle + 0x1c) == self->fivebit)
         goto do_call;
 
-    if (*(int *)(data_ov002_022cd314 + 4) != self->b0)
+    if (*(int *)(gOv002_Battle + 4) != self->b0)
         goto ret_zero_mid;
 
-    if (*(int *)(data_ov002_022cd314 + 0x20) == self->fivebit)
+    if (*(int *)(gOv002_Battle + 0x20) == self->fivebit)
         goto do_call;
 
 ret_zero_mid:

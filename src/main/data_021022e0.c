@@ -45,20 +45,20 @@
 
 typedef void (*Handler_02084dc0)(void *obj, int hi);
 
-extern void NNSi_G3dFuncSbc_NOP(void);
-extern void NNSi_G3dFuncSbc_RET(void);
-extern void NNSi_G3dFuncSbc_NODE(void);
-extern void NNSi_G3dFuncSbc_MTX(void);
-extern void NNSi_G3dFuncSbc_MAT(void);
-extern void NNSi_G3dFuncSbc_SHP(void);
-extern void func_02083dd8(void);
-extern void NNSi_G3dFuncSbc_BB(void);
-extern void NNSi_G3dFuncSbc_BBY(void);
-extern void NNSi_G3dFuncSbc_NODEMIX(void);
-extern void NNSi_G3dFuncSbc_CALLDL(void);
-extern void NNSi_G3dFuncSbc_POSSCALE(void);
-extern void NNSi_G3dFuncSbc_ENVMAP(void);
-extern void NNSi_G3dFuncSbc_PRJMAP(void);
+extern void NNSi_G3dFuncSbc_NOP(void *arg0);
+extern void NNSi_G3dFuncSbc_RET(void *self);
+extern void NNSi_G3dFuncSbc_NODE(void *o);
+extern void NNSi_G3dFuncSbc_MTX(void *o);
+extern void NNSi_G3dFuncSbc_MAT(void *o, int arg);
+extern void NNSi_G3dFuncSbc_SHP(void *c, int unused);
+extern void func_02083dd8(void *c, int mode);
+extern void NNSi_G3dFuncSbc_BB(void *ctx, int mode);
+extern void NNSi_G3dFuncSbc_BBY(void *o, int mode);
+extern void NNSi_G3dFuncSbc_NODEMIX(void *ctx);
+extern void NNSi_G3dFuncSbc_CALLDL(void *c);
+extern void NNSi_G3dFuncSbc_POSSCALE(void *o, int flag);
+extern void NNSi_G3dFuncSbc_ENVMAP(void *c);
+extern void NNSi_G3dFuncSbc_PRJMAP(void *c);
 
 Handler_02084dc0 data_021022e0[32] = {
     (Handler_02084dc0)NNSi_G3dFuncSbc_NOP,

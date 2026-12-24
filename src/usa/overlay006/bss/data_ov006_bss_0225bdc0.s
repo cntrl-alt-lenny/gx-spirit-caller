@@ -2,12 +2,12 @@
 
         .bss
 
-        .global data_ov006_0225bdc0
-data_ov006_0225bdc0:
+        .global gOv006_CardLimits
+gOv006_CardLimits:
         .space 0x1
         .global data_ov006_0225bdc1
 data_ov006_0225bdc1:
         .space 0x5ef
-        .global data_ov006_0225c3b0
-data_ov006_0225c3b0:
+        .global gOv006_ListPageDestructor
+gOv006_ListPageDestructor:
         .space 0xc

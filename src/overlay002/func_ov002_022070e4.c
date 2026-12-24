@@ -16,12 +16,12 @@ struct F022070e4_Self {
     struct F022070e4_F2 f2;
 };
 
-extern int func_ov002_021ff320(struct F022070e4_Self *self);
-extern int func_ov002_021ca698(unsigned int a, unsigned int b);
-extern int func_ov002_022536e8(unsigned int bit, unsigned short f0, unsigned int z);
+extern int func_ov002_021ff320(struct F022070e4_Self *self, int);
+extern int Ov002_CanRemoveFromGrave(unsigned int a, unsigned int b);
+extern int Ov002_CountListableCards(unsigned int bit, unsigned short f0, unsigned int z);
 
-int func_ov002_022070e4(struct F022070e4_Self *self) {
-    if (func_ov002_021ff320(self) == 0) return 0;
-    if (func_ov002_021ca698(self->f2.bit0, self->f2.bit0) == 0) return 0;
-    return func_ov002_022536e8(self->f2.bit0, self->f0, 0) >= 2;
+int func_ov002_022070e4(struct F022070e4_Self *self, int arg1) {
+    if (func_ov002_021ff320(self, arg1) == 0) return 0;
+    if (Ov002_CanRemoveFromGrave(self->f2.bit0, self->f2.bit0) == 0) return 0;
+    return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) >= 2;
 }

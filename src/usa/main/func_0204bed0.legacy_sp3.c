@@ -25,18 +25,18 @@ void func_0204bed0(int action) {
         return;
     }
     func_0204f34c(action);
-    if (func_0204987c()->mode == 2 || func_0204987c()->mode == 3) {
-        empty = func_0204987c()->unk204 == 0;
-        saved = (Context *)func_0204987c();
-        index = func_020490ac(func_0204987c()->unk204);
-        saved->callback(0, 1, empty, 0, index, ((Context *)func_0204987c())->arg);
+    if (DwcMatch_GetWork()->mode == 2 || DwcMatch_GetWork()->mode == 3) {
+        empty = DwcMatch_GetWork()->unk204 == 0;
+        saved = (Context *)DwcMatch_GetWork();
+        index = func_020490ac(DwcMatch_GetWork()->unk204);
+        saved->callback(0, 1, empty, 0, index, ((Context *)DwcMatch_GetWork())->arg);
         return;
     }
-    if (func_0204987c()->mode == 0) {
+    if (DwcMatch_GetWork()->mode == 0) {
         if (action != 1) return;
         if (func_0204aa80(func_0204f034(0)) != 0) return;
     } else {
-        if (func_0204987c()->mode != 1) return;
+        if (DwcMatch_GetWork()->mode != 1) return;
         if (action != 1) return;
         func_0204cf08(0, 0, 0);
     }

@@ -10,14 +10,11 @@
  *     i.e. used as the needle to find the end of the HTTP response
  *     headers in a received buffer.
  *     reloc: from:0x0204205c kind:load to:0x020fe7f0 (relocs.txt:6713).
- *  2. src/main/func_020416f8.s (unmatched .s):
- *       .extern data_020fe7f0 / _LIT2: .word data_020fe7f0
+ *  2. src/main/func_020416f8.legacy_sp3.c:
  *     reloc: from:0x020417e4 kind:load to:0x020fe7f0 (relocs.txt:6622).
- *  3. src/main/func_02041ca8.s (unmatched .s):
- *       .extern data_020fe7f0 / _LIT1: .word data_020fe7f0
+ *  3. src/main/func_02041ca8.legacy_sp3.c:
  *     reloc: from:0x02041d98 kind:load to:0x020fe7f0 (relocs.txt:6684).
- *  4. src/main/func_02040e3c.s (unmatched .s):
- *       .extern data_020fe7f0 / _LIT1: .word data_020fe7f0
+ *  4. src/main/func_02040e3c.legacy_sp3.c:
  *     reloc: from:0x020410cc kind:load to:0x020fe7f0 (relocs.txt:6566).
  *
  * Not const: inside main's .data span (delinks.txt line 4); the landed

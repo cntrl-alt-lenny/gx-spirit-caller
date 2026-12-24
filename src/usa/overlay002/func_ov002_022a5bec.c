@@ -7,9 +7,9 @@ typedef struct {
 } Obj;
 typedef struct { unsigned short a:1,b:5,c:8,d:1,e:1; } Bits;
 typedef struct { unsigned char active; char pad[0x27]; Bits bits; short count; } Item;
-extern int func_0201d428(Obj *o);
-extern int func_0201e564(Obj *o);
-extern void *func_02006bf0(void *, int, int);
+extern int GraphicsLoad_Init(Obj *o);
+extern int GraphicsLoad_Run(Obj *o);
+extern void *File_Load(void *, int, int);
 extern void Task_Invoke(void *);
 extern void func_ov002_0229d710(void);
 extern void func_ov002_0229e3d8(void);
@@ -24,14 +24,14 @@ void func_ov002_022a5bec(char *p) {
  ((Bits *)(p+0x590))->b=11;
  ((Bits *)(p+0x590))->c=0;
  ((Bits *)(p+0x590))->d=0;
- { Obj o; void *t=func_02006bf0(data_ov002_022cc124,4,0); func_0201d428(&o); o.task=t; o.bg=9; o.fc=0; o.f10=0; func_0201e564(&o); Task_Invoke(t); }
- { Obj o; void *t=func_02006bf0(data_ov002_022cc13c,4,0); func_0201d428(&o); o.task=t; o.bg=9; o.enable=1; o.fc=0x9480; o.f10=0x200; func_0201e564(&o); Task_Invoke(t); }
- { Obj o; void *t=func_02006bf0(data_ov002_022cc154,4,0); func_0201d428(&o); o.task=t; o.bg=9; o.enable=1; o.fc=0xa080; o.f10=-1; func_0201e564(&o); Task_Invoke(t); }
- { Obj o; void *t=func_02006bf0(data_ov002_022cc170,4,0); func_0201d428(&o); o.task=t; o.bg=9; o.enable=1; o.fc=0xa480; o.f10=-1; func_0201e564(&o); Task_Invoke(t); }
- { Obj o; void *t=func_02006bf0(data_ov002_022cc18c,4,0); func_0201d428(&o); o.task=t; o.bg=9; o.enable=1; o.fc=0xb280; o.f10=-1; func_0201e564(&o); Task_Invoke(t); }
- { Obj o; void *t=func_02006bf0(data_ov002_022cc1a8,4,0); func_0201d428(&o); o.task=t; o.bg=9; o.fc=0x3400; o.f10=0x80; func_0201e564(&o); Task_Invoke(t); }
- { Obj o; void *t=func_02006bf0(data_ov002_022cc1bc,4,0); func_0201d428(&o); o.task=t; o.bg=9; o.fc=0x8980; o.f10=0x1a0; func_0201e564(&o); Task_Invoke(t); }
- { Obj o; void *t=func_02006bf0(data_ov002_022cc1d4,4,0); func_0201d428(&o); o.task=t; o.bg=9; o.fc=-1; o.f10=0x1c0; func_0201e564(&o); Task_Invoke(t); }
+ { Obj o; void *t=File_Load(data_ov002_022cc124,4,0); GraphicsLoad_Init(&o); o.task=t; o.bg=9; o.fc=0; o.f10=0; GraphicsLoad_Run(&o); Task_Invoke(t); }
+ { Obj o; void *t=File_Load(data_ov002_022cc13c,4,0); GraphicsLoad_Init(&o); o.task=t; o.bg=9; o.enable=1; o.fc=0x9480; o.f10=0x200; GraphicsLoad_Run(&o); Task_Invoke(t); }
+ { Obj o; void *t=File_Load(data_ov002_022cc154,4,0); GraphicsLoad_Init(&o); o.task=t; o.bg=9; o.enable=1; o.fc=0xa080; o.f10=-1; GraphicsLoad_Run(&o); Task_Invoke(t); }
+ { Obj o; void *t=File_Load(data_ov002_022cc170,4,0); GraphicsLoad_Init(&o); o.task=t; o.bg=9; o.enable=1; o.fc=0xa480; o.f10=-1; GraphicsLoad_Run(&o); Task_Invoke(t); }
+ { Obj o; void *t=File_Load(data_ov002_022cc18c,4,0); GraphicsLoad_Init(&o); o.task=t; o.bg=9; o.enable=1; o.fc=0xb280; o.f10=-1; GraphicsLoad_Run(&o); Task_Invoke(t); }
+ { Obj o; void *t=File_Load(data_ov002_022cc1a8,4,0); GraphicsLoad_Init(&o); o.task=t; o.bg=9; o.fc=0x3400; o.f10=0x80; GraphicsLoad_Run(&o); Task_Invoke(t); }
+ { Obj o; void *t=File_Load(data_ov002_022cc1bc,4,0); GraphicsLoad_Init(&o); o.task=t; o.bg=9; o.fc=0x8980; o.f10=0x1a0; GraphicsLoad_Run(&o); Task_Invoke(t); }
+ { Obj o; void *t=File_Load(data_ov002_022cc1d4,4,0); GraphicsLoad_Init(&o); o.task=t; o.bg=9; o.fc=-1; o.f10=0x1c0; GraphicsLoad_Run(&o); Task_Invoke(t); }
  func_ov002_0229e3d8(); func_ov002_0229d710();
  i=0; items=(Item *)(p+0x280); rows=p+0x3e0;
  for(;i<2;i++) { Item *it; j=0; it=items; for(;j<4;j++) { func_ov002_0229e490(it,i,j+12); it++; } func_ov002_0229e018((int *)rows,i); items+=4; rows+=0xcc; }

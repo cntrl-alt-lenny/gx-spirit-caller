@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_ov002_02259f74(int b0);
+extern int Ov002_CanStillEnterBattlePhase(int b0);
 extern int func_ov002_022576d8(void *self);
 extern int func_ov002_0228d0ac(int b0, int val, int c);
 extern unsigned short data_ov002_022cf1a2[];
@@ -13,7 +13,7 @@ struct Ov002PackedSelf3 {
 
 int func_ov002_02296690(struct Ov002PackedSelf3 *self) {
     int result;
-    if (func_ov002_02259f74(self->b0) == 0) {
+    if (Ov002_CanStillEnterBattlePhase(self->b0) == 0) {
         return 0;
     }
     if (*(unsigned short *)((char *)data_ov002_022cf1a2 + (self->b0 & 1) * 0x868 + self->fivebit * 20) != 0) {

@@ -1,0 +1,68 @@
+typedef struct {
+    unsigned int id : 9;
+    unsigned int side : 1;
+    unsigned int pad10 : 5;
+    unsigned int flag15 : 1;
+    unsigned int flag16 : 1;
+    unsigned int pad17 : 2;
+    unsigned int kind : 4;
+    unsigned int pad23 : 9;
+} Card;
+typedef struct {
+    unsigned short pad0;
+    unsigned short side : 1;
+    unsigned short pad3 : 5;
+    unsigned short kind : 6;
+    unsigned short pad12 : 4;
+    char pad4[16];
+    Card card;
+} Self;
+typedef struct {
+    char pad[0x5d4];
+    unsigned int count;
+    char pad2[4];
+    unsigned char kinds[1];
+} State;
+extern State data_ov002_022ce1a8;
+extern Card data_ov002_022ce7a4[];
+extern int Ov002_CanSpecialSummon(int a);
+extern unsigned int Ov002_FindCard(int id);
+extern int Ov002_FindFreeMonsterZone(int arg0);
+extern void *Ov002_GetCardWord(int player, int kind, int extra);
+extern int Card_IsMonster(int x);
+extern int func_ov002_021c3304(int side, int player, int extra);
+extern int Card_IsToon(int unused0);
+extern int Card_IsSpecialSummonOnly(int a);
+extern int Ov002_HasFaceUpToonWorld(int arg);
+int Ov002_CanActivateTimeMachine(Self *self) {
+    int count = 0;
+    unsigned int i;
+    unsigned int result;
+    unsigned char player, kind;
+    unsigned short extra;
+    struct CardEntry { unsigned int id : 13; unsigned int rest : 19; } *card;
+    if (self->kind != 22) return 0;
+    if (Ov002_CanSpecialSummon(self->side) == 0) return 0;
+    for (i = 0; i < data_ov002_022ce1a8.count; i++) {
+        if (data_ov002_022ce1a8.kinds[i] == 22 &&
+            data_ov002_022ce7a4[i].flag16 && data_ov002_022ce7a4[i].flag15 &&
+            data_ov002_022ce7a4[i].kind == 14) count++;
+    }
+    if (count == 1 && self->card.flag16 && self->card.flag15 && self->card.kind == 14) {
+        result = Ov002_FindCard(self->card.id);
+        player = result;
+        kind = (unsigned short)result >> 8;
+        extra = result >> 16;
+        if (Ov002_FindFreeMonsterZone(self->card.side) < 0) return 0;
+        if (kind == 14) {
+            card = Ov002_GetCardWord(player, kind, extra);
+            if (Card_IsMonster(card->id) &&
+                func_ov002_021c3304(self->side, player, extra)) {
+                if (!Card_IsToon(card->id) ||
+                    !Card_IsSpecialSummonOnly(card->id) ||
+                    Ov002_HasFaceUpToonWorld(self->side)) return 1;
+            }
+        }
+    }
+    return 0;
+}

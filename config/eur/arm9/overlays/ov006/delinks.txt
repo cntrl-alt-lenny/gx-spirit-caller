@@ -5,416 +5,45 @@
     .data       start:0x021cbac0 end:0x021cf140 kind:data align:32
     .bss        start:0x021cf140 end:0x0225e1a0 kind:bss align:32
 
-src/overlay006/func_ov006_021b2280.c:
+src/overlay006/ov006_deck_edit.c:
     complete
-    .text start:0x021b2280 end:0x021b22c8
+    .text start:0x021b2280 end:0x021b2e58
+    .data start:0x021cbac0 end:0x021cbb08
 
-src/overlay006/func_ov006_021b22c8.c:
+src/overlay006/ov006_side_exchange.c:
     complete
-    .text start:0x021b22c8 end:0x021b2324
+    .text start:0x021b2e58 end:0x021b343c
+    .data start:0x021cbb08 end:0x021cbb20
 
-src/overlay006/func_ov006_021b2324.c:
+src/overlay006/ov006_trade_list.c:
     complete
-    .text start:0x021b2324 end:0x021b23c8
+    .text start:0x021b343c end:0x021b3a1c
+    .data start:0x021cbb20 end:0x021cbb38
 
-src/overlay006/func_ov006_021b23c8.c:
+src/overlay006/ov006_deck_tune.c:
     complete
-    .text start:0x021b23c8 end:0x021b2400
+    .text start:0x021b3a1c end:0x021b3f88
+    .data start:0x021cbb38 end:0x021cbb50
 
-src/overlay006/func_ov006_021b2400.c:
+src/overlay006/ov006_recipe_view.c:
     complete
-    .text start:0x021b2400 end:0x021b2620
+    .text start:0x021b3f88 end:0x021b49b4
+    .data start:0x021cbb50 end:0x021cbb74
 
-src/overlay006/func_ov006_021b2620.c:
+src/overlay006/ov006_limit_list.c:
     complete
-    .text start:0x021b2620 end:0x021b2668
+    .text start:0x021b49b4 end:0x021b4f20
+    .data start:0x021cbb74 end:0x021cbb8c
 
-src/overlay006/func_ov006_021b2668.c:
+src/overlay006/ov006_card_list.c:
     complete
-    .text start:0x021b2668 end:0x021b2690
+    .text start:0x021b4f20 end:0x021b5614
+    .data start:0x021cbb8c end:0x021cbbb0
 
-src/overlay006/func_ov006_021b2690.c:
+src/overlay006/ov006_clear_save.c:
     complete
-    .text start:0x021b2690 end:0x021b26e0
-
-src/overlay006/func_ov006_021b26e0.c:
-    complete
-    .text start:0x021b26e0 end:0x021b2760
-
-src/overlay006/func_ov006_021b2760.c:
-    complete
-    .text start:0x021b2760 end:0x021b2804
-
-src/overlay006/func_ov006_021b2804.c:
-    complete
-    .text start:0x021b2804 end:0x021b287c
-
-src/overlay006/func_ov006_021b287c.c:
-    complete
-    .text start:0x021b287c end:0x021b28c0
-
-src/overlay006/func_ov006_021b28c0.c:
-    complete
-    .text start:0x021b28c0 end:0x021b2970
-
-src/overlay006/func_ov006_021b2970.c:
-    complete
-    .text start:0x021b2970 end:0x021b29b0
-
-src/overlay006/func_ov006_021b29b0.c:
-    complete
-    .text start:0x021b29b0 end:0x021b2a58
-
-src/overlay006/func_ov006_021b2a58.c:
-    complete
-    .text start:0x021b2a58 end:0x021b2b08
-
-src/overlay006/func_ov006_021b2b08.c:
-    complete
-    .text start:0x021b2b08 end:0x021b2b28
-
-src/overlay006/func_ov006_021b2b28.c:
-    complete
-    .text start:0x021b2b28 end:0x021b2bd4
-
-src/overlay006/func_ov006_021b2bd4.c:
-    complete
-    .text start:0x021b2bd4 end:0x021b2c9c
-
-src/overlay006/func_ov006_021b2c9c.c:
-    complete
-    .text start:0x021b2c9c end:0x021b2cbc
-
-src/overlay006/func_ov006_021b2cbc.c:
-    complete
-    .text start:0x021b2cbc end:0x021b2d5c
-
-
-
-src/overlay006/func_ov006_021b2d5c.c:
-    complete
-    .text start:0x021b2d5c end:0x021b2de0
-
-src/overlay006/func_ov006_021b2de0.c:
-    complete
-    .text start:0x021b2de0 end:0x021b2e58
-
-src/overlay006/func_ov006_021b2e58.c:
-    complete
-    .text start:0x021b2e58 end:0x021b2eac
-
-src/overlay006/func_ov006_021b2eac.c:
-    complete
-    .text start:0x021b2eac end:0x021b2f70
-
-src/overlay006/func_ov006_021b2f70.c:
-    complete
-    .text start:0x021b2f70 end:0x021b2fb0
-
-src/overlay006/func_ov006_021b2fb0.c:
-    complete
-    .text start:0x021b2fb0 end:0x021b31d0
-
-src/overlay006/func_ov006_021b31d0.c:
-    complete
-    .text start:0x021b31d0 end:0x021b3218
-
-src/overlay006/func_ov006_021b3218.c:
-    complete
-    .text start:0x021b3218 end:0x021b3240
-
-src/overlay006/func_ov006_021b3240.c:
-    complete
-    .text start:0x021b3240 end:0x021b3290
-
-src/overlay006/func_ov006_021b3290.c:
-    complete
-    .text start:0x021b3290 end:0x021b3318
-
-src/overlay006/func_ov006_021b3318.c:
-    complete
-    .text start:0x021b3318 end:0x021b33c4
-
-src/overlay006/func_ov006_021b33c4.c:
-    complete
-    .text start:0x021b33c4 end:0x021b343c
-
-src/overlay006/func_ov006_021b343c.c:
-    complete
-    .text start:0x021b343c end:0x021b3498
-
-src/overlay006/func_ov006_021b3498.c:
-    complete
-    .text start:0x021b3498 end:0x021b355c
-
-
-src/overlay006/func_ov006_021b355c.c:
-    complete
-    .text start:0x021b355c end:0x021b359c
-
-src/overlay006/func_ov006_021b359c.c:
-    complete
-    .text start:0x021b359c end:0x021b37bc
-
-src/overlay006/func_ov006_021b37bc.c:
-    complete
-    .text start:0x021b37bc end:0x021b3804
-
-src/overlay006/func_ov006_021b3804.c:
-    complete
-    .text start:0x021b3804 end:0x021b382c
-
-src/overlay006/func_ov006_021b382c.c:
-    complete
-    .text start:0x021b382c end:0x021b387c
-
-src/overlay006/func_ov006_021b387c.c:
-    complete
-    .text start:0x021b387c end:0x021b38fc
-
-src/overlay006/func_ov006_021b38fc.c:
-    complete
-    .text start:0x021b38fc end:0x021b39a4
-
-src/overlay006/func_ov006_021b39a4.c:
-    complete
-    .text start:0x021b39a4 end:0x021b3a1c
-
-src/overlay006/func_ov006_021b3a1c.c:
-    complete
-    .text start:0x021b3a1c end:0x021b3a64
-
-src/overlay006/func_ov006_021b3a64.c:
-    complete
-    .text start:0x021b3a64 end:0x021b3b08
-
-src/overlay006/func_ov006_021b3b08.c:
-    complete
-    .text start:0x021b3b08 end:0x021b3b40
-
-src/overlay006/func_ov006_021b3b40.c:
-    complete
-    .text start:0x021b3b40 end:0x021b3d60
-
-src/overlay006/func_ov006_021b3d60.c:
-    complete
-    .text start:0x021b3d60 end:0x021b3da8
-
-src/overlay006/func_ov006_021b3da8.c:
-    complete
-    .text start:0x021b3da8 end:0x021b3dd0
-
-src/overlay006/func_ov006_021b3dd0.c:
-    complete
-    .text start:0x021b3dd0 end:0x021b3e20
-
-src/overlay006/func_ov006_021b3e20.c:
-    complete
-    .text start:0x021b3e20 end:0x021b3ea0
-
-src/overlay006/func_ov006_021b3ea0.c:
-    complete
-    .text start:0x021b3ea0 end:0x021b3f10
-
-src/overlay006/func_ov006_021b3f10.c:
-    complete
-    .text start:0x021b3f10 end:0x021b3f88
-
-src/overlay006/func_ov006_021b3f88.c:
-    complete
-    .text start:0x021b3f88 end:0x021b3fd8
-
-src/overlay006/func_ov006_021b3fd8.c:
-    complete
-    .text start:0x021b3fd8 end:0x021b4048
-
-src/overlay006/func_ov006_021b4048.c:
-    complete
-    .text start:0x021b4048 end:0x021b40ac
-
-src/overlay006/func_ov006_021b40ac.c:
-    complete
-    .text start:0x021b40ac end:0x021b43a0
-
-src/overlay006/func_ov006_021b43a0.c:
-    complete
-    .text start:0x021b43a0 end:0x021b43d8
-
-src/overlay006/func_ov006_021b43d8.c:
-    complete
-    .text start:0x021b43d8 end:0x021b45f8
-
-src/overlay006/func_ov006_021b45f8.c:
-    complete
-    .text start:0x021b45f8 end:0x021b4640
-
-src/overlay006/func_ov006_021b4640.c:
-    complete
-    .text start:0x021b4640 end:0x021b4668
-
-src/overlay006/func_ov006_021b4668.c:
-    complete
-    .text start:0x021b4668 end:0x021b46b8
-
-src/overlay006/func_ov006_021b46b8.c:
-    complete
-    .text start:0x021b46b8 end:0x021b46fc
-
-src/overlay006/func_ov006_021b46fc.c:
-    complete
-    .text start:0x021b46fc end:0x021b47d8
-
-src/overlay006/func_ov006_021b47d8.c:
-    complete
-    .text start:0x021b47d8 end:0x021b4818
-
-src/overlay006/func_ov006_021b4818.c:
-    complete
-    .text start:0x021b4818 end:0x021b48b8
-
-src/overlay006/func_ov006_021b48b8.c:
-    complete
-    .text start:0x021b48b8 end:0x021b493c
-
-src/overlay006/func_ov006_021b493c.c:
-    complete
-    .text start:0x021b493c end:0x021b49b4
-
-src/overlay006/func_ov006_021b49b4.c:
-    complete
-    .text start:0x021b49b4 end:0x021b49fc
-
-src/overlay006/func_ov006_021b49fc.c:
-    complete
-    .text start:0x021b49fc end:0x021b4aa0
-
-src/overlay006/func_ov006_021b4aa0.c:
-    complete
-    .text start:0x021b4aa0 end:0x021b4ad8
-
-src/overlay006/Ov006_FullInit.c:
-    complete
-    .text start:0x021b4ad8 end:0x021b4cf8
-
-src/overlay006/func_ov006_021b4cf8.c:
-    complete
-    .text start:0x021b4cf8 end:0x021b4d40
-
-src/overlay006/func_ov006_021b4d40.c:
-    complete
-    .text start:0x021b4d40 end:0x021b4d68
-
-src/overlay006/func_ov006_021b4d68.c:
-    complete
-    .text start:0x021b4d68 end:0x021b4db8
-
-src/overlay006/func_ov006_021b4db8.c:
-    complete
-    .text start:0x021b4db8 end:0x021b4e38
-
-src/overlay006/func_ov006_021b4e38.c:
-    complete
-    .text start:0x021b4e38 end:0x021b4ea8
-
-src/overlay006/func_ov006_021b4ea8.c:
-    complete
-    .text start:0x021b4ea8 end:0x021b4f20
-
-src/overlay006/func_ov006_021b4f20.c:
-    complete
-    .text start:0x021b4f20 end:0x021b4f68
-
-src/overlay006/func_ov006_021b4f68.c:
-    complete
-    .text start:0x021b4f68 end:0x021b5074
-
-src/overlay006/func_ov006_021b5074.c:
-    complete
-    .text start:0x021b5074 end:0x021b50b0
-
-src/overlay006/func_ov006_021b50b0.c:
-    complete
-    .text start:0x021b50b0 end:0x021b52d0
-
-src/overlay006/func_ov006_021b52d0.c:
-    complete
-    .text start:0x021b52d0 end:0x021b5318
-
-src/overlay006/func_ov006_021b5318.c:
-    complete
-    .text start:0x021b5318 end:0x021b5340
-
-src/overlay006/func_ov006_021b5340.c:
-    complete
-    .text start:0x021b5340 end:0x021b5390
-
-src/overlay006/func_ov006_021b5390.c:
-    complete
-    .text start:0x021b5390 end:0x021b53d4
-
-src/overlay006/func_ov006_021b53d4.c:
-    complete
-    .text start:0x021b53d4 end:0x021b543c
-
-src/overlay006/func_ov006_021b543c.c:
-    complete
-    .text start:0x021b543c end:0x021b5490
-
-src/overlay006/func_ov006_021b5490.c:
-    complete
-    .text start:0x021b5490 end:0x021b5524
-
-src/overlay006/func_ov006_021b5524.c:
-    complete
-    .text start:0x021b5524 end:0x021b559c
-
-src/overlay006/func_ov006_021b559c.c:
-    complete
-    .text start:0x021b559c end:0x021b5614
-
-src/overlay006/func_ov006_021b5614.c:
-    complete
-    .text start:0x021b5614 end:0x021b565c
-
-src/overlay006/func_ov006_021b565c.c:
-    complete
-    .text start:0x021b565c end:0x021b56d8
-
-src/overlay006/func_ov006_021b56d8.c:
-    complete
-    .text start:0x021b56d8 end:0x021b5704
-
-src/overlay006/func_ov006_021b5704.c:
-    complete
-    .text start:0x021b5704 end:0x021b5924
-
-src/overlay006/func_ov006_021b5924.c:
-    complete
-    .text start:0x021b5924 end:0x021b596c
-
-src/overlay006/func_ov006_021b596c.c:
-    complete
-    .text start:0x021b596c end:0x021b5994
-
-src/overlay006/func_ov006_021b5994.c:
-    complete
-    .text start:0x021b5994 end:0x021b59e4
-
-src/overlay006/func_ov006_021b59e4.c:
-    complete
-    .text start:0x021b59e4 end:0x021b5a2c
-
-src/overlay006/func_ov006_021b5a2c.c:
-    complete
-    .text start:0x021b5a2c end:0x021b5a54
-
-src/overlay006/func_ov006_021b5a54.c:
-    complete
-    .text start:0x021b5a54 end:0x021b5b70
-
-src/overlay006/func_ov006_021b5b70.c:
-    complete
-    .text start:0x021b5b70 end:0x021b5c24
+    .text start:0x021b5614 end:0x021b5c24
+    .data start:0x021cbbb0 end:0x021cbbc8
 
 src/overlay006/ov006_stubs_b5c24.c:
     complete
@@ -431,19 +60,19 @@ src/overlay006/ov006_stubs_b5c24.c:
 
 
 
-src/overlay006/func_ov006_021b5c2c.c:
+src/overlay006/Ov006_InitStoreForDeckEdit.c:
     complete
     .text start:0x021b5c2c end:0x021b5db4
 
-src/overlay006/func_ov006_021b5db4.c:
+src/overlay006/Ov006_FinishStoreForDeckEdit.c:
     complete
     .text start:0x021b5db4 end:0x021b5dec
 
-src/overlay006/func_ov006_021b5dec.c:
+src/overlay006/Ov006_InitStoreForRecipes.c:
     complete
     .text start:0x021b5dec end:0x021b5f50
 
-src/overlay006/ov006_021b5f50.c:
+src/overlay006/Ov006_FinishStoreForRecipes.c:
     complete
     .text start:0x021b5f50 end:0x021b5f60
 
@@ -458,51 +87,51 @@ src/overlay006/ov006_021b5f50.c:
 
 
 
-src/overlay006/func_ov006_021b5f60.c:
+src/overlay006/Ov006_KeepDeck.c:
     complete
     .text start:0x021b5f60 end:0x021b5fe4
 
-src/overlay006/func_ov006_021b5fe4.c:
+src/overlay006/Ov006_RestoreDeck.c:
     complete
     .text start:0x021b5fe4 end:0x021b60a4
 
-src/overlay006/func_ov006_021b60a4.c:
+src/overlay006/Ov006_ShowRecipe.c:
     complete
     .text start:0x021b60a4 end:0x021b6250
 
-src/overlay006/func_ov006_021b6250.c:
+src/overlay006/Ov006_ShowPackCards.c:
     complete
     .text start:0x021b6250 end:0x021b6364
 
-src/overlay006/func_ov006_021b6364.c:
+src/overlay006/Ov006_InitStoreForSideExchange.c:
     complete
     .text start:0x021b6364 end:0x021b64d0
 
-src/overlay006/func_ov006_021b64d0.c:
+src/overlay006/Ov006_FinishStoreForSideExchange.c:
     complete
     .text start:0x021b64d0 end:0x021b6508
 
-src/overlay006/func_ov006_021b6508.c:
+src/overlay006/Ov006_InitStoreForTradeList.c:
     complete
     .text start:0x021b6508 end:0x021b6694
 
-src/overlay006/func_ov006_021b6694.c:
+src/overlay006/Ov006_FinishStoreForTradeList.c:
     complete
     .text start:0x021b6694 end:0x021b66c4
 
-src/overlay006/func_ov006_021b66c4.c:
+src/overlay006/Ov006_InitStoreForDeckTune.c:
     complete
     .text start:0x021b66c4 end:0x021b6870
 
-src/overlay006/func_ov006_021b6870.c:
+src/overlay006/Ov006_FinishStoreForDeckTune.c:
     complete
     .text start:0x021b6870 end:0x021b6898
 
-src/overlay006/func_ov006_021b6898.c:
+src/overlay006/Ov006_InitStoreForLimitList.c:
     complete
     .text start:0x021b6898 end:0x021b6ac8
 
-src/overlay006/ov006_021b6ac8.c:
+src/overlay006/Ov006_FinishStoreForLimitList.c:
     complete
     .text start:0x021b6ac8 end:0x021b6ad8
 
@@ -517,91 +146,91 @@ src/overlay006/ov006_021b6ac8.c:
 
 
 
-src/overlay006/func_ov006_021b6ad8.c:
+src/overlay006/Ov006_HasRecipe.c:
     complete
     .text start:0x021b6ad8 end:0x021b6bac
 
-src/overlay006/func_ov006_021b6bac.c:
+src/overlay006/Ov006_GetRecipeCount.c:
     complete
     .text start:0x021b6bac end:0x021b6be0
 
-src/overlay006/func_ov006_021b6be0.c:
+src/overlay006/Ov006_GetRecipe.c:
     complete
     .text start:0x021b6be0 end:0x021b6c30
 
-src/overlay006/func_ov006_021b6c30.c:
+src/overlay006/Ov006_GetRecipePercent.c:
     complete
     .text start:0x021b6c30 end:0x021b6ca0
 
-src/overlay006/func_ov006_021b6ca0.c:
+src/overlay006/Ov006_GetRecipeNumber.c:
     complete
     .text start:0x021b6ca0 end:0x021b6d00
 
-src/overlay006/func_ov006_021b6d00.c:
+src/overlay006/Ov006_GetShownCount.c:
     complete
     .text start:0x021b6d00 end:0x021b6d1c
 
-src/overlay006/func_ov006_021b6d1c.c:
+src/overlay006/Ov006_GetShownCard.c:
     complete
     .text start:0x021b6d1c end:0x021b6dac
 
-src/overlay006/func_ov006_021b6dac.c:
+src/overlay006/Ov006_GetShownAmount.c:
     complete
     .text start:0x021b6dac end:0x021b6e3c
 
-src/overlay006/func_ov006_021b6e3c.c:
+src/overlay006/Ov006_FindShownCard.c:
     complete
     .text start:0x021b6e3c end:0x021b6f18
 
-src/overlay006/func_ov006_021b6f18.c:
+src/overlay006/Ov006_GetSectionStart.c:
     complete
     .text start:0x021b6f18 end:0x021b6f50
 
-src/overlay006/func_ov006_021b6f50.c:
+src/overlay006/Ov006_GetCardAmount.c:
     complete
     .text start:0x021b6f50 end:0x021b7010
 
-src/overlay006/func_ov006_021b7010.legacy_sp3.c:
+src/overlay006/Ov006_CountSameCards.c:
     complete
     .text start:0x021b7010 end:0x021b70fc
 
-src/overlay006/func_ov006_021b70fc.c:
+src/overlay006/Ov006_FindCardOverLimit.c:
     complete
     .text start:0x021b70fc end:0x021b7240
 
-src/overlay006/func_ov006_021b7240.c:
+src/overlay006/Ov006_MoveCards.c:
     complete
     .text start:0x021b7240 end:0x021b75f0
 
-src/overlay006/func_ov006_021b75f0.c:
+src/overlay006/Ov006_MoveAndShowCards.c:
     complete
     .text start:0x021b75f0 end:0x021b79ac
 
-src/overlay006/func_ov006_021b79ac.c:
+src/overlay006/Ov006_DeleteRecipe.c:
     complete
     .text start:0x021b79ac end:0x021b7a20
 
-src/overlay006/func_ov006_021b7a20.c:
+src/overlay006/Ov006_SaveRecipe.c:
     complete
     .text start:0x021b7a20 end:0x021b7aa0
 
-src/overlay006/func_ov006_021b7aa0.c:
+src/overlay006/Ov006_LoadRecipeIntoDeck.c:
     complete
     .text start:0x021b7aa0 end:0x021b7b48
 
-src/overlay006/func_ov006_021b7b48.c:
+src/overlay006/Ov006_EmptyDeck.c:
     complete
     .text start:0x021b7b48 end:0x021b7b78
 
-src/overlay006/func_ov006_021b7b78.c:
+src/overlay006/Ov006_RebuildLists.c:
     complete
     .text start:0x021b7b78 end:0x021b7bb0
 
-src/overlay006/func_ov006_021b7bb0.c:
+src/overlay006/Ov006_RebuildList.c:
     complete
     .text start:0x021b7bb0 end:0x021b7c94
 
-src/overlay006/ov006_021b7c94.c:
+src/overlay006/Ov006_SetSortOrder.c:
     complete
     .text start:0x021b7c94 end:0x021b7cac
 
@@ -616,7 +245,7 @@ src/overlay006/ov006_021b7c94.c:
 
 
 
-src/overlay006/ov006_021b7cac.c:
+src/overlay006/Ov006_GetSortOrder.c:
     complete
     .text start:0x021b7cac end:0x021b7cc0
 
@@ -631,7 +260,7 @@ src/overlay006/ov006_021b7cac.c:
 
 
 
-src/overlay006/ov006_021b7cc0.c:
+src/overlay006/Ov006_SetFilter.c:
     complete
     .text start:0x021b7cc0 end:0x021b7ce0
 
@@ -646,7 +275,7 @@ src/overlay006/ov006_021b7cc0.c:
 
 
 
-src/overlay006/ov006_021b7ce0.c:
+src/overlay006/Ov006_GetFilter.c:
     complete
     .text start:0x021b7ce0 end:0x021b7cfc
 
@@ -661,79 +290,79 @@ src/overlay006/ov006_021b7ce0.c:
 
 
 
-src/overlay006/func_ov006_021b7cfc.c:
+src/overlay006/Ov006_FillTrunk.c:
     complete
     .text start:0x021b7cfc end:0x021b7db0
 
-src/overlay006/func_ov006_021b7db0.c:
+src/overlay006/Ov006_FillTrunkFromPack.c:
     complete
     .text start:0x021b7db0 end:0x021b7e80
 
-src/overlay006/func_ov006_021b7e80.c:
+src/overlay006/Ov006_TakeDeckFromTrunk.c:
     complete
     .text start:0x021b7e80 end:0x021b7f6c
 
-src/overlay006/func_ov006_021b7f6c.c:
+src/overlay006/Ov006_AddDeckToTrunk.c:
     complete
     .text start:0x021b7f6c end:0x021b805c
 
-src/overlay006/func_ov006_021b805c.c:
+src/overlay006/Ov006_PackDeck.c:
     complete
     .text start:0x021b805c end:0x021b81dc
 
-src/overlay006/func_ov006_021b81dc.c:
+src/overlay006/Ov006_FilterList.c:
     complete
     .text start:0x021b81dc end:0x021b831c
 
-src/overlay006/func_ov006_021b831c.c:
+src/overlay006/Ov006_CopyList.c:
     complete
     .text start:0x021b831c end:0x021b843c
 
-src/overlay006/func_ov006_021b843c.c:
+src/overlay006/Ov006_ClearList.c:
     complete
     .text start:0x021b843c end:0x021b8544
 
-src/overlay006/func_ov006_021b8544.c:
+src/overlay006/Ov006_IndexSections.c:
     complete
     .text start:0x021b8544 end:0x021b8a88
 
-src/overlay006/func_ov006_021b8a88.c:
+src/overlay006/Ov006_LoadRecipes.c:
     complete
     .text start:0x021b8a88 end:0x021b8bf4
 
-src/overlay006/func_ov006_021b8bf4.c:
+src/overlay006/Ov006_LoadCardLimits.c:
     complete
     .text start:0x021b8bf4 end:0x021b8c50
 
-src/overlay006/func_ov006_021b8c50.c:
+src/overlay006/Ov006_LoadReadings.c:
     complete
     .text start:0x021b8c50 end:0x021b8cb8
 
-src/overlay006/func_ov006_021b8cb8.c:
+src/overlay006/Ov006_FreeReadings.c:
     complete
     .text start:0x021b8cb8 end:0x021b8d08
 
-src/overlay006/func_ov006_021b8d08.c:
+src/overlay006/Ov006_GetReading.c:
     complete
     .text start:0x021b8d08 end:0x021b8d30
 
-src/overlay006/func_ov006_021b8d30.c:
+src/overlay006/Ov006_LoadGenres.c:
     complete
     .text start:0x021b8d30 end:0x021b8d6c
 
-src/overlay006/func_ov006_021b8d6c.c:
+src/overlay006/Ov006_FreeGenres.c:
     complete
     .text start:0x021b8d6c end:0x021b8d9c
 
-src/overlay006/func_ov006_021b8d9c.c:
+src/overlay006/Ov006_HasGenre.c:
     complete
     .text start:0x021b8d9c end:0x021b8de0
 
-src/overlay006/func_ov006_021b8de0.c:
+src/overlay006/Ov006_AllocRelatedCards.c:
     complete
     .text start:0x021b8de0 end:0x021b8e1c
 
-src/overlay006/ov006_021b8e1c.c:
+src/overlay006/Ov006_FreeRelatedCards.c:
     complete
     .text start:0x021b8e1c end:0x021b8e4c
 
@@ -742,25 +371,25 @@ src/overlay006/ov006_021b8e1c.c:
 
 
 
-src/overlay006/func_ov006_021b8e4c.c:
+src/overlay006/Ov006_FindRelatedCards.c:
     complete
     .text start:0x021b8e4c end:0x021b8f7c
 
-src/overlay006/func_ov006_021b8f7c.c:
+src/overlay006/Ov006_GetRelatedCount.c:
     complete
     .text start:0x021b8f7c end:0x021b8f88
 
 
 
-src/overlay006/func_ov006_021b8f88.c:
+src/overlay006/Ov006_GetRelatedCard.c:
     complete
     .text start:0x021b8f88 end:0x021b8fa8
 
-src/overlay006/func_ov006_021b8fa8.c:
+src/overlay006/Ov006_ChooseSortKeys.c:
     complete
     .text start:0x021b8fa8 end:0x021b9000
 
-src/overlay006/ov006_021b9000.c:
+src/overlay006/Ov006_CompareEntries.c:
     complete
     .text start:0x021b9000 end:0x021b9010
 
@@ -775,19 +404,19 @@ src/overlay006/ov006_021b9000.c:
 
 
 
-src/overlay006/func_ov006_021b9010.c:
+src/overlay006/Ov006_CompareCards.c:
     complete
     .text start:0x021b9010 end:0x021b940c
 
-src/overlay006/func_ov006_021b940c.c:
+src/overlay006/Ov006_CompareCardsKnownFirst.c:
     complete
     .text start:0x021b940c end:0x021b9a00
 
-src/overlay006/func_ov006_021b9a00.c:
+src/overlay006/Ov006_PassesFilters.c:
     complete
     .text start:0x021b9a00 end:0x021b9c88
 
-src/overlay006/ov006_021b9c88.c:
+src/overlay006/Ov006_CompareCardIds.c:
     complete
     .text start:0x021b9c88 end:0x021b9c98
 
@@ -802,27 +431,27 @@ src/overlay006/ov006_021b9c88.c:
 
 
 
-src/overlay006/func_ov006_021b9c98.c:
+src/overlay006/Ov006_GetLetterSection.c:
     complete
     .text start:0x021b9c98 end:0x021b9d1c
 
-src/overlay006/func_ov006_021b9d1c.c:
+src/overlay006/Ov006_CompareLetters.c:
     complete
     .text start:0x021b9d1c end:0x021b9d58
 
-src/overlay006/func_ov006_021b9d58.c:
+src/overlay006/Ov006_GetPointsSection.c:
     complete
     .text start:0x021b9d58 end:0x021b9d98
 
-src/overlay006/func_ov006_021b9d98.c:
+src/overlay006/Ov006_ComparePointsToRange.c:
     complete
     .text start:0x021b9d98 end:0x021b9dec
 
-src/overlay006/func_ov006_021b9dec.c:
+src/overlay006/Ov006_PrintNumber.c:
     complete
     .text start:0x021b9dec end:0x021b9e08
 
-src/overlay006/func_ov006_021b9e08.c:
+src/overlay006/Ov006_PrintWideNumber.c:
     complete
     .text start:0x021b9e08 end:0x021b9ef0
 
@@ -841,20 +470,20 @@ src/overlay006/ov006_stubs_b9ef0.c:
 
 
 
-src/overlay006/func_ov006_021b9ef8.c:
+src/overlay006/Ov006_InitListPage.c:
     complete
     .text start:0x021b9ef8 end:0x021ba090
 
 
-src/overlay006/func_ov006_021ba090.c:
+src/overlay006/Ov006_FinishListPage.c:
     complete
     .text start:0x021ba090 end:0x021ba0f0
 
-src/overlay006/func_ov006_021ba0f0.c:
+src/overlay006/Ov006_UpdateListPage.c:
     complete
     .text start:0x021ba0f0 end:0x021ba1f0
 
-src/overlay006/ov006_021ba1f0.c:
+src/overlay006/Ov006_DrawListPage.c:
     complete
     .text start:0x021ba1f0 end:0x021ba1f8
 
@@ -869,83 +498,83 @@ src/overlay006/ov006_021ba1f0.c:
 
 
 
-src/overlay006/func_ov006_021ba1f8.c:
+src/overlay006/Ov006_OpenListPage.c:
     complete
     .text start:0x021ba1f8 end:0x021ba364
 
-src/overlay006/func_ov006_021ba364.c:
+src/overlay006/Ov006_UpdateListInput.c:
     complete
     .text start:0x021ba364 end:0x021bb954
 
-src/overlay006/func_ov006_021bb954.c:
+src/overlay006/Ov006_PressListButton.c:
     complete
     .text start:0x021bb954 end:0x021bbdc0
 
-src/overlay006/func_ov006_021bbdc0.c:
+src/overlay006/Ov006_UpdateListBackground.c:
     complete
     .text start:0x021bbdc0 end:0x021bbe7c
 
-src/overlay006/func_ov006_021bbe7c.c:
+src/overlay006/Ov006_UpdateListCursors.c:
     complete
     .text start:0x021bbe7c end:0x021bc0cc
 
-src/overlay006/func_ov006_021bc0cc.c:
+src/overlay006/Ov006_UpdateListCards.c:
     complete
     .text start:0x021bc0cc end:0x021bc45c
 
-src/overlay006/func_ov006_021bc45c.c:
+src/overlay006/Ov006_UpdateListButtons.c:
     complete
     .text start:0x021bc45c end:0x021bcb94
 
-src/overlay006/func_ov006_021bcb94.c:
+src/overlay006/Ov006_UpdateTimeAndDifference.c:
     complete
     .text start:0x021bcb94 end:0x021bcedc
 
-src/overlay006/func_ov006_021bcedc.c:
+src/overlay006/Ov006_UpdateListIcons.c:
     complete
     .text start:0x021bcedc end:0x021bd6bc
 
-src/overlay006/func_ov006_021bd6bc.c:
+src/overlay006/Ov006_GetSelectedIndex.c:
     complete
     .text start:0x021bd6bc end:0x021bd700
 
-src/overlay006/func_ov006_021bd700.c:
+src/overlay006/Ov006_SelectIndex.c:
     complete
     .text start:0x021bd700 end:0x021bd7cc
 
-src/overlay006/func_ov006_021bd7cc.c:
+src/overlay006/Ov006_BringRowIntoView.c:
     complete
     .text start:0x021bd7cc end:0x021bd864
 
-src/overlay006/func_ov006_021bd864.c:
+src/overlay006/Ov006_LimitMenuPosition.c:
     complete
     .text start:0x021bd864 end:0x021bd8ac
 
-src/overlay006/func_ov006_021bd8ac.c:
+src/overlay006/Ov006_OpenListMenu.c:
     complete
     .text start:0x021bd8ac end:0x021bdcdc
 
-src/overlay006/func_ov006_021bdcdc.c:
+src/overlay006/Ov006_ToggleListView.c:
     complete
     .text start:0x021bdcdc end:0x021bddd4
 
-src/overlay006/func_ov006_021bddd4.c:
+src/overlay006/Ov006_RunListRequest.c:
     complete
     .text start:0x021bddd4 end:0x021be0b0
 
-src/overlay006/func_ov006_021be0b0.c:
+src/overlay006/Ov006_MoveSelectedCard.c:
     complete
     .text start:0x021be0b0 end:0x021be4d0
 
-src/overlay006/func_ov006_021be4d0.c:
+src/overlay006/Ov006_AskToFinishDeck.c:
     complete
     .text start:0x021be4d0 end:0x021be558
 
-src/overlay006/func_ov006_021be558.c:
+src/overlay006/Ov006_AskToFinishSideExchange.c:
     complete
     .text start:0x021be558 end:0x021be598
 
-src/overlay006/ov006_021be598.c:
+src/overlay006/Ov006_AskToFinishTradeList.c:
     complete
     .text start:0x021be598 end:0x021be5b8
 
@@ -960,88 +589,88 @@ src/overlay006/ov006_021be598.c:
 
 
 
-src/overlay006/func_ov006_021be5b8.c:
+src/overlay006/Ov006_UpdateListView.c:
     complete
     .text start:0x021be5b8 end:0x021be6f4
 
-src/overlay006/func_ov006_021be6f4.c:
+src/overlay006/Ov006_SetUpListScrollBar.c:
     complete
     .text start:0x021be6f4 end:0x021be878
 
 
-src/overlay006/func_ov006_021be878.c:
+src/overlay006/Ov006_UpdateHasFilter.c:
     complete
     .text start:0x021be878 end:0x021be8c4
 
-src/overlay006/func_ov006_021be8c4.c:
+src/overlay006/Ov006_GetSecondsLeft.c:
     complete
     .text start:0x021be8c4 end:0x021be8ec
 
-src/overlay006/func_ov006_021be8ec.c:
+src/overlay006/Ov006_GetFramesLeft.c:
     complete
     .text start:0x021be8ec end:0x021be948
 
-src/overlay006/func_ov006_021be948.c:
+src/overlay006/Ov006_FindTouchedInList.c:
     complete
     .text start:0x021be948 end:0x021bee68
     .data start:0x021cc034 end:0x021cc03c
 
-src/overlay006/func_ov006_021bee68.c:
+src/overlay006/Ov006_ShowListText.c:
     complete
     .text start:0x021bee68 end:0x021beec4
 
-src/overlay006/func_ov006_021beec4.c:
+src/overlay006/Ov006_InitListText.c:
     complete
     .text start:0x021beec4 end:0x021bef6c
 
-src/overlay006/func_ov006_021bef6c.c:
+src/overlay006/Ov006_DrawListDeckName.c:
     complete
     .text start:0x021bef6c end:0x021bf01c
 
-src/overlay006/func_ov006_021bf01c.c:
+src/overlay006/Ov006_DrawSideDifference.c:
     complete
     .text start:0x021bf01c end:0x021bf2a4
 
-src/overlay006/func_ov006_021bf2a4.c:
+src/overlay006/Ov006_DrawTradeCount.c:
     complete
     .text start:0x021bf2a4 end:0x021bf454
 
-src/overlay006/func_ov006_021bf454.c:
+src/overlay006/Ov006_DrawLimitName.c:
     complete
     .text start:0x021bf454 end:0x021bf4fc
 
-src/overlay006/func_ov006_021bf4fc.c:
+src/overlay006/Ov006_DrawListPackName.c:
     complete
     .text start:0x021bf4fc end:0x021bf5e4
 
-src/overlay006/func_ov006_021bf5e4.c:
+src/overlay006/Ov006_DrawCardPack.c:
     complete
     .text start:0x021bf5e4 end:0x021bf844
 
-src/overlay006/func_ov006_021bf844.c:
+src/overlay006/Ov006_DrawListRows.c:
     complete
     .text start:0x021bf844 end:0x021c0c14
-src/overlay006/func_ov006_021c0c14.c:
+src/overlay006/Ov006_DrawKindCounts.c:
     complete
     .text start:0x021c0c14 end:0x021c0dc8
 
-src/overlay006/func_ov006_021c0dc8.c:
+src/overlay006/Ov006_DrawListCounts.c:
     complete
     .text start:0x021c0dc8 end:0x021c11c8
 
-src/overlay006/func_ov006_021c11c8.c:
+src/overlay006/Ov006_LoadListIcons.c:
     complete
     .text start:0x021c11c8 end:0x021c12fc
 
-src/overlay006/func_ov006_021c12fc.c:
+src/overlay006/Ov006_LoadAttributeIcon.c:
     complete
     .text start:0x021c12fc end:0x021c13c4
 
-src/overlay006/func_ov006_021c13c4.c:
+src/overlay006/Ov006_LoadTypeIcon.c:
     complete
     .text start:0x021c13c4 end:0x021c148c
 
-src/overlay006/func_ov006_021c148c.c:
+src/overlay006/Ov006_LoadSpellTrapIcon.c:
     complete
     .text start:0x021c148c end:0x021c1554
 
@@ -1060,11 +689,11 @@ src/overlay006/ov006_stubs_c1554.c:
 
 
 
-src/overlay006/func_ov006_021c155c.c:
+src/overlay006/Ov006_InitModelView.c:
     complete
     .text start:0x021c155c end:0x021c159c
 
-src/overlay006/ov006_021c159c.c:
+src/overlay006/Ov006_FinishModelView.c:
     complete
     .text start:0x021c159c end:0x021c15a4
 
@@ -1079,11 +708,11 @@ src/overlay006/ov006_021c159c.c:
 
 
 
-src/overlay006/func_ov006_021c15a4.c:
+src/overlay006/Ov006_UpdateModelView.c:
     complete
     .text start:0x021c15a4 end:0x021c1650
 
-src/overlay006/ov006_021c1650.c:
+src/overlay006/Ov006_DrawModelView.c:
     complete
     .text start:0x021c1650 end:0x021c1658
 
@@ -1098,7 +727,7 @@ src/overlay006/ov006_021c1650.c:
 
 
 
-src/overlay006/ov006_021c1658.c:
+src/overlay006/Ov006_SetModelCard.c:
     complete
     .text start:0x021c1658 end:0x021c1664
 
@@ -1113,7 +742,7 @@ src/overlay006/ov006_021c1658.c:
 
 
 
-src/overlay006/ov006_021c1664.c:
+src/overlay006/Ov006_SetModelSecondView.c:
     complete
     .text start:0x021c1664 end:0x021c1678
 
@@ -1128,7 +757,7 @@ src/overlay006/ov006_021c1664.c:
 
 
 
-src/overlay006/ov006_021c1678.c:
+src/overlay006/Ov006_IsModelSecondView.c:
     complete
     .text start:0x021c1678 end:0x021c1680
 
@@ -1143,11 +772,11 @@ src/overlay006/ov006_021c1678.c:
 
 
 
-src/overlay006/func_ov006_021c1680.c:
+src/overlay006/Ov006_OpenModelView.c:
     complete
     .text start:0x021c1680 end:0x021c16c8
 
-src/overlay006/ov006_021c16c8.c:
+src/overlay006/Ov006_UpdateModelScript.c:
     complete
     .text start:0x021c16c8 end:0x021c16d8
 
@@ -1162,19 +791,19 @@ src/overlay006/ov006_021c16c8.c:
 
 
 
-src/overlay006/func_ov006_021c16d8.c:
+src/overlay006/Ov006_LoadModelBackground.c:
     complete
     .text start:0x021c16d8 end:0x021c1770
 
-src/overlay006/func_ov006_021c1770.c:
+src/overlay006/Ov006_ShowModelBackground.c:
     complete
     .text start:0x021c1770 end:0x021c17c8
 
-src/overlay006/func_ov006_021c17c8.c:
+src/overlay006/Ov006_UpdateModel.c:
     complete
     .text start:0x021c17c8 end:0x021c1958
 
-src/overlay006/func_ov006_021c1958.c:
+src/overlay006/Ov006_FindCardModel.c:
     complete
     .text start:0x021c1958 end:0x021c19a0
 
@@ -1193,7 +822,7 @@ src/overlay006/ov006_stubs_c19a0.c:
 
 
 
-src/overlay006/ov006_021c19a8.c:
+src/overlay006/Ov006_InitRecipePage.c:
     complete
     .text start:0x021c19a8 end:0x021c19e4
 
@@ -1204,7 +833,7 @@ src/overlay006/ov006_021c19a8.c:
 
 
 
-src/overlay006/ov006_021c19e4.c:
+src/overlay006/Ov006_FinishRecipePage.c:
     complete
     .text start:0x021c19e4 end:0x021c19ec
 
@@ -1219,11 +848,11 @@ src/overlay006/ov006_021c19e4.c:
 
 
 
-src/overlay006/func_ov006_021c19ec.c:
+src/overlay006/Ov006_UpdateRecipePage.c:
     complete
     .text start:0x021c19ec end:0x021c1cb8
 
-src/overlay006/ov006_021c1cb8.c:
+src/overlay006/Ov006_DrawRecipePage.c:
     complete
     .text start:0x021c1cb8 end:0x021c1cc0
 
@@ -1238,119 +867,119 @@ src/overlay006/ov006_021c1cb8.c:
 
 
 
-src/overlay006/func_ov006_021c1cc0.c:
+src/overlay006/Ov006_OpenRecipeMenu.c:
     complete
     .text start:0x021c1cc0 end:0x021c1d74
 
-src/overlay006/func_ov006_021c1d74.c:
+src/overlay006/Ov006_UpdateRecipeMenu.c:
     complete
     .text start:0x021c1d74 end:0x021c215c
 
-src/overlay006/func_ov006_021c215c.c:
+src/overlay006/Ov006_PressRecipeMenuButton.c:
     complete
     .text start:0x021c215c end:0x021c2280
 
-src/overlay006/func_ov006_021c2280.c:
+src/overlay006/Ov006_OpenRecipeList.c:
     complete
     .text start:0x021c2280 end:0x021c2510
 
-src/overlay006/func_ov006_021c2510.c:
+src/overlay006/Ov006_UpdateRecipeList.c:
     complete
     .text start:0x021c2510 end:0x021c2f34
 
-src/overlay006/func_ov006_021c2f34.c:
+src/overlay006/Ov006_ChooseRecipe.c:
     complete
     .text start:0x021c2f34 end:0x021c31d0
 
-src/overlay006/func_ov006_021c31d0.c:
+src/overlay006/Ov006_UpdateRecipeBackground.c:
     complete
     .text start:0x021c31d0 end:0x021c32ac
 
-src/overlay006/func_ov006_021c32ac.c:
+src/overlay006/Ov006_UpdateRecipeMenuCursor.c:
     complete
     .text start:0x021c32ac end:0x021c3384
 
-src/overlay006/func_ov006_021c3384.c:
+src/overlay006/Ov006_UpdateRecipeMenuButtons.c:
     complete
     .text start:0x021c3384 end:0x021c34c0
 
-src/overlay006/func_ov006_021c34c0.c:
+src/overlay006/Ov006_UpdateSignalStrength.c:
     complete
     .text start:0x021c34c0 end:0x021c358c
 
-src/overlay006/func_ov006_021c358c.c:
+src/overlay006/Ov006_UpdateRecipeCursor.c:
     complete
     .text start:0x021c358c end:0x021c3714
 
-src/overlay006/func_ov006_021c3714.c:
+src/overlay006/Ov006_UpdateRecipeButtons.c:
     complete
     .text start:0x021c3714 end:0x021c39f8
 
-src/overlay006/func_ov006_021c39f8.c:
+src/overlay006/Ov006_UpdateRecipePercents.c:
     complete
     .text start:0x021c39f8 end:0x021c3c78
 
-src/overlay006/func_ov006_021c3c78.c:
+src/overlay006/Ov006_UpdateRecipeCards.c:
     complete
     .text start:0x021c3c78 end:0x021c4028
 
-src/overlay006/func_ov006_021c4028.c:
+src/overlay006/Ov006_BringRecipeIntoView.c:
     complete
     .text start:0x021c4028 end:0x021c40b0
 
-src/overlay006/func_ov006_021c40b0.c:
+src/overlay006/Ov006_RunRecipeRequest.c:
     complete
     .text start:0x021c40b0 end:0x021c426c
 
-src/overlay006/func_ov006_021c426c.c:
+src/overlay006/Ov006_SetUpRecipeScrollBar.c:
     complete
     .text start:0x021c426c end:0x021c4348
 
-src/overlay006/func_ov006_021c4348.c:
+src/overlay006/Ov006_FindTouchedInRecipeMenu.c:
     complete
     .text start:0x021c4348 end:0x021c43bc
 
-src/overlay006/func_ov006_021c43bc.c:
+src/overlay006/Ov006_FindTouchedInRecipeList.c:
     complete
     .text start:0x021c43bc end:0x021c4518
 
-src/overlay006/func_ov006_021c4518.c:
+src/overlay006/Ov006_ShowRecipeText.c:
     complete
     .text start:0x021c4518 end:0x021c4574
 
-src/overlay006/func_ov006_021c4574.c:
+src/overlay006/Ov006_InitRecipeMenuText.c:
     complete
     .text start:0x021c4574 end:0x021c46c0
 
-src/overlay006/func_ov006_021c46c0.c:
+src/overlay006/Ov006_DrawRecipeMenuTitle.c:
     complete
     .text start:0x021c46c0 end:0x021c4768
 
-src/overlay006/func_ov006_021c4768.c:
+src/overlay006/Ov006_DrawRecipeMenuDeckName.c:
     complete
     .text start:0x021c4768 end:0x021c480c
 
-src/overlay006/func_ov006_021c480c.c:
+src/overlay006/Ov006_DrawRecipeMenuHelp.c:
     complete
     .text start:0x021c480c end:0x021c48e0
 
-src/overlay006/func_ov006_021c48e0.c:
+src/overlay006/Ov006_InitRecipeListText.c:
     complete
     .text start:0x021c48e0 end:0x021c4b20
 
-src/overlay006/func_ov006_021c4b20.c:
+src/overlay006/Ov006_DrawRecipeListTitle.c:
     complete
     .text start:0x021c4b20 end:0x021c4bd4
 
-src/overlay006/func_ov006_021c4bd4.c:
+src/overlay006/Ov006_DrawRecipeNames.c:
     complete
     .text start:0x021c4bd4 end:0x021c4cc4
 
-src/overlay006/func_ov006_021c4cc4.c:
+src/overlay006/Ov006_DrawRecipeSource.c:
     complete
     .text start:0x021c4cc4 end:0x021c4ec4
 
-src/overlay006/func_ov006_021c4ec4.c:
+src/overlay006/Ov006_DrawRecipeTabNames.c:
     complete
     .text start:0x021c4ec4 end:0x021c507c
 
@@ -1369,11 +998,11 @@ src/overlay006/ov006_stubs_c507c.c:
 
 
 
-src/overlay006/func_ov006_021c5084.c:
+src/overlay006/Ov006_InitPackPage.c:
     complete
     .text start:0x021c5084 end:0x021c50c4
 
-src/overlay006/ov006_021c50c4.c:
+src/overlay006/Ov006_FinishPackPage.c:
     complete
     .text start:0x021c50c4 end:0x021c50cc
 
@@ -1388,11 +1017,11 @@ src/overlay006/ov006_021c50c4.c:
 
 
 
-src/overlay006/func_ov006_021c50cc.c:
+src/overlay006/Ov006_UpdatePackPage.c:
     complete
     .text start:0x021c50cc end:0x021c52b0
 
-src/overlay006/ov006_021c52b0.c:
+src/overlay006/Ov006_DrawPackPage.c:
     complete
     .text start:0x021c52b0 end:0x021c52b8
 
@@ -1407,71 +1036,71 @@ src/overlay006/ov006_021c52b0.c:
 
 
 
-src/overlay006/func_ov006_021c52b8.c:
+src/overlay006/Ov006_OpenPackPage.c:
     complete
     .text start:0x021c52b8 end:0x021c53bc
 
-src/overlay006/func_ov006_021c53bc.c:
+src/overlay006/Ov006_UpdatePackInput.c:
     complete
     .text start:0x021c53bc end:0x021c5a5c
 
-src/overlay006/func_ov006_021c5a5c.c:
+src/overlay006/Ov006_ChoosePack.c:
     complete
     .text start:0x021c5a5c end:0x021c5b00
 
-src/overlay006/func_ov006_021c5b00.c:
+src/overlay006/Ov006_CountPackCards.c:
     complete
     .text start:0x021c5b00 end:0x021c5cc0
 
-src/overlay006/func_ov006_021c5cc0.c:
+src/overlay006/Ov006_UpdatePackBackground.c:
     complete
     .text start:0x021c5cc0 end:0x021c5d00
 
-src/overlay006/func_ov006_021c5d00.c:
+src/overlay006/Ov006_LoadPackBackground.c:
     complete
     .text start:0x021c5d00 end:0x021c5d98
 
-src/overlay006/func_ov006_021c5d98.c:
+src/overlay006/Ov006_ShowPackBackground.c:
     complete
     .text start:0x021c5d98 end:0x021c5df0
 
-src/overlay006/func_ov006_021c5df0.c:
+src/overlay006/Ov006_UpdatePackCursor.c:
     complete
     .text start:0x021c5df0 end:0x021c5f44
 
-src/overlay006/func_ov006_021c5f44.c:
+src/overlay006/Ov006_UpdatePackButtons.c:
     complete
     .text start:0x021c5f44 end:0x021c6104
 
-src/overlay006/func_ov006_021c6104.c:
+src/overlay006/Ov006_UpdatePackPercents.c:
     complete
     .text start:0x021c6104 end:0x021c63cc
 
-src/overlay006/func_ov006_021c63cc.c:
+src/overlay006/Ov006_BringPackIntoView.c:
     complete
     .text start:0x021c63cc end:0x021c6454
 
-src/overlay006/func_ov006_021c6454.c:
+src/overlay006/Ov006_SetUpPackScrollBar.c:
     complete
     .text start:0x021c6454 end:0x021c6530
 
-src/overlay006/func_ov006_021c6530.c:
+src/overlay006/Ov006_FindTouchedInPackPage.c:
     complete
     .text start:0x021c6530 end:0x021c6640
 
-src/overlay006/func_ov006_021c6640.c:
+src/overlay006/Ov006_ShowPackText.c:
     complete
     .text start:0x021c6640 end:0x021c669c
 
-src/overlay006/func_ov006_021c669c.c:
+src/overlay006/Ov006_InitPackText.c:
     complete
     .text start:0x021c669c end:0x021c6798
 
-src/overlay006/func_ov006_021c6798.c:
+src/overlay006/Ov006_DrawPackPageTitle.c:
     complete
     .text start:0x021c6798 end:0x021c6840
 
-src/overlay006/func_ov006_021c6840.c:
+src/overlay006/Ov006_DrawPackNames.c:
     complete
     .text start:0x021c6840 end:0x021c695c
 
@@ -1490,7 +1119,7 @@ src/overlay006/ov006_stubs_c695c.c:
 
 
 
-src/overlay006/ov006_021c6964.c:
+src/overlay006/Ov006_InitCardInfo.c:
     complete
     .text start:0x021c6964 end:0x021c6990
 
@@ -1502,7 +1131,7 @@ src/overlay006/ov006_021c6964.c:
 
 
 
-src/overlay006/ov006_021c6990.c:
+src/overlay006/Ov006_FinishCardInfo.c:
     complete
     .text start:0x021c6990 end:0x021c6998
 
@@ -1517,19 +1146,19 @@ src/overlay006/ov006_021c6990.c:
 
 
 
-src/overlay006/func_ov006_021c6998.c:
+src/overlay006/Ov006_UpdateCardInfo.c:
     complete
     .text start:0x021c6998 end:0x021c6a3c
 
-src/overlay006/func_ov006_021c6a3c.c:
+src/overlay006/Ov006_DrawCardInfo.c:
     complete
     .text start:0x021c6a3c end:0x021c6a58
 
-src/overlay006/func_ov006_021c6a58.c:
+src/overlay006/Ov006_ShowCardInfo.c:
     complete
     .text start:0x021c6a58 end:0x021c6b2c
 
-src/overlay006/ov006_021c6b2c.c:
+src/overlay006/Ov006_IsCardInfoShown.c:
     complete
     .text start:0x021c6b2c end:0x021c6b34
 
@@ -1544,11 +1173,11 @@ src/overlay006/ov006_021c6b2c.c:
 
 
 
-src/overlay006/func_ov006_021c6b34.c:
+src/overlay006/Ov006_SetInfoCard.c:
     complete
     .text start:0x021c6b34 end:0x021c6bac
 
-src/overlay006/ov006_021c6bac.c:
+src/overlay006/Ov006_SetInfoUnknown.c:
     complete
     .text start:0x021c6bac end:0x021c6bc0
 
@@ -1563,7 +1192,7 @@ src/overlay006/ov006_021c6bac.c:
 
 
 
-src/overlay006/ov006_021c6bc0.c:
+src/overlay006/Ov006_SetInfoSecondView.c:
     complete
     .text start:0x021c6bc0 end:0x021c6bd4
 
@@ -1578,7 +1207,7 @@ src/overlay006/ov006_021c6bc0.c:
 
 
 
-src/overlay006/ov006_021c6bd4.c:
+src/overlay006/Ov006_IsInfoSecondView.c:
     complete
     .text start:0x021c6bd4 end:0x021c6bdc
 
@@ -1593,7 +1222,7 @@ src/overlay006/ov006_021c6bd4.c:
 
 
 
-src/overlay006/func_ov006_021c6bdc.c:
+src/overlay006/Ov006_HasMoreCardText.c:
     complete
     .text start:0x021c6bdc end:0x021c6be8
 
@@ -1601,7 +1230,7 @@ src/overlay006/func_ov006_021c6bdc.c:
 
 
 
-src/overlay006/ov006_021c6be8.c:
+src/overlay006/Ov006_TurnCardTextPage.c:
     complete
     .text start:0x021c6be8 end:0x021c6bf8
 
@@ -1631,7 +1260,7 @@ src/overlay006/ov006_stubs_c6bf8.c:
 
 
 
-src/overlay006/ov006_021c6c00.c:
+src/overlay006/Ov006_InitPackInfo.c:
     complete
     .text start:0x021c6c00 end:0x021c6c2c
 
@@ -1643,7 +1272,7 @@ src/overlay006/ov006_021c6c00.c:
 
 
 
-src/overlay006/ov006_021c6c2c.c:
+src/overlay006/Ov006_FinishPackInfo.c:
     complete
     .text start:0x021c6c2c end:0x021c6c34
 
@@ -1658,31 +1287,31 @@ src/overlay006/ov006_021c6c2c.c:
 
 
 
-src/overlay006/func_ov006_021c6c34.c:
+src/overlay006/Ov006_UpdatePackInfo.c:
     complete
     .text start:0x021c6c34 end:0x021c6c78
 
-src/overlay006/func_ov006_021c6c78.c:
+src/overlay006/Ov006_DrawPackInfo.c:
     complete
     .text start:0x021c6c78 end:0x021c6d8c
 
-src/overlay006/func_ov006_021c6d8c.c:
+src/overlay006/Ov006_ShowPackInfo.c:
     complete
     .text start:0x021c6d8c end:0x021c6e40
 
-src/overlay006/func_ov006_021c6e40.c:
+src/overlay006/Ov006_SetInfoPack.c:
     complete
     .text start:0x021c6e40 end:0x021c6f24
 
-src/overlay006/func_ov006_021c6f24.c:
+src/overlay006/Ov006_HasMorePackText.c:
     complete
     .text start:0x021c6f24 end:0x021c6f40
 
-src/overlay006/func_ov006_021c6f40.c:
+src/overlay006/Ov006_TurnPackTextPage.c:
     complete
     .text start:0x021c6f40 end:0x021c6f7c
 
-src/overlay006/ov006_021c6f7c.c:
+src/overlay006/Ov006_SetInfoPercent.c:
     complete
     .text start:0x021c6f7c end:0x021c6f88
 
@@ -1697,7 +1326,7 @@ src/overlay006/ov006_021c6f7c.c:
 
 
 
-src/overlay006/ov006_021c6f88.c:
+src/overlay006/Ov006_SetInfoOwned.c:
     complete
     .text start:0x021c6f88 end:0x021c6f94
 
@@ -1712,7 +1341,7 @@ src/overlay006/ov006_021c6f88.c:
 
 
 
-src/overlay006/ov006_021c6f94.c:
+src/overlay006/Ov006_SetInfoAllCards.c:
     complete
     .text start:0x021c6f94 end:0x021c6fa0
 
@@ -1727,27 +1356,27 @@ src/overlay006/ov006_021c6f94.c:
 
 
 
-src/overlay006/func_ov006_021c6fa0.c:
+src/overlay006/Ov006_ShowPackInfoText.c:
     complete
     .text start:0x021c6fa0 end:0x021c6ff8
 
-src/overlay006/func_ov006_021c6ff8.c:
+src/overlay006/Ov006_InitPackInfoText.c:
     complete
     .text start:0x021c6ff8 end:0x021c7110
 
-src/overlay006/func_ov006_021c7110.c:
+src/overlay006/Ov006_DrawInfoPackName.c:
     complete
     .text start:0x021c7110 end:0x021c71e0
 
-src/overlay006/func_ov006_021c71e0.c:
+src/overlay006/Ov006_DrawInfoPackText.c:
     complete
     .text start:0x021c71e0 end:0x021c72c8
 
-src/overlay006/func_ov006_021c72c8.c:
+src/overlay006/Ov006_DrawInfoPercent.c:
     complete
     .text start:0x021c72c8 end:0x021c74e0
 
-src/overlay006/func_ov006_021c74e0.c:
+src/overlay006/Ov006_LoadNextPageSign.c:
     complete
     .text start:0x021c74e0 end:0x021c7554
 
@@ -1766,7 +1395,7 @@ src/overlay006/ov006_stubs_c7554.c:
 
 
 
-src/overlay006/ov006_021c755c.c:
+src/overlay006/Ov006_InitPopup.c:
     complete
     .text start:0x021c755c end:0x021c757c
 
@@ -1781,7 +1410,7 @@ src/overlay006/ov006_021c755c.c:
 
 
 
-src/overlay006/ov006_021c757c.c:
+src/overlay006/Ov006_FinishPopup.c:
     complete
     .text start:0x021c757c end:0x021c7584
 
@@ -1796,35 +1425,35 @@ src/overlay006/ov006_021c757c.c:
 
 
 
-src/overlay006/func_ov006_021c7584.c:
+src/overlay006/Ov006_UpdatePopup.c:
     complete
     .text start:0x021c7584 end:0x021c7964
 
-src/overlay006/func_ov006_021c7964.c:
+src/overlay006/Ov006_OpenPopup.c:
     complete
     .text start:0x021c7964 end:0x021c7d08
 
-src/overlay006/func_ov006_021c7d08.c:
+src/overlay006/Ov006_ClosePopup.c:
     complete
     .text start:0x021c7d08 end:0x021c7d60
 
-src/overlay006/func_ov006_021c7d60.c:
+src/overlay006/Ov006_PlacePopup.c:
     complete
     .text start:0x021c7d60 end:0x021c7edc
 
-src/overlay006/func_ov006_021c7edc.c:
+src/overlay006/Ov006_SelectPopupItem.c:
     complete
     .text start:0x021c7edc end:0x021c7f5c
 
-src/overlay006/func_ov006_021c7f5c.c:
+src/overlay006/Ov006_GetIconOfValue.c:
     complete
     .text start:0x021c7f5c end:0x021c8068
 
-src/overlay006/func_ov006_021c8068.c:
+src/overlay006/Ov006_GetValueOfIcon.c:
     complete
     .text start:0x021c8068 end:0x021c8174
 
-src/overlay006/ov006_021c8174.c:
+src/overlay006/Ov006_SetPopupWindowTiles.c:
     complete
     .text start:0x021c8174 end:0x021c8184
 
@@ -1839,7 +1468,7 @@ src/overlay006/ov006_021c8174.c:
 
 
 
-src/overlay006/ov006_021c8184.c:
+src/overlay006/Ov006_SetPopupTextTiles.c:
     complete
     .text start:0x021c8184 end:0x021c8194
 
@@ -1854,7 +1483,7 @@ src/overlay006/ov006_021c8184.c:
 
 
 
-src/overlay006/ov006_021c8194.c:
+src/overlay006/Ov006_SetPopupList.c:
     complete
     .text start:0x021c8194 end:0x021c81a4
 
@@ -1869,7 +1498,7 @@ src/overlay006/ov006_021c8194.c:
 
 
 
-src/overlay006/ov006_021c81a4.c:
+src/overlay006/Ov006_SetPopupCard.c:
     complete
     .text start:0x021c81a4 end:0x021c81c0
 
@@ -1884,51 +1513,51 @@ src/overlay006/ov006_021c81a4.c:
 
 
 
-src/overlay006/func_ov006_021c81c0.c:
+src/overlay006/Ov006_ShowPopupWindow.c:
     complete
     .text start:0x021c81c0 end:0x021c821c
 
-src/overlay006/func_ov006_021c821c.c:
+src/overlay006/Ov006_ShowPopupText.c:
     complete
     .text start:0x021c821c end:0x021c8278
 
-src/overlay006/func_ov006_021c8278.c:
+src/overlay006/Ov006_InitPopupWindow.c:
     complete
     .text start:0x021c8278 end:0x021c82ac
 
-src/overlay006/func_ov006_021c82ac.c:
+src/overlay006/Ov006_DrawPopupSections.c:
     complete
     .text start:0x021c82ac end:0x021c8b74
 
-src/overlay006/func_ov006_021c8b74.c:
+src/overlay006/Ov006_DrawPopupWindow.c:
     complete
     .text start:0x021c8b74 end:0x021c8e98
 
-src/overlay006/func_ov006_021c8e98.c:
+src/overlay006/Ov006_LoadPopupWindow.c:
     complete
     .text start:0x021c8e98 end:0x021c8fa0
 
-src/overlay006/func_ov006_021c8fa0.c:
+src/overlay006/Ov006_UpdatePopupCursor.c:
     complete
     .text start:0x021c8fa0 end:0x021c9030
 
-src/overlay006/func_ov006_021c9030.c:
+src/overlay006/Ov006_UpdatePopupItems.c:
     complete
     .text start:0x021c9030 end:0x021c91e0
 
-src/overlay006/func_ov006_021c91e0.c:
+src/overlay006/Ov006_DrawPopupHelp.c:
     complete
     .text start:0x021c91e0 end:0x021c9bc8
 
-src/overlay006/func_ov006_021c9bc8.c:
+src/overlay006/Ov006_FindTouchedPopupItem.c:
     complete
     .text start:0x021c9bc8 end:0x021c9c54
 
-src/overlay006/func_ov006_021c9c54.c:
+src/overlay006/Ov006_GetPopupItem.c:
     complete
     .text start:0x021c9c54 end:0x021c9d00
 
-src/overlay006/func_ov006_021c9d00.c:
+src/overlay006/Ov006_GetPopupChoice.c:
     complete
     .text start:0x021c9d00 end:0x021c9ecc
 src/overlay006/ov006_stubs_c9ecc.c:
@@ -1946,7 +1575,7 @@ src/overlay006/ov006_stubs_c9ecc.c:
 
 
 
-src/overlay006/ov006_021c9ed4.c:
+src/overlay006/Ov006_InitDialog.c:
     complete
     .text start:0x021c9ed4 end:0x021c9ef4
 
@@ -1961,7 +1590,7 @@ src/overlay006/ov006_021c9ed4.c:
 
 
 
-src/overlay006/ov006_021c9ef4.c:
+src/overlay006/Ov006_FinishDialog.c:
     complete
     .text start:0x021c9ef4 end:0x021c9efc
 
@@ -1976,17 +1605,17 @@ src/overlay006/ov006_021c9ef4.c:
 
 
 
-src/overlay006/func_ov006_021c9efc.c:
+src/overlay006/Ov006_UpdateDialog.c:
     complete
     .text start:0x021c9efc end:0x021ca264
-src/overlay006/func_ov006_021ca264.c:
+src/overlay006/Ov006_OpenDialog.c:
     complete
     .text start:0x021ca264 end:0x021ca3a0
-src/overlay006/func_ov006_021ca3a0.c:
+src/overlay006/Ov006_CloseDialog.c:
     complete
     .text start:0x021ca3a0 end:0x021ca3e0
 
-src/overlay006/ov006_021ca3e0.c:
+src/overlay006/Ov006_SetDialogWindowTiles.c:
     complete
     .text start:0x021ca3e0 end:0x021ca3f0
 
@@ -2001,7 +1630,7 @@ src/overlay006/ov006_021ca3e0.c:
 
 
 
-src/overlay006/ov006_021ca3f0.c:
+src/overlay006/Ov006_SetDialogTextTiles.c:
     complete
     .text start:0x021ca3f0 end:0x021ca400
 
@@ -2016,39 +1645,39 @@ src/overlay006/ov006_021ca3f0.c:
 
 
 
-src/overlay006/func_ov006_021ca400.c:
+src/overlay006/Ov006_ShowDialogWindow.c:
     complete
     .text start:0x021ca400 end:0x021ca45c
 
-src/overlay006/func_ov006_021ca45c.c:
+src/overlay006/Ov006_ShowDialogText.c:
     complete
     .text start:0x021ca45c end:0x021ca4b8
 
-src/overlay006/func_ov006_021ca4b8.c:
+src/overlay006/Ov006_InitDialogWindow.c:
     complete
     .text start:0x021ca4b8 end:0x021ca518
 
-src/overlay006/func_ov006_021ca518.c:
+src/overlay006/Ov006_InitDialogText.c:
     complete
     .text start:0x021ca518 end:0x021ca570
 
-src/overlay006/func_ov006_021ca570.c:
+src/overlay006/Ov006_DrawDialogWindow.c:
     complete
     .text start:0x021ca570 end:0x021ca678
 
-src/overlay006/func_ov006_021ca678.c:
+src/overlay006/Ov006_LoadDialogWindow.c:
     complete
     .text start:0x021ca678 end:0x021ca6f4
 
-src/overlay006/func_ov006_021ca6f4.c:
+src/overlay006/Ov006_DrawDialogTexts.c:
     complete
     .text start:0x021ca6f4 end:0x021caa64
 
-src/overlay006/func_ov006_021caa64.c:
+src/overlay006/Ov006_UpdateDialogButtons.c:
     complete
     .text start:0x021caa64 end:0x021cab6c
 
-src/overlay006/func_ov006_021cab6c.c:
+src/overlay006/Ov006_FindTouchedDialogButton.c:
     complete
     .text start:0x021cab6c end:0x021cac08
 
@@ -2067,7 +1696,7 @@ src/overlay006/ov006_stubs_cac08.c:
 
 
 
-src/overlay006/ov006_021cac10.c:
+src/overlay006/Ov006_InitDrag.c:
     complete
     .text start:0x021cac10 end:0x021cac30
 
@@ -2082,7 +1711,7 @@ src/overlay006/ov006_021cac10.c:
 
 
 
-src/overlay006/ov006_021cac30.c:
+src/overlay006/Ov006_FinishDrag.c:
     complete
     .text start:0x021cac30 end:0x021cac38
 
@@ -2097,15 +1726,15 @@ src/overlay006/ov006_021cac30.c:
 
 
 
-src/overlay006/func_ov006_021cac38.c:
+src/overlay006/Ov006_UpdateDrag.c:
     complete
     .text start:0x021cac38 end:0x021cad34
 
-src/overlay006/func_ov006_021cad34.c:
+src/overlay006/Ov006_StartDrag.c:
     complete
     .text start:0x021cad34 end:0x021cada4
 
-src/overlay006/ov006_021cada4.c:
+src/overlay006/Ov006_StopDrag.c:
     complete
     .text start:0x021cada4 end:0x021cadbc
 
@@ -2120,7 +1749,7 @@ src/overlay006/ov006_021cada4.c:
 
 
 
-src/overlay006/ov006_021cadbc.c:
+src/overlay006/Ov006_SetDragSource.c:
     complete
     .text start:0x021cadbc end:0x021cadc8
 
@@ -2135,15 +1764,15 @@ src/overlay006/ov006_021cadbc.c:
 
 
 
-src/overlay006/func_ov006_021cadc8.c:
+src/overlay006/Ov006_ShowDrag.c:
     complete
     .text start:0x021cadc8 end:0x021cae24
 
-src/overlay006/func_ov006_021cae24.c:
+src/overlay006/Ov006_InitDragLayer.c:
     complete
     .text start:0x021cae24 end:0x021caea8
 
-src/overlay006/func_ov006_021caea8.c:
+src/overlay006/Ov006_DrawDraggedCard.c:
     complete
     .text start:0x021caea8 end:0x021cb028
 
@@ -2162,21 +1791,21 @@ src/overlay006/ov006_stubs_cb028.c:
 
 
 
-src/overlay006/func_ov006_021cb030.c:
+src/overlay006/Ov006_LoadGlyphs.c:
     complete
     .text start:0x021cb030 end:0x021cb0a0
 
-src/overlay006/func_ov006_021cb0a0.c:
+src/overlay006/Ov006_FreeGlyphs.c:
     complete
     .text start:0x021cb0a0 end:0x021cb0d8
 
 
-src/overlay006/func_ov006_021cb0d8.c:
+src/overlay006/Ov006_SetGlyphTarget.c:
     complete
     .text start:0x021cb0d8 end:0x021cb14c
 
 
-src/overlay006/ov006_021cb14c.c:
+src/overlay006/Ov006_SetGlyphColour.c:
     complete
     .text start:0x021cb14c end:0x021cb158
 
@@ -2188,111 +1817,107 @@ src/overlay006/ov006_021cb14c.c:
 
 
 
-src/overlay006/func_ov006_021cb158.c:
+src/overlay006/Ov006_DrawGlyph.c:
     complete
     .text start:0x021cb158 end:0x021cb2d8
 
-src/overlay006/data_ov006_021cb2d8.c:
+src/overlay006/gOv006_SpellOrder.c:
     complete
     .rodata start:0x021cb2d8 end:0x021cb2f4
 
-src/overlay006/data_ov006_021cb2f4.c:
+src/overlay006/gOv006_TrapOrder.c:
     complete
     .rodata start:0x021cb2f4 end:0x021cb310
 
-src/overlay006/data_ov006_021cb310.c:
+src/overlay006/gOv006_SpellSections.c:
     complete
     .rodata start:0x021cb310 end:0x021cb32c
 
-src/overlay006/data_ov006_021cb32c.c:
+src/overlay006/gOv006_TrapSections.c:
     complete
     .rodata start:0x021cb32c end:0x021cb348
 
-src/overlay006/data_ov006_021cb348.c:
+src/overlay006/gOv006_AttributeOrder.c:
     complete
     .rodata start:0x021cb348 end:0x021cb370
 
-src/overlay006/data_ov006_021cb370.c:
+src/overlay006/gOv006_TypeOrder.c:
     complete
     .rodata start:0x021cb370 end:0x021cb3d4
 
-src/overlay006/data_ov006_021cb3d4.c:
+src/overlay006/gOv006_PointsSections.c:
     complete
     .rodata start:0x021cb3d4 end:0x021cb444
 
-src/overlay006/data_ov006_021cb4f8.c:
+src/overlay006/gOv006_AsciiSections.c:
     complete
-    .rodata start:0x021cb4f8 end:0x021cb518
+    .rodata start:0x021cb4f8 end:0x021cb5f4
 
-src/overlay006/data_ov006_021cb518.c:
-    complete
-    .rodata start:0x021cb518 end:0x021cb5f4
-
-src/overlay006/data_ov006_021cb5f4.c:
+src/overlay006/gOv006_SpellTrapIconNames.c:
     complete
     .rodata start:0x021cb5f4 end:0x021cb60c
 
-src/overlay006/data_ov006_021cb60c.c:
+src/overlay006/gOv006_AttributeIconNames.c:
     complete
     .rodata start:0x021cb60c end:0x021cb634
 
-src/overlay006/data_ov006_021cb634.c:
+src/overlay006/gOv006_ListScrollBarAreas.c:
     complete
     .rodata start:0x021cb634 end:0x021cb65c
 
-src/overlay006/data_ov006_021cb65c.c:
+src/overlay006/gOv006_RelatedScrollBarAreas.c:
     complete
     .rodata start:0x021cb65c end:0x021cb680
 
-src/overlay006/data_ov006_021cb680.c:
+src/overlay006/gOv006_TypeIconNames.c:
     complete
     .rodata start:0x021cb680 end:0x021cb6d8
 
-src/overlay006/data_ov006_021cb6d8.c:
+src/overlay006/gOv006_RecipeTabPalette.c:
     complete
     .rodata start:0x021cb6d8 end:0x021cb6f8
 
-src/overlay006/data_ov006_021cb6f8.c:
+src/overlay006/gOv006_MenuHelpPalette.c:
     complete
     .rodata start:0x021cb6f8 end:0x021cb718
 
-src/overlay006/data_ov006_021cb718.c:
+src/overlay006/gOv006_RecipeTitlePalette.c:
     complete
     .rodata start:0x021cb718 end:0x021cb738
 
-src/overlay006/data_ov006_021cb738.c:
+src/overlay006/gOv006_RecipeNamesPalette.c:
     complete
     .rodata start:0x021cb738 end:0x021cb758
 
-src/overlay006/data_ov006_021cb758.c:
+src/overlay006/gOv006_RecipeSecondTabPalette.c:
     complete
     .rodata start:0x021cb758 end:0x021cb778
 
-src/overlay006/data_ov006_021cb778.c:
+src/overlay006/gOv006_MenuTitlePalette.c:
     complete
     .rodata start:0x021cb778 end:0x021cb798
 
-src/overlay006/data_ov006_021cb798.c:
+src/overlay006/gOv006_RecipeLightPalette.c:
     complete
     .rodata start:0x021cb798 end:0x021cb7b8
 
-src/overlay006/data_ov006_021cb7b8.c:
+src/overlay006/gOv006_RecipeScrollBarAreas.c:
     complete
     .rodata start:0x021cb7b8 end:0x021cb7e0
 
-src/overlay006/data_ov006_021cb7e0.c:
+src/overlay006/gOv006_PackTitlePalette.c:
     complete
     .rodata start:0x021cb7e0 end:0x021cb800
 
-src/overlay006/data_ov006_021cb800.c:
+src/overlay006/gOv006_PackNamesPalette.c:
     complete
     .rodata start:0x021cb800 end:0x021cb820
 
-src/overlay006/data_ov006_021cb820.c:
+src/overlay006/gOv006_PackScrollBarAreas.c:
     complete
     .rodata start:0x021cb820 end:0x021cb848
 
-src/overlay006/data_ov006_021cb848.c:
+src/overlay006/gOv006_PageSignFrames.c:
     complete
     .rodata start:0x021cb848 end:0x021cb898
 
@@ -2461,287 +2086,255 @@ src/overlay006/sinit_ov006_021cba50.c:
 
 
 
-src/overlay006/data_ov006_021cbac0.c:
-    complete
-    .data start:0x021cbac0 end:0x021cbb08
-
-src/overlay006/data_ov006_021cbb08.c:
-    complete
-    .data start:0x021cbb08 end:0x021cbb20
-
-src/overlay006/data_ov006_021cbb20.c:
-    complete
-    .data start:0x021cbb20 end:0x021cbb38
-
-src/overlay006/data_ov006_021cbb38.c:
-    complete
-    .data start:0x021cbb38 end:0x021cbb50
-
-src/overlay006/data_ov006_021cbb50.c:
-    complete
-    .data start:0x021cbb50 end:0x021cbb74
-
-src/overlay006/data_ov006_021cbb74.c:
-    complete
-    .data start:0x021cbb74 end:0x021cbb8c
-
-src/overlay006/data_ov006_021cbb8c.c:
-    complete
-    .data start:0x021cbb8c end:0x021cbbb0
-
-src/overlay006/data_ov006_021cbbb0.c:
-    complete
-    .data start:0x021cbbb0 end:0x021cbbc8
-
-src/overlay006/data_ov006_021cbbc8.c:
+src/overlay006/gOv006_LetterTables.c:
     complete
     .data start:0x021cbbc8 end:0x021cbbd8
 
-src/overlay006/data_ov006_021cc03c.c:
+src/overlay006/gOv006_CopyMarksDeckEdit.c:
     complete
     .data start:0x021cc03c end:0x021cc050
 
-src/overlay006/data_ov006_021cc050.c:
+src/overlay006/gOv006_CopyMarksSideExchange.c:
     complete
     .data start:0x021cc050 end:0x021cc064
 
-src/overlay006/data_ov006_021cc064.c:
+src/overlay006/gOv006_CopyMarksTradeList.c:
     complete
     .data start:0x021cc064 end:0x021cc078
 
-src/overlay006/data_ov006_021cc078.c:
+src/overlay006/gOv006_CopyMarksRecipe.c:
     complete
     .data start:0x021cc078 end:0x021cc08c
 
-src/overlay006/data_ov006_021cc08c.c:
+src/overlay006/gOv006_ListCountsDeckEdit.c:
     complete
     .data start:0x021cc08c end:0x021cc0a0
 
-src/overlay006/data_ov006_021cc0a0.c:
+src/overlay006/gOv006_ListCountsSideExchange.c:
     complete
     .data start:0x021cc0a0 end:0x021cc0b4
 
-src/overlay006/data_ov006_021cc0b4.c:
+src/overlay006/gOv006_ListCountsTradeList.c:
     complete
     .data start:0x021cc0b4 end:0x021cc0c8
 
-src/overlay006/data_ov006_021cc0c8.c:
+src/overlay006/gOv006_ListCountsRecipe.c:
     complete
     .data start:0x021cc0c8 end:0x021cc0dc
 
-src/overlay006/data_ov006_021cc0dc.c:
+src/overlay006/gOv006_PopupPlacesOther.c:
     complete
     .data start:0x021cc0dc end:0x021cc0f4
 
-src/overlay006/data_ov006_021cc0f4.c:
+src/overlay006/gOv006_MenuItemsOther.c:
     complete
     .data start:0x021cc0f4 end:0x021cc118
 
-src/overlay006/data_ov006_021cc118.c:
+src/overlay006/gOv006_KindCounts.c:
     complete
     .data start:0x021cc118 end:0x021cc13c
 
-src/overlay006/data_ov006_021cc13c.c:
+src/overlay006/gOv006_FramePictures.c:
     complete
     .data start:0x021cc13c end:0x021cc164
 
-src/overlay006/data_ov006_021cc164.c:
+src/overlay006/gOv006_TouchAreasSideExchange.c:
     complete
     .data start:0x021cc164 end:0x021cc1b8
 
-src/overlay006/data_ov006_021cc1b8.c:
+src/overlay006/gOv006_TouchAreasCardList.c:
     complete
     .data start:0x021cc1b8 end:0x021cc20c
 
-src/overlay006/data_ov006_021cc20c.c:
+src/overlay006/gOv006_KindCountsHidden.c:
     complete
     .data start:0x021cc20c end:0x021cc268
 
-src/overlay006/data_ov006_021cc268.c:
+src/overlay006/gOv006_TouchAreasRecipe.c:
     complete
     .data start:0x021cc268 end:0x021cc2c8
 
-src/overlay006/data_ov006_021cc2c8.c:
+src/overlay006/gOv006_TouchAreasRelated.c:
     complete
     .data start:0x021cc2c8 end:0x021cc334
 
-src/overlay006/data_ov006_021cc334.c:
+src/overlay006/gOv006_TouchAreasLimitList.c:
     complete
     .data start:0x021cc334 end:0x021cc3a0
 
-src/overlay006/data_ov006_021cc3a0.c:
+src/overlay006/gOv006_PopupPlacesDeckEdit.c:
     complete
     .data start:0x021cc3a0 end:0x021cc40c
 
-src/overlay006/data_ov006_021cc40c.c:
+src/overlay006/gOv006_PopupPlacesTradeList.c:
     complete
     .data start:0x021cc40c end:0x021cc478
 
-src/overlay006/data_ov006_021cc478.c:
+src/overlay006/gOv006_MenuItemsTradeList.c:
     complete
     .data start:0x021cc478 end:0x021cc4fc
 
-src/overlay006/data_ov006_021cc4fc.c:
+src/overlay006/gOv006_TimeSprites.c:
     complete
     .data start:0x021cc4fc end:0x021cc588
 
-src/overlay006/data_ov006_021cc588.c:
+src/overlay006/gOv006_MenuItemsDeckEdit.c:
     complete
     .data start:0x021cc588 end:0x021cc618
 
-src/overlay006/data_ov006_021cc618.c:
+src/overlay006/gOv006_TouchAreasTradeList.c:
     complete
     .data start:0x021cc618 end:0x021cc6cc
 
-src/overlay006/data/data_ov006_021cc6cc.s:
+src/overlay006/gOv006_ListIconsDeckEdit.c:
     complete
     .data start:0x021cc6cc end:0x021cc7f8
 
-src/overlay006/data/data_ov006_021cc7f8.s:
+src/overlay006/gOv006_ListIconsTradeList.c:
     complete
     .data start:0x021cc7f8 end:0x021cc924
 
-src/overlay006/data/data_ov006_021cc924.s:
+src/overlay006/gOv006_ListIconsOther.c:
     complete
     .data start:0x021cc924 end:0x021cca50
 
-src/overlay006/data/data_ov006_021cca50.s:
+src/overlay006/gOv006_TouchAreasDeckEdit.c:
     complete
     .data start:0x021cca50 end:0x021ccb88
 
-src/overlay006/data/data_ov006_021ccb88.s:
+src/overlay006/gOv006_ButtonsDeckEdit.c:
     complete
     .data start:0x021ccb88 end:0x021cce08
 
-src/overlay006/data/data_ov006_021cce08.s:
+src/overlay006/gOv006_ButtonsRelated.c:
     complete
     .data start:0x021cce08 end:0x021cd088
 
-src/overlay006/data/data_ov006_021cd088.s:
+src/overlay006/gOv006_ButtonsSideExchange.c:
     complete
     .data start:0x021cd088 end:0x021cd308
 
-src/overlay006/data/data_ov006_021cd308.s:
+src/overlay006/gOv006_ButtonsTradeList.c:
     complete
     .data start:0x021cd308 end:0x021cd588
 
-src/overlay006/data/data_ov006_021cd588.s:
+src/overlay006/gOv006_ButtonsRecipe.c:
     complete
     .data start:0x021cd588 end:0x021cd808
 
-src/overlay006/data/data_ov006_021cd808.s:
+src/overlay006/gOv006_ButtonsLimitList.c:
     complete
     .data start:0x021cd808 end:0x021cda88
 
-src/overlay006/data/data_ov006_021cda88.s:
+src/overlay006/gOv006_ButtonsCardList.c:
     complete
     .data start:0x021cda88 end:0x021cdd08
 
-src/overlay006/data_ov006_021cdddc.c:
+src/overlay006/gOv006_RecipeMenuTexts.c:
     complete
     .data start:0x021cdddc end:0x021cddec
 
-src/overlay006/data_ov006_021cddec.c:
+src/overlay006/gOv006_RecipeMenuPalettes.c:
     complete
     .data start:0x021cddec end:0x021cddfc
 
-src/overlay006/data_ov006_021cddfc.c:
+src/overlay006/gOv006_RecipeListTouchAreas.c:
     complete
     .data start:0x021cddfc end:0x021cde14
 
-src/overlay006/data_ov006_021cde14.c:
+src/overlay006/gOv006_RecipeTabTouchAreas.c:
     complete
     .data start:0x021cde14 end:0x021cde2c
 
-src/overlay006/data/data_ov006_021cde2c.s:
+src/overlay006/gOv006_RecipePageKinds.c:
     complete
     .data start:0x021cde2c end:0x021cde48
 
-src/overlay006/data_ov006_021cde48.c:
+src/overlay006/gOv006_RecipeMenuTouchAreas.c:
     complete
     .data start:0x021cde48 end:0x021cdea8
 
-src/overlay006/data_ov006_021cdea8.c:
+src/overlay006/gOv006_RecipeListButtons.c:
     complete
     .data start:0x021cdea8 end:0x021cdf88
 
-src/overlay006/data_ov006_021cdf88.c:
+src/overlay006/gOv006_RecipeMenuButtons.c:
     complete
     .data start:0x021cdf88 end:0x021ce068
 
-src/overlay006/data_ov006_021ce084.c:
+src/overlay006/gOv006_PackPageTouchAreas.c:
     complete
     .data start:0x021ce084 end:0x021ce0a8
 
-src/overlay006/data_ov006_021ce0a8.c:
+src/overlay006/gOv006_PackPageButtons.c:
     complete
     .data start:0x021ce0a8 end:0x021ce16c
 
-src/overlay006/data/data_ov006_021ce1c8.c:
+src/overlay006/gOv006_StarText.c:
     complete
     .data start:0x021ce1c8 end:0x021ce1cc
 
-src/overlay006/data/data_ov006_021ce1e8.s:
+src/overlay006/gOv006_CardMenuItems.c:
     complete
     .data start:0x021ce1e8 end:0x021ce228
 
-src/overlay006/data_ov006_021ce274.c:
+src/overlay006/gOv006_MarkIcons.c:
     complete
     .data start:0x021ce274 end:0x021ce280
 
-src/overlay006/data_ov006_021ce29c.c:
+src/overlay006/gOv006_LevelIcons.c:
     complete
     .data start:0x021ce29c end:0x021ce2ac
 
-src/overlay006/data_ov006_021ce2ac.c:
+src/overlay006/gOv006_LimitIcons.c:
     complete
     .data start:0x021ce2ac end:0x021ce2bc
 
-src/overlay006/data_ov006_021ce4a4.c:
+src/overlay006/gOv006_PointsJumpNumbers.c:
     complete
     .data start:0x021ce4a4 end:0x021ce4e0
 
-src/overlay006/data_ov006_021ce56c.c:
+src/overlay006/gOv006_TypeIcons.c:
     complete
     .data start:0x021ce56c end:0x021ce5c4
 
-src/overlay006/data_ov006_021ce5c4.c:
+src/overlay006/gOv006_GenreIcons.c:
     complete
     .data start:0x021ce5c4 end:0x021ce650
 
-src/overlay006/data/data_ov006_021ce650.s:
+src/overlay006/gOv006_PopupsJapanese.c:
     complete
     .data start:0x021ce650 end:0x021ce8a8
 
-src/overlay006/data/data_ov006_021ce8a8.s:
+src/overlay006/gOv006_Popups.c:
     complete
     .data start:0x021ce8a8 end:0x021ceb00
 
-src/overlay006/data/data_ov006_021ceb00.c:
+src/overlay006/gOv006_NewJumpSections.c:
     complete
     .data start:0x021ceb00 end:0x021ceb04
 
-src/overlay006/data_ov006_021ceb04.c:
+src/overlay006/gOv006_LevelJumpSections.c:
     complete
     .data start:0x021ceb04 end:0x021ceb10
 
-src/overlay006/data_ov006_021ceb2c.c:
+src/overlay006/gOv006_PointsJumpSections.c:
     complete
     .data start:0x021ceb2c end:0x021ceb4c
 
-src/overlay006/data/data_ov006_021ceb4c.s:
+src/overlay006/gOv006_LetterJumpKana.c:
     complete
     .data start:0x021ceb4c end:0x021cebb4
 
-src/overlay006/data/data_ov006_021cec00.c:
+src/overlay006/gOv006_NewLineText.c:
     complete
     .data start:0x021cec00 end:0x021cec04
 
-src/overlay006/data/data_ov006_021cec04.s:
+src/overlay006/gOv006_Dialogs.c:
     complete
     .data start:0x021cec04 end:0x021cf094
 
-src/overlay006/data_ov006_021cf0c4.c:
+src/overlay006/gOv006_GlyphPaths.c:
     complete
     .data start:0x021cf0c4 end:0x021cf0d8
 
@@ -2749,27 +2342,19 @@ src/overlay006/bss/data_ov006_bss.s:
     complete
     .bss start:0x021cf140 end:0x021cf174
 
-src/overlay006/data_ov006_021cf174.c:
+src/overlay006/gOv006_DeckEditTexts.c:
     complete
     .bss start:0x021cf174 end:0x021cf1b0
 
-src/overlay006/data_ov006_021cf1b0.c:
+src/overlay006/gOv006_FontMemory.c:
     complete
-    .bss start:0x021cf1b0 end:0x021d0afc
-
-src/overlay006/bss/data_ov006_bss_6.s:
-    complete
-    .bss start:0x021d0afc end:0x021d6ed0
-
-src/overlay006/data_ov006_021d6ed0.c:
-    complete
-    .bss start:0x021d6ed0 end:0x021dba08
+    .bss start:0x021cf1b0 end:0x0224f1b0
 
 src/overlay006/bss/data_ov006_bss_2.s:
     complete
-    .bss start:0x021dba08 end:0x0224f1c0
+    .bss start:0x0224f1b0 end:0x0224f1c0
 
-src/overlay006/data_ov006_0224f1c0.c:
+src/overlay006/gOv006_SideExchangeTexts.c:
     complete
     .bss start:0x0224f1c0 end:0x0224f1fc
 
@@ -2777,7 +2362,7 @@ src/overlay006/bss/data_ov006_bss_2_2.s:
     complete
     .bss start:0x0224f1fc end:0x0224f20c
 
-src/overlay006/data_ov006_0224f20c.c:
+src/overlay006/gOv006_TradeListTexts.c:
     complete
     .bss start:0x0224f20c end:0x0224f248
 
@@ -2785,7 +2370,7 @@ src/overlay006/bss/data_ov006_bss_2_3.s:
     complete
     .bss start:0x0224f248 end:0x0224f254
 
-src/overlay006/data_ov006_0224f254.c:
+src/overlay006/gOv006_DeckTuneTexts.c:
     complete
     .bss start:0x0224f254 end:0x0224f290
 
@@ -2793,7 +2378,7 @@ src/overlay006/bss/data_ov006_bss_2_4.s:
     complete
     .bss start:0x0224f290 end:0x0224f2ac
 
-src/overlay006/data_ov006_0224f2ac.c:
+src/overlay006/gOv006_RecipeViewTexts.c:
     complete
     .bss start:0x0224f2ac end:0x0224f2e8
 
@@ -2801,7 +2386,7 @@ src/overlay006/bss/data_ov006_bss_2_6.s:
     complete
     .bss start:0x0224f2e8 end:0x0224f2f4
 
-src/overlay006/data_ov006_0224f2f4.c:
+src/overlay006/gOv006_LimitListTexts.c:
     complete
     .bss start:0x0224f2f4 end:0x0224f330
 
@@ -2809,23 +2394,23 @@ src/overlay006/bss/data_ov006_bss_2_5.s:
     complete
     .bss start:0x0224f330 end:0x0224f344
 
-src/overlay006/data_ov006_0224f344.c:
+src/overlay006/gOv006_CardListTexts.c:
     complete
     .bss start:0x0224f344 end:0x0224f380
 
 src/overlay006/bss/data_ov006_bss_2_7.s:
     complete
-    .bss start:0x0224f380 end:0x02257548
+    .bss start:0x0224f380 end:0x0224f448
 
-src/overlay006/data_ov006_02257548.c:
+src/overlay006/gOv006_CardStore.c:
     complete
-    .bss start:0x02257548 end:0x0225bee0
+    .bss start:0x0224f448 end:0x0225bee0
 
 src/overlay006/bss/data_ov006_bss_3.s:
     complete
     .bss start:0x0225bee0 end:0x0225c4dc
 
-src/overlay006/data_ov006_0225c4dc.c:
+src/overlay006/gOv006_ListPage.c:
     complete
     .bss start:0x0225c4dc end:0x0225cb50
 
@@ -2833,7 +2418,7 @@ src/overlay006/bss/data_ov006_bss_4.s:
     complete
     .bss start:0x0225cb50 end:0x0225cbb8
 
-src/overlay006/data_ov006_0225cbb8.c:
+src/overlay006/gOv006_RecipePage.c:
     complete
     .bss start:0x0225cbb8 end:0x0225dc14
 
@@ -2841,7 +2426,7 @@ src/overlay006/bss/data_ov006_bss_5.s:
     complete
     .bss start:0x0225dc14 end:0x0225deb4
 
-src/overlay006/data_ov006_0225deb4.c:
+src/overlay006/gOv006_PackInfo.c:
     complete
     .bss start:0x0225deb4 end:0x0225df2c
 

@@ -2,7 +2,7 @@
  *
  * Guard chain on item->id / item->f2 bitfields, then forwards a
  * derived (player, 1, filt, mapped) tuple to func_ov002_021ff020, and
- * finally scans item's slot list (via func_ov002_0223de94) for a slot
+ * finally scans item's slot list (via Ov002_GetTargetSlot) for a slot
  * whose (bit0, field5) pair matches self->f2's (player, field5) pair.
  *
  * Struct-offset provenance:
@@ -11,7 +11,7 @@
  *    already-shipped sibling struct `Card021c1e44` in
  *    src/overlay002/func_ov002_021c1e44.c bit-for-bit (same bit0:1,
  *    field:5 layout at the same struct offset, same [5,0xa) range-check
- *    idiom against the SAME callee, func_0202e234). offset 0x6 (u16,
+ *    idiom against the SAME callee, Card_IsMonster). offset 0x6 (u16,
  *    low byte = loop count) is local to this function.
  *  - SelfT (r6 / param1) offset 0x2 (bit0 "player" + bits1-5 "field5")
  *    matches struct Func021ff320F2/Func021ff320Self in
@@ -22,9 +22,9 @@
  *    func_ov002_021ff020.
  *
  * Callee signature notes:
- *  - func_0202de9c and func_ov002_021ff320 are each called here with
+ *  - Card_GetFrame and func_ov002_021ff320 are each called here with
  *    one MORE argument than their own shipped definitions declare
- *    (src/main/func_0202de9c.c: `int func_0202de9c(void)`;
+ *    (src/main/Card_GetFrame.c: `int Card_GetFrame(void)`;
  *    src/overlay002/func_ov002_021ff320.c: `int
  *    func_ov002_021ff320(struct Func021ff320Self *self)`). The extra
  *    argument-setup instructions (`ldrh r0,[r5]` / `mov r1,r5`) are
@@ -32,8 +32,8 @@
  *    each `bl`, so this TU's local prototypes are widened to match
  *    what the caller actually sets up. Precedent for exactly this
  *    pattern already exists in the tree:
- *    src/overlay002/func_ov002_021b90a8.c declares and calls
- *    `func_0202de9c(v)` with one int argument. The extra argument is
+ *    src/overlay002/Ov002_IsNormalMonsterInSlot.c declares and calls
+ *    `Card_GetFrame(v)` with one int argument. The extra argument is
  *    simply unused/dead inside the real callee body (separate TU, no
  *    shared header, so no prototype-mismatch compile error).
  */
@@ -69,11 +69,11 @@ typedef struct {
 } ItemT;
 
 extern int IsValue12D3Or147E(int a0);
-extern int func_0202e234(int x);
-extern int func_0202de9c(int id);
+extern int Card_IsMonster(int x);
+extern int Card_GetFrame(int id);
 extern int func_ov002_021ff320(SelfT *a0, ItemT *a1);
 extern int func_ov002_021ff020(int a, int b, int c, int d);
-extern u16 func_ov002_0223de94(void *node, int idx);
+extern u16 Ov002_GetTargetSlot(void *node, int idx);
 
 int func_ov002_0220b488(SelfT *self, ItemT *item)
 {
@@ -89,7 +89,7 @@ int func_ov002_0220b488(SelfT *self, ItemT *item)
     if (func_ov002_021ff320(self, item) == 0)
         return 0;
 
-    if (func_0202e234(item->id) == 0)
+    if (Card_IsMonster(item->id) == 0)
         goto check_field2;
     if (item->f2.field5 < 5)
         goto after_guard;
@@ -99,8 +99,8 @@ check_field2:
     if (item->f2.field2 != 0)
         return 0;
 after_guard:
-    mapped = func_0202de9c(item->id);
-    if (func_0202e234(item->id) != 0) {
+    mapped = Card_GetFrame(item->id);
+    if (Card_IsMonster(item->id) != 0) {
         if (item->f2.field5 >= 5 && item->f2.field5 <= 0xa)
             mapped = 7;
     }
@@ -109,7 +109,7 @@ after_guard:
         return 0;
 
     for (i = 0; i < (int)((unsigned int)(item->f6 << 24) >> 24); i++) {
-        got = func_ov002_0223de94(item, i);
+        got = Ov002_GetTargetSlot(item, i);
         want = (u16)((u8)self->f2.player | ((u8)self->f2.field5 << 8));
         if (got == want)
             return 1;

@@ -2,9 +2,9 @@
  * func_0206220c with a rebased offset; on success clear field_90 and
  * return 1, else return 0. */
 
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern int func_020540cc(void *handle);
-extern void *func_0205405c(void *handle, int idx);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+extern int DArray_GetCount(void *handle);
+extern void *DArray_GetItem(void *handle, int idx);
 extern int func_0206220c(void *self, int a, int b);
 extern char data_0210145c[];
 extern char data_02101464[];
@@ -24,14 +24,14 @@ typedef struct {
 } Elem02062e6c;
 
 int func_02062df8(Obj02062e6c *self) {
-    int count = func_020540cc(self->field_60);
+    int count = DArray_GetCount(self->field_60);
     Elem02062e6c *elem;
 
     if (count <= 0) {
-        func_020a6c60(data_0210145c, data_02101464, 0, 0x475);
+        Assert_Fail(data_0210145c, data_02101464, 0, 0x475);
     }
 
-    elem = func_0205405c(self->field_60, count - 1);
+    elem = DArray_GetItem(self->field_60, count - 1);
     if (func_0206220c(self, self->field_50 + elem->f0, elem->f4) == 0) {
         return 0;
     }

@@ -17,31 +17,31 @@ typedef struct {
     unsigned int spare : 16;
     int tail[2];
 } Obj;
-extern int func_0201d428(Obj *o);
-extern int func_0201e564(Obj *o);
-extern void *func_02006bf0(void *name, int heap, int flags);
+extern int GraphicsLoad_Init(Obj *o);
+extern int GraphicsLoad_Run(Obj *o);
+extern void *File_Load(void *name, int heap, int flags);
 extern void Task_Invoke(void *p);
 typedef struct { unsigned short id; char pad[0x32]; } Entry;
 extern Entry data_ov008_021b2670[];
 typedef struct { char pad[0x34]; int mode; } State;
-extern State data_02103fcc;
+extern State gSharedState;
 extern const signed char gOv008_PathSmallPackJapanese[];
 extern const signed char gOv008_PathSmallPack[];
 void Ov008_LoadSmallPackPicture(int index, int slot) {
     Obj obj;
     signed char name[0x20];
-    if (data_02103fcc.mode == 0) {
+    if (gSharedState.mode == 0) {
         OS_SPrintf(name, gOv008_PathSmallPackJapanese, data_ov008_021b2670[index].id);
     } else {
         OS_SPrintf(name, gOv008_PathSmallPack, data_ov008_021b2670[index].id);
     }
-    func_0201d428(&obj);
-    obj.task = func_02006bf0(name, 4, 0);
+    GraphicsLoad_Init(&obj);
+    obj.task = File_Load(name, 4, 0);
     obj.mode = 9;
     obj.y = ((slot * 12) + 0x2ab) << 7;
     obj.enabled = 1;
     obj.priority = 7;
-    func_0201e564(&obj);
+    GraphicsLoad_Run(&obj);
     Task_Invoke(obj.task);
 }
 

@@ -13,12 +13,12 @@ extern struct Pending data_ov002_022d008c;
 extern struct Player data_ov002_022cf08c[];
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_022106c4(int a, int b, int c);
-extern void func_ov002_022903f0(int, int, int (*)(int,int,int));
+extern void Ov002_AiPickTarget(int, int, int (*)(int,int,int));
 extern void func_ov002_02259204(int arg0);
-extern int func_ov002_0225930c(void);
+extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_021d792c(void *arg0, int arg1);
 extern int func_ov002_021c37e4(void *, int);
-extern unsigned int func_0202b854(int id);
+extern unsigned int Card_GetLevel(int id);
 extern int func_ov002_021f495c(struct F021f4a4c_Self *self, int unused1);
 int func_ov002_021f8ed0(struct Obj *self, int arg) {
     switch (data_ov002_022ce1a8.step) {
@@ -29,13 +29,13 @@ int func_ov002_021f8ed0(struct Obj *self, int arg) {
         }
         func_ov002_021ae320(self->side, 0x29);
         if (data_ov002_022cd664[self->side] == 1)
-            func_ov002_022903f0(self->side, 2, func_ov002_022106c4);
+            Ov002_AiPickTarget(self->side, 2, func_ov002_022106c4);
         else
             func_ov002_02259204((int)func_ov002_022106c4);
         data_ov002_022ce1a8.step++;
         return 0;
     case 1:
-        if (func_ov002_0225930c() != 0) {
+        if (Ov002_IsTargetPicked() != 0) {
             void *side = data_ov002_022d008c.side;
             int index = data_ov002_022d008c.index;
             func_ov002_021d792c(side, index);
@@ -45,7 +45,7 @@ int func_ov002_021f8ed0(struct Obj *self, int arg) {
                     self->result = func_ov002_021c37e4(side, card->value * 2 + card->bit);
                 }
             } else {
-                self->result = func_0202b854(data_ov002_022cf08c[(u32)side & 1].cards[index].id);
+                self->result = Card_GetLevel(data_ov002_022cf08c[(u32)side & 1].cards[index].id);
             }
             data_ov002_022ce1a8.step++;
             return 0;

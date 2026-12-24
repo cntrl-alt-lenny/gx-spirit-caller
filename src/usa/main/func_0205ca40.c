@@ -1,14 +1,14 @@
 /* func_0205ca40: teardown via arg1 (=p). arg0 unused.
- *   func_02054de0(p->+8, 2); func_02054dfc(p->+8)
+ *   func_02054de0(p->+8, 2); Gs_CloseSocket(p->+8)
  *   free(p->+0x18); p->+0x18=0; free(p->+0x28); p->+0x28=0
  *   if (p->+0x38) { func_020540d4(p->+0x38); p->+0x38=0; }
  *   free(p)
  */
 
-extern void func_02045364(void *p);
+extern void GsMem_Free(void *p);
 extern void func_020540d4(void *p);
-extern void func_02054de0(void *p, int v);
-extern void func_02054dfc(void *p);
+extern int func_02054de0(void *p, int v);
+extern int Gs_CloseSocket(void *p);
 
 typedef struct {
     char  _pad_00[0x8];
@@ -23,12 +23,12 @@ typedef struct {
 
 void func_0205ca40(void *unused, Teardown *p) {
     func_02054de0(p->f8, 2);
-    func_02054dfc(p->f8);
-    func_02045364(p->f18); p->f18 = 0;
-    func_02045364(p->f28); p->f28 = 0;
+    Gs_CloseSocket(p->f8);
+    GsMem_Free(p->f18); p->f18 = 0;
+    GsMem_Free(p->f28); p->f28 = 0;
     if (p->f38 != 0) {
         func_020540d4(p->f38);
         p->f38 = 0;
     }
-    func_02045364(p);
+    GsMem_Free(p);
 }

@@ -2,21 +2,20 @@
 
 struct S021e7918 { u16 id; u16 b0:1; u16 bits1_5:5; u16 spare:6; u16 mode:2; u16 top:2; u16 pad4:6; u16 serial:9; u16 top4:1; };
 
-extern int func_0202de9c(int unused0);
-extern int func_0202df78(int a, int b);
-extern int func_0202e864(int id);
-extern int func_0202ed90(int a0);
-extern int func_0202f050(int x);
-/* Original consumes r0 although the existing C definition discards it. */
+extern int Card_GetFrame(int unused0);
+extern int Card_HasSameName(int a, int b);
+extern int Card_IsNinja(int id);
+extern int Card_IsDestinyHero(int a0);
+extern int Card_IsAncientGear(int x);
 extern int func_ov002_021b3014(int arg0, int arg1, int arg2);
-extern int func_ov002_021b90a8(int arg0, int arg1);
-extern int func_ov002_021b9ecc(int player, int idx);
-extern int func_ov002_021ba104(int a, int b, int c);
-extern int func_ov002_021c1a2c(int player, int idx, int id);
-extern int func_ov002_021c8470(int a, int b);
-extern int func_ov002_021c84e0(int player, int slot);
-extern int func_ov002_021c8950(int player, int slot, int exclude);
-extern int func_ov002_021c93cc(int a, int b, int bit);
+extern int Ov002_IsNormalMonsterInSlot(int arg0, int arg1);
+extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_CanChangeControl(int player, int idx, int id);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotLevel(int player, int slot);
+extern int Ov002_GetSlotTypeExceptSerial(int player, int slot, int exclude);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 extern int func_ov002_021e7918(struct S021e7918 *self, int a, int b);
 int func_ov002_021e797c(struct S021e7918 *self, int player, int idx) {
     Ov002Slot *base = data_ov002_022cf16c.players[player & 1].slots;
@@ -25,18 +24,18 @@ int func_ov002_021e797c(struct S021e7918 *self, int player, int idx) {
     int type;
     int card;
     int arg = source <= 10 ? data_ov002_022cf16c.players[self->b0 & 1].slots[source].serial : 0;
-    type = func_ov002_021c8950(player, idx, arg);
+    type = Ov002_GetSlotTypeExceptSerial(player, idx, arg);
     if (idx >= 5) return 0;
     if (base[idx].card.id == 0) return 0;
     if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) return 0;
-    card = func_ov002_021b9ecc(player, idx);
+    card = Ov002_GetSlotCardId(player, idx);
     switch (self->id) {
     case 0x1231: case 0x1514:
         return player == self->b0 ? 1 : -1;
     case 0x1318:
         return player == self->b0 ? 1 : 0;
     case 0x1322: case 0x1466: case 0x169a: case 0x1877:
-        if (self->b0 != player) { if (func_ov002_021c1a2c(player, idx, self->id) != 0) return 1; } return -1;
+        if (self->b0 != player) { if (Ov002_CanChangeControl(player, idx, self->id) != 0) return 1; } return -1;
     case 0x18d1:
         return self->b0 != player ? 1 : 0;
     case 0xfee:
@@ -44,7 +43,7 @@ int func_ov002_021e797c(struct S021e7918 *self, int player, int idx) {
         if (self->b0 != player) return -1;
         return func_ov002_021b3014(player, idx, 0xfee) != 0 ? -1 : 1;
     case 0x10e3:
-        if (func_0202df78(card, 0xfe4) != 0 || card == 0xfe5) return 1; return 0;
+        if (Card_HasSameName(card, 0xfe4) != 0 || card == 0xfe5) return 1; return 0;
     case 0x1232: return card == 0x1114;
     case 0x12d3: return card == 0x1296;
     case 0x1467:
@@ -56,20 +55,20 @@ int func_ov002_021e797c(struct S021e7918 *self, int player, int idx) {
         }
     case 0x1496: return card == 0x1414;
     case 0x150a:
-        if (self->mode == 1) return func_ov002_021c8470(player, idx) < 0x514; return 1;
-    case 0x159e: return func_ov002_021c8470(player, idx) <= 1000;
-    case 0x16cc: return func_0202e864(card);
-    case 0x1759: return func_ov002_021c84e0(player, idx) == 1;
+        if (self->mode == 1) return Ov002_GetSlotAttack(player, idx) < 0x514; return 1;
+    case 0x159e: return Ov002_GetSlotAttack(player, idx) <= 1000;
+    case 0x16cc: return Card_IsNinja(card);
+    case 0x1759: return Ov002_GetSlotLevel(player, idx) == 1;
     case 0x17a0:
         if (self->b0 != player) return 0;
-        if (func_ov002_021b90a8(player, idx) == 0) return 0;
-        return func_ov002_021c84e0(player, idx) <= 3;
+        if (Ov002_IsNormalMonsterInSlot(player, idx) == 0) return 0;
+        return Ov002_GetSlotLevel(player, idx) <= 3;
     case 0x17fa:
-        if (func_ov002_021c84e0(player, idx) > 6) return 0;
-        return func_0202de9c(id) == 3;
+        if (Ov002_GetSlotLevel(player, idx) > 6) return 0;
+        return Card_GetFrame(id) == 3;
     case 0x17fb:
-        if (func_ov002_021c84e0(player, idx) > 6) return 0;
-        return func_0202de9c(id) == 2;
+        if (Ov002_GetSlotLevel(player, idx) > 6) return 0;
+        return Card_GetFrame(id) == 2;
     case 0x18d0:
         switch (card) {
         case 0x185a: case 0x18b8: case 0x18b9:
@@ -79,8 +78,8 @@ int func_ov002_021e797c(struct S021e7918 *self, int player, int idx) {
         }
     case 0x1909: return card == 0x18a9;
     case 0x1980:
-        if (type == 15) { if (func_ov002_021c8470(player, idx) <= 0x5dc) return 1; } return 0;
-    case 0x1989: return func_ov002_021ba104(player, idx, 0x18f9);
+        if (type == 15) { if (Ov002_GetSlotAttack(player, idx) <= 0x5dc) return 1; } return 0;
+    case 0x1989: return Ov002_SlotMatchesCardId(player, idx, 0x18f9);
     case 0x19b0: return card == 0x194e;
     case 0x19d8:
         switch (card) {
@@ -90,11 +89,11 @@ int func_ov002_021e797c(struct S021e7918 *self, int player, int idx) {
             return 0;
         }
     case 0x1a69:
-        if (func_0202ed90(card) == 0) return 0; return self->b0 != player ? -1 : 1;
-    case 0x1a9e: return func_0202ed90(card);
-    case 0x1aba: case 0x1abc: return func_0202f050(card);
+        if (Card_IsDestinyHero(card) == 0) return 0; return self->b0 != player ? -1 : 1;
+    case 0x1a9e: return Card_IsDestinyHero(card);
+    case 0x1aba: case 0x1abc: return Card_IsAncientGear(card);
     case 0x1b1c:
-        if (type != 15) return 0; return func_ov002_021c93cc(player, idx, 1);
+        if (type != 15) return 0; return Ov002_SlotHasAttribute(player, idx, 1);
     case 0x15b0:
         if (func_ov002_021e7918(self, player, idx) == 0) return 0;
         if (card != 0x1580) return -(card == 0x15d8);
@@ -167,12 +166,12 @@ int func_ov002_021e797c(struct S021e7918 *self, int player, int idx) {
     case 0x10da: return type == 11;
     case 0x10d5: return type == 3;
     case 0x130d: case 0x130e: return type != 7;
-    case 0x10ea: return func_ov002_021c93cc(player, idx, 5);
-    case 0x10db: return func_ov002_021c93cc(player, idx, 3);
-    case 0x1234: case 0x12ee: return func_ov002_021c93cc(player, idx, 4);
-    case 0x10d9: case 0x1242: return func_ov002_021c93cc(player, idx, 1);
-    case 0x12ef: return func_ov002_021c93cc(player, idx, 6);
-    case 0x10d4: return func_ov002_021c93cc(player, idx, 2);
+    case 0x10ea: return Ov002_SlotHasAttribute(player, idx, 5);
+    case 0x10db: return Ov002_SlotHasAttribute(player, idx, 3);
+    case 0x1234: case 0x12ee: return Ov002_SlotHasAttribute(player, idx, 4);
+    case 0x10d9: case 0x1242: return Ov002_SlotHasAttribute(player, idx, 1);
+    case 0x12ef: return Ov002_SlotHasAttribute(player, idx, 6);
+    case 0x10d4: return Ov002_SlotHasAttribute(player, idx, 2);
     case 0x1286: case 0x1366: case 0x1370: case 0x15e6: case 0x1880: case 0x1881: case 0x19bd: case 0x19d7: case 0x1a18: return -1;
     default: return 1;
     }

@@ -1,6 +1,6 @@
 /* func_ov002_021b1c00: read pointer field at offset 0xd10 of `data_ov002_022d008c`.
  *
- * Sibling of func_020085b8 (offset 0).
+ * Sibling of Sleep_IsDisabled (offset 0).
  *
  *     ldr r0, .L_xxxx
  *     ldr r0, [r0, #0xd10]

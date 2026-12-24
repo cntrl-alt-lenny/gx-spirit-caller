@@ -15,7 +15,7 @@ typedef struct {
 } Dummy;
 
 extern SideData data_ov002_022cd73c;
-extern FlagData data_021040ac;
+extern FlagData gSharedState;
 
 extern void func_ov002_0229e27c(void *p);
 extern void func_ov002_0229e85c(void *p);
@@ -45,7 +45,7 @@ void func_ov002_022a9cac(u8 *self)
 
     q = (Card *)(self + 0x1b8);
     for (i = 0; i < 2; i++) {
-        if (data_021040ac.flags & 8) {
+        if (gSharedState.flags & 8) {
             for (j = 0; j < 5; j++) {
                 func_ov002_0229d5c0(&q[j]);
             }

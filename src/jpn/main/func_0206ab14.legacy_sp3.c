@@ -7,7 +7,7 @@ struct S {
 struct P { unsigned char *cur; };
 struct Two { unsigned char a,b; };
 extern char data_02101cd0[], data_02101cf8[], data_02101d18[];
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int func_020aace8(const char *s);
 extern int func_0206b050(struct S *p);
 extern void func_0206ae2c(struct S *p);
@@ -17,7 +17,7 @@ extern void func_0206af78(unsigned char **a0,int a1,int *a2);
 extern void func_0206aff8(char **pdst,char *src,int *padv);
 extern void func_0206af44(int *a0,int a1,int a2,int *a3);
 extern int func_02054c84(int sock, const void *buf, int len, int flags);
-extern int func_02045398(int a);
+extern int GsMem_Alloc(int a);
 extern void *__memcpy(void *dst,const void *src,unsigned long n);
 int func_0206ab14(struct S *p,char *a,char *b,u32 flags,int extra) {
  unsigned char buffer[0x300];
@@ -25,7 +25,7 @@ int func_0206ab14(struct S *p,char *a,char *b,u32 flags,int extra) {
  unsigned char *cur;
  unsigned short len;
  int result;
- if(p->state != 1) func_020a6c60(data_02101cf8,data_02101cd0,0,0x20a);
+ if(p->state != 1) Assert_Fail(data_02101cf8,data_02101cd0,0,0x20a);
  if(a == 0) a = data_02101d18;
  if(b == 0) b = data_02101d18;
  if((u32)func_020aace8(a) > 0x100) return 6;
@@ -54,7 +54,7 @@ int func_0206ab14(struct S *p,char *a,char *b,u32 flags,int extra) {
  p->state = 3;
  p->f5c8 = 0;
  if(p->mem == 0) {
- p->mem = func_02045398(0x1000);
+ p->mem = GsMem_Alloc(0x1000);
  if(p->mem == 0) return 5;
  p->pos = 0;
  }

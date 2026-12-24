@@ -1,7 +1,7 @@
-/* func_ov002_0228db8c: thunk to func_ov002_021c848c. */
+/* func_ov002_0228db8c: thunk to Ov002_GetSlotBaseAttack. */
 
-extern int func_ov002_021c848c(int player, int idx);
+extern int Ov002_GetSlotBaseAttack(int player, int idx);
 
 int func_ov002_0228db8c(int player, int idx) {
-    return func_ov002_021c848c(player, idx);
+    return Ov002_GetSlotBaseAttack(player, idx);
 }

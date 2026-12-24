@@ -1,2 +1,6 @@
-void func_ov005_021ad058(int unused0) {}
-void func_ov005_021ad05c(void) {}
+/* gOv005_Keyboard was a C++ object: its constructor and its destructor, both empty. */
+void Ov005_ConstructKeyboard(void *unused0) {
+}
+
+void Ov005_DestructKeyboard(void *unused) {
+}

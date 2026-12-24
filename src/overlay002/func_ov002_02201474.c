@@ -6,7 +6,7 @@
  *     ldrh  r1, [r0, #2]              ; r1 = raw, r0 = self preserved
  *     lsl   r1, r1, #31
  *     lsr   r1, r1, #31              ; r1 = bit0
- *     bl    func_ov002_021ff2b8       ; helper(self, bit0)
+ *     bl    Ov002_CountFreeMonsterZonesFor       ; helper(self, bit0)
  *     cmp   r0, #0
  *     movne r0, #1
  *     moveq r0, #0
@@ -28,8 +28,8 @@ struct F02201474_Self {
     struct F02201474_F2 f2;
 };
 
-extern int func_ov002_021ff2b8(struct F02201474_Self *self, unsigned int bit0);
+extern int Ov002_CountFreeMonsterZonesFor(struct F02201474_Self *self, unsigned int bit0);
 
 int func_ov002_02201474(struct F02201474_Self *self) {
-    return func_ov002_021ff2b8(self, self->f2.bit0) != 0;
+    return Ov002_CountFreeMonsterZonesFor(self, self->f2.bit0) != 0;
 }

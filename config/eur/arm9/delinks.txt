@@ -422,11 +422,11 @@ src/main/func_02000c44.c:
 
 
 
-src/main/func_02000c4c.c:
+src/main/Scene_RequestByMode.c:
     complete
     .text start:0x02000c4c end:0x02000cb4
 
-src/main/func_02000cb4.c:
+src/main/Scene_GetMode.c:
     complete
     .text start:0x02000cb4 end:0x02000cc4
 
@@ -436,71 +436,71 @@ src/main/func_02000cb4.c:
 
 
 
-src/main/func_02000cc4.c:
+src/main/Scene_Push.c:
     complete
     .text start:0x02000cc4 end:0x02000d0c
 
-src/main/func_02000d0c.c:
+src/main/Scene_RecordCurrent.c:
     complete
     .text start:0x02000d0c end:0x02000d4c
 
-src/main/func_02000d4c.c:
+src/main/Scene_Pop.c:
     complete
     .text start:0x02000d4c end:0x02000d9c
 
-src/main/func_02000d9c.c:
+src/main/Scene_ResumeSaved.c:
     complete
     .text start:0x02000d9c end:0x02000e34
 
-src/main/func_02000e34.c:
+src/main/Scene_Reset.c:
     complete
     .text start:0x02000e34 end:0x02000e70
 
-src/main/func_02000e70.c:
+src/main/Scene_LeaveTitle.c:
     complete
     .text start:0x02000e70 end:0x02000ec8
 
-src/main/func_02000ec8.c:
+src/main/Scene_StartNewGame.c:
     complete
     .text start:0x02000ec8 end:0x02000ef8
 
-src/main/func_02000ef8.c:
+src/main/Scene_ReturnToPrevious.c:
     complete
     .text start:0x02000ef8 end:0x02000f84
 
-src/main/func_02000f84.c:
+src/main/Scene_StartNext.c:
     complete
     .text start:0x02000f84 end:0x02000fc8
 
-src/main/func_02000fc8.c:
+src/main/Scene_FollowStoryFromMapOrRoom.c:
     complete
     .text start:0x02000fc8 end:0x0200111c
 
-src/main/func_0200111c.c:
+src/main/Scene_FollowStoryFromAcademy.c:
     complete
     .text start:0x0200111c end:0x0200127c
 
-src/main/func_0200127c.c:
+src/main/Scene_LeaveMapOrRoom.c:
     complete
     .text start:0x0200127c end:0x02001448
 
-src/main/func_02001448.c:
+src/main/Scene_LeaveAcademy.c:
     complete
     .text start:0x02001448 end:0x02001540
 
-src/main/func_02001540.c:
+src/main/Scene_Run.c:
     complete
     .text start:0x02001540 end:0x020018d4
 
-src/main/func_020018d4.c:
+src/main/Text_LoadFonts.c:
     complete
     .text start:0x020018d4 end:0x0200197c
 
-src/main/func_0200197c.c:
+src/main/Text_LoadFontsTo.c:
     complete
     .text start:0x0200197c end:0x02001a34
 
-src/main/func_02001a34.c:
+src/main/Text_LoadHalfWidthFonts.c:
     complete
     .text start:0x02001a34 end:0x02001b18
 
@@ -508,32 +508,32 @@ src/main/func_02001b18.c:
     complete
     .text start:0x02001b18 end:0x02001ba4
 
-src/main/func_02001ba4.c:
+src/main/Text_FreeFonts.c:
     complete
     .text start:0x02001ba4 end:0x02001bc8
 
 
-src/main/func_02001bc8.c:
+src/main/Palette_MakeGradient.c:
     complete
     .text start:0x02001bc8 end:0x02001c98
 
-src/main/func_02001c98.c:
+src/main/Text_SetColours.c:
     complete
     .text start:0x02001c98 end:0x02001cd0
 
-src/main/func_02001cd0.c:
+src/main/Text_SetOwnColours.c:
     complete
     .text start:0x02001cd0 end:0x02001d0c
 
-src/main/func_02001d0c.c:
+src/main/Text_InitArea.c:
     complete
     .text start:0x02001d0c end:0x02001d68
 
-src/main/func_02001d68.c:
+src/main/Text_SetLanguage.c:
     complete
     .text start:0x02001d68 end:0x02001d84
 
-src/main/func_02001d84.c:
+src/main/Text_SetSpacing.c:
     complete
     .text start:0x02001d84 end:0x02001d98
 
@@ -541,19 +541,19 @@ src/main/func_02001d84.c:
 
 
 
-src/main/func_02001d98.c:
+src/main/Text_SetSpaceWidth.c:
     complete
     .text start:0x02001d98 end:0x02001dc4
 
-src/main/func_02001dc4.c:
+src/main/Text_SetDelay.c:
     complete
     .text start:0x02001dc4 end:0x02001ddc
 
-src/main/func_02001ddc.c:
+src/main/Text_StartTyping.c:
     complete
     .text start:0x02001ddc end:0x02001e40
 
-src/main/func_02001e40.c:
+src/main/Text_GetEndPoint.c:
     complete
     .text start:0x02001e40 end:0x02001e54
 
@@ -561,7 +561,7 @@ src/main/func_02001e40.c:
 
 
 
-src/main/func_02001e54.c:
+src/main/Text_GetRest.c:
     complete
     .text start:0x02001e54 end:0x02001e5c
 
@@ -579,22 +579,22 @@ src/main/func_02001e54.c:
 
 
 
-src/main/func_02001e5c.c:
+src/main/Text_IsFinished.c:
     complete
     .text start:0x02001e5c end:0x02001e84
 
-src/main/func_02001e84.c:
+src/main/Text_IsFull.c:
     complete
     .text start:0x02001e84 end:0x02001e94
 
 
 
 
-src/main/func_02001e94.c:
+src/main/Text_WriteMap.c:
     complete
     .text start:0x02001e94 end:0x02001ef4
 
-src/main/func_02001ef4.c:
+src/main/Text_SetPadding.c:
     complete
     .text start:0x02001ef4 end:0x02001f18
 
@@ -642,11 +642,11 @@ src/main/func_02003a4c.c:
     complete
     .text start:0x02003a4c end:0x02003ac0
 
-src/main/func_02003ac0.c:
+src/main/Text_DrawGlyph.c:
     complete
     .text start:0x02003ac0 end:0x02003b14
 
-libs/nitro/func_02003b14.legacy.c:
+libs/nitro/Text_SkipGlyph.legacy.c:
     complete
     .text start:0x02003b14 end:0x02003b18
 src/main/func_02003b18.c:
@@ -681,11 +681,11 @@ src/main/func_020048c0.c:
     complete
     .text start:0x020048c0 end:0x02004ef4
 
-src/main/func_02004ef4.c:
+src/main/Text_Layout.c:
     complete
     .text start:0x02004ef4 end:0x02004f58
 
-src/main/func_02004f58.legacy_sp3.c:
+src/main/Text_Draw.legacy_sp3.c:
     complete
     .text start:0x02004f58 end:0x02004f88
 
@@ -693,15 +693,15 @@ src/main/func_02004f88.legacy_sp3.c:
     complete
     .text start:0x02004f88 end:0x02004fb8
 
-src/main/func_02004fb8.c:
+src/main/Text_Measure.c:
     complete
     .text start:0x02004fb8 end:0x02004fe8
 
-src/main/func_02004fe8.c:
+src/main/Text_DrawWithDropShadow.c:
     complete
     .text start:0x02004fe8 end:0x02005088
 
-src/main/func_02005088.c:
+src/main/Text_DrawWithOutline.c:
     complete
     .text start:0x02005088 end:0x02005188
 
@@ -717,39 +717,39 @@ src/main/func_02005210.legacy_sp3.c:
     complete
     .text start:0x02005210 end:0x02005240
 
-src/main/func_02005240.c:
+src/main/Text_DrawOwn.c:
     complete
     .text start:0x02005240 end:0x02005298
 
-src/main/func_02005298.c:
+src/main/Text_DrawOwnWithDropShadow.c:
     complete
     .text start:0x02005298 end:0x02005374
 
-src/main/func_02005374.c:
+src/main/Text_DrawOwnWithOutline.c:
     complete
     .text start:0x02005374 end:0x020054a4
 
-src/main/func_020054a4.sp1p2.c:
+src/main/Text_GetWidth.sp1p2.c:
     complete
     .text start:0x020054a4 end:0x020054f0
 
-src/main/func_020054f0.c:
+src/main/Text_GetWidthWithAdvance.c:
     complete
     .text start:0x020054f0 end:0x02005554
 
-src/main/func_02005554.c:
+src/main/Text_GetWidthWithSpaces.c:
     complete
     .text start:0x02005554 end:0x020055b4
 
-src/main/func_020055b4.c:
+src/main/Text_UpdateTyping.c:
     complete
     .text start:0x020055b4 end:0x020056a4
 
-src/main/func_020056a4.c:
+src/main/Keys_Update.c:
     complete
     .text start:0x020056a4 end:0x020057c8
 
-src/main/func_020057c8.c:
+src/main/Keys_SetFastRepeat.c:
     complete
     .text start:0x020057c8 end:0x020057dc
 
@@ -757,23 +757,23 @@ src/main/func_020057c8.c:
 
 
 
-src/main/func_020057dc.c:
+src/main/Scene_SetFunction.c:
     complete
     .text start:0x020057dc end:0x02005800
 
-src/main/func_02005800.c:
+src/main/VBlank_SetCallback.c:
     complete
     .text start:0x02005800 end:0x0200583c
 
-src/main/func_0200583c.c:
+src/main/VBlank_SetWirelessCallback.c:
     complete
     .text start:0x0200583c end:0x02005878
 
-src/main/func_02005878.c:
+src/main/VBlank_SetSoundCallback.c:
     complete
     .text start:0x02005878 end:0x020058b4
 
-src/main/func_020058b4.c:
+src/main/VBlank_ClearCallback.c:
     complete
     .text start:0x020058b4 end:0x020058f0
 
@@ -788,87 +788,87 @@ src/main/func_020058f0.c:
     complete
     .text start:0x020058f0 end:0x0200592c
 
-src/main/func_0200592c.c:
+src/main/Screen_Reset.c:
     complete
     .text start:0x0200592c end:0x020059b0
 
-src/main/func_020059b0.c:
+src/main/Array_FindSorted.c:
     complete
     .text start:0x020059b0 end:0x02005a60
 
-src/main/func_02005a60.c:
+src/main/Array_RemoveDuplicates.c:
     complete
     .text start:0x02005a60 end:0x02005b38
 
-src/main/func_02005b38.c:
+src/main/SpriteList_GetAffine.c:
     complete
     .text start:0x02005b38 end:0x02005b74
 
-src/main/func_02005b74.c:
+src/main/SpriteList_Init.c:
     complete
     .text start:0x02005b74 end:0x02005bfc
 
-src/main/func_02005bfc.c:
+src/main/SpriteList_Create.c:
     complete
     .text start:0x02005bfc end:0x02005c60
 
-src/main/func_02005c60.c:
+src/main/SpriteList_Free.c:
     complete
     .text start:0x02005c60 end:0x02005ca0
 
-src/main/func_02005ca0.c:
+src/main/SpriteList_Clear.c:
     complete
     .text start:0x02005ca0 end:0x02005d0c
 
-src/main/func_02005d0c.c:
+src/main/SpriteList_HideAll.c:
     complete
     .text start:0x02005d0c end:0x02005d54
 
-src/main/func_02005d54.c:
+src/main/SpriteList_LinkEntry.c:
     complete
     .text start:0x02005d54 end:0x02005dac
 
-src/main/func_02005dac.c:
+src/main/SpriteList_Add.c:
     complete
     .text start:0x02005dac end:0x02005e20
 
-src/main/func_02005e20.c:
+src/main/SpriteList_Send.c:
     complete
     .text start:0x02005e20 end:0x02005ee0
 
-src/main/func_02005ee0.c:
+src/main/Touch_Init.c:
     complete
     .text start:0x02005ee0 end:0x02005f2c
 
-src/main/func_02005f2c.c:
+src/main/Touch_Update.c:
     complete
     .text start:0x02005f2c end:0x02006110
 
-src/main/func_02006110.c:
+src/main/Touch_GetPoint.c:
     complete
     .text start:0x02006110 end:0x0200612c
 
-src/main/func_0200612c.c:
+src/main/Touch_GetStartPoint.c:
     complete
     .text start:0x0200612c end:0x02006148
 
-src/main/func_02006148.c:
+src/main/Touch_GetReleasePoint.c:
     complete
     .text start:0x02006148 end:0x02006164
 
-src/main/func_02006164.c:
+src/main/Touch_IsPressed.c:
     complete
     .text start:0x02006164 end:0x0200617c
 
-src/main/func_0200617c.c:
+src/main/Touch_IsReleased.c:
     complete
     .text start:0x0200617c end:0x02006194
 
-src/main/func_02006194.c:
+src/main/Touch_IsHeld.c:
     complete
     .text start:0x02006194 end:0x020061ac
 
-src/main/func_020061ac.c:
+src/main/Touch_IsHeldRaw.c:
     complete
     .text start:0x020061ac end:0x020061bc
 
@@ -877,27 +877,27 @@ src/main/func_020061ac.c:
 
 
 
-src/main/func_020061bc.c:
+src/main/Bits_Count.c:
     complete
     .text start:0x020061bc end:0x02006228
 
-src/main/func_02006228.c:
+src/main/Touch_IsPressedTwice.c:
     complete
     .text start:0x02006228 end:0x02006264
 
-src/main/func_02006264.c:
+src/main/Touch_IsDoubleTapped.c:
     complete
     .text start:0x02006264 end:0x020062cc
 
-src/main/func_020062cc.c:
+src/main/VBlank_StartInterrupt.c:
     complete
     .text start:0x020062cc end:0x02006314
 
-src/main/func_02006314.c:
+src/main/Interrupts_DisableAll.c:
     complete
     .text start:0x02006314 end:0x02006334
 
-src/main/func_02006334.c:
+src/main/Memory_AllocIrqOff.c:
     complete
     .text start:0x02006334 end:0x02006368
 
@@ -921,15 +921,15 @@ src/main/Task_InvokeLockedIrq.c:
 
 
 
-src/main/func_02006394.c:
+src/main/Main_Init.c:
     complete
     .text start:0x02006394 end:0x02006524
 
-src/main/func_02006524.c:
+src/main/VBlank_HandleInterrupt.c:
     complete
     .text start:0x02006524 end:0x020065a8
 
-src/main/func_020065a8.c:
+src/main/Main_RunLoop.c:
     complete
     .text start:0x020065a8 end:0x020067f8
 
@@ -966,75 +966,29 @@ src/main/Task_InvokeLocked.c:
 
 
 
-src/main/func_020068b4.c:
+src/main/Memory_FreeIfGroup.c:
     complete
     .text start:0x020068b4 end:0x020068f4
 
-src/main/func_020068f4.c:
+src/main/Memory_FreeGroup.c:
     complete
     .text start:0x020068f4 end:0x02006918
 
-src/main/func_02006918.c:
+src/main/Memory_FreeGroups.c:
     complete
     .text start:0x02006918 end:0x02006950
 
 
-src/main/func_02006950.c:
+src/main/Memory_Init.c:
     complete
-    .text start:0x02006950 end:0x02006b10
+    .text start:0x02006950 end:0x02007218
     .bss start:0x02104f1c end:0x02104f3c
-
-src/main/func_02006b10.c:
-    complete
-    .text start:0x02006b10 end:0x02006b4c
-
-src/main/func_02006b4c.c:
-    complete
-    .text start:0x02006b4c end:0x02006c0c
-
-src/main/func_02006c0c.c:
-    complete
-    .text start:0x02006c0c end:0x02006e1c
-
-src/main/Task_Invoke.c:
-    complete
-    .text start:0x02006e1c end:0x02006e28
-
-
-
-
-
-
-
-src/main/func_02006e28.c:
-    complete
-    .text start:0x02006e28 end:0x02006ef0
-
-src/main/func_02006ef0.c:
-    complete
-    .text start:0x02006ef0 end:0x020070dc
-
-src/main/func_020070dc.c:
-    complete
-    .text start:0x020070dc end:0x02007104
-
-src/main/func_02007104.c:
-    complete
-    .text start:0x02007104 end:0x020071a4
-
-src/main/func_020071a4.c:
-    complete
-    .text start:0x020071a4 end:0x020071c4
-
-src/main/func_020071c4.c:
-    complete
-    .text start:0x020071c4 end:0x02007218
 
 libs/nitro/func_02007218.legacy.c:
     complete
     .text start:0x02007218 end:0x02007230
 
-src/main/func_02007230.c:
+src/main/Save_HasError.c:
     complete
     .text start:0x02007230 end:0x02007240
 
@@ -1043,15 +997,15 @@ src/main/func_02007230.c:
 
 
 
-src/main/func_02007240.c:
+src/main/Save_GetChecksum.c:
     complete
     .text start:0x02007240 end:0x02007278
 
-src/main/func_02007278.c:
+src/main/Save_SetOwnerName.c:
     complete
     .text start:0x02007278 end:0x02007e8c
 
-src/main/func_02007e8c.c:
+src/main/Save_GetConsoleLanguage.c:
     complete
     .text start:0x02007e8c end:0x02007f38
 
@@ -1059,28 +1013,28 @@ src/main/func_02007f38.c:
     complete
     .text start:0x02007f38 end:0x02007f58
 
-src/main/func_02007f58.c:
+src/main/Save_ResetData.c:
     complete
     .text start:0x02007f58 end:0x02007ff4
 
-src/main/func_02007ff4.c:
+src/main/Save_Init.c:
     complete
     .text start:0x02007ff4 end:0x02008024
 
-src/main/func_02008024.c:
+src/main/Save_CheckBackup.c:
     complete
     .text start:0x02008024 end:0x02008548
     .bss start:0x02104f3c end:0x02104f4c
 
-src/main/func_02008548.c:
+src/main/Save_DeleteAll.c:
     complete
     .text start:0x02008548 end:0x02008598
 
-src/main/func_02008598.c:
+src/main/Save_Exists.c:
     complete
     .text start:0x02008598 end:0x020085b4
 
-src/main/func_020085b4.c:
+src/main/Save_WasDamaged.c:
     complete
     .text start:0x020085b4 end:0x020085c4
 
@@ -1089,7 +1043,7 @@ src/main/func_020085b4.c:
 
 
 
-src/main/func_020085c4.c:
+src/main/Sleep_SetDisabled.c:
     complete
     .text start:0x020085c4 end:0x020085d4
 
@@ -1098,7 +1052,7 @@ src/main/func_020085c4.c:
 
 
 
-src/main/func_020085d4.c:
+src/main/Sleep_IsDisabled.c:
     complete
     .text start:0x020085d4 end:0x020085e4
 
@@ -1107,58 +1061,58 @@ src/main/func_020085d4.c:
 
 
 
-src/main/func_020085e4.c:
+src/main/Save_Read.c:
     complete
     .text start:0x020085e4 end:0x02008888
 
-src/main/func_02008888.c:
+src/main/Save_Write.c:
     complete
     .text start:0x02008888 end:0x02008ac8
 
-src/main/func_02008ac8.c:
+src/main/Save_EraseBlocks.c:
     complete
     .text start:0x02008ac8 end:0x02008c10
 
 libs/nitro/func_02008c10.legacy.c:
     complete
     .text start:0x02008c10 end:0x02008c14
-src/main/func_02008c14.c:
+src/main/Save_FindRecipes.c:
     complete
     .text start:0x02008c14 end:0x02008c84
 
-src/main/func_02008c84.c:
+src/main/Recipe_SetAvailable.c:
     complete
     .text start:0x02008c84 end:0x02008cd4
 
-src/main/func_02008cd4.c:
+src/main/Recipe_UnlockOfDuelist.c:
     complete
     .text start:0x02008cd4 end:0x02008d1c
 
-src/main/func_02008d1c.c:
+src/main/Recipe_IsAvailable.c:
     complete
     .text start:0x02008d1c end:0x02008d60
 
-src/main/func_02008d60.c:
+src/main/Save_ReadRecipe.c:
     complete
     .text start:0x02008d60 end:0x02008f24
 
-src/main/func_02008f24.c:
+src/main/Recipe_Load.c:
     complete
     .text start:0x02008f24 end:0x02008fb8
 
-src/main/func_02008fb8.c:
+src/main/Save_WriteRecipe.c:
     complete
     .text start:0x02008fb8 end:0x020091f4
 
-src/main/func_020091f4.c:
+src/main/Recipe_Save.c:
     complete
     .text start:0x020091f4 end:0x0200924c
 
-src/main/func_0200924c.c:
+src/main/Save_EraseRecipe.c:
     complete
     .text start:0x0200924c end:0x02009278
 
-src/main/func_02009278.c:
+src/main/Recipe_Delete.c:
     complete
     .text start:0x02009278 end:0x020092c8
 
@@ -1166,19 +1120,19 @@ src/main/func_020092c8.c:
     complete
     .text start:0x020092c8 end:0x020092e0
 
-src/main/func_020092e0.c:
+src/main/Save_ReadFriends.c:
     complete
     .text start:0x020092e0 end:0x02009494
 
-src/main/func_02009494.c:
+src/main/Save_WriteFriends.c:
     complete
     .text start:0x02009494 end:0x0200962c
 
-src/main/func_0200962c.c:
+src/main/Save_EraseFriends.c:
     complete
     .text start:0x0200962c end:0x0200974c
 
-src/main/func_0200974c.c:
+src/main/Save_IsGameCleared.c:
     complete
     .text start:0x0200974c end:0x02009758
 
@@ -1191,104 +1145,104 @@ src/main/PlayerTitle_Unlock.c:
     complete
     .text start:0x02009758 end:0x020097a4
 
-src/main/func_020097a4.c:
+src/main/PlayerTitle_IsUnlocked.c:
     complete
     .text start:0x020097a4 end:0x020097d4
 
-src/main/func_020097d4.c:
+src/main/Pack_GetPercent.c:
     complete
     .text start:0x020097d4 end:0x020097f0
 
-src/main/func_020097f0.c:
+src/main/PackShop_GetPacksOnSale.c:
     complete
     .text start:0x020097f0 end:0x02009968
 
-src/main/func_02009968.c:
+src/main/Pack_UpdateState.c:
     complete
     .text start:0x02009968 end:0x02009a68
 
-src/main/func_02009a68.c:
+src/main/Pack_TakeNewMark.c:
     complete
     .text start:0x02009a68 end:0x02009ab0
 
-src/main/func_02009ab0.c:
+src/main/Pack_DrawRarities.c:
     complete
     .text start:0x02009ab0 end:0x02009dec
 
-src/main/func_02009dec.c:
+src/main/PackShop_PlanDelivery.c:
     complete
     .text start:0x02009dec end:0x02009e9c
 
-src/main/func_02009e9c.c:
+src/main/PackShop_TakeDelivery.c:
     complete
     .text start:0x02009e9c end:0x02009f50
 
-src/main/func_02009f50.c:
+src/main/PackShop_SellSome.c:
     complete
     .text start:0x02009f50 end:0x0200a014
 
-src/main/func_0200a014.c:
+src/main/Mail_Add.c:
     complete
     .text start:0x0200a014 end:0x0200a19c
 
-src/main/func_0200a19c.c:
+src/main/Mail_SendFromDuelist.c:
     complete
     .text start:0x0200a19c end:0x0200a204
-src/main/func_0200a204.c:
+src/main/Mail_SendAfterThirtyDuels.c:
     complete
     .text start:0x0200a204 end:0x0200a26c
-src/main/func_0200a26c.c:
+src/main/Mail_SendSpecial.c:
     complete
     .text start:0x0200a26c end:0x0200a2f4
-src/main/func_0200a2f4.c:
+src/main/Mail_Get.c:
     complete
     .text start:0x0200a2f4 end:0x0200a380
 
-src/main/func_0200a380.c:
+src/main/Mail_ClearDayMarks.c:
     complete
     .text start:0x0200a380 end:0x0200a3b8
 
-src/main/func_0200a3b8.c:
+src/main/Mail_TakeNew.c:
     complete
     .text start:0x0200a3b8 end:0x0200a40c
 
-src/main/func_0200a40c.c:
+src/main/Mail_HasUnread.c:
     complete
     .text start:0x0200a40c end:0x0200a454
 
-src/main/func_0200a454.c:
+src/main/Mail_ResetOpen.c:
     complete
     .text start:0x0200a454 end:0x0200a488
 
-src/main/func_0200a488.c:
+src/main/Tutorial_ListShown.c:
     complete
     .text start:0x0200a488 end:0x0200a68c
 
-src/main/func_0200a68c.c:
+src/main/Tutorial_TakeCompleted.c:
     complete
     .text start:0x0200a68c end:0x0200a704
 
-src/main/func_0200a704.c:
+src/main/Tutorial_UpdateShown.c:
     complete
     .text start:0x0200a704 end:0x0200a7a4
 
-src/main/func_0200a7a4.c:
+src/main/Puzzle_ListShown.c:
     complete
     .text start:0x0200a7a4 end:0x0200a8b0
 
-src/main/func_0200a8b0.c:
+src/main/Puzzle_TakeCompleted.c:
     complete
     .text start:0x0200a8b0 end:0x0200a928
 
-src/main/func_0200a928.c:
+src/main/Puzzle_UpdateShown.c:
     complete
     .text start:0x0200a928 end:0x0200a994
 
-src/main/func_0200a994.c:
+src/main/Sound_Start.c:
     complete
     .text start:0x0200a994 end:0x0200a9dc
 
-src/main/func_0200a9dc.c:
+src/main/Sound_Stop.c:
     complete
     .text start:0x0200a9dc end:0x0200a9f4
 
@@ -1301,7 +1255,7 @@ src/main/func_0200a9f4.c:
 
 
 
-src/main/func_0200aa00.c:
+src/main/Scene_RunSoundTest.c:
     complete
     .text start:0x0200aa00 end:0x0200aa08
 
@@ -1319,31 +1273,31 @@ src/main/func_0200aa00.c:
 
 
 
-src/main/func_0200aa08.c:
+src/main/Scene_RunLanguageSwitch.c:
     complete
     .text start:0x0200aa08 end:0x0200aa60
 
-src/main/func_0200aa60.c:
+src/main/Scene_DrawConfirmHint.c:
     complete
     .text start:0x0200aa60 end:0x0200aae4
 
-src/main/func_0200aae4.c:
+src/main/Scene_RunSaveReset.c:
     complete
     .text start:0x0200aae4 end:0x0200ab28
 
-src/main/func_0200ab28.c:
+src/main/Scene_RunLoad.c:
     complete
     .text start:0x0200ab28 end:0x0200ab6c
 
-src/main/func_0200ab6c.c:
+src/main/Scene_RunSave.c:
     complete
     .text start:0x0200ab6c end:0x0200abb0
 
-src/main/func_0200abb0.c:
+src/main/Scene_RunGetAllCards.c:
     complete
     .text start:0x0200abb0 end:0x0200ac24
 
-src/main/func_0200ac24.c:
+src/main/Scene_RunCardFlags.c:
     complete
     .text start:0x0200ac24 end:0x0200ac2c
 
@@ -1361,14 +1315,14 @@ src/main/func_0200ac24.c:
 
 
 
-src/main/func_0200ac2c.c:
+src/main/Scene_RunGameReset.c:
     complete
     .text start:0x0200ac2c end:0x0200ac3c
 
 
 
 
-src/main/func_0200ac3c.c:
+src/main/Scene_RunFriendFill.c:
     complete
     .text start:0x0200ac3c end:0x0200ac44
 
@@ -1386,20 +1340,20 @@ src/main/func_0200ac3c.c:
 
 
 
-src/main/func_0200ac44.c:
+src/main/Object3d_InitFade.c:
     complete
     .text start:0x0200ac44 end:0x0200ac60
 
-src/main/func_0200ac60.c:
+src/main/Object3d_UpdateFade.c:
     complete
     .text start:0x0200ac60 end:0x0200ad0c
     .bss start:0x02186a58 end:0x02186a68
 
-src/main/func_0200ad0c.c:
+src/main/Object3d_Init.c:
     complete
     .text start:0x0200ad0c end:0x0200ad90
 
-src/main/func_0200ad90.c:
+src/main/Object3d_Finish.c:
     complete
     .text start:0x0200ad90 end:0x0200adbc
 
@@ -1689,15 +1643,15 @@ src/main/func_0200dd58.c:
     complete
     .text start:0x0200dd58 end:0x0200ddc4
 
-src/main/func_0200ddc4.c:
+src/main/Object3d_Update.c:
     complete
     .text start:0x0200ddc4 end:0x0200e9c4
 
-src/main/func_0200e9c4.c:
+src/main/Object3d_Draw.c:
     complete
     .text start:0x0200e9c4 end:0x0200ed48
 
-src/main/func_0200ed48.c:
+src/main/Object3d_FindFree.c:
     complete
     .text start:0x0200ed48 end:0x0200edb8
 
@@ -1745,7 +1699,7 @@ src/main/func_0200f684.c:
     complete
     .text start:0x0200f684 end:0x0200f854
 
-src/main/func_0200f854.c:
+src/main/TextureVram_Init.c:
     complete
     .text start:0x0200f854 end:0x0200fa90
 
@@ -1879,7 +1833,7 @@ src/main/Player_GetNextLevelExp.c:
     complete
     .text start:0x020117ac end:0x020117dc
 
-src/main/func_020117dc.c:
+src/main/Deck_GetCount.c:
     complete
     .text start:0x020117dc end:0x020117e4
 
@@ -1897,28 +1851,28 @@ src/main/func_020117dc.c:
 
 
 
-src/main/func_020117e4.c:
+src/main/Deck_ChooseForPerson.c:
     complete
     .text start:0x020117e4 end:0x020119dc
 
-src/main/func_020119dc.c:
+src/main/Deck_GetFile.c:
     complete
     .text start:0x020119dc end:0x020119f4
 
-src/main/func_020119f4.c:
+src/main/Deck_GetDuelist.c:
     complete
     .text start:0x020119f4 end:0x02011a14
 
-src/main/func_02011a14.c:
+src/main/Deck_GetName.c:
     complete
     .text start:0x02011a14 end:0x02011a3c
 
-src/main/func_02011a3c.c:
+src/main/Deck_FindByName.c:
     complete
     .text start:0x02011a3c end:0x02011a7c
 
 
-src/main/func_02011a7c.c:
+src/main/Deck_GetLevel.c:
     complete
     .text start:0x02011a7c end:0x02011a94
 
@@ -1926,11 +1880,11 @@ src/main/func_02011a94.c:
     complete
     .text start:0x02011a94 end:0x02011aec
 
-src/main/func_02011aec.c:
+src/main/Duelist_ChooseDeck.c:
     complete
     .text start:0x02011aec end:0x02011b38
 
-src/main/func_02011b38.c:
+src/main/Recipe_GetNumberOfPerson.c:
     complete
     .text start:0x02011b38 end:0x02011b4c
 
@@ -1938,15 +1892,15 @@ src/main/func_02011b38.c:
 
 
 
-src/main/func_02011b4c.c:
+src/main/Recipe_GetDeckFile.c:
     complete
     .text start:0x02011b4c end:0x02011b68
 
-src/main/func_02011b68.c:
+src/main/Recipe_GetDeckName.c:
     complete
     .text start:0x02011b68 end:0x02011b84
 
-src/main/func_02011b84.c:
+src/main/Puzzle_GetCount.c:
     complete
     .text start:0x02011b84 end:0x02011b8c
 
@@ -1964,42 +1918,42 @@ src/main/func_02011b84.c:
 
 
 
-src/main/func_02011b8c.c:
+src/main/Puzzle_GetFile.c:
     complete
     .text start:0x02011b8c end:0x02011b9c
 
 
 
 
-src/main/func_02011b9c.c:
+src/main/Deck_Load.c:
     complete
     .text start:0x02011b9c end:0x02011c6c
 
-src/main/func_02011c6c.c:
+src/main/Deck_MakeRandom.c:
     complete
     .text start:0x02011c6c end:0x020121b4
 
-src/main/func_020121b4.c:
+src/main/Deck_RemoveMissingCards.c:
     complete
     .text start:0x020121b4 end:0x02012418
 
-src/main/func_02012418.c:
+src/main/Deck_GetOwnedPercent.c:
     complete
     .text start:0x02012418 end:0x02012454
 
-src/main/func_02012454.c:
+src/main/Duel_SetDeck.c:
     complete
     .text start:0x02012454 end:0x020124a4
 
-src/main/func_020124a4.c:
+src/main/Duel_GetDeck.c:
     complete
     .text start:0x020124a4 end:0x020124f4
 
-src/main/func_020124f4.c:
+src/main/Duel_SetUpStory.c:
     complete
     .text start:0x020124f4 end:0x02012560
 
-src/main/func_02012560.c:
+src/main/Duel_SetUpPuzzle.c:
     complete
     .text start:0x02012560 end:0x020125ac
 
@@ -2007,23 +1961,23 @@ src/main/func_020125ac.c:
     complete
     .text start:0x020125ac end:0x0201261c
 
-src/main/func_0201261c.c:
+src/main/Duel_RunScene.c:
     complete
     .text start:0x0201261c end:0x02012cc8
 
-src/main/func_02012cc8.c:
+src/main/Duel_RunSelectScene.c:
     complete
     .text start:0x02012cc8 end:0x020138b8
 
-src/main/func_020138b8.c:
+src/main/Save_SetStarterDeck.c:
     complete
     .text start:0x020138b8 end:0x0201397c
 
-src/main/func_0201397c.c:
+src/main/Time_GetPartOfDay.c:
     complete
     .text start:0x0201397c end:0x02013998
 
-src/main/func_02013998.c:
+src/main/Time_GetSlot.c:
     complete
     .text start:0x02013998 end:0x020139a0
 
@@ -2041,14 +1995,14 @@ src/main/func_02013998.c:
 
 
 
-src/main/func_020139a0.c:
+src/main/Time_GetSlotBit.c:
     complete
     .text start:0x020139a0 end:0x020139b4
 
 
 
 
-src/main/func_020139b4.c:
+src/main/SysWork_GetPartOfDay.c:
     complete
     .text start:0x020139b4 end:0x020139c4
 
@@ -2066,7 +2020,7 @@ src/main/func_020139b4.c:
 
 
 
-src/main/func_020139c4.c:
+src/main/SysWork_GetTimeSlot.c:
     complete
     .text start:0x020139c4 end:0x020139d4
 
@@ -2102,11 +2056,11 @@ src/main/func_020139d4.c:
 
 
 
-src/main/func_020139e4.c:
+src/main/SysWork_SetTimeSlot.c:
     complete
     .text start:0x020139e4 end:0x020139fc
 
-src/main/func_020139fc.c:
+src/main/SysWork_AddTime.c:
     complete
     .text start:0x020139fc end:0x02013a38
 
@@ -2339,7 +2293,7 @@ src/main/func_02018a2c.c:
 
 
 
-src/main/func_02018a38.c:
+src/main/SysWork_SetMusic.c:
     complete
     .text start:0x02018a38 end:0x02018a64
 
@@ -2354,7 +2308,7 @@ src/main/func_02018a38.c:
 
 
 
-src/main/func_02018a64.c:
+src/main/SysWork_ClearMusic.c:
     complete
     .text start:0x02018a64 end:0x02018a84
 
@@ -2371,11 +2325,11 @@ src/main/func_02018a64.c:
 
 
 
-src/main/func_02018a84.c:
+src/main/Card_GiveWithData.c:
     complete
     .text start:0x02018a84 end:0x02018abc
 
-src/main/func_02018abc.c:
+src/main/Story_GetPhase.c:
     complete
     .text start:0x02018abc end:0x02018b14
 
@@ -2399,7 +2353,7 @@ src/main/GetSystemWork.c:
 
 
 
-src/main/func_02018b34.c:
+src/main/SysWork_SetNextScene.c:
     complete
     .text start:0x02018b34 end:0x02018b48
 
@@ -2417,7 +2371,7 @@ src/main/func_02018b34.c:
 
 
 
-src/main/func_02018b48.c:
+src/main/SysWork_GetNextScene.c:
     complete
     .text start:0x02018b48 end:0x02018b58
 
@@ -2435,7 +2389,7 @@ src/main/func_02018b48.c:
 
 
 
-src/main/func_02018b58.c:
+src/main/SysWork_IsGameCleared.c:
     complete
     .text start:0x02018b58 end:0x02018b70
 
@@ -2452,7 +2406,7 @@ src/main/func_02018b58.c:
 
 
 
-src/main/func_02018b70.c:
+src/main/SysWork_SetGameCleared.c:
     complete
     .text start:0x02018b70 end:0x02018b94
 
@@ -2469,7 +2423,7 @@ src/main/func_02018b70.c:
 
 
 
-src/main/func_02018b94.c:
+src/main/SysWork_GetStoryEvent.c:
     complete
     .text start:0x02018b94 end:0x02018ba4
 
@@ -2504,19 +2458,19 @@ src/main/SysWork_ClearField0x810.c:
 
 
 
-src/main/func_02018bc0.c:
+src/main/Duelist_GetState.c:
     complete
     .text start:0x02018bc0 end:0x02018be8
 
-src/main/func_02018be8.c:
+src/main/SysWork_Init.c:
     complete
     .text start:0x02018be8 end:0x02018cdc
 
-src/main/func_02018cdc.c:
+src/main/Duelist_IsFirstMeeting.c:
     complete
     .text start:0x02018cdc end:0x02018d1c
 
-src/main/func_02018d1c.c:
+src/main/Deck_LevelToStars.c:
     complete
     .text start:0x02018d1c end:0x02018d58
 
@@ -2530,7 +2484,7 @@ src/main/func_02018d1c.c:
 
 
 
-src/main/func_02018d58.c:
+src/main/Duelist_GetStars.c:
     complete
     .text start:0x02018d58 end:0x02018d98
 
@@ -2544,15 +2498,15 @@ src/main/func_02018e00.c:
     complete
     .text start:0x02018e00 end:0x02018e40
 
-src/main/func_02018e40.c:
+src/main/Duelist_SetMet.c:
     complete
     .text start:0x02018e40 end:0x02018e88
 
-src/main/func_02018e88.c:
+src/main/Duelist_SetPosition.c:
     complete
     .text start:0x02018e88 end:0x02018ecc
 
-src/main/func_02018ecc.c:
+src/main/Duelist_GetPosition.c:
     complete
     .text start:0x02018ecc end:0x02018f2c
 
@@ -2560,7 +2514,7 @@ src/main/SysWork_GetPointDistance.c:
     complete
     .text start:0x02018f2c end:0x02018f80
 
-src/main/func_02018f80.c:
+src/main/Story_GetChapter.c:
     complete
     .text start:0x02018f80 end:0x02018f90
 
@@ -2578,7 +2532,7 @@ src/main/func_02018f80.c:
 
 
 
-src/main/func_02018f90.c:
+src/main/Story_GetPart.c:
     complete
     .text start:0x02018f90 end:0x02018fa0
 
@@ -2596,7 +2550,7 @@ src/main/func_02018f90.c:
 
 
 
-src/main/func_02018fa0.c:
+src/main/Story_AddChapters.c:
     complete
     .text start:0x02018fa0 end:0x02018fbc
 
@@ -2613,11 +2567,11 @@ src/main/func_02018fa0.c:
 
 
 
-src/main/func_02018fbc.c:
+src/main/Story_Advance.c:
     complete
     .text start:0x02018fbc end:0x02019034
 
-src/main/func_02019034.c:
+src/main/SysWork_GetDay.c:
     complete
     .text start:0x02019034 end:0x0201904c
 
@@ -2635,26 +2589,26 @@ src/main/func_02019034.c:
 
 
 
-src/main/func_0201904c.c:
+src/main/SysWork_AddDays.c:
     complete
     .text start:0x0201904c end:0x02019088
 
-src/main/func_02019088.c:
+src/main/SysWork_GetWeekdayAfter.c:
     complete
     .text start:0x02019088 end:0x020190c0
 
-src/main/func_020190c0.c:
+src/main/SysWork_GetWeekday.c:
     complete
     .text start:0x020190c0 end:0x020190d0
 
 
 
 
-src/main/func_020190d0.c:
+src/main/Weekday_IsMondayToFriday.c:
     complete
     .text start:0x020190d0 end:0x020190ec
 
-src/main/func_020190ec.c:
+src/main/SysWork_IsWeekday.c:
     complete
     .text start:0x020190ec end:0x020190fc
 
@@ -2672,11 +2626,11 @@ src/main/func_020190ec.c:
 
 
 
-src/main/func_020190fc.c:
+src/main/SysWork_IsMondayToThursday.c:
     complete
     .text start:0x020190fc end:0x02019124
 
-src/main/func_02019124.c:
+src/main/SysWork_GetTime.c:
     complete
     .text start:0x02019124 end:0x0201913c
 
@@ -2694,7 +2648,7 @@ src/main/func_02019124.c:
 
 
 
-src/main/func_0201913c.c:
+src/main/SysWork_SetTime.c:
     complete
     .text start:0x0201913c end:0x02019160
 
@@ -2711,7 +2665,7 @@ src/main/func_0201913c.c:
 
 
 
-src/main/func_02019160.c:
+src/main/SysWork_SetArea.c:
     complete
     .text start:0x02019160 end:0x02019184
 
@@ -2728,11 +2682,11 @@ src/main/func_02019160.c:
 
 
 
-src/main/func_02019184.c:
+src/main/Duelist_GetArea.c:
     complete
     .text start:0x02019184 end:0x020191cc
 
-src/main/func_020191cc.c:
+src/main/Save_GetSchoolLevel.c:
     complete
     .text start:0x020191cc end:0x020191dc
 
@@ -2741,36 +2695,36 @@ src/main/func_020191cc.c:
 
 
 
-src/main/func_020191dc.c:
+src/main/Duelist_GetDuelsToday.c:
     complete
     .text start:0x020191dc end:0x02019210
-src/main/func_02019210.c:
+src/main/Duelist_GetPerson.c:
     complete
     .text start:0x02019210 end:0x0201934c
 
-src/main/func_0201934c.c:
+src/main/Duelist_GetForPerson.c:
     complete
     .text start:0x0201934c end:0x0201942c
 
-src/main/func_0201942c.c:
+src/main/Duelist_IsSpirit.c:
     complete
     .text start:0x0201942c end:0x02019494
 
 src/main/func_02019494.c:
     complete
     .text start:0x02019494 end:0x02019528
-src/main/func_02019528.c:
+src/main/Duelist_GetShortName.c:
     complete
     .text start:0x02019528 end:0x02019538
 
 
 
 
-src/main/func_02019538.c:
+src/main/Duelist_AddToRecord.c:
     complete
     .text start:0x02019538 end:0x02019594
 
-src/main/func_02019594.c:
+src/main/SysWork_SetDuelResult.c:
     complete
     .text start:0x02019594 end:0x020195b8
 
@@ -2790,7 +2744,7 @@ src/main/func_02019594.c:
 src/main/Duelist_GetRecord.c:
     complete
     .text start:0x020195b8 end:0x020195ec
-src/main/func_020195ec.c:
+src/main/SysWork_GetDuelResult.c:
     complete
     .text start:0x020195ec end:0x02019604
 
@@ -2808,11 +2762,11 @@ src/main/func_020195ec.c:
 
 
 
-src/main/func_02019604.c:
+src/main/Duelist_GetDuelCount.c:
     complete
     .text start:0x02019604 end:0x02019640
 
-src/main/func_02019640.c:
+src/main/SysWork_SetPlace.c:
     complete
     .text start:0x02019640 end:0x02019664
 
@@ -2829,7 +2783,7 @@ src/main/func_02019640.c:
 
 
 
-src/main/func_02019664.c:
+src/main/SysWork_GetPlace.c:
     complete
     .text start:0x02019664 end:0x0201967c
 
@@ -2847,7 +2801,7 @@ src/main/func_02019664.c:
 
 
 
-src/main/func_0201967c.c:
+src/main/SysWork_SetDuelist.c:
     complete
     .text start:0x0201967c end:0x0201969c
 
@@ -2864,7 +2818,7 @@ src/main/func_0201967c.c:
 
 
 
-src/main/func_0201969c.c:
+src/main/SysWork_GetDuelist.c:
     complete
     .text start:0x0201969c end:0x020196b0
 
@@ -2882,7 +2836,7 @@ src/main/func_0201969c.c:
 
 
 
-src/main/func_020196b0.c:
+src/main/Duelist_IsValid.c:
     complete
     .text start:0x020196b0 end:0x020196d8
 
@@ -2938,15 +2892,15 @@ src/main/func_020198ec.c:
     complete
     .text start:0x020198ec end:0x02019940
 
-src/main/func_02019940.c:
+src/main/Duelist_PickCardOfKind.c:
     complete
     .text start:0x02019940 end:0x02019a58
 
-src/main/func_02019a58.c:
+src/main/Duelist_PickCard.c:
     complete
     .text start:0x02019a58 end:0x02019acc
 
-src/main/func_02019acc.c:
+src/main/Closet_AddItem.c:
     complete
     .text start:0x02019acc end:0x02019af4
 
@@ -2960,15 +2914,15 @@ src/main/func_02019acc.c:
 
 
 
-src/main/func_02019af4.c:
+src/main/Duelist_GiveClosetItem.c:
     complete
     .text start:0x02019af4 end:0x02019ce0
 
-src/main/func_02019ce0.c:
+src/main/Duelist_ListClosetItems.c:
     complete
     .text start:0x02019ce0 end:0x02019ea4
 
-src/main/func_02019ea4.c:
+src/main/Duelist_GetMissingItems.c:
     complete
     .text start:0x02019ea4 end:0x02019f94
 
@@ -2988,13 +2942,13 @@ src/main/func_0201a0e0.c:
     complete
     .text start:0x0201a0e0 end:0x0201a110
 
-src/main/func_0201a110.c:
+src/main/Spirit_IsObtained.c:
     complete
     .text start:0x0201a110 end:0x0201a134
-src/main/func_0201a134.c:
+src/main/Spirit_Obtain.c:
     complete
     .text start:0x0201a134 end:0x0201a170
-src/main/func_0201a170.c:
+src/main/Spirit_GetEffect.c:
     complete
     .text start:0x0201a170 end:0x0201a32c
 src/main/func_0201a32c.c:
@@ -3090,52 +3044,52 @@ src/main/func_0201a498.c:
     complete
     .text start:0x0201a498 end:0x0201a4dc
 
-src/main/func_0201a4dc.c:
+src/main/Store_GetClerk.c:
     complete
     .text start:0x0201a4dc end:0x0201a530
 
-src/main/func_0201a530.c:
+src/main/Store_GetPresentCount.c:
     complete
     .text start:0x0201a530 end:0x0201a594
 
-src/main/func_0201a594.c:
+src/main/Store_TakeNewPackMarks.c:
     complete
     .text start:0x0201a594 end:0x0201a5c0
 
-src/main/func_0201a5c0.c:
+src/main/Store_GetCollectedPacks.c:
     complete
     .text start:0x0201a5c0 end:0x0201a5f4
 
-src/main/func_0201a5f4.c:
+src/main/Store_ChooseScripts.c:
     complete
     .text start:0x0201a5f4 end:0x0201a778
 
-src/main/func_0201a778.c:
+src/main/Store_GetScriptPath.c:
     complete
     .text start:0x0201a778 end:0x0201a824
-src/main/func_0201a824.c:
+src/main/ReferenceRoom_IsOpen.c:
     complete
     .text start:0x0201a824 end:0x0201a84c
 
-src/main/func_0201a84c.c:
+src/main/ReferenceRoom_ChooseScripts.c:
     complete
     .text start:0x0201a84c end:0x0201a920
 
-src/main/func_0201a920.c:
+src/main/ReferenceRoom_GiveCard.c:
     complete
     .text start:0x0201a920 end:0x0201a9d0
 
-src/main/func_0201a9d0.c:
+src/main/ReferenceRoom_GetScriptPath.c:
     complete
     .text start:0x0201a9d0 end:0x0201aaa0
 
-src/main/func_0201aaa0.c:
+src/main/Academy_GetScriptPath.c:
     complete
     .text start:0x0201aaa0 end:0x0201aabc
 
 
 
-src/main/func_0201aabc.c:
+src/main/SysWork_OpenPlace.c:
     complete
     .text start:0x0201aabc end:0x0201aaf4
 
@@ -3149,7 +3103,7 @@ src/main/func_0201aabc.c:
 
 
 
-src/main/func_0201aaf4.c:
+src/main/Academy_ClosePlace.c:
     complete
     .text start:0x0201aaf4 end:0x0201ab2c
 
@@ -3163,7 +3117,7 @@ src/main/func_0201aaf4.c:
 
 
 
-src/main/func_0201ab2c.c:
+src/main/Academy_GetOpenPlaces.c:
     complete
     .text start:0x0201ab2c end:0x0201ab44
 
@@ -3215,7 +3169,7 @@ src/main/func_0201ab5c.c:
 src/main/func_0201ab80.c:
     complete
     .text start:0x0201ab80 end:0x0201abb0
-src/main/func_0201abb0.c:
+src/main/SysWork_AddMapMark.c:
     complete
     .text start:0x0201abb0 end:0x0201abd4
 
@@ -3232,7 +3186,7 @@ src/main/func_0201abb0.c:
 
 
 
-src/main/func_0201abd4.c:
+src/main/SysWork_RemoveMapMark.c:
     complete
     .text start:0x0201abd4 end:0x0201abfc
 
@@ -3249,7 +3203,7 @@ src/main/func_0201abd4.c:
 
 
 
-src/main/func_0201abfc.c:
+src/main/SysWork_HasMapMark.c:
     complete
     .text start:0x0201abfc end:0x0201ac1c
 
@@ -3266,7 +3220,7 @@ src/main/func_0201abfc.c:
 
 
 
-src/main/func_0201ac1c.c:
+src/main/SysWork_GetNextMapMark.c:
     complete
     .text start:0x0201ac1c end:0x0201ac60
 
@@ -3284,7 +3238,7 @@ src/main/func_0201ac60.c:
 
 
 
-src/main/func_0201ac84.c:
+src/main/Duelist_CountDuel.c:
     complete
     .text start:0x0201ac84 end:0x0201ad90
 
@@ -3310,27 +3264,27 @@ src/main/func_0201ada0.c:
 
 
 
-src/main/func_0201adb0.c:
+src/main/SysWork_StartNewDay.c:
     complete
     .text start:0x0201adb0 end:0x0201af80
 
-src/main/func_0201af80.c:
+src/main/DuelistSpot_Find.c:
     complete
     .text start:0x0201af80 end:0x0201afdc
 
-src/main/func_0201afdc.c:
+src/main/Area_PickDuelists.c:
     complete
     .text start:0x0201afdc end:0x0201b504
 
-src/main/func_0201b504.c:
+src/main/Area_PlaceDuelists.c:
     complete
     .text start:0x0201b504 end:0x0201b5d0
 
-src/main/func_0201b5d0.c:
+src/main/Area_PlaceAllDuelists.c:
     complete
     .text start:0x0201b5d0 end:0x0201b60c
 
-src/main/func_0201b60c.c:
+src/main/SysWork_SetVisitEventSeen.c:
     complete
     .text start:0x0201b60c end:0x0201b630
 
@@ -3345,7 +3299,7 @@ src/main/func_0201b60c.c:
 
 
 
-src/main/func_0201b630.c:
+src/main/SysWork_IsVisitEventSeen.c:
     complete
     .text start:0x0201b630 end:0x0201b648
 
@@ -3360,7 +3314,7 @@ src/main/func_0201b630.c:
 
 
 
-src/main/func_0201b648.c:
+src/main/Area_ClearAllDuelists.c:
     complete
     .text start:0x0201b648 end:0x0201b690
 
@@ -3374,25 +3328,25 @@ src/main/func_0201b6c4.c:
 
 
 
-src/main/func_0201b6d4.c:
+src/main/MapPlace_GetBit.c:
     complete
     .text start:0x0201b6d4 end:0x0201b6e4
 
 
 
 
-src/main/func_0201b6e4.c:
+src/main/MapPlace_IsOpen.c:
     complete
     .text start:0x0201b6e4 end:0x0201b708
 
-src/main/func_0201b708.c:
+src/main/MapPlace_Open.c:
     complete
     .text start:0x0201b708 end:0x0201b730
 
-src/main/func_0201b730.c:
+src/main/MapPlace_Close.c:
     complete
     .text start:0x0201b730 end:0x0201b75c
-src/main/func_0201b75c.c:
+src/main/MapPlace_GetBits.c:
     complete
     .text start:0x0201b75c end:0x0201b770
 
@@ -3407,11 +3361,11 @@ src/main/func_0201b75c.c:
 
 
 
-src/main/func_0201b770.c:
+src/main/MapPlace_GetOpenNow.c:
     complete
     .text start:0x0201b770 end:0x0201b7b4
 
-src/main/func_0201b7b4.c:
+src/main/SysWork_MarkStoryDay.c:
     complete
     .text start:0x0201b7b4 end:0x0201b7e0
 
@@ -3425,7 +3379,7 @@ src/main/func_0201b7b4.c:
 
 
 
-src/main/func_0201b7e0.c:
+src/main/StoryEvent_GetTrigger.c:
     complete
     .text start:0x0201b7e0 end:0x0201b7fc
 
@@ -3459,7 +3413,7 @@ src/main/func_0201b82c.c:
     complete
     .text start:0x0201b82c end:0x0201bba4
 
-src/main/func_0201bba4.c:
+src/main/Story_LoadGoHomeScript.c:
     complete
     .text start:0x0201bba4 end:0x0201bbc8
 
@@ -3473,23 +3427,23 @@ src/main/func_0201bba4.c:
 
 
 
-src/main/func_0201bbc8.c:
+src/main/StoryEvent_CheckGoHome.c:
     complete
     .text start:0x0201bbc8 end:0x0201bc3c
 
-src/main/func_0201bc3c.c:
+src/main/Story_LoadGoToScript.c:
     complete
     .text start:0x0201bc3c end:0x0201bd30
 
-src/main/func_0201bd30.c:
+src/main/StoryEvent_CheckGoToSchool.c:
     complete
     .text start:0x0201bd30 end:0x0201bddc
 
-src/main/func_0201bddc.c:
+src/main/StoryEvent_Prepare.c:
     complete
     .text start:0x0201bddc end:0x0201be64
 
-src/main/func_0201be64.c:
+src/main/SysWork_CanSleep.c:
     complete
     .text start:0x0201be64 end:0x0201be98
 
@@ -3522,7 +3476,7 @@ src/main/func_0201bf04.c:
 src/main/func_0201bf4c.c:
     complete
     .text start:0x0201bf4c end:0x0201bf80
-src/main/func_0201bf80.c:
+src/main/Story_LoadDuelistScript.c:
     complete
     .text start:0x0201bf80 end:0x0201bfb4
 
@@ -3530,7 +3484,7 @@ src/main/func_0201bfb4.c:
     complete
     .text start:0x0201bfb4 end:0x0201c198
 
-src/main/func_0201c198.c:
+src/main/StoryEvent_SetTrigger.c:
     complete
     .text start:0x0201c198 end:0x0201c1bc
 
@@ -3545,102 +3499,102 @@ src/main/func_0201c198.c:
 
 
 
-src/main/func_0201c1bc.c:
+src/main/Story_StartChapterScript.c:
     complete
     .text start:0x0201c1bc end:0x0201c1e0
 
-src/main/func_0201c1e0.c:
+src/main/Story_LoadResultScript.c:
     complete
     .text start:0x0201c1e0 end:0x0201c224
 
-src/main/func_0201c224.c:
+src/main/Duelist_GiveCard.c:
     complete
     .text start:0x0201c224 end:0x0201c2a8
 
-src/main/func_0201c2a8.c:
+src/main/StoryEvent_HandleDuelEnd.c:
     complete
     .text start:0x0201c2a8 end:0x0201c498
 
-src/main/func_0201c498.c:
+src/main/PlayerTitle_CheckSpirits.c:
     complete
     .text start:0x0201c498 end:0x0201c560
-src/main/func_0201c560.c:
+src/main/PlayerTitle_CheckRecipes.c:
     complete
     .text start:0x0201c560 end:0x0201c5b4
 
-src/main/func_0201c5b4.c:
+src/main/PlayerTitle_CheckDuelists.c:
     complete
     .text start:0x0201c5b4 end:0x0201c64c
-src/main/func_0201c64c.c:
+src/main/Mail_CheckThirtyDuels.c:
     complete
     .text start:0x0201c64c end:0x0201c6a0
 
-src/main/func_0201c6a0.c:
+src/main/Story_PrepareScript.c:
     complete
     .text start:0x0201c6a0 end:0x0201c99c
 
-src/main/func_0201c99c.c:
+src/main/Wireless_OnSent.c:
     complete
     .text start:0x0201c99c end:0x0201d47c
     .bss start:0x0218febc end:0x02191e20
 
-src/main/func_0201d47c.c:
+src/main/GraphicsLoad_Init.c:
     complete
     .text start:0x0201d47c end:0x0201d4b4
 
-src/main/func_0201d4b4.c:
+src/main/Layer_GetMap.c:
     complete
     .text start:0x0201d4b4 end:0x0201d530
 
-src/main/func_0201d530.c:
+src/main/Layer_GetTiles.c:
     complete
     .text start:0x0201d530 end:0x0201d5c0
 
-src/main/func_0201d5c0.c:
+src/main/Layer_SetSpriteMapping.c:
     complete
     .text start:0x0201d5c0 end:0x0201d5e8
 
-src/main/func_0201d5e8.c:
+src/main/Layer_GetSpriteMapping.c:
     complete
     .text start:0x0201d5e8 end:0x0201d620
 
-src/main/func_0201d620.c:
+src/main/GraphicsFile_FindBlock.c:
     complete
     .text start:0x0201d620 end:0x0201d6b4
 
-src/main/func_0201d6b4.c:
+src/main/GraphicsFile_GetMapEntrySize.c:
     complete
     .text start:0x0201d6b4 end:0x0201d6d4
 
-src/main/func_0201d6d4.c:
+src/main/GraphicsFile_GetPaletteSize.c:
     complete
     .text start:0x0201d6d4 end:0x0201d6f8
 
-src/main/func_0201d6f8.c:
+src/main/GraphicsFile_GetMap.c:
     complete
     .text start:0x0201d6f8 end:0x0201d710
 
-src/main/func_0201d710.c:
+src/main/GraphicsFile_GetBackgroundTiles.c:
     complete
     .text start:0x0201d710 end:0x0201d738
 
-src/main/func_0201d738.c:
+src/main/GraphicsFile_GetSpriteTiles.c:
     complete
     .text start:0x0201d738 end:0x0201d760
 
-src/main/func_0201d760.c:
+src/main/GraphicsFile_GetPalette.c:
     complete
     .text start:0x0201d760 end:0x0201d778
 
-src/main/func_0201d778.c:
+src/main/GraphicsLoad_LoadPalette.c:
     complete
     .text start:0x0201d778 end:0x0201d910
 
-src/main/func_0201d910.c:
+src/main/GraphicsLoad_CopyMap.c:
     complete
     .text start:0x0201d910 end:0x0201da1c
 
-src/main/func_0201da1c.c:
+src/main/GraphicsLoad_WriteMap.c:
     complete
     .text start:0x0201da1c end:0x0201ddac
 
@@ -3648,26 +3602,26 @@ src/main/func_0201ddac.c:
     complete
     .text start:0x0201ddac end:0x0201de34
 
-src/main/func_0201de34.c:
+src/main/GraphicsLoad_LoadBackground.c:
     complete
     .text start:0x0201de34 end:0x0201e4cc
 
-src/main/func_0201e4cc.c:
+src/main/GraphicsLoad_LoadSprites.c:
     complete
     .text start:0x0201e4cc end:0x0201e5b8
 
-src/main/func_0201e5b8.c:
+src/main/GraphicsLoad_Run.c:
     complete
     .text start:0x0201e5b8 end:0x0201e66c
 
-src/main/func_0201e66c.c:
+src/main/Texture_Load.c:
     complete
     .text start:0x0201e66c end:0x0201e7e0
 
 libs/nitro/func_0201e7e0.legacy.c:
     complete
     .text start:0x0201e7e0 end:0x0201e7e4
-src/main/func_0201e7e4.c:
+src/main/CellAnimation_IsPlaying.c:
     complete
     .text start:0x0201e7e4 end:0x0201e7ec
 
@@ -3685,7 +3639,7 @@ src/main/func_0201e7e4.c:
 
 
 
-src/main/func_0201e7ec.c:
+src/main/CellAnimation_SetActive.c:
     complete
     .text start:0x0201e7ec end:0x0201e7f4
 
@@ -3703,7 +3657,7 @@ src/main/func_0201e7ec.c:
 
 
 
-src/main/func_0201e7f4.c:
+src/main/CellAnimation_GetFrame.c:
     complete
     .text start:0x0201e7f4 end:0x0201e800
 
@@ -3712,7 +3666,7 @@ src/main/func_0201e7f4.c:
 
 
 
-src/main/func_0201e800.c:
+src/main/CellAnimation_SetFrame.c:
     complete
     .text start:0x0201e800 end:0x0201e80c
 
@@ -3721,7 +3675,7 @@ src/main/func_0201e800.c:
 
 
 
-src/main/func_0201e80c.c:
+src/main/CellAnimation_GetFrameCount.c:
     complete
     .text start:0x0201e80c end:0x0201e818
 
@@ -3736,105 +3690,105 @@ src/main/func_0201e80c.c:
 
 
 
-src/main/func_0201e818.c:
+src/main/SpriteList_MakeMatrix.c:
     complete
     .text start:0x0201e818 end:0x0201e8c4
 
-src/main/func_0201e8c4.c:
+src/main/SpriteList_SetAffine.c:
     complete
     .text start:0x0201e8c4 end:0x0201e928
 
-src/main/func_0201e928.c:
+src/main/Layer_GetSpriteLayer.c:
     complete
     .text start:0x0201e928 end:0x0201e954
 
-src/main/func_0201e954.c:
+src/main/Layer_GetMappingOfEngine.c:
     complete
     .text start:0x0201e954 end:0x0201e964
 
-src/main/func_0201e964.c:
+src/main/SpriteList_AddCell.c:
     complete
     .text start:0x0201e964 end:0x0201eaa0
 
-src/main/func_0201eaa0.c:
+src/main/SpriteList_AddAnimation.c:
     complete
     .text start:0x0201eaa0 end:0x0201ed08
 
-src/main/func_0201ed08.c:
+src/main/CellAnimation_Alloc.c:
     complete
     .text start:0x0201ed08 end:0x0201ed28
 
-src/main/func_0201ed28.c:
+src/main/SpriteFile_Load.c:
     complete
     .text start:0x0201ed28 end:0x0201ed3c
 
 
-src/main/func_0201ed3c.c:
+src/main/SpriteFile_LoadCells.c:
     complete
     .text start:0x0201ed3c end:0x0201ed74
 
-src/main/func_0201ed74.c:
+src/main/SpriteFile_LoadAnimations.c:
     complete
     .text start:0x0201ed74 end:0x0201edac
 
-src/main/func_0201edac.c:
+src/main/SpriteFile_LoadPicture.c:
     complete
     .text start:0x0201edac end:0x0201ede4
 
-src/main/func_0201ede4.c:
+src/main/SpriteFile_LoadPalette.c:
     complete
     .text start:0x0201ede4 end:0x0201ee1c
 
-src/main/func_0201ee1c.c:
+src/main/SpriteFile_SendPalette.c:
     complete
     .text start:0x0201ee1c end:0x0201ef10
 
-src/main/func_0201ef10.c:
+src/main/Layer_GetSpriteEngine.c:
     complete
     .text start:0x0201ef10 end:0x0201ef3c
 
-src/main/func_0201ef3c.c:
+src/main/SpriteSet_Free.c:
     complete
     .text start:0x0201ef3c end:0x0201ef90
 
-src/main/func_0201ef90.c:
+src/main/SpriteSet_Load.c:
     complete
     .text start:0x0201ef90 end:0x0201f090
 
-src/main/func_0201f090.c:
+src/main/CellAnimation_CreateAll.c:
     complete
     .text start:0x0201f090 end:0x0201f0f4
 
-src/main/func_0201f0f4.c:
+src/main/Wh_GetErrorName.c:
     complete
     .text start:0x0201f0f4 end:0x02020d84
     .bss start:0x02191f40 end:0x02194340
 
-src/main/func_02020d84.c:
+src/main/ErrorScreen_Show.c:
     complete
     .text start:0x02020d84 end:0x02020ff8
 
-src/main/func_02020ff8.c:
+src/main/ErrorScreen_HaltOnRead.c:
     complete
     .text start:0x02020ff8 end:0x02021008
 
-src/main/func_02021008.c:
+src/main/ErrorScreen_HaltOnWrite.c:
     complete
     .text start:0x02021008 end:0x02021018
 
-src/main/func_02021018.c:
+src/main/ErrorScreen_ShowDamagedSave.c:
     complete
     .text start:0x02021018 end:0x02021064
 
-src/main/func_02021064.c:
+src/main/ScriptPlayer_Init.c:
     complete
     .text start:0x02021064 end:0x020210b8
 
-src/main/func_020210b8.c:
+src/main/ScriptPlayer_Finish.c:
     complete
     .text start:0x020210b8 end:0x0202111c
 
-src/main/func_0202111c.c:
+src/main/ScriptPlayer_Update.c:
     complete
     .text start:0x0202111c end:0x0202147c
     .bss start:0x02194340 end:0x02197434
@@ -3846,7 +3800,7 @@ src/main/func_0202111c.c:
 
 
 
-src/main/func_0202147c.c:
+src/main/Script_Start.c:
     complete
     .text start:0x0202147c end:0x020214ac
 
@@ -3854,7 +3808,7 @@ src/main/func_020214ac.c:
     complete
     .text start:0x020214ac end:0x020215d8
 
-src/main/func_020215d8.c:
+src/main/Script_IsOpen.c:
     complete
     .text start:0x020215d8 end:0x020215ec
 
@@ -3866,22 +3820,22 @@ src/main/func_020215ec.c:
     complete
     .text start:0x020215ec end:0x0202162c
 
-src/main/func_0202162c.c:
+src/main/Script_GetCurrent.c:
     complete
     .text start:0x0202162c end:0x02021650
 
-src/main/func_02021650.c:
+src/main/Script_SetCloseCallback.c:
     complete
     .text start:0x02021650 end:0x02021660
 
 
 
 
-src/main/func_02021660.c:
+src/main/Script_FindObject.c:
     complete
     .text start:0x02021660 end:0x020216b0
 
-src/main/func_020216b0.c:
+src/main/ScriptObject_SetValue.c:
     complete
     .text start:0x020216b0 end:0x020216bc
 
@@ -3899,15 +3853,15 @@ src/main/func_020216bc.c:
 
 
 
-src/main/func_020216c8.c:
+src/main/Script_UpdateAll.c:
     complete
     .text start:0x020216c8 end:0x02021934
 
-src/main/func_02021934.c:
+src/main/Script_DrawAll.c:
     complete
     .text start:0x02021934 end:0x02021a3c
 
-src/main/func_02021a3c.c:
+src/main/Script_CreateObjects.c:
     complete
     .text start:0x02021a3c end:0x02021b28
 
@@ -3915,7 +3869,7 @@ src/main/func_02021b28.c:
     complete
     .text start:0x02021b28 end:0x02021b38
 
-src/main/func_02021b38.c:
+src/main/Script_InitShared.c:
     complete
     .text start:0x02021b38 end:0x02021bac
     .bss start:0x02197434 end:0x0219a8dc
@@ -3927,7 +3881,7 @@ src/main/func_02021bac.c:
     complete
     .text start:0x02021bac end:0x02021c0c
 
-src/main/func_02021c0c.c:
+src/main/Script_CountFrame.c:
     complete
     .text start:0x02021c0c end:0x02021c28
 
@@ -3957,11 +3911,11 @@ src/main/func_02021cbc.c:
     complete
     .text start:0x02021cbc end:0x02021cd8
 
-src/main/func_02021cd8.c:
+src/main/ScriptObject_RunCommand.c:
     complete
     .text start:0x02021cd8 end:0x02022224
 
-src/main/func_02022224.c:
+src/main/Script_GetFrame.c:
     complete
     .text start:0x02022224 end:0x02022234
 
@@ -3970,11 +3924,11 @@ src/main/func_02022224.c:
 
 
 
-src/main/func_02022234.c:
+src/main/Script_SetSharedValue.c:
     complete
     .text start:0x02022234 end:0x0202224c
 
-src/main/func_0202224c.c:
+src/main/Script_GetSharedValue.c:
     complete
     .text start:0x0202224c end:0x02022260
 
@@ -3989,7 +3943,7 @@ src/main/func_02022260.c:
 
 
 
-src/main/func_02022270.c:
+src/main/ScriptObject_GetValue.c:
     complete
     .text start:0x02022270 end:0x0202227c
 
@@ -4004,7 +3958,7 @@ src/main/func_02022270.c:
 
 
 
-src/main/func_0202227c.c:
+src/main/Script_SetPath.c:
     complete
     .text start:0x0202227c end:0x02022290
 
@@ -4021,15 +3975,15 @@ src/main/func_02022290.c:
 
 
 
-src/main/func_020222a0.c:
+src/main/ScriptObject_Calculate.c:
     complete
     .text start:0x020222a0 end:0x02022430
 
-src/main/func_02022430.c:
+src/main/ScriptObject_Compare.c:
     complete
     .text start:0x02022430 end:0x020224c0
 
-src/main/func_020224c0.c:
+src/main/ScriptObject_ReadOperand.c:
     complete
     .text start:0x020224c0 end:0x0202250c
 
@@ -4061,7 +4015,7 @@ src/main/func_0202290c.c:
     complete
     .text start:0x0202290c end:0x02022a80
 
-src/main/func_02022a80.c:
+src/main/Vector_Interpolate.c:
     complete
     .text start:0x02022a80 end:0x02022af4
 
@@ -4077,7 +4031,7 @@ src/main/func_02022d54.c:
     complete
     .text start:0x02022d54 end:0x02022ee4
 
-src/main/func_02022ee4.c:
+src/main/LoadQueue_Run.c:
     complete
     .text start:0x02022ee4 end:0x02023188
 
@@ -4430,19 +4384,19 @@ src/main/func_0202acec.c:
     complete
     .text start:0x0202acec end:0x0202adf8
 
-src/main/func_0202adf8.c:
+src/main/CardData_SetWork.c:
     complete
     .text start:0x0202adf8 end:0x0202ae1c
 
-src/main/func_0202ae1c.c:
+src/main/CardData_Load.c:
     complete
     .text start:0x0202ae1c end:0x0202af40
 
-src/main/func_0202af40.c:
+src/main/CardData_Free.c:
     complete
     .text start:0x0202af40 end:0x0202b0b4
 
-src/main/func_0202b0b4.c:
+src/main/Card_GetIndex.c:
     complete
     .text start:0x0202b0b4 end:0x0202b0e0
 
@@ -4452,7 +4406,7 @@ src/main/func_0202b0b4.c:
 
 
 
-src/main/func_0202b0e0.c:
+src/main/Card_GetId.c:
     complete
     .text start:0x0202b0e0 end:0x0202b100
 
@@ -4462,22 +4416,22 @@ src/main/func_0202b0e0.c:
 
 
 
-src/main/func_0202b100.c:
+src/main/Card_GetName.c:
     complete
     .text start:0x0202b100 end:0x0202b12c
-src/main/func_0202b12c.c:
+src/main/LocalizedFile_Open.c:
     complete
     .text start:0x0202b12c end:0x0202b1a8
 
-src/main/func_0202b1a8.c:
+src/main/Card_GetRubyName.c:
     complete
     .text start:0x0202b1a8 end:0x0202b294
 
-src/main/func_0202b294.c:
+src/main/Card_ReadText.c:
     complete
     .text start:0x0202b294 end:0x0202b31c
 
-src/main/func_0202b31c.c:
+src/main/Card_GetData.c:
     complete
     .text start:0x0202b31c end:0x0202b33c
 
@@ -4487,7 +4441,7 @@ src/main/func_0202b31c.c:
 
 
 
-src/main/func_0202b33c.c:
+src/main/Card_GetSortOrder.c:
     complete
     .text start:0x0202b33c end:0x0202b360
 
@@ -4497,15 +4451,15 @@ src/main/func_0202b33c.c:
 
 
 
-src/main/func_0202b360.c:
+src/main/Card_ReadGenres.c:
     complete
     .text start:0x0202b360 end:0x0202b3d4
 
-src/main/func_0202b3d4.c:
+src/main/Card_HasGenre.c:
     complete
     .text start:0x0202b3d4 end:0x0202b410
 
-src/main/func_0202b410.c:
+src/main/Card_LoadLinks.c:
     complete
     .text start:0x0202b410 end:0x0202b43c
 
@@ -4577,11 +4531,11 @@ src/main/func_0202b4d4.c:
 
 
 
-src/main/func_0202b4f4.c:
+src/main/Card_ListLinked.c:
     complete
     .text start:0x0202b4f4 end:0x0202b6b4
 
-src/main/func_0202b6b4.c:
+src/main/Card_GetRarity.c:
     complete
     .text start:0x0202b6b4 end:0x0202b6cc
 
@@ -4591,7 +4545,7 @@ src/main/func_0202b6b4.c:
 
 
 
-src/main/func_0202b6cc.c:
+src/main/Card_GetPack.c:
     complete
     .text start:0x0202b6cc end:0x0202b6e4
 
@@ -4601,15 +4555,15 @@ src/main/func_0202b6cc.c:
 
 
 
-src/main/func_0202b6e4.c:
+src/main/Pack_ListCards.c:
     complete
     .text start:0x0202b6e4 end:0x0202b74c
 
-src/main/func_0202b74c.c:
+src/main/Card_FindByPassword.c:
     complete
     .text start:0x0202b74c end:0x0202b7cc
 
-src/main/func_0202b7cc.c:
+src/main/DialogText_Get.c:
     complete
     .text start:0x0202b7cc end:0x0202b7ec
 
@@ -4619,7 +4573,7 @@ src/main/func_0202b7cc.c:
 
 
 
-src/main/func_0202b7ec.c:
+src/main/Card_GetTypeName.c:
     complete
     .text start:0x0202b7ec end:0x0202b80c
 
@@ -4629,7 +4583,7 @@ src/main/func_0202b7ec.c:
 
 
 
-src/main/func_0202b80c.c:
+src/main/Card_GetKindName.c:
     complete
     .text start:0x0202b80c end:0x0202b830
 
@@ -4639,7 +4593,7 @@ src/main/func_0202b80c.c:
 
 
 
-src/main/func_0202b830.c:
+src/main/Card_GetAttributeName.c:
     complete
     .text start:0x0202b830 end:0x0202b854
 
@@ -4649,7 +4603,7 @@ src/main/func_0202b830.c:
 
 
 
-src/main/func_0202b854.c:
+src/main/Card_GetIconName.c:
     complete
     .text start:0x0202b854 end:0x0202b878
 
@@ -4658,7 +4612,7 @@ src/main/func_0202b854.c:
 
 
 
-src/main/func_0202b878.c:
+src/main/Card_GetType.c:
     complete
     .text start:0x0202b878 end:0x0202b890
 
@@ -4668,7 +4622,7 @@ src/main/func_0202b878.c:
 
 
 
-src/main/func_0202b890.c:
+src/main/Card_GetAttribute.c:
     complete
     .text start:0x0202b890 end:0x0202b8a8
 
@@ -4678,7 +4632,7 @@ src/main/func_0202b890.c:
 
 
 
-src/main/func_0202b8a8.c:
+src/main/Card_GetLevel.c:
     complete
     .text start:0x0202b8a8 end:0x0202b8c0
 
@@ -4688,7 +4642,7 @@ src/main/func_0202b8a8.c:
 
 
 
-src/main/func_0202b8c0.c:
+src/main/Card_GetIcon.c:
     complete
     .text start:0x0202b8c0 end:0x0202b8d8
 
@@ -4698,7 +4652,7 @@ src/main/func_0202b8c0.c:
 
 
 
-src/main/func_0202b8d8.c:
+src/main/Card_GetKind.c:
     complete
     .text start:0x0202b8d8 end:0x0202b8f0
 
@@ -4708,42 +4662,42 @@ src/main/func_0202b8d8.c:
 
 
 
-src/main/func_0202b8f0.c:
+src/main/Card_GetAttack.c:
     complete
     .text start:0x0202b8f0 end:0x0202b920
 
-src/main/func_0202b920.c:
+src/main/Card_GetDefence.c:
     complete
     .text start:0x0202b920 end:0x0202b950
 
-src/main/func_0202b950.c:
+src/main/Card_GetAttackOrUnknown.c:
     complete
     .text start:0x0202b950 end:0x0202b980
 
-src/main/func_0202b980.c:
+src/main/Card_GetDefenceOrUnknown.c:
     complete
     .text start:0x0202b980 end:0x0202b9b0
 
-src/main/func_0202b9b0.c:
+src/main/Card_GetDeckLimit.c:
     complete
     .text start:0x0202b9b0 end:0x0202b9ec
-src/main/func_0202b9ec.c:
+src/main/Card_GetOwnedCount.c:
     complete
     .text start:0x0202b9ec end:0x0202ba38
 
-src/main/func_0202ba38.c:
+src/main/Card_SetOwnedCount.c:
     complete
     .text start:0x0202ba38 end:0x0202ba94
 
-src/main/func_0202ba94.c:
+src/main/Card_Give.c:
     complete
     .text start:0x0202ba94 end:0x0202bae4
 
-src/main/func_0202bae4.c:
+src/main/Card_Take.c:
     complete
     .text start:0x0202bae4 end:0x0202bb0c
 
-src/main/func_0202bb0c.c:
+src/main/Card_SetObtained.c:
     complete
     .text start:0x0202bb0c end:0x0202bb20
 
@@ -4751,7 +4705,7 @@ src/main/func_0202bb0c.c:
 
 
 
-src/main/func_0202bb20.c:
+src/main/Card_WasObtained.c:
     complete
     .text start:0x0202bb20 end:0x0202bb30
 
@@ -4783,7 +4737,7 @@ src/main/func_0202bb54.c:
 
 
 
-src/main/func_0202bb64.c:
+src/main/Card_SetNew.c:
     complete
     .text start:0x0202bb64 end:0x0202bb78
 
@@ -4791,7 +4745,7 @@ src/main/func_0202bb64.c:
 
 
 
-src/main/func_0202bb78.c:
+src/main/Card_IsNew.c:
     complete
     .text start:0x0202bb78 end:0x0202bb88
 
@@ -4799,7 +4753,7 @@ src/main/func_0202bb78.c:
 
 
 
-src/main/func_0202bb88.c:
+src/main/Card_ClearNewMarks.c:
     complete
     .text start:0x0202bb88 end:0x0202bbc8
 
@@ -4851,41 +4805,41 @@ src/main/func_0202bc24.c:
 
 
 
-src/main/func_0202bc38.c:
+src/main/Card_SetMark.c:
     complete
     .text start:0x0202bc38 end:0x0202bc84
 
-src/main/func_0202bc84.c:
+src/main/Card_HasMark.c:
     complete
     .text start:0x0202bc84 end:0x0202bcb0
 src/main/func_0202bcb0.c:
     complete
     .text start:0x0202bcb0 end:0x0202be4c
 
-src/main/func_0202be4c.c:
+src/main/Card_LoadSmallPicture.c:
     complete
     .text start:0x0202be4c end:0x0202befc
-src/main/func_0202befc.c:
+src/main/Card_LoadTexture16.c:
     complete
     .text start:0x0202befc end:0x0202bf90
 
-src/main/func_0202bf90.c:
+src/main/Card_LoadTexture128.c:
     complete
     .text start:0x0202bf90 end:0x0202c028
 
-src/main/func_0202c028.c:
+src/main/Card_GetPasswordPrice.c:
     complete
     .text start:0x0202c028 end:0x0202c070
 
-src/main/func_0202c070.c:
+src/main/GameText_Load.c:
     complete
     .text start:0x0202c070 end:0x0202c0c0
 
-src/main/func_0202c0c0.c:
+src/main/GameText_Get.c:
     complete
     .text start:0x0202c0c0 end:0x0202c1ac
 
-src/main/func_0202c1ac.c:
+src/main/GameText_Free.c:
     complete
     .text start:0x0202c1ac end:0x0202c208
 
@@ -4893,44 +4847,44 @@ src/main/func_0202c1ac.c:
 
 
 
-src/main/func_0202c208.c:
+src/main/GameText_GetCardType.c:
     complete
     .text start:0x0202c208 end:0x0202c228
 
-src/main/func_0202c228.c:
+src/main/GameText_GetCardAttribute.c:
     complete
     .text start:0x0202c228 end:0x0202c24c
 
-src/main/func_0202c24c.c:
+src/main/PackText_SetWork.c:
     complete
     .text start:0x0202c24c end:0x0202c270
 
-src/main/func_0202c270.c:
+src/main/PackText_Load.c:
     complete
     .text start:0x0202c270 end:0x0202c334
 
-src/main/func_0202c334.c:
+src/main/PackText_LoadNames.c:
     complete
     .text start:0x0202c334 end:0x0202c3c8
 
-src/main/func_0202c3c8.c:
+src/main/PackText_Free.c:
     complete
     .text start:0x0202c3c8 end:0x0202c44c
 
-src/main/func_0202c44c.c:
+src/main/PackText_GetName.c:
     complete
     .text start:0x0202c44c end:0x0202c46c
 
-src/main/func_0202c46c.c:
+src/main/PackText_GetText.c:
     complete
     .text start:0x0202c46c end:0x0202c490
 
-src/main/func_0202c490.c:
+src/main/MonsterPicture_SetWork.c:
     complete
     .text start:0x0202c490 end:0x0202c4b4
 
 
-src/main/func_0202c4b4.c:
+src/main/MonsterPicture_FreeIndex.c:
     complete
     .text start:0x0202c4b4 end:0x0202c4e8
 
@@ -4941,7 +4895,7 @@ src/main/func_0202c4b4.c:
 
 
 
-src/main/func_0202c4e8.c:
+src/main/MonsterPicture_LoadIndex.c:
     complete
     .text start:0x0202c4e8 end:0x0202c518
 src/main/func_0202c518.c:
@@ -4951,27 +4905,27 @@ src/main/func_0202c518.c:
 
 
 
-src/main/func_0202c528.c:
+src/main/MonsterPicture_Find.c:
     complete
     .text start:0x0202c528 end:0x0202c6ac
 
-src/main/func_0202c6ac.c:
+src/main/MonsterPicture_Load.c:
     complete
     .text start:0x0202c6ac end:0x0202c730
 
-src/main/func_0202c730.c:
+src/main/Layer_IsOnSubEngine.c:
     complete
     .text start:0x0202c730 end:0x0202c770
 
-src/main/func_0202c770.c:
+src/main/Layer_GetPlaneBit.c:
     complete
     .text start:0x0202c770 end:0x0202c7e8
 
-src/main/func_0202c7e8.c:
+src/main/Layer_SetScroll.c:
     complete
     .text start:0x0202c7e8 end:0x0202c93c
 
-src/main/func_0202c93c.c:
+src/main/CardText_GetState.c:
     complete
     .text start:0x0202c93c end:0x0202c948
 
@@ -4986,7 +4940,7 @@ src/main/func_0202c93c.c:
 
 
 
-src/main/func_0202c948.c:
+src/main/CardText_Init.c:
     complete
     .text start:0x0202c948 end:0x0202c9a0
 
@@ -5008,7 +4962,7 @@ src/main/func_0202c9b0.c:
 
 
 
-src/main/func_0202c9c0.c:
+src/main/CardText_SetVisible.c:
     complete
     .text start:0x0202c9c0 end:0x0202cc8c
 
@@ -5016,27 +4970,27 @@ src/main/func_0202cc8c.c:
     complete
     .text start:0x0202cc8c end:0x0202cca4
 
-src/main/func_0202cca4.c:
+src/main/CardText_SetCard.c:
     complete
     .text start:0x0202cca4 end:0x0202cdf8
 
-src/main/func_0202cdf8.c:
+src/main/CardText_HasMore.c:
     complete
     .text start:0x0202cdf8 end:0x0202ce24
 
-src/main/func_0202ce24.c:
+src/main/CardText_TurnPage.c:
     complete
     .text start:0x0202ce24 end:0x0202ce78
 
-src/main/func_0202ce78.c:
+src/main/Text_DrawWithRuby.c:
     complete
     .text start:0x0202ce78 end:0x0202cffc
 
-src/main/func_0202cffc.c:
+src/main/CardText_DrawName.c:
     complete
     .text start:0x0202cffc end:0x0202d194
 
-src/main/func_0202d194.legacy_sp3.c:
+src/main/CardText_StartPage.legacy_sp3.c:
     complete
     .text start:0x0202d194 end:0x0202d1d8
 
@@ -5044,39 +4998,39 @@ src/main/func_0202d1d8.c:
     complete
     .text start:0x0202d1d8 end:0x0202d2dc
 
-src/main/func_0202d2dc.c:
+src/main/CardText_LoadIconPicture.c:
     complete
     .text start:0x0202d2dc end:0x0202d3c4
 
-src/main/func_0202d3c4.c:
+src/main/CardText_LoadAttributePicture.c:
     complete
     .text start:0x0202d3c4 end:0x0202d4a8
 
-src/main/func_0202d4a8.c:
+src/main/CardText_LoadEffectPicture.c:
     complete
     .text start:0x0202d4a8 end:0x0202d558
 
-src/main/func_0202d558.c:
+src/main/CardText_DrawData.c:
     complete
     .text start:0x0202d558 end:0x0202d9a0
 
-src/main/func_0202d9a0.c:
+src/main/CardText_Update.c:
     complete
     .text start:0x0202d9a0 end:0x0202d9f8
 
-src/main/func_0202d9f8.c:
+src/main/CardText_Draw.c:
     complete
     .text start:0x0202d9f8 end:0x0202de9c
 
-src/main/func_0202de9c.c:
+src/main/Card_GetFrame.c:
     complete
     .text start:0x0202de9c end:0x0202df78
 
-src/main/func_0202df78.c:
+src/main/Card_HasSameName.c:
     complete
     .text start:0x0202df78 end:0x0202e234
 
-src/main/func_0202e234.c:
+src/main/Card_IsMonster.c:
     complete
     .text start:0x0202e234 end:0x0202e258
 
@@ -5093,68 +5047,68 @@ src/main/func_0202e234.c:
 
 
 
-src/main/func_0202e258.c:
+src/main/Card_IsNormalMonster.c:
     complete
     .text start:0x0202e258 end:0x0202e270
 
 
 
 
-src/main/func_0202e270.c:
+src/main/Card_IsEffectMonster.c:
     complete
     .text start:0x0202e270 end:0x0202e2c8
 
-src/main/func_0202e2c8.c:
+src/main/Card_IsFusion.c:
     complete
     .text start:0x0202e2c8 end:0x0202e2e0
 
 
 
 
-src/main/func_0202e2e0.c:
+src/main/Card_IsRitualMonster.c:
     complete
     .text start:0x0202e2e0 end:0x0202e2f8
 
 
 
 
-src/main/func_0202e2f8.c:
+src/main/Card_IsToken.c:
     complete
     .text start:0x0202e2f8 end:0x0202e310
 
 
 
 
-src/main/func_0202e310.c:
+src/main/Card_IsToon.c:
     complete
     .text start:0x0202e310 end:0x0202e328
 
 
 
 
-src/main/func_0202e328.c:
+src/main/Card_IsSpirit.c:
     complete
     .text start:0x0202e328 end:0x0202e340
 
 
 
 
-src/main/func_0202e340.c:
+src/main/Card_IsUnion.c:
     complete
     .text start:0x0202e340 end:0x0202e358
 
 
 
 
-src/main/func_0202e358.c:
+src/main/Card_HasToonName.c:
     complete
     .text start:0x0202e358 end:0x0202e42c
 
-src/main/func_0202e42c.c:
+src/main/Card_IsArchfiend.c:
     complete
     .text start:0x0202e42c end:0x0202e5ac
 
-src/main/func_0202e5ac.c:
+src/main/Card_IsGravekeeper.c:
     complete
     .text start:0x0202e5ac end:0x0202e60c
 
@@ -5162,30 +5116,30 @@ src/main/func_0202e60c.c:
     complete
     .text start:0x0202e60c end:0x0202e6f4
 
-src/main/func_0202e6f4.c:
+src/main/Card_IsDarkScorpion.c:
     complete
     .text start:0x0202e6f4 end:0x0202e79c
 
-src/main/func_0202e79c.c:
+src/main/Card_IsAmazoness.c:
     complete
     .text start:0x0202e79c end:0x0202e864
 
-src/main/func_0202e864.c:
+src/main/Card_IsNinja.c:
     complete
     .text start:0x0202e864 end:0x0202e8ec
 
-src/main/func_0202e8ec.c:
+src/main/Card_GetLvFamily.c:
     complete
     .text start:0x0202e8ec end:0x0202eab0
 
-src/main/func_0202eab0.c:
+src/main/Card_IsLvMonster.c:
     complete
     .text start:0x0202eab0 end:0x0202eac8
 
 
 
 
-src/main/func_0202eac8.c:
+src/main/Card_IsElementalHero.c:
     complete
     .text start:0x0202eac8 end:0x0202ed04
 
@@ -5193,11 +5147,11 @@ src/main/func_0202ed04.c:
     complete
     .text start:0x0202ed04 end:0x0202ed90
 
-src/main/func_0202ed90.c:
+src/main/Card_IsDestinyHero.c:
     complete
     .text start:0x0202ed90 end:0x0202ee40
 
-src/main/func_0202ee40.c:
+src/main/Card_IsOjama.c:
     complete
     .text start:0x0202ee40 end:0x0202ef08
 
@@ -5213,7 +5167,7 @@ src/main/func_0202effc.c:
     complete
     .text start:0x0202effc end:0x0202f050
 
-src/main/func_0202f050.c:
+src/main/Card_IsAncientGear.c:
     complete
     .text start:0x0202f050 end:0x0202f164
 
@@ -5225,15 +5179,15 @@ src/main/func_0202f1d8.c:
     complete
     .text start:0x0202f1d8 end:0x0202f218
 
-src/main/func_0202f218.c:
+src/main/Card_IsHarpie.c:
     complete
     .text start:0x0202f218 end:0x0202f2e4
 
-src/main/func_0202f2e4.c:
+src/main/Card_IsRoid.c:
     complete
     .text start:0x0202f2e4 end:0x0202f3e8
 
-src/main/func_0202f3e8.c:
+src/main/Card_IsVehicroid.c:
     complete
     .text start:0x0202f3e8 end:0x0202f410
 
@@ -5257,7 +5211,7 @@ src/main/func_0202f500.c:
     complete
     .text start:0x0202f500 end:0x0202f578
 
-src/main/func_0202f578.c:
+src/main/Card_IsElementalOrDestinyHero.c:
     complete
     .text start:0x0202f578 end:0x0202f59c
 
@@ -5265,7 +5219,7 @@ src/main/func_0202f59c.c:
     complete
     .text start:0x0202f59c end:0x0202f5cc
 
-src/main/func_0202f5cc.c:
+src/main/Card_IsGadget.c:
     complete
     .text start:0x0202f5cc end:0x0202f620
 
@@ -5273,7 +5227,7 @@ src/main/func_0202f620.c:
     complete
     .text start:0x0202f620 end:0x0202f9e8
 
-src/main/func_0202f9e8.c:
+src/main/Card_GetFlipKind.c:
     complete
     .text start:0x0202f9e8 end:0x020300bc
 
@@ -5281,7 +5235,7 @@ src/main/func_020300bc.c:
     complete
     .text start:0x020300bc end:0x0203058c
 
-src/main/func_0203058c.c:
+src/main/Card_IsSpecialSummonOnly.c:
     complete
     .text start:0x0203058c end:0x020305d8
 
@@ -5301,7 +5255,7 @@ src/main/func_02030b84.c:
     complete
     .text start:0x02030b84 end:0x02030c7c
 
-src/main/func_02030c7c.c:
+src/main/Card_GetSpellSpeed.c:
     complete
     .text start:0x02030c7c end:0x02030ea4
 
@@ -5309,7 +5263,7 @@ src/main/func_02030ea4.c:
     complete
     .text start:0x02030ea4 end:0x020310d8
 
-src/main/func_020310d8.c:
+src/main/Card_GetMaxCounters.c:
     complete
     .text start:0x020310d8 end:0x02031208
 
@@ -5333,7 +5287,7 @@ src/main/func_0203158c.c:
     complete
     .text start:0x0203158c end:0x020315e8
 
-src/main/func_020315e8.c:
+src/main/Card_IsFusionSubstitute.c:
     complete
     .text start:0x020315e8 end:0x02031684
 
@@ -5353,7 +5307,7 @@ src/main/func_020317c0.c:
     complete
     .text start:0x020317c0 end:0x020317e0
 
-src/main/func_020317e0.c:
+src/main/Card_IsPlacedByEffectOnly.c:
     complete
     .text start:0x020317e0 end:0x02031838
 
@@ -5363,82 +5317,8 @@ src/main/func_02031838.c:
 
 src/main/func_020318a4.c:
     complete
-    .text start:0x020318a4 end:0x020318b8
-
-
-
-
-src/main/func_020318b8.c:
-    complete
-    .text start:0x020318b8 end:0x0203192c
-
-src/main/func_0203192c.c:
-    complete
-    .text start:0x0203192c end:0x0203193c
-
-
-
-
-
-
-src/main/func_0203193c.c:
-    complete
-    .text start:0x0203193c end:0x0203194c
-
-
-
-
-
-
-src/main/func_0203194c.c:
-    complete
-    .text start:0x0203194c end:0x020319a0
-
-src/main/func_020319a0.c:
-    complete
-    .text start:0x020319a0 end:0x02031a70
-
-src/main/func_02031a70.c:
-    complete
-    .text start:0x02031a70 end:0x02031ab0
-
-src/main/func_02031ab0.c:
-    complete
-    .text start:0x02031ab0 end:0x02031afc
-
-src/main/func_02031afc.c:
-    complete
-    .text start:0x02031afc end:0x02031b38
-
-src/main/func_02031b38.c:
-    complete
-    .text start:0x02031b38 end:0x02031b74
-
-src/main/func_02031b74.c:
-    complete
-    .text start:0x02031b74 end:0x02031ba0
-src/main/func_02031ba0.c:
-    complete
-    .text start:0x02031ba0 end:0x02031c1c
-
-src/main/func_02031c1c.c:
-    complete
-    .text start:0x02031c1c end:0x02031c8c
-
-src/main/func_02031c8c.c:
-    complete
-    .text start:0x02031c8c end:0x02031d0c
-
-src/main/func_02031d0c.c:
-    complete
-    .text start:0x02031d0c end:0x02031d80
-src/main/func_02031d80.c:
-    complete
-    .text start:0x02031d80 end:0x02031d98
-
-src/main/func_02031d98.c:
-    complete
-    .text start:0x02031d98 end:0x02031e80
+    .text start:0x020318a4 end:0x02031e80
+    .bss start:0x0219adb8 end:0x0219b2ac
 
 src/main/func_02031e80.c:
     complete
@@ -5552,7 +5432,7 @@ src/main/func_02032344.c:
 
 
 
-src/main/func_02032350.c:
+src/main/PacketQueue_GetCurrent.c:
     complete
     .text start:0x02032350 end:0x02032370
 
@@ -5565,26 +5445,26 @@ src/main/func_02032350.c:
 
 
 
-src/main/func_02032370.c:
+src/main/PacketQueue_Create.c:
     complete
     .text start:0x02032370 end:0x020323f4
 
-src/main/func_020323f4.c:
+src/main/PacketQueue_Free.c:
     complete
     .text start:0x020323f4 end:0x0203244c
 
-src/main/func_0203244c.c:
+src/main/PacketQueue_Peek.c:
     complete
     .text start:0x0203244c end:0x020324c0
 
-src/main/func_020324c0.c:
+src/main/PacketQueue_Drop.c:
     complete
     .text start:0x020324c0 end:0x0203251c
 
 
 
 
-src/main/func_0203251c.c:
+src/main/PacketQueue_Add.c:
     complete
     .text start:0x0203251c end:0x02032624
 
@@ -6393,26 +6273,26 @@ src/main/func_02034754.c:
     complete
     .text start:0x02034754 end:0x02034784
 
-src/main/func_02034784.c:
+src/main/Link_GetKind.c:
     complete
     .text start:0x02034784 end:0x020347b8
 
-src/main/func_020347b8.c:
+src/main/Link_IsConnected.c:
     complete
     .text start:0x020347b8 end:0x02034810
 
-src/main/func_02034810.c:
+src/main/Link_GetSignalStrength.c:
     complete
     .text start:0x02034810 end:0x02034844
 
-src/main/func_02034844.c:
+src/main/Link_IsHost.c:
     complete
     .text start:0x02034844 end:0x02034884
 
 libs/nitro/func_02034884.legacy.c:
     complete
     .text start:0x02034884 end:0x02034888
-src/main/func_02034888.c:
+src/main/Link_Send.c:
     complete
     .text start:0x02034888 end:0x02034948
 
@@ -6420,7 +6300,7 @@ src/main/func_02034948.c:
     complete
     .text start:0x02034948 end:0x020349ec
 
-src/main/func_020349ec.c:
+src/main/Link_Receive.c:
     complete
     .text start:0x020349ec end:0x02034a38
 
@@ -6443,7 +6323,7 @@ src/main/func_02034a84.c:
     complete
     .text start:0x02034a84 end:0x02034b2c
 
-src/main/func_02034b2c.c:
+src/main/Sound_Shutdown.c:
     complete
     .text start:0x02034b2c end:0x02034bd8
 
@@ -6459,7 +6339,7 @@ src/main/func_02034d58.c:
     complete
     .text start:0x02034d58 end:0x020351d4
 
-src/main/func_020351d4.c:
+src/main/Sound_Init.c:
     complete
     .text start:0x020351d4 end:0x020351e8
 
@@ -6545,7 +6425,7 @@ src/main/func_02036584.c:
 
 
 
-src/main/func_02036590.c:
+src/main/Sound_FadeOut.c:
     complete
     .text start:0x02036590 end:0x020366b0
 
@@ -6576,7 +6456,7 @@ src/main/func_02036d7c.c:
     complete
     .text start:0x02036d7c end:0x02037208
 
-src/main/func_02037208.c:
+src/main/Sound_PlayEffect.c:
     complete
     .text start:0x02037208 end:0x0203724c
 
@@ -6592,7 +6472,7 @@ src/main/func_02037378.c:
     complete
     .text start:0x02037378 end:0x020373cc
 
-src/main/func_020373cc.c:
+src/main/Sound_PlayMusic.c:
     complete
     .text start:0x020373cc end:0x02037414
 
@@ -6650,15 +6530,15 @@ src/main/func_02037b04.c:
     complete
     .text start:0x02037b04 end:0x02037b34
 
-src/main/func_02037b34.c:
+src/main/Sound_GetCurrentMusic.c:
     complete
     .text start:0x02037b34 end:0x02037b58
 
-src/main/func_02037b58.c:
+src/main/Sound_FindEntry.c:
     complete
     .text start:0x02037b58 end:0x02037be4
 
-src/main/func_02037be4.c:
+src/main/Sound_GetStatus.c:
     complete
     .text start:0x02037be4 end:0x02037c54
 
@@ -6696,7 +6576,7 @@ src/main/func_02037fe4.c:
     complete
     .text start:0x02037fe4 end:0x020380dc
 
-src/main/func_020380dc.c:
+src/main/Sound_SetPitch.c:
     complete
     .text start:0x020380dc end:0x02038168
 
@@ -6820,7 +6700,7 @@ src/main/func_02038984.c:
     complete
     .text start:0x02038984 end:0x02038ad4
 
-src/main/func_02038ad4.c:
+src/main/File_Read.c:
     complete
     .text start:0x02038ad4 end:0x02038b94
 
@@ -7878,7 +7758,7 @@ src/main/func_020450d0.legacy_sp3.c:
 src/main/func_0204525c.c:
     complete
     .text start:0x0204525c end:0x02045280
-src/main/func_02045280.c:
+src/main/Dwc_HasError.c:
     complete
     .text start:0x02045280 end:0x0204529c
 
@@ -7889,7 +7769,7 @@ src/main/func_020452c4.c:
     complete
     .text start:0x020452c4 end:0x020453b4
 
-src/main/func_020453b4.c:
+src/main/GsMem_Free.c:
     complete
     .text start:0x020453b4 end:0x020453cc
 
@@ -7897,7 +7777,7 @@ src/main/func_020453cc.c:
     complete
     .text start:0x020453cc end:0x020453e8
 
-src/main/func_020453e8.c:
+src/main/GsMem_Alloc.c:
     complete
     .text start:0x020453e8 end:0x020453fc
 
@@ -8382,7 +8262,7 @@ src/main/func_020498c4.c:
     complete
     .text start:0x020498c4 end:0x020498dc
 
-src/main/main_020498dc.c:
+src/main/DwcMatch_SetState.c:
     complete
     .text start:0x020498dc end:0x020498f0
 
@@ -8391,7 +8271,7 @@ src/main/main_020498dc.c:
 
 
 
-src/main/func_020498f0.c:
+src/main/DwcMatch_GetWork.c:
     complete
     .text start:0x020498f0 end:0x02049900
 
@@ -8765,7 +8645,7 @@ src/main/func_0205000c.legacy_sp3.c:
     complete
     .text start:0x0205000c end:0x02050054
 
-src/main/func_02050054.legacy_sp3.c:
+src/main/DwcMatch_Fail.legacy_sp3.c:
     complete
     .text start:0x02050054 end:0x02050118
 
@@ -9343,11 +9223,11 @@ src/main/func_0205407c.legacy_sp3.c:
     complete
     .text start:0x0205407c end:0x020540d0
 
-src/main/func_020540d0.legacy_sp3.c:
+src/main/DArray_GetItem.legacy_sp3.c:
     complete
     .text start:0x020540d0 end:0x02054140
 
-src/main/func_02054140.c:
+src/main/DArray_GetCount.c:
     complete
     .text start:0x02054140 end:0x02054148
 
@@ -9517,7 +9397,7 @@ src/main/func_02054e54.legacy_sp3.c:
     complete
     .text start:0x02054e54 end:0x02054e70
 
-src/main/func_02054e70.legacy_sp3.c:
+src/main/Gs_CloseSocket.legacy_sp3.c:
     complete
     .text start:0x02054e70 end:0x02054e8c
 
@@ -9525,7 +9405,7 @@ src/main/func_02054e8c.legacy_sp3.c:
     complete
     .text start:0x02054e8c end:0x02054ea8
 
-src/main/func_02054ea8.c:
+src/main/Gs_CheckSocketResult.c:
     complete
     .text start:0x02054ea8 end:0x02054ec0
 
@@ -9591,7 +9471,7 @@ src/main/func_02055324.c:
 
 
 
-src/main/func_02055330.legacy_sp3.c:
+src/main/Gs_GetMilliseconds.legacy_sp3.c:
     complete
     .text start:0x02055330 end:0x0205538c
 
@@ -9754,11 +9634,11 @@ src/main/func_02057f3c.legacy_sp3.c:
     complete
     .text start:0x02057f3c end:0x02058038
 
-src/main/func_02058038.c:
+src/main/Gpi_AppendInt.c:
     complete
     .text start:0x02058038 end:0x02058070
 
-src/main/func_02058070.c:
+src/main/Gpi_AppendString.c:
     complete
     .text start:0x02058070 end:0x020580a0
 
@@ -9782,7 +9662,7 @@ src/main/func_02058528.legacy_sp3.c:
     complete
     .text start:0x02058528 end:0x020585d4
 
-src/main/func_020585d4.legacy_sp3.c:
+src/main/Gpi_QueueError.legacy_sp3.c:
     complete
     .text start:0x020585d4 end:0x020586c8
 
@@ -10070,11 +9950,11 @@ src/main/func_0205febc.legacy_sp3.c:
     complete
     .text start:0x0205febc end:0x0205ffc0
 
-src/main/func_0205ffc0.c:
+src/main/Gpi_SetErrorString.c:
     complete
     .text start:0x0205ffc0 end:0x0205ffd4
 
-src/main/func_0205ffd4.legacy_sp3.c:
+src/main/Gpi_SetError.legacy_sp3.c:
     complete
     .text start:0x0205ffd4 end:0x02060000
 src/main/func_02060000.legacy_sp3.c:
@@ -10105,7 +9985,7 @@ src/main/func_020604a4.c:
 
 
 
-src/main/func_020604b0.c:
+src/main/Gpi_CopyString.c:
     complete
     .text start:0x020604b0 end:0x02060520
 
@@ -16147,7 +16027,7 @@ src/main/OSi_SleepAlarmCallback.c:
     complete
     .text start:0x02091748 end:0x02091768
 
-src/main/func_02091768.legacy.c:
+src/main/OS_Sleep.legacy.c:
     complete
     .text start:0x02091768 end:0x02091814
 
@@ -18854,7 +18734,7 @@ src/main/func_020a6d48.c:
 
 
 
-src/main/func_020a6d54.c:
+src/main/Assert_Fail.c:
     complete
     .text start:0x020a6d54 end:0x020a6d90
 
@@ -19491,7 +19371,7 @@ src/main/data/data_020b46e0.s:
     complete
     .rodata start:0x020b46e0 end:0x020b4728
 
-src/main/data_020b4728.c:
+src/main/gTextPalette.c:
     complete
     .rodata start:0x020b4728 end:0x020b4748
 
@@ -19499,7 +19379,7 @@ src/main/data_020b4748.c:
     complete
     .rodata start:0x020b4748 end:0x020b4768
 
-src/main/data_020b4768.c:
+src/main/gCardTableLength.c:
     complete
     .rodata start:0x020b4768 end:0x020b476c
 
@@ -19671,7 +19551,7 @@ src/main/data/data_020bef5c.s:
     complete
     .rodata start:0x020bef5c end:0x020bef80
 
-src/main/data_020bef80.c:
+src/main/gSinCosTable.c:
     complete
     .rodata start:0x020bef80 end:0x020bf280
 
@@ -19860,7 +19740,7 @@ src/main/data/data_020c3e34.c:
     complete
     .data start:0x020c3e34 end:0x020c3e48
 
-src/main/data_020c3e48.c:
+src/main/gDepthBufferW.c:
     complete
     .data start:0x020c3e48 end:0x020c3e4c
 
@@ -22565,7 +22445,7 @@ src/main/data/data_020dcf74.c:
 src/main/data/data_020e0d24.c:
     complete
     .data start:0x020e0d24 end:0x020e0d40
-src/main/data/data_020e0e70.s:
+src/main/data/data_020e0e70.c:
     complete
     .data start:0x020e0e70 end:0x020e1090
 
@@ -26978,7 +26858,7 @@ src/main/data/data_02102498.c:
     complete
     .data start:0x02102498 end:0x0210249c
 
-src/main/data/data_0210249c.c:
+src/main/data/gGxDmaChannel.c:
     complete
     .data start:0x0210249c end:0x021024a0
 
@@ -27333,15 +27213,11 @@ src/main/data/data_0219a914.c:
 
 src/main/bss/data_main_bss_3_2.s:
     complete
-    .bss start:0x0219a93c end:0x0219adcc
-
-src/main/data/data_0219adcc.c:
-    complete
-    .bss start:0x0219adcc end:0x0219b27c
+    .bss start:0x0219a93c end:0x0219adb8
 
 src/main/bss/data_main_bss_4.s:
     complete
-    .bss start:0x0219b27c end:0x0219b36c
+    .bss start:0x0219b2ac end:0x0219b36c
 
 src/main/data/data_0219b36c.c:
     complete
@@ -27411,7 +27287,7 @@ src/main/bss/data_main_bss_5_10.s:
     complete
     .bss start:0x0219ed5c end:0x0219ef0c
 
-src/main/data/data_0219ef0c.c:
+src/main/data/gCpsFree.c:
     complete
     .bss start:0x0219ef0c end:0x0219ef10
 

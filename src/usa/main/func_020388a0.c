@@ -11,9 +11,9 @@ typedef struct {
     volatile int f_60;
 } data_0219b2e0_t;
 
-extern data_0219b2e0_t data_0219b200;
+extern data_0219b2e0_t gSound;
 
 void func_020388a0(int arg) {
-    data_0219b200.f_60 = arg;
-    data_0219b200.f_5c = data_0219b200.f_60;
+    gSound.f_60 = arg;
+    gSound.f_5c = gSound.f_60;
 }

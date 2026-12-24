@@ -1,0 +1,60 @@
+#include "game/ov002_duel.h"
+#include "game/ov002_core.h"
+
+extern short data_ov002_022bdfec[][24];
+extern int Ov002_GetSlotCardId(int self, int arg1);
+extern int Card_IsGravekeeper(int x);
+extern int func_0202ed04(int id);
+u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot) {
+    int id = data_ov002_022cf16c.players[side & 1].slots[index].card.id;
+    int attack = 0;
+    int defense = 0;
+    if ((card->mask24 & ((other != side) + 1)) > 0) return 0;
+    switch (id) {
+    case 0x1323:
+        if (data_ov002_022cf16c.players[other & 1].slots[slot].value != 0) defense += 500;
+        break;
+    case 0x10f0: case 0x10f1: case 0x10f2: case 0x10f3: case 0x10f4: case 0x10f5:
+        { int kind = card->kind;
+          if (kind != 0 && kind <= 20) {
+              int value = data_ov002_022bdfec[id - 0x10f0][kind];
+              attack += value; defense += value;
+          }
+        }
+        break;
+    case 0x183f:
+        if (card->kind == 16) { attack += 200; defense += 200; }
+        break;
+    case 0x1aa7:
+        if (card->kind == 9) { attack += 300; defense += 300; }
+        break;
+    case 0x1344:
+        if (card->flags & 0x20) { attack += 500; defense -= 400; }
+        break;
+    case 0x1345:
+        if (card->flags & 8) { attack += 500; defense -= 400; }
+        break;
+    case 0x1346:
+        if (card->flags & 0x10) { attack += 500; defense -= 400; }
+        break;
+    case 0x1347:
+        if (card->flags & 0x40) { attack += 500; defense -= 400; }
+        break;
+    case 0x1348:
+        if (card->flags & 2) { attack += 500; defense -= 400; }
+        break;
+    case 0x1349:
+        if (card->flags & 4) { attack += 500; defense -= 400; }
+        break;
+    case 0x150b:
+        if (card->flags & 8) { attack += 200; defense += 200; }
+        break;
+    case 0x159d:
+        if (Card_IsGravekeeper(Ov002_GetSlotCardId(other, slot)) != 0) { attack += 500; defense += 500; }
+        break;
+    case 0x1a77:
+        if (Ov002_GetSlotCardId(other, slot) == 0x19fd || func_0202ed04(data_ov002_022cf16c.players[other & 1].slots[slot].card.id) != 0) attack += 500;
+        break;
+    }
+    return (u16)attack | ((u16)defense << 16);
+}

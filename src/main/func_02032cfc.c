@@ -22,7 +22,7 @@ typedef struct {
 } ctx_02032cfc_t;
 
 extern ctx_02032cfc_t *func_0203268c(void);
-extern void func_020338a8(ctx_02032cfc_t *ctx, void *a);
+extern int func_020338a8(ctx_02032cfc_t *ctx, void *a);
 
 void func_02032cfc(void *arg0) {
     ctx_02032cfc_t *ctx = func_0203268c();

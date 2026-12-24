@@ -8,7 +8,7 @@ struct SelfDual {
     u16 _pad2 : 1;
 };
 
-extern int func_ov002_021bad9c(int player, int code, int arg);
+extern int Ov002_CountActiveCardsOf(int player, int code, int arg);
 
 int func_ov002_02202b9c(struct SelfDual *self) {
     int b0 = self->b0;
@@ -16,7 +16,7 @@ int func_ov002_02202b9c(struct SelfDual *self) {
     int count = *(int *)((char *)data_ov002_022cf09c + sel * 0x868);
     if (count == 0) return 0;
     if (D016C->f_cf8 != 0) {
-        if (func_ov002_021bad9c(1 - b0, 0x178b, -1) != 0)
+        if (Ov002_CountActiveCardsOf(1 - b0, 0x178b, -1) != 0)
             return 0;
     }
     return 1;

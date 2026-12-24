@@ -4,14 +4,14 @@ typedef struct {
     Entry entries[1];
     int count;
 } Block;
-extern Block data_02197434;
-extern void func_02021cbc(void *e);
+extern Block gScriptShared;
+extern int func_02021cbc(void *e);
 
 int func_02021bac(void) {
-    Block *block = &data_02197434;
+    Block *block = &gScriptShared;
     int i = 0;
     Entry *entry;
-    if (data_02197434.count > 0) {
+    if (gScriptShared.count > 0) {
         entry = block->entries;
         do {
             if (entry->script != 0) {

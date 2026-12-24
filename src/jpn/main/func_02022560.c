@@ -6,12 +6,12 @@ typedef struct {
     char pad0[0x48];
     Item items[256];
 } Block;
-extern Block data_02197354;
+extern Block gScriptShared;
 
 int func_02022560(int idx, int *src, int n) {
     int i;
-    Block *block = &data_02197354;
-    if (data_02197354.items[idx].id < 0) {
+    Block *block = &gScriptShared;
+    if (gScriptShared.items[idx].id < 0) {
         return 0;
     }
     for (i = 0; i < n; i++) {

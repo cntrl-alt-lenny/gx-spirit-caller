@@ -9,9 +9,9 @@
  *     ldr r1, [r1, #0x0]       ; reload (*data)
  *     str r0, [r1, #0x24]      ; (*data)->f_24 = arg
  *     bx  lr
- *  .L_02046710: .word data_0219daec
+ *  .L_02046710: .word gDwcControl
  *
- * Caching `data_0219daec` in a local for the first two ops then
+ * Caching `gDwcControl` in a local for the first two ops then
  * dereferencing the global directly for the third produces the
  * exact load pattern (one load + reload) — a `volatile` qualifier
  * would also force a reload but creates two unwanted loads.
@@ -23,10 +23,10 @@ typedef struct {
     int  f_28;
 } state_0219daec_t;
 
-extern state_0219daec_t *data_0219daec;
+extern state_0219daec_t *gDwcControl;
 
 void func_020466f4(int arg) {
-    state_0219daec_t *p = data_0219daec;
+    state_0219daec_t *p = gDwcControl;
     p->f_28 = p->f_24;
-    data_0219daec->f_24 = arg;
+    gDwcControl->f_24 = arg;
 }

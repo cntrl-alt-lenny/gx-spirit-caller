@@ -8,10 +8,10 @@ typedef struct {
     Slot slots[256];
 } Pool;
 
-extern Pool data_02197354;
+extern Pool gScriptShared;
 
 int func_020224ec(int val) {
-    Pool *p = &data_02197354;
+    Pool *p = &gScriptShared;
     int i = 1;
     while (i < 0x100) {
         if (p->slots[i].f0 < 0) {

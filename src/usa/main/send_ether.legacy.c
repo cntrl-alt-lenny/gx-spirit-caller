@@ -1,6 +1,6 @@
 extern int is_multicast(int a4);
 extern int get_targetip(int a4);
-extern int inq_arpcache(void);
+extern int inq_arpcache(int);
 extern int arprequest(int a4);
 extern void func_02094688(void *dst, void *src, int n);
 extern void send_packet(void *p1, void *p2, int a2, int a3);
@@ -23,7 +23,7 @@ void send_ether(void *a0, void *a1, int a2, int a3, int a4, unsigned short a5) {
         if (eb0 == 0) {
             return;
         }
-        r = inq_arpcache();
+        r = inq_arpcache(eb0);
         if (r == 0) {
             r = arprequest(eb0);
         }

@@ -9,18 +9,17 @@ extern struct State data_ov002_022ce288;
 
 extern int func_ov002_021e96a0(struct Ov002Self *, int, int);
 extern int func_ov002_021ebe88(void *, int, int);
-extern int func_ov002_0223df38(struct Node *, int, int *);
-extern u16 func_ov002_0223de94(struct node *, int);
+extern int Ov002_IsTargetStillThere(struct Node *, int, int *);
+extern u16 Ov002_GetTargetSlot(struct node *, int);
 extern int func_ov002_0225764c(int, int, int);
-extern int func_ov002_021debe0(int, int, int);
-extern int func_ov002_02257878(void *self, int (*fn)());
-extern void func_ov002_021e2b3c(int);
-/* Original caller supplies no arguments; definition parameter is unused. */
-extern void func_ov002_021e2c5c();
+extern int Ov002_TributeSlot(int, int, int);
+extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 extern void func_ov002_021ae400(int, int);
-extern void func_ov002_0225935c(int, int, int);
-extern int func_ov002_022593f4(void);
-extern int func_ov002_021de4b0(int, int, int);
+extern void Ov002_StartSlotSelection(int, int, int);
+extern int Ov002_IsTargetPicked(void);
+extern int Ov002_DestroySlot(int, int, int);
 int func_ov002_0222e404(struct Self *self) {
     int callback;
     int limit;
@@ -41,28 +40,28 @@ int func_ov002_0222e404(struct Self *self) {
     case 0x80: {
         unsigned int packed;
         int low, high;
-        if (func_ov002_0223df38((struct Node *)self, 0, 0) == 0) break;
-        packed = func_ov002_0223de94((struct node *)self, 0);
+        if (Ov002_IsTargetStillThere((struct Node *)self, 0, 0) == 0) break;
+        packed = Ov002_GetTargetSlot((struct node *)self, 0);
         low = packed & 0xff;
         high = ((u16)packed >> 8) & 0xff;
         if (func_ov002_0225764c((int)self, low, high) == 0) break;
-        if (func_ov002_021debe0((int)self, low, high) == 0) break;
-        return func_ov002_02257878(self, callback) ? 0x7f : 0;
+        if (Ov002_TributeSlot((int)self, low, high) == 0) break;
+        return Ov002_CountSlotsWhere(self, callback) ? 0x7f : 0;
     }
     case 0x7f: {
-        int r = func_ov002_02257878(self, callback);
+        int r = Ov002_CountSlotsWhere(self, callback);
         if (r == 0) return 0;
-        func_ov002_021e2b3c(r);
+        func_ov002_021e2b3c();
         data_ov002_022ce288.count = 0;
         return 0x7e;
     }
     case 0x7e:
         if (data_ov002_022ce288.count == 0) func_ov002_021ae400(self->side, event);
-        func_ov002_0225935c(self->side, self->id, callback);
+        Ov002_StartSlotSelection(self->side, self->id, callback);
         return 0x7d;
     case 0x7d:
-        if (func_ov002_022593f4()) {
-            func_ov002_021de4b0((int)self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
+        if (Ov002_IsTargetPicked()) {
+            Ov002_DestroySlot((int)self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
             if (++data_ov002_022ce288.count < limit) return 0x7e;
             return 0x7c;
         }

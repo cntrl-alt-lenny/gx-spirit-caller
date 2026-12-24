@@ -1,5 +1,5 @@
-extern int func_ov002_021bb90c(int player, int id);
-extern int func_ov002_021b3ecc(int bit0, int a, int val);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
+extern int Ov002_SlotHasEffect(int bit0, int a, int val);
 
 typedef struct {
     unsigned short bit0 : 1;
@@ -29,11 +29,11 @@ int func_ov002_02208118(void *self) {
         }
     }
 
-    if (func_ov002_021bb90c(field2->bit0, val) == 0) {
+    if (Ov002_CountFaceUpCardsOf(field2->bit0, val) == 0) {
         return 0;
     }
 
-    if (func_ov002_021b3ecc(field2->bit0, 0xb, val) != 0) {
+    if (Ov002_SlotHasEffect(field2->bit0, 0xb, val) != 0) {
         return 0;
     }
 

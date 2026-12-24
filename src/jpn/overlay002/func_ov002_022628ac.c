@@ -6,21 +6,20 @@ extern struct Event data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
 
 extern void func_ov002_021ae320(int,int);
-extern int func_ov002_021b3dec(int,int,int);
+extern int Ov002_SlotHasEffect(int,int,int);
 extern int func_ov002_021b3ffc(int,int,int,int);
 extern int func_ov002_021b40c4(int,int,int);
-extern int func_ov002_021babc8(int,int,int);
-extern int func_ov002_021bad9c(int,int,int);
-extern void func_ov002_021d46ac(u16,u16,u16,u16);
-extern int func_ov002_021d5b60(int,int,int,int);
-extern void func_ov002_021d7880(void *,int,int);
-extern void func_ov002_021df5e4(int,int);
-extern int func_ov002_021e05f4(int,int,int);
-extern void func_ov002_021e267c(int,int,int,int);
-/* Original calls omit the unused parameter in these definitions. */
-extern void func_ov002_021e2a4c();
-extern void func_ov002_021e2b6c();
-extern void func_ov002_021e2c30(int,int,int);
+extern int Ov002_IsCardActiveAt(int,int,int);
+extern int Ov002_CountActiveCardsOf(int,int,int);
+extern void Ov002_QueueCommand(u16,u16,u16,u16);
+extern void Ov002_QueueUpdateEffectNodeToClear(int,int,int,int);
+extern void Ov002_DiscardHandCard(void *,int,int);
+extern void Ov002_QueueShowCardEffect(int,int);
+extern int Ov002_QueueDrawCards(int,int,int);
+extern void Ov002_AddPlayerEffect(int,int,int,int);
+extern void func_ov002_021e2a4c(void);
+extern void func_ov002_021e2b6c(void);
+extern void Ov002_QueueSetPlayerFlag(int,int,int);
 extern int func_ov002_021e2fc4(int,int,int);
 extern void func_ov002_02244efc(int,u32);
 extern void func_ov002_022591d0(int);
@@ -36,32 +35,32 @@ int func_ov002_022628ac(void) {
     if ((flags & 1) || special) blocked=1; else blocked=0;
     switch (data_ov002_022cf08c.stepState) {
     case 0:
-        j = blocked | func_ov002_021b3dec(player,11,0x14ff);
-        if (j | func_ov002_021b3dec(player,11,0x1548)) {
+        j = blocked | Ov002_SlotHasEffect(player,11,0x14ff);
+        if (j | Ov002_SlotHasEffect(player,11,0x1548)) {
             if (data_ov002_022cd664[player] == 1 && func_ov002_022627fc(player))
-                func_ov002_021d46ac((u16)((player ? 0x8000 : 0) | 0x23),5,0,0);
+                Ov002_QueueCommand((u16)((player ? 0x8000 : 0) | 0x23),5,0,0);
             else if (special)
                 func_ov002_021ae320(player,0x132);
             else
                 func_ov002_021ae320(player,0x133);
-            func_ov002_021e2c30(player,0,0);
+            Ov002_QueueSetPlayerFlag(player,0,0);
             return 1;
         }
-        func_ov002_021d46ac((u16)((player ? 0x8000 : 0) | 0xc),0,0,0);
-        func_ov002_021d46ac((u16)((player ? 0x8000 : 0) | 0x28),13,0,0);
+        Ov002_QueueCommand((u16)((player ? 0x8000 : 0) | 0xc),0,0,0);
+        Ov002_QueueCommand((u16)((player ? 0x8000 : 0) | 0x28),13,0,0);
         data_ov002_022cf08c.stepState++;
         return 0;
     case 1: {
         int other, j, i;
-        if (data_ov002_022cf08c.players[player & 1].handCount == 0 && func_ov002_021bad9c(player,0x1911,-1))
-            func_ov002_021e267c(player,0x1911,1,0);
+        if (data_ov002_022cf08c.players[player & 1].handCount == 0 && Ov002_CountActiveCardsOf(player,0x1911,-1))
+            Ov002_AddPlayerEffect(player,0x1911,1,0);
         for (i=0;i<2;i++) {
             other = player ^ (i == 0 ? 1 : 0);
-            if (func_ov002_021b3dec(other,11,0x1504)) {
-                func_ov002_021df5e4(1-other,0x1504);
+            if (Ov002_SlotHasEffect(other,11,0x1504)) {
+                Ov002_QueueShowCardEffect(1-other,0x1504);
                 func_ov002_021e2a4c();
                 for (j=data_ov002_022cf08c.players[other & 1].handCount-1;j>=0;j--)
-                    func_ov002_021d7880(other,j,1);
+                    Ov002_DiscardHandCard(other,j,1);
                 func_ov002_021e2b6c();
             }
         }
@@ -72,11 +71,11 @@ int func_ov002_022628ac(void) {
         j=func_ov002_021b40c4(player,11,0x14fd);
         if (j>=0) {
             func_ov002_021e2fc4((((u32)player << 31) & 0x80000000) | 0x025014fd,(u16)j,0);
-            func_ov002_021d5b60(player,11,0x14fd,j);
+            Ov002_QueueUpdateEffectNodeToClear(player,11,0x14fd,j);
             return 0;
         }
         if (func_ov002_021b3ffc(player,11,0x1885,0)) {
-            func_ov002_021df5e4(1-player,0x1885);
+            Ov002_QueueShowCardEffect(1-player,0x1885);
             data_ov002_022cf08c.stepState=7;
             return 0;
         }
@@ -91,11 +90,11 @@ int func_ov002_022628ac(void) {
             base=&data_ov002_022cf08c.players[player & 1];
             sign=((u32)player << 31) & 0x80000000;
             for(j=0,card=base->slots;j<=4;j++,card++) {
-                if(func_ov002_021babc8(player,j,0x14c4))
+                if(Ov002_IsCardActiveAt(player,j,0x14c4))
                     func_ov002_021e2fc4(sign | 0x200000 | (((u32)j<<16)&0x1f0000) | 0x14c4,(u16)(card->card.index*2+card->card.player),0);
             }
             for(i=0,card2=base->slots;i<=4;i++,card2++) {
-                if(func_ov002_021babc8(player,i,0x1a97))
+                if(Ov002_IsCardActiveAt(player,i,0x1a97))
                     func_ov002_021e2fc4(sign | 0x200000 | (((u32)i<<16)&0x1f0000) | 0x1a97,(u16)(card2->card.index*2+card2->card.player),0);
             }
             blocked=data_ov002_022cf08c.players[player & 1].graveCount-1;
@@ -113,7 +112,7 @@ int func_ov002_022628ac(void) {
         return 0;
     }
     case 4:
-        if(func_ov002_021b3dec(player,11,0x14c4)) data_ov002_022cf08c.stepState+=3;
+        if(Ov002_SlotHasEffect(player,11,0x14c4)) data_ov002_022cf08c.stepState+=3;
         else if(data_ov002_022cd664[player]==1) data_ov002_022cf08c.stepState+=2;
         else { func_ov002_022591d0(1); data_ov002_022cf08c.stepState++; }
         return 0;
@@ -127,7 +126,7 @@ int func_ov002_022628ac(void) {
         data_ov002_022cf08c.stepState--;
         return 0;
     case 6:
-        func_ov002_021e05f4(player,1,0);
+        Ov002_QueueDrawCards(player,1,0);
         data_ov002_022cf08c.stepState++;
         return 0;
     case 7:

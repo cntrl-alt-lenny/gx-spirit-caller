@@ -16,7 +16,7 @@ typedef struct {
     int callback_arg;
     void (*callback)(int, int);
 } Obj;
-extern int NNS_G2dResetAnimCtrlState();
+extern int NNS_G2dResetAnimCtrlState(void *o);
 void SequenceEdgeHandle_(Obj *o) {
     int mode = o->mode ? o->mode : o->seg->mode;
     switch (mode) { case 3: case 4:

@@ -17,8 +17,8 @@ data_0219ef14:
         .global data_0219ef18
 data_0219ef18:
         .space 0x4
-        .global data_0219ef1c
-data_0219ef1c:
+        .global gOwnIpAddress
+gOwnIpAddress:
         .space 0x4
         .global data_0219ef20
 data_0219ef20:

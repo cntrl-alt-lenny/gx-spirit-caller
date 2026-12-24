@@ -1,4 +1,4 @@
-extern void *func_020498f0(void);
+extern void *DwcMatch_GetWork(void);
 typedef struct { char data[0x800]; int len; } sbuf_02067294_t;
 extern void func_02067294(sbuf_02067294_t *b, char *s);
 extern void func_020672f4(int a0, int a1);
@@ -11,19 +11,19 @@ void func_0204a024(int code, int out)
     int index;
     switch (code) {
     case 8:
-        func_020672f4(out, *(unsigned char *)((char *)func_020498f0() + 0x14));
+        func_020672f4(out, *(unsigned char *)((char *)DwcMatch_GetWork() + 0x14));
         return;
     case 10:
-        func_020672f4(out, *(unsigned char *)((char *)func_020498f0() + 0x16));
+        func_020672f4(out, *(unsigned char *)((char *)DwcMatch_GetWork() + 0x16));
         return;
     case 50:
-        func_020672f4(out, *(int *)((char *)func_020498f0() + 0x200));
+        func_020672f4(out, *(int *)((char *)DwcMatch_GetWork() + 0x200));
         return;
     case 51:
-        func_020672f4(out, *(unsigned char *)((char *)func_020498f0() + 0x15));
+        func_020672f4(out, *(unsigned char *)((char *)DwcMatch_GetWork() + 0x15));
         return;
     case 52:
-        func_020672f4(out, *(int *)((char *)func_020498f0() + 0x20));
+        func_020672f4(out, *(int *)((char *)DwcMatch_GetWork() + 0x20));
         return;
     case 53:
         func_020672f4(out, 3);

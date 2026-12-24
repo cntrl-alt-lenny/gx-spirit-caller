@@ -8,12 +8,12 @@ typedef struct Obj {
 } Obj;
 
 extern char data_ov002_022cf08c[];
-extern u32 func_ov002_021b939c(u32 id);
-extern void func_ov002_021d7c1c(void *obj, u32 a, void *p);
+extern u32 Ov002_FindCard(u32 id);
+extern int func_ov002_021d7c1c(void *obj, u32 a, void *p);
 
 int func_ov002_02238594(Obj *obj)
 {
-    u32 v = func_ov002_021b939c(obj->id);
+    u32 v = Ov002_FindCard(obj->id);
     u16 lo = v;
     u32 hi = v >> 16;
     u32 kind = (lo >> 8) & 0xff;

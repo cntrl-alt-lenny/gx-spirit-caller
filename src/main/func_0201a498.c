@@ -10,18 +10,18 @@ typedef struct {
 } SystemWork;
 
 extern char *GetSystemWork(void);
-extern int func_020190c0(void);
+extern int SysWork_GetWeekday(void);
 extern int func_0201a454(int arg);
-extern void func_0200a26c(int a0);
+extern void Mail_SendSpecial(int a0);
 
 int func_0201a498(void) {
     SystemWork *work = (SystemWork *)GetSystemWork();
     int result;
-    result = func_0201a454(func_020190c0());
+    result = func_0201a454(SysWork_GetWeekday());
     if (result != 0) {
         if (work->flags.active == 0) {
             work->flags.active = 1;
-            func_0200a26c(5);
+            Mail_SendSpecial(5);
         }
     }
     return result;

@@ -1,8 +1,6 @@
-/* func_ov006_021c1490: constant-one predicate.
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c1490(int unused0) {
+/* Nothing to do: the script closes by itself. */
+int Ov006_FinishModelView(ModelView *view) {
     return 1;
 }

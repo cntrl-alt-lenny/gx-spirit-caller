@@ -11,7 +11,7 @@
         .extern __exit
         .extern nan
         .extern func_020a6bec
-        .extern func_020a6c60
+        .extern Assert_Fail
         .extern __flush_buffer
         .extern func_020a6d58
         .extern func_020a7008
@@ -91,7 +91,7 @@ data_020b425c:
         .byte 0x19, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
         .word func_020a6bec
         .byte 0x69, 0x00, 0x00, 0x00, 0x00, 0x3f, 0x40, 0x00
-        .word func_020a6c60
+        .word Assert_Fail
         .byte 0x3d, 0x00, 0x00, 0x00, 0x00, 0x01, 0x20, 0x00
         .word __flush_buffer
         .byte 0x89, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00

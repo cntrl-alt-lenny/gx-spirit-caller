@@ -10,17 +10,17 @@ int func_0204b05c(int a0) {
 
     result = 0;
     if (a0 != 0) {
-        return func_0204987c()->unk2e8 & ~1;
+        return DwcMatch_GetWork()->unk2e8 & ~1;
     }
 
     i = 1;
-    count = func_0204987c()->count;
+    count = DwcMatch_GetWork()->count;
     if (count >= 1) {
         do {
-            int shift = func_0204987c()->unk2c8[i];
+            int shift = DwcMatch_GetWork()->unk2c8[i];
             i++;
             result |= (1 << shift);
-        } while (i <= func_0204987c()->count);
+        } while (i <= DwcMatch_GetWork()->count);
     }
     return result;
 }

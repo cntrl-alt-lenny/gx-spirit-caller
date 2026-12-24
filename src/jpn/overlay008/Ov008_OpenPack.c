@@ -17,7 +17,7 @@ void Ov008_OpenPack(int number) {
     for (i = 0; i < CARDS_IN_PACK; i++) {
         if (gOv008_OpeningPage.openAllTouched == 0) {
             OS_SPrintf(gOv008_OpeningPage.paths[i], gOv008_PathCardTexture, cards[i]);
-            func_02022228(i + 2, (int)gOv008_OpeningPage.paths[i]);
+            Script_SetPath(i + 2, (int)gOv008_OpeningPage.paths[i]);
             gOv008_OpeningPage.timer = OPENING_FRAMES;
             if (gOv008_OpeningPage.rarity == RARITY_RARE) {
                 gOv008_OpeningPage.timer -= OPENING_FRAMES - OPENING_FRAMES_RARE;
@@ -25,14 +25,14 @@ void Ov008_OpenPack(int number) {
         }
         if (number >= gOv008_OpeningPage.first - 1
                 && number < gOv008_OpeningPage.first + OPENING_SLOTS - 1) {
-            func_0201d428(&load);
-            load.file = func_0202bdf8(cards[i]);
+            GraphicsLoad_Init(&load);
+            load.file = Card_LoadSmallPicture(cards[i]);
             load.layer = LAYER_DB_OBJ;
             load.tileOffset = TILES(((number % OPENING_SLOTS) * CARDS_IN_PACK + i) * 8
                 + TILE_CARDS);
             load.useExtendedPalette = 1;
             load.extendedSlot = 7;
-            func_0201e564(&load);
+            GraphicsLoad_Run(&load);
             Task_Invoke(load.file);
         }
     }
@@ -97,14 +97,14 @@ void Ov008_DrawCards(int packX, int packY, int number) {
     do {
         slot = (number % OPENING_SLOTS) * CARDS_IN_PACK + i;
         card = gOv008_OpeningPage.cards[number * CARDS_IN_PACK + i];
-        if (func_0202bacc(card) == 0) {
+        if (Card_WasObtained(card) == 0) {
             Ov008_AddSprites(x + 7, y - 2, SPRITES_RARITY, ANIMATION_NEW_CARD, 0, RARITY_PICTURE,
                 RARITY_COLOURS, 0);
         }
         sprite.attr01 = ATTR01_32X32 | ATTR01_256_COLOURS | (u8)y | ATTR01_X(x + 3);
         sprite.attr2 = ((slot << 3) + TILE_CARDS) | ATTR2_PRIORITY(1) | ATTR2_PALETTE(1);
         COPY_SPRITE(&sprite);
-        sign = func_0202b660(card);
+        sign = Card_GetRarity(card);
         if (sign > 0) {
             switch (sign) {
             case 4:
@@ -126,7 +126,7 @@ void Ov008_DrawCards(int packX, int packY, int number) {
                     RARITY_COLOURS, 1);
             }
         }
-        if (func_02006178() && gOv008_OpeningPage.timer == 0
+        if (Touch_IsHeld() && gOv008_OpeningPage.timer == 0
                 && gOv008_OpeningPage.openingAll == 0) {
             if (Ov008_IsTouched(x + 9, y + 3, x + 29, y + 29)) {
                 int oldRow = gOv008_OpeningPage.row;
@@ -174,7 +174,7 @@ void Ov008_DrawBoughtPacks(void) {
         sprite.attr2 = (picture + TILE_SMALL_PACKS + 8) | ATTR2_PRIORITY(1);
         sprite.attr01 = ATTR01_32X16 | ATTR01_256_COLOURS | ATTR01_X(38) | (u8)(y + 12);
         COPY_SPRITE(&sprite);
-        if (func_02006178() && gOv008_OpeningPage.timer == 0
+        if (Touch_IsHeld() && gOv008_OpeningPage.timer == 0
                 && gOv008_OpeningPage.openingAll == 0) {
             if (Ov008_IsTouched(38, packY, 58, y + 20)) {
                 int oldRow = gOv008_OpeningPage.row;
@@ -183,7 +183,7 @@ void Ov008_DrawBoughtPacks(void) {
                 gOv008_OpeningPage.row = i;
                 gOv008_OpeningPage.card = 0;
                 if (!IS_OPENED(CHOSEN_COPY) && gOv008_OpeningPage.openingAll == 0
-                        && func_02006148()) {
+                        && Touch_IsPressed()) {
                     Ov008_StartOpeningScript();
                     Ov008_OpenPack(CHOSEN_COPY);
                     PLAY_SOUND(SOUND_DECIDE);
@@ -225,28 +225,28 @@ int Ov008_InitOpeningPage(void) {
         Ov008_LoadSmallPackPicture(Ov008_GetBoughtPack(slot), slot);
     }
 
-    func_0201d428(&load);
-    load.file = func_02006bf0(gOv008_PathObjAnime, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathObjAnime, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.tileOffset = TILES(TILE_OPENING);
     load.useExtendedPalette = 1;
     load.paletteOffset = EXTENDED_PALETTE_SIZE * 3;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     total = gOv008_CopiesPage.total;
-    data_02104e6c.points -= total;
+    gSave.points -= total;
     if (gOv008_Shop.fromTome) {
-        if (0xffffffff - data_02104e6c.spentAtTome > total) {
-            data_02104e6c.spentAtTome += total;
+        if (0xffffffff - gSave.spentAtTome > total) {
+            gSave.spentAtTome += total;
         } else {
-            data_02104e6c.spentAtTome = 0xffffffff;
+            gSave.spentAtTome = 0xffffffff;
         }
     } else {
-        if (0xffffffff - data_02104e6c.spentElsewhere > total) {
-            data_02104e6c.spentElsewhere += total;
+        if (0xffffffff - gSave.spentElsewhere > total) {
+            gSave.spentElsewhere += total;
         } else {
-            data_02104e6c.spentElsewhere = 0xffffffff;
+            gSave.spentElsewhere = 0xffffffff;
         }
     }
 

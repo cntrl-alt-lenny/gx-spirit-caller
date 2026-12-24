@@ -1,8 +1,8 @@
-/* func_02009ff8: note that something happened for the first time: the event `id`, the number from
- * func_02019000 and a value go into a ring of the last 80 events. An id whose flag is not set any
+/* Mail_Add: note that something happened for the first time: the event `id`, the number from
+ * SysWork_GetDay and a value go into a ring of the last 80 events. An id whose flag is not set any
  * more is left out. When the last flag is gone, the player gets title 10.
  *
- * data_0210685c lies in the save data. It is 0x1a00 bytes from data_02104e5c, the variable before
+ * data_0210685c lies in the save data. It is 0x1a00 bytes from gSaveState, the variable before
  * the save data: in the file that defines both, the compiler reached `index` from there. */
 #include "game/types.h"
 
@@ -32,21 +32,21 @@ typedef struct {
     u16 index;                      /* Save.index */
 } SaveTail;
 
-extern Save data_02104e6c;
+extern Save gSave;
 extern SaveTail data_0210685c;
 
 extern void PlayerTitle_Unlock(int title);
-extern int func_02009788(int title);
-extern u16 func_02019000(void);
+extern int PlayerTitle_IsUnlocked(int title);
+extern u16 SysWork_GetDay(void);
 
-void func_02009ff8(int id, int value) {
-    Save *save = &data_02104e6c;
-    Event *event = &data_02104e6c.events[data_0210685c.index];
+void Mail_Add(int id, int value) {
+    Save *save = &gSave;
+    Event *event = &gSave.events[data_0210685c.index];
     int i, empty;
 
-    if (!(data_02104e6c.open[id >> 5] & (1 << (id & 31)))) return;
+    if (!(gSave.open[id >> 5] & (1 << (id & 31)))) return;
     event->id = id;
-    event->unk2 = func_02019000();
+    event->unk2 = SysWork_GetDay();
     event->unk0_8 = 0;
     if (id != 0x79) {
         event->unk4_0 = 1;
@@ -61,7 +61,7 @@ void func_02009ff8(int id, int value) {
     if (save->count < EVENT_COUNT) save->count++;
     save->index = (save->index + 1) % EVENT_COUNT;
     save->open[id >> 5] &= ~(1 << (id & 31));
-    if (func_02009788(10) != 0) return;
+    if (PlayerTitle_IsUnlocked(10) != 0) return;
     empty = 1;
     for (i = 0; i < 4; i++) {
         if (save->open[i] != 0) {

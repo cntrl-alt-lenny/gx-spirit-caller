@@ -9,7 +9,7 @@ typedef struct { u8 pad[0xfc]; u32 f_fc; } state_021a18b8_t;
 struct Obj { u8 *pc; int pad4; u32 flags; char pad[0x20]; void (*cb)(struct Obj *); char pad30[0x64]; u8 state; };
 struct M44 { int m[16]; };
 struct Mtx43; struct Mtx44;
-extern state_021a18b8_t data_021a17d8;
+extern state_021a18b8_t gG3dGlobal;
 extern int data_021a1824[];
 extern int data_021021b8[], data_021021bc[], data_021021c4[], data_021021e8[], data_021021f4[];
 extern state_021a18b8_t *func_02081fd0(void);
@@ -18,7 +18,6 @@ extern int *NNS_G3dGlbGetInvV(void);
 extern void MTX_Copy43To44_(struct Mtx43 *src, struct Mtx44 *dst);
 extern void MTX_Concat44(struct M44 *a, struct M44 *b, struct M44 *out);
 extern int VEC_Mag(int *v);
-/* The assembly callee consumes three registers despite its no-argument C wrapper. */
 void NNSi_G3dFuncSbc_BBY(struct Obj *o, int mode)
 {
     int a, b;
@@ -53,10 +52,10 @@ void NNSi_G3dFuncSbc_BBY(struct Obj *o, int mode)
         *(volatile int *)0x04000400 = 0;
         *(volatile int *)0x04000400 = 0;
         while (G3X_GetClipMtx(matrix.m) != 0) {}
-        if (data_021a17d8.f_fc & 1) {
+        if (gG3dGlobal.f_fc & 1) {
             MTX_Copy43To44_((struct Mtx43 *)func_02082010(), (struct Mtx44 *)&tmp1);
             MTX_Concat44(&matrix, &tmp1, &matrix);
-        } else if (data_021a17d8.f_fc & 2) {
+        } else if (gG3dGlobal.f_fc & 2) {
             MTX_Copy43To44_((struct Mtx43 *)data_021a1824, (struct Mtx44 *)&tmp2);
             MTX_Concat44(&matrix, &tmp2, &matrix);
         }
@@ -75,13 +74,13 @@ void NNSi_G3dFuncSbc_BBY(struct Obj *o, int mode)
             out[5] = -out[7];
             out[4] = out[8];
         }
-        if (data_021a17d8.f_fc & 1) {
+        if (gG3dGlobal.f_fc & 1) {
             *(volatile int *)0x04000400 = 0x171012;
             MIi_CpuSend32(data_021021bc, (void *)0x04000400, 8);
             MIi_CpuSend32(func_02081fd0(), (void *)0x04000400, 0x30);
             *(volatile int *)0x04000400 = 0x1b19;
             MIi_CpuSend32(data_021021c4, (void *)0x04000400, 0x3c);
-        } else if (data_021a17d8.f_fc & 2) {
+        } else if (gG3dGlobal.f_fc & 2) {
             *(volatile int *)0x04000400 = 0x171012;
             MIi_CpuSend32(data_021021bc, (void *)0x04000400, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), (void *)0x04000400, 0x30);

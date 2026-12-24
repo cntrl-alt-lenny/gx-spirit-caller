@@ -1,11 +1,11 @@
 #include "../game/ov021_core.h"
 
-extern int data_020b4674;                       /* the number of cards, counted from 0 */
+extern int gCardTableLength;                       /* the number of cards, counted from 0 */
 /* In spite of its name this allocates. */
 extern void *Task_PostLocked(int size, int align, int flags);
-extern u32 func_0202b08c(int index);            /* the id of a card */
-extern int func_0202e2a4(int card);             /* is it a token? */
-extern int func_0202bacc(int card);             /* a flag of the card in the saved game */
+extern u32 Card_GetId(int index);            /* the id of a card */
+extern int Card_IsToken(int card);             /* is it a token? */
+extern int Card_WasObtained(int card);             /* a flag of the card in the saved game */
 
 /* The three Egyptian gods */
 enum { CARD_OBELISK = 4998, CARD_SLIFER = 4999, CARD_RA = 5000 };
@@ -22,15 +22,15 @@ int Ov021_InitPairGame(PairGame *game) {
     game->column = 0;
     game->row = 0;
     game->score = 0;
-    game->seed = (u16)data_02103fcc.frame;
+    game->seed = (u16)gSharedState.frame;
     game->cardList = Task_PostLocked(CARD_LIST_SIZE * sizeof(int), 4, 0);
-    limit = data_020b4674 - 1;
+    limit = gCardTableLength - 1;
     i = 0;
     game->cardListCount = 0;
     do {
-        card = func_0202b08c(i + 1);
-        if (!func_0202e2a4(card) && card != CARD_OBELISK && card != CARD_SLIFER
-            && card != CARD_RA && func_0202bacc(card)) {
+        card = Card_GetId(i + 1);
+        if (!Card_IsToken(card) && card != CARD_OBELISK && card != CARD_SLIFER
+            && card != CARD_RA && Card_WasObtained(card)) {
             game->cardList[game->cardListCount++] = card;
             if (game->cardListCount >= CARD_LIST_SIZE) {
                 break;

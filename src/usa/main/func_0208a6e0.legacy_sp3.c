@@ -23,8 +23,8 @@ typedef struct {
 } Obj_0208a7c8_t;
 
 extern void *data_021a5760;
-extern int NNS_SndStrmStop(Obj_0208a7c8_t *a);
-extern int func_0208a67c(Obj_0208a7c8_t *a);
+extern void NNS_SndStrmStop(Obj_0208a7c8_t *a);
+extern void func_0208a67c(Obj_0208a7c8_t *a);
 
 extern char data_021a5c38[];
 

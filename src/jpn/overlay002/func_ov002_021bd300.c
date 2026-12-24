@@ -1,4 +1,4 @@
-extern int func_0202b83c(int id);
+extern unsigned int Card_GetAttribute(int id);
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0a0[];
 
@@ -20,7 +20,7 @@ int func_ov002_021bd300(int player, int target)
         base = data_ov002_022cf08c + off;
         p = (Slot *)(base + 0x418);
         do {
-            if (target == func_0202b83c(p->id)) {
+            if (target == Card_GetAttribute(p->id)) {
                 count++;
             }
             i++;

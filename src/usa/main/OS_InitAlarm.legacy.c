@@ -2,7 +2,7 @@
 
 extern unsigned short data_021a65f0;
 extern int data_021a65f4[2];
-extern void func_02092f9c(void);
+extern void func_02092f9c(int);
 
 void OS_InitAlarm(void) {
     unsigned short *p = &data_021a65f0;
@@ -10,7 +10,7 @@ void OS_InitAlarm(void) {
         return;
     }
     *p = 1;
-    func_02092f9c();
+    func_02092f9c(1);
     data_021a65f4[0] = 0;
     data_021a65f4[1] = 0;
     OS_DisableIrqMask(0x10);

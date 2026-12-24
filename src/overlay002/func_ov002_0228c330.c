@@ -16,7 +16,7 @@ struct Arg1 {
 extern const Ov002CardHandlerRecord data_ov002_022c86b8[93];
 extern int data_ov002_022cd524;
 extern int func_ov002_0228bcd0(int player, const Ov002CardHandlerRecord *rec, void *arg1);
-extern int func_0202e234(int id);
+extern int Card_IsMonster(int id);
 extern int func_ov002_0228c1d0(int player, void *arg1);
 
 int func_ov002_0228c330(int player, struct Arg1 *arg1) {
@@ -32,7 +32,7 @@ int func_ov002_0228c330(int player, struct Arg1 *arg1) {
     }
 
     if (player == (int)(arg1->bit0 ^ arg1->bit14)
-        && func_0202e234(arg1->f0) == 0 && arg1->f0 != 0x13f9) {
+        && Card_IsMonster(arg1->f0) == 0 && arg1->f0 != 0x13f9) {
         return 0;
     }
     return func_ov002_0228c1d0(player, arg1);

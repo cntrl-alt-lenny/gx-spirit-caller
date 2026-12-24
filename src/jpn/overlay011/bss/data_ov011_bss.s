@@ -5,72 +5,72 @@
         .global data_ov011_021d3f20
 data_ov011_021d3f20:
         .space 0x3c
-        .global data_ov011_021d3f5c
-data_ov011_021d3f5c:
+        .global gOv011_Map
+gOv011_Map:
         .space 0x70
-        .global data_ov011_021d3fcc
-data_ov011_021d3fcc:
+        .global gOv011_Allocator
+gOv011_Allocator:
         .space 0x10
-        .global data_ov011_021d3fdc
-data_ov011_021d3fdc:
+        .global gOv011_WeekdayAnimations
+gOv011_WeekdayAnimations:
         .space 0x4
-        .global data_ov011_021d3fe0
-data_ov011_021d3fe0:
+        .global gOv011_WeekdayCells
+gOv011_WeekdayCells:
         .space 0x4
-        .global data_ov011_021d3fe4
-data_ov011_021d3fe4:
+        .global gOv011_WeekdaySprites
+gOv011_WeekdaySprites:
         .space 0x1c
-        .global data_ov011_021d4000
-data_ov011_021d4000:
+        .global gOv011_WeekdayLoaded
+gOv011_WeekdayLoaded:
         .space 0x8
-        .global data_ov011_021d4008
-data_ov011_021d4008:
+        .global gOv011_PersonAnimations
+gOv011_PersonAnimations:
         .space 0x4
-        .global data_ov011_021d400c
-data_ov011_021d400c:
+        .global gOv011_ButtonAnimations
+gOv011_ButtonAnimations:
         .space 0x4
-        .global data_ov011_021d4010
-data_ov011_021d4010:
+        .global gOv011_RadarAnimations
+gOv011_RadarAnimations:
         .space 0x4
-        .global data_ov011_021d4014
-data_ov011_021d4014:
+        .global gOv011_EventAnimations
+gOv011_EventAnimations:
         .space 0x8
-        .global data_ov011_021d401c
-data_ov011_021d401c:
+        .global gOv011_PersonCells
+gOv011_PersonCells:
         .space 0x4
-        .global data_ov011_021d4020
-data_ov011_021d4020:
+        .global gOv011_ButtonCells
+gOv011_ButtonCells:
         .space 0x4
-        .global data_ov011_021d4024
-data_ov011_021d4024:
+        .global gOv011_RadarCells
+gOv011_RadarCells:
         .space 0x4
-        .global data_ov011_021d4028
-data_ov011_021d4028:
+        .global gOv011_EventCells
+gOv011_EventCells:
         .space 0x8
-        .global data_ov011_021d4030
-data_ov011_021d4030:
+        .global gOv011_PersonSprites
+gOv011_PersonSprites:
         .space 0x10
-        .global data_ov011_021d4040
-data_ov011_021d4040:
+        .global gOv011_ButtonSprites
+gOv011_ButtonSprites:
         .space 0x20
-        .global data_ov011_021d4060
-data_ov011_021d4060:
+        .global gOv011_RadarSprites
+gOv011_RadarSprites:
         .space 0x14
-        .global data_ov011_021d4074
-data_ov011_021d4074:
+        .global gOv011_PlaceSprites
+gOv011_PlaceSprites:
         .space 0x20
-        .global data_ov011_021d4094
-data_ov011_021d4094:
+        .global gOv011_EventSprites
+gOv011_EventSprites:
         .space 0x4
-        .global data_ov011_021d4098
-data_ov011_021d4098:
+        .global gOv011_PersonLoaded
+gOv011_PersonLoaded:
         .space 0x8
-        .global data_ov011_021d40a0
-data_ov011_021d40a0:
+        .global gOv011_ButtonLoaded
+gOv011_ButtonLoaded:
         .space 0x8
-        .global data_ov011_021d40a8
-data_ov011_021d40a8:
+        .global gOv011_RadarLoaded
+gOv011_RadarLoaded:
         .space 0x8
-        .global data_ov011_021d40b0
-data_ov011_021d40b0:
+        .global gOv011_EventLoaded
+gOv011_EventLoaded:
         .space 0x10

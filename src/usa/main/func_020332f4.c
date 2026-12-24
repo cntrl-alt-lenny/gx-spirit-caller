@@ -1,4 +1,4 @@
-/* func_020332f4: same shape as func_0201e900.
+/* func_020332f4: same shape as Layer_GetMappingOfEngine.
  *
  *     stmdb sp!, {r3, lr}
  *     bl    func_0204569c
@@ -6,7 +6,7 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int func_0204569c(void);
+extern void func_0204569c(void);
 extern int func_02045730(void);
 
 /* Every caller passes the func_02032638() object; it is not used here. */

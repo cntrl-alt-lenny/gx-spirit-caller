@@ -1,5 +1,5 @@
 /* func_ov002_02253390: pick a per-player count table by kind (12-15),
- * then post kind to func_ov002_02253458 for idx 0..count-1. */
+ * then post kind to Ov002_AddToCardList for idx 0..count-1. */
 #include "ov002_core.h"
 
 extern int data_ov002_022cf180[];
@@ -25,6 +25,6 @@ void func_ov002_02253390(int player, int unused, int kind) {
     }
 
     for (i = 0; i < count; i++) {
-        func_ov002_02253458(player, kind, i);
+        Ov002_AddToCardList(player, kind, i);
     }
 }

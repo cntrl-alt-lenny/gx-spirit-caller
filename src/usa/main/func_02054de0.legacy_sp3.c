@@ -3,8 +3,8 @@
  */
 
 extern int func_0206ec4c(int);
-extern int func_02054e34(int x, int y);
+extern int Gs_CheckSocketResult(int x, int y);
 
 int func_02054de0(int arg0, int unused1) {
-    return func_02054e34(func_0206ec4c(arg0), -1);
+    return Gs_CheckSocketResult(func_0206ec4c(arg0), -1);
 }

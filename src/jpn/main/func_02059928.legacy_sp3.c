@@ -6,18 +6,16 @@ typedef struct { int f[5]; int active; } Node;
 extern int func_02054e18(int unused0, int unused1, int unused2);
 extern int func_020551dc(void *self, int flag);
 extern int func_02054d88(int sock, SockAddr *addr, unsigned char len);
-/* Original caller supplies socket and backlog, although current C wrapper has no parameters. */
 extern int func_02054d28(int sock, int backlog);
-/* Original caller tests r0, although current C wrapper declares void. */
 extern int func_02054bbc(int a, unsigned char *b, int *c);
 extern int func_02054d44(int sock, SockAddr *addr, unsigned char len);
 extern void *func_02054b88(int unused0);
-extern void func_0205ff60(int *a0, int a1, int a2);
-extern void func_02058560(Owner **pp, int a, int b);
+extern void Gpi_SetError(int *a0, int a1, int a2);
+extern void Gpi_QueueError(Owner **pp, int a, int b);
 extern Host *SOC_GetHostByName(char *name);
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02100230[], data_021002d0[], data_02100504[], data_0210052c[], data_02100560[], data_02100588[], data_021005b4[], data_021005e4[], data_02100618[], data_02100638[];
-#define FAIL(msg) { func_0205ff60((int *)pp, 5, (int)msg); func_02058560(pp, 3, 1); return 3; }
+#define FAIL(msg) { Gpi_SetError((int *)pp, 5, (int)msg); Gpi_QueueError(pp, 3, 1); return 3; }
 int func_02059928(Owner **pp, Node *node) {
     Owner *ctx = *pp;
     SockAddr addr;
@@ -49,7 +47,7 @@ int func_02059928(Owner **pp, Node *node) {
     clear_addr(&addr);
     addr.b[1] = 2;
     *((unsigned int *)&addr + 1) = **host->addr_list;
-    if (*((unsigned int *)&addr + 1) == 0) func_020a6c60(data_02100618, data_021002d0, 0, 0x90);
+    if (*((unsigned int *)&addr + 1) == 0) Assert_Fail(data_02100618, data_021002d0, 0, 0x90);
     *(unsigned short *)&addr.b[2] = 0xcc74;
     if (func_02054d44(ctx->sock, &addr, 8) == -1) {
         error = (int)func_02054b88(ctx->sock);

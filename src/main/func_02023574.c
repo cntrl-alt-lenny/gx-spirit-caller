@@ -7,11 +7,11 @@
  *   mov r0, #1; pop
  */
 
-extern void func_02023e58(void);
+extern int func_02023e58(void *);
 
 int func_02023574(int *p) {
     if (*p == 0) return 0;
     *p = 0;
-    func_02023e58();
+    func_02023e58(p);
     return 1;
 }

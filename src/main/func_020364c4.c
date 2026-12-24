@@ -1,4 +1,4 @@
-extern unsigned char data_0219b760[];
+extern unsigned char gSoundEntries[];
 extern unsigned char data_0219c408[];
 
 typedef struct {
@@ -18,7 +18,7 @@ int func_020364c4(unsigned int id, int (*cb)(void *, int), int arg) {
     found = 0;
     if (id > 0xffff) {
         if ((id & 0x8000000) == 0) {
-            if (id < (unsigned int)data_0219b760 || id > (unsigned int)data_0219c408) {
+            if (id < (unsigned int)gSoundEntries || id > (unsigned int)data_0219c408) {
                 return 0;
             }
             id = ((Ent364c4 *)id)->w34;
@@ -26,7 +26,7 @@ int func_020364c4(unsigned int id, int (*cb)(void *, int), int arg) {
         id = (unsigned short)id;
     }
 
-    e = (Ent364c4 *)data_0219b760;
+    e = (Ent364c4 *)gSoundEntries;
     for (i = 0; i < 0x1c; i++) {
         if (e->b6a >= 0) {
             if ((unsigned short)e->w34 == id || e->h74 == id) {

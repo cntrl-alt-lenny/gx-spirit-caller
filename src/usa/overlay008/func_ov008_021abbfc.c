@@ -12,7 +12,7 @@ extern Palette gOv008_CursorColours;
 extern State gOv008_Shop;
 extern Entry data_ov008_021b2670[];
 extern Selection gOv008_PackList;
-extern Global data_02104e6c;
+extern Global gSave;
 extern Counter gOv008_CopiesPage;
 extern void Ov008_PulseColours(unsigned short *, const unsigned short *, int, ...);
 extern void Ov008_AddSprites(int, int, int, int, int, int, int, int);
@@ -52,7 +52,7 @@ void Ov008_DrawFrame(void) {
     }
     Ov008_AddSprites(0x81, 3, 0, 0, 0x1d, 2, 0x400, 0);
     entry = &data_ov008_021b2670[gOv008_PackList.index.low + gOv008_PackList.index.high];
-    Ov008_DrawPoints(0xe4, 2, data_02104e6c.value, 0);
+    Ov008_DrawPoints(0xe4, 2, gSave.value, 0);
     if (gOv008_Shop.mode < 6 || gOv008_Shop.mode >= 10) {
         Ov008_DrawPoints(0x52, 6, entry->value, 1);
         Ov008_DrawPoints(0xd1, 0xaa, gOv008_CopiesPage.value, 0);

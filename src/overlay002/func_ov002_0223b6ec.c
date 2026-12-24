@@ -9,8 +9,8 @@ extern struct S data_ov002_022ce288;
 extern int data_ov002_022ce93c[];
 
 extern int func_ov002_0223b430(int arg0, int arg1, int arg2);
-extern int func_ov002_021b9ecc(int arg0, int arg1);
-extern int func_020315e8(int arg0);
+extern int Ov002_GetSlotCardId(int arg0, int arg1);
+extern int Card_IsFusionSubstitute(int arg0);
 int func_ov002_0223b6ec(int arg0, int arg1, int arg2)
 {
     int i;
@@ -31,7 +31,7 @@ int func_ov002_0223b6ec(int arg0, int arg1, int arg2)
             last = i;
             count++;
         } else if (value > 0x14 && data_ov002_022ce288.f6b0 == 0) {
-            if (func_020315e8(func_ov002_021b9ecc(arg0, arg1))) {
+            if (Card_IsFusionSubstitute(Ov002_GetSlotCardId(arg0, arg1))) {
                 p = &data_ov002_022cf16c.players[arg0 & 1].slots[arg1];
                 if (((p->flags >> 6) & 1) == 0) {
                     last = i;

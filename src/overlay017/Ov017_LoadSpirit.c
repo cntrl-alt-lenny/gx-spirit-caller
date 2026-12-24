@@ -13,16 +13,16 @@ void Ov017_LoadSpirit(ClosetPlayer *player, SpriteFiles *paths) {
     OS_SPrintf(paths->ncgr, gOv017_PathBustupNcgr, player->spirit + SPIRIT_PORTRAITS);
     OS_SPrintf(paths->nclr, gOv017_PathBustupNclr, player->spirit + SPIRIT_PORTRAITS);
     if (player->parts[PART_SPIRIT].files[0] != 0) {
-        func_0201ef3c(player->parts[PART_SPIRIT].animationBank, player->parts[PART_SPIRIT].sprites,
+        SpriteSet_Free(player->parts[PART_SPIRIT].animationBank, player->parts[PART_SPIRIT].sprites,
             player->parts[PART_SPIRIT].files);
         player->parts[PART_SPIRIT].files[1] = 0;
         player->parts[PART_SPIRIT].files[0] = 0;
     }
     func_0201e7e0();
     func_02093820();
-    func_0201ef90(&player->parts[PART_SPIRIT].animationBank, &player->parts[PART_SPIRIT].cellBank,
+    SpriteSet_Load(&player->parts[PART_SPIRIT].animationBank, &player->parts[PART_SPIRIT].cellBank,
         player->parts[PART_SPIRIT].sprites, SPIRIT_PICTURE_OFFSET,
         PART_SPIRIT * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, paths, 1, -1,
         player->parts[PART_SPIRIT].files);
-    gOv017_PlayerPalettes[2] = func_0201ede4(&colours, paths->nclr);
+    gOv017_PlayerPalettes[2] = SpriteFile_LoadPalette(&colours, paths->nclr);
 }

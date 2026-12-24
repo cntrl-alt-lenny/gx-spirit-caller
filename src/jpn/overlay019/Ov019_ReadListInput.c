@@ -14,36 +14,36 @@ int Ov019_ReadListInput(DuelistList *list) {
 
     planes = (REG_DISPCNT & PLANES_MASK) >> 8;
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG1 | PLANE_BG2);
-    if (data_02104acc.held) {
+    if (gKeys.held) {
         /* L or R hides the texts in front of the portrait. */
-        if (data_02104acc.held & (KEY_L | KEY_R)) {
+        if (gKeys.held & (KEY_L | KEY_R)) {
             planes = (REG_DISPCNT & PLANES_MASK) >> 8;
             REG_DISPCNT =
                 (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes & ~(PLANE_BG1 | PLANE_BG2));
         }
         if (list->button > BUTTON_NONE) {
-            if (data_02104acc.pressed & KEY_A) {
+            if (gKeys.pressed & KEY_A) {
                 return Ov019_DoListAction(list, 2 - list->button);
-            } else if (data_02104acc.pressed & KEY_B) {
+            } else if (gKeys.pressed & KEY_B) {
                 list->button = BUTTON_NONE;
                 PLAY_SOUND(SOUND_RETURN);
-            } else if (data_02104acc.pressed & (KEY_LEFT | KEY_RIGHT)) {
+            } else if (gKeys.pressed & (KEY_LEFT | KEY_RIGHT)) {
                 list->button = 2 - (list->button - 1);
                 PLAY_SOUND(SOUND_CURSOR);
-            } else if (data_02104acc.repeated & KEY_DOWN) {
+            } else if (gKeys.repeated & KEY_DOWN) {
                 list->button = BUTTON_NONE;
                 PLAY_SOUND(SOUND_RETURN);
-            } else if (data_02104acc.repeated & KEY_UP) {
+            } else if (gKeys.repeated & KEY_UP) {
                 list->button = BUTTON_NONE;
                 PLAY_SOUND(SOUND_RETURN);
             }
         } else {
-            if (data_02104acc.pressed & KEY_A) {
+            if (gKeys.pressed & KEY_A) {
                 list->button = BUTTON_GO;
                 PLAY_SOUND(SOUND_DECIDE);
-            } else if (data_02104acc.pressed & KEY_B) {
+            } else if (gKeys.pressed & KEY_B) {
                 return Ov019_DoListAction(list, LIST_BACK);
-            } else if (data_02104acc.repeated & KEY_DOWN) {
+            } else if (gKeys.repeated & KEY_DOWN) {
                 if (list->cursor < SHOWN_ROWS(list) - 1) {
                     list->cursor++;
                     list->unk43c = list->cursor;
@@ -57,7 +57,7 @@ int Ov019_ReadListInput(DuelistList *list) {
                     PLAY_SOUND(SOUND_CURSOR);
                     Ov019_DoListAction(list, LIST_SHOW_INFO);
                 }
-            } else if (data_02104acc.repeated & KEY_UP) {
+            } else if (gKeys.repeated & KEY_UP) {
                 if (list->cursor > 0) {
                     list->cursor--;
                     list->unk43c = list->cursor;
@@ -73,7 +73,7 @@ int Ov019_ReadListInput(DuelistList *list) {
                     PLAY_SOUND(SOUND_CURSOR);
                     Ov019_DoListAction(list, LIST_SHOW_INFO);
                 }
-            } else if (data_02104acc.repeated & KEY_RIGHT) {
+            } else if (gKeys.repeated & KEY_RIGHT) {
                 if (list->top + ROWS < list->count) {
                     list->top += ROWS;
                     if (list->top + ROWS >= list->count) {
@@ -87,7 +87,7 @@ int Ov019_ReadListInput(DuelistList *list) {
                     PLAY_SOUND(SOUND_CURSOR);
                     Ov019_DoListAction(list, LIST_SHOW_INFO);
                 }
-            } else if (data_02104acc.repeated & KEY_LEFT) {
+            } else if (gKeys.repeated & KEY_LEFT) {
                 if (list->top > 0) {
                     list->top -= ROWS;
                     if (list->top < 0) {

@@ -1,4 +1,4 @@
-/* game/match_record.h: the record of a Wi-Fi match (DWC), which func_0204987c returns.
+/* game/match_record.h: the record of a Wi-Fi match (DWC), which DwcMatch_GetWork returns.
  *
  * All numbers here are those of USA and JPN. In EUR 8 more bytes follow the array at 0xf4, so every
  * member from 0x174 on lies 8 bytes higher there (0x174 is 0x17c in EUR). Members without a known
@@ -108,6 +108,6 @@ typedef struct {
     int unk478;                     /* 0x478 */
 } MatchRecord;
 
-extern MatchRecord *func_0204987c(void);
+extern MatchRecord *DwcMatch_GetWork(void);
 
 #endif /* GAME_MATCH_RECORD_H_ */

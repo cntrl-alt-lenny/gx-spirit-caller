@@ -7,7 +7,7 @@ typedef struct {
     unsigned short h19a;
 } Obj;
 
-extern void func_02022580(int idx);
+extern int func_02022580(int idx);
 extern void Task_InvokeLocked(void *p);
 extern void Task_Invoke(void *p);
 

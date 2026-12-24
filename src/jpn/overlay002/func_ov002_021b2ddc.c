@@ -1,8 +1,8 @@
 #include "../game/ov002_duel.h"
 
-extern int func_ov002_021b9dec(int player, int kind);
-extern int func_0202b824(int id);
-extern int func_0202e1e0(int x);
+extern int Ov002_GetSlotCardId(int player, int kind);
+extern int Card_GetType(int id);
+extern int Card_IsMonster(int x);
 
 int func_ov002_021b2ddc(int myPlayer, int idx, int target, int flag3, int mask4, int mask5)
 {
@@ -20,7 +20,7 @@ int func_ov002_021b2ddc(int myPlayer, int idx, int target, int flag3, int mask4,
 
         player = node->pair & 0xff;
         kind = (node->pair >> 8) & 0xff;
-        who = func_ov002_021b9dec(player, kind);
+        who = Ov002_GetSlotCardId(player, kind);
         if (who != target) {
             continue;
         }
@@ -37,18 +37,18 @@ int func_ov002_021b2ddc(int myPlayer, int idx, int target, int flag3, int mask4,
         sel = (myPlayer != player) + 1;
 
         if ((mask4 & sel) > 0) {
-            int r = func_0202b824(who);
+            int r = Card_GetType(who);
             if (r == 0x16) {
                 continue;
             }
             if (kind >= 5 && kind <= 0xa) {
-                if (func_0202e1e0(who) != 0) {
+                if (Card_IsMonster(who) != 0) {
                     continue;
                 }
             }
         }
         if ((mask5 & sel) > 0) {
-            int r = func_0202b824(who);
+            int r = Card_GetType(who);
             if (r == 0x17) {
                 continue;
             }

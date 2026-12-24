@@ -3,7 +3,7 @@
  * emit the stmltia (predicated store-multiple, single register) form.
  */
 
-asm void INITi_CpuClear32(void) {
+asm void INITi_CpuClear32(int value, void *dst, int size) {
     nofralloc
     add     ip, r1, r2
 loop_top:

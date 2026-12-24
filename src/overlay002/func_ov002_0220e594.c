@@ -8,22 +8,22 @@ struct Self {
     } f6;
 };
 
-extern int func_ov002_0223df38(void *self, int i, int *out);
+extern int Ov002_IsTargetStillThere(void *self, int i, int *out);
 extern int func_ov002_0225764c(void *self, int a, int b);
 extern int func_ov002_021c2084(void *self, int a, int b, int d);
-extern int func_ov002_021de408(void *self, int mask);
+extern int Ov002_DestroySlots(void *self, int mask);
 
 /* func_ov002_0220e594: same func_ov002_022123fc mask-accumulate family
  * shape, but bounded by self's field6 LOW byte (not a fixed count) and
  * with an extra constant-1 4th arg to func_ov002_021c2084; result is
- * forwarded from func_ov002_021de408(self, mask). */
+ * forwarded from Ov002_DestroySlots(self, mask). */
 int func_ov002_0220e594(struct Self *self) {
     int mask = 0;
     int i;
     int out;
 
     for (i = 0; i < self->f6.lo; i++) {
-        if (func_ov002_0223df38(self, i, &out) != 0) {
+        if (Ov002_IsTargetStillThere(self, i, &out) != 0) {
             int lo = out & 0xff;
             int hi = ((u16)out >> 8) & 0xff;
             if (func_ov002_0225764c(self, lo, hi) != 0) {
@@ -33,5 +33,5 @@ int func_ov002_0220e594(struct Self *self) {
         }
     }
 
-    return func_ov002_021de408(self, mask);
+    return Ov002_DestroySlots(self, mask);
 }

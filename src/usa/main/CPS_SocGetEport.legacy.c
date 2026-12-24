@@ -16,14 +16,14 @@ typedef struct State {
     u8 pad00[8];
     Node *head;
 } State;
-extern State data_021a62f0;
+extern State gOsThreadInfo;
 extern u16 data_0219edf4;
 u16 CPS_SocGetEport(void)
 {
     int found;
     Node *node;
     u16 id;
-    Node *head = data_021a62f0.head;
+    Node *head = gOsThreadInfo.head;
     do {
         data_0219edf4++;
         found = 0;

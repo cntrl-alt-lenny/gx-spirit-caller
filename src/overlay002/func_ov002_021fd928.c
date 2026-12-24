@@ -6,8 +6,7 @@ struct Card {
     u16 low:1, blocked:1, check:1, unused3:2, allowed:1, value:9, high:1;
 };
 
-extern unsigned int func_0202b8c0(int id);
-/* This caller forwards the card in r0. The callee is currently defined with (void). */
+extern unsigned int Card_GetIcon(int id);
 extern int func_ov002_02257d94(struct Card *card);
 int func_ov002_021fd928(struct Card *card)
 {
@@ -16,7 +15,7 @@ int func_ov002_021fd928(struct Card *card)
     if (card->allowed) return 1;
     if (!func_ov002_02257d94(card)) return 0;
     if (card->check) {
-        type = func_0202b8c0(card->id);
+        type = Card_GetIcon(card->id);
         switch (type) { case 2: case 3:
             if (card->mode != 0 && card->id != 0x1909) return 0;
         break; default:
@@ -32,7 +31,7 @@ int func_ov002_021fd928(struct Card *card)
             }
         }
     }
-    type = func_0202b8c0(card->id);
+    type = Card_GetIcon(card->id);
     switch (type) { case 2: case 3: case 4:
         switch ((int)card->id) {
         case 0x1232: case 0x146f: case 0x150d: case 0x15ee: case 0x17af: case 0x19d8:

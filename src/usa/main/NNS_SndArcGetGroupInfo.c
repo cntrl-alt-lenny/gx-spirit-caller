@@ -2,10 +2,10 @@ typedef struct { int count; int entry[1]; } RelTable;
 typedef struct { char _pad[0x08]; int rel[8]; } Hdr;
 typedef struct { char _pad[0x8c]; Hdr *h; } Mgr;
 
-extern Mgr *data_021a5720;
+extern Mgr *gSndArcCurrent;
 
 void *NNS_SndArcGetGroupInfo(int idx) {
-    Mgr *g = data_021a5720;
+    Mgr *g = gSndArcCurrent;
     int o = g->h->rel[5];
     RelTable *t;
     int v;

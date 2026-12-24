@@ -6,11 +6,11 @@ struct RingBuf0209 {
     u32 src;    /* +0x20 */
     u32 remain; /* +0x24 */
 };
-extern struct RingBuf0209 data_021a83e0;
+extern struct RingBuf0209 gCartridgeState;
 extern void func_02094688(void *dst, u32 src, u32 len);
 
 int CARDi_ReadFromCache(char *arg0) {
-    struct RingBuf0209 *g = &data_021a83e0;
+    struct RingBuf0209 *g = &gCartridgeState;
     u32 masked = g->pos & ~0x1FFu;
     if (masked == *(u32 *)(arg0 + 8)) {
         u32 rem = g->pos - masked;

@@ -1,5 +1,3 @@
-/* The existing void wrapper leaves the integer division result in r0;
- * this caller consumes that result. */
 extern int func_0208bfa8(int unused0, int unused1);
 extern short data_020c2f80[];
 

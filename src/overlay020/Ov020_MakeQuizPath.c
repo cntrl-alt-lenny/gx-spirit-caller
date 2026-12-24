@@ -6,7 +6,7 @@ typedef struct {
     u32 language : 3;
 } Save;
 
-extern Save data_02104f4c;
+extern Save gSave;
 
 extern const char *gOv020_QuizFiles[];
 extern const char gOv020_LanguageMark[];        /* "#" */
@@ -21,5 +21,5 @@ void Ov020_MakeQuizPath(char *path, int file) {
 
     STD_CopyString(path, gOv020_QuizFiles[file]);
     mark = STD_SearchString(path, gOv020_LanguageMark);
-    *mark = gOv020_LanguageLetters[data_02104f4c.language];
+    *mark = gOv020_LanguageLetters[gSave.language];
 }

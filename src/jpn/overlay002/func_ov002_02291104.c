@@ -16,9 +16,9 @@ struct F02291214_Self {
 };
 
 extern int func_ov002_0223f5dc(struct F02291214_Self *self);
-extern int func_ov002_02253600(unsigned int bit0, unsigned int f0, int n);
+extern int Ov002_CountListableCards(unsigned int bit0, unsigned int f0, int n);
 
-int func_ov002_02291104(struct F02291214_Self *self) {
+int func_ov002_02291104(struct F02291214_Self *self, int unused1) {
     int n = func_ov002_0223f5dc(self);
-    return func_ov002_02253600(self->f2.bit0, self->f0, n) > 0;
+    return Ov002_CountListableCards(self->f2.bit0, self->f0, n) > 0;
 }

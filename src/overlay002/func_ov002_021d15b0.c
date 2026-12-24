@@ -8,7 +8,7 @@ typedef struct {
 
 extern state_ov002_021d15b0_t data_ov002_022ce950;
 extern int func_ov002_0229ade0(int cmd, int a, int b, int c);
-extern int func_ov002_0229c7f8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 
 void func_ov002_021d15b0(void) {
     int flag = (data_ov002_022ce950.f_0 & 0x8000) ? 1 : 0;
@@ -18,6 +18,6 @@ void func_ov002_021d15b0(void) {
         data_ov002_022ce950.f_810 = data_ov002_022ce950.f_810 + 1;
         return;
     }
-    if (func_ov002_0229c7f8(0x42) == 0)
+    if (Ov002_IsScreenCommandBusy(0x42) == 0)
         data_ov002_022ce950.f_80c = 0;
 }

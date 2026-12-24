@@ -1,7 +1,7 @@
 typedef struct { int active; int id; } Pair;
 extern Pair data_ov002_022d28fc[];
 extern int data_ov002_022d1af8[];
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, int arg);
 static inline int contains(int i, Pair *p) {
     for (; i < 16; i++, p++) {
@@ -32,9 +32,9 @@ int func_ov002_022bced8(char *self) {
 
         p = data_ov002_022d28fc;
         if (t % 9 == 0 && q >= 0 && q < 20)
-            func_02037208(0x5a, -1, 0, 1);
+            Sound_PlayEffect(0x5a, -1, 0, 1);
 
-        if (*(int *)(self + 0xc64) == 0xe4) func_02037208(0x5b, -1, 0, 1);
+        if (*(int *)(self + 0xc64) == 0xe4) Sound_PlayEffect(0x5b, -1, 0, 1);
 
         if (contains(0, p)) break;
         *(int *)(self + 0xc60) = 3;

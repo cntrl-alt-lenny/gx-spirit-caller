@@ -1,0 +1,46 @@
+#pragma thumb on
+#include "ov004_warp.h"
+
+/* Rounds an address up to a multiple of 32; the sum is a 64-bit one. */
+#define ALIGN32(p) ((u32)(((u64)(u32)(p) + 31) & ~31))
+
+/* Starts the driver, with room for `count` networks. Returns 1, or the error below
+ * 0. */
+int Ov004_StartWarpDriver(int count) {
+    int running = 1;
+    int message;
+    int result;
+
+    gOv004_WarpScanLimit = count;
+    Ov004_ClearWarpMessages();
+    gOv004_WarpDriverMemory =
+        gOv004_WarpMallocFunc(count * 0xd0 + 0x24d0 + count * sizeof(ClientNetwork));
+    if (gOv004_WarpDriverMemory == 0) {
+        return -1;
+    }
+    gOv004_WarpDriverPart = (u8 *)ALIGN32(gOv004_WarpDriverMemory);
+    gOv004_WarpScans = (ClientNetwork *)ALIGN32(gOv004_WarpDriverPart + (count * 0xd0 + 0x2490));
+    if (Ov004_StartWarpWcm(Ov004_PostWarpMessage, gOv004_WarpDriverPart,
+                           count * 0xd0 + 0x2490) == 0) {
+        return -2;
+    }
+    do {
+        OS_Sleep(10);
+        while ((message = Ov004_TakeWarpMessage()) != 0) {
+            switch (message) {
+            case 4:
+            case 5:
+                break;
+            case 6:
+                running = 0;
+                result = 1;
+                break;
+            default:
+                running = 0;
+                result = -2;
+                break;
+            }
+        }
+    } while (running);
+    return result;
+}

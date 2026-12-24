@@ -1,45 +1,32 @@
-/* data_ov002_022ca790 (88 bytes, 4-aligned): retyped from opaque bytes
- * to a { void *ptr; unsigned int value; } array[11] as part of
- * cm-data-inference-7. A distinct record shape from this overlay's
- * already-shipped "8-table {cardId, handler}" family (field order
- * there is {u32, void*}, reloc at offset+4; here it's {void*, u32},
- * reloc at offset+0) -- a new family, not a 9th member of that one.
- *
- * STRONG, triple-corroborated: byte size (88 = 11*8 exactly) x
- * relocs.txt (11 relocations, each exactly 8 bytes apart, zero at any
- * sub-offset, clean symbol boundaries on both sides -- every target
- * lands in ov002 .data, none are function symbols) x consumer loop
- * bound (func_ov002_022b31a4.s:21-60, computed-stride `base[idx*8]`/
- * `base[idx*8+4]`, runtime index r9, dynamic bound r8 reaching a
- * maximum of 11). `ptr` (offset 0) is passed unmodified into
- * func_02006c0c.s as an opaque handle/pointer argument; `value`
- * (offset 4) is deliberately not relocated (plain u32).
- *
- * Raw address-literal casts for the pointer targets, not `extern char
- * X; &X` -- none of the 11 targets are carved yet, and ground truth
- * for this symbol is `.rodata` (config/eur/arm9/overlays/ov002/
- * delinks.txt); see data_ov011_021d30f8.c for why a real relocation
- * would push this into `.data` instead. The struct's own `const`
- * qualifier (inherited by the array declaration) makes each element's
- * `ptr` field a fixed/immutable pointer value, the struct-level
- * equivalent of `void *const`.
- */
-
+/* data_ov002_022ca790: the pictures that func_ov002_022b31a4 loads for the duel, each with its place
+ * in the object tiles. */
 typedef struct {
-    void *ptr;
-    unsigned int value;
-} Ov002Ca790Entry;
+    const char *path;
+    int offset;
+} DuelPicture;
 
-const Ov002Ca790Entry data_ov002_022ca790[11] = {
-    { (void *)0x022cc938, 0x2680 },
-    { (void *)0x022cc954, 0x2400 },
-    { (void *)0x022cca58, 0x0000 },
-    { (void *)0x022cc98c, 0x3480 },
-    { (void *)0x022cc9a8, 0x3880 },
-    { (void *)0x022cc9c4, 0x3b00 },
-    { (void *)0x022cc970, 0x3d80 },
-    { (void *)0x022cca18, 0x3f80 },
-    { (void *)0x022cca38, 0x3280 },
-    { (void *)0x022cc9e0, 0x4380 },
-    { (void *)0x022cc9fc, 0x4380 },
+extern char data_ov002_022cc938[];    /* /Duel2D/MOBJ/LP_Bar.LZ5bg */
+extern char data_ov002_022cc954[];    /* /Duel2D/MOBJ/LP_num.LZ5bg */
+extern char data_ov002_022cc970[];    /* /Duel2D/MOBJ/Operate.LZ5bg */
+extern char data_ov002_022cc98c[];    /* /Duel2D/MOBJ/BTL_num.LZ5bg */
+extern char data_ov002_022cc9a8[];    /* /Duel2D/MOBJ/BTL_num2.LZ5bg */
+extern char data_ov002_022cc9c4[];    /* /Duel2D/MOBJ/BTL_num3.LZ5bg */
+extern char data_ov002_022cc9e0[];    /* /Duel2D/MOBJ/WL_Icons.LZ5bg */
+extern char data_ov002_022cc9fc[];    /* /Duel2D/MOBJ/WF_Icons.LZ5bg */
+extern char data_ov002_022cca18[];    /* /Duel2D/MOBJ/Attention.LZ5bg */
+extern char data_ov002_022cca38[];    /* /Duel2D/MOBJ/match_mark.LZ5bg */
+extern char data_ov002_022cca58[];    /* /Duel2D/MOBJ/Turn_frame_eu.LZ5bg */
+
+const DuelPicture data_ov002_022ca790[11] = {
+    { data_ov002_022cc938, 0x2680 },
+    { data_ov002_022cc954, 0x2400 },
+    { data_ov002_022cca58, 0x0000 },
+    { data_ov002_022cc98c, 0x3480 },
+    { data_ov002_022cc9a8, 0x3880 },
+    { data_ov002_022cc9c4, 0x3b00 },
+    { data_ov002_022cc970, 0x3d80 },
+    { data_ov002_022cca18, 0x3f80 },
+    { data_ov002_022cca38, 0x3280 },
+    { data_ov002_022cc9e0, 0x4380 },
+    { data_ov002_022cc9fc, 0x4380 },
 };

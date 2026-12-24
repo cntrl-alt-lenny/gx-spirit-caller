@@ -70,7 +70,7 @@ int Ov016_AddMenuSprites(FriendMenu *menu) {
             Ov016_AddTextSprites(0, gOv016_MenuButtons[MENU_ROSTER].y + 3, CHECK_ROSTER_TILE,
                 palette, 256);
         }
-        if (func_020061ac() == 0 && blocked == 0) {
+        if (Touch_IsHeldRaw() == 0 && blocked == 0) {
             Button *button = &gOv016_MenuButtons[menu->choice + 1];
 
             cursor.x = button->x - 3;
@@ -109,7 +109,7 @@ int Ov016_UpdateMenu(FriendMenu *menu) {
         if (gOv016_Dialog.buttons == DIALOG_NO_BUTTON && data->friendsChanged != 0) {
             menu->timer += (menu->timer < SAVE_END);
             if (menu->timer == SAVE_START) {
-                func_02009494(data->friends);
+                Save_WriteFriends(data->friends);
             }
             if (menu->timer >= SAVE_FADE) {
                 if (menu->timer == SAVE_FADE) {
@@ -136,7 +136,7 @@ int Ov016_UpdateMenu(FriendMenu *menu) {
                 if (data->friendsChanged == 0) {
                     menu->state = MENU_FADE_OUT;
                 } else {
-                    Ov016_OpenDialog(&gOv016_Dialog, DIALOG_NO_BUTTON, func_0202c0c0(TEXT_SAVING));
+                    Ov016_OpenDialog(&gOv016_Dialog, DIALOG_NO_BUTTON, GameText_Get(TEXT_SAVING));
                 }
                 menu->timer = 0;
             }
@@ -158,14 +158,14 @@ int Ov016_UpdateMenu(FriendMenu *menu) {
 int Ov016_ReadMenuInput(FriendMenu *menu) {
     switch (menu->page) {
     case PAGE_MENU:
-        if (data_02104bac.held != 0) {
-            if (data_02104bac.pressed & (KEY_UP | KEY_DOWN)) {
+        if (gKeys.held != 0) {
+            if (gKeys.pressed & (KEY_UP | KEY_DOWN)) {
                 menu->choice = 1 - menu->choice;
                 Ov016_DrawMenuHelp(menu);
                 PLAY_SOUND(SOUND_CURSOR);
-            } else if (data_02104bac.pressed & KEY_A) {
+            } else if (gKeys.pressed & KEY_A) {
                 return Ov016_DoMenuAction(menu, menu->choice + 1);
-            } else if (data_02104bac.pressed & KEY_B) {
+            } else if (gKeys.pressed & KEY_B) {
                 return Ov016_DoMenuAction(menu, MENU_BACK);
             }
         } else {

@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern u32 data_0219ef1c;
+extern u32 gOwnIpAddress;
 extern u8 data_02101eb8[];
 extern u8 data_0219ef2c[];
 extern int calc_checksum(int a0, int a1);
@@ -24,10 +24,10 @@ void send_ip_frag(void *header, u32 prefix, void *data, u32 length, u32 address,
     *(u16 *)(p - 10) = 0;
     mask = calc_checksum((int)(p - 0x14), 0x14);
     *(u16 *)(p - 10) = SWAP(mask);
-    if (address != 0x7f000001 && address != data_0219ef1c) {
+    if (address != 0x7f000001 && address != gOwnIpAddress) {
         send_ether(p - 0x14, (void *)(prefix + 0x14), (int)data, length, address, 0x800);
     }
-    if (address != 0x7f000001 && address != data_0219ef1c) {
+    if (address != 0x7f000001 && address != gOwnIpAddress) {
         if (is_multicast(address) == 0) return;
     }
     func_02094688(data_02101eb8, p - 0x1c, 8);

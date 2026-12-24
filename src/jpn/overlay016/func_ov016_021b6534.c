@@ -22,7 +22,7 @@ extern char gOv016_FriendInfo[], gOv016_TextBuffer[], gOv016_NameBuffer[], data_
 extern char gOv016_Friends[];
 extern Rect gOv016_RosterBackButton, gOv016_RosterButtons;
 extern Scroll gOv005_ScrollBar;
-extern u16 data_02104acc[];
+extern u16 gKeys[];
 extern int Ov016_UpdateFriendInfo(void *arg0);
 extern int Ov016_DoRosterAction(int *p, int state);
 extern void Ov016_LoadRosterGraphics(void *arg);
@@ -31,10 +31,10 @@ extern int Ov016_SetScrollBar(Input *arg);
 extern int Ov016_GetTouchedRow(void *arg);
 extern int Ov016_IsReleaseInRect(Rect *rect);
 extern int Ov005_UpdateScrollBar(void *state);
-extern int func_020371b8(int a0, int r1, int r2, int r3);
-extern int func_0201d428(Obj *o);
-extern void *func_02006bf0(void *name, int heap, int mode);
-extern int func_0201e564(Obj *p);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
+extern int GraphicsLoad_Init(Obj *o);
+extern void *File_Load(void *name, int heap, int mode);
+extern int GraphicsLoad_Run(Obj *p);
 extern void Task_Invoke(void *p);
 
 static inline int getMainPlanes(void) { return (*(volatile u32 *)0x04000000 & 0x1f00) >> 8; }
@@ -42,7 +42,7 @@ static inline void setMainPlanes(int planes) { *(volatile u32 *)0x04000000 = (*(
 static inline int getSubPlanes(void) { return (*(volatile u32 *)0x04001000 & 0x1f00) >> 8; }
 static inline void setSubPlanes(int planes) { *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | (planes << 8); }
 
-#define SOUND() func_020371b8(0x38, -1, 0, 1)
+#define SOUND() Sound_PlayEffect(0x38, -1, 0, 1)
 static inline void drawCard(Input *p, char *table, int index, int row) {
     char *card = table + index % p->count * 0x54;
     int slot = row % 8;
@@ -76,15 +76,15 @@ int Ov016_UpdateRoster(void *arg) {
         break;
     case 1:
         setMainPlanes(getMainPlanes() | 6);
-        if (data_02104acc[0x29]) {
-            if (data_02104acc[0x29] & 0x300) {
+        if (gKeys[0x29]) {
+            if (gKeys[0x29] & 0x300) {
                 setMainPlanes(getMainPlanes() & ~6);
             }
-            if (data_02104acc[0x2a] & 0x400) {
+            if (gKeys[0x2a] & 0x400) {
                 Ov016_DoRosterAction((int *)p, 1);
-            } else if (data_02104acc[0x2a] & 2) {
+            } else if (gKeys[0x2a] & 2) {
                 Ov016_DoRosterAction((int *)p, 0);
-            } else if (data_02104acc[0x2b] & 0x40) {
+            } else if (gKeys[0x2b] & 0x40) {
                 if (p->row > 0) {
                     p->row--; p->previous = p->row; CHANGE(); SOUND();
                 } else if (p->top > 0) {
@@ -93,7 +93,7 @@ int Ov016_UpdateRoster(void *arg) {
                     if (n - 1 >= 0) { DRAW(n - 1, n + 7); }
                     UPDATE(); CHANGE(); SOUND();
                 }
-            } else if (data_02104acc[0x2b] & 0x80) {
+            } else if (gKeys[0x2b] & 0x80) {
                 if (p->row < (p->count > 6 ? 6 : p->count) - 1) {
                     p->row++; p->previous = p->row; CHANGE(); SOUND();
                 } else if (p->top + 6 < p->count) {
@@ -102,14 +102,14 @@ int Ov016_UpdateRoster(void *arg) {
                     DRAW(n, n);
                     UPDATE(); CHANGE(); SOUND();
                 }
-            } else if (data_02104acc[0x2b] & 0x10) {
+            } else if (gKeys[0x2b] & 0x10) {
                 if (p->top + 6 < p->count) {
                     p->top += 6;
                     if (p->top + 6 >= p->count) p->top = p->count - 6;
                     for (i = 0; i < 6; i++) { if (p->row - 1 + i >= 0) { n = p->top + i; DRAW(n - 1, n + 7); } }
                     UPDATE(); CHANGE(); SOUND();
                 }
-            } else if (data_02104acc[0x2b] & 0x20) {
+            } else if (gKeys[0x2b] & 0x20) {
                 if (p->top > 0) {
                     int i;
                     p->top -= 6;
@@ -165,15 +165,15 @@ int Ov016_UpdateRoster(void *arg) {
         if (p->frame == 0) {
             Obj resource;
             MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
-            func_0201d428(&resource);
-            resource.file = func_02006bf0(data_ov016_021b9244, 4, 0);
+            GraphicsLoad_Init(&resource);
+            resource.file = File_Load(data_ov016_021b9244, 4, 0);
             resource.engine = 8;
             resource.flag = 1;
             resource.enabled = 1;
             resource.dst = 0x40;
             resource.idx = 0;
             resource.mode = 7;
-            func_0201e564(&resource);
+            GraphicsLoad_Run(&resource);
             Task_Invoke(resource.file);
         }
         p->frame++;

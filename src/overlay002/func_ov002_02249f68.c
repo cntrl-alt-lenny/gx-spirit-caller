@@ -9,9 +9,9 @@ typedef struct Node {
 
 extern Node data_ov002_022d0650[];
 
-extern int func_ov002_021b99b4(int a, int b);
+extern int Ov002_FindInGrave(int a, int b);
 extern int func_ov002_021c33e4(int a, int b, int c);
-extern void func_ov002_02253458(int a, int b, int c);
+extern void Ov002_AddToCardList(int a, int b, int c);
 
 void func_ov002_02249f68(int self, int unused, int idx)
 {
@@ -30,11 +30,11 @@ void func_ov002_02249f68(int self, int unused, int idx)
         Node *p = &tbl[n];
         n = p->f6;
         if ((((u32)(p->f2 << 28)) >> 28) < 6 && p->f0 == 0x12e5) {
-            r = func_ov002_021b99b4(self, p->f4);
+            r = Ov002_FindInGrave(self, p->f4);
             if (r >= 0) {
                 if (func_ov002_021c33e4(self, self, r) != 0) {
                     if ((base->grave[r].unk15) != 0) {
-                        func_ov002_02253458(self, 14, r);
+                        Ov002_AddToCardList(self, 14, r);
                     }
                 }
             }

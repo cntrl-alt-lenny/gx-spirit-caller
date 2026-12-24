@@ -1,4 +1,4 @@
-/* func_020552b0: minimal pass-through thunk to func_02091680.
+/* func_020552b0: minimal pass-through thunk to OS_Sleep.
  *
  * 3 insns + 1 pool = 0x10 bytes.
  *
@@ -6,8 +6,8 @@
  * a cross-TU function.
  */
 
-extern void func_02091680(void *p);
+extern void OS_Sleep(void *p);
 
 void func_020552b0(void *p) {
-    func_02091680(p);
+    OS_Sleep(p);
 }

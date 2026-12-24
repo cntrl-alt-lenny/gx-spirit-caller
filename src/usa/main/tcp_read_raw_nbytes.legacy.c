@@ -2,7 +2,7 @@ struct S02074b90;
 struct S0980 { char pad[8]; unsigned char f_8; char pad9[0x33]; int f_3c, f_40, f_44; };
 extern void CPSi_SocConsumeRaw(int arg0, struct S0980 *s);
 extern int CPSi_TcpReadRaw(int *out, void *arg1);
-extern void *func_02094688(void *dst, const void *src, int n);
+extern void func_02094688(void *dst, const void *src, int n);
 int tcp_read_raw_nbytes(void *a, int b, struct S02074b90 *conn)
 {
     int length;

@@ -5,7 +5,7 @@
 #include <nitro/os_time.h>
 
 extern char data_020fe6ac[];
-extern int data_0219ee3c;
+extern int gOwnIpAddress;
 extern unsigned int func_020414d0(unsigned int errors);
 extern int func_02041c58(void *);
 extern int func_02041d58(void *);
@@ -70,7 +70,7 @@ void func_02041928(char *self) {
             buf->end = buf->data + buf->size;
             start = OS_GetTick();
             for (;;) {
-                if (data_0219ee3c == 0) { *(int *)(self + 0x1020) = 5; goto cleanup; }
+                if (gOwnIpAddress == 0) { *(int *)(self + 0x1020) = 5; goto cleanup; }
                 count = CPS_SocGetLength();
                 if (count < 0) {
                     break;

@@ -10,17 +10,17 @@ struct Self {
         struct { unsigned index:9, flag9:1, pad10:8, flag18:1, rest:13; } bits;
     } extra;
 };
-extern char data_ov002_022cd314[], data_ov002_022ce1a8[];
+extern char gOv002_Battle[], data_ov002_022ce1a8[];
 
-extern unsigned int func_0202b854(int);
-extern int func_0202b89c(int), func_0202b8cc(int), func_0202e1e0(int), func_0202e2a4(int), func_0202ea74(int);
+extern unsigned int Card_GetLevel(int);
+extern int Card_GetAttack(int), Card_GetDefence(int), Card_IsMonster(int), Card_IsToken(int), Card_IsElementalHero(int);
 /* The callback receives an id in r0; its C definition ignores that argument. */
-extern int func_0202e204(int);
+extern int Card_IsNormalMonster(int);
 extern int func_ov002_021b3538(int, int), func_ov002_021b4190(int, int, int);
-extern int func_ov002_021bbb78(int player, int attr);
-extern int func_ov002_021bbc24(int player, int attr);
-extern int func_ov002_021bbdcc(int), func_ov002_021bbe70(int), func_ov002_021bce20(int), func_ov002_021bd284(int, int), func_ov002_021c8390(int, int);
-extern int func_ov002_021bbf20(int, int (*)(int)), func_ov002_021c31f4(int, int (*)(int));
+extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
+extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
+extern int Ov002_CountFieldCardsIncludingBattle(int), Ov002_CountMonsters(int), Ov002_CountSpellsAndTraps(int), Ov002_CountInGraveByType(int, int), Ov002_GetSlotAttack(int, int);
+extern int Ov002_CountFaceUpMonstersWhere(int, int (*)(int)), Ov002_CountInGraveWhere(int, int (*)(int));
 
 void func_ov002_0220ea10(struct Self *self, int *out) {
     int side = self->side ^ self->flip;
@@ -61,26 +61,26 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         out[side] = 2000;
         break;
     case 0x137a:
-        v = func_ov002_021bbe70(0);
-        v += func_ov002_021bbe70(1);
+        v = Ov002_CountMonsters(0);
+        v += Ov002_CountMonsters(1);
         out[side] = v * 300;
         break;
     case 0x1757:
-        out[side] = func_ov002_021bbe70(side) * 400;
+        out[side] = Ov002_CountMonsters(side) * 400;
         break;
     case 0x19cd:
-        out[side] = func_ov002_021bbe70(side) * 800;
+        out[side] = Ov002_CountMonsters(side) * 800;
         break;
     case 0x16da:
         out[side] = self->extra.raw * 500;
         break;
     case 0x1a14:
-        out[side] = func_ov002_021bbf20(side, func_0202ea74) * 1000;
+        out[side] = Ov002_CountFaceUpMonstersWhere(side, Card_IsElementalHero) * 1000;
         break;
     case 0x1370:
         v = func_ov002_021b3538(self->side, self->slot);
         if (v == 0xffff) break;
-        out[side] = (func_ov002_021c8390(v & 255, ((u16)v >> 8) & 255)+1)>>1;
+        out[side] = (Ov002_GetSlotAttack(v & 255, ((u16)v >> 8) & 255)+1)>>1;
         break;
     case 0x1877:
         out[1 - side] = 500;
@@ -104,7 +104,7 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         break;
         }break;
     case 0x16a0:
-        if (!func_0202e2a4(self->a10)&&func_0202e1e0(self->a10)) out[side] = func_0202b89c(self->a10);
+        if (!Card_IsToken(self->a10)&&Card_IsMonster(self->a10)) out[side] = Card_GetAttack(self->a10);
         break;
     case 0x14ed:
     case 0x1506:
@@ -126,15 +126,15 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         break;
     case 0x10b0:
         side = 1 - side;
-        out[side] = func_ov002_021bce20(side) * -500;
+        out[side] = Ov002_CountSpellsAndTraps(side) * -500;
         break;
     case 0x191d:
         side = 1 - side;
-        out[side] = func_ov002_021bbe70(side) * -300;
+        out[side] = Ov002_CountMonsters(side) * -300;
         break;
     case 0x19ce:
         side = 1 - side;
-        out[side] = func_ov002_021bbe70(side) * -600;
+        out[side] = Ov002_CountMonsters(side) * -600;
         break;
     case 0x1574:
     case 0x18b6:
@@ -233,7 +233,7 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         break;
     case 0x1301:
         side = 1 - side;
-        out[side] = func_ov002_021bbe70(side) * -500;
+        out[side] = Ov002_CountMonsters(side) * -500;
         break;
     case 0x1307:
         out[target] = data_ov002_022cf08c.players[target & 1].handCount * -200;
@@ -253,10 +253,10 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         break;
     case 0x15f4:
         side = 1 - side;
-        out[side] = (data_ov002_022cf08c.players[side & 1].handCount + func_ov002_021bbdcc(side)) * -200;
+        out[side] = (data_ov002_022cf08c.players[side & 1].handCount + Ov002_CountFieldCardsIncludingBattle(side)) * -200;
         break;
     case 0x129a:
-        out[1 - side] = -func_ov002_021c8390(*(int *)data_ov002_022cd314, *(int *)(data_ov002_022cd314+0x1c));
+        out[1 - side] = -Ov002_GetSlotAttack(*(int *)gOv002_Battle, *(int *)(gOv002_Battle+0x1c));
         break;
     case 0x1190:
         if (self->a12) out[1 - side] = -1000;
@@ -271,31 +271,31 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
     case 0x193b:
     case 0x1943:
     case 0x19d3:
-        out[1 - side] = -func_0202b89c(data_ov002_022cf08c.records[self->extra.bits.index].id);
+        out[1 - side] = -Card_GetAttack(data_ov002_022cf08c.records[self->extra.bits.index].id);
         break;
     case 0x170b:
     case 0x1987:
     case 0x19e0:
-        out[side] = func_0202b89c(data_ov002_022cf08c.records[self->extra.bits.index].id);
+        out[side] = Card_GetAttack(data_ov002_022cf08c.records[self->extra.bits.index].id);
         break;
     case 0x1a23:
-        out[side] = func_0202b8cc(data_ov002_022cf08c.records[self->extra.bits.index].id);
+        out[side] = Card_GetDefence(data_ov002_022cf08c.records[self->extra.bits.index].id);
         break;
     case 0x17c7:
-        out[1 - side] = -func_0202b89c(data_ov002_022cf08c.records[self->extra.bits.index].id)/2;
+        out[1 - side] = -Card_GetAttack(data_ov002_022cf08c.records[self->extra.bits.index].id)/2;
         break;
     case 0x17c8:
-        out[1 - side] = -func_0202b8cc(data_ov002_022cf08c.records[self->extra.bits.index].id)/2;
+        out[1 - side] = -Card_GetDefence(data_ov002_022cf08c.records[self->extra.bits.index].id)/2;
         break;
     case 0x18d0:
-        out[1 - side] = -func_0202b8cc(data_ov002_022cf08c.records[self->extra.bits.index].id);
+        out[1 - side] = -Card_GetDefence(data_ov002_022cf08c.records[self->extra.bits.index].id);
         break;
     case 0x174a:
     case 0x174b:
-        out[1 - side] = func_0202b854(data_ov002_022cf08c.records[self->extra.bits.index].id) * -500;
+        out[1 - side] = Card_GetLevel(data_ov002_022cf08c.records[self->extra.bits.index].id) * -500;
         break;
     case 0x1792:
-        out[side] = func_0202b854(data_ov002_022cf08c.records[self->extra.bits.index].id) * 300;
+        out[side] = Card_GetLevel(data_ov002_022cf08c.records[self->extra.bits.index].id) * 300;
         break;
     case 0x16c5:
         out[1 - side] = -1500;
@@ -331,10 +331,10 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         out[t] = -(v < 0 ? 0 : v);
         break;
     case 0x1767:
-        out[1 - side] = func_ov002_021bbc24(side, 1) * -600;
+        out[1 - side] = Ov002_CountFaceUpMonstersOfAttribute(side, 1) * -600;
         break;
     case 0x1770:
-        out[*(int *)data_ov002_022cd314] = -1000;
+        out[*(int *)gOv002_Battle] = -1000;
         break;
     case 0x174e:
     case 0x18d7:
@@ -350,7 +350,7 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         if (self->kind == 22) out[side] = -1000;
         break;
     case 0x1914:
-        v = func_0202b89c(self->id);
+        v = Card_GetAttack(self->id);
         out[self->extra.bits.flag9] = -v;
         break;
     case 0x1950:
@@ -358,23 +358,23 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         out[side] = -800;
         break;
     case 0x192c:
-        out[1 - side] = func_ov002_021bd284(side, 22) * -200;
+        out[1 - side] = Ov002_CountInGraveByType(side, 22) * -200;
         break;
     case 0x194a:
-        if (*(int *)(data_ov002_022cd314+0xa8) == side) out[1 - side]-=*(int *)(data_ov002_022cd314+0x9c);
-        if (*(int *)(data_ov002_022cd314+0xbc) == side) out[1 - side]-=*(int *)(data_ov002_022cd314+0xb0);
+        if (*(int *)(gOv002_Battle+0xa8) == side) out[1 - side]-=*(int *)(gOv002_Battle+0x9c);
+        if (*(int *)(gOv002_Battle+0xbc) == side) out[1 - side]-=*(int *)(gOv002_Battle+0xb0);
         break;
     case 0x1984:
-        out[1 - side] = func_ov002_021bbb78(side, 18) * -200;
+        out[1 - side] = Ov002_CountFaceUpMonstersOfType(side, 18) * -200;
         break;
     case 0x19cf:
         side = 1 - side;
         out[side] = data_ov002_022cf08c.players[side & 1].extraCount * -100;
         break;
     case 0x1a40:
-        out[0] = func_ov002_021bce20(0) * 500-1000;
+        out[0] = Ov002_CountSpellsAndTraps(0) * 500-1000;
         out[0] = out[0] > 0 ? 0 : out[0];
-        out[1] = func_ov002_021bce20(1) * 500-1000;
+        out[1] = Ov002_CountSpellsAndTraps(1) * 500-1000;
         out[1] = out[1] > 0 ? 0 : out[1];
         break;
     case 0x1a71:
@@ -401,7 +401,7 @@ void func_ov002_0220ea10(struct Self *self, int *out) {
         else out[1 - side] = -500;
         break;
     case 0x1b4f:
-        out[1 - side] = func_ov002_021c31f4(side, func_0202e204) * -200;
+        out[1 - side] = Ov002_CountInGraveWhere(side, Card_IsNormalMonster) * -200;
         break;
     case 0x12e8:
         out[target] = 400;

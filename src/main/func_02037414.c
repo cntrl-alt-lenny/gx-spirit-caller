@@ -4,9 +4,9 @@ typedef unsigned int u32;
 struct S0203624c;
 typedef struct { char pad[0x68]; u16 flags; signed char state; char tail[0xd]; } ent_02037328_t;
 typedef struct { char a[4]; short current; char b[6]; u16 status; char c[4]; u16 flags; } Manager;
-extern Manager data_0219b2e0;
+extern Manager gSound;
 extern u8 *data_0219b344[];
-extern u8 data_0219b760[];
+extern u8 gSoundEntries[];
 extern unsigned int func_02034a84(unsigned int x);
 extern void func_0203624c(struct S0203624c *p, int v);
 extern void func_0203671c(u8 *, int, int);
@@ -28,8 +28,8 @@ u8 *func_02037414(int id, int flags, int value, int fade, int options) {
  int key;
  int retried;
  u8 *p;
- data_0219b2e0.status=0;
- if (!(data_0219b2e0.flags & 0x4000)) return 0;
+ gSound.status=0;
+ if (!(gSound.flags & 0x4000)) return 0;
  if (options & 0x20) flags |= 0x600;
  original=id;
  if (id<0) id=-id;
@@ -37,7 +37,7 @@ u8 *func_02037414(int id, int flags, int value, int fade, int options) {
  if (fade<0) fade=30;
  if (value<0) {
   value=30;
-  if (data_0219b2e0.current<0) value=0;
+  if (gSound.current<0) value=0;
  }
  func_0203724c();
  key=id & ~0x1000000;
@@ -53,7 +53,7 @@ u8 *func_02037414(int id, int flags, int value, int fade, int options) {
    if (!entry) slot=i;
    else {
     if (W(entry,0x34)==key && !(H(entry,0x68)&0x3403) && original>=0) {
-     data_0219b2e0.status=0x80;
+     gSound.status=0x80;
      return entry;
     }
     if (H(entry,0x68)&0x2000) special=i;
@@ -79,11 +79,11 @@ u8 *func_02037414(int id, int flags, int value, int fade, int options) {
   }
   break;
  } while(1);
- if(count>=2) last=data_0219b2e0.current;
+ if(count>=2) last=gSound.current;
  if ((options&0x40) && slot>=0) goto create_slot;
  if(slot>=0 && last<0) goto load_slot;
 select_slot:
- if(data_0219b2e0.current<0) slot=0;
+ if(gSound.current<0) slot=0;
  else {
   if(flags&0x2000) {
    if(slot>=0) goto load_slot;
@@ -92,18 +92,18 @@ select_slot:
   if(slot<0) return 0;
  }
 create_slot: if(!(options&1)) return 0;
- p=data_0219b760+slot*0x78;
+ p=gSoundEntries+slot*0x78;
  func_0203671c(p,key,key);
  H(p,0x68)=0x2000;
  B(p,0x6d)=(signed char)slot;
  H(p,0x1c)=value;
- data_0219b2e0.current=slot;
+ gSound.current=slot;
  W(p,0x3c)=flags;
  p[0x6c]=slot;
  B(p,0x6a)=(signed char)slot;
  data_0219b344[slot]=p;
  func_02036c68();
- data_0219b2e0.status=2;
+ gSound.status=2;
  return p;
 load_slot:
  p=func_02036d7c(key,slot|0x8000,value,flags);
@@ -116,9 +116,9 @@ load_slot:
   }
   return 0;
  }
- data_0219b2e0.current=slot;
+ gSound.current=slot;
  data_0219b344[slot]=p;
- data_0219b2e0.status=1;
+ gSound.status=1;
  return p;
 }
 

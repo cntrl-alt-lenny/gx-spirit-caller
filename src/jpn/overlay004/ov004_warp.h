@@ -93,7 +93,7 @@ typedef struct {
     WarpReceivedWpaKey wpaKey;
 } WarpReceivedSettings;
 
-/* 0x254 bytes: func_ov004_021e0de0 clears it whole. */
+/* 0x254 bytes: Ov004_RunWarpSetup clears it whole. */
 typedef struct {
     u8 unk0[0x100];
     WarpReceivedSettings settings;
@@ -125,141 +125,145 @@ typedef struct {
 typedef struct WarpSocketConfig WarpSocketConfig;
 
 /* The caller's side. */
-extern void *(*data_ov004_02292334)(int size);
-extern void (*data_ov004_0229233c)(void *p);
-extern void (*data_ov004_022923ac)(WarpStatus *status);
-extern WarpSettings data_ov004_02292528;
-extern int data_ov004_02292368;                     /* the step */
-extern int data_ov004_022923a8;                     /* the result */
-extern u32 data_ov004_0220a0e8;                     /* the deadline in milliseconds, -1 for none */
-extern int data_ov004_02292340;                     /* to be stopped */
-extern int data_ov004_02292394;                     /* the thread has been started */
-extern int data_ov004_022923a4;                     /* the driver has been started */
-extern int data_ov004_0220a0e4;                     /* the size of the stack */
-extern int data_ov004_0220a0ec;                     /* how many networks a scan returns */
-extern u8 *data_ov004_02292360;                     /* the stack */
-extern OSThread data_ov004_02292468;
+extern void *(*gOv004_WarpMallocFunc)(int size);
+extern void (*gOv004_WarpFreeFunc)(void *p);
+extern void (*gOv004_WarpReportFunc)(WarpStatus *status);
+extern WarpSettings gOv004_WarpSettings;
+extern int gOv004_WarpStep;                     /* the step */
+extern int gOv004_WarpResult;                     /* the result */
+extern u32 gOv004_WarpDeadline;                     /* the deadline in milliseconds, -1 for none */
+extern int gOv004_WarpStopping;                     /* to be stopped */
+extern int gOv004_WarpThreadStarted;                     /* the thread has been started */
+extern int gOv004_WarpDriverStarted;                     /* the driver has been started */
+extern int gOv004_WarpStackSize;                     /* the size of the stack */
+extern int gOv004_WarpScanSize;                     /* how many networks a scan returns */
+extern u8 *gOv004_WarpStack;                     /* the stack */
+extern ClientThread gOv004_WarpThread;
 
 /* The session. */
-extern int data_ov004_0220a0e0;                     /* write the addresses out */
-extern int data_ov004_02292380;                     /* the access point wants our address */
-extern u8 *data_ov004_0220a0dc;                     /* the message under construction */
-extern const char data_ov004_0220a0f0[];            /* "******", the name of the open network */
-extern const WarpKinds data_ov004_0220a0f8;
-extern const WarpTag data_ov004_0220a1a4;           /* "WARP" */
-extern WarpMac data_ov004_022923b4;                 /* our address */
-extern WarpMac data_ov004_022923bc;                 /* the access point's */
-extern char data_ov004_02292444[0x24];              /* the name of its network */
-extern WarpMessage data_ov004_02292864;
-extern int data_ov004_02292364;                     /* its size */
-extern WarpPacket data_ov004_02293064;              /* the packet sent or received */
-extern int data_ov004_02292344;                     /* the size of the one sent */
-extern int data_ov004_0229234c;                     /* where the exchange has come to */
-extern WarpFirstKey data_ov004_022923dc;
-extern u8 data_ov004_02292404[8];                   /* the later key: the access point's half, then ours */
-extern u8 data_ov004_0229240c[16];                  /* the MD5 sum our half is taken from */
-extern u8 data_ov004_02292330;                      /* 1 when the settings had a name */
-extern WarpReceived data_ov004_02292610;            /* what the access point sent */
+extern int gOv004_WarpShowsAddresses;                     /* write the addresses out */
+extern int gOv004_WarpWantsMac;                     /* the access point wants our address */
+extern u8 *gOv004_WarpMessageOut;                     /* the message under construction */
+extern const char gOv004_WarpNetworkName[];            /* "******", the name of the open network */
+extern const WarpKinds gOv004_WarpKinds;
+extern const WarpTag gOv004_WarpTag;           /* "WARP" */
+extern WarpMac gOv004_WarpOwnMac;                 /* our address */
+extern WarpMac gOv004_WarpPeerMac;                 /* the access point's */
+extern char gOv004_WarpPeerName[0x24];              /* the name of its network */
+extern WarpMessage gOv004_WarpMessage;
+extern int gOv004_WarpMessageSize;                     /* its size */
+extern WarpPacket gOv004_WarpPacket;              /* the packet sent or received */
+extern int gOv004_WarpSentSize;                     /* the size of the one sent */
+extern int gOv004_WarpExchangeStep;                     /* where the exchange has come to */
+extern WarpFirstKey gOv004_WarpFirstKey;
+extern u8 gOv004_WarpSessionKey[8]; /* the later key: the access point's half, then ours */
+extern u8 gOv004_WarpDigest[16];                  /* the MD5 sum our half is taken from */
+extern u8 gOv004_WarpHasName;                      /* 1 when the settings had a name */
+extern WarpReceived gOv004_WarpReceived;            /* what the access point sent */
 
-extern void func_ov004_021def00(void);
-extern int func_ov004_021def1c(WarpSettings *out);
-extern int func_ov004_021def34(WarpStatus *out);
-extern int func_ov004_021def74(void);
-extern int func_ov004_021df02c(int priority, int count, void (*report)(WarpStatus *status), void *(*alloc)(int size), void (*release)(void *p), int stackSize);
-extern int func_ov004_021df160(char *out, const WarpMac *mac);
-extern int func_ov004_021df19c(char *out, s8 value);
-extern void func_ov004_021df1d8(void *p);
-extern void *func_ov004_021df1ec(int count, int size);
-extern u32 func_ov004_021df218(void);               /* the time in milliseconds */
-extern void func_ov004_021e0da0(void *unused);
-extern int func_ov004_021e0de0(void);
-extern int func_ov004_021e11fc(void);
-extern int func_ov004_021e1390(u8 *out, const char *text, int length);
-extern int func_ov004_021e1460(WarpMessage *message);
-extern int func_ov004_021e1c00(void);
+extern void Ov004_ReportWarpStatus(void);
+extern int Ov004_GetWarpSettings(WarpSettings *out);
+extern int Ov004_GetWarpStatus(WarpStatus *out);
+extern int Ov004_StopWarpClient(void);
+extern int Ov004_StartWarpClient(int priority, int count, void (*report)(WarpStatus *status),
+                                 void *(*alloc)(int size), void (*release)(void *p), int stackSize);
+extern int Ov004_FormatWarpMac(char *out, const WarpMac *mac);
+extern int Ov004_FormatWarpByte(char *out, s8 value);
+extern void Ov004_WarpFree(void *p);
+extern void *Ov004_WarpCalloc(int count, int size);
+extern u32 Ov004_GetWarpTime(void);               /* the time in milliseconds */
+extern void Ov004_RunWarpThread(void *unused);
+extern int Ov004_RunWarpSetup(void);
+extern int Ov004_ConvertWarpSettings(void);
+extern int Ov004_ParseWarpHex(u8 *out, const char *text, int length);
+extern int Ov004_ReadWarpSettings(WarpMessage *message);
+extern int Ov004_FindWarpAccessPoint(void);
 
 /* MD5. */
-extern const u8 data_ov004_0220a10c[64];            /* the padding: 0x80, then zeros */
-extern void func_ov004_021df23c(u8 *digest, const void *data, u32 size);
-extern void func_ov004_021df268(u8 *dst, int value, u32 n);
-extern void func_ov004_021df280(u8 *dst, const u8 *src, u32 n);
-extern void func_ov004_021df29c(u32 *out, const u8 *in, u32 size);
-extern void func_ov004_021df2cc(u8 *out, const u32 *in, u32 size);
-extern void func_ov004_021df2fc(u32 *state, const u8 *block);
-extern void func_ov004_021dfb58(u8 *digest, WarpMd5 *md5);
-extern void func_ov004_021dfbb4(WarpMd5 *md5, const u8 *data, u32 size);
-extern void func_ov004_021dfc34(WarpMd5 *md5);
+extern const u8 gOv004_Md5Padding[64];            /* the padding: 0x80, then zeros */
+extern void Ov004_GetMd5(u8 *digest, const void *data, u32 size);
+extern void Ov004_Md5Memset(u8 *dst, int value, u32 n);
+extern void Ov004_Md5Memcpy(u8 *dst, const u8 *src, u32 n);
+extern void Ov004_Md5Decode(u32 *out, const u8 *in, u32 size);
+extern void Ov004_Md5Encode(u8 *out, const u32 *in, u32 size);
+extern void Ov004_Md5Transform(u32 *state, const u8 *block);
+extern void Ov004_Md5Final(u8 *digest, WarpMd5 *md5);
+extern void Ov004_Md5Update(WarpMd5 *md5, const u8 *data, u32 size);
+extern void Ov004_Md5Init(WarpMd5 *md5);
 
 /* The AES key wrap of RFC 3394 (the cipher is in ov004_aes.h). */
-extern void func_ov004_021e0954(const u8 *a, const u8 *b, u8 *out);
-extern int func_ov004_021e09a0(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
-extern int func_ov004_021e0b94(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
+extern void Ov004_XorKeyWrapBlocks(const u8 *a, const u8 *b, u8 *out);
+extern int Ov004_UnwrapKey(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
+extern int Ov004_WrapKey(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
 
 /* The messages. */
-extern int func_ov004_021e162c(WarpFirstKey *key, WarpSockaddr *unused);
-extern int func_ov004_021e1748(u8 *mac);
-extern int func_ov004_021e1758(WarpPacket *packet);
-extern int func_ov004_021e17fc(WarpPacket *packet, int type, u8 *out, const u8 *key);
-extern int func_ov004_021e185c(WarpPacket *packet, int *wantsMac);
-extern int func_ov004_021e193c(WarpMessage *message, int type, const void *data, int size);
-extern u8 *func_ov004_021e1968(u8 *out, int type, const void *data, int size);
-extern int func_ov004_021e19d0(WarpPacket *packet, int type, WarpMessage *message, int size, const u8 *key);
-extern u8 *func_ov004_021e1a94(WarpMessage *message, int *type, int *length);
-extern u8 *func_ov004_021e1acc(u8 **position, u8 *end, int *type, int *length);
-extern u8 *func_ov004_021e1b20(WarpPacket *packet, int *type, int *length);
-extern int func_ov004_021e1b90(int socket, WarpSockaddr *unused, const void *data, int size);
-extern int func_ov004_021e1b9c(int socket, const void *data, int size);
-extern int func_ov004_021e1be0(int socket, WarpSockaddr *to, u8 *ownAddress, const void *data, int size);
-extern int func_ov004_021e1eec(WarpAccessPointList *found, WarpAccessPointList *before, int *index);
+extern int Ov004_MakeWarpFirstKey(WarpFirstKey *key, WarpSockaddr *unused);
+extern int Ov004_GetWarpOwnMac(u8 *mac);
+extern int Ov004_MakeWarpFirstAnswer(WarpPacket *packet);
+extern int Ov004_ReadWarpPacket(WarpPacket *packet, int type, u8 *out, const u8 *key);
+extern int Ov004_CheckWarpFirstMessage(WarpPacket *packet, int *wantsMac);
+extern int Ov004_MakeWarpMessage(WarpMessage *message, int type, const void *data, int size);
+extern u8 *Ov004_AddWarpItem(u8 *out, int type, const void *data, int size);
+extern int Ov004_MakeWarpPacket(WarpPacket *packet, int type, WarpMessage *message, int size,
+                                const u8 *key);
+extern u8 *Ov004_GetFirstWarpItem(WarpMessage *message, int *type, int *length);
+extern u8 *Ov004_GetNextWarpItem(u8 **position, u8 *end, int *type, int *length);
+extern u8 *Ov004_OpenWarpPacket(WarpPacket *packet, int *type, int *length);
+extern int Ov004_SendWarpPacket(int socket, WarpSockaddr *unused, const void *data, int size);
+extern int Ov004_BroadcastWarpPacket(int socket, const void *data, int size);
+extern int Ov004_SendWarpPacketTo(int socket, WarpSockaddr *to, u8 *ownAddress, const void *data,
+                                  int size);
+extern int Ov004_CompareWarpScans(WarpAccessPointList *found, WarpAccessPointList *before,
+                                  int *index);
 
 /* The network and its driver. A driver step answers with a message; the messages
  * wait in a ring of four. */
-extern int data_ov004_02292348;                     /* the network to join */
-extern int data_ov004_02292350;                     /* joined */
-extern int data_ov004_02292354;                     /* the sockets are running */
-extern void *data_ov004_02292384;                   /* the memory of it all */
-extern u8 *data_ov004_02292370;                     /* the driver's part */
-extern WMBssDesc *data_ov004_0229238c;            /* the networks found */
-extern int data_ov004_022923a0;                     /* how many fit */
-extern int data_ov004_02292398;                     /* where the next message goes */
-extern int data_ov004_0229239c;                     /* where the next one is read */
-extern int data_ov004_022923cc[4];
-extern OSMutex data_ov004_022923ec;
-extern WarpSocketConfig data_ov004_0220a14c;
-extern void func_ov004_021e20c0(void);
-extern int func_ov004_021e2128(void);
-extern int func_ov004_021e227c(void);
-extern int func_ov004_021e22dc(int count);
-extern void func_ov004_021e23a4(void *message);
-extern void func_ov004_021e23b0(int message, int value);
-extern int func_ov004_021e23ec(void);
-extern void func_ov004_021e242c(void);
-extern void func_ov004_021e2460(int name, void *p, int size);
-extern void *func_ov004_021e2490(int name, int size);
+extern int gOv004_WarpNetworkIndex;                     /* the network to join */
+extern int gOv004_WarpHasJoined;                     /* joined */
+extern int gOv004_WarpSocketsRunning;                     /* the sockets are running */
+extern void *gOv004_WarpDriverMemory;                   /* the memory of it all */
+extern u8 *gOv004_WarpDriverPart;                     /* the driver's part */
+extern ClientNetwork *gOv004_WarpScans;            /* the networks found */
+extern int gOv004_WarpScanLimit;                     /* how many fit */
+extern int gOv004_WarpMessageIn;                     /* where the next message goes */
+extern int gOv004_WarpMessageNext;                     /* where the next one is read */
+extern int gOv004_WarpMessages[4];
+extern SocketLock gOv004_WarpSocketMutex;
+extern WarpSocketConfig gOv004_WarpSocketConfig;
+extern void Ov004_LeaveWarpNetwork(void);
+extern int Ov004_JoinWarpNetwork(void);
+extern int Ov004_EndWarpDriver(void);
+extern int Ov004_StartWarpDriver(int count);
+extern void Ov004_PostWarpAlarm(void *message);
+extern void Ov004_PostWarpMessage(int message, int value);
+extern int Ov004_TakeWarpMessage(void);
+extern void Ov004_ClearWarpMessages(void);
+extern void Ov004_WarpSocketFree(int name, void *p, int size);
+extern void *Ov004_WarpSocketAlloc(int name, int size);
 
 /* How far the driver has come: 1 initialised, 3 idle, 5 scanning, 7 joined; 2, 4,
  * 6 and 8 while an answer is awaited. */
-extern int data_ov004_0229235c;
-extern WCMConfig *data_ov004_02292338;
-extern void *data_ov004_02292358;                   /* the key to join with, the start of the memory */
-extern u8 *data_ov004_0229236c;                     /* the wireless manager's work */
-extern const u8 *data_ov004_02292374;               /* the bssid to scan for */
-extern const u8 *data_ov004_02292378;               /* the name to scan for */
-extern WMBssDesc *data_ov004_0229237c;            /* the network to join */
-extern u32 data_ov004_02292388;                     /* how to join */
-extern u32 data_ov004_02292390;                     /* what to scan for */
-extern void (*data_ov004_022923b0)(int message, int value);
-extern u8 data_ov004_022923c4[6];
-extern u8 data_ov004_02292424[0x20];
-extern int func_ov004_021e24c8(void);
-extern int func_ov004_021e24d4(void (*handler)(int message, int value), void *memory, int size);
-extern int func_ov004_021e25cc(WMBssDesc *desc, void *wepKey, u32 mode);
-extern int func_ov004_021e267c(void);
-extern int func_ov004_021e26e4(void);
-extern int func_ov004_021e2724(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
-extern int func_ov004_021e2830(WMBssDesc *desc, int count);
-extern int func_ov004_021e287c(void);               /* finishes the step awaited */
-extern void func_ov004_021e2900(s16 *answer);
+extern int gOv004_WarpDriverState;
+extern ClientBuffers *gOv004_WarpWcmConfig;
+extern void *gOv004_WarpJoinKey; /* the key to join with, the start of the memory */
+extern u8 *gOv004_WarpWcmWork;                     /* the wireless manager's work */
+extern const u8 *gOv004_WarpScanBssid;               /* the bssid to scan for */
+extern const u8 *gOv004_WarpScanName;               /* the name to scan for */
+extern ClientNetwork *gOv004_WarpJoinDesc;            /* the network to join */
+extern u32 gOv004_WarpJoinMode;                     /* how to join */
+extern u32 gOv004_WarpScanMode;                     /* what to scan for */
+extern void (*gOv004_WarpWcmHandler)(int message, int value);
+extern u8 gOv004_WarpScanBssidBuffer[6];
+extern u8 gOv004_WarpScanNameBuffer[0x20];
+extern int Ov004_GetWarpDriverState(void);
+extern int Ov004_StartWarpWcm(void (*handler)(int message, int value), void *memory, int size);
+extern int Ov004_JoinWarpWcm(ClientNetwork *desc, void *wepKey, u32 mode);
+extern int Ov004_EndWarpWcm(void);
+extern int Ov004_LeaveWarpWcm(void);
+extern int Ov004_StartWarpWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
+extern int Ov004_CopyWarpScan(ClientNetwork *desc, int count);
+extern int Ov004_FinishWarpWcmStep(void);               /* finishes the step awaited */
+extern void Ov004_HandleWarpWcmAnswer(s16 *answer);
 
 /* The C library. */
 extern int func_020aace8(const char *s);                                /* strlen */
@@ -268,7 +272,8 @@ extern int func_020aace8(const char *s);                                /* strle
 extern u32 SOCL_GetHostID(void);                                         /* our address */
 extern void SOC_U32to4U8(u32 address, u8 *out);                        /* as four bytes */
 extern int func_0206ec40(int socket);                                   /* closes */
-extern int SOC_RecvFrom(int socket, void *buf, int size, int flags, WarpSockaddr *from);       /* receives */
+extern int SOC_RecvFrom(int socket, void *buf, int size, int flags,
+                        WarpSockaddr *from);       /* receives */
 extern int func_0206ee2c(int socket, WarpSockaddr *address);            /* binds */
 extern int func_0206ee58(int family, int type, int protocol);           /* opens */
 extern int SOC_SendTo(int socket, const void *data, int size, int flags, WarpSockaddr *to);

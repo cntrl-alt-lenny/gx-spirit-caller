@@ -1,7 +1,7 @@
 /* CARDi_UnlockResource: release-side of a refcounted resource in
- * data_021a84c0 (see CARDi_LockResource.legacy.c for the acquire-side
+ * gCartridgeState (see CARDi_LockResource.legacy.c for the acquire-side
  * sibling, and CARD_Init.legacy.c / CARDi_ReadFromCache.legacy.c for
- * other data_021a84c0 field usages). If the caller doesn't own the
+ * other gCartridgeState field usages). If the caller doesn't own the
  * resource (field_8 != a0) or the refcount is already 0, just runs
  * the notify helper. Otherwise notifies on an id mismatch, decrements
  * the refcount, and on reaching 0 marks the resource free (-3) and
@@ -19,11 +19,11 @@ typedef struct {
     int field_18;
 } Data_021a84c0_t;
 
-extern Data_021a84c0_t data_021a84c0;
+extern Data_021a84c0_t gCartridgeState;
 extern void func_02093bfc(void);
 
 void CARDi_UnlockResource(int a0, int a1) {
-    Data_021a84c0_t *p = &data_021a84c0;
+    Data_021a84c0_t *p = &gCartridgeState;
     int saved = OS_DisableIrq();
 
     if (p->field_8 != a0 || p->field_c == 0) {

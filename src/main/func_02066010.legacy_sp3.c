@@ -16,8 +16,8 @@ extern void func_02067294(Buffer *, char *);
 extern void func_020672f4(Buffer *, int);
 extern void func_02066a88(int, int, int, unsigned char *, int, unsigned char *, int, unsigned char *);
 extern int func_02054ca8(int, void *, int, int, void *, int);
-extern int func_02055330(void);
-extern void *SOC_InetNtoA();
+extern int Gs_GetMilliseconds(void);
+extern void *SOC_InetNtoA(InAddr addr);
 void func_02066010(Conn *c, int mode) {
  Buffer b;
  char tmp[20];
@@ -51,7 +51,7 @@ void func_02066010(Conn *c, int mode) {
   if(0x800-b.len >= 1) b.b[b.len++] = 0;
  }
  func_02054ca8(c->sock, &b, b.len, 0, c->addr, 8);
- c->f_ac = func_02055330();
+ c->f_ac = Gs_GetMilliseconds();
  c->f_b0 = c->f_ac;
  if(mode != 0) c->f_b4 = 0;
 }

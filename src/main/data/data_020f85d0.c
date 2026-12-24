@@ -5,7 +5,7 @@
  * is identical to sibling data_020f8b30.c -- parallel manifests for
  * structurally similar screens, different resource pointers.
  * Consumer: src/overlay008/Ov008_InitInfo.c:
- *     gOv008_InfoPointer->background = func_020211c8(data_020f85d0);
+ *     gOv008_InfoPointer->background = Script_Open(data_020f85d0);
  * Cross-module reloc: config/eur/arm9/overlays/ov008/relocs.txt:918
  *   `from:0x021b2198 kind:load to:0x020f85d0 module:main`.
  * Entry pointers all confirmed real relocs (config/eur/arm9/relocs.txt:

@@ -5,7 +5,7 @@
  *     ldr r0, [r1, #0x60]      ; (re-load — see note)
  *     str r0, [r1, #0x5c]      ; data->f_5c = arg
  *     bx  lr
- *  .L_02038904: .word data_0219b2e0
+ *  .L_02038904: .word gSound
  *
  * The reload `ldr r0, [r1, #0x60]` after the immediately-prior
  * `str r0, [r1, #0x60]` looks redundant but is forced by reading
@@ -18,9 +18,9 @@ typedef struct {
     volatile int f_60;
 } data_0219b2e0_t;
 
-extern data_0219b2e0_t data_0219b2e0;
+extern data_0219b2e0_t gSound;
 
 void func_020388f0(int arg) {
-    data_0219b2e0.f_60 = arg;
-    data_0219b2e0.f_5c = data_0219b2e0.f_60;
+    gSound.f_60 = arg;
+    gSound.f_5c = gSound.f_60;
 }

@@ -1,19 +1,5 @@
-/* func_ov000_021acd34: bitfield setter — clear field mask 0x2000000
- * at obj+0x98, write (val << 31) >> 6.
- *
- * mwcc emits this as:
- *     ldr r2, [r0, #0x98]
- *     mov r1, r1, lsl #0x1f
- *     bic r2, r2, #0x2000000
- *     orr r1, r2, r1, lsr #0x6
- *     str r1, [r0, #0x98]
- *     bx  lr
- *
- * Using the `(val << N) >> M` shift idiom (not `(val & mask) << shift`) mirrors the baserom's barrel-
- * shifter form.
- */
+#include "../game/ov000_story.h"
 
-void func_ov000_021acd34(void *p, unsigned val) {
-    unsigned *word = (unsigned *)((char *)p + 0x98);
-    *word = (*word & ~0x2000000u) | ((val << 31) >> 6);
+void Ov000_SetPortraitTalking(Portrait *portrait, u32 talking) {
+    portrait->talking = talking;
 }

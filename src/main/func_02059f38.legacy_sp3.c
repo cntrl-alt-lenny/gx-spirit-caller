@@ -17,7 +17,7 @@ typedef struct {
 typedef struct Item Item;
 struct Item { char pad[0x18]; int id; int status; Item *next; };
 typedef struct { char pad[0xc]; CopySrc *src; } Found;
-extern int func_020453e8(int a);
+extern int GsMem_Alloc(int a);
 extern int func_020560a8(Owner **pp, int wait);
 extern int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern int func_0205a0ec(void *self, int arg1, int arg2);
@@ -25,7 +25,7 @@ extern void func_0205b7a8(CopySrc *src, Dst *dst);
 extern void func_0205bd58(Owner **pp, Item *item);
 extern int func_0205be60(void *obj, int a1, int a2, void **out, int a4, int a5, int a6);
 extern int func_0205d6bc(void **pp, int val, int *out);
-extern void func_0205ffc0(void *p, char *msg);
+extern void Gpi_SetErrorString(void *p, char *msg);
 extern char data_02100780[];
 int func_02059f38(Owner **pp, int value, int mode, int wait, int a, int b) {
     Owner *o = *pp;
@@ -38,9 +38,9 @@ int func_02059f38(Owner **pp, int value, int mode, int wait, int a, int b) {
     int id;
     if (o->enabled == 0) enabled = 0;
     if (a != 0 && enabled != 0 && func_0205d6bc((void **)pp, value, (int *)&found) != 0 && found->src != 0) {
-        copy = (Dst *)func_020453e8(0x204);
+        copy = (Dst *)GsMem_Alloc(0x204);
         if (copy == 0) {
-            func_0205ffc0(pp, data_02100780);
+            Gpi_SetErrorString(pp, data_02100780);
             return 1;
         }
         func_0205b7a8(found->src, copy);

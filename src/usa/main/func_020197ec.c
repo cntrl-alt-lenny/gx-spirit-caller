@@ -1,10 +1,10 @@
-extern void GetSystemWork(void);
-extern int func_020195d0(void *);
+extern char *GetSystemWork(void);
+extern int Duelist_GetDuelCount(void *);
 extern int func_02019778(void *);
 
 int func_020197ec(void *arg0) {
     GetSystemWork();
-    if (func_020195d0(arg0) < 5) {
+    if (Duelist_GetDuelCount(arg0) < 5) {
         goto ret0;
     }
     if (func_02019778(arg0) > 0) {

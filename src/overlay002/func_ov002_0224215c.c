@@ -7,16 +7,14 @@ struct State { char pad[0x5b8]; int step; };
 extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
-/* This caller forwards the incoming r1, unused by the recovered callee. */
 extern int func_ov002_02203330(struct F02203330_Self *self, void *other);
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_0223dcc0(struct Self *self, int side, int slot);
-extern int func_ov002_022575c8(int a0, int a1, int a2);
-extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
-extern int func_ov002_022593f4(void);
-/* This caller consumes r0, unlike the existing void definition. */
+extern void Ov002_AddTarget(struct Self *self, int side, int slot);
+extern int Ov002_EffectFitsSlot(int a0, int a1, int a2);
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_0228c81c(int a, int b, int c, int d, int e);
-extern int func_ov002_022420ec(struct S022420ec *self, int arg1);
+extern int func_ov002_022420ec(struct S022420ec *self, int arg1, int arg2);
 int func_ov002_0224215c(struct Self *self, void *other) {
     int first, second;
     int slot;
@@ -32,32 +30,32 @@ int func_ov002_0224215c(struct Self *self, void *other) {
             slot = func_ov002_0228c81c((int)self, 1-self->side, 1, 1, -1);
             if (slot < 0) {
                 for (slot=0; slot<=4; slot++) {
-                    if (func_ov002_022575c8((int)self, 1-self->side, slot) != 0) break;
+                    if (Ov002_EffectFitsSlot((int)self, 1-self->side, slot) != 0) break;
                 }
             }
-            func_ov002_0223dcc0(self, 1-self->side, slot);
+            Ov002_AddTarget(self, 1-self->side, slot);
             slot = func_ov002_0228c81c((int)self, self->side, -1, -1, -1);
             if (slot < 0) {
                 for (slot=0; slot<=4; slot++) {
-                    if (func_ov002_022575c8((int)self, self->side, slot) != 0) break;
+                    if (Ov002_EffectFitsSlot((int)self, self->side, slot) != 0) break;
                 }
             }
-            func_ov002_0223dcc0(self, self->side, slot);
+            Ov002_AddTarget(self, self->side, slot);
             return 1;
         }
         func_ov002_021ae400(self->side, first);
-        func_ov002_0225935c(self->side, self->id, (int)func_ov002_022420ec);
+        Ov002_StartSlotSelection(self->side, self->id, (int)func_ov002_022420ec);
         data_ov002_022ce288.step++;
         return 0;
     case 2:
         func_ov002_021ae400(self->side, second);
-        func_ov002_0225935c(self->side, self->id, (int)func_ov002_022420ec);
+        Ov002_StartSlotSelection(self->side, self->id, (int)func_ov002_022420ec);
         data_ov002_022ce288.step++;
         return 0;
     case 1:
     case 3:
-        if (func_ov002_022593f4() != 0) {
-            func_ov002_0223dcc0(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
+        if (Ov002_IsTargetPicked() != 0) {
+            Ov002_AddTarget(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
             data_ov002_022ce288.step++;
             return 0;
         }

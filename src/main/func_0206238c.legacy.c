@@ -29,17 +29,17 @@ struct S0206238c {
 };
 
 extern void func_02064db0(int *out1, int *out2);
-extern int func_020453e8(int a);
-extern void func_02061150(void *arg);
+extern int GsMem_Alloc(int a);
+extern unsigned char *func_02061150(void *arg);
 extern void *func_02061018(void *dst, void *src);
-extern void func_02062d88(void *self, void *arg);
+extern int func_02062d88(void *self, void *arg);
 
 int func_0206238c(struct S0206238c *a, int b, int c, int *d) {
     int scratch[9];
 
     func_02064db0(&b, &c);
     if (c > 0) {
-        a->field_38 = func_020453e8(c);
+        a->field_38 = GsMem_Alloc(c);
         if (a->field_38 == 0) {
             return 1;
         }

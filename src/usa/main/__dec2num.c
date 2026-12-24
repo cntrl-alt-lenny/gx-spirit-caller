@@ -1,27 +1,26 @@
-/* Decimal string record -> double: parse digits in groups of eight, scale by a
+/* Read groups of eight digits, scale by a
  * power of five and the binary exponent, then step one ulp at a time until the
  * two neighbouring doubles bracket the decimal and pick the nearer one. */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-typedef struct Decimal {
-    signed char sign;
-    u8 pad1;
-    short exp;
-    u8 len;
-    u8 digits[32];
-} Decimal;
+typedef struct BaseTen {
+    signed char negative;
+    u8 unk01;
+    short power10;
+    u8 used;
+    u8 digitBytes[32];
+} BaseTen;
 
 extern double func_020aff40(double x, double sign);
 extern double func_020b0044(double x, int exp);
-/* Tail-call thunk to the power function; it forwards both doubles untouched. */
 extern double func_020b0290(double base, double exp);
-extern void __str2dec(Decimal *d, const char *s, int exp);
-extern int __equals_dec(Decimal *a, Decimal *b);
-extern int __less_dec(Decimal *a, Decimal *b);
-extern void __minus_dec(Decimal *out, Decimal *a, Decimal *b);
-extern void __num2dec_internal(Decimal *d, double x);
+extern void __str2dec(BaseTen *d, const char *s, int exp);
+extern int __equals_dec(BaseTen *a, BaseTen *b);
+extern int __less_dec(BaseTen *a, BaseTen *b);
+extern void __minus_dec(BaseTen *out, BaseTen *a, BaseTen *b);
+extern void __num2dec_internal(BaseTen *d, double x);
 extern int __fpclassifyd(double x);
 extern double _dadd(double a, double b);
 extern double _dflt(int x);
@@ -43,21 +42,21 @@ static inline void MultiplyBy(double *x, double by) {
     *x = _dmul(*x, by);
 }
 
-double __dec2num(Decimal *d) {
-    if (d->len == 0) {
-        return func_020aff40(0.0, d->sign == 0 ? 1.0 : -1.0);
+double __dec2num(BaseTen *d) {
+    if (d->used == 0) {
+        return func_020aff40(0.0, d->negative == 0 ? 1.0 : -1.0);
     }
 
-    switch (d->digits[0]) {
+    switch (d->digitBytes[0]) {
     case '0':
-        return func_020aff40(0.0, d->sign == 0 ? 1.0 : -1.0);
+        return func_020aff40(0.0, d->negative == 0 ? 1.0 : -1.0);
     case 'I':
-        return func_020aff40(_f2d(data_02102754), d->sign == 0 ? 1.0 : -1.0);
+        return func_020aff40(_f2d(data_02102754), d->negative == 0 ? 1.0 : -1.0);
     case 'N': {
         double result;
         u64 *bits = (u64 *)&result;
         *bits = 0x7ff0000000000000ULL;
-        if (d->sign) {
+        if (d->negative) {
             *bits |= 0x8000000000000000ULL;
         }
         *bits |= 0x0008000000000000ULL;
@@ -66,27 +65,27 @@ double __dec2num(Decimal *d) {
     }
 
     {
-        Decimal dec = *d;
-        u8 *i = dec.digits;
-        u8 *end = i + dec.len;
+        BaseTen dec = *d;
+        u8 *i = dec.digitBytes;
+        u8 *end = i + dec.used;
         double guess;
         int exponent;
 
         for (; i < end; i++) {
             *i -= '0';
         }
-        dec.exp += dec.len - 1;
-        exponent = dec.exp;
+        dec.power10 += dec.used - 1;
+        exponent = dec.power10;
 
         {
-            Decimal max;
+            BaseTen max;
             __str2dec(&max, data_02102b3c, 0x134);
             if (__less_dec(&max, &dec)) {
-                return func_020aff40(_f2d(data_02102754), d->sign == 0 ? 1.0 : -1.0);
+                return func_020aff40(_f2d(data_02102754), d->negative == 0 ? 1.0 : -1.0);
             }
         }
 
-        i = dec.digits;
+        i = dec.digitBytes;
         guess = _dfltu(*i++);
 
         while (i < end) {
@@ -122,7 +121,7 @@ double __dec2num(Decimal *d) {
         }
 
         {
-            Decimal low, high, lowDiff, highDiff;
+            BaseTen low, high, lowDiff, highDiff;
             double next;
             u64 *bits = (u64 *)&next;
             int guessedLow = 0;
@@ -176,7 +175,7 @@ double __dec2num(Decimal *d) {
         }
 
     done:
-        if (dec.sign) {
+        if (dec.negative) {
             guess = _dsub(0.0, guess);
         }
         return guess;

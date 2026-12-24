@@ -10,10 +10,10 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int DisposeCallback(int a, int b, int c);
-extern int SND_DestroyWaveArc(int x);
+extern void DisposeCallback(int a, int b, int c);
+extern void SND_DestroyWaveArc(int x);
 
-int WaveArcTableDisposeCallback(int a, int unused, int b, int c) {
+void WaveArcTableDisposeCallback(int a, int unused, int b, int c) {
     DisposeCallback(a, b, c);
-    return SND_DestroyWaveArc(a);
+    SND_DestroyWaveArc(a);
 }

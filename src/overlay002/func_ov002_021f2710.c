@@ -6,7 +6,7 @@ struct Self021f2710 {
     u16 f8;
 };
 
-extern int func_ov002_021c8470(int player, int idx);
+extern int Ov002_GetSlotAttack(int player, int idx);
 
 int func_ov002_021f2710(struct Self021f2710 *self, int player, int idx) {
     struct Ov002Slot *slot;
@@ -26,7 +26,7 @@ int func_ov002_021f2710(struct Self021f2710 *self, int player, int idx) {
         return 0;
     }
     if ((((unsigned int)self->f6 << 16) >> 24) != 0) {
-        return self->f8 == func_ov002_021c8470(player, idx);
+        return self->f8 == Ov002_GetSlotAttack(player, idx);
     }
     return 1;
 }

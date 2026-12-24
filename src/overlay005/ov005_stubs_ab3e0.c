@@ -1,2 +1,6 @@
-void func_ov005_021ab3e0(int unused0) {}
-void func_ov005_021ab3e4(void) {}
+/* gOv005_TreeList was a C++ object: its constructor and its destructor, both empty. */
+void Ov005_ConstructTreeList(void *unused0) {
+}
+
+void Ov005_DestructTreeList(void *unused) {
+}

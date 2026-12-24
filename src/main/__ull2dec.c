@@ -3,35 +3,35 @@ typedef unsigned short u16;
 typedef unsigned long long u64;
 
 typedef struct {
-    u8 flag;
-    u8 pad1;
-    u16 last;
-    u8 len;
-    u8 digits[16];
-} DigitBuf;
+    u8 negative;
+    u8 unk01;
+    u16 power10;
+    u8 used;
+    u8 digitBytes[16];
+} BaseTen;
 
 extern u64 _ll_udiv(u64 a, u64 b);
 extern u64 _ull_mod(u64 a, u64 b);
 
-void __ull2dec(DigitBuf *buf, u64 value)
+void __ull2dec(BaseTen *buf, u64 value)
 {
     u8 *lo;
     u8 *hi;
     u8 t;
 
-    buf->flag = 0;
-    buf->len = 0;
+    buf->negative = 0;
+    buf->used = 0;
     while (value != 0) {
-        u8 i = buf->len++;
-        buf->digits[i] = (u8)_ull_mod(value, 10);
+        u8 i = buf->used++;
+        buf->digitBytes[i] = (u8)_ull_mod(value, 10);
         value = _ll_udiv(value, 10);
     }
-    lo = buf->digits;
-    hi = lo + buf->len - 1;
+    lo = buf->digitBytes;
+    hi = lo + buf->used - 1;
     while (lo < hi) {
         t = *lo;
         *lo++ = *hi;
         *hi-- = t;
     }
-    buf->last = buf->len - 1;
+    buf->power10 = buf->used - 1;
 }

@@ -4,7 +4,7 @@
  * upper half is the row of the item in the files TUTO_Indx, TUTO_Name and TUTO_Text: where its name
  * and its text are. The lower half is a card when it is 4000 or more; then the player must have
  * that card to see the text, and the upper screen shows it beside the text. (Small numbers are
- * other conditions, which func_0200a488 looks at.) Headings have a value instead: a text of the
+ * other conditions, which Tutorial_ListShown looks at.) Headings have a value instead: a text of the
  * game.
  *
  * On the lower screen BG0 shows the list or a text and BG1 the title. A text is a picture as high
@@ -106,16 +106,16 @@ typedef struct {
 #define BLEND_TOTAL 16              /* the weight of a layer and the one behind it together */
 #define MAX_MOSAIC 15
 
-extern int data_0210249c;           /* the DMA channel for video memory; -1: copy without DMA */
+extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
 extern char *data_020c3f54;         /* "/DataRoom/tutotree.bin" */
 
 extern char *STD_SearchString(char *string, char *part);
-extern int func_02038ad4(File *file, void *dest, int size);     /* reads from a file */
+extern int File_Read(File *file, void *dest, int size);     /* reads from a file */
 /* Finds out what may be in the list, and what the player has read. */
-extern void func_0200a488(u32 *shown, u32 *read);
-/* The first only finds out where a text ends, for func_02001e40; the second draws it into tiles
+extern void Tutorial_ListShown(u32 *shown, u32 *read);
+/* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
  * with 256 colours. */
-extern void func_02004fb8(TextState *text, char *string, int x, int y, int size);
+extern void Text_Measure(TextState *text, char *string, int x, int y, int size);
 extern void func_02005210(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern void func_0208f368(void);    /* before and after GXS_LoadBGExtPltt */
 extern void func_0208f2a8(void);
@@ -154,8 +154,8 @@ extern char *Ov010_GetTutorialRow(int id, int *newIcon, int *branchIcon);
 
 /* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov010_GetTutorialScrollMax(void) {
-    int rowHeight = func_ov005_021ac9c8(gOv010_Tutorial.list);
-    int max = rowHeight * func_ov005_021ab108(gOv010_Tutorial.tree, LEVELS) - LIST_HEIGHT;
+    int rowHeight = Ov005_GetRowHeight(gOv010_Tutorial.list);
+    int max = rowHeight * Ov005_CountShownItems(gOv010_Tutorial.tree, LEVELS) - LIST_HEIGHT;
 
     if (max < 0) {
         max = 0;
@@ -173,20 +173,20 @@ int Ov010_ToggleTutorialBranch(int row, int id) {
     int opened;
 
     if (id < 0) {
-        chosen = func_ov005_021ac9d0(tutorial->list, row);
+        chosen = Ov005_GetItemInRow(tutorial->list, row);
     }
-    if (func_ov005_021ab384(tutorial->tree, chosen, ITEM_OPEN) != 0) {
-        func_ov005_021ab354(tutorial->tree, chosen, ITEM_OPEN);
+    if (Ov005_GetItemState(tutorial->tree, chosen, ITEM_OPEN) != 0) {
+        Ov005_ClearItemState(tutorial->tree, chosen, ITEM_OPEN);
         tutorial->flags.findCursor = 1;
         opened = 0;
     } else {
-        func_ov005_021ab32c(tutorial->tree, chosen, ITEM_OPEN);
+        Ov005_SetItemState(tutorial->tree, chosen, ITEM_OPEN);
         opened = 1;
     }
     tutorial->flags.redraw = 1;
     PLAY_SOUND(SOUND_BRANCH);
     Ov010_SetScrollRange(tutorial->bar, 0, Ov010_GetTutorialScrollMax());
-    func_ov005_021ab6ac(tutorial->list);
+    Ov005_ReadTreeRows(tutorial->list);
     tutorial->chosen = chosen;
     return opened;
 }
@@ -194,7 +194,7 @@ int Ov010_ToggleTutorialBranch(int row, int id) {
 /* Writes the name of a file, TUTORIAL_FILE_..., in the language of the game to path. */
 void Ov010_MakeTutorialPath(char *path, int file) {
     STD_CopyString(path, gOv010_TutorialFiles[file]);
-    *STD_SearchString(path, gOv010_LanguageMark) = gOv010_LanguageLetters[data_02104f4c.language];
+    *STD_SearchString(path, gOv010_LanguageMark) = gOv010_LanguageLetters[gSave.language];
 }
 
 /* The size of name or text number "row", in bytes. */
@@ -215,7 +215,7 @@ int Ov010_GetTutorialTextSize(int kind, int row) {
     FS_OpenFile(&file, path);
     FS_SeekFile(&file, offset, 0);
     DC_FlushRange(&size, sizeof(size));
-    func_02038ad4(&file, &size, sizeof(size));
+    File_Read(&file, &size, sizeof(size));
     FS_CloseFile(&file);
     return size;
 }
@@ -239,7 +239,7 @@ int Ov010_ReadTutorialText(int kind, TextPlace *dest, int row) {
     FS_OpenFile(&file, path);
     FS_SeekFile(&file, indexOffset, 0);
     DC_FlushRange(dest, 0x200);
-    func_02038ad4(&file, dest, 8);
+    File_Read(&file, dest, 8);
     FS_CloseFile(&file);
     offset = dest->offset;
     size = dest->size;
@@ -252,7 +252,7 @@ int Ov010_ReadTutorialText(int kind, TextPlace *dest, int row) {
     FS_OpenFile(&file, path);
     FS_SeekFile(&file, offset, 0);
     DC_FlushRange(dest, 0x200);
-    func_02038ad4(&file, dest, size);
+    File_Read(&file, dest, size);
     FS_CloseFile(&file);
     return size;
 }
@@ -275,7 +275,7 @@ void Ov010_OpenTutorialPage(int id, char **tiles) {
     int x, y, bottom, size, row;
     u16 count, tile;
 
-    row = (u16)(func_ov005_021ab3b4(gOv010_Tutorial.tree, id) >> 16);
+    row = (u16)(Ov005_GetItemGroup(gOv010_Tutorial.tree, id) >> 16);
     vram = Vram_GetBankBaseCD();
     name = Ov010_GetTutorialRow(id, 0, 0);
     text = Task_PostLocked(Ov010_GetTutorialTextSize(KIND_TEXT, row), 4, 0);
@@ -283,25 +283,25 @@ void Ov010_OpenTutorialPage(int id, char **tiles) {
     Ov010_ReadTutorialText(KIND_TEXT, (TextPlace *)text, row);
 
     /* How high does it get? */
-    func_02001d0c(&data_02102c90, picture->width, 256);
-    func_02001d68(data_02104f4c.language);
-    func_02004fb8(&data_02102c90, name, 4, 1, 14);
-    func_02001e40(&data_02102c90, &x, &y);
-    func_02004fb8(&data_02102c90, text, 4, y + 17, 12);
-    func_02001e40(&data_02102c90, &x, &y);
+    Text_InitArea(&gTextState, picture->width, 256);
+    Text_SetLanguage(gSave.language);
+    Text_Measure(&gTextState, name, 4, 1, 14);
+    Text_GetEndPoint(&gTextState, &x, &y);
+    Text_Measure(&gTextState, text, 4, y + 17, 12);
+    Text_GetEndPoint(&gTextState, &x, &y);
     picture->height = (y + 19) >> 3;
     freePicture(picture);
     size = picture->width * picture->height * TILE_SIZE_256;
     *tiles = Task_PostLocked(size, 4, 0);
     Fill32(0, *tiles, size);
 
-    func_02001d0c(&data_02102c90, picture->width, picture->height);
-    func_02001c98(11, 1);
-    func_02005210(&data_02102c90, name, *tiles, 4, 1, 14);
-    func_02001e40(&data_02102c90, &x, &y);
-    func_02001c98(15, 1);
-    func_02005210(&data_02102c90, text, *tiles, 4, y + 17, 12);
-    func_02001e40(&data_02102c90, &x, &y);
+    Text_InitArea(&gTextState, picture->width, picture->height);
+    Text_SetColours(11, 1);
+    func_02005210(&gTextState, name, *tiles, 4, 1, 14);
+    Text_GetEndPoint(&gTextState, &x, &y);
+    Text_SetColours(15, 1);
+    func_02005210(&gTextState, text, *tiles, 4, y + 17, 12);
+    Text_GetEndPoint(&gTextState, &x, &y);
     if (x <= 4) {
         bottom = y;
     } else {
@@ -351,7 +351,7 @@ void Ov010_OnTutorialCardPage(int state) {
 /* A touch of a row that is wholly on the screen: chooses it, or opens it if it is chosen. */
 void Ov010_OnTutorialTouched(int id, ScrollBarArea *row) {
     Tutorial *tutorial = &gOv010_Tutorial;
-    int rowHeight = func_ov005_021ac9c8(gOv010_Tutorial.list);
+    int rowHeight = Ov005_GetRowHeight(gOv010_Tutorial.list);
     int index = 0;
 
     if (rowHeight > 0) {
@@ -385,8 +385,8 @@ static inline int hasBit(u32 *bits, int id) {
 char *Ov010_GetTutorialRow(int id, int *newIcon, int *branchIcon) {
     Tutorial *tutorial = &gOv010_Tutorial;
     char *text;
-    int heading = func_ov005_021ab3a0(gOv010_Tutorial.tree, id);
-    u16 row = func_ov005_021ab3b4(gOv010_Tutorial.tree, id) >> 16;
+    int heading = Ov005_GetItemValue(gOv010_Tutorial.tree, id);
+    u16 row = Ov005_GetItemGroup(gOv010_Tutorial.tree, id) >> 16;
 
     if (heading != 0) {
         text = tutorial->headings + gOv010_HeadingOffsets[heading - FIRST_HEADING];
@@ -394,7 +394,7 @@ char *Ov010_GetTutorialRow(int id, int *newIcon, int *branchIcon) {
         text = tutorial->names + tutorial->nameOffsets[row];
     }
     if (newIcon != 0) {
-        int read = hasBit(data_02104f4c.tutorialRead, id);
+        int read = hasBit(gSave.tutorialRead, id);
 
         if (read == 0) {
             *newIcon = ICON_NEW;
@@ -403,9 +403,9 @@ char *Ov010_GetTutorialRow(int id, int *newIcon, int *branchIcon) {
         }
     }
     if (branchIcon != 0) {
-        if (func_ov005_021ab260(tutorial->tree, id) == 0) {
+        if (Ov005_GetChildCount(tutorial->tree, id) == 0) {
             *branchIcon = NO_ICON;
-        } else if (func_ov005_021ab384(tutorial->tree, id, ITEM_OPEN) != 0) {
+        } else if (Ov005_GetItemState(tutorial->tree, id, ITEM_OPEN) != 0) {
             *branchIcon = ICON_OPEN;
         } else {
             *branchIcon = ICON_CLOSED;
@@ -425,13 +425,13 @@ int Ov010_UpdateTutorialList(Sprite **out) {
     int used = 0, target, height, rest, scrolls;
     int x, y;
 
-    func_ov005_021abb00(gOv010_Tutorial.list);
+    Ov005_SendTreeListScroll(gOv010_Tutorial.list);
     used += Ov010_UpdateScrollBar(gOv010_Tutorial.bar, &gOv010_Tutorial.sprites, out);
     target = Ov010_GetScrollValue(gOv010_Tutorial.bar);
     if (gOv010_Tutorial.bar->base.action) {
         tutorial->flags.redraw = 1;
     } else if (tutorial->list->direction == LIST_STILL) {
-        height = func_ov005_021ac9c8(tutorial->list);
+        height = Ov005_GetRowHeight(tutorial->list);
         if (height > 0) {
             rest = target % height;
             if (rest >= (height >> 1)) {
@@ -445,30 +445,30 @@ int Ov010_UpdateTutorialList(Sprite **out) {
             Ov010_SetScrollValue(tutorial->bar, target);
         }
     }
-    func_ov005_021abc68(tutorial->list, 0, target);
+    Ov005_SetTreeListPosition(tutorial->list, 0, target);
     if (tutorial->flags.redraw == 1) {
         tutorial->flags.redraw = 0;
-        func_ov005_021abe5c(tutorial->list);
-        func_ov005_021ac91c(tutorial->list);
+        Ov005_DrawTreeList(tutorial->list);
+        Ov005_WriteTreeListMap(tutorial->list);
     }
-    scrolls = func_ov005_021ab858(tutorial->list, ONE_FRAME, &tutorial->sprites, out);
+    scrolls = Ov005_UpdateTreeList(tutorial->list, ONE_FRAME, &tutorial->sprites, out);
     used += tutorial->list->spriteCount;
     if (scrolls == 1) {
-        func_ov005_021abc74(tutorial->list, &x, &y);
+        Ov005_GetTreeListPosition(tutorial->list, &x, &y);
         Ov010_SetScrollValue(tutorial->bar, y);
         tutorial->flags.redraw = 1;
     }
     if (tutorial->flags.findCursor == 1 && !tutorial->flags.redraw) {
-        height = func_ov005_021ac984(tutorial->list);
+        height = Ov005_GetVisibleRowCount(tutorial->list);
         for (target = 0; target < height; target++) {
-            if (tutorial->chosen == func_ov005_021ac9d0(tutorial->list, target)) {
+            if (tutorial->chosen == Ov005_GetItemInRow(tutorial->list, target)) {
                 Ov010_SetCursorRow(&tutorial->cursor, target);
                 break;
             }
         }
         tutorial->flags.findCursor = 0;
     }
-    height = func_ov005_021ab108(tutorial->tree, LEVELS);
+    height = Ov005_CountShownItems(tutorial->tree, LEVELS);
     height--;
     Ov010_SetCursorRange(&tutorial->cursor, 0, height);
     if (isEnabled(&tutorial->cursor) == 1) {
@@ -486,40 +486,40 @@ int Ov010_ReadTutorialListKeys(void) {
 
     if (gOv010_Tutorial.cursor.state == CURSOR_STILL && tutorial->list->direction == LIST_STILL) {
         row = tutorial->cursor.row;
-        id = func_ov005_021ac9d0(tutorial->list, row);
-        if (data_02104bac.pressed & KEY_B) {
+        id = Ov005_GetItemInRow(tutorial->list, row);
+        if (gKeys.pressed & KEY_B) {
             tutorial->flags.back = 1;
-        } else if (data_02104bac.pressed & KEY_A) {
+        } else if (gKeys.pressed & KEY_A) {
             tutorial->flags.confirm = 1;
-        } else if ((data_02104bac.repeated & KEY_UP) && row >= 0) {
+        } else if ((gKeys.repeated & KEY_UP) && row >= 0) {
             if (!Ov010_MoveCursorUp(&tutorial->cursor)) {
-                func_ov005_021aca30(tutorial->list, ROW_TIME);
+                Ov005_ScrollTreeListUp(tutorial->list, ROW_TIME);
             }
-        } else if ((data_02104bac.repeated & KEY_DOWN)
-            && row < func_ov005_021ab108(tutorial->tree, LEVELS) - 1) {
+        } else if ((gKeys.repeated & KEY_DOWN)
+            && row < Ov005_CountShownItems(tutorial->tree, LEVELS) - 1) {
             if (!Ov010_MoveCursorDown(&tutorial->cursor)) {
-                func_ov005_021aca64(tutorial->list, ROW_TIME);
+                Ov005_ScrollTreeListDown(tutorial->list, ROW_TIME);
             }
-        } else if (data_02104bac.repeated & KEY_RIGHT) {
-            if (func_ov005_021ab260(tutorial->tree, id) > 0) {
-                if (!func_ov005_021ab384(tutorial->tree, id, ITEM_OPEN)) {
+        } else if (gKeys.repeated & KEY_RIGHT) {
+            if (Ov005_GetChildCount(tutorial->tree, id) > 0) {
+                if (!Ov005_GetItemState(tutorial->tree, id, ITEM_OPEN)) {
                     Ov010_ToggleTutorialBranch(row, -1);
-                } else if (row == func_ov005_021ac984(tutorial->list) - 1) {
-                    func_ov005_021aca64(tutorial->list, ROW_TIME);
+                } else if (row == Ov005_GetVisibleRowCount(tutorial->list) - 1) {
+                    Ov005_ScrollTreeListDown(tutorial->list, ROW_TIME);
                 } else {
                     Ov010_MoveCursorDown(&tutorial->cursor);
                 }
             }
-        } else if (data_02104bac.repeated & KEY_LEFT) {
-            if (func_ov005_021ab260(tutorial->tree, id) > 0
-                && func_ov005_021ab384(tutorial->tree, id, ITEM_OPEN)) {
+        } else if (gKeys.repeated & KEY_LEFT) {
+            if (Ov005_GetChildCount(tutorial->tree, id) > 0
+                && Ov005_GetItemState(tutorial->tree, id, ITEM_OPEN)) {
                 Ov010_ToggleTutorialBranch(row, -1);
             } else {
-                parent = func_ov005_021ab318(tutorial->tree, id);
-                count = func_ov005_021ac984(tutorial->list);
+                parent = Ov005_GetItemParent(tutorial->tree, id);
+                count = Ov005_GetVisibleRowCount(tutorial->list);
                 if (parent != 0) {
                     for (i = 0; i < count; i++) {
-                        if (parent == func_ov005_021ac9d0(tutorial->list, i)) {
+                        if (parent == Ov005_GetItemInRow(tutorial->list, i)) {
                             Ov010_SetCursorRow(&tutorial->cursor, i);
                             break;
                         }
@@ -527,9 +527,9 @@ int Ov010_ReadTutorialListKeys(void) {
                     if (i == count) {
                         /* It is above the window: scroll until it is the first row. */
                         tutorial->chosen = parent;
-                        parent = func_ov005_021ac9dc(tutorial->list, parent);
+                        parent = Ov005_FindItemRow(tutorial->list, parent);
                         Ov010_SetScrollValue(tutorial->bar,
-                            parent * func_ov005_021ac9c8(tutorial->list));
+                            parent * Ov005_GetRowHeight(tutorial->list));
                         tutorial->flags.redraw = 1;
                         Ov010_SetCursorRow(&tutorial->cursor, 0);
                     }
@@ -598,16 +598,16 @@ int Ov010_ReadTutorialPageKeys(void) {
     if (max < 0) {
         max = 0;
     }
-    if (data_02104bac.pressed & KEY_B) {
+    if (gKeys.pressed & KEY_B) {
         tutorial->flags.back = 1;
-    } else if ((data_02104bac.held & KEY_UP) && picture->y > min) {
+    } else if ((gKeys.held & KEY_UP) && picture->y > min) {
         picture->y -= picture->speed;
         moved = 1;
         if (picture->y < min) {
             picture->y = min;
         }
         picture->heldFrames++;
-    } else if ((data_02104bac.held & KEY_DOWN) && picture->y < max) {
+    } else if ((gKeys.held & KEY_DOWN) && picture->y < max) {
         picture->y += picture->speed;
         if (picture->y > max) {
             picture->y = max;
@@ -631,7 +631,7 @@ int Ov010_ReadTutorialPageKeys(void) {
         Ov010_SetScrollValue(tutorial->bar, picture->y);
     }
     if (tutorial->flags.cardShown == 1) {
-        if (data_02104bac.pressed & KEY_Y) {
+        if (gKeys.pressed & KEY_Y) {
             tutorial->flags.nextCardText = 1;
         }
     }
@@ -762,7 +762,7 @@ int Ov010_InitTutorial(void) {
     Area area;
     int oldChannel;
     Tutorial *tutorial = &gOv010_Tutorial;
-    Save *save = &data_02104f4c;
+    Save *save = &gSave;
     int id, last, i, headingsSize, namesSize;
     u16 row;
 
@@ -777,20 +777,20 @@ int Ov010_InitTutorial(void) {
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | (BG_MAP(15) | BG_TILES(0));
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
-    func_02001bc8(DB_BG_PALETTE(1), 0x3ff, 0x1f);
-    func_02001bc8(DB_BG_PALETTE(14), 0x7c1f, 0x1f);
+    Palette_MakeGradient(DB_BG_PALETTE(1), 0x3ff, 0x1f);
+    Palette_MakeGradient(DB_BG_PALETTE(14), 0x7c1f, 0x1f);
     colours = textColours;
-    oldChannel = data_0210249c;
-    data_0210249c = -1;
+    oldChannel = gGxDmaChannel;
+    gGxDmaChannel = -1;
     func_0208f368();
     for (i = 0; i < 8; i++) {
-        func_02001bc8(palette, colours.pairs[i * 2], colours.pairs[i * 2 + 1]);
+        Palette_MakeGradient(palette, colours.pairs[i * 2], colours.pairs[i * 2 + 1]);
         DC_FlushRange(palette, PALETTE_SIZE);
         GXS_LoadBGExtPltt(palette, 0x100 + i * PALETTE_SIZE, PALETTE_SIZE);
     }
     func_0208f2a8();
-    data_0210249c = oldChannel;
-    func_02005bfc(ENGINE_SUB);
+    gGxDmaChannel = oldChannel;
+    SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
     func_0207f138(&tutorial->sprites, 0, 128, 1);
@@ -803,22 +803,22 @@ int Ov010_InitTutorial(void) {
     tutorial->bar->base.page = 0;
     Ov010_ClearButton(&tutorial->returnButton);
     Ov010_ClearButton(&tutorial->cardButton);
-    tutorial->list = &data_ov005_021b1ddc;
-    tutorial->tree = &data_ov005_021b1db4;
+    tutorial->list = &gOv005_TreeList;
+    tutorial->tree = &gOv005_Tree;
     area = listArea;
-    func_ov005_021aaf08(tutorial->tree);
-    func_ov005_021aaf6c(tutorial->tree, data_020c3f54);
-    func_0200a488(shown, read);
+    Ov005_ClearTree(tutorial->tree);
+    Ov005_LoadTree(tutorial->tree, data_020c3f54);
+    Tutorial_ListShown(shown, read);
     Copy32(shown, save->tutorialShown, sizeof(shown));
     Copy32(read, save->tutorialRead, sizeof(read));
     last = 0;
-    for (id = 1; id <= func_ov005_021ab0fc(tutorial->tree); id++) {
-        row = func_ov005_021ab3b4(tutorial->tree, id) >> 16;
+    for (id = 1; id <= Ov005_GetTreeItemCount(tutorial->tree); id++) {
+        row = Ov005_GetItemGroup(tutorial->tree, id) >> 16;
         if (hasBit(shown, id) == 1) {
-            func_ov005_021ab32c(tutorial->tree, id, ITEM_SHOWN);
+            Ov005_SetItemState(tutorial->tree, id, ITEM_SHOWN);
         }
-        if (func_ov005_021ab260(tutorial->tree, id) > 0) {
-            func_ov005_021ab354(tutorial->tree, id, ITEM_OPEN);
+        if (Ov005_GetChildCount(tutorial->tree, id) > 0) {
+            Ov005_ClearItemState(tutorial->tree, id, ITEM_OPEN);
         }
         if (last < row) {
             last = row;
@@ -829,7 +829,7 @@ int Ov010_InitTutorial(void) {
     headingsSize = 0;
     for (i = 0; i < HEADINGS; i++) {
         gOv010_HeadingOffsets[i] = headingsSize;
-        headingsSize = (headingsSize + Strlen(func_0202c0c0(i + FIRST_HEADING)) + 4) & ~3;
+        headingsSize = (headingsSize + Strlen(GameText_Get(i + FIRST_HEADING)) + 4) & ~3;
     }
     tutorial->nameOffsets = Task_PostLocked((last + 1) * 4, 4, 0);
     Fill32(0, tutorial->nameOffsets, last * 4);
@@ -844,17 +844,17 @@ int Ov010_InitTutorial(void) {
     Fill32(0, tutorial->names, namesSize);
     for (i = 0; i < HEADINGS; i++) {
         STD_CopyString(tutorial->headings + gOv010_HeadingOffsets[i],
-            func_0202c0c0(i + FIRST_HEADING));
+            GameText_Get(i + FIRST_HEADING));
     }
     for (i = 0; i <= last; i++) {
         Ov010_ReadTutorialText(KIND_NAME,
             (TextPlace *)(tutorial->names + tutorial->nameOffsets[i]), i);
     }
 
-    func_ov005_021ab3e8(tutorial->list, tutorial->tree, &area, 0, 15, Ov010_GetTutorialRow);
+    Ov005_InitTreeList(tutorial->list, tutorial->tree, &area, 0, 15, Ov010_GetTutorialRow);
     tutorial->list->levels = LEVELS;
-    func_ov005_021acacc(tutorial->list, Ov010_OnTutorialTouched);
-    func_ov005_021acad4(tutorial->list, Ov010_OnTutorialScrolled);
+    Ov005_SetTouchCallback(tutorial->list, Ov010_OnTutorialTouched);
+    Ov005_SetScrollCallback(tutorial->list, Ov010_OnTutorialScrolled);
     tutorial->page = 0;
     return 1;
 }
@@ -882,7 +882,7 @@ int Ov010_LoadTutorialGraphics(void) {
         case ICON_NEW:
             NNS_G2dInitCellAnimation(&tutorial->newIcon,
                 NNS_G2dGetAnimSequenceByIdx(tutorial->animationBank,
-                    listIcons[data_02104f4c.language][i]),
+                    listIcons[gSave.language][i]),
                 tutorial->cellBank);
             NNS_G2dSetCellAnimationSpeed(&tutorial->newIcon, FX(1));
             tutorial->newIcon.control.active = 1;
@@ -890,11 +890,11 @@ int Ov010_LoadTutorialGraphics(void) {
             break;
         default:
             tutorial->iconCells[i] = NNS_G2dGetCellDataByIdx(tutorial->cellBank,
-                listIcons[data_02104f4c.language][i]);
+                listIcons[gSave.language][i]);
             break;
         }
     }
-    func_ov005_021acadc(tutorial->list, ICONS_PER_ROW, tutorial->iconCells,
+    Ov005_SetTreeListIcons(tutorial->list, ICONS_PER_ROW, tutorial->iconCells,
         tutorial->animationBank, tutorial->cellBank);
     {
         BarCells cells = barCells;
@@ -928,9 +928,9 @@ int Ov010_LoadTutorialGraphics(void) {
         Ov010_InitCursor(&tutorial->cursor, tutorial->animationBank, tutorial->cellBank);
         Ov010_SetCursorArea(&tutorial->cursor, &area);
     }
-    func_ov005_021ab6ac(tutorial->list);
-    func_ov005_021abe5c(tutorial->list);
-    func_ov005_021ac91c(tutorial->list);
+    Ov005_ReadTreeRows(tutorial->list);
+    Ov005_DrawTreeList(tutorial->list);
+    Ov005_WriteTreeListMap(tutorial->list);
     Ov010_DrawTitle(TITLE_TUTORIAL, SUB_BG1, &title, 1, 1);
 
     /* The same picture on two layers: BG2 covers what the list has outside its window. */
@@ -1002,7 +1002,7 @@ static inline void setSubBg0Offset(int x, int y) {
 
 /* Runs until the player leaves the list: drawing, keys, and the way from page to page. */
 int Ov010_UpdateTutorial(void) {
-    TreeWalk walk;
+    ChildCursor walk;
     int left;
     int used;
     Sprite *out;
@@ -1023,32 +1023,32 @@ int Ov010_UpdateTutorial(void) {
         break;
     case PAGE_LIST_GOES:
         if (Ov010_BlendTutorialOut(ONE_FRAME) == 1) {
-            int id = func_ov005_021ac9d0(tutorial->list, tutorial->cursor.row);
-            int parent = func_ov005_021ab318(tutorial->tree, id);
+            int id = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
+            int parent = Ov005_GetItemParent(tutorial->tree, id);
 
             tutorial->listScroll = Ov010_GetScrollValue(tutorial->bar);
             /* It is read now, and so is a heading when all it shows below it is read. */
-            data_02104f4c.tutorialRead[id >> 5] |= 1U << (id & 31);
+            gSave.tutorialRead[id >> 5] |= 1U << (id & 31);
             while (parent != 0) {
                 int child;
 
                 unread = 0;
-                child = func_ov005_021ab274(tutorial->tree, parent, &walk);
+                child = Ov005_GetFirstChild(tutorial->tree, parent, &walk);
                 if (child != 0) {
                     do {
-                        if (func_ov005_021ab384(tutorial->tree, child, ITEM_SHOWN) != 0) {
-                            if (hasBit(data_02104f4c.tutorialRead, child) == 0) {
+                        if (Ov005_GetItemState(tutorial->tree, child, ITEM_SHOWN) != 0) {
+                            if (hasBit(gSave.tutorialRead, child) == 0) {
                                 unread = 1;
                                 break;
                             }
                         }
-                        child = func_ov005_021ab2e0(tutorial->tree, &walk);
+                        child = Ov005_GetNextChild(tutorial->tree, &walk);
                     } while (child != 0);
                 }
                 if (unread == 0) {
-                    data_02104f4c.tutorialRead[parent >> 5] |= 1U << (parent & 31);
+                    gSave.tutorialRead[parent >> 5] |= 1U << (parent & 31);
                 }
-                parent = func_ov005_021ab318(tutorial->tree, parent);
+                parent = Ov005_GetItemParent(tutorial->tree, parent);
             }
             Ov010_ClearTiles(SUB_BG0, 0, 0x800);
             startFade(PAGE_FADE);
@@ -1060,8 +1060,8 @@ int Ov010_UpdateTutorial(void) {
         break;
     case PAGE_TEXT_COMES:
         if (tutorial->fade == tutorial->fadeLength) {
-            int id = func_ov005_021ac9d0(tutorial->list, tutorial->cursor.row);
-            int group = func_ov005_021ab3b4(tutorial->tree, id);
+            int id = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
+            int group = Ov005_GetItemGroup(tutorial->tree, id);
             BgControl control = getSubBg0Control();
 
             control.colours256 = 1;
@@ -1076,16 +1076,16 @@ int Ov010_UpdateTutorial(void) {
             }
         }
         if (tutorial->flags.cardLoading == 1) {
-            int id = func_ov005_021ac9d0(tutorial->list, tutorial->cursor.row);
+            int id = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
             int card;
 
-            func_ov005_021ab318(tutorial->tree, id);
-            card = (u16)func_ov005_021ab3b4(tutorial->tree, id);
+            Ov005_GetItemParent(tutorial->tree, id);
+            card = (u16)Ov005_GetItemGroup(tutorial->tree, id);
             if (tutorial->fadeLength == tutorial->fade) {
                 Ov010_ShowCard(card);
             }
-            func_0202d9f8();
-            if (func_0202c93c()->phase == 0) {
+            CardText_Draw();
+            if (CardText_GetState()->phase == 0) {
                 tutorial->flags.cardLoading = 0;
                 tutorial->flags.cardShown = 1;
             }
@@ -1102,11 +1102,11 @@ int Ov010_UpdateTutorial(void) {
         if (tutorial->flags.cardShown == 1) {
             if (tutorial->flags.nextCardText == 1) {
                 tutorial->flags.nextCardText = 0;
-                func_0202ce24();
+                CardText_TurnPage();
             }
-            func_0202d9a0();
-            func_0202d9f8();
-            if (func_0202cdf8() == 1) {
+            CardText_Update();
+            CardText_Draw();
+            if (CardText_HasMore() == 1) {
                 used += Ov010_UpdateButton(&tutorial->cardButton, &tutorial->sprites, &out);
             }
         }
@@ -1130,9 +1130,9 @@ int Ov010_UpdateTutorial(void) {
             setSubBg0Control(control.size, control.colours256, control.screenBase,
                 control.charBase, control.highSlot);
             tutorial->flags.redraw = 1;
-            func_ov005_021ab6ac(tutorial->list);
+            Ov005_ReadTreeRows(tutorial->list);
             if (tutorial->flags.cardShown == 1) {
-                func_0202c9c0(0);
+                CardText_SetVisible(0);
                 tutorial->flags.cardShown = 0;
             }
             page = PAGE_LIST_COMES;
@@ -1151,7 +1151,7 @@ int Ov010_UpdateTutorial(void) {
     if (used > 0) {
         NNS_G2dEntryOamManagerOam(&tutorial->sprites, gOv010_TutorialSprites, (u16)used);
     }
-    if (func_02006194() == 0) {
+    if (Touch_IsHeld() == 0) {
         switch (tutorial->page) {
         case PAGE_LIST:
             page = Ov010_ReadTutorialListKeys();
@@ -1181,9 +1181,9 @@ int Ov010_UpdateTutorial(void) {
         tutorial->flags.confirm = 0;
         if (tutorial->page == PAGE_LIST) {
             int row = tutorial->cursor.row;
-            int id = func_ov005_021ac9d0(tutorial->list, row);
+            int id = Ov005_GetItemInRow(tutorial->list, row);
 
-            if (func_ov005_021ab260(tutorial->tree, id) == 0) {
+            if (Ov005_GetChildCount(tutorial->tree, id) == 0) {
                 startFade(PAGE_FADE);
                 tutorial->bar->disabled = 1;
                 tutorial->cursor.disabled = 1;
@@ -1225,29 +1225,29 @@ int Ov010_FadeTutorialOut(void) {
  * list, and the part itself counts as read. Goes through the tree with a place for each level. */
 static inline void markCompleteParts(void) {
     Tutorial *tutorial = &gOv010_Tutorial;
-    Save *save = &data_02104f4c;
+    Save *save = &gSave;
     int complete, part, id, level, index;
-    TreeWalk walks[LEVELS];
+    ChildCursor walks[LEVELS];
 
     index = 0;
     level = 0;
-    id = func_ov005_021ab274(tutorial->tree, 0, &walks[0]);
+    id = Ov005_GetFirstChild(tutorial->tree, 0, &walks[0]);
     part = id;
     complete = 1;
     do {
-        if (func_ov005_021ab260(tutorial->tree, id) > 0) {
+        if (Ov005_GetChildCount(tutorial->tree, id) > 0) {
             level++;
-            id = func_ov005_021ab274(tutorial->tree, id, &walks[level]);
+            id = Ov005_GetFirstChild(tutorial->tree, id, &walks[level]);
         } else {
-            if (func_ov005_021ab384(tutorial->tree, id, ITEM_SHOWN) == 0) {
+            if (Ov005_GetItemState(tutorial->tree, id, ITEM_SHOWN) == 0) {
                 complete = 0;
             }
-            id = func_ov005_021ab2e0(tutorial->tree, &walks[level]);
+            id = Ov005_GetNextChild(tutorial->tree, &walks[level]);
             while (id == 0) {
                 if (--level < 0) {
                     break;
                 }
-                id = func_ov005_021ab2e0(tutorial->tree, &walks[level]);
+                id = Ov005_GetNextChild(tutorial->tree, &walks[level]);
                 if (level == 0) {
                     if (complete == 1 && hasBit(save->tutorialRead, part) == 1) {
                         save->tutorialComplete |= 1 << index;
@@ -1269,8 +1269,8 @@ int Ov010_FinishTutorial(void) {
     Ov010_FreeSpriteBanks(&gOv010_Tutorial.animationFile, &gOv010_Tutorial.cellFile,
         &gOv010_Tutorial.animationBank, &gOv010_Tutorial.cellBank);
     markCompleteParts();
-    func_ov005_021abbfc(tutorial->list);
-    func_ov005_021aaf40(tutorial->tree);
+    Ov005_FreeTreeList(tutorial->list);
+    Ov005_FreeTree(tutorial->tree);
     Task_InvokeLocked(tutorial->headings);
     Task_InvokeLocked(tutorial->names);
     Task_InvokeLocked(tutorial->nameOffsets);

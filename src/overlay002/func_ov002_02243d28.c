@@ -5,7 +5,7 @@ struct F6View {
     u16 hi : 8;
 };
 
-extern int func_ov002_021bc55c(int player, int idx);
+extern int Ov002_IsZoneFreeIncludingBattle(int player, int idx);
 
 int func_ov002_02243d28(struct Ov002Self *self, int player, int idx) {
     int i;
@@ -16,7 +16,7 @@ int func_ov002_02243d28(struct Ov002Self *self, int player, int idx) {
         return 0;
     if (idx > 4)
         return 0;
-    if (func_ov002_021bc55c(player, idx) == 0)
+    if (Ov002_IsZoneFreeIncludingBattle(player, idx) == 0)
         return 0;
 
     i = 0;

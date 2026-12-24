@@ -5,7 +5,7 @@ struct Self022013d4 {
     u16 b0 : 1;
 };
 
-extern int func_0202e234(int id);
+extern int Card_IsMonster(int id);
 
 int func_ov002_022013d4(struct Self022013d4 *self, int unused1) {
     int player = self->b0 & 1;
@@ -15,7 +15,7 @@ int func_ov002_022013d4(struct Self022013d4 *self, int unused1) {
 
     for (i = 0; i < count; i++) {
         struct Ov002Slot *entry = (struct Ov002Slot *)(data_ov002_022cf16c + row + 0x120 + i * 4);
-        if (func_0202e234(entry->id) != 0) {
+        if (Card_IsMonster(entry->id) != 0) {
             return 1;
         }
         player = self->b0 & 1;

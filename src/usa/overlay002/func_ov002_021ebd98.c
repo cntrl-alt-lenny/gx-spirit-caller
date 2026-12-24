@@ -5,7 +5,7 @@ typedef struct {
     unsigned short rest : 15;
 } Hdr;
 
-extern int func_ov002_021b8eec(int a0, int a1);
+extern int Ov002_IsTrapMonster(int a0, int a1);
 extern int func_ov002_021c1e10(void *a0, int a1, int a2);
 extern int func_ov002_021c1fa4(void *a0, int a1, int a2, int a3);
 
@@ -14,7 +14,7 @@ int func_ov002_021ebd98(void *a0, int a1, int a2) {
         return 0;
     }
     if (a2 < 5) {
-        if (func_ov002_021b8eec(a1, a2) == 0) {
+        if (Ov002_IsTrapMonster(a1, a2) == 0) {
             return 0;
         }
     }

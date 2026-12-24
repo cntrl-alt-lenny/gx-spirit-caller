@@ -10,8 +10,8 @@ typedef struct {
 
 extern unsigned int func_02064430(unsigned char *data, int offset);
 extern int func_02064364(void *self);
-extern int func_020540cc(void *p);
-extern void *func_0205405c(char *s, int index);
+extern int DArray_GetCount(void *p);
+extern void *DArray_GetItem(char *s, int index);
 extern int func_0206440c(unsigned int a, unsigned int b);
 extern int func_020627c0(obj_0206371c_t *o, elem_0206371c_t *e);
 
@@ -30,9 +30,9 @@ int func_020636a8(obj_0206371c_t *o, unsigned char *p, int len) {
     } else {
         return func_02064364(o) != 0;
     }
-    n = func_020540cc(o->list);
+    n = DArray_GetCount(o->list);
     for (i = 0; i < n; i++) {
-        e = func_0205405c(o->list, i);
+        e = DArray_GetItem(o->list, i);
         if (func_0206440c(e->seq, lo) >= 0 && func_0206440c(e->seq, hi) <= 0) {
             if (func_020627c0(o, e) == 0) {
                 return 0;

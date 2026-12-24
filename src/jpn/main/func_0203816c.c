@@ -10,12 +10,12 @@ typedef struct {
     unsigned short flags;
 } ent_020381bc_t;
 
-extern ent_020381bc_t *func_02037b08(int id);
+extern ent_020381bc_t *Sound_FindEntry(int id);
 extern void func_02087c94(void **pp, int mask, int value);
 extern void func_02087c6c(void **pp, int mask, int value);
 
 int func_0203816c(int id, int a, int b) {
-    ent_020381bc_t *e = func_02037b08(id);
+    ent_020381bc_t *e = Sound_FindEntry(id);
 
     if (e == 0) {
         return 0;

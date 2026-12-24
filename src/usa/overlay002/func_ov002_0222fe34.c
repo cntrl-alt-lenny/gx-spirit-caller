@@ -18,7 +18,7 @@ struct Self {
     u16 _pad3 : 1;
 };
 
-extern int func_ov002_021d92f0(unsigned int bit, unsigned int multi, int sentinel);
+extern void func_ov002_021d92f0(unsigned int bit, unsigned int multi, int sentinel);
 
 int func_ov002_0222fe34(struct Self *self) {
     char *rowBase = (char *)data_ov002_022cf08c + (self->b0 & 1) * 0x868 + 0x30;

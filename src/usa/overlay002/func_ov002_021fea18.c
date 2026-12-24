@@ -1,20 +1,20 @@
 typedef unsigned short u16;
 struct Card { unsigned int pad:21; unsigned int flag:1; unsigned int rest:10; };
 struct Self { u16 id; u16 player:1; u16 index:5; u16 pad:6; u16 mode:2; u16 rest:2; u16 pad4:6; u16 key:9; u16 rest4:1; };
-extern unsigned int func_0202b824(int id);
-extern int func_0202e1e0(int x);
-extern int func_0202e21c(int unused0);
-extern int func_0202f994(int);
-extern unsigned int func_ov002_021b939c(int);
-extern int func_ov002_021b3dec(int,int,int);
+extern unsigned int Card_GetType(int id);
+extern int Card_IsMonster(int x);
+extern int Card_IsEffectMonster(int unused0);
+extern int Card_GetFlipKind(int);
+extern unsigned int Ov002_FindCard(int);
+extern int Ov002_SlotHasEffect(int,int,int);
 extern int func_ov002_021b3e2c(int,int,int);
-extern int func_ov002_021b3ef8(int,int,int,int);
-extern int func_ov002_021baf88(int id);
-extern int func_ov002_021bad9c(int player,int id,int except);
-extern int func_ov002_021bbeb8(int arg0);
+extern int Ov002_SlotHasEffectValue(int,int,int,int);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountActiveCardsOf(int player,int id,int except);
+extern int Ov002_CountMonstersIncludingBattle(int arg0);
 extern int func_ov002_021c97ac(int player,int kind,int extra);
-extern int func_ov002_021c9718(int player,int kind,int extra);
-extern void *func_ov002_021c9310(int player,int kind,int extra);
+extern int Ov002_GetBattlePositionAt(int player,int kind,int extra);
+extern void *Ov002_GetCardWord(int player,int kind,int extra);
 extern int func_ov002_021fe8d4(int player,int id);
 extern int func_ov002_021b7c74(struct Self *);
 extern int func_ov002_021b2f34(int arg0,int arg1,int arg2);
@@ -24,18 +24,18 @@ extern int func_ov002_021b3014(int arg0,int arg1,int arg2);
 int func_ov002_021fea18(struct Self *self) {
     unsigned int loc;
     int flags;
-    if (func_0202e1e0(self->id) && func_0202e21c(self->id)) {
-        loc = func_ov002_021b939c(self->key);
-        if (func_0202f994(self->id) == 1) {
-            if (func_ov002_021baf88(0x148e)) return 1;
-            if (func_ov002_021baf88(0x14da)) return 1;
+    if (Card_IsMonster(self->id) && Card_IsEffectMonster(self->id)) {
+        loc = Ov002_FindCard(self->key);
+        if (Card_GetFlipKind(self->id) == 1) {
+            if (Ov002_CountActiveCards(0x148e)) return 1;
+            if (Ov002_CountActiveCards(0x14da)) return 1;
             if ((unsigned char)((u16)loc >> 8) <= 4 && self->mode == 1) {
                 int extra = (u16)(loc >> 16);
                 if ((u16)extra) {
                     if (func_ov002_021b3e2c(self->player,self->index,0x1433)) return 1;
                 }
                 if (!(u16)extra) {
-                    if (func_ov002_021b3dec(self->player,self->index,0x1433)) return 1;
+                    if (Ov002_SlotHasEffect(self->player,self->index,0x1433)) return 1;
                 }
             }
         }
@@ -45,57 +45,57 @@ int func_ov002_021fea18(struct Self *self) {
             int argextra = (u16)extra;
             int player = (unsigned char)loc;
             if (func_ov002_021c97ac(player,kind,argextra)) {
-                if (func_ov002_021baf88(0x166c)) return 1;
-                if (func_ov002_021b3dec(0,11,0x12bf)) {
-                    if (func_ov002_021c9718(player,kind,argextra)) return 1;
+                if (Ov002_CountActiveCards(0x166c)) return 1;
+                if (Ov002_SlotHasEffect(0,11,0x12bf)) {
+                    if (Ov002_GetBattlePositionAt(player,kind,argextra)) return 1;
                 }
                 if ((u16)extra) {
                     if (func_ov002_021b3e2c(player,kind,0x1944)) return 1;
                     if (func_ov002_021b3014(player,kind,0x1a9b)) return 1;
                     if (func_ov002_021b2f78(player,kind,0x1a6d)) return 1;
                 } else {
-                    if (func_ov002_021b3dec(player,kind,0x1944)) return 1;
+                    if (Ov002_SlotHasEffect(player,kind,0x1944)) return 1;
                     if (func_ov002_021b2fcc(player,kind,0x1a9b)) return 1;
                     if (func_ov002_021b2f34(player,kind,0x1a6d)) return 1;
                 }
             }
         }
         if (self->index <= 4 || self->index > 10) {
-            if (func_ov002_021b3ef8(self->player,11,0x1679,1)) return 1;
+            if (Ov002_SlotHasEffectValue(self->player,11,0x1679,1)) return 1;
         }
         if (loc != 0x1000) {
-            if (((struct Card *)func_ov002_021c9310((unsigned char)loc,(unsigned char)((u16)loc >> 8),(u16)(loc >> 16)))->flag) return 1;
+            if (((struct Card *)Ov002_GetCardWord((unsigned char)loc,(unsigned char)((u16)loc >> 8),(u16)(loc >> 16)))->flag) return 1;
         }
     } else {
-        if (func_0202b824(self->id) == 0x17) {
-            unsigned int other = func_ov002_021b939c(self->key);
+        if (Card_GetType(self->id) == 0x17) {
+            unsigned int other = Ov002_FindCard(self->key);
             if (other != 0x1000) {
-                if (((struct Card *)func_ov002_021c9310((unsigned char)other,(unsigned char)((u16)other >> 8),(u16)(other >> 16)))->flag) return 1;
+                if (((struct Card *)Ov002_GetCardWord((unsigned char)other,(unsigned char)((u16)other >> 8),(u16)(other >> 16)))->flag) return 1;
             }
         }
     }
     if (self->index <= 10) {
-        if (func_ov002_021bbeb8(self->player) == 3) {
-            if (func_ov002_021bad9c(1-self->player,0x1955,-1)) return 1;
+        if (Ov002_CountMonstersIncludingBattle(self->player) == 3) {
+            if (Ov002_CountActiveCardsOf(1-self->player,0x1955,-1)) return 1;
         }
     }
-    if (!func_0202e1e0(self->id)) {
-        if (func_ov002_021b3ef8(self->player,11,0x1679,2)) return 1;
+    if (!Card_IsMonster(self->id)) {
+        if (Ov002_SlotHasEffectValue(self->player,11,0x1679,2)) return 1;
     }
     if ((self->index >= 5 && self->index <= 10) || self->mode == 0) {
         if (func_ov002_021fe8d4(self->player,self->id)) return 1;
     }
-    if (func_ov002_021baf88(0x159d) && self->id != 0x15ac) {
+    if (Ov002_CountActiveCards(0x159d) && self->id != 0x15ac) {
         flags = func_ov002_021b7c74(self);
         if (flags & 1) {
-            if (!func_ov002_021bad9c(self->player,0x158b,-1)) return 1;
+            if (!Ov002_CountActiveCardsOf(self->player,0x158b,-1)) return 1;
         }
         if (flags & 2) {
-            if (!func_ov002_021bad9c(1-self->player,0x158b,-1)) return 1;
+            if (!Ov002_CountActiveCardsOf(1-self->player,0x158b,-1)) return 1;
         }
     }
     if (self->mode == 2 && self->index == 14) {
-        if (func_ov002_021baf88(0x17b9)) return 1;
+        if (Ov002_CountActiveCards(0x17b9)) return 1;
     }
     return 0;
 }

@@ -1,10 +1,10 @@
 #include "game/ov002_duel.h"
 
-extern int func_ov002_0229c7f8(int arg);
-extern void func_ov002_0229ade0(int a, int b, int c, int d);
+extern int Ov002_IsScreenCommandBusy(int arg);
+extern int func_ov002_0229ade0(int a, int b, int c, int d);
 
 int func_ov002_021b1254(void) {
-    if (func_ov002_0229c7f8(3) != 0) {
+    if (Ov002_IsScreenCommandBusy(3) != 0) {
         return 1;
     }
     if (data_ov002_022cf16c.selectionKind == 0) {

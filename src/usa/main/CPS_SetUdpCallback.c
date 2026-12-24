@@ -15,9 +15,9 @@ typedef struct {
     child_a4_t *ptr_4;
 } data_021a63d0_t;
 
-extern data_021a63d0_t data_021a62f0;
+extern data_021a63d0_t gOsThreadInfo;
 
 void CPS_SetUdpCallback(int arg) {
-    child_a4_inner_t *q = data_021a62f0.ptr_4->f_a4;
+    child_a4_inner_t *q = gOsThreadInfo.ptr_4->f_a4;
     if (q != 0) q->f_38 = arg;
 }

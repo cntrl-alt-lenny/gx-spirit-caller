@@ -9,7 +9,7 @@
 /* One frame of the roll: moves the names, draws the next one in time, and changes the picture.
  * The script does the fading; this only sends it flags. */
 int Ov021_ScrollStaffRoll(StaffRoll *roll) {
-    int flags = func_020221f8(SHARED_ROLL_FLAGS);
+    int flags = Script_GetSharedValue(SHARED_ROLL_FLAGS);
 
     roll->frames++;
     if (flags & ROLL_NO_MORE_LINES) {
@@ -46,7 +46,7 @@ int Ov021_ScrollStaffRoll(StaffRoll *roll) {
         flags &= ~(ROLL_SHOW_PICTURE | ROLL_HIDE_PICTURE);
         if (picture >= 0 && picture < ROLL_PICTURES) {
             if (pictureTime == 0) {
-                func_020221e0(SHARED_ROLL_PICTURE, gOv021_RollPictures[picture]);
+                Script_SetSharedValue(SHARED_ROLL_PICTURE, gOv021_RollPictures[picture]);
                 flags |= ROLL_SHOW_PICTURE;
             } else if (pictureTime == 465) {
                 flags |= ROLL_HIDE_PICTURE;
@@ -54,14 +54,14 @@ int Ov021_ScrollStaffRoll(StaffRoll *roll) {
         }
     }
     {
-        u16 pressed = data_02104acc.pressed;
+        u16 pressed = gKeys.pressed;
 
         if (roll->framesAfterLines >= WAIT_AFTER_LINES) {
-            if ((pressed & (KEY_A | KEY_START)) || func_02006160()) {
+            if ((pressed & (KEY_A | KEY_START)) || Touch_IsReleased()) {
                 flags |= ROLL_END;
             }
         }
     }
-    func_020221e0(SHARED_ROLL_FLAGS, flags);
+    Script_SetSharedValue(SHARED_ROLL_FLAGS, flags);
     return 1;
 }

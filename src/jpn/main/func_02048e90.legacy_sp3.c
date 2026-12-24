@@ -1,32 +1,32 @@
 /* func_02048e90: "has enough time elapsed since the stored tick" gate,
- * sibling of func_020552bc.legacy_sp3.c / func_02054b28.c (same
+ * sibling of Gs_GetMilliseconds.legacy_sp3.c / func_02054b28.c (same
  * OS_GetTick + _ll_udiv(<<6, 0x82ea, 0) idiom, but this one also
  * diffs against a stored 64-bit field first and, on expiry, calls
  * func_02055f78 and restores the field).
  *
- *     r4 = data_0219dba0                    ; s
+ *     r4 = gDwcFriends                    ; s
  *     D  = OS_GetTick()                    ; now
  *     field = *(s+0xc)  (64-bit)
  *     diff = (now - field) << 6
  *     result = _ll_udiv(diff, 0x82ea, 0)   ; returns 64-bit here (r1 tested)
  *     if ((unsigned long long)result >= 300) {
  *         s->+0x8 += 1
- *         data_0219dba0->+0x4 -> func_02055f78()
+ *         gDwcFriends->+0x4 -> func_02055f78()
  *         now = OS_GetTick()
- *         data_0219dba0->+0xc (64-bit) = now
+ *         gDwcFriends->+0xc (64-bit) = now
  *     }
  *     return result_of_func_02055f78_or_0
  */
 
 #include <nitro/os_time.h>
 
-extern void *data_0219dba0;
+extern void *gDwcFriends;
 extern long long _ll_udiv(int lo, int hi, unsigned int c, int d);
 extern int func_02055f78(void **a0);
 
 int func_02048e90(void) {
     int r5 = 0;
-    void *s = data_0219dba0;
+    void *s = gDwcFriends;
     long long now;
     long long field;
     long long diff;
@@ -40,9 +40,9 @@ int func_02048e90(void) {
 
     if ((unsigned long long)result >= 300) {
         *(int *)((char *)s + 0x8) += 1;
-        r5 = func_02055f78(*(void ***)((char *)data_0219dba0 + 4));
+        r5 = func_02055f78(*(void ***)((char *)gDwcFriends + 4));
         now = OS_GetTick();
-        *(long long *)((char *)data_0219dba0 + 0xc) = now;
+        *(long long *)((char *)gDwcFriends + 0xc) = now;
     }
     return r5;
 }

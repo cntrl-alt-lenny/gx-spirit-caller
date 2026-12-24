@@ -15,8 +15,8 @@ struct F02291810_Self {
     struct F02291810_F2 f2;
 };
 
-extern int func_ov002_021bc14c(unsigned int v, unsigned int k);
+extern int Ov002_CountMonstersByPosition(unsigned int v, unsigned int k);
 
 int func_ov002_02291700(struct F02291810_Self *self) {
-    return func_ov002_021bc14c(1 - self->f2.bit0, 1) != 0;
+    return Ov002_CountMonstersByPosition(1 - self->f2.bit0, 1) != 0;
 }

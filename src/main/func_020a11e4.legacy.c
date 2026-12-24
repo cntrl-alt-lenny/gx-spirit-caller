@@ -13,8 +13,8 @@ typedef struct {
  unsigned char pad1772[0x5ce]; unsigned char *desc;
  unsigned int pad1d44; unsigned short f48,f4a,f4c,f4e,f50; unsigned char active;
 } State;
-extern State *data_021a98fc;
-#define ROW(s) ((State *)((unsigned char *)data_021a98fc+(s)*0x5d4))
+extern State *gMbWork;
+#define ROW(s) ((State *)((unsigned char *)gMbWork+(s)*0x5d4))
 extern unsigned int data_021a9840;
 #define U16(p,o) (*(unsigned short *)((p)+(o)))
 #define U32(p,o) (*(unsigned int *)((p)+(o)))
@@ -32,7 +32,7 @@ void func_020a11e4(unsigned char *a, unsigned int n) {
  p=(unsigned char *)func_020a5b44((SrcObj020a5b44 *)(a+10),(DstObj020a5b44 *)dst,n);
  mode=dst[0];
  idx=n-1;
- state=data_021a98fc->states[idx];
+ state=gMbWork->states[idx];
  switch(mode) {
  case 11: break;
  case 7:
@@ -41,41 +41,41 @@ void func_020a11e4(unsigned char *a, unsigned int n) {
    int j;
    func_02094688(p,&packet,29);
    j=n-1;
-   data_021a98fc->ids[j]=packet.id;
-   data_021a98fc->values[j]=packet.value;
-   func_02094688(packet.bytes,&data_021a98fc->entries[j],22);
-   data_021a98fc->entries[j].high=(unsigned char)n;
+   gMbWork->ids[j]=packet.id;
+   gMbWork->values[j]=packet.value;
+   func_02094688(packet.bytes,&gMbWork->entries[j],22);
+   gMbWork->entries[j].high=(unsigned char)n;
    func_020a1bf8(n,10,(int)packet.bytes);
   }
   if(state==10) {
    unsigned char count=0;
    slot=p[28];
-   if(slot>=16 || ROW(slot)->active==0 || data_021a98fc->ids[idx]!=U32(ROW(slot)->desc,20)) {
-    data_021a98fc->status[idx]=4;
+   if(slot>=16 || ROW(slot)->active==0 || gMbWork->ids[idx]!=U32(ROW(slot)->desc,20)) {
+    gMbWork->status[idx]=4;
    } else {
     unsigned short bits=ROW(slot)->f4e;
     unsigned char i;
     for(i=0;i<16;i++) if((1<<i)&bits) count++;
     if(count>=ROW(slot)->desc[24]) {
-     data_021a98fc->status[idx]=0;
+     gMbWork->status[idx]=0;
      func_020a1bf8(n,11,0);
      return;
     }
    }
-   switch(data_021a98fc->status[idx]) {
+   switch(gMbWork->status[idx]) {
    case 3:
-    if(data_021a98fc->mask&(1<<n)) return;
-    data_021a98fc->count++;
+    if(gMbWork->mask&(1<<n)) return;
+    gMbWork->count++;
     idx=n-1;
-    data_021a98fc->mask|=1<<n;
-    data_021a98fc->slots[idx]=slot;
+    gMbWork->mask|=1<<n;
+    gMbWork->slots[idx]=slot;
     ROW(slot)->f4e|=1<<n;
     ROW(slot)->f50|=1<<n;
-    data_021a98fc->status[idx]=0;
+    gMbWork->status[idx]=0;
     func_020a1bf8(n,5,0);
     return;
    case 4:
-    data_021a98fc->status[idx]=0;
+    gMbWork->status[idx]=0;
     func_020a1bf8(n,4,0);
     return;
    }
@@ -84,18 +84,18 @@ void func_020a11e4(unsigned char *a, unsigned int n) {
  case 8:
   if(state==5) { func_020a1bf8(n,14,0); return; }
   if(state==14) {
-   if(data_021a98fc->status[idx]!=2) return;
-   slot=data_021a98fc->slots[idx];
+   if(gMbWork->status[idx]!=2) return;
+   slot=gMbWork->slots[idx];
    ROW(slot)->f4c|=1<<n;
    ROW(slot)->f48=0;
-   data_021a98fc->status[idx]=0;
+   gMbWork->status[idx]=0;
    func_020a1bf8(n,6,0);
   }
   return;
  case 9: {
   unsigned char slot9;
   if(state!=6) return;
-  slot9=data_021a98fc->slots[idx];
+  slot9=gMbWork->slots[idx];
   if(slot9==255) return;
   ROW(slot9)->f4a=func_020a09b8(ROW(slot9)->f4a,U16(dst,2));
   data_021a9840|=1<<slot9;
@@ -103,15 +103,15 @@ void func_020a11e4(unsigned char *a, unsigned int n) {
  }
  case 10:
   if(state==6) {
-   slot=data_021a98fc->slots[idx];
+   slot=gMbWork->slots[idx];
    if(slot==255) return;
    ROW(slot)->f4c&=~(1<<n);
    func_020a1bf8(n,7,0);
    return;
   }
   if(state==7) {
-   if(data_021a98fc->status[idx]!=5) return;
-   data_021a98fc->status[idx]=0;
+   if(gMbWork->status[idx]!=5) return;
+   gMbWork->status[idx]=0;
    func_020a1bf8(n,8,0);
   }
  }

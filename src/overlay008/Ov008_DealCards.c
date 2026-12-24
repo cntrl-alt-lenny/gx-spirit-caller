@@ -16,7 +16,7 @@ void Ov008_DealCards(u16 *cards, int number) {
     PackShop *shop;
 
     if (gOv008_OpeningPage.openAllTouched == 0) {
-        func_02022234(SHARED_RARITY, rarity);
+        Script_SetSharedValue(SHARED_RARITY, rarity);
     }
     missingCount = Ov008_ListPackCards(row, missing, CARDS_COMMON | CARDS_MISSING);
     allCount = Ov008_ListPackCards(row, all, CARDS_COMMON);
@@ -40,7 +40,7 @@ void Ov008_DealCards(u16 *cards, int number) {
                 cards[i] = missing[Ov008_Rand() % missingCount];
             } else {
                 cards[i] = all[Ov008_Rand() % allCount];
-                if (func_0202bb20(cards[i])) {
+                if (Card_WasObtained(cards[i])) {
                     shop->packs[0].luck &= ~(3 << TWO_BITS(rarity));
                     luck++;
                     shop->packs[0].luck |= (luck & 3) << TWO_BITS(rarity);
@@ -82,7 +82,7 @@ void Ov008_DealCards(u16 *cards, int number) {
                     again = 0;
                 }
             } while (again);
-            if (func_0202bb20(cards[i])) {
+            if (Card_WasObtained(cards[i])) {
                 known++;
             }
             break;

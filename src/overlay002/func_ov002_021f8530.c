@@ -16,11 +16,11 @@ struct F021f8530_Self {
     struct F021f8530_F2 f2;
 };
 
-extern int func_ov002_021f4a4c(struct F021f8530_Self *self);
-extern int func_ov002_0226ae30(unsigned int bit, unsigned int one, unsigned int z, unsigned int one2);
+extern int func_ov002_021f4a4c(struct F021f8530_Self *self, int);
+extern void func_ov002_0226ae30(unsigned int bit, unsigned int one, unsigned int z, unsigned int one2);
 
-int func_ov002_021f8530(struct F021f8530_Self *self) {
-    func_ov002_021f4a4c(self);
+int func_ov002_021f8530(struct F021f8530_Self *self, int arg1) {
+    func_ov002_021f4a4c(self, arg1);
     func_ov002_0226ae30(self->f2.bit0, 1, 0, 1);
     return 1;
 }

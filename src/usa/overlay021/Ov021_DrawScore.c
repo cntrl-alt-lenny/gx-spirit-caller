@@ -10,14 +10,14 @@ int Ov021_DrawScore(PairGame *game) {
     char string[0x20];
 
     MIi_CpuClearFast(0, tiles + 0x45 * TILE_SIZE, 0xc00);
-    word = func_0202c06c(TEXT_SCORE);
+    word = GameText_Get(TEXT_SCORE);
     sprintf(string, gOv021_ScoreFormat, word, game->score);
-    x = 220 - func_02005488(word, 12);
+    x = 220 - Text_GetWidth(word, 12);
     if (x < 0) {
         x = 0;
     }
-    func_02001cec(&game->text, 32, 3);
-    func_02001d48(data_02104e6c.language);
-    func_02004f3c(&game->text, string, tiles + 0x45 * TILE_SIZE, x, 6, 12);
+    Text_InitArea(&game->text, 32, 3);
+    Text_SetLanguage(gSave.language);
+    Text_Draw(&game->text, string, tiles + 0x45 * TILE_SIZE, x, 6, 12);
     return 1;
 }

@@ -16,8 +16,8 @@ typedef struct {
 
 struct Self02053e58;
 
-extern int func_02054140(void *p);
-extern void *func_020540d0(char *s, int index);
+extern int DArray_GetCount(void *p);
+extern void *DArray_GetItem(char *s, int index);
 extern int func_02057980(void *pp, int a1, Item *item, int *err, int a4, void *a5);
 extern void func_02053e58(struct Self02053e58 *self, int idx);
 extern char data_02100cb8[];
@@ -30,8 +30,8 @@ int func_0205ce40(void *pp, Req *req) {
     if (req->x30 != 0) {
         return 0;
     }
-    while (func_02054140(req->queue) != 0) {
-        item = (Item *)func_020540d0(req->queue, 0);
+    while (DArray_GetCount(req->queue) != 0) {
+        item = (Item *)DArray_GetItem(req->queue, 0);
         r = func_02057980(pp, req->x8, item, &err, 0, data_02100cb8);
         if (err != 0 || r != 0) {
             req->status = 0x6a;

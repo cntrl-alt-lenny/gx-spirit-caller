@@ -9,16 +9,16 @@ int Ov014_FinishCharaMake(void) {
         Ov014_FinishMenu(&gOv014_Menu);
         Ov014_FreePlayerSprites(&gOv014_Player);
     }
-    func_02005c44(ENGINE_SUB);
-    func_02005c44(ENGINE_MAIN);
-    func_02001b84();
+    SpriteList_Free(ENGINE_SUB);
+    SpriteList_Free(ENGINE_MAIN);
+    Text_FreeFonts();
     if (gOv014_Menu.toKeyboard != 0) {
-        func_ov005_021acf28(gOv014_FontMemory, FONT_MEMORY_SIZE);
+        Ov005_SetKeyboardFontMemory(gOv014_FontMemory, FONT_MEMORY_SIZE);
         gOv014_Scene.step = STEP_KEYBOARD - 1;  /* Ov014_RunCharaMakeScene adds 1 */
     } else {
-        func_0202c158();
-        func_0202aeec();
-        func_020068fc();
+        GameText_Free();
+        CardData_Free();
+        Memory_FreeGroups();
     }
     return 1;
 }

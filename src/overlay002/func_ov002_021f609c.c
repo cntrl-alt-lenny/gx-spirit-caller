@@ -15,7 +15,7 @@
  *     lsr   r0, r3, #31
  *     lsr   r3, r2, #23
  *     mov   r2, #1                         ; constant arg
- *     bl    func_ov002_021e276c           ; helper(bit0, halfword_0, 1, field9)
+ *     bl    Ov002_AddPlayerEffect           ; helper(bit0, halfword_0, 1, field9)
  *   .L_end:
  *     mov   r0, #1                         ; return 1
  *     pop   {r3, pc}
@@ -56,7 +56,7 @@ struct Func021f609cSelf {
     struct Func021f609cF4 f4;     /* offset 4 (halfword) */
 };
 
-extern int func_ov002_021e276c(
+extern void Ov002_AddPlayerEffect(
     unsigned int bit0,
     unsigned int f0,
     unsigned int constant1,
@@ -64,7 +64,7 @@ extern int func_ov002_021e276c(
 
 int func_ov002_021f609c(struct Func021f609cSelf *self) {
     if (self->f2.tag6 != 0x23) {
-        func_ov002_021e276c(self->f2.bit0, self->f0, 1, self->f4.field9);
+        Ov002_AddPlayerEffect(self->f2.bit0, self->f0, 1, self->f4.field9);
     }
     return 1;
 }

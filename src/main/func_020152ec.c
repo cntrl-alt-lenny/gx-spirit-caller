@@ -1,14 +1,14 @@
 extern char *GetSystemWork(void);
-extern unsigned short func_02019034(void);
-extern int func_020190c0(void);
+extern unsigned short SysWork_GetDay(void);
+extern int SysWork_GetWeekday(void);
 /* The original caller consumes the result preserved by this forwarder. */
-extern int func_020190ec(void);
-extern unsigned int func_020195ec(void);
-extern void func_02019640(unsigned int value);
-extern int func_02019664(void);
-extern int func_0201969c(void);
-extern void func_0201abd4(int n);
-extern void func_0201b7b4(void);
+extern int SysWork_IsWeekday(void);
+extern unsigned int SysWork_GetDuelResult(void);
+extern void SysWork_SetPlace(unsigned int value);
+extern int SysWork_GetPlace(void);
+extern int SysWork_GetDuelist(void);
+extern void SysWork_RemoveMapMark(int n);
+extern void SysWork_MarkStoryDay(void);
 struct Bits { unsigned int b0:1; unsigned int b1:1; };
 void func_020152ec(int *o) {
     char *sw = GetSystemWork();
@@ -21,8 +21,8 @@ void func_020152ec(int *o) {
         case 1:
             *(int *)(sw + 0x924) = 4;
         case 4:
-            if (func_02019664() != 0x65) return;
-            if (func_0201969c() != 1) return;
+            if (SysWork_GetPlace() != 0x65) return;
+            if (SysWork_GetDuelist() != 1) return;
             o[2] = 0x00100100;
             x = *(int *)(sw + 0x8e0);
             x = (x & ~1) | 1;
@@ -30,12 +30,12 @@ void func_020152ec(int *o) {
             break;
         case 3:
             if (((struct Bits *)(sw + 0x8e0))->b0 != 0) return;
-            if (func_020195ec() == 0) {
+            if (SysWork_GetDuelResult() == 0) {
                 o[2] = 0x00100104;
                 if (((struct Bits *)(sw + 0x8e0))->b1 == 0)
                     *(int *)(sw + 0x924) -= 1;
-                func_0201b7b4();
-                func_0201abd4(1);
+                SysWork_MarkStoryDay();
+                SysWork_RemoveMapMark(1);
             } else {
                 o[2] = 0x00100102;
             }
@@ -47,19 +47,19 @@ void func_020152ec(int *o) {
                 *(int *)(sw + 0x924) = 5;
             }
             if (((struct Bits *)(sw + 0x8e0))->b1 != 0) return;
-            func_02019640(0);
+            SysWork_SetPlace(0);
             break;
         }
         break;
     case 2:
-        if (func_0201969c() != 4) return;
-        if (func_02019664() != 0x6a) return;
-        if ((unsigned int)func_02019034() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
-        if (func_020190c0() == 4) return;
-        if (func_020190c0() == 5) return;
-        if (func_020190ec() == 0) return;
+        if (SysWork_GetDuelist() != 4) return;
+        if (SysWork_GetPlace() != 0x6a) return;
+        if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
+        if (SysWork_GetWeekday() == 4) return;
+        if (SysWork_GetWeekday() == 5) return;
+        if (SysWork_IsWeekday() == 0) return;
         o[2] = 0x00100200;
-        func_0201b7b4();
+        SysWork_MarkStoryDay();
         break;
     }
 }

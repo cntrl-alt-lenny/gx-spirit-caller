@@ -45,27 +45,27 @@ src/overlay005/ov005_stubs_aaf00.c:
 
 
 
-src/overlay005/func_ov005_021aaf08.c:
+src/overlay005/Ov005_ClearTree.c:
     complete
     .text start:0x021aaf08 end:0x021aaf40
 
-src/overlay005/func_ov005_021aaf40.c:
+src/overlay005/Ov005_FreeTree.c:
     complete
     .text start:0x021aaf40 end:0x021aaf6c
 
-src/overlay005/func_ov005_021aaf6c.c:
+src/overlay005/Ov005_LoadTree.c:
     complete
     .text start:0x021aaf6c end:0x021aafac
 
-src/overlay005/func_ov005_021aafac.c:
+src/overlay005/Ov005_SetTreeFile.c:
     complete
     .text start:0x021aafac end:0x021ab00c
 
-src/overlay005/func_ov005_021ab00c.c:
+src/overlay005/Ov005_MakeFlatTree.c:
     complete
     .text start:0x021ab00c end:0x021ab0fc
 
-src/overlay005/ov005_021ab0fc.c:
+src/overlay005/Ov005_GetTreeItemCount.c:
     complete
     .text start:0x021ab0fc end:0x021ab108
 
@@ -79,11 +79,11 @@ src/overlay005/ov005_021ab0fc.c:
 
 
 
-src/overlay005/func_ov005_021ab108.c:
+src/overlay005/Ov005_CountShownItems.c:
     complete
     .text start:0x021ab108 end:0x021ab260
 
-src/overlay005/ov005_021ab260.c:
+src/overlay005/Ov005_GetChildCount.c:
     complete
     .text start:0x021ab260 end:0x021ab274
 
@@ -97,15 +97,15 @@ src/overlay005/ov005_021ab260.c:
 
 
 
-src/overlay005/func_ov005_021ab274.c:
+src/overlay005/Ov005_GetFirstChild.c:
     complete
     .text start:0x021ab274 end:0x021ab2e0
 
-src/overlay005/func_ov005_021ab2e0.c:
+src/overlay005/Ov005_GetNextChild.c:
     complete
     .text start:0x021ab2e0 end:0x021ab318
 
-src/overlay005/ov005_021ab318.c:
+src/overlay005/Ov005_GetItemParent.c:
     complete
     .text start:0x021ab318 end:0x021ab32c
 
@@ -119,19 +119,19 @@ src/overlay005/ov005_021ab318.c:
 
 
 
-src/overlay005/func_ov005_021ab32c.c:
+src/overlay005/Ov005_SetItemState.c:
     complete
     .text start:0x021ab32c end:0x021ab354
 
-src/overlay005/func_ov005_021ab354.c:
+src/overlay005/Ov005_ClearItemState.c:
     complete
     .text start:0x021ab354 end:0x021ab384
 
-src/overlay005/func_ov005_021ab384.c:
+src/overlay005/Ov005_GetItemState.c:
     complete
     .text start:0x021ab384 end:0x021ab3a0
 
-src/overlay005/ov005_021ab3a0.c:
+src/overlay005/Ov005_GetItemValue.c:
     complete
     .text start:0x021ab3a0 end:0x021ab3b4
 
@@ -145,7 +145,7 @@ src/overlay005/ov005_021ab3a0.c:
 
 
 
-src/overlay005/ov005_021ab3b4.c:
+src/overlay005/Ov005_GetItemGroup.c:
     complete
     .text start:0x021ab3b4 end:0x021ab3c8
 
@@ -159,7 +159,7 @@ src/overlay005/ov005_021ab3b4.c:
 
 
 
-src/overlay005/func_ov005_021ab3c8.c:
+src/overlay005/Ov005_SetItemValue.c:
     complete
     .text start:0x021ab3c8 end:0x021ab3e0
 
@@ -177,27 +177,27 @@ src/overlay005/ov005_stubs_ab3e0.c:
 
 
 
-src/overlay005/func_ov005_021ab3e8.c:
+src/overlay005/Ov005_InitTreeList.c:
     complete
     .text start:0x021ab3e8 end:0x021ab6ac
 
-src/overlay005/func_ov005_021ab6ac.c:
+src/overlay005/Ov005_ReadTreeRows.c:
     complete
     .text start:0x021ab6ac end:0x021ab858
 
-src/overlay005/func_ov005_021ab858.c:
+src/overlay005/Ov005_UpdateTreeList.c:
     complete
     .text start:0x021ab858 end:0x021abb00
 
-src/overlay005/func_ov005_021abb00.c:
+src/overlay005/Ov005_SendTreeListScroll.c:
     complete
     .text start:0x021abb00 end:0x021abbfc
 
-src/overlay005/func_ov005_021abbfc.c:
+src/overlay005/Ov005_FreeTreeList.c:
     complete
     .text start:0x021abbfc end:0x021abc68
 
-src/overlay005/ov005_021abc68.c:
+src/overlay005/Ov005_SetTreeListPosition.c:
     complete
     .text start:0x021abc68 end:0x021abc74
 
@@ -211,39 +211,39 @@ src/overlay005/ov005_021abc68.c:
 
 
 
-src/overlay005/func_ov005_021abc74.c:
+src/overlay005/Ov005_GetTreeListPosition.c:
     complete
     .text start:0x021abc74 end:0x021abc88
 
-src/overlay005/func_ov005_021abc88.c:
+src/overlay005/Ov005_ClearTreeListPage.c:
     complete
     .text start:0x021abc88 end:0x021abcc4
 
-src/overlay005/func_ov005_021abcc4.c:
+src/overlay005/Ov005_ClearLines.c:
     complete
     .text start:0x021abcc4 end:0x021abdb8
 
-src/overlay005/func_ov005_021abdb8.c:
+src/overlay005/Ov005_ClearLinesWrapped.c:
     complete
     .text start:0x021abdb8 end:0x021abe04
 
-src/overlay005/func_ov005_021abe04.c:
+src/overlay005/Ov005_ForgetDrawnRows.c:
     complete
     .text start:0x021abe04 end:0x021abe5c
 
-src/overlay005/func_ov005_021abe5c.cpp:
+src/overlay005/Ov005_DrawTreeList.cpp:
     complete
     .text start:0x021abe5c end:0x021ac91c
 
-src/overlay005/func_ov005_021ac91c.c:
+src/overlay005/Ov005_WriteTreeListMap.c:
     complete
     .text start:0x021ac91c end:0x021ac984
 
-src/overlay005/func_ov005_021ac984.c:
+src/overlay005/Ov005_GetVisibleRowCount.c:
     complete
     .text start:0x021ac984 end:0x021ac9c8
 
-src/overlay005/ov005_021ac9c8.c:
+src/overlay005/Ov005_GetRowHeight.c:
     complete
     .text start:0x021ac9c8 end:0x021ac9d0
 
@@ -257,7 +257,7 @@ src/overlay005/ov005_021ac9c8.c:
 
 
 
-src/overlay005/ov005_021ac9d0.c:
+src/overlay005/Ov005_GetItemInRow.c:
     complete
     .text start:0x021ac9d0 end:0x021ac9dc
 
@@ -271,20 +271,20 @@ src/overlay005/ov005_021ac9d0.c:
 
 
 
-src/overlay005/func_ov005_021ac9dc.c:
+src/overlay005/Ov005_FindItemRow.c:
     complete
     .text start:0x021ac9dc end:0x021aca30
 
-src/overlay005/func_ov005_021aca30.c:
+src/overlay005/Ov005_ScrollTreeListUp.c:
     complete
     .text start:0x021aca30 end:0x021aca64
 
-src/overlay005/func_ov005_021aca64.c:
+src/overlay005/Ov005_ScrollTreeListDown.c:
     complete
     .text start:0x021aca64 end:0x021acacc
 
 
-src/overlay005/ov005_021acacc.c:
+src/overlay005/Ov005_SetTouchCallback.c:
     complete
     .text start:0x021acacc end:0x021acadc
 
@@ -298,35 +298,35 @@ src/overlay005/ov005_021acacc.c:
 
 
 
-src/overlay005/func_ov005_021acadc.c:
+src/overlay005/Ov005_SetTreeListIcons.c:
     complete
     .text start:0x021acadc end:0x021acb50
 
-src/overlay005/func_ov005_021acb50.c:
+src/overlay005/Ov005_InitKeyboard.c:
     complete
     .text start:0x021acb50 end:0x021acf34
 
-src/overlay005/func_ov005_021acf34.c:
+src/overlay005/Ov005_UpdateKeyboard.c:
     complete
     .text start:0x021acf34 end:0x021acf78
 
-src/overlay005/func_ov005_021acf78.c:
+src/overlay005/Ov005_FinishKeyboard.c:
     complete
     .text start:0x021acf78 end:0x021acfb0
 
-src/overlay005/func_ov005_021acfb0.c:
+src/overlay005/Ov005_RunKeyboardScene.c:
     complete
     .text start:0x021acfb0 end:0x021ad018
 
-src/overlay005/ov005_021ad018.c:
+src/overlay005/Ov005_SetKeyboardText.c:
     complete
     .text start:0x021ad018 end:0x021ad030
 
-src/overlay005/ov005_021ad030.c:
+src/overlay005/Ov005_SetKeyboardFontMemory.c:
     complete
     .text start:0x021ad030 end:0x021ad048
 
-src/overlay005/ov005_021ad048.c:
+src/overlay005/Ov005_IsTextEntered.c:
     complete
     .text start:0x021ad048 end:0x021ad058
 
@@ -354,83 +354,83 @@ src/overlay005/ov005_stubs_ad058.c:
 
 
 
-src/overlay005/func_ov005_021ad060.c:
+src/overlay005/Ov005_OpenKeyboard.c:
     complete
     .text start:0x021ad060 end:0x021ad20c
 
-src/overlay005/func_ov005_021ad20c.c:
+src/overlay005/Ov005_CloseKeyboard.c:
     complete
     .text start:0x021ad20c end:0x021ad284
 
-src/overlay005/func_ov005_021ad284.c:
+src/overlay005/Ov005_RunKeyboard.c:
     complete
     .text start:0x021ad284 end:0x021ad35c
 
-src/overlay005/func_ov005_021ad35c.c:
+src/overlay005/Ov005_AddKeyboardSprites.c:
     complete
     .text start:0x021ad35c end:0x021adf3c
 
-src/overlay005/func_ov005_021adf3c.c:
+src/overlay005/Ov005_LoadKeyboardGraphics.c:
     complete
     .text start:0x021adf3c end:0x021ae5a4
 
-src/overlay005/func_ov005_021ae5a4.c:
+src/overlay005/Ov005_ReadKeyboardInput.c:
     complete
     .text start:0x021ae5a4 end:0x021aee84
 
-src/overlay005/func_ov005_021aee84.c:
+src/overlay005/Ov005_IsTouchInRect.c:
     complete
     .text start:0x021aee84 end:0x021aeefc
 
-src/overlay005/func_ov005_021aeefc.c:
+src/overlay005/Ov005_IsReleaseInRect.c:
     complete
     .text start:0x021aeefc end:0x021aef74
 
-src/overlay005/func_ov005_021aef74.c:
+src/overlay005/Ov005_DrawKeyboardText.c:
     complete
     .text start:0x021aef74 end:0x021af090
 
-src/overlay005/func_ov005_021af090.c:
+src/overlay005/Ov005_EraseLetter.c:
     complete
     .text start:0x021af090 end:0x021af2dc
 
-src/overlay005/func_ov005_021af2dc.c:
+src/overlay005/Ov005_TrimText.c:
     complete
     .text start:0x021af2dc end:0x021af704
 
-src/overlay005/func_ov005_021af704.c:
+src/overlay005/Ov005_GetWidthBefore.c:
     complete
     .text start:0x021af704 end:0x021af750
 
-src/overlay005/func_ov005_021af750.c:
+src/overlay005/Ov005_MakeKanjiPage.c:
     complete
     .text start:0x021af750 end:0x021af874
 
-src/overlay005/func_ov005_021af874.c:
+src/overlay005/Ov005_GetPageLetters.c:
     complete
     .text start:0x021af874 end:0x021af8ec
 
-src/overlay005/func_ov005_021af8ec.c:
+src/overlay005/Ov005_DrawKeys.c:
     complete
     .text start:0x021af8ec end:0x021afac8
 
-src/overlay005/func_ov005_021afac8.c:
+src/overlay005/Ov005_SetUpKeyScrollBar.c:
     complete
     .text start:0x021afac8 end:0x021afba0
 
-src/overlay005/func_ov005_021afba0.c:
+src/overlay005/Ov005_IsTextAllowed.c:
     complete
     .text start:0x021afba0 end:0x021b018c
 
-src/overlay005/func_ov005_021b018c.c:
+src/overlay005/Ov005_PressButton.c:
     complete
     .text start:0x021b018c end:0x021b0658
 
-src/overlay005/func_ov005_021b0658.c:
+src/overlay005/Ov005_PressKey.c:
     complete
     .text start:0x021b0658 end:0x021b0a10
 
-src/overlay005/func_ov005_021b0a10.c:
+src/overlay005/Ov005_PulseColours.c:
     complete
     .text start:0x021b0a10 end:0x021b0b28
 
@@ -448,34 +448,34 @@ src/overlay005/ov005_stubs_b0b28.c:
 
 
 
-src/overlay005/func_ov005_021b0b30.c:
+src/overlay005/Ov005_OpenDialog.c:
     complete
     .text start:0x021b0b30 end:0x021b1000
 
-src/overlay005/func_ov005_021b1000.c:
+src/overlay005/Ov005_CloseDialog.c:
     complete
     .text start:0x021b1000 end:0x021b103c
-src/overlay005/func_ov005_021b103c.c:
+src/overlay005/Ov005_UpdateDialog.c:
     complete
     .text start:0x021b103c end:0x021b1388
 
-src/overlay005/func_ov005_021b1388.c:
+src/overlay005/Ov005_AddDialogSprites.c:
     complete
     .text start:0x021b1388 end:0x021b1568
 
-src/overlay005/data_ov005_021b1568.c:
+src/overlay005/gOv005_KeyboardColours.c:
     complete
     .rodata start:0x021b1568 end:0x021b157c
 
-src/overlay005/data_ov005_021b158c.c:
+src/overlay005/gOv005_KeyScrollBarAreas.c:
     complete
     .rodata start:0x021b158c end:0x021b15b4
 
-src/overlay005/data_ov005_021b15b4.c:
+src/overlay005/gOv005_KanjiRanges.c:
     complete
     .rodata start:0x021b15b4 end:0x021b1618
 
-src/overlay005/data_ov005_021b1618.c:
+src/overlay005/gOv005_JapaneseLetters.c:
     complete
     .rodata start:0x021b1618 end:0x021b16e4
 
@@ -546,47 +546,47 @@ src/overlay005/sinit_ov005_021b1794.c:
 
 
 
-src/overlay005/data/data_ov005_021b17e0.c:
+src/overlay005/data/gOv005_JapaneseEllipsis.c:
     complete
     .data start:0x021b17e0 end:0x021b17e4
 
-src/overlay005/data/data_ov005_021b17e8.c:
+src/overlay005/data/gOv005_KeyboardSteps.c:
     complete
     .data start:0x021b17e8 end:0x021b17f8
 
-src/overlay005/data_ov005_021b1a44.c:
+src/overlay005/gOv005_KeyboardButtons.c:
     complete
     .data start:0x021b1a44 end:0x021b1aa8
 
-src/overlay005/data_ov005_021b1aa8.c:
+src/overlay005/gOv005_KanjiPageEdge.c:
     complete
     .data start:0x021b1aa8 end:0x021b1abc
 
-src/overlay005/data_ov005_021b1abc.c:
+src/overlay005/gOv005_KanaOfKeys.c:
     complete
     .data start:0x021b1abc end:0x021b1b84
 
-src/overlay005/data/data_ov005_021b1be0.c:
+src/overlay005/data/gOv005_TextBack.c:
     complete
     .data start:0x021b1be0 end:0x021b1be8
 
-src/overlay005/data/data_ov005_021b1c8c.c:
+src/overlay005/data/gOv005_LetterSpace.c:
     complete
     .data start:0x021b1c8c end:0x021b1c90
 
-src/overlay005/data/data_ov005_021b1c90.c:
+src/overlay005/data/gOv005_LetterDollar.c:
     complete
     .data start:0x021b1c90 end:0x021b1c94
 
-src/overlay005/data/data_ov005_021b1c94.c:
+src/overlay005/data/gOv005_LetterAt.c:
     complete
     .data start:0x021b1c94 end:0x021b1c98
 
-src/overlay005/data/data_ov005_021b1c98.c:
+src/overlay005/data/gOv005_LetterZero.c:
     complete
     .data start:0x021b1c98 end:0x021b1c9c
 
-src/overlay005/data/data_ov005_021b1c9c.c:
+src/overlay005/data/gOv005_LetterZ.c:
     complete
     .data start:0x021b1c9c end:0x021b1ca0
 
@@ -602,11 +602,11 @@ src/overlay005/bss/data_ov005_bss_3.s:
     complete
     .bss start:0x021b1da8 end:0x021b1ddc
 
-src/overlay005/data_ov005_021b1ddc.c:
+src/overlay005/gOv005_TreeList.c:
     complete
     .bss start:0x021b1ddc end:0x021b1e4c
 
-src/overlay005/data_ov005_021b1e4c.c:
+src/overlay005/gOv005_KeyboardState.c:
     complete
     .bss start:0x021b1e4c end:0x021b1e60
 

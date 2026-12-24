@@ -8,12 +8,12 @@ extern struct Global data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021ae638(int p, unsigned int b, unsigned int c);
-extern void func_ov002_021af9d0(int a, int b, int c, int d);
-extern int *func_ov002_021afb74(void);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021ca2b8(int a);
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern int *Ov002_GetChosenListCard(void);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_0220e518(void *self);
-extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
+extern int Ov002_ListCards(int ctx, int card_id, int arg2);
 extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, unsigned int e);
 int func_ov002_02236d58(struct Arg *p) {
     struct Record *r;
@@ -21,24 +21,24 @@ int func_ov002_02236d58(struct Arg *p) {
     case 0x80:
         return func_ov002_0220e518(p) != 0 ? 0x7f : 0;
     case 0x7f:
-        if (func_ov002_021bc618(1 - p->side) == 0) return 0;
-        if (func_ov002_021ca2b8(p->side) == 0) return 0;
-        if (func_ov002_0225368c(p->side, p->id, 0) == 0) return 0;
+        if (Ov002_CountFreeMonsterZones(1 - p->side) == 0) return 0;
+        if (Ov002_CanSpecialSummon(p->side) == 0) return 0;
+        if (Ov002_ListCards(p->side, p->id, 0) == 0) return 0;
         func_ov002_021ae400(p->side, 0xf0);
         return 0x7e;
     case 0x7e:
-        func_ov002_021af9d0(p->side, 6, p->id, 0);
+        Ov002_OpenCardList(p->side, 6, p->id, 0);
         return 0x7d;
     case 0x7d:
         if (data_ov002_022cd744[p->side] == 1) {
             data_ov002_022cf16c.dialogResult = 0;
         } else {
-            r = (struct Record *)func_ov002_021afb74();
-            func_ov002_021ae638(0xf7, ((struct Record *)func_ov002_021afb74())->value * 2 + r->bit, 1);
+            r = (struct Record *)Ov002_GetChosenListCard();
+            func_ov002_021ae638(0xf7, ((struct Record *)Ov002_GetChosenListCard())->value * 2 + r->bit, 1);
         }
         return 0x7c;
     case 0x7c:
-        func_ov002_0227ac64(1 - p->side, (struct Record *)func_ov002_021afb74(), 1, data_ov002_022cf16c.dialogResult, ((unsigned int)p->id << 16) | 0x10);
+        func_ov002_0227ac64(1 - p->side, (struct Record *)Ov002_GetChosenListCard(), 1, data_ov002_022cf16c.dialogResult, ((unsigned int)p->id << 16) | 0x10);
         break;
     }
     return 0;

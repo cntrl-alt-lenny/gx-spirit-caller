@@ -1,4 +1,4 @@
-extern unsigned int func_ov002_021afff0(unsigned int x);
+extern unsigned int Ov002_Random(unsigned int x);
 extern int func_ov002_021be2a4(int a0, int a1, int a2);
 extern void func_ov002_0227afa0(int arg, int a, int b);
 extern int func_ov002_02281494(int id, int flag);
@@ -27,7 +27,7 @@ int func_ov002_0228ccb0(int player, unsigned int mask, int flag)
         }
     }
     for (shift = count - 1; shift > 0; shift--) {
-        int random = func_ov002_021afff0(shift + 1);
+        int random = Ov002_Random(shift + 1);
         temp = list[shift];
         list[shift] = list[random];
         list[random] = temp;

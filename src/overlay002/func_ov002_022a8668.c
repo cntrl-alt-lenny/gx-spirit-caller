@@ -6,11 +6,11 @@ typedef struct {
     int unk630, unk634;
 } Menu;
 
-extern int func_02037208(int id, int b, int c, int d);
+extern int Sound_PlayEffect(int id, int b, int c, int d);
 
 void func_ov002_022a8668(Menu *menu, int a, int b) {
     menu->state = 4;
     menu->unk630 = a;
     menu->unk634 = b;
-    func_02037208(0x31, -1, 0, 1);
+    Sound_PlayEffect(0x31, -1, 0, 1);
 }

@@ -9,9 +9,9 @@ int Ov021_InitStaffRollLayer(StaffRoll *roll) {
     *control = (*control & BGCNT_KEEP) | (BG_MAP(6) | BG_TILES(1));
     REG_DB_BG3OFS = (0x1ff0000 & (-roll->scroll << 16)) | 0x1f8;
     MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), MAP_SIZE);
-    GXS_LoadBGPltt(data_020b4728, 1 * PALETTE_SIZE, PALETTE_SIZE);
-    func_02001d0c(&roll->text, 30, 32);
-    func_02001d68(LANGUAGE_JAPANESE);
-    func_02001e94(&roll->text, G2S_GetBG3ScrPtr(), 2, 1);
+    GXS_LoadBGPltt(gTextPalette, 1 * PALETTE_SIZE, PALETTE_SIZE);
+    Text_InitArea(&roll->text, 30, 32);
+    Text_SetLanguage(LANGUAGE_JAPANESE);
+    Text_WriteMap(&roll->text, G2S_GetBG3ScrPtr(), 2, 1);
     return 1;
 }

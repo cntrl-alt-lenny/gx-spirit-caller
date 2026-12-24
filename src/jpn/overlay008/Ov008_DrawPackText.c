@@ -10,9 +10,9 @@ void Ov008_DrawPackText(void) {
     if (gOv008_InfoPointer->drawing != 0) {
         char *tiles = (char *)G2_GetBG2CharPtr();
 
-        func_0200506c(&gOv008_InfoPointer->text, gOv008_InfoPointer->text.rest,
+        Text_DrawWithOutline(&gOv008_InfoPointer->text, gOv008_InfoPointer->text.rest,
             tiles + PACK_TEXT_TILE * TILE_SIZE, 6, gOv008_InfoPointer->text.y, 12);
-        if (func_02001e3c(&gOv008_InfoPointer->text) != 0) {
+        if (Text_IsFinished(&gOv008_InfoPointer->text) != 0) {
             gOv008_InfoPointer->drawing = 0;
         } else if ((u32)gOv008_InfoPointer->text.y > 140) {
             gOv008_InfoPointer->morePages = 1;

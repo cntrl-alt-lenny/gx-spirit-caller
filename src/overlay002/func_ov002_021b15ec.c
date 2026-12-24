@@ -12,17 +12,16 @@ extern struct { u16 first; u16 second; u16 third; u16 rest[381]; } data_ov002_02
 extern u16 data_ov002_022cd96c[];
 extern char data_ov002_022cd300[], data_ov002_022d0f1c[];
 extern struct { char pad[12]; u16 c; u16 e; } data_ov002_022cdc68;
-extern int func_0202e234(int x);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021ae754(void);
 extern void *func_ov002_021b1ce0(void);
 extern void func_ov002_021b1458(int,int,int,int);
 extern void func_ov002_021b1488(int,int);
 extern void func_ov002_021b0c54(struct Record *,int);
-extern void func_ov002_021d48a8(u16,u16,u16,u16);
-/* Original supplies no argument to these unused-parameter callees. */
-extern void func_ov002_021e2b3c();
+extern void Ov002_ReceiveCommand(u16,u16,u16,u16);
+extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2bd4(void);
-extern void func_ov002_021e2c5c();
+extern void func_ov002_021e2c5c(void);
 extern void func_ov002_021e2e80(int,u32,int,u32);
 extern int func_ov002_021fd928(struct Record *);
 extern void func_ov002_02244fe4(int,u32);
@@ -30,9 +29,8 @@ extern void func_ov002_02259774(int,int,int,int);
 extern void func_ov002_0226ad24(int,int,void *,int);
 extern void func_ov002_0227aa50(void);
 extern int func_ov002_0229cd08(int);
-/* The caller tests r0 although the existing thunk's definition returns void. */
 extern int func_ov002_0229cd34(void);
-extern int func_ov002_0229cd70(int,int,int);
+extern void func_ov002_0229cd70(int,int,int);
 #define COPY(d,s,n) func_ov002_0229cd70((int)(d),(int)(s),n)
 int func_ov002_021b15ec(void) {
     u32 size;
@@ -132,7 +130,7 @@ int func_ov002_021b15ec(void) {
         data_ov002_022ce288.selected=i;
         COPY(rec,data_ov002_022cd96c,24);
         if (!rec->bit1) {
-            if (!func_0202e234(rec->id) && data_ov002_022cd73c.side==(rec->owner ^ rec->toggle))
+            if (!Card_IsMonster(rec->id) && data_ov002_022cd73c.side==(rec->owner ^ rec->toggle))
                 *(u16 *)&data_ov002_022cf16c.records[rec->index] |= 0x8000;
             func_ov002_021b0c54(rec,data_ov002_022ce288.selected);
         }
@@ -146,7 +144,7 @@ int func_ov002_021b15ec(void) {
         else COPY(&data_ov002_022ce588[data_ov002_022ce288.count-1],&data_ov002_022cd96a,24);
         return 1;
     case 6: return 1;
-    case 7: func_ov002_021d48a8(data_ov002_022cd968.a[0],data_ov002_022cd968.a[1],data_ov002_022cd968.a[2],data_ov002_022cd968.a[3]); return 1;
+    case 7: Ov002_ReceiveCommand(data_ov002_022cd968.a[0],data_ov002_022cd968.a[1],data_ov002_022cd968.a[2],data_ov002_022cd968.a[3]); return 1;
     case 8: data_ov002_022cd968.f.flags |= 8; return 1;
     case 1: data_ov002_022cf16c.linkEnded=1; return 0;
     default: func_ov002_021b1458(1,0,0,0); data_ov002_022cf16c.linkEnded=1; return 0;

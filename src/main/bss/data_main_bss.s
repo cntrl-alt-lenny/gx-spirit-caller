@@ -27,8 +27,8 @@ data_02103d6c:
         .global data_02103d74
 data_02103d74:
         .space 0x2c
-        .global data_02103da0
-data_02103da0:
+        .global gManualSort
+gManualSort:
         .space 0x4
         .global data_02103da4
 data_02103da4:
@@ -39,14 +39,14 @@ data_02103da8:
         .global data_02104003
 data_02104003:
         .space 0xa9
-        .global data_021040ac
-data_021040ac:
+        .global gSharedState
+gSharedState:
         .space 0xaf8
         .global data_02104ba4
 data_02104ba4:
         .space 0x8
-        .global data_02104bac
-data_02104bac:
+        .global gKeys
+gKeys:
         .space 0x94
         .global data_02104c40
 data_02104c40:
@@ -87,6 +87,3 @@ data_02104dac:
         .global data_02104eac
 data_02104eac:
         .space 0x70
-        .global data_02104f1c_alias
-data_02104f1c_alias:
-        .space 0x0

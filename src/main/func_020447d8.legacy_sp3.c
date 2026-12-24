@@ -4,7 +4,7 @@ extern int DWC_BACKUPlCheckSsid(void *p);
 extern int DWC_BACKUPlCheckAddress(void *p);
 extern void DWCi_BACKUPlConvMaskAddr(int a0, void *out);
 extern int DWC_BACKUPlCheckIp(void *p, void *buf);
-extern char data_020bece4[];
+extern char data_020bed1c[];
 
 int func_020447d8(void *self) {
     char buf[8];
@@ -20,7 +20,7 @@ int func_020447d8(void *self) {
     if (DWC_BACKUPlCheckSsid((char *)self + 0x40) == 0) {
         return 0;
     }
-    if (memcmp((char *)self + 0xc0, data_020bece4 + 0x38, 4) != 0) {
+    if (memcmp((char *)self + 0xc0, data_020bed1c, 4) != 0) {
         if (DWC_BACKUPlCheckAddress((char *)self + 0xc4) == 0) {
             return 0;
         }
@@ -33,7 +33,7 @@ int func_020447d8(void *self) {
             return 0;
         }
     }
-    if (memcmp((char *)self + 0xc8, data_020bece4 + 0x38, 4) != 0) {
+    if (memcmp((char *)self + 0xc8, data_020bed1c, 4) != 0) {
         if (DWC_BACKUPlCheckAddress((char *)self + 0xc8) == 0) {
             if (DWC_BACKUPlCheckAddress((char *)self + 0xcc) == 0) {
                 return 0;

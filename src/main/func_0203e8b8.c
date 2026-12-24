@@ -21,7 +21,8 @@ typedef struct {
 extern long long _ll_udiv(int lo, int hi, unsigned int c, int d);
 extern int        func_0203e540(void *p, int a1);
 extern void       func_0203e3d4(int a0, int a1, int a2, int a3);
-extern char       data_020bee6c[];
+extern char       data_020bee7c[];
+extern char       data_020bee84[];
 
 int func_0203e8b8(Obj0203e8b8 *obj) {
     long long diff = (OS_GetTick() - obj->field_cb0) << 6;
@@ -33,7 +34,7 @@ int func_0203e8b8(Obj0203e8b8 *obj) {
         return func_0203e540(obj, 3);
     }
     obj->field_cb0 = OS_GetTick();
-    func_0203e3d4((int)(data_020bee6c + 0x10), (int)(data_020bee6c + 0x18), obj->field_d11, 0x200000);
+    func_0203e3d4((int)data_020bee7c, (int)data_020bee84, obj->field_d11, 0x200000);
 ret3:
     return 3;
 }

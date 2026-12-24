@@ -1,7 +1,7 @@
-extern int func_ov002_021b9ecc(int a0, int a1);
-extern int func_ov002_021bbf50(int arg0);
+extern int Ov002_GetSlotCardId(int a0, int a1);
+extern int Ov002_CountMonsters(int arg0);
 extern int func_ov002_021bdde0(int a0, int a1);
-extern int func_ov002_021be4a0(int a0, int a1, int a2);
+extern int Ov002_PassesAttackRestrictions(int a0, int a1, int a2);
 extern unsigned char data_ov002_022cf1a2[];
 extern unsigned char data_ov002_022cf1a4[];
 extern unsigned char data_ov002_022cf1ac[];
@@ -11,7 +11,7 @@ int func_ov002_021be384(int a0, int a1, int a2) {
     int rowOff;
     int idxOff;
 
-    ret = func_ov002_021b9ecc(a0, a1);
+    ret = Ov002_GetSlotCardId(a0, a1);
     if (ret == 0) {
         return 0;
     }
@@ -34,7 +34,7 @@ int func_ov002_021be384(int a0, int a1, int a2) {
             if ((*(unsigned int *)(data_ov002_022cf1ac + rowOff + idxOff) >> 6) & 1) {
                 return 0;
             }
-            if (func_ov002_021bbf50(1 - a0) != 0) {
+            if (Ov002_CountMonsters(1 - a0) != 0) {
                 return 0;
             }
             break;
@@ -46,5 +46,5 @@ int func_ov002_021be384(int a0, int a1, int a2) {
     if (func_ov002_021bdde0(a0, a1) != 0) {
         return 0;
     }
-    return func_ov002_021be4a0(a0, a1, a2);
+    return Ov002_PassesAttackRestrictions(a0, a1, a2);
 }

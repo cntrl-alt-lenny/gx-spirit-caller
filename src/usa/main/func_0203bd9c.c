@@ -24,8 +24,7 @@ extern int NNS_SndStrmSetup(struct S88350 *p, int mode, int buf, int total, int 
 extern void func_0203b9d4(int active,int unused,int *pos,int value,int arg4,OwnerArg ownerArg);
 extern void NNS_SndStrmSetChannelPan(T_0208822c *p,int index,int a1);
 extern int NNS_SndStrmStart(struct Obj *o);
-/* This caller passes two extra arguments absent from the current callee C definition. */
-extern int func_0203c5d0(char *p, int volume, int frames);
+extern void func_0203c5d0(char *p, int volume, int frames);
 int func_0203bd9c(Obj *o) {
  Entry *e;
  int result=0;

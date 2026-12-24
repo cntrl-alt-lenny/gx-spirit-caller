@@ -10,7 +10,7 @@ typedef struct {
     char pad[0x10];
     int active;
 } State;
-extern State *data_0219dc78;
+extern State *gDwcLogin;
 extern char data_020ff920[];
 extern int func_020468ec(void);
 extern void func_02047830(Conn **pp, Result *res, void *user);
@@ -20,19 +20,19 @@ extern int func_02049038(int id, char *a, char *b);
 extern int func_02051618(void *value);
 extern int func_02055c70(Conn **pp, void *buf, int a2, int a3, ResultCb cb, void *user);
 void func_02047ea0(Conn **pp, Result *res, void *user) {
-    data_0219dc78->active = 0;
+    gDwcLogin->active = 0;
     if (res->words[0] == 0) {
-        if (data_0219dc78->state == 2) {
-            if (data_0219dc78->obj->value == (void *)res->words[1]) {
-                data_0219dc78->state = 5;
+        if (gDwcLogin->state == 2) {
+            if (gDwcLogin->obj->value == (void *)res->words[1]) {
+                gDwcLogin->state = 5;
                 if (func_02047fb8(func_02049038(1, data_020ff920, 0))) return;
-                data_0219dc78->callback(0, (void *)res->words[1], data_0219dc78->arg);
+                gDwcLogin->callback(0, (void *)res->words[1], gDwcLogin->arg);
                 if (func_020468ec()) return;
                 if (func_02051618((void *)res->words[1])) return;
             } else {
                 func_020480b4(6, (int)0xffff15a0);
             }
-        } else if (data_0219dc78->state == 3) {
+        } else if (gDwcLogin->state == 3) {
             if (func_02047fb8(func_02055c70(pp, (void *)res->words[1], 0, 0, func_02047830, 0))) return;
         }
     } else {

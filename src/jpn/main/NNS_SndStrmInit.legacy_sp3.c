@@ -3,10 +3,10 @@
 struct Obj {
     int pad0;
     int pad4;
-    void (*f8)(void);
+    void (*f8)(void *a0);
     struct Obj *fc;
     int pad10;
-    void (*f14)(void);
+    void (*f14)(void *p);
     struct Obj *f18;
     char pad1c[8];
     unsigned f24;
@@ -17,8 +17,8 @@ struct Obj {
 
 extern int data_021a5054;
 extern char data_021a5058[];
-extern void EndSleep_stream(void);
-extern void BeginSleep_stream(void);
+extern void EndSleep_stream(void *p);
+extern void BeginSleep_stream(void *a0);
 
 void NNS_SndStrmInit(struct Obj *o)
 {

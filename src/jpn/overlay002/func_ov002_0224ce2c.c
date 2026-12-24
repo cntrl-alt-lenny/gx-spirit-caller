@@ -1,8 +1,8 @@
 #include "ov002_core.h"
 
-extern int func_0202b86c(int id);
+extern int Card_GetIcon(int id);
 
-void func_ov002_0224ce2c(int player) {
+void func_ov002_0224ce2c(int player, int unused1, int unused2) {
     int b0 = player & 1;
     unsigned int idx = 0;
     unsigned int cnt = *(unsigned int *)((char *)data_ov002_022cf09c + b0 * 0x868);
@@ -11,8 +11,8 @@ void func_ov002_0224ce2c(int player) {
         char *base = (char *)data_ov002_022cf08c + b0 * 0x868;
         do {
             int id = row->id;
-            if (func_0202b86c(id) == 3) {
-                func_ov002_02253370(player, 13, idx);
+            if (Card_GetIcon(id) == 3) {
+                Ov002_AddToCardList(player, 13, idx);
             }
             idx++;
             row++;

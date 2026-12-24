@@ -3,11 +3,11 @@ typedef struct {
     short field4;
 } Struct0219b2e0;
 
-extern Struct0219b2e0 data_0219b200;
+extern Struct0219b2e0 gSound;
 extern int data_0219b264[];
 
 int func_02037ab4(void) {
-    int idx = data_0219b200.field4;
+    int idx = gSound.field4;
     int v;
     if (idx < 0) {
         goto ret0;

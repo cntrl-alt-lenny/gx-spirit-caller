@@ -1,7 +1,7 @@
 /* WcmGetNextScanChannel: starting at x, find the first of 13 consecutive values
- * (mod 13, 1-based) whose bit is clear in the mask at data_021a07ac + 0x2264;
+ * (mod 13, 1-based) whose bit is clear in the mask at gWcmWork + 0x2264;
  * return it. */
-extern unsigned char *data_021a07ac;
+extern unsigned char *gWcmWork;
 
 unsigned short WcmGetNextScanChannel(int x) {
     int n;
@@ -10,7 +10,7 @@ unsigned short WcmGetNextScanChannel(int x) {
 
     k = x;
     n = 0;
-    mask = *(int *)(data_021a07ac + 0x2000 + 0x264);
+    mask = *(int *)(gWcmWork + 0x2000 + 0x264);
 
     do {
         if ((mask & (1 << (k % 13 + 1))) != 0) {

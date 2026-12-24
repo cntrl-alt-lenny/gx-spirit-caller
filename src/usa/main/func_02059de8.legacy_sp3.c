@@ -7,13 +7,13 @@ typedef struct {
 typedef struct { char pad[0xc]; Res * res; } Owner;
 typedef struct { char pad[0x100]; int enabled; } Context;
 extern void func_02059d1c(Owner *p);
-extern int func_02045398(int a);
+extern int GsMem_Alloc(int a);
 extern int func_02055268(void *self);
 int func_02059de8(Context **ctx, Owner *p, Res *src) {
     Res *copy;
     if ((*ctx)->enabled == 0) return 1;
     func_02059d1c(p);
-    p->res = (Res *)func_02045398(0xf0);
+    p->res = (Res *)GsMem_Alloc(0xf0);
     copy = p->res;
     if (copy != 0) {
         *copy = *src;

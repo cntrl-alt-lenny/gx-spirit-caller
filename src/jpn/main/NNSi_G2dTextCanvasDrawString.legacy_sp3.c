@@ -2,7 +2,7 @@ struct Host;
 struct Src { int pad; int (*next)(const char **pos); };
 struct Cur { struct Host *host; struct Src *src; int step; };
 
-extern int NNS_G2dCharCanvasDrawChar();
+extern int NNS_G2dCharCanvasDrawChar(void *h, void *o, int x, int a3, int a4, int key);
 
 void NNSi_G2dTextCanvasDrawString(struct Cur *cur, int x, int a2, int a3, const char *a4, const char **out)
 {

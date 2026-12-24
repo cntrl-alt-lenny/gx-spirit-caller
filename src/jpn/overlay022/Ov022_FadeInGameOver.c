@@ -35,10 +35,10 @@ int Ov022_FadeInGameOver(void) {
         gOv022_Allocator.gameOver.fadeLength = 0;
         gOv022_Allocator.gameOver.timer = 0;
         REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG0 | PLANE_OBJ);
-        length = gOv022_MessageLengths[data_02104e6c.language].length;
+        length = gOv022_MessageLengths[gSave.language].length;
         game->messageWidth = 0;
         for (i = 0; i < length; i++) {
-            letter = gOv022_Messages[data_02104e6c.language].letters[i];
+            letter = gOv022_Messages[gSave.language].letters[i];
             if (letter == SPACE) {
                 game->messageWidth += 8;
             } else {

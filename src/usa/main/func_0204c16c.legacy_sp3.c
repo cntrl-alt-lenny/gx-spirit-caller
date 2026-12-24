@@ -10,36 +10,36 @@ extern int func_020624bc(int *p);
 extern void func_02065714(int handle);
 
 void func_0204c16c(void) {
-    func_0204987c()->unk204 = 0;
-    if (func_0204987c()->state == 2) {
+    DwcMatch_GetWork()->unk204 = 0;
+    if (DwcMatch_GetWork()->state == 2) {
         func_0204c0ac();
         return;
     }
-    func_0204987c()->unk1a1 = 1;
-    if (func_0204987c()->mode == 3) {
-        func_0204987c()->unk1a1 = 1;
-        if (func_0204987c()->count != 0) {
-            func_020624bc(**(int ***)((char *)func_0204987c() + 4));
+    DwcMatch_GetWork()->unk1a1 = 1;
+    if (DwcMatch_GetWork()->mode == 3) {
+        DwcMatch_GetWork()->unk1a1 = 1;
+        if (DwcMatch_GetWork()->count != 0) {
+            func_020624bc(**(int ***)((char *)DwcMatch_GetWork() + 4));
         } else {
-            if (func_0204d3c4((int)func_0204cdc8(func_0204987c()->unkf4[0])) != 0) return;
+            if (func_0204d3c4((int)func_0204cdc8(DwcMatch_GetWork()->unkf4[0])) != 0) return;
         }
         func_0204c0ac();
         return;
     }
-    if (func_0204987c()->state == 4 || func_0204987c()->state == 5 || func_0204987c()->state == 6 ||
-        func_0204987c()->state == 7 || func_0204987c()->state == 0xb || func_0204987c()->state == 0xc) {
-        if (func_0204987c()->unk1fc != 0) {
-            if (func_0204d3c4((int)func_0204cdc8(func_0204987c()->unkf4[0])) != 0) return;
+    if (DwcMatch_GetWork()->state == 4 || DwcMatch_GetWork()->state == 5 || DwcMatch_GetWork()->state == 6 ||
+        DwcMatch_GetWork()->state == 7 || DwcMatch_GetWork()->state == 0xb || DwcMatch_GetWork()->state == 0xc) {
+        if (DwcMatch_GetWork()->unk1fc != 0) {
+            if (func_0204d3c4((int)func_0204cdc8(DwcMatch_GetWork()->unkf4[0])) != 0) return;
         }
         if (func_0204d3c4(func_0204bfd8()) != 0) return;
     }
-    if (func_0204987c()->unk194 != 0) {
-        func_02065714(func_0204987c()->unk194);
-        func_0204987c()->unk194 = 0;
+    if (DwcMatch_GetWork()->unk194 != 0) {
+        func_02065714(DwcMatch_GetWork()->unk194);
+        DwcMatch_GetWork()->unk194 = 0;
     }
-    if (func_0204987c()->count != 0) {
-        func_0204987c()->unk1a1 = 1;
-        func_020624bc(**(int ***)((char *)func_0204987c() + 4));
+    if (DwcMatch_GetWork()->count != 0) {
+        DwcMatch_GetWork()->unk1a1 = 1;
+        func_020624bc(**(int ***)((char *)DwcMatch_GetWork() + 4));
     }
     func_0204c0ac();
 }

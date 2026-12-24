@@ -5,11 +5,11 @@ int Ov014_FreePlayerSprites(CharaMakePlayer *player) {
     int i;
 
     for (i = 0; i < PARTS; i++) {
-        func_0201ef3c(player->parts[i].animationBank, &player->parts[i].sprite,
+        SpriteSet_Free(player->parts[i].animationBank, &player->parts[i].sprite,
             player->parts[i].files);
         player->parts[i].files[0] = player->parts[i].files[1] = 0;
     }
-    func_020058b4();
+    VBlank_ClearCallback();
     for (i = 0; i < 2; i++) {
         if (gOv014_PlayerPalettes[i] != 0) {
             Task_InvokeLocked(gOv014_PlayerPalettes[i]);

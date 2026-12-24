@@ -18,14 +18,14 @@ struct Obj {
     char pad5[4]; int global8, global10;
     char pad6[0x10];
 };
-extern int data_02186a08[];
+extern int gObject3dState[];
 extern int func_02010820(Arg *arg);
 extern void func_0200d9fc(Obj *obj, int idx);
 extern int func_0200adcc(Obj *p);
 Obj *func_0200ed9c(Obj *o) {
     int i;
-    o->global8 = data_02186a08[2];
-    o->global10 = data_02186a08[4];
+    o->global8 = gObject3dState[2];
+    o->global10 = gObject3dState[4];
     if (o->items != 0 && func_02010820(o) == 0) {
         Fill32(0, o, 0x284);
         return 0;

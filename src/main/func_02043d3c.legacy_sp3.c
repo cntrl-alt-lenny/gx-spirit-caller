@@ -5,12 +5,11 @@
 typedef unsigned int u32;
 typedef unsigned long long u64;
 extern u64 _ll_udiv(u64, u64);
-/* BIOS thunk's C definition omits the r0 delay argument used by callers. */
-extern void WaitByLoop();
+extern void WaitByLoop(int count);
 extern unsigned short data_0219da70;
 extern int data_0219da74;
 extern unsigned char data_0219daa0[];
-extern void func_02002200(void);
+extern void func_02002200(unsigned int src, int x, int y, int count, int stride, void *dst, int step);
 static inline int send1(u32 a, u32 b, u32 c) {
     if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002300, 0) < 0) return 0;
     if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) return 0;

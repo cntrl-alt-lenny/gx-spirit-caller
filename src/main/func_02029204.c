@@ -9,9 +9,9 @@ typedef struct {
     unsigned short b6 : 1;
 } Obj;
 
-extern void func_020294c0(Obj *o);
-extern void func_02029a88(Obj *o);
-extern void func_02029f74(Obj *o);
+extern int func_020294c0(Obj *o);
+extern int func_02029a88(Obj *o);
+extern int func_02029f74(Obj *o);
 
 int func_02029204(Obj *o) {
     if (o->b0 && o->b1) {

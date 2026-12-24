@@ -8,9 +8,9 @@ extern int data_ov002_022cd744[];
 
 extern int func_ov002_0226eb5c(int a, int b, int c, int d);
 extern int func_ov002_021ae4bc(int self, int idx);
-extern int func_ov002_021b3fd8(int arg0, int arg1, int arg2, int arg3);
-extern void func_ov002_021df62c(int arg0, int arg1, int idx);
-extern void func_ov002_021e276c(int self, int a, int b, int c);
+extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_QueueCardActivation(int arg0, int arg1, int idx);
+extern void Ov002_AddPlayerEffect(int self, int a, int b, int c);
 extern int func_ov002_02271ab4(void);
 int func_ov002_02272414(void) {
     int mask;
@@ -39,14 +39,14 @@ int func_ov002_02272414(void) {
             data_ov002_022cd300.savedCard = 0x197f;
             for (i = data_ov002_022cf16c.players[data_ov002_022cd300.player & 1].graveCount - 1; i >= 0; i--) {
                 if (data_ov002_022cf16c.players[data_ov002_022cd300.player & 1].grave[i].id == 0x197f) {
-                    if (!func_ov002_021b3fd8(data_ov002_022cd300.player, 11, 0x197f, data_ov002_022cf16c.players[data_ov002_022cd300.player & 1].grave[i].index * 2 + data_ov002_022cf16c.players[data_ov002_022cd300.player & 1].grave[i].player)) {
+                    if (!Ov002_SlotHasEffectValue(data_ov002_022cd300.player, 11, 0x197f, data_ov002_022cf16c.players[data_ov002_022cd300.player & 1].grave[i].index * 2 + data_ov002_022cf16c.players[data_ov002_022cd300.player & 1].grave[i].player)) {
                         selected = data_ov002_022cf16c.players[data_ov002_022cd300.player & 1].grave[i].index * 2 + data_ov002_022cf16c.players[data_ov002_022cd300.player & 1].grave[i].player;
                         break;
                     }
                 }
             }
-            func_ov002_021df62c(data_ov002_022cd300.player, 14, selected);
-            func_ov002_021e276c(data_ov002_022cd300.player, 0x197f, 5, (unsigned short)selected);
+            Ov002_QueueCardActivation(data_ov002_022cd300.player, 14, selected);
+            Ov002_AddPlayerEffect(data_ov002_022cd300.player, 0x197f, 5, (unsigned short)selected);
             return 1;
         }
         data_ov002_022cd300.phase = 0;

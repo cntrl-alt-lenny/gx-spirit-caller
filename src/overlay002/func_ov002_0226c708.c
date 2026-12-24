@@ -9,8 +9,8 @@ typedef struct {
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern struct { char pad[0xd94]; u32 cur; } data_ov002_022d016c;
-extern int func_0202e234(u32 a);
-extern int func_0202e2f8(u32 a);
+extern int Card_IsMonster(u32 a);
+extern int Card_IsToken(u32 a);
 extern int func_02030808(u32 a);
 
 int func_ov002_0226c708(u32 a, int b, int c)
@@ -29,7 +29,7 @@ int func_ov002_0226c708(u32 a, int b, int c)
     id = ((Slot *)(row + 0x30 + off))->id;
     if (id == 0) return 0;
     if (*(u16 *)(data_ov002_022cf1a4 + side + off) == 0) return 0;
-    if (func_0202e234(id) == 0) return 0;
-    if (func_0202e2f8(id) != 0) return 0;
+    if (Card_IsMonster(id) == 0) return 0;
+    if (Card_IsToken(id) != 0) return 0;
     return (func_02030808(id) != 0) ? 0x800 : 0;
 }

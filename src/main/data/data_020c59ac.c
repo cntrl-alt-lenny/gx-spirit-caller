@@ -2,7 +2,7 @@
  * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
  * against config/eur/arm9/relocs.txt for every relocated word (0/5
  * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_02012cc8.s (opaque .word literal load; same reader as data_020c58b0)
+ * Reader: Duel_RunSelectScene.s (opaque .word literal load; same reader as data_020c58b0)
  */
 
 unsigned int data_020c59ac[5] = {

@@ -9,8 +9,8 @@ void Ov008_SetInfoCard(int card, int always) {
         return;
     }
     gOv008_InfoPointer->card = card;
-    object = (void *)func_0202160c(gOv008_InfoPointer->picture, OBJECT_3D, 2);
-    func_0202165c(object, VALUE_PICTURE, PATH_PICTURE);
-    func_0202165c(object, VALUE_FLAGS, 0x41);
+    object = (void *)Script_FindObject(gOv008_InfoPointer->picture, OBJECT_3D, 2);
+    ScriptObject_SetValue(object, VALUE_PICTURE, PATH_PICTURE);
+    ScriptObject_SetValue(object, VALUE_FLAGS, 0x41);
     OS_SPrintf(gOv008_InfoPointer->path, data_ov008_021b263c, gOv008_InfoPointer->card);
 }

@@ -22,8 +22,8 @@ int Ov019_OpenDialog(Dialog *dialog, int flags, char *text) {
 
     tiles = Vram_GetBankBaseCD();
     MIi_CpuClearFast(0, tiles + TEXT_TILE * TILE_SIZE, TEXT_COLUMNS * TEXT_ROWS * TILE_SIZE);
-    func_02001cec(&data_02102bb0, TEXT_COLUMNS, TEXT_ROWS);
-    func_0200506c(&data_02102bb0, text, tiles + TEXT_TILE * TILE_SIZE, 2, 2, 12);
+    Text_InitArea(&gTextState, TEXT_COLUMNS, TEXT_ROWS);
+    Text_DrawWithOutline(&gTextState, text, tiles + TEXT_TILE * TILE_SIZE, 2, 2, 12);
 
     look = 1;
     if (flags & DIALOG_SECOND_LOOK) {
@@ -31,36 +31,36 @@ int Ov019_OpenDialog(Dialog *dialog, int flags, char *text) {
     }
     OS_SPrintf(basePath, gOv019_PathDialogBase, look);
     OS_SPrintf(unitePath, gOv019_PathDialogUnite, look);
-    func_0201d428(&load);
-    load.file = func_02006bf0(basePath, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(basePath, 4, 0);
     load.layer = LAYER_DB_BG1;
     load.tileOffset = FRAME_TILE * TILE_SIZE;
     load.useExtendedPalette = 0;
     load.paletteOffset = PALETTE_SIZE;
     load.map = -1;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    func_0201d428(&load);
-    load.file = func_02006bf0(unitePath, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(unitePath, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.tileOffset = 0x19800;
     load.useExtendedPalette = 0;
     load.paletteOffset = PALETTE_SIZE;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    MIi_CpuCopyFast(data_020b4634, DB_BG_PALETTE(0), PALETTE_SIZE);
+    MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(0), PALETTE_SIZE);
 
-    dialog->height = data_02102bb0.y + 12;
+    dialog->height = gTextState.y + 12;
     if (dialog->buttons == DIALOG_OK) {
         int width;
         char *label;
 
         dialog->height += 8;
         dialog->buttonY = dialog->height;
-        label = func_0202c06c(TEXT_OK);
-        width = func_02005488(func_0202c06c(TEXT_OK), 12);
+        label = GameText_Get(TEXT_OK);
+        width = Text_GetWidth(GameText_Get(TEXT_OK), 12);
         width = (TEXT_COLUMNS * 8 - width) / 2;
-        func_0200506c(&data_02102bb0, label, tiles + TEXT_TILE * TILE_SIZE, width + 2,
+        Text_DrawWithOutline(&gTextState, label, tiles + TEXT_TILE * TILE_SIZE, width + 2,
             dialog->height, 12);
         dialog->height += 12;
     }
@@ -126,6 +126,6 @@ int Ov019_OpenDialog(Dialog *dialog, int flags, char *text) {
     REG_DB_BG1OFS = SCROLL_Y(dialog->height);
     planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG0 | PLANE_BG1);
-    func_02005ec4();
+    Touch_Init();
     return 1;
 }

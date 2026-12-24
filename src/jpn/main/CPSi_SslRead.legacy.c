@@ -19,7 +19,7 @@ struct S02074b90 {
     struct Ctx02074b90 *field_c; /* 0xc */
 };
 
-extern void (*data_0219ee2c)(void *);
+extern void (*gCpsFree)(void *);
 extern int tcp_read_raw_nbytes(void *a, int b, struct S02074b90 *conn);
 extern void parse_record_in_buf(struct Ctx02074b90 *ctx, void *a);
 extern int parse_record(struct S02074b90 *param0);
@@ -30,7 +30,7 @@ int CPSi_SslRead(int *a, struct S02074b90 *b) {
     if (ctx->field_824 != 0 && ctx->field_456 == 0) {
         if (tcp_read_raw_nbytes((char *)ctx->field_824 + ctx->field_82c,
                            ctx->field_828 - ctx->field_82c, b) != 0) {
-            data_0219ee2c(ctx->field_824);
+            gCpsFree(ctx->field_824);
             ctx->field_824 = 0;
             *a = 0;
             return 0;

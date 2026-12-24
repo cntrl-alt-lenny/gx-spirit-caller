@@ -2,12 +2,12 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-extern char *data_021a98fc;
+extern char *gMbWork;
 extern void func_020a0978(int, int);
 extern int func_020a0a4c(void);
 extern void func_020a112c(int);
 extern void func_020a1bf8(int, int, int);
-extern int func_020a323c(int, int, int);
+extern void func_020a323c(int, int, int);
 extern void func_020a33a8(void *, void *, int, int);
 extern unsigned char func_020a3654(void);
 extern unsigned int func_020a36b4(void);
@@ -24,31 +24,31 @@ void func_020a16f4(int event, u16 *arg) {
   break;
  case 1:
   if(arg[8] && arg[8]<16) {
-   H(data_021a98fc+2*(arg[8]-1),0x148a)=0;
-   MI_CpuFill8(data_021a98fc+0x14a8+4*(arg[8]-1),0,4);
-   MI_CpuFill8(data_021a98fc+0x1340+22*(arg[8]-1),0,22);
+   H(gMbWork+2*(arg[8]-1),0x148a)=0;
+   MI_CpuFill8(gMbWork+0x14a8+4*(arg[8]-1),0,4);
+   MI_CpuFill8(gMbWork+0x1340+22*(arg[8]-1),0,22);
    func_020a5d08(arg[8]);
-   H(data_021a98fc+2*(arg[8]-1),0x1754)=0;
+   H(gMbWork+2*(arg[8]-1),0x1754)=0;
    {
     int n=arg[8];
     int idx=n-1;
-    int group=*(signed char *)(data_021a98fc+0x1526+idx);
+    int group=*(signed char *)(gMbWork+0x1526+idx);
     if(group!=-1) {
      int off=(u8)group*0x5d4;
      int mask=~(1<<n);
-     H(data_021a98fc+off,0x1d4e)&=mask;
-     H(data_021a98fc+off,0x1d50)|=1<<n;
-     *(signed char *)(data_021a98fc+0x1526+idx)=-1;
-     H(data_021a98fc+off,0x1d4c)&=mask;
+     H(gMbWork+off,0x1d4e)&=mask;
+     H(gMbWork+off,0x1d50)|=1<<n;
+     *(signed char *)(gMbWork+0x1526+idx)=-1;
+     H(gMbWork+off,0x1d4c)&=mask;
     }
    }
-   if(H(data_021a98fc,0x1536)&(1<<arg[8])) {
-    --*(u8 *)(data_021a98fc+0x1535);
-    H(data_021a98fc,0x1536)&=~(1<<arg[8]);
+   if(H(gMbWork,0x1536)&(1<<arg[8])) {
+    --*(u8 *)(gMbWork+0x1535);
+    H(gMbWork,0x1536)&=~(1<<arg[8]);
    }
-   if(W(data_021a98fc+4*(arg[8]-1),0x14e8)==8) func_020a1bf8(arg[8],9,0);
+   if(W(gMbWork+4*(arg[8]-1),0x14e8)==8) func_020a1bf8(arg[8],9,0);
    func_020a1bf8(arg[8],3,(int)arg);
-   W(data_021a98fc+4*(arg[8]-1),0x14e8)=0;
+   W(gMbWork+4*(arg[8]-1),0x14e8)=0;
   }
   break;
  case 3: func_020a112c((int)arg); break;
@@ -57,9 +57,9 @@ void func_020a16f4(int event, u16 *arg) {
   u8 i; int a,b;
   for(i=0;i<16;i++) {
    int off=i*0x5d4;
-   if(*(u8 *)(data_021a98fc+off+0x1d52) && H(data_021a98fc+off,0x1d50)) {
-    func_020a33a8(data_021a98fc+0x186c+off,data_021a98fc+0x1340,H(data_021a98fc+off,0x1d4e),H(data_021a98fc+off,0x1d50));
-    H(data_021a98fc+off,0x1d50)=0;
+   if(*(u8 *)(gMbWork+off+0x1d52) && H(gMbWork+off,0x1d50)) {
+    func_020a33a8(gMbWork+0x186c+off,gMbWork+0x1340,H(gMbWork+off,0x1d4e),H(gMbWork+off,0x1d50));
+    H(gMbWork+off,0x1d50)=0;
    }
   }
   a=func_020a36c8(); b=func_020a36b4();
@@ -82,9 +82,9 @@ void func_020a16f4(int event, u16 *arg) {
   break;
  }
  if(event==17) {
-  void (*callback)(int,int,int)=*(void (**)(int,int,int))(data_021a98fc+0x14e4);
-  MIi_CpuClearFast(0,data_021a98fc,0x7d00);
-  data_021a98fc=0;
+  void (*callback)(int,int,int)=*(void (**)(int,int,int))(gMbWork+0x14e4);
+  MIi_CpuClearFast(0,gMbWork,0x7d00);
+  gMbWork=0;
   if(callback) callback(0,12,0);
  }
 }

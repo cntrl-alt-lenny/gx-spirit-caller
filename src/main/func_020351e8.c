@@ -2,7 +2,7 @@
  * (halfword) is set, increment global->f_6 (halfword) and global->f_54
  * (word); else return.
  *
- *     ldr   r0, .L_02035214           ; data_0219b2e0
+ *     ldr   r0, .L_02035214           ; gSound
  *     ldrh  r1, [r0, #0x12]
  *     tst   r1, #0x8000
  *     bxeq  lr
@@ -24,10 +24,10 @@ typedef struct {
     unsigned int   f_54;
 } state_020351e8_t;
 
-extern state_020351e8_t data_0219b2e0;
+extern state_020351e8_t gSound;
 
 void func_020351e8(void) {
-    if ((data_0219b2e0.f_12 & 0x8000u) == 0) return;
-    data_0219b2e0.f_6++;
-    data_0219b2e0.f_54++;
+    if ((gSound.f_12 & 0x8000u) == 0) return;
+    gSound.f_6++;
+    gSound.f_54++;
 }

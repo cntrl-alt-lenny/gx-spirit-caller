@@ -22,21 +22,21 @@ typedef struct {
     u8 unk_08;
     u8 searching;
     u8 unk_0a[2];
-    u16 nickname[10];
+    u16 displayName[10];
 } NetworkName;
 
 typedef struct {
-    void *scanBuf;
-    u16 scanBufSize;
-    u16 channelList;
-    u16 maxChannelTime;
-    u8 bssid[6];
-    u16 scanType;
-    u16 nameLength;
+    void *scanMemory;
+    u16 unk04;
+    u16 unk06;
+    u16 scanPeriod;
+    u8 unk0a[6];
+    u16 unk10;
+    u16 unk12;
     NetworkName name;
-    u16 nameMatchLength;
+    u16 unk34;
     u16 unk_36[7];
-} ScanParam;
+} ScanRequest;
 
 typedef struct {
     u16 state;
@@ -51,10 +51,10 @@ enum {
 
 typedef struct {
     u8 library[0xf00];
-    u8 scanBuffer[0x400];
+    u8 scanMemory[0x400];
     UsbAp aps[USBAP_MAX];
     UsbApCallback callback;
-    ScanParam scan;
+    ScanRequest scan;
     WirelessStatus status;
     u64 scanStart;
     UiTask *task;
@@ -64,5 +64,5 @@ typedef struct {
     u8 unk_1b87[0x19];
 } UsbApSearch;
 
-extern UsbApSearch *data_ov004_022939e0;
+extern UsbApSearch *gOv004_UsbSearch;
 #endif

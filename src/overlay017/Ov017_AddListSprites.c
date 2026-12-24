@@ -46,9 +46,9 @@ int Ov017_AddListSprites(ChoiceList *list) {
         }
         if (list->kind == CHOOSE_SPIRIT) {
             Ov017_AddTextSprites(24, y, tile, palette, 192);
-            Ov017_AddTextSprites(184 + (data_02104f4c.language != LANGUAGE_JAPANESE) * 8, y,
+            Ov017_AddTextSprites(184 + (gSave.language != LANGUAGE_JAPANESE) * 8, y,
                 (u16)(((list->top + 1 + i) % DRAWN_ROWS) * LEVEL_TILES + LEVELS_TILE), palette, 64);
-            if (data_02104f4c.spiritStates[list->choices[list->top + i] - 1].rest) {
+            if (gSave.spiritStates[list->choices[list->top + i] - 1].rest) {
                 Ov017_AddSpriteAt(menu, PDA_ASLEEP, 0, 9, y, 1, 1);
             }
         } else {
@@ -58,7 +58,7 @@ int Ov017_AddListSprites(ChoiceList *list) {
         i++;
     }
 
-    y = data_02104f4c.language == LANGUAGE_JAPANESE ? PDA_OK_JAPANESE : PDA_OK;
+    y = gSave.language == LANGUAGE_JAPANESE ? PDA_OK_JAPANESE : PDA_OK;
     button = &gOv017_ListOkButton;
     frame = 0;
     if (Ov017_IsTouchInRect(button)) {

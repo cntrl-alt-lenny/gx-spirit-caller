@@ -1,32 +1,28 @@
-/* __str2dec (main): parses a decimal digit string into a BCD-ish Num
- * struct, rounding the last stored digit based on the digit right after the
- * 32-digit cutoff. Default tier (r3-spill push, pop{regs,pc}).
- */
-
+/* Store up to 32 digits as values, starting with the most significant. */
 typedef unsigned char u8;
 typedef short s16;
 
-struct Num {
-    u8  flag0;     /* +0x0 */
-    u8  pad1;
-    s16 exp;       /* +0x2 */
-    u8  len;       /* +0x4 */
-    u8  digits[1]; /* +0x5 */
+struct BaseTen {
+    u8  negative;     /* +0x0 */
+    u8  unk01;
+    s16 power10;       /* +0x2 */
+    u8  used;       /* +0x4 */
+    u8  digitBytes[1]; /* +0x5 */
 };
 
-extern void __dorounddecup(struct Num *p, int len);
+extern void __dorounddecup(struct BaseTen *p, int len);
 
-void __str2dec(struct Num *p, const char *s, int exp) {
+void __str2dec(struct BaseTen *p, const char *s, int exp) {
     int i = 0;
 
-    p->exp = (s16)exp;
-    p->flag0 = 0;
+    p->power10 = (s16)exp;
+    p->negative = 0;
     while (i < 0x20 && *s != 0) {
         char c = *s++;
-        p->digits[i] = (u8)(c - 0x30);
+        p->digitBytes[i] = (u8)(c - 0x30);
         i++;
     }
-    p->len = (u8)i;
+    p->used = (u8)i;
 
     if (*s == 0) {
         return;
@@ -51,12 +47,12 @@ void __str2dec(struct Num *p, const char *s, int exp) {
         }
     chk:
         {
-            u8 last = p->digits[i - 1];
+            u8 last = p->digitBytes[i - 1];
             if ((last & 1) == 0) {
                 return;
             }
         }
     }
 round:
-    __dorounddecup(p, p->len);
+    __dorounddecup(p, p->used);
 }

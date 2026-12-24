@@ -1,18 +1,4 @@
-/* data_020b4d60 (1392 bytes, 4-aligned): retyped from opaque bytes via
- * STRUCTURAL INFERENCE (cm-data-inference-probe, post-canary — no .inc
- * oracle exists for this blob). Sole consumer is the still-unmatched
- * src/main/func_020117e4.s, which computes `data + idx*16` (mov r1,
- * lsl #0x1 / add r0, ip, r0, lsl #0x4) then a runtime-chosen-offset
- * `ldrsh` — i.e. a genuine multiply-by-stride record accessor, not a
- * fixed offset. Corroborated two independent ways: 1392/16 = 87 exactly
- * (no remainder), and field7 == -recordIndex for every one of the first
- * 6 records (spot-checked by hand). No matched C consumer exists for
- * this symbol, so confidence is good-but-not-canary-grade; field names
- * are placeholders (no semantic names recovered). Byte content is an
- * exact reinterpretation of the same bytes previously shipped as
- * `const unsigned char data_020b4d60[1392]` — this retype changes only
- * the C-level type, not any byte value.
- */
+/* Deck_ChooseForPerson reads a signed halfword from one of 87 rows of eight. */
 
 typedef struct {
     short field0;

@@ -5,7 +5,7 @@
 extern int func_ov002_021f4a84(struct Ov002Self *self, int arg1);
 
 int func_ov002_021f634c(struct Ov002Self *self, int arg1) {
-    if (func_ov002_021ff3bc(self) == 0)
+    if (func_ov002_021ff3bc(self, arg1) == 0)
         return -1;
     return func_ov002_021f4a84(self, arg1);
 }

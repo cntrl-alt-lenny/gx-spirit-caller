@@ -62,8 +62,8 @@ data_021a98f4:
         .global data_021a98f8
 data_021a98f8:
         .space 0x4
-        .global data_021a98fc
-data_021a98fc:
+        .global gMbWork
+gMbWork:
         .space 0x4
         .global data_021a9900
 data_021a9900:

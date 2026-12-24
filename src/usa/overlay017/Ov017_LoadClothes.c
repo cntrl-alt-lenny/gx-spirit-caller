@@ -10,16 +10,16 @@ void Ov017_LoadClothes(ClosetPlayer *player, SpriteFiles *paths) {
     OS_SPrintf(paths->ncgr, gOv017_PathWearNcgr, player->clothes);
     OS_SPrintf(paths->nclr, gOv017_PathWearNclr, player->clothes);
     if (player->parts[PART_CLOTHES].files[0] != 0) {
-        func_0201eee8(player->parts[PART_CLOTHES].animationBank,
+        SpriteSet_Free(player->parts[PART_CLOTHES].animationBank,
             player->parts[PART_CLOTHES].sprites, player->parts[PART_CLOTHES].files);
         player->parts[PART_CLOTHES].files[1] = 0;
         player->parts[PART_CLOTHES].files[0] = 0;
     }
     func_0201e78c();
     func_0209372c();
-    func_0201ef3c(&player->parts[PART_CLOTHES].animationBank, &player->parts[PART_CLOTHES].cellBank,
+    SpriteSet_Load(&player->parts[PART_CLOTHES].animationBank, &player->parts[PART_CLOTHES].cellBank,
         player->parts[PART_CLOTHES].sprites, CLOTHES_PICTURE_OFFSET,
         PART_CLOTHES * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, paths, 1, -1,
         player->parts[PART_CLOTHES].files);
-    gOv017_PlayerPalettes[0] = func_0201ed90(&colours, paths->nclr);
+    gOv017_PlayerPalettes[0] = SpriteFile_LoadPalette(&colours, paths->nclr);
 }

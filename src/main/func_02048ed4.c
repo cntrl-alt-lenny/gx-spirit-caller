@@ -1,7 +1,7 @@
 /* func_02048ed4: null-check global ptr + 3-field clear. Clears word at +0
  * and bytes at +0x1e / +0x1f. Reloads global pointer between each write.
  *
- *     ldr   r0, .L_02048f00           ; data_0219dc80
+ *     ldr   r0, .L_02048f00           ; gDwcFriends
  *     ldr   r1, [r0, #0x0]
  *     cmp   r1, #0x0
  *     bxeq  lr
@@ -21,11 +21,11 @@ typedef struct {
     unsigned char f_1f;
 } state_02048ed4_t;
 
-extern state_02048ed4_t *data_0219dc80;
+extern state_02048ed4_t *gDwcFriends;
 
 void func_02048ed4(void) {
-    if (data_0219dc80 == 0) return;
-    data_0219dc80->f_0 = 0;
-    data_0219dc80->f_1e = 0;
-    data_0219dc80->f_1f = 0;
+    if (gDwcFriends == 0) return;
+    gDwcFriends->f_0 = 0;
+    gDwcFriends->f_1e = 0;
+    gDwcFriends->f_1f = 0;
 }

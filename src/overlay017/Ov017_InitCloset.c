@@ -26,7 +26,7 @@ int Ov017_InitCloset(void) {
     MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
     MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
-    func_0200592c();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cc90();
@@ -50,7 +50,7 @@ int Ov017_InitCloset(void) {
     GX_SetBankForOBJ(VRAM_B);
     GX_SetBankForOBJExtPltt(VRAM_F);
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d5c0(LAYER_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_OBJ, 2);
     REG_BG3CNT = (REG_BG3CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_MAP(25);
     REG_BG2CNT = (REG_BG2CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_256_COLOURS | BG_MAP(30);
     REG_BG1CNT = (REG_BG1CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_TILES(2) | BG_MAP(28);
@@ -62,19 +62,19 @@ int Ov017_InitCloset(void) {
     GX_SetBankForSubOBJ(VRAM_D);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d5c0(LAYER_DB_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_MAP(31);
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_TILES(2) | BG_MAP(30);
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | BG_TILES(2) | BG_MAP(29);
     REG_DB_BG0CNT = (REG_DB_BG0CNT & BGCNT_KEEP) | BG_HEIGHT_512;
 
-    func_02005bfc(ENGINE_MAIN | ENGINE_SUB);
-    func_02005ee0();
-    func_0202adf8(gOv017_GameText);
-    func_0202ae1c(data_02104f4c.language);
-    func_0202c070(data_02104f4c.language);
-    func_02001a34(6);
-    func_02001d68(data_02104f4c.language);
+    SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
+    Touch_Init();
+    CardData_SetWork(gOv017_GameText);
+    CardData_Load(gSave.language);
+    GameText_Load(gSave.language);
+    Text_LoadHalfWidthFonts(6);
+    Text_SetLanguage(gSave.language);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;
@@ -90,23 +90,23 @@ int Ov017_InitCloset(void) {
     spells = 0;
     traps = 0;
     ownTraps = 0;
-    cards = data_020b4768;
+    cards = gCardTableLength;
     ownMonsters = 0;
     ownSpells = 0;
     usedMonsters = 0;
     usedSpells = 0;
     usedTraps = 0;
     for (i = 1; i < cards; i++) {
-        card = func_0202b0e0(i);
+        card = Card_GetId(i);
         if (card != CARD_MASKED_CHOPPER) {
-            switch (func_0202de9c(card)) {
+            switch (Card_GetFrame(card)) {
             case 0:
             case 1:
             case 2:
             case 3:
-                if (func_0202e2f8(card) == 0) {
+                if (Card_IsToken(card) == 0) {
                     monsters++;
-                    if (func_0202bb20(card)) {
+                    if (Card_WasObtained(card)) {
                         ownMonsters++;
                     }
                     if (func_0202bb54(card)) {
@@ -116,7 +116,7 @@ int Ov017_InitCloset(void) {
                 break;
             case 7:
                 spells++;
-                if (func_0202bb20(card)) {
+                if (Card_WasObtained(card)) {
                     ownSpells++;
                 }
                 if (func_0202bb54(card)) {
@@ -125,7 +125,7 @@ int Ov017_InitCloset(void) {
                 break;
             case 8:
                 traps++;
-                if (func_0202bb20(card)) {
+                if (Card_WasObtained(card)) {
                     ownTraps++;
                 }
                 if (func_0202bb54(card)) {
@@ -209,8 +209,8 @@ int Ov017_InitCloset(void) {
     }
 
     {
-        u32 schoolLevel = data_02104f4c.level;
-        u32 wifiLevel = data_02104f4c.wifiLevel;
+        u32 schoolLevel = gSave.level;
+        u32 wifiLevel = gSave.wifiLevel;
 
         level = wifiLevel;
         if (wifiLevel <= schoolLevel) {
@@ -243,9 +243,9 @@ int Ov017_InitCloset(void) {
                 results[kind] += (u8)record[kind - 4];
             }
         }
-        results[0] += data_02104f4c.wins;
-        results[1] += data_02104f4c.losses;
-        results[2] += data_02104f4c.draws;
+        results[0] += gSave.wins;
+        results[1] += gSave.losses;
+        results[2] += gSave.draws;
         if (results[0] + results[1] + results[2] >= 100) {
             PlayerTitle_Unlock(TITLE_DUEL_ADMIRER);
         }
@@ -259,9 +259,9 @@ int Ov017_InitCloset(void) {
 
     /* Now the numbers of spirits, disks and clothes. The last disk and the last kind of clothes do
      * not count. */
-    monsters = Ov017_CountBits(data_02104f4c.spirits);
-    spells = Ov017_CountBits((u16)data_02104f4c.disks & 0x7f);
-    traps = Ov017_CountBits(data_02104f4c.clothes & 0x7ff);
+    monsters = Ov017_CountBits(gSave.spirits);
+    spells = Ov017_CountBits((u16)gSave.disks & 0x7f);
+    traps = Ov017_CountBits(gSave.clothes & 0x7ff);
     if (monsters >= 8) {
         PlayerTitle_Unlock(TITLE_SPIRIT_FRIEND);
     }
@@ -283,7 +283,7 @@ int Ov017_InitCloset(void) {
     /* And the number of spirits on the third level or higher. */
     monsters = 0;
     for (i = 0; i < SPIRITS; i++) {
-        if (data_02104f4c.spiritStates[i].level >= 2) {
+        if (gSave.spiritStates[i].level >= 2) {
             monsters++;
         }
     }

@@ -3,7 +3,7 @@
  * The lower screen lists the people the player has met in a duel, with the number of duels won,
  * lost and drawn, and an icon for the place where they are. The upper screen shows the portrait,
  * the name, the deck and the strength of the chosen one. With the "go" button the player walks
- * there: the scene ends and the map takes the duelist from data_021040ac. Without duelists a dialog
+ * there: the scene ends and the map takes the duelist from gSharedState. Without duelists a dialog
  * says so and the scene ends.
  *
  * The files are in /MyRoom/PDA ("senseki" is a record of results); the table of scenes in main
@@ -195,16 +195,16 @@ extern int Ov019_UpdateDialog(Dialog *dialog);
 extern int Ov019_AddDialogSprites(Dialog *dialog);
 
 extern int Duelist_GetRecord(int duelist, int kind);
-extern int func_02019210(int duelist);      /* the same number for all numbers of one person */
+extern int Duelist_GetPerson(int duelist);      /* the same number for all numbers of one person */
 extern int func_02018dcc(int duelist);      /* ListEntry.showPlace */
 extern int func_0201b690(int duelist);      /* ListEntry.place */
-extern int func_02018abc(int chapter);      /* one of eight parts, from 1 */
-extern int func_020117e4(int duelist, int unk1, int chapter, int part, int unk4);    /* the deck */
-extern char *func_02011a14(int deck);       /* its name */
-extern u32 func_02011a7c(int deck);         /* its level */
-extern int func_02018d1c(int level);        /* the number of stars */
+extern int Story_GetPhase(int chapter);      /* one of eight parts, from 1 */
+extern int Deck_ChooseForPerson(int duelist, int unk1, int chapter, int part, int unk4);    /* the deck */
+extern char *Deck_GetName(int deck);       /* its name */
+extern u32 Deck_GetLevel(int deck);         /* its level */
+extern int Deck_LevelToStars(int level);        /* the number of stars */
 
-extern u32 func_02019124(void);             /* the time of the day */
+extern u32 SysWork_GetTime(void);             /* the time of the day */
 #define DAY_OVER 0xff
 
 /* What it stands for is not known; with it the player can still go out when the day is over. */

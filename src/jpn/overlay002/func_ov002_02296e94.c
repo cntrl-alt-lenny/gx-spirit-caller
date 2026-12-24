@@ -1,11 +1,11 @@
 /* func_ov002_02296e94: side-selected table lookup (data_ov002_022cf08c
- * row + func_ov002_0220ea10's local[side]) gates two func_ov002_021bad9c
+ * row + func_ov002_0220ea10's local[side]) gates two Ov002_CountActiveCardsOf
  * threshold checks (0x1964, 0x1982).
  */
 #include "ov002_core.h"
 
 extern void func_ov002_0220ea10(void *p, int *out);
-extern int func_ov002_021bad9c(int a, int b, int c);
+extern int Ov002_CountActiveCardsOf(int a, int b, int c);
 
 typedef struct {
     unsigned short pad0;
@@ -24,9 +24,9 @@ int func_ov002_02296e94(Ov002_02296fa4_Arg *p, int unused1) {
         return 1;
     }
 
-    if (func_ov002_021bad9c(p->side, 0x1964, -1) != 0) {
+    if (Ov002_CountActiveCardsOf(p->side, 0x1964, -1) != 0) {
         return 1;
     }
 
-    return func_ov002_021bad9c(p->side, 0x1982, -1) != 0;
+    return Ov002_CountActiveCardsOf(p->side, 0x1982, -1) != 0;
 }

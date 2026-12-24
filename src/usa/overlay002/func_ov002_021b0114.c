@@ -3,7 +3,7 @@
 struct T { int a; int b; };
 
 extern struct T data_ov002_022cd65c;
-extern void func_ov002_021d46ac(unsigned short a, unsigned short b, unsigned short c, unsigned short d);
+extern void Ov002_QueueCommand(unsigned short a, unsigned short b, unsigned short c, unsigned short d);
 
 void func_ov002_021b0114(int arg0) {
     int v;
@@ -20,5 +20,5 @@ void func_ov002_021b0114(int arg0) {
         v = 2;
     }
     data_ov002_022cf08c.winner = v;
-    func_ov002_021d46ac((unsigned short)((arg0 != 0 ? 0x8000 : 0) | 0x23), 0xb, z, z);
+    Ov002_QueueCommand((unsigned short)((arg0 != 0 ? 0x8000 : 0) | 0x23), 0xb, z, z);
 }

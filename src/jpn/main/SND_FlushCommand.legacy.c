@@ -3,7 +3,7 @@
 #include <nitro/os_time.h>
 #include <nitro/pxi.h>
 
-extern int RequestCommandProc(void);
+extern void RequestCommandProc(void);
 typedef struct Node { struct Node *next; } Node;
 extern Node *SND_RecvCommandReply(int);
 extern Node *data_021a6674, *data_021a6678; extern int data_021a6684, data_021a6688, data_021a668c;

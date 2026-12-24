@@ -1,6 +1,6 @@
-/* func_ov002_0226349c: thunk — `func_ov002_022630b0` with r1 = 0x1643.
+/* func_ov002_0226349c: thunk — `Ov002_ScanBothMonsterEffects` with r1 = 0x1643.
  *
- *     ldr ip, =func_ov002_022630b0
+ *     ldr ip, =Ov002_ScanBothMonsterEffects
  *     ldr r1, =0x1643
  *     bx  ip
  *
@@ -8,8 +8,8 @@
  * rot-8 immediate, so mwcc loads via pool.
  */
 
-extern int func_ov002_022630b0(int a, int b);
+extern int Ov002_ScanBothMonsterEffects(int a, int b);
 
 int func_ov002_0226349c(int a, int _unused, int c, int d) {
-    return func_ov002_022630b0(a, 0x1643);
+    return Ov002_ScanBothMonsterEffects(a, 0x1643);
 }

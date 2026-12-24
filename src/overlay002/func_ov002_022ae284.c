@@ -1,7 +1,7 @@
-extern int func_ov002_0225929c(int);
+extern int func_ov002_0225929c(void);
 
 int func_ov002_022ae284(int a) {
-    int result = func_ov002_0225929c(a);
+    int result = func_ov002_0225929c();
     switch (result) {
         case 2:
         case 3:

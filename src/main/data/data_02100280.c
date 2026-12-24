@@ -2,7 +2,7 @@
  * "gpiCallback.c" (13 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
  * Reader(s): func_02058334 (relocs.txt from:0x02058520 kind:load
- * to:0x02100280); func_020585d4 (relocs.txt from:0x020586bc kind:load
+ * to:0x02100280); Gpi_QueueError (relocs.txt from:0x020586bc kind:load
  * to:0x02100280).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02100280-0x02100290.

@@ -32,7 +32,7 @@ int Ov016_DoMenuAction(FriendMenu *menu, int action) {
             Ov016_OpenRoster(&gOv016_Roster);
             PLAY_SOUND(SOUND_DECIDE);
         } else {
-            Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, func_0202c06c(TEXT_NO_FRIENDS));
+            Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, GameText_Get(TEXT_NO_FRIENDS));
             PLAY_SOUND(SOUND_UNABLE);
         }
         break;

@@ -21,11 +21,11 @@ struct Func021f84ecSelf {
     struct Func021f84ecF4 f4;
 };
 
-extern int func_ov002_021b99c8(unsigned int bit, unsigned int field9);
+extern int Ov002_FindInHand(unsigned int bit, unsigned int field9);
 extern void func_ov002_021d7b50(unsigned int bit, int n);
 
 int func_ov002_021f83fc(struct Func021f84ecSelf *self) {
-    int n = func_ov002_021b99c8(self->f2.bit0, self->f4.field9);
+    int n = Ov002_FindInHand(self->f2.bit0, self->f4.field9);
     if (n >= 0) {
         func_ov002_021d7b50(self->f2.bit0, n);
     }

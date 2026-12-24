@@ -3,11 +3,11 @@
  *
  * Kept as assembly: it uses the clz instruction, which the compiler does not make from plain C. */
 
-extern void InitCharCanvas(void);
+extern void InitCharCanvas(void *dst, int a, int b, int c, int p0, int p4, int p8, int pc, int p10);
 extern unsigned char data_020bede8[4][4][2];
-extern void DrawGlyph1D(void);
-extern void ClearContinuous(void);
-extern void ClearArea1D(void);
+extern void DrawGlyph1D(void *img, void *out, int x, int y, int n, void *src);
+extern void ClearContinuous(void *img, unsigned int v);
+extern void ClearArea1D(void *s, unsigned int color, int x, int y, int w, int h);
 
 asm void NNS_G2dCharCanvasInitForOBJ1D(void *canvas, int chars, int width, int height, int bpp) {
     nofralloc

@@ -7,9 +7,9 @@ typedef struct {
     unsigned short  f_12;
 } state_02038594_t;
 
-extern state_02038594_t data_0219b200;
+extern state_02038594_t gSound;
 
 void func_02038544(int flag) {
-    data_0219b200.f_12 &= ~0x8u;
-    if (flag != 0) data_0219b200.f_12 |= 0x8u;
+    gSound.f_12 &= ~0x8u;
+    if (flag != 0) gSound.f_12 |= 0x8u;
 }

@@ -15,7 +15,7 @@ void Ov017_AddTextSprites(int x, int y, int tile, int palette, int width) {
     do {
         sprite.attr01 = attr0 | ATTR01_X(x);
         sprite.attr2 = tile | ATTR2_PALETTE(palette);
-        MIi_CpuCopy16(&sprite, func_02005d90(ENGINE_SUB, 0), SPRITE_SIZE);
+        MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
         x += 32;
         tile += 2;
     } while (++i < count);

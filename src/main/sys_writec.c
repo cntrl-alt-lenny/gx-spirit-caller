@@ -2,7 +2,7 @@
  * to a debugger/kernel hook. swi is privileged, no C equivalent.
  */
 
-asm void sys_writec(void) {
+asm void sys_writec(const char *c) {
     nofralloc
     str     lr, [sp, #-0x4]!
     mov     r1, r0

@@ -1,1 +1,3 @@
-char data_ov006_0225df3c[288];
+#include "game/ov006_core.h"
+
+Popup data_ov006_0225df3c;

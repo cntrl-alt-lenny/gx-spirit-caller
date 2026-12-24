@@ -2,7 +2,8 @@
  * inner body. The "start" and "a" values the disassembly carries in
  * callee-saved regs never change from 0 across the whole function. */
 extern int func_ov002_0225764c(int arg0, int j, int i);
-extern void func_ov002_021d5a08(int arg0, int j, int i, int f0, int two, int a);
+extern int func_ov002_021d5a08(int arg0, int j, int i, unsigned short f0,
+                               unsigned short two, unsigned short a);
 
 int func_ov002_02215344(void *arg0) {
     int j;

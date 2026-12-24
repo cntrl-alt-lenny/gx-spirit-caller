@@ -7,10 +7,10 @@
  */
 
 extern int func_ov002_021b0a2c(void *self);
-extern int func_ov002_021b0a74(void *self, int arg);
+extern void func_ov002_021b0a74(void *self, int arg);
 
-int func_ov002_021b0afc(void *self, int arg) {
+void func_ov002_021b0afc(void *self, int arg) {
     int n = func_ov002_021b0a2c(self);
-    if (arg <= n) return n;
-    return func_ov002_021b0a74(self, arg);
+    if (arg <= n) return;
+    func_ov002_021b0a74(self, arg);
 }

@@ -15,7 +15,7 @@ typedef struct {
     char pad[2];
     unsigned short field_2, field_4, field_6;
 } func_0207ae74_t;
-extern State *data_021a07ac;
+extern State *gWcmWork;
 /* The IRQ assembly primitive returns the old mask in r0. */
 extern void WcmConfigure(u32 *p, int arg);
 extern int WM_Init(int a0, int a1);
@@ -26,7 +26,7 @@ extern void WcmWmcbCommon(void *arg);
 
 int WCM_StartupAsync(u32 *p, int arg) {
     int mask = OS_DisableIrq();
-    State *s = data_021a07ac;
+    State *s = gWcmWork;
     if (s == 0) {
         OS_RestoreIrq(mask);
         return 1;
@@ -45,7 +45,7 @@ int WCM_StartupAsync(u32 *p, int arg) {
         OS_RestoreIrq(mask);
         return 1;
     }
-    switch (WM_Init((int)data_021a07ac, (unsigned short)data_021a07ac->mode)) {
+    switch (WM_Init((int)gWcmWork, (unsigned short)gWcmWork->mode)) {
     case 3:
         WcmSetPhase(11);
         OS_RestoreIrq(mask);
@@ -81,7 +81,7 @@ int WCM_StartupAsync(u32 *p, int arg) {
     switch (WM_Enable((int)WcmWmcbCommon)) {
     case 2:
         WcmSetPhase(2);
-        data_021a07ac->status = 1;
+        gWcmWork->status = 1;
         break;
     case 8:
         WcmSetPhase(12);

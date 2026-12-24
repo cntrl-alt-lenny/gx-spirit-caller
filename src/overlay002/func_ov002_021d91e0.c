@@ -1,25 +1,25 @@
 #include "game/ov002_duel.h"
 
 extern int func_ov002_021b9e00(int arg0, int arg1);
-extern int func_ov002_021b9ecc(int a, int b);
-extern int func_020310d8(int x);
-extern int func_ov002_021baca8(int a0, int a1, int a2);
-extern void func_ov002_021d479c(u16 a0, u16 a1, u16 a2, u16 a3);
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_GetSlotCardId(int a, int b);
+extern int Card_GetMaxCounters(int x);
+extern int Ov002_IsCardActiveAt(int a0, int a1, int a2);
+extern void Ov002_QueueCommand(u16 a0, u16 a1, u16 a2, u16 a3);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
 void func_ov002_021d91e0(int a, int b, int c) {
     int v = func_ov002_021b9e00(a,b);
-    int limit = func_020310d8(func_ov002_021b9ecc(a,b));
+    int limit = Card_GetMaxCounters(Ov002_GetSlotCardId(a,b));
     if (limit == 0) return;
     if (c > 0) {
         if ((data_ov002_022cf16c.players[a & 1].slots[b].flags >> 6) & 1) return;
         if (v < limit) {
-            func_ov002_021d479c((u16)((a ? 0x8000 : 0) | 0x3c), (u16)b, (short)c, 0);
+            Ov002_QueueCommand((u16)((a ? 0x8000 : 0) | 0x3c), (u16)b, (short)c, 0);
         }
-        if (func_ov002_021baca8(a,b,0x1817) && v < 5 && v + c >= 5) {
-            func_ov002_021d59cc(a,b,0x181a,(u16)(((unsigned char)((data_ov002_022cf16c.turnPlayer == a) + 1) << 4) | 2),0);
+        if (Ov002_IsCardActiveAt(a,b,0x1817) && v < 5 && v + c >= 5) {
+            Ov002_QueueAddSlotEffect(a,b,0x181a,(u16)(((unsigned char)((data_ov002_022cf16c.turnPlayer == a) + 1) << 4) | 2),0);
         }
-        if (func_ov002_021baca8(a,b,0x16de) && v < 4 && v + c >= 4) {
+        if (Ov002_IsCardActiveAt(a,b,0x16de) && v < 4 && v + c >= 4) {
             Ov002CardWord *p = &data_ov002_022cf16c.players[a & 1].slots[b].card;
             u32 sign = ((u32)a << 31) & 0x80000000;
             u16 id = p->id;
@@ -30,6 +30,6 @@ void func_ov002_021d91e0(int a, int b, int c) {
             func_ov002_021e30b4(sign, power, 0);
         }
     } else if (v > 0) {
-        func_ov002_021d479c((u16)((a ? 0x8000 : 0) | 0x3c), (u16)b, (short)c, 0);
+        Ov002_QueueCommand((u16)((a ? 0x8000 : 0) | 0x3c), (u16)b, (short)c, 0);
     }
 }

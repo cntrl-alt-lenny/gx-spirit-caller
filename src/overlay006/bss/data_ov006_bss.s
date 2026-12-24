@@ -1,14 +1,10 @@
-; Cluster A .bss wave 2 — overlay 6 (brief 118 self-extend).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 2 .bss symbols, range 0x021cf140..0x021cf174.
-; split from the original single-TU cluster to carve out matched symbols (fragment 1 of 5, cm-bss-convert-1).
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-2).
+; Deck building: variables without a value at the start.
 
         .bss
 
-        .global data_ov006_021cf140
-data_ov006_021cf140:
+        .global gOv006_DeckEdit
+gOv006_DeckEdit:
         .space 0x18
-        .global data_ov006_021cf158
-data_ov006_021cf158:
+        .global gOv006_TypedName
+gOv006_TypedName:
         .space 0x1c

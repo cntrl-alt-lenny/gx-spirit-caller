@@ -51,11 +51,11 @@ struct OSThread {
     u32 unk98;
     OSThreadQueue joiners; /* 0x9c: woken by OS_DestroyThread when it ends */
     u32 unkA4[3];
-    void *sleepAlarm; /* 0xb0: the alarm on the stack of func_02091768 */
+    void *sleepAlarm; /* 0xb0: the alarm on the stack of OS_Sleep */
     u8 unkB4[0xc];
 };
 
-/* The scheduler's state, data_021a63d0. Evidence: OSi_RescheduleThread. */
+/* The scheduler's state, gOsThreadInfo. Evidence: OSi_RescheduleThread. */
 typedef struct OSThreadInfo {
     u16 switchPending;
     u16 switchBlocked;

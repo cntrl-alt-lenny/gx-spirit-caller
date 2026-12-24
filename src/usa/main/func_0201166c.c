@@ -1,7 +1,7 @@
-extern const short data_020bee8c[];
+extern const short gSinCosTable[];
 void func_0201166c(int *m, int angle) {
-    int s = data_020bee8c[(angle >> 4) * 2];
-    int c = data_020bee8c[(angle >> 4) * 2 + 1];
+    int s = gSinCosTable[(angle >> 4) * 2];
+    int c = gSinCosTable[(angle >> 4) * 2 + 1];
     m[0] = c;
     m[1] = 0;
     m[2] = -s;

@@ -16,14 +16,14 @@ typedef struct {
 
 extern Obj *func_ov002_022a6324(void *self, int a, int b, int c);
 extern void func_ov002_022a60f4(void *self, int a, int b, int c);
-extern int func_02037208(int a, int b, int c, int d);
+extern int Sound_PlayEffect(int a, int b, int c, int d);
 
 void func_ov002_022a6480(void *self, Bits *p) {
     Obj *o = func_ov002_022a6324(self, p->a, p->b, p->c);
     if (o != 0) {
         o->fa = *(u16 *)p;
         o->f4 = 8;
-        func_02037208(0x35, -1, 0, 1);
+        Sound_PlayEffect(0x35, -1, 0, 1);
     }
     func_ov002_022a60f4(self, p->a, p->b, p->c);
 }

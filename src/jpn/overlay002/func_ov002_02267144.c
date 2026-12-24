@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern int func_ov002_021b3dec(int a, int b, int c);
+extern int Ov002_SlotHasEffect(int a, int b, int c);
 extern int func_ov002_021e2fc4(unsigned int a, unsigned int b, int c);
 
 int func_ov002_02267144(unsigned int a, int b) {
@@ -8,7 +8,7 @@ int func_ov002_02267144(unsigned int a, int b) {
     Ov002CardWord *e;
     unsigned int key;
     Ov002Player *row;
-    if (func_ov002_021b3dec(a, 0xb, b) == 0) {
+    if (Ov002_SlotHasEffect(a, 0xb, b) == 0) {
         i = 0;
         if (data_ov002_022cf08c.players[a & 1].graveCount > i) {
             row = &data_ov002_022cf08c.players[a & 1];

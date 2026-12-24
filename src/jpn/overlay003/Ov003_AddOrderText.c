@@ -11,7 +11,7 @@ void Ov003_AddOrderText(Janken *janken, int side, int order, int palette, int x)
     for (i = 0; i < ORDER_TEXT_SPRITES; i++) {
         sprite.attr01 = ATTR01_Y(y) | ATTR01_32X16 | ATTR01_X(left + 20);
         sprite.attr2 = tile | ATTR2_PRIORITY(1) | ATTR2_PALETTE(palette);
-        MIi_CpuCopy16(&sprite, func_02005d90(engine, 0), SPRITE_SIZE);
+        MIi_CpuCopy16(&sprite, SpriteList_Add(engine, 0), SPRITE_SIZE);
         left += 32;
         tile += 2;
     }

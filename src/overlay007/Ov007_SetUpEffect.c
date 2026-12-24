@@ -7,14 +7,14 @@ int Ov007_SetUpEffect(EffectView *view, Script *effect, int look) {
     void *object;
 
     for (i = 0;; i++) {
-        object = (void *)func_02021660(effect, OBJECT_3D, i);
+        object = (void *)Script_FindObject(effect, OBJECT_3D, i);
         if (!object) {
             break;
         }
-        func_020216b0(object, VALUE_LOOK, look);
-        func_020216b0(object, VALUE_X, 0);
-        func_020216b0(object, VALUE_Y, 0);
-        func_020216b0(object, VALUE_Z, -26);
+        ScriptObject_SetValue(object, VALUE_LOOK, look);
+        ScriptObject_SetValue(object, VALUE_X, 0);
+        ScriptObject_SetValue(object, VALUE_Y, 0);
+        ScriptObject_SetValue(object, VALUE_Z, -26);
     }
     return 1;
 }

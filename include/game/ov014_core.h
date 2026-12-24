@@ -9,6 +9,7 @@
 #ifndef GAME_OV014_CORE_H_
 #define GAME_OV014_CORE_H_
 
+#include "ov005_core.h"
 #include "scene2d.h"
 
 /* Texts of the game. */
@@ -177,11 +178,6 @@ extern int Ov014_CloseDialog(YesNoDialog *dialog);
 extern int Ov014_UpdateDialog(YesNoDialog *dialog);
 extern int Ov014_AddDialogSprites(YesNoDialog *dialog);
 
-/* The name keyboard of overlay 5. */
-enum { KEYBOARD_NAME = 0, KEYBOARD_FIRST_NAME = 3 };
-extern int func_ov005_021acfb0(void);                       /* runs it; 1 at the end */
-extern int func_ov005_021ad018(char *text, int kind);       /* the text to change */
-extern int func_ov005_021ad030(char *fontMemory, int size); /* where to load its font */
-extern void func_0200197c(int fonts, char *memory, int size);   /* loads fonts to a given place */
+extern void Text_LoadFontsTo(int fonts, char *memory, int size);   /* loads fonts to a given place */
 
 #endif /* GAME_OV014_CORE_H_ */

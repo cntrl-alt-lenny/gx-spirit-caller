@@ -1,7 +1,7 @@
 extern char *GetSystemWork(void);
-extern int func_02019034(void);
-extern int func_020195ec(void);
-extern int func_0201b7e0(int *o);
+extern int SysWork_GetDay(void);
+extern int SysWork_GetDuelResult(void);
+extern int StoryEvent_GetTrigger(int *o);
 
 struct Bit02014b28 {
     unsigned int b0 : 1;
@@ -34,10 +34,10 @@ void func_02014b28(int *o) {
 state1:
     *(int *)(sw + 0x924) = 3;
 state3:
-    if (func_0201b7e0(o) != 4) {
+    if (StoryEvent_GetTrigger(o) != 4) {
         return;
     }
-    if ((unsigned int)func_02019034() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) {
+    if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) {
         return;
     }
     o[2] = 0x000b0100;
@@ -50,7 +50,7 @@ state2:
     if (((struct Bit02014b28 *)(sw + 0x8e0))->b0 != 0) {
         return;
     }
-    if (func_020195ec() == 0) {
+    if (SysWork_GetDuelResult() == 0) {
         o[2] = 0x000b0102;
     } else {
         o[2] = 0x000b0101;

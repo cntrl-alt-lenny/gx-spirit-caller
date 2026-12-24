@@ -12,19 +12,19 @@ void func_02049fb0(int code, int out)
     int index;
     switch (code) {
     case 8:
-        func_02067280(out, func_0204987c()->unk14);
+        func_02067280(out, DwcMatch_GetWork()->unk14);
         return;
     case 10:
-        func_02067280(out, func_0204987c()->unk16);
+        func_02067280(out, DwcMatch_GetWork()->unk16);
         return;
     case 50:
-        func_02067280(out, func_0204987c()->unk1f8);
+        func_02067280(out, DwcMatch_GetWork()->unk1f8);
         return;
     case 51:
-        func_02067280(out, func_0204987c()->mode);
+        func_02067280(out, DwcMatch_GetWork()->mode);
         return;
     case 52:
-        func_02067280(out, func_0204987c()->unk20);
+        func_02067280(out, DwcMatch_GetWork()->unk20);
         return;
     case 53:
         func_02067280(out, 3);

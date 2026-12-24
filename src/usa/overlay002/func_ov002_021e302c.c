@@ -9,7 +9,7 @@ struct Card {
 };
 struct Global { char pad[0x5d4]; u32 count; u32 other; unsigned char kinds[32]; u32 values[32]; };
 extern struct Global data_ov002_022ce1a8;
-extern int func_ov002_02257a60(void *p, void *q);
+extern int Ov002_CanActivateEffect(void *p, void *q);
 extern void func_ov002_021e2d90(int mode, u32 packed, int index, u32 value);
 void func_ov002_021e302c(u32 packed, int index) {
     struct Card card = {0};
@@ -30,7 +30,7 @@ void func_ov002_021e302c(u32 packed, int index) {
         for (i=0; i<data_ov002_022ce1a8.count; i++) {
             card.kind = data_ov002_022ce1a8.kinds[i];
             card.value = data_ov002_022ce1a8.values[i];
-            if (func_ov002_02257a60(&card, 0)) {
+            if (Ov002_CanActivateEffect(&card, 0)) {
                 func_ov002_021e2d90(0, ((card.side << 31) & 0x80000000) | ((card.kind << 25) & 0x7e000000) | ((card.flag14 << 24) & 0x1000000) | ((card.flags << 21) & 0xe00000) | ((card.slot << 16) & 0x1f0000) | card.id, index, card.value);
                 return;
             }

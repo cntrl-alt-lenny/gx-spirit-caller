@@ -4,8 +4,9 @@ struct Ov002Self { u16 f0; u16 b0:1; };
 struct Self0220e650 { u16 f0; u16 b0:1; u16 mid:13; u16 b14:1; u16 b15:1; u16 _pad4; u16 f6_lo:8; u16 f6_hi:8; };
 extern struct { char pad[0x5a8]; int state; } data_ov002_022ce288;
 
-extern int func_ov002_021bd364(int player, int arg1);
-extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1, int arg2, int arg3, u16 arg4, u16 arg5);
+extern int Ov002_CountInGraveByType(int player, int arg1);
+extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1,
+                               int arg2, u16 arg3, u16 arg4, u16 arg5);
 extern int func_ov002_0220e650(struct Self0220e650 *self);
 int func_ov002_0221ea24(struct Ov002Self *self) {
     int total;
@@ -16,9 +17,9 @@ int func_ov002_0221ea24(struct Ov002Self *self) {
         break;
     case 0x7f:
         total = 0;
-        total += func_ov002_021bd364(self->b0, 0xb) * 200;
-        total += func_ov002_021bd364(self->b0, 0xd) * 200;
-        total += func_ov002_021bd364(self->b0, 0x10) * 200;
+        total += Ov002_CountInGraveByType(self->b0, 0xb) * 200;
+        total += Ov002_CountInGraveByType(self->b0, 0xd) * 200;
+        total += Ov002_CountInGraveByType(self->b0, 0x10) * 200;
         if (total == 0) return 0;
         for (i = 0; i < 5; i++) {
             if (data_ov002_022cf16c.players[(1 - self->b0) & 1].slots[i].card.id && data_ov002_022cf16c.players[(1 - self->b0) & 1].slots[i].active) {

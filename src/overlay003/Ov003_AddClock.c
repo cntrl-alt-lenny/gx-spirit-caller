@@ -8,7 +8,7 @@
 void Ov003_AddClock(Janken *janken) {
     int isHidden = 0;
     int isOpponent = gOv003_SceneState.result < 0;
-    int control = data_02104cec[data_021040ac.player ^ isOpponent];
+    int control = data_02104cec[gSharedState.player ^ isOpponent];
     int blink;
 
     switch (control) {

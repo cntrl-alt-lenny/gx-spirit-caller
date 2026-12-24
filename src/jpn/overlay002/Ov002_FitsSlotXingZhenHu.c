@@ -1,0 +1,18 @@
+#include "../game/ov002_duel.h"
+
+typedef struct {
+    unsigned short id;
+    unsigned short side:1;
+    unsigned short rest:15;
+} Card;
+
+extern int Ov002_IsTrapMonster(int a0, int a1);
+extern int func_ov002_021c1e10(Card *card, int side, int slot);
+int Ov002_FitsSlotXingZhenHu(Card *card, int side, int slot) {
+    if (slot < 5) {
+        if (Ov002_IsTrapMonster(side, slot) == 0) return 0;
+    }
+    if (data_ov002_022cf08c.players[side & 1].slots[slot].card.id == 0) return 0;
+    if (data_ov002_022cf08c.players[side & 1].slots[slot].active != 0) return 0;
+    return func_ov002_021c1e10(card, side, slot) != 0;
+}

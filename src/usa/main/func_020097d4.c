@@ -7,11 +7,11 @@ typedef struct {
     unsigned int value;
 } Work_020097f0;
 extern State_020097f0 data_0210585c;
-extern Work_020097f0 data_02104e5c;
+extern Work_020097f0 gSaveState;
 extern int func_0201a3b8(void);
 extern int func_0201a464(void);
 
-unsigned int func_020097d4(void)
+unsigned int PackShop_GetPacksOnSale(void)
 {
     unsigned int flags = 0;
     int i;
@@ -38,17 +38,17 @@ unsigned int func_020097d4(void)
     case 4: flags |= 0x40;
     case 2: flags |= 0x10;
     }
-    if (data_02104e5c.value >= 7) flags |= 0x80;
-    if (data_02104e5c.value >= 24) flags |= 0x800;
-    if (data_02104e5c.value >= 40) flags |= 0x40000;
-    if (data_02104e5c.value >= 45) flags |= 0x100000;
+    if (gSaveState.value >= 7) flags |= 0x80;
+    if (gSaveState.value >= 24) flags |= 0x800;
+    if (gSaveState.value >= 40) flags |= 0x40000;
+    if (gSaveState.value >= 45) flags |= 0x100000;
     if (func_0201a3b8()) {
-        if (data_02104e5c.value >= 11) flags |= 0x20;
-        if (data_02104e5c.value >= 18) flags |= 0x8000;
+        if (gSaveState.value >= 11) flags |= 0x20;
+        if (gSaveState.value >= 18) flags |= 0x8000;
     }
     if (func_0201a464()) {
-        if (data_02104e5c.value >= 11) flags |= 0x2000;
-        if (data_02104e5c.value >= 18) flags |= 0x10000;
+        if (gSaveState.value >= 11) flags |= 0x2000;
+        if (gSaveState.value >= 18) flags |= 0x10000;
     }
     return flags;
 }

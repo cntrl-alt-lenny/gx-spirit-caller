@@ -11,8 +11,8 @@ struct State {
     int field70;
     int field74;
 };
-extern struct State *data_0219daec;
-extern int func_02045280(void);
+extern struct State *gDwcControl;
+extern int Dwc_HasError(void);
 extern int func_02045678(void);
 extern int func_020459c4(unsigned short *arr);
 extern void func_020466f4(int arg);
@@ -23,23 +23,23 @@ int func_0204706c(unsigned short *text, int unused, int a, int b)
 {
     unsigned int len;
     if (text == 0) return 0;
-    if (func_02045280() != 0 || data_0219daec->state != 0) return 0;
-    data_0219daec->field70 = a;
-    data_0219daec->field74 = b;
+    if (Dwc_HasError() != 0 || gDwcControl->state != 0) return 0;
+    gDwcControl->field70 = a;
+    gDwcControl->field74 = b;
     if (text == 0 || *text == 0) {
         len = 0;
     } else {
-        MIi_CpuClear16(0, data_0219daec->text, 0x34);
+        MIi_CpuClear16(0, gDwcControl->text, 0x34);
         if ((unsigned int)func_020459c4(text) > 25) len = 25;
         else len = func_020459c4(text);
-        MIi_CpuCopy16(text, data_0219daec->text, len * 2);
+        MIi_CpuCopy16(text, gDwcControl->text, len * 2);
     }
-    data_0219daec->text[len] = 0;
+    gDwcControl->text[len] = 0;
     if (func_02045678() != 4) {
         func_020480b4(2, -60010);
         return 1;
     }
     func_020466f4(1);
-    func_0205396c(data_0219daec->field68);
+    func_0205396c(gDwcControl->field68);
     return 1;
 }

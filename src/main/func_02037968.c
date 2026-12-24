@@ -17,12 +17,12 @@ typedef struct {
 
 typedef void (*Cb)(void);
 
-extern Mgr data_0219b2e0;
+extern Mgr gSound;
 extern int data_0219b490;   /* opaque handle object; address is passed */
 extern void func_0203991c(void);
 
 int *func_02037968(int a, int b, int c) {
-    data_0219b2e0.f12 |= 2;
+    gSound.f12 |= 2;
     OS_CreateThread(&data_0219b490, func_0203991c, 0, a + b, b, c);
     OS_WakeupThreadDirect(&data_0219b490);
     return &data_0219b490;

@@ -5,9 +5,9 @@ struct Slot { u32 pad[14]; u16 h38; u16 pad3a; u32 w3c; u32 w40; };
 struct Ctx { char pad[0xcec]; int w; };
 extern char data_ov002_022cf16c[];
 extern struct Ctx data_ov002_022d016c;
-extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
-extern void func_ov002_021df62c(int arg0, int arg1, int idx);
-extern int func_ov002_021df938(int side, int amount, int check, int card);
+extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
+extern void Ov002_QueueCardActivation(int arg0, int arg1, int idx);
+extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
 int func_ov002_0225490c(void)
 {
     int result = 0;
@@ -21,11 +21,11 @@ int func_ov002_0225490c(void)
         for (j = 5; j < 10; j++) {
             if (q->id == 0x1306 && p->w3c != 0) {
                 u32 f;
-                func_ov002_021d90c0(player, j, 0);
+                Ov002_QueueSetSlotCounter(player, j, 0);
                 f = p->w40;
                 if (p->h38 & ~((f >> 6) & 1) & ~(((f >> 1) | (f >> 2)) & 1)) {
-                    func_ov002_021df62c(player, j, q->idx * 2 + q->flag);
-                    func_ov002_021df938(1-player, p->w3c * 500, 1, 0x1306);
+                    Ov002_QueueCardActivation(player, j, q->idx * 2 + q->flag);
+                    Ov002_QueueLoseLifePointsByEffect(1-player, p->w3c * 500, 1, 0x1306);
                     result = 1;
                 }
             }

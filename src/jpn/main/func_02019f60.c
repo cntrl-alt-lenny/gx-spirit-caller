@@ -1,8 +1,8 @@
 extern char *GetSystemWork(void);
-extern void func_02019cac(int i, void *buf);
-extern int func_02019e70(int i);
-extern int func_0201a13c(int a);
-extern int func_020195d0(int i);
+extern int Duelist_ListClosetItems(int i, void *buf);
+extern int Duelist_GetMissingItems(int i);
+extern int Spirit_GetEffect(int a);
+extern int Duelist_GetDuelCount(int i);
 
 extern signed char data_020b5a8c[];
 
@@ -18,22 +18,22 @@ int func_02019f60(int i) {
 
     (void)GetSystemWork();
     r4 = 0;
-    func_02019cac(i, buf);
-    mask = func_02019e70(i);
+    Duelist_ListClosetItems(i, buf);
+    mask = Duelist_GetMissingItems(i);
 
     for (bit = 1, j = r4; j < 2; j++, bit <<= 1) {
         if (mask & bit) {
             if (buf[j] >= 0x11) {
-                r4 = func_0201a13c(0xe);
+                r4 = Spirit_GetEffect(0xe);
             } else {
-                r4 = func_0201a13c(0xf);
+                r4 = Spirit_GetEffect(0xf);
             }
             break;
         }
     }
 
     entry = data_020b5a8c + i * 7;
-    q = func_020195d0(i) / 10;
+    q = Duelist_GetDuelCount(i) / 10;
     field6 = entry[6];
     return q + field6 + r4;
 }

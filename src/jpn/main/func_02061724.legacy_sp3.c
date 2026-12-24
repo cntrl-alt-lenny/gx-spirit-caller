@@ -1,5 +1,5 @@
 /* func_02061724: null-checked, reentrancy-guarded indirect dispatch.
- * self->f9c looked up via func_0205405c(self->f9c, arg1) to get a struct
+ * self->f9c looked up via DArray_GetItem(self->f9c, arg1) to get a struct
  * whose first field is a callback; arg2/arg3 are zeroed together unless
  * both are already nonzero; self->f24 and self->f8->f1c are bumped as
  * busy/recursion counters around the callback call; on the way out, if
@@ -25,8 +25,8 @@ struct Self02061798 {
     void *f9c;                 /* +0x9c */
 };
 
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern void *func_0205405c(void *p, int idx);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+extern void *DArray_GetItem(void *p, int idx);
 extern void func_02064a2c(SubObj02061798 *self);
 
 extern char data_02101404[];
@@ -36,11 +36,11 @@ int func_02061724(Self02061798 *self, int arg1, void *arg2, int arg3, int arg4) 
     void *cb;
 
     if (self == 0) {
-        func_020a6c60(data_02101414, data_02101404, 0, 0x12d);
+        Assert_Fail(data_02101414, data_02101404, 0, 0x12d);
     }
     if (self == 0) return 1;
 
-    cb = func_0205405c(self->f9c, arg1);
+    cb = DArray_GetItem(self->f9c, arg1);
     if (cb == 0) return 1;
 
     if (arg3 == 0) goto zero_both;

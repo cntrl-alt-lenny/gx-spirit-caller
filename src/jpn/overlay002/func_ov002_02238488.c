@@ -17,8 +17,8 @@ extern T022ce288_02238578 data_ov002_022ce1a8;
 extern char data_ov002_022cf098[];
 extern char data_ov002_022cf08c[];
 
-extern int func_ov002_021b99c8(int a, int b);
-extern void func_ov002_021e26d0(int a, int b);
+extern int Ov002_FindInHand(int a, int b);
+extern void Ov002_QueueSetHandOpen(int a, int b);
 extern void func_ov002_0226afa4(int a, int b);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
@@ -27,7 +27,7 @@ int func_ov002_02238488(void *obj) {
     int result;
     int state;
 
-    result = func_ov002_021b99c8(((F2_02238578 *)(o + 2))->bit0,
+    result = Ov002_FindInHand(((F2_02238578 *)(o + 2))->bit0,
                                   ((F14_02238578 *)(o + 0x14))->low9);
     state = data_ov002_022ce1a8.state;
 
@@ -44,7 +44,7 @@ int func_ov002_02238488(void *obj) {
             return 0;
         }
         if (result < 0) {
-            func_ov002_021e26d0(bit0, 1);
+            Ov002_QueueSetHandOpen(bit0, 1);
             return 0x6e;
         } else {
             int *arr = (int *)(data_ov002_022cf08c + (bit0 & 1) * 0x868 + 0x120);
@@ -64,7 +64,7 @@ case_6e:
 case_64:
     {
         int bit0 = ((F2_02238578 *)(o + 2))->bit0;
-        func_ov002_021e26d0(bit0, 0);
+        Ov002_QueueSetHandOpen(bit0, 0);
         return 0;
     }
 

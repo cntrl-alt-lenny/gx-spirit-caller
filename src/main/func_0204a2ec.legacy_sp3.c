@@ -14,7 +14,7 @@ typedef struct {
     int (*cb)(int, int);
     int cbarg;
 } Ctx2;
-extern void *func_020498f0(void);
+extern void *DwcMatch_GetWork(void);
 extern int func_02068cb8(void *list);
 extern void *func_02068cc8(void *list, int i);
 extern int func_02068a20(void *obj, void *d, int z);
@@ -25,8 +25,8 @@ extern int func_020459f0(int v);
 extern char data_020ff974[];
 extern char data_020ff980[];
 
-#define C ((Ctx *)func_020498f0())
-#define C2 ((Ctx2 *)func_020498f0())
+#define C ((Ctx *)DwcMatch_GetWork())
+#define C2 ((Ctx2 *)DwcMatch_GetWork())
 
 int func_0204a2ec(int arg) {
     int found;
@@ -52,7 +52,7 @@ int func_0204a2ec(int arg) {
         }
         if (C2->cb != 0) {
             Ctx2 *p = C2;
-            int v = p->cb(i, ((Ctx2 *)func_020498f0())->cbarg);
+            int v = p->cb(i, ((Ctx2 *)DwcMatch_GetWork())->cbarg);
             if (v > 0) {
                 if (v > 0x7fffff) v = 0x7fffff;
                 func_02068b1c(obj, data_020ff974, func_020459f0(0x100) | (v << 8));

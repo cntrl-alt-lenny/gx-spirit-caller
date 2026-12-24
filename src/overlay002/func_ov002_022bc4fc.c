@@ -6,9 +6,9 @@ extern int data_ov002_022d1af8[];
 extern int data_ov002_022d0f2c[];
 extern char data_ov002_022ccfd8[];
 extern char data_ov002_022ccfec[];
-extern int func_02022234(unsigned int idx, unsigned int v);
-extern int func_02036590(unsigned int id, int arg);
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Script_SetSharedValue(unsigned int idx, unsigned int v);
+extern int Sound_FadeOut(unsigned int id, int arg);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern int func_02037dc0(int modeArg, int arg1, int arg2);
 extern int func_ov002_022bc2b4(int value);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, void *end);
@@ -26,7 +26,7 @@ int func_ov002_022bc4fc(char *self) {
         char *entry;
         int sound;
         if (*(int *)(self + 0xc64) == 1 && *(int *)(self + 0xc5c) == 0)
-            func_02037208(0x8f, -1, 0, 1);
+            Sound_PlayEffect(0x8f, -1, 0, 1);
         if (*(int *)(self + 0xc64) < 30) break;
         if (*(int *)(self + 0xc5c) == 0) id = 0;
         else {
@@ -39,17 +39,17 @@ int func_ov002_022bc4fc(char *self) {
         if (entry == 0) entry = func_ov002_022bdf30(0);
         sound = *(short *)(entry + 2);
         *(int *)(self + 0xca4) = sound;
-        func_02022234(8, sound);
+        Script_SetSharedValue(8, sound);
         sound = func_ov002_022bc2b4(*(int *)(self + 0xc4c));
         if (sound != 0) {
-            func_02036590(sound, 15);
+            Sound_FadeOut(sound, 15);
             if (*(int *)(self + 0xc50) == 0) {
                 if (func_ov002_022bc2b4(*(int *)(self + 0xc5c)) != 0)
                     func_02037dc0(data_ov002_022d0f2c[0x36], 0, 15);
             }
             *(int *)(self + 0xc50) = 0;
         } else func_02037dc0(data_ov002_022d0f2c[0x36], 0, 15);
-        if (*(int *)(self + 0xc5c) != 0) func_02037208(0x8f, -1, 0, 1);
+        if (*(int *)(self + 0xc5c) != 0) Sound_PlayEffect(0x8f, -1, 0, 1);
         *(int *)(self + 0xc60) = 2;
         *(int *)(self + 0xc64) = 0;
         break;
@@ -58,12 +58,12 @@ int func_ov002_022bc4fc(char *self) {
         int delay = *(int *)(self + 0xc5c) == 0 ? 30 : 90;
         int sound;
         if (*(int *)(self + 0xc5c) != 0 && *(int *)(self + 0xc64) == 45)
-            func_02037208(0x90, -1, 0, 1);
+            Sound_PlayEffect(0x90, -1, 0, 1);
         if (*(int *)(self + 0xc64) < delay) break;
         *(int *)(self + 0xc4c) = *(int *)(self + 0xc5c);
         sound = func_ov002_022bc2b4(*(int *)(self + 0xc4c));
         if (sound != 0) {
-            func_02037208(sound, -1, 30, 1);
+            Sound_PlayEffect(sound, -1, 30, 1);
             *(int *)(self + 0xc50) = 0xf0;
         } else func_02037dc0(data_ov002_022d0f2c[0x36], 0x7f, 15);
         *(int *)(self + 0xc60) = 3;

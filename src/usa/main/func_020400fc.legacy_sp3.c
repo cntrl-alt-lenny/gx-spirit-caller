@@ -16,7 +16,7 @@ extern Settings data_020fe47c;
 extern char data_020fe56c[];
 extern char *data_0219d8f4;
 extern Record data_0219d8f8;
-extern void *data_021a62f0[];
+extern void *gOsThreadInfo[];
 extern int strcmp(const char *, const char *);
 extern int func_02042018(void *, Settings *);
 extern void DWCi_BM_GetWiFiInfo(Record *rec);
@@ -35,7 +35,7 @@ int func_020400fc(int arg) {
     *(int *)(data_0219d8f4 + 0x1004) = func_0203f770(*(void **)(data_0219d8f4 + 0x1314), data_0219d8f4 + 0x1200, (void *)((unsigned int)data_0219d8f4 + 0x11cc));
     if (*(int *)(data_0219d8f4 + 0x1004) != 0) return 4;
     if (func_02041f80(*(void **)(data_0219d8f4 + 0x1314)) != 0) return 4;
-    func_02041eb4(*(void **)(data_0219d8f4 + 0x1314), OS_GetThreadPriority(data_021a62f0[1]) - 1);
+    func_02041eb4(*(void **)(data_0219d8f4 + 0x1314), OS_GetThreadPriority(gOsThreadInfo[1]) - 1);
     return 0;
 }
 

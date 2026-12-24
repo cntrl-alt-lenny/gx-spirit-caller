@@ -60,29 +60,28 @@ typedef struct { char pad[0xb0]; u16 field; } Obj0203c70c;
 typedef struct { void *inner; } Outer_02087df4;
 struct Obj;
 struct Func02087558Self;
-extern Global data_0219b200;
-extern Obj data_0219b680[];
+extern Global gSound;
+extern Obj gSoundEntries[];
 extern GlobalAnim data_0219b2f0[];
 extern Group data_0219b470[];
 extern ctx_020919d8_t data_0219b3b0;
-extern void func_02034adc(void);
+extern void Sound_Shutdown(void);
 extern void func_020351c8(Obj *);
 extern int func_0203537c(Obj *, int);
 extern int func_0203546c(Obj *);
 extern void func_0203587c(Obj *);
 extern void func_020361fc(Obj *, int);
-extern int func_02036248(int, int);
+extern void func_02036248(int, int);
 extern int func_0203678c(u32, Obj *);
 extern int func_020372d8(Obj *);
 extern int func_02037a74(void);
 extern void func_02037c04(int, int, u16);
 extern int func_02037d70(int, int, int);
 extern int func_02037f94(int, int, u16);
-extern int func_0203808c(int, int, int, int);
+extern int Sound_SetPitch(int, int, int, int);
 extern int func_02038118(int, int);
-/* The original passes only two of the four arguments. */
-extern int func_020381fc();
-extern int func_0203820c();
+extern int func_020381fc(int a, int b);
+extern int func_0203820c(int a, int b);
 extern int func_020385a8(Anim *);
 extern int func_02038624(ShortAnim *);
 extern int func_020387c0(int, u32, int, u16);
@@ -105,13 +104,13 @@ static inline u16 getIndex(const Obj *p) { return p->index; }
 void func_02035904(void) {
     int i, n;
     int changed;
-    Obj *p = data_0219b680;
+    Obj *p = gSoundEntries;
 
-    if (data_0219b200.flags & 0x8000) {
-        i = data_0219b200.tick;
+    if (gSound.flags & 0x8000) {
+        i = gSound.tick;
         if (i == 0) i = 1;
         if (i > 4) i = 4;
-        data_0219b200.tick = i;
+        gSound.tick = i;
         changed = 0;
         for (i = 0; i < 3; i++)
             if (func_020385a8(&data_0219b2f0[i].anim)) changed = 1;
@@ -124,8 +123,8 @@ void func_02035904(void) {
                     u16 *speed;   /* a pointer: the original copies the tested value for the call */
 
                     if (p->slot < 0) continue;
-                    if ((data_0219b200.spatial & 0x80) && (p->spatial & 0x80)) func_020351c8(p);
-                    if (p->delay != 0) p->delay -= data_0219b200.tick;
+                    if ((gSound.spatial & 0x80) && (p->spatial & 0x80)) func_020351c8(p);
+                    if (p->delay != 0) p->delay -= gSound.tick;
                     mode = (p->id >> 20) & 15;
                     if (p->ctx && p->ctx->state != 1) {
                         if (p->ctx->state == 4) {
@@ -143,7 +142,7 @@ void func_02035904(void) {
                         if (mode == 4 && !func_0203c694(p->handle)) continue;
                         p->flags &= ~0x4000;
                         if (p->flags & 0x800) continue;
-                        d = &data_0219b200.defs[(u16)p->id];
+                        d = &gSound.defs[(u16)p->id];
                         func_0203537c(p, 0);
                         if (p->slot < 0) continue;
                         /* The jumps to setup and apply: the original has each block once. */
@@ -167,7 +166,7 @@ void func_02035904(void) {
                                 }
                             }
 setup:
-                            if (p->base) func_0203808c((int)p, p->base, p->pitch.frames, 0);
+                            if (p->base) Sound_SetPitch((int)p, p->base, p->pitch.frames, 0);
                             speed = &p->speed;
                             if (p->speed) func_02038118((int)p, *speed);
                             if (p->a) func_020381fc((int)p, p->a);
@@ -193,7 +192,7 @@ apply:
                         }
                         if (d->flags >> 4) {
                             int value = (15 - (d->flags >> 4)) * 127 >> 4;
-                            data_0219b200.count++;
+                            gSound.count++;
                             func_02037c04(0, value, 8);
                         }
                         continue;
@@ -224,13 +223,13 @@ apply:
                     if (func_0203546c(p)) continue;
                     if (p->slot < 0) continue;
                     if (func_020385a8(&p->pitch)) {
-                        func_0203808c((int)p, (short)(p->pitch.current >> 8), 0, 0);
+                        Sound_SetPitch((int)p, (short)(p->pitch.current >> 8), 0, 0);
                     }
                     if (changed & 1) func_02037d70((int)p, p->volume, 0);
                     if (p->active) func_0203587c(p);
                     if (!(p->flags & 1) && p->stream && p->index) {
                         u8 *s = p->stream + getIndex(p);
-                        int elapsed = p->elapsed + data_0219b200.tick;
+                        int elapsed = p->elapsed + gSound.tick;
                         while (1) {
                             int v = *s;
                             if (v == 255) {
@@ -258,11 +257,11 @@ apply:
                         func_02036248((int)p, -1);
                     }
                 }
-                if ((data_0219b200.flags & 8) && func_02037a74()) OS_WakeupThreadDirect(&data_0219b3b0);
-                if ((data_0219b200.flags & 0x2000) && !func_020372d8(0)) func_02034adc();
+                if ((gSound.flags & 8) && func_02037a74()) OS_WakeupThreadDirect(&data_0219b3b0);
+                if ((gSound.flags & 0x2000) && !func_020372d8(0)) Sound_Shutdown();
             }
         }
         NNS_SndMain();
     }
-    data_0219b200.tick = 0;
+    gSound.tick = 0;
 }

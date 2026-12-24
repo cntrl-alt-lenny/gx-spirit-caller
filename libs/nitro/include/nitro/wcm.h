@@ -12,7 +12,7 @@ extern "C" {
 void WcmSetPhase(int phase);
 void *WCMi_GetSystemWork(void);
 int WCM_GetPhase(void);
-int WcmWmReset(void);
+void WcmWmReset(void);
 
 #ifdef __cplusplus
 }

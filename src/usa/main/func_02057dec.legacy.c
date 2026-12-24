@@ -1,5 +1,5 @@
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern int func_020540cc(int v);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+extern int DArray_GetCount(int v);
 extern int func_02057ec8(void *ctx, int sock, const void *a2, int a3, int *done, int *result, char *name);
 extern int func_02058134(void *a0, void *p, signed char b);
 
@@ -11,12 +11,12 @@ int func_02057dec(void *arg0, void *arg1, int arg2) {
     int result;
 
     if (*(int *)((char *)arg1 + 0x28) == 0) {
-        func_020a6c60(data_021000ec, data_020ffff0, 0, 0xde);
+        Assert_Fail(data_021000ec, data_020ffff0, 0, 0xde);
     }
     if ((*(int *)((char *)arg1 + 0x30) - *(int *)((char *)arg1 + 0x34)) != 0) {
         goto tail;
     }
-    if (func_020540cc(*(int *)((char *)arg1 + 0x38)) != 0) {
+    if (DArray_GetCount(*(int *)((char *)arg1 + 0x38)) != 0) {
         goto tail;
     }
     {

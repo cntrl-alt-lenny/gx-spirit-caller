@@ -1,7 +1,7 @@
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021f3458(void *self);
 extern int func_ov002_021f4a84(void *self, int arg);
-extern void func_ov002_021df780(int player, int n);
+extern void Ov002_QueueLoseLifePointsAsCost(int player, int n);
 
 struct Card {
     unsigned short pad0;
@@ -17,6 +17,6 @@ int func_ov002_021f4df4(struct Card *self, int arg) {
     int r;
     if (*(int *)(data_ov002_022cf16c + (player & 1) * 0x868) <= n) return -1;
     r = func_ov002_021f4a84(self, arg);
-    if (r == 1) func_ov002_021df780(player, n);
+    if (r == 1) Ov002_QueueLoseLifePointsAsCost(player, n);
     return r;
 }

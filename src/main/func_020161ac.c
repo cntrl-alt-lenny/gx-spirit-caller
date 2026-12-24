@@ -1,13 +1,13 @@
 extern char *GetSystemWork(void);
-extern int func_020139c4(void);
-extern int func_02019034(void);
-extern int func_020190ec(void);
-extern int func_020190fc(void);
-extern int func_02019664(void);
-extern void func_0201aabc(int);
-extern void func_0201aaf4(int);
-extern void func_0201b7b4(void);
-extern int func_0201b7e0(void *o);
+extern int SysWork_GetTimeSlot(void);
+extern int SysWork_GetDay(void);
+extern int SysWork_IsWeekday(void);
+extern int SysWork_IsMondayToThursday(void);
+extern int SysWork_GetPlace(void);
+extern void SysWork_OpenPlace(int);
+extern void Academy_ClosePlace(int);
+extern void SysWork_MarkStoryDay(void);
+extern int StoryEvent_GetTrigger(void *o);
 
 struct Bit0 { unsigned int b : 1; };
 
@@ -20,45 +20,45 @@ void func_020161ac(void *o) {
 
     switch (*(int *)(w + 0x920)) {
     case 1:
-        if (func_0201b7e0(o) != 4) {
+        if (StoryEvent_GetTrigger(o) != 4) {
             return;
         }
-        if (func_020190fc() == 0) {
+        if (SysWork_IsMondayToThursday() == 0) {
             return;
         }
-        if ((unsigned int)func_02019034() < (unsigned int)(*(int *)(w + 0x8dc) + 2)) {
+        if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(w + 0x8dc) + 2)) {
             return;
         }
         *(int *)((char *)o + 8) = 0x00180100;
-        func_0201b7b4();
+        SysWork_MarkStoryDay();
         *(int *)(w + 0x8f8) |= 0x800;
         return;
     case 2:
-        if (func_020190ec() == 0) {
+        if (SysWork_IsWeekday() == 0) {
             return;
         }
-        if (func_020139c4() != 5) {
+        if (SysWork_GetTimeSlot() != 5) {
             return;
         }
-        if ((unsigned int)func_02019034() < (unsigned int)(*(int *)(w + 0x8dc) + 1)) {
+        if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(w + 0x8dc) + 1)) {
             return;
         }
-        if (func_0201b7e0(o) != 5) {
+        if (StoryEvent_GetTrigger(o) != 5) {
             return;
         }
         *(int *)((char *)o + 8) = 0x00180200;
-        func_0201aabc(0x78);
+        SysWork_OpenPlace(0x78);
         *(int *)(w + 0x900) |= 0x1000000;
         return;
     case 3:
-        if (func_0201b7e0(o) != 3) {
+        if (StoryEvent_GetTrigger(o) != 3) {
             return;
         }
-        if (func_02019664() != 0x78) {
+        if (SysWork_GetPlace() != 0x78) {
             return;
         }
         *(int *)((char *)o + 8) = 0x00180300;
-        func_0201aaf4(0x78);
+        Academy_ClosePlace(0x78);
         return;
     }
 }

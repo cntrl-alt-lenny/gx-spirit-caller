@@ -2,8 +2,8 @@
 
 extern int func_ov002_0226d724(int id);
 extern int func_ov002_022706c8(int player, int a, int b);
-extern int func_ov002_021bc1a8(int player, int slot);
-extern int func_ov002_021bc538(int arg0);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 int func_ov002_0226d774(int a, int b) {
     int i;
     int j;
@@ -19,7 +19,7 @@ int func_ov002_0226d774(int a, int b) {
         for (j = 0; j <= 4; j++) {
             if (func_ov002_022706c8(i, j, k) != 0) {
                 if (i == a && j <= 4) {
-                    if (func_ov002_021bc1a8(i, j) != 0) flag = 1;
+                    if (Ov002_IsZoneUsable(i, j) != 0) flag = 1;
                 }
                 count--;
             }
@@ -27,7 +27,7 @@ int func_ov002_0226d774(int a, int b) {
     }
     if (count > 0) return 0;
     if (flag == 0) {
-        if (func_ov002_021bc538(a) == 0) return 0;
+        if (Ov002_CountFreeMonsterZones(a) == 0) return 0;
     }
     return 1;
 }

@@ -1,7 +1,7 @@
 extern int maccmp(const unsigned short *, const unsigned short *);
 extern void reg_arprequest(void *, unsigned int, int);
 extern void reply_arp(char *);
-extern unsigned int data_0219ef1c;
+extern unsigned int gOwnIpAddress;
 extern unsigned short data_0219ef2c[];
 extern unsigned char data_0219eec4;
 void dispatch_arp(char *p, unsigned int size) {
@@ -10,7 +10,7 @@ void dispatch_arp(char *p, unsigned int size) {
     int same, target;
     if (size < 0x1c) return;
     if (maccmp((unsigned short *)(p + 8), data_0219ef2c) == 0) return;
-    if (data_0219ef1c == 0) return;
+    if (gOwnIpAddress == 0) return;
     if (*(unsigned short *)p != 0x100) return;
     if (*(unsigned short *)(p + 2) != 8) return;
     if (*(unsigned short *)(p + 4) != 0x406) return;
@@ -27,8 +27,8 @@ void dispatch_arp(char *p, unsigned int size) {
     c = (c >> 8) | (c << 8);
     d = (d >> 8) | (d << 8);
     dst = ((unsigned int)c << 16) | d;
-    same = src == data_0219ef1c;
-    target = data_0219ef1c == dst;
+    same = src == gOwnIpAddress;
+    target = gOwnIpAddress == dst;
     if (!same) reg_arprequest(p + 8, src, target);
     if (op == 1 && target) { reply_arp(p); return; }
     if (op == 2 && target && same) data_0219eec4 = 1;

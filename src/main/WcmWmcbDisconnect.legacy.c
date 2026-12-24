@@ -11,19 +11,19 @@ struct S0207a458 {
     unsigned short kind; /* 0x2 */
 };
 
-extern int WcmNotify(int a, void *b, int c, int d);
-extern void *data_021a088c;
+extern void WcmNotify(int a, void *b, int c, int d);
+extern void *gWcmWork;
 
 void WcmWmcbDisconnect(struct S0207a458 *self) {
     switch (self->kind) {
     case 0:
-        if (*(int *)((char *)data_021a088c + 0x2260) == 0xc) {
+        if (*(int *)((char *)gWcmWork + 0x2260) == 0xc) {
             WcmSetPhase(0xa);
             WcmWmReset();
         } else {
-            *(short *)((char *)data_021a088c + 0x2282) = 0;
+            *(short *)((char *)gWcmWork + 0x2282) = 0;
             WcmSetPhase(3);
-            WcmNotify(0, (char *)data_021a088c + 0x2140, 0, 0x83d);
+            WcmNotify(0, (char *)gWcmWork + 0x2140, 0, 0x83d);
         }
         break;
     case 1:
@@ -35,7 +35,7 @@ void WcmWmcbDisconnect(struct S0207a458 *self) {
     case 4:
     default:
         WcmSetPhase(0xb);
-        WcmNotify(7, (char *)data_021a088c + 0x2140, 0, 0x84f);
+        WcmNotify(7, (char *)gWcmWork + 0x2140, 0, 0x84f);
         break;
     }
 }

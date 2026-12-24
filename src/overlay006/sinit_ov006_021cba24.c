@@ -1,20 +1,18 @@
-/* __sinit_ov006_021cba24: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
-
+/* Constructs gOv006_Drag when the overlay is loaded, and registers its destructor. */
+#include "game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern void func_ov006_021cac08(void *obj);
-extern void func_ov006_021cac0c(void *obj);
-
-extern char data_ov006_0225e0f4[];
-extern char data_ov006_0225e100[];
+extern void Ov006_ConstructDrag(Drag *drag);
+extern void Ov006_DestroyDrag(Drag *drag);
+extern int gOv006_DragDestructor[3];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov006_021cba24(void) {
-    func_ov006_021cac08(data_ov006_0225e100);
-    __register_global_object(data_ov006_0225e100, func_ov006_021cac0c, data_ov006_0225e0f4);
+    Ov006_ConstructDrag(&gOv006_Drag);
+    __register_global_object(&gOv006_Drag, (void (*)(void *))Ov006_DestroyDrag,
+        gOv006_DragDestructor);
 }
 
 #pragma section INIT end

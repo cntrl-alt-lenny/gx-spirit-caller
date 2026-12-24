@@ -1,0 +1,27 @@
+/* SetBright(planes, brightness, frames): the planes of the sub engine, and of the main one in the
+ * next byte. */
+#include "game/ov000_story.h"
+
+int Ov000_CmdSetBright(int *args) {
+    Script *script = &gOv000_Script;
+    int mainPlanes;
+
+    data_ov000_021c8c8c.state.brightFrom = data_ov000_021c8c8c.state.brightTo;
+    data_ov000_021c8c8c.state.brightTo = args[1];
+    data_ov000_021c8c8c.state.fadeLeft = 255;
+    script->state.fadeStep = args[2] ? 255 / args[2] : 255;
+    script->state.fadeScreens = 0;
+    if (args[0] & 0xff) {
+        Ov000_RemoveBrightPlanes(1, PLANES_AND_BACKDROP);
+        Ov000_AddBrightPlanes(1, (args[0] & 0xff) | PLANE_BACKDROP);
+        script->state.fadeScreens |= SCREEN_SUB;
+    }
+    mainPlanes = args[0] >> 8;
+    if (mainPlanes) {
+        Ov000_RemoveBrightPlanes(0, PLANES_AND_BACKDROP);
+        Ov000_AddBrightPlanes(0, mainPlanes | PLANE_BACKDROP);
+        script->state.fadeScreens |= SCREEN_MAIN;
+    }
+    script->state.fadeKind = SCRIPT_FADE_BRIGHTNESS;
+    return 1;
+}

@@ -22,7 +22,7 @@ typedef struct {
 } Packet;
 extern u8 data_02101598[6];
 extern int func_02065dc0(int sock, unsigned int addr, int port, void *buf, int len);
-extern int func_02055330(void);
+extern int Gs_GetMilliseconds(void);
 
 void func_020659ac(Context *p) {
     u8 buffer[20];
@@ -38,7 +38,7 @@ void func_020659ac(Context *p) {
     sock = p->field4;
     if (sock == -1) sock = p->field0;
     func_02065dc0(sock, p->field2c, p->field30, buffer, 0x14);
-    p->field28 = func_02055330() + 0x2bc;
+    p->field28 = Gs_GetMilliseconds() + 0x2bc;
     p->field24 = 0xc;
     if (p->field32 != 0) p->field33 = 1;
 }

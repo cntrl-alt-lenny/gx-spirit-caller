@@ -2,14 +2,14 @@
 
 extern void OSi_EnqueueTail(void *queue, void *item);
 extern void OS_SleepThread(void *x);
-extern char data_021a62f0[];
+extern char gOsThreadInfo[];
 
 void OS_LockMutex(char *self) {
     int state;
     void *owner;
 
     state = OS_DisableIrq();
-    owner = *(void **)(data_021a62f0 + 4);
+    owner = *(void **)(gOsThreadInfo + 4);
 
     for (;;) {
         if (*(void **)(self + 8) == 0) {

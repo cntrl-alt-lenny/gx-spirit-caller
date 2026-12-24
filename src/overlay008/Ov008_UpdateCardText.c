@@ -5,9 +5,9 @@ void Ov008_UpdateCardText(int nextPage) {
     if (gOv008_InfoPointer->shown == 0) {
         return;
     }
-    func_0202cca4(gOv008_InfoPointer->card);
-    if (func_0202cdf8() != 0 && nextPage != 0) {
-        func_0202ce24();
+    CardText_SetCard(gOv008_InfoPointer->card);
+    if (CardText_HasMore() != 0 && nextPage != 0) {
+        CardText_TurnPage();
     }
-    func_0202d9a0();
+    CardText_Update();
 }

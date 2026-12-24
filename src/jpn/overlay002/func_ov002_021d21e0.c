@@ -10,14 +10,14 @@ extern int data_ov002_022cd65c[];
 extern void func_ov002_021b0b24(int self,int arg1);
 extern void func_ov002_021b1e40(int,int,int,int,int);
 extern int func_ov002_021b3d48(int,int,int);
-extern int func_ov002_021b3dec(int,int,int);
-extern void func_ov002_021b90e4(int *dst,const int *src);
-extern void func_ov002_021b9174(int,int,int *,int,int);
-extern int func_ov002_021b99c8(u32 a,u32 b);
-extern void func_ov002_021ba924(int player,int kind,int extra);
-extern void func_ov002_021c9aa0(int,int,int,int);
+extern int Ov002_SlotHasEffect(int,int,int);
+extern void Ov002_CopyCardWord(int *dst,const int *src);
+extern void Ov002_InitMonsterSlot(int,int,int *,int,int);
+extern int Ov002_FindInHand(u32 a,u32 b);
+extern void Ov002_RemoveCardAt(int player,int kind,int extra);
+extern void Ov002_WriteSlotFlag(int,int,int,int);
 extern int func_ov002_0229acd0(int,int,int,int);
-extern int func_ov002_0229c6e8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 static inline int word(u16 hi,u16 lo) { return lo | (hi << 16); }
 void func_ov002_021d21e0(void) {
  int player,card,id,kind,flag,index,side,bit;
@@ -30,15 +30,15 @@ void func_ov002_021d21e0(void) {
  kind=input.kind;
  flag=input.a;
  side=input.b;
- index=func_ov002_021b99c8(player,id);
+ index=Ov002_FindInHand(player,id);
  switch(data_ov002_022ce870.state) {
  case 0:
  func_ov002_0229acd0(0x44,player,card,flag);
  data_ov002_022ce870.state++;
  break;
  case 1:
- if(func_ov002_0229c6e8(0x44)) return;
- func_ov002_021b90e4(&data_ov002_022cf088,(int *)&data_ov002_022cf08c.players[player&1].hand[index]);
+ if(Ov002_IsScreenCommandBusy(0x44)) return;
+ Ov002_CopyCardWord(&data_ov002_022cf088,(int *)&data_ov002_022cf08c.players[player&1].hand[index]);
  p.player=(u16)player;
  p.kind=11;
  p.extra=(u16)index;
@@ -49,14 +49,14 @@ void func_ov002_021d21e0(void) {
  q.extra=0;
  q.b=(u16)side;
  q.a=(u16)flag;
- func_ov002_021ba924(p.player,p.kind,p.extra);
- func_ov002_021b9174(player,kind,&data_ov002_022cf088,side,flag);
- if(flag) func_ov002_021c9aa0(player,kind,2,1);
+ Ov002_RemoveCardAt(p.player,p.kind,p.extra);
+ Ov002_InitMonsterSlot(player,kind,&data_ov002_022cf088,side,flag);
+ if(flag) Ov002_WriteSlotFlag(player,kind,2,1);
  func_ov002_0229acd0(0x18,word((u16)(flag?1:4),(u16)id),*(u16 *)&p,*(u16 *)&q);
  data_ov002_022ce870.state++;
  break;
  case 2:
- if(func_ov002_021b3dec(player,11,0x15c7)) {
+ if(Ov002_SlotHasEffect(player,11,0x15c7)) {
  int value=func_ov002_021b3d48(player,11,0x15c7);
  func_ov002_021b1e40(player,kind,1,0x15c7,value);
  }
@@ -73,7 +73,7 @@ void func_ov002_021d21e0(void) {
  data_ov002_022ce870.state++;
  break;
  case 3:
- if(func_ov002_0229c6e8(0x1c)==0) data_ov002_022ce870.active=0;
+ if(Ov002_IsScreenCommandBusy(0x1c)==0) data_ov002_022ce870.active=0;
  break;
  }
 }

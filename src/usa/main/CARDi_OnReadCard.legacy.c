@@ -21,21 +21,21 @@ typedef struct {
     unsigned int flags;
 } Core;
 
-extern Core data_021a83e0;
+extern Core gCartridgeState;
 extern unsigned int CARDi_ReadRomIDCore(void);
 extern void CARDi_CheckPulledOutCore(unsigned int value);
 extern void CARDi_SetCardDma(void);
 
 void CARDi_OnReadCard(void) {
-    MI_StopDma(data_021a83e0.dma);
-    data_021a83e0.pos += 0x200;
-    data_021a83e0.dst += 0x80;
-    data_021a83e0.remain -= 0x200;
-    if (data_021a83e0.remain == 0) {
+    MI_StopDma(gCartridgeState.dma);
+    gCartridgeState.pos += 0x200;
+    gCartridgeState.dst += 0x80;
+    gCartridgeState.remain -= 0x200;
+    if (gCartridgeState.remain == 0) {
         OS_DisableIrqMask(0x80000);
         OS_ResetRequestIrqMask(0x80000);
         {
-            Core *const core = &data_021a83e0;
+            Core *const core = &gCartridgeState;
             void (*callback)(void *);
             void *argument;
             int saved;

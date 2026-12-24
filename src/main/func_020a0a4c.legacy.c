@@ -3,7 +3,7 @@ typedef struct {
     char pad[0x14e8];
     int kinds[15];
 } State;
-extern State *data_021a98fc;
+extern State *gMbWork;
 extern void MIi_CpuClear16(int, int, int);
 extern int func_020a0bd8(void);
 extern int func_020a0f38(int);
@@ -14,7 +14,7 @@ int func_020a0a4c(void) {
     int result;
     MIi_CpuClear16(0, (int)masks, 10);
     for (i = 1; i <= 15; i++) {
-        switch (data_021a98fc->kinds[i - 1]) {
+        switch (gMbWork->kinds[i - 1]) {
         case 2: masks[0] |= 1 << i; break;
         case 5: masks[1] |= 1 << i; break;
         case 4: masks[2] |= 1 << i; break;

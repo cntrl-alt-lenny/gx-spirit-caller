@@ -1,7 +1,7 @@
-/* NNS_SndArcGetFileID: copy two adjacent fields from `*data_021a5800`
+/* NNS_SndArcGetFileID: copy two adjacent fields from `*gSndArcCurrent`
  * (deref-then-pair-read) to caller's out struct. Brief 022's
  * historic miss; brief 050's cluster rescan flagged this as the
- * single C-2 unblock from the func_020071a4 cluster.
+ * single C-2 unblock from the Overlay_Request cluster.
  *
  *     ldr r1, .L_02089068
  *     ldr r1, [r1, #0x0]                  ; p = *data
@@ -10,14 +10,14 @@
  *     str r2, [r0, #0x0]
  *     str r1, [r0, #0x4]
  *     bx  lr
- *  .L_02089068: .word data_021a5800
+ *  .L_02089068: .word gSndArcCurrent
  *
  * **C-2 trick**: cache `p` to a local before the two reads, so
- * mwcc emits a single `&data_021a5800` materialisation followed
+ * mwcc emits a single `&gSndArcCurrent` materialisation followed
  * by both ops via the same pointer register.
  */
 
-extern char *data_021a5800;
+extern char *gSndArcCurrent;
 
 typedef struct {
     int a;
@@ -27,5 +27,5 @@ typedef struct {
 void NNS_SndArcGetFileID(pair_0208904c_t *out) {
     /* Copy as a struct so mwcc emits ldr-ldr-str-str (load both
      * fields before storing) — matches target's order. */
-    *out = *(pair_0208904c_t *)((char *)data_021a5800 + 0x7c);
+    *out = *(pair_0208904c_t *)((char *)gSndArcCurrent + 0x7c);
 }

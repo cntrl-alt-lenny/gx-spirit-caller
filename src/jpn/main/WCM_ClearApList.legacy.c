@@ -1,4 +1,4 @@
-/* WCM_ClearApList: with interrupts off, clear the table at data_021a07ac +
+/* WCM_ClearApList: with interrupts off, clear the table at gWcmWork +
  * 0x2270 (size at +0x2274) when present. */
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>

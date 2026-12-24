@@ -2,7 +2,7 @@
  *
  *     stmdb sp!, {r4, lr}
  *     bl    OS_DisableIrq
- *     ldr   r1, =data_021a981c
+ *     ldr   r1, =gMbWork
  *     mov   r4, r0
  *     ldr   r0, [r1]
  *     add   r0, r0, #0x1000
@@ -21,13 +21,13 @@
 #include <nitro/os_irq.h>
 
 typedef struct { char _pad[0x1000]; } region_t;
-extern region_t *data_021a981c;
+extern region_t *gMbWork;
 extern void func_02093b08(void);
-extern void MBi_CommEnd(void);
+extern int MBi_CommEnd(void);
 
 void func_020a38f8(void) {
     int saved = OS_DisableIrq();
-    if (*(int *)((char *)data_021a981c + 0x1000 + 0x320) == 0) {
+    if (*(int *)((char *)gMbWork + 0x1000 + 0x320) == 0) {
         func_02093b08();
     }
     MBi_CommEnd();

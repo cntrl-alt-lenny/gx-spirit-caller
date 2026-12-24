@@ -1,8 +1,8 @@
 /* func_ov002_02285a9c: take the listed cards off the field and put one token with their total in a free slot. */
 #include "game/ov002_duel.h"
 
-extern int func_ov002_021bc6c4(int player);
-extern int func_ov002_021c848c(int side, int slot);
+extern int Ov002_FindFreeMonsterZone(int player);
+extern int Ov002_GetSlotBaseAttack(int side, int slot);
 extern void func_ov002_0229cd5c(void *dst, int size);
 int func_ov002_02285a9c(int player, int id, u16 value, int count, u16 *pairs)
 {
@@ -13,10 +13,10 @@ int func_ov002_02285a9c(int player, int id, u16 value, int count, u16 *pairs)
         int pair = pairs[i];
         int side = pair & 0xff;
         int pos = (pair >> 8) & 0xff;
-        sum += func_ov002_021c848c(side, pos);
+        sum += Ov002_GetSlotBaseAttack(side, pos);
         func_ov002_0229cd5c(&data_ov002_022cf16c.players[side & 1].slots[pos], sizeof(Ov002Slot));
     }
-    slot = func_ov002_021bc6c4(player);
+    slot = Ov002_FindFreeMonsterZone(player);
     if (slot < 0) return slot;
     data_ov002_022cf16c.players[player & 1].slots[slot].card.id = id;
     data_ov002_022cf16c.players[player & 1].slots[slot].active = 1;

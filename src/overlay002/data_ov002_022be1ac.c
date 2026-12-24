@@ -1,236 +1,385 @@
-/* data_ov002_022be1ac (4632 bytes): retyped from an opaque byte array to
- * its real record struct (cm-data-inference-2 batch 4). Evidence: the
- * sole binary-search driver, src/overlay002/func_ov002_02257464.s
- * (unmatched .s), computes `mov ip, #0x18` (24) then `idx*24`, and
- * returns a POINTER to the matched record (`add r0, r1, r3`). 8 SEPARATE
- * matched C files each independently confirm one field of that same
- * 24-byte record, at offsets that line up exactly with handler1..5 below:
- *   +0x04  func_ov002_02257d94.c   (state_ov002_02257d94_t.f_4)
- *   +0x08  func_ov002_022576d8.c   (struct S022576d8.f8)
- *   +0x08  func_ov002_0225764c.c   (struct obj.f8, called as fn ptr)
- *   +0x0C  func_ov002_02257594.c   (`r + 12`, called as fn ptr)
- *   +0x10  func_ov002_02257c54.c   (`r + 16`, called as fn ptr)
- *   +0x10  func_ov002_02257c88.c   (state_ov002_02257c88_t.f_10)
- *   +0x14  func_ov002_02257ca8.c   (`r + 20`, called as fn ptr)
- *   +0x14  func_ov002_02257cdc.c   (state_ov002_02257cdc_t.f_14)
- * (also called the "INDIRECT-DISPATCH FAMILY"
- * -- see src/overlay002/ov002_core.h's brief-352 section.) 193 * 24 ==
- * 4632 exactly.
- *
- * CHECKED before retyping (cm-data-inference-2 batch 4): all 8 consumers
- * above receive the record pointer as a plain function ARGUMENT (the
- * return value of func_ov002_02257464), and each declares its OWN
- * independent local ad hoc struct/cast on it -- none references
- * data_ov002_022be1ac by symbol name or by this array's declared element
- * type (confirmed by grepping the whole src/ tree: only this file and the
- * .s driver reference the symbol `data_ov002_022be1ac`). Retyping this
- * file's storage declaration is therefore transparent to all 8; no
- * consumer source changes were needed. This retype changes only the
- * C-level storage type in THIS file -- same bytes, reinterpreted
- * (verified via a byte-for-byte reparse of the prior
- * `const unsigned char[4632]` literal, repacked as <IIIIII per record). */
+/* data_ov002_022be1ac: the effects that start by themselves, for a card elsewhere (hand,
+ * Graveyard). Sorted by card number; func_ov002_02257464 searches it. */
+#include "game/ov002_card_tables.h"
 
-typedef struct {
-    unsigned int id;       /* offset 0x00 */
-    void *handler1;          /* offset 0x04 */
-    void *handler2;            /* offset 0x08 */
-    void *handler3;              /* offset 0x0C */
-    void *handler4;                /* offset 0x10 */
-    void *handler5;                  /* offset 0x14 */
-} RecordOv002_022be1ac;
+extern CardFunction func_ov002_021e7748;
+extern CardFunction func_ov002_021e8a18;
+extern CardFunction func_ov002_021e99a4;
+extern CardFunction func_ov002_021e9a44;
+extern CardFunction func_ov002_021e9ac4;
+extern CardFunction func_ov002_021eb704;
+extern CardFunction func_ov002_021eb964;
+extern CardFunction func_ov002_021ec1a4;
+extern CardFunction func_ov002_021ec38c;
+extern CardFunction func_ov002_021ec82c;
+extern CardFunction func_ov002_021f162c;
+extern CardFunction func_ov002_021f49d0;
+extern CardFunction func_ov002_021f4a84;
+extern CardFunction func_ov002_021f4cd4;
+extern CardFunction Ov002_StartAxeOfDespair;
+extern CardFunction func_ov002_021f4df4;
+extern CardFunction func_ov002_021f4ed0;
+extern CardFunction func_ov002_021f5058;
+extern CardFunction func_ov002_021f5824;
+extern CardFunction Ov002_StartParasiteParacide;
+extern CardFunction func_ov002_021f634c;
+extern CardFunction func_ov002_021f64e8;
+extern CardFunction func_ov002_021f6704;
+extern CardFunction func_ov002_021f72e0;
+extern CardFunction func_ov002_021f7fe0;
+extern CardFunction Ov002_StartHelpoemer;
+extern CardFunction func_ov002_021f84ec;
+extern CardFunction func_ov002_021f85c4;
+extern CardFunction Ov002_StartManticoreOfDarkness;
+extern CardFunction func_ov002_021f93a0;
+extern CardFunction func_ov002_021f980c;
+extern CardFunction Ov002_StartKingOfTheSkullServants;
+extern CardFunction Ov002_StartForestGuardGreenBaboon;
+extern CardFunction func_ov002_021fab74;
+extern CardFunction func_ov002_021facbc;
+extern CardFunction Ov002_StartDandylion;
+extern CardFunction func_ov002_021fb488;
+extern CardFunction func_ov002_021fb5b4;
+extern CardFunction Ov002_StartDestinyHeroDasher;
+extern CardFunction func_ov002_021fbec8;
+extern CardFunction func_ov002_021ff3bc;
+extern CardFunction func_ov002_021ff500;
+extern CardFunction Ov002_CanActivateKuriboh;
+extern CardFunction func_ov002_021ff690;
+extern CardFunction Ov002_CanActivateAxeOfDespair;
+extern CardFunction func_ov002_022000e4;
+extern CardFunction func_ov002_022003c4;
+extern CardFunction func_ov002_02200748;
+extern CardFunction func_ov002_02200908;
+extern CardFunction Ov002_CanActivateLastWill;
+extern CardFunction func_ov002_02202680;
+extern CardFunction func_ov002_02202840;
+extern CardFunction func_ov002_02202c8c;
+extern CardFunction Ov002_CanActivateDimensionhole;
+extern CardFunction func_ov002_02203074;
+extern CardFunction func_ov002_02203580;
+extern CardFunction Ov002_CanActivateDarkNecrofear;
+extern CardFunction func_ov002_02203aec;
+extern CardFunction func_ov002_02204b08;
+extern CardFunction Ov002_CanActivateHelpoemer;
+extern CardFunction func_ov002_02205508;
+extern CardFunction func_ov002_02205548;
+extern CardFunction func_ov002_02205b30;
+extern CardFunction Ov002_CanActivateDifferentDimensionGate;
+extern CardFunction func_ov002_02206da0;
+extern CardFunction func_ov002_02207144;
+extern CardFunction Ov002_CanActivateManticoreOfDarkness;
+extern CardFunction func_ov002_02207f24;
+extern CardFunction func_ov002_022083b4;
+extern CardFunction Ov002_CanActivateKingOfTheSwamp;
+extern CardFunction func_ov002_022096e4;
+extern CardFunction Ov002_CanActivateNecklaceOfCommand;
+extern CardFunction func_ov002_0220a6bc;
+extern CardFunction func_ov002_0220a744;
+extern CardFunction func_ov002_0220ae74;
+extern CardFunction func_ov002_0220b120;
+extern CardFunction Ov002_CanActivateDivineSwordPhoenixBlade;
+extern CardFunction func_ov002_0220b740;
+extern CardFunction Ov002_CanActivateOxygeddon;
+extern CardFunction Ov002_CanActivateTreebornFrog;
+extern CardFunction func_ov002_0220cff8;
+extern CardFunction Ov002_CanActivateDestinyHeroFearMonger;
+extern CardFunction func_ov002_0220e254;
+extern CardFunction func_ov002_0220e3c8;
+extern CardFunction func_ov002_0220e74c;
+extern CardFunction func_ov002_0220e75c;
+extern CardFunction func_ov002_02210104;
+extern CardFunction func_ov002_022101c4;
+extern CardFunction func_ov002_0221074c;
+extern CardFunction func_ov002_02210810;
+extern CardFunction func_ov002_022112f8;
+extern CardFunction Ov002_ResolveKuriboh;
+extern CardFunction func_ov002_02211708;
+extern CardFunction func_ov002_022117e0;
+extern CardFunction Ov002_ResolvePenguinKnight;
+extern CardFunction func_ov002_02211b38;
+extern CardFunction func_ov002_02211b64;
+extern CardFunction func_ov002_022125e8;
+extern CardFunction func_ov002_022128a4;
+extern CardFunction func_ov002_02212b58;
+extern CardFunction func_ov002_022145ec;
+extern CardFunction func_ov002_02214720;
+extern CardFunction Ov002_ResolveParasiteParacide;
+extern CardFunction func_ov002_02215344;
+extern CardFunction func_ov002_02216424;
+extern CardFunction func_ov002_02216dd0;
+extern CardFunction func_ov002_02216fb8;
+extern CardFunction Ov002_ResolveTheUnhappyMaiden;
+extern CardFunction Ov002_ResolveLastWill;
+extern CardFunction func_ov002_02218068;
+extern CardFunction func_ov002_022183b8;
+extern CardFunction func_ov002_02218740;
+extern CardFunction Ov002_ResolveKryuel;
+extern CardFunction Ov002_ResolveTwinHeadedBehemoth;
+extern CardFunction Ov002_ResolveRevivalJam;
+extern CardFunction func_ov002_0221baa4;
+extern CardFunction func_ov002_0221bbd8;
+extern CardFunction Ov002_ResolveReturnOfTheDoomed;
+extern CardFunction func_ov002_0221c9a4;
+extern CardFunction func_ov002_0221d288;
+extern CardFunction Ov002_ResolveDimensionhole;
+extern CardFunction func_ov002_0221da74;
+extern CardFunction func_ov002_0221e6c0;
+extern CardFunction func_ov002_0221eb58;
+extern CardFunction Ov002_ResolveMarieTheFallenOne;
+extern CardFunction Ov002_ResolveDarkNecrofear;
+extern CardFunction func_ov002_02220f00;
+extern CardFunction func_ov002_0222118c;
+extern CardFunction func_ov002_02221348;
+extern CardFunction Ov002_ResolveSuperRejuvenation;
+extern CardFunction func_ov002_022222d8;
+extern CardFunction Ov002_ResolveAgido;
+extern CardFunction func_ov002_02222aac;
+extern CardFunction func_ov002_02223b74;
+extern CardFunction func_ov002_022245d8;
+extern CardFunction Ov002_ResolveDarkCoffin;
+extern CardFunction Ov002_ResolveHelpoemer;
+extern CardFunction func_ov002_02225704;
+extern CardFunction func_ov002_02226574;
+extern CardFunction func_ov002_02227b40;
+extern CardFunction func_ov002_022286ec;
+extern CardFunction func_ov002_022287c4;
+extern CardFunction func_ov002_02228a9c;
+extern CardFunction Ov002_ResolveDifferentDimensionGate;
+extern CardFunction func_ov002_02229a40;
+extern CardFunction func_ov002_02229a88;
+extern CardFunction func_ov002_0222a688;
+extern CardFunction func_ov002_0222bf50;
+extern CardFunction func_ov002_0222cee4;
+extern CardFunction func_ov002_0222cfbc;
+extern CardFunction func_ov002_0222d1a0;
+extern CardFunction func_ov002_0222d464;
+extern CardFunction func_ov002_0222d5d8;
+extern CardFunction func_ov002_0222e720;
+extern CardFunction func_ov002_0222e868;
+extern CardFunction func_ov002_0222ec50;
+extern CardFunction Ov002_ResolveNecklaceOfCommand;
+extern CardFunction func_ov002_02230cdc;
+extern CardFunction func_ov002_022319f4;
+extern CardFunction Ov002_ResolveForestGuardGreenBaboon;
+extern CardFunction func_ov002_02232b60;
+extern CardFunction Ov002_ResolveOjamagic;
+extern CardFunction func_ov002_022344c8;
+extern CardFunction func_ov002_02234650;
+extern CardFunction Ov002_ResolveMagicalBlast;
+extern CardFunction func_ov002_02235690;
+extern CardFunction Ov002_ResolveTreebornFrog;
+extern CardFunction func_ov002_02237e94;
+extern CardFunction Ov002_ResolveDestinyHeroDasher;
+extern CardFunction func_ov002_02239700;
+extern CardFunction func_ov002_0223b228;
+extern CardFunction func_ov002_0223f684;
+extern CardFunction func_ov002_0223fa20;
+extern CardFunction func_ov002_02240cec;
+extern CardFunction func_ov002_022414ec;
+extern CardFunction func_ov002_022418a0;
+extern CardFunction func_ov002_02241fec;
+extern CardFunction func_ov002_0224345c;
+extern CardFunction func_ov002_0224375c;
+extern CardFunction Ov002_ChooseFlint;
+extern CardFunction func_ov002_022442e4;
+extern CardFunction Ov002_ChooseWaterDragon;
+extern CardFunction func_ov002_022447f4;
+extern CardFunction func_ov002_02244fc4;
+extern CardFunction func_ov002_0225745c;
 
-const RecordOv002_022be1ac data_ov002_022be1ac[193] = {
-    { 0x00000fd6u, (void *)0x022112f8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00000fe0u, (void *)0x02211430u, (void *)0x00000000u, (void *)0x021ff570u, (void *)0x021f4cd4u, (void *)0x00000000u },
-    { 0x0000106du, (void *)0x02211934u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000010d6u, (void *)0x02211b38u, (void *)0x00000000u, (void *)0x021ff710u, (void *)0x021f4d78u, (void *)0x00000000u },
-    { 0x000010ddu, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000010dfu, (void *)0x02211b38u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f4df4u, (void *)0x00000000u },
-    { 0x000010e0u, (void *)0x02211b38u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000010e7u, (void *)0x02211b38u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f4df4u, (void *)0x00000000u },
-    { 0x0000114fu, (void *)0x022125e8u, (void *)0x00000000u, (void *)0x021ff690u, (void *)0x021f4cd4u, (void *)0x00000000u },
-    { 0x00001174u, (void *)0x022128a4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f4ed0u, (void *)0x00000000u },
-    { 0x00001175u, (void *)0x0221074cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001181u, (void *)0x02228a9cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f5058u, (void *)0x00000000u },
-    { 0x00001185u, (void *)0x02211b38u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000011bcu, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000011e4u, (void *)0x022112f8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001294u, (void *)0x02214720u, (void *)0x00000000u, (void *)0x021ff500u, (void *)0x021f4a84u, (void *)0x0223fa20u },
-    { 0x000012a1u, (void *)0x02214854u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f6068u, (void *)0x00000000u },
-    { 0x000012a2u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000012a4u, (void *)0x02210810u, (void *)0x00000000u, (void *)0x022000e4u, (void *)0x021f980cu, (void *)0x00000000u },
-    { 0x00001309u, (void *)0x02211b38u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000130bu, (void *)0x02217130u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001315u, (void *)0x02217374u, (void *)0x00000000u, (void *)0x02201614u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001333u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x00001335u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x00001339u, (void *)0x022183b8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000133au, (void *)0x022183b8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000133bu, (void *)0x02218740u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f4ed0u, (void *)0x022418a0u },
-    { 0x0000133cu, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x0000133eu, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x0000133fu, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x00001342u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x0000139du, (void *)0x022145ecu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x0000139eu, (void *)0x0221b3d8u, (void *)0x021e7748u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x0223f684u },
-    { 0x000013a1u, (void *)0x0221d288u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000013a6u, (void *)0x0221b4f0u, (void *)0x00000000u, (void *)0x02202680u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000013adu, (void *)0x02227b40u, (void *)0x021ec38cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000013b0u, (void *)0x02227b40u, (void *)0x021ec38cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000013b4u, (void *)0x02227b40u, (void *)0x021ec38cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000013c7u, (void *)0x0221b8e0u, (void *)0x00000000u, (void *)0x02202840u, (void *)0x021f64e8u, (void *)0x00000000u },
-    { 0x000013e3u, (void *)0x0221baa4u, (void *)0x021e8a18u, (void *)0x00000000u, (void *)0x021facbcu, (void *)0x0223f684u },
-    { 0x000013e9u, (void *)0x0221bbd8u, (void *)0x021e8a18u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x0223f684u },
-    { 0x000013f5u, (void *)0x0221c6e8u, (void *)0x00000000u, (void *)0x021ff500u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000140cu, (void *)0x0221d430u, (void *)0x00000000u, (void *)0x02202ef0u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001415u, (void *)0x0221da74u, (void *)0x00000000u, (void *)0x02203074u, (void *)0x00000000u, (void *)0x02241fecu },
-    { 0x00001435u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001445u, (void *)0x0221e6c0u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021facbcu, (void *)0x00000000u },
-    { 0x00001449u, (void *)0x0221eb58u, (void *)0x00000000u, (void *)0x02203580u, (void *)0x021f6704u, (void *)0x00000000u },
-    { 0x0000144cu, (void *)0x0221eb58u, (void *)0x00000000u, (void *)0x02203580u, (void *)0x021f6704u, (void *)0x00000000u },
-    { 0x00001452u, (void *)0x0221eb58u, (void *)0x00000000u, (void *)0x02203580u, (void *)0x021f6704u, (void *)0x00000000u },
-    { 0x00001457u, (void *)0x0221eb58u, (void *)0x00000000u, (void *)0x02203580u, (void *)0x021f6704u, (void *)0x00000000u },
-    { 0x00001459u, (void *)0x0221ee5cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001466u, (void *)0x0221f0e4u, (void *)0x021e8a18u, (void *)0x022037dcu, (void *)0x00000000u, (void *)0x0223f684u },
-    { 0x00001467u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000014abu, (void *)0x02221348u, (void *)0x00000000u, (void *)0x022003c4u, (void *)0x021f4df4u, (void *)0x00000000u },
-    { 0x000014bau, (void *)0x02218068u, (void *)0x00000000u, (void *)0x02205508u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000014ddu, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f72e0u, (void *)0x00000000u },
-    { 0x000014e2u, (void *)0x02222268u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000014e7u, (void *)0x022222d8u, (void *)0x00000000u, (void *)0x02203aecu, (void *)0x00000000u, (void *)0x022414ecu },
-    { 0x000014e9u, (void *)0x02212b58u, (void *)0x021e9a44u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x0223f684u },
-    { 0x000014f3u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000014f6u, (void *)0x02222674u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f72e0u, (void *)0x00000000u },
-    { 0x000014fdu, (void *)0x02222aacu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001511u, (void *)0x022117e0u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001522u, (void *)0x02223b74u, (void *)0x00000000u, (void *)0x02204b08u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000152fu, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x00001543u, (void *)0x022245d8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001544u, (void *)0x0222483cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000156bu, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x02204b08u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000156cu, (void *)0x0220e74cu, (void *)0x021e99a4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x0223f684u },
-    { 0x0000156du, (void *)0x02214720u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f7fe0u, (void *)0x0223fa20u },
-    { 0x00001571u, (void *)0x02224dd0u, (void *)0x00000000u, (void *)0x0220532cu, (void *)0x021f7ff8u, (void *)0x00000000u },
-    { 0x0000158au, (void *)0x022101c4u, (void *)0x00000000u, (void *)0x02205548u, (void *)0x021f84ecu, (void *)0x00000000u },
-    { 0x00001591u, (void *)0x02225704u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001594u, (void *)0x02220f00u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f4cd4u, (void *)0x00000000u },
-    { 0x000015b8u, (void *)0x02226574u, (void *)0x00000000u, (void *)0x02205b30u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000015b9u, (void *)0x022112f8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001612u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x00001616u, (void *)0x0222d1a0u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x0224345cu },
-    { 0x0000163fu, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001642u, (void *)0x02211b64u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f72e0u, (void *)0x00000000u },
-    { 0x0000164fu, (void *)0x022286ecu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001653u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001655u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000165cu, (void *)0x02228a9cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f4a84u, (void *)0x00000000u },
-    { 0x00001668u, (void *)0x02228bccu, (void *)0x00000000u, (void *)0x02206b00u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001687u, (void *)0x02229a40u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000168fu, (void *)0x02229a88u, (void *)0x00000000u, (void *)0x02206da0u, (void *)0x021f84ecu, (void *)0x0224375cu },
-    { 0x000016b9u, (void *)0x02226574u, (void *)0x00000000u, (void *)0x02205b30u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000016beu, (void *)0x0222a688u, (void *)0x00000000u, (void *)0x02207144u, (void *)0x021f85c4u, (void *)0x00000000u },
-    { 0x000016c7u, (void *)0x0220e75cu, (void *)0x021eb704u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000016c8u, (void *)0x022117e0u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000016ccu, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000016f5u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000016f6u, (void *)0x02210810u, (void *)0x00000000u, (void *)0x022000e4u, (void *)0x021f980cu, (void *)0x00000000u },
-    { 0x000016f9u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x02207818u, (void *)0x021f8b00u, (void *)0x00000000u },
-    { 0x000016feu, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000172fu, (void *)0x0222bf50u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000174eu, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001774u, (void *)0x0222cee4u, (void *)0x00000000u, (void *)0x022083b4u, (void *)0x021f84ecu, (void *)0x00000000u },
-    { 0x00001775u, (void *)0x02228a9cu, (void *)0x00000000u, (void *)0x0220b120u, (void *)0x021f49d0u, (void *)0x00000000u },
-    { 0x00001793u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001794u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001796u, (void *)0x0222d464u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001799u, (void *)0x0222d5d8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000179au, (void *)0x02211708u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x0223fa20u },
-    { 0x0000179cu, (void *)0x02216fb8u, (void *)0x00000000u, (void *)0x02208668u, (void *)0x021f4cd4u, (void *)0x00000000u },
-    { 0x000017a5u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000017c3u, (void *)0x0222e868u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000017c5u, (void *)0x02211b64u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f93a0u, (void *)0x00000000u },
-    { 0x000017c9u, (void *)0x02211b64u, (void *)0x00000000u, (void *)0x021ff3bcu, (void *)0x021f4df4u, (void *)0x00000000u },
-    { 0x000017ccu, (void *)0x0222ec50u, (void *)0x00000000u, (void *)0x021ff3bcu, (void *)0x021facbcu, (void *)0x00000000u },
-    { 0x000017d6u, (void *)0x0221074cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000017deu, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x02204b08u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000017e5u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x000017e6u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x00001828u, (void *)0x02229a40u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001836u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x022096e4u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000183du, (void *)0x0222e720u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x00001841u, (void *)0x02230260u, (void *)0x00000000u, (void *)0x0220980cu, (void *)0x021f5824u, (void *)0x00000000u },
-    { 0x00001842u, (void *)0x0221baa4u, (void *)0x021e8a18u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x02244088u },
-    { 0x0000185cu, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x02204b08u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001867u, (void *)0x02230cdcu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x00001869u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000188fu, (void *)0x022319f4u, (void *)0x00000000u, (void *)0x02202840u, (void *)0x021f64e8u, (void *)0x00000000u },
-    { 0x000018aau, (void *)0x02220f00u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000018b7u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000018bcu, (void *)0x0222a688u, (void *)0x00000000u, (void *)0x0220a6bcu, (void *)0x021f85c4u, (void *)0x00000000u },
-    { 0x000018c5u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x0220a744u, (void *)0x021fa4d8u, (void *)0x00000000u },
-    { 0x000018d1u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000018ecu, (void *)0x022325f8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021fa8d4u, (void *)0x00000000u },
-    { 0x000018f4u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x000018f7u, (void *)0x02211708u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x022442e4u },
-    { 0x0000190au, (void *)0x02232b60u, (void *)0x00000000u, (void *)0x0220ae74u, (void *)0x021facbcu, (void *)0x00000000u },
-    { 0x00001914u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001919u, (void *)0x022125e8u, (void *)0x00000000u, (void *)0x021ff690u, (void *)0x021f4a84u, (void *)0x00000000u },
-    { 0x0000191au, (void *)0x0221074cu, (void *)0x00000000u, (void *)0x02202c8cu, (void *)0x021f4a84u, (void *)0x00000000u },
-    { 0x00001939u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x0000193au, (void *)0x02228a9cu, (void *)0x00000000u, (void *)0x0220b634u, (void *)0x021fab74u, (void *)0x00000000u },
-    { 0x00001946u, (void *)0x02233de8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000194au, (void *)0x02210104u, (void *)0x00000000u, (void *)0x0220b740u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001950u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x0220b774u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001951u, (void *)0x0222cfbcu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021facbcu, (void *)0x022446d8u },
-    { 0x00001965u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001966u, (void *)0x0221074cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001968u, (void *)0x022344c8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001969u, (void *)0x02234650u, (void *)0x021f162cu, (void *)0x0225745cu, (void *)0x00000000u, (void *)0x022447f4u },
-    { 0x0000196au, (void *)0x022112f8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x0000197du, (void *)0x0222ec50u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021facbcu, (void *)0x00000000u },
-    { 0x00001984u, (void *)0x02234b4cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f4a84u, (void *)0x00000000u },
-    { 0x000019b0u, (void *)0x0222118cu, (void *)0x021eb704u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000019c5u, (void *)0x022112f8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f634cu, (void *)0x00000000u },
-    { 0x000019cbu, (void *)0x02235d40u, (void *)0x00000000u, (void *)0x0220c5a4u, (void *)0x021f5058u, (void *)0x00000000u },
-    { 0x000019d2u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000019f7u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x022096e4u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000019f8u, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x022096e4u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x000019feu, (void *)0x0221c9a4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021fb138u, (void *)0x00000000u },
-    { 0x00001a02u, (void *)0x02226574u, (void *)0x00000000u, (void *)0x02205b30u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001a07u, (void *)0x0221074cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021f4a84u, (void *)0x00000000u },
-    { 0x00001a0cu, (void *)0x02211b64u, (void *)0x00000000u, (void *)0x02207f24u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001a24u, (void *)0x022101c4u, (void *)0x00000000u, (void *)0x02200908u, (void *)0x021fb488u, (void *)0x00000000u },
-    { 0x00001a25u, (void *)0x022101c4u, (void *)0x00000000u, (void *)0x02200908u, (void *)0x021fb488u, (void *)0x00000000u },
-    { 0x00001a28u, (void *)0x02237e94u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x021fb5b4u, (void *)0x00000000u },
-    { 0x00001a5du, (void *)0x02210810u, (void *)0x00000000u, (void *)0x022000e4u, (void *)0x021f980cu, (void *)0x00000000u },
-    { 0x00001a60u, (void *)0x02215344u, (void *)0x021ec82cu, (void *)0x0220cff8u, (void *)0x021f4cd4u, (void *)0x00000000u },
-    { 0x00001a61u, (void *)0x022386f8u, (void *)0x00000000u, (void *)0x02207144u, (void *)0x021fb714u, (void *)0x00000000u },
-    { 0x00001a62u, (void *)0x0221c9a4u, (void *)0x00000000u, (void *)0x022096e4u, (void *)0x021f4a84u, (void *)0x00000000u },
-    { 0x00001a64u, (void *)0x02214720u, (void *)0x00000000u, (void *)0x0220d02cu, (void *)0x00000000u, (void *)0x0223fa20u },
-    { 0x00001a7au, (void *)0x02226574u, (void *)0x00000000u, (void *)0x02205b30u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001a7du, (void *)0x02235690u, (void *)0x00000000u, (void *)0x021ff690u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001a8eu, (void *)0x0222d5d8u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001a8fu, (void *)0x02218068u, (void *)0x00000000u, (void *)0x021ff690u, (void *)0x021f72e0u, (void *)0x00000000u },
-    { 0x00001a90u, (void *)0x0221074cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001a94u, (void *)0x02239700u, (void *)0x021ec38cu, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001a9fu, (void *)0x022287c4u, (void *)0x00000000u, (void *)0x022096e4u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001aa9u, (void *)0x02211708u, (void *)0x00000000u, (void *)0x021ff500u, (void *)0x021f4a84u, (void *)0x0223fa20u },
-    { 0x00001abau, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b18u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b19u, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b25u, (void *)0x02218068u, (void *)0x00000000u, (void *)0x0220e254u, (void *)0x021fbec8u, (void *)0x00000000u },
-    { 0x00001b2cu, (void *)0x0223b228u, (void *)0x00000000u, (void *)0x0220e3c8u, (void *)0x021fbec8u, (void *)0x02244fc4u },
-    { 0x00001b2du, (void *)0x02210104u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b3eu, (void *)0x0220e74cu, (void *)0x021e99a4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x0223f684u },
-    { 0x00001b3fu, (void *)0x0220e74cu, (void *)0x021eb964u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x0223f684u },
-    { 0x00001b41u, (void *)0x02216dd0u, (void *)0x021ec1a4u, (void *)0x00000000u, (void *)0x021f4cd4u, (void *)0x0223f684u },
-    { 0x00001b42u, (void *)0x02216dd0u, (void *)0x021ec1a4u, (void *)0x00000000u, (void *)0x021f4cd4u, (void *)0x0223f684u },
-    { 0x00001b43u, (void *)0x02216dd0u, (void *)0x021ec1a4u, (void *)0x00000000u, (void *)0x021f4cd4u, (void *)0x0223f684u },
-    { 0x00001b44u, (void *)0x02216424u, (void *)0x00000000u, (void *)0x02200748u, (void *)0x021f4cd4u, (void *)0x02240cecu },
-    { 0x00001b45u, (void *)0x0220e75cu, (void *)0x021e9ac4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b46u, (void *)0x0220e75cu, (void *)0x021e9ac4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b47u, (void *)0x0220e75cu, (void *)0x021e9ac4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b48u, (void *)0x0220e75cu, (void *)0x021e9ac4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b49u, (void *)0x0220e75cu, (void *)0x021e9ac4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
-    { 0x00001b4au, (void *)0x0220e75cu, (void *)0x021e9ac4u, (void *)0x00000000u, (void *)0x00000000u, (void *)0x00000000u },
+const CardEffect data_ov002_022be1ac[193] = {
+    { 0x0fd6, func_ov002_022112f8, 0, 0, 0, 0 },
+    { 0x0fe0, Ov002_ResolveKuriboh, 0, Ov002_CanActivateKuriboh, func_ov002_021f4cd4, 0 },
+    { 0x106d, Ov002_ResolvePenguinKnight, 0, 0, 0, 0 },
+    { 0x10d6, func_ov002_02211b38, 0, Ov002_CanActivateAxeOfDespair, Ov002_StartAxeOfDespair, 0 },
+    { 0x10dd, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x10df, func_ov002_02211b38, 0, 0, func_ov002_021f4df4, 0 },
+    { 0x10e0, func_ov002_02211b38, 0, 0, 0, 0 },
+    { 0x10e7, func_ov002_02211b38, 0, 0, func_ov002_021f4df4, 0 },
+    { 0x114f, func_ov002_022125e8, 0, func_ov002_021ff690, func_ov002_021f4cd4, 0 },
+    { 0x1174, func_ov002_022128a4, 0, 0, func_ov002_021f4ed0, 0 },
+    { 0x1175, func_ov002_0221074c, 0, 0, 0, 0 },
+    { 0x1181, func_ov002_02228a9c, 0, 0, func_ov002_021f5058, 0 },
+    { 0x1185, func_ov002_02211b38, 0, 0, 0, 0 },
+    { 0x11bc, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x11e4, func_ov002_022112f8, 0, 0, 0, 0 },
+    { 0x1294, func_ov002_02214720, 0, func_ov002_021ff500, func_ov002_021f4a84, func_ov002_0223fa20 },
+    { 0x12a1, Ov002_ResolveParasiteParacide, 0, 0, Ov002_StartParasiteParacide, 0 },
+    { 0x12a2, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x12a4, func_ov002_02210810, 0, func_ov002_022000e4, func_ov002_021f980c, 0 },
+    { 0x1309, func_ov002_02211b38, 0, 0, 0, 0 },
+    { 0x130b, Ov002_ResolveTheUnhappyMaiden, 0, 0, 0, 0 },
+    { 0x1315, Ov002_ResolveLastWill, 0, Ov002_CanActivateLastWill, 0, 0 },
+    { 0x1333, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x1335, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x1339, func_ov002_022183b8, 0, 0, 0, 0 },
+    { 0x133a, func_ov002_022183b8, 0, 0, 0, 0 },
+    { 0x133b, func_ov002_02218740, 0, 0, func_ov002_021f4ed0, func_ov002_022418a0 },
+    { 0x133c, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x133e, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x133f, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x1342, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x139d, func_ov002_022145ec, 0, 0, func_ov002_021f634c, 0 },
+    { 0x139e, Ov002_ResolveKryuel, func_ov002_021e7748, 0, 0, func_ov002_0223f684 },
+    { 0x13a1, func_ov002_0221d288, 0, 0, 0, 0 },
+    { 0x13a6, Ov002_ResolveTwinHeadedBehemoth, 0, func_ov002_02202680, 0, 0 },
+    { 0x13ad, func_ov002_02227b40, func_ov002_021ec38c, 0, 0, 0 },
+    { 0x13b0, func_ov002_02227b40, func_ov002_021ec38c, 0, 0, 0 },
+    { 0x13b4, func_ov002_02227b40, func_ov002_021ec38c, 0, 0, 0 },
+    { 0x13c7, Ov002_ResolveRevivalJam, 0, func_ov002_02202840, func_ov002_021f64e8, 0 },
+    { 0x13e3, func_ov002_0221baa4, func_ov002_021e8a18, 0, func_ov002_021facbc, func_ov002_0223f684 },
+    { 0x13e9, func_ov002_0221bbd8, func_ov002_021e8a18, 0, 0, func_ov002_0223f684 },
+    { 0x13f5, Ov002_ResolveReturnOfTheDoomed, 0, func_ov002_021ff500, 0, 0 },
+    { 0x140c, Ov002_ResolveDimensionhole, 0, Ov002_CanActivateDimensionhole, 0, 0 },
+    { 0x1415, func_ov002_0221da74, 0, func_ov002_02203074, 0, func_ov002_02241fec },
+    { 0x1435, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1445, func_ov002_0221e6c0, 0, 0, func_ov002_021facbc, 0 },
+    { 0x1449, func_ov002_0221eb58, 0, func_ov002_02203580, func_ov002_021f6704, 0 },
+    { 0x144c, func_ov002_0221eb58, 0, func_ov002_02203580, func_ov002_021f6704, 0 },
+    { 0x1452, func_ov002_0221eb58, 0, func_ov002_02203580, func_ov002_021f6704, 0 },
+    { 0x1457, func_ov002_0221eb58, 0, func_ov002_02203580, func_ov002_021f6704, 0 },
+    { 0x1459, Ov002_ResolveMarieTheFallenOne, 0, 0, 0, 0 },
+    { 0x1466, Ov002_ResolveDarkNecrofear, func_ov002_021e8a18, Ov002_CanActivateDarkNecrofear, 0, func_ov002_0223f684 },
+    { 0x1467, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x14ab, func_ov002_02221348, 0, func_ov002_022003c4, func_ov002_021f4df4, 0 },
+    { 0x14ba, func_ov002_02218068, 0, func_ov002_02205508, 0, 0 },
+    { 0x14dd, func_ov002_02218068, 0, 0, func_ov002_021f72e0, 0 },
+    { 0x14e2, Ov002_ResolveSuperRejuvenation, 0, 0, 0, 0 },
+    { 0x14e7, func_ov002_022222d8, 0, func_ov002_02203aec, 0, func_ov002_022414ec },
+    { 0x14e9, func_ov002_02212b58, func_ov002_021e9a44, 0, 0, func_ov002_0223f684 },
+    { 0x14f3, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x14f6, Ov002_ResolveAgido, 0, 0, func_ov002_021f72e0, 0 },
+    { 0x14fd, func_ov002_02222aac, 0, 0, 0, 0 },
+    { 0x1511, func_ov002_022117e0, 0, 0, 0, 0 },
+    { 0x1522, func_ov002_02223b74, 0, func_ov002_02204b08, 0, 0 },
+    { 0x152f, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x1543, func_ov002_022245d8, 0, 0, 0, 0 },
+    { 0x1544, Ov002_ResolveDarkCoffin, 0, 0, 0, 0 },
+    { 0x156b, func_ov002_022287c4, 0, func_ov002_02204b08, 0, 0 },
+    { 0x156c, func_ov002_0220e74c, func_ov002_021e99a4, 0, 0, func_ov002_0223f684 },
+    { 0x156d, func_ov002_02214720, 0, 0, func_ov002_021f7fe0, func_ov002_0223fa20 },
+    { 0x1571, Ov002_ResolveHelpoemer, 0, Ov002_CanActivateHelpoemer, Ov002_StartHelpoemer, 0 },
+    { 0x158a, func_ov002_022101c4, 0, func_ov002_02205548, func_ov002_021f84ec, 0 },
+    { 0x1591, func_ov002_02225704, 0, 0, 0, 0 },
+    { 0x1594, func_ov002_02220f00, 0, 0, func_ov002_021f4cd4, 0 },
+    { 0x15b8, func_ov002_02226574, 0, func_ov002_02205b30, 0, 0 },
+    { 0x15b9, func_ov002_022112f8, 0, 0, 0, 0 },
+    { 0x1612, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x1616, func_ov002_0222d1a0, 0, 0, 0, func_ov002_0224345c },
+    { 0x163f, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1642, func_ov002_02211b64, 0, 0, func_ov002_021f72e0, 0 },
+    { 0x164f, func_ov002_022286ec, 0, 0, 0, 0 },
+    { 0x1653, func_ov002_022287c4, 0, 0, 0, 0 },
+    { 0x1655, func_ov002_022287c4, 0, 0, 0, 0 },
+    { 0x165c, func_ov002_02228a9c, 0, 0, func_ov002_021f4a84, 0 },
+    { 0x1668, Ov002_ResolveDifferentDimensionGate, 0, Ov002_CanActivateDifferentDimensionGate, 0, 0 },
+    { 0x1687, func_ov002_02229a40, 0, 0, 0, 0 },
+    { 0x168f, func_ov002_02229a88, 0, func_ov002_02206da0, func_ov002_021f84ec, func_ov002_0224375c },
+    { 0x16b9, func_ov002_02226574, 0, func_ov002_02205b30, 0, 0 },
+    { 0x16be, func_ov002_0222a688, 0, func_ov002_02207144, func_ov002_021f85c4, 0 },
+    { 0x16c7, func_ov002_0220e75c, func_ov002_021eb704, 0, 0, 0 },
+    { 0x16c8, func_ov002_022117e0, 0, 0, 0, 0 },
+    { 0x16cc, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x16f5, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x16f6, func_ov002_02210810, 0, func_ov002_022000e4, func_ov002_021f980c, 0 },
+    { 0x16f9, func_ov002_022287c4, 0, Ov002_CanActivateManticoreOfDarkness, Ov002_StartManticoreOfDarkness, 0 },
+    { 0x16fe, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x172f, func_ov002_0222bf50, 0, 0, 0, 0 },
+    { 0x174e, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1774, func_ov002_0222cee4, 0, func_ov002_022083b4, func_ov002_021f84ec, 0 },
+    { 0x1775, func_ov002_02228a9c, 0, func_ov002_0220b120, func_ov002_021f49d0, 0 },
+    { 0x1793, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1794, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1796, func_ov002_0222d464, 0, 0, 0, 0 },
+    { 0x1799, func_ov002_0222d5d8, 0, 0, 0, 0 },
+    { 0x179a, func_ov002_02211708, 0, 0, 0, func_ov002_0223fa20 },
+    { 0x179c, func_ov002_02216fb8, 0, Ov002_CanActivateKingOfTheSwamp, func_ov002_021f4cd4, 0 },
+    { 0x17a5, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x17c3, func_ov002_0222e868, 0, 0, 0, 0 },
+    { 0x17c5, func_ov002_02211b64, 0, 0, func_ov002_021f93a0, 0 },
+    { 0x17c9, func_ov002_02211b64, 0, func_ov002_021ff3bc, func_ov002_021f4df4, 0 },
+    { 0x17cc, func_ov002_0222ec50, 0, func_ov002_021ff3bc, func_ov002_021facbc, 0 },
+    { 0x17d6, func_ov002_0221074c, 0, 0, 0, 0 },
+    { 0x17de, func_ov002_022287c4, 0, func_ov002_02204b08, 0, 0 },
+    { 0x17e5, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x17e6, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x1828, func_ov002_02229a40, 0, 0, 0, 0 },
+    { 0x1836, func_ov002_022287c4, 0, func_ov002_022096e4, 0, 0 },
+    { 0x183d, func_ov002_0222e720, 0, 0, func_ov002_021f634c, 0 },
+    { 0x1841, Ov002_ResolveNecklaceOfCommand, 0, Ov002_CanActivateNecklaceOfCommand, func_ov002_021f5824, 0 },
+    { 0x1842, func_ov002_0221baa4, func_ov002_021e8a18, 0, 0, Ov002_ChooseFlint },
+    { 0x185c, func_ov002_022287c4, 0, func_ov002_02204b08, 0, 0 },
+    { 0x1867, func_ov002_02230cdc, 0, 0, func_ov002_021f634c, 0 },
+    { 0x1869, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x188f, func_ov002_022319f4, 0, func_ov002_02202840, func_ov002_021f64e8, 0 },
+    { 0x18aa, func_ov002_02220f00, 0, 0, 0, 0 },
+    { 0x18b7, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x18bc, func_ov002_0222a688, 0, func_ov002_0220a6bc, func_ov002_021f85c4, 0 },
+    { 0x18c5, func_ov002_022287c4, 0, func_ov002_0220a744, Ov002_StartKingOfTheSkullServants, 0 },
+    { 0x18d1, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x18ec, Ov002_ResolveForestGuardGreenBaboon, 0, 0, Ov002_StartForestGuardGreenBaboon, 0 },
+    { 0x18f4, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x18f7, func_ov002_02211708, 0, 0, 0, func_ov002_022442e4 },
+    { 0x190a, func_ov002_02232b60, 0, func_ov002_0220ae74, func_ov002_021facbc, 0 },
+    { 0x1914, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1919, func_ov002_022125e8, 0, func_ov002_021ff690, func_ov002_021f4a84, 0 },
+    { 0x191a, func_ov002_0221074c, 0, func_ov002_02202c8c, func_ov002_021f4a84, 0 },
+    { 0x1939, func_ov002_02218068, 0, 0, func_ov002_021f634c, 0 },
+    { 0x193a, func_ov002_02228a9c, 0, Ov002_CanActivateDivineSwordPhoenixBlade, func_ov002_021fab74, 0 },
+    { 0x1946, Ov002_ResolveOjamagic, 0, 0, 0, 0 },
+    { 0x194a, func_ov002_02210104, 0, func_ov002_0220b740, 0, 0 },
+    { 0x1950, func_ov002_02210104, 0, Ov002_CanActivateOxygeddon, 0, 0 },
+    { 0x1951, func_ov002_0222cfbc, 0, 0, func_ov002_021facbc, Ov002_ChooseWaterDragon },
+    { 0x1965, func_ov002_022287c4, 0, 0, 0, 0 },
+    { 0x1966, func_ov002_0221074c, 0, 0, 0, 0 },
+    { 0x1968, func_ov002_022344c8, 0, 0, 0, 0 },
+    { 0x1969, func_ov002_02234650, func_ov002_021f162c, func_ov002_0225745c, 0, func_ov002_022447f4 },
+    { 0x196a, func_ov002_022112f8, 0, 0, 0, 0 },
+    { 0x197d, func_ov002_0222ec50, 0, 0, func_ov002_021facbc, 0 },
+    { 0x1984, Ov002_ResolveMagicalBlast, 0, 0, func_ov002_021f4a84, 0 },
+    { 0x19b0, func_ov002_0222118c, func_ov002_021eb704, 0, 0, 0 },
+    { 0x19c5, func_ov002_022112f8, 0, 0, func_ov002_021f634c, 0 },
+    { 0x19cb, Ov002_ResolveTreebornFrog, 0, Ov002_CanActivateTreebornFrog, func_ov002_021f5058, 0 },
+    { 0x19d2, func_ov002_022287c4, 0, 0, 0, 0 },
+    { 0x19f7, func_ov002_022287c4, 0, func_ov002_022096e4, 0, 0 },
+    { 0x19f8, func_ov002_022287c4, 0, func_ov002_022096e4, 0, 0 },
+    { 0x19fe, func_ov002_0221c9a4, 0, 0, Ov002_StartDandylion, 0 },
+    { 0x1a02, func_ov002_02226574, 0, func_ov002_02205b30, 0, 0 },
+    { 0x1a07, func_ov002_0221074c, 0, 0, func_ov002_021f4a84, 0 },
+    { 0x1a0c, func_ov002_02211b64, 0, func_ov002_02207f24, 0, 0 },
+    { 0x1a24, func_ov002_022101c4, 0, func_ov002_02200908, func_ov002_021fb488, 0 },
+    { 0x1a25, func_ov002_022101c4, 0, func_ov002_02200908, func_ov002_021fb488, 0 },
+    { 0x1a28, func_ov002_02237e94, 0, 0, func_ov002_021fb5b4, 0 },
+    { 0x1a5d, func_ov002_02210810, 0, func_ov002_022000e4, func_ov002_021f980c, 0 },
+    { 0x1a60, func_ov002_02215344, func_ov002_021ec82c, func_ov002_0220cff8, func_ov002_021f4cd4, 0 },
+    { 0x1a61, Ov002_ResolveDestinyHeroDasher, 0, func_ov002_02207144, Ov002_StartDestinyHeroDasher, 0 },
+    { 0x1a62, func_ov002_0221c9a4, 0, func_ov002_022096e4, func_ov002_021f4a84, 0 },
+    { 0x1a64, func_ov002_02214720, 0, Ov002_CanActivateDestinyHeroFearMonger, 0, func_ov002_0223fa20 },
+    { 0x1a7a, func_ov002_02226574, 0, func_ov002_02205b30, 0, 0 },
+    { 0x1a7d, func_ov002_02235690, 0, func_ov002_021ff690, 0, 0 },
+    { 0x1a8e, func_ov002_0222d5d8, 0, 0, 0, 0 },
+    { 0x1a8f, func_ov002_02218068, 0, func_ov002_021ff690, func_ov002_021f72e0, 0 },
+    { 0x1a90, func_ov002_0221074c, 0, 0, 0, 0 },
+    { 0x1a94, func_ov002_02239700, func_ov002_021ec38c, 0, 0, 0 },
+    { 0x1a9f, func_ov002_022287c4, 0, func_ov002_022096e4, 0, 0 },
+    { 0x1aa9, func_ov002_02211708, 0, func_ov002_021ff500, func_ov002_021f4a84, func_ov002_0223fa20 },
+    { 0x1aba, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1b18, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1b19, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1b25, func_ov002_02218068, 0, func_ov002_0220e254, func_ov002_021fbec8, 0 },
+    { 0x1b2c, func_ov002_0223b228, 0, func_ov002_0220e3c8, func_ov002_021fbec8, func_ov002_02244fc4 },
+    { 0x1b2d, func_ov002_02210104, 0, 0, 0, 0 },
+    { 0x1b3e, func_ov002_0220e74c, func_ov002_021e99a4, 0, 0, func_ov002_0223f684 },
+    { 0x1b3f, func_ov002_0220e74c, func_ov002_021eb964, 0, 0, func_ov002_0223f684 },
+    { 0x1b41, func_ov002_02216dd0, func_ov002_021ec1a4, 0, func_ov002_021f4cd4, func_ov002_0223f684 },
+    { 0x1b42, func_ov002_02216dd0, func_ov002_021ec1a4, 0, func_ov002_021f4cd4, func_ov002_0223f684 },
+    { 0x1b43, func_ov002_02216dd0, func_ov002_021ec1a4, 0, func_ov002_021f4cd4, func_ov002_0223f684 },
+    { 0x1b44, func_ov002_02216424, 0, func_ov002_02200748, func_ov002_021f4cd4, func_ov002_02240cec },
+    { 0x1b45, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
+    { 0x1b46, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
+    { 0x1b47, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
+    { 0x1b48, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
+    { 0x1b49, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
+    { 0x1b4a, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
 };

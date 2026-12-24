@@ -22,7 +22,7 @@ extern int  func_020643d8(Obj *self);                     /* 1-arg view */
 extern int  func_02060fdc(void *a, void *b);
 extern void *func_02061018(void *dst, void *src);
 extern int  func_02062c74(Obj *self, void *buf, void *p, int q);
-extern void func_020453b4(void *p);
+extern void GsMem_Free(void *p);
 
 int func_02063fe4(Obj *self, void *a, int count) {
     int loc[9];                       /* 0x24-byte scratch at sp */
@@ -37,7 +37,7 @@ int func_02063fe4(Obj *self, void *a, int count) {
     {
         void *p = self->f38;
         if (p) {
-            func_020453b4(p);
+            GsMem_Free(p);
             self->f38 = 0;
         }
     }

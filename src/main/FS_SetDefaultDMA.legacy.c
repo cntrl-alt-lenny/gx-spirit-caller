@@ -3,7 +3,7 @@
 extern int data_021a8320;
 extern int data_021a8334;
 extern int FS_SuspendArchive(int *p);
-extern void FS_ResumeArchive(int *p);
+extern int FS_ResumeArchive(int *p);
 
 int FS_SetDefaultDMA(int newval) {
     int saved = OS_DisableIrq();

@@ -8,28 +8,28 @@ extern struct State data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 extern Ov002CardWord data_ov002_022cdc88[];
 
-extern int func_0202b8f0(int);
+extern int Card_GetAttack(int);
 extern int func_02031684(int);
 extern void func_ov002_021ae400(int,int);
-extern void func_ov002_021af9d0(int,int,int,int);
-extern int *func_ov002_021afb74(void);
-extern u32 func_ov002_021b947c(int);
-extern int func_ov002_021b9830(int);
-extern int func_ov002_021b993c(int,int);
-extern int func_ov002_021b9aa8(u32,u32);
-extern Ov002CardWord *func_ov002_021b9b64(int);
-extern int func_ov002_021b9ecc(int,int);
-extern int func_ov002_021c848c(int,int);
-extern void *func_ov002_021c93f0(int,int,int);
-extern int func_ov002_021c9504(int,int,int);
-extern int func_ov002_021ca5bc(int);
-extern void func_ov002_021d479c(u16,u16,u16,u16);
-extern void func_ov002_021d7b44(int,Ov002CardWord *,int);
+extern void Ov002_OpenCardList(int,int,int,int);
+extern int *Ov002_GetChosenListCard(void);
+extern u32 Ov002_FindCard(int);
+extern int Ov002_FindSlotByCopy(int);
+extern int Ov002_FindInExtraDeck(int,int);
+extern int Ov002_FindInHand(u32,u32);
+extern Ov002CardWord *Ov002_GetCardWordByCopy(int);
+extern int Ov002_GetSlotCardId(int,int);
+extern int Ov002_GetSlotBaseAttack(int,int);
+extern void *Ov002_GetCardWord(int,int,int);
+extern int Ov002_GetRawCardIdAt(int,int,int);
+extern int Ov002_GoesToGrave(int);
+extern void Ov002_QueueCommand(u16,u16,u16,u16);
+extern void Ov002_QueueRemoveFromPlayByHandCopy(int,Ov002CardWord *,int);
 /* The wrapper's own definition types all three as void *; r0 and r2 carry the integer side and flags. */
-extern void func_ov002_021d7c1c(int,void *,int);
-extern void func_ov002_021d8184(int,void *,int);
-extern u32 func_ov002_021de134(struct Arg *,u32,int,int);
-extern int func_ov002_021de8fc(int,int,int);
+extern void Ov002_SendHandCardToGrave(int,void *,int);
+extern void Ov002_QueueRemoveFromPlayByGraveCopyWithFlags(int,void *,int);
+extern u32 Ov002_MoveSlotsByEffect(struct Arg *,u32,int,int);
+extern int Ov002_RemoveSlotsFromPlay(int,int,int);
 extern int func_ov002_0223b468(int);
 extern void func_ov002_0223b584(void);
 extern int func_ov002_0223b5cc(int,int);
@@ -41,7 +41,7 @@ extern int func_ov002_0223bb28(int,int);
 extern int func_ov002_0223bdb8(struct Ov002Self *,int);
 extern void func_ov002_02254a2c(int);
 extern void func_ov002_022592ec(int);
-extern int func_ov002_022593f4(void);
+extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_0227adb8(int,void *,int,int);
 extern int func_ov002_0229ade0(int,int,int,int);
 extern void func_ov002_0229cf10(char *,const char *,int);
@@ -52,7 +52,7 @@ static inline int pack(u16 hi, u16 lo) { return lo | (hi << 16); }
 static inline u32 locate(int packed)
 {
     int i;
-    u32 loc = func_ov002_021b947c(packed);
+    u32 loc = Ov002_FindCard(packed);
     for (i = 0; i < 5; i++) loc = data_ov002_022ce288.used == data_ov002_022ce288.slots[i] ? 0 : loc;
     return loc;
 }
@@ -72,13 +72,13 @@ int func_ov002_0223be40(struct Arg *arg, int arg1)
         func_ov002_021ae400(arg->side, 0x5b);
         return 0x7f;
     case 0x7f:
-        func_ov002_021af9d0(side, 6, arg->value, 0);
+        Ov002_OpenCardList(side, 6, arg->value, 0);
         return 0x7e;
     case 0x7e: {
         Ov002CardWord *p;
-        data_ov002_022ce288.key = ((Ov002CardWord *)func_ov002_021afb74())->id;
-        p = (Ov002CardWord *)func_ov002_021afb74();
-        data_ov002_022ce288.param = ((Ov002CardWord *)func_ov002_021afb74())->index * 2 + p->player;
+        data_ov002_022ce288.key = ((Ov002CardWord *)Ov002_GetChosenListCard())->id;
+        p = (Ov002CardWord *)Ov002_GetChosenListCard();
+        data_ov002_022ce288.param = ((Ov002CardWord *)Ov002_GetChosenListCard())->index * 2 + p->player;
         if (!func_ov002_0223bb28(side, data_ov002_022ce288.key)) return 0;
         data_ov002_022ce288.max = func_ov002_0223b468(data_ov002_022ce288.key);
         data_ov002_022ce288.flag = func_02031684(data_ov002_022ce288.key) == 0;
@@ -96,21 +96,21 @@ int func_ov002_0223be40(struct Arg *arg, int arg1)
         func_ov002_022592ec((int)func_ov002_0223ba28);
         return 0x7c;
     case 0x7c:
-        if (func_ov002_022593f4()) {
+        if (Ov002_IsTargetPicked()) {
             int card;
             int packed;
             Ov002CardWord *p;
             u32 n;
-            if (data_ov002_022cf16c.selectedArea <= 4) card = func_ov002_021b9ecc(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
-            else card = func_ov002_021c9504(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea, data_ov002_022cf16c.selectedIndex);
-            p = func_ov002_021c93f0(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea, data_ov002_022cf16c.selectedIndex);
-            packed = ((Ov002CardWord *)func_ov002_021c93f0(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea, data_ov002_022cf16c.selectedIndex))->index * 2 + p->player;
-            if (func_ov002_021b9aa8(side, packed) >= 0) func_ov002_0223b5cc(card, 1);
+            if (data_ov002_022cf16c.selectedArea <= 4) card = Ov002_GetSlotCardId(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
+            else card = Ov002_GetRawCardIdAt(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea, data_ov002_022cf16c.selectedIndex);
+            p = Ov002_GetCardWord(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea, data_ov002_022cf16c.selectedIndex);
+            packed = ((Ov002CardWord *)Ov002_GetCardWord(data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea, data_ov002_022cf16c.selectedIndex))->index * 2 + p->player;
+            if (Ov002_FindInHand(side, packed) >= 0) func_ov002_0223b5cc(card, 1);
             else func_ov002_0223b6ec(side, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex, 1);
             /* The store is into the same struct, so the count is read again after it. */
             data_ov002_022ce288.entries[(data_ov002_022ce288.head + data_ov002_022ce288.used) & 127] = packed;
             n = data_ov002_022ce288.used;
-            data_ov002_022cdc88[n] = *func_ov002_021b9b64(packed);
+            data_ov002_022cdc88[n] = *Ov002_GetCardWordByCopy(packed);
             func_ov002_0229ade0(0x2b, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea, pack(n, packed));
             data_ov002_022ce288.used++;
             if (data_ov002_022ce288.used < data_ov002_022ce288.max) return 0x7d;
@@ -133,26 +133,26 @@ int func_ov002_0223be40(struct Arg *arg, int arg1)
         if (data_ov002_022ce288.used == 0) {
             u32 mask = 0;
             for (i = 0; i < (int)data_ov002_022ce288.max; i++) {
-                int loc = func_ov002_021b947c(data_ov002_022ce288.entries[(data_ov002_022ce288.head + i) & 127]);
-                func_ov002_021d479c((side ? 0x8000 : 0) | 0x4b, (unsigned char)((u16)loc >> 8), i, data_ov002_022ce288.entries[(data_ov002_022ce288.head + i) & 127]);
+                int loc = Ov002_FindCard(data_ov002_022ce288.entries[(data_ov002_022ce288.head + i) & 127]);
+                Ov002_QueueCommand((side ? 0x8000 : 0) | 0x4b, (unsigned char)((u16)loc >> 8), i, data_ov002_022ce288.entries[(data_ov002_022ce288.head + i) & 127]);
             }
             data_ov002_022ce288.total = 0;
             for (i = 0; i < 5; i++) data_ov002_022ce288.slots[i] = 0xffff;
             for (i = 0; i < (int)data_ov002_022ce288.max; i++) {
-                int loc = func_ov002_021b9830(data_ov002_022ce288.entries[(data_ov002_022ce288.head + i) & 127]);
+                int loc = Ov002_FindSlotByCopy(data_ov002_022ce288.entries[(data_ov002_022ce288.head + i) & 127]);
                 if (loc >= 0) {
                     int slot = (unsigned char)((u16)loc >> 8);
                     data_ov002_022ce288.slots[slot] = i;
                     mask |= 1 << (slot + side * 16);
-                    if (data_ov002_022ce288.key == 0x18fb) data_ov002_022ce288.total += func_ov002_021c848c(side, slot);
+                    if (data_ov002_022ce288.key == 0x18fb) data_ov002_022ce288.total += Ov002_GetSlotBaseAttack(side, slot);
                 }
             }
             switch (arg->value) {
             case 0x149c: case 0x1920: case 0x1921: case 0x1a7f:
-                func_ov002_021de8fc((int)arg, mask, 0x20);
+                Ov002_RemoveSlotsFromPlay((int)arg, mask, 0x20);
                 break;
             default:
-                func_ov002_021de134(arg, mask, 14, 0x20);
+                Ov002_MoveSlotsByEffect(arg, mask, 14, 0x20);
                 break;
             }
         }
@@ -162,25 +162,25 @@ int func_ov002_0223be40(struct Arg *arg, int arg1)
             kind = (u16)loc >> 8;
             if (kind == 11) {
                 index = (u16)(loc >> 16);
-                flags = func_ov002_021ca5bc(packed) ? 0x20 : 0x10;
-                func_ov002_021d479c((side ? 0x8000 : 0) | 0x4c, 11, data_ov002_022ce288.used, packed);
+                flags = Ov002_GoesToGrave(packed) ? 0x20 : 0x10;
+                Ov002_QueueCommand((side ? 0x8000 : 0) | 0x4c, 11, data_ov002_022ce288.used, packed);
                 func_ov002_02254a2c(side);
                 if (arg->value == 0x149c) {
                     p = &data_ov002_022cf16c.players[side & 1].hand[index];
-                    func_ov002_021d7b44(side, p, flags);
+                    Ov002_QueueRemoveFromPlayByHandCopy(side, p, flags);
                 } else {
                     p = &data_ov002_022cf16c.players[side & 1].hand[index];
-                    func_ov002_021d7c1c(side, p, flags);
+                    Ov002_SendHandCardToGrave(side, p, flags);
                 }
-                if (data_ov002_022ce288.key == 0x18fb) data_ov002_022ce288.total += func_0202b8f0(p->id);
+                if (data_ov002_022ce288.key == 0x18fb) data_ov002_022ce288.total += Card_GetAttack(p->id);
                 data_ov002_022ce288.used++;
                 return 0x64;
             } else if (kind == 14) {
                 index = (u16)(loc >> 16);
-                func_ov002_021d479c((side ? 0x8000 : 0) | 0x4c, 14, data_ov002_022ce288.used, packed);
+                Ov002_QueueCommand((side ? 0x8000 : 0) | 0x4c, 14, data_ov002_022ce288.used, packed);
                 p = &data_ov002_022cf16c.players[side & 1].grave[index];
-                func_ov002_021d8184(side, p, 0x10);
-                if (data_ov002_022ce288.key == 0x18fb) data_ov002_022ce288.total += func_0202b8f0(p->id);
+                Ov002_QueueRemoveFromPlayByGraveCopyWithFlags(side, p, 0x10);
+                if (data_ov002_022ce288.key == 0x18fb) data_ov002_022ce288.total += Card_GetAttack(p->id);
                 data_ov002_022ce288.used++;
                 return 0x64;
             } else {
@@ -189,8 +189,8 @@ int func_ov002_0223be40(struct Arg *arg, int arg1)
         }
         return 0x63;
     case 0x63:
-        func_ov002_021d479c((side ? 0x8000 : 0) | 0x4d, data_ov002_022ce288.key, data_ov002_022ce288.param, data_ov002_022ce288.max);
-        index = func_ov002_021b993c(side, data_ov002_022ce288.param);
+        Ov002_QueueCommand((side ? 0x8000 : 0) | 0x4d, data_ov002_022ce288.key, data_ov002_022ce288.param, data_ov002_022ce288.max);
+        index = Ov002_FindInExtraDeck(side, data_ov002_022ce288.param);
         func_ov002_0227adb8(side, &data_ov002_022cf16c.players[side & 1].extra[index], 1, (arg->value << 16) | 1);
         return 0;
     }

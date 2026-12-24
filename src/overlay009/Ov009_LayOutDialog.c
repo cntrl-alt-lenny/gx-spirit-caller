@@ -1,6 +1,6 @@
 #include "game/ov009_core.h"
 
-extern int func_0202b100(int card);                 /* its name */
+extern int Card_GetName(int card);                 /* its name */
 
 /* The text has tiles 0x168 and up in palette 7, the border tiles 0x15e to 0x166 in palette 8. */
 #define DIALOG_COLUMNS 28
@@ -33,47 +33,47 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
         dialog->type = DIALOG_OK;
         switch (dialog->text) {
         case TEXT_TOO_EXPENSIVE:
-            OS_SPrintf(string.chars, func_0202c0c0(dialog->text + TEXT_PASSWORDS),
+            OS_SPrintf(string.chars, GameText_Get(dialog->text + TEXT_PASSWORDS),
                 gOv009_Keypad.price);
             break;
         case TEXT_NOT_AVAILABLE:
-            OS_SPrintf(string.chars, func_0202c0c0(dialog->text + TEXT_PASSWORDS));
+            OS_SPrintf(string.chars, GameText_Get(dialog->text + TEXT_PASSWORDS));
             break;
         case TEXT_ACQUIRED: {
-            const char *format = func_0202c0c0(dialog->text + TEXT_PASSWORDS);
+            const char *format = GameText_Get(dialog->text + TEXT_PASSWORDS);
 
             sprintf(string.chars, format,
-                func_0202b100(Ov009_GetDisplayCard(&gOv009_Display)));
+                Card_GetName(Ov009_GetDisplayCard(&gOv009_Display)));
             break;
         }
         }
         break;
     case DIALOG_YES_NO:
         dialog->type = DIALOG_YES_NO;
-        OS_SPrintf(string.chars, func_0202c0c0(dialog->text + TEXT_PASSWORDS),
+        OS_SPrintf(string.chars, GameText_Get(dialog->text + TEXT_PASSWORDS),
             gOv009_Keypad.price);
         break;
     case DIALOG_NO_BUTTON:
         dialog->type = DIALOG_NO_BUTTON;
-        OS_SPrintf(string.chars, func_0202c0c0(dialog->text + TEXT_PASSWORDS));
+        OS_SPrintf(string.chars, GameText_Get(dialog->text + TEXT_PASSWORDS));
         break;
     }
 
     tiles = (int)Vram_GetBankBaseCD();
     MIi_CpuClearFast(0, (void *)TEXT_TILES(tiles), 0x1c00);
-    func_02001d0c(&data_02102c90, DIALOG_COLUMNS, 8);
-    func_02005088(&data_02102c90, string.chars, TEXT_TILES(tiles), 2, 2, 12);
-    dialog->height = data_02102c90.y + 12;
+    Text_InitArea(&gTextState, DIALOG_COLUMNS, 8);
+    Text_DrawWithOutline(&gTextState, string.chars, TEXT_TILES(tiles), 2, 2, 12);
+    dialog->height = gTextState.y + 12;
     switch (dialog->type) {
     case DIALOG_OK: {
         int width;
 
         dialog->height += 8;
         dialog->buttonY = dialog->height;
-        OS_SPrintf(string.chars, func_0202c0c0(TEXT_OK));
-        width = func_020054a4(func_0202c0c0(TEXT_OK), 12);
+        OS_SPrintf(string.chars, GameText_Get(TEXT_OK));
+        width = Text_GetWidth(GameText_Get(TEXT_OK), 12);
         width = (TEXT_WIDTH - width) / 2;
-        func_02005088(&data_02102c90, string.chars, TEXT_TILES(tiles), width + 2, dialog->height,
+        Text_DrawWithOutline(&gTextState, string.chars, TEXT_TILES(tiles), width + 2, dialog->height,
             12);
         dialog->height += 12;
         break;
@@ -83,14 +83,14 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
 
         dialog->height += 8;
         dialog->buttonY = dialog->height;
-        OS_SPrintf(string.chars, func_0202c0c0(TEXT_YES));
-        width = func_020054a4(func_0202c0c0(TEXT_YES), 12);
+        OS_SPrintf(string.chars, GameText_Get(TEXT_YES));
+        width = Text_GetWidth(GameText_Get(TEXT_YES), 12);
         width = (TEXT_WIDTH / 2 - width) / 2;
-        func_02005088(&data_02102c90, string.chars, TEXT_TILES(tiles), width, dialog->height, 12);
-        OS_SPrintf(string.chars, func_0202c0c0(TEXT_NO));
-        width = func_020054a4(func_0202c0c0(TEXT_NO), 12);
+        Text_DrawWithOutline(&gTextState, string.chars, TEXT_TILES(tiles), width, dialog->height, 12);
+        OS_SPrintf(string.chars, GameText_Get(TEXT_NO));
+        width = Text_GetWidth(GameText_Get(TEXT_NO), 12);
         width = (TEXT_WIDTH / 2 - width) / 2;
-        func_02005088(&data_02102c90, string.chars, TEXT_TILES(tiles), width + TEXT_WIDTH / 2,
+        Text_DrawWithOutline(&gTextState, string.chars, TEXT_TILES(tiles), width + TEXT_WIDTH / 2,
             dialog->height, 12);
         dialog->height += 12;
         break;

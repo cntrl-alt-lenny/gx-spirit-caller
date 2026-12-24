@@ -51,13 +51,13 @@ enum {
 enum { CHOICE_HAIR, CHOICE_FACE };
 
 static inline int getLanguage(void) {
-    return data_02104f4c.language;
+    return gSave.language;
 }
 
 static inline void drawCursor(Sprite *sprite, int x, int y, int tile) {
     sprite->attr01 = ATTR01_X(x) | (ATTR01_Y(y) | ATTR01_64X64);
     sprite->attr2 = tile | ATTR2_PRIORITY(2);
-    MIi_CpuCopy16(sprite, func_02005dac(ENGINE_SUB, 0), SPRITE_SIZE);
+    MIi_CpuCopy16(sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
 }
 
 /* Adds the buttons, and the frame around the chosen one as long as the screen is not touched. */
@@ -78,7 +78,7 @@ int Ov014_AddMenuSprites(CharaMakeMenu *menu) {
     if (menu->dialog == DIALOG_NONE && Ov014_IsButtonTouched(menu, button)) {
         cell++;
     }
-    func_0201e964(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
+    SpriteList_AddCell(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
         button->order, button->priority, BUTTONS_PICTURE_OFFSET, 0, 0, 0);
 
     button = &gOv014_Buttons[BUTTON_HAIR_BACK];
@@ -88,7 +88,7 @@ int Ov014_AddMenuSprites(CharaMakeMenu *menu) {
     if (menu->dialog == DIALOG_NONE && Ov014_IsButtonTouched(menu, button)) {
         cell++;
     }
-    func_0201e964(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
+    SpriteList_AddCell(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
         button->order, button->priority, BUTTONS_PICTURE_OFFSET, 0, 0, 0);
 
     button = &gOv014_Buttons[BUTTON_HAIR_ON];
@@ -98,7 +98,7 @@ int Ov014_AddMenuSprites(CharaMakeMenu *menu) {
     if (menu->dialog == DIALOG_NONE && Ov014_IsButtonTouched(menu, button)) {
         cell++;
     }
-    func_0201e964(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
+    SpriteList_AddCell(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
         button->order, button->priority, BUTTONS_PICTURE_OFFSET, 0, 0, 0);
 
     button = &gOv014_Buttons[BUTTON_FACE_BACK];
@@ -108,7 +108,7 @@ int Ov014_AddMenuSprites(CharaMakeMenu *menu) {
     if (menu->dialog == DIALOG_NONE && Ov014_IsButtonTouched(menu, button)) {
         cell++;
     }
-    func_0201e964(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
+    SpriteList_AddCell(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
         button->order, button->priority, BUTTONS_PICTURE_OFFSET, 0, 0, 0);
 
     button = &gOv014_Buttons[BUTTON_FACE_ON];
@@ -118,7 +118,7 @@ int Ov014_AddMenuSprites(CharaMakeMenu *menu) {
     if (menu->dialog == DIALOG_NONE && Ov014_IsButtonTouched(menu, button)) {
         cell++;
     }
-    func_0201e964(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
+    SpriteList_AddCell(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
         button->order, button->priority, BUTTONS_PICTURE_OFFSET, 0, 0, 0);
 
     button = &gOv014_Buttons[BUTTON_OK];
@@ -130,10 +130,10 @@ int Ov014_AddMenuSprites(CharaMakeMenu *menu) {
     } else if (menu->dialog == DIALOG_NONE && Ov014_IsButtonTouched(menu, button)) {
         cell++;
     }
-    func_0201e964(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
+    SpriteList_AddCell(ENGINE_SUB, menu->sprites.sprite->cell + cell * CELL_SIZE, position, 0, 0, 0,
         button->order, button->priority, BUTTONS_PICTURE_OFFSET, 0, 0, 0);
 
-    if (menu->dialog == DIALOG_NONE && func_020061ac() == 0) {
+    if (menu->dialog == DIALOG_NONE && Touch_IsHeldRaw() == 0) {
         switch (menu->row) {
         case ROW_NAME:
             button = &gOv014_Buttons[BUTTON_NAME];
@@ -199,14 +199,14 @@ int func_ov014_021b2fb8(CharaMakeMenu *menu) {
     char *tiles;
     char *text;
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv014_PathBg, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv014_PathBg, 4, 0);
     load.layer = LAYER_DB_BG3;
     load.tileOffset = 0;
     load.useExtendedPalette = 0;
     load.paletteOffset = PALETTE_SIZE;
     load.map = 0;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     {
@@ -225,13 +225,13 @@ int func_ov014_021b2fb8(CharaMakeMenu *menu) {
     }
     tiles = G2S_GetBG2CharPtr();
     MIi_CpuClearFast(0, tiles + NAME_TILE * TILE_SIZE, TEXT_SIZE);
-    func_02001d0c(&data_02102c90, TEXT_COLUMNS, TEXT_ROWS);
-    text = func_0202c0c0(TEXT_NAME);
-    func_02004f58(&data_02102c90, text, tiles + NAME_TILE * TILE_SIZE, 4, 4, 12);
+    Text_InitArea(&gTextState, TEXT_COLUMNS, TEXT_ROWS);
+    text = GameText_Get(TEXT_NAME);
+    Text_Draw(&gTextState, text, tiles + NAME_TILE * TILE_SIZE, 4, 4, 12);
     if (menu->name[0] != 0) {
-        int width = func_020054a4(menu->name, 12);
+        int width = Text_GetWidth(menu->name, 12);
 
-        func_02004f58(&data_02102c90, menu->name, tiles + NAME_TILE * TILE_SIZE,
+        Text_Draw(&gTextState, menu->name, tiles + NAME_TILE * TILE_SIZE,
             (TEXT_WIDTH - width) / 2, 20, 12);
     }
 
@@ -266,48 +266,48 @@ int func_ov014_021b2fb8(CharaMakeMenu *menu) {
     }
     Ov014_DrawChoice(menu, CHOICE_FACE);
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv014_PathDialogBase, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv014_PathDialogBase, 4, 0);
     load.layer = LAYER_DB_BG1;
     load.tileOffset = 0x2800;
     load.useExtendedPalette = 0;
     load.paletteOffset = 2 * PALETTE_SIZE;
     load.map = -1;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv014_PathDialogUnite, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv014_PathDialogUnite, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.useExtendedPalette = 0;
     load.tileOffset = 0x3000;
     load.paletteOffset = PALETTE_SIZE;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    MIi_CpuCopyFast(data_020b4728, DB_BG_PALETTE(3), PALETTE_SIZE);
+    MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(3), PALETTE_SIZE);
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv014_PathCursor01, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv014_PathCursor01, 4, 0);
     load.tileOffset = CURSOR_NAME_TILE * 128;
     load.layer = LAYER_DB_OBJ;
     load.useExtendedPalette = 0;
     load.paletteOffset = 0;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv014_PathCursor02, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv014_PathCursor02, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.useExtendedPalette = 0;
     load.tileOffset = CURSOR_ARROW_TILE * 128;
     load.paletteOffset = -1;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv014_PathCursor03, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv014_PathCursor03, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.useExtendedPalette = 0;
     load.tileOffset = CURSOR_OK_TILE * 128;
     load.paletteOffset = -1;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     {
@@ -317,7 +317,7 @@ int func_ov014_021b2fb8(CharaMakeMenu *menu) {
         };
 
         func_0201e7e0();
-        func_0201ef90(&menu->sprites.animationBank, &menu->sprites.cellBank,
+        SpriteSet_Load(&menu->sprites.animationBank, &menu->sprites.cellBank,
             &menu->sprites.sprite, BUTTONS_PICTURE_OFFSET, 0, ENGINE_SUB, &files, 1,
             EXTENDED_PALETTE_SIZE, menu->sprites.files);
     }
@@ -336,11 +336,11 @@ int Ov014_IsButtonTouched(CharaMakeMenu *menu, MenuButton *button) {
     int x;
     int y;
 
-    func_02006110(&x, &y);
+    Touch_GetPoint(&x, &y);
     if (menu->dialog != DIALOG_NONE) {
         return 0;
     }
-    if (func_020061ac() != 0 && button->x <= x && button->x + button->width > x && button->y <= y
+    if (Touch_IsHeldRaw() != 0 && button->x <= x && button->x + button->width > x && button->y <= y
         && button->y + button->height > y) {
         menu->column = button->target & 0xff;
         menu->row = (button->target >> 8) & 0xff;
@@ -354,8 +354,8 @@ int Ov014_IsButtonReleased(CharaMakeMenu *menu, MenuButton *button) {
     int x;
     int y;
 
-    func_02006148(&x, &y);
-    if (func_0200617c() != 0 && button->x <= x && button->x + button->width > x && button->y <= y
+    Touch_GetReleasePoint(&x, &y);
+    if (Touch_IsReleased() != 0 && button->x <= x && button->x + button->width > x && button->y <= y
         && button->y + button->height > y) {
         return 1;
     }
@@ -369,8 +369,8 @@ int Ov014_ReadMenuInput(CharaMakeMenu *menu) {
 
     switch (menu->dialog) {
     case DIALOG_NONE:
-        if (data_02104bac.held) {
-            u32 keys = data_02104bac.pressed;
+        if (gKeys.held) {
+            u32 keys = gKeys.pressed;
 
             if (keys & KEY_A) {
                 return Ov014_PressMenuButton(menu);
@@ -454,7 +454,7 @@ int Ov014_PressMenuButton(CharaMakeMenu *menu) {
     switch (menu->row) {
     case ROW_NAME:
         menu->toKeyboard = 1;
-        func_ov005_021ad018(menu->name, KEYBOARD_NAME);
+        Ov005_SetKeyboardText(menu->name, KEYBOARD_NAME);
         PLAY_SOUND(SOUND_DECIDE);
         return 1;
     case ROW_HAIR: {
@@ -533,11 +533,11 @@ void Ov014_DrawChoice(CharaMakeMenu *menu, int which) {
     }
     tiles = G2S_GetBG2CharPtr() + tile * TILE_SIZE;
     MIi_CpuClearFast(0, tiles, TEXT_SIZE);
-    func_02001d0c(&data_02102c90, TEXT_COLUMNS, TEXT_ROWS);
-    text = func_0202c0c0(message);
-    func_02004f58(&data_02102c90, text, tiles, 4, 4, 12);
+    Text_InitArea(&gTextState, TEXT_COLUMNS, TEXT_ROWS);
+    text = GameText_Get(message);
+    Text_Draw(&gTextState, text, tiles, 4, 4, 12);
     OS_SPrintf(buffer, format.text, number);
-    x = func_020054a4(buffer, 12);
+    x = Text_GetWidth(buffer, 12);
     x = (TEXT_WIDTH - x) / 2;
-    func_02004f58(&data_02102c90, buffer, tiles, x, 20, 12);
+    Text_Draw(&gTextState, buffer, tiles, x, 20, 12);
 }

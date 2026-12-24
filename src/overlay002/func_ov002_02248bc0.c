@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202df78(int id, int other);
-extern void func_ov002_02253458(int player, int kind, int idx);
-void func_ov002_02248bc0(int player, int id)
+extern int Card_HasSameName(int id, int other);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+void func_ov002_02248bc0(int player, int id, int unused2)
 {
     u32 i;
     u32 side;
@@ -21,8 +21,8 @@ void func_ov002_02248bc0(int player, int id)
     if (i >= data_ov002_022cf16c.players[side].deckCount) return;
     e = data_ov002_022cf16c.players[side].deck;
     do {
-        if (func_0202df78(e->id, id) != 0) {
-            func_ov002_02253458(player, 13, i);
+        if (Card_HasSameName(e->id, id) != 0) {
+            Ov002_AddToCardList(player, 13, i);
         }
         i++;
         e++;

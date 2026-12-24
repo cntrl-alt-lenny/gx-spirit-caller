@@ -26,25 +26,25 @@ typedef struct { int a; int b; } Numbers;
 typedef struct { int zero; int count; Entry *entries; } Entries;
 typedef struct { int zero; int count; char **names; } Names;
 
-extern int func_020453b4(int);
+extern void GsMem_Free(int);
 extern void *func_020453cc(void *p, int size);
-extern int func_020453e8(int a);
+extern int GsMem_Alloc(int a);
 extern void func_02055324(void *p);
 extern int func_02057980(void *ctx, int sock, SendBuffer *buf, int *out, int compact, char *name);
 extern int func_02057b00(int *ctx, int sock, Buffer *buf, int *out, int *done, char *name);
-extern void func_02058038(void *a0, void *a1, int unused2);
-extern int func_02058070(void *ctx, void *buf, char *s);
+extern int Gpi_AppendInt(void *a0, void *a1, int unused2);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
 extern int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5);
-extern void func_020585d4(Owner **pp, int arg, int kind);
+extern void Gpi_QueueError(Owner **pp, int arg, int kind);
 extern int func_0205f844(void *pp, char *a, char *b, char *c, char *d, char *e, int f, int g, int h, int i, int j);
-extern void func_0205ffc0(void *p, char *msg);
-extern void func_0205ffd4(int *a0, int a1, int a2);
+extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetError(int *a0, int a1, int a2);
 extern int func_02060000(int *ctx, char *text, int *offset, char *key, char *value);
 extern int func_020601d0(int *ctx, int arg, int *status);
 extern int func_020602c4(char *line, char *key, char *out, int size);
 extern int func_020603cc(char **ctx, char *line, int check);
-extern void func_020604b0(char *dst, char *src, int n);
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Gpi_CopyString(char *dst, char *src, int n);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 extern char data_02100e20[], data_02100e50[], data_02100e5c[], data_02100e60[];
 extern char data_02100e8c[], data_02100e98[], data_02100ea4[], data_02100eb0[];
@@ -95,119 +95,119 @@ int func_0205dba4(Owner **ctx, Src *req) {
             r = func_020601d0((int *)ctx, d->socket, &status);
             if (r != 0) return r;
             if (status == 4) {
-                func_0205ffd4((int *)ctx, 0xd01, (int)data_02100e60);
-                func_020585d4(ctx, 4, 0);
+                Gpi_SetError((int *)ctx, 0xd01, (int)data_02100e60);
+                Gpi_QueueError(ctx, 4, 0);
                 return 4;
             }
             if (status == 3) {
                 if (d->kind == 1) {
-                    func_02058070(ctx, &d->send, data_02100e8c);
-                    func_02058070(ctx, &d->send, data_02100e98);
-                    func_02058038(ctx, &d->send, owner->f198);
-                    func_02058070(ctx, &d->send, data_02100ea4);
-                    func_02058038(ctx, &d->send, owner->f1a0);
-                    func_02058070(ctx, &d->send, data_02100eb0);
-                    func_02058038(ctx, &d->send, owner->f470);
+                    Gpi_AppendString(ctx, &d->send, data_02100e8c);
+                    Gpi_AppendString(ctx, &d->send, data_02100e98);
+                    Gpi_AppendInt(ctx, &d->send, owner->f198);
+                    Gpi_AppendString(ctx, &d->send, data_02100ea4);
+                    Gpi_AppendInt(ctx, &d->send, owner->f1a0);
+                    Gpi_AppendString(ctx, &d->send, data_02100eb0);
+                    Gpi_AppendInt(ctx, &d->send, owner->f470);
                     if (d->a28[0] != 0) {
-                        func_02058070(ctx, &d->send, data_02100ec0);
-                        func_02058070(ctx, &d->send, d->a28);
+                        Gpi_AppendString(ctx, &d->send, data_02100ec0);
+                        Gpi_AppendString(ctx, &d->send, d->a28);
                     }
                     if (d->a47[0] != 0) {
-                        func_02058070(ctx, &d->send, data_02100ec8);
-                        func_02058070(ctx, &d->send, d->a47);
+                        Gpi_AppendString(ctx, &d->send, data_02100ec8);
+                        Gpi_AppendString(ctx, &d->send, d->a47);
                     }
                     if (d->a5c[0] != 0) {
-                        func_02058070(ctx, &d->send, data_02100ed8);
-                        func_02058070(ctx, &d->send, d->a5c);
+                        Gpi_AppendString(ctx, &d->send, data_02100ed8);
+                        Gpi_AppendString(ctx, &d->send, d->a5c);
                     }
                     if (d->a8f[0] != 0) {
-                        func_02058070(ctx, &d->send, data_02100ee0);
-                        func_02058070(ctx, &d->send, d->a8f);
+                        Gpi_AppendString(ctx, &d->send, data_02100ee0);
+                        Gpi_AppendString(ctx, &d->send, d->a8f);
                     }
                     if (d->aae[0] != 0) {
-                        func_02058070(ctx, &d->send, data_02100eec);
-                        func_02058070(ctx, &d->send, d->aae);
+                        Gpi_AppendString(ctx, &d->send, data_02100eec);
+                        Gpi_AppendString(ctx, &d->send, d->aae);
                     }
                     if (d->f130 != 0) {
-                        func_02058070(ctx, &d->send, data_02100ef8);
-                        func_02058038(ctx, &d->send, d->f130);
+                        Gpi_AppendString(ctx, &d->send, data_02100ef8);
+                        Gpi_AppendInt(ctx, &d->send, d->f130);
                     }
                     if (d->f134 > 0) {
-                        func_02058070(ctx, &d->send, data_02100f04);
-                        func_02058038(ctx, &d->send, d->f134);
+                        Gpi_AppendString(ctx, &d->send, data_02100f04);
+                        Gpi_AppendInt(ctx, &d->send, d->f134);
                     }
                 } else if (d->kind == 2) {
-                    func_02058070(ctx, &d->send, data_02100f0c);
-                    func_02058070(ctx, &d->send, data_02100ed8);
-                    func_02058070(ctx, &d->send, d->a5c);
+                    Gpi_AppendString(ctx, &d->send, data_02100f0c);
+                    Gpi_AppendString(ctx, &d->send, data_02100ed8);
+                    Gpi_AppendString(ctx, &d->send, d->a5c);
                 } else if (d->kind == 3) {
-                    func_02058070(ctx, &d->send, data_02100f14);
-                    func_02058070(ctx, &d->send, data_02100ed8);
-                    func_02058070(ctx, &d->send, d->a5c);
-                    func_02058070(ctx, &d->send, data_02100f1c);
-                    func_02058070(ctx, &d->send, d->acd);
-                    func_02058070(ctx, &d->send, data_02100eb0);
-                    func_02058038(ctx, &d->send, owner->f470);
+                    Gpi_AppendString(ctx, &d->send, data_02100f14);
+                    Gpi_AppendString(ctx, &d->send, data_02100ed8);
+                    Gpi_AppendString(ctx, &d->send, d->a5c);
+                    Gpi_AppendString(ctx, &d->send, data_02100f1c);
+                    Gpi_AppendString(ctx, &d->send, d->acd);
+                    Gpi_AppendString(ctx, &d->send, data_02100eb0);
+                    Gpi_AppendInt(ctx, &d->send, owner->f470);
                 } else if (d->kind == 4) {
-                    func_02058070(ctx, &d->send, data_02100f24);
-                    func_02058070(ctx, &d->send, data_02100e98);
-                    func_02058038(ctx, &d->send, owner->f198);
-                    func_02058070(ctx, &d->send, data_02100ea4);
-                    func_02058038(ctx, &d->send, owner->f1a0);
-                    func_02058070(ctx, &d->send, data_02100f30);
-                    func_02058038(ctx, &d->send, d->f138);
+                    Gpi_AppendString(ctx, &d->send, data_02100f24);
+                    Gpi_AppendString(ctx, &d->send, data_02100e98);
+                    Gpi_AppendInt(ctx, &d->send, owner->f198);
+                    Gpi_AppendString(ctx, &d->send, data_02100ea4);
+                    Gpi_AppendInt(ctx, &d->send, owner->f1a0);
+                    Gpi_AppendString(ctx, &d->send, data_02100f30);
+                    Gpi_AppendInt(ctx, &d->send, d->f138);
                 } else if (d->kind == 5) {
-                    func_02058070(ctx, &d->send, data_02100f3c);
-                    func_02058070(ctx, &d->send, data_02100ec0);
-                    func_02058070(ctx, &d->send, d->a28);
-                    func_02058070(ctx, &d->send, data_02100ed8);
-                    func_02058070(ctx, &d->send, d->a5c);
-                    func_02058070(ctx, &d->send, data_02100f1c);
-                    func_02058070(ctx, &d->send, d->acd);
+                    Gpi_AppendString(ctx, &d->send, data_02100f3c);
+                    Gpi_AppendString(ctx, &d->send, data_02100ec0);
+                    Gpi_AppendString(ctx, &d->send, d->a28);
+                    Gpi_AppendString(ctx, &d->send, data_02100ed8);
+                    Gpi_AppendString(ctx, &d->send, d->a5c);
+                    Gpi_AppendString(ctx, &d->send, data_02100f1c);
+                    Gpi_AppendString(ctx, &d->send, d->acd);
                 } else if (d->kind == 6) {
-                    func_02058070(ctx, &d->send, data_02100f44);
-                    func_02058070(ctx, &d->send, data_02100ec0);
-                    func_02058070(ctx, &d->send, d->a28);
-                    func_02058070(ctx, &d->send, data_02100ed8);
-                    func_02058070(ctx, &d->send, d->a5c);
-                    func_02058070(ctx, &d->send, data_02100f1c);
-                    func_02058070(ctx, &d->send, d->acd);
-                    func_02058070(ctx, &d->send, data_02100f50);
-                    func_02058038(ctx, &d->send, owner->f46c);
-                    func_02058070(ctx, &d->send, data_02100eb0);
-                    func_02058038(ctx, &d->send, owner->f470);
-                    func_02058070(ctx, &d->send, data_02100ec8);
-                    func_02058070(ctx, &d->send, d->a47);
+                    Gpi_AppendString(ctx, &d->send, data_02100f44);
+                    Gpi_AppendString(ctx, &d->send, data_02100ec0);
+                    Gpi_AppendString(ctx, &d->send, d->a28);
+                    Gpi_AppendString(ctx, &d->send, data_02100ed8);
+                    Gpi_AppendString(ctx, &d->send, d->a5c);
+                    Gpi_AppendString(ctx, &d->send, data_02100f1c);
+                    Gpi_AppendString(ctx, &d->send, d->acd);
+                    Gpi_AppendString(ctx, &d->send, data_02100f50);
+                    Gpi_AppendInt(ctx, &d->send, owner->f46c);
+                    Gpi_AppendString(ctx, &d->send, data_02100eb0);
+                    Gpi_AppendInt(ctx, &d->send, owner->f470);
+                    Gpi_AppendString(ctx, &d->send, data_02100ec8);
+                    Gpi_AppendString(ctx, &d->send, d->a47);
                     if (d->aec[0] != 0) {
-                        func_02058070(ctx, &d->send, data_02100f5c);
-                        func_02058070(ctx, &d->send, d->aec);
+                        Gpi_AppendString(ctx, &d->send, data_02100f5c);
+                        Gpi_AppendString(ctx, &d->send, d->aec);
                     }
                 } else if (d->kind == 7) {
-                    func_02058070(ctx, &d->send, data_02100f64);
-                    func_02058070(ctx, &d->send, data_02100e98);
-                    func_02058038(ctx, &d->send, owner->f198);
-                    func_02058070(ctx, &d->send, data_02100ea4);
-                    func_02058038(ctx, &d->send, owner->f1a0);
-                    func_02058070(ctx, &d->send, data_02100eb0);
-                    func_02058038(ctx, &d->send, owner->f470);
+                    Gpi_AppendString(ctx, &d->send, data_02100f64);
+                    Gpi_AppendString(ctx, &d->send, data_02100e98);
+                    Gpi_AppendInt(ctx, &d->send, owner->f198);
+                    Gpi_AppendString(ctx, &d->send, data_02100ea4);
+                    Gpi_AppendInt(ctx, &d->send, owner->f1a0);
+                    Gpi_AppendString(ctx, &d->send, data_02100eb0);
+                    Gpi_AppendInt(ctx, &d->send, owner->f470);
                 } else if (d->kind == 8) {
-                    func_02058070(ctx, &d->send, data_02100f70);
-                    func_02058070(ctx, &d->send, data_02100f80);
-                    func_02058070(ctx, &d->send, d->a47);
-                    func_02058070(ctx, &d->send, data_02100eb0);
-                    func_02058038(ctx, &d->send, owner->f470);
-                } else func_020a6d54(data_02100f90, data_02100e50, 0, 0x275);
-                func_02058070(ctx, &d->send, data_02100f94);
-                func_02058070(ctx, &d->send, data_0219e434);
-                func_02058070(ctx, &d->send, data_02100fa0);
+                    Gpi_AppendString(ctx, &d->send, data_02100f70);
+                    Gpi_AppendString(ctx, &d->send, data_02100f80);
+                    Gpi_AppendString(ctx, &d->send, d->a47);
+                    Gpi_AppendString(ctx, &d->send, data_02100eb0);
+                    Gpi_AppendInt(ctx, &d->send, owner->f470);
+                } else Assert_Fail(data_02100f90, data_02100e50, 0, 0x275);
+                Gpi_AppendString(ctx, &d->send, data_02100f94);
+                Gpi_AppendString(ctx, &d->send, data_0219e434);
+                Gpi_AppendString(ctx, &d->send, data_02100fa0);
                 req->state = 4;
             }
         } else if (req->state == 4) {
             r = func_02057b00((int *)ctx, d->socket, &d->response, &received, &sent, data_02100e5c);
             if (r != 0) {
                 if (r != 3) return r;
-                func_0205ffd4((int *)ctx, 0xd01, (int)data_02100fa8);
-                func_020585d4(ctx, 3, 0);
+                Gpi_SetError((int *)ctx, 0xd01, (int)data_02100fa8);
+                Gpi_QueueError(ctx, 3, 0);
                 return 3;
             }
             if (strstr((u8 *)d->response.data, (u8 *)data_02100fa0) != 0) {
@@ -239,7 +239,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                             result.count++;
                             result.entries = (Entry *)func_020453cc(result.entries, result.count * 0xac);
                             if (result.entries == 0) {
-                                func_0205ffc0(ctx, data_02100e20);
+                                Gpi_SetErrorString(ctx, data_02100e20);
                                 return 1;
                             }
                             entry = &result.entries[result.count - 1];
@@ -251,11 +251,11 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                     int previous = pos;
                                     r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                                     if (r != 0) return r;
-                                    if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->a, value, 0x1f);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100ff0) == 0) func_020604b0(entry->b, value, 0x15);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100ffc) == 0) func_020604b0(entry->c, value, 0x1f);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02101008) == 0) func_020604b0(entry->d, value, 0x1f);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02101014) == 0) func_020604b0(entry->e, value, 0x33);
+                                    if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) Gpi_CopyString(entry->a, value, 0x1f);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02100ff0) == 0) Gpi_CopyString(entry->b, value, 0x15);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02100ffc) == 0) Gpi_CopyString(entry->c, value, 0x1f);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02101008) == 0) Gpi_CopyString(entry->d, value, 0x1f);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02101014) == 0) Gpi_CopyString(entry->e, value, 0x33);
                                     else if (strcmp((u8 *)key, (u8 *)data_02100fe4) == 0 || strcmp((u8 *)key, (u8 *)data_02100fd4) == 0) {
                                         inner = 1;
                                         pos = previous;
@@ -263,8 +263,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 } while (inner == 0);
                             }
                         } else {
-                            func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                            func_020585d4(ctx, 3, 1);
+                            Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                            Gpi_QueueError(ctx, 3, 1);
                             return 3;
                         }
                     } while (searchDone == 0);
@@ -275,7 +275,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         r = func_0205f844(ctx, d->a28, d->a47, d->a5c, d->a8f, d->aae, d->f130, result.count + d->f134, req->wait, (int)req->callback.fn, req->callback.user);
                         if (r != 0) return r;
                     }
-                    func_020453b4((int)result.entries);
+                    GsMem_Free((int)result.entries);
                     result.entries = 0;
                 } else if (d->kind == 2) {
                     cb2 = req->callback;
@@ -283,17 +283,17 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
                         if (strcmp((u8 *)key, (u8 *)data_02101044) != 0) {
-                            func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                            func_020585d4(ctx, 3, 1);
+                            Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                            Gpi_QueueError(ctx, 3, 1);
                             return 3;
                         }
-                        Flag *p = (Flag *)func_020453e8(0x3c);
+                        Flag *p = (Flag *)GsMem_Alloc(0x3c);
                         if (p == 0) {
-                            func_0205ffc0(ctx, data_02100e20);
+                            Gpi_SetErrorString(ctx, data_02100e20);
                             return 1;
                         }
                         p->zero = 0;
-                        func_020604b0(p->name, d->a5c, 0x33);
+                        Gpi_CopyString(p->name, d->a5c, 0x33);
                         if (value[0] == '0') p->flag = 0;
                         else p->flag = 1;
                         r = func_02058528(ctx, cb2, (int)p, req, 0);
@@ -302,10 +302,10 @@ int func_0205dba4(Owner **ctx, Src *req) {
                 } else if (d->kind == 3) {
                     cb3 = req->callback;
                     if (cb3.fn != 0) {
-                        List *p = (List *)func_020453e8(0x44);
+                        List *p = (List *)GsMem_Alloc(0x44);
                         int done;
                         if (p == 0) {
-                            func_0205ffc0(ctx, data_02100e20);
+                            Gpi_SetErrorString(ctx, data_02100e20);
                             return 1;
                         }
                         p->zero = 0;
@@ -316,8 +316,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
                         if (strcmp((u8 *)key, (u8 *)data_02101048) != 0) {
-                            func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                            func_020585d4(ctx, 3, 1);
+                            Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                            Gpi_QueueError(ctx, 3, 1);
                             return 3;
                         }
                         done = 0;
@@ -328,39 +328,39 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 char **names = (char **)func_020453cc(p->names, (p->count + 1) * 4);
                                 char *name;
                                 if (names == 0) {
-                                    func_0205ffc0(ctx, data_02100e20);
+                                    Gpi_SetErrorString(ctx, data_02100e20);
                                     return 1;
                                 }
                                 p->names = names;
-                                name = (char *)func_020453e8(0x1f);
+                                name = (char *)GsMem_Alloc(0x1f);
                                 if (name == 0) {
-                                    func_0205ffc0(ctx, data_02100e20);
+                                    Gpi_SetErrorString(ctx, data_02100e20);
                                     return 1;
                                 }
                                 p->names[p->count] = name;
-                                func_020604b0(p->names[p->count], value, 0x1f);
+                                Gpi_CopyString(p->names[p->count], value, 0x1f);
                                 p->count++;
                             } else if (strcmp((u8 *)key, (u8 *)data_02100ff0) == 0) {
                                 if (p->count > 0) {
                                     char **values = (char **)func_020453cc(p->values, p->count * 4);
                                     char *v;
                                     if (values == 0) {
-                                        func_0205ffc0(ctx, data_02100e20);
+                                        Gpi_SetErrorString(ctx, data_02100e20);
                                         return 1;
                                     }
                                     p->values = values;
-                                    v = (char *)func_020453e8(0x15);
+                                    v = (char *)GsMem_Alloc(0x15);
                                     if (v == 0) {
-                                        func_0205ffc0(ctx, data_02100e20);
+                                        Gpi_SetErrorString(ctx, data_02100e20);
                                         return 1;
                                     }
                                     p->values[p->count - 1] = v;
-                                    func_020604b0(p->values[p->count - 1], value, 0x15);
+                                    Gpi_CopyString(p->values[p->count - 1], value, 0x15);
                                 }
                             } else if (strcmp((u8 *)key, (u8 *)data_0210104c) == 0) done = 1;
                             else {
-                                func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                                func_020585d4(ctx, 3, 1);
+                                Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                                Gpi_QueueError(ctx, 3, 1);
                                 return 3;
                             }
                         } while (done == 0);
@@ -370,9 +370,9 @@ int func_0205dba4(Owner **ctx, Src *req) {
                 } else if (d->kind == 4) {
                     cb4 = req->callback;
                     if (cb4.fn != 0) {
-                        records = (Records *)func_020453e8(0x10);
+                        records = (Records *)GsMem_Alloc(0x10);
                         if (records == 0) {
-                            func_0205ffc0(ctx, data_02100e20);
+                            Gpi_SetErrorString(ctx, data_02100e20);
                             return 1;
                         }
                         recordsDone = 0;
@@ -390,7 +390,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 records->count++;
                                 records->records = (Record *)func_020453cc(records->records, records->count * 0x128);
                                 if (records->records == 0) {
-                                    func_0205ffc0(ctx, data_02100e20);
+                                    Gpi_SetErrorString(ctx, data_02100e20);
                                     return 1;
                                 }
                                 entry = &records->records[records->count - 1];
@@ -402,8 +402,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                     int previous = pos;
                                     r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                                     if (r != 0) return r;
-                                    if (strcmp((u8 *)key, (u8 *)data_02101060) == 0) func_020604b0(entry->text, value, 0x100);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->name, value, 0x1f);
+                                    if (strcmp((u8 *)key, (u8 *)data_02101060) == 0) Gpi_CopyString(entry->text, value, 0x100);
+                                    else if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) Gpi_CopyString(entry->name, value, 0x1f);
                                     if (strcmp((u8 *)key, (u8 *)data_02101068) == 0) entry->value = atol(value);
                                     else if (strcmp((u8 *)key, (u8 *)data_0210105c) == 0 || strcmp((u8 *)key, (u8 *)data_02101054) == 0) {
                                         pos = previous;
@@ -411,8 +411,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                     }
                                 } while (inner == 0);
                             } else {
-                                func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                                func_020585d4(ctx, 3, 1);
+                                Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                                Gpi_QueueError(ctx, 3, 1);
                                 return 3;
                             }
                         } while (recordsDone == 0);
@@ -425,8 +425,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
                         if (strcmp((u8 *)key, (u8 *)data_02101074) != 0) {
-                            func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                            func_020585d4(ctx, 3, 1);
+                            Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                            Gpi_QueueError(ctx, 3, 1);
                             return 3;
                         }
                         int a = atol(value);
@@ -437,15 +437,15 @@ int func_0205dba4(Owner **ctx, Src *req) {
                             b = 0;
                         } else {
                             if (func_020602c4(d->response.data, data_02101078, value, 0x200) == 0) {
-                                func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                                func_020585d4(ctx, 3, 1);
+                                Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                                Gpi_QueueError(ctx, 3, 1);
                                 return 3;
                             }
                             b = atol(value);
                         }
-                        p = (Numbers *)func_020453e8(8);
+                        p = (Numbers *)GsMem_Alloc(8);
                         if (p == 0) {
-                            func_0205ffc0(ctx, data_02100e20);
+                            Gpi_SetErrorString(ctx, data_02100e20);
                             return 1;
                         }
                         p->a = a;
@@ -459,8 +459,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
                         if (strcmp((u8 *)key, (u8 *)data_02101080) != 0) {
-                            func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                            func_020585d4(ctx, 3, 1);
+                            Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                            Gpi_QueueError(ctx, 3, 1);
                             return 3;
                         }
                         int a = atol(value);
@@ -469,15 +469,15 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         if (a != 0) owner->f418 = a;
                         if (func_020602c4(d->response.data, data_02101078, value, 0x200) == 0) {
                             if (a == 0) {
-                                func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                                func_020585d4(ctx, 3, 1);
+                                Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                                Gpi_QueueError(ctx, 3, 1);
                                 return 3;
                             }
                             b = 0;
                         } else b = atol(value);
-                        p = (Numbers *)func_020453e8(8);
+                        p = (Numbers *)GsMem_Alloc(8);
                         if (p == 0) {
-                            func_0205ffc0(ctx, data_02100e20);
+                            Gpi_SetErrorString(ctx, data_02100e20);
                             return 1;
                         }
                         p->a = a;
@@ -488,9 +488,9 @@ int func_0205dba4(Owner **ctx, Src *req) {
                 } else if (d->kind == 7) {
                     cb7 = req->callback;
                     if (cb7.fn != 0) {
-                        entriesResult = (Entries *)func_020453e8(0xc);
+                        entriesResult = (Entries *)GsMem_Alloc(0xc);
                         if (entriesResult == 0) {
-                            func_0205ffc0(ctx, data_02100e20);
+                            Gpi_SetErrorString(ctx, data_02100e20);
                             return 1;
                         }
                         entriesResult->zero = 0;
@@ -499,8 +499,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
                         if (strcmp((u8 *)key, (u8 *)data_02101084) != 0) {
-                            func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                            func_020585d4(ctx, 3, 1);
+                            Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                            Gpi_QueueError(ctx, 3, 1);
                             return 3;
                         }
                         entriesDone = 0;
@@ -512,7 +512,7 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                 Entry *entry;
                                 Entry *entries = (Entry *)func_020453cc(entriesResult->entries, (entriesResult->count + 1) * 0xac);
                                 if (entries == 0) {
-                                    func_0205ffc0(ctx, data_02100e20);
+                                    Gpi_SetErrorString(ctx, data_02100e20);
                                     return 1;
                                 }
                                 entriesResult->entries = entries;
@@ -526,11 +526,11 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                         int previous = pos;
                                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                                         if (r != 0) return r;
-                                        if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) func_020604b0(entry->a, value, 0x1f);
-                                        else if (strcmp((u8 *)key, (u8 *)data_02100ff0) == 0) func_020604b0(entry->b, value, 0x15);
-                                        else if (strcmp((u8 *)key, (u8 *)data_02101098) == 0) func_020604b0(entry->c, value, 0x1f);
-                                        else if (strcmp((u8 *)key, (u8 *)data_021010a0) == 0) func_020604b0(entry->d, value, 0x1f);
-                                        else if (strcmp((u8 *)key, (u8 *)data_02101014) == 0) func_020604b0(entry->e, value, 0x33);
+                                        if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) Gpi_CopyString(entry->a, value, 0x1f);
+                                        else if (strcmp((u8 *)key, (u8 *)data_02100ff0) == 0) Gpi_CopyString(entry->b, value, 0x15);
+                                        else if (strcmp((u8 *)key, (u8 *)data_02101098) == 0) Gpi_CopyString(entry->c, value, 0x1f);
+                                        else if (strcmp((u8 *)key, (u8 *)data_021010a0) == 0) Gpi_CopyString(entry->d, value, 0x1f);
+                                        else if (strcmp((u8 *)key, (u8 *)data_02101014) == 0) Gpi_CopyString(entry->e, value, 0x33);
                                         else if (strcmp((u8 *)key, (u8 *)data_02101094) == 0 || strcmp((u8 *)key, (u8 *)data_0210108c) == 0) {
                                             inner = 1;
                                             pos = previous;
@@ -538,8 +538,8 @@ int func_0205dba4(Owner **ctx, Src *req) {
                                     } while (inner == 0);
                                 }
                             } else {
-                                func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                                func_020585d4(ctx, 3, 1);
+                                Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                                Gpi_QueueError(ctx, 3, 1);
                                 return 3;
                             }
                         } while (entriesDone == 0);
@@ -550,10 +550,10 @@ int func_0205dba4(Owner **ctx, Src *req) {
                     cb8 = req->callback;
                     if (cb8.fn != 0) {
                         int count = 0;
-                        Names *p = (Names *)func_020453e8(0xc);
+                        Names *p = (Names *)GsMem_Alloc(0xc);
                         int done;
                         if (p == 0) {
-                            func_0205ffc0(ctx, data_02100e20);
+                            Gpi_SetErrorString(ctx, data_02100e20);
                             return 1;
                         }
                         p->zero = 0;
@@ -562,14 +562,14 @@ int func_0205dba4(Owner **ctx, Src *req) {
                         r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                         if (r != 0) return r;
                         if (strcmp((u8 *)key, (u8 *)data_021010a8) != 0) {
-                            func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                            func_020585d4(ctx, 3, 1);
+                            Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                            Gpi_QueueError(ctx, 3, 1);
                             return 3;
                         }
                         p->count = atol(value);
-                        p->names = (char **)func_020453e8(p->count * 4);
+                        p->names = (char **)GsMem_Alloc(p->count * 4);
                         if (p->names == 0) {
-                            func_0205ffc0(ctx, data_02100e20);
+                            Gpi_SetErrorString(ctx, data_02100e20);
                             return 1;
                         }
                         done = 0;
@@ -577,27 +577,27 @@ int func_0205dba4(Owner **ctx, Src *req) {
                             r = func_02060000((int *)ctx, d->response.data, &pos, key, value);
                             if (r != 0) return r;
                             if (strcmp((u8 *)key, (u8 *)data_02100fe8) == 0) {
-                                p->names[count] = (char *)func_020453e8(0x15);
+                                p->names[count] = (char *)GsMem_Alloc(0x15);
                                 if (p->names[count] == 0) {
-                                    func_0205ffc0(ctx, data_02100e20);
+                                    Gpi_SetErrorString(ctx, data_02100e20);
                                     return 1;
                                 }
-                                func_020604b0(p->names[count], value, 0x15);
+                                Gpi_CopyString(p->names[count], value, 0x15);
                                 count++;
                             } else if (strcmp((u8 *)key, (u8 *)data_021010ac) == 0) {
-                                if (count != p->count) func_020a6d54(data_021010b4, data_02100e50, 0, 0x515);
+                                if (count != p->count) Assert_Fail(data_021010b4, data_02100e50, 0, 0x515);
                                 p->count = count;
                                 done = 1;
                             } else {
-                                func_0205ffd4((int *)ctx, 1, (int)data_0210101c);
-                                func_020585d4(ctx, 3, 1);
+                                Gpi_SetError((int *)ctx, 1, (int)data_0210101c);
+                                Gpi_QueueError(ctx, 3, 1);
                                 return 3;
                             }
                         } while (done == 0);
                         r = func_02058528(ctx, cb8, (int)p, req, 9);
                         if (r != 0) return r;
                     }
-                } else func_020a6d54(data_02100f90, data_02100e50, 0, 0x52a);
+                } else Assert_Fail(data_02100f90, data_02100e50, 0, 0x52a);
                 d->done = 1;
                 again = 0;
             }

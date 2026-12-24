@@ -2,12 +2,12 @@
 
         .bss
 
-        .global data_ov004_022916d0
-data_ov004_022916d0:
+        .global gOv004_AossCrcTable
+gOv004_AossCrcTable:
         .space 0x286
         .global data_ov004_02291956
 data_ov004_02291956:
         .space 0x17a
-        .global data_ov004_02291ad0
-data_ov004_02291ad0:
+        .global gOv004_AossNetworks
+gOv004_AossNetworks:
         .space 0x8

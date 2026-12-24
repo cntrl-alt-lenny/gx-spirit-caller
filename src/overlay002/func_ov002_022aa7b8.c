@@ -8,15 +8,15 @@ typedef struct {
  unsigned int mode; char tail[0xc];
 } Desc;
 typedef struct { unsigned int pad; unsigned int x:3; unsigned int page:2; } State;
-extern unsigned char data_021040ac[];
-extern State data_02104f4c;
+extern unsigned char gSharedState[];
+extern State gSave;
 extern int data_ov002_022cc154[];
 extern signed char data_ov002_022cc37c[],data_ov002_022cc39c[],data_ov002_022cc3bc[];
 extern unsigned char data_ov002_022d016c[];
-extern void *func_02006c0c(void *, int, int);
+extern void *File_Load(void *, int, int);
 extern void Task_Invoke(void *);
-extern int func_0201d47c(Obj *o);
-extern int func_0201e5b8(Desc *);
+extern int GraphicsLoad_Init(Obj *o);
+extern int GraphicsLoad_Run(Desc *);
 extern void func_02094688(const void *, void *, unsigned int);
 extern void func_ov002_022aab4c(void *, int);
 void func_ov002_022aa7b8(void *self) {
@@ -25,13 +25,13 @@ void func_ov002_022aa7b8(void *self) {
  Desc b; signed char nameB[0x20];
  signed char nameC[0x20]; Desc c;
  int value; unsigned short *pixels; int page; void *task; unsigned int enables;
- value=data_ov002_022cc154[*(unsigned int *)(data_021040ac+0xb84)%49];
+ value=data_ov002_022cc154[*(unsigned int *)(gSharedState+0xb84)%49];
  *(volatile unsigned int *)0x04001014=0;
  *(volatile unsigned short *)0x0400100a=(*(volatile unsigned short *)0x0400100a & ~3)|3;
  *(volatile unsigned short *)0x0400100a=(*(volatile unsigned short *)0x0400100a & 0x43)|0x1d80;
- func_0201d47c((Obj *)&a);
+ GraphicsLoad_Init((Obj *)&a);
  OS_SPrintf(nameA,data_ov002_022cc37c,value);
- a.task=func_02006c0c(nameA,4,0);
+ a.task=File_Load(nameA,4,0);
  pixels=buf;
  a.flags=(a.flags & ~15)|6;
  a.src=pixels;
@@ -39,8 +39,8 @@ void func_ov002_022aa7b8(void *self) {
  a.mode=(a.mode & ~0x1c000)|0x4000;
  a.dst=0x27c0;
  a.size=0xa00;
- func_0201e5b8(&a); Task_Invoke(a.task);
- if (data_02104f4c.page & 2) {
+ GraphicsLoad_Run(&a); Task_Invoke(a.task);
+ if (gSave.page & 2) {
  func_02094688(buf+0x40,G2S_GetBG1ScrPtr(),0x580);
  func_02094688(pixels,(char *)G2S_GetBG1ScrPtr()+0x580,0x80);
  } else { func_02094688(pixels,G2S_GetBG1ScrPtr(),0x600); }
@@ -48,9 +48,9 @@ void func_ov002_022aa7b8(void *self) {
  *(volatile unsigned short *)0x04001008=(*(volatile unsigned short *)0x04001008 & ~3)|3;
  *(volatile unsigned short *)0x04001008=(*(volatile unsigned short *)0x04001008 & 0x43)|0x1c80;
  G2S_GetBG0ScrPtr();
- func_0201d47c((Obj *)&b);
+ GraphicsLoad_Init((Obj *)&b);
  OS_SPrintf(nameB,data_ov002_022cc39c,value);
- task=func_02006c0c(nameB,4,0);
+ task=File_Load(nameB,4,0);
  b.flags=(b.flags & ~15)|5;
  b.src=pixels;
  b.dst=0x77c0;
@@ -58,23 +58,23 @@ void func_ov002_022aa7b8(void *self) {
  b.flags|=0x10;
  b.mode &= ~0x1c000;
  b.size=0xc00;
- func_0201e5b8(&b); Task_Invoke(b.task);
+ GraphicsLoad_Run(&b); Task_Invoke(b.task);
  buf[0x302]=0; buf[0x301]=0; buf[0x300]=0;
- page=data_02104f4c.page;
+ page=gSave.page;
  if (page&2) {
  func_02094688(buf+((page%2)*3+0x40),G2S_GetBG0ScrPtr(),0x580);
- page=data_02104f4c.page;
+ page=gSave.page;
  func_02094688(buf+(page%2)*3,(char *)G2S_GetBG0ScrPtr()+0x580,0x80);
  } else {func_02094688(buf+(page%2)*3,G2S_GetBG0ScrPtr(),0x600);}
  func_ov002_022aab4c(self,*(int *)(data_ov002_022d016c+0xdc));
  enables=(*(volatile unsigned int *)0x04001000 & 0x1f00)>>8;
  *(volatile unsigned int *)0x04001000=(*(volatile unsigned int *)0x04001000 & ~0x1f00)|((enables|3)<<8);
- OS_SPrintf(nameC,data_ov002_022cc3bc,(int)data_02104f4c.page%2);
- task=func_02006c0c(nameC,4,0);
- func_0201d47c((Obj *)&c);
+ OS_SPrintf(nameC,data_ov002_022cc3bc,(int)gSave.page%2);
+ task=File_Load(nameC,4,0);
+ GraphicsLoad_Init((Obj *)&c);
  c.task=task;
  c.flags=(c.flags & ~15)|9; c.dst=0x8780; c.size=0x180;
- func_0201e5b8(&c); Task_Invoke(task);
+ GraphicsLoad_Run(&c); Task_Invoke(task);
 }
 
 

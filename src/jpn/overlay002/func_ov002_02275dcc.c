@@ -1,15 +1,15 @@
 #include "../game/ov002_selection.h"
 
 extern u16 data_ov002_022cd230[];
-extern unsigned int func_0202b824(int id);
-extern int func_0202ea74(int id);
-extern int func_0202effc(int x);
-extern int func_ov002_021bc1a8(int player,int idx);
-extern int func_ov002_021bc5e4(int arg0);
+extern unsigned int Card_GetType(int id);
+extern int Card_IsElementalHero(int id);
+extern int Card_IsAncientGear(int x);
+extern int Ov002_IsZoneUsable(int player,int idx);
+extern int Ov002_FindFreeMonsterZone(int arg0);
 extern void func_ov002_021e349c(int arg0,int arg1);
 extern void func_ov002_0227a990(int a,int b,int c,int d,int e);
 extern void func_ov002_0227acdc(int a,int b,int c,int d,int e);
-extern void func_ov002_0229acd0(int a,int b,int c,int d);
+extern int func_ov002_0229acd0(int a,int b,int c,int d);
 extern int func_ov002_022719c4(void);
 extern int func_ov002_02272324(void);
 extern int func_ov002_022725c4(void);
@@ -20,7 +20,6 @@ extern int func_ov002_02272d94(void);
 extern int func_ov002_02272fac(void);
 extern int func_ov002_02273128(void);
 extern int func_ov002_0227323c(void);
-/* This caller consumes r0 from the tail call, despite the existing void definition. */
 extern int func_ov002_02273410();
 extern int func_ov002_0227343c(void);
 extern int func_ov002_022736ec(void);
@@ -157,9 +156,9 @@ int func_ov002_02275dcc(void) {
  case 0x1b2f:
   result = func_ov002_02273410(); break;
  default:
-  if (func_0202ea74(data_ov002_022cd220.card)) result=func_ov002_02272324();
-  else if (func_0202effc(data_ov002_022cd220.card)) result=func_ov002_022725c4();
-  else if (func_0202b824(data_ov002_022cd220.card)==9) result=func_ov002_02272934();
+  if (Card_IsElementalHero(data_ov002_022cd220.card)) result=func_ov002_02272324();
+  else if (Card_IsAncientGear(data_ov002_022cd220.card)) result=func_ov002_022725c4();
+  else if (Card_GetType(data_ov002_022cd220.card)==9) result=func_ov002_02272934();
   else result=func_ov002_022719c4();
   break;
  }
@@ -172,9 +171,9 @@ int func_ov002_02275dcc(void) {
   int special=1;
   if(data_ov002_022cd220.savedCard!=0x1578 && data_ov002_022cd220.savedCard!=0x1a92) special=0;
   player=special ^ data_ov002_022cd220.player;
-  slot=func_ov002_021bc5e4(player);
+  slot=Ov002_FindFreeMonsterZone(player);
   for(i=0;i<data_ov002_022cd220.count;i++) {
-   if(player==(unsigned char)data_ov002_022cd220.list[i] && func_ov002_021bc1a8(player,(unsigned char)(data_ov002_022cd220.list[i]>>8))) {
+   if(player==(unsigned char)data_ov002_022cd220.list[i] && Ov002_IsZoneUsable(player,(unsigned char)(data_ov002_022cd220.list[i]>>8))) {
     slot=(unsigned char)(data_ov002_022cd230[i]>>8);
     break;
    }
@@ -184,7 +183,7 @@ int func_ov002_02275dcc(void) {
   else func_ov002_0227a990(data_ov002_022cd220.player,data_ov002_022cd220.index,slot,data_ov002_022cd220.count,data_ov002_022cd220.mode==0);
   if(data_ov002_022cd220.card==0x1488 && data_ov002_022cd220.flag1) {
    u32 packed;
-   int value=func_ov002_021bc5e4(data_ov002_022cd220.player);
+   int value=Ov002_FindFreeMonsterZone(data_ov002_022cd220.player);
    packed=((data_ov002_022cd220.player<<31) & 0x80000000) | 0x200000 | ((value<<16) & 0x1f0000) | (u16)data_ov002_022cd220.card;
    func_ov002_021e349c(packed,(u16)data_ov002_022cd220.index);
   }

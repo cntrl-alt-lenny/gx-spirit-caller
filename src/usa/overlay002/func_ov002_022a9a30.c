@@ -6,7 +6,7 @@ typedef struct { int x, y; } Vec;
 typedef struct { u32 attr; u16 tile; u16 pad; Vec pos; } Sprite;
 typedef struct { u16 side:1; u16 index:5; u16 other:10; } Bits;
 typedef struct { char pad[0x5ec]; u16 values[11]; } Obj;
-extern struct { char pad[0x38]; u32 flags; } data_02103fcc;
+extern struct { char pad[0x38]; u32 flags; } gSharedState;
 extern char data_ov002_022d0eb8[];
 extern void func_ov002_021c812c(int side, int index, u16 *out);
 extern void func_ov002_022a6cc8(Vec *out, void *self, int side, int index, int offset);
@@ -23,7 +23,7 @@ void func_ov002_022a9a30(char *self) {
         for (j = 0; j <= 10; j++) {
             v = ((Obj *)p)->values[j];
             if ((v & 0x100) > 0) {
-                if (data_02103fcc.flags & 8) v = 6;
+                if (gSharedState.flags & 8) v = 6;
                 else v &= 0xff;
             }
             if (v != 0) {

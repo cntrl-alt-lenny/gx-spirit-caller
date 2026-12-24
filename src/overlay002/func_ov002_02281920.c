@@ -1,11 +1,11 @@
-extern int func_ov002_021ba6cc(int a, unsigned short b);
-extern int func_ov002_021c3ae4(int a, unsigned short b);
-extern int func_ov002_021c2f24(int a, int b);
-extern int func_ov002_021bbd14(int a, int b);
+extern int Ov002_CountInDeck(int a, unsigned short b);
+extern int Ov002_CountInHand(int a, unsigned short b);
+extern int Ov002_CountInGrave(int a, int b);
+extern int Ov002_CountSlotMatches(int a, int b);
 
 int func_ov002_02281920(int a, int b) {
-    if (func_ov002_021ba6cc(a, (unsigned short)b)) return 1;
-    if (func_ov002_021c3ae4(a, (unsigned short)b)) return 1;
-    if (func_ov002_021c2f24(a, b)) return 1;
-    return func_ov002_021bbd14(a, b) != 0;
+    if (Ov002_CountInDeck(a, (unsigned short)b)) return 1;
+    if (Ov002_CountInHand(a, (unsigned short)b)) return 1;
+    if (Ov002_CountInGrave(a, b)) return 1;
+    return Ov002_CountSlotMatches(a, b) != 0;
 }

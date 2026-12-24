@@ -17,14 +17,14 @@ typedef struct {
     int info_user;                                              /* +0x38 */
 } State;
 
-extern State *data_0219dc80;
+extern State *gDwcFriends;
 extern int func_02049120(int key);
-extern void func_020557b8(int a, int source, Info *info);
+extern int func_020557b8(int a, int source, Info *info);
 
 void func_020491ec(int a, Request *req) {
     Info info;
     int index;
-    if (data_0219dc80->on_info == 0) {
+    if (gDwcFriends->on_info == 0) {
         return;
     }
     index = func_02049120(req->key);
@@ -32,5 +32,5 @@ void func_020491ec(int a, Request *req) {
         return;
     }
     func_020557b8(a, req->source, &info);
-    data_0219dc80->on_info(index, (unsigned char)info.kind, info.text, data_0219dc80->info_user);
+    gDwcFriends->on_info(index, (unsigned char)info.kind, info.text, gDwcFriends->info_user);
 }

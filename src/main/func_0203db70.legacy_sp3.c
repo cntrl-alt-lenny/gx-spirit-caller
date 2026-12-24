@@ -7,10 +7,10 @@
 #include <nitro/wcm.h>
 
 extern int  WCM_Finish(void);
-extern void WCM_CleanupAsync(void);
-extern void WCM_EndSearchAsync(void);
-extern void WCM_DisconnectAsync(void);
-extern void WCM_TerminateAsync(void);
+extern int WCM_CleanupAsync(void);
+extern int WCM_EndSearchAsync(void);
+extern int WCM_DisconnectAsync(void);
+extern int WCM_TerminateAsync(void);
 extern void func_0203c85c(int a);
 
 int func_0203db70(void) {

@@ -12,14 +12,14 @@
         .global data_0219dc74
 data_0219dc74:
         .space 0x4
-        .global data_0219dc78
-data_0219dc78:
+        .global gDwcLogin
+gDwcLogin:
         .space 0x4
         .global data_0219dc7c
 data_0219dc7c:
         .space 0x4
-        .global data_0219dc80
-data_0219dc80:
+        .global gDwcFriends
+gDwcFriends:
         .space 0x4
         .global data_0219dc84
 data_0219dc84:

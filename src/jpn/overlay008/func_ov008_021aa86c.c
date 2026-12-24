@@ -1,16 +1,16 @@
 extern void MIi_CpuClearFast(int arg0, void *arg1, int arg2);
-extern void func_02005be0(int arg0);
-extern void func_02005ec4(void);
-extern void func_02001a14(int arg0);
-extern void func_02001d48(int arg0);
-extern void func_0202ada4(void *arg0);
-extern void func_0202adc8(int arg0);
-extern void func_0202c01c(int arg0);
-extern void func_0202c1f8(void *arg0);
-extern void func_0202c21c(int arg0);
-extern int func_0201a4a8(void);
-extern void func_02009dd0(void);
-extern void func_02009e80(void);
+extern void SpriteList_Create(int arg0);
+extern void Touch_Init(void);
+extern void Text_LoadHalfWidthFonts(int arg0);
+extern void Text_SetLanguage(int arg0);
+extern void CardData_SetWork(void *arg0);
+extern void CardData_Load(int arg0);
+extern void GameText_Load(int arg0);
+extern void PackText_SetWork(void *arg0);
+extern void PackText_Load(int arg0);
+extern int Store_GetClerk(void);
+extern void PackShop_PlanDelivery(void);
+extern void PackShop_TakeDelivery(void);
 extern void Ov008_FindPacksOnSale(void);
 extern void Ov008_LoadPacks(void);
 extern void Ov008_InitScreens(void);
@@ -24,7 +24,7 @@ struct Data040ac {
     char _pad2[0xb70 - 0x3c];
     int fb70;
 };
-extern struct Data040ac data_02103fcc;
+extern struct Data040ac gSharedState;
 
 struct Item2780 {
     char _pad0[8];
@@ -54,31 +54,31 @@ struct Data104f4c {
     unsigned int f90cbit24 : 1;
     unsigned int _f90cpad2 : 7;
 };
-extern struct Data104f4c data_02104e6c;
+extern struct Data104f4c gSave;
 
 int Ov008_InitPackShop(void) {
     int i;
 
-    if (data_02103fcc.fb70 == 0) {
+    if (gSharedState.fb70 == 0) {
         unsigned short f38;
 
         MIi_CpuClearFast(0, &gOv008_Shop, 0x640);
-        f38 = (unsigned short)data_02103fcc.f38;
+        f38 = (unsigned short)gSharedState.f38;
         gOv008_Shop.f8 = (int)f38;
-        func_02005be0(3);
-        func_02005ec4();
-        func_02001a14(0x24);
-        func_02001d48(data_02104e6c.chan);
-        func_0202ada4(&data_ov008_021b2bcc);
-        func_0202adc8(data_02104e6c.chan);
-        func_0202c01c(data_02104e6c.chan);
-        func_0202c1f8(&data_ov008_021b2c08);
-        func_0202c21c(data_02104e6c.chan);
-        if (func_0201a4a8() == 1) {
+        SpriteList_Create(3);
+        Touch_Init();
+        Text_LoadHalfWidthFonts(0x24);
+        Text_SetLanguage(gSave.chan);
+        CardData_SetWork(&data_ov008_021b2bcc);
+        CardData_Load(gSave.chan);
+        GameText_Load(gSave.chan);
+        PackText_SetWork(&data_ov008_021b2c08);
+        PackText_Load(gSave.chan);
+        if (Store_GetClerk() == 1) {
             STATE.f568 = 1;
         }
-        if (data_02104e6c.f90cbit24 != 0) {
-            unsigned char *p = (unsigned char *)&data_02104e6c;
+        if (gSave.f90cbit24 != 0) {
+            unsigned char *p = (unsigned char *)&gSave;
 
             for (i = 0; i < 0x1a; i++, p += 0x1c) {
                 if ((p + 0x1000)[0x56c] != 0 && (p + 0x1000)[0x56d] != 0) {
@@ -86,15 +86,15 @@ int Ov008_InitPackShop(void) {
                 }
             }
             if (i >= 0x1a) {
-                func_02009dd0();
-                func_02009e80();
+                PackShop_PlanDelivery();
+                PackShop_TakeDelivery();
             }
         }
         Ov008_FindPacksOnSale();
         Ov008_LoadPacks();
         Ov008_InitScreens();
         Ov008_InitInfo();
-        data_02103fcc.fb70 = data_02103fcc.fb70 + 1;
+        gSharedState.fb70 = gSharedState.fb70 + 1;
         return 0;
     } else {
         Ov008_InitPackList();

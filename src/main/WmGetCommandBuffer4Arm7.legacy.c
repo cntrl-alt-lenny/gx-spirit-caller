@@ -2,7 +2,7 @@
 #include <nitro/os_sync.h>
 
 extern char data_021a8d30[];
-extern void OS_JamMessage(void *queue, unsigned short *msg, int a);
+extern int OS_JamMessage(void *queue, unsigned short *msg, int a);
 
 unsigned short *WmGetCommandBuffer4Arm7(void) {
     unsigned short *msg;

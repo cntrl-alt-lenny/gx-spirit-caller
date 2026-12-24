@@ -12,7 +12,7 @@ extern unsigned char data_0219dcbc[]; /* value */
 extern void func_0204548c(int a, int b, int c);
 extern void *func_020454cc(int arg0, int arg1);
 extern int func_0204b3d0(void);
-extern void func_02050054(int a0, int a1);
+extern void DwcMatch_Fail(int a0, int a1);
 extern void func_02067850(int idx, int val);
 extern int func_020aaddc(const char *s);
 
@@ -34,7 +34,7 @@ int func_02051c4c(unsigned int id, const char *s, int value) {
         func_0204548c(4, *(int *)(data_0219dcb8 + off), 0);
     *(void **)(data_0219dcb8 + off) = func_020454cc(4, func_020aaddc(s) + 1);
     if (*(char **)(data_0219dcb8 + off) == 0) {
-        func_02050054(9, -0x13881);
+        DwcMatch_Fail(9, -0x13881);
         return 0;
     }
     strcpy(*(char **)(data_0219dcb8 + off), s);

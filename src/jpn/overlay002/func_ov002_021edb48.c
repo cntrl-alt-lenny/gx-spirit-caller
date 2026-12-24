@@ -2,14 +2,14 @@ typedef struct { unsigned short id; unsigned short side:1; unsigned short rest:1
 typedef struct { unsigned int id:13; unsigned int flag:1; unsigned int pad:8; unsigned int value:8; unsigned int rest:2; } Slot;
 typedef struct { unsigned short pad:6; unsigned short value:9; unsigned short rest:1; } Value;
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021b8eec(int a0, int a1);
+extern int Ov002_IsTrapMonster(int a0, int a1);
 extern int func_ov002_021c1e10(Card *card, int side, int slot);
 int func_ov002_021edb48(Card *card, int side, int slot) {
     int off;
     int pos;
     Slot *row;
     if (slot < 5) {
-        if (func_ov002_021b8eec(side, slot) == 0) return 0;
+        if (Ov002_IsTrapMonster(side, slot) == 0) return 0;
     }
     off = (side & 1) * 0x868;
     pos = slot * 0x14;

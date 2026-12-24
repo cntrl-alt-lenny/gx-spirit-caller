@@ -13,14 +13,14 @@ extern struct State data_ov002_022cd73c;
 
 extern Fn data_ov002_022ca988[];
 extern int func_ov002_021b15ec(void);
-extern int func_ov002_021d4f18(void);
+extern int Ov002_RunCommandQueue(void);
 
 int func_ov002_021b0a30(void) {
     if (data_ov002_022ca988[data_ov002_022cf16c.duelStep] != 0) {
         if (data_ov002_022cf16c.linked != 0) {
             if (func_ov002_021b15ec() == 0) return 1;
         }
-        if (func_ov002_021d4f18() == 0) {
+        if (Ov002_RunCommandQueue() == 0) {
             if (data_ov002_022ca988[data_ov002_022cf16c.duelStep]() != 0) {
                 data_ov002_022cf16c.duelStep++;
                 data_ov002_022cf16c.stepState = 0;

@@ -4,8 +4,8 @@ struct Card { u32 id:13; u32 rest:19; };
 struct Player { char pad[0xf8]; struct Card card; u32 unknown; unsigned short hp; unsigned short pad2; u32 pad3; u32 bits; char tail[0x75c]; };
 
 
-extern int func_ov002_021bb418(int arg0);
-extern void func_ov002_021d95fc(int id);
+extern int Ov002_CountActiveMonstersIncludingBattle(int arg0);
+extern void Ov002_QueueSetFieldSpell(int id);
 int func_ov002_022537f8(void) {
     int i;
     int shift;
@@ -26,9 +26,9 @@ int func_ov002_022537f8(void) {
         }
     }
     if (result == 0) {
-        if (func_ov002_021bb418(0x13a2)) result = 0x10f4;
+        if (Ov002_CountActiveMonstersIncludingBattle(0x13a2)) result = 0x10f4;
     }
     if (data_ov002_022cf16c.fieldSpell == result) return 0;
-    func_ov002_021d95fc(result);
+    Ov002_QueueSetFieldSpell(result);
     return 1;
 }

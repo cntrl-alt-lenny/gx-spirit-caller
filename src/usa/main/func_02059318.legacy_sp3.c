@@ -5,8 +5,8 @@ extern void func_02059ca8(char *out, int n);
 extern int func_020aace8(const char *s);
 extern void func_020547f4(int a0, int a1, int a2);
 extern int func_0205d554(Owner **pp, void *key, void *val, void **out);
-extern int func_02057ffc(void *ctx, void *buf, char *s);
-extern void func_02057fc4(void *a0, void *a1, int unused2);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern int Gpi_AppendInt(void *a0, void *a1, int unused2);
 extern char data_02100284[], data_02100328[], data_0210033c[], data_02100378[], data_02100398[], data_021003b0[], data_021003b8[], data_021003c8[], data_02100460[], data_0210046c[], data_02100478[], data_02100494[], data_0210049c[], data_021004a4[], data_021004b0[], data_021004b8[], data_021004bc[], data_021004c8[], data_021004d4[], data_0219e354[];
 
 static inline unsigned short swapPort(unsigned short port) {
@@ -39,41 +39,41 @@ int func_02059318(Owner **pp, char *arg) {
             *(int *)(ctx + 0x1a0) = ((int *)out)[0];
         }
     }
-    func_02057ffc(pp, ctx + 0x1f4, data_0210049c);
-    func_02057ffc(pp, ctx + 0x1f4, data_02100328);
-    func_02057ffc(pp, ctx + 0x1f4, (arg + 0x80));
+    Gpi_AppendString(pp, ctx + 0x1f4, data_0210049c);
+    Gpi_AppendString(pp, ctx + 0x1f4, data_02100328);
+    Gpi_AppendString(pp, ctx + 0x1f4, (arg + 0x80));
     if (arg[0xc2]) {
-        func_02057ffc(pp, ctx + 0x1f4, data_021004a4);
-        func_02057ffc(pp, ctx + 0x1f4, (arg + 0xc2));
+        Gpi_AppendString(pp, ctx + 0x1f4, data_021004a4);
+        Gpi_AppendString(pp, ctx + 0x1f4, (arg + 0xc2));
     } else if (ctx[0x12f]) {
-        func_02057ffc(pp, ctx + 0x1f4, data_02100398);
-        func_02057ffc(pp, ctx + 0x1f4, (ctx + 0x12f));
+        Gpi_AppendString(pp, ctx + 0x1f4, data_02100398);
+        Gpi_AppendString(pp, ctx + 0x1f4, (ctx + 0x12f));
     } else {
-        func_02057ffc(pp, ctx + 0x1f4, data_021004b0);
-        func_02057ffc(pp, ctx + 0x1f4, (ctx + 0x110));
-        func_02057ffc(pp, ctx + 0x1f4, data_021004b8);
-        func_02057ffc(pp, ctx + 0x1f4, (ctx + 0x144));
+        Gpi_AppendString(pp, ctx + 0x1f4, data_021004b0);
+        Gpi_AppendString(pp, ctx + 0x1f4, (ctx + 0x110));
+        Gpi_AppendString(pp, ctx + 0x1f4, data_021004b8);
+        Gpi_AppendString(pp, ctx + 0x1f4, (ctx + 0x144));
     }
     if (*(int *)(ctx + 0x19c)) {
-        func_02057ffc(pp, ctx + 0x1f4, data_0210033c);
-        func_02057fc4(pp, ctx + 0x1f4, *(int *)(ctx + 0x19c));
+        Gpi_AppendString(pp, ctx + 0x1f4, data_0210033c);
+        Gpi_AppendInt(pp, ctx + 0x1f4, *(int *)(ctx + 0x19c));
     }
     if (*(int *)(ctx + 0x1a0)) {
-        func_02057ffc(pp, ctx + 0x1f4, data_02100378);
-        func_02057fc4(pp, ctx + 0x1f4, *(int *)(ctx + 0x1a0));
+        Gpi_AppendString(pp, ctx + 0x1f4, data_02100378);
+        Gpi_AppendInt(pp, ctx + 0x1f4, *(int *)(ctx + 0x1a0));
     }
-    func_02057ffc(pp, ctx + 0x1f4, data_021004bc);
-    func_02057ffc(pp, ctx + 0x1f4, hash);
-    if (*(int *)(ctx + 0x10c) == 1) func_02057ffc(pp, ctx + 0x1f4, data_021004c8);
-    func_02057ffc(pp, ctx + 0x1f4, data_021004d4);
-    func_02057fc4(pp, ctx + 0x1f4, (short)swapPort(*(int *)(ctx + 0x208)));
-    func_02057ffc(pp, ctx + 0x1f4, data_02100460);
-    func_02057fc4(pp, ctx + 0x1f4, *(int *)(ctx + 0x46c));
-    func_02057ffc(pp, ctx + 0x1f4, data_0210046c);
-    func_02057ffc(pp, ctx + 0x1f4, data_0219e354);
-    func_02057ffc(pp, ctx + 0x1f4, data_02100478);
-    func_02057fc4(pp, ctx + 0x1f4, *(int *)(ctx + 0x470));
-    func_02057ffc(pp, ctx + 0x1f4, data_02100494);
-    func_02057ffc(pp, ctx + 0x1f4, data_02100284);
+    Gpi_AppendString(pp, ctx + 0x1f4, data_021004bc);
+    Gpi_AppendString(pp, ctx + 0x1f4, hash);
+    if (*(int *)(ctx + 0x10c) == 1) Gpi_AppendString(pp, ctx + 0x1f4, data_021004c8);
+    Gpi_AppendString(pp, ctx + 0x1f4, data_021004d4);
+    Gpi_AppendInt(pp, ctx + 0x1f4, (short)swapPort(*(int *)(ctx + 0x208)));
+    Gpi_AppendString(pp, ctx + 0x1f4, data_02100460);
+    Gpi_AppendInt(pp, ctx + 0x1f4, *(int *)(ctx + 0x46c));
+    Gpi_AppendString(pp, ctx + 0x1f4, data_0210046c);
+    Gpi_AppendString(pp, ctx + 0x1f4, data_0219e354);
+    Gpi_AppendString(pp, ctx + 0x1f4, data_02100478);
+    Gpi_AppendInt(pp, ctx + 0x1f4, *(int *)(ctx + 0x470));
+    Gpi_AppendString(pp, ctx + 0x1f4, data_02100494);
+    Gpi_AppendString(pp, ctx + 0x1f4, data_02100284);
     return 0;
 }

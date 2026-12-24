@@ -7,7 +7,7 @@ extern char data_02101250[];
 extern int strncmp(void *a, void *h, unsigned int n);
 extern int func_02060250(char *line, char *key, char *out, int size);
 extern char *strstr(char *haystack, char *needle);
-extern void func_02058560(void *a0, int a1, int a2);
+extern void Gpi_QueueError(void *a0, int a1, int a2);
 
 int func_02060358(char **ctx, char *line, int check) {
     char *st = *ctx;
@@ -23,7 +23,7 @@ int func_02060358(char **ctx, char *line, int check) {
         }
         if (check != 0) {
             found = strstr(line, data_02101250) != 0 ? 1 : 0;
-            func_02058560(ctx, 4, found ? 1 : 0);
+            Gpi_QueueError(ctx, 4, found ? 1 : 0);
         }
         return 1;
     }

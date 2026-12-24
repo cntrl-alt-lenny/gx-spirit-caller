@@ -1,9 +1,9 @@
 #include "../game/ov002_duel.h"
 
-extern unsigned int func_0202b824(int id);
-extern int func_0202e1e0(int x);
-extern int func_ov002_021b3ef8(int a, int b, int c, int d);
-extern void func_ov002_02253370(int a, int b, int c);
+extern unsigned int Card_GetType(int id);
+extern int Card_IsMonster(int x);
+extern int Ov002_SlotHasEffectValue(int a, int b, int c, int d);
+extern void Ov002_AddToCardList(int a, int b, int c);
 extern char data_ov002_022cf09c[];
 
 void func_ov002_0224b5a4(int player, int unused, int mode) {
@@ -18,9 +18,9 @@ void func_ov002_0224b5a4(int player, int unused, int mode) {
             base = &data_ov002_022cf08c.players[side];
             p = base->deck;
             do {
-                if (func_0202e1e0(p->id) != 0) {
-                    if (func_ov002_021b3ef8(player, 11, 0x12a1, p->index * 2 + p->player) == 0) {
-                        func_ov002_02253370(player, 13, i);
+                if (Card_IsMonster(p->id) != 0) {
+                    if (Ov002_SlotHasEffectValue(player, 11, 0x12a1, p->index * 2 + p->player) == 0) {
+                        Ov002_AddToCardList(player, 13, i);
                     }
                 }
                 i++;
@@ -39,8 +39,8 @@ void func_ov002_0224b5a4(int player, int unused, int mode) {
             base = &data_ov002_022cf08c.players[side];
             p = base->deck;
             do {
-                if (func_0202b824(p->id) == 0x16) {
-                    func_ov002_02253370(player, 13, i);
+                if (Card_GetType(p->id) == 0x16) {
+                    Ov002_AddToCardList(player, 13, i);
                 }
                 i++;
                 p++;
@@ -58,8 +58,8 @@ void func_ov002_0224b5a4(int player, int unused, int mode) {
             base = &data_ov002_022cf08c.players[side];
             p = base->deck;
             do {
-                if (func_0202b824(p->id) == 0x17) {
-                    func_ov002_02253370(player, 13, i);
+                if (Card_GetType(p->id) == 0x17) {
+                    Ov002_AddToCardList(player, 13, i);
                 }
                 i++;
                 p++;

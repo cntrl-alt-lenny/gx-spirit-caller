@@ -13,7 +13,7 @@ extern void func_0205bce4(Owner **pp, Item *item);
 extern int func_0205bea4(Owner **pp, Item *item);
 extern int func_0205c7bc(Owner **pp);
 extern int func_0205d9d4(Owner **pp);
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_020ffc70[], data_020ffd68[], data_020ffd70[];
 int func_02056034(Owner **pp, int wait) {
     Owner *o = *pp;
@@ -21,7 +21,7 @@ int func_02056034(Owner **pp, int wait) {
     Node2 *node;
     int again;
     int ret;
-    if (o->state > 4) func_020a6c60(data_020ffc70, data_020ffd68, 0, 0x1b5);
+    if (o->state > 4) Assert_Fail(data_020ffc70, data_020ffd68, 0, 0x1b5);
     if (o->state == 1) {
         do {
             result = func_020588e0((void **)pp);
@@ -30,7 +30,7 @@ int func_02056034(Owner **pp, int wait) {
         } while (again);
         if (result != 0) {
             if (func_0205bc98(pp, &node, 1)) node->result = 4;
-            else func_020a6c60(data_020ffd70, data_020ffd68, 0, 0x1db);
+            else Assert_Fail(data_020ffd70, data_020ffd68, 0, 0x1db);
         }
     }
     if (o->state == 2 || o->state == 3) {

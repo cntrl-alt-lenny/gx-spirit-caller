@@ -13,7 +13,7 @@ extern char gOv016_TextBuffer[];
 typedef union { int words[128]; short halves[256]; } Display;
 extern Display gOv016_FriendInfo;
 extern Display data_ov016_021bb264;
-extern int func_020371b8(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern void func_02094688(void *src, void *dst, int size);
 extern void Ov016_DrawRosterRow(void *a0, void *a1, int a2, char *a3, char *a4);
 extern int Ov016_SetScrollBar(Input *arg);
@@ -32,7 +32,7 @@ void Ov016_EraseFriend(Menu *arg) {
     if (--arg->count == 0) {
         unsigned v = (*(volatile unsigned *)0x04001000 & 0x1f00) >> 8;
         *(volatile unsigned *)0x04001000 = (*(volatile unsigned *)0x04001000 & ~0x1f00) | ((v & ~0x10) << 8);
-        func_020371b8(0x42, -1, 0, 1);
+        Sound_PlayEffect(0x42, -1, 0, 1);
         arg->state = 2;
     } else {
         int n;

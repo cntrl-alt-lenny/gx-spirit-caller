@@ -7,7 +7,7 @@ struct Event {
 struct Word { unsigned int id:13; unsigned int half:1; unsigned int pad:8; unsigned int level:8; unsigned int pad2:2; };
 extern char data_ov002_022cf08c[];
 extern void func_ov002_021d8814(int player, int idx, int value);
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0222187c(void *self, struct Event *event) {
  event->active = 1;
  func_ov002_021d8814(event->player, event->idx, event->value);
@@ -17,7 +17,7 @@ int func_ov002_0222187c(void *self, struct Event *event) {
   char *row = data_ov002_022cf08c + (player & 1) * 0x868;
   struct Word *w = (struct Word *)(row + 0x30 + idx * 0x14);
   if (w->half + (w->level << 1) == event->value) {
-   func_ov002_021d58dc(player, idx, 0x17c2, 3, 0);
+   Ov002_QueueAddSlotEffect(player, idx, 0x17c2, 3, 0);
   }
  }
  return 0;

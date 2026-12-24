@@ -6,8 +6,8 @@ struct Self { u16 id; u16 side:1; u16 idx:5; u16 rest:10; };
 struct Global { char pad[0x5a8]; int state; };
 extern struct Global data_ov002_022ce288;
 
-extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
-extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 extern void func_ov002_0226b258(int player, int slot);
 extern int func_ov002_0220e518(void *self);
@@ -15,8 +15,8 @@ int func_ov002_0223a2e4(struct Self *self) {
  int ret;
  switch (data_ov002_022ce288.state) {
  case 0x80:
-  if (func_ov002_0223df38((struct Node *)self, 0, 0)) {
-   ret = func_ov002_0223de94((struct node *)self, 0);
+  if (Ov002_IsTargetStillThere((struct Node *)self, 0, 0)) {
+   ret = Ov002_GetTargetSlot((struct node *)self, 0);
    if (func_ov002_0225764c((int)self, (u8)ret, (u8)((u16)ret >> 8))) return 0x7f;
   }
   return 0;

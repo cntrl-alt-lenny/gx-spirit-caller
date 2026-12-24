@@ -10,15 +10,14 @@ typedef struct Card {
 } Card;
 
 extern int func_ov002_021b3538(int player, int idx);
-extern int func_ov002_021c1c48(int a, int b, int c);
-/* The original caller tests r0; the existing void definition loses this return. */
-extern int func_ov002_021c21bc(int a, int b, u16 c, int d, int e);
-extern int func_ov002_021c8390(int a, int b);
-extern int func_ov002_021de390(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_021df728(Card *card, int side, int amount);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_CanOpposingCardDestroySlot(int a, int b, u16 c, int d, int e);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
 /* These hubs ignore their formal argument; this caller passes none. */
-extern void func_ov002_021e2a4c();
-extern void func_ov002_021e2b6c();
+extern void func_ov002_021e2a4c(void);
+extern void func_ov002_021e2b6c(void);
 extern int func_ov002_02219e8c(Card *self, int arg1);
 int func_ov002_022142a4(Card *self, int arg1) {
     int player, idx;
@@ -31,13 +30,13 @@ int func_ov002_022142a4(Card *self, int arg1) {
         pair = func_ov002_021b3538(self->side, self->slot);
         player = (u8)pair;
         idx = (u8)((u16)pair >> 8);
-        if (self->id == 0x1286) func_ov002_021de390(self->side, self->slot, 0, 0);
-        if (func_ov002_021c21bc(player, idx, self->id, self->slot, 1)) {
-            if (!func_ov002_021c1c48(player, idx, player != self->side))
-                func_ov002_021de390(player, idx, player != self->side, self->id);
+        if (self->id == 0x1286) Ov002_DestroySlotByCardId(self->side, self->slot, 0, 0);
+        if (Ov002_CanOpposingCardDestroySlot(player, idx, self->id, self->slot, 1)) {
+            if (!Ov002_IsUnaffectedBySpell(player, idx, player != self->side))
+                Ov002_DestroySlotByCardId(player, idx, player != self->side, self->id);
         }
         if (self->id == 0x1286)
-            func_ov002_021df728(self, 1 - self->side, func_ov002_021c8390(player, idx));
+            Ov002_DealEffectDamage(self, 1 - self->side, Ov002_GetSlotAttack(player, idx));
         func_ov002_021e2b6c();
         return 0;
     }

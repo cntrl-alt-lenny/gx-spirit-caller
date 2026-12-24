@@ -1,17 +1,5 @@
-/* MIi_CpuClear16: 2-byte-stride memory fill. Sibling of Fill32, same
- * address neighbourhood (0x0209448c, immediately before the function
- * at 0x020944a4, Fill32, and Copy32). Arg convention: (value, dest,
- * size_bytes). r0 = fill value (low halfword used), r1 = dest pointer,
- * r2 = count in bytes. Loop writes 2 bytes per iteration. size_bytes
- * is expected to be a multiple of 2 — callers guarantee alignment,
- * same contract as Fill32. Likely Fill16's natural name (matching
- * Fill32/Copy32's convention), but not renamed here — this brief
- * converts .s -> .c only; renaming a function with existing callers
- * needs every `extern` declaration updated too, out of scope for a
- * single-function conversion (confirmed the hard way: an earlier
- * attempt at this exact rename broke the link across ~10 callers).
- *
- * Ships as `asm void`, same reason as Fill32: mwcc doesn't emit the
+/* Fills two bytes at a time. The byte count must be even.
+ * Written in assembly, same reason as Fill32: mwcc doesn't emit the
  * predicated `strlth {r0}` single-register conditional-store idiom
  * from any natural C loop form (see src/main/Fill32.c for the 4-byte-stride
  * sibling with the identical shape).

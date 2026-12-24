@@ -3,12 +3,12 @@
 
 typedef struct { unsigned int a,b; unsigned char pad8[0x14]; struct { unsigned int low8:8; unsigned int:24; }; unsigned char pad20[4]; struct { unsigned int:17; unsigned int mid4:4; unsigned int:11; }; } state_t;
 typedef struct { char pad[0x24]; unsigned int f24; } Arg_02005188;
-extern void func_02001d0c(state_t *p,int a,int b);
+extern void Text_InitArea(state_t *p,int a,int b);
 extern void func_02005188(Arg_02005188 *a0,int a1,int a2,int a3,int a4,int a5);
-extern char *func_0202b7cc(int idx);
+extern char *DialogText_Get(int idx);
 extern int func_ov002_021b00e8(int player,int type);
-extern unsigned char data_02102c90[];
-extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } data_02104f4c;
+extern unsigned char gTextState[];
+extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } gSave;
 extern struct { int f0; int f4; } data_ov002_022cd73c;
 typedef struct { unsigned short player:1; unsigned short type:5; unsigned short :10; } Input;
 void func_ov002_022ab294(int *self,Input *input) {
@@ -20,7 +20,7 @@ void func_ov002_022ab294(int *self,Input *input) {
     char *base;
     unsigned short *dest;
     int y,x,tile;
-    band = (int)data_02104f4c.mode / 2 ? 22 : 0;
+    band = (int)gSave.mode / 2 ? 22 : 0;
     player = input->player;
     type = input->type;
     same = (data_ov002_022cd73c.f4 ^ 1) == player;
@@ -29,9 +29,9 @@ void func_ov002_022ab294(int *self,Input *input) {
     if (*self == -key) return;
     *self = -key;
     base = Vram_GetBankBaseCD();
-    func_02001d0c((state_t *)data_02102c90,62,2);
+    Text_InitArea((state_t *)gTextState,62,2);
     MIi_CpuClearFast(0,base+64,0x1f00);
-    func_02005188((Arg_02005188 *)data_02102c90,(int)func_0202b7cc(index+0x246),(int)(base+64),1,3,12);
+    func_02005188((Arg_02005188 *)gTextState,(int)DialogText_Get(index+0x246),(int)(base+64),1,3,12);
     dest = (unsigned short *)((char *)G2S_GetBG0ScrPtr() + band*64);
     tile = 1;
     for(y=0;y<2;y++) {

@@ -13,7 +13,7 @@ typedef struct {
     u32 arg1;
 } Header;
 extern int func_020469b4(void);
-extern void *func_020498f0(void);
+extern void *DwcMatch_GetWork(void);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern int func_0204d97c(int command, u32 arg1, u32 arg2, int tag, void *payload, int count);
 extern u8 data_020ff96c[];
@@ -23,7 +23,7 @@ void func_02049d70(u8 *src, u32 size) {
     u32 offset = 0;
     if (func_020469b4() != 5) {
         if (func_020469b4() != 6) return;
-        if (((u8 *)func_020498f0())[0x15] != 2 && ((u8 *)func_020498f0())[0x15] != 3) return;
+        if (((u8 *)DwcMatch_GetWork())[0x15] != 2 && ((u8 *)DwcMatch_GetWork())[0x15] != 3) return;
     }
     while (offset + 20 <= size) {
         func_02094688(src, &header, 20);

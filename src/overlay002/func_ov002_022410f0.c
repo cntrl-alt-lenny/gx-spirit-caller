@@ -1,4 +1,4 @@
-extern int func_ov002_0223de94(void *self, int idx);
+extern int Ov002_GetTargetSlot(void *self, int idx);
 extern int func_ov002_021b3618(int lo, int hi);
 extern int func_ov002_021c1ef0(void *self, int a1, int a2);
 extern int func_ov002_021b3ac0(int lo, int hi, int a1, int a2);
@@ -10,8 +10,8 @@ int func_ov002_022410f0(void *self, int a1, int a2) {
     unsigned short packed;
     int m1, m2;
 
-    lo = func_ov002_0223de94(self, 0) & 0xff;
-    v16 = (unsigned short)func_ov002_0223de94(self, 0);
+    lo = Ov002_GetTargetSlot(self, 0) & 0xff;
+    v16 = (unsigned short)Ov002_GetTargetSlot(self, 0);
     hi = (v16 >> 8) & 0xff;
 
     r = func_ov002_021b3618(lo, hi);

@@ -1,11 +1,11 @@
 typedef struct {
-    unsigned char sign;
-    short exponent;
-    unsigned char length;
-    signed char digits[32];
-} Decimal;
+    unsigned char negative;
+    short power10;
+    unsigned char used;
+    signed char digitBytes[32];
+} BaseTen;
 
-void round_decimal(Decimal *d, int n)
+void round_decimal(BaseTen *d, int n)
 {
     signed char *p;
     signed char *end;
@@ -13,17 +13,17 @@ void round_decimal(Decimal *d, int n)
     int carry;
     if (n < 0) {
 zero:
-        d->exponent = 0;
-        d->length = 1;
-        d->digits[0] = '0';
+        d->power10 = 0;
+        d->used = 1;
+        d->digitBytes[0] = '0';
         return;
     }
-    if (n >= d->length) return;
-    end = d->digits;
+    if (n >= d->used) return;
+    end = d->digitBytes;
     p = end + n + 1;
     digit = *--p - '0';
     if (digit == 5) {
-        end += d->length;
+        end += d->used;
         do {
             --end;
             if (end <= p) break;
@@ -44,13 +44,13 @@ zero:
         }
     }
     if (carry) {
-        ++d->exponent;
-        d->length = 1;
-        d->digits[0] = '1';
+        ++d->power10;
+        d->used = 1;
+        d->digitBytes[0] = '1';
     } else if (n == 0) {
         goto zero;
     } else {
-        d->length = n;
+        d->used = n;
     }
 }
 

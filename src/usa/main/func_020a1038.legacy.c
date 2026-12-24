@@ -1,11 +1,11 @@
-extern unsigned char *data_021a981c;
+extern unsigned char *gMbWork;
 extern unsigned int data_021a9760;
 extern unsigned short *WM_ReadMPData(int,int);
 extern void func_020a10f0(unsigned short *,int);
 void func_020a1038(int arg) {
  unsigned short i; unsigned char *p;
  for(i=0;i<16;i++) {
-  p=data_021a981c+i*0x5d4;
+  p=gMbWork+i*0x5d4;
   if(p[0x1d52]) *(unsigned short *)(p+0x1d4a)=0;
  }
  data_021a9760=0;

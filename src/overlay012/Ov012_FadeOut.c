@@ -5,5 +5,5 @@ void Ov012_FadeOut(int white) {
     if (SYSTEM_WORK()->noFade) {
         return;
     }
-    func_ov000_021ab740(white, 16);
+    Ov000_FadeOut(white, 16);
 }

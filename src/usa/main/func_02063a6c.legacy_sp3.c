@@ -1,5 +1,5 @@
 /* func_02063a6c: inserts value `c` into a sorted collection living at
- * a->field_5c (queried via func_020540cc/func_0205405c), unless `c`
+ * a->field_5c (queried via DArray_GetCount/DArray_GetItem), unless `c`
  * is already present (early success, *out=0) or the collection is
  * full relative to arg5 (early success, *out=1). After the actual
  * insert (func_02053ed4 with func_02063c1c as a callback) and a
@@ -28,21 +28,21 @@ typedef struct {
     unsigned short field_c;
 } Elem_02063ae0_t;
 
-extern int func_02053ed4(int handle, void *info, void *cb);
-extern Elem_02063ae0_t *func_0205405c(int handle, int index);
-extern int func_020540cc(int handle);
+extern void func_02053ed4(int handle, void *info, void *cb);
+extern Elem_02063ae0_t *DArray_GetItem(int handle, int index);
+extern int DArray_GetCount(int handle);
 extern void func_02061364(void *rangeptr, void *src, int n);
 extern int func_020614bc(void *rangeptr);
 extern int func_020628b8(Obj_02063ae0_t *a, unsigned short b, unsigned short c);
-extern void func_02063c1c(void);
+extern int func_02063c1c(void *a, void *b);
 extern int func_0206440c(int a, int b);
 
 int func_02063a6c(Obj_02063ae0_t *a, int b, int c, void *d, int arg5, int *out) {
-    int count = func_020540cc(a->field_5c);
+    int count = DArray_GetCount(a->field_5c);
     int i;
 
     for (i = 0; i < count; i++) {
-        Elem_02063ae0_t *p = func_0205405c(a->field_5c, i);
+        Elem_02063ae0_t *p = DArray_GetItem(a->field_5c, i);
 
         if (p->field_c == c) {
             *out = 0;
@@ -73,7 +73,7 @@ int func_02063a6c(Obj_02063ae0_t *a, int b, int c, void *d, int arg5, int *out) 
         func_02053ed4(a->field_5c, &local, func_02063c1c);
     }
 
-    if (count + 1 != func_020540cc(a->field_5c)) {
+    if (count + 1 != DArray_GetCount(a->field_5c)) {
         *out = 1;
         return 1;
     }
@@ -88,13 +88,13 @@ int func_02063a6c(Obj_02063ae0_t *a, int b, int c, void *d, int arg5, int *out) 
     } else {
         Elem_02063ae0_t *p2;
 
-        unsigned short tmp_field_c = func_0205405c(a->field_5c, count)->field_c;
+        unsigned short tmp_field_c = DArray_GetItem(a->field_5c, count)->field_c;
 
         if (tmp_field_c != c) {
             goto fail_out0;
         }
 
-        p2 = func_0205405c(a->field_5c, count - 1);
+        p2 = DArray_GetItem(a->field_5c, count - 1);
 
         if ((unsigned short) func_0206440c(c, p2->field_c) <= 1) {
             goto fail_out0;

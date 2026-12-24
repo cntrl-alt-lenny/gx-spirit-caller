@@ -4,7 +4,7 @@ typedef struct {
     void *field_18;
 } Obj02068ab4;
 
-extern void *func_020498f0(void);
+extern void *DwcMatch_GetWork(void);
 /* These forwarding thunks preserve the underlying count and item results. */
 extern int func_02068cb8(void *p);
 extern void *func_02068cc8(void *p, int index);
@@ -14,7 +14,7 @@ extern void func_02068b1c(void *p0, void *p1, int unused2);
 extern void func_02068ca8(void *p, int unused1, int unused2, int unused3);
 extern const int data_020bed38[];
 extern unsigned char data_020ff974[];
-#define LIST (*(void **)((char *)func_020498f0() + 0xe4))
+#define LIST (*(void **)((char *)DwcMatch_GetWork() + 0xe4))
 void func_0204a174(void)
 {
     int i;

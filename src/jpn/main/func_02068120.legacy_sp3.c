@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u8 kind, flags; u16 port; int addr; } Address;
 extern void func_020683d8(int *, int *);
-extern int func_020552bc(void);
+extern int Gs_GetMilliseconds(void);
 extern int func_02054c34(int, void *, int, int, Address *, int);
 extern void *__memcpy(void *, const void *, unsigned long);
 extern u8 data_02101c48[];
@@ -12,7 +12,7 @@ void func_02068120(u8 *o, u8 *n) {
     Address a;
     int i, len;
     func_020683d8((int *)(o + 8), (int *)n);
-    *(int *)(n + 0x1c) = func_020552bc();
+    *(int *)(n + 0x1c) = Gs_GetMilliseconds();
     a.flags = 2;
     if (n[0x14] & 0x20) return;
     if (*(int *)o == 1) {

@@ -12,9 +12,9 @@ typedef struct {
 } TrialState;
 
 extern TrialState data_ov002_022cd524;
-extern int func_ov002_021bbf50(int player);
-extern int func_ov002_021bca00(int self, int id, int player, int slot);
-extern void func_ov002_021c4c9c(int player, int slot, Ov002CardStats *stats);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int func_ov002_0226eb48(int player, int copy);
 extern int func_ov002_0227b9b8(int player, int id, int flag, int other);
 extern int func_ov002_0227c678(int player, int level, int id);
@@ -67,7 +67,7 @@ int func_ov002_02285e28(int player, int flag) {
                 break;
             }
             /* A card that counts as two tributes is entered twice. */
-            if (func_ov002_021bca00(player, id, (u8)packed, (u8)((u16)packed >> 8)) != 0) {
+            if (Ov002_CountsAsTwoTributes(player, id, (u8)packed, (u8)((u16)packed >> 8)) != 0) {
                 list[j++] = packed;
             }
             list[j++] = packed;
@@ -80,11 +80,11 @@ int func_ov002_02285e28(int player, int flag) {
         func_ov002_022859e8(player);
         slot = func_ov002_02285a9c(player, id, 0, n, list);
         if (slot >= 0) {
-            func_ov002_021c4c9c(player, slot, &stats);
+            Ov002_ComputeCardStats(player, slot, &stats);
         }
         result = func_ov002_02285be0(player);
-        data_ov002_022cd524.ownCards = func_ov002_021bbf50(player);
-        data_ov002_022cd524.otherCards = func_ov002_021bbf50(1 - player);
+        data_ov002_022cd524.ownCards = Ov002_CountMonsters(player);
+        data_ov002_022cd524.otherCards = Ov002_CountMonsters(1 - player);
         used = data_ov002_022cf16c.players[player & 1].slots[slot].flags >> 22 & 1;
         func_ov002_022859b4(backup, player);
         if (slot >= 0 && stats.attack >= 900 && used != 0) {

@@ -23,16 +23,16 @@ typedef struct {
     int x18;
 } Src;
 
-extern int func_020453e8(int a);
-extern void func_0205ffc0(void *p, char *msg);
+extern int GsMem_Alloc(int a);
+extern void Gpi_SetErrorString(void *p, char *msg);
 extern char data_021002a4[];
 
 int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5) {
     Owner *o = *pp;
-    Node *n = (Node *)func_020453e8(0x18);
+    Node *n = (Node *)GsMem_Alloc(0x18);
 
     if (n == 0) {
-        func_0205ffc0(pp, data_021002a4);
+        Gpi_SetErrorString(pp, data_021002a4);
         return 1;
     }
     n->key = key;

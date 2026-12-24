@@ -1,8 +1,8 @@
 #include "../game/ov002_duel.h"
 
-extern int func_0202e1e0(int x);
-extern int func_ov002_021b9048(int a, int b);
-extern void func_ov002_02253370(int player, int kind, int idx);
+extern int Card_IsMonster(int x);
+extern int Ov002_CardHasAttribute(int a, int b);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
 void func_ov002_0224d28c(int player, int unused, int mode) {
     int side = player & 1;
     unsigned int idx = 0;
@@ -13,9 +13,9 @@ void func_ov002_0224d28c(int player, int unused, int mode) {
         Ov002Player *base = &data_ov002_022cf08c.players[side];
         do {
             id = row->id;
-            if (func_0202e1e0(id) != 0) {
-                if (func_ov002_021b9048(id, mode ? 2 : 1) != 0) {
-                    func_ov002_02253370(player, 14, idx);
+            if (Card_IsMonster(id) != 0) {
+                if (Ov002_CardHasAttribute(id, mode ? 2 : 1) != 0) {
+                    Ov002_AddToCardList(player, 14, idx);
                 }
             }
             idx++;

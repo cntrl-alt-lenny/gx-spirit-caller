@@ -1,16 +1,16 @@
-extern int func_ov002_021bc608(unsigned int a0);
-extern int func_ov002_021ca1d8(int a);
+extern int Ov002_FindFreeMonsterZoneUncapped(unsigned int a0);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca1e8(unsigned int a0, int a1);
-extern int func_ov002_021ca1f0(unsigned int a0, int a1);
+extern int Ov002_IsSummonAttributeValueAllowed(unsigned int a0, int a1);
 
 int func_ov002_02206690(void *arg0, int unused1) {
     int r4;
     int r5;
 
-    if (func_ov002_021bc608((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F) < 0) {
+    if (Ov002_FindFreeMonsterZoneUncapped((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F) < 0) {
         return 0;
     }
-    if (func_ov002_021ca1d8((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F) == 0) {
+    if (Ov002_CanSpecialSummon((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F) == 0) {
         return 0;
     }
     switch (*(unsigned short *)((char *)arg0 + 0)) {
@@ -38,7 +38,7 @@ int func_ov002_02206690(void *arg0, int unused1) {
     if (func_ov002_021ca1e8((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, r4) == 0) {
         return 0;
     }
-    if (func_ov002_021ca1f0((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, r5) != 0) {
+    if (Ov002_IsSummonAttributeValueAllowed((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, r5) != 0) {
         return 1;
     }
     return 0;

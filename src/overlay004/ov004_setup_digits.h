@@ -25,6 +25,6 @@ typedef struct {
     u8 outcome;
 } DigitScreen;
 
-extern DigitScreen *data_ov004_02293bbc;
+extern DigitScreen *gOv004_AddressEntry;
 
 #endif

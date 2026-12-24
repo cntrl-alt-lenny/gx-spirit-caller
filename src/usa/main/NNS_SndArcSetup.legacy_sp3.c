@@ -16,9 +16,9 @@ typedef struct Obj {
 } Obj;
 
 extern void *NNS_SndHeapAlloc(void *a, int n, void *cb, void *obj, int z);
-extern void SymbolDisposeCallback(void);
-extern void FatDisposeCallback(void);
-extern void InfoDisposeCallback(void);
+extern void SymbolDisposeCallback(int unused_a, int unused_b, void *p);
+extern void FatDisposeCallback(int unused_a, int unused_b, void *p);
+extern void InfoDisposeCallback(int unused_a, int unused_b, void *p);
 
 int NNS_SndArcSetup(Obj *o, void *ctx, int flag)
 {

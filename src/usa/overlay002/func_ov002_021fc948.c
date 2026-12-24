@@ -9,25 +9,25 @@ extern Context data_ov002_022cd65c;
 extern List data_ov002_022ce1a8;
 extern Value data_ov002_022ce7a4[];
 
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b86c(int id);
-extern int func_0202e1e0(int x);
-extern int func_0202f994(int x);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int Card_IsMonster(int x);
+extern int Card_GetFlipKind(int x);
 extern int IsValue12D3Or147E(int a0);
 extern int func_ov002_021b2fcc(int arg0,int arg1,int arg2);
-extern int func_ov002_021b3dec(int arg0,int arg1,int arg2);
+extern int Ov002_SlotHasEffect(int arg0,int arg1,int arg2);
 extern int func_ov002_021b3e2c(int arg0,int arg1,int arg2);
-extern int func_ov002_021b3ef8(int arg0,int arg1,int arg2,int arg3);
+extern int Ov002_SlotHasEffectValue(int arg0,int arg1,int arg2,int arg3);
 extern int func_ov002_021b3ffc(int arg0,int arg1,int arg2,int arg3);
-extern int func_ov002_021b4040(int arg0,int arg1,int arg2);
+extern int Ov002_GetSlotEffectValue(int arg0,int arg1,int arg2);
 extern int func_ov002_021b77d8(int id);
-extern u32 func_ov002_021b939c(int key);
-extern int func_ov002_021babc8(int a0,int a1,int a2);
-extern int func_ov002_021bad9c(int player,int id,int except);
-extern int func_ov002_021baf88(int id);
-extern int func_ov002_021bb338(int arg0);
-extern int func_ov002_021bd630(int side,int zone);
-extern int func_ov002_021bd77c(int a,int b);
+extern u32 Ov002_FindCard(int key);
+extern int Ov002_IsCardActiveAt(int a0,int a1,int a2);
+extern int Ov002_CountActiveCardsOf(int player,int id,int except);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountActiveMonstersIncludingBattle(int arg0);
+extern int Ov002_IsSlotProhibited(int side,int zone);
+extern int Ov002_IsCardProhibited(int a,int b);
 extern int func_ov002_021f3ab0(u16 *p);
 #define FAIL goto reject;
 int func_ov002_021fc948(Card *self) {
@@ -36,31 +36,31 @@ int func_ov002_021fc948(Card *self) {
     int player;
     int zone;
     unsigned int i;
-    if(self->zone <= 4) { if(func_ov002_021bd630(self->side,self->zone) == 0) { } else FAIL }
-    else { if(func_ov002_021bd77c(self->id,self->key)) FAIL }
-    if(!func_0202e1e0(self->id) || (self->zone >= 5 && self->zone <= 10)) {
-        if(func_ov002_021b3dec(0,11,0x1407)) FAIL
-        if(self->zone <= 10) { if(func_ov002_021b3dec(self->side,self->zone,0x19ae)) FAIL }
+    if(self->zone <= 4) { if(Ov002_IsSlotProhibited(self->side,self->zone) == 0) { } else FAIL }
+    else { if(Ov002_IsCardProhibited(self->id,self->key)) FAIL }
+    if(!Card_IsMonster(self->id) || (self->zone >= 5 && self->zone <= 10)) {
+        if(Ov002_SlotHasEffect(0,11,0x1407)) FAIL
+        if(self->zone <= 10) { if(Ov002_SlotHasEffect(self->side,self->zone,0x19ae)) FAIL }
     }
     if(IsValue12D3Or147E(self->id)) return 0;
     if(self->zone <= 4) {
-        u32 pair=func_ov002_021b939c(self->key);
+        u32 pair=Ov002_FindCard(self->key);
 
         if((u16)(pair>>16)) { if(func_ov002_021b3e2c((unsigned char)pair,(unsigned char)((u16)pair>>8),0x1944) == 0) { } else FAIL }
-        else { if(func_ov002_021b3dec((unsigned char)pair,(unsigned char)((u16)pair>>8),0x1944)) FAIL }
+        else { if(Ov002_SlotHasEffect((unsigned char)pair,(unsigned char)((u16)pair>>8),0x1944)) FAIL }
     }
-    if(func_ov002_021b3ef8(data_ov002_022cf08c.turnPlayer,11,0x15ff,self->key)) FAIL
-    if(func_0202f994(self->id)==1) { if(func_ov002_021baf88(0x148e)) FAIL }
-    if(func_ov002_021bb338(0x168a)) { if(func_ov002_021f3ab0((u16 *)self)) FAIL }
-    if(!func_0202e1e0(self->id) || (self->zone >= 5 && self->zone <= 10)) {
-        if(func_ov002_021b3dec(0,11,0x1684)) FAIL
-        if(func_ov002_021b3ef8(side,11,0x1679,2) == 0) { } else FAIL
-    } else { if(func_ov002_021b3ef8(side,11,0x1679,1)) FAIL }
+    if(Ov002_SlotHasEffectValue(data_ov002_022cf08c.turnPlayer,11,0x15ff,self->key)) FAIL
+    if(Card_GetFlipKind(self->id)==1) { if(Ov002_CountActiveCards(0x148e)) FAIL }
+    if(Ov002_CountActiveMonstersIncludingBattle(0x168a)) { if(func_ov002_021f3ab0((u16 *)self)) FAIL }
+    if(!Card_IsMonster(self->id) || (self->zone >= 5 && self->zone <= 10)) {
+        if(Ov002_SlotHasEffect(0,11,0x1684)) FAIL
+        if(Ov002_SlotHasEffectValue(side,11,0x1679,2) == 0) { } else FAIL
+    } else { if(Ov002_SlotHasEffectValue(side,11,0x1679,1)) FAIL }
     if(self->mode==0 || self->mode==3) {
         flags=func_ov002_021b77d8(self->id);
         if(data_ov002_022cf08c.phase) {
-            if(flags&1) { if(func_ov002_021bad9c(1-side,0x178b,-1)) FAIL }
-            if(flags&2) { if(func_ov002_021bad9c(side,0x178b,-1) == 0) { } else FAIL }
+            if(flags&1) { if(Ov002_CountActiveCardsOf(1-side,0x178b,-1)) FAIL }
+            if(flags&2) { if(Ov002_CountActiveCardsOf(side,0x178b,-1) == 0) { } else FAIL }
         } else {
             if(func_ov002_021b3ffc(data_ov002_022cf08c.turnPlayer,11,0x1885,0)) {
                 if(flags&1) { if(side==data_ov002_022cf08c.turnPlayer) FAIL }
@@ -69,44 +69,44 @@ int func_ov002_021fc948(Card *self) {
         }
     }
     if(self->zone<=10 || self->mode==0) {
-        if(func_0202b824(self->id)==23) {
+        if(Card_GetType(self->id)==23) {
             for(player=0;player<2;player++) {
                 for(zone=0;zone<=4;zone++) {
-                    if(func_ov002_021babc8(player,zone,0x1296)) {
+                    if(Ov002_IsCardActiveAt(player,zone,0x1296)) {
                         if(player!=self->side) FAIL
                         if(!func_ov002_021b2fcc(player,zone,0x12d3)) FAIL
                     }
                 }
             }
-            if(func_ov002_021baf88(0x1760)) FAIL
-            if(func_ov002_021b3dec(1-self->side,11,0x1840) == 0) { } else FAIL
+            if(Ov002_CountActiveCards(0x1760)) FAIL
+            if(Ov002_SlotHasEffect(1-self->side,11,0x1840) == 0) { } else FAIL
         } else {
-            if(!func_0202e1e0(self->id)) {
+            if(!Card_IsMonster(self->id)) {
                 if(self->zone>=5 || self->mode==0) {
-                    if(func_ov002_021baf88(0x15da)) FAIL
-                    if(func_ov002_021baf88(0x1765)) FAIL
+                    if(Ov002_CountActiveCards(0x15da)) FAIL
+                    if(Ov002_CountActiveCards(0x1765)) FAIL
                 }
             }
         }
     }
-    if(self->mode==0 && !func_0202e1e0(self->id)) {
-        if(func_ov002_021b3dec(self->side,11,0x18ab)) {
-            u16 pair=func_ov002_021b939c(func_ov002_021b4040(self->side,11,0x18ab));
+    if(self->mode==0 && !Card_IsMonster(self->id)) {
+        if(Ov002_SlotHasEffect(self->side,11,0x18ab)) {
+            u16 pair=Ov002_FindCard(Ov002_GetSlotEffectValue(self->side,11,0x18ab));
             if((unsigned char)(pair>>8)<=10) FAIL
         }
-        if(func_ov002_021b3ef8(self->side,11,0x1885,1)) FAIL
-        if(func_ov002_021b3dec(self->side,11,0x1a2a)) FAIL
+        if(Ov002_SlotHasEffectValue(self->side,11,0x1885,1)) FAIL
+        if(Ov002_SlotHasEffect(self->side,11,0x1a2a)) FAIL
     }
-    if(self->mode==0 && func_0202b824(self->id)==22) {
+    if(self->mode==0 && Card_GetType(self->id)==22) {
         if(func_ov002_021b2fcc(self->side,self->zone,0x1390)) FAIL
-        if(func_ov002_021b3dec(self->side,11,0x13bd)) FAIL
+        if(Ov002_SlotHasEffect(self->side,11,0x13bd)) FAIL
         if(data_ov002_022cf08c.players[(1-self->side)&1].handCount==0) {
-            if(func_ov002_021bad9c(1-self->side,0x1910,-1)) FAIL
+            if(Ov002_CountActiveCardsOf(1-self->side,0x1910,-1)) FAIL
         }
-        if(func_0202b86c(self->id)==5) { if(func_ov002_021bad9c(1-self->side,0x1722,-1)) FAIL }
-        if(func_ov002_021b3dec(self->side,11,0x1af7)) FAIL
+        if(Card_GetIcon(self->id)==5) { if(Ov002_CountActiveCardsOf(1-self->side,0x1722,-1)) FAIL }
+        if(Ov002_SlotHasEffect(self->side,11,0x1af7)) FAIL
     }
-    if(self->mode==0 && func_0202b824(self->id)==23) {
+    if(self->mode==0 && Card_GetType(self->id)==23) {
         for(i=0;i<data_ov002_022ce1a8.count;i++) {
             if(data_ov002_022ce1a8.tags[i]==6) {
                 switch(data_ov002_022cf08c.records[data_ov002_022ce7a4[i].index].id) {
@@ -114,17 +114,17 @@ int func_ov002_021fc948(Card *self) {
                 }
             }
         }
-        if(func_ov002_021b3dec(0,11,0x188e)) FAIL
+        if(Ov002_SlotHasEffect(0,11,0x188e)) FAIL
         if(data_ov002_022cf08c.phase==3) {
-            if(func_ov002_021bad9c(1-self->side,0x1833,-1)) FAIL
-            if(func_ov002_021bad9c(1-self->side,0x1834,-1)) FAIL
-            if(func_ov002_021b3dec(0,11,0x19bb)) FAIL
+            if(Ov002_CountActiveCardsOf(1-self->side,0x1833,-1)) FAIL
+            if(Ov002_CountActiveCardsOf(1-self->side,0x1834,-1)) FAIL
+            if(Ov002_SlotHasEffect(0,11,0x19bb)) FAIL
         }
     }
     if(self->mode==0 && self->zone<=10) { if(func_ov002_021b2fcc(self->side,self->zone,0x184a)) FAIL }
-    if((self->mode==0 || self->mode==2) && !func_0202e1e0(self->id)) {
-        if(func_ov002_021b3ef8(side,11,0x1664,self->key)) FAIL
-        if(func_ov002_021b3ef8(side,11,0x16dd,self->id)) FAIL
+    if((self->mode==0 || self->mode==2) && !Card_IsMonster(self->id)) {
+        if(Ov002_SlotHasEffectValue(side,11,0x1664,self->key)) FAIL
+        if(Ov002_SlotHasEffectValue(side,11,0x16dd,self->id)) FAIL
     }
     return 0;
 reject:

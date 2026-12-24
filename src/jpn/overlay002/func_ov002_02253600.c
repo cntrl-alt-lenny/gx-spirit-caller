@@ -5,7 +5,7 @@ extern int func_ov002_02253550(u16 a);
 extern char data_ov002_022cac38[];  /* raw byte table, stride 8, function ptr at offset 0 of each entry */
 extern int data_ov002_022cdb98[];
 
-int func_ov002_02253600(int player, int arg1, int arg2)
+int Ov002_CountListableCards(int player, int arg1, int arg2)
 {
     int idx;
     int old_val;

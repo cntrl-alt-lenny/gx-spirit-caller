@@ -3,10 +3,10 @@
  * family overview). One of a 3-way "who controls each side" trio
  * (58f0/5904/5918), all pure fixed strings (no %-specifiers) fed to
  * OS_SPrintf as the entire format, selected by a 3-way switch on
- * data_020c4ee8[0xc40]. Reader: func_02012cc8.s:580 (_LIT13). relocs.txt:
+ * data_020c4ee8[0xc40]. Reader: Duel_RunSelectScene.s:580 (_LIT13). relocs.txt:
  * 1562 from:... kind:load to:0x020c58f0.
  * Shift-JIS byte array, not a string literal -- project convention
- * (data_ov004_02209fd0.c).
+ * (gOv004_FriendCodeFormat.c).
  * Not const: original section is .data (delinks.txt line 4), not .rodata.
  */
 unsigned char data_020c58f0[20] = {

@@ -32,7 +32,7 @@ enum {
 /* Title.choice */
 enum { CHOICE_CONTINUE, CHOICE_NEW_GAME };
 
-/* data_021040ac.result; 0 when the music ended before a choice. */
+/* gSharedState.result; 0 when the music ended before a choice. */
 enum { RESULT_NONE, RESULT_CONTINUE, RESULT_NEW_GAME };
 
 /* The cells of the menu: a word as it is and as the current choice. */
@@ -105,15 +105,15 @@ typedef struct {
     short left, top, right, bottom;
 } Rect;
 
-extern void func_0200612c(int *x, int *y);      /* where the touch began */
-extern int func_02008598(void);                 /* is there a saved game? */
-extern int func_02008548(void);                 /* starts a new one and forgets the old */
-extern int func_020085e4(void);                 /* loads it */
+extern void Touch_GetStartPoint(int *x, int *y);      /* where the touch began */
+extern int Save_Exists(void);                 /* is there a saved game? */
+extern int Save_DeleteAll(void);                 /* starts a new one and forgets the old */
+extern int Save_Read(void);                 /* loads it */
 extern int func_020379f8(int id);               /* a setting of the sound; not known */
-extern int func_02037b34(void);                 /* the music that is playing, or -1 */
+extern int Sound_GetCurrentMusic(void);                 /* the music that is playing, or -1 */
 
 static inline int getLanguage(void) {
-    return data_02104f4c.language;
+    return gSave.language;
 }
 
 #define SCROLL_VALUE(layer) \
@@ -132,7 +132,7 @@ void Ov018_VBlank(void) {
     REG_DB_BG2OFS = SCROLL_VALUE(SCROLL_DB_BG2);
     REG_DB_BG3OFS = SCROLL_VALUE(SCROLL_DB_BG3);
     if (gOv018_Title.bgWaiting == 1) {
-        func_0201e5b8(&title->bgLoad);
+        GraphicsLoad_Run(&title->bgLoad);
         Task_Invoke(title->bgFile);
         title->bgFile = 0;
         title->bgWaiting = 0;
@@ -149,8 +149,8 @@ void Ov018_LoadBackground(int file, int layer, int useSlot2, int now) {
         Task_Invoke(title->bgFile);
         title->bgFile = 0;
     }
-    title->bgFile = func_02006c0c(gOv018_BgFiles[data_021040ac.version][file], 4, 0);
-    func_0201d47c(load);
+    title->bgFile = File_Load(gOv018_BgFiles[gSharedState.version][file], 4, 0);
+    GraphicsLoad_Init(load);
     load->layer = (u16)layer;
     switch (layer) {
     case LAYER_BG0:
@@ -173,7 +173,7 @@ void Ov018_LoadBackground(int file, int layer, int useSlot2, int now) {
     load->file = title->bgFile;
     load->useExtendedPalette = 1;
     if (now == 1 && title->bgFile != 0) {
-        func_0201e5b8(load);
+        GraphicsLoad_Run(load);
         Task_Invoke(title->bgFile);
         title->bgFile = 0;
         title->bgWaiting = 0;
@@ -185,13 +185,13 @@ void Ov018_LoadBackground(int file, int layer, int useSlot2, int now) {
 /* Loads a background with ordinary palettes of 16 colours to a layer, now. */
 void Ov018_LoadBackground16(int file, int layer, int unused) {
     BackgroundLoad load;
-    void *data = func_02006c0c(gOv018_BgFiles[data_021040ac.version][file], 4, 0);
+    void *data = File_Load(gOv018_BgFiles[gSharedState.version][file], 4, 0);
 
-    func_0201d47c(&load);
+    GraphicsLoad_Init(&load);
     load.layer = (u16)layer;
     load.file = data;
     load.useExtendedPalette = 0;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(data);
 }
 
@@ -201,7 +201,7 @@ int Ov018_GetSpriteLanguage(int set) {
     if (set != SPRITES_WHIRL) {
         return getLanguage();
     }
-    switch (data_021040ac.version) {
+    switch (gSharedState.version) {
     case VERSION_JAPANESE:
         return 0;
     case VERSION_AMERICAN:
@@ -220,10 +220,10 @@ void Ov018_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
     void *pictureFile;
     void *coloursFile;
 
-    pictureFile = func_0201edac(&picture, gOv018_SpriteNcgrFiles[language][set][0]);
+    pictureFile = SpriteFile_LoadPicture(&picture, gOv018_SpriteNcgrFiles[language][set][0]);
     NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv018_ImageProxy);
     Task_Invoke(pictureFile);
-    coloursFile = func_0201ede4(&colours, gOv018_SpriteNclrFiles[language][set][0]);
+    coloursFile = SpriteFile_LoadPalette(&colours, gOv018_SpriteNclrFiles[language][set][0]);
     NNS_G2dLoadPalette(colours, coloursOffset, vram, gOv018_PaletteProxy);
     Task_Invoke(coloursFile);
 }
@@ -233,8 +233,8 @@ void Ov018_LoadSpriteBanks(int set, void **animationFile, void **cellFile,
     AnimationBank **animationBank, CellBank **cellBank) {
     int language = Ov018_GetSpriteLanguage(set);
 
-    *animationFile = func_0201ed74(animationBank, gOv018_SpriteNanrFiles[language][set][0]);
-    *cellFile = func_0201ed3c(cellBank, data_ov018_021ad7a4[language][set][0]);
+    *animationFile = SpriteFile_LoadAnimations(animationBank, gOv018_SpriteNanrFiles[language][set][0]);
+    *cellFile = SpriteFile_LoadCells(cellBank, data_ov018_021ad7a4[language][set][0]);
 }
 
 void Ov018_FreeSpriteBanks(void **animationFile, void **cellFile) {
@@ -371,14 +371,14 @@ int Ov018_AddWhirlSprites(SpriteManager *manager, Sprite **out, int x) {
 void Ov018_CheckSkipTouch(void) {
     Title *title = &gOv018_Title;
 
-    if (func_02006164() == 0) {
+    if (Touch_IsPressed() == 0) {
         return;
     }
     title->skip = 1;
 }
 
 void Ov018_CheckSkipKeys(void) {
-    u16 pressed = data_02104bac.pressed;
+    u16 pressed = gKeys.pressed;
     Title *title = &gOv018_Title;
 
     if (pressed & KEY_A) {
@@ -406,10 +406,10 @@ void Ov018_ReadMenuTouch(void) {
     Rect *word;
     int i;
 
-    if (!func_02006164()) {
+    if (!Touch_IsPressed()) {
         return;
     }
-    func_0200612c(&x, &y);
+    Touch_GetStartPoint(&x, &y);
     if (!title->onlyNewGame) {
         word = &words[CHOICE_CONTINUE];
         if (title->choice == CHOICE_CONTINUE) {
@@ -437,12 +437,12 @@ void Ov018_ReadMenuTouch(void) {
     for (i = 0, word = words; i < 2; i++, word++) {
         if (x >= word->left && x <= word->right && y >= word->top && y <= word->bottom) {
             if (title->choice == i) {
-                func_02037208(SOUND_NEW_GAME, -1, 0, 1);
+                Sound_PlayEffect(SOUND_NEW_GAME, -1, 0, 1);
                 title->phaseDone = 1;
                 title->blinkTimer = 0;
                 return;
             } else {
-                func_02037208(SOUND_CURSOR, -1, 0, 1);
+                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 title->choice = i;
                 title->blinkTimer = 0;
                 return;
@@ -456,9 +456,9 @@ void Ov018_ReadMenuKeys(void) {
     u16 pressed;
     u16 repeated;
 
-    pressed = data_02104bac.pressed;
+    pressed = gKeys.pressed;
     if (pressed & KEY_A) {
-        func_02037208(SOUND_NEW_GAME, -1, 0, 1);
+        Sound_PlayEffect(SOUND_NEW_GAME, -1, 0, 1);
         title->phaseDone = 1;
         title->blinkTimer = 0;
         return;
@@ -466,9 +466,9 @@ void Ov018_ReadMenuKeys(void) {
     if (title->onlyNewGame) {
         return;
     }
-    repeated = data_02104bac.repeated;
+    repeated = gKeys.repeated;
     if ((repeated & KEY_UP) && title->choice > CHOICE_CONTINUE) {
-        func_02037208(SOUND_CURSOR, -1, 0, 1);
+        Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
         title->choice = title->choice - 1;
         title->blinkTimer = 0;
         return;
@@ -479,7 +479,7 @@ void Ov018_ReadMenuKeys(void) {
     if (title->choice >= CHOICE_NEW_GAME) {
         return;
     }
-    func_02037208(SOUND_CURSOR, -1, 0, 1);
+    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
     title->choice = title->choice + 1;
     title->blinkTimer = 0;
 }
@@ -489,9 +489,9 @@ void Ov018_ReadWarningKeys(void) {
     Title *title = &gOv018_Title;
     u16 pressed;
 
-    pressed = data_02104bac.pressed;
+    pressed = gKeys.pressed;
     if (pressed & KEY_START) {
-        func_02037208(SOUND_DECIDE, -1, 0, 1);
+        Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
         title->phaseDone = 1;
         title->blinkTimer = 0;
         return;
@@ -499,7 +499,7 @@ void Ov018_ReadWarningKeys(void) {
     if (!(pressed & KEY_B)) {
         return;
     }
-    func_02037208(SOUND_RETURN, -1, 0, 1);
+    Sound_PlayEffect(SOUND_RETURN, -1, 0, 1);
     title->skip = 1;
     title->blinkTimer = 0;
 }
@@ -513,14 +513,14 @@ int Ov018_InitTitle(void) {
     display[0x400] &= ~PLANES_MASK;             /* of the sub engine */
     Fill32(0, title, sizeof(Title));
     NNS_FndInitAllocatorForExpHeap(&gOv018_Allocator, data_02104f1c.heap, 4);
-    func_0200592c();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cc90();
     NNS_G2dInitAnimCtrl(&gOv018_Title.unusedControl);
-    func_0202adf8(gOv018_Title.gameText);
+    CardData_SetWork(gOv018_Title.gameText);
     gOv018_Title.gameText[0] = getLanguage();
-    func_02001a34(12);
+    Text_LoadHalfWidthFonts(12);
     NNS_G2dInitImageProxy(gOv018_ImageProxy);
     NNS_G2dInitImagePaletteProxy(gOv018_PaletteProxy);
     REG_POWCNT1 |= LCD_SWAP;
@@ -549,20 +549,20 @@ int Ov018_InitTitle(void) {
         | (BG_WIDTH_512 | BG_SLOT_PLUS_2 | BG_256_COLOURS | BG_MAP(28) | BG_TILES(4));
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | (BG_SLOT_PLUS_2 | BG_MAP(30) | BG_TILES(4));
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_256_COLOURS | BG_MAP(31) | BG_TILES(0));
-    func_02005bfc(2);
+    SpriteList_Create(2);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
     func_0207f138(&gOv018_Title.screens[1].manager, 0, 128, 1);
 
-    if (func_02008598() == 0) {
+    if (Save_Exists() == 0) {
         title->onlyNewGame = 1;
         title->choice = CHOICE_NEW_GAME;
     } else {
         title->onlyNewGame = 0;
         title->choice = CHOICE_CONTINUE;
     }
-    data_021040ac.result = RESULT_NONE;
-    func_02005800(Ov018_VBlank);
+    gSharedState.result = RESULT_NONE;
+    VBlank_SetCallback(Ov018_VBlank);
     title->phase = 0;
     return 1;
 }
@@ -593,9 +593,9 @@ int Ov018_FadeInTitle(void) {
     int timer;
 
     if (gOv018_Title.phaseTimer == gOv018_Title.phaseLength) {
-        if (func_02037b34() == -1) {
+        if (Sound_GetCurrentMusic() == -1) {
             func_020379f8(0);
-            func_020373cc(MUSIC_OPENING, 1, 0, -1);
+            Sound_PlayMusic(MUSIC_OPENING, 1, 0, -1);
         }
         ((DisplayControl *)0x04000000)->planes = PLANE_BG3;
         ((DisplayControl *)0x04001000)->planes = PLANE_BG3;
@@ -703,7 +703,7 @@ int Ov018_RunTitle(void) {
 
     case PHASE_WHIRL:
         if (title->phaseTimer == title->phaseLength) {
-            func_02037208(SOUND_TITLE1, -1, 0, 1);
+            Sound_PlayEffect(SOUND_TITLE1, -1, 0, 1);
             showPlanes(&REG_DB_DISPCNT, PLANE_OBJ);
         }
         counts[1] += Ov018_AddWhirlSprites(&title->screens[1].manager, &sprites[1], 0);
@@ -731,7 +731,7 @@ int Ov018_RunTitle(void) {
 
     case PHASE_FLASH:
         if (title->phaseTimer == title->phaseLength) {
-            func_02037208(SOUND_TITLE2, -1, 0, 1);
+            Sound_PlayEffect(SOUND_TITLE2, -1, 0, 1);
         }
         title->phaseTimer -= ONE_FRAME;
         n = REMAINING(16);
@@ -833,7 +833,7 @@ int Ov018_RunTitle(void) {
     case PHASE_TITLE_FLASH:
         func_0208e2f4(&REG_BLDCNT, PLANE_BG0 | PLANE_BG1, REMAINING(16));
         if (title->phaseTimer == title->phaseLength) {
-            func_02037208(SOUND_TITLE3, -1, 0, 1);
+            Sound_PlayEffect(SOUND_TITLE3, -1, 0, 1);
             Ov018_LoadBackground(BG_TITLE, LAYER_BG0, 0, 0);
             title->scroll[SCROLL_BG0][0] = 0;
             title->scroll[SCROLL_BG0][1] = 0;
@@ -936,16 +936,16 @@ int Ov018_RunTitle(void) {
             map = (int)G2_GetBG0ScrPtr();
             Fill32(0, (void *)n, 0x8000);
             REG_BG0CNT = (REG_BG0CNT & BGCNT_KEEP) | BG_MAP(28);
-            func_02001d0c(&data_02102c90, 30, 24);
-            func_02001d68(getLanguage());
-            func_02001c98(15, 1);
-            text = (int)func_0202c0c0(TEXT_WARNING);
-            func_02005088(&data_02102c90, (char *)text, (char *)n + TILE_SIZE,
-                (240 - func_020054a4((char *)text, 14)) >> 1, 4, 14);
-            func_02001c98(14, 1);
-            text = (int)func_0202c0c0(TEXT_ERASE_QUESTION);
-            func_02004f58(&data_02102c90, (char *)text, (char *)n + TILE_SIZE, 1, 33, 12);
-            func_02001e40(&data_02102c90, &x, &y);
+            Text_InitArea(&gTextState, 30, 24);
+            Text_SetLanguage(getLanguage());
+            Text_SetColours(15, 1);
+            text = (int)GameText_Get(TEXT_WARNING);
+            Text_DrawWithOutline(&gTextState, (char *)text, (char *)n + TILE_SIZE,
+                (240 - Text_GetWidth((char *)text, 14)) >> 1, 4, 14);
+            Text_SetColours(14, 1);
+            text = (int)GameText_Get(TEXT_ERASE_QUESTION);
+            Text_Draw(&gTextState, (char *)text, (char *)n + TILE_SIZE, 1, 33, 12);
+            Text_GetEndPoint(&gTextState, &x, &y);
             n = ((192 - y) >> 1) / 8;           /* empty rows above, to centre the text */
             Fill32(0, (void *)map, n << 6);
             mapEntry = (u16 *)map + n * 32;
@@ -964,8 +964,8 @@ int Ov018_RunTitle(void) {
                 }
                 *mapEntry++ = 0xe000;
             }
-            func_02001bc8(BG_PALETTE(14), 0x7fff, 0x421);   /* white to dark grey */
-            func_02001bc8(BG_PALETTE(15), 0x3ff, 0x1f);     /* yellow to red */
+            Palette_MakeGradient(BG_PALETTE(14), 0x7fff, 0x421);   /* white to dark grey */
+            Palette_MakeGradient(BG_PALETTE(15), 0x3ff, 0x1f);     /* yellow to red */
             title->phaseTimer = 0;
             title->phaseLength = 0;
             title->phaseDone = 1;
@@ -999,17 +999,17 @@ int Ov018_RunTitle(void) {
 
             Fill32(0, entry, MAP_SIZE);
             Fill32(0, tiles, 0x8000);
-            func_02001d0c(&data_02102c90, 32, 24);
-            func_02001d68(getLanguage());
-            func_02001c98(14, 1);
-            text = (int)func_0202c0c0(TEXT_INITIALISING);
-            i = func_020054a4((char *)text, 14);
+            Text_InitArea(&gTextState, 32, 24);
+            Text_SetLanguage(getLanguage());
+            Text_SetColours(14, 1);
+            text = (int)GameText_Get(TEXT_INITIALISING);
+            i = Text_GetWidth((char *)text, 14);
             if (i < SCREEN_WIDTH) {
                 i = (SCREEN_WIDTH - i) >> 1;
             } else {
                 i = 8;
             }
-            func_02004f58(&data_02102c90, (char *)text, tiles + TILE_SIZE, i, 90, 14);
+            Text_Draw(&gTextState, (char *)text, tiles + TILE_SIZE, i, 90, 14);
             int column, row, tile = 1;
             for (row = 0; row < 24; row++) {
                 for (column = 0; column < 32; column++) {
@@ -1017,7 +1017,7 @@ int Ov018_RunTitle(void) {
                     tile++;
                 }
             }
-            func_02008548();
+            Save_DeleteAll();
         }
         title->phaseTimer++;
         title->phaseDone = 1;
@@ -1048,7 +1048,7 @@ int Ov018_RunTitle(void) {
         Ov018_ReadMenuTouch();
         break;
     }
-    if (func_02006194() == 0) {
+    if (Touch_IsHeld() == 0) {
         switch (title->phase) {
         case PHASE_WAIT:
         case PHASE_LOGO_IN:
@@ -1155,16 +1155,16 @@ int Ov018_RunTitle(void) {
             break;
         case PHASE_CHOSEN:
             if (title->choice == CHOICE_CONTINUE) {
-                data_021040ac.result = RESULT_CONTINUE;
-                func_02036590(SOUND_GROUP(0), 30);
-                func_02036590(SOUND_GROUP(3), 30);
+                gSharedState.result = RESULT_CONTINUE;
+                Sound_FadeOut(SOUND_GROUP(0), 30);
+                Sound_FadeOut(SOUND_GROUP(3), 30);
                 startTimer(FRAMES(30));
                 title->phase = PHASE_END;
                 finished = 1;
             } else if (title->onlyNewGame == 1) {
-                data_021040ac.result = RESULT_NEW_GAME;
-                func_02036590(SOUND_GROUP(0), 30);
-                func_02036590(SOUND_GROUP(3), 30);
+                gSharedState.result = RESULT_NEW_GAME;
+                Sound_FadeOut(SOUND_GROUP(0), 30);
+                Sound_FadeOut(SOUND_GROUP(3), 30);
                 startTimer(FRAMES(30));
                 title->phase = PHASE_END;
                 finished = 1;
@@ -1174,13 +1174,13 @@ int Ov018_RunTitle(void) {
             }
             break;
         case PHASE_WARNING_IN:
-            func_02036590(SOUND_GROUP(0), 0);
-            func_02036590(SOUND_GROUP(3), 0);
-            func_02037208(SOUND_CHAIN, -1, 0, 1);
+            Sound_FadeOut(SOUND_GROUP(0), 0);
+            Sound_FadeOut(SOUND_GROUP(3), 0);
+            Sound_PlayEffect(SOUND_CHAIN, -1, 0, 1);
             title->phase = PHASE_WARNING;
             break;
         case PHASE_WARNING:
-            data_021040ac.result = RESULT_NEW_GAME;
+            gSharedState.result = RESULT_NEW_GAME;
             startTimer(0);
             title->phase = PHASE_ERASE;
             break;
@@ -1192,18 +1192,18 @@ int Ov018_RunTitle(void) {
         case PHASE_WARNING_OUT:
             title->choice = CHOICE_CONTINUE;
             startTimer(FRAMES(30));
-            if (func_02037b34() == -1) {
+            if (Sound_GetCurrentMusic() == -1) {
                 func_020379f8(0);
-                func_020373cc(MUSIC_OPENING, 1, 0, -1);
+                Sound_PlayMusic(MUSIC_OPENING, 1, 0, -1);
             }
             title->phase = PHASE_SHOW_MENU;
             break;
         }
     } else if (title->phase == PHASE_MENU) {
         /* The music has ended: the scene does too, without a result. */
-        if (func_02037b34() == -1) {
-            func_02036590(SOUND_GROUP(0), 0);
-            func_02036590(SOUND_GROUP(3), 0);
+        if (Sound_GetCurrentMusic() == -1) {
+            Sound_FadeOut(SOUND_GROUP(0), 0);
+            Sound_FadeOut(SOUND_GROUP(3), 0);
             startTimer(FRAMES(30));
             title->phase = PHASE_END;
             finished = 1;
@@ -1246,16 +1246,16 @@ int Ov018_FinishTitle(void) {
     int result;
 
     Ov018_FreeSpriteBanks(&gOv018_Title.animationFile, &gOv018_Title.cellFile);
-    result = data_021040ac.result;
+    result = gSharedState.result;
     if (result == RESULT_NEW_GAME) {
         /* With a saved game, PHASE_ERASE has done it. */
         if (title->onlyNewGame == 1) {
-            func_02008548();
+            Save_DeleteAll();
         }
     } else if (result == RESULT_CONTINUE) {
-        func_020085e4();
+        Save_Read();
     }
-    func_020058b4();
+    VBlank_ClearCallback();
     func_020379f8(1);
     return 1;
 }

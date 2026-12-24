@@ -1,11 +1,11 @@
 /* func_ov002_0226c794: gate on current-player match + range check, then look
  * up the slot id at (player&1)*0x868 + a1*20 + 0x30, guard against the
  * pending d0d8c+0xa2 request already matching (player,a1), then defer to
- * func_ov002_021c1d40 for the final verdict.
+ * Ov002_IsUnaffectedByTrap for the final verdict.
  */
 #include "ov002_core.h"
 
-extern int func_ov002_021c1d40(int a, int b, int c);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
 extern char data_ov002_022d0d8c[];
 
 int func_ov002_0226c794(int player, int a1, int a2) {
@@ -24,7 +24,7 @@ int func_ov002_0226c794(int player, int a1, int a2) {
     if (val == packed)
         return 0;
     flag = (player != (val & 0xff));
-    return func_ov002_021c1d40(player, a1, flag) ? 0 : 0x800;
+    return Ov002_IsUnaffectedByTrap(player, a1, flag) ? 0 : 0x800;
 fail:
     return 0;
 }

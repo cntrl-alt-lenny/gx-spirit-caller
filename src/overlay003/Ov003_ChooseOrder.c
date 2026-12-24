@@ -7,7 +7,7 @@ int Ov003_ChooseOrder(Janken *janken) {
     JankenData *data = &gOv003_SceneState;
     int old, i;
 
-    switch (data_02104cec[data_021040ac.player ^ (data->result < 0)]) {
+    switch (data_02104cec[gSharedState.player ^ (data->result < 0)]) {
     case CONTROL_COMPUTER:
         /* It goes up and down for a while, and takes the first turn three times out of four. */
         old = data->order;
@@ -30,23 +30,23 @@ int Ov003_ChooseOrder(Janken *janken) {
         }
         return data->orderReceived;
     default:
-        if (func_02034784() == LINK_WIFI) {
+        if (Link_GetKind() == LINK_WIFI) {
             janken->timer++;
             if (janken->timer >= WIFI_TIME) {
                 PLAY_SOUND(SOUND_DECIDE);
                 return 1;
             }
         }
-        if (data_02104bac.held) {
-            if (data_02104bac.repeated & (KEY_UP | KEY_DOWN)) {
+        if (gKeys.held) {
+            if (gKeys.repeated & (KEY_UP | KEY_DOWN)) {
                 data->order = 1 - data->order;
                 Ov003_SendOrder(janken, data->order, 0);
                 PLAY_SOUND(SOUND_CURSOR);
-            } else if (data_02104bac.pressed & KEY_A) {
+            } else if (gKeys.pressed & KEY_A) {
                 PLAY_SOUND(SOUND_DECIDE);
                 return 1;
             }
-        } else if (func_020061ac()) {
+        } else if (Touch_IsHeldRaw()) {
             for (i = 0; i < ORDERS; i++) {
                 if (Ov003_IsTouchInRect(janken, &gOv003_Buttons.list[i + HANDS]) &&
                     data->order != i) {

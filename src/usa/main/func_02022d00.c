@@ -6,15 +6,15 @@ typedef struct {
     Entry entries[0x90];
     short end, start;
 } Block;
-extern Block data_02197354;
+extern Block gScriptShared;
 int func_02022d00(Query *q) {
-    Block *block = &data_02197354;
+    Block *block = &gScriptShared;
     int i;
     Entry *e;
     int kind;
     int end;
     int found;
-    if (data_02197354.start != data_02197354.end) {
+    if (gScriptShared.start != gScriptShared.end) {
     i = block->start;
     end = block->end;
     if (i != end) {

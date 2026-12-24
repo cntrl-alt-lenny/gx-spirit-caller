@@ -9,26 +9,26 @@ extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_021d7c40(void *arg0, int arg1);
 extern void func_ov002_022592ec(int arg0);
-extern int func_ov002_022593f4(void);
-extern int func_0202b8f0(u32 id);
+extern int Ov002_IsTargetPicked(void);
+extern int Card_GetAttack(u32 id);
 extern int func_ov002_021f9624(u32 player, int kind, int idx);
-extern void func_ov002_02290500(int player, int kind, int (*callback)(u32,int,int));
+extern void Ov002_AiPickTarget(int player, int kind, int (*callback)(u32,int,int));
 int func_ov002_021f96d8(struct St *p) {
     switch (data_ov002_022ce288.step) {
     case 0:
         func_ov002_021ae400(p->bit, 0x3a);
         if (data_ov002_022cd744[p->bit] == 1)
-            func_ov002_02290500(p->bit, 2, func_ov002_021f9624);
+            Ov002_AiPickTarget(p->bit, 2, func_ov002_021f9624);
         else
             func_ov002_022592ec((int)func_ov002_021f9624);
         data_ov002_022ce288.step++;
         return 0;
     case 1:
-        if (func_ov002_022593f4() != 0) {
+        if (Ov002_IsTargetPicked() != 0) {
             int player = data_ov002_022cf16c.selectedPlayer;
             int idx = data_ov002_022cf16c.selectedIndex;
             func_ov002_021d7c40((void *)player, idx);
-            p->fc = func_0202b8f0(data_ov002_022cf16c.players[(u32)player & 1].hand[idx].id);
+            p->fc = Card_GetAttack(data_ov002_022cf16c.players[(u32)player & 1].hand[idx].id);
             return 1;
         }
         data_ov002_022ce288.step--;

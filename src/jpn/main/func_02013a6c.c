@@ -1,5 +1,5 @@
 extern char *GetSystemWork(void);
-extern int *func_0201b71c(void);
+extern int *MapPlace_GetBits(void);
 
 struct Bit02013aa0 {
     unsigned int b0 : 1;
@@ -48,7 +48,7 @@ sub3:
 
 sub2:
     dst[2] = 0x00010101;
-    p = func_0201b71c();
+    p = MapPlace_GetBits();
     *p |= 0x2000;
     return;
 

@@ -19,34 +19,34 @@ void Ov019_DrawInfo(DuelistInfo *info) {
 
     MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_NAME_TILE * TILE_SIZE,
         INFO_COLUMNS * 2 * TILE_SIZE);
-    text = func_0202c0c0(duelist + TEXT_DUELISTS);
-    func_02001d0c(&data_02102c90, INFO_COLUMNS, 2);
+    text = GameText_Get(duelist + TEXT_DUELISTS);
+    Text_InitArea(&gTextState, INFO_COLUMNS, 2);
     x = 0;
-    width = func_020054a4(text, 12);
+    width = Text_GetWidth(text, 12);
     if (TEXT_AREA_WIDTH - width >= 20) {
         x += 20;
     } else {
         x += TEXT_AREA_WIDTH - 2 - width;
     }
     tiles = G2_GetBG1CharPtr();
-    func_02005088(&data_02102c90, text, tiles + INFO_NAME_TILE * TILE_SIZE, x + 6, 1, 12);
+    Text_DrawWithOutline(&gTextState, text, tiles + INFO_NAME_TILE * TILE_SIZE, x + 6, 1, 12);
 
     x = 0;
     MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_DECK_TILE * TILE_SIZE,
         INFO_COLUMNS * 2 * TILE_SIZE);
-    duelist = func_02019210(duelist);
-    chapter = data_02104f4c.chapter;
-    deck = func_020117e4(duelist, func_02018abc(chapter) - 1, chapter, data_02104f4c.part, 1);
+    duelist = Duelist_GetPerson(duelist);
+    chapter = gSave.chapter;
+    deck = Deck_ChooseForPerson(duelist, Story_GetPhase(chapter) - 1, chapter, gSave.part, 1);
     if (deck == 0) {
-        text = func_0202c0c0(0);
+        text = GameText_Get(0);
     } else {
-        text = func_02011a14(deck);
+        text = Deck_GetName(deck);
     }
-    func_02001d0c(&data_02102c90, INFO_COLUMNS, 2);
-    width = func_020054a4(text, 12);
+    Text_InitArea(&gTextState, INFO_COLUMNS, 2);
+    width = Text_GetWidth(text, 12);
     if (width > TEXT_AREA_WIDTH) {
-        text = func_0202c0c0(0);
-        width = func_020054a4(text, 12);
+        text = GameText_Get(0);
+        width = Text_GetWidth(text, 12);
     }
     if (TEXT_AREA_WIDTH - width >= 20) {
         x += 20;
@@ -54,26 +54,26 @@ void Ov019_DrawInfo(DuelistInfo *info) {
         x += TEXT_AREA_WIDTH - 2 - width;
     }
     tiles = G2_GetBG1CharPtr();
-    func_02005088(&data_02102c90, text, tiles + INFO_DECK_TILE * TILE_SIZE, x + 6, 1, 12);
+    Text_DrawWithOutline(&gTextState, text, tiles + INFO_DECK_TILE * TILE_SIZE, x + 6, 1, 12);
     {
         Strengths strengths = *(Strengths *)gOv019_Strengths;
-        int stars = func_02018d1c(func_02011a7c(deck));
+        int stars = Deck_LevelToStars(Deck_GetLevel(deck));
 
         if (stars > MOST_STARS) {
             stars = MOST_STARS;
         }
         /* The stars are Japanese letters. */
-        func_02001d68(LANGUAGE_JAPANESE);
+        Text_SetLanguage(LANGUAGE_JAPANESE);
         MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_STARS_TILE * TILE_SIZE,
             INFO_STARS_COLUMNS * 3 * TILE_SIZE);
         text = strengths.texts[stars];
-        func_02001d0c(&data_02102c90, INFO_STARS_COLUMNS, 3);
-        width = func_020054a4(text, 12);
+        Text_InitArea(&gTextState, INFO_STARS_COLUMNS, 3);
+        width = Text_GetWidth(text, 12);
         tiles = G2_GetBG1CharPtr();
-        func_02005088(&data_02102c90, text, tiles + INFO_STARS_TILE * TILE_SIZE,
+        Text_DrawWithOutline(&gTextState, text, tiles + INFO_STARS_TILE * TILE_SIZE,
             (INFO_STARS_COLUMNS * 8 - width) / 2, 9, 12);
     }
-    func_02001d68(data_02104f4c.language);
+    Text_SetLanguage(gSave.language);
     info->duelistChanged = 0;
     info->portraitChanged = 1;
 }

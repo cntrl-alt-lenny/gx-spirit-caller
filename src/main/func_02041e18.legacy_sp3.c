@@ -3,7 +3,7 @@
 
 extern void OS_GetLowEntropyData(void *p);
 extern void CPS_SslAddRandomSeed(void *a0, int a1);
-extern void func_02091768(int delay);
+extern void OS_Sleep(int delay);
 
 int func_02041e18(char *self)
 {
@@ -17,7 +17,7 @@ int func_02041e18(char *self)
         return 0;
     }
     OS_UnlockMutex((OSMutex *)(self + 0x1bf4));
-    func_02091768(0xa);
+    OS_Sleep(0xa);
     return 1;
 }
 

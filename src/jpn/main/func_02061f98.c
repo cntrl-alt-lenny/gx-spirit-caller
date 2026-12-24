@@ -8,10 +8,10 @@ typedef struct {
 } Obj0206200c;
 
 extern void func_02061f30(Obj0206200c *self);
-extern void func_02062888(Obj0206200c *self);
-extern void func_02061a18(Obj0206200c *self, int x);
+extern int func_02062888(Obj0206200c *self);
+extern int func_02061a18(Obj0206200c *self, int x);
 extern void func_0206471c(Obj0206200c *self);
-extern void func_02062ad4(Obj0206200c *self);
+extern int func_02062ad4(Obj0206200c *self);
 
 void func_02061f98(Obj0206200c *self, int flag) {
     if (flag == 0) goto L_b0c;

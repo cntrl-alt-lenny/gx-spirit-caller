@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202e234(int x);
+extern int Card_IsMonster(int x);
 
 struct Hdr {
     unsigned short pad : 6;
@@ -27,7 +27,7 @@ int func_ov002_02207a70(struct Obj *obj, int unused1) {
         if (obj->w.type != 0xe) {
             return 0;
         }
-        return func_0202e234(data_ov002_022cf16c.records[obj->w.idx].id) != 0;
+        return Card_IsMonster(data_ov002_022cf16c.records[obj->w.idx].id) != 0;
     }
     return 0;
 }

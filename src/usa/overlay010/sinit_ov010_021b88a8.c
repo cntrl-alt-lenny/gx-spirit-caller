@@ -6,7 +6,7 @@
 
 #include "../game/ov010_core.h"
 
-extern void Ov010_DestructTutorial(void *obj);
+extern void *Ov010_DestructTutorial(void *obj);
 
 extern char gOv010_Tutorial[];
 extern char gOv010_TutorialDestructor[];

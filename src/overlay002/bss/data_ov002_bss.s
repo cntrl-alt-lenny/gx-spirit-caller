@@ -22,11 +22,11 @@ data_ov002_022cd31c:
         .global data_ov002_022cd3f0
 data_ov002_022cd3f0:
         .space 0x4
-        .global data_ov002_022cd3f4
-data_ov002_022cd3f4:
+        .global gOv002_Battle
+gOv002_Battle:
         .space 0x2c
-        .global data_ov002_022cd420
-data_ov002_022cd420:
+        .global gOv002_BattleSides
+gOv002_BattleSides:
         .space 0x4
         .global data_ov002_022cd424
 data_ov002_022cd424:
@@ -61,8 +61,8 @@ data_ov002_022cd450:
         .global data_ov002_022cd454
 data_ov002_022cd454:
         .space 0x3c
-        .global data_ov002_022cd490
-data_ov002_022cd490:
+        .global gOv002_BattleDamage
+gOv002_BattleDamage:
         .space 0x4
         .global data_ov002_022cd494
 data_ov002_022cd494:
@@ -76,23 +76,23 @@ data_ov002_022cd49c:
         .global data_ov002_022cd4a0
 data_ov002_022cd4a0:
         .space 0x18
-        .global data_ov002_022cd4b8
-data_ov002_022cd4b8:
+        .global gOv002_SavedBattleSlots
+gOv002_SavedBattleSlots:
         .space 0xa
         .global data_ov002_022cd4c2
 data_ov002_022cd4c2:
         .space 0xa
-        .global data_ov002_022cd4cc
-data_ov002_022cd4cc:
+        .global gOv002_SavedTargetSlot
+gOv002_SavedTargetSlot:
         .space 0x14
-        .global data_ov002_022cd4e0
-data_ov002_022cd4e0:
+        .global gOv002_AttackSnapshot
+gOv002_AttackSnapshot:
         .space 0x8
-        .global data_ov002_022cd4e8
-data_ov002_022cd4e8:
+        .global gOv002_SavedTargetCopies
+gOv002_SavedTargetCopies:
         .space 0x14
-        .global data_ov002_022cd4fc
-data_ov002_022cd4fc:
+        .global gOv002_SavedTargetCounts
+gOv002_SavedTargetCounts:
         .space 0x28
         .global data_ov002_022cd524
 data_ov002_022cd524:

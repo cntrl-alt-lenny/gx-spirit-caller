@@ -1,15 +1,15 @@
-; func_ov004_021d9000 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov004_DrawDialog — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern func_02005d90
-        .extern func_020060f4
-        .extern func_02006190
+        .extern SpriteList_Add
+        .extern Touch_GetPoint
+        .extern Touch_IsHeldRaw
         .extern MIi_CpuCopy16
-        .global func_ov004_021d9000
+        .global Ov004_DrawDialog
         .arm
-func_ov004_021d9000:
+Ov004_DrawDialog:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x10
     ldr r1, [r0, #0xc]
@@ -31,7 +31,7 @@ func_ov004_021d9000:
     add r0, sp, #0xc
     add r1, sp, #0x8
     add r5, r4, #0x5
-    bl func_020060f4
+    bl Touch_GetPoint
     ldr r0, [sp, #0xc]
     mov r6, #0x0
     cmp r0, #0x68
@@ -44,7 +44,7 @@ func_ov004_021d9000:
     movlt r6, #0x1
 .L_414:
     mov r5, #0x400
-    bl func_02006190
+    bl Touch_IsHeldRaw
     cmp r0, #0x0
     cmpne r6, #0x0
     movne r5, #0x800
@@ -60,7 +60,7 @@ func_ov004_021d9000:
     mov r1, #0x0
     str r3, [sp]
     strh r2, [sp, #0x4]
-    bl func_02005d90
+    bl SpriteList_Add
     mov r1, r0
     add r0, sp, #0x0
     mov r2, #0x6
@@ -72,7 +72,7 @@ func_ov004_021d9000:
     add r0, sp, #0xc
     add r1, sp, #0x8
     add r9, r4, #0x5
-    bl func_020060f4
+    bl Touch_GetPoint
     sub r0, r4, #0x2
     and r0, r0, #0xff
     orr fp, r0, #0x4000
@@ -96,7 +96,7 @@ func_ov004_021d9000:
     add r0, r7, r7, lsr #0x1f
     mov r0, r0, asr #0x1
     rsb sl, r0, #0x400
-    bl func_02006190
+    bl Touch_IsHeldRaw
     cmp r0, #0x0
     cmpne r8, #0x0
     movne sl, #0x800
@@ -115,7 +115,7 @@ func_ov004_021d9000:
     add r0, r7, r7, lsr #0x1f
     mov r0, r0, asr #0x1
     rsb sl, r0, #0x400
-    bl func_02006190
+    bl Touch_IsHeldRaw
     cmp r0, #0x0
     cmpne r8, #0x0
     movne sl, #0x800
@@ -132,7 +132,7 @@ func_ov004_021d9000:
     strh r0, [sp, #0x4]
     mov r0, #0x2
     mov r1, #0x0
-    bl func_02005d90
+    bl SpriteList_Add
     mov r1, r0
     add r0, sp, #0x0
     mov r2, #0x6

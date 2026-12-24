@@ -18,12 +18,11 @@ extern int func_ov002_02279a94(void);
 extern int func_ov002_021b133c(void);
 extern int func_ov002_021e72b4(void);
 extern int func_ov002_021b03e8(void);
-extern void func_ov002_02269aa0(void);
-extern void func_ov002_021b07c8(void);
+extern int func_ov002_02269aa0(void);
+extern int func_ov002_021b07c8(void);
 
-/* func_ov002_021b0850: early-out gate (cd65c.f8==3 tail-calls cd54;
- * cd0c/e0/cd888-bit0 gate returns 1) followed by a 6-way "first nonzero
- * wins" probe chain (ae6c8/b1174/a928/9b84/b133c/e72b4), which latches
+/* func_ov002_021b0850: early exits, followed by a 6-way "first nonzero
+ * wins" probe chain, which latches
  * D016C->f_d14 with whether the whole chain failed. On success, one more
  * probe (b03e8) can still short-circuit to 1; otherwise dispatches on
  * the cd664 flag table (indexed by the cec value cached at entry). */

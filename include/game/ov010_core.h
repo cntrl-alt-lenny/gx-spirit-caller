@@ -7,8 +7,8 @@
  *
  * The trees, texts and sprites are in /DataRoom. The table of scenes in main (data_020c4204) calls
  * the two scenes "tutorial" and "duel puzzle". Which rows can be seen comes from main:
- * func_0200a488 goes by the chapter of the story, and for a text about a card by whether the player
- * has that card; func_0200a7a4 goes by the player's level.
+ * Tutorial_ListShown goes by the chapter of the story, and for a text about a card by whether the player
+ * has that card; Puzzle_ListShown goes by the player's level.
  *
  * The parts for scroll bar, button, cursor, layers and title are also in overlay 15, the mail. The
  * overlay runs together with overlay 5, which has the tree and the list. */
@@ -159,7 +159,7 @@ enum { MODE_TUTORIAL = 1, MODE_PUZZLES, MODE_3 };       /* nothing sets the last
 typedef struct {
     int unk00[5];
     int phase;                      /* 0: its text is drawn */
-} CardPage;                         /* the beginning of main's data_0219ad48 */
+} CardPage;                         /* the beginning of main's gCardText */
 typedef struct {
     int mode;
     SpriteManager sprites;          /* of the upper screen */
@@ -220,28 +220,13 @@ extern int Ov010_UpdatePuzzles(void);
 extern int Ov010_FadePuzzlesOut(void);
 extern int Ov010_FinishPuzzles(void);
 
-/* More of overlay 5's tree. */
-typedef struct {
-    TreeItem *first, *next;
-    int unk08;
-} TreeWalk;                         /* the way through the children of an item */
-extern void func_ov005_021aaf6c(Tree *tree, const char *path);      /* loads a tree file */
-extern int func_ov005_021ab0fc(Tree *tree);                 /* the number of its items */
-extern int func_ov005_021ab260(Tree *tree, int id);         /* the number of an item's children */
-extern int func_ov005_021ab274(Tree *tree, int id, TreeWalk *walk); /* the first child, or 0 */
-extern int func_ov005_021ab2e0(Tree *tree, TreeWalk *walk);         /* the next one, or 0 */
-extern int func_ov005_021ab318(Tree *tree, int id);         /* the parent */
-extern void func_ov005_021ab354(Tree *tree, int id, int state);     /* takes ITEM_... away */
-extern u16 func_ov005_021ab384(Tree *tree, int id, u32 state);      /* has it one of these? */
-extern int func_ov005_021ac9dc(TreeList *list, int id);     /* the row of an item, from the top */
-
 /* Main */
 extern void *Task_PostLocked(int size, int align, int flags);       /* allocates */
-extern CardPage *func_0202c93c(void);
-extern void func_0202c9c0(int shown);           /* shows or hides the card page */
-extern int func_0202cdf8(void);                 /* is there more text? */
-extern void func_0202ce24(void);                /* turns the page */
-extern int func_0202d9a0(void);                 /* updates */
-extern int func_0202d9f8(void);                 /* draws */
+extern CardPage *CardText_GetState(void);
+extern void CardText_SetVisible(int shown);           /* shows or hides the card page */
+extern int CardText_HasMore(void);                 /* is there more text? */
+extern void CardText_TurnPage(void);                /* turns the page */
+extern int CardText_Update(void);                 /* updates */
+extern int CardText_Draw(void);                 /* draws */
 
 #endif /* GAME_OV010_CORE_H_ */

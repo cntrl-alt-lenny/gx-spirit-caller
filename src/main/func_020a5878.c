@@ -1,5 +1,5 @@
 /* func_020a5878: returns 1 iff `*data_021a9920` is non-zero.
- * Same shape as func_02045280 on a different data global.
+ * Same shape as Dwc_HasError on a different data global.
  *
  *     ldr r0, .L_020a5890
  *     ldr r0, [r0, #0x0]

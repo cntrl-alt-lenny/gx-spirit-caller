@@ -1,6 +1,6 @@
 /* func_ov002_021afbc4: read the count at offset 0xc of `data_ov002_022cdc78`.
  *
- * Sibling of func_020085d4 (offset 0). Brief 017 cluster propagation +
+ * Sibling of Sleep_IsDisabled (offset 0). Brief 017 cluster propagation +
  * literal-substitution exception (offset = 0xc).
  *
  *     ldr r0, .L_xxxx

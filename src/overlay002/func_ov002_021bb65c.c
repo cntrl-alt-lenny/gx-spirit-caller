@@ -1,16 +1,16 @@
-extern int func_0202e234(int x);
-extern int func_ov002_021b9ecc(int player, int idx);
+extern int Card_IsMonster(int x);
+extern int Ov002_GetSlotCardId(int player, int idx);
 extern unsigned char data_ov002_022cf16c[];
 extern unsigned char data_ov002_022d016c[];
 int func_ov002_021bb65c(int player, int want)
 {
     int i;
     int min = 0;
-    if (func_0202e234(want)) {
+    if (Card_IsMonster(want)) {
         unsigned char *row = data_ov002_022cf16c + (player & 1) * 0x868;
         int bit = player << 4;
         for (i = 0; i < 5; i++, row += 0x14, bit++) {
-            int check = func_ov002_021b9ecc(player, i);
+            int check = Ov002_GetSlotCardId(player, i);
             if (check == want) {
                 unsigned int v = *(unsigned int *)(row + 0x40);
                 unsigned short h = *(unsigned short *)(row + 0x38);
@@ -25,7 +25,7 @@ int func_ov002_021bb65c(int player, int want)
     } else {
         unsigned char *row = data_ov002_022cf16c + (player & 1) * 0x868 + 0x64;
         for (i = 5; i <= 10; i++, row += 0x14) {
-            int check = func_ov002_021b9ecc(player, i);
+            int check = Ov002_GetSlotCardId(player, i);
             if (check == want) {
                 unsigned int v = *(unsigned int *)(row + 0x40);
                 unsigned short h = *(unsigned short *)(row + 0x38);

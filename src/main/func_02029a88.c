@@ -27,7 +27,7 @@ typedef struct {
     unsigned short b3 : 1;
 } Obj;
 
-extern void func_0201eaa0(int mode, void *p, int *xs, int z, int a, int b, int c, int d, int e, int f, int g, int h);
+extern void *SpriteList_AddAnimation(int mode, void *p, int *xs, int z, int a, int b, int c, int d, int e, int f, int g, int h);
 
 int func_02029a88(Obj *o) {
     int xs[2];
@@ -47,7 +47,7 @@ int func_02029a88(Obj *o) {
         if (p == 0) {
             continue;
         }
-        func_0201eaa0(o->h18c == 0 ? 1 : 2, p, xs, 0, 0, 0, o->h190, o->h18e, o->w7c, o->w80, o->b3 ? 1 : 0, 0);
+        SpriteList_AddAnimation(o->h18c == 0 ? 1 : 2, p, xs, 0, 0, 0, o->h190, o->h18e, o->w7c, o->w80, o->b3 ? 1 : 0, 0);
     }
     return 1;
 }

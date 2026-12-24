@@ -2,7 +2,7 @@
  * table, 31 x 4-byte entries. Consumer: src/overlay002/
  * func_ov002_022bdf30 -- the same
  * generic binary-search helper as data_020c9694's giant table,
- * func_020059b0(key, table, count, stride=4), count =
+ * Array_FindSorted(key, table, count, stride=4), count =
  * data_020c7ac0[0] (already carved, src/main/data/data_020c7ac0.c,
  * = 0x1d = 29). relocs.txt: zero relocations in this range (pure value
  * data, no pointers). 29 real entries (idx runs 0..28 in lockstep with

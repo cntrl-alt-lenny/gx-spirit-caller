@@ -1,4 +1,4 @@
-/* func_ov011_021cf1f4: set the field at bits 23:21 of +0x2b0 to 1
+/* Ov011_StartScript: set the field at bits 23:21 of +0x2b0 to 1
  * (clear bits 28:21, then set bit 21).
  *
  *     ldr   r1, =data_ov011_021d3f20
@@ -12,7 +12,7 @@
 
 extern char data_ov011_021d3f20[];
 
-void func_ov011_021cf1f4(void) {
+void Ov011_StartScript(void) {
     *(int *)(data_ov011_021d3f20 + 0x2b0) =
         (*(int *)(data_ov011_021d3f20 + 0x2b0) & 0xe01fffff) | 0x200000;
 }

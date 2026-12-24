@@ -6,7 +6,7 @@ typedef struct { char pad[0x108]; int x108; } Conn;
 typedef struct { int x0,x4,x8,xc; } Status;
 typedef void (*StatusCb)(Conn **pp, Status *st, void *user);
 typedef struct { int mode; void **conn; char pad[0x14]; u8 index, changed, phase; } State;
-extern State *data_0219dba0;
+extern State *gDwcFriends;
 extern int func_02048094(void);
 extern void func_020485a8(void **obj, Request *req, int index);
 extern int func_0204880c(int value);
@@ -30,10 +30,10 @@ void func_02048bf4(Entry *entries, int count) {
     struct { int key; char pad[0x20c]; } item;
     int j;
     int key;
-    if (data_0219dba0->phase == 0) {
-        func_0204880c(func_02055888(data_0219dba0->conn, &n));
+    if (gDwcFriends->phase == 0) {
+        func_0204880c(func_02055888(gDwcFriends->conn, &n));
         for (i=0; i<n; i++) {
-            func_0204880c(func_02055744(data_0219dba0->conn,i,&item));
+            func_0204880c(func_02055744(gDwcFriends->conn,i,&item));
             for (j=0; j<count; j++) {
                 if (item.key == func_02049118(j)) {
                     int offset = j * 12;
@@ -41,38 +41,38 @@ void func_02048bf4(Entry *entries, int count) {
                         void *slot = (char *)entries + offset;
                         DWC_SetGsProfileId(slot,item.key);
                         DWCi_SetBuddyFriendData((int)slot);
-                        data_0219dba0->changed=1;
+                        gDwcFriends->changed=1;
                     }
                     break;
                 }
             }
             if (j==count) {
-                func_0204880c(func_020555e0(data_0219dba0->conn,item.key));
+                func_0204880c(func_020555e0(gDwcFriends->conn,item.key));
                 n--;
                 i--;
             }
         }
-        data_0219dba0->phase=1;
+        gDwcFriends->phase=1;
     }
-    while (data_0219dba0->index < count) {
-        key=func_02049118(data_0219dba0->index);
+    while (gDwcFriends->index < count) {
+        key=func_02049118(gDwcFriends->index);
         if (key != 0) {
-            if (!func_02048a94(entries,data_0219dba0->index,key)) {
-                func_0204880c(func_020556c4(data_0219dba0->conn,key,&i));
+            if (!func_02048a94(entries,gDwcFriends->index,key)) {
+                func_0204880c(func_020556c4(gDwcFriends->conn,key,&i));
                 if (i == -1) func_02048950(key);
             }
         } else {
-            if (DWC_GetGsProfileId(func_02048094(),&entries[data_0219dba0->index]) == -1) {
-                DWC_LoginIdToUserName(func_02048094(),&entries[data_0219dba0->index],&small);
+            if (DWC_GetGsProfileId(func_02048094(),&entries[gDwcFriends->index]) == -1) {
+                DWC_LoginIdToUserName(func_02048094(),&entries[gDwcFriends->index],&small);
                 {
-                    State *state = data_0219dba0;
+                    State *state = gDwcFriends;
                     func_02055ce4((Conn **)state->conn,0,0,0,0,(int)&small,0,0,(StatusCb)func_020485a8,(void *)state->index);
                 }
-                data_0219dba0->phase=2;
+                gDwcFriends->phase=2;
                 return;
             }
         }
-        data_0219dba0->index++;
+        gDwcFriends->index++;
     }
 }
 

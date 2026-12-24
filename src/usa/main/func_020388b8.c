@@ -4,14 +4,14 @@ typedef struct {
     volatile unsigned int seed_hi;
 } rng_02038908_t;
 
-extern rng_02038908_t data_0219b200;
+extern rng_02038908_t gSound;
 
 unsigned int func_020388b8(void) {
-    unsigned int t = (data_0219b200.seed_hi << 31) | (data_0219b200.seed_lo >> 1);
+    unsigned int t = (gSound.seed_hi << 31) | (gSound.seed_lo >> 1);
 
-    data_0219b200.seed_hi = data_0219b200.seed_hi + (data_0219b200.seed_hi + (data_0219b200.seed_lo & 1));
-    t ^= data_0219b200.seed_lo << 12;
+    gSound.seed_hi = gSound.seed_hi + (gSound.seed_hi + (gSound.seed_lo & 1));
+    t ^= gSound.seed_lo << 12;
     t ^= t >> 20;
-    data_0219b200.seed_lo = t;
-    return data_0219b200.seed_lo;
+    gSound.seed_lo = t;
+    return gSound.seed_lo;
 }

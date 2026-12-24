@@ -5,7 +5,7 @@ typedef struct {
 } poll_0206e5a8_t;
 
 extern int SOCL_GetStatus(void *self);
-extern void func_02091680(int count);
+extern void OS_Sleep(int count);
 
 int SOC_Poll(poll_0206e5a8_t *fds, unsigned int n, long long timeout) {
     int finite = timeout != -1;
@@ -32,7 +32,7 @@ int SOC_Poll(poll_0206e5a8_t *fds, unsigned int n, long long timeout) {
         if (finite && timeout <= 0) {
             break;
         }
-        func_02091680(1);
+        OS_Sleep(1);
         timeout -= 0x20b;
     }
     return cnt;

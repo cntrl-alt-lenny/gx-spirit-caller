@@ -2,21 +2,21 @@
 
         .bss
 
-        .global data_ov006_0225daf4
-data_ov006_0225daf4:
+        .global gOv006_PackPageDestructor
+gOv006_PackPageDestructor:
         .space 0xc
-        .global data_ov006_0225db00
-data_ov006_0225db00:
+        .global gOv006_PackPagePlace
+gOv006_PackPagePlace:
         .space 0x14
-        .global data_ov006_0225db14
-data_ov006_0225db14:
+        .global gOv006_PackPage
+gOv006_PackPage:
         .space 0x230
-        .global data_ov006_0225dd44
-data_ov006_0225dd44:
+        .global gOv006_CardInfoDestructor
+gOv006_CardInfoDestructor:
         .space 0xc
-        .global data_ov006_0225dd50
-data_ov006_0225dd50:
+        .global gOv006_CardInfo
+gOv006_CardInfo:
         .space 0x38
-        .global data_ov006_0225dd88
-data_ov006_0225dd88:
+        .global gOv006_PackInfoDestructor
+gOv006_PackInfoDestructor:
         .space 0xc

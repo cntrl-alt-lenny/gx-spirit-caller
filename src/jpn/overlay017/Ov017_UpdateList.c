@@ -11,8 +11,8 @@ static inline void DrawEntry(ChoiceList *list, char *buffer, char *level, int sl
     } else {
         Ov017_DrawSpriteText((u16)(row * CHOICE_TILES + CHOICES_TILE), buffer,
             Ov017_GetChoiceName(list, index), SPIRIT_NAME_SIZE, TEXT_LEFT);
-        OS_SPrintf(level, func_0202c06c(TEXT_LEVEL),
-            data_02104e6c.spiritStates[list->choices[index] - 1].level + 1);
+        OS_SPrintf(level, GameText_Get(TEXT_LEVEL),
+            gSave.spiritStates[list->choices[index] - 1].level + 1);
         Ov017_DrawSpriteText((u16)(row * LEVEL_TILES + LEVELS_TILE), buffer, level, LEVEL_SIZE,
             TEXT_LEFT);
     }
@@ -59,18 +59,18 @@ int Ov017_UpdateList(ChoiceList *list) {
         }
         break;
     case LIST_RUN:
-        if (data_02104acc.held) {
+        if (gKeys.held) {
             if (list->onButtons) {
-                if (data_02104acc.pressed & KEY_A) {
+                if (gKeys.pressed & KEY_A) {
                     Ov017_PressListButton(list);
-                } else if (data_02104acc.pressed & KEY_B) {
+                } else if (gKeys.pressed & KEY_B) {
                     list->onButtons = 0;
                     PLAY_SOUND(SOUND_RETURN);
-                } else if (data_02104acc.pressed & (KEY_LEFT | KEY_RIGHT)) {
+                } else if (gKeys.pressed & (KEY_LEFT | KEY_RIGHT)) {
                     list->button = 1 - list->button;
                     PLAY_SOUND(SOUND_CURSOR);
                 }
-            } else if (data_02104acc.repeated & KEY_DOWN) {
+            } else if (gKeys.repeated & KEY_DOWN) {
                 if (list->cursor < SHOWN_ROWS(list) - 1) {
                     list->cursor++;
                     Ov017_TryChoice(list);
@@ -80,7 +80,7 @@ int Ov017_UpdateList(ChoiceList *list) {
                     Ov017_SetScrollBar(list);
                     Ov017_TryChoice(list);
                 }
-            } else if (data_02104acc.repeated & KEY_UP) {
+            } else if (gKeys.repeated & KEY_UP) {
                 if (list->cursor > 0) {
                     list->cursor--;
                     Ov017_TryChoice(list);
@@ -92,10 +92,10 @@ int Ov017_UpdateList(ChoiceList *list) {
                     Ov017_SetScrollBar(list);
                     Ov017_TryChoice(list);
                 }
-            } else if (data_02104acc.pressed & KEY_B) {
+            } else if (gKeys.pressed & KEY_B) {
                 list->button = LIST_BACK;
                 Ov017_PressListButton(list);
-            } else if (data_02104acc.pressed & KEY_A) {
+            } else if (gKeys.pressed & KEY_A) {
                 list->onButtons = 1;
                 list->button = LIST_OK;
                 PLAY_SOUND(SOUND_DECIDE);

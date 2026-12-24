@@ -10,14 +10,14 @@ typedef struct {
 
 extern const CharParam data_020b5b80[];
 extern void *GetSystemWork(void);
-extern int func_02019604(int id);
-extern int func_0201a170(int v);
+extern int Duelist_GetDuelCount(int id);
+extern int Spirit_GetEffect(int v);
 
 int func_02019858(int id) {
     const CharParam *p = &data_020b5b80[id];
     int a;
 
     GetSystemWork();
-    a = func_02019604(id);
-    return p->field4 + a * 2 + func_0201a170(8);
+    a = Duelist_GetDuelCount(id);
+    return p->field4 + a * 2 + Spirit_GetEffect(8);
 }

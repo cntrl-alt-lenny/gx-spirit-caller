@@ -5,8 +5,8 @@ typedef struct {
     u16 flag : 1;
 } Obj;
 
-extern int func_ov002_021c2f24(int a, int b);
-extern void func_ov002_021e13f4();
+extern int Ov002_CountInGrave(int a, int b);
+extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 
 int func_ov002_02212c64(Obj *self, int unused1) {
     int r = 1;
@@ -18,9 +18,9 @@ int func_ov002_02212c64(Obj *self, int unused1) {
         r = 2;
         break;
     case 0x19d0:
-        r = func_ov002_021c2f24(self->flag, self->id);
+        r = Ov002_CountInGrave(self->flag, self->id);
         break;
     }
-    func_ov002_021e13f4(1 - self->flag, r, 1);
+    Ov002_SendDeckTopToGrave(1 - self->flag, r, 1);
     return 0;
 }

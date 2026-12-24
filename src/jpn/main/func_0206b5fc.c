@@ -2,7 +2,7 @@
  * (field_0x488) with it and field_0x494, then run two follow-up
  * handlers. */
 
-extern void *func_0205405c(void *a0, int a1);
+extern void *DArray_GetItem(void *a0, int a1);
 extern void func_02053de4(void *a0, int a1);
 extern void func_0206b648(void *a0, int a1);
 
@@ -15,7 +15,7 @@ struct S0206b670_Obj {
 };
 
 void func_0206b5fc(struct S0206b670_Obj *r6, int r5) {
-    int r4 = *(int *)func_0205405c(r6->f_4, r5);
+    int r4 = *(int *)DArray_GetItem(r6->f_4, r5);
     int f_494 = *(int *)((unsigned char *)r6 + 0x494);
     Cb0206b670 cb = *(Cb0206b670 *)((unsigned char *)r6 + 0x488);
 

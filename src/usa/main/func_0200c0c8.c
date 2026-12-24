@@ -20,16 +20,16 @@ typedef struct {
     char pad80[0x1dc]; unsigned int key; int index;
     char pad264[0x18]; int busy; int end;
 } Object;
-extern struct { char pad[0xc]; int count; int unused; Object *objects; } data_02186a08;
+extern struct { char pad[0xc]; int count; int unused; Object *objects; } gObject3dState;
 int func_0200c0c8(void) {
     unsigned int key;
     Entry *entry;
     Node_0200fa90 *node;
     Node_0200fa90 *tail;
-    Object *object = data_02186a08.objects;
+    Object *object = gObject3dState.objects;
     int i;
     if (!object) return 0;
-    for (i = 0; i < data_02186a08.count; i++, object++) {
+    for (i = 0; i < gObject3dState.count; i++, object++) {
         if (!object->busy && !object->flags.disabled && object->flags.active && object->flags.ready && object->status.bits.pending) {
             Entry *base = object->entries;
             entry = &base[object->index];

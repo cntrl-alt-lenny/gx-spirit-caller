@@ -22,7 +22,7 @@ extern int FS_LoadOverlayInfo(void *info, int processor, int id);
 extern pair_t FS_GetOverlayFileID(const info_t *info);
 extern int FS_OpenFileFast(void *strm, pair_t p);
 extern void FS_ClearOverlayImage(info_t *info);
-extern int func_02038ad4(void *strm, void *buf, int len);
+extern int File_Read(void *strm, void *buf, int len);
 extern void FS_StartOverlay(info_t *info);
 
 int func_02038b94(int type) {
@@ -45,7 +45,7 @@ int func_02038b94(int type) {
         size = ip->field_8;
     }
     FS_ClearOverlayImage(ip);
-    n = func_02038ad4(strm, ip->field_4, size);
+    n = File_Read(strm, ip->field_4, size);
     FS_CloseFile(strm);
     if (n != size) {
         return 0;

@@ -45,18 +45,18 @@ extern ObjA16 data_ov002_022d10dc;
 extern Board data_ov002_022d1330;
 extern Slot_ov002_022bdb88 data_ov002_022d281c[];
 /* Copy32 uses r0, r1 and r2 for source, destination and byte count. */
-extern void func_02021278(void *);
-extern int func_02021584(void *p);
-extern int func_0202160c(Obj *o,int key,int idx);
-extern void func_0202165c(void *p,int index,int value);
+extern int Script_Close(void *);
+extern int Script_IsOpen(void *p);
+extern int Script_FindObject(Obj *o,int key,int idx);
+extern void ScriptObject_SetValue(void *p,int index,int value);
 extern int func_02021668(void *p,int index);
-extern int func_020221e0(unsigned int idx,unsigned int v);
-extern int func_020221f8(int idx);
+extern int Script_SetSharedValue(unsigned int idx,unsigned int v);
+extern int Script_GetSharedValue(int idx);
 extern int func_02023cf0(src_02023d44_t *,triple_02023d44_t *,triple_02023d44_t *,triple_02023d44_t *);
 extern int func_020257ec(Obj *o);
 extern void *func_0202c95c(void);
-extern int func_0202e2bc(int unused0);
-extern int func_02036540(unsigned int id,int arg);
+extern int Card_IsToon(int unused0);
+extern int Sound_FadeOut(unsigned int id,int arg);
 extern int func_02037d70(int modeArg,int arg1,int arg2);
 extern char *func_ov002_0229d950(struct F0229da60 *,int);
 extern int func_ov002_022a1674(ObjA16 *s);
@@ -69,9 +69,9 @@ extern Detail *func_ov002_022b9310(void *unused,int id,int arg2,int player,int s
 extern int func_ov002_022b93a8(int arg0,int arg1,int arg2,int arg3,int arg4);
 extern int func_ov002_022bda78(Slot_ov002_022bdb88 *,int,unsigned int,int *,int *);
 extern int func_ov002_022bc1a4(int value);
-#define GET(p,k,i) (void *)func_0202160c((p)->main,k,i)
-#define SUBGET(p,k,i) (void *)func_0202160c((p)->sub,k,i)
-#define SET(h,k,v) func_0202165c(h,k,v)
+#define GET(p,k,i) (void *)Script_FindObject((p)->main,k,i)
+#define SUBGET(p,k,i) (void *)Script_FindObject((p)->sub,k,i)
+#define SET(h,k,v) ScriptObject_SetValue(h,k,v)
 extern int func_ov002_022b94bc(State *s);
 extern int func_ov002_022b9c94(char *self);
 extern int func_ov002_022bacd4(char *self);
@@ -154,9 +154,9 @@ void func_ov002_022b584c(State *self) {
     ownHand=selected.a==data_ov002_022cd65c.player && selected.b==11?1:0;
     hand=selected.b==11?1:0;
     face=selected.b<=4 && card && card->active && card->faceUp?1:0;
-    scene=(src_02023d44_t *)func_0202160c(self->main,1,0);
+    scene=(src_02023d44_t *)Script_FindObject(self->main,1,0);
     func_02023cf0(scene,&camera,0,0);
-    ready=func_020257ec((Obj *)func_0202160c(self->sub,3,10));
+    ready=func_020257ec((Obj *)Script_FindObject(self->sub,3,10));
     switch (self->state) {
     case 1: func_ov002_022b94bc(self); break;
     case 2: func_ov002_022b9c94((char *)self); break;
@@ -195,16 +195,16 @@ void func_ov002_022b584c(State *self) {
             Packed *last=&self->last[i];
             int offset=i*40;
             if(self->tasks[i]) {
-                if(self->tasks[i]!=(Obj *)-1 && func_02021584((void *)self->tasks[i])) {
+                if(self->tasks[i]!=(Obj *)-1 && Script_IsOpen((void *)self->tasks[i])) {
                     if ((((self->state==10 || self->state==9 || self->state==7 || oldstate==12) && sameZone(&self->from,current))) || self->state==17) {
-                        func_02021278((void *)self->tasks[i]);
+                        Script_Close((void *)self->tasks[i]);
                         self->tasks[i]=(Obj *)-1;
                         current->a=(u16)i; current->b=31;
                         last->a=self->from.a; last->b=self->from.b;
                     } else {
                         if(self->state==5 && effectActive(48) && sameZone(&self->selected,current)) alpha=0;
                         else alpha=31;
-                        handle=(void *)func_0202160c(self->tasks[i],3,2);
+                        handle=(void *)Script_FindObject(self->tasks[i],3,2);
                         SET(handle,11,alpha);
                     }
                 }
@@ -258,14 +258,14 @@ void func_ov002_022b584c(State *self) {
     if(self->cd0>0) self->cd0--;
     if(self->c50>0) {
         if(--self->c50==0) {
-            func_02036540(func_ov002_022bc1a4(self->c4c),480);
+            Sound_FadeOut(func_ov002_022bc1a4(self->c4c),480);
             func_02037d70(data_ov002_022d0e4c.music,127,480);
         }
     }
     if(self->cd4>0) self->cd4--;
     if(selected.a!=self->previous.a || selected.b!=self->previous.b || selected.c!=self->previous.c) self->cd8=3;
     if(self->cd8>0) self->cd8--;
-    if(!(func_020221f8(0)&1)) {
+    if(!(Script_GetSharedValue(0)&1)) {
         int z,x2,z2,x,y,flags;
         int state;
         self->previous=selected;
@@ -289,9 +289,9 @@ void func_ov002_022b584c(State *self) {
         else if(hand) {x=pos.x;y=16;z=pos.z-64;z2=pos.z+110;x2=62;}
         else {x=pos.x;y=pos.y;z=pos.z-64;z2=pos.z+96;x2=96;}
         SET(scene,0,x);SET(scene,1,y);SET(scene,2,z);SET(scene,3,x);SET(scene,4,x2);SET(scene,5,z2);
-        flags=func_020221f8(0)|1;
+        flags=Script_GetSharedValue(0)|1;
         if(self->cf4) flags|=2; else flags&=~2;
-        func_020221e0(0,flags);
+        Script_SetSharedValue(0,flags);
     }
     if(self->c44 && (id==4998 || id==4999 || id==5000 || (u32)(id-6563)<=2)) self->c40++;
     else self->c40=0;
@@ -489,10 +489,10 @@ void func_ov002_022b584c(State *self) {
         }
         SET(handle,0,flags);SET(handle,1,prev);SET(handle,11,alpha);
     }
-    flags=func_020221f8(23);
+    flags=Script_GetSharedValue(23);
     if(selected.a!=self->cursor.a || selected.b!=self->cursor.b || selected.c!=self->cursor.c) flags=selected.b==11?8:0;
     else if(flags>0)flags--;
-    func_020221e0(23,flags);self->cursor=selected;
+    Script_SetSharedValue(23,flags);self->cursor=selected;
     for(int owner=0;owner<2;owner++) {
         for(int i=0;i<=4;i++) {
             Card *c=func_ov002_022a61e8((char *)board,owner,i,0);
@@ -506,7 +506,7 @@ void func_ov002_022b584c(State *self) {
             if(c->active && c->faceUp) {
                 flags|=1;
                 if(self->state==2) statResult=-1;
-                else if(func_020221f8(1)&2) statResult=-1;
+                else if(Script_GetSharedValue(1)&2) statResult=-1;
                 else statResult=func_ov002_022b87b4((Context *)self,c->id,!c->rotated,owner==(data_ov002_022cd65c.player^1),item->name,owner,i);
                 if(statResult>=0) {
                     if(strcmp((unsigned char *)item,(unsigned char *)self->names+slot*32)) {
@@ -527,11 +527,11 @@ void func_ov002_022b584c(State *self) {
             j=self->state;
             if(j==2 || self->ccc>0 || (u32)(j-17)<=2) alpha=0;
             else if((owner==self->current[0].a && i==self->current[0].b) || (owner==self->current[1].a && i==self->current[1].b))alpha=0;
-            else if(func_020221f8(1)&2)alpha=0;
+            else if(Script_GetSharedValue(1)&2)alpha=0;
             else {
-                if(((func_020221f8(1)&1) || self->state==1 || self->state==9 || self->state==10 || self->cd0>0 || self->state==11) && owner==self->detail.a && i==self->detail.b)alpha=0;
+                if(((Script_GetSharedValue(1)&1) || self->state==1 || self->state==9 || self->state==10 || self->cd0>0 || self->state==11) && owner==self->detail.a && i==self->detail.b)alpha=0;
                 else if(self->cd4>0 && ((owner==self->from.a && self->from.b==i) || (owner==self->to.a && i==self->to.b)))alpha=0;
-                else if(((func_020221f8(1)&1) || self->c44) && self->c48 && owner==self->detail.a && i!=self->detail.b && self->detail.b<=4) {
+                else if(((Script_GetSharedValue(1)&1) || self->c44) && self->c48 && owner==self->detail.a && i!=self->detail.b && self->detail.b<=4) {
                     j=tmp.x-(camera.x>>4);if(j<0)j=-j;
                     if(j<=36)alpha=31;else if(j>=72)alpha=0;else alpha=((j-36)*31)/36;
                 } else {alpha=tmp.z>(camera.z>>4)-40?0:31;}
@@ -557,7 +557,7 @@ void func_ov002_022b584c(State *self) {
         detail=func_ov002_022b9310(self,j,1,selected.a,selected.b);
         v=detail->id;
         flags|=1;
-        j=func_0202e2bc(v);
+        j=Card_IsToon(v);
         if(j)flags|=8192;
         if(card->rotated)flags|=16;
         if(prev&2048) {
@@ -565,7 +565,7 @@ void func_ov002_022b584c(State *self) {
         } else if((flags^self->c3c)&16)flags|=2048;
         if(prev&256) {prev&=~256;self->c34=self->c38;}
         else if(v!=self->c34) {self->c38=v;flags|=256;}
-        else if(ready && self->c34==self->c38 && detail->kind!=func_020221f8(21)) {self->c38=v;flags|=256;}
+        else if(ready && self->c34==self->c38 && detail->kind!=Script_GetSharedValue(21)) {self->c38=v;flags|=256;}
         if(!self->cd8) {
             SET(handle,14,detail->kind);SET(handle,15,detail->sub);SET(handle,13,detail->frame);
             j=flags&16;
@@ -576,7 +576,7 @@ void func_ov002_022b584c(State *self) {
         if(!self->cd8) {
             self->c34=-1;self->c38=-1;self->c3c=0;self->detail=selected;self->detail.b=31;
         }
-        func_020221e0(1,func_020221f8(1)&~1);
+        Script_SetSharedValue(1,Script_GetSharedValue(1)&~1);
     }
     if(self->d28) {self->d28=0;flags|=16384;}
     if(self->d34) {self->d34=0;flags|=32768;}
@@ -596,14 +596,14 @@ void func_ov002_022b584c(State *self) {
     SET(handle,0,flags);
     if(self->d1c)self->d1c=0;
     }
-    func_020221e0(2,self->state);func_020221e0(3,self->c60);
+    Script_SetSharedValue(2,self->state);Script_SetSharedValue(3,self->c60);
 
     Player *counts=board->players;
     for(int i=0;i<2;counts++,i++) {
-        j=counts->piles[1].count;if(j>40)j=40;func_020221e0(i==data_ov002_022cd65c.player?10:11,j);
-        j=counts->piles[0].count;if(j>40)j=40;func_020221e0(i==data_ov002_022cd65c.player?12:13,j);
-        j=counts->piles[2].count;if(j>40)j=40;func_020221e0(i==data_ov002_022cd65c.player?14:15,j);
-        j=counts->piles[3].count;if(j>40)j=40;func_020221e0(i==data_ov002_022cd65c.player?16:17,j);
+        j=counts->piles[1].count;if(j>40)j=40;Script_SetSharedValue(i==data_ov002_022cd65c.player?10:11,j);
+        j=counts->piles[0].count;if(j>40)j=40;Script_SetSharedValue(i==data_ov002_022cd65c.player?12:13,j);
+        j=counts->piles[2].count;if(j>40)j=40;Script_SetSharedValue(i==data_ov002_022cd65c.player?14:15,j);
+        j=counts->piles[3].count;if(j>40)j=40;Script_SetSharedValue(i==data_ov002_022cd65c.player?16:17,j);
     }
     self->tick++;
 }

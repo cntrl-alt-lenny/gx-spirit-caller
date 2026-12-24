@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov000_021b67ec = 0x6a;
+int gOv000_SuffixJ = 0x6a;

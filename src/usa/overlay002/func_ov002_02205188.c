@@ -8,14 +8,14 @@ struct Func02205278Self {
     struct Func02205278F2 f2;
 };
 
-extern int func_ov002_021ca1d8(int a);
-extern int func_ov002_021bc538(unsigned int bit);
-extern int func_ov002_02253600(unsigned int bit, unsigned int a, int b);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int bit);
+extern int Ov002_CountListableCards(unsigned int bit, unsigned int a, int b);
 
 int func_ov002_02205188(struct Func02205278Self *self) {
-    if (func_ov002_021ca1d8(self->f2.bit0) == 0)
+    if (Ov002_CanSpecialSummon(self->f2.bit0) == 0)
         return 0;
-    if (func_ov002_021bc538(self->f2.bit0) < 2)
+    if (Ov002_CountFreeMonsterZones(self->f2.bit0) < 2)
         return 0;
-    return func_ov002_02253600(self->f2.bit0, self->f0, 0) >= 2;
+    return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) >= 2;
 }

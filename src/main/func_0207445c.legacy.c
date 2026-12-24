@@ -1,12 +1,12 @@
 #include <nitro/os_sync.h>
 
 extern int data_0219eef0;
-extern void func_02091768(void);
+extern void OS_Sleep(unsigned int);
 
 void func_0207445c(void) {
     if (data_0219eef0 == 0) {
         OS_YieldThread();
     } else {
-        func_02091768();
+        OS_Sleep(data_0219eef0);
     }
 }

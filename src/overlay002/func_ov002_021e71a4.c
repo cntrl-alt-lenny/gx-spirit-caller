@@ -10,7 +10,7 @@ struct State {
 };
 extern struct State data_ov002_022ce288;
 extern struct Entry data_ov002_022ce588[];
-extern int func_ov002_0229cd70(int a, int b, int c);
+extern void func_ov002_0229cd70(int a, int b, int c);
 #define CE288 (&data_ov002_022ce288)
 int func_ov002_021e71a4(void) {
     int i, j;

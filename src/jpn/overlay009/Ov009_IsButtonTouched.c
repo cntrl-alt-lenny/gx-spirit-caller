@@ -4,8 +4,8 @@
 int Ov009_IsButtonTouched(Keypad *keypad, Button *button) {
     int x, y;
 
-    func_020060f4(&x, &y);
-    if (func_02006190() != 0 && button->x <= x && button->x + button->width > x && button->y <= y
+    Touch_GetPoint(&x, &y);
+    if (Touch_IsHeldRaw() != 0 && button->x <= x && button->x + button->width > x && button->y <= y
         && button->y + button->height > y) {
         return 1;
     }

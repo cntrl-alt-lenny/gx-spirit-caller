@@ -12,8 +12,8 @@ struct node {
     u16 f18;
 };
 
-extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
-extern unsigned int func_0202b878(int id);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
+extern unsigned int Card_GetType(int id);
 extern int func_ov002_021fd668(int player, int index, int id);
 int func_ov002_021ffc40(struct node *self, struct node *other) {
     int pair;
@@ -25,34 +25,34 @@ int func_ov002_021ffc40(struct node *self, struct node *other) {
     switch (other->code) {
     case 0xffa: case 0x1086: case 0x12e6: case 0x132d:
     case 0x134c: case 0x134d: case 0x1364: case 0x16b8: {
-        pair = func_ov002_0223de94(other, 0);
+        pair = Ov002_GetTargetSlot(other, 0);
         player = (u8)pair;
         index = (u8)((u16)pair >> 8);
         id = data_ov002_022cf16c.players[player & 1].slots[index].card.id;
         if (id == 0) return 0;
         if (player == self->bit0 && index == self->index) return 0;
-        return func_0202b878(id) == 0x17;
+        return Card_GetType(id) == 0x17;
     }
     case 0x149b: {
-        pair = func_ov002_0223de94(other, 0);
+        pair = Ov002_GetTargetSlot(other, 0);
         player = (u8)pair;
         index = (u8)((u16)pair >> 8);
         id = data_ov002_022cf16c.players[player & 1].slots[index].card.id;
         if (id == 0) return 0;
         if (player == self->bit0 && index == self->index) return 0;
-        if (func_0202b878(id) == 0x17) return 1;
+        if (Card_GetType(id) == 0x17) return 1;
         func_ov002_021fd668(player, index, id);
         return 0;
     }
     case 0x11f0: {
 
         for (i = 0; i < 2; i++) {
-            pair = func_ov002_0223de94(other, i);
+            pair = Ov002_GetTargetSlot(other, i);
             player = (u8)pair;
             index = (u8)((u16)pair >> 8);
             id = data_ov002_022cf16c.players[player & 1].slots[index].card.id;
             if (id != 0 && !(player == self->bit0 && index == self->index)) {
-                if (func_0202b878(id) == 0x17) return 1;
+                if (Card_GetType(id) == 0x17) return 1;
             }
         }
         return 0;
@@ -62,7 +62,7 @@ int func_ov002_021ffc40(struct node *self, struct node *other) {
         for (i = 5; i < 10; i++) {
             id = data_ov002_022cf16c.players[self->bit0 & 1].slots[i].card.id;
             if (id != 0 && i != self->index) {
-                if (func_0202b878(id) == 0x17) return 1;
+                if (Card_GetType(id) == 0x17) return 1;
             }
         }
         return 0;

@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { u8 tag; u8 count; u16 values[10]; } Input;
-extern u8 *data_021a981c, *data_021a9818;
+extern u8 *gMbWork, *data_021a9818;
 extern u16 data_021a9810, data_02102618, data_0210260c, data_02102610, data_02102614;
 extern u16 *data_0210261c;
 extern int data_02102620;
@@ -18,7 +18,7 @@ int func_020a3e54(void *work, Input *input, u32 arg2, u32 arg3, u32 arg4) {
     u8 *p, *q;
     int saved, i;
     u16 *out;
-    if (data_021a981c != 0 && *(u16 *)(data_021a981c + 0x1316) != 0)
+    if (gMbWork != 0 && *(u16 *)(gMbWork + 0x1316) != 0)
         return 2;
     p = (u8 *)(((u32)work + 0x1f) & ~0x1f);
     q = (u8 *)(((u32)p + 0x1e1f) & ~0x1f);
@@ -31,7 +31,7 @@ int func_020a3e54(void *work, Input *input, u32 arg2, u32 arg3, u32 arg4) {
     data_02102614 = 0x28;
     data_02102620 = 1;
     data_021a9818 = p;
-    data_021a981c = q;
+    gMbWork = q;
     Fill32(0, (int)p, 0x1e00);
     MIi_CpuClear16(0, (int)q, 0x1340);
     out = (u16 *)(p + 0x530);

@@ -1,15 +1,14 @@
 /* func_02067438: periodic tick/update handler gated on a "now" value
- * from func_02055330(a). Returns immediately if a->field_0 == -1.
+ * from Gs_GetMilliseconds(a). Returns immediately if a->field_0 == -1.
  * Otherwise decides between 3 mutually-exclusive func_02066010(a,mode)
  * calls (mode 3, 1, or 0) based on elapsed-time deltas against
  * a->field_ac (all unsigned/wraparound-safe subtraction, magic
  * thresholds 10000/60000), with a special case: when the mode-3 path
  * has already recurred 4+ times (a->field_b8>=4), it instead resets
  * the counter and invokes a per-instance callback (a->field_9c) with
- * (5, &data_02101798, a->field_10c) and returns that result directly.
+ * (5, &data_02101798, a->field_10c) and returns.
  * After the mode dispatch, a final elapsed-time check against
- * a->field_b0 either returns the literal 20000 or calls
- * func_02066224(a) and returns its result.
+ * a->field_b0 either returns or calls func_02066224(a).
  *
  * sp3 routing: clean 3-reg push {r4,r5,lr} + explicit sub sp,#4 in
  * the .s (no r3-spill), fused pop{regs,pc} epilogue -- the 1.2/sp3
@@ -37,16 +36,16 @@ typedef struct {
     int field_10c;
 } Obj_02067438_t;
 
-extern int func_02055330(void);
-extern int func_02066010(Obj_02067438_t *a, int mode);
-extern int func_02066224(Obj_02067438_t *a);
+extern int Gs_GetMilliseconds(void);
+extern void func_02066010(Obj_02067438_t *a, int mode);
+extern void func_02066224(Obj_02067438_t *a);
 extern int data_02101798;
 
-int func_02067438(Obj_02067438_t *a) {
-    int now = func_02055330();
+void func_02067438(Obj_02067438_t *a) {
+    int now = Gs_GetMilliseconds();
 
     if (a->field_0 == -1) {
-        return now;
+        return;
     }
 
     if (a->field_b8 <= 0) {
@@ -60,7 +59,8 @@ int func_02067438(Obj_02067438_t *a) {
     }
 
     a->field_b8 = 0;
-    return a->field_9c(5, &data_02101798, a->field_10c);
+    a->field_9c(5, &data_02101798, a->field_10c);
+    return;
 
 L_158:
     func_02066010(a, 3);
@@ -93,8 +93,8 @@ L_1c8:
 
 L_1d4:
     if ((unsigned int) (now - a->field_b0) <= 20000) {
-        return 20000;
+        return;
     }
 
-    return func_02066224(a);
+    func_02066224(a);
 }

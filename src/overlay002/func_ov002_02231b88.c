@@ -7,10 +7,10 @@ extern State data_ov002_022ce288;
 extern char data_ov002_022cf1a4[];
 
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
-extern int func_ov002_021c1a2c(int a, int b, int c);
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void func_ov002_021d7100(int a, int b, int c);
-extern int func_ov002_02257ab8(int a, int b);
+extern int Ov002_CanChangeControl(int a, int b, int c);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueSwapSlots(int a, int b, int c);
+extern int Ov002_CountFittingSlotsOf(int a, int b);
 extern void func_ov002_0226b034(int arg0, int arg1, int arg2);
 int func_ov002_02231b88(Card021c1e44 *self) {
     int side, off, row;
@@ -23,7 +23,7 @@ int func_ov002_02231b88(Card021c1e44 *self) {
         slot = &data_ov002_022cf16c.players[side & 1].slots[self->field];
         if (self->value != slot->card.index * 2 + slot->card.player) return 0;
         if (*(u16 *)(data_ov002_022cf1a4 + off + row) == 0) return 0;
-        if (func_ov002_02257ab8((int)self, 1-side) == 0) return 0;
+        if (Ov002_CountFittingSlotsOf((int)self, 1-side) == 0) return 0;
         func_ov002_0226b034(1-self->flag0, self->f0, self->flag0);
         return 0x7d;
     }
@@ -32,12 +32,12 @@ int func_ov002_02231b88(Card021c1e44 *self) {
         return 0x7c;
     case 0x7c:
         if (func_ov002_021c1e44(self, self->flag0, self->field) != 0) return 0;
-        if (func_ov002_021c1a2c(self->flag0, self->field, self->f0) == 0) return 0;
+        if (Ov002_CanChangeControl(self->flag0, self->field, self->f0) == 0) return 0;
         if (func_ov002_021c1e44(self, 1-self->flag0, data_ov002_022ce288.counter) != 0) return 0;
-        if (func_ov002_021c1a2c(1-self->flag0, data_ov002_022ce288.counter, self->f0) == 0) return 0;
-        func_ov002_021d59cc(self->flag0, self->field, self->f0, 5, (u16)(1-self->flag0));
-        func_ov002_021d59cc(1-self->flag0, data_ov002_022ce288.counter, self->f0, 5, self->flag0);
-        func_ov002_021d7100(self->flag0,
+        if (Ov002_CanChangeControl(1-self->flag0, data_ov002_022ce288.counter, self->f0) == 0) return 0;
+        Ov002_QueueAddSlotEffect(self->flag0, self->field, self->f0, 5, (u16)(1-self->flag0));
+        Ov002_QueueAddSlotEffect(1-self->flag0, data_ov002_022ce288.counter, self->f0, 5, self->flag0);
+        Ov002_QueueSwapSlots(self->flag0,
             (u16)((unsigned char)self->flag0 | ((unsigned char)self->field << 8)),
             (u16)((unsigned char)(1-self->flag0) | ((unsigned char)data_ov002_022ce288.counter << 8)));
         return 0;

@@ -4,10 +4,10 @@ extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cf0cc[];
 extern char data_ov002_022ce1a8[];
-extern int func_ov002_021b9dec(int, int);
-extern int func_ov002_021bad9c(int, int, int);
-extern int func_ov002_021baf88(int);
-extern int func_ov002_021c8860(int player, int slot);
+extern int Ov002_GetSlotCardId(int, int);
+extern int Ov002_CountActiveCardsOf(int, int, int);
+extern int Ov002_CountActiveCards(int);
+extern int Ov002_GetSlotType(int player, int slot);
 int func_ov002_021c1e10(Card *card, int side, int slot) {
     int off = (side & 1) * 0x868;
     int pos = slot * 0x14;
@@ -17,15 +17,15 @@ int func_ov002_021c1e10(Card *card, int side, int slot) {
     if (*(int *)(data_ov002_022ce1a8 + 0x5c0) != 0) return 1;
     if (slot <= 4) {
         if (!((*(unsigned int *)(data_ov002_022cf0cc + off + pos) >> 6) & 1)) {
-            id = func_ov002_021b9dec(side, slot);
+            id = Ov002_GetSlotCardId(side, slot);
             switch (id) { case 0x1386: case 0x1387: case 0x1388: return 0; }
         }
-        if (func_ov002_021c8860(side, slot) == 1) {
-            if (func_ov002_021baf88(0x128b) != 0) return 0;
-            if (func_ov002_021bad9c(1 - card->side, 0x1879, -1) != 0) return 0;
+        if (Ov002_GetSlotType(side, slot) == 1) {
+            if (Ov002_CountActiveCards(0x128b) != 0) return 0;
+            if (Ov002_CountActiveCardsOf(1 - card->side, 0x1879, -1) != 0) return 0;
         }
-        if (func_ov002_021bad9c(1 - card->side, 0x17dc, -1) != 0) {
-            id = func_ov002_021b9dec(side, slot);
+        if (Ov002_CountActiveCardsOf(1 - card->side, 0x17dc, -1) != 0) {
+            id = Ov002_GetSlotCardId(side, slot);
             switch (id) { case 0x17d2: case 0x17d3: case 0x17d4: return 0; }
         }
     }

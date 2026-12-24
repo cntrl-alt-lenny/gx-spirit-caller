@@ -8,12 +8,12 @@ struct Input {
 struct Node;
 struct Row { unsigned id:13; unsigned low:1; unsigned pad:8; unsigned high:8; unsigned rest:2; u16 pad4, pad6, status; char tail[10]; };
 
-extern unsigned int func_0202b878(int id);
-extern void func_ov002_021d6714(int,int,int);
-extern int func_ov002_021de4b0(int,int,int);
-extern void func_ov002_021df708(int,int);
-extern void func_ov002_021e2b1c(int);
-extern int func_ov002_0223df38(struct Node *,int,int *);
+extern unsigned int Card_GetType(int id);
+extern void Ov002_QueueFlipCardDisplay(int,int,int);
+extern int Ov002_DestroySlot(int,int,int);
+extern void Ov002_QueueSendCardId(int,int);
+extern void Ov002_QueueWait(int);
+extern int Ov002_IsTargetStillThere(struct Node *,int,int *);
 int func_ov002_02213b28(struct Input *self, struct Input *other) {
  int out;
  int player, row, id, i;
@@ -27,20 +27,20 @@ int func_ov002_02213b28(struct Input *self, struct Input *other) {
  if(self->number != initial->slots[ownrow].card.index*2 + initial->slots[ownrow].card.player) return 0;
  switch(other->card) {
  case 0xffa: case 0x1086: case 0x12e6: case 0x132d: case 0x134c: case 0x134d: case 0x1364: case 0x149b: case 0x16b8:
-  func_ov002_0223df38((struct Node *)other,0,&out);
+  Ov002_IsTargetStillThere((struct Node *)other,0,&out);
   player=out & 0xff;
   row=((int)(u16)out >> 8)&0xff;
   id=(u16)data_ov002_022cf16c.players[player & 1].slots[(short)row].card.id;
   if(id==0) return 0;
   if(player==self->player && row==self->row) return 0;
-  if(func_0202b878(id)==0x17) {
+  if(Card_GetType(id)==0x17) {
    if(data_ov002_022cf16c.players[player & 1].slots[(short)row].active==0) {
-    func_ov002_021d6714(player,row,1);
-    func_ov002_021df708(self->player,id);
-    func_ov002_021e2b1c(30);
-    func_ov002_021d6714(player,row,0);
+    Ov002_QueueFlipCardDisplay(player,row,1);
+    Ov002_QueueSendCardId(self->player,id);
+    Ov002_QueueWait(30);
+    Ov002_QueueFlipCardDisplay(player,row,0);
    }
-   func_ov002_021de4b0((int)self,self->player,self->row);
+   Ov002_DestroySlot((int)self,self->player,self->row);
   }
   *(u16 *)((char *)other+4) |= 0x10;
   return 0;
@@ -50,17 +50,17 @@ int func_ov002_02213b28(struct Input *self, struct Input *other) {
    int player2;
    u8 row2;
    unsigned base2;
-   func_ov002_0223df38((struct Node *)other,i,&out);
+   Ov002_IsTargetStillThere((struct Node *)other,i,&out);
    player2=out & 0xff;
    row2=(int)(u16)out >> 8;
    rowOffset2=(short)row2*20;
    base2=(u32)&data_ov002_022cf16c.players[player2 & 1];
    id2=(u16)((struct Row *)((char *)base2+rowOffset2+0x30))->id;
-   if(id2 && func_0202b878(id2)==0x17 && *(u16 *)(base2+rowOffset2+0x38)==0) {
-    func_ov002_021d6714(player2,row2,1);
-    func_ov002_021df708(self->player,id2);
-    func_ov002_021e2b1c(30);
-    func_ov002_021d6714(player2,row2,0);
+   if(id2 && Card_GetType(id2)==0x17 && *(u16 *)(base2+rowOffset2+0x38)==0) {
+    Ov002_QueueFlipCardDisplay(player2,row2,1);
+    Ov002_QueueSendCardId(self->player,id2);
+    Ov002_QueueWait(30);
+    Ov002_QueueFlipCardDisplay(player2,row2,0);
    }
   }
   *(u16 *)((char *)other+4) |= 0x10;
@@ -69,11 +69,11 @@ int func_ov002_02213b28(struct Input *self, struct Input *other) {
   Ov002Player *players = data_ov002_022cf16c.players;
   for(i=5;i<=10;i++) {
    id=(u16)players[self->player & 1].slots[i].card.id;
-   if(id && func_0202b878(id)==0x17 && players[self->player & 1].slots[i].active==0) {
-    func_ov002_021d6714(self->player,i,1);
-    func_ov002_021df708(self->player,id);
-    func_ov002_021e2b1c(30);
-    func_ov002_021d6714(self->player,i,0);
+   if(id && Card_GetType(id)==0x17 && players[self->player & 1].slots[i].active==0) {
+    Ov002_QueueFlipCardDisplay(self->player,i,1);
+    Ov002_QueueSendCardId(self->player,id);
+    Ov002_QueueWait(30);
+    Ov002_QueueFlipCardDisplay(self->player,i,0);
    }
   }
   *(u16 *)((char *)other+4) |= 0x10;

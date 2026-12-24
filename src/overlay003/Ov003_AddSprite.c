@@ -7,12 +7,12 @@ void Ov003_AddSprite(Janken *janken, int engine, CellAnimation *sprite, int fram
     position[0] = FX(x);
     position[1] = FX(y);
     if (frame != -1) {
-        func_0201e800(sprite, frame);
+        CellAnimation_SetFrame(sprite, frame);
     }
-    func_0201e964(engine, sprite->cell, position, 0, 0, 0, order, priority, pictureOffset,
+    SpriteList_AddCell(engine, sprite->cell, position, 0, 0, 0, order, priority, pictureOffset,
         paletteOffset, 0, 0);
     if (frame == -1) {
-        func_0201e7ec(sprite, 1);
+        CellAnimation_SetActive(sprite, 1);
         NNS_G2dTickCellAnimation(sprite, ONE_FRAME);
     }
 }

@@ -6,22 +6,22 @@ extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021ca2b8(int a);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
 /* These functions ignore their nominal argument; original passes none. */
-extern void func_ov002_021e2b3c();
-extern void func_ov002_021e2c5c();
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 extern int func_ov002_02229dcc(int player, int kind, int index);
 extern void func_ov002_022592ec(int arg0);
-extern int func_ov002_022593f4(void);
+extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_0227adb8(int side, void *p, int c, int d);
-extern void func_ov002_02290500(int player, int card, int (*callback)(int,int,int));
+extern void Ov002_AiPickTarget(int player, int card, int (*callback)(int,int,int));
 int func_ov002_02229ee8(struct Context *self) {
     u32 i;
     switch (data_ov002_022ce288.state) {
     case 0x80:
-        if (func_ov002_021ca2b8(self->bit0) == 0) return 0;
-        if (func_ov002_021bc618(self->bit0) != 0) {
+        if (Ov002_CanSpecialSummon(self->bit0) == 0) return 0;
+        if (Ov002_CountFreeMonsterZones(self->bit0) != 0) {
             i = 0;
             if (i < data_ov002_022cf16c.players[self->bit0 & 1].handCount) do {
                 if (func_ov002_02229dcc(self->bit0, 0xb, i) != 0) {
@@ -35,12 +35,12 @@ int func_ov002_02229ee8(struct Context *self) {
         func_ov002_021ae400(self->bit0, 0x122);
         return 0;
     case 0x7f:
-        if (func_ov002_021bc618(self->bit0) != 0) {
+        if (Ov002_CountFreeMonsterZones(self->bit0) != 0) {
             i = 0;
             if (i < data_ov002_022cf16c.players[self->bit0 & 1].handCount) do {
                 if (func_ov002_02229dcc(self->bit0, 0xb, i) != 0) {
                     if (data_ov002_022cd744[self->bit0] == 1)
-                        func_ov002_02290500(self->bit0, self->f0, func_ov002_02229dcc);
+                        Ov002_AiPickTarget(self->bit0, self->f0, func_ov002_02229dcc);
                     else
                         func_ov002_022592ec((int)func_ov002_02229dcc);
                     return 0x7e;
@@ -50,7 +50,7 @@ int func_ov002_02229ee8(struct Context *self) {
         }
         return 0x7c;
     case 0x7e:
-        if (func_ov002_022593f4() == 0) return 0x7c;
+        if (Ov002_IsTargetPicked() == 0) return 0x7c;
         data_ov002_022ce288.index = data_ov002_022cf16c.selectedIndex;
         return 0x7d;
     case 0x7d: {

@@ -1,7 +1,7 @@
 /* data_020c5d08 (24 bytes, 4-aligned): string constant.
  * "SYSMSG_GOTO_SCHOOL_R_1" (22 chars + NUL, zero-padded to 24 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_0201bc3c (relocs.txt from:0x0201bd18 kind:load
+ * Reader(s): Story_LoadGoToScript (relocs.txt from:0x0201bd18 kind:load
  * to:0x020c5d08).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c5d08-0x020c5d20.

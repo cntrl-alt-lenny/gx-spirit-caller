@@ -2,10 +2,10 @@
  * unevidenced sibling data_020b4a6e (174 bytes) kept in the SAME
  * translation unit.
  *
- * Consumers func_02011b4c.c / func_02011b68.c: matched (100%) tail-call
+ * Consumers Recipe_GetDeckFile.c / Recipe_GetDeckName.c: matched (100%) tail-call
  * trampolines with a genuine runtime-computed `i*2` stride (`lsl #0x1`
  * + `ldrh`). Element count (33) is code-boundary-proven, not just
- * size-inferred: a third matched sibling, func_02011b38.c, independently
+ * size-inferred: a third matched sibling, Recipe_GetNumberOfPerson.c, independently
  * declares the very next address (data_020b4a6e) as its own separate
  * unsigned short[] array, so this table cannot extend past it. Carved
  * from the raw .s byte listing (src/main/data/data_020b4a2c.s), which

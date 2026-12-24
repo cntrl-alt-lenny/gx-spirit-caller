@@ -16,8 +16,8 @@ struct F02291114_Self {
     struct F02291114_F2 f2;
 };
 
-extern int func_ov002_02257ab8(struct F02291114_Self *self, unsigned int v);
+extern int Ov002_CountFittingSlotsOf(struct F02291114_Self *self, unsigned int v);
 
-int func_ov002_02291114(struct F02291114_Self *self) {
-    return func_ov002_02257ab8(self, 1 - self->f2.bit0) > 0;
+int func_ov002_02291114(struct F02291114_Self *self, int unused1) {
+    return Ov002_CountFittingSlotsOf(self, 1 - self->f2.bit0) > 0;
 }

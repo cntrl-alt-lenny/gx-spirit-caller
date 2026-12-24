@@ -2,18 +2,18 @@
 
         .bss
 
-        .global data_ov011_021d4138
-data_ov011_021d4138:
+        .global gOv011_Script
+gOv011_Script:
         .space 0x54
-        .global data_ov011_021d418c
-data_ov011_021d418c:
+        .global gOv011_Target
+gOv011_Target:
         .space 0x3f4
-        .global data_ov011_021d4580
-data_ov011_021d4580:
+        .global gOv011_People
+gOv011_People:
         .space 0x4
-        .global data_ov011_021d4584
-data_ov011_021d4584:
+        .global gOv011_PeopleY
+gOv011_PeopleY:
         .space 0xc
-        .global data_ov011_021d4590
-data_ov011_021d4590:
+        .global gOv011_PeopleIconTiles
+gOv011_PeopleIconTiles:
         .space 0x4

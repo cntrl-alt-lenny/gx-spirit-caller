@@ -1,15 +1,14 @@
 extern char *GetSystemWork(void);
-/* These existing void forwarders preserve a result in r0, read by this caller. */
-extern int func_02013990(void);
-extern int func_020190b8(void);
-extern int func_020190c8(void);
-extern unsigned short func_02019000(void);
-extern unsigned int func_020195b8(void);
-extern void func_0201960c(unsigned int value);
-extern int func_02019630(void);
-extern void func_0201aa7c(int id);
-extern void func_0201b774(void);
-extern unsigned int func_0201b7a0(void *obj);
+extern int SysWork_GetTimeSlot(void);
+extern int SysWork_IsWeekday(void);
+extern int SysWork_IsMondayToThursday(void);
+extern unsigned short SysWork_GetDay(void);
+extern unsigned int SysWork_GetDuelResult(void);
+extern void SysWork_SetPlace(unsigned int value);
+extern int SysWork_GetPlace(void);
+extern void SysWork_OpenPlace(int id);
+extern void SysWork_MarkStoryDay(void);
+extern unsigned int StoryEvent_GetTrigger(void *obj);
 struct Bit0 { unsigned int b:1; };
 struct Bit1 { unsigned int pad:1; unsigned int b:1; };
 void func_020145fc(int *o) {
@@ -17,18 +16,18 @@ void func_020145fc(int *o) {
     if (((struct Bit0 *)(sw + 0x8d8))->b == 0) return;
     switch (*(int *)(sw + 0x920)) {
     case 1:
-        if (func_020190c8() == 0) return;
-        if (func_02013990() != 5) return;
-        if ((unsigned int)func_02019000() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
+        if (SysWork_IsMondayToThursday() == 0) return;
+        if (SysWork_GetTimeSlot() != 5) return;
+        if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
         o[2] = 0x80100;
-        func_0201b774();
+        SysWork_MarkStoryDay();
         return;
     case 2:
-        if (func_020190b8() == 0) return;
-        if (func_02013990() != 5) return;
-        if ((unsigned int)func_02019000() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
+        if (SysWork_IsWeekday() == 0) return;
+        if (SysWork_GetTimeSlot() != 5) return;
+        if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
         o[2] = 0x80200;
-        func_0201aa7c(0x7b);
+        SysWork_OpenPlace(0x7b);
         *(unsigned int *)(sw + 0x900) |= 0x1000000;
         return;
     case 3:
@@ -37,17 +36,17 @@ void func_020145fc(int *o) {
         case 1:
             *(int *)(sw + 0x924) = 4;
         case 4:
-            if (func_0201b7a0(o) != 3) return;
-            if (func_02019630() != 0x7b) return;
+            if (StoryEvent_GetTrigger(o) != 3) return;
+            if (SysWork_GetPlace() != 0x7b) return;
             o[2] = 0x80300;
             *(unsigned int *)(sw + 0x8e0) = (*(unsigned int *)(sw + 0x8e0) & ~1) | 1;
             return;
         case 3:
             if (((struct Bit0 *)(sw + 0x8e0))->b != 0) return;
-            if (func_020195b8() == 0) {
+            if (SysWork_GetDuelResult() == 0) {
                 o[2] = 0x80304;
                 if (((struct Bit1 *)(sw + 0x8e0))->b == 0) --*(int *)(sw + 0x924);
-                func_0201b774();
+                SysWork_MarkStoryDay();
                 *(unsigned int *)(sw + 0x900) &= ~0x1000000;
             } else {
                 o[2] = 0x80302;
@@ -60,7 +59,7 @@ void func_020145fc(int *o) {
                 *(int *)(sw + 0x924) = 5;
             }
             if (((struct Bit1 *)(sw + 0x8e0))->b != 0) return;
-            func_0201960c(0);
+            SysWork_SetPlace(0);
             return;
         }
         break;

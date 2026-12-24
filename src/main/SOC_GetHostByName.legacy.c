@@ -13,7 +13,7 @@ extern hostent_0206ebe8_t data_0219ed64;
 extern unsigned int *data_0219ed5c[2];
 extern unsigned int data_0219ed50;
 extern unsigned int SOCL_Resolve(void *arg0);
-extern void STD_CopyLString(void *dst, void *src, int n);
+extern int STD_CopyLString(void *dst, void *src, int n);
 
 hostent_0206ebe8_t *SOC_GetHostByName(char *name) {
     unsigned int addr = SOCL_Resolve(name);

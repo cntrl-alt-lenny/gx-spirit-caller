@@ -1,37 +1,37 @@
 typedef unsigned char u8;
 typedef signed short s16;
 
-typedef struct Key {
-    u8 pad0[2];
-    s16 id;
-    u8 len;
-    u8 data[1];
-} Key;
+typedef struct BaseTen {
+    u8 unk00[2];
+    s16 power10;
+    u8 used;
+    u8 digitBytes[1];
+} BaseTen;
 
-int __less_dec(Key *a, Key *b)
+int __less_dec(BaseTen *a, BaseTen *b)
 {
     int i;
     int n;
     int lb;
     int la;
 
-    if (a->data[0] == 0) {
-        return b->data[0] != 0;
+    if (a->digitBytes[0] == 0) {
+        return b->digitBytes[0] != 0;
     }
-    if (b->data[0] == 0) {
+    if (b->digitBytes[0] == 0) {
         return 0;
     }
-    if (a->id == b->id) {
-        la = a->len;
-        lb = b->len;
+    if (a->power10 == b->power10) {
+        la = a->used;
+        lb = b->used;
         i = 0;
         n = la;
         if (la > lb) {
             n = lb;
         }
         for (; i < n; i++) {
-            u8 y = b->data[i];
-            u8 x = a->data[i];
+            u8 y = b->digitBytes[i];
+            u8 x = a->digitBytes[i];
             if (x < y) {
                 return 1;
             }
@@ -41,13 +41,13 @@ int __less_dec(Key *a, Key *b)
         }
         if (n == la && i < lb) {
             do {
-                if (b->data[i] != 0) {
+                if (b->digitBytes[i] != 0) {
                     return 1;
                 }
                 i++;
-            } while (i < ((Key *)b)->len);
+            } while (i < ((BaseTen *)b)->used);
         }
         return 0;
     }
-    return a->id < b->id;
+    return a->power10 < b->power10;
 }

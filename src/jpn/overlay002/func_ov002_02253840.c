@@ -1,6 +1,6 @@
-extern int func_0202e1e0(int id);
-extern int func_ov002_021babc8(int a, int b, int c);
-extern void func_ov002_021d900c(int a, int b, int c);
+extern int Card_IsMonster(int id);
+extern int Ov002_IsCardActiveAt(int a, int b, int c);
+extern void Ov002_QueueSetSlotCounterByAddition(int a, int b, int c);
 
 void func_ov002_02253840(int a, int b) {
     int i;
@@ -8,7 +8,7 @@ void func_ov002_02253840(int a, int b) {
     int lo;
     int hi;
 
-    if (func_0202e1e0(a) != 0) {
+    if (Card_IsMonster(a) != 0) {
         lo = 0;
         hi = 4;
     } else {
@@ -17,8 +17,8 @@ void func_ov002_02253840(int a, int b) {
     }
     for (i = 0; i < 2; i++) {
         for (j = lo; j <= hi; j++) {
-            if (func_ov002_021babc8(i, j, a) != 0) {
-                func_ov002_021d900c(i, j, b);
+            if (Ov002_IsCardActiveAt(i, j, a) != 0) {
+                Ov002_QueueSetSlotCounterByAddition(i, j, b);
             }
         }
     }

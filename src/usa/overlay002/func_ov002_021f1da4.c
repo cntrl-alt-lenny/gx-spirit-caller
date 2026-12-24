@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
-extern int func_ov002_021c8390(int a, int b);
-extern int func_0202b8fc(int id);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Card_GetAttackOrUnknown(int id);
 
 int func_ov002_021f1da4(struct Ov002Self *self, int player, int idx)
 {
@@ -26,12 +26,12 @@ int func_ov002_021f1da4(struct Ov002Self *self, int player, int idx)
 
     switch (self->f0) {
     case 0x123b:
-        return func_ov002_021c8390(player, idx) >= 1500;
+        return Ov002_GetSlotAttack(player, idx) >= 1500;
     case 0x188c:
         if (*(unsigned short *)((char *)data_ov002_022cf0c4 + player_off + idx * 20) != 0) {
-            return func_ov002_021c8390(player, idx) <= 1500;
+            return Ov002_GetSlotAttack(player, idx) <= 1500;
         }
-        return func_0202b8fc(((struct Ov002Slot *)(row + idx * 20))->id) <= 1500;
+        return Card_GetAttackOrUnknown(((struct Ov002Slot *)(row + idx * 20))->id) <= 1500;
     default:
         return 1;
     }

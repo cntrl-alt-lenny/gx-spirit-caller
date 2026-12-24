@@ -1,24 +1,4 @@
-/* data_020c398c (512 bytes, 4-aligned): retyped from opaque bytes via
- * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
- * cm-data-inference-probe methodology — no .inc oracle
- * exists for this blob). Evidence: 2 unmatched .s consumers
- * (parse_format__wide.s, float2str__wide.s), 6 total access sites, every one
- * `base + idx*2` for a runtime-variable idx, all `ldrh` (unsigned
- * halfword loads) — a genuine stride-2, 256-record, single-u16-field
- * table, not a fixed-offset read. Content corroboration: the low 128
- * entries are an exact ASCII <ctype.h>-style bitmask table (bit 0x8 =
- * isdigit, bit 0x200 = isupper, zero exceptions against real ASCII), and
- * the upper 128 entries are a clean toupper() table (identity for
- * 0x00-0x60 and 0x7b-0x7f, 'a'-'z' -> 'A'-'Z' for 0x61-0x7a). Both
- * unmatched consumers reference this symbol only via a raw literal-pool
- * address load (`.extern` + `.word`), never through a C-level type, so
- * retyping the declaration here has zero effect on their behavior. Byte
- * content is an exact reinterpretation of the same bytes previously
- * shipped as `const unsigned char data_020c398c[512]` — this retype
- * changes only the C-level type, not any byte value (re-derived by
- * script directly from the previously-committed byte literal, not
- * hand-transcribed).
- */
+/* The first 128 entries are character class masks. The next 128 map letters to upper case. */
 
 const unsigned short data_020c398c[256] = {
     0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004,

@@ -4,9 +4,9 @@ struct SelfDE04 { u16 id; u16 side:1; u16 rest:15; };
 struct State { char pad[0x5b8]; int state; int counter; };
 extern struct State data_ov002_022ce288;
 
-extern int func_ov002_022536e8(void *self, int arg1, int arg2);
+extern int Ov002_CountListableCards(void *self, int arg1, int arg2);
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_021af9d0(int player, int phase, int card, int arg);
+extern void Ov002_OpenCardList(int player, int phase, int card, int arg);
 extern u32 *func_ov002_021b004c(int id);
 extern void func_ov002_0223de04(struct SelfDE04 *self, int arg1, int arg2, int arg3);
 int func_ov002_02240cec(struct SelfDE04 *self) {
@@ -21,7 +21,7 @@ int func_ov002_02240cec(struct SelfDE04 *self) {
     }
     switch (data_ov002_022ce288.state) {
     case 0:
-        if (func_ov002_022536e8(self->side, self->id, 0) == 0) return 1;
+        if (Ov002_CountListableCards(self->side, self->id, 0) == 0) return 1;
         data_ov002_022cf16c.dialogResult = 1;
         data_ov002_022ce288.state++;
         return 0;
@@ -32,7 +32,7 @@ int func_ov002_02240cec(struct SelfDE04 *self) {
         data_ov002_022ce288.state++;
         return 0;
     case 2:
-        func_ov002_021af9d0(self->side, (phase < 32 ? phase : 32) + 0x27, self->id, 0);
+        Ov002_OpenCardList(self->side, (phase < 32 ? phase : 32) + 0x27, self->id, 0);
         data_ov002_022ce288.state++;
         return 0;
     case 3:

@@ -10,8 +10,8 @@ typedef struct {
     entry_a4_t *ptr_4;
 } data_021a63d0_t;
 
-extern data_021a63d0_t data_021a62f0;
+extern data_021a63d0_t gOsThreadInfo;
 
 void CPS_SocDup(entry_a4_t *dst) {
-    dst->field = data_021a62f0.ptr_4->field;
+    dst->field = gOsThreadInfo.ptr_4->field;
 }

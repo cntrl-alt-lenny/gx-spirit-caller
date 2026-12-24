@@ -28,7 +28,7 @@ struct Ov002Ce288 {
 extern struct Ov002Ce288 data_ov002_022ce1a8;
 extern void func_ov002_021d8814(int a, int b, int c);
 extern int func_ov002_021de4a8(int a, int b, int c);
-extern int func_ov002_021e0f5c();
+extern int Ov002_DrawCards(int a, int b);
 
 int func_ov002_0222cdf4(struct Ov002Ent *self, struct Ov002Ent *ent) {
     int mode = data_ov002_022ce1a8.mode;
@@ -45,7 +45,7 @@ int func_ov002_0222cdf4(struct Ov002Ent *self, struct Ov002Ent *ent) {
             }
         }
     } else {
-        func_ov002_021e0f5c(self->w2.a, 1);
+        Ov002_DrawCards(self->w2.a, 1);
     }
     return 0;
 }

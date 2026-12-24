@@ -10,11 +10,11 @@ typedef struct {
 
 extern int data_ov002_022cd73c[];
 
-extern int func_0202e234(int x);
+extern int Card_IsMonster(int x);
 extern int func_0203158c(int x);
-extern int func_ov002_021bd710(int a,int b);
-extern int func_ov002_021bd948(int a,int b);
-extern int func_ov002_021bdc94(int a,int b);
+extern int Ov002_IsSlotProhibited(int a,int b);
+extern int Ov002_CanChangeBattlePosition(int a,int b);
+extern int Ov002_CanFlipSummon(int a,int b);
 extern int func_ov002_021bdde0(int a,int b);
 extern int func_ov002_021be2d8(int a,int b,int c);
 extern int func_ov002_021fc1a0(Card *self, Card *other);
@@ -24,7 +24,7 @@ int func_ov002_022589c0(u16 card,int player,int slot) {
  int result=0;
  if(slot>4) return result;
  if(player == (data_ov002_022cd73c[1]^1)) {
-  if(func_0202e234(card) && entry->active && func_0203158c(card)) {
+  if(Card_IsMonster(card) && entry->active && func_0203158c(card)) {
    Card q={0};
   q.id=card;
    q.side=(u16)player;
@@ -40,14 +40,14 @@ int func_ov002_022589c0(u16 card,int player,int slot) {
  }
  switch(data_ov002_022cf16c.phase) {
  case 2: case 4:
-  if(func_ov002_021bd710(player,slot)) {
+  if(Ov002_IsSlotProhibited(player,slot)) {
    if(player==data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80=0x10;
-  } else if(func_ov002_021bd948(player,slot)) {
+  } else if(Ov002_CanChangeBattlePosition(player,slot)) {
    if(entry->active) {
     if(entry->value) result|=0x100; else result|=0x200;
    } else {
     if(!entry->value) result|=0x200;
-    if(func_ov002_021bdc94(player,slot)) result|=0x20;
+    if(Ov002_CanFlipSummon(player,slot)) result|=0x20;
    }
   }
   break;
@@ -58,7 +58,7 @@ int func_ov002_022589c0(u16 card,int player,int slot) {
   } else data_ov002_022cf16c.unk1d80=8;
   break;
  }
- if(data_ov002_022cf16c.players[player & 1].slots[slot].active && func_0202e234(card) && func_ov002_0225753c(card)) {
+ if(data_ov002_022cf16c.players[player & 1].slots[slot].active && Card_IsMonster(card) && func_ov002_0225753c(card)) {
   Card q={0};
   q.id=card;
   q.side=(u16)player;

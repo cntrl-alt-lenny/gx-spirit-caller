@@ -11,11 +11,11 @@ typedef struct {
  unsigned int low:14,bank:3,high:15;
  unsigned int a:8,b:8; char pad[8];
 } Obj;
-extern int func_0201d428(Obj *);
-extern int func_0201e564(Obj *);
-extern void *func_02006bf0(void *,int,int);
+extern int GraphicsLoad_Init(Obj *);
+extern int GraphicsLoad_Run(Obj *);
+extern void *File_Load(void *,int,int);
 extern void Task_Invoke(void *);
-extern int func_020371b8(int,int,int,int);
+extern int Sound_PlayEffect(int,int,int,int);
 extern int func_0208ce70(void);
 extern int func_0208ce5c(void);
 extern void func_0208b008(int,int,int);
@@ -56,11 +56,11 @@ void func_ov002_022a50d0(int *p) {
    H(0x0400100c)=(H(0x0400100c)&0x43)|0x5e10;
    MIi_CpuClearFast(0,G2S_GetBG2ScrPtr(),0x800);
   }
-  func_0201d428(&o);
-  o.task=func_02006bf0(file,4,0);
+  GraphicsLoad_Init(&o);
+  o.task=File_Load(file,4,0);
   o.bg=2; o.f8=0; o.fc=0; o.enable=0; o.f10=0;
-  func_0201e564(&o);
-  if(sub) {o.bg=7; o.enable=1; o.bank=7; o.f10=0x200; func_0201e564(&o);}
+  GraphicsLoad_Run(&o);
+  if(sub) {o.bg=7; o.enable=1; o.bank=7; o.f10=0x200; GraphicsLoad_Run(&o);}
   Task_Invoke(o.task);
   func_0208b008((int)&m,0xc00,0xc00);
   half=height/2; y=-(0x60-half);
@@ -69,9 +69,9 @@ void func_ov002_022a50d0(int *p) {
   if(sub) {G2x_SetBGyAffine_((u32)data_ov002_022d0ef4,&m,0x80,half,0,y); H(0x04001050)=0;}
   p[2]++; p[3]=0;
   switch(p[0]) {
-  case 7: func_020371b8(0x8b,-1,0,1); break;
-  case 6: func_020371b8(0x8d,-1,0,1); break;
-  case 8: case 9: func_020371b8(0x8c,-1,0,1); break;
+  case 7: Sound_PlayEffect(0x8b,-1,0,1); break;
+  case 6: Sound_PlayEffect(0x8d,-1,0,1); break;
+  case 8: case 9: Sound_PlayEffect(0x8c,-1,0,1); break;
   }
   break;
  case 2:

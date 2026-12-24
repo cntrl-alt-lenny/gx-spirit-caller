@@ -14,8 +14,8 @@ struct S022abf88 { int f0,f4,f8,fc; char pad10[0x10]; int f20; char pad24[0x28];
 extern struct { char pad[0xd0]; int state, busy; } data_ov002_022d0f2c;
 extern struct { char pad[0xd44]; int value; } data_ov002_022d016c;
 extern void Task_InvokeLocked(void *p);
-extern unsigned int func_0200617c(void);
-extern unsigned int func_02006194(void);
+extern unsigned int Touch_IsReleased(void);
+extern unsigned int Touch_IsHeld(void);
 extern int func_ov002_021afaf0(void);
 extern int func_ov002_021afbc4(void);
 extern void func_ov002_021aff4c(int index,int value);
@@ -69,7 +69,7 @@ void func_ov002_022a215c(Menu *s) {
  case 32: if(!func_ov002_022477d8()) func_ov002_0229f788(s); return;
  }
  switch(busy()) { case 0: {
-  if(func_ov002_022a16fc((ObjA16 *)s) && (func_02006194() || func_0200617c())) {
+  if(func_ov002_022a16fc((ObjA16 *)s) && (Touch_IsHeld() || Touch_IsReleased())) {
    data_ov002_022d0f2c.state=2; func_ov002_022a19a8(s);
   } else if(data_ov002_022d0f2c.state==2) func_ov002_022a1e60(s);
  }

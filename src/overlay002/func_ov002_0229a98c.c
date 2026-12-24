@@ -8,7 +8,7 @@ struct S022b53c4 { int f0; };
 typedef struct { int field0,field4; } Pair;
 typedef struct { char pad[0x30]; int limit; int gap; int count; } Duel;
 typedef struct { char pad[0xd4]; int timer; } Context;
-extern Duel data_021040ac;
+extern Duel gSharedState;
 extern Context data_ov002_022d0f2c;
 extern int data_ov002_022d1014[], data_ov002_022d1ae4[];
 extern Obj data_ov002_022d1400;
@@ -16,9 +16,9 @@ extern char data_ov002_022d11bc[],data_ov002_022d1410[],data_ov002_022d1a9c[],da
 extern struct S022b53c4 data_ov002_022d1b64;
 extern Pair data_ov002_022d28fc[];
 extern State data_ov002_022d0f7c,data_ov002_022d0f98;
-extern u32 data_020c3e48,data_02103da0;
+extern u32 gDepthBufferW,gManualSort;
 extern void func_ov002_0229a49c(void);
-extern void func_020056a4(void),func_02005f2c(void);
+extern void Keys_Update(void),Touch_Update(void);
 extern void func_ov002_0229d154(int *arg0);
 extern void func_ov002_022a5984(Obj *p);
 extern void func_ov002_022a215c(void *p);
@@ -30,8 +30,8 @@ extern void func_ov002_022b394c(void *p);
 extern void func_ov002_022b53c4(struct S022b53c4 *p);
 extern void func_ov002_022b595c(void *p);
 extern void func_ov002_022bdb44(Pair *arr);
-extern int func_0202111c(void),func_02021158(void);
-extern void func_0200ddc4(void),func_0200e9c4(void);
+extern int ScriptPlayer_Update(void),ScriptPlayer_Draw(void);
+extern void Object3d_Update(void),Object3d_Draw(void);
 extern int func_ov002_021b0a30(void);
 extern void func_ov002_022a8c90(int x);
 extern void func_ov002_022a59ec(void *p);
@@ -44,15 +44,15 @@ extern void func_ov002_022b50a4(void *p);
 extern void func_ov002_022b540c(u32 *obj);
 extern void func_ov002_022b8098(void *p);
 extern void func_ov002_022bdb84(void *p);
-extern int func_02037b34(void);
+extern int Sound_GetCurrentMusic(void);
 int func_ov002_0229a98c(void) {
     int result, i;
     func_ov002_0229a49c();
-    for (i=0; i <= (data_021040ac.limit < 4 ? data_021040ac.limit : 4); i++) {
+    for (i=0; i <= (gSharedState.limit < 4 ? gSharedState.limit : 4); i++) {
         if(i>0) {
-            func_020056a4();
-            func_02005f2c();
-            data_021040ac.count++;
+            Keys_Update();
+            Touch_Update();
+            gSharedState.count++;
         }
         if(data_ov002_022d0f2c.timer != 0) data_ov002_022d0f2c.timer--;
         func_ov002_0229d154(data_ov002_022d1014);
@@ -66,8 +66,8 @@ int func_ov002_0229a98c(void) {
         func_ov002_022b53c4(&data_ov002_022d1b64);
         func_ov002_022b595c(data_ov002_022d1b7c);
         func_ov002_022bdb44(data_ov002_022d28fc);
-        func_0202111c();
-        func_0200ddc4();
+        ScriptPlayer_Update();
+        Object3d_Update();
         result=func_ov002_021b0a30();
         if(result != 0) break;
     }
@@ -82,14 +82,14 @@ int func_ov002_0229a98c(void) {
     func_ov002_022b540c((u32 *)&data_ov002_022d1b64);
     func_ov002_022b8098(data_ov002_022d1b7c);
     func_ov002_022bdb84(data_ov002_022d28fc);
-    func_02021158();
-    func_0200e9c4();
+    ScriptPlayer_Draw();
+    Object3d_Draw();
     NNS_G2dApplyOamManagerToHW(&data_ov002_022d0f7c);
     NNS_G2dApplyOamManagerToHW(&data_ov002_022d0f98);
     NNS_G2dResetOamManagerBuffer(&data_ov002_022d0f7c);
     NNS_G2dResetOamManagerBuffer(&data_ov002_022d0f98);
-    *(volatile u32 *)0x04000540=(data_020c3e48 << 1) | data_02103da0;
-    if(result) return func_02037b34() < 42;
+    *(volatile u32 *)0x04000540=(gDepthBufferW << 1) | gManualSort;
+    if(result) return Sound_GetCurrentMusic() < 42;
     return 0;
 }
 

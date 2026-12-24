@@ -25,8 +25,8 @@ void Ov010_LoadBackground(u32 layer, int highSlot, u32 file) {
         index = BG_FILE_ACADEMY;
         break;
     }
-    data = func_02006bf0(gOv010_BackgroundFiles[index], 4, 0);
-    func_0201d428(&load);
+    data = File_Load(gOv010_BackgroundFiles[index], 4, 0);
+    GraphicsLoad_Init(&load);
     switch (layer) {
     case MAIN_BG0:
         load.layer = LAYER_BG0;
@@ -63,6 +63,6 @@ void Ov010_LoadBackground(u32 layer, int highSlot, u32 file) {
     }
     load.file = data;
     load.useExtendedPalette = 1;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(data);
 }

@@ -9,7 +9,7 @@ typedef struct {
 extern char data_02100b64;
 extern char data_02100b84;
 extern char data_02100b90;
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int func_02057d2c(void *arg0, void *arg1, void *out2);
 
 int func_0205c340(void *arg0, void *arg1, void *arg2, Arg3_0205c340 *arg3) {
@@ -19,7 +19,7 @@ int func_0205c340(void *arg0, void *arg1, void *arg2, Arg3_0205c340 *arg3) {
     int f8 = arg3->f8;
 
     if (arg3 == 0) {
-        func_020a6d54(&data_02100b84, &data_02100b64, 0, 0x376);
+        Assert_Fail(&data_02100b84, &data_02100b64, 0, 0x376);
     }
 
     sprintf(buf, &data_02100b90, arg2, f0, f4, f8);

@@ -1,7 +1,5 @@
-/* func_ov006_021c6884: const-return — `return 1`.
- *
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c6884(int unused0) { return 1; }
+int Ov006_FinishCardInfo(CardInfo *info) {
+    return 1;
+}

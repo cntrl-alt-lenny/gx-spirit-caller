@@ -13,36 +13,36 @@ struct State { char pad[0x5b4]; int state; };
 extern struct State data_ov002_022ce1a8;
 
 extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_021af8f0(int a, int b, int c, int d);
-extern int *func_ov002_021afa94(void);
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern int *Ov002_GetChosenListCard(void);
 extern int func_ov002_021afac0(void);
 extern void func_ov002_0223dd14(struct SelfDE04 *self, int arg1, int arg2, int arg3);
-extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
-extern int func_ov002_02253600(int self, int arg1, int arg2);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
+extern int Ov002_CountListableCards(int self, int arg1, int arg2);
 extern int func_ov002_02257bc0(void *arg0, int arg1);
 int func_ov002_0224446c(struct SelfDE04 *self, int arg1) {
     int side = self->side ^ self->flip;
     switch (data_ov002_022ce1a8.state) {
     case 0:
-        if (func_ov002_02253600(side, self->id, 0) == 0) return 1;
+        if (Ov002_CountListableCards(side, self->id, 0) == 0) return 1;
         func_ov002_021ae320(side, 0x5e);
         data_ov002_022ce1a8.state++;
         return 0;
     case 1:
-        func_ov002_021af8f0(side, 6, self->id, 0);
+        Ov002_OpenCardList(side, 6, self->id, 0);
         data_ov002_022ce1a8.state++;
         return 0;
     case 2: {
-        struct Key *a = (struct Key *)func_ov002_021afa94();
+        struct Key *a = (struct Key *)Ov002_GetChosenListCard();
         int b = func_ov002_021afac0();
-        struct Key *c = (struct Key *)func_ov002_021afa94();
-        struct Key *d = (struct Key *)func_ov002_021afa94();
+        struct Key *c = (struct Key *)Ov002_GetChosenListCard();
+        struct Key *d = (struct Key *)Ov002_GetChosenListCard();
         func_ov002_0223dd14(self, a->b, b, d->a * 2 + c->b);
         data_ov002_022ce1a8.state++;
         return 0;
     }
     case 3:
-        self->id = data_ov002_022cf08c.records[func_ov002_0223de04((struct Node0223def4 *)self, 0)].id;
+        self->id = data_ov002_022cf08c.records[Ov002_GetTargetCopy((struct Node0223def4 *)self, 0)].id;
         side = func_ov002_02257bc0(self, arg1);
         self->id = 0x1935;
         if (side == 0) return 0;

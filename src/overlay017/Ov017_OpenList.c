@@ -16,8 +16,8 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
     if (kind == CHOOSE_TITLE) {
         int i;
 
-        titles[0] = data_02104f4c.titles[0];
-        titles[1] = data_02104f4c.titles[1] & 0xfff;
+        titles[0] = gSave.titles[0];
+        titles[1] = gSave.titles[1] & 0xfff;
         list->before = gOv017_Player.title;
         list->count = Ov017_CountBits(titles[0]);
         list->count += Ov017_CountBits(titles[1]);
@@ -45,7 +45,7 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
             int i;
 
             list->before = gOv017_Player.clothes;
-            owned = (u16)data_02104f4c.clothesAndDisks & 0xfff;
+            owned = (u16)gSave.clothesAndDisks & 0xfff;
             list->count = Ov017_CountBits(owned);
             chosen = 0;
             count = 0;
@@ -64,7 +64,7 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
             int i;
 
             list->before = gOv017_Player.disk;
-            owned = (u16)(data_02104f4c.clothesAndDisks >> 16) & 0xff;
+            owned = (u16)(gSave.clothesAndDisks >> 16) & 0xff;
             list->count = Ov017_CountBits(owned);
             chosen = 0;
             count = 0;
@@ -83,7 +83,7 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
             int i;
 
             list->before = gOv017_Player.spirit;
-            owned = data_02104f4c.spirits;
+            owned = gSave.spirits;
             list->count = Ov017_CountBits(owned);
             chosen = 0;
             count = 0;
@@ -129,8 +129,8 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
                         (u16)(CHOICES_TILE + ((list->top + 1 + i) % DRAWN_ROWS) * CHOICE_TILES),
                         buffer, Ov017_GetChoiceName(list, list->top + i), SPIRIT_NAME_SIZE,
                         TEXT_LEFT);
-                    OS_SPrintf(level, func_0202c0c0(TEXT_LEVEL),
-                        data_02104f4c.spiritStates[list->choices[list->top + i] - 1].level + 1);
+                    OS_SPrintf(level, GameText_Get(TEXT_LEVEL),
+                        gSave.spiritStates[list->choices[list->top + i] - 1].level + 1);
                     Ov017_DrawSpriteText(
                         (u16)(LEVELS_TILE + ((list->top + 1 + i) % DRAWN_ROWS) * LEVEL_TILES),
                         buffer, level, LEVEL_SIZE, TEXT_LEFT);
@@ -149,8 +149,8 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
 
                 Ov017_DrawSpriteText((u16)(CHOICES_TILE + row * CHOICE_TILES), buffer,
                     Ov017_GetChoiceName(list, i), SPIRIT_NAME_SIZE, TEXT_LEFT);
-                OS_SPrintf(level, func_0202c0c0(TEXT_LEVEL),
-                    data_02104f4c.spiritStates[list->choices[i] - 1].level + 1);
+                OS_SPrintf(level, GameText_Get(TEXT_LEVEL),
+                    gSave.spiritStates[list->choices[i] - 1].level + 1);
                 Ov017_DrawSpriteText((u16)(LEVELS_TILE + row * LEVEL_TILES), buffer, level,
                     LEVEL_SIZE, TEXT_LEFT);
             }
@@ -159,19 +159,19 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
     list->chosen = list->top + list->cursor;
 
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_TILES(2) | BG_MAP(15);
-    func_0201d47c(&load);
+    GraphicsLoad_Init(&load);
     switch (list->kind) {
     case CHOOSE_CLOTHES:
-        load.file = func_02006c0c(gOv017_PathHuku, 4, 0);
+        load.file = File_Load(gOv017_PathHuku, 4, 0);
         break;
     case CHOOSE_DISK:
-        load.file = func_02006c0c(gOv017_PathDisck, 4, 0);
+        load.file = File_Load(gOv017_PathDisck, 4, 0);
         break;
     case CHOOSE_SPIRIT:
-        load.file = func_02006c0c(gOv017_PathSeirei, 4, 0);
+        load.file = File_Load(gOv017_PathSeirei, 4, 0);
         break;
     case CHOOSE_TITLE:
-        load.file = func_02006c0c(gOv017_PathSyougo, 4, 0);
+        load.file = File_Load(gOv017_PathSyougo, 4, 0);
         break;
     }
     load.layer = LAYER_DB_BG2;
@@ -186,12 +186,12 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
     load.useArea = 1;
     load.y = 1;
     func_02093820();
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     /* A bar for each row. */
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv017_PathListBar, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv017_PathListBar, 4, 0);
     load.layer = LAYER_DB_BG2;
     load.tileOffset = 0x880;
     load.paletteOffset = EXTENDED_PALETTE_SIZE;
@@ -207,7 +207,7 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
 
         for (row = 0; row < SHOWN_ROWS(list); row++) {
             load.y = row * 3 + 2;
-            func_0201e5b8(&load);
+            GraphicsLoad_Run(&load);
         }
     }
     Task_Invoke(load.file);

@@ -1,6 +1,6 @@
 /* func_ov002_021ff6e8: guard on self's +2 bitfield "kind" field (==0xd),
  * then a 4-arg gate call, then a 3-way field-vs-bit compare against
- * data_ov002_022cd314 before dispatching to func_ov002_021c1e10. */
+ * gOv002_Battle before dispatching to func_ov002_021c1e10. */
 #include "ov002_core.h"
 
 typedef struct {
@@ -20,11 +20,11 @@ int func_ov002_021ff6e8(struct Ov002Self *self) {
     if (func_ov002_021b3f74(b->player, b->f1_5, 0x1119, 3) != 0)
         return 0;
     {
-        int f0 = *(int *)(data_ov002_022cd314 + 0);
+        int f0 = *(int *)(gOv002_Battle + 0);
         if (f0 == 1 - b->player
-            && *(int *)(data_ov002_022cd314 + 4) == b->player
-            && *(int *)(data_ov002_022cd314 + 0x20) == b->f1_5) {
-            if (func_ov002_021c1e10(self, f0, *(int *)(data_ov002_022cd314 + 0x1c)) != 0)
+            && *(int *)(gOv002_Battle + 4) == b->player
+            && *(int *)(gOv002_Battle + 0x20) == b->f1_5) {
+            if (func_ov002_021c1e10(self, f0, *(int *)(gOv002_Battle + 0x1c)) != 0)
                 return 1;
         }
     }

@@ -1,7 +1,7 @@
-/* func_ov002_02264904: thunk — `func_ov002_022631b0` with r0 = 0x1802. */
+/* func_ov002_02264904: thunk — `Ov002_ScanBothBackRowEffects` with r0 = 0x1802. */
 
-extern int func_ov002_022631b0(int a);
+extern int Ov002_ScanBothBackRowEffects(int a);
 
 int func_ov002_02264904(int _unused, int b, int c, int d) {
-    return func_ov002_022631b0(0x1802);
+    return Ov002_ScanBothBackRowEffects(0x1802);
 }

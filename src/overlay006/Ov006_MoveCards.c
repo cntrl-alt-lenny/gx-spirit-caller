@@ -1,0 +1,137 @@
+#include "game/ov006_core.h"
+
+/* With entries[index].id the code of the original does not come out. */
+static inline int GetId(CardEntry *entries, int index) {
+    return *(u16 *)((char *)entries + index * sizeof(CardEntry));
+}
+
+/* Moves copies of a card between two lists, which stay sorted by card number. From NO_LIST the
+ * copies come out of nothing. Returns 0 when there are not enough and anyCard is not set. */
+int Ov006_MoveCards(CardStore *store, int to, int from, int card, int amount) {
+    CardEntry *entries;
+    int count;
+    int index;
+    int i;
+    CardEntry key;
+
+    key.all = 0;
+    key.id = card;
+    switch (from) {
+    case LIST_TRUNK:
+        entries = store->trunk;
+        break;
+    case LIST_DECK:
+        entries = store->deckCards;
+        break;
+    case LIST_SIDE:
+        entries = store->sideCards;
+        break;
+    case LIST_FUSION:
+        entries = store->fusionCards;
+        break;
+    case LIST_RELATED:
+        entries = store->relatedCards;
+        break;
+    default:
+        goto add;
+    }
+
+    count = store->counts[from];
+    index = 0;
+    if (count > 0) {
+        index = Array_FindSorted(&key, entries, count, sizeof(CardEntry), Ov006_CompareEntries);
+    }
+    if (index >= count) {
+        if (!store->anyCard) {
+            return 0;
+        }
+    } else {
+        CardEntry *entry = &entries[index];
+
+        if (!store->anyCard && entry->amount - amount < 0) {
+            return 0;
+        }
+        if (entry->amount - amount <= 0) {
+            store->amounts[from] -= entry->amount;
+            if (from == LIST_TRUNK && !store->dropEmpty) {
+                entry->amount = 0;
+            } else {
+                for (i = index + 1; i < count; i++) {
+                    entries[i - 1].all = entries[i].all;
+                }
+                store->counts[from] = count - 1;
+            }
+        } else {
+            entry->amount -= amount;
+            store->amounts[from] -= amount;
+        }
+    }
+
+add:
+    switch (to) {
+    case LIST_TRUNK:
+        entries = store->trunk;
+        break;
+    case LIST_DECK:
+        entries = store->deckCards;
+        break;
+    case LIST_SIDE:
+        entries = store->sideCards;
+        break;
+    case LIST_FUSION:
+        entries = store->fusionCards;
+        break;
+    case LIST_RELATED:
+        entries = store->relatedCards;
+        break;
+    default:
+        goto done;
+    }
+    count = store->counts[to];
+    index = 0;
+    if (count > 0) {
+        index = Array_FindSorted(&key, entries, count, sizeof(CardEntry), Ov006_CompareEntries);
+    }
+    if (index >= count) {
+        if (count == 0) {
+            entries[0].id = card;
+            entries[0].amount = amount;
+            store->counts[to] = 1;
+        } else {
+            index = gSharedState.searchPlace;
+            if (entries[index].id < card) {
+                while (index < count - 1 && GetId(entries, index + 1) < card) {
+                    index++;
+                }
+                for (i = count - 1; i >= index + 1; i--) {
+                    entries[i + 1].all = entries[i].all;
+                }
+                index++;
+            } else {
+                while (index > 0 && GetId(entries, index - 1) > card) {
+                    index--;
+                }
+                for (i = count - 1; i >= index; i--) {
+                    entries[i + 1].all = entries[i].all;
+                }
+            }
+            entries[index].id = card;
+            entries[index].amount = amount;
+            store->counts[to] = count + 1;
+        }
+        store->amounts[to] += amount;
+    } else {
+        CardEntry *entry = &entries[index];
+        int old = entry->amount;
+
+        if (old + amount >= MAX_AMOUNT) {
+            store->amounts[to] += MAX_AMOUNT - old;
+            entry->amount = MAX_AMOUNT;
+        } else {
+            entry->amount = old + amount;
+            store->amounts[to] += amount;
+        }
+    }
+done:
+    return 1;
+}

@@ -1,4 +1,4 @@
-extern unsigned char data_0219b200[];
+extern unsigned char gSound[];
 extern void func_02037c04(int a, int b, int c);
 extern void func_0203ab4c(int a);
 
@@ -17,7 +17,7 @@ struct Hdr_02035ff4 {
 
 void func_02035fa4(unsigned char *obj)
 {
-    struct Hdr_02035ff4 *hd = (struct Hdr_02035ff4 *)data_0219b200;
+    struct Hdr_02035ff4 *hd = (struct Hdr_02035ff4 *)gSound;
     int id;
     int hi;
 

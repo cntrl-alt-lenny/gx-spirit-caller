@@ -19,7 +19,6 @@ extern double _dsub(double, double);
 extern double _dmul(double, double);
 extern double _ddiv(double, double);
 extern double _dsqrt(double);
-/* The existing wrapper has no usable C signature; r0:r1 is a double and r2 is the scale. */
 extern double scalbn(double, int);
 extern double _dflt(int x);
 extern double _f2d(float);

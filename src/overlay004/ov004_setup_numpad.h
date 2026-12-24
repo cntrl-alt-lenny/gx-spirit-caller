@@ -15,6 +15,6 @@
 #define NUMPAD_SLIDE_STEP 12        /* pixels a row moves per frame */
 
 /* Corners of the digits: three in each row, one in the last. */
-extern const UiPoint data_ov004_02209350[NUMPAD_DIGITS];
+extern const UiPoint gOv004_NumberPadKeyCorners[NUMPAD_DIGITS];
 
 #endif

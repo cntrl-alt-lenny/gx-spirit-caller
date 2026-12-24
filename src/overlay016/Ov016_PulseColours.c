@@ -8,7 +8,7 @@
 /* Writes the colours for this frame: to white and back in 64 frames. The first parameter only
  * serves as a counter; the caller passes the page. */
 int Ov016_PulseColours(int i, u16 *dest, const u16 *colours, int count, int unused) {
-    int phase = data_021040ac.frame & 63;
+    int phase = gSharedState.frame & 63;
 
     for (i = 0; i < count; i++) {
         u16 r, g, b;

@@ -1,8 +1,8 @@
-extern unsigned int func_0202b86c(int id);
+extern unsigned int Card_GetIcon(int id);
 
 int func_ov002_021b45a4(int id, int kind)
 {
-    if (func_0202b86c(id) == 1)
+    if (Card_GetIcon(id) == 1)
         return 1;
     switch (id) {
     case 0x148c: case 0x15fc: case 0x168f: case 0x17c2: case 0x17c6:

@@ -1,6 +1,6 @@
 #include "game/ov002_selection.h"
 
-extern int func_ov002_021bc68c(int self);
+extern int Ov002_CountFreeMonsterZonesUncapped(int self);
 extern int func_ov002_02275860(int a0, int a1, int a2);
 extern int func_ov002_02275938(int a0, int a1, int a2);
 extern int func_ov002_02275a14(int player, int arg1, int arg2);
@@ -38,7 +38,7 @@ int func_ov002_0226d9e4(int player, int id) {
     }
     if (count > 0) return 0;
     if (found == 0) {
-        if (func_ov002_021bc68c(player) == 0) return 0;
+        if (Ov002_CountFreeMonsterZonesUncapped(player) == 0) return 0;
     }
     return 1;
 }

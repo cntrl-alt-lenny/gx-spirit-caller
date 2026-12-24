@@ -13,8 +13,8 @@
         .global data_02186a68
 data_02186a68:
         .space 0x80
-        .global data_02186ae8
-data_02186ae8:
+        .global gObject3dState
+gObject3dState:
         .space 0x6
         .global data_02186aee
 data_02186aee:

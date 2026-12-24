@@ -61,7 +61,7 @@ void Ov003_AddCoins(Janken *janken) {
                 coin = COIN_BACK;
                 cursor3 = coin;                     /* COIN_CURSOR_RED */
                 engine = ENGINE_MAIN;
-                if (data_021040ac.frame % 30 == 0) {
+                if (gSharedState.frame % 30 == 0) {
                     janken->opponentHand = func_020a991c() % HANDS;
                 }
                 hand3 = janken->opponentHand;
@@ -91,9 +91,9 @@ void Ov003_AddCoins(Janken *janken) {
                 engine = ENGINE_MAIN;
                 cursor = COIN_CURSOR_RED_CHOSEN;
                 coin = COIN_BACK;
-                if (func_02034784() != LINK_NONE && data->handReceived == 0) {
+                if (Link_GetKind() != LINK_NONE && data->handReceived == 0) {
                     cursor = COIN_CURSOR_RED;
-                    if (data_021040ac.frame % 30 == 0) {
+                    if (gSharedState.frame % 30 == 0) {
                         janken->opponentHand = func_020a991c() % HANDS;
                     }
                     hand = janken->opponentHand;
@@ -113,7 +113,7 @@ void Ov003_AddCoins(Janken *janken) {
         Janken *set = janken;
 
         for (side = 0; side < SIDES; side++, set = NEXT_SET(set)) {
-            if (func_02034784() != LINK_NONE && data->handReceived == 0) {
+            if (Link_GetKind() != LINK_NONE && data->handReceived == 0) {
                 /* Still waiting. This returns after the player's side: the opponent's coins are
                  * not drawn. */
                 int i, engine, coin, x;
@@ -129,7 +129,7 @@ void Ov003_AddCoins(Janken *janken) {
                     coin = COIN_BACK;
                     cursor = COIN_CURSOR_RED;
                     engine = ENGINE_MAIN;
-                    if (data_021040ac.frame % 30 == 0) {
+                    if (gSharedState.frame % 30 == 0) {
                         janken->opponentHand = func_020a991c() % HANDS;
                     }
                     hand = janken->opponentHand;
@@ -218,7 +218,7 @@ void Ov003_AddCoins(Janken *janken) {
                 coin = data->opponentHand + COIN_TURN_TO_HAND;
                 y = COIN_Y - 28;
                 frame = -1;
-                if (func_02034784() != LINK_NONE && data->handReceived == 0) {
+                if (Link_GetKind() != LINK_NONE && data->handReceived == 0) {
                     coin = COIN_BACK;
                     frame = 0;
                 }
@@ -240,7 +240,7 @@ void Ov003_AddCoins(Janken *janken) {
                 cursor3 = SIDE_OPPONENT;
                 hand3 = COIN_Y - 28;
             }
-            if (func_0201e7e4(janken->coins[cursor3].shine.sprites[0]) != 0) {
+            if (CellAnimation_IsPlaying(janken->coins[cursor3].shine.sprites[0]) != 0) {
                 Ov003_AddSprite(janken, engine, janken->coins[cursor3].shine.sprites[0], -1,
                     COIN_MIDDLE_X, hand3 + 28, 0, 0, SHINE_PICTURE, SHINE_COLOURS);
             }

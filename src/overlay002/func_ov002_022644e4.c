@@ -1,10 +1,10 @@
-/* func_ov002_022644e4: thunk — tail-call `func_ov002_022631b4(1 - arg, 0x1468)`.
+/* func_ov002_022644e4: thunk — tail-call `Ov002_ScanPlayerBackRowEffects(1 - arg, 0x1468)`.
  *
  *     ldr ip, .L_022644f4
  *     ldr r1, .L_022644f8
  *     rsb r0, r0, #0x1        ; r0 = 1 - r0
  *     bx  ip
- * .L_022644f4: .word func_ov002_022631b4
+ * .L_022644f4: .word Ov002_ScanPlayerBackRowEffects
  * .L_022644f8: .word 0x1468
  *
  * 4 insns + 2 pool words = 0x18 bytes. Sibling of the
@@ -14,8 +14,8 @@
  * rather than passing arg through unchanged.
  */
 
-extern int func_ov002_022631b4(int x, int id);
+extern int Ov002_ScanPlayerBackRowEffects(int x, int id);
 
 int func_ov002_022644e4(int arg) {
-    return func_ov002_022631b4(1 - arg, 0x1468);
+    return Ov002_ScanPlayerBackRowEffects(1 - arg, 0x1468);
 }

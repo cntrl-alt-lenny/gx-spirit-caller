@@ -1,5 +1,14 @@
 typedef unsigned char u8;
-typedef struct { signed char sign; char unused; short exponent; struct { u8 length; u8 text[32]; u8 unused; } sig; } Decimal;
+typedef struct {
+    signed char negative;
+    char unk01;
+    short power10;
+    struct {
+        u8 used;
+        u8 digitBytes[32];
+        u8 unk25;
+    } mantissa;
+} BaseTen;
 typedef struct { char text[9]; } String9;
 typedef struct { char text[5]; } String5;
 extern u8 data_020c35e0[];
@@ -10,7 +19,7 @@ extern float data_02102754;
 extern double data_0210275c;
 /* nan(): the definition does not read the NaN text */
 extern double nan(const char *);
-extern double __dec2num(Decimal *);
+extern double __dec2num(BaseTen *);
 extern double _f2d(float);
 extern float _fsub(float, float);
 #define CLASS(c,mask) (((c)<0 || (c)>=128) ? 0 : (data_020c3660[(c)] & (mask)))
@@ -26,7 +35,7 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
     int count=0;
     int spaces=0;
     int state=1;
-    Decimal decimal={0};
+    BaseTen decimal={0};
     int negative=0;
     int expnegative=0;
     int exponent=0;
@@ -106,7 +115,7 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
             if(!CLASS(c,8)) {
                 if(c=='.') { state=0x20; c=NEXT(); } else state=0x40;
             } else {
-                if(decimal.sig.length<20) decimal.sig.text[decimal.sig.length++]=c;
+                if(decimal.mantissa.used<20) decimal.mantissa.digitBytes[decimal.mantissa.used++]=c;
                 else excess++;
                 c=NEXT();
             }
@@ -115,8 +124,10 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
         case 0x20:
             if(!CLASS(c,8)) state=0x40;
             else {
-                if(decimal.sig.length<20) {
-                    if(c!='0' || decimal.sig.length!=0) decimal.sig.text[decimal.sig.length++]=c;
+                if(decimal.mantissa.used<20) {
+                    if (c != '0' || decimal.mantissa.used != 0) {
+                        decimal.mantissa.digitBytes[decimal.mantissa.used++] = c;
+                    }
                     excess--;
                 }
                 c=NEXT();
@@ -218,10 +229,10 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
         int n;
         u8 *p;
         if(expnegative) exponent=-exponent;
-        n=decimal.sig.length; p=decimal.sig.text+n;
+        n=decimal.mantissa.used; p=decimal.mantissa.digitBytes+n;
         while(n--!=0 && *--p=='0') excess++;
-        decimal.sig.length=n+1;
-        if(decimal.sig.length==0) decimal.sig.text[decimal.sig.length++]='0';
+        decimal.mantissa.used=n+1;
+        if(decimal.mantissa.used==0) decimal.mantissa.digitBytes[decimal.mantissa.used++]='0';
         exponent+=excess;
         if(exponent < -32768 || exponent > 32767) *overflow=1;
         if(*overflow) {
@@ -229,7 +240,7 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
             if(!negative) return data_0210275c;
             return 0.0-data_0210275c;
         }
-        decimal.exponent=exponent;
+        decimal.power10=exponent;
         value=__dec2num(&decimal);
         if(value!=0.0 && value<0x1p-1022) *overflow=1;
         else if(value>0x1.fffffffffffffp1023) { *overflow=1; value=data_0210275c; }

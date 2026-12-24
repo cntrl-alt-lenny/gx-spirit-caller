@@ -5,7 +5,7 @@ extern int func_0204bbd8(int mask);
 extern void func_0204bed0(int mode);
 extern long long OS_GetTick(void);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
-#define FIELD(type, off) (*(type *)((char *)func_0204987c() + off))
+#define FIELD(type, off) (*(type *)((char *)DwcMatch_GetWork() + off))
 int func_0204b39c(void) {
     unsigned long long elapsed;
     if (FIELD(int, 0x198) == 8 || FIELD(int, 0x198) == 14 || FIELD(int, 0x198) == 15) {
@@ -28,7 +28,7 @@ int func_0204b39c(void) {
                 if (FIELD(unsigned char, 0xd) != 0) {
                     FIELD(unsigned char, 0x1a4) = 0;
                     {
-                        MatchRecord *h = func_0204987c();
+                        MatchRecord *h = DwcMatch_GetWork();
                         long long now = OS_GetTick();
                         h->unk1e0 = (int)now;
                         h->unk1e4 = (int)(now >> 32);
@@ -39,8 +39,8 @@ int func_0204b39c(void) {
             } else {
                 int i;
                 for (i = 1; i <= FIELD(unsigned char, 0xd); i++) {
-                    if (!(FIELD(int, 0x1d0) & (1 << *(unsigned char *)((char *)func_0204987c() + i + 0x2c8)))) {
-                        if (func_0204b7dc(func_0204987c()->unkf4[i], 13) == 0) return 0;
+                    if (!(FIELD(int, 0x1d0) & (1 << *(unsigned char *)((char *)DwcMatch_GetWork() + i + 0x2c8)))) {
+                        if (func_0204b7dc(DwcMatch_GetWork()->unkf4[i], 13) == 0) return 0;
                     }
                 }
             }

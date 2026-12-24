@@ -1,11 +1,8 @@
-/* ov006: trivial `bx lr` stubs.
- *
- * Each is an empty function mwcc emits as the single-instruction `bx lr`. Not renamed: dsd's
- * `func_<module>_<addr>` is canonical until a caller-context name surfaces.
- */
+#include "../game/ov006_core.h"
 
-void func_ov006_021b5b24(int unused0) {
+/* The card store has nothing to construct. */
+void Ov006_ConstructCardStore(CardStore *store) {
 }
 
-void func_ov006_021b5b28(void) {
+void Ov006_DestroyCardStore(CardStore *store) {
 }

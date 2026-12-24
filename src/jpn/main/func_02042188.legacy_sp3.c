@@ -15,7 +15,7 @@ extern char *data_0219d910, *data_0219d91c;
 extern int data_0219d914,data_0219d918,data_021aa380;
 extern Params data_0219d920;
 extern Config data_0219d93c;
-extern void *data_021a62f0[2];
+extern void *gOsThreadInfo[2];
 extern char *data_020fe934,*data_020fe47c;
 extern char data_020fe9e0[],data_020fe9ec[],data_020fea0c[],data_020fea14[],data_020fea1c[],data_020fea2c[],data_020fe95c[],data_020fea4c[],data_020fea54[],data_020fe978[],data_020fea5c[],data_020fea68[],data_020fea6c[],data_020fea74[],data_020fe994[],data_020fe9a0[],data_020fe9b0[],data_020fe9c0[],data_020fea7c[],data_020fea88[],data_020fea94[];
 extern void func_02040208(int *out);
@@ -23,7 +23,6 @@ extern int func_0204029c(void);
 extern void func_020402ec(void),func_0204032c(void);
 extern int func_020404dc(Config *,void *);
 extern int func_0204063c(char *,const char *,int);
-/* The original caller consumes r0, although the recovered C callee is void. */
 extern int func_02040c48(void *);
 extern int func_02040d44(void *,const char *,char *,unsigned);
 extern char *func_02040d98(Table *,const char *);
@@ -33,7 +32,7 @@ extern int func_02041578(char *,const char *,const void *,unsigned);
 extern void func_0204185c(char *);
 extern void func_02041eb4(void *,int);
 extern int func_02041f80(void *),func_02042018(char *,Params *);
-extern void func_02042140(int),DWCi_BM_GetWiFiInfo(Record *),func_02091680(unsigned int);
+extern void func_02042140(int),DWCi_BM_GetWiFiInfo(Record *),OS_Sleep(unsigned int);
 extern int func_020aace8(const char *);
 #define I(p,o) (*(int *)((char *)(p)+(o)))
 #define P(p,o) (*(char **)((char *)(p)+(o)))
@@ -67,7 +66,7 @@ void func_02042188(void) {
         I(data_0219d910,0x1004)=-2;
         if(func_02042018(data_0219d91c,&data_0219d920)) CLOSE(1)
         if(func_02041f80(data_0219d91c)) CLOSE(1)
-        func_02041eb4(data_0219d91c,OS_GetThreadPriority(data_021a62f0[1])-1);
+        func_02041eb4(data_0219d91c,OS_GetThreadPriority(gOsThreadInfo[1])-1);
         if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
         switch(I(data_0219d91c,0x1020)) {
         case 2: I(data_0219d910,0x1004)=-1;
@@ -97,7 +96,7 @@ void func_02042188(void) {
                 free(data_020fea2c,P(data_0219d910,0x1118),0);
                 P(data_0219d910,0x1118)=0;
                 if(func_02041f80(data_0219d91c)) CLOSE(1)
-                func_02041eb4(data_0219d91c,OS_GetThreadPriority(data_021a62f0[1])-1);
+                func_02041eb4(data_0219d91c,OS_GetThreadPriority(gOsThreadInfo[1])-1);
                 if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
                 switch(I(data_0219d91c,0x1020)) {
                 case 2: I(data_0219d910,0x1004)=-1;
@@ -156,7 +155,7 @@ void func_02042188(void) {
         free(data_020fe978,P(data_0219d910,0x1114),0);
         P(data_0219d910,0x1114)=0;
         if(func_02041f80(data_0219d91c)) CLOSE(1)
-        func_02041eb4(data_0219d91c,OS_GetThreadPriority(data_021a62f0[1])-1);
+        func_02041eb4(data_0219d91c,OS_GetThreadPriority(gOsThreadInfo[1])-1);
         if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
         switch(I(data_0219d91c,0x1020)) {
         case 3:
@@ -220,7 +219,7 @@ void func_02042188(void) {
         if(func_02042018(data_0219d91c,&data_0219d920)) CLOSE(1)
         if(func_020414dc(data_0219d91c,body)) CLOSE(8)
         if(func_02041f80(data_0219d91c)) CLOSE(1)
-        func_02041eb4(data_0219d91c,OS_GetThreadPriority(data_021a62f0[1])-1);
+        func_02041eb4(data_0219d91c,OS_GetThreadPriority(gOsThreadInfo[1])-1);
         if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
         switch(I(data_0219d91c,0x1020)) {
         case 2: I(data_0219d910,0x1004)=-1;
@@ -235,7 +234,7 @@ void func_02042188(void) {
         if(!copy) CLOSE(4)
         strncpy(copy,s,func_020aace8(s));
         func_0204185c(data_0219d91c);
-        func_02091680(wait);
+        OS_Sleep(wait);
     }
 cleanup:
     if(url) free(data_020fea7c,url,0);

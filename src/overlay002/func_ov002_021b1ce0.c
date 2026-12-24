@@ -1,6 +1,6 @@
 /* func_ov002_021b1ce0: read pointer field at offset 0xd10 of `data_ov002_022d016c`.
  *
- * Sibling of func_020085d4 (offset 0). Brief 017 cluster propagation +
+ * Sibling of Sleep_IsDisabled (offset 0). Brief 017 cluster propagation +
  * literal-substitution exception (offset = 0xd10).
  *
  *     ldr r0, .L_xxxx

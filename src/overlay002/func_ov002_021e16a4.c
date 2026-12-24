@@ -1,16 +1,14 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202e234(int x);
-extern int func_0202df78(int a,int b);
-extern int func_ov002_021ca63c(int a,int b);
-extern int func_ov002_021ba6cc(int self,int arg1);
+extern int Card_IsMonster(int x);
+extern int Card_HasSameName(int a,int b);
+extern int Ov002_GoesToGraveByOwnerAndKind(int a,int b);
+extern int Ov002_CountInDeck(int self,int arg1);
 extern int func_ov002_021ba748(int side,int id);
-extern void func_ov002_021e1920(int a,int b,int c,int d);
-extern void func_ov002_021e1414(int a,int idx,int c);
-/* Original leaves the unused argument unset. */
-extern void func_ov002_021e2b3c();
-/* Original leaves the unused argument unset. */
-extern void func_ov002_021e2c5c();
+extern void Ov002_QueueRemoveFromPlayByDeckId(int a,int b,int c,int d);
+extern void Ov002_QueueMoveCopyDeckToGrave(int a,int idx,int c);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 void func_ov002_021e16a4(int player,int id,int all,int flag) {
     Ov002CardWord *q;
     int sum;
@@ -18,11 +16,11 @@ void func_ov002_021e16a4(int player,int id,int all,int flag) {
     u32 i,j;
     Ov002CardWord *p;
     Ov002Player *s;
-    if (!func_ov002_021ca63c(player,func_0202e234(id))) {
-        func_ov002_021e1920(player,id,all,flag);
+    if (!Ov002_GoesToGraveByOwnerAndKind(player,Card_IsMonster(id))) {
+        Ov002_QueueRemoveFromPlayByDeckId(player,id,all,flag);
         return;
     }
-    sum=func_ov002_021ba6cc(player,(u16)id);
+    sum=Ov002_CountInDeck(player,(u16)id);
     sum+=func_ov002_021ba748(player,id & 0xffff);
     if (sum==0) return;
     func_ov002_021e2b3c();
@@ -30,10 +28,10 @@ void func_ov002_021e16a4(int player,int id,int all,int flag) {
     if (i < data_ov002_022cf16c.players[player & 1].deckCount) {
         s=&data_ov002_022cf16c.players[player & 1]; p=s->deck;
         do {
-            if (func_0202df78(p->id,id) && (player ^ p->player)==0) {
+            if (Card_HasSameName(p->id,id) && (player ^ p->player)==0) {
                 if (all==0 && count!=0) break;
                 count++;
-                func_ov002_021e1414(player,p->player+(p->index<<1),flag);
+                Ov002_QueueMoveCopyDeckToGrave(player,p->player+(p->index<<1),flag);
             }
             i++; p++;
         } while (i<s->deckCount);
@@ -42,10 +40,10 @@ void func_ov002_021e16a4(int player,int id,int all,int flag) {
     if (j < data_ov002_022cf16c.players[player & 1].extraCount) {
         s=&data_ov002_022cf16c.players[player & 1]; q=s->extra;
         do {
-            if (func_0202df78(q->id,id)) {
+            if (Card_HasSameName(q->id,id)) {
                 if (all==0 && count!=0) break;
                 count++;
-                func_ov002_021e1414(player,q->player+(q->index<<1),flag);
+                Ov002_QueueMoveCopyDeckToGrave(player,q->player+(q->index<<1),flag);
             }
             j++; q++;
         } while (j<s->extraCount);

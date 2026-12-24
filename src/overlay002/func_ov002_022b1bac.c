@@ -34,24 +34,24 @@ typedef struct {
 } Settings;
 typedef struct { char bytes[3]; } Digit;    /* one two-byte character */
 
-extern Settings data_02104f4c;
-extern int data_021040ac[];
+extern Settings gSave;
+extern int gSharedState[];
 extern unsigned short data_0210594c[];
-extern Text data_02102c90;
+extern Text gTextState;
 extern const char data_ov002_022cc8e0[];
 extern const Digit data_ov002_022ca528;
 
-extern void func_02001d0c(Text *text, int columns, int rows);
-extern void func_02001d68(int mode);
-extern int func_02001e5c(void *text);
-extern void func_02001e94(Dims02001e94 *size, unsigned short *dst, int tile, int color);
-extern void func_02005088(Text *text, const char *string, char *dst, int x, int y, int font);
+extern void Text_InitArea(Text *text, int columns, int rows);
+extern void Text_SetLanguage(int mode);
+extern int Text_IsFinished(void *text);
+extern void Text_WriteMap(Dims02001e94 *size, unsigned short *dst, int tile, int color);
+extern void Text_DrawWithOutline(Text *text, const char *string, char *dst, int x, int y, int font);
 extern unsigned int func_02011780(int i);
-extern const char *func_0202c0c0(int id);
+extern const char *GameText_Get(int id);
 extern int func_ov002_022b03f4(int v);
 extern int func_ov002_022b18a0(State *p, int kind);
 
-#define RULE ((data_02104f4c.flags & 0x1f00000) >> 20)
+#define RULE ((gSave.flags & 0x1f00000) >> 20)
 
 int func_ov002_022b1bac(State *p, int index, int kind)
 {
@@ -72,27 +72,27 @@ int func_ov002_022b1bac(State *p, int index, int kind)
         }
         p->cards[index + 0x60] = kind;
         dst = (char *)G2S_GetBG2CharPtr() + 0x40 + index * 0x680;
-        func_02001d0c(&data_02102c90, 26, 2);
+        Text_InitArea(&gTextState, 26, 2);
         MIi_CpuClearFast(0, dst, 0x680);
         if (kind == 1 && RULE == 4) {
             int rate, bonus;
             rate = data_0210594c[0x4c] * 4 + 102;
-            bonus = func_02011780(data_021040ac[0x2e9]);
-            sprintf(rateText, data_ov002_022cc8e0, func_0202c0c0(kind + 0x838), bonus, rate);
-            func_02005088(&data_02102c90, rateText, dst, 1, 2, 12);
+            bonus = func_02011780(gSharedState[0x2e9]);
+            sprintf(rateText, data_ov002_022cc8e0, GameText_Get(kind + 0x838), bonus, rate);
+            Text_DrawWithOutline(&gTextState, rateText, dst, 1, 2, 12);
         } else if (kind == 0x75 && RULE == 1) {
-            sprintf(amountText, data_ov002_022cc8e0, func_0202c0c0(kind + 0x838), p->amount, data_0210594c[0x40] * 4 + 102);
-            func_02005088(&data_02102c90, amountText, dst, 1, 2, 12);
+            sprintf(amountText, data_ov002_022cc8e0, GameText_Get(kind + 0x838), p->amount, data_0210594c[0x40] * 4 + 102);
+            Text_DrawWithOutline(&gTextState, amountText, dst, 1, 2, 12);
         } else {
             switch (kind) {
             case 1:
-                func_02005088(&data_02102c90, func_0202c0c0(kind + 0x838), dst, 1, 2, 12);
+                Text_DrawWithOutline(&gTextState, GameText_Get(kind + 0x838), dst, 1, 2, 12);
                 break;
             case 2:
-                func_02005088(&data_02102c90, func_0202c0c0(0x8b7), dst, 1, 2, 12);
+                Text_DrawWithOutline(&gTextState, GameText_Get(0x8b7), dst, 1, 2, 12);
                 break;
             default:
-                func_02005088(&data_02102c90, func_0202c0c0(kind + 0x837), dst, 1, 2, 12);
+                Text_DrawWithOutline(&gTextState, GameText_Get(kind + 0x837), dst, 1, 2, 12);
                 break;
             }
         }
@@ -103,31 +103,31 @@ int func_ov002_022b1bac(State *p, int index, int kind)
             color = 4;
         else if (func_ov002_022b03f4(kind - 4))
             color = 2;
-        if (!func_02001e5c(&data_02102c90) || data_02102c90.width >= 182 || kind == 1 || kind == 2) {
-            func_02001e94(&data_02102c90.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
+        if (!Text_IsFinished(&gTextState) || gTextState.width >= 182 || kind == 1 || kind == 2) {
+            Text_WriteMap(&gTextState.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
             index = (index + 1) & 15;
             p->cards[index + 0x60] = kind | 0x8000;
             dst = (char *)G2S_GetBG2CharPtr() + 0x40 + index * 0x680;
             MIi_CpuClearFast(0, dst, 0x680);
-            if (!func_02001e5c(&data_02102c90))
-                func_02005088(&data_02102c90, data_02102c90.rest, dst, 1, 2, 12);
+            if (!Text_IsFinished(&gTextState))
+                Text_DrawWithOutline(&gTextState, gTextState.rest, dst, 1, 2, 12);
             rows++;
         }
         int value = func_ov002_022b18a0(p, kind);
         if (kind == 1 || kind == 2 || kind == 0x75 || value > 0) {
             int x;
-            func_02001d68(0);
+            Text_SetLanguage(0);
             x = 194;
             do {
                 digit = data_ov002_022ca528;
                 digit.bytes[1] += value % 10;
-                func_02005088(&data_02102c90, digit.bytes, dst, x, 2, 12);
+                Text_DrawWithOutline(&gTextState, digit.bytes, dst, x, 2, 12);
                 value /= 10;
                 x -= 10;
             } while (value != 0);
-            func_02001d68(data_02104f4c.mode);
+            Text_SetLanguage(gSave.mode);
         }
-        func_02001e94(&data_02102c90.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
+        Text_WriteMap(&gTextState.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
     }
     return rows;
 }

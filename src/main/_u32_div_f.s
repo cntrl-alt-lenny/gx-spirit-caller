@@ -4,10 +4,12 @@
 
         .text
         .global _u32_div_f
+        .global .L_020b3a84             ; _ull_mod enters here
         .arm
 _u32_div_f:
     cmp r1, #0x0
     bxeq lr
+.L_020b3a84:
     cmp r0, r1
     movcc r1, r0
     movcc r0, #0x0

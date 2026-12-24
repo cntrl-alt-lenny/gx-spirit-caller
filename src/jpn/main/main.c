@@ -1,14 +1,14 @@
 /* main: game entry point (C main), ARM-mode.
  *
  *     stmdb sp!, {r3, lr}
- *     bl func_02006378
- *     bl func_0200658c
+ *     bl Main_Init
+ *     bl Main_RunLoop
  *     ldmia sp!, {r3, pc}
  *
  * 4 ARM instructions = 16 bytes. Two calls into the game's init /
- * main-loop pair, then returns. The first (func_02006378, 0x190
+ * main-loop pair, then returns. The first (Main_Init, 0x190
  * bytes) is likely the NitroSDK / game init. The second
- * (func_0200658c, 0x250 bytes) is likely the top-level game loop —
+ * (Main_RunLoop, 0x250 bytes) is likely the top-level game loop —
  * on NDS, main typically never returns, so this function's return
  * path only runs in exceptional cases.
  *
@@ -17,10 +17,10 @@
  * a C `int main()` would emit. Matches the void signature.
  */
 
-extern void func_02006378(void);
-extern void func_0200658c(void);
+extern void Main_Init(void);
+extern void Main_RunLoop(void);
 
 void main(void) {
-    func_02006378();
-    func_0200658c();
+    Main_Init();
+    Main_RunLoop();
 }

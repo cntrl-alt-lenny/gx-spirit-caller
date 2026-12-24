@@ -1,7 +1,7 @@
 #include <nitro/pxi.h>
 
-extern void PXI_SetFifoRecvCallback(int code, void (*callback)(void));
-extern void CARDi_PulledOutCallback(void);
+extern void PXI_SetFifoRecvCallback(int code, void (*callback)(int a0, int cmd, int a2));
+extern void CARDi_PulledOutCallback(int a0, int cmd, int a2);
 extern int data_021a8c44;
 
 void CARD_InitPulledOutCallback(void) {

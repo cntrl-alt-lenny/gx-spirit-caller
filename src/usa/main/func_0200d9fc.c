@@ -19,8 +19,8 @@ extern int func_0200cf6c(Obj *,int);
 extern void func_0208e98c(struct M *m);
 extern void MI_SendGXCommand(u32,void *,u32);
 extern signed char data_020b4814[];
-extern u32 data_021023bc;
-extern unsigned short data_02186a08[];
+extern u32 gGxDmaChannel;
+extern unsigned short gObject3dState[];
 void func_0200d9fc(Obj *obj,int idx) {
  Node *node;
  int visible;
@@ -50,7 +50,7 @@ void func_0200d9fc(Obj *obj,int idx) {
      u32 *words;
      int j;
      int count=obj->lists[listidx].size>>2;
-     unsigned short color=data_02186a08[2];
+     unsigned short color=gObject3dState[2];
      words=obj->lists[listidx].words;
      j=0;
      for(;j<count;) {
@@ -65,7 +65,7 @@ void func_0200d9fc(Obj *obj,int idx) {
      *(volatile u32 *)0x04000440=2;
     }
     if(!obj->matrices) {
-     MI_SendGXCommand(data_021023bc,obj->lists[listidx].words,obj->lists[listidx].size);
+     MI_SendGXCommand(gGxDmaChannel,obj->lists[listidx].words,obj->lists[listidx].size);
     } else {
      u32 *words;
      int k;
@@ -89,7 +89,7 @@ void func_0200d9fc(Obj *obj,int idx) {
         if(c==0x14) break;
         k+=n+1;
        }
-       MI_SendGXCommand(data_021023bc,&words[j],(k-j)*4);
+       MI_SendGXCommand(gGxDmaChannel,&words[j],(k-j)*4);
        j=k;
       }
      }

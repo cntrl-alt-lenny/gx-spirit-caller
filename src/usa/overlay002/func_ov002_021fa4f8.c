@@ -9,7 +9,7 @@
  *     cmp r0, #0; movne r0, #1; moveq r0, #0    ; bool tail
  *     pop
  *
- * Sibling family: 4 picks (021fa4f8, 02203d04, 022053e0, 0220a6c8).
+ * Sibling family: 4 picks (021fa4f8, 02203d04, Ov002_CanActivateMonsterRelief, 0220a6c8).
  */
 extern int func_ov002_021f495c(int self, int arg);
 extern int func_ov002_021f4910(int self, int arg);

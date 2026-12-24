@@ -13,22 +13,22 @@ int func_0204bbd8(int mask) {
     int n_other = 0;
     int n_selected = 0;
     int i;
-    for (i = 1; i <= func_0204987c()->count; i++) {
-        if (mask & (1 << *(unsigned char *)((char *)func_0204987c() + i + 0x2c8))) {
-            selected[n_selected] = func_0204987c()->unkf4[i]; n_selected++;
+    for (i = 1; i <= DwcMatch_GetWork()->count; i++) {
+        if (mask & (1 << *(unsigned char *)((char *)DwcMatch_GetWork() + i + 0x2c8))) {
+            selected[n_selected] = DwcMatch_GetWork()->unkf4[i]; n_selected++;
         } else {
-            other[n_other] = func_0204987c()->unkf4[i]; n_other++;
+            other[n_other] = DwcMatch_GetWork()->unkf4[i]; n_other++;
         }
     }
     for (i = 0; i < n_selected; i++) {
         func_0204ea5c(16, selected[i], 0, 0, other, n_other);
         if (func_0204d3c4() != 0) return 0;
     }
-    func_0204987c()->unk1a0 = 2;
+    DwcMatch_GetWork()->unk1a0 = 2;
     for (i = 0; i < n_other; i++) {
         int slot = func_0204b0c0(other[i], 0);
         if (slot != 255) func_02046ad0(slot);
     }
-    func_0204987c()->unk1a0 = 0;
+    DwcMatch_GetWork()->unk1a0 = 0;
     return 1;
 }

@@ -60,12 +60,12 @@ int Ov016_PressCodeKey(CodeInput *input, int button) {
         own = joinWords(input->ownHigh, input->ownLow);
         if (own == entered) {
             PLAY_SOUND(SOUND_UNABLE);
-            Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, func_0202c0c0(TEXT_INVALID_CODE));
+            Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, GameText_Get(TEXT_INVALID_CODE));
             return 0;
         }
         if (DWC_CheckFriendKey(&data_02105b70, code) == 0) {
             PLAY_SOUND(SOUND_UNABLE);
-            Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, func_0202c0c0(TEXT_INVALID_CODE));
+            Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, GameText_Get(TEXT_INVALID_CODE));
             return 0;
         }
 
@@ -73,7 +73,7 @@ int Ov016_PressCodeKey(CodeInput *input, int button) {
         for (index = 0; index < MAX_FRIENDS; index++, friend++) {
             if (code == DWC_GetFriendKey(friend)) {
                 PLAY_SOUND(SOUND_UNABLE);
-                Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, func_0202c0c0(TEXT_CODE_KNOWN));
+                Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, GameText_Get(TEXT_CODE_KNOWN));
                 return 0;
             }
             if (friend->isUsed == 0) {
@@ -90,12 +90,12 @@ int Ov016_PressCodeKey(CodeInput *input, int button) {
             friend->lastMet = func_02007218();
             friend->isUsed = 1;
             PLAY_SOUND(SOUND_DECIDE);
-            Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, func_0202c0c0(TEXT_CODE_RECORDED));
+            Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, GameText_Get(TEXT_CODE_RECORDED));
             input->friendAdded = data->friendsChanged = 1;
             return 0;
         }
         PLAY_SOUND(SOUND_UNABLE);
-        Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, func_0202c0c0(TEXT_ROSTER_FULL));
+        Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, GameText_Get(TEXT_ROSTER_FULL));
         return 0;
     }
     default: {

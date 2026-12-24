@@ -26,13 +26,13 @@ struct Func0204b0a8Target {
     int f508;
 };
 
-extern struct Func0204b0a8Target *func_020498f0(void);
+extern struct Func0204b0a8Target *DwcMatch_GetWork(void);
 
 void func_0204b0a8(void) {
     long long v;
     struct Func0204b0a8Target *p;
-    func_020498f0()->f429 = 0;
-    p = func_020498f0();
+    DwcMatch_GetWork()->f429 = 0;
+    p = DwcMatch_GetWork();
     v = OS_GetTick();
     p->f504 = (int)v;
     p->f508 = (int)(v >> 32);

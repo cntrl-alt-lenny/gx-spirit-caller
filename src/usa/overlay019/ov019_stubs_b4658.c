@@ -2,5 +2,5 @@
 void Ov019_ConstructInfo(int unused0) {
 }
 
-void Ov019_DestructInfo(void) {
+void Ov019_DestructInfo(void *unused) {
 }

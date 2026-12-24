@@ -1,10 +1,10 @@
 extern int func_02030808(int a);
-extern int func_0203058c(int a);
-extern int func_ov002_021bb90c(int player, int id);
+extern int Card_IsSpecialSummonOnly(int a);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int func_02031838(int a);
 extern int func_ov002_021ca3f0(int a, int b);
 
-/* func_ov002_021ca440: guard chain (02030808/0203058c on arg1), then a
+/* func_ov002_021ca440: guard chain (02030808/Card_IsSpecialSummonOnly on arg1), then a
  * card-ID special-case dispatch: arg1 in {0x160f, 0x158b} takes the
  * L80 path, arg1 in [0x164a,0x164f] (a real 6-case switch in the
  * ground truth, all sharing one body) takes the L9c path, everything
@@ -14,7 +14,7 @@ int func_ov002_021ca440(int arg0, int arg1) {
     if (func_02030808(arg1) == 0) {
         return 0;
     }
-    if (func_0203058c(arg1) != 0) {
+    if (Card_IsSpecialSummonOnly(arg1) != 0) {
         return 0;
     }
 
@@ -43,7 +43,7 @@ check164a:
     }
 
 L80:
-    if (func_ov002_021bb90c(arg0, arg1) == 0) {
+    if (Ov002_CountFaceUpCardsOf(arg0, arg1) == 0) {
         goto Lbc;
     }
     return 0;
@@ -51,7 +51,7 @@ L80:
 L9c:
     {
         int v = func_02031838(arg1);
-        if (func_ov002_021bb90c(arg0, v) == 0) {
+        if (Ov002_CountFaceUpCardsOf(arg0, v) == 0) {
             return 0;
         }
     }

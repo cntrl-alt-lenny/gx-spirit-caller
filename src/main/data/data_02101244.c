@@ -3,7 +3,7 @@
  * array size > literal length)).
  * Reader(s): func_02060000 (relocs.txt from:0x020601b0 kind:load
  * to:0x02101244); func_020602c4 (relocs.txt from:0x020603b0 kind:load
- * to:0x02101244); func_020604b0 (relocs.txt from:0x02060518 kind:load
+ * to:0x02101244); Gpi_CopyString (relocs.txt from:0x02060518 kind:load
  * to:0x02101244).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02101244-0x02101254.

@@ -18,8 +18,8 @@ typedef struct {
 } Pair;
 
 extern char data_ov002_022cf0c8[];
-extern Pair data_ov002_022cd314;
-extern int func_ov002_021c8860(int player, int slot);
+extern Pair gOv002_Battle;
+extern int Ov002_GetSlotType(int player, int slot);
 
 int func_ov002_022040ac(Obj *self) {
     int val = *(int *)(data_ov002_022cf0c8 + (self->bit0 & 1) * 0x868 + self->idx * 0x14);
@@ -30,15 +30,15 @@ int func_ov002_022040ac(Obj *self) {
     if (self->kind != 13) {
         return 1;
     }
-    if (data_ov002_022cd314.a == bit && data_ov002_022cd314.c == idx) {
-        r = func_ov002_021c8860(data_ov002_022cd314.b, data_ov002_022cd314.d);
+    if (gOv002_Battle.a == bit && gOv002_Battle.c == idx) {
+        r = Ov002_GetSlotType(gOv002_Battle.b, gOv002_Battle.d);
         if (r != 0 && r == val) {
             return 1;
         }
         return 0;
     }
-    if (data_ov002_022cd314.b == bit && data_ov002_022cd314.d == idx) {
-        r = func_ov002_021c8860(data_ov002_022cd314.a, data_ov002_022cd314.c);
+    if (gOv002_Battle.b == bit && gOv002_Battle.d == idx) {
+        r = Ov002_GetSlotType(gOv002_Battle.a, gOv002_Battle.c);
         if (r != 0 && r == val) {
             return 1;
         }

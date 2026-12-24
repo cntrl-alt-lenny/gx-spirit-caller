@@ -1,7 +1,6 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-/* The existing C thunk loses its ABI: assembly passes two ints and reads r0. */
 extern int func_0208bec0(int a, int b);
 void bindMdlTex_Internal_(char *hdr, char *blk, char *ctx, u32 *found)
 {

@@ -1,10 +1,10 @@
 extern struct { char _pad0[4]; int f4; } data_ov002_022cd73c;
 extern struct { char _pad0[0xd04]; int fd04; } data_ov002_022d016c;
-extern int func_ov002_021c9a08();
+extern int Ov002_CountCardsInArea(unsigned int side, int kind);
 
 int func_ov002_022591e4(int a, int b)
 {
-    if (func_ov002_021c9a08(a, b) != 0) {
+    if (Ov002_CountCardsInArea(a, b) != 0) {
         switch (b) {
         case 13:
             if (data_ov002_022d016c.fd04 == 3) {

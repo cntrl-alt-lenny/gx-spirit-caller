@@ -14,6 +14,6 @@
 #define SECURITY_KINDS 3
 #define SIGNAL_LEVELS 4
 
-extern u16 data_ov004_02293bb0;     /* pixels scrolled */
+extern u16 gOv004_AccessPointScroll;     /* pixels scrolled */
 
 #endif

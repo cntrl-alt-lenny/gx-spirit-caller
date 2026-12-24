@@ -1,35 +1,38 @@
-/* data_020e5c60 (104 bytes, main .data, cm-restock-carve-7): opaque 26-word array,
- * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
- * against config/eur/arm9/relocs.txt for every relocated word (12/26
- * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_ov002_022b5590.s (ov002, opaque .word literal load)
- */
+/* data_020e5c60: the second script that func_ov002_022b5590 opens. */
+#include "game/script_player.h"
 
-unsigned int data_020e5c60[26] = {
-    0xf1000000,
-    0x020e5cc8,  /* -> data_020e5cc8 */
-    0x00000003,
-    0x020e5cf0,  /* -> data_020e5cf0 */
-    0x00000003,
-    0x020e5d20,  /* -> data_020e5d20 */
-    0x00000003,
-    0x020e5d50,  /* -> data_020e5d50 */
-    0x00000003,
-    0x020e5d80,  /* -> data_020e5d80 */
-    0x00000003,
-    0x020e5db0,  /* -> data_020e5db0 */
-    0x00000003,
-    0x020e5de0,  /* -> data_020e5de0 */
-    0x00000003,
-    0x020e5e10,  /* -> data_020e5e10 */
-    0x00000003,
-    0x020e5e40,  /* -> data_020e5e40 */
-    0x00000003,
-    0x020e5e70,  /* -> data_020e5e70 */
-    0x00000003,
-    0x020e5fc8,  /* -> data_020e5fc8 */
-    0x00000003,
-    0x020e64e8,  /* -> data_020e64e8 */
-    0x00000003,
-    0xf0000000,
+extern char data_020e5cc8[];
+extern char data_020e5cf0[];
+extern char data_020e5d20[];
+extern char data_020e5d50[];
+extern char data_020e5d80[];
+extern char data_020e5db0[];
+extern char data_020e5de0[];
+extern char data_020e5e10[];
+extern char data_020e5e40[];
+extern char data_020e5e70[];
+extern char data_020e5fc8[];
+extern char data_020e64e8[];
+
+struct {
+    unsigned int begin;
+    ScriptPart parts[12];
+    unsigned int end;
+} data_020e5c60 = {
+    SCRIPT_BEGIN,
+    {
+        { data_020e5cc8, 3 },
+        { data_020e5cf0, 3 },
+        { data_020e5d20, 3 },
+        { data_020e5d50, 3 },
+        { data_020e5d80, 3 },
+        { data_020e5db0, 3 },
+        { data_020e5de0, 3 },
+        { data_020e5e10, 3 },
+        { data_020e5e40, 3 },
+        { data_020e5e70, 3 },
+        { data_020e5fc8, 3 },
+        { data_020e64e8, 3 },
+    },
+    SCRIPT_END,
 };

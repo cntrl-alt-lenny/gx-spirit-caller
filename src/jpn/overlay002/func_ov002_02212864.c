@@ -12,11 +12,11 @@ struct Hdr {
 extern s32 data_ov002_022cd664[];
 extern s32 data_ov002_022ce1a8[];
 
-extern int func_ov002_021ae3a4(s32 a);
-extern void func_ov002_021d70f0(s32 a, s32 b, s32 c);
-extern int func_ov002_0221283c();
+extern int Ov002_AskYesNo(s32 a);
+extern void Ov002_QueueMoveCopyHandToDeck(s32 a, s32 b, s32 c);
+extern int func_ov002_0221283c(int arg0, int arg1);
 extern void func_ov002_02259204(void *fn);
-extern s32 func_ov002_0225930c(void);
+extern s32 Ov002_IsTargetPicked(void);
 
 s32 func_ov002_02212864(struct Hdr *arg)
 {
@@ -31,7 +31,7 @@ s32 func_ov002_02212864(struct Hdr *arg)
         if (data_ov002_022cf08c.players[arg->b0 & 1].handCount == 0) {
             return 0;
         }
-        func_ov002_021ae3a4(0x1e);
+        Ov002_AskYesNo(0x1e);
         return 0x7f;
     case 0x7f:
         if (data_ov002_022cf08c.dialogResult == 0) {
@@ -40,8 +40,8 @@ s32 func_ov002_02212864(struct Hdr *arg)
         func_ov002_02259204(func_ov002_0221283c);
         return 0x7e;
     case 0x7e:
-        if (func_ov002_0225930c() != 0) {
-            func_ov002_021d70f0(arg->b0, data_ov002_022cf08c.selectedIndex, 0);
+        if (Ov002_IsTargetPicked() != 0) {
+            Ov002_QueueMoveCopyHandToDeck(arg->b0, data_ov002_022cf08c.selectedIndex, 0);
         }
         return 0x80;
     }

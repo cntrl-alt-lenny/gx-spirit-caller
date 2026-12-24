@@ -3,9 +3,9 @@ typedef struct {
     unsigned int  flags;
 } obj_02033770_t;
 
-extern void func_02032b30(void);
-extern void func_02032bfc(void);
-extern int func_02046e80(int a, void (*f1)(void), obj_02033770_t *o1, void (*f2)(void),
+extern void func_02032b30(int a, int b, int c, int d, int e, void *o);
+extern void func_02032bfc(int a, void *ctx, int c, int d);
+extern int func_02046e80(int a, void (*f1)(int a, int b, int c, int d, int e, void *o), obj_02033770_t *o1, void (*f2)(int a, void *ctx, int c, int d),
                          obj_02033770_t *o2);
 
 int func_02033770(obj_02033770_t *o, int a) {

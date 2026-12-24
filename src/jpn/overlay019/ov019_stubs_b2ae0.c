@@ -2,5 +2,5 @@
 void Ov019_ConstructList(int unused0) {
 }
 
-void Ov019_DestructList(void) {
+void Ov019_DestructList(void *unused) {
 }

@@ -52,29 +52,29 @@ typedef struct {
     u8 refused;
 } Keyboard;
 
-extern Keyboard *data_ov004_022938bc;
+extern Keyboard *gOv004_Keyboard;
 
 /* Corners of the character keys, function keys and buttons, and their sizes. */
-extern const UiPoint data_ov004_02208e0c[KEYBOARD_CHAR_KEYS];
-extern const UiPoint data_ov004_02208dec[KEYBOARD_FUNCTION_KEYS];
-extern const UiPoint data_ov004_02208de4[KEYBOARD_BUTTONS];
-extern const UiPoint data_ov004_02208dc0;
-extern const UiPoint data_ov004_02208dfc[KEYBOARD_FUNCTION_KEYS];
-extern const UiPoint data_ov004_02208dbc;
+extern const UiPoint gOv004_KeyCorners[KEYBOARD_CHAR_KEYS];
+extern const UiPoint gOv004_FunctionKeyCorners[KEYBOARD_FUNCTION_KEYS];
+extern const UiPoint gOv004_KeyboardButtonCorners[KEYBOARD_BUTTONS];
+extern const UiPoint gOv004_KeySize;
+extern const UiPoint gOv004_FunctionKeySizes[KEYBOARD_FUNCTION_KEYS];
+extern const UiPoint gOv004_KeyboardButtonSize;
 /* The function keys' two tables again, from the space key on. */
-extern const UiPoint data_ov004_02208df4[2];
-extern const UiPoint data_ov004_02208e04[2];
+extern const UiPoint gOv004_SpaceKeyCorner[2];
+extern const UiPoint gOv004_SpaceKeySize[2];
 
 /* Moves the cursor to the key next to it: 0 left, 1 up, 2 right, 3 down. */
-extern void func_ov004_021e429c(int direction);
+extern void Ov004_MoveKeyboardCursor(int direction);
 /* Moves a row to `y`: 0 to 3 the characters', 4 the two buttons'. */
-extern void func_ov004_021e4964(int layout, int row, int y);
+extern void Ov004_PlaceKeyboardRow(int page, int row, int y);
 /* Switches to a layout. */
-extern void func_ov004_021e48d8(int layout);
+extern void Ov004_SetKeyboardLayout(int mode);
 /* Caps and shift, on or off. */
-extern void func_ov004_021e50cc(void);
-extern void func_ov004_021e5094(void);
+extern void Ov004_ToggleCaps(void);
+extern void Ov004_ToggleShift(void);
 /* Lights a key, -1 for none. */
-extern void func_ov004_021e4e3c(int key);
+extern void Ov004_LightKey(int a);
 
 #endif

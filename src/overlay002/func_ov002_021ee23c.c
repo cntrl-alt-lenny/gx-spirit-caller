@@ -5,9 +5,9 @@ struct Ov002Self {
     u16 b0 : 1;
 };
 
-extern int func_ov002_021c1a2c(int player, int idx, int v);
+extern int Ov002_CanChangeControl(int player, int idx, int v);
 extern int func_ov002_021c1e44(struct Ov002Self *self, int player, int idx);
-extern int func_ov002_021c84e0(int player, int slot);
+extern int Ov002_GetSlotLevel(int player, int slot);
 
 int func_ov002_021ee23c(struct Ov002Self *self, int player, int idx) {
     Ov002CardWord *slot;
@@ -26,11 +26,11 @@ int func_ov002_021ee23c(struct Ov002Self *self, int player, int idx) {
     if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) {
         return 0;
     }
-    if (func_ov002_021c1a2c(player, idx, self->f0) == 0) {
+    if (Ov002_CanChangeControl(player, idx, self->f0) == 0) {
         return 0;
     }
     if (func_ov002_021c1e44(self, player, idx) != 0) {
         return 0;
     }
-    return func_ov002_021c84e0(player, idx) <= 3;
+    return Ov002_GetSlotLevel(player, idx) <= 3;
 }

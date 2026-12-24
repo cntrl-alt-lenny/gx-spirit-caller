@@ -14,8 +14,8 @@ typedef struct {
     Q q;
 } Obj;
 
-extern void func_0201e7ac(void *p, int unused1);
-extern void func_0201e798(void *p, int value);
+extern void CellAnimation_SetFrame(void *p, int unused1);
+extern void CellAnimation_SetActive(void *p, int value);
 
 int func_02029b18(Obj *o, int a, int b, int idx, int c) {
     unsigned int frame = c;
@@ -33,8 +33,8 @@ int func_02029b18(Obj *o, int a, int b, int idx, int c) {
             second = (unsigned short)b;
             do {
                 v = q->ptrs[i];
-                func_0201e7ac(v, value);
-                func_0201e798(v, 1);
+                CellAnimation_SetFrame(v, value);
+                CellAnimation_SetActive(v, 1);
                 q->h70[i] = first;
                 q->ha0[i] = second;
                 i++;
@@ -42,8 +42,8 @@ int func_02029b18(Obj *o, int a, int b, int idx, int c) {
         }
     } else {
         v = q->ptrs[idx];
-        func_0201e7ac(v, (unsigned short)frame);
-        func_0201e798(v, 1);
+        CellAnimation_SetFrame(v, (unsigned short)frame);
+        CellAnimation_SetActive(v, 1);
         q->h70[idx] = a;
         q->ha0[idx] = b;
     }

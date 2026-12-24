@@ -1,7 +1,7 @@
 /* data_020c64c4 (48 bytes, 4-aligned): OS_SPrintf-style format string.
  * "StartParent - child (aid 0x%x) disconnected\n" (44 chars + NUL,
  * zero-padded to 48 bytes (automatic from array size > literal length)).
- * Reader(s): func_0201f34c (relocs.txt from:0x0201f4c8 kind:load
+ * Reader(s): Wh_OnParentEvent (relocs.txt from:0x0201f4c8 kind:load
  * to:0x020c64c4).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c64c4-0x020c64f4.

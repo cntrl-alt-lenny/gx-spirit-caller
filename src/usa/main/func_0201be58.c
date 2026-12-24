@@ -1,6 +1,6 @@
 /* func_0201be58: hard-tier forwarder — getter for field at offset 0x918
  * in the state singleton returned by `GetSystemWork`. Sibling of
- * func_02018f4c/func_02018f5c — the 0x918/0x91c/0x920 triple are
+ * Story_GetChapter/Story_GetPart — the 0x918/0x91c/0x920 triple are
  * adjacent u32 fields in the same struct.
  *
  *     stmdb sp!, {r3, lr}

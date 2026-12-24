@@ -30,12 +30,12 @@ typedef struct {
 
 extern int send_client_hello(Obj_02074cdc_t *a);
 extern int parse_record(Obj_02074cdc_t *a);
-extern int create_key_block(Target_t *t);
+extern void create_key_block(Target_t *t);
 extern int mustget_change_cipher_spec_and_finished(Obj_02074cdc_t *a);
-extern int send_change_cipher_spec_and_finished(Obj_02074cdc_t *a);
-extern int send_client_key_exchange(Obj_02074cdc_t *a);
-extern int create_master_secret(Target_t *t);
-extern int cache_session(Target_t *t, int field_1c, unsigned short field_18);
+extern void send_change_cipher_spec_and_finished(Obj_02074cdc_t *a);
+extern void send_client_key_exchange(Obj_02074cdc_t *a);
+extern void create_master_secret(Target_t *t);
+extern void cache_session(Target_t *t, int field_1c, unsigned short field_18);
 
 int ssl_connect_try(Obj_02074cdc_t *a) {
     Target_t *t = a->target;

@@ -1,3 +1,4 @@
+#include <nitro/fs_inner.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
@@ -18,13 +19,11 @@ struct Obj {
     int pad10;
     int result;
 };
-/* The IRQ primitive returns the saved mask in r0 as read by the original caller. */
-extern void FSi_ReleaseCommand(void *self, int param2);
-extern int (*data_020c35cc[])(Obj *);
 
 static inline int is_async(Obj *obj) { if (obj->flags & 4) return 1; else return 0; }
 
-int FSi_TranslateCommand(Obj *obj, int index) {
+int FSi_TranslateCommand(void *file, int index) {
+    Obj *obj = file;
     int result;
     unsigned int bit = 1U << index;
     State *state = obj->state;
@@ -63,11 +62,3 @@ int FSi_TranslateCommand(Obj *obj, int index) {
     }
     return result;
 }
-
-
-
-
-
-
-
-

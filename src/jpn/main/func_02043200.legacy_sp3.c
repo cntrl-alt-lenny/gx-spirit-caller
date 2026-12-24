@@ -2,7 +2,7 @@
 
 extern char *data_0219d910;
 extern void *data_0219d91c;
-extern void func_02041e50(void);
+extern void func_02041e50(void *);
 extern void func_02040384(void);
 
 void func_02043200(void) {
@@ -10,7 +10,7 @@ void func_02043200(void) {
         return;
     }
     if (data_0219d91c != 0) {
-        func_02041e50();
+        func_02041e50(data_0219d91c);
     }
     func_02040384();
     if (*(int *)(data_0219d910 + 0x1188) != 0) {

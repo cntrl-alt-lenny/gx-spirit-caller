@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_ov002_022536e8(int b0, int f0, int idx);
+extern int Ov002_CountListableCards(int b0, int f0, int idx);
 extern char data_ov002_022cf178[];
 
 struct Self02205f80 { unsigned short f0; unsigned short b0 : 1; };
@@ -10,7 +10,7 @@ int func_ov002_02205f80(struct Self02205f80 *self) {
     unsigned int idx;
     unsigned int count;
     b0 = self->b0;
-    if (((int (*)(int))func_ov002_021ca2b8)(b0) == 0) {
+    if (((int (*)(int))Ov002_CanSpecialSummon)(b0) == 0) {
         return 0;
     }
     b0 = self->b0;
@@ -18,7 +18,7 @@ int func_ov002_02205f80(struct Self02205f80 *self) {
     idx = 0;
     if (count > idx) {
         do {
-            if (func_ov002_022536e8(b0, self->f0, idx) != 0) {
+            if (Ov002_CountListableCards(b0, self->f0, idx) != 0) {
                 return 1;
             }
             idx++;

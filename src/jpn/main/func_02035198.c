@@ -12,10 +12,10 @@ typedef struct {
     unsigned int   f_54;
 } state_020351e8_t;
 
-extern state_020351e8_t data_0219b200;
+extern state_020351e8_t gSound;
 
 void func_02035198(void) {
-    if ((data_0219b200.f_12 & 0x8000u) == 0) return;
-    data_0219b200.f_6++;
-    data_0219b200.f_54++;
+    if ((gSound.f_12 & 0x8000u) == 0) return;
+    gSound.f_6++;
+    gSound.f_54++;
 }

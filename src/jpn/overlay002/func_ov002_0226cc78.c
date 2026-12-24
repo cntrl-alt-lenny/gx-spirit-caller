@@ -2,7 +2,7 @@
 
 extern int data_ov002_022cd664[];
 extern int func_ov002_021ae510(int x, int y);
-extern int func_ov002_021c8860(int player, int slot);
+extern int Ov002_GetSlotType(int player, int slot);
 extern int func_ov002_02281c68(int a, int b);
 int func_ov002_0226cc78(int a, int b) {
     int mask;
@@ -14,7 +14,7 @@ int func_ov002_0226cc78(int a, int b) {
             for (i = 0; i < 2; i++) {
                 for (j = 0; j <= 4; j++) {
                     if (data_ov002_022cf08c.players[i & 1].slots[j].card.id != 0 && data_ov002_022cf08c.players[i & 1].slots[j].active != 0)
-                        mask |= 1 << func_ov002_021c8860(i, j);
+                        mask |= 1 << Ov002_GetSlotType(i, j);
                 }
             }
         }

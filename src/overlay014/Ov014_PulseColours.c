@@ -2,7 +2,7 @@
 
 /* Writes some colours that become white and go back again, once in 64 frames. */
 int Ov014_PulseColours(CharaMakeMenu *menu, u16 *dest, const u16 *colours, int count, int unk4) {
-    int phase = data_021040ac.frame & 63;
+    int phase = gSharedState.frame & 63;
     int i;
 
     for (i = 0; i < count; i++) {

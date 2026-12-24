@@ -28,7 +28,7 @@ int Ov009_UpdateKeypad(Keypad *keypad) {
             DISPCNT &= ~PLANES_MASK;
             DB_DISPCNT &= ~PLANES_MASK;
         }
-        if (func_020215d8(keypad->script) == 0) {
+        if (Script_IsOpen(keypad->script) == 0) {
             isOver = 1;
         }
         keypad->timer++;

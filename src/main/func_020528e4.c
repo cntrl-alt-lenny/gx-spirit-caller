@@ -4,7 +4,7 @@
  * data_0219e3ec table before returning 1.
  */
 
-extern int func_02045280(void);
+extern int Dwc_HasError(void);
 extern int func_020469d0(int a0);
 extern void func_0205230c(void *self, int a, int b, int c);
 extern char *data_0219e3ec;
@@ -13,7 +13,7 @@ int func_020528e4(void *a0, int a1, int a2) {
     unsigned short lim;
     void (*cb)(int, void *);
 
-    if (func_02045280() != 0) {
+    if (Dwc_HasError() != 0) {
         return 0;
     }
     if (func_020469d0((int)a0) == 0) {

@@ -19,6 +19,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
@@ -625,6 +626,27 @@ class TestSynthesizeDataSymbolName(unittest.TestCase):
             synthesize_data_symbol_name("ov022", 0x021ab9bc),
             "data_ov022_021ab9bc",
         )
+
+
+class TestRelocsWithAnOffset(unittest.TestCase):
+    """`to:S add:N` means S + N: S pairs with the other region's S only when N is the same."""
+
+    def _map(self, eur_add: str, usa_add: str):
+        with tempfile.TemporaryDirectory() as folder, patch.object(port_to_region, "ROOT", Path(folder)):
+            for region, to, add in (("eur", "02000100", eur_add), ("usa", "02000200", usa_add)):
+                path = Path(folder) / f"config/{region}/arm9/relocs.txt"
+                path.parent.mkdir(parents=True)
+                path.write_text(f"from:0x02000010 kind:load to:0x{to}{add} module:main\n")
+            tables = [port_to_region.load_full_relocs(region)["main"] for region in ("eur", "usa")]
+        func = SimpleNamespace(addr=0x02000000, size=0x20)
+        return port_to_region.derive_data_address_mapping(func, func, *tables)
+
+    def test_only_the_same_offset_pairs(self):
+        pair = {("main", 0x02000100): ("main", 0x02000200)}
+        self.assertEqual(self._map("", ""), pair)
+        self.assertEqual(self._map(" add:-0x11", " add:-0x11"), pair)
+        self.assertEqual(self._map(" add:-0x11", ""), {})
+        self.assertEqual(self._map(" add:-0x11", " add:0x4"), {})
 
 
 class TestNormalizeModuleName(unittest.TestCase):

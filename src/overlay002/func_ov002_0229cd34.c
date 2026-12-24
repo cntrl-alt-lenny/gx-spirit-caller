@@ -1,10 +1,10 @@
-/* func_ov002_0229cd34: minimal pass-through thunk to func_020347b8.
+/* func_ov002_0229cd34: minimal pass-through thunk to Link_IsConnected.
  * Cross-module thunk (overlay → main). Tests whether mwcc-C also handles
  * cross-module pool relocs cleanly (.s pipeline tripped on these in wave 9).
  */
 
-extern int func_020347b8(void);
+extern int Link_IsConnected(void);
 
 int func_ov002_0229cd34(void) {
-    return func_020347b8();
+    return Link_IsConnected();
 }

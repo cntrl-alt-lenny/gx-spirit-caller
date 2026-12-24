@@ -1,6 +1,6 @@
 /* data_020c6a38 (20 bytes, 4-aligned): string constant.
  * "bin/CARD_Name_R.bin" (19 chars + NUL).
- * Reader(s): func_0202b1a8 (relocs.txt from:0x0202b290 kind:load
+ * Reader(s): Card_GetRubyName (relocs.txt from:0x0202b290 kind:load
  * to:0x020c6a38).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6a38-0x020c6a4c.

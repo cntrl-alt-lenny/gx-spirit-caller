@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
 
 extern char data_ov002_022cd444[];
-extern int func_ov002_021bc920(int self, int id, int player, int slot);
+extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
 extern int func_ov002_021c9d34(int arg0);
 extern int func_ov002_02271988(int arg0, int arg1, int arg2);
 extern void func_ov002_0227aaac(int a, int b);
@@ -26,7 +26,7 @@ int func_ov002_02298cbc(int player, int index, int flag) {
                 return 0;
             }
         }
-        if (func_ov002_021bc920(player, id, (unsigned char)r, ((u16)r >> 8) & 0xff) != 0) {
+        if (Ov002_CountsAsTwoTributes(player, id, (unsigned char)r, ((u16)r >> 8) & 0xff) != 0) {
             list[i++] = r;
         }
         list[i++] = r;

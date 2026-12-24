@@ -1,11 +1,11 @@
 extern char *GetSystemWork(void);
-extern int func_020190ec(void);
-extern int func_020139c4(void);
-extern void func_0201aabc(int a);
-extern int func_02019664(void);
-extern void func_0201aaf4(int a);
-extern void func_0201b7b4(void);
-extern int func_0201b7e0(void *obj);
+extern int SysWork_IsWeekday(void);
+extern int SysWork_GetTimeSlot(void);
+extern void SysWork_OpenPlace(int a);
+extern int SysWork_GetPlace(void);
+extern void Academy_ClosePlace(int a);
+extern void SysWork_MarkStoryDay(void);
+extern int StoryEvent_GetTrigger(void *obj);
 
 typedef struct {
     char pad_0[0x8d8];
@@ -23,18 +23,18 @@ void func_02017df0(void *self) {
 
     switch (sys->f920) {
     case 1:
-        if (func_020190ec() == 0) return;
-        if (func_020139c4() != 5) return;
+        if (SysWork_IsWeekday() == 0) return;
+        if (SysWork_GetTimeSlot() != 5) return;
         *(int *)((char *)self + 0x8) = 0x00280100;
-        func_0201aabc(0x7b);
+        SysWork_OpenPlace(0x7b);
         sys->f900 |= 0x1000000;
         break;
     case 2:
-        if (func_0201b7e0(self) != 3) return;
-        if (func_02019664() != 0x7b) return;
+        if (StoryEvent_GetTrigger(self) != 3) return;
+        if (SysWork_GetPlace() != 0x7b) return;
         *(int *)((char *)self + 0x8) = 0x00280200;
-        func_0201aaf4(0x7b);
-        func_0201b7b4();
+        Academy_ClosePlace(0x7b);
+        SysWork_MarkStoryDay();
         sys->f900 &= ~0x1000000;
         break;
     }

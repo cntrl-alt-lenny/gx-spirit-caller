@@ -8,9 +8,9 @@ extern Pair data_ov002_022d28fc[];
 extern void *func_ov002_022a6324(char *base, int idx, int type, int sub);
 extern int func_ov002_022b867c(char *self, int idx, int type, int sub, int *out);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, void *end);
-extern int func_02021660(Obj *o, int key, int idx);
-extern void func_020216b0(void *p, int index, int value);
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Script_FindObject(Obj *o, int key, int idx);
+extern void ScriptObject_SetValue(void *p, int index, int value);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 static inline int contains(Pair *p) {
     int i;
     for (i = 0; i < 16; i++, p++) {
@@ -36,20 +36,20 @@ int func_ov002_022bb294(char *self) {
         { Selection *selection = (Selection *)(self + 0xc6c);
         func_ov002_022b867c(self, selection->index, selection->type, selection->sub, end); }
         func_ov002_022bdb88(array, 0x39, entry->flag, start, end);
-        obj = (void *)func_02021660(*(Obj **)self, 1, 0);
-        func_020216b0(obj, 6, end[0]);
-        func_020216b0(obj, 7, end[1]);
-        func_020216b0(obj, 8, end[2] - 0x40);
-        func_020216b0(obj, 9, end[0]);
-        func_020216b0(obj, 10, 0x60);
-        func_020216b0(obj, 11, end[2] + 0x60);
+        obj = (void *)Script_FindObject(*(Obj **)self, 1, 0);
+        ScriptObject_SetValue(obj, 6, end[0]);
+        ScriptObject_SetValue(obj, 7, end[1]);
+        ScriptObject_SetValue(obj, 8, end[2] - 0x40);
+        ScriptObject_SetValue(obj, 9, end[0]);
+        ScriptObject_SetValue(obj, 10, 0x60);
+        ScriptObject_SetValue(obj, 11, end[2] + 0x60);
         *(int *)(self + 0xc60) = 1;
         *(int *)(self + 0xc64) = 0;
         break;
     }
     case 1: {
         Pair *array = data_ov002_022d28fc;
-        if (*(int *)(self + 0xc64) == 0x3c) func_02037208(0x3c, -1, 0, 1);
+        if (*(int *)(self + 0xc64) == 0x3c) Sound_PlayEffect(0x3c, -1, 0, 1);
         if (contains(array)) break;
         *(int *)(self + 0xc60) = 2;
         *(int *)(self + 0xc64) = 0;

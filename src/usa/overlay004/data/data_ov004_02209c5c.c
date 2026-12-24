@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov004_02209c5c = 0x273027;
+int gOv004_WorldTypeText0 = 0x273027;

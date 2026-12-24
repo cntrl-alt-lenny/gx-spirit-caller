@@ -13,11 +13,11 @@ typedef struct {
     u16 flag2 : 1;
 } Bits;
 extern char data_ov002_022cc21c[];
-extern void *func_02006bf0(void *a, int b, int c);
-extern int func_0201d428(Obj *o);
-extern int func_0201e564(void *a);
+extern void *File_Load(void *a, int b, int c);
+extern int GraphicsLoad_Init(Obj *o);
+extern int GraphicsLoad_Run(void *a);
 extern void Task_Invoke(void *p);
-extern int func_020371b8(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 void func_ov002_022a7f48(char *self, int side, int kind, int count) {
     unsigned int buf[10];
     Bits bits;
@@ -31,15 +31,15 @@ void func_ov002_022a7f48(char *self, int side, int kind, int count) {
     bits.flag2 = 0;
     *(Bits *)(self + 0x5c4 + (*(int *)(self + 0x5e4))++ * 2) = bits;
     *(int *)(self + 0x5e8) = 0x10;
-    h = func_02006bf0(data_ov002_022cc21c, 4, 0);
-    func_0201d428((Obj *)buf);
+    h = File_Load(data_ov002_022cc21c, 4, 0);
+    GraphicsLoad_Init((Obj *)buf);
     *(void **)((u8 *)buf + 0) = h;
     *(u16 *)((u8 *)buf + 0x14) = (*(u16 *)((u8 *)buf + 0x14) & ~0xf) | 9;
     *(int *)((u8 *)buf + 0xc) = 0xb980;
     *(short *)((u8 *)buf + 0x10) = -1;
-    func_0201e564(buf);
+    GraphicsLoad_Run(buf);
     Task_Invoke(h);
-    func_020371b8(0x36, -1, 0, 1);
+    Sound_PlayEffect(0x36, -1, 0, 1);
 }
 
 

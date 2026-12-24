@@ -6,11 +6,11 @@ struct State { char pad[0x494]; u32 start; u16 entries[128]; char gap[0x104]; in
 extern struct State data_ov002_022ce288;
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf180[];
-extern int func_0202de9c(int unused0);
+extern int Card_GetFrame(int unused0);
 extern int func_02030b84(int a0);
 extern int func_02031684(int x);
-extern int func_ov002_021bd85c(int a, int b);
-extern int func_ov002_021ca698(int arg0, int arg1);
+extern int Ov002_IsCardProhibited(int a, int b);
+extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
 extern int func_ov002_0223b468(int key);
 extern void func_ov002_0223b584(void);
 extern int func_ov002_0223b5cc(int arg0, int arg1);
@@ -22,8 +22,8 @@ int func_ov002_0223c918(int a, int b)
     u32 base;
     Card *p;
     u32 offset;
-    if (func_0202de9c(b) != 3) return 0;
-    if (func_ov002_021bd85c(b, -1) != 0) return 0;
+    if (Card_GetFrame(b) != 3) return 0;
+    if (Ov002_IsCardProhibited(b, -1) != 0) return 0;
     if (func_02030b84(b) == 0) return 0;
     data_ov002_022ce288.key = b;
     data_ov002_022ce288.max = func_ov002_0223b468(b);
@@ -40,7 +40,7 @@ int func_ov002_0223c918(int a, int b)
             if (data_ov002_022ce288.count >= data_ov002_022ce288.max) return 1;
         }
     }
-    if (func_ov002_021ca698(a, a)) {
+    if (Ov002_CanRemoveFromGrave(a, a)) {
         Card *p2;
         struct Player *q;
         u32 j;

@@ -1,7 +1,7 @@
 extern int func_020469b4(void);
 extern void func_020480b4(int a, int b);
 extern void func_0204931c(int a, int b);
-extern void func_02050054(void *a0, void *a1);
+extern void DwcMatch_Fail(void *a0, void *a1);
 extern void func_0204525c(int a0, int a1);
 
 int func_0204aa0c(int code) {
@@ -40,7 +40,7 @@ int func_0204aa0c(int code) {
         func_0204931c(kind, sub - 74000);
         break;
     case 5:
-        func_02050054((void *)kind, (void *)(sub - 84000));
+        DwcMatch_Fail((void *)kind, (void *)(sub - 84000));
         break;
     default:
         func_0204525c(kind, sub - 94000);

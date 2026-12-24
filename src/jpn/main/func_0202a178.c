@@ -11,7 +11,7 @@ typedef struct { int active; char rest[0xe8]; } Entry;
 typedef struct { Entry *entries; int count; } Pool;
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
-extern void func_0202a944(void); extern void func_0202aa04(Entry *o);
+extern int func_0202a944(void); extern int func_0202aa04(Entry *o);
 Pool data_0219a854 = {0};
 
 int func_0202a178(int count)

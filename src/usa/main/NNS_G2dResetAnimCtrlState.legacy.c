@@ -18,7 +18,7 @@ typedef struct {
 } Obj;
 extern int NNS_G2dTickAnimCtrl(Obj *o, int arg);
 
-int NNS_G2dResetAnimCtrlState(Obj *o, int unused) {
+int NNS_G2dResetAnimCtrlState(Obj *o) {
     if ((o->len > 0) ^ o->dir) {
         o->cur = (int *)((char *)o->seg->recs + (o->seg->last << 3));
     } else {

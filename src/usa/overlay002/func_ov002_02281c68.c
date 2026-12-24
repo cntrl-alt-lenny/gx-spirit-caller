@@ -6,9 +6,9 @@ struct Slot { u16 id:13; u16 rest:3; u16 pad; };
 extern char data_ov002_022cf08c[];
 extern u16 data_ov002_022cf0c4[];
 extern struct Slot data_ov002_022d0174[];
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_ov002_021afff0(unsigned int x);
-extern int func_ov002_021c8860(int player, int slot);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Ov002_Random(unsigned int x);
+extern int Ov002_GetSlotType(int player, int slot);
 extern int func_ov002_02280b30(int a, int b, int c, int d, int e);
 int func_ov002_02281c68(int player, int id) {
  int result=0;
@@ -168,19 +168,19 @@ int func_ov002_02281c68(int player, int id) {
   index=func_ov002_02280b30(player,opponent,-1,1,0);
   if(index>=0) {
    row=(struct Row *)(data_ov002_022cf08c+(opponent&1)*0x868+index*0x14);
-   result=func_0202b824(row->id);
+   result=Card_GetType(row->id);
   }
   break;
  case 0x161c:
   opponent=1-player;
   index=func_ov002_02280b30(player,opponent,-1,1,1);
   if(index>=0 && *(u16 *)((char *)data_ov002_022cf0c4+(opponent&1)*0x868+index*0x14)!=0)
-   result=func_ov002_021c8860(opponent,index);
+   result=Ov002_GetSlotType(opponent,index);
   if(result==0) {
    row=(struct Row *)(data_ov002_022cf08c+(opponent&1)*0x868);
    ids=(struct Bits *)((char *)row+0x30);
    for(i=0;i<=4;i++,ids=(struct Bits *)((char *)ids+0x14),row=(struct Row *)((char *)row+0x14)) {
-    if(ids->id!=0 && row->state!=0) { result=func_ov002_021c8860(opponent,i); break; }
+    if(ids->id!=0 && row->state!=0) { result=Ov002_GetSlotType(opponent,i); break; }
    }
   }
   if(result==0) {
@@ -189,11 +189,11 @@ int func_ov002_02281c68(int player, int id) {
    row2=(struct Row *)(data_ov002_022cf08c+(player&1)*0x868);
    ids2=(struct Bits *)((char *)row2+0x30);
    for(i=0;i<=4;i++,ids2=(struct Bits *)((char *)ids2+0x14),row2=(struct Row *)((char *)row2+0x14)) {
-    if(ids2->id!=0 && row2->state!=0) { result=func_ov002_021c8860(player,i); break; }
+    if(ids2->id!=0 && row2->state!=0) { result=Ov002_GetSlotType(player,i); break; }
    }
   }
   break;
  }
- if(result==0 || result>20) result=func_ov002_021afff0(20)+1;
+ if(result==0 || result>20) result=Ov002_Random(20)+1;
  return result;
 }

@@ -2,18 +2,18 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern int CARD_CheckEnabled(void);
+extern void CARD_CheckEnabled(void);
 extern int CARDi_TryReadCardDma(void *);
 extern void CARD_WaitRomAsync(void *);
 extern void CARDi_SetTask(int);
 extern void CARDi_ReadRomSyncCore(void *);
 typedef struct { char p0[0x1c]; int b,c,d,a; char p2c[0xc]; int e,f; char p40[0xc4]; int owner; char p108[4]; char queue[8]; int flags; } Core;
-extern Core data_021a83e0;
+extern Core gCartridgeState;
 extern int data_021a8a00;
 extern char data_021a8a20[];
-extern int data_021a62f0[];
+extern int gOsThreadInfo[];
 void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g) {
-    Core *const base = &data_021a83e0;
+    Core *const base = &gCartridgeState;
     void *request = data_021a8a20;
     int saved;
     int flags;
@@ -42,7 +42,7 @@ void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), voi
         CARDi_SetTask((int)CARDi_ReadRomSyncCore);
         return;
     }
-    base->owner = data_021a62f0[1];
+    base->owner = gOsThreadInfo[1];
     CARDi_ReadRomSyncCore(base);
 }
 

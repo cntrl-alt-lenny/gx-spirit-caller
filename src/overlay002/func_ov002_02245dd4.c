@@ -3,11 +3,11 @@
 typedef struct { u16 id; u16 side:1, zone:5, tag:6, mode:2, flip:1, rest:1; u16 pad:6, index:9, last:1; u16 extra[7]; u32 value; } Card;
 
 extern char data_ov002_022cf178[];
-extern int func_ov002_021b9ecc(int player, int slot);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int func_ov002_021fbf74(int player, int side, int slot, Card *other);
 extern int func_ov002_021fc0c8(int player, int index, Card *other);
 extern int func_ov002_022451b8(int side, int card);
-extern int func_ov002_022536e8(int player, int arg1, int arg2);
+extern int Ov002_CountListableCards(int player, int arg1, int arg2);
 int func_ov002_02245dd4(int player, int flag) {
     int side, slot, id;
     Ov002CardWord *card;
@@ -15,7 +15,7 @@ int func_ov002_02245dd4(int player, int flag) {
     unsigned i;
     for (side = 0; side < 2; side++) {
         for (slot = 0; slot <= 10; slot++) {
-            id = func_ov002_021b9ecc(side, slot);
+            id = Ov002_GetSlotCardId(side, slot);
             if (id && func_ov002_021fbf74(player, side, slot, 0)) {
                 if (!flag || func_ov002_022451b8(player, id)) return 1;
             }
@@ -34,5 +34,5 @@ int func_ov002_02245dd4(int player, int flag) {
             card++;
         } while (i < p->handCount);
     }
-    return func_ov002_022536e8(player, 0xfffe, 14) != 0;
+    return Ov002_CountListableCards(player, 0xfffe, 14) != 0;
 }

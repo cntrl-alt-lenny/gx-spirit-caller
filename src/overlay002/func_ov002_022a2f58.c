@@ -12,7 +12,7 @@ typedef struct { int f0,mode; u32 bits,mask; int f10,kind,pad18[2],index,pad24[3
 typedef struct { int keys[0x35],vals[0x35]; } Tbl;
 typedef struct { u32 attr; u16 tile,pad; } Sprite;
 typedef struct { char pad[4]; unsigned lo:3; unsigned b2:2; } Glob;
-extern Glob data_02104f4c;
+extern Glob gSave;
 extern struct { unsigned short key:13; unsigned short rest:3; u16 pad; } data_ov002_022d0250[];
 extern Tbl data_ov002_022d1014;
 extern char data_ov002_022d0f98[];
@@ -117,7 +117,7 @@ void func_ov002_022a2f58(Menu *s) {
  }
  if(s->mode<0) func_ov002_022ad7e4(s);
  for(i=0;i<s->n;i++) func_ov002_0229f41c(&s->button[i]);
- y=(!(data_02104f4c.b2 & 2)<<4)+0x58-(s->f34<<3)/2;
+ y=(!(gSave.b2 & 2)<<4)+0x58-(s->f34<<3)/2;
  if(s->mode==11) {
   if(s->f28>0) s->f3c=1;
   *(volatile u32 *)0x04001018=(((s->f28-17)<<16)&0x01ff0000)|0x1ef;
@@ -127,7 +127,7 @@ void func_ov002_022a2f58(Menu *s) {
   G2x_SetBlendAlpha_((int *)0x04001050,12,63,s->timer,16-s->timer);
  }
  if(s->mode==32) {
-  *(volatile u32 *)0x0400101c=pack(((int)data_02104f4c.b2%2?24:0)-4,-y);
+  *(volatile u32 *)0x0400101c=pack(((int)gSave.b2%2?24:0)-4,-y);
  } else if(s->mode==11) *(volatile u32 *)0x0400101c=0;
  else *(volatile u32 *)0x0400101c=(-y<<16)&0x01ff0000;
  { u32 f=(*(volatile u32 *)0x04001000 & 0x1f00)>>8;

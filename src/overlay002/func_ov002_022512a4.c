@@ -1,10 +1,10 @@
 #include "game/ov002_duel.h"
 
-extern unsigned int func_0202b878(int id);
-extern int func_0202b950(int unused0);
-extern int func_ov002_021b3fd8(int arg0, int arg1, int arg2, int arg3);
-extern void func_ov002_02253458(int player, int kind, int idx);
-void func_ov002_022512a4(int a, int b) {
+extern unsigned int Card_GetType(int id);
+extern int Card_GetAttackOrUnknown(int unused0);
+extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+void func_ov002_022512a4(int a, int b, int unused2) {
     int player = a & 1;
     u32 i = 0;
     int id;
@@ -15,9 +15,9 @@ void func_ov002_022512a4(int a, int b) {
         p = base->deck;
         do {
             id = p->id;
-            if (func_0202b878(id) == func_0202b878(b) && func_0202b950(id) <= 0x5dc) {
-                if (func_ov002_021b3fd8(a, 11, 0x12a1, p->index * 2 + p->player) == 0)
-                    func_ov002_02253458(a, 13, i);
+            if (Card_GetType(id) == Card_GetType(b) && Card_GetAttackOrUnknown(id) <= 0x5dc) {
+                if (Ov002_SlotHasEffectValue(a, 11, 0x12a1, p->index * 2 + p->player) == 0)
+                    Ov002_AddToCardList(a, 13, i);
             }
             i++;
             p++;

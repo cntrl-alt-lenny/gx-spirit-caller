@@ -2,7 +2,7 @@
 
 typedef unsigned short u16;
 
-extern int func_ov002_021b947c(int a);
+extern int Ov002_FindCard(int a);
 extern u16 data_ov002_022d0250[];
 
 int func_ov002_02205b30(struct Ov002Self *self) {
@@ -12,7 +12,7 @@ int func_ov002_02205b30(struct Ov002Self *self) {
         return 0;
 
     unsigned int v = (unsigned int)(*(int *)((char *)self + 0x14)) >> 3;
-    int r = func_ov002_021b947c(v);
+    int r = Ov002_FindCard(v);
     u16 lo16 = (u16)r;
     if (((lo16 >> 8) & 0xff) != 0xf)
         goto ret0;

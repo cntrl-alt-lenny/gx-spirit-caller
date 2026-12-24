@@ -10,7 +10,7 @@ int Ov007_UpdateView(EffectView *view) {
         }
         break;
     case VIEWER_RUN:
-        if (func_02021584(view->card) == 0) {
+        if (Script_IsOpen(view->card) == 0) {
             view->card = 0;
             view->state = VIEWER_DONE;
             view->timer = 0;

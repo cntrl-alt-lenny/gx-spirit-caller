@@ -12,9 +12,9 @@ struct F021f4a4c_Self {
     struct F021f4a4c_F2 f2;
 };
 
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_021f495c(struct F021f4a4c_Self *self, int unused1) {
-    func_ov002_021d58dc(self->f2.bit0, self->f2.fld5, 0xfb6, 2, 0);
+    Ov002_QueueAddSlotEffect(self->f2.bit0, self->f2.fld5, 0xfb6, 2, 0);
     return 1;
 }

@@ -8,7 +8,7 @@ struct SystemWork {
     struct LowWord c;
 };
 extern char *GetSystemWork(void);
-extern int func_0201a170(int id);
+extern int Spirit_GetEffect(int id);
 struct Settings { char pad[0x52]; unsigned short value; };
 extern struct Settings data_0210594c;
 static inline unsigned int getBase(void) {
@@ -17,7 +17,7 @@ static inline unsigned int getBase(void) {
 
 unsigned int func_0201a044(void) {
     struct SystemWork *sw = (struct SystemWork *)GetSystemWork();
-    int x = func_0201a170(5);
+    int x = Spirit_GetEffect(5);
     return ((getBase() + (sw->b.value << 1) +
              (sw->a.value - sw->c.value) * 2 + 1) * 50 * x / 100) >> 12;
 }

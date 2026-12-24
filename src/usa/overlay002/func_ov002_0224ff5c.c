@@ -8,11 +8,11 @@ struct Msg {
  u32 more[4];
 };
 
-extern u32 func_0202b86c(int id);
-extern int func_ov002_021c8860(int player, int slot);
+extern u32 Card_GetIcon(int id);
+extern int Ov002_GetSlotType(int player, int slot);
 extern int func_ov002_021e788c(void *self, int player, int idx);
-extern void func_ov002_02253370(int a, int b, int c);
-void func_ov002_0224ff5c(int player) {
+extern void Ov002_AddToCardList(int a, int b, int c);
+void func_ov002_0224ff5c(int player, int unused1, int unused2) {
  int flags[5];
  struct Msg m = {0};
  int i;
@@ -24,7 +24,7 @@ void func_ov002_0224ff5c(int player) {
  m.mode = 0;
  pl = &data_ov002_022cf08c.players[player & 1];
  for (i = 0; i <= 4; i++) {
-  if (pl->slots[i].card.id && pl->slots[i].active && func_ov002_021c8860(player, i) == 0xf) {
+  if (pl->slots[i].card.id && pl->slots[i].active && Ov002_GetSlotType(player, i) == 0xf) {
    any = 1;
    flags[i] = 1;
   } else {
@@ -37,12 +37,12 @@ void func_ov002_0224ff5c(int player) {
  do {
   Ov002CardWord *c = &pl->grave[i];
   int id = c->id;
-  if (func_0202b86c(id) == 3) {
+  if (Card_GetIcon(id) == 3) {
    m.id = id;
    m.b = c->index * 2 + c->player;
    for (j = 0; j <= 4; j++) {
     if (flags[j] && func_ov002_021e788c(&m, player, j) == 1) {
-     func_ov002_02253370(player, 0xe, i);
+     Ov002_AddToCardList(player, 0xe, i);
      break;
     }
    }

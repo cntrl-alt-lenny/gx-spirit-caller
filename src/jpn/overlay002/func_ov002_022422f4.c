@@ -4,7 +4,7 @@ typedef struct {
     unsigned short field_08[1];
 } arg_022423dc_t;
 
-extern int func_ov002_021bc47c(int a, int b);
+extern int Ov002_IsZoneFreeIncludingBattle(int a, int b);
 
 int func_ov002_022422f4(arg_022423dc_t *p, int a, int b) {
     unsigned int n;
@@ -13,7 +13,7 @@ int func_ov002_022422f4(arg_022423dc_t *p, int a, int b) {
     if (b > 4) {
         return 0;
     }
-    if (func_ov002_021bc47c(a, b) == 0) {
+    if (Ov002_IsZoneFreeIncludingBattle(a, b) == 0) {
         return 0;
     }
     n = ((unsigned)(p->field_06 << 16)) >> 24;

@@ -6,7 +6,6 @@ typedef struct {
     unsigned int f_8;
 } state_v_t;
 typedef struct { char pad[0x24]; int f_24; } context_t;
-/* The existing void signature omits the pointer forwarded in r0. */
 extern int DWCi_Acc_GetGsProfileId(void *p);
 extern int DWC_Acc_CheckFriendKey(unsigned long long id, int extra);
 extern unsigned int DWC_Acc_FriendKeyToGsProfileId(unsigned long long id, int extra);

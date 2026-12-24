@@ -1,4 +1,4 @@
-extern int func_0202f9e8(int id);
+extern int Card_GetFlipKind(int id);
 
 typedef struct {
     char _pad[0x30];
@@ -14,7 +14,7 @@ int func_ov002_0228d9ec(int player, int idx) {
     int poff = (player & 1) * 0x868;
     int row = (int)data_ov002_022cf16c + poff;
     Row0228d9ec *slot = (Row0228d9ec *)(row + off);
-    if (func_0202f9e8(slot->id) != 0) {
+    if (Card_GetFlipKind(slot->id) != 0) {
         int row2 = (int)data_ov002_022cf1a4 + poff;
         if (*(unsigned short *)(off + row2) == 0)
             result = 1;

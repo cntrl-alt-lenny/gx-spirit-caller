@@ -18,7 +18,7 @@ struct Self {
     u16 _pad3 : 1;
 };
 
-extern int func_ov002_021deb3c(unsigned int bit, unsigned int multi, int a, int b);
+extern int Ov002_SendSlotToGraveByCardId(unsigned int bit, unsigned int multi, int a, int b);
 
 int func_ov002_02237c70(struct Self *self) {
     char *rowBase = (char *)data_ov002_022cf08c + (self->b0 & 1) * 0x868 + 0x30;
@@ -30,6 +30,6 @@ int func_ov002_02237c70(struct Self *self) {
     if (*(unsigned short *)((char *)data_ov002_022cf0c4 + (self->b0 & 1) * 0x868 + self->p5 * 20) == 0)
         return 0;
 
-    func_ov002_021deb3c(self->b0, self->p5, 0, 0);
+    Ov002_SendSlotToGraveByCardId(self->b0, self->p5, 0, 0);
     return 0;
 }

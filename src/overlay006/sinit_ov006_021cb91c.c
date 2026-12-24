@@ -1,20 +1,17 @@
-/* __sinit_ov006_021cb91c: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
-
+/* Constructs gOv006_RecipePage when the overlay is loaded, and registers its destructor. */
+#include "game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern void func_ov006_021c19a0(void *obj);
-extern void func_ov006_021c19a4(void *obj);
-
-extern char data_ov006_0225cb7c[];
-extern char data_ov006_0225cbb8[];
+extern void Ov006_ConstructRecipePage(RecipePage *page);
+extern void Ov006_DestroyRecipePage(RecipePage *page);
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov006_021cb91c(void) {
-    func_ov006_021c19a0(data_ov006_0225cbb8);
-    __register_global_object(data_ov006_0225cbb8, func_ov006_021c19a4, data_ov006_0225cb7c);
+    Ov006_ConstructRecipePage(&gOv006_RecipePage);
+    __register_global_object(&gOv006_RecipePage, (void (*)(void *))Ov006_DestroyRecipePage,
+        gOv006_RecipePageDestructor);
 }
 
 #pragma section INIT end

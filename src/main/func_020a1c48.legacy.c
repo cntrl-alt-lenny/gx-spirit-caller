@@ -2,7 +2,7 @@
 #include <nitro/os_irq.h>
 
 extern int func_020a099c(unsigned int x);
-extern char *data_021a98fc;
+extern char *gMbWork;
 
 int func_020a1c48(unsigned int x, unsigned int mode) {
     int value;
@@ -18,9 +18,9 @@ int func_020a1c48(unsigned int x, unsigned int mode) {
         OS_RestoreIrq(irq);
         return 0;
     }
-    if (data_021a98fc && func_020a099c(x)) {
+    if (gMbWork && func_020a099c(x)) {
         unsigned int index = x - 1;
-        char *base = data_021a98fc;
+        char *base = gMbWork;
         char *row = base + index * 4;
         row += 0x1000;
         if (expected == *(unsigned int *)(row + 0x4e8)) {

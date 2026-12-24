@@ -1,6 +1,6 @@
 extern char data_ov002_022d016c[];
-extern int func_0202e234(int x);
-extern void func_ov002_021af9d0(int a, int b, int c, int d);
+extern int Card_IsMonster(int x);
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
 extern void func_ov002_02258168(int a);
 extern void func_ov002_022582b4(int arg);
 extern void func_ov002_02258384(void);
@@ -38,7 +38,7 @@ void func_ov002_021b12bc(void)
             int kind = *(int *)(data_ov002_022d016c + 0xd74);
             switch (kind) {
             case 11:
-                if (func_0202e234(*(int *)(data_ov002_022d016c + 0xd5c))) {
+                if (Card_IsMonster(*(int *)(data_ov002_022d016c + 0xd5c))) {
                     func_ov002_022582b4(0);
                     return;
                 }
@@ -59,7 +59,7 @@ void func_ov002_021b12bc(void)
         func_ov002_022585dc();
         return;
     case 1:
-        func_ov002_021af9d0(*(int *)(data_ov002_022d016c + 0xd70), *(int *)(data_ov002_022d016c + 0xd74) - 11, -1, *(int *)(data_ov002_022d016c + 0xd74));
+        Ov002_OpenCardList(*(int *)(data_ov002_022d016c + 0xd70), *(int *)(data_ov002_022d016c + 0xd74) - 11, -1, *(int *)(data_ov002_022d016c + 0xd74));
         *(int *)(data_ov002_022d016c + 0xd50) = 0;
         return;
     default:

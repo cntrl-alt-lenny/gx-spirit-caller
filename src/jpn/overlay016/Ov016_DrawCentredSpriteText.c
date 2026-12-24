@@ -8,8 +8,8 @@ void Ov016_DrawCentredSpriteText(int tile, char *buffer, char *text, int size) {
     int i;
 
     MIi_CpuClearFast(0, buffer, size);
-    func_02001cec(&data_02102bb0, width / 8, 2);
-    func_02004f3c(&data_02102bb0, text, buffer, (width - func_02005488(text, 12)) / 2, 2, 12);
+    Text_InitArea(&gTextState, width / 8, 2);
+    Text_Draw(&gTextState, text, buffer, (width - Text_GetWidth(text, 12)) / 2, 2, 12);
 
     tiles = (char *)(SUB_OBJ_TILES + (tile << 7));
     MIi_CpuClearFast(0, tiles, 0x400);

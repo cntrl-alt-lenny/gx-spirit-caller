@@ -1,4 +1,4 @@
-/* CARDi_TaskThread: never-returning dispatch loop on data_021a84c0.
+/* CARDi_TaskThread: never-returning dispatch loop on gCartridgeState.
  * Waits (via OS_SleepThread(0), spinning) until field_114 bit3 is
  * set, then calls the function pointer at field_40 with &data as
  * arg, forever. No epilogue in the target -- infinite loop, matches
@@ -17,10 +17,10 @@ typedef struct {
     int field_114;
 } Data_021a84c0_t;
 
-extern Data_021a84c0_t data_021a84c0;
+extern Data_021a84c0_t gCartridgeState;
 
 void CARDi_TaskThread(void) {
-    Data_021a84c0_t *p = &data_021a84c0;
+    Data_021a84c0_t *p = &gCartridgeState;
 
     for (;;) {
         int saved = OS_DisableIrq();

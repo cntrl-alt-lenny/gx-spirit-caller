@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
 
-extern int func_ov002_021b9ecc(int player, int idx);
-extern int func_ov002_021b9d34(int arg0, int arg1);
-extern int func_ov002_021d9144(int arg0, int arg1, int arg2);
+extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_CanIncreaseSlotCounter(int arg0, int arg1);
+extern void func_ov002_021d9144(int arg0, int arg1, int arg2);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
 int func_ov002_02266844(int player) {
  if (data_ov002_022cf16c.scanIndex <= 5) {
@@ -10,8 +10,8 @@ int func_ov002_02266844(int player) {
   int n;
   do {
    n = data_ov002_022cf16c.scanIndex + 5;
-   if (func_ov002_021b9ecc(player, n) == 0x1a7e) {
-    if (data_ov002_022cf16c.players[p].slots[n].active && func_ov002_021b9d34(player, n)) {
+   if (Ov002_GetSlotCardId(player, n) == 0x1a7e) {
+    if (data_ov002_022cf16c.players[p].slots[n].active && Ov002_CanIncreaseSlotCounter(player, n)) {
     unsigned w;
     unsigned h;
     func_ov002_021d9144(player, n, 1);

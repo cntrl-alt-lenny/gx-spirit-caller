@@ -29,9 +29,9 @@ extern void NNS_SndStrmStop(struct S88350 *p);
 extern int  _u32_div_f(int a, int b);
 extern int  NNS_SndAllocAlarm(void);
 extern void StrmCallback(struct S88350 *p, int v);
-extern int AlarmCallback_stream(int a, int _unused, int c, int d);
+extern void AlarmCallback_stream(int a, int _unused, int c, int d);
 extern void SND_SetupChannelPcm(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
-extern void SND_SetupAlarm(int a, int b, int c, int (*d)(int, int, int, int), struct S88350 *e);
+extern void SND_SetupAlarm(int a, int b, int c, void (*d)(int, int, int, int), struct S88350 *e);
 
 int NNS_SndStrmSetup(struct S88350 *p, int mode, int buf, int total, int a4, int a5, int a6, int a7)
 {

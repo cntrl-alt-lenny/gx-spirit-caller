@@ -3,9 +3,9 @@
  * then dispatch on the first byte: 0x80 means a fixed 2-byte-header
  * frame, otherwise a length-prefixed frame (big-endian 16-bit length
  * at offset 3/4, +5 for the header). Both paths hand the computed
- * length to the data_0219eee0 callback to get a work buffer, validate
+ * length to the gCpsAlloc callback to get a work buffer, validate
  * it via tcp_read_raw_nbytes, and finish through client_hello_v2/update_digest
- * /parse_record_in_buf plus the data_0219ef0c completion callback. Returns
+ * /parse_record_in_buf plus the gCpsFree completion callback. Returns
  * the connection's status byte (ctx->f_455), 9 on any error.
  */
 typedef struct {
@@ -16,8 +16,8 @@ typedef struct {
 
 extern unsigned char *CPSi_TcpReadRaw(int *out, void *conn);
 extern void CPSi_SocConsumeRaw(int x, void *conn);
-extern void *(*data_0219eee0)(int);
-extern void (*data_0219ef0c)(void *);
+extern void *(*gCpsAlloc)(int);
+extern void (*gCpsFree)(void *);
 extern int tcp_read_raw_nbytes(void *a, int b, void *conn);
 extern void client_hello_v2(void *ctx, void *p);
 extern void update_digest(void *ctx, void *a, int b);
@@ -50,7 +50,7 @@ int parse_record(void *param0)
         }
         buf = p[1];
         CPSi_SocConsumeRaw(2, param0);
-        r6 = data_0219eee0(buf);
+        r6 = gCpsAlloc(buf);
         if (r6 == 0) {
             ctx->f_455 = 9;
             return 9;
@@ -61,7 +61,7 @@ int parse_record(void *param0)
             ctx->f_455 = 9;
         }
         update_digest(ctx, r6, buf);
-        data_0219ef0c(r6);
+        gCpsFree(r6);
         goto final;
 
     err9:
@@ -73,13 +73,13 @@ int parse_record(void *param0)
             ctx->f_455 = 9;
             return 9;
         }
-        r6 = data_0219eee0(buf);
+        r6 = gCpsAlloc(buf);
         if (r6 == 0) {
             ctx->f_455 = 9;
             return 9;
         }
         if (tcp_read_raw_nbytes(r6, buf, param0) != 0) {
-            data_0219ef0c(r6);
+            gCpsFree(r6);
             ctx->f_455 = 9;
             return 9;
         }

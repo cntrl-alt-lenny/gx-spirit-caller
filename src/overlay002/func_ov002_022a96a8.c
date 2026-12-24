@@ -10,14 +10,14 @@ typedef struct { u32 id:13, side:1, hidden:1, rest:7, offset:8, top:2; } Card;
 typedef struct { u32 attr; u16 tile; u16 pad; } Sprite;
 typedef struct { char pad[0xcc]; } Big;
 typedef struct { char pad[0x580]; int angle; char pad2[0x1c]; u16 ids[10]; int selected, count, source, fade; } Obj;
-extern short data_020bef80[];
+extern short gSinCosTable[];
 extern char data_ov002_022d0f98[];
 extern void *func_ov002_021afb90(int i);
-extern int func_ov002_021b947c(int id);
+extern int Ov002_FindCard(int id);
 extern int func_ov002_0229da1c(void *self,int index);
 extern int func_ov002_0229d9f8(void *self,int index);
 extern void func_ov002_022a6e04(Vec *out,void *self,int side,int index,int offset);
-extern void MTX_Rot22_(int unused0,int unused1,int unused2);
+extern void MTX_Rot22_(int matrix,int a,int b);
 extern void MTX_ScaleApply22(int *in,int *out,int m01,int m23);
 void func_ov002_022a96a8(Obj *self) {
     int seen, i;
@@ -35,7 +35,7 @@ void func_ov002_022a96a8(Obj *self) {
             Card *c = func_ov002_021afb90(n-1);
             id = ((Card *)func_ov002_021afb90(n-1))->offset * 2 + c->side;
         } else id = self->ids[self->selected];
-        packed = func_ov002_021b947c(id);
+        packed = Ov002_FindCard(id);
         high.side = (u8)packed;
         high.index = (u8)((u16)packed >> 8);
         high.offset = (u16)((u32)packed >> 16);
@@ -45,7 +45,7 @@ void func_ov002_022a96a8(Obj *self) {
         n = self->fade;
         scale = n < 16 ? n : 16;
         angle = (u16)(-(self->angle+(32-n)) << 8) >> 4;
-        MTX_Rot22_((int)temp,data_020bef80[angle*2],data_020bef80[angle*2+1]);
+        MTX_Rot22_((int)temp,gSinCosTable[angle*2],gSinCosTable[angle*2+1]);
         n = (self->fade << 10) / 32 + 0xc00;
         MTX_ScaleApply22(temp,scaled,n,n);
         sprite.attr = (sprite.attr & 0xfe00ff00) | ((hpos.y-32)&255) | (((hpos.x-32)&511)<<16);
@@ -57,7 +57,7 @@ void func_ov002_022a96a8(Obj *self) {
         NNS_G2dEntryOamManagerOam(data_ov002_022d0f98,&sprite,1);
     }
     angle = (u16)(-self->angle << 8) >> 4;
-    MTX_Rot22_((int)matrix,data_020bef80[angle*2],data_020bef80[angle*2+1]);
+    MTX_Rot22_((int)matrix,gSinCosTable[angle*2],gSinCosTable[angle*2+1]);
     n = NNS_G2dEntryOamManagerAffine(data_ov002_022d0f98,matrix);
     sprite.attr = (sprite.attr & 0xc1fffcff) | 0x100 | (n<<25);
     sprite.attr &= ~0xc00;
@@ -71,7 +71,7 @@ void func_ov002_022a96a8(Obj *self) {
                 id = ((Card *)func_ov002_021afb90(i))->offset*2 + c->side;
             }
         } else id = self->ids[i];
-        packed = func_ov002_021b947c(id);
+        packed = Ov002_FindCard(id);
         b.side = (u8)packed;
         b.index = (u8)((u16)packed >> 8);
         b.offset = (u16)((u32)packed >> 16);

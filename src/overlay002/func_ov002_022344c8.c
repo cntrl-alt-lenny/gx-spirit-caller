@@ -13,13 +13,12 @@ typedef struct {
 } S021ff3bc;
 struct Ov002287Self;
 extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
-/* The original supplies an extra second argument to this one-argument helper. */
 extern int func_ov002_022287c4(struct Ov002287Self *self, int arg);
-extern void func_ov002_021e2b3c(int unused0);
-extern void func_ov002_021e2c5c(int unused0);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 extern void func_ov002_0226afb4(int arg0, int arg1);
 extern void func_ov002_0226b094(int arg0, int arg1);
-extern void func_ov002_021d71e0(int player, int index, int mode);
+extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, int mode);
 extern struct { char pad[0x5a8]; int state; } data_ov002_022ce288;
 extern struct { unsigned count; char pad[0x864]; } data_ov002_022cf178[];
 extern struct { char pad[0xb0]; unsigned short id; } data_ov002_022d0e6c;
@@ -33,7 +32,7 @@ int func_ov002_022344c8(S021ff3bc *self, int arg) {
         }
         return 0;
     case 0x7f:
-        func_ov002_021e2b3c((int)self);
+        func_ov002_021e2b3c();
         func_ov002_0226b094(1 - self->bit0, self->w0);
         return 0x7e;
     case 0x7c:
@@ -44,10 +43,10 @@ int func_ov002_022344c8(S021ff3bc *self, int arg) {
     case 0x7b:
     case 0x7d:
         if (data_ov002_022cf178[(1 - self->bit0) & 1].count != 0)
-            func_ov002_021d71e0(1 - self->bit0, data_ov002_022d0e6c.id, 0);
+            Ov002_QueueMoveCopyHandToDeck(1 - self->bit0, data_ov002_022d0e6c.id, 0);
         return data_ov002_022ce288.state - 1;
     case 0x7a:
-        func_ov002_021e2c5c((int)self);
+        func_ov002_021e2c5c();
         return 0;
     default:
         return 0;

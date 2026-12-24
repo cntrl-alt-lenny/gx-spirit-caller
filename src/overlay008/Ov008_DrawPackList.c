@@ -2,7 +2,7 @@
 
 /* Draws the page. Two arrows at the sides blink as long as there are more packs there. */
 void Ov008_DrawPackList(void) {
-    int blink = (data_021040ac.frame >> 4) & 1;
+    int blink = (gSharedState.frame >> 4) & 1;
 
     Ov008_DrawPacks();
     if (gOv008_PackList.first) {

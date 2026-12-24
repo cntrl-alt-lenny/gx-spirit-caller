@@ -4,11 +4,11 @@
  */
 #include "game/ov002_selection.h"
 
-extern int func_ov002_021df780(int a, int b);
+extern void Ov002_QueueLoseLifePointsAsCost(int a, int b);
 extern int func_ov002_02271ab4(void);
 int func_ov002_02273b54(void) {
     if (data_ov002_022cd300.flag1) {
-        func_ov002_021df780(data_ov002_022cd300.player, 500);
+        Ov002_QueueLoseLifePointsAsCost(data_ov002_022cd300.player, 500);
         return 1;
     }
     return func_ov002_02271ab4();

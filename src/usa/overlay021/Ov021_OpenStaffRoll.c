@@ -12,9 +12,9 @@ int Ov021_OpenStaffRoll(StaffRoll *roll) {
     roll->scrolledPixels = 0;
     roll->frames = 0;
     roll->framesAfterLines = 0;
-    roll->script = func_02021174(data_020c7810);
-    func_02021428(roll->script);
-    func_0202165c((void *)func_0202160c(roll->script, OBJECT_BACKGROUND, 0), VALUE_FLAGS, 1);
+    roll->script = Script_Open(data_020c7810);
+    Script_Start(roll->script);
+    ScriptObject_SetValue((void *)Script_FindObject(roll->script, OBJECT_BACKGROUND, 0), VALUE_FLAGS, 1);
     Ov021_ShowStaffRoll(roll, 1);
     Ov021_InitStaffRollLayer(roll);
     {

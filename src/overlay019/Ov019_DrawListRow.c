@@ -11,21 +11,21 @@ void Ov019_DrawListRow(DuelistList *list, int duelist, int slot) {
     /* Some names are too long for the row in some languages. */
     switch (duelist) {
     case DUELIST_CROWLER:
-        if (data_02104f4c.language == LANGUAGE_FRENCH
-            || data_02104f4c.language == LANGUAGE_ITALIAN) {
-            name = func_0202c0c0(duelist + TEXT_SHORT_DUELISTS);
+        if (gSave.language == LANGUAGE_FRENCH
+            || gSave.language == LANGUAGE_ITALIAN) {
+            name = GameText_Get(duelist + TEXT_SHORT_DUELISTS);
         } else {
-            name = func_0202c0c0(duelist + TEXT_DUELISTS);
+            name = GameText_Get(duelist + TEXT_DUELISTS);
         }
         break;
     case DUELIST_HASSLEBERRY:
     case DUELIST_BANNER:
-        if (data_02104f4c.language != LANGUAGE_JAPANESE) {
-            name = func_0202c0c0(duelist + TEXT_SHORT_DUELISTS);
+        if (gSave.language != LANGUAGE_JAPANESE) {
+            name = GameText_Get(duelist + TEXT_SHORT_DUELISTS);
             break;
         }
     default:
-        name = func_0202c0c0(duelist + TEXT_DUELISTS);
+        name = GameText_Get(duelist + TEXT_DUELISTS);
         break;
     }
     Ov019_DrawSpriteText((u16)(slot * NAME_TILES + NAMES_TILE), gOv019_TextBuffer, name,

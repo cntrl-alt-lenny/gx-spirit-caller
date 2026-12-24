@@ -10,12 +10,12 @@ typedef struct { char pad[4]; int f4; char pad8[0x2c]; int f34; } ObjA16;
 struct F022afb8c_Self;
 struct Self0229f160;
 typedef struct Self Self;
-extern void func_020060f4(int *,int *);
-extern unsigned int func_02006148(void);
-extern unsigned int func_02006160(void);
-extern unsigned int func_02006178(void);
-extern int func_0200620c(void);
-extern int func_020371b8(int,int,int,int);
+extern void Touch_GetPoint(int *,int *);
+extern unsigned int Touch_IsPressed(void);
+extern unsigned int Touch_IsReleased(void);
+extern unsigned int Touch_IsHeld(void);
+extern int Touch_IsPressedTwice(void);
+extern int Sound_PlayEffect(int,int,int,int);
 extern int func_ov002_021afa10(void);
 extern int func_ov002_021afae4(void);
 extern int func_ov002_0229f050(struct Self0229f160 *,int,int);
@@ -31,7 +31,7 @@ void func_ov002_022acc10(State *s) {
  int x,y;
 
  int n,i,index;
- func_020060f4(&x,&y);
+ Touch_GetPoint(&x,&y);
  y-=func_ov002_022a15a0((ObjA16 *)s);
  if (func_ov002_022afbb4((struct F022afb8c_Self *)s->scroll)) {
   index=s->f21c ? s->f234 : 0;
@@ -41,10 +41,10 @@ void func_ov002_022acc10(State *s) {
  n=func_ov002_021afae4()>6 ? 6 : func_ov002_021afae4();
  if(y>=24 && y<40 && x>=36 && x<228) {
   index=(x-36)/24;
-  if(func_02006148()) {
+  if(Touch_IsPressed()) {
    func_ov002_022ac8b0(s,index);
    s->f60=0;
-   func_020371b8(0x3a,-1,0,1);
+   Sound_PlayEffect(0x3a,-1,0,1);
    return;
   }
  }
@@ -55,7 +55,7 @@ void func_ov002_022acc10(State *s) {
     if(--s->f50<=-16) {
      s->f50=-8;
      func_ov002_022a0fec(s,s->f28-1);
-     func_020371b8(0x38,-1,0,3);
+     Sound_PlayEffect(0x38,-1,0,3);
      s->f60=0;
     }
    }
@@ -67,9 +67,9 @@ void func_ov002_022acc10(State *s) {
     index=s->f28+(x-(pos.x-16))/32;
     if(s->f20!=index) {
      func_ov002_022a0fec(s,index);
-     func_020371b8(0x38,-1,0,3);
+     Sound_PlayEffect(0x38,-1,0,3);
      s->f60=0;
-    } else if(func_0200620c()) {
+    } else if(Touch_IsPressedTwice()) {
      n=func_ov002_021afa10();
      if(n>1 || s->f4==-72) {
       if(s->objects[1].f0) func_ov002_0229f0d0(&s->objects[1]);
@@ -85,7 +85,7 @@ void func_ov002_022acc10(State *s) {
    if(++s->f50>=16) {
     s->f50=8;
     func_ov002_022a0fec(s,s->f28+6);
-    func_020371b8(0x38,-1,0,3);
+    Sound_PlayEffect(0x38,-1,0,3);
     s->f60=0;
    }
   }
@@ -96,8 +96,8 @@ void func_ov002_022acc10(State *s) {
   if(func_ov002_0229f050((struct Self0229f160 *)&s->objects[i],x,y)) {
    s->f14=i; s->f60=1;
    if(func_ov002_022a0e7c((Self *)s,s->f20)) {
-    if(func_02006178()) { s->objects[i].f4=1; return; }
-    if(func_02006160()) func_ov002_0229f0d0(&s->objects[i]);
+    if(Touch_IsHeld()) { s->objects[i].f4=1; return; }
+    if(Touch_IsReleased()) func_ov002_0229f0d0(&s->objects[i]);
     return;
    }
   }

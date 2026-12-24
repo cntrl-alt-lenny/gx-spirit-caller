@@ -1,4 +1,4 @@
-extern char data_021a62f0[];
+extern char gOsThreadInfo[];
 extern unsigned short data_0219edec;
 extern int calc_checksum_do(int a, int b, int c);
 extern int invert_checksum(unsigned short a);
@@ -13,7 +13,7 @@ void send_ping(int arg0, int arg1, void *ctx) {
     int hi;
 
     *(unsigned short *)(p + 0x0) = 8;
-    *(unsigned short *)(p + 0x4) = *(int *)(data_021a62f0 + 4);
+    *(unsigned short *)(p + 0x4) = *(int *)(gOsThreadInfo + 4);
     *(unsigned short *)(p + 0x2) = 0;
 
     counter = data_0219edec;

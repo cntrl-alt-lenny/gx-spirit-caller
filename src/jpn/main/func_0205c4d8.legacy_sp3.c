@@ -24,14 +24,14 @@ typedef struct {
 } sa_t;
 
 extern int func_0205d648(void *arg0, int junk, item_t **out);
-extern void func_0205ff4c(void *p, char *msg);
-extern int func_0205ff60(void *arg0, int a, void *s);
+extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetError(void *arg0, int a, void *s);
 extern int func_02054e18(int a, int b, int c);
 extern int func_020551dc(int fd, int flag);
 extern void func_0205c8b4(int fd);
 extern int func_02054d44(int fd, sa_t *sa, int len);
 extern int func_02054b88(int fd);
-extern int func_02058560(void *arg0, int a, int b);
+extern void Gpi_QueueError(void *arg0, int a, int b);
 
 extern char data_02100ae8[];
 extern char data_02100b04[];
@@ -44,18 +44,18 @@ int func_0205c4d8(void *arg0, req_t *req) {
     int r;
 
     if (!func_0205d648(arg0, (int)req->key, &item)) {
-        func_0205ff4c(arg0, data_02100ae8);
+        Gpi_SetErrorString(arg0, data_02100ae8);
         return 3;
     }
     req->fd = func_02054e18(2, 1, 0);
     if (req->fd == -1) {
-        func_0205ff60(arg0, 5, data_02100b04);
-        func_02058560(arg0, 3, 0);
+        Gpi_SetError(arg0, 5, data_02100b04);
+        Gpi_QueueError(arg0, 3, 0);
         return 3;
     }
     if (!func_020551dc(req->fd, 0)) {
-        func_0205ff60(arg0, 5, data_02100b2c);
-        func_02058560(arg0, 3, 0);
+        Gpi_SetError(arg0, 5, data_02100b2c);
+        Gpi_QueueError(arg0, 3, 0);
         return 3;
     }
     func_0205c8b4(req->fd);
@@ -68,8 +68,8 @@ int func_0205c4d8(void *arg0, req_t *req) {
     if (func_02054d44(req->fd, &sa, 8) == -1) {
         r = func_02054b88(req->fd);
         if (r != -6 && r != -26 && r != -76) {
-            func_0205ff60(arg0, 5, data_02100b60);
-            func_02058560(arg0, 3, 1);
+            Gpi_SetError(arg0, 5, data_02100b60);
+            Gpi_QueueError(arg0, 3, 1);
             return 3;
         }
     }

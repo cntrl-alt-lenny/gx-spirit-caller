@@ -3,9 +3,9 @@
 struct Ov002Self { unsigned short f0; unsigned short f2; unsigned short pad:2, blocked:1, rest:13; };
 extern char data_ov002_022ce288[];
 
-extern int func_ov002_021c8940(int player, int slot);
-extern int func_ov002_021d6808(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern int func_ov002_021de408(int a, int b);
+extern int Ov002_GetSlotType(int player, int slot);
+extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
+extern int Ov002_DestroySlots(int a, int b);
 int func_ov002_02211174(struct Ov002Self *self) {
     int mask, side, idx, shift;
     if (self->blocked) return 0;
@@ -19,7 +19,7 @@ int func_ov002_02211174(struct Ov002Self *self) {
                     mask |= 1 << (idx + shift);
             }
         }
-        func_ov002_021de408((int)self, mask);
+        Ov002_DestroySlots((int)self, mask);
         return mask ? 0x7f : 1;
     case 0x7f: {
         int side;
@@ -31,8 +31,8 @@ int func_ov002_02211174(struct Ov002Self *self) {
             card = data_ov002_022cf16c.players[player & 1].slots;
             base = (char *)&data_ov002_022cf16c.players[player & 1];
             for (idx = 0; idx < 5; idx++) {
-                if (card->card.id && *(unsigned short *)(base + 0x38) && *(unsigned short *)(base + 0x36) && func_ov002_021c8940(player, idx) == 1)
-                    func_ov002_021d6808(self, player, idx, 0, 0);
+                if (card->card.id && *(unsigned short *)(base + 0x38) && *(unsigned short *)(base + 0x36) && Ov002_GetSlotType(player, idx) == 1)
+                    Ov002_TryChangePosition(self, player, idx, 0, 0);
                 card++;
                 base += 20;
             }

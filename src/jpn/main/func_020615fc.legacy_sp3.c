@@ -14,13 +14,13 @@ struct Obj {
     Callback f2c;
 };
 extern void func_02064a2c(Obj *self);
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_021013fc[];
 extern char data_02101404[];
 int func_020615fc(Obj *self, Obj *other, int a, int b, int c, void *d, int e, int mode) {
     Callback callback;
     if (self == 0) {
-        func_020a6c60(data_021013fc, data_02101404, 0, 0x160);
+        Assert_Fail(data_021013fc, data_02101404, 0, 0x160);
     }
     if (self == 0) return 1;
     callback = mode ? self->f28 : self->f2c;

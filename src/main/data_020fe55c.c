@@ -19,6 +19,8 @@
  * the compiled store to offset 0 is identical either way.
  */
 
+extern char data_020fe578[];    /* "https://nas.test.nintendowifi.net/ac" */
+
 typedef struct {
     char *name;
     unsigned char gap_0x04[8];
@@ -29,7 +31,7 @@ typedef struct {
 } Data020fe55cSlot;
 
 Data020fe55cSlot data_020fe55c = {
-    (char *)0x020fe578,
+    data_020fe578,
     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00 },
     0,
     0,

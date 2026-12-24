@@ -5,7 +5,7 @@
 void Ov013_OpenPlaceMenu(int page) {
     unsigned long text = (unsigned long)gOv013_MenuText;    /* a number only to match */
     AcademyWork *work = &gOv013_Work;
-    int places = (int)func_0201aaec();
+    int places = (int)Academy_GetOpenPlaces();
     int count = 0;
     int i = 0;
     int place = page * PLACES_ON_PAGE;
@@ -26,7 +26,7 @@ void Ov013_OpenPlaceMenu(int page) {
                 message = TEXT_PLACES + i + first;
                 work->choices[count] = place;
             }
-            STD_ConcatenateString((char *)text, func_0202c06c(message));
+            STD_ConcatenateString((char *)text, GameText_Get(message));
             STD_ConcatenateString((char *)text, gOv013_LineBreak);
             count++;
         }
@@ -35,7 +35,7 @@ void Ov013_OpenPlaceMenu(int page) {
         i++;
     }
     if (page != 0 && count < MENU_CHOICES) {
-        STD_ConcatenateString((char *)text, func_0202c06c(TEXT_ANOTHER_PLACE));
+        STD_ConcatenateString((char *)text, GameText_Get(TEXT_ANOTHER_PLACE));
         STD_ConcatenateString((char *)text, gOv013_LineBreak);
         work->choices[count] = CHOICE_NEXT_PAGE;
         count++;
@@ -51,6 +51,6 @@ void Ov013_OpenPlaceMenu(int page) {
         size = 2;
         break;
     }
-    heading = func_ov000_021b1d54(func_0202c06c(TEXT_WHERE_WILL_YOU_GO));
-    func_ov000_021ae288(size, heading, func_ov000_021b1d54((char *)text), 1);
+    heading = Ov000_FillInNames(GameText_Get(TEXT_WHERE_WILL_YOU_GO));
+    Ov000_OpenMenu(size, heading, Ov000_FillInNames((char *)text), 1);
 }

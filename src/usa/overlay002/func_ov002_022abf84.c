@@ -8,14 +8,14 @@ struct State {
 };
 extern void Task_InvokeLocked(void *p);
 extern void *Task_PostLocked(int size, int align, int flags);
-extern unsigned int func_0202b08c(int id);
-extern int func_0202bacc(int a);
+extern unsigned int Card_GetId(int id);
+extern int Card_WasObtained(int a);
 extern int func_0202badc(int a);
-extern int func_0202e1e0(int x);
-extern int func_0202e274(int unused0);
-extern int func_0202e2a4(int unused0);
+extern int Card_IsMonster(int x);
+extern int Card_IsFusion(int unused0);
+extern int Card_IsToken(int unused0);
 extern int func_ov002_021afae4(void);
-extern int data_020b4674;
+extern int gCardTableLength;
 extern char data_ov002_022cdb98[];
 
 void func_ov002_022abf84(struct State *self)
@@ -37,7 +37,7 @@ void func_ov002_022abf84(struct State *self)
     case 0x4b:
     case 0x4c:
     case 0x4d:
-        count = data_020b4674;
+        count = gCardTableLength;
         self->f70 = Task_PostLocked((count * 4), 4, 0);
         break;
     default:
@@ -53,9 +53,9 @@ void func_ov002_022abf84(struct State *self)
         int i;
         unsigned int card;
         for (i = 1; i < count; i++) {
-            card = func_0202b08c(i);
-            if (func_0202e2a4(card) == 0 &&
-                (func_0202bacc(card) != 0 || func_0202badc(card) != 0)) {
+            card = Card_GetId(i);
+            if (Card_IsToken(card) == 0 &&
+                (Card_WasObtained(card) != 0 || func_0202badc(card) != 0)) {
                 self->f70[out++] = card;
             }
         }
@@ -65,9 +65,9 @@ void func_ov002_022abf84(struct State *self)
         int i;
         unsigned int card;
         for (i = 1; i < count; i++) {
-            card = func_0202b08c(i);
-            if (func_0202e2a4(card) == 0 && func_0202e274(card) == 0 &&
-                (func_0202bacc(card) != 0 || func_0202badc(card) != 0)) {
+            card = Card_GetId(i);
+            if (Card_IsToken(card) == 0 && Card_IsFusion(card) == 0 &&
+                (Card_WasObtained(card) != 0 || func_0202badc(card) != 0)) {
                 self->f70[out++] = card;
             }
         }
@@ -77,9 +77,9 @@ void func_ov002_022abf84(struct State *self)
         int i;
         unsigned int card;
         for (i = 1; i < count; i++) {
-            card = func_0202b08c(i);
-            if (func_0202e1e0(card) != 0 && func_0202e2a4(card) == 0 && func_0202e274(card) == 0 &&
-                (func_0202bacc(card) != 0 || func_0202badc(card) != 0)) {
+            card = Card_GetId(i);
+            if (Card_IsMonster(card) != 0 && Card_IsToken(card) == 0 && Card_IsFusion(card) == 0 &&
+                (Card_WasObtained(card) != 0 || func_0202badc(card) != 0)) {
                 self->f70[out++] = card;
             }
         }

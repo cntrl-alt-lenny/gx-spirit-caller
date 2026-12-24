@@ -1,7 +1,7 @@
-/* func_ov002_0229cbf8: 4-insn thunk to func_0203499c. */
+/* func_ov002_0229cbf8: 4-insn thunk to Link_Receive. */
 
-extern int func_0203499c(int n, int a);
+extern int Link_Receive(int n, int a);
 
 int func_ov002_0229cbf8(int a) {
-    return func_0203499c(5, a);
+    return Link_Receive(5, a);
 }

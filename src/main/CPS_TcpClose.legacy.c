@@ -22,13 +22,13 @@ struct S021a63d0 {
     struct Inner02070bac *field_4; /* 0x4 */
 };
 
-extern struct S021a63d0 data_021a63d0;
+extern struct S021a63d0 gOsThreadInfo;
 extern int (*data_0219ef14)(void);
 extern void CPSi_SslClose(struct Target02070bac *arg);
 extern void func_0207445c(void);
 
 void CPS_TcpClose(void) {
-    struct Target02070bac *t = data_021a63d0.field_4->field_a4;
+    struct Target02070bac *t = gOsThreadInfo.field_4->field_a4;
     unsigned int t0;
 
     if (t == 0) {

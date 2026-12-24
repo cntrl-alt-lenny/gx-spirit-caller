@@ -1,0 +1,18 @@
+/* Loads the window, or empties it when it is loaded already. */
+#include <nitro/mi.h>
+
+#include "../game/ov000_story.h"
+
+int Ov000_OpenWindow(void) {
+    StoryWindow *window = &data_ov000_021c74e4;
+
+    if (!gOv000_Story.window.loaded) {
+        window->load();
+    } else {
+        Ov000_RunWindowFree();
+        MIi_CpuClearFast(0, Layer_GetTiles(LAYER_DB_BG3), 0x20);
+        MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG3), 0x800);
+    }
+    window->loaded = 1;
+    return 1;
+}

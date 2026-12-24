@@ -10,9 +10,10 @@
 ; orig binary. Brief 191 § "ARM 12-byte form" template.
 
         .text
+        .extern func_020909b0
         .global func_0209085c
         .arm
 func_0209085c:
         ldr     r1, [pc, #0]
         bx      r1
-        .word   0x020909b0
+        .word   func_020909b0

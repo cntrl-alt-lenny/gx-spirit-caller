@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
 
 extern char data_ov002_022ce288[];
-extern int func_0202e42c(int x);
-extern int func_ov002_021de480(int a, int b, int c, int d);
+extern int Card_IsArchfiend(int x);
+extern int Ov002_DestroySlotByCardId(int a, int b, int c, int d);
 int func_ov002_022565c4(void) {
  int side;
  int p;
@@ -25,12 +25,12 @@ int func_ov002_022565c4(void) {
     if (data_ov002_022cf16c.players[side & 1].slots[j].active != 0) {
      unsigned g = data_ov002_022cf16c.players[side & 1].slots[j].flags;
      if (!(((g >> 1) | (g >> 2)) & 1)) {
-      if (func_0202e42c(data_ov002_022cf16c.players[side & 1].slots[j].card.id) != 0) cnt++;
+      if (Card_IsArchfiend(data_ov002_022cf16c.players[side & 1].slots[j].card.id) != 0) cnt++;
      }
     }
    }
    if (cnt == 0) {
-    func_ov002_021de480(side, i, 0, 0);
+    Ov002_DestroySlotByCardId(side, i, 0, 0);
     return 1;
    }
   }

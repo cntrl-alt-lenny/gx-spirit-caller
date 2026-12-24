@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef struct { u16 a:1, b:5, c:8, d:1, e:1; } Bits;
 typedef struct { int f0; unsigned int f4; } Data;
-extern Data data_02104f4c;
+extern Data gSave;
 extern Data data_ov002_022cd73c;
 extern int func_ov002_0229dd0c(void *self, int x, int y);
 extern int func_ov002_0229da1c(void *self, int arg1);
@@ -27,7 +27,7 @@ int func_ov002_022a7054(char *self, int x, int y) {
         }
     }
     side=data_ov002_022cd73c.f4;
-    flags=(data_02104f4c.f4<<27)>>30;
+    flags=(gSave.f4<<27)>>30;
     if(flags&1) x+=0x18;
     if(flags&2) y+=0x10;
     if(y<0x68) { x=0x118-x; side^=1; y=0xd0-y; }

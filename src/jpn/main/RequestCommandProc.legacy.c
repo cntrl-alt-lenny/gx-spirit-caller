@@ -19,10 +19,7 @@
 
 #include <nitro/pxi.h>
 
-int RequestCommandProc(void) {
-    int r;
-    do {
-        r = PXI_SendWordByFifo(7, 0, 0);
-    } while (r < 0);
-    return r;
+void RequestCommandProc(void) {
+    while (PXI_SendWordByFifo(7, 0, 0) < 0) {
+    }
 }

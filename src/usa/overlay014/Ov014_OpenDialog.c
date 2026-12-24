@@ -17,16 +17,16 @@ int Ov014_OpenDialog(YesNoDialog *dialog) {
     MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x400);
     tiles = Vram_GetBankBaseCD();
     MIi_CpuClearFast(0, tiles + TEXT_TILE * TILE_SIZE, TEXT_COLUMNS * TEXT_ROWS * TILE_SIZE);
-    func_02001cec(&data_02102bb0, TEXT_COLUMNS, TEXT_ROWS);
-    func_0200506c(&data_02102bb0, func_0202c06c(TEXT_IS_THIS_OK), tiles + TEXT_TILE * TILE_SIZE,
+    Text_InitArea(&gTextState, TEXT_COLUMNS, TEXT_ROWS);
+    Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_IS_THIS_OK), tiles + TEXT_TILE * TILE_SIZE,
         2, 2, 12);
-    dialog->height = data_02102bb0.y + 20;
+    dialog->height = gTextState.y + 20;
     dialog->buttonY = dialog->height;
     /* Each answer is in the middle of one half. */
-    func_0200506c(&data_02102bb0, func_0202c06c(TEXT_YES), tiles + TEXT_TILE * TILE_SIZE,
-        (TEXT_WIDTH / 2 - func_02005488(func_0202c06c(TEXT_YES), 12)) / 2, dialog->height, 12);
-    func_0200506c(&data_02102bb0, func_0202c06c(TEXT_NO), tiles + TEXT_TILE * TILE_SIZE,
-        (TEXT_WIDTH / 2 - func_02005488(func_0202c06c(TEXT_NO), 12)) / 2 + TEXT_WIDTH / 2,
+    Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_YES), tiles + TEXT_TILE * TILE_SIZE,
+        (TEXT_WIDTH / 2 - Text_GetWidth(GameText_Get(TEXT_YES), 12)) / 2, dialog->height, 12);
+    Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_NO), tiles + TEXT_TILE * TILE_SIZE,
+        (TEXT_WIDTH / 2 - Text_GetWidth(GameText_Get(TEXT_NO), 12)) / 2 + TEXT_WIDTH / 2,
         dialog->height, 12);
     dialog->height += 12;
     {

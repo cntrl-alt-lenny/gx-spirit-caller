@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern u32 data_0219ee3c;
-extern void (*data_0219ee2c)(void *);
+extern u32 gOwnIpAddress;
+extern void (*gCpsFree)(void *);
 extern int ip_isme(int address);
 extern int calc_checksum(int a0, int a1);
 extern void reg_arprequest(void *address, unsigned int ip, int create);
@@ -31,7 +31,7 @@ void dispatch_ip(u8 *packet, u32 len)
         if (len < swap16(*(u16 *)(packet + 2))) return;
         if (calc_checksum((int)packet, (packet[0] & 15) * 4) != 0xffff) return;
         dst = (swap16(*(u16 *)(packet + 16)) << 16) | swap16(*(u16 *)(packet + 18));
-        if (data_0219ee3c == dst) {
+        if (gOwnIpAddress == dst) {
             src = (swap16(*(u16 *)(packet + 12)) << 16) | swap16(*(u16 *)(packet + 14));
             reg_arprequest(packet - 8, src, 1);
         }
@@ -45,11 +45,11 @@ void dispatch_ip(u8 *packet, u32 len)
     size = total - hl;
     if (type == 0x11) {
         dispatch_udp((u16 *)p, (u16 *)payload, size);
-    } else if (data_0219ee3c) {
+    } else if (gOwnIpAddress) {
         if (type == 1) dispatch_icmp((Hdr *)p, payload, size);
         else if (type == 6) dispatch_tcp((u16 *)p, (u16 *)payload, size);
     }
-    if (complete) data_0219ee2c(p - 14);
+    if (complete) gCpsFree(p - 14);
 }
 
 

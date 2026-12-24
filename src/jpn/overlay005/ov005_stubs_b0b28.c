@@ -1,2 +1,6 @@
-void func_ov005_021b0a20(int unused0) {}
-void func_ov005_021b0a24(void) {}
+/* gOv005_Dialog was a C++ object: its constructor and its destructor, both empty. */
+void Ov005_ConstructDialog(void *unused0) {
+}
+
+void Ov005_DestructDialog(void *unused) {
+}

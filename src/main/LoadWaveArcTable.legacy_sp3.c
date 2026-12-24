@@ -6,7 +6,7 @@
 typedef unsigned int u32;
 extern int NNS_SndArcReadFile(u32 idx, void *dst, u32 n, int off);
 extern void *NNS_SndHeapAlloc(void *self, int size, int param3, int param4, int param5);
-extern int WaveArcTableDisposeCallback(int a, int unused, int b, int c);
+extern void WaveArcTableDisposeCallback(int a, int unused, int b, int c);
 extern void func_02094688(const void *src, void *dst, u32 n);
 extern unsigned char data_021a5804[];
 

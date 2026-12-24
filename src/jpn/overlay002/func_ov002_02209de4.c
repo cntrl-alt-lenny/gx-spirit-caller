@@ -9,16 +9,16 @@ struct Func02209ed4Self {
     struct Func02209ed4F2 f2;
 };
 
-extern int func_ov002_021ca1d8(int a);
-extern int func_ov002_021bc7e8(unsigned int bit, unsigned int bit2, unsigned int field5);
-extern int func_ov002_02253600(unsigned int bit, unsigned int f0, int z);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanTribute(unsigned int bit, unsigned int bit2, unsigned int field5);
+extern int Ov002_CountListableCards(unsigned int bit, unsigned int f0, int z);
 
 int func_ov002_02209de4(struct Func02209ed4Self *self) {
-    if (func_ov002_021ca1d8(self->f2.bit0) == 0)
+    if (Ov002_CanSpecialSummon(self->f2.bit0) == 0)
         return 0;
-    if (func_ov002_021bc7e8(self->f2.bit0, self->f2.bit0, self->f2.field5) == 0)
+    if (Ov002_CanTribute(self->f2.bit0, self->f2.bit0, self->f2.field5) == 0)
         return 0;
-    if (func_ov002_02253600(self->f2.bit0, self->f0, 0) != 0)
+    if (Ov002_CountListableCards(self->f2.bit0, self->f0, 0) != 0)
         return 2;
     return 0;
 }

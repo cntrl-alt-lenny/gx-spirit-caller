@@ -5,7 +5,7 @@ typedef struct {
 } State;
 extern State gOv008_PackList;
 extern unsigned short data_ov008_021b2b60[];
-extern int func_020371b8(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 void Ov008_ChooseTouchedColumn(int x) {
     int count = data_ov008_021b2b60[45];
     int step;
@@ -22,6 +22,6 @@ void Ov008_ChooseTouchedColumn(int x) {
     }
     if (i == count) gOv008_PackList.upper = (unsigned short)(count - 1);
     else gOv008_PackList.upper = (unsigned short)i;
-    if (old != gOv008_PackList.upper) func_020371b8(56, -1, 0, 1);
+    if (old != gOv008_PackList.upper) Sound_PlayEffect(56, -1, 0, 1);
 }
 

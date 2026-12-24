@@ -1,15 +1,15 @@
 #include "game/ov021_core.h"
 
-extern void func_0200197c(int fonts, void *buffer, int size);   /* loads fonts, one bit for each */
+extern void Text_LoadFontsTo(int fonts, void *buffer, int size);   /* loads fonts, one bit for each */
 
 /* First step: fonts and texts. */
 int Ov021_LoadTexts(void) {
-    func_0200197c(4, gOv021_FontBuffer, 0x80000);
-    func_02001d68(data_02104f4c.language);
-    func_0202adf8(gOv021_GameText);
-    func_0202ae1c(data_02104f4c.language);
-    func_0202c070(data_02104f4c.language);
-    data_021040ac.extraFrames = 0;
+    Text_LoadFontsTo(4, gOv021_FontBuffer, 0x80000);
+    Text_SetLanguage(gSave.language);
+    CardData_SetWork(gOv021_GameText);
+    CardData_Load(gSave.language);
+    GameText_Load(gSave.language);
+    gSharedState.extraFrames = 0;
     gOv021_Credits.step = STEP_START;
     return 1;
 }

@@ -13,7 +13,8 @@ extern void FSi_SeekDirDirect(void *a0, int a1);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern char data_021023d4[];
 static inline int special(Input *p) { if (p->flags & 0x20) return 1; else return 0; }
-int func_02096754(Input *input) {
+int func_02096754(void *file) {
+    Input *input = file;
     Entry entry;
     Obj ctx;
     u32 *data;

@@ -5,7 +5,7 @@ typedef struct { unsigned short a:1; unsigned short value:5; unsigned short b:10
 extern Pair data_ov002_022d281c[];
 extern int data_ov002_022d1a18[];
 extern char data_ov002_022ccee4[];
-extern int func_020371b8(int, int, int, int);
+extern int Sound_PlayEffect(int, int, int, int);
 extern int func_ov002_022bda78(Pair *, int, int, void *, int);
 static inline int contains(int i, Pair *p) {
     for (; i < 16; i++, p++) {
@@ -45,8 +45,8 @@ int func_ov002_022bbfa8(char *self) {
         Pair *p = data_ov002_022d281c;
 
         if (*(int *)(self + 0xc5c) == 0x169c) {
-            if (*(int *)(self + 0xc64) == 0x12) func_020371b8(0x5b, -1, 0, 1);
-        } else if (*(int *)(self + 0xc64) == 0x30) func_020371b8(0x5d, -1, 0, 1);
+            if (*(int *)(self + 0xc64) == 0x12) Sound_PlayEffect(0x5b, -1, 0, 1);
+        } else if (*(int *)(self + 0xc64) == 0x30) Sound_PlayEffect(0x5d, -1, 0, 1);
         if (!contains(0, p)) {
             *(int *)(self + 0xc60) = 2;
             *(int *)(self + 0xc64) = 0;

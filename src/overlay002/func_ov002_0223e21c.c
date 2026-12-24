@@ -1,8 +1,8 @@
 typedef unsigned short u16;
 struct Node { u16 id; u16 side:1; u16 pad:13; u16 other:1; u16 rest:1; u16 unused[4]; u16 mode; };
-extern int func_0202b100(int a0);
-extern char *func_0202b7ec(int idx);
-extern void func_ov002_0229ce5c(char *dst, const char *fmt, const char *str);
+extern int Card_GetName(int a0);
+extern char *Card_GetTypeName(int idx);
+extern void Ov002_FormatText(char *dst, const char *fmt, const char *str);
 extern void func_ov002_021ae400(int a, int b);
 void func_ov002_0223e21c(struct Node *self, int unused1) {
     char buf[256];
@@ -10,7 +10,7 @@ void func_ov002_0223e21c(struct Node *self, int unused1) {
     int message;
     switch (self->id) {
     case 0x13e9:
-        func_ov002_0229ce5c(buf, (const char *)0x45, (const char *)func_0202b100(0x13ea));
+        Ov002_FormatText(buf, (const char *)0x45, (const char *)Card_GetName(0x13ea));
         message = (int)buf;
         break;
     case 0x1298:
@@ -298,36 +298,36 @@ void func_ov002_0223e21c(struct Node *self, int unused1) {
         message = 0x90;
         break;
     case 0x1475:
-        func_ov002_0229ce5c(tmp, (const char *)0x97, (const char *)func_0202b100(0xfbc));
-        func_ov002_0229ce5c(buf, tmp, func_0202b7ec(0x13));
+        Ov002_FormatText(tmp, (const char *)0x97, (const char *)Card_GetName(0xfbc));
+        Ov002_FormatText(buf, tmp, Card_GetTypeName(0x13));
         message = (int)buf;
         break;
     case 0x13b0:
-        func_ov002_0229ce5c(buf, (const char *)0x98, func_0202b7ec(7));
+        Ov002_FormatText(buf, (const char *)0x98, Card_GetTypeName(7));
         message = (int)buf;
         break;
     case 0x14cd:
-        func_ov002_0229ce5c(buf, (const char *)0x98, func_0202b7ec(3));
+        Ov002_FormatText(buf, (const char *)0x98, Card_GetTypeName(3));
         message = (int)buf;
         break;
     case 0x14ce:
-        func_ov002_0229ce5c(buf, (const char *)0x98, func_0202b7ec(1));
+        Ov002_FormatText(buf, (const char *)0x98, Card_GetTypeName(1));
         message = (int)buf;
         break;
     case 0x1402:
-        func_ov002_0229ce5c(buf, (const char *)0x99, (const char *)func_0202b100(0x13c7));
+        Ov002_FormatText(buf, (const char *)0x99, (const char *)Card_GetName(0x13c7));
         message = (int)buf;
         break;
     case 0x143b:
-        func_ov002_0229ce5c(buf, (const char *)0x99, (const char *)func_0202b100(0x1439));
+        Ov002_FormatText(buf, (const char *)0x99, (const char *)Card_GetName(0x1439));
         message = (int)buf;
         break;
     case 0x14fc:
-        func_ov002_0229ce5c(buf, (const char *)0x127, (const char *)func_0202b100(0x1414));
+        Ov002_FormatText(buf, (const char *)0x127, (const char *)Card_GetName(0x1414));
         message = (int)buf;
         break;
     case 0x17f6:
-        func_ov002_0229ce5c(buf, (const char *)0x127, (const char *)func_0202b100(0xff8));
+        Ov002_FormatText(buf, (const char *)0x127, (const char *)Card_GetName(0xff8));
         message = (int)buf;
         break;
     case 0x1412:

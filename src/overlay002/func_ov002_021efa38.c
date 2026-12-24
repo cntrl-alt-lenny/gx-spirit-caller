@@ -6,7 +6,7 @@ typedef struct {
     unsigned short pad1 : 15;
 } S021efa38;
 
-extern int func_0202e2f8(int);
+extern int Card_IsToken(int);
 extern int func_ov002_021c23ac(int, int);
 
 int func_ov002_021efa38(S021efa38 *p, int arg1, int arg2) {
@@ -21,7 +21,7 @@ int func_ov002_021efa38(S021efa38 *p, int arg1, int arg2) {
     if (field == 0) {
         return 0;
     }
-    if (func_0202e2f8(field) != 0) {
+    if (Card_IsToken(field) != 0) {
         return 1;
     }
     return func_ov002_021c23ac(arg1, arg2) != 0;

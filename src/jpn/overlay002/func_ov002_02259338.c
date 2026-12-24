@@ -8,7 +8,7 @@ extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf098[];
 extern char data_ov002_022ce1a8[];
 extern char data_ov002_022ce4a8[];
-extern int func_ov002_021b9dec(int a,int b);
+extern int Ov002_GetSlotCardId(int a,int b);
 extern int func_ov002_022585a8(int card,int player,int slot);
 extern int func_ov002_022588d8(int a,int b,int c);
 extern int func_ov002_02258c64(int a,int b,int c);
@@ -36,11 +36,11 @@ int func_ov002_02259338(int a,int b,unsigned int c)
         case 0: case 1: case 2: case 3: case 4:
             b += c;
             if (!((Entry *)(data_ov002_022cf08c + (a & 1)*0x868 + b*0x14 + 0x30))->low) return 0;
-            return func_ov002_022588d8(func_ov002_021b9dec(a,b),a,b);
+            return func_ov002_022588d8(Ov002_GetSlotCardId(a,b),a,b);
         case 5: case 6: case 7: case 8: case 9: case 10:
             b += c;
             if (!((Entry *)(data_ov002_022cf08c + (a & 1)*0x868 + b*0x14 + 0x30))->low) return 0;
-            return func_ov002_02258c64(func_ov002_021b9dec(a,b),a,b);
+            return func_ov002_02258c64(Ov002_GetSlotCardId(a,b),a,b);
         case 11:
             if (c >= *(u32 *)(data_ov002_022cf098 + (a & 1)*0x868)) return 0;
             return func_ov002_022585a8(((Entry *)(data_ov002_022cf08c + (a & 1)*0x868 + 0x120))[c].low,a,c);

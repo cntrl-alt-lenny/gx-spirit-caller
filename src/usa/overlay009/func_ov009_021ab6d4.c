@@ -10,18 +10,18 @@ int func_ov009_021ab6d4(Display *display, int shown) {
     script = display->script;
     if (shown != 0) {
         if (script == 0) {
-            display->script = func_02021174(data_020f8960);
-            func_02021428(display->script);
+            display->script = Script_Open(data_020f8960);
+            Script_Start(display->script);
             Ov009_SetDisplayCard(display, display->card, 1);
         }
-        func_02022228(PATH_CARD, (int)display->path);
-        func_0202c8f4(1, 2);
+        Script_SetPath(PATH_CARD, (int)display->path);
+        CardText_Init(1, 2);
     } else {
         if (script != 0) {
-            func_02021278(script);
+            Script_Close(script);
             display->script = 0;
         }
     }
-    func_0202c96c(display->cardShown);
+    CardText_SetVisible(display->cardShown);
     return 1;
 }

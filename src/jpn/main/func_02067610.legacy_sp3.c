@@ -6,8 +6,8 @@ extern char data_02101504[];
 extern char data_021016f0[];
 extern int data_0219ea8c;
 extern signed char data_0219eaa4[];
-extern int func_02045398(int a);
-extern int func_020552bc(void);
+extern int GsMem_Alloc(int a);
+extern int Gs_GetMilliseconds(void);
 extern void func_020a985c(void *p);
 extern int func_020a9828(void);
 extern void func_02067194(void);
@@ -21,10 +21,10 @@ int func_02067610(Obj *arg, int b, int c, char *d, char *e, int f, int g, int h,
     Obj *self = arg;
     if (self == 0) self = (Obj *)data_02101504;
     else {
-        *(int *)self = func_02045398(0x110);
+        *(int *)self = GsMem_Alloc(0x110);
         self = *(Obj **)self;
     }
-    func_020a985c((void *)func_020552bc());
+    func_020a985c((void *)Gs_GetMilliseconds());
     strcpy(self->first, d);
     strcpy(self->second, e);
     self->fc0 = c;

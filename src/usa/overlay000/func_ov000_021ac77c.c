@@ -1,11 +1,11 @@
+/* Clears a portrait. */
 #include <nitro/mi.h>
 
-typedef struct 
-{
-  char _pad0[0x98];
-  unsigned int f_98;
-} state_021ac85c_t;
-void func_ov000_021ac77c(state_021ac85c_t *p)
-{
- do { Fill32(0, p, 0xa0); p->f_98 = p->f_98 | 0x4000000; p->f_98 = ((p->f_98 & (~0xf80000)) | 0x880000) | 0x8000000; } while (0);
+#include "../game/ov000_story.h"
+
+void Ov000_InitPortrait(Portrait *portrait) {
+    Fill32(0, portrait, sizeof(Portrait));
+    portrait->blinking = 1;
+    portrait->order = 17;
+    portrait->shown = 1;
 }

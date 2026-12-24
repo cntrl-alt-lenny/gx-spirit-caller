@@ -7,8 +7,8 @@
  *     bx  ip
  */
 
-extern int func_0206254c(void);
-extern void func_020543b8(int a, int (*b)(void), int c);
+extern void func_0206254c(int *p);
+extern void func_020543b8(int a, void (*b)(int *p), int c);
 
 void func_02062530(int *p) {
     func_020543b8(p[3], func_0206254c, 0);

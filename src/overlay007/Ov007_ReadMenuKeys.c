@@ -7,12 +7,12 @@ int Ov007_ReadMenuKeys(EffectMenu *menu) {
     int isChanged = 0;              /* and the number of monsters, while it counts them */
 
     isNewMonster = isChanged;
-    u32 pressed = data_02104bac.pressed;
-    u32 held = data_02104bac.held;
-    u32 repeated = data_02104bac.repeatedFast;
+    u32 pressed = gKeys.pressed;
+    u32 held = gKeys.held;
+    u32 repeated = gKeys.repeatedFast;
 
     if (pressed & KEY_B) {
-        func_02022234(SHARED_FLAGS, func_0202224c(SHARED_FLAGS) | FLAG_CLOSE);
+        Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | FLAG_CLOSE);
         return 1;
     }
     if (pressed & KEY_A) {

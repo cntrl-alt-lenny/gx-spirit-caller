@@ -1,7 +1,7 @@
 /* func_ov002_0220bd20: self->kind==0x23 shortcuts to "true". Otherwise
  * self->f0 is tested against two id windows (around 0x1765 and 0x198a)
  * to optionally override the caller-supplied callArg, then calls
- * func_ov002_021bb90c(self->flag0, callArg); result is (call != 0).
+ * Ov002_CountFaceUpCardsOf(self->flag0, callArg); result is (call != 0).
  */
 
 typedef unsigned short u16;
@@ -14,7 +14,7 @@ struct Self0220bd20 {
     u16 pad2 : 4;
 };
 
-extern int func_ov002_021bb90c(int player, int id);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
 int func_ov002_0220bd20(struct Self0220bd20 *self, int callArg)
 {
@@ -45,7 +45,7 @@ int func_ov002_0220bd20(struct Self0220bd20 *self, int callArg)
         callArg = 0x198a - 0xe3;
 
     L_70:
-        if (func_ov002_021bb90c(self->flag0, callArg) == 0) return 0;
+        if (Ov002_CountFaceUpCardsOf(self->flag0, callArg) == 0) return 0;
     }
 L_8c:
     return 1;

@@ -15,16 +15,16 @@ typedef struct {
 } CardList;
 
 typedef struct Font Font;
-extern Font data_02102c90;
+extern Font gTextState;
 
-extern void func_02001d0c(Font *font, int a, int b);
-extern int func_02001e5c(Font *font);
+extern void Text_InitArea(Font *font, int a, int b);
+extern int Text_IsFinished(Font *font);
 extern void func_02005188(Font *font, const char *text, void *dst, int x, int y, int size);
-extern int func_0202b100(int id);
-extern unsigned int func_0202b8a8(int id);
-extern int func_0202b8f0(int id);
-extern int func_0202b920(int id);
-extern int func_0202e234(int id);
+extern int Card_GetName(int id);
+extern unsigned int Card_GetLevel(int id);
+extern int Card_GetAttack(int id);
+extern int Card_GetDefence(int id);
+extern int Card_IsMonster(int id);
 extern int func_ov002_021afbc4(void);
 extern int func_ov002_022abf88(CardList *list, int index);
 extern void func_ov002_022ac610(u8 *dst, int x, int width, u8 *src);
@@ -40,7 +40,7 @@ void func_ov002_022ac67c(CardList *list) {
 
     if (func_ov002_021afbc4() > 6) count = 6;
     else count = func_ov002_021afbc4();
-    func_02001d0c(&data_02102c90, 4, 2);
+    Text_InitArea(&gTextState, 4, 2);
 
     i = 0;
     if (count <= 0) return;     /* this and do-while: a for loop does not match */
@@ -55,7 +55,7 @@ void func_ov002_022ac67c(CardList *list) {
         case 5: {
             int length;
             void *row;       /* dst itself in the calls does not match */
-            const int *name = (const int *)func_0202b100(id);
+            const int *name = (const int *)Card_GetName(id);
 
             MIi_CpuClearFast(0, dst, 8 * sizeof(Tile));
             *(int *)text = *name;   /* the first four characters */
@@ -63,15 +63,15 @@ void func_ov002_022ac67c(CardList *list) {
             /* shorten the name until it fits */
             for (length = 4; length >= 1; length--) {
                 text[length] = 0;
-                func_02005188(&data_02102c90, text, row, 4, 2, 12);
-                if (func_02001e5c(&data_02102c90)) break;
+                func_02005188(&gTextState, text, row, 4, 2, 12);
+                if (Text_IsFinished(&gTextState)) break;
             }
             break;
         }
         case 2:
         case 3:
         case 4:
-            if (func_0202e234(id)) {
+            if (Card_IsMonster(id)) {
                 u8 *icon = icons[list->sort - 2].pixels;
                 u8 *digit;
                 int x, value;
@@ -82,16 +82,16 @@ void func_ov002_022ac67c(CardList *list) {
                 switch (list->sort) {
                 case 2:
                     func_ov002_022ac610(dst->pixels, 0, 8, icon);
-                    value = func_0202b8f0(id);
+                    value = Card_GetAttack(id);
                     break;
                 case 3:
                     func_ov002_022ac610(dst->pixels, 0, 8, icon);
-                    value = func_0202b920(id);
+                    value = Card_GetDefence(id);
                     break;
                 case 4:
                     func_ov002_022ac610(dst->pixels, 6, 8, icon);
                     x = 20;
-                    value = func_0202b8a8(id);
+                    value = Card_GetLevel(id);
                     break;
                 }
                 digit = (u8 *)digits;

@@ -2,11 +2,11 @@
 #include <nitro/mi_dma.h>
 
 extern int data_021a6244;
-extern int data_021023bc;
+extern int gGxDmaChannel;
 
 void GX_LoadOBJExtPltt(void *a, int b, int n) {
     char *dst = (char *)data_021a6244 + b;
-    int handle = data_021023bc;
+    int handle = gGxDmaChannel;
     if (handle != -1) {
         MI_DmaCopy32Async(handle, a, dst, n, 0, 0);
     } else {

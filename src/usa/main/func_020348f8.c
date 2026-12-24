@@ -5,16 +5,16 @@ typedef struct {
     unsigned char *buf;
 } ring_t;
 
-extern int func_020322fc(void);
-extern void *func_020323f8(ring_t *r, unsigned short *out_len);
-extern void func_0203246c(ring_t *r);
+extern int PacketQueue_GetCurrent(void);
+extern void *PacketQueue_Peek(ring_t *r, unsigned short *out_len);
+extern void PacketQueue_Drop(ring_t *r);
 extern void func_02094688(void *src, void *dst, int n);
 
 int func_020348f8(int arg0, char *arg1) {
     unsigned short outLen;
 
     for (;;) {
-        unsigned char *entry = (unsigned char *)func_020323f8((ring_t *)func_020322fc(), &outLen);
+        unsigned char *entry = (unsigned char *)PacketQueue_Peek((ring_t *)PacketQueue_GetCurrent(), &outLen);
 
         if (entry != 0) {
             unsigned short id = *(unsigned short *)entry & 0x7ff;
@@ -25,11 +25,11 @@ int func_020348f8(int arg0, char *arg1) {
             func_02094688(entry + 8, arg1 + *(unsigned short *)(entry + 2), *(unsigned short *)(entry + 4));
 
             if (entry[6] & 2) {
-                func_0203246c((ring_t *)func_020322fc());
+                PacketQueue_Drop((ring_t *)PacketQueue_GetCurrent());
                 return *(unsigned short *)(entry + 2) + *(unsigned short *)(entry + 4);
             }
 
-            func_0203246c((ring_t *)func_020322fc());
+            PacketQueue_Drop((ring_t *)PacketQueue_GetCurrent());
         } else {
             return 0;
         }

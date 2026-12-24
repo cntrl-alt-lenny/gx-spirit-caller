@@ -10,16 +10,16 @@ typedef struct {
     void *f20;
 } Node0205be60;
 
-extern void *func_020453e8(int size);
-extern void func_0205ffc0(void *p, char *msg);
+extern void *GsMem_Alloc(int size);
+extern void Gpi_SetErrorString(void *p, char *msg);
 extern char data_02100b08;
 
 int func_0205be60(void *obj, int a1, int a2, void **out, int a4, int a5, int a6) {
     Ctx0205be60 *ctx = *(Ctx0205be60 **)obj;
-    Node0205be60 *node = (Node0205be60 *)func_020453e8(0x24);
+    Node0205be60 *node = (Node0205be60 *)GsMem_Alloc(0x24);
 
     if (node == 0) {
-        func_0205ffc0(obj, &data_02100b08);
+        Gpi_SetErrorString(obj, &data_02100b08);
         return 1;
     }
 

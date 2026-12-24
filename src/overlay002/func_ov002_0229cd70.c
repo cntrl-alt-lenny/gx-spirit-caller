@@ -1,6 +1,6 @@
-extern int func_02094688(int a, int b, int c, int d);
+extern void func_02094688(int src, int dst, int size);
 
-int func_ov002_0229cd70(int a, int b, int c)
+void func_ov002_0229cd70(int a, int b, int c)
 {
-    return func_02094688(b, a, c, a);
+    func_02094688(b, a, c);
 }

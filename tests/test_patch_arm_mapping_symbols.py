@@ -498,10 +498,10 @@ class TestRealFixtureSmoke(unittest.TestCase):
     `.o.resolved` file is present in the build tree. Skipped on
     fresh checkouts."""
 
-    def test_func_ov011_021ca9e8(self) -> None:
+    def test_show_choice_text(self) -> None:
         root = Path(__file__).resolve().parent.parent
         built = root / (
-            "build/eur/src/overlay011/func_ov011_021ca9e8.o.resolved"
+            "build/eur/src/overlay011/Ov011_ShowChoiceText.o.resolved"
         )
         if not built.is_file():
             self.skipTest(
@@ -716,12 +716,12 @@ class TestStragglerSmoke(unittest.TestCase):
                 return c.resolve()
         return None
 
-    def test_021cb574_collapses_one_trailing_a(self) -> None:
+    def test_start_map_collapses_one_trailing_a(self) -> None:
         dec = self._decomper_build()
         if dec is None:
             self.skipTest("no decomper build tree found")
         delinks = list(
-            dec.glob("delinks/**/func_ov011_021cb574.o.resolved")
+            dec.glob("delinks/**/Ov011_StartMap.o.resolved")
         )
         if not delinks:
             self.skipTest("straggler delink .o.resolved not present")
@@ -735,12 +735,12 @@ class TestStragglerSmoke(unittest.TestCase):
         # landed; the 0 case just proves it stuck.
         self.assertIn(info["trailing_promoted_collapsed"], (0, 1))
 
-    def test_021d02a4_collapses_four_trailing_a(self) -> None:
+    def test_update_choosing_collapses_four_trailing_a(self) -> None:
         dec = self._decomper_build()
         if dec is None:
             self.skipTest("no decomper build tree found")
         delinks = list(
-            dec.glob("delinks/**/func_ov011_021d02a4.o.resolved")
+            dec.glob("delinks/**/Ov011_UpdateChoosing.o.resolved")
         )
         if not delinks:
             self.skipTest("straggler delink .o.resolved not present")

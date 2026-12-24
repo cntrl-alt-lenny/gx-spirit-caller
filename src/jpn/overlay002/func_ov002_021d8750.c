@@ -30,6 +30,6 @@ void func_ov002_021d8750(unsigned player, unsigned mask) {
         }
     }
     if (cnt > 1) {
-        func_ov002_021d46ac((u16)((player != 0 ? 0x8000 : 0) | 0x49), (u16)v, (u16)(v >> 16), (u16)mask);
+        Ov002_QueueCommand((u16)((player != 0 ? 0x8000 : 0) | 0x49), (u16)v, (u16)(v >> 16), (u16)mask);
     }
 }

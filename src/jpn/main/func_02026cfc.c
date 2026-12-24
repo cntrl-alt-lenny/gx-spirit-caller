@@ -18,8 +18,8 @@ typedef struct {
     P p;
 } Obj;
 
-extern char *func_020215d8(void);
-extern int func_0202160c(char *a, int b, int c);
+extern char *Script_GetCurrent(void);
+extern int Script_FindObject(char *a, int b, int c);
 extern int func_0200aeec(void *p);
 extern int func_0200afac(void *p);
 extern void Task_Invoke(void *p);
@@ -29,7 +29,7 @@ int func_02026cfc(Obj *o, int idx, unsigned int flags) {
     idx = (signed char)idx;
     void *v;
     if (p->b0) {
-        char *base = (char *)func_0202160c(func_020215d8(), 3, p->h14);
+        char *base = (char *)Script_FindObject(Script_GetCurrent(), 3, p->h14);
         v = *(void **)(base + idx * 4 + 0x98);
     } else if (idx >= 0) {
         v = p->arr[idx];

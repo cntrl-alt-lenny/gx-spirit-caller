@@ -15,7 +15,7 @@ struct S0223dad0 {
 struct GState { char pad[0x5b8]; int state; };
 extern struct GState data_ov002_022ce288;
 
-extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
 extern void func_ov002_0223dad0(struct S0223dad0 *self, unsigned short val);
 extern void func_ov002_0226b0b0(int arg0, int arg1, int arg2);
 extern void func_ov002_0226b0f0(int arg0, int arg1, int arg2, int arg3);
@@ -29,7 +29,7 @@ int func_ov002_022437b4(struct S0223dad0 *self) {
         return 0;
     case 1: {
         u16 value = data_ov002_022cf16c.replyValues[1];
-        func_ov002_021d90c0(self->side, self->index, value);
+        Ov002_QueueSetSlotCounter(self->side, self->index, value);
         func_ov002_0223dad0(self, value);
         func_ov002_0226b0b0(1 - self->side, 0x171f, value);
         data_ov002_022ce288.state++;

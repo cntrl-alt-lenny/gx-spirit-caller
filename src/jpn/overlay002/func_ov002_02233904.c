@@ -4,60 +4,60 @@ typedef struct { u16 id; u16 side:1; u16 rest:15; u16 pad[2]; u16 value; u16 cou
 typedef struct { unsigned int id:13; unsigned int flag:1; unsigned int rest:8; unsigned int count:8; unsigned int top:2; } Entry;
 extern struct { char pad[0x5a8]; int state; } data_ov002_022ce1a8;
 extern struct { char pad[0xd70]; int a; int b; int c; } data_ov002_022d008c;
-extern int func_0202b0ac(int a0);
+extern int Card_GetName(int a0);
 extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_021af8f0(int,int,int,int);
-extern int *func_ov002_021afa94(void);
-extern int func_ov002_021bcf50(int self);
-extern void func_ov002_021d5c58(int a,int b,int c,int unused);
-extern void func_ov002_021d8324(int,int,int,int,int,int,int);
-extern void func_ov002_021d86b4(int,int,int);
-extern void func_ov002_021e2a4c(int unused0);
-extern void func_ov002_021e2b6c(int unused0);
+extern void Ov002_OpenCardList(int,int,int,int);
+extern int *Ov002_GetChosenListCard(void);
+extern int Ov002_FindFreeSpellZone(int self);
+extern void func_ov002_021d5c58(int a, int b, int c);
+extern void Ov002_QueueMoveCopyToSlot(int,int,int,int,int,int,int);
+extern void Ov002_QueueShowTargetCopy(int,int,int);
+extern void func_ov002_021e2a4c(void);
+extern void func_ov002_021e2b6c(void);
 extern int func_ov002_02257564(int,int,int);
-extern int func_ov002_02257a60(void *p,void *q);
-extern void func_ov002_02259274(int,int,int);
-extern int func_ov002_0225930c(void);
-extern void func_ov002_0229cd4c(char *,int,int);
+extern int Ov002_CanActivateEffect(void *p,void *q);
+extern void Ov002_StartSlotSelection(int,int,int);
+extern int Ov002_IsTargetPicked(void);
+extern void Ov002_FormatText(char *,int,int);
 int func_ov002_02233904(Self *self, void *q) {
     char text[256];
     Entry *entry;
     int a, total, slot, result;
     switch(data_ov002_022ce1a8.state) {
     case 0x80:
-        result = func_ov002_02257a60(self,q);
+        result = Ov002_CanActivateEffect(self,q);
         if (result == 0) return 0;
-        func_ov002_021e2a4c(result);
+        func_ov002_021e2a4c();
         return 0x7f;
     case 0x7f:
-        if (func_ov002_02257a60(self,q) == 0) return 0x64;
+        if (Ov002_CanActivateEffect(self,q) == 0) return 0x64;
         func_ov002_021ae320(self->side,0x139);
         return 0x7e;
     case 0x7e:
-        func_ov002_021af8f0(self->side,6,self->id,0);
+        Ov002_OpenCardList(self->side,6,self->id,0);
         return 0x7d;
     case 0x7d:
-        self->value = ((Entry *)func_ov002_021afa94())->id;
-        entry = (Entry *)func_ov002_021afa94();
-        self->count = ((Entry *)func_ov002_021afa94())->count * 2 + entry->flag;
-        func_ov002_021d86b4(self->side,14,self->count);
+        self->value = ((Entry *)Ov002_GetChosenListCard())->id;
+        entry = (Entry *)Ov002_GetChosenListCard();
+        self->count = ((Entry *)Ov002_GetChosenListCard())->count * 2 + entry->flag;
+        Ov002_QueueShowTargetCopy(self->side,14,self->count);
         return 0x7c;
     case 0x7c:
-        func_ov002_0229cd4c(text,0x45,func_0202b0ac(self->value));
+        Ov002_FormatText(text,0x45,Card_GetName(self->value));
         func_ov002_021ae320(self->side,(int)text);
-        func_ov002_02259274(self->side,self->id,(int)func_ov002_02257564);
+        Ov002_StartSlotSelection(self->side,self->id,(int)func_ov002_02257564);
         return 0x7b;
     case 0x7b:
-        if (func_ov002_0225930c() == 0) return 0x7c;
+        if (Ov002_IsTargetPicked() == 0) return 0x7c;
         total = data_ov002_022d008c.b + data_ov002_022d008c.c;
         a = data_ov002_022d008c.a;
-        slot = func_ov002_021bcf50(self->side);
-        func_ov002_021d8324(self->side,14,self->count,self->side,slot,1,0);
+        slot = Ov002_FindFreeSpellZone(self->side);
+        Ov002_QueueMoveCopyToSlot(self->side,14,self->count,self->side,slot,1,0);
         result = (u8)self->side | ((u8)slot << 8);
-        func_ov002_021d5c58(self->side,(u16)result,(u16)((u8)a | ((u8)total << 8)),result);
+        func_ov002_021d5c58(self->side, (u16)result, (u16)((u8)a | ((u8)total << 8)));
         return 0x7f;
     case 0x64:
-        func_ov002_021e2b6c((int)self);
+        func_ov002_021e2b6c();
         return 0;
     }
     return 0;

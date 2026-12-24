@@ -10,12 +10,12 @@ typedef struct {
     unsigned short extra:1;
 } Card;
 
-extern int func_ov002_021b8eec(int a0, int a1);
+extern int Ov002_IsTrapMonster(int a0, int a1);
 extern int func_ov002_021c1fa4(Card *card, int side, int slot, int check);
 int func_ov002_021eb614(Card *card, int player, int idx)
 {
     if (idx < 5) {
-        if (func_ov002_021b8eec(player, idx) == 0) return 0;
+        if (Ov002_IsTrapMonster(player, idx) == 0) return 0;
     }
     if (data_ov002_022cf08c.players[player & 1].slots[idx].card.id == 0) return 0;
     if (data_ov002_022cf08c.players[player & 1].slots[idx].card.index * 2 + data_ov002_022cf08c.players[player & 1].slots[idx].card.player == card->link) return 0;

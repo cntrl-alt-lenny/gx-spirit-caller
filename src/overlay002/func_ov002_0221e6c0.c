@@ -5,22 +5,21 @@ struct Node;
 extern struct { char pad[0x5a8]; int state; } data_ov002_022ce288;
 
 extern void func_ov002_021ae400(int a,int b);
-extern void func_ov002_021af9d0(int player,int phase,int card,int arg);
-extern int *func_ov002_021afb74(void);
+extern void Ov002_OpenCardList(int player,int phase,int card,int arg);
+extern int *Ov002_GetChosenListCard(void);
 extern int func_ov002_021afba0(void);
 extern int func_ov002_021b4254(int a,int b);
-extern int func_ov002_021ba294(int player,int arg1);
-extern int func_ov002_021bbf50(int arg0);
-extern int func_ov002_021c8470(int a,int b);
-extern int func_ov002_021d5a08(struct Ov002Self *arg0,int arg1,int arg2,int arg3,u16 arg4,u16 arg5);
-extern void func_ov002_021d5a6c(int arg0,int arg1,int arg2,int arg3);
+extern int Ov002_FindInDeckById(int player,int arg1);
+extern int Ov002_CountMonsters(int arg0);
+extern int Ov002_GetSlotAttack(int a,int b);
+extern int func_ov002_021d5a08(struct Ov002Self *arg0,int arg1,int arg2,u16 arg3,u16 arg4,u16 arg5);
+extern void Ov002_QueueAddSlotEffectForCopy(int arg0,int arg1,int arg2,unsigned short arg3);
 extern int func_ov002_021d7d0c(struct Ov002Self *,int,int *);
-/* Original supplies two arguments to the four-argument forwarding thunk. */
-extern int func_ov002_021d8288();
-extern int func_ov002_021de9d4(int a,int b,int c);
-extern int func_ov002_021e286c(int arg0);
-extern int func_ov002_0223df38(struct Node *self,int idx,int *out);
-extern int func_ov002_022536e8(int self,int arg1,int arg2);
+extern int Ov002_AddDeckCardToHand(int a, int b);
+extern int Ov002_ReturnSlotToDeck(int a,int b,int c);
+extern void Ov002_QueueDeckShuffle(int arg0);
+extern int Ov002_IsTargetStillThere(struct Node *self,int idx,int *out);
+extern int Ov002_CountListableCards(int self,int arg1,int arg2);
 extern int func_ov002_0225764c(int arg0,int arg1,int arg2);
 extern void func_ov002_0226b054(int arg0);
 int func_ov002_0221e6c0(struct Ov002Self *self) {
@@ -28,9 +27,9 @@ int func_ov002_0221e6c0(struct Ov002Self *self) {
  if (self->mode == 2) {
   switch(data_ov002_022ce288.state) {
   case 0x80:
-   n=func_ov002_021ba294(self->player,self->id);
+   n=Ov002_FindInDeckById(self->player,self->id);
    if(n>=0) {
-    if(func_ov002_021d8288(self->player,&data_ov002_022cf16c.players[self->player&1].deck[n])) return 0x64;
+    if(Ov002_AddDeckCardToHand(self->player,&data_ov002_022cf16c.players[self->player&1].deck[n])) return 0x64;
    }
    func_ov002_021ae400(self->player,0x15);
    return 0x6f;
@@ -38,21 +37,21 @@ int func_ov002_0221e6c0(struct Ov002Self *self) {
    func_ov002_0226b054(1-self->player);
    return 0x64;
   case 0x64:
-   func_ov002_021e286c(self->player);
+   Ov002_QueueDeckShuffle(self->player);
    return 0;
   }
  } else if(func_ov002_021b4254(self->value,self->id)<3) {
   switch(data_ov002_022ce288.state) {
   case 0x80:
-   if(func_ov002_022536e8(self->player,self->id,0)==0) return 0;
+   if(Ov002_CountListableCards(self->player,self->id,0)==0) return 0;
    func_ov002_021ae400(self->player,0x5e);
    return 0x7f;
   case 0x7f:
-   func_ov002_021af9d0(self->player,6,self->id,0);
+   Ov002_OpenCardList(self->player,6,self->id,0);
    return 0x7e;
   case 0x7e:
-   if(func_ov002_021afba0()==0xe) func_ov002_021d7d0c(self,self->player,func_ov002_021afb74());
-   else func_ov002_021d8288(self->player,func_ov002_021afb74());
+   if(func_ov002_021afba0()==0xe) func_ov002_021d7d0c(self,self->player,Ov002_GetChosenListCard());
+   else Ov002_AddDeckCardToHand(self->player,Ov002_GetChosenListCard());
    return 0x7d;
   case 0x7d:
    {
@@ -61,18 +60,18 @@ int func_ov002_0221e6c0(struct Ov002Self *self) {
     int p=self->player;
     Ov002CardWord *row = &data_ov002_022cf16c.players[p&1].slots[i].card;
     if(v!=row->index*2+row->player) return 0;
-    func_ov002_021de9d4((int)self,p,i);
-    func_ov002_021e286c(self->value&1);
-    func_ov002_021d5a6c(self->value,self->id,5,0);
+    Ov002_ReturnSlotToDeck((int)self,p,i);
+    Ov002_QueueDeckShuffle(self->value&1);
+    Ov002_QueueAddSlotEffectForCopy(self->value,self->id,5,0);
     return 0;
    }
   }
- } else if(func_ov002_0223df38((struct Node *)self,0,&packed)) {
+ } else if(Ov002_IsTargetStillThere((struct Node *)self,0,&packed)) {
   player=(u8)packed;
   idx=(u8)((u16)packed>>8);
   if(func_ov002_0225764c((int)self,player,idx)) {
-   total=func_ov002_021c8470(player,idx);
-   total=total*func_ov002_021bbf50(1-self->player)/10;
+   total=Ov002_GetSlotAttack(player,idx);
+   total=total*Ov002_CountMonsters(1-self->player)/10;
    if(total>0xffff) total=0xffff;
    func_ov002_021d5a08(self,player,idx,self->id,2,(u16)total);
   }

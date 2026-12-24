@@ -9,15 +9,15 @@ extern int data_ov002_022cd664[];
 
 extern int func_0202ecb0(int id);
 extern void func_ov002_021ae320(int a, int b);
-extern int func_ov002_021b939c(int a);
-extern int func_ov002_021b9dec(int a, int b);
+extern int Ov002_FindCard(int a);
+extern int Ov002_GetSlotCardId(int a, int b);
 extern int func_ov002_021de4e4(int a, int b, int c);
 extern int func_ov002_021de958(int p, int slot, int q, u16 val);
-extern int func_ov002_021e277c(int arg0);
+extern void Ov002_QueueDeckShuffle(int arg0);
 extern void func_ov002_02259204(int arg0);
-extern int func_ov002_0225930c(void);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_022749f0(int a, int b, int c);
-extern void func_ov002_022903f0(int a, int b, int callback);
+extern void Ov002_AiPickTarget(int a, int b, int callback);
 int func_ov002_02274ad0(void) {
  int i, j, value, player, slot, card, packed;
  switch(data_ov002_022cd220.phase) {
@@ -44,15 +44,15 @@ int func_ov002_02274ad0(void) {
  data_ov002_022cd238.phase++;
  return 0;
  case 1:
- if(data_ov002_022cd664[data_ov002_022cd220.player]==1) func_ov002_022903f0(data_ov002_022cd220.player,data_ov002_022cd220.card,(int)func_ov002_022749f0);
+ if(data_ov002_022cd664[data_ov002_022cd220.player]==1) Ov002_AiPickTarget(data_ov002_022cd220.player,data_ov002_022cd220.card,(int)func_ov002_022749f0);
  else func_ov002_02259204((int)func_ov002_022749f0);
  data_ov002_022cd238.phase++;
  return 0;
  case 2:
- if(func_ov002_0225930c()) {
+ if(Ov002_IsTargetPicked()) {
  player=data_ov002_022cf08c.selectedPlayer;
  slot=data_ov002_022cf08c.selectedArea+data_ov002_022cf08c.selectedIndex;
- card=func_ov002_021b9dec(player,slot);
+ card=Ov002_GetSlotCardId(player,slot);
  value=data_ov002_022cf08c.players[player & 1].slots[slot].card.index*2+data_ov002_022cf08c.players[player & 1].slots[slot].card.player;
  for(i=0;i<data_ov002_022ce1a8.count;i++) if(card==data_ov002_022ce1a8.list[i]) data_ov002_022ce1a8.list[i]=0;
  data_ov002_022ce640[(data_ov002_022ce1a8.start+*(volatile u32 *)&data_ov002_022ce1a8.done)&127]=value;
@@ -66,9 +66,9 @@ int func_ov002_02274ad0(void) {
  case 3:
  if(data_ov002_022ce1a8.done==data_ov002_022ce1a8.count) {
  for(i=0;i<data_ov002_022ce1a8.count-1;i++) {
- packed=func_ov002_021b939c(data_ov002_022ce1a8.cards[(data_ov002_022ce1a8.start+i)&127]);
+ packed=Ov002_FindCard(data_ov002_022ce1a8.cards[(data_ov002_022ce1a8.start+i)&127]);
  for(j=1;j<data_ov002_022ce1a8.count;j++) {
- value=func_ov002_021b939c(data_ov002_022ce1a8.cards[(data_ov002_022ce1a8.start+j)&127]);
+ value=Ov002_FindCard(data_ov002_022ce1a8.cards[(data_ov002_022ce1a8.start+j)&127]);
  if((u32)((u16)packed>>8 &255)>(u32)((u16)value>>8 &255)) {
  u16 temp;
  packed=value;
@@ -80,7 +80,7 @@ int func_ov002_02274ad0(void) {
  }
  }
  data_ov002_022ce1a8.done--;
- value=func_ov002_021b939c(data_ov002_022ce640[(data_ov002_022ce1a8.start+data_ov002_022ce1a8.done)&127]);
+ value=Ov002_FindCard(data_ov002_022ce640[(data_ov002_022ce1a8.start+data_ov002_022ce1a8.done)&127]);
  slot=((u16)value>>8 &255)+(u16)((u32)value>>16);
  if(slot<=10) {
  if(func_0202ecb0(data_ov002_022cd220.card)) {
@@ -92,7 +92,7 @@ int func_ov002_02274ad0(void) {
  if(data_ov002_022ce1a8.done==0) {
  for(i=0;i<2;i++) {
  player=data_ov002_022cf08c.turnPlayer ^ i;
- if((data_ov002_022cd220.part1>>player)&1) func_ov002_021e277c(player);
+ if((data_ov002_022cd220.part1>>player)&1) Ov002_QueueDeckShuffle(player);
  }
  data_ov002_022cd238.phase++;
  }

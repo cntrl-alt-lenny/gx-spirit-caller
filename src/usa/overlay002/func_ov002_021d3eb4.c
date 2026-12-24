@@ -1,4 +1,4 @@
-/* func_ov002_021d3eb4: handle the command that ends the duel because one player has lost. */
+/* Ov002_CommandLoseDuel: handle the command that ends the duel because one player has lost. */
 #include "../game/ov002_duel.h"
 
 struct State { u16 flags, code; char pad[0x808]; int active, state; };
@@ -6,8 +6,8 @@ struct Battle { int field0, side; };
 extern struct State data_ov002_022ce870;
 extern struct Battle data_ov002_022cd65c;
 extern int func_ov002_0229acd0(int a, int b, int c, int d);
-extern int func_ov002_0229c6e8(int arg);
-void func_ov002_021d3eb4(void) {
+extern int Ov002_IsScreenCommandBusy(int arg);
+void Ov002_CommandLoseDuel(void) {
     int player = (data_ov002_022ce870.flags & 0x8000) ? 1 : 0;
     int code = data_ov002_022ce870.code;
     switch (data_ov002_022ce870.state) {
@@ -17,7 +17,7 @@ void func_ov002_021d3eb4(void) {
         data_ov002_022ce870.state++;
         break;
     case 1:
-        if (code != 0xb && func_ov002_0229c6e8(0x30) != 0) return;
+        if (code != 0xb && Ov002_IsScreenCommandBusy(0x30) != 0) return;
         data_ov002_022cf08c.players[player & 1].lifePoints = 0;
         data_ov002_022cf08c.players[(1 - player) & 1].result = code;
         data_ov002_022cf08c.over = 1;

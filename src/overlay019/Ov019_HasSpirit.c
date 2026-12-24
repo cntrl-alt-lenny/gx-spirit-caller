@@ -4,12 +4,12 @@
 int Ov019_HasSpirit(DuelistInfo *info, int duelist) {
     switch (duelist) {
     case DUELIST_JADEN:
-        if (data_02104f4c.chapter >= 8) {
+        if (gSave.chapter >= 8) {
             return 1;
         }
         break;
     case DUELIST_CHAZZ_2:
-        if (data_02104f4c.chapter >= 0x18) {
+        if (gSave.chapter >= 0x18) {
             return 1;
         }
         break;

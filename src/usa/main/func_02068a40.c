@@ -2,7 +2,7 @@
  * func_020543b8(handle, &b); if found, return result->f4, else return
  * the caller-supplied fallback c. */
 
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02101c88[];
 extern char data_02101c90[];
 extern void *func_020543b8(void *handle, int *outparam);
@@ -22,7 +22,7 @@ int func_02068a40(Obj02068ab4 *self, int b, int c) {
     int local[2];
 
     if (self == 0) {
-        func_020a6c60(data_02101c88, data_02101c90, 0, 0x97);
+        Assert_Fail(data_02101c88, data_02101c90, 0, 0x97);
     }
     if (self == 0) return 0;
 

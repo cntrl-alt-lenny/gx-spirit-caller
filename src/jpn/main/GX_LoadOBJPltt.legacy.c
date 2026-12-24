@@ -2,10 +2,10 @@
 
 typedef unsigned int u32;
 
-extern int data_021023bc;
+extern int gGxDmaChannel;
 
 void GX_LoadOBJPltt(void *a, int b, u32 n) {
-    int handle = data_021023bc;
+    int handle = gGxDmaChannel;
     if (handle != -1 && n > 0x1c) {
         MI_DmaCopy16(handle, a, (void *)(b + 0x05000200), n);
     } else {

@@ -7,7 +7,7 @@ typedef struct node {
     struct node *m7c;        /* +0x7c next */
 } node_t;
 
-extern void  SOCL_Close(node_t *p);
+extern int SOCL_Close(node_t *p);
 extern node_t *data_0219ece8;   /* active head */
 extern node_t *data_0219ed48;   /* list head   */
 extern int    data_0219ed4c;

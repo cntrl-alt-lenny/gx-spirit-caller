@@ -1,4 +1,4 @@
-extern char *func_02018b60(void);
+extern char *SysWork_GetStoryEvent(void);
 typedef struct {
     unsigned int pad[5];
     unsigned int a : 8;
@@ -9,8 +9,8 @@ typedef struct {
     unsigned int b : 5;
     unsigned int unused21 : 11;
 } State;
-void func_ov011_021cf238(int a, int b, int c) {
-    ((State *)func_02018b60())->a = a;
-    ((State *)func_02018b60())->b = b;
-    ((State *)func_02018b60())->c = c;
+void Ov011_SetDuel(int a, int b, int c) {
+    ((State *)SysWork_GetStoryEvent())->a = a;
+    ((State *)SysWork_GetStoryEvent())->b = b;
+    ((State *)SysWork_GetStoryEvent())->c = c;
 }

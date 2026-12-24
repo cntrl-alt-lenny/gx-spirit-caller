@@ -1,7 +1,7 @@
 #include <nnsys/g2d.h>
 
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
-extern int data_ov002_022cd3f4[];
+extern int gOv002_Battle[];
 extern int data_ov002_022cd73c[];
 typedef struct { int value; int rest[13]; } PlayerField;
 extern PlayerField data_ov002_022cd428[];
@@ -12,13 +12,13 @@ void func_ov002_022b4380(int *p, int side) {
     Sprite s;
     int alt, player, x, i, value, compare;
     if (p[24] == 0) return;
-    if (data_ov002_022cd3f4[2] != 0 && side != data_ov002_022cd3f4[0]) return;
+    if (gOv002_Battle[2] != 0 && side != gOv002_Battle[0]) return;
     s.attr = 0x2000;
     s.tile = 0;
     x = side == data_ov002_022cd73c[1] ? 0x20 : 0x98;
-    player = side == data_ov002_022cd3f4[0] ? data_ov002_022cd3f4[0] : 1 - data_ov002_022cd3f4[0];
+    player = side == gOv002_Battle[0] ? gOv002_Battle[0] : 1 - gOv002_Battle[0];
     alt = 0;
-    if (side != data_ov002_022cd3f4[0]) {
+    if (side != gOv002_Battle[0]) {
         if (data_ov002_022cd428[player].value != 0) alt = 1;
     }
     i = 0;

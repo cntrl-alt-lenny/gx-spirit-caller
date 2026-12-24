@@ -10,24 +10,23 @@ typedef struct {
     char pad_bcc[0x6c];
     int f_c38, f_c3c, f_c40, f_c44, f_c48;
 } State;
-extern State data_021040ac;
-/* Original caller supplies r0=0x26 and r1=0 and consumes r0; callee C declares void(void). */
-extern int func_02011aec(int a, int b);
+extern State gSharedState;
+extern int Duelist_ChooseDeck(int a, int b);
 void func_020125ac(int unused0) {
-    data_021040ac.f_ba0 = 0;
-    data_021040ac.f_bbc = 1;
-    data_021040ac.f_bc0 = 0x26;
-    data_021040ac.f_bc4 = -1;
-    data_021040ac.f_bc8 = func_02011aec(0x26, 0);
-    data_021040ac.f_bb0 = 0;
-    data_021040ac.f_bb4 = -1;
-    data_021040ac.f_c38 = 0;
-    data_021040ac.f_c3c = 0;
-    data_021040ac.f_c48 = 2;
-    data_021040ac.f_c40 = 1;
-    data_021040ac.f_c44 = 1;
-    data_021040ac.f_b88 = 0;
-    data_021040ac.f_b84 = 1;
+    gSharedState.f_ba0 = 0;
+    gSharedState.f_bbc = 1;
+    gSharedState.f_bc0 = 0x26;
+    gSharedState.f_bc4 = -1;
+    gSharedState.f_bc8 = Duelist_ChooseDeck(0x26, 0);
+    gSharedState.f_bb0 = 0;
+    gSharedState.f_bb4 = -1;
+    gSharedState.f_c38 = 0;
+    gSharedState.f_c3c = 0;
+    gSharedState.f_c48 = 2;
+    gSharedState.f_c40 = 1;
+    gSharedState.f_c44 = 1;
+    gSharedState.f_b88 = 0;
+    gSharedState.f_b84 = 1;
 }
 
 

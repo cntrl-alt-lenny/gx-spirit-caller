@@ -13,7 +13,7 @@ typedef struct { char pad[0xec]; u16 value; } Info;
 extern Ctl data_ov002_022d0e4c;
 extern Info data_ov002_022d1830;
 extern Cursor data_ov002_022d1968;
-extern Pad data_02104acc;
+extern Pad gKeys;
 extern Duel data_ov002_022cd65c;
 extern const signed char data_ov002_022ca390[],data_ov002_022ca3a0[],data_ov002_022ca380[],data_ov002_022ca370[];
 extern Obj data_ov002_022d19bc;
@@ -26,7 +26,7 @@ extern int func_ov002_0229df00(struct State *,int);
 extern int func_ov002_0229d90c(void *,int);
 extern void func_ov002_022a8198(char *,int);
 extern int func_ov002_022a8318(char *);
-extern int func_020371b8(int,int,int,int);
+extern int Sound_PlayEffect(int,int,int,int);
 extern int func_ov002_022ae8f4(void *,int);
 extern void func_ov002_022ae994(Obj *);
 extern void func_ov002_022aea24(void *);
@@ -37,7 +37,7 @@ extern void func_ov002_022aa67c(void *);
 static inline void CopyBits(Bits *dst, const Bits *src) { dst->raw=src->raw; }
 static inline int GetKind(const Bits *b) { return b->kind; }
 static inline _Bool IsBusy(void) { return data_ov002_022d0e4c.busy>0; }
-static inline u16 Released(void) { return ~data_02104acc.prev & (data_02104acc.prev^data_02104acc.held); }
+static inline u16 Released(void) { return ~gKeys.prev & (gKeys.prev^gKeys.held); }
 static inline void Move(Bits *p, const signed char *theirs, const signed char *ours) {
     int n=p->side==(data_ov002_022cd65c.player^1) ? theirs[p->kind] : ours[p->kind];
     _Bool flip=n<0;
@@ -59,9 +59,9 @@ void func_ov002_022a73a4(Board *board) {
     int changed=0;
     if (IsBusy() != 0) return;
     CopyBits(&b,&board->current);
-    if (!(data_02104acc.prev&4)) {
+    if (!(gKeys.prev&4)) {
         for (;;) {
-            if (!(data_02104acc.repeat&0x40)) break;
+            if (!(gKeys.repeat&0x40)) break;
             Move(&b,data_ov002_022ca3a0,data_ov002_022ca390);
             if (b.kind==11) {
                 int side=b.side;
@@ -73,7 +73,7 @@ void func_ov002_022a73a4(Board *board) {
             break;
         }
         for (;;) {
-            if (!(data_02104acc.repeat&0x80)) break;
+            if (!(gKeys.repeat&0x80)) break;
             Move(&b,data_ov002_022ca390,data_ov002_022ca3a0);
             if (b.kind==11) {
                 int side=b.side;
@@ -90,11 +90,11 @@ void func_ov002_022a73a4(Board *board) {
             int count=board->players[side].count;
             if (count!=0) {
                 index=b.idx;
-                if (data_02104acc.repeat&0x20) {
+                if (gKeys.repeat&0x20) {
                     if (side==(data_ov002_022cd65c.player^1)) index++;
                     else index--;
                 }
-                if (data_02104acc.repeat&0x10) {
+                if (gKeys.repeat&0x10) {
                     if (side==(data_ov002_022cd65c.player^1)) index--;
                     else index++;
                 }
@@ -105,13 +105,13 @@ void func_ov002_022a73a4(Board *board) {
                 b.flag=1;
             } else { b.idx=0; b.flag=0; }
         } else {
-            if (data_02104acc.repeat&0x20) Move(&b,data_ov002_022ca380,data_ov002_022ca370);
-            if (data_02104acc.repeat&0x10) Move(&b,data_ov002_022ca370,data_ov002_022ca380);
+            if (gKeys.repeat&0x20) Move(&b,data_ov002_022ca380,data_ov002_022ca370);
+            if (gKeys.repeat&0x10) Move(&b,data_ov002_022ca370,data_ov002_022ca380);
             b.flag=1;
         }
         if (b.side!=board->current.side || b.kind!=board->current.kind || b.idx!=board->current.idx) {
             Notify();
-            func_020371b8(0x38,-1,0,3);
+            Sound_PlayEffect(0x38,-1,0,3);
             changed=1;
         }
     }
@@ -122,11 +122,11 @@ void func_ov002_022a73a4(Board *board) {
     if (Released()&1) {
         if (func_ov002_022a8318((char *)board)) func_ov002_022ae994(&data_ov002_022d19bc);
         else func_ov002_022ae8f4(&data_ov002_022d19bc,1);
-    } else if (data_02104acc.pressed&0x400) func_ov002_022aea24(&data_ov002_022d19bc);
-    else if (data_02104acc.pressed&2) {
+    } else if (gKeys.pressed&0x400) func_ov002_022aea24(&data_ov002_022d19bc);
+    else if (gKeys.pressed&2) {
         if (data_ov002_022d0e4c.fc8) func_ov002_022aea24(&data_ov002_022d19bc);
         else func_ov002_022aeab0(&data_ov002_022d19bc);
-    } else if (data_02104acc.pressed&0x300) {
+    } else if (gKeys.pressed&0x300) {
         if (func_ov002_022ae5dc(&data_ov002_022d19bc.f0)) {
             b.side=data_ov002_022cd65c.player; b.kind=13; b.idx=0;
             board->current.raw=board->saved.raw=b.raw;
@@ -134,10 +134,10 @@ void func_ov002_022a73a4(Board *board) {
             func_ov002_022ae994(&data_ov002_022d19bc);
         } else if (!func_ov002_022a1760(data_ov002_022d10dc)) func_ov002_022aea24(&data_ov002_022d19bc);
     }
-    if (!(data_02104acc.prev&4)) return;
-    if (!(data_02104acc.pressed&0xf0)) return;
-    if (data_02104acc.pressed&0x30) data_02104e70.page ^=1;
-    if (data_02104acc.pressed&0xc0) data_02104e70.page ^=2;
+    if (!(gKeys.prev&4)) return;
+    if (!(gKeys.pressed&0xf0)) return;
+    if (gKeys.pressed&0x30) data_02104e70.page ^=1;
+    if (gKeys.pressed&0xc0) data_02104e70.page ^=2;
     func_ov002_022aa67c(board);
     data_ov002_022d1968.f0=0;
 }

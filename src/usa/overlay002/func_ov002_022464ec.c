@@ -1,8 +1,8 @@
 #include "../game/ov002_duel.h"
 
-extern int func_0202e1e0(int x);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021ae3c0(int x, int y);
-extern void func_ov002_021af8f0(int player, int phase, int card, int arg);
+extern void Ov002_OpenCardList(int player, int phase, int card, int arg);
 extern int func_ov002_021b03e8(void);
 extern void func_ov002_02245018(int arg);
 extern int func_ov002_02245cec(int player, int mode);
@@ -79,7 +79,7 @@ int func_ov002_022464ec(void) {
    data_ov002_022ce1a8.step = 30;
    return 1;
   case 1:
-   func_ov002_021af8f0(data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea - 11, -1, data_ov002_022cf08c.selectedArea);
+   Ov002_OpenCardList(data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea - 11, -1, data_ov002_022cf08c.selectedArea);
    data_ov002_022ce1a8.step--;
    return 1;
   default:
@@ -100,7 +100,7 @@ int func_ov002_022464ec(void) {
  case 30:
   switch (data_ov002_022cf08c.selectedArea) {
   case 11:
-   if (func_0202e1e0(data_ov002_022cf08c.selectedId) != 0) func_ov002_022581cc(0);
+   if (Card_IsMonster(data_ov002_022cf08c.selectedId) != 0) func_ov002_022581cc(0);
    else func_ov002_022582cc(1, 0, 0);
    break;
   case 12: case 13: case 14: case 15:

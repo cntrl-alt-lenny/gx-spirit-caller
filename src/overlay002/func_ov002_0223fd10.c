@@ -34,7 +34,7 @@ struct Func0223fd10Self {
     unsigned short rest  : 15;
 };
 
-extern int func_ov002_0223dad0(struct Func0223fd10Self *self, unsigned int bit);
+extern void func_ov002_0223dad0(struct Func0223fd10Self *self, unsigned int bit);
 
 int func_ov002_0223fd10(struct Func0223fd10Self *self) {
     func_ov002_0223dad0(self, self->bit0);

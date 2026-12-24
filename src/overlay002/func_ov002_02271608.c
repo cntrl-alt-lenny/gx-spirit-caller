@@ -4,8 +4,8 @@
 
 extern char data_ov002_022cf1a4[];
 
-extern int func_ov002_021bc8c8(int a, int b, int c);
-extern int func_ov002_021c84e0(int player, int slot);
+extern int Ov002_CanTribute(int a, int b, int c);
+extern int Ov002_GetSlotLevel(int player, int slot);
 
 int func_ov002_02271608(int arg0, int arg1, int arg2) {
     int sum = arg1 + arg2;
@@ -24,11 +24,11 @@ int func_ov002_02271608(int arg0, int arg1, int arg2) {
         return 0;
     }
 
-    if (func_ov002_021bc8c8(arg0, arg0, sum) == 0) {
+    if (Ov002_CanTribute(arg0, arg0, sum) == 0) {
         return 0;
     }
 
-    if (func_ov002_021c84e0(arg0, sum) > 3) {
+    if (Ov002_GetSlotLevel(arg0, sum) > 3) {
         return 0;
     }
     return 0x800;

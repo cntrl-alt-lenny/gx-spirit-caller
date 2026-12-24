@@ -104,7 +104,7 @@ typedef struct {
 } Shared;
 
 extern Work *data_021a9818;
-extern Shared *data_021a981c;
+extern Shared *gMbWork;
 extern u16 data_021a9810, data_0210260c, data_02102610, data_02102614, data_02102618;
 extern Msg data_021a9820;
 
@@ -293,7 +293,7 @@ void func_020a4104(u16 *e) {
             return;
         }
         s->f50d = 0;
-        data_021a981c->f1316 = 0;
+        gMbWork->f1316 = 0;
         s->fn(0x11, e);
         break;
     case 21:

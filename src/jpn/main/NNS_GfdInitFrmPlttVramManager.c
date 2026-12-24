@@ -29,7 +29,7 @@ extern Heap0207e370 data_021a0804;
 extern void *data_0210201c;
 extern void *data_02102020;
 extern void  NNS_GfdResetFrmPlttVramState(void);
-extern int   NNS_GfdAllocFrmPlttVram();
+extern int   NNS_GfdAllocFrmPlttVram(unsigned int size, int flag, int direction);
 extern int   NNS_GfdFreeFrmPlttVram(void);
 
 void NNS_GfdInitFrmPlttVramManager(int size, int flag) {

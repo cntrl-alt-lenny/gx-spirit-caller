@@ -9,21 +9,20 @@ typedef struct { int a,b,c; Pair callback; int x14,x18; } Item;
 typedef struct { char *s0,*s4,*s8,*sc,*s10,*s14; int f18; char s1c[11],s27[3]; float f2c,f30; char s34[128]; int fb4,fb8,fbc,fc0,fc4; char *sc8; int fcc,fd0,fd4,fd8,fdc,fe0,fe4,fe8,fec; } Src;
 typedef struct { int kind,key; char rest[0x1fc]; } Dst;
 extern int func_02060358(char **ctx,char *line,int check);
-extern void func_0205ff60(int *a0,int a1,int a2);
-extern void func_02058560(void *,int,int);
+extern void Gpi_SetError(int *a0,int a1,int a2);
+extern void Gpi_QueueError(void *,int,int);
 extern int func_02060250(char *,char *,char *,int);
-/* These thunks receive only r0 here, fewer arguments than their C definitions. */
-extern int func_02045364();
-extern int func_020ac368();
-extern float _d2f(int);
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void GsMem_Free(int a);
+extern double func_020ac368(const char *str);
+extern float _d2f(double);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int func_0205d648(void **pp,int val,int *out);
 extern int func_0205d684(char **pp,int key);
 extern int func_0205b938(void *,int,int *,int *,int *);
 extern int func_02055268(void *self);
 extern int func_02059de8(void *,void *,Src *);
-extern void *func_02045398(int a);
-extern void func_0205ff4c(void *p, char *msg);
+extern void *GsMem_Alloc(int a);
+extern void Gpi_SetErrorString(void *p, char *msg);
 extern void func_0205b734(Src *src,Dst *dst);
 extern int func_020584b4(Owner **pp,Pair key,int a3,Item *src,int a5);
 extern void func_0205bce4(Owner **pp,Item *item);
@@ -43,15 +42,15 @@ int func_0205af1c(Owner **pp,Item *item,char *line) {
     int result;
     if(func_02060358((char **)pp,line,1)) return 4;
     if(strncmp((unsigned char *)line,(unsigned char *)data_021008f8,4)) {
-        func_0205ff60((int *)pp,1,(int)data_02100900);
-        func_02058560(pp,3,1); return 3;
+        Gpi_SetError((int *)pp,1,(int)data_02100900);
+        Gpi_QueueError(pp,3,1); return 3;
     }
     if(!func_02060250(line,data_021006c8,buf,0x40)) {
-        func_0205ff60((int *)pp,1,(int)data_02100900);
-        func_02058560(pp,3,1); return 3;
+        Gpi_SetError((int *)pp,1,(int)data_02100900);
+        Gpi_QueueError(pp,3,1); return 3;
     }
     key=atol(buf);
-    if(key<=0) func_020a6c60(data_02100930,data_02100940,0,0x15a);
+    if(key<=0) Assert_Fail(data_02100930,data_02100940,0,0x15a);
     func_0205d648((void **)pp,key,&found);
     Src src={0};
     char s14[0x4c];
@@ -102,8 +101,8 @@ int func_0205af1c(Owner **pp,Item *item,char *line) {
     if(!func_02060250(line,data_02100974,buf,0x40)) src.fec=0;
     else src.fec=atol(buf);
     if(!func_02060250(line,data_0210097c,buf,0x40)) {
-        func_0205ff60((int *)pp,1,(int)data_02100900);
-        func_02058560(pp,3,1); return 3;
+        Gpi_SetError((int *)pp,1,(int)data_02100900);
+        Gpi_QueueError(pp,3,1); return 3;
     }
     n=o->head; update=o->active;
     for(;n;n=n->next) {
@@ -114,15 +113,15 @@ int func_0205af1c(Owner **pp,Item *item,char *line) {
     }
     if(!found && o->active) found=func_0205d684((char **)pp,key);
     if(update) {
-        func_02045364(((Item *)found)->x18);
+        GsMem_Free(((Item *)found)->x18);
         ((Item *)found)->x18=0;
         ((Item *)found)->x18=func_02055268(buf);
     }
     if(o->active) func_02059de8(pp,(void *)found,&src);
     callback=item->callback;
     if(callback.a) {
-        dst=func_02045398(0x204);
-        if(!dst) { func_0205ff4c(pp,data_021006a0); return 1; }
+        dst=GsMem_Alloc(0x204);
+        if(!dst) { Gpi_SetErrorString(pp,data_021006a0); return 1; }
         func_0205b734(&src,dst);
         dst->kind=0; dst->key=key;
         result=func_020584b4(pp,callback,(int)dst,item,0);

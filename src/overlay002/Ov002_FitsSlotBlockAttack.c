@@ -1,0 +1,34 @@
+#include "game/ov002_duel.h"
+
+struct Ov002Self {
+    u16 f0;
+    u16 b0 : 1;
+};
+
+extern int func_ov002_021c1ef0(struct Ov002Self *self, int player, int idx);
+extern int func_ov002_021c1e44(struct Ov002Self *self, int player, int idx);
+
+int Ov002_FitsSlotBlockAttack(struct Ov002Self *self, int player, int idx) {
+
+    if (idx >= 5) {
+        return 0;
+    }
+    if (player == self->b0) {
+        return 0;
+    }
+
+    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) {
+        return 0;
+    }
+    if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) {
+        return 0;
+    }
+
+    if (func_ov002_021c1ef0(self, player, idx) == 0) {
+        return 0;
+    }
+    if (func_ov002_021c1e44(self, player, idx) != 0) {
+        return 0;
+    }
+    return (data_ov002_022cf16c.players[player & 1].slots[idx].value == 0) ? 1 : 0;
+}

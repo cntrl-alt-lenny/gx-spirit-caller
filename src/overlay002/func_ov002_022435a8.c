@@ -9,36 +9,36 @@ struct Self02243508;
 struct State { char pad[0x5b8]; int phase; };
 extern struct State data_ov002_022ce288;
 
-extern int func_ov002_02257ab8(int a, int b);
+extern int Ov002_CountFittingSlotsOf(int a, int b);
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
-extern int func_ov002_022593f4(void);
-extern void func_ov002_0223dcc0(struct Self *self, int side, int slot);
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
+extern void Ov002_AddTarget(struct Self *self, int side, int slot);
 extern int func_ov002_02243508(struct Self02243508 *self, int arg1, int arg2);
 
 int func_ov002_022435a8(struct Self *self) {
     switch (data_ov002_022ce288.phase) {
     case 0:
-        if (func_ov002_02257ab8((int)self, 1 - self->b0) < 2) return 0;
-        if (func_ov002_02257ab8((int)self, self->b0) < 1) return 0;
+        if (Ov002_CountFittingSlotsOf((int)self, 1 - self->b0) < 2) return 0;
+        if (Ov002_CountFittingSlotsOf((int)self, self->b0) < 1) return 0;
         func_ov002_021ae400(self->b0, 0x64);
-        func_ov002_0225935c(self->b0, self->f0, (int)func_ov002_02243508);
+        Ov002_StartSlotSelection(self->b0, self->f0, (int)func_ov002_02243508);
         data_ov002_022ce288.phase++;
         return 0;
     case 2:
-        func_ov002_0225935c(self->b0, self->f0, (int)func_ov002_02243508);
+        Ov002_StartSlotSelection(self->b0, self->f0, (int)func_ov002_02243508);
         data_ov002_022ce288.phase++;
         return 0;
     case 4:
         func_ov002_021ae400(self->b0, 0x7c);
-        func_ov002_0225935c(self->b0, self->f0, (int)func_ov002_02243508);
+        Ov002_StartSlotSelection(self->b0, self->f0, (int)func_ov002_02243508);
         data_ov002_022ce288.phase++;
         return 0;
     case 1:
     case 3:
     case 5:
-        if (func_ov002_022593f4() != 0) {
-            func_ov002_0223dcc0(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
+        if (Ov002_IsTargetPicked() != 0) {
+            Ov002_AddTarget(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
             data_ov002_022ce288.phase++;
             return 0;
         }

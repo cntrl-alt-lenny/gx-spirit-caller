@@ -1,20 +1,18 @@
-/* __sinit_ov006_021cb7b8: sibling of src/overlay005/sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
-
+/* Constructs gOv006_ListPage when the overlay is loaded, and registers its destructor. */
+#include "../game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern void func_ov006_021b9df0(void *obj);
-extern void func_ov006_021b9df4(void *obj);
-
-extern char data_ov006_0225c3b0[];
-extern char data_ov006_0225c3bc[];
+extern void Ov006_ConstructListPage(ListPage *page);
+extern void Ov006_DestroyListPage(ListPage *page);
+extern int gOv006_ListPageDestructor[3];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov006_021cb7b8(void) {
-    func_ov006_021b9df0(data_ov006_0225c3bc);
-    __register_global_object(data_ov006_0225c3bc, func_ov006_021b9df4, data_ov006_0225c3b0);
+    Ov006_ConstructListPage(&gOv006_ListPage);
+    __register_global_object(&gOv006_ListPage, (void (*)(void *))Ov006_DestroyListPage,
+        gOv006_ListPageDestructor);
 }
 
 #pragma section INIT end

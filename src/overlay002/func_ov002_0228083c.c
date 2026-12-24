@@ -1,15 +1,15 @@
 #include "game/ov002_duel.h"
 
-extern unsigned int func_ov002_021b00d0(unsigned int x);
-extern int func_ov002_021c3cf0(int player);
-extern int func_0202e2c8(int unused0);
+extern unsigned int Ov002_Random(unsigned int x);
+extern int Ov002_ShouldOpenHand(int player);
+extern int Card_IsFusion(int unused0);
 int func_ov002_0228083c(int player, int id) {
     int other;
     unsigned int index;
     Ov002CardWord *cards;
     switch (id) {
     case 0x169d: {
-        index = func_ov002_021b00d0(data_ov002_022cf16c.players[player & 1].deckCount);
+        index = Ov002_Random(data_ov002_022cf16c.players[player & 1].deckCount);
         id = data_ov002_022cf16c.players[player & 1].deck[index].id;
         break;
     }
@@ -19,13 +19,13 @@ int func_ov002_0228083c(int player, int id) {
     default:
         other = 1 - player;
         id = 0x161c;
-        if (func_ov002_021c3cf0(other) && data_ov002_022cf16c.players[other & 1].handCount) {
-            index = func_ov002_021b00d0(data_ov002_022cf16c.players[other & 1].handCount);
+        if (Ov002_ShouldOpenHand(other) && data_ov002_022cf16c.players[other & 1].handCount) {
+            index = Ov002_Random(data_ov002_022cf16c.players[other & 1].handCount);
             id = data_ov002_022cf16c.players[(u32)other & 1].hand[index].id;
         } else if (data_ov002_022cf16c.players[other & 1].graveCount) {
-            index = func_ov002_021b00d0(data_ov002_022cf16c.players[other & 1].graveCount);
+            index = Ov002_Random(data_ov002_022cf16c.players[other & 1].graveCount);
             cards = data_ov002_022cf16c.players[(u32)other & 1].grave;
-            if (!func_0202e2c8(cards[index].id))
+            if (!Card_IsFusion(cards[index].id))
                 id = cards[index].id;
         }
     }

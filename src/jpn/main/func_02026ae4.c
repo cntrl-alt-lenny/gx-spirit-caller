@@ -21,8 +21,8 @@ extern Dst13 *func_0200b580(Src13 *s);
 extern Result *func_0200b5f8(Header *src);
 extern int func_0200f028(Obj_0200f044 *o, int mode, unsigned int val, int flag);
 extern int func_0200f120(Obj *o, unsigned int mode, unsigned int val, int flag);
-extern char *func_020215d8(void);
-extern int func_0202160c(LookupObj *o, int key, int idx);
+extern char *Script_GetCurrent(void);
+extern int Script_FindObject(LookupObj *o, int key, int idx);
 extern int func_0207dbc0(int arg);
 extern int func_0207dc10(void *self);
 extern int func_0207dc38(Archive *self, const char *name, Header *file);
@@ -40,7 +40,7 @@ int func_02026ae4(Main *o, int idx, unsigned int flags, Info *info)
         p->arr[idx] = 0;
     }
     if (p->b0) {
-        char *base = (char *)func_0202160c((LookupObj *)func_020215d8(), 3, p->h14);
+        char *base = (char *)Script_FindObject((LookupObj *)Script_GetCurrent(), 3, p->h14);
         v = *(void **)(base + idx * 4 + 0x98);
         p->arr[idx] = v;
     } else if (idx < 0) {

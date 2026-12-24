@@ -3,7 +3,7 @@
 struct Self { u16 id; u16 player:1; u16 rest:15; };
 struct SelfDE04;
 
-extern int func_ov002_021c2d54(int player, int arg1);
+extern int Ov002_FindLastInGraveById(int player, int arg1);
 extern void func_ov002_0223dd14(struct SelfDE04 *self, int arg1, int arg2, int arg3);
 int func_ov002_02241b10(struct Self *self) {
     int ids[3];
@@ -22,7 +22,7 @@ int func_ov002_02241b10(struct Self *self) {
         break;
     }
     for (i = 0; i < 3; i++) {
-        idx = func_ov002_021c2d54(self->player, ids[i]);
+        idx = Ov002_FindLastInGraveById(self->player, ids[i]);
         if (idx >= 0) {
             Ov002CardWord *slots = data_ov002_022cf08c.players[self->player & 1].grave;
             func_ov002_0223dd14((struct SelfDE04 *)self, self->player, 0xe, slots[idx].index * 2 + slots[idx].player);

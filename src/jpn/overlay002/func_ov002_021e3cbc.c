@@ -11,23 +11,23 @@ extern struct Scan data_ov002_022ce4aa[];
 
 struct Flags { char pad[0x300]; union { u32 bits; struct { u32 pad0:11,b11:1,pad1:1,b13:1,pad2:18; } f; } u; }; extern struct Flags data_ov002_022cd888; extern char data_ov002_022d008c[];
 struct Events { int side[2]; char pad[20]; int slot[2]; char rest[160]; struct Entry cards[2]; };
-extern struct Events data_ov002_022cd314;
+extern struct Events gOv002_Battle;
 typedef struct { unsigned int id:13; unsigned int rest:19; } Obj;
 struct Ov002Self2 { u16 f0; u16 b0:1,pad:13,bit14:1,pad2:1; };
 struct Arg1 { u16 f0; u16 bit0:1,pad:13,bit14:1,pad2:1; };
-extern Obj data_ov002_022cd3d8, data_ov002_022cd3ec;
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b86c(int id);
-extern int func_0202e1e0(int x);
+extern Obj gOv002_SavedBattleSlots, gOv002_SavedTargetSlot;
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int Card_IsMonster(int x);
 extern int func_020311b4(int x);
 extern int func_ov002_021b03e8(void);
 extern void func_ov002_021b1490(int a,int b,void *c,int n);
-extern int func_ov002_021b3dec(int a,int b,int c);
-extern int func_ov002_021b9dec(int a,int b);
-extern int func_ov002_021b9fd0(Obj *p);
-extern void func_ov002_021d46ac(u16 a,u16 b,u16 c,u16 d);
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void func_ov002_021df53c(int a,int b,int c);
+extern int Ov002_SlotHasEffect(int a,int b,int c);
+extern int Ov002_GetSlotCardId(int a,int b);
+extern int Ov002_GetBattleCardIdBeforeAliases(Obj *p);
+extern void Ov002_QueueCommand(u16 a,u16 b,u16 c,u16 d);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueCardActivation(int a,int b,int c);
 extern int func_ov002_021e2d48(struct Ov002Self2 *p);
 extern void func_ov002_021e2d90(int mode,u32 packed,int index,u32 value);
 extern int func_ov002_021e34bc(struct Card *p);
@@ -38,12 +38,11 @@ extern void func_ov002_02245018(int flag);
 extern int func_ov002_0225406c(void);
 extern int func_ov002_02256f44(void);
 extern int func_ov002_02257b6c(void *p,int q);
-/* Original supplies a card pointer although these definitions have void parameter lists. */
 extern int func_ov002_02257ba0(struct Card *p);
 extern int func_ov002_02257bf4(struct Card *p);
 extern int func_ov002_02257bc0(void *p,int q);
 extern int func_ov002_02257ccc(struct Card *p);
-extern int func_ov002_0229cc60(int a,int b,int c);
+extern void func_ov002_0229cc60(int a,int b,int c);
 #define S data_ov002_022ce1a8
 #define D(off) (*(int *)(data_ov002_022d008c+(off)))
 #define F data_ov002_022cd888.u.bits
@@ -63,31 +62,31 @@ int func_ov002_021e3cbc(void) {
  case 1:
   if(func_ov002_021e34bc(p)) {
    if(func_ov002_02257ccc(p)) {
-    if(p->slot!=16) func_ov002_021d46ac((u16)((p->side?0x8000:0)|0x28),p->slot,p->index,0);
-   } else func_ov002_021df53c(p->side,p->slot,p->index);
+    if(p->slot!=16) Ov002_QueueCommand((u16)((p->side?0x8000:0)|0x28),p->slot,p->index,0);
+   } else Ov002_QueueCardActivation(p->side,p->slot,p->index);
   }
   if(p->mode==0) {
    for(side=0;side<2;side++) {
     for(slot=0;slot<=10;slot++) {
      if(!data_ov002_022cf08c.players[side&1].slots[slot].active) continue;
-     id=func_ov002_021b9dec(side,slot); yes=0;
-     if(func_0202e1e0(id)) { if(slot<5) { /* monster slot */ } else continue; }
+     id=Ov002_GetSlotCardId(side,slot); yes=0;
+     if(Card_IsMonster(id)) { if(slot<5) { /* monster slot */ } else continue; }
      else if(slot<=4) continue;
-     if(func_0202b824(p->id)==0x16) {
+     if(Card_GetType(p->id)==0x16) {
       if(func_020311b4(id)) yes=1;
       switch(id) {
-      case 0x1520: result=func_0202b86c(p->id); if(result==0 || result==5) yes=1; break;
+      case 0x1520: result=Card_GetIcon(p->id); if(result==0 || result==5) yes=1; break;
       case 0x15fe: case 0x171d: yes=1; break;
       case 0x16bb: yes=p->id==0x12ec; break;
-      case 0x1964: case 0x1982: yes=func_0202b86c(p->id)==0; break;
+      case 0x1964: case 0x1982: yes=Card_GetIcon(p->id)==0; break;
       }
-     } else if(func_0202b824(p->id)==0x17) {
+     } else if(Card_GetType(p->id)==0x17) {
       switch(id) {
       case 0x184f: yes=1; break;
-      case 0x1a22: case 0x1a26: case 0x1a37: yes=func_0202b86c(p->id)==1; break;
+      case 0x1a22: case 0x1a26: case 0x1a37: yes=Card_GetIcon(p->id)==1; break;
       }
      }
-     if(yes) func_ov002_021d58dc(side,slot,0x161a,2,p->index);
+     if(yes) Ov002_QueueAddSlotEffect(side,slot,0x161a,2,p->index);
     }
    }
   }
@@ -126,12 +125,12 @@ int func_ov002_021e3cbc(void) {
      for(slot=0;slot<5;slot++) {
       if(!data_ov002_022cf08c.players[side&1].slots[slot].card.id || !data_ov002_022cf08c.players[side&1].slots[slot].active) continue;
       if(((data_ov002_022cf08c.players[side&1].slots[slot].flags>>1)|(data_ov002_022cf08c.players[side&1].slots[slot].flags>>2))&1) continue;
-      id=func_ov002_021b9dec(side,slot);
+      id=Ov002_GetSlotCardId(side,slot);
       switch(id) { case 0x1ae0: {
-       if(func_0202e1e0(p->id) || p->mode || func_ov002_021b3dec(side,slot,0x1ae0)) continue;
-       func_ov002_021d58dc(side,slot,0x1ae0,3,0);
+       if(Card_IsMonster(p->id) || p->mode || Ov002_SlotHasEffect(side,slot,0x1ae0)) continue;
+       Ov002_QueueAddSlotEffect(side,slot,0x1ae0,3,0);
       break; } case 0x1aec: case 0x1aed: {
-       if(side==D(0xcec) && D(0xcf8)==2 && !func_ov002_021b3dec(side,slot,id)) func_ov002_021d58dc(side,slot,(u16)id,2,0);
+       if(side==D(0xcec) && D(0xcf8)==2 && !Ov002_SlotHasEffect(side,slot,id)) Ov002_QueueAddSlotEffect(side,slot,(u16)id,2,0);
       } }
      }
     }
@@ -139,7 +138,7 @@ int func_ov002_021e3cbc(void) {
   } else {
    if(p->slot<=10) {
     side=p->side;
-    if((data_ov002_022cf08c.players[side&1].slots[p->slot].flags>>1)&1) func_ov002_021d46ac((u16)((side?0x8000:0)|0x39),p->slot,0,0);
+    if((data_ov002_022cf08c.players[side&1].slots[p->slot].flags>>1)&1) Ov002_QueueCommand((u16)((side?0x8000:0)|0x39),p->slot,0,0);
    }
    if(--S.count==0) {
     if(S.f5d4) { S.f688=1; S.f68c=0; }
@@ -158,14 +157,14 @@ int func_ov002_021e3cbc(void) {
   while(S.scan<count) {
    struct Scan *bits=&data_ov002_022ce4aa[S.scan];
    int pos=bits->slot;
-   func_ov002_021d46ac((u16)((bits->side?0x8000:0)|0x12),(u16)pos,(u16)(S.scan+1),0);
+   Ov002_QueueCommand((u16)((bits->side?0x8000:0)|0x12),(u16)pos,(u16)(S.scan+1),0);
    S.scan++;
    count=S.count;
   }
   S.state+=3; return 1;
  case 11:
   if(count>=16 || !func_ov002_021e35c8(last)) break;
-  if(func_0202e1e0(last->id)) {
+  if(Card_IsMonster(last->id)) {
    int side,slot,n;
    u32 packed;
    int value;
@@ -173,19 +172,19 @@ int func_ov002_021e3cbc(void) {
    for(i=0;i<2;i++) {
     side=D(0xcec)^i;
     for(slot=0;slot<5;slot++) {
-     if(func_ov002_021b9dec(side,slot)!=0x1771 || !data_ov002_022cf08c.players[side&1].slots[slot].active || (((data_ov002_022cf08c.players[side&1].slots[slot].flags>>1)|(data_ov002_022cf08c.players[side&1].slots[slot].flags>>2))&1)) continue;
+     if(Ov002_GetSlotCardId(side,slot)!=0x1771 || !data_ov002_022cf08c.players[side&1].slots[slot].active || (((data_ov002_022cf08c.players[side&1].slots[slot].flags>>1)|(data_ov002_022cf08c.players[side&1].slots[slot].flags>>2))&1)) continue;
      packed=(((u32)side<<31)&0x80000000)|0x200000|(((u32)slot<<16)&0x1f0000)|0x1771;
      value=data_ov002_022cf08c.players[side&1].slots[slot].card.index*2+data_ov002_022cf08c.players[side&1].slots[slot].card.player;
      if(func_ov002_021fd72c(packed,(u16)value,n)) { func_ov002_021e2d90(1,packed,(u16)value,n); n++; }
     }
-    if(side==data_ov002_022cd314.side[0] && func_ov002_021b9fd0(&data_ov002_022cd3d8)==0x1771) {
-     packed=(((u32)side<<31)&0x80000000)|0x200000|(((u32)data_ov002_022cd314.slot[0]<<16)&0x1f0000)|0x1771;
-     value=data_ov002_022cd314.cards[0].info.value*2+data_ov002_022cd314.cards[0].info.flag;
+    if(side==gOv002_Battle.side[0] && Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedBattleSlots)==0x1771) {
+     packed=(((u32)side<<31)&0x80000000)|0x200000|(((u32)gOv002_Battle.slot[0]<<16)&0x1f0000)|0x1771;
+     value=gOv002_Battle.cards[0].info.value*2+gOv002_Battle.cards[0].info.flag;
      if(func_ov002_021fd72c(packed,(u16)value,n)) { func_ov002_021e2d90(1,packed,(u16)value,n); n++; }
     }
-    if(side==data_ov002_022cd314.side[1] && func_ov002_021b9fd0(&data_ov002_022cd3ec)==0x1771) {
-     packed=(((u32)side<<31)&0x80000000)|0x200000|(((u32)data_ov002_022cd314.slot[1]<<16)&0x1f0000)|0x1771;
-     value=data_ov002_022cd314.cards[1].info.value*2+data_ov002_022cd314.cards[1].info.flag;
+    if(side==gOv002_Battle.side[1] && Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedTargetSlot)==0x1771) {
+     packed=(((u32)side<<31)&0x80000000)|0x200000|(((u32)gOv002_Battle.slot[1]<<16)&0x1f0000)|0x1771;
+     value=gOv002_Battle.cards[1].info.value*2+gOv002_Battle.cards[1].info.flag;
      if(func_ov002_021fd72c(packed,(u16)value,n)) { func_ov002_021e2d90(1,packed,(u16)value,n); n++; }
     }
    }

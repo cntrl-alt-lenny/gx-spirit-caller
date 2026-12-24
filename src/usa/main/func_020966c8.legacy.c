@@ -22,7 +22,8 @@ typedef struct {
 
 extern int FSi_ReadTable(ReadReq_020967bc *req, int *out, int size);
 
-int func_020966c8(Self_020967bc *self) {
+int func_020966c8(void *file) {
+    Self_020967bc *self = file;
     Ctx_020967bc *ctx = self->ctx;
     unsigned int index = self->index;
     if (index * 8 >= (unsigned int)ctx->limit) {

@@ -1,0 +1,6 @@
+typedef unsigned short u16;
+struct S0220b774 { u16 f0; u16 bit0:1; u16 r2:15; u16 f4lo6:6; u16 b6_14:9; u16 f4b15:1; };
+extern int Ov002_SlotHasEffectValue(int bit0, int k, u16 f0, int bits);
+int Ov002_CanActivateOxygeddon(struct S0220b774 *self) {
+    return Ov002_SlotHasEffectValue(self->bit0, 0xb, self->f0, self->b6_14) != 0;
+}

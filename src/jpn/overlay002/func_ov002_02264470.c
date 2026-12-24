@@ -1,11 +1,11 @@
-extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
-extern void func_ov002_021d5a90(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern void Ov002_QueueRemoveSlotEffect(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
 
 int func_ov002_02264470(int arg0) {
-    if (func_ov002_021b3dec(arg0, 0xb, 0x13f5)) {
+    if (Ov002_SlotHasEffect(arg0, 0xb, 0x13f5)) {
         func_ov002_021e2fc4(((arg0 << 31) & 0x80000000) | 0x0a5013f5, 0, 0);
-        func_ov002_021d5a90(arg0, 0xb, 0x13f5, 0);
+        Ov002_QueueRemoveSlotEffect(arg0, 0xb, 0x13f5, 0);
         return 0;
     }
     return 1;

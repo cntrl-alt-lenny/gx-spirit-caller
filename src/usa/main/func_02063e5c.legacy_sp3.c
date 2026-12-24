@@ -17,9 +17,8 @@ typedef struct Context {
     int time;
 } Context;
 struct Backend { char pad[32]; int callback; };
-/* Original callers supply only self to this four-argument thunk. */
-extern int func_02064364();
-extern int func_020552bc(void);
+extern int func_02064364(int a);
+extern int Gs_GetMilliseconds(void);
 extern int func_02060f68(void *, void *);
 extern int func_02062888(state_020628fc_t *p);
 extern void func_02061f30(Obj02061fa4 *self);
@@ -34,6 +33,6 @@ int func_02063e5c(Context *self, char *data, int size) {
         return 1;
     }
     self->state = 4;
-    return func_02061ce8(self->backend, self, self->id, self->tag, func_020552bc() - self->time, data + 32, size - 32) != 0;
+    return func_02061ce8(self->backend, self, self->id, self->tag, Gs_GetMilliseconds() - self->time, data + 32, size - 32) != 0;
 }
 

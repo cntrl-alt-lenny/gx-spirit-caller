@@ -20,7 +20,7 @@ struct Connection {
 };
 typedef struct Node Node;
 struct Node { char pad[0x68]; Node *next; char pad6c[0x38]; Connection *connection; };
-extern struct { char pad[8]; Node *head; } data_021a63d0;
+extern struct { char pad[8]; Node *head; } gOsThreadInfo;
 extern int check_tcpudpsum(void *a0, unsigned int a1, char *a2, unsigned int a3);
 /* The IRQ primitive returns the saved mask in r0. */
 extern void func_02094688(const void *src, void *dst, unsigned int length);
@@ -35,7 +35,7 @@ void dispatch_udp(unsigned short *header, unsigned short *packet, unsigned int s
         if (check_tcpudpsum(packet, size, (char *)header, 0x11)) return;
     }
     saved = OS_DisableIrq();
-    for (node = data_021a63d0.head; node; node = node->next) {
+    for (node = gOsThreadInfo.head; node; node = node->next) {
         c = node->connection;
         if (c && c->thread && c->type == 10 && c->port == Swap16(packet[1]) &&
             (!c->peer_port || c->peer_port == Swap16(packet[0])) &&

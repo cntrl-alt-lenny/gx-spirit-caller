@@ -2,7 +2,7 @@
 
 struct Input { u16 index:16; u16 kind:4; u16 rest:12; };
 
-extern int func_ov002_021b9ecc(int a, int b);
+extern int Ov002_GetSlotCardId(int a, int b);
 int func_ov002_021b43a4(struct Input *p, int arg1, int arg2) {
     int index = p->index;
     int a = index & 0xff;
@@ -13,7 +13,7 @@ int func_ov002_021b43a4(struct Input *p, int arg1, int arg2) {
             return 1;
         break;
     case 6: case 7: case 8: case 9:
-        switch (func_ov002_021b9ecc(a, b)) {
+        switch (Ov002_GetSlotCardId(a, b)) {
         case 0x1103: case 0x137d: case 0x17b7: case 0x180f:
         case 0x1a36: case 0x1a7e: case 0x1a9b: case 0x1a9c:
             if (!((data_ov002_022cf16c.players[a & 1].slots[b].flags >> 6) & 1))

@@ -10,8 +10,8 @@ void Ov019_DrawSpriteText(int tile, char *buffer, char *text, int size) {
     int i;
 
     MIi_CpuClearFast(0, buffer, size);
-    func_02001cec(&data_02102bb0, width / 8, 2);
-    func_02004f3c(&data_02102bb0, text, buffer, 2, 2, 12);
+    Text_InitArea(&gTextState, width / 8, 2);
+    Text_Draw(&gTextState, text, buffer, 2, 2, 12);
 
     tiles = (char *)(SUB_OBJ_TILES + (tile << 7));
     MIi_CpuClearFast(0, tiles, (width * 16) / 2);

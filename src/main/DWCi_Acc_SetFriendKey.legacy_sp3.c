@@ -4,7 +4,7 @@ typedef struct {
     unsigned int keyLow, keyHigh;
 } Entry;
 
-void DWCi_Acc_SetFriendKey(Entry *entry, unsigned int keyLow, unsigned int keyHigh) {
-    entry->keyLow = keyLow;
-    entry->keyHigh = keyHigh;
+void DWCi_Acc_SetFriendKey(Entry *entry, unsigned long long key) {
+    entry->keyLow = (unsigned int)key;
+    entry->keyHigh = (unsigned int)(key >> 32);
 }

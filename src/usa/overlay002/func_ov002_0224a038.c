@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
-extern int func_0202e1e0(int id);
-extern int func_02030538(int id);
+extern int Card_IsMonster(int id);
+extern int Card_IsSpecialSummonOnly(int id);
 extern char data_ov002_022cf0a0[];
 
 struct Ov002Slot418 {
@@ -11,7 +11,7 @@ struct Ov002Slot418 {
     unsigned _pad : 17;
 };
 
-void func_ov002_0224a038(int player) {
+void func_ov002_0224a038(int player, int unused1, int unused2) {
     unsigned int idx = 0;
     struct Ov002Slot418 *row;
     char *base;
@@ -22,9 +22,9 @@ void func_ov002_0224a038(int player) {
         row = (struct Ov002Slot418 *)(base + 0x418);
         do {
             int id = row->id;
-            if (func_0202e1e0(id) != 0 && func_ov002_021ca310(player, id) != 0) {
-                if (func_02030538(id) == 0 || row->lo != 0) {
-                    func_ov002_02253370(opp, 14, idx);
+            if (Card_IsMonster(id) != 0 && func_ov002_021ca310(player, id) != 0) {
+                if (Card_IsSpecialSummonOnly(id) == 0 || row->lo != 0) {
+                    Ov002_AddToCardList(opp, 14, idx);
                 }
             }
             idx++;

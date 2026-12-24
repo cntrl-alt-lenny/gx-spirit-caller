@@ -23,8 +23,8 @@ typedef struct {
     short pad168;
     Flags flags;
 } Obj02025880;
-extern char *func_0202162c(void);
-extern int func_02021660(LookupObj *o, int key, int idx);
+extern char *Script_GetCurrent(void);
+extern int Script_FindObject(LookupObj *o, int key, int idx);
 extern int func_02025880(Obj02025880 *arg0);
 extern int func_02025a80(Obj02025880 *o);
 extern int func_020265e4(Obj02025880 *o);
@@ -46,7 +46,7 @@ int func_02025678(Obj02025880 *o) {
                     if (index < 0) {
                         draw = func_02025880(o) == 0;
                     } else {
-                        draw = func_02025880((Obj02025880 *)func_02021660((LookupObj *)func_0202162c(), 3, index)) == 0;
+                        draw = func_02025880((Obj02025880 *)Script_FindObject((LookupObj *)Script_GetCurrent(), 3, index)) == 0;
                     }
                 }
                 if (draw) func_02025a80(o);

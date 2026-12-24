@@ -1,11 +1,11 @@
-/* func_ov002_02211808: call func_ov002_021e286c with bit 16 of *(u32*)p,
+/* func_ov002_02211808: call Ov002_QueueDeckShuffle with bit 16 of *(u32*)p,
  * return 0.
  *
  *     push  {r3, lr}
  *     ldrh  r0, [r0, #2]    ; r0 = p->halfword_2
  *     lsl   r0, r0, #31     ; }
  *     lsr   r0, r0, #31     ; } = bitfield extract bit 0 of halfword_2
- *     bl    func_ov002_021e286c
+ *     bl    Ov002_QueueDeckShuffle
  *     mov   r0, #0
  *     pop   {r3, pc}
  *
@@ -20,9 +20,9 @@ typedef struct {
     unsigned short bit0 : 1;
 } T;
 
-extern void func_ov002_021e286c(int x);
+extern void Ov002_QueueDeckShuffle(int x);
 
 int func_ov002_02211808(T *p) {
-    func_ov002_021e286c(p->bit0);
+    Ov002_QueueDeckShuffle(p->bit0);
     return 0;
 }

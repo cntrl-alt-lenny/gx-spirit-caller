@@ -1,13 +1,7 @@
-/* func_ov006_021c8088: 2-u32 setter at offsets 0x4c/0x50, return 1.
- *
- *     str r1, [r0, #0x4c]
- *     str r2, [r0, #0x50]
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c8088(void *obj, int a, int b) {
-    *(int *)((char *)obj + 0x4c) = a;
-    *(int *)((char *)obj + 0x50) = b;
+int Ov006_SetPopupList(Popup *popup, int list, int copies) {
+    popup->list = list;
+    popup->copies = copies;
     return 1;
 }

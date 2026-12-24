@@ -8,7 +8,7 @@ extern int func_0205d770(Owner **pp, Item *item, char *line);
 extern int func_0205af1c(Owner **pp, Item *item, char *line);
 extern int func_0205fe48(Owner **pp, Item *item, char *line);
 extern void func_02060430(int a, ...);
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_021009ac[], data_021009f4[], data_021009f8[];
 int func_0205bbb0(Owner **pp, Item *item, char *line)
 {
@@ -20,7 +20,7 @@ int func_0205bbb0(Owner **pp, Item *item, char *line)
     case 4: result = func_0205fe48(pp, item, line); break;
     default:
         func_02060430((int)pp, data_021009ac, item->a);
-        func_020a6c60(data_021009f4, data_021009f8, 0, 0x146);
+        Assert_Fail(data_021009f4, data_021009f8, 0, 0x146);
         break;
     }
     if (result != 0) item->status = result;

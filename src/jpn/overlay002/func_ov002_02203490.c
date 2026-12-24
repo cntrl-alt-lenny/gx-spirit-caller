@@ -11,13 +11,13 @@ struct Self02203580 {
 };
 
 extern char data_ov002_022d008c[];
-extern int func_ov002_021bc7e8(int arg0, int arg1, int arg2);
-extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
-extern int func_ov002_02253600(int arg0, int arg1, int arg2);
+extern int Ov002_CanTribute(int arg0, int arg1, int arg2);
+extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern int Ov002_CountListableCards(int arg0, int arg1, int arg2);
 
 int func_ov002_02203490(struct Self02203580 *self, int param2) {
     if (self->disp != 2) {
-        if (func_ov002_021bc7e8(self->b0 ^ self->b14, self->b0, self->idx5) != 0) {
+        if (Ov002_CanTribute(self->b0 ^ self->b14, self->b0, self->idx5) != 0) {
             goto one;
         }
         return 0;
@@ -35,11 +35,11 @@ int func_ov002_02203490(struct Self02203580 *self, int param2) {
         return 0;
     }
 
-    if (func_ov002_021b3dec(self->b0, 0xb, self->f0) == 0) {
+    if (Ov002_SlotHasEffect(self->b0, 0xb, self->f0) == 0) {
         return 0;
     }
 
-    if (func_ov002_02253600(self->b0, self->f0, 0) == 0) {
+    if (Ov002_CountListableCards(self->b0, self->f0, 0) == 0) {
         return 0;
     }
 

@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202e270(int id);
+extern int Card_IsEffectMonster(int id);
 
 int func_ov002_021b9000(int player, int slot) {
     int id = data_ov002_022cf16c.players[player & 1].slots[slot].card.id;
@@ -12,5 +12,5 @@ int func_ov002_021b9000(int player, int slot) {
     case 0x1aca:
         return (data_ov002_022cf16c.players[player & 1].slots[slot].flags >> 10) & 1;
     }
-    return func_0202e270(id);
+    return Card_IsEffectMonster(id);
 }

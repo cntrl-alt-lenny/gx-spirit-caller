@@ -11,16 +11,16 @@ typedef struct {
 
 extern unsigned char data_ov002_022cf08c[];
 
-extern int func_ov002_021c3a80(int a, int b);
+extern int Ov002_FindInHandById(int a, int b);
 extern int func_ov002_021ff2cc(void *p, int q);
 extern int func_ov002_021ca310(int a, int b);
-extern void func_ov002_021d597c(int a, int b, int c, int d);
+extern void Ov002_QueueAddSlotEffectForCopy(int a, int b, int c, unsigned short d);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_02237da4(T02237e94 *p, int q) {
     int idx;
 
-    idx = func_ov002_021c3a80(p->bit0, p->field0);
+    idx = Ov002_FindInHandById(p->bit0, p->field0);
     if (idx < 0) {
         return 0;
     }
@@ -33,7 +33,7 @@ int func_ov002_02237da4(T02237e94 *p, int q) {
         return 0;
     }
 
-    func_ov002_021d597c(p->val4, p->field0, 1, p->field8);
+    Ov002_QueueAddSlotEffectForCopy(p->val4, p->field0, 1, p->field8);
 
     {
         unsigned short field2raw = *(unsigned short *)((unsigned char *)p + 2);

@@ -25,7 +25,7 @@ typedef struct {
     unsigned char f2d0[32];
 } State;
 
-extern State *func_020498f0(void);
+extern State *DwcMatch_GetWork(void);
 extern void func_0204b034(int keep_start);
 extern int func_0204b300(void);
 extern int func_0204ead0(unsigned char type, void *arg1, int arg2, int arg3, const int *values, int count);
@@ -36,24 +36,24 @@ int func_0204d4b4(int a, int b, int c) {
     int i;
     int result;
 
-    if (func_020498f0()->f17 != 0 && a == func_020498f0()->f20) return 0;
-    func_020498f0()->f17 = 1;
-    func_020498f0()->f20 = a;
-    func_020498f0()->f1bc = 0;
-    func_020498f0()->f1c8 = 0;
-    func_020673dc(func_020498f0()->mgr);
-    func_020498f0()->f204 = 0;
-    func_020498f0()->ff4[func_020498f0()->count + 1] = a;
-    func_020498f0()->f24[func_020498f0()->count + 1] = b;
-    func_020498f0()->fa4[func_020498f0()->count + 1] = c;
-    func_020498f0()->f1b8 = b;
-    func_020498f0()->f1b4 = c;
-    func_020498f0()->f2d0[func_020498f0()->count + 1] = func_0204b300();
+    if (DwcMatch_GetWork()->f17 != 0 && a == DwcMatch_GetWork()->f20) return 0;
+    DwcMatch_GetWork()->f17 = 1;
+    DwcMatch_GetWork()->f20 = a;
+    DwcMatch_GetWork()->f1bc = 0;
+    DwcMatch_GetWork()->f1c8 = 0;
+    func_020673dc(DwcMatch_GetWork()->mgr);
+    DwcMatch_GetWork()->f204 = 0;
+    DwcMatch_GetWork()->ff4[DwcMatch_GetWork()->count + 1] = a;
+    DwcMatch_GetWork()->f24[DwcMatch_GetWork()->count + 1] = b;
+    DwcMatch_GetWork()->fa4[DwcMatch_GetWork()->count + 1] = c;
+    DwcMatch_GetWork()->f1b8 = b;
+    DwcMatch_GetWork()->f1b4 = c;
+    DwcMatch_GetWork()->f2d0[DwcMatch_GetWork()->count + 1] = func_0204b300();
     args[0] = a;
-    args[1] = func_020498f0()->f2d0[func_020498f0()->count + 1];
-    for (i = 1; i <= func_020498f0()->count; i++) {
-        result = func_0204ead0(7, (void *)func_020498f0()->ff4[i], func_020498f0()->f24[i],
-            func_020498f0()->fa4[i], args, 2);
+    args[1] = DwcMatch_GetWork()->f2d0[DwcMatch_GetWork()->count + 1];
+    for (i = 1; i <= DwcMatch_GetWork()->count; i++) {
+        result = func_0204ead0(7, (void *)DwcMatch_GetWork()->ff4[i], DwcMatch_GetWork()->f24[i],
+            DwcMatch_GetWork()->fa4[i], args, 2);
         if (result != 0) return result;
     }
     func_0204b034(1);

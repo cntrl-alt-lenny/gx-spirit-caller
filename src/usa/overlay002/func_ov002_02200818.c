@@ -10,24 +10,24 @@ typedef struct { char _pad[6]; u16 field6:8; u16 pad6h:8; } S021b8ecc;
 struct F021ff354_Self;
 typedef struct { char pad0[2]; u16 bit0:1; u16 pad1:15; u16 pad4_0_6:6; u16 field6_9:9; u16 pad4_15:1; } S021ff2c8;
 struct node;
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b86c(int id);
-extern int func_0202e1e0(int x);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int Card_IsMonster(int x);
 extern int func_02031304(int x);
 extern int IsValue12D3Or147E(int a0);
 extern int func_ov002_021b58d0(Card *);
-extern int func_ov002_021b8dec(S021b8ecc *p);
-extern int func_ov002_021bb82c(int player, int id);
-extern int func_ov002_021c8860(int player, int slot);
-extern int func_ov002_021bc7e8(int self,int player,int slot);
-extern int func_ov002_021c2418(int arg0);
+extern int Ov002_TargetsOneMonsterSlot(S021b8ecc *p);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
+extern int Ov002_GetSlotType(int player, int slot);
+extern int Ov002_CanTribute(int self,int player,int slot);
+extern int Ov002_CountSpellCountersOf(int arg0);
 extern int func_ov002_021f40a4(u16 *p);
 extern int func_ov002_021ff05c(int,int,int,int,int);
 extern int func_ov002_021ff080(int,int,int,int,int);
 extern int func_ov002_021ff1d8(S021ff2c8 *p,int arg1);
 extern int func_ov002_021ff264(struct F021ff354_Self *self,int unused1);
 extern int func_ov002_02207f4c(Card *,Card *);
-extern u16 func_ov002_0223dda4(struct node *arg0,int arg1);
+extern u16 Ov002_GetTargetSlot(struct node *arg0,int arg1);
 extern char data_ov002_022d008c[];
 extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cf098[];
@@ -50,105 +50,105 @@ int func_ov002_02200818(Card *self, Card *other) {
   if (other->player == self->player) return 0;
   return (other->id == 0x1246) * 2;
  case 0x12fe: case 0x15fc: case 0x16a6:
-  if (func_0202b824(other->id) != 0x16) return 0;
+  if (Card_GetType(other->id) != 0x16) return 0;
   return func_ov002_021ff264((struct F021ff354_Self *)self,(int)other);
  case 0x12ff:
-  return func_0202b824(other->id) == 0x17;
+  return Card_GetType(other->id) == 0x17;
  case 0x1721:
   if (other->player == self->player) return 0;
   if (*(int *)(data_ov002_022d008c + 0xcf8) != 3) return 0;
-  return func_0202b824(other->id) == 0x17;
+  return Card_GetType(other->id) == 0x17;
  case 0x140d:
   if (other->player == self->player) return 0;
-  return func_0202b824(other->id) == 0x16;
+  return Card_GetType(other->id) == 0x16;
  case 0x1470:
   if (other->player == self->player) return 0;
-  if (func_0202b824(other->id) != 0x16) return 0;
+  if (Card_GetType(other->id) != 0x16) return 0;
   if (func_ov002_021ff264((struct F021ff354_Self *)self,(int)other) == 0) return 0;
   switch (func_ov002_021b58d0(other)) { case 1: case 4: return 1; default: return 0; }
  case 0x148f:
-  if (func_0202b824(other->id) != 0x16) return 0;
-  return func_ov002_021b8dec((S021b8ecc *)other) != 0;
+  if (Card_GetType(other->id) != 0x16) return 0;
+  return Ov002_TargetsOneMonsterSlot((S021b8ecc *)other) != 0;
  case 0x153e:
   if (other->count == 1) {
-   if (func_0202e1e0(other->id) == 0) {
-    int v = (int)func_ov002_0223dda4((struct node *)other,0);
+   if (Card_IsMonster(other->id) == 0) {
+    int v = (int)Ov002_GetTargetSlot((struct node *)other,0);
     int slot = (u8)((u16)v >> 8);
     int player = (u8)v;
     if(slot <= 4) {
      if (*(u16 *)(data_ov002_022cf0c4 + (player & 1)*0x868 + slot*20) != 0) {
-      if(func_ov002_021c8860(player,slot) == 2) return 1;
+      if(Ov002_GetSlotType(player,slot) == 2) return 1;
      }
     }
    }
   }
   return 0;
  case 0x1541:
-  if (func_0202e1e0(other->id) == 0) {
+  if (Card_IsMonster(other->id) == 0) {
    if(func_ov002_021b58d0(other) != 0) {
     if(func_ov002_021b58d0(other) < 4) return 1;
    }
   }
   return 0;
  case 0x15f1:
-  if (func_0202b824(other->id) != 0x16) return 0;
-  if(func_ov002_021b8dec((S021b8ecc *)other) != 0) return 1;
+  if (Card_GetType(other->id) != 0x16) return 0;
+  if(Ov002_TargetsOneMonsterSlot((S021b8ecc *)other) != 0) return 1;
   return func_ov002_021ff080(self->player,1,self->index,0,1) != 0;
  case 0x162a:
   return other->id == 0x12ec;
  case 0x1634:
-  if (func_0202b824(other->id) != 0x16) return 0;
-  { int n = func_ov002_021c2418(self->player); return n >= func_ov002_021f40a4((u16 *)self); }
+  if (Card_GetType(other->id) != 0x16) return 0;
+  { int n = Ov002_CountSpellCountersOf(self->player); return n >= func_ov002_021f40a4((u16 *)self); }
  case 0x16dd:
-  if (func_0202b824(other->id) != 0x16) return 0;
+  if (Card_GetType(other->id) != 0x16) return 0;
   return func_ov002_021ff05c(self->player,1,self->index,0,1) != 0;
  case 0x176b:
-  if (func_0202b824(other->id) != 0x16) return 0;
-  return func_0202b86c(other->id) == 3;
+  if (Card_GetType(other->id) != 0x16) return 0;
+  return Card_GetIcon(other->id) == 3;
  case 0x18dd:
   if (other->player == self->player) return 0;
-  if (func_0202b824(other->id) != 0x16) return 0;
-  return func_0202b86c(other->id) == 4;
+  if (Card_GetType(other->id) != 0x16) return 0;
+  return Card_GetIcon(other->id) == 4;
  case 0x18de:
   if (other->player == self->player) return 0;
-  if (func_0202b824(other->id) != 0x17) return 0;
-  return func_0202b86c(other->id) == 4;
+  if (Card_GetType(other->id) != 0x17) return 0;
+  return Card_GetIcon(other->id) == 4;
  case 0x1960:
-  return func_ov002_021bb82c(self->player,0x18a6) > 0;
+  return Ov002_CountFaceUpCardsOf(self->player,0x18a6) > 0;
  case 0x148c:
   { int side = self->player ^ self->flag;
    if(*(int *)(data_ov002_022d008c + 0xcec) == 1-side) {
     int otherSide = other->player ^ other->flag;
     if(otherSide != side) {
-     if(func_0202b824(other->id) == 0x16)
-      return func_ov002_021bc7e8(self->player ^ self->flag,self->player,self->slot);
+     if(Card_GetType(other->id) == 0x16)
+      return Ov002_CanTribute(self->player ^ self->flag,self->player,self->slot);
     }
    }
   }
   return 0;
  case 0x14b6:
-  if(func_0202b824(other->id) == 0x16) { if(func_0202b86c(other->id) == 0) return 1; }
+  if(Card_GetType(other->id) == 0x16) { if(Card_GetIcon(other->id) == 0) return 1; }
   return 0;
  case 0x14c7:
-  if(func_0202b824(other->id) == 0x17) { if(func_0202b86c(other->id) == 0) return 1; }
+  if(Card_GetType(other->id) == 0x17) { if(Card_GetIcon(other->id) == 0) return 1; }
   return 0;
  case 0x17c6: case 0x19e2:
-  return func_0202b824(other->id) == 0x17;
+  return Card_GetType(other->id) == 0x17;
  case 0x17d4: case 0x19e1:
-  return func_0202b824(other->id) == 0x16;
+  return Card_GetType(other->id) == 0x16;
  case 0x183a:
   if((other->player ^ other->flag) != (self->player ^ self->flag)) {
-   if(func_0202b824(other->id) == 0x17)
-    return func_ov002_021bc7e8(self->player ^ self->flag,self->player,self->slot);
+   if(Card_GetType(other->id) == 0x17)
+    return Ov002_CanTribute(self->player ^ self->flag,self->player,self->slot);
   }
   return 0;
  case 0x1a24:
   if(other->player == self->player) return 0;
-  if(func_0202b824(other->id) != 0x17) return 0;
+  if(Card_GetType(other->id) != 0x17) return 0;
   return func_ov002_02207f4c(self,other);
  case 0x1a25:
   if(other->player == self->player) return 0;
-  if(func_0202b824(other->id) != 0x16) return 0;
+  if(Card_GetType(other->id) != 0x16) return 0;
   return func_ov002_02207f4c(self,other);
  case 0x12da:
   if(func_02031304(other->id) == 0) return 0;

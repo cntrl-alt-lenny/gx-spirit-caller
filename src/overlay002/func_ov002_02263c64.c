@@ -1,7 +1,7 @@
 #include "game/ov002_duel.h"
 
-extern int func_ov002_021b9ecc(int player, int slot);
-extern int func_0202e2c8(int unused0);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsFusion(int unused0);
 extern int func_0202ed04(int id);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
 int func_ov002_02263c64(int self, int arg) {
@@ -14,8 +14,8 @@ int func_ov002_02263c64(int self, int arg) {
         Ov002Player *base = &data_ov002_022cf16c.players[player & 1];
         Ov002Slot *p = base->slots;
         card = p[slot].card.id;
-        int id = func_ov002_021b9ecc(player, slot);
-        if (func_0202e2c8(card) && func_0202ed04(id)) {
+        int id = Ov002_GetSlotCardId(player, slot);
+        if (Card_IsFusion(card) && func_0202ed04(id)) {
             unsigned flags = base->slots[slot].flags;
             unsigned value = base->slots[slot].active;
             value &= ~((flags >> 6) & 1);

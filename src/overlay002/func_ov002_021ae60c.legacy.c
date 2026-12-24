@@ -15,7 +15,7 @@
  *     bx    ip
  */
 
-extern void func_ov002_0229ade0(int kind, int subkind, int p, unsigned int packed);
+extern int func_ov002_0229ade0(int kind, int subkind, int p, unsigned int packed);
 
 void func_ov002_021ae60c(int p, unsigned int b, unsigned int c) {
     func_ov002_0229ade0(0x31, 6, p,

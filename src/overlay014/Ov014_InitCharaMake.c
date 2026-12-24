@@ -9,7 +9,7 @@ int Ov014_InitCharaMake(void) {
     MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
     MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
-    func_0200592c();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cc90();
@@ -27,7 +27,7 @@ int Ov014_InitCharaMake(void) {
     GX_SetBankForOBJ(VRAM_A);
     GX_SetBankForOBJExtPltt(VRAM_F);
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d5c0(LAYER_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_OBJ, 2);
     REG_BG3CNT = (REG_BG3CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_MAP(15);
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;
 
@@ -36,7 +36,7 @@ int Ov014_InitCharaMake(void) {
     GX_SetBankForSubOBJ(VRAM_D);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d5c0(LAYER_DB_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | BG_MAP(15);
     REG_DB_BG3CNT = (REG_DB_BG3CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_MAP(14);
@@ -50,18 +50,18 @@ int Ov014_InitCharaMake(void) {
     REG_DB_DISPCNT &= ~PLANES_MASK;
     REG_DB_DISPCNT |= DISPLAY_ON;
 
-    func_02005bfc(ENGINE_MAIN | ENGINE_SUB);
-    func_02005ee0();
+    SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
+    Touch_Init();
     gOv014_Scene.nameFirst = 0;
     if (gOv014_Scene.step == STEP_INIT) {
-        func_0202adf8(gOv014_GameText);
-        func_0202ae1c(data_02104f4c.language);
-        func_0202c070(data_02104f4c.language);
+        CardData_SetWork(gOv014_GameText);
+        CardData_Load(gSave.language);
+        GameText_Load(gSave.language);
         gOv014_Scene.nameFirst = 1;
     }
-    func_0200197c(4, gOv014_FontMemory, FONT_MEMORY_SIZE);
-    func_02001d68(data_02104f4c.language);
-    func_02001bc8(palette, 0x7fff, 0x810);
+    Text_LoadFontsTo(4, gOv014_FontMemory, FONT_MEMORY_SIZE);
+    Text_SetLanguage(gSave.language);
+    Palette_MakeGradient(palette, 0x7fff, 0x810);
     MIi_CpuCopyFast(palette, DB_BG_PALETTE(0), PALETTE_SIZE);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);

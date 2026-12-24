@@ -4,8 +4,8 @@ typedef struct { entry_t first,second; bits_t flags; short count; } state_t;
 struct Ov002DaSelf { char pad0[0xa4]; int count,fa8; };
 struct Ov002DaEntry { signed char b0,b1,b2,b3; short h4,h6,h8; unsigned short ha; int wc,w10; };
 struct S { char pad0[0xa4]; int cnt,base; char pad1[0x10]; unsigned int bits[4]; };
-extern int func_0202e2f8(int unused0);
-extern int func_02037208(int a0,int r1,int r2,int r3);
+extern int Card_IsToken(int unused0);
+extern int Sound_PlayEffect(int a0,int r1,int r2,int r3);
 extern void *func_ov002_022a6324(char *base,int idx,int type,int sub);
 extern void func_ov002_0229da84(struct Ov002DaSelf *self,struct Ov002DaEntry *src);
 extern void func_ov002_0229db44(struct S *self,int n);
@@ -23,17 +23,17 @@ void func_ov002_022a6500(char *base,int value,bits_t *src,bits_t *dst) {
     moved=0;
     switch(dst->b) {
     case 12: case 13: case 14: case 15:
-        if(func_0202e2f8(value)==0) {
+        if(Card_IsToken(value)==0) {
             int special=0;
             if(dst->b==13 && dst->c!=0) special=1;
             func_ov002_0229ed30((state_t *)(base+0x280+dst->a*0xb0)+(dst->b-12),p,!special);
-            func_02037208(0x33,-1,0,1);
+            Sound_PlayEffect(0x33,-1,0,1);
         }
         break;
     case 11:
-        if(func_0202e2f8(value)==0) {
+        if(Card_IsToken(value)==0) {
             func_ov002_0229da84((struct Ov002DaSelf *)(base+0x3e0+dst->a*0xcc),(struct Ov002DaEntry *)p);
-            func_02037208(0x33,-1,0,1);
+            Sound_PlayEffect(0x33,-1,0,1);
         }
         break;
     case 16: break;
@@ -44,7 +44,7 @@ void func_ov002_022a6500(char *base,int value,bits_t *src,bits_t *dst) {
             entry_t *q=(entry_t *)(base+dst->a*0xdc)+idx;
             q->a=p->a; q->b=p->b; q->c=p->c; q->d=p->d;
             q->e=p->e; q->f=p->f; q->g=p->g; q->h=p->h; q->i=p->i; q->j=p->j;
-            func_02037208(0x33,-1,0,1);
+            Sound_PlayEffect(0x33,-1,0,1);
         } else {
             entry_t *q=(entry_t *)(base+0x1b8+dst->a*0x64)+dst->b;
             q->a=p->a; q->b=p->b; q->c=p->c; q->d=p->d;

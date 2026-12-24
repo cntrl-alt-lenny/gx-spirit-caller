@@ -10,7 +10,6 @@ struct Obj {
     int arg;
 };
 extern int func_0206b688(char *a, int b, int c);
-/* This caller supplies the index in r1 in addition to the C callee's p. */
 extern int func_0206b5d0(int *p, int index);
 extern int func_0206b3d8(signed char *s, int n);
 int func_02069a10(Obj *o, u8 *p, int len) {

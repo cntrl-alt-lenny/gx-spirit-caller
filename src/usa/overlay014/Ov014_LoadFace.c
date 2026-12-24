@@ -16,15 +16,15 @@ void Ov014_LoadFace(CharaMakePlayer *player) {
         files[i] = paths[i];
     }
     if (player->parts[PART_FACE].files[0] != 0) {
-        func_0201eee8(player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].sprite,
+        SpriteSet_Free(player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].sprite,
             player->parts[PART_FACE].files);
         player->parts[PART_FACE].files[1] = 0;
         player->parts[PART_FACE].files[0] = 0;
     }
     func_0201e78c();
-    func_0201ef3c(&player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].cellBank,
+    SpriteSet_Load(&player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].cellBank,
         &player->parts[PART_FACE].sprite, FACE_PICTURE_OFFSET, PART_FACE * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, (SpriteFiles *)files, 1, -1, player->parts[PART_FACE].files);
-    file = func_0201ed90(&colours, files[3]);
+    file = SpriteFile_LoadPalette(&colours, files[3]);
     gOv014_PlayerPalettes[1] = file;
 }

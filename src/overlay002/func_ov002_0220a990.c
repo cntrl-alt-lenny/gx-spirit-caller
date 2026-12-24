@@ -6,7 +6,7 @@
  *     ldrh  r0, [r0, #2]
  *     lsl   r0, r0, #31
  *     lsr   r0, r0, #31              ; bit0 extract
- *     bl    func_ov002_021c3bdc
+ *     bl    Ov002_CountMonstersInHand
  *     cmp   r0, #0
  *     movgt r0, #1                   ; signed: result > 0 → 1
  *     movle r0, #0
@@ -27,8 +27,8 @@ struct F0220a990_Self {
     struct F0220a990_F2 f2;
 };
 
-extern int func_ov002_021c3bdc(unsigned int bit0);
+extern int Ov002_CountMonstersInHand(unsigned int bit0);
 
 int func_ov002_0220a990(struct F0220a990_Self *self) {
-    return func_ov002_021c3bdc(self->f2.bit0) > 0;
+    return Ov002_CountMonstersInHand(self->f2.bit0) > 0;
 }

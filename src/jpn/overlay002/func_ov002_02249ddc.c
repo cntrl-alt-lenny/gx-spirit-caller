@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_0202e1e0(int id);
+extern int Card_IsMonster(int id);
 extern char data_ov002_022cf0a0[];
 
 struct Ov002Slot418 {
@@ -12,7 +12,7 @@ struct Ov002Slot418 {
     unsigned _pad2 : 11;
 };
 
-void func_ov002_02249ddc(int player) {
+void func_ov002_02249ddc(int player, int unused1, int unused2) {
     int b0;
     unsigned int idx;
     unsigned int cnt;
@@ -23,10 +23,10 @@ void func_ov002_02249ddc(int player) {
         struct Ov002Slot418 *row = (struct Ov002Slot418 *)((char *)data_ov002_022cf08c + b0 * 0x868 + 0x418);
         char *base = (char *)data_ov002_022cf08c + b0 * 0x868;
         do {
-            if (func_0202e1e0(row->id) != 0) {
+            if (Card_IsMonster(row->id) != 0) {
                 if (row->flagA) {
                     if (!row->flagB) {
-                        func_ov002_02253370(player, 14, idx);
+                        Ov002_AddToCardList(player, 14, idx);
                     }
                 }
             }

@@ -16,7 +16,7 @@
  * tst-then-early-return branch.
  */
 
-extern void func_020338b8(void);
+extern int func_020338b8(void *);
 extern void func_02047408(void);
 
 struct func_02033488_struct {
@@ -27,7 +27,7 @@ struct func_02033488_struct {
 int func_02033488(struct func_02033488_struct *p) {
     if (!(p->f_eb4 & 1)) return -1;
     p->f_eb4 &= ~1u;
-    func_020338b8();
+    func_020338b8(p);
     func_02047408();
     return 0;
 }

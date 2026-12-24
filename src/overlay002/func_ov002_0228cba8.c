@@ -1,5 +1,5 @@
-extern unsigned int func_ov002_021b00d0(unsigned int x);
-extern unsigned int func_0202b8c0(int id);
+extern unsigned int Ov002_Random(unsigned int x);
+extern unsigned int Card_GetIcon(int id);
 extern unsigned char data_ov002_022cf16c[];
 typedef struct { unsigned int id:13; unsigned int rest:19; } CardBits;
 typedef struct { unsigned int pad:1; unsigned int a:1; unsigned int b:1; unsigned int rest:17; unsigned int c:1; unsigned int tail:11; } Flags;
@@ -18,7 +18,7 @@ int func_ov002_0228cba8(int player, unsigned int mask)
         shift++;
     }
     for (i = count - 1; i > 0; i--) {
-        int random = func_ov002_021b00d0(i + 1);
+        int random = Ov002_Random(i + 1);
         temp = list[i];
         list[i] = list[random];
         list[random] = temp;
@@ -27,7 +27,7 @@ int func_ov002_0228cba8(int player, unsigned int mask)
         slot = list[i];
         entry = data_ov002_022cf16c + (player & 1) * 0x868 + slot * 20;
         if (((*(unsigned int *)(entry + 0x40) >> 1) | (*(unsigned int *)(entry + 0x40) >> 2)) & 1) {
-            int type = func_0202b8c0(((CardBits *)(entry + 0x30))->id);
+            int type = Card_GetIcon(((CardBits *)(entry + 0x30))->id);
             switch (type) { case 2: case 3: case 4: return slot; }
         }
     }
@@ -51,7 +51,7 @@ int func_ov002_0228cba8(int player, unsigned int mask)
         if (*(unsigned short *)(entry + 0x38) == 0) return slot;
     }
     if (count <= 0) return -1;
-    return list[func_ov002_021b00d0(count)];
+    return list[Ov002_Random(count)];
 }
 
 

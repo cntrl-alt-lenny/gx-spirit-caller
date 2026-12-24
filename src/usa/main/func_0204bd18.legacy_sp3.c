@@ -3,7 +3,7 @@
 extern void func_020624bc(int *p);
 
 void func_0204bd18(void) {
-    func_0204987c()->unk1a0 = 2;
-    func_020624bc(*((int **)func_0204987c()->unk4));
-    func_0204987c()->unk1a0 = 0;
+    DwcMatch_GetWork()->unk1a0 = 2;
+    func_020624bc(*((int **)DwcMatch_GetWork()->unk4));
+    DwcMatch_GetWork()->unk1a0 = 0;
 }

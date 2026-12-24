@@ -19,7 +19,7 @@ struct F021f8214_Self {
 };
 
 extern int func_ov002_021f40a4(struct F021f8214_Self *self);
-extern int func_ov002_021d90f0(unsigned int bit, unsigned int fld, int negn);
+extern void func_ov002_021d90f0(unsigned int bit, unsigned int fld, int negn);
 
 int func_ov002_021f8124(struct F021f8214_Self *self) {
     int n = func_ov002_021f40a4(self);

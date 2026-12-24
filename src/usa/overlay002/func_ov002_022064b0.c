@@ -6,13 +6,13 @@ typedef struct {
 
 extern char data_ov002_022cf09c[];
 extern int func_ov002_0223f5dc(S022065a0 *);
-extern int func_ov002_02253600(int, unsigned short, int);
+extern int Ov002_CountListableCards(int, unsigned short, int);
 
 int func_ov002_022064b0(S022065a0 *p, int unused1) {
     int player = p->bit0 & 1;
     if (*(int *)(data_ov002_022cf09c + player * 0x868) == 0) {
         int r = func_ov002_0223f5dc(p);
-        if (func_ov002_02253600(p->bit0, p->w0, r) == 0) {
+        if (Ov002_CountListableCards(p->bit0, p->w0, r) == 0) {
             return 0;
         }
     }

@@ -13,24 +13,24 @@ int Ov014_FinishMenu(CharaMakeMenu *menu) {
     REG_DISPCNT &= ~PLANES_MASK;
     REG_DB_DISPCNT &= ~PLANES_MASK;
     if (menu->sprites.files[0] != 0) {
-        func_0201ef3c(menu->sprites.animationBank, &menu->sprites.sprite, menu->sprites.files);
+        SpriteSet_Free(menu->sprites.animationBank, &menu->sprites.sprite, menu->sprites.files);
         menu->sprites.files[1] = 0;
         menu->sprites.files[0] = 0;
     }
     if (menu->toKeyboard == 0) {
         /* In the looks the titles count from 1. */
-        data_02104f4c.looks = Ov014_GetLooks(&gOv014_Player)
+        gSave.looks = Ov014_GetLooks(&gOv014_Player)
             | (TITLE_SLIFER_RED_STUDENT + 1) << LOOKS_TITLE_SHIFT;
-        strcpy(data_02104f4c.name, menu->name);
-        data_02104f4c.nameLanguage = data_02104f4c.language;
+        strcpy(gSave.name, menu->name);
+        gSave.nameLanguage = gSave.language;
         PlayerTitle_Unlock(TITLE_AMATEUR);
         PlayerTitle_Unlock(TITLE_SELF_PROCLAIMED_EXPERT);
         PlayerTitle_Unlock(TITLE_SLIFER_RED_STUDENT);
         PlayerTitle_Unlock(TITLE_GAME_EXPERT);
         PlayerTitle_Unlock(TITLE_OCG_EXPERT);
-        data_02104f4c.newTitle = 0;
-        data_02104f4c.clothesAndDisks |= 1 << 16;   /* the first disk */
-        data_02104f4c.clothesAndDisks |= 1;         /* the first clothes */
+        gSave.newTitle = 0;
+        gSave.clothesAndDisks |= 1 << 16;   /* the first disk */
+        gSave.clothesAndDisks |= 1;         /* the first clothes */
     }
     return 1;
 }

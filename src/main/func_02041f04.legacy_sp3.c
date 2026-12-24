@@ -1,7 +1,7 @@
 #include <nitro/os_sync.h>
 
 extern int data_0219d9ec;
-extern void func_02041978(void);
+extern void func_02041978(char *self);
 
 void func_02041f04(void *self, int a1) {
     *(int *)((char *)self + 0x1c0c) = 0;

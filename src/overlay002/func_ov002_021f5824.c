@@ -13,30 +13,28 @@ struct Player { char pad[0x30]; struct Entry slots[100]; char tail[104]; };
 extern char data_ov002_022d016c[], data_ov002_022cf17c[], data_ov002_022cf178[];
 extern struct Player data_ov002_022cf16c[];
 extern int data_ov002_022cd744[];
-extern int func_ov002_022577dc(void *);
-extern int func_ov002_021bcd80(int,int);
+extern int Ov002_CountFittingSlots(void *);
+extern int Ov002_CountTributableMonstersExcept(int,int);
 extern int func_ov002_022059d8(struct Func022059d8Self *,int);
-extern int func_ov002_021bb068(int);
-extern int func_ov002_021b3ecc(int,int,int);
-extern int func_ov002_021b8ecc(S021b8ecc *);
+extern int Ov002_CountActiveCards(int);
+extern int Ov002_SlotHasEffect(int,int,int);
+extern int Ov002_TargetsOneMonsterSlot(S021b8ecc *);
 extern int func_ov002_021ff170(int,int,int,int,int);
-extern int func_ov002_021bd030(int);
-extern int func_ov002_021ca2b8(int);
-extern int func_ov002_021bc618(int);
-extern int func_ov002_021c2f24(int,int);
-extern int func_ov002_021bae7c(int,int,int);
-extern int func_ov002_02257ab8(int,int);
+extern int Ov002_FindFreeSpellZone(int);
+extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountInGrave(int,int);
+extern int Ov002_CountActiveCardsOf(int,int,int);
+extern int Ov002_CountFittingSlotsOf(int,int);
 extern int func_ov002_021f4260(int,int);
 extern int func_ov002_021ae514(int,int,int,int,int,u32);
 extern void func_ov002_0226b0d0(int,int,int);
 extern void func_ov002_0226aff0(int arg0, unsigned short arg1, int arg2);
-/* As in 021f639c and 021f84c8, the caller passes arg1 in r1.
- * The current C definition omits that unused second parameter. */
 extern int func_ov002_021f49d0(struct Func021f49d0Self *, int);
 extern int func_ov002_021f4a4c(struct F021f4a4c_Self *,int);
 extern int func_ov002_021b3618(int,int);
 extern void func_ov002_021deb28(int,int);
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_0226aea8(int,int,int,int);
 #define STATE (data_ov002_022ce288.state)
 #define MODE (*(int *)(data_ov002_022d016c+0xcf8))
@@ -50,16 +48,16 @@ int func_ov002_021f5824(struct Self *self,S021b8ecc *arg1) {
   switch (self->id) {
   case 0x1298:
    self->choice=2; flags=1;
-   if(func_ov002_022577dc(self)) flags|=2;
+   if(Ov002_CountFittingSlots(self)) flags|=2;
    break;
   case 0x14e0:
    flags=1;
-   if(func_ov002_022577dc(self)) flags|=2;
+   if(Ov002_CountFittingSlots(self)) flags|=2;
    break;
   case 0x1581:
    self->choice=2; flags=1;
-   if(func_ov002_022577dc(self)) {
-    if(func_ov002_021bcd80(self->bits.player,-1)) flags|=2;
+   if(Ov002_CountFittingSlots(self)) {
+    if(Ov002_CountTributableMonstersExcept(self->bits.player,-1)) flags|=2;
    }
    break;
   case 0x1599:
@@ -69,41 +67,41 @@ int func_ov002_021f5824(struct Self *self,S021b8ecc *arg1) {
    break;
   case 0x15cf:
    if(func_ov002_022059d8((struct Func022059d8Self *)self,(int)arg1)) flags|=1;
-   if(MODE==2) { if(func_ov002_021bb068(0x13f2)==0) flags|=2; }
+   if(MODE==2) { if(Ov002_CountActiveCards(0x13f2)==0) flags|=2; }
    break;
   case 0x15d3: case 0x1916:
    if(func_ov002_022059d8((struct Func022059d8Self *)self,(int)arg1)) flags|=1;
-   if(func_ov002_021b3ecc(self->bits.player,self->bits.index,0x15d3)==0) flags|=2;
+   if(Ov002_SlotHasEffect(self->bits.player,self->bits.index,0x15d3)==0) flags|=2;
    break;
   case 0x15e7: case 0x1885: flags=3; break;
   case 0x15f1:
-   if(func_ov002_021b8ecc(arg1)) flags|=1;
+   if(Ov002_TargetsOneMonsterSlot(arg1)) flags|=1;
    if(func_ov002_021ff170(self->bits.player,1,self->field4,0,1)) flags|=2;
    break;
   case 0x15f7:
    self->choice=1;
-   if(func_ov002_021bd030(self->bits.player)>=0) {
-    if(func_ov002_022577dc(self)) flags|=1;
+   if(Ov002_FindFreeSpellZone(self->bits.player)>=0) {
+    if(Ov002_CountFittingSlots(self)) flags|=1;
    }
    self->choice=2;
-   if(func_ov002_021ca2b8(self->bits.player)) {
-    if(func_ov002_021bc618(self->bits.player)) {
-     if(func_ov002_022577dc(self)) flags|=2;
+   if(Ov002_CanSpecialSummon(self->bits.player)) {
+    if(Ov002_CountFreeMonsterZones(self->bits.player)) {
+     if(Ov002_CountFittingSlots(self)) flags|=2;
     }
    }
    break;
   case 0x1679:
-   if(func_ov002_021c2f24(self->bits.player,0x167a)) flags|=1;
-   if(func_ov002_021c2f24(self->bits.player,0x167b)) flags|=2;
+   if(Ov002_CountInGrave(self->bits.player,0x167a)) flags|=1;
+   if(Ov002_CountInGrave(self->bits.player,0x167b)) flags|=2;
    break;
   case 0x1776:
    flags=1;
-   if(func_ov002_022577dc(self)) { if(COUNT(self->bits.player)>=2) flags|=2; }
+   if(Ov002_CountFittingSlots(self)) { if(COUNT(self->bits.player)>=2) flags|=2; }
    break;
   case 0x1841: {
    int player=self->bits.player;
    if(COUNT(player)) {
-    if(MODE==0 || func_ov002_021bae7c(1-player,0x178b,-1)==0) flags|=1;
+    if(MODE==0 || Ov002_CountActiveCardsOf(1-player,0x178b,-1)==0) flags|=1;
    }
    if(*(u32 *)(data_ov002_022cf178+((1-self->bits.player)&1)*0x868)) flags|=2;
    break;
@@ -113,11 +111,11 @@ int func_ov002_021f5824(struct Self *self,S021b8ecc *arg1) {
   if(data_ov002_022cd744[self->bits.player]==1) {
    switch(self->id) {
    case 0x1298:
-    if(func_ov002_02257ab8((int)self,1-self->bits.player)) SELECT=1;
+    if(Ov002_CountFittingSlotsOf((int)self,1-self->bits.player)) SELECT=1;
     else SELECT=0;
     break;
    case 0x14e0:
-    if((flags&2) && func_ov002_02257ab8((int)self,1-self->bits.player)) SELECT=1;
+    if((flags&2) && Ov002_CountFittingSlotsOf((int)self,1-self->bits.player)) SELECT=1;
     else SELECT=0;
     break;
    case 0x1599: case 0x1679: case 0x1776:
@@ -162,7 +160,7 @@ int func_ov002_021f5824(struct Self *self,S021b8ecc *arg1) {
    break;
   case 0x15d3: case 0x1916:
    if(self->choice==1) func_ov002_021f4a4c((struct F021f4a4c_Self *)self,(int)arg1);
-   if(self->choice==2) func_ov002_021d59cc(self->bits.player,self->bits.index,0x15d3,2,0);
+   if(self->choice==2) Ov002_QueueAddSlotEffect(self->bits.player,self->bits.index,0x15d3,2,0);
    break;
   case 0x15f1:
    if(self->choice==2) func_ov002_0226aea8(self->bits.player,1,0,1);

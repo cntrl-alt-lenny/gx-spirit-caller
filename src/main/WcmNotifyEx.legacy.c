@@ -1,5 +1,5 @@
 /* WcmNotifyEx: pack a 5-field event and pass it to the callback stored at
- * data_021a088c + 0x227c, if one is registered. */
+ * gWcmWork + 0x227c, if one is registered. */
 typedef struct {
     unsigned short a;
     unsigned short b;
@@ -12,11 +12,11 @@ typedef struct {
     unsigned char _pad_00[0x227c];
     EventCb cb;
 } Block;
-extern Block *data_021a088c;
+extern Block *gWcmWork;
 
 void WcmNotifyEx(unsigned short a, unsigned short b, int c, int d, int e) {
     Event ev;
-    if (data_021a088c->cb == 0) {
+    if (gWcmWork->cb == 0) {
         return;
     }
     ev.a = a;
@@ -24,5 +24,5 @@ void WcmNotifyEx(unsigned short a, unsigned short b, int c, int d, int e) {
     ev.d = d;
     ev.e = e;
     ev.b = b;
-    data_021a088c->cb(&ev);
+    gWcmWork->cb(&ev);
 }

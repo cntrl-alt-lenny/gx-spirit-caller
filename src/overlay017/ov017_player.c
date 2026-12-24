@@ -42,9 +42,9 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     u16 colours[16];
     u16 number;
 
-    func_02001d0c(&data_02102c90, STATUS_COLUMNS, 2);
-    heading = func_0202c0c0(TEXT_STATUS);
-    func_02005088(&data_02102c90, heading, G2_GetBG0CharPtr() + STATUS_TILE * TILE_SIZE, 2, 2, 12);
+    Text_InitArea(&gTextState, STATUS_COLUMNS, 2);
+    heading = GameText_Get(TEXT_STATUS);
+    Text_DrawWithOutline(&gTextState, heading, G2_GetBG0CharPtr() + STATUS_TILE * TILE_SIZE, 2, 2, 12);
     tile = STATUS_TILE;
     map = G2_GetBG0ScrPtr() + MAP_AT(20, 0);
     for (j = 0; j < 2; j++) {
@@ -53,12 +53,12 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
         }
         map += MAP_COLUMNS;
     }
-    func_02001bc8(colours, 0, 0x7fff);
+    Palette_MakeGradient(colours, 0, 0x7fff);
     MIi_CpuCopyFast(colours, BG_PALETTE(2), PALETTE_SIZE);
 
     /* The bars behind the name, the deck and the title. */
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv017_PathNameBar, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv017_PathNameBar, 4, 0);
     load.layer = LAYER_BG2;
     load.tileOffset = 0x6c00;
     load.useExtendedPalette = 1;
@@ -66,13 +66,13 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     load.extendedSlot = 2;
     load.x = 13;
     load.y = 3;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     load.keepTiles = 1;
     load.extendedSlot = 7;
     load.y = 8;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     load.y = 13;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     /* "Name", "Deck", "Title". */
@@ -95,9 +95,9 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
             break;
         }
         map = G2_GetBG1ScrPtr() + offset;
-        func_02001d0c(&data_02102c90, 6, 2);
-        text = func_0202c0c0(message + TEXT_LABELS);
-        func_02005088(&data_02102c90, text, G2_GetBG1CharPtr() + labelTile * TILE_SIZE, 2, 3, 10);
+        Text_InitArea(&gTextState, 6, 2);
+        text = GameText_Get(message + TEXT_LABELS);
+        Text_DrawWithOutline(&gTextState, text, G2_GetBG1CharPtr() + labelTile * TILE_SIZE, 2, 3, 10);
         number = labelTile;
         for (k = 0; k < 2; k++) {
             for (j = 0; j < 6; j++) {
@@ -106,15 +106,15 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
             map += MAP_COLUMNS;
         }
     }
-    MIi_CpuCopyFast(data_020b4728, BG_PALETTE(0), PALETTE_SIZE);
-    MIi_CpuCopyFast(data_020b4728, BG_PALETTE(3), PALETTE_SIZE);
-    func_02001bc8(colours, 0x3ff, 0);
+    MIi_CpuCopyFast(gTextPalette, BG_PALETTE(0), PALETTE_SIZE);
+    MIi_CpuCopyFast(gTextPalette, BG_PALETTE(3), PALETTE_SIZE);
+    Palette_MakeGradient(colours, 0x3ff, 0);
     MIi_CpuCopyFast(colours, BG_PALETTE(1), PALETTE_SIZE);
 
     line = G2_GetBG1ScrPtr() + MAP_AT(16, 5);
-    func_02001d68(data_02104f4c.nameLanguage);
-    func_02001d0c(&data_02102c90, NAME_COLUMNS, 2);
-    func_02005088(&data_02102c90, data_02104f4c.name, G2_GetBG1CharPtr() + NAME_TILE * TILE_SIZE, 2,
+    Text_SetLanguage(gSave.nameLanguage);
+    Text_InitArea(&gTextState, NAME_COLUMNS, 2);
+    Text_DrawWithOutline(&gTextState, gSave.name, G2_GetBG1CharPtr() + NAME_TILE * TILE_SIZE, 2,
         1, 12);
     tile = NAME_TILE;
     for (i = 0; i < 2; i++) {
@@ -126,15 +126,15 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
 
     margin = 0;
     line = G2_GetBG1ScrPtr() + MAP_AT(13, 10);
-    func_02001d68(data_02104f4c.deckNameLanguage);
-    func_02001d0c(&data_02102c90, DECK_COLUMNS, 2);
-    k = 144 - func_020054a4(data_02104f4c.deckName, 12);
+    Text_SetLanguage(gSave.deckNameLanguage);
+    Text_InitArea(&gTextState, DECK_COLUMNS, 2);
+    k = 144 - Text_GetWidth(gSave.deckName, 12);
     if (k >= 20) {
         margin += 20;
     } else {
         margin += k;
     }
-    func_02005088(&data_02102c90, data_02104f4c.deckName,
+    Text_DrawWithOutline(&gTextState, gSave.deckName,
         G2_GetBG1CharPtr() + DECK_TILE * TILE_SIZE, margin + 6, 1, 12);
     tile = DECK_TILE;
     for (i = 0; i < 2; i++) {
@@ -145,18 +145,18 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     }
 
     /* Only the tiles of the window for the effect of a spirit. */
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv017_PathMojiWaku2, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv017_PathMojiWaku2, 4, 0);
     load.tileOffset = 0x40;
     load.layer = LAYER_BG2;
     load.useExtendedPalette = 1;
     load.extendedSlot = 2;
     load.paletteOffset = 2 * EXTENDED_PALETTE_SIZE;
     load.map = -1;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
-    value = data_02104f4c.looks;
+    value = gSave.looks;
     gOv017_PlayerPalettes[2] = 0;
     gOv017_PlayerPalettes[1] = 0;
     gOv017_PlayerPalettes[0] = 0;
@@ -168,7 +168,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     player->spirit = (value & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT;
 
     line = G2_GetBG1ScrPtr() + MAP_AT(13, 15);
-    func_02001d68(data_02104f4c.language);
+    Text_SetLanguage(gSave.language);
     Ov017_DrawTitle(player);
     tile = TITLE_TILE;
     for (i = 0; i < 2; i++) {
@@ -184,7 +184,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     OS_SPrintf(gOv017_PathBuffers.nclr, gOv017_PathHairNclr, player->hair);
     func_0201e7e0();
     func_02093820();
-    func_0201ef90(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
+    SpriteSet_Load(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
         player->parts[PART_HAIR].sprites, 0, 0, ENGINE_MAIN, &gOv017_PathBuffers, 1,
         EXTENDED_PALETTE_SIZE, player->parts[PART_HAIR].files);
     OS_SPrintf(gOv017_PathBuffers.ncer, gOv017_PathFaceNcer, player->face);
@@ -193,7 +193,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     OS_SPrintf(gOv017_PathBuffers.nclr, gOv017_PathFaceNclr, player->face);
     func_0201e7e0();
     func_02093820();
-    func_0201ef90(&player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].cellBank,
+    SpriteSet_Load(&player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].cellBank,
         player->parts[PART_FACE].sprites, FACE_PICTURE_OFFSET, PART_FACE * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, &gOv017_PathBuffers, 1, EXTENDED_PALETTE_SIZE,
         player->parts[PART_FACE].files);
@@ -208,7 +208,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     value = (REG_DISPCNT & PLANES_MASK) >> 8;
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK)
         | PLANES(value | PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_OBJ);
-    func_02005800(Ov017_SendPlayerPalettes);
+    VBlank_SetCallback(Ov017_SendPlayerPalettes);
     return 1;
 }
 
@@ -225,17 +225,17 @@ int Ov017_SavePlayer(ClosetPlayer *player) {
     looks |= (player->disk & 31) << LOOKS_DISK_SHIFT;
     looks |= (player->spirit & 31) << LOOKS_SPIRIT_SHIFT;
     looks |= ((u32)player->title & 63) << LOOKS_TITLE_SHIFT;
-    data_02104f4c.looks = looks;
+    gSave.looks = looks;
 
     part = player->parts;
     for (i = 0; i < PARTS; i++, part++) {
         if (part->files[0]) {
-            func_0201ef3c(part->animationBank, part->sprites, part->files);
+            SpriteSet_Free(part->animationBank, part->sprites, part->files);
             part->files[1] = 0;
             part->files[0] = 0;
         }
     }
-    func_020058b4();
+    VBlank_ClearCallback();
     for (i = 0; i < 3; i++) {
         if (gOv017_PlayerPalettes[i]) {
             Task_InvokeLocked(gOv017_PlayerPalettes[i]);
@@ -263,16 +263,16 @@ int Ov017_AddPlayerSprites(ClosetPlayer *player) {
     position[1] = FX(y);
     if (!(player->changed & CHANGED_CLOTHES)) {
         /* The hair has two cells, one in front of everything and one behind. */
-        func_0201e964(ENGINE_MAIN, player->parts[PART_HAIR].sprites[0]->cell, position, 0, 0, 0, 0,
+        SpriteList_AddCell(ENGINE_MAIN, player->parts[PART_HAIR].sprites[0]->cell, position, 0, 0, 0, 0,
             3, 0, 0, 0, 0);
-        func_0201e964(ENGINE_MAIN, player->parts[PART_HAIR].sprites[0]->cell + CELL_SIZE, position,
+        SpriteList_AddCell(ENGINE_MAIN, player->parts[PART_HAIR].sprites[0]->cell + CELL_SIZE, position,
             0, 0, 0, 4, 3, 0, 0, 0, 0);
-        func_0201e964(ENGINE_MAIN, player->parts[PART_FACE].sprites[0]->cell, position, 0, 0, 0, 1,
+        SpriteList_AddCell(ENGINE_MAIN, player->parts[PART_FACE].sprites[0]->cell, position, 0, 0, 0, 1,
             3, FACE_PICTURE_OFFSET, PART_FACE * EXTENDED_PALETTE_SIZE, 0, 0);
-        func_0201e964(ENGINE_MAIN, player->parts[PART_CLOTHES].sprites[0]->cell, position, 0, 0, 0,
+        SpriteList_AddCell(ENGINE_MAIN, player->parts[PART_CLOTHES].sprites[0]->cell, position, 0, 0, 0,
             3, 3, CLOTHES_PICTURE_OFFSET, PART_CLOTHES * EXTENDED_PALETTE_SIZE, 0, 0);
         if (!(player->changed & CHANGED_DISK) && !HIDES_DISK(player->clothes)) {
-            func_0201e964(ENGINE_MAIN, player->parts[PART_DISK].sprites[0]->cell, position, 0, 0,
+            SpriteList_AddCell(ENGINE_MAIN, player->parts[PART_DISK].sprites[0]->cell, position, 0, 0,
                 0, 2, 3, DISK_PICTURE_OFFSET, PART_DISK * EXTENDED_PALETTE_SIZE, 0, 0);
         }
     }
@@ -290,14 +290,14 @@ int Ov017_AddPlayerSprites(ClosetPlayer *player) {
     x = player->spiritX + distance * player->spiritStep / MOVE_STEPS;
     y = player->spiritY;
     {
-        int phase = (data_021040ac.frame >> 3) & 7;
+        int phase = (gSharedState.frame >> 3) & 7;
         FloatOffsets offsets = *(const FloatOffsets *)gOv017_FloatOffsets;
 
         y += offsets.y[phase];
         position[0] = FX(x);
         position[1] = FX(y);
         if (!(player->changed & CHANGED_SPIRIT) && player->spirit != 0) {
-            func_0201e964(ENGINE_MAIN, player->parts[PART_SPIRIT].sprites[0]->cell, position, 0, 0,
+            SpriteList_AddCell(ENGINE_MAIN, player->parts[PART_SPIRIT].sprites[0]->cell, position, 0, 0,
                 0, 5, 3, SPIRIT_PICTURE_OFFSET, PART_SPIRIT * EXTENDED_PALETTE_SIZE, 0, 0);
         }
     }

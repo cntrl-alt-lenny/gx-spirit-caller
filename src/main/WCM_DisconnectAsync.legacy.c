@@ -16,12 +16,12 @@ typedef struct {
 } GxState;
 
 extern int WM_EndDCF(int a0);
-extern int WcmWmcbEndDCF(Obj_0207a1dc_t *a);
-extern GxState *data_021a088c;
+extern void WcmWmcbEndDCF(Obj_0207a1dc_t *a);
+extern GxState *gWcmWork;
 
 int WCM_DisconnectAsync(void) {
     int mask = OS_DisableIrq();
-    GxState *g = data_021a088c;
+    GxState *g = gWcmWork;
     if (g == 0) {
         OS_RestoreIrq(mask);
         return 1;
@@ -41,12 +41,12 @@ int WCM_DisconnectAsync(void) {
     }
     if (g->flag == 1) {
         WcmSetPhase(10);
-        data_021a088c->result = 6;
+        gWcmWork->result = 6;
     } else {
         switch (WM_EndDCF((int)WcmWmcbEndDCF)) {
         case 2:
             WcmSetPhase(10);
-            data_021a088c->result = 6;
+            gWcmWork->result = 6;
             break;
         case 8:
             OS_RestoreIrq(mask);

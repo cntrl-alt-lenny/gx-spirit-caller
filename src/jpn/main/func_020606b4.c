@@ -8,7 +8,7 @@ extern signed char *data_02101278;
 extern signed char data_0210127c[];
 extern char *func_02060b9c(char *cur, int remaining);
 extern void func_02060d18(signed char *buf, int len);
-extern int func_0206073c(char *self, int offset);
+extern void func_0206073c(char *self, int offset);
 
 int func_020606b4(char *cur, int remaining) {
     int len;

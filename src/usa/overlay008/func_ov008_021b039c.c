@@ -5,8 +5,8 @@ extern State gOv008_OpeningPage;
 extern Context gOv008_Shop;
 extern Input data_ov008_021b2b60;
 extern unsigned int data_ov008_021b269c[][13];
-extern void func_020060f4(int *, int *);
-extern unsigned int func_02006148(void);
+extern void Touch_GetPoint(int *, int *);
+extern unsigned int Touch_IsPressed(void);
 extern int Ov008_IsTouched(int,int,int,int);
 extern int Ov008_GetBoughtPack(int thr);
 extern int Ov008_GetBoughtCopy(int thr);
@@ -20,7 +20,7 @@ extern int Ov008_HasMoreCardText();
 #define SUM (S.top + S.pos)
 void Ov008_TouchOpeningPage(void) {
  int x,y;
- func_020060f4(&x,&y);
+ Touch_GetPoint(&x,&y);
  if (S.count > 3) {
   if (Ov008_IsTouched(0xdc,0x19,0xf4,0x2e)) {
    C.flags |= 0x40;
@@ -87,18 +87,18 @@ void Ov008_TouchOpeningPage(void) {
  }
  if (S.complete) {
   if (Ov008_IsTouched(0xe3,0xa4,0xfd,0xbe)) {
-   if (func_02006148()) C.cancel = 1;
+   if (Touch_IsPressed()) C.cancel = 1;
    C.flags |= 1;
   } else C.cancel = 0;
  } else if (S.active == 0) {
   if (Ov008_IsTouched(0x56,0xa4,0xaa,0xbf)) {
-   if (func_02006148()) S.autoOpen = 1;
+   if (Touch_IsPressed()) S.autoOpen = 1;
    C.flags |= 0x200;
   } else S.autoOpen = 0;
  }
  if (Ov008_HasMoreCardText()) {
   if (Ov008_IsTouched(0xe3,0,0x100,0x14)) {
-   if (func_02006148()) S.detail = 1;
+   if (Touch_IsPressed()) S.detail = 1;
    C.flags |= 0x400;
   }
  }

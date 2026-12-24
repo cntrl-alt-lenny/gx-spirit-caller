@@ -11,11 +11,11 @@ int Ov007_UpdateAttack(EffectView *view) {
             PLAY_SOUND(Ov007_GetAttackSound(view, view->attack, view->size));
         }
         if (view->frame == 3 && view->isReflected != 0) {
-            reflection = func_020211c8(data_020d0ef0);
-            func_0202147c(reflection);
+            reflection = Script_Open(data_020d0ef0);
+            Script_Start(reflection);
             Ov007_SetUpEffect(view, reflection, 0);
         } else if (view->frame == 10 && view->isReflected == 0) {
-            func_02022234(SHARED_FLAGS, func_0202224c(SHARED_FLAGS) | FLAG_NOT_REFLECTED);
+            Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | FLAG_NOT_REFLECTED);
         }
         view->frame++;
     } else {

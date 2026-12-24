@@ -1,8 +1,8 @@
 typedef struct { int x, y, z; } Vec;
 typedef struct { Vec v; short id; signed char mode; unsigned char flag : 1; unsigned char flags : 7; } State;
 typedef struct { unsigned int a, b, c; } Entry;
-extern void *func_020221d0(void);
-extern int func_0202246c(void *base, int mode, int val);
+extern void *Script_GetFrame(void);
+extern int ScriptObject_ReadOperand(void *base, int mode, int val);
 extern int func_020224ec(int val);
 extern int func_0202252c(int arg0);
 extern int func_02022560(int idx, int *src, int n);
@@ -15,10 +15,10 @@ int func_020225f0(Entry **script, State *state, Vec *out) {
     Vec target;
     Vec result;
     int start;
-    now = (int)func_020221d0();
-    target.x = (short)func_0202246c(script, ((*script)->a >> 20) & 15, (unsigned short)(*script)->b) << 4;
-    target.y = (short)func_0202246c(script, ((*script)->a >> 20) & 15, (unsigned short)((*script)->b >> 16)) << 4;
-    target.z = (short)func_0202246c(script, ((*script)->a >> 20) & 15, (unsigned short)(*script)->c) << 4;
+    now = (int)Script_GetFrame();
+    target.x = (short)ScriptObject_ReadOperand(script, ((*script)->a >> 20) & 15, (unsigned short)(*script)->b) << 4;
+    target.y = (short)ScriptObject_ReadOperand(script, ((*script)->a >> 20) & 15, (unsigned short)((*script)->b >> 16)) << 4;
+    target.z = (short)ScriptObject_ReadOperand(script, ((*script)->a >> 20) & 15, (unsigned short)(*script)->c) << 4;
     duration = (short)(*script)->a;
     if (duration == 0) {
         if (state->flag) {
@@ -64,7 +64,7 @@ int func_020225f0(Entry **script, State *state, Vec *out) {
     case 1:
         if (state->flag) { active = 1; }
         else {
-            state->id = func_020224ec((int)func_020221d0());
+            state->id = func_020224ec((int)Script_GetFrame());
             func_02022560(state->id, (int *)script, 1);
             state->flag = 1;
             (*script)++;

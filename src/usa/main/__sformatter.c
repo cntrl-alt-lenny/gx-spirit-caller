@@ -10,7 +10,7 @@ typedef struct {
 extern const unsigned short data_020c3660[];
 extern float data_02102758;
 extern const char *func_020a986c(const char *, ScanFormat *);
-extern void mbtowc(int, int, int);
+extern int mbtowc(int, int, int);
 extern u32 __strtoul(int, int, CharSource, void *, int *, int *, int *);
 extern u64 __strtoull(int, int, CharSource, void *, int *, int *, int *);
 extern double __strtold(int, CharSource, void *, int *, int *);

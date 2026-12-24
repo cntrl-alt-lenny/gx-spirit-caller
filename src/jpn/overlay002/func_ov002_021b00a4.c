@@ -10,7 +10,7 @@ void func_ov002_021b00a4(void) {
         if (func_ov002_021b1c10() == 0) {
             D016C->f_cf4 = D016C->f_cf0;
             unsigned short packed = ((data_ov002_022cd65c.f4 != 0) ? 0x8000 : 0) | 0xb;
-            func_ov002_021d46ac(packed, 0, 0, 0);
+            Ov002_QueueCommand(packed, 0, 0, 0);
         }
     }
 }

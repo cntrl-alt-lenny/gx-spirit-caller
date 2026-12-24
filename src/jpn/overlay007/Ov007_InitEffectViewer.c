@@ -11,14 +11,14 @@ typedef struct {
 
 int Ov007_InitEffectViewer(void) {
     volatile DisplayControl *subDisplay = (volatile DisplayControl *)&REG_DB_DISPCNT;
-    int *first = &data_02103cc0;
-    int *second = &data_020c3d68;
+    int *first = &gManualSort;
+    int *second = &gDepthBufferW;
 
     MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
     MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
-    func_02005910();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cba8();
@@ -38,17 +38,17 @@ int Ov007_InitEffectViewer(void) {
     subDisplay->isOn = 1;
     *first = 1;
     *second = 0;
-    func_0200195c(4, gOv007_FontBuffer, 0x80000);
-    func_02001d48(LANGUAGE_JAPANESE);
-    func_0202ada4(gOv007_GameText);
-    func_0202adc8(LANGUAGE_JAPANESE);
-    func_0202c01c(LANGUAGE_JAPANESE);
-    func_02021010();
-    func_0202113c(2, 1);
-    func_02021160(OBJECT_3D, 8);
-    func_0200acf0(8);
-    func_0200f838(VRAM_A | VRAM_B, VRAM_E, 0x18000, 0, 0x3000);
-    func_020057ac(20, 1);
+    Text_LoadFontsTo(4, gOv007_FontBuffer, 0x80000);
+    Text_SetLanguage(LANGUAGE_JAPANESE);
+    CardData_SetWork(gOv007_GameText);
+    CardData_Load(LANGUAGE_JAPANESE);
+    GameText_Load(LANGUAGE_JAPANESE);
+    ScriptPlayer_Init();
+    ScriptPlayer_SetOption(2, 1);
+    ScriptPlayer_SetObjectLimit(OBJECT_3D, 8);
+    Object3d_Init(8);
+    TextureVram_Init(VRAM_A | VRAM_B, VRAM_E, 0x18000, 0, 0x3000);
+    Keys_SetFastRepeat(20, 1);
     Ov007_InitMenu(&gOv007_Menu);
     Ov007_InitView(&gOv007_View);
     return 1;

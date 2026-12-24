@@ -1,9 +1,9 @@
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 
-extern int Ov008_Rand(void), func_020210c8(void), func_02021104(void);
-extern void func_0200dda8(void), func_0200e9a8(void);
-extern int func_020221f8(int), func_020221e0(unsigned int, unsigned int);
+extern int Ov008_Rand(void), ScriptPlayer_Update(void), ScriptPlayer_Draw(void);
+extern void Object3d_Update(void), Object3d_Draw(void);
+extern int Script_GetSharedValue(int), Script_SetSharedValue(unsigned int, unsigned int);
 extern int G2_GetBG2ScrPtr(void), G2_GetBG1ScrPtr(void);
 extern void Ov008_RemoveBoughtCopies(void), Ov008_LoadGraphics(void), Ov008_DrawFrame(void);
 extern int Ov008_InitPackList(void);
@@ -48,7 +48,7 @@ int Ov008_UpdatePackShop(void) {
     case 2:
         switch (Ov008_UpdatePackList()) {
         case 1: gOv008_Shop.state = 3; break;
-        case 2: gOv008_Shop.timer = 0; gOv008_Shop.state = 10; func_020221e0(0, func_020221f8(0) | 1); break;
+        case 2: gOv008_Shop.timer = 0; gOv008_Shop.state = 10; Script_SetSharedValue(0, Script_GetSharedValue(0) | 1); break;
         case 3: gOv008_Shop.state = 6; break;
         }
         update = Ov008_DrawPackList;
@@ -75,7 +75,7 @@ int Ov008_UpdatePackShop(void) {
         if (gOv008_Shop.timer > 16) { gOv008_Shop.state = 2; done = 1; }
         gOv008_Shop.timer++; break;
     }
-    func_020210c8(); func_0200dda8(); if (update) update(); Ov008_DrawCardText(); func_02021104(); func_0200e9a8();
+    ScriptPlayer_Update(); Object3d_Update(); if (update) update(); Ov008_DrawCardText(); ScriptPlayer_Draw(); Object3d_Draw();
     *(volatile int *)0x04000540 = 1; gOv008_Shop.f634 = 0;
     if (done) { GXx_SetMasterBrightness_((unsigned short *)0x0400006c, -16); GXx_SetMasterBrightness_((unsigned short *)0x0400106c, -16); }
     return done;

@@ -9,11 +9,10 @@ typedef struct {
     int key, fade;
 } Node;
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
-extern short data_020bee8c[];
+extern short gSinCosTable[];
 extern int data_ov002_022d0f2c[];
 extern char data_ov002_022d0eb8[];
 extern Tbl data_ov002_022d0f34;
-/* The existing assembly wrapper declares no operands, but consumes r0-r2. */
 extern void MTX_Rot22_(int *, int, int);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 extern int func_ov002_0229cfa0(Tbl *tbl, int key);
@@ -50,8 +49,8 @@ void func_ov002_0229d4b0(Node *p) {
         }
     } else {
         int c;
-        MTX_Rot22_(matrix, data_020bee8c[((p->angle << 11) >> 4) * 2], data_020bee8c[((p->angle << 11) >> 4) * 2 + 1]);
-        c = data_020bee8c[(((int)(((unsigned)p->view << 29) >> 17)) >> 4) * 2 + 1];
+        MTX_Rot22_(matrix, gSinCosTable[((p->angle << 11) >> 4) * 2], gSinCosTable[((p->angle << 11) >> 4) * 2 + 1]);
+        c = gSinCosTable[(((int)(((unsigned)p->view << 29) >> 17)) >> 4) * 2 + 1];
         if (c < 0) c = -c;
         MTX_ScaleApply22(matrix, scaled, 0x1000000 / c, 0x1000);
         flags |= 0x100;

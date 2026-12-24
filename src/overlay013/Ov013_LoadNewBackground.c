@@ -7,7 +7,7 @@ void Ov013_LoadNewBackground(void) {
     AcademyWork *work = &gOv013_Work;
 
     if (gOv013_Scene.work.newBackground != 0) {
-        func_0201d47c(&load);
+        GraphicsLoad_Init(&load);
         load.file = work->newBackground;
         load.map = 0;
         load.tileOffset = 0;
@@ -29,10 +29,10 @@ void Ov013_LoadNewBackground(void) {
             load.useExtendedPalette = 0;
             load.paletteOffset = 0;
         }
-        func_0201e5b8(&load);
+        GraphicsLoad_Run(&load);
         Task_Invoke(load.file);
         work->newBackground = 0;
-        func_ov000_021ab4bc(0, PLANE_BG0);
+        Ov000_ShowPlanes(0, PLANE_BG0);
         GX_SetGraphicsMode(1, 0, 0);
     }
 }

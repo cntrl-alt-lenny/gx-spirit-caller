@@ -53,7 +53,7 @@ void Ov008_DrawPacks(void) {
         } while (i < columns);
     }
     {
-        int language = data_02104f4c.language;
+        int language = gSave.language;
 
         if (language != 0) {
             language--;

@@ -14,22 +14,22 @@ typedef struct {
     int            f20;
 } rec_020684c8_t;
 
-extern rec_020684c8_t *func_02045398(int size);
-extern void func_02045364(void *p);
+extern rec_020684c8_t *GsMem_Alloc(int size);
+extern void GsMem_Free(void *p);
 extern void *func_0205468c(int a, int b, int c, void *cb1, void *cb2, void *cb3);
-extern int func_02068520(int *p);
+extern int func_02068520(int *p, unsigned int divisor);
 extern int func_0206850c(int *a, int *b);
 extern void func_02068530(void *self);
 
 rec_020684c8_t *func_02068454(int unused, int a, unsigned short b) {
-    rec_020684c8_t *r = func_02045398(sizeof(rec_020684c8_t));
+    rec_020684c8_t *r = GsMem_Alloc(sizeof(rec_020684c8_t));
 
     if (r == 0) {
         return 0;
     }
     r->table = func_0205468c(8, 8, 4, func_02068520, func_0206850c, func_02068530);
     if (r->table == 0) {
-        func_02045364(r);
+        GsMem_Free(r);
         return 0;
     }
     r->f14 = 0;

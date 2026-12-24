@@ -15,9 +15,9 @@
 #define DRAW_LABEL(screen, tiles, row, id, tile) { \
         u16 *map = (u16 *)(screen) + MAP_AT(LABEL_X, row); \
         char *text; \
-        func_02001d0c(&data_02102c90, 6, 2); \
-        text = func_0202c0c0(id); \
-        func_02005088(&data_02102c90, text, TILES_AT(tiles, tile), x, 3, 10); \
+        Text_InitArea(&gTextState, 6, 2); \
+        text = GameText_Get(id); \
+        Text_DrawWithOutline(&gTextState, text, TILES_AT(tiles, tile), x, 3, 10); \
         Ov003_WriteMap(janken, map, tile, 6, 2, 1); \
     }
 
@@ -25,13 +25,13 @@
 #define DRAW_STRENGTH_LABEL(screen, tiles) { \
         u16 *map = (u16 *)(screen) + MAP_AT(LABEL_X - 1, TITLE_Y); \
         char *text; \
-        func_02001d0c(&data_02102c90, 6, 3); \
+        Text_InitArea(&gTextState, 6, 3); \
         MIi_CpuClearFast(0, TILES_AT(tiles, 0xf8), 18 * TILE_SIZE); \
-        if (data_02104f4c.language == LANGUAGE_JAPANESE) { \
+        if (gSave.language == LANGUAGE_JAPANESE) { \
             x += 8; \
         } \
-        text = func_0202c0c0(TEXT_STRENGTH); \
-        func_02005088(&data_02102c90, text, TILES_AT(tiles, 0xf8), x, 10, 10); \
+        text = GameText_Get(TEXT_STRENGTH); \
+        Text_DrawWithOutline(&gTextState, text, TILES_AT(tiles, 0xf8), x, 10, 10); \
         Ov003_WriteMap(janken, map, 0xf8, 6, 3, 1); \
     }
 
@@ -49,8 +49,8 @@
         u16 *map; \
         map = (u16 *)(screen) + MAP_AT(VALUE_X, NAME_Y + 2); \
         text = Ov003_GetPlayerName(janken, side); \
-        func_02001d0c(&data_02102c90, VALUE_WIDTH, 2); \
-        width = func_020054a4(text, 12); \
+        Text_InitArea(&gTextState, VALUE_WIDTH, 2); \
+        width = Text_GetWidth(text, 12); \
         if (width > 142) { \
             int length = 0; \
             u32 n; \
@@ -59,7 +59,7 @@
                 if (letter == ' ') { \
                     length += 6; \
                 } else { \
-                    length += func_020054a4((char *)&letter, 12); \
+                    length += Text_GetWidth((char *)&letter, 12); \
                 } \
                 if (length >= 134) { \
                     shortName[n] = '.'; \
@@ -69,26 +69,26 @@
                 } \
                 shortName[n] = (char)letter; \
             } \
-            width = func_020054a4(shortName, 12); \
+            width = Text_GetWidth(shortName, 12); \
             ALIGN(x, width) \
-            func_02005088(&data_02102c90, shortName, TILES_AT(tiles, 0x10a), x + 6, 1, 12); \
+            Text_DrawWithOutline(&gTextState, shortName, TILES_AT(tiles, 0x10a), x + 6, 1, 12); \
         } else { \
             ALIGN(x, width) \
-            func_02005088(&data_02102c90, text, TILES_AT(tiles, 0x10a), x + 6, 1, 12); \
+            Text_DrawWithOutline(&gTextState, text, TILES_AT(tiles, 0x10a), x + 6, 1, 12); \
         } \
         Ov003_WriteMap(janken, map, 0x10a, VALUE_WIDTH, 2, 0); \
     }
 
 /* The deck or the title; text 0, "?", when it is too long. */
 #define DRAW_VALUE(tiles, tile) \
-    func_02001d0c(&data_02102c90, VALUE_WIDTH, 2); \
-    width = func_020054a4(text, 12); \
+    Text_InitArea(&gTextState, VALUE_WIDTH, 2); \
+    width = Text_GetWidth(text, 12); \
     if (width > 144) { \
-        text = func_0202c0c0(0); \
-        width = func_020054a4(text, 12); \
+        text = GameText_Get(0); \
+        width = Text_GetWidth(text, 12); \
     } \
     ALIGN(x, width) \
-    func_02005088(&data_02102c90, text, TILES_AT(tiles, tile), x + 6, 1, 12); \
+    Text_DrawWithOutline(&gTextState, text, TILES_AT(tiles, tile), x + 6, 1, 12); \
     Ov003_WriteMap(janken, map, tile, VALUE_WIDTH, 2, 0);
 #define DRAW_DECK(screen, tiles, side) { \
         int x = 0; \
@@ -116,20 +116,20 @@
         if (stars > 5) { \
             stars = 5; \
         } \
-        func_02001d68(LANGUAGE_JAPANESE); \
+        Text_SetLanguage(LANGUAGE_JAPANESE); \
         text = strengthTexts.texts[stars]; \
         map = (u16 *)(screen) + MAP_AT(21, TITLE_Y); \
-        func_02001d0c(&data_02102c90, 10, 3); \
-        width = func_020054a4(text, 12); \
-        func_02005088(&data_02102c90, text, TILES_AT(tiles, 0x182), (80 - width) / 2, 9, 12); \
+        Text_InitArea(&gTextState, 10, 3); \
+        width = Text_GetWidth(text, 12); \
+        Text_DrawWithOutline(&gTextState, text, TILES_AT(tiles, 0x182), (80 - width) / 2, 9, 12); \
         Ov003_WriteMap(janken, map, 0x182, 10, 3, 0); \
-        func_02001d68(data_02104f4c.language); \
+        Text_SetLanguage(gSave.language); \
     }
 
 /* The bars behind the texts: two or three equal ones, and a longer one for the strength. */
 #define LOAD_BARS(bgLayer, path) \
-    func_0201d47c(&load); \
-    load.file = func_02006c0c(path, 4, 0); \
+    GraphicsLoad_Init(&load); \
+    load.file = File_Load(path, 4, 0); \
     load.layer = bgLayer; \
     load.tileOffset = 0x200; \
     load.useExtendedPalette = 1; \
@@ -137,20 +137,20 @@
     load.extendedSlot = 2; \
     load.x = VALUE_X; \
     load.y = NAME_Y; \
-    func_0201e5b8(&load); \
+    GraphicsLoad_Run(&load); \
     load.keepTiles = 1; \
     load.extendedSlot = 7; \
     load.y = DECK_Y; \
-    func_0201e5b8(&load); \
+    GraphicsLoad_Run(&load); \
     if (data_02104c68[index] == 0) { \
         load.keepTiles = 1; \
         load.extendedSlot = 7; \
         load.y = TITLE_Y; \
-        func_0201e5b8(&load); \
+        GraphicsLoad_Run(&load); \
     } else { \
         Task_Invoke(load.file); \
-        func_0201d47c(&load); \
-        load.file = func_02006c0c(gOv003_PathTuyosaBar, 4, 0); \
+        GraphicsLoad_Init(&load); \
+        load.file = File_Load(gOv003_PathTuyosaBar, 4, 0); \
         load.layer = bgLayer; \
         load.tileOffset = 0xe80; \
         load.useExtendedPalette = 1; \
@@ -158,28 +158,28 @@
         load.extendedSlot = 7; \
         load.x = VALUE_X; \
         load.y = TITLE_Y; \
-        func_0201e5b8(&load); \
+        GraphicsLoad_Run(&load); \
     } \
     Task_Invoke(load.file);
 
 #define LOAD_BACKGROUND(path, bgLayer) \
-    func_0201d47c(&load); \
-    load.file = func_02006c0c(path, 4, 0); \
+    GraphicsLoad_Init(&load); \
+    load.file = File_Load(path, 4, 0); \
     load.layer = bgLayer; \
     load.tileOffset = 0x180; \
     load.paletteOffset = 0x60; \
-    func_0201e5b8(&load); \
+    GraphicsLoad_Run(&load); \
     Task_Invoke(load.file);
 
 /* The blinds: the screen is black at first. */
 #define LOAD_BLINDS(bgLayer, screen) \
-    func_0201d47c(&load); \
-    load.file = func_02006c0c(gOv003_PathChrfade, 4, 0); \
+    GraphicsLoad_Init(&load); \
+    load.file = File_Load(gOv003_PathChrfade, 4, 0); \
     load.layer = bgLayer; \
     load.tileOffset = 0x40; \
     load.paletteOffset = 0x40; \
     load.map = -1; \
-    func_0201e5b8(&load); \
+    GraphicsLoad_Run(&load); \
     Task_Invoke(load.file); \
     { \
         u16 *map = (u16 *)(screen); \
@@ -200,9 +200,9 @@
         int i; \
         u32 j, k; \
         MIi_CpuClearFast(0, image, sizeof(image)); \
-        func_02001d0c(&data_02102c90, ORDER_TEXT_COLUMNS, 2); \
-        text = func_0202c0c0(id); \
-        func_02005088(&data_02102c90, text, (char *)image, 2, 2, 12); \
+        Text_InitArea(&gTextState, ORDER_TEXT_COLUMNS, 2); \
+        text = GameText_Get(id); \
+        Text_DrawWithOutline(&gTextState, text, (char *)image, 2, 2, 12); \
         tile = ORDER_TEXT_TILE(order); \
         for (i = 0, j = 0, k = 0; i < ORDER_TEXT_SPRITES * 2; j += 512, k++, i += 2) { \
             int source = ((int)k * 256) / 2; \
@@ -213,7 +213,7 @@
 
 #define LOAD_SPRITES(set, path, picture, colours, engine, paletteSize) \
     Ov003_WriteSpritePaths(&paths, path); \
-    func_0201ef90(&(set).animationBank, &(set).cellBank, (set).sprites, picture, colours, \
+    SpriteSet_Load(&(set).animationBank, &(set).cellBank, (set).sprites, picture, colours, \
         engine, &paths, 0, paletteSize, (set).files);
 
 /* Everything the two screens need; the upper one first. */
@@ -232,12 +232,12 @@ int Ov003_LoadGraphics(Janken *janken) {
     int tile;
 
     strengthTexts = gOv003_StrengthTexts;
-    MIi_CpuCopyFast(data_020b4728, BG_PALETTE(0), PALETTE_SIZE);
-    func_02001bc8(palette, 0x3ff, 0);
+    MIi_CpuCopyFast(gTextPalette, BG_PALETTE(0), PALETTE_SIZE);
+    Palette_MakeGradient(palette, 0x3ff, 0);
     MIi_CpuCopyFast(palette, BG_PALETTE(1), PALETTE_SIZE);
     LOAD_BACKGROUND(gOv003_PathJankenUeBg, LAYER_BG3)
     {
-        index = data_021040ac.player ^ 1;
+        index = gSharedState.player ^ 1;
         LOAD_BARS(LAYER_BG2, gOv003_PathNameBar)
         x = 2;
         DRAW_LABEL(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), NAME_Y, TEXT_NAME, 0xd4)
@@ -255,21 +255,21 @@ int Ov003_LoadGraphics(Janken *janken) {
             DRAW_TITLE(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), SIDE_OPPONENT)
         } else {
             /* The strength of the deck, not of the duelist. */
-            DRAW_STARS(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), func_02018d1c(
-                func_02011a7c(func_02011a3c(Ov003_GetDeckName(janken, SIDE_OPPONENT)))))
+            DRAW_STARS(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), Deck_LevelToStars(
+                Deck_GetLevel(Deck_FindByName(Ov003_GetDeckName(janken, SIDE_OPPONENT)))))
         }
     }
     LOAD_BLINDS(LAYER_BG0, G2_GetBG0ScrPtr())
     REG_BG1OFS = SCROLL_X(-192);
     REG_BG2OFS = SCROLL_X(-192);
 
-    MIi_CpuCopyFast(data_020b4728, DB_BG_PALETTE(0), PALETTE_SIZE);
-    func_02001bc8(palette, 0x3ff, 0);
+    MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(0), PALETTE_SIZE);
+    Palette_MakeGradient(palette, 0x3ff, 0);
     MIi_CpuCopyFast(palette, DB_BG_PALETTE(1), PALETTE_SIZE);
-    func_02001d68(data_02104f4c.language);
+    Text_SetLanguage(gSave.language);
     LOAD_BACKGROUND(gOv003_PathJankenSitaBg, LAYER_DB_BG3)
     {
-        index = data_021040ac.player;
+        index = gSharedState.player;
         LOAD_BARS(LAYER_DB_BG2, gOv003_PathNameBarBlue)
         x = 2;
         DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), NAME_Y, TEXT_NAME, 0xd4)
@@ -286,7 +286,7 @@ int Ov003_LoadGraphics(Janken *janken) {
         if (data_02104c68[index] == 0) {
             DRAW_TITLE(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), SIDE_PLAYER)
         } else {
-            DRAW_STARS(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), func_02018d58(data_02104c68[index]))
+            DRAW_STARS(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), Duelist_GetStars(data_02104c68[index]))
         }
     }
     LOAD_BLINDS(LAYER_DB_BG0, G2S_GetBG0ScrPtr())
@@ -299,9 +299,9 @@ int Ov003_LoadGraphics(Janken *janken) {
     paths.nclr = buffers[3];
     DRAW_ORDER_TEXT(ORDER_FIRST, TEXT_FIRST_TO_GO)
     DRAW_ORDER_TEXT(ORDER_SECOND, TEXT_SECOND_TO_GO)
-    MIi_CpuCopyFast(data_020b4728, OBJ_PALETTE(10), PALETTE_SIZE);
-    MIi_CpuCopyFast(data_020b4728, DB_OBJ_PALETTE(10), PALETTE_SIZE);
-    func_02001bc8(palette, 0x3ff, 0);
+    MIi_CpuCopyFast(gTextPalette, OBJ_PALETTE(10), PALETTE_SIZE);
+    MIi_CpuCopyFast(gTextPalette, DB_OBJ_PALETTE(10), PALETTE_SIZE);
+    Palette_MakeGradient(palette, 0x3ff, 0);
     MIi_CpuCopyFast(palette, OBJ_PALETTE(11), PALETTE_SIZE);
     MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(11), PALETTE_SIZE);
     {
@@ -325,17 +325,17 @@ int Ov003_LoadGraphics(Janken *janken) {
     }
     LOAD_SPRITES(janken->clock, gOv003_PathTimeObj, CLOCK_PICTURE, CLOCK_COLOURS, ENGINE_SUB, 0x40)
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(
-        func_02034784() == LINK_WIFI ? gOv003_PathWfIcons : gOv003_PathWlIcons, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(
+        Link_GetKind() == LINK_WIFI ? gOv003_PathWfIcons : gOv003_PathWlIcons, 4, 0);
     load.layer = LAYER_OBJ;
     load.map = 0;
     load.useExtendedPalette = 1;
     load.tileOffset = 0;
     load.paletteOffset = 0;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     load.layer = LAYER_DB_OBJ;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     /* The figures and the texts start off the screen. Window 0 hides the sprites that would come

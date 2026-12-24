@@ -1,14 +1,10 @@
 #include "game/ov013_core.h"
 
-/* Takes the number of bits in its argument, which the caller does not write down here: the result
- * of the call before it is still in the register. */
-extern int func_ov000_021ab1b0(void);
+extern u32 Ov000_CountBits(u32 bits);
 
 /* The number of pages for the places that are open. */
 int Ov013_GetPageCount(void) {
-    int places;
+    int places = (int)Ov000_CountBits(Academy_GetOpenPlaces());
 
-    func_0201ab2c();
-    places = func_ov000_021ab1b0();
     return (places + PLACES_ON_PAGE - 1) / PLACES_ON_PAGE;
 }

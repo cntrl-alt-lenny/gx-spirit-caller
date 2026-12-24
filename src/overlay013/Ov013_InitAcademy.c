@@ -5,13 +5,13 @@ int Ov013_InitAcademy(void) {
     AcademyWork *work = &gOv013_Work;
 
     Fill32(0, work, sizeof(AcademyWork));
-    func_0200592c();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cc90();
     MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
-    func_ov000_021ab21c();
+    Ov000_InitScreens();
 
     G3X_InitMtxStack();
     GX_SetBankForBG(VRAM_A);
@@ -19,7 +19,7 @@ int Ov013_InitAcademy(void) {
     GX_SetBankForOBJ(VRAM_B);
     GX_SetBankForOBJExtPltt(VRAM_F);
     GX_SetGraphicsMode(1, 0, 0);
-    func_ov000_021ab4bc(0, PLANE_BG1 | PLANE_OBJ);
+    Ov000_ShowPlanes(0, PLANE_BG1 | PLANE_OBJ);
     /* Toon shading (not highlight), antialiasing, no alpha test, alpha blending. */
     REG_DISP3DCNT &= 0xffffcffd;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
@@ -37,22 +37,22 @@ int Ov013_InitAcademy(void) {
     GX_SetBankForSubBGExtPltt(VRAM_H);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     GXS_SetGraphicsMode(0);
-    func_ov000_021ab4bc(1, PLANE_OBJ);
+    Ov000_ShowPlanes(1, PLANE_OBJ);
     REG_POWCNT1 &= ~LCD_SWAP;
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d5c0(LAYER_OBJ, 2);
-    func_0201d5c0(LAYER_DB_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
 
-    func_ov000_021af4bc();
-    func_0202adf8(gOv013_Scene.gameText);
-    func_0202c070(data_02104f4c.language);
-    func_ov000_021aae54();
-    func_02005bfc(ENGINE_MAIN);
-    func_02005bfc(ENGINE_SUB);
+    Ov000_ClearBackground();
+    CardData_SetWork(gOv013_Scene.gameText);
+    GameText_Load(gSave.language);
+    Ov000_ClearBlockList();
+    SpriteList_Create(ENGINE_MAIN);
+    SpriteList_Create(ENGINE_SUB);
     NNS_G3dGlbInit();
     if (SYSTEM_WORK()->noFade == 0) {
-        func_ov000_021ab6ec(0, 16);
+        Ov000_FadeIn(0, 16);
     }
     work->unk160 = 255;
     work->scrollX = 0;

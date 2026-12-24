@@ -13,9 +13,9 @@ struct node {
 };
 
 extern int func_ov002_021b59b0(struct node *);
-extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int func_ov002_02257ab8(int a, int b);
+extern int Ov002_CountFittingSlotsOf(int a, int b);
 int func_ov002_0228a9a4(struct node *a, struct node *b)
 {
     if (!b) return 0;
@@ -24,7 +24,7 @@ int func_ov002_0228a9a4(struct node *a, struct node *b)
     case 1:
     case 2:
         if (b->count == 1) {
-            int r = func_ov002_0223de94(b, 0);
+            int r = Ov002_GetTargetSlot(b, 0);
             u8 side = r;
             u16 v = r;
             int type = (v >> 8) & 0xff;
@@ -38,7 +38,7 @@ int func_ov002_0228a9a4(struct node *a, struct node *b)
     case 4:
     case 6:
         {
-            int count = func_ov002_02257ab8((int)b, a->side);
+            int count = Ov002_CountFittingSlotsOf((int)b, a->side);
             return count - func_ov002_0225764c((int)b, a->side, a->slot) > 0;
         }
     default:

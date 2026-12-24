@@ -8,9 +8,9 @@ struct Ctx {
 extern struct Ctx data_ov002_022cd65c;
 
 extern void func_ov002_021b0114(int arg0);
-extern int func_ov002_021b9dec(int player, int idx);
-extern void func_ov002_021d46ac(u16 a0, u16 a1, u16 a2, u16 a3);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_GetSlotCardId(int player, int idx);
+extern void Ov002_QueueCommand(u16 a0, u16 a1, u16 a2, u16 a3);
+extern int Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 static inline void Sweep(int player)
 {
@@ -18,8 +18,8 @@ static inline void Sweep(int player)
     if (data_ov002_022cf08c.players[player & 1].handCount == 0) {
         for (i = 0; i <= 4; i++) {
             if (data_ov002_022cf08c.players[player & 1].slots[i].active != 0 &&
-                func_ov002_021b9dec(player, i) == 0x1740) {
-                func_ov002_021d58dc(player, i, 0x1740, 1, 0);
+                Ov002_GetSlotCardId(player, i) == 0x1740) {
+                Ov002_QueueAddSlotEffect(player, i, 0x1740, 1, 0);
             }
         }
     }
@@ -32,7 +32,7 @@ int func_ov002_0226944c(void)
 
     switch (data_ov002_022cf08c.stepState) {
     case 0:
-        func_ov002_021d46ac((side ? 0x8000 : 0) | 3, 0, 0, 0);
+        Ov002_QueueCommand((side ? 0x8000 : 0) | 3, 0, 0, 0);
         data_ov002_022cf08c.stepState++;
         return 0;
     case 1:
@@ -48,7 +48,7 @@ int func_ov002_0226944c(void)
             data_ov002_022cf08c.players[winner & 1].result = 9;
             data_ov002_022cf08c.over = 1;
         } else {
-            func_ov002_021d46ac((side ? 0x8000 : 0) | 4, 0, 0, 0);
+            Ov002_QueueCommand((side ? 0x8000 : 0) | 4, 0, 0, 0);
         }
         data_ov002_022cf08c.stepState++;
         return 0;

@@ -1,17 +1,17 @@
 #include "ov002_core.h"
 
-extern int func_ov002_021ba310(int player, int arg1);
-extern int func_ov002_021ca2b8(int a);
-extern int func_ov002_021bc618(int arg0);
+extern int Ov002_FindInExtraDeckById(int player, int arg1);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 
 int func_ov002_02230ff4(struct Ov002Self *self) {
     int r4;
 
-    r4 = func_ov002_021ba310(self->b0, *(unsigned short *)((char *)self + 8));
-    if (((int (*)(int, int))func_ov002_021ca2b8)(self->b0, *(unsigned short *)((char *)self + 2)) == 0)
+    r4 = Ov002_FindInExtraDeckById(self->b0, *(unsigned short *)((char *)self + 8));
+    if (((int (*)(int, int))Ov002_CanSpecialSummon)(self->b0, *(unsigned short *)((char *)self + 2)) == 0)
         return 0;
-    if (func_ov002_021bc618(self->b0) == 0)
+    if (Ov002_CountFreeMonsterZones(self->b0) == 0)
         return 0;
     if (r4 >= 0) {
         func_ov002_0227adb8(self->b0,

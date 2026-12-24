@@ -7,7 +7,7 @@ extern void func_0203f728(int a);
 extern int func_0203fc20(void);
 extern int func_020400fc(int arg);
 extern void func_0204185c(void *self);
-extern void func_02091680(unsigned int delay);
+extern void OS_Sleep(unsigned int delay);
 extern u64 _ll_udiv(u64 a, u64 b);
 
 void func_0203fe28(void) {
@@ -56,7 +56,7 @@ void func_0203fe28(void) {
                 func_0203f728(20); return;
             }
             OS_UnlockMutex(data_0219d8f4 + 0x13d8);
-            func_02091680(5000);
+            OS_Sleep(5000);
         }
         func_0204185c(*(void **)(data_0219d8f4 + 0x1314));
         OS_LockMutex(data_0219d8f4 + 0x13d8);

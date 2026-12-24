@@ -2,29 +2,29 @@
 
         .bss
 
-        .global data_ov006_0224f260
-data_ov006_0224f260:
+        .global gOv006_CardListPackTexts
+gOv006_CardListPackTexts:
         .space 0xc
-        .global data_ov006_0224f26c
-data_ov006_0224f26c:
+        .global gOv006_ClearSave
+gOv006_ClearSave:
         .space 0xc
         .global data_ov006_0224f278
 data_ov006_0224f278:
         .space 0xc
-        .global data_ov006_0224f284
-data_ov006_0224f284:
+        .global gOv006_ClearSaveTexts
+gOv006_ClearSaveTexts:
         .space 0x3c
-        .global data_ov006_0224f2c0
-data_ov006_0224f2c0:
+        .global gOv006_Order
+gOv006_Order:
         .space 0x8
-        .global data_ov006_0224f2c8
-data_ov006_0224f2c8:
+        .global gOv006_SortOrders
+gOv006_SortOrders:
         .space 0xc
-        .global data_ov006_0224f2d4
-data_ov006_0224f2d4:
+        .global gOv006_CardStoreDestructor
+gOv006_CardStoreDestructor:
         .space 0xc
-        .global data_ov006_0224f2e0
-data_ov006_0224f2e0:
+        .global gOv006_Filters
+gOv006_Filters:
         .space 0x2
         .global data_ov006_0224f2e2
 data_ov006_0224f2e2:
@@ -44,8 +44,8 @@ data_ov006_0224f2ea:
         .global data_ov006_0224f2ec
 data_ov006_0224f2ec:
         .space 0x3c
-        .global data_ov006_0224f328
-data_ov006_0224f328:
+        .global gOv006_CardStore
+gOv006_CardStore:
         .space 0x2628
         .global data_ov006_02251950
 data_ov006_02251950:

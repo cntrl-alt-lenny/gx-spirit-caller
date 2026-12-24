@@ -4,13 +4,13 @@ struct Self { u16 id; u16 side:1; u16 slot:5; u16 pad:6; u16 mode:2; u16 top:2; 
 struct Cmd { u16 id; u16 side:1; u16 slot:5; u16 pad:6; u16 mode:2; u16 top:2; u16 low:6; u16 value:9; u16 high:1; int rest[4]; };
 
 extern int func_ov002_021c23ac(int player,int index);
-extern int func_ov002_021c93cc(int a,int b,int bit);
-extern int func_ov002_021ba104(int a,int b,int c);
-extern int func_ov002_021c8940(int player, int slot);
+extern int Ov002_SlotHasAttribute(int a,int b,int bit);
+extern int Ov002_SlotMatchesCardId(int a,int b,int c);
+extern int Ov002_GetSlotType(int player, int slot);
 extern int func_ov002_021e797c(void *self,int player,int idx);
-extern int func_ov002_021b9ecc(int a,int b);
-extern unsigned int func_0202b878(int id);
-extern int func_0202f2e4(int x);
+extern int Ov002_GetSlotCardId(int a,int b);
+extern unsigned int Card_GetType(int id);
+extern int Card_IsRoid(int x);
 extern int func_0202f410(int x);
 int func_ov002_021f0a54(struct Self *self,int player,int idx) {
  if(idx>=5) return 0;
@@ -21,12 +21,12 @@ int func_ov002_021f0a54(struct Self *self,int player,int idx) {
   if(func_ov002_021c23ac(player,idx)==0) return 0;
   { Ov002Slot *s = &data_ov002_022cf16c.players[player&1].slots[idx];
     if(s->card.index*2+s->card.player==self->value) return 0; }
-  return func_ov002_021c93cc(player,idx,4);
+  return Ov002_SlotHasAttribute(player,idx,4);
  case 0x180e:
   if(func_ov002_021c23ac(player,idx)==0) return 0;
-  return func_ov002_021ba104(player,idx,0x1806);
+  return Ov002_SlotMatchesCardId(player,idx,0x1806);
  case 0x1938:
-  if(func_ov002_021c8940(player,idx)!=15) return 0;
+  if(Ov002_GetSlotType(player,idx)!=15) return 0;
   if(self->f8!=0) {
    struct Cmd cmd; int *z=(int *)&cmd;
    z[0]=0; z[1]=0; z[2]=0; z[3]=0; z[4]=0; z[5]=0;
@@ -46,12 +46,12 @@ int func_ov002_021f0a54(struct Self *self,int player,int idx) {
   }
   return 1;
  case 0x1a5b:
-  if(func_0202b878(data_ov002_022cf16c.players[player&1].slots[idx].card.id)==7) {
-   if(func_0202f2e4(func_ov002_021b9ecc(player,idx))!=0) return 1;
+  if(Card_GetType(data_ov002_022cf16c.players[player&1].slots[idx].card.id)==7) {
+   if(Card_IsRoid(Ov002_GetSlotCardId(player,idx))!=0) return 1;
   }
   return 0;
  case 0x1a76:
-  return func_0202f410(func_ov002_021b9ecc(player,idx));
+  return func_0202f410(Ov002_GetSlotCardId(player,idx));
  }
  return 1;
 }

@@ -9,9 +9,9 @@ typedef struct {
     u16 pad[4];
     u16 value;
 } Card;
-extern int func_0202b3d4(void *arg0, int arg1);
+extern int Card_HasGenre(void *arg0, int arg1);
 int func_ov002_021b87f8(Card *p) {
-    if (func_0202b3d4(p->id, 3)) {
+    if (Card_HasGenre(p->id, 3)) {
         switch (p->id) {
         case 0x1299:
         case 0x164c:

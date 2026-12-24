@@ -2,19 +2,19 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { char pad[0x14]; u32 count; u32 other; u32 count2; u16 cards[95]; u16 cards2[21]; } Player;
 extern int func_02011730(void);
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b83c(int id);
-extern unsigned int func_0202b854(int id);
-extern int func_0202b95c(int id);
-extern int func_0202df24(int a, int b);
-extern int func_0202e1e0(int x);
-extern int func_0202e21c(int unused0);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetAttribute(int id);
+extern unsigned int Card_GetLevel(int id);
+extern int Card_GetDeckLimit(int id);
+extern int Card_HasSameName(int a, int b);
+extern int Card_IsMonster(int x);
+extern int Card_IsEffectMonster(int unused0);
 extern int func_ov002_021b0a2c(int arg0);
 /* The existing void-pointer thunk declaration conflicts with its integer-ID
  * destination and the result consumed here. This is the assembly interface. */
 extern int func_ov002_021b0b48(int id);
 extern char data_ov002_022d008c[];
-extern char data_02103fcc[];
+extern char gSharedState[];
 extern char data_ov002_022cd65c[];
 extern char data_ov002_022cf0ac[];
 extern char data_ov002_022cf08c[];
@@ -39,13 +39,13 @@ int func_ov002_022b0348(int arg)
     case 5: return S(0xd0c);
     case 3: {
         int result=0;
-        int v=*(int *)(data_02103fcc+0xb88);
+        int v=*(int *)(gSharedState+0xb88);
         int ok=1;
         if(v!=1 && v!=2) ok=0;
-        if(ok) { if(*(int *)(data_02103fcc+0xb9c)==1) result=1; }
+        if(ok) { if(*(int *)(gSharedState+0xb9c)==1) result=1; }
         return result;
         /*
-        if(*(int *)(data_02103fcc+0xb9c)==1) result=1;
+        if(*(int *)(gSharedState+0xb9c)==1) result=1;
         return result; */
     }
     case 8: if(S(0xd08)!=0x1386 && S(0xd08)!=0x1387 && S(0xd08)!=0x1388) break; return 1;
@@ -100,7 +100,7 @@ int func_ov002_022b0348(int arg)
     case 102: {
         u32 i;
         offset=G(4)*0x108; if(COUNT(data_ov002_022cd678)!=0) return 0;
-        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { if(func_0202e1e0(CARD(0x20,i))) return 0;
+        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { if(Card_IsMonster(CARD(0x20,i))) return 0;
         
             offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count;
         }
@@ -108,20 +108,20 @@ int func_ov002_022b0348(int arg)
     }
     case 103: {
         u32 i; u32 offset; u32 n; int player=G(4); offset=player*0x108;
-        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { if(func_0202b95c(CARD(0x20,i))==0) return 0;
+        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { if(Card_GetDeckLimit(CARD(0x20,i))==0) return 0;
         
             player=G(4); offset=player*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count;
         }
         offset=(player^1)*0x108; n=COUNT(data_ov002_022cd670);
         for(i=0;i<n;i++) {
-            if(func_0202b95c(CARD(0x20,i))==0) return 1;
+            if(Card_GetDeckLimit(CARD(0x20,i))==0) return 1;
             offset=(G(4)^1)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count;
         }
         return 0;
     }
     case 104: {
         u32 i; offset=G(4)*0x108;
-        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { if(func_0202b95c(CARD(0x20,i))!=3) return 0;
+        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { if(Card_GetDeckLimit(CARD(0x20,i))!=3) return 0;
         
             offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count;
         }
@@ -131,12 +131,12 @@ int func_ov002_022b0348(int arg)
         int i; int id; int j; Player *p; u32 offset; u32 n;
         offset=G(4)*0x108; n=COUNT(data_ov002_022cd678); for(i=0;(u32)i<n;i++) { 
             p=(Player *)(data_ov002_022cd65c+offset); id=p->cards2[i];
-            for(j=i+1;(u32)j<n;j++) { if(func_0202df24(id,p->cards2[j])) return 0; offset=G(4)*0x108; p=(Player *)(data_ov002_022cd65c+offset); n=p->count2; }
+            for(j=i+1;(u32)j<n;j++) { if(Card_HasSameName(id,p->cards2[j])) return 0; offset=G(4)*0x108; p=(Player *)(data_ov002_022cd65c+offset); n=p->count2; }
         
         }
         n=COUNT(data_ov002_022cd670); for(i=0;(u32)i<n;i++) { 
             id=CARD(0x20,i);
-            for(j=i+1;(u32)j<n;j++) { if(func_0202df24(id,CARD(0x20,j))) return 0; offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count; }
+            for(j=i+1;(u32)j<n;j++) { if(Card_HasSameName(id,CARD(0x20,j))) return 0; offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count; }
         
         }
         return 1;
@@ -145,9 +145,9 @@ int func_ov002_022b0348(int arg)
         u32 attr=0; int count=0; u32 i; u16 id;
         offset=G(4)*0x108; n=COUNT(data_ov002_022cd678); for(i=0;i<n;i++) { 
             id=CARD(0xde,i);
-            if(func_0202e1e0(id)) {
-                if(attr==0) attr=func_0202b824(id);
-                else if(attr!=func_0202b824(id)) return 0;
+            if(Card_IsMonster(id)) {
+                if(attr==0) attr=Card_GetType(id);
+                else if(attr!=Card_GetType(id)) return 0;
                 count++;
             }
         
@@ -155,9 +155,9 @@ int func_ov002_022b0348(int arg)
         }
         n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { 
             id=CARD(0x20,i);
-            if(func_0202e1e0(id)) {
-                if(attr==0) attr=func_0202b824(id);
-                else if(attr!=func_0202b824(id)) return 0;
+            if(Card_IsMonster(id)) {
+                if(attr==0) attr=Card_GetType(id);
+                else if(attr!=Card_GetType(id)) return 0;
                 count++;
             }
         
@@ -169,9 +169,9 @@ int func_ov002_022b0348(int arg)
         u32 attr=0; int count=0; u32 i; u16 id;
         offset=G(4)*0x108; n=COUNT(data_ov002_022cd678); for(i=0;i<n;i++) { 
             id=CARD(0xde,i);
-            if(func_0202e1e0(id)) {
-                if(attr==0) attr=func_0202b83c(id);
-                else if(attr!=func_0202b83c(id)) return 0;
+            if(Card_IsMonster(id)) {
+                if(attr==0) attr=Card_GetAttribute(id);
+                else if(attr!=Card_GetAttribute(id)) return 0;
                 count++;
             }
         
@@ -179,9 +179,9 @@ int func_ov002_022b0348(int arg)
         }
         n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { 
             id=CARD(0x20,i);
-            if(func_0202e1e0(id)) {
-                if(attr==0) attr=func_0202b83c(id);
-                else if(attr!=func_0202b83c(id)) return 0;
+            if(Card_IsMonster(id)) {
+                if(attr==0) attr=Card_GetAttribute(id);
+                else if(attr!=Card_GetAttribute(id)) return 0;
                 count++;
             }
         
@@ -191,11 +191,11 @@ int func_ov002_022b0348(int arg)
     }
     case 108: {
         int bits=0; u32 i;
-        offset=G(4)*0x108; n=COUNT(data_ov002_022cd678); for(i=0;i<n;i++) { bits |= 1 << func_0202b854(CARD(0xde,i));
+        offset=G(4)*0x108; n=COUNT(data_ov002_022cd678); for(i=0;i<n;i++) { bits |= 1 << Card_GetLevel(CARD(0xde,i));
         
             offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count2;
         }
-        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { bits |= 1 << func_0202b854(CARD(0x20,i));
+        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { bits |= 1 << Card_GetLevel(CARD(0x20,i));
         
             offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count;
         }
@@ -204,12 +204,12 @@ int func_ov002_022b0348(int arg)
     case 109: {
         int count=0; u32 i; int v;
         offset=G(4)*0x108; n=COUNT(data_ov002_022cd678); for(i=0;i<n;i++) { 
-            v=func_0202b854(CARD(0xde,i)); if(v>1) return 0; if(v==1) count++;
+            v=Card_GetLevel(CARD(0xde,i)); if(v>1) return 0; if(v==1) count++;
         
             offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count2;
         }
         n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { 
-            v=func_0202b854(CARD(0x20,i)); if(v>1) return 0; if(v==1) count++;
+            v=Card_GetLevel(CARD(0x20,i)); if(v>1) return 0; if(v==1) count++;
         
             offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count;
         }
@@ -217,11 +217,11 @@ int func_ov002_022b0348(int arg)
     }
     case 110: {
         u32 i;
-        offset=G(4)*0x108; n=COUNT(data_ov002_022cd678); for(i=0;i<n;i++) { if(func_0202e21c(CARD(0xde,i))) return 0;
+        offset=G(4)*0x108; n=COUNT(data_ov002_022cd678); for(i=0;i<n;i++) { if(Card_IsEffectMonster(CARD(0xde,i))) return 0;
         
             offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count2;
         }
-        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { if(func_0202e21c(CARD(0x20,i))) return 0;
+        n=COUNT(data_ov002_022cd670); for(i=0;i<n;i++) { if(Card_IsEffectMonster(CARD(0x20,i))) return 0;
         
             offset=G(4)*0x108; n=((Player *)(data_ov002_022cd65c+offset))->count;
         }

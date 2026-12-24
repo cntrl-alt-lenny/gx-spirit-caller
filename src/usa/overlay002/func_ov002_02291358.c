@@ -3,19 +3,19 @@ struct Slot { unsigned int id:13; unsigned int rest:19; unsigned int f4; unsigne
 struct Row { char pad[0x30]; struct Slot slots[11]; char rest[0x75c]; };
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022d008c[];
-extern int func_ov002_021bab58(int arg0, int arg1);
-extern int func_ov002_021bbe70(int arg0);
-extern int func_ov002_021bce20(int a);
+extern int Ov002_FindFaceUpSpellOrTrap(int arg0, int arg1);
+extern int Ov002_CountMonsters(int arg0);
+extern int Ov002_CountSpellsAndTraps(int a);
 extern int func_ov002_021b3538(int player, int idx);
 extern int func_ov002_02281494(int id, int flag);
 extern int func_ov002_0228119c(int arg0, int arg1);
 int func_ov002_02291358(struct Self *self) {
     int i, v, player, score;
     struct Slot *slot;
-    if (func_ov002_021bab58(self->player, 0x1366) >= 0) return 1;
+    if (Ov002_FindFaceUpSpellOrTrap(self->player, 0x1366) >= 0) return 1;
     if (*(unsigned int *)(data_ov002_022d008c + 0xcf8) < 3 &&
-        func_ov002_021bbe70(self->player) != 0 &&
-        func_ov002_021bce20(1 - self->player) > 0) {
+        Ov002_CountMonsters(self->player) != 0 &&
+        Ov002_CountSpellsAndTraps(1 - self->player) > 0) {
         for (i = 0; i < 5; i++) {
             slot = (struct Slot *)(data_ov002_022cf08c + ((1 - self->player) & 1) * 0x868 + i * 0x14 + 0x30);
             if (slot->id != 0 && (slot->active != 0 || ((slot->flags >> 8) & 1))) {
@@ -26,7 +26,7 @@ int func_ov002_02291358(struct Self *self) {
         score = func_ov002_0228119c(player, player);
         return score - func_ov002_0228119c(player, 1 - player) >= 4000;
     }
-    v = func_ov002_021bab58(self->player, 0x137d);
+    v = Ov002_FindFaceUpSpellOrTrap(self->player, 0x137d);
     if (v >= 0) {
         v = func_ov002_021b3538(self->player, v);
         if (v == 0xffff) return 1;

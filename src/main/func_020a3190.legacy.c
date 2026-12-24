@@ -14,10 +14,9 @@ typedef struct {
 } State;
 extern State data_021a9850;
 extern unsigned char data_021a9880[];
-/* No parameter list: the definition takes (int, void *, unsigned int, int,
- * unsigned short, unsigned char), but this caller stores the fifth argument
- * without narrowing it to 16 bits, which that prototype would force. */
-extern int WM_SetGameInfo();
+/* The definition takes the fifth argument as unsigned short; `int` here, because
+ * this caller stores it without narrowing it to 16 bits. */
+extern int WM_SetGameInfo(int a, void *b, unsigned int c, int d, int e, unsigned char f);
 extern void MBi_ClearSendStatus(void);
 extern unsigned int func_020a36b4(void);
 extern int func_020a36c8(void);

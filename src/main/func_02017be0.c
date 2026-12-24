@@ -1,10 +1,10 @@
 extern char *GetSystemWork(void);
-extern int func_020195ec(void);
-extern int func_02019640(int v);
-extern int func_02019664(void);
-extern int func_0201969c(void);
-extern void func_0201abd4(int v);
-extern void func_0201b7b4(void);
+extern int SysWork_GetDuelResult(void);
+extern void SysWork_SetPlace(int v);
+extern int SysWork_GetPlace(void);
+extern int SysWork_GetDuelist(void);
+extern void SysWork_RemoveMapMark(int v);
+extern void SysWork_MarkStoryDay(void);
 
 struct Bit0 { unsigned int b : 1; };
 struct Bits8e0 { unsigned int bit0 : 1; unsigned int bit1 : 1; };
@@ -24,10 +24,10 @@ void func_02017be0(void *o) {
         *(int *)(w + 0x924) = 4;
         /* fallthrough */
     case 4:
-        if (func_02019664() != 0x65) {
+        if (SysWork_GetPlace() != 0x65) {
             return;
         }
-        if (func_0201969c() != 7) {
+        if (SysWork_GetDuelist() != 7) {
             return;
         }
         *(int *)((char *)o + 8) = 0x00260100;
@@ -37,15 +37,15 @@ void func_02017be0(void *o) {
         if (((struct Bits8e0 *)(w + 0x8e0))->bit0 != 0) {
             return;
         }
-        if (func_020195ec() != 0) {
+        if (SysWork_GetDuelResult() != 0) {
             goto L_a18;
         }
         *(int *)((char *)o + 8) = 0x00260104;
         if (((struct Bits8e0 *)(w + 0x8e0))->bit1 == 0) {
             *(int *)(w + 0x924) -= 1;
         }
-        func_0201b7b4();
-        func_0201abd4(7);
+        SysWork_MarkStoryDay();
+        SysWork_RemoveMapMark(7);
         return;
 L_a18:
         *(int *)((char *)o + 8) = 0x00260102;
@@ -59,7 +59,7 @@ L_a18:
         if (((struct Bits8e0 *)(w + 0x8e0))->bit1 != 0) {
             return;
         }
-        func_02019640(0);
+        SysWork_SetPlace(0);
         return;
     }
 }

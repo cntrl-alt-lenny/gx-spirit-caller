@@ -1,7 +1,7 @@
 #include "game/ov002_duel.h"
 #include "ov002_core.h"
 
-extern int func_0202e2f8(u32 id);
+extern int Card_IsToken(u32 id);
 
 int func_ov002_021ead68(struct Ov002Self *self, unsigned player, int idx) {
     Ov002Slot *w = &data_ov002_022cf16c.players[player & 1].slots[idx];
@@ -16,7 +16,7 @@ int func_ov002_021ead68(struct Ov002Self *self, unsigned player, int idx) {
     if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) {
         return 0;
     }
-    if (func_0202e2f8(n) != 0) {
+    if (Card_IsToken(n) != 0) {
         return 0;
     }
     if (func_ov002_021c1ef0(self, player, idx) == 0) {

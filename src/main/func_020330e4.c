@@ -17,7 +17,6 @@ extern void func_0203267c(void *p);
 extern int func_0203269c(int a, int b, int c);
 extern int func_020326bc(int a, int b);
 extern int func_020326d4(ctx_02032e38_t *obj, int count);
-/* This caller supplies a third argument, unused by the two-argument callee. */
 extern int func_02033054(alloc_t alloc, finish_t finish, ...);
 extern void func_020454f0(int a, int b);
 

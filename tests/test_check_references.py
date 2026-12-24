@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
@@ -288,6 +289,13 @@ class TestProvenObjects(_TreeCase):
         self.assertEqual(code, 0, out)
         self.assertIn("ACCEPTED inside data_02100000:", out)
         self.assertIn("1 listed, 1 references accepted", out)
+
+    def test_the_function_loads_the_address_with_the_offset(self):
+        """The evidence names func_02000000: `to:X add:N` counts as X + N, inside the object or not."""
+        for line, code in (("to:0x02100028 add:-0x20", 0), ("to:0x02100008 add:0x20", 2)):
+            with mock.patch.dict(globals(), RELOCS=RELOCS.replace("to:0x02100008", line)):
+                got, out = self._run(INNER, [(0x1c, ABS32, ("data_02100000", 8))], ENTRY)
+            self.assertEqual(got, code, out)
 
     def test_unlisted_object_fails(self):
         self._refused([(0x1c, ABS32, ("data_02100000", 8))])

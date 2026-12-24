@@ -12,19 +12,19 @@ typedef struct {
 } Arg;
 extern struct { char pad[0x5b4]; int state; } data_ov002_022ce1a8;
 
-extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
-extern int func_ov002_021b98d4(int player, int id);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
+extern int Ov002_FindInGrave(int player, int id);
 extern int func_ov002_02257c14(struct Self02257cfc *self, int arg1);
-extern void func_ov002_021d8038(int arg0, void *arg1, int arg2);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0, void *arg1, int arg2);
 int func_ov002_022337c0(Arg *self, int arg1)
 {
-    int id = func_ov002_0223de04((struct Node0223def4 *)self, 0);
+    int id = Ov002_GetTargetCopy((struct Node0223def4 *)self, 0);
     int index;
     int result;
     switch (data_ov002_022ce1a8.state) {
     case 0:
         if (self->high6 != 0) {
-            if (func_ov002_021b98d4(self->player, id) >= 0) {
+            if (Ov002_FindInGrave(self->player, id) >= 0) {
                 (data_ov002_022ce1a8.state)++;
                 return 1;
             }
@@ -38,9 +38,9 @@ int func_ov002_022337c0(Arg *self, int arg1)
         (data_ov002_022ce1a8.state)++;
         return 1;
     case 2:
-        index = func_ov002_021b98d4(self->player, id);
+        index = Ov002_FindInGrave(self->player, id);
         if (index >= 0) {
-            func_ov002_021d8038(self->player, &data_ov002_022cf08c.players[self->player & 1].grave[index], 0);
+            Ov002_QueueRemoveFromPlayByGraveCopy(self->player, &data_ov002_022cf08c.players[self->player & 1].grave[index], 0);
         }
         data_ov002_022ce1a8.state = 0;
         return 0;

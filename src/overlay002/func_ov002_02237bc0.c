@@ -17,8 +17,8 @@ struct Self {
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1a8[];
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
 int func_ov002_02237bc0(struct Self *self) {
     char *rowBase = data_ov002_022cf16c + (self->b0 & 1) * 0x868 + 0x30;
     struct RowFields *row = (struct RowFields *)(rowBase + self->p5 * 20);
@@ -29,9 +29,9 @@ int func_ov002_02237bc0(struct Self *self) {
         return 0;
     value = *(unsigned int *)(data_ov002_022cf1a8 + (self->b0 & 1) * 0x868 + self->p5 * 20) / 10;
     switch (value) { case 0x18c3:
-        func_ov002_021d59cc(self->b0, self->p5, self->f0, 3, 0);
+        Ov002_QueueAddSlotEffect(self->b0, self->p5, self->f0, 3, 0);
     break; default:
-        func_ov002_021d90c0(self->b0, self->p5, value);
+        Ov002_QueueSetSlotCounter(self->b0, self->p5, value);
     }
     return 0;
 }

@@ -3,7 +3,7 @@
 extern void CPS_SocRegister(void *arg0);
 extern void CPS_SocDup(void *p);
 extern void CPS_SetUdpCallback(int a);
-extern void SOCLi_UdpRecvCallback(void);
+extern int SOCLi_UdpRecvCallback(void *src, unsigned int size, void *arg);
 
 int SOCLi_CreateSocketCallBack(void *outer) {
     char *self = *(char **)((char *)outer + 0x4);

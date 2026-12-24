@@ -5,7 +5,7 @@ typedef struct {
 
 extern int func_02046ac4(void);
 extern int func_020469d0(unsigned char id);
-extern void func_02052870(unsigned int mask, int a, int b);
+extern unsigned int func_02052870(unsigned int mask, int a, int b);
 
 void func_020339d4(obj_020339d4_t *o, unsigned int mask, int a, int b) {
     unsigned int i;

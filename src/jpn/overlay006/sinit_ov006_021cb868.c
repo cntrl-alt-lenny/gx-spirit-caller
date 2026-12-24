@@ -1,20 +1,18 @@
-/* __sinit_ov006_021cb868: sibling of src/overlay005/sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
-
+/* Constructs gOv006_CardInfo when the overlay is loaded, and registers its destructor. */
+#include "../game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern void func_ov006_021c6850(void *obj);
-extern void func_ov006_021c6854(void *obj);
-
-extern char data_ov006_0225dd44[];
-extern char data_ov006_0225dd50[];
+extern void Ov006_ConstructCardInfo(CardInfo *info);
+extern void Ov006_DestroyCardInfo(CardInfo *info);
+extern int gOv006_CardInfoDestructor[3];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov006_021cb868(void) {
-    func_ov006_021c6850(data_ov006_0225dd50);
-    __register_global_object(data_ov006_0225dd50, func_ov006_021c6854, data_ov006_0225dd44);
+    Ov006_ConstructCardInfo(&gOv006_CardInfo);
+    __register_global_object(&gOv006_CardInfo, (void (*)(void *))Ov006_DestroyCardInfo,
+        gOv006_CardInfoDestructor);
 }
 
 #pragma section INIT end

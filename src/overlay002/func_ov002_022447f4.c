@@ -5,18 +5,18 @@ struct State { char pad[0x5b8]; int state; };
 extern struct State data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 
-extern int func_ov002_021ae484(int x);
-extern void func_ov002_0223dcc0(struct Self *self, int side, int slot);
+extern int Ov002_AskYesNo(int x);
+extern void Ov002_AddTarget(struct Self *self, int side, int slot);
 extern int func_ov002_0223fd74(void *arg0, int arg1, int arg2);
-extern int func_ov002_022577dc(void *self);
-extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
-extern int func_ov002_022593f4(void);
+extern int Ov002_CountFittingSlots(void *self);
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
 int func_ov002_022447f4(struct Self *self) {
     switch (data_ov002_022ce288.state) {
     case 0:
-        if (self->side != self->d && self->side == self->b && func_ov002_022577dc(self)) {
+        if (self->side != self->d && self->side == self->b && Ov002_CountFittingSlots(self)) {
             if (data_ov002_022cd744[self->side] == 1) data_ov002_022cf16c.dialogResult = 1;
-            else func_ov002_021ae484(0x13a);
+            else Ov002_AskYesNo(0x13a);
             data_ov002_022ce288.state++;
             return 0;
         }
@@ -24,14 +24,14 @@ int func_ov002_022447f4(struct Self *self) {
     case 1:
     case 4:
         if (!data_ov002_022cf16c.dialogResult) return 1;
-        func_ov002_0225935c(self->side, self->id, (int)func_ov002_0223fd74);
+        Ov002_StartSlotSelection(self->side, self->id, (int)func_ov002_0223fd74);
         data_ov002_022ce288.state++;
         return 0;
     case 2:
     case 5:
-        if (func_ov002_022593f4()) {
-            func_ov002_0223dcc0(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
-            if (func_ov002_022577dc(self) >= 2 && self->x6.high < 2) {
+        if (Ov002_IsTargetPicked()) {
+            Ov002_AddTarget(self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
+            if (Ov002_CountFittingSlots(self) >= 2 && self->x6.high < 2) {
                 data_ov002_022ce288.state++;
                 return 0;
             }
@@ -41,7 +41,7 @@ int func_ov002_022447f4(struct Self *self) {
         return 0;
     case 3:
         if (data_ov002_022cd744[self->side] == 1) data_ov002_022cf16c.dialogResult = 1;
-        else func_ov002_021ae484(0x13b);
+        else Ov002_AskYesNo(0x13b);
         data_ov002_022ce288.state++;
         return 0;
     default: return 0;

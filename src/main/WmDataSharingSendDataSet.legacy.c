@@ -17,7 +17,6 @@ typedef struct State {
     u16 status;
 } State;
 typedef struct Event Event;
-/* The IRQ primitive returns the previous mask in r0 despite its void definition. */
 extern int WMi_GetMPReadyAIDs(void);
 extern void MIi_CpuClear16(int unused0, int unused1, int unused2);
 extern int WM_SetMPDataToPortEx(int a0, int a1, void *a2, unsigned int a3, unsigned short a4, unsigned short a5, unsigned short a6);

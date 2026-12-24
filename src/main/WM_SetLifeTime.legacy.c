@@ -1,7 +1,6 @@
 #include <nitro/wm.h>
 
 extern void WMi_SetCallbackTable(int, int);
-/* The original passes trailing record words beyond the callee's four named parameters. */
 extern int WMi_SendCommand(int, unsigned short, int, int, ...);
 int WM_SetLifeTime(int a, int b, int c, int d, unsigned short e) {
  int r = WMi_CheckIdle();

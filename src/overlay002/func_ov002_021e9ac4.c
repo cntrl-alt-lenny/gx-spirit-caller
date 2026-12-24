@@ -11,16 +11,16 @@ struct node { char pad[8]; unsigned short arr8[5]; unsigned short f18; };
 
 extern int func_ov002_021c1e44(Card021c1e44 *, int, int);
 extern int func_ov002_021c2084(Card *, int, int, int);
-extern int func_ov002_021c8940(int player, int slot);
-extern int func_ov002_021c84e0(int player, int slot);
-extern int func_ov002_021c92ec();
+extern int Ov002_GetSlotType(int player, int slot);
+extern int Ov002_GetSlotLevel(int player, int slot);
+extern int Ov002_GetSlotAttribute(int a, int b);
 extern int func_ov002_021b3314(int, int);
-extern int func_ov002_021c84a8(int, int);
-extern int func_ov002_021b9ecc(int, int);
-extern int func_0202ee40(int);
-extern unsigned short func_ov002_0223de94(struct node *, int);
-extern int func_ov002_021c93cc(int, int, int);
-extern unsigned int func_0202b890(int);
+extern int Ov002_GetSlotDefense(int, int);
+extern int Ov002_GetSlotCardId(int, int);
+extern int Card_IsOjama(int);
+extern unsigned short Ov002_GetTargetSlot(struct node *, int);
+extern int Ov002_SlotHasAttribute(int, int, int);
+extern unsigned int Card_GetAttribute(int);
 int func_ov002_021e9ac4(Card *self, int player, int idx) {
     int kind;
     unsigned short id;
@@ -29,13 +29,13 @@ int func_ov002_021e9ac4(Card *self, int player, int idx) {
     if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) return 0;
     if (func_ov002_021c1e44(self, player, idx) != 0) return 0;
     if (func_ov002_021c2084(self, player, idx, 0) == 0) return 0;
-    kind = func_ov002_021c8940(player, idx);
+    kind = Ov002_GetSlotType(player, idx);
     id = self->f0;
     switch (id) {
     case 0x1542: return 1;
     case 0x1236:
     case 0x166d: return func_ov002_021b3314(player, idx) > 0;
-    case 0x14e4: return func_ov002_021c84a8(player, idx) <= *(unsigned short *)((char *)self + 8);
+    case 0x14e4: return Ov002_GetSlotDefense(player, idx) <= *(unsigned short *)((char *)self + 8);
     case 0x1233: return kind == 15;
     case 0x123a: return kind == 7;
     case 0x123c: return kind == 10;
@@ -45,22 +45,22 @@ int func_ov002_021e9ac4(Card *self, int player, int idx) {
     case 0x1305: return kind == 3;
     case 0x161c: return kind == *(unsigned short *)((char *)self + 8);
     case 0x1945:
-        if (func_0202ee40(func_ov002_021b9ecc(player, idx)) != 0) {
-            if ((unsigned short)((unsigned char)player | ((unsigned char)idx << 8)) != func_ov002_0223de94((struct node *)self, 0)) return 1;
+        if (Card_IsOjama(Ov002_GetSlotCardId(player, idx)) != 0) {
+            if ((unsigned short)((unsigned char)player | ((unsigned char)idx << 8)) != Ov002_GetTargetSlot((struct node *)self, 0)) return 1;
         }
         return 0;
     case 0x1977:
         if (data_ov002_022cf16c.players[player & 1].slots[idx].value != 0) return 0;
-        return func_ov002_021c84e0(player, idx) == 3;
-    case 0x197d: return func_ov002_021c93cc(player, idx, *(unsigned short *)((char *)self + 8));
+        return Ov002_GetSlotLevel(player, idx) == 3;
+    case 0x197d: return Ov002_SlotHasAttribute(player, idx, *(unsigned short *)((char *)self + 8));
     case 0x1b45:
     case 0x1b46:
     case 0x1b47:
     case 0x1b48:
     case 0x1b49:
     case 0x1b4a:
-        { int value = func_ov002_021c92ec(player, idx);
-        return value != func_0202b890(id); }
+        { int value = Ov002_GetSlotAttribute(player, idx);
+        return value != Card_GetAttribute(id); }
     }
     return 0;
 }

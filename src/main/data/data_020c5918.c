@@ -1,10 +1,10 @@
 /* data_020c5918 (20 bytes, 4-aligned): Shift-JIS "操作: CPU vs 人間"
  * (mode 2: CPU vs Human). Sibling of data_020c58c4, data_020c58f0 and
- * data_020c5904 (same 3-way switch in func_02012cc8 on
- * data_020c4ee8[0xc40]). Reader: func_02012cc8.s:590 (_LIT15). relocs.txt:
+ * data_020c5904 (same 3-way switch in Duel_RunSelectScene on
+ * data_020c4ee8[0xc40]). Reader: Duel_RunSelectScene.s:590 (_LIT15). relocs.txt:
  * 1564 from:... kind:load to:0x020c5918.
  * Shift-JIS byte array, not a string literal -- project convention
- * (data_ov004_02209fd0.c).
+ * (gOv004_FriendCodeFormat.c).
  * Not const: original section is .data (delinks.txt line 4), not .rodata.
  */
 unsigned char data_020c5918[20] = {

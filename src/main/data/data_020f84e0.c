@@ -1,18 +1,20 @@
-/* data_020f84e0 (32 bytes, main .data, cm-restock-carve-7): opaque 8-word array,
- * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
- * against config/eur/arm9/relocs.txt for every relocated word (3/8
- * words are relocations to other main addresses, annotated per-word below).
- * Reader: Ov008_ShowCardInfo.c: func_020211c8(data_020f84e0) -- opaque resource-
- * loader pointer arg.
- */
+/* data_020f84e0: the script that shows a card in the shop (Ov008_ShowCardInfo). */
+#include "game/script_player.h"
 
-unsigned int data_020f84e0[8] = {
-    0xf1000000,
-    0x020f8500,  /* -> data_020f8500 */
-    0x00000003,
-    0x020f8544,  /* -> data_020f8544 */
-    0x00000003,
-    0x020f8584,  /* -> data_020f8584 */
-    0x00000003,
-    0xf0000000,
+extern char data_020f8500[];
+extern char data_020f8544[];
+extern char data_020f8584[];
+
+struct {
+    unsigned int begin;
+    ScriptPart parts[3];
+    unsigned int end;
+} data_020f84e0 = {
+    SCRIPT_BEGIN,
+    {
+        { data_020f8500, 3 },
+        { data_020f8544, 3 },
+        { data_020f8584, 3 },
+    },
+    SCRIPT_END,
 };

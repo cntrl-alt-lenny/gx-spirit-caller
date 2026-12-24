@@ -1,9 +1,9 @@
-/* func_ov002_0229cc24: minimal pass-through thunk to func_02034768. Cross-module thunk (overlay →
+/* func_ov002_0229cc24: minimal pass-through thunk to Link_IsConnected. Cross-module thunk (overlay →
  * main).
  */
 
-extern int func_02034768(void);
+extern int Link_IsConnected(void);
 
 int func_ov002_0229cc24(void) {
-    return func_02034768();
+    return Link_IsConnected();
 }

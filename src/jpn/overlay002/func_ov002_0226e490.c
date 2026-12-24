@@ -1,34 +1,34 @@
 #include "../game/ov002_duel.h"
 
 extern int func_ov002_0226e37c(int value);
-extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
-extern int func_ov002_021ca1d8(int a);
-extern int func_ov002_021c8860(int player, int slot);
-extern int func_ov002_021ca5b8(int arg0, int arg1);
-extern int func_ov002_021bc538(int arg0);
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b83c(int id);
-extern int func_ov002_021c92ec(int a, int b, int bit);
-extern int func_ov002_02253600(int self, int arg1, int arg2);
+extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_GetSlotType(int player, int slot);
+extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetAttribute(int id);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
+extern int Ov002_CountListableCards(int self, int arg1, int arg2);
 
 int func_ov002_0226e490(int player, int card) {
     int count = func_ov002_0226e37c(card);
-    int flag = func_ov002_021b3dec(player, 11, 0x14a0);
+    int flag = Ov002_SlotHasEffect(player, 11, 0x14a0);
     int i;
     Ov002Slot *slot;
     int result;
-    if (func_ov002_021ca1d8(player) == 0) return 0;
-    if (func_ov002_021ca5b8(player, player) == 0) return 0;
-    if (func_ov002_021bc538(player) == 0 && flag == 0) return 0;
+    if (Ov002_CanSpecialSummon(player) == 0) return 0;
+    if (Ov002_CanRemoveFromGrave(player, player) == 0) return 0;
+    if (Ov002_CountFreeMonsterZones(player) == 0 && flag == 0) return 0;
     if (flag != 0) {
         slot = data_ov002_022cf08c.players[player & 1].slots;
         for (i = 0; i < 5; i++, slot++) {
             if (slot->card.id != 0) {
                 if (card == 0x1466 || card == 0x18b4 || card == 0x19ca) {
-                    int value = func_ov002_021c8860(player, i);
-                    result = value == func_0202b824(card);
+                    int value = Ov002_GetSlotType(player, i);
+                    result = value == Card_GetType(card);
                 } else {
-                    result = func_ov002_021c92ec(player, i, func_0202b83c(card));
+                    result = Ov002_SlotHasAttribute(player, i, Card_GetAttribute(card));
                 }
                 if (result != 0) {
                     if (--count == 0) return 1;
@@ -37,6 +37,6 @@ int func_ov002_0226e490(int player, int card) {
         }
         return 0;
     } else {
-        return func_ov002_02253600(player, card, 0) >= count;
+        return Ov002_CountListableCards(player, card, 0) >= count;
     }
 }

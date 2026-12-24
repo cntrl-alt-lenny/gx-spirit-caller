@@ -54,8 +54,7 @@
  * **DTCM IRQ state at `0x027e3ff8`.** The `add r0, #0x3000; ldr [r0,
  * #0xff8]` split is forced by ARM's 12-bit ldr-offset limit (0xff8 is
  * the largest valid immediate; the remaining 0x3000 has to be added
- * separately). C source uses the small base `(volatile int *)0x027e0000`
- * + a large array index — mwcc picks the same split.
+ * separately). The address is worked out as a number, as in OS_WaitIrq.
  *
  * **`blx r1` for the callback** — the registered callback may be Thumb.
  * mwcc emits `blx` for an indirect call through a function pointer.
@@ -74,6 +73,7 @@
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
 
+extern unsigned char data_027e0000[];       /* the start of the DTCM; interrupt flags at +0x3ff8 */
 extern unsigned short data_021024a0[];      /* slot → bit-shift table */
 
 void OSi_PostIrqEvent(int idx) {
@@ -83,10 +83,7 @@ void OSi_PostIrqEvent(int idx) {
     if (callback != 0) {
         callback(data_021a6354[idx].arg);
     }
-    {
-        volatile int *block = (volatile int *)0x027e0000;
-        block[0xffe] = block[0xffe] | mask;
-    }
+    *(unsigned int *)((unsigned int)data_027e0000 + 0x3ff8) |= mask;
     if (data_021a6354[idx].enabled != 0) return;
     OS_DisableIrqMask(mask);
 }

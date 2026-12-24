@@ -7,12 +7,12 @@
  *   ldrh  r1, [r4, #0x0]              ; r1 = self->f0
  *   mov   r0, r0, lsl #0x1f
  *   mov   r0, r0, lsr #0x1f            ; r0 = bit0
- *   bl    func_ov002_021bb90c          ; helper1(bit0, f0)
+ *   bl    Ov002_CountFaceUpCardsOf          ; helper1(bit0, f0)
  *   cmp   r0, #0x3
  *   movne r0, #0x0
  *   ldmneia sp!, {r4, pc}              ; early-return 0 if != 3
  *   mov   r0, r4
- *   bl    func_ov002_022577dc          ; helper2(self)
+ *   bl    Ov002_CountFittingSlots          ; helper2(self)
  *   cmp   r0, #0x2
  *   movge r0, #0x1
  *   movlt r0, #0x0
@@ -28,10 +28,10 @@ struct F02208560_Self {
     struct F02208560_F2 f2;
 };
 
-extern int func_ov002_021bb90c(int player, int id);
-extern int func_ov002_022577dc(struct F02208560_Self *self);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
+extern int Ov002_CountFittingSlots(struct F02208560_Self *self);
 
 int func_ov002_02208560(struct F02208560_Self *self) {
-    if (func_ov002_021bb90c(self->f2.bit0, self->f0) != 3) return 0;
-    return func_ov002_022577dc(self) >= 2;
+    if (Ov002_CountFaceUpCardsOf(self->f2.bit0, self->f0) != 3) return 0;
+    return Ov002_CountFittingSlots(self) >= 2;
 }

@@ -11,8 +11,8 @@ typedef struct {
     char *list;
 } Obj;
 extern void func_02053de4(struct Self02053e58 *self, int idx);
-extern void *func_0205405c(char *s, int index);
-extern int func_020540cc(void *p);
+extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *p);
 extern void func_020612c8(buf_0206133c_t *b, int off, int n);
 extern int func_0206440c(int a, int b);
 
@@ -22,24 +22,24 @@ int func_02064228(Obj *self, int value) {
     int base;
     int *entry;
 
-    count = func_020540cc(self->list);
+    count = DArray_GetCount(self->list);
     if (count == 0) return 1;
     for (i = 0; i < count; i++) {
-        if (func_0206440c(*(unsigned short *)((char *)func_0205405c(self->list, i) + 8), value) >= 0)
+        if (func_0206440c(*(unsigned short *)((char *)DArray_GetItem(self->list, i) + 8), value) >= 0)
             break;
     }
     if (i == 0) return 1;
     while (i-- != 0) {
         func_02053de4((struct Self02053e58 *)self->list, i);
     }
-    count = func_020540cc(self->list);
+    count = DArray_GetCount(self->list);
     if (count == 0) {
         self->buf.len = 0;
         return 1;
     }
-    base = *(int *)func_0205405c(self->list, 0);
+    base = *(int *)DArray_GetItem(self->list, 0);
     for (i = 0; i < count; i++) {
-        entry = func_0205405c(self->list, i);
+        entry = DArray_GetItem(self->list, i);
         *entry -= base;
     }
     func_020612c8(&self->buf, 0, base);

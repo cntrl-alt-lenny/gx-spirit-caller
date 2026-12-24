@@ -2,7 +2,7 @@
 
 extern int func_02049118(int i);
 extern void func_02048b4c(void *arr, int i, int j);
-extern void *data_0219dba0;
+extern void *gDwcFriends;
 
 int func_02048a94(void *arr, int count, int target) {
     int i;
@@ -16,7 +16,7 @@ int func_02048a94(void *arr, int count, int target) {
             } else {
                 func_02048b4c(arr, count, i);
             }
-            *((char *)data_0219dba0 + 0x1d) = 1;
+            *((char *)gDwcFriends + 0x1d) = 1;
             return 1;
         }
     }

@@ -18,8 +18,8 @@ typedef struct { Entry entries[48]; int count; u32 pad[3]; u32 count2; } Table;
 extern Table data_ov002_022ce1a8;
 extern Entry data_ov002_022ce4a8[];
 extern void func_ov002_021b1490(int a, int b, void *c, int n);
-extern int func_ov002_021b96f4(int a, u32 b);
-extern int func_ov002_021e2d28(int a);
+extern int Ov002_FindCopyByCardId(int a, u32 b);
+extern int Ov002_AllowsDuplicateTrigger(int a);
 extern void func_ov002_0229cc4c(void *dst, int size);
 void func_ov002_021e2d90(int mode, u32 packed, int index, u32 value) {
     int n;
@@ -30,7 +30,7 @@ void func_ov002_021e2d90(int mode, u32 packed, int index, u32 value) {
     u16 buf[6];
     u16 side, flag14, flags, slot, kind;
     if ((index >> 1) == 0)
-        index = (u16)func_ov002_021b96f4((packed & 0x80000000) >> 31, (u16)packed);
+        index = (u16)Ov002_FindCopyByCardId((packed & 0x80000000) >> 31, (u16)packed);
     id = packed & 0xffff;
     if (id == 0) return;
     if (*(int *)(data_ov002_022d008c + 0xd0c) != 0 && data_ov002_022cd664[*(int *)(data_ov002_022d008c + 0xcec)] == 2) {
@@ -48,7 +48,7 @@ void func_ov002_021e2d90(int mode, u32 packed, int index, u32 value) {
         scan = data_ov002_022ce1a8.entries;
         for (i = 0; (u32)i < data_ov002_022ce1a8.count2; i++, scan++) {
             if (index == ((u32)(scan->indexbits << 17) >> 23) && scan->id == id) {
-                if (func_ov002_021e2d28(scan->id) == 0) return;
+                if (Ov002_AllowsDuplicateTrigger(scan->id) == 0) return;
             }
         }
         entry = &(data_ov002_022ce1a8.entries)[data_ov002_022ce1a8.count2];

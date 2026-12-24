@@ -1,5 +1,5 @@
 extern char data_ov002_022d0e4c[];
-extern int func_020371b8(int a, int b, int c, int d);
+extern int Sound_PlayEffect(int a, int b, int c, int d);
 extern void func_ov002_022ae2d8(int *arr, int idx, int v);
 
 int func_ov002_022ae8f4(void *self, int arg1) {
@@ -17,7 +17,7 @@ int func_ov002_022ae8f4(void *self, int arg1) {
             d4val = 6;
         *(int *)(data_ov002_022d0e4c + 0xd4) = d4val;
     }
-    func_020371b8(0x3a, 0x3a - 0x3b, 0, 1);
+    Sound_PlayEffect(0x3a, 0x3a - 0x3b, 0, 1);
 
     *(int *)((char *)self + 0x2c) = arg1 - 1;
     *(int *)((char *)self + 0x28) = 4;

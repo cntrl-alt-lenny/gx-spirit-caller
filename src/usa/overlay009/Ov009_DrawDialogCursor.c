@@ -18,17 +18,17 @@ int Ov009_DrawDialogCursor(Dialog *dialog) {
             int touched = 0;
             int frame;
 
-            func_020060f4(&x, &y);
+            Touch_GetPoint(&x, &y);
             if (IS_ON_DIALOG_BUTTON(x, y, OK_X, top)) {
                 touched = 1;
             }
             frame = FRAME_CHOSEN;
-            if (func_02006190() != 0 && touched != 0) {
+            if (Touch_IsHeldRaw() != 0 && touched != 0) {
                 frame = FRAME_TOUCHED;
             }
             sprite.attr01 = ATTR01_Y(frameY - 2) | (ATTR01_64X32 | ATTR01_X(0x61));
             sprite.attr2 = frame | (ATTR2_PALETTE(FRAME_PALETTE) | ATTR2_PRIORITY(1));
-            MIi_CpuCopy16(&sprite, func_02005d90(2, 0), 6);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
             break;
         }
         case DIALOG_YES_NO: {
@@ -39,7 +39,7 @@ int Ov009_DrawDialogCursor(Dialog *dialog) {
             int top = frameY + 5;
 
             /* First the button that is chosen, then the other. */
-            func_020060f4(&x, &y);
+            Touch_GetPoint(&x, &y);
             for (i = 0, tiles = 0; i < 2; i++) {
                 int frame;
                 int left;
@@ -50,7 +50,7 @@ int Ov009_DrawDialogCursor(Dialog *dialog) {
                         touched = 1;
                     }
                     frame = FRAME_CHOSEN - tiles;
-                    if (func_02006190() != 0 && touched != 0) {
+                    if (Touch_IsHeldRaw() != 0 && touched != 0) {
                         frame = FRAME_TOUCHED;
                     }
                     left = NO_X - 4;
@@ -59,7 +59,7 @@ int Ov009_DrawDialogCursor(Dialog *dialog) {
                         touched = 1;
                     }
                     frame = FRAME_CHOSEN - tiles;
-                    if (func_02006190() != 0 && touched != 0) {
+                    if (Touch_IsHeldRaw() != 0 && touched != 0) {
                         frame = FRAME_TOUCHED;
                     }
                     left = YES_X - 4;
@@ -67,7 +67,7 @@ int Ov009_DrawDialogCursor(Dialog *dialog) {
                 sprite.attr01 = ATTR01_Y(frameY - 2) | ATTR01_64X32
                     | ATTR01_X(left - 4);
                 sprite.attr2 = frame | (ATTR2_PALETTE(FRAME_PALETTE) | ATTR2_PRIORITY(1));
-                MIi_CpuCopy16(&sprite, func_02005d90(2, 0), 6);
+                MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
                 side = 1 - side;
                 tiles += FRAME_CHOSEN - FRAME_OTHER;
             }

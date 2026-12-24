@@ -9,15 +9,13 @@
  *     str r2, [r0, #12]   ; p[3] = b
  *     bx lr
  *
- * Shipped as `asm void` Thumb (same pattern as src/main/CpuSet.c) —
- * no callers found in relocs (likely a CodeWarrior runtime helper
- * reachable via a function-pointer table or unwind path). Direct
- * source-level write reproduces the orig 12 bytes verbatim.
+ * Written as `asm void` Thumb (same pattern as src/main/CpuSet.c);
+ * the sprite code of overlay 2 calls it.
  */
 
 #pragma thumb on
 
-asm void MTX_Rot22_(int unused0, int unused1, int unused2) {
+asm void MTX_Rot22_(int *matrix, int a, int b) {
     nofralloc
     str r2, [r0, #0]
     str r1, [r0, #4]

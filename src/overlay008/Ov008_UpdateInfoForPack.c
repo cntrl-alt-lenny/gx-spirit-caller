@@ -11,11 +11,11 @@ void Ov008_UpdateInfoForPack(void) {
     Ov008_SetInfoPack(pack->id, 0);
     if (Ov008_HasMorePackText() != 0) {
         if (Ov008_IsTouched(TOUCH_NEXT_PAGE) != 0) {
-            if (func_02006164() != 0) {
+            if (Touch_IsPressed() != 0) {
                 nextPage = 1;
             }
         } else {
-            if (data_02104bac.pressed & KEY_Y) {
+            if (gKeys.pressed & KEY_Y) {
                 nextPage = 1;
             }
         }

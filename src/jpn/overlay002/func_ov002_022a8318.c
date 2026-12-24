@@ -8,13 +8,13 @@ typedef struct {
     u16 pad : 2;
 } Bits;
 
-extern int func_ov002_022591b4(void *self);
+extern int func_ov002_022591b4(void);
 extern int func_ov002_022ae5dc(void *p);
 extern u32 data_ov002_022cd65c[];
 extern u16 data_ov002_022d19bc;
 
 int func_ov002_022a8318(char *self) {
-    int r = func_ov002_022591b4(self);
+    int r = func_ov002_022591b4();
     Bits *b;
     switch (r) {
     case 2:

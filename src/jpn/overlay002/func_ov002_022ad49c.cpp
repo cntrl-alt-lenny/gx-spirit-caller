@@ -31,10 +31,10 @@ struct Menu {
     Slider slider;
 };
 
-extern "C" u32 func_0202b824(int card);
-extern "C" u32 func_0202b83c(int card);
-extern "C" u32 func_0202b86c(int card);
-extern "C" int func_0202e1e0(int card);
+extern "C" u32 Card_GetType(int card);
+extern "C" u32 Card_GetAttribute(int card);
+extern "C" u32 Card_GetIcon(int card);
+extern "C" int Card_IsMonster(int card);
 extern "C" int NNS_G2dEntryOamManagerOam(void *queue, const void *sprite, int count);
 extern "C" int func_ov002_021afa10(void);
 extern "C" int func_ov002_021afae4(void);
@@ -47,7 +47,7 @@ extern "C" int func_ov002_022abeb8(Menu *menu, int i);
 extern "C" int func_ov002_022abeec(Menu *menu, int i);
 extern "C" void func_ov002_022abf00(Menu *menu);
 
-extern "C" int data_02103fcc[]; /* [14] counts frames */
+extern "C" int gSharedState[]; /* [14] counts frames */
 extern "C" u8 data_ov002_022d0eb8[];
 extern "C" CardTiles data_ov002_022d0f34;
 
@@ -109,7 +109,7 @@ extern "C" void func_ov002_022ad6a8(Menu *p) {
     selected = -1;
     if (p->cursor >= 2) {
         selected = p->cursor - 2;
-        if (data_02103fcc[14] & 4) {
+        if (gSharedState[14] & 4) {
             setPosition(&s, selected * 24 + 32, func_ov002_022a15a0(p) + 24);
             drawSprite(&s);
         }
@@ -146,7 +146,7 @@ extern "C" void func_ov002_022ad6a8(Menu *p) {
                 drawSprite(&n);
             }
             setAttr(&n, pos.x - 16, y - 16, 0x80000400);
-            n.tile = 0x3000 | ((0xda80 + (((data_02103fcc[14] & 16) > 0) << 9)) / 128);
+            n.tile = 0x3000 | ((0xda80 + (((gSharedState[14] & 16) > 0) << 9)) / 128);
             drawSprite(&n);
         }
         /* the frame round the chosen card, its two colours pulsing */
@@ -164,7 +164,7 @@ extern "C" void func_ov002_022ad6a8(Menu *p) {
                 c[3] = 0; c[4] = 14; c[5] = 31;
             }
             if (p->cursor == 0) {
-                int delta = (data_02103fcc[14] & 31) - 8;
+                int delta = (gSharedState[14] & 31) - 8;
                 fade = (delta < 0 ? -delta : delta) << 5;
                 if (fade >= 256) fade = 256;
                 for (j = 0; j < 6; j++) c[j] = 31 + (((c[j] - 31) * fade) >> 8);
@@ -186,7 +186,7 @@ extern "C" void func_ov002_022ad6a8(Menu *p) {
                 drawSprite(&b);
                 break;
             case 2: case 3: case 4:
-                if (func_0202e1e0(id)) {
+                if (Card_IsMonster(id)) {
                     b.attr = 0x80006400 | (by & 255) | ((u32)((pos.x - 16) & 511) << 16);
                     b.tile = 0x1000 | ((0xde80 + a * 512) / 128);
                     drawSprite(&b);
@@ -195,17 +195,17 @@ extern "C" void func_ov002_022ad6a8(Menu *p) {
             case 6: case 7:
                 setSprite(&b, pos.x - 8, by, 0x40002400, 0x1000, 0);
                 if (p->sort == 6) {
-                    if (func_0202b83c(id)) {
-                        int tile = (((int)(func_0202b83c(id) - 1) << 8) + 0xea80) / 128;
+                    if (Card_GetAttribute(id)) {
+                        int tile = (((int)(Card_GetAttribute(id) - 1) << 8) + 0xea80) / 128;
                         b.tile = (b.tile & ~0x3ff) | tile;
                         drawSprite(&b);
                     }
-                } else if (func_0202e1e0(id)) {
-                    int tile = (((int)(func_0202b824(id) - 1) << 8) + 0xf380) / 128;
+                } else if (Card_IsMonster(id)) {
+                    int tile = (((int)(Card_GetType(id) - 1) << 8) + 0xf380) / 128;
                     b.tile = (b.tile & ~0x3ff) | tile;
                     drawSprite(&b);
-                } else if (func_0202b86c(id)) {
-                    int tile = (((int)(func_0202b86c(id) - 1) << 8) + 0x10880) / 128;
+                } else if (Card_GetIcon(id)) {
+                    int tile = (((int)(Card_GetIcon(id) - 1) << 8) + 0x10880) / 128;
                     b.tile = (b.tile & ~0x3ff) | tile;
                     drawSprite(&b);
                 }
@@ -229,7 +229,7 @@ extern "C" void func_ov002_022ad6a8(Menu *p) {
                 if (flags & 0x800) icons[n++] = 0xd880;
                 if (flags & 0x1000) icons[n++] = 0xd980;
                 if (n > 2) {
-                    int pick = (data_02103fcc[14] >> 5) % (n - 1);
+                    int pick = (gSharedState[14] >> 5) % (n - 1);
                     icons[1] = icons[pick + 1];
                     n = 2;
                 }

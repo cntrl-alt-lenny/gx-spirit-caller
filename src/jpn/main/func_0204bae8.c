@@ -22,9 +22,9 @@ void func_0204bae8(int id, int kind) {
     long long time;
     switch (kind) {
     case 2:
-        if (id == func_0204987c()->unk2c8[func_0204987c()->count]) data[0] = 1; else data[0] = 0;
-        for (i = 1; i <= func_0204987c()->count; i++) {
-            if (id == func_0204987c()->unk2c8[i]) {
+        if (id == DwcMatch_GetWork()->unk2c8[DwcMatch_GetWork()->count]) data[0] = 1; else data[0] = 0;
+        for (i = 1; i <= DwcMatch_GetWork()->count; i++) {
+            if (id == DwcMatch_GetWork()->unk2c8[i]) {
                 data[1] = i;
                 data[2] = id;
                 break;
@@ -32,12 +32,12 @@ void func_0204bae8(int id, int kind) {
         }
         break;
     case 3:
-        data[0] = func_0204987c()->unk1a8;
-        data[1] = func_0204987c()->unk1a8 >> 8;
+        data[0] = DwcMatch_GetWork()->unk1a8;
+        data[1] = DwcMatch_GetWork()->unk1a8 >> 8;
         break;
     }
     func_02052974(kind, id, (int)data, 4);
-    p = (State *)func_0204987c();
+    p = (State *)DwcMatch_GetWork();
     time = OS_GetTick();
     p->timeLo = (int)time;
     p->timeHi = (int)(time >> 32);

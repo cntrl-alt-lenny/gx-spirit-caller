@@ -5,10 +5,10 @@ typedef struct {
     unsigned int pad15 : 17;
 } S021b9ba0;
 
-extern int func_0203058c(int);
+extern int Card_IsSpecialSummonOnly(int);
 
 int func_ov002_021b9ba0(S021b9ba0 *p) {
-    if (func_0203058c(p->field0) != 0) {
+    if (Card_IsSpecialSummonOnly(p->field0) != 0) {
         return p->bit14;
     }
     return 1;

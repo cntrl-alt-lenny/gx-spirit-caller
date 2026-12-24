@@ -13,7 +13,7 @@
  *     mov   r0, r4
  *     ldmia sp!, {r4, lr}
  *     bx    lr
- *  .L_0207b628: .word data_021a088c
+ *  .L_0207b628: .word gWcmWork
  */
 
 #include <nitro/os_irq.h>
@@ -23,12 +23,12 @@ typedef struct {
     int  f_2260;
 } state_021a088c_inner_t;
 
-extern state_021a088c_inner_t *data_021a088c;
+extern state_021a088c_inner_t *gWcmWork;
 
 int WCM_GetPhase(void) {
     int saved = OS_DisableIrq();
     int v = 0;
-    state_021a088c_inner_t *p = data_021a088c;
+    state_021a088c_inner_t *p = gWcmWork;
     if (p) {
         v = p->f_2260;
     }

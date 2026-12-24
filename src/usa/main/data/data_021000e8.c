@@ -1,7 +1,7 @@
 /* data_021000e8 (4 bytes, 4-aligned): OS_SPrintf-style format string. "%d" (2 chars + NUL, zero-padded
- * to 4 bytes (automatic from array size > literal length)). No outgoing relocs in this span (plain
- * text, not pointers) -- relocs.txt cross-checked over 0x021000e8-0x021000ec. Not const: ground truth
- * section is .data (delinks.txt); matches this wave's canonical non-const char[] convention
+ * to 4 bytes (automatic from array size > literal length)). Reader(s): No outgoing relocs in this span
+ * (plain text, not pointers) -- relocs.txt cross-checked over 0x021000e8-0x021000ec. Not const: ground
+ * truth section is .data (delinks.txt); matches this wave's canonical non-const char[] convention
  * (data_ov008_021b263c.c).
  */
 char data_021000e8[4] = "%d";

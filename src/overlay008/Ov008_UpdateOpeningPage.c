@@ -16,7 +16,7 @@ enum { SOUND_CARD_MOVE = 0x33, SOUND_CARD_OPEN = 0x35, SOUND_FUSION2 = 0x3e, SOU
  * sounds and marks the pack as open near the end; B skips it. Returns 1 when the player leaves. */
 int Ov008_UpdateOpeningPage(void) {
     if (gOv008_OpeningPage.timer == 0 && gOv008_Shop.busy == 0) {
-        if (func_0200617c()) {
+        if (Touch_IsReleased()) {
             if (gOv008_Shop.backTouched && gOv008_OpeningPage.openingAll == 0) {
                 gOv008_Shop.backTouched = 0;
                 PLAY_SOUND(SOUND_RETURN);
@@ -27,9 +27,9 @@ int Ov008_UpdateOpeningPage(void) {
                 gOv008_OpeningPage.openingAll = 1;
                 PLAY_SOUND(SOUND_DECIDE);
             }
-        } else if (func_02006194()) {
+        } else if (Touch_IsHeld()) {
             Ov008_TouchOpeningPage();
-        } else if (data_02104bac.repeated & KEY_DOWN) {
+        } else if (gKeys.repeated & KEY_DOWN) {
             if (gOv008_OpeningPage.row < (gOv008_OpeningPage.count > OPENING_ROWS
                     ? OPENING_ROWS - 1 : gOv008_OpeningPage.count - 1)) {
                 gOv008_OpeningPage.row++;
@@ -42,7 +42,7 @@ int Ov008_UpdateOpeningPage(void) {
             if (!IS_OPENED(CHOSEN_COPY)) {
                 gOv008_OpeningPage.card = 0;
             }
-        } else if (data_02104bac.repeated & KEY_UP) {
+        } else if (gKeys.repeated & KEY_UP) {
             if (gOv008_OpeningPage.row != 0) {
                 gOv008_OpeningPage.row--;
                 PLAY_SOUND(SOUND_CURSOR);
@@ -54,7 +54,7 @@ int Ov008_UpdateOpeningPage(void) {
             if (!IS_OPENED(CHOSEN_COPY)) {
                 gOv008_OpeningPage.card = 0;
             }
-        } else if (data_02104bac.repeated & KEY_RIGHT) {
+        } else if (gKeys.repeated & KEY_RIGHT) {
             if (IS_OPENED(CHOSEN_COPY)) {
                 if (gOv008_OpeningPage.card == CARDS_IN_PACK) {
                     gOv008_OpeningPage.card = 0;
@@ -63,7 +63,7 @@ int Ov008_UpdateOpeningPage(void) {
                 }
                 PLAY_SOUND(SOUND_CURSOR);
             }
-        } else if (data_02104bac.repeated & KEY_LEFT) {
+        } else if (gKeys.repeated & KEY_LEFT) {
             if (IS_OPENED(CHOSEN_COPY)) {
                 if (gOv008_OpeningPage.card == 0) {
                     gOv008_OpeningPage.card = CARDS_IN_PACK;
@@ -72,7 +72,7 @@ int Ov008_UpdateOpeningPage(void) {
                 }
                 PLAY_SOUND(SOUND_CURSOR);
             }
-        } else if (data_02104bac.repeated & KEY_A) {
+        } else if (gKeys.repeated & KEY_A) {
             if (gOv008_OpeningPage.card == 0) {
                 if (!IS_OPENED(CHOSEN_COPY) && gOv008_OpeningPage.openingAll == 0) {
                     Ov008_StartOpeningScript();
@@ -80,18 +80,18 @@ int Ov008_UpdateOpeningPage(void) {
                     PLAY_SOUND(SOUND_DECIDE);
                 }
             }
-        } else if (data_02104bac.repeated & KEY_B) {
+        } else if (gKeys.repeated & KEY_B) {
             if (gOv008_OpeningPage.allOpen) {
                 PLAY_SOUND(SOUND_RETURN);
                 return 1;
             }
-        } else if (data_02104bac.repeated & KEY_X) {
+        } else if (gKeys.repeated & KEY_X) {
             if (gOv008_OpeningPage.allOpen == 0 && gOv008_OpeningPage.openingAll == 0) {
                 gOv008_OpeningPage.openAllTouched = 1;
                 gOv008_OpeningPage.openingAll = 1;
                 PLAY_SOUND(SOUND_DECIDE);
             }
-        } else if (data_02104bac.repeated & KEY_R) {
+        } else if (gKeys.repeated & KEY_R) {
             if (gOv008_OpeningPage.first < gOv008_OpeningPage.count - OPENING_ROWS) {
                 int rows = gOv008_OpeningPage.count - OPENING_ROWS - gOv008_OpeningPage.first;
 
@@ -105,7 +105,7 @@ int Ov008_UpdateOpeningPage(void) {
             if (!IS_OPENED(CHOSEN_COPY)) {
                 gOv008_OpeningPage.card = 0;
             }
-        } else if (data_02104bac.repeated & KEY_L) {
+        } else if (gKeys.repeated & KEY_L) {
             if (gOv008_OpeningPage.first != 0) {
                 int rows = gOv008_OpeningPage.first;
 
@@ -119,7 +119,7 @@ int Ov008_UpdateOpeningPage(void) {
             if (!IS_OPENED(CHOSEN_COPY)) {
                 gOv008_OpeningPage.card = 0;
             }
-        } else if (data_02104bac.pressed & KEY_Y) {
+        } else if (gKeys.pressed & KEY_Y) {
             gOv008_OpeningPage.nextPage = 1;
         }
     }
@@ -178,12 +178,12 @@ int Ov008_UpdateOpeningPage(void) {
 
         switch (gOv008_OpeningPage.timer) {
         case OPENING_FRAMES - 1:
-            func_02022234(SHARED_FLAGS, func_0202224c(SHARED_FLAGS) | SHARED_FLAG_OPENING);
+            Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | SHARED_FLAG_OPENING);
             PLAY_SOUND(SOUND_CARD_MOVE);
             break;
         case OPENING_FRAMES_RARE - 1:
             if (gOv008_OpeningPage.rarity == RARITY_RARE) {
-                func_02022234(SHARED_FLAGS, func_0202224c(SHARED_FLAGS) | SHARED_FLAG_OPENING);
+                Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | SHARED_FLAG_OPENING);
                 PLAY_SOUND(SOUND_CARD_MOVE);
             }
             break;
@@ -196,7 +196,7 @@ int Ov008_UpdateOpeningPage(void) {
             Ov008_EndOpeningScript();
             break;
         }
-        if (data_02104bac.pressed & KEY_B) {
+        if (gKeys.pressed & KEY_B) {
             Ov008_EndOpeningScript();
             PLAY_SOUND(SOUND_UNABLE);
         }

@@ -8,10 +8,10 @@ struct Ov002Self {
 extern char data_ov002_022ce1a8[];
 
 extern int func_ov002_021c1d64(struct Ov002Self *self, int player, int idx);
-extern int func_ov002_021c8400(int player, int slot);
+extern int Ov002_GetSlotLevel(int player, int slot);
 extern int func_ov002_021ee35c(int a, int b);
-extern int func_ov002_021b9dec(int player, int idx);
-extern int func_0202ed3c(void);
+extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Card_IsDestinyHero(int);
 
 int func_ov002_021ee3d8(struct Ov002Self *self, int player, int idx) {
     Ov002CardWord *slot;
@@ -40,7 +40,7 @@ int func_ov002_021ee3d8(struct Ov002Self *self, int player, int idx) {
             int count = 0;
             Ov002Slot *row;
 
-            r = func_ov002_021c8400(player, idx);
+            r = Ov002_GetSlotLevel(player, idx);
             if (r == 0) {
                 return 0;
             }
@@ -51,7 +51,7 @@ int func_ov002_021ee3d8(struct Ov002Self *self, int player, int idx) {
                     continue;
                 }
                 if (row->card.id != 0) {
-                    u16 result = (u16)func_ov002_021c8400(player, j);
+                    u16 result = (u16)Ov002_GetSlotLevel(player, j);
                     unsigned int v = *(unsigned int *)(data_ov002_022ce1a8 + 0x494) + count;
                     u16 *dst = (u16 *)(data_ov002_022ce1a8 + ((v << 25) >> 24));
                     *(u16 *)((char *)dst + 0x400 + 0x98) = result;
@@ -64,8 +64,7 @@ int func_ov002_021ee3d8(struct Ov002Self *self, int player, int idx) {
         case 0x1a05: {
             u16 gate = data_ov002_022cf08c.players[player & 1].slots[idx].active;
             if (gate != 0) {
-                func_ov002_021b9dec(player, idx);
-                return func_0202ed3c() == 0 ? 1 : 0;
+                return Card_IsDestinyHero(Ov002_GetSlotCardId(player, idx)) == 0 ? 1 : 0;
             }
             return 1;
         }

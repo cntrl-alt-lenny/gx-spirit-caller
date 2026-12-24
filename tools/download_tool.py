@@ -8,17 +8,21 @@ import argparse
 from collections.abc import Callable
 import hashlib
 import io
+import json
+import sys
 import re
+import shutil
 import stat
 import subprocess
 import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 import requests
 
 from get_platform import Platform, get_platform
 
-root_path = Path(__file__).parent.parent
+HASHES = json.loads(Path(__file__).with_name("tool_hashes.json").read_text(encoding="utf-8"))
 
 
 def dsd_url(tag: str, host: Platform) -> str:
@@ -55,17 +59,42 @@ def _cache_marker(tool: str, tag: str, url: str, path: Path) -> Path:
     return destination / f".download-tool-{tool}-{digest}.complete"
 
 
-def _mwccarm_cache_is_valid(path: Path, marker: Path) -> bool:
-    expected = (
-        path / "mwccarm/2.0/sp1p5/mwccarm.exe",
-        path / "mwccarm/2.0/sp1p5/mwldarm.exe",
-        path / "mwccarm/2.0/sp1p5/mwasmarm.exe",
-        path / "mwccarm/2.0/sp1p2/mwccarm.exe",
-        path / "mwccarm/1.2/sp2p3/mwccarm.exe",
-        path / "mwccarm/1.2/sp4/mwccarm.exe",
-        path / "mwccarm/1.2/base/mwccarm.exe",
-    )
-    return marker.is_file() and all(tool.is_file() for tool in expected)
+def _checked_files(expected: dict[str, str], read: Callable[[str], bytes]) -> dict[str, bytes]:
+    """Keep the checked bytes so installation never reopens the source."""
+    files = {}
+    for name, digest in expected.items():
+        try:
+            data = read(name)
+        except (KeyError, FileNotFoundError) as exc:
+            raise RuntimeError(f"Missing required file: {name}") from exc
+        actual = hashlib.sha256(data).hexdigest()
+        if actual != digest:
+            raise RuntimeError(f"SHA-256 mismatch for {name}: expected {digest}, got {actual}")
+        files[name] = data
+    return files
+
+
+def _checked_bundle(tool: str, expected: dict[str, str], source: Path | bytes) -> dict[str, bytes]:
+    if isinstance(source, Path):
+        if tool == "mwccarm" and not (source / "mwccarm").is_dir():
+            return _checked_files(expected, lambda name: (source / name.removeprefix("mwccarm/")).read_bytes())
+        return _checked_files(expected, lambda name: (source / name).read_bytes())
+
+    with zipfile.ZipFile(io.BytesIO(source)) as archive:
+        # Accept a flat or wrapped bundle, but never mix different directories.
+        base = "mwccarm/" if tool == "mwccarm" else ""
+        names = {name: name.removeprefix(base) for name in expected}
+        first = next(iter(names.values()))
+        members = set(archive.namelist())
+        prefixes = [base, ""]
+        prefixes.extend(member[:-len(first)] for member in archive.namelist()
+                        if member.endswith("/" + first))
+        for prefix in dict.fromkeys(prefixes):
+            if all(prefix + name in members for name in names.values()):
+                break
+        else:
+            raise RuntimeError(f"Missing required files for {tool} under a single ZIP prefix")
+        return _checked_files(expected, lambda name: archive.read(prefix + names[name]))
 
 
 def _downloaded_binaries(tool: str, path: Path, host: Platform) -> list[Path]:
@@ -104,15 +133,15 @@ def verify_downloaded_tool(
             raise RuntimeError(f"Downloaded {tool} ran but produced no version output: {binary}")
 
 
-def _extract_arm_binutils(response: requests.Response, url: str, path: Path, host: Platform) -> None:
+def _extract_arm_binutils(content: bytes, url: str, path: Path, host: Platform) -> None:
     """Extract objdump, as, and their bundled runtime libraries."""
     exe = re.escape(host.exe)
     if url.endswith(".zip"):
-        archive = zipfile.ZipFile(io.BytesIO(response.content))
+        archive = zipfile.ZipFile(io.BytesIO(content))
         names = archive.namelist()
         read = archive.read
     else:
-        archive = tarfile.open(fileobj=io.BytesIO(response.content), mode="r:gz")
+        archive = tarfile.open(fileobj=io.BytesIO(content), mode="r:gz")
         names = [member.name for member in archive.getmembers() if member.isfile()]
 
         def read(name: str) -> bytes:
@@ -122,7 +151,7 @@ def _extract_arm_binutils(response: requests.Response, url: str, path: Path, hos
             return extracted.read()
 
     bin_re = re.compile(
-        rf"/bin/(arm-none-eabi-objdump{exe}|arm-none-eabi-as{exe}"
+        rf"(?:^|/)bin/(arm-none-eabi-objdump{exe}|arm-none-eabi-as{exe}"
         + (r"|[^/]+\.dll" if host.system == "windows" else "")
         + r")$"
     )
@@ -132,12 +161,14 @@ def _extract_arm_binutils(response: requests.Response, url: str, path: Path, hos
     count = 0
     for member in names:
         if bin_re.search(member):
-            out = bindir / member.split("/bin/")[-1]
+            out = bindir / member.rsplit("/", 1)[-1]
             out.write_bytes(read(member))
             out.chmod(out.stat().st_mode | stat.S_IEXEC)
             count += 1
         elif lib_re is not None and lib_re.search(member) and not member.endswith("/"):
             out = path / member.split("/", 1)[1]
+            if not out.resolve().is_relative_to(path.resolve()):
+                raise RuntimeError(f"Invalid archive path: {member}")
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_bytes(read(member))
             count += 1
@@ -152,7 +183,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("tool", choices=["dsd", "mwccarm", "wibo", "objdiff", "arm-binutils"])
     parser.add_argument("tag")
     parser.add_argument("--path", type=Path, required=True)
+    parser.add_argument("--local", type=Path, help="Use a local archive, folder or executable offline")
     args = parser.parse_args(argv)
+    try:
+        return _install(args, host)
+    except (RuntimeError, OSError, subprocess.TimeoutExpired, zipfile.BadZipFile, tarfile.TarError) as exc:
+        print(f"{args.tool}: {exc}", file=sys.stderr)
+        return 1
+
+
+def _install(args: argparse.Namespace, host: Platform) -> int:
     url_builders = {
         "dsd": dsd_url,
         "mwccarm": mwccarm_url,
@@ -162,31 +202,91 @@ def main(argv: list[str] | None = None) -> int:
     }
     download_url = url_builders[args.tool](args.tag, host)
     cache_marker = _cache_marker(args.tool, args.tag, download_url, args.path)
-    if args.tool == "mwccarm" and _mwccarm_cache_is_valid(args.path, cache_marker):
-        print(f"Using cached {args.tool} {args.tag} at {args.path / 'mwccarm'}")
+    key = "mwccarm" if args.tool == "mwccarm" else f"{args.tool}-{host.system}-{host.machine}"
+    expected = HASHES.get(key)
+    if not expected:
+        if key in {"mwccarm", "dsd-windows-x86_64", "arm-binutils-windows-x86_64"}:
+            raise RuntimeError(f"Missing SHA-256 list for {key}")
+        print(f"Warning: no SHA-256 list for {key}", file=sys.stderr)
+
+    if args.tool == "mwccarm" and args.local is None and cache_marker.is_file():
+        _checked_files(expected, lambda name: (args.path / name).read_bytes())
+        print(f"Verified cached {args.tool} {args.tag}")
         return 0
 
-    print(f"\nDownloading {args.tool} {args.tag}...")
-    response = requests.get(download_url)
-    response.raise_for_status()
-    if args.tool == "arm-binutils":
-        _extract_arm_binutils(response, download_url, args.path, host)
-    elif download_url.endswith(".zip"):
-        with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
-            archive.extractall(args.path)
+    if args.local is None:
+        print(f"Downloading {args.tool} {args.tag}...")
+        try:
+            response = requests.get(download_url, timeout=60)
+            response.raise_for_status()
+            source = response.content
+        except requests.RequestException as exc:
+            raise RuntimeError(f"download failed: {exc}") from exc
     else:
-        args.path.parent.mkdir(parents=True, exist_ok=True)
-        args.path.write_bytes(response.content)
-        args.path.chmod(args.path.stat().st_mode | stat.S_IEXEC)
+        source = args.local if args.local.is_dir() else args.local.read_bytes()
 
-    verify_downloaded_tool(args.tool, args.path, host)
-    if args.tool == "mwccarm":
-        cache_marker.parent.mkdir(parents=True, exist_ok=True)
-        cache_marker.write_text(
-            f"{args.tool}\n{args.tag}\n{download_url}\n", encoding="utf-8"
-        )
-        print(f"Marked {args.tool} cache complete: {cache_marker}")
+    target = cache_marker.parent if args.tool == "mwccarm" else args.path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(dir=target.parent, prefix=".download-"))
+    staged = work / "new"
+    backup = work / "previous"
+    keep_backup = False
+    try:
+        _stage(args.tool, source, expected, download_url, staged, host)
+        verify_downloaded_tool(args.tool, staged, host)
+        if args.tool == "mwccarm":
+            origin = "local" if args.local is not None else download_url
+            (staged / cache_marker.name).write_text(
+                f"{args.tool}\n{args.tag}\n{origin}\n", encoding="utf-8"
+            )
+
+        # Windows cannot replace a populated directory in one rename.
+        if staged.is_dir() and target.is_dir():
+            target.replace(backup)
+            keep_backup = True
+            try:
+                staged.replace(target)
+            except BaseException:
+                try:
+                    backup.replace(target)
+                except OSError as exc:
+                    raise RuntimeError(f"Restore failed. Previous tool saved at {backup}") from exc
+                keep_backup = False
+                raise
+            keep_backup = False
+        else:
+            staged.replace(target)
+    finally:
+        if not keep_backup:
+            try:
+                shutil.rmtree(work)
+            except OSError as exc:
+                print(f"Warning: could not clean up {work}: {exc}", file=sys.stderr)
     return 0
+
+
+def _stage(tool: str, source: Path | bytes, expected: dict[str, str] | None,
+           url: str, staged: Path, host: Platform) -> None:
+    if tool in {"mwccarm", "arm-binutils"}:
+        if expected:
+            files = _checked_bundle(tool, expected, source)
+            for name, data in files.items():
+                out = staged / (name.removeprefix("mwccarm/") if tool == "mwccarm" else name)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(data)
+                out.chmod(out.stat().st_mode | stat.S_IEXEC)
+        elif isinstance(source, Path):
+            raise RuntimeError("Use a local binutils archive on this platform")
+        else:
+            _extract_arm_binutils(source, url, staged, host)
+    else:
+        if isinstance(source, Path):
+            filename = {"objdiff": "objdiff-cli", "dsd": "dsd", "wibo": "wibo"}[tool]
+            source = (source / (filename + host.exe)).read_bytes()
+        if expected:
+            _checked_files(expected, lambda name: source)
+        staged.write_bytes(source)
+        staged.chmod(staged.stat().st_mode | stat.S_IEXEC)
 
 
 if __name__ == "__main__":

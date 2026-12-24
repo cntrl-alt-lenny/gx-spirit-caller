@@ -1,7 +1,7 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
-extern int func_ov002_021bb068(int id);
+extern int Ov002_CountActiveCards(int id);
 void func_ov002_022718f4(int player, int index, int mode, int count) {
     data_ov002_022cd300.player = player;
     data_ov002_022cd300.card = data_ov002_022cf16c.records[index].id;
@@ -16,7 +16,7 @@ void func_ov002_022718f4(int player, int index, int mode, int count) {
     switch(mode) {
     case 0:
         data_ov002_022cd300.mode = 1;
-        data_ov002_022cd300.active = func_ov002_021bb068(0x135d) > 0;
+        data_ov002_022cd300.active = Ov002_CountActiveCards(0x135d) > 0;
         break;
     case 1:
         data_ov002_022cd300.mode = 0;

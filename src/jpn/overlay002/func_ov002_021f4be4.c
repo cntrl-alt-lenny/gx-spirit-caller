@@ -8,7 +8,7 @@
  *     lsl   r1, r0, #17               ; bits 0-14 of f4 to top
  *     lsr   r0, r2, #31               ; r0 = bit0
  *     lsr   r1, r1, #23               ; r1 = field9
- *     bl    func_ov002_021b99c8       ; helper1(bit0, field9)
+ *     bl    Ov002_FindInHand       ; helper1(bit0, field9)
  *     movs  r1, r0                    ; r1 = n, set flags
  *     bmi   .end                       ; branch if N (n < 0)
  *     ldrh  r0, [r4, #2]
@@ -47,11 +47,11 @@ struct Func021f4cd4Self {
     struct Func021f4cd4F4 f4;
 };
 
-extern int func_ov002_021b99c8(unsigned int bit, unsigned int field9);
+extern int Ov002_FindInHand(unsigned int bit, unsigned int field9);
 extern void func_ov002_021d792c(unsigned int bit, int n);
 
 int func_ov002_021f4be4(struct Func021f4cd4Self *self) {
-    int n = func_ov002_021b99c8(self->f2.bit0, self->f4.field9);
+    int n = Ov002_FindInHand(self->f2.bit0, self->f4.field9);
     if (n >= 0) {
         func_ov002_021d792c(self->f2.bit0, n);
     }

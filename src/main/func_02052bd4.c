@@ -1,7 +1,7 @@
 extern void func_02000b60(void *arg);
 extern int  DWC_BM_Init(void *self);
 extern int  DWC_Auth_CheckWiFiIDNeedCreate(void);
-extern void DWCi_AUTH_MakeWiFiID(void *self);
+extern int DWCi_AUTH_MakeWiFiID(void *self);
 
 int func_02052bd4(void *self) {
     int flag = 0;

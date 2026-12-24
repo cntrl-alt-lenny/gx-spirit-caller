@@ -1,5 +1,5 @@
-extern int func_020371b8(int a0, int r1, int r2, int r3);
-extern char *func_0202c06c(int id);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
+extern char *GameText_Get(int id);
 extern void Ov016_OpenDialog(void *a, int b, char *c);
 extern struct StateA { char pad[152]; unsigned short flags; } gOv016_Menu;
 extern char gOv016_Dialog[];
@@ -11,14 +11,14 @@ int Ov016_DoRosterAction(int *p, int state) {
     case 0:
         field = (*(volatile unsigned int *)0x04001000 & 0x1f00) >> 8;
         *(volatile unsigned int *)0x04001000 = (*(volatile unsigned int *)0x04001000 & ~0x1f00) | ((field & ~0x10) << 8);
-        func_020371b8(0x42, -1, 0, 1);
+        Sound_PlayEffect(0x42, -1, 0, 1);
         p[0] = 2;
         gOv016_FriendInfo.active = 1;
         break;
     case 1:
         gOv016_Menu.flags |= 2;
-        Ov016_OpenDialog(gOv016_Dialog, 0x12, func_0202c06c(0x6b4));
-        func_020371b8(0x43, -1, 0, 1);
+        Ov016_OpenDialog(gOv016_Dialog, 0x12, GameText_Get(0x6b4));
+        Sound_PlayEffect(0x43, -1, 0, 1);
         break;
     case 2:
         gOv016_FriendInfo.position = p[3] + p[4];

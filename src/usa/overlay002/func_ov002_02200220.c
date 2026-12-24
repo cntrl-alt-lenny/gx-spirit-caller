@@ -14,7 +14,7 @@ typedef struct {
     int f1c;
 } D022cd3f4;
 
-extern D022cd3f4 data_ov002_022cd314;
+extern D022cd3f4 gOv002_Battle;
 extern int func_ov002_021c1e10(void *, int, int);
 
 int func_ov002_02200220(S02200310 *p) {
@@ -28,9 +28,9 @@ int func_ov002_02200220(S02200310 *p) {
         return 0;
     }
     bit0 = p->bit0;
-    f0 = data_ov002_022cd314.f0;
+    f0 = gOv002_Battle.f0;
     if (f0 != (1 - bit0)) {
         return 0;
     }
-    return func_ov002_021c1e10(p, f0, data_ov002_022cd314.f1c) != 0;
+    return func_ov002_021c1e10(p, f0, gOv002_Battle.f1c) != 0;
 }

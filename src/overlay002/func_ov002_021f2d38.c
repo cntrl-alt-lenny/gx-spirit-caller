@@ -1,7 +1,7 @@
 #include "game/ov002_duel.h"
 
 extern int func_ov002_021c23ac(int a, int b);
-extern int func_ov002_021c84e0(int player, int slot);
+extern int Ov002_GetSlotLevel(int player, int slot);
 
 struct Card2d38 {
     u16 pad0;
@@ -29,7 +29,7 @@ int func_ov002_021f2d38(struct Card2d38 *card, int player, int idx)
     if (func_ov002_021c23ac(player, idx) == 0) {
         return 0;
     }
-    v = func_ov002_021c84e0(player, idx);
+    v = Ov002_GetSlotLevel(player, idx);
     if (v == 0) {
         return 0;
     }

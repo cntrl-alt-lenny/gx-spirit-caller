@@ -14,8 +14,8 @@ data_021a621c:
         .global data_021a6220
 data_021a6220:
         .space 0x4
-        .global data_021a6224
-data_021a6224:
+        .global gVramBankState
+gVramBankState:
         .space 0x2
         .global data_021a6226
 data_021a6226:
@@ -131,8 +131,8 @@ data_021a62e8:
         .global data_021a62ec
 data_021a62ec:
         .space 0x4
-        .global data_021a62f0
-data_021a62f0:
+        .global gOsThreadInfo
+gOsThreadInfo:
         .space 0x4
         .global data_021a62f4
 data_021a62f4:

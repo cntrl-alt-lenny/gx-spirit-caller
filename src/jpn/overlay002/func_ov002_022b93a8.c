@@ -1,12 +1,12 @@
 #include "ov002_core.h"
 
-extern int func_0202e1e0(int id);
+extern int Card_IsMonster(int id);
 extern int func_ov002_022bdd80(int a);
 extern char data_ov002_022cf0cc[];
 
 int func_ov002_022b93a8(int arg0, int arg1, int arg2, int arg3, int arg4) {
     int r5 = arg1;
-    if (func_0202e1e0(arg1) == 0) {
+    if (Card_IsMonster(arg1) == 0) {
         if (arg3 >= 0 && arg4 >= 0) {
             int off = (arg3 & 1) * 0x868;
             unsigned int val = *(unsigned int *)((char *)data_ov002_022cf0cc + off + arg4 * 20);

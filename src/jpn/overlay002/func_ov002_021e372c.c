@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 
-extern int func_0202e1e0(int id);
-extern unsigned int func_0202b86c(int id);
+extern int Card_IsMonster(int id);
+extern unsigned int Card_GetIcon(int id);
 
 struct F2Cat {
     u16 _lo : 12;
@@ -30,11 +30,11 @@ int func_ov002_021e372c(u16 *p) {
     if (f4flag3->flag != 0) {
         return 1;
     }
-    if (func_0202e1e0(p[0]) != 0) {
+    if (Card_IsMonster(p[0]) != 0) {
         return 0;
     }
 
-    r = func_0202b86c(p[0]);
+    r = Card_GetIcon(p[0]);
     switch (r) {
         case 2:
         case 3:

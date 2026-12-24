@@ -21,7 +21,7 @@ struct Ov002SlotFull {
     unsigned int top2 : 2;
 };
 
-extern void func_ov002_021de390(int b0, int idx, int c, int d);
+extern int Ov002_DestroySlotByCardId(int b0, int idx, int c, int d);
 
 int func_ov002_0222fdb4(struct Ov002SelfExt *self) {
     struct Ov002Field4 *f4 = (struct Ov002Field4 *)((char *)self + 4);
@@ -32,6 +32,6 @@ int func_ov002_0222fdb4(struct Ov002SelfExt *self) {
     if (f4->f6_9 != slot->hi8 * 2 + slot->bit13) {
         return 0;
     }
-    func_ov002_021de390(self->b0, idx, 0, 0);
+    Ov002_DestroySlotByCardId(self->b0, idx, 0, 0);
     return 0;
 }

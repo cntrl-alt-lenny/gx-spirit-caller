@@ -67,7 +67,7 @@ typedef struct {
 } Shared;
 
 extern Work *data_021a9818;
-extern Shared *data_021a981c;
+extern Shared *gMbWork;
 extern int data_02102620;
 
 extern void func_02093b08(void);
@@ -123,8 +123,8 @@ void func_020a4a78(Event *ev) {
             if (data_021a9818->f526 == 1) return;
             data_021a9818->f52a |= 1 << ev->player;
             data_021a9818->fn(0, ev);
-            if (data_021a9818->f528 == 0 && data_021a981c->f131c == 0) {
-                data_021a981c->f131c = 1;
+            if (data_021a9818->f528 == 0 && gMbWork->f131c == 0) {
+                gMbWork->f131c = 1;
                 /* the plain comparison, without ? 1 : 0, does not match */
                 func_020a34e8(14, WM_StartMPEx(func_020a4a78, data_021a9818->f504, data_021a9818->f51a,
                     (int)data_021a9818->buffer, data_021a9818->f518, data_021a9818->f52c == 0 ? 1 : 0,
@@ -149,7 +149,7 @@ void func_020a4a78(Event *ev) {
         }
         break;
     case 14:
-        data_021a981c->f131c = 0;
+        gMbWork->f131c = 0;
         switch (ev->code) {
         case 10:
             data_021a9818->f528 = 1;
@@ -164,11 +164,11 @@ void func_020a4a78(Event *ev) {
         }
         break;
     case 15:
-        if (data_021a981c->f74c8 != 0) {
+        if (gMbWork->f74c8 != 0) {
             u32 used = 0;
             u32 i;
             for (i = 0; i < 15; i++) {
-                if (data_021a981c->slots[i] != 0) {
+                if (gMbWork->slots[i] != 0) {
                     used++;
                     if (used >= 2) break;
                 }
@@ -187,7 +187,7 @@ void func_020a4a78(Event *ev) {
         }
         break;
     case 1:
-        if (data_021a981c->f1320 == 0) {
+        if (gMbWork->f1320 == 0) {
             if (ev->status != 0) {
                 data_021a9818->f526 = 0;
                 data_021a9818->fn(0x100, ev);
@@ -207,7 +207,7 @@ void func_020a4a78(Event *ev) {
             data_021a9818->fn(0x100, ev);
         } else {
             data_021a9818->f50d = 0;
-            data_021a981c->f1316 = 0;
+            gMbWork->f1316 = 0;
             data_021a9818->fn(0x11, ev);
         }
         break;

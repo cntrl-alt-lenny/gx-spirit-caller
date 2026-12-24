@@ -25,7 +25,7 @@
   },
   {
     "module": "main",
-    "name": "data_02186ae8",
+    "name": "gObject3dState",
     "addr": "0x02186ae8",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -193,7 +193,7 @@
   },
   {
     "module": "ov000",
-    "name": "data_ov000_021c752c",
+    "name": "gOv000_BlockList",
     "addr": "0x021c752c",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -305,7 +305,7 @@
   },
   {
     "module": "ov004",
-    "name": "data_ov004_022923dc",
+    "name": "gOv004_AossFreeFunc",
     "addr": "0x022923dc",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -313,7 +313,7 @@
   },
   {
     "module": "ov004",
-    "name": "data_ov004_02292550",
+    "name": "gOv004_AossScanBssid",
     "addr": "0x02292550",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -321,7 +321,7 @@
   },
   {
     "module": "ov004",
-    "name": "data_ov004_022925d0",
+    "name": "gOv004_WarpDriverPart",
     "addr": "0x022925d0",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -329,7 +329,7 @@
   },
   {
     "module": "ov004",
-    "name": "data_ov004_02292610",
+    "name": "gOv004_WarpWcmHandler",
     "addr": "0x02292610",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -337,33 +337,9 @@
   },
   {
     "module": "ov005",
-    "name": "data_ov005_021b1cb4",
+    "name": "gOv005_PathBwIndxJ",
     "addr": "0x021b1cb4",
     "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov006",
-    "name": "data_ov006_021d01fd",
-    "addr": "0x021d01fd",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov006",
-    "name": "data_ov006_021d1919",
-    "addr": "0x021d1919",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov006",
-    "name": "data_ov006_0224194f",
-    "addr": "0x0224194f",
-    "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },

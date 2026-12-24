@@ -10,13 +10,13 @@ typedef struct {
     unsigned char _pad_00[0xc];
     Ctx *ctx;
 } Conn;
-extern void (*data_0219ee2c)(void *arg);
+extern void (*gCpsFree)(void *arg);
 
 void CPSi_SslConsume(unsigned int n, Conn *c) {
     Ctx *x = c->ctx;
     if (n >= x->end - x->pos) {
         if (x->cb_arg != 0) {
-            data_0219ee2c(x->cb_arg);
+            gCpsFree(x->cb_arg);
         }
         x->cb_arg = 0;
     } else {

@@ -28,9 +28,9 @@ void Ov003_LoadFigure(Janken *janken, int side) {
     func_0201e78c();
     if (data_02104b88[index] == 0) {
         if (side != SIDE_PLAYER) {
-            looks = data_02103fcc.opponentLooks;
+            looks = gSharedState.opponentLooks;
         } else {
-            looks = data_02104e6c.looks;
+            looks = gSave.looks;
         }
         part = (looks & LOOKS_HAIR) >> 0;
         WRITE_PATHS(gOv003_HairNcerFormat, gOv003_HairNanrFormat, gOv003_HairNcgrFormat,
@@ -58,7 +58,7 @@ void Ov003_LoadFigure(Janken *janken, int side) {
         Ov003_LoadFigurePart(janken, side, PART_SPIRIT, &paths);
     } else {
         if (data_02104b88[index] == DUELIST_DON_ZALOOG) {
-            if (data_02104e6c.language == LANGUAGE_JAPANESE) {
+            if (gSave.language == LANGUAGE_JAPANESE) {
                 WRITE_PATHS(gOv003_BustupJNcerFormat, gOv003_BustupJNanrFormat,
                     gOv003_BustupJNcgrFormat, gOv003_BustupJNclrFormat, DUELIST_DON_ZALOOG);
             } else {

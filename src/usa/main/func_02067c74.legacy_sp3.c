@@ -26,10 +26,8 @@ typedef struct {
     unsigned short port;
     unsigned int id;
 } Address;
-/* The original reads r0 from this callee despite its existing void definition. */
 extern int func_02054ca0(int a, int b, int c, int d, unsigned char *e, int *f);
 extern int func_02054f8c(int a0);
-/* The original supplies four arguments to the constant-return stub. */
 extern int func_02067e18(obj_02067f3c_t *, Node *, signed char *, int);
 extern void func_02067e20(obj_02067f3c_t *, Node *, signed char *, int);
 extern void func_02067ec8(obj_02067f3c_t *o, Node *rec, signed char *p, int len);

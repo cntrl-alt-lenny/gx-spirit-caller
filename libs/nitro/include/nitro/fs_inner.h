@@ -9,6 +9,9 @@
 extern "C" {
 #endif
 
+typedef int FSCommandFunction(void *file);
+extern FSCommandFunction *const data_020c35cc[9];
+
 int FSi_SendCommand(void *file, int command);
 int FSi_TranslateCommand(void *file, int command);
 void FSi_ReleaseCommand(void *file, int result);

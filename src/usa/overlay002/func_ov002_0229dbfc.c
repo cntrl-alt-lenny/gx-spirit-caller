@@ -4,16 +4,16 @@ struct Flags { unsigned int pad; unsigned int low:3; unsigned int offset:2; unsi
 extern int data_ov002_022cd65c[];
 extern int data_ov002_022ca280[];
 extern int data_ov002_022ca290[];
-extern struct Flags data_02104e6c;
+extern struct Flags gSave;
 extern void func_ov002_0229dab8(struct Point *out, struct State *s, int index);
-extern unsigned int func_02006148(void);
-extern unsigned int func_02006178(void);
+extern unsigned int Touch_IsPressed(void);
+extern unsigned int Touch_IsHeld(void);
 static inline int canLeft(struct State *s) { if (s->base > 0) return 1; else return 0; }
 static inline int canRight(struct State *s) { if (s->base < s->count - 8) return 1; else return 0; }
 int func_ov002_0229dbfc(struct State *s, int x, int y) {
     struct Point p2, p;
     int base, d, n;
-    if (data_02104e6c.offset & 2) y += 16;
+    if (gSave.offset & 2) y += 16;
     d = y - (data_ov002_022ca280[s->side == (data_ov002_022cd65c[1] ^ 1)] - 13);
     if (d >= 0 && d < 26) {
         base = s->base;
@@ -36,13 +36,13 @@ int func_ov002_0229dbfc(struct State *s, int x, int y) {
                 return n + base;
             }
         }
-        if (data_02104e6c.offset & 1) x += 24;
+        if (gSave.offset & 1) x += 24;
         if ((unsigned int)canLeft(s) > 0) {
             d = data_ov002_022ca290[s->side == (data_ov002_022cd65c[1] ^ 1)];
             if (x >= d - 12 && x < d + 12) {
                 s->direction = -1;
-                if (func_02006148()) return s->base - 1;
-                if (func_02006178()) {
+                if (Touch_IsPressed()) return s->base - 1;
+                if (Touch_IsHeld()) {
                     n = s->repeat - 1;
                     if (n >= -1) n = -1;
                     s->repeat = n;
@@ -57,8 +57,8 @@ int func_ov002_0229dbfc(struct State *s, int x, int y) {
             d = data_ov002_022ca290[(s->side == (data_ov002_022cd65c[1] ^ 1)) ^ 1];
             if (x >= d - 12 && x < d + 12) {
                 s->direction = 1;
-                if (func_02006148()) return s->base + 8;
-                if (func_02006178()) {
+                if (Touch_IsPressed()) return s->base + 8;
+                if (Touch_IsHeld()) {
                     n = s->repeat + 1;
                     if (n < 1) n = 1;
                     s->repeat = n;

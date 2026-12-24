@@ -7,20 +7,18 @@ extern struct State data_ov002_022ce1a8;
 
 extern int func_02031630(int x);
 extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_021af8f0(int player,int phase,int card,int arg);
-extern int *func_ov002_021afa94(void);
+extern void Ov002_OpenCardList(int player,int phase,int card,int arg);
+extern int *Ov002_GetChosenListCard(void);
 extern int func_ov002_021afac0(void);
 extern void func_ov002_021aff1c(int id);
-extern int func_ov002_021bc538(int a);
+extern int Ov002_CountFreeMonsterZones(int a);
 extern int func_ov002_0223b378(int key);
 extern void func_ov002_0223b494(void);
 extern int func_ov002_0223b4dc(int a,int b);
 extern int func_ov002_0223b5fc(int a,int b,int c);
 extern int func_ov002_0223bd50(Self *self, void *);
-/* The original final call supplies only two arguments. */
-extern int func_ov002_02253600();
-/* The original forwards the incoming argument registers unchanged. */
-extern int func_ov002_02257a60(void *p, void *q);
+extern int Ov002_CountListableCards(int, int, int);
+extern int Ov002_CanActivateEffect(void *p, void *q);
 extern void func_ov002_0229ce00(char *dst,const char *fmt,int val);
 int func_ov002_0223ca50(Self *self, void *other)
 {
@@ -28,18 +26,18 @@ int func_ov002_0223ca50(Self *self, void *other)
     u32 side = self->side ^ self->flip;
     switch (data_ov002_022ce1a8.state) {
     case 0x80:
-        if (func_ov002_02257a60(self, other) == 0) return 0;
+        if (Ov002_CanActivateEffect(self, other) == 0) return 0;
         func_ov002_021ae320(side,0x5b);
         return 0x7f;
     case 0x7f:
-        func_ov002_021af8f0(side,6,self->id,0);
+        Ov002_OpenCardList(side,6,self->id,0);
         return 0x7e;
     case 0x7e:
     {
         Card *p;
-        data_ov002_022ce1a8.key = ((Card *)func_ov002_021afa94())->id;
-        p = (Card *)func_ov002_021afa94();
-        data_ov002_022ce1a8.value = ((Card *)func_ov002_021afa94())->value * 2 + p->bit;
+        data_ov002_022ce1a8.key = ((Card *)Ov002_GetChosenListCard())->id;
+        p = (Card *)Ov002_GetChosenListCard();
+        data_ov002_022ce1a8.value = ((Card *)Ov002_GetChosenListCard())->value * 2 + p->bit;
         data_ov002_022ce1a8.max = func_ov002_0223b378(data_ov002_022ce1a8.key);
         data_ov002_022ce1a8.flag = func_02031630(data_ov002_022ce1a8.key) == 0;
         data_ov002_022ce1a8.count = 0;
@@ -54,25 +52,25 @@ int func_ov002_0223ca50(Self *self, void *other)
     case 0x7d:
         if (data_ov002_022ce1a8.key == 0x1a4e) {
             if (data_ov002_022ce1a8.count >= 2) {
-                func_ov002_021af8f0(side,0x48,self->id,data_ov002_022ce1a8.key);
+                Ov002_OpenCardList(side,0x48,self->id,data_ov002_022ce1a8.key);
                 return 0x7c;
             }
-        } else if (func_ov002_021bc538(side) != 0 || data_ov002_022ce1a8.count != 0) {
+        } else if (Ov002_CountFreeMonsterZones(side) != 0 || data_ov002_022ce1a8.count != 0) {
             if (data_ov002_022ce1a8.key == 0x157e) {
                 u32 n = 5 - data_ov002_022ce1a8.count;
                 if (n >= 32) n = 32;
-                func_ov002_021af8f0(side,n+6,self->id,data_ov002_022ce1a8.key);
+                Ov002_OpenCardList(side,n+6,self->id,data_ov002_022ce1a8.key);
                 return 0x7c;
             } else {
                 u32 n = data_ov002_022ce1a8.max - data_ov002_022ce1a8.count;
-                if (n == func_ov002_02253600(side,self->id,data_ov002_022ce1a8.key)) {
+                if (n == Ov002_CountListableCards(side,self->id,data_ov002_022ce1a8.key)) {
                     if (n >= 32) n = 32;
-                    func_ov002_021af8f0(side,n+6,self->id,data_ov002_022ce1a8.key);
+                    Ov002_OpenCardList(side,n+6,self->id,data_ov002_022ce1a8.key);
                     return 0x7c;
                 }
             }
         }
-        func_ov002_021af8f0(side,6,self->id,data_ov002_022ce1a8.key);
+        Ov002_OpenCardList(side,6,self->id,data_ov002_022ce1a8.key);
         return 0x7c;
     case 0x7c:
     {
@@ -81,18 +79,18 @@ int func_ov002_0223ca50(Self *self, void *other)
         u32 id;
         for (i=0; i < (n=data_ov002_022cf08c.dialogResult); i++) {
             func_ov002_021aff1c(i+1);
-            id = ((Card *)func_ov002_021afa94())->id;
+            id = ((Card *)Ov002_GetChosenListCard())->id;
             if (func_ov002_021afac0() == 14) func_ov002_0223b4dc(id,1);
             else func_ov002_0223b5fc(side,func_ov002_021afac0(),1);
-            p = (Card *)func_ov002_021afa94();
-            data_ov002_022ce1a8.entries[(data_ov002_022ce1a8.start + data_ov002_022ce1a8.count)&127] = ((Card *)func_ov002_021afa94())->value * 2 + p->bit;
+            p = (Card *)Ov002_GetChosenListCard();
+            data_ov002_022ce1a8.entries[(data_ov002_022ce1a8.start + data_ov002_022ce1a8.count)&127] = ((Card *)Ov002_GetChosenListCard())->value * 2 + p->bit;
             data_ov002_022ce1a8.count++;
         }
         if (data_ov002_022ce1a8.count < data_ov002_022ce1a8.max) return 0x7d;
         if (data_ov002_022ce1a8.key == 0x1a4e) {
             if (data_ov002_022ce1a8.count == 2 && data_ov002_022ce1a8.count - n < 2) {
                 data_ov002_022ce1a8.slots[1] = 7;
-                if (func_ov002_02253600(side,self->id) != 0) return 0x7d;
+                if (Ov002_CountListableCards(side, self->id, data_ov002_022ce1a8.key) != 0) return 0x7d;
             }
             data_ov002_022ce1a8.max = data_ov002_022ce1a8.count;
         }

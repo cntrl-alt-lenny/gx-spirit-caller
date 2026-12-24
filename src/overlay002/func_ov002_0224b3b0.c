@@ -1,11 +1,11 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202de9c(int unused0);
-extern int func_0202e234(int x);
+extern int Card_GetFrame(int unused0);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021c33e4(int player, int side, int index);
-extern void func_ov002_02253458(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
 
-void func_ov002_0224b3b0(int player) {
+void func_ov002_0224b3b0(int player, int unused1, int unused2) {
     int b0 = player & 1;
     unsigned int i = 0;
 
@@ -14,8 +14,8 @@ void func_ov002_0224b3b0(int player) {
     row = data_ov002_022cf16c.players[b0].grave;
     do {
         int id = row->id;
-        if (func_0202e234(id) != 0 && func_0202de9c(id) == 0 && func_ov002_021c33e4(player, player, i) != 0) {
-            func_ov002_02253458(player, 14, i);
+        if (Card_IsMonster(id) != 0 && Card_GetFrame(id) == 0 && func_ov002_021c33e4(player, player, i) != 0) {
+            Ov002_AddToCardList(player, 14, i);
         }
         i++;
         row++;

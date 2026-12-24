@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
 
-extern void *func_020498f0(void);
+extern void *DwcMatch_GetWork(void);
 extern unsigned char data_0219dc94[];
 
 struct State {
@@ -14,13 +14,13 @@ struct State {
 int func_0204f8f0(unsigned char **out)
 {
     int i;
-    if (!func_020498f0()) return 0;
+    if (!DwcMatch_GetWork()) return 0;
     MI_CpuFill8(data_0219dc94, 0, 0x20);
-    for (i = 0; i <= ((struct State *)func_020498f0())->count; i++) {
-        if (!(((struct State *)func_020498f0())->mask &
-              (1 << ((struct State *)func_020498f0())->entries[i]))) break;
-        data_0219dc94[i] = ((struct State *)func_020498f0())->entries[i];
+    for (i = 0; i <= ((struct State *)DwcMatch_GetWork())->count; i++) {
+        if (!(((struct State *)DwcMatch_GetWork())->mask &
+              (1 << ((struct State *)DwcMatch_GetWork())->entries[i]))) break;
+        data_0219dc94[i] = ((struct State *)DwcMatch_GetWork())->entries[i];
     }
     *out = data_0219dc94;
-    return ((struct State *)func_020498f0())->count + 1;
+    return ((struct State *)DwcMatch_GetWork())->count + 1;
 }

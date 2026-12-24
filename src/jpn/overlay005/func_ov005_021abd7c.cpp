@@ -1,7 +1,7 @@
 /* Draws the visible rows of a scrolling list: icons, texts cut off with an ellipsis, the touch
  * area of each row, and the swap of the list's two background pages.
- * C++ like the original: 021b1634, this part of the overlay's static constructor, constructs
- * data_ov005_021b1cdc with 021ab300 and registers its destructor. */
+ * The static constructor __sinit_ov005_021b1634 constructs
+ * gOv005_TreeList with Ov005_ConstructTreeList and registers its destructor. */
 #include <nitro/mi.h>
 #include <nitro/std.h>
 #include <runtime/string_size.h>
@@ -80,25 +80,25 @@ static inline void setSubBg3Control(ScreenSize size, ColorMode color, ScreenBase
 }
 
 extern "C" {
-extern Settings data_02104e6c;
-extern TextState data_02102bb0;
+extern Settings gSave;
+extern TextState gTextState;
 extern char data_ov005_021b16e0[], data_ov005_021b16e4[]; /* the ellipsis: Shift-JIS and ASCII */
 void Task_InvokeLocked(void *p);
 int Task_PostLocked(void *size, int align, int flags);
-void func_02001c78(unsigned int a, unsigned int b);
-void func_02001cec(TextState *p, int a, int b);
-void func_02001d48(int language);
-void func_02001e20(void *p, int *out1, int *out2);
-int func_02001e34(void *p);
-int func_02004f9c(TextState *a, char *text, int x, int y, int font);
-void func_02004fcc(TextState *a, char *text, int buffer, int x, int y, int font);
-int func_02005488(char *text, int font);
-void func_ov005_021abcd8(List *list, int page, int y, int height);
-void func_ov005_021abd24(void *list, int y, int key, int height);
-void func_ov005_021abd7c(List *s);
+void Text_SetColours(unsigned int a, unsigned int b);
+void Text_InitArea(TextState *p, int a, int b);
+void Text_SetLanguage(int language);
+void Text_GetEndPoint(void *p, int *out1, int *out2);
+int Text_GetRest(void *p);
+int Text_Measure(TextState *a, char *text, int x, int y, int font);
+void Text_DrawWithDropShadow(TextState *a, char *text, int buffer, int x, int y, int font);
+int Text_GetWidth(char *text, int font);
+void Ov005_ClearLinesWrapped(List *list, int page, int y, int height);
+void Ov005_ForgetDrawnRows(void *list, int y, int key, int height);
+void Ov005_DrawTreeList(List *s);
 }
 
-void func_ov005_021abd7c(List *s) {
+void Ov005_DrawTreeList(List *s) {
     int *keys;
     int xoff;
     int py;
@@ -114,12 +114,12 @@ void func_ov005_021abd7c(List *s) {
     rect = s->rects;
     entry = s->entries;
     sprite = s->sprites;
-    ellipsis = data_02104e6c.language == 0 ? data_ov005_021b16e0 : data_ov005_021b16e4;
-    ew = func_02005488(ellipsis, 14);
+    ellipsis = gSave.language == 0 ? data_ov005_021b16e0 : data_ov005_021b16e4;
+    ew = Text_GetWidth(ellipsis, 14);
     if (s->levels < 1) return;
-    func_02001cec(&data_02102bb0, s->width, 32);
-    func_02001d48(data_02104e6c.language);
-    func_02001c78(15, 1);
+    Text_InitArea(&gTextState, s->width, 32);
+    Text_SetLanguage(gSave.language);
+    Text_SetColours(15, 1);
     MI_CpuFill8(rect, 0, (s->height * 8 / 16 + 2) * 12);
     if (s->icons) {
         int i;
@@ -156,7 +156,7 @@ void func_ov005_021abd7c(List *s) {
             }
             tx = xoff + x + entry->x * 16;
             py = y & 0xff;
-            func_02005488(entry->text, 14);
+            Text_GetWidth(entry->text, 14);
             if (entry->y < 0) {
                 int continuation = 0;
                 int len = Strlen(entry->text);
@@ -164,15 +164,15 @@ void func_ov005_021abd7c(List *s) {
                 char *p;
                 int endx, endy;
 
-                data_02102bb0.unk22 = 1;
+                gTextState.unk22 = 1;
                 MI_CpuFill8(buf, 0, len + 4);
                 STD_CopyString(buf, entry->text);
-                endx = tx + func_02005488(buf, 14) + 1;
+                endx = tx + Text_GetWidth(buf, 14) + 1;
                 if (endx >= s->x1 - s->x0) {
-                    func_02004f9c(&data_02102bb0, buf, tx + 1, py + 1, 14);
-                    func_02001e20(&data_02102bb0, &endx, &endy);
-                    p = (char *)func_02001e34(&data_02102bb0);
-                    if (data_02104e6c.language == 0) {
+                    Text_Measure(&gTextState, buf, tx + 1, py + 1, 14);
+                    Text_GetEndPoint(&gTextState, &endx, &endy);
+                    p = (char *)Text_GetRest(&gTextState);
+                    if (gSave.language == 0) {
                         *p = 0;
                         if (p - buf > 3) {
                             if (p[-2] & 0x80) {
@@ -187,7 +187,7 @@ void func_ov005_021abd7c(List *s) {
                     } else {
                         char saved = *p;
                         *p = 0;
-                        endx += func_02005488(buf, 14);
+                        endx += Text_GetWidth(buf, 14);
                         *p = saved;
                         if (endx + ew + 1 < s->width * 8) {
                             continuation = 1;
@@ -198,26 +198,26 @@ void func_ov005_021abd7c(List *s) {
                                 p--;
                                 if (p[-1] & 0x80) p--;
                                 *p = 0;
-                            } while (tx + func_02005488(buf, 14) + 2 + ew >= s->x1 - s->x0 && (int)p > (int)buf);
+                            } while (tx + Text_GetWidth(buf, 14) + 2 + ew >= s->x1 - s->x0 && (int)p > (int)buf);
                             STD_CopyString(p, ellipsis);
                             p[3] = 0;
                         }
                     }
                 }
-                func_ov005_021abcd8(s, s->page, py, 16);
-                func_ov005_021abd24(s, py, entry->key, 16);
-                func_02004fcc(&data_02102bb0, buf, s->buffers[s->page], tx, py + 1, 14);
+                Ov005_ClearLinesWrapped(s, s->page, py, 16);
+                Ov005_ForgetDrawnRows(s, py, entry->key, 16);
+                Text_DrawWithDropShadow(&gTextState, buf, s->buffers[s->page], tx, py + 1, 14);
                 if (continuation == 1) {
                     int cx, cy;
                     char chars[4];
                     char *q;
                     int step;
 
-                    func_02001e20(&data_02102bb0, &cx, &cy);
-                    q = (char *)func_02001e34(&data_02102bb0);
+                    Text_GetEndPoint(&gTextState, &cx, &cy);
+                    q = (char *)Text_GetRest(&gTextState);
                     chars[0] = *q;
                     *q = 0;
-                    cx += func_02005488(buf, 14) + 1;
+                    cx += Text_GetWidth(buf, 14) + 1;
                     *q = chars[0];
                     tx = cx;
                     while (tx < s->x1 - s->x0) {
@@ -229,14 +229,14 @@ void func_ov005_021abd7c(List *s) {
                             chars[1] = q[1];
                             chars[2] = 0;
                         }
-                        if (tx + func_02005488(chars, 14) + 1 >= s->x1 - s->x0 - (ew + 1)) break;
-                        func_02004fcc(&data_02102bb0, chars, s->buffers[s->page], tx, py + 1, 14);
-                        func_02001e20(&data_02102bb0, &cx, &cy);
+                        if (tx + Text_GetWidth(chars, 14) + 1 >= s->x1 - s->x0 - (ew + 1)) break;
+                        Text_DrawWithDropShadow(&gTextState, chars, s->buffers[s->page], tx, py + 1, 14);
+                        Text_GetEndPoint(&gTextState, &cx, &cy);
                         q += step;
                         if (*q == 0) break;
                         tx = cx;
                     }
-                    func_02004fcc(&data_02102bb0, ellipsis, s->buffers[s->page], cx, py + 1, 14);
+                    Text_DrawWithDropShadow(&gTextState, ellipsis, s->buffers[s->page], cx, py + 1, 14);
                 }
                 entry->y = py;
                 Task_InvokeLocked(buf);
@@ -261,8 +261,8 @@ void func_ov005_021abd7c(List *s) {
 
     if (y < s->scroll + (s->y1 - s->y0)) {
         int left = s->scroll + (s->y1 - s->y0) - y;
-        func_ov005_021abcd8(s, s->page, y, left + 1);
-        func_ov005_021abd24(s, y & 0xff, 0, left + 1);
+        Ov005_ClearLinesWrapped(s, s->page, y, left + 1);
+        Ov005_ForgetDrawnRows(s, y & 0xff, 0, left + 1);
     }
     if (s->dirty == 1) {
         int delta = s->page == 0 ? -1 : 1;

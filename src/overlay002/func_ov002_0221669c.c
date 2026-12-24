@@ -1,12 +1,13 @@
-extern int func_ov002_0223df38(void *self, int flag, int *outPtr);
+extern int Ov002_IsTargetStillThere(void *self, int flag, int *outPtr);
 extern int func_ov002_0225764c(void *self, int a, int b);
-extern int func_ov002_021d5a08(void *self, int a, int b, int c, int d, int e);
+extern int func_ov002_021d5a08(void *self, int a, int b, unsigned short c,
+                               unsigned short d, unsigned short e);
 
 int func_ov002_0221669c(void *self) {
     int buf;
     unsigned short half;
     int b0, b1;
-    if (func_ov002_0223df38(self, 0, &buf) != 0) {
+    if (Ov002_IsTargetStillThere(self, 0, &buf) != 0) {
         half = (unsigned short)buf;
         b0 = buf & 0xff;
         b1 = (half >> 8) & 0xff;

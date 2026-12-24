@@ -5,7 +5,7 @@ extern char data_ov002_022d1410[];
 extern Pair data_ov002_022d28fc[];
 extern void *func_ov002_022a6324(char *base, int idx, int type, int sub);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, int arg);
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 static inline int contains(int i) {
     int *p = (int *)data_ov002_022d28fc;
     for (; i < 16; i++, p += 2) {
@@ -22,7 +22,7 @@ int func_ov002_022bb6fc(char *self) {
         int flag = entry->flag ? 1 : 0;
         int extra = *(int *)(self + 0xcf8) != 0 ? 2 : 0;
         func_ov002_022bdb88(array, 0x35, extra | flag, self + 0xc80, 0);
-        func_02037208(0x93, -1, 0, 1);
+        Sound_PlayEffect(0x93, -1, 0, 1);
         *(int *)(self + 0xc60) = 1;
         *(int *)(self + 0xc64) = 0;
         break;

@@ -10,7 +10,7 @@ struct Obj1074c {
     u16 high:1;
 };
 
-extern int func_ov002_02257a60(void *p, void *q);
+extern int Ov002_CanActivateEffect(void *p, void *q);
 /* The original passes q as a second argument; the current C definition ignores it. */
 extern int func_ov002_0221065c(struct Obj1074c *self, void *q);
 int func_ov002_0223867c(struct Obj1074c *self, void *q)
@@ -18,6 +18,6 @@ int func_ov002_0223867c(struct Obj1074c *self, void *q)
     Ov002CardWord *entry = &data_ov002_022cf08c.players[self->a & 1].slots[self->index].card;
     if (self->value != entry->index * 2 + entry->player) return 0;
     if (data_ov002_022cf08c.players[self->a & 1].slots[self->index].active == 0) return 0;
-    if (func_ov002_02257a60(self, q) == 0) return 0;
+    if (Ov002_CanActivateEffect(self, q) == 0) return 0;
     return func_ov002_0221065c(self, q);
 }

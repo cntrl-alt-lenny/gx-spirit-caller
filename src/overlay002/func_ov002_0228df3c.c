@@ -40,18 +40,18 @@ struct Selection {
     u32 values[5];
 };
 extern struct Player data_ov002_022cf16c[];
-extern struct Battle data_ov002_022cd3f4;
+extern struct Battle gOv002_Battle;
 extern struct State data_ov002_022d016c;
 extern struct Selection data_ov002_022cd524;
 
-extern int func_0203058c(int a);
-extern int func_ov002_021bac38(int arg0, int arg1);
-extern int func_ov002_021bd5f4(int a, int b);
-extern int func_ov002_021c8470(int a, int b);
-extern int func_ov002_021c84a8(int a, int b);
-extern void func_ov002_0223dcc0(struct Self *self, int side, int slot);
-extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
-extern int func_ov002_022536e8(int player, int arg1, int arg2);
+extern int Card_IsSpecialSummonOnly(int a);
+extern int Ov002_FindFaceUpSpellOrTrap(int arg0, int arg1);
+extern int Ov002_CountOtherFaceUpMonstersWithSameId(int a, int b);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotDefense(int a, int b);
+extern void Ov002_AddTarget(struct Self *self, int side, int slot);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
+extern int Ov002_CountListableCards(int player, int arg1, int arg2);
 extern int func_ov002_022576d8(int arg0);
 extern void func_ov002_0227b090(int arg, int a, int b);
 extern int func_ov002_02280b74(int a, int player, int skip, int attack, int defense);
@@ -88,20 +88,20 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
     case 0x14be:
     case 0x14eb:
     case 0x171a:
-        if (data_ov002_022cd3f4.side[0] == 1 - self->owner) {
-            if (mask & (1u << (data_ov002_022cd3f4.slot[0] + (data_ov002_022cd3f4.side[0]) * 16))) {
-                func_ov002_0223dcc0(self, data_ov002_022cd3f4.side[0], data_ov002_022cd3f4.slot[0]); return 1;
+        if (gOv002_Battle.side[0] == 1 - self->owner) {
+            if (mask & (1u << (gOv002_Battle.slot[0] + (gOv002_Battle.side[0]) * 16))) {
+                Ov002_AddTarget(self, gOv002_Battle.side[0], gOv002_Battle.slot[0]); return 1;
             }
         } else {
-            if (mask & (1u << (data_ov002_022cd3f4.slot[1] + (data_ov002_022cd3f4.side[1]) * 16))) {
-                func_ov002_0223dcc0(self, data_ov002_022cd3f4.side[1], data_ov002_022cd3f4.slot[1]); return 1;
+            if (mask & (1u << (gOv002_Battle.slot[1] + (gOv002_Battle.side[1]) * 16))) {
+                Ov002_AddTarget(self, gOv002_Battle.side[1], gOv002_Battle.slot[1]); return 1;
             }
         }
         break;
     case 0x1362:
     case 0x1420:
-        if (mask & (1u << (data_ov002_022cd3f4.slot[1] + (data_ov002_022cd3f4.side[1]) * 16))) {
-            func_ov002_0223dcc0(self, self->owner, data_ov002_022cd3f4.slot[1]); return 1;
+        if (mask & (1u << (gOv002_Battle.slot[1] + (gOv002_Battle.side[1]) * 16))) {
+            Ov002_AddTarget(self, self->owner, gOv002_Battle.slot[1]); return 1;
         }
         break;
     case 0x10d3:
@@ -126,26 +126,26 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
             side = 1 - side;
             break;
         case 0x1980:
-            if (data_ov002_022cd3f4.side[1] == side && (mask & (1u << (data_ov002_022cd3f4.slot[1] + (data_ov002_022cd3f4.side[1]) * 16)))) {
-                func_ov002_0223dcc0(self, side, data_ov002_022cd3f4.slot[1]); return 1;
+            if (gOv002_Battle.side[1] == side && (mask & (1u << (gOv002_Battle.slot[1] + (gOv002_Battle.side[1]) * 16)))) {
+                Ov002_AddTarget(self, side, gOv002_Battle.slot[1]); return 1;
             }
             break;
         case 0x1959:
-            slot = func_ov002_0228c864(side, mask, func_ov002_021bd5f4);
-            if (slot >= 0) { func_ov002_0223dcc0(self, side, slot); return 1; }
+            slot = func_ov002_0228c864(side, mask, Ov002_CountOtherFaceUpMonstersWithSameId);
+            if (slot >= 0) { Ov002_AddTarget(self, side, slot); return 1; }
             break;
         }
         slot = func_ov002_02280df4(self, side, -1, 1);
-        if (slot >= 0) { func_ov002_0223dcc0(self, side, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, side, slot); return 1; }
         side = 1 - side;
         slot = func_ov002_02280df4(self, side, -1, 1);
-        if (slot >= 0) { func_ov002_0223dcc0(self, side, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, side, slot); return 1; }
         break;
     case 0x132d:
         if ((data_ov002_022d016c.turn != self->owner && data_ov002_022d016c.phase == 5) ||
             (data_ov002_022d016c.turn == self->owner && data_ov002_022d016c.phase <= 1)) {
-            slot = func_ov002_021bac38(self->owner, 0x1539);
-            if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+            slot = Ov002_FindFaceUpSpellOrTrap(self->owner, 0x1539);
+            if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         }
         /* fall through */
     case 0xffa:
@@ -199,9 +199,9 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
     case 0x1a1e:
     case 0x1a9a:
         slot = func_ov002_0228cdc0(1 - self->owner, mask, 1);
-        if (slot >= 0) { func_ov002_0223dcc0(self, 1 - self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, 1 - self->owner, slot); return 1; }
         slot = func_ov002_0228cf94(self->owner, mask);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x11c3:
     case 0x1227:
@@ -225,24 +225,24 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
     case 0x19db:
     case 0x1a6d:
         slot = func_ov002_0228cdc0(1 - self->owner, mask, 0);
-        if (slot >= 0) { func_ov002_0223dcc0(self, 1 - self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, 1 - self->owner, slot); return 1; }
         slot = func_ov002_0228cf94(self->owner, mask);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x1537:
         slot = func_ov002_0228c864(self->owner, mask, func_ov002_0228d9ec);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x175d:
         slot = func_ov002_0228c864(self->owner, mask, func_ov002_0228dde0);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x1690:
         if (data_ov002_022d016c.turn != self->owner && (mask & (1u << (self->slot + (self->owner) * 16)))) {
-            func_ov002_0223dcc0(self, self->owner, self->slot); return 1;
+            Ov002_AddTarget(self, self->owner, self->slot); return 1;
         }
         slot = func_ov002_0228c81c((int)self, self->owner, 1, 1, -1);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x1280:
     case 0x128a:
@@ -259,7 +259,7 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
             side = 1 - side;
             slot = func_ov002_0228c81c((int)self, side, -1, -1, -1);
         }
-        if (slot >= 0) { func_ov002_0223dcc0(self, side, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, side, slot); return 1; }
         break;
     case 0x14b9:
     case 0x1612:
@@ -274,16 +274,16 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
             side = 1 - side;
             slot = func_ov002_0228c81c((int)self, side, -1, -1, -1);
         }
-        if (slot >= 0) { func_ov002_0223dcc0(self, side, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, side, slot); return 1; }
         break;
     case 0x1853:
     case 0x1945:
         slot = func_ov002_0228c81c((int)self, self->owner, 1, 0, -1);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x1669:
         slot = func_ov002_0228c700(self->owner, mask, -1);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x1889:
     {
@@ -293,27 +293,27 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
             if (mask & (1u << (i + (self->owner) * 16))) {
                 if (((data_ov002_022cf16c[self->owner & 1].cards[i].flags >> 22) & 1) +
                     ((data_ov002_022cf16c[self->owner & 1].cards[i].flags >> 23) & 1) &&
-                    !func_0203058c(data_ov002_022cf16c[self->owner & 1].cards[i].id))
+                    !Card_IsSpecialSummonOnly(data_ov002_022cf16c[self->owner & 1].cards[i].id))
                     filtered |= 1u << (i + self->owner * 16);
             }
         }
         slot = func_ov002_0228c584(self->owner, filtered, 1, 0);
         if (slot < 0)
             slot = func_ov002_0228c584(self->owner, mask, 1, 0);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     }
     case 0x12bb:
     case 0x1a0d:
     case 0x1b1e:
         slot = func_ov002_0228c864(1 - self->owner, mask, func_ov002_0228db8c);
-        if (slot >= 0) { func_ov002_0223dcc0(self, 1 - self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, 1 - self->owner, slot); return 1; }
         break;
     case 0x190e:
         slot = func_ov002_0228c864(self->owner, mask, func_ov002_0228de04);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         slot = func_ov002_0228c864(1 - self->owner, mask, func_ov002_0228de04);
-        if (slot >= 0) { func_ov002_0223dcc0(self, 1 - self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, 1 - self->owner, slot); return 1; }
         break;
     case 0x12f1:
     case 0x12f2:
@@ -323,9 +323,9 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
     case 0x16e3:
     case 0x192d:
     case 0x1a69:
-        slot = data_ov002_022cd3f4.side[0] == self->owner ? data_ov002_022cd3f4.slot[0] : data_ov002_022cd3f4.slot[1];
+        slot = gOv002_Battle.side[0] == self->owner ? gOv002_Battle.slot[0] : gOv002_Battle.slot[1];
         if (mask & (1u << (slot + (self->owner) * 16))) {
-            func_ov002_0223dcc0(self, self->owner, slot); return 1;
+            Ov002_AddTarget(self, self->owner, slot); return 1;
         }
         return func_ov002_0228d898(self, self->owner);
     case 0x10e6:
@@ -340,8 +340,8 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
         for (i = 0, offset = 0; i < 5; i++, offset += 0x14) {
             if (((struct Card *)(offset + (char *)&data_ov002_022cf16c[self->owner & 1] + 0x30))->id &&
                 !*(u16 *)(offset + (char *)&data_ov002_022cf16c[self->owner & 1] + 0x36) &&
-                best <= func_ov002_021c8470(self->owner, i))
-                best = func_ov002_021c8470(self->owner, i);
+                best <= Ov002_GetSlotAttack(self->owner, i))
+                best = Ov002_GetSlotAttack(self->owner, i);
         }
         if (!best)
             best = func_ov002_02280b74(self->owner, self->owner, -1, 1, 0);
@@ -350,10 +350,10 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
                 func_ov002_0227b090(1 - self->owner, j, (int)info);
                 if (!*(u16 *)((char *)&data_ov002_022cf16c[(1 - self->owner) & 1] + otherOffset + 0x36)) {
                     if (info[5] >= best && info[6] < best) {
-                        func_ov002_0223dcc0(self, 1 - self->owner, j); return 1;
+                        Ov002_AddTarget(self, 1 - self->owner, j); return 1;
                     }
                 } else if (info[6] >= best && info[5] < best) {
-                    func_ov002_0223dcc0(self, 1 - self->owner, j); return 1;
+                    Ov002_AddTarget(self, 1 - self->owner, j); return 1;
                 }
             }
         }
@@ -374,39 +374,39 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
             side = 1 - side;
             slot = func_ov002_0228c81c((int)self, side, 1, 0, -1);
         }
-        if (slot >= 0) { func_ov002_0223dcc0(self, side, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, side, slot); return 1; }
         break;
     case 0x146b:
         slot = func_ov002_0228c81c((int)self, 1 - self->owner, -1, 1, -1);
-        if (slot >= 0) { func_ov002_0223dcc0(self, 1 - self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, 1 - self->owner, slot); return 1; }
         break;
     case 0x15b8:
         if (prev && prev->owner != self->owner) {
             int i;
             for (i = 0; i < prev->count; i++) {
-                int pair = func_ov002_0223de94((struct node *)prev, i);
+                int pair = Ov002_GetTargetSlot((struct node *)prev, i);
                 side = (u8)pair;
                 slot = (u8)((u16)pair >> 8);
                 if (side == self->owner && slot <= 4 && (mask & (1u << (slot + (side) * 16)))) {
-                    func_ov002_0223dcc0(self, side, slot); return 1;
+                    Ov002_AddTarget(self, side, slot); return 1;
                 }
             }
         }
         break;
     case 0x157a:
         slot = func_ov002_0228c864(self->owner, mask, func_ov002_0228dd84);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x188a:
         slot = func_ov002_0228c864(self->owner, mask, func_ov002_0228da54);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     case 0x1978:
     {
         for (j = 0; j < 5; j++) {
             if ((mask & (1u << (j + (self->owner) * 16))) &&
-                func_ov002_022536e8(self->owner, self->kind, data_ov002_022cf16c[self->owner & 1].cards[j].id)) {
-                func_ov002_0223dcc0(self, self->owner, j); return 1;
+                Ov002_CountListableCards(self->owner, self->kind, data_ov002_022cf16c[self->owner & 1].cards[j].id)) {
+                Ov002_AddTarget(self, self->owner, j); return 1;
             }
         }
         break;
@@ -416,37 +416,37 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
         int i;
         for (i = 0; i < 5; i++) {
             if ((mask & (1u << (i + (self->owner) * 16))) && data_ov002_022cd524.values[i] > 1 &&
-                func_ov002_021c84a8(self->owner, i)) {
-                func_ov002_0223dcc0(self, self->owner, i); return 1;
+                Ov002_GetSlotDefense(self->owner, i)) {
+                Ov002_AddTarget(self, self->owner, i); return 1;
             }
         }
         break;
     }
     case 0x184b:
         if (prev && prev->count == 1 &&
-            (u8)((u16)(int)func_ov002_0223de94((struct node *)prev, 0) >> 8) <= 10u) {
-            int pair = func_ov002_0223de94((struct node *)prev, 0);
+            (u8)((u16)(int)Ov002_GetTargetSlot((struct node *)prev, 0) >> 8) <= 10u) {
+            int pair = Ov002_GetTargetSlot((struct node *)prev, 0);
             side = (u8)pair;
             slot = (u8)((u16)pair >> 8);
             if (mask & (1u << (slot + (side) * 16))) {
-                func_ov002_0223dcc0(self, side, slot); return 1;
+                Ov002_AddTarget(self, side, slot); return 1;
             }
         }
         return func_ov002_0228d898(self, self->owner);
     case 0x14d3:
     case 0x1538:
         if (prev && prev->count == 1 &&
-            (u8)((u16)(int)func_ov002_0223de94((struct node *)prev, 0) >> 8) <= 10u) {
-            int pair = func_ov002_0223de94((struct node *)prev, 0);
+            (u8)((u16)(int)Ov002_GetTargetSlot((struct node *)prev, 0) >> 8) <= 10u) {
+            int pair = Ov002_GetTargetSlot((struct node *)prev, 0);
             side = (u8)pair;
             slot = (u8)((u16)pair >> 8);
             if (mask & (1u << (slot + (side) * 16))) {
-                func_ov002_0223dcc0(self, side, slot); return 1;
+                Ov002_AddTarget(self, side, slot); return 1;
             }
         }
-        if ((self->category == 18 || self->category == 19) && data_ov002_022cd3f4.side[0] == 1 - self->owner) {
-            if (mask & (1u << (data_ov002_022cd3f4.slot[0] + (data_ov002_022cd3f4.side[0]) * 16))) {
-                func_ov002_0223dcc0(self, data_ov002_022cd3f4.side[0], data_ov002_022cd3f4.slot[0]); return 1;
+        if ((self->category == 18 || self->category == 19) && gOv002_Battle.side[0] == 1 - self->owner) {
+            if (mask & (1u << (gOv002_Battle.slot[0] + (gOv002_Battle.side[0]) * 16))) {
+                Ov002_AddTarget(self, gOv002_Battle.side[0], gOv002_Battle.slot[0]); return 1;
             }
         }
         /* fall through */
@@ -454,18 +454,18 @@ int func_ov002_0228df3c(struct Self *self, struct Self *prev, int card)
     case 0x172a:
     case 0x178e:
         slot = func_ov002_0228c864(self->owner, mask, func_ov002_0228da54);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         slot = func_ov002_0228c584(1 - self->owner, mask, 1, 0);
-        if (slot >= 0) { func_ov002_0223dcc0(self, 1 - self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, 1 - self->owner, slot); return 1; }
         break;
     case 0x158e:
     case 0x18f0:
         slot = func_ov002_0228c864(1 - self->owner, mask, func_ov002_0228db98);
-        if (slot >= 0) { func_ov002_0223dcc0(self, 1 - self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, 1 - self->owner, slot); return 1; }
         break;
     case 0x16a2:
         slot = func_ov002_0228c864(self->owner, mask, func_ov002_0228dda8);
-        if (slot >= 0) { func_ov002_0223dcc0(self, self->owner, slot); return 1; }
+        if (slot >= 0) { Ov002_AddTarget(self, self->owner, slot); return 1; }
         break;
     }
     return func_ov002_0228d898(self, 1 - (self->owner ^ self->reverse));

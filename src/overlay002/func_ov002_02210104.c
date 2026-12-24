@@ -3,8 +3,8 @@
 extern void func_ov002_0220eb00(void *self, int *out);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern void func_ov002_021df818(void *self, int side, int val);
-extern void func_ov002_021e05fc(int side, int val);
+extern int Ov002_DealEffectDamage(void *self, int side, int val);
+extern void Ov002_QueueGainLifePoints(int side, int val);
 
 #define BIT0(x)  (((unsigned)((x) << 31)) >> 31)
 
@@ -22,22 +22,22 @@ int func_ov002_02210104(Self02210104 *self, int unused1) {
 
     side = 1 - BIT0(self->f_2);
     if (local[side] < 0) {
-        func_ov002_021df818(self, side, -local[side]);
+        Ov002_DealEffectDamage(self, side, -local[side]);
     }
 
     side = BIT0(self->f_2);
     if (local[side] < 0) {
-        func_ov002_021df818(self, side, -local[side]);
+        Ov002_DealEffectDamage(self, side, -local[side]);
     }
 
     side = BIT0(self->f_2);
     if (local[side] > 0) {
-        func_ov002_021e05fc(side, local[side]);
+        Ov002_QueueGainLifePoints(side, local[side]);
     }
 
     side = 1 - BIT0(self->f_2);
     if (local[side] > 0) {
-        func_ov002_021e05fc(side, local[side]);
+        Ov002_QueueGainLifePoints(side, local[side]);
     }
 
     func_ov002_021e2c5c();

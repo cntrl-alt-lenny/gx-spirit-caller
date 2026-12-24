@@ -1,4 +1,4 @@
-/* func_0202b3e8: thunk — tail-call `func_0202df24(0xfa7, arg)`.
+/* func_0202b3e8: thunk — tail-call `Card_HasSameName(0xfa7, arg)`.
  *
  * 4 insns + 2 pool words = 0x18 bytes.
  *
@@ -7,14 +7,14 @@
  * shape, different id constants.
  *
  * The indirect tail call via `ldr ip, =sym; bx ip` is peculiar —
- * direct `b func_0202df24` would also reach (11KB delta). mwcc at
+ * direct `b Card_HasSameName` would also reach (11KB delta). mwcc at
  * -O4 may emit this form for tail-calls where the callee is in a
  * different source object but same section. Testing to see whether
  * C produces the expected shape.
  */
 
-extern int func_0202df24(int id, int arg);
+extern int Card_HasSameName(int id, int arg);
 
 int func_0202b3e8(int arg) {
-    return func_0202df24(0xfa7, arg);
+    return Card_HasSameName(0xfa7, arg);
 }

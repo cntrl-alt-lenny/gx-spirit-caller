@@ -13,7 +13,7 @@ typedef struct {
     node_02031ebc_t *tail;
 } list_02031ebc_t;
 
-extern void func_02032014(list_02031ebc_t *l, void *p);
+extern int func_02032014(list_02031ebc_t *l, void *p);
 
 void func_02031ebc(list_02031ebc_t *l, node_02031ebc_t *n) {
     if (n->prev != 0) {

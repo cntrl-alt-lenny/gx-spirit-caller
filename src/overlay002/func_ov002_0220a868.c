@@ -1,9 +1,9 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern char data_ov002_022cf17c[];
-extern int func_ov002_021ca2b8(int a);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_0223f6c4(void *p);
-extern int func_ov002_022536e8(int a, int b, int c);
+extern int Ov002_CountListableCards(int a, int b, int c);
 
 typedef struct {
     u16 id;
@@ -23,10 +23,10 @@ typedef struct {
 } Card;
 
 int func_ov002_0220a868(Card *c) {
-    if (func_ov002_021ca2b8(c->player) == 0)
+    if (Ov002_CanSpecialSummon(c->player) == 0)
         return 0;
     if (*(int *)(data_ov002_022cf17c + (c->player & 1) * 0x868) == 0) {
-        if (func_ov002_022536e8(c->player, c->id, func_ov002_0223f6c4(c)) == 0)
+        if (Ov002_CountListableCards(c->player, c->id, func_ov002_0223f6c4(c)) == 0)
             return 0;
     }
     if (c->type == 0x16 && c->f9 == c->player && c->lvl <= 4 && c->f16

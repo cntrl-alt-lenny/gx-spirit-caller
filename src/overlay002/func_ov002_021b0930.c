@@ -18,8 +18,8 @@ extern int func_ov002_02279b84(void);
 extern int func_ov002_021b141c(void);
 extern int func_ov002_021e73a4(void);
 extern int func_ov002_021b04c8(void);
-extern void func_ov002_02269b90(void);
-extern void func_ov002_021b08a8(void);
+extern int func_ov002_02269b90(void);
+extern int func_ov002_021b08a8(void);
 
 /* func_ov002_021b0930: early-out gate (cd73c.f8==3 tail-calls cd54;
  * cd0c/e0/cd968-bit0 gate returns 1) followed by a 6-way "first nonzero

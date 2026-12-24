@@ -11,7 +11,7 @@ typedef struct Config {
     void *(*alloc)(void *, unsigned int);
     void (*free)(int,int,int);
 } Config;
-extern char *data_0219db98;
+extern char *gDwcLogin;
 extern int data_0219db94;
 extern void *data_0219db9c;
 extern int DWCi_Acc_IsAuthentic(void *p);
@@ -33,25 +33,25 @@ void func_02047b94(void *cb, int arg) {
     MI_CpuFill8(&config,0,0x48);
     data_0219db9c=cb;
     data_0219db94=arg;
-    if (DWCi_Acc_IsAuthentic(*(void **)(data_0219db98+0x1c))) {
-        DWCi_Acc_LoginIdToUserName(*(char **)(data_0219db98+0x1c)+0x10,*(u32 *)(*(char **)(data_0219db98+0x1c)+0x24),data_0219db98+0x248);
+    if (DWCi_Acc_IsAuthentic(*(void **)(gDwcLogin+0x1c))) {
+        DWCi_Acc_LoginIdToUserName(*(char **)(gDwcLogin+0x1c)+0x10,*(u32 *)(*(char **)(gDwcLogin+0x1c)+0x24),gDwcLogin+0x248);
     } else {
-        if (!DWCi_Acc_IsValidLoginId(data_0219db98+0x3c)) {
-            if (DWCi_Acc_CheckConsoleUserId(*(char **)(data_0219db98+0x1c)+4))
-                *(Tri *)(data_0219db98+0x3c)=*(Tri *)(*(char **)(data_0219db98+0x1c)+4);
-            else DWCi_Acc_CreateTempLoginId(data_0219db98+0x3c);
+        if (!DWCi_Acc_IsValidLoginId(gDwcLogin+0x3c)) {
+            if (DWCi_Acc_CheckConsoleUserId(*(char **)(gDwcLogin+0x1c)+4))
+                *(Tri *)(gDwcLogin+0x3c)=*(Tri *)(*(char **)(gDwcLogin+0x1c)+4);
+            else DWCi_Acc_CreateTempLoginId(gDwcLogin+0x3c);
         } else {
-            DWCi_Acc_SetPlayerId(data_0219db98+0x3c,(int)((OS_GetTick()*0x5d588b656c078965ULL+0x269ec3ULL)>>32));
+            DWCi_Acc_SetPlayerId(gDwcLogin+0x3c,(int)((OS_GetTick()*0x5d588b656c078965ULL+0x269ec3ULL)>>32));
         }
-        DWCi_Acc_LoginIdToUserName(data_0219db98+0x3c,*(u32 *)(data_0219db98+0xc),data_0219db98+0x248);
+        DWCi_Acc_LoginIdToUserName(gDwcLogin+0x3c,*(u32 *)(gDwcLogin+0xc),gDwcLogin+0x248);
     }
-    func_02094688(*(void **)(data_0219db98+0x10),&config,(func_0204591c(*(unsigned short **)(data_0219db98+0x10))<<1)+2);
-    strcpy(config.text,data_0219db98+0x251);
+    func_02094688(*(void **)(gDwcLogin+0x10),&config,(func_0204591c(*(unsigned short **)(gDwcLogin+0x10))<<1)+2);
+    strcpy(config.text,gDwcLogin+0x251);
     config.alloc=func_0204547c;
     config.free=func_0204543c;
     handle=func_0204545c(0,0x1c10,4);
-    *(void **)(data_0219db98+0x24)=handle;
-    *(u64 *)(data_0219db98+0x28)=OS_GetTick();
+    *(void **)(gDwcLogin+0x24)=handle;
+    *(u64 *)(gDwcLogin+0x28)=OS_GetTick();
     func_020404dc(&config,handle);
 }
 

@@ -9,41 +9,41 @@ PackShop gOv008_Shop = {0};
 int Ov008_InitPackShop(void) {
     int i;
 
-    if (data_021040ac.part == 0) {
+    if (gSharedState.part == 0) {
         u16 seed;
 
         MIi_CpuClearFast(0, &gOv008_Shop, sizeof(PackShop));
-        seed = data_021040ac.frame;
+        seed = gSharedState.frame;
         gOv008_Shop.random = seed;
-        func_02005bfc(ENGINE_MAIN | ENGINE_SUB);
-        func_02005ee0();
-        func_02001a34(0x24);
-        func_02001d68(data_02104f4c.language);
-        func_0202adf8(gOv008_Shop.gameText);
-        func_0202ae1c(data_02104f4c.language);
-        func_0202c070(data_02104f4c.language);
-        func_0202c24c(gOv008_Shop.packText);
-        func_0202c270(data_02104f4c.language);
-        if (func_0201a4dc() == 1) {
+        SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
+        Touch_Init();
+        Text_LoadHalfWidthFonts(0x24);
+        Text_SetLanguage(gSave.language);
+        CardData_SetWork(gOv008_Shop.gameText);
+        CardData_Load(gSave.language);
+        GameText_Load(gSave.language);
+        PackText_SetWork(gOv008_Shop.packText);
+        PackText_Load(gSave.language);
+        if (Store_GetClerk() == 1) {
             gOv008_Shop.fromTome = 1;
         }
-        if (data_02104f4c.unk90c != 0) {
+        if (gSave.unk90c != 0) {
             for (i = 0; i < PACKS; i++) {
-                if (data_02104f4c.packs[i].state != PACK_NOT_ON_SALE
-                        && data_02104f4c.packs[i].stock != 0) {
+                if (gSave.packs[i].state != PACK_NOT_ON_SALE
+                        && gSave.packs[i].stock != 0) {
                     break;
                 }
             }
             if (i >= PACKS) {
-                func_02009dec();
-                func_02009e9c();
+                PackShop_PlanDelivery();
+                PackShop_TakeDelivery();
             }
         }
         Ov008_FindPacksOnSale();
         Ov008_LoadPacks();
         Ov008_InitScreens();
         Ov008_InitInfo();
-        data_021040ac.part = data_021040ac.part + 1;
+        gSharedState.part = gSharedState.part + 1;
         return 0;
     } else {
         Ov008_InitPackList();

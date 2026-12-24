@@ -1,7 +1,7 @@
 #include <nitro/cps_big.h>
 
-extern void *(*data_0219eee0)(int);
-extern void (*data_0219ef0c)(void *);
+extern void *(*gCpsAlloc)(int);
+extern void (*gCpsFree)(void *);
 extern void exit_computebound(int id);
 extern int enter_computebound(void);
 extern void CPSi_char_from_big(unsigned char *out, unsigned short *in, int length, int capacity);
@@ -26,7 +26,7 @@ void decrypt_premaster_secret(unsigned char *out, unsigned char *in, Key *key)
     if (key == 0) return;
     if (key->length == 0) return;
     n = (key->length << 1) / 2 + 1;
-    a = data_0219eee0(n * 20);
+    a = gCpsAlloc(n * 20);
     if (a == 0) return;
     b = a + n;
     c = b + n;
@@ -59,5 +59,5 @@ void decrypt_premaster_secret(unsigned char *out, unsigned char *in, Key *key)
         CPSi_big_div(0, c, b, g, n, h);
     }
     CPSi_char_from_big(out, g, 0x30, n);
-    data_0219ef0c(a);
+    gCpsFree(a);
 }

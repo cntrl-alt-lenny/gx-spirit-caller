@@ -1,8 +1,6 @@
-/* func_ov006_021c51a4: constant-one predicate.
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c51a4(int unused0) {
+/* Nothing to do: the script player draws the page. */
+int Ov006_DrawPackPage(PackPage *page) {
     return 1;
 }

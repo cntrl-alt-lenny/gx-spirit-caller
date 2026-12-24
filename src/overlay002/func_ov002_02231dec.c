@@ -6,11 +6,11 @@ struct node {
  u16 pad6:6; u16 val:9; u16 rest4:1;
 };
 
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern int func_ov002_0223de94(struct node *arg0, int arg1);
-extern int func_ov002_0223df38(void *self, int i, int *out);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern unsigned short Ov002_GetTargetSlot(struct node *arg0, int arg1);
+extern int Ov002_IsTargetStillThere(void *self, int i, int *out);
 extern int func_ov002_0225764c(void *self, int a, int b);
-extern int func_ov002_0226b11c(int a, int b);
+extern void func_ov002_0226b11c(int a, int b);
 int func_ov002_02231dec(struct node *self) {
  int owner = self->owner & 1;
  int slot = self->slot;
@@ -19,13 +19,13 @@ int func_ov002_02231dec(struct node *self) {
  int a, b;
  if (self->val != e->index * 2 + e->player) return 0;
  if (data_ov002_022cf16c.players[owner].slots[slot].active == 0) return 0;
- if (func_ov002_0223df38(self, 0, 0)) {
-  r = func_ov002_0223de94(self, 0);
+ if (Ov002_IsTargetStillThere(self, 0, 0)) {
+  r = Ov002_GetTargetSlot(self, 0);
   a = (u8)r;
   b = (u8)((u16)r >> 8);
   if (func_ov002_0225764c(self, a, b)) {
    owner = self->owner;
-   func_ov002_021d59cc(a, b, (u8)owner | ((u8)self->slot << 8), 6, self->owner);
+   Ov002_QueueAddSlotEffect(a, b, (u8)owner | ((u8)self->slot << 8), 6, self->owner);
    func_ov002_0226b11c(a, b);
   }
  }

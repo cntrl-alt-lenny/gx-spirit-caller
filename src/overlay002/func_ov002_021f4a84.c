@@ -11,11 +11,11 @@ extern struct State data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 extern int func_ov002_021fdc08(struct Card *self);
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_02257b48(void *p, void *q);
+extern int Ov002_CanActivateEffect(void *p, void *q);
 extern int func_ov002_0227ddf8(struct Card *self);
 extern int func_ov002_021ae4bc(int self, int idx);
 extern void func_ov002_0226b094(int arg0, int arg1);
-extern void func_ov002_021df62c(int arg0, int arg1, int idx);
+extern void Ov002_QueueCardActivation(int arg0, int arg1, int idx);
 int func_ov002_021f4a84(struct Card *self, void *arg) {
  int player = self->player ^ self->other;
  switch(data_ov002_022ce288.state) {
@@ -24,7 +24,7 @@ int func_ov002_021f4a84(struct Card *self, void *arg) {
    func_ov002_021ae400(player,0x107);
    return -1;
   }
-  if (!func_ov002_02257b48(self,arg)) return -1;
+  if (!Ov002_CanActivateEffect(self,arg)) return -1;
   if (data_ov002_022cd744[player] == 1) {
    data_ov002_022cf16c.dialogResult = func_ov002_0227ddf8(self);
   } else {
@@ -50,7 +50,7 @@ int func_ov002_021f4a84(struct Card *self, void *arg) {
    ++data_ov002_022ce288.state;
    return 0;
   }
-  func_ov002_021df62c(self->player,self->slot,self->index);
+  Ov002_QueueCardActivation(self->player,self->slot,self->index);
   return 1;
  case 2: return -1;
  }

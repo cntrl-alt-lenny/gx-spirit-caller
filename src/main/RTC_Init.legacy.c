@@ -12,7 +12,7 @@ typedef struct {
 extern unsigned short data_021a8434;
 extern State data_021a8438;
 extern void PXI_SetFifoRecvCallback(int a0, void *cb);
-extern void RtcCommonCallback(void);
+extern void RtcCommonCallback(int unused, unsigned int message, int error);
 
 void RTC_Init(void) {
     if (data_021a8434 != 0) {

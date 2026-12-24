@@ -74,8 +74,10 @@ SYMBOL_RE = re.compile(
 # Line format in config/<ver>/**/relocs.txt, e.g.
 #   from:0x02000814 kind:arm_call to:0x02000a78 module:main
 #   from:0x021aa4cc kind:load     to:0x021b1d4c module:overlay(5)
+#   from:0x021cace8 kind:load to:0x021d3188 add:-0x11 module:overlay(11)
 RELOC_RE = re.compile(
-    r"from:0x(?P<src>[0-9a-fA-F]+)\s+kind:(?P<kind>\w+)\s+to:0x(?P<dest>[0-9a-fA-F]+)\s+module:(?P<module>\S+)"
+    r"from:0x(?P<src>[0-9a-fA-F]+)\s+kind:(?P<kind>\w+)\s+to:0x(?P<dest>[0-9a-fA-F]+)"
+    r"(?:\s+add:(?P<add>-?0x[0-9a-fA-F]+))?\s+module:(?P<module>\S+)"
 )
 
 
@@ -126,6 +128,7 @@ class Reloc:
     dest_addr: int
     dest_module: str     # normalized: "main"/"itcm"/"dtcm"/"ovNNN"
     kind: str
+    offset: int = 0      # `add:`; the original means dest_addr + offset
 
 
 @dataclass
@@ -244,7 +247,8 @@ def parse_symbols_file(path: Path, module: str) -> list[Symbol]:
 
 def parse_relocs_file(path: Path, src_module: str) -> list[Reloc]:
     """Parse one relocs.txt into a list of Reloc objects.
-    Silently returns [] if the file doesn't exist."""
+    Silently returns [] if the file doesn't exist; an offset in an
+    unknown form raises ValueError."""
     if not path.is_file():
         return []
     out: list[Reloc] = []
@@ -255,6 +259,8 @@ def parse_relocs_file(path: Path, src_module: str) -> list[Reloc]:
                 continue
             m = RELOC_RE.match(line)
             if not m:
+                if "add:" in line:
+                    raise ValueError(f"{path}: unknown form of add: {line[:120]!r}")
                 continue
             out.append(Reloc(
                 src_addr=int(m["src"], 16),
@@ -262,6 +268,7 @@ def parse_relocs_file(path: Path, src_module: str) -> list[Reloc]:
                 dest_addr=int(m["dest"], 16),
                 dest_module=parse_module_destination(m["module"]),
                 kind=m["kind"],
+                offset=int(m["add"] or "0", 16),
             ))
     return out
 

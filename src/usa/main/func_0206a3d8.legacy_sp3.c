@@ -3,14 +3,13 @@ typedef struct { char pad[8]; int f8; unsigned short fc; } obj_020684b4_t;
 typedef struct { char pad[0x18]; int table; } rec_02068b54_t;
 typedef struct { int name, kind; } Entry;
 typedef struct { int f0, f4; char *entries; char pad[0x78]; int strings[0x100]; char pad2[0x24]; unsigned short kind; } Context;
-extern void *func_0205405c(char *s, int index);
-extern int func_020540cc(void *p);
+extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *p);
 extern unsigned char func_02068428(void *p);
 extern void func_02068430(void *p, unsigned char value);
 extern void func_02068438(void *p, int value);
 extern void func_02068440(obj_020684b4_t *p, int a, unsigned short b);
 extern void func_0206844c(void *p, unsigned char value);
-/* Original caller supplies r2 although the current C callee ignores it. */
 extern void func_02068aa8(void *p0, void *p1, int value);
 extern void func_02068ae0(rec_02068b54_t *rec, int name, int value);
 extern int func_020aace8(const char *s);
@@ -40,9 +39,9 @@ int func_0206a3d8(Context *ctx, void *rec, unsigned char *s, int n, int indexed)
         func_02068438(rec, value);
     }
     if (flags & 0x40) {
-        count = func_020540cc(ctx->entries);
+        count = DArray_GetCount(ctx->entries);
         for (i = 0; i < count; i++) {
-            Entry *entry = func_0205405c(ctx->entries, i);
+            Entry *entry = DArray_GetItem(ctx->entries, i);
             switch (entry->kind) {
             case 1:
                 func_02068aa8(rec, (void *)entry->name, *s);

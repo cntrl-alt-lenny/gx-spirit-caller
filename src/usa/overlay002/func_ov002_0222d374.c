@@ -4,11 +4,10 @@ struct Obj { u16 id; u16 pad[3]; u16 values[2]; };
 struct State { char pad[0x5a8]; int state; int count; };
 extern struct State data_ov002_022ce1a8;
 
-extern int func_ov002_021b9a84(int unused0);
-/* Original caller supplies only r0 and r1 to the four-argument thunk. */
-extern int func_ov002_021d8198();
-extern int func_ov002_021e277c(int arg0);
-extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
+extern int Ov002_GetCardWordByCopy(int unused0);
+extern int Ov002_AddDeckCardToHand(int a, int b);
+extern void Ov002_QueueDeckShuffle(int arg0);
+extern int Ov002_ListCards(int ctx, int card_id, int arg2);
 extern void func_ov002_0226af64(int arg0);
 extern void func_ov002_0226b0a4(int arg0, int arg1, int arg2);
 int func_ov002_0222d374(struct Obj *self) {
@@ -21,7 +20,7 @@ int func_ov002_0222d374(struct Obj *self) {
         self->values[1] = 0;
         return 0x7f;
     case 0x7f:
-        if (func_ov002_022535a4(side, self->id, 0) == 0) return 0x79;
+        if (Ov002_ListCards(side, self->id, 0) == 0) return 0x79;
         func_ov002_0226b0a4(side, self->id, 0);
         return 0x7e;
     case 0x7e:
@@ -36,12 +35,12 @@ int func_ov002_0222d374(struct Obj *self) {
         return 0x77;
     case 0x77:
         if (self->values[side] != 0) {
-            func_ov002_021d8198(side, func_ov002_021b9a84(self->values[side]));
+            Ov002_AddDeckCardToHand(side, Ov002_GetCardWordByCopy(self->values[side]));
         }
         return ++data_ov002_022ce1a8.count < 2 ? 0x77 : 0x6e;
     case 0x6e:
-        func_ov002_021e277c(data_ov002_022cf08c.turnPlayer);
-        func_ov002_021e277c(1 - data_ov002_022cf08c.turnPlayer);
+        Ov002_QueueDeckShuffle(data_ov002_022cf08c.turnPlayer);
+        Ov002_QueueDeckShuffle(1 - data_ov002_022cf08c.turnPlayer);
         return 0;
     default:
         return 0;

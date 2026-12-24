@@ -1,6 +1,6 @@
 /* func_0205d9a0: teardown. If p->_0x8 is set, free its _0x8 and _0xc subobjects
  * (nulling each), then free _0x8 itself and null it. Then func_02059d90(p),
- * free _0x10 (null), free _0x18 (null).  func_020453b4 is the free helper
+ * free _0x10 (null), free _0x18 (null).  GsMem_Free is the free helper
  * (only r0 is set at each call site, so a 1-arg decl reproduces the codegen).
  *
  *   r4=p; r0=[r4,#8]; cmp r0,#0; beq .L
@@ -27,21 +27,21 @@ struct node {
     void  *_0x18;      /* +0x18 */
 };
 
-extern void func_020453b4(void *p);   /* free; real sig has 3 unused tail args */
+extern void GsMem_Free(void *p);   /* free; real sig has 3 unused tail args */
 extern void func_02059d90(node_t *p);
 
 void func_0205d9a0(node_t *p) {
     if (p->sub != 0) {
-        func_020453b4(p->sub->_0x8);
+        GsMem_Free(p->sub->_0x8);
         p->sub->_0x8 = 0;
-        func_020453b4(p->sub->_0xc);
+        GsMem_Free(p->sub->_0xc);
         p->sub->_0xc = 0;
-        func_020453b4(p->sub);
+        GsMem_Free(p->sub);
         p->sub = 0;
     }
     func_02059d90(p);
-    func_020453b4(p->_0x10);
+    GsMem_Free(p->_0x10);
     p->_0x10 = 0;
-    func_020453b4(p->_0x18);
+    GsMem_Free(p->_0x18);
     p->_0x18 = 0;
 }

@@ -7,7 +7,7 @@ typedef unsigned char u8;
 extern u32 data_021a633c;
 extern u32 data_021a634c;
 extern u32 data_021a6350;
-extern int data_0210249c;
+extern int gGxDmaChannel;
 
 static inline void copySync(int handle, const void *src, void *dst, u32 size) {
     if (handle != -1 && size > 0x30) {
@@ -39,9 +39,9 @@ void GX_LoadTex(const void *src, u32 offset, u32 size) {
         u32 n = data_021a6350 - offset;
         dst = (void *)(data_021a633c + offset);
         dst2 = (void *)data_021a634c;
-        copySync(data_0210249c, src, dst, n);
-        copyAsync(data_0210249c, (const u8 *)src + n, dst2, size - n);
+        copySync(gGxDmaChannel, src, dst, n);
+        copyAsync(gGxDmaChannel, (const u8 *)src + n, dst2, size - n);
         return;
     }
-    copyAsync(data_0210249c, src, dst, size);
+    copyAsync(gGxDmaChannel, src, dst, size);
 }

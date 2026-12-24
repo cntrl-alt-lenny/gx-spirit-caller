@@ -3,8 +3,9 @@ typedef struct {
     unsigned short unused : 15;
 } halfword_bit0_t;
 
-extern int func_ov002_0223dda4(void *b, int zero);
-extern int func_ov002_022574e0(void *a, int lo, int hi);
+struct node;
+extern unsigned short Ov002_GetTargetSlot(struct node *b, int zero);
+extern int Ov002_EffectFitsSlot(void *a, int lo, int hi);
 
 int func_ov002_0228abac(void *a, void *b) {
     if (b == 0) {
@@ -18,10 +19,10 @@ int func_ov002_0228abac(void *a, void *b) {
         }
     }
     {
-        int result = func_ov002_0223dda4(b, 0);
+        int result = Ov002_GetTargetSlot(b, 0);
         unsigned short val16 = (unsigned short)result;
         int lo = result & 0xff;
         int hi = (val16 >> 8) & 0xff;
-        return func_ov002_022574e0(a, lo, hi);
+        return Ov002_EffectFitsSlot(a, lo, hi);
     }
 }

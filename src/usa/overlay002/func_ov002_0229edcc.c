@@ -12,7 +12,7 @@ typedef struct {
     bits_t flags;
     short count;
 } state_t;
-extern int func_ov002_021c9424(int player, int kind, int extra);
+extern int Ov002_GetRawCardIdAt(int player, int kind, int extra);
 extern int func_ov002_021c97ac(int player, int kind, int extra);
 extern void func_ov002_0229d074(obj_t *p, int arg1, bits_t *arg2);
 void func_ov002_0229edcc(state_t *p) {
@@ -22,13 +22,13 @@ void func_ov002_0229edcc(state_t *p) {
         p->flags.c = (unsigned short)(p->flags.b == 13 ? 0 : p->count - 1);
         p->flags.d = (unsigned short)func_ov002_021c97ac(p->flags.a, p->flags.b, p->flags.c);
         p->flags.e = 0;
-        func_ov002_0229d074(&p->first, func_ov002_021c9424(p->flags.a, p->flags.b, p->flags.c), &p->flags);
+        func_ov002_0229d074(&p->first, Ov002_GetRawCardIdAt(p->flags.a, p->flags.b, p->flags.c), &p->flags);
         if (p->count > 1) {
             flags = p->flags;
             flags.c = (unsigned short)(flags.b == 13 ? 1 : p->count - 2);
             flags.d = (unsigned short)func_ov002_021c97ac(flags.a, flags.b, flags.c);
             flags.e = 0;
-            func_ov002_0229d074(&p->second, func_ov002_021c9424(flags.a, flags.b, flags.c), &flags);
+            func_ov002_0229d074(&p->second, Ov002_GetRawCardIdAt(flags.a, flags.b, flags.c), &flags);
         }
     } else {
         p->first.f_0 = 0;

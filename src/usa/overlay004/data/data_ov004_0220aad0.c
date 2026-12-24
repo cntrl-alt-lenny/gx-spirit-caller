@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov004_0220aad0 = 0x302020;
+int gOv004_EmptyAddressGroup = 0x302020;

@@ -9,7 +9,7 @@
  *     mov r0, #0x0
  *     bx  lr
  *
- * Same shape as func_020190d0 but with unsigned compares (`blo`/`movls`
+ * Same shape as Weekday_IsMondayToFriday but with unsigned compares (`blo`/`movls`
  * instead of `blt`/`movle`).
  */
 

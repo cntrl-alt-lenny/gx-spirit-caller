@@ -1,4 +1,4 @@
-extern char data_021a84c0[];
+extern char gCartridgeState[];
 extern int data_021a8ae0;
 extern int data_021a8b00;
 extern void CARDi_InitCommon(void);
@@ -6,7 +6,7 @@ extern int CARDi_GetRomAccessor(void);
 extern void CARD_InitPulledOutCallback(void);
 
 void CARD_Init(void) {
-    char *base = data_021a84c0;
+    char *base = gCartridgeState;
     if (*(int *)(base + 0x114) != 0)
         return;
     *(int *)(base + 0x114) = 1;

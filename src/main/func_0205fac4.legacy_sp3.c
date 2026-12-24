@@ -16,15 +16,15 @@ typedef struct {
     int x140;
 } Stream;
 
-extern int func_020453e8(int a);
-extern void func_0205ffc0(void *p, char *msg);
+extern int GsMem_Alloc(int a);
+extern void Gpi_SetErrorString(void *p, char *msg);
 extern char data_02100e20[];
 
 int func_0205fac4(void *pp, Stream **out, int id) {
-    Stream *s = (Stream *)func_020453e8(0x144);
+    Stream *s = (Stream *)GsMem_Alloc(0x144);
 
     if (s == 0) {
-        func_0205ffc0(pp, data_02100e20);
+        Gpi_SetErrorString(pp, data_02100e20);
         return 1;
     }
     memset(s, 0, 0x144);
@@ -37,13 +37,13 @@ int func_0205fac4(void *pp, Stream **out, int id) {
     s->x20 = 0;
     s->x24 = 0;
     s->cap = 0x1000;
-    s->buf = (char *)func_020453e8(s->cap + 1);
+    s->buf = (char *)GsMem_Alloc(s->cap + 1);
     if (s->buf != 0) {
         s->x13c = 0;
         s->x140 = 0;
         *out = s;
         return 0;
     }
-    func_0205ffc0(pp, data_02100e20);
+    Gpi_SetErrorString(pp, data_02100e20);
     return 1;
 }

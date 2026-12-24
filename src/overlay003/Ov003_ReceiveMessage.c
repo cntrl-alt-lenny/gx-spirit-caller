@@ -4,16 +4,16 @@
 int Ov003_ReceiveMessage(void) {
     u16 message[16];
 
-    if (func_02034784() == LINK_NONE) {
+    if (Link_GetKind() == LINK_NONE) {
         return 1;
     }
-    if (func_020347b8() == 0) {
+    if (Link_IsConnected() == 0) {
         return 0;
     }
     {
         JankenData *data = &gOv003_SceneState;
 
-        if (func_020349ec(MESSAGE_CHANNEL, message) == 0) {
+        if (Link_Receive(MESSAGE_CHANNEL, message) == 0) {
             return 1;
         }
         switch (message[0]) {

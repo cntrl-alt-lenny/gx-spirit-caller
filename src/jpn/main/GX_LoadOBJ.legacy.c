@@ -2,11 +2,11 @@
 
 typedef unsigned int u32;
 
-extern int data_021023bc;
+extern int gGxDmaChannel;
 
 #define DMA_COPY(src, dst, len) \
-    if (data_021023bc != -1 && (len) > 0x30) { \
-        MI_DmaCopy32(data_021023bc, src, dst, len); \
+    if (gGxDmaChannel != -1 && (len) > 0x30) { \
+        MI_DmaCopy32(gGxDmaChannel, src, dst, len); \
     } else { \
         Copy32(src, dst, len); \
     }

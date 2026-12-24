@@ -8,7 +8,7 @@ typedef struct {
     u16 rest : 1;
 } Obj;
 extern int func_ov002_0223f6c4(Obj *self);
-extern int func_ov002_022536e8(void *self, int arg1, int arg2);
+extern int Ov002_CountListableCards(void *self, int arg1, int arg2);
 extern int func_ov002_02280df4(Obj *self, int side, int excluded, int mode);
 extern int func_ov002_02291160(Obj *self, int arg);
 int func_ov002_02294478(Obj *self, int arg) {
@@ -19,7 +19,7 @@ int func_ov002_02294478(Obj *self, int arg) {
         return 0;
     } else {
         int value = func_ov002_0223f6c4(self);
-        return func_ov002_022536e8(self->side ^ self->flip, self->f0, value) > 0;
+        return Ov002_CountListableCards(self->side ^ self->flip, self->f0, value) > 0;
     }
 }
 

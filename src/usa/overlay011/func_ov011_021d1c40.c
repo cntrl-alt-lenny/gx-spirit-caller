@@ -18,64 +18,64 @@ typedef struct {
     u32 end284:8;
     u32 hi284:4;
 } State;
-extern State data_ov011_021d3f5c;
-extern unsigned func_ov011_021ca5cc(void);
-extern void func_ov011_021cb154(void);
-extern int func_ov011_021cc734(void);
-extern void func_ov011_021cce78(void);
-extern void func_ov011_021ccf08(void);
-extern void func_ov011_021cdad0(void);
-extern void func_ov011_021ce280(void);
-extern void func_ov011_021cef38(void);
-extern void func_ov011_021cef84(void);
-extern int func_ov011_021cef9c(void);
-extern int func_ov011_021d1a58(void);
-extern void func_ov011_021d1a80(int idx);
-void func_ov011_021d1c40(void) {
-    State *s = &data_ov011_021d3f5c;
+extern State gOv011_Map;
+extern unsigned Ov011_HasNewHighlight(void);
+extern void Ov011_UpdateChoice(void);
+extern int Ov011_SpendPathTime(void);
+extern void Ov011_ScrollToTarget(void);
+extern void Ov011_ScrollToPlayer(void);
+extern void Ov011_ClearPath(void);
+extern void Ov011_GoToArea(void);
+extern void Ov011_StartWalking(void);
+extern void Ov011_EndWalking(void);
+extern int Ov011_HasArrived(void);
+extern int Ov011_IsStillWalking(void);
+extern void Ov011_GoToGoal(int idx);
+void Ov011_UpdateGoal(void) {
+    State *s = &gOv011_Map;
     switch (s->state) {
     case 1:
-        if (func_ov011_021ca5cc() == 0) s->state = 0;
+        if (Ov011_HasNewHighlight() == 0) s->state = 0;
         break;
     case 2:
-        if (func_ov011_021cef9c() != 0) s->state = 0;
+        if (Ov011_HasArrived() != 0) s->state = 0;
         break;
     case 3:
         if ((s->mode274 == 0 && s->value274 == 20) ||
             (s->mode274 == 1 && s->value274 == 0)) {
-            func_ov011_021cef84();
+            Ov011_EndWalking();
             s->value268 = s->value284;
             s->state = 4;
         }
         break;
     case 4:
-        if (func_ov011_021ca5cc() == 0) {
+        if (Ov011_HasNewHighlight() == 0) {
             s->flags280 |= 0x200;
-            func_ov011_021cb154();
-            func_ov011_021cef38();
+            Ov011_UpdateChoice();
+            Ov011_StartWalking();
             s->state = 5;
         }
         break;
     case 5:
-        if (func_ov011_021cef9c() != 0) {
-            func_ov011_021cef84();
-            func_ov011_021cc734();
-            func_ov011_021cdad0();
-            func_ov011_021ce280();
-            func_ov011_021ccf08();
+        if (Ov011_HasArrived() != 0) {
+            Ov011_EndWalking();
+            Ov011_SpendPathTime();
+            Ov011_ClearPath();
+            Ov011_GoToArea();
+            Ov011_ScrollToPlayer();
             s->state = 6;
         }
         break;
     case 6:
         if ((s->mode274 == 0 && s->value274 == 20) ||
             (s->mode274 == 1 && s->value274 == 0)) {
-            func_ov011_021d1a80(s->idx284);
+            Ov011_GoToGoal(s->idx284);
             s->state = 7;
         }
         break;
     case 7:
-        if (func_ov011_021d1a58() == 0) {
-            func_ov011_021cce78();
+        if (Ov011_IsStillWalking() == 0) {
+            Ov011_ScrollToTarget();
             s->flags270 &= ~0x10000000;
             s->state = 0;
             s->end284 = 0;

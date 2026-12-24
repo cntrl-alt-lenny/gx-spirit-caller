@@ -14,7 +14,7 @@ void Ov003_AddFigurePart(Janken *janken, int side, int part, int animation, int 
     int *offsets;
 
     if (duelist == DUELIST_CHAZZ_2) {
-        if (data_02104f4c.chapter >= 23) {
+        if (gSave.chapter >= 23) {
             lower = 32;
         }
     }
@@ -48,18 +48,18 @@ void Ov003_AddFigurePart(Janken *janken, int side, int part, int animation, int 
         offsets = table.y;
         if (part == PART_SPIRIT) {
             position[0] = FX(janken->figureX - 56);
-            position[1] = FX(lower + 64 + offsets[(data_021040ac.frame >> 3) & 7]);
+            position[1] = FX(lower + 64 + offsets[(gSharedState.frame >> 3) & 7]);
         } else {
             int y = 96;
 
-            if (func_0201942c(duelist)) {
-                y += table.y[(data_021040ac.frame >> 3) & 7];
+            if (Duelist_IsSpirit(duelist)) {
+                y += table.y[(gSharedState.frame >> 3) & 7];
             }
             position[0] = FX(janken->figureX);
             position[1] = FX(y);
         }
         firstCell = janken->figures[side].sprites[part][animation]->cell;
-        func_0201e964(engine, firstCell + cell * CELL_SIZE, position, 0, 0, 0, order, priority,
+        SpriteList_AddCell(engine, firstCell + cell * CELL_SIZE, position, 0, 0, 0, order, priority,
             picture << 7, palette * EXTENDED_PALETTE_SIZE, 0, 0);
     }
 }

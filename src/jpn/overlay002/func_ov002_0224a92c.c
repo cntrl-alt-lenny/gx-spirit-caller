@@ -1,10 +1,10 @@
 #include "../game/ov002_duel.h"
 
-extern unsigned int func_0202b83c(int id);
-extern int func_0202e1e0(int x);
-extern int func_ov002_021b9048(int a, int b);
-extern void func_ov002_02253370(int player, int kind, int idx);
-void func_ov002_0224a92c(int player, int card) {
+extern unsigned int Card_GetAttribute(int id);
+extern int Card_IsMonster(int x);
+extern int Ov002_CardHasAttribute(int a, int b);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+void func_ov002_0224a92c(int player, int card, int unused2) {
     int idx = 0;
     Ov002CardWord *row;
     Ov002Player *base;
@@ -16,10 +16,10 @@ void func_ov002_0224a92c(int player, int card) {
         do {
             unsigned int id = row->id;
             unsigned int attr;
-            if (func_0202e1e0(id) != 0) {
-                attr = func_0202b83c(card);
-                if (func_ov002_021b9048(id, attr) != 0) {
-                func_ov002_02253370(player, 14, idx);
+            if (Card_IsMonster(id) != 0) {
+                attr = Card_GetAttribute(card);
+                if (Ov002_CardHasAttribute(id, attr) != 0) {
+                Ov002_AddToCardList(player, 14, idx);
             }
             }
             idx++;

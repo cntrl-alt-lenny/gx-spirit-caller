@@ -11,17 +11,16 @@ typedef struct { Card card; char pad[16]; } Slot;
 typedef struct { char pad[0x30]; Slot slots[5]; char tail[0x7d4]; } Side;
 extern Side data_ov002_022cf08c[];
 extern char data_ov002_022d0eb8[];
-extern short data_020bee8c[];
-extern void func_020060f4(int *,int *);
-extern unsigned int func_02006178(void);
+extern short gSinCosTable[];
+extern void Touch_GetPoint(int *,int *);
+extern unsigned int Touch_IsHeld(void);
 extern void MTX_Rot22_(int,int,int);
 extern int FX_Atan2Idx(int,int);
 extern int func_ov002_021be1f8(int,int,int);
 extern int func_ov002_0229d1b8(void *);
 extern void *func_ov002_022a61e8(char *,int,int,int);
 extern Point func_ov002_022a6cc8(char *,int,int,int);
-/* Original caller supplies self although the existing definition takes no arguments. */
-extern int func_ov002_022a8558();
+extern int func_ov002_022a8558(int unused0);
 #define I(o) (*(int *)(self+(o)))
 void func_ov002_022a9008(char *self) {
  int angle;
@@ -38,7 +37,7 @@ void func_ov002_022a9008(char *self) {
  if (I(0x620)>=3) {
   { Point t; t=func_ov002_022a6cc8(self,I(0x628),I(0x62c),0); start=t; }
   if (I(0x620)==3) {
-   if (func_ov002_022a8558(self)!=0 && func_02006178()!=0) func_020060f4(&end.x,&end.y);
+   if (func_ov002_022a8558(self)!=0 && Touch_IsHeld()!=0) Touch_GetPoint(&end.x,&end.y);
    else { Bits *b=(Bits *)(self+0x590); Point t; t=func_ov002_022a6cc8(self,b->side,b->kind,b->idx); end=t; }
   } else {
    if (I(0x634)>4) { Point t; t=func_ov002_022a6cc8(self,I(0x630),7,0); end=t; }
@@ -55,7 +54,7 @@ void func_ov002_022a9008(char *self) {
    x=start.x+(I(0x624)-128)*(end.x-start.x)/128;
    y=y+(I(0x624)-128)*(end.y-y)/128;
   }
-  MTX_Rot22_((int)mat,data_020bee8c[(angle>>4)*2],data_020bee8c[(angle>>4)*2+1]);
+  MTX_Rot22_((int)mat,gSinCosTable[(angle>>4)*2],gSinCosTable[(angle>>4)*2+1]);
   x-=(angle>0 && angle<=0x8000 ? 1 : 0);
   y-=(angle>0x4000 && angle<=0xc000 ? 1 : 0);
   ev.packed=(ev.packed&0xfe00ff00)|((y-16)&255)|((u32)((x-16)<<23)>>7);

@@ -7,8 +7,8 @@ int Ov021_DrawStaffRollLine(StaffRoll *roll, int row, int line) {
     int place = row % ROLL_ROWS;
     char *tiles = G2S_GetBG3CharPtr() + 2 * TILE_SIZE;
 
-    func_02001d0c(&roll->text, 30, 32);
-    func_02001d68(LANGUAGE_JAPANESE);
+    Text_InitArea(&roll->text, 30, 32);
+    Text_SetLanguage(LANGUAGE_JAPANESE);
     MIi_CpuClearFast(0, tiles + place * ROW_SIZE, ROW_SIZE);
     if (line < 0) {
         return 1;
@@ -21,13 +21,13 @@ int Ov021_DrawStaffRollLine(StaffRoll *roll, int row, int line) {
         if (text < 0) {
             return 1;
         }
-        string = (data_021040ac.version == 0 ? gOv021_RollTextsJapanese
+        string = (gSharedState.version == 0 ? gOv021_RollTextsJapanese
                                              : gOv021_RollTextsEnglish)[text];
-        x = 120 - func_020054a4(string, ROLL_FONT) / 2;
+        x = 120 - Text_GetWidth(string, ROLL_FONT) / 2;
         if (x < 1) {
             x = 1;
         }
-        func_02005088(&roll->text, string, tiles, x, place * 16 + 1, ROLL_FONT);
+        Text_DrawWithOutline(&roll->text, string, tiles, x, place * 16 + 1, ROLL_FONT);
         return 1;
     }
 }

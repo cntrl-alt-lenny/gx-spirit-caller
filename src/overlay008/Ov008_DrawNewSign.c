@@ -2,7 +2,7 @@
 
 /* The sign on a new pack, in the player's language. It has another look for the newest packs. */
 void Ov008_DrawNewSign(int x, int y, int state) {
-    u32 language = data_02104f4c.language;
+    u32 language = gSave.language;
     int look;
 
     if (state <= PACK_OLD) {

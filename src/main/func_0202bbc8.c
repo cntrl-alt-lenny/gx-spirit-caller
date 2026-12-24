@@ -1,6 +1,6 @@
-/* func_0202bbc8: thunk — `func_0202bc38(a, 4, b)` (a in r0, b was in r1).
+/* func_0202bbc8: thunk — `Card_SetMark(a, 4, b)` (a in r0, b was in r1).
  *
- *     ldr ip, =func_0202bc38
+ *     ldr ip, =Card_SetMark
  *     mov r2, r1            ; b → r2
  *     mov r1, #4            ; const → r1
  *     bx  ip
@@ -8,8 +8,8 @@
  * 4 insns + 1 pool = 0x14 bytes.
  */
 
-extern void func_0202bc38(int a, int n, int b);
+extern void Card_SetMark(int a, int n, int b);
 
 void func_0202bbc8(int a, int b) {
-    func_0202bc38(a, 4, b);
+    Card_SetMark(a, 4, b);
 }

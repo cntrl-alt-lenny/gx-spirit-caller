@@ -107,11 +107,11 @@ the ledger. The ones you run yourself:
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
 | `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
 | `progress.py --version <ver>` | The progress number any report quotes |
-| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version`. `--batch <file>` renames many at once: one `<old><TAB><new>` a line, one plan, one write |
+| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version`. `--list <file>` renames many at once: one `<old><TAB><new>` a line, all or nothing; first with `--dry-run` |
 | `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it for both after EUR changed. A rename: `rename_symbol.py --version eur --cascade` first, then this for both regions |
 | `port_to_region.py` | Porting one EUR match to USA or JPN by fingerprint |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |
-| `check_relocs_kept.py --base <ref>` | After editing any `relocs.txt`: a line that is gone hides a flaw, so it needs a reason in `tools/relocs_exceptions.txt`. Prints each line whose overlay was newly named, for the reviewer; CI runs it |
+| `check_relocs_kept.py --base <ref>` | After editing any `relocs.txt`: a line that is gone hides a flaw, so it needs a reason in `tools/relocs_exceptions.txt`. Prints each line whose overlay was newly named, for the reviewer; CI runs it. A line may have an offset, `to:0x021d3188 add:-0x11`: the original means the sum. **Never run `dsd format` on a config with such a line:** it writes `add:0xffffffef`, which dsd itself cannot read |
 | `check_call_mismatches.py [--version <ver>] [--list] [--write]` | To find calls whose arguments or result do not fit our definition of the function. A list to work from, not a check yet; `--write` renews `docs/ledger/call-mismatches.tsv` |
 | `check_open_relocs.py [--version <ver>]` | After editing `relocs.txt` or naming a symbol of another overlay: a name taken from an open `overlays(...)` line is a guess. Known ones are warnings (`tools/open_relocs_baseline.txt`, which only shrinks); CI runs it |
 | `check_match_invariants.py --version <ver>` | After changing `src/` or `config/` |
@@ -197,12 +197,57 @@ project Codex trusts.
 | Tool          | Version      | Notes                                                |
 |---------------|--------------|------------------------------------------------------|
 | `mwccarm`     | `2.0/sp1p5`  | Default; decomp.me id `mwcc_30_131`. Per-TU alternatives by filename suffix: `*.sp1p2.c` uses `2.0/sp1p2` (same epilogue as the default, for drafts that sp1p5 makes a few words too long); `*.legacy.c` uses `1.2/sp2p3` (two-step `pop {regs, lr}; bx lr` epilogue); `*.legacy_sp3.c` uses `1.2/sp4` (`sub sp, #4` prologue with a `pop {regs, pc}` epilogue; the suffix is historical, from when the tier used `1.2/sp3`); `*.thumb.c` uses `1.2/base` (Thumb code, with `#pragma thumb on`); see [`docs/compiler-quirks.md`](docs/compiler-quirks.md) |
-| `mwldarm`     | `2.0/sp1p5`  | ships alongside `mwccarm`                             |
+| `mwldarm`, `mwasmarm` | `2.0/sp1p5`  | ships alongside `mwccarm`                             |
 | `dsd`         | `v0.11.0`    | [ds-decomp](https://github.com/AetiasHax/ds-decomp); macOS arm64 + Linux + Windows |
-| `objdiff-cli` | `v2.7.1`     | per-function diffing; macOS/Linux/Windows            |
-| `wibo`        | `0.6.16`     | Linux-only PE loader for the Win32 toolchain         |
+| `objdiff-cli` | `v2.7.1`     | [objdiff releases](https://github.com/encounter/objdiff/releases), per-function diffing            |
+| `wibo`        | `0.6.16`     | [wibo releases](https://github.com/decompals/wibo/releases), Linux only         |
 | `ninja`       | any recent   | build driver                                         |
 | Python        | 3.11+        | match-statements & PEP 604 unions                    |
+
+### Tool sources and offline installation
+
+The compiler, assembler and linker share one download at
+`http://decomp.aetias.com/files/mwccarm.zip`. The build calls this bundle
+`latest`. HTTP does not authenticate the server. The bundle's original
+source and permission to redistribute it remain unknown.
+
+The downloader uses GitHub release assets for dsd, objdiff-cli and wibo at
+the tags above. For the optional ARM assembler and objdump it uses
+[xPack Arm GCC releases](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases)
+with the supplied tag. Both installed Windows binaries contain the version
+string `2.45.1.20251203`. The exact xPack archive tag is unconfirmed.
+
+[`tools/tool_hashes.json`](tools/tool_hashes.json) records SHA-256 values
+from this project's installed build tools. These are local reference values.
+They cannot establish publisher authenticity or licensing.
+
+* On every host the downloader checks the five compiler executables above,
+  the default assembler and linker, and each tier's `lmgr8c.dll`. Those
+  executables reference that DLL. No separate licence file was present.
+* On Windows x86-64 it also checks dsd and the two xPack executables and
+  eight DLLs installed under `bin/`. No objdiff-cli, wibo or other host
+  binaries were available to hash. Unlisted tools print a warning and
+  retain their existing download behaviour.
+* The downloader checks unpacked bytes before installing listed files or
+  running the binutils version checks. Changing the tag does not bypass the
+  hashes. A compiler cache marker triggers a fresh check when the downloader
+  runs. Ninja can skip the downloader for up-to-date outputs. Extra files
+  already on disk are outside this check.
+
+To restore from a local copy, run one of these from the repository root,
+replacing the example path. `--local` always reads that copy, even with a
+cache marker, and never contacts the server.
+
+```text
+python tools/download_tool.py mwccarm latest --path tools --local backup/mwccarm.zip
+python tools/download_tool.py mwccarm latest --path tools --local backup/mwccarm
+python tools/download_tool.py dsd v0.11.0 --path dsd.exe --local backup/dsd.exe
+```
+
+The compiler ZIP or folder can contain `mwccarm/` or start with the version
+directories. For Windows x86-64 binutils use the release ZIP or a directory
+containing `bin/`. A missing or different file stops installation. Check the
+named file against a known build copy before considering a hash update.
 
 ## Conventions
 

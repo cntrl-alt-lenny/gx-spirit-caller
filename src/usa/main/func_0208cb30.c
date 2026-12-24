@@ -22,8 +22,8 @@
  *
  *   - 0208cb30: bic #0x80000000, helper disableBankForX_, data 021a623c
  *   - 0208cb58: bic #0x40000000, helper disableBankForX_, data 021a623a
- *   - 0208cd60: bic #0x80000000, helper resetBankForX_, data 021a623c
- *   - 0208cd88: bic #0x40000000, helper resetBankForX_, data 021a623a
+ *   - GX_ResetBankForSubOBJExtPltt: bic #0x80000000, helper resetBankForX_, data 021a623c
+ *   - GX_ResetBankForSubBGExtPltt: bic #0x40000000, helper resetBankForX_, data 021a623a
  *
  * Pool word 0x04001000 = DISPCNT (DS NDS9 display control register).
  *

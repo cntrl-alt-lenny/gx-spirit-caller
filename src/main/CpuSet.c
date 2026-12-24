@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-asm void CpuSet(void) {
+asm void CpuSet(const void *src, void *dst, unsigned int lenMode) {
     nofralloc
     swi 0xb
     bx  lr

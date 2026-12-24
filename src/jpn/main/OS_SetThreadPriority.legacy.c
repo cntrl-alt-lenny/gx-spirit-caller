@@ -2,11 +2,11 @@
 
 extern void OSi_InsertThreadToList(void *a0);
 extern void OSi_RescheduleThread(void);
-extern char data_021a62f0[];
+extern char gOsThreadInfo[];
 extern char data_021a6300[];
 
 int OS_SetThreadPriority(char *a0, void *a1) {
-    char *cur = *(char **)(data_021a62f0 + 0x8);
+    char *cur = *(char **)(gOsThreadInfo + 0x8);
     char *prev = 0;
     int state = OS_DisableIrq();
 
@@ -22,7 +22,7 @@ int OS_SetThreadPriority(char *a0, void *a1) {
 
     if (*(void **)(cur + 0x70) != a1) {
         if (prev == 0) {
-            *(char **)(data_021a62f0 + 0x8) = *(char **)(a0 + 0x68);
+            *(char **)(gOsThreadInfo + 0x8) = *(char **)(a0 + 0x68);
         } else {
             *(char **)(prev + 0x68) = *(char **)(a0 + 0x68);
         }

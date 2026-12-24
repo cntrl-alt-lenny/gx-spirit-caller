@@ -3,13 +3,13 @@
 /* Before STEP_FADE_OUT, which ends the scene. */
 #define FADE_OUT() \
     if (SYSTEM_WORK()->noFade == 0) { \
-        func_ov000_021ab660(0, 16); \
+        Ov000_FadeOut(0, 16); \
     }
 /* Back to the menu of places. */
 #define LEAVE_PLACE() \
-    func_ov000_021af334(); \
+    Ov000_HideWindow(); \
     work->step++;                       /* no use: the next step is set below */ \
-    func_ov000_021aec2c(1); \
+    Ov000_ShowFinger(1); \
     work->step = STEP_HIDE_WINDOW_2
 
 /* Third step: the menu of places, the picture of a place, and the scripts there. Returns 1 when the
@@ -25,28 +25,28 @@ int Ov013_UpdateAcademy(void) {
     Ov000Task *task;
     char *path;
 
-    data_ov000_021c7304.flags |= 0x40;
+    gOv000_DefaultCamera.flags |= 0x40;
     Ov013_ScrollBackgrounds();
     gOv013_Scene.work.scrollX -= FX(1) / 2;
 
     switch (gOv013_Scene.work.step) {
     case STEP_CHOOSE_PLACE:
-        if (data_02103fcc.result != 0) {
+        if (gSharedState.result != 0) {
             /* Back from the shop, or from another scene that began in a place. */
-            switch (data_02103fcc.result - 1) {
+            switch (gSharedState.result - 1) {
             case PLACE_STORE:
             case PLACE_REFERENCE_ROOM:
                 work->cameBack = 1;
                 break;
             }
-            Ov013_GoToPlace(data_02103fcc.result - 1, 1);
+            Ov013_GoToPlace(gSharedState.result - 1, 1);
             work->fade = 0;
             work->step = STEP_SHOW_PICTURE;
-            data_02103fcc.result = 0;
+            gSharedState.result = 0;
             break;
         }
-        if (func_ov000_021ae380() != 0) {
-            a = func_ov000_021ae3a0();
+        if (Ov000_IsMenuDone() != 0) {
+            a = Ov000_GetMenuChoice();
             if (a == 0) {
                 FADE_OUT();
                 work->step = STEP_FADE_OUT;
@@ -62,18 +62,18 @@ int Ov013_UpdateAcademy(void) {
                     Ov013_OpenPlaceMenu(work->page);
                 } else {
                     Ov013_GoToPlace(a, 0);
-                    func_ov000_021af334();
+                    Ov000_HideWindow();
                     work->step++;
                 }
             }
         }
         break;
     case STEP_HIDE_WINDOW:
-        if (func_ov000_021af28c() == 0) {
+        if (Ov000_IsWindowMoving() == 0) {
             work->fade = 255;
-            func_ov000_021ab3dc(1, PLANE_BG0);
-            func_ov000_021ab4f8(1, PLANE_BG0, PLANE_BG1);
-            func_ov000_021ab5a8(1, 0, 16);
+            Ov000_ShowPlanes(1, PLANE_BG0);
+            Ov000_AddBlendPlanes(1, PLANE_BG0, PLANE_BG1);
+            Ov000_SetBlendWeights(1, 0, 16);
             work->step++;
         }
         break;
@@ -83,42 +83,42 @@ int Ov013_UpdateAcademy(void) {
             a = 0;
         }
         b = 255 - a;
-        func_ov000_021ab5a8(1, b * 16 / 255, 16 - b * 16 / 255);
+        Ov000_SetBlendWeights(1, b * 16 / 255, 16 - b * 16 / 255);
         work->fade = (u8)a;
         if (a == 0) {
             work->step++;
         }
         break;
     case STEP_ARRIVE:
-        func_ov000_021ab54c(1, PLANE_BG0, 0);
-        func_0201c144(3);
-        func_0201960c(work->place + ACADEMY_FIRST_PLACE);
-        func_ov000_021aec2c(1);
+        Ov000_RemoveBlendPlanes(1, PLANE_BG0, 0);
+        StoryEvent_SetTrigger(3);
+        SysWork_SetPlace(work->place + ACADEMY_FIRST_PLACE);
+        Ov000_ShowFinger(1);
         if (func_0201be58() != 0 || func_0201bf0c() != 0) {
-            func_ov000_021b20ac(0);
-            func_0201c64c();
-            func_ov000_021b11b8(SCRIPT_WORK()->script);
-            func_ov000_021aec2c(0);
+            Ov000_SetScriptMenuBack(0);
+            Story_PrepareScript();
+            Ov000_StartScript(SCRIPT_WORK()->script);
+            Ov000_ShowFinger(0);
             work->storyShown = 1;
             work->step++;
-            func_ov000_021af304();
+            Ov000_ShowWindow();
         } else {
             path = 0;
-            func_ov000_021b20ac(1);
-            func_ov000_021adb50(9);
+            Ov000_SetScriptMenuBack(1);
+            Ov000_SetNameColour(9);
             switch (work->place) {
             case PLACE_STORE:
                 if (work->cameBack) {
                     work->scripts = 0;
                 } else {
-                    work->scripts = func_0201a5c0(0);
+                    work->scripts = Store_ChooseScripts(0);
                 }
                 break;
             case PLACE_REFERENCE_ROOM:
                 if (work->cameBack) {
                     work->scripts = 0;
                 } else {
-                    work->scripts = func_0201a80c(0);
+                    work->scripts = ReferenceRoom_ChooseScripts(0);
                 }
                 break;
             default:
@@ -127,15 +127,15 @@ int Ov013_UpdateAcademy(void) {
                 }
                 break;
             }
-            func_ov000_021aec2c(0);
+            Ov000_ShowFinger(0);
             if (path) {
-                func_ov000_021b12cc(path);
+                Ov000_RunScriptFile(path);
             }
-            func_ov000_021ab54c(1, PLANE_BG0, 0);
+            Ov000_RemoveBlendPlanes(1, PLANE_BG0, 0);
             work->script = 0;
             if (work->scripts != 0) {
                 work->step = STEP_START_ARRIVAL;
-                func_ov000_021af304();
+                Ov000_ShowWindow();
             } else if (work->storyShown) {
                 LEAVE_PLACE();
                 work->storyShown = 0;
@@ -143,13 +143,13 @@ int Ov013_UpdateAcademy(void) {
                 LEAVE_PLACE();
             } else {
                 work->step = STEP_PLACE_MENU;
-                func_ov000_021af304();
+                Ov000_ShowWindow();
             }
         }
         break;
     case STEP_STORY:
-        if (func_ov000_021b1340() != 0) {
-            if (func_02018b14() != 0) {
+        if (Ov000_IsScriptDone() != 0) {
+            if (SysWork_GetNextScene() != 0) {
                 FADE_OUT();
                 work->step = STEP_FADE_OUT;
             } else {
@@ -161,14 +161,14 @@ int Ov013_UpdateAcademy(void) {
         while (!(work->scripts & (1 << work->script))) {
             work->script++;
         }
-        func_0201aa60(work->script, arrivalPath);
+        Academy_GetScriptPath(work->script, arrivalPath);
         work->scripts &= ~(1 << work->script);
         work->script++;
-        func_ov000_021b12cc(arrivalPath);
+        Ov000_RunScriptFile(arrivalPath);
         work->step++;
         break;
     case STEP_ARRIVAL:
-        if (func_ov000_021b1340() != 0) {
+        if (Ov000_IsScriptDone() != 0) {
             if (work->scripts != 0) {
                 work->step = STEP_START_ARRIVAL;
             } else if (Ov013_StartPlaceScript() == 0) {
@@ -200,14 +200,14 @@ int Ov013_UpdateAcademy(void) {
                 if (SYSTEM_WORK()->preLists == 0) {
                     work->scripts &= ~(1 << work->script);
                 }
-                func_0201a738(work->script, afterwardsPath);
+                Store_GetScriptPath(work->script, afterwardsPath);
                 break;
             case SCRIPT_PRE_CARD:
                 /* And for each card. */
-                if (!(func_0201a5c0(1) & SCRIPT_PRE_CARD)) {
+                if (!(Store_ChooseScripts(1) & SCRIPT_PRE_CARD)) {
                     work->scripts &= ~(1 << work->script);
                 }
-                func_0201a738(work->script, afterwardsPath);
+                Store_GetScriptPath(work->script, afterwardsPath);
                 break;
             case SCRIPT_CL_TT_1:
             case SCRIPT_CL_TT_2:
@@ -215,23 +215,23 @@ int Ov013_UpdateAcademy(void) {
             case SCRIPT_CL_TU_1:
             case SCRIPT_CL_TU_2:
             case SCRIPT_CL_TU_3:
-                func_0201a8e0(a);
+                ReferenceRoom_GiveCard(a);
                 work->scripts &= ~(1 << work->script);
-                func_0201a990(work->script, afterwardsPath);
+                ReferenceRoom_GetScriptPath(work->script, afterwardsPath);
                 work->script++;
                 break;
             default:
-                func_0201aa60(work->script, afterwardsPath);
+                Academy_GetScriptPath(work->script, afterwardsPath);
                 work->scripts &= ~(1 << work->script);
                 work->script++;
                 break;
             }
-            func_ov000_021b12cc(afterwardsPath);
+            Ov000_RunScriptFile(afterwardsPath);
             work->step++;
         }
         break;
     case STEP_AFTERWARDS:
-        if (func_ov000_021b1340() != 0) {
+        if (Ov000_IsScriptDone() != 0) {
             if (work->scripts != 0) {
                 work->step = STEP_START_AFTERWARDS;
             } else {
@@ -241,43 +241,43 @@ int Ov013_UpdateAcademy(void) {
         }
         break;
     case STEP_PLACE_MENU:
-        if (func_ov000_021ae380() != 0) {
-            a = func_ov000_021ae3a0();
+        if (Ov000_IsMenuDone() != 0) {
+            a = Ov000_GetMenuChoice();
             if (a == 3 || a == 0) {
                 /* The player leaves the place. */
                 switch (work->place) {
                 case PLACE_STORE:
-                    work->scripts = func_0201a5c0(1);
+                    work->scripts = Store_ChooseScripts(1);
                     work->step = STEP_START_AFTERWARDS;
                     work->script = 0;
                     break;
                 case PLACE_REFERENCE_ROOM:
-                    work->scripts = func_0201a80c(1);
+                    work->scripts = ReferenceRoom_ChooseScripts(1);
                     work->step = STEP_START_AFTERWARDS;
                     work->script = 0;
                     break;
                 default:
-                    func_ov000_021af334();
+                    Ov000_HideWindow();
                     work->step++;
-                    func_ov000_021aec2c(1);
+                    Ov000_ShowFinger(1);
                     break;
                 }
             } else {
                 FADE_OUT();
                 work->step = STEP_FADE_OUT;
-                func_ov000_021aec2c(1);
+                Ov000_ShowFinger(1);
             }
-        } else if (func_ov000_021b1340() != 0) {
-            func_ov000_021af334();
+        } else if (Ov000_IsScriptDone() != 0) {
+            Ov000_HideWindow();
             work->step++;
-            func_ov000_021aec2c(1);
+            Ov000_ShowFinger(1);
         }
         break;
     case STEP_HIDE_WINDOW_2:
-        if (func_ov000_021af28c() == 0) {
+        if (Ov000_IsWindowMoving() == 0) {
             work->fade = 255;
-            func_ov000_021ab3dc(1, PLANE_BG0);
-            func_ov000_021ab4f8(1, PLANE_BG0, PLANE_BG1);
+            Ov000_ShowPlanes(1, PLANE_BG0);
+            Ov000_AddBlendPlanes(1, PLANE_BG0, PLANE_BG1);
             work->step++;
         }
         break;
@@ -286,18 +286,18 @@ int Ov013_UpdateAcademy(void) {
         if (a < 0) {
             a = 0;
         }
-        func_ov000_021ab5a8(1, a * 16 / 255, 16 - a * 16 / 255);
+        Ov000_SetBlendWeights(1, a * 16 / 255, 16 - a * 16 / 255);
         work->fade = (u8)a;
         if (a == 0) {
-            func_ov000_021af304();
-            func_ov000_021ab40c(1, PLANE_BG0);
+            Ov000_ShowWindow();
+            Ov000_HidePlanes(1, PLANE_BG0);
             work->step++;
         }
         break;
     case STEP_BACK_TO_MENU:
-        if (func_ov000_021af28c() == 0) {
+        if (Ov000_IsWindowMoving() == 0) {
             Ov013_OpenPlaceMenu(work->page);
-            func_ov000_021adc64(func_0202c06c(TEXT_THIS_IS_THE_CAMPUS), 0);
+            Ov000_DrawText(GameText_Get(TEXT_THIS_IS_THE_CAMPUS), 0);
             work->step = STEP_CHOOSE_PLACE;
         }
         break;
@@ -310,28 +310,28 @@ int Ov013_UpdateAcademy(void) {
                 FADE_OUT();
                 work->step = STEP_FADE_OUT;
             } else {
-                char *heading = func_ov000_021b1d54(
-                    func_0202c06c(roomMenus.menus[a].heading + TEXT_ROOM_HEADINGS));
+                char *heading = Ov000_FillInNames(
+                    GameText_Get(roomMenus.menus[a].heading + TEXT_ROOM_HEADINGS));
 
-                func_ov000_021ae288(c, heading, func_ov000_021b1d54(
-                    func_0202c06c(roomMenus.menus[a].choices + TEXT_ROOM_CHOICES)), 1);
+                Ov000_OpenMenu(c, heading, Ov000_FillInNames(
+                    GameText_Get(roomMenus.menus[a].choices + TEXT_ROOM_CHOICES)), 1);
                 work->step++;
             }
             work->timer = 0;
         }
         break;
     case STEP_ROOM_CHOICE:
-        if (func_ov000_021ae380() != 0) {
-            a = func_ov000_021ae3a0();
+        if (Ov000_IsMenuDone() != 0) {
+            a = Ov000_GetMenuChoice();
             if (a != 0) {
                 if (work->roomObject == 4) {
                     switch (a) {        /* the bed */
                     case 1:
-                        func_ov000_021b12cc(gOv013_PathSave);
+                        Ov000_RunScriptFile(gOv013_PathSave);
                         work->step = STEP_ROOM_SCRIPT;
                         break;
                     case 2:
-                        func_ov000_021b12cc(gOv013_PathSleep);
+                        Ov000_RunScriptFile(gOv013_PathSleep);
                         work->step = STEP_ROOM_SCRIPT;
                         break;
                     }
@@ -345,13 +345,13 @@ int Ov013_UpdateAcademy(void) {
         }
         break;
     case STEP_FADE_OUT:
-        if (func_ov000_021ab5ec() != 0) {
+        if (Ov000_IsFadeOver() != 0) {
             done = 1;
         }
         break;
     case STEP_ROOM_SCRIPT:
-        if (func_ov000_021b1340() != 0) {
-            func_ov000_021adc64(func_0202c06c(TEXT_THIS_IS_YOUR_ROOM), 1);
+        if (Ov000_IsScriptDone() != 0) {
+            Ov000_DrawText(GameText_Get(TEXT_THIS_IS_YOUR_ROOM), 1);
             work->step = STEP_CHOOSE_PLACE;
         }
         break;
@@ -366,14 +366,14 @@ int Ov013_UpdateAcademy(void) {
 
     task = work->tasks;
     for (i = 0; (u32)i < 1; i++) {
-        func_ov000_021ac64c(task);
+        Ov000_DrawButton(task);
         task++;
     }
-    func_ov000_021b19c8();
-    func_02005e04(ENGINE_MAIN);
-    func_02005e04(ENGINE_SUB);
-    func_02005c84(ENGINE_MAIN);
-    func_02005c84(ENGINE_SUB);
-    func_ov000_021ab818();
+    Ov000_UpdateStory();
+    SpriteList_Send(ENGINE_MAIN);
+    SpriteList_Send(ENGINE_SUB);
+    SpriteList_Clear(ENGINE_MAIN);
+    SpriteList_Clear(ENGINE_SUB);
+    Ov000_UpdateScreens();
     return done;
 }

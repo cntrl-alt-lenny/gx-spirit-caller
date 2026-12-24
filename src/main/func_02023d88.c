@@ -24,7 +24,6 @@ struct F02023f4c {
     signed short fca;
     unsigned short fcc;
 };
-/* Fill32's assembly definition has no C parameters; its ABI uses r0-r2. */
 extern int func_02023eb8(Flags *o);
 extern int func_02023f28(char *p);
 extern int func_02023f4c(struct F02023f4c *self);

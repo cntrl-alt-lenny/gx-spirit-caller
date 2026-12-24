@@ -13,7 +13,7 @@ struct Ov002Self {
 };
 
 extern int func_ov002_021b3538(int player, int idx);
-extern int func_ov002_021d6718(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
+extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern int func_ov002_02226178(void *self, int a1);
 int func_ov002_02226b18(struct Ov002Self *self, int arg) {
     int player, idx, result;
@@ -25,7 +25,7 @@ int func_ov002_02226b18(struct Ov002Self *self, int arg) {
         if (self->field9 != slot->index * 2 + slot->player)
             return 0;
         result = func_ov002_021b3538(player, idx);
-        func_ov002_021d6718(self, result & 0xff, (((unsigned short)result) >> 8) & 0xff, 0, 0);
+        Ov002_TryChangePosition(self, result & 0xff, (((unsigned short)result) >> 8) & 0xff, 0, 0);
         return 0;
     }
     return func_ov002_02226178(self, arg);

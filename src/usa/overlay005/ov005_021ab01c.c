@@ -1,15 +1,5 @@
-/* func_ov005_021ab01c: chained pointer load.
- *
- *     ldr r0, [r0, #0x4]
- *     ldr r0, [r0, #0x4]
- *     bx  lr
- *
- * Reads pointer at [r0 + 4], then reads value at [that_pointer + 4].
- * Callsites treat the return as a count (cmp r0, #0; ble ...), so
- * this is likely "get size of the nested list at struct.field[4]".
- */
+#include "../game/ov005_core.h"
 
-int func_ov005_021ab01c(void *p) {
-    void *q = *(void **)((char *)p + 4);
-    return *(int *)((char *)q + 4);
+int Ov005_GetTreeItemCount(Tree *tree) {
+    return tree->header->count;
 }

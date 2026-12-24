@@ -1,7 +1,7 @@
 extern short data_020b4c6c[][8];
 extern unsigned short data_020b4a28[];
 extern int func_020a9828(void);
-int func_020117b0(int a, int b, int c, int d, int e) {
+int Deck_ChooseForPerson(int a, int b, int c, int d, int e) {
     int value = data_020b4c6c[a][b];
     unsigned short index;
     unsigned short *p;

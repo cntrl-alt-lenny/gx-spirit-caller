@@ -11,10 +11,10 @@ extern int func_ov002_02281b80(unsigned int player);
 extern int func_ov002_021ae434(int self,int a,int b,int c,int d,unsigned int flags);
 extern void func_ov002_0226afe0(int arg0,int arg1,int arg2);
 extern void func_ov002_0226b0a4(int arg0,int arg1,int arg2);
-extern void func_ov002_021e1780(int arg0,int idx,int arg2);
+extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int arg0,int idx,int arg2);
 extern void func_ov002_021ae320(int a,int b);
 extern void func_ov002_0226af64(int arg0);
-extern int func_ov002_021e277c(int arg0);
+extern void Ov002_QueueDeckShuffle(int arg0);
 int func_ov002_02223a84(struct Self *self,int unused1) {
  if (self->category==2) return func_ov002_022286d4((struct Ov002287Self *)self,unused1);
  switch(data_ov002_022ce1a8.state) {
@@ -35,7 +35,7 @@ int func_ov002_02223a84(struct Self *self,int unused1) {
   return 0x7d;
  case 0x7d:
   if (data_ov002_022cf08c.replyValues[0]) {
-   func_ov002_021e1780(1-self->side,data_ov002_022cf08c.replyValues[1],1);
+   Ov002_QueueRemoveFromPlayOrSendToGrave(1-self->side,data_ov002_022cf08c.replyValues[1],1);
    return 0x7b;
   }
   func_ov002_021ae320(self->side,0xd);
@@ -44,7 +44,7 @@ int func_ov002_02223a84(struct Self *self,int unused1) {
   func_ov002_0226af64(self->side);
   return 0x7b;
  case 0x7b:
-  func_ov002_021e277c(1-self->side);
+  Ov002_QueueDeckShuffle(1-self->side);
   return 0;
  }
  return 0;

@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_0202e2d4(int id);
+extern int Card_IsSpirit(int id);
 
 int func_ov002_0226ba08(int arg0, int arg1, int idx) {
     if (arg0 == D016C->f_d94)
@@ -9,7 +9,7 @@ int func_ov002_0226ba08(int arg0, int arg1, int idx) {
         goto fail;
     {
         int id = ((struct Ov002Slot *)((char *)data_ov002_022cf08c + (arg0 & 1) * 0x868 + idx * 4 + 288))->id;
-        if (func_0202e2d4(id) != 0)
+        if (Card_IsSpirit(id) != 0)
             return 0x800;
     }
 fail:

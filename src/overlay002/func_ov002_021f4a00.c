@@ -40,13 +40,13 @@ struct Func021f4a00Self {
 };
 
 extern int func_ov002_021f3ba0(struct Func021f4a00Self *self);
-extern int func_ov002_0226ae30(
+extern void func_ov002_0226ae30(
     unsigned int bit0,
     unsigned int z1,
     unsigned int z2,
     unsigned int z3);
 
-int func_ov002_021f4a00(struct Func021f4a00Self *self) {
+int func_ov002_021f4a00(struct Func021f4a00Self *self, int unused1) {
     if (self->f2.tag6 != 0x23) {
         int n = func_ov002_021f3ba0(self);
         if (n > 0) {

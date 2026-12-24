@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_ov002_021b8fcc(int player, int idx);
+extern int Ov002_IsTrapMonster(int player, int idx);
 extern int func_ov002_021c1ef0(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int one);
 
@@ -8,7 +8,7 @@ int func_ov002_021f0eb4(struct Ov002Self *self, int player, int idx) {
     struct Ov002Slot *slot;
 
     if (idx < 5) {
-        if (func_ov002_021b8fcc(player, idx) == 0)
+        if (Ov002_IsTrapMonster(player, idx) == 0)
             return 0;
     }
 

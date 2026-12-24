@@ -1,6 +1,6 @@
 extern int SOCLi_ReadUdpBuffer(void *self, int u1, int u2, unsigned short *port, unsigned int *addr, int a6);
 extern int SOCLi_ReadBuffer(void *self, int u1, int u2, unsigned short *port, unsigned int *addr, int a6);
-extern void SOCLi_ConsumeBuffer(void *self);
+extern int SOCLi_ConsumeBuffer(void *self);
 
 int SOCLi_ReadAndConsumeBuffer(void *self, int u1, int u2, unsigned short *port, unsigned int *addr, int a6, int flags) {
     char *p64 = *(char **)((char *)self + 0x64);

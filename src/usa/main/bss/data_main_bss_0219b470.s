@@ -5,8 +5,8 @@
         .global data_0219b470
 data_0219b470:
         .space 0x210
-        .global data_0219b680
-data_0219b680:
+        .global gSoundEntries
+gSoundEntries:
         .space 0x1e0
         .global data_0219b860
 data_0219b860:

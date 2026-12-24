@@ -1,14 +1,14 @@
-extern int func_02006bf0(void *table, int a, int b);
-extern void func_0201d428(void *buf);
-extern void func_0201e564(void *buf);
+extern int File_Load(void *table, int a, int b);
+extern int GraphicsLoad_Init(void *buf);
+extern int GraphicsLoad_Run(void *buf);
 extern void Task_Invoke(int handle);
 
 extern char data_ov002_022cb918[];
 
 void func_ov002_0229d710(void) {
     char local[40];
-    int handle = func_02006bf0(data_ov002_022cb918, 4, 0);
-    func_0201d428(local);
+    int handle = File_Load(data_ov002_022cb918, 4, 0);
+    GraphicsLoad_Init(local);
     {
         unsigned short flags = *(unsigned short *)(local + 0x14);
         flags = (flags & ~0xf) | 9;
@@ -22,6 +22,6 @@ void func_ov002_0229d710(void) {
         *(unsigned short *)(local + 0x14) = flags2;
         *(unsigned short *)(local + 0x10) = 0x200;
     }
-    func_0201e564(local);
+    GraphicsLoad_Run(local);
     Task_Invoke(handle);
 }

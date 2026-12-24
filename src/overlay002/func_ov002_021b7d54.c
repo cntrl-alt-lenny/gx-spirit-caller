@@ -13,14 +13,14 @@ struct node {
     u16 f18;
     union { int value; struct { unsigned pad:9; unsigned owner:1; unsigned rest:22; } bits; } f20;
 };
-extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
-extern int func_0202e234(int x);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
+extern int Card_IsMonster(int x);
 int func_ov002_021b7d54(struct node *self)
 {
     int result = 0;
     int i;
     for (i = 0; i < self->count; i++) {
-        int pair = func_ov002_0223de94(self, i);
+        int pair = Ov002_GetTargetSlot(self, i);
         u8 kind = (u8)((u16)pair >> 8);
         u8 owner = (u8)pair;
         if (kind == 14) result |= (self->owner != owner) + 1;
@@ -162,7 +162,7 @@ int func_ov002_021b7d54(struct node *self)
         result |= self->arr8[2] == 2;
         break;
     case 0x190a:
-        if (self->mode != 2 && func_0202e234(self->f20.value)) return 1;
+        if (self->mode != 2 && Card_IsMonster(self->f20.value)) return 1;
         break;
     }
     return result;

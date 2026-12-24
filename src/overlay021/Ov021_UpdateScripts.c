@@ -1,11 +1,11 @@
 #include "game/ov021_core.h"
 
-extern void func_0200ddc4(void);        /* moves the animations of the 3D objects on */
+extern void Object3d_Update(void);        /* moves the animations of the 3D objects on */
 
 int Ov021_UpdateScripts(void) {
-    func_0202111c();
+    ScriptPlayer_Update();
     if (gOv021_Credits.use3d != 0) {
-        func_0200ddc4();
+        Object3d_Update();
     }
     return 1;
 }

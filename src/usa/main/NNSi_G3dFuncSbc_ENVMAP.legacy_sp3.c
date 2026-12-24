@@ -12,7 +12,7 @@ struct Ctx {
 };
 extern int data_02102108[2];
 extern int data_0210210c;
-extern unsigned char data_021a17d8[];
+extern unsigned char gG3dGlobal[];
 extern int data_021a1824[];
 extern int data_021a1894[];
 extern void NNS_G3dGetCurrentMtx(void *a0, void *a1);
@@ -80,11 +80,11 @@ void NNSi_G3dFuncSbc_ENVMAP(Ctx *c)
             NNS_G3dGetCurrentMtx(0, matrix);
             e = 3;
             NNS_G3dGeBufferOP_N(0x10, &e, 1);
-            if (*(u32 *)(data_021a17d8 + 0xfc) & 1) {
+            if (*(u32 *)(gG3dGlobal + 0xfc) & 1) {
                 NNS_G3dGeBufferOP_N(0x1a, data_021a1824, 9);
                 NNS_G3dGeBufferOP_N(0x1a, data_021a1894, 9);
                 NNS_G3dGeBufferOP_N(0x1a, matrix, 9);
-            } else if (*(u32 *)(data_021a17d8 + 0xfc) & 2) {
+            } else if (*(u32 *)(gG3dGlobal + 0xfc) & 2) {
                 NNS_G3dGeBufferOP_N(0x1a, data_021a1824, 9);
                 NNS_G3dGeBufferOP_N(0x1a, matrix, 9);
             } else {

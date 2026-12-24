@@ -4,8 +4,8 @@ extern char data_021011ec[];
 extern char data_02101204[];
 extern int func_02054fbc(int, int, int *, int *);
 extern void func_02060430(int a, ...);
-extern void func_0205ff60(int *a0, int a1, int a2);
-extern void func_02058560(void *a0, int a1, int a2);
+extern void Gpi_SetError(int *a0, int a1, int a2);
+extern void Gpi_QueueError(void *a0, int a1, int a2);
 
 int func_0206015c(int *ctx, int arg, int *status) {
     int a = 0;
@@ -15,8 +15,8 @@ int func_0206015c(int *ctx, int arg, int *status) {
     r = func_02054fbc(arg, 0, &a, &b);
     if (r == -1) {
         func_02060430((int)ctx, data_021011a0);
-        func_0205ff60(ctx, 5, (int)data_021011b4);
-        func_02058560(ctx, 3, 1);
+        Gpi_SetError(ctx, 5, (int)data_021011b4);
+        Gpi_QueueError(ctx, 3, 1);
         return 3;
     }
     if (r > 0) {

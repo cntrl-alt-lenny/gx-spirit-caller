@@ -9,7 +9,7 @@ typedef struct {
 extern char data_02101430[];
 extern char data_02101448[];
 extern char data_02101454[];
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 void func_0206133c(buf_0206133c_t *b, int off, int n) {
     signed char *p;
@@ -18,10 +18,10 @@ void func_0206133c(buf_0206133c_t *b, int off, int n) {
         off = b->len - n;
     }
     if (off > b->len) {
-        func_020a6d54(data_02101430, data_02101448, 0, 0x4f);
+        Assert_Fail(data_02101430, data_02101448, 0, 0x4f);
     }
     if (n > b->len - off) {
-        func_020a6d54(data_02101454, data_02101448, 0, 0x50);
+        Assert_Fail(data_02101454, data_02101448, 0, 0x50);
     }
     p = (signed char *)b->data + off;
     memmove(p, p + n, b->len - off - n);

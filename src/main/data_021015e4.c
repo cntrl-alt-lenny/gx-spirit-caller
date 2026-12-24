@@ -6,7 +6,7 @@
  * This is the static/default instance of a manager object (message /
  * dialog subsystem, main-RAM address range 0x02066xxx-0x02068xxx).
  * data_021015e0 (src/main/data/data_021015e0.c) holds `void *` pointing
- * at this object; a constructor (func_02067684, still .s) either
+ * at this object; a constructor (func_02067684) either
  * heap-allocates a fresh 0x110-byte copy or, when called with a null
  * handle, falls back to using THIS static object directly
  * (`movs r5,r0; ldreq r5,_LIT0` where _LIT0 = data_021015e4). A
@@ -15,23 +15,23 @@
  * object's own literal value for that field.
  *
  * Field layout derived entirely from fixed-offset consumer access
- * (real .s call sites, not the array-stride method used for the rest
+ * (call sites, not the array-stride method used for the rest
  * of this campaign, since this is a single instance). Every consumer
  * cited below is a real, already-committed file under src/main/.
  *
  * 10 function-pointer fields were found (more than the 6 originally
  * estimated in cm-data-inference-3's summary) -- each individually
  * confirmed by its own `ldr rX,[[obj],#OFF]` immediately followed by
- * `blx rX` in a real committed .s file, with the base register traced
+ * `blx rX` in the original code, with the base register traced
  * back through its caller to confirm it is this object:
- *   +0x88/+0x8c/+0x90/+0x94/+0x98  func_020667e8.s, func_02066ae8.s
- *   +0x9c                          func_0206627c.s, func_02067438.s
- *   +0xa0/+0xa4                    func_02066650.s
- *   +0xa8                          func_02066d44.s (gated by func_0206627c.s)
- *   +0xd4                          func_0206627c.s
+ *   +0x88/+0x8c/+0x90/+0x94/+0x98  func_020667e8, func_02066ae8
+ *   +0x9c                          func_0206627c, func_02067438
+ *   +0xa0/+0xa4                    func_02066650
+ *   +0xa8                          func_02066d44 (gated by func_0206627c)
+ *   +0xd4                          func_0206627c
  * All 10 are NULL in this particular (static default) instance --
  * the callback registration itself happens only through the runtime
- * constructor's parameters (func_02067684.s stores ctor args a8..a13
+ * constructor's parameters (func_02067684 stores ctor args a8..a13
  * straight into +0x88..+0x9c), which this static object never runs
  * through. Every byte past the first 4 is 0 in the original literal;
  * only the sentinel `handle = -1` is non-zero.
@@ -42,20 +42,20 @@
  * verified via objdump, never hand-transcribed.
  */
 typedef struct {
-    int handle;             /* +0x00  -1 = inactive; ctor arg a2 (func_02067684.s);
+    int handle;             /* +0x00  -1 = inactive; ctor arg a2 (func_02067684);
                              * compared/passed as a resource handle by
-                             * func_02067354.s (destructor), func_02067438.s,
-                             * func_02067560.s */
+                             * func_02067354 (destructor), func_02067438,
+                             * func_02067560 */
     char name[0x40];        /* +0x04  ctor strcpy from arg a4 via strcpy.s;
-                             * appended by func_02066010.s's debug dump (`add r1,sl,#0x4`) */
+                             * appended by func_02066010's debug dump (`add r1,sl,#0x4`) */
     char field_44[0x40];    /* +0x44  ctor strcpy from stack arg a5; base pointer used by
-                             * func_02066e00.s / func_02066ee0.s string-append helpers;
+                             * func_02066e00 / func_02066ee0 string-append helpers;
                              * bounded by the +0x84 rng[] field starting immediately after */
     signed char rng[4];     /* +0x84  ctor fills via func_020a991c()%N loop (4 iterations);
-                             * read with ldrsb (signed) by func_0206627c.s's control-code
+                             * read with ldrsb (signed) by func_0206627c's control-code
                              * dispatch */
-    void *cb88;             /* +0x88  callback; ctor arg a8; blx'd in func_020667e8.s /
-                             * func_02066ae8.s as (code, dst, userData) */
+    void *cb88;             /* +0x88  callback; ctor arg a8; blx'd in func_020667e8 /
+                             * func_02066ae8 as (code, dst, userData) */
     void *cb8c;             /* +0x8c  callback; ctor arg a9; blx'd "mode 1" path as
                              * (code, count, dst, userData) */
     void *cb90;             /* +0x90  callback; ctor arg a10; blx'd "mode 2" path, same
@@ -64,32 +64,32 @@ typedef struct {
                              * (count, localBuf, userData) */
     void *cb98;             /* +0x98  callback; ctor arg a12; blx'd for mode 1/2 as
                              * (mode, userData) -> int */
-    void *cb9c;             /* +0x9c  callback; ctor arg a13; blx'd in func_0206627c.s
-                             * (control-code 0x5c) and func_02067438.s as (int, ptr, ptr) */
-    void *cba0;             /* +0xa0  callback; blx'd in func_02066650.s prefix-match path
+    void *cb9c;             /* +0x9c  callback; ctor arg a13; blx'd in func_0206627c
+                             * (control-code 0x5c) and func_02067438 as (int, ptr, ptr) */
+    void *cba0;             /* +0xa0  callback; blx'd in func_02066650 prefix-match path
                              * as (u32 packedWord, userData) */
-    void *cba4;             /* +0xa4  callback; blx'd in func_02066650.s fallback path as
+    void *cba4;             /* +0xa4  callback; blx'd in func_02066650 fallback path as
                              * (ptr, count, userData) */
-    void *cba8;             /* +0xa8  callback; blx'd in func_02066d44.s when the
-                             * +0x104/+0x108 cache key changes; func_0206627c.s gates the
+    void *cba8;             /* +0xa8  callback; blx'd in func_02066d44 when the
+                             * +0x104/+0x108 cache key changes; func_0206627c gates the
                              * whole func_02066d44 call on this field being non-NULL first */
-    int timestamp1;         /* +0xac  func_02055330() tick snapshot; baseline for
+    int timestamp1;         /* +0xac  Gs_GetMilliseconds() tick snapshot; baseline for
                              * func_020673dc.c's elapsed-time check */
     int timestamp2;         /* +0xb0  second tick snapshot; baseline for
-                             * func_02067438.s's elapsed-time checks */
-    int flag_b4;            /* +0xb4  set/cleared by func_020673dc.c / func_02066010.s */
-    int counter_b8;         /* +0xb8  ctor inits to 1; incremented in func_02067438.s */
-    int field_bc;           /* +0xbc  ctor arg a6; guard checked by func_02067354.s
+                             * func_02067438's elapsed-time checks */
+    int flag_b4;            /* +0xb4  set/cleared by func_020673dc.c / func_02066010 */
+    int counter_b8;         /* +0xb8  ctor inits to 1; incremented in func_02067438 */
+    int field_bc;           /* +0xbc  ctor arg a6; guard checked by func_02067354
                              * (destructor) and func_02067608.c */
-    int field_c0;           /* +0xc0  ctor arg a3; printed by func_02066010.s debug dump */
+    int field_c0;           /* +0xc0  ctor arg a3; printed by func_02066010 debug dump */
     int handle2;            /* +0xc4  second handle-like field; guards a func_0205531c
-                             * release call in func_02067354.s and an early-out in
-                             * func_02067560.s */
+                             * release call in func_02067354 and an early-out in
+                             * func_02067560 */
     int field_c8;           /* +0xc8  ctor arg a7; truthiness picks which literal string
-                             * func_02066010.s's debug dump appends */
+                             * func_02066010's debug dump appends */
     unsigned char field_cc[8]; /* +0xcc  small record written through a &obj+0xcc pointer
-                             * argument by func_02067154.s (byte/byte/u16/u32 sub-writes) */
-    void *cbd4;             /* +0xd4  callback; blx'd in func_0206627c.s (control-code
+                             * argument by func_02067154 (byte/byte/u16/u32 sub-writes) */
+    void *cbd4;             /* +0xd4  callback; blx'd in func_0206627c (control-code
                              * 0x3b) with the caller's own (a2, a3, a4) forwarded */
     int slotTable[10];      /* +0xd8  ctor fills all 10 entries with -1 (`mvn r1,#0` in a
                              * 10-iteration loop, hard loop bound matches exactly) */
@@ -97,10 +97,10 @@ typedef struct {
                              * the +0x108 halfword access elsewhere (`add r0,obj,#0x100;
                              * ldrh r1,[r0,#0x8]`) */
     int cacheKey;           /* +0x104 paired with cacheKeyHi as an on-change cache key
-                             * (func_02066d44.s, func_02066010.s) */
+                             * (func_02066d44, func_02066010) */
     unsigned short cacheKeyHi; /* +0x108 halfword half of the same cache key (strh/ldrh
-                             * evidence: func_02067684.s ctor, func_02066d44.s,
-                             * func_02066010.s all use `[obj+0x100, #0x8]` halfword ops) */
+                             * evidence: func_02067684 ctor, func_02066d44,
+                             * func_02066010 all use `[obj+0x100, #0x8]` halfword ops) */
     unsigned char _pad_10a[2]; /* +0x10a mwcc alignment padding: no consumer ever touches
                              * this offset (grepped clean across the whole module); needed
                              * to align userData to a 4-byte boundary */

@@ -6,7 +6,7 @@
  * a source table at an exact 6-byte stride as three consecutive `u16`
  * values (`ldrh` at +0, +2, +4 -- attr0/attr1/attr2) and writes them
  * into a destination array at an 8-byte stride. Two independent,
- * already-decompiled callers (`func_0201e964`, `func_0201eaa0`, both
+ * already-decompiled callers (`SpriteList_AddCell`, `SpriteList_AddAnimation`, both
  * src/main/) pass a literal `.bss` array as that destination and
  * separately patch hardware-shaped bits (rotation-select/shape masks)
  * into individual entries via plain load/bic/orr/store, never through

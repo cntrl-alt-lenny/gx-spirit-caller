@@ -8,7 +8,6 @@ extern char data_ov002_022d17f0[];
 extern char data_ov002_022d1910[];
 extern struct { char pad[0x280]; char rows[2][4][0x2c]; } data_ov002_022d1410;
 extern int data_ov002_022cd73c[];
-/* Copy32's assembly definition has no C parameters; callers pass src, dst, size. */
 static inline char *row(char *base,int side,int slot) { char *q=base; if(slot>=12) q=q+0x280+side*0xb0+(slot-12)*0x2c; else q=0; return q; }
 int func_ov002_022b867c(char *p,int side,int slot,int index,void *out) {
     Vec v;

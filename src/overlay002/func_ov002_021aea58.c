@@ -19,7 +19,7 @@
  */
 #include "game/ov002_duel.h"
 
-extern void func_ov002_021ae89c(void);
+extern int func_ov002_021ae89c(void);
 
 int func_ov002_021aea58(void) {
     func_ov002_021ae89c();

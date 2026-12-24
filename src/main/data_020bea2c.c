@@ -1,34 +1,56 @@
-/* data_020bea2c (164 bytes, 4-aligned).
- *
- * cm-data-inference-3: sole consumer func_0202d1d8.s copies the first
- * 80 bytes to a stack buffer, then indexes it with a runtime value
- * (`T/4 mod 20`, T = a live tick counter) scaled by lsl #0x2 (stride 4)
- * -- 20 records of 4 bytes, matching the copy-loop length (5 ldmia/
- * stmia quads = 80 bytes) and the modulus (20) exactly. The remaining
- * 84 bytes (21 pointers into an unrelated data-record region at
- * 0x020c6b90-0x020c6c9c, confirmed via relocs.txt) have NO consumer of
- * any kind -- left as raw bytes per this project's "do not force a
- * struct type onto insufficient evidence" convention (data_020c32f8/
- * data_020bed6c precedent). Sole consumer is unmatched .s, so retyping
- * carries zero consumer-recompilation risk.
- */
+/* data_020bea2c: the pictures of an animation, one for every four ticks; -1 shows none
+ * (func_0202d1d8). Behind them stand the names of the types of monsters; no code that uses these is
+ * known. */
+extern char data_020c6b90[];    /* "god" */
+extern char data_020c6b9c[];    /* "dino" */
+extern char data_020c6ba4[];    /* "rock" */
+extern char data_020c6bac[];    /* "bird" */
+extern char data_020c6bbc[];    /* "aqua" */
+extern char data_020c6bc4[];    /* "fish" */
+extern char data_020c6bdc[];    /* "plant" */
+extern char data_020c6bec[];    /* "angel" */
+extern char data_020c6c0c[];    /* "frame" */
+extern char data_020c6c2c[];    /* "devil" */
+extern char data_020c6c34[];    /* "beast" */
+extern char data_020c6c3c[];    /* "beastw" */
+extern char data_020c6c4c[];    /* "wizard" */
+extern char data_020c6c54[];    /* "dragon" */
+extern char data_020c6c5c[];    /* "undead" */
+extern char data_020c6c64[];    /* "kairyu" */
+extern char data_020c6c6c[];    /* "insect" */
+extern char data_020c6c74[];    /* "warrior" */
+extern char data_020c6c7c[];    /* "thunder" */
+extern char data_020c6c84[];    /* "reptile" */
+extern char data_020c6c94[];    /* "machine" */
 
 typedef struct {
-    int frame_curve[20];         /* offset 0x00, 80 bytes -- STRONG evidence */
-    unsigned char unclaimed[84]; /* offset 0x50, 84 bytes -- no consumer, raw */
-} Record020bea2c;
+    int frames[20];
+    const char *types[21];
+} FramesAndTypes;
 
-const Record020bea2c data_020bea2c = {
-    .frame_curve = {
-        0, 0, 0, 0, 1, 2, 3, 4, 5, -1, -1, 5, 4, 3, 2, 1, 0, 0, 0, 0,
-    },
-    .unclaimed = {
-        0x54, 0x6c, 0x0c, 0x02, 0x5c, 0x6c, 0x0c, 0x02, 0x2c, 0x6c, 0x0c, 0x02,
-        0x0c, 0x6c, 0x0c, 0x02, 0x64, 0x6c, 0x0c, 0x02, 0xa4, 0x6b, 0x0c, 0x02,
-        0x94, 0x6c, 0x0c, 0x02, 0xc4, 0x6b, 0x0c, 0x02, 0x9c, 0x6b, 0x0c, 0x02,
-        0x6c, 0x6c, 0x0c, 0x02, 0x34, 0x6c, 0x0c, 0x02, 0x3c, 0x6c, 0x0c, 0x02,
-        0xdc, 0x6b, 0x0c, 0x02, 0xbc, 0x6b, 0x0c, 0x02, 0x74, 0x6c, 0x0c, 0x02,
-        0xac, 0x6b, 0x0c, 0x02, 0xec, 0x6b, 0x0c, 0x02, 0x4c, 0x6c, 0x0c, 0x02,
-        0x7c, 0x6c, 0x0c, 0x02, 0x84, 0x6c, 0x0c, 0x02, 0x90, 0x6b, 0x0c, 0x02,
+const FramesAndTypes data_020bea2c = {
+    { 0, 0, 0, 0, 1, 2, 3, 4, 5, -1, -1, 5, 4, 3, 2, 1, 0, 0, 0, 0 },
+    {
+        data_020c6c54,
+        data_020c6c5c,
+        data_020c6c2c,
+        data_020c6c0c,
+        data_020c6c64,
+        data_020c6ba4,
+        data_020c6c94,
+        data_020c6bc4,
+        data_020c6b9c,
+        data_020c6c6c,
+        data_020c6c34,
+        data_020c6c3c,
+        data_020c6bdc,
+        data_020c6bbc,
+        data_020c6c74,
+        data_020c6bac,
+        data_020c6bec,
+        data_020c6c4c,
+        data_020c6c7c,
+        data_020c6c84,
+        data_020c6b90,
     },
 };

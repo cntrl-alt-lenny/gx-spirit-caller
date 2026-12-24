@@ -5,10 +5,10 @@
 struct State { u16 flags, slot, mode, extra; char pad[0x804]; int active, step; };
 extern struct State data_ov002_022ce950;
 extern int data_ov002_022cd73c[];    /* [1]: the player this console belongs to */
-extern int func_0202e2f8(int id);
+extern int Card_IsToken(int id);
 extern void func_ov002_021b0c04(int self, int arg1);
 extern void func_ov002_021b0c34(int id);
-extern void func_ov002_021c9b80(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_WriteSlotFlag(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_0229ade0(int, int, int, int);
 
 void func_ov002_021d2a18(void) {
@@ -44,7 +44,7 @@ void func_ov002_021d2a18(void) {
             func_ov002_021b0c04(0x19, 1);
             if (data_ov002_022cf16c.players[player & 1].slots[slot].active == 0)
                 func_ov002_021b0c04(0x1c, 1);
-            if (func_0202e2f8(card->id))
+            if (Card_IsToken(card->id))
                 func_ov002_021b0c04(0x17, 1);
         }
     } else {
@@ -60,7 +60,7 @@ void func_ov002_021d2a18(void) {
         if (side == data_ov002_022cd73c[1] && extra)
             func_ov002_021b0c04(0x18, 1);
     }
-    func_ov002_021c9b80(player, slot, 2, 0);
+    Ov002_WriteSlotFlag(player, slot, 2, 0);
     func_ov002_0229ade0(0x24, 0, 0, 0);
     data_ov002_022ce950.active = 0;
 }

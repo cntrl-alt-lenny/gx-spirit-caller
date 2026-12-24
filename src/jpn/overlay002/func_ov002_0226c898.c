@@ -3,14 +3,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 extern struct { char pad[0xd70]; int player, kind, extra; char gap[0x20]; int state; } data_ov002_022d008c;
 extern struct { char pad[0xa2]; u16 request; char gap[0xc]; u16 packed, result; } data_ov002_022d0d8c;
-extern int data_ov002_022cd314[];
+extern int gOv002_Battle[];
 extern int data_ov002_022cd664[];
 extern void func_ov002_021ae320(int a, int b);
-extern int func_ov002_021c9570(int player, int kind, int extra);
+extern int Ov002_GetCardCopyAt(int player, int kind, int extra);
 extern void func_ov002_02259204(int arg0);
-extern int func_ov002_0225930c(void);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_0229acd0(int a, int b, int c, int d);
-extern void func_ov002_022903f0(int a, int b, int c);
+extern void Ov002_AiPickTarget(int a, int b, int c);
 extern int func_ov002_0226c494(int arg0, int arg1, int arg2);
 extern int func_ov002_0226c504(u32 a, int b, int c);
 extern int func_ov002_0226c5b8(int arg0, int arg1, int arg2);
@@ -29,8 +29,8 @@ int func_ov002_0226c898(int a, int b, int c)
             c = (int)func_ov002_0226c494;
             break;
         case 0x139c:
-            data_ov002_022cd314[0] = 1 - a;
-            data_ov002_022cd314[7] = data_ov002_022d0d8c.request;
+            gOv002_Battle[0] = 1 - a;
+            gOv002_Battle[7] = data_ov002_022d0d8c.request;
             func_ov002_0229acd0(11, data_ov002_022d0d8c.request, a, -1);
             func_ov002_0229acd0(10, 0, 0, 0);
             func_ov002_021ae320(a, 0xde);
@@ -62,19 +62,19 @@ int func_ov002_0226c898(int a, int b, int c)
             break;
         }
         if (data_ov002_022cd664[a] == 1)
-            func_ov002_022903f0(a, b, c);
+            Ov002_AiPickTarget(a, b, c);
         else
             func_ov002_02259204(c);
         data_ov002_022d008c.state++;
         return 0;
     case 1:
-        if (func_ov002_0225930c() != 0) {
+        if (Ov002_IsTargetPicked() != 0) {
             kind = data_ov002_022d008c.kind;
             extra = data_ov002_022d008c.extra;
             x = data_ov002_022d008c.player;
             y = kind + extra;
             data_ov002_022d0d8c.packed = (u8)x | ((u8)y << 8);
-            data_ov002_022d0d8c.result = func_ov002_021c9570(x, kind, extra);
+            data_ov002_022d0d8c.result = Ov002_GetCardCopyAt(x, kind, extra);
             data_ov002_022d008c.state++;
             return 0;
         } else {

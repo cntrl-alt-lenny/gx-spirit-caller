@@ -17,10 +17,10 @@ typedef struct {
  char pad36a[2];
  unsigned char pending;
 } State;
-extern State *data_0219da0c;
-extern int func_02045230(void);
+extern State *gDwcControl;
+extern int Dwc_HasError(void);
 extern int func_02046670(void);
-extern void func_02045fec(int, Request *);
+extern void func_02045fec(int, Request *, int);
 extern void func_02046154(int, Obj *);
 extern int func_02046494(int);
 extern void func_0204664c(int);
@@ -39,18 +39,18 @@ extern int func_02055ff4(Owner **out, int a, int b);
 extern void func_020672e0(void *);
 void func_02047110(void) {
  if (func_02046670() != 0) func_0204666c();
- if (data_0219da0c == 0) return;
- if (data_0219da0c->state == 0) return;
- if (func_02045230() != 0) return;
- switch (data_0219da0c->state) {
+ if (gDwcControl == 0) return;
+ if (gDwcControl->state == 0) return;
+ if (Dwc_HasError() != 0) return;
+ switch (gDwcControl->state) {
  case 1:
   switch (func_02053700()) {
   case 1:
-   if (func_02046494(func_02055ff4(&data_0219da0c->owner, data_0219da0c->a0, 0)) != 0) return;
-   if (func_02046494(func_02055f10(&data_0219da0c->owner, 0, func_02046154, 0)) != 0) return;
-   if (func_02046494(func_02055f10(&data_0219da0c->owner, 3, func_02045fec, 0)) != 0) return;
-   if (func_02046494(func_02055f10(&data_0219da0c->owner, 1, func_0204925c, 0)) != 0) return;
-   if (func_02046494(func_02055f10(&data_0219da0c->owner, 2, func_02049178, 0)) != 0) return;
+   if (func_02046494(func_02055ff4(&gDwcControl->owner, gDwcControl->a0, 0)) != 0) return;
+   if (func_02046494(func_02055f10(&gDwcControl->owner, 0, func_02046154, 0)) != 0) return;
+   if (func_02046494(func_02055f10(&gDwcControl->owner, 3, func_02045fec, 0)) != 0) return;
+   if (func_02046494(func_02055f10(&gDwcControl->owner, 1, func_0204925c, 0)) != 0) return;
+   if (func_02046494(func_02055f10(&gDwcControl->owner, 2, func_02049178, 0)) != 0) return;
    func_0204664c(2);
    func_020481c8();
    break;
@@ -65,15 +65,15 @@ void func_02047110(void) {
  case 6:
   func_020523b0();
   func_020493bc();
-  if (data_0219da0c->mode == 2 || data_0219da0c->mode == 3) func_02050740(1);
-  else if (data_0219da0c->f0 != 0) func_02050740(0);
+  if (gDwcControl->mode == 2 || gDwcControl->mode == 3) func_02050740(1);
+  else if (gDwcControl->f0 != 0) func_02050740(0);
   break;
  }
- if (data_0219da0c->pending != 1) return;
- if (data_0219da0c->cleanup != 0) {
-  func_020672e0(data_0219da0c->cleanup);
-  data_0219da0c->cleanup = 0;
+ if (gDwcControl->pending != 1) return;
+ if (gDwcControl->cleanup != 0) {
+  func_020672e0(gDwcControl->cleanup);
+  gDwcControl->cleanup = 0;
  }
- data_0219da0c->pending = 0;
+ gDwcControl->pending = 0;
 }
 

@@ -3,7 +3,7 @@
 extern char data_020ffbd8;
 extern char data_020ffbf8;
 extern int       func_020931e8(void);
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int        _ll_udiv(int lo, int hi, unsigned int c, int d);
 
 int func_02054b9c(int *out) {
@@ -11,7 +11,7 @@ int func_02054b9c(int *out) {
     int result;
 
     if (func_020931e8() != 1) {
-        func_020a6d54(&data_020ffbd8, &data_020ffbf8, 0, 0x667);
+        Assert_Fail(&data_020ffbd8, &data_020ffbf8, 0, 0x667);
     }
 
     v = OS_GetTick();

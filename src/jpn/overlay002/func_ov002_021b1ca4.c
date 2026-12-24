@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern char data_ov002_022cd314[];
+extern char gOv002_Battle[];
 
 extern void func_ov002_0229cc4c(void *dst, int size);
 void func_ov002_021b1ca4(int index) {
@@ -9,7 +9,7 @@ void func_ov002_021b1ca4(int index) {
     char *q;
     next = data_ov002_022cf08c.nodes[index].next;
     func_ov002_0229cc4c(&data_ov002_022cf08c.nodes[index], 8);
-    q = data_ov002_022cd314;
+    q = gOv002_Battle;
     i = 0;
     do {
         j = 0;

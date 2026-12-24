@@ -29,11 +29,11 @@ typedef struct {
     int f4;
 } Other;
 
-extern Core data_021a83e0;
-extern Other data_021a62f0;
+extern Core gCartridgeState;
+extern Other gOsThreadInfo;
 
 int CARDi_RequestStreamCommand(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
-    Core *const p = &data_021a83e0;
+    Core *const p = &gCartridgeState;
     int irq;
     func_02000b60(0x02000c1c);
     irq = OS_DisableIrq();
@@ -56,7 +56,7 @@ int CARDi_RequestStreamCommand(int a0, int a1, int a2, int a3, int a4, int a5, i
         CARDi_SetTask((void (*)(void *))CARDi_RequestStreamCommandCore);
         return 1;
     }
-    data_021a83e0.f104 = data_021a62f0.f4;
+    gCartridgeState.f104 = gOsThreadInfo.f4;
     CARDi_RequestStreamCommandCore(p);
     if (*p->head == 0) {
         return 1;

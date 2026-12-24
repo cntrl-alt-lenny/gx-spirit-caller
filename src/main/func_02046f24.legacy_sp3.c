@@ -1,24 +1,24 @@
-extern void *data_0219daec;
-extern int func_02045280(void);
+extern void *gDwcControl;
+extern int Dwc_HasError(void);
 extern void func_020467f4(void);
 extern void func_020466f4(int type);
-extern void func_0205142c(int a0, int a1, void (*fn)(void), int a2, int a3, int a4);
-extern void func_02046254(void);
+extern void func_0205142c(int a0, int a1, void (*fn)(int a, int b, int c, int d, int e), int a2, int a3, int a4);
+extern void func_02046254(int a, int b, int c, int d, int e);
 
 int func_02046f24(int a0, int a1, int a2, int a3, int a4, int a5) {
-    if (func_02045280() != 0) {
+    if (Dwc_HasError() != 0) {
         goto fail;
     }
-    if (*(int *)((char *)data_0219daec + 0x24) == 3) {
+    if (*(int *)((char *)gDwcControl + 0x24) == 3) {
         goto success;
     }
 fail:
     return 0;
 success:
     func_020467f4();
-    *(int *)((char *)data_0219daec + 0x80) = a2;
+    *(int *)((char *)gDwcControl + 0x80) = a2;
     {
-        void *v = data_0219daec;
+        void *v = gDwcControl;
         *(int *)((char *)v + 0x84) = a3;
         func_020466f4(5);
     }

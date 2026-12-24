@@ -1,0 +1,19 @@
+#include "game/ov002_duel.h"
+
+extern int Card_HasSameName(int a, int b);
+extern int func_ov002_021c33e4(int a, int b, int c);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+
+void Ov002_ListCardsForWaterDragon(int player, int unused, int code) {
+    unsigned int i = 0;
+    Ov002CardWord *e;
+    if (data_ov002_022cf16c.players[player & 1].graveCount > i) {
+        e = data_ov002_022cf16c.players[player & 1].grave;
+        do {
+            if (Card_HasSameName(e->id, code) != 0 && func_ov002_021c33e4(player, player, i) != 0)
+                Ov002_AddToCardList(player, 14, i);
+            i++;
+            e++;
+        } while (i < data_ov002_022cf16c.players[player & 1].graveCount);
+    }
+}

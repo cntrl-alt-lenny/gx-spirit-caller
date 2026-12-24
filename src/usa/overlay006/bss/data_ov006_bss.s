@@ -2,9 +2,9 @@
 
         .bss
 
-        .global data_ov006_021cf020
-data_ov006_021cf020:
+        .global gOv006_DeckEdit
+gOv006_DeckEdit:
         .space 0x18
-        .global data_ov006_021cf038
-data_ov006_021cf038:
+        .global gOv006_TypedName
+gOv006_TypedName:
         .space 0x1c

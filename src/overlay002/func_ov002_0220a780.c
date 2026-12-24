@@ -9,10 +9,10 @@ struct F0220a780_Self {
     struct F0220a780_F2 f2;
 };
 
-extern int func_ov002_021bc618(unsigned int bit);
+extern int Ov002_CountFreeMonsterZones(unsigned int bit);
 extern int func_ov002_02207010(struct F0220a780_Self *self, void *arg1);
 
 int func_ov002_0220a780(struct F0220a780_Self *self, void *arg1) {
-    if (func_ov002_021bc618(self->f2.bit0) == 0) return 0;
+    if (Ov002_CountFreeMonsterZones(self->f2.bit0) == 0) return 0;
     return func_ov002_02207010(self, arg1);
 }

@@ -1,5 +1,5 @@
-/* func_02064a88: thunk — `func_020453e8(0xa0, b, c, d)`. */
-extern int func_020453e8(int a);
+/* func_02064a88: thunk — `GsMem_Alloc(0xa0, b, c, d)`. */
+extern int GsMem_Alloc(int a);
 int func_02064a88(void) {
-    return func_020453e8(0xa0);
+    return GsMem_Alloc(0xa0);
 }

@@ -7,7 +7,7 @@ extern char data_0219f178[];
 extern int data_0219ef20;
 extern int data_0219ef24;
 extern volatile unsigned int data_0219ef28;
-extern void CPS_CalmDown(void);
+extern int CPS_CalmDown(void);
 extern void OS_DestroyThread(void *p);
 extern void reset_network_vars(int a);
 

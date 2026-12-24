@@ -10,14 +10,14 @@ extern const struct Rec data_ov002_022c99c0[];
 extern int func_ov002_02297048(int, const struct Rec *);
 extern int func_ov002_021afae4(void);
 extern int func_ov002_021afaf4(int idx);
-extern int func_ov002_021ba1b4(int player,int arg1);
-extern int func_ov002_021c2d54(int player,int arg1);
-extern int func_ov002_021baf88(int id);
-extern int func_ov002_021bce20(int a);
-extern int func_ov002_021bd868(int,int);
-extern int func_ov002_021bdbb4(int a,int b);
-extern int func_ov002_022535a4(int ctx,int card_id,int arg2);
-extern int func_ov002_022579d0(struct Node *self,int side);
+extern int Ov002_FindInDeckById(int player,int arg1);
+extern int Ov002_FindLastInGraveById(int player,int arg1);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountSpellsAndTraps(int a);
+extern int Ov002_CanChangeBattlePosition(int,int);
+extern int Ov002_CanFlipSummon(int a,int b);
+extern int Ov002_ListCards(int ctx,int card_id,int arg2);
+extern int Ov002_CountFittingSlotsOf(struct Node *self,int side);
 extern void func_ov002_0225968c(int bit0,int val5,int val8,int flag);
 extern void func_ov002_02259e00(int arg0,int arg1,int arg2,int arg3);
 extern int func_ov002_02280870(int arg0);
@@ -29,7 +29,7 @@ static inline int CountTargets(int player, int slot, int id, struct Card *entry,
     n.slot = slot;
     n.index = entry->index * 2 + entry->side;
     n.mode = 1;
-    return func_ov002_022579d0(&n, opponent);
+    return Ov002_CountFittingSlotsOf(&n, opponent);
 }
 
 int func_ov002_02297c58(int player) {
@@ -37,27 +37,27 @@ int func_ov002_02297c58(int player) {
     const struct Rec *rec = data_ov002_022c99c0;
     for (i = 0; i < 0x114; i++, rec++)
         if (func_ov002_02297048(player, rec)) return 1;
-    if (func_ov002_022535a4(player, 0xfffe, 13)) {
+    if (Ov002_ListCards(player, 0xfffe, 13)) {
         while (func_ov002_021afae4() > 0) {
             int id = func_ov002_021afaf4(0);
-            int idx = func_ov002_021ba1b4(player, id);
+            int idx = Ov002_FindInDeckById(player, id);
             func_ov002_02259e00(player, 13, id, idx < 0 ? 0 :
                 ((struct Player *)data_ov002_022cf08c)[player & 1].extra[idx].side +
                 (((struct Player *)data_ov002_022cf08c)[player & 1].extra[idx].index << 1));
             return 1;
         }
     }
-    if (func_ov002_022535a4(player, 0xfffe, 14)) {
+    if (Ov002_ListCards(player, 0xfffe, 14)) {
         while (func_ov002_021afae4() > 0) {
             int id = func_ov002_021afaf4(0);
-            int idx = func_ov002_021c2d54(player, id);
+            int idx = Ov002_FindLastInGraveById(player, id);
             func_ov002_02259e00(player, 14, id, idx < 0 ? 0 :
                 ((struct Player *)data_ov002_022cf08c)[player & 1].grave[idx].side +
                 (((struct Player *)data_ov002_022cf08c)[player & 1].grave[idx].index << 1));
             return 1;
         }
     }
-    if (func_ov002_021baf88(0x166c)) return 0;
+    if (Ov002_CountActiveCards(0x166c)) return 0;
     {
         int id;
         int off = (player & 1) * 0x868;
@@ -67,8 +67,8 @@ int func_ov002_02297c58(int player) {
         int j;
         for (j = 0; j <= 4; entry = (struct Card *)((char *)entry + 0x14), row += 0x14, j++) {
             id = entry->id;
-            if (!func_ov002_021bd868(player, j)) continue;
-            if (func_ov002_021bdbb4(player, j)) {
+            if (!Ov002_CanChangeBattlePosition(player, j)) continue;
+            if (Ov002_CanFlipSummon(player, j)) {
                 int ok = 0;
                 switch (id) {
                 case 0x11d8: case 0x12a1: case 0x1533: case 0x16fa: case 0x19f1:
@@ -88,7 +88,7 @@ int func_ov002_02297c58(int player) {
                     ok = *(unsigned *)(data_ov002_022cf08c + (player & 1) * 0x868 + 12) < 5;
                     break;
                 case 0x11f0: case 0x1489:
-                    ok = func_ov002_021bce20(opponent) > 1;
+                    ok = Ov002_CountSpellsAndTraps(opponent) > 1;
                     break;
                 }
                 if (ok) {

@@ -4,10 +4,10 @@ extern void func_ov002_022b35ac(struct FuncOv002022b36f0Self *self, int idx, int
 extern void func_ov002_022b3184(char *self, int side, int kind);
 extern void func_ov002_022b32f0(int unused0, int unused1);
 extern void func_ov002_022b3304(char *self, int kind);
-extern unsigned int func_02006178(void);
+extern unsigned int Touch_IsHeld(void);
 extern int func_ov002_021ca618(int idx);
 extern int data_ov002_022cd65c[];
-extern unsigned short data_02104acc[];
+extern unsigned short gKeys[];
 #define F(o) (*(int *)(self + (o)))
 #define A(o,i) (*(int *)(self + (i)*4 + (o)))
 void func_ov002_022b3808(char *self) {
@@ -24,7 +24,7 @@ void func_ov002_022b3808(char *self) {
         }
     }
     if (func_ov002_021ca618(data_ov002_022cd65c[1]) == 0) F(0x64)=0;
-    else if (func_02006178()!=0 || data_02104acc[0x29]!=0) F(0x64)=1;
+    else if (Touch_IsHeld()!=0 || gKeys[0x29]!=0) F(0x64)=1;
     if (F(0x5c)!=0) { F(0x5c)--; return; }
     if (F(0x54)>128) {
         F(0x54)-=8;

@@ -7,10 +7,10 @@ typedef struct {
     int             arg2;        /* +0x7c */
 } ctx_020463dc_t;
 
-extern ctx_020463dc_t *data_0219da0c;
-extern void func_0204664c(void);
+extern ctx_020463dc_t *gDwcControl;
+extern void func_0204664c(int);
 
 void func_02046334(void *arg0, void *arg1) {
-    if (data_0219da0c->state != 4) func_0204664c();
-    data_0219da0c->fn(arg0, arg1, data_0219da0c->arg2);
+    if (gDwcControl->state != 4) func_0204664c(gDwcControl->state);
+    gDwcControl->fn(arg0, arg1, gDwcControl->arg2);
 }

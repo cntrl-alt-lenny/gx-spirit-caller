@@ -19,18 +19,18 @@ void Ov013_LoadBackgrounds(int unk0) {
     BackgroundLoad load;
     BackgroundPaths files;              /* the original reads both paths up front */
 
-    func_020139b4();
+    SysWork_GetPartOfDay();
     files = data_ov013_021cb750.backgrounds;
 
-    func_0201d47c(&load);
+    GraphicsLoad_Init(&load);
     setLoad(&load, LAYER_BG1, 0);
-    load.file = func_02006c0c(files.paths[0], 4, 0);
-    func_0201e5b8(&load);
+    load.file = File_Load(files.paths[0], 4, 0);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
-    func_0201d47c(&load);
+    GraphicsLoad_Init(&load);
     setLoad(&load, LAYER_DB_BG1, 0x2000);
-    load.file = func_02006c0c(files.paths[1], 4, 0);
-    func_0201e5b8(&load);
+    load.file = File_Load(files.paths[1], 4, 0);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 }

@@ -8,6 +8,9 @@ tests baked into the tool's PR description.
 
 from __future__ import annotations
 
+import contextlib
+import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -23,7 +26,7 @@ from rename_symbol import (  # noqa: E402
     cascade_rename,
     cascade_rename_many,
     find_symbol,
-    read_batch,
+    read_list,
     rewrite_first_token,
 )
 
@@ -690,23 +693,265 @@ class TestCascadeRename(unittest.TestCase):
             cascade_rename_many({"func_02001000": "OS_Run", "func_02002000": "OS_run"}, "eur")
         self.assertEqual(self._contents(root), before)
 
-    def test_batch_file(self):
+    def _list(self, root: Path, text: str, *options: str) -> tuple[int, str]:
+        path = root / "names.tsv"
+        path.write_text(text)
+        result = self._run(["--version", "eur", "--cascade", "--list", str(path), *options])
+        path.unlink()
+        return result
+
+    def _run(self, options: list[str]) -> tuple[int, str]:
+        out = io.StringIO()
+        with (mock.patch.object(sys, "argv", ["rename_symbol.py", *options]), contextlib.redirect_stdout(out),
+              contextlib.redirect_stderr(out)):
+            code = rename_symbol.main()
+        return code, out.getvalue()
+
+    def _git(self, root: Path, *args: str) -> str:
+        return subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.autocrlf=false",
+             *args], cwd=root, check=True, capture_output=True, text=True).stdout
+
+    def _committed_batch_tree(self) -> Path:
+        root = self._batch_tree()
+        self._git(root, "init", "-q")
+        self._git(root, "config", "core.autocrlf", "false")
+        self._git(root, "add", "-A")
+        self._git(root, "commit", "-q", "-m", "base")
+        return root
+
+    def _tree_contents(self, root: Path) -> dict[str, bytes]:
+        return {name: text for name, text in self._contents(root).items() if not name.startswith(".git/")}
+
+    GOOD_LIST = "old_name\tnew_name\n# comment\n\nfunc_02001000\tOS_Init\nfunc_02002000\tOS_Exit\n"
+
+    def test_list_file(self):
         root = self._batch_tree()
         path = root / "names.tsv"
-        path.write_text("# comment\n\nfunc_02001000\tOS_Init\nfunc_02002000\tOS_Exit\n")
+        path.write_text(self.GOOD_LIST)
         self.assertEqual(
-            read_batch(path), {"func_02001000": "OS_Init", "func_02002000": "OS_Exit"})
+            read_list(path), ({"func_02001000": "OS_Init", "func_02002000": "OS_Exit"}, []))
         for text, reason in (
-            ("func_02001000\tOS_Init\nfunc_02001000\tOS_Exit\n", "renamed twice"),
-            ("func_02001000\tOS_Init\nfunc_02002000\tOS_Init\n", "also the new name"),
+            ("func_02001000\tOS_Init\nfunc_02001000\tOS_Exit\n", "line 2: 'func_02001000' is renamed twice"),
+            ("func_02001000\tOS_Init\nfunc_02002000\tOS_Init\n", "line 2: 'OS_Init' is also the new name"),
             ("func_02001000 OS_Init\n", "line 1: not"),
             ("func_02001000\tOS Init\n", "line 1: not"),
+            ("func_02001000\t1st\n", "line 1: not"),
+            ("func_02001000\n", "line 1: not"),
+            ("func_02002000\tOS_Exit\nold_name\tnew name\n", "line 2: not"),
             ("# nothing\n", "no renames"),
+            ("func_02001000\tOS_Init\nfunc_02002000\tOS_Exit\tdo not take\n", "line 2: 3 columns"),
+            ("old name\tnew name\tverdict\nfunc_02001000\tOS_Init\ttake\n", "line 1: 3 columns"),
         ):
             with self.subTest(reason=reason):
                 path.write_text(text)
-                with self.assertRaisesRegex(ValueError, reason):
-                    read_batch(path)
+                self.assertIn(reason, read_list(path)[1][0])
+
+    def test_list_renames_everything_in_one_go(self):
+        root = self._committed_batch_tree()
+        before = self._tree_contents(root)
+        code, out = self._list(root, self.GOOD_LIST, "--dry-run")
+        self.assertEqual(code, 0, out)
+        self.assertIn("2 names: 2 can be renamed, 0 refused", out)
+        self.assertIn("Files with new content: 5 (1 symbols.txt, 2 source, 1 delinks.txt", out)
+        self.assertIn("Files with a new name: 2", out)
+        self.assertIn("Nothing was written", out)
+        self.assertEqual(self._tree_contents(root), before)
+
+        code, out = self._list(root, self.GOOD_LIST)
+        self.assertEqual(code, 0, out)
+        after = self._tree_contents(root)
+        # The same as one after the other.
+        root = self._batch_tree()
+        cascade_rename("func_02001000", "OS_Init", "eur")
+        cascade_rename("func_02002000", "OS_Exit", "eur")
+        self.assertEqual(after, self._contents(root))
+        self.assertNotEqual(after, before)
+
+    def test_list_reports_every_refused_line_and_writes_nothing(self):
+        root = self._committed_batch_tree()
+        (root / "src/main/other.c").write_text(
+            "/* Sound_Play */ extern int Sound_Stop; int func_020010000, xfunc_02001000;\n")
+        (root / "src/main/Task_run.c").write_text("")
+        (root / "config/usa/arm9/symbols.txt").write_text("OS_Halt kind:data(any) addr:0x02001000\n")
+        before = self._tree_contents(root)
+        lines = {
+            "func_02009000\tOS_Exit": "not found",
+            "func_02001000\tfunc_02003000": "already in use",
+            "func_02001000\tregister": "a word of the language",
+            "func_02001000\tSound_Stop": "already stands in the code of src/main/other.c",
+            "func_02001000\tTask_Run": "collision: src/main/Task_Run.c and src/main/Task_run.c",
+            "func_02001000\tOS_Halt": "already exists in usa",
+            "func_02001000\tbad name": "line 1: not",
+        }
+        for line, reason in lines.items():
+            with self.subTest(line=line):
+                code, out = self._list(root, f"{line}\nfunc_02003000\tTask_Stop\n")
+                self.assertEqual(code, 1, out)
+                self.assertIn("2 names: 1 can be renamed, 1 refused", out)
+                self.assertIn(reason, out)
+        # Reasons of different checks in one report.
+        code, out = self._list(root, "func_02009000\tOS_Exit\nfunc_02001000\tTask_Run\nfunc_02002000\tint\n")
+        self.assertIn("3 names: 0 can be renamed, 3 refused", out)
+        self.assertEqual(self._tree_contents(root), before)
+
+    def test_a_file_that_no_region_uses_is_not_overwritten(self):
+        root = self._cascade_tree({
+            "config/eur/arm9/symbols.txt": "func_02001000 kind:function(arm,size=0x4) addr:0x02001000\n",
+            "config/eur/arm9/delinks.txt": "libs/x/func_02001000.c:\n",
+            "libs/x/func_02001000.c": "void func_02001000(void) {}\n",
+            "libs/x/OS_Init.c": "",
+        })
+        before = self._contents(root)
+        with self.assertRaisesRegex(ValueError, "filename collision: libs/x/OS_Init.c"):
+            cascade_rename("func_02001000", "OS_Init", "eur")
+        self.assertEqual(self._contents(root), before)
+
+    def test_only_whole_names_are_replaced(self):
+        root = self._batch_tree()
+        text = "/* Sound_Play */ int func_020010000, xfunc_02001000, func_02001000_x;\n"
+        (root / "src/main/other.c").write_text(text)
+        cascade_rename_many({"func_02001000": "Sound_Play"}, "eur")     # a comment is no clash
+        self.assertEqual((root / "src/main/other.c").read_text(), text)
+
+    def test_the_twin_in_another_region_may_have_the_name(self):
+        root = self._batch_tree()
+        (root / "config/usa/arm9/symbols.txt").write_text(
+            "OS_Init kind:function(arm,size=0x24) addr:0x02001000\n")
+        self._put(root, {"include/os.h": "void OS_Init(void);\n"})
+        messages = cascade_rename("func_02001000", "OS_Init", "eur")
+        self.assertIn("Right only if 'func_02001000' is its twin", messages[0])
+
+    def test_list_needs_a_committed_tree(self):
+        root = self._committed_batch_tree()
+        (root / "src/main/new.c").write_text("")
+        before = self._tree_contents(root)
+        code, out = self._list(root, self.GOOD_LIST)
+        self.assertEqual(code, 1)
+        self.assertIn("commit your changes first", out)
+        self.assertEqual(self._tree_contents(root), before)
+
+    def test_ctrl_c_puts_every_file_back(self):
+        root = self._committed_batch_tree()
+        before = self._tree_contents(root)
+        real = Path.rename
+
+        def rename(path, target):
+            if path.name == "func_02002000.legacy.c":
+                raise KeyboardInterrupt
+            return real(path, target)
+
+        with mock.patch.object(Path, "rename", rename), self.assertRaises(KeyboardInterrupt):
+            self._list(root, self.GOOD_LIST)
+        (root / "names.tsv").unlink()
+        self.assertEqual(self._tree_contents(root), before)
+
+    def test_undo_after_a_kill_keeps_files_of_others(self):
+        root = self._committed_batch_tree()
+        before = self._tree_contents(root)
+
+        class Killed(BaseException):
+            pass
+
+        def half(texts, renames):  # no clean-up, as after a kill
+            for path, text in texts.items():
+                path.write_text(text)
+            renames[0][0].rename(renames[0][1])
+            raise Killed
+
+        with mock.patch.object(rename_symbol, "_apply", half), self.assertRaises(Killed):
+            self._list(root, self.GOOD_LIST)
+        (root / "names.tsv").unlink()
+        self.assertNotEqual(self._tree_contents(root), before)
+        mine = {"src/main/mine.c": b"new", "docs/mine.md": b"new"}
+        for name, text in mine.items():
+            (root / name).parent.mkdir(exist_ok=True)
+            (root / name).write_bytes(text)
+        code, out = self._run(["--undo"])
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self._tree_contents(root), before | mine)
+        code, out = self._run(["--undo"])
+        self.assertEqual(code, 1)
+        self.assertIn("nothing to undo", out)
+
+    def test_nothing_to_undo_after_a_finished_or_refused_list(self):
+        for text in (self.GOOD_LIST, "func_02009000\tOS_Exit\n"):
+            root = self._committed_batch_tree()
+            self._list(root, text)
+            after = self._tree_contents(root)
+            self.assertIn("nothing to undo", self._run(["--undo"])[1])
+            self.assertEqual(self._tree_contents(root), after)
+
+    def test_undo_stops_after_a_later_commit(self):
+        root = self._committed_batch_tree()
+        with mock.patch.object(rename_symbol, "_apply", side_effect=lambda texts, _: next(iter(texts)).write_text("")
+                               or (_ for _ in ()).throw(KeyboardInterrupt)), self.assertRaises(KeyboardInterrupt):
+            self._list(root, self.GOOD_LIST)
+        self._git(root, "commit", "-qam", "later")
+        after = self._tree_contents(root)
+        code, out = self._run(["--undo"])
+        self.assertEqual(code, 1)
+        self.assertIn("commits since", out)
+        self.assertEqual(self._tree_contents(root), after)
+
+    def test_hidden_untracked_files_stop_a_list(self):
+        root = self._committed_batch_tree()
+        self._git(root, "config", "status.showUntrackedFiles", "no")
+        (root / "src/main/mine.c").write_text("")
+        code, out = self._list(root, self.GOOD_LIST)
+        self.assertEqual(code, 1)
+        self.assertIn("src/main/mine.c", out)
+
+    def test_a_commit_during_the_plan_stops_the_run(self):
+        root = self._committed_batch_tree()
+        real = rename_symbol._new_texts
+
+        def new_texts(names, plan):
+            texts = real(names, plan)
+            with (root / "src/main/func_02001000.c").open("a") as file:
+                file.write("/* theirs */\n")
+            self._git(root, "commit", "-qam", "theirs")
+            return texts
+
+        with mock.patch.object(rename_symbol, "_new_texts", new_texts):
+            code, out = self._list(root, self.GOOD_LIST)
+        self.assertEqual(code, 1, out)
+        self.assertIn("commit arrived", out)
+        self.assertIn("theirs", (root / "src/main/func_02001000.c").read_text())
+        self.assertEqual(self._git(root, "status", "--porcelain"), "")
+
+    def test_every_warning_is_shown(self):
+        root = self._cascade_tree({
+            "config/eur/arm9/symbols.txt": "".join(
+                f"func_020010{n:02} kind:function(arm,size=0x4) addr:0x020010{n:02}\n" for n in range(12)),
+            "config/usa/arm9/symbols.txt": "".join(
+                f"OS_Run{n} kind:function(arm,size=0x4) addr:0x020010{n:02}\n" for n in range(12)),
+        })
+        out = self._list(root, "".join(f"func_020010{n:02}\tOS_Run{n}\n" for n in range(12)), "--dry-run")[1]
+        self.assertEqual(out.count("  WARNING: "), 12, out)
+
+    def test_the_call_ledger_follows(self):
+        head = "kind\tfunction\tdefined_in\tcaller\treason\n"
+        eur, usa = "src/main/func_02001000.c", "src/usa/main/func_02001000.c"
+        root = self._cascade_tree({
+            "config/eur/arm9/symbols.txt": "func_02001000 kind:function(arm,size=0x4) addr:0x02001000\n",
+            "config/usa/arm9/symbols.txt": "func_02001000 kind:function(arm,size=0x4) addr:0x02001000\n",
+            eur: "void func_02001000(void) { func_02009000(); }\n",
+            usa: "void func_02001000(void) {}\n",
+            "docs/ledger/call-mismatches.tsv": head
+            + f"declared\tfunc_02001000\t{eur}\tsrc/main/a.c\toriginal: yes\n"
+            + f"declared\tfunc_02001000\t{usa}\tsrc/usa/main/a.c\toriginal: usa\n"
+            + f"declared\tfunc_02009000\tsrc/main/b.c\t{eur}\toriginal: caller\n"
+            + "result\tfunc_020010000\tsrc/main/b.c\tsrc/main/a.c\tfunc_02001000 stays here\n",
+        })
+        cascade_rename("func_02001000", "Task_Run", "eur")
+        new = "src/main/Task_Run.c"
+        self.assertEqual(
+            (root / "docs/ledger/call-mismatches.tsv").read_text(), head
+            + f"declared\tTask_Run\t{new}\tsrc/main/a.c\toriginal: yes\n"
+            + f"declared\tfunc_02001000\t{usa}\tsrc/usa/main/a.c\toriginal: usa\n"
+            + f"declared\tfunc_02009000\tsrc/main/b.c\t{new}\toriginal: caller\n"
+            + "result\tfunc_020010000\tsrc/main/b.c\tsrc/main/a.c\tfunc_02001000 stays here\n")
 
     def test_not_found(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -4,8 +4,8 @@ typedef struct {
 } entry_02065fa8_t;
 
 extern void *data_0219e888;
-extern int func_020540cc(void *p);
-extern void *func_0205405c(char *s, int index);
+extern int DArray_GetCount(void *p);
+extern void *DArray_GetItem(char *s, int index);
 
 entry_02065fa8_t *func_02065f34(int key) {
     entry_02065fa8_t *e;
@@ -14,8 +14,8 @@ entry_02065fa8_t *func_02065f34(int key) {
     if (data_0219e888 == 0) {
         return 0;
     }
-    for (i = 0; i < func_020540cc(data_0219e888); i++) {
-        e = func_0205405c(data_0219e888, i);
+    for (i = 0; i < DArray_GetCount(data_0219e888); i++) {
+        e = DArray_GetItem(data_0219e888, i);
         if (e->key == key) {
             return e;
         }

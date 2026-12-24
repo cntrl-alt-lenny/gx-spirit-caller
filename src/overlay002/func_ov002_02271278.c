@@ -1,9 +1,9 @@
 #include "game/ov002_selection.h"
 
-extern unsigned int func_0202b878(int id);
-extern unsigned int func_0202b890(int id);
-extern int func_ov002_021c8940(int player, int slot);
-extern int func_ov002_021c93cc(int a, int b, int bit);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetAttribute(int id);
+extern int Ov002_GetSlotType(int player, int slot);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 int func_ov002_02271278(int player, int a, int b) {
  unsigned int card;
  int sum;
@@ -14,14 +14,14 @@ int func_ov002_02271278(int player, int a, int b) {
  card = data_ov002_022cd300.card;
  switch (card) {
  case 0x1466: case 0x18b4: case 0x19ca:
-  result = func_ov002_021c8940(player, sum);
-  result = result == func_0202b878(card);
+  result = Ov002_GetSlotType(player, sum);
+  result = result == Card_GetType(card);
   break;
  case 0x16c9: case 0x16cb: case 0x16e4:
-  result = func_ov002_021c93cc(player, sum, data_ov002_022cd300.part1 ? 2 : 1);
+  result = Ov002_SlotHasAttribute(player, sum, data_ov002_022cd300.part1 ? 2 : 1);
   break;
  default:
-  result = func_ov002_021c93cc(player, sum, func_0202b890(card));
+  result = Ov002_SlotHasAttribute(player, sum, Card_GetAttribute(card));
   break;
  }
  return result ? 0x800 : 0;

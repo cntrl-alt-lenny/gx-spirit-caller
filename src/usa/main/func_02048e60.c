@@ -9,11 +9,11 @@ typedef struct {
     unsigned char f_1f;
 } state_02048ed4_t;
 
-extern state_02048ed4_t *data_0219dba0;
+extern state_02048ed4_t *gDwcFriends;
 
 void func_02048e60(void) {
-    if (data_0219dba0 == 0) return;
-    data_0219dba0->f_0 = 0;
-    data_0219dba0->f_1e = 0;
-    data_0219dba0->f_1f = 0;
+    if (gDwcFriends == 0) return;
+    gDwcFriends->f_0 = 0;
+    gDwcFriends->f_1e = 0;
+    gDwcFriends->f_1f = 0;
 }

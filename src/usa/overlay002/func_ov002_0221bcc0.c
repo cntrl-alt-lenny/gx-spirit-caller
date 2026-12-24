@@ -16,7 +16,7 @@ int func_ov002_0221bcc0(struct Obj *self)
     if (self->d) {
         return 0;
     }
-    func_ov002_021de8e4((int)self, self->a, self->b);
-    func_ov002_021e277c(self->g & 1);
+    Ov002_ReturnSlotToDeck((int)self, self->a, self->b);
+    Ov002_QueueDeckShuffle(self->g & 1);
     return 0;
 }

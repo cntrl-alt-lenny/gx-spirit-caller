@@ -13,7 +13,7 @@ typedef struct {
 
 extern int *func_02064d10(void *p, int a, short b);
 extern int func_02061670(obj_02063188_t *o, conn_02063188_t *c, int a, short b, int e, void *f, int g, int h);
-extern int func_02055330(void);
+extern int Gs_GetMilliseconds(void);
 extern int func_020643ec(void *self, int a, int b);
 
 int func_02063188(obj_02063188_t *o, int a, short b) {
@@ -26,7 +26,7 @@ int func_02063188(obj_02063188_t *o, int a, short b) {
         return 1;
     }
     if (c->closed == 0) {
-        if (c->timeout == 0 || func_02055330() - c->start < c->timeout) {
+        if (c->timeout == 0 || Gs_GetMilliseconds() - c->start < c->timeout) {
             return 1;
         }
         if (func_020643ec(c, 6, 1) == 0) {

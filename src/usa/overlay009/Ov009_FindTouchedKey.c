@@ -4,7 +4,7 @@
 void Ov009_FindTouchedKey(Keypad *keypad) {
     int x, y;
 
-    func_020060f4(&x, &y);
+    Touch_GetPoint(&x, &y);
     if (x < 33 || x >= 223 || y < 21 || y >= 157) {
         keypad->besideKeys = 1;
         keypad->timer = 0;

@@ -9,7 +9,6 @@ typedef struct Task Task;
 extern Control data_0219c480;
 extern Entry *data_0219b314;
 extern u32 func_02034a84(u32 x);
-/* This caller also supplies flags in r1, beyond the callee's C definition. */
 extern Elem02038dac *func_02038ddc(int key, int flags);
 extern void func_02038f3c(struct Obj_2038f3c *obj, int n, int r2);
 extern int func_0203a6e8(int a0, int a1, int a2);

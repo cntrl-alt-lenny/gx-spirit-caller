@@ -11,7 +11,7 @@ struct S0204b0d0_Obj {
     int f_2f0;                     /* +0x2f0 */
 };
 
-extern struct S0204b0d0_Obj *func_020498f0(void);
+extern struct S0204b0d0_Obj *DwcMatch_GetWork(void);
 
 int func_0204b0d0(int a0) {
     int i;
@@ -20,17 +20,17 @@ int func_0204b0d0(int a0) {
 
     result = 0;
     if (a0 != 0) {
-        return func_020498f0()->f_2f0 & ~1;
+        return DwcMatch_GetWork()->f_2f0 & ~1;
     }
 
     i = 1;
-    count = func_020498f0()->count;
+    count = DwcMatch_GetWork()->count;
     if (count >= 1) {
         do {
-            int shift = func_020498f0()->arr_2d0[i];
+            int shift = DwcMatch_GetWork()->arr_2d0[i];
             i++;
             result |= (1 << shift);
-        } while (i <= func_020498f0()->count);
+        } while (i <= DwcMatch_GetWork()->count);
     }
     return result;
 }

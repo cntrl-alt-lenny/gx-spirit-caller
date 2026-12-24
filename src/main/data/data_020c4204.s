@@ -6,42 +6,42 @@
 
         .section .data
 
-        .extern func_02001540
+        .extern Scene_Run
         .extern data_020c3fb8
-        .extern func_0200ac2c
+        .extern Scene_RunGameReset
         .extern data_020c4158
-        .extern func_ov004_021cb518
+        .extern Ov004_RunWirelessScene
         .extern data_020c4178
-        .extern func_02012cc8
+        .extern Duel_RunSelectScene
         .extern data_020c41c8
-        .extern func_0201261c
+        .extern Duel_RunScene
         .extern data_020c3fe4
-        .extern func_ov006_021b2280
+        .extern Ov006_RunDeckEditScene
         .extern Ov007_RunEffectViewerScene
         .extern data_020c4050
-        .extern func_ov006_021b2e58
+        .extern Ov006_RunSideExchangeScene
         .extern data_020c4068
-        .extern func_ov006_021b343c
+        .extern Ov006_RunTradeListScene
         .extern data_020c40d8
-        .extern func_ov006_021b3a1c
+        .extern Ov006_RunDeckTuneScene
         .extern data_020c4188
-        .extern func_ov006_021b3f88
+        .extern Ov006_RunRecipeViewScene
         .extern data_020c40e8
-        .extern func_ov006_021b49b4
+        .extern Ov006_RunLimitListScene
         .extern data_020c4074
-        .extern func_ov006_021b4f20
+        .extern Ov006_RunCardListScene
         .extern data_020c40f8
-        .extern func_ov001_021ca2f8
+        .extern Ov001_RunLogoScene
         .extern data_020c3fa8
-        .extern func_0200aa00
+        .extern Scene_RunSoundTest
         .extern data_020c4198
-        .extern func_ov011_021d0afc
+        .extern Ov011_RunMapScene
         .extern data_020c3fd0
         .extern Ov012_RunRoomScene
         .extern data_020c3ffc
         .extern Ov013_RunAcademyScene
         .extern data_020c4044
-        .extern func_ov011_021d0b4c
+        .extern Ov011_RunScriptScene
         .extern data_020c4080
         .extern Ov008_RunPackShopScene
         .extern data_020c408c
@@ -74,72 +74,72 @@
         .extern Ov017_RunClosetScene
         .extern data_020c4118
         .extern data_020c41b8
-        .extern func_ov004_021d6ed0
+        .extern Ov004_RunWifiScene
         .extern data_020c4014
-        .extern func_ov004_021dba08
+        .extern Ov004_RunWifiSettingsScene
         .extern data_020c4008
-        .extern func_0200ac3c
+        .extern Scene_RunFriendFill
         .extern data_020c40a8
-        .extern func_ov006_021b5614
+        .extern Ov006_RunClearSaveScene
         .extern data_020c4148
-        .extern func_0200aae4
+        .extern Scene_RunSaveReset
         .extern data_020c40c8
-        .extern func_0200ab6c
+        .extern Scene_RunSave
         .extern data_020c3fc8
-        .extern func_0200ab28
+        .extern Scene_RunLoad
         .extern data_020c3fc0
-        .extern func_0200abb0
+        .extern Scene_RunGetAllCards
         .extern data_020c41a8
-        .extern func_0200ac24
+        .extern Scene_RunCardFlags
         .extern data_020c4128
-        .extern func_0200aa08
+        .extern Scene_RunLanguageSwitch
         .extern data_020c40b8
 
         .global data_020c4204
 data_020c4204:
-        .word func_02001540
+        .word Scene_Run
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c3fb8
-        .word func_0200ac2c
+        .word Scene_RunGameReset
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c4158
-        .word func_ov004_021cb518
+        .word Ov004_RunWirelessScene
         .byte 0x04, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c4178
-        .word func_02012cc8
+        .word Duel_RunSelectScene
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c41c8
-        .word func_0201261c
+        .word Duel_RunScene
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c3fe4
-        .word func_ov006_021b2280
+        .word Ov006_RunDeckEditScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4050
-        .word func_ov006_021b2e58
+        .word Ov006_RunSideExchangeScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4068
-        .word func_ov006_021b343c
+        .word Ov006_RunTradeListScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c40d8
-        .word func_ov006_021b3a1c
+        .word Ov006_RunDeckTuneScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4188
-        .word func_ov006_021b3f88
+        .word Ov006_RunRecipeViewScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c40e8
-        .word func_ov006_021b49b4
+        .word Ov006_RunLimitListScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4074
-        .word func_ov006_021b4f20
+        .word Ov006_RunCardListScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c40f8
-        .word func_ov001_021ca2f8
+        .word Ov001_RunLogoScene
         .byte 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c3fa8
-        .word func_0200aa00
+        .word Scene_RunSoundTest
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c4198
-        .word func_ov011_021d0afc
+        .word Ov011_RunMapScene
         .byte 0x0b, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c3fd0
         .word Ov012_RunRoomScene
@@ -148,7 +148,7 @@ data_020c4204:
         .word Ov013_RunAcademyScene
         .byte 0x0d, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c4044
-        .word func_ov011_021d0b4c
+        .word Ov011_RunScriptScene
         .byte 0x0b, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c4080
         .word Ov008_RunPackShopScene
@@ -199,33 +199,33 @@ data_020c4204:
         .word Ov007_RunEffectViewerScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00
         .word data_020c41b8
-        .word func_ov004_021d6ed0
+        .word Ov004_RunWifiScene
         .byte 0x04, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c4014
-        .word func_ov004_021dba08
+        .word Ov004_RunWifiSettingsScene
         .byte 0x04, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
         .word data_020c4008
-        .word func_0200ac3c
+        .word Scene_RunFriendFill
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c40a8
-        .word func_ov006_021b5614
+        .word Ov006_RunClearSaveScene
         .byte 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00
         .word data_020c4148
-        .word func_0200aae4
+        .word Scene_RunSaveReset
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c40c8
-        .word func_0200ab6c
+        .word Scene_RunSave
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c3fc8
-        .word func_0200ab28
+        .word Scene_RunLoad
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c3fc0
-        .word func_0200abb0
+        .word Scene_RunGetAllCards
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c41a8
-        .word func_0200ac24
+        .word Scene_RunCardFlags
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c4128
-        .word func_0200aa08
+        .word Scene_RunLanguageSwitch
         .byte 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
         .word data_020c40b8

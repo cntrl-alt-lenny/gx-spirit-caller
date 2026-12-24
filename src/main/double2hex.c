@@ -1,6 +1,14 @@
 typedef struct { unsigned char mode, sign, pad, alternate, length, conversion; unsigned short reserved; int width, precision; } Format;
-typedef struct { unsigned char style; short digits; } DecimalFormat;
-typedef struct { signed char sign; short exponent; unsigned char length; unsigned char digits[32]; } Decimal;
+typedef struct {
+    unsigned char unk00;
+    short requestedDigits;
+} DigitRequest;
+typedef struct {
+    signed char negative;
+    short power10;
+    unsigned char used;
+    unsigned char digitBytes[32];
+} BaseTen;
 typedef struct { char bytes[6]; } S6;
 typedef struct { char bytes[5]; } S5;
 typedef struct { char bytes[4]; } S4;
@@ -8,13 +16,13 @@ extern void *__memcpy(void *, const void *, unsigned long);
 extern S6 data_02102a60;
 extern S5 data_02102a68, data_02102a70, data_02102a80, data_02102a88;
 extern S4 data_02102a78, data_02102a7c, data_02102a90, data_02102a94;
-extern void __num2dec(Decimal *fmt, double value, Decimal *p);
+extern void __num2dec(const DigitRequest *fmt, double value, BaseTen *p);
 extern double func_020b005c(double value);
 extern char *long2str(int, char *, Format);
 char *double2hex(double value, char *end, Format format) {
-    DecimalFormat df;
+    DigitRequest df;
     Format ef;
-    Decimal dec;
+    BaseTen dec;
     int i;
     signed char *bytes;
     unsigned char *bits;
@@ -26,15 +34,15 @@ char *double2hex(double value, char *end, Format format) {
     char *p;
     double number = value;
     if (format.precision > 0x1fd) return 0;
-    df.style = 0;
-    df.digits = 32;
-    __num2dec((Decimal *)&df, number, &dec);
+    df.unk00 = 0;
+    df.requestedDigits = 32;
+    __num2dec(&df, number, &dec);
     if (0.0 == func_020b005c(value)) {
         p = end - 6;
         __memcpy(p, &data_02102a60, 6); return p;
     }
-    if (dec.digits[0] == 'I') {
-        if (dec.sign) {
+    if (dec.digitBytes[0] == 'I') {
+        if (dec.negative) {
             p = end - 5;
             if (format.conversion == 'A') { __memcpy(p, &data_02102a68, 5); return p; }
             else { __memcpy(p, &data_02102a70, 5); return p; }
@@ -44,8 +52,8 @@ char *double2hex(double value, char *end, Format format) {
             else { __memcpy(p, &data_02102a7c, 4); return p; }
         }
     }
-    if (dec.digits[0] == 'N') {
-        if (dec.sign) {
+    if (dec.digitBytes[0] == 'N') {
+        if (dec.negative) {
             p = end - 5;
             if (format.conversion == 'A') { __memcpy(p, &data_02102a80, 5); return p; }
             else { __memcpy(p, &data_02102a88, 5); return p; }
@@ -84,7 +92,7 @@ char *double2hex(double value, char *end, Format format) {
     *--p = '1';
     if (format.conversion == 'a') *--p = 'x'; else *--p = 'X';
     *--p = '0';
-    if (dec.sign) *--p = '-';
+    if (dec.negative) *--p = '-';
     else if (format.sign == 1) *--p = '+';
     else if (format.sign == 2) *--p = ' ';
     return p;

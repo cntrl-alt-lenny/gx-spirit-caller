@@ -1,5 +1,5 @@
 /* func_02068f04: gate on (p6==0 && data_0219e310!=1); allocate a 0x638-byte
- * object via func_02045398, fill in f_630/f_634/f_624, then call
+ * object via GsMem_Alloc, fill in f_630/f_634/f_624, then call
  * func_0206b2a8 and func_020680a8 with several trailing stack-passed args.
  */
 typedef struct {
@@ -12,12 +12,12 @@ typedef struct {
 
 extern int data_0219e310;
 
-extern Obj *func_02045398(int size);
+extern Obj *GsMem_Alloc(int size);
 extern void func_0206b2a8(void *sub, void *self, int p1, int p2, int p3, int p6,
-                           void (*fn)(void), Obj *obj);
-extern void func_020680a8(Obj *obj, int p4, int p5, int p6, void (*fn)(void), Obj *obj2);
-extern void func_02069088(void);
-extern void func_02068fd8(void);
+                           void (*fn)(void *, unsigned int, void *, void *), Obj *obj);
+extern void func_020680a8(Obj *obj, int p4, int p5, int p6, void (*fn)(int, int, void *, void *), Obj *obj2);
+extern void func_02069088(void *ctx, unsigned int state, void *rec, void *o);
+extern void func_02068fd8(int unused, int mode, void *ref, void *o);
 
 Obj *func_02068f04(void *self, int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {
     Obj *obj;
@@ -27,7 +27,7 @@ Obj *func_02068f04(void *self, int p1, int p2, int p3, int p4, int p5, int p6, i
             return 0;
         }
     }
-    obj = func_02045398(0x638);
+    obj = GsMem_Alloc(0x638);
     if (obj == 0) {
         return 0;
     }

@@ -1,8 +1,8 @@
-/* func_0208cba8: thunk — `disableBankForX_(data_021a6224)`. */
+/* func_0208cba8: thunk — `disableBankForX_(gVramBankState)`. */
 
 extern int disableBankForX_(void *p);
-extern char data_021a6224[];
+extern char gVramBankState[];
 
 int func_0208cba8(void) {
-    return disableBankForX_(data_021a6224);
+    return disableBankForX_(gVramBankState);
 }

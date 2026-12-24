@@ -5,12 +5,12 @@
 #include "game/types.h"
 
 extern s32 data_0219e968;
-extern void func_02065f78(void);
+extern void func_02065f78(int *a0);
 
-extern int func_0205407c(int a, void *buf);
-extern void *func_020540d0(int a, int b);
-extern int func_02054140(int a);
-extern int func_020541b8(int size, int count, void (*fn)(void));
+extern void func_0205407c(int a, void *buf);
+extern void *DArray_GetItem(int a, int b);
+extern int DArray_GetCount(int a);
+extern int func_020541b8(int size, int count, void (*fn)(int *a0));
 
 void *func_02065ee0(void)
 {
@@ -21,6 +21,6 @@ void *func_02065ee0(void)
         data_0219e968 = func_020541b8(0x40, 4, func_02065f78);
 
     func_0205407c(data_0219e968, buf);
-    r = func_02054140(data_0219e968);
-    return func_020540d0(data_0219e968, r - 1);
+    r = DArray_GetCount(data_0219e968);
+    return DArray_GetItem(data_0219e968, r - 1);
 }

@@ -16,6 +16,6 @@
 #include "../game/match_record.h"
 
 void func_020500a4(void) {
-    func_0204987c()->unk3c4 = 0xff;
-    func_0204987c()->unk3c5 = 0;
+    DwcMatch_GetWork()->unk3c4 = 0xff;
+    DwcMatch_GetWork()->unk3c5 = 0;
 }

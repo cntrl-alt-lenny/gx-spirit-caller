@@ -7,7 +7,7 @@
  *     mov   r2, #10                   ; const #10 interleaved with bitfield extract
  *     lsl   r1, r1, #31
  *     lsr   r1, r1, #31              ; r1 = bit0
- *     bl    func_ov002_021decdc       ; helper(self, bit0, 10)
+ *     bl    Ov002_SendSlotWithoutSourceId       ; helper(self, bit0, 10)
  *     mov   r0, #1
  *     pop   {r3, pc}
  *
@@ -26,9 +26,9 @@ struct F021f8cf0_Self {
     struct F021f8cf0_F2 f2;
 };
 
-extern void func_ov002_021decdc(struct F021f8cf0_Self *self, unsigned int bit0, unsigned int n);
+extern int Ov002_SendSlotWithoutSourceId(struct F021f8cf0_Self *self, unsigned int bit0, unsigned int n);
 
 int func_ov002_021f8cf0(struct F021f8cf0_Self *self) {
-    func_ov002_021decdc(self, self->f2.bit0, 10);
+    Ov002_SendSlotWithoutSourceId(self, self->f2.bit0, 10);
     return 1;
 }

@@ -1,6 +1,6 @@
-/* func_ov011_021d1c28: sign-extend low byte of int at data_ov011_021d3f5c+0x284.
+/* Ov011_GetGoalStep: sign-extend low byte of int at gOv011_Map+0x284.
  *
- *     ldr r0, .L = data_ov011_021d3f5c
+ *     ldr r0, .L = gOv011_Map
  *     ldr r0, [r0, #0x284]
  *     mov r0, r0, lsl #0x18
  *     mov r0, r0, asr #0x18
@@ -17,8 +17,8 @@ typedef struct {
     int word;
 } ov011_state_284_t;
 
-extern ov011_state_284_t data_ov011_021d3f5c;
+extern ov011_state_284_t gOv011_Map;
 
-int func_ov011_021d1c28(void) {
-    return (signed char)data_ov011_021d3f5c.word;
+int Ov011_GetGoalStep(void) {
+    return (signed char)gOv011_Map.word;
 }

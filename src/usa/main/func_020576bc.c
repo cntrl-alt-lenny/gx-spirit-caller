@@ -1,9 +1,9 @@
 /* func_020576bc: apply a fixed sequence of const/computed property
- * setters (func_02057ffc = constant-pointer value, func_02057fc4 =
+ * setters (Gpi_AppendString = constant-pointer value, Gpi_AppendInt =
  * computed value) onto a0's sub-object, sourcing some values from a1. */
 
-extern int func_02057ffc(void *ctx, void *buf, char *s);
-extern void func_02057fc4(void *a0, void *a1, int a2);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern int Gpi_AppendInt(void *a0, void *a1, int a2);
 
 extern char data_020fffa0[];
 extern char data_020ffea4[];
@@ -29,13 +29,13 @@ struct S02057730_A1 {
 int func_020576bc(struct S02057730_A0 *a0, struct S02057730_A1 *a1) {
     struct S02057730_Sub *sub = a0->f_0;
 
-    func_02057ffc(a0, (unsigned char *)sub + 0x1f4, data_020fffa0);
-    func_02057ffc(a0, (unsigned char *)sub + 0x1f4, data_020ffea4);
-    func_02057fc4(a0, (unsigned char *)sub + 0x1f4, sub->f_198);
-    func_02057ffc(a0, (unsigned char *)sub + 0x1f4, data_020fffac);
-    func_02057fc4(a0, (unsigned char *)sub + 0x1f4, a1->f_0);
-    func_02057ffc(a0, (unsigned char *)sub + 0x1f4, data_020fffbc);
-    func_02057ffc(a0, (unsigned char *)sub + 0x1f4, a1->f_10);
-    func_02057ffc(a0, (unsigned char *)sub + 0x1f4, data_020ffec0);
+    Gpi_AppendString(a0, (unsigned char *)sub + 0x1f4, data_020fffa0);
+    Gpi_AppendString(a0, (unsigned char *)sub + 0x1f4, data_020ffea4);
+    Gpi_AppendInt(a0, (unsigned char *)sub + 0x1f4, sub->f_198);
+    Gpi_AppendString(a0, (unsigned char *)sub + 0x1f4, data_020fffac);
+    Gpi_AppendInt(a0, (unsigned char *)sub + 0x1f4, a1->f_0);
+    Gpi_AppendString(a0, (unsigned char *)sub + 0x1f4, data_020fffbc);
+    Gpi_AppendString(a0, (unsigned char *)sub + 0x1f4, a1->f_10);
+    Gpi_AppendString(a0, (unsigned char *)sub + 0x1f4, data_020ffec0);
     return 0;
 }

@@ -22,7 +22,7 @@ typedef struct P {
     u32 pad2 : 2;
 } P;
 
-extern P *func_ov002_021c9310(int a, int, int);
+extern P *Ov002_GetCardWord(int a, int, int);
 extern int func_ov002_021fc948(S *s);
 
 int func_ov002_021c2770(int a, int n, int arg2) {
@@ -33,7 +33,7 @@ int func_ov002_021c2770(int a, int n, int arg2) {
     if (n <= 4) {
         return 0;
     }
-    p = func_ov002_021c9310(a, n, arg2);
+    p = Ov002_GetCardWord(a, n, arg2);
     ta = a;
     tn = n;
     z = (int *)&s;

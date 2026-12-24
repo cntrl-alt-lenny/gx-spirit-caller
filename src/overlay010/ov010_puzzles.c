@@ -2,7 +2,7 @@
  *
  * /DataRoom/puzzletree.bin has the items of the list: three difficulties with fifteen puzzles each.
  * The value of a puzzle is its name, a text of the game; the lower half of its group is its number
- * and the upper half is one less than the level that func_0200a7a4 wants to see; with 0 the puzzle
+ * and the upper half is one less than the level that Puzzle_ListShown wants to see; with 0 the puzzle
  * is always there. A difficulty has no value, and its group is 0, 1 or 2.
  *
  * On the lower screen BG0 shows the list or the page and BG1 the title. Between the two the window
@@ -42,7 +42,7 @@ typedef struct {
     int chosen;                     /* the item where the cursor goes when the list is drawn */
     int fadeLength, fade;
     int puzzle;                     /* 0x10: to start, or NO_PUZZLE */
-    int level;                      /* for func_02012560; the name is a guess */
+    int level;                      /* for Duel_SetUpPuzzle; the name is a guess */
     SpriteManager sprites;          /* 0x18 */
     RangeScrollBar *bar;
     int unk38;
@@ -95,19 +95,13 @@ extern struct {
 } data_020c3f4c;
 
 /* Finds out which puzzles may be in the list. */
-extern void func_0200a7a4(u32 *shown);
+extern void Puzzle_ListShown(u32 *shown);
 /* Prepares the duel of a puzzle for main's duel scene. A normal duel has the opponent's level where
  * the second number goes. */
-extern void func_02012560(int puzzle, int level);
-extern int func_0201261c(void);                 /* the duel scene */
-extern int func_020139b4(void);                 /* the part of the day: 0 to 2 */
-/* A text that is drawn piece by piece: what, where and with which function; how many frames each
- * piece waits; the next piece. The last one returns 1 when nothing is left. */
-extern void func_02001ddc(TextState *text, char *string, char *tiles, u32 x, u32 y, u32 size,
-    void *draw);
-extern void func_02001dc4(TextState *text, u32 delay);
-extern int func_020055b4(TextState *text);
-extern void func_02004fe8(TextState *text, char *string, char *tiles, int x, int y, int size);
+extern void Duel_SetUpPuzzle(int puzzle, int level);
+extern int Duel_RunScene(void);                 /* the duel scene */
+extern int SysWork_GetPartOfDay(void);                 /* the part of the day: 0 to 2 */
+extern void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y, int size);
 
 static const TileArea titleArea = { 0, 1, 28, 2 };
 static const TextIds difficultyIds = { { TEXT_BEGINNER, TEXT_INTERMEDIATE, TEXT_ADVANCED } };
@@ -137,8 +131,8 @@ Sprite gOv010_PuzzleSprites[128] = {0};
 
 /* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov010_GetPuzzleScrollMax(void) {
-    int rowHeight = func_ov005_021ac9c8(gOv010_Puzzles.list);
-    int max = rowHeight * func_ov005_021ab108(gOv010_Puzzles.tree, 2) - LIST_HEIGHT;
+    int rowHeight = Ov005_GetRowHeight(gOv010_Puzzles.list);
+    int max = rowHeight * Ov005_CountShownItems(gOv010_Puzzles.tree, 2) - LIST_HEIGHT;
 
     if (max < 0) {
         max = 0;
@@ -156,41 +150,41 @@ int Ov010_TogglePuzzleBranch(int row, int id) {
     int opened;
 
     if (id < 0) {
-        chosen = func_ov005_021ac9d0(puzzles->list, row);
+        chosen = Ov005_GetItemInRow(puzzles->list, row);
     }
-    if (func_ov005_021ab384(puzzles->tree, chosen, ITEM_OPEN) != 0) {
-        func_ov005_021ab354(puzzles->tree, chosen, ITEM_OPEN);
+    if (Ov005_GetItemState(puzzles->tree, chosen, ITEM_OPEN) != 0) {
+        Ov005_ClearItemState(puzzles->tree, chosen, ITEM_OPEN);
         puzzles->flags.findCursor = 1;
         opened = 0;
     } else {
-        func_ov005_021ab32c(puzzles->tree, chosen, ITEM_OPEN);
+        Ov005_SetItemState(puzzles->tree, chosen, ITEM_OPEN);
         opened = 1;
     }
     puzzles->flags.redraw = 1;
     PLAY_SOUND(SOUND_BRANCH);
     Ov010_SetScrollRange(puzzles->bar, 0, Ov010_GetPuzzleScrollMax());
-    func_ov005_021ab6ac(puzzles->list);
+    Ov005_ReadTreeRows(puzzles->list);
     puzzles->chosen = chosen;
     return opened;
 }
 
 /* Counts the items in the list from the first one with the same parent down to "last". */
 int Ov010_CountShownPuzzles(Tree *tree, int last) {
-    TreeWalk walk;
+    ChildCursor walk;
     int count;
-    int id = func_ov005_021ab274(tree, func_ov005_021ab318(tree, last), &walk);
+    int id = Ov005_GetFirstChild(tree, Ov005_GetItemParent(tree, last), &walk);
 
     count = 0;
-    if (func_ov005_021ab384(tree, id, ITEM_SHOWN) != 0) {
+    if (Ov005_GetItemState(tree, id, ITEM_SHOWN) != 0) {
         count++;
     }
     while (id != last) {
-        id = func_ov005_021ab2e0(tree, &walk);
+        id = Ov005_GetNextChild(tree, &walk);
         if (id == 0) {
             count = 0;
             break;
         }
-        if (func_ov005_021ab384(tree, id, ITEM_SHOWN) != 0) {
+        if (Ov005_GetItemState(tree, id, ITEM_SHOWN) != 0) {
             count++;
         }
     }
@@ -199,21 +193,21 @@ int Ov010_CountShownPuzzles(Tree *tree, int last) {
 
 /* 0 to 2 for a puzzle, by the item above it; -1 when that is no difficulty. */
 int Ov010_GetPuzzleDifficulty(int id) {
-    int parent = func_ov005_021ab318(gOv010_Puzzles.tree, id);
+    int parent = Ov005_GetItemParent(gOv010_Puzzles.tree, id);
 
-    if (func_ov005_021ab3a0(gOv010_Puzzles.tree, parent) != 0) {
+    if (Ov005_GetItemValue(gOv010_Puzzles.tree, parent) != 0) {
         return -1;
     }
-    return func_ov005_021ab3b4(gOv010_Puzzles.tree, parent);
+    return Ov005_GetItemGroup(gOv010_Puzzles.tree, parent);
 }
 
 /* What the list shows for an item: its name, "NEW" while it was not played, and an arrow for a
  * difficulty. A puzzle that was played has a circle when it is solved, else a cross. */
 char *Ov010_GetPuzzleRow(int id, int *newIcon, int *stateIcon) {
     Puzzles *puzzles = &gOv010_Puzzles;
-    int name = func_ov005_021ab3a0(gOv010_Puzzles.tree, id);
-    int difficulty = func_ov005_021ab3b4(gOv010_Puzzles.tree, id);
-    int puzzle = (u16)func_ov005_021ab3b4(gOv010_Puzzles.tree, id);
+    int name = Ov005_GetItemValue(gOv010_Puzzles.tree, id);
+    int difficulty = Ov005_GetItemGroup(gOv010_Puzzles.tree, id);
+    int puzzle = (u16)Ov005_GetItemGroup(gOv010_Puzzles.tree, id);
     char *text;
 
     if (name != 0) {
@@ -222,18 +216,18 @@ char *Ov010_GetPuzzleRow(int id, int *newIcon, int *stateIcon) {
         text = puzzles->difficulties + puzzles->difficultyOffsets[difficulty];
     }
     if (newIcon != 0) {
-        if (func_ov005_021ab384(puzzles->tree, id, ITEM_UNPLAYED) != 0) {
+        if (Ov005_GetItemState(puzzles->tree, id, ITEM_UNPLAYED) != 0) {
             *newIcon = ICON_NEW;
         } else {
             *newIcon = NO_ICON;
         }
     }
     if (stateIcon != 0) {
-        if (func_ov005_021ab260(puzzles->tree, id) == 0) {
-            if (func_ov005_021ab384(puzzles->tree, id, ITEM_UNPLAYED) == 0) {
+        if (Ov005_GetChildCount(puzzles->tree, id) == 0) {
+            if (Ov005_GetItemState(puzzles->tree, id, ITEM_UNPLAYED) == 0) {
                 int solved = 1;
 
-                if (!(data_02104f4c.puzzlesSolved[puzzle >> 5] & (1U << (puzzle & 31)))) {
+                if (!(gSave.puzzlesSolved[puzzle >> 5] & (1U << (puzzle & 31)))) {
                     solved = 0;
                 }
                 if (solved == 1) {
@@ -245,7 +239,7 @@ char *Ov010_GetPuzzleRow(int id, int *newIcon, int *stateIcon) {
                 *stateIcon = NO_ICON;
             }
         } else {
-            if (func_ov005_021ab384(puzzles->tree, id, ITEM_OPEN) != 0) {
+            if (Ov005_GetItemState(puzzles->tree, id, ITEM_OPEN) != 0) {
                 *stateIcon = ICON_OPEN;
             } else {
                 *stateIcon = ICON_CLOSED;
@@ -258,7 +252,7 @@ char *Ov010_GetPuzzleRow(int id, int *newIcon, int *stateIcon) {
 /* A touch of a row that is wholly on the screen: chooses it, or opens it if it is chosen. */
 void Ov010_OnPuzzleTouched(int id, ScrollBarArea *row) {
     Puzzles *puzzles = &gOv010_Puzzles;
-    int rowHeight = func_ov005_021ac9c8(gOv010_Puzzles.list);
+    int rowHeight = Ov005_GetRowHeight(gOv010_Puzzles.list);
     int index = 0;
 
     if (rowHeight > 0) {
@@ -298,14 +292,14 @@ int Ov010_UpdatePuzzleList(Sprite **out) {
     int used, target, height;
     int x, y;
 
-    func_ov005_021abb00(gOv010_Puzzles.list);
+    Ov005_SendTreeListScroll(gOv010_Puzzles.list);
     used = 0;
     used += Ov010_UpdateScrollBar(gOv010_Puzzles.bar, &gOv010_Puzzles.sprites, out);
     target = Ov010_GetScrollValue(gOv010_Puzzles.bar);
     if (gOv010_Puzzles.bar->base.action != SCROLL_NONE) {
         puzzles->flags.redraw = 1;
     } else if (puzzles->list->direction == LIST_STILL) {
-        height = func_ov005_021ac9c8(puzzles->list);
+        height = Ov005_GetRowHeight(puzzles->list);
         if (height > 0) {
             int rest = target % height;
 
@@ -320,33 +314,33 @@ int Ov010_UpdatePuzzleList(Sprite **out) {
             Ov010_SetScrollValue(puzzles->bar, target);
         }
     }
-    func_ov005_021abc68(puzzles->list, 0, target);
+    Ov005_SetTreeListPosition(puzzles->list, 0, target);
     if (puzzles->flags.redraw == 1) {
         puzzles->flags.redraw = 0;
-        func_ov005_021abe5c(puzzles->list);
-        func_ov005_021ac91c(puzzles->list);
+        Ov005_DrawTreeList(puzzles->list);
+        Ov005_WriteTreeListMap(puzzles->list);
     }
     {
-        int scrolls = func_ov005_021ab858(puzzles->list, ONE_FRAME, &puzzles->sprites, out);
+        int scrolls = Ov005_UpdateTreeList(puzzles->list, ONE_FRAME, &puzzles->sprites, out);
 
         used += puzzles->list->spriteCount;
         if (scrolls == 1) {
-            func_ov005_021abc74(puzzles->list, &x, &y);
+            Ov005_GetTreeListPosition(puzzles->list, &x, &y);
             Ov010_SetScrollValue(puzzles->bar, y);
             puzzles->flags.redraw = 1;
         }
     }
     if (puzzles->flags.findCursor == 1 && puzzles->flags.redraw == 0) {
-        height = func_ov005_021ac984(puzzles->list);
+        height = Ov005_GetVisibleRowCount(puzzles->list);
         for (target = 0; target < height; target++) {
-            if (puzzles->chosen == func_ov005_021ac9d0(puzzles->list, target)) {
+            if (puzzles->chosen == Ov005_GetItemInRow(puzzles->list, target)) {
                 Ov010_SetCursorRow(&puzzles->cursor, target);
                 break;
             }
         }
         puzzles->flags.findCursor = 0;
     }
-    Ov010_SetCursorRange(&puzzles->cursor, 0, func_ov005_021ab108(puzzles->tree, 2) - 1);
+    Ov010_SetCursorRange(&puzzles->cursor, 0, Ov005_CountShownItems(puzzles->tree, 2) - 1);
     return used + Ov010_UpdateCursor(&puzzles->cursor, ONE_FRAME, &puzzles->sprites, out);
 }
 
@@ -361,42 +355,42 @@ int Ov010_ReadPuzzleListKeys(void) {
         int id, row, i;
 
         row = puzzles->cursor.row;
-        id = func_ov005_021ac9d0(puzzles->list, row);
-        if (data_02104bac.pressed & KEY_B) {
+        id = Ov005_GetItemInRow(puzzles->list, row);
+        if (gKeys.pressed & KEY_B) {
             puzzles->flags.back = 1;
-        } else if (data_02104bac.pressed & KEY_A) {
+        } else if (gKeys.pressed & KEY_A) {
             puzzles->flags.confirm = 1;
-        } else if ((data_02104bac.repeated & KEY_UP) && puzzles->cursor.row >= 0) {
+        } else if ((gKeys.repeated & KEY_UP) && puzzles->cursor.row >= 0) {
             if (Ov010_MoveCursorUp(&puzzles->cursor) == 0) {
-                func_ov005_021aca30(puzzles->list, ROW_TIME);
+                Ov005_ScrollTreeListUp(puzzles->list, ROW_TIME);
             }
-        } else if ((data_02104bac.repeated & KEY_DOWN)
-            && (i = puzzles->cursor.row, i < func_ov005_021ab108(puzzles->tree, 2) - 1)) {
+        } else if ((gKeys.repeated & KEY_DOWN)
+            && (i = puzzles->cursor.row, i < Ov005_CountShownItems(puzzles->tree, 2) - 1)) {
             if (Ov010_MoveCursorDown(&puzzles->cursor) == 0) {
-                func_ov005_021aca64(puzzles->list, ROW_TIME);
+                Ov005_ScrollTreeListDown(puzzles->list, ROW_TIME);
             }
-        } else if (data_02104bac.repeated & KEY_RIGHT) {
-            if (func_ov005_021ab260(puzzles->tree, id) > 0) {
-                if (func_ov005_021ab384(puzzles->tree, id, ITEM_OPEN) == 0) {
+        } else if (gKeys.repeated & KEY_RIGHT) {
+            if (Ov005_GetChildCount(puzzles->tree, id) > 0) {
+                if (Ov005_GetItemState(puzzles->tree, id, ITEM_OPEN) == 0) {
                     Ov010_TogglePuzzleBranch(row, -1);
-                } else if (row == func_ov005_021ac984(puzzles->list) - 1) {
-                    func_ov005_021aca64(puzzles->list, ROW_TIME);
+                } else if (row == Ov005_GetVisibleRowCount(puzzles->list) - 1) {
+                    Ov005_ScrollTreeListDown(puzzles->list, ROW_TIME);
                 } else {
                     Ov010_MoveCursorDown(&puzzles->cursor);
                 }
             }
-        } else if (data_02104bac.repeated & KEY_LEFT) {
-            if (func_ov005_021ab260(puzzles->tree, id) > 0
-                && func_ov005_021ab384(puzzles->tree, id, ITEM_OPEN) != 0) {
+        } else if (gKeys.repeated & KEY_LEFT) {
+            if (Ov005_GetChildCount(puzzles->tree, id) > 0
+                && Ov005_GetItemState(puzzles->tree, id, ITEM_OPEN) != 0) {
                 Ov010_TogglePuzzleBranch(row, -1);
             } else {
                 int parent, count;
 
-                parent = func_ov005_021ab318(puzzles->tree, id);
-                count = func_ov005_021ac984(puzzles->list);
+                parent = Ov005_GetItemParent(puzzles->tree, id);
+                count = Ov005_GetVisibleRowCount(puzzles->list);
                 if (parent != 0) {
                     for (i = 0; i < count; i++) {
-                        if (parent == func_ov005_021ac9d0(puzzles->list, i)) {
+                        if (parent == Ov005_GetItemInRow(puzzles->list, i)) {
                             Ov010_SetCursorRow(&puzzles->cursor, i);
                             break;
                         }
@@ -404,9 +398,9 @@ int Ov010_ReadPuzzleListKeys(void) {
                     if (i == count) {
                         /* It is above the window: scroll until it is the first row. */
                         puzzles->chosen = parent;
-                        parent = func_ov005_021ac9dc(puzzles->list, parent);
+                        parent = Ov005_FindItemRow(puzzles->list, parent);
                         Ov010_SetScrollValue(puzzles->bar,
-                            parent * func_ov005_021ac9c8(puzzles->list));
+                            parent * Ov005_GetRowHeight(puzzles->list));
                         puzzles->flags.redraw = 1;
                         Ov010_SetCursorRow(&puzzles->cursor, 0);
                     }
@@ -428,7 +422,7 @@ int Ov010_UpdateStartButton(Sprite **out) {
 
 /* The keys while a puzzle is shown, and its button. Returns the page. */
 int Ov010_ReadPuzzlePageKeys(void) {
-    u16 pressed = data_02104bac.pressed;
+    u16 pressed = gKeys.pressed;
     int page = gOv010_Puzzles.page;
     Puzzles *puzzles = &gOv010_Puzzles;
 
@@ -487,7 +481,7 @@ int Ov010_OpenPuzzleWindow(int time) {
  * the difficulty of the puzzle that was played. */
 int Ov010_InitPuzzles(void) {
     u32 shown[2];
-    TreeWalk walk;
+    ChildCursor walk;
     Puzzles *puzzles = &gOv010_Puzzles;
     int i, size;
 
@@ -504,11 +498,11 @@ int Ov010_InitPuzzles(void) {
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | (BG_MAP(15) | BG_TILES(0));
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
-    func_02001bc8(DB_BG_PALETTE(1), 0x1fff, 0xff);
-    func_02001bc8(DB_BG_PALETTE(13), 0x1fff, 0x100);
-    func_0202adf8(gOv010_Puzzles.gameText);
-    gOv010_Puzzles.gameText[0] = data_02104f4c.language;
-    func_02005bfc(ENGINE_SUB);
+    Palette_MakeGradient(DB_BG_PALETTE(1), 0x1fff, 0xff);
+    Palette_MakeGradient(DB_BG_PALETTE(13), 0x1fff, 0x100);
+    CardData_SetWork(gOv010_Puzzles.gameText);
+    gOv010_Puzzles.gameText[0] = gSave.language;
+    SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
     func_0207f138(&gOv010_Puzzles.sprites, 0, 128, 1);
@@ -519,70 +513,70 @@ int Ov010_InitPuzzles(void) {
     gOv010_Puzzles.bar = &gOv010_ScrollBar;
     Ov010_ClearScrollBar(&gOv010_ScrollBar);
     Ov010_ClearButton(&gOv010_Puzzles.returnButton);
-    gOv010_Puzzles.tree = &data_ov005_021b1db4;
-    gOv010_Puzzles.list = &data_ov005_021b1ddc;
+    gOv010_Puzzles.tree = &gOv005_Tree;
+    gOv010_Puzzles.list = &gOv005_TreeList;
     {
         Area area = listArea;
         TextIds ids;
 
-        func_ov005_021aaf08(&data_ov005_021b1db4);
-        func_ov005_021aaf6c(gOv010_Puzzles.tree, data_020c3f4c.path);
-        func_0200a7a4(shown);
-        Copy32(shown, data_02104f4c.puzzlesShown, sizeof(shown));
-        for (i = 1; i <= func_ov005_021ab0fc(puzzles->tree); i++) {
+        Ov005_ClearTree(&gOv005_Tree);
+        Ov005_LoadTree(gOv010_Puzzles.tree, data_020c3f4c.path);
+        Puzzle_ListShown(shown);
+        Copy32(shown, gSave.puzzlesShown, sizeof(shown));
+        for (i = 1; i <= Ov005_GetTreeItemCount(puzzles->tree); i++) {
             int puzzle;
 
-            func_ov005_021ab3a0(puzzles->tree, i);
-            func_ov005_021ab3b4(puzzles->tree, i);
-            puzzle = (u16)func_ov005_021ab3b4(gOv010_Puzzles.tree, i);
-            if (func_ov005_021ab260(puzzles->tree, i) == 0) {
+            Ov005_GetItemValue(puzzles->tree, i);
+            Ov005_GetItemGroup(puzzles->tree, i);
+            puzzle = (u16)Ov005_GetItemGroup(gOv010_Puzzles.tree, i);
+            if (Ov005_GetChildCount(puzzles->tree, i) == 0) {
                 int parent;
                 int isShown = (shown[puzzle >> 5] & (1U << (puzzle & 31))) ? 1 : 0;
 
-                parent = func_ov005_021ab318(puzzles->tree, i);
+                parent = Ov005_GetItemParent(puzzles->tree, i);
                 if (isShown == 1) {
-                    func_ov005_021ab32c(puzzles->tree, i, ITEM_SHOWN);
+                    Ov005_SetItemState(puzzles->tree, i, ITEM_SHOWN);
                     while (parent != 0) {
-                        func_ov005_021ab32c(puzzles->tree, parent, ITEM_SHOWN);
-                        parent = func_ov005_021ab318(puzzles->tree, parent);
+                        Ov005_SetItemState(puzzles->tree, parent, ITEM_SHOWN);
+                        parent = Ov005_GetItemParent(puzzles->tree, parent);
                     }
                     {
                         int found, child, above;
                         int played;
 
-                        above = func_ov005_021ab318(puzzles->tree, i);
-                        played = (data_02104f4c.puzzlesPlayed[puzzle >> 5]
+                        above = Ov005_GetItemParent(puzzles->tree, i);
+                        played = (gSave.puzzlesPlayed[puzzle >> 5]
                             & (1U << (puzzle & 31))) ? 1 : 0;
                         if (played == 0) {
-                            func_ov005_021ab32c(puzzles->tree, i, ITEM_UNPLAYED);
+                            Ov005_SetItemState(puzzles->tree, i, ITEM_UNPLAYED);
                         } else {
-                            func_ov005_021ab354(puzzles->tree, i, ITEM_UNPLAYED);
+                            Ov005_ClearItemState(puzzles->tree, i, ITEM_UNPLAYED);
                         }
                         while (above != 0) {
                             found = 0;
-                            child = func_ov005_021ab274(puzzles->tree, above, &walk);
+                            child = Ov005_GetFirstChild(puzzles->tree, above, &walk);
                             while (child != 0) {
-                                if (func_ov005_021ab384(puzzles->tree, child, ITEM_UNPLAYED) != 0) {
-                                    if (func_ov005_021ab384(puzzles->tree, child, ITEM_SHOWN)
+                                if (Ov005_GetItemState(puzzles->tree, child, ITEM_UNPLAYED) != 0) {
+                                    if (Ov005_GetItemState(puzzles->tree, child, ITEM_SHOWN)
                                         != 0) {
                                         found = 1;
                                         break;
                                     }
                                 }
-                                child = func_ov005_021ab2e0(puzzles->tree, &walk);
+                                child = Ov005_GetNextChild(puzzles->tree, &walk);
                             }
                             if (found == 1) {
-                                func_ov005_021ab32c(puzzles->tree, above, ITEM_UNPLAYED);
+                                Ov005_SetItemState(puzzles->tree, above, ITEM_UNPLAYED);
                             } else {
-                                func_ov005_021ab354(puzzles->tree, above, ITEM_UNPLAYED);
+                                Ov005_ClearItemState(puzzles->tree, above, ITEM_UNPLAYED);
                             }
-                            above = func_ov005_021ab318(puzzles->tree, above);
+                            above = Ov005_GetItemParent(puzzles->tree, above);
                         }
                     }
                 }
             }
-            if (func_ov005_021ab260(puzzles->tree, i) > 0) {
-                func_ov005_021ab354(puzzles->tree, i, ITEM_OPEN);
+            if (Ov005_GetChildCount(puzzles->tree, i) > 0) {
+                Ov005_ClearItemState(puzzles->tree, i, ITEM_OPEN);
             }
         }
 
@@ -590,7 +584,7 @@ int Ov010_InitPuzzles(void) {
         size = 0;
         for (i = 0; i < TEXTS; i++) {
             puzzles->textOffsets[i] = size;
-            size = (size + Strlen(func_0202c0c0(i + FIRST_TEXT)) + 4) & ~3;
+            size = (size + Strlen(GameText_Get(i + FIRST_TEXT)) + 4) & ~3;
         }
         puzzles->texts = Task_PostLocked(size, 4, 0);
         Fill32(0, puzzles->texts, size);
@@ -598,45 +592,45 @@ int Ov010_InitPuzzles(void) {
         size = 0;
         for (i = 0; i < DIFFICULTIES; i++) {
             puzzles->difficultyOffsets[i] = size;
-            size = (size + Strlen(func_0202c0c0(ids.ids[i])) + 4) & ~3;
+            size = (size + Strlen(GameText_Get(ids.ids[i])) + 4) & ~3;
         }
         puzzles->difficulties = Task_PostLocked(size, 4, 0);
         Fill32(0, puzzles->difficulties, size);
         for (i = 0; i < TEXTS; i++) {
             STD_CopyString(puzzles->texts + puzzles->textOffsets[i],
-                func_0202c0c0(i + FIRST_TEXT));
+                GameText_Get(i + FIRST_TEXT));
         }
         for (i = 0; i < DIFFICULTIES; i++) {
             STD_CopyString(puzzles->difficulties + puzzles->difficultyOffsets[i],
-                func_0202c0c0(ids.ids[i]));
+                GameText_Get(ids.ids[i]));
         }
 
-        func_ov005_021ab3e8(puzzles->list, puzzles->tree, &area, 0, 15, Ov010_GetPuzzleRow);
+        Ov005_InitTreeList(puzzles->list, puzzles->tree, &area, 0, 15, Ov010_GetPuzzleRow);
         puzzles->list->levels = 2;
-        func_ov005_021acacc(puzzles->list, Ov010_OnPuzzleTouched);
-        func_ov005_021acad4(puzzles->list, Ov010_OnPuzzleScrolled);
-        if (data_021040ac.duelResult != 0) {
+        Ov005_SetTouchCallback(puzzles->list, Ov010_OnPuzzleTouched);
+        Ov005_SetScrollCallback(puzzles->list, Ov010_OnPuzzleScrolled);
+        if (gSharedState.duelResult != 0) {
             int i, count, name, puzzle, id;
 
             count = 0;              /* the row of the puzzle, but nothing uses it */
-            for (i = 1; i <= func_ov005_021ab0fc(puzzles->tree); i++) {
-                name = func_ov005_021ab3a0(puzzles->tree, i);
-                func_ov005_021ab3b4(puzzles->tree, i);
-                puzzle = (u16)func_ov005_021ab3b4(gOv010_Puzzles.tree, i);
-                if (name != 0 && puzzle == data_021040ac.puzzle) {
+            for (i = 1; i <= Ov005_GetTreeItemCount(puzzles->tree); i++) {
+                name = Ov005_GetItemValue(puzzles->tree, i);
+                Ov005_GetItemGroup(puzzles->tree, i);
+                puzzle = (u16)Ov005_GetItemGroup(gOv010_Puzzles.tree, i);
+                if (name != 0 && puzzle == gSharedState.puzzle) {
                     count += Ov010_CountShownPuzzles(puzzles->tree, i);
                     break;
                 }
             }
-            if (i <= func_ov005_021ab0fc(puzzles->tree)) {
-                id = func_ov005_021ab318(puzzles->tree, i);
+            if (i <= Ov005_GetTreeItemCount(puzzles->tree)) {
+                id = Ov005_GetItemParent(puzzles->tree, i);
                 while (id != 0) {
-                    func_ov005_021ab32c(puzzles->tree, id, ITEM_OPEN);
+                    Ov005_SetItemState(puzzles->tree, id, ITEM_OPEN);
                     count += Ov010_CountShownPuzzles(puzzles->tree, id);
-                    id = func_ov005_021ab318(puzzles->tree, id);
+                    id = Ov005_GetItemParent(puzzles->tree, id);
                 }
             }
-            data_021040ac.duelResult = 0;
+            gSharedState.duelResult = 0;
         }
         puzzles->page = 0;
         return 1;
@@ -656,7 +650,7 @@ int Ov010_LoadPuzzleGraphics(void) {
         case ICON_NEW:
             NNS_G2dInitCellAnimation(&puzzles->newIcon,
                 NNS_G2dGetAnimSequenceByIdx(puzzles->animationBank,
-                    listIcons[data_02104f4c.language][i]),
+                    listIcons[gSave.language][i]),
                 puzzles->cellBank);
             NNS_G2dSetCellAnimationSpeed(&puzzles->newIcon, FX(1));
             puzzles->newIcon.control.active = 1;
@@ -664,11 +658,11 @@ int Ov010_LoadPuzzleGraphics(void) {
             break;
         default:
             puzzles->iconCells[i] = NNS_G2dGetCellDataByIdx(puzzles->cellBank,
-                listIcons[data_02104f4c.language][i]);
+                listIcons[gSave.language][i]);
             break;
         }
     }
-    func_ov005_021acadc(puzzles->list, ICONS_PER_ROW, puzzles->iconCells, puzzles->animationBank,
+    Ov005_SetTreeListIcons(puzzles->list, ICONS_PER_ROW, puzzles->iconCells, puzzles->animationBank,
         puzzles->cellBank);
     {
         BarCells cells = barCells;
@@ -702,9 +696,9 @@ int Ov010_LoadPuzzleGraphics(void) {
         Ov010_InitCursor(&puzzles->cursor, puzzles->animationBank, puzzles->cellBank);
         Ov010_SetCursorArea(&puzzles->cursor, &area);
         puzzles->cursor.disabled = 0;
-        func_ov005_021ab6ac(puzzles->list);
-        func_ov005_021abe5c(puzzles->list);
-        func_ov005_021ac91c(puzzles->list);
+        Ov005_ReadTreeRows(puzzles->list);
+        Ov005_DrawTreeList(puzzles->list);
+        Ov005_WriteTreeListMap(puzzles->list);
     }
     {
         TileArea area = titleArea;
@@ -723,7 +717,7 @@ int Ov010_LoadPuzzleGraphics(void) {
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~WINDOWS_MASK) | WINDOW_0_ON;
     puzzles->bar->disabled = 1;
     puzzles->cursor.disabled = 1;
-    func_020373cc(func_020139b4() + MUSIC_MA1, 1, 0, -1);
+    Sound_PlayMusic(SysWork_GetPartOfDay() + MUSIC_MA1, 1, 0, -1);
     return 1;
 }
 
@@ -785,24 +779,24 @@ int Ov010_UpdatePuzzles(void) {
         if (Ov010_ClosePuzzleWindow(ONE_FRAME) == 0) {
             used += Ov010_UpdatePuzzleList(&out);
         } else {
-            int id = func_ov005_021ac9d0(puzzles->list, puzzles->cursor.row);
-            int name = func_ov005_021ab3a0(puzzles->tree, id);
+            int id = Ov005_GetItemInRow(puzzles->list, puzzles->cursor.row);
+            int name = Ov005_GetItemValue(puzzles->tree, id);
             char *text;
             char *vram;
             TileArea area;
 
-            func_ov005_021ab3b4(puzzles->tree, id);
-            func_ov005_021ab3b4(gOv010_Puzzles.tree, id);
+            Ov005_GetItemGroup(puzzles->tree, id);
+            Ov005_GetItemGroup(gOv010_Puzzles.tree, id);
             text = puzzles->texts + puzzles->textOffsets[name - FIRST_TEXT];
             vram = Vram_GetBankBaseCD();
-            func_020054a4(text, 14);
+            Text_GetWidth(text, 14);
             Ov010_ClearTiles(SUB_BG0, 0, 0x400);
             Ov010_ClearMap(SUB_BG0);
-            func_02001d0c(&data_02102c90, PAGE_WIDTH, PAGE_HEIGHT);
-            func_02001d68(data_02104f4c.language);
-            data_02102c90.flags &= ~TEXT_ONE_LINE;
-            func_02001dc4(&data_02102c90, 4);
-            func_02001ddc(&data_02102c90, text, vram + TILE_SIZE, 4, 20, 14, func_02005088);
+            Text_InitArea(&gTextState, PAGE_WIDTH, PAGE_HEIGHT);
+            Text_SetLanguage(gSave.language);
+            gTextState.flags &= ~TEXT_ONE_LINE;
+            Text_SetDelay(&gTextState, 4);
+            Text_StartTyping(&gTextState, text, vram + TILE_SIZE, 4, 20, 14, Text_DrawWithOutline);
             /* The name has other colours than the lines further down. */
             area.x = 1;
             area.y = 4;
@@ -822,21 +816,21 @@ int Ov010_UpdatePuzzles(void) {
         startFade(ONE_FRAME);       /* opens the window at once */
         while (Ov010_OpenPuzzleWindow(ONE_FRAME) == 0) {
         }
-        if (func_020055b4(&data_02102c90) == 1) {
+        if (Text_UpdateTyping(&gTextState) == 1) {
             char *vram = Vram_GetBankBaseCD();
             char *text;
             int x;
 
-            func_02001d0c(&data_02102c90, PAGE_WIDTH, PAGE_HEIGHT);
-            func_02001d68(data_02104f4c.language);
-            data_02102c90.flags &= ~TEXT_ONE_LINE;
+            Text_InitArea(&gTextState, PAGE_WIDTH, PAGE_HEIGHT);
+            Text_SetLanguage(gSave.language);
+            gTextState.flags &= ~TEXT_ONE_LINE;
             text = puzzles->texts + puzzles->textOffsets[TEXT_TRY];
-            func_02004f58(&data_02102c90, text, vram + TILE_SIZE, 4, 60, 12);
-            func_0202adf8(puzzles->gameText);
-            puzzles->gameText[0] = data_02104f4c.language;
-            text = func_0202c0c0(TEXT_OK);
-            x = ((218 - func_020054a4(text, 14)) >> 1) - 5;
-            func_02004fe8(&data_02102c90, text, vram + TILE_SIZE, x, 112, 14);
+            Text_Draw(&gTextState, text, vram + TILE_SIZE, 4, 60, 12);
+            CardData_SetWork(puzzles->gameText);
+            puzzles->gameText[0] = gSave.language;
+            text = GameText_Get(TEXT_OK);
+            x = ((218 - Text_GetWidth(text, 14)) >> 1) - 5;
+            Text_DrawWithDropShadow(&gTextState, text, vram + TILE_SIZE, x, 112, 14);
             page = PAGE_PUZZLE;
         }
         break;
@@ -849,15 +843,15 @@ int Ov010_UpdatePuzzles(void) {
         } else if (puzzles->puzzle == NO_PUZZLE) {
             Ov010_ClearMap(SUB_BG0);
             puzzles->flags.redraw = 1;
-            func_ov005_021ab6ac(puzzles->list);
+            Ov005_ReadTreeRows(puzzles->list);
             puzzles->bar->disabled = 0;
             puzzles->cursor.disabled = 0;
             page = PAGE_LIST_OPENS;
             startFade(PAGE_FADE);
         } else {
-            func_ov005_021ac9d0(puzzles->list, puzzles->cursor.row);
-            func_02012560(puzzles->puzzle, puzzles->level);
-            gOv010_Scene.next = func_0201261c;
+            Ov005_GetItemInRow(puzzles->list, puzzles->cursor.row);
+            Duel_SetUpPuzzle(puzzles->puzzle, puzzles->level);
+            gOv010_Scene.next = Duel_RunScene;
             page = PAGE_LEFT;
             left = 1;
         }
@@ -873,7 +867,7 @@ int Ov010_UpdatePuzzles(void) {
     if (used > 0) {
         NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites, (u16)used);
     }
-    if (func_02006194() == 0) {
+    if (Touch_IsHeld() == 0) {
         switch (puzzles->page) {
         case PAGE_LIST:
             page = Ov010_ReadPuzzleListKeys();
@@ -904,14 +898,14 @@ int Ov010_UpdatePuzzles(void) {
         int id, row, puzzle;
 
         row = puzzles->cursor.row;
-        id = func_ov005_021ac9d0(puzzles->list, row);
-        func_ov005_021ab3a0(puzzles->tree, id);
-        func_ov005_021ab3b4(puzzles->tree, id);
-        puzzle = (u16)func_ov005_021ab3b4(gOv010_Puzzles.tree, id);
+        id = Ov005_GetItemInRow(puzzles->list, row);
+        Ov005_GetItemValue(puzzles->tree, id);
+        Ov005_GetItemGroup(puzzles->tree, id);
+        puzzle = (u16)Ov005_GetItemGroup(gOv010_Puzzles.tree, id);
         puzzles->flags.confirm = 0;
         switch (puzzles->page) {
         case PAGE_LIST:
-            if (func_ov005_021ab260(puzzles->tree, id) == 0) {
+            if (Ov005_GetChildCount(puzzles->tree, id) == 0) {
                 startFade(PAGE_FADE);
                 puzzles->bar->disabled = 1;
                 puzzles->cursor.disabled = 1;
@@ -924,7 +918,7 @@ int Ov010_UpdatePuzzles(void) {
         case PAGE_PUZZLE: {
             int solved = 1;
 
-            if (!(data_02104f4c.puzzlesSolved[puzzle >> 5] & (1U << (puzzle & 31)))) {
+            if (!(gSave.puzzlesSolved[puzzle >> 5] & (1U << (puzzle & 31)))) {
                 solved = 0;
             }
             puzzles->puzzle = puzzle;
@@ -982,44 +976,44 @@ static inline int hasBit(u32 *bits, int id) {
 
 /* Marks the difficulties whose puzzles are all solved, and frees what the scene loaded. */
 int Ov010_FinishPuzzles(void) {
-    TreeWalk walk;
+    ChildCursor walk;
     u16 difficulties[4];
     Puzzles *puzzles = &gOv010_Puzzles;
-    Save *save = &data_02104f4c;
+    Save *save = &gSave;
     int count, i, id, j, done;
     u16 puzzle;
 
     Ov010_FreeSpriteBanks(&gOv010_Puzzles.animationFile, &gOv010_Puzzles.cellFile,
         &gOv010_Puzzles.animationBank, &gOv010_Puzzles.cellBank);
     count = 0;
-    difficulties[0] = func_ov005_021ab274(gOv010_Puzzles.tree, count, &walk);
+    difficulties[0] = Ov005_GetFirstChild(gOv010_Puzzles.tree, count, &walk);
     do {
         count++;
-        difficulties[count] = func_ov005_021ab2e0(puzzles->tree, &walk);
+        difficulties[count] = Ov005_GetNextChild(puzzles->tree, &walk);
         if (difficulties[count] == 0) {
             break;
         }
     } while (count < 4);
     save->puzzlesComplete |= -1;
-    for (i = 1; i <= func_ov005_021ab0fc(puzzles->tree); i++) {
-        func_ov005_021ab3b4(puzzles->tree, i);
-        puzzle = func_ov005_021ab3b4(gOv010_Puzzles.tree, i);
+    for (i = 1; i <= Ov005_GetTreeItemCount(puzzles->tree); i++) {
+        Ov005_GetItemGroup(puzzles->tree, i);
+        puzzle = Ov005_GetItemGroup(gOv010_Puzzles.tree, i);
         done = 1;
-        if (func_ov005_021ab260(puzzles->tree, i) > 0) {
+        if (Ov005_GetChildCount(puzzles->tree, i) > 0) {
             continue;
         }
-        if (func_ov005_021ab384(puzzles->tree, i, ITEM_UNPLAYED) != 0) {
+        if (Ov005_GetItemState(puzzles->tree, i, ITEM_UNPLAYED) != 0) {
             done = 0;
         }
-        if (hasBit(data_02104f4c.puzzlesSolved, puzzle) == 0) {
+        if (hasBit(gSave.puzzlesSolved, puzzle) == 0) {
             done = 0;
         }
         if (done) {
             continue;
         }
-        id = func_ov005_021ab318(puzzles->tree, i);
-        while (func_ov005_021ab318(puzzles->tree, id) > 0) {
-            id = func_ov005_021ab318(puzzles->tree, id);
+        id = Ov005_GetItemParent(puzzles->tree, i);
+        while (Ov005_GetItemParent(puzzles->tree, id) > 0) {
+            id = Ov005_GetItemParent(puzzles->tree, id);
         }
         for (j = 0; j < count; j++) {
             if (id == difficulties[j]) {
@@ -1028,8 +1022,8 @@ int Ov010_FinishPuzzles(void) {
             }
         }
     }
-    func_ov005_021abbfc(puzzles->list);
-    func_ov005_021aaf40(puzzles->tree);
+    Ov005_FreeTreeList(puzzles->list);
+    Ov005_FreeTree(puzzles->tree);
     Task_InvokeLocked(puzzles->texts);
     Task_InvokeLocked(puzzles->difficulties);
     return 1;

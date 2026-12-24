@@ -1,6 +1,6 @@
 #include <nnsys/g2d.h>
 
-extern int data_02104f4c[];
+extern int gSave[];
 extern const int data_ov002_022ca510[];
 extern unsigned char data_ov002_022d0f98[];
 typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
@@ -13,7 +13,7 @@ void func_ov002_022b02d4(int *arg) {
     int tile;
     s.attr = 0x80002000;
     s.tile = 0x1400;
-    field = (unsigned)(data_02104f4c[1] << 27) >> 30;
+    field = (unsigned)(gSave[1] << 27) >> 30;
     x = field % 2 ? 0xe7 : 0;
     y = field / 2 ? 0 : 0x10;
     for (i = 0; i < 6; i++) {

@@ -7,10 +7,10 @@ struct F0220db60_F2 {
 };
 struct F0220db60_Self { unsigned short f0; struct F0220db60_F2 f2; };
 
-extern int func_ov002_021b3dec(unsigned int bit, unsigned int multi, unsigned short f0);
+extern int Ov002_SlotHasEffect(unsigned int bit, unsigned int multi, unsigned short f0);
 extern int func_ov002_021ffeb8(struct F0220db60_Self *self, int arg1);
 
 int func_ov002_0220da70(struct F0220db60_Self *self, int arg1) {
-    if (func_ov002_021b3dec(self->f2.bit0, self->f2.multi5, self->f0) == 0) return 0;
+    if (Ov002_SlotHasEffect(self->f2.bit0, self->f2.multi5, self->f0) == 0) return 0;
     return func_ov002_021ffeb8(self, arg1);
 }

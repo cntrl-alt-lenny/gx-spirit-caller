@@ -18,10 +18,10 @@ typedef struct {
     u8 outcome;
 } TextScreen;
 
-extern TextScreen *data_ov004_02293958;
+extern TextScreen *gOv004_TextEntry;
 
 /* Whether the text will do: a name must not be empty, a key must have the
  * length of one and be typed in hexadecimal if it is a long one. */
-extern BOOL func_ov004_021ede84(void);
+extern BOOL Ov004_IsTextEntryValid(void);
 
 #endif

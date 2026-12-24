@@ -1,15 +1,15 @@
-extern char *data_0219daec;
+extern char *gDwcControl;
 extern int func_0204fa24(void);
 extern int func_0204fa50(void);
 
 int func_02046ae0(void) {
-    if (data_0219daec == 0) {
+    if (gDwcControl == 0) {
         return 0;
     }
-    if (*(volatile unsigned char *)(data_0219daec + 0x369) == 2) {
+    if (*(volatile unsigned char *)(gDwcControl + 0x369) == 2) {
         goto d4;
     }
-    if (*(volatile unsigned char *)(data_0219daec + 0x369) != 3) {
+    if (*(volatile unsigned char *)(gDwcControl + 0x369) != 3) {
         goto e0;
     }
 d4:

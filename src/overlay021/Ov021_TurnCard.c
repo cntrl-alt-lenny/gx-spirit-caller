@@ -9,8 +9,8 @@ int Ov021_TurnCard(PairGame *game) {
 
     /* PAIR_OBJECT_TILE + row * COLUMNS */
     index = (index + 1) * COLUMNS;
-    object = (void *)func_02021660(game->script, OBJECT_3D, index + column);
+    object = (void *)Script_FindObject(game->script, OBJECT_3D, index + column);
     flags = func_020216bc(object, VALUE_FLAGS) | (OBJECT_FACE_UP | OBJECT_TURN);
-    func_020216b0(object, VALUE_FLAGS, flags);
+    ScriptObject_SetValue(object, VALUE_FLAGS, flags);
     return 1;
 }

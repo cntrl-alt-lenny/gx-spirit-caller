@@ -9,7 +9,7 @@ int func_ov002_02234560(void *self, int arg1) {
     if (f5a8 != 0x7f) {
         if (f5a8 != 0x80)
             goto ret0_only;
-        if (func_ov002_021ff2cc((struct Ov002Self *)self) == 0)
+        if (func_ov002_021ff2cc((struct Ov002Self *)self, arg1) == 0)
             return 0;
         func_ov002_022286d4(self, arg1);
         return 0x7f;

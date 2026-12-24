@@ -5,14 +5,14 @@ struct Phase { u32 phase:8; u32 rest:24; };
 extern struct Phase data_ov002_022cd238;
 extern int data_ov002_022cd664[];
 
-extern int func_0202b0ac(int a0);
+extern int Card_GetName(int a0);
 extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_02259204(int arg0);
-extern int func_ov002_0225930c(void);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_022712b8(int player, int a, int b);
-extern void func_ov002_022903f0(int a, int b, int (*cb)(int,int,int));
+extern void Ov002_AiPickTarget(int a, int b, int (*cb)(int,int,int));
 extern int func_ov002_0229acd0(int a, int b, int c, int d);
-extern void func_ov002_0229cd4c(char *out, int format, int text);
+extern void Ov002_FormatText(char *out, int format, int text);
 int func_ov002_022736ec(void) {
  char text2[256], text[256];
  int a,b,c;
@@ -22,17 +22,17 @@ int func_ov002_022736ec(void) {
  switch(data_ov002_022cd220.phase) {
  case 0:
   if(data_ov002_022cd664[data_ov002_022cd220.player] == 1)
-   func_ov002_022903f0(data_ov002_022cd220.player,data_ov002_022cd220.card,func_ov002_022712b8);
+   Ov002_AiPickTarget(data_ov002_022cd220.player,data_ov002_022cd220.card,func_ov002_022712b8);
   else {
-   func_ov002_0229cd4c(text,0xda,func_0202b0ac(0x13e5));
-   func_ov002_0229cd4c(text2,(int)text,func_0202b0ac(0x13e7));
+   Ov002_FormatText(text,0xda,Card_GetName(0x13e5));
+   Ov002_FormatText(text2,(int)text,Card_GetName(0x13e7));
    func_ov002_021ae320(data_ov002_022cd220.player,(int)text2);
    func_ov002_02259204((int)func_ov002_022712b8);
   }
   data_ov002_022cd238.phase++;
   return 0;
  case 1:
-  if(func_ov002_0225930c() == 0) return -1;
+  if(Ov002_IsTargetPicked() == 0) return -1;
   a=data_ov002_022cf08c.selectedPlayer;
   b=data_ov002_022cf08c.selectedArea;
   c=data_ov002_022cf08c.selectedIndex;
@@ -46,7 +46,7 @@ int func_ov002_022736ec(void) {
   return 0;
  case 2:
   if(data_ov002_022cd664[data_ov002_022cd220.player] == 1)
-   func_ov002_022903f0(data_ov002_022cd220.player,data_ov002_022cd220.card,func_ov002_022712b8);
+   Ov002_AiPickTarget(data_ov002_022cd220.player,data_ov002_022cd220.card,func_ov002_022712b8);
   else {
    func_ov002_021ae320(data_ov002_022cd220.player,4);
    func_ov002_02259204((int)func_ov002_022712b8);
@@ -54,7 +54,7 @@ int func_ov002_022736ec(void) {
   data_ov002_022cd238.phase++;
   return 0;
  case 3:
-  if(func_ov002_0225930c() != 0) {
+  if(Ov002_IsTargetPicked() != 0) {
    a=data_ov002_022cf08c.selectedPlayer;
    b=data_ov002_022cf08c.selectedArea;
   c=data_ov002_022cf08c.selectedIndex;

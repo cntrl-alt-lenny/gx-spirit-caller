@@ -4,7 +4,7 @@ extern int data_ov002_022cd664[];
 
 extern int data_ov002_022cd444;
 extern void func_ov002_021ae5f0(int arg0, int arg1, int arg2, int arg3);
-extern unsigned int func_ov002_021afff0(unsigned int x);
+extern unsigned int Ov002_Random(unsigned int x);
 extern int func_ov002_0227afc8(int player, int count, int mode);
 
 int func_ov002_0226d448(int player, int id, int amount) {
@@ -25,7 +25,7 @@ int func_ov002_0226d448(int player, int id, int amount) {
             break;
         case 0x159a:
             if (data_ov002_022cd664[player] == 1)
-                data_ov002_022cf08c.dialogResult = func_ov002_021afff0(4) + 4;
+                data_ov002_022cf08c.dialogResult = Ov002_Random(4) + 4;
             else
                 func_ov002_021ae5f0(0x118, 0x130, 1, 12);
             break;

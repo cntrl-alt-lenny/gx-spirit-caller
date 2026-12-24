@@ -1,5 +1,5 @@
-extern void FSi_WriteMemCallback(void);
-extern void FSi_ReadMemCallback(void);
+extern int FSi_WriteMemCallback(int *a0, int a1, int a2, int a3);
+extern int FSi_ReadMemCallback(int *a0, int a1, int a2, int a3);
 
 typedef struct {
     char pad0[0x1c];

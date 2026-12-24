@@ -1,23 +1,23 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u16 data_021a6224[];
+extern u16 gVramBankState[];
 
 void GX_InitGXState(void)
 {
-    data_021a6224[0] = 0;
-    data_021a6224[1] = 0;
-    data_021a6224[2] = 0;
-    data_021a6224[3] = 0;
-    data_021a6224[4] = 0;
-    data_021a6224[5] = 0;
-    data_021a6224[6] = 0;
-    data_021a6224[7] = 0;
-    data_021a6224[8] = 0;
-    data_021a6224[9] = 0;
-    data_021a6224[10] = 0;
-    data_021a6224[11] = 0;
-    data_021a6224[12] = 0;
+    gVramBankState[0] = 0;
+    gVramBankState[1] = 0;
+    gVramBankState[2] = 0;
+    gVramBankState[3] = 0;
+    gVramBankState[4] = 0;
+    gVramBankState[5] = 0;
+    gVramBankState[6] = 0;
+    gVramBankState[7] = 0;
+    gVramBankState[8] = 0;
+    gVramBankState[9] = 0;
+    gVramBankState[10] = 0;
+    gVramBankState[11] = 0;
+    gVramBankState[12] = 0;
     *(int *)0x04000240 = 0;
     *(u8 *)0x04000244 = 0;
     *(u8 *)0x04000245 = 0;

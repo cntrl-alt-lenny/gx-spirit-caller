@@ -10,8 +10,8 @@
  *     bx    lr
  */
 
-extern int func_020a5e04(int x);
-extern int func_02093bfc(void);
+extern void func_020a5e04(int x);
+extern void func_02093bfc(void);
 
 void CTRDG_TerminateForPulledOut(void) {
     func_020a5e04(2);

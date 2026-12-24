@@ -20,8 +20,8 @@ typedef struct {
 
 extern void CPS_TcpShutdown(void);
 extern void CPS_TcpClose(void);
-extern void SOCLi_SendCommandPacket(void *a, int b);
-extern void func_0206e4dc(void *a);
+extern int SOCLi_SendCommandPacket(void *a, int b);
+extern int func_0206e4dc(void *a);
 extern void func_0206e4f4(void *a);
 
 int SOCLi_CloseCallBack(void *arg0) {

@@ -8,7 +8,7 @@ extern int CPS_SocGetLength(void);
 extern int CPS_SocRead(int *);
 extern int maccmp(const unsigned short *, const unsigned short *);
 extern void func_02074374(void);
-extern u32 data_0219ee08, data_0219ee0c, data_0219ee18, data_0219ee20, data_0219ee38, data_0219ee3c;
+extern u32 data_0219ee08, data_0219ee0c, data_0219ee18, data_0219ee20, data_0219ee38, gOwnIpAddress;
 extern u32 data_0219ee54[2];
 extern u16 data_0219ee4c[];
 extern int (*data_0219ee34)(void);
@@ -48,7 +48,7 @@ int dhcp_analyze_response(u32 id, int timeout) {
                             data_0219ee54[0] = BE32(p+1); break;
                         case 0x33: data_0219ee38 = BE32(p+1); break;
                         case 0x35:
-                            switch (p[1]) { case 2: result = 1; data_0219ee20 = value; break; case 5: result = 2; data_0219ee3c = value; break; }
+                            switch (p[1]) { case 2: result = 1; data_0219ee20 = value; break; case 5: result = 2; gOwnIpAddress = value; break; }
                             break;
                         case 0x36: data_0219ee0c = BE32(p+1); break;
                         }

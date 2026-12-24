@@ -9,16 +9,16 @@ extern char *Ov017_GetChoiceName(Menu *p,int index);
 extern int Ov017_SetScrollBar(int *p);
 extern void Ov017_DrawSpriteText(int tile,char *buf,char *text,int size,int flags);
 extern void MIi_CpuClearFast(int value,void *dst,int size);
-extern int func_0201d428(InitObj *o);
-extern int func_0201e564(Obj *o);
-extern void *func_02006bf0(char *name,int heap,int flags);
-extern char *func_0202c06c(int id);
+extern int GraphicsLoad_Init(InitObj *o);
+extern int GraphicsLoad_Run(Obj *o);
+extern void *File_Load(char *name,int heap,int flags);
+extern char *GameText_Get(int id);
 extern int OS_SPrintf(char *buffer, const char *format, ...);
 extern void func_0209372c(void);
 extern void Task_Invoke(void *p);
 extern char gOv017_List[];
 extern char gOv017_PathHuku[],gOv017_PathDisck[],gOv017_PathSeirei[],gOv017_PathSyougo[],gOv017_PathListBar[];
-extern struct { char pad[0xa68]; u32 packed; u32 bits0,bits1; unsigned int bits2:16,unused:16; struct {u16 number; char pad[6];} rows[17]; } data_02104e6c;
+extern struct { char pad[0xa68]; u32 packed; u32 bits0,bits1; unsigned int bits2:16,unused:16; struct {u16 number; char pad[6];} rows[17]; } gSave;
 extern struct {char pad[0x1ce];u8 a,b;int pad1; int current;} gOv017_Player;
 extern struct {char pad[0xd0];u16 current;char pad2[6];u16 field;} data_ov017_021b8894;
 int Ov017_OpenList(Menu *p,int mode) {
@@ -33,8 +33,8 @@ int Ov017_OpenList(Menu *p,int mode) {
     p->mode=mode;
     if(mode==3) {
         int i;
-        bits[0]=data_02104e6c.bits0;
-        bits[1]=data_02104e6c.bits1&0xfff;
+        bits[0]=gSave.bits0;
+        bits[1]=gSave.bits1&0xfff;
         p->current=gOv017_Player.current;
         p->count=Ov017_CountBits(bits[0]);
         p->count+=Ov017_CountBits(bits[1]);
@@ -53,7 +53,7 @@ int Ov017_OpenList(Menu *p,int mode) {
         case 0: {
             int j;
             p->current=gOv017_Player.a;
-            mask=(u16)data_02104e6c.packed&0xfff;
+            mask=(u16)gSave.packed&0xfff;
             p->count=Ov017_CountBits(mask);
             selected=0;n=0;
             for(j=0;j<12;j++) {
@@ -68,7 +68,7 @@ int Ov017_OpenList(Menu *p,int mode) {
         case 1: {
             int j;
             p->current=gOv017_Player.b;
-            mask=(u16)(data_02104e6c.packed>>16)&0xff;
+            mask=(u16)(gSave.packed>>16)&0xff;
             p->count=Ov017_CountBits(mask);
             selected=0;n=0;
             for(j=0;j<8;j++) {
@@ -83,7 +83,7 @@ int Ov017_OpenList(Menu *p,int mode) {
         case 2: {
             int j;
             p->current=data_ov017_021b8894.current;
-            mask=data_02104e6c.bits2;
+            mask=gSave.bits2;
             p->count=Ov017_CountBits(mask);
             selected=0;n=0;
             for(j=0;j<16;j++) {
@@ -109,7 +109,7 @@ int Ov017_OpenList(Menu *p,int mode) {
                     Ov017_DrawSpriteText((u16)(0x288+((p->top+1+i)%7)*14),buffer,Ov017_GetChoiceName(p,p->top+i),0x700,1);
                 } else {
                     Ov017_DrawSpriteText((u16)(0x288+((p->top+1+i)%7)*14),buffer,Ov017_GetChoiceName(p,p->top+i),0x600,0);
-                    OS_SPrintf(number,func_0202c06c(0x6ca),data_02104e6c.rows[p->choices[p->top+i]].number+1);
+                    OS_SPrintf(number,GameText_Get(0x6ca),gSave.rows[p->choices[p->top+i]].number+1);
                     Ov017_DrawSpriteText((u16)(0x2ea+((p->top+1+i)%7)*12),buffer,number,0x200,0);
                 }
             }
@@ -122,28 +122,28 @@ int Ov017_OpenList(Menu *p,int mode) {
             } else {
                 int row=(i+1)%7;
                 Ov017_DrawSpriteText((u16)(0x288+row*14),buffer,Ov017_GetChoiceName(p,i),0x600,0);
-                OS_SPrintf(number,func_0202c06c(0x6ca),data_02104e6c.rows[p->choices[i]].number+1);
+                OS_SPrintf(number,GameText_Get(0x6ca),gSave.rows[p->choices[i]].number+1);
                 Ov017_DrawSpriteText((u16)(0x2ea+row*12),buffer,number,0x200,0);
             }
         }
     }
     p->selected=p->top+p->cursor;
     *(volatile u16 *)0x0400100c=(*(volatile u16 *)0x0400100c&0x43)|0xf88;
-    func_0201d428((InitObj *)&obj);
+    GraphicsLoad_Init((InitObj *)&obj);
     switch(p->mode) {
-    case 0:obj.resource=func_02006bf0(gOv017_PathHuku,4,0);break;
-    case 1:obj.resource=func_02006bf0(gOv017_PathDisck,4,0);break;
-    case 2:obj.resource=func_02006bf0(gOv017_PathSeirei,4,0);break;
-    case 3:obj.resource=func_02006bf0(gOv017_PathSyougo,4,0);break;
+    case 0:obj.resource=File_Load(gOv017_PathHuku,4,0);break;
+    case 1:obj.resource=File_Load(gOv017_PathDisck,4,0);break;
+    case 2:obj.resource=File_Load(gOv017_PathSeirei,4,0);break;
+    case 3:obj.resource=File_Load(gOv017_PathSyougo,4,0);break;
     }
     obj.priority=7;obj.a=0;obj.c=32;obj.size=0x600;obj.flag=1;obj.bank=2;obj.tile=0x200;obj.b=0;obj.d=16;obj.enabled=1;obj.y=1;
     func_0209372c();
-    func_0201e564(&obj);
+    GraphicsLoad_Run(&obj);
     Task_Invoke(obj.resource);
-    func_0201d428((InitObj *)&obj);
-    obj.resource=func_02006bf0(gOv017_PathListBar,4,0);
+    GraphicsLoad_Init((InitObj *)&obj);
+    obj.resource=File_Load(gOv017_PathListBar,4,0);
     obj.priority=7;obj.size=0x880;obj.tile=0x200;obj.a=0;obj.c=27;obj.bank=7;obj.b=0;obj.x=1;obj.d=2;obj.enabled=1;
-    {int line; for(line=0;line<(p->count>5?5:p->count);line++) {obj.y=line*3+2;func_0201e564(&obj);}}
+    {int line; for(line=0;line<(p->count>5?5:p->count);line++) {obj.y=line*3+2;GraphicsLoad_Run(&obj);}}
     Task_Invoke(obj.resource);
     {volatile u32 *reg=(volatile u32 *)0x04001000;u32 field=(*reg&0x1f00)>>8;*reg=(*reg&~0x1f00)|((field|4)<<8);}
     return 1;

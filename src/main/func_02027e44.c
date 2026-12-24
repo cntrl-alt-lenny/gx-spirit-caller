@@ -27,8 +27,8 @@ typedef struct {
     unsigned short hde;
 } Obj;
 
-extern void func_02022b74(Req *r);
-extern void func_02027ed4(void);
+extern int func_02022b74(Req *r);
+extern void func_02027ed4(void *p);
 
 int func_02027e44(Obj *o) {
     Req r;

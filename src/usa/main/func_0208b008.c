@@ -11,13 +11,13 @@
  *
  * Net memory layout at original r0: [a, 0, 0, b].
  *
- * Shipped as `asm void` Thumb (same pattern as src/main/CpuSet.c) —
- * no callers found in relocs (likely a CodeWarrior runtime helper).
+ * Written as `asm void` Thumb (same pattern as src/main/CpuSet.c);
+ * the sprite code of overlay 2 calls it.
  */
 
 #pragma thumb on
 
-asm void func_0208b008(int unused0, int unused1, int unused2) {
+asm void func_0208b008(int *matrix, int a, int b) {
     nofralloc
     stmia r0!, {r1}
     mov r1, #0

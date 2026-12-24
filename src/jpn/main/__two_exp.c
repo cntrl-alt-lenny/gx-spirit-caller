@@ -1,12 +1,18 @@
 typedef unsigned char u8;
 typedef short s16;
-struct Num { u8 flag0; u8 pad1; s16 exp; u8 len; u8 digits[32]; };
-extern void __str2dec(struct Num *p, const char *s, int exp);
-extern void __timesdec(struct Num *p, const struct Num *a, const struct Num *b);
+struct BaseTen {
+    u8 negative;
+    u8 unk01;
+    s16 power10;
+    u8 used;
+    u8 digitBytes[32];
+};
+extern void __str2dec(struct BaseTen *p, const char *s, int exp);
+extern void __timesdec(struct BaseTen *p, const struct BaseTen *a, const struct BaseTen *b);
 extern const char data_02102a68[], data_02102a98[], data_02102ac0[], data_02102ad8[];
 extern const char data_02102ae8[], data_02102af0[], data_02102af8[], data_02102b00[], data_02102b08[], data_02102b0c[], data_02102b10[], data_02102b14[], data_02102b18[], data_02102b1c[], data_02102b20[], data_02102b24[], data_02102b28[], data_02102b2c[], data_02102b30[], data_02102b34[], data_02102b38[];
-void __two_exp(struct Num *p, int n) {
-    struct Num b, a;
+void __two_exp(struct BaseTen *p, int n) {
+    struct BaseTen b, a;
     switch(n) {
     case -64: __str2dec(p,data_02102a68,-20); return;
     case -53: __str2dec(p,data_02102a98,-16); return;

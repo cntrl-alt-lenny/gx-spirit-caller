@@ -1,11 +1,11 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_core.h"
 
-extern unsigned int func_0202b8c0(int id);
-extern int func_ov002_021b9ecc(int player, int idx);
-extern int func_ov002_021baca8(int a0, int a1, int a2);
-extern u32 func_ov002_021c3e40(Ov002CardStats *card, int side, int index, int other, int slot);
-extern u32 func_ov002_021c4158(Ov002CardStats *ctx, int player, int slot, int other, int target);
+extern unsigned int Card_GetIcon(int id);
+extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_IsCardActiveAt(int a0, int a1, int a2);
+extern u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot);
+extern u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *ctx, int player, int slot, int other, int target);
 int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int index) {
     int n = data_ov002_022cf16c.players[side & 1].slots[slot].chain;
     while (n) {
@@ -21,12 +21,12 @@ int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int 
             break;
         case 6: case 7:
             if (other == a && index == b) {
-                switch (func_ov002_021b9ecc(a,b)) {
+                switch (Ov002_GetSlotCardId(a,b)) {
                 case 0x1280: case 0x128a: case 0x1743: return 4;
                 case 0xff9: return 5;
                 case 0x1a7c: if(p->unk2) return 5; break;
                 }
-                if (func_0202b8c0(data_ov002_022cf16c.players[a & 1].slots[b].card.id) == 4) return 2;
+                if (Card_GetIcon(data_ov002_022cf16c.players[a & 1].slots[b].card.id) == 4) return 2;
                 else return 6;
             }
             break;
@@ -37,10 +37,10 @@ int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int 
         u32 h = data_ov002_022cf16c.players[other & 1].slots[index].active;
         if ((h & ~((f >> 6)&1)) & ~(((f >> 1) | (f >> 2)) & 1)) {
             if (index == 10) {
-                if (func_ov002_021c3e40(ctx,other,index,side,slot)) return 3;
+                if (Ov002_GetFieldSpellStatChanges(ctx,other,index,side,slot)) return 3;
             } else {
-                if (func_ov002_021c4158(ctx,other,index,side,slot)) return 5;
-                if (func_ov002_021baca8(other,index,0x1905)) {
+                if (Ov002_GetStatChangesFromSlots0To9(ctx,other,index,side,slot)) return 5;
+                if (Ov002_IsCardActiveAt(other,index,0x1905)) {
                     if (side != other || slot != index) return 5;
                 }
             }

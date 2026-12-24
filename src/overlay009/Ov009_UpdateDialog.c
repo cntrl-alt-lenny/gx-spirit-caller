@@ -1,6 +1,6 @@
 #include "game/ov009_core.h"
 
-extern void func_0202ba94(int card, int count);     /* adds cards to those of the player */
+extern void Card_Give(int card, int count);     /* adds cards to those of the player */
 extern void func_0202bc10(int card, int on);        /* sets bit 6 of the card in the saved game */
 extern char data_021067ac[];             /* saved: how many cards were bought here */
 extern char data_021067aa[];             /* saved: the DP they cost */
@@ -19,8 +19,8 @@ enum { TITLE_CARDS_BOUGHT = 2, TITLE_MONEY_SPENT };
 
 /* Pays for the card and gives it to the player. */
 static inline void buyCard(void) {
-    data_02104f4c.points -= gOv009_Keypad.price;
-    func_0202ba94(Ov009_GetDisplayCard(&gOv009_Display), 1);
+    gSave.points -= gOv009_Keypad.price;
+    Card_Give(Ov009_GetDisplayCard(&gOv009_Display), 1);
     func_0202bc10(Ov009_GetDisplayCard(&gOv009_Display), 1);
     ADD_TO_COUNT(data_021067ac, 1)
     if (*(u16 *)data_021067ac >= 10) {
@@ -38,7 +38,7 @@ int Ov009_UpdateDialog(Dialog *dialog) {
     int x, y;
     int top = (192 - dialog->height) / 2 - 8;
     int distance = dialog->height + (192 - dialog->height) / 2 - 8;
-    u16 keys = data_02104bac.pressed;
+    u16 keys = gKeys.pressed;
 
     switch (dialog->phase) {
     case DIALOG_SLIDES_IN:
@@ -56,24 +56,24 @@ int Ov009_UpdateDialog(Dialog *dialog) {
                 if (keys & (KEY_A | KEY_B)) {
                     dialog->answer = 0;
                     dialog->phase = DIALOG_SLIDES_OUT;
-                    func_02037208(SOUND_DECIDE, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
                 }
                 break;
             case DIALOG_YES_NO:
                 if (keys & KEY_A) {
-                    func_02037208(SOUND_DECIDE, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
                     dialog->answer = 1 - dialog->choice;
                     dialog->phase = DIALOG_SLIDES_OUT;
                     if (dialog->answer != 0) {
                         buyCard();
                     }
                 } else if (keys & KEY_B) {
-                    func_02037208(SOUND_UNABLE, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_UNABLE, -1, 0, 1);
                     dialog->choice = CHOICE_NO;
                     dialog->answer = 1 - dialog->choice;
                     dialog->phase = DIALOG_SLIDES_OUT;
                 } else if (keys & (KEY_LEFT | KEY_RIGHT)) {
-                    func_02037208(SOUND_CURSOR, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                     dialog->choice = 1 - dialog->choice;
                 }
                 break;
@@ -83,14 +83,14 @@ int Ov009_UpdateDialog(Dialog *dialog) {
             case DIALOG_OK: {
                 int buttonTop = dialog->buttonY + top + 5;
 
-                func_02006148(&x, &y);
+                Touch_GetReleasePoint(&x, &y);
                 if (IS_ON_DIALOG_BUTTON(x, y, OK_X, buttonTop)) {
                     dialog->touched = 1;
                 } else {
                     dialog->touched = 0;
                 }
-                if (func_0200617c() != 0 && dialog->touched != 0) {
-                    func_02037208(SOUND_DECIDE, -1, 0, 1);
+                if (Touch_IsReleased() != 0 && dialog->touched != 0) {
+                    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
                     dialog->answer = 0;
                     dialog->phase = DIALOG_SLIDES_OUT;
                 }
@@ -99,7 +99,7 @@ int Ov009_UpdateDialog(Dialog *dialog) {
             case DIALOG_YES_NO: {
                 int buttonTop = dialog->buttonY + top + 5;
 
-                func_02006110(&x, &y);
+                Touch_GetPoint(&x, &y);
                 if (IS_ON_DIALOG_BUTTON(x, y, YES_X, buttonTop)) {
                     dialog->touched = 1;
                     dialog->choice = CHOICE_YES;
@@ -109,8 +109,8 @@ int Ov009_UpdateDialog(Dialog *dialog) {
                 } else {
                     dialog->touched = 0;
                 }
-                if (func_0200617c() != 0 && dialog->touched != 0) {
-                    func_02037208(SOUND_DECIDE, -1, 0, 1);
+                if (Touch_IsReleased() != 0 && dialog->touched != 0) {
+                    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
                     dialog->answer = 1 - dialog->choice;
                     dialog->phase = DIALOG_SLIDES_OUT;
                     if (dialog->answer != 0) {

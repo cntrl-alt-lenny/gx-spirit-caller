@@ -4,6 +4,6 @@
 void Ov016_LoadSprites(FriendMenu *menu, SpriteFiles *files) {
     func_0201e78c();
     func_0209372c();
-    func_0201ef3c(&menu->sprites.animationBank, &menu->sprites.cellBank, menu->sprites.sprites, 0,
+    SpriteSet_Load(&menu->sprites.animationBank, &menu->sprites.cellBank, menu->sprites.sprites, 0,
         0, ENGINE_SUB, files, 1, EXTENDED_PALETTE_SIZE, menu->sprites.files);
 }

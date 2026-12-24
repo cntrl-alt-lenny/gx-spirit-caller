@@ -4,8 +4,8 @@ struct S0223dad0;
 extern int data_ov002_022ce1a8[];
 extern int data_ov002_022d008c[];
 extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_021af8f0(int player, int event, int id, int arg3);
-extern void func_ov002_021d8fd0(int flag, int arg1, int arg2);
+extern void Ov002_OpenCardList(int player, int event, int id, int arg3);
+extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
 extern void func_ov002_0223d9e0(struct S0223dad0 *self, unsigned short val);
 extern void func_ov002_0226afe0(int arg0, int arg1, int arg2);
 int func_ov002_0224192c(struct Self *self) {
@@ -17,23 +17,23 @@ int func_ov002_0224192c(struct Self *self) {
     case 1:
         switch (self->id) {
         case 0x1368:
-            func_ov002_021af8f0(self->player, 0x4b, self->id, 0);
+            Ov002_OpenCardList(self->player, 0x4b, self->id, 0);
             break;
         case 0x1568:
-            func_ov002_021af8f0(self->player, 0x4d, self->id, 0);
+            Ov002_OpenCardList(self->player, 0x4d, self->id, 0);
             break;
         case 0x15de:
         case 0x169d:
         case 0x16d3:
         case 0x1803:
-            func_ov002_021af8f0(self->player, 0x4c, self->id, 0);
+            Ov002_OpenCardList(self->player, 0x4c, self->id, 0);
             break;
         }
         data_ov002_022ce1a8[0x16e]++;
         return 0;
     case 2:
         func_ov002_0223d9e0((struct S0223dad0 *)self, (u16)data_ov002_022d008c[0x351]);
-        func_ov002_021d8fd0(self->player, self->slot, self->value);
+        Ov002_QueueSetSlotCounter(self->player, self->slot, self->value);
         data_ov002_022ce1a8[0x16e]++;
         return 0;
     case 3:

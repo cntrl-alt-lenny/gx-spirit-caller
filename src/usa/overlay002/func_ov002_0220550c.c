@@ -18,15 +18,15 @@ typedef struct {
     unsigned int : 18;
 } CardB;
 
-extern CardB *func_ov002_021b9a84(unsigned int idx);
-extern int func_0202e1e0(unsigned int id);
+extern CardB *Ov002_GetCardWordByCopy(unsigned int idx);
+extern int Card_IsMonster(unsigned int id);
 
 int func_ov002_0220550c(CardA *a0)
 {
     CardB *b;
 
     if (a0->kind == 0x16) {
-        b = func_ov002_021b9a84(a0->idx);
+        b = Ov002_GetCardWordByCopy(a0->idx);
         if (b == 0) {
             return 0;
         }
@@ -39,7 +39,7 @@ int func_ov002_0220550c(CardA *a0)
         if (a0->mode != 0xe) {
             return 0;
         }
-        return func_0202e1e0(b->id) != 0;
+        return Card_IsMonster(b->id) != 0;
     }
     return 0;
 }

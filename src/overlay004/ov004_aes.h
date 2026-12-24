@@ -6,17 +6,17 @@
 
 #include "ov004_sdk.h"
 
-#define Te0 data_ov004_02207360
-#define Te1 data_ov004_02207760
-#define Te2 data_ov004_02207b60
-#define Te3 data_ov004_02207f60
-#define Te4 data_ov004_02208360
-#define Td0 data_ov004_02208760
-#define Td1 data_ov004_02208b60
-#define Td2 data_ov004_02206760
-#define Td3 data_ov004_02206b60
-#define Td4 data_ov004_02206f60
-#define rcon data_ov004_02206738
+#define Te0 gOv004_AesTe0
+#define Te1 gOv004_AesTe1
+#define Te2 gOv004_AesTe2
+#define Te3 gOv004_AesTe3
+#define Te4 gOv004_AesTe4
+#define Td0 gOv004_AesTd0
+#define Td1 gOv004_AesTd1
+#define Td2 gOv004_AesTd2
+#define Td3 gOv004_AesTd3
+#define Td4 gOv004_AesTd4
+#define rcon gOv004_AesRcon
 
 #define GETU32(p) (((u32)(p)[0] << 24) ^ ((u32)(p)[1] << 16) ^ ((u32)(p)[2] << 8) ^ ((u32)(p)[3]))
 #define PUTU32(p, v) \
@@ -39,9 +39,13 @@ extern const u32 Td3[256];
 extern const u32 Td4[256];
 extern const u32 rcon[10];
 
-extern void func_ov004_021dfe74(const u32 *roundKeys, int rounds, const u8 *in, u8 *out);      /* decrypts */
-extern void func_ov004_021e029c(const u32 *roundKeys, int rounds, const u8 *in, u8 *out);      /* encrypts */
-extern int func_ov004_021e06bc(u32 *roundKeys, const u8 *key, int bits);                        /* to decrypt */
-extern int func_ov004_021e0880(u32 *roundKeys, const u8 *key, int bits);                        /* to encrypt */
+extern void Ov004_AesDecrypt(const u32 *roundKeys, int rounds, const u8 *in,
+                                u8 *out);      /* decrypts */
+extern void Ov004_AesEncrypt(const u32 *roundKeys, int rounds, const u8 *in,
+                                u8 *out);      /* encrypts */
+extern int Ov004_AesSetDecryptKey(u32 *roundKeys, const u8 *key,
+                               int bits);                        /* to decrypt */
+extern int Ov004_AesSetEncryptKey(u32 *roundKeys, const u8 *key,
+                               int bits);                        /* to encrypt */
 
 #endif

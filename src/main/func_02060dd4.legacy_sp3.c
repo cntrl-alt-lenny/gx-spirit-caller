@@ -6,10 +6,8 @@ extern signed char *data_0219e514;
 extern int data_0219e524;
 extern int data_0219e510;
 extern void *func_020453cc(void *p, int size);
-/* Original supplies four arguments, despite the existing no-argument definition. */
 extern int func_02054d4c(int, signed char *, int, int);
 extern int func_02060728(char *cur, int remaining);
-/* This thunk forwards func_02055000's int result, which this caller tests. */
 extern int func_02060c90(int);
 extern void func_02060f50(void);
 

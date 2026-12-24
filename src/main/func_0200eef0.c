@@ -4,11 +4,11 @@
 
 #include <nitro/mi.h>
 
-extern void *func_0200ed48(void);
+extern void *Object3d_FindFree(void);
 extern int func_0200edb8(void *p);
 
 int func_0200eef0(void *o, void *src, int flag) {
-    void *p = func_0200ed48();
+    void *p = Object3d_FindFree();
     if (p == 0) return 0;
     if (o == 0) return 0;
     Fill32(0, p, 0x284);

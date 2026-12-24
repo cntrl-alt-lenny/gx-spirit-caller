@@ -1,17 +1,17 @@
-/* func_ov002_021b0210: guard chain — requires func_ov002_021bad9c(arg0, 0x1468, -1)
- * nonzero, then three func_ov002_021bab58 lookups (0x1497/0x1498/0x1499) each
- * non-negative, final result is func_ov002_021bab58(arg0, 0x149a) >= 0. */
-extern int func_ov002_021bad9c(int player, int code, int arg);
-extern int func_ov002_021bab58(int a, int b);
+/* func_ov002_021b0210: guard chain — requires Ov002_CountActiveCardsOf(arg0, 0x1468, -1)
+ * nonzero, then three Ov002_FindFaceUpSpellOrTrap lookups (0x1497/0x1498/0x1499) each
+ * non-negative, final result is Ov002_FindFaceUpSpellOrTrap(arg0, 0x149a) >= 0. */
+extern int Ov002_CountActiveCardsOf(int player, int code, int arg);
+extern int Ov002_FindFaceUpSpellOrTrap(int a, int b);
 
 int func_ov002_021b0210(int arg0) {
-    if (func_ov002_021bad9c(arg0, 0x1468, -1) == 0)
+    if (Ov002_CountActiveCardsOf(arg0, 0x1468, -1) == 0)
         return 0;
-    if (func_ov002_021bab58(arg0, 0x1497) < 0)
+    if (Ov002_FindFaceUpSpellOrTrap(arg0, 0x1497) < 0)
         return 0;
-    if (func_ov002_021bab58(arg0, 0x1498) < 0)
+    if (Ov002_FindFaceUpSpellOrTrap(arg0, 0x1498) < 0)
         return 0;
-    if (func_ov002_021bab58(arg0, 0x1499) < 0)
+    if (Ov002_FindFaceUpSpellOrTrap(arg0, 0x1499) < 0)
         return 0;
-    return func_ov002_021bab58(arg0, 0x149a) >= 0;
+    return Ov002_FindFaceUpSpellOrTrap(arg0, 0x149a) >= 0;
 }

@@ -4,7 +4,7 @@ struct Flags { u16 pad; u16 player:1; u16 rest:5; u16 kind:6; u16 high:4; };
 struct Slot { u32 id:13; u32 rest:19; };
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021c23ac(int player, int index);
-extern void func_ov002_021ded30(unsigned short *p, int arg1);
+extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
 int func_ov002_021f92d0(unsigned short *self) {
     int i, ok, mask;
     if (((struct Flags *)self)->kind != 5) {
@@ -21,7 +21,7 @@ int func_ov002_021f92d0(unsigned short *self) {
                 }
             }
         }
-        func_ov002_021ded30(self, mask);
+        Ov002_SendSlotsWithoutSourceId(self, mask);
         self[6] = ok;
     }
     return 1;

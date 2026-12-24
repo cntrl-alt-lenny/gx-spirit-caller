@@ -3,7 +3,7 @@
  * func_ov002_0227e674), skipping any index for which func_ov002_0227e65c
  * returns nonzero. For the first surviving slot whose id fails the
  * func_ov002_02281884 self-query, return its index if either
- * func_ov002_02281494(id,0) is nonzero or func_0202b95c(id) < 3. Returns -1
+ * func_ov002_02281494(id,0) is nonzero or Card_GetDeckLimit(id) < 3. Returns -1
  * if no index qualifies. */
 #include "ov002_core.h"
 
@@ -12,7 +12,7 @@ extern struct Ov002Slot data_ov002_022cdba8[];
 extern int func_ov002_0227e65c(int index);
 extern int func_ov002_02281884(int player, int id);
 extern int func_ov002_02281494(int id, int b);
-extern int func_0202b95c(int id);
+extern int Card_GetDeckLimit(int id);
 
 int func_ov002_0227e6d8(int player) {
     unsigned index;
@@ -25,7 +25,7 @@ int func_ov002_0227e6d8(int player) {
             continue;
         if (func_ov002_02281494(id, 0) != 0)
             return index;
-        if (func_0202b95c(id) < 3)
+        if (Card_GetDeckLimit(id) < 3)
             return index;
     }
     return -1;

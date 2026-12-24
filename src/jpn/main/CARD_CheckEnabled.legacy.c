@@ -1,8 +1,8 @@
-/* CARD_CheckEnabled: StyleA guard-then-tail -> if CARD_IsEnabled() return it; else tail func_02093b08(). */
+/* CARD_CheckEnabled: StyleA guard-then-tail -> if CARD_IsEnabled() return; else tail func_02093b08(). */
 extern int CARD_IsEnabled(void);
-extern int func_02093b08(void);
-int CARD_CheckEnabled(void) {
+extern void func_02093b08(void);
+void CARD_CheckEnabled(void) {
     int r = CARD_IsEnabled();
-    if (r != 0) return r;
-    return func_02093b08();
+    if (r != 0) return;
+    func_02093b08();
 }

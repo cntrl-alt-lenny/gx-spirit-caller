@@ -2,5 +2,5 @@
 void Ov017_ConstructPlayer(int unused0) {
 }
 
-void Ov017_DestructPlayer(void) {
+void Ov017_DestructPlayer(void *unused) {
 }

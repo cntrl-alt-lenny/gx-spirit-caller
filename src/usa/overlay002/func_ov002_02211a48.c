@@ -20,9 +20,9 @@ struct F02211b38_Self {
     struct F02211b38_F4 f4;
 };
 
-extern int func_ov002_021d7178(unsigned int bit, unsigned int fld, unsigned int k);
+extern int Ov002_QueueMoveCopyGraveToDeck(unsigned int bit, unsigned int fld, unsigned int k);
 
 int func_ov002_02211a48(struct F02211b38_Self *self) {
-    func_ov002_021d7178(self->f2.bit0, self->f4.field9, 1);
+    Ov002_QueueMoveCopyGraveToDeck(self->f2.bit0, self->f4.field9, 1);
     return 0;
 }

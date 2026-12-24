@@ -1,5 +1,5 @@
 typedef struct Ctx02032a34 Ctx02032a34;
-extern void func_02032888(int, int, int, int, void *);
+extern void func_02032888(int, int, int, int, void *, void *);
 extern void func_02032a34(int, int, Ctx02032a34 *);
 extern void func_02032c44(void *, int);
 extern void func_02032cc8(void *, void *, void *);

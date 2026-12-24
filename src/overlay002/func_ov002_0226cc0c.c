@@ -5,8 +5,8 @@ extern struct { char pad[0xd9c]; int state; } data_ov002_022d016c;
 extern int data_ov002_022cd744[];
 extern struct { char pad[0xb0]; u16 result; } data_ov002_022d0e6c;
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_021af9d0(int a, int b, int c, int d);
-extern int *func_ov002_021afb74(void);
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern int *Ov002_GetChosenListCard(void);
 extern int func_ov002_022806a4(int a, int b, int c);
 int func_ov002_0226cc0c(int a, int b, int c) {
     Packed *p;
@@ -14,8 +14,8 @@ int func_ov002_0226cc0c(int a, int b, int c) {
     case 0:
         if (data_ov002_022cd744[a] == 1) {
             func_ov002_022806a4(a, b, c);
-            p = (Packed *)func_ov002_021afb74();
-            data_ov002_022d0e6c.result = ((Packed *)func_ov002_021afb74())->value * 2 + p->flag;
+            p = (Packed *)Ov002_GetChosenListCard();
+            data_ov002_022d0e6c.result = ((Packed *)Ov002_GetChosenListCard())->value * 2 + p->flag;
             return 1;
         }
         switch (b) {
@@ -33,12 +33,12 @@ int func_ov002_0226cc0c(int a, int b, int c) {
         data_ov002_022d016c.state++;
         return 0;
     case 1:
-        func_ov002_021af9d0(a, 6, b, c);
+        Ov002_OpenCardList(a, 6, b, c);
         data_ov002_022d016c.state++;
         return 0;
     default:
-        p = (Packed *)func_ov002_021afb74();
-        data_ov002_022d0e6c.result = ((Packed *)func_ov002_021afb74())->value * 2 + p->flag;
+        p = (Packed *)Ov002_GetChosenListCard();
+        data_ov002_022d0e6c.result = ((Packed *)Ov002_GetChosenListCard())->value * 2 + p->flag;
         return 1;
     }
 }

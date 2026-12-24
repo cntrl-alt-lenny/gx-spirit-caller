@@ -3,7 +3,7 @@
 typedef unsigned short u16;
 
 extern char data_ov002_022cf098[];
-extern int func_ov002_02253600(int bit0, int f0, int idx);
+extern int Ov002_CountListableCards(int bit0, int f0, int idx);
 
 int func_ov002_0220708c(struct Ov002Self *self) {
     u16 s2 = *(u16 *)((char *)self + 2);
@@ -12,7 +12,7 @@ int func_ov002_0220708c(struct Ov002Self *self) {
     unsigned int count = *(unsigned int *)((char *)data_ov002_022cf098 + off);
     unsigned int i;
     for (i = 0; i < count; i++) {
-        if (func_ov002_02253600(bit0, self->f0, i) != 0)
+        if (Ov002_CountListableCards(bit0, self->f0, i) != 0)
             return 1;
         s2 = *(u16 *)((char *)self + 2);
         bit0 = (int)(((unsigned int)(s2 << 31)) >> 31);

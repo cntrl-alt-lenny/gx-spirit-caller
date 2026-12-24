@@ -14,12 +14,12 @@ typedef struct {
     unsigned int b2  : 2;    /* bits[4:3] -> tested &2 */
 } Glob4F;
 
-extern Glob4F data_02104f4c;
+extern Glob4F gSave;
 
 int func_ov002_022a16b0(ObjA16 *s)
 {
     int x;
     if (s->f4 == 0xb) return 0;
-    x = (data_02104f4c.b2 & 2) ? 0 : 1;
+    x = (gSave.b2 & 2) ? 0 : 1;
     return (x << 4) + 0x58 - (s->f34 << 3) / 2;
 }

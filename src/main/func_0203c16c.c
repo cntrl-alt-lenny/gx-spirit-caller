@@ -10,7 +10,6 @@ typedef struct Info { char p0[0x1a]; unsigned char channels; char p1b[5]; unsign
 typedef struct self_t { char p0[0x70]; unsigned int end; Info *info; Stream *stream; char p7c[4]; char *buffer; char p84[0x2c]; unsigned short flags; char pb2[4]; unsigned short step, channels; short count; char pbc[4]; signed char countdown; } self_t;
 typedef struct Node { char p0[8]; self_t *self; int *dest[2]; unsigned int size; } Node;
 extern char data_0219b36c[], data_0219d070[], data_0219d07c[];
-/* The assembly return is used despite the existing definition's void type. */
 extern void func_0203af44(void *p);
 extern int func_0203b774(self_t *self, int a1, int a2);
 void func_0203c16c(void) {

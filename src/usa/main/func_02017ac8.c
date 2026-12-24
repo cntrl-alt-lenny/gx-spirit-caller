@@ -1,9 +1,9 @@
 extern char *GetSystemWork(void);
-extern int func_020195b8(void);
-extern int func_02019630(void);
-extern int func_0201b7a0(void *o);
-extern void func_0201ab70(int v);
-extern void func_0201b774(void);
+extern int SysWork_GetDuelResult(void);
+extern int SysWork_GetPlace(void);
+extern int StoryEvent_GetTrigger(void *o);
+extern void SysWork_AddMapMark(int v);
+extern void SysWork_MarkStoryDay(void);
 
 struct Bit0 { unsigned int b : 1; };
 
@@ -22,10 +22,10 @@ void func_02017ac8(void *o) {
         *(int *)(w + 0x924) = 4;
         /* fallthrough */
     case 4:
-        if (func_0201b7a0(o) != 5) {
+        if (StoryEvent_GetTrigger(o) != 5) {
             return;
         }
-        if (func_02019630() != 0x68) {
+        if (SysWork_GetPlace() != 0x68) {
             return;
         }
         *(int *)((char *)o + 8) = 0x00250100;
@@ -35,7 +35,7 @@ void func_02017ac8(void *o) {
         if (((struct Bit0 *)(w + 0x8e0))->b != 0) {
             return;
         }
-        if (func_020195b8() != 0) {
+        if (SysWork_GetDuelResult() != 0) {
             goto L_b;
         }
         *(int *)((char *)o + 8) = 0x00250101;
@@ -45,8 +45,8 @@ L_b:
         return;
     case 2:
         *(int *)((char *)o + 8) = 0x00250103;
-        func_0201b774();
-        func_0201ab70(7);
+        SysWork_MarkStoryDay();
+        SysWork_AddMapMark(7);
         return;
     }
 }

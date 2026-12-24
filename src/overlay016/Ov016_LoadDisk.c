@@ -9,14 +9,14 @@ void Ov016_LoadDisk(FriendInfo *info, SpriteFiles *paths) {
     OS_SPrintf(paths->ncgr, gOv016_PathDiskNcgr, info->disk);
     OS_SPrintf(paths->nclr, gOv016_PathDiskNclr, info->disk);
     if (info->parts[PART_DISK].files[0] != 0) {
-        func_0201ef3c(info->parts[PART_DISK].animationBank, info->parts[PART_DISK].sprites,
+        SpriteSet_Free(info->parts[PART_DISK].animationBank, info->parts[PART_DISK].sprites,
             info->parts[PART_DISK].files);
         info->parts[PART_DISK].files[1] = 0;
         info->parts[PART_DISK].files[0] = 0;
     }
     func_0201e7e0();
-    func_0201ef90(&info->parts[PART_DISK].animationBank, &info->parts[PART_DISK].cellBank,
+    SpriteSet_Load(&info->parts[PART_DISK].animationBank, &info->parts[PART_DISK].cellBank,
         info->parts[PART_DISK].sprites, DISK_PICTURE_OFFSET, PART_DISK * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, paths, 1, -1, info->parts[PART_DISK].files);
-    gOv016_FriendInfoDestructor.palettes[PART_DISK] = func_0201ede4(&colours, paths->nclr);
+    gOv016_FriendInfoDestructor.palettes[PART_DISK] = SpriteFile_LoadPalette(&colours, paths->nclr);
 }

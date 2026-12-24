@@ -5,7 +5,7 @@
  * (func_ov002_02257464.s/func_ov002_0228bcd0.s do not reference this
  * symbol) -- a standalone 6x24 signed-halfword ATK/DEF-delta grid.
  *
- * Evidence: sole consumer func_ov002_021c3e40.s computes a genuinely 2D
+ * Evidence: sole consumer Ov002_GetFieldSpellStatChanges.s computes a genuinely 2D
  * address, `base + row*0x30 + col*2` (`mov r0,#0x30; mla r0,row,r0,base`
  * then `ldrsh [base+row*0x30, col*2]`), where `row` (0..5) comes from a
  * runtime 6-way jump-table dispatch on a 13-bit field-spell ID

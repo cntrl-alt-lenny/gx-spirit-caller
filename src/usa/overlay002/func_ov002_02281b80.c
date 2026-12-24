@@ -1,8 +1,8 @@
 #include "../game/ov002_duel.h"
 
-extern unsigned int func_0202b824(int id);
-extern int func_0202e1e0(int x);
-extern int func_ov002_021ba500(int idx);
+extern unsigned int Card_GetType(int id);
+extern int Card_IsMonster(int x);
+extern int Ov002_CountMonstersInDeck(int idx);
 extern int func_ov002_021ba574(unsigned int a, unsigned int b);
 
 int func_ov002_02281b80(unsigned int player) {
@@ -18,8 +18,8 @@ int func_ov002_02281b80(unsigned int player) {
         entry = data_ov002_022cf08c.players[player & 1].grave;
         do {
             id = entry->id;
-            if (func_0202e1e0(id)) a++;
-            else if (func_0202b824(id) == 22) b++;
+            if (Card_IsMonster(id)) a++;
+            else if (Card_GetType(id) == 22) b++;
             else c++;
             i++;
             entry++;
@@ -28,6 +28,6 @@ int func_ov002_02281b80(unsigned int player) {
     if (b > a && b >= c) {
         if (func_ov002_021ba574(player, 22)) return 1;
     }
-    if (c > a || !func_ov002_021ba500(player)) return 2;
+    if (c > a || !Ov002_CountMonstersInDeck(player)) return 2;
     return 0;
 }

@@ -15,7 +15,7 @@ int Ov016_DoRosterAction(Roster *roster, int action) {
     case ROSTER_ASK_ERASE:
         gOv016_Menu.flags |= MENU_ASKS_TO_ERASE;
         Ov016_OpenDialog(&gOv016_Dialog, DIALOG_SECOND_LOOK | DIALOG_YES_NO,
-            func_0202c0c0(TEXT_ERASE));
+            GameText_Get(TEXT_ERASE));
         PLAY_SOUND(SOUND_UNABLE);
         break;
     case ROSTER_SHOW_FRIEND:

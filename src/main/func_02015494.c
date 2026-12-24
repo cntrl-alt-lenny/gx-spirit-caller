@@ -1,16 +1,15 @@
 extern char *GetSystemWork(void);
-/* These forwarders preserve r0, which this caller consumes as a result. */
-extern int func_020139b4(void);
-extern int func_020139c4(void);
-extern int func_020190ec(void);
-extern void func_02018a38(unsigned int value);
-extern void func_02018a64(void);
-extern unsigned short func_02019034(void);
-extern unsigned int func_020195ec(void);
-extern int func_02019664(void);
-extern void func_0201b708(int arg);
-extern void func_0201b7b4(void);
-extern unsigned int func_0201b7e0(void *obj);
+extern int SysWork_GetPartOfDay(void);
+extern int SysWork_GetTimeSlot(void);
+extern int SysWork_IsWeekday(void);
+extern void SysWork_SetMusic(unsigned int value);
+extern void SysWork_ClearMusic(void);
+extern unsigned short SysWork_GetDay(void);
+extern unsigned int SysWork_GetDuelResult(void);
+extern int SysWork_GetPlace(void);
+extern void MapPlace_Open(int arg);
+extern void SysWork_MarkStoryDay(void);
+extern unsigned int StoryEvent_GetTrigger(void *obj);
 struct Bits { unsigned int b0:1; };
 void func_02015494(int *o) {
     char *sw = GetSystemWork();
@@ -19,18 +18,18 @@ void func_02015494(int *o) {
     switch (*(int *)(sw + 0x920)) {
     case 0: break;
     case 1:
-        if (func_020190ec() == 0) return;
-        if (func_020139c4() != 5) return;
-        if ((unsigned int)func_02019034() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
+        if (SysWork_IsWeekday() == 0) return;
+        if (SysWork_GetTimeSlot() != 5) return;
+        if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
         o[2] = 0x00110100;
         *(int *)(sw + 0x900) |= 0x1000000;
         break;
     case 2:
-        if (func_020139b4() != 2) return;
-        if (func_0201b7e0(o) != 4) return;
+        if (SysWork_GetPartOfDay() != 2) return;
+        if (StoryEvent_GetTrigger(o) != 4) return;
         o[2] = 0x00110200;
-        func_0201b708(4);
-        func_02018a38(0x13);
+        MapPlace_Open(4);
+        SysWork_SetMusic(0x13);
         break;
     case 3:
         switch (*(int *)(sw + 0x924)) {
@@ -38,28 +37,28 @@ void func_02015494(int *o) {
         case 1:
             *(int *)(sw + 0x924) = 4;
         case 4:
-            if (func_02019664() != 0x69) return;
+            if (SysWork_GetPlace() != 0x69) return;
             o[2] = 0x00110300;
-            func_02018a64();
+            SysWork_ClearMusic();
             x = *(int *)(sw + 0x8e0);
             x = (x & ~1) | 1;
             *(int *)(sw + 0x8e0) = x;
             break;
         case 3:
             if (((struct Bits *)(sw + 0x8e0))->b0 != 0) return;
-            if (func_020195ec() == 0) o[2] = 0x00110301;
+            if (SysWork_GetDuelResult() == 0) o[2] = 0x00110301;
             else o[2] = 0x00110302;
             break;
         case 2:
             o[2] = 0x00110303;
-            func_0201b7b4();
+            SysWork_MarkStoryDay();
             *(int *)(sw + 0x900) &= ~0x1000000;
             break;
         }
         break;
     case 4:
-        if ((unsigned int)func_02019034() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
-        if (func_020139c4() == 5) o[2] = 0x00110400;
+        if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(sw + 0x8dc) + 1)) return;
+        if (SysWork_GetTimeSlot() == 5) o[2] = 0x00110400;
         break;
     }
 }

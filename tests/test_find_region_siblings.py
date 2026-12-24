@@ -29,6 +29,7 @@ from find_region_siblings import (  # noqa: E402
     _mask_relocs,
     _score,
     load_region,
+    parse_relocs,
 )
 
 ROOT = _TOOLS.parent
@@ -164,6 +165,14 @@ class TestScore(unittest.TestCase):
         b = self._func(addr=0x200, reloc_sig=b_sig)
         score, _rationale, conf = _score(a, b)
         self.assertEqual(conf, "MEDIUM")
+
+
+class TestParseRelocs(unittest.TestCase):
+    def test_a_line_with_an_offset_is_a_relocation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "relocs.txt"
+            path.write_text("from:0x02000010 kind:load to:0x02000100 add:-0x11 module:overlay(4)\n")
+            self.assertEqual(parse_relocs(path), {0x02000010: [(0x02000010, "load", "overlay(4)")]})
 
 
 class TestLoadRegionItcm(unittest.TestCase):

@@ -7,20 +7,20 @@ typedef struct Owner Owner;
 typedef struct Src Src;
 typedef struct Item Item;
 typedef struct T_0205d688 T_0205d688;
-extern int func_02045398(int a);
+extern int GsMem_Alloc(int a);
 extern void func_020547f4(int a0,int a1,int a2);
 extern int func_020584b4(Owner **pp,Pair key,int a3,Src *src,int a5);
-extern void func_02058560(void *,int,int);
+extern void Gpi_QueueError(void *,int,int);
 extern int func_0205907c(char **,char *);
 extern int func_02059318(char **,char *);
 extern void func_0205bce4(Owner **pp,Item *item);
 extern void func_0205d614(T_0205d688 **p,int a1);
 extern int func_0205d684(char **pp,int key);
-extern void func_0205ff4c(void *p, char *msg);
-extern void func_0205ff60(int *a0,int a1,int a2);
+extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetError(int *a0,int a1,int a2);
 extern int func_02060250(char *,char *,char *,int);
 extern int func_02060358(char **ctx,char *line,int check);
-extern void func_0206043c(char *dst,char *src,int n);
+extern void Gpi_CopyString(char *dst,char *src,int n);
 extern int func_020aace8(const char *s);
 extern char data_021002e0[],data_021002e8[],data_021002f0[],data_021002f8[];
 extern char data_02100328[],data_02100334[],data_0210033c[],data_02100348[];
@@ -28,7 +28,7 @@ extern char data_02100378[],data_02100384[],data_0210038c[],data_02100398[];
 extern char data_021003a8[],data_021003b0[],data_021003b8[],data_021003c8[];
 extern char data_021003fc[],data_02100404[],data_02100424[];
 #define I(p,o) (*(int *)((p)+(o)))
-#define ERROR(code,msg) { func_0205ff60((int *)ctx,code,(int)msg); func_02058560(ctx,3,1); return 3; }
+#define ERROR(code,msg) { Gpi_SetError((int *)ctx,code,(int)msg); Gpi_QueueError(ctx,3,1); return 3; }
 int func_02058994(char **ctx,char *entry,char *line) {
     char *st=*ctx;
     char *obj;
@@ -49,11 +49,11 @@ int func_02058994(char **ctx,char *entry,char *line) {
                 I(st,0x1a0)=atol(work.buf);
         }
         if(strstr((unsigned char *)line,(unsigned char *)data_021002e8)) {
-            func_0205ff60((int *)ctx,I(st,0x418),(int)st);
-            func_02058560(ctx,4,1); return 4;
+            Gpi_SetError((int *)ctx,I(st,0x418),(int)st);
+            Gpi_QueueError(ctx,4,1); return 4;
         }
-        func_0205ff60((int *)ctx,I(st,0x418),(int)st);
-        func_02058560(ctx,4,0); return 4;
+        Gpi_SetError((int *)ctx,I(st,0x418),(int)st);
+        Gpi_QueueError(ctx,4,0); return 4;
     }
     obj=*(char **)(entry+4);
     switch(I(entry,0x14)) {
@@ -109,15 +109,15 @@ int func_02058994(char **ctx,char *entry,char *line) {
         I(st,0x1d8)=3;
         work.key=*(Pair *)(entry+0xc);
         if(work.key.a) {
-            obj=(char *)func_02045398(0x20);
+            obj=(char *)GsMem_Alloc(0x20);
             if(!obj) {
-                func_0205ff4c(ctx,data_02100424);
+                Gpi_SetErrorString(ctx,data_02100424);
                 return 1;
             }
             memset(obj,0,0x20);
             I(obj,4)=I(st,0x1a0);
             I(obj,0)=0;
-            func_0206043c(obj+8,work.name,0x15);
+            Gpi_CopyString(obj+8,work.name,0x15);
             result=func_020584b4((Owner **)ctx,work.key,(int)obj,(Src *)entry,0);
             if(result) return result;
         }

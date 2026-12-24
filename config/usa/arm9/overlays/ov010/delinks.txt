@@ -190,13 +190,13 @@ src/usa/overlay010/bss/data_ov010_bss_021b8bd0.s:
     complete
     .bss start:0x021b8bd0 end:0x021b8c08
 
-src/usa/overlay010/Ov010_GetTutorialScrollMax.c:
+src/usa/overlay010/ov010_tutorial.c:
     complete
     .text start:0x021b3f3c end:0x021b6714
     .rodata start:0x021b8770 end:0x021b8800
     .bss start:0x021b90b4 end:0x021b9784
 
-src/usa/overlay010/Ov010_GetPuzzleScrollMax.c:
+src/usa/overlay010/ov010_puzzles.c:
     complete
     .text start:0x021b6714 end:0x021b8770
     .rodata start:0x021b8808 end:0x021b887c

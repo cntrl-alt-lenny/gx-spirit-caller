@@ -1,6 +1,6 @@
 extern int data_021a83dc;
-extern void func_0209b014(int a);
-extern void PMi_SetLEDAsync(int a, int b, int c);
+extern int func_0209b014(int a);
+extern int PMi_SetLEDAsync(int a, int b, int c);
 
 int PMi_SetLCDPower(int mode, int a, int skip, int flag) {
     if (mode != 0) {

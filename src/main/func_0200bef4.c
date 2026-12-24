@@ -14,7 +14,7 @@
  *     bx    lr
  *
  * 22 insns = 0x58 bytes. The 7-way equality ladder is the same shape as
- * func_02018abc but with EQ instead of LT, and a single-mov default at
+ * Story_GetPhase but with EQ instead of LT, and a single-mov default at
  * the tail. Byte-identical clone of func_0200bf4c.
  */
 

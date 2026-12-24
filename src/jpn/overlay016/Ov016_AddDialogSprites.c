@@ -19,17 +19,17 @@ int Ov016_AddDialogSprites(Dialog *dialog) {
             int touched = 0;
             int tile;
 
-            func_020060f4(&x, &y);
+            Touch_GetPoint(&x, &y);
             if (IS_ON_OK(x, y, buttonY)) {
                 touched = 1;
             }
             tile = BUTTON_TILE;
-            if (func_02006190() && touched) {
+            if (Touch_IsHeldRaw() && touched) {
                 tile = BUTTON_TILE_TOUCHED;
             }
             sprite.attr01 = ATTR01_Y(button - 2) | (ATTR01_64X32 | ATTR01_X(97));
             sprite.attr2 = tile | ATTR2_PRIORITY(1);
-            MIi_CpuCopy16(&sprite, func_02005d90(ENGINE_SUB, 0), SPRITE_SIZE);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
             break;
         }
         case DIALOG_YES_NO: {
@@ -39,7 +39,7 @@ int Ov016_AddDialogSprites(Dialog *dialog) {
             int touched;
             int buttonY = button + 5;
 
-            func_020060f4(&x, &y);
+            Touch_GetPoint(&x, &y);
             /* The chosen button first, then the other one with the picture before. */
             for (i = 0, back = 0; i < 2; i++) {
                 int tile;
@@ -51,7 +51,7 @@ int Ov016_AddDialogSprites(Dialog *dialog) {
                         touched = 1;
                     }
                     tile = BUTTON_TILE - back;
-                    if (func_02006190() && touched) {
+                    if (Touch_IsHeldRaw() && touched) {
                         tile = BUTTON_TILE_TOUCHED;
                     }
                     left = 156;
@@ -60,14 +60,14 @@ int Ov016_AddDialogSprites(Dialog *dialog) {
                         touched = 1;
                     }
                     tile = BUTTON_TILE - back;
-                    if (func_02006190() && touched) {
+                    if (Touch_IsHeldRaw() && touched) {
                         tile = BUTTON_TILE_TOUCHED;
                     }
                     left = 44;
                 }
                 sprite.attr01 = ATTR01_Y(button - 2) | ATTR01_64X32 | ATTR01_X((u32)(left - 4));
                 sprite.attr2 = tile | ATTR2_PRIORITY(1);
-                MIi_CpuCopy16(&sprite, func_02005d90(ENGINE_SUB, 0), SPRITE_SIZE);
+                MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
                 choice = 1 - choice;
                 back += BUTTON_TILES;
             }

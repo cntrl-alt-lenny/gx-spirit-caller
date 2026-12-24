@@ -2,7 +2,7 @@
  * returns 0 when all three guards pass AND arg1<=4. */
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1ac[];
-extern int func_ov002_021b9ecc(int self, int arg1);
+extern int Ov002_GetSlotCardId(int self, int arg1);
 
 int func_ov002_021c2330(int self, int arg1, int unused2) {
     int off = (self & 1) * 0x868;
@@ -10,7 +10,7 @@ int func_ov002_021c2330(int self, int arg1, int unused2) {
     if (h == 0) {
         goto fail;
     }
-    if (func_ov002_021b9ecc(self, arg1) != 0x1a8d) {
+    if (Ov002_GetSlotCardId(self, arg1) != 0x1a8d) {
         goto fail;
     }
     if ((*(unsigned int *)(data_ov002_022cf1ac + off + arg1 * 20) >> 6) & 1) {

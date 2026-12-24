@@ -6,15 +6,15 @@ struct Obj6300 {
     u16 _pad : 15;
 };
 
-extern int func_ov002_02257ab8(struct Obj6300 *obj, int p);
+extern int Ov002_CountFittingSlotsOf(struct Obj6300 *obj, int p);
 extern int func_ov002_02281760(struct Obj6300 *obj, int p, int arg);
-extern int func_ov002_02259f74(int player);
+extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int func_ov002_02280980(int player);
 extern int func_ov002_02285dd0(int player, int arg);
 
 int func_ov002_02296300(struct Obj6300 *obj)
 {
-    if (!func_ov002_02257ab8(obj, 1 - obj->player)) {
+    if (!Ov002_CountFittingSlotsOf(obj, 1 - obj->player)) {
         return 0;
     }
     if (data_ov002_022cf16c.phase == 4) {
@@ -23,7 +23,7 @@ int func_ov002_02296300(struct Obj6300 *obj)
     if (func_ov002_02281760(obj, 1 - obj->player, 0)) {
         return 1;
     }
-    if (!func_ov002_02259f74(obj->player)) {
+    if (!Ov002_CanStillEnterBattlePhase(obj->player)) {
         return 1;
     }
     if (func_ov002_02280980(obj->player) < 0) {

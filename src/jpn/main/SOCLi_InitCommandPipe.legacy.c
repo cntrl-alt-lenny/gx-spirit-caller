@@ -14,9 +14,9 @@ typedef struct {
 extern int SOCLi_GetSizeCommandPipe(unsigned char *a0);
 extern void OS_InitMessageQueue(void *p, int a1, int a2);
 extern void OS_InitMutex(void *p);
-extern void OS_CreateThread(void *obj, void (*cb)(void), int z, int sum, int b, int c);
+extern void OS_CreateThread(void *obj, void (*cb)(void *queue), int z, int sum, int b, int c);
 extern void OS_WakeupThreadDirect(void *p);
-extern void SOCLi_CommandPacketHandler(void);
+extern void SOCLi_CommandPacketHandler(void *queue);
 
 void *SOCLi_InitCommandPipe(void *arg0, void *arg1, Arg2Struct0206c110 *arg2) {
     void *result;

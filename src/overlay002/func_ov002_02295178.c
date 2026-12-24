@@ -16,8 +16,8 @@ struct F02295178_Self {
     struct F02295178_F2 f2;
 };
 
-extern int func_ov002_021b3ecc(unsigned int bit0, unsigned int k, unsigned int f0);
+extern int Ov002_SlotHasEffect(unsigned int bit0, unsigned int k, unsigned int f0);
 
 int func_ov002_02295178(struct F02295178_Self *self) {
-    return func_ov002_021b3ecc(self->f2.bit0, 11, self->f0) == 0;
+    return Ov002_SlotHasEffect(self->f2.bit0, 11, self->f0) == 0;
 }

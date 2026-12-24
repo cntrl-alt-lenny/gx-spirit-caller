@@ -16,7 +16,7 @@ extern struct { char pad0[0xcec]; u32 side; } data_ov002_022d016c;
 extern struct { char pad0[0xb0]; u16 val; } data_ov002_022d0e6c;
 
 extern void func_ov002_0226b258(int player, int slot);
-extern int func_ov002_021df818(Param *p, int a, int b);
+extern int Ov002_DealEffectDamage(Param *p, int a, int b);
 
 int func_ov002_02223e2c(Param *p)
 {
@@ -51,7 +51,7 @@ int func_ov002_02223e2c(Param *p)
         }
         idx = (p->f8[0] > p->f8[1]);
         t = p->f8[1 - idx];
-        func_ov002_021df818(p, idx, t == 6 ? 0x1770 : t * 500);
+        Ov002_DealEffectDamage(p, idx, t == 6 ? 0x1770 : t * 500);
         return 0;
     }
     }

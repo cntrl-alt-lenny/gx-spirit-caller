@@ -1,5 +1,5 @@
 typedef unsigned int u32;
-extern int func_0202d9f8(void);
+extern int CardText_Draw(void);
 extern int func_ov002_022a1784(void *p);
 extern int func_ov002_022b859c(void *p);
 extern void func_0208e890(void);
@@ -8,7 +8,7 @@ extern char data_ov002_022d11bc[];
 extern char data_ov002_022d1b7c[];
 #define HW(a) (*(volatile u32 *)(a))
 void func_ov002_022b540c(u32 *obj) {
-    if (func_0202d9f8() == 0) return;
+    if (CardText_Draw() == 0) return;
     if (func_ov002_022a1784(data_ov002_022d11bc) == 0) {
         if (func_ov002_022b859c(data_ov002_022d1b7c) != 0) return;
     }

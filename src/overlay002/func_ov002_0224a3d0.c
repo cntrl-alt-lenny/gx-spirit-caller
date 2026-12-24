@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202df78(int id, int arg);
+extern int Card_HasSameName(int id, int arg);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
-extern void func_ov002_02253458(int player, int area, int index);
+extern void Ov002_AddToCardList(int player, int area, int index);
 void func_ov002_0224a3d0(int player, int card, int index) {
     int replacement;
     int id = data_ov002_022cf16c.players[player & 1].hand[index].id;
@@ -16,7 +16,7 @@ void func_ov002_0224a3d0(int player, int card, int index) {
     case 0x1821: replacement = 0x1820; break;
     case 0x189a: replacement = 0xfa7; break;
     }
-    if (func_0202df78(id, replacement) == 0) return;
+    if (Card_HasSameName(id, replacement) == 0) return;
     if (func_ov002_021ca3f0(player, replacement) == 0) return;
-    func_ov002_02253458(player, 11, index);
+    Ov002_AddToCardList(player, 11, index);
 }

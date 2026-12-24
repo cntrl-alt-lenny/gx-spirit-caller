@@ -9,7 +9,7 @@ int Ov009_OpenDialog(Dialog *dialog, u32 message) {
     dialog->choice = CHOICE_YES;
     switch (message) {
     case DIALOG_PRICE:
-        if (data_02104e6c.points >= gOv009_Keypad.price) {
+        if (gSave.points >= gOv009_Keypad.price) {
             Ov009_LayOutDialog(dialog, DIALOG_YES_NO, TEXT_PRICE);
         } else {
             Ov009_LayOutDialog(dialog, DIALOG_OK, TEXT_TOO_EXPENSIVE);
@@ -26,6 +26,6 @@ int Ov009_OpenDialog(Dialog *dialog, u32 message) {
         Ov009_LayOutDialog(dialog, DIALOG_OK, TEXT_ACQUIRED);
         break;
     }
-    func_02005ec4();
+    Touch_Init();
     return 1;
 }

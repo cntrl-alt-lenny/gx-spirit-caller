@@ -3,7 +3,7 @@
  */
 
 extern char data_ov002_022d008c[];
-extern void func_ov002_02271988(int a, int b, int c);
+extern int func_ov002_02271988(int a, int b, int c);
 
 int func_ov002_022599ac(int a, int b, int c) {
     *(int *)(data_ov002_022d008c + 0xd70) = a;

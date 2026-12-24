@@ -26,7 +26,7 @@
 #include "../game/prototypes.h"
 
 extern void init_cp15(void);
-extern void INITi_CpuClear32(int val, void *dst, int count);
+extern void INITi_CpuClear32(int value, void *dst, int size);
 extern void MIi_UncompressBackward(int count);
 extern void do_autoload(void);
 extern void __call_static_initializers(void);

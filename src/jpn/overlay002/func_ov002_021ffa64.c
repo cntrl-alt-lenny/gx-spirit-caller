@@ -8,8 +8,8 @@ typedef struct {
     unsigned short rest : 4;
 } obj_021ffb54_t;
 
-extern int func_ov002_021ff1c8(obj_021ffb54_t *p, int idx);
-extern int func_ov002_021ca1d8(int a);
+extern int Ov002_CountFreeMonsterZonesFor(obj_021ffb54_t *p, int idx);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca310(int a, int b);
 
 int func_ov002_021ffa64(obj_021ffb54_t *p) {
@@ -32,10 +32,10 @@ int func_ov002_021ffa64(obj_021ffb54_t *p) {
         }
     }
 
-    if (func_ov002_021ff1c8(p, p->player) < need) {
+    if (Ov002_CountFreeMonsterZonesFor(p, p->player) < need) {
         return 0;
     }
-    if (func_ov002_021ca1d8(p->player) == 0) {
+    if (Ov002_CanSpecialSummon(p->player) == 0) {
         return 0;
     }
     return func_ov002_021ca310(p->player, id) != 0;

@@ -6,10 +6,10 @@ struct S0220a434 {
     char _4[0x14 - 4];
     unsigned int lo18:18; unsigned int b18_19:2; unsigned int hi12:12;
 };
-extern int func_ov002_021bbf50(int bit0);
+extern int Ov002_CountMonsters(int bit0);
 extern int func_ov002_022000e4(struct S0220a434 *self, int arg);
 int func_ov002_0220a434(struct S0220a434 *self, int arg) {
     if (self->b18_19 != 0) return 0;
-    if (func_ov002_021bbf50(self->bit0) > 1) return 0;
+    if (Ov002_CountMonsters(self->bit0) > 1) return 0;
     return func_ov002_022000e4(self, arg);
 }

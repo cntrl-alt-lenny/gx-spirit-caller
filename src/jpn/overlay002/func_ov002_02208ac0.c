@@ -1,4 +1,4 @@
-/* func_ov002_02208ac0: sub-shape 1 sibling, identical shape to 021f9864. */
+/* func_ov002_02208ac0: sub-shape 1 sibling, identical shape to Ov002_StartSilentMagicianLV4. */
 struct FuncOv00202208bb0Self {
     unsigned short f0;
     struct {

@@ -4,7 +4,7 @@
  * and verify self's 9-bit field4 (self+4, bits 6-14) equals the slot's
  * packed card.index*2+card.player. Then verify the slot's active field
  * is nonzero. On success,
- * fire func_ov002_021d94ac(b0, row, 1, 0x1a90) but always return 0. */
+ * fire Ov002_QueueChangeCountersByEffect(b0, row, 1, 0x1a90) but always return 0. */
 #include "game/ov002_duel.h"
 
 struct SelfRow0223965c {
@@ -17,7 +17,7 @@ struct SelfRow0223965c {
     unsigned short _pad4 : 1;
 };
 
-extern int func_ov002_021d94ac(int b0, int row, int arg2, int arg3);
+extern void Ov002_QueueChangeCountersByEffect(int b0, int row, int arg2, int arg3);
 
 int func_ov002_0223965c(struct SelfRow0223965c *self) {
     int b0 = self->b0;
@@ -29,6 +29,6 @@ int func_ov002_0223965c(struct SelfRow0223965c *self) {
     if (data_ov002_022cf16c.players[b0 & 1].slots[row].active == 0) {
         return 0;
     }
-    func_ov002_021d94ac(b0, row, 1, 0x1a90);
+    Ov002_QueueChangeCountersByEffect(b0, row, 1, 0x1a90);
     return 0;
 }

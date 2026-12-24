@@ -1,11 +1,11 @@
 extern struct { int pad; int side; } data_ov002_022cd73c;
-extern int func_0202df78(int a, int b);
-extern int func_0202e2f8(int unused0);
+extern int Card_HasSameName(int a, int b);
+extern int Card_IsToken(int unused0);
 extern void func_ov002_021b0b54(int id, int value);
-extern int func_ov002_021b0bdc(void *self, int arg);
-extern int func_ov002_021b9ecc(int side, int index);
-extern int func_ov002_021bc288(int side, int index);
-extern int func_ov002_021c8470(int a, int b);
+extern void func_ov002_021b0bdc(void *self, int arg);
+extern int Ov002_GetSlotCardId(int side, int index);
+extern int Ov002_IsZoneUsable(int side, int index);
+extern int Ov002_GetSlotAttack(int a, int b);
 
 void func_ov002_021b0df8(void) {
     int cards[5];
@@ -14,20 +14,20 @@ void func_ov002_021b0df8(void) {
     int i, j, k;
     int n, card;
     for (i = 0; i <= 4; i++) {
-        int found = func_ov002_021b9ecc(data_ov002_022cd73c.side, i);
+        int found = Ov002_GetSlotCardId(data_ov002_022cd73c.side, i);
         if (found != 0) {
             cards[count++] = found;
-            func_ov002_021b0bdc(0, func_ov002_021c8470(data_ov002_022cd73c.side, i));
+            func_ov002_021b0bdc(0, Ov002_GetSlotAttack(data_ov002_022cd73c.side, i));
         }
-        if (func_ov002_021bc288(data_ov002_022cd73c.side ^ 1, i) == 0) empty++;
+        if (Ov002_IsZoneUsable(data_ov002_022cd73c.side ^ 1, i) == 0) empty++;
     }
     if (count >= 3) {
         for (i = 0; i <= count - 3; i++) {
 
-            if (func_0202e2f8(cards[i]) == 0) {
+            if (Card_IsToken(cards[i]) == 0) {
                 n = 0;
                 for (j = i + 1; j < count; j++) {
-                    if (func_0202df78(cards[i], cards[j]) != 0) n++;
+                    if (Card_HasSameName(cards[i], cards[j]) != 0) n++;
                 }
                 if (n >= 2) func_ov002_021b0b54(0x3b, 1);
             }

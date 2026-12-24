@@ -14,7 +14,7 @@ typedef struct {
     unsigned short hea;
 } Obj;
 
-extern void func_02022580(int idx);
+extern int func_02022580(int idx);
 
 int func_0202ab04(Obj *o) {
     int i;

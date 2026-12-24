@@ -14,7 +14,7 @@ struct Mgr {
 };
 
 extern Mgr *data_021015e0;
-extern int  func_02055330(void);
+extern int  Gs_GetMilliseconds(void);
 extern void func_02066010(Mgr *m, int mode);
 
 void func_020673dc(Mgr *m) {
@@ -23,7 +23,7 @@ void func_020673dc(Mgr *m) {
     if (m == 0) m = data_021015e0;
     if (m->field_bc == 0) return;
 
-    elapsed = (unsigned int)(func_02055330() - m->field_ac);
+    elapsed = (unsigned int)(Gs_GetMilliseconds() - m->field_ac);
     if (elapsed < 0x2710) {
         m->field_b4 = 1;
         return;

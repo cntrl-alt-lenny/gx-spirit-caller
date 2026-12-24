@@ -1,5 +1,5 @@
 extern unsigned int data_021a9760;
-extern unsigned char *data_021a981c;
+extern unsigned char *gMbWork;
 struct State {
     unsigned char pad[0x1d48];
     unsigned short current;
@@ -13,7 +13,7 @@ void func_020a08d4(int index) {
     unsigned int current;
     struct State *p;
     if (!(data_021a9760 & (1 << index))) return;
-    p = (struct State *)(data_021a981c + index * 0x5d4);
+    p = (struct State *)(gMbWork + index * 0x5d4);
     if (!p->active) return;
     if (!p->enabled) return;
     current = p->current;

@@ -8,23 +8,23 @@ typedef struct {
     u16 f6_14 : 9;   /* +0x4 bits[14:6] */
 } Ov002_ec50_Self;
 
-extern int func_ov002_021b99c8(int a, int b);
-extern int func_ov002_021bc538(int arg0);
+extern int Ov002_FindInHand(int a, int b);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int func_ov002_021ca310(int arg0, int arg1);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_0222eb60(Ov002_ec50_Self *self) {
     int r4;
 
-    r4 = func_ov002_021b99c8(self->bit0, self->f6_14);
+    r4 = Ov002_FindInHand(self->bit0, self->f6_14);
     if (r4 < 0) {
         return 0;
     }
 
-    if (func_ov002_021bc538(self->bit0) == 0) {
+    if (Ov002_CountFreeMonsterZones(self->bit0) == 0) {
         return 0;
     }
-    if (((int (*)(int))func_ov002_021ca1d8)(self->bit0) == 0) {
+    if (((int (*)(int))Ov002_CanSpecialSummon)(self->bit0) == 0) {
         return 0;
     }
     if (func_ov002_021ca310(self->bit0, self->f0) == 0) {

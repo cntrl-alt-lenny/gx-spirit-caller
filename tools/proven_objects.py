@@ -54,7 +54,7 @@ from pathlib import Path
 
 FILE_NAME = "proven_objects.txt"
 _SYMBOL = re.compile(r"(\S+) kind:(\w+)\(?([^)\s]*)\)?.*? addr:0x([0-9a-fA-F]+)")
-_RELOC = re.compile(r"from:0x([0-9a-fA-F]+) kind:load to:0x([0-9a-fA-F]+)(?: add:\S+)? module:(\S+)")
+_RELOC = re.compile(r"from:0x([0-9a-fA-F]+) kind:load to:0x([0-9a-fA-F]+)(?: add:(-?0x[0-9a-f]+))? module:(\S+)")
 _SECTION = re.compile(r"\s*\.\w+\s+start:0x([0-9a-fA-F]+)\s+end:0x([0-9a-fA-F]+)")
 _FILE = re.compile(r"(\S+\.(?:c|cpp|s)):\s*$")
 _SIZE = re.compile(r"\b0x([0-9a-fA-F]+) bytes\b")
@@ -117,7 +117,8 @@ def _read_modules(region_config: Path) -> dict[str, _Module]:
         if relocs.is_file():
             for m in map(_RELOC.match, relocs.read_text(encoding="utf-8").splitlines()):
                 if m:
-                    mod.loads.append((int(m.group(1), 16), int(m.group(2), 16), m.group(3)))
+                    target = int(m.group(2), 16) + int(m.group(3) or "0", 16)
+                    mod.loads.append((int(m.group(1), 16), target, m.group(4)))
         if delinks.is_file():
             source = ""
             for line in delinks.read_text(encoding="utf-8").splitlines():

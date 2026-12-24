@@ -1,20 +1,20 @@
-/* __sinit_ov005_021b1608: sibling of sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv005_Tree when the overlay is loaded and registers its destructor.
+ * sinit_ov005_021b15dc.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov005_021aae20(void *obj);
-extern void func_ov005_021aae24(void *obj);
+extern void Ov005_ConstructTree(void *obj);
+extern void Ov005_DestructTree(void *obj);
 
-extern char data_ov005_021b1ca8[];
-extern char data_ov005_021b1cb4[];
+extern char gOv005_TreeDestructor[];
+extern char gOv005_Tree[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov005_021b1608(void) {
-    func_ov005_021aae20(data_ov005_021b1cb4);
-    __register_global_object(data_ov005_021b1cb4, func_ov005_021aae24, data_ov005_021b1ca8);
+    Ov005_ConstructTree(gOv005_Tree);
+    __register_global_object(gOv005_Tree, Ov005_DestructTree, gOv005_TreeDestructor);
 }
 
 #pragma section INIT end

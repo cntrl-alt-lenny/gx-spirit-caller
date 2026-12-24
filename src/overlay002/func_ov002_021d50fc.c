@@ -2,32 +2,32 @@
 
 typedef struct { char pad[0xd40]; u32 count; } Work;
 extern Work data_ov002_022d016c;
-extern int func_ov002_021c1954(int self, int arg1);
-extern int func_ov002_021c10e8(int self, int slot, int mode);
-extern int func_ov002_021bc6c4(int arg0);
-extern int func_ov002_021b8fcc(int a0, int a1);
-extern int func_ov002_021bd030(int self);
-extern int func_ov002_021de480(int arg0, int arg1, int arg2, int arg3);
-extern void func_ov002_021d7054(int a, int b);
+extern int Ov002_IsControlChangeBlocked(int self, int arg1);
+extern int Ov002_GetSlotController(int self, int slot, int mode);
+extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_IsTrapMonster(int a0, int a1);
+extern int Ov002_FindFreeSpellZone(int self);
+extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_QueueMoveSlot(int a, int b);
 int func_ov002_021d50fc(int self, int slot) {
     int other;
     int target;
-    if (func_ov002_021c1954(self, slot) != 0) return 0;
+    if (Ov002_IsControlChangeBlocked(self, slot) != 0) return 0;
     if (data_ov002_022cf16c.players[self & 1].slots[slot].card.id != 0) {
-        other = func_ov002_021c10e8(self, slot, 0);
+        other = Ov002_GetSlotController(self, slot, 0);
         if (other != self) {
-            target = func_ov002_021bc6c4(other);
-            if (func_ov002_021b8fcc(self, slot) != 0) {
-                if (func_ov002_021bd030(1 - self) < 0) target = -1;
+            target = Ov002_FindFreeMonsterZone(other);
+            if (Ov002_IsTrapMonster(self, slot) != 0) {
+                if (Ov002_FindFreeSpellZone(1 - self) < 0) target = -1;
             }
             if (target == -1) {
-                func_ov002_021de480(self, slot, 1, 0);
+                Ov002_DestroySlotByCardId(self, slot, 1, 0);
             } else {
                 if (++data_ov002_022d016c.count >= 10) {
                     data_ov002_022d016c.count = 0;
-                    func_ov002_021de480(self, slot, 0, 0);
+                    Ov002_DestroySlotByCardId(self, slot, 0, 0);
                 } else {
-                    func_ov002_021d7054((u16)((u8)self | ((u8)slot << 8)), (u16)((u8)other | ((u8)target << 8)));
+                    Ov002_QueueMoveSlot((u16)((u8)self | ((u8)slot << 8)), (u16)((u8)other | ((u8)target << 8)));
                 }
             }
             return 1;

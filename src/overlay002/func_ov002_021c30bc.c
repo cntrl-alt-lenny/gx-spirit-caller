@@ -3,7 +3,7 @@ typedef unsigned short u16;
 
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf188[];
-extern void func_ov002_021b91c4(void *dst, void *src);
+extern void Ov002_CopyCardWord(void *dst, void *src);
 
 int func_ov002_021c30bc(u32 a, u32 i)
 {
@@ -20,7 +20,7 @@ int func_ov002_021c30bc(u32 a, u32 i)
             arr = (u32 *)(base + 0x5d0);
             p = arr + i;
             do {
-                func_ov002_021b91c4(p, arr + (i + 1));
+                Ov002_CopyCardWord(p, arr + (i + 1));
                 ((u16 *)(base + 0x788))[i] = ((u16 *)(base + 0x788))[i + 1];
                 i++;
                 p++;

@@ -9,8 +9,8 @@
  *     ldmia sp!, {pc}
  */
 
-extern unsigned char *func_02062498(void);
+extern unsigned char *func_02062498(void *);
 
-unsigned char func_02046858(void) {
-    return func_02062498()[0];
+unsigned char func_02046858(void *arg0) {
+    return func_02062498(arg0)[0];
 }

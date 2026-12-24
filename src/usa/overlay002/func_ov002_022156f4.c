@@ -1,7 +1,8 @@
 extern char data_ov002_022ce1a8[];
 extern char data_ov002_022d0d8c[];
 extern int func_ov002_02257564(int arg0, int j, int i);
-extern int func_ov002_021d5918(int arg0, int j, int i, int f0, int two, int a);
+extern int func_ov002_021d5918(int arg0, int j, int i, unsigned short f0,
+                               unsigned short two, unsigned short a);
 extern void func_ov002_0226b168(int player, int slot);
 
 struct Obj {

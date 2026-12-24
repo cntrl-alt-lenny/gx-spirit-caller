@@ -6,7 +6,7 @@ struct Self020619b8 {
     unsigned char pad[0x34];
     Cb020619b8 f34;
 };
-extern int func_02055330(void);
+extern int Gs_GetMilliseconds(void);
 extern int func_020619b8(Self020619b8 *self, int arg1);
 extern unsigned char data_02101534[];
 extern void *__memcpy(void *dest, const void *src, unsigned long size);
@@ -17,6 +17,6 @@ int func_02063664(Self020619b8 *self, unsigned char *p, int len) {
     if (len != 8) return 1;
     if (memcmp(p, data_02101534, 4) != 0) return 1;
     __memcpy(&value, p + 4, 4);
-    return func_020619b8(self, func_02055330() - value) != 0;
+    return func_020619b8(self, Gs_GetMilliseconds() - value) != 0;
 }
 

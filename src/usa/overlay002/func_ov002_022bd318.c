@@ -2,7 +2,7 @@ typedef struct { int active; int id; } Pair;
 extern char data_ov002_022d1a18[];
 extern Pair data_ov002_022d281c[];
 extern int func_ov002_022bda78(Pair *array, int id, int flags, void *position, int arg);
-extern int func_020371b8(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 static inline int contains(Pair *p, int i) {
     for (; i < 16; i++, p++) {
         if (p->active && p->id == 7) return 1;
@@ -27,9 +27,9 @@ int func_ov002_022bd318(char *self) {
         Pair *p = data_ov002_022d281c;
         int t = *(int *)(self + 0xc64);
         if (t == 75 || t == 90) {
-            func_020371b8(0x3b, -1, 0, 1);
+            Sound_PlayEffect(0x3b, -1, 0, 1);
         } else if (t == 155) {
-            func_020371b8(0x4a, -1, 0, 1);
+            Sound_PlayEffect(0x4a, -1, 0, 1);
         }
         if (contains(p, 0)) break;
         *(int *)(self + 0xc60) = 3;

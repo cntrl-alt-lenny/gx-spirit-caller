@@ -3,12 +3,12 @@
  * write the condition INVERTED so 021deb28 is the fallthrough (dispatch-order
  * inversion, brief 356):
  *   if (f2.f12 != 2)  021deb28(f2.bit0, f2.fld5);
- *   else              021d5b80(f2.bit0, 0xb, f0, 0);
+ *   else              Ov002_QueueRemoveSlotEffect(f2.bit0, 0xb, f0, 0);
  *   return 1; */
 typedef unsigned short u16;
 
-extern int func_ov002_021deb28(int bit0, int fld5);
-extern int func_ov002_021d5b80(int bit0, int a, int f0, int c);
+extern void func_ov002_021deb28(int bit0, int fld5);
+extern void Ov002_QueueRemoveSlotEffect(int bit0, int a, int f0, int c);
 
 struct F021f6704_F2 {
     u16 bit0 : 1;
@@ -26,6 +26,6 @@ int func_ov002_021f6704(struct F021f6704 *self) {
     if (self->f2.f12 != 2)
         func_ov002_021deb28(self->f2.bit0, self->f2.fld5);
     else
-        func_ov002_021d5b80(self->f2.bit0, 0xb, self->f0, 0);
+        Ov002_QueueRemoveSlotEffect(self->f2.bit0, 0xb, self->f0, 0);
     return 1;
 }

@@ -10,7 +10,7 @@ typedef struct {
     int f_800;
 } s2_t;
 
-extern void strcpy(void *buf, void *a2);
+extern char *strcpy(void *buf, void *a2);
 extern int func_020aace8(const char *s);
 extern void func_02066e6c(void *dst, int len, void *buf, int k);
 extern void func_02066fb0(void *buf, int k, char *dst);

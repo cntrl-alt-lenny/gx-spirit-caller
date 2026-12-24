@@ -7,20 +7,20 @@ typedef struct {
     int f_30;                          /* +0x30 */
 } State;
 
-extern State *data_0219dba0;
+extern State *gDwcFriends;
 extern void func_0204520c(int a0, int a1);
 extern void func_02048e60(void);
 
 void func_020492a8(int a, int b) {
-    if (data_0219dba0 == 0) {
+    if (gDwcFriends == 0) {
         return;
     }
     if (a == 0) {
         return;
     }
     func_0204520c(a, b);
-    if (data_0219dba0->f_0 != 0 && data_0219dba0->f_0 != 2) {
-        data_0219dba0->f_2c(a, data_0219dba0->f_1d, data_0219dba0->f_30);
+    if (gDwcFriends->f_0 != 0 && gDwcFriends->f_0 != 2) {
+        gDwcFriends->f_2c(a, gDwcFriends->f_1d, gDwcFriends->f_30);
     }
     func_02048e60();
 }

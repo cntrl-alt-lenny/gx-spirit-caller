@@ -2,8 +2,8 @@
 
         .bss
 
-        .global data_021a07ac
-data_021a07ac:
+        .global gWcmWork
+gWcmWork:
         .space 0x4
         .global data_021a07b0
 data_021a07b0:

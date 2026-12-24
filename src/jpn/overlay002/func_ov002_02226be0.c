@@ -20,9 +20,9 @@ struct F02226cd0_Self {
     struct F02226cd0_F4 f4;
 };
 
-extern int func_ov002_021e267c(unsigned int bit, unsigned short f0, unsigned int k, unsigned int fld);
+extern void Ov002_AddPlayerEffect(unsigned int bit, unsigned short f0, unsigned int k, unsigned int fld);
 
 int func_ov002_02226be0(struct F02226cd0_Self *self) {
-    func_ov002_021e267c(self->f2.bit0, self->f0, 4, self->f4.field9);
+    Ov002_AddPlayerEffect(self->f2.bit0, self->f0, 4, self->f4.field9);
     return 0;
 }

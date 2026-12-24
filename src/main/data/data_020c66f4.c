@@ -1,7 +1,7 @@
 /* data_020c66f4 (20 bytes, 4-aligned): string constant.
  * "Connect to Parent\n" (18 chars + NUL, zero-padded to 20 bytes (automatic
  * from array size > literal length)).
- * Reader(s): func_0201fdc4 (relocs.txt from:0x0201ff1c kind:load
+ * Reader(s): Wh_OnChildEvent (relocs.txt from:0x0201ff1c kind:load
  * to:0x020c66f4).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c66f4-0x020c6708.

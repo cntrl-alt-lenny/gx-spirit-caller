@@ -60,7 +60,7 @@ typedef struct { int pad0, visible, pad8[22], showLoss; } LifeDisplay;
 typedef struct { int obj, idx; } Effect;
 
 extern struct { int mode, player; } data_ov002_022cd65c;
-extern Battle data_ov002_022cd314;
+extern Battle gOv002_Battle;
 extern SideField data_ov002_022cd348[], data_ov002_022cd35c[], data_ov002_022cd360[], data_ov002_022cd36c[];
 extern Attack data_ov002_022ccd34[];
 extern char data_ov002_022d1330[], data_ov002_022ccee4[];
@@ -69,19 +69,19 @@ extern Effect data_ov002_022d281c[];
 extern Player data_ov002_022cf08c[];
 extern unsigned int data_020cd380[], data_020ccf60[];
 
-extern void *func_02021174(unsigned int *layout);
-extern int func_02021428(int *obj);
-extern int func_02021278(void *obj);
-extern int func_0202160c(Obj *obj, int key, int idx);
-extern void func_0202165c(void *part, int field, int value);
-extern int func_020221e0(unsigned int idx, unsigned int value);
-extern int func_020371b8(int sound, int a, int b, int c);
+extern void *Script_Open(unsigned int *layout);
+extern int Script_Start(int *obj);
+extern int Script_Close(void *obj);
+extern int Script_FindObject(Obj *obj, int key, int idx);
+extern void ScriptObject_SetValue(void *part, int field, int value);
+extern int Script_SetSharedValue(unsigned int idx, unsigned int value);
+extern int Sound_PlayEffect(int sound, int a, int b, int c);
 extern void *func_ov002_022a61e8(char *board, int player, int type, int sub);
 extern CardView *func_ov002_022b9310(State *self, int id, int fallback, int player, int type);
 extern int func_ov002_022b9434(State *self, int side, int frame);
 extern void func_ov002_022b3640(LifeDisplay *display, s32 side, int value, int mode);
 extern int func_ov002_022bda78(Effect *effects, int idx, unsigned int params, Vec *from, Vec *to);
-extern void func_ov002_021c4bbc(int player, int type, void *stats);
+extern void Ov002_ComputeCardStats(int player, int type, void *stats);
 extern int func_ov002_021c7e68(void *stats, int player, int type, int otherPlayer, int otherType);
 
 int func_ov002_022b9c94(State *self) {
@@ -100,18 +100,18 @@ int func_ov002_022b9c94(State *self) {
         int id;
         int otherId;
         int j;
-        first = data_ov002_022cd314.players[0];
-        second = data_ov002_022cd314.players[1];
+        first = gOv002_Battle.players[0];
+        second = gOv002_Battle.players[1];
         mine = data_ov002_022cd65c.player;
         theirs = 1 - mine;
         board = data_ov002_022d1330;
         if (self->timer < 12)
             break;
         if (first == self->zone.b.player) {
-            type = data_ov002_022cd314.types[0];
+            type = gOv002_Battle.types[0];
             player = first;
         } else {
-            type = data_ov002_022cd314.types[1];
+            type = gOv002_Battle.types[1];
             player = second;
         }
         card = func_ov002_022a61e8(board, player, type, 0);
@@ -140,18 +140,18 @@ int func_ov002_022b9c94(State *self) {
                 break;
             }
         }
-        self->cutIn = func_02021174(data_020cd380);
-        func_02021428((int *)self->cutIn);
+        self->cutIn = Script_Open(data_020cd380);
+        Script_Start((int *)self->cutIn);
         int flags = 0;
-        if (data_ov002_022cd314.direct) {
+        if (gOv002_Battle.direct) {
             otherId = 0;
             flags |= 1;
         } else {
             if (first == self->zone.b.player) {
-                type = data_ov002_022cd314.types[1];
+                type = gOv002_Battle.types[1];
                 player = second;
             } else {
-                type = data_ov002_022cd314.types[0];
+                type = gOv002_Battle.types[0];
                 player = first;
             }
             card = func_ov002_022a61e8(board, player, type, 0);
@@ -179,21 +179,21 @@ int func_ov002_022b9c94(State *self) {
             }
         }
         for (i = 0; i <= 2; i++) {
-            void *part = (void *)func_0202160c(self->cutIn, 3, i);
+            void *part = (void *)Script_FindObject(self->cutIn, 3, i);
             int mask;
             int x = self->pos.x;
             int y = self->pos.y;
             int z = self->pos.z;
             if (i == 2) {
-                if (data_ov002_022cd314.direct == 0) {
+                if (gOv002_Battle.direct == 0) {
                     mask = 0;
                     if (card->rotated)
                         mask |= 16;
-                    func_0202165c(part, 0, mask);
-                    func_0202165c(part, 14, view->frame);
-                    func_0202165c(part, 15, view->palette);
-                    func_0202165c(part, 10, view->scale);
-                    func_0202165c(part, 13, view->sub);
+                    ScriptObject_SetValue(part, 0, mask);
+                    ScriptObject_SetValue(part, 14, view->frame);
+                    ScriptObject_SetValue(part, 15, view->palette);
+                    ScriptObject_SetValue(part, 10, view->scale);
+                    ScriptObject_SetValue(part, 13, view->sub);
                     x += mask & 16 ? view->rotX : view->x;
                     y += mask & 16 ? view->rotY : view->y;
                     z += mask & 16 ? view->rotZ : view->z;
@@ -202,22 +202,22 @@ int func_ov002_022b9c94(State *self) {
                 x += self->zone.b.player == data_ov002_022cd65c.player ? 30 : -30;
             } else {
                 int mask = 0;
-                if (data_ov002_022cd314.sides[i].rotated)
+                if (gOv002_Battle.sides[i].rotated)
                     mask |= 16;
-                func_0202165c(part, 0, mask);
+                ScriptObject_SetValue(part, 0, mask);
                 z -= 26;
                 x += i == 0 ? -32 : 32;
             }
-            func_0202165c(part, 3, x);
-            func_0202165c(part, 4, y);
-            func_0202165c(part, 5, z);
+            ScriptObject_SetValue(part, 3, x);
+            ScriptObject_SetValue(part, 4, y);
+            ScriptObject_SetValue(part, 5, z);
         }
         {
             int damage[2];
             damage[0] = (u16)self->damage;
             damage[1] = (u16)(self->damage >> 16);
-            self->hit[0] = data_ov002_022cd314.sides[0].hit || damage[0] > 0;
-            self->hit[1] = data_ov002_022cd314.sides[1].hit || damage[1] > 0;
+            self->hit[0] = gOv002_Battle.sides[0].hit || damage[0] > 0;
+            self->hit[1] = gOv002_Battle.sides[1].hit || damage[1] > 0;
             self->answered = self->hit[first];
             if (self->hit[mine])
                 flags |= 2;
@@ -239,8 +239,8 @@ int func_ov002_022b9c94(State *self) {
             if (!data_ov002_022cd36c[1 - first].value && damage[1 - first] > 0)
                 flags |= 64;
         }
-        func_020221e0(18, flags);
-        func_020221e0(19, self->zone.b.player != data_ov002_022cd65c.player ? 1 : 0);
+        Script_SetSharedValue(18, flags);
+        Script_SetSharedValue(19, self->zone.b.player != data_ov002_022cd65c.player ? 1 : 0);
         for (i = 0; i < 2; i++) {
             int shown;
             if (self->zone.b.player == data_ov002_022cd65c.player)
@@ -285,12 +285,12 @@ int func_ov002_022b9c94(State *self) {
         if (self->timer < 33)
             break;
         data_ov002_022d1a18.showLoss = 1;
-        first = data_ov002_022cd314.players[0];
-        second = data_ov002_022cd314.players[1];
-        firstType = data_ov002_022cd314.types[0];
-        secondType = data_ov002_022cd314.types[1];
-        self->supports = func_02021174(data_020ccf60);
-        func_02021428((int *)self->supports);
+        first = gOv002_Battle.players[0];
+        second = gOv002_Battle.players[1];
+        firstType = gOv002_Battle.types[0];
+        secondType = gOv002_Battle.types[1];
+        self->supports = Script_Open(data_020ccf60);
+        Script_Start((int *)self->supports);
         n = 0;
         for (i = 5; i <= 9; i++) {
             types[n] = i;
@@ -320,7 +320,7 @@ int func_ov002_022b9c94(State *self) {
                 type = secondType;
             }
             count = 0;
-            func_ov002_021c4bbc(player, type, stats);
+            Ov002_ComputeCardStats(player, type, stats);
             entry = list;
             for (owner = 0, base = 0; owner < 2; base += 15, owner++) {
                 for (j = 0; j < n; j++) {
@@ -357,7 +357,7 @@ int func_ov002_022b9c94(State *self) {
             } while (changed);
             for (i = 0; i < 10; i++) {
                 if (i < count) {
-                    void *part = (void *)func_0202160c(self->supports, 3, i + side * 10);
+                    void *part = (void *)Script_FindObject(self->supports, 3, i + side * 10);
                     int x = self->pos.x;
                     y = self->pos.y;
                     z = self->pos.z;
@@ -371,11 +371,11 @@ int func_ov002_022b9c94(State *self) {
                         offset = i * 80;
                         offset /= count;
                     }
-                    func_0202165c(part, 3, x);
-                    func_0202165c(part, 4, y + offset);
-                    func_0202165c(part, 5, z - 14);
-                    func_0202165c(part, 0, 1);
-                    func_0202165c(part, 13, list[i].b.sub);
+                    ScriptObject_SetValue(part, 3, x);
+                    ScriptObject_SetValue(part, 4, y + offset);
+                    ScriptObject_SetValue(part, 5, z - 14);
+                    ScriptObject_SetValue(part, 0, 1);
+                    ScriptObject_SetValue(part, 13, list[i].b.sub);
                 }
             }
         }
@@ -392,7 +392,7 @@ int func_ov002_022b9c94(State *self) {
         Vec pos[2];
         int done;
         int damage[2];
-        first = data_ov002_022cd314.players[0];
+        first = gOv002_Battle.players[0];
         me = data_ov002_022cd65c.player;
         second = 1 - first;
         damage[0] = (u16)self->damage;
@@ -412,26 +412,26 @@ int func_ov002_022b9c94(State *self) {
         if (self->timer == 27 && self->answered)
             func_ov002_022bda78(data_ov002_022d281c, self->effect[second], (u16)((u8)self->strength[second] | ((u8)(sign[0] + 1) << 8)), &pos[0], 0);
         if (func_ov002_022b9434(self, first, self->timer - 12))
-            func_020371b8(self->sound[first], -1, 0, 1);
+            Sound_PlayEffect(self->sound[first], -1, 0, 1);
         if (self->answered) {
             if (func_ov002_022b9434(self, second, self->timer - 27))
-                func_020371b8(self->sound[second], -1, 0, 1);
+                Sound_PlayEffect(self->sound[second], -1, 0, 1);
         }
         if (self->timer == 15 && !self->hit[second]) {
             Vec *at = &pos[1];
-            func_ov002_022bda78(data_ov002_022d281c, 19, data_ov002_022cd314.direct ? 1 : 0, at, 0);
+            func_ov002_022bda78(data_ov002_022d281c, 19, gOv002_Battle.direct ? 1 : 0, at, 0);
         }
         if (self->timer == 27)
             func_ov002_022b3640(&data_ov002_022d1a18, second, -damage[second], 4);
         if (self->timer == 42)
             func_ov002_022b3640(&data_ov002_022d1a18, first, -damage[first], 4);
-        if (data_ov002_022cd314.direct)
+        if (gOv002_Battle.direct)
             done = self->timer >= 84;
         else
             done = self->timer >= 114;
         if (done) {
             data_ov002_022d1a18.showLoss = 0;
-            func_02021278(self->supports);
+            Script_Close(self->supports);
             self->supports = 0;
             self->step = 4;
             self->timer = 0;
@@ -452,12 +452,12 @@ int func_ov002_022b9c94(State *self) {
         self->timer = 0;
         break;
     case 6:
-        func_02021278(self->cutIn);
+        Script_Close(self->cutIn);
         self->cutIn = 0;
-        if (data_ov002_022cd314.direct || (!data_ov002_022cd314.sides[0].hit && !data_ov002_022cd314.sides[1].hit)) {
+        if (gOv002_Battle.direct || (!gOv002_Battle.sides[0].hit && !gOv002_Battle.sides[1].hit)) {
             self->active = 0;
         } else {
-            func_020221e0(20, 0);
+            Script_SetSharedValue(20, 0);
             self->waiting = 1;
         }
         self->delay = 12;

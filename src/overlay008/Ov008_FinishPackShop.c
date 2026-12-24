@@ -12,21 +12,21 @@ int Ov008_FinishPackShop(void) {
     REG_DB_DISPCNT &= ~PLANES_MASK;
     Ov008_FreeInfo();
     Ov008_FreeSprites(&gOv008_Shop.spriteSets[SPRITES_BUTTONS]);
-    func_0202c1ac();
-    func_0202af40();
-    func_0202c3c8();
+    GameText_Free();
+    CardData_Free();
+    PackText_Free();
 
     complete = 0;
     pack = gOv008_Shop.packs;
     for (i = 0; i < PACKS; i++) {
         if (gOv008_Shop.packsOnSale & (1 << i)) {
-            data_02104f4c.packs[i].stock = pack->stock;
-            data_02104f4c.packs[i].rarities[0] = pack->rarities[0];
-            data_02104f4c.packs[i].rarities[1] = pack->rarities[1];
-            data_02104f4c.packs[i].rarities[2] = pack->rarities[2];
-            data_02104f4c.packs[i].rarities[3] = pack->rarities[3];
-            data_02104f4c.packs[i].luck = pack->luck;
-            data_02104f4c.packs[i].percent = pack->percent;
+            gSave.packs[i].stock = pack->stock;
+            gSave.packs[i].rarities[0] = pack->rarities[0];
+            gSave.packs[i].rarities[1] = pack->rarities[1];
+            gSave.packs[i].rarities[2] = pack->rarities[2];
+            gSave.packs[i].rarities[3] = pack->rarities[3];
+            gSave.packs[i].luck = pack->luck;
+            gSave.packs[i].percent = pack->percent;
             if (pack->stock != 0) {
                 soldOut = 0;
             }
@@ -38,12 +38,12 @@ int Ov008_FinishPackShop(void) {
     }
 
     if (soldOut && gOv008_Shop.hadStock) {
-        data_02104f4c.timesSoldOut++;
-        if (data_02104f4c.timesSoldOut >= 10) {
+        gSave.timesSoldOut++;
+        if (gSave.timesSoldOut >= 10) {
             PlayerTitle_Unlock(0);
         }
-        func_02009dec();
-        func_02009e9c();
+        PackShop_PlanDelivery();
+        PackShop_TakeDelivery();
     }
     if (complete >= PACKS / 2) {
         PlayerTitle_Unlock(1);
@@ -55,7 +55,7 @@ int Ov008_FinishPackShop(void) {
     REG_DB_DISPCNT &= ~WINDOWS_MASK;
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
-    func_02001ba4();
-    func_02006918();
+    Text_FreeFonts();
+    Memory_FreeGroups();
     return 1;
 }

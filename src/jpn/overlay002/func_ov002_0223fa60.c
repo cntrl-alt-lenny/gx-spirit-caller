@@ -23,11 +23,11 @@ extern int data_ov002_022cd664[];
 extern struct CE288 data_ov002_022ce1a8;
 
 extern int func_ov002_0228de2c(Self *self, int arg1, unsigned short f0);
-extern int func_ov002_022576f4(Self *);
+extern int Ov002_CountFittingSlots(Self *);
 extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_02259274(int a, int b, int c);
+extern void Ov002_StartSlotSelection(int a, int b, int c);
 extern int func_ov002_0223f4cc(Self *self, int arg1);
-extern void func_ov002_022574e0(void);
+extern int Ov002_EffectFitsSlot(int a0, int a1, int a2);
 
 int func_ov002_0223fa60(Self *self, int arg1) {
     if (self->hibits == 2) {
@@ -39,11 +39,11 @@ int func_ov002_0223fa60(Self *self, int arg1) {
     if (data_ov002_022ce1a8.f_5b8 != 0) {
         goto ret_0223f5b4;
     }
-    if (func_ov002_022576f4(self) == 0) {
+    if (Ov002_CountFittingSlots(self) == 0) {
         return 1;
     }
     func_ov002_021ae320(self->bit0, 0x65);
-    func_ov002_02259274(self->bit0, 0x10d3, (int)func_ov002_022574e0);
+    Ov002_StartSlotSelection(self->bit0, 0x10d3, (int)Ov002_EffectFitsSlot);
     data_ov002_022ce1a8.f_5b8++;
     return 0;
 

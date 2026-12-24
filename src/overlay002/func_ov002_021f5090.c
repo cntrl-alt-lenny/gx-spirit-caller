@@ -16,7 +16,7 @@ extern int data_ov002_022cd744[];
 extern char data_ov002_022d016c[];
 extern int func_ov002_0227ddf8(struct Self *self);
 extern int func_ov002_021ae4bc(int self, int idx);
-extern void func_ov002_021df780(int arg0, int arg1);
+extern void Ov002_QueueLoseLifePointsAsCost(int arg0, int arg1);
 int func_ov002_021f5090(struct Self *self) {
     int player = self->side ^ self->flip;
     switch (data_ov002_022ce288.state) {
@@ -31,7 +31,7 @@ int func_ov002_021f5090(struct Self *self) {
         return 0;
     case 1:
         if (*(int *)(data_ov002_022d016c + 0xd44) != 0) {
-            func_ov002_021df780(player, 2000);
+            Ov002_QueueLoseLifePointsAsCost(player, 2000);
         }
         self->result = *(int *)(data_ov002_022d016c + 0xd44);
         return 1;

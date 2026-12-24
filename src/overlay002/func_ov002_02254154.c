@@ -4,15 +4,15 @@ struct Maxima { int v[5][2]; };
 extern struct Maxima data_ov002_022be184;
 extern const int data_ov002_022be170[5];
 
-extern int func_ov002_021b9ecc(int a, int b);
-extern int func_ov002_021c1d28(int a, int b, int c);
-extern int func_ov002_021c1e20(int a, int b, int c);
-extern int func_ov002_021c84e0(int player, int slot);
-extern int func_ov002_021c8940(int player, int slot);
-extern int func_ov002_021d6870(int player, int idx, int active, int limit, int self, int other);
-extern void func_ov002_021df680(int a, int b);
+extern int Ov002_GetSlotCardId(int a, int b);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
+extern int Ov002_GetSlotLevel(int player, int slot);
+extern int Ov002_GetSlotType(int player, int slot);
+extern int Ov002_QueueChangePosition(int player, int idx, int active, int limit, int self, int other);
+extern void Ov002_QueueShowActiveCardEffects(int a, int b);
 extern void func_ov002_021e2bd4(void);
-extern void func_ov002_021e2c5c(int unused);
+extern void func_ov002_021e2c5c(void);
 int func_ov002_02254154(void)
 {
     struct Maxima maxima = data_ov002_022be184;
@@ -29,7 +29,7 @@ int func_ov002_02254154(void)
             int h = data_ov002_022cf16c.players[player & 1].slots[slot].active;
             int r = h & ~a;
             if (r & ~b) {
-                if (func_ov002_021b9ecc(player, slot) == 0x1704) {
+                if (Ov002_GetSlotCardId(player, slot) == 0x1704) {
                     count++;
                     maxima.v[4][player] = maxima.v[4][player] > data_ov002_022cf16c.players[player & 1].slots[slot].serial ? maxima.v[4][player] : data_ov002_022cf16c.players[player & 1].slots[slot].serial;
                 }
@@ -43,7 +43,7 @@ int func_ov002_02254154(void)
             int r = h & ~a;
             if (r & ~b) {
                 for (kind = 0; kind < 4; kind++) {
-                    if (data_ov002_022be170[kind] == func_ov002_021b9ecc(player, slot)) {
+                    if (data_ov002_022be170[kind] == Ov002_GetSlotCardId(player, slot)) {
                         count++;
                         maxima.v[kind][player] = maxima.v[kind][player] > data_ov002_022cf16c.players[player & 1].slots[slot].serial ? maxima.v[kind][player] : data_ov002_022cf16c.players[player & 1].slots[slot].serial;
                     }
@@ -65,19 +65,19 @@ int func_ov002_02254154(void)
                             valid = 0;
                             switch (id) {
                             case 0x15fb:
-                                valid = func_ov002_021c1e20(player, slot, player != side) == 0;
+                                valid = Ov002_IsUnaffectedByTrap(player, slot, player != side) == 0;
                                 break;
                             case 0x10ef:
-                                valid = func_ov002_021c1e20(player, slot, player != side) == 0 && func_ov002_021c8940(player, slot) == 1;
+                                valid = Ov002_IsUnaffectedByTrap(player, slot, player != side) == 0 && Ov002_GetSlotType(player, slot) == 1;
                                 break;
                             case 0x17a6:
-                                valid = func_ov002_021c1d28(player, slot, player != side) == 0 && func_ov002_021c84e0(player, slot) >= 4;
+                                valid = Ov002_IsUnaffectedBySpell(player, slot, player != side) == 0 && Ov002_GetSlotLevel(player, slot) >= 4;
                                 break;
                             case 0x197b:
-                                valid = func_ov002_021c1e20(player, slot, player != side) == 0 && func_ov002_021c84e0(player, slot) <= 3;
+                                valid = Ov002_IsUnaffectedByTrap(player, slot, player != side) == 0 && Ov002_GetSlotLevel(player, slot) <= 3;
                                 break;
                             case 0x1704:
-                                valid = func_ov002_021c1e20(player, slot, player != side) == 0 && player != side && func_ov002_021c8940(player, slot) == 10;
+                                valid = Ov002_IsUnaffectedByTrap(player, slot, player != side) == 0 && player != side && Ov002_GetSlotType(player, slot) == 10;
                                 break;
                             }
                             if (valid) { best = value; chosen[player][slot] = id; }
@@ -100,9 +100,10 @@ int func_ov002_02254154(void)
                         case 0x1704: case 0x15fb: case 0x197b: valid = data_ov002_022cf16c.players[player & 1].slots[slot].value; break;
                         }
                         if (valid) {
-                            if (n++ == 0) func_ov002_021df680(-1, data_ov002_022be170[kind]);
+                            if (n++ == 0) Ov002_QueueShowActiveCardEffects(-1, data_ov002_022be170[kind]);
                             func_ov002_021e2bd4();
-                            func_ov002_021e2c5c(func_ov002_021d6870(player, slot, 0, 0, data_ov002_022be170[kind], maxima.v[kind][1-player] >= 0));
+                            Ov002_QueueChangePosition(player, slot, 0, 0, data_ov002_022be170[kind], maxima.v[kind][1-player] >= 0);
+                            func_ov002_021e2c5c();
                             result = 1;
                         }
                     }

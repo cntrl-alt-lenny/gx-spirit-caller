@@ -13,7 +13,7 @@ int Ov003_WipeIn(Janken *janken) {
     int shade, y, x;
 
     if (janken->timer == 0) {
-        func_02036540(SOUND_GROUP(0), 32);
+        Sound_FadeOut(SOUND_GROUP(0), 32);
     }
     janken->timer += janken->timer < WIPE_FRAMES;
     for (y = 23; y >= 0; y--) {

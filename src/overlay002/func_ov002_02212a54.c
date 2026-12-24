@@ -17,8 +17,8 @@ struct Ent {
 extern s32 data_ov002_022ce288[];
 
 extern void func_ov002_021ae400(s32 a, s32 b);
-extern void func_ov002_021af9d0(s32 a, s32 b, s32 c, s32 d);
-extern struct Ent *func_ov002_021afb74(void);
+extern void Ov002_OpenCardList(s32 a, s32 b, s32 c, s32 d);
+extern struct Ent *Ov002_GetChosenListCard(void);
 extern void func_ov002_021e16a4(s32 a, s32 b, s32 c, s32 d);
 
 s32 func_ov002_02212a54(struct Hdr *arg)
@@ -34,10 +34,10 @@ s32 func_ov002_02212a54(struct Hdr *arg)
         func_ov002_021ae400(arg->b0, 0x1b);
         return 0x7f;
     case 0x7f:
-        func_ov002_021af9d0(arg->b0, 6, arg->w0, 0);
+        Ov002_OpenCardList(arg->b0, 6, arg->w0, 0);
         return 0x7e;
     case 0x7e: {
-        s32 lo = func_ov002_021afb74()->lo;
+        s32 lo = Ov002_GetChosenListCard()->lo;
         s32 z = 0;
         func_ov002_021e16a4(arg->b0, lo, z, z);
         return 0;

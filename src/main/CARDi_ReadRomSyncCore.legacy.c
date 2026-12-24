@@ -16,7 +16,7 @@ typedef struct {
     Container queue;
     unsigned int flags;
 } Core;
-extern Core data_021a84c0;
+extern Core gCartridgeState;
 extern char data_021a8b00[];
 extern int CARDi_ReadFromCache(char *arg0);
 extern unsigned int CARDi_ReadRomIDCore(void);
@@ -31,7 +31,7 @@ void CARDi_ReadRomSyncCore(int unused0) {
         (*(void (**)(char *))request)(request);
     }
     {
-    Core *const core = &data_021a84c0;
+    Core *const core = &gCartridgeState;
     void (*callback)(void *);
     void *argument;
     int saved;

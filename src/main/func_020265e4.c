@@ -12,11 +12,11 @@ typedef struct {int key,val,pad;} Ent;
 typedef struct {char pad[0x14]; int n; Ent ents[1];} LookupObj;
 typedef struct {char pad[0x2c]; short base,limit,fixed,p32,counter;} Global;
 extern Global data_0219a8ec;
-extern char *func_0202162c(void);
-extern int func_02021660(LookupObj *o,int key,int idx);
+extern char *Script_GetCurrent(void);
+extern int Script_FindObject(LookupObj *o,int key,int idx);
 extern int func_02025880(Obj02025880 *arg0);
 extern int func_0200c428(Dest *o,int mode,int val);
-extern void *func_02022224(void);
+extern void *Script_GetFrame(void);
 int func_020265e4(Obj02025880 *o) {
  int x=o->pos.x+o->delta.x;
  int z=o->pos.z+o->delta.z;
@@ -46,11 +46,11 @@ int func_020265e4(Obj02025880 *o) {
  if(o->flags.b8) {
  index=o->index;
  if(index<0) { if(func_02025880(o)) alpha=0; }
- else { if(func_02025880((Obj02025880 *)func_02021660((LookupObj *)func_0202162c(),3,index))) alpha=0; }
+ else { if(func_02025880((Obj02025880 *)Script_FindObject((LookupObj *)Script_GetCurrent(),3,index))) alpha=0; }
  }
  if(alpha!=31) {o->p->f7c.alpha=alpha; o->p->f60.b6=1;}
  else o->p->f60.b6=0;
- stamp=func_02022224();
+ stamp=Script_GetFrame();
  v=o->e8>>4;
  if(v!=o->old) {func_0200c428(o->p,0,v); o->old=v;}
  o->stamp=stamp;

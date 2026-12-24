@@ -7,23 +7,23 @@
 # Write a size as "0x1c bytes": the tool compares it with the range. Format and checks: tools/proven_objects.py. Every added line loosens a check, so review it like code.
 main	data_020c3198	0x020c3198	0x020c31f8	GX_BeginLoadTex loads three halfwords (+0, +2, +4) with one index and stride 6; 16 such records end where the next table, with its own users, starts
 main	data_021020b4	0x021020b4	0x021020f4	CPSi_sha1_result reads 0x38 - n or 0x78 - n bytes (n is 0 to 0x3f) from the base in one call, at most 0x40 bytes, and data_021020f4 follows there
-main	data_021040ac	0x021040ac	0x02104f1c	func_02006394 clears 0xe70 bytes from the base
-main	data_02104f4c	0x02104f4c	0x02106a58	func_02007f58 clears 0x1b0c bytes from the base; func_02008888 compresses and saves the same 0x1b0c bytes
-main	data_0218cbc8	0x0218cbc8	0x0218fd10	func_0200f854 clears 0x3148 bytes from the base
-main	data_02194340	0x02194340	0x02197434	func_020210b8 and func_02021064 each clear 0x30f4 bytes from the base: 0x34 and 8 records of 0x618, which func_020210b8 walks
-main	data_02197434	0x02197434	0x0219a8dc	func_02021b38 clears 0x34a8 bytes from the base
+main	gSharedState	0x021040ac	0x02104f1c	Main_Init clears 0xe70 bytes from the base
+main	gSave	0x02104f4c	0x02106a58	Save_ResetData clears 0x1b0c bytes from the base; Save_Write compresses and saves the same 0x1b0c bytes
+main	data_0218cbc8	0x0218cbc8	0x0218fd10	TextureVram_Init clears 0x3148 bytes from the base
+main	data_02194340	0x02194340	0x02197434	ScriptPlayer_Finish and ScriptPlayer_Init each clear 0x30f4 bytes from the base: 0x34 and 8 records of 0x618, which ScriptPlayer_Finish walks
+main	gScriptShared	0x02197434	0x0219a8dc	Script_InitShared clears 0x34a8 bytes from the base
 main	data_021a2920	0x021a2920	0x021a2f20	NNSi_G3dGetJointScaleSi3d reaches all six words of a record with one index and stride 24 and copies whole 24-byte records to and from the base; the index is a joint number with one flag bit each from 0xc4 in the render state, and NNSi_G3dFuncSbc_NODEMIX keeps another set of joint flags from 0xcc there, so at most 64 records, 0x600 bytes; the next table, data_021a2f20, has its own user
 main	data_021a6354	0x021a6354	0x021a63b4	OS_SetIrqFunction and OS_GetIrqFunction index entries 0 to 3 and 4 to 7 from the base with stride 12, both bounded, and OSi_PostIrqEvent takes one index for all 8 entries, 0x60 bytes together; data_021a63b4 after it is a flag with its own user
 main	data_021a840c	0x021a840c	0x021a8434	PM_Init loops over 5 entries of stride 8 from the base, and PMi_CommonCallback reaches +0 and +4 with one index bounded to 0..4, so 0x28 bytes; data_021a8434 after it is a flag with its own user
 overlay(2)	data_ov002_022c8368	0x022c8368	0x022c8390	func_ov002_02264b84 loads +0 and +4 with one index, limited to 5, and stride 8: 5 records
 overlay(2)	data_ov002_022cd300	0x022cd300	0x022cd31c	func_ov002_021ae7b8 clears 0x1c bytes from the base; 32 functions reach the last word, +0x18, through the base
-overlay(2)	data_ov002_022cd3f4	0x022cd3f4	0x022cd524	func_ov002_021ae7b8 clears 0x130 bytes from the base
+overlay(2)	gOv002_Battle	0x022cd3f4	0x022cd524	func_ov002_021ae7b8 clears 0x130 bytes from the base
 overlay(2)	data_ov002_022cd73c	0x022cd73c	0x022cd968	func_ov002_0229a7e8 copies 0x22c bytes to the base and func_ov002_0229ab6c copies the same 0x22c bytes back; func_ov002_021ae7b8, func_ov002_021b0a30 and func_ov002_022b0484 reach the last word, +0x228, through the base
 overlay(2)	data_ov002_022ce288	0x022ce288	0x022ce950	func_ov002_021ae7b8 clears 0x6c8 bytes from the base
 overlay(2)	data_ov002_022cf16c	0x022cf16c	0x022d0f2c	func_ov002_021ae7b8 clears 0x1dc0 bytes from the base
-overlay(4)	data_ov004_0220b500	0x0220b500	0x0221159c	func_ov004_021dba08, func_ov004_021cab44 and func_ov004_021d5dc8 each clear 0x609c bytes from the base
-overlay(4)	data_ov004_02292788	0x02292788	0x02292870	func_ov004_021df240 clears 0xe8 bytes from the base and func_ov004_021df130 copies the same 0xe8 bytes out
-overlay(4)	data_ov004_02292870	0x02292870	0x02292ac4	func_ov004_021e0ff4 clears 0x254 bytes from the base; func_ov004_021e1674 stores at +0x15c and +0x160 from the base for four entries of stride 0x28, past the labels at +0x100 and +0x164
+overlay(4)	gOv004_Scene	0x0220b500	0x0221159c	Ov004_RunWifiSettingsScene, func_ov004_021cab44 and Ov004_OpenWifiScene each clear 0x609c bytes from the base
+overlay(4)	gOv004_WarpSettings	0x02292788	0x02292870	Ov004_StartWarpClient clears 0xe8 bytes from the base and Ov004_GetWarpSettings copies the same 0xe8 bytes out
+overlay(4)	gOv004_WarpReceived	0x02292870	0x02292ac4	Ov004_RunWarpSetup clears 0x254 bytes from the base; Ov004_ReadWarpSettings stores at +0x15c and +0x160 from the base for four entries of stride 0x28, past the labels at +0x100 and +0x164
 overlay(7)	gOv007_Attacks	0x021b30b8	0x021b3318	Ov007_StartAttack (+0), Ov007_GetAttackName (+4), Ov007_GetAttackSound (+8 to +0x10) and Ov007_IsSoundFrame (+0x14 to +0x1c, through the base) use the same index with stride 32; Ov007_ReadMenuKeys keeps that index in 0..18, so 19 records, 0x260 bytes; data_ov007_021b3318 after it is the text of the last name
 overlay(8)	gOv008_Shop	0x021b2780	0x021b2dc0	Ov008_InitPackShop clears 0x640 bytes from the base; gOv008_PackList after it has its own users
 overlay(10)	gOv010_Tutorial	0x021b9260	0x021b9484	Ov010_InitTutorial clears 0x224 bytes from the base; the overlay's start-up code registers one destructor, Ov010_DestructTutorial, for the whole object
@@ -32,3 +32,10 @@ overlay(12)	gOv012_Room	0x021cc6dc	0x021ccbec	Ov012_InitRoom clears 0x510 bytes 
 overlay(16)	gOv016_FriendInfo	0x021bb2c4	0x021bb4b8	Ov016_UpdateRoster gives the base to Ov016_UpdateFriendInfo, which reaches the last word, +0x1f0, through it, 0x1f4 bytes; the start-up code __sinit_ov016_021b8f2c registers one destructor, Ov016_DestructFriendInfo, for the whole object
 overlay(17)	gOv017_Player	0x021b8894	0x021b8a90	Ov017_UpdateCloset gives the base to Ov017_AddPlayerSprites, which reaches every part up to the last word, +0x1f8, through it, 0x1fc bytes; the start-up code __sinit_ov017_021b7fb4 registers one destructor, Ov017_DestructPlayer, for the whole object
 overlay(22)	gOv022_GameOver	0x021abae8	0x021acc3c	Ov022_InitGameOver clears 0x1154 bytes from the base; only section padding follows
+main	data_020b52d0	0x020b52d0	0x020b599c	Deck_GetFile (+0), Deck_GetDuelist (+4), Deck_GetName (+6) and Deck_GetLevel (+8) load the fields with one index and stride 12; Deck_FindByName gives Deck_GetName every index from 0 to 0x90, and Deck_GetCount returns the number 0x91, so 145 records, 0x6cc bytes
+overlay(2)	data_ov002_022ce950	0x022ce950	0x022cf16c	func_ov002_021ae7b8 clears 0x81c bytes from the base
+overlay(6)	gOv006_CardStore	0x0224f448	0x0225bee0	Ov006_InitStoreForDeckEdit clears 0xca98 bytes from the base; the overlay's start-up code __sinit_ov006_021cb898 registers one destructor, Ov006_DestroyCardStore, for the whole object
+overlay(6)	gOv006_CardLimits	0x0225bee0	0x0225c4d0	Ov006_LoadCardLimits clears 0x5f0 bytes from the base, then fills it from entry 1 on
+overlay(6)	gOv006_RecipePageKinds	0x021cde2c	0x021cde48	Ov006_DrawRecipeListTitle reads the second halfword of an entry, Ov006_UpdateRecipeButtons the first one, both with the same index and stride 4; 7 such entries, 0x1c bytes, end where the next table starts
+overlay(6)	gOv006_LetterJumpKana	0x021ceb4c	0x021cebb4	Ov006_GetPopupChoice reads the two bytes of a letter, +0 and +1, with one index and stride 2; 50 two-byte entries and four zero bytes before the next text, 0x68 bytes in total
+overlay(2)	data_ov002_022cad34	0x022cad34	0x022cb96c	func_ov002_02253638 searches 391 records (index 0 to 0x186) of stride 8 by the number at +0, and Ov002_ListCards and Ov002_CountListableCards call the function at +4 (data_ov002_022cad38) with the index it returns: 0xc38 bytes, which end where the next symbol starts

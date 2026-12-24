@@ -4,10 +4,9 @@ struct Input { unsigned short code; unsigned short side:1; unsigned short rest:1
 struct State { char pad[0x5a8]; int state; int count; int flag; };
 extern struct State data_ov002_022ce288;
 
-extern int func_ov002_021d71e0(int, int, int);
-extern int func_ov002_021e286c(int);
-/* This caller supplies only r0 and r1 to the four-argument thunk. */
-extern int func_ov002_021e104c();
+extern void Ov002_QueueMoveCopyHandToDeck(int, int, int);
+extern void Ov002_QueueDeckShuffle(int);
+extern int Ov002_DrawCards(int a, int b);
 int func_ov002_022260cc(struct Input *self) {
     int side;
     switch (self->code) {
@@ -24,16 +23,16 @@ int func_ov002_022260cc(struct Input *self) {
                 data_ov002_022ce288.flag = 1;
                 if (self->code != 0x17f3) data_ov002_022ce288.count++;
             } else { data_ov002_022ce288.count++; }
-            func_ov002_021d71e0(side, 0, 1);
+            Ov002_QueueMoveCopyHandToDeck(side, 0, 1);
             return 0x7f;
         }
         return 0x7e;
     case 0x7e:
-        func_ov002_021e286c(side);
-        if (data_ov002_022ce288.flag) func_ov002_021e286c(1 - side);
+        Ov002_QueueDeckShuffle(side);
+        if (data_ov002_022ce288.flag) Ov002_QueueDeckShuffle(1 - side);
         return 0x7d;
     case 0x7d:
-        func_ov002_021e104c(side, data_ov002_022ce288.count);
+        Ov002_DrawCards(side, data_ov002_022ce288.count);
         return 0x7c;
     }
     return 0;

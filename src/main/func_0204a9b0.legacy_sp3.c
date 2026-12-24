@@ -1,4 +1,4 @@
-extern void func_02050054(void *a0, void *a1);
+extern void DwcMatch_Fail(void *a0, void *a1);
 
 int func_0204a9b0(int code) {
     int kind;
@@ -20,6 +20,6 @@ int func_0204a9b0(int code) {
         sub = -30;
         break;
     }
-    func_02050054((void *)kind, (void *)(sub - 86000));
+    DwcMatch_Fail((void *)kind, (void *)(sub - 86000));
     return code;
 }

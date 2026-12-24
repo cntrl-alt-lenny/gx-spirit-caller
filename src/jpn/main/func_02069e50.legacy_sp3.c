@@ -13,7 +13,7 @@ struct T_0206b7d8 {
  char pad4aa[0x11a]; int flags; int step;
 };
 extern void func_02054008(Self0205407c *self, void *val);
-extern int func_020540cc(void *p);
+extern int DArray_GetCount(void *p);
 extern void *func_02054144(int elemSize, int count, int extra);
 extern void func_020677fc(void *obj, unsigned char *buf, int count);
 extern void func_0206a2a0(void *p, int value);
@@ -21,7 +21,7 @@ extern int func_0206a2a8(T_0206b7d8 *ctx, unsigned char *s, int n);
 extern void func_0206a910(obj_0206a984_t *o, signed char *in, int len);
 extern int func_0206b3d8(signed char *s, int n);
 extern int func_0206b488(void *a0, int a1);
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int data_0219ebec;
 extern char data_02101ce0[], data_02101cd0[];
 int func_02069e50(T_0206b7d8 *o) {
@@ -65,7 +65,7 @@ int func_02069e50(T_0206b7d8 *o) {
    if (o->table == 0) return 5;
    p++; len--;
   }
-  while (o->expected > func_020540cc(o->table)) {
+  while (o->expected > DArray_GetCount(o->table)) {
    if (len < 2) break;
    n = func_0206b3d8((signed char *)(p+1),len-1);
    if (n == -1) break;
@@ -74,7 +74,7 @@ int func_02069e50(T_0206b7d8 *o) {
    func_02054008(o->table,&kv);
    p += n+1; len -= n+1;
   }
-  if (o->expected > func_020540cc(o->table)) break;
+  if (o->expected > DArray_GetCount(o->table)) break;
   o->step = 3; o->expected = -1;
  case 3:
   if (o->expected == -1) {
@@ -107,7 +107,7 @@ int func_02069e50(T_0206b7d8 *o) {
    if (o->buf == 0) n = 0;
   } while (n != 0);
  }
- if (len < 0) func_020a6c60(data_02101ce0,data_02101cd0,0,0x4af);
+ if (len < 0) Assert_Fail(data_02101ce0,data_02101cd0,0,0x4af);
  if (o->buf == 0) return 0;
  if (len != 0) memmove((signed char *)o->buf,(signed char *)p,len);
  o->size = len;

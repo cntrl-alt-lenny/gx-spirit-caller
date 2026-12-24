@@ -1,8 +1,6 @@
-/* func_ov006_021c1544: constant-one predicate.
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c1544(int unused0) {
+/* Nothing to do: the script player draws the model. */
+int Ov006_DrawModelView(ModelView *view) {
     return 1;
 }

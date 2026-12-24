@@ -1,10 +1,7 @@
-/* func_0207842c: arg-swap tail-call veneer to func_02094688 (memcpy).
- * Swaps r0<->r1 then tail-calls: caller passes (src,dst,n), forwards
- * (dst,src,n). Emitted as `ldr ip,=target; ...; bx ip` tail call.
- */
+/* func_0207842c: copy `size` bytes from `src` to `dst` (func_02094688 takes the source first). */
 
-extern void *func_02094688(void *dst, const void *src, int n);
+extern void func_02094688(const void *src, void *dst, unsigned int size);
 
-void *func_0207842c(const void *src, void *dst, int n) {
-    return func_02094688(dst, src, n);
+void func_0207842c(void *dst, const void *src, int size) {
+    func_02094688(src, dst, size);
 }

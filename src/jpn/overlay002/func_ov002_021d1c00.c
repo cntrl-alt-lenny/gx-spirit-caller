@@ -11,8 +11,8 @@ typedef struct {
 } State;
 
 extern State data_ov002_022ce870;
-extern void func_ov002_0229acd0(int cmd, int a, int b, int c);
-extern int func_ov002_0229c6e8(int arg);
+extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int arg);
 
 void func_ov002_021d1c00(void)
 {
@@ -22,7 +22,7 @@ void func_ov002_021d1c00(void)
                             data_ov002_022ce870.f4 | (data_ov002_022ce870.f6 << 16));
         data_ov002_022ce870.f810++;
     }
-    if (func_ov002_0229c6e8(0x3e) == 0) {
+    if (Ov002_IsScreenCommandBusy(0x3e) == 0) {
         data_ov002_022ce870.f80c = 0;
     }
 }

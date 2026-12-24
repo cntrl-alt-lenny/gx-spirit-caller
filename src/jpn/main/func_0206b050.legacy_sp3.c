@@ -37,7 +37,7 @@ extern int func_02054b98(int a);
 extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
 extern int func_02054e18(int unused0, int unused1, int unused2);
 extern int func_02054d44(int sock, struct SockAddr *sa, int n);
-extern int func_02054dfc(int unused0);
+extern int Gs_CloseSocket(int unused0);
 
 int func_0206b050(struct Ctx *ctx) {
     struct SockAddr sa;
@@ -75,7 +75,7 @@ int func_0206b050(struct Ctx *ctx) {
     if (func_02054d44(ctx->sock, &sa, 8) == 0) {
         return 0;
     }
-    func_02054dfc(ctx->sock);
+    Gs_CloseSocket(ctx->sock);
     ctx->sock = -1;
     return 3;
 }

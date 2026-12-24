@@ -5,13 +5,13 @@ struct Phase { unsigned int phase:8; unsigned int rest:24; };
 extern struct Phase data_ov002_022cd318;
 extern int data_ov002_022cd744[];
 
-extern int func_0202b100(int a0);
-extern void func_ov002_0229ce5c(char *dst, int format, int text);
+extern int Card_GetName(int a0);
+extern void Ov002_FormatText(char *dst, int format, int text);
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_022592ec(int arg0);
-extern int func_ov002_022593f4(void);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_022705f8(int player, int a, int b);
-extern void func_ov002_02290500(int player, int selection, int (*callback)(int,int,int));
+extern void Ov002_AiPickTarget(int player, int selection, int (*callback)(int,int,int));
 extern int func_ov002_0229ade0(int a,int b,int c,int d);
 int func_ov002_02272b98(void) {
     char message[256];
@@ -19,10 +19,10 @@ int func_ov002_02272b98(void) {
     switch (data_ov002_022cd300.phase) {
     case 0:
         if (data_ov002_022cd744[data_ov002_022cd300.player] == 1)
-            func_ov002_02290500(data_ov002_022cd300.player, data_ov002_022cd300.card, func_ov002_022705f8);
+            Ov002_AiPickTarget(data_ov002_022cd300.player, data_ov002_022cd300.card, func_ov002_022705f8);
         else {
-            func_ov002_0229ce5c(buffer, 0xd1, func_0202b100(data_ov002_022cd300.card));
-            func_ov002_0229ce5c(message, (int)buffer, func_0202b100(0x10bc));
+            Ov002_FormatText(buffer, 0xd1, Card_GetName(data_ov002_022cd300.card));
+            Ov002_FormatText(message, (int)buffer, Card_GetName(0x10bc));
             func_ov002_021ae400(data_ov002_022cd300.player, (int)message);
             func_ov002_022592ec((int)func_ov002_022705f8);
         }
@@ -32,7 +32,7 @@ int func_ov002_02272b98(void) {
         int player;
         int sum;
         Ov002Slot *slot;
-        if (!func_ov002_022593f4()) return -1;
+        if (!Ov002_IsTargetPicked()) return -1;
         player = data_ov002_022cf16c.selectedPlayer;
         sum = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
         slot = data_ov002_022cf16c.players[player & 1].slots;

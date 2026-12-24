@@ -1,4 +1,4 @@
-/* Does nothing: its address is in the table data_ov004_02209c6c. The name is the address, so each
+/* Does nothing: its address is in the table gOv004_WifiStates. The name is the address, so each
  * region has its own file. */
-void func_ov004_021d4a00(void) {
+void Ov004_WifiUnused22(void) {
 }

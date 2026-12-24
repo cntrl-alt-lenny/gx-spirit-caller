@@ -4,18 +4,18 @@ struct Self { u16 id; u16 side:1; u16 index:5; u16 rest:10; u16 pad4:6; u16 card
 struct State { char pad[0x5a8]; int state; int remaining; };
 extern struct State data_ov002_022ce288;
 
-extern int func_0202eac8(int id);
-extern int func_0202f578(void *self);
-extern int func_ov002_021bc000(int player, int (*fn)(int));
+extern int Card_IsElementalHero(int id);
+extern int Card_IsElementalOrDestinyHero(void *self);
+extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern int func_ov002_021b422c(int arg0, int arg1);
-extern int func_ov002_021bb950(int self, int arg2);
-extern int func_ov002_022577dc(void *self);
-extern int func_ov002_02257878(void *self, int (*fn)());
+extern int Ov002_CountFaceUpSlotMatches(int self, int arg2);
+extern int Ov002_CountFittingSlots(void *self);
+extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
 extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
-extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
-extern int func_ov002_022593f4(void);
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_021d873c(int arg0, int arg1);
-extern int func_ov002_021de408(int a, int b);
+extern int Ov002_DestroySlots(int a, int b);
 extern void func_ov002_0229cf10(char *dst, const char *fmt, int val);
 extern void func_ov002_021ae400(int a, int b);
 int func_ov002_022321e0(struct Self *self) {
@@ -27,16 +27,16 @@ int func_ov002_022321e0(struct Self *self) {
     int n;
     switch (id) {
     case 0x18e0: count = self->count; break;
-    case 0x1a11: count = func_ov002_021bc000(self->side, func_0202eac8); break;
+    case 0x1a11: count = Ov002_CountFaceUpMonstersWhere(self->side, Card_IsElementalHero); break;
     case 0x1a28: count = func_ov002_021b422c(self->card, id); mode = 0; break;
     case 0x1a9f:
-        count = func_ov002_021bb950(0, id);
-        count += func_ov002_021bb950(1, id);
+        count = Ov002_CountFaceUpSlotMatches(0, id);
+        count += Ov002_CountFaceUpSlotMatches(1, id);
         break;
     case 0x1a80: {
         int index, offset;
         int side;
-        n = func_ov002_021bc000(self->side, (int (*)(int))func_0202f578);
+        n = Ov002_CountFaceUpMonstersWhere(self->side, (int (*)(int))Card_IsElementalOrDestinyHero);
         side = self->side;
         offset = 0x868 * (side & 1);
         index = self->index * 20;
@@ -54,7 +54,7 @@ int func_ov002_022321e0(struct Self *self) {
         self->masks[0] = 0;
         if (count <= 0) return 0;
         data_ov002_022ce288.remaining = count;
-        n = func_ov002_022577dc(self);
+        n = Ov002_CountFittingSlots(self);
         if (n == 0) return 0;
         if (mode && n < data_ov002_022ce288.remaining) return 0;
         if (mode) {
@@ -65,11 +65,11 @@ int func_ov002_022321e0(struct Self *self) {
         }
         return 0x7f;
     case 0x7f:
-        if (func_ov002_02257878(self, func_ov002_021e7584) == 0) return 0x7c;
-        func_ov002_0225935c(self->side, self->id, (int)func_ov002_021e7584);
+        if (Ov002_CountSlotsWhere(self, func_ov002_021e7584) == 0) return 0x7c;
+        Ov002_StartSlotSelection(self->side, self->id, (int)func_ov002_021e7584);
         return 0x7d;
     case 0x7d:
-        if (func_ov002_022593f4()) {
+        if (Ov002_IsTargetPicked()) {
             int side = data_ov002_022cf16c.selectedPlayer;
             int bit = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
             self->masks[side] |= 1 << bit;
@@ -80,7 +80,7 @@ int func_ov002_022321e0(struct Self *self) {
         if (!mode && count != data_ov002_022ce288.remaining) return 0x7c;
         return 0x7f;
     case 0x7c:
-        func_ov002_021de408((int)self, self->masks[0] | self->masks[1] << 16);
+        Ov002_DestroySlots((int)self, self->masks[0] | self->masks[1] << 16);
         return 0;
     }
     return 0;

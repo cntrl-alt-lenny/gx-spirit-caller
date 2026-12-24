@@ -7,15 +7,15 @@
  *     ldr   r0, [r4, #0x824]      ; r0 = p->q
  *     cmp   r0, #0x0
  *     beq   .L_02074748
- *     ldr   r1, .L_02074758       ; r1 = &data_0219ef0c
- *     ldr   r1, [r1, #0x0]        ; r1 = data_0219ef0c (fn)
+ *     ldr   r1, .L_02074758       ; r1 = &gCpsFree
+ *     ldr   r1, [r1, #0x0]        ; r1 = gCpsFree (fn)
  *     blx   r1                    ; fn(q)
  * .L_02074748:
  *     mov   r0, #0x0
  *     str   r0, [r4, #0x824]      ; p->q = 0
  *     pop   {r4, lr}
  *     bx    lr
- * .L_02074758: .word data_0219ef0c
+ * .L_02074758: .word gCpsFree
  */
 
 typedef void (*fn_02074720_t)(void *q);
@@ -32,13 +32,13 @@ typedef struct {
     inner_02074720_t   *p;       /* +0xc */
 } arg_02074720_t;
 
-extern fn_02074720_t data_0219ef0c;
+extern fn_02074720_t gCpsFree;
 
 void CPSi_SslClose(arg_02074720_t *arg) {
     inner_02074720_t *p = arg->p;
     p->flag = 0;
     if (p->q != 0) {
-        data_0219ef0c(p->q);
+        gCpsFree(p->q);
     }
     p->q = 0;
 }

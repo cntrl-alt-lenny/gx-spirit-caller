@@ -1,7 +1,11 @@
 #include "game/ov016_core.h"
 
-/* data_ov016_021b940c as a number: the function is longer with the symbol. */
-#define PATH_BUFFERS ((SpriteFiles *)0x021b940c)
+SpriteFiles data_ov016_021b940c = {
+    gOv016_NcerPath,
+    gOv016_NanrPath,
+    gOv016_NcgrPath,
+    gOv016_NclrPath,
+};
 
 /* Loads the pictures of a friend: all parts, or one for somebody not met since the code was
  * typed: a record made from a code has no looks, and overlay 4 fills them in. */
@@ -22,11 +26,11 @@ void func_ov016_021b8774(FriendInfo *info, Friend *friend) {
         info->disk = (friend->looks & LOOKS_DISK) >> LOOKS_DISK_SHIFT;
         info->spirit = (friend->looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT;
         info->title = (friend->looks & LOOKS_TITLE) >> LOOKS_TITLE_SHIFT;
-        Ov016_LoadHair(info, PATH_BUFFERS);
-        Ov016_LoadFace(info, PATH_BUFFERS);
-        Ov016_LoadClothes(info, PATH_BUFFERS);
-        Ov016_LoadDisk(info, PATH_BUFFERS);
-        Ov016_LoadSpirit(info, PATH_BUFFERS);
+        Ov016_LoadHair(info, &data_ov016_021b940c);
+        Ov016_LoadFace(info, &data_ov016_021b940c);
+        Ov016_LoadClothes(info, &data_ov016_021b940c);
+        Ov016_LoadDisk(info, &data_ov016_021b940c);
+        Ov016_LoadSpirit(info, &data_ov016_021b940c);
     } else {
         void *colours;
 
@@ -35,17 +39,17 @@ void func_ov016_021b8774(FriendInfo *info, Friend *friend) {
         OS_SPrintf(data_ov016_021b940c.ncgr, gOv016_PathMisetteiNcgr);
         OS_SPrintf(data_ov016_021b940c.nclr, gOv016_PathMisetteiNclr);
         if (info->parts[PART_FACE].files[0] != 0) {
-            func_0201ef3c(info->parts[PART_FACE].animationBank, info->parts[PART_FACE].sprites,
+            SpriteSet_Free(info->parts[PART_FACE].animationBank, info->parts[PART_FACE].sprites,
                 info->parts[PART_FACE].files);
             info->parts[PART_FACE].files[1] = 0;
             info->parts[PART_FACE].files[0] = 0;
         }
         func_0201e7e0();
-        func_0201ef90(&info->parts[PART_FACE].animationBank, &info->parts[PART_FACE].cellBank,
+        SpriteSet_Load(&info->parts[PART_FACE].animationBank, &info->parts[PART_FACE].cellBank,
             info->parts[PART_FACE].sprites, FACE_PICTURE_OFFSET,
-            PART_FACE * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, PATH_BUFFERS, 1, -1,
+            PART_FACE * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, &data_ov016_021b940c, 1, -1,
             info->parts[PART_FACE].files);
         gOv016_FriendInfoDestructor.palettes[PART_FACE] =
-            func_0201ede4(&colours, data_ov016_021b940c.nclr);
+            SpriteFile_LoadPalette(&colours, data_ov016_021b940c.nclr);
     }
 }

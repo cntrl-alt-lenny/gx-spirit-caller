@@ -6,7 +6,7 @@ typedef struct {
 } State;
 extern State data_ov002_022ce950;
 extern int func_ov002_0229ade0(int, int, int, int);
-extern int func_ov002_0229c7f8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 
 void func_ov002_021d30c8(void)
 {
@@ -19,7 +19,7 @@ void func_ov002_021d30c8(void)
         func_ov002_0229ade0(0x40, flag, f2, (unsigned short)((unsigned char)f6 | ((unsigned char)f4 << 8)));
         data_ov002_022ce950.f810++;
     }
-    if (func_ov002_0229c7f8(0x40) == 0) {
+    if (Ov002_IsScreenCommandBusy(0x40) == 0) {
         func_ov002_0229ade0(8, 0, 0, 0);
         data_ov002_022ce950.f80c = 0;
     }

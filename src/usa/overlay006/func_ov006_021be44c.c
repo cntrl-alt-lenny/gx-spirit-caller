@@ -1,7 +1,7 @@
-/* func_ov006_021be44c: seed three status fields from a global delta, return
+/* Ov006_AskToFinishSideExchange: seed three status fields from a global delta, return
  * whether the delta is zero. */
 extern char data_ov006_02257428[];
-int func_ov006_021be44c(char *out) {
+int Ov006_AskToFinishSideExchange(char *out) {
     int d = *(unsigned short *)(data_ov006_02257428 + 0x6c)
           - *(unsigned short *)(data_ov006_02257428 + 0x76);
     *(int *)(out + 0x88) = 6;

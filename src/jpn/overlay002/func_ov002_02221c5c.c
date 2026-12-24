@@ -11,8 +11,8 @@ struct Arg {
 };
 
 extern char data_ov002_022ce1a8[];
-extern int func_ov002_021b3dec(int a, int b, int c);
-extern void func_ov002_021e267c(int a, int b, int c, int d);
+extern int Ov002_SlotHasEffect(int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int a, int b, int c, int d);
 extern int func_ov002_02211208(struct Arg *a, int b);
 
 int func_ov002_02221c5c(struct Arg *a, int b) {
@@ -28,10 +28,10 @@ int func_ov002_02221c5c(struct Arg *a, int b) {
         return 0;
     }
     if (*(int *)(data_ov002_022ce1a8 + 0x5a8) == 0x80) {
-        if (func_ov002_021b3dec(side, 0xb, 0x14c4) != 0) {
+        if (Ov002_SlotHasEffect(side, 0xb, 0x14c4) != 0) {
             return 0;
         }
-        func_ov002_021e267c(a->side, 0x14c4, 1, 0);
+        Ov002_AddPlayerEffect(a->side, 0x14c4, 1, 0);
     }
     return func_ov002_02211208(a, b);
 }

@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef struct { u32 rows[8]; } Tile;
 extern u16 data_020b458c[];
-extern struct { u32 unused, color1, color2, unused2; int mode; } data_02102b9c;
+extern struct { u32 unused, color1, color2, unused2; int mode; } gTextSettings;
 
 static inline u32 readWord(u32 src) {
     u32 shift = (src & 3) * 8;
@@ -24,8 +24,8 @@ void func_02002fdc(u32 src, int x, int y, int height, int stride, Tile *dst, int
     u32 color;
     int shift;
     int i;
-    if (data_02102b9c.mode != 0) color = data_02102b9c.color1;
-    else color = data_02102b9c.color2;
+    if (gTextSettings.mode != 0) color = gTextSettings.color1;
+    else color = gTextSettings.color2;
     shift = (x & 7) * 4;
     if (height + (x & 7) >= 16) {
         for (i = 0; i < height; i++) {

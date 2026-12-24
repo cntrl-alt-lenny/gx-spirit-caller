@@ -5,25 +5,24 @@ struct Phase { u32 phase:8; u32 count:8; u32 rest:16; };
 extern struct Phase data_ov002_022cd318;
 
 extern int data_ov002_022cd744[];
-extern char *func_0202b7ec(int idx);
-extern char *func_0202b830(int idx);
-extern unsigned int func_0202b878(int id);
-extern unsigned int func_0202b890(int id);
+extern char *Card_GetTypeName(int idx);
+extern char *Card_GetAttributeName(int idx);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetAttribute(int id);
 extern void func_ov002_021ae400(int a,int b);
-extern void func_ov002_021af9d0(int player,int phase,int card,int arg);
+extern void Ov002_OpenCardList(int player,int phase,int card,int arg);
 extern u32 *func_ov002_021b004c(int id);
-extern int func_ov002_021b3ecc(int arg0,int arg1,int arg2);
-extern void func_ov002_021d8128(int arg0,void *arg1,int arg2);
+extern int Ov002_SlotHasEffect(int arg0,int arg1,int arg2);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0,void *arg1,int arg2);
 extern int func_ov002_021de5d4(int a,int b,int c);
-/* The original leaves the unused parameter unspecified. */
-extern void func_ov002_021e2b3c();
-extern void func_ov002_021e2c5c();
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 extern void func_ov002_02259324(int arg0);
-extern int func_ov002_022593f4(void);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_0226e46c(int value);
 extern int func_ov002_02271278(int player,int a,int b);
-extern void func_ov002_02290500(int player,int card,int (*cb)(int,int,int));
-extern void func_ov002_0229ce5c(char *dst,int fmt,const char *str);
+extern void Ov002_AiPickTarget(int player,int card,int (*cb)(int,int,int));
+extern void Ov002_FormatText(char *dst,int fmt,const char *str);
 extern void func_ov002_0229cf10(char *dst,const char *fmt,int val);
 int func_ov002_02273d74(void) {
  char out[256];
@@ -37,24 +36,24 @@ int func_ov002_02273d74(void) {
   amount=func_ov002_0226e46c(data_ov002_022cd300.card);
   switch(data_ov002_022cd300.card) {
   case 0x1466: case 0x18b4: case 0x19ca:
-   text=func_0202b7ec(func_0202b878(data_ov002_022cd300.card)); break;
+   text=Card_GetTypeName(Card_GetType(data_ov002_022cd300.card)); break;
   case 0x16c9: case 0x16cb: case 0x16e4:
-   text=func_0202b830(data_ov002_022cd300.part2 ? 2:1); break;
+   text=Card_GetAttributeName(data_ov002_022cd300.part2 ? 2:1); break;
   default:
-   text=func_0202b830(func_0202b890(data_ov002_022cd300.card)); break;
+   text=Card_GetAttributeName(Card_GetAttribute(data_ov002_022cd300.card)); break;
   }
   data_ov002_022cd300.part1=amount;
-  if(func_ov002_021b3ecc(data_ov002_022cd300.player,11,0x14a0)) {
+  if(Ov002_SlotHasEffect(data_ov002_022cd300.player,11,0x14a0)) {
    if(amount>=2) {
-    func_ov002_0229ce5c(tmp,0xd6,text);
+    Ov002_FormatText(tmp,0xd6,text);
     func_ov002_0229cf10(out,tmp,amount);
-   } else func_ov002_0229ce5c(out,0xd8,text);
+   } else Ov002_FormatText(out,0xd8,text);
    data_ov002_022cd300.phase=5;
   } else {
    if(amount>=2) {
-    func_ov002_0229ce5c(tmp,0xd7,text);
+    Ov002_FormatText(tmp,0xd7,text);
     func_ov002_0229cf10(out,tmp,amount);
-   } else func_ov002_0229ce5c(out,0xd9,text);
+   } else Ov002_FormatText(out,0xd9,text);
    data_ov002_022cd300.phase=1;
   }
   if(data_ov002_022cd744[data_ov002_022cd300.player]==0)
@@ -63,10 +62,10 @@ int func_ov002_02273d74(void) {
  case 1:
   switch(data_ov002_022cd300.card) {
   case 0x18b4:
-   func_ov002_021af9d0(data_ov002_022cd300.player,0x47,data_ov002_022cd300.card,data_ov002_022cd300.part2);
+   Ov002_OpenCardList(data_ov002_022cd300.player,0x47,data_ov002_022cd300.card,data_ov002_022cd300.part2);
    break;
   default:
-   func_ov002_021af9d0(data_ov002_022cd300.player,(data_ov002_022cd300.part1<0x20 ? data_ov002_022cd300.part1:0x20)+6,data_ov002_022cd300.card,data_ov002_022cd300.part2);
+   Ov002_OpenCardList(data_ov002_022cd300.player,(data_ov002_022cd300.part1<0x20 ? data_ov002_022cd300.part1:0x20)+6,data_ov002_022cd300.card,data_ov002_022cd300.part2);
   }
   data_ov002_022cd318.phase++;
   data_ov002_022cd300.part1=0;
@@ -74,7 +73,7 @@ int func_ov002_02273d74(void) {
  case 2:
   data_ov002_022cd318.count++;
   if(data_ov002_022cf16c.dialogResult>=data_ov002_022cd300.part1) {
-   func_ov002_021d8128(data_ov002_022cd300.player,func_ov002_021b004c(data_ov002_022cd300.part1),0);
+   Ov002_QueueRemoveFromPlayByGraveCopy(data_ov002_022cd300.player,func_ov002_021b004c(data_ov002_022cd300.part1),0);
    return 0;
   }
   else data_ov002_022cd318.phase++;
@@ -93,12 +92,12 @@ int func_ov002_02273d74(void) {
   return 1;
  case 5:
   if(data_ov002_022cd744[data_ov002_022cd300.player]==1)
-   func_ov002_02290500(data_ov002_022cd300.player,data_ov002_022cd300.card,func_ov002_02271278);
+   Ov002_AiPickTarget(data_ov002_022cd300.player,data_ov002_022cd300.card,func_ov002_02271278);
   else func_ov002_02259324((int)func_ov002_02271278);
   data_ov002_022cd318.phase++;
   return 0;
  case 6:
-  if(func_ov002_022593f4()) {
+  if(Ov002_IsTargetPicked()) {
    func_ov002_021de5d4(data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex,0);
    data_ov002_022cd318.count--;
    if(data_ov002_022cd300.part1==0) {

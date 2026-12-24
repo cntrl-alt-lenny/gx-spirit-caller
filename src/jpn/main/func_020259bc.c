@@ -12,7 +12,7 @@ typedef struct {
     Slot s[7];
 } Obj;
 
-extern void func_0202252c(int idx);
+extern int func_0202252c(int idx);
 
 int func_020259bc(Obj *o) {
     int i;

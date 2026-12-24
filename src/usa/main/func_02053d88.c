@@ -4,7 +4,7 @@
 
 extern char data_020ffa24;
 extern char data_020ffa30;
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern void func_020542a0(void *self, int idx);
 extern void func_02054218(void *self, int arg1, int idx);
 
@@ -12,7 +12,7 @@ struct Self { int count; };
 
 void func_02053d88(struct Self *self, int arg1, int idx) {
     if (idx < 0 || idx >= self->count)
-        func_020a6c60(&data_020ffa30, &data_020ffa24, 0, 0xd3);
+        Assert_Fail(&data_020ffa30, &data_020ffa24, 0, 0xd3);
 
     func_020542a0(self, idx);
     func_02054218(self, arg1, idx);

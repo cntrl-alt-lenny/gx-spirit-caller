@@ -11,8 +11,8 @@ struct S02053eb4 {
     int elemSize;  /* 0x8 */
 };
 
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
-extern void *func_020540d0(struct S02053eb4 *s, int index);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+extern void *DArray_GetItem(struct S02053eb4 *s, int index);
 extern char data_020ffb04[];
 extern char data_020ffb10[];
 
@@ -22,13 +22,13 @@ void func_02053eb4(struct S02053eb4 *a, int b) {
     void *p2;
 
     if (b < 0 || b >= a->count) {
-        func_020a6d54(data_020ffb10, data_020ffb04, 0, 0xc0);
+        Assert_Fail(data_020ffb10, data_020ffb04, 0, 0xc0);
     }
 
     countMinus1 = a->count - 1;
     if (b < countMinus1) {
-        p1 = func_020540d0(a, b);
-        p2 = func_020540d0(a, b + 1);
+        p1 = DArray_GetItem(a, b);
+        p2 = DArray_GetItem(a, b + 1);
         memmove(p1, p2, a->elemSize * (countMinus1 - b));
     }
 

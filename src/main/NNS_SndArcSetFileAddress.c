@@ -16,9 +16,9 @@ typedef struct {
     char *arr_84;
 } state_021a5800_inner_t;
 
-extern state_021a5800_inner_t *data_021a5800;
+extern state_021a5800_inner_t *gSndArcCurrent;
 
 void NNS_SndArcSetFileAddress(int idx, int arg) {
-    char *arr = data_021a5800->arr_84;
+    char *arr = gSndArcCurrent->arr_84;
     *(int *)(arr + idx * 16 + 0x14) = arg;
 }

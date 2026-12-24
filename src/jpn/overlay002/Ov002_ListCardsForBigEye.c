@@ -1,0 +1,11 @@
+extern char data_ov002_022cf08c[];
+extern void Ov002_AddToCardList(int a, int b, int c);
+
+void Ov002_ListCardsForBigEye(int player, int unused1, int unused2)
+{
+    int i = 0;
+    char *row = data_ov002_022cf08c + (player & 1) * 0x868;
+
+    for (; i < *(unsigned int *)(row + 0x10) && i < 5; i++)
+        Ov002_AddToCardList(player, 13, i);
+}

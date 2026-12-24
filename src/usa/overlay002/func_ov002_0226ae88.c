@@ -2,7 +2,7 @@
  *   mov r1,r1,lsl#16 ; mov r3,r1,lsr#16 ; mov r1,#5 ; mov r2,#0 ; bx ip
  * Only one value arg; it lands in callee arg d (r3), with arg c (r2)=0:
  *   func_ov002_0226ac08(arg0, 5, 0, (u16)arg1).
- * Zero-arg emitted last (after the selector), matching shipped b204.c. */
+ * Zero-arg emitted last (after the selector), as in func_ov002_0226b114. */
 
 typedef unsigned short u16;
 

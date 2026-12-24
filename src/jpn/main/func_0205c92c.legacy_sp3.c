@@ -15,12 +15,12 @@ typedef struct { State *state; } Context;
 typedef struct { int base; int pad[3]; int kind; int offset; } Item;
 struct Self02053e58;
 extern void func_02053de4(struct Self02053e58 *self, int idx);
-extern void *func_0205405c(char *s, int index);
-extern int func_020540cc(void *p);
+extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *p);
 extern int func_02056bc0(void *p, int a, int b, int c);
 extern void func_0205ca40(void *unused, Teardown *p);
 extern void func_02060430(int a, ...);
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02100a74[], data_02100a84[], data_02100b88[], data_02100b8c[];
 void func_0205c92c(Context *ctx, Teardown *node) {
     State *state = ctx->state;
@@ -28,7 +28,7 @@ void func_0205c92c(Context *ctx, Teardown *node) {
     Teardown *cur;
     Item *item;
     if (node == 0)
-        func_020a6c60(data_02100a74, data_02100a84, 0, 0x213);
+        Assert_Fail(data_02100a74, data_02100a84, 0, 0x213);
     prev = state->head;
     if (prev == node) {
         state->head = node->next;
@@ -36,7 +36,7 @@ void func_0205c92c(Context *ctx, Teardown *node) {
         cur = prev->next;
         while (cur != node) {
             if (cur == 0) {
-                func_020a6c60(data_02100b88, data_02100a84, 0, 0x225);
+                Assert_Fail(data_02100b88, data_02100a84, 0, 0x225);
                 func_02060430((int)ctx, data_02100b8c);
                 return;
             }
@@ -45,8 +45,8 @@ void func_0205c92c(Context *ctx, Teardown *node) {
         }
         prev->next = node->next;
     }
-    while (func_020540cc(node->f38) != 0) {
-        item = func_0205405c(node->f38, 0);
+    while (DArray_GetCount(node->f38) != 0) {
+        item = DArray_GetItem(node->f38, 0);
         if (item->kind < 100)
             func_02056bc0(ctx, node->fC, item->kind, item->base + item->offset);
         func_02053de4((struct Self02053e58 *)node->f38, 0);

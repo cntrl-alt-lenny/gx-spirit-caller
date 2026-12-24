@@ -1,12 +1,12 @@
 /* G3X_InitTable: zero 2 hardware register ranges (0x04000330 len 0x10,
  * 0x04000360 len 0x60) via the subsystem-aware MI_DmaFill32Async/
- * MI_DmaFill32 helpers when data_0210249c is initialized (!=-1), or
+ * MI_DmaFill32 helpers when gGxDmaChannel is initialized (!=-1), or
  * via plain Fill32 otherwise. Then pulses 0x040004d0 with 32 zero
  * writes (volatile: the target keeps all 32, not just the last). */
 
 #include <nitro/mi.h>
 
-extern int data_0210249c;
+extern int gGxDmaChannel;
 
 extern void MI_DmaFill32Async(int a, void *dest, unsigned int val, unsigned int count,
                            unsigned int extra1, unsigned int extra2);
@@ -16,9 +16,9 @@ void G3X_InitTable(void)
 {
     int i;
 
-    if (data_0210249c != -1) {
-        MI_DmaFill32Async(data_0210249c, (void *)0x04000330, 0, 0x10, 0, 0);
-        MI_DmaFill32(data_0210249c, (void *)0x04000360, 0, 0x60);
+    if (gGxDmaChannel != -1) {
+        MI_DmaFill32Async(gGxDmaChannel, (void *)0x04000330, 0, 0x10, 0, 0);
+        MI_DmaFill32(gGxDmaChannel, (void *)0x04000360, 0, 0x60);
     } else {
         Fill32(0, (void *)0x04000330, 0x10);
         Fill32(0, (void *)0x04000360, 0x60);

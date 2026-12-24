@@ -13,13 +13,13 @@ typedef struct { char pad[0x1dc]; int position,x,unused,y; } State;
 typedef struct { char pad[0xd8]; unsigned short active; } StateC;
 extern char gOv016_Roster[];
 extern char gOv016_SceneState[];
-extern state_t data_02102bb0;
+extern state_t gTextState;
 extern State gOv016_FriendInfo;
 extern StateC data_ov016_021bb264;
-extern void func_02001cec(state_t *p, int a, int b);
-extern char *func_0202c06c(int id);
-extern int func_02005488(char *text, int font);
-extern void func_0200506c(int a0,char *a1,int a2,int a3,int a4,int a5);
+extern void Text_InitArea(state_t *p, int a, int b);
+extern char *GameText_Get(int id);
+extern int Text_GetWidth(char *text, int font);
+extern void Text_DrawWithOutline(int a0,char *a1,int a2,int a3,int a4,int a5);
 extern int Ov016_SetScrollBar(Input *arg);
 extern void Ov016_InitFriendInfo(State *s);
 int Ov016_OpenRoster(Input *p) {
@@ -30,10 +30,10 @@ int Ov016_OpenRoster(Input *p) {
  p->field10=0;
  p->field24=0;
  MIi_CpuClearFast(0,G2_GetBG0CharPtr()+0x40,0x580);
- func_02001cec(&data_02102bb0,0x16,2);
- text=func_0202c06c(0x6b9);
+ Text_InitArea(&gTextState,0x16,2);
+ text=GameText_Get(0x6b9);
  bg=G2_GetBG0CharPtr();
- func_0200506c((int)&data_02102bb0,text,(int)(bg+0x40),(0xb0-func_02005488(func_0202c06c(0x6b9),0xc))/2+1,2,0xc);
+ Text_DrawWithOutline((int)&gTextState,text,(int)(bg+0x40),(0xb0-Text_GetWidth(GameText_Get(0x6b9),0xc))/2+1,2,0xc);
  for(p->count=0;p->count<0x3c;p->count++) {
   if (*(int *)(table+p->count*0x54+0x8c)==0) break;
  }

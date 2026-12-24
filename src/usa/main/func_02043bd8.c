@@ -9,9 +9,9 @@
 extern void PXI_SetFifoRecvCallback(int a0, void *a1);
 extern int func_02043cec(int a0, int a1, int a2, int a3);
 extern void WaitByLoop(int a0);
-extern void Callback_NVRAM(void);
+extern unsigned short Callback_NVRAM(int a0, int a1, int a2);
 
-int func_02043bd8(int a0, int a1, int a2) {
+void func_02043bd8(int a0, int a1, int a2) {
     while (PXI_IsCallbackReady(4, 1) == 0) {
     }
 
@@ -19,9 +19,8 @@ int func_02043bd8(int a0, int a1, int a2) {
     DC_StoreRange(a2, a1);
 
     for (;;) {
-        int result = func_02043cec(2, a0, a1, a2);
-        if (result == 1) {
-            return result;
+        if (func_02043cec(2, a0, a1, a2) == 1) {
+            return;
         }
         WaitByLoop(0x40000);
     }

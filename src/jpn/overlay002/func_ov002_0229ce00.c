@@ -1,4 +1,4 @@
-extern char *func_0202b778(int id);
+extern char *DialogText_Get(int id);
 extern void func_ov002_0229ccd8(char *dst, int val);
 extern void func_ov002_0229cca8(char *dst, const char *src);
 
@@ -6,7 +6,7 @@ void func_ov002_0229ce00(char *dst, const char *fmt, int val)
 {
     *dst = 0;
     if (((unsigned int)fmt & 0xFFFE0000) == 0) {
-        fmt = func_0202b778((int)fmt);
+        fmt = DialogText_Get((int)fmt);
     }
     while (*fmt != 0) {
         if (*fmt == '%' && fmt[1] == 'd') {

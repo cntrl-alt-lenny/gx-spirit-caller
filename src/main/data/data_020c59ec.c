@@ -1,8 +1,8 @@
 /* data_020c59ec (68 bytes, 4-aligned): packed key word + 16-pointer table.
- * Consumer: src/main/func_0201af80.s (permanently .s, permuter-class) loads
+ * Consumer: src/main/DuelistSpot_Find.s (permanently .s, permuter-class) loads
  * only word 0 and extracts three packed
  * bitfields: b=bits[7:0], c=bits[15:12], a=bits[19:12] (low nibble
- * overlaps c), compared against func_02018f80()/func_02018f90()/caller
+ * overlaps c), compared against Story_GetChapter()/Story_GetPart()/caller
  * arg. relocs.txt: word0 (offset+0x00) has no reloc (plain packed value);
  * offsets +0x04..+0x40 (16 consecutive words) are all relocations to
  * data_020c5a30.._020c5b78 (already-named placeholders clustered

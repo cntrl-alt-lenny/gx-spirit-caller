@@ -16,10 +16,10 @@ typedef struct {
     Q q;
 } Obj;
 
-extern int func_0201e7e4(void *v);
-extern void func_0201e800(void *v, int x);
-extern void func_0201e7ec(void *v, int x);
-extern int func_0201e80c(void *v);
+extern int CellAnimation_IsPlaying(void *v);
+extern void CellAnimation_SetFrame(void *v, int x);
+extern void CellAnimation_SetActive(void *v, int x);
+extern int CellAnimation_GetFrameCount(void *v);
 
 int func_020299c4(Obj *o) {
     void *v;
@@ -45,14 +45,14 @@ int func_020299c4(Obj *o) {
             continue;
         }
         NNS_G2dTickCellAnimation(v, 0x1000);
-        if (func_0201e7e4(v) != 0) {
+        if (CellAnimation_IsPlaying(v) != 0) {
             continue;
         }
         if (b & 1) {
-            func_0201e800(v, 0);
-            func_0201e7ec(v, 1);
+            CellAnimation_SetFrame(v, 0);
+            CellAnimation_SetActive(v, 1);
         } else {
-            func_0201e800(v, (unsigned short)(func_0201e80c(v) - 1));
+            CellAnimation_SetFrame(v, (unsigned short)(CellAnimation_GetFrameCount(v) - 1));
         }
     }
     return 1;

@@ -70,8 +70,8 @@ enum { CLOTHES_DUEL_COAT = 6, CLOTHES_TITAN_COAT = 11 };
 
 /* The player has a spirit, or could choose one. */
 #define HAS_SPIRITS() \
-    (((data_02104f4c.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) != 0 \
-        || data_02104f4c.anySpirit != 0)
+    (((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) != 0 \
+        || gSave.anySpirit != 0)
 
 #define CARD_WHITE_MAGICIAN_PIKERU 0x1757
 #define CARD_JERRY_BEANS_MAN 0x190d
@@ -283,12 +283,12 @@ extern u32 Player_GetNextLevelExp(int level);   /* the experience for the level 
 #define HIGHEST_LEVEL 99
 
 /* Cards. */
-extern int data_020b4768;                       /* how many there are, and one more */
-extern u32 func_0202b0e0(int index);            /* the number of a card */
-extern char *func_0202b100(int card);           /* its name */
-extern int func_0202de9c(int card);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */
-extern int func_0202e2f8(int card);             /* it is a token */
-extern int func_0202bb20(int card);             /* the player has it */
+extern int gCardTableLength;                       /* how many there are, and one more */
+extern u32 Card_GetId(int index);            /* the number of a card */
+extern char *Card_GetName(int card);           /* its name */
+extern int Card_GetFrame(int card);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */
+extern int Card_IsToken(int card);             /* it is a token */
+extern int Card_WasObtained(int card);             /* the player has it */
 extern int func_0202bb54(int card);             /* the player has used it; not certain */
 
 extern void func_020a9950(u32 seed);            /* starts the random numbers */

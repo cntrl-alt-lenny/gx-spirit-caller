@@ -18,7 +18,7 @@ typedef struct Obj02037d28 {
 extern int  func_02037c50(void *obj);
 extern int  func_020386a4(void *obj, int target, int frames);
 extern void NNS_SndWaveOutSetVolume(void *self, int arg);
-extern int  func_0203c5d0(void *a, int b, int c);
+extern void func_0203c5d0(void *a, int b, int c);
 extern void NNS_SndPlayerMoveVolume(void *p, int arg1, int arg2);
 
 void func_02037cd8(Obj02037d28 *obj, int a1, int a2) {

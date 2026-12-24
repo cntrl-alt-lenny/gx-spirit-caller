@@ -16,9 +16,9 @@ struct F021f97e8_Self {
     struct F021f97e8_F2 f2;
 };
 
-extern int func_ov002_021debec(struct F021f97e8_Self *self, unsigned int bit, unsigned int fld);
+extern int Ov002_SendSlotWithoutSourceId(struct F021f97e8_Self *self, unsigned int bit, unsigned int fld);
 
 int func_ov002_021f96f8(struct F021f97e8_Self *self) {
-    func_ov002_021debec(self, self->f2.bit0, self->f2.fld5);
+    Ov002_SendSlotWithoutSourceId(self, self->f2.bit0, self->f2.fld5);
     return 1;
 }

@@ -27,10 +27,10 @@ extern char data_ov002_022cf0c4[];
 
 /* Like func_ov002_02237c48, this caller forwards r1. The callee ignores it. */
 extern int func_ov002_02237c70(struct Self *self, int arg);
-extern int func_ov002_0225761c(void *self);
-extern int func_ov002_021de80c(int a, int b, int c);
+extern int Ov002_GetFittingSlots(void *self);
+extern int Ov002_RemoveSlotsFromPlay(int a, int b, int c);
 extern unsigned int func_ov002_021b4538(unsigned int x);
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_0222e4f4(struct Self *self, int arg) {
     if (self->mode == 1)
@@ -39,7 +39,7 @@ int func_ov002_0222e4f4(struct Self *self, int arg) {
     switch (data_ov002_022ce1a8.state) {
     case 0x80:
         data_ov002_022ce1a8.count = func_ov002_021b4538(
-            func_ov002_021de80c((int)self, func_ov002_0225761c(self), 2));
+            Ov002_RemoveSlotsFromPlay((int)self, Ov002_GetFittingSlots(self), 2));
         return 0x7f;
     case 0x7f: {
         char *base = data_ov002_022cf08c + (self->side & 1) * 0x868 + 0x30;
@@ -49,7 +49,7 @@ int func_ov002_0222e4f4(struct Self *self, int arg) {
             return 0;
         if (*(u16 *)(data_ov002_022cf0c4 + (self->side & 1) * 0x868 + self->slot * 20) == 0)
             return 0;
-        func_ov002_021d58dc(self->side, self->slot, self->f0, 3,
+        Ov002_QueueAddSlotEffect(self->side, self->slot, self->f0, 3,
                             (u16)(data_ov002_022ce1a8.count * 300));
         return 0;
     }

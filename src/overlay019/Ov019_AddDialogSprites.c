@@ -15,17 +15,17 @@ int Ov019_AddDialogSprites(Dialog *dialog) {
         if (dialog->buttons == DIALOG_OK) {
             buttonY = button + 5;
             touched = 0;
-            func_02006110(&x, &y);
+            Touch_GetPoint(&x, &y);
             if (IS_ON_OK(x, y, buttonY)) {
                 touched = 1;
             }
             tile = 0x338;
-            if (func_020061ac() != 0 && touched != 0) {
+            if (Touch_IsHeldRaw() != 0 && touched != 0) {
                 tile = 0x340;
             }
             sprite.attr01 = ATTR01_64X32 | ATTR01_X(97) | ATTR01_Y(button - 2);
             sprite.attr2 = tile | ATTR2_PRIORITY(1) | ATTR2_PALETTE(1);
-            MIi_CpuCopy16(&sprite, func_02005dac(ENGINE_SUB, 0), SPRITE_SIZE);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
         }
     }
     return 1;

@@ -1,7 +1,7 @@
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022d016c[];
-extern int func_ov002_021b9ecc(int, int);
-extern void func_ov002_021d90c0(int, int, int);
+extern int Ov002_GetSlotCardId(int, int);
+extern void Ov002_QueueSetSlotCounter(int, int, int);
 extern int func_ov002_021e30b4(int, int, int);
 typedef struct { unsigned int id:13; unsigned int bit:1; unsigned int pad:8; unsigned int index:8; unsigned int rest:2; } Card;
 int func_ov002_02256cf0(void)
@@ -10,7 +10,7 @@ int func_ov002_02256cf0(void)
     char *q;
     unsigned int flags;
     for (p = 0; p < 2; p++) {
-        if (func_ov002_021b9ecc(p, 10) == 0x183f) {
+        if (Ov002_GetSlotCardId(p, 10) == 0x183f) {
             q = data_ov002_022cf16c + (p & 1) * 0x868;
             if (*(unsigned short *)(q + 0x100) != 0) {
                 flags = *(unsigned int *)(q + 0x108);
@@ -24,7 +24,7 @@ int func_ov002_02256cf0(void)
                             func_ov002_021e30b4(((p << 31) & 0x80000000) | (((p != other) << 24) & 0x1000000) | 0x2a183f, (unsigned short)(card->index * 2 + card->bit), 0);
                         }
                     }
-                    func_ov002_021d90c0(p, 10, 0);
+                    Ov002_QueueSetSlotCounter(p, 10, 0);
                     return 1;
                 }
             }

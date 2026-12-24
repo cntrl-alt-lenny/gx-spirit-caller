@@ -3,39 +3,39 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 struct Timer { u8 state; u8 delay; u8 pad2[0x12]; u32 start; u8 pad18; u8 flag; u8 pad1a[2]; };
 struct Save { char pad0[0x156c]; struct Timer timers[26]; };
-extern struct Save data_02104e6c;
-extern u32 func_02019000(void);
-extern void func_020190f0(void);
-extern u32 func_020097d4(void);
-extern void func_02009a94(int n);
+extern struct Save gSave;
+extern u32 SysWork_GetDay(void);
+extern void SysWork_GetTime(void);
+extern u32 PackShop_GetPacksOnSale(void);
+extern void Pack_DrawRarities(int n);
 
-void func_0200994c(int player)
+void Pack_UpdateState(int player)
 {
     int i;
     u32 mask;
-    u32 now = func_02019000();
-    func_020190f0();
-    mask = func_020097d4();
+    u32 now = SysWork_GetDay();
+    SysWork_GetTime();
+    mask = PackShop_GetPacksOnSale();
     if (player <= 0) return;
     i = player - 1;
     if (!(mask & (1 << i))) return;
-    switch (data_02104e6c.timers[i].state) {
+    switch (gSave.timers[i].state) {
     case 0:
-        data_02104e6c.timers[i].state = 4;
-        data_02104e6c.timers[i].delay = 0x32;
-        data_02104e6c.timers[i].start = now;
-        func_02009a94(i + 1);
-        if (i >= 4) data_02104e6c.timers[i].flag = 1;
+        gSave.timers[i].state = 4;
+        gSave.timers[i].delay = 0x32;
+        gSave.timers[i].start = now;
+        Pack_DrawRarities(i + 1);
+        if (i >= 4) gSave.timers[i].flag = 1;
         break;
     case 4:
-        data_02104e6c.timers[i].state = 3;
+        gSave.timers[i].state = 3;
         break;
     case 3:
-        if (now - data_02104e6c.timers[i].start >= 0xe) data_02104e6c.timers[i].state = 2;
-        if (now - data_02104e6c.timers[i].start >= 0x1c) data_02104e6c.timers[i].state = 1;
+        if (now - gSave.timers[i].start >= 0xe) gSave.timers[i].state = 2;
+        if (now - gSave.timers[i].start >= 0x1c) gSave.timers[i].state = 1;
         break;
     case 2:
-        if (now - data_02104e6c.timers[i].start >= 0x1c) data_02104e6c.timers[i].state = 1;
+        if (now - gSave.timers[i].start >= 0x1c) gSave.timers[i].state = 1;
         break;
     }
 }

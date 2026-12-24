@@ -10,9 +10,9 @@ extern int func_ov002_0226c1c8(int a, int b, int c);
 extern int func_ov002_021b1120(int (*fn)(int,int,int));
 extern void func_ov002_021ae320(int a,int b);
 extern void func_ov002_02259204(int arg0);
-extern int func_ov002_0225930c(void);
-extern int func_ov002_021dea94(int arg0,int arg1);
-extern void func_ov002_022903f0(int a,int b,int (*fn)(int,int,int));
+extern int Ov002_IsTargetPicked(void);
+extern int Ov002_TributeOwnSlots(int arg0,int arg1);
+extern void Ov002_AiPickTarget(int a,int b,int (*fn)(int,int,int));
 extern int func_ov002_0229acd0(int a,int b,int c,int d);
 struct Slot { u32 id:13; u32 flag:1; u32 pad:8; u32 value:8; u32 rest:2; u32 extra[4]; };
 #define STATE (data_ov002_022d008c.state)
@@ -32,12 +32,12 @@ int func_ov002_0226c278(int a,int b,int c) {
         STATE++;
         return 0;
     case 1:
-        if(data_ov002_022cd664[a]==1) func_ov002_022903f0(a,1,func_ov002_0226c1c8);
+        if(data_ov002_022cd664[a]==1) Ov002_AiPickTarget(a,1,func_ov002_0226c1c8);
         else func_ov002_02259204((int)func_ov002_0226c1c8);
         STATE++;
         return 0;
     case 2:
-        if(func_ov002_0225930c()!=0) {
+        if(Ov002_IsTargetPicked()!=0) {
             int x=A;
             int y=B+C;
             data_ov002_022d0e3c[x+1] |= 1<<y;
@@ -60,7 +60,7 @@ int func_ov002_0226c278(int a,int b,int c) {
             STATE=1;
             return 0;
         }
-        func_ov002_021dea94(a,H(b2)|(H(b4)<<16));
+        Ov002_TributeOwnSlots(a,H(b2)|(H(b4)<<16));
         STATE++;
         return 0;
     }

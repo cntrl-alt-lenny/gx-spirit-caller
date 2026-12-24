@@ -1,13 +1,13 @@
 extern char *GetSystemWork(void);
-extern void func_02018a38(unsigned int value);
-extern unsigned int func_020195ec(void);
-extern int func_02019664(void);
-extern void func_0201967c(int value);
-extern int func_0201969c(void);
-extern void func_0201abb0(int n);
-extern void func_0201abd4(int n);
-extern void func_0201b708(int arg);
-extern void func_0201b7b4(void);
+extern void SysWork_SetMusic(unsigned int value);
+extern unsigned int SysWork_GetDuelResult(void);
+extern int SysWork_GetPlace(void);
+extern void SysWork_SetDuelist(int value);
+extern int SysWork_GetDuelist(void);
+extern void SysWork_AddMapMark(int n);
+extern void SysWork_RemoveMapMark(int n);
+extern void MapPlace_Open(int arg);
+extern void SysWork_MarkStoryDay(void);
 struct Bit0 { unsigned int b : 1; };
 struct Bits { unsigned int a : 1; unsigned int b : 1; };
 void func_02017018(void *o) {
@@ -15,10 +15,10 @@ void func_02017018(void *o) {
     if (((struct Bit0 *)(w + 0x8d8))->b == 0) return;
     switch (*(int *)(w + 0x920)) {
     case 1:
-        if (func_02019664() != 0x65) return;
-        if (func_0201969c() != 4) return;
-        func_0201abd4(4);
-        func_0201abb0(2);
+        if (SysWork_GetPlace() != 0x65) return;
+        if (SysWork_GetDuelist() != 4) return;
+        SysWork_RemoveMapMark(4);
+        SysWork_AddMapMark(2);
         *(int *)((char *)o + 8) = 0x00200100;
         return;
     case 2:
@@ -26,19 +26,19 @@ void func_02017018(void *o) {
         case 1:
             *(int *)(w + 0x924) = 4;
         case 4:
-            if (func_02019664() != 0x65) return;
-            if (func_0201969c() != 2) return;
+            if (SysWork_GetPlace() != 0x65) return;
+            if (SysWork_GetDuelist() != 2) return;
             *(int *)((char *)o + 8) = 0x00200200;
             *(int *)(w + 0x8e0) = (*(int *)(w + 0x8e0) & ~1) | 1;
             *(int *)(w + 0x900) |= 0x1000000;
             return;
         case 3:
             if (((struct Bit0 *)(w + 0x8e0))->b != 0) return;
-            if (func_020195ec() == 0) {
+            if (SysWork_GetDuelResult() == 0) {
                 *(int *)((char *)o + 8) = 0x00200204;
                 if (((struct Bits *)(w + 0x8e0))->b == 0)
                     --*(int *)(w + 0x924);
-                func_0201b7b4();
+                SysWork_MarkStoryDay();
                 return;
             } else {
                 *(int *)((char *)o + 8) = 0x00200202;
@@ -50,7 +50,7 @@ void func_02017018(void *o) {
                 *(int *)(w + 0x920) = 2;
                 *(int *)(w + 0x924) = 5;
             }
-            func_0201967c(0);
+            SysWork_SetDuelist(0);
             return;
         }
         break;
@@ -59,20 +59,20 @@ void func_02017018(void *o) {
         case 1:
             *(int *)(w + 0x924) = 4;
         case 4:
-            if (func_02019664() != 0x65) return;
-            if (func_0201969c() != 2) return;
+            if (SysWork_GetPlace() != 0x65) return;
+            if (SysWork_GetDuelist() != 2) return;
             *(int *)((char *)o + 8) = 0x00200300;
             *(int *)(w + 0x8e0) = (*(int *)(w + 0x8e0) & ~1) | 1;
             return;
         case 3:
             if (((struct Bit0 *)(w + 0x8e0))->b != 0) return;
-            if (func_020195ec() == 0) {
+            if (SysWork_GetDuelResult() == 0) {
                 *(int *)((char *)o + 8) = 0x00200304;
-                func_0201b708(0xb);
-                func_0201abd4(2);
+                MapPlace_Open(0xb);
+                SysWork_RemoveMapMark(2);
                 if (((struct Bits *)(w + 0x8e0))->b == 0)
                     --*(int *)(w + 0x924);
-                func_02018a38(0x14);
+                SysWork_SetMusic(0x14);
                 return;
             } else {
                 *(int *)((char *)o + 8) = 0x00200302;

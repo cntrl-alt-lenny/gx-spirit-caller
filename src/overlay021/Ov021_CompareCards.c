@@ -11,7 +11,7 @@ int Ov021_CompareCards(PairGame *game) {
     int flags;
 
     if (game->timer == 15) {
-        func_02037208(SOUND_CARD_OPEN, -1, 0, 1);
+        Sound_PlayEffect(SOUND_CARD_OPEN, -1, 0, 1);
     } else if (game->timer == 30) {
         int tile = game->column + game->row * COLUMNS;
 
@@ -19,7 +19,7 @@ int Ov021_CompareCards(PairGame *game) {
         game->chosen[game->chosenCount] = tile;
         game->chosenCount++;
         if (game->chosenCount < 2) {
-            func_020216b0((void *)func_02021660(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+            ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
                 VALUE_ALPHA, 31);
             game->stateDone = 1;
         } else {
@@ -27,36 +27,36 @@ int Ov021_CompareCards(PairGame *game) {
         }
     } else if (game->timer == 45 && game->isPair != 0) {
         for (i = 0; i < 2; i++) {
-            object = (void *)func_02021660(game->script, OBJECT_3D, i + PAIR_OBJECT_MARK);
-            func_020216b0(object, VALUE_X, TILE_X(game->chosen[i] % COLUMNS));
-            func_020216b0(object, VALUE_Y, TILE_Y(game->chosen[i] / COLUMNS));
-            func_020216b0(object, VALUE_Z, 2);
-            func_020216b0(object, VALUE_FLAGS, OBJECT_ON);
+            object = (void *)Script_FindObject(game->script, OBJECT_3D, i + PAIR_OBJECT_MARK);
+            ScriptObject_SetValue(object, VALUE_X, TILE_X(game->chosen[i] % COLUMNS));
+            ScriptObject_SetValue(object, VALUE_Y, TILE_Y(game->chosen[i] / COLUMNS));
+            ScriptObject_SetValue(object, VALUE_Z, 2);
+            ScriptObject_SetValue(object, VALUE_FLAGS, OBJECT_ON);
         }
         game->score++;
         game->pairsFound++;
-        func_02037208(SOUND_SHINE2, -1, 0, 1);
+        Sound_PlayEffect(SOUND_SHINE2, -1, 0, 1);
         Ov021_DrawScore(game);
     } else if (game->timer == 60 && game->isPair == 0) {
         for (i = 0; i < 2; i++) {
-            object = (void *)func_02021660(game->script, OBJECT_3D,
+            object = (void *)Script_FindObject(game->script, OBJECT_3D,
                 game->chosen[i] + PAIR_OBJECT_TILE);
-            func_020216b0(object, VALUE_FLAGS,
+            ScriptObject_SetValue(object, VALUE_FLAGS,
                 (func_020216bc(object, VALUE_FLAGS) & ~OBJECT_FACE_UP) | OBJECT_TURN);
         }
     } else if (game->timer == 90) {
         if (game->pairsFound >= PAIRS) {
             for (i = 0; i < TILES; i++) {
-                object = (void *)func_02021660(game->script, OBJECT_3D, i + PAIR_OBJECT_TILE);
+                object = (void *)Script_FindObject(game->script, OBJECT_3D, i + PAIR_OBJECT_TILE);
                 flags = func_020216bc(object, VALUE_FLAGS) | OBJECT_LEAVE;
-                func_020216b0(object, VALUE_FLAGS, flags);
+                ScriptObject_SetValue(object, VALUE_FLAGS, flags);
             }
         } else {
             if (game->tiles[game->chosen[0]] != game->tiles[game->chosen[1]]) {
                 game->faceUp[game->chosen[0]] = 0;
                 game->faceUp[game->chosen[1]] = 0;
             }
-            func_020216b0((void *)func_02021660(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+            ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
                 VALUE_ALPHA, 31);
             game->chosenCount = 0;
             game->stateDone = 1;

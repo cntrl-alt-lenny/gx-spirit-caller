@@ -1,7 +1,7 @@
 #include "game/ov002_selection.h"
 
 extern char data_ov002_022cf288[];
-extern int func_ov002_021bb068(int a);
+extern int Ov002_CountActiveCards(int a);
 extern int func_ov002_02271608(int a, int b, int c);
 
 int func_ov002_0226e038(int player)
@@ -14,7 +14,7 @@ int func_ov002_0226e038(int player)
     if ((*(unsigned int *)(data_ov002_022cf288 + (player & 1) * 0x868) >> 17) & 1) {
         return 0;
     }
-    if (func_ov002_021bb068(0x13f2) > 0) {
+    if (Ov002_CountActiveCards(0x13f2) > 0) {
         return 0;
     }
     d = &data_ov002_022cd300;

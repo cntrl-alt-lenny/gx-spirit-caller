@@ -32,7 +32,8 @@ typedef struct {
 
 extern int FSi_ReadTable(Req *req, Out *out, int size);
 
-int func_02096f64(Self *self) {
+int func_02096f64(void *file) {
+    Self *self = file;
     Ctx *ctx = self->ctx;
     Rec *src = &self->src;
     Out out;

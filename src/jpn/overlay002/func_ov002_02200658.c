@@ -13,12 +13,12 @@ struct F02200748_Self {
     unsigned short f0;
     struct F02200748_F2 f2;
 };
-extern int func_ov002_021ca5b8(unsigned int bit, unsigned int notbit);
-extern int func_ov002_02253600(unsigned int bit, unsigned int f0, unsigned int z);
+extern int Ov002_CanRemoveFromGrave(unsigned int bit, unsigned int notbit);
+extern int Ov002_CountListableCards(unsigned int bit, unsigned int f0, unsigned int z);
 
 int func_ov002_02200658(struct F02200748_Self *self) {
-    if (func_ov002_021ca5b8(self->f2.bit0, 1 - self->f2.bit0)) {
-        return func_ov002_02253600(self->f2.bit0, self->f0, 0) > 0;
+    if (Ov002_CanRemoveFromGrave(self->f2.bit0, 1 - self->f2.bit0)) {
+        return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) > 0;
     }
     return 0;
 }

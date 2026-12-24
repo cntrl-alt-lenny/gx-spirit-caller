@@ -4,9 +4,9 @@
 
 extern void *Task_PostLocked(int a, int b, int c);
 extern void Task_InvokeLocked(void *p);
-extern void func_02001cec(void *p, int a, int b);
-extern int func_0200506c(void *p, char *g, void *r, int x, int e, int f);
-extern char data_02102bb0[];
+extern void Text_InitArea(void *p, int a, int b);
+extern void Text_DrawWithOutline(void *p, char *g, void *r, int x, int e, int f);
+extern char gTextState[];
 
 int func_ov002_022b1358(char *arg0, char *arg1, int arg2) {
     void *task;
@@ -17,9 +17,9 @@ int func_ov002_022b1358(char *arg0, char *arg1, int arg2) {
     int c2;
 
     task = Task_PostLocked(0x400, 4, 0);
-    func_02001cec(data_02102bb0, 0x10, 2);
+    Text_InitArea(gTextState, 0x10, 2);
     MIi_CpuClearFast(0, task, 0x400);
-    func_0200506c(data_02102bb0, arg0, task, 1, 2, arg2);
+    Text_DrawWithOutline(gTextState, arg0, task, 1, 2, arg2);
     DC_FlushRange(task, 0x400);
 
     c1 = 0x80;
@@ -35,5 +35,5 @@ int func_ov002_022b1358(char *arg0, char *arg1, int arg2) {
     }
 
     Task_InvokeLocked(task);
-    return *(int *)(data_02102bb0 + 8);
+    return *(int *)(gTextState + 8);
 }

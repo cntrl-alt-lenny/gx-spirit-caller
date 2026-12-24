@@ -5,7 +5,7 @@
 int Ov017_UpdateDialog(Dialog *dialog) {
     int top = (SCREEN_HEIGHT - dialog->height) / 2 - 8;
     int distance = dialog->height + (SCREEN_HEIGHT - dialog->height) / 2 - 8;
-    u16 keys = data_02104bac.pressed;
+    u16 keys = gKeys.pressed;
     int x, y;
 
     switch (dialog->state) {
@@ -28,13 +28,13 @@ int Ov017_UpdateDialog(Dialog *dialog) {
                 if (dialog->buttons == DIALOG_OK) {
                     int buttonY = dialog->buttonY + top + 5;
 
-                    func_02006148(&x, &y);
+                    Touch_GetReleasePoint(&x, &y);
                     if (IS_ON_OK(x, y, buttonY)) {
                         dialog->touched = 1;
                     } else {
                         dialog->touched = 0;
                     }
-                    if (func_0200617c() && dialog->touched) {
+                    if (Touch_IsReleased() && dialog->touched) {
                         PLAY_SOUND(SOUND_DECIDE);
                         dialog->state = DIALOG_GOING;
                     }

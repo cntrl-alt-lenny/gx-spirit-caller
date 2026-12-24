@@ -13,8 +13,8 @@ int Ov009_InitKeypad(Keypad *keypad) {
     keypad->price = 0;
     keypad->column = 1;
     keypad->row = 0;
-    keypad->script = func_02021174(data_020f8a50);
-    func_02021428(keypad->script);
+    keypad->script = Script_Open(data_020f8a50);
+    Script_Start(keypad->script);
     Ov009_LoadKeypadGraphics(keypad);
     func_ov009_021ab6d4(&gOv009_Display, 0);
     return 1;

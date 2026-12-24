@@ -3,16 +3,16 @@
 extern int data_ov002_022cd744[];
 extern int func_ov002_0226b2b8(int player, int kind, int slot);
 extern int func_ov002_021ae770(int x);
-extern void func_ov002_021d7970(void *arg0, int arg1, int arg2);
-extern void func_ov002_021d79d0(void *arg0, int arg1);
+extern void Ov002_DiscardHandCard(void *arg0, int arg1, int arg2);
+extern void Ov002_DiscardHandCardForHandLimit(void *arg0, int arg1);
 extern void func_ov002_021d7a1c(void *arg0, int arg1);
-extern void func_ov002_021d7c1c(void *a, void *b, void *c);
+extern void Ov002_SendHandCardToGrave(void *a, void *b, void *c);
 extern void func_ov002_021d7c40(void *arg0, int arg1);
-extern void func_ov002_021e2b3c(int unused0);
-extern void func_ov002_021e2c5c(int unused0);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 extern void func_ov002_02259324(int arg0);
-extern int func_ov002_022593f4(void);
-extern void func_ov002_02290500(void *side, int kind, int (*callback)(int,int,int));
+extern int Ov002_IsTargetPicked(void);
+extern void Ov002_AiPickTarget(void *side, int kind, int (*callback)(int,int,int));
 extern int func_ov002_0229ade0(int a, int b, int c, int d);
 int func_ov002_0226b400(void *side, int count, int flags) {
     int f16;
@@ -34,7 +34,7 @@ int func_ov002_0226b400(void *side, int count, int flags) {
     switch (data_ov002_022cf16c.requestState) {
     case 0:
         if (!found) return 1;
-        func_ov002_021e2b3c(data_ov002_022cf16c.requestState);
+        func_ov002_021e2b3c();
         data_ov002_022cf16c.replyValues[1] = count;
         data_ov002_022cf16c.requestState++;
     case 1:
@@ -48,11 +48,11 @@ int func_ov002_0226b400(void *side, int count, int flags) {
         return 0;
     case 2:
         if (!data_ov002_022cf16c.replyValues[1] || !found) {
-            func_ov002_021e2c5c(data_ov002_022cf16c.replyValues[1]);
+            func_ov002_021e2c5c();
             return 1;
         }
         if (data_ov002_022cd744[(int)side] == 1) {
-            func_ov002_02290500(side, (!f16 && !f128) + 2, func_ov002_0226b2b8);
+            Ov002_AiPickTarget(side, (!f16 && !f128) + 2, func_ov002_0226b2b8);
         } else {
             u32 index = data_ov002_022cf16c.players[(u32)side & 1].handCount - 1;
             if (index >= data_ov002_022cf16c.selectedIndex - 1) index = data_ov002_022cf16c.selectedIndex - 1;
@@ -62,7 +62,7 @@ int func_ov002_0226b400(void *side, int count, int flags) {
         data_ov002_022cf16c.requestState++;
         return 0;
     case 3:
-        if (func_ov002_022593f4()) {
+        if (Ov002_IsTargetPicked()) {
             data_ov002_022cf16c.replyValues[2] = data_ov002_022cf16c.selectedIndex;
             data_ov002_022cf16c.requestState++;
             return 0;
@@ -73,12 +73,12 @@ int func_ov002_0226b400(void *side, int count, int flags) {
         if (f32) {
             int selected = data_ov002_022cf16c.replyValues[2];
             if (f16) func_ov002_021d7c40(side, selected);
-            else func_ov002_021d7c1c(side, &data_ov002_022cf16c.players[(u32)side & 1].hand[selected], (void *)(f2 != 0));
+            else Ov002_SendHandCardToGrave(side, &data_ov002_022cf16c.players[(u32)side & 1].hand[selected], (void *)(f2 != 0));
         } else {
             int selected = data_ov002_022cf16c.replyValues[2];
-            if (f128) func_ov002_021d79d0(side, selected);
+            if (f128) Ov002_DiscardHandCardForHandLimit(side, selected);
             else if (f16) func_ov002_021d7a1c(side, selected);
-            else func_ov002_021d7970(side, selected, f2);
+            else Ov002_DiscardHandCard(side, selected, f2);
         }
         data_ov002_022cf16c.replyValues[1]--;
         data_ov002_022cf16c.requestState -= 2;

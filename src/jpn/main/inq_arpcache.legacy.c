@@ -17,7 +17,7 @@ typedef struct {
 extern int is_broadcast(int a);
 extern int is_multicast(unsigned int a);
 
-extern int data_0219ee3c;
+extern int gOwnIpAddress;
 extern char data_0219ee4c;
 extern char data_02101dc4;
 extern Entry0219ef90 data_0219eeb0[8];
@@ -31,7 +31,7 @@ void *inq_arpcache(int arg0) {
     saved = OS_DisableIrq();
     result = 0;
 
-    if (arg0 == 0x7f000001 || arg0 == data_0219ee3c) {
+    if (arg0 == 0x7f000001 || arg0 == gOwnIpAddress) {
         result = &data_0219ee4c;
     } else if (is_broadcast(arg0) != 0 || is_multicast(arg0) != 0) {
         result = &data_02101dc4;

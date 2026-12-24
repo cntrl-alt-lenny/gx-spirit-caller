@@ -9,8 +9,8 @@ struct node {
 };
 struct slot { u16 owner:1; u16 zone:5; u16 rest:10; };
 
-extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
-extern int func_ov002_021bce20(int a);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
+extern int Ov002_CountSpellsAndTraps(int a);
 extern int func_ov002_0225795c(int a);
 int func_ov002_021b58d0(struct node *self) {
  int i;
@@ -95,7 +95,7 @@ int func_ov002_021b58d0(struct node *self) {
  case 0x1adf:
  case 0x1aea:
  case 0x1b4c:
- pair = func_ov002_0223dda4(self, 0);
+ pair = Ov002_GetTargetSlot(self, 0);
  if ((u8)((u16)pair >> 8) >= 5) return 2;
  break;
  case 0xfce:
@@ -139,7 +139,7 @@ int func_ov002_021b58d0(struct node *self) {
  break;
  case 0x1a35:
  for (i = 0; i < self->count; i++) {
- pair = func_ov002_0223dda4(self, i);
+ pair = Ov002_GetTargetSlot(self, i);
  if ((u8)((u16)pair >> 8) >= 5) return 6;
  }
  break;
@@ -160,7 +160,7 @@ int func_ov002_021b58d0(struct node *self) {
  return ((struct slot *)self)[-11].zone >= 5 && ((struct slot *)self)[-11].zone <= 10;
  case 0x1a28:
  if (self->mode != 1) return 0;
- if (func_ov002_021bce20(1 - self->owner)) return 6;
+ if (Ov002_CountSpellsAndTraps(1 - self->owner)) return 6;
  break;
  case 0x1a9f:
  if (self->mode == 1) return 1;

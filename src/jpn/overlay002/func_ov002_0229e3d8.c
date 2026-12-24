@@ -17,31 +17,31 @@ typedef struct {
 
 extern char data_ov002_022cb92c[];
 extern char data_ov002_022cb940[];
-extern void *func_02006bf0(void *entry, int a, int b);
-extern void func_0201d428(void *desc);
-extern void func_0201e564(void *desc);
+extern void *File_Load(void *entry, int a, int b);
+extern int GraphicsLoad_Init(void *desc);
+extern int GraphicsLoad_Run(void *desc);
 extern void Task_Invoke(void *task);
 
 void func_ov002_0229e3d8(void) {
     Desc0229e4e8 d1;
-    void *t1 = func_02006bf0(data_ov002_022cb92c, 4, 0);
-    func_0201d428(&d1);
+    void *t1 = File_Load(data_ov002_022cb92c, 4, 0);
+    GraphicsLoad_Init(&d1);
     int tmp1 = d1.field_0x14;
     d1.field_0x0 = (int)t1;
     d1.field_0x14 = (tmp1 & ~0xf) | 9;
     d1.field_0xc = 0x800;
     d1.field_0x10 = 0x40;
-    func_0201e564(&d1);
+    GraphicsLoad_Run(&d1);
     Task_Invoke(t1);
 
     Desc0229e4e8 d2;
-    void *t2 = func_02006bf0(data_ov002_022cb940, 4, 0);
-    func_0201d428(&d2);
+    void *t2 = File_Load(data_ov002_022cb940, 4, 0);
+    GraphicsLoad_Init(&d2);
     int tmp2 = d2.field_0x14;
     d2.field_0xc = 0x3600;
     d2.field_0x0 = (int)t2;
     d2.field_0x14 = (tmp2 & ~0xf) | 9;
     d2.field_0x10 = 0xa0;
-    func_0201e564(&d2);
+    GraphicsLoad_Run(&d2);
     Task_Invoke(t2);
 }

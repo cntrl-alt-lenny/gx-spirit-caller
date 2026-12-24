@@ -6,8 +6,8 @@ extern struct State data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
 extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_021af8f0(int a, int b, int c, int d);
-extern void func_ov002_021e1b08(int arg0);
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern void Ov002_QueueReorderDeckCardFromList(int arg0);
 int func_ov002_02211734(struct Card *c) {
     int n = 0;
     switch (c->id) {
@@ -23,10 +23,10 @@ int func_ov002_02211734(struct Card *c) {
         return 0x7f;
     case 0x7f:
         if (n >= 0x20) n = 0x20;
-        func_ov002_021af8f0(c->side, n + 6, c->id, 0);
+        Ov002_OpenCardList(c->side, n + 6, c->id, 0);
         return 0x7e;
     case 0x7e:
-        func_ov002_021e1b08(c->side);
+        Ov002_QueueReorderDeckCardFromList(c->side);
         return 0;
     }
     return 0;

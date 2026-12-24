@@ -11,7 +11,7 @@ struct G288 {
 extern struct G288 data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
-extern void func_ov002_021b1490();
+extern void func_ov002_021b1490(int, int, void *, int);
 
 void func_ov002_021e2ae4(void) {
     short s;
@@ -25,6 +25,6 @@ void func_ov002_021e2ae4(void) {
             data_ov002_022ce1a8.f5d0 = data_ov002_022ce1a8.f5d0 + 1;
     } else {
         s = 2;
-        func_ov002_021b1490(10, -1, &s);
+        func_ov002_021b1490(10, -1, &s, 2);
     }
 }

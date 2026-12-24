@@ -1,9 +1,9 @@
 #include "../game/ov002_duel.h"
 
 extern int func_ov002_021ca310(int arg0, int arg1);
-extern void func_ov002_02253370(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
 
-void func_ov002_022498c8(int player, int id)
+void func_ov002_022498c8(int player, int id, int unused2)
 {
     u32 i;
 
@@ -13,7 +13,7 @@ void func_ov002_022498c8(int player, int id)
     if (data_ov002_022cf08c.players[player & 1].deckCount > i) {
         do {
             if (id == data_ov002_022cf08c.players[player & 1].deck[i].id && func_ov002_021ca310(player, id))
-                func_ov002_02253370(player, 13, i);
+                Ov002_AddToCardList(player, 13, i);
             i++;
         } while (i < data_ov002_022cf08c.players[player & 1].deckCount);
     }

@@ -137,6 +137,47 @@ class TestRelocsKept(unittest.TestCase):
         self._except(CALL, new)
         self._check(0)
 
+    def test_an_offset_belongs_to_the_target(self):
+        moved = EITHER.replace(" module:", " add:-0x11 module:")
+        named = "from:0x02000018 kind:load to:0x021b0000 add:-0x11 module:overlay(1)"
+        for new in (moved, named, moved.replace("-0x11", "0x4")):       # an open overlay does not hide it
+            self._write(MAIN, CALL, OPEN, new, CONST)
+            self.assertIn("add:", self._check(1))
+        self._write(MAIN, CALL, OPEN, moved, CONST)
+        self._commit()
+        self._check(0)
+        for new in (EITHER, moved.replace("-0x11", "0x11"), moved.replace("-0x11", "-0x12")):
+            self._write(MAIN, CALL, OPEN, new, CONST)
+            self._check(1)
+        self._write(MAIN, CALL, OPEN, moved.replace("overlays(1,2)", "overlay(1)"), CONST)
+        self.assertIn("NAMED", self._check(0))
+        for bad in ("add:0x0", "add:17", "add:-0x", "add:0x1 add:0x2", "add: 0x1"):
+            self._write(MAIN, CALL, OPEN, moved.replace("add:-0x11", bad), CONST)
+            self._check(2)
+
+    def test_an_exception_with_an_offset_keeps_the_address(self):
+        old = "from:0x02000018 kind:load to:0x021b0000 module:overlay(1)"
+        self._write(MAIN, CALL, OPEN, old, CONST)
+        self._commit()
+        line = "from:0x02000018 kind:load to:0x{} module:overlay(1)"
+        same = line.format("021b0011 add:-0x11")
+        for new, code in ((same, 0), (line.format("021afff0 add:0x10"), 0),
+                          (line.format("021b0011 add:0x11"), 1), (line.format("021b0011 add:-0x12"), 1),
+                          (line.format("021b0000 add:0x4"), 1),
+                          (line.format("021b0011 add:0xffffffef"), 1),          # dsd cannot read it
+                          (line.format("021b0010"), 0)):                        # no offset: as before
+            with self.subTest(new=new):
+                self._write(MAIN, CALL, OPEN, new, CONST)
+                self._except(old, new)
+                out = self._check(code)
+                self.assertEqual("is another address" in out, code == 1)
+        self._write(MAIN, CALL, OPEN, same, CONST)
+        self._commit()                                      # the old line may have an offset, too
+        for new, code in ((line.format("021b0008 add:-0x8"), 0), (line.format("021b0011 add:-0x10"), 1)):
+            self._write(MAIN, CALL, OPEN, new, CONST)
+            self._except(same, new)
+            self._check(code)
+
     def test_an_unknown_form_gives_no_verdict(self):
         for new in (f"// {CALL}", f"{CALL} ", f"{CALL} // x", CALL.replace("0x02000010", "0x0200001A"),
                     f"{CALL}\r", f"{CALL}\f{CONST}", CALL.replace(" to", "  to"), CALL.replace("main", "other"),

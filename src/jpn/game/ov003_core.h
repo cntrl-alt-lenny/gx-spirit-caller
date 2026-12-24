@@ -1,6 +1,6 @@
 /* game/ov003_core.h: overlay 3, a game of rock, paper, scissors ("Janken") before a duel.
  *
- * func_020125e8 in main starts it when it is not decided who begins. The player is on the lower
+ * Duel_RunScene in main starts it when it is not decided who begins. The player is on the lower
  * screen and the opponent on the upper one: name, deck, title or strength, and the figure. Then
  * both choose one of three coins, and the winner says who goes first. In a duel over wireless or
  * Wi-Fi the two consoles send each other their choices, and over Wi-Fi a clock runs.
@@ -14,9 +14,9 @@
 #include <nitro/os_time.h>
 
 /* The sides: the player and the opponent. In the tables of main they have the numbers
- * side ^ data_02103fcc.player, as both consoles must have the same order there. */
+ * side ^ gSharedState.player, as both consoles must have the same order there. */
 enum { SIDE_PLAYER, SIDE_OPPONENT, SIDES };
-#define SIDE_INDEX(side) (data_02103fcc.player ^ (side))
+#define SIDE_INDEX(side) (gSharedState.player ^ (side))
 #define SIDE_ENGINE(side) ((side) != SIDE_PLAYER ? ENGINE_MAIN : ENGINE_SUB)
 extern int data_02104b88[SIDES];            /* the duelist; 0 for a human player */
 extern int data_02104c0c[SIDES];            /* CONTROL_... */
@@ -40,7 +40,7 @@ enum {
 enum { HAND_ROCK, HAND_SCISSORS, HAND_PAPER, HANDS };
 /* JankenData.order, and the rows of the choice. */
 enum { ORDER_FIRST, ORDER_SECOND, ORDERS };
-/* data_02103fcc.firstPlayer before this scene; after it 0 or 1. */
+/* gSharedState.firstPlayer before this scene; after it 0 or 1. */
 enum { FIRST_PLAYER_WINNER = 2, FIRST_PLAYER_PLAYER_SAYS, FIRST_PLAYER_OPPONENT_SAYS };
 
 /* The number of the step, and the variables that follow it. */
@@ -80,7 +80,7 @@ enum {
     STEP_END
 };
 
-/* Sprite sets. Their files are parts of func_0201ef3c. */
+/* Sprite sets. Their files are parts of SpriteSet_Load. */
 typedef struct {
     AnimationBank *animationBank;
     CellBank *cellBank;
@@ -234,24 +234,24 @@ enum { MESSAGE_HAND, MESSAGE_ORDER_CURSOR, MESSAGE_ORDER, MESSAGE_DONE };
 #define MESSAGE_CHANNEL 4
 extern int Ov003_ReceiveMessage(void);              /* 0 when the connection is lost */
 extern int Ov003_SendOrder(Janken *janken, int order, int isFinal);
-extern int func_02034734(void);                     /* LINK_... */
-extern int func_020347c0(void);                     /* the strength of the signal */
-extern int func_02034768(void);                     /* is it still connected? */
-extern int func_020347f4(void);                     /* is this console the first one? */
-extern int func_02034838(int channel, void *message, int size);     /* sends */
-extern int func_0203499c(int channel, void *message);               /* receives */
+extern int Link_GetKind(void);                     /* LINK_... */
+extern int Link_GetSignalStrength(void);                     /* the strength of the signal */
+extern int Link_IsConnected(void);                     /* is it still connected? */
+extern int Link_IsHost(void);                     /* is this console the first one? */
+extern int Link_Send(int channel, void *message, int size);     /* sends */
+extern int Link_Receive(int channel, void *message);               /* receives */
 
 /* Random numbers: where they start, and the next one. */
 extern void func_020a985c(u32 seed);
 extern int func_020a9828(void);
 
 extern void func_0207fc00(CellAnimation *sprite);   /* starts its animation again */
-extern int func_0201e790(CellAnimation *sprite);    /* does it still play? */
-extern int func_020193f8(int duelist);              /* is it a spirit? */
-extern int func_02018d24(int duelist);              /* the number of stars, from 1 */
-extern int func_02018ce8(int strength);             /* the same for a strength */
-extern int func_02011a08(char *deck);               /* the number of a deck */
-extern u32 func_02011a48(int deck);                 /* its strength */
+extern int CellAnimation_IsPlaying(CellAnimation *sprite);    /* does it still play? */
+extern int Duelist_IsSpirit(int duelist);              /* is it a spirit? */
+extern int Duelist_GetStars(int duelist);              /* the number of stars, from 1 */
+extern int Deck_LevelToStars(int strength);             /* the same for a strength */
+extern int Deck_FindByName(char *deck);               /* the number of a deck */
+extern u32 Deck_GetLevel(int deck);                 /* its strength */
 
 /* Texts of the game. */
 enum {

@@ -10,16 +10,16 @@ void Ov017_LoadDisk(ClosetPlayer *player, SpriteFiles *paths) {
     OS_SPrintf(paths->ncgr, gOv017_PathDiskNcgr, player->disk);
     OS_SPrintf(paths->nclr, gOv017_PathDiskNclr, player->disk);
     if (player->parts[PART_DISK].files[0] != 0) {
-        func_0201ef3c(player->parts[PART_DISK].animationBank, player->parts[PART_DISK].sprites,
+        SpriteSet_Free(player->parts[PART_DISK].animationBank, player->parts[PART_DISK].sprites,
             player->parts[PART_DISK].files);
         player->parts[PART_DISK].files[1] = 0;
         player->parts[PART_DISK].files[0] = 0;
     }
     func_0201e7e0();
     func_02093820();
-    func_0201ef90(&player->parts[PART_DISK].animationBank, &player->parts[PART_DISK].cellBank,
+    SpriteSet_Load(&player->parts[PART_DISK].animationBank, &player->parts[PART_DISK].cellBank,
         player->parts[PART_DISK].sprites, DISK_PICTURE_OFFSET,
         PART_DISK * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, paths, 1, -1,
         player->parts[PART_DISK].files);
-    gOv017_PlayerPalettes[1] = func_0201ede4(&colours, paths->nclr);
+    gOv017_PlayerPalettes[1] = SpriteFile_LoadPalette(&colours, paths->nclr);
 }

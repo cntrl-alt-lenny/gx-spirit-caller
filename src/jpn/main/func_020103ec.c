@@ -6,7 +6,6 @@ typedef struct { char pad[0x60]; unsigned int a:1, dirty:1, b:23, count:5, c:2; 
 typedef struct Entry { void *item; int kind; Arg *arg; unsigned int skip:1, offset:22, pad:6, end:1, special:1, last:1; u32 start, size; } Entry;
 typedef struct { char pad[0x1940]; Entry entries[256]; unsigned short unk; unsigned short index, count; } Globals;
 extern Globals data_0218cae8;
-/* Fill32 is assembly with a void definition; its actual ABI takes value, destination, size. */
 int func_020103ec(void *item, Arg *arg, int kind, int flag) {
     Entry *entry = &data_0218cae8.entries[data_0218cae8.index];
     Query *q = 0;

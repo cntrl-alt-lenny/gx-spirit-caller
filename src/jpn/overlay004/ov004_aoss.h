@@ -164,49 +164,53 @@ typedef struct {
     u8 data[1516];     /* an AossMessage */
 } AossPacket;
 
-extern void *(*data_ov004_02292170)(int size);      /* the caller's functions */
-extern void (*data_ov004_02292174)(int step);
-extern void (*data_ov004_0229217c)(void *p);
-extern int data_ov004_022913a4;                     /* the messages are encrypted */
-extern AossScanList *data_ov004_022913a8;
-extern AossScanList *data_ov004_022913b0;           /* the network joined */
-extern int data_ov004_022913b4;                     /* the last error */
-extern AossPacket *data_ov004_022913b8;
-extern AossId data_ov004_022913bc;                  /* the access point's */
-extern AossSession data_ov004_022913d0;
-extern u8 data_ov004_02291450[][0x80];              /* texts: an AossStation, then a name for each sort */
-extern AossNetworks data_ov004_02291ad0[];
-extern int data_ov004_0220a034;                     /* the socket, -1 for none */
-extern AossAttempts data_ov004_0220a038;            /* {-1, -1} */
-extern const char data_ov004_0220a098[];            /* "MELCO" */
-extern const char data_ov004_0220a0a0[];            /* "ESSID-AOSS" */
+extern void *(*gOv004_AossMallocFunc)(int size);      /* the caller's functions */
+extern void (*gOv004_AossStepFunc)(int step);
+extern void (*gOv004_AossFreeFunc)(void *p);
+extern int gOv004_AossEncrypted;                     /* the messages are encrypted */
+extern AossScanList *gOv004_AossScans;
+extern AossScanList *gOv004_AossJoined;           /* the network joined */
+extern int gOv004_AossError;                     /* the last error */
+extern AossPacket *gOv004_AossPacket;
+extern AossId gOv004_AossPeerId;                  /* the access point's */
+extern AossSession gOv004_AossSession;
+extern u8 gOv004_AossTexts[][0x80]; /* texts: an AossStation, then a name for each sort */
+extern AossNetworks gOv004_AossNetworks[];
+extern int gOv004_AossSocket;                     /* the socket, -1 for none */
+extern AossAttempts gOv004_AossScanAttempts;            /* {-1, -1} */
+extern const char gOv004_AossMaker[];            /* "MELCO" */
+extern const char gOv004_AossNetworkName[];            /* "ESSID-AOSS" */
 
-extern u16 func_ov004_021dba78(void);                                   /* rand */
-extern int func_ov004_021dbaf4(const char *s);                          /* strlen */
-extern u16 func_ov004_021dbb08(u16 x);                                  /* ntohs */
-extern u32 func_ov004_021dbb20(u32 x);                                  /* ntohl */
-extern u16 func_ov004_021dbb58(u16 x);                                  /* htons */
-extern u32 func_ov004_021dbb70(u32 x);                                  /* htonl */
-extern void func_ov004_021dbc48(void *p, int value, int n);             /* memset */
-extern void func_ov004_021dbc54(void *dst, const void *src, int n);     /* memcpy */
-extern int func_ov004_021dbc64(const void *a, const void *b, int n);    /* memcmp */
-extern void *func_ov004_021de03c(int size);                             /* malloc */
-extern void func_ov004_021de028(void *p);                               /* free */
-extern int func_ov004_021de050(int step);
-extern void func_ov004_021de06c(u32 milliseconds);                      /* sleep */
+extern u16 Ov004_AossRandom(void);                                   /* rand */
+extern int Ov004_AossStrlen(const char *s);                          /* strlen */
+extern u16 Ov004_AossNtohs(u16 x);                                  /* ntohs */
+extern u32 Ov004_AossNtohl(u32 x);                                  /* ntohl */
+extern u16 Ov004_AossHtons(u16 x);                                  /* htons */
+extern u32 Ov004_AossHtonl(u32 x);                                  /* htonl */
+extern void Ov004_AossMemset(void *p, int value, int n);             /* memset */
+extern void Ov004_AossMemcpy(void *dst, const void *src, int n);     /* memcpy */
+extern int Ov004_AossMemcmp(const void *a, const void *b, int n);    /* memcmp */
+extern void *Ov004_AossMalloc(int size);                             /* malloc */
+extern void Ov004_AossFree(void *p);                               /* free */
+extern int Ov004_CallAossStepFunc(int step);
+extern void Ov004_AossSleep(u32 milliseconds);                      /* sleep */
 
 /* The sockets. */
-extern void func_ov004_021dba64(int socket, AossPoll *poll);
-extern void func_ov004_021dba6c(AossPoll *poll);
-extern void func_ov004_021dbba8(int socket);
-extern int func_ov004_021dbbb0(int socket, AossSockaddr *address, int length);
-extern int func_ov004_021dbbbc(int family, int type, int protocol);
-extern int func_ov004_021dbbc4(int socket, int level, int option, const void *value, int length);
-extern int func_ov004_021dbbc8(int socket, const void *buf, int length, int flags, AossSockaddr *to, int toLength);
-extern int func_ov004_021dbbe0(int count, AossPoll *read, AossPoll *write, AossPoll *except, AossTimeval *timeout);
-extern int func_ov004_021dbc2c(int socket, void *buf, int size, int flags, AossSockaddr *from, int *fromLength);
-extern int func_ov004_021dbc8c(void);
-extern int func_ov004_021dbcb8(u32 address, u32 netmask, u32 gateway);
+extern void Ov004_AossFdSet(int socket, AossPoll *poll);
+extern void Ov004_AossFdZero(AossPoll *poll);
+extern void Ov004_AossCloseSocket(int socket);
+extern int Ov004_AossBind(int socket, AossSockaddr *address, int length);
+extern int Ov004_AossOpenSocket(int family, int type, int protocol);
+extern int Ov004_AossSetSocketOption(int socket, int level, int option, const void *value,
+                                     int length);
+extern int Ov004_AossSendTo(int socket, const void *buf, int length, int flags, AossSockaddr *to,
+                            int toLength);
+extern int Ov004_AossSelect(int count, AossPoll *read, AossPoll *write, AossPoll *except,
+                            AossTimeval *timeout);
+extern int Ov004_AossReceiveFrom(int socket, void *buf, int size, int flags, AossSockaddr *from,
+                                 int *fromLength);
+extern int Ov004_StopAossSockets(void);
+extern int Ov004_StartAossSockets(u32 address, u32 netmask, u32 gateway);
 
 /* The ciphers. Ids are scrambled with a two-round Feistel network, contents
  * with RC4. */
@@ -216,56 +220,62 @@ typedef struct {
     u32 size;
 } AossCipher;
 
-extern void func_ov004_021dbd58(u8 *data, int size, u8 *buffer);
-extern void func_ov004_021dbd94(const s8 *pad, u8 *data, int size);
-extern void func_ov004_021dbdc0(int round, s8 *pad, int size, const s8 *key, int keyLength);
-extern int func_ov004_021dbf40(AossCipher *cipher);
-extern void func_ov004_021dbf88(AossCipher *cipher, u8 *out, const u8 *data, u32 size);
-extern void func_ov004_021dbfb8(AossCipher *cipher, const u8 *key, u32 keyLength, u32 size);
-extern int func_ov004_021dbe0c(void *data, int size, const char *key, int keyLength);
-extern void func_ov004_021dbe98(int unused, u32 *table);
-extern u32 func_ov004_021dbed4(u32 crc, const u8 *data, int size, int ready, u32 *table);
-extern int func_ov004_021dbf14(const u8 *data, int size);
-extern int func_ov004_021dc024(const u8 *data, u8 *out, int size, int checksum, const u8 *seed, const void *key, int keyLength);
-extern int func_ov004_021dc0b8(const u8 *data, u8 *out, int size, s8 *checksum, void *seed, const void *key, int keyLength);
+extern void Ov004_SwapAossHalves(u8 *data, int size, u8 *buffer);
+extern void Ov004_AddAossPad(const s8 *pad, u8 *data, int size);
+extern void Ov004_MakeAossPad(int round, s8 *pad, int size, const s8 *key, int keyLength);
+extern int Ov004_GetAossCipherByte(AossCipher *cipher);
+extern void Ov004_RunAossCipher(AossCipher *cipher, u8 *out, const u8 *data, u32 size);
+extern void Ov004_InitAossCipher(AossCipher *cipher, const u8 *key, u32 keyLength, u32 size);
+extern int Ov004_ScrambleAossId(void *data, int size, const char *key, int keyLength);
+extern void Ov004_FillAossCrcTable(int unused, u32 *table);
+extern u32 Ov004_UpdateAossCrc(u32 crc, const u8 *data, int size, int ready, u32 *table);
+extern int Ov004_GetAossChecksum(const u8 *data, int size);
+extern int Ov004_DecryptAossData(const u8 *data, u8 *out, int size, int checksum, const u8 *seed,
+                                 const void *key, int keyLength);
+extern int Ov004_EncryptAossData(const u8 *data, u8 *out, int size, s8 *checksum, void *seed,
+                                 const void *key, int keyLength);
 
 /* The messages. */
-extern void func_ov004_021dc13c(void *message, int size, int target, int socket);
-extern void func_ov004_021dc1a4(AossMessage *message, int command, int size, int flags, s8 checksum, s8 type, const void *id);
-extern void func_ov004_021dc204(int encrypt, void *out, const void *data, s16 *size, s16 *flags, s8 *checksum);
-extern s16 func_ov004_021dc260(u8 *out);
-extern int func_ov004_021dc2ec(AossPeer *peer, AossId *ids, int socket);
-extern int func_ov004_021dc35c(AossPeer *peer, AossId *ids, int socket);
-extern int func_ov004_021dc450(AossPeer *peer, AossId *ids, int socket);
-extern int func_ov004_021dc5a8(int state, AossPeer *peer, AossId *ids, int socket);
-extern int func_ov004_021dc60c(int flags);
-extern int func_ov004_021dc61c(int sort, u8 *data, int size, AossNetworks *networks, u8 (*names)[0x80]);
-extern int func_ov004_021dc740(AossBlock *block, u8 *out);
-extern int func_ov004_021dc784(AossBlock *block, AossWpaNetwork *out);
-extern int func_ov004_021dc854(AossBlock *block, AossWepNetwork *out);
-extern u32 func_ov004_021dc9b8(const u8 *p, int size);
-extern int func_ov004_021dc9dc(u8 *data, AossStation *out);
-extern int func_ov004_021dcab4(AossId *sent, AossId *received);
-extern int func_ov004_021dcb08(int command, AossId *id);
-extern int func_ov004_021dcb50(AossMessage *message);
-extern int func_ov004_021dcc60(int state, AossPacket *packet, int *failures, AossId *ids);
-extern int func_ov004_021dcd24(int state, AossPacket *packet, int *failures, AossId *ids);
-extern int func_ov004_021dce2c(int state, AossPacket *packet, int *failures, AossId *ids);
-extern int func_ov004_021dcf3c(int state, AossPacket *packet, int *failures, AossId *ids, int socket);
+extern void Ov004_SendAossMessage(void *message, int size, int target, int socket);
+extern void Ov004_FillAossHeader(AossMessage *message, int command, int size, int flags,
+                                 s8 checksum, s8 type, const void *id);
+extern void Ov004_PackAossData(int encrypt, void *out, const void *data, s16 *size, s16 *flags,
+                               s8 *checksum);
+extern s16 Ov004_WriteAossUserItems(u8 *out);
+extern int Ov004_SendAossRequest3(AossPeer *peer, AossId *ids, int socket);
+extern int Ov004_SendAossRequest2(AossPeer *peer, AossId *ids, int socket);
+extern int Ov004_SendAossRequest1(AossPeer *peer, AossId *ids, int socket);
+extern int Ov004_SendAossRequest(int state, AossPeer *peer, AossId *ids, int socket);
+extern int Ov004_CanAossSenderDecrypt(int flags);
+extern int Ov004_ReadAossNetworks(int sort, u8 *data, int size, AossNetworks *networks,
+                                  u8 (*names)[0x80]);
+extern int Ov004_ReadAossText(AossBlock *block, u8 *out);
+extern int Ov004_ReadAossWpaNetwork(AossBlock *block, AossWpaNetwork *out);
+extern int Ov004_ReadAossWepNetwork(AossBlock *block, AossWepNetwork *out);
+extern u32 Ov004_ReadAossNumber(const u8 *p, int size);
+extern int Ov004_ReadAossStation(u8 *data, AossStation *out);
+extern int Ov004_CheckAossAnswerId(AossId *sent, AossId *received);
+extern int Ov004_CheckAossSender(int command, AossId *id);
+extern int Ov004_OpenAossMessage(AossMessage *message);
+extern int Ov004_HandleAossAnswer3(int state, AossPacket *packet, int *failures, AossId *ids);
+extern int Ov004_HandleAossAnswer2(int state, AossPacket *packet, int *failures, AossId *ids);
+extern int Ov004_HandleAossAnswer1(int state, AossPacket *packet, int *failures, AossId *ids);
+extern int Ov004_HandleAossPacket(int state, AossPacket *packet, int *failures, AossId *ids,
+                                  int socket);
 
 /* The session. */
-extern int func_ov004_021dcff8(int step);
-extern void func_ov004_021dd030(int count, AossId *ids, u8 *mac);
-extern int func_ov004_021dd068(AossJoin *join);
-extern int func_ov004_021dd0b4(AossScanList *list);
-extern int func_ov004_021dd13c(const char *s, int length);
-extern int func_ov004_021dd160(AossParams *params);
-extern int func_ov004_021dd370(void);
-extern void func_ov004_021dd37c(int error);
-extern void func_ov004_021dd388(AossParams *params);
-extern void func_ov004_021dd3dc(void);
-extern u32 func_ov004_021dd414(u32 address, u32 netmask);
-extern int func_ov004_021dd434(AossParams *params);
+extern int Ov004_ReportAossStep(int step);
+extern void Ov004_MakeAossIds(int count, AossId *ids, u8 *mac);
+extern int Ov004_FillAossJoin(AossJoin *join);
+extern int Ov004_CheckAossScan(AossScanList *list);
+extern int Ov004_CheckAossText(const char *s, int length);
+extern int Ov004_StoreAossSettings(AossParams *params);
+extern int Ov004_GetAossError(void);
+extern void Ov004_SetAossError(int error);
+extern void Ov004_StartAossSession(AossParams *params);
+extern void Ov004_FreeAossScans(void);
+extern u32 Ov004_GetNextAossAddress(u32 address, u32 netmask);
+extern int Ov004_RunAossSession(AossParams *params);
 
 /* The wireless driver. */
 typedef struct {
@@ -278,45 +288,46 @@ typedef struct {
     u8 index;
 } AossWepHeader;
 
-extern OSMessageQueue data_ov004_02292190;
-extern u32 data_ov004_02292180[4];                  /* its messages */
-extern void *data_ov004_02292178;                   /* the memory of it all */
-extern void func_ov004_021de5d0(void *message);      /* alarm: posts the message */
+extern ClientQueue gOv004_AossMessageQueue;
+extern u32 gOv004_AossMessages[4];                  /* its messages */
+extern void *gOv004_AossDriverMemory;                   /* the memory of it all */
+extern void Ov004_PostAossAlarm(void *message);      /* alarm: posts the message */
 
-extern void func_ov004_021de5f8(AossScanList *out, WMBssDesc *desc, int joined);
-extern void func_ov004_021de608(AossJoin *join, WMBssDesc *desc);
-extern void func_ov004_021de63c(WMBssDesc *desc, AossScanEntry *entry);
-extern int func_ov004_021de7d4(WMBssDesc *desc, void *wepKey, u32 mode);
-extern int func_ov004_021de8ec(void);
-extern int func_ov004_021de92c(void);
-extern int func_ov004_021de970(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
-extern int func_ov004_021dea84(WMBssDesc *desc, int count);
-extern int func_ov004_021de3e8(void);
-extern int func_ov004_021de424(void);
-extern int func_ov004_021de4e0(void *(*alloc)(int size), void (*release)(void *p));
-extern int func_ov004_021de074(AossJoin *join, AossScanList *out);
-extern int func_ov004_021de258(AossScanList **out);
+extern void Ov004_FillAossJoinedList(AossScanList *out, ClientNetwork *desc, int joined);
+extern void Ov004_SetAossNetworkName(AossJoin *join, ClientNetwork *desc);
+extern void Ov004_FillAossScanEntry(ClientNetwork *desc, AossScanEntry *entry);
+extern int Ov004_JoinAossWcm(ClientNetwork *desc, void *wepKey, u32 mode);
+extern int Ov004_LeaveAossWcm(void);
+extern int Ov004_EndAossWcmScan(void);
+extern int Ov004_StartAossWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
+extern int Ov004_CopyAossScan(ClientNetwork *desc, int count);
+extern int Ov004_LeaveAossNetwork(void);
+extern int Ov004_EndAossDriver(void);
+extern int Ov004_StartAossDriver(void *(*alloc)(int size), void (*release)(void *p));
+extern int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out);
+extern int Ov004_ScanForAoss(AossScanList **out);
 
 /* How far the driver has come: 1 initialised, 3 idle, 5 scanning, 7 joined; 2, 4,
  * 6 and 8 while an answer is awaited. */
-extern int data_ov004_022922f8;
-extern u8 *data_ov004_022922e0;                     /* the wireless manager's work */
-extern u32 data_ov004_022922e4;                     /* what to scan for */
-extern WCMConfig *data_ov004_022922e8;
-extern u32 data_ov004_022922ec;                     /* how to join */
-extern const u8 *data_ov004_022922f0;               /* the bssid to scan for */
-extern const u8 *data_ov004_022922f4;               /* the name to scan for */
-extern void (*data_ov004_022922fc)(int message, int value);
-extern WMBssDesc *data_ov004_02292300;            /* the network to join */
-extern void *data_ov004_02292304;                   /* its key, the start of the memory */
-extern u8 data_ov004_02292308[6];
-extern u8 data_ov004_02292310[0x20];
-extern const AossRate data_ov004_0220a0ac[12];
+extern int gOv004_AossDriverState;
+extern u8 *gOv004_AossWcmWork;                     /* the wireless manager's work */
+extern u32 gOv004_AossScanMode;                     /* what to scan for */
+extern ClientBuffers *gOv004_AossWcmConfig;
+extern u32 gOv004_AossJoinMode;                     /* how to join */
+extern const u8 *gOv004_AossScanBssid;               /* the bssid to scan for */
+extern const u8 *gOv004_AossScanName;               /* the name to scan for */
+extern void (*gOv004_AossWcmHandler)(int message, int value);
+extern ClientNetwork *gOv004_AossJoinDesc;            /* the network to join */
+extern void *gOv004_AossJoinKey;                   /* its key, the start of the memory */
+extern u8 gOv004_AossScanBssidBuffer[6];
+extern u8 gOv004_AossScanNameBuffer[0x20];
+extern const AossRate gOv004_AossRates[12];
 
-extern void func_ov004_021de5e4(int message, int value);        /* the driver's: posts the message */
-extern int func_ov004_021de6dc(void (*handler)(int message, int value), void *memory, int size);
-extern int func_ov004_021de884(void);
-extern int func_ov004_021dead0(void);                           /* finishes the step awaited */
-extern void func_ov004_021deb54(s16 *answer);
+extern void Ov004_PostAossMessage(int message,
+                                int value);        /* the driver's: posts the message */
+extern int Ov004_StartAossWcm(void (*handler)(int message, int value), void *memory, int size);
+extern int Ov004_EndAossWcm(void);
+extern int Ov004_FinishAossWcmStep(void);                           /* finishes the step awaited */
+extern void Ov004_HandleAossWcmAnswer(s16 *answer);
 
 #endif

@@ -15,10 +15,9 @@ typedef struct State {
     Node *head;
 } State;
 typedef struct Context { State *state; } Context;
-/* Original caller consumes r0; the existing C definitions incorrectly say void. */
 extern int func_02054b9c(int *out);
 extern int func_02054d68(int a, unsigned char *b, int *c);
-extern int func_02054e70(int unused0);
+extern int Gs_CloseSocket(int unused0);
 extern int func_02055000(int a0);
 extern int func_02055250(void *self, int flag);
 extern Node *func_0205c748(State **a0, int a1, int a2);
@@ -40,7 +39,7 @@ int func_0205c830(Context *ctx) {
                 func_02055250((void *)handle, 0);
                 func_0205c928(node->handle);
             } else {
-                func_02054e70(handle);
+                Gs_CloseSocket(handle);
             }
         }
     }

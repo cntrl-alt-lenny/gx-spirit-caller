@@ -4,7 +4,7 @@ typedef struct { int a; void *p; } Context;
 typedef struct { char _0[0x14]; unsigned char flags; } rec_0206803c_t;
 typedef struct { char _0[4]; int max; char _8[8]; int active; int queue[2]; } obj_0206803c_t;
 struct S;
-extern int func_020540cc(void *p);
+extern int DArray_GetCount(void *p);
 extern void func_02067ae0(void *self, int param2);
 extern void func_02067fc8(obj_0206803c_t *o, rec_0206803c_t *rec, int front, int mode);
 extern void func_020680a0(void *p, int value);
@@ -33,7 +33,7 @@ void func_02069088(Context *ctx, unsigned int state, Rec *rec, Obj *o) {
         break;
     case 3:
         if (o->f620) func_0206a9f4((struct S *)ctx);
-        if (!func_020540cc(ctx->p) || !o->active) o->callback(o, 4, 0, o->arg);
+        if (!DArray_GetCount(ctx->p) || !o->active) o->callback(o, 4, 0, o->arg);
         break;
     case 5: o->callback(o, 5, 0, o->arg); break;
     case 6: func_020680a0(o, o->f4ec); break;

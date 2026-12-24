@@ -11,24 +11,23 @@ typedef struct { int a, b; char text[0x404]; } BigMsg;
 typedef struct { int a, b; char text[0x100]; } SmallMsg;
 typedef struct Owner Owner;
 typedef struct Src Src;
-extern int func_02045398(int a);
-extern int func_02045364(int);
-/* The original caller consumes r0; the existing void definition loses that return. */
+extern int GsMem_Alloc(int a);
+extern void GsMem_Free(int);
 extern int func_02054b28(int *out);
 extern int func_02055268(void *self);
 extern int func_02056ac4(registry_t **pp, int key, int a2, char *a3);
 extern int func_020584b4(Owner **pp, Pair key, int a3, Src *src, int a5);
-extern void func_02058560(Owner **pp, int arg, int kind);
+extern void Gpi_QueueError(Owner **pp, int arg, int kind);
 extern int func_0205d684(char **pp, int key);
-extern void func_0205ff4c(void *p, char *msg);
-extern void func_0205ff60(int *a0, int a1, int a2);
+extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetError(int *a0, int a1, int a2);
 extern int func_02060250(char *src, char *key, char *dst, int n);
-extern void func_0206043c(char *dst, char *src, int n);
+extern void Gpi_CopyString(char *dst, char *src, int n);
 extern int func_020aace8(const char *s);
 
 extern char data_020fff0c[], data_020fff18[], data_020fff20[], data_020fff50[], data_020fff54[], data_020fff5c[], data_020fff6c[], data_020fff78[], data_020fff7c[], data_020fff84[], data_020fff8c[], data_020fff94[], data_020fff98[], data_020fff9c[];
-#define ERROR { func_0205ff60((int *)pp, 1, (int)data_020fff20); func_02058560((Owner **)pp, 3, 1); return 3; }
-#define NOMEM { func_0205ff4c(pp, data_020fff5c); return 1; }
+#define ERROR { Gpi_SetError((int *)pp, 1, (int)data_020fff20); Gpi_QueueError((Owner **)pp, 3, 1); return 3; }
+#define NOMEM { Gpi_SetErrorString(pp, data_020fff5c); return 1; }
 #define FIND(s, k) ((char *)strstr((unsigned char *)(s), (const unsigned char *)(k)))
 #define SEND(key, p, t) func_020584b4((Owner **)pp, key, (int)(p), 0, t)
 
@@ -53,10 +52,10 @@ int func_02056ca8(registry_t **pp, char *input) {
         Msg *m;
         key1 = owner->cb1;
         if (!key1.a) break;
-        m = (Msg *)func_02045398(0xc);
+        m = (Msg *)GsMem_Alloc(0xc);
         if (!m) NOMEM
         if (!func_02060250(input, data_020fff18, buf, 0x1000)) ERROR
-        m->text = func_02045398(func_020aace8(buf)+1);
+        m->text = GsMem_Alloc(func_020aace8(buf)+1);
         if (!m->text) NOMEM
         strcpy((char *)m->text, buf);
         m->a = id;
@@ -75,15 +74,15 @@ int func_02056ca8(registry_t **pp, char *input) {
         if (!p) ERROR
         *p = 0;
         if (func_020aace8(p+8)!=0x20) ERROR
-        func_02045364(entry->token);
+        GsMem_Free(entry->token);
         entry->token = 0;
         entry->token = func_02055268(p+8);
         entry->count++;
         key2 = owner->cb2;
         if (!key2.a) break;
-        m = (BigMsg *)func_02045398(0x40c);
+        m = (BigMsg *)GsMem_Alloc(0x40c);
         if (!m) NOMEM
-        func_0206043c(m->text, buf, 0x401);
+        Gpi_CopyString(m->text, buf, 0x401);
         m->a = id;
         m->b = tag;
         result = SEND(key2, m, 6);
@@ -95,7 +94,7 @@ int func_02056ca8(registry_t **pp, char *input) {
         Msg *m;
         if (!entry) NOMEM
         if (!entry->detail) {
-            entry->detail = func_02045398(0x18);
+            entry->detail = GsMem_Alloc(0x18);
             if (!entry->detail) NOMEM
             __builtin__clear((unsigned char *)entry->detail, sizeof(Detail));
             ((Detail *)entry->detail)->serial = owner->serial++;
@@ -104,12 +103,12 @@ int func_02056ca8(registry_t **pp, char *input) {
         if (!func_02060250(input, data_020fff18, buf, 0x1000)) ERROR
         if (!func_02060250(buf, data_020fff78, number, 0x10)) ERROR
         detail->x4 = atol(number);
-        func_02045364(detail->x8);
+        GsMem_Free(detail->x8);
         detail->x8 = 0;
         if (!func_02060250(buf, data_020fff7c, text, 0x100)) text[0] = 0;
         detail->x8 = func_02055268(text);
         if (!detail->x8) NOMEM
-        func_02045364(detail->xc);
+        GsMem_Free(detail->xc);
         detail->xc = 0;
         if (!func_02060250(buf, data_020fff84, text, 0x100)) text[0] = 0;
         detail->xc = func_02055268(text);
@@ -128,7 +127,7 @@ int func_02056ca8(registry_t **pp, char *input) {
         }
         key100 = owner->cb100;
         if (!key100.a) break;
-        m = (Msg *)func_02045398(0xc);
+        m = (Msg *)GsMem_Alloc(0xc);
         if (!m) NOMEM
         m->a = id;
         m->text = detail->serial;
@@ -147,10 +146,10 @@ int func_02056ca8(registry_t **pp, char *input) {
         value = atol(p+3);
         p = FIND(buf, data_020fff98);
         if (!p) text[0] = 0;
-        else func_0206043c(text, p+3, 0x100);
+        else Gpi_CopyString(text, p+3, 0x100);
         key101 = owner->cb101;
         if (!key101.a) break;
-        m = (SmallMsg *)func_02045398(0x108);
+        m = (SmallMsg *)GsMem_Alloc(0x108);
         if (!m) NOMEM
         m->a = id;
         m->b = value;

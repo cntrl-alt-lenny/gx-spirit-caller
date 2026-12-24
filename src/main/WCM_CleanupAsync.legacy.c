@@ -2,16 +2,16 @@
 #include <nitro/wcm.h>
 
 extern int WM_PowerOff(int a0);
-extern void WcmWmcbCommon(void);
-extern void *data_021a088c;
+extern void WcmWmcbCommon(void *self);
+extern void *gWcmWork;
 
 int WCM_CleanupAsync(void) {
     int irq = OS_DisableIrq();
-    if (data_021a088c == 0) {
+    if (gWcmWork == 0) {
         OS_RestoreIrq(irq);
         return 1;
     }
-    switch (*(int *)((char *)data_021a088c + 0x2260)) {
+    switch (*(int *)((char *)gWcmWork + 0x2260)) {
     case 4:
         OS_RestoreIrq(irq);
         return 2;
@@ -25,7 +25,7 @@ int WCM_CleanupAsync(void) {
         switch (WM_PowerOff((int)WcmWmcbCommon)) {
         case 2:
             WcmSetPhase(4);
-            *(unsigned short *)((char *)data_021a088c + 0x2280) = 2;
+            *(unsigned short *)((char *)gWcmWork + 0x2280) = 2;
             break;
         case 8:
             OS_RestoreIrq(irq);

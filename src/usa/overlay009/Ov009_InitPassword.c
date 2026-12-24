@@ -3,14 +3,14 @@
 
 /* SEQ_MA1_1 in sound_data.sdat, then _2 and _3; the number counts the sequences in use. */
 #define MUSIC_MA1 15
-extern int func_02013980(void);                 /* 0 to 2: which of the three */
-extern void func_0200acf0(int count);           /* makes room for 3D objects */
-extern int func_0200f838(u16 banks, u16 paletteBanks, u32 size, u32 source, u32 paletteSize);
-extern void func_0200195c(int fonts, void *buffer, int size);   /* loads fonts, one bit for each */
+extern int SysWork_GetPartOfDay(void);                 /* 0 to 2: which of the three */
+extern void Object3d_Init(int count);           /* makes room for 3D objects */
+extern int TextureVram_Init(u16 banks, u16 paletteBanks, u32 size, u32 source, u32 paletteSize);
+extern void Text_LoadFontsTo(int fonts, void *buffer, int size);   /* loads fonts, one bit for each */
 
 /* The two bits of SWAP_BUFFERS, sent by Ov009_RunPassword. */
-extern int data_02103cc0;                       /* sort transparent polygons by hand */
-extern int data_020c3d68;                       /* depth buffer with W */
+extern int gManualSort;                       /* sort transparent polygons by hand */
+extern int gDepthBufferW;                       /* depth buffer with W */
 
 static inline void setBgPriority(volatile u16 *control, int priority) {
     *control = (u16)((*control & ~BGCNT_PRIORITY) | priority);
@@ -40,15 +40,15 @@ static inline void setLcdSwap(int swap) {
 
 /* First step: video memory, layers, script player, fonts and texts, and the two objects. */
 int Ov009_InitPassword(void) {
-    if (data_02103fcc.creditsByPassword != 0) {
-        func_0203737c(func_02013980() + MUSIC_MA1, 1, 0, -1);
-        data_02103fcc.creditsByPassword = 0;
+    if (gSharedState.creditsByPassword != 0) {
+        Sound_PlayMusic(SysWork_GetPartOfDay() + MUSIC_MA1, 1, 0, -1);
+        gSharedState.creditsByPassword = 0;
     }
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, (void *)0x07000400, 0x400);
     MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
     MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
-    func_02005910();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
     func_0208cba8();
@@ -70,7 +70,7 @@ int Ov009_InitPassword(void) {
     GX_SetBankForSubOBJ(VRAM_D);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     setSubSpriteMapping(SPRITE_MAPPING_1D_128K);
-    func_0201d56c(LAYER_DB_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
     setBgControl(&REG_DB_BG3CNT, 0, 1, 15, 0);
     setBgPriority(&REG_DB_BG3CNT, 3);
     setBgControl(&REG_DB_BG0CNT, 2, 0, 11, 0);
@@ -85,27 +85,27 @@ int Ov009_InitPassword(void) {
     GX_DispOn();
     setSubPlanes(0);
     REG_DB_DISPCNT |= DISPLAY_ON;
-    data_02103cc0 = 1;
-    data_020c3d68 = 0;
-    func_02005be0(3);
-    func_02005ec4();
+    gManualSort = 1;
+    gDepthBufferW = 0;
+    SpriteList_Create(3);
+    Touch_Init();
 
-    func_02021010();
-    func_0202113c(0, 1);
-    func_02021160(OBJECT_3D, 8);
-    func_0200acf0(8);
-    func_0200f838(VRAM_A | VRAM_B, VRAM_F, 0x18000, 0, 0x3000);
+    ScriptPlayer_Init();
+    ScriptPlayer_SetOption(0, 1);
+    ScriptPlayer_SetObjectLimit(OBJECT_3D, 8);
+    Object3d_Init(8);
+    TextureVram_Init(VRAM_A | VRAM_B, VRAM_F, 0x18000, 0, 0x3000);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     Ov009_InitKeypad(&gOv009_Keypad);
     Ov009_InitDisplay(&gOv009_Display);
 
-    func_0202ada4(gOv009_GameText);
-    func_0202adc8(data_02104e6c.language);
-    func_0202c01c(data_02104e6c.language);
-    func_02001b84();
-    func_0200195c(0x24, gOv009_FontBuffer, 0x90000);
-    func_02001d48(data_02104e6c.language);
-    MIi_CpuCopyFast(data_020b4634, DB_BG_PALETTE(7), PALETTE_SIZE);
+    CardData_SetWork(gOv009_GameText);
+    CardData_Load(gSave.language);
+    GameText_Load(gSave.language);
+    Text_FreeFonts();
+    Text_LoadFontsTo(0x24, gOv009_FontBuffer, 0x90000);
+    Text_SetLanguage(gSave.language);
+    MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(7), PALETTE_SIZE);
     return 1;
 }

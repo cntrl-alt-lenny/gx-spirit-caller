@@ -6,18 +6,18 @@
 
 #include "ov004_setup_ui.h"
 
-#define ADDRESS_ROW_HEIGHT 29
-#define ADDRESS_ROWS 4
-#define ADDRESS_SCROLL_END (5 * ADDRESS_ROW_HEIGHT)
+#define SLOT_ROW_HEIGHT 29
+#define SLOT_ROWS 4
+#define SLOT_SCROLL_END (5 * SLOT_ROW_HEIGHT)
 
 enum {
-    ADDRESS_ITEM_AUTO_ADDRESS = 2,      /* yes, and no as the next item */
-    ADDRESS_ITEM_AUTO_DNS = 7,
-    ADDRESS_ITEM_LAST = 10,
-    ADDRESS_ITEM_TOP_BUTTON = 11,
-    ADDRESS_ITEM_LEFT_BUTTON = 12,
-    ADDRESS_ITEM_RIGHT_BUTTON = 13,
-    ADDRESS_ITEM_NONE = 14
+    SLOT_ITEM_AUTO_ADDRESS = 2,      /* yes, and no as the next item */
+    SLOT_ITEM_AUTO_DNS = 7,
+    SLOT_ITEM_LAST = 10,
+    SLOT_ITEM_TOP_BUTTON = 11,
+    SLOT_ITEM_LEFT_BUTTON = 12,
+    SLOT_ITEM_RIGHT_BUTTON = 13,
+    SLOT_ITEM_NONE = 14
 };
 
 /* Directions of the cursor. */
@@ -46,17 +46,17 @@ typedef struct {
     u8 dragging;
     u8 atEnd;
     u8 refused;
-} AddressScreen;
+} SlotSettings;
 
-extern AddressScreen *data_ov004_02293974;
-extern u8 data_ov004_02293964;      /* item the cursor stands on */
-extern u8 data_ov004_0229396c;      /* its row on the screen */
-extern u16 data_ov004_02293970;     /* pixels scrolled */
+extern SlotSettings *gOv004_SlotSettings;
+extern u8 gOv004_SlotSettingsItem;      /* item the cursor stands on */
+extern u8 gOv004_SlotSettingsRow;      /* its row on the screen */
+extern u16 gOv004_SlotSettingsScroll;     /* pixels scrolled */
 
 /* Tasks that scroll by one row, down and up. */
-extern void func_ov004_021f0778(UiTask *task, void *arg);
-extern void func_ov004_021f0824(UiTask *task, void *arg);
+extern void Ov004_SlideSlotSettingsDown(UiTask *task, void *arg);
+extern void Ov004_SlideSlotSettingsUp(UiTask *task, void *arg);
 
-extern void func_ov004_021f01b0(int direction);
+extern void Ov004_MoveSlotSettingsCursor(int direction);
 
 #endif

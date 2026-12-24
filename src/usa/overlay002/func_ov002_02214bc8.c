@@ -11,7 +11,7 @@ struct SelfRow {
 };
 
 struct Ov002Self;
-extern int func_ov002_021d6718(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
+extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 
 int func_ov002_02214bc8(struct SelfRow *self) {
     int b0 = self->b0;
@@ -24,7 +24,7 @@ int func_ov002_02214bc8(struct SelfRow *self) {
         return 0;
     }
     if (data_ov002_022cf08c.players[b0 & 1].slots[row].value == 0) {
-        func_ov002_021d6718((struct Ov002Self *)self, b0, row, 0, 1);
+        Ov002_TryChangePosition((struct Ov002Self *)self, b0, row, 0, 1);
     }
     return 0;
 }

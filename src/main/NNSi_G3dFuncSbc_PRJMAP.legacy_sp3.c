@@ -32,7 +32,7 @@ typedef struct { char pad[0xfc]; u32 flags; } State;
 extern int data_021021e0[2];
 extern int data_021021e4;
 extern int data_02102210[];
-extern State data_021a18b8;
+extern State gG3dGlobal;
 extern int data_021a1998[], data_021a1974[];
 extern int *NNS_G3dGlbGetInvV(void);
 extern void NNS_G3dGetCurrentMtx(void *a0, void *a1);
@@ -101,11 +101,11 @@ void NNSi_G3dFuncSbc_PRJMAP(Context *c)
             skip = c->flags & 0x40;
         } else skip = 0;
         if (!skip) {
-            if (data_021a18b8.flags & 1) {
+            if (gG3dGlobal.flags & 1) {
                 NNS_G3dGeBufferOP_N(0x1c, data_021a1998, 3);
                 NNS_G3dGeBufferOP_N(0x1a, data_021a1974, 9);
                 NNS_G3dGeBufferOP_N(0x19, initial, 12);
-            } else if (data_021a18b8.flags & 2) {
+            } else if (gG3dGlobal.flags & 2) {
                 NNS_G3dGeBufferOP_N(0x19, initial, 12);
             } else {
                 NNS_G3dGeBufferOP_N(0x19, NNS_G3dGlbGetInvV(), 12);

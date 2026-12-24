@@ -9,6 +9,6 @@ void Ov008_AddSprites(int x, int y, int set, int animation, int cell, int pictur
 
     position[0] = FX(x);
     position[1] = FX(y);
-    func_0201e964(ENGINE_SUB, sprites->sprites[animation]->cell + cell * CELL_SIZE, position, 0, 0,
+    SpriteList_AddCell(ENGINE_SUB, sprites->sprites[animation]->cell + cell * CELL_SIZE, position, 0, 0,
         0, 0, priority, TILES(picture), colours, 0, 0);
 }

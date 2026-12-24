@@ -4,7 +4,7 @@
 
 extern char data_ov002_022cf08c[];
 extern int func_ov002_021be2a4(int player, int i, int one);
-extern int func_ov002_021be3c0(int player, int i, int one);
+extern int Ov002_PassesAttackRestrictions(int player, int i, int one);
 extern void func_ov002_0227afa0(int player, int i, void *buf);
 
 int func_ov002_0227afc8(int player, int count, int mode) {
@@ -29,7 +29,7 @@ int func_ov002_0227afc8(int player, int count, int mode) {
         if (mode != 0) {
             result = func_ov002_021be2a4(player, i, 1);
         } else {
-            result = func_ov002_021be3c0(player, i, 1);
+            result = Ov002_PassesAttackRestrictions(player, i, 1);
         }
         if (result == 0)
             continue;

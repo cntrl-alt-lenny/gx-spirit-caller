@@ -1,5 +1,5 @@
 extern unsigned short data_ov002_022d1a9c;
-extern int func_ov002_0225929c(int unused0);
+extern int func_ov002_0225929c(void);
 extern int func_ov002_021b0f24(void);
 extern unsigned int func_ov002_02259420(int, int, int);
 extern void func_ov002_022a60f4(void *, int, int, int);
@@ -14,7 +14,7 @@ void func_ov002_022a82d4(char *obj, int reset) {
     int mode;
     if (data_ov002_022d1a9c == 0) return;
     first = reset;
-    mode = func_ov002_0225929c(data_ov002_022d1a9c);
+    mode = func_ov002_0225929c();
     switch (mode) { case 2: case 3: return; }
     side = func_ov002_021b0f24();
     for (pass = 0; pass < 2; pass++) {

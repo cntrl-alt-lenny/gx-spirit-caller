@@ -6,14 +6,14 @@ struct Mtx22 { int _[4]; };
 extern void func_0208b008(int, int, int);
 extern void func_0208e2f4(u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern void func_ov002_022aab80();
+extern void func_ov002_022aab80(void *unused0, int unused1);
 extern char data_ov002_022d0f04[];
 extern char data_ov002_022d1330[];
-extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } data_02104e6c;
+extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 void func_ov002_022a4920(int *p) {
     struct Mtx22 m;
     int mode, x, y;
-    mode = (int)data_02104e6c.mode;
+    mode = (int)gSave.mode;
     x = mode % 2 ? -12 : 12;
     y = mode / 2 ? 72 : 88;
     if (p[2] < 16) {

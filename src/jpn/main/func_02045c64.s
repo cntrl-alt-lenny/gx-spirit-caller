@@ -4,7 +4,7 @@
 
         .text
         .extern data_020ff828
-        .extern data_0219da0c
+        .extern gDwcControl
         .extern data_0219da14
         .extern func_0204520c
         .extern func_020465ec
@@ -263,6 +263,6 @@ func_02045c64:
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
 _LIT0: .word 0xffffe250
 _LIT1: .word 0xffffe24f
-_LIT2: .word data_0219da0c
+_LIT2: .word gDwcControl
 _LIT3: .word data_0219da14
 _LIT4: .word data_020ff828

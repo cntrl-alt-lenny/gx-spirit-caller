@@ -3,18 +3,18 @@
 struct Result { int kind, count, a, slot, b, score, c, value; };
 
 extern char data_ov002_022cd524[], data_ov002_022cd71c[];
-extern int func_ov002_021b3ecc(int arg0,int arg1,int arg2);
-extern int func_ov002_021b9ecc(int,int);
-extern int func_ov002_021bb068(int id);
-extern int func_ov002_021bbf50(int arg0);
-extern int func_ov002_021bc22c(unsigned int side,unsigned int id);
+extern int Ov002_SlotHasEffect(int arg0,int arg1,int arg2);
+extern int Ov002_GetSlotCardId(int,int);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountMonsters(int arg0);
+extern int Ov002_CountMonstersByPosition(unsigned int side,unsigned int id);
 extern int func_ov002_021be2d8(int,int,int);
-extern int func_ov002_021c0be4(int self,int idx);
+extern int Ov002_HasPiercingDamage(int self,int idx);
 extern int func_ov002_0227dce4(int val);
 extern int func_ov002_022814f0(int id);
 extern int func_ov002_02283908(int player,int source,int target);
 extern int func_ov002_022848e0(int player,int idx,int arg,struct Result *out,int flag);
-extern int func_ov002_0229cd70(void *a,void *b,int c);
+extern void func_ov002_0229cd70(void *a,void *b,int c);
 int func_ov002_02284b3c(int player,int flag) {
  int slots[5];
  int count;
@@ -37,13 +37,13 @@ int func_ov002_02284b3c(int player,int flag) {
   if(flag<0 && ((data_ov002_022cf16c.players[player&1].slots[i].flags>>22)&1)) {
    unsigned int f, active;
    int id;
-   if(func_ov002_021b3ecc(player,11,0x15ff)) continue;
-   if(func_ov002_021b3ecc(player,11,0x195b)) continue;
+   if(Ov002_SlotHasEffect(player,11,0x15ff)) continue;
+   if(Ov002_SlotHasEffect(player,11,0x195b)) continue;
    f=data_ov002_022cf16c.players[player&1].slots[i].flags;
    active=data_ov002_022cf16c.players[player&1].slots[i].active;
    active &= ~((f>>6)&1);
    if(active & ~(((f>>1)|(f>>2))&1)) {
-    id=func_ov002_021b9ecc(player,i);
+    id=Ov002_GetSlotCardId(player,i);
     if(func_ov002_0227dce4(id)) {
      switch(id) {
      case 0x1a79:
@@ -68,7 +68,7 @@ int func_ov002_02284b3c(int player,int flag) {
    score=10;
    if(value>=0xffff) value=0xffff;
    if(!((data_ov002_022cf16c.players[player&1].slots[idx].flags>>6)&1)) {
-    switch(func_ov002_021b9ecc(player,idx)) {
+    switch(Ov002_GetSlotCardId(player,idx)) {
     case 0x1505:
     case 0x1644:
     case 0x186c:
@@ -119,7 +119,7 @@ int func_ov002_02284b3c(int player,int flag) {
     case 0x1a23:
     case 0x1a93:
     case 0x1a95:
-     if(func_ov002_021bbf50((1-player))) score-=2; break;
+     if(Ov002_CountMonsters((1-player))) score-=2; break;
     case 0x1524:
     case 0x15e0:
     case 0x1752:
@@ -131,7 +131,7 @@ int func_ov002_02284b3c(int player,int flag) {
     case 0x19c2:
      { for(k=0,p=data_ov002_022cf16c.players[(1-player)&1].slots;k<5;p++,k++) { if(p->card.id && func_ov002_02283908(player,idx,k)) { score--; break; } } } break;
     case 0x1955:
-     if(func_ov002_021bbf50((1-player))==2) { if(func_ov002_021bc22c((1-player),0)) score-=2; } break;
+     if(Ov002_CountMonsters((1-player))==2) { if(Ov002_CountMonstersByPosition((1-player),0)) score-=2; } break;
     case 0x147d:
      score--; break;
     case 0x11cd:
@@ -141,13 +141,13 @@ int func_ov002_02284b3c(int player,int flag) {
      score++; break;
     }
    }
-   if(func_ov002_021c0be4(player,idx)) { score-=3; value=0xffff-value; }
+   if(Ov002_HasPiercingDamage(player,idx)) { score-=3; value=0xffff-value; }
    key=(unsigned short)value | ((unsigned)(unsigned short)score<<16);
    if(key<best) { bestidx=j; best=key; }
   }
   swap=slots[i];slots[i]=slots[bestidx];slots[bestidx]=swap;
  }
- if(func_ov002_021bb068(0x1469)) special=1;
+ if(Ov002_CountActiveCards(0x1469)) special=1;
  {
   int a=0,b=0,c=0;
   {

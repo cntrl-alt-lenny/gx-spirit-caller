@@ -21,9 +21,9 @@ struct F022409ec {
     } f14;
 };
 
-extern void func_ov002_0223dcc0(struct F022409ec *self, unsigned int bit9, unsigned int tag4);
+extern void Ov002_AddTarget(struct F022409ec *self, unsigned int bit9, unsigned int tag4);
 
 int func_ov002_022409ec(struct F022409ec *self) {
-    func_ov002_0223dcc0(self, self->f14.bit9, self->f14.tag4);
+    Ov002_AddTarget(self, self->f14.bit9, self->f14.tag4);
     return 1;
 }

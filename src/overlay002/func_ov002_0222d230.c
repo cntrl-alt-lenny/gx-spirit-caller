@@ -9,8 +9,8 @@ struct Self0222d230 {
 extern char data_ov002_022ce288[];
 
 extern void func_ov002_0226af78(int a, int b);
-extern void func_ov002_021d71e0(int a, int b, int c);
-extern int func_ov002_021e286c(int a);
+extern void Ov002_QueueMoveCopyHandToDeck(int a, int b, int c);
+extern void Ov002_QueueDeckShuffle(int a);
 
 int func_ov002_0222d230(struct Self0222d230 *self) {
     int v = *(int *)(data_ov002_022ce288 + 0x5a8);
@@ -35,8 +35,8 @@ handle_7f:
         unsigned short idx = data_ov002_022cf16c.replyValues[0];
         unsigned int w = *(u32 *)&data_ov002_022cf16c.players[p].hand[idx];
         int bit = (w << 18) >> 31;
-        func_ov002_021d71e0(q, idx, 1);
-        func_ov002_021e286c(bit);
+        Ov002_QueueMoveCopyHandToDeck(q, idx, 1);
+        Ov002_QueueDeckShuffle(bit);
         return 0;
     }
 out:
