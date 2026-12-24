@@ -26,7 +26,7 @@ extern int func_ov002_021b9dec(int,int),func_ov002_021ba1b4(int,int),func_ov002_
 extern int func_ov002_021bd77c(int,int);
 extern int func_ov002_021bb82c(int player, int id);
 extern int func_ov002_021c8860(int player, int slot);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 typedef struct Ov002Node0650 Link;
 typedef void Context;
 extern int func_ov002_021d9688(Link *, Context *);

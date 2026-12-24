@@ -3,7 +3,7 @@
 extern char data_ov002_022d0e6c[];
 
 extern void func_ov002_0226af78(int a, int b);
-extern int func_ov002_021e278c(int a, int b);
+extern void func_ov002_021e278c(int a, int b);
 extern int func_ov002_021e276c(unsigned int bit, unsigned short f0, unsigned int k, unsigned int fld);
 
 struct Slot518 {

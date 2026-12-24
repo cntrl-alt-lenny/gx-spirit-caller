@@ -37,13 +37,13 @@ typedef struct {
     int field_10c;
 } Obj_02067438_t;
 
-extern int func_02055330(Obj_02067438_t *a);
+extern int func_02055330(void);
 extern int func_02066010(Obj_02067438_t *a, int mode);
 extern int func_02066224(Obj_02067438_t *a);
 extern int data_02101798;
 
 int func_02067438(Obj_02067438_t *a) {
-    int now = func_02055330(a);
+    int now = func_02055330();
 
     if (a->field_0 == -1) {
         return now;

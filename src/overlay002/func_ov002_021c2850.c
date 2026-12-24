@@ -22,10 +22,10 @@ typedef struct P {
     u32 pad2 : 2;
 } P;
 
-extern P *func_ov002_021c93f0(int a);
+extern P *func_ov002_021c93f0(int a, int, int);
 extern int func_ov002_021fca38(S *s);
 
-int func_ov002_021c2850(int a, int n, int unused2) {
+int func_ov002_021c2850(int a, int n, int arg2) {
     P *p;
     S s;
     u16 ta, tn;
@@ -33,7 +33,7 @@ int func_ov002_021c2850(int a, int n, int unused2) {
     if (n <= 4) {
         return 0;
     }
-    p = func_ov002_021c93f0(a);
+    p = func_ov002_021c93f0(a, n, arg2);
     ta = a;
     tn = n;
     z = (int *)&s;

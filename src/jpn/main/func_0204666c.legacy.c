@@ -1,0 +1,3 @@
+/* Does nothing: called by func_02047110. The name is the address, so each region has its own file. */
+void func_0204666c(void) {
+}

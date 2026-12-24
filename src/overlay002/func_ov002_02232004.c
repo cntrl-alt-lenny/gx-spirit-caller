@@ -11,11 +11,11 @@ extern void func_ov002_02290500(int a, int b, int (*c)(int,int,int));
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_022592ec(int arg0);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_021e278c(int arg0, int arg1);
+extern void func_ov002_021e278c(int arg0, int arg1);
 extern void func_ov002_0226b258(int player, int slot);
 extern void func_ov002_021d7c1c(void *a, void *b, void *c);
 extern int func_ov002_021d5ca4(int arg0, int arg1, int arg2);
-extern int func_ov002_021d5a6c(int arg0, int arg1, int arg2, int arg3);
+extern void func_ov002_021d5a6c(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_02232004(struct Self *self, int arg1) {
     int selected, mode, value;
     Ov002CardWord *slot;

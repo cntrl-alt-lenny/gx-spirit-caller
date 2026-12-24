@@ -5,25 +5,25 @@ typedef struct { int a, b, count, value; } Input;
 typedef struct { int state, b, count, value, selection; int pad[4]; int previous; } Menu;
 typedef struct { char data[0x54]; } Entry;
 typedef struct { int idx, f4; char pad[0x3c]; Entry entries[60]; } Table;
-extern Table data_ov016_021b95e0;
-extern Entry data_ov016_021b9624[];
+extern Table gOv016_SceneState;
+extern Entry gOv016_Friends[];
 extern char data_ov016_021ba5e0[];
-extern char data_ov016_021bab2c[];
-extern char data_ov016_021bab44[];
+extern char gOv016_NameBuffer[];
+extern char gOv016_TextBuffer[];
 typedef union { int words[128]; short halves[256]; } Display;
-extern Display data_ov016_021bb164;
+extern Display gOv016_FriendInfo;
 extern Display data_ov016_021bb264;
 extern int func_020371b8(int a0, int r1, int r2, int r3);
 extern void func_02094688(void *src, void *dst, int size);
-extern void func_ov016_021b7398(void *a0, void *a1, int a2, char *a3, char *a4);
-extern int func_ov016_021b745c(Input *arg);
+extern void Ov016_DrawRosterRow(void *a0, void *a1, int a2, char *a3, char *a4);
+extern int Ov016_SetScrollBar(Input *arg);
 
-void func_ov016_021b6ea0(Menu *arg) {
-    Table *table = &data_ov016_021b95e0;
+void Ov016_EraseFriend(Menu *arg) {
+    Table *table = &gOv016_SceneState;
     Entry *p;
     int i;
     i = arg->value + arg->selection;
-    p = &data_ov016_021b9624[i];
+    p = &gOv016_Friends[i];
     *(int *)(data_ov016_021ba5e0 + 0x3f4) = 1;
     for (; i < arg->count; i++, p++) {
         if (i == arg->count - 1) MI_CpuFill8(p, 0, 0x54);
@@ -38,23 +38,23 @@ void func_ov016_021b6ea0(Menu *arg) {
         int n;
         arg->selection = 0;
         arg->value = 0;
-        func_ov016_021b745c((Input *)arg);
+        Ov016_SetScrollBar((Input *)arg);
         n = arg->count;
         if (n > 6) {
             p = table->entries;
             for (i = 0; i < (arg->count > 6 ? 6 : arg->count) + 1; p++, i++)
-                func_ov016_021b7398(arg, p, i, data_ov016_021bab44, data_ov016_021bab2c);
+                Ov016_DrawRosterRow(arg, p, i, gOv016_TextBuffer, gOv016_NameBuffer);
         } else {
             if (n < 6)
                 MIi_CpuClearFast(0, (char *)G2S_GetBG2ScrPtr() + ((n * 3 + 1) << 6), 0xc0);
             p = table->entries;
             for (i = 0; i < (arg->count > 6 ? 6 : arg->count); p++, i++)
-                func_ov016_021b7398(arg, p, i, data_ov016_021bab44, data_ov016_021bab2c);
+                Ov016_DrawRosterRow(arg, p, i, gOv016_TextBuffer, gOv016_NameBuffer);
         }
-        data_ov016_021bb164.words[119] = arg->value + arg->selection;
+        gOv016_FriendInfo.words[119] = arg->value + arg->selection;
         data_ov016_021bb264.halves[108] = 1;
-        data_ov016_021bb164.words[120] = -128;
-        data_ov016_021bb164.words[122] = -184;
+        gOv016_FriendInfo.words[120] = -128;
+        gOv016_FriendInfo.words[122] = -184;
     }
     arg->previous = arg->selection;
 }

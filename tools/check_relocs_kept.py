@@ -9,8 +9,9 @@ base. A line of the base must still be there, except:
 
   * the same place still points at the same address, and only the overlay is now
     known: `module:none` or `module:overlays(0,6,9)` became one overlay, in the
-    second case one of the list, that has a symbol at the address. Counted as
-    "overlay named"; whether it is the right overlay needs a reviewer;
+    second case one of the list, that has a symbol at the address. Each is
+    printed as NAMED, old and new: no check sees a wrong overlay here, so a
+    reviewer has to compare each with its proof;
   * the change stands in `tools/relocs_exceptions.txt`, with its reason:
 
         file<TAB>old line<TAB>new line, or `-` for none<TAB>reason
@@ -105,7 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     root = args.root.resolve()
 
-    kept = named = 0
+    kept = 0
+    named: list[str] = []
     listed: list[str] = []
     lost: list[str] = []
     try:
@@ -129,15 +131,17 @@ def main(argv: list[str] | None = None) -> int:
                 elif exceptions.get((name, old), ("",))[0] == new:
                     listed.append(f"{name}: {old} -> {new}: {exceptions[(name, old)][1]}")
                 elif new != "-" and _overlay_named(root, name, old, new):
-                    named += 1
+                    named.append(f"{name}: {old} -> {new}")
                 else:
                     lost.append(f"{name}: {old} -> {new if new != '-' else 'gone'}")
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"check_relocs_kept: no verdict: {exc}", file=sys.stderr)
         return 2
 
-    print(f"check_relocs_kept: since {base[:12]}: {kept} kept, {named} overlay named, "
+    print(f"check_relocs_kept: since {base[:12]}: {kept} kept, {len(named)} overlay named, "
           f"{len(listed)} explained in {EXCEPTIONS}, {len(lost)} lost")
+    for line in named:
+        print(f"  NAMED: {line}")
     for line in listed:
         print(f"  EXPLAINED: {line}")
     for line in lost[:40]:

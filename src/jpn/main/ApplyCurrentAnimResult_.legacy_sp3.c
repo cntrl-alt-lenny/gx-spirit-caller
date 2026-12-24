@@ -3,7 +3,7 @@ typedef struct { int field0; char pad[12]; unsigned short field10; unsigned shor
 typedef struct { int field0; char pad1[8]; unsigned short field0xc; unsigned short field0xe; char pad2[2]; unsigned short field12; } T_0207f914;
 extern int NNS_G2dGetCellDataByIdx(int *o, unsigned a1);
 extern void *NNS_G2dGetAnimCtrlCurrentElement(void *p);
-extern int NNSi_G2dSrtcInitControl(int *p, int x);
+extern void NNSi_G2dSrtcInitControl(int *p, int x);
 extern void NNSi_G2dSrtcSetSRTScale(T_0207f8d8 *p, int a1, int a2);
 extern void NNSi_G2dSrtcSetSRTRotZ(T_0207f8f8 *p, unsigned short value);
 /* No parameter list: the caller sign-extends the coordinates, while the callee's

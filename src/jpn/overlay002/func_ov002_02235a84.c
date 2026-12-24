@@ -7,7 +7,7 @@ extern struct State data_ov002_022ce1a8;
 /* The original forwards incoming r1; the matched callee ignores it. */
 extern int func_ov002_02223c58(void *arg0, int unused);
 extern int func_ov002_021c2e44(int player,int id);
-extern int func_ov002_021d8fd0(int flag,int arg1,int arg2);
+extern void func_ov002_021d8fd0(int flag,int arg1,int arg2);
 extern void func_ov002_0226afc0(int arg0,int arg1,int arg2);
 extern void func_ov002_0226b000(int arg0,int arg1,int arg2,int arg3);
 int func_ov002_02235a84(struct Node *self, int arg1) {

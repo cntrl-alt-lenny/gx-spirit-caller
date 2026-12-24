@@ -18,7 +18,7 @@ extern struct Side data_ov002_022cf08c[];
 extern int func_0202e2a4(int unused0);
 extern int func_ov002_021b8fc8(int arg0, int arg1);
 extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-extern int func_ov002_021d8fd0(int flag, int arg1, int arg2);
+extern void func_ov002_021d8fd0(int flag, int arg1, int arg2);
 extern void func_ov002_021dea38(int a, int b);
 extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
 extern int func_ov002_0223fa60(Self *self, int arg1);

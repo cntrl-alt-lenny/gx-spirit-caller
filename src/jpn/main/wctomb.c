@@ -1,4 +1,4 @@
-typedef void (*Fn02102958)(int, int);
+typedef int (*Fn02102958)(int, int);
 
 typedef struct {
     Fn02102958 f0;
@@ -13,6 +13,6 @@ typedef struct {
 
 extern Data02102958_724c data_02102878;
 
-void wctomb(int a, int b) {
-    data_02102878.vt->f1(a, b);
+int wctomb(int a, int b) {
+    return data_02102878.vt->f1(a, b);
 }

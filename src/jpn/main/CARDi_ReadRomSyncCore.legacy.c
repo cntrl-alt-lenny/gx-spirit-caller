@@ -21,7 +21,7 @@ extern char data_021a8a20[];
 extern int CARDi_ReadFromCache(char *arg0);
 extern unsigned int CARDi_ReadRomIDCore(void);
 extern void CARDi_CheckPulledOutCore(unsigned int value);
-void CARDi_ReadRomSyncCore(void) {
+void CARDi_ReadRomSyncCore(int unused0) {
     char *request = data_021a8a20;
 
 

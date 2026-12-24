@@ -9,8 +9,7 @@ extern int data_ov002_022cd664[];
 
 extern struct Queue data_ov002_022ce870;
 extern struct Flags data_ov002_022cd888;
-/* Original caller sets no arguments for this four-argument forwarding thunk. */
-extern int func_ov002_021ae6c8();
+extern int func_ov002_021ae6c8(void);
 extern int func_ov002_021ae674(void);
 extern void func_ov002_021b1378(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov002_021d46ac(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);

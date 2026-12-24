@@ -21,7 +21,7 @@ typedef struct { unsigned int tile:10, unused:6, attr:16; } Entry;
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 extern void Task_InvokeLocked(void *p);
 extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
-extern int func_0201d910(int a0, int sel, int a2, int a3);
+extern void func_0201d910(int a0, int sel, int a2, int a3);
 void func_0201da1c(Obj *o, Data *d) {
     u16 *src = d->data;
     u16 *buf;

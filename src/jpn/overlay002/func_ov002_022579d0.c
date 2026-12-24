@@ -8,14 +8,14 @@ typedef struct Handler {
 
 extern char data_ov002_022ce1a8[];
 
-extern Handler *func_ov002_0225737c(void);
+extern Handler *func_ov002_0225737c(int);
 
 int func_ov002_022579d0(int a, int b)
 {
     int count = 0;
     Handler *h;
     int i;
-    h = func_ov002_0225737c();
+    h = func_ov002_0225737c(a);
     *(int *)(data_ov002_022ce1a8 + 0x5c0) = 0;
     i = 0;
     if (h != 0 && h->fn != 0) {

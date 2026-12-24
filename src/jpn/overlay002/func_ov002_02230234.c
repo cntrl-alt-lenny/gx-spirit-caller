@@ -11,7 +11,7 @@ extern void func_ov002_022903f0(int player,int id,int (*callback)(int,int,int));
 extern void func_ov002_021ae320(int a,int b);
 extern void func_ov002_02259204(int arg0);
 extern int func_ov002_0225930c(void);
-extern int func_ov002_021e269c(int arg0,int arg1);
+extern void func_ov002_021e269c(int arg0,int arg1);
 extern void func_ov002_021d70f0(int player,int index,unsigned int flag);
 extern int func_ov002_021e277c(int arg0);
 extern void func_ov002_021e2c30(int arg0,int arg1,int arg2);

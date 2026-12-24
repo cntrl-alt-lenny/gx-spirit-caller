@@ -1,13 +1,7 @@
-/* func_ov010_021b277c: two-field setter at offsets 0x14 and 0x18.
- *
- *     str r1, [r0, #0x14]
- *     str r2, [r0, #0x18]
- *     bx  lr
- *
- * Overlay-swap sibling of func_ov015_021b277c.
- */
+#include "../game/ov010_core.h"
 
-void func_ov010_021b277c(void *p, int v1, int v2) {
-    *(int *)((char *)p + 0x14) = v1;
-    *(int *)((char *)p + 0x18) = v2;
+/* callWhen is CALL_ON_RELEASE or CALL_ON_TOUCH. */
+void Ov010_SetButtonCallback(TouchButton *button, void (*callback)(int state), int callWhen) {
+    button->callback = callback;
+    button->callWhen = callWhen;
 }

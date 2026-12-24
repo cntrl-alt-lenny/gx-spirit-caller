@@ -1,4 +1,4 @@
-/* WMi_GetStatusAddress: StyleA -> dc8c() ? 0 : g->f4. */
+/* WMi_GetStatusAddress: StyleA -> WMi_CheckInitialized() ? 0 : g->f4. */
 #include <nitro/wm.h>
 
 extern int *data_021a8c4c;

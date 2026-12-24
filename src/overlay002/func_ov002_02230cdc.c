@@ -16,7 +16,7 @@ extern void func_ov002_021e2b3c(int unused0);
 extern void func_ov002_021e2c5c(int unused0);
 extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
 extern void func_ov002_0226b054(int arg0);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_02230cdc(struct Obj *self) {
     int result, player, idx;
     switch (data_ov002_022ce288.state) {

@@ -11,8 +11,8 @@
  *  .L_020454c8: .word data_0219dacc
  */
 
-extern void (*data_0219dacc)(int, int, int);
+extern int (*data_0219dacc)(int, int, int);
 
-void func_020454ac(int a, int b, int c) {
-    data_0219dacc(a, b, c);
+int func_020454ac(int a, int b, int c) {
+    return data_0219dacc(a, b, c);
 }

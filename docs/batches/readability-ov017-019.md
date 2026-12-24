@@ -20,7 +20,7 @@ Their pointers in .ctor are not counted as data.
 
 `Ov017_OpenList`, `Ov017_RestoreChoice`, `Ov017_ShowStatus` and `Ov017_TryChoice` write
 `gOv017_Player` + 0x100 where the original has the label `data_ov017_021b8994` inside that object, at
-the same address. The Brain added this line for them, after a review:
+the same address. This line covers them:
 
 | Module | Base | Start | End | Evidence |
 |---|---|---|---|---|

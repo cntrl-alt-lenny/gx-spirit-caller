@@ -15,9 +15,9 @@ struct Row {
 };
 
 extern char data_ov002_022cf08c[];
-extern void func_ov002_0220e68c(void);
+extern void func_ov002_0220e68c(struct St *);
 extern int func_ov002_021c8390(int player, int i);
-extern int func_ov002_021d8fd0(int a, int b, int c);
+extern void func_ov002_021d8fd0(int a, int b, int c);
 
 int func_ov002_0221e3a4(struct St *st)
 {
@@ -25,7 +25,7 @@ int func_ov002_0221e3a4(struct St *st)
     int off;
     int total;
     total = 0;
-    func_ov002_0220e68c();
+    func_ov002_0220e68c(st);
     i = total;
     off = i;
     do {

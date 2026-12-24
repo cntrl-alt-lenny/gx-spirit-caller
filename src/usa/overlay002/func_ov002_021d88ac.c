@@ -7,7 +7,7 @@ extern void func_ov002_021e2ca4(int a,int b,int c,int d);
 extern int func_ov002_021de390(int a,int b,int c,int d);
 extern void func_ov002_021d5a90(int a,int b,int c,int d);
 extern int func_ov002_021d5b60(int a,int b,int c,int d);
-extern int func_ov002_021d8fd0(int a,int b,int c);
+extern void func_ov002_021d8fd0(int a,int b,int c);
 extern void func_ov002_021d5a38(int a,int b);
 extern void func_ov002_021d628c(int a,int b,int c);
 extern void func_ov002_02254e14(int a,int b);

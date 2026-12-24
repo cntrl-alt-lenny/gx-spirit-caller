@@ -12,13 +12,13 @@ extern int func_ov002_021ca1d8(int a);
 extern void func_ov002_021d46ac(u16 a0, u16 a1, u16 a2, u16 a3);
 extern void func_ov002_021d86ec(int arg0);
 /* Original supplies only r0-r2; thunk replaces r3. */
-extern int func_ov002_021e1304();
+extern void func_ov002_021e1304();
 extern void func_ov002_021e2728(int player);
 extern int func_ov002_021e277c(int arg0);
 /* Original supplies no arguments to these unused parameters. */
 extern void func_ov002_021e2a4c();
 extern void func_ov002_021e2b6c();
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0222d5dc(struct Obj *self) {
     int i;
     switch (data_ov002_022ce1a8.state) {

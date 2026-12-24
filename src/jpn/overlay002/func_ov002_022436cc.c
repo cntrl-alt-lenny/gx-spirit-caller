@@ -15,7 +15,7 @@ struct S0223dad0 {
 struct GState { char pad[0x5b8]; int state; };
 extern struct GState data_ov002_022ce1a8;
 
-extern int func_ov002_021d8fd0(int flag, int arg1, int arg2);
+extern void func_ov002_021d8fd0(int flag, int arg1, int arg2);
 extern void func_ov002_0223d9e0(struct S0223dad0 *self, unsigned short val);
 extern void func_ov002_0226afc0(int arg0, int arg1, int arg2);
 extern void func_ov002_0226b000(int arg0, int arg1, int arg2, int arg3);

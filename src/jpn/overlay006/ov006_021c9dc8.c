@@ -13,7 +13,7 @@
 
 extern char data_ov006_0225df48[];
 
-int func_ov006_021c9dc8(void) {
+int func_ov006_021c9dc8(int unused0) {
     Fill32(0, data_ov006_0225df48, 0x8c);
     return 1;
 }

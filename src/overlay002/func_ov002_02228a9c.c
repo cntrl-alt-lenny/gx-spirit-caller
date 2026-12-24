@@ -10,7 +10,7 @@ struct Ov002A9cSelf {
 extern int func_ov002_021b99b4(unsigned bit, unsigned field9);
 extern int func_ov002_021d7d0c(void *self, int bit, void *ptr);
 
-int func_ov002_02228a9c(struct Ov002A9cSelf *self) {
+int func_ov002_02228a9c(struct Ov002A9cSelf *self, int unused1) {
     int idx;
     char *ptr;
 

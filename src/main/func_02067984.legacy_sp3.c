@@ -3,7 +3,7 @@
  * func_02067a94 (an externalized j-accumulator step) to get a swap index
  * and swaps sbox[j]/sbox[idx]. Finally derives 5 extra bytes at
  * sbox[0x100..0x104] from early sbox entries. */
-extern void func_02067a4c(void);
+extern void func_02067a4c(unsigned char *);
 extern int func_02067a94(unsigned char *sbox, int j, unsigned char *key,
                           unsigned int keylen, unsigned char *out8, int *outc);
 
@@ -14,7 +14,7 @@ void func_02067984(unsigned char *sbox, unsigned char *key, unsigned int keylen)
     unsigned char local_8;
 
     if (keylen < 1) {
-        func_02067a4c();
+        func_02067a4c(sbox);
         return;
     }
 

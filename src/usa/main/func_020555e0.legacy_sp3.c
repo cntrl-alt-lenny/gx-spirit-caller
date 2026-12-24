@@ -5,7 +5,7 @@ typedef struct {
     int status;
 } State;
 
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern int func_02056810(int *self, int value);
 extern char data_020ffb30[];
 

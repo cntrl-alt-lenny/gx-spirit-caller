@@ -2,7 +2,7 @@
 
 extern void func_ov002_021b90e4(int *dst, const int *src);
 extern int func_ov002_021b9118(int *a, int *b);
-extern void *func_ov002_0229cc4c(void *dst, int size);
+extern void func_ov002_0229cc4c(void *dst, int size);
 int func_ov002_021c3714(int player, int *value) {
     unsigned int index = 0;
     player &= 1;

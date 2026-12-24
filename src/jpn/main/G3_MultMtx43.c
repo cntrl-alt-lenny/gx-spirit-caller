@@ -1,10 +1,10 @@
-/* G3_MultMtx43: write 0x19 to MMIO 0x4000400, tail-call
- * GX_SendFifo48B. Twin of G3_MultMtx33.
- */
+/* G3_MultMtx43: sends the command 0x19 and a matrix of twelve numbers to the 3D engine. */
 
-extern int GX_SendFifo48B(int x);
+#define GX_FIFO 0x04000400
 
-int G3_MultMtx43(int x) {
-    *(volatile int *)0x4000400 = 0x19;
-    return GX_SendFifo48B(x);
+extern void GX_SendFifo48B(const void *src, void *dst);
+
+void G3_MultMtx43(const void *matrix) {
+    *(volatile int *)GX_FIFO = 0x19;
+    GX_SendFifo48B(matrix, (void *)GX_FIFO);
 }

@@ -8,7 +8,7 @@ extern struct State data_ov002_022ce288;
 extern int func_ov002_021f4194(u16 *p);
 extern void func_ov002_0229cf10(char *dst, const char *fmt, int val);
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_022593a8(int a, int b, int c);
+extern void func_ov002_022593a8(int a, int b, int c);
 extern int func_ov002_021f82b8(struct Hdr *p, int side, int idx);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_021d91e0(int a, int b, int c);

@@ -13,7 +13,7 @@ extern int func_ov002_021de408(int,int);
 extern void func_ov002_021e2550(void *,int,int,int);
 extern void func_ov002_021e276c(int,int,int,int);
 extern int func_ov002_021e27c0(int,int);
-extern int func_ov002_021e2b1c(int);
+extern void func_ov002_021e2b1c(int);
 /* Original omits unused argument. */
 extern void func_ov002_021e2b3c();
 /* Original omits unused argument. */
@@ -35,7 +35,7 @@ int func_ov002_0221365c(Card021c1e44 *self) {
   }
   return 0x7f;
  case 0x7f:
-  func_ov002_021e2b3c();
+  func_ov002_021e2b3c(self);
   func_ov002_021de408((int)self,func_ov002_02257750(self,(int (*)(void *,int,int))func_ov002_021f1e94));
   data_ov002_022ce288.index=0;
   return 0x7e;
@@ -61,7 +61,7 @@ int func_ov002_0221365c(Card021c1e44 *self) {
  }
  case 0x7d: {
   int player;
-  func_ov002_021e2c5c();
+  func_ov002_021e2c5c(self);
   player=self->b0;
   func_ov002_021e276c(1-player,self->f0,(u16)(((u8)((data_ov002_022cf16c.turnPlayer==player)+4)<<4)|1),0);
   return 0x7c;

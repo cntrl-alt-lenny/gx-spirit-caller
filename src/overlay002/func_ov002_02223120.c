@@ -5,7 +5,7 @@ struct node { u16 id; u16 player:1; u16 slot:5; u16 unused:10; u16 a:2; u16 flag
 extern int func_ov002_0223df38(void *, int, int *);
 extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int func_ov002_021d5d48();
+extern void func_ov002_021d5d48();
 int func_ov002_02223120(struct node *self) {
     int packed;
     Ov002Slot *e = data_ov002_022cf16c.players[self->player & 1].slots;

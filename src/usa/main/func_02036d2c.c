@@ -8,7 +8,7 @@ extern u8 data_0219b200[];
 extern u8 data_0219b680[];
 extern unsigned int func_02034a34(unsigned int x);
 extern int func_0203537c(Obj_020353cc *self, int idArg);
-extern int func_02035fa4(unsigned char *obj);
+extern void func_02035fa4(unsigned char *obj);
 extern void func_020361fc(struct S0203624c *p, int v);
 extern int func_02036660(int myId, int idx);
 extern void func_020366cc(u8 *, int, int);

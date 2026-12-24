@@ -13,7 +13,7 @@ extern int func_ov002_021c2e44(int player,int id);
 extern int func_ov002_021f4170(int id,int index);
 extern int func_ov002_021ae434(int kind,int a,int b,int c,int d,int mask);
 extern void func_ov002_0226afe0(int arg0,int arg1,int arg2);
-extern int func_ov002_021d8fd0(int flag,int arg1,int arg2);
+extern void func_ov002_021d8fd0(int flag,int arg1,int arg2);
 extern int func_ov002_0222a8e0(struct Node *self);
 extern int func_ov002_02210014(Self02210104 *self,int unused1);
 int func_ov002_02235d1c(struct Node *self,int unused) {

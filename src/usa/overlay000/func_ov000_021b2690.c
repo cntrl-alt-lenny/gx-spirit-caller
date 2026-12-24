@@ -1,6 +1,6 @@
-extern void func_ov012_021ca734(int);
+extern void Ov012_LoadBackground(int);
 
 int func_ov000_021b2690(void) {
-    func_ov012_021ca734(0);
+    Ov012_LoadBackground(0);
     return 1;
 }

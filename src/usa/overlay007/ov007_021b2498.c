@@ -1,8 +1,6 @@
-/* func_ov007_021b2498: constant-one predicate.
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov007_core.h"
 
-int func_ov007_021b2498(void) {
+/* Nothing to free. */
+int Ov007_EndMenu(EffectMenu *menu) {
     return 1;
 }

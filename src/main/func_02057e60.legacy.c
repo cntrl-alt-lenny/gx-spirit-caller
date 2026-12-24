@@ -7,7 +7,7 @@ extern char data_021001cc[];
 extern char data_021000d0[];
 extern char data_021001f0[];
 
-int func_02057e60(void *arg0, void *arg1, int arg2, int arg3) {
+int func_02057e60(void *arg0, void *arg1, int arg2) {
     int result;
 
     if (*(int *)((char *)arg1 + 0x28) == 0) {

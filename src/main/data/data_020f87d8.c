@@ -2,7 +2,7 @@
  * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
  * against config/eur/arm9/relocs.txt for every relocated word (2/6
  * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_ov008_021aeeac.c: func_020211c8(data_020f87d8) -- opaque resource-
+ * Reader: Ov008_StartOpeningScript.c: func_020211c8(data_020f87d8) -- opaque resource-
  * loader pointer arg.
  */
 

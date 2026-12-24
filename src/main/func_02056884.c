@@ -2,7 +2,7 @@ typedef struct Inner { int value; int pad; int a; int b; } Inner;
 typedef struct Item { int value; int pad; Inner *inner; } Item;
 typedef struct Owner { char pad[0x198]; int value; char pad2[0x58]; char buf[0x23c]; volatile int count; } Owner;
 extern int func_0205d6bc(void **pp, int val, int *out);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern int func_02058070(void *ctx, void *buf, char *s);
 extern void func_02058038(void *a0, void *a1, int unused2);
 /* The original passes only one argument to this thunk. */

@@ -1,14 +1,8 @@
-/* func_ov007_021b2998: sibling of func_ov007_021b2468 — same shape,
- * different data target + offsets.
- */
+#include "../game/ov007_core.h"
 
-#include <nitro/mi.h>
-
-extern char data_ov007_0223342c[];
-
-int func_ov007_021b2998(void *obj) {
-    Fill32(0, data_ov007_0223342c, 0x44);
-    *(int *)((char *)obj + 0x8) = 0;
-    *(int *)((char *)obj + 0xc) = 0;
+int Ov007_InitView(EffectView *view) {
+    Fill32(0, &gOv007_View, sizeof(EffectView));
+    view->state = VIEWER_START;
+    view->timer = 0;
     return 1;
 }

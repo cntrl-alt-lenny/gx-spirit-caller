@@ -2,7 +2,7 @@
 
 struct Input { u16 card; u16 player:1; u16 row:5; u16 rest:10; u16 pad:6; u16 number:9; u16 rest4:1; };
 
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 int func_ov002_02213188(struct Input *self) {
  int player=self->player;
  int row=self->row;

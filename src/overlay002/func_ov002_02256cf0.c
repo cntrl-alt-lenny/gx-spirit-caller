@@ -1,7 +1,7 @@
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022d016c[];
 extern int func_ov002_021b9ecc(int, int);
-extern int func_ov002_021d90c0(int, int, int);
+extern void func_ov002_021d90c0(int, int, int);
 extern int func_ov002_021e30b4(int, int, int);
 typedef struct { unsigned int id:13; unsigned int bit:1; unsigned int pad:8; unsigned int index:8; unsigned int rest:2; } Card;
 int func_ov002_02256cf0(void)

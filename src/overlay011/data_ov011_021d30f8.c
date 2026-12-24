@@ -13,7 +13,7 @@
  *
  * Raw address-literal casts, not `extern char X; &X` (this project's
  * usual not-yet-carved-target idiom)
- * -- deliberately, matching the precedent set by data_ov012_021cc180
+ * -- deliberately, matching the precedent set by gOv012_RoomFiles
  * (cm-data-inference-6): an `&symbol` reference makes mwcc emit a real
  * relocation, which places the containing global in `.data` regardless
  * of its `const` qualifier (confirmed against this project's own D-1

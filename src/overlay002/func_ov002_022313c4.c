@@ -39,7 +39,7 @@ int func_ov002_022313c4(struct Entry *self) {
         }
         return 0x7e;
     case 0x7c:
-        func_ov002_021e2c5c();
+        func_ov002_021e2c5c(self);
         return 0;
     }
     return 0;

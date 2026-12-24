@@ -16,12 +16,12 @@
 
 extern int func_020aaddc(const char *s);
 extern void func_02094688(const void *src, void *dst, int n);
-extern void func_0205538c(void *a, void *c, char *buf);
+extern int func_0205538c(void *a, void *c, char *buf);
 extern char data_020ff9d4[];
 extern char data_020ff9dc[];
 extern char data_020ff9e4[];
 
-void func_0204e914(void *a, int b, void *c, char *d) {
+int func_0204e914(void *a, int b, void *c, char *d) {
     char buf[0x200];
     char *buf1 = buf + 1;
     int n;
@@ -38,5 +38,5 @@ void func_0204e914(void *a, int b, void *c, char *d) {
         appendPos[len2] = 0;
     }
 
-    func_0205538c(a, c, buf);
+    return func_0205538c(a, c, buf);
 }

@@ -9,10 +9,10 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int func_020624bc(int x);
-extern int func_02064a2c(int x);
+extern void func_020624bc(int x);
+extern void func_02064a2c(int x);
 
-int func_02062764(int x) {
+void func_02062764(int x) {
     func_020624bc(x);
-    return func_02064a2c(x);
+    func_02064a2c(x);
 }

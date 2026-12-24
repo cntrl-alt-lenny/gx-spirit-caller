@@ -10,11 +10,11 @@ typedef struct {
     char _pad1d[0x1d - 0x1c];
     unsigned char f1d;   /* +0x1d */
 } Obj;
-extern Obj  *func_020522f8(void);
+extern Obj  *func_020522f8(int);
 extern int   func_020522c0(int);
 
 int func_020527a4(int a, int b, int c) {
-    Obj *p = func_020522f8();
+    Obj *p = func_020522f8(a);
     if (func_020522c0(a) == 2)
         return 0;
     p->f04 = b;

@@ -14,12 +14,12 @@ extern void func_ov002_021d1a54(void);
 extern void func_ov002_021d13e0(void);
 extern void func_ov002_021d13b8(void);
 extern void func_ov002_021d1abc(void);
-extern int func_ov002_021d11f0(); /* Original dispatch supplies no arguments to this forwarding thunk. */
-extern int func_ov002_021d1200(); /* Original dispatch supplies no arguments to this forwarding thunk. */
-extern int func_ov002_021d1210(); /* Original dispatch supplies no arguments to this forwarding thunk. */
-extern int func_ov002_021d1220(); /* Original dispatch supplies no arguments to this forwarding thunk. */
-extern int func_ov002_021d1230(); /* Original dispatch supplies no arguments to this forwarding thunk. */
-extern int func_ov002_021d1240(); /* Original dispatch supplies no arguments to this forwarding thunk. */
+extern void func_ov002_021d11f0(void);
+extern void func_ov002_021d1200(void);
+extern void func_ov002_021d1210(void);
+extern void func_ov002_021d1220(void);
+extern void func_ov002_021d1230(void);
+extern void func_ov002_021d1240(void);
 extern void func_ov002_021d1618(void);
 extern void func_ov002_021d1690(void);
 extern void func_ov002_021d1538(void);
@@ -38,8 +38,8 @@ extern void func_ov002_021cb270(void);
 extern void func_ov002_021cb30c(void);
 extern void func_ov002_021d144c(void);
 extern void func_ov002_021d3f9c(void);
-extern int func_ov002_021d45cc(); /* Original dispatch supplies no arguments to this forwarding thunk. */
-extern int func_ov002_021d45dc(); /* Original dispatch supplies no arguments to this forwarding thunk. */
+extern void func_ov002_021d45cc(void);
+extern void func_ov002_021d45dc(void);
 extern void func_ov002_021d45ec(void);
 extern void func_ov002_021d4718(void);
 extern void func_ov002_021cd9d4(void);

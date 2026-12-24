@@ -8,7 +8,7 @@ extern int func_ov002_021c97ac(int a, int b, int c);
 extern int func_ov002_021ca4dc(int a);
 extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);
 extern void func_ov002_021d86ec(int a);
-extern int func_ov002_021e1304();
+extern void func_ov002_021e1304();
 extern void func_ov002_021e267c(int player, int a, int b, int c);
 extern void func_ov002_021e2728(int a);
 int func_ov002_02237024(struct Obj *p) {

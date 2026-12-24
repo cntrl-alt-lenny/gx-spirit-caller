@@ -1,5 +1,5 @@
-/* SOCL_CreateSocket: build via SOCLi_StartupSocket, register a bf94 callback slot
- * against SOCLi_CreateSocketCallBack, then compose through func_0206bdb4. */
+/* SOCL_CreateSocket: build via SOCLi_StartupSocket, make a command packet with
+ * SOCLi_CreateSocketCallBack as its callback, then compose through func_0206bdb4. */
 
 extern void *SOCLi_StartupSocket(void *param0);
 extern void *SOCLi_CreateCommandPacket(void *cb, void *self, int flag);

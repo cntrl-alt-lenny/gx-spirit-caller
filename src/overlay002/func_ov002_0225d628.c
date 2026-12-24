@@ -17,12 +17,12 @@ extern char data_ov002_022cd428[],data_ov002_022cd43c[],data_ov002_022cd440[],da
 extern int func_0202f9e8(int);
 extern int func_ov002_0225a874(void);
 /* These forwarding thunks receive only r0 in the original caller. */
-extern int func_ov002_021ab864();
-extern int func_ov002_021ae3f0();
+extern void func_ov002_021ab864();
+extern void func_ov002_021ae3f0();
 extern int func_ov002_021b34f4(int,int,int,int);
 extern int func_ov002_021b3ecc(int,int,int);
 extern void func_ov002_021d479c(u16,u16,u16,u16);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021df62c(int,int,int);
 extern void func_ov002_021e276c(int,int,int,int);
 extern int func_ov002_021e30b4(int,int,int);

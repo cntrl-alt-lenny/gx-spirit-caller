@@ -11,7 +11,7 @@ struct S02203930 {
 extern int data_ov002_022cd314[];
 extern unsigned short data_ov002_022cf0c2[];
 
-int func_ov002_02203840(void *self) {
+int func_ov002_02203840(void *self, int unused1) {
     struct S02203930 *s = (struct S02203930 *)((char *)self + 2);
     unsigned short val;
 

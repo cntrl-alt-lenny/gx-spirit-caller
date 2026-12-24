@@ -8,10 +8,10 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int NNS_G2dBindAnimCtrl(int x);
-extern int ApplyCurrentAnimResult_(int x);
+extern int NNS_G2dBindAnimCtrl(int x, int);
+extern void ApplyCurrentAnimResult_(int x);
 
-int NNS_G2dSetCellAnimationSequence(int x) {
-    NNS_G2dBindAnimCtrl(x);
-    return ApplyCurrentAnimResult_(x);
+void NNS_G2dSetCellAnimationSequence(int x, int arg1) {
+    NNS_G2dBindAnimCtrl(x, arg1);
+    ApplyCurrentAnimResult_(x);
 }

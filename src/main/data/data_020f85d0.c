@@ -4,11 +4,8 @@
  * local per-file typedef mirrors that precedent. Kind sequence (1,2,6,6)
  * is identical to sibling data_020f8b30.c -- parallel manifests for
  * structurally similar screens, different resource pointers.
- * Consumer: src/overlay008/func_ov008_021b2064.c:14,17,53
- * (already-matched C):
- *     extern int func_020211c8(void *);
- *     extern char data_020f85d0[];
- *     (*(int **)data_ov008_021b270c)[0] = func_020211c8(data_020f85d0);
+ * Consumer: src/overlay008/Ov008_InitInfo.c:
+ *     gOv008_InfoPointer->background = func_020211c8(data_020f85d0);
  * Cross-module reloc: config/eur/arm9/overlays/ov008/relocs.txt:918
  *   `from:0x021b2198 kind:load to:0x020f85d0 module:main`.
  * Entry pointers all confirmed real relocs (config/eur/arm9/relocs.txt:

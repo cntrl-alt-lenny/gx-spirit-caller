@@ -17,11 +17,11 @@
  * get sub+cmp+movle.
  */
 
-extern int func_0202b9ec(void);
+extern int func_0202b9ec(int);
 extern void func_0202ba38(int self, int n);
 
 void func_0202bae4(int self, int arg) {
-    int r = func_0202b9ec() - arg;
+    int r = func_0202b9ec(self) - arg;
     if (r <= 0) r = 0;
     func_0202ba38(self, r);
 }

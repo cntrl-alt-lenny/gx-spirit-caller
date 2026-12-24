@@ -27,13 +27,13 @@ struct S022221a8 {
     unsigned short tag;
 };
 
-extern int func_ov002_022320f0(void *self, int arg);
+extern int func_ov002_022320f0(void *self);
 extern int func_ov002_02211208(void *self, int arg);
 
 int func_ov002_022394c4(struct S022221a8 *self, int arg) {
     switch (self->tag) {
     case 1:
-        return func_ov002_022320f0(self, arg);
+        return func_ov002_022320f0(self);
     case 2:
         return func_ov002_02211208(self, arg);
     }

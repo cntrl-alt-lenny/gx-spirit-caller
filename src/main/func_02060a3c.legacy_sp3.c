@@ -8,7 +8,7 @@ extern char data_021013b8[];
 extern char data_021013d8[];
 extern void *data_0219e518;
 
-int func_02060a3c(void *a0) {
+int func_02060a3c(void *a0, int unused1) {
     int v1 = atol(func_02060c9c(a0, data_021013d8 + 0x4));
     int v2 = atol(func_02060c9c(a0, data_021013b8));
     int retval = func_02060b84(3, v2, 0);

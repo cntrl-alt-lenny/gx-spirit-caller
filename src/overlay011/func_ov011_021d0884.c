@@ -28,7 +28,7 @@ extern void func_ov000_021b0e18(void);
 extern void func_ov011_021d2db8(void);
 extern void func_0202c1ac(void);
 extern void func_02001ba4(void);
-extern int func_02005c60(int kind);
+extern void func_02005c60(int kind);
 
 void func_ov011_021d0884(void) {
     func_020058b4();

@@ -12,8 +12,8 @@ extern int func_ov002_02210104(Self02210104 *self, int unused1);
 extern int func_ov002_021bd030(int self);
 extern void func_ov002_021d7054(int a, int b);
 /* This caller passes three arguments; the thunk ignores its fourth parameter. */
-extern int func_ov002_021d5d48();
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d5d48();
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021de480(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov002_021d479c(u16 a0, u16 a1, u16 a2, u16 a3);
 int func_ov002_02219f7c(Obj *self, int arg1) {

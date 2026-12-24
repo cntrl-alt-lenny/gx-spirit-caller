@@ -5,7 +5,7 @@ extern unsigned char data_ov002_022cf0c8[], data_ov002_022cf08c[];
 extern int data_ov002_022cd65c[];
 extern int func_02031084(int x);
 extern int func_ov002_021b9dec(int player, int slot);
-extern int func_ov002_021b0b24(int self, int arg1);
+extern void func_ov002_021b0b24(int self, int arg1);
 extern void func_ov002_021b1e40(int a0, int a1, int a2, int a3, int a4);
 extern int func_ov002_021b3d7c(int arg0, int arg1, int a2, int a3);
 extern void func_ov002_021b204c(int idx, int val, int flag);

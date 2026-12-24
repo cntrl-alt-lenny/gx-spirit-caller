@@ -1,3 +1,5 @@
+#include <nitro/os_time.h>
+
 typedef struct {
     char pad[0x24];
     long long field24_28;
@@ -5,7 +7,6 @@ typedef struct {
 } Elem020526b8;
 
 extern Elem020526b8 *data_0219e30c;
-extern long long OS_GetTick(Elem020526b8 *, int);
 
 int func_02052644(int idx, int arg1) {
     Elem020526b8 *base = data_0219e30c;
@@ -16,7 +17,7 @@ int func_02052644(int idx, int arg1) {
     }
     elem = &base[idx];
     elem->field2c = arg1;
-    result = OS_GetTick(elem, arg1);
+    result = OS_GetTick();
     elem = &data_0219e30c[idx];
     elem->field24_28 = result;
     return 1;

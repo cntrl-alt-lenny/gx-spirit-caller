@@ -33,7 +33,7 @@ extern void func_ov002_022bdb44(Pair *arr);
 extern int func_0202111c(void),func_02021158(void);
 extern void func_0200ddc4(void),func_0200e9c4(void);
 extern int func_ov002_021b0a30(void);
-extern int func_ov002_022a8c90(int x);
+extern void func_ov002_022a8c90(int x);
 extern void func_ov002_022a59ec(void *p);
 extern void func_ov002_022a2f58(void *p);
 extern void func_ov002_022af304(void *p);

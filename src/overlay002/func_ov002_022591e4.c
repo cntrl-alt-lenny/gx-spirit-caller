@@ -4,7 +4,7 @@ extern int func_ov002_021c9a08();
 
 int func_ov002_022591e4(int a, int b)
 {
-    if (func_ov002_021c9a08() != 0) {
+    if (func_ov002_021c9a08(a, b) != 0) {
         switch (b) {
         case 13:
             if (data_ov002_022d016c.fd04 == 3) {

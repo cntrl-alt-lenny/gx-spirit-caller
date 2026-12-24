@@ -1,4 +1,4 @@
-/* func_ov007_021b2be8: global-table indexed getter (stride 0x20).
+/* Ov007_GetAttackName: global-table indexed getter (stride 0x20).
  *
  *     ldr r0, .L_021b2bf4          ; base = &data_ov007_021b2fbc
  *     ldr r0, [r0, r1, lsl #0x5]   ; r0 = *(int *)(base + idx * 0x20)
@@ -14,7 +14,7 @@
 
 extern char data_ov007_021b2fbc[];
 
-int func_ov007_021b2be8(int _ctx, int idx) {
+int Ov007_GetAttackName(int _ctx, int idx) {
     (void)_ctx;
     return *(int *)(data_ov007_021b2fbc + idx * 0x20);
 }

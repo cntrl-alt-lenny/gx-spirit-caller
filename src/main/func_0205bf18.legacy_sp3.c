@@ -4,7 +4,7 @@ typedef struct { int a,b; } Pair;
 typedef struct { char pad[0x1a0]; int val; char pad2[0x274]; int mode; } Owner;
 typedef struct { int type, x4, x8; Pair key; int x14,x18,value; } Src;
 extern int func_020453e8(int a);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
 extern int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern char data_02100ad4[],data_02100ad8[],data_02100b08[],data_02100b18[],data_02100b2c[],data_02100b40[];

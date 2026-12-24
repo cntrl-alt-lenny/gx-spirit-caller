@@ -7,7 +7,6 @@ typedef struct {
 } Obj02068ab4;
 extern int func_02068578(void *p);
 extern int func_02068ab4(Obj02068ab4 *self, int b, int c);
-/* The original supplies only r0, fewer arguments than the four-argument thunk. */
 extern int atol();
 extern u8 data_02101d60[];
 extern const unsigned short data_020c3754[];

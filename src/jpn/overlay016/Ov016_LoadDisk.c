@@ -1,0 +1,22 @@
+#include "../game/ov016_core.h"
+
+/* Loads the pictures of the duel disk. The colours wait for the vertical blank. */
+void Ov016_LoadDisk(FriendInfo *info, SpriteFiles *paths) {
+    void *colours;
+
+    OS_SPrintf(paths->ncer, gOv016_PathDiskNcer, info->disk);
+    OS_SPrintf(paths->nanr, gOv016_PathDiskNanr, info->disk);
+    OS_SPrintf(paths->ncgr, gOv016_PathDiskNcgr, info->disk);
+    OS_SPrintf(paths->nclr, gOv016_PathDiskNclr, info->disk);
+    if (info->parts[PART_DISK].files[0] != 0) {
+        func_0201eee8(info->parts[PART_DISK].animationBank, info->parts[PART_DISK].sprites,
+            info->parts[PART_DISK].files);
+        info->parts[PART_DISK].files[1] = 0;
+        info->parts[PART_DISK].files[0] = 0;
+    }
+    func_0201e78c();
+    func_0201ef3c(&info->parts[PART_DISK].animationBank, &info->parts[PART_DISK].cellBank,
+        info->parts[PART_DISK].sprites, DISK_PICTURE_OFFSET, PART_DISK * EXTENDED_PALETTE_SIZE,
+        ENGINE_MAIN, paths, 1, -1, info->parts[PART_DISK].files);
+    gOv016_FriendInfoDestructor.palettes[PART_DISK] = func_0201ed90(&colours, paths->nclr);
+}

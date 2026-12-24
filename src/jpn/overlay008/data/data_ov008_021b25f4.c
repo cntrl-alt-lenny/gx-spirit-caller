@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov008_021b25f4 = 0x21;
+int gOv008_CompleteSign = 0x21;

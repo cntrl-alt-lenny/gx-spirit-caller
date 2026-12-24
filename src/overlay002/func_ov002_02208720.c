@@ -5,9 +5,9 @@
 typedef unsigned short u16;
 struct S02208720 { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char data_ov002_022cf17c[];
-extern int func_ov002_021ff3bc(struct S02208720 *self, int arg1, int v);
+extern int func_ov002_021ff3bc(struct S02208720 *self, int arg1);
 int func_ov002_02208720(struct S02208720 *self, int arg1) {
     unsigned int v = *(unsigned int *)(data_ov002_022cf17c + (self->bit0 & 1) * 0x868);
     if (v < 4) return 0;
-    return func_ov002_021ff3bc(self, arg1, (int)v);
+    return func_ov002_021ff3bc(self, arg1);
 }

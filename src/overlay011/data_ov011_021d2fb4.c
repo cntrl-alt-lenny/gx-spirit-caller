@@ -23,8 +23,8 @@
  * compile into ONE shared section with declaration order preserved.
  * This is therefore purely a "top-level array-typed global" mwcc
  * quirk; every other composed file this wave uses struct types already
- * (even for its array MEMBERS, e.g. data_ov016_021b9374.c's
- * `Ov016TouchCellSm data_ov016_021b937e[3]`), which is why only this
+ * (even for its array MEMBERS, e.g. gOv016_RosterBackButton.c's
+ * `Ov016TouchCellSm gOv016_RosterButtons[3]`), which is why only this
  * pair hit it.
  *
  * Section: config/eur/arm9/overlays/ov011/delinks.txt:2 confirms

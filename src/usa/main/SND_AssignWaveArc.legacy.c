@@ -1,7 +1,7 @@
 #include <nitro/os_cache.h>
 
-extern int func_020951dc(void);
-extern int func_020951f0(void);
+extern void func_020951dc(void);
+extern void func_020951f0(void);
 
 typedef struct Node {
     int f0;

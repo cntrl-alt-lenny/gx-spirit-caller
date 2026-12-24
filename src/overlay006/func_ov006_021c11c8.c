@@ -12,7 +12,7 @@ extern char data_ov006_021cdd30[];
 extern char data_ov006_021cdd48[];
 extern char data_ov006_021cdd60[];
 
-int func_ov006_021c11c8(void) {
+int func_ov006_021c11c8(int unused0) {
     char cmd[40];
     int h;
 

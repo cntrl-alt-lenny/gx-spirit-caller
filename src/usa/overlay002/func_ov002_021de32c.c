@@ -5,11 +5,11 @@ typedef struct {
     int zero1, zero2, zero3, zero4, zero5;
 } arg_struct_t;
 
-extern void func_ov002_021de044(arg_struct_t *s, int c, int p3, int p4);
+extern unsigned int func_ov002_021de044(arg_struct_t *s, int c, int p3, int p4);
 
-void func_ov002_021de32c(int a, int b, int c) {
+unsigned int func_ov002_021de32c(int a, int b, int c) {
     arg_struct_t s = {0};
     s.b = (unsigned short)b;
     s.bit0 = (unsigned short)a;
-    func_ov002_021de044(&s, c, 0xe, 2);
+    return func_ov002_021de044(&s, c, 0xe, 2);
 }

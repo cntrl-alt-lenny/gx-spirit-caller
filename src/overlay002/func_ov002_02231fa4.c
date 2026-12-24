@@ -8,7 +8,7 @@ extern int func_ov002_0220e75c(struct S *self, int p1);
 int func_ov002_02231fa4(struct S *self, int p1) {
     switch (data_ov002_022ce288.mode) {
     case 0x80:
-        func_ov002_021df818(self, 1 - self->bit0, func_ov002_022577dc() * 1000);
+        func_ov002_021df818(self, 1 - self->bit0, func_ov002_022577dc(self) * 1000);
         return 0x7f;
     case 0x7f:
         return func_ov002_0220e75c(self, p1);

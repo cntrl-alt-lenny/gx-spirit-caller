@@ -5,51 +5,51 @@
     .data       start:0x021b8f80 end:0x021b9740 kind:data align:32
     .bss        start:0x021b9740 end:0x021bb4c0 kind:bss align:32
 
-src/overlay016/func_ov016_021b2280.c:
+src/overlay016/Ov016_SwapFriends.c:
     complete
     .text start:0x021b2280 end:0x021b22c8
 
-src/overlay016/func_ov016_021b22c8.c:
+src/overlay016/Ov016_CompareFriends.c:
     complete
     .text start:0x021b22c8 end:0x021b22d8
 
-src/overlay016/func_ov016_021b22d8.c:
+src/overlay016/Ov016_SortFriends.c:
     complete
     .text start:0x021b22d8 end:0x021b23b4
 
-src/overlay016/func_ov016_021b23b4.c:
+src/overlay016/Ov016_SortRoster.c:
     complete
     .text start:0x021b23b4 end:0x021b23f0
 
-src/overlay016/func_ov016_021b23f0.c:
+src/overlay016/Ov016_InitFriendMenu.c:
     complete
     .text start:0x021b23f0 end:0x021b2788
 
-src/overlay016/func_ov016_021b2788.c:
+src/overlay016/Ov016_UpdateFriendMenu.c:
     complete
     .text start:0x021b2788 end:0x021b27cc
 
-src/overlay016/func_ov016_021b27cc.c:
+src/overlay016/Ov016_FinishFriendMenu.c:
     complete
     .text start:0x021b27cc end:0x021b2824
 
-src/overlay016/func_ov016_021b2824.c:
+src/overlay016/Ov016_RunFriendMenuScene.c:
     complete
     .text start:0x021b2824 end:0x021b287c
 
-src/overlay016/func_ov016_021b287c.c:
+src/overlay016/Ov016_IsTouchInRect.c:
     complete
     .text start:0x021b287c end:0x021b28f4
 
-src/overlay016/func_ov016_021b28f4.c:
+src/overlay016/Ov016_IsReleaseInRect.c:
     complete
     .text start:0x021b28f4 end:0x021b296c
 
-src/overlay016/func_ov016_021b296c.c:
+src/overlay016/Ov016_DrawCentredSpriteText.c:
     complete
     .text start:0x021b296c end:0x021b2a8c
 
-src/overlay016/func_ov016_021b2a8c.c:
+src/overlay016/Ov016_AddTextSprites.c:
     complete
     .text start:0x021b2a8c end:0x021b2b24
 
@@ -67,48 +67,48 @@ src/overlay016/ov016_stubs_b2b24.c:
 
 
 
-src/overlay016/func_ov016_021b2b2c.c:
+src/overlay016/Ov016_InitMenu.c:
     complete
     .text start:0x021b2b2c end:0x021b2cf4
 
-src/overlay016/func_ov016_021b2cf4.c:
+src/overlay016/Ov016_FreeMenu.c:
     complete
     .text start:0x021b2cf4 end:0x021b2d4c
 
-src/overlay016/func_ov016_021b2d4c.c:
+src/overlay016/ov016_menu.c:
     complete
     .text start:0x021b2d4c end:0x021b32f0
     .data start:0x021b9000 end:0x021b9020
 
-src/overlay016/func_ov016_021b32f0.c:
+src/overlay016/Ov016_DoMenuAction.c:
     complete
     .text start:0x021b32f0 end:0x021b3498
 
-src/overlay016/func_ov016_021b3498.c:
+src/overlay016/Ov016_AddSprite.c:
     complete
     .text start:0x021b3498 end:0x021b3560
 
-src/overlay016/func_ov016_021b3560.c:
+src/overlay016/Ov016_AddSpriteAt.c:
     complete
     .text start:0x021b3560 end:0x021b3594
 
-src/overlay016/func_ov016_021b3594.c:
+src/overlay016/Ov016_AddButtonSprite.c:
     complete
     .text start:0x021b3594 end:0x021b35dc
 
-src/overlay016/func_ov016_021b35dc.c:
+src/overlay016/Ov016_ClearPage.c:
     complete
     .text start:0x021b35dc end:0x021b3650
 
-src/overlay016/func_ov016_021b3650.c:
+src/overlay016/Ov016_LoadMenuPage.c:
     complete
     .text start:0x021b3650 end:0x021b398c
 
-src/overlay016/func_ov016_021b398c.c:
+src/overlay016/Ov016_LoadSprites.c:
     complete
     .text start:0x021b398c end:0x021b39e4
 
-src/overlay016/func_ov016_021b39e4.c:
+src/overlay016/Ov016_DrawMenuHelp.c:
     complete
     .text start:0x021b39e4 end:0x021b3a70
 
@@ -126,55 +126,55 @@ src/overlay016/ov016_stubs_b3a70.c:
 
 
 
-src/overlay016/func_ov016_021b3a78.c:
+src/overlay016/Ov016_SplitFriendCode.c:
     complete
     .text start:0x021b3a78 end:0x021b3b14
 
-src/overlay016/func_ov016_021b3b14.c:
+src/overlay016/Ov016_OpenCodeInput.c:
     complete
     .text start:0x021b3b14 end:0x021b4204
 
-src/overlay016/func_ov016_021b4204.c:
+src/overlay016/Ov016_CloseCodeInput.c:
     complete
     .text start:0x021b4204 end:0x021b423c
 
-src/overlay016/func_ov016_021b423c.c:
+src/overlay016/Ov016_AddCodeSprites.c:
     complete
     .text start:0x021b423c end:0x021b47c8
 
-src/overlay016/func_ov016_021b47c8.c:
+src/overlay016/Ov016_UpdateCodeInput.c:
     complete
     .text start:0x021b47c8 end:0x021b4c14
 
-src/overlay016/func_ov016_021b4c14.sp1p2.c:
+src/overlay016/Ov016_PressCodeKey.sp1p2.c:
     complete
     .text start:0x021b4c14 end:0x021b509c
 
-src/overlay016/func_ov016_021b509c.c:
+src/overlay016/Ov016_AddCodeSprite.c:
     complete
     .text start:0x021b509c end:0x021b5154
 
-src/overlay016/func_ov016_021b5154.c:
+src/overlay016/Ov016_AddCodeSpriteAt.c:
     complete
     .text start:0x021b5154 end:0x021b5188
 
-src/overlay016/func_ov016_021b5188.c:
+src/overlay016/Ov016_AddCodeDigits.c:
     complete
     .text start:0x021b5188 end:0x021b5244
 
-src/overlay016/func_ov016_021b5244.c:
+src/overlay016/Ov016_IsCodeKeyReleased.c:
     complete
     .text start:0x021b5244 end:0x021b5284
 
-src/overlay016/func_ov016_021b5284.c:
+src/overlay016/Ov016_FindTouchedCodeKey.c:
     complete
     .text start:0x021b5284 end:0x021b5390
 
-src/overlay016/func_ov016_021b5390.c:
+src/overlay016/Ov016_GetChosenKey.c:
     complete
     .text start:0x021b5390 end:0x021b5414
 
-src/overlay016/func_ov016_021b5414.c:
+src/overlay016/Ov016_GetKeyButton.c:
     complete
     .text start:0x021b5414 end:0x021b5424
 
@@ -182,7 +182,7 @@ src/overlay016/func_ov016_021b5414.c:
 
 
 
-src/overlay016/func_ov016_021b5424.c:
+src/overlay016/Ov016_PulseColours.c:
     complete
     .text start:0x021b5424 end:0x021b553c
 
@@ -200,19 +200,19 @@ src/overlay016/ov016_stubs_b553c.c:
 
 
 
-src/overlay016/func_ov016_021b5544.c:
+src/overlay016/Ov016_OpenDialog.c:
     complete
     .text start:0x021b5544 end:0x021b5a28
 
-src/overlay016/func_ov016_021b5a28.c:
+src/overlay016/Ov016_CloseDialog.c:
     complete
     .text start:0x021b5a28 end:0x021b5a6c
 
-src/overlay016/func_ov016_021b5a6c.c:
+src/overlay016/Ov016_UpdateDialog.c:
     complete
     .text start:0x021b5a6c end:0x021b5dd0
 
-src/overlay016/func_ov016_021b5dd0.c:
+src/overlay016/Ov016_AddDialogSprites.c:
     complete
     .text start:0x021b5dd0 end:0x021b5fa8
 
@@ -230,59 +230,59 @@ src/overlay016/ov016_stubs_b5fa8.c:
 
 
 
-src/overlay016/func_ov016_021b5fb0.c:
+src/overlay016/Ov016_DrawNumber.c:
     complete
     .text start:0x021b5fb0 end:0x021b6074
 
-src/overlay016/func_ov016_021b6074.c:
+src/overlay016/Ov016_AddNumberSprite.c:
     complete
     .text start:0x021b6074 end:0x021b60cc
 
-src/overlay016/func_ov016_021b60cc.c:
+src/overlay016/Ov016_DrawSpriteText.c:
     complete
     .text start:0x021b60cc end:0x021b61dc
 
-src/overlay016/func_ov016_021b61dc.c:
+src/overlay016/Ov016_OpenRoster.c:
     complete
     .text start:0x021b61dc end:0x021b6324
 
-src/overlay016/func_ov016_021b6324.c:
+src/overlay016/Ov016_CloseRoster.c:
     complete
     .text start:0x021b6324 end:0x021b6350
 
-src/overlay016/func_ov016_021b6350.c:
+src/overlay016/Ov016_AddRosterSprites.c:
     complete
     .text start:0x021b6350 end:0x021b6688
 
-src/overlay016/func_ov016_021b6688.c:
+src/overlay016/Ov016_UpdateRoster.c:
     complete
     .text start:0x021b6688 end:0x021b6f08
 
-src/overlay016/func_ov016_021b6f08.c:
+src/overlay016/Ov016_DoRosterAction.c:
     complete
     .text start:0x021b6f08 end:0x021b700c
 
-src/overlay016/func_ov016_021b700c.c:
+src/overlay016/Ov016_EraseFriend.c:
     complete
     .text start:0x021b700c end:0x021b7230
 
-src/overlay016/func_ov016_021b7230.c:
+src/overlay016/Ov016_LoadRosterGraphics.c:
     complete
     .text start:0x021b7230 end:0x021b7504
 
-src/overlay016/func_ov016_021b7504.c:
+src/overlay016/Ov016_DrawRosterRow.c:
     complete
     .text start:0x021b7504 end:0x021b75c8
 
-src/overlay016/func_ov016_021b75c8.c:
+src/overlay016/Ov016_SetScrollBar.c:
     complete
     .text start:0x021b75c8 end:0x021b7694
 
-src/overlay016/func_ov016_021b7694.c:
+src/overlay016/Ov016_GetTouchedRow.c:
     complete
     .text start:0x021b7694 end:0x021b7718
 
-src/overlay016/func_ov016_021b7718.c:
+src/overlay016/Ov016_SendFriendPalettes.c:
     complete
     .text start:0x021b7718 end:0x021b77c4
 
@@ -294,23 +294,23 @@ src/overlay016/ov016_stubs_b77c4.c:
 
 
 
-src/overlay016/func_ov016_021b77cc.c:
+src/overlay016/Ov016_InitFriendInfo.c:
     complete
     .text start:0x021b77cc end:0x021b7fbc
 
-src/overlay016/func_ov016_021b7fbc.c:
+src/overlay016/Ov016_FreeFriendInfo.c:
     complete
     .text start:0x021b7fbc end:0x021b8040
 
-src/overlay016/func_ov016_021b8040.c:
+src/overlay016/Ov016_AddFriendSprites.c:
     complete
     .text start:0x021b8040 end:0x021b82e4
 
-src/overlay016/func_ov016_021b82e4.c:
+src/overlay016/Ov016_UpdateFriendInfo.c:
     complete
     .text start:0x021b82e4 end:0x021b83a0
 
-src/overlay016/func_ov016_021b83a0.c:
+src/overlay016/Ov016_DrawFriendInfo.c:
     complete
     .text start:0x021b83a0 end:0x021b8774
 
@@ -318,35 +318,35 @@ src/overlay016/func_ov016_021b8774.c:
     complete
     .text start:0x021b8774 end:0x021b894c
 
-src/overlay016/func_ov016_021b894c.c:
+src/overlay016/Ov016_LoadFace.c:
     complete
     .text start:0x021b894c end:0x021b8a30
 
-src/overlay016/func_ov016_021b8a30.c:
+src/overlay016/Ov016_LoadHair.c:
     complete
     .text start:0x021b8a30 end:0x021b8b10
 
-src/overlay016/func_ov016_021b8b10.c:
+src/overlay016/Ov016_LoadClothes.c:
     complete
     .text start:0x021b8b10 end:0x021b8bf4
 
-src/overlay016/func_ov016_021b8bf4.c:
+src/overlay016/Ov016_LoadDisk.c:
     complete
     .text start:0x021b8bf4 end:0x021b8cd8
 
-src/overlay016/func_ov016_021b8cd8.c:
+src/overlay016/Ov016_LoadSpirit.c:
     complete
     .text start:0x021b8cd8 end:0x021b8de8
 
-src/overlay016/data_ov016_021b8df8.c:
+src/overlay016/gOv016_CursorColours.c:
     complete
     .rodata start:0x021b8df8 end:0x021b8e04
 
-src/overlay016/data_ov016_021b8e34.c:
+src/overlay016/gOv016_ScrollBarAreas.c:
     complete
     .rodata start:0x021b8e34 end:0x021b8e5c
 
-src/overlay016/data_ov016_021b8e5c.c:
+src/overlay016/gOv016_FloatOffsets.c:
     complete
     .rodata start:0x021b8e5c end:0x021b8e7c
 
@@ -420,23 +420,23 @@ src/overlay016/sinit_ov016_021b8f2c.c:
 
 
 
-src/overlay016/data_ov016_021b8f80.c:
+src/overlay016/gOv016_FriendMenuSteps.c:
     complete
     .data start:0x021b8f80 end:0x021b8f90
 
-src/overlay016/data/data_ov016_021b9184.c:
+src/overlay016/data/gOv016_CodeButtons.c:
     complete
     .data start:0x021b9184 end:0x021b9198
 
-src/overlay016/data/data_ov016_021b9198.c:
+src/overlay016/data/gOv016_RightButton.c:
     complete
     .data start:0x021b9198 end:0x021b91ac
 
-src/overlay016/data_ov016_021b91ac.c:
+src/overlay016/gOv016_EraseAllButton.c:
     complete
     .data start:0x021b91ac end:0x021b921c
 
-src/overlay016/data/data_ov016_021b9374.c:
+src/overlay016/data/gOv016_RosterBackButton.c:
     complete
     .data start:0x021b9374 end:0x021b939c
 
@@ -444,7 +444,7 @@ src/overlay016/data_ov016_021b940c.c:
     complete
     .data start:0x021b940c end:0x021b941c
 
-src/overlay016/data_ov016_021b9740.c:
+src/overlay016/gOv016_SceneState.c:
     complete
     .bss start:0x021b9740 end:0x021b9748
 
@@ -452,7 +452,7 @@ src/overlay016/bss/data_ov016_bss.s:
     complete
     .bss start:0x021b9748 end:0x021b9784
 
-src/overlay016/data_ov016_021b9784.c:
+src/overlay016/gOv016_Friends.c:
     complete
     .bss start:0x021b9784 end:0x021ba740
 
@@ -460,7 +460,7 @@ src/overlay016/bss/data_ov016_bss_2.s:
     complete
     .bss start:0x021ba740 end:0x021babec
 
-src/overlay016/data_ov016_021babec.c:
+src/overlay016/gOv016_CodeInput.c:
     complete
     .bss start:0x021babec end:0x021bac2c
 

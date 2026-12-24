@@ -2,10 +2,10 @@
 
         .bss
 
-        .global data_ov007_02233420
-data_ov007_02233420:
+        .global gOv007_ViewDestructor
+gOv007_ViewDestructor:
         .space 0xc
-        .global data_ov007_0223342c
-data_ov007_0223342c:
+        .global gOv007_View
+gOv007_View:
         .space 0x54
 

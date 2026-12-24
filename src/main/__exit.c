@@ -11,7 +11,7 @@ extern int data_021a9f30[];
 extern Callback data_021a9f40[];
 extern int func_020a70fc(void *p);
 extern void func_020b4314(void *p);
-void __exit(void) {
+void __exit(int unused0) {
     if (OS_TryLockMutex(&data_021aa088) == 0) {
         data_021aa040 = *(int *)(*(char **)(data_021a63d0 + 4) + 0x6c);
         data_021aa064 = 1;

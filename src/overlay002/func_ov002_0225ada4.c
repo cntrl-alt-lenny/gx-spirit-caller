@@ -8,7 +8,7 @@ extern int func_ov002_021be384(int,int,int);
 extern int func_ov002_021bf294(int,int,int,int,int);
 extern void func_ov002_021d479c(unsigned short,unsigned short,unsigned short,unsigned short);
 extern void func_ov002_021d5b80(int,int,int,int);
-extern int func_ov002_021d90c0(int,int,int);
+extern void func_ov002_021d90c0(int,int,int);
 extern void func_ov002_022592b8(int);
 extern int func_ov002_0225a0e0(int);
 extern int func_ov002_02266220(int);

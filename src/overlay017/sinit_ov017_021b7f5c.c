@@ -1,4 +1,4 @@
-/* Constructs gOv017_Menu before the program starts and registers its destructor.
+/* Constructs gOv017_Menu when the overlay is loaded and registers its destructor.
  * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>

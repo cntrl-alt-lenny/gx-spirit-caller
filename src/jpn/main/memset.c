@@ -7,9 +7,9 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern void func_020a738c(int x);
+extern void func_020a738c(int x, int, int);
 
 void *memset(void *x, int value, int size) {
-    func_020a738c((int)x);
+    func_020a738c((int)x, value, size);
     return x;
 }

@@ -10,10 +10,10 @@ struct ce288 { char _pad[1472]; int f1472; };
 
 extern struct ce288 data_ov002_022ce1a8;
 extern unsigned int data_ov002_022cf0cc[];
-extern struct obj *func_ov002_0225737c(void);
+extern struct obj *func_ov002_0225737c(int);
 
 int func_ov002_02257564(int arg0, int arg1, int arg2) {
-    struct obj *r = func_ov002_0225737c();
+    struct obj *r = func_ov002_0225737c(arg0);
     int ret = 1;
     if (r != 0 && r->f8 != 0) {
         data_ov002_022ce1a8.f1472 = 1;

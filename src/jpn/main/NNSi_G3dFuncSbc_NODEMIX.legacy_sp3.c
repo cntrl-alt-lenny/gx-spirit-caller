@@ -61,8 +61,8 @@ struct Context {
 extern CachedMtx data_021a2e40[];
 extern CachedNrm data_021a2e80[];
 
-extern int G3_MultMtx33(int x);
-extern int G3_MultMtx43(int x);
+extern void G3_MultMtx33(int x);
+extern void G3_MultMtx43(int x);
 extern int G3X_GetVectorMtx(int *out);
 
 #define REG_MTX_MODE (*(volatile u32 *)0x04000440)

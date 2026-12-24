@@ -18,7 +18,7 @@ extern void *func_02006c0c(void *, int, int);
 extern void Task_Invoke(void *);
 extern int func_02037208(int, int, int, int);
 extern void func_ov002_0229a414(int flag);
-extern void func_ov002_022a392c(void);
+extern void func_ov002_022a392c(int *);
 extern void func_ov002_022a3f44(void);
 extern void func_ov002_022a4874(int *p);
 extern void func_ov002_022a4c90(int *p);
@@ -33,7 +33,7 @@ void func_ov002_022a57b8(int *p, unsigned int state, int index) {
     p[2] = 0;
     p[3] = 0;
     switch (state) {
-    case 1: func_ov002_022a392c(); break;
+    case 1: func_ov002_022a392c(p); break;
     case 2: func_ov002_022a3f44(); break;
     case 3: func_ov002_022a4874(p); break;
     case 4: func_ov002_022a4c90(p); break;

@@ -6,8 +6,8 @@
  *     bx  ip
  */
 
-extern void DWC_CheckValidConsole(void *p);
+extern int DWC_CheckValidConsole(void *p);
 
-void func_020331f8(void *p) {
-    DWC_CheckValidConsole((char *)p + 0xe3c);
+int func_020331f8(void *p) {
+    return DWC_CheckValidConsole((char *)p + 0xe3c);
 }

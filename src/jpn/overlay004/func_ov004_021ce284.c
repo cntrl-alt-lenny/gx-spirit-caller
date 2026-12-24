@@ -26,20 +26,20 @@ int func_ov004_021ce284(Ov004Record *p) {
         if (!DWC_IsValidFriendData(q)) break;
     }
     if (i < 60) {
-        p->active = 1;
+        p->isUsed = 1;
         func_02094688(p, &base->records[i], 0x54);
         return i;
     }
     best = -1;
     min = 0xffffffff;
     for (i = 0; i < 60; i++) {
-        unsigned value = base->records[i].time;
+        unsigned value = base->records[i].lastMet;
         if (value < min) {
             best = i;
             min = value;
         }
     }
-    p->active = 1;
+    p->isUsed = 1;
     func_02094688(p, &base->records[best], 0x54);
     return best;
 }

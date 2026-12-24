@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_ov015_021b5c20
-data_ov015_021b5c20:
+        .global gOv015_ScrollBarDestructor
+gOv015_ScrollBarDestructor:
         .space 0xc

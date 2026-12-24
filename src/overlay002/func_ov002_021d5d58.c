@@ -2,7 +2,7 @@
 
 extern int func_ov002_021b9ecc(int a, int b);
 extern void func_ov002_021d479c(u16 a, u16 b, u16 c, u16 d);
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 extern int func_ov002_021d9144(int arg0, int arg1, int arg2);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
 extern void func_ov002_021e2d94(int arg0, int arg1, int arg2, int arg3);

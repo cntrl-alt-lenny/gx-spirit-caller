@@ -1,0 +1,118 @@
+#include <nitro/fx_mtx.h>
+#include <nitro/types.h>
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+
+typedef struct {
+ void *task; int f4,f8,fc; short f10,f12;
+ unsigned short bg:4,enable:1,unused:11;
+ unsigned short f16;
+ unsigned int low:14,bank:3,high:15;
+ unsigned int a:8,b:8; char pad[8];
+} Obj;
+extern int func_0201d428(Obj *);
+extern int func_0201e564(Obj *);
+extern void *func_02006bf0(void *,int,int);
+extern void Task_Invoke(void *);
+extern int func_020371b8(int,int,int,int);
+extern int func_0208ce70(void);
+extern int func_0208ce5c(void);
+extern void func_0208b008(int,int,int);
+extern void G2x_SetBGyAffine_(u32,const struct Mtx22 *,fx32,fx32,fx32,fx32);
+extern void func_ov002_022b2ef8(char *,int);
+extern char data_ov002_022cbe90[],data_ov002_022cbeac[],data_ov002_022cbec8[],data_ov002_022cbee0[];
+extern char data_ov002_022d0ed4[],data_ov002_022d0ef4[],data_ov002_022d1a18[];
+#define H(a) (*(volatile unsigned short *)(a))
+#define W(a) (*(volatile unsigned int *)(a))
+void func_ov002_022a50d0(int *p) {
+ void *file;
+ int height=0;
+ int sub=0;
+ struct Mtx22 m;
+ Obj o;
+ int n,remaining,half,y,scale;
+ unsigned int planes;
+ file=0;
+ switch(p[0]) {
+ case 6: file=data_ov002_022cbe90; height=48; break;
+ case 7: file=data_ov002_022cbeac; height=40; break;
+ case 8: file=data_ov002_022cbec8; sub=1; height=40; break;
+ case 9: file=data_ov002_022cbee0; sub=1; height=40; break;
+ }
+ switch(p[2]) {
+ case 0:
+  if (++p[3]<4) return;
+  p[2]++; p[3]=0; break;
+ case 1:
+  func_0208ce70(); func_0208ce5c(); GX_SetBankForBG(0x60);
+  GX_SetGraphicsMode(1,5,1);
+  H(0x0400000c)&=~3;
+  H(0x0400000c)=(H(0x0400000c)&0x43)|0x4700;
+  MIi_CpuClearFast(0,G2_GetBG2ScrPtr(),0x800);
+  if(sub) {
+   GXS_SetGraphicsMode(5);
+   H(0x0400100c)&=~3;
+   H(0x0400100c)=(H(0x0400100c)&0x43)|0x5e10;
+   MIi_CpuClearFast(0,G2S_GetBG2ScrPtr(),0x800);
+  }
+  func_0201d428(&o);
+  o.task=func_02006bf0(file,4,0);
+  o.bg=2; o.f8=0; o.fc=0; o.enable=0; o.f10=0;
+  func_0201e564(&o);
+  if(sub) {o.bg=7; o.enable=1; o.bank=7; o.f10=0x200; func_0201e564(&o);}
+  Task_Invoke(o.task);
+  func_0208b008((int)&m,0xc00,0xc00);
+  half=height/2; y=-(0x60-half);
+  G2x_SetBGyAffine_((u32)data_ov002_022d0ed4,&m,0x80,half,0,y);
+  H(0x04000050)=0;
+  if(sub) {G2x_SetBGyAffine_((u32)data_ov002_022d0ef4,&m,0x80,half,0,y); H(0x04001050)=0;}
+  p[2]++; p[3]=0;
+  switch(p[0]) {
+  case 7: func_020371b8(0x8b,-1,0,1); break;
+  case 6: func_020371b8(0x8d,-1,0,1); break;
+  case 8: case 9: func_020371b8(0x8c,-1,0,1); break;
+  }
+  break;
+ case 2:
+  n=p[3]+1; remaining=16-n; scale=0x1000-(remaining<<11)/16;
+  p[3]=n;
+  func_0208b008((int)&m,scale,scale);
+  half=height/2; y=-(0x60-half);
+  G2x_SetBGyAffine_((u32)data_ov002_022d0ed4,&m,0x80,half,0,y);
+  G2x_SetBlendAlpha_((int *)0x04000050,4,0x3f,n,remaining);
+  planes=(W(0x04000000)&0x1f00)>>8;
+  W(0x04000000)=(W(0x04000000)&~0x1f00)|((planes|4)<<8);
+  if(sub) {
+   G2x_SetBGyAffine_((u32)data_ov002_022d0ef4,&m,0x80,half,0,y);
+   G2x_SetBlendAlpha_((int *)0x04001050,4,0x3f,n,remaining);
+   planes=(W(0x04001000)&0x1f00)>>8;
+   W(0x04001000)=(W(0x04001000)&~0x1f00)|((planes|4)<<8);
+  }
+  if(p[3]<16) return;
+  p[2]++; p[3]=0; break;
+ case 3:
+  if(++p[3]<100) return;
+  p[2]++; p[3]=0; break;
+ case 4:
+  p[3]++; n=16-p[3]; remaining=16-n;
+  G2x_SetBlendAlpha_((int *)0x04000050,4,0x3f,n,remaining);
+  if(sub) G2x_SetBlendAlpha_((int *)0x04001050,4,0x3f,n,remaining);
+  if(p[3]<16) return;
+  p[2]++; p[3]=0; break;
+ case 5:
+  planes=(W(0x04000000)&0x1f00)>>8;
+  W(0x04000000)=(W(0x04000000)&~0x1f00)|((planes&~4)<<8);
+  H(0x04000050)=0;
+  if(sub) {
+   planes=(W(0x04001000)&0x1f00)>>8;
+   W(0x04001000)=(W(0x04001000)&~0x1f00)|((planes&~4)<<8);
+   H(0x04001050)=0;
+  }
+  func_ov002_022b2ef8(data_ov002_022d1a18,1);
+  p[0]=0;
+  break;
+ }
+}
+
+

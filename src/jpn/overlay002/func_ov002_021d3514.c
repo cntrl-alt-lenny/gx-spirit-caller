@@ -11,7 +11,7 @@ extern int func_ov002_0229c6e8(int);
 extern u32 func_ov002_021b939c(int);
 extern void *func_ov002_021c9310(int,int,int);
 extern void func_ov002_021b90e4(int *,const int *);
-extern int func_ov002_021b0b24(int,int);
+extern void func_ov002_021b0b24(int,int);
 extern int func_ov002_021c9718(int,int,int);
 extern int func_ov002_021c97ac(int,int,int);
 extern void func_ov002_021ba924(int,int,int);

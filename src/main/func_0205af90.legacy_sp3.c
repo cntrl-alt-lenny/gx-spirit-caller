@@ -23,7 +23,7 @@ extern int func_0205b9ac(void *,int,int *,int *,int *);
 extern int func_020552dc(void *self);
 extern int func_02059e5c(void *,void *,Src *);
 extern void *func_020453e8(int a);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_0205b7a8(Src *src,Dst *dst);
 extern int func_02058528(Owner **pp,Pair key,int a3,Item *src,int a5);
 extern void func_0205bd58(Owner **pp,Item *item);

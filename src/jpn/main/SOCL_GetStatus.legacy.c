@@ -1,6 +1,6 @@
 #include <nitro/os_irq.h>
 
-extern int SOCL_SocketIsInvalid(void);
+extern int SOCL_SocketIsInvalid(void *);
 extern int SOCLi_GetReadBufferOccpiedSize(void *self);
 extern int SOCLi_GetWriteBufferFreeSize(void *self);
 
@@ -8,7 +8,7 @@ int SOCL_GetStatus(void *self) {
     int flags = 0;
     signed char b73;
 
-    if (SOCL_SocketIsInvalid() != 0) {
+    if (SOCL_SocketIsInvalid(self) != 0) {
         flags |= 0x80;
         goto end;
     }

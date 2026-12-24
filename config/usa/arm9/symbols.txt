@@ -1353,8 +1353,8 @@ func_0203a7fc kind:function(arm,size=0x4c) addr:0x0203a7fc
 func_0203a848 kind:function(arm,size=0x44) addr:0x0203a848
 func_0203a88c kind:function(arm,size=0x74) addr:0x0203a88c
 func_0203a900 kind:function(arm,size=0x198) addr:0x0203a900
-func_0203aa98 kind:function(arm,size=0xb0) addr:0x0203aa98
-func_0203ab48 kind:function(arm,size=0x4) addr:0x0203ab48
+func_0203aa98 kind:function(arm,size=0xb4) addr:0x0203aa98
+func_0203ab48 kind:label(arm) addr:0x0203ab48
 func_0203ab4c kind:function(arm,size=0x44) addr:0x0203ab4c
 func_0203ab90 kind:function(arm,size=0x164) addr:0x0203ab90
 func_0203acf4 kind:function(arm,size=0x1a8) addr:0x0203acf4
@@ -2403,8 +2403,8 @@ SOCLi_SetMyIP kind:function(arm,size=0x7c) addr:0x0206ba78
 SOCLi_StartupCPS kind:function(arm,size=0x184) addr:0x0206baf4
 SOCLi_StartupSOCL kind:function(arm,size=0x44) addr:0x0206bc78
 SOCL_Startup kind:function(arm,size=0x44) addr:0x0206bcbc
-SOCLi_CommandPacketHandler kind:function(arm,size=0xa8) addr:0x0206bd00
-func_0206bda8 kind:function(arm,size=0xc) addr:0x0206bda8
+SOCLi_CommandPacketHandler kind:function(arm,size=0xb4) addr:0x0206bd00
+func_0206bda8 kind:label(arm) addr:0x0206bda8
 func_0206bdb4 kind:function(arm,size=0x1c) addr:0x0206bdb4
 SOCLi_ExecCommandPacketInSendPipe kind:function(arm,size=0x10) addr:0x0206bdd0
 SOCLi_ExecCommandPacketInRecvPipe kind:function(arm,size=0x10) addr:0x0206bde0
@@ -2624,8 +2624,8 @@ CPSi_SslConsume kind:function(arm,size=0x58) addr:0x02074a50
 CPSi_SslRead kind:function(arm,size=0xe4) addr:0x02074aa8
 CPSi_SslConnect kind:function(arm,size=0x68) addr:0x02074b8c
 ssl_connect_try kind:function(arm,size=0xf0) addr:0x02074bf4
-CPSi_SslListen kind:function(arm,size=0x80) addr:0x02074ce4
-func_02074d64 kind:function(arm,size=0xc) addr:0x02074d64
+CPSi_SslListen kind:function(arm,size=0x8c) addr:0x02074ce4
+func_02074d64 kind:label(arm) addr:0x02074d64
 ssl_listen_try kind:function(arm,size=0x9c) addr:0x02074d70
 mustget_change_cipher_spec_and_finished kind:function(arm,size=0x38) addr:0x02074e0c
 send_client_key_exchange kind:function(arm,size=0x2b8) addr:0x02074e44
@@ -2657,8 +2657,8 @@ select_method kind:function(arm,size=0x64) addr:0x02076b74
 has_method kind:function(arm,size=0x54) addr:0x02076bd8
 rcv_server_hello kind:function(arm,size=0xc8) addr:0x02076c2c
 rcv_certificate kind:function(arm,size=0x23c) addr:0x02076cf4
-compare_fqdn kind:function(arm,size=0x74) addr:0x02076f30
-func_02076fa4 kind:function(arm,size=0x8) addr:0x02076fa4
+compare_fqdn kind:function(arm,size=0x7c) addr:0x02076f30
+func_02076fa4 kind:label(arm) addr:0x02076fa4
 chars_till_end kind:function(arm,size=0x28) addr:0x02076fac
 auth_cert kind:function(arm,size=0x100) addr:0x02076fd4
 validate_signature kind:function(arm,size=0x1dc) addr:0x020770d4
@@ -4047,8 +4047,8 @@ printf kind:function(arm,size=0x118) addr:0x020a94f0
 vsnprintf kind:function(arm,size=0x68) addr:0x020a9608
 snprintf kind:function(arm,size=0x28) addr:0x020a9670
 sprintf kind:function(arm,size=0x2c) addr:0x020a9698
-func_020a96c4 kind:function(arm,size=0x15c) addr:0x020a96c4
-func_020a9820 kind:function(arm,size=0x8) addr:0x020a9820
+func_020a96c4 kind:function(arm,size=0x164) addr:0x020a96c4
+func_020a9820 kind:label(arm) addr:0x020a9820
 func_020a9828 kind:function(arm,size=0x34) addr:0x020a9828
 func_020a985c kind:function(arm,size=0x10) addr:0x020a985c
 func_020a986c kind:function(arm,size=0x4f8) addr:0x020a986c
@@ -4096,8 +4096,8 @@ func_020aff88 kind:function(arm,size=0xbc) addr:0x020aff88
 func_020b0044 kind:function(arm,size=0x24c) addr:0x020b0044
 func_020b0290 kind:function(arm,size=0xc) addr:0x020b0290
 __must_round kind:function(arm,size=0x6c) addr:0x020b029c
-__dorounddecup kind:function(arm,size=0x4c) addr:0x020b0308
-func_020b0354 kind:function(arm,size=0x4) addr:0x020b0354
+__dorounddecup kind:function(arm,size=0x50) addr:0x020b0308
+func_020b0354 kind:label(arm) addr:0x020b0354
 __rounddec kind:function(arm,size=0x40) addr:0x020b0358
 __ull2dec kind:function(arm,size=0xcc) addr:0x020b0398
 __timesdec kind:function(arm,size=0x184) addr:0x020b0464
@@ -11288,6 +11288,7 @@ data_02170214 kind:bss addr:0x02170214
 data_02171905 kind:bss addr:0x02171905
 data_02181906 kind:bss addr:0x02181906
 data_02186978 kind:bss addr:0x02186978
+data_02186988 kind:bss addr:0x02186988
 data_02186a08 kind:bss addr:0x02186a08
 data_02186a0e kind:bss addr:0x02186a0e
 data_02186a10 kind:bss addr:0x02186a10

@@ -11,22 +11,22 @@ typedef struct { int a,b,count,value,field10; char pad[0x10]; int field24; } Inp
 typedef struct { char pad[0x54]; int value; char rest[0x34]; } Entry;
 typedef struct { char pad[0x1dc]; int position,x,unused,y; } State;
 typedef struct { char pad[0xd8]; unsigned short active; } StateC;
-extern char data_ov016_021bab04[];
-extern char data_ov016_021b95e0[];
+extern char gOv016_Roster[];
+extern char gOv016_SceneState[];
 extern state_t data_02102bb0;
-extern State data_ov016_021bb164;
+extern State gOv016_FriendInfo;
 extern StateC data_ov016_021bb264;
 extern void func_02001cec(state_t *p, int a, int b);
 extern char *func_0202c06c(int id);
 extern int func_02005488(char *text, int font);
 extern void func_0200506c(int a0,char *a1,int a2,int a3,int a4,int a5);
-extern int func_ov016_021b745c(Input *arg);
-extern void func_ov016_021b7660(State *s);
-int func_ov016_021b6088(Input *p) {
- char *table = data_ov016_021b95e0;
+extern int Ov016_SetScrollBar(Input *arg);
+extern void Ov016_InitFriendInfo(State *s);
+int Ov016_OpenRoster(Input *p) {
+ char *table = gOv016_SceneState;
  void *text;
  char *bg;
- MIi_CpuClearFast(0,data_ov016_021bab04,0x28);
+ MIi_CpuClearFast(0,gOv016_Roster,0x28);
  p->field10=0;
  p->field24=0;
  MIi_CpuClearFast(0,G2_GetBG0CharPtr()+0x40,0x580);
@@ -37,13 +37,13 @@ int func_ov016_021b6088(Input *p) {
  for(p->count=0;p->count<0x3c;p->count++) {
   if (*(int *)(table+p->count*0x54+0x8c)==0) break;
  }
- func_ov016_021b745c(p);
+ Ov016_SetScrollBar(p);
  *(int *)0x04000014=0x160;
  *(int *)0x04000018=0x160;
- data_ov016_021bb164.position=0;
+ gOv016_FriendInfo.position=0;
  data_ov016_021bb264.active=1;
- data_ov016_021bb164.x=-128;
- data_ov016_021bb164.y=-184;
- func_ov016_021b7660(&data_ov016_021bb164);
+ gOv016_FriendInfo.x=-128;
+ gOv016_FriendInfo.y=-184;
+ Ov016_InitFriendInfo(&gOv016_FriendInfo);
  return 1;
 }

@@ -8,9 +8,9 @@
  * Tail-calls `func_ov011_021d2048(&global, caller_arg)`.
  */
 
-extern int func_ov011_021d2048(void *dst, int arg);
+extern void func_ov011_021d2048(void *dst, int arg);
 extern char data_ov011_021d472c[];
 
-int func_ov011_021d2cb0(int arg) {
-    return func_ov011_021d2048(data_ov011_021d472c, arg);
+void func_ov011_021d2cb0(int arg) {
+    func_ov011_021d2048(data_ov011_021d472c, arg);
 }

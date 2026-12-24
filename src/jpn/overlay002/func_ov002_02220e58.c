@@ -3,7 +3,7 @@
 struct Ov002Self { u16 f0; u16 b0 : 1; };
 
 extern int func_ov002_021d5918(struct Ov002Self *, int, int, int, u16, u16);
-extern int func_ov002_021d630c(struct Ov002Self *, int, int, int);
+extern void func_ov002_021d630c(struct Ov002Self *, int, int, int);
 extern int func_ov002_021d6718(struct Ov002Self *, int, int, int, int);
 extern void func_ov002_021e267c(int side, int, int, int);
 int func_ov002_02220e58(struct Ov002Self *self) {

@@ -6,8 +6,8 @@ extern int func_ov002_0223de48(struct Ov002Self *, int, int *);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
 extern int func_ov002_021de3e8(struct Ov002Self *self, int player, int idx);
 extern void func_ov002_021d6624(int arg0, int arg1, int arg2);
-extern int func_ov002_021df618(int arg0, int arg1);
-extern int func_ov002_021e2a2c(int arg0);
+extern void func_ov002_021df618(int arg0, int arg1);
+extern void func_ov002_021e2a2c(int arg0);
 int func_ov002_022114dc(struct Ov002Self *self) {
     int packed;
     int player, idx;

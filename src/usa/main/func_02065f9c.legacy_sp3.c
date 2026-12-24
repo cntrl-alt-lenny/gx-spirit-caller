@@ -17,7 +17,6 @@ extern void func_02067280(Buffer *, int);
 extern void func_02066a14(int, int, int, unsigned char *, int, unsigned char *, int, unsigned char *);
 extern int func_02054c34(int, void *, int, int, void *, int);
 extern int func_020552bc(void);
-/* This call supplies only r0 although the definition saves four argument words. */
 extern void *SOC_InetNtoA();
 void func_02065f9c(Conn *c, int mode) {
  Buffer b;

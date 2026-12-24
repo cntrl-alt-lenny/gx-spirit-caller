@@ -1,0 +1,941 @@
+kind	function	defined_in	caller	reason
+declared	ApplyCurrentAnimResult_	src/main/ApplyCurrentAnimResult_.legacy_sp3.c	src/main/NNS_G2dTickCellAnimation.c	not read yet
+declared	ApplyCurrentAnimResult_	src/main/ApplyCurrentAnimResult_.legacy_sp3.c	src/main/func_0207fd08.c	not read yet
+declared	CPSi_rc4_crypt	src/main/CPSi_rc4_crypt.legacy.c	src/main/decrypt.legacy.c	not read yet
+declared	DisposeCallback	src/main/DisposeCallback.legacy_sp3.c	src/main/WaveArcTableDisposeCallback.c	not read yet
+declared	FS_EndOverlay	src/main/FS_EndOverlay.legacy.c	src/main/FS_StopOverlay.legacy.c	not read yet
+declared	Fill32	src/main/Fill32.c	src/overlay015/ov015_021b2864.c	not read yet
+declared	MIi_CpuClear16	src/main/MIi_CpuClear16.c	src/overlay015/func_ov015_021b2ddc.c	not read yet
+declared	NNS_SndArcSetFileAddress	src/main/NNS_SndArcSetFileAddress.c	src/main/func_0203953c.c	not read yet
+declared	NNS_SndHeapClear	src/main/NNS_SndHeapClear.legacy_sp3.c	src/main/NNS_SndHeapDestroy.c	not read yet
+declared	NNS_SndStrmStop	src/main/NNS_SndStrmStop.legacy_sp3.c	src/main/func_0208a7c8.legacy_sp3.c	not read yet
+declared	OS_SetAlarm	src/main/OS_SetAlarm.legacy.c	src/main/WCMi_ResetKeepAliveAlarm.legacy.c	not read yet
+declared	PXI_SetFifoRecvCallback	src/main/PXI_SetFifoRecvCallback.legacy.c	src/main/WM_Finish.legacy.c	not read yet
+declared	PlayerTitle_Unlock	src/main/PlayerTitle_Unlock.c	src/main/func_0201c498.c	not read yet
+declared	SND_DestroyWaveArc	src/main/SND_DestroyWaveArc.legacy.c	src/main/WaveArcTableDisposeCallback.c	not read yet
+declared	SNDi_SetSurroundDecay	src/main/SNDi_SetSurroundDecay.legacy.c	src/main/func_0208aec8.legacy_sp3.c	not read yet
+declared	StrmCallback	src/main/StrmCallback.legacy_sp3.c	src/main/AlarmCallback_stream.c	not read yet
+declared	Task_InvokeLocked	src/main/Task_InvokeLocked.c	src/main/func_02034a48.c	not read yet
+declared	Task_InvokeLocked	src/main/Task_InvokeLocked.c	src/overlay011/func_021d2ca8.c	not read yet
+declared	WcmCpsifUnlockMutexInIRQ	src/main/WcmCpsifUnlockMutexInIRQ.legacy.c	src/main/WcmCpsifKACallback.c	not read yet
+declared	WcmNotifyEx	src/main/WcmNotifyEx.legacy.c	src/main/WcmNotify.legacy.c	not read yet
+declared	WcmWmcbDisconnect	src/main/WcmWmcbDisconnect.legacy.c	src/main/WcmWmcbEndDCF.legacy.c	not read yet
+declared	cache_session	src/main/cache_session.legacy.c	src/main/ssl_connect_try.legacy.c	not read yet
+declared	create_key_block	src/main/create_key_block.legacy.c	src/main/ssl_connect_try.legacy.c	not read yet
+declared	create_master_secret	src/main/create_master_secret.legacy.c	src/main/ssl_connect_try.legacy.c	not read yet
+declared	func_02001d0c	src/main/func_02001d0c.c	src/overlay006/func_ov006_021c4574.c	not read yet
+declared	func_02001e94	src/main/func_02001e94.c	src/overlay006/func_ov006_021c4574.c	not read yet
+declared	func_02003400	src/main/func_02003400.sp1p2.c	src/main/func_02005298.c	not read yet
+declared	func_02003a4c	src/main/func_02003a4c.c	src/main/func_02004f88.legacy_sp3.c	not read yet
+declared	func_02003ac0	src/main/func_02003ac0.c	src/main/func_02004fe8.c	not read yet
+declared	func_02003f1c	src/main/func_02003f1c.c	src/main/func_02005210.legacy_sp3.c	not read yet
+declared	func_020048c0	src/main/func_020048c0.c	src/main/func_02004f88.legacy_sp3.c	not read yet
+declared	func_02004ef4	src/main/func_02004ef4.c	src/main/func_02004fe8.c	not read yet
+declared	func_02004ef4	src/main/func_02004ef4.c	src/main/func_02005210.legacy_sp3.c	not read yet
+declared	func_02004ef4	src/main/func_02004ef4.c	src/main/func_02005298.c	not read yet
+declared	func_02004fb8	src/main/func_02004fb8.c	src/overlay015/func_ov015_021b3528.cpp	not read yet
+declared	func_02004fb8	src/main/func_02004fb8.c	src/overlay020/ov020_quiz.c	the call matches only with a result declared here
+declared	func_02005088	src/main/func_02005088.c	src/overlay002/func_ov002_022b1494.c	not read yet
+declared	func_02005088	src/main/func_02005088.c	src/overlay006/func_ov006_021c7110.c	not read yet
+declared	func_020068f4	src/main/func_020068f4.c	src/main/func_02001ba4.c	not read yet
+declared	func_02008c84	src/main/func_02008c84.c	src/main/func_0200924c.c	not read yet
+declared	func_020139fc	src/main/func_020139fc.c	src/overlay011/func_ov011_021cc7f8.c	not read yet
+declared	func_02019640	src/main/func_02019640.c	src/main/func_02015638.c	not read yet
+declared	func_02019640	src/main/func_02019640.c	src/main/func_020157d4.c	not read yet
+declared	func_02019640	src/main/func_02019640.c	src/main/func_02017be0.c	not read yet
+declared	func_0201a778	src/main/func_0201a778.c	src/main/func_0201aaa0.c	not read yet
+declared	func_0201a9d0	src/main/func_0201a9d0.c	src/main/func_0201aaa0.c	not read yet
+declared	func_0201adb0	src/main/func_0201adb0.c	src/main/func_02013a38.c	not read yet
+declared	func_0201d050	src/main/func_0201c99c.c	src/overlay004/func_ov004_021d8608.c	not read yet
+declared	func_020216b0	src/main/func_020216b0.c	src/overlay006/func_ov006_021c31d0.c	not read yet
+declared	func_020216b0	src/main/func_020216b0.c	src/overlay006/func_ov006_021c32ac.c	not read yet
+declared	func_020216b0	src/main/func_020216b0.c	src/overlay006/func_ov006_021c34c0.c	not read yet
+declared	func_020216b0	src/main/func_020216b0.c	src/overlay006/func_ov006_021c5cc0.c	not read yet
+declared	func_020216b0	src/main/func_020216b0.c	src/overlay006/func_ov006_021c6b34.c	not read yet
+declared	func_020216b0	src/main/func_020216b0.c	src/overlay006/func_ov006_021c8fa0.c	not read yet
+declared	func_0202af40	src/main/func_0202af40.c	src/main/func_0202ae1c.c	not read yet
+declared	func_0202c24c	src/main/func_0202c24c.c	src/overlay000/func_ov000_021b1200.c	not read yet
+declared	func_0202c24c	src/main/func_0202c24c.c	src/overlay006/func_ov006_021b4f68.c	not read yet
+declared	func_0202c3c8	src/main/func_0202c3c8.c	src/main/func_0202c270.c	not read yet
+declared	func_0202c490	src/main/func_0202c490.c	src/overlay002/func_ov002_0229a19c.c	not read yet
+declared	func_0202cca4	src/main/func_0202cca4.c	src/overlay006/func_ov006_021c6998.c	not read yet
+declared	func_020319a0	src/main/func_020319a0.c	src/main/func_02031a70.c	not read yet
+declared	func_02034bd8	src/main/func_02034bd8.c	src/main/func_0200a9dc.c	not read yet
+declared	func_02036080	src/main/func_02036080.c	src/main/func_0203624c.c	not read yet
+declared	func_0203624c	src/main/func_0203624c.c	src/main/func_02036298.c	not read yet
+declared	func_0203624c	src/main/func_0203624c.c	src/main/func_02036474.c	not read yet
+declared	func_020362b0	src/main/func_020362b0.c	src/main/func_02036298.c	not read yet
+declared	func_02036584	src/main/func_02036584.c	src/main/func_02036590.c	not read yet
+declared	func_02037d28	src/main/func_02037d28.c	src/main/func_02037dc0.c	not read yet
+declared	func_0203a8dc	src/main/func_0203a8dc.c	src/main/func_0203a898.c	not read yet
+declared	func_0203aae8	src/main/func_0203aae8.c	src/main/func_0203ab9c.c	not read yet
+declared	func_0203c46c	src/main/func_0203c46c.c	src/main/func_0203c58c.c	not read yet
+declared	func_0203c5e4	src/main/func_0203c5e4.c	src/main/func_0203c620.c	not read yet
+declared	func_0203c5e4	src/main/func_0203c5e4.c	src/main/func_0203c638.c	not read yet
+declared	func_0203c824	src/main/func_0203c824.legacy_sp3.c	src/main/func_0203eee0.legacy_sp3.c	not read yet
+declared	func_0203e3d4	src/main/func_0203e3d4.legacy_sp3.c	src/main/func_0203e9ac.legacy_sp3.c	not read yet
+declared	func_0204548c	src/main/func_0204548c.legacy_sp3.c	src/main/func_020453b4.c	not read yet
+declared	func_02045744	src/main/func_02045744.legacy_sp3.c	src/main/func_02033344.c	not read yet
+declared	func_02047de8	src/main/func_02047de8.legacy_sp3.c	src/main/func_02047e88.c	not read yet
+declared	func_0204bd8c	src/main/func_0204bd8c.legacy_sp3.c	src/main/func_02050054.legacy_sp3.c	not read yet
+declared	func_02050054	src/main/func_02050054.legacy_sp3.c	src/main/func_0204ab88.legacy_sp3.c	not read yet
+declared	func_02051384	src/main/func_02051384.c	src/main/func_02046e80.legacy_sp3.c	not read yet
+declared	func_02053f48	src/main/func_02053f48.c	src/main/func_02063ae0.legacy_sp3.c	not read yet
+declared	func_0205407c	src/main/func_0205407c.legacy_sp3.c	src/main/func_02065ee0.legacy_sp3.c	not read yet
+declared	func_0205407c	src/main/func_0205407c.legacy_sp3.c	src/main/func_0206b7d8.c	not read yet
+declared	func_020585d4	src/main/func_020585d4.legacy_sp3.c	src/main/func_0205c54c.legacy_sp3.c	not read yet
+declared	func_0205ffd4	src/main/func_0205ffd4.legacy_sp3.c	src/main/func_0205c54c.legacy_sp3.c	not read yet
+declared	func_02060604	src/main/func_02060604.legacy_sp3.c	src/main/func_02060a3c.legacy_sp3.c	not read yet
+declared	func_020608b4	src/main/func_020608b4.legacy_sp3.c	src/main/func_020607b0.legacy_sp3.c	not read yet
+declared	func_02060958	src/main/func_02060958.legacy_sp3.c	src/main/func_020607b0.legacy_sp3.c	not read yet
+declared	func_02060ad4	src/main/func_02060ad4.legacy_sp3.c	src/main/func_020607b0.legacy_sp3.c	not read yet
+declared	func_02061f20	src/main/func_02061f20.c	src/main/func_02064d48.c	not read yet
+declared	func_0206200c	src/main/func_0206200c.c	src/main/func_0206255c.c	not read yet
+declared	func_02066010	src/main/func_02066010.legacy_sp3.c	src/main/func_02067438.legacy_sp3.c	not read yet
+declared	func_02066224	src/main/func_02066224.legacy_sp3.c	src/main/func_02067438.legacy_sp3.c	not read yet
+declared	func_02067654	src/main/func_02067654.c	src/main/func_02051618.legacy_sp3.c	not read yet
+declared	func_0206766c	src/main/func_0206766c.c	src/main/func_02051618.legacy_sp3.c	not read yet
+declared	func_02067ba8	src/main/func_02067ba8.c	src/main/func_02068d0c.c	not read yet
+declared	func_02068cf0	src/main/func_02068cf0.c	src/main/func_02068cd8.c	not read yet
+declared	func_02089c0c	src/main/func_02089c0c.legacy_sp3.c	src/main/func_02089e70.legacy_sp3.c	not read yet
+declared	func_0208a764	src/main/func_0208a764.c	src/main/func_0208a7c8.legacy_sp3.c	not read yet
+declared	func_02093bfc	libs/nitro/func_02093bfc.legacy.c	src/main/CARD_CheckEnabled.legacy.c	not read yet
+declared	func_02093bfc	libs/nitro/func_02093bfc.legacy.c	src/main/CTRDG_TerminateForPulledOut.legacy.c	not read yet
+declared	func_020a2cf8	src/main/func_020a2cf8.legacy.c	src/main/func_020a323c.legacy.c	not read yet
+declared	func_020a2fcc	src/main/func_020a2fcc.legacy.c	src/main/func_020a323c.legacy.c	not read yet
+declared	func_020a5e04	src/main/func_020a5e04.legacy.c	src/main/CTRDG_TerminateForPulledOut.legacy.c	not read yet
+declared	func_ov000_021aaeb8	src/overlay000/ov000_021aaeb8.c	src/overlay000/func_ov000_021aaec4.c	not read yet
+declared	func_ov000_021b3810	src/overlay000/func_ov000_021b3810.c	src/overlay000/func_ov000_021aaec4.c	not read yet
+declared	func_ov002_021ae400	src/overlay002/func_ov002_021ae400.c	src/overlay002/func_ov002_021f8d10.c	not read yet
+declared	func_ov002_021af9d0	src/overlay002/func_ov002_021af9d0.c	src/overlay002/func_ov002_0222ccb8.c	not read yet
+declared	func_ov002_021af9d0	src/overlay002/func_ov002_021af9d0.c	src/overlay002/func_ov002_02231094.c	not read yet
+declared	func_ov002_021b0b54	src/overlay002/func_ov002_021b0b54.c	src/overlay002/func_ov002_021b0bdc.c	not read yet
+declared	func_ov002_021b0b54	src/overlay002/func_ov002_021b0b54.c	src/overlay002/func_ov002_021d1250.c	not read yet
+declared	func_ov002_021b1570	src/overlay002/func_ov002_021b1570.c	src/overlay002/func_ov002_021b1458.c	not read yet
+declared	func_ov002_021b1570	src/overlay002/func_ov002_021b1570.c	src/overlay002/func_ov002_021e2b3c.c	not read yet
+declared	func_ov002_021b1570	src/overlay002/func_ov002_021b1570.c	src/overlay002/func_ov002_021e2c5c.c	not read yet
+declared	func_ov002_021c4c9c	src/overlay002/func_ov002_021c4c9c.c	src/overlay002/func_ov002_0222c8dc.c	not read yet
+declared	func_ov002_021c9af0	src/overlay002/func_ov002_021c9af0.c	src/overlay002/func_ov002_021e2cd4.c	not read yet
+declared	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021d6714.c	not read yet
+declared	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021d677c.c	not read yet
+declared	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021d8128.c	not read yet
+declared	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021d8904.c	not read yet
+declared	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021e27c0.c	not read yet
+declared	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021e286c.c	not read yet
+declared	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_02214fc8.c	not read yet
+declared	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/ov002_core.h	not read yet
+declared	func_ov002_021d5b80	src/overlay002/func_ov002_021d5b80.c	src/overlay002/func_ov002_021f6704.c	not read yet
+declared	func_ov002_021d5b80	src/overlay002/func_ov002_021d5b80.c	src/overlay002/func_ov002_0222f648.c	not read yet
+declared	func_ov002_021d5b80	src/overlay002/func_ov002_021d5b80.c	src/overlay002/func_ov002_02256ac8.c	not read yet
+declared	func_ov002_021d5b80	src/overlay002/func_ov002_021d5b80.c	src/overlay002/func_ov002_022636cc.c	not read yet
+declared	func_ov002_021d5d58	src/overlay002/func_ov002_021d5d58.c	src/overlay002/func_ov002_022140cc.c	not read yet
+declared	func_ov002_021d5d58	src/overlay002/func_ov002_021d5d58.c	src/overlay002/func_ov002_02226268.c	not read yet
+declared	func_ov002_021d5d58	src/overlay002/func_ov002_021d5d58.c	src/overlay002/func_ov002_02227834.c	not read yet
+declared	func_ov002_021d5d58	src/overlay002/func_ov002_021d5d58.c	src/overlay002/func_ov002_022284b4.c	not read yet
+declared	func_ov002_021d6c98	src/overlay002/func_ov002_021d6c98.c	src/overlay002/func_ov002_02221fc0.c	not read yet
+declared	func_ov002_021d6c98	src/overlay002/func_ov002_021d6c98.c	src/overlay002/func_ov002_02223ddc.c	not read yet
+declared	func_ov002_021d6c98	src/overlay002/func_ov002_021d6c98.c	src/overlay002/func_ov002_02231534.c	not read yet
+declared	func_ov002_021d71e0	src/overlay002/func_ov002_021d71e0.c	src/overlay002/func_ov002_022260cc.c	not read yet
+declared	func_ov002_021d7970	src/overlay002/func_ov002_021d7970.c	src/overlay002/func_ov002_0222ccb8.c	not read yet
+declared	func_ov002_021d8128	src/overlay002/func_ov002_021d8128.c	src/overlay002/func_ov002_021f93a0.c	not read yet
+declared	func_ov002_021d8128	src/overlay002/func_ov002_021d8128.c	src/overlay002/func_ov002_021fb17c.c	not read yet
+declared	func_ov002_021d8128	src/overlay002/func_ov002_021d8128.c	src/overlay002/func_ov002_021fbec8.c	not read yet
+declared	func_ov002_021d81d4	src/overlay002/func_ov002_021d81d4.c	src/overlay002/func_ov002_02220e54.c	not read yet
+declared	func_ov002_021d8840	src/overlay002/func_ov002_021d8840.c	src/overlay002/func_ov002_02231f2c.c	not read yet
+declared	func_ov002_021d8904	src/overlay002/func_ov002_021d8904.c	src/overlay002/func_ov002_02216f3c.c	not read yet
+declared	func_ov002_021d8904	src/overlay002/func_ov002_021d8904.c	src/overlay002/func_ov002_0221d6ec.c	not read yet
+declared	func_ov002_021d8904	src/overlay002/func_ov002_021d8904.c	src/overlay002/func_ov002_02222068.c	not read yet
+declared	func_ov002_021d8904	src/overlay002/func_ov002_021d8904.c	src/overlay002/func_ov002_0223832c.c	not read yet
+declared	func_ov002_021d91e0	src/overlay002/func_ov002_021d91e0.c	src/overlay002/func_ov002_021f8214.c	not read yet
+declared	func_ov002_021d91e0	src/overlay002/func_ov002_021d91e0.c	src/overlay002/func_ov002_02256ac8.c	not read yet
+declared	func_ov002_021d93e0	src/overlay002/func_ov002_021d93e0.c	src/overlay002/func_ov002_021fae4c.c	not read yet
+declared	func_ov002_021d93e0	src/overlay002/func_ov002_021d93e0.c	src/overlay002/func_ov002_0222ff24.c	not read yet
+declared	func_ov002_021d94ac	src/overlay002/func_ov002_021d94ac.c	src/overlay002/func_ov002_022395e8.c	not read yet
+declared	func_ov002_021d94ac	src/overlay002/func_ov002_021d94ac.c	src/overlay002/func_ov002_0223965c.c	not read yet
+declared	func_ov002_021deb28	src/overlay002/func_ov002_021deb28.c	src/overlay002/func_ov002_021f57f0.c	not read yet
+declared	func_ov002_021deb28	src/overlay002/func_ov002_021deb28.c	src/overlay002/func_ov002_021f6378.c	not read yet
+declared	func_ov002_021deb28	src/overlay002/func_ov002_021deb28.c	src/overlay002/func_ov002_021f6704.c	not read yet
+declared	func_ov002_021df73c	src/overlay002/func_ov002_021df73c.c	src/overlay002/func_ov002_0222bf14.c	not read yet
+declared	func_ov002_021df73c	src/overlay002/func_ov002_021df73c.c	src/overlay002/func_ov002_022382ec.c	not read yet
+declared	func_ov002_021df780	src/overlay002/func_ov002_021df780.c	src/overlay002/func_ov002_021f49d0.c	not read yet
+declared	func_ov002_021df780	src/overlay002/func_ov002_021df780.c	src/overlay002/func_ov002_02273b54.c	not read yet
+declared	func_ov002_021e05fc	src/overlay002/func_ov002_021e05fc.c	src/overlay002/func_ov002_02218e7c.c	not read yet
+declared	func_ov002_021e05fc	src/overlay002/func_ov002_021e05fc.c	src/overlay002/func_ov002_0221aa28.c	not read yet
+declared	func_ov002_021e1414	src/overlay002/func_ov002_021e1414.c	src/overlay002/func_ov002_021e1870.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_021f609c.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_021f7ff8.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_021f8290.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_021f85c4.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_021fbe90.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_02217374.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_0221b6d4.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_02220b78.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_02225cc4.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_0222623c.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_02226cd0.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_02228fac.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_0222a23c.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_0222a518.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_02235904.c	not read yet
+declared	func_ov002_021e276c	src/overlay002/func_ov002_021e276c.c	src/overlay002/func_ov002_02239a74.c	not read yet
+declared	func_ov002_021e2d20	src/overlay002/func_ov002_021e2d20.c	src/overlay002/func_ov002_0221a118.c	not read yet
+declared	func_ov002_021e2d20	src/overlay002/func_ov002_021e2d20.c	src/overlay002/func_ov002_0221eea0.c	not read yet
+declared	func_ov002_021e2d94	src/overlay002/func_ov002_021e2d94.c	src/overlay002/func_ov002_021f8028.c	not read yet
+declared	func_ov002_021e2e80	src/overlay002/func_ov002_021e2e80.c	src/overlay002/func_ov002_021e30b4.c	not read yet
+declared	func_ov002_0223dad0	src/overlay002/func_ov002_0223dad0.c	src/overlay002/func_ov002_0223fd10.c	not read yet
+declared	func_ov002_0223db04	src/overlay002/func_ov002_0223db04.c	src/overlay002/func_ov002_022447d4.c	not read yet
+declared	func_ov002_0223dcc0	src/overlay002/func_ov002_0223dcc0.c	src/overlay002/func_ov002_0223fd54.c	not read yet
+declared	func_ov002_0223dcc0	src/overlay002/func_ov002_0223dcc0.c	src/overlay002/func_ov002_022432b4.c	not read yet
+declared	func_ov002_0223dcc0	src/overlay002/func_ov002_0223dcc0.c	src/overlay002/func_ov002_02244fc4.c	not read yet
+declared	func_ov002_02244fe4	src/overlay002/func_ov002_02244fe4.c	src/overlay002/func_ov002_021e1870.c	not read yet
+declared	func_ov002_0224848c	src/overlay002/func_ov002_0224848c.c	src/overlay002/func_ov002_0224e374.c	not read yet
+declared	func_ov002_0224a618	src/overlay002/func_ov002_0224a618.c	src/overlay002/func_ov002_0224e374.c	not read yet
+declared	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/func_ov002_022494a4.c	not read yet
+declared	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/func_ov002_02249a54.c	not read yet
+declared	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/func_ov002_02249af0.c	not read yet
+declared	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/func_ov002_02250b34.c	not read yet
+declared	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/func_ov002_022524a4.c	not read yet
+declared	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/func_ov002_02253304.c	not read yet
+declared	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/ov002_core.h	not read yet
+declared	func_ov002_0226ad5c	src/overlay002/func_ov002_0226ad5c.c	src/overlay002/func_ov002_022344a0.c	not read yet
+declared	func_ov002_0226ae30	src/overlay002/func_ov002_0226ae30.c	src/overlay002/func_ov002_021f4a00.c	not read yet
+declared	func_ov002_0226ae30	src/overlay002/func_ov002_0226ae30.c	src/overlay002/func_ov002_021f650c.c	not read yet
+declared	func_ov002_0226ae30	src/overlay002/func_ov002_0226ae30.c	src/overlay002/func_ov002_021f6544.c	not read yet
+declared	func_ov002_0226ae30	src/overlay002/func_ov002_0226ae30.c	src/overlay002/func_ov002_021f8530.c	not read yet
+declared	func_ov002_0226ae30	src/overlay002/func_ov002_0226ae30.c	src/overlay002/func_ov002_021f89c0.c	not read yet
+declared	func_ov002_0226af38	src/overlay002/func_ov002_0226af38.c	src/overlay002/func_ov002_022117e0.c	not read yet
+declared	func_ov002_0226b11c	src/overlay002/func_ov002_0226b11c.c	src/overlay002/func_ov002_02231dec.c	not read yet
+declared	func_ov002_0226b22c	src/overlay002/func_ov002_0226b22c.c	src/overlay002/func_ov002_0222d2f8.c	not read yet
+declared	func_ov002_022718f4	src/overlay002/func_ov002_022718f4.c	src/overlay002/func_ov002_02271a78.c	not read yet
+declared	func_ov002_0227ac64	src/overlay002/func_ov002_0227ac64.c	src/overlay002/func_ov002_02212488.c	not read yet
+declared	func_ov002_0228387c	src/overlay002/func_ov002_0228387c.c	src/overlay002/func_ov002_02285dd0.c	not read yet
+declared	func_ov002_02286110	src/overlay002/func_ov002_02286110.c	src/overlay002/func_ov002_022862cc.c	not read yet
+declared	func_ov002_0228fa1c	src/overlay002/func_ov002_0228fa1c.c	src/overlay002/func_ov002_0225935c.c	not read yet
+declared	func_ov002_0229ce5c	src/overlay002/func_ov002_0229ce5c.c	src/overlay002/func_ov002_021ae4bc.c	not read yet
+declared	func_ov002_0229ea40	src/overlay002/func_ov002_0229ea40.c	src/overlay002/func_ov002_0229ec04.c	original: a structure returned through a hidden first parameter
+declared	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022acd4c.c	original: a structure returned through a hidden first parameter
+declared	func_ov002_022a6e04	src/overlay002/func_ov002_022a6e04.c	src/overlay002/func_ov002_022a8cf0.c	original: a structure returned through a hidden first parameter
+declared	func_ov002_022a6e04	src/overlay002/func_ov002_022a6e04.c	src/overlay002/func_ov002_022a9144.c	original: a structure returned through a hidden first parameter
+declared	func_ov002_022a85a4	src/overlay002/func_ov002_022a85a4.c	src/overlay002/func_ov002_022a8c90.c	not read yet
+declared	func_ov005_021aa4a0	src/overlay005/ov005_stubs.c	src/overlay010/ov010_021b2334.c	not read yet
+declared	func_ov005_021aa4a0	src/overlay005/ov005_stubs.c	src/overlay015/ov015_021b2334.c	not read yet
+declared	func_ov005_021aef74	src/overlay005/func_ov005_021aef74.c	src/overlay005/func_ov005_021b0658.c	not read yet
+declared	func_ov011_021cada4	src/overlay011/func_ov011_021cada4.c	src/overlay011/func_ov011_021cb218.c	not read yet
+declared	func_ov016_021b22d8	src/overlay016/func_ov016_021b22d8.c	src/overlay016/func_ov016_021b23b4.c	not read yet
+declared	main	src/main/main.c	libs/runtime/include/runtime/runtime.h	library header; the standard form of main
+declared	send_arprequest	src/main/send_arprequest.legacy.c	src/main/reply_icmp.legacy.c	not read yet
+declared	send_client_key_exchange	src/main/send_client_key_exchange.legacy.c	src/main/ssl_connect_try.legacy.c	not read yet
+declared	send_ip	src/main/send_ip.legacy.c	src/main/reply_icmp.legacy.c	not read yet
+result	func_ov002_0229ea40	src/overlay002/func_ov002_0229ea40.c	src/overlay002/func_ov002_0229ec04.c	original: a structure returned through a hidden first parameter
+result	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022acd4c.c	original: a structure returned through a hidden first parameter
+result	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
+result	func_ov002_022a6e04	src/overlay002/func_ov002_022a6e04.c	src/overlay002/func_ov002_022a9144.c	original: a structure returned through a hidden first parameter
+result	func_ov011_021cada4	src/overlay011/func_ov011_021cada4.c	src/overlay011/func_ov011_021cb218.c	several exits
+returned	ApplyCurrentAnimResult_	src/main/ApplyCurrentAnimResult_.legacy_sp3.c	src/main/NNS_G2dTickCellAnimation.c	the caller stands in a library header
+returned	ApplyCurrentAnimResult_	src/main/ApplyCurrentAnimResult_.legacy_sp3.c	src/main/func_0207fd08.c	the caller returns other values too
+returned	Fill32	src/main/Fill32.c	src/overlay015/ov015_021b2864.c	not read yet
+returned	MIi_CpuClear16	src/main/MIi_CpuClear16.c	src/overlay015/func_ov015_021b2ddc.c	not read yet
+returned	PlayerTitle_Unlock	src/main/PlayerTitle_Unlock.c	src/main/func_0201c498.c	the caller returns other values too
+returned	SND_DestroyWaveArc	src/main/SND_DestroyWaveArc.legacy.c	src/main/WaveArcTableDisposeCallback.c	the address of the caller is used, so its result may be
+returned	SNDi_SetSurroundDecay	src/main/SNDi_SetSurroundDecay.legacy.c	src/main/func_0208aec8.legacy_sp3.c	the caller returns other values too
+returned	StrmCallback	src/main/StrmCallback.legacy_sp3.c	src/main/AlarmCallback_stream.c	the address of the caller is used, so its result may be
+returned	WcmCpsifUnlockMutexInIRQ	src/main/WcmCpsifUnlockMutexInIRQ.legacy.c	src/main/WcmCpsifKACallback.c	the address of the caller is used, so its result may be
+returned	WcmNotifyEx	src/main/WcmNotifyEx.legacy.c	src/main/WcmNotify.legacy.c	the result of the caller may be used
+returned	func_020139fc	src/main/func_020139fc.c	src/overlay011/func_ov011_021cc7f8.c	the caller returns other values too
+returned	func_0201a778	src/main/func_0201a778.c	src/main/func_0201aaa0.c	not read yet
+returned	func_0201a9d0	src/main/func_0201a9d0.c	src/main/func_0201aaa0.c	not read yet
+returned	func_020362b0	src/main/func_020362b0.c	src/main/func_02036298.c	the caller returns other values too
+returned	func_0203c46c	src/main/func_0203c46c.c	src/main/func_0203c58c.c	the caller returns other values too
+returned	func_0203c5e4	src/main/func_0203c5e4.c	src/main/func_0203c620.c	the caller returns other values too
+returned	func_0203c5e4	src/main/func_0203c5e4.c	src/main/func_0203c638.c	the caller returns other values too
+returned	func_0204548c	src/main/func_0204548c.legacy_sp3.c	src/main/func_020453b4.c	the result of the caller may be used
+returned	func_02047de8	src/main/func_02047de8.legacy_sp3.c	src/main/func_02047e88.c	the address of the caller is used, so its result may be
+returned	func_02060604	src/main/func_02060604.legacy_sp3.c	src/main/func_02060a3c.legacy_sp3.c	the caller returns other values too
+returned	func_020608b4	src/main/func_020608b4.legacy_sp3.c	src/main/func_020607b0.legacy_sp3.c	the caller returns other values too
+returned	func_02060958	src/main/func_02060958.legacy_sp3.c	src/main/func_020607b0.legacy_sp3.c	the caller returns other values too
+returned	func_02060ad4	src/main/func_02060ad4.legacy_sp3.c	src/main/func_020607b0.legacy_sp3.c	the caller returns other values too
+returned	func_02061f20	src/main/func_02061f20.c	src/main/func_02064d48.c	the address of the caller is used, so its result may be
+returned	func_0206200c	src/main/func_0206200c.c	src/main/func_0206255c.c	the result of the caller may be used
+returned	func_02066224	src/main/func_02066224.legacy_sp3.c	src/main/func_02067438.legacy_sp3.c	the caller returns other values too
+returned	func_02093bfc	libs/nitro/func_02093bfc.legacy.c	src/main/CARD_CheckEnabled.legacy.c	the caller returns other values too
+returned	func_020a2cf8	src/main/func_020a2cf8.legacy.c	src/main/func_020a323c.legacy.c	the caller returns other values too
+returned	func_020a2fcc	src/main/func_020a2fcc.legacy.c	src/main/func_020a323c.legacy.c	the caller returns other values too
+returned	func_ov002_021b0b54	src/overlay002/func_ov002_021b0b54.c	src/overlay002/func_ov002_021b0bdc.c	the caller returns other values too
+returned	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021d5be0.c	the caller returns other values too
+returned	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021d5c50.c	the caller returns other values too
+returned	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021d5ca4.c	the caller returns other values too
+returned	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021d9144.c	the caller returns other values too
+returned	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021e27c0.c	the caller returns other values too
+returned	func_ov002_021d479c	src/overlay002/func_ov002_021d479c.c	src/overlay002/func_ov002_021e286c.c	the result of the caller may be used
+returned	func_ov002_0224848c	src/overlay002/func_ov002_0224848c.c	src/overlay002/func_ov002_0224e374.c	the address of the caller is used, so its result may be
+returned	func_ov002_0224a618	src/overlay002/func_ov002_0224a618.c	src/overlay002/func_ov002_0224e374.c	the address of the caller is used, so its result may be
+returned	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/func_ov002_02249af0.c	the address of the caller is used, so its result may be
+returned	func_ov002_02253458	src/overlay002/func_ov002_02253458.c	src/overlay002/func_ov002_02250b34.c	the address of the caller is used, so its result may be
+returned	func_ov016_021b22d8	src/overlay016/func_ov016_021b22d8.c	src/overlay016/func_ov016_021b23b4.c	not read yet
+returned	send_arprequest	src/main/send_arprequest.legacy.c	src/main/reply_icmp.legacy.c	the caller returns other values too
+returned	send_ip	src/main/send_ip.legacy.c	src/main/reply_icmp.legacy.c	the caller returns other values too
+too few	CPSi_SslListen	src/main/CPSi_SslListen.legacy.c	src/main/CPS_TcpListen.legacy.c	the callers of the caller do not pass it either
+too few	DWCi_BACKUPlSetWiFi	src/main/DWCi_BACKUPlSetWiFi.c	src/main/DWC_BM_Init.legacy_sp3.c	several calls in one file: read them one by one
+too few	FSi_ExecuteAsyncCommand	src/main/FSi_ExecuteAsyncCommand.legacy.c	src/main/FSi_ExecuteSyncCommand.legacy.c	the parameter of the caller at this place does not match
+too few	NNS_G2dResetAnimCtrlState	src/main/NNS_G2dResetAnimCtrlState.legacy.c	src/main/SequenceEdgeHandle_.legacy_sp3.c	several calls in one file: read them one by one
+too few	NNS_G2dResetAnimCtrlState	src/main/NNS_G2dResetAnimCtrlState.legacy.c	src/main/func_0207fce8.c	the callers of the caller do not pass it either
+too few	NNS_G2dResetAnimCtrlState	src/main/NNS_G2dResetAnimCtrlState.legacy.c	src/overlay008/Ov008_DrawFrame.c	not read yet
+too few	NNS_G3dResDefaultSetup	src/main/NNS_G3dResDefaultSetup.legacy_sp3.c	src/overlay000/func_ov000_021aae34.c	the parameter of the caller at this place does not match
+too few	Ov008_IsTouched	src/overlay008/Ov008_IsTouched.c	src/overlay008/Ov008_TouchOpeningPage.c	not read yet
+too few	Ov008_IsTouched	src/overlay008/Ov008_IsTouched.c	src/overlay008/Ov008_TouchPackList.c	not read yet
+too few	Ov008_IsTouched	src/overlay008/Ov008_IsTouched.c	src/overlay008/Ov008_UpdateInfoForPack.c	not read yet
+too few	Ov008_IsTouched	src/overlay008/Ov008_IsTouched.c	src/overlay008/ov008_copies_page.c	not read yet
+too few	SOCLi_CleanupSocket	src/main/SOCLi_CleanupSocket.legacy.c	src/main/SOCLi_TrashSocket.legacy.c	the callers of the caller do not pass it either
+too few	SOCLi_SocketGetNextPtr	src/main/SOCLi_SocketGetNextPtr.legacy.c	src/main/SOCLi_SocketUnregisterList.legacy.c	the parameter of the caller at this place does not match
+too few	SOC_Accept	src/main/SOC_Accept.legacy.c	src/main/func_02054d68.legacy_sp3.c	the caller changes the parameter first
+too few	SOC_GetSockName	src/main/SOC_GetSockName.legacy.c	src/main/func_02054c30.legacy_sp3.c	the caller changes the parameter first
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_Disable.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_Disconnect.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_Enable.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_End.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_EndDCF.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_EndMP.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_EndParent.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_EndScan.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_Initialize.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_PowerOff.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_PowerOn.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_Reset.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_SetBeaconIndication.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_SetParentParameter.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_SetWEPKey.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_SetWEPKeyEx.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_StartDCF.legacy.c	the argument is on the stack
+too few	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WMi_StartParentEx.legacy.c	the argument is on the stack
+too few	func_020057dc	src/main/func_020057dc.c	src/main/func_020071c4.c	the callers of the caller do not pass it either
+too few	func_0200edb8	src/main/func_0200edb8.c	src/main/func_0200efe0.c	the parameter of the caller at this place does not match
+too few	func_02011a7c	src/main/func_02011a7c.c	src/main/func_02018d58.c	the parameter of the caller at this place does not match
+too few	func_02011a94	src/main/func_02011a94.c	src/main/func_02011aec.c	the parameter of the caller at this place does not match
+too few	func_02011b38	src/main/func_02011b38.c	src/main/func_02008cd4.c	the parameter of the caller at this place does not match
+too few	func_02013998	src/main/func_02013998.c	src/main/func_020139c4.c	the parameter of the caller at this place does not match
+too few	func_020139a0	src/main/func_020139a0.c	src/main/func_020139d4.c	the callers of the caller do not pass it either
+too few	func_020139fc	src/main/func_020139fc.c	src/overlay011/func_ov011_021cc7f8.c	the callers of the caller do not pass it either
+too few	func_02018a2c	src/main/func_02018a2c.c	src/main/func_0201c6a0.c	the callers of the caller do not pass it either
+too few	func_020190d0	src/main/func_020190d0.c	src/main/func_020190ec.c	the callers of the caller do not pass it either
+too few	func_0201a3b8	src/main/func_0201a3b8.c	src/main/func_0201a3ec.c	the callers of the caller do not pass it either
+too few	func_0201d5e8	src/main/func_0201d5e8.c	src/main/func_0201e954.c	the parameter of the caller at this place does not match
+too few	func_0201d710	src/main/func_0201d710.c	src/overlay011/func_ov011_021ca324.c	the callers of the caller do not pass it either
+too few	func_0201d738	src/main/func_0201d738.c	src/overlay002/func_ov002_022b005c.c	the parameter of the caller at this place does not match
+too few	func_020212cc	src/main/func_0202111c.c	src/overlay006/func_ov006_021c6a58.c	the parameter of the caller at this place does not match
+too few	func_020212cc	src/main/func_0202111c.c	src/overlay006/func_ov006_021c6d8c.c	the parameter of the caller at this place does not match
+too few	func_0202147c	src/main/func_0202147c.c	src/overlay006/func_ov006_021ba1f8.c	the caller changes the parameter first
+too few	func_0202147c	src/main/func_0202147c.c	src/overlay006/func_ov006_021c1680.c	the caller changes the parameter first
+too few	func_0202147c	src/main/func_0202147c.c	src/overlay006/func_ov006_021c1cc0.c	several calls in one file: read them one by one
+too few	func_0202147c	src/main/func_0202147c.c	src/overlay006/func_ov006_021c52b8.c	several calls in one file: read them one by one
+too few	func_0202147c	src/main/func_0202147c.c	src/overlay006/func_ov006_021c6a58.c	the parameter of the caller at this place does not match
+too few	func_0202147c	src/main/func_0202147c.c	src/overlay006/func_ov006_021c6d8c.c	the parameter of the caller at this place does not match
+too few	func_0202147c	src/main/func_0202147c.c	src/overlay007/func_ov007_021b2c58.c	the parameter of the caller at this place does not match
+too few	func_0202147c	src/main/func_0202147c.c	src/overlay007/func_ov007_021b2d0c.c	the caller changes the parameter first
+too few	func_02022234	src/main/func_02022234.c	src/overlay007/ov007_021b2c44.c	other order of the parameters
+too few	func_02023e58	src/main/func_02023e58.c	src/main/func_02023574.c	the caller changes the parameter first
+too few	func_0202ab04	src/main/func_0202ab04.c	src/main/func_0202a2f8.c	the caller changes the parameter first
+too few	func_0202b9ec	src/main/func_0202b9ec.c	src/overlay006/func_ov006_021b7cfc.c	the parameter of the caller at this place does not match
+too few	func_0202e258	src/main/func_0202e258.c	src/overlay002/func_ov002_0228b4f4.c	the parameter of the caller at this place does not match
+too few	func_0202e2f8	src/main/func_0202e2f8.c	src/main/func_0200abb0.c	the caller is only called through its address
+too few	func_0202e2f8	src/main/func_0202e2f8.c	src/overlay002/func_ov002_021c2a40.c	the parameter of the caller at this place does not match
+too few	func_0202ed90	src/main/func_0202ed90.c	src/overlay002/func_ov002_021ee4c8.c	the parameter of the caller at this place does not match
+too few	func_0202ed90	src/main/func_0202ed90.c	src/overlay002/func_ov002_022717f8.c	the parameter of the caller at this place does not match
+too few	func_020312a0	src/main/func_020312a0.c	src/overlay002/func_ov002_021d93e0.c	the parameter of the caller at this place does not match
+too few	func_02031764	src/main/func_02031764.c	src/overlay002/func_ov002_021c1954.c	the parameter of the caller at this place does not match
+too few	func_02031e90	src/main/func_02031e90.c	src/main/func_02032644.c	the parameter of the caller at this place does not match
+too few	func_020320c8	src/main/func_020320c8.c	src/main/func_02034574.c	the caller is only called through its address
+too few	func_020323f4	src/main/func_020323f4.c	src/main/func_02034574.c	the caller is only called through its address
+too few	func_020331b0	src/main/func_020331b0.c	src/main/func_02034574.c	the caller is only called through its address
+too few	func_0203353c	src/main/func_0203353c.c	src/overlay004/func_ov004_021d3bc0.c	the parameter of the caller at this place does not match
+too few	func_0203353c	src/main/func_0203353c.c	src/overlay004/func_ov004_021d5b14.c	the parameter of the caller at this place does not match
+too few	func_0203354c	src/main/func_0203354c.c	src/overlay004/func_ov004_021d5b14.c	the parameter of the caller at this place does not match
+too few	func_02033554	src/main/func_02033554.c	src/overlay004/func_ov004_021d3bc0.c	the parameter of the caller at this place does not match
+too few	func_0203361c	src/main/func_0203361c.c	src/main/func_02034548.c	the parameter of the caller at this place does not match
+too few	func_02033858	src/main/func_02033858.c	src/main/func_02034388.c	the parameter of the caller at this place does not match
+too few	func_02033864	src/main/func_02033864.c	src/main/func_02034238.c	the caller is only called through its address
+too few	func_020338b8	src/main/func_020338b8.c	src/main/func_02033488.c	the parameter of the caller at this place does not match
+too few	func_020338f8	src/main/func_020338f8.c	src/main/func_02034388.c	the parameter of the caller at this place does not match
+too few	func_0203cd38	src/main/func_0203cd38.legacy_sp3.c	src/overlay004/func_ov004_021f5c08.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_0203d888	src/main/func_0203d888.legacy_sp3.c	src/main/func_0203dae0.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_0203d9c4	src/main/func_0203d9c4.legacy_sp3.c	src/main/func_0203dae0.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_020418ac	src/main/func_020418ac.legacy_sp3.c	src/main/func_0204037c.c	the callers of the caller do not pass it either
+too few	func_02041ea0	src/main/func_02041ea0.legacy_sp3.c	src/main/func_020403d4.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_02041ea0	src/main/func_02041ea0.legacy_sp3.c	src/main/func_02043250.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_020433d0	src/main/func_020433d0.legacy_sp3.c	src/main/func_0203ef68.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_020453b4	src/main/func_020453b4.c	src/main/func_02060f50.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_020466f4	src/main/func_020466f4.c	src/main/func_020463dc.legacy_sp3.c	the parameter of the caller at this place does not match
+too few	func_0204aaf4	src/main/func_0204aaf4.legacy_sp3.c	src/main/func_0204be40.c	the callers of the caller do not pass it either
+too few	func_0204aaf4	src/main/func_0204aaf4.legacy_sp3.c	src/main/func_0204ce90.legacy_sp3.c	the parameter of the caller at this place does not match
+too few	func_0204aaf4	src/main/func_0204aaf4.legacy_sp3.c	src/main/func_0204ec90.legacy_sp3.c	the parameter of the caller at this place does not match
+too few	func_0204ab88	src/main/func_0204ab88.legacy_sp3.c	src/main/func_0204c120.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_0204d438	src/main/func_0204d438.legacy_sp3.c	src/main/func_0204b850.legacy_sp3.c	the parameter of the caller at this place does not match
+too few	func_0204d438	src/main/func_0204d438.legacy_sp3.c	src/main/func_0204bc4c.legacy_sp3.c	the parameter of the caller at this place does not match
+too few	func_0204d438	src/main/func_0204d438.legacy_sp3.c	src/main/func_0204be40.c	the callers of the caller do not pass it either
+too few	func_0204d438	src/main/func_0204d438.legacy_sp3.c	src/main/func_0204ce90.legacy_sp3.c	the parameter of the caller at this place does not match
+too few	func_020525dc	src/main/func_020525dc.c	src/main/func_02045d00.c	the caller is only called through its address
+too few	func_0205261c	src/main/func_0205261c.legacy_sp3.c	src/main/func_02046088.c	the caller is only called through its address
+too few	func_02052bd4	src/main/func_02052bd4.c	src/main/func_02033054.legacy_sp3.c	the parameter of the caller at this place does not match
+too few	func_02053488	src/main/func_02053488.legacy_sp3.c	src/main/func_02052c58.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_02054148	src/main/func_02054148.legacy_sp3.c	src/main/func_02065e40.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_02054bfc	src/main/func_02054bfc.c	src/main/func_02045cb8.legacy_sp3.c	the caller is only called through its address
+too few	func_020622c8	src/main/func_020622c8.legacy.c	src/main/func_02062784.c	the callers of the caller do not pass it either
+too few	func_02062498	src/main/func_02062498.c	src/main/func_02046858.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_02062510	src/main/func_02062510.c	src/main/func_02045cb8.legacy_sp3.c	the caller is only called through its address
+too few	func_02062518	src/main/func_02062518.c	src/main/func_02051f1c.legacy_sp3.c	the parameter of the caller at this place does not match
+too few	func_020627d8	src/main/func_020627d8.c	src/main/func_02047408.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_020643d8	src/main/func_020643d8.c	src/main/func_02063288.legacy_sp3.c	the caller changes the parameter first
+too few	func_020643d8	src/main/func_020643d8.c	src/main/func_0206371c.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_020643d8	src/main/func_020643d8.c	src/main/func_02063808.c	the callers of the caller do not pass it either
+too few	func_020643d8	src/main/func_020643d8.c	src/main/func_02063e0c.c	the callers of the caller do not pass it either
+too few	func_020643d8	src/main/func_020643d8.c	src/main/func_02063e78.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_020643d8	src/main/func_020643d8.c	src/main/func_02063ed0.legacy_sp3.c	several calls in one file: read them one by one
+too few	func_020643d8	src/main/func_020643d8.c	src/main/func_02063fe4.c	several calls in one file: read them one by one
+too few	func_020643d8	src/main/func_020643d8.c	src/main/func_020640c0.legacy_sp3.c	several calls in one file: read them one by one
+too few	func_02067354	src/main/func_02067354.legacy_sp3.c	src/main/func_02047408.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_020685c8	src/main/func_020685c8.legacy_sp3.c	src/main/func_02068594.c	the caller is only called through its address
+too few	func_020685c8	src/main/func_020685c8.legacy_sp3.c	src/main/func_02068c90.c	the caller is only called through its address
+too few	func_02068f54	src/main/func_02068f54.c	src/main/func_02047408.legacy_sp3.c	the callers of the caller do not pass it either
+too few	func_02091768	src/main/func_02091768.legacy.c	src/main/func_0207445c.legacy.c	the callers of the caller do not pass it either
+too few	func_02093084	src/main/func_02093084.c	src/main/OS_InitAlarm.legacy.c	the callers of the caller do not pass it either
+too few	func_020aaddc	src/main/func_020aaddc.c	src/main/func_02040d54.c	the parameter of the caller at this place does not match
+too few	func_ov000_021ab1b0	src/overlay000/func_ov000_021ab1b0.c	src/overlay013/Ov013_GetPageCount.c	the callers of the caller do not pass it either
+too few	func_ov000_021ab474	src/overlay000/func_ov000_021ab474.c	src/overlay000/func_ov000_021ab8f8.c	the callers of the caller do not pass it either
+too few	func_ov000_021adc50	src/overlay000/func_ov000_021adc50.c	src/overlay011/func_ov011_021cb500.c	the callers of the caller do not pass it either
+too few	func_ov002_021afb64	src/overlay002/func_ov002_021afb64.c	src/overlay002/func_ov002_022806a4.c	the parameter of the caller at this place does not match
+too few	func_ov002_021afb64	src/overlay002/func_ov002_021afb64.c	src/overlay002/func_ov002_02280714.c	the parameter of the caller at this place does not match
+too few	func_ov002_021afb64	src/overlay002/func_ov002_021afb64.c	src/overlay002/func_ov002_02280794.c	the parameter of the caller at this place does not match
+too few	func_ov002_021b1570	src/overlay002/func_ov002_021b1570.c	src/overlay002/func_ov002_021e2bd4.c	the callers of the caller do not pass it either
+too few	func_ov002_021b3618	src/overlay002/func_ov002_021b3618.c	src/overlay002/func_ov002_02296048.c	the caller is only called through its address
+too few	func_ov002_021b8fcc	src/overlay002/func_ov002_021b8fcc.c	src/overlay002/func_ov002_021b8f10.c	the callers of the caller do not pass it either
+too few	func_ov002_021b947c	src/overlay002/func_ov002_021b947c.c	src/overlay002/func_ov002_0220e650.c	the parameter of the caller at this place does not match
+too few	func_ov002_021b947c	src/overlay002/func_ov002_021b947c.c	src/overlay002/func_ov002_02216424.c	several calls in one file: read them one by one
+too few	func_ov002_021b947c	src/overlay002/func_ov002_021b947c.c	src/overlay002/func_ov002_02220e54.c	the parameter of the caller at this place does not match
+too few	func_ov002_021b947c	src/overlay002/func_ov002_021b947c.c	src/overlay002/func_ov002_02229a88.c	the parameter of the caller at this place does not match
+too few	func_ov002_021b947c	src/overlay002/func_ov002_021b947c.c	src/overlay002/func_ov002_02241fec.c	the parameter of the caller at this place does not match
+too few	func_ov002_021b947c	src/overlay002/func_ov002_021b947c.c	src/overlay002/func_ov002_022648c8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021b9ecc	src/overlay002/func_ov002_021b9ecc.c	src/overlay002/func_ov002_0228de34.c	the caller is only called through its address
+too few	func_ov002_021ba294	src/overlay002/func_ov002_021ba294.c	src/overlay002/func_ov002_02259990.c	the caller is only called through its address
+too few	func_ov002_021ba310	src/overlay002/func_ov002_021ba310.c	src/overlay002/func_ov002_022599e8.c	the caller is only called through its address
+too few	func_ov002_021bc8c8	src/overlay002/func_ov002_021bc8c8.c	src/overlay002/func_ov002_021e8a58.c	the caller is only called through its address
+too few	func_ov002_021bd85c	src/overlay002/func_ov002_021bd85c.c	src/overlay002/func_ov002_021ba034.c	the parameter of the caller at this place does not match
+too few	func_ov002_021c92ec	src/overlay002/func_ov002_021c92ec.c	src/overlay002/func_ov002_021e9ac4.c	the callers of the caller do not pass it either
+too few	func_ov002_021c92ec	src/overlay002/func_ov002_021c92ec.c	src/overlay002/func_ov002_022425ac.c	the caller is only called through its address
+too few	func_ov002_021c92ec	src/overlay002/func_ov002_021c92ec.c	src/overlay002/func_ov002_0226e6e0.c	the callers of the caller do not pass it either
+too few	func_ov002_021ca51c	src/overlay002/func_ov002_021ca51c.c	src/overlay002/func_ov002_021c23ac.c	the parameter of the caller at this place does not match
+too few	func_ov002_021ca51c	src/overlay002/func_ov002_021ca51c.c	src/overlay002/func_ov002_021de134.c	the parameter of the caller at this place does not match
+too few	func_ov002_021ca51c	src/overlay002/func_ov002_021ca51c.c	src/overlay002/func_ov002_021e105c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021d5d48	src/overlay002/func_ov002_021d5d48.c	src/overlay002/func_ov002_022133fc.c	the caller is only called through its address
+too few	func_ov002_021d5d48	src/overlay002/func_ov002_021d5d48.c	src/overlay002/func_ov002_02219f7c.c	the callers of the caller do not pass it either
+too few	func_ov002_021d5d48	src/overlay002/func_ov002_021d5d48.c	src/overlay002/func_ov002_0221a404.c	the caller is only called through its address
+too few	func_ov002_021d5d48	src/overlay002/func_ov002_021d5d48.c	src/overlay002/func_ov002_0221f0e4.c	the caller is only called through its address
+too few	func_ov002_021d5d48	src/overlay002/func_ov002_021d5d48.c	src/overlay002/func_ov002_02223120.c	the caller is only called through its address
+too few	func_ov002_021d5d48	src/overlay002/func_ov002_021d5d48.c	src/overlay002/func_ov002_02231250.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_02210ce8.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_022112f8.c	the callers of the caller do not pass it either
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_022145ec.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_02216fb8.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_02217b50.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_0221e6c0.c	several calls in one file: read them one by one
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_02224cf4.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_0222548c.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_02227e0c.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_0222812c.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_02229900.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_02229d00.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_0222d464.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_02236438.c	the caller is only called through its address
+too few	func_ov002_021d8288	src/overlay002/func_ov002_021d8288.c	src/overlay002/func_ov002_022369c0.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0221074c.c	the callers of the caller do not pass it either
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02212b34.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02212e9c.c	several calls in one file: read them one by one
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02215aac.c	several calls in one file: read them one by one
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02216a08.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_022175e0.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0221db5c.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02222268.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_022223b8.c	several calls in one file: read them one by one
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_022228f4.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0222427c.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02224b90.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_022260cc.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0222a648.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0222c100.c	several calls in one file: read them one by one
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0222cee4.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0222d644.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0222f348.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0222ffc0.c	several calls in one file: read them one by one
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02230260.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02230324.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_022307c8.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02233c50.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_022346b0.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02234c54.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0223af48.c	the caller is only called through its address
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_0223b2ec.c	several calls in one file: read them one by one
+too few	func_ov002_021e104c	src/overlay002/func_ov002_021e104c.c	src/overlay002/func_ov002_02256084.c	the callers of the caller do not pass it either
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02212c64.c	the callers of the caller do not pass it either
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02217b50.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02217d5c.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02219bd0.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02223fe4.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02225814.c	several calls in one file: read them one by one
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02226838.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02227d58.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02227e0c.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_022298b8.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02229d00.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_0222c674.c	several calls in one file: read them one by one
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_0222d6cc.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02231994.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_022335d8.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_022348f0.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02237114.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_02237618.c	the caller is only called through its address
+too few	func_ov002_021e13f4	src/overlay002/func_ov002_021e13f4.c	src/overlay002/func_ov002_0225c0f8.c	the caller is only called through its address
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021b15ec.c	the callers of the caller do not pass it either
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021de134.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021e06e4.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021e105c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021e16a4.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021f664c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021f6814.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021f9eb4.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021fab74.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021fae7c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021fb17c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_021fbd90.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02210104.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02211708.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02212e9c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02213974.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02214394.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02215080.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_022158c0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02216424.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0221771c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02217d5c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02218aa0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02219bd0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0221b128.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_022206d8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_022221dc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02222624.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02223244.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02225814.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_022272a0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_022291fc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02229ee8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0222b504.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0222ba88.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0222ccb8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0222cfbc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0222d6cc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0222df4c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0222e244.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0222e2ec.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02231094.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_022313c4.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02231534.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02233de8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02234e20.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02235480.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_022360ac.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02236728.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02237254.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_022374e8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02238a68.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02238d4c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02239f10.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0223ac98.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0223af48.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0223d1ec.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0225e32c.c	several calls in one file: read them one by one
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0225ee48.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02260ce0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02262994.c	the caller is only called through its address
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02267fd4.c	the caller is only called through its address
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_0227309c.c	the callers of the caller do not pass it either
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02273d74.c	the callers of the caller do not pass it either
+too few	func_ov002_021e2b3c	src/overlay002/func_ov002_021e2b3c.c	src/overlay002/func_ov002_02275670.c	the callers of the caller do not pass it either
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021b15ec.c	the callers of the caller do not pass it either
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021de134.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021e06e4.c	the caller changes the parameter first
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021e105c.c	the caller changes the parameter first
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021e16a4.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021f664c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021f6814.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021f9eb4.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021fa77c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021fab74.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021fae7c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021fb17c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_021fbd90.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02210104.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02211708.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02212e9c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02213064.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02213974.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02214394.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02215080.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022158c0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02216424.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0221771c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02217d5c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02218aa0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02218fa8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02219bd0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0221b128.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0221cbd8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0221fcbc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022206d8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022221dc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022223b8.c	several calls in one file: read them one by one
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02222624.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02223244.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02224f98.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02225814.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022270b8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022272a0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02228bcc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022291fc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02229ee8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222b504.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222ba88.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222ccb8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222d6cc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222df4c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222e244.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222e2ec.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222e404.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222e720.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222f43c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0222f7b4.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02231094.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02231534.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02233de8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022348f0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02234e20.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0223529c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02235480.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022360ac.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02236728.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02237254.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_022374e8.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02237618.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0223838c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02238a68.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02238d4c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02239f10.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0223a94c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0223ac98.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0223af48.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0223d1ec.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0225702c.c	several calls in one file: read them one by one
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0225e32c.c	several calls in one file: read them one by one
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0225ee48.c	the caller changes the parameter first
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02260ce0.c	the parameter of the caller at this place does not match
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02262994.c	the caller is only called through its address
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02267fd4.c	the caller is only called through its address
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_0227309c.c	the callers of the caller do not pass it either
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02273d74.c	the callers of the caller do not pass it either
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02275670.c	the callers of the caller do not pass it either
+too few	func_ov002_021e2c5c	src/overlay002/func_ov002_021e2c5c.c	src/overlay002/func_ov002_02279b84.c	several calls in one file: read them one by one
+too few	func_ov002_021f4a4c	src/overlay002/func_ov002_021f4a4c.c	src/overlay002/func_ov002_021f8530.c	the caller is only called through its address
+too few	func_ov002_021f4a4c	src/overlay002/func_ov002_021f4a4c.c	src/overlay002/func_ov002_021fae4c.c	the caller is only called through its address
+too few	func_ov002_021f4a84	src/overlay002/func_ov002_021f4a84.c	src/overlay002/func_ov002_021f5058.c	the caller is only called through its address
+too few	func_ov002_021f60fc	src/overlay002/func_ov002_021f60fc.c	src/overlay002/func_ov002_021f8244.c	the caller is only called through its address
+too few	func_ov002_021ff320	src/overlay002/func_ov002_021ff320.c	src/overlay002/func_ov002_022056f0.c	the caller is only called through its address
+too few	func_ov002_021ff320	src/overlay002/func_ov002_021ff320.c	src/overlay002/func_ov002_022070e4.c	the caller is only called through its address
+too few	func_ov002_021ff320	src/overlay002/func_ov002_021ff320.c	src/overlay002/func_ov002_02209868.c	the caller is only called through its address
+too few	func_ov002_021ff320	src/overlay002/func_ov002_021ff320.c	src/overlay002/func_ov002_0220a838.c	the caller is only called through its address
+too few	func_ov002_021ff320	src/overlay002/func_ov002_021ff320.c	src/overlay002/func_ov002_0220ba30.c	the caller is only called through its address
+too few	func_ov002_021ff320	src/overlay002/func_ov002_021ff320.c	src/overlay002/func_ov002_0220dba4.c	the caller is only called through its address
+too few	func_ov002_021ff354	src/overlay002/func_ov002_021ff354.c	src/overlay002/func_ov002_022064d0.c	the caller is only called through its address
+too few	func_ov002_021ff354	src/overlay002/func_ov002_021ff354.c	src/overlay002/func_ov002_02206884.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_021f634c.c	the parameter of the caller at this place does not match
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_021f72e0.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_0220052c.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_02202b58.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_02205a40.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_02206340.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_02206d10.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_02207f24.c	the callers of the caller do not pass it either
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_022096e4.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_0220a0bc.c	the parameter of the caller at this place does not match
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_0220af00.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_0220d638.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_022286ec.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_02229a88.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_0222d39c.c	the caller is only called through its address
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_02234650.c	the parameter of the caller at this place does not match
+too few	func_ov002_021ff3bc	src/overlay002/func_ov002_021ff3bc.c	src/overlay002/func_ov002_022386f8.c	the caller is only called through its address
+too few	func_ov002_021ff400	src/overlay002/func_ov002_021ff400.c	src/overlay002/func_ov002_021f7fe0.c	the caller is only called through its address
+too few	func_ov002_022016bc	src/overlay002/func_ov002_022016bc.c	src/overlay002/func_ov002_02208480.c	the caller is only called through its address
+too few	func_ov002_02202680	src/overlay002/func_ov002_02202680.c	src/overlay002/func_ov002_0221b4f0.c	the caller is only called through its address
+too few	func_ov002_022044a4	src/overlay002/func_ov002_022044a4.c	src/overlay002/func_ov002_0220448c.c	the caller is only called through its address
+too few	func_ov002_02210104	src/overlay002/func_ov002_02210104.c	src/overlay002/func_ov002_0222f648.c	the caller is only called through its address
+too few	func_ov002_0221a798	src/overlay002/func_ov002_0221a798.c	src/overlay002/func_ov002_02222cac.c	the caller is only called through its address
+too few	func_ov002_022536e8	src/overlay002/func_ov002_022536e8.c	src/overlay002/func_ov002_0223cb40.c	the caller is only called through its address
+too few	func_ov002_022575c8	src/overlay002/func_ov002_022575c8.c	src/overlay002/func_ov002_022420ec.c	the caller is only called through its address
+too few	func_ov002_022577dc	src/overlay002/func_ov002_022577dc.c	src/overlay002/func_ov002_021ff990.c	the caller is only called through its address
+too few	func_ov002_0225929c	src/overlay002/func_ov002_0225929c.c	src/overlay002/func_ov002_0225984c.c	the callers of the caller do not pass it either
+too few	func_ov002_02291160	src/overlay002/func_ov002_02291160.c	src/overlay002/func_ov002_02291d10.c	the caller is only called through its address
+too few	func_ov002_02291160	src/overlay002/func_ov002_02291160.c	src/overlay002/func_ov002_02291e94.c	the caller is only called through its address
+too few	func_ov002_02291160	src/overlay002/func_ov002_02291160.c	src/overlay002/func_ov002_02291f58.c	the caller is only called through its address
+too few	func_ov002_02291160	src/overlay002/func_ov002_02291160.c	src/overlay002/func_ov002_022921a0.c	the caller is only called through its address
+too few	func_ov002_0229cd1c	src/overlay002/func_ov002_0229cd1c.c	src/overlay002/func_ov002_021b1570.c	the parameter of the caller at this place does not match
+too few	func_ov002_0229ea40	src/overlay002/func_ov002_0229ea40.c	src/overlay002/func_ov002_0229ec04.c	original: a structure returned through a hidden first parameter
+too few	func_ov002_022a04b0	src/overlay002/func_ov002_022a04b0.c	src/overlay002/func_ov002_022ac2fc.c	the parameter of the caller at this place does not match
+too few	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022acd4c.c	original: a structure returned through a hidden first parameter
+too few	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
+too few	func_ov002_022a6e04	src/overlay002/func_ov002_022a6e04.c	src/overlay002/func_ov002_022a9144.c	original: a structure returned through a hidden first parameter
+too few	func_ov006_021cadc8	src/overlay006/func_ov006_021cadc8.c	src/overlay006/ov006_021cada4.c	the callers of the caller do not pass it either
+too few	func_ov011_021ce324	src/overlay011/ov011_021ce324.c	src/overlay011/func_ov011_021cb574.c	the caller is only called through its address
+too few	func_ov011_021ce324	src/overlay011/ov011_021ce324.c	src/overlay011/func_ov011_021cfbcc.c	several calls in one file: read them one by one
+too few	func_ov016_021b22d8	src/overlay016/func_ov016_021b22d8.c	src/overlay016/func_ov016_021b23b4.c	not read yet
+too few	inq_arpcache	src/main/inq_arpcache.legacy.c	src/main/no_need_inq.legacy.c	the parameter of the caller at this place does not match
+too few	inq_arpcache	src/main/inq_arpcache.legacy.c	src/main/reply_icmp.legacy.c	the parameter of the caller at this place does not match
+too few	inq_arpcache	src/main/inq_arpcache.legacy.c	src/main/send_ether.legacy.c	the parameter of the caller at this place does not match
+too few	send_arprequest	src/main/send_arprequest.legacy.c	src/main/tcp_send_handshake.legacy.c	the parameter of the caller at this place does not match
+too many	CpuSet	src/main/CpuSet.c	src/main/func_020a60fc.legacy.c	the function is assembly: read what it uses
+too many	DWC_Acc_CheckFriendKey	src/main/DWC_Acc_CheckFriendKey.legacy_sp3.c	src/main/DWC_CheckFriendKey.c	the calls differ in number
+too many	OS_DisableInterrupts_IrqAndFiq	src/main/OS_DisableInterrupts_IrqAndFiq.c	src/main/OSi_DoTryLockByWord.legacy.c	the function is assembly: read what it uses
+too many	OS_RestoreInterrupts_IrqAndFiq	src/main/OS_RestoreInterrupts_IrqAndFiq.c	src/main/OSi_DoTryLockByWord.legacy.c	the function is assembly: read what it uses
+too many	OS_RestoreInterrupts_IrqAndFiq	src/main/OS_RestoreInterrupts_IrqAndFiq.c	src/main/OSi_DoUnlockByWord.legacy.c	the function is assembly: read what it uses
+too many	OS_SetAlarm	src/main/OS_SetAlarm.legacy.c	src/main/WCMi_ResetKeepAliveAlarm.legacy.c	the calls differ in number
+too many	OS_SetAlarm	src/main/OS_SetAlarm.legacy.c	src/main/WcmSetPhase.legacy.c	the calls differ in number
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay005/func_ov005_021afac8.c	not read yet
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay006/func_ov006_021be6f4.c	not read yet
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay006/func_ov006_021c426c.c	not read yet
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay006/func_ov006_021c6454.c	not read yet
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay010/func_ov010_021b235c.c	not read yet
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay015/func_ov015_021b235c.c	not read yet
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay016/func_ov016_021b75c8.c	not read yet
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay017/Ov017_SetScrollBar.c	not read yet
+too many	Ov005_ClearScrollBar	src/overlay005/Ov005_ClearScrollBar.c	src/overlay019/Ov019_SetScrollBar.c	not read yet
+too many	SOC_Poll	src/main/SOC_Poll.legacy.c	src/main/func_02055030.legacy_sp3.c	the calls differ in number
+too many	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_SetGameInfo.legacy.c	the calls differ in number
+too many	WMi_SendCommand	src/main/WMi_SendCommand.legacy.c	src/main/WM_SetMPDataToPortEx.legacy.c	the calls differ in number
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_02043b70.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_02043c28.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_02043ca4.legacy_sp3.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_02043d3c.legacy_sp3.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_02090b00.legacy.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_02090b54.legacy.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_02093820.legacy.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_0209d488.legacy.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_020a5e04.legacy.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_020a5e90.legacy.c	the function is assembly: read what it uses
+too many	WaitByLoop	src/main/WaitByLoop.c	src/main/func_020a622c.legacy.c	the function is assembly: read what it uses
+too many	func_020139c4	src/main/func_020139c4.c	src/main/func_020139e4.c	the function passes the argument on without declaring it
+too many	func_0202cdf8	src/main/func_0202cdf8.c	src/overlay006/func_ov006_021c6bdc.c	not read yet
+too many	func_0202d9f8	src/main/func_0202d9f8.c	src/overlay006/func_ov006_021c6a3c.c	not read yet
+too many	func_02031c1c	src/main/func_02031c1c.c	src/main/func_0203467c.c	the argument is on the stack
+too many	func_02031c1c	src/main/func_02031c1c.c	src/overlay004/func_ov004_021d5ce4.c	the argument is on the stack
+too many	func_02032644	src/main/func_02032644.c	src/main/func_0203444c.c	the function passes the argument on without declaring it
+too many	func_02054c64	src/main/func_02054c64.legacy.c	src/main/func_020551b8.legacy_sp3.c	the argument is on the stack
+too many	func_02054c64	src/main/func_02054c64.legacy.c	src/main/func_02055204.legacy_sp3.c	the argument is on the stack
+too many	func_0206eecc	src/main/func_0206eecc.legacy.c	src/overlay004/func_ov004_021dbdd0.thumb.c	some calls really set the argument, in others it is left over
+too many	func_0206eecc	src/main/func_0206eecc.legacy.c	src/overlay004/func_ov004_021e0ff4.thumb.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021e06e4	src/overlay002/func_ov002_021e06e4.c	src/overlay002/func_ov002_021e104c.c	the function passes the argument on without declaring it
+too many	func_ov002_021f49d0	src/overlay002/func_ov002_021f49d0.c	src/overlay002/func_ov002_021f5824.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021f49d0	src/overlay002/func_ov002_021f49d0.c	src/overlay002/func_ov002_021f60dc.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021f49d0	src/overlay002/func_ov002_021f49d0.c	src/overlay002/func_ov002_021f639c.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021f49d0	src/overlay002/func_ov002_021f49d0.c	src/overlay002/func_ov002_021f84c8.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021f49d0	src/overlay002/func_ov002_021f49d0.c	src/overlay002/func_ov002_021fbe90.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021f4a00	src/overlay002/func_ov002_021f4a00.c	src/overlay002/func_ov002_021fa5e8.c	the calls differ in number
+too many	func_ov002_021fab74	src/overlay002/func_ov002_021fab74.c	src/overlay002/func_ov002_021f8560.c	the function passes the argument on without declaring it
+too many	func_ov002_021fab74	src/overlay002/func_ov002_021fab74.c	src/overlay002/func_ov002_021f85f8.c	the function passes the argument on without declaring it
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_021f89e8.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_021facbc.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_02204040.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_02207204.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_0220a744.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_0220b004.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_0220b420.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_0220e0cc.c	some calls really set the argument, in others it is left over
+too many	func_ov002_021ff500	src/overlay002/func_ov002_021ff500.c	src/overlay002/func_ov002_0220e148.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0220cdd4	src/overlay002/func_ov002_0220cdd4.c	src/overlay002/func_ov002_021facbc.c	the calls differ in number
+too many	func_ov002_0220e74c	src/overlay002/ov002_0220e74c.c	src/overlay002/func_ov002_02214738.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0220e74c	src/overlay002/ov002_0220e74c.c	src/overlay002/func_ov002_0221b3d8.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0220e74c	src/overlay002/ov002_0220e74c.c	src/overlay002/func_ov002_022221a8.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0220e74c	src/overlay002/ov002_0220e74c.c	src/overlay002/func_ov002_02232b60.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0220e74c	src/overlay002/ov002_0220e74c.c	src/overlay002/func_ov002_02237ca4.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0220e77c	src/overlay002/func_ov002_0220e77c.c	src/overlay002/func_ov002_02237704.c	the calls differ in number
+too many	func_ov002_022117e0	src/overlay002/func_ov002_022117e0.c	src/overlay002/func_ov002_02224dd0.c	some calls really set the argument, in others it is left over
+too many	func_ov002_022117e0	src/overlay002/func_ov002_022117e0.c	src/overlay002/func_ov002_02226be0.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0221d288	src/overlay002/func_ov002_0221d288.c	src/overlay002/func_ov002_02217374.c	the calls differ in number
+too many	func_ov002_0221d288	src/overlay002/func_ov002_0221d288.c	src/overlay002/func_ov002_0223b16c.c	the calls differ in number
+too many	func_ov002_02223d48	src/overlay002/func_ov002_02223d48.c	src/overlay002/func_ov002_0222edd8.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02223d48	src/overlay002/func_ov002_02223d48.c	src/overlay002/func_ov002_02235b74.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02237d60	src/overlay002/func_ov002_02237d60.c	src/overlay002/func_ov002_0222e5e4.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02237d60	src/overlay002/func_ov002_02237d60.c	src/overlay002/func_ov002_02237d38.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0223bdb8	src/overlay002/func_ov002_0223bdb8.c	src/overlay002/func_ov002_0223be40.c	the calls differ in number
+too many	func_ov002_02291114	src/overlay002/func_ov002_02291114.c	src/overlay002/func_ov002_0229126c.c	the calls differ in number
+too many	func_ov002_02291114	src/overlay002/func_ov002_02291114.c	src/overlay002/func_ov002_02295ec4.c	the calls differ in number
+too many	func_ov002_02291214	src/overlay002/func_ov002_02291214.c	src/overlay002/func_ov002_02288aa0.c	the calls differ in number
+too many	func_ov002_02291214	src/overlay002/func_ov002_02291214.c	src/overlay002/func_ov002_02294e04.c	the calls differ in number
+too many	func_ov002_02291214	src/overlay002/func_ov002_02291214.c	src/overlay002/func_ov002_022950e8.c	the calls differ in number
+too many	func_ov002_02291214	src/overlay002/func_ov002_02291214.c	src/overlay002/func_ov002_022967a0.c	the calls differ in number
+too many	func_ov002_02291214	src/overlay002/func_ov002_02291214.c	src/overlay002/func_ov002_02296bc0.c	the calls differ in number
+too many	func_ov002_02291214	src/overlay002/func_ov002_02291214.c	src/overlay002/func_ov002_02296c98.c	the calls differ in number
+too many	func_ov002_02291248	src/overlay002/func_ov002_02291248.c	src/overlay002/func_ov002_02289dfc.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02291248	src/overlay002/func_ov002_02291248.c	src/overlay002/func_ov002_02292a64.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02291248	src/overlay002/func_ov002_02291248.c	src/overlay002/func_ov002_02295d14.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02291248	src/overlay002/func_ov002_02291248.c	src/overlay002/func_ov002_02296a38.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02291248	src/overlay002/func_ov002_02291248.c	src/overlay002/func_ov002_02296b80.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02291248	src/overlay002/func_ov002_02291248.c	src/overlay002/func_ov002_02296c98.c	some calls really set the argument, in others it is left over
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae400.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae430.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae484.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae4a0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae4bc.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae514.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae5d4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae5f0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae60c.legacy.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae638.legacy.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae664.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae680.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae6a4.legacy.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae6d0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae70c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae754.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae770.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae78c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae89c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021af5a0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021af9d0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021b1254.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ca7f0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ca840.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cab30.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cac64.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cb0ac.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cb270.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cb30c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cb584.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cbb74.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cc258.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cc63c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cc984.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ccd78.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cd0b8.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cd414.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cd4ac.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cd510.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cd64c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cd6f4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cd79c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cd9d4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cdb64.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cddcc.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ce59c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ced48.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cf2cc.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cf85c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cfad0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cfb94.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cfda8.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cff18.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0028.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d01e0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d05a4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0860.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0ccc.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0dac.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0e18.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0ed0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0f48.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0fa0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d109c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1158.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1284.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d13e0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d144c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d14e4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1538.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d15b0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1618.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1690.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d16f8.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d17a4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1820.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1888.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d190c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1974.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1a54.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1abc.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1b2c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1ce8.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1d58.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1f2c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1fd4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d20b0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2140.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d220c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d22c8.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d264c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2a18.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2ca0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2d18.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2d88.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2f84.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d30c8.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d3160.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d3420.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d3488.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d35fc.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d3be8.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d3e58.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d3f9c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d40b0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d45ec.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d4718.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021f7598.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021f9978.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021fa128.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021faf44.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0223be40.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02246e5c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0225a66c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0225ada4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0225b338.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02260ce0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0226b400.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0226c368.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0226c988.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02271ab4.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02272b98.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02272d30.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02272e84.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0227332c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0227352c.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_022737dc.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_022745f0.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02274880.c	the calls differ in number
+too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02275ebc.c	the calls differ in number
+too many	func_ov005_021aa4a0	src/overlay005/ov005_stubs.c	src/overlay010/ov010_021b2334.c	not read yet
+too many	func_ov005_021aa4a0	src/overlay005/ov005_stubs.c	src/overlay015/ov015_021b2334.c	not read yet
+too many	func_ov005_021aa4ac	src/overlay005/ov005_stubs.c	src/overlay010/ov010_021b2348.c	not read yet
+too many	func_ov005_021aa4ac	src/overlay005/ov005_stubs.c	src/overlay015/ov015_021b2348.c	not read yet
+too many	func_ov006_021b8d6c	src/overlay006/func_ov006_021b8d6c.c	src/overlay006/func_ov006_021b5db4.c	some calls really set the argument, in others it is left over
+too many	func_ov006_021b8d6c	src/overlay006/func_ov006_021b8d6c.c	src/overlay006/func_ov006_021b64d0.c	some calls really set the argument, in others it is left over
+too many	func_ov006_021b8d6c	src/overlay006/func_ov006_021b8d6c.c	src/overlay006/func_ov006_021b6694.c	some calls really set the argument, in others it is left over
+too many	func_ov006_021b8d6c	src/overlay006/func_ov006_021b8d6c.c	src/overlay006/func_ov006_021b6870.c	some calls really set the argument, in others it is left over
+too many	func_ov006_021b8d6c	src/overlay006/func_ov006_021b8d6c.c	src/overlay006/ov006_021b5f50.c	some calls really set the argument, in others it is left over
+too many	func_ov006_021b8d6c	src/overlay006/func_ov006_021b8d6c.c	src/overlay006/ov006_021b6ac8.c	some calls really set the argument, in others it is left over
+too many	func_ov007_021b2c44	src/overlay007/ov007_021b2c44.c	src/overlay007/func_ov007_021b2630.c	the function passes the argument on without declaring it
+too many	func_ov007_021b2c44	src/overlay007/ov007_021b2c44.c	src/overlay007/func_ov007_021b2694.c	the function passes the argument on without declaring it
+too many	func_ov015_021b27d8	src/overlay015/func_ov015_021b27d8.c	src/overlay015/func_ov015_021b2924.c	not read yet
+too many	func_ov015_021b3168	libs/nitro/func_ov015_021b3168.legacy.c	src/overlay015/func_ov015_021b3528.cpp	not read yet
+too many	func_ov015_021b316c	libs/nitro/func_ov015_021b316c.legacy.c	src/overlay015/func_ov015_021b3528.cpp	not read yet
+too many	func_ov016_021b2b24	src/overlay016/ov016_stubs_b2b24.c	src/overlay016/sinit_ov016_021b8e7c.c	not read yet
+too many	func_ov016_021b3a70	src/overlay016/ov016_stubs_b3a70.c	src/overlay016/sinit_ov016_021b8ea8.c	not read yet
+too many	func_ov016_021b553c	src/overlay016/ov016_stubs_b553c.c	src/overlay016/sinit_ov016_021b8ed4.c	not read yet
+too many	func_ov016_021b5fa8	src/overlay016/ov016_stubs_b5fa8.c	src/overlay016/sinit_ov016_021b8f00.c	not read yet
+too many	func_ov016_021b77c4	src/overlay016/ov016_stubs_b77c4.c	src/overlay016/sinit_ov016_021b8f2c.c	not read yet
+too many	send_tcp	src/main/send_tcp.legacy.c	src/main/tcp_send_handshake.legacy.c	the argument is on the stack
+too many	send_tcp	src/main/send_tcp.legacy.c	src/main/tcp_write_do.legacy.c	the argument is on the stack
+too many	sys_exit	src/main/sys_exit.c	src/main/func_020b4314.c	the function is assembly: read what it uses
+too many	sys_writec	src/main/sys_writec.c	src/main/func_020b4248.c	the function is assembly: read what it uses

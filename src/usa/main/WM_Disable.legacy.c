@@ -1,4 +1,4 @@
-/* WM_Disable: StyleA dd30-family -> db88(1,1) guard; de5c(4,a0); dd30(4,0). */
+/* WM_Disable: StyleA WMi_SendCommand-family -> WMi_CheckStateEx(1,1) guard; WMi_SetCallbackTable(4,a0); WMi_SendCommand(4,0). */
 #include <nitro/wm.h>
 
 extern void WMi_SetCallbackTable(int code, int x);

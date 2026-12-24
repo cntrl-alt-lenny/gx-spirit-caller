@@ -1,8 +1,6 @@
-/* func_ov007_021b2528: constant-one predicate.
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov007_core.h"
 
-int func_ov007_021b2528(void) {
+/* Nothing to do: the text is written when something changes. */
+int Ov007_DrawMenu(EffectMenu *menu) {
     return 1;
 }

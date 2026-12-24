@@ -559,26 +559,49 @@ class TestCascadeRename(unittest.TestCase):
               self.assertRaisesRegex(ValueError, "half done.*config/eur/arm9/symbols.txt")):
             cascade_rename("func_02001234", "Task_Run", "eur")
 
-    def test_warns_about_baseline_and_alias_lines(self):
-        unit = "eur\tsrc/main/func_02001234.c\textra-reloc\t.text+0x0 built ABS32 x"
-        detail = "eur\tsrc/main/user.c\twrong-target\t.text+0x0 built ABS32 func_02001234+0x0"
-        for line in (unit, detail):
-            with self.subTest(line=line):
-                root = self._cascade_tree({
-                    "src/main/func_02001234.c": "void func_02001234(void) {}\n",
-                    "tools/reference_baseline.txt": f"# format: 2\n{line}\n",
-                })
-                before = self._contents(root)
-                messages = cascade_rename("func_02001234", "Task_Run", "eur", dry=True)
-                self.assertIn("baseline growth", messages[0])
-                self.assertEqual(self._contents(root), before)
-                self.assertIn(
-                    "baseline growth", cascade_rename("func_02001234", "Task_Run", "eur")[0])
+    def test_updates_the_baseline_lines(self):
+        def line(region: str, unit: str, target: str) -> str:
+            return f"{region}\t{unit}\tmissing-reloc\t.text+0x0 original ABS32 {target}+0x0 built none\n"
 
+        old, new = "func_02001234", "Task_Run"
+        head = "# a comment\n# format: 2\n"
         root = self._cascade_tree({
-            "tools/reference_baseline.txt": f"# format: 2\n{unit.replace('eur', 'usa', 1)}\n",
-            "tools/cross_region_aliases.json": '[{"name": "func_02001234"}]',
+            "src/main/func_02001234.c": "void func_02001234(void) {}\n",
+            "tools/reference_baseline.txt": head
+            + line("eur", "src/main/a.c", old) + line("eur", "src/main/b.c", f"{old}_alias")
+            + line("eur", f"src/main/{old}.c", "data_1") + line("usa", "src/usa/main/a.c", old),
+            "tools/fake_match_baseline.txt": head
+            + f"volatile-local\tsrc/main/{old}.c\t1\tvolatile int x;\n"
+            + f"volatile-local\tsrc/main/z.c\t1\tvolatile int x = {old}();\n",
         })
+        before = self._contents(root)
+        messages = cascade_rename(old, new, "eur", dry=True)
+        self.assertIn("quotes source", messages[0])
+        self.assertIn("baseline_lines=3", messages[-1])
+        self.assertEqual(self._contents(root), before)
+
+        self.assertIn("3 baseline line(s)", cascade_rename(old, new, "eur")[-1])
+        self.assertEqual(
+            (root / "tools/reference_baseline.txt").read_bytes().decode(),
+            head + line("eur", f"src/main/{new}.c", "data_1") + line("eur", "src/main/a.c", new)
+            + line("eur", "src/main/b.c", f"{old}_alias") + line("usa", "src/usa/main/a.c", old))
+        self.assertEqual(
+            (root / "tools/fake_match_baseline.txt").read_bytes().decode(),
+            head + f"volatile-local\tsrc/main/{new}.c\t1\tvolatile int x;\n"
+            + f"volatile-local\tsrc/main/z.c\t1\tvolatile int x = {old}();\n")
+
+    def test_warns_about_a_second_name_at_the_address(self):
+        old = "func_02001234"
+        symbols = f"{old} kind:bss addr:0x02001234\n{old}_alias kind:bss addr:0x02001234\n"
+        line = f"eur\tsrc/main/a.c\twrong-target\t.text+0x0 original ABS32 {old}+0x0 built ABS32 {old}_alias+0x0"
+        self._cascade_tree({"config/eur/arm9/symbols.txt": symbols,
+                            "tools/reference_baseline.txt": f"# format: 2\n{line}\n"})
+        messages = cascade_rename(old, "Task_state", "eur")
+        self.assertEqual(len(messages), 2)
+        self.assertIn(f"'{old}' and '{old}_alias' are names of one address", messages[0])
+
+    def test_warns_about_alias_lines(self):
+        self._cascade_tree({"tools/cross_region_aliases.json": '[{"name": "func_02001234"}]'})
         messages = cascade_rename("func_02001234", "Task_Run", "eur")
         self.assertEqual(len(messages), 2)
         self.assertIn("cross_region_aliases", messages[0])
@@ -629,6 +652,24 @@ class TestCascadeRename(unittest.TestCase):
         self.assertEqual(
             (root / "tools/corpus/matched-pairs-eur.jsonl").read_text(),
             '{"name":"OS_Init","c_path":"src/main/OS_Init.c"}\n')
+
+    def test_batch_updates_the_baseline_lines(self):
+        one, two = "data_02001000", "data_02001010"
+        line = "eur\tsrc/main/a.c\twrong-target\t.text+0x0 original ABS32 {}+0x0 built ABS32 {}+0x4\n"
+        root = self._cascade_tree({
+            "config/eur/arm9/symbols.txt": "".join(
+                f"{name} kind:data(any) addr:0x{address}\n" for name, address in (
+                    (one, "02001000"), (two, "02001010"), (f"{two}_alias", "02001010"))),
+            "tools/reference_baseline.txt": "# format: 2\n" + line.format(one, two),
+        })
+        names = {one: "Task_table", two: "Task_state", f"{two}_alias": "Task_state_alias"}
+        messages = cascade_rename_many(names, "eur")
+        self.assertEqual(
+            (root / "tools/reference_baseline.txt").read_text(),
+            "# format: 2\n" + line.format("Task_table", "Task_state"))
+        self.assertIn("1 baseline line(s)", messages[-1])
+        self.assertEqual(len(messages), 2)
+        self.assertIn(f"'{two}' and '{two}_alias' are names of one address", messages[0])
 
     def test_one_bad_name_refuses_the_batch_and_all_are_listed(self):
         root = self._batch_tree()

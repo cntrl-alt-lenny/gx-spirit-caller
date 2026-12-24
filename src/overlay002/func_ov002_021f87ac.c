@@ -15,7 +15,7 @@ extern int func_ov002_021b9aa8(u32,u32);
 extern int func_ov002_0227ddf8(Self *);
 extern int func_ov002_021ae4bc(int,int);
 extern void func_ov002_021df62c(int,int,int);
-extern int func_ov002_021e278c(int,int);
+extern void func_ov002_021e278c(int,int);
 int func_ov002_021f87ac(Self *self, void *arg) {
     u32 i;
     unsigned char *kind;

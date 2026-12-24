@@ -1,7 +1,7 @@
 /* func_0205fda4: 5-arg dispatcher (a,b,c,d,e). If e==0, default it to
- * &data_021010f0. Then chain 3 calls (0205c340, 020a978c ignoring
- * result, 02057d2c) with early-return on nonzero, finally calling
- * 0205c258 and returning its result.
+ * &data_021010f0. Then chain 3 calls (func_0205c2cc, sprintf ignoring
+ * result, func_02057cb8) with early-return on nonzero, finally calling
+ * func_0205c1e4 and returning its result.
  *
  *   ldr ip, [sp, #0x30]      ; e = 5th (stack) arg
  *   cmp ip, #0

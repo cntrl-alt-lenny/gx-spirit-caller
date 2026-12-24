@@ -1,7 +1,7 @@
-extern int func_ov002_0228376c(void *self, void *arg1);
+extern int func_ov002_0228376c(void *self);
 extern int func_ov002_02284a2c(void *self, void *arg1);
 
 int func_ov002_02285cc0(void *self, void *arg1) {
-    func_ov002_0228376c(self, arg1);
+    func_ov002_0228376c(self);
     return func_ov002_02284a2c(self, arg1);
 }

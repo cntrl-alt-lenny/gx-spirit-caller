@@ -16,7 +16,7 @@ extern int func_02054db8(int socket, void *addr, int size);
 extern int func_02054e8c(int domain, int type, int protocol);
 extern int func_02055250(void *self, int flag);
 extern void func_020585d4(int *self, int state, int flag);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_0205ffd4(int *a0, int a1, int a2);
 extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);

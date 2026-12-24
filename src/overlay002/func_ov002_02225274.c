@@ -1,7 +1,7 @@
 extern int func_ov002_0223df38(void *a, int b, int c);
 extern int func_ov002_0223de94(void *self, int arg1);
 extern int func_ov002_0225764c(void *a0, int a1, int a2);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_02225274(unsigned short *a0) {
     int r;

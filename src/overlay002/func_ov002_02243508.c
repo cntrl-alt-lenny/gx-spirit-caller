@@ -8,12 +8,12 @@ struct Self02243508 {
     u16 f6;
 };
 
-extern int func_ov002_022575c8(void *self);
+extern int func_ov002_022575c8(void *self, int, int);
 
 int func_ov002_02243508(struct Self02243508 *self, int arg1, int arg2) {
     int hb;
 
-    if (func_ov002_022575c8(self) == 0) {
+    if (func_ov002_022575c8(self, arg1, arg2) == 0) {
         return 0;
     }
 

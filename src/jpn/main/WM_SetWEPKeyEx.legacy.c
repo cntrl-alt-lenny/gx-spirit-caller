@@ -1,5 +1,5 @@
 /* WM_SetWEPKeyEx: Style A epilogue (sub sp #4 + pop{regs,lr}+bx lr) ->
- * legacy tier. Guard-chain then a dd30-family dispatch call, matching
+ * legacy tier. Guard-chain then a WMi_SendCommand-family dispatch call, matching
  * the WM_SetParentParameter/WM_EndScan sibling shape.
  */
 

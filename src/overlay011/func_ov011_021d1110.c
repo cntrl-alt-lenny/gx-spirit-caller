@@ -5,7 +5,7 @@
  * Otherwise index a fixed per-id table (data_ov011_021d4660, stride 0x28)
  * and copy its first two words directly.
  */
-extern int func_ov011_021d0ffc(void);
+extern int func_ov011_021d0ffc(int);
 extern char data_ov011_021d4660[];
 extern char data_ov011_021d403c[];
 extern char data_ov011_021d334a[];
@@ -20,7 +20,7 @@ void func_ov011_021d1110(int idA, int *outX, int *outY) {
     char *table4660 = data_ov011_021d4660;
     char *state403c = data_ov011_021d403c;
 
-    if (func_ov011_021d0ffc() == 1) {
+    if (func_ov011_021d0ffc(idA) == 1) {
         int mode = *(int *)(state403c + 0x268);
         int modeIdx = (int)((unsigned)(mode << 23) >> 28) - 1;
         char *base = data_ov011_021d334a + modeIdx * 0x72;

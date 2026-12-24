@@ -25,7 +25,7 @@ extern int func_ov002_021bbe70(int a);
 extern int func_ov002_021c317c(int a);
 extern int func_ov002_021c8400(int player, int slot);
 
-int func_ov002_02203a9c(Self02203b8c *self)
+int func_ov002_02203a9c(Self02203b8c *self, int unused1)
 {
     int found;
     int p, s;

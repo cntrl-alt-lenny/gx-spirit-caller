@@ -1,0 +1,4 @@
+# Open-relocation baseline: sources that name a symbol through a relocs.txt line that is
+# still open (module:overlays(...)). region<TAB>unit<TAB>from<TAB>to<TAB>overlay named. It
+# may only shrink: `--prune-baseline` removes stale lines, check_baseline_growth.py fails on new ones.
+# format: 2

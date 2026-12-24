@@ -33,7 +33,7 @@ extern OSMutex data_0219b36c;
 extern OSMutex data_0219b384;
 extern Obj data_0219d388[];
 
-extern int func_02038c84(int a, int b, int unused2);
+extern int func_02038c84(int heap, int size, int alignment);
 extern void func_0203bbac(Obj *p);
 
 int func_0203bc28(Obj **owner, int index, int id, int arg) {

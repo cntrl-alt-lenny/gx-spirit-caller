@@ -11,15 +11,15 @@ typedef struct {
     char pad[0x5a];
     unsigned short count;
 } State;
-extern Entry data_ov008_021b2660[];
+extern Entry gOv008_Shop[];
 extern State data_ov008_021b2b60;
-void func_ov008_021aa510(void) {
+void Ov008_CountCollected(void) {
     int list[60];
     int i, j, n;
     Entry *p;
     i = 0;
     if (i >= data_ov008_021b2b60.count) return;
-    p = data_ov008_021b2660;
+    p = gOv008_Shop;
     do {
         n = 0;
         func_0202b690(p->id, list, 60);

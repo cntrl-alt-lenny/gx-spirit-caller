@@ -12,12 +12,12 @@ extern int func_ov002_021b3dec(int,int,int);
 extern int func_ov002_021b3f74(int,int,int,int);
 extern int func_ov002_021b4040(int,int,int);
 extern void func_ov002_021d46ac(u16,u16,u16,u16);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d5a90(int,int,int,int);
 extern void func_ov002_021d6344(int,int,int,int,int);
 extern void func_ov002_021df53c(int,int,int);
 extern void func_ov002_021df5e4(int,int);
-extern int func_ov002_021df618(int,int);
+extern void func_ov002_021df618(int,int);
 extern void func_ov002_021e267c(int,int,int,int);
 extern void func_ov002_021e2be4(int,int);
 extern void func_ov002_021e2c30(int,int,int);
@@ -26,8 +26,7 @@ extern void func_ov002_02244efc(int,u32);
 extern void func_ov002_0225a490(void *);
 extern int func_ov002_0225a78c(void);
 extern int func_ov002_0225a890(int,int);
-/* The original passes only r0 to this four-argument forwarding thunk. */
-extern int func_ov002_021ab784();
+extern void func_ov002_021ab784(int);
 #define G data_ov002_022cd314
 #define S data_ov002_022d008c
 #define ROW(p,i) ((struct Row *)(data_ov002_022cf08c + ((p)&1)*0x868 + 0x30 + (i)*20))

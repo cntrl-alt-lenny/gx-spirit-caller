@@ -18,7 +18,7 @@ extern char data_0219c480[];
 extern List data_0219c494;
 /* IRQ primitive returns the saved CPSR mask in r0, as read by this caller. */
 extern void *func_0203a84c(int a0);
-extern int func_02038c98(Obj02038c98 *obj, int flag);
+extern void func_02038c98(Obj02038c98 *obj, int flag);
 extern void SND_SetWaveDataAddress(char *param0, int param1, int param2);
 
 void func_0203a950(Context *ctx)

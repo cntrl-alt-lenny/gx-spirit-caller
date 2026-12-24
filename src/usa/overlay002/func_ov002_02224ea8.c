@@ -24,7 +24,7 @@ extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
 extern void func_ov002_0226af64(int arg0);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 #define MIN(a,b) ((a)<(b)?(a):(b))
 #define MIN2(a,b) ((a)>(b)?(b):(a))
 int func_ov002_02224ea8(Self *p, int unused) {

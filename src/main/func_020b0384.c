@@ -1,7 +1,7 @@
-/* func_020b0384: minimal pass-through thunk to __ieee754_pow. */
+/* func_020b0384: pow. */
 
-extern void __ieee754_pow(void *p);
+extern double __ieee754_pow(double x, double y);
 
-void func_020b0384(void *p) {
-    __ieee754_pow(p);
+double func_020b0384(double x, double y) {
+    return __ieee754_pow(x, y);
 }

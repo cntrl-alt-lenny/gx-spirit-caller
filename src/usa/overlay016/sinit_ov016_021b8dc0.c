@@ -1,20 +1,21 @@
-/* __sinit_ov016_021b8dc0: sibling of src/overlay005/sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv016_FriendInfo when the overlay is loaded and registers its destructor.
+ * src/overlay005/sinit_ov005_021b15dc.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov016_021b7658(void *obj);
-extern void func_ov016_021b765c(void *obj);
+extern void Ov016_ConstructFriendInfo(void *obj);
+extern void Ov016_DestructFriendInfo(void *obj);
 
-extern char data_ov016_021bb044[];
-extern char data_ov016_021bb164[];
+extern char gOv016_FriendInfoDestructor[];
+extern char gOv016_FriendInfo[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov016_021b8dc0(void) {
-    func_ov016_021b7658(data_ov016_021bb164);
-    __register_global_object(data_ov016_021bb164, func_ov016_021b765c, data_ov016_021bb044);
+    Ov016_ConstructFriendInfo(gOv016_FriendInfo);
+    __register_global_object(gOv016_FriendInfo, Ov016_DestructFriendInfo,
+        gOv016_FriendInfoDestructor);
 }
 
 #pragma section INIT end

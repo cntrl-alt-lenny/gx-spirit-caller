@@ -6,7 +6,7 @@ extern int func_0202ea74(int id);
 extern int func_0202effc(int x);
 extern int func_ov002_021bc1a8(int player,int idx);
 extern int func_ov002_021bc5e4(int arg0);
-extern int func_ov002_021e349c(int arg0,int arg1);
+extern void func_ov002_021e349c(int arg0,int arg1);
 extern void func_ov002_0227a990(int a,int b,int c,int d,int e);
 extern void func_ov002_0227acdc(int a,int b,int c,int d,int e);
 extern void func_ov002_0229acd0(int a,int b,int c,int d);

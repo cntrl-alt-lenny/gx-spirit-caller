@@ -11,7 +11,7 @@ extern int func_ov002_022106c4(int a, int b, int c);
 extern void func_ov002_022903f0(int, int, int (*)(int,int,int));
 extern void func_ov002_02259204(int arg0);
 extern int func_ov002_0225930c(void);
-extern int func_ov002_021e269c(int arg0, int arg1);
+extern void func_ov002_021e269c(int arg0, int arg1);
 extern void func_ov002_021d70f0(int,int,int);
 int func_ov002_021f853c(struct Obj *self, int arg) {
     switch (data_ov002_022ce1a8.step) {

@@ -4,7 +4,7 @@ typedef struct {
 } Conn;
 typedef struct { int words[8]; } Result;
 typedef void (*ResultCb)(Conn **pp, Result *res, void *user);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern int func_02059744(Conn **pp, char *a, char *b, char *c, char *d, char *e, char *f, int g, int h, int i, int j, ResultCb cb, void *user);
 extern char data_020ffc54[];
 extern char data_020ffd3c[];

@@ -4,7 +4,7 @@ typedef struct Vt {
 } Vt;
 
 extern char data_ov002_022ce288[];
-extern Vt *func_ov002_02257464(void);
+extern Vt *func_ov002_02257464(int);
 
 int func_ov002_02257a44(int a)
 {
@@ -13,7 +13,7 @@ int func_ov002_02257a44(int a)
     int i;
     int j;
 
-    vt = func_ov002_02257464();
+    vt = func_ov002_02257464(a);
     i = count;
     *(int *)(data_ov002_022ce288 + 0x5c0) = i;
     if (vt != 0 && vt->fn != 0) {

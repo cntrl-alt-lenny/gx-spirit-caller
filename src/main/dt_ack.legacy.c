@@ -7,8 +7,8 @@ typedef struct { unsigned char pad[8]; unsigned char byte8, pad9; unsigned short
 typedef struct { char pad[0x64]; unsigned int flag; } ctx_020919d8_t;
 extern A2_02072544_t *find_socket(A0_02072544_t *, A1_02072544_t *);
 extern void tcp_send_rst(unsigned short *, unsigned short *, unsigned int, int);
-extern int tck_send_finack(int, int);
-extern int tck_send_ack(int, int);
+extern void tck_send_finack(int, int);
+extern void tck_send_ack(int, int);
 extern void func_02094688(const void *, void *, unsigned int);
 static inline unsigned short Swap16(int v) { return (v >> 8) | (v << 8); }
 static inline unsigned int Read32(unsigned short *p) { return (Swap16(p[0]) << 16) | Swap16(p[1]); }

@@ -6,7 +6,7 @@ struct node {
  u16 pad6:6; u16 val:9; u16 rest4:1;
 };
 
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_0223de94(struct node *arg0, int arg1);
 extern int func_ov002_0223df38(void *self, int i, int *out);
 extern int func_ov002_0225764c(void *self, int a, int b);

@@ -13,7 +13,7 @@ extern u16 func_ov002_021b3784(int,int,int,int);
 extern int func_ov002_021b9dec(int,int);
 extern int func_ov002_021bad9c(int,int,int);
 extern void func_ov002_021c4bbc(int,int,struct Info *);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d59c4(int,int,int,int);
 extern void func_ov002_021d6168(int,int);
 extern void func_ov002_021d8814(int,int,int);

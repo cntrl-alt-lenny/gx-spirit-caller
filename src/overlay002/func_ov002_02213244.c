@@ -6,7 +6,7 @@ struct Node;
 extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
 extern int func_ov002_021c1a2c(int player, int row, int card);
 extern void func_ov002_021d5b80(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d7100(int flag, unsigned short arg1, unsigned short arg2);
 int func_ov002_02213244(struct Input *self) {
  int player=self->player;

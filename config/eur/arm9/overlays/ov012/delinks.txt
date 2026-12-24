@@ -4,68 +4,68 @@
     .data       start:0x021cc2a0 end:0x021cc6a0 kind:data align:32
     .bss        start:0x021cc6a0 end:0x021ccc00 kind:bss align:32
 
-src/overlay012/func_ov012_021c9d60.c:
+src/overlay012/Ov012_FadeOut.c:
     complete
     .text start:0x021c9d60 end:0x021c9d8c
 
-src/overlay012/func_ov012_021c9d8c.c:
+src/overlay012/Ov012_OnVBlank.c:
     complete
     .text start:0x021c9d8c end:0x021c9da0
 
 
-src/overlay012/func_ov012_021c9da0.c:
+src/overlay012/ov012_room.c:
     complete
     .text start:0x021c9da0 end:0x021cbf74
     .bss start:0x021cc6a0 end:0x021ccc00
 
-src/overlay012/Ov012_BeginIntroTransition.c:
+src/overlay012/Ov012_FinishRoom.c:
     complete
     .text start:0x021cbf74 end:0x021cc01c
 
-src/overlay012/func_ov012_021cc01c.c:
+src/overlay012/Ov012_RunRoomScene.c:
     complete
     .text start:0x021cc01c end:0x021cc06c
 
-src/overlay012/data_ov012_021cc06c.c:
+src/overlay012/gOv012_ButtonAnimations.c:
     complete
     .rodata start:0x021cc06c end:0x021cc078
 
-src/overlay012/data_ov012_021cc078.c:
+src/overlay012/gOv012_ButtonPositions.c:
     complete
     .rodata start:0x021cc078 end:0x021cc07c
 
-src/overlay012/data_ov012_021cc07c.c:
+src/overlay012/gOv012_ButtonCallbacks.c:
     complete
     .rodata start:0x021cc07c end:0x021cc080
 
-src/overlay012/data_ov012_021cc080.c:
+src/overlay012/gOv012_ButtonSizes.c:
     complete
     .rodata start:0x021cc080 end:0x021cc0a4
 
-src/overlay012/data_ov012_021cc0a4.c:
+src/overlay012/gOv012_OutlinePositions.c:
     complete
     .rodata start:0x021cc0a4 end:0x021cc0b0
 
-src/overlay012/data_ov012_021cc108.c:
+src/overlay012/gOv012_NextObjects.c:
     complete
     .rodata start:0x021cc108 end:0x021cc120
 
-src/overlay012/data_ov012_021cc120.c:
+src/overlay012/gOv012_ObjectMenus.c:
     complete
     .rodata start:0x021cc120 end:0x021cc138
 
-src/overlay012/data_ov012_021cc150.c:
+src/overlay012/gOv012_CameraPoints.c:
     complete
     .rodata start:0x021cc150 end:0x021cc180
 
-src/overlay012/data_ov012_021cc180.c:
+src/overlay012/gOv012_RoomFiles.c:
     complete
     .rodata start:0x021cc180 end:0x021cc1e8
 
-src/overlay012/data_ov012_021cc1e8.c:
+src/overlay012/gOv012_MapPicturePaths.c:
     complete
     .rodata start:0x021cc1e8 end:0x021cc288
 
-src/overlay012/data_ov012_021cc3d0.c:
+src/overlay012/gOv012_RoomSteps.c:
     complete
     .data start:0x021cc3d0 end:0x021cc3e4

@@ -11,7 +11,7 @@ typedef struct {
     u16 f6, f8, fa, fc;
 } S;
 
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0221ff48(S *p, int unused1) {
     u16 side = p->side;
     u16 idx = p->idx;

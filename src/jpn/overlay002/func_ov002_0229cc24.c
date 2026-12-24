@@ -2,8 +2,8 @@
  * main).
  */
 
-extern void func_02034768(void *p);
+extern int func_02034768(void);
 
-void func_ov002_0229cc24(void *p) {
-    func_02034768(p);
+int func_ov002_0229cc24(void) {
+    return func_02034768();
 }

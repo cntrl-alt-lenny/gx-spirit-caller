@@ -1,4 +1,4 @@
-/* DWCi_Acc_IsValidLoginId: returns 1 if DWCi_Acc_GetFlag_DataType() == 1 else 0.
+/* DWCi_Acc_IsValidLoginId: returns 1 if DWCi_Acc_GetFlag_DataType(login) == 1 else 0.
  * sp3 signature.
  *
  *     stmdb sp!, {lr}
@@ -11,8 +11,8 @@
  *     ldmia sp!, {pc}
  */
 
-extern int DWCi_Acc_GetFlag_DataType(void);
+#include <nitro/dwc_friend.h>
 
-int DWCi_Acc_IsValidLoginId(int unused0) {
-    return DWCi_Acc_GetFlag_DataType() == 1 ? 1 : 0;
+int DWCi_Acc_IsValidLoginId(const void *login) {
+    return DWCi_Acc_GetFlag_DataType(login) == 1 ? 1 : 0;
 }

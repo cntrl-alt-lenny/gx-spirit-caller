@@ -27,7 +27,7 @@
  * corrected back to the EUR source's exact base/alias split below (base
  * for the single direct `.b0` field read, alias for the address-of that
  * seeds `ref` and every other access), matching cm-crossregion-mop's
- * bss-alias fix pattern (see func_ov008_021ac1cc's commit).
+ * bss-alias fix pattern (see Ov008_InitPackList's commit).
  */
 
 typedef struct {

@@ -25,14 +25,14 @@ typedef struct {
     int (*field_c)(void *p, void *q);
 } result_02257b48_t;
 
-extern result_02257b48_t *func_ov002_02257464(void *p, void *q);
+extern result_02257b48_t *func_ov002_02257464(void *p);
 
 int func_ov002_02257b48(void *p, void *q) {
     result_02257b48_t *result;
     void *saved;
     int i, j;
 
-    result = func_ov002_02257464(p, q);
+    result = func_ov002_02257464(p);
     if (result == 0) {
         goto ret1;
     }

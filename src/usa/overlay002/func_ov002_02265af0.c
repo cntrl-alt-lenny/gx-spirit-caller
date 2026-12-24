@@ -5,7 +5,7 @@ extern int data_ov002_022cd444;
 extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
 extern void func_ov002_021d46ac(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
 extern void func_ov002_021e2c30(int arg0, int arg1, int arg2);
-extern void *func_ov002_0229cc4c(void *dst, int size);
+extern void func_ov002_0229cc4c(void *dst, int size);
 int func_ov002_02265af0(void) {
     int side = data_ov002_022cf08c.turnPlayer;
     switch (data_ov002_022cf08c.stepState) {

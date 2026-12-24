@@ -30,7 +30,7 @@ extern int func_ov002_022536e8(void *,int,int);
 extern void func_ov002_0225935c(int,int,int);
 extern int func_ov002_022593f4(void);
 extern void func_ov002_0226b22c(int,int,int,int);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 extern void func_ov002_0229ce5c(char *,int,int);
 int func_ov002_02210ce8(Card *self) {
  char buf2[256],buf1[256],buf0[256];

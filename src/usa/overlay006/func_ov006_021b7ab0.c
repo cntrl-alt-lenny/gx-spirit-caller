@@ -5,7 +5,7 @@
  */
 extern void func_ov006_021b80dc(void *self, int b);
 extern void func_ov006_021b821c(void *self, int b, int c);
-extern void func_ov006_021b8ea8(void *self, int b, void *tile);
+extern void func_ov006_021b8ea8(void *self, int b);
 typedef int (*Compare)(const void *, const void *);
 extern void func_020a96c4(void *base, unsigned int count, unsigned int size, Compare compare);
 extern int func_ov006_021b930c(unsigned short *a, unsigned short *b);
@@ -30,7 +30,7 @@ int func_ov006_021b7ab0(char *self, int b) {
 
     tile = self + (b << 1) + 0xc600;
     val = *(unsigned short *)(tile + 0x62);
-    func_ov006_021b8ea8(self, b, tile);
+    func_ov006_021b8ea8(self, b);
 
     if (*(int *)(self + 0x6000 + 0x29c) != 0) {
         func_020a96c4(p, val, 4, (Compare)func_ov006_021b930c);

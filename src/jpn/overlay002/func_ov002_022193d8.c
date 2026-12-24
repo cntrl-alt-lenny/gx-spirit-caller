@@ -14,7 +14,7 @@ extern int func_ov002_021c1fa4(Card *card, int side, int slot, int check);
 extern int func_ov002_021de55c(int a, int b, int c, int unused3);
 extern void func_ov002_021e1830(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_021e277c(int arg0);
-extern int func_ov002_021e2a2c(int arg0);
+extern void func_ov002_021e2a2c(int arg0);
 extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
 extern void func_ov002_0226af64(int arg0);

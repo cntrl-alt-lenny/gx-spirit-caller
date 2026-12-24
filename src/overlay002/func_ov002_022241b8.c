@@ -14,7 +14,7 @@ extern char data_ov002_022cf1a4[];
 extern int func_ov002_0223df38(void *self, int i, int *out);
 extern int func_ov002_0223de94(void *self, int idx);
 extern int func_ov002_021d6808(void *self, int a, int b, int c, int d);
-extern int func_ov002_021d63fc(void *self, int a, int b, int c);
+extern void func_ov002_021d63fc(void *self, int a, int b, int c);
 
 int func_ov002_022241b8(struct Self *self) {
     if (self->f4.flag)

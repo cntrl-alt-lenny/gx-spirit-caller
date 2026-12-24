@@ -1,6 +1,6 @@
 extern struct { char _pad[0xcec]; int f_cec; } data_ov002_022d008c;
 extern int func_ov002_02257564(void *a, int b, int c);
-extern int func_ov002_021d630c(void *a, int b, int c, int d);
+extern void func_ov002_021d630c(void *a, int b, int c, int d);
 
 int func_ov002_02211fac(void *a) {
     int i;

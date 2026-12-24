@@ -39,7 +39,7 @@
  * ground truth here is `.rodata`, so literal casts are required to
  * compile cleanly into the right section (same reasoning + precedent as
  * data_ov011_021d2fd4.c / 021d30f8.c / 021d3178.c and
- * data_ov012_021cc180.c, all `.rodata` pointer tables to not-yet-carved
+ * gOv012_RoomFiles.c, all `.rodata` pointer tables to not-yet-carved
  * targets). None of the 3 pointer targets (data_ov000_021b6460/6478/
  * 6490) is claimed in delinks.txt yet -- ov000's entire `.data` section
  * has zero existing TUs at time of writing.

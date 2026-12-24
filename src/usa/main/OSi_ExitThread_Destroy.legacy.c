@@ -1,17 +1,16 @@
+#include <nitro/os_sync.h>
+
 extern void *data_021a62e8;
-extern void OS_DisableScheduler(void *param0);
 extern void OSi_UnlockAllMutex(void *param0);
 extern void OSi_RemoveSpecifiedLinkFromQueue(void *param0, void *param1);
 extern void OSi_RemoveThreadFromList(void *param0);
-extern void OS_WakeupThread(void *param0);
-extern void OS_EnableScheduler(void);
 extern void OS_RescheduleThread(void);
 extern void func_02093b08(void);
 
 void OSi_ExitThread_Destroy(void) {
     void *p0 = data_021a62e8;
     void *r4 = *(void **)p0;
-    OS_DisableScheduler(p0);
+    OS_DisableScheduler();
     OSi_UnlockAllMutex(r4);
     {
         void *field78 = *(void **)((char *)r4 + 0x78);

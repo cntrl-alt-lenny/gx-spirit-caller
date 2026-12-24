@@ -29,7 +29,7 @@ typedef struct {
 extern int func_ov006_021bbdc0(obj_021bbdc0_t *p);
 extern int func_ov006_021bd864(int *obj);
 extern int func_0202bbdc(int a);
-extern int func_0202bbc8(int a, int b);
+extern void func_0202bbc8(int a, int b);
 extern int func_ov006_021b7ce0(int unused, int i, int j);
 extern int func_ov006_021b7bb0(char *p, int a);
 /* These calls pass full words; the matched setters consume their low 16 bits. */

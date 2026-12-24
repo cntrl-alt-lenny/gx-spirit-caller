@@ -8,7 +8,7 @@ extern char data_ov002_022cf0cc[];
 extern int func_ov002_021b3414(int row_sel, int col_idx, int lo_want, int hi_want);
 extern int func_ov002_021b9af4(int player, int idx);
 extern int func_ov002_021c8860(int player, int slot);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d9054(int arg0, int arg1, int arg2);
 extern void func_ov002_021df53c(int arg0, int arg1, int idx);
 void func_ov002_02253c44(int a, int b, int c) {

@@ -24,6 +24,10 @@ range contracts differ), and the relocation grammar readers in
 output types and error handling are caller-specific).  These are acceptable
 duplication, not invitations to add another copy.
 
+``baseline_renames.py`` is separate on purpose: it is a guard, so it refuses
+every line of ``symbols.txt`` and ``delinks.txt`` that is not in the exact known
+form, where the parsers here skip it.
+
 The facade does not change the direct-script build.ninja entry points.
 """
 

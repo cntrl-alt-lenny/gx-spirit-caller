@@ -4,7 +4,7 @@ extern int func_ov002_021babc8(int a0, int a1, int a2);
 extern int func_ov002_021b3f74(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov002_021df53c(int arg0, int arg1, int idx);
 extern int func_ov002_021b9dec(int a0, int a1);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_022673e8(int a) {
     unsigned int i;
     i = data_ov002_022cf08c.scanIndex;

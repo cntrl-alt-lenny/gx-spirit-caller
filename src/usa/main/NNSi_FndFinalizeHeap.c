@@ -1,17 +1,8 @@
-/* NNSi_FndFinalizeHeap: 2-call composition. Result of first call (in r0)
- * + arg-preserved-via-r4-as-r1 → second call.
- *
- *     stmdb sp!, {r4, lr}
- *     mov   r4, r0
- *     bl    FindListContainHeap
- *     mov   r1, r4
- *     bl    NNS_FndRemoveListObject
- *     ldmia sp!, {r4, pc}
- */
+/* NNSi_FndFinalizeHeap: takes a heap out of the list that it is in. */
+#include <nnsys/fnd.h>
 
-extern int FindListContainHeap(int a);
-extern int NNS_FndRemoveListObject(int a, int b);
+extern void *FindListContainHeap(void *heap);
 
-int NNSi_FndFinalizeHeap(int x) {
-    return NNS_FndRemoveListObject(FindListContainHeap(x), x);
+void NNSi_FndFinalizeHeap(void *heap) {
+    NNS_FndRemoveListObject(FindListContainHeap(heap), heap);
 }

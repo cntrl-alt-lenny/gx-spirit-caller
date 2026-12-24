@@ -18,17 +18,17 @@ extern void func_ov002_021d86ec(int arg0);
 extern void func_ov002_021d8750(unsigned player,unsigned mask);
 extern int func_ov002_021de318(int a,int b);
 extern int func_ov002_021deda4(struct Self *,int);
-extern int func_ov002_021df618(int arg0,int arg1);
+extern void func_ov002_021df618(int arg0,int arg1);
 /* Original omits the unused fourth parameter. */
-extern int func_ov002_021e1304();
+extern void func_ov002_021e1304();
 extern void func_ov002_021e2728(int player);
 extern void func_ov002_021e27c4(int arg0);
-extern int func_ov002_021e2a2c(int arg0);
+extern void func_ov002_021e2a2c(int arg0);
 /* Original omits the unused parameter. */
 extern void func_ov002_021e2a4c();
 /* Original omits the unused parameter. */
 extern void func_ov002_021e2b6c();
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_02217c6c(struct Self *self) {
  Ov002Player *row;
  int mode, zero;

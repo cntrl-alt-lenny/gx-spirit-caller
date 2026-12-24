@@ -10,9 +10,9 @@ extern char data_02100a84;
 extern char data_02100aa4;
 extern char data_02100ab0;
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern void func_02057cb8(void *arg0, void *arg1, void *out2);
+extern int func_02057cb8(void *arg0, void *arg1, void *out2);
 
-void func_0205c2cc(void *arg0, void *arg1, void *arg2, Arg3_0205c340 *arg3) {
+int func_0205c2cc(void *arg0, void *arg1, void *arg2, Arg3_0205c340 *arg3) {
     char buf[64];
     int f4 = arg3->f4;
     int f0 = arg3->f0;
@@ -23,5 +23,5 @@ void func_0205c2cc(void *arg0, void *arg1, void *arg2, Arg3_0205c340 *arg3) {
     }
 
     sprintf(buf, &data_02100ab0, arg2, f0, f4, f8);
-    func_02057cb8(arg0, arg1, buf);
+    return func_02057cb8(arg0, arg1, buf);
 }

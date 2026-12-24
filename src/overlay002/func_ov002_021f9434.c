@@ -15,7 +15,7 @@ extern int func_ov002_021ae4bc(int self, int idx);
 extern void func_ov002_021df62c(int arg0, int arg1, int idx);
 extern int func_ov002_021decdc(void *arg0, int arg1, int arg2);
 extern void func_ov002_0226b094(int arg0, int arg1);
-int func_ov002_021f9434(struct Node *self) {
+int func_ov002_021f9434(struct Node *self, int unused1) {
  switch (data_ov002_022ce288.step) {
  case 0:
   if (self->index != data_ov002_022cf16c.players[self->owner & 1].slots[self->slot].card.index * 2 + data_ov002_022cf16c.players[self->owner & 1].slots[self->slot].card.player) return -1;

@@ -13,7 +13,7 @@ extern void func_ov002_021e2a4c();
 extern void func_ov002_021e2b6c(int unused0);
 extern int func_ov002_021ff2cc(S021ff3bc *p,int unused1);
 extern int func_ov002_0223de04(struct Node0223def4 *self,int idx);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0222cecc(struct Arg *self,int unused1) {
  int i, count, slot;
  switch(data_ov002_022ce1a8.mode) {

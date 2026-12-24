@@ -30,14 +30,14 @@ typedef struct {
 } state_02005c60_t;
 
 extern state_02005c60_t data_02103c8c;
-extern int Task_InvokeLocked(int x);
+extern void Task_InvokeLocked(int x);
 
-int func_02005c44(int kind) {
+void func_02005c44(int kind) {
     int arg;
     switch (kind) {
     case 1: arg = data_02103c8c.f_0; break;
     case 2: arg = data_02103c8c.f_4; break;
     default: arg = 0; break;
     }
-    return Task_InvokeLocked(arg);
+    Task_InvokeLocked(arg);
 }

@@ -10,7 +10,7 @@
  * struct is always overwritten before use in this call site -- dead,
  * folded into unk_08 below). unk_0e[6] has zero consumers anywhere and
  * stays opaque. Matches this campaign's wave-7 "N evidenced bytes + rest
- * opaque" precedent (data_ov012_021cc06c/021cc080). No cross-region
+ * opaque" precedent (gOv012_ButtonAnimations, gOv012_ButtonSizes). No cross-region
  * divergence -- USA/JPN consumers are byte-identical at the same offsets.
  */
 

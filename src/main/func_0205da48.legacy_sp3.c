@@ -22,7 +22,7 @@ typedef struct {
 extern int func_020453e8(int a);
 /* Original call sets only r0; the thunk has unused tail arguments. */
 extern int func_020453b4();
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_0205bd58(Owner **pp, Item *item);
 extern int func_0205dba4(Owner **pp, Item *item);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);

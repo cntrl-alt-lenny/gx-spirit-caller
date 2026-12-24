@@ -34,7 +34,7 @@ extern char data_02100c50[], data_02100c48[], data_02100c74[], data_02100b88[], 
 
 extern int func_0205c4d8(void *pp, Node *node);
 extern int func_0206015c(void *pp, int sock, int *out);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern int func_0205d648(void *pp, int val, Conn **out);
 extern int func_02057ffc(void *ctx, void *buf, char *s);
 extern void func_02057fc4(void *pp, void *buf, int v);

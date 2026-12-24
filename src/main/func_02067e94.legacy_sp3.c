@@ -25,7 +25,7 @@ extern unsigned char data_02101d20[];
 extern void func_0206880c(Node *, unsigned char *);
 extern int func_02055330(void);
 extern int func_02068380(List *list, Node *key);
-void func_02067e94(Obj *o, Node *n, unsigned char *p) {
+void func_02067e94(Obj *o, Node *n, unsigned char *p, int unused3) {
     int found = strstr(p, data_02101d20) != 0;
     func_0206880c(n, p);
     if (!found) return;

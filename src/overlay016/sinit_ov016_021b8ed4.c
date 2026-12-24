@@ -1,20 +1,20 @@
-/* __sinit_ov016_021b8ed4: sibling of src/overlay005/sinit_ov005_021b16e4.c.
- * See that file's header for the full template explanation. */
+/* Constructs gOv016_Dialog when the overlay is loaded and registers its destructor.
+ * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
-extern void func_ov016_021b553c(void *obj);
-extern void func_ov016_021b5540(void *obj);
+extern void Ov016_ConstructDialog(void *obj);
+extern void Ov016_DestructDialog(void *obj);
 
-extern char data_ov016_021bac2c[];
-extern char data_ov016_021bac38[];
+extern char gOv016_DialogDestructor[];
+extern char gOv016_Dialog[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov016_021b8ed4(void) {
-    func_ov016_021b553c(data_ov016_021bac38);
-    __register_global_object(data_ov016_021bac38, func_ov016_021b5540, data_ov016_021bac2c);
+    Ov016_ConstructDialog(gOv016_Dialog);
+    __register_global_object(gOv016_Dialog, Ov016_DestructDialog, gOv016_DialogDestructor);
 }
 
 #pragma section INIT end

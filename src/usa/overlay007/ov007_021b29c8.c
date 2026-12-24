@@ -1,8 +1,6 @@
-/* func_ov007_021b29c8: constant-one predicate.
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov007_core.h"
 
-int func_ov007_021b29c8(void) {
+/* Nothing to free: the script player closes the scripts. */
+int Ov007_EndView(EffectView *view) {
     return 1;
 }

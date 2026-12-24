@@ -31,16 +31,16 @@ typedef struct Entry {
     char pad76[2];
 } Entry;
 
-extern int func_02035ff4(unsigned char *obj);
-extern int func_02036060(void);
+extern void func_02035ff4(unsigned char *obj);
+extern void func_02036060(void);
 extern void func_02036c68(void);
 extern void func_02036c6c(Entry *p, int clear);
 extern int func_0203724c(void);
 extern int func_020386f4(anim_linear_t *obj, int target, unsigned short frames);
 extern int func_0203c58c(void **p, int unused1);
-extern int func_02087444(Obj *o);
+extern void func_02087444(Obj *o);
 extern void NNS_SndWaveOutStop(struct Func0208758cSelf *self);
-extern int NNS_SndWaveOutFreeChannel(unsigned int *p);
+extern void NNS_SndWaveOutFreeChannel(unsigned int *p);
 /* Both wrappers forward r1 to their callees (020951d0 and 02087954). */
 extern void func_02087e2c(unsigned char **pp, int value);
 extern void NNS_SndHandleReleaseSeq(int **pp);

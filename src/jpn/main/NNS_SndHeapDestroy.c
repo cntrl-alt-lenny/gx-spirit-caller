@@ -11,9 +11,9 @@
  */
 
 extern int NNS_SndHeapClear(void *p);
-extern int NNS_FndDestroyFrmHeap(int x);
+extern void NNS_FndDestroyFrmHeap(int x);
 
-int NNS_SndHeapDestroy(int *p) {
+void NNS_SndHeapDestroy(int *p) {
     NNS_SndHeapClear(p);
-    return NNS_FndDestroyFrmHeap(*p);
+    NNS_FndDestroyFrmHeap(*p);
 }

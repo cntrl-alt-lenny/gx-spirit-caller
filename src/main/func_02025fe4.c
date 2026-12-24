@@ -30,7 +30,7 @@ typedef struct Obj13 Obj13;
 typedef struct Obj2ac Obj2ac;
 extern void Task_InvokeLocked(void *);
 extern int func_0200adbc(int);
-extern int func_0200add8(); /* Target passes only r0, fewer than the C thunk's four parameters. */
+extern int func_0200add8(int);
 extern Result *func_0200b384(Source *);
 extern Dst13 *func_0200b59c(Src13 *);
 extern Result2 *func_0200b614(Header2 *);

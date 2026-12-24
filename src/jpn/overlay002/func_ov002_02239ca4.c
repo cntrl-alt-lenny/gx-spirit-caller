@@ -11,7 +11,7 @@ struct Self {
 extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
 extern int func_ov002_021b98d4(int player, int id);
 extern int func_ov002_021bcf50(int self);
-extern int func_ov002_021d8324(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern void func_ov002_021d8324(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 extern void func_ov002_021d5c68(int a, int b, int c, int d);
 int func_ov002_02239ca4(struct Self *self) {
  Ov002CardWord *slot = &data_ov002_022cf08c.players[self->player & 1].slots[self->index].card;

@@ -5,7 +5,7 @@ typedef struct { u16 f0; u16 flag0:1; u16 field:5; u16 :10; } Card021c1e44;
 
 extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
 extern int func_ov002_021c1a2c(int a, int b, int c);
 extern void func_ov002_0226b11c(int unused0, int unused1);

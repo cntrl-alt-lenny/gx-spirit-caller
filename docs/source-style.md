@@ -19,9 +19,11 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
    named. Unknown members are `unk` plus hex offset, unread space is `pad` plus offset. For a
    placeholder you call, write what you know beside its declaration.
 4. **Renaming.** Use `tools/rename_symbol.py --cascade --version <region>`, one region at a time: a
-   placeholder is an address, and the same address is another function in another region. If the
-   tool warns that a line of `tools/reference_baseline.txt` names the symbol, first correct the
-   source of that line and prune it, or leave the symbol alone: a changed line counts as growth.
+   placeholder is an address, and the same address is another function in another region. The
+   tool also spells the lines of the two baselines with the new name. If it warns that a fake-match
+   line quotes the old name, leave the symbol alone or correct that source: such a line counts as growth.
+   If a symbol has a second name at the same address (`X` and `X_alias`), rename only one of the two in a
+   pull request.
    After a EUR rename, `tools/region_sync.py --write` gives USA and JPN the name.
 5. **Types and headers.** What two files use goes to `include/game/`; what one file uses stays in it.
    One object, one type, with its size and the offsets that help. If a file only matches with its own

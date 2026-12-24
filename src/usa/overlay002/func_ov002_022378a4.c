@@ -11,8 +11,8 @@ extern int func_ov002_021bc538(int arg0);
 extern int func_ov002_021bc5e4(int arg0);
 extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ca310(int arg0, int arg1);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_022378a4(struct Self *self, int arg) {
     switch (self->mode) {
     case 1: return func_ov002_0221ff48(self, arg);

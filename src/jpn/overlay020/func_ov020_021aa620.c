@@ -318,7 +318,7 @@ extern struct {
     int unk04[3];
 } gOv020_SpriteNcgrFiles[], gOv020_SpriteNclrFiles[], gOv020_SpriteNanrFiles[],
     gOv020_SpriteNcerFiles[];
-extern const u16 data_ov020_021adce8[4];
+extern const u16 gOv020_WrongAnswerTexts[4];
 extern const int gOv020_AnimationCounts[2];
 extern const char gOv020_ResultNumberFormat[];  /* "(%d)" in wide brackets */
 
@@ -1226,7 +1226,7 @@ int Ov020_InitQuiz(void) {
 
     /* Choose the answers: a right one first, then three wrong ones. The places on the screen are
      * shuffled when the round begins. */
-    initial = *(const Order *)data_ov020_021adce8;
+    initial = *(const Order *)gOv020_WrongAnswerTexts;
     for (k = 0; k < ROUNDS; k++) {
         if (Ov020_ReadQuizText(q->questions[k], PART_SECOND_RIGHT_ANSWER, 0)) {
             q->answers[k][0] = func_020a9828() & 1;

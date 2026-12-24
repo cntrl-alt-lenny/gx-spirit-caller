@@ -3,7 +3,7 @@ extern void *func_0205405c(void *p, int idx);
 extern void func_02053de4(void *p, int idx);
 extern void func_02054454(void *p, void *out);
 
-void func_0206471c(void *self, int b, int c, int d) {
+void func_0206471c(void *self) {
     void *inner;
     int n, i;
 

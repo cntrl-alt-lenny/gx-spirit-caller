@@ -7,9 +7,9 @@
  */
 
 extern int func_020aace8(int c);
-extern void func_02057ce8(int a, int b, int c, int r);
+extern int func_02057ce8(int a, int b, int c, int r);
 
-void func_02057cb8(int a, int b, int c) {
+int func_02057cb8(int a, int b, int c) {
     int r = func_020aace8(c);
-    func_02057ce8(a, b, c, r);
+    return func_02057ce8(a, b, c, r);
 }

@@ -22,7 +22,7 @@
  * ground truth here is `.rodata`, so literal casts are required to
  * compile cleanly into the right section. Same reasoning + precedent as
  * in-module siblings data_ov011_021d30f8.c / data_ov011_021d3178.c and
- * cross-module data_ov012_021cc180.c (all `.rodata` pointer tables); the
+ * cross-module gOv012_RoomFiles.c (all `.rodata` pointer tables); the
  * usual D-1 recipe assumes a `.data`
  * target and doesn't apply as-is here.
  *

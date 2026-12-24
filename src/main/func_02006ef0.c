@@ -40,7 +40,7 @@ extern void func_020949f0(T_020949f0 *p, int a1, int *a2);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 
-int func_02006ef0(void *path, void *dst) {
+int func_02006ef0(void *path, void *dst, int unused2) {
     obj_t file;
     signed char name[0x100];
     T_020949f0 ctx;

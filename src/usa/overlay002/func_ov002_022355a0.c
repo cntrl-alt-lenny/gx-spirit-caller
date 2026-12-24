@@ -9,13 +9,13 @@ extern void func_ov002_021ae320(int a,int b);
 extern void func_ov002_021af8f0(int player,int phase,int card,int arg);
 extern int *func_ov002_021afa94(void);
 extern int func_ov002_021bcf50(int self);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d6624(int a,int b,int c);
-extern int func_ov002_021d8324(int a,int b,int c,int d,int e,int f,int g);
+extern void func_ov002_021d8324(int a,int b,int c,int d,int e,int f,int g);
 extern int func_ov002_021de390(int a,int b,int c,int d);
-extern int func_ov002_021df618(int a,int b);
+extern void func_ov002_021df618(int a,int b);
 extern int func_ov002_021e277c(int a);
-extern int func_ov002_021e2a2c(int a);
+extern void func_ov002_021e2a2c(int a);
 extern int func_ov002_022535a4(int a,int b,int c);
 extern void func_ov002_0226af64(int a);
 int func_ov002_022355a0(struct Self *self) {

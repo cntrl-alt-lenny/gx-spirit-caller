@@ -4,7 +4,7 @@
 extern int func_ov011_021c9cf8(void);
 extern int func_ov011_021cc2b0(void);
 extern int func_ov011_021cace0(int);
-extern void func_ov011_021ca5e4(int);
+extern void func_ov011_021ca5e4(void);
 void func_ov011_021cb154(void) {
     char *s = data_ov011_021d3f5c;
     int v = 0;
@@ -12,5 +12,5 @@ void func_ov011_021cb154(void) {
         || (v = (int)((unsigned int)(*(int *)(s + 0x280) << 22) >> 31)) != 0) {
         v = func_ov011_021cace0(0);
     }
-    func_ov011_021ca5e4(v);
+    func_ov011_021ca5e4();
 }

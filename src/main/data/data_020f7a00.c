@@ -3,7 +3,7 @@
  * 0xf0000000. Same family as the already-shipped src/main/data_020fb5c0.c
  * (SubEntry020fb5c0, 5 entries) -- local per-file typedef mirrors that
  * precedent (no shared header exists for this family).
- * Consumer: src/overlay007/func_ov007_021b2d0c.c:9,12 (already-matched C):
+ * Consumer: src/overlay007/Ov007_OpenMonsterScript.c:9,12 (already-matched C):
  *     extern char data_020f7a00[];
  *     *(int *)a0 = func_020211c8(data_020f7a00);
  *   func_020211c8 (src/main/func_020211c8.c, landed) scans its argument

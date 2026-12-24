@@ -7,8 +7,8 @@
  *  .L_0205ffd0: .word func_020604b0
  */
 
-extern int func_020604b0(char *dst, char *src, int n);
+extern void func_020604b0(char *dst, char *src, int n);
 
-int func_0205ffc0(void *p, char *msg) {
-    return func_020604b0(*(char **)p, msg, 0x100);
+void func_0205ffc0(void *p, char *msg) {
+    func_020604b0(*(char **)p, msg, 0x100);
 }

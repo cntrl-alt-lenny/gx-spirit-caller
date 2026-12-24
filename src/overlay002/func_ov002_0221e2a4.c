@@ -14,7 +14,7 @@ extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
 extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_021d873c(int arg0, int arg1);
+extern void func_ov002_021d873c(int arg0, int arg1);
 int func_ov002_0221e2a4(struct Self *self) {
  char buf[256];
  switch (data_ov002_022ce288.mode) {

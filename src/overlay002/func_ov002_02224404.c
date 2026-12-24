@@ -8,7 +8,7 @@ extern unsigned int func_0202b878(int id);
 extern int func_0202e234(int x);
 extern void func_ov002_021ae430(int a, const char *src);
 extern int func_ov002_021de910(int a, int b, int c);
-extern int func_ov002_021e278c(int arg0, int arg1);
+extern void func_ov002_021e278c(int arg0, int arg1);
 extern const char *func_ov002_021f4260(int a, int b);
 extern void func_ov002_0226af78(int arg0, int arg1);
 extern void func_ov002_0226b0b0(int arg0, int arg1, int arg2);

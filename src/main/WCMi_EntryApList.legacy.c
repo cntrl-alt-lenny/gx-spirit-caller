@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
+#include <nitro/wcm.h>
 
-extern void *WCMi_GetSystemWork(void *a, int b);
 extern int WcmSearchApList(void *field4);
 extern int WcmAllocApList();
 extern int func_0207c570();
@@ -10,7 +10,7 @@ void WCMi_EntryApList(char *a, int b) {
     void *result;
     void *r6;
 
-    result = WCMi_GetSystemWork(a, b);
+    result = WCMi_GetSystemWork();
     if (result == 0) return;
 
     if (*(unsigned char *)((char *)result + 0x226a) != 0) return;

@@ -30,12 +30,12 @@ typedef struct {
 } container_02037378_t;
 
 extern container_02037378_t data_0219b2e0;
-extern unsigned int func_02034a84(void);
+extern unsigned int func_02034a84(int);
 
-int func_02037378(int unused, int arg1) {
+int func_02037378(int arg0, int arg1) {
     int v = arg1;
     if (arg1 < 0) {
-        unsigned int x = func_02034a84();
+        unsigned int x = func_02034a84(arg0);
         if ((x & 0x01000000) == 0 && ((x >> 0x14) & 0xf) == 1) {
             unsigned short idx = (unsigned short)x;
             unsigned char *p = &data_0219b2e0.array[idx * 0xc];

@@ -16,7 +16,7 @@ extern struct { char pad[0xcec]; int side; } data_ov002_022d016c;
 extern unsigned int func_0202b878(int id);
 extern unsigned int func_0202b8c0(int id);
 extern void func_ov002_021b0b54(int id, int value);
-extern int func_ov002_021b0c04(int self, int arg1);
+extern void func_ov002_021b0c04(int self, int arg1);
 
 void func_ov002_021b0c54(struct Record *p, int n) {
     int flag;

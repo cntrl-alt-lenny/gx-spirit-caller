@@ -6,7 +6,7 @@ struct Node {
  u16 rest4:6; u16 value:9; u16 top4:1;
 };
 
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021c194c(int player,int slot,int id);
 extern void func_ov002_0226b02c(int unused0,int unused1);
 /* The fallback forwards incoming r1, unused by the one-argument C callee. */

@@ -7,7 +7,7 @@ extern int func_ov002_0223def4(struct Node0223def4 *self, int idx);
 extern int func_ov002_021b99b4(int player, int id);
 extern int func_ov002_021bd030(int self);
 extern int func_ov002_021e797c(Self *self, int player, int idx);
-extern int func_ov002_021d8414(int arg0,int arg1,int arg2,int arg3,int arg4,int arg5,int arg6);
+extern void func_ov002_021d8414(int arg0,int arg1,int arg2,int arg3,int arg4,int arg5,int arg6);
 extern int func_ov002_021d5d58(int a,int b,int c,int d);
 int func_ov002_022284b4(Self *self) {
     unsigned int side = self->f2.side;

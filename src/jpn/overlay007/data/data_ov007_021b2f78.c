@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov007_021b2f78 = 0xffff0000;
+int gOv007_SoundFramesOnce = 0xffff0000;

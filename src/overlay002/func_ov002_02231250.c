@@ -8,7 +8,7 @@ extern int func_ov002_021bd030(int self);
 extern int func_ov002_021c1a2c(int, int, int);
 extern int func_ov002_021c1d28(int a, int b, int c);
 /* The original leaves the fourth, unused argument unspecified. */
-extern int func_ov002_021d5d48();
+extern void func_ov002_021d5d48();
 extern void func_ov002_021d7054(u16, u16);
 extern int func_ov002_021de480(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_02210104(Self02210104 *self, int unused1);

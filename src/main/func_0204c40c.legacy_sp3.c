@@ -18,7 +18,7 @@ extern int func_0204f820(void);
 extern void func_02065e40(void);
 typedef struct Mgr Mgr;
 extern void func_020673dc(Mgr *);
-extern int func_02068cd8(char *);
+extern void func_02068cd8(char *);
 typedef struct F02068f54 F02068f54;
 extern void func_02068f54(F02068f54 *);
 extern char data_020ff9c4[];

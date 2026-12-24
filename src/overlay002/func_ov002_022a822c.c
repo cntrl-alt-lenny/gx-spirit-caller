@@ -23,7 +23,7 @@ extern void func_0201e5b8(void *a);
 extern void Task_Invoke(int a);
 extern int func_ov002_022ae718(unsigned short *p);
 
-void func_ov002_022a822c(void) {
+void func_ov002_022a822c(int unused0) {
     u8 buf[0x28];
     int h;
 

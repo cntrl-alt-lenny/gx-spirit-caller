@@ -13,7 +13,7 @@ extern void func_ov002_02290500(int a,int b,int (*cb)(int,int,int));
 extern void func_ov002_022592ec(int arg0);
 extern int func_ov002_022593f4(void);
 extern int func_ov002_021c38c4(int a,int b);
-extern int func_ov002_021e278c(int arg0,int arg1);
+extern void func_ov002_021e278c(int arg0,int arg1);
 /* Original passes no argument to the unused parameter. */
 extern void func_ov002_021e2b3c();
 extern void func_ov002_021af9d0(int a,int b,int c,u32 d);

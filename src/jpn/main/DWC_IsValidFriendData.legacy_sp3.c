@@ -1,4 +1,4 @@
-/* DWC_IsValidFriendData: returns 1 if DWCi_Acc_GetFlag_DataType() != 0 else 0.
+/* DWC_IsValidFriendData: returns 1 if DWCi_Acc_GetFlag_DataType(friendData) != 0 else 0.
  * sp3 signature.
  *
  *     stmdb sp!, {lr}
@@ -11,8 +11,8 @@
  *     ldmia sp!, {pc}
  */
 
-extern int DWCi_Acc_GetFlag_DataType(void);
+#include <nitro/dwc_friend.h>
 
-int DWC_IsValidFriendData(void) {
-    return DWCi_Acc_GetFlag_DataType() != 0 ? 1 : 0;
+int DWC_IsValidFriendData(const void *friendData) {
+    return DWCi_Acc_GetFlag_DataType(friendData) != 0 ? 1 : 0;
 }

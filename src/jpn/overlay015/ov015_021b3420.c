@@ -1,12 +1,5 @@
-/* func_ov015_021b3420: 32-bit setter at offset 0x5c of struct r0.
- *
- *     str r1, [r0, #0x5c]
- *     bx  lr
- *
- * Paired with the getter at 0x021b2388 (same offset, opposite
- * direction) — probably the setter half of a single field pair.
- */
+#include "../game/ov015_core.h"
 
-void func_ov015_021b3420(void *p, int v) {
-    *(int *)((char *)p + 0x5c) = v;
+void Ov015_SetCursorRow(Cursor *cursor, int row) {
+    cursor->row = row;
 }

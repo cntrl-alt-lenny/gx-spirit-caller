@@ -5,7 +5,7 @@ struct Link { int pad0; int pad4; int f8; };
 struct Obj { int f0; int f4; int *f8; struct Link *fc; int f10; };
 
 extern struct Ent data_021a4cb4[];
-extern int NNS_SndHeapDestroy(int *p);
+extern void NNS_SndHeapDestroy(int *p);
 
 void PlayerHeapDisposeCallback(struct Obj *o)
 {

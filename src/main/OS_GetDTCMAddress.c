@@ -3,7 +3,7 @@
  * mrc is privileged, no C equivalent.
  */
 
-asm void OS_GetDTCMAddress(void) {
+asm unsigned int OS_GetDTCMAddress(void) {
     nofralloc
     mrc     p15, 0, r0, c9, c1, 0
     ldr     r1, =0xfffff000

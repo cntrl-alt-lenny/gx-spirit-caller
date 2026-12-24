@@ -11,7 +11,7 @@
  */
 
 extern int func_ov002_021b2094(void *p);
-extern void *func_ov002_0229cd5c(void *dst, int size);
+extern void func_ov002_0229cd5c(void *dst, int size);
 
 void func_ov002_021ba9e8(void *p) {
     func_ov002_021b2094(p);

@@ -1,10 +1,10 @@
-extern void func_020952e4(void *arr, int idx);
-extern int func_020952d0(void);
+extern void func_020952e4(void);
+extern void func_020952d0(void);
 
 int SND_GetWaveDataAddress(char *arr, int idx) {
     int *row;
     int val;
-    func_020952e4(arr, idx);
+    func_020952e4();
     row = (int *)(arr + idx * 4);
     val = *(int *)((char *)row + 0x3c);
     if (val == 0) {

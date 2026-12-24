@@ -25,15 +25,15 @@ typedef struct { unsigned short id; char pad[0x32]; } Entry;
 extern Entry data_ov008_021b2670[];
 typedef struct { char pad[0x34]; int mode; } State;
 extern State data_02103fcc;
-extern const signed char data_ov008_021b254c[];
+extern const signed char gOv008_PathPackJapanese[];
 extern const signed char data_ov008_021b2560[];
-void func_ov008_021ac27c(int index, int slot) {
+void Ov008_LoadPackPicture(int index, int slot) {
     Obj obj;
     signed char name[0x20];
     unsigned short id = data_ov008_021b2670[index].id;
     if (id == 0) return;
     if (data_02103fcc.mode == 0) {
-        OS_SPrintf(name, data_ov008_021b254c, id);
+        OS_SPrintf(name, gOv008_PathPackJapanese, id);
     } else {
         OS_SPrintf(name, data_ov008_021b2560, id);
     }

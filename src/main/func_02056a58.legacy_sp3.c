@@ -13,7 +13,7 @@ struct S02057730_A0;
 struct S02057730_A1;
 
 extern int func_0205d6bc(void **pp, int val, int *out);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern int func_02057730(struct S02057730_A0 *a0, struct S02057730_A1 *a1);
 extern int func_020453b4(int a);
 extern int func_0205d4c0(void *self);

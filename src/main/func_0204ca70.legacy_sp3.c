@@ -34,7 +34,7 @@ struct S020498f0 {
 
 extern struct S020498f0 *func_020498f0(void);
 extern int func_0204ead0(int a, int b, int c, int d, int *e, int f);
-extern int func_02062530(int *p);
+extern void func_02062530(int *p);
 
 int func_0204ca70(void) {
     int i;

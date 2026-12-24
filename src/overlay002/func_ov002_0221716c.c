@@ -4,7 +4,7 @@ extern struct Global data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 extern void func_ov002_021d6714(int arg0, int arg1, int arg2);
 extern int func_ov002_021e27c0(int self_thing, int arg1);
-extern int func_ov002_021e2b1c(int arg0);
+extern void func_ov002_021e2b1c(int arg0);
 extern int func_ov002_02213654(void);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 extern void func_ov002_022592ec(int arg0);

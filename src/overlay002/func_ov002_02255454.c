@@ -6,7 +6,7 @@ struct Ctx { char pad[0xcec]; int w; };
 extern char data_ov002_022cf16c[];
 extern struct Ctx data_ov002_022d016c;
 extern int func_ov002_021b9ecc(int player, int slot);
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 extern void func_ov002_021df62c(int arg0, int arg1, int idx);
 extern int func_ov002_021df938(int player, int amount, int flag, int id);
 int func_ov002_02255454(void)

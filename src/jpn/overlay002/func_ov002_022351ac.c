@@ -14,7 +14,7 @@ extern int func_ov002_021ca5b8(int arg0,int arg1);
 extern int func_ov002_021b939c(int arg);
 extern void *func_ov002_021c9310(int player,int kind,int extra);
 extern void func_ov002_021d8038(int arg0,void *arg1,int arg2);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021e2a4c(int unused0);
 /* The original supplies no argument to this helper's unused parameter. */
 extern void func_ov002_021e2b6c();

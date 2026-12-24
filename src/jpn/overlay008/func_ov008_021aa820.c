@@ -1,10 +1,10 @@
 #include "ov008_core.h"
-extern int func_ov008_021aa460(int);
-void func_ov008_021aa820(void) {
+extern int Ov008_GetOrderedCount(int);
+void Ov008_RemoveBoughtCopies(void) {
     char *row = data_ov008_021b2670;
     int i;
     for (i = 0; i < 26; i++) {
-        *(unsigned short *)(row + 12) -= func_ov008_021aa460(i);
+        *(unsigned short *)(row + 12) -= Ov008_GetOrderedCount(i);
         *(int *)(row + 16) = 0;
         *(int *)(row + 20) = 0;
         *(int *)(row + 44) = 0;

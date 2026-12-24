@@ -9,10 +9,10 @@
  *     bx    lr
  */
 
-extern void WCMi_CpsifSendNullPacket(int x);
+extern void WCMi_CpsifSendNullPacket(void);
 extern void WCMi_ResetKeepAliveAlarm(void);
 
 void WcmKeepAliveAlarm(int x) {
-    WCMi_CpsifSendNullPacket(x);
+    WCMi_CpsifSendNullPacket();
     WCMi_ResetKeepAliveAlarm();
 }

@@ -355,7 +355,7 @@ src/usa/overlay000/func_ov000_021adc44.c:
     complete
     .text start:0x021adc44 end:0x021adc64
 
-src/usa/overlay000/func_ov000_021adc64.s:
+src/usa/overlay000/func_ov000_021adc64.c:
     complete
     .text start:0x021adc64 end:0x021ade0c
 src/usa/overlay000/func_ov000_021ade0c.c:
@@ -403,7 +403,7 @@ src/usa/overlay000/func_ov000_021ae548.c:
     complete
     .text start:0x021ae548 end:0x021ae590
 
-src/usa/overlay000/func_ov000_021ae590.s:
+src/usa/overlay000/func_ov000_021ae590.c:
     complete
     .text start:0x021ae590 end:0x021ae870
 src/usa/overlay000/func_ov000_021ae870.c:

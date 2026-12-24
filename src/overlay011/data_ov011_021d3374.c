@@ -8,7 +8,7 @@
  * fires when address-ascending order and size-ascending order disagree
  * (a size DECREASE somewhere in the sequence). Here there is none.
  * Matches the exact shape already proven safe twice
- * (data_ov016_021b9374.c 10B+30B; gOv022_Messages.c 26B+142B).
+ * (gOv016_RosterBackButton.c 10B+30B; gOv022_Messages.c 26B+142B).
  *
  * DISCOVERY CONTEXT: this pair sits inside the same 344-byte
  * `0x021d323c`-`0x021d3394` gap as the P-48-declined

@@ -1,7 +1,7 @@
 /* func_ov002_021b9174: put a card into an empty slot. */
 #include "../game/ov002_duel.h"
 
-extern void *func_ov002_0229cc4c(void *dst, int size);
+extern void func_ov002_0229cc4c(void *dst, int size);
 extern void func_ov002_021b90e4(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void func_ov002_021c9aa0(int player, int slot, int kind, int value);
 void func_ov002_021b9174(int player, int slot, const Ov002CardWord *card, int value, int active)

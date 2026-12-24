@@ -10,8 +10,8 @@
  * C should produce the right shape.
  */
 
-extern int func_ov000_021ab4ec(int a, int b);
+extern void func_ov000_021ab4ec(int a, int b);
 
-int func_ov011_021ca524(void) {
-    return func_ov000_021ab4ec(0, 9);
+void func_ov011_021ca524(void) {
+    func_ov000_021ab4ec(0, 9);
 }

@@ -18,8 +18,8 @@
  * stack arg moves from [sp+0] to [sp+8] from our frame's perspective.
  */
 
-extern void func_02034d08(int a, int b, int c, int d, int e);
+extern int func_02034d08(int a, int b, int c, int d, int e);
 
-void func_02035184(int a, int b, int c, int d, int e) {
-    func_02034d08(a, b, c, d, e);
+int func_02035184(int a, int b, int c, int d, int e) {
+    return func_02034d08(a, b, c, d, e);
 }

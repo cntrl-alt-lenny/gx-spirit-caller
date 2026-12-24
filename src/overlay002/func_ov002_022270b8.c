@@ -15,8 +15,8 @@ extern u16 func_ov002_021b39c4(int, int, int);
 extern int func_ov002_021ff3bc(S021ff3bc *, int);
 extern int func_ov002_021b3ecc(int, int, int);
 extern int func_ov002_021bc6c4(int);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_021d479c(u16, u16, u16, u16);
 extern void func_ov002_021e2b3c(int);
 /* The original leaves r0 unspecified at this no-input countdown call. */

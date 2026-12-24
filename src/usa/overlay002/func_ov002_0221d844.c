@@ -8,8 +8,8 @@ extern struct State data_ov002_022ce1a8;
 extern u16 func_ov002_0223dda4(struct node *, int);
 extern int func_ov002_0223de48(struct Node *, int, int *);
 extern void func_ov002_021d6624(int, int, int);
-extern int func_ov002_021df618(int, int);
-extern int func_ov002_021e2a2c(int);
+extern void func_ov002_021df618(int, int);
+extern void func_ov002_021e2a2c(int);
 extern int func_0202e21c(int);
 extern int func_ov002_0220e428(void *);
 int func_ov002_0221d844(struct node *self) {

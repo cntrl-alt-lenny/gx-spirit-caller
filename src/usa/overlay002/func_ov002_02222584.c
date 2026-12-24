@@ -13,7 +13,7 @@ extern int func_ov002_021bc538(int arg0);
 extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_022535a4(int ctx,int card_id,int arg2);
 extern void func_ov002_0226b168(int player, int slot);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_02222584(struct Self *self) {
     switch (data_ov002_022ce1a8.state) {
     case 0x80:

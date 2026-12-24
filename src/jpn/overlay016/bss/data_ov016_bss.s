@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_ov016_021b95e8
-data_ov016_021b95e8:
+        .global gOv016_GameText
+gOv016_GameText:
         .space 0x3c

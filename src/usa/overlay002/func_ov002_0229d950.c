@@ -10,9 +10,9 @@ struct F0229da60 {
     int fa8;
 };
 
-extern void func_ov002_0229d90c(struct F0229da60 *self);
+extern void func_ov002_0229d90c(struct F0229da60 *self, int);
 
 char *func_ov002_0229d950(struct F0229da60 *self, int arg) {
-    func_ov002_0229d90c(self);
+    func_ov002_0229d90c(self, arg);
     return (char *)self + (arg - self->fa8) * 20;
 }

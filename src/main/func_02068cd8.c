@@ -9,9 +9,9 @@
  */
 
 extern int func_02068cf0(void *p);
-extern int func_0206b590(void *p);
+extern void func_0206b590(void *p);
 
-int func_02068cd8(char *p) {
+void func_02068cd8(char *p) {
     func_02068cf0(p);
-    return func_0206b590(p + 0x4c);
+    func_0206b590(p + 0x4c);
 }

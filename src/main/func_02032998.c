@@ -19,7 +19,7 @@ typedef struct {
     void (*callback)(void *arg, int index);
 } Context;
 
-extern int func_02052c58(void *profile, void *entry);
+extern void func_02052c58(void *profile, void *entry);
 
 void func_02032998(void *arg, int index, Context *context) {
     Block *block = &context->block;

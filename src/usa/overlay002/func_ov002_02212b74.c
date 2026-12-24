@@ -6,7 +6,7 @@ typedef struct {
 } Obj;
 
 extern int func_ov002_021c2e44(int a, int b);
-extern int func_ov002_021e1304();
+extern void func_ov002_021e1304();
 
 int func_ov002_02212b74(Obj *self, int unused1) {
     int r = 1;

@@ -2,7 +2,7 @@ extern void *func_020453cc(void *p, int size);
 /* Original caller supplies the socket although the C callee ignores it. */
 extern void *func_02054bfc();
 extern int func_02054d4c(int unused0, int unused1, int unused2, int unused3);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_020604a4(int a, ...);
 extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
 extern char data_021000d0[], data_02100100[], data_02100118[], data_0210012c[], data_02100140[], data_02100154[], data_02100164[], data_02100190[], data_021001b4[];

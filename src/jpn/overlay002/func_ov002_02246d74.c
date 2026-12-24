@@ -94,7 +94,7 @@ extern int func_0202e1e0(int x);
 extern int func_0202e2a4(int unused0);
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021ae6ac(int x, int y);
-extern int func_ov002_021b0b24(int self, int arg1);
+extern void func_ov002_021b0b24(int self, int arg1);
 extern int func_ov002_021b9048(int id, int kind);
 extern u32 func_ov002_021b939c(u32 key);
 extern int func_ov002_021baf88(int id);
@@ -114,7 +114,7 @@ extern int func_ov002_021deb20(int a, int b);
 extern int func_ov002_021e277c(int arg0);
 extern void func_ov002_0225923c(int arg0);
 extern int func_ov002_0225930c(void);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 extern void func_ov002_022903f0(int player, int kind, int (*callback)());
 extern int func_ov002_0229acd0(int command, ...);
 

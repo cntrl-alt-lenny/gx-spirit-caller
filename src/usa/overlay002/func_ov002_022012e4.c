@@ -7,7 +7,7 @@ struct Self022013d4 {
 
 extern int func_0202e1e0(int id);
 
-int func_ov002_022012e4(struct Self022013d4 *self) {
+int func_ov002_022012e4(struct Self022013d4 *self, int unused1) {
     int player = self->b0 & 1;
     int row = player * 0x868;
     unsigned int count = *(unsigned int *)(data_ov002_022cf098 + row);

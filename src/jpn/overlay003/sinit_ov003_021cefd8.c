@@ -1,20 +1,16 @@
-/* __sinit_ov003_021cefd8: sibling of src/overlay005/sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
-
 #include <runtime/sinit.h>
 
-extern void func_ov003_021ca1d4(void *obj);
-extern void func_ov003_021ca1d8(void *obj);
+#include "../game/ov003_core.h"
 
-extern char data_ov003_021cf5e0[];
-extern char data_ov003_021cf5ec[];
+extern char gOv003_JankenDestructor[];      /* the entry in the list of objects to destroy */
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov003_021cefd8(void) {
-    func_ov003_021ca1d4(data_ov003_021cf5ec);
-    __register_global_object(data_ov003_021cf5ec, func_ov003_021ca1d8, data_ov003_021cf5e0);
+    Ov003_ConstructJanken(&gOv003_Janken);
+    __register_global_object(&gOv003_Janken, (void (*)(void *))Ov003_DestructJanken,
+        gOv003_JankenDestructor);
 }
 
 #pragma section INIT end

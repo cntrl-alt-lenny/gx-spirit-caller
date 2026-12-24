@@ -5,8 +5,8 @@
  *     mov r0, #1; bl func_020529e8(1, a, b, c)
  *     pop
  */
-extern void func_020529e8(int k, int a, int b, int c);
+extern int func_020529e8(int k, int a, int b, int c);
 
-void func_02052b0c(int a, int b, int c) {
-    func_020529e8(1, a, b, c);
+int func_02052b0c(int a, int b, int c) {
+    return func_020529e8(1, a, b, c);
 }

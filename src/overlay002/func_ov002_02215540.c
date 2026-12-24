@@ -14,7 +14,7 @@ extern void func_ov002_021e2550(int self, int a, int b, int c);
 extern void func_ov002_021e2570(int a, int b, int c);
 extern void func_ov002_021e25b0(int a, int b, int c);
 extern int func_ov002_021e286c(int arg0);
-extern int func_ov002_021e2b1c(int arg0);
+extern void func_ov002_021e2b1c(int arg0);
 int func_ov002_02215540(struct node *p) {
     int side = (unsigned char)func_ov002_0223de94(p,0);
     int card = p->arr8[2];

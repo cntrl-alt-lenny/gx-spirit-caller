@@ -12,7 +12,7 @@ typedef struct {
     unsigned short side : 1;
 } Ov002_02296fa4_Arg;
 
-int func_ov002_02296fa4(Ov002_02296fa4_Arg *p) {
+int func_ov002_02296fa4(Ov002_02296fa4_Arg *p, int unused1) {
     int local[2];
     int inv;
     int val;

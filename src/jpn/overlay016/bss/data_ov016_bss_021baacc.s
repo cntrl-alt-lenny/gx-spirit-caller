@@ -2,44 +2,44 @@
 
         .bss
 
-        .global data_ov016_021baacc
-data_ov016_021baacc:
+        .global gOv016_DialogDestructor
+gOv016_DialogDestructor:
         .space 0xc
-        .global data_ov016_021baad8
-data_ov016_021baad8:
+        .global gOv016_Dialog
+gOv016_Dialog:
         .space 0x20
-        .global data_ov016_021baaf8
-data_ov016_021baaf8:
+        .global gOv016_RosterDestructor
+gOv016_RosterDestructor:
         .space 0xc
-        .global data_ov016_021bab04
-data_ov016_021bab04:
+        .global gOv016_Roster
+gOv016_Roster:
         .space 0x28
-        .global data_ov016_021bab2c
-data_ov016_021bab2c:
+        .global gOv016_NameBuffer
+gOv016_NameBuffer:
         .space 0x18
-        .global data_ov016_021bab44
-data_ov016_021bab44:
+        .global gOv016_TextBuffer
+gOv016_TextBuffer:
         .space 0x500
-        .global data_ov016_021bb044
-data_ov016_021bb044:
+        .global gOv016_FriendInfoDestructor
+gOv016_FriendInfoDestructor:
         .space 0xc
-        .global data_ov016_021bb050
-data_ov016_021bb050:
+        .global gOv016_FriendPalettes
+gOv016_FriendPalettes:
         .space 0x14
-        .global data_ov016_021bb064
-data_ov016_021bb064:
+        .global gOv016_NcerPath
+gOv016_NcerPath:
         .space 0x40
-        .global data_ov016_021bb0a4
-data_ov016_021bb0a4:
+        .global gOv016_NanrPath
+gOv016_NanrPath:
         .space 0x40
-        .global data_ov016_021bb0e4
-data_ov016_021bb0e4:
+        .global gOv016_NcgrPath
+gOv016_NcgrPath:
         .space 0x40
-        .global data_ov016_021bb124
-data_ov016_021bb124:
+        .global gOv016_NclrPath
+gOv016_NclrPath:
         .space 0x40
-        .global data_ov016_021bb164
-data_ov016_021bb164:
+        .global gOv016_FriendInfo
+gOv016_FriendInfo:
         .space 0x100
         .global data_ov016_021bb264
 data_ov016_021bb264:

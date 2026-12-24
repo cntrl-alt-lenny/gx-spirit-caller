@@ -28,7 +28,7 @@ extern int func_ov002_021baf88(int);
 extern int func_ov002_021bb82c(int player, int id);
 extern int func_ov002_021bd77c(int,int);
 extern int func_ov002_021ca4dc(int);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d9054(int,int,int);
 extern int func_ov002_021de390(int,int,int,int);
 extern void func_ov002_021dec9c(Obj *,u32);

@@ -261,7 +261,7 @@ extern void func_ov000_021af24c(u32 value);
 extern void func_ov000_021af27c(int value);
 extern int func_ov000_021af28c(void);           /* the window still moves */
 extern void func_ov000_021af2e4(u32 value);
-extern int func_ov000_021af304(void);           /* shows the window */
+extern void func_ov000_021af304(void);           /* shows the window */
 extern void func_ov000_021af334(void);          /* hides it */
 extern void func_ov000_021af3d0(void);
 extern void func_ov000_021af474(int unk0, int picture, int partOfDay);  /* a picture of a place */

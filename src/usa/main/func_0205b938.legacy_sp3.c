@@ -4,7 +4,7 @@
 
 extern int func_0205b9e8(int a0, int a1, int a2);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 
 extern char data_02100984[];
 extern char data_02100940[];

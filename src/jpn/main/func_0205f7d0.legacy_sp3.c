@@ -10,7 +10,7 @@ typedef struct {
     int x134;
 } Entry;
 
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern int func_0205fa50(void *pp, Entry **out, int id);
 extern int func_0205f9bc(void *pp, Entry *e, int a, int b, int c);
 extern void func_0206043c(char *dst, char *src, int n);

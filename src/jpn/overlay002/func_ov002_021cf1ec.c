@@ -9,7 +9,7 @@ extern int data_ov002_022cd65c[];
 
 extern int data_ov002_022cf088;
 extern int func_0202e1e0(int x);
-extern int func_ov002_021b0b24(int self, int arg1);
+extern void func_ov002_021b0b24(int self, int arg1);
 extern void func_ov002_021b90e4(int *dst, const int *src);
 extern int func_ov002_021b939c(int val);
 extern int func_ov002_021b98d4(int player, int id);

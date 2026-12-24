@@ -6,9 +6,9 @@
  */
 
 extern int func_ov002_021b0b0c(int self);
-extern int func_ov002_021b0b54(int self, int n);
+extern void func_ov002_021b0b54(int self, int n);
 
-int func_ov002_021b0c04(int self, int arg1) {
+void func_ov002_021b0c04(int self, int arg1) {
     int n = func_ov002_021b0b0c(self);
-    return func_ov002_021b0b54(self, arg1 + n);
+    func_ov002_021b0b54(self, arg1 + n);
 }

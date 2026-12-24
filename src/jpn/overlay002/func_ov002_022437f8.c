@@ -23,7 +23,7 @@ extern int func_ov002_021ae3a4(int a);
 extern int func_ov002_0223f938(struct S022438e0 *self, int b);
 
 int func_ov002_022437f8(struct S022438e0 *self, int b) {
-    if (func_ov002_021ff410() == 0) {
+    if (func_ov002_021ff410(self) == 0) {
         return 1;
     }
     if (self->wc == 0) {

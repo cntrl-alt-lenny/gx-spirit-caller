@@ -23,7 +23,7 @@ struct Ov002Ent {
 };
 
 extern void func_ov002_021d8814(int a, int b, int c);
-extern int func_ov002_021d630c(int a, int b, int c, int d);
+extern void func_ov002_021d630c(int a, int b, int c, int d);
 
 int func_ov002_022367f8(int self, struct Ov002Ent *ent) {
     Ov002Player *s = data_ov002_022cf08c.players;

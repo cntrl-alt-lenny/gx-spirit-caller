@@ -5,7 +5,7 @@ struct Slot { u32 pad[14]; u16 h38; u16 pad3a; u32 w3c; u32 w40; };
 struct Ctx { char pad[0xcec]; int w; };
 extern char data_ov002_022cf16c[];
 extern struct Ctx data_ov002_022d016c;
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 extern void func_ov002_021df62c(int arg0, int arg1, int idx);
 extern int func_ov002_021df938(int side, int amount, int check, int card);
 int func_ov002_0225490c(void)

@@ -11,9 +11,9 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int func_02052be4(void *p, void *q);
+extern void func_02052be4(void *p, void *q);
 
-int func_02052bc4(char *p) {
+void func_02052bc4(char *p) {
     func_02052be4(p, p + 4);
-    return func_02052be4(p, p + 0x10);
+    func_02052be4(p, p + 0x10);
 }

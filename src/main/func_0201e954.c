@@ -6,10 +6,10 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int func_0201e928(void);
+extern int func_0201e928(int);
 extern int func_0201d5e8(void);
 
-int func_0201e954(void) {
-    func_0201e928();
+int func_0201e954(int arg0) {
+    func_0201e928(arg0);
     return func_0201d5e8();
 }

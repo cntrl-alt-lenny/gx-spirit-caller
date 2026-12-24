@@ -10,8 +10,8 @@
 extern unsigned char data_021000e8[];
 extern int func_02057ffc(void *ctx, void *buf, char *s);
 
-void func_02057fc4(void *a0, void *a1, int unused2) {
+int func_02057fc4(void *a0, void *a1, int unused2) {
     unsigned char buf[0x14];
     sprintf(buf, data_021000e8);
-    func_02057ffc(a0, a1, buf);
+    return func_02057ffc(a0, a1, buf);
 }

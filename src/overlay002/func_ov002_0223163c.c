@@ -10,7 +10,7 @@ extern u16  func_ov002_0223de94(void *self, int idx);
 extern int  func_ov002_0225764c(void *self, int a, int b);
 extern void func_ov002_021de9d4(void *self, int a, int b);
 
-int func_ov002_0223163c(Self0223163c *self) {
+int func_ov002_0223163c(Self0223163c *self, int unused1) {
     int lo, hi;
     unsigned short v16;
     int r;

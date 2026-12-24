@@ -15,7 +15,7 @@ extern int func_ov002_0223b430(int a,int b,int c);
 extern int func_ov002_0223b468(int key);
 extern int func_ov002_0223b4c4(int key,int idx);
 extern int func_ov002_022575c8(int a0,int a1,int a2);
-extern int func_ov002_022593a8(int a,int b,int c);
+extern void func_ov002_022593a8(int a,int b,int c);
 extern int func_ov002_022593f4(void);
 int func_ov002_021f9eb4(struct St *p) {
     switch (data_ov002_022ce288.step) {

@@ -9,9 +9,9 @@
  * Tail-calls `func_0201e800(table[index], 0)`.
  */
 
-extern int func_0201e800(int a, int b);
+extern void func_0201e800(int a, int b);
 extern int data_ov011_021d4110[];
 
-int func_ov011_021cc140(int index) {
-    return func_0201e800(data_ov011_021d4110[index], 0);
+void func_ov011_021cc140(int index) {
+    func_0201e800(data_ov011_021d4110[index], 0);
 }

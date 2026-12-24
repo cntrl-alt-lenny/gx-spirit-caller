@@ -11,7 +11,7 @@ extern void func_ov002_021e2b6c(int unused0);
 extern int func_ov002_021ff37c(Self *self, int unused1);
 extern void func_ov002_0226aec4(int arg0, int arg1);
 extern void func_ov002_0226afa4(int arg0, int arg1);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0222e778(Self *self, int unused1) {
     int side = data_ov002_022cf08c.turnPlayer ^ data_ov002_022ce1a8.count;
     switch (data_ov002_022ce1a8.state) {

@@ -1,4 +1,4 @@
-; .bss from 0x02105e5c to 0x02186a20: objects that no C file defines yet.
+; .bss from 0x02105e5c to 0x02186978: objects that no C file defines yet.
 
         .bss
 
@@ -152,21 +152,3 @@ data_02171905:
         .global data_02181906
 data_02181906:
         .space 0x5072
-        .global data_02186978
-data_02186978:
-        .space 0x90
-        .global data_02186a08
-data_02186a08:
-        .space 0x6
-        .global data_02186a0e
-data_02186a0e:
-        .space 0x2
-        .global data_02186a10
-data_02186a10:
-        .space 0x8
-        .global data_02186a18
-data_02186a18:
-        .space 0x4
-        .global data_02186a1c
-data_02186a1c:
-        .space 0x4

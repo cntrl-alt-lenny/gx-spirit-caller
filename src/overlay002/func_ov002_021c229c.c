@@ -13,12 +13,12 @@ typedef struct {
 
 extern int func_ov002_021c2084(Cfg *cfg, int a, int b, int c);
 
-void func_ov002_021c229c(int a, int b, u16 c, int d, int e)
+int func_ov002_021c229c(int a, int b, u16 c, int d, int e)
 {
     Cfg cfg = {0};
     cfg.flag = 1 - a;
     cfg.id = c;
     cfg.val = (u16)d;
     cfg.mode = 0;
-    func_ov002_021c2084(&cfg, a, b, e);
+    return func_ov002_021c2084(&cfg, a, b, e);
 }

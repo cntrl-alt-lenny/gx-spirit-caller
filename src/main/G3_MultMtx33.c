@@ -1,18 +1,9 @@
-/* G3_MultMtx33: write 0x1a to MMIO 0x4000400, tail-call
- * MI_Copy36B.
- *
- *     ldr  r1, .L_0208e3fc            ; 0x4000400
- *     mov  r2, #0x1a
- *     ldr  ip, .L_0208e400            ; MI_Copy36B
- *     str  r2, [r1, #0x0]
- *     bx   ip
- *  .L_0208e3fc: .word 0x4000400
- *  .L_0208e400: .word MI_Copy36B
- */
+/* G3_MultMtx33: sends the command 0x1a and a matrix of nine numbers to the 3D engine. */
+#include <nitro/mi.h>
 
-extern int MI_Copy36B(int x);
+#define GX_FIFO 0x04000400
 
-int G3_MultMtx33(int x) {
-    *(volatile int *)0x4000400 = 0x1a;
-    return MI_Copy36B(x);
+void G3_MultMtx33(const void *matrix) {
+    *(volatile int *)GX_FIFO = 0x1a;
+    MI_Copy36B(matrix, (void *)GX_FIFO);
 }

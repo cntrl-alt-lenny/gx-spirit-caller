@@ -9,8 +9,8 @@ extern int func_ov002_02257564(int, int, int);
 extern int func_0202e2a4(int);
 extern int func_ov002_021b9dec(int, int);
 extern void func_ov002_021d5a90(int, int, int, int);
-extern int func_ov002_021d8fd0(int, int, int);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d8fd0(int, int, int);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02238ea0(struct Self *self) {
     int player = self->player;
     int row = self->row;

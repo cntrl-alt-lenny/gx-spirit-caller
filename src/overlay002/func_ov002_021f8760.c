@@ -36,11 +36,11 @@ struct F021f8760_Self {
     struct F021f8760_F2 f2;
 };
 
-extern int func_ov002_021f4a84(struct F021f8760_Self *self);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int func_ov002_021f4a84(struct F021f8760_Self *self, void *);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
-int func_ov002_021f8760(struct F021f8760_Self *self) {
-    int r = func_ov002_021f4a84(self);
+int func_ov002_021f8760(struct F021f8760_Self *self, void *arg1) {
+    int r = func_ov002_021f4a84(self, arg1);
     if (r == 1) {
         func_ov002_021d59cc(self->f2.bit0, self->f2.multi, 0x16cb, 2, 0);
     }

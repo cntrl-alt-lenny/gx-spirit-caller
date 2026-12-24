@@ -16,10 +16,10 @@ extern struct State data_ov002_022ce288;
 extern int func_ov002_02243d28(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_02257878(void *self, int (*fn)());
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_022593a8(int a, int b, int c);
+extern void func_ov002_022593a8(int a, int b, int c);
 extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_021d8770(int arg0, int arg1);
+extern void func_ov002_021d8770(int arg0, int arg1);
 extern void func_ov002_0223dad0(struct S0223dad0 *self, unsigned short val);
 int func_ov002_02243dc4(struct S0223dad0 *self) {
     int a, b;

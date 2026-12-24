@@ -1,4 +1,4 @@
-extern unsigned int func_ov008_021aa3c0(unsigned int x);
+extern unsigned int Ov008_CountBits(unsigned int x);
 typedef struct {
     char pad0[8];
     unsigned short count;
@@ -10,9 +10,9 @@ typedef struct {
 typedef struct { char pad[6]; unsigned short lo : 8; unsigned short hi : 8; } Selection;
 typedef struct { char pad[12]; unsigned int a; unsigned int b; } Special;
 extern Item data_ov008_021b2670[];
-extern Selection data_ov008_021b2ca0;
-extern Special data_ov008_021b2ca8;
-int func_ov008_021ad8e8(void) {
+extern Selection gOv008_PackList;
+extern Special gOv008_CopiesPage;
+int Ov008_GetTotalPrice(void) {
     int i;
     int sum = 0;
     int n;
@@ -20,12 +20,12 @@ int func_ov008_021ad8e8(void) {
     int a, b;
     for (i = 0; i < 26; i++, p++) {
         n = p->count;
-        if (i == data_ov008_021b2ca0.lo) {
-            a = func_ov008_021aa3c0(data_ov008_021b2ca8.a);
-            b = func_ov008_021aa3c0(data_ov008_021b2ca8.b);
+        if (i == gOv008_PackList.lo) {
+            a = Ov008_CountBits(gOv008_CopiesPage.a);
+            b = Ov008_CountBits(gOv008_CopiesPage.b);
         } else {
-            a = func_ov008_021aa3c0(p->a);
-            b = func_ov008_021aa3c0(p->b);
+            a = Ov008_CountBits(p->a);
+            b = Ov008_CountBits(p->b);
         }
         a += b;
         sum += a * n;

@@ -12,7 +12,7 @@ extern char data_0219eeb0[];
 extern List data_021a62f0;
 extern Entry data_0219f458[8];
 extern void (*data_0219ee2c)(void *);
-extern int CPSi_SslCleanup(void);
+extern void CPSi_SslCleanup(void);
 void reset_network_vars(int arg) {
     int was_active = data_0219ee3c != 0;
     Node *node;

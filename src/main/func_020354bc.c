@@ -23,7 +23,7 @@ extern int func_0203bdec(void *p);
 extern int func_0203c58c(void **p, ...);
 extern int func_0203c650(Ctx_0203c650 *ctx);
 /* Original caller supplies an extra mode argument beyond the C definition. */
-extern int NNS_SndPlayerPause(int *p, ...);
+extern void NNS_SndPlayerPause(int *p, ...);
 int func_020354bc(Obj *p) {
  int flags = p->flags;
  int state;

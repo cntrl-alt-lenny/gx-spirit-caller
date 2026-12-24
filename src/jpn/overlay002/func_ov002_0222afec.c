@@ -17,7 +17,7 @@ extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
 extern int func_ov002_021b939c(int value);
 extern int func_ov002_021c3528(int a, int b, int c);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0222afec(struct Node0223def4 *self) {
     u32 result;
     int high;

@@ -1,18 +1,16 @@
-; Cluster A wave 4 — overlay 007 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 44 .bss symbols, range 0x021b3480..0x022334d0.
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-6).
+; The state of the scene, the texts, and the font buffer: 0x80000 bytes from gOv007_FontBuffer on.
+; The other labels are places inside that buffer.
 
         .bss
 
-        .global data_ov007_021b3480
-data_ov007_021b3480:
+        .global gOv007_SceneState
+gOv007_SceneState:
         .space 0x8
-        .global data_ov007_021b3488
-data_ov007_021b3488:
+        .global gOv007_GameText
+gOv007_GameText:
         .space 0x3c
-        .global data_ov007_021b34c4
-data_ov007_021b34c4:
+        .global gOv007_FontBuffer
+gOv007_FontBuffer:
         .space 0x558
         .global data_ov007_021b3a1c
 data_ov007_021b3a1c:
@@ -134,6 +132,6 @@ data_ov007_0222194d:
         .global data_ov007_0223194e
 data_ov007_0223194e:
         .space 0x1b76
-        .global data_ov007_022334c4
-data_ov007_022334c4:
+        .global gOv007_MenuDestructor
+gOv007_MenuDestructor:
         .space 0xc

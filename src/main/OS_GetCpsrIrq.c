@@ -9,7 +9,7 @@
  * src/main/OS_DisableIrq.c.
  */
 
-asm void OS_GetCpsrIrq(void) {
+asm int OS_GetCpsrIrq(void) {
     nofralloc
     mrs     r0, cpsr
     and     r0, r0, #0x80

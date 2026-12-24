@@ -1,7 +1,7 @@
 struct Result { int kind, count, a, slot, b, score, c, value; };
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cd444[];
-extern int func_ov002_021c023c(int arg0);
+extern int func_ov002_021c023c(int arg0, int);
 extern int func_ov002_021c026c(int, int, int);
 extern int func_ov002_021bad9c(int player, int id, int except);
 extern int func_ov002_021bf1b4(int, int, int, int, int);
@@ -12,7 +12,7 @@ int func_ov002_022847d0(int player, int idx, int arg, struct Result *out, int fl
     int opponent, i, replace;
     char *row, *table;
     struct Result tmp;
-    if (func_ov002_021c023c(player) ||
+    if (func_ov002_021c023c(player, idx) ||
         (func_ov002_021c026c(player, idx, 1) && !func_ov002_021bad9c(1-player, 0x17fe, -1))) {
         if (flag || func_ov002_02284214(player, idx, 5, arg)) {
             func_ov002_02283b60(player, idx, 5, flag, out);

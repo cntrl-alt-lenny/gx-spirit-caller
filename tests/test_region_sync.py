@@ -3,11 +3,15 @@ and nothing is called proven that differs from the original."""
 
 from __future__ import annotations
 
+import contextlib
+import io
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
@@ -258,6 +262,19 @@ class TestText(unittest.TestCase):
         self.assertEqual(self.text(used)[1], ["func_02100008"])
         self.assertEqual(self.text("extern int func_02100008(void);\nint f;\n"), ("int f;\n", []))
 
+    def test_one_unmapped_name_does_not_take_its_neighbours_along(self):
+        for line, left in (
+                ("extern char func_02100000[], func_02100008[];  /* two */\n", "extern char func_02100010[];  /* two */\n"),
+                ("extern const S func_02100008, *func_02100000,\n    b[2];\n", "extern const S *func_02100010,\n    b[2];\n"),
+                ("extern S *func_02100008, func_02100000;\n", "extern S func_02100010;\n"),
+                ("extern int a, func_02100008(int x, int y), b;\n", "extern int a, b;\n"),
+                ("extern int a /* x, y */, func_02100008;\n", "extern int a /* x, y */;\n"),
+                ("extern int func_02100008, func_02100008[];\n", ""), ("extern void f(int x, int y[func_02100008]);\n", ""),
+                ("extern int a, b[sizeof(func_02100008)];\n", ""), ("extern int f(int func_02100008, int b);\n", "")):
+            for header in (True, False):
+                with self.subTest(line, header=header):
+                    self.assertEqual(self.text(line + "int z;\n", header=header), (left + "int z;\n", []))
+
     def test_strings_stay_and_own_headers_are_found(self):
         self.assertEqual(self.text('#include "game/scene.h"\n#include "game/types.h"\nchar *s = "func_02100000";\n')[0],
                          '#include "../game/scene.h"\n#include "game/types.h"\nchar *s = "func_02100000";\n')
@@ -361,6 +378,91 @@ class TestHeaders(unittest.TestCase):
         self.assertEqual(found, {"src/usa/game/match_record.h": "extern int Match_Get(void);\n",
                                  "src/usa/game/shared.h": "new\n"})
 
+    def drop(self, files: dict[str, str], history: tuple[str, ...], headers=(), texts=None) -> list[str]:
+        """What dropped_headers() names when EUR once had the files of `history`."""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+
+            def git(*args: str) -> None:
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                               cwd=root, check=True, capture_output=True)
+            git("init", "-q")
+            for path in history:
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text("old\n", encoding="utf-8")
+            git("add", "-A")
+            git("commit", "-q", "--allow-empty", "-m", "before")
+            for path in history:
+                (root / path).unlink()
+            for path, text in files.items():
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text, encoding="utf-8")
+            found, self.unclear = rs.dropped_headers(root, "usa", set(), dict.fromkeys(headers, "new\n"), texts or {})
+            return found
+
+    OLD = "src/usa/overlay009/ov009_core.h"
+    WAS = ("src/overlay009/ov009_core.h",)
+
+    def test_a_header_goes_that_eur_has_no_more(self):
+        self.assertEqual(self.drop({self.OLD: "x\n"}, self.WAS), [self.OLD])
+        self.assertEqual(self.drop({"src/usa/game/a.h": "x\n"}, ("include/game/a.h",)), ["src/usa/game/a.h"])
+
+    def test_a_header_stays_that_is_the_regions_own_or_still_in_eur(self):
+        self.assertEqual(self.drop({self.OLD: f"/* {rs.OWN_HEADER}. */\n"}, self.WAS), [])
+        self.assertEqual(self.drop({self.OLD: "x\n"}, ()), [])              # EUR never had it: written by hand
+        self.assertEqual(self.drop({self.OLD: "x\n", self.WAS[0]: "x\n"}, self.WAS), [])
+        self.assertEqual(self.drop({self.OLD: "x\n"}, self.WAS, headers=[self.OLD]), [])
+
+    def test_a_header_stays_while_a_file_includes_it(self):
+        for path, line in (("src/usa/overlay009/a.c", '#include "ov009_core.h"'),
+                           ("src/usa/overlay010/a.cpp", '#include "../overlay009/ov009_core.h"'),
+                           ("src/usa/overlay009/a.s", '    .include "ov009_core.h"'),
+                           ("src/usa/game/b.h", "#include <../overlay009/ov009_core.h>")):
+            with self.subTest(path):
+                self.assertEqual(self.drop({self.OLD: "x\n", path: line + "\n"}, self.WAS), [])
+        other = {self.OLD: "x\n", "src/usa/overlay009/a.c": '#include "../game/ov009_core.h"\n',
+                 "src/usa/game/ov009_core.h": "x\n"}
+        self.assertEqual(self.drop(other, self.WAS), [self.OLD])            # the other header of that name
+
+    def test_what_the_run_writes_decides_who_includes_a_header(self):
+        user = "src/usa/overlay009/a.c"
+        files, line = {self.OLD: "x\n", user: '#include "ov009_core.h"\n'}, '#include "ov009_core.h"\n'
+        self.assertEqual(self.drop(files, self.WAS, texts={user: "int a;\n"}), [self.OLD])
+        self.assertEqual(self.drop(files, self.WAS, texts={user: None}), [self.OLD])
+        self.assertEqual(self.drop({self.OLD: "x\n"}, self.WAS, texts={user: line}), [])
+
+    def test_a_header_stays_and_is_reported_where_it_is_unclear_who_uses_it(self):
+        for path, line in (("src/usa/overlay009/a.c", '#define H "ov009_core.h"\n#include H'),
+                           ("src/usa/overlay009/a.c", '#include "OV009_Core.h"'),
+                           ("src/usa/overlay009/a.c", '#include "elsewhere/ov009_core.h"'),
+                           ("src/usa/overlay009/a.hpp", '#include "missing/../ov009_CORE.h"')):
+            with self.subTest(line):
+                self.assertEqual(self.drop({self.OLD: "x\n", path: line + "\n"}, self.WAS), [])
+                self.assertEqual(self.unclear, {self.OLD: path})
+        for path, line in (("src/usa/overlay009/a.c", "/* as in ov009_core.h */ // ov009_core.h"),
+                           ("src/usa/overlay009/a.s", "; ov009_core.h"),
+                           ("src/usa/overlay009/a.c", '#include "my_ov009_core.h"')):
+            with self.subTest(line):
+                self.assertEqual(self.drop({self.OLD: "x\n", path: line + "\n"}, self.WAS), [self.OLD])
+                self.assertEqual(self.unclear, {})
+
+    def test_unusual_forms_of_include_and_mark_are_seen(self):
+        for path, line in (("src/usa/overlay009/a.c", '/* first */ #include "ov009_core.h"'),
+                           ("src/usa/overlay009/a.c", '#include \\\n    "ov009_core.h"'),
+                           ("src/usa/overlay010/a.c", '#include "..\\overlay009\\ov009_core.h"'),
+                           ("src/usa/overlay009/a.hpp", '#include "ov009_core.h"'),
+                           ("src/main/a.c", '#include "../usa/overlay009/ov009_core.h"')):
+            with self.subTest(line):
+                self.assertEqual(self.drop({self.OLD: "x\n", path: line + "\n"}, self.WAS), [])
+                self.assertEqual(self.unclear, {})
+        self.assertEqual(self.drop({self.OLD: "/* region_sync: this region's\n * own header. */\n"}, self.WAS), [])
+
+    def test_headers_that_only_include_each_other_go_together(self):
+        second, was = "src/usa/overlay009/ov009_more.h", (*self.WAS, "src/overlay009/ov009_more.h")
+        files = {self.OLD: '#include "ov009_more.h"\n', second: "x\n"}
+        self.assertEqual(self.drop(files, was), [self.OLD, second])
+        files["src/usa/overlay009/a.c"] = '#include "ov009_core.h"\n'
+        self.assertEqual(self.drop(files, was), [])                         # one keeps the other
 
     def test_the_header_that_a_region_wrote_itself_is_never_replaced(self):
         with tempfile.TemporaryDirectory() as d:
@@ -370,6 +472,162 @@ class TestHeaders(unittest.TestCase):
             (game / "carried.h").write_text("old\n", encoding="utf-8")
             new = {f"src/usa/game/{n}.h": "new\n" for n in ("own", "carried", "fresh")}
             self.assertEqual(sorted(rs.without_own(Path(d), new)), ["src/usa/game/carried.h", "src/usa/game/fresh.h"])
+
+
+class TestOwnHeaderMark(unittest.TestCase):
+    MARKS = ("/* region_sync: this region's own header. */\n", "/* region_sync: this region's\n * own header. */\n",
+             "/* Laid out for USA. region_sync:\r\n   this region's own\r\n   header */\r\n",
+             "// region_sync: this\n// region's own header\n")
+
+    def test_a_mark_broken_over_two_lines_protects_from_removal_and_from_eurs_text(self):
+        path = "src/usa/game/own.h"
+        for mark in self.MARKS:
+            with self.subTest(mark), tempfile.TemporaryDirectory() as d:
+                self.assertTrue(rs.is_own_header(mark))
+                (Path(d) / path).parent.mkdir(parents=True)
+                (Path(d) / path).write_bytes((mark + "int a;\n").encode())
+                self.assertEqual(rs.without_own(Path(d), {path: "int b;\n"}), {})
+                with mock.patch.object(rs, "eur_had", return_value=True):
+                    self.assertEqual(rs.dropped_headers(Path(d), "usa", set(), {}, {}), ([], {}))
+
+    def test_other_words_are_no_mark(self):
+        for text in ("/* The region's own header. */\n", "/* region_sync: this region's header */\n", "int own;\n"):
+            with self.subTest(text):
+                self.assertFalse(rs.is_own_header(text))
+
+
+class TestKeptDeclarations(unittest.TestCase):
+    """What a file that stays gets from the header it had, when the new one says less."""
+    OLD = "/* notes */\nextern char func_ov008_02100000[];\nextern int func_ov008_02100010(void);\n"
+
+    def test_a_declaration_the_new_header_lacks_is_kept(self):
+        text = '#include "core.h"\nint f(void) { return func_ov008_02100010(); }\n'
+        self.assertEqual(rs.keep_declarations(text, self.OLD, "int x;\n"),
+                         '#include "core.h"\n\nextern int func_ov008_02100010(void);\n'
+                         "int f(void) { return func_ov008_02100010(); }\n")
+        self.assertEqual(rs.keep_declarations(text, self.OLD, self.OLD), text)
+
+    def test_a_file_that_declares_the_name_itself_gets_nothing(self):
+        for own in ("extern struct State func_ov008_02100000;\n", "typedef struct { int a; } S; extern S func_ov008_02100000;\n",
+                    "extern int a, func_ov008_02100000[4];\n"):
+            with self.subTest(own):
+                text = f"#include <nitro/gx.h>\n{own}int f(void) {{ return *(int *)&func_ov008_02100000; }}\n"
+                self.assertEqual(rs.keep_declarations(text, self.OLD, ""), text)
+
+    def test_only_headers_that_the_file_includes_count(self):
+        headers = {"src/usa/overlay008/core.h": '#include "../game/more.h"\nint one;\n', "src/usa/game/more.h": "int two;\n",
+                   "include/game/shared.h": "int three;\n", "src/usa/overlay008/other.h": "int four;\n"}
+        for include, words in (("<nitro/gx.h>", ""), ('"core.h"', "one two"), ('"game/shared.h"', "three")):
+            with self.subTest(include):
+                found = rs.reached_headers("src/usa/overlay008/a.c", f"#include {include}\n", headers.get)
+                self.assertEqual(sorted(w for w in ("one", "two", "three", "four") if w in found), sorted(words.split()))
+
+
+class TestRemovedHeaders(unittest.TestCase):
+    """Whole runs of the tool on a small tree: EUR had src/overlay009/old.h and include/game/a.h, and dropped both."""
+    GAME, OLD, TEN = "src/usa/game/a.h", "src/usa/overlay009/old.h", "src/usa/overlay010/ov010_core.h"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for region_name in ("eur", "usa"):
+            self.write(f"config/{region_name}/arm9/symbols.txt", "")
+            self.write(f"config/{region_name}/arm9/delinks.txt", "")
+            self.write(f"extract/{region_name}/arm9_overlays/overlays.yaml", "")
+            self.write(f"extract/{region_name}/arm9/arm9.bin", "")
+            self.write(f"extract/{region_name}/arm9/arm9.yaml", "base_address: 33554432\n")
+        for name in ("reference", "fake_match"):
+            self.write(f"tools/{name}_baseline.txt", "")
+        self.write("include/game/a.h", "old\n")
+        self.write("src/overlay009/old.h", "old\n")
+        self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "before")
+        (self.root / "include/game/a.h").unlink()
+        (self.root / "src/overlay009/old.h").unlink()
+        self.write(self.GAME, "int a;\n")
+
+    def git(self, *args: str) -> None:
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                       cwd=self.root, check=True, capture_output=True)
+
+    def write(self, path: str, text: str) -> None:
+        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / path).write_text(text, encoding="utf-8", newline="\n")
+
+    def has(self, path: str) -> bool:
+        return (self.root / path).is_file()
+
+    def run_tool(self, *args: str) -> str:
+        out = io.StringIO()
+        with mock.patch.object(rs, "ROOT", self.root), contextlib.redirect_stdout(out):
+            self.assertEqual(rs.main(["--version", "usa", "--jobs", "1", *args]), 0, out.getvalue())
+        return out.getvalue()
+
+    def test_a_header_stays_for_the_header_of_a_module_that_is_not_written(self):
+        self.write("src/overlay010/ov010_core.h", "int ten;\n")                     # EUR took the include out
+        self.write(self.TEN, '#include "../game/a.h"\nint ten;\n')
+        self.assertNotIn(" goes: ", self.run_tool("--module", "ov009", "--write"))
+        self.assertTrue(self.has(self.GAME))
+        self.run_tool("--module", "ov010", "--write")                               # now nobody includes it
+        self.assertFalse(self.has(self.GAME))
+
+    def test_a_header_stays_for_a_dropped_header_of_a_module_that_is_not_written(self):
+        self.write("src/usa/overlay009/old.h", '#include "../game/a.h"\n')
+        self.run_tool("--module", "ov010", "--write")
+        self.assertTrue(self.has(self.OLD) and self.has(self.GAME))
+        self.run_tool("--write")
+        self.assertFalse(self.has(self.OLD) or self.has(self.GAME))
+
+    def test_a_header_stays_that_is_included_through_other_headers(self):
+        self.write("src/usa/game/own.h", f'/* {rs.OWN_HEADER} */\n#include "a.h"\n')
+        self.write("src/usa/overlay010/x.s", '    .include "../game/own.h"\n')
+        self.run_tool("--write")
+        self.assertTrue(self.has(self.GAME))
+
+    def test_without_write_nothing_is_removed(self):
+        self.write(self.OLD, "x\n")
+        out = self.run_tool()
+        self.assertIn(f"{self.GAME} goes", out)
+        self.assertIn(f"{self.OLD} goes", out)
+        self.assertTrue(self.has(self.GAME) and self.has(self.OLD))
+        self.run_tool("--write")
+        self.assertFalse(self.has(self.GAME) or self.has(self.OLD))
+
+    def test_the_last_look_is_at_the_files_on_disk(self):
+        self.write("src/usa/main/x.s", '    .include "../game/a.h"\n')
+        plan = {"good": [], "stays": [], "headers": {}, "renames": {}, "names": None, "dropped": [self.GAME]}
+        self.assertEqual(rs.write_plan(self.root, "usa", set(), plan), {"headers kept after all": 1})
+        self.assertTrue(self.has(self.GAME))
+
+    def test_an_unclear_use_is_told(self):
+        self.write("src/usa/main/x.s", '    .include "../game/A.h"\n')
+        self.assertIn(f"{self.GAME} stays, though EUR has it no more: src/usa/main/x.s", self.run_tool("--write"))
+        self.assertTrue(self.has(self.GAME))
+
+    def test_a_run_that_stops_half_way_leaves_every_include_whole(self):
+        first, second = "src/usa/overlay009/a.c", "src/usa/overlay009/b.c"
+        for path in (first, second):
+            self.write(path, '#include "../game/a.h"\nint x;\n')
+        ranges = {".text": (BASE, BASE + 4)}
+        ports = [rs.Port(p.replace("usa/", ""), "ov009", 4, p, ranges, "int x;\n", replaces=[p]) for p in (first, second)]
+        plan = {"good": ports, "stays": [], "headers": {}, "renames": {}, "names": None, "dropped": [self.GAME]}
+        real = rs.write_text
+
+        def stops(path: Path, text: str) -> bool:
+            if path == self.root / second:
+                raise KeyboardInterrupt
+            return real(path, text)
+
+        with mock.patch.object(rs, "module_dirs", return_value={}):
+            with mock.patch.object(rs, "write_text", stops), self.assertRaises(KeyboardInterrupt):
+                rs.write_plan(self.root, "usa", set(), plan)
+            self.assertIn("a.h", (self.root / second).read_text(encoding="utf-8"))
+            self.assertTrue(self.has(self.GAME))
+            self.assertEqual(rs.write_plan(self.root, "usa", set(), plan)["headers removed"], 1)    # the next run
+        self.assertEqual((self.root / second).read_text(encoding="utf-8"), "int x;\n")
+        self.assertFalse(self.has(self.GAME))
 
 
 class TestWrite(unittest.TestCase):
@@ -382,7 +640,8 @@ class TestWrite(unittest.TestCase):
                  "src/usa/main/func_02100008.s": ("func_02100008:\n", "Text_Draw:\n"),
                  "src/main/func_02100008.c": ("func_02100008\n", "func_02100008\n"),
                  "tools/reference_baseline.txt": (line, line)}
-        plan = {"good": [], "stays": [], "headers": {}, "renames": {"func_02100008": "Text_Draw"}, "names": None}
+        plan = {"good": [], "stays": [], "headers": {}, "renames": {"func_02100008": "Text_Draw"}, "names": None,
+                "dropped": []}
         with tempfile.TemporaryDirectory() as d:
             for path, (old, _new) in files.items():
                 (Path(d) / path).parent.mkdir(parents=True, exist_ok=True)
@@ -402,7 +661,7 @@ class TestEntries(unittest.TestCase):
             "src/usa/main/a.s": ("main", {".text": (BASE, BASE + 0x10)}),
             "src/usa/main/b.s": ("main", {".text": (BASE + 0x10, BASE + 0x18)})})
         ports = [rs.Port(f"src/main/{i}.c", "main", 4, f"src/usa/main/{i}.c", r) for i, r in enumerate(ranges)]
-        return ports, rs.settle_ranges(root, ports, usa)
+        return ports, rs.settle_ranges(root, ports, usa, {})
 
     def test_an_entry_is_replaced_only_as_a_whole(self):
         ports, good = self.settle({".text": (BASE, BASE + 8)}, {".text": (BASE + 0x10, BASE + 0x18)})
@@ -470,6 +729,18 @@ class TestEntries(unittest.TestCase):
                            defines={"data_02200000"})
             good = rs.settle(Path(d), [port], usa, {})
             self.assertEqual([p.target for p in good], ["src/usa/main/0.c", "bss.s"])
+
+    def test_a_piece_of_a_cut_listing_has_the_new_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "bss.s").write_text("        .bss\n\n" + "".join(
+                f"        .global data_{a:08x}\ndata_{a:08x}:\n        .space 0x4\n"
+                for a in (0x02200000, 0x02200004)), encoding="utf-8")
+            usa = region("usa", [], [], [("gFirst", 0x02200000), ("gSecond", 0x02200004)],
+                         units={"bss.s": ("main", {".bss": (0x02200000, 0x02200008)})})
+            port = rs.Port("src/main/0.c", "main", 4, "src/usa/main/0.c", {".bss": (0x02200000, 0x02200004)},
+                           defines={"gFirst"})
+            _, piece = rs.settle(Path(d), [port], usa, {"data_02200000": "gFirst", "data_02200004": "gSecond"})
+            self.assertTrue(piece.text.rstrip().endswith(".global gSecond\ngSecond:\n        .space 0x4"), piece.text)
 
     def test_data_alone_needs_an_entry_to_replace(self):
         usa = region("usa", [], units={"src/usa/main/b.s": ("main", {".data": (0x02200000, 0x02200004)})})

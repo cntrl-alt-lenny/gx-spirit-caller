@@ -1,13 +1,13 @@
+#include <nitro/g2.h>
 #include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern int data_021023bc;
-extern u8 *G2_GetBG3CharPtr(void *a);
 
 void GX_LoadBG3Char(void *a, int b, u32 c) {
-    u8 *p = G2_GetBG3CharPtr(a);
+    u8 *p = G2_GetBG3CharPtr();
     int handle = data_021023bc;
     if (handle != -1 && c > 0x30) {
         MI_DmaCopy32(handle, a, p + b, c);

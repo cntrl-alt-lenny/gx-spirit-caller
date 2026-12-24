@@ -3,7 +3,7 @@
 extern int data_ov002_022cd664[];
 extern int func_0202b0ac(int a0);
 extern void func_ov002_021ae320(int a, int b);
-extern int func_ov002_021d86b4(int arg0, int arg1, int arg2);
+extern void func_ov002_021d86b4(int arg0, int arg1, int arg2);
 extern void func_ov002_02259204(int arg0);
 extern int func_ov002_0225930c(void);
 extern int func_ov002_0226bd54(int side, int kind, int index);

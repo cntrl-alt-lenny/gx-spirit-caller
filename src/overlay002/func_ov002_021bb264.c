@@ -1,5 +1,5 @@
 extern int func_ov002_021bae7c(int a, int b, int c);
-extern int func_ov002_021bb068(void);
+extern int func_ov002_021bb068(int);
 
 int func_ov002_021bb264(int a0, int a1, int a2) {
     int sum;
@@ -16,5 +16,5 @@ skip1:
 skip2:
     return sum;
 zero_case:
-    return func_ov002_021bb068();
+    return func_ov002_021bb068(a0);
 }

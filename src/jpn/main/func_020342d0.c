@@ -12,10 +12,10 @@
  *     ldmia sp!, {r3, r4, r5, pc}
  */
 
-extern int func_02034134(int p);
+extern int func_02034134(void);
 
 void func_020342d0(int p, int idx) {
-    int r = func_02034134(p);
+    int r = func_02034134();
     if (r != 0) {
         unsigned char *t = (unsigned char *)(r + p + 0x448);
         *t = (unsigned char)(idx + 1);

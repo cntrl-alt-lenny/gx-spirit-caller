@@ -40,9 +40,9 @@ extern state_t data_02102bb0[];
 extern State gOv017_Dialog;
 extern Progress data_0210586c;
 extern Select data_ov017_021b8894;
-extern char data_ov017_021b804c[];
+extern char gOv017_PathClosetSitaAlpha[];
 extern int data_020b4634[];
-extern const Table data_ov017_021b7d8c;
+extern const Table gOv017_StatusSpiritCards;
 
 extern void func_02001ba8(u16 *out, u16 c1, u16 c2);
 extern void func_02001cec(state_t *p, int a, int b);
@@ -96,7 +96,7 @@ void Ov017_ShowStatus(void) {
         *bg1 = (*bg1 & ~3) | 1;
     }
     func_0201d428(&setup);
-    setup.task = func_02006bf0(data_ov017_021b804c, 4, 0);
+    setup.task = func_02006bf0(gOv017_PathClosetSitaAlpha, 4, 0);
     setup.addr = 0x40;
     setup.mode = 7;
     setup.flag = 0;
@@ -161,7 +161,7 @@ void Ov017_ShowStatus(void) {
         }
     }
     {
-        Table table = data_ov017_021b7d8c;
+        Table table = gOv017_StatusSpiritCards;
         int partner;
         int seen;
         char *s;

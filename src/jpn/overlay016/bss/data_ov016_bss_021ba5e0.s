@@ -5,12 +5,12 @@
         .global data_ov016_021ba5e0
 data_ov016_021ba5e0:
         .space 0x3f8
-        .global data_ov016_021ba9d8
-data_ov016_021ba9d8:
+        .global gOv016_MenuDestructor
+gOv016_MenuDestructor:
         .space 0xc
-        .global data_ov016_021ba9e4
-data_ov016_021ba9e4:
+        .global gOv016_Menu
+gOv016_Menu:
         .space 0x9c
-        .global data_ov016_021baa80
-data_ov016_021baa80:
+        .global gOv016_CodeInputDestructor
+gOv016_CodeInputDestructor:
         .space 0xc

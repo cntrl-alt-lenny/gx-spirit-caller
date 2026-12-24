@@ -5,7 +5,7 @@ extern int func_02060b84(int a, int b, int c);
 extern void func_02060604(int index, int a, int b, int c, int d);
 extern char data_021013ac[], data_021013b4[], data_021013b8[], data_021013bc[];
 
-void func_020608b4(char *s) {
+void func_020608b4(char *s, int unused1) {
     int a, b, c, d, index;
     a = atol(func_02060c9c(s, data_021013ac));
     b = atol(func_02060c9c(s, data_021013b4));

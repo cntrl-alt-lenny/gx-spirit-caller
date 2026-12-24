@@ -1,6 +1,6 @@
 extern unsigned char data_0219b2e0[];
 extern void func_02037c54(int a, int b, int c);
-extern int func_0203ab9c(int a);
+extern void func_0203ab9c(int a);
 
 struct CardDef_02035ff4 {
     unsigned char b0;
@@ -15,7 +15,7 @@ struct Hdr_02035ff4 {
     unsigned char *defs;
 };
 
-int func_02035ff4(unsigned char *obj)
+void func_02035ff4(unsigned char *obj)
 {
     struct Hdr_02035ff4 *hd = (struct Hdr_02035ff4 *)data_0219b2e0;
     int id;
@@ -30,5 +30,5 @@ int func_02035ff4(unsigned char *obj)
             func_02037c54(0, 0x7f, 8);
         }
     }
-    return func_0203ab9c(*(int *)obj);
+    func_0203ab9c(*(int *)obj);
 }

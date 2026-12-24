@@ -6,8 +6,8 @@ struct State { u16 flags, slot, mode, extra; char pad[0x804]; int active, step; 
 extern struct State data_ov002_022ce870;
 extern int data_ov002_022cd65c[];    /* [1]: the player this console belongs to */
 extern int func_0202e2a4(int id);
-extern int func_ov002_021b0b24(int self, int arg1);
-extern int func_ov002_021b0b54(int id);
+extern void func_ov002_021b0b24(int self, int arg1);
+extern void func_ov002_021b0b54(int id);
 extern void func_ov002_021c9aa0(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_0229acd0(int, int, int, int);
 

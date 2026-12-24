@@ -1,0 +1,133 @@
+/* func_ov002_022b1a70: draw one line of the bonus list into its row of the
+ * 16-row ring, unless that row already shows it. Returns how many rows the
+ * line took (a label too wide for one row continues on the next), or 0 when
+ * the line does not apply. */
+#include <nitro/mi.h>
+#include <runtime/stdio.h>
+#include <nitro/g2.h>
+
+typedef struct { unsigned int f_0, f_4; } Dims02001e94;
+typedef struct {
+    Dims02001e94 size;
+    unsigned int width;
+    char padc[0x1c];
+    const char *rest;           /* the text that did not fit */
+    int pad2c[2];
+} Text;
+typedef struct {
+    int pad0[2];
+    unsigned int count;
+    int padc[6];
+    int n;
+    int pad28[12];
+    int amount;
+    int pad5c[14];
+    /* The last 16 hold the line each row shows; as an array of their own they do not match. */
+    unsigned short cards[0x60 + 16];
+} State;
+typedef struct {
+    unsigned int pad0;
+    unsigned int mode:3;
+    unsigned int :29;
+    unsigned int pad8[0x297];
+    unsigned int flags;
+} Settings;
+typedef struct { char bytes[3]; } Digit;    /* one two-byte character */
+
+extern Settings data_02104e6c;
+extern int data_02103fcc[];
+extern unsigned short data_0210586c[];
+extern Text data_02102bb0;
+extern const char data_ov002_022cc7ec[];
+extern const Digit data_ov002_022ca418;
+
+extern void func_02001cec(Text *text, int columns, int rows);
+extern void func_02001d48(int mode);
+extern int func_02001e3c(void *text);
+extern void func_02001e74(Dims02001e94 *size, unsigned short *dst, int tile, int color);
+extern void func_0200506c(Text *text, const char *string, char *dst, int x, int y, int font);
+extern unsigned int func_0201174c(int i);
+extern const char *func_0202c06c(int id);
+extern int func_ov002_022b02b8(int v);
+extern int func_ov002_022b1764(State *p, int kind);
+
+#define RULE ((data_02104e6c.flags & 0x1f00000) >> 20)
+
+int func_ov002_022b1a70(State *p, int index, int kind)
+{
+    int rows = 1;
+    int color;
+    char *dst;
+    Digit digit;
+    char rateText[256];
+    char amountText[256];
+
+    if (kind == 2 && RULE == 0)
+        return 0;
+    if (kind & 0x8000) {
+        index = (index - 1) & 15;
+        kind &= 0x7fff;
+    }
+    index &= 15;
+    if (kind != p->cards[index + 0x60]) {
+        p->cards[index + 0x60] = kind;
+        dst = (char *)G2S_GetBG2CharPtr() + 0x40 + index * 0x680;
+        func_02001cec(&data_02102bb0, 26, 2);
+        MIi_CpuClearFast(0, dst, 0x680);
+        if (kind == 1 && RULE == 4) {
+            int rate, bonus;
+            rate = data_0210586c[0x4c] * 4 + 102;
+            bonus = func_0201174c(data_02103fcc[0x2e9]);
+            sprintf(rateText, data_ov002_022cc7ec, func_0202c06c(kind + 0x838), bonus, rate);
+            func_0200506c(&data_02102bb0, rateText, dst, 1, 2, 12);
+        } else if (kind == 0x75 && RULE == 1) {
+            sprintf(amountText, data_ov002_022cc7ec, func_0202c06c(kind + 0x838), p->amount, data_0210586c[0x40] * 4 + 102);
+            func_0200506c(&data_02102bb0, amountText, dst, 1, 2, 12);
+        } else {
+            switch (kind) {
+            case 1:
+                func_0200506c(&data_02102bb0, func_0202c06c(kind + 0x838), dst, 1, 2, 12);
+                break;
+            case 2:
+                func_0200506c(&data_02102bb0, func_0202c06c(0x8b7), dst, 1, 2, 12);
+                break;
+            default:
+                func_0200506c(&data_02102bb0, func_0202c06c(kind + 0x837), dst, 1, 2, 12);
+                break;
+            }
+        }
+        color = 0;
+        if (kind == 1 || kind == 2)
+            color = 3;
+        else if (kind == 3 || kind == 0x75)
+            color = 4;
+        else if (func_ov002_022b02b8(kind - 4))
+            color = 2;
+        if (!func_02001e3c(&data_02102bb0) || data_02102bb0.width >= 182 || kind == 1 || kind == 2) {
+            func_02001e74(&data_02102bb0.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
+            index = (index + 1) & 15;
+            p->cards[index + 0x60] = kind | 0x8000;
+            dst = (char *)G2S_GetBG2CharPtr() + 0x40 + index * 0x680;
+            MIi_CpuClearFast(0, dst, 0x680);
+            if (!func_02001e3c(&data_02102bb0))
+                func_0200506c(&data_02102bb0, data_02102bb0.rest, dst, 1, 2, 12);
+            rows++;
+        }
+        int value = func_ov002_022b1764(p, kind);
+        if (kind == 1 || kind == 2 || kind == 0x75 || value > 0) {
+            int x;
+            func_02001d48(0);
+            x = 194;
+            do {
+                digit = data_ov002_022ca418;
+                digit.bytes[1] += value % 10;
+                func_0200506c(&data_02102bb0, digit.bytes, dst, x, 2, 12);
+                value /= 10;
+                x -= 10;
+            } while (value != 0);
+            func_02001d48(data_02104e6c.mode);
+        }
+        func_02001e74(&data_02102bb0.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
+    }
+    return rows;
+}

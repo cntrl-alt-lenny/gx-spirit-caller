@@ -1,0 +1,25 @@
+#include "game/ov007_core.h"
+
+extern const u32 data_020d0ef0[];   /* the script of the reflection */
+
+/* Plays the sounds; a reflection starts with the fourth frame. */
+int Ov007_UpdateAttack(EffectView *view) {
+    Script *reflection;
+
+    if (view->effect != 0) {
+        if (Ov007_IsSoundFrame(view) != 0) {
+            PLAY_SOUND(Ov007_GetAttackSound(view, view->attack, view->size));
+        }
+        if (view->frame == 3 && view->isReflected != 0) {
+            reflection = func_020211c8(data_020d0ef0);
+            func_0202147c(reflection);
+            Ov007_SetUpEffect(view, reflection, 0);
+        } else if (view->frame == 10 && view->isReflected == 0) {
+            func_02022234(SHARED_FLAGS, func_0202224c(SHARED_FLAGS) | FLAG_NOT_REFLECTED);
+        }
+        view->frame++;
+    } else {
+        view->frame = 0;
+    }
+    return 1;
+}

@@ -14,7 +14,7 @@ extern void func_ov002_0226b13c(int arg0,int arg1,int arg2,int arg3);
 extern void func_ov002_021e2a4c(int unused0);
 extern void func_ov002_021e2b6c(int unused0);
 extern void func_ov002_021d8038(int arg0,void *arg1,int arg2);
-extern int func_ov002_021e1304(int a,int b,int c,int unused);
+extern void func_ov002_021e1304(int a,int b,int c,int unused);
 int func_ov002_02223700(struct Self *self, void *q) {
     switch(data_ov002_022ce1a8.state) {
     case 0x80:

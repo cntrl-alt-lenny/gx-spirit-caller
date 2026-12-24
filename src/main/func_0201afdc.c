@@ -14,8 +14,7 @@ extern void func_020139d4(void);
 extern int func_02018abc(int x);
 extern int func_02018f80(void);
 extern int func_02018f90(void);
-/* Original call supplies no arguments to the four-parameter thunk. */
-extern int func_020190c0();
+extern int func_020190c0(void);
 extern int func_020190d0(int x);
 extern int func_0201942c(int id);
 extern unsigned int func_0201a044(void);

@@ -4,12 +4,12 @@
  * letting callers chain nested disable/restore pairs.
  *
  * mrs/msr are privileged CPSR-access instructions with no C equivalent,
- * same as OS_DisableIrq — ships as `asm void` + `nofralloc` (see
+ * same as OS_DisableIrq — ships as `asm` + `nofralloc` (see
  * src/main/OSi_AlarmHandler.c). Standard
  * NitroSDK identity confirmed by verbatim match with other NDS decomps.
  */
 
-asm void OS_RestoreIrq(int unused0) {
+asm int OS_RestoreIrq(int previous) {
     nofralloc
     mrs     r1, cpsr
     bic     r2, r1, #0x80

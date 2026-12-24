@@ -66,8 +66,6 @@ extern struct Ov000Row data_ov000_021c7450[];
 
 
 
- *  - command-record builders: 021ad660/021ad8dc (0x27c clone pair, dual record
- *    + MMIO + packs), 021abd50, 021af5e0 — dedicated RE.                     */
 
 
 #endif /* OV000_CORE_H */

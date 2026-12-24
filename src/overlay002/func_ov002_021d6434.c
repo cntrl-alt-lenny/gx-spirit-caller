@@ -8,7 +8,7 @@ extern int func_ov002_021bb068(int id);
 extern int func_ov002_021c1d28(int a,int b,int c);
 extern int func_ov002_021c1e20(int a,int b,int c);
 extern void func_ov002_021d479c(u16 a,u16 b,u16 c,u16 d);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021e30b4(int a,int b,int c);
 extern void func_ov002_02244fe4(int a,u32 b);
 void func_ov002_021d6434(int player,int index,int active,int card,int extra) {

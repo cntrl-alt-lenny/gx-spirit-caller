@@ -4,14 +4,14 @@
     .data       start:0x021b2ea0 end:0x021b3380 kind:data align:32
     .bss        start:0x021b3380 end:0x02233480 kind:bss align:32
 
-src/usa/overlay007/func_ov007_021b21d8.c:
+src/usa/overlay007/Ov007_InitEffectViewer.c:
     complete
     .text start:0x021b21d8 end:0x021b23a4
-src/usa/overlay007/func_ov007_021b23a4.c:
+src/usa/overlay007/Ov007_FinishEffectViewer.c:
     complete
     .text start:0x021b23a4 end:0x021b23e0
 
-src/usa/overlay007/func_ov007_021b23e0.c:
+src/usa/overlay007/Ov007_UpdateEffectViewer.c:
     complete
     .text start:0x021b23e0 end:0x021b2460
 
@@ -25,27 +25,27 @@ src/usa/overlay007/ov007_021b2468.c:
 src/usa/overlay007/ov007_021b2498.c:
     complete
     .text start:0x021b2498 end:0x021b24a0
-src/usa/overlay007/func_ov007_021b24a0.c:
+src/usa/overlay007/Ov007_UpdateMenu.c:
     complete
     .text start:0x021b24a0 end:0x021b2528
 src/usa/overlay007/ov007_021b2528.c:
     complete
     .text start:0x021b2528 end:0x021b2530
-src/usa/overlay007/func_ov007_021b2530.c:
+src/usa/overlay007/Ov007_StartMenu.c:
     complete
     .text start:0x021b2530 end:0x021b2594
-src/usa/overlay007/func_ov007_021b2594.c:
+src/usa/overlay007/Ov007_ReadMenuKeys.c:
     complete
     .text start:0x021b2594 end:0x021b27c4
 
-src/usa/overlay007/func_ov007_021b27c4.c:
+src/usa/overlay007/Ov007_ShowMenuLayer.c:
     complete
     .text start:0x021b27c4 end:0x021b2820
-src/usa/overlay007/func_ov007_021b2820.c:
+src/usa/overlay007/Ov007_SetUpMenuLayer.c:
     complete
     .text start:0x021b2820 end:0x021b289c
 
-src/usa/overlay007/func_ov007_021b289c.c:
+src/usa/overlay007/Ov007_WriteMenuText.c:
     complete
     .text start:0x021b289c end:0x021b2990
 
@@ -59,13 +59,13 @@ src/usa/overlay007/ov007_021b2998.c:
 src/usa/overlay007/ov007_021b29c8.c:
     complete
     .text start:0x021b29c8 end:0x021b29d0
-src/usa/overlay007/func_ov007_021b29d0.c:
+src/usa/overlay007/Ov007_UpdateView.c:
     complete
     .text start:0x021b29d0 end:0x021b2a6c
 src/usa/overlay007/ov007_021b2a6c.c:
     complete
     .text start:0x021b2a6c end:0x021b2a74
-src/usa/overlay007/func_ov007_021b2a74.c:
+src/usa/overlay007/Ov007_SetMonster.c:
     complete
     .text start:0x021b2a74 end:0x021b2b44
 
@@ -73,7 +73,7 @@ src/usa/overlay007/ov007_021b2b44.c:
     complete
     .text start:0x021b2b44 end:0x021b2b58
 
-src/usa/overlay007/func_ov007_021b2b58.c:
+src/usa/overlay007/Ov007_StartAttack.c:
     complete
     .text start:0x021b2b58 end:0x021b2be8
 
@@ -85,23 +85,23 @@ src/usa/overlay007/ov007_021b2bf8.c:
     complete
     .text start:0x021b2bf8 end:0x021b2c0c
 
-src/usa/overlay007/func_ov007_021b2c0c.c:
+src/usa/overlay007/Ov007_OpenMonsterScript.c:
     complete
     .text start:0x021b2c0c end:0x021b2c3c
 
-src/usa/overlay007/func_ov007_021b2c3c.c:
+src/usa/overlay007/Ov007_UpdateAttack.c:
     complete
     .text start:0x021b2c3c end:0x021b2d00
-src/usa/overlay007/func_ov007_021b2d00.c:
+src/usa/overlay007/Ov007_SetUpEffect.c:
     complete
     .text start:0x021b2d00 end:0x021b2d84
-src/usa/overlay007/func_ov007_021b2d84.c:
+src/usa/overlay007/Ov007_IsSoundFrame.c:
     complete
     .text start:0x021b2d84 end:0x021b2de4
 src/usa/overlay007/ov007_021b2de4.c:
     complete
     .text start:0x021b2de4 end:0x021b2df0
-src/usa/overlay007/func_ov007_021b2df0.c:
+src/usa/overlay007/Ov007_FindMonster.c:
     complete
     .text start:0x021b2df0 end:0x021b2e38
 src/usa/overlay007/data/data_ov007_021b2eb0.c:
@@ -132,7 +132,7 @@ src/usa/overlay007/data/data_ov007_021b2fc0.s:
     complete
     .data start:0x021b2fc0 end:0x021b3218
 
-src/usa/overlay007/data_ov007_022333d0.c:
+src/usa/overlay007/gOv007_Menu.c:
     complete
     .bss start:0x022333d0 end:0x02233420
 
@@ -144,7 +144,7 @@ src/usa/overlay007/bss/data_ov007_bss_02233420.s:
     complete
     .bss start:0x02233420 end:0x02233480
 
-src/usa/overlay007/func_ov007_021b2180.c:
+src/usa/overlay007/Ov007_RunEffectViewerScene.c:
     complete
     .text start:0x021b2180 end:0x021b21d8
 

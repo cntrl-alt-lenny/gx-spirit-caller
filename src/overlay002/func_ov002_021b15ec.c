@@ -27,12 +27,11 @@ extern void func_ov002_021e2e80(int,u32,int,u32);
 extern int func_ov002_021fd928(struct Record *);
 extern void func_ov002_02244fe4(int,u32);
 extern void func_ov002_02259774(int,int,int,int);
-extern int func_ov002_0226ad24(int,int,void *,int);
+extern void func_ov002_0226ad24(int,int,void *,int);
 extern void func_ov002_0227aa50(void);
 extern int func_ov002_0229cd08(int);
 /* The caller tests r0 although the existing thunk's definition returns void. */
-/* Original call supplies no argument to the pointer thunk. */
-extern int func_ov002_0229cd34();
+extern int func_ov002_0229cd34(void);
 extern int func_ov002_0229cd70(int,int,int);
 #define COPY(d,s,n) func_ov002_0229cd70((int)(d),(int)(s),n)
 int func_ov002_021b15ec(void) {

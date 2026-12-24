@@ -1,7 +1,6 @@
-/* AllocatorFreeForExpHeap: thunk — `NNS_FndFreeToExpHeap(*(int *)(p + 0x4))`. */
+/* AllocatorFreeForExpHeap: the "free" function of an allocator (data_020beea4). Its heap is at 4. */
+#include <nnsys/fnd_heap.h>
 
-extern int NNS_FndFreeToExpHeap(int v);
-
-int AllocatorFreeForExpHeap(int *p) {
-    return NNS_FndFreeToExpHeap(*(int *)((char *)p + 0x4));
+void AllocatorFreeForExpHeap(void *allocator, void *block) {
+    NNS_FndFreeToExpHeap(*(void **)((char *)allocator + 0x4), block);
 }

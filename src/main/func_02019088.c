@@ -15,9 +15,9 @@
  *     pop   {r4, pc}
  */
 
-extern int func_02019034(int x);
+extern int func_02019034(void);
 
 int func_02019088(int x) {
-    int y = x + func_02019034(x);
+    int y = x + func_02019034();
     return y % 7;
 }

@@ -23,7 +23,7 @@ extern void func_ov002_021e2c5c(int unused0);
 extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_021b99b4(int player, int id);
 extern int func_ov002_021c33e4(int player, int owner, int slot);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_02221050(struct Self *self, int unused1) {
     int slot;
     int result;

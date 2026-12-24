@@ -7,10 +7,10 @@
  *     bl SND_SetPlayerChannelPriority(p[60])
  *     add sp, sp, #4; ldmfd sp!, {pc}
  */
-extern void SND_SetPlayerChannelPriority(unsigned char x);
+extern void SND_SetPlayerChannelPriority(unsigned char x, int);
 
-void func_02087d44(unsigned char **pp) {
+void func_02087d44(unsigned char **pp, int arg1) {
     unsigned char *p = *pp;
     if (p == 0) return;
-    SND_SetPlayerChannelPriority(p[60]);
+    SND_SetPlayerChannelPriority(p[60], arg1);
 }

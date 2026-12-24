@@ -18,7 +18,7 @@ extern void func_02001e94(Dims02001e94 *p, unsigned short *dst, int val, int shi
 extern void func_02005374(void *p, int a, int dst, int b, int c, int d);
 extern int func_0201d4b4(int sel);
 extern int func_0201d530(int sel);
-extern int func_ov000_021adb9c(void);
+extern void func_ov000_021adb9c(void);
 extern char data_ov000_021c75c4[];
 typedef struct { unsigned int pad; unsigned int mode:3; unsigned int:29; } ModeState;
 typedef struct { unsigned int:2; unsigned int value:4; unsigned int:26; } Flags;

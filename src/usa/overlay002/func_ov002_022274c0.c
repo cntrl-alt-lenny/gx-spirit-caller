@@ -15,11 +15,11 @@ extern int func_ov002_021ca1d8(int a);
 /* Original caller supplies two arguments to the constant-return stub. */
 extern int func_ov002_021ca1e8(int, int);
 extern int func_ov002_021ca1f0(int, int);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern u16 func_ov002_0223dda4(struct node *, int);
 extern int func_ov002_0223de48(struct Node *, int, int *);
 extern int func_ov002_02257564(int, int, int);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_022274c0(struct Self *self) {
     switch (data_ov002_022ce1a8.state) {
     case 0x80: {

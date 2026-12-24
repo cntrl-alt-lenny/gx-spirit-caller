@@ -3,7 +3,7 @@ extern Entry data_ov008_021b2670[];
 extern unsigned int func_0202b660(int id);
 extern int func_0202b690(int val, int *out, int max);
 extern int func_0202bacc(int a);
-int func_ov008_021af464(int index, int *out, int flags) {
+int Ov008_ListPackCards(int index, int *out, int flags) {
     int list[60];
     int count = 0;
     int i;

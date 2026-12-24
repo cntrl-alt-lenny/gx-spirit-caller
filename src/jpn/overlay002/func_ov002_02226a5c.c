@@ -1,5 +1,5 @@
 extern int func_ov002_021b939c(int val);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_02226178(void *self, int a1);
 extern unsigned char data_ov002_022cf0c4[];
 

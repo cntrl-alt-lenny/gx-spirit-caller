@@ -17,7 +17,7 @@ typedef struct {
 
 /* Draws the status: points, spirit, and the two levels with what is missing to the next one. When
  * there is a new title, opens a dialog instead. */
-void Ov017_ShowStatus(void) {
+void Ov017_ShowStatus(int unused0) {
     BackgroundLoad load;
     char buffer[0x20];
     u16 colours[16];

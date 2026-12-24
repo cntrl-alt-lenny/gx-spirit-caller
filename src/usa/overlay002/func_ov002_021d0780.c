@@ -9,7 +9,7 @@ extern int data_ov002_022cf09c[];
 extern struct Rec data_ov002_022cf088;
 extern int data_ov002_022cd65c[];
 extern int func_0202e1e0(int x);
-extern int func_ov002_021b0b24(int self,int arg1);
+extern void func_ov002_021b0b24(int self,int arg1);
 extern void func_ov002_021b90e4(int *dst,const int *src);
 extern void func_ov002_021ba924(int player,int kind,int extra);
 extern void func_ov002_021baa58(int arg0,int kind,int v,struct Rec *p);

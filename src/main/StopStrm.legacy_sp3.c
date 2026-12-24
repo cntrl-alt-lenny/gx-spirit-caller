@@ -1,15 +1,15 @@
 #include <nnsys/snd.h>
 
-extern void func_0208a7c8(void *self, int flag);
+extern void func_0208a7c8(void *self);
 
 void StopStrm(void *self, int param2) {
     int flag = ((int)(*(unsigned int *)((char *)self + 0x110) << 30)) >> 31;
     if (flag == 0) {
-        func_0208a7c8(self, flag);
+        func_0208a7c8(self);
         return;
     }
     if (param2 == 0) {
-        func_0208a7c8(self, flag);
+        func_0208a7c8(self);
         return;
     }
     NNSi_SndFaderSet((char *)self + 0xe8, 0, param2);

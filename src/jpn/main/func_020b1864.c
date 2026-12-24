@@ -1,7 +1,7 @@
 /* func_020b1864: minimal pass-through thunk to stricmp. */
 
-extern void stricmp(void *p);
+extern int stricmp(void *p, int);
 
-void func_020b1864(void *p, int unused1) {
-    stricmp(p);
+int func_020b1864(void *p, int arg1) {
+    return stricmp(p, arg1);
 }

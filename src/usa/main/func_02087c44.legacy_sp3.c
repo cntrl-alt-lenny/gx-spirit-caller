@@ -14,10 +14,10 @@
  * The `*.legacy_sp3.c` filename routes through 1.2/sp4 which emits `stmfd sp!, {lr}; sub sp, #4` for
  * 8-byte stack alignment (vs mwcc 2.0's `push {r3, lr}`).
  */
-extern void SND_SetPlayerTempoRatio(unsigned char x);
+extern void SND_SetPlayerTempoRatio(unsigned char x, int);
 
-void func_02087c44(unsigned char **pp) {
+void func_02087c44(unsigned char **pp, int arg1) {
     unsigned char *p = *pp;
     if (p == 0) return;
-    SND_SetPlayerTempoRatio(p[60]);
+    SND_SetPlayerTempoRatio(p[60], arg1);
 }

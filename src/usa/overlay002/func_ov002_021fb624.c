@@ -19,7 +19,7 @@ extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_022903f0(int a, int b, int (*callback)(int,int,int));
 extern void func_ov002_02259204(int arg0);
 extern int func_ov002_0225930c(void);
-extern int func_ov002_021e269c(int arg0, int arg1);
+extern void func_ov002_021e269c(int arg0, int arg1);
 extern void func_ov002_021e267c(int player, int a, int b, int c);
 extern int func_ov002_022106c4(int a, int b, int c);
 int func_ov002_021fb624(Self *p, int arg1) {

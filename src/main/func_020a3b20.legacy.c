@@ -8,7 +8,7 @@ extern void MIi_CpuClear16(int, int, int);
 extern void MI_CpuFill8(void *, int, int);
 extern void func_020a1e3c(void *);
 extern void func_020a5d74(int);
-extern int MBi_SetParentPieceBuffer(int);
+extern void MBi_SetParentPieceBuffer(int);
 extern void MB_InitSendGameInfoStatus(void);
 extern int func_020a3d34(void);
 extern void func_020a16f4(int, void *);

@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov016_021b92f4 = 0x6425;
+int gOv016_NumberFormat = 0x6425;

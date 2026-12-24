@@ -17,13 +17,13 @@ extern int func_ov002_021b40dc(int a,int b,int c,int d);
 extern int func_ov002_021baca8(int a,int b,int c);
 extern int func_ov002_021bb2cc(int a,int b);
 extern void func_ov002_021d479c(u16 a,u16 b,u16 c,u16 d);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021d5c50(int a,int b,int c,int d);
 extern void func_ov002_021df680(int a,int b);
 extern void func_ov002_021df6d4(int a,int b);
-extern int func_ov002_021df708(int a,int b);
+extern void func_ov002_021df708(int a,int b);
 extern void func_ov002_021e276c(int player,int a,int b,int c);
-extern int func_ov002_021e278c(int a,int b);
+extern void func_ov002_021e278c(int a,int b);
 /* Original leaves the unused argument of these two helpers unset. */
 extern void func_ov002_021e2b3c();
 extern void func_ov002_021e2c5c();

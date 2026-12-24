@@ -1,7 +1,7 @@
 #include "game/ov002_duel.h"
 
 extern void func_ov002_021d479c(u16 a0,u16 a1,u16 a2,u16 a3);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 void func_ov002_021d8474(int a0,int a1,int a2,int a3,int a4,int a5,int a6) {
     unsigned side = a3 & 1;
     unsigned cur;

@@ -5,7 +5,7 @@ typedef struct { int unk0; int value; char *first; char *second; int a; int b; }
 typedef struct { int id; int unk4; Info *info; } Item;
 typedef struct { int id; int value; char first[0x100]; char second[0x100]; int a; int b; } Output;
 extern int func_0205d490(int a0, int a1);
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern void func_0206043c(char *dst, char *src, int n);
 extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
 extern char data_020ffbf0[], data_020ffc00[], data_020ffc10[], data_020ffc1c[];

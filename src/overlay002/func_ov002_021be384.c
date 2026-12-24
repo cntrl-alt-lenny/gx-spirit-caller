@@ -1,4 +1,4 @@
-extern int func_ov002_021b9ecc(int a0, int a1, int a2);
+extern int func_ov002_021b9ecc(int a0, int a1);
 extern int func_ov002_021bbf50(int arg0);
 extern int func_ov002_021bdde0(int a0, int a1);
 extern int func_ov002_021be4a0(int a0, int a1, int a2);
@@ -11,7 +11,7 @@ int func_ov002_021be384(int a0, int a1, int a2) {
     int rowOff;
     int idxOff;
 
-    ret = func_ov002_021b9ecc(a0, a1, a2);
+    ret = func_ov002_021b9ecc(a0, a1);
     if (ret == 0) {
         return 0;
     }

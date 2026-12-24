@@ -12,15 +12,15 @@
  */
 
 extern int NNS_G2dResetAnimCtrlState(void *p);
-extern int ApplyCurrentAnimResult_(void *p);
+extern void ApplyCurrentAnimResult_(void *p);
 
 typedef struct {
     char _pad[0x8];
     int  f_8;
 } state_0207fce8_t;
 
-int func_0207fc00(state_0207fce8_t *p) {
+void func_0207fc00(state_0207fce8_t *p) {
     NNS_G2dResetAnimCtrlState(p);
     p->f_8 = 1;
-    return ApplyCurrentAnimResult_(p);
+    ApplyCurrentAnimResult_(p);
 }

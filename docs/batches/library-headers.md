@@ -1,7 +1,8 @@
 # Shared headers for library functions (EUR)
 
-Branch `brain/1223-headers2`, 23 December 2026. No function was newly matched. Each touched object has the same bytes,
-relocations and symbols as before; only debug entries and the compiler's running numbers for nameless constants differ.
+Branches `brain/1223-headers2` and `brain/1223-callers`, 23 December 2026. No function was newly matched. Each
+touched object has the same bytes, relocations and symbols as before; only debug entries and the compiler's running
+numbers for nameless constants differ.
 
 ## Result
 
@@ -11,14 +12,13 @@ four times or more).
 | | Number |
 |---|---:|
 | Declarations of these functions before, in sources and shared headers | 3,930 |
-| Replaced by an include | 3,659 (93 %) |
-| Kept after a test | 263, of which 166 are the real cause |
+| Replaced by an include | 3,729 (95 %) |
+| Kept after a test | 193, of which 109 are the real cause |
 | Not tried | 43 |
 
 All others are in [`docs/ledger/library-declarations-kept.tsv`](../ledger/library-declarations-kept.tsv). `cause`: the
 function needs its own declaration there. `follows`: it stays because of another one in the same file. `not tried`:
-mostly lines that declare several functions, and `func_0201f0f4.c`, which another Worker has. Most of these are not in
-the 3,930.
+mostly lines that declare several functions, and `func_0201f0f4.c`. Most of these are not in the 3,930.
 
 | Folder | Contents |
 |---|---|
@@ -53,12 +53,13 @@ headers and declare none of the functions themselves.
   for `Fill32`. The code takes the source or the value first.
 - `func_0208bfa8`, `func_0206afb8`, `CPSi_SocConsumeRaw` and `update_digest` left out arguments that were still in
   their registers. They pass them now.
+- 33 callers passed the wrong number of arguments; 21 used a return value that does not exist. All match in the right
+  form. `DWCi_Acc_GetFlag_DataType`, `func_0209bfd4`, `func_02052c58` and `func_02052c38` had the same fault.
 - `PXI_Init` takes nothing, and `OS_SpinWait` takes an unsigned number.
 - `func_0202adf8` returns nothing, but two callers only match if it is declared `int`. It stays an `int`, with a note.
 
 ## Still to look at
 
-- 24 callers use a return value that the function does not give, 33 pass more or fewer arguments than it takes. Such a
-  declaration matches, but it can hide a wrong shape of the caller.
+- Calls that do not fit: [`call-mismatches.md`](call-mismatches.md).
 - About 1,200 library functions that are declared in one to three places, or whose arguments are not clear.
 - USA and JPN: they get the includes with `region_sync.py`. Neither region was built.

@@ -9,11 +9,11 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int func_0203624c(int x);
+extern int func_0203624c(int x, int);
 extern int func_020362b0(void);
 
-int func_02036298(int x, int unused1) {
+int func_02036298(int x, int arg1) {
     if (x == 0) return x;
-    func_0203624c(x);
+    func_0203624c(x, arg1);
     return func_020362b0();
 }

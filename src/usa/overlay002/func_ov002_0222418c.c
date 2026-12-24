@@ -7,7 +7,7 @@ struct Self {
 };
 
 extern int func_ov002_021b4040(int arg0, int arg1, int arg2);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 /* This caller supplies two arguments; the thunk overwrites r2. */
 extern int func_ov002_021e0f5c();
 extern void func_ov002_0226ae48(int arg0, int arg1, int arg2);

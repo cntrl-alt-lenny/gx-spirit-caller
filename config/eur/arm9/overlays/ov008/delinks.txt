@@ -4,7 +4,7 @@
     .data       start:0x021b2440 end:0x021b2780 kind:data align:32
     .bss        start:0x021b2780 end:0x021b2f40 kind:bss align:32
 
-src/overlay008/func_ov008_021aa4a0.c:
+src/overlay008/Ov008_CountBits.c:
     complete
     .text start:0x021aa4a0 end:0x021aa50c
 
@@ -12,282 +12,284 @@ src/overlay008/Ov008_Rand.c:
     complete
     .text start:0x021aa50c end:0x021aa540
 
-src/overlay008/func_ov008_021aa540.c:
+src/overlay008/Ov008_GetOrderedCount.c:
     complete
     .text start:0x021aa540 end:0x021aa578
 
-src/overlay008/func_ov008_021aa578.c:
+src/overlay008/Ov008_IsTouched.c:
     complete
     .text start:0x021aa578 end:0x021aa5d8
 
-src/overlay008/func_ov008_021aa5d8.c:
+src/overlay008/Ov008_FindPacksOnSale.c:
     complete
     .text start:0x021aa5d8 end:0x021aa5f0
 
-src/overlay008/func_ov008_021aa5f0.c:
+src/overlay008/Ov008_CountCollected.c:
     complete
     .text start:0x021aa5f0 end:0x021aa6a4
 
-src/overlay008/func_ov008_021aa6a4.c:
+src/overlay008/Ov008_LoadPacks.c:
     complete
     .text start:0x021aa6a4 end:0x021aa900
 
-src/overlay008/func_ov008_021aa900.c:
+src/overlay008/Ov008_RemoveBoughtCopies.c:
     complete
     .text start:0x021aa900 end:0x021aa94c
 
-src/overlay008/func_ov008_021aa94c.c:
+src/overlay008/Ov008_InitPackShop.c:
     complete
     .text start:0x021aa94c end:0x021aaab4
+    .bss start:0x021b2780 end:0x021b2dc0
 
-src/overlay008/func_ov008_021aaab4.c:
+src/overlay008/Ov008_UpdatePackShop.c:
     complete
     .text start:0x021aaab4 end:0x021aae04
 
-src/overlay008/func_ov008_021aae04.c:
+src/overlay008/Ov008_FinishPackShop.c:
     complete
     .text start:0x021aae04 end:0x021aafa4
 
-src/overlay008/func_ov008_021aafa4.c:
+src/overlay008/Ov008_RunPackShopScene.c:
     complete
     .text start:0x021aafa4 end:0x021ab008
 
-src/overlay008/func_ov008_021ab008.c:
+src/overlay008/Ov008_PulseColours.c:
     complete
     .text start:0x021ab008 end:0x021ab120
 
-src/overlay008/func_ov008_021ab120.c:
+src/overlay008/Ov008_FreeSprites.c:
     complete
     .text start:0x021ab120 end:0x021ab164
 
-src/overlay008/func_ov008_021ab164.c:
+src/overlay008/Ov008_InitScreens.c:
     complete
     .text start:0x021ab164 end:0x021ab3ac
 
-src/overlay008/func_ov008_021ab3ac.c:
+src/overlay008/Ov008_LoadSprites.c:
     complete
     .text start:0x021ab3ac end:0x021ab484
 
-src/overlay008/func_ov008_021ab484.c:
+src/overlay008/Ov008_AddSprites.c:
     complete
     .text start:0x021ab484 end:0x021ab508
 
-src/overlay008/func_ov008_021ab508.c:
+src/overlay008/Ov008_LoadGraphics.c:
     complete
     .text start:0x021ab508 end:0x021aba3c
 
-src/overlay008/func_ov008_021aba3c.c:
+src/overlay008/Ov008_DrawPackCursor.c:
     complete
     .text start:0x021aba3c end:0x021abb08
 
-src/overlay008/func_ov008_021abb08.c:
+src/overlay008/Ov008_DrawSmallPackCursor.c:
     complete
     .text start:0x021abb08 end:0x021abba0
 
-src/overlay008/func_ov008_021abba0.c:
+src/overlay008/Ov008_DrawCardCursor.c:
     complete
     .text start:0x021abba0 end:0x021abbf0
 
-src/overlay008/func_ov008_021abbf0.c:
+src/overlay008/Ov008_DrawPoints.c:
     complete
     .text start:0x021abbf0 end:0x021abcdc
 
-src/overlay008/func_ov008_021abcdc.c:
+src/overlay008/Ov008_DrawFrame.c:
     complete
     .text start:0x021abcdc end:0x021ac06c
 
-src/overlay008/func_ov008_021ac06c.c:
+src/overlay008/Ov008_GetTouchedScroll.c:
     complete
     .text start:0x021ac06c end:0x021ac0b8
 
-src/overlay008/func_ov008_021ac0b8.c:
+src/overlay008/Ov008_DrawScrollBar.c:
     complete
     .text start:0x021ac0b8 end:0x021ac208
 
-src/overlay008/func_ov008_021ac208.c:
+src/overlay008/Ov008_UpdateInfoForPack.c:
     complete
     .text start:0x021ac208 end:0x021ac2ac
 
-src/overlay008/func_ov008_021ac2ac.c:
+src/overlay008/Ov008_InitPackList.c:
     complete
     .text start:0x021ac2ac end:0x021ac35c
+    .bss start:0x021b2dc0 end:0x021b2dc8
 
-src/overlay008/func_ov008_021ac35c.c:
+src/overlay008/Ov008_LoadPackPicture.c:
     complete
     .text start:0x021ac35c end:0x021ac430
 
-src/overlay008/func_ov008_021ac430.c:
+src/overlay008/Ov008_LoadPackPictures.c:
     complete
     .text start:0x021ac430 end:0x021ac4d0
 
-src/overlay008/func_ov008_021ac4d0.legacy_sp3.c:
+src/overlay008/Ov008_LoadScrolledPacks.c:
     complete
     .text start:0x021ac4d0 end:0x021ac590
 
-src/overlay008/func_ov008_021ac590.c:
+src/overlay008/Ov008_DrawListCursor.c:
     complete
     .text start:0x021ac590 end:0x021ac5d0
 
 
-src/overlay008/func_ov008_021ac5d0.c:
+src/overlay008/Ov008_DrawNewSign.c:
     complete
     .text start:0x021ac5d0 end:0x021ac658
 
-src/overlay008/func_ov008_021ac658.c:
+src/overlay008/Ov008_DrawOrderedCount.c:
     complete
     .text start:0x021ac658 end:0x021ac718
 
-src/overlay008/func_ov008_021ac718.c:
+src/overlay008/Ov008_DrawStock.c:
     complete
     .text start:0x021ac718 end:0x021ac7f0
 
-src/overlay008/func_ov008_021ac7f0.c:
+src/overlay008/Ov008_DrawPacks.c:
     complete
     .text start:0x021ac7f0 end:0x021aca14
 
-src/overlay008/func_ov008_021aca14.c:
+src/overlay008/Ov008_DrawListScrollBar.c:
     complete
     .text start:0x021aca14 end:0x021acb7c
 
-src/overlay008/func_ov008_021acb7c.c:
+src/overlay008/Ov008_DrawPackList.c:
     complete
     .text start:0x021acb7c end:0x021acd04
 
-src/overlay008/func_ov008_021acd04.c:
+src/overlay008/Ov008_ScrollPackList.c:
     complete
     .text start:0x021acd04 end:0x021acdd0
 
-src/overlay008/func_ov008_021acdd0.c:
+src/overlay008/Ov008_ChooseTouchedColumn.c:
     complete
     .text start:0x021acdd0 end:0x021aceac
 
-src/overlay008/func_ov008_021aceac.c:
+src/overlay008/Ov008_OrderAll.c:
     complete
     .text start:0x021aceac end:0x021acfa0
 
-src/overlay008/func_ov008_021acfa0.c:
+src/overlay008/Ov008_OrderNone.c:
     complete
     .text start:0x021acfa0 end:0x021ad018
 
-src/overlay008/func_ov008_021ad018.c:
+src/overlay008/Ov008_TouchPackList.c:
     complete
     .text start:0x021ad018 end:0x021ad570
 
-src/overlay008/func_ov008_021ad570.c:
+src/overlay008/Ov008_UpdatePackList.c:
     complete
     .text start:0x021ad570 end:0x021ada0c
 
-src/overlay008/func_ov008_021ada0c.c:
+src/overlay008/Ov008_GetTotalPrice.c:
     complete
     .text start:0x021ada0c end:0x021ada90
 
-src/overlay008/func_ov008_021ada90.c:
+src/overlay008/Ov008_UpdateTotalPrice.c:
     complete
     .text start:0x021ada90 end:0x021adaa8
 
-src/overlay008/func_ov008_021adaa8.c:
+src/overlay008/ov008_copies_page.c:
     complete
     .text start:0x021adaa8 end:0x021aedfc
     .bss start:0x021b2dc8 end:0x021b2de4
 
-src/overlay008/func_ov008_021aedfc.c:
+src/overlay008/Ov008_GetBoughtPack.c:
     complete
     .text start:0x021aedfc end:0x021aee54
 
-src/overlay008/func_ov008_021aee54.c:
+src/overlay008/Ov008_GetBoughtCopy.c:
     complete
     .text start:0x021aee54 end:0x021aeeac
 
-src/overlay008/func_ov008_021aeeac.c:
+src/overlay008/Ov008_StartOpeningScript.c:
     complete
     .text start:0x021aeeac end:0x021aef18
 
-src/overlay008/func_ov008_021aef18.c:
+src/overlay008/Ov008_EndOpeningScript.c:
     complete
     .text start:0x021aef18 end:0x021aefd4
 
-src/overlay008/func_ov008_021aefd4.c:
+src/overlay008/Ov008_LoadSmallPackPicture.c:
     complete
     .text start:0x021aefd4 end:0x021af0a8
 
-src/overlay008/func_ov008_021af0a8.c:
+src/overlay008/Ov008_LoadCardPictures.c:
     complete
     .text start:0x021af0a8 end:0x021af154
 
-src/overlay008/func_ov008_021af154.c:
+src/overlay008/Ov008_LoadScrolledPacksAndCards.c:
     complete
     .text start:0x021af154 end:0x021af338
 
-src/overlay008/func_ov008_021af338.c:
+src/overlay008/Ov008_LoadPacksAndCards.c:
     complete
     .text start:0x021af338 end:0x021af4c4
 
-src/overlay008/func_ov008_021af4c4.c:
+src/overlay008/Ov008_TakeCopyRarity.c:
     complete
     .text start:0x021af4c4 end:0x021af588
 
-src/overlay008/func_ov008_021af588.c:
+src/overlay008/Ov008_ListPackCards.c:
     complete
     .text start:0x021af588 end:0x021af71c
 
-src/overlay008/func_ov008_021af71c.c:
+src/overlay008/Ov008_DealCards.c:
     complete
     .text start:0x021af71c end:0x021afa34
 
-src/overlay008/func_ov008_021afa34.c:
+src/overlay008/ov008_opening_page.c:
     complete
     .text start:0x021afa34 end:0x021b03b8
     .bss start:0x021b2de4 end:0x021b2eac
 
-src/overlay008/func_ov008_021b03b8.c:
+src/overlay008/Ov008_ScrollOpeningPage.c:
     complete
     .text start:0x021b03b8 end:0x021b04c0
 
-src/overlay008/func_ov008_021b04c0.c:
+src/overlay008/Ov008_TouchOpeningPage.c:
     complete
     .text start:0x021b04c0 end:0x021b0a14
 
-src/overlay008/func_ov008_021b0a14.c:
+src/overlay008/Ov008_DrawOpeningPage.c:
     complete
     .text start:0x021b0a14 end:0x021b0bc4
 
-src/overlay008/func_ov008_021b0bc4.c:
+src/overlay008/Ov008_UpdateOpeningPage.c:
     complete
     .text start:0x021b0bc4 end:0x021b16f8
 
-src/overlay008/func_ov008_021b16f8.c:
+src/overlay008/Ov008_FinishOpeningPage.c:
     complete
     .text start:0x021b16f8 end:0x021b18a4
 
-src/overlay008/func_ov008_021b18a4.c:
+src/overlay008/Ov008_ShowPackInfo.c:
     complete
     .text start:0x021b18a4 end:0x021b1998
 
-src/overlay008/func_ov008_021b1998.c:
+src/overlay008/Ov008_DrawPackName.c:
     complete
     .text start:0x021b1998 end:0x021b1ad8
 
-src/overlay008/func_ov008_021b1ad8.c:
+src/overlay008/Ov008_StartPackText.c:
     complete
     .text start:0x021b1ad8 end:0x021b1c14
 
-src/overlay008/func_ov008_021b1c14.c:
+src/overlay008/Ov008_DrawPercent.c:
     complete
     .text start:0x021b1c14 end:0x021b1d08
 
-src/overlay008/func_ov008_021b1d08.c:
+src/overlay008/Ov008_DrawNextPageSign.c:
     complete
     .text start:0x021b1d08 end:0x021b1e0c
 
-src/overlay008/ov008_021b1e0c.c:
+src/overlay008/Ov008_SetInfoPercent.c:
     complete
     .text start:0x021b1e0c end:0x021b1e20
 
-src/overlay008/func_ov008_021b1e20.c:
+src/overlay008/Ov008_SetInfoPack.c:
     complete
     .text start:0x021b1e20 end:0x021b1ee0
 
-src/overlay008/func_ov008_021b1ee0.c:
+src/overlay008/Ov008_HasMorePackText.c:
     complete
     .text start:0x021b1ee0 end:0x021b1ef4
 
@@ -297,87 +299,75 @@ src/overlay008/func_ov008_021b1ee0.c:
 
 
 
-src/overlay008/func_ov008_021b1ef4.c:
+src/overlay008/Ov008_TurnPackTextPage.c:
     complete
     .text start:0x021b1ef4 end:0x021b1f28
 
-src/overlay008/func_ov008_021b1f28.c:
+src/overlay008/Ov008_DrawPackText.c:
     complete
     .text start:0x021b1f28 end:0x021b2028
 
-src/overlay008/func_ov008_021b2028.c:
+src/overlay008/Ov008_UpdatePackInfo.c:
     complete
     .text start:0x021b2028 end:0x021b2064
 
-src/overlay008/func_ov008_021b2064.c:
+src/overlay008/Ov008_InitInfo.c:
     complete
     .text start:0x021b2064 end:0x021b219c
 
-src/overlay008/func_ov008_021b219c.c:
+src/overlay008/Ov008_FreeInfo.c:
     complete
     .text start:0x021b219c end:0x021b2200
 
-src/overlay008/func_ov008_021b2200.c:
+src/overlay008/Ov008_UpdateCardText.c:
     complete
     .text start:0x021b2200 end:0x021b2244
 
-src/overlay008/func_ov008_021b2244.c:
+src/overlay008/Ov008_DrawCardText.c:
     complete
     .text start:0x021b2244 end:0x021b2268
 
-src/overlay008/func_ov008_021b2268.c:
+src/overlay008/Ov008_SetInfoCard.c:
     complete
     .text start:0x021b2268 end:0x021b22e4
 
-src/overlay008/func_ov008_021b22e4.c:
+src/overlay008/Ov008_ShowCardInfo.c:
     complete
     .text start:0x021b22e4 end:0x021b23ac
 
-src/overlay008/func_ov008_021b23ac.c:
+src/overlay008/Ov008_HasMoreCardText.c:
     complete
     .text start:0x021b23ac end:0x021b23b8
 
-src/overlay008/data_ov008_021b23b8.c:
+src/overlay008/gOv008_CursorColours.c:
     complete
     .rodata start:0x021b23b8 end:0x021b23c0
 
-src/overlay008/data_ov008_021b23e0.c:
+src/overlay008/gOv008_NextPageFrames.c:
     complete
     .rodata start:0x021b23e0 end:0x021b2430
 
-src/overlay008/data/data_ov008_021b2440.c:
+src/overlay008/gOv008_PackShopSteps.c:
     complete
     .data start:0x021b2440 end:0x021b2450
 
-src/overlay008/data/data_ov008_021b26c4.c:
+src/overlay008/gOv008_PathSmallPack.c:
     complete
-    .data start:0x021b26c4 end:0x021b26d0
+    .data start:0x021b26c4 end:0x021b26dc
 
-src/overlay008/data/data_ov008_021b26dc.c:
+src/overlay008/gOv008_PathCardTexture.c:
     complete
-    .data start:0x021b26dc end:0x021b26ec
+    .data start:0x021b26dc end:0x021b26f0
 
-src/overlay008/data/data_ov008_021b2710.c:
+src/overlay008/gOv008_CompleteSignJapanese.c:
     complete
     .data start:0x021b2710 end:0x021b2714
 
 
-src/overlay008/data/data_ov008_021b275c.c:
+src/overlay008/data_ov008_021b275c.c:
     complete
     .data start:0x021b275c end:0x021b2780
 
-src/overlay008/bss/data_ov008_bss.s:
-    complete
-    .bss start:0x021b2780 end:0x021b2cec
-
-src/overlay008/data_ov008_021b2cec.c:
-    complete
-    .bss start:0x021b2cec end:0x021b2d28
-
-src/overlay008/bss/data_ov008_bss_2.s:
-    complete
-    .bss start:0x021b2d28 end:0x021b2dc8
-
-src/overlay008/bss/data_ov008_bss_3.s:
+src/overlay008/gOv008_Info.c:
     complete
     .bss start:0x021b2eac end:0x021b2f40

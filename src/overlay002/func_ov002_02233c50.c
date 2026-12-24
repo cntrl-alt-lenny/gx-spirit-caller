@@ -19,7 +19,7 @@ extern int func_ov002_021ca2b8(int a);
 /* This caller supplies only r0-r1; remaining thunk arguments are not set. */
 extern int func_ov002_021e104c();
 extern int func_ov002_0223def4(struct Node0223def4 *self, int idx);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_02233c50(Self *self) {
     int side = self->player ^ self->flip;
     int index;

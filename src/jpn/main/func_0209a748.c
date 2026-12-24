@@ -6,9 +6,9 @@
  *     bx ip
  */
 
-extern int PMi_PrependList(void *data, int arg);
+extern void PMi_PrependList(void *data, int arg);
 extern char data_021a82f8[];
 
-int func_0209a748(int arg) {
-    return PMi_PrependList(data_021a82f8, arg);
+void func_0209a748(int arg) {
+    PMi_PrependList(data_021a82f8, arg);
 }

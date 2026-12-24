@@ -1,8 +1,8 @@
-extern int func_0202b8d8(void);
+extern int func_0202b8d8(int);
 
-int func_0202e270(int unused0)
+int func_0202e270(int arg0)
 {
-    switch (func_0202b8d8()) {
+    switch (func_0202b8d8(arg0)) {
     case 1:
     case 3:
     case 5:

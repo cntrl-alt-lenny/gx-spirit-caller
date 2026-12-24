@@ -15,7 +15,7 @@ extern int func_ov002_0223f6c4(struct Self *self);
 extern int func_ov002_022536e8(void *self, int arg1, int arg2);
 extern int data_ov002_022cf17c[];
 
-int func_ov002_02205e08(struct Self *self) {
+int func_ov002_02205e08(struct Self *self, int unused1) {
     int other = self->player ^ self->flip;
     if (func_ov002_021ca2b8(other) == 0) return 0;
     if (*(int *)((char *)data_ov002_022cf17c + (self->player & 1) * 0x868) == 0) {

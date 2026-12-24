@@ -1,7 +1,7 @@
-/* func_02053164: minimal pass-through thunk to DWC_IsValidFriendData. */
+/* func_02053164: DWC_IsValidFriendData under another name. */
 
 #include <nitro/dwc_friend.h>
 
-void func_02053164(void *p) {
-    DWC_IsValidFriendData(p);
+int func_02053164(const void *friendData) {
+    return DWC_IsValidFriendData(friendData);
 }

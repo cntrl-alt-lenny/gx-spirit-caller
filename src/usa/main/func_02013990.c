@@ -12,9 +12,9 @@
  */
 
 extern void func_020190f0(void);
-extern void func_02013964(void);
+extern int func_02013964(void);
 
-void func_02013990(void) {
+int func_02013990(void) {
     func_020190f0();
-    func_02013964();
+    return func_02013964();
 }

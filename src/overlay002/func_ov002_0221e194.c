@@ -8,7 +8,7 @@ struct Self {
  u16 entries[1];
 };
 
-extern int func_ov002_021d90c0(int flag, int arg1, int arg2);
+extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
 extern void func_ov002_021e276c(int player, int a, int b, int c);
 int func_ov002_0221e194(struct Self *self) {
  int player = self->player;

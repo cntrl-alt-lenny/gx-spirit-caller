@@ -17,7 +17,7 @@ extern int *func_ov002_021afa94(void);
 extern int func_ov002_021de8e4(int a, int b, int c);
 extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
 extern int func_ov002_02257a60(void *p, void *q);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_02222d08(struct Self *self, void *q) {
     switch (data_ov002_022ce1a8.mode) {
     case 0x80: {

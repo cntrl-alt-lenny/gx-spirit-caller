@@ -18,7 +18,7 @@ extern int func_0205aecc(Session **pp, void *out);
 extern int func_0205bc24(int *ctx, Node2 *node, unsigned char *line);
 extern int func_0205bccc(Owner **pp);
 extern int func_0205bd0c(Root2 **pp, Node2 **out, int key);
-extern int func_0205ffc0(void *p, char *msg);
+extern void func_0205ffc0(void *p, char *msg);
 extern void func_0205ffd4(int *a0, int a1, int a2);
 extern int func_020603cc(char **ctx, char *line, int check);
 extern void func_020604a4(int a, ...);

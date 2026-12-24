@@ -9,7 +9,7 @@ extern int func_ov002_022535a4(int ctx, int card_id, int arg2);
 extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_021af8f0(int a, int b, int c, int d);
 extern int *func_ov002_021afa94(void);
-extern int func_ov002_021e19fc(int arg0, int arg1, int arg2);
+extern void func_ov002_021e19fc(int arg0, int arg1, int arg2);
 extern void func_ov002_021e267c(int self, int a, int b, int c);
 extern int func_ov002_021e277c(int arg0);
 int func_ov002_0222f58c(struct Self *self) {

@@ -13,7 +13,7 @@ extern void func_ov002_021d7b44(int player, void *card, int flag);
 extern void func_ov002_021e1920(int arg0,int arg1,int arg2,int arg3);
 extern int func_0202e2f8(int unused0);
 extern int func_0202e2c8(int unused0);
-extern int func_ov002_021e2b1c(int arg0);
+extern void func_ov002_021e2b1c(int arg0);
 extern int func_ov002_021e286c(int arg0);
 int func_ov002_0222b504(struct Self *self) {
     int i, side;

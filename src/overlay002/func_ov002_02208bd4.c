@@ -9,11 +9,11 @@ struct F02208bd4Self {
 };
 
 extern int func_ov002_02208b68(struct F02208bd4Self *self, int arg);
-extern int func_ov002_02204b68(struct F02208bd4Self *self, int arg);
+extern int func_ov002_02204b68(void);
 
 int func_ov002_02208bd4(struct F02208bd4Self *self, int arg) {
     if (self->f2.tag6 == 5) {
         return func_ov002_02208b68(self, arg);
     }
-    return func_ov002_02204b68(self, arg);
+    return func_ov002_02204b68();
 }

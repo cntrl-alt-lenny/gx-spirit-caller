@@ -12,7 +12,7 @@ extern Status data_ov002_022cd374[];
 extern void func_ov002_021b1da0(int a0,int a1);
 extern int func_ov002_0229acd0(int a,int b,int c,int d);
 extern int func_ov002_0229cc60(int a,int b,int c);
-extern void *func_ov002_0229cc4c(void *dst, int size);
+extern void func_ov002_0229cc4c(void *dst, int size);
 void func_ov002_021cb22c(void) {
     int player = (data_ov002_022ce870.a & 0x8000) ? 1 : 0;
     int index = data_ov002_022ce870.b;

@@ -1,7 +1,7 @@
 /* CARD_WaitRomAsync: minimal pass-through thunk to CARDi_WaitAsync. */
 
-extern void CARDi_WaitAsync(void *p);
+extern void CARDi_WaitAsync(void);
 
 void CARD_WaitRomAsync(void *p) {
-    CARDi_WaitAsync(p);
+    CARDi_WaitAsync();
 }

@@ -5,11 +5,11 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern int FSi_GetPackedName(void);
+extern int FSi_GetPackedName(int, int);
 extern Node *data_021a8308;
 
-Node *FS_FindArchive(int unused0, int unused1) {
-    int key = FSi_GetPackedName();
+Node *FS_FindArchive(int arg0, int arg1) {
+    int key = FSi_GetPackedName(arg0, arg1);
     int irqState = OS_DisableIrq();
     Node *node = data_021a8308;
     while (node != 0 && node->key != key) {

@@ -1,0 +1,133 @@
+"""Tests for tools/check_call_mismatches.py: calls that do not fit the function they call."""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_ROOT / "tools"))
+
+import check_call_mismatches as ccm  # noqa: E402
+
+TWO = "int two(int a, int b) {\n    return a + b;\n}\n"
+NOTHING = "void nothing(void) {\n}\n"
+
+
+class TestCallMismatches(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for folder in ("src/main", "src/usa/main", "src/jpn/main", "libs", "docs/ledger"):
+            (self.root / folder).mkdir(parents=True)
+        self._write("src/main/two.c", TWO)
+        self._write("src/main/nothing.c", NOTHING)
+
+    def _write(self, name: str, text: str) -> None:
+        (self.root / name).write_text(text, encoding="utf-8")
+
+    def _body(self, body: str, before: str = "") -> list[tuple[str, str]]:
+        self._write("src/main/caller.c", f"{before}int caller(int x) {{\n{body}\n}}\n")
+        found = ccm.mismatches(ccm.read_sources(self.root, "eur"))
+        return [(item.kind, item.function) for item in found]
+
+    def _run(self, *args: str) -> tuple[int, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = ccm.main(list(args), self.root)
+        return code, out.getvalue()
+
+    def _ledger(self) -> list[str]:
+        return (self.root / ccm.LEDGER).read_text(encoding="utf-8").splitlines()[1:]
+
+    def test_a_call_that_fits_is_not_reported(self):
+        self.assertEqual(self._body("nothing(); return two(x, two(1, x));"), [])
+
+    def test_number_of_arguments(self):
+        self.assertEqual(self._body("return two(x);"), [("too few", "two")])
+        self.assertEqual(self._body("nothing(x); return 0;"), [("too many", "nothing")])
+        self.assertEqual(self._body("return two((x, 1), \",(\"[0]);"), [])
+
+    def test_open_parameter_list_takes_any_number(self):
+        self._write("src/main/open.c", "int open(int a, ...) {\n    return a;\n}\n")
+        self.assertEqual(self._body("return open(1, 2, 3);"), [])
+
+    def test_result_of_void(self):
+        for body in ("x = nothing(); return x;", "if (nothing()) return 1; return 0;", "return two(x, nothing());",
+                     "x = (int)nothing(); return x;", "while (nothing() == 0) x++; return x;"):
+            self.assertEqual(self._body(body), [("result", "nothing")], body)
+        self.assertEqual(self._body("return nothing();"), [("returned", "nothing")])
+
+    def test_result_not_used(self):
+        for body in ("if (x) nothing(); return 0;", "if (x) return 1; else nothing(); return 0;",
+                     "switch (x) { case 1: nothing(); break; default: nothing(); } return 0;",
+                     "(void)nothing(); return 0;", "for (;;) nothing();",
+                     "CLOSE(1)\n nothing(); return 0;", "if (x) FAIL nothing(); return 0;",
+                     "switch (x) { case 1:\n next: nothing(); goto next; } return 0;",
+                     "again: nothing(); goto again;"):
+            self.assertEqual(self._body(body), [], body)
+
+    def test_declarations_comments_and_macros_are_no_calls(self):
+        before = "extern int two(int a);\n/* two(1) */\n#define TWICE(a) \\\n    two(a)\n"
+        self.assertEqual(self._body("extern void nothing(int a);\n// two(1)\nreturn 0;", before), [])
+        self._write("src/main/list.cpp", 'extern "C" {\nint two(int a);\nvoid nothing(int a);\n}\n')
+        self.assertEqual(self._body("return 0;"), [])
+
+    def test_declaration_of_a_result_that_does_not_exist(self):
+        for line in ("extern int nothing(void);", "void *nothing(void);", "extern unsigned int nothing();"):
+            self.assertEqual(self._body("nothing(); return 0;", line + "\n"), [("declared", "nothing")], line)
+        self.assertEqual(self._body("extern int nothing(void); nothing(); return 0;"), [("declared", "nothing")])
+        for line in ("extern void nothing(void);", "typedef int nothing(void);", "/* int nothing(void); */"):
+            self.assertEqual(self._body("nothing(); return 0;", line + "\n"), [], line)
+        self._body("return 0;")
+        (self.root / "include").mkdir()
+        self._write("include/all.h", "int nothing(void);\nint two(int a, int b);\n")
+        self.assertIn("include/all.h:1: declared: nothing", self._run("--version", "eur", "--list")[1])
+        self.assertNotIn("all.h", self._run("--version", "usa", "--list")[1])
+
+    def test_names_that_are_not_clear_are_left_out(self):
+        self.assertEqual(self._body("return two(x);", "static int two(int a) {\n    return a;\n}\n"), [])
+        self._write("src/main/again.c", "int two(int a) {\n    return a;\n}\n")
+        self.assertEqual(self._body("return two(x, x, x);"), [])
+
+    def test_regions_are_apart(self):
+        self._write("src/usa/main/two.c", "int two(int a) {\n    return a;\n}\n")
+        self._write("src/usa/main/caller.c", "int caller(int x) {\n    return two(x);\n}\n")
+        self._write("src/jpn/main/two.c", TWO)
+        self._write("src/jpn/main/caller.c", "int caller(int x) {\n    return two(x);\n}\n")
+        self.assertIn("usa: calls (functions): too few 0 (0)", self._run("--version", "usa")[1])
+        code, out = self._run("--list")
+        self.assertEqual(code, 0)
+        self.assertIn("src/jpn/main/caller.c:2: too few: two (src/jpn/main/two.c)", out)
+
+    def test_write_keeps_reasons_and_other_regions(self):
+        usa = "result\tf\tsrc/usa/main/f.c\tsrc/usa/main/g.c\toriginal: so"
+        gone = "too few\tgone\tsrc/main/gone.c\tsrc/main/caller.c\told"
+        kept = "too few\ttwo\tsrc/main/moved.c\tsrc/main/caller.c\toriginal: a reason"
+        self._write(str(ccm.LEDGER), "\n".join((ccm.HEADER, usa, gone, kept)) + "\n")
+        self._body("nothing(1); return two(x) + two(x);")
+        code, out = self._run("--version", "eur")
+        self.assertEqual((code, self._ledger()), (0, [usa, gone, kept]))
+        self.assertIn("2 ledger lines: 1 no fault, 1 not read yet", out)
+        self._run("--version", "eur", "--write")
+        self.assertEqual(self._ledger(), [
+            usa,
+            "too few\ttwo\tsrc/main/two.c\tsrc/main/caller.c\toriginal: a reason",
+            "too many\tnothing\tsrc/main/nothing.c\tsrc/main/caller.c\tnot read yet"])
+
+    def test_unreadable_input(self):
+        self._write(str(ccm.LEDGER), "something else\n")
+        self.assertEqual(self._run("--version", "eur")[0], 2)
+        (self.root / ccm.LEDGER).unlink()
+        (self.root / "src/usa/main").rmdir()
+        (self.root / "src/usa").rmdir()
+        self.assertEqual(self._run("--version", "usa")[0], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

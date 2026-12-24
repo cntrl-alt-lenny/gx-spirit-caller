@@ -18,7 +18,7 @@ extern int func_ov002_021ff2cc(void *self);
 extern int func_ov002_0223de04(void *self, int idx);
 extern int func_ov002_021b939c(void);
 extern int func_ov002_021c3304(int a, int b, int c);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 /* func_ov002_02229998: gate on func_ov002_021ff2cc(self) and self's field6
  * top byte == 1; call func_ov002_0223de04(self, 0), then decode

@@ -11,10 +11,10 @@
 
 extern int func_02019124(void);
 extern int func_0201adb0(void);
-extern int func_0201913c(int x);
+extern void func_0201913c(int x);
 
-int func_02013a38(void) {
+void func_02013a38(void) {
     func_02019124();
     func_0201adb0();
-    return func_0201913c(0);
+    func_0201913c(0);
 }

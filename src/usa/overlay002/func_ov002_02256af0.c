@@ -3,7 +3,7 @@ extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0c8[];
 extern int func_ov002_021b9dec(int, int);
 extern int func_ov002_021d9054(int, int, int);
-extern int func_ov002_021d8fd0(int, int, int);
+extern void func_ov002_021d8fd0(int, int, int);
 
 int func_ov002_02256af0(void)
 {

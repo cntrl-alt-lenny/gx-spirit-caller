@@ -90,7 +90,7 @@ void func_02001d0c(TextState *p, int a, int b);
 void func_02001d68(int language);
 void func_02001e40(void *p, int *out1, int *out2);
 int func_02001e54(void *p);
-int func_02004fb8(TextState *a, char *text, int x, int y, int font);
+void func_02004fb8(TextState *a, char *text, int x, int y, int font);
 void func_02004fe8(TextState *a, char *text, int buffer, int x, int y, int font);
 int func_020054a4(char *text, int font);
 void func_ov005_021abdb8(List *list, int page, int y, int height);

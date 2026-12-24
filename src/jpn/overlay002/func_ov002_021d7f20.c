@@ -5,7 +5,7 @@ struct State { u16 pad; u16 player:1; u16 rest:15; };
 extern int func_ov002_021c2dcc(int player, int id);
 extern int func_0202e274(int unused0);
 extern void func_ov002_021d46ac(u16 a0, u16 a1, u16 a2, u16 a3);
-extern int func_ov002_021e269c(int arg0, int arg1);
+extern void func_ov002_021e269c(int arg0, int arg1);
 struct PlayerData { u32 value; char rest[0x864]; };
 
 int func_ov002_021d7f20(struct State *self, u32 player, struct SlotId *slot) {

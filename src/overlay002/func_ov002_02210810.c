@@ -18,7 +18,7 @@ extern int func_ov002_021ff46c(S021ff3bc *, int);
 extern int func_ov002_022107b4(int,int,int);
 extern void func_ov002_022592ec(int);
 extern int func_ov002_022593f4(void);
-extern int func_ov002_0227adb8(int,void *,int,int);
+extern void func_ov002_0227adb8(int,void *,int,int);
 extern void func_ov002_02290500(int,int,int (*)(int,int,int));
 extern void func_ov002_0229ce5c(char *, const char *, const char *);
 int func_ov002_02210810(S021ff3bc *self, int arg1) {

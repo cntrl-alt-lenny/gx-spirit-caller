@@ -1,21 +1,21 @@
-extern int NNS_SndArcGetFileAddress(void);
-extern int NNS_SndArcGetCurrent(void);
-extern int NNSi_SndArcLoadFile(void *a0, void *fn, int a2, void *a3, int a4);
-extern void NNS_SndArcSetFileAddress(void *a0, int a1);
+#include <nnsys/snd_arc.h>
+#include <nnsys/snd_arc_info.h>
+
+extern int NNSi_SndArcLoadFile(int file, void *callback, void *archive, int arg0, int arg1);
 extern int func_02089b24(void);
 
-int func_02089d88(void *param0, int param1, int param2) {
-    int result = NNS_SndArcGetFileAddress();
+int func_02089d88(int file, int param1, int param2) {
+    int result = NNS_SndArcGetFileAddress(file);
     if (result == 0) {
-        int x;
+        void *archive;
         if (param2 != 0) {
-            x = NNS_SndArcGetCurrent();
+            archive = NNS_SndArcGetCurrent();
         } else {
-            x = 0;
+            archive = 0;
         }
-        result = NNSi_SndArcLoadFile(param0, (void *)func_02089b24, x, param0, param1);
+        result = NNSi_SndArcLoadFile(file, (void *)func_02089b24, archive, file, param1);
         if (param2 != 0 && result != 0) {
-            NNS_SndArcSetFileAddress(param0, result);
+            NNS_SndArcSetFileAddress(file, result);
         }
     }
     return result;

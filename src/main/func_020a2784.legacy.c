@@ -7,8 +7,7 @@ typedef struct { char pad[0x24]; int lo,hi,cur; char tail[0x18]; } obj_t;
 typedef struct { volatile int field_0; int field_4,field_8,field_c,field_10; char pad[4]; int field_18; volatile int field_1c; } Obj_t;
 extern Node *FS_FindArchive(int unused0,int unused1);
 extern int FS_OpenFileDirect(int *self,int a1,int a2,int a3,int a4);
-/* The trailing parameters are unused; this caller supplies only the destination. */
-extern int func_020a5654();
+extern void func_020a5654(void *p);
 extern void func_02094688(const void *,void *,u32);
 extern void func_020a55e0(void *,u32,u32,void *,int);
 extern void func_020a26f0(u32 *,u32,u32,int);
@@ -55,7 +54,7 @@ int func_020a2784(obj_t *file,u32 *header,u32 size) {
   if(remain>=0x70) {
    int n;
    signed char *name;
-   func_020a5654((int)(module=(u32 *)p));
+   func_020a5654(module=(u32 *)p);
    p+=0x70; remain-=0x70;
    func_020a55e0(module,0,0x160,header,3);
    name=*(signed char **)((char *)file+8);

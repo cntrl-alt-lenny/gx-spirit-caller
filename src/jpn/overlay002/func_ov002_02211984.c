@@ -12,7 +12,7 @@ typedef struct {
     u16 extra;
 } Card;
 
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02211984(Card *card)
 {
     u16 index = card->index;

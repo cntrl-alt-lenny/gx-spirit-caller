@@ -1,11 +1,11 @@
-extern void SetFirstObject(void);
+extern void SetFirstObject(char *, char *);
 
 void NNS_FndPrependListObject(char *r0, char *r1) {
     unsigned short off;
     char *oldHead;
 
     if (*(int *)r0 == 0) {
-        SetFirstObject();
+        SetFirstObject(r0, r1);
         return;
     }
 

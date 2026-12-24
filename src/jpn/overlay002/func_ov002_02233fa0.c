@@ -3,7 +3,7 @@
 extern int func_ov002_0223de48(void *self, int a, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
 extern int func_ov002_021bbe70(int arg0);
-extern int func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
 extern int func_ov002_021b4040(int arg0, int arg1, int arg2);
 extern void func_ov002_021d5a90(int arg0, int arg1, int arg2, int arg3);

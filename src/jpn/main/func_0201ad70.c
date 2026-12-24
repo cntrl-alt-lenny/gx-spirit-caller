@@ -8,8 +8,7 @@ extern void func_02009f34(void);
 extern void func_0200a364(void);
 extern void func_02019018(int);
 extern int func_02019054(int);
-/* This call supplies no arguments although the existing thunk declares four. */
-extern int func_0201908c();
+extern int func_0201908c(void);
 extern void func_0201a354(void);
 extern int func_0201a384(int);
 extern int func_0201a3b8(void);

@@ -6,7 +6,7 @@ struct Ctx { char pad[0xcec]; int w; };
 union Param { u32 value; struct { u32 amount:9; u32 player:1; u32 rest:22; } b; };
 extern char data_ov002_022cf08c[];
 extern struct Ctx data_ov002_022d008c;
-extern int func_ov002_021d8fd0(int flag, int arg1, int arg2);
+extern void func_ov002_021d8fd0(int flag, int arg1, int arg2);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
 int func_ov002_022550ec(void)
 {

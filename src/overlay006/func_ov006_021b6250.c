@@ -2,7 +2,7 @@
  * stride tables, gated by a saved flag arg. flag is stored as a 0/1 bool and
  * also written raw at the end. Loop guard skips all i!=0. */
 
-extern void func_ov006_021b7db0(void *p);
+extern void func_ov006_021b7db0(void *p, int);
 extern int  func_ov006_021b7c94(int unused, int idx, unsigned short value);
 extern int  func_ov006_021b7cc0(int unused, int i, int j, int v);
 extern void func_ov006_021b7bb0(void *p, int i);
@@ -10,7 +10,7 @@ extern void func_ov006_021b7bb0(void *p, int i);
 int func_ov006_021b6250(char *p, int flag) {
     int i;
 
-    func_ov006_021b7db0(p);
+    func_ov006_021b7db0(p, flag);
     *(int *)(p + 0x629c) = (flag != 0);
 
     for (i = 0; i < 5; i++) {

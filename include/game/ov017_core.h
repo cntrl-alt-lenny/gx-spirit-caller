@@ -233,7 +233,7 @@ extern int Ov017_InitMenu(ClosetMenu *menu);
 extern int Ov017_FreeMenuSprites(ClosetMenu *menu);
 extern int Ov017_AddMenuSprites(ClosetMenu *menu);
 extern int Ov017_UpdateMenu(ClosetMenu *menu);
-extern void Ov017_ShowStatus();     /* takes nothing, but its callers give it the menu */
+extern void Ov017_ShowStatus(int);     /* takes nothing, but its callers give it the menu */
 extern int Ov017_ReadMenuInput(ClosetMenu *menu);
 extern int Ov017_PressMenuButton(ClosetMenu *menu);
 /* A frame of -1 plays the animation. */
@@ -249,12 +249,12 @@ extern void Ov017_AddTextSprites(int x, int y, int tile, int palette, int width)
 
 /* A list. */
 extern int Ov017_OpenList(ChoiceList *list, int kind);
-extern int Ov017_CloseList();       /* takes nothing, but its caller gives it the list */
+extern int Ov017_CloseList(int);       /* does not use it; its caller has the list in r0 */
 extern int Ov017_AddListSprites(ChoiceList *list);
 extern int Ov017_UpdateList(ChoiceList *list);
 extern int Ov017_PressListButton(ChoiceList *list);
 extern void Ov017_ShowEffectWindow(ChoiceList *list);
-extern void Ov017_HideEffectWindow();   /* takes nothing, but its caller gives it the list */
+extern void Ov017_HideEffectWindow(int);   /* does not use it; its caller has the list in r0 */
 extern void Ov017_DrawSpiritEffect(ChoiceList *list);
 extern char *Ov017_GetChoiceName(ChoiceList *list, int index);
 extern int Ov017_GetTouchedRow(ChoiceList *list);

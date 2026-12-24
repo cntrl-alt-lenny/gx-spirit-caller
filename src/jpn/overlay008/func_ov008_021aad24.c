@@ -1,7 +1,7 @@
 #include <nitro/gx.h>
 
-extern void func_ov008_021b2078(void);
-extern void func_ov008_021ab040(int *);
+extern void Ov008_FreeInfo(void);
+extern void Ov008_FreeSprites(int *);
 extern void func_0202c158(void), func_0202aeec(void), func_0202c374(void);
 extern void PlayerTitle_Unlock(int), func_02009dd0(void), func_02009e80(void);
 extern void func_0208e2f4(unsigned short *, int, int);
@@ -9,12 +9,12 @@ extern void func_02001b84(void), func_020068fc(void);
 extern int data_ov008_021b2c14[];
 extern unsigned char data_02104e6c[];
 struct State { char pad[12]; unsigned int mask; char pad2[0x554]; int flag; };
-extern struct State data_ov008_021b2660;
+extern struct State gOv008_Shop;
 struct Row { int a, score, b; unsigned short count; unsigned short c; int d, e; int f18, f1c, f20, f24, f28, f2c, f30; };
 extern struct Row data_ov008_021b2670[];
 struct Counter { char pad[0x50]; unsigned short count; };
 extern struct Counter data_0210666c;
-int func_ov008_021aad24(void) {
+int Ov008_FinishPackShop(void) {
     int all = 1;
     int total;
     struct Row *row;
@@ -23,11 +23,11 @@ int func_ov008_021aad24(void) {
     unsigned int mask;
     *(volatile unsigned int *)0x04000000 &= ~0x1f00;
     *(volatile unsigned int *)0x04001000 &= ~0x1f00;
-    func_ov008_021b2078();
-    func_ov008_021ab040(data_ov008_021b2c14);
+    Ov008_FreeInfo();
+    Ov008_FreeSprites(data_ov008_021b2c14);
     func_0202c158(); func_0202aeec(); func_0202c374();
     total = 0;
-    mask = data_ov008_021b2660.mask;
+    mask = gOv008_Shop.mask;
     row = data_ov008_021b2670;
     dst = data_02104e6c;
     for (i = 0; i < 26; i++, dst += 0x1c) {
@@ -44,7 +44,7 @@ int func_ov008_021aad24(void) {
             row++;
         }
     }
-    if (all && data_ov008_021b2660.flag) {
+    if (all && gOv008_Shop.flag) {
         data_0210666c.count++;
         if (data_0210666c.count >= 10) PlayerTitle_Unlock(0);
         func_02009dd0(); func_02009e80();

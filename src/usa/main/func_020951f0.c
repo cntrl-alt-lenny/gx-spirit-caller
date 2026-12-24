@@ -1,8 +1,8 @@
-/* func_020951f0: thunk — `OS_LockMutex(data_021a6654)`. */
+/* func_020951f0: locks the mutex data_021a6654. */
+#include <nitro/os_sync.h>
 
-extern int OS_LockMutex(void *p);
 extern char data_021a6654[];
 
-int func_020951f0(void) {
-    return OS_LockMutex(data_021a6654);
+void func_020951f0(void) {
+    OS_LockMutex(data_021a6654);
 }

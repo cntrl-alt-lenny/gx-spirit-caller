@@ -24,8 +24,8 @@ extern void func_ov002_021e276c(int self, int a, int b, int c);
 extern void func_ov002_021e2b3c(int unused0);
 extern void func_ov002_021e2c5c(int unused0);
 extern void func_ov002_0227ac64(int a, Ov002CardWord *b, int c, int d, u32 e);
-extern int func_ov002_0227adb8(int side, void *p, int c, int d);
-int func_ov002_02219734(struct node *self) {
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
+int func_ov002_02219734(struct node *self, int unused1) {
  int player = (u8)func_ov002_0223de94(self, data_ov002_022ce288.index);
  int idx;
  Ov002CardWord *card;

@@ -2,9 +2,8 @@
 
 extern int data_021a63b4;
 typedef struct { unsigned int word; unsigned short owner; unsigned short status; } Shared;
-/* Thunks ignore r3; this caller supplies only r0-r2. */
-extern int func_02090af0();
-extern int func_02090a50();
+extern int func_02090af0(int, int, int);
+extern int func_02090a50(int, int, int);
 /* Assembly helpers use r0 for delay and r0-r2 for fill. */
 extern void WaitByLoop(int count);
 void func_02090b54(void) {

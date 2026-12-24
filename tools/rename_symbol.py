@@ -24,9 +24,10 @@ Safety checks:
     edit anything.
   - --cascade plans the rename independently for each selected region,
     then updates matching source content, filenames, delinks.txt,
-    proven_objects.txt and the matched-pairs corpus. Nothing is written unless the whole plan is
-    valid, and if a write then fails, every file is put back. With no
-    --version it covers EUR, USA, and JPN.
+    proven_objects.txt, the two baselines and the matched-pairs corpus.
+    Nothing is written unless the whole plan is valid, and if a write
+    then fails, every file is put back. With no --version it covers EUR,
+    USA, and JPN.
   - A name that ends in an address (`func_...`, `data_...`, or a partial
     name such as `Text_02005088`) means a different object in each
     region, so --cascade refuses it without --version. Find the twins
@@ -35,8 +36,12 @@ Safety checks:
     `__sinit_<file>.cpp`), and a rename that would change one of them.
   - --cascade refuses to edit a libs/ or include/ file that another
     region also uses while that region has its own symbol `<old_name>`.
-  - It warns when the rename changes a line of the reference baseline or
-    the cross-region alias list, which both store names.
+  - In the baselines it changes names only, never adds or removes a line;
+    tools/check_baseline_growth.py checks that against symbols.txt.
+  - It warns when a fake-match line quotes source with the old name (that
+    counts as growth), when the address has a second name (rename only
+    one of the two per pull request), or when the cross-region alias
+    list stores the old name.
   - <new_name> must not already be used by any other symbol anywhere
     in config/ (collisions would break the linker / objdiff).
   - <new_name> must be a valid C identifier
@@ -64,6 +69,9 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import baseline_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config"
@@ -153,6 +161,8 @@ class Plan:
     delinks: list[Path] = field(default_factory=list)
     proven: list[Path] = field(default_factory=list)
     corpora: list[Path] = field(default_factory=list)
+    baselines: dict[Path, str] = field(default_factory=dict)  # new text
+    baseline_lines: int = 0
     warnings: list[str] = field(default_factory=list)
 
 
@@ -247,30 +257,57 @@ def _cpp_problems(names: dict[str, str], regions: tuple[str, ...]) -> list[str]:
     return problems
 
 
-def _baseline_warnings(
-    names: dict[str, str], regions: tuple[str, ...], renamed: list[Path],
-) -> list[str]:
-    """Names in these files are compared as text, so a rename changes the lines."""
-    warnings: list[str] = []
-    units = {_relative(path) for path in renamed}
-    baseline = ROOT / "tools" / "reference_baseline.txt"
-    if baseline.is_file():
-        for line in _read(baseline).splitlines():
-            fields = line.split("\t")
-            if line.startswith("#") or len(fields) < 4 or fields[0] not in regions:
-                continue
-            if fields[1] in units or names.keys() & _words(fields[3]):
-                warnings.append(
-                    "this rename changes a reference-baseline line, which counts as "
-                    f"baseline growth: {' '.join(fields)}"
-                )
+def _plan_baselines(names: dict[str, str], regions: tuple[str, ...], plan: Plan) -> None:
+    """Spell the baseline lines with the new names; warn about what stays text."""
+    units = {_relative(source): _relative(destination) for source, destination in plan.renames}
+    for name in ("reference_baseline.txt", "fake_match_baseline.txt"):
+        path = ROOT / "tools" / name
+        if not path.is_file():
+            continue
+        comments = [line for line in _read(path).splitlines() if line.startswith("#")]
+        entries, changed = [], 0
+        for entry in baseline_file.parse(_read(path), source=name)[1]:
+            fields = list(entry)
+            if len(fields) == 4:
+                fields[1] = units.get(fields[1], fields[1])
+                if fields[0] in regions:
+                    fields[3] = _rename_words(fields[3], names)
+                elif fields[0] not in REGIONS and names.keys() & _words(fields[3]):
+                    plan.warnings.append(
+                        "this fake-match line quotes source with the old name; the new "
+                        f"line counts as baseline growth: {' '.join(entry)}"
+                    )
+            changed += tuple(fields) != entry
+            entries.append(fields)
+        if changed:
+            plan.baselines[path] = "\n".join([*comments, *map("\t".join, sorted(entries))]) + "\n"
+            plan.baseline_lines += changed
+    if plan.baselines:
+        plan.warnings += _second_names(names, plan)
     aliases = ROOT / "tools" / "cross_region_aliases.json"
     listed = {row.get("name") for row in json.loads(_read(aliases))} if aliases.is_file() else set()
-    warnings += [
+    plan.warnings += [
         f"'{old}' is in tools/cross_region_aliases.json; regenerate it with "
         "tools/cross_region_aliases.py --write"
         for old in names if old in listed
     ]
+
+
+def _second_names(names: dict[str, str], plan: Plan) -> list[str]:
+    """Warn about addresses with two names: only one of them can be followed at a time."""
+    warnings: list[str] = []
+    for path in dict.fromkeys(path for path, _, _ in plan.symbols):
+        at: dict[str, list[str]] = {}
+        for row in (line.split() for line in _read(path).splitlines()):
+            if len(row) > 2:
+                at.setdefault(row[2], []).append(row[0])
+        for found in at.values():
+            if len(found) > 1 and names.keys() & set(found):
+                listed = " and ".join(f"'{name}'" for name in found)
+                warnings.append(
+                    f"{listed} are names of one address. Rename only one of them in a pull request: "
+                    "check_baseline_growth.py cannot tell which is which and refuses it"
+                )
     return warnings
 
 
@@ -391,7 +428,7 @@ def _cascade_plan(names: dict[str, str], version_filter: str | None) -> Plan:
             text = _read(corpus)
             if _corpus_text(text, names, plan) != text:
                 plan.corpora.append(corpus)
-    plan.warnings = _baseline_warnings(names, regions, [source for source, _ in plan.renames])
+    _plan_baselines(names, regions, plan)
     return plan
 
 
@@ -401,6 +438,7 @@ def _new_texts(names: dict[str, str], plan: Plan) -> dict[Path, str]:
     for path, line_no, old in plan.symbols:
         symbols.setdefault(path, []).append((line_no, old))
     texts = {path: _with_first_tokens(path, hits, names) for path, hits in symbols.items()}
+    texts.update(plan.baselines)
     for path in [*plan.sources, *plan.proven]:
         texts[path] = _rename_words(_read(path), names)
     for path in plan.corpora:
@@ -462,7 +500,8 @@ def cascade_rename_many(
             *warnings,
             f"[dry] symbols={len(plan.symbols)} source_files={len(plan.sources)} "
             f"filenames={len(plan.renames)} delinks={len(plan.delinks)} "
-            f"proven_objects={len(plan.proven)} corpora={len(plan.corpora)}",
+            f"proven_objects={len(plan.proven)} corpora={len(plan.corpora)} "
+            f"baseline_lines={plan.baseline_lines}",
         ]
 
     _apply(_new_texts(names, plan), plan.renames)
@@ -475,7 +514,8 @@ def cascade_rename_many(
         f"Renamed {what} with cascade: "
         f"{len({path for path, _, _ in plan.symbols})} symbol table(s), {len(plan.sources)} source file(s), "
         f"{len(plan.renames)} filename(s), {len(plan.delinks)} delink file(s), "
-        f"{len(plan.proven)} proven-object file(s), {len(plan.corpora)} corpus file(s)",
+        f"{len(plan.proven)} proven-object file(s), {len(plan.corpora)} corpus file(s), "
+        f"{plan.baseline_lines} baseline line(s)",
     ]
 
 
@@ -534,7 +574,7 @@ def main() -> int:
     ap.add_argument(
         "--cascade",
         action="store_true",
-        help="Also rename in the source, file names, delinks.txt and proven_objects.txt",
+        help="Also rename in the source, file names, delinks.txt, proven_objects.txt and baselines",
     )
     ap.add_argument(
         "--batch",

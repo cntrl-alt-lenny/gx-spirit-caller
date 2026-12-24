@@ -17,7 +17,7 @@
  * 0x021b1aa8 (the midpoint between the array pair and the two scalars)
  * is itself 4-aligned, the bundle splits cleanly into two independently
  * both-ends-passing n=2 TUs instead, matching this wave's other three
- * proven n=2 shapes (see also data_ov016_021b9184.c/_9198.c and
+ * proven n=2 shapes (see also gOv016_CodeButtons.c/_9198.c and
  * gOv017_ClothesButton.c/_80b4.c, the other two n=4 groups this same
  * wave hit and split for the identical reason).
  *
@@ -44,7 +44,7 @@
  * share the identical record layout, split at a real, independently-
  * referenced symbol boundary (relocs.txt separately shows a direct
  * base-pointer load of data_ov005_021b1a76 itself; same mechanism
- * documented for data_ov016_021b9000/_900a in the recipe doc).
+ * documented for gOv016_MenuButtons/_900a in the recipe doc).
  *
  * Consumers (both permanent GLOBAL_ASM "wall" .s files, brief 302/294 --
  * no .c exists or will exist for either; struct fields proven via the

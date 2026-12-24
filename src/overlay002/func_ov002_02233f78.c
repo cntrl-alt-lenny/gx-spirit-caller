@@ -5,7 +5,7 @@ extern int func_ov002_021d6808(void *self, int player, int idx, int arg3, int ar
 extern unsigned short data_ov002_022cf1a2[];
 extern unsigned short data_ov002_022cf1a4[];
 
-int func_ov002_02233f78(void *self) {
+int func_ov002_02233f78(void *self, int unused1) {
     if (func_ov002_0223df38(self, 0, 0) != 0) {
         int r = func_ov002_0223de94(self, 0);
         int p = r & 0xff;

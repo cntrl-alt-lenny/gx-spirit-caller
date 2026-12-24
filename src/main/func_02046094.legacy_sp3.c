@@ -23,7 +23,7 @@ extern Context *data_0219daec;
 extern char data_020ff90c[];        /* "GPCM" */
 extern char data_020ff914[];        /* "MAT" */
 
-/* The original passes the third argument on, though func_02049270 has no use for it. */
+/* func_02049270 has no use for the third argument: perhaps it is only left in r2 here. */
 extern int func_02049270(int a, Request *request, int c);
 extern void func_02050140(int unused, int a1, char *path);
 extern int func_020aaddc(const char *s);

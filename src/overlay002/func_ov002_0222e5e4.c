@@ -30,7 +30,7 @@ extern int func_ov002_02237d60(struct Self *self, int arg);
 extern int func_ov002_02257704(void *self);
 extern int func_ov002_021de8fc(int a, int b, int c);
 extern unsigned int func_ov002_021b4618(unsigned int x);
-extern int func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_0222e5e4(struct Self *self, int arg) {
     if (self->mode == 1)

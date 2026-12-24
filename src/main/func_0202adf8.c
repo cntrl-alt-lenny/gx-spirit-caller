@@ -1,6 +1,6 @@
 /* func_0202adf8: remembers the object at 0x0 of data_0219a93c and clears it (60 bytes).
- * It returns nothing, but it is an int: Ov017_InitCloset and func_ov010_021b6814 do not match when
- * it is declared void. */
+ * It returns nothing, but it is an int: Ov017_InitCloset and overlay 10's ov010_puzzles.c do not
+ * match when it is declared void. */
 #include <nitro/mi.h>
 
 extern char data_0219a93c[];

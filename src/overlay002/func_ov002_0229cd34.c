@@ -3,8 +3,8 @@
  * cross-module pool relocs cleanly (.s pipeline tripped on these in wave 9).
  */
 
-extern void func_020347b8(void *p);
+extern int func_020347b8(void);
 
-void func_ov002_0229cd34(void *p) {
-    func_020347b8(p);
+int func_ov002_0229cd34(void) {
+    return func_020347b8();
 }

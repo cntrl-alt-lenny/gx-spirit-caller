@@ -40,7 +40,7 @@
  * preserves the orig's bne-branch + merged-tail structure.
  */
 
-extern int func_ov002_021c3cf0(void);
+extern int func_ov002_021c3cf0(int);
 extern int func_ov002_021c3cc8(int self_thing);
 extern int func_ov002_021d479c(unsigned short tag, unsigned short packed,
                                 int z0, int z1);
@@ -48,7 +48,7 @@ extern int func_ov002_021d479c(unsigned short tag, unsigned short packed,
 int func_ov002_021e27c0(int self_thing, int arg1) {
     int n;
     if (arg1 == 0) {
-        n = func_ov002_021c3cf0();
+        n = func_ov002_021c3cf0(self_thing);
     } else {
         n = arg1;
     }

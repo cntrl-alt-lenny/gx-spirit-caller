@@ -20,9 +20,9 @@ extern int func_ov002_021c97ac(int player, int kind, int extra);
 extern int func_ov002_021ca1d8(int a);
 extern int func_ov002_021ca360(int arg0, int arg1);
 extern void func_ov002_021d86ec(int arg0);
-extern int func_ov002_021df618(int arg0, int arg1);
+extern void func_ov002_021df618(int arg0, int arg1);
 /* Original caller supplies only r0-r2; thunk overwrites r3. */
-extern int func_ov002_021e1304();
+extern void func_ov002_021e1304();
 extern void func_ov002_021e2728(int player);
 extern int func_ov002_021e277c(int arg0);
 /* Original caller supplies no argument; parameter is unused. */
@@ -31,7 +31,7 @@ extern void func_ov002_021e2a4c();
 extern void func_ov002_021e2b6c();
 extern void func_ov002_0226af64(int arg0);
 extern void func_ov002_0226b1a8(int arg0, int arg1, int arg2);
-extern int func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 extern void func_ov002_0229ce00(char *dst, const char *fmt, int val);
 int func_ov002_02225724(struct Self *self) {
     char buf[0x100];

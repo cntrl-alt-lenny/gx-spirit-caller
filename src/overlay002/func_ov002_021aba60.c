@@ -13,15 +13,13 @@ extern int func_ov002_021b3618(int,int);
 extern int func_ov002_021b3ecc(int,int,int);
 extern int func_ov002_021b3fd8(int,int,int,int); extern int func_ov002_021b4054(int,int,int,int);
 extern int func_ov002_021b9000(int,int); extern int func_ov002_021b90a8(int,int);
-/* This caller supplies two arguments to the four-argument forwarding definition. */
-extern int func_ov002_021b9ea4();
+extern int func_ov002_021b9ea4(int, int);
 extern int func_ov002_021baca8(int,int,int); extern int func_ov002_021bae7c(int,int,int);
 extern int func_ov002_021bb068(int); extern int func_ov002_021bb5a8(int,int); extern int func_ov002_021bbbc0(int,int,int);
-/* The original supplies only r0 and r1 to this four-argument forwarding definition. */
-extern int func_ov002_021bbd04();
+extern int func_ov002_021bbd04(int, int);
 extern int func_ov002_021bbf50(int); extern int func_ov002_021bd6c8(int); extern int func_ov002_021c0be4(int,int);
 extern int func_ov002_021c1d4c(int,int); extern int func_ov002_021c848c(int,int); extern unsigned int func_ov002_021c92fc(unsigned int,unsigned int); extern int func_ov002_021c93cc(int,int,int);
-extern int func_ov002_021d59cc(int,int,int,int,u16); extern void func_ov002_021d94ac(int,int,int,int); extern void func_ov002_021df62c(int,int,int);
+extern void func_ov002_021d59cc(int,int,int,int,u16); extern void func_ov002_021d94ac(int,int,int,int); extern void func_ov002_021df62c(int,int,int);
 extern void func_ov002_021e276c(void *,int,int,int);
 void func_ov002_021aba60(int apply,int cached) {
  int a=data_ov002_022cd3f4.player;

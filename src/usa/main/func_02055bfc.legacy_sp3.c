@@ -11,7 +11,7 @@ typedef struct {
 
 typedef void (*ResultCb)(Conn **pp, Result *res, void *user);
 
-extern int func_0205ff4c(void *p, char *msg);
+extern void func_0205ff4c(void *p, char *msg);
 extern int func_02059ec4(Conn **pp, void *buf, int a2, int a3, ResultCb cb, void *user);
 extern char data_020ffb30[];
 extern char data_020ffb74[];

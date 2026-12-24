@@ -9,7 +9,7 @@ extern int func_ov002_021bc618(int arg0);
 extern int func_ov002_02259f74(int x);
 extern int func_ov002_021bae7c(int player, int id, int except);
 
-int func_ov002_02294938(Self_t *self) {
+int func_ov002_02294938(Self_t *self, int unused1) {
     int capacity;
     int count;
     count = func_ov002_022536e8(self->bit0, self->id, 0);
