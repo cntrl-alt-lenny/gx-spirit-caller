@@ -14,20 +14,20 @@ int func_0204b28c(void) {
 
 top:
     inner = frozen;
-    count = func_0204987c()->unk14;
+    count = DwcMatch_GetWork()->unk14;
     if (count < 0) {
         goto after_inner;
     }
 inner_loop:
-    if (outer == func_0204987c()->unk2c8[inner]) {
+    if (outer == DwcMatch_GetWork()->unk2c8[inner]) {
         goto after_inner;
     }
     inner++;
-    if (inner <= func_0204987c()->unk14) {
+    if (inner <= DwcMatch_GetWork()->unk14) {
         goto inner_loop;
     }
 after_inner:
-    if (inner > func_0204987c()->unk14) {
+    if (inner > DwcMatch_GetWork()->unk14) {
         goto end;
     }
     outer = (outer + 1) & 0xff;

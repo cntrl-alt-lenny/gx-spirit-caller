@@ -14,8 +14,8 @@ struct F021f526c_Self {
 };
 
 extern int func_ov002_021b3618(int a, int b);
-extern int func_ov002_021deb84(int a, int b);
-extern unsigned short func_ov002_021b9ecc(int a, int b);
+extern int Ov002_TributeOwnSlots(int a, int b);
+extern unsigned short Ov002_GetSlotCardId(int a, int b);
 
 int func_ov002_021f526c(struct F021f526c_Self *self) {
     int r = func_ov002_021b3618(self->f2.a, self->f2.b);
@@ -26,7 +26,7 @@ int func_ov002_021f526c(struct F021f526c_Self *self) {
     lo = r & 0xff;
     hi = ((unsigned short)r >> 8) & 0xff;
     mask |= 1 << (hi + lo * 16);
-    func_ov002_021deb84(a ^ self->f2.c, mask);
-    self->f8 = func_ov002_021b9ecc(lo, hi);
+    Ov002_TributeOwnSlots(a ^ self->f2.c, mask);
+    self->f8 = Ov002_GetSlotCardId(lo, hi);
     return 1;
 }

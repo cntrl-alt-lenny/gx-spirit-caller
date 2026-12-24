@@ -19,7 +19,7 @@ typedef struct {
 } Range;
 extern Node *RemoveMBlock(Heap *h, Node *n);
 extern Node *InitMBlock(Range *r, int tag);
-extern void InsertMBlock(Heap *h, Node *n, Node *after);
+extern int *InsertMBlock(Heap *h, Node *n, Node *after);
 
 int RecycleRegion(Heap *h, Range *r) {
     Range t;

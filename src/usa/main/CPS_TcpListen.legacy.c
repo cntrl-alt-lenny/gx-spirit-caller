@@ -1,4 +1,4 @@
-/* CPS_TcpListen: obj = data_021a62f0->mgr->obj; if !obj return;
+/* CPS_TcpListen: obj = gOsThreadInfo->mgr->obj; if !obj return;
  * obj->f9 ? CPSi_SslListen() : CPSi_TcpListenRaw(). */
 
 typedef struct Obj {
@@ -16,16 +16,16 @@ typedef struct Root {
     Mgr *mgr;               /* +0x4 */
 } Root;
 
-extern Root data_021a62f0;
-extern void CPSi_SslListen(void);
+extern Root gOsThreadInfo;
+extern void CPSi_SslListen(void *);
 extern void CPSi_TcpListenRaw(void *self);
 
 void CPS_TcpListen(void) {
-    Obj *obj = data_021a62f0.mgr->obj;
+    Obj *obj = gOsThreadInfo.mgr->obj;
     if (obj == 0)
         return;
     if (obj->f9 != 0)
-        CPSi_SslListen();
+        CPSi_SslListen(obj);
     else
         CPSi_TcpListenRaw(obj);
 }

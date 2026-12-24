@@ -10,7 +10,7 @@ extern void func_ov002_0229ce00(char *dst, const char *fmt, int val);
 extern void func_ov002_021ae320(int a, int b);
 extern void func_ov002_022592c0(int a, int b, int c);
 extern int func_ov002_021f81c8(struct Hdr *p, int side, int idx);
-extern int func_ov002_0225930c(void);
+extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_021d90f0(int a, int b, int c);
 int func_ov002_021f8258(struct Node *self) {
  char buf[256];
@@ -27,7 +27,7 @@ int func_ov002_021f8258(struct Node *self) {
  data_ov002_022ce1a8.step++;
  return 0;
  case 2:
- if (func_ov002_0225930c()) {
+ if (Ov002_IsTargetPicked()) {
  func_ov002_021d90f0(data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex, -1);
  self->count--;
  if (self->count == 0) return 1;

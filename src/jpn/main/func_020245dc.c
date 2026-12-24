@@ -15,8 +15,8 @@ typedef struct state_0200c558_t state_0200c558_t;
 typedef struct Obj_0200c79c Obj_0200c79c;
 typedef struct state_0200c824_t state_0200c824_t;
 typedef struct { int resource; int pad; const char *name80; int padc; const char *name88; } Info;
-extern int func_0202246c(void *base, int mode, int val);
-extern int func_02021c84(Obj *);
+extern int ScriptObject_ReadOperand(void *base, int mode, int val);
+extern int ScriptObject_RunCommand(Obj *);
 extern void *func_0202223c(int);
 extern int func_020225f0(Entry **,State *,Vec *);
 extern int func_020228b8(char *,State *,Vec *);
@@ -60,15 +60,15 @@ typedef struct {
 } Settings;
 extern Settings data_0219a80c;
 extern int data_020c67ec[];
-#define EVAL(w) func_0202246c(o,((w)>>16)&255,(unsigned short)(w))
-#define FIRST(w) func_0202246c(o,((w)>>20)&15,(unsigned short)(w))
-#define SECOND() func_0202246c(o,(*o->pc>>16)&15,(unsigned short)o->pc[1])
+#define EVAL(w) ScriptObject_ReadOperand(o,((w)>>16)&255,(unsigned short)(w))
+#define FIRST(w) ScriptObject_ReadOperand(o,((w)>>20)&15,(unsigned short)(w))
+#define SECOND() ScriptObject_ReadOperand(o,(*o->pc>>16)&15,(unsigned short)o->pc[1])
 int func_020245dc(Obj *o) {
     Settings *settings = &data_0219a80c;
     int stop=0;
     u32 *start=o->pc;
     u32 word;
-    while (!stop && !func_02021c84(o)) {
+    while (!stop && !ScriptObject_RunCommand(o)) {
         word=*o->pc;
         switch (word>>24) {
         case 0x40: {
@@ -110,9 +110,9 @@ int func_020245dc(Obj *o) {
         case 0x45: o->flags.b1=(unsigned short)EVAL(word); o->pc++; break;
         case 0x46: {
             Vec *pos = &o->pos;
-            pos->x=(short)func_0202246c(o,(word>>16)&255,(unsigned short)o->pc[1])<<4;
-            pos->y=(short)func_0202246c(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16))<<4;
-            pos->z=(short)func_0202246c(o,(*o->pc>>16)&255,(unsigned short)o->pc[2])<<4;
+            pos->x=(short)ScriptObject_ReadOperand(o,(word>>16)&255,(unsigned short)o->pc[1])<<4;
+            pos->y=(short)ScriptObject_ReadOperand(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16))<<4;
+            pos->z=(short)ScriptObject_ReadOperand(o,(*o->pc>>16)&255,(unsigned short)o->pc[2])<<4;
             o->s0.v=*pos; o->pc+=3; break;
         }
         case 0x47: if(func_020225f0((Entry **)o,&o->s0,&o->pos))stop=1;break;
@@ -152,8 +152,8 @@ int func_020245dc(Obj *o) {
         case 0x5c: {int n=(short)FIRST(word);int v=SECOND();func_0200c730((struct Obj0200c74c *)o->target,n,v);o->pc+=2;break;}
         case 0x5d: {int n=(short)FIRST(word);int v=SECOND();func_0200c780((Obj_0200c79c *)o->target,n,v);o->pc+=2;break;}
         case 0x5e: {int n=EVAL(word);if(!o->flags.b2)func_0200c808((state_0200c824_t *)o->target,n,o->pc[1]);o->pc+=2;break;}
-        case 0x5f: {int n=func_0202246c(o,(word>>16)&15,(unsigned short)o->pc[1]);func_02026908(o,(unsigned short)*o->pc,(unsigned short)(o->pc[1]>>16),n);o->pc+=2;break;}
-        case 0x60: {int n=func_0202246c(o,(word>>16)&255,(unsigned short)o->pc[1]);u32 v=o->pc[1];func_02026ae4(o,v>>24,(v>>16)&255,(Info *)&((Config *)o->pc[2])[n]);o->pc+=3;break;}
+        case 0x5f: {int n=ScriptObject_ReadOperand(o,(word>>16)&15,(unsigned short)o->pc[1]);func_02026908(o,(unsigned short)*o->pc,(unsigned short)(o->pc[1]>>16),n);o->pc+=2;break;}
+        case 0x60: {int n=ScriptObject_ReadOperand(o,(word>>16)&255,(unsigned short)o->pc[1]);u32 v=o->pc[1];func_02026ae4(o,v>>24,(v>>16)&255,(Info *)&((Config *)o->pc[2])[n]);o->pc+=3;break;}
         case 0x61: func_02026cfc(o,(signed char)(word>>8),word&255);o->pc++;break;
         case 0x62: {
             int n=EVAL(word);
@@ -168,18 +168,18 @@ int func_020245dc(Obj *o) {
         case 0x64: {int n=EVAL(word);if(!o->flags.b2)func_0200c220((Table_0200c23c *)o->target,n,o->pc[1]);o->pc+=2;break;}
         case 0x65: {int n=(short)FIRST(word);int v=SECOND();func_02026e84((struct Obj02026ed8 *)o,n,v);o->pc+=2;break;}
         case 0x66: {int n=(short)FIRST(word);int v=SECOND();func_02026ed4((struct Obj02026f28 *)o,n,v);o->pc+=2;break;}
-        case 0x67: {int n=func_0202246c(o,(word>>16)&255,(unsigned short)(o->pc[1]>>16));if(!o->flags.b2)func_0200c05c(o->target,n,o->pc[2],(unsigned short)o->pc[1]);o->pc+=3;break;}
-        case 0x68: {int n=func_0202246c(o,(word>>16)&255,(unsigned short)(o->pc[1]>>16));if(!o->flags.b2)func_0200c268(o->target,n,o->pc[2],(unsigned short)o->pc[1]);o->pc+=3;break;}
+        case 0x67: {int n=ScriptObject_ReadOperand(o,(word>>16)&255,(unsigned short)(o->pc[1]>>16));if(!o->flags.b2)func_0200c05c(o->target,n,o->pc[2],(unsigned short)o->pc[1]);o->pc+=3;break;}
+        case 0x68: {int n=ScriptObject_ReadOperand(o,(word>>16)&255,(unsigned short)(o->pc[1]>>16));if(!o->flags.b2)func_0200c268(o->target,n,o->pc[2],(unsigned short)o->pc[1]);o->pc+=3;break;}
         case 0x69: {
             int v[3];
-            v[0]=func_0202246c(o,(word>>16)&255,(unsigned short)o->pc[1]);
-            v[1]=func_0202246c(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16));
-            v[2]=func_0202246c(o,(*o->pc>>16)&255,(unsigned short)o->pc[2]);
+            v[0]=ScriptObject_ReadOperand(o,(word>>16)&255,(unsigned short)o->pc[1]);
+            v[1]=ScriptObject_ReadOperand(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16));
+            v[2]=ScriptObject_ReadOperand(o,(*o->pc>>16)&255,(unsigned short)o->pc[2]);
             func_02026f24(v);o->pc+=3;break;
         }
         case 0x6a:
-            o->h162=func_0202246c(o,(word>>16)&255,(unsigned short)o->pc[1]);
-            o->h164=func_0202246c(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16));
+            o->h162=ScriptObject_ReadOperand(o,(word>>16)&255,(unsigned short)o->pc[1]);
+            o->h164=ScriptObject_ReadOperand(o,(*o->pc>>16)&255,(unsigned short)(o->pc[1]>>16));
             o->pc+=2;break;
         case 0x6e: if(func_0202582c(o))stop=1;else o->pc++;break;
         }

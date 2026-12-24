@@ -5,8 +5,8 @@ int Ov019_IsReleaseInRect(Button *button) {
     int x;
     int y;
 
-    func_02006148(&x, &y);
-    if (func_0200617c() != 0 && button->x <= x && button->x + button->width > x && button->y <= y
+    Touch_GetReleasePoint(&x, &y);
+    if (Touch_IsReleased() != 0 && button->x <= x && button->x + button->width > x && button->y <= y
         && button->y + button->height > y) {
         return 1;
     }

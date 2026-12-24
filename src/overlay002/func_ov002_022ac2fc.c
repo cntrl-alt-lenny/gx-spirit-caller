@@ -13,14 +13,13 @@ struct State {
     int f220,f224,f228,f22c; unsigned char f230; char pad231[3];
     int f234,f238,f23c,f240;
 };
-extern char *func_0202b7cc(int idx);
+extern char *DialogText_Get(int idx);
 extern int func_ov002_021afaf0(void);
 extern int func_ov002_021afbc4(void);
 extern void func_ov002_0229f088(Obj0229f088 *obj,int a,int b,int idx,int c,int d);
 extern void func_ov002_0229f9a4(struct State *,int,char *,int);
 extern void func_ov002_022ac0c0(struct State *self);
-/* This call supplies only self, while other callers supply a second argument. */
-extern void func_ov002_022a04b0();
+extern void func_ov002_022a04b0(void *, int);
 extern void func_ov002_022ac9ec(struct State *,int);
 extern int func_ov002_022a16b0(ObjA16 *s);
 extern void func_ov002_022aeb60(void *self);
@@ -32,21 +31,21 @@ void func_ov002_022ac2fc(struct State *self,int kind) {
     char *text;
     char *fmt;
     if (kind < 5) {
-        text=func_0202b7cc(0x246+(kind-1)*2+(data_ov002_022cdc78[0]==(data_ov002_022cd73c[1]^1)));
+        text=DialogText_Get(0x246+(kind-1)*2+(data_ov002_022cdc78[0]==(data_ov002_022cd73c[1]^1)));
     } else if (kind == 5) {
-        text=func_0202b7cc(0x24e);
+        text=DialogText_Get(0x24e);
     } else if (kind >= 8 && kind <= 0x26) {
-        fmt=func_0202b7cc(0x250);
+        fmt=DialogText_Get(0x250);
         sprintf(buf,fmt,func_ov002_021afaf0());
         text=buf;
     } else if (kind >= 0x29 && kind <= 0x47) {
-        fmt=func_0202b7cc(0x251);
+        fmt=DialogText_Get(0x251);
         sprintf(buf,fmt,func_ov002_021afaf0());
         text=buf;
     } else if (kind == 0x48) {
-        text=func_0202b7cc(0x252);
+        text=DialogText_Get(0x252);
     } else {
-        text=func_0202b7cc(0x24f);
+        text=DialogText_Get(0x24f);
     }
     func_ov002_0229f9a4(self,-kind,text,0);
     func_ov002_022ac0c0(self);
@@ -54,7 +53,7 @@ void func_ov002_022ac2fc(struct State *self,int kind) {
     self->f24=func_ov002_021afbc4();
     self->f60=0;
     self->f64=0;
-    func_ov002_022a04b0(self);
+    func_ov002_022a04b0(self, self->f64);
     func_ov002_022ac9ec(self,0);
     if (kind <= 5) {
         func_ov002_0229f088(&self->f198,14,16,1,0xac40,0);

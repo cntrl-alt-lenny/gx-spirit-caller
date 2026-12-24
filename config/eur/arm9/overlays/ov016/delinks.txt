@@ -317,6 +317,7 @@ src/overlay016/Ov016_DrawFriendInfo.c:
 src/overlay016/func_ov016_021b8774.c:
     complete
     .text start:0x021b8774 end:0x021b894c
+    .data start:0x021b940c end:0x021b941c
 
 src/overlay016/Ov016_LoadFace.c:
     complete
@@ -439,10 +440,6 @@ src/overlay016/gOv016_EraseAllButton.c:
 src/overlay016/data/gOv016_RosterBackButton.c:
     complete
     .data start:0x021b9374 end:0x021b939c
-
-src/overlay016/data_ov016_021b940c.c:
-    complete
-    .data start:0x021b940c end:0x021b941c
 
 src/overlay016/gOv016_SceneState.c:
     complete

@@ -1,13 +1,13 @@
 #include "game/ov002_duel.h"
 
-extern void func_ov002_02253458(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
 
-void func_ov002_0224aac0(int player) {
+void func_ov002_0224aac0(int player, int unused1, int unused2) {
     unsigned int i = 0;
     if (data_ov002_022cf16c.players[player & 1].graveCount > i) {
         do {
             if (data_ov002_022cf16c.players[player & 1].grave[i].unk15 == 2)
-                func_ov002_02253458(player, 14, i);
+                Ov002_AddToCardList(player, 14, i);
             i++;
         } while (i < data_ov002_022cf16c.players[player & 1].graveCount);
     }

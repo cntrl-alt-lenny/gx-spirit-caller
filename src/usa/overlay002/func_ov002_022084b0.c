@@ -14,7 +14,7 @@ struct Obj {
     unsigned int idx9 : 9, f9 : 1, _r3 : 9, f19 : 4, _r4 : 9; /* +0x14 */
 };
 
-extern int func_0202e1e0(int);
+extern int Card_IsMonster(int);
 extern int func_ov002_021ff2cc(struct Obj *, void *);
 
 int func_ov002_022084b0(struct Obj *card, void *arg1) {
@@ -27,7 +27,7 @@ int func_ov002_022084b0(struct Obj *card, void *arg1) {
     if (card->f19 != 0xe) {
         return 0;
     }
-    if (!func_0202e1e0(data_ov002_022cf08c.records[card->idx9].id)) {
+    if (!Card_IsMonster(data_ov002_022cf08c.records[card->idx9].id)) {
         return 0;
     }
     if ((int)(card->idx9 & 1) != 1 - (int)card->flag0) {

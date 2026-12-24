@@ -1,6 +1,6 @@
 extern char *GetSystemWork(void);
-extern int *func_0201b75c(void);
-extern int func_0201b7e0(int *dst);
+extern int *MapPlace_GetBits(void);
+extern int StoryEvent_GetTrigger(int *dst);
 
 struct Bit02013b4c {
     unsigned int b0 : 1;
@@ -22,7 +22,7 @@ void func_02013b4c(int *dst) {
         break;
     case 2:
         dst[2] = 0x00020200;
-        p = func_0201b75c();
+        p = MapPlace_GetBits();
         *p &= ~0x2000;
         break;
     case 3:
@@ -32,12 +32,12 @@ void func_02013b4c(int *dst) {
         dst[2] = 0x00020400;
         break;
     case 5:
-        if (func_0201b7e0(dst) == 4) {
+        if (StoryEvent_GetTrigger(dst) == 4) {
             dst[2] = 0x00020500;
         }
         break;
     case 6:
-        if (func_0201b7e0(dst) == 5) {
+        if (StoryEvent_GetTrigger(dst) == 5) {
             dst[2] = 0x00020600;
         }
         break;

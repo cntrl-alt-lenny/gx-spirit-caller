@@ -10,19 +10,18 @@ typedef struct {
 } SysWork0201a3ec;
 
 extern void *GetSystemWork(void);
-extern void func_0201908c(void);
-extern int func_0201a384(void);
-extern void func_0200a250(int);
+extern int SysWork_GetWeekday(void);
+extern int func_0201a384(int);
+extern void Mail_SendSpecial(int);
 
 int func_0201a3b8(void) {
     SysWork0201a3ec *sw = GetSystemWork();
     int result;
-    func_0201908c();
-    result = func_0201a384();
+    result = func_0201a384(SysWork_GetWeekday());
     if (result != 0) {
         if (sw->field8f8.bit9 == 0) {
             sw->field8f8.bit9 = 1;
-            func_0200a250(4);
+            Mail_SendSpecial(4);
         }
     }
     return result;

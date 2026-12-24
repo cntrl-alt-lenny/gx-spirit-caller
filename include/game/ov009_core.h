@@ -180,13 +180,13 @@ extern void Ov009_PulseColours(Keypad *keypad, u16 *dest, const u16 *colours, in
 #define SHARED_FLAG_END 1
 
 /* The card that main shows with its text (/Duel2D/page_lr) */
-extern void func_0202c948(int layer1, int layer2);       /* sets it up */
-extern void func_0202c9c0(int shown);
-extern void func_0202cca4(int card);
-extern int func_0202cdf8(void);                     /* is there more text? */
-extern void func_0202ce24(void);                    /* turns the page */
-extern int func_0202d9a0(void);                     /* updates */
-extern int func_0202d9f8(void);                     /* draws */
+extern void CardText_Init(int layer1, int layer2);       /* sets it up */
+extern void CardText_SetVisible(int shown);
+extern void CardText_SetCard(int card);
+extern int CardText_HasMore(void);                     /* is there more text? */
+extern void CardText_TurnPage(void);                    /* turns the page */
+extern int CardText_Update(void);                     /* updates */
+extern int CardText_Draw(void);                     /* draws */
 
 /* A cell of the animation that runs. */
 #define CELL(object, n) ((object)->animation->cell + (n) * CELL_SIZE)

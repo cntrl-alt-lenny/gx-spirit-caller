@@ -18,16 +18,16 @@ int Ov010_DrawTitle(int title, int layer, const TileArea *area, int tile, int pa
     size = 16;
     switch (title) {
     case TITLE_TUTORIAL:
-        text = func_0202c0c0(TEXT_TUTORIAL);
+        text = GameText_Get(TEXT_TUTORIAL);
         break;
     case TITLE_PUZZLE:
-        text = func_0202c0c0(TEXT_PUZZLE);
+        text = GameText_Get(TEXT_PUZZLE);
         break;
     case TITLE_MAIL:
-        text = func_0202c0c0(TEXT_MAIL);
+        text = GameText_Get(TEXT_MAIL);
         break;
     default:
-        text = func_0202c0c0(TEXT_TUTORIAL);
+        text = GameText_Get(TEXT_TUTORIAL);
         break;
     }
     for (;;) {
@@ -47,15 +47,15 @@ int Ov010_DrawTitle(int title, int layer, const TileArea *area, int tile, int pa
         case 8:
             return 0;
         }
-        textWidth = func_020054a4(text, size);
+        textWidth = Text_GetWidth(text, size);
         if (textWidth + 2 <= width * 8) {
             break;
         }
     }
-    func_02001d0c(&data_02102c90, width, height);
-    func_02001d68(data_02104f4c.language);
-    func_02001c98(15, 1);
-    func_02005088(&data_02102c90, text, tiles, (width * 8 - textWidth) >> 1,
+    Text_InitArea(&gTextState, width, height);
+    Text_SetLanguage(gSave.language);
+    Text_SetColours(15, 1);
+    Text_DrawWithOutline(&gTextState, text, tiles, (width * 8 - textWidth) >> 1,
         (height * 8 - size) >> 1, size);
     Ov010_WriteMap(layer, area, tile, palette);
     return 1;

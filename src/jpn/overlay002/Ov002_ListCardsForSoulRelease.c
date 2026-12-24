@@ -1,0 +1,24 @@
+struct CountBlock { unsigned int count; char pad[0x864]; };
+extern char data_ov002_022cf08c[];
+extern struct CountBlock data_ov002_022cf0a0[];
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+void Ov002_ListCardsForSoulRelease(int player, int unused1, int unused2) {
+    unsigned int i = 0;
+    int p = 1 - player;
+    char *base;
+    if (data_ov002_022cf0a0[p & 1].count > i) {
+        base = data_ov002_022cf08c + (p & 1) * 0x868;
+        do {
+            Ov002_AddToCardList(p, 14, i);
+            i++;
+        } while (i < *(unsigned int *)(base + 0x14));
+    }
+    i = 0;
+    if (data_ov002_022cf0a0[player & 1].count > i) {
+        base = data_ov002_022cf08c + (player & 1) * 0x868;
+        do {
+            Ov002_AddToCardList(player, 14, i);
+            i++;
+        } while (i < *(unsigned int *)(base + 0x14));
+    }
+}

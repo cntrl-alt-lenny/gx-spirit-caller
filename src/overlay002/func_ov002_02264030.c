@@ -1,12 +1,12 @@
-/* func_ov002_02264030: accept on either 021bb068 query, else report
+/* func_ov002_02264030: accept on either Ov002_CountActiveCards query, else report
  * 02263f04(arg0, 0x1481). */
-extern int func_ov002_021bb068(int code);
+extern int Ov002_CountActiveCards(int code);
 extern int func_ov002_02263f04(void *arg0, int code);
 
 int func_ov002_02264030(void *arg0) {
-    if (func_ov002_021bb068(0x148E) != 0)
+    if (Ov002_CountActiveCards(0x148E) != 0)
         return 1;
-    if (func_ov002_021bb068(0x14DA) != 0)
+    if (Ov002_CountActiveCards(0x14DA) != 0)
         return 1;
     return func_ov002_02263f04(arg0, 0x1481);
 }

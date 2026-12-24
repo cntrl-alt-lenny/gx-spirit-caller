@@ -1,5 +1,6 @@
 /* func_02096794: frameless-leaf field shuffle. */
-int func_02096794(int *p) {
+int func_02096794(void *file) {
+    int *p = file;
     p[9] = p[12];
     p[11] = p[12];
     p[10] = p[13];

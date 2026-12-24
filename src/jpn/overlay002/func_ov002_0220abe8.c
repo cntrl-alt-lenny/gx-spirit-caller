@@ -1,9 +1,0 @@
-typedef unsigned short u16;
-struct Sacd8 { u16 f0; u16 bit0:1; u16 b1_5:5; u16 rest:10; };
-extern char data_ov002_022d008c[];
-extern int func_ov002_021bc7e8(int a, int b, int c);
-int func_ov002_0220abe8(struct Sacd8 *self) {
-    if (*(int *)(data_ov002_022d008c + 0xcec) == self->bit0) return 0;
-    if (*(int *)(data_ov002_022d008c + 0xcf8) != 3) return 0;
-    return func_ov002_021bc7e8(self->bit0, self->bit0, self->b1_5);
-}

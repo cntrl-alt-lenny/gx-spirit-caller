@@ -17,7 +17,7 @@ struct Self020619b8 {
     Cb020619b8 f34;            /* +0x34 */
 };
 
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern void func_02064aa0(SubObj020619b8 *self);
 
 extern char data_021014e4[];
@@ -25,7 +25,7 @@ extern char data_021014f4[];
 
 int func_020619b8(Self020619b8 *self, int arg1) {
     if (self == 0) {
-        func_020a6d54(data_021014f4, data_021014e4, 0, 0xd9);
+        Assert_Fail(data_021014f4, data_021014e4, 0, 0xd9);
     }
     if (self == 0) return 1;
 

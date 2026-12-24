@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov004_0220b248 = 0xa7325;
+int gOv004_WhNewStateFormat = 0xa7325;

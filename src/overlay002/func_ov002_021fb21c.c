@@ -5,7 +5,7 @@ typedef struct { u16 w0; u16 bit0:1; u16 index:5; u16 pad1:8; u16 bit14:1; u16 p
 extern struct { char pad[0x5b4]; int step; } data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 extern int func_ov002_021ea1b4(S021ff3bc *, int, int);
-extern int func_ov002_02257878(void *self, int (*fn)());
+extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
 extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
 extern int func_ov002_021f4260(int, int);
@@ -20,7 +20,7 @@ int func_ov002_021fb21c(S021ff3bc *self, int arg1) {
         flags=0;
         table=&data_ov002_022cf16c.players[self->bit0 & 1];
         if(table->slots[self->index].card.index*2+table->slots[self->index].card.player==self->id) flags|=1;
-        if(func_ov002_02257878(self,func_ov002_021ea1b4)) flags|=2;
+        if(Ov002_CountSlotsWhere(self,func_ov002_021ea1b4)) flags|=2;
         table=&data_ov002_022cf16c.players[self->bit0 & 1];
         if(table->slots[self->index].card.index*2+table->slots[self->index].card.player==self->id && func_ov002_021ff3bc(self,arg1)) {
             if(func_ov002_021ca3f0(self->bit0,0x19ed)) flags|=4;

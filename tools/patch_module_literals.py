@@ -72,12 +72,14 @@ from pathlib import Path
 
 _RELOC_RE = re.compile(
     r"from:0x([0-9a-f]+)\s+kind:(\w+)\s+to:0x([0-9a-f]+)"
+    r"(?:\s+add:(-?0x[0-9a-f]+)(?=\s+module:))?"
 )
 
 
 def _load_load_relocs(path: Path) -> list[tuple[int, int]]:
     """Parse `relocs.txt`, return list of (from_va, to_va) for
-    `kind:load` entries only."""
+    `kind:load` entries only. An offset (`add:`) is part of `to_va`;
+    one in an unknown form raises ValueError."""
     out: list[tuple[int, int]] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         m = _RELOC_RE.match(line)
@@ -85,7 +87,10 @@ def _load_load_relocs(path: Path) -> list[tuple[int, int]]:
             continue
         if m.group(2) != "load":
             continue
-        out.append((int(m.group(1), 16), int(m.group(3), 16)))
+        if "add:" in line and m.group(4) is None:
+            raise ValueError(f"{path}: unknown form of add: {line!r}")
+        to_va = int(m.group(3), 16) + int(m.group(4) or "0", 16)
+        out.append((int(m.group(1), 16), to_va & 0xffffffff))
     return out
 
 
@@ -143,7 +148,7 @@ def main() -> int:
         return 1
     try:
         relocs = _load_load_relocs(args.relocs)
-    except OSError as e:
+    except (OSError, ValueError) as e:
         print(f"error: read {args.relocs}: {e}", file=sys.stderr)
         return 1
 

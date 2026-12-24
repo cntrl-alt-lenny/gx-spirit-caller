@@ -1,7 +1,7 @@
 ; Cluster B size-1/2 bundle — brief 153 workaround #3 (.s variant).
 ; Cross-region apply via brief 181.
 ;
-; Anchor:  data_ov006_021cdd0c
+; Anchor:  gOv006_RecipePageKinds
 ; Range:   0x021cdd0c..0x021cdd28 (28 bytes)
 ; Encloses 1 placeholder(s).
 ; Per brief 152 workaround #3: bundle preserves each absorbed
@@ -9,8 +9,8 @@
 
         .section .data
 
-        .global data_ov006_021cdd0c
-data_ov006_021cdd0c:
+        .global gOv006_RecipePageKinds
+gOv006_RecipePageKinds:
         .byte 0x00, 0x00
 
         .global data_ov006_021cdd0e

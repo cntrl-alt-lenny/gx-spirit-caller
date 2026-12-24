@@ -3,26 +3,26 @@
 
 typedef struct Slot { u32 id:13; u32 player:1; u32 rest:18; u32 pad; u16 active; u8 tail[10]; } Slot;
 
-extern unsigned int func_0202b878(int id);
-extern unsigned int func_0202b890(int id);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetAttribute(int id);
 extern int func_0202f500(int x);
 extern int func_02031838(int x);
 extern int func_ov002_021b34f4(int row_sel,int col_idx,int lo_want,int hi_want);
-extern int func_ov002_021b9ecc(int player,int idx);
-extern int func_ov002_021bc288(int player,int idx);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021bc72c(int a0,int a1,int a2);
-extern int func_ov002_021bc8c8(int self,int player,int slot);
-extern int func_ov002_021c8470(int a,int b);
-extern int func_ov002_021c8940(int player, int slot);
-extern int func_ov002_021c93cc(int a,int b,int bit);
+extern int Ov002_GetSlotCardId(int player,int idx);
+extern int Ov002_IsZoneUsable(int player,int idx);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanTributeForSummon(int a0,int a1,int a2);
+extern int Ov002_CanTribute(int self,int player,int slot);
+extern int Ov002_GetSlotAttack(int a,int b);
+extern int Ov002_GetSlotType(int player, int slot);
+extern int Ov002_SlotHasAttribute(int a,int b,int bit);
 int func_ov002_02270184(int player,int index,int offset) {
  int slot=index+offset;
  unsigned int id;
  int count;
  if(slot>4) return 0;
  if(data_ov002_022cd300.flag1) {
-  if(func_ov002_021bc8c8(data_ov002_022cd300.player,player,slot)==0) return 0;
+  if(Ov002_CanTribute(data_ov002_022cd300.player,player,slot)==0) return 0;
  } else {
   id=data_ov002_022cd300.card;
   switch(id) {
@@ -43,19 +43,19 @@ int func_ov002_02270184(int player,int index,int offset) {
    break;
   case 0x16ec: case 0x1725: case 0x1729: case 0x1985: case 0x1986: case 0x1b2e: case 0x1b2f:
    if(player!=data_ov002_022cd300.player) return 0;
-   {int v=func_ov002_021c8940(player,slot); if(v!=func_0202b878(id)) return 0;}
+   {int v=Ov002_GetSlotType(player,slot); if(v!=Card_GetType(id)) return 0;}
    break;
   case 0x194c:
    if(player!=data_ov002_022cd300.player) {
     if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return 0;
    }
-   if(func_ov002_021c8470(player,slot)<2000) return 0;
+   if(Ov002_GetSlotAttack(player,slot)<2000) return 0;
    break;
   case 0x1a40:
    if(player!=data_ov002_022cd300.player) {
     if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return 0;
    }
-   if(func_ov002_021c93cc(player,slot,func_0202b890(id))==0) return 0;
+   if(Ov002_SlotHasAttribute(player,slot,Card_GetAttribute(id))==0) return 0;
    break;
   case 0x1a96:
    if(data_ov002_022cd300.savedCard==id) {
@@ -69,17 +69,17 @@ int func_ov002_02270184(int player,int index,int offset) {
     if(player!=data_ov002_022cd300.player) {
      if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return 0;
     }
-    if(func_0202f500(func_ov002_021b9ecc(player,slot))==0) return 0;
+    if(func_0202f500(Ov002_GetSlotCardId(player,slot))==0) return 0;
    }
    break;
   }
-  if(func_ov002_021bc72c(data_ov002_022cd300.player,player,slot)==0) return 0;
+  if(Ov002_CanTributeForSummon(data_ov002_022cd300.player,player,slot)==0) return 0;
  }
  {
  count=data_ov002_022cd300.count;
  if(count==0) {
-  if(func_ov002_021bc618(data_ov002_022cd300.player)==0) {
-   if(player!=data_ov002_022cd300.player || func_ov002_021bc288(player,slot)==0) return 0;
+  if(Ov002_CountFreeMonsterZones(data_ov002_022cd300.player)==0) {
+   if(player!=data_ov002_022cd300.player || Ov002_IsZoneUsable(player,slot)==0) return 0;
   }
  } else {
   int i;

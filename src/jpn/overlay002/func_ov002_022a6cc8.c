@@ -1,6 +1,6 @@
 typedef struct { int x, y; } Point;
 typedef struct { int pad; unsigned int low : 3; unsigned int offset : 2; unsigned int rest : 27; } Flags;
-extern Flags data_02104e6c;
+extern Flags gSave;
 extern int data_ov002_022cd65c[];
 extern const int data_ov002_022ca358[];
 extern const int data_ov002_022ca360[];
@@ -39,7 +39,7 @@ void func_ov002_022a6cc8(Point *out, char *tbl, int side, int kind, int extra) {
         p.x = 140;
         p.y = 104;
     }
-    flags = data_02104e6c.offset;
+    flags = gSave.offset;
     if (flags & 1) p.x -= 24;
     if (flags & 2) p.y -= 16;
     *out = p;

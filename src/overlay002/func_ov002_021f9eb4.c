@@ -5,18 +5,17 @@ struct State { char pad[0x5b4]; int step; };
 extern struct State data_ov002_022ce288;
 
 extern void func_ov002_021ae400(int a,int b);
-extern void func_ov002_021af9d0(int a,int b,int c,int d);
-extern int *func_ov002_021afb74(void);
+extern void Ov002_OpenCardList(int a,int b,int c,int d);
+extern int *Ov002_GetChosenListCard(void);
 extern void func_ov002_021deb28(int a,int b);
-/* Original calls these helpers without supplying their unused argument. */
-extern void func_ov002_021e2b3c();
-extern void func_ov002_021e2c5c();
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 extern int func_ov002_0223b430(int a,int b,int c);
 extern int func_ov002_0223b468(int key);
 extern int func_ov002_0223b4c4(int key,int idx);
-extern int func_ov002_022575c8(int a0,int a1,int a2);
+extern int Ov002_EffectFitsSlot(int a0,int a1,int a2);
 extern void func_ov002_022593a8(int a,int b,int c);
-extern int func_ov002_022593f4(void);
+extern int Ov002_IsTargetPicked(void);
 int func_ov002_021f9eb4(struct St *p) {
     switch (data_ov002_022ce288.step) {
     case 0:
@@ -24,23 +23,23 @@ int func_ov002_021f9eb4(struct St *p) {
         data_ov002_022ce288.step++;
         return 0;
     case 1:
-        func_ov002_021af9d0(p->bit,6,p->f0,0);
+        Ov002_OpenCardList(p->bit,6,p->f0,0);
         func_ov002_021e2b3c();
         data_ov002_022ce288.step++;
         return 0;
     case 2:
-        p->id = (unsigned)(*func_ov002_021afb74() << 19) >> 19;
+        p->id = (unsigned)(*Ov002_GetChosenListCard() << 19) >> 19;
         p->mask=0;
         p->count=0;
         func_ov002_021ae400(p->bit,0x12);
         data_ov002_022ce288.step++;
         return 0;
     case 3:
-        func_ov002_022593a8(p->bit,1,(int)func_ov002_022575c8);
+        func_ov002_022593a8(p->bit,1,(int)Ov002_EffectFitsSlot);
         data_ov002_022ce288.step++;
         return 0;
     case 4:
-        if (func_ov002_022593f4()!=0) {
+        if (Ov002_IsTargetPicked()!=0) {
             int idx, base, i, player, id, n;
             id=p->id;
             player=data_ov002_022cf16c.selectedPlayer;

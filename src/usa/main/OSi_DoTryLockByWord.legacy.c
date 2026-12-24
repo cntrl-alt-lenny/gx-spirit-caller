@@ -6,7 +6,7 @@
 
 #include <nitro/os_irq.h>
 
-extern int OS_DisableInterrupts_IrqAndFiq(void *a0);
+extern int OS_DisableInterrupts_IrqAndFiq(void);
 extern void OS_RestoreInterrupts_IrqAndFiq(int mask);
 extern unsigned int MI_SwapWord(unsigned int setData, volatile unsigned int *destp);
 
@@ -17,7 +17,7 @@ int OSi_DoTryLockByWord(unsigned int a0, void *a1, Callback_020909d0 a2, int a3)
     unsigned int result;
 
     if (a3 != 0) {
-        saved = OS_DisableInterrupts_IrqAndFiq((void *)a0);
+        saved = OS_DisableInterrupts_IrqAndFiq();
     } else {
         saved = OS_DisableIrq();
     }

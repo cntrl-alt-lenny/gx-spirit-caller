@@ -1,7 +1,0 @@
-/* func_ov000_021af304: set the +0x2a4 mode bits and hand off to 021ad384(1). */
-extern void func_ov000_021ad384(int a);
-extern char data_ov000_021c74ac[];
-void func_ov000_021af304(void) {
-    *(int *)(data_ov000_021c74ac + 676) = (*(int *)(data_ov000_021c74ac + 676) & 0x807fffff) | 0x800000;
-    func_ov000_021ad384(1);
-}

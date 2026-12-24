@@ -18,8 +18,8 @@ typedef struct {
 typedef struct { int type; Obj *obj; int flags; } Request;
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
 extern void Task_InvokeLocked(void *p);
-extern int func_02006bf0(int resource, int align, int flags);
-extern int func_0201d70c(int arg);
+extern int File_Load(int resource, int align, int flags);
+extern int GraphicsFile_GetPalette(int arg);
 extern int func_02022d00(Request *request);
 extern int func_02028338(Obj *obj);
 int func_020281e4(Obj *o, int value, int duration) {
@@ -37,9 +37,9 @@ int func_020281e4(Obj *o, int value, int duration) {
             int source;
             o->buffer = (void *)Task_PostLocked((void *)size, 4, 0);
             Fill32(0, o->buffer, size);
-            handle = func_02006bf0(o->resource, 4, 0);
+            handle = File_Load(o->resource, 4, 0);
             dest = o->buffer;
-            source = func_0201d70c(handle);
+            source = GraphicsFile_GetPalette(handle);
             Copy32((void *)source, dest, size);
             Task_InvokeLocked((void *)handle);
         }

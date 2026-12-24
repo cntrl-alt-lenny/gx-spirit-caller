@@ -12,7 +12,7 @@ struct Scheduler {
     void (*callback)(Thread *, Thread *);
 };
 extern int data_021a63bc;
-extern struct Scheduler data_021a63d0;
+extern struct Scheduler gOsThreadInfo;
 extern Thread **data_021a63c8;
 extern void (*data_021a63c4)(Thread *, Thread *);
 extern struct s_020919ac_node *OS_SelectThread(void);
@@ -25,7 +25,7 @@ void OSi_RescheduleThread(void) {
     Thread *old;
     Thread *next;
     if (data_021a63bc != 0) return;
-    s = &data_021a63d0;
+    s = &gOsThreadInfo;
     if (s->disabled != 0 || OS_GetProcMode() == 0x12) {
         s->pending = 1;
         return;
@@ -37,7 +37,7 @@ void OSi_RescheduleThread(void) {
     if (old->flag != 2 && OS_SaveContext(old) != 0) return;
     if (data_021a63c4 != 0) data_021a63c4(old, next);
     if (s->callback != 0) s->callback(old, next);
-    data_021a63d0.current = next;
+    gOsThreadInfo.current = next;
     OS_LoadContext(next);
 }
 

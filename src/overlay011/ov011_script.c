@@ -1,0 +1,237 @@
+/* The script that runs when the player has arrived, or when the story goes on: the window closes,
+ * the script runs, the window comes back. */
+#include "game/ov011_core.h"
+
+void Ov011_StartScript(void) {
+    data_ov011_021d4000.work.scriptStep = SCRIPT_STEP_START;
+}
+
+int Ov011_IsScriptOver(void) {
+    return data_ov011_021d4000.work.scriptStep == SCRIPT_STEP_NONE;
+}
+
+/* Who the next duel is against, and where. */
+void Ov011_SetDuel(int opponent, int rule, int field) {
+    SCRIPT_WORK()->duelist = opponent;
+    SCRIPT_WORK()->duelKind = rule;
+    SCRIPT_WORK()->duelPlace = field;
+}
+
+/* Runs the script that main has chosen; returns the field for a duel at the spot of the player. */
+int Ov011_RunStoryScript(void) {
+    u32 time;
+
+    func_0201bf04(&gOv011_Script);
+    Story_PrepareScript();
+    Ov000_StartScript(SCRIPT_WORK()->script);
+    time = SysWork_GetTime();
+    return Ov011_GetSpotField(data_ov011_021d4000.work.area, data_ov011_021d4000.work.spot, time);
+}
+
+/* The Duel Academy and the Red Dorm have scenes of their own. */
+int Ov011_IsPlaceWithScene(int slot) {
+    if (Ov011_GetSlotKind(slot) == SLOT_PLACE) {
+        switch (Ov011_GetSlotPlace(slot)) {
+        case PLACE_DUEL_ACADEMY:
+        case PLACE_RED_DORM:
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* The player has arrived at what the radar had found. In a place: runs the script of the duelist
+ * who is there or of the story, starts the scene of the place, or says that nobody is here.
+ * Outside: the script of the duelist or the event. */
+void Ov011_MeetPerson(void) {
+    MapWork *map = &gOv011_Map;
+    int place, duelist, number;
+
+    StoryEvent_SetTrigger(6);
+    Ov011_UpdateAmbience(VIEW_ISLAND);
+    data_ov011_021d4000.work.enterPlace = 0;
+    if (Ov011_GetSlotKind(data_ov011_021d4000.work.targetSlot) == SLOT_PLACE) {
+        place = Ov011_GetSlotPlace(map->targetSlot);
+        number = place + PLACE_NUMBER;
+        duelist = Ov011_GetDuelistInPlace(place);
+        SysWork_SetPlace(number);
+        SCRIPT_WORK()->place = number;
+        number = Ov011_GetPlaceField(number, SysWork_GetTime());
+        if (duelist) {
+            SysWork_SetDuelist(duelist);
+            Ov011_SetDuelistMet(duelist, 1);
+            Ov011_RunStoryScript();
+        } else {
+            SysWork_SetDuelist(0);
+            StoryEvent_SetTrigger(5);
+            if (func_0201be98() || func_0201bf4c()) {
+                Ov011_RunStoryScript();
+            } else if (Ov011_IsPlaceWithScene(map->targetSlot)) {
+                Ov011_LeaveMap();
+                map->scriptStep = SCRIPT_STEP_HIDE;
+                map->enterPlace = 1;
+            } else {
+                Ov000_RunScriptFile(gOv011_PathNoPerson);
+                SYSTEM_WORK()->showWindow = 1;
+            }
+        }
+    } else {
+        duelist = Ov011_GetPersonDuelist(map->targetSlot);
+        if (duelist == DUELIST_EVENT && SysWork_IsVisitEventSeen() == 0) {
+            SysWork_SetPlace(NUMBER_EVENT);
+            SysWork_SetDuelist(Ov011_GetPersonEvent(map->targetSlot));
+            SysWork_SetVisitEventSeen(1);
+        } else if (duelist != DUELIST_EVENT) {
+            if (Duelist_GetState(duelist)->met == 0) {
+                if (map->spot == 0) {
+                    u32 colour = Ov011_GetHitMapColour(map->playerX >> 12, map->playerY >> 12);
+                    u32 *bits = (u32 *)((char *)map + 0x268);
+
+                    /* map->spot = colour, but written out to match. */
+                    *bits = ((colour << 28) >> 15) | (*bits & ~0x1e000);
+                }
+                SysWork_SetDuelist(duelist);
+                Ov011_SetDuelistMet(duelist, 1);
+            } else {
+                StoryEvent_SetTrigger(5);
+            }
+        } else {
+            StoryEvent_SetTrigger(5);
+        }
+        number = Ov011_RunStoryScript();
+    }
+    /* number is the field now. */
+    if ((SCRIPT_WORK()->flags & SCRIPT_FLAG_100) || (SCRIPT_WORK()->flags & SCRIPT_FLAG_200)) {
+        Ov011_SetDuel(duelist, 0, number);
+    } else {
+        SCRIPT_WORK()->place = 0;
+    }
+}
+
+/* Whether the script starts with the window open. */
+static inline int isWindowWanted(void) {
+    MapWork *map = &gOv011_Map;
+
+    if (data_ov011_021d4000.work.script.chapterScript) {
+        return 0;
+    }
+    if (SYSTEM_WORK()->hideWindow) {
+        return 0;
+    }
+    if (SYSTEM_WORK()->showWindow) {
+        return 1;
+    }
+    if (map->enterPlace) {
+        return 0;
+    }
+    if (map->script.flags & SCRIPT_FLAGS_NO_WINDOW) {
+        return 0;
+    }
+    return 1;
+}
+
+/* One frame of the script, if there is one. */
+void Ov011_UpdateScript(void) {
+    MapWork *map = &gOv011_Map;
+
+    switch (data_ov011_021d4000.work.scriptStep) {
+    case SCRIPT_STEP_NONE:
+        break;
+    case SCRIPT_STEP_START:
+        if (Ov000_GetWindowStyle() && Ov000_IsWindowOpen()) {
+            Ov011_HideWindow();
+        }
+        map->scriptStep++;
+        break;
+    case SCRIPT_STEP_RUN:
+        if (Ov000_IsWindowMoving() == 0) {
+            map->script.chapterScript = 0;
+            map->script.flags = 0;
+            if (map->scriptKind == SCRIPT_STORY) {
+                func_0201bf04(&map->script);
+                Story_PrepareScript();
+                Ov000_StartScript(SCRIPT_WORK()->script);
+                map->storyFollows = 0;
+                Ov011_UpdateAmbience(VIEW_ISLAND);
+            } else {
+                Ov011_MeetPerson();
+            }
+            Ov000_PauseScript(1);
+            Ov000_HideTimeBar(1);
+            Ov000_SetWindowStyle(0);
+            if (isWindowWanted() && Ov000_IsWindowOpen() == 0) {
+                SYSTEM_WORK()->showWindow = 0;
+                Ov011_ShowWindow();
+            }
+            SYSTEM_WORK()->hideWindow = 0;
+            Ov000_LoadWindowFrame(0);
+            Ov000_SetNameColour(9);
+            Ov011_EndHighlight();
+            map->scriptStep++;
+        }
+        Ov011_UpdateChoice();
+        break;
+    case SCRIPT_STEP_HIDE:
+        if (Ov000_IsWindowMoving() == 0 && Ov011_GetHighlightPhase() == HIGHLIGHT_OFF) {
+            if (map->view == VIEW_AREA) {
+                REG_BG2CNT = (REG_BG2CNT & ~BGCNT_PRIORITY) | 1;
+                REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 1;
+            }
+            Ov000_ShowFinger(0);
+            Ov000_PauseScript(0);
+            map->scriptStep++;
+        }
+        Ov011_UpdateChoice();
+        break;
+    case SCRIPT_STEP_WAIT:
+        if (Ov000_IsScriptDone() == 0) {
+            return;
+        }
+        REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 2;
+        Ov000_ShowFinger(1);
+        if (SysWork_GetNextScene() == 0) {
+            u32 second, first;
+
+            StoryEvent_SetTrigger(5);
+            second = func_0201bf4c();
+            first = func_0201be98();
+            map->storyFollows = first | second;
+            if (map->storyFollows == 0) {
+                Ov011_PlacePeople();
+            }
+            if (map->view && map->storyFollows == 0 && map->enterPlace == 0) {
+                Ov011_HideWindow();
+            }
+            map->enterPlace = 0;
+            map->confirmed = 0;
+        }
+        map->scriptStep++;
+        break;
+    case SCRIPT_STEP_SHOW:
+        if (Ov000_IsWindowMoving()) {
+            return;
+        }
+        if (Ov000_IsWindowOpen() == 0) {
+            if (map->view == VIEW_ISLAND) {
+                Ov000_SetWindowStyle(0);
+            } else {
+                Ov000_SetWindowStyle(1);
+            }
+            Ov000_HideTimeBar(0);
+            Ov000_LoadWindowFrame(0);
+            Ov011_ShowWindow();
+        }
+        map->scriptStep++;
+        break;
+    case SCRIPT_STEP_END:
+        if (Ov000_IsWindowMoving()) {
+            return;
+        }
+        Ov011_StartHighlight();
+        if (SysWork_GetNextScene() == 0 && map->storyFollows == 0) {
+            Ov011_ShowChoiceText();
+        }
+        map->scriptStep = SCRIPT_STEP_NONE;
+        break;
+    }
+}

@@ -13,7 +13,7 @@ typedef struct {
 typedef struct { char pad[0x48c]; State *state; } Global;
 extern Global data_ov002_022ce1a8;
 
-extern int func_0202e1e0(int x);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021ca360(int arg0, int arg1);
 int func_ov002_0221bdbc(int side, int kind, int slot) {
     State *state = data_ov002_022ce1a8.state;
@@ -24,14 +24,14 @@ int func_ov002_0221bdbc(int side, int kind, int slot) {
         flag = 0;
         switch (state->mode) {
         case 0:
-            if (func_0202e1e0(card) && func_ov002_021ca360(side, card)) flag = 1;
+            if (Card_IsMonster(card) && func_ov002_021ca360(side, card)) flag = 1;
             else flag = 0;
             break;
         case 1:
-            flag = func_0202e1e0(card) == 0;
+            flag = Card_IsMonster(card) == 0;
             break;
         case 2:
-            if (func_0202e1e0(card) == 0 && slot != data_ov002_022ce1a8.state->slot) flag = 1;
+            if (Card_IsMonster(card) == 0 && slot != data_ov002_022ce1a8.state->slot) flag = 1;
             else flag = 0;
             break;
         }

@@ -9,15 +9,15 @@ extern void *func_0203268c(void);
 extern int   func_020330e4(void *ctx, int n, void *fp1, void *fp2);
 extern void  func_02093bfc(void);
 extern void  func_020335c8(void *ctx, int a, int b);
-extern void  func_02032e80(void *ctx, unsigned int tag);
+extern int func_02032e80(void *ctx, unsigned int tag);
 extern void  func_020335b8(void *ctx, int n, void *a, void *b);
 extern void  func_02032f74(void *ctx, void *fp);
-extern int   func_02032644(void *ctx, void *addr);
+extern int   func_02032644(void);
 extern void  func_02033a48(void *ctx, int n, void *addr);
 extern int   func_020335d4(void *ctx, int a, int b);
 
-extern void func_02034194(void);
-extern void func_020341a4(void);
+extern int func_02034194(int a, int b, int _unused, int d);
+extern void func_020341a4(void *p);
 extern void func_02034430(void);
 
 extern unsigned char data_020fe46c;
@@ -51,7 +51,7 @@ int func_0203444c(void *p) {
     ctx = func_0203268c();
     *(int *)((char *)ctx + 0xeb0) = 0x7530;
     r4 = (char *)p + 0x84 + 0x400;
-    result = func_02032644(ctx, (char *)p + 0x84);
+    result = func_02032644();
     *(unsigned short *)((char *)p + 0x400 + 0x84) = result << 11;
     *(unsigned short *)(r4 + 2) = 0;
     *(unsigned short *)(r4 + 4) = 0;

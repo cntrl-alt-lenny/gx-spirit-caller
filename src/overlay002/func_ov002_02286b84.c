@@ -7,19 +7,19 @@ struct Entry { u32 id:9; u32 player:1; u32 rest:22; };
 struct State { char pad[0x5d4]; u32 count; char pad2[4]; u8 types[1]; };
 extern struct State data_ov002_022ce288;
 extern struct Entry data_ov002_022ce884[];
-extern u32 func_ov002_021b947c(int id);
-extern struct Card *func_ov002_021c93f0(int player, int zone, int index);
-extern unsigned int func_0202b8a8(int id);
+extern u32 Ov002_FindCard(int id);
+extern struct Card *Ov002_GetCardWord(int player, int zone, int index);
+extern unsigned int Card_GetLevel(int id);
 int func_ov002_02286b84(struct Self *self) {
     u32 i;
     for (i=0; i<data_ov002_022ce288.count; i++) {
         if (data_ov002_022ce288.types[i] == 0x16) {
-            u32 loc = func_ov002_021b947c(data_ov002_022ce884[i].id);
+            u32 loc = Ov002_FindCard(data_ov002_022ce884[i].id);
             if (loc != 0x1000) {
-                struct Card *card = func_ov002_021c93f0((u8)loc, (u8)((u16)loc >> 8), (u16)(loc >> 16));
+                struct Card *card = Ov002_GetCardWord((u8)loc, (u8)((u16)loc >> 8), (u16)(loc >> 16));
                 u32 player = data_ov002_022ce884[i].player;
                 if (player == self->player) {
-                    if ((int)func_0202b8a8(card->id) > 4) return 1;
+                    if ((int)Card_GetLevel(card->id) > 4) return 1;
                 }
                 switch (card->id) { case 0xfd6: case 0x11e4:
                     if (card->player == self->player) return 1;

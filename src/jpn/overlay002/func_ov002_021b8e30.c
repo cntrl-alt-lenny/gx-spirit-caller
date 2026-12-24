@@ -8,11 +8,11 @@ typedef struct Obj {
     u16 rest : 8;
 } Obj;
 
-extern u32 func_ov002_0223dda4(Obj *o, int a);
-extern int func_ov002_021b8eec();
+extern unsigned short Ov002_GetTargetSlot(Obj *o, int a);
+extern int Ov002_IsTrapMonster(int, int);
 
 int func_ov002_021b8e30(Obj *o) {
-    u32 v = func_ov002_0223dda4(o, 0);
+    u32 v = Ov002_GetTargetSlot(o, 0);
     u16 t = v;
     u32 lo = v & 0xff;
     int hi = (t >> 8) & 0xff;
@@ -22,7 +22,7 @@ int func_ov002_021b8e30(Obj *o) {
     if (hi >= 5 && hi <= 10) {
         return 1;
     }
-    if (hi < 5 && func_ov002_021b8eec(lo) != 0) {
+    if (hi < 5 && Ov002_IsTrapMonster(lo, hi) != 0) {
         return 1;
     }
     return 0;

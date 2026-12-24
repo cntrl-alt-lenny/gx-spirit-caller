@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
 struct F022b3020 { void *p0; int f4; };
-extern int func_020371b8(int,int,int,int);
+extern int Sound_PlayEffect(int,int,int,int);
 extern void func_0208b008(int,int,int);
 extern void MTX_Rot22_(int,int,int);
 extern void MTX_ScaleApply22(int *,int *,int,int);
@@ -13,7 +13,7 @@ extern void G2x_SetBGyAffine_(u32,const struct Mtx22 *,int,int,int,int);
 extern void func_ov002_022b2edc(struct F022b3020 *,void *);
 extern char data_ov002_022d0ed4[],data_ov002_022d0ee4[],data_ov002_022d0ef4[],data_ov002_022d0f04[];
 extern struct F022b3020 data_ov002_022d1a18;
-extern short data_020bee8c[];
+extern short gSinCosTable[];
 static inline void Init(int *m,int a,int b) { func_0208b008((int)m,a,b); }
 static inline void Rot(int *m,int a,int b) { MTX_Rot22_((int)m,a,b); }
 #define AFF(d,y) G2x_SetBGyAffine_((u32)(d), (const struct Mtx22 *)m,128,28,0,(y))
@@ -24,14 +24,14 @@ void func_ov002_022a4140(int *p) {
  int t;
  ++p[2];
  Init(m,4096,4096);
- if(p[2] == 13) func_020371b8(136,-1,0,1);
+ if(p[2] == 13) Sound_PlayEffect(136,-1,0,1);
  t=p[2];
  if(t<=1) {
   AFF(data_ov002_022d0f04,192);
  } else if(t<16) {
   int a=(unsigned short)((t<<16)/16)>>4;
   int scale;
-  MTX_Rot22_((u32)m,data_020bee8c[a*2],data_020bee8c[a*2+1]);
+  MTX_Rot22_((u32)m,gSinCosTable[a*2],gSinCosTable[a*2+1]);
   scale=65536 / (32-t);
   MTX_ScaleApply22(m,m,scale,scale);
   AFF(data_ov002_022d0ed4,-68);

@@ -1,4 +1,4 @@
-/* CPS_TcpConnect: guard on data_021a63d0's f_a4 object; dispatch to one of
+/* CPS_TcpConnect: guard on gOsThreadInfo's f_a4 object; dispatch to one of
  * two handlers based on its field_9 flag byte, tail-calling either and
  * returning its result. p==0 returns 1. */
 
@@ -17,12 +17,12 @@ typedef struct {
     Intermediate_02070d34_t *ptr_4;
 } Data_021a63d0_02070d34_t;
 
-extern Data_021a63d0_02070d34_t data_021a63d0;
+extern Data_021a63d0_02070d34_t gOsThreadInfo;
 extern int CPSi_SslConnect(Obj_02070d34_t *p);
 extern int CPSi_TcpConnectRaw(Obj_02070d34_t *p);
 
 int CPS_TcpConnect(void) {
-    Obj_02070d34_t *p = data_021a63d0.ptr_4->f_a4;
+    Obj_02070d34_t *p = gOsThreadInfo.ptr_4->f_a4;
     if (p == 0) {
         goto ret1;
     }

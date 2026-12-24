@@ -5,7 +5,7 @@ typedef struct {
 } data_field_t;
 
 extern int func_ov002_021b3878(int bit0, int field);
-extern int func_ov002_021bcf50(int bit0);
+extern int Ov002_FindFreeSpellZone(int bit0);
 extern int func_ov002_021ff230(void *a, int b);
 
 int func_ov002_021ffeb8(void *a, int b) {
@@ -15,7 +15,7 @@ int func_ov002_021ffeb8(void *a, int b) {
     if (func_ov002_021b3878(bit0, field) != 0xffff) {
         return 0;
     }
-    if (func_ov002_021bcf50(bit0) == -1) {
+    if (Ov002_FindFreeSpellZone(bit0) == -1) {
         return 0;
     }
     return func_ov002_021ff230(a, b);

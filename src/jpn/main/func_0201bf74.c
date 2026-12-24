@@ -8,21 +8,21 @@ typedef struct {
 } Object;
 typedef struct { unsigned int id : 8; unsigned int rest : 24; } Id;
 extern RandomState data_02102b84;
-extern char data_02104e6c[];
+extern char gSave[];
 extern char *GetSystemWork(void);
-/* This caller uses the ID returned through the thunk from func_02019668. */
+/* This caller uses the ID returned through the thunk from SysWork_GetDuelist. */
 extern int func_020189f8(void *p);
-extern int func_02018ca8(int p0);
-extern void func_02018e0c(int a0, int v);
-extern int func_02018f4c(void);
-extern int func_02018f5c(void);
-extern int func_020193f8(int id);
-extern void func_02019648(int value);
-extern int func_0201a13c(int a);
+extern int Duelist_IsFirstMeeting(int p0);
+extern void Duelist_SetMet(int a0, int v);
+extern int Story_GetChapter(void);
+extern int Story_GetPart(void);
+extern int Duelist_IsSpirit(int id);
+extern void SysWork_SetDuelist(int value);
+extern int Spirit_GetEffect(int a);
 extern void func_0201a36c(void);
-extern void *func_0201bf40(int a, int b);
-extern void func_0201c1d0(Object *obj, int kind);
-extern int func_ov000_021b30a0(int a, int b, int id, int kind);
+extern void *Story_LoadDuelistScript(int a, int b);
+extern void Duelist_GiveCard(Object *obj, int kind);
+extern int Ov000_HasScript(int a, int b, int id, int kind);
 
 #define W(o) (*(unsigned int *)(s + (o)))
 #define ID (((Id *)(s + 0x824))->id)
@@ -39,8 +39,8 @@ void func_0201bf74(void) {
     int kind;
 
     if (W(0x820) & 0x10) {
-        func_0201c1d0((Object *)(s + 0x810), id);
-        func_02018e0c(id, 1);
+        Duelist_GiveCard((Object *)(s + 0x810), id);
+        Duelist_SetMet(id, 1);
         func_0201a36c();
     } else {
         if (W(0x820) & 0x80) {
@@ -49,26 +49,26 @@ void func_0201bf74(void) {
             kind = 1;
             active = 1;
         }
-        if (func_02018ca8(id) && !(W(0x820) & 0x200) && !func_020193f8(id)) {
-            int a = func_02018f4c();
-            int b = func_02018f5c();
-            if (func_ov000_021b30a0(a, b, id, 5))
+        if (Duelist_IsFirstMeeting(id) && !(W(0x820) & 0x200) && !Duelist_IsSpirit(id)) {
+            int a = Story_GetChapter();
+            int b = Story_GetPart();
+            if (Ov000_HasScript(a, b, id, 5))
                 kind = 5;
         }
-        func_02018e0c(id, 1);
-        ((Object *)(s + 0x810))->result = func_0201bf40(id, kind);
+        Duelist_SetMet(id, 1);
+        ((Object *)(s + 0x810))->result = Story_LoadDuelistScript(id, kind);
     }
     if (active) {
-        int chance = func_0201a13c(4);
+        int chance = Spirit_GetEffect(4);
         W(0x918) = 2;
         if (W(0x820) & 0x200) {
-            *(int *)(data_02104e6c + 0x938) = 0;
+            *(int *)(gSave + 0x938) = 0;
             W(0x814) = 1;
         } else if (chance && roll() < chance) {
-            *(int *)(data_02104e6c + 0x938) = 1;
+            *(int *)(gSave + 0x938) = 1;
             W(0x918) = 1;
         } else {
-            *(int *)(data_02104e6c + 0x938) = 0;
+            *(int *)(gSave + 0x938) = 0;
             W(0x814) = 1;
         }
         ID = id;
@@ -78,6 +78,6 @@ void func_0201bf74(void) {
         W(0x814) = 0;
         W(0x918) = 0;
         ID = 0;
-        func_02019648(0);
+        SysWork_SetDuelist(0);
     }
 }

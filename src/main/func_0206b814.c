@@ -1,7 +1,7 @@
 extern int func_0206ba4c(void *a, void *b);
-extern void func_0206b96c(void);
-extern void func_0206b8fc(void);
-extern void func_0206b88c(void);
+extern int func_0206b96c(void *a, void *b);
+extern int func_0206b8fc(void *a, void *b);
+extern int func_0206b88c(void *a, void *b);
 extern void *data_0219ecd4;
 extern void func_02053ddc(void *a, void *fn);
 

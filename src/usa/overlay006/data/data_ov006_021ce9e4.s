@@ -6,12 +6,12 @@
 
         .section .data
 
-        .global data_ov006_021ce9e4
-data_ov006_021ce9e4:
+        .global gOv006_LevelJumpSections
+gOv006_LevelJumpSections:
         .byte 0x0c, 0x08, 0x04, 0x0b, 0x07, 0x03, 0x0a, 0x06
         .byte 0x02, 0x09, 0x05, 0x01
 
-        .global data_ov006_021ce9f0
-data_ov006_021ce9f0:
+        .global gOv006_LetterJumpAscii
+gOv006_LetterJumpAscii:
         .ascii "#ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         .byte 0x00

@@ -2,7 +2,7 @@
 
 #define FREE_SPRITES(set) \
     if ((set).files[0]) { \
-        func_0201eee8((set).animationBank, (set).sprites, (set).files); \
+        SpriteSet_Free((set).animationBank, (set).sprites, (set).files); \
         (set).files[1] = 0; \
         (set).files[0] = 0; \
     }
@@ -18,7 +18,7 @@ int Ov003_FreeSprites(Janken *janken) {
         FREE_SPRITES(janken->orders[side].cursor)
         for (part = 0; part < PARTS; part++) {
             if (janken->figures[side].files[part][0]) {
-                func_0201eee8(janken->figures[side].animationBanks[part],
+                SpriteSet_Free(janken->figures[side].animationBanks[part],
                     janken->figures[side].sprites[part], janken->figures[side].files[part]);
                 janken->figures[side].files[part][1] = 0;
                 janken->figures[side].files[part][0] = 0;

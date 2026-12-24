@@ -4,21 +4,21 @@
 
 typedef struct state_t state_t;
 typedef struct state_02001d98_t state_02001d98_t;
-extern void func_02001cec(state_t *, int, int);
-extern void func_02001d48(int);
-extern void func_02001d78(state_02001d98_t *, int);
-extern void func_02004f3c(int, char *, int, int, int, int);
-extern int func_02005538(char *, int, int);
-extern unsigned int func_02011b04(int);
-extern int func_020191dc(int);
-extern char *func_0202c06c(int id);
-extern int func_ov006_021b69d8(char *, int, int, int);
-extern char *func_ov006_021b6ae0(char *, int, int);
-extern int func_ov006_021b6ba0(char *, int, int);
-extern char data_ov006_0224f328[];
+extern void Text_InitArea(state_t *, int, int);
+extern void Text_SetLanguage(int);
+extern void Text_SetSpaceWidth(state_02001d98_t *, int);
+extern void Text_Draw(int, char *, int, int, int, int);
+extern int Text_GetWidthWithSpaces(char *, int, int);
+extern unsigned int Recipe_GetNumberOfPerson(int);
+extern int Duelist_GetPerson(int);
+extern char *GameText_Get(int id);
+extern int Ov006_HasRecipe(char *, int, int, int);
+extern char *Ov006_GetRecipe(char *, int, int);
+extern int Ov006_GetRecipeNumber(char *, int, int);
+extern char gOv006_CardStore[];
 extern char data_021058a9[];
-extern char data_ov006_021cdf5c[];
-extern struct Mode { int pad; unsigned int chan:3; } data_02104e6c;
+extern char gOv006_FormatRecipeSource[];
+extern struct Mode { int pad; unsigned int chan:3; } gSave;
 typedef struct { int cursor, start, c, d; } Entry;
 typedef struct {
     char pad0[0x10];
@@ -29,8 +29,8 @@ typedef struct {
     Entry entries[2];
 } List;
 
-int func_ov006_021c4bb8(List *self) {
-    char *base = data_ov006_0224f328;
+int Ov006_DrawRecipeSource(List *self) {
+    char *base = gOv006_CardStore;
     char *vram = (char *)G2S_GetBG3CharPtr() + 0x5440;
     char *p;
     enum { FIRST, SECOND } sel;
@@ -41,36 +41,36 @@ int func_ov006_021c4bb8(List *self) {
     char buf[64];
 
     MIi_CpuClearFast(0, vram, 0xc00);
-    func_02001cec((state_t *)self->state, 0x20, 0x12);
+    Text_InitArea((state_t *)self->state, 0x20, 0x12);
     sel = !self->selection ? FIRST : SECOND;
     if (sel != SECOND) return 1;
 
     a = self->entries[self->selection].start;
     b = self->entries[self->selection].cursor;
-    if (!func_ov006_021b69d8(base, sel, a + b, 0)) return 1;
-    p = func_ov006_021b6ae0(base, sel, a + b);
+    if (!Ov006_HasRecipe(base, sel, a + b, 0)) return 1;
+    p = Ov006_GetRecipe(base, sel, a + b);
     found = 0;
-    id = func_ov006_021b6ba0(base, sel, a + b);
+    id = Ov006_GetRecipeNumber(base, sel, a + b);
     for (i = 0; i < 0x60; i++) {
-        int n = func_02011b04(func_020191dc(i)) - 1;
+        int n = Recipe_GetNumberOfPerson(Duelist_GetPerson(i)) - 1;
         if (n >= 0 && n == id) { index = i; found = 1; break; }
     }
     if (found) {
-        func_02001d48((unsigned char)*p);
-        func_02001d78((state_02001d98_t *)self->state, 5);
-        s1 = func_0202c06c(0x49c);
+        Text_SetLanguage((unsigned char)*p);
+        Text_SetSpaceWidth((state_02001d98_t *)self->state, 5);
+        s1 = GameText_Get(0x49c);
         if (index == 0) s2 = data_021058a9;
-        else s2 = func_0202c06c(index + 0x578);
-        if (data_02104e6c.chan == 0) {
-            OS_SPrintf(buf, data_ov006_021cdf5c, s1, s2);
-            func_02004f3c((int)self->state, buf, (int)vram, 6, 6, 12);
+        else s2 = GameText_Get(index + 0x578);
+        if (gSave.chan == 0) {
+            OS_SPrintf(buf, gOv006_FormatRecipeSource, s1, s2);
+            Text_Draw((int)self->state, buf, (int)vram, 6, 6, 12);
         } else {
-            func_02004f3c((int)self->state, s1, (int)vram, 6, 0, 12);
-            x = 0xaa - func_02005538(s2, 12, 5);
+            Text_Draw((int)self->state, s1, (int)vram, 6, 0, 12);
+            x = 0xaa - Text_GetWidthWithSpaces(s2, 12, 5);
             if (x < 1) x = 1;
-            func_02004f3c((int)self->state, s2, (int)vram, x, 12, 12);
+            Text_Draw((int)self->state, s2, (int)vram, x, 12, 12);
         }
-        func_02001d78((state_02001d98_t *)self->state, -1);
+        Text_SetSpaceWidth((state_02001d98_t *)self->state, -1);
     }
     return 1;
 }

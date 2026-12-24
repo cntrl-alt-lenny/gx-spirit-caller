@@ -20,7 +20,7 @@ struct RowSlot {
 
 extern char data_ov002_022cf16c[];
 extern u16 data_ov002_022cf1a4[];
-extern int func_ov002_02257b48(void *p, void *q);
+extern int Ov002_CanActivateEffect(void *p, void *q);
 extern int func_ov002_02210104(void *self, int param2);
 
 int func_ov002_0221eda8(struct Self0221eda8 *self, int param2) {
@@ -40,7 +40,7 @@ int func_ov002_0221eda8(struct Self0221eda8 *self, int param2) {
         }
     }
 
-    if (func_ov002_02257b48(self, (void *)param2) == 0) {
+    if (Ov002_CanActivateEffect(self, (void *)param2) == 0) {
         return 0;
     }
 

@@ -7,19 +7,19 @@ extern struct State data_ov002_022ce950;
 extern Ov002CardWord data_ov002_022cf168;
 extern int data_ov002_022cd73c[];
 
-extern int func_ov002_0229c7f8(int);
-extern u32 func_ov002_021b947c(int);
-extern void *func_ov002_021c93f0(int,int,int);
-extern void func_ov002_021b91c4(int *,const int *);
+extern int Ov002_IsScreenCommandBusy(int);
+extern u32 Ov002_FindCard(int);
+extern void *Ov002_GetCardWord(int,int,int);
+extern void Ov002_CopyCardWord(int *,const int *);
 extern void func_ov002_021b0c04(int,int);
-extern int func_ov002_021c97f8(int,int,int);
+extern int Ov002_GetBattlePositionAt(int,int,int);
 extern int func_ov002_021c988c(int,int,int);
-extern void func_ov002_021baa04(int,int,int);
-extern void func_ov002_021bab38(int,int,int,Ov002CardWord *);
-extern void func_ov002_021c9b80(int,int,int,int);
+extern void Ov002_RemoveCardAt(int,int,int);
+extern void Ov002_PlaceCardAt(int,int,int,Ov002CardWord *);
+extern void Ov002_WriteSlotFlag(int,int,int,int);
 extern int func_ov002_0229ade0(int,int,int,int);
 extern void func_ov002_021b1f20(int,int,int,int,int);
-extern int func_ov002_021b3ecc(int,int,int);
+extern int Ov002_SlotHasEffect(int,int,int);
 extern int func_ov002_021b3e28(int,int,int);
 void func_ov002_021d35fc(void) {
     int id = data_ov002_022ce950.f4;
@@ -38,23 +38,23 @@ void func_ov002_021d35fc(void) {
         int sourceKind;
         int high,low;
         int *p;
-        if (func_ov002_0229c7f8(-1) != 0) return;
-        value = func_ov002_021b947c(id);
+        if (Ov002_IsScreenCommandBusy(-1) != 0) return;
+        value = Ov002_FindCard(id);
         low = (u16)value;
         sourceKind = (low >> 8) & 0xff;
         high = (u16)(value >> 16);
-        p = func_ov002_021c93f0((unsigned char)value,data_ov002_022ce950.f814 = (u16)sourceKind,(u16)high);
+        p = Ov002_GetCardWord((unsigned char)value,data_ov002_022ce950.f814 = (u16)sourceKind,(u16)high);
         *p &= ~0x80000;
         *p &= ~0x20000;
         *p &= ~0x100000;
         *p &= ~0x200000;
-        func_ov002_021b91c4((int *)&data_ov002_022cf168,p);
+        Ov002_CopyCardWord((int *)&data_ov002_022cf168,p);
         if (player == data_ov002_022cd73c[1] && (unsigned char)sourceKind == 14)
             func_ov002_021b0c04(0x1b,1);
         src.player = (unsigned char)value;
         src.kind = (unsigned char)sourceKind;
         src.extra = (u16)high;
-        src.top = (u16)func_ov002_021c97f8(src.player,src.kind,src.extra);
+        src.top = (u16)Ov002_GetBattlePositionAt(src.player,src.kind,src.extra);
         src.flag = (u16)func_ov002_021c988c(src.player,src.kind,src.extra);
         dst.player = (u16)player;
         dst.kind = (u16)kind;
@@ -62,11 +62,11 @@ void func_ov002_021d35fc(void) {
         dst.top = (u16)top;
         dst.flag = (u16)flag;
         if (src.kind <= 10) data_ov002_022cf16c.records[id].count = (u16)(data_ov002_022cf16c.records[id].count + 0xffff);
-        func_ov002_021baa04(src.player,src.kind,src.extra);
-        func_ov002_021bab38(dst.player,dst.kind,(u16)((unsigned char)flag | ((unsigned char)top << 8)),&data_ov002_022cf168);
-        func_ov002_021c9b80(player,kind,2,1);
+        Ov002_RemoveCardAt(src.player,src.kind,src.extra);
+        Ov002_PlaceCardAt(dst.player,dst.kind,(u16)((unsigned char)flag | ((unsigned char)top << 8)),&data_ov002_022cf168);
+        Ov002_WriteSlotFlag(player,kind,2,1);
         func_ov002_0229ade0(0x18,(u16)(data_ov002_022ce950.f818.index * 2 + data_ov002_022ce950.f818.player) | 0x20000,*(u16 *)&src,*(u16 *)&dst);
-        func_ov002_021c9b80(player,kind,8,1);
+        Ov002_WriteSlotFlag(player,kind,8,1);
         data_ov002_022ce950.f810++;
         break;
     }
@@ -85,7 +85,7 @@ void func_ov002_021d35fc(void) {
         }
         if (data_ov002_022cf16c.phase == 2)
             data_ov002_022cf16c.players[data_ov002_022cf16c.turnPlayer & 1].slots[11].flags |= 0x100000;
-        if (data_ov002_022ce950.f814 == 11 && func_ov002_021b3ecc(player,11,0x15c7)) {
+        if (data_ov002_022ce950.f814 == 11 && Ov002_SlotHasEffect(player,11,0x15c7)) {
             int result = func_ov002_021b3e28(player,11,0x15c7);
             func_ov002_021b1f20(player,kind,1,0x15c7,result);
         }
@@ -98,7 +98,7 @@ void func_ov002_021d35fc(void) {
         data_ov002_022ce950.f810++;
         break;
     case 2:
-        if (func_ov002_0229c7f8(0x34) == 0) data_ov002_022ce950.f80c = 0;
+        if (Ov002_IsScreenCommandBusy(0x34) == 0) data_ov002_022ce950.f80c = 0;
         break;
     }
 }

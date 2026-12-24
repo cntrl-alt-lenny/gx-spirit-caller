@@ -3,13 +3,13 @@
 /* While a card is shown, the Y button turns the page of its text. */
 int Ov009_UpdateDisplay(Display *display) {
     if (display->cardShown != 0) {
-        func_0202cc50(display->card);
-        if (func_0202cda4() != 0) {
-            if (data_02104acc.pressed & KEY_Y) {
-                func_0202cdd0();
+        CardText_SetCard(display->card);
+        if (CardText_HasMore() != 0) {
+            if (gKeys.pressed & KEY_Y) {
+                CardText_TurnPage();
             }
         }
-        func_0202d94c();
+        CardText_Update();
     }
     return 1;
 }

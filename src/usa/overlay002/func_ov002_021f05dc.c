@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
 
 extern int func_ov002_021c1fa4(void *self, int player, int idx, int flag);
-extern int func_ov002_021c8390(int player, int idx);
+extern int Ov002_GetSlotAttack(int player, int idx);
 
 typedef struct {
     unsigned short pad0;
@@ -22,5 +22,5 @@ int func_ov002_021f05dc(Obj *self, int player, int idx) {
         return 0;
     if (func_ov002_021c1fa4(self, player, idx, 1) == 0)
         return 0;
-    return func_ov002_021c8390(player, idx) <= self->limit;
+    return Ov002_GetSlotAttack(player, idx) <= self->limit;
 }

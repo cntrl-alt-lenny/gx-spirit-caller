@@ -14,8 +14,8 @@ struct F02209130_Self {
     unsigned short f0;
     struct F02209130_F2 f2;
 };
-extern int func_ov002_021b3ecc(unsigned int bit, unsigned int fld, unsigned int f0);
+extern int Ov002_SlotHasEffect(unsigned int bit, unsigned int fld, unsigned int f0);
 
 int func_ov002_02209130(struct F02209130_Self *self, int unused1) {
-    return func_ov002_021b3ecc(self->f2.bit0, self->f2.fld5, self->f0) != 0;
+    return Ov002_SlotHasEffect(self->f2.bit0, self->f2.fld5, self->f0) != 0;
 }

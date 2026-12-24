@@ -17,9 +17,9 @@ typedef struct {
 } Obj;
 typedef struct { char pad[4]; int kind; char pad2[0x2c]; int f34; char pad3[0x5c]; int buf0[16], buf1[16], buf2[16]; } Self;
 extern char data_ov002_022cbc38[], data_ov002_022cbc54[], data_ov002_022cbc70[], data_ov002_022cbc88[];
-extern void *func_02006c0c(void *buf, int a, int b);
-extern int func_0201d47c(Obj *);
-extern int func_0201e5b8(Obj *);
+extern void *File_Load(void *buf, int a, int b);
+extern int GraphicsLoad_Init(Obj *);
+extern int GraphicsLoad_Run(Obj *);
 extern void Task_Invoke(void *p);
 
 void func_ov002_022a04b0(Self *o, int n) {
@@ -28,7 +28,7 @@ void func_ov002_022a04b0(Self *o, int n) {
     int w;
     int k = 0xdc40;
     char *name;
-    func_0201d47c(&d);
+    GraphicsLoad_Init(&d);
     switch (o->kind) {
     case 0x20:
         w = 2;
@@ -53,14 +53,14 @@ void func_ov002_022a04b0(Self *o, int n) {
             w = 3;
         }
     }
-    d.task = func_02006c0c(name, 4, 0);
+    d.task = File_Load(name, 4, 0);
     d.f14 = (d.f14 & ~0xf) | 8;
     d.f8 = flag ? 0 : o->buf0;
     d.fc = k;
     d.f18 = (d.f18 & ~0x1c000) | 0x1c000;
     d.f10 = w << 9;
     d.f14 |= 0x10;
-    func_0201e5b8(&d);
+    GraphicsLoad_Run(&d);
     Task_Invoke(d.task);
     if (flag) return;
     if (o->kind == 0x20) {

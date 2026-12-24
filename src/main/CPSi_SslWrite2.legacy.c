@@ -1,8 +1,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct { u8 pad[12]; void *ctx; } Conn;
-extern void *(*data_0219eee0)(int);
-extern void (*data_0219ef0c)(void *);
+extern void *(*gCpsAlloc)(int);
+extern void (*gCpsFree)(void *);
 extern void func_02094688(const void *src, void *dst, int n);
 extern u32 make_ciphertext(void *ctx, u8 *buf);
 extern u32 CPSi_TcpWrite2Raw(void *buf, u32 len, int a, int b, Conn *conn);
@@ -15,7 +15,7 @@ int CPSi_SslWrite2(u8 *a, u32 n, u8 *b, int m, Conn *conn) {
     do {
         if (remaining > 0xb4f) chunk = 0xb4f;
         else chunk = remaining;
-        buf = data_0219eee0(chunk + 0x19);
+        buf = gCpsAlloc(chunk + 0x19);
         u32 first;
         int second;
         u32 len;
@@ -34,7 +34,7 @@ int CPSi_SslWrite2(u8 *a, u32 n, u8 *b, int m, Conn *conn) {
         buf[4] = chunk;
         len = make_ciphertext(ctx, buf);
         if (CPSi_TcpWrite2Raw(buf, len, 0, 0, conn) < len) chunk = 0;
-        data_0219ef0c(buf);
+        gCpsFree(buf);
         total += chunk;
         remaining -= chunk;
         if (remaining == 0) break;

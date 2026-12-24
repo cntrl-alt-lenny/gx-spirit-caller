@@ -10,17 +10,17 @@ extern Step data_ov002_022cd238;
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0c2[];
 extern struct { char pad[0xcec]; int index; } data_ov002_022d008c;
-extern int func_0202f994(int);
-extern int func_ov002_021babc8(int,int,int);
-extern int func_ov002_021bac78(int,int);
-extern int func_ov002_021bad9c(int,int,int);
-extern int func_ov002_021baf88(int);
-extern int func_ov002_021c8400(int player, int slot);
-extern int func_ov002_021c92ec(int,int,int);
-extern void func_ov002_021d46ac(u16,u16,u16,u16);
-extern int func_ov002_021de390(int,int,int,int);
-extern void func_ov002_021df590(int,int);
-extern void func_ov002_021e2ca4(int,int,int,int);
+extern int Card_GetFlipKind(int);
+extern int Ov002_IsCardActiveAt(int,int,int);
+extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int,int);
+extern int Ov002_CountActiveCardsOf(int,int,int);
+extern int Ov002_CountActiveCards(int);
+extern int Ov002_GetSlotLevel(int player, int slot);
+extern int Ov002_SlotHasAttribute(int,int,int);
+extern void Ov002_QueueCommand(u16,u16,u16,u16);
+extern int Ov002_DestroySlotByCardId(int,int,int,int);
+extern void Ov002_QueueShowActiveCardEffects(int,int);
+extern void Ov002_QueueSetSlotFlag(int,int,int,int);
 extern int func_ov002_021e2fc4(int,int,int);
 extern int func_ov002_021fd72c(u32,u16,int);
 extern int func_ov002_021fe2e4(void);
@@ -35,24 +35,24 @@ int func_ov002_02277d5c(void) {
     u32 event;
     switch(c->phase) {
     case 0:
-        func_ov002_021d46ac((c->player ? 0x8000 : 0)|0x60, c->card, 0, 4);
+        Ov002_QueueCommand((c->player ? 0x8000 : 0)|0x60, c->card, 0, 4);
         if (*(u16 *)(data_ov002_022cf0c2+(c->player&1)*0x868+c->slot*0x14)) {
-            func_ov002_021d46ac((c->player?0x8000:0)|0x34,(u16)c->slot,1,1);
+            Ov002_QueueCommand((c->player?0x8000:0)|0x34,(u16)c->slot,1,1);
             data_ov002_022cd220.part3=1;
         } else {
-            func_ov002_021d46ac((c->player?0x8000:0)|0x35,(u16)c->slot,1,2);
+            Ov002_QueueCommand((c->player?0x8000:0)|0x35,(u16)c->slot,1,2);
             data_ov002_022cd220.part3=0;
         }
         data_ov002_022cd238.low++;
         return 0;
     case 1:
-        func_ov002_021d46ac((c->player?0x8000:0)|0x2c,c->card,c->slot,1);
+        Ov002_QueueCommand((c->player?0x8000:0)|0x2c,c->card,c->slot,1);
         data_ov002_022cd238.low++;
         return 0;
     case 2:
-        if(func_ov002_021c8400(c->player,c->slot)<3 && func_ov002_021baf88(0x1255)>0) {
-            func_ov002_021df590(-1,0x1255);
-            func_ov002_021de390(c->player,c->slot,func_ov002_021bad9c(1-c->player,0x1255,-1)>0,c->card);
+        if(Ov002_GetSlotLevel(c->player,c->slot)<3 && Ov002_CountActiveCards(0x1255)>0) {
+            Ov002_QueueShowActiveCardEffects(-1,0x1255);
+            Ov002_DestroySlotByCardId(c->player,c->slot,Ov002_CountActiveCardsOf(1-c->player,0x1255,-1)>0,c->card);
             return 1;
         }
         data_ov002_022cd238.low++;
@@ -61,32 +61,32 @@ int func_ov002_02277d5c(void) {
         return func_ov002_022767c4(0x20);
     case 8:
         if(CARD(c->player,c->slot).id==0) return 1;
-        func_ov002_021d46ac((c->player?0x8000:0)|0x45,(u16)c->slot,data_ov002_022cd220.flags,c->count);
+        Ov002_QueueCommand((c->player?0x8000:0)|0x45,(u16)c->slot,data_ov002_022cd220.flags,c->count);
         data_ov002_022cd238.low++;
         return 0;
     case 9:
         if(func_ov002_021fe2e4()!=0) return 0;
-        func_ov002_021e2ca4(c->player,c->slot,0x15,1);
+        Ov002_QueueSetSlotFlag(c->player,c->slot,0x15,1);
         func_ov002_02253f84(c->player,c->slot);
         for(i=0;i<5;i++) {
-            if(i!=c->slot && func_ov002_021babc8(c->player,i,0x18b6)) {
+            if(i!=c->slot && Ov002_IsCardActiveAt(c->player,i,0x18b6)) {
                 func_ov002_021e2fc4(EVENT(c->player,i,0x18b6),(u16)(CARD(c->player,i).code*2+CARD(c->player,i).bit),0);
             }
         }
-        if(func_ov002_021c92ec(c->player,c->slot,5)) {
+        if(Ov002_SlotHasAttribute(c->player,c->slot,5)) {
             for(j=0;j<2;j++) {
                 int k=0;
                 int player=data_ov002_022d008c.index^j;
                 Card *card=&CARD(player,0);
                 for(;k<5;k++,card++) {
                     if(player==c->player && k==c->slot) continue;
-                    if(func_ov002_021babc8(player,k,0x19f0)) {
+                    if(Ov002_IsCardActiveAt(player,k,0x19f0)) {
                         func_ov002_021e2fc4(EVENT(player,k,0x19f0),(u16)(card->code*2+card->bit),0);
                     }
                 }
             }
         }
-        if(func_ov002_021bac78(c->player,c->slot)) {
+        if(Ov002_IsSlotFaceUpWithoutFlags1Or2(c->player,c->slot)) {
             m.value=(m.value & ~0x200u) | ((c->player & 1) << 9);
             m.f.slot=c->slot;
 
@@ -106,10 +106,10 @@ int func_ov002_02277d5c(void) {
                 func_ov002_021e2fc4(EVENT(((Location *)c)->player,((Location *)c)->slot,c->card),(u16)m.f.id,m.value);
                 break;
             }
-            if(func_0202f994(c->card)) {
+            if(Card_GetFlipKind(c->card)) {
                 event=EVENT(((Location *)c)->player,((Location *)c)->slot,c->card);
                 if(func_ov002_021fd72c(event,(u16)m.f.id,m.value)) {
-                    func_ov002_021d46ac((c->player?0x8000:0)|0x61,c->card,0,0);
+                    Ov002_QueueCommand((c->player?0x8000:0)|0x61,c->card,0,0);
                     func_ov002_021e2fc4(event,(u16)m.key.id,m.value);
                 }
             }

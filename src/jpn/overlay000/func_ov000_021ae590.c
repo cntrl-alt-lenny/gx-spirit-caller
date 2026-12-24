@@ -8,66 +8,66 @@ typedef struct { unsigned int f_0; char _pad_4[4]; unsigned int f_8; } state_2bi
 typedef struct { char pad[0x154]; state_2bit_t sub; char pad2[0x10c]; Flags flags; Selection selection; } State;
 typedef struct { short x,y,w,h; } Entry;
 typedef struct { Entry header; Entry entries[4]; } Table;
-extern Initial data_ov000_021c74ac;
+extern Initial gOv000_Story;
 extern State data_ov000_021c74e4;
-extern Table data_ov000_021b55c0[];
-extern unsigned short data_02104acc[];
-extern unsigned int func_02006160(void);
-extern unsigned int func_02006148(void);
-extern void func_020060f4(int *,int *);
-extern void func_ov000_021ae3cc(void);
-extern void func_ov000_021ae548(void);
-extern unsigned int func_ov000_021ac680(void *p);
-extern void func_ov000_021ac690(state_2bit_t *p);
-extern int func_020371b8(int,int,int,int);
-void func_ov000_021ae590(void) {
+extern Table gOv000_MenuLayouts[];
+extern unsigned short gKeys[];
+extern unsigned int Touch_IsReleased(void);
+extern unsigned int Touch_IsPressed(void);
+extern void Touch_GetPoint(int *,int *);
+extern void Ov000_MoveMenuCursor(void);
+extern void Ov000_PlayCursorSound(void);
+extern unsigned int Ov000_IsButtonChosen(void *p);
+extern void Ov000_ClearButtonChosen(state_2bit_t *p);
+extern int Sound_PlayEffect(int,int,int,int);
+void Ov000_ReadMenuInput(void) {
  State *s;
- int mode = data_ov000_021c74ac.flags.bits.index;
- Entry *entries = data_ov000_021b55c0[mode].entries;
- int selection = data_ov000_021c74ac.selection.value;
+ int mode = gOv000_Story.flags.bits.index;
+ Entry *entries = gOv000_MenuLayouts[mode].entries;
+ int selection = gOv000_Story.selection.value;
  int count = mode + 2;
  s = &data_ov000_021c74e4;
  int x,y,i;
- if (func_02006160() || func_02006148()) {
-  func_020060f4(&x,&y);
+ if (Touch_IsReleased() || Touch_IsPressed()) {
+  Touch_GetPoint(&x,&y);
   for(i=0;i<count;i++) {
    if(y >= entries[i].y && y < entries[i].y+entries[i].h && x >= entries[i].x && x < entries[i].x+entries[i].w) {
     selection=i+1;
     s->flags.raw |= 0x800;
-    func_ov000_021ae3cc();
-    if(func_02006160() && s->selection.value == (unsigned char)selection) {
+    Ov000_MoveMenuCursor();
+    if(Touch_IsReleased() && s->selection.value == (unsigned char)selection) {
      s->flags.raw |= 0x1000;
-     func_020371b8(0x3a,-1,0,1);
+     Sound_PlayEffect(0x3a,-1,0,1);
     } else {
      s->selection.value=(unsigned char)selection;
     }
    }
   }
-  if(func_ov000_021ac680(&s->sub)) {
+  if(Ov000_IsButtonChosen(&s->sub)) {
    s->selection.value=0;
    s->selection.middle=255;
    s->selection.high=6;
-   func_ov000_021ac690(&s->sub);
-   func_020371b8(0x43,-1,0,1);
+   Ov000_ClearButtonChosen(&s->sub);
+   Sound_PlayEffect(0x43,-1,0,1);
   }
  } else {
-  unsigned keys=data_02104acc[0x2a];
+  unsigned keys=gKeys[0x2a];
   if(keys & 0x40) {
    if(selection--==1) selection=count;
    s->flags.raw |= 0x800;
-   func_ov000_021ae3cc();
-   func_ov000_021ae548();
+   Ov000_MoveMenuCursor();
+   Ov000_PlayCursorSound();
   } else if(keys & 0x80) {
    selection++;
    if(selection==count+1) selection=1;
    s->flags.raw |= 0x800;
-   func_ov000_021ae3cc();
-   func_ov000_021ae548();
+   Ov000_MoveMenuCursor();
+   Ov000_PlayCursorSound();
   } else if(keys & 1) {
    s->flags.raw |= 0x1000;
   } else if(keys & 2) {
    if(s->flags.bits.index==0 || s->flags.bits.mode!=0) {
-    func_020371b8(0x43,-1,0,1);
+    Sound_PlayEffect(0x43,-1,0,1);
     s->selection.high=6;
     s->selection.middle=255;
     if(s->flags.bits.mode!=0) selection=0; else selection=2;
@@ -76,7 +76,7 @@ void func_ov000_021ae590(void) {
   s->selection.value=(unsigned char)selection;
  }
  if(s->flags.bits.confirm) {
-  func_020371b8(0x3a,-1,0,1);
+  Sound_PlayEffect(0x3a,-1,0,1);
   s->selection.middle=255;
   s->selection.high++;
  }

@@ -5,10 +5,10 @@ struct Stat { int value; char pad[40]; };
 extern struct Stat data_ov002_022cd468[][5];
 extern struct Stat data_ov002_022cd470[][5];
 extern struct Stat data_ov002_022cd464[][5];
-extern int func_ov002_021b9dec(int player, int slot);
+extern int Ov002_GetSlotCardId(int player, int slot);
 int func_ov002_022837f8(int player, int source, int target) {
     int result;
-    switch (func_ov002_021b9dec(player, source)) {
+    switch (Ov002_GetSlotCardId(player, source)) {
     case 0x1524: case 0x15e0: case 0x17d7: case 0x17d8: case 0x1823: case 0x1829:
         result = 0;
         if (data_ov002_022cf08c.players[(1-player)&1].slots[target].active != 0) return result;

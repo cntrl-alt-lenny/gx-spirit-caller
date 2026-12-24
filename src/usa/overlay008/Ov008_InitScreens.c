@@ -7,7 +7,7 @@ void Ov008_InitScreens(void) {
     MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
     MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
-    func_02005910();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cba8();
@@ -18,7 +18,7 @@ void Ov008_InitScreens(void) {
     GX_SetBankForSubOBJ(VRAM_D);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d56c(LAYER_DB_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_MAP(15) | BG_256_COLOURS;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | BG_MAP(14) | BG_256_COLOURS;
@@ -38,8 +38,8 @@ void Ov008_InitScreens(void) {
     REG_BG2CNT = (REG_BG2CNT & BGCNT_KEEP) | BG_MAP(30) | BG_TILES(2);
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;
     REG_BG3CNT = (REG_BG3CNT & BGCNT_KEEP) | BG_256_COLOURS;
-    GX_LoadBGPltt(data_020b4634, 0, PALETTE_SIZE);
-    GX_LoadBGPltt(data_020b4634, PALETTE_SIZE, PALETTE_SIZE);
+    GX_LoadBGPltt(gTextPalette, 0, PALETTE_SIZE);
+    GX_LoadBGPltt(gTextPalette, PALETTE_SIZE, PALETTE_SIZE);
     REG_DISPCNT &= ~PLANES_MASK;
     GX_DispOn();
     REG_DB_DISPCNT &= ~PLANES_MASK;

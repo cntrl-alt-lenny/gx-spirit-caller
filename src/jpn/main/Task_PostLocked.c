@@ -19,7 +19,7 @@ typedef struct {
 } manager_t;
 
 extern manager_t data_02104e3c;
-extern void func_0207d284(void *ctx, unsigned short arg);
+extern unsigned short func_0207d284(void *ctx, unsigned short arg);
 extern void func_020067dc(void);
 
 int Task_PostLocked(void *arg0, int arg1, int arg2) {

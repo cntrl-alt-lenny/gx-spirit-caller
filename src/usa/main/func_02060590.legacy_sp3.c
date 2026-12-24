@@ -1,7 +1,7 @@
 struct Self02053e58 { int count; };
 extern void func_02053de4(struct Self02053e58 *self, int idx);
-extern void *func_0205405c(char *s, int index);
-extern int func_020540cc(void *p);
+extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *p);
 extern char *data_0219e438;
 
 typedef union Callback {
@@ -19,8 +19,8 @@ typedef struct Entry {
 void func_02060590(int index, int a, int b, int c, int d) {
     Entry *entry;
     if (index < 0) return;
-    if (index >= func_020540cc(data_0219e438)) return;
-    entry = func_0205405c(data_0219e438, index);
+    if (index >= DArray_GetCount(data_0219e438)) return;
+    entry = DArray_GetItem(data_0219e438, index);
     if (entry->callback.a != 0) {
         switch (entry->type) {
         case 0:

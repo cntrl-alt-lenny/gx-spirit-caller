@@ -19,7 +19,8 @@ name and any number of functions, and a rename needs no new delink.
     linker does it (ARM and Thumb, `bl` and `blx`), and every byte is compared:
     a wrong constant, pool value, callee or offset is a DIFF.
   - Overlays share addresses, so a reference must also reach the module that
-    relocs.txt names. The right address in the wrong overlay is a DIFF.
+    relocs.txt names, its offset (`add:`) included. The right address in the
+    wrong overlay is a DIFF.
   - Data the file owns (.data, .rodata, .ctor, .init) is compared the same way;
     .bss has no bytes, but its names must be where symbols.txt has them.
   - The sections must fill the file's delinks.txt ranges in the right order, and
@@ -941,6 +942,10 @@ def _link_word(word: bytes, kind: int, at: int, to: int, addend: int, thumb: boo
     return None
 
 
+def _signed(offset: int) -> str:
+    return f"{'-' if offset < 0 else '+'}0x{abs(offset):x}" if offset else ""
+
+
 _SETTLE_OVERLAY = ("show from the code which overlay is meant (who loads it, who calls), correct that line of relocs.txt, "
                    "then build the ROM and check its SHA-1")
 
@@ -1178,11 +1183,18 @@ class _Comparison:
             elif len(modules) > 1:
                 self.open.append(f"{where} {name}: a guess, relocs.txt leaves open which of {', '.join(modules)} is meant")
                 self.next[_SETTLE_OVERLAY] = None
+            offset = addend if kind == _ABS32 else 0
+            meant = original.dest_addr + original.offset
+            if (target[1] + offset) & ~1 != meant & ~1 and word == self._original(section.address + at, 4):
+                wrong[at] = f"!{name}"          # the bytes agree, so the line is wrong
+                notes.insert(0, f"{where} {name}{_signed(offset)} is what the original's bytes say, "
+                                f"but relocs.txt says 0x{meant:08x}")
+                continue
             spelled = {n for a in {original.dest_addr, original.dest_addr & ~1}
                        for n in self.names_at.get((module, a), ())}
-            if symbol.section == 0 and spelled and (name not in spelled or (kind == _ABS32 and addend)):
-                notes.append(f"{where} {name}{f'+0x{addend:x}' if kind == _ABS32 else ''} "
-                             f"is {min(spelled, key=len)} in the original")
+            if symbol.section == 0 and spelled and (name not in spelled or offset != original.offset):
+                notes.append(f"{where} {name}{_signed(offset)} "
+                             f"is {min(spelled, key=len)}{_signed(original.offset)} in the original")
         for at in range(address, address + min(size, end - start)):
             if at in self.original_refs and at not in referenced:
                 notes.append(f"+0x{at - address:x} is a plain number, the original has a reference")

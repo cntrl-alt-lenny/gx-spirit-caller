@@ -1,7 +1,7 @@
 /* data_020c69a4 (28 bytes, 4-aligned): string constant.
  * "card/CARD_5tx128_idx.bin" (24 chars + NUL, zero-padded to 28 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_0202ae1c (relocs.txt from:0x0202af28 kind:load
+ * Reader(s): CardData_Load (relocs.txt from:0x0202af28 kind:load
  * to:0x020c69a4).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c69a4-0x020c69c0.

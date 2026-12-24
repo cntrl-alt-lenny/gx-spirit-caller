@@ -13,8 +13,8 @@ struct F02034548 {
 
 extern void func_02031d0c(struct F02034548 *self);
 extern void func_02034388(struct F02034548 *self, int n);
-extern void func_0203268c(void);
-extern void func_0203361c(void);
+extern void *func_0203268c(void);
+extern void func_0203361c(void *);
 
 void func_02034548(struct F02034548 *self) {
     if (self->f30 != 0) {
@@ -22,6 +22,5 @@ void func_02034548(struct F02034548 *self) {
         return;
     }
     func_02034388(self, 0x400);
-    func_0203268c();
-    func_0203361c();
+    func_0203361c(func_0203268c());
 }

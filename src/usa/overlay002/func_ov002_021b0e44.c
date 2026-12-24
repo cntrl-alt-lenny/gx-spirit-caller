@@ -1,4 +1,4 @@
-extern unsigned int func_0202b86c(int id);
+extern unsigned int Card_GetIcon(int id);
 extern struct {
     char pad[0xd58];
     int id;
@@ -7,7 +7,7 @@ extern struct {
 } data_ov002_022d008c;
 
 int func_ov002_021b0e44(void) {
-    if (func_0202b86c(data_ov002_022d008c.id) == 3) {
+    if (Card_GetIcon(data_ov002_022d008c.id) == 3) {
         switch (data_ov002_022d008c.id) {
         case 0x130d: case 0x130e: case 0x13f3: case 0x149d: case 0x1842:
             return 1 - data_ov002_022d008c.side;

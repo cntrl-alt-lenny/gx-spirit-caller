@@ -4,7 +4,7 @@
 
 extern int  data_0219b328;
 extern int  data_0219b384;
-extern int  func_0203aae8(int a0);
+extern void func_0203aae8(int a0);
 
 void func_0203ab9c(int a0)
 {

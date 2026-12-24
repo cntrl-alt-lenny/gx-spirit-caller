@@ -3,8 +3,8 @@ typedef struct {
     int f_198;
 } obj_t;
 
-extern int func_02057ffc(void *ctx, void *buf, char *s);
-extern void func_02057fc4(void *self, void *buf, int value);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern int Gpi_AppendInt(void *self, void *buf, int value);
 
 extern char data_021006b0[];
 extern char data_021006c8[];
@@ -14,12 +14,12 @@ extern char data_021006dc[];
 int func_0205a078(void *self, int arg1, int arg2) {
     obj_t *obj = *(obj_t **)self;
 
-    func_02057ffc(self, (char *)obj + 0x1f4, data_021006b0);
-    func_02057fc4(self, (char *)obj + 0x1f4, obj->f_198);
-    func_02057ffc(self, (char *)obj + 0x1f4, data_021006c8);
-    func_02057fc4(self, (char *)obj + 0x1f4, arg1);
-    func_02057ffc(self, (char *)obj + 0x1f4, data_021006d4);
-    func_02057fc4(self, (char *)obj + 0x1f4, arg2);
-    func_02057ffc(self, (char *)obj + 0x1f4, data_021006dc);
+    Gpi_AppendString(self, (char *)obj + 0x1f4, data_021006b0);
+    Gpi_AppendInt(self, (char *)obj + 0x1f4, obj->f_198);
+    Gpi_AppendString(self, (char *)obj + 0x1f4, data_021006c8);
+    Gpi_AppendInt(self, (char *)obj + 0x1f4, arg1);
+    Gpi_AppendString(self, (char *)obj + 0x1f4, data_021006d4);
+    Gpi_AppendInt(self, (char *)obj + 0x1f4, arg2);
+    Gpi_AppendString(self, (char *)obj + 0x1f4, data_021006dc);
     return 0;
 }

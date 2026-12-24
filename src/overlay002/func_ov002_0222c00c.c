@@ -12,7 +12,7 @@ struct Arg {
 
 extern int data_ov002_022ce288[];
 
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_0226b258(int player, int slot);
 
 int func_ov002_0222c00c(struct Arg *arg)
@@ -34,7 +34,7 @@ int func_ov002_0222c00c(struct Arg *arg)
         func_ov002_0226b258(p, idx);
         return 0x7f;
     case 0x7f:
-        func_ov002_021d59cc(p, idx, arg->id, 3, (u16)(data_ov002_022cf16c.replyValues[0] * 200));
+        Ov002_QueueAddSlotEffect(p, idx, arg->id, 3, (u16)(data_ov002_022cf16c.replyValues[0] * 200));
         return 0;
     default:
         return 0;

@@ -11,7 +11,7 @@ typedef struct {
 } Obj;
 typedef struct { char pad[0x2c]; short start,end,value,pad32,counter; } State;
 extern State data_0219a80c;
-extern short data_020bee8c[];
+extern short gSinCosTable[];
 extern int data_020c67ec[];
 extern int func_020231f0(blob48_02023244_t *dst);
 extern void MTX_RotX33_(S0208b190 *p,int b,int a);
@@ -32,11 +32,11 @@ int func_02025a2c(Obj *o) {
  *(volatile int *)0x04000470=x; *(volatile int *)0x04000470=y; *(volatile int *)0x04000470=z; }
  if(o->rx || o->ry || o->rz) {
   a=(unsigned short)(o->rz<<4);
-  if(a) { a>>=4; MTX_RotZ33_(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); G3_MultMtx33((int)&rot); }
+  if(a) { a>>=4; MTX_RotZ33_(&rot,gSinCosTable[a*2],gSinCosTable[a*2+1]); G3_MultMtx33((int)&rot); }
   a=(unsigned short)(o->ry<<4);
-  if(a) { a>>=4; MTX_RotY33_(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); G3_MultMtx33((int)&rot); }
+  if(a) { a>>=4; MTX_RotY33_(&rot,gSinCosTable[a*2],gSinCosTable[a*2+1]); G3_MultMtx33((int)&rot); }
   a=(unsigned short)(o->rx<<4);
-  if(a) { a>>=4; MTX_RotX33_(&rot,data_020bee8c[a*2],data_020bee8c[a*2+1]); G3_MultMtx33((int)&rot); }
+  if(a) { a>>=4; MTX_RotX33_(&rot,gSinCosTable[a*2],gSinCosTable[a*2+1]); G3_MultMtx33((int)&rot); }
  }
  if(o->sx!=0x1000 || o->sy!=0x1000 || o->sz!=0x1000) {
   int x=o->sx,z=o->sz,y=o->sy;

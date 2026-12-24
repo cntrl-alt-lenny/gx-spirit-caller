@@ -1,11 +1,11 @@
-extern unsigned short func_02019000(void);
-extern unsigned int func_020190f0(void);
-extern int func_02013964(int x);
-extern void func_02009f34(void);
-extern int func_02009a4c(int n);
-extern void func_02009a94(int n);
+extern unsigned short SysWork_GetDay(void);
+extern unsigned int SysWork_GetTime(void);
+extern int Time_GetSlot(int x);
+extern void PackShop_SellSome(void);
+extern int Pack_TakeNewMark(int n);
+extern void Pack_DrawRarities(int n);
 extern void Ov008_CountCollected(void);
-extern unsigned char data_02104e6c[];
+extern unsigned char gSave[];
 typedef struct { char pad[0xc8]; unsigned short mode; } Mode; extern Mode data_0210586c;
 typedef struct { char pad[0x848]; int old, now; } Times; extern Times data_02105e6c;
 typedef struct { char pad[0x5c]; unsigned short flags; } Flags; extern Flags data_0210666c;
@@ -27,24 +27,24 @@ void Ov008_LoadPacks(void) {
     int old;
     int count = 0;
     unsigned char *p;
-    old = func_02019000();
-    now = func_020190f0();
-    if (func_02013964(now) >= 8 && !(data_0210666c.flags & 0x8000)) {
-        func_02009f34();
+    old = SysWork_GetDay();
+    now = SysWork_GetTime();
+    if (Time_GetSlot(now) >= 8 && !(data_0210666c.flags & 0x8000)) {
+        PackShop_SellSome();
         (data_0210666c.flags)++;
         data_0210666c.flags |= 0x8000;
     }
-    if (func_02013964(now) >= 11 && !(data_0210666c.flags & 0x4000)) {
-        func_02009f34();
+    if (Time_GetSlot(now) >= 11 && !(data_0210666c.flags & 0x4000)) {
+        PackShop_SellSome();
         (data_0210666c.flags)++;
         data_0210666c.flags |= 0x4000;
     }
-    for (i=0, p=data_02104e6c; i<26; p+=0x1c,i++) {
-        func_02009a4c(i+1);
+    for (i=0, p=gSave; i<26; p+=0x1c,i++) {
+        Pack_TakeNewMark(i+1);
         if (gOv008_Shop.bits & (1<<i)) {
             out->id=i+1;
             out->value=150;
-            if (((*(unsigned int *)(data_02104e6c+0xa64) & 0x1f00000)>>20)==10) {
+            if (((*(unsigned int *)(gSave+0xa64) & 0x1f00000)>>20)==10) {
                 int dec=0;
                 switch (data_0210586c.mode) {
                 case 0: dec=4; break;
@@ -69,11 +69,11 @@ void Ov008_LoadPacks(void) {
         unsigned char *q;
         Entry *out2;
         out2=(Entry *)data_ov008_021b2670;
-        q=data_02104e6c;
+        q=gSave;
         int j;
         for(j=0;j<26;j++,q+=0x1c) {
             if (gOv008_Shop.bits&(1<<j)) {
-                func_02009a94(j+1);
+                Pack_DrawRarities(j+1);
                 out2->c=*(int *)(q+0x1570);
                 out2->d=*(int *)(q+0x1574);
                 out2->e=*(int *)(q+0x1578);

@@ -22,7 +22,7 @@ struct F02207250_Self {
     struct F02207250_F14 f14;
 };
 
-extern int func_0202e1e0(int x);
+extern int Card_IsMonster(int x);
 
 int func_ov002_02207160(struct F02207250_Self *self) {
     if (self->f2.tag6 == 0x16) {
@@ -32,7 +32,7 @@ int func_ov002_02207160(struct F02207250_Self *self) {
         if (self->f14.kind != 0xe) {
             return 0;
         }
-        return func_0202e1e0(data_ov002_022cf08c.records[self->f14.idx].id) != 0;
+        return Card_IsMonster(data_ov002_022cf08c.records[self->f14.idx].id) != 0;
     }
     return 0;
 }

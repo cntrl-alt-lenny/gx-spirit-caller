@@ -16,9 +16,9 @@ typedef struct Obj {
 typedef struct { int type,id,mode; } Query;
 extern void Task_InvokeLocked(void *p);
 extern int Task_PostLocked(void *arg0,int arg1,int arg2);
-extern int func_02021cd8(Obj *);
+extern int ScriptObject_RunCommand(Obj *);
 extern void *func_02022290(int);
-extern int func_020224c0(void *base, int mode, int val);
+extern int ScriptObject_ReadOperand(void *base, int mode, int val);
 extern int func_02022644(Entry **,State *,Vec *);
 extern int func_0202290c(char *,State *,Vec *);
 extern int func_02022d54(Query *);
@@ -37,18 +37,18 @@ int func_0202884c(Obj *o) {
  int stop=0;
  u32 *start=o->script;
 
- while (!stop && !func_02021cd8(o)) {
+ while (!stop && !ScriptObject_RunCommand(o)) {
   Vec *pos=&o->pos;
   u32 w;
   u32 *s=o->script;
   w=*s;
   switch(w>>24) {
   case 0x80: {
-   Arg *a=(Arg *)o->script[1]+func_020224c0(o,(w>>16)&255,(u16)w);
+   Arg *a=(Arg *)o->script[1]+ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);
    func_0202928c(o,a); o->arg=a; o->script+=2; break;
   }
   case 0x81: {
-   int i=func_020224c0(o,(w>>16)&255,(u16)w);
+   int i=ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);
    int x=o->script[2], y=o->script[3];
    Arg *a=(Arg *)o->script[1]+i;
    Arg copy=*a;
@@ -57,12 +57,12 @@ int func_0202884c(Obj *o) {
    func_0202928c(o,&copy); o->arg=a; o->script+=4; break;
   }
   case 0x82: {
-   int i=func_020224c0(o,(w>>16)&255,(u16)w);
+   int i=ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);
    Input *a=(Input *)o->script[1]+i;
    func_020296cc(o,a,-1); o->input=a; o->script+=2; break;
   }
   case 0x83: {
-   int i=func_020224c0(o,(w>>16)&255,(u16)w);
+   int i=ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);
    int x=o->script[2],y=o->script[3];
    Input *a=(Input *)o->script[1]+i;
    Input copy=*a;
@@ -71,7 +71,7 @@ int func_0202884c(Obj *o) {
    func_020296cc(o,&copy,-1); o->input=a; o->script+=4; break;
   }
   case 0x84: {
-   int i=func_020224c0(o,(w>>16)&255,(u16)w);
+   int i=ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);
    Input *a=(Input *)o->script[1]+i;
    func_020296cc(o,a,(short)o->script[2]); o->input=a; o->script+=3; break;
   }
@@ -86,36 +86,36 @@ int func_0202884c(Obj *o) {
    if(o->b2) func_02029458(o); else func_020298f8(o);
    o->script++;break;
   }
-  case 0x87: o->screen=func_020224c0(o,(w>>16)&255,(u16)w);o->script++;break;
-  case 0x88: o->b1=(u16)func_020224c0(o,(w>>16)&255,(u16)w);o->script++;break;
+  case 0x87: o->screen=ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);o->script++;break;
+  case 0x88: o->b1=(u16)ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);o->script++;break;
   case 0x89:
-   pos->x=(short)func_020224c0(o,(w>>16)&255,(u16)s[1])<<4;
-   pos->y=(short)func_020224c0(o,(o->script[0]>>16)&255,(u16)(o->script[1]>>16))<<4;
+   pos->x=(short)ScriptObject_ReadOperand(o,(w>>16)&255,(u16)s[1])<<4;
+   pos->y=(short)ScriptObject_ReadOperand(o,(o->script[0]>>16)&255,(u16)(o->script[1]>>16))<<4;
    o->state.v=*pos;o->script+=3;break;
   case 0x8a: if(func_02022644((Entry **)o,&o->state,pos)) stop=1;break;
   case 0x8b: {
-   int a=func_020224c0(o,(w>>16)&255,(u16)s[1]);
-   int b=func_020224c0(o,(o->script[0]>>16)&255,(u16)(o->script[1]>>16));
+   int a=ScriptObject_ReadOperand(o,(w>>16)&255,(u16)s[1]);
+   int b=ScriptObject_ReadOperand(o,(o->script[0]>>16)&255,(u16)(o->script[1]>>16));
    o->h18e=a;o->h190=b;o->script+=2;break;
   }
-  case 0x8c: o->b3=(u16)func_020224c0(o,(w>>16)&255,(u16)w);o->script++;break;
-  case 0x8d: o->b5=(u16)func_020224c0(o,(w>>16)&255,(u16)w);o->script++;break;
+  case 0x8c: o->b3=(u16)ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);o->script++;break;
+  case 0x8d: o->b5=(u16)ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);o->script++;break;
   case 0x8e: {
-   int a=(short)func_020224c0(o,(w>>20)&15,(u16)s[2]);
-   int b=func_020224c0(o,(o->script[0]>>16)&15,(u16)(o->script[2]>>16));
+   int a=(short)ScriptObject_ReadOperand(o,(w>>20)&15,(u16)s[2]);
+   int b=ScriptObject_ReadOperand(o,(o->script[0]>>16)&15,(u16)(o->script[2]>>16));
    func_02029b6c(o,(u16)o->script[1],(u16)(o->script[1]>>16),a,b);o->script+=3;break;
   }
   case 0x8f: {
-   int a=(short)func_020224c0(o,(w>>20)&15,(u16)w);
-   int b=func_020224c0(o,(o->script[0]>>16)&15,(u16)o->script[1]);
+   int a=(short)ScriptObject_ReadOperand(o,(w>>20)&15,(u16)w);
+   int b=ScriptObject_ReadOperand(o,(o->script[0]>>16)&15,(u16)o->script[1]);
    func_02029c30(o,a,b);o->script+=2;break;
   }
-  case 0x90: o->h8c=func_020224c0(o,(w>>16)&255,(u16)w);o->script++;break;
+  case 0x90: o->h8c=ScriptObject_ReadOperand(o,(w>>16)&255,(u16)w);o->script++;break;
   case 0x4e:
    switch((w>>16)&15) {
    case 0: o->name=(void *)s[1];o->script+=2;break;
-   case 1: { int i=func_020224c0(o,(w>>20)&15,(u16)w);o->name=((void **)o->script[1])[i];o->script+=2;break; }
-   case 2: o->name=func_02022290(func_020224c0(o,(w>>20)&15,(u16)w));o->script++;break;
+   case 1: { int i=ScriptObject_ReadOperand(o,(w>>20)&15,(u16)w);o->name=((void **)o->script[1])[i];o->script+=2;break; }
+   case 2: o->name=func_02022290(ScriptObject_ReadOperand(o,(w>>20)&15,(u16)w));o->script++;break;
    }
    func_02029624(o);break;
   case 0x6b: o->script=s+4;break;
@@ -124,16 +124,16 @@ int func_0202884c(Obj *o) {
    else {
     int y=o->b2?o->y:o->yy;
     offset=s[1]; int size=s[2]*2;
-    int a=func_020224c0(o,(w>>16)&255,(u16)s[3]);
-    int b=func_020224c0(o,(o->script[0]>>16)&255,(u16)(o->script[3]>>16));
-    int c=func_020224c0(o,(o->script[0]>>16)&255,(u16)o->script[4]);
+    int a=ScriptObject_ReadOperand(o,(w>>16)&255,(u16)s[3]);
+    int b=ScriptObject_ReadOperand(o,(o->script[0]>>16)&255,(u16)(o->script[3]>>16));
+    int c=ScriptObject_ReadOperand(o,(o->script[0]>>16)&255,(u16)o->script[4]);
     void *p=(void *)Task_PostLocked((void *)size,4,0);
     MIi_CpuClear16((u16)(a|(b<<5)|(c<<10)),(int)p,size);
     func_02029c80(o,p,y+(int)offset,size);Task_InvokeLocked(p);o->script+=5;
    } break;
   case 0x6d: {
-   int a=func_020224c0(o,(w>>20)&15,(u16)s[1]);
-   int b=(short)func_020224c0(o,(o->script[0]>>16)&15,(u16)(o->script[1]>>16));
+   int a=ScriptObject_ReadOperand(o,(w>>20)&15,(u16)s[1]);
+   int b=(short)ScriptObject_ReadOperand(o,(o->script[0]>>16)&15,(u16)(o->script[1]>>16));
    func_02029d40(o,a,b);o->script+=2;break;
   }
   case 0x6e: if(o->b6) stop=1;else o->script=s+1;break;

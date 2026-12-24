@@ -4,11 +4,11 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern int data_021023bc;
+extern int gGxDmaChannel;
 
 void GX_LoadBG1Char(void *a, int b, u32 c) {
     u8 *p = G2_GetBG1CharPtr();
-    int handle = data_021023bc;
+    int handle = gGxDmaChannel;
     if (handle != -1 && c > 0x30) {
         MI_DmaCopy32(handle, a, p + b, c);
     } else {

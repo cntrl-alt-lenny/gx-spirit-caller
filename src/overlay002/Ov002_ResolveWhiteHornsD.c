@@ -1,0 +1,53 @@
+#include "game/ov002_duel.h"
+
+struct Node0223def4 {
+    u16 f0;
+    u16 player:1; u16 slot:5; u16 rest2:10;
+    u16 rest4:6; u16 value:9; u16 top4:1;
+    u16 rest6:8; u16 count:8;
+    u16 arr8[5]; u16 f18;
+};
+struct State { char pad[0x5a8]; int phase; int count; };
+extern struct State data_ov002_022ce288;
+
+extern int Ov002_CanRemoveFromGrave(int arg0,int arg1);
+extern int Ov002_FindCard(int arg);
+extern void *Ov002_GetCardWord(int player,int kind,int extra);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0,void *arg1,int arg2);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *self,int idx);
+int Ov002_ResolveWhiteHornsD(struct Node0223def4 *self) {
+    switch(data_ov002_022ce288.phase) {
+    case 128:
+        if (!Ov002_CanRemoveFromGrave(self->player,1-self->player)) return 0;
+        data_ov002_022ce288.count=0;
+        if (self->count) {
+            int i;
+            func_ov002_021e2b3c();
+            for (i=self->count-1;i>=0;i--) {
+                u32 packed=Ov002_FindCard(Ov002_GetTargetCopy(self,i));
+                int kind=(unsigned char)((u16)packed >> 8);
+                if (kind==14) {
+                    Ov002CardWord *key=Ov002_GetCardWord((unsigned char)packed,kind,(u16)(packed>>16));
+                    Ov002_QueueRemoveFromPlayByGraveCopy(key->player,key,self->player != key->player);
+                    data_ov002_022ce288.count++;
+                }
+            }
+            func_ov002_021e2c5c();
+        }
+        return 127;
+    case 127:
+        {
+            int player=self->player;
+            int slot=self->slot;
+            Ov002CardWord *key = &data_ov002_022cf16c.players[player&1].slots[slot].card;
+            if (self->value != key->index*2+key->player) return 0;
+            if (data_ov002_022cf16c.players[player&1].slots[slot].active==0) return 0;
+            Ov002_QueueAddSlotEffect(player,slot,self->f0,3,(u16)(data_ov002_022ce288.count*300));
+            return 0;
+        }
+    }
+    return 0;
+}

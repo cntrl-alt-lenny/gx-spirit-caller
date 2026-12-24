@@ -2,7 +2,7 @@
  * base arg0*16 into a local index buffer, Fisher-Yates shuffle it, then
  * pick the buf[j] that maximizes callback(arg0, buf[j]) (first-found max
  * wins ties, randomized by the prior shuffle). Returns -1 if no bits set. */
-extern unsigned int func_ov002_021afff0(unsigned int x);
+extern unsigned int Ov002_Random(unsigned int x);
 
 int func_ov002_0228c754(int arg0, unsigned int mask, int (*callback)(int, int)) {
     int buf[11];
@@ -23,7 +23,7 @@ int func_ov002_0228c754(int arg0, unsigned int mask, int (*callback)(int, int)) 
     }
 
     for (i = count - 1; i > 0; i--) {
-        int r = (int)func_ov002_021afff0((unsigned int)(i + 1));
+        int r = (int)Ov002_Random((unsigned int)(i + 1));
         int t = buf[i];
         buf[i] = buf[r];
         buf[r] = t;

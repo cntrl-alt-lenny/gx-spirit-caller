@@ -12,7 +12,7 @@
  *     bx    lr
  */
 
-extern int *SOCLi_SocketGetNextPtr(int x);
+extern int *SOCLi_SocketGetNextPtr(int, void *);
 
 typedef struct {
     char _pad[0x7c];
@@ -20,7 +20,7 @@ typedef struct {
 } state_0206e530_t;
 
 int *SOCLi_SocketUnregisterList(int x, state_0206e530_t *p) {
-    int *r = SOCLi_SocketGetNextPtr(x);
+    int *r = SOCLi_SocketGetNextPtr(x, p);
     if (r != 0) *r = p->f_7c;
     return r;
 }

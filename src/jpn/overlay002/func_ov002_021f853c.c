@@ -8,11 +8,11 @@ extern int data_ov002_022cd664[];
 extern int func_ov002_021f4994(struct Obj *, int);
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_022106c4(int a, int b, int c);
-extern void func_ov002_022903f0(int, int, int (*)(int,int,int));
+extern void Ov002_AiPickTarget(int, int, int (*)(int,int,int));
 extern void func_ov002_02259204(int arg0);
-extern int func_ov002_0225930c(void);
-extern void func_ov002_021e269c(int arg0, int arg1);
-extern void func_ov002_021d70f0(int,int,int);
+extern int Ov002_IsTargetPicked(void);
+extern void Ov002_QueueShowHandCard(int arg0, int arg1);
+extern void Ov002_QueueMoveCopyHandToDeck(int,int,int);
 int func_ov002_021f853c(struct Obj *self, int arg) {
     switch (data_ov002_022ce1a8.step) {
     default: {
@@ -24,19 +24,19 @@ int func_ov002_021f853c(struct Obj *self, int arg) {
     case 10:
         func_ov002_021ae320(self->side, 0x4c);
         if (data_ov002_022cd664[self->side] == 1)
-            func_ov002_022903f0(self->side, 2, func_ov002_022106c4);
+            Ov002_AiPickTarget(self->side, 2, func_ov002_022106c4);
         else
             func_ov002_02259204((int)func_ov002_022106c4);
         data_ov002_022ce1a8.step++;
         return 0;
     case 11:
-        if (func_ov002_0225930c() != 0) {
+        if (Ov002_IsTargetPicked() != 0) {
             int side = data_ov002_022cf08c.selectedPlayer;
             int index = data_ov002_022cf08c.selectedIndex;
             Ov002Player *player = &data_ov002_022cf08c.players[side & 1];
             Ov002CardWord *card = &player->hand[index];
-            func_ov002_021e269c(side, card->index * 2 + card->player);
-            func_ov002_021d70f0(side, index, 0);
+            Ov002_QueueShowHandCard(side, card->index * 2 + card->player);
+            Ov002_QueueMoveCopyHandToDeck(side, index, 0);
             return 1;
         }
         data_ov002_022ce1a8.step--;

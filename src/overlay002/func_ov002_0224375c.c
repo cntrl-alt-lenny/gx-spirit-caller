@@ -9,13 +9,13 @@ struct Obj0224375c {
     s32 field14;       /* [0x14] */
 };
 
-extern int  func_ov002_021b947c(int v);
+extern int  Ov002_FindCard(int v);
 extern void func_ov002_0223de04(void *obj, int a1, int a2, int a3);
 
 int func_ov002_0224375c(struct Obj0224375c *obj)
 {
     int x = obj->field14;
-    int r = func_ov002_021b947c((unsigned)(x << 0x17) >> 0x17);   /* :9 zero-ext of field14 low bits */
+    int r = Ov002_FindCard((unsigned)(x << 0x17) >> 0x17);   /* :9 zero-ext of field14 low bits */
     int hi = ((int)((unsigned)(r << 0x10) >> 0x10) >> 8) & 0xff;
     if (hi == 0xe) {
         func_ov002_0223de04(obj,

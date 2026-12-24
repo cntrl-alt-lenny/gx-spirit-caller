@@ -18,15 +18,15 @@ typedef struct {
     int f120;
 } Core;
 typedef struct { int f0; int f4; } Other;
-extern Core data_021a84c0;
-extern Other data_021a63d0;
-extern void func_02000b60();
+extern Core gCartridgeState;
+extern Other gOsThreadInfo;
+extern void func_02000b60(int unused0);
 extern void func_02093bfc(void);
-extern int CARD_CheckEnabled(void);
+extern void CARD_CheckEnabled(void);
 extern void func_0209c364(int a);
 extern int CARDi_Request(Core *p, int mode, int count);
 int CARD_IdentifyBackup(int a) {
-    Core *p = &data_021a84c0;
+    Core *p = &gCartridgeState;
     int irq;
     void (*callback)(void *);
     void *argument;
@@ -42,7 +42,7 @@ int CARD_IdentifyBackup(int a) {
     p->argument = 0;
     OS_RestoreIrq(irq);
     func_0209c364(a);
-    data_021a84c0.f104 = data_021a63d0.f4;
+    gCartridgeState.f104 = gOsThreadInfo.f4;
     CARDi_Request(p, 2, 1);
     p->head->fc = 0;
     p->head->f10 = &p->f120;

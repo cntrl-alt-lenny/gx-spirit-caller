@@ -1,5 +1,5 @@
 /* game/friend.h: a Wi-Fi friend as saved. Overlay 4 (Wi-Fi) fills the records in, and overlay 16
- * (friend menu) shows them. func_020092e0 loads all 60 and func_02009494 saves them. */
+ * (friend menu) shows them. Save_ReadFriends loads all 60 and Save_WriteFriends saves them. */
 #ifndef GAME_FRIEND_H_
 #define GAME_FRIEND_H_
 

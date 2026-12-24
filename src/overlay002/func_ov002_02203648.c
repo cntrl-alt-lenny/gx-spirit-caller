@@ -16,8 +16,8 @@ struct F02203648_Self {
     struct F02203648_F2 f2;
 };
 
-extern int func_ov002_021bcd80(unsigned int bit0, int mask);
+extern int Ov002_CountTributableMonstersExcept(unsigned int bit0, int mask);
 
 int func_ov002_02203648(struct F02203648_Self *self) {
-    return func_ov002_021bcd80(self->f2.bit0, ~0) > 1;
+    return Ov002_CountTributableMonstersExcept(self->f2.bit0, ~0) > 1;
 }

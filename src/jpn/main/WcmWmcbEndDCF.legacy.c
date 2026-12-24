@@ -4,7 +4,7 @@
  * and 3 share one simple block; cases 2, 4, and out-of-range (>4,
  * via the addls fallthrough) all share another (S-2: default/last-
  * numbered cases grouped at the end of the switch to match the jump
- * table's actual body layout, same convention as func_0200111c.c).
+ * table's actual body layout, same convention as Scene_FollowStoryFromAcademy.c).
  *
  * legacy (sp2p3) routing: every exit is a separate pop{lr}+bx lr
  * (2-step, Style A) in the .s, not a fused pop{regs,pc}.
@@ -17,25 +17,26 @@ typedef struct {
     unsigned short state;
 } Obj_0207a1dc_t;
 
-extern void *data_021a07ac;
-extern int WcmWmcbDisconnect(void);
-extern int WcmNotify(int a, void *b, int c, int d);
+extern void *gWcmWork;
+extern void WcmWmcbDisconnect(void *self);
+extern void WcmNotify(int a, void *b, int c, int d);
 extern int WM_Disconnect(void *fn, int x);
 
-int WcmWmcbEndDCF(Obj_0207a1dc_t *a) {
+void WcmWmcbEndDCF(Obj_0207a1dc_t *a) {
     switch (a->state) {
     case 0: {
         int result;
 
-        if (*(int *) ((char *) data_021a07ac + 0x2000 + 0x260) == 0xc) {
+        if (*(int *) ((char *) gWcmWork + 0x2000 + 0x260) == 0xc) {
             WcmSetPhase(0xa);
-            return WcmWmReset();
+            WcmWmReset();
+            return;
         }
 
         result = WM_Disconnect((void *) WcmWmcbDisconnect, 0);
 
         if (result == 2) {
-            return result;
+            return;
         }
         if (result == 3) {
             goto case0_mode_a;
@@ -45,26 +46,31 @@ int WcmWmcbEndDCF(Obj_0207a1dc_t *a) {
         }
 
         WcmSetPhase(0xc);
-        return WcmNotify(1, (char *) data_021a07ac + 0x2140, 0, 0x8b4);
+        WcmNotify(1, (char *) gWcmWork + 0x2140, 0, 0x8b4);
+        return;
 
     case0_mode_a:
         WcmSetPhase(0xa);
-        return WcmWmReset();
+        WcmWmReset();
+        return;
 
     case0_other:
         WcmSetPhase(0xb);
-        return WcmNotify(7, (char *) data_021a07ac + 0x2140, 0, 0x8c0);
+        WcmNotify(7, (char *) gWcmWork + 0x2140, 0, 0x8c0);
+        return;
     }
 
     case 1:
     case 3:
         WcmSetPhase(0xa);
-        return WcmWmReset();
+        WcmWmReset();
+        return;
 
     default:
     case 2:
     case 4:
         WcmSetPhase(0xb);
-        return WcmNotify(7, (char *) data_021a07ac + 0x2140, 0, 0x8d3);
+        WcmNotify(7, (char *) gWcmWork + 0x2140, 0, 0x8d3);
+        return;
     }
 }

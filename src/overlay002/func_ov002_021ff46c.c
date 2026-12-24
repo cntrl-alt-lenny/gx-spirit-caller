@@ -8,7 +8,7 @@ typedef struct {
     unsigned short pad15 : 1;
 } S021ff3bc;
 extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
-extern int func_ov002_022536e8(void *self, int arg1, int arg2);
+extern int Ov002_CountListableCards(void *self, int arg1, int arg2);
 
 int func_ov002_021ff46c(S021ff3bc *p, int unused1) {
     int xorbit = p->bit0 ^ p->bit14;
@@ -17,7 +17,7 @@ int func_ov002_021ff46c(S021ff3bc *p, int unused1) {
     i = 0;
     if (i < data_ov002_022cf16c.players[xorbit & 1].handCount) {
         do {
-            if (func_ov002_022536e8(xorbit, p->w0, i) != 0) return 1;
+            if (Ov002_CountListableCards(xorbit, p->w0, i) != 0) return 1;
             i++;
         } while (i < data_ov002_022cf16c.players[xorbit & 1].handCount);
     }

@@ -6,7 +6,7 @@ extern Pair data_ov002_022d28fc[];
 extern int data_ov002_022d1af8[];
 extern void *func_ov002_022a6324(char *base, int idx, int type, int sub);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, void *arg);
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 static inline int pack(int high, int low) { unsigned short a = high; unsigned short b = low; return (a << 16) | b; }
 static inline int contains(Pair *p, int i, int id) {
     for (; i < 16; i++, p++) {
@@ -47,9 +47,9 @@ int func_ov002_022bbe88(char *self) {
     case 1: {
         Pair *p = data_ov002_022d28fc;
         if (((unsigned short)*(int *)(self + 0xc58) >> 8) & 255) {
-            if (*(int *)(self + 0xc64) == 27) func_02037208(0x58, -1, 0, 1);
+            if (*(int *)(self + 0xc64) == 27) Sound_PlayEffect(0x58, -1, 0, 1);
         } else {
-            if (*(int *)(self + 0xc64) == 72) func_02037208(0x59, -1, 0, 1);
+            if (*(int *)(self + 0xc64) == 72) Sound_PlayEffect(0x59, -1, 0, 1);
         }
         if (contains(p, 0, *(int *)(self + 0xd0c) == 0 ? 15 : 63)) break;
         *(int *)(self + 0xc60) = 2;

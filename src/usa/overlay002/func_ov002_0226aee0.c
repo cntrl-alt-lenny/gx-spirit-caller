@@ -1,5 +1,6 @@
 /* func_ov002_0226aee0: u16-zext two-arg tail-call shim, selector 7.
- * Same shape as af38 (mov r1,#7) but BOTH args zext'd (vs afb4's single).
+ * Same shape as func_ov002_0226ae48 (selector 3);
+ * func_ov002_0226aec4 (selector 7) has one zero-extended argument, here both are.
  * func_ov002_0226ac08(arg0, 7, (u16)arg1, (u16)arg2). */
 
 typedef unsigned short u16;

@@ -11,7 +11,7 @@ extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
 
 extern int func_ov002_021ae584(int x);
-extern unsigned int func_ov002_021afff0(unsigned int x);
+extern unsigned int Ov002_Random(unsigned int x);
 extern void func_ov002_021d92f0(int a,int b,int c);
 extern void func_ov002_0226b13c(int arg0,int arg1,int arg2,int arg3);
 int func_ov002_02235858(struct Node *self) {
@@ -22,7 +22,7 @@ int func_ov002_02235858(struct Node *self) {
  if(data_ov002_022cf08c.players[player&1].slots[slot].active==0) return 0;
  switch(data_ov002_022ce1a8.phase) {
  case 128:
-  if(data_ov002_022cd664[player]==1) data_ov002_022cf08c.dialogResult=func_ov002_021afff0(2);
+  if(data_ov002_022cd664[player]==1) data_ov002_022cf08c.dialogResult=Ov002_Random(2);
   else func_ov002_021ae584(0x38);
   return 127;
  case 127:

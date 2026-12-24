@@ -1,9 +1,5 @@
-/* func_ov006_021c6ac8: u32 getter at offset 0x10.
- *
- *     ldr r0, [r0, #0x10]
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c6ac8(void *p) {
-    return *(int *)((char *)p + 0x10);
+int Ov006_IsInfoSecondView(CardInfo *info) {
+    return info->isSecondView;
 }

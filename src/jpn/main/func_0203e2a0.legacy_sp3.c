@@ -22,8 +22,8 @@ typedef struct {
 extern void *func_0203c8b0(int a0);
 extern void func_0203e95c(int mode);
 extern int WCM_EndSearchAsync(void);
-extern void WCM_DisconnectAsync(void);
-extern void WCM_TerminateAsync(void);
+extern int WCM_DisconnectAsync(void);
+extern int WCM_TerminateAsync(void);
 extern void func_0203c80c(int a0);
 
 int func_0203e2a0(void) {

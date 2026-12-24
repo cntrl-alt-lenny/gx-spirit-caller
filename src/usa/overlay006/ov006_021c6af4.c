@@ -1,11 +1,7 @@
-/* func_ov006_021c6af4: zero-fill ov006 data + clear obj[0x38], return 1. */
+#include "../game/ov006_core.h"
 
-#include <nitro/mi.h>
-
-extern char data_ov006_0225dd94[];
-
-int func_ov006_021c6af4(void *obj) {
-    Fill32(0, data_ov006_0225dd94, 0x78);
-    *(int *)((char *)obj + 0x38) = 0;
+int Ov006_InitPackInfo(PackInfo *info) {
+    Fill32(0, &gOv006_PackInfo, sizeof(PackInfo));
+    info->pack = 0;
     return 1;
 }

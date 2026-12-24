@@ -3,11 +3,11 @@
  *
  * Sole consumer func_0201ac60.c: `data_020b5a8c + (idx-1)*6` (computed,
  * runtime-variable stride). Bound proven code-side by the enumerator
- * func_0201ac1c.c (`if (n >= 8) return 0; for (i=n;i<8;i++) ...`), which
+ * SysWork_GetNextMapMark.c (`if (n >= 8) return 0; for (i=n;i<8;i++) ...`), which
  * caps every reachable idx to [1,7] -- 7 records, matching 7*6=42 of the
  * 44 declared bytes exactly (the trailing 2 bytes are unreached, 4-byte
  * alignment padding, both zero in the committed literal). The one real
- * dereference site (src/overlay011/func_ov011_021cdc68.s) reads offset 0
+ * dereference site (src/overlay011/ov011_place_people.c) reads offset 0
  * as unsigned (id/key), offsets 2 and 4 as SIGNED halfwords, each <<12
  * before use (fixed-point x/y). NOTE: naming docs label func_0201ac60
  * "Card_GetNamePtr", contradicted

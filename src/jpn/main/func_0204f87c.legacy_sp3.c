@@ -14,13 +14,13 @@ struct State {
 int func_0204f87c(unsigned char **out)
 {
     int i;
-    if (!func_0204987c()) return 0;
+    if (!DwcMatch_GetWork()) return 0;
     MI_CpuFill8(data_0219dbb4, 0, 0x20);
-    for (i = 0; i <= func_0204987c()->unke; i++) {
-        if (!(((struct State *)func_0204987c())->mask &
-              (1 << func_0204987c()->unk2c8[i]))) break;
-        data_0219dbb4[i] = func_0204987c()->unk2c8[i];
+    for (i = 0; i <= DwcMatch_GetWork()->unke; i++) {
+        if (!(((struct State *)DwcMatch_GetWork())->mask &
+              (1 << DwcMatch_GetWork()->unk2c8[i]))) break;
+        data_0219dbb4[i] = DwcMatch_GetWork()->unk2c8[i];
     }
     *out = data_0219dbb4;
-    return func_0204987c()->unke + 1;
+    return DwcMatch_GetWork()->unke + 1;
 }

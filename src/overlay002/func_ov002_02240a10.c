@@ -8,12 +8,12 @@ struct Self02240a10 {
     u16 f6;
 };
 
-extern int func_ov002_022575c8(void *self, int, int);
+extern int Ov002_EffectFitsSlot(void *self, int, int);
 
 int func_ov002_02240a10(struct Self02240a10 *self, int arg1, int arg2) {
     int hb;
 
-    if (func_ov002_022575c8(self, arg1, arg2) == 0) {
+    if (Ov002_EffectFitsSlot(self, arg1, arg2) == 0) {
         return 0;
     }
 
@@ -25,7 +25,7 @@ int func_ov002_02240a10(struct Self02240a10 *self, int arg1, int arg2) {
     case 1:
         {
             u16 packed = (u8)arg1 | ((u16)(u8)arg2 << 8);
-            if (func_ov002_0223de94(self, 0) == packed) {
+            if (Ov002_GetTargetSlot((struct node *)self, 0) == packed) {
                 return 0;
             }
         }

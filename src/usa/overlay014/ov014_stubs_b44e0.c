@@ -2,5 +2,5 @@
 void Ov014_ConstructDialog(int unused0) {
 }
 
-void Ov014_DestructDialog(void) {
+void Ov014_DestructDialog(void *unused) {
 }

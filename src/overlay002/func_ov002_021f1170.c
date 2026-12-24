@@ -8,11 +8,11 @@ struct Self {
     unsigned short value : 9;
     unsigned short : 1;
 };
-extern int func_ov002_021bc8c8(int owner, int player, int idx);
+extern int Ov002_CanTribute(int owner, int player, int idx);
 
 int func_ov002_021f1170(struct Self *self, int player, int idx) {
     Ov002CardWord *slot;
-    if (func_ov002_021bc8c8(self->owner, player, idx) == 0)
+    if (Ov002_CanTribute(self->owner, player, idx) == 0)
         return 0;
     slot = &data_ov002_022cf16c.players[player & 1].slots[idx].card;
     return self->value != slot->index * 2 + slot->player;

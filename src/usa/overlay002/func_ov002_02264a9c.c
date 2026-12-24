@@ -5,10 +5,10 @@ struct Entry { u32 id; int flag; };
 extern struct Entry data_ov002_022c8258[];
 extern int data_ov002_022cd664[];
 extern int func_ov002_021fd72c(u32 packed, u16 value, int extra);
-extern int func_ov002_021b96f4(int a, u32 b);
+extern int Ov002_FindCopyByCardId(int a, u32 b);
 extern int func_ov002_021ae3dc(int self, int idx);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
-extern void func_ov002_021d5a90(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_QueueRemoveSlotEffect(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_02264a9c(u32 self) {
     u32 id;
     u32 packed;
@@ -22,7 +22,7 @@ int func_ov002_02264a9c(u32 self) {
                 id = data_ov002_022c8258[i].id;
                 if (func_ov002_021fd72c(packed | (u16)id, 0, 0)) {
                     if (data_ov002_022cd664[self] == 0 && data_ov002_022c8258[i].flag != 0) {
-                        func_ov002_021ae3dc(250, func_ov002_021b96f4(self, id));
+                        func_ov002_021ae3dc(250, Ov002_FindCopyByCardId(self, id));
                     } else {
                         data_ov002_022cf08c.dialogResult = 1;
                     }
@@ -38,7 +38,7 @@ int func_ov002_02264a9c(u32 self) {
         if (data_ov002_022cf08c.dialogResult) {
             func_ov002_021e2fc4(((self << 31) & 0x80000000) | 0xa500000 | (u16)data_ov002_022c8258[index].id, 0, 0);
         } else {
-            func_ov002_021d5a90(self, 11, data_ov002_022c8258[index].id, 0);
+            Ov002_QueueRemoveSlotEffect(self, 11, data_ov002_022c8258[index].id, 0);
             data_ov002_022cf08c.scanIndex++;
         }
         data_ov002_022cf08c.scanIndex -= 5;

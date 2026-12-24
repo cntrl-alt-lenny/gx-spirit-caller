@@ -4,10 +4,10 @@ typedef struct { u16 id; u16 player:1; u16 unused:5; u16 kind:6; u16 rest:4; u32
 
 extern struct { char pad[0x5b4]; int state; } data_ov002_022ce288;
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021deb84(int arg0, int arg1);
+extern int Ov002_TributeOwnSlots(int arg0, int arg1);
 extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
-extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
-extern int func_ov002_022593f4(void);
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_0229ade0(int a, int b, int c, int d);
 int func_ov002_021faf44(Self *self) {
     int count = 2;
@@ -25,11 +25,11 @@ int func_ov002_021faf44(Self *self) {
         data_ov002_022ce288.state++;
         return 0;
     case 1:
-        func_ov002_0225935c(self->player, 1, (int)func_ov002_021e7584);
+        Ov002_StartSlotSelection(self->player, 1, (int)func_ov002_021e7584);
         data_ov002_022ce288.state++;
         return 0;
     case 2:
-        if (func_ov002_022593f4()) {
+        if (Ov002_IsTargetPicked()) {
             player = data_ov002_022cf16c.selectedPlayer;
             a = data_ov002_022cf16c.selectedArea;
             b = data_ov002_022cf16c.selectedIndex;
@@ -42,7 +42,7 @@ int func_ov002_021faf44(Self *self) {
                 data_ov002_022ce288.state--;
                 return 0;
             }
-            func_ov002_021deb84(self->player, self->masks[0] | (self->masks[1] << 16));
+            Ov002_TributeOwnSlots(self->player, self->masks[0] | (self->masks[1] << 16));
             return 1;
         } else {
             data_ov002_022ce288.state = 0;

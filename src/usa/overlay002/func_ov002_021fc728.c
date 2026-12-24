@@ -8,21 +8,21 @@ typedef struct { int pad; int side; } Context;
 
 extern Context data_ov002_022cd65c;
 
-extern int func_02030c28(int id);
+extern int Card_GetSpellSpeed(int id);
 extern int func_ov002_021b45a4(int id, int tag);
 extern int func_ov002_021b4a84(int a);
 int func_ov002_021fc728(Card *self, Card *other) {
     int side = self->side ^ self->flip;
     if (other) {
-        int value = func_02030c28(self->id);
-        if (value < func_02030c28(other->id)) return 0;
-        if (func_02030c28(self->id) < 2) return 0;
+        int value = Card_GetSpellSpeed(self->id);
+        if (value < Card_GetSpellSpeed(other->id)) return 0;
+        if (Card_GetSpellSpeed(self->id) < 2) return 0;
         if (self->zone >= 5 && self->zone <= 10) {
             unsigned int flags = data_ov002_022cf08c.players[self->side & 1].slots[self->zone].flags;
             if (((flags >> 1) | (flags >> 2)) & 1) return 0;
         }
     } else {
-        if (func_02030c28(self->id) < 2 && self->id != 0x131e && self->id != 0x14d7 && self->id != 0x154c) {
+        if (Card_GetSpellSpeed(self->id) < 2 && self->id != 0x131e && self->id != 0x14d7 && self->id != 0x154c) {
             if (self->tag > 5) {
                 int valid = 0;
                 if (self->zone <= 4) {

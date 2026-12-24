@@ -4,8 +4,7 @@
 typedef struct Callback Callback;
 
 extern void WMi_SetCallbackTable(int idx, int b);
-/* The original supplies only the one payload word consumed by count=1. */
-extern int WMi_SendCommand();
+extern int WMi_SendCommand(int command, unsigned short count, ...);
 typedef struct { int f0; unsigned char *inner; } Obj;
 int WM_Disconnect(void (*callback)(Callback *), unsigned int index) {
     Obj *obj = WMi_GetSystemWork();

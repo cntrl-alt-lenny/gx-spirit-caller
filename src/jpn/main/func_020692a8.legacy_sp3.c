@@ -3,12 +3,10 @@ typedef struct Obj { int state; char pad4[0x484]; void (*cb)(struct Obj *, int, 
 typedef struct { unsigned short family, port; int addr; } Address;
 typedef struct { char pad0[4]; int field_4; char pad1[0x480]; void (*callback)(void *, int, int, int); char pad2[8]; int field_494; } T_0206b7d8;
 extern int data_0219ebec;
-/* The assembly consumes r0 from this wrapper, whose existing C definition is void. */
 extern int func_02054ca0(int a, int b, int c, int d, unsigned char *e, int *f);
-/* This caller supplies a socket, although the existing definition takes void. */
-extern int func_02054dfc(int socket);
+extern int Gs_CloseSocket(int socket);
 extern int func_02054f8c(int a0);
-extern int func_020552bc(void);
+extern int Gs_GetMilliseconds(void);
 extern int func_0206840c(int arg);
 extern void func_0206844c(void *p, unsigned char value);
 extern rec_020684c8_t *func_02068454(int unused, int a, unsigned short b);
@@ -34,8 +32,8 @@ int func_020692a8(Obj *o) {
         }
         } while (func_02054f8c(o->socket) != 0);
     }
-    if ((unsigned int)(func_020552bc() - o->time) > 0x7d0) {
-        func_02054dfc(o->socket);
+    if ((unsigned int)(Gs_GetMilliseconds() - o->time) > 0x7d0) {
+        Gs_CloseSocket(o->socket);
         o->socket = -1;
         o->state = 1;
         o->cb(o, 3, data_0219ebec, o->arg);

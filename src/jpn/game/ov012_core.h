@@ -41,7 +41,7 @@ enum { AUTOSAVE_OK = 1 };
 
 enum { SOUND_DOOR = 0x53, SOUND_MAIL = 0xc6 };
 #define MUSIC_ROOM 0x23
-#define PICTURE_ROOM 0x10           /* for func_ov000_021af474 */
+#define PICTURE_ROOM 0x10           /* for Ov000_SetBackground */
 
 enum { VIEW_ROOM, VIEW_MAP };       /* Room.view */
 
@@ -91,7 +91,7 @@ typedef struct {
     Ov000Button *buttonList[BUTTONS];
     int scrollX, scrollY;           /* 0x148 */
     char pad150[4];
-    CameraPath *unusedPath;         /* 0x154: freed at the end; not set here */
+    CurvePath *unusedPath;         /* 0x154: freed at the end; not set here */
     char pad158[4];
     int view;                       /* 0x15c */
     u32 object : 4;                 /* 0x160: OBJECT_, the chosen one */
@@ -115,7 +115,7 @@ typedef struct {
     char unk190[0xc8];              /* for func_ov000_021aade4 */
     Camera camera;                  /* 0x258 */
     Camera camera2;                 /* 0x3a0 */
-    CameraPath *cameraPath;         /* 0x4e8 */
+    CurvePath *cameraPath;         /* 0x4e8 */
     char pad4ec[0x24];
 } Room;                             /* 0x510 bytes */
 extern Room gOv012_Room;
@@ -160,7 +160,7 @@ typedef struct {
 } NextObjects;
 extern const NextObjects gOv012_NextObjects;
 typedef struct {
-    signed int size : 8;            /* as for func_ov000_021ae288; -1: no menu */
+    signed int size : 8;            /* as for Ov000_OpenMenu; -1: no menu */
     signed int heading : 8;         /* TEXT_ROOM_HEADINGS + this */
     signed int choices : 8;         /* TEXT_ROOM_CHOICES + this */
     signed int : 8;
@@ -227,12 +227,12 @@ extern void Ov012_ReadInput(void);
 extern void Ov012_DrawMenuIcons(void);
 extern void Ov012_PlaceMenuIcons(int size, int menu);
 
-extern u32 func_020190f0(void);                 /* the time of the day, up to 255 */
+extern u32 SysWork_GetTime(void);                 /* the time of the day, up to 255 */
 #define TIME_END_OF_DAY 255
-extern int func_0201be24(void);                 /* the player can go to sleep */
-extern int func_0200a39c(void);                 /* new mail that was not announced yet */
-extern int func_0200a3f0(void);                 /* mail that was not read */
-extern u8 *func_0201d6bc(void *file);           /* the tiles of a background file */
+extern int SysWork_CanSleep(void);                 /* the player can go to sleep */
+extern int Mail_TakeNew(void);                 /* new mail that was not announced yet */
+extern int Mail_HasUnread(void);                 /* mail that was not read */
+extern u8 *GraphicsFile_GetBackgroundTiles(void *file);           /* the tiles of a background file */
 
 /* Random numbers */
 extern struct {

@@ -62,8 +62,8 @@ typedef struct {
 
 extern void func_0200ce5c(Obj *obj, Texture *s, Entry *t, int mode, unsigned int addr);
 extern void func_0200cf64(unsigned int x, int mode);
-extern short data_02186ae8[];
-extern const short data_020bef80[];
+extern short gObject3dState[];
+extern const short gSinCosTable[];
 extern const int data_020b4a08;
 
 #define REG_MTX_MODE     (*(volatile u32 *)0x04000440)
@@ -140,15 +140,15 @@ int func_0200cf88(Obj *o, int idx) {
     REG_DIF_AMB = c0 | (c1 << 16) | 0x8000;
     if (o->flags.c2 || o->flags.c3) REG_SPE_EMI = c2 | (c3 << 16) | 0x8000;
     else REG_SPE_EMI = c2 | (c3 << 16);
-    data_02186ae8[2] = c1;
+    gObject3dState[2] = c1;
     cull = o->flags.owncull ? o->flags.cull : e->cull;
     if (o->flags.depth) attr |= 0x800;
     if (o->flags.fog) attr |= 0x8000;
     if (o->poly.mode == 1) attr |= 0x4000;
     if (o->poly.animate) {
-        o->poly.id = data_02186ae8[0] + data_02186ae8[1];
-        data_02186ae8[1]++;
-        if (data_02186ae8[1] >= data_02186ae8[3]) data_02186ae8[1] = 0;
+        o->poly.id = gObject3dState[0] + gObject3dState[1];
+        gObject3dState[1]++;
+        if (gObject3dState[1] >= gObject3dState[3]) gObject3dState[1] = 0;
     }
     lights |= o->poly.mode << 4;
     REG_POLYGON_ATTR = attr | (lights | (cull << 6)) | (o->poly.id << 24) | (alpha << 16);
@@ -174,8 +174,8 @@ int func_0200cf88(Obj *o, int idx) {
         angle = (u16)(int)(8.0f * ((float)v[4] / 180.0f));
         w = tex->width;
         h = tex->height;
-        sinv = data_020bef80[(angle >> 4) * 2];
-        cosv = data_020bef80[(angle >> 4) * 2 + 1];
+        sinv = gSinCosTable[(angle >> 4) * 2];
+        cosv = gSinCosTable[(angle >> 4) * 2 + 1];
         a = fxMul(v[2], sinv, data_020b4a08);
         b = fxMul(v[2], cosv, data_020b4a08);
         c = fxMul(v[3], sinv, data_020b4a08);

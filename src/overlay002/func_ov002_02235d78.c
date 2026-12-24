@@ -10,7 +10,6 @@ typedef struct {
     u16 top4 : 1;
 } Obj;
 
-/* This caller forwards r1, although the matched callee ignores it. */
 extern int func_ov002_02212c64(Obj *self, int arg);
 int func_ov002_02235d78(Obj *self, int unused) {
     int player=self->flag;

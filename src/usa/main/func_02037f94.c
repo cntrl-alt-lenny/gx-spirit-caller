@@ -21,14 +21,14 @@ typedef struct {
     unsigned short flags;
 } ent_02037fe4_t;
 
-extern info_02037fe4_t data_0219b200;
-extern ent_02037fe4_t *func_02037b08(int id);
+extern info_02037fe4_t gSound;
+extern ent_02037fe4_t *Sound_FindEntry(int id);
 extern void func_0203c554(void *outer, int target, unsigned short frames);
 extern void NNS_SndWaveOutSetPan(void *self, int arg);
 extern void func_02087cbc(void **pp, int mask, int value);
 
 int func_02037f94(int id, int volume, unsigned short frames) {
-    ent_02037fe4_t *e = func_02037b08(id);
+    ent_02037fe4_t *e = Sound_FindEntry(id);
     int v;
 
     if (e == 0) {
@@ -46,7 +46,7 @@ int func_02037f94(int id, int volume, unsigned short frames) {
         NNS_SndWaveOutSetPan(e->handle, volume);
         break;
     default:
-        if (data_0219b200.table[(unsigned short)e->id].attr & 0x40) {
+        if (gSound.table[(unsigned short)e->id].attr & 0x40) {
             v = (volume - 0x40) * 2;
             if (v < 0) {
                 v = 0;

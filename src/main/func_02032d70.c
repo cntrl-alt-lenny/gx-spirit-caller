@@ -5,8 +5,6 @@ struct Tail { u64 time; int b; int a; };
 struct Obj { char pad[0xeb0]; unsigned int interval; unsigned int flags; };
 extern int func_02046ae0(void);
 extern u64 _ll_udiv(u64, u64);
-/* The thunk's current void declaration loses the underlying integer return
- * from func_02046a1c, which this caller consumes. */
 extern int func_02033858(void *p);
 typedef struct { char pad[0xea0]; unsigned int count; } obj_020339d4_t;
 extern void func_020339d4(obj_020339d4_t *o, unsigned int mask, int a, int b);

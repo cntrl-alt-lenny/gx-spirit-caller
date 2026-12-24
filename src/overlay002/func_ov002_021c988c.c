@@ -1,11 +1,11 @@
 #include "game/ov002_duel.h"
 
 extern int data_ov002_022cd73c[];
-extern int data_ov002_022cd3f4[];
-extern unsigned short data_ov002_022cd4b8[];
-extern unsigned short data_ov002_022cd4cc[];
-extern int func_ov002_021b3fd8(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_021c3cc8(int a0);
+extern int gOv002_Battle[];
+extern unsigned short gOv002_SavedBattleSlots[];
+extern unsigned short gOv002_SavedTargetSlot[];
+extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_IsHandOpen(int a0);
 int func_ov002_021c988c(int player, int kind, int extra) {
     int sum;
     unsigned short *p;
@@ -13,7 +13,7 @@ int func_ov002_021c988c(int player, int kind, int extra) {
     case 12: return 0;
     case 13: {
         Ov002CardWord *c = &data_ov002_022cf16c.players[player & 1].deck[extra];
-        return func_ov002_021b3fd8(player, 11, 0x12a1, c->index * 2 + c->player) ^ ((data_ov002_022cf16c.flags >> 2) & 1);
+        return Ov002_SlotHasEffectValue(player, 11, 0x12a1, c->index * 2 + c->player) ^ ((data_ov002_022cf16c.flags >> 2) & 1);
     }
     case 14: return 1;
     case 15: {
@@ -25,13 +25,13 @@ int func_ov002_021c988c(int player, int kind, int extra) {
         }
     }
     case 11:
-        if (player == data_ov002_022cd73c[1] || func_ov002_021c3cc8(player)) return 1;
+        if (player == data_ov002_022cd73c[1] || Ov002_IsHandOpen(player)) return 1;
         return 0;
     }
     sum = kind + extra;
     if (sum > 10) {
-        if (player == data_ov002_022cd3f4[0] && kind == data_ov002_022cd3f4[7]) p = data_ov002_022cd4b8;
-        else p = data_ov002_022cd4cc;
+        if (player == gOv002_Battle[0] && kind == gOv002_Battle[7]) p = gOv002_SavedBattleSlots;
+        else p = gOv002_SavedTargetSlot;
         return p[4];
     }
     return data_ov002_022cf16c.players[player & 1].slots[sum].active;

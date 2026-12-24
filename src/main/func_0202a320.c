@@ -13,8 +13,8 @@ typedef struct {
  short dc,de,e0,e2,e4,e6,e8;
  unsigned short active : 1; unsigned short rest : 15;
 } Obj;
-extern int func_02021cd8(Obj *o);
-extern int func_020224c0(void *base, int mode, int val);
+extern int ScriptObject_RunCommand(Obj *o);
+extern int ScriptObject_ReadOperand(void *base, int mode, int val);
 extern int func_02022644(Entry **script, State *state, Vec *out);
 extern int func_0202290c(char *base, State *state, Vec *out);
 extern int func_0202ab64(Obj0202ab64 *self);
@@ -23,24 +23,24 @@ extern int func_0202acec(Acec *o);
 int func_0202a320(Obj *o) {
  u32 *start = o->pc;
  int done = 0;
- while (!done && !func_02021cd8(o)) {
+ while (!done && !ScriptObject_RunCommand(o)) {
   switch (*o->pc >> 24) {
   case 0xa0:
    o->mode=1;
    if (func_02022644((Entry **)&o->pc,&o->s0,&o->v0)) done=1;
    break;
   case 0xa1:
-   o->dc=func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
+   o->dc=ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
    func_0202ab64((Obj0202ab64 *)o); o->pc++; break;
   case 0xa2:
    func_0202aba0((Obj0202aba0 *)o); o->pc++; break;
   case 0xa3: {
    Vec *v1=&o->v1; Vec *v2=&o->v2;
-   v1->x=(short)func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)o->pc[1]) << 4;
-   v1->y=(short)func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)(o->pc[1] >> 16)) << 4;
+   v1->x=(short)ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)o->pc[1]) << 4;
+   v1->y=(short)ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)(o->pc[1] >> 16)) << 4;
    o->s1.v=*v1;
-   v2->x=(short)func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)o->pc[2]) << 4;
-   v2->y=(short)func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)(o->pc[2] >> 16)) << 4;
+   v2->x=(short)ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)o->pc[2]) << 4;
+   v2->y=(short)ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)(o->pc[2] >> 16)) << 4;
    o->s2.v=*v2;
    o->pc+=3; break; }
   case 0xa4:
@@ -50,10 +50,10 @@ int func_0202a320(Obj *o) {
    if (func_02022644((Entry **)&o->pc,&o->s2,&o->v2)) done=1;
    break;
   case 0xa6:
-   o->de=func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
+   o->de=ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
    func_0202acec((Acec *)o); o->pc++; break;
   case 0xa7:
-   o->e0=func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
+   o->e0=ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
    func_0202acec((Acec *)o); o->pc++; break;
   case 0xa8:
    o->mode=3;
@@ -61,13 +61,13 @@ int func_0202a320(Obj *o) {
    break;
   case 0xa9: {
    int a,b,c;
-   a=func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
-   b=func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)o->pc[1]);
-   c=func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)(o->pc[1] >> 16));
+   a=ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
+   b=ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)o->pc[1]);
+   c=ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)(o->pc[1] >> 16));
    o->e2=a; o->e4=b; o->e6=c; o->pc+=2; break;
   }
   case 0xaa:
-   o->e8=func_020224c0(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
+   o->e8=ScriptObject_ReadOperand(o,(*o->pc >> 16)&255,(unsigned short)*o->pc);
    o->pc++; break;
   }
   if (o->pc!=start) o->count=0;

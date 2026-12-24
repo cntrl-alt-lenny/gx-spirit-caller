@@ -16,9 +16,9 @@ int Ov014_UpdateCharaMake(void) {
     if (done) {
         gOv014_Scene.step = STEP_UPDATE;
     }
-    func_02005e04(ENGINE_MAIN);
-    func_02005e04(ENGINE_SUB);
-    func_02005c84(ENGINE_MAIN);
-    func_02005c84(ENGINE_SUB);
+    SpriteList_Send(ENGINE_MAIN);
+    SpriteList_Send(ENGINE_SUB);
+    SpriteList_Clear(ENGINE_MAIN);
+    SpriteList_Clear(ENGINE_SUB);
     return done;
 }

@@ -10,6 +10,6 @@
  */
 #include "game/ov002_duel.h"
 
-int func_ov002_0225929c(int unused0) {
+int func_ov002_0225929c(void) {
     return data_ov002_022cf16c.selectionActive ? data_ov002_022cf16c.selectionKind : 0;
 }

@@ -1,13 +1,13 @@
 #include "../game/ov002_duel.h"
 
-extern int func_0202e1e0(int x);
-extern int func_0202b8fc(int x);
-extern int func_0202e558(int x);
+extern int Card_IsMonster(int x);
+extern int Card_GetAttackOrUnknown(int x);
+extern int Card_IsGravekeeper(int x);
 extern int func_ov002_021ca360(int a, int b);
-extern int func_ov002_021b3ef8(int a, int b, int c, int d);
-extern void func_ov002_02253370(int a, int b, int c);
+extern int Ov002_SlotHasEffectValue(int a, int b, int c, int d);
+extern void Ov002_AddToCardList(int a, int b, int c);
 
-void func_ov002_0224be54(int arg0) {
+void func_ov002_0224be54(int arg0, int unused1, int unused2) {
     unsigned int i = 0;
     int id;
     Ov002CardWord *p;
@@ -18,10 +18,10 @@ void func_ov002_0224be54(int arg0) {
         p = s->deck;
         do {
             id = p->id;
-            if (func_0202e1e0(id) != 0 && func_0202b8fc(id) <= 0x5dc &&
-                func_0202e558(id) != 0 && func_ov002_021ca360(arg0, id) != 0) {
-                if (func_ov002_021b3ef8(arg0, 11, 0x12a1, p->index * 2 + p->player) == 0) {
-                    func_ov002_02253370(arg0, 13, i);
+            if (Card_IsMonster(id) != 0 && Card_GetAttackOrUnknown(id) <= 0x5dc &&
+                Card_IsGravekeeper(id) != 0 && func_ov002_021ca360(arg0, id) != 0) {
+                if (Ov002_SlotHasEffectValue(arg0, 11, 0x12a1, p->index * 2 + p->player) == 0) {
+                    Ov002_AddToCardList(arg0, 13, i);
                 }
             }
             i++;

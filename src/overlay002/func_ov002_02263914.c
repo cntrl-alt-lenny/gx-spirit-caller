@@ -1,6 +1,6 @@
-/* func_ov002_02263914: thunk — `func_ov002_02262fd0` with r1 = 0x12ac.
+/* func_ov002_02263914: thunk — `Ov002_ScanPlayerMonsterEffects` with r1 = 0x12ac.
  *
- *     ldr ip, =func_ov002_02262fd0
+ *     ldr ip, =Ov002_ScanPlayerMonsterEffects
  *     ldr r1, =0x12ac
  *     bx  ip
  *
@@ -8,8 +8,8 @@
  * rot-8 immediate, so mwcc loads via pool.
  */
 
-extern int func_ov002_02262fd0(int a, int b);
+extern int Ov002_ScanPlayerMonsterEffects(int a, int b);
 
 int func_ov002_02263914(int a, int _unused, int c, int d) {
-    return func_ov002_02262fd0(a, 0x12ac);
+    return Ov002_ScanPlayerMonsterEffects(a, 0x12ac);
 }

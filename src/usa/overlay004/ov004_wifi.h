@@ -67,6 +67,25 @@ typedef struct {
     UiTask *task;
 } OamWork;
 
+/* The banks of video memory by use. */
+typedef struct {
+    int bg;
+    int obj;
+    int bgExtPltt;
+    int objExtPltt;
+    int tex;
+    int texPltt;
+    int clearImage;
+    int subBg;
+    int subObj;
+    int subBgExtPltt;
+    int subObjExtPltt;
+    int arm7;
+    int lcdc;
+} VideoBanks;
+
+typedef void (*IrqHandler)(void *);
+
 /* A list of tasks. */
 typedef struct {
     UiPool *pool;
@@ -96,16 +115,24 @@ typedef struct {
     u8 dirty[2];
 } TextWork;
 
+/* The size of a display's text layer, in tiles. */
+typedef struct {
+    u16 width;
+    u16 height;
+} CanvasSize;
+
 /* Keys and stylus. */
 typedef struct {
     s16 x;
     s16 y;
     u16 touch;
-    u16 extra;
+    u16 invalid;
 } Touch;
 
+#define TOUCH_SAMPLES 5
+
 typedef struct {
-    Touch samples[5];
+    Touch samples[TOUCH_SAMPLES];
     UiPoint point;
     UiPoint lastPoint;
     u16 keyHeld;
@@ -135,7 +162,7 @@ typedef struct {
 
 typedef struct {
     void *tables;
-    void *slots[0x20];
+    void *slots[32];
     UiPool *pool;
     Archive archive;
     u16 lockId;
@@ -149,16 +176,19 @@ typedef struct {
     u8 unk_2c[0x1c];
 } CardFile;
 
-/* A palette copy that a task carries out. */
+/* A palette to be sent to the screen. */
 typedef struct {
     const void *src;
     void *dst;
 } PaletteCopy;
 
+#define MAP_SIZE 0x600          /* 32 by 24 tiles */
+#define MAP_ROW 0x40
+
 /* A screen's map in memory, sent to the screen when it was changed. */
 typedef struct {
     UiTask *task;
-    u8 map[0x600];
+    u8 map[MAP_SIZE];
     u8 dirty;
 } MapCopy;
 
@@ -173,15 +203,18 @@ typedef struct {
 } ConsoleIdentity;
 
 typedef struct {
-    u32 low : 4;
+    u32 startMode : 4;
     u32 flags : 28;
 } WifiOptions;
 
-/* What one screen tells the next one: two pairs of numbers. */
+/* What one screen tells the next one: what to do with the steps and the button bar, and two numbers
+ * with a meaning of their own. */
 typedef struct {
-    int extra[2];
+    int entry[2];
     int args[2];
 } ScreenArgs;
+
+#define MESSAGE_FILES 8
 
 /* A message file: where each text starts, the texts, and the file itself. */
 typedef struct {
@@ -191,14 +224,17 @@ typedef struct {
 } MessageFile;
 
 typedef struct {
-    MessageFile files[8];
+    MessageFile files[MESSAGE_FILES];
     UiPool *pool;
 } MessageWork;
 
+#define UI_TEXT_COLOR 2
 #define BAR_BUTTONS 2
+#define BAR_STEP 4              /* pixels it slides in a frame */
+#define CURSOR_PARTS 4
+#define TITLE_SIZE 0xc0         /* three rows of a map */
 
-/* The bar with up to two buttons that slides over the bottom of the screen;
- * result is the answer given. */
+/* The bar with up to two buttons that slides over the bottom of the screen. */
 typedef struct {
     UiSprite *buttons[BAR_BUTTONS];
     UiSprite *frame;
@@ -208,7 +244,7 @@ typedef struct {
     s8 result;
     u8 layout;
     u8 locked;
-    u8 active;
+    u8 closing;
 } ButtonBar;
 
 /* The on-screen number pad. */
@@ -228,9 +264,38 @@ typedef struct {
     u8 heldFrames;
     u8 canDelete;
     u8 canType;
-    u8 canConfirm;
+    u8 canAdvance;
     u8 deleteHeld;
 } NumberPad;
+
+/* The parts of a scroll bar that the stylus can touch. */
+enum {
+    SCROLL_PART_NONE,
+    SCROLL_PART_THUMB,
+    SCROLL_PART_ARROW_UP,
+    SCROLL_PART_ARROW_DOWN,
+    SCROLL_PART_TRACK
+};
+
+/* What the stylus does with it. */
+enum {
+    SCROLL_IDLE,
+    SCROLL_DRAGGED,
+    SCROLL_ARROW_UP,
+    SCROLL_ARROW_DOWN
+};
+
+/* What it reports to its screen. */
+enum {
+    SCROLL_EVENT_NONE,
+    SCROLL_EVENT_GRABBED,
+    SCROLL_EVENT_DRAGGED,
+    SCROLL_EVENT_MOVED,             /* let go, or the track was touched */
+    SCROLL_EVENT_UP,
+    SCROLL_EVENT_UP_RELEASED,
+    SCROLL_EVENT_DOWN,
+    SCROLL_EVENT_DOWN_RELEASED
+};
 
 /* The scroll bar. */
 typedef struct {
@@ -278,12 +343,15 @@ typedef struct {
     u8 dims;                /* whether the screen behind it is dimmed */
 } Dialog;
 
-/* The panel of three parts that slides in from the right. */
+/* The bar on the upper screen with the three steps and the arrows between them. */
+#define STEP_ENTRIES 5
+#define STEP_BAR_SPEED 8        /* pixels in a frame */
+
 typedef struct {
-    UiSprite *sprites[5];
+    UiSprite *sprites[STEP_ENTRIES];
     UiTask *task;
-    u8 moving;
-} SlidePanel;
+    u8 closing;
+} StepBar;
 
 /* The list of access points that were found. */
 typedef struct {
@@ -296,9 +364,9 @@ typedef struct {
 
 typedef struct {
     Network *networks;
-    void *palette;
     void *map;
-    void *background;
+    void *litPalettes;
+    UiCanvas *canvas;
     UiOam *security[NETWORK_ROWS];
     UiOam *signal[NETWORK_ROWS];
     UiTask *scrollTask;
@@ -321,56 +389,56 @@ typedef struct {
 /* ---- Wireless ---- */
 
 /* What the wireless library passes to its callbacks. */
-typedef struct Callback {
-    u16 apiid;
-    u16 errcode;
-    u16 commandId;
-    u16 commandResult;
+typedef struct WirelessReply {
+    u16 operation;
+    u16 error;
+    u16 unk04;
+    u16 unk06;
     u16 state;
-} Callback;
+} WirelessReply;
 
 /* The answer to measuring how busy a channel is. */
 typedef struct {
-    u16 apiid;
-    u16 errcode;
-    u16 commandId;
-    u16 commandResult;
+    u16 unk00;
+    u16 error;
+    u16 unk04;
+    u16 unk06;
     u16 channel;
-    u16 busyRatio;
-} MeasureCallback;
+    u16 load;
+} ChannelReading;
 
 typedef struct {
-    u16 length;
-    u16 rssi;
-    u8 bssid[6];
-    u16 ssidLength;
-    u8 ssid[0x20];
-    u16 capability;
+    u16 unk00;
+    u16 unk02;
+    u8 address[6];
+    u16 unk0a;
+    u8 networkName[0x20];
+    u16 flags;
     u16 unk_2e[7];
-    u16 gameInfoLength;
-    u16 elementCount;
-    u8 elements[0x80];
-} BssDesc;
+    u16 gameBytes;          /* Skip the network if this is nonzero. */
+    u16 unk3e;
+    u8 unk40[0x80];
+} ScannedNetwork;
 
-typedef struct ScanCallback {
-    u16 apiid;
-    u16 errcode;
-    u16 commandId;
-    u16 commandResult;
+typedef struct ScanResults {
+    u16 operation;
+    u16 error;
+    u16 unk04;
+    u16 unk06;
     u16 state;
-    u16 channel;
-    u16 reserved;
-    u16 bssCount;
-    BssDesc *bss[16];
-    u16 linkLevel[16];
-} ScanCallback;
+    u16 unk0a;
+    u16 unk0c;
+    u16 networkCount;
+    ScannedNetwork *networks[16];
+    u16 signal[16];
+} ScanResults;
 
 /* Searching for access points. */
 typedef struct {
     u8 wirelessWork[0xf00];
-    u8 scanBuf[0x400];
+    u8 scanMemory[0x400];
     Network found[NETWORK_MAX];
-    ScanParam scan;
+    ScanRequest scan;
     WirelessStatus status;
     u8 stopped;
 } AccessPointSearch;
@@ -383,57 +451,55 @@ typedef struct {
     u16 crcTable[0x100];
 } WirelessSettings;
 
-/* What the console's settings say about its owner (OSOwnerInfo in the SDK). */
+/* What the console's settings say about its owner. */
 typedef struct {
-    u8 language;
-    u8 favoriteColor;
-    u8 birthMonth;
-    u8 birthDay;
-    u16 nickName[10];
-    u16 nickNameLength;
-    u16 comment[26];
-    u16 commentLength;
-} OwnerInfo;
+    u8 unk00;
+    u8 colour;
+    u8 unk02[2];
+    u16 displayName[10];
+    u16 nameChars;
+    u16 unk1a[27];
+} ConsoleOwner;
 
 /* Sending the program to other consoles (the parent's side). */
 
-/* What a console says about its owner (MBUserInfo in the SDK). */
+/* What a console says about its owner. */
 typedef struct {
-    u8 favoriteColor : 4;
-    u8 playerNo : 4;
-    u8 nameLength;
-    u16 name[10];
-} ConsoleInfo;
+    u8 colour : 4;
+    u8 consoleNumber : 4;
+    u8 nameChars;
+    u16 displayName[10];
+} PlayerLabel;
 
 typedef struct {
-    ConsoleInfo user;
-    u8 macAddress[6];
-    u16 playerNo;
-} ChildInfo;
+    PlayerLabel label;
+    u8 address[6];
+    u16 consoleNumber;
+} DownloadPeer;
 
 /* How far the sending is, and which consoles have reached each step (one bit
  * per console). */
 typedef struct {
     u16 state;
-    u16 connectBmp;
-    u16 requestBmp;
-    u16 entryBmp;
-    u16 downloadBmp;
-    u16 bootableBmp;
-    u16 rebootBmp;
-} ParentStatus;
+    u16 connected;
+    u16 requesting;
+    u16 accepted;
+    u16 downloading;
+    u16 readyToStart;
+    u16 started;
+} DownloadProgress;
 
 typedef struct {
-    ParentStatus status;
-    ChildInfo child[1];
-    u8 segmentBuffer[0x10000];
+    DownloadProgress status;
+    DownloadPeer child[1];
+    u8 fileStorage[0x10000];
     u8 unk_1002c[0x14];
-    u8 commWork[0xb100];
-    void *commWorkPtr;
-    void *segmentPtr;
+    u8 hostStorage[0xb100];
+    void *hostMemory;
+    void *fileData;
     u8 unk_1b148[0x18];
-    WhWork wireless;
-} ParentWork;
+    RadioSession wireless;
+} DownloadHost;
 
 /* Sending the game to another console, then sharing data with it. */
 typedef struct {
@@ -446,29 +512,28 @@ typedef struct {
     u8 data[0x40];
 } LinkPacket;
 
-/* The program that is sent to the other console, for the library's list
- * (MBGameRegistry in the SDK). */
+/* The program sent to the other console. */
 typedef struct {
-    const char *programPath;
-    const u16 *name;
-    const u16 *introduction;
-    const char *iconPath;
-    const char *palettePath;
-    u32 ggid;
-    u8 maxPlayers;
-} GameInfo;
+    const char *filePath;
+    const u16 *title;
+    const u16 *description;
+    const char *pictureFile;
+    const char *colourFile;
+    u32 gameId;
+    u8 consoleLimit;
+} DownloadProgram;
 
 /* What the caller hands over: the same, with the number of this console's
  * language in place of the players. */
 typedef struct {
-    const char *programPath;
-    const u16 *name;
-    const u16 *introduction;
-    const char *iconPath;
-    const char *palettePath;
-    u32 ggid;
-    u8 id;
-} ShareParams;
+    const char *filePath;
+    const u16 *title;
+    const u16 *description;
+    const char *pictureFile;
+    const char *colourFile;
+    u32 gameId;
+    u8 languageDigit;
+} MoveOptions;
 
 /* States of the link to the other console. */
 enum {
@@ -501,7 +566,7 @@ typedef struct {
     u32 retries;
     int hasReceived[16];
     u8 unk_248[0x400];
-    u16 tgid;
+    u16 groupId;
     u16 channel;
     u8 savedSettings[0x404];
     u8 myInfo[0x40];
@@ -512,20 +577,20 @@ typedef struct {
     int packetCount;
     u32 attempts;
     u32 timer;
-    ChildInfo *children[1];
+    DownloadPeer *children[1];
     LinkPacket *packets;
     u8 unk_aa8[4];
     u8 request;
     u8 unk_aad[3];
     Packet *sendPacket;
-    GameInfo game;
+    DownloadProgram game;
 } ShareWork;
 
 /* Moving the connection settings to another console. */
 
 typedef struct {
     u8 link[0x1e280];
-    ConsoleInfo consoleInfo;
+    PlayerLabel consoleInfo;
     u8 reserved1e296[2];
     void (*callback)(int event);
     UiTask *task;
@@ -535,47 +600,77 @@ typedef struct {
 
 /* ---- Variables ---- */
 
-extern ButtonBar *data_ov004_02293868;
-extern UiSprite **data_ov004_022938b0;  /* four sprites */
-extern void *data_ov004_022938b4;
-extern NumberPad *data_ov004_022938c0;
-extern WifiOptions data_ov004_022938d8;
-extern ScreenArgs data_ov004_022938e0;
-extern MessageWork *data_ov004_022938f0;
-extern WarpStatus *data_ov004_022938f8;
-extern MessageFile *data_ov004_022938fc;
-extern SettingsMove *data_ov004_022938f4;
-extern NetworkList *data_ov004_02293954;
-extern MapCopy *data_ov004_022939bc;
-extern PaletteCopy data_ov004_022939c0;
-extern ScrollBar *data_ov004_022939c8;
-extern AccessPointSearch *data_ov004_022939cc;
-extern WirelessSettings *data_ov004_022939d0;
-extern SoundWork *data_ov004_022939d4;
-extern SlidePanel *data_ov004_022939dc;
-extern Dialog *data_ov004_022939e4;
-extern ParentWork *data_ov004_022939e8;
-extern ShareWork *data_ov004_02293a0c;
-extern FileWork *data_ov004_02293a10;
-extern UiSpriteScreen *data_ov004_02293a14;
-extern UiCell *data_ov004_02293a18[];
-extern TextWork *data_ov004_02293a24;
-extern void *data_ov004_02293a28;       /* the heap */
-extern InputWork *data_ov004_02293a34;
-extern OamWork *data_ov004_02293a50;
-extern UiTileScreen *data_ov004_02293a54;
-extern TaskList *data_ov004_02293a8c;
-extern SignalIcon *data_ov004_022938b8;
-extern WaitIcon *data_ov004_02293864;
+extern ButtonBar *gOv004_ButtonBar;
+extern UiSprite **gOv004_Cursor;             /* four sprites */
+extern void *gOv004_Title;
+extern NumberPad *gOv004_NumberPad;
+extern WifiOptions gOv004_Options;
+extern ScreenArgs gOv004_ScreenArgs;
+extern MessageWork *gOv004_MessageFiles;
+extern WarpStatus *gOv004_WarpStatus;
+extern MessageFile *gOv004_Messages;
+extern SettingsMove *gOv004_SettingsMove;
+extern NetworkList *gOv004_AccessPoints;
+extern MapCopy *gOv004_Map;
+extern PaletteCopy gOv004_PaletteCopy;
+extern ScrollBar *gOv004_ScrollBar;
+extern AccessPointSearch *gOv004_NetworkSearch;
+extern WirelessSettings *gOv004_Settings;
+extern SoundWork *gOv004_Sound;
+extern StepBar *gOv004_StepBar;
+extern Dialog *gOv004_SetupDialog;
+extern DownloadHost *gOv004_MbWork;
+extern ShareWork *gOv004_MoveWork;
+extern FileWork *gOv004_Files;
+extern UiSpriteScreen *gOv004_Sprites;
+extern UiCell *gOv004_Cells[];
+extern TextWork *gOv004_Text;
+extern void *gOv004_Heap;
+extern InputWork *gOv004_Input;
+extern OamWork *gOv004_Oam;
+extern UiTileScreen *gOv004_Tiles;
+extern TaskList *gOv004_TaskLists;
+extern VideoBanks gOv004_OldVideoBanks;     /* as the game had them */
+extern SignalIcon *gOv004_SignalIcon;
+extern WaitIcon *gOv004_WaitIcon;
 
-extern const UiRect data_ov004_022097f0;        /* the whole screen */
+extern const u16 gOv004_CanvasFirstTiles[];
+extern const CanvasSize gOv004_CanvasSizes[];
+extern const UiRect gOv004_WholeScreen;
+
+/* ---- Tables and texts ---- */
+
+extern const u8 gOv004_WaitIconPalettes[];
+extern const UiPoint gOv004_WaitIconPosition;
+extern const UiPoint gOv004_BarCorner;
+extern const u8 gOv004_BarButtonCounts[];
+extern const UiPoint gOv004_BarButtonCorners[];
+extern const u8 gOv004_BarButtonCells[][BAR_BUTTONS];
+extern const u8 gOv004_BarButtonPlaces[][BAR_BUTTONS];
+extern const UiPoint gOv004_SignalIconPosition;
+extern const u8 gOv004_SignalIconCells[][4];
+extern const u8 gOv004_ScrollThumbHeights[];
+extern const u8 gOv004_StepCells[][STEP_ENTRIES];
+extern const u8 gOv004_StepPalettes[][STEP_ENTRIES];
+extern const UiPoint gOv004_StepPositions[];
+extern const char *gOv004_TitlePaths[];
+extern u8 gOv004_TopMessageOpen;
+extern u8 gOv004_AossDone;
+extern AossParams *gOv004_Aoss;
+extern u8 gOv004_Language;
+extern u8 gOv004_ProgramEnded;
+extern int gOv004_HeapMemory;
+extern UiScreenFunc gOv004_Screen;
+extern void *gOv004_TopPicture;
+extern IrqHandler gOv004_OldVBlankHandler;      /* as the game had them */
+extern u32 gOv004_OldIrqMask;
 
 /* ---- Main program ---- */
 
 /* Remainder and quotient. */
 extern int FX_ModS32(int numer, int denom);
 extern int FX_DivS32(int numer, int denom);
-extern void func_02091680(u32 milliseconds);
+extern void OS_Sleep(u32 milliseconds);
 /* Stops the program. */
 extern void func_02093b08(void);
 /* Copies by byte; the other fills and copies are in <nitro/mi.h>. */
@@ -593,21 +688,21 @@ extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int siz
 extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
 
 /* Wireless library: everything answers through a callback. */
-extern int WM_Disconnect(void (*callback)(Callback *callback), u32 aid);
-extern int WM_EndParent(void (*callback)(Callback *callback));
-extern int WM_StartParent(void (*callback)(WMStartParentCallback *callback));
-extern int WM_SetParentParameter(void (*callback)(Callback *callback), WMParentParam *param);
-extern int WM_End(void (*callback)(Callback *callback));
-extern int WM_Reset(void (*callback)(Callback *callback));
-extern int WM_Initialize(void *work, void (*callback)(Callback *callback), int dma);
-extern int WM_EndMP(void (*callback)(Callback *callback));
-extern int WM_StartMP(void (*callback)(WMStartMPCallback *callback), void *recvBuffer, int recvSize,
-                         void *sendBuffer, u16 sendSize, u16 frequency);
+extern int WM_Disconnect(void (*callback)(WirelessReply *callback), u32 aid);
+extern int WM_EndParent(void (*callback)(WirelessReply *callback));
+extern int WM_StartParent(void (*callback)(HostNotice *notice));
+extern int WM_SetParentParameter(void (*callback)(WirelessReply *callback), HostSettings *param);
+extern int WM_End(void (*callback)(WirelessReply *callback));
+extern int WM_Reset(void (*callback)(WirelessReply *callback));
+extern int WM_Initialize(void *work, void (*callback)(WirelessReply *callback), int dma);
+extern int WM_EndMP(void (*callback)(WirelessReply *callback));
+extern int WM_StartMP(void (*callback)(ExchangeNotice *notice), void *recvBuffer, int recvSize,
+                      void *sendBuffer, u16 sendSize, u16 frequency);
 extern int WM_EndKeySharing(void *keySharing);
 extern int WM_StartKeySharing(void *keySharing, int port);
-extern int WM_MeasureChannel(void (*callback)(MeasureCallback *callback), int edThreshold, int carrierSense,
-                         int channel, u16 time);
-extern int WM_SetWEPKey(void (*callback)(Callback *callback), int mode, void *key);
+extern int WM_MeasureChannel(void (*callback)(ChannelReading *callback), int edThreshold,
+                             int carrierSense, int channel, u16 time);
+extern int WM_SetWEPKey(void (*callback)(WirelessReply *callback), int mode, void *key);
 extern void func_020a38f8(void);
 
 /* ---- Overlay 004 ---- */

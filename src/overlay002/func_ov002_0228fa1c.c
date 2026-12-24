@@ -7,10 +7,10 @@ struct State { char pad[0xd6c]; int player; };
 extern struct State data_ov002_022d016c;
 extern unsigned char data_ov002_022cf16c[];
 extern u32 func_ov002_02257750(void *ctx, Filter cb);
-extern unsigned int func_0202b8a8(int id);
-extern int func_0202e2c8(int unused0);
-extern int func_ov002_021c84e0(int player, int slot);
-extern int func_ov002_022536e8(void *self, int arg1, int arg2);
+extern unsigned int Card_GetLevel(int id);
+extern int Card_IsFusion(int unused0);
+extern int Ov002_GetSlotLevel(int player, int slot);
+extern int Ov002_CountListableCards(void *self, int arg1, int arg2);
 extern void func_ov002_02259774(int bit0, int val5, int val8, int flag);
 extern void func_ov002_02259834(void);
 extern int func_ov002_0228cdc0(int player, u32 mask, int flag);
@@ -45,7 +45,7 @@ void func_ov002_0228fa1c(int player, int card, Filter cb)
             CardBits *id = (CardBits *)(p + 0x30);
             i = 0;
             for (; i < 5; i++, shift++, p += 0x14, id = (CardBits *)((unsigned char *)id + 0x14)) {
-                if ((mask & (1u << shift)) && (((*(u32 *)(p+0x40) >> 22)&1) + ((*(u32 *)(p+0x40) >> 23)&1)) && (int)func_0202b8a8(id->id) <= 4) {
+                if ((mask & (1u << shift)) && (((*(u32 *)(p+0x40) >> 22)&1) + ((*(u32 *)(p+0x40) >> 23)&1)) && (int)Card_GetLevel(id->id) <= 4) {
                     func_ov002_02259774(player, i, 0, 11); return;
                 }
             }
@@ -55,7 +55,7 @@ void func_ov002_0228fa1c(int player, int card, Filter cb)
             int shift = player << 4;
             int i = 0;
             for (; i < 5; i++, shift++) {
-                if ((mask & (1u << shift)) && func_ov002_022536e8((void *)player, card, func_ov002_021c84e0(player, i))) {
+                if ((mask & (1u << shift)) && Ov002_CountListableCards((void *)player, card, Ov002_GetSlotLevel(player, i))) {
                     func_ov002_02259774(player, i, 0, 11); return;
                 }
             }
@@ -67,7 +67,7 @@ void func_ov002_0228fa1c(int player, int card, Filter cb)
             CardBits *id = (CardBits *)(p + 0x30);
             int i = 0;
             for (; i < 5; i++, shift++, id = (CardBits *)((unsigned char *)id + 0x14)) {
-                if ((mask & (1u << shift)) && func_0202e2c8(id->id) == 0) {
+                if ((mask & (1u << shift)) && Card_IsFusion(id->id) == 0) {
                     func_ov002_02259774(player, i, 0, 11); return;
                 }
             }

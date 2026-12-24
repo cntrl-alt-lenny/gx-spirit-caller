@@ -6,7 +6,7 @@ typedef struct Obj27144 Obj27144;
 typedef struct Obj28804 Obj28804;
 extern struct { int a; int index; char pad[0x2c]; Obj objects[1]; } data_02194260;
 /* Assembly Fill32 consumes value, destination and byte count. */
-extern int func_020219e8(char *base, unsigned *list);
+extern int Script_CreateObjects(char *base, unsigned *list);
 extern int func_02021c68(int *p);
 extern int func_02023520(int *p);
 extern int func_0202404c(int *p);
@@ -39,7 +39,7 @@ int func_02021458(Obj *obj, unsigned *list) {
         unsigned kind = *p >> 24;
         if (kind == 0) return 0;
         if (kind == 0xf1) {
-            obj->n = func_020219e8((char *)obj, p);
+            obj->n = Script_CreateObjects((char *)obj, p);
             break;
         }
     }

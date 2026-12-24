@@ -8,7 +8,7 @@ typedef struct {
 
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0a8[];
-extern u32 func_0202b824(u32 a);
+extern u32 Card_GetType(u32 a);
 
 s32 func_ov002_021bd49c(u32 a, u32 b)
 {
@@ -24,7 +24,7 @@ s32 func_ov002_021bd49c(u32 a, u32 b)
         base = data_ov002_022cf08c + off;
         p = (Entry *)(base + 0x5d0);
         do {
-            u32 r = func_0202b824(p->id);
+            u32 r = Card_GetType(p->id);
             if (b == r) {
                 n++;
             }

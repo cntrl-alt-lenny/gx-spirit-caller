@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_ov002_022575c8(void *a, int b, int c);
+extern int Ov002_EffectFitsSlot(void *a, int b, int c);
 
 int func_ov002_022018cc(void *arg0, int player, int idx) {
     struct Ov002Slot *slot;
@@ -17,12 +17,12 @@ int func_ov002_022018cc(void *arg0, int player, int idx) {
         unsigned char lo = (unsigned char)player;
         unsigned char hi = (unsigned char)idx;
         unsigned short packed = (unsigned short)(lo | (hi << 8));
-        if (func_ov002_0223de94(arg0, 0) == packed)
+        if (Ov002_GetTargetSlot(arg0, 0) == packed)
             return 0;
     }
 
     CE288->f_5c4 = 1;
-    result = func_ov002_022575c8(arg0, player, idx);
+    result = Ov002_EffectFitsSlot(arg0, player, idx);
     CE288->f_5c4 = 0;
     return result;
 }

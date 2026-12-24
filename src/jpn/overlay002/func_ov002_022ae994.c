@@ -24,7 +24,7 @@ extern int func_ov002_022ae5dc(unsigned short *p);
 extern void func_ov002_0225968c(int bit0, int val5, int val8, int flag);
 extern void func_ov002_0229a304(int flag);
 extern void func_ov002_022ae884(Obj *p, unsigned short v);
-extern int func_020371b8(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 
 void func_ov002_022ae994(Obj *self) {
     int flag = func_ov002_022ae5dc(&self->f0);
@@ -36,7 +36,7 @@ void func_ov002_022ae994(Obj *self) {
         func_ov002_0229a304(0);
     func_ov002_022ae884(self, 0);
     if (flag == 0)
-        func_020371b8(0x3a, -1, 0, 1);
+        Sound_PlayEffect(0x3a, -1, 0, 1);
 }
 
 

@@ -10,11 +10,11 @@ typedef struct {
     unsigned short f2280;   /* +0x2280 */
 } GxState;
 
-extern GxState *data_021a088c;
+extern GxState *gWcmWork;
 
 int WCM_EndSearchAsync(void) {
     int mask = OS_DisableIrq();
-    GxState *g = data_021a088c;
+    GxState *g = gWcmWork;
 
     if (g == 0) {
         OS_RestoreIrq(mask);
@@ -24,7 +24,7 @@ int WCM_EndSearchAsync(void) {
     switch (g->state) {
     case 6:
         WcmSetPhase(7);
-        data_021a088c->f2280 = 4;
+        gWcmWork->f2280 = 4;
         goto ret3;
     case 7:
         OS_RestoreIrq(mask);

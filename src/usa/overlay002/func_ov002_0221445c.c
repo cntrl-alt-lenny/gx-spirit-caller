@@ -12,7 +12,7 @@ struct Self0221454c {
 
 extern char data_ov002_022d0d8c[];
 
-extern int func_ov002_0223de48(void *self, int a, int b);
+extern int Ov002_IsTargetStillThere(void *self, int a, int b);
 extern void func_ov002_0226b13c(int a, int b, int c, int d);
 extern int func_ov002_0220e428(void *self);
 
@@ -22,7 +22,7 @@ int func_ov002_0221445c(struct Self0221454c *self) {
     if (self->fbit2 != 0) {
         return 0;
     }
-    if (func_ov002_0223de48(self, 0, 0) == 0) {
+    if (Ov002_IsTargetStillThere(self, 0, 0) == 0) {
         goto retzero;
     }
 

@@ -2,10 +2,10 @@
  * (decrementing a0->counter and logging if it goes negative), then
  * unconditionally release a1->field_4 and finally a1 itself. */
 
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
-extern void func_02054e54(void *p, int mode);
-extern void func_02054e70(void *p);
-extern void func_020453b4(void *p);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+extern int func_02054e54(void *p, int mode);
+extern int Gs_CloseSocket(void *p);
+extern void GsMem_Free(void *p);
 
 extern char data_02100ae8[];
 extern char data_02100ad8[];
@@ -38,16 +38,16 @@ void func_0205bdb8(Ctx_0205bdb8_t *a0, Obj_0205bdb8_t *a1) {
         Target_0205bdb8_t *target = a1->field_4;
         ctx->counter -= 1;
         if (ctx->counter < 0) {
-            func_020a6d54(data_02100ae8, data_02100ad8, 0, 0xb6);
+            Assert_Fail(data_02100ae8, data_02100ad8, 0, 0xb6);
         }
         func_02054e54(target->field_4, 2);
-        func_02054e70(target->field_4);
-        func_020453b4(target->field_18);
+        Gs_CloseSocket(target->field_4);
+        GsMem_Free(target->field_18);
         target->field_18 = 0;
-        func_020453b4(target->field_8);
+        GsMem_Free(target->field_8);
         target->field_8 = 0;
     }
-    func_020453b4(a1->field_4);
+    GsMem_Free(a1->field_4);
     a1->field_4 = 0;
-    func_020453b4(a1);
+    GsMem_Free(a1);
 }

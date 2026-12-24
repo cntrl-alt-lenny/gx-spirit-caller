@@ -7,11 +7,11 @@ typedef struct {
     u32 language : 3;               /* 0 is Japanese */
 } Save;
 
-extern Save data_02104f4c;
+extern Save gSave;
 
-extern char *func_0202b100(int card);           /* the name of a card */
-extern char *func_0202c208(int type);           /* the name of a monster type, from 1 */
-extern char *func_0202c228(int attribute);      /* the name of an attribute, from 1 */
+extern char *Card_GetName(int card);           /* the name of a card */
+extern char *GameText_GetCardType(int type);           /* the name of a monster type, from 1 */
+extern char *GameText_GetCardAttribute(int attribute);      /* the name of an attribute, from 1 */
 
 /* Copies a text and puts names in place of its codes: @cNNNN a card, @aNN an attribute, @tNN a
  * monster type (@a00 and @t00 are the first). Returns the length without the closing zero; with
@@ -30,7 +30,7 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
     c = *in;
     if (c != 0) {
         do {
-            if (data_02104f4c.language == 0 && (c & 0x80)) {
+            if (gSave.language == 0 && (c & 0x80)) {
                 /* Two bytes for one Japanese character. */
                 if (out != 0) {
                     out[0] = c;
@@ -45,9 +45,9 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
                 case 'c':
                     tens = (in[4] - '0') * 10 + ((in[2] - '0') * 1000 + (in[3] - '0') * 100);
                     ones = in[5] - '0';
-                    length = Strlen(func_0202b100(ones + tens));
+                    length = Strlen(Card_GetName(ones + tens));
                     if (out != 0) {
-                        STD_CopyString(out, func_0202b100(ones + tens));
+                        STD_CopyString(out, Card_GetName(ones + tens));
                         out += length;
                     }
                     total += length;
@@ -56,9 +56,9 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
                 case 'a':
                     tens = (in[2] - '0') * 10;
                     ones = in[3] - '0' + 1;
-                    length = Strlen(func_0202c228(ones + tens));
+                    length = Strlen(GameText_GetCardAttribute(ones + tens));
                     if (out != 0) {
-                        STD_CopyString(out, func_0202c228(ones + tens));
+                        STD_CopyString(out, GameText_GetCardAttribute(ones + tens));
                         out += length;
                     }
                     total += length;
@@ -67,9 +67,9 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
                 case 't':
                     tens = (in[2] - '0') * 10;
                     ones = in[3] - '0' + 1;
-                    length = Strlen(func_0202c208(ones + tens));
+                    length = Strlen(GameText_GetCardType(ones + tens));
                     if (out != 0) {
-                        STD_CopyString(out, func_0202c208(ones + tens));
+                        STD_CopyString(out, GameText_GetCardType(ones + tens));
                         out += length;
                     }
                     total += length;

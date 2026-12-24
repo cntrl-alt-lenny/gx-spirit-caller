@@ -16,7 +16,6 @@ struct Self {
 };
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0c4[];
-/* The original preserves and forwards r1, as do other matched callers. */
 extern int func_ov002_0220e65c(void *x, int arg);
 int func_ov002_02237bb4(struct Self *self, int arg) {
     char *rowBase = data_ov002_022cf08c + (self->b0 & 1) * 0x868 + 0x30;

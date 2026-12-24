@@ -351,8 +351,8 @@ extern int DWC_CheckFriendKey(DWCUserData *userData, u64 code);
 extern void DWC_CreateFriendKeyToken(Friend *friend, u64 code);     /* starts a record */
 extern u64 DWC_GetFriendKey(Friend *friend);
 
-extern int func_020092c4(Friend *friends);  /* loads the friends */
-extern int func_02009478(Friend *friends);  /* saves them */
+extern int Save_ReadFriends(Friend *friends);  /* loads the friends */
+extern int Save_WriteFriends(Friend *friends);  /* saves them */
 extern int func_02007218(void);             /* the next number for Friend.id */
 extern void func_02094688(const void *src, void *dst, int size);    /* copies bytes */
 

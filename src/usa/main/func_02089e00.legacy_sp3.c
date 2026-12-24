@@ -10,7 +10,7 @@
 
 extern int  NNS_SndArcGetCurrent(void);
 extern int  NNSi_SndArcLoadFile(int a, void *b, int c, int d, int e);
-extern void SeqDisposeCallback(void);
+extern void SeqDisposeCallback(int a0, int a1, int a2, int a3);
 
 int func_02089e00(int p0, int p1, int p2) {
     int r;

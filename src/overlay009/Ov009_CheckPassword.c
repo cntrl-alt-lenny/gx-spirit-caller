@@ -3,7 +3,7 @@
 #define PASSWORD_CREDITS 44323104
 #define SOUND_PASSWORD 0x98             /* SEQARC_GX2_PASSWORD in sound_data.sdat */
 
-extern int func_0202b74c(int password);     /* the card in /bin/CARD_Pass.bin, or -1 */
+extern int Card_FindByPassword(int password);     /* the card in /bin/CARD_Pass.bin, or -1 */
 extern u16 data_0210594c[];                 /* a part of the saved game */
 
 /* The "OK" key: looks for the card and its price, and starts the check that the player sees.
@@ -20,24 +20,24 @@ int Ov009_CheckPassword(Keypad *keypad) {
         int digit = digits & 15;
 
         if (digit == NO_DIGIT) {
-            func_02037208(SOUND_UNABLE, -1, 0, 1);
+            Sound_PlayEffect(SOUND_UNABLE, -1, 0, 1);
             return 0;
         }
         password += digit * factor;
         factor *= 10;
         digits >>= 4;
     }
-    func_02037208(SOUND_DECIDE, -1, 0, 1);
-    if (password == PASSWORD_CREDITS && data_02104f4c.chapter >= 45) {
-        func_02022234(SHARED_FLAGS, func_0202224c(SHARED_FLAGS) | SHARED_FLAG_END);
-        data_021040ac.creditsByPassword = 1;
+    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
+    if (password == PASSWORD_CREDITS && gSave.chapter >= 45) {
+        Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | SHARED_FLAG_END);
+        gSharedState.creditsByPassword = 1;
         return 1;
     }
-    keypad->card = func_0202b74c(password);
+    keypad->card = Card_FindByPassword(password);
     keypad->price = 0;
     if (keypad->card > 0 && Ov009_IsCardAvailable(keypad, keypad->card) != 0) {
         keypad->price = Ov009_GetCardPrice(keypad, keypad->card);
-        if (((data_02104f4c.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) == 13) {
+        if (((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) == 13) {
             int discount = 0;           /* per cent */
 
             switch (data_0210594c[0x70]) {
@@ -58,6 +58,6 @@ int Ov009_CheckPassword(Keypad *keypad) {
     Ov009_OpenDialog(&gOv009_Dialog, DIALOG_CHECKING);
     gOv009_Display.state = DISPLAY_CHECKING;
     gOv009_Display.timer = 0;
-    func_02037208(SOUND_PASSWORD, -1, 0, 1);
+    Sound_PlayEffect(SOUND_PASSWORD, -1, 0, 1);
     return 0;
 }

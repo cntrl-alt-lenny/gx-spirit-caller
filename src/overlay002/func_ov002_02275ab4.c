@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_selection.h"
 
-extern int func_ov002_021bc68c(int self);
-extern int func_ov002_021bc288(int player, int idx);
+extern int Ov002_CountFreeMonsterZonesUncapped(int self);
+extern int Ov002_IsZoneUsable(int player, int idx);
 extern int func_ov002_02275860(int a0, int a1, int a2);
 extern int func_ov002_02275938(int a0, int a1, int a2);
 extern int func_ov002_02275a14(int player, int arg1, int arg2);
@@ -14,10 +14,10 @@ int func_ov002_02275ab4(int player, int arg1, int arg2) {
     if (idx > 10) return 0;
     if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) return 0;
     if (data_ov002_022cd300.count == 0) {
-        if (func_ov002_021bc68c(player) == 0) {
+        if (Ov002_CountFreeMonsterZonesUncapped(player) == 0) {
             if (player != data_ov002_022cd300.player) return 0;
             if (idx > 4) return 0;
-            if (func_ov002_021bc288(player, idx) == 0) return 0;
+            if (Ov002_IsZoneUsable(player, idx) == 0) return 0;
         }
     } else {
 

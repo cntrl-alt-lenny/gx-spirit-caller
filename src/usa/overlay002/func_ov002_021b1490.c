@@ -1,5 +1,5 @@
-extern int func_ov002_0229cc60(void *dst, void *src, int n);
-extern int func_ov002_0229cc0c();
+extern void func_ov002_0229cc60(void *dst, void *src, int n);
+extern int func_ov002_0229cc0c(void *a, int b);
 extern void func_ov002_021b13a8(int a, int b);
 
 void func_ov002_021b1490(int a, int b, void *c, int n) {

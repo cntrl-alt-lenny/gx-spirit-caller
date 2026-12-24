@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_ov006_0224f0dc
-data_ov006_0224f0dc:
+        .global gOv006_TradeList
+gOv006_TradeList:
         .space 0x10

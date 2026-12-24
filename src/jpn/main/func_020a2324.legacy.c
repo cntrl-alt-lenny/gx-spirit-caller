@@ -3,7 +3,7 @@
 typedef struct { unsigned char pad[0x1d1f]; unsigned char tag; unsigned char pad20; unsigned char index; unsigned char pad22[0x1e]; void *handle; void *file; unsigned char pad48[6]; unsigned short status; unsigned char pad50[2]; unsigned char active; unsigned char pad53; unsigned char *ptr; unsigned char *ptr2; } View;
 typedef struct { int f0; unsigned short *f4; void *f8,*fc,*f10; int f14; unsigned char f18; } Input;
 typedef struct node_020a333c { char _pad[0x4bc]; struct node_020a333c *next; } node_020a333c_t;
-extern unsigned char *data_021a981c;
+extern unsigned char *gMbWork;
 extern unsigned char data_021a9764;
 /* The IRQ primitive returns the saved mask in r0. */
 extern int func_020a3540(void);
@@ -23,32 +23,32 @@ int func_020a2324(Input *in,unsigned char *file) {
     int off;
     saved=OS_DisableIrq();
     if(!func_020a3540()) { OS_RestoreIrq(saved); return 0; }
-    if(data_021a981c[0x1524]+1>16) { OS_RestoreIrq(saved); return 0; }
+    if(gMbWork[0x1524]+1>16) { OS_RestoreIrq(saved); return 0; }
     for(i=0;i<16;i++) {
-        if(((View *)(data_021a981c+i*0x5d4))->handle==in) { OS_RestoreIrq(saved); return 0; }
-        if(((View *)(data_021a981c+i*0x5d4))->active==0) { index=i; break; }
+        if(((View *)(gMbWork+i*0x5d4))->handle==in) { OS_RestoreIrq(saved); return 0; }
+        if(((View *)(gMbWork+i*0x5d4))->active==0) { index=i; break; }
     }
     if(i==16) { OS_RestoreIrq(saved); return 0; }
     off=index*0x5d4;
-    *(Input **)(data_021a981c+off+0x1d40)=in;
-    p=data_021a981c+0x1788+off;
+    *(Input **)(gMbWork+off+0x1d40)=in;
+    p=gMbWork+0x1788+off;
     func_020a22a0(p,file);
     func_02094688((unsigned char *)in+0x1c,p+0xc4,0x20);
-    if(!func_020a200c(data_021a981c+0x1d2c+off,p)) { OS_RestoreIrq(saved); return 0; }
-    func_020a33ec((char *)data_021a981c+0x186c+off,in,data_021a981c+0x1300);
-    ((View *)(data_021a981c+off))->index=index;
-    func_020a3248((node_020a333c_t *)(data_021a981c+0x186c+off));
-    ((View *)(data_021a981c+off))->tag=data_021a9764++;
-    *(unsigned short *)(data_021a981c+off+0x1d4e)=1;
-    *(unsigned char **)(data_021a981c+off+0x1d44)=file;
-    *(unsigned char **)(data_021a981c+off+0x1d54)=file+0x1e8;
-    *(unsigned char **)(data_021a981c+off+0x1d58)=file+0x258;
-    if(*(int *)(*(unsigned char **)(data_021a981c+off+0x1d54)+0x6c)!=0 && !func_020a5784()) {
-        func_020a5770(data_021a981c+0x7ce0);
-        func_020a57a0((char *)data_021a981c+0x74e0,(char *)0x800);
+    if(!func_020a200c(gMbWork+0x1d2c+off,p)) { OS_RestoreIrq(saved); return 0; }
+    func_020a33ec((char *)gMbWork+0x186c+off,in,gMbWork+0x1300);
+    ((View *)(gMbWork+off))->index=index;
+    func_020a3248((node_020a333c_t *)(gMbWork+0x186c+off));
+    ((View *)(gMbWork+off))->tag=data_021a9764++;
+    *(unsigned short *)(gMbWork+off+0x1d4e)=1;
+    *(unsigned char **)(gMbWork+off+0x1d44)=file;
+    *(unsigned char **)(gMbWork+off+0x1d54)=file+0x1e8;
+    *(unsigned char **)(gMbWork+off+0x1d58)=file+0x258;
+    if(*(int *)(*(unsigned char **)(gMbWork+off+0x1d54)+0x6c)!=0 && !func_020a5784()) {
+        func_020a5770(gMbWork+0x7ce0);
+        func_020a57a0((char *)gMbWork+0x74e0,(char *)0x800);
     }
-    ((View *)(data_021a981c+off))->active=1;
-    data_021a981c[0x1524]++;
+    ((View *)(gMbWork+off))->active=1;
+    gMbWork[0x1524]++;
     OS_RestoreIrq(saved);
     return 1;
 }

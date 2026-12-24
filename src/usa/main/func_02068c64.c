@@ -8,7 +8,7 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int func_02068c7c(void *p);
+extern void func_02068c7c(void *p);
 extern void func_0206b51c(void *p);
 
 void func_02068c64(char *p) {

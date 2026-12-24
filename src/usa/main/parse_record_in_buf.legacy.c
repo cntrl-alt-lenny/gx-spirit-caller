@@ -8,7 +8,7 @@ typedef struct Ctx {
  u8 pad2ec[0x168]; u8 f454; u8 state; u8 f456;
  u8 pad457[0x3cd]; u8 *f824; u32 f828; u32 f82c;
 } Ctx;
-extern void (*data_0219ee2c)(void *);
+extern void (*gCpsFree)(void *);
 extern void update_digest(char *a0, int a1, int a2);
 extern int make_plaintext(char *ctx, u8 *packet);
 extern int rcv_finished(void *param0, void *param1);
@@ -21,7 +21,7 @@ void parse_record_in_buf(Ctx *ctx, u8 *packet) {
  u32 type;
  u32 length;
  u32 size;
- if (ctx->state == 9) { data_0219ee2c(packet); return; }
+ if (ctx->state == 9) { gCpsFree(packet); return; }
  length = (packet[3] << 8) + packet[4] + 5;
  type = packet[0];
  if (((u8)(ctx->state + 0xf9) <= 1 && type != 21) || (type == 21 && length > 7))
@@ -63,6 +63,6 @@ void parse_record_in_buf(Ctx *ctx, u8 *packet) {
   return;
  default: ctx->state = 9; break;
  }
- data_0219ee2c(packet);
+ gCpsFree(packet);
 }
 

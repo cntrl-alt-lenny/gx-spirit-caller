@@ -6,7 +6,7 @@ extern int data_ov002_022d1af8[];
 extern int data_ov002_022d0f2c[];
 extern int data_ov002_022ccc48[];
 extern char data_ov002_022ccfd8[];
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern int func_02037dc0(int modeArg, void *arg1, void *arg2);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, int arg);
 static inline int contains(int i, Pair *p) {
@@ -24,7 +24,7 @@ int func_ov002_022bca80(char *self) {
         break;
     case 1:
         if (*(int *)(self + 0xc64) == 8) func_02037dc0(data_ov002_022d0f2c[0x36], 0, 30);
-        if (*(int *)(self + 0xc64) == 0x27) func_02037208(0x2d, -1, 0, 1);
+        if (*(int *)(self + 0xc64) == 0x27) Sound_PlayEffect(0x2d, -1, 0, 1);
         if (*(int *)(self + 0xc64) >= 0x2d) {
             int i;
             char *dest;
@@ -39,8 +39,8 @@ int func_ov002_022bca80(char *self) {
         break;
     case 2: {
         Pair *p = data_ov002_022d28fc;
-        if (*(int *)(self + 0xc64) == 0x37 || *(int *)(self + 0xc64) == 0x46 || *(int *)(self + 0xc64) == 0x55 || *(int *)(self + 0xc64) == 0x64 || *(int *)(self + 0xc64) == 0x73) func_02037208(0x52, -1, 0, 1);
-        if (*(int *)(self + 0xc64) == 0xbe) func_02037208(0x50, -1, 0, 1);
+        if (*(int *)(self + 0xc64) == 0x37 || *(int *)(self + 0xc64) == 0x46 || *(int *)(self + 0xc64) == 0x55 || *(int *)(self + 0xc64) == 0x64 || *(int *)(self + 0xc64) == 0x73) Sound_PlayEffect(0x52, -1, 0, 1);
+        if (*(int *)(self + 0xc64) == 0xbe) Sound_PlayEffect(0x50, -1, 0, 1);
         if (contains(0, p)) break;
         func_ov002_022bdb88(p, 0x16, 0, 0, 0);
         *(int *)(self + 0xc60) = 3;
@@ -48,7 +48,7 @@ int func_ov002_022bca80(char *self) {
         break;
     }
     case 3:
-        if (*(int *)(self + 0xc64) == 0xe1) func_02037208(0x51, -1, 0, 1);
+        if (*(int *)(self + 0xc64) == 0xe1) Sound_PlayEffect(0x51, -1, 0, 1);
         if (*(int *)(self + 0xc64) >= 0x12c) {
             *(int *)(self + 0xc60) = 4;
             *(int *)(self + 0xc64) = 0;

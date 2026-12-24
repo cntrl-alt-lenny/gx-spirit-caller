@@ -15,8 +15,8 @@ typedef struct {
 
 extern int func_ov002_021c1ef0(void *a0, int a1, int a2);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
-extern int func_ov002_021c8470(int a, int b);
-extern int func_ov002_021c84a8(int a, int b);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotDefense(int a, int b);
 int func_ov002_021eb3b8(Card021c1e44 *a0, int a1, int a2) {
     if (a1 == a0->flag0) return 0;
     if (data_ov002_022cf16c.players[a1 & 1].slots[a2].card.id == 0) return 0;
@@ -27,9 +27,9 @@ int func_ov002_021eb3b8(Card021c1e44 *a0, int a1, int a2) {
         if (a1 != a0->side) return 0;
         if (a2 != a0->slot) return 0;
         switch (a0->f0) {
-        case 0x12e4: return func_ov002_021c8470(a1, a2) >= 1000;
-        case 0x124f: return func_ov002_021c84a8(a1, a2) <= 500;
-        case 0x1250: return func_ov002_021c8470(a1, a2) <= 500;
+        case 0x12e4: return Ov002_GetSlotAttack(a1, a2) >= 1000;
+        case 0x124f: return Ov002_GetSlotDefense(a1, a2) <= 500;
+        case 0x1250: return Ov002_GetSlotAttack(a1, a2) <= 500;
         }
     }
     return 0;

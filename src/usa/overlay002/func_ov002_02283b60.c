@@ -4,20 +4,19 @@ struct Result { int mode, result, source, target, a, b, damageA, damageB; };
 struct Damage { int amount, pad[2], player, rest; };
 struct State { int player, opponent, mode; int pad[4]; int source, target; char gap[120]; struct Damage damage[2]; char rest[108]; };
 struct Value { int value; char pad[40]; };
-extern struct State data_ov002_022cd314;
+extern struct State gOv002_Battle;
 extern char data_ov002_022cd36c[], data_ov002_022cd370[];
 extern struct Value data_ov002_022cd468[][5], data_ov002_022cd46c[][5], data_ov002_022cd470[][5];
 
 extern void func_ov002_021aa478(int, int);
 extern void func_ov002_021ab980(int, int);
-/* The matched callee is declared void, but this original caller consumes r0. */
 extern int func_ov002_021b2fcc(int arg0, int arg1, int arg2);
-extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
-extern int func_ov002_021b9dd8(int, int);
-extern int func_ov002_021b9dec(int player, int idx);
-extern int func_ov002_021bad9c(int player, int id, int except);
-extern int func_ov002_021baf88(int id);
-extern int func_ov002_021bc14c(u32 side, u32 id);
+extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern int Ov002_CountCounters1439(int, int);
+extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountMonstersByPosition(u32 side, u32 id);
 extern int func_ov002_022837f8(int player, int source, int target);
 extern int func_ov002_02283ab8(int player, int arg1, int arg2);
 void func_ov002_02283b60(int player, int source, int target, int flag, struct Result *out) {
@@ -43,33 +42,33 @@ void func_ov002_02283b60(int player, int source, int target, int flag, struct Re
    }
   }
  }
- save = data_ov002_022cd314;
- data_ov002_022cd314.mode=out->mode;
- data_ov002_022cd314.player=player;
- data_ov002_022cd314.source=source;
- data_ov002_022cd314.opponent=(1-player);
+ save = gOv002_Battle;
+ gOv002_Battle.mode=out->mode;
+ gOv002_Battle.player=player;
+ gOv002_Battle.source=source;
+ gOv002_Battle.opponent=(1-player);
  special=0;
- data_ov002_022cd314.target=target;
+ gOv002_Battle.target=target;
  func_ov002_021aa478(0,1);
- i=func_ov002_021bad9c((1-player),0x1381,-1);
+ i=Ov002_CountActiveCardsOf((1-player),0x1381,-1);
  if (i) {
   do {
-   *(int *)((char *)&data_ov002_022cd314 + player*0x38+0x48) /= 2;
+   *(int *)((char *)&gOv002_Battle + player*0x38+0x48) /= 2;
   } while (--i);
  }
  func_ov002_021ab980(0,1);
  for (int j=0;j<2;++j) {
-  if (player==data_ov002_022cd314.damage[j].player) out->damageA += data_ov002_022cd314.damage[j].amount;
-  else out->damageB += data_ov002_022cd314.damage[j].amount;
+  if (player==gOv002_Battle.damage[j].player) out->damageA += gOv002_Battle.damage[j].amount;
+  else out->damageB += gOv002_Battle.damage[j].amount;
  }
  if (out->mode) out->result=1;
  else {
   if (!((data_ov002_022cf08c.players[player & 1].slots[source].flags >>6)&1)) {
-   switch (func_ov002_021b9dec(player,source)) {
+   switch (Ov002_GetSlotCardId(player,source)) {
    case 0x10a6: out->b=1; out->a=1; break;
    case 0x1657: case 0x172c: if (out->a) out->b=1; break;
    case 0x13cb:
-    if (!data_ov002_022cf08c.players[(1-player) & 1].slots[target].value && func_ov002_021bc14c(player,0)>1) out->damageB+=500;
+    if (!data_ov002_022cf08c.players[(1-player) & 1].slots[target].value && Ov002_CountMonstersByPosition(player,0)>1) out->damageB+=500;
     break;
    case 0x16bf: special=1; break;
    }
@@ -77,7 +76,7 @@ void func_ov002_02283b60(int player, int source, int target, int flag, struct Re
   bits=data_ov002_022cf08c.players[(1-player) & 1].slots[target].flags;
   value=data_ov002_022cf08c.players[(1-player) & 1].slots[target].active;
   if ((value & ~((bits>>6)&1)) & ~(((bits>>1)|(bits>>2))&1)) {
-   switch (func_ov002_021b9dec((1-player),target)) {
+   switch (Ov002_GetSlotCardId((1-player),target)) {
    case 0x10a6: case 0x1657: out->b=1; out->a=1; break;
    case 0x172c: if (out->b) out->a=1; break;
    case 0x129a:
@@ -88,8 +87,8 @@ void func_ov002_02283b60(int player, int source, int target, int flag, struct Re
     break;
    }
   }
-  if (func_ov002_021b3dec(player,11,0x1669)) special=1;
-  if (func_ov002_021b3dec(player,11,0x14a6)) special=1;
+  if (Ov002_SlotHasEffect(player,11,0x1669)) special=1;
+  if (Ov002_SlotHasEffect(player,11,0x14a6)) special=1;
   out->a |= *(int *)(data_ov002_022cd36c+player*0x38) | *(int *)(data_ov002_022cd370+player*0x38);
   out->b |= *(int *)(data_ov002_022cd36c+(1-player)*0x38) | *(int *)(data_ov002_022cd370+(1-player)*0x38);
   out->result=out->damageB>0 || out->b>out->a;
@@ -104,11 +103,11 @@ void func_ov002_02283b60(int player, int source, int target, int flag, struct Re
     }
    }
   }
-  if (!out->a && !out->b && !func_ov002_021baf88(0x166c)) {
+  if (!out->a && !out->b && !Ov002_CountActiveCards(0x166c)) {
    if (func_ov002_021b2fcc(player,source,0x143a)) {
-    if (func_ov002_021b9dd8((1-player),target)) out->result=1;
+    if (Ov002_CountCounters1439((1-player),target)) out->result=1;
    }
-   switch (func_ov002_021b9dec((1-player),target)) {
+   switch (Ov002_GetSlotCardId((1-player),target)) {
    case 0x129c:
     if (func_ov002_02283ab8(player,source,1)>=1000 && data_ov002_022cf08c.players[player&1].lifePoints>1000 && out->damageA<=1000) out->result=1;
     break;
@@ -120,5 +119,5 @@ void func_ov002_02283b60(int player, int source, int target, int flag, struct Re
   if (data_ov002_022cf08c.players[player&1].lifePoints<=out->damageA) out->result=0;
   if (flag && special) out->result=1;
  }
- data_ov002_022cd314=save;
+ gOv002_Battle=save;
 }

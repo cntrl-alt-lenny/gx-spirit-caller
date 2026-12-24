@@ -23,7 +23,7 @@ typedef struct {
 } Menu;
 extern Data gOv017_Player;
 extern Flags data_ov017_021b8894;
-extern int func_020371b8(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern void Ov017_DrawSpiritEffect(Menu *p);
 int Ov017_TryChoice(Menu *p) {
     unsigned int value;
@@ -38,7 +38,7 @@ int Ov017_TryChoice(Menu *p) {
             gOv017_Player.paletteA = value;
             data_ov017_021b8894.flags = 4;
             p->saved = p->a + p->b;
-            func_020371b8(0x38, -1, 0, 1);
+            Sound_PlayEffect(0x38, -1, 0, 1);
         }
         break;
     case 1:
@@ -49,7 +49,7 @@ int Ov017_TryChoice(Menu *p) {
             gOv017_Player.paletteB = value;
             data_ov017_021b8894.flags = 8;
             p->saved = p->a + p->b;
-            func_020371b8(0x38, -1, 0, 1);
+            Sound_PlayEffect(0x38, -1, 0, 1);
         }
         break;
     case 2:
@@ -61,7 +61,7 @@ int Ov017_TryChoice(Menu *p) {
             data_ov017_021b8894.flags = 0x10;
             Ov017_DrawSpiritEffect(p);
             p->saved = p->a + p->b;
-            func_020371b8(0x38, -1, 0, 1);
+            Sound_PlayEffect(0x38, -1, 0, 1);
         }
         break;
     case 3:
@@ -72,7 +72,7 @@ int Ov017_TryChoice(Menu *p) {
             gOv017_Player.value = value;
             data_ov017_021b8894.flags = 0x40;
             p->saved = p->a + p->b;
-            func_020371b8(0x38, -1, 0, 1);
+            Sound_PlayEffect(0x38, -1, 0, 1);
         }
         break;
     }

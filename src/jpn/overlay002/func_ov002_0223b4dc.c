@@ -11,7 +11,7 @@ struct S {
 extern struct S data_ov002_022ce1a8;
 extern int data_ov002_022ce85c[];
 extern int func_ov002_0223b310(int arg0, int arg1);
-extern int func_02031594(int arg0);
+extern int Card_IsFusionSubstitute(int arg0);
 
 int func_ov002_0223b4dc(int arg0, int arg1)
 {
@@ -36,7 +36,7 @@ int func_ov002_0223b4dc(int arg0, int arg1)
             last = i;
             count++;
         } else if (value > 0x14 && data_ov002_022ce1a8.f6b0 == 0) {
-            if (func_02031594(arg0)) {
+            if (Card_IsFusionSubstitute(arg0)) {
                 last = i;
                 count++;
                 extra++;

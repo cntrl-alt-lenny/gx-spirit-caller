@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
 
 extern int func_0202f46c(int x);
-extern void func_ov002_02253458(int player, int kind, int idx);
-void func_ov002_02252914(int player) {
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+void func_ov002_02252914(int player, int unused1, int unused2) {
     int b0 = player & 1;
     unsigned int idx = 0;
     unsigned int cnt = data_ov002_022cf16c.players[b0].deckCount;
@@ -11,7 +11,7 @@ void func_ov002_02252914(int player) {
         Ov002Player *base = &data_ov002_022cf16c.players[b0];
         do {
             if (func_0202f46c(row->id) != 0) {
-                func_ov002_02253458(player, 13, idx);
+                Ov002_AddToCardList(player, 13, idx);
             }
             idx++;
             row++;

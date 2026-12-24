@@ -6,9 +6,8 @@ extern void *NNS_G2dGetAnimCtrlCurrentElement(void *p);
 extern void NNSi_G2dSrtcInitControl(int *p, int x);
 extern void NNSi_G2dSrtcSetSRTScale(T_0207f8d8 *p, int a1, int a2);
 extern void NNSi_G2dSrtcSetSRTRotZ(T_0207f8f8 *p, unsigned short value);
-/* No parameter list: the caller sign-extends the coordinates, while the callee's
- * definition takes them as unsigned short. */
-extern void NNSi_G2dSrtcSetTrans();
+/* `int` here: the caller sign-extends the coordinates, while the definition takes them as unsigned short. */
+extern void NNSi_G2dSrtcSetTrans(void *p, int a1, int a2);
 extern void NNS_G2dSetCellTransferStateRequested(int a0, int a1, int a2);
 typedef struct { unsigned short id, value; union { struct { int x, y; short a, b; } full; struct { short x, y; } small; } u; } Item;
 typedef struct { int a, b; } Pair;

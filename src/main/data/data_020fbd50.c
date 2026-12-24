@@ -1,17 +1,18 @@
-/* data_020fbd50 (24 bytes, main .data, cm-restock-carve-7): opaque 6-word array,
- * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
- * against config/eur/arm9/relocs.txt for every relocated word (2/6
- * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_ov006_021ca264.s (opaque .word literal load). USA/JPN name-share a 4B
- * cluster-B scalar at their own region-derived boundary; unrelated to this
- * EUR span.
- */
+/* data_020fbd50: the script that Ov006_OpenDialog opens. */
+#include "game/script_player.h"
 
-unsigned int data_020fbd50[6] = {
-    0xf1000000,
-    0x020fbd68,  /* -> data_020fbd68 */
-    0x00000005,
-    0x020fbd84,  /* -> data_020fbd84 */
-    0x00000005,
-    0xf0000000,
+extern char data_020fbd68[];
+extern char data_020fbd84[];
+
+struct {
+    unsigned int begin;
+    ScriptPart parts[2];
+    unsigned int end;
+} data_020fbd50 = {
+    SCRIPT_BEGIN,
+    {
+        { data_020fbd68, 5 },
+        { data_020fbd84, 5 },
+    },
+    SCRIPT_END,
 };

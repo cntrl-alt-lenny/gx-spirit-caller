@@ -15,7 +15,7 @@ struct TextState {
 typedef struct FontInfo { unsigned char *widths; unsigned int data; } FontInfo;
 typedef struct FontData { unsigned int a[2]; unsigned int color; unsigned int b[31]; FontInfo fonts[5]; } FontData;
 
-extern FontData data_02102c7c;
+extern FontData gTextSettings;
 extern int func_02004684(signed char *p);
 
 /* Wrap to the next line, then draw there or stop. A plain `if (stopLine) break;`
@@ -40,11 +40,11 @@ void func_020048c0(TextState *ctx, signed char *text, int arg, int baseX, int y,
     padX = ctx->padX;
     padY = ctx->padY;
     switch (size) {
-    case 8: widths = data_02102c7c.fonts[0].widths; break;
-    case 10: widths = data_02102c7c.fonts[1].widths; break;
-    case 12: widths = data_02102c7c.fonts[2].widths; break;
-    case 14: widths = data_02102c7c.fonts[3].widths; break;
-    case 16: widths = data_02102c7c.fonts[4].widths; break;
+    case 8: widths = gTextSettings.fonts[0].widths; break;
+    case 10: widths = gTextSettings.fonts[1].widths; break;
+    case 12: widths = gTextSettings.fonts[2].widths; break;
+    case 14: widths = gTextSettings.fonts[3].widths; break;
+    case 16: widths = gTextSettings.fonts[4].widths; break;
     }
     ctx->end = 0;
     ctx->overflow = 0;
@@ -71,7 +71,7 @@ void func_020048c0(TextState *ctx, signed char *text, int arg, int baseX, int y,
             ch = *++text;
             if (ch >= '0' && ch <= '9') {
                 int color = (15 - (ch - '0')) & 15;
-                data_02102c7c.color = color;
+                gTextSettings.color = color;
                 text++;
                 ctx->color = color;
                 continue;

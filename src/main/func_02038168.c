@@ -1,7 +1,7 @@
-/* func_02038168: resolve id via func_02037b58, validate a 4-bit field,
+/* func_02038168: resolve id via Sound_FindEntry, validate a 4-bit field,
  * write arg, optionally notify, return 1/0.
  *
- *   e = func_02037b58(id); if (!e) return 0;
+ *   e = Sound_FindEntry(id); if (!e) return 0;
  *   if (((e->f34 >> 20) & 0xf) != 1) return 0;
  *   e->f1a = (u16)v;
  *   if (!(e->f68 & 0x6000)) func_02087d2c(&e->f04, v);
@@ -19,11 +19,11 @@ typedef struct Entry68 {
     unsigned short f68;   /* +0x68 */
 } Entry68;
 
-extern Entry68 *func_02037b58(int id);
+extern Entry68 *Sound_FindEntry(int id);
 extern void func_02087d2c(void *p, int v);
 
 int func_02038168(int id, int v) {
-    Entry68 *e = func_02037b58(id);
+    Entry68 *e = Sound_FindEntry(id);
 
     if (e == 0) return 0;
     if (((e->f34 >> 20) & 0xf) != 1) return 0;

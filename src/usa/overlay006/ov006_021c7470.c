@@ -1,7 +1,5 @@
-/* func_ov006_021c7470: const-return — `return 1`.
- *
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c7470(int unused0) { return 1; }
+int Ov006_FinishPopup(Popup *popup) {
+    return 1;
+}

@@ -4,7 +4,7 @@ struct Ent { char pad0[0xc]; char list[0x18]; };
 struct Blk { char pad0[8]; void *f8; int fc; int f10; };
 
 extern struct Ent data_021a4cb4[];
-extern void PlayerHeapDisposeCallback(void);
+extern void PlayerHeapDisposeCallback(void *o);
 extern struct Blk *NNS_SndHeapAlloc(void *pool, int size, int p3, int p4, int p5);
 extern void *NNS_SndHeapCreate(void *ptr, int size);
 

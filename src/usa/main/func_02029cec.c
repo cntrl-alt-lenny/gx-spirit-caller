@@ -18,13 +18,13 @@ typedef struct {
 /* The assembly memory helpers consume three argument registers. */
 extern void Task_InvokeLocked(void *p);
 extern void *Task_PostLocked(int size, int align, int flags);
-extern int func_02006bf0(signed char *, int, int);
-extern int func_020070e8(signed char *, const char *);
-extern int func_0201d70c(int arg);
-extern int func_0201ed90(int arg0, int arg1);
+extern int File_Load(signed char *, int, int);
+extern int String_Find(signed char *, const char *);
+extern int GraphicsFile_GetPalette(int arg);
+extern int SpriteFile_LoadPalette(int arg0, int arg1);
 extern int func_02022d00(Query *q);
 extern int func_02029f20(Obj *o);
-extern int func_0202bdf8(int);
+extern int Card_LoadSmallPicture(int);
 extern char data_020c6878[];
 int func_02029cec(Obj *o, int start, int count) {
     Palette *pal;
@@ -43,18 +43,18 @@ int func_02029cec(Obj *o, int start, int count) {
                 size = (*(unsigned char *)&o->source == 1 ? 0x100 : 0x10) * 2;
                 o->buffer = Task_PostLocked(size, 4, 0);
                 Fill32(0, o->buffer, size);
-                if (func_020070e8(o->name, data_020c6878) >= 0) {
-                    handle = func_0202bdf8((o->name[11]-0x30) + ((o->name[10]-0x30)*10 + ((o->name[8]-0x30)*1000 + (o->name[9]-0x30)*100)));
+                if (String_Find(o->name, data_020c6878) >= 0) {
+                    handle = Card_LoadSmallPicture((o->name[11]-0x30) + ((o->name[10]-0x30)*10 + ((o->name[8]-0x30)*1000 + (o->name[9]-0x30)*100)));
                 } else {
-                    handle = func_02006bf0(o->name, 4, 0);
+                    handle = File_Load(o->name, 4, 0);
                 }
-                { void *dst = o->buffer; int src = func_0201d70c(handle); Copy32((void *)src, dst, size); }
+                { void *dst = o->buffer; int src = GraphicsFile_GetPalette(handle); Copy32((void *)src, dst, size); }
                 Task_InvokeLocked((void *)handle);
             } else {
                 size = (o->kind == 1 ? 0x100 : 0x10) * 2;
                 o->buffer = Task_PostLocked(size, 4, 0);
                 Fill32(0, o->buffer, size);
-                handle = func_0201ed90((int)&pal, o->source);
+                handle = SpriteFile_LoadPalette((int)&pal, o->source);
                 Copy32(pal->data, o->buffer, size);
                 Task_InvokeLocked((void *)handle);
             }

@@ -243,6 +243,57 @@ class TestRightFiles(Original):
         self.assert_ok((".bss", 16, [("data_bss", 0, OBJECT)], []), source="src/main/later.c")
 
 
+class TestALineWithAnOffset(Original):
+    """`to:S add:N` in relocs.txt means the address S + N, and S is the name."""
+
+    def line(self, add: str) -> None:
+        for number in (1, 2):
+            path = f"config/eur/arm9/overlays/ov00{number}/symbols.txt"
+            old = (self.root / path).read_text(encoding="utf-8")
+            self.write(path, old + f"data_ov00{number}_end kind:data(any) addr:0x02100008\n")
+        self.write("config/eur/arm9/relocs.txt",
+                   MAIN_RELOCS.replace("to:0x02100004 module", f"to:0x02100008 add:{add} module"))
+
+    def refers(self, name: str, addend: int) -> tuple:
+        return edited(ONE, relocs=[ONE[3][0], (12, ABS32, name, addend)])
+
+    def test_the_same_name_and_offset(self):
+        self.line("-0x4")
+        self.assert_ok(self.refers("data_ov001_end", -4))
+        self.assertNotIn("NOTE", self.said)
+
+    def test_the_same_address_by_another_name_is_ok_with_a_note(self):
+        self.line("-0x4")
+        self.assert_ok(self.refers("data_ov001_far", 0))
+        self.assertIn("+0xc data_ov001_far is data_ov001_end-0x4 in the original", self.said)
+
+    def test_another_offset(self):
+        self.line("-0x4")
+        for addend in (0, 4, -8):
+            self.assert_refused(self.refers("data_ov001_end", addend))
+
+    def test_the_wrong_overlay(self):
+        self.line("-0x4")
+        self.assert_refused(self.refers("data_ov002_end", -4))
+        self.assertIn("is in ov002, the original refers to ov001", self.said)
+
+    def test_a_number_in_place_of_the_reference(self):
+        self.line("-0x4")
+        data = words(0xE3A00005, 0xEB000000, 0xE12FFF1E, 0x02100004)
+        self.check(edited(ONE, data, relocs=[ONE[3][0]]))
+        self.assertIn("+0xc is a plain number, the original has a reference", self.said)
+
+    def test_a_line_that_does_not_fit_the_original_bytes(self):
+        self.line("-0x8")
+        self.assert_refused(self.refers("data_ov001_end", -4))
+        self.assertIn("relocs.txt says 0x02100000", self.said)
+
+    def test_an_offset_in_an_unknown_form_is_not_skipped(self):
+        self.line("+4")
+        self.assertNotIn(self.check(ONE)["status"], ("ok",))
+        self.assertIn("add:+4", self.said)
+
+
 class TestWrongFilesAreRefused(Original):
     def test_wrong_constant(self):
         self.assert_refused(edited(ONE, words(0xE3A00006, 0xEB000000, 0xE12FFF1E, 0)))

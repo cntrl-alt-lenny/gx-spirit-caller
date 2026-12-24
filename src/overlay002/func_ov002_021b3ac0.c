@@ -8,7 +8,7 @@ struct Command {
 };
 
 extern int func_ov002_021b3618(int player,int idx);
-extern int func_ov002_021b9ecc(int player,int idx);
+extern int Ov002_GetSlotCardId(int player,int idx);
 extern int func_ov002_021b34f4(int row_sel,int col_idx,int lo_want,int hi_want);
 extern int func_ov002_021e797c(void *self,int player,int idx);
 int func_ov002_021b3ac0(int a,int b,int c,int d) {
@@ -20,7 +20,7 @@ int func_ov002_021b3ac0(int a,int b,int c,int d) {
  link=func_ov002_021b3618(a,b);
  z=(int *)&cmd;
  z[0]=0; z[1]=0; z[2]=0; z[3]=0; z[4]=0; z[5]=0;
- cmd.id=func_ov002_021b9ecc(a,b);
+ cmd.id=Ov002_GetSlotCardId(a,b);
  cmd.side=(u16)a;
  cmd.slot=(u16)b;
  cmd.mode=0;

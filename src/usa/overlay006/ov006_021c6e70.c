@@ -1,11 +1,6 @@
-/* func_ov006_021c6e70: u32 setter at offset 0x4c, return 1.
- *
- *     str r1, [r0, #0x4c]
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c6e70(void *obj, int value) {
-    *(int *)((char *)obj + 0x4c) = value;
+int Ov006_SetInfoPercent(PackInfo *info, int perMille) {
+    info->perMille = perMille;
     return 1;
 }

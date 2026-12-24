@@ -9,7 +9,7 @@ typedef struct {
 } Obj020622c8;
 
 extern void func_02064db0(int *out1, int *out2);
-extern void func_02062ba4(Obj020622c8 *self, int a, int b);
+extern int func_02062ba4(Obj020622c8 *self, int a, int b);
 
 void func_020622c8(Obj020622c8 *self, int p1, int p2, int p3) {
     self->field_14 = 0;

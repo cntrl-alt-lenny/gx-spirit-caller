@@ -6,19 +6,19 @@ typedef struct {
 } Obj;
 typedef struct Self02061798 Self02061798;
 typedef struct Self02061b60 Self02061b60;
-extern int func_020540cc(void *p);
+extern int DArray_GetCount(void *p);
 extern int func_02061724(Self02061798 *self, int arg1, void *arg2, int arg3, int arg4);
 extern int func_02061aec(Self02061b60 *self, void *a, int b, int c);
-extern int func_02064364(void *self, void *unused1, int unused2, int d);
+extern int func_02064364(void *self);
 
 int func_020640e4(Obj *o, void *a, int b) {
     int state = o->state;
     if (state != 5 && state != 6) {
-        if (func_02064364(o, a, b, state) == 0) {
+        if (func_02064364(o) == 0) {
             return 0;
         }
     } else {
-        if (func_020540cc(o->f9c) != 0) {
+        if (DArray_GetCount(o->f9c) != 0) {
             return func_02061724((Self02061798 *)o, 0, a, b, 1) != 0;
         }
         if (func_02061aec((Self02061b60 *)o, a, b, 1) == 0) {

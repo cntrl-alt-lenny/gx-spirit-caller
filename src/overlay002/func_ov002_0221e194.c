@@ -8,8 +8,8 @@ struct Self {
  u16 entries[1];
 };
 
-extern void func_ov002_021d90c0(int flag, int arg1, int arg2);
-extern void func_ov002_021e276c(int player, int a, int b, int c);
+extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 int func_ov002_0221e194(struct Self *self) {
  int player = self->player;
  int idx = self->idx;
@@ -25,9 +25,9 @@ int func_ov002_0221e194(struct Self *self) {
   if (self->id == 0x1aa9) lo = 1;
   mask |= 1 << (hi + (lo << 4));
  }
- func_ov002_021d90c0(player, idx, mask);
+ Ov002_QueueSetSlotCounter(player, idx, mask);
  player = self->player;
  packed = (u8)player | ((u8)self->idx << 8);
- func_ov002_021e276c(player, packed, 6, 0);
+ Ov002_AddPlayerEffect(player, packed, 6, 0);
  return 0;
 }

@@ -16,6 +16,8 @@ base. A line of the base must still be there, except:
 
         file<TAB>old line<TAB>new line, or `-` for none<TAB>reason
 
+    A new line with an offset (`add:`) has to mean the same address as the old
+    one, because the original's word did not change: `to` plus `add` is compared.
     Each one that a change uses is printed. A line may go from the list once the
     base no longer has the old relocation.
 
@@ -45,7 +47,7 @@ _PATH_RE = re.compile(r"config/(?:eur|usa|jpn)/arm9/(?:(?:[id]tcm|overlays/ov\d{
 _YAML_RE = re.compile(r"config/(?:eur|usa|jpn)/arm9/config\.yaml")
 _LINE_RE = re.compile(
     r"from:(0x[0-9a-f]{8}) (?:kind:link_time_const\(\w+\)"
-    r"|(kind:(?:arm_call|arm_call_thumb|thumb_call|thumb_call_arm|load) to:(0x[0-9a-f]{8}))"
+    r"|(kind:(?:arm_call|arm_call_thumb|thumb_call|thumb_call_arm|load) to:(0x[0-9a-f]{8})(?: add:-?0x[1-9a-f][0-9a-f]*)?)"
     r" module:(main|none|itcm|dtcm|overlay\(\d+\)|overlays\(\d+(?:,\d+)+\)))", re.ASCII)
 
 
@@ -73,7 +75,7 @@ def parse(text: str, name: str) -> dict[str, str]:
 
 
 def _overlay_named(root: Path, name: str, old: str, new: str) -> bool:
-    """Same place, same target, and the overlay that was open is now one that fits."""
+    """Same place, same target and offset, and the overlay that was open is now one that fits."""
     a, b = _LINE_RE.fullmatch(old), _LINE_RE.fullmatch(new)
     chosen = re.fullmatch(r"overlay\((\d+)\)", b[4] or "")
     if not chosen or a[2] != b[2]:
@@ -83,6 +85,12 @@ def _overlay_named(root: Path, name: str, old: str, new: str) -> bool:
     symbols = root / "/".join(name.split("/")[:3]) / f"overlays/ov{int(chosen[1]):03}/symbols.txt"
     return symbols.is_file() and re.search(
         rf"^\S+ kind:\S+ addr:{b[3]}(?: |$)", symbols.read_text(encoding="utf-8"), re.MULTILINE) is not None
+
+
+def _address(line: str) -> int | None:
+    """What the line points at, its offset included; none for a value of the linker or no line."""
+    m = re.search(r" to:(0x[0-9a-f]+)(?: add:(-?0x[0-9a-f]+))?", line)
+    return int(m[1], 16) + int(m[2] or "0", 16) if m else None
 
 
 def read_exceptions(path: Path) -> dict[tuple[str, str], tuple[str, str]]:
@@ -129,6 +137,9 @@ def main(argv: list[str] | None = None) -> int:
                 if new == old:
                     kept += 1
                 elif exceptions.get((name, old), ("",))[0] == new:
+                    if " add:" in new and _address(new) != _address(old):
+                        lost.append(f"{name}: {old} -> {new}: `to` plus `add` is another address")
+                        continue
                     listed.append(f"{name}: {old} -> {new}: {exceptions[(name, old)][1]}")
                 elif new != "-" and _overlay_named(root, name, old, new):
                     named.append(f"{name}: {old} -> {new}")

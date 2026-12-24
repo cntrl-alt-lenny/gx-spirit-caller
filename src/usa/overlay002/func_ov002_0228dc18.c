@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern int func_0202b89c(int id);
+extern int Card_GetAttack(int id);
 
 int func_ov002_0228dc18(int arg0, int arg1) {
     Ov002CardWord *slot;
@@ -11,6 +11,6 @@ int func_ov002_0228dc18(int arg0, int arg1) {
     id = slot->id;
     if (id == 0x17de)
         return 0x4e20;
-    result = func_0202b89c(id);
+    result = Card_GetAttack(id);
     return 0x2710 - result;
 }

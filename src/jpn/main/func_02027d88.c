@@ -5,8 +5,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_02027e90(void *p);
-extern void func_0202252c(int handle);
+extern int func_02027e90(void *p);
+extern int func_0202252c(int handle);
 extern void Task_InvokeLocked(void *task);
 
 typedef struct Obj27ddc {

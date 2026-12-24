@@ -2,12 +2,12 @@
 
         .bss
 
-        .global data_ov006_0225de0c
-data_ov006_0225de0c:
+        .global gOv006_TradeCardItems
+gOv006_TradeCardItems:
         .space 0x2
-        .global data_ov006_0225de0e
-data_ov006_0225de0e:
+        .global gOv006_FusionCardItems
+gOv006_FusionCardItems:
         .space 0x2
-        .global data_ov006_0225de10
-data_ov006_0225de10:
+        .global gOv006_PopupDestructor
+gOv006_PopupDestructor:
         .space 0xc

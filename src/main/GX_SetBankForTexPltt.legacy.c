@@ -3,14 +3,14 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u16 data_021a6304[];
+extern u16 gVramBankState[];
 
 void GX_SetBankForTexPltt(int v)
 {
-    u16 c = data_021a6304[0];
-    u16 t = data_021a6304[5];
-    data_021a6304[0] = ~v & (c | t);
-    data_021a6304[5] = v;
+    u16 c = gVramBankState[0];
+    u16 t = gVramBankState[5];
+    gVramBankState[0] = ~v & (c | t);
+    gVramBankState[5] = v;
     switch (v) {
     case 0:
         break;
@@ -30,5 +30,5 @@ void GX_SetBankForTexPltt(int v)
         *(u8 *)0x04000244 = 0x83;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(data_021a6304[0]);
+    GX_VRAMCNT_SetLCDC_(gVramBankState[0]);
 }

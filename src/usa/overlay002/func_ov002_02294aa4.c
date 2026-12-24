@@ -1,13 +1,13 @@
 /* func_ov002_02294aa4: guard on data_ov002_022cf08c[self->b0*0x868] <=
  * 0xfa0, then func_ov002_02280594(self->b0, self->f0, 0) >= 0, then sum
- * func_0202b89c() + func_ov002_0228119c(self->b0, self->b0) against the
+ * Card_GetAttack() + func_ov002_0228119c(self->b0, self->b0) against the
  * OTHER player's data_ov002_022cf08c[!self->b0*0x868] field.
  */
 #include "ov002_core.h"
 
 extern int func_ov002_02280594(int a, int b, int c);
-extern int *func_ov002_021afa94(void);
-extern int func_0202b89c(int id);
+extern int *Ov002_GetChosenListCard(void);
+extern int Card_GetAttack(int id);
 extern int func_ov002_0228119c(int a, int b);
 
 int func_ov002_02294aa4(struct Ov002Self *self) {
@@ -26,9 +26,9 @@ int func_ov002_02294aa4(struct Ov002Self *self) {
     if (func_ov002_02280594(self->b0, self->f0, 0) < 0)
         goto fail;
 
-    id = ((struct Ov002Slot *)func_ov002_021afa94())->id;
+    id = ((struct Ov002Slot *)Ov002_GetChosenListCard())->id;
     bit0 = self->b0;
-    a4 = func_0202b89c(id);
+    a4 = Card_GetAttack(id);
     sum = a4 + func_ov002_0228119c(bit0, bit0);
 
     off2 = ((1 - self->b0) & 1) * 0x868;

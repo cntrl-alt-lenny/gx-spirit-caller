@@ -4,7 +4,7 @@ extern int func_ov002_021ca618(int);
 extern char data_ov002_022d0e9c[];
 extern int data_ov002_022cd65c[];
 extern int data_ov002_022cd664[];
-extern int data_02103fcc[];
+extern int gSharedState[];
 typedef struct { unsigned attr; unsigned short tile; unsigned short pad; } Sprite;
 void func_ov002_022b4840(int *p) {
     Sprite s;
@@ -43,13 +43,13 @@ void func_ov002_022b4840(int *p) {
         NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c,&s,1);
     }
     kind=1;
-    if(data_02103fcc[0xb88/4]!=1 && data_02103fcc[0xb88/4]!=2) kind=0;
+    if(gSharedState[0xb88/4]!=1 && gSharedState[0xb88/4]!=2) kind=0;
     if(kind) {
         s.attr&=0x3fff3fff;
         y+=16;
         for(int i=0;i<2;i++) {
             x=i==(data_ov002_022cd65c[1]^1)?189:52;
-            int j=data_02103fcc[0xb94/4+i];
+            int j=gSharedState[0xb94/4+i];
             s.attr=(s.attr&0xfe00ff00)|(y&255)|((x&511)<<16);
             s.tile=(s.tile&~1023)|((0x3280+(i*2+(j>i))*64)/32);
             NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c,&s,1);

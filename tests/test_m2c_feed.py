@@ -157,6 +157,49 @@ class TestResolveSymbol(unittest.TestCase):
             resolve_symbol("eur", "notahexnoraname")
 
 
+class TestResolveNamedFunctions(unittest.TestCase):
+    """Functions whose symbol is a real name, against config files of its own."""
+
+    LINES = {
+        "arm9": "Task_Post kind:function(arm,size=0x40) addr:0x02006a00\nface kind:function(thumb,size=0x4) addr:0x02000100\n",
+        "ov000": "Ov000_DrawText kind:function(arm,size=0x20) addr:0x021aa4a0\ngOv000_Text kind:bss addr:0x021aa500\n",
+        "ov002": "func_ov002_021aa4a0 kind:function(arm,size=0x20) addr:0x021aa4a0\n",
+    }
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        files = []
+        for module, lines in self.LINES.items():
+            files.append(Path(folder.name) / module / "symbols.txt")
+            files[-1].parent.mkdir()
+            files[-1].write_text(lines, encoding="utf-8")
+        patch = mock.patch("m2c_feed._symbols_files", return_value=files)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def test_by_name(self):
+        self.assertEqual(resolve_symbol("eur", "Ov000_DrawText"),
+                         {"name": "Ov000_DrawText", "addr": 0x021AA4A0, "isa": "arm", "module": "ov000"})
+        self.assertEqual(resolve_symbol("eur", "Task_Post")["module"], "main")
+
+    def test_by_address(self):
+        self.assertEqual(resolve_symbol("eur", "0x02006a00")["name"], "Task_Post")
+        self.assertEqual(resolve_symbol("eur", "021aa4a0", module_hint="ov000")["name"], "Ov000_DrawText")
+
+    def test_a_named_function_makes_an_address_ambiguous(self):
+        with self.assertRaisesRegex(FeedError, "ambiguous.*ov000, ov002"):
+            resolve_symbol("eur", "0x021aa4a0")
+
+    def test_a_name_of_hex_digits_is_a_name_first(self):
+        self.assertEqual(resolve_symbol("eur", "face")["isa"], "thumb")
+
+    def test_data_and_unknown_names_are_refused(self):
+        for target in ("gOv000_Text", "0x021aa500", "Ov000_Nothing"):
+            with self.subTest(target), self.assertRaises(FeedError):
+                resolve_symbol("eur", target)
+
+
 class TestFindCoreHeader(unittest.TestCase):
     """Against the committed src/ tree (brief 555)."""
 

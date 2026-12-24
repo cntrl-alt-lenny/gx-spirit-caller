@@ -23,7 +23,7 @@ int Ov016_AddRosterSprites(Roster *roster) {
     button = &gOv016_RosterBackButton;
     Ov016_AddButtonSprite(&gOv016_Menu, PDA_BACK, getButtonFrame(button), button, -1, -1);
     button = gOv016_RosterButtons;
-    Ov016_AddButtonSprite(&gOv016_Menu, data_02104f4c.language + PDA_ERASE, getButtonFrame(button),
+    Ov016_AddButtonSprite(&gOv016_Menu, gSave.language + PDA_ERASE, getButtonFrame(button),
         button, -1, -1);
 
     if (roster->count > ROWS) {

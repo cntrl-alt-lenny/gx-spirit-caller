@@ -1,7 +1,7 @@
-extern void func_02061018();
-extern void func_02061150();
+extern char *func_02061018(char *dst, char *src);
+extern unsigned char *func_02061150(void *s);
 extern int func_02062cfc(void *self, void *buf1, void *buf2);
-extern int func_020643d8();
+extern int func_020643d8(void *a);
 
 int func_020640c0(char *self, void *arg1, int param2) {
     char buf1[0x20];
@@ -10,10 +10,10 @@ int func_020640c0(char *self, void *arg1, int param2) {
 
     state = *(int *)(self + 0xc);
     if (state != 2) {
-        return func_020643d8(self, arg1) != 0;
+        return func_020643d8(self) != 0;
     }
     if (param2 < 0x20) {
-        return func_020643d8(self, arg1) != 0;
+        return func_020643d8(self) != 0;
     }
 
     func_02061018(buf1, arg1);

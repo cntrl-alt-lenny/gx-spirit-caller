@@ -10,8 +10,8 @@
         .global data_021a18b4
 data_021a18b4:
         .space 0x4
-        .global data_021a18b8
-data_021a18b8:
+        .global gG3dGlobal
+gG3dGlobal:
         .space 0x8
         .global data_021a18c0
 data_021a18c0:

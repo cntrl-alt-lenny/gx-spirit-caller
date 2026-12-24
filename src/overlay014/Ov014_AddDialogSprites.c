@@ -12,7 +12,7 @@ int Ov014_AddDialogSprites(YesNoDialog *dialog) {
         int touchX, touchY;
 
         top = y + 5;
-        func_02006110(&touchX, &touchY);
+        Touch_GetPoint(&touchX, &touchY);
         attr01 = ATTR01_Y(y - 2) | ATTR01_64X32;
         i = 0;
         offset = 0;
@@ -27,7 +27,7 @@ int Ov014_AddDialogSprites(YesNoDialog *dialog) {
                     touched = 1;
                 }
                 tile = 0x68 - offset;
-                if (func_020061ac() != 0 && touched != 0) {
+                if (Touch_IsHeldRaw() != 0 && touched != 0) {
                     tile = 0x70;
                 }
                 x = 156;
@@ -36,14 +36,14 @@ int Ov014_AddDialogSprites(YesNoDialog *dialog) {
                     touched = 1;
                 }
                 tile = 0x68 - offset;
-                if (func_020061ac() != 0 && touched != 0) {
+                if (Touch_IsHeldRaw() != 0 && touched != 0) {
                     tile = 0x70;
                 }
                 x = 44;
             }
             sprite.attr01 = attr01 | ATTR01_X(x - 4);
             sprite.attr2 = tile | ATTR2_PRIORITY(1) | ATTR2_PALETTE(1);
-            MIi_CpuCopy16(&sprite, func_02005dac(ENGINE_SUB, 0), SPRITE_SIZE);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
             isNo = 1 - isNo;
             offset += 8;
         }

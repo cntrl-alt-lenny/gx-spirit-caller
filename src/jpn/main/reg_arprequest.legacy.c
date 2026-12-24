@@ -5,7 +5,7 @@ typedef struct {
     unsigned char address[6];
     unsigned short tick;
 } Entry;
-extern unsigned int data_0219ee3c;
+extern unsigned int gOwnIpAddress;
 extern Entry data_0219eeb0[8];
 extern unsigned char data_0219eeba[];
 extern int ip_islocal(unsigned int ip);
@@ -20,7 +20,7 @@ void reg_arprequest(void *address, unsigned int ip, int create) {
     int age;
     unsigned int offset;
     if (ip == 0x7f000001) return;
-    if (ip == data_0219ee3c) return;
+    if (ip == gOwnIpAddress) return;
     if (ip_islocal(ip) == 0) return;
     if (is_multicast(ip) != 0) return;
     tick = (unsigned short)(OS_GetTick() >> 16);

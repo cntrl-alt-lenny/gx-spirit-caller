@@ -11,11 +11,11 @@ int Ov016_OpenRoster(Roster *roster) {
     roster->cursor = 0;
     roster->unk24 = 0;
     MIi_CpuClearFast(0, G2_GetBG0CharPtr() + 2 * TILE_SIZE, SCREEN_TITLE_COLUMNS * 2 * TILE_SIZE);
-    func_02001d0c(&data_02102c90, SCREEN_TITLE_COLUMNS, 2);
-    text = func_0202c0c0(TEXT_ROSTER);
+    Text_InitArea(&gTextState, SCREEN_TITLE_COLUMNS, 2);
+    text = GameText_Get(TEXT_ROSTER);
     tiles = G2_GetBG0CharPtr();
-    func_02005088(&data_02102c90, text, tiles + 2 * TILE_SIZE,
-        (SCREEN_TITLE_COLUMNS * 8 - func_020054a4(func_0202c0c0(TEXT_ROSTER), 12)) / 2 + 1, 2, 12);
+    Text_DrawWithOutline(&gTextState, text, tiles + 2 * TILE_SIZE,
+        (SCREEN_TITLE_COLUMNS * 8 - Text_GetWidth(GameText_Get(TEXT_ROSTER), 12)) / 2 + 1, 2, 12);
 
     for (roster->count = 0; roster->count < MAX_FRIENDS; roster->count++) {
         if (data->friends[roster->count].isUsed == 0) {

@@ -9,11 +9,12 @@ struct Arg {
     u16 pad : 1;
 };
 
-extern void func_ov002_021e276c(u32 a, u32 b, u16 c, u32 d);
+extern void Ov002_AddPlayerEffect(u32 a, u32 b, u16 c, u32 d);
 
-int func_ov002_0221a798(struct Arg *p, u32 unused1, u32 unused2, u32 v)
+int func_ov002_0221a798(struct Arg *p, int unused1)
 {
     u32 h = p->id;
+    u32 v;    /* not set for any other id */
 
     switch (h) {
     case 0x137e:
@@ -29,7 +30,7 @@ int func_ov002_0221a798(struct Arg *p, u32 unused1, u32 unused2, u32 v)
     }
     {
         unsigned char t = v & 0xf;
-        func_ov002_021e276c(p->side, h, (t << 4) | 1, p->val);
+        Ov002_AddPlayerEffect(p->side, h, (t << 4) | 1, p->val);
     }
     return 0;
 }

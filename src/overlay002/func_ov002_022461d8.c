@@ -3,7 +3,7 @@ extern void func_ov002_0229cdb8(void *self, unsigned int arg1);
 extern unsigned char data_ov002_022ce288[];
 extern unsigned char data_ov002_022d016c[];
 extern int data_ov002_022cd73c[];
-extern int data_ov002_022cd3f4;
+extern int gOv002_Battle;
 extern unsigned char data_ov002_022cacbc[];
 typedef union {
     unsigned int raw;
@@ -43,7 +43,7 @@ void func_ov002_022461d8(unsigned short *self) {
             func_ov002_0229cd88(self,id + ((data_ov002_022cd73c[1]^1) == (q->b.b9 ^ q->b.b16)));
             break; }
         case 18:
-            if (p.raw != 0) func_ov002_0229cd88(self,0xb6+(data_ov002_022cd3f4==(data_ov002_022cd73c[1]^1)));
+            if (p.raw != 0) func_ov002_0229cd88(self,0xb6+(gOv002_Battle==(data_ov002_022cd73c[1]^1)));
             else func_ov002_0229cd88(self,0x9a);
             break;
         case 19: func_ov002_0229cd88(self,0xb5); break;

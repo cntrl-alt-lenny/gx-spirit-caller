@@ -8,10 +8,10 @@ int Ov018_RunTitleScene(void) {
     Ov018Step step;
 
     func_020a991c();
-    step = gOv018_TitleSteps[data_021040ac.step];
+    step = gOv018_TitleSteps[gSharedState.step];
     if (step != 0) {
         if (step() != 0) {
-            data_021040ac.step += 1;
+            gSharedState.step += 1;
         }
         return 0;
     }

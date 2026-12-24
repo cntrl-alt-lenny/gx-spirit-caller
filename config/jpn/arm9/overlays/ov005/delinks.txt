@@ -22,50 +22,50 @@ src/jpn/overlay005/Ov005_GetScrollThumbPosition.c:
 src/jpn/overlay005/ov005_stubs_aaf00.c:
     complete
     .text start:0x021aae20 end:0x021aae28
-src/jpn/overlay005/func_ov005_021aae28.c:
+src/jpn/overlay005/Ov005_ClearTree.c:
     complete
     .text start:0x021aae28 end:0x021aae60
 
-src/jpn/overlay005/func_ov005_021aae60.c:
+src/jpn/overlay005/Ov005_FreeTree.c:
     complete
     .text start:0x021aae60 end:0x021aae8c
 
-src/jpn/overlay005/func_ov005_021aae8c.c:
+src/jpn/overlay005/Ov005_LoadTree.c:
     complete
     .text start:0x021aae8c end:0x021aaecc
 
-src/jpn/overlay005/func_ov005_021aaecc.c:
+src/jpn/overlay005/Ov005_SetTreeFile.c:
     complete
     .text start:0x021aaecc end:0x021aaf2c
 
-src/jpn/overlay005/func_ov005_021aaf2c.c:
+src/jpn/overlay005/Ov005_MakeFlatTree.c:
     complete
     .text start:0x021aaf2c end:0x021ab01c
 src/jpn/overlay005/ov005_021ab01c.c:
     complete
     .text start:0x021ab01c end:0x021ab028
-src/jpn/overlay005/func_ov005_021ab028.c:
+src/jpn/overlay005/Ov005_CountShownItems.c:
     complete
     .text start:0x021ab028 end:0x021ab180
 src/jpn/overlay005/ov005_021ab180.c:
     complete
     .text start:0x021ab180 end:0x021ab194
-src/jpn/overlay005/func_ov005_021ab194.c:
+src/jpn/overlay005/Ov005_GetFirstChild.c:
     complete
     .text start:0x021ab194 end:0x021ab200
-src/jpn/overlay005/func_ov005_021ab200.c:
+src/jpn/overlay005/Ov005_GetNextChild.c:
     complete
     .text start:0x021ab200 end:0x021ab238
 src/jpn/overlay005/ov005_021ab238.c:
     complete
     .text start:0x021ab238 end:0x021ab24c
-src/jpn/overlay005/func_ov005_021ab24c.c:
+src/jpn/overlay005/Ov005_SetItemState.c:
     complete
     .text start:0x021ab24c end:0x021ab274
-src/jpn/overlay005/func_ov005_021ab274.c:
+src/jpn/overlay005/Ov005_ClearItemState.c:
     complete
     .text start:0x021ab274 end:0x021ab2a4
-src/jpn/overlay005/func_ov005_021ab2a4.c:
+src/jpn/overlay005/Ov005_GetItemState.c:
     complete
     .text start:0x021ab2a4 end:0x021ab2c0
 src/jpn/overlay005/ov005_021ab2c0.c:
@@ -74,55 +74,55 @@ src/jpn/overlay005/ov005_021ab2c0.c:
 src/jpn/overlay005/ov005_021ab2d4.c:
     complete
     .text start:0x021ab2d4 end:0x021ab2e8
-src/jpn/overlay005/func_ov005_021ab2e8.c:
+src/jpn/overlay005/Ov005_SetItemValue.c:
     complete
     .text start:0x021ab2e8 end:0x021ab300
 src/jpn/overlay005/ov005_stubs_ab3e0.c:
     complete
     .text start:0x021ab300 end:0x021ab308
-src/jpn/overlay005/func_ov005_021ab308.c:
+src/jpn/overlay005/Ov005_InitTreeList.c:
     complete
     .text start:0x021ab308 end:0x021ab5cc
-src/jpn/overlay005/func_ov005_021ab5cc.c:
+src/jpn/overlay005/Ov005_ReadTreeRows.c:
     complete
     .text start:0x021ab5cc end:0x021ab778
-src/jpn/overlay005/func_ov005_021ab778.c:
+src/jpn/overlay005/Ov005_UpdateTreeList.c:
     complete
     .text start:0x021ab778 end:0x021aba20
-src/jpn/overlay005/func_ov005_021aba20.c:
+src/jpn/overlay005/Ov005_SendTreeListScroll.c:
     complete
     .text start:0x021aba20 end:0x021abb1c
-src/jpn/overlay005/func_ov005_021abb1c.c:
+src/jpn/overlay005/Ov005_FreeTreeList.c:
     complete
     .text start:0x021abb1c end:0x021abb88
 
 src/jpn/overlay005/ov005_021abb88.c:
     complete
     .text start:0x021abb88 end:0x021abb94
-src/jpn/overlay005/func_ov005_021abb94.c:
+src/jpn/overlay005/Ov005_GetTreeListPosition.c:
     complete
     .text start:0x021abb94 end:0x021abba8
-src/jpn/overlay005/func_ov005_021abba8.c:
+src/jpn/overlay005/Ov005_ClearTreeListPage.c:
     complete
     .text start:0x021abba8 end:0x021abbe4
 
-src/jpn/overlay005/func_ov005_021abbe4.c:
+src/jpn/overlay005/Ov005_ClearLines.c:
     complete
     .text start:0x021abbe4 end:0x021abcd8
-src/jpn/overlay005/func_ov005_021abcd8.c:
+src/jpn/overlay005/Ov005_ClearLinesWrapped.c:
     complete
     .text start:0x021abcd8 end:0x021abd24
 
-src/jpn/overlay005/func_ov005_021abd24.c:
+src/jpn/overlay005/Ov005_ForgetDrawnRows.c:
     complete
     .text start:0x021abd24 end:0x021abd7c
 src/jpn/overlay005/func_ov005_021abd7c.cpp:
     complete
     .text start:0x021abd7c end:0x021ac814
-src/jpn/overlay005/func_ov005_021ac814.c:
+src/jpn/overlay005/Ov005_WriteTreeListMap.c:
     complete
     .text start:0x021ac814 end:0x021ac87c
-src/jpn/overlay005/func_ov005_021ac87c.c:
+src/jpn/overlay005/Ov005_GetVisibleRowCount.c:
     complete
     .text start:0x021ac87c end:0x021ac8c0
 
@@ -132,35 +132,35 @@ src/jpn/overlay005/ov005_021ac8c0.c:
 src/jpn/overlay005/ov005_021ac8c8.c:
     complete
     .text start:0x021ac8c8 end:0x021ac8d4
-src/jpn/overlay005/func_ov005_021ac8d4.c:
+src/jpn/overlay005/Ov005_FindItemRow.c:
     complete
     .text start:0x021ac8d4 end:0x021ac928
 
-src/jpn/overlay005/func_ov005_021ac928.c:
+src/jpn/overlay005/Ov005_ScrollTreeListUp.c:
     complete
     .text start:0x021ac928 end:0x021ac95c
-src/jpn/overlay005/func_ov005_021ac95c.c:
+src/jpn/overlay005/Ov005_ScrollTreeListDown.c:
     complete
     .text start:0x021ac95c end:0x021ac9c4
 
 src/jpn/overlay005/ov005_021ac9c4.c:
     complete
     .text start:0x021ac9c4 end:0x021ac9d4
-src/jpn/overlay005/func_ov005_021ac9d4.c:
+src/jpn/overlay005/Ov005_SetTreeListIcons.c:
     complete
     .text start:0x021ac9d4 end:0x021aca48
-src/jpn/overlay005/func_ov005_021aca48.c:
+src/jpn/overlay005/Ov005_InitKeyboard.c:
     complete
     .text start:0x021aca48 end:0x021ace2c
-src/jpn/overlay005/func_ov005_021ace2c.c:
+src/jpn/overlay005/Ov005_UpdateKeyboard.c:
     complete
     .text start:0x021ace2c end:0x021ace70
 
-src/jpn/overlay005/func_ov005_021ace70.c:
+src/jpn/overlay005/Ov005_FinishKeyboard.c:
     complete
     .text start:0x021ace70 end:0x021acea8
 
-src/jpn/overlay005/func_ov005_021acea8.c:
+src/jpn/overlay005/Ov005_RunKeyboardScene.c:
     complete
     .text start:0x021acea8 end:0x021acf10
 
@@ -179,83 +179,83 @@ src/jpn/overlay005/ov005_021acf40.c:
 src/jpn/overlay005/ov005_stubs_ad058.c:
     complete
     .text start:0x021acf50 end:0x021acf58
-src/jpn/overlay005/func_ov005_021acf58.c:
+src/jpn/overlay005/Ov005_OpenKeyboard.c:
     complete
     .text start:0x021acf58 end:0x021ad104
-src/jpn/overlay005/func_ov005_021ad104.c:
+src/jpn/overlay005/Ov005_CloseKeyboard.c:
     complete
     .text start:0x021ad104 end:0x021ad17c
 
-src/jpn/overlay005/func_ov005_021ad17c.c:
+src/jpn/overlay005/Ov005_RunKeyboard.c:
     complete
     .text start:0x021ad17c end:0x021ad254
-src/jpn/overlay005/func_ov005_021ad254.c:
+src/jpn/overlay005/Ov005_AddKeyboardSprites.c:
     complete
     .text start:0x021ad254 end:0x021ade34
 
-src/jpn/overlay005/func_ov005_021ade34.c:
+src/jpn/overlay005/Ov005_LoadKeyboardGraphics.c:
     complete
     .text start:0x021ade34 end:0x021ae49c
-src/jpn/overlay005/func_ov005_021ae49c.c:
+src/jpn/overlay005/Ov005_ReadKeyboardInput.c:
     complete
     .text start:0x021ae49c end:0x021aed7c
-src/jpn/overlay005/func_ov005_021aed7c.c:
+src/jpn/overlay005/Ov005_IsTouchInRect.c:
     complete
     .text start:0x021aed7c end:0x021aedf4
 
-src/jpn/overlay005/func_ov005_021aedf4.c:
+src/jpn/overlay005/Ov005_IsReleaseInRect.c:
     complete
     .text start:0x021aedf4 end:0x021aee6c
 
-src/jpn/overlay005/func_ov005_021aee6c.c:
+src/jpn/overlay005/Ov005_DrawKeyboardText.c:
     complete
     .text start:0x021aee6c end:0x021aef88
-src/jpn/overlay005/func_ov005_021aef88.c:
+src/jpn/overlay005/Ov005_EraseLetter.c:
     complete
     .text start:0x021aef88 end:0x021af1d4
-src/jpn/overlay005/func_ov005_021af1d4.c:
+src/jpn/overlay005/Ov005_TrimText.c:
     complete
     .text start:0x021af1d4 end:0x021af5fc
-src/jpn/overlay005/func_ov005_021af5fc.c:
+src/jpn/overlay005/Ov005_GetWidthBefore.c:
     complete
     .text start:0x021af5fc end:0x021af648
-src/jpn/overlay005/func_ov005_021af648.c:
+src/jpn/overlay005/Ov005_MakeKanjiPage.c:
     complete
     .text start:0x021af648 end:0x021af76c
-src/jpn/overlay005/func_ov005_021af76c.c:
+src/jpn/overlay005/Ov005_GetPageLetters.c:
     complete
     .text start:0x021af76c end:0x021af7e4
-src/jpn/overlay005/func_ov005_021af7e4.c:
+src/jpn/overlay005/Ov005_DrawKeys.c:
     complete
     .text start:0x021af7e4 end:0x021af9c0
-src/jpn/overlay005/func_ov005_021af9c0.c:
+src/jpn/overlay005/Ov005_SetUpKeyScrollBar.c:
     complete
     .text start:0x021af9c0 end:0x021afa98
-src/jpn/overlay005/func_ov005_021afa98.c:
+src/jpn/overlay005/Ov005_IsTextAllowed.c:
     complete
     .text start:0x021afa98 end:0x021b0084
-src/jpn/overlay005/func_ov005_021b0084.c:
+src/jpn/overlay005/Ov005_PressButton.c:
     complete
     .text start:0x021b0084 end:0x021b0550
-src/jpn/overlay005/func_ov005_021b0550.c:
+src/jpn/overlay005/Ov005_PressKey.c:
     complete
     .text start:0x021b0550 end:0x021b0908
-src/jpn/overlay005/func_ov005_021b0908.c:
+src/jpn/overlay005/Ov005_PulseColours.c:
     complete
     .text start:0x021b0908 end:0x021b0a20
 src/jpn/overlay005/ov005_stubs_b0b28.c:
     complete
     .text start:0x021b0a20 end:0x021b0a28
-src/jpn/overlay005/func_ov005_021b0a28.c:
+src/jpn/overlay005/Ov005_OpenDialog.c:
     complete
     .text start:0x021b0a28 end:0x021b0ef8
-src/jpn/overlay005/func_ov005_021b0ef8.c:
+src/jpn/overlay005/Ov005_CloseDialog.c:
     complete
     .text start:0x021b0ef8 end:0x021b0f34
-src/jpn/overlay005/func_ov005_021b0f34.c:
+src/jpn/overlay005/Ov005_UpdateDialog.c:
     complete
     .text start:0x021b0f34 end:0x021b1280
-src/jpn/overlay005/func_ov005_021b1280.c:
+src/jpn/overlay005/Ov005_AddDialogSprites.c:
     complete
     .text start:0x021b1280 end:0x021b1460
 src/jpn/overlay005/data/data_ov005_021b16e0.c:
@@ -270,23 +270,23 @@ src/jpn/overlay005/data/data_ov005_021b1798.c:
     complete
     .data start:0x021b1798 end:0x021b179c
 
-src/jpn/overlay005/data/data_ov005_021b1b8c.c:
+src/jpn/overlay005/data/gOv005_LetterSpace.c:
     complete
     .data start:0x021b1b8c end:0x021b1b90
 
-src/jpn/overlay005/data/data_ov005_021b1b90.c:
+src/jpn/overlay005/data/gOv005_LetterDollar.c:
     complete
     .data start:0x021b1b90 end:0x021b1b94
 
-src/jpn/overlay005/data/data_ov005_021b1b94.c:
+src/jpn/overlay005/data/gOv005_LetterAt.c:
     complete
     .data start:0x021b1b94 end:0x021b1b98
 
-src/jpn/overlay005/data/data_ov005_021b1b98.c:
+src/jpn/overlay005/data/gOv005_LetterZero.c:
     complete
     .data start:0x021b1b98 end:0x021b1b9c
 
-src/jpn/overlay005/data/data_ov005_021b1b9c.c:
+src/jpn/overlay005/data/gOv005_LetterZ.c:
     complete
     .data start:0x021b1b9c end:0x021b1ba0
 
@@ -294,11 +294,11 @@ src/jpn/overlay005/gOv005_ScrollBar.c:
     complete
     .bss start:0x021b1c4c end:0x021b1ca8
 
-src/jpn/overlay005/data_ov005_021b1cdc.c:
+src/jpn/overlay005/gOv005_TreeList.c:
     complete
     .bss start:0x021b1cdc end:0x021b1d4c
 
-src/jpn/overlay005/data_ov005_021b1d4c.c:
+src/jpn/overlay005/gOv005_KeyboardState.c:
     complete
     .bss start:0x021b1d4c end:0x021b1d60
 

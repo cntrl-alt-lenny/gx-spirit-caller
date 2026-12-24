@@ -1,0 +1,6 @@
+/* Recipe_GetNumberOfPerson: u16 lookup table[arg]. */
+
+extern unsigned short data_020b4a6e[];
+unsigned int Recipe_GetNumberOfPerson(int idx) {
+    return data_020b4a6e[idx];
+}

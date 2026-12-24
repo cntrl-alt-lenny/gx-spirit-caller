@@ -13,12 +13,12 @@ typedef struct {
 struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce288;
 extern int func_ov002_021ff400(S021ff400 *p, int unused1);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_ListCards(int ctx, int card_id, int arg2);
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_021af9d0(int a, int b, int c, int d);
-extern void func_ov002_021e2b3c(int unused0);
-extern void func_ov002_021e2c5c();
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 extern u32 *func_ov002_021b004c(int id);
 extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_0222e720(S021ff400 *self, int unused1) {
@@ -27,19 +27,19 @@ int func_ov002_0222e720(S021ff400 *self, int unused1) {
     case 0x80: {
         int n;
         if (func_ov002_021ff400(self, unused1) == 0) return 0;
-        n = func_ov002_021bc618(side);
-        if (n < func_ov002_0225368c(side, self->w0, 0))
-            self->count = func_ov002_021bc618(side);
+        n = Ov002_CountFreeMonsterZones(side);
+        if (n < Ov002_ListCards(side, self->w0, 0))
+            self->count = Ov002_CountFreeMonsterZones(side);
         else
-            self->count = func_ov002_0225368c(side, self->w0, 0);
+            self->count = Ov002_ListCards(side, self->w0, 0);
         if (self->count == 0) return 0;
         func_ov002_021ae400(side, 0x11d);
         return 0x7e;
     }
     case 0x7e:
-        func_ov002_021af9d0(side, (self->count < 0x20 ? self->count : 0x20) + 6, self->w0, 0);
+        Ov002_OpenCardList(side, (self->count < 0x20 ? self->count : 0x20) + 6, self->w0, 0);
         self->index = 0;
-        func_ov002_021e2b3c(0);
+        func_ov002_021e2b3c();
         return 0x7d;
     case 0x7d: {
         if (self->index < self->count) {

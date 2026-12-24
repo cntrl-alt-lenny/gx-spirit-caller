@@ -40,7 +40,7 @@ int Ov008_UpdatePackShop(void) {
         case LIST_LEAVE:
             gOv008_Shop.timer = 0;
             gOv008_Shop.step = STEP_LEAVE;
-            func_02022234(SHARED_FLAGS, func_0202224c(SHARED_FLAGS) | SHARED_FLAG_END);
+            Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | SHARED_FLAG_END);
             break;
         case LIST_BUY:
             gOv008_Shop.step = STEP_PAY;
@@ -110,14 +110,14 @@ int Ov008_UpdatePackShop(void) {
         break;
     }
 
-    func_0202111c();
-    func_0200ddc4();
+    ScriptPlayer_Update();
+    Object3d_Update();
     if (draw != 0) {
         draw();
     }
     Ov008_DrawCardText();
-    func_02021158();
-    func_0200e9c4();
+    ScriptPlayer_Draw();
+    Object3d_Draw();
     REG_SWAP_BUFFERS = 1;
     gOv008_Shop.buttonsDown = 0;
     if (done) {

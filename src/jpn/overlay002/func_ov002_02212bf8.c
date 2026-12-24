@@ -2,22 +2,22 @@
 
 struct Node;
 
-extern int func_ov002_0223de48(struct Node *self, int idx, int *out);
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern int func_ov002_02257564(int arg0, int arg1, int arg2);
-extern void func_ov002_021d6624(int arg0, int arg1, int arg2);
-extern void func_ov002_021df618(int arg0, int arg1);
-extern void func_ov002_021e2a2c(int arg0);
+extern void Ov002_QueueFlipCardDisplay(int arg0, int arg1, int arg2);
+extern void Ov002_QueueSendCardId(int arg0, int arg1);
+extern void Ov002_QueueWait(int arg0);
 int func_ov002_02212bf8(struct Node *self) {
     int local;
-    if (func_ov002_0223de48(self, 0, &local)) {
+    if (Ov002_IsTargetStillThere(self, 0, &local)) {
         int hi = (int)(unsigned short)local >> 8;
         int side = local & 0xff;
         int slot = hi & 0xff;
         if (func_ov002_02257564((int)self, side, slot)) {
-            func_ov002_021d6624(side, slot, 1);
-            func_ov002_021df618(side, data_ov002_022cf08c.players[side & 1].slots[slot].card.id);
-            func_ov002_021e2a2c(30);
-            func_ov002_021d6624(side, slot, 0);
+            Ov002_QueueFlipCardDisplay(side, slot, 1);
+            Ov002_QueueSendCardId(side, data_ov002_022cf08c.players[side & 1].slots[slot].card.id);
+            Ov002_QueueWait(30);
+            Ov002_QueueFlipCardDisplay(side, slot, 0);
         }
     }
     return 0;

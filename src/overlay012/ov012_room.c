@@ -8,10 +8,10 @@
 int gOv012_GameText[15] = {0};
 Room gOv012_Room = {0};
 
-static inline Vec3 getPathPoint(const CameraPath *path, int time) {
+static inline Vec3 getPathPoint(const CurvePath *path, int time) {
     Vec3 point;
 
-    func_ov000_021b37f8(&point, path, time);
+    Ov000_GetPathPoint(&point, path, time);
     return point;
 }
 
@@ -21,7 +21,7 @@ int Ov012_MoveCamera(u16 *timer) {
     position = getPathPoint(gOv012_Room.cameraPath, FX(1) - *timer);
     Vec3 middle = {0, 0, 0};
 
-    func_ov000_021aaa20(middle, position);
+    Ov000_SetCameraView(middle, position);
     --*timer;
     return 1;
 }
@@ -35,38 +35,38 @@ void Ov012_InitCameras(void) {
     u32 j;
     int i, height;
 
-    func_ov000_021aa4b4(&gOv012_Room.camera);
-    func_ov000_021aa4c4(0, 0);
-    func_ov000_021aa898(0, 0, FX(10));
-    func_ov000_021aa9cc(0, 0, 0);
+    Ov000_ChooseCamera(&gOv012_Room.camera);
+    Ov000_InitCamera(0, 0);
+    Ov000_SetCameraPosition(0, 0, FX(10));
+    Ov000_SetCameraTarget(0, 0, 0);
     points = gOv012_CameraPoints;
-    func_ov000_021b3744(&gOv012_Room.cameraPath);
+    Ov000_CreatePath(&gOv012_Room.cameraPath);
     for (i = 0, height = 0; i < 8; i++, height += FX(1)) {
         for (j = 0; j < CAMERA_POINTS; j++) {
             point = points.points[j];
             point.y += height;
-            func_ov000_021b3754(room->cameraPath, point, FX(1));
+            Ov000_AddPathPoint(room->cameraPath, point, FX(1));
         }
     }
-    func_ov000_021b3774(room->cameraPath, 1);
-    func_ov000_021aa4a0(Ov012_MoveCamera);
+    Ov000_FinishPath(room->cameraPath, 1);
+    Ov000_SetCameraCallback(Ov012_MoveCamera);
 
-    func_ov000_021aa4b4(&room->camera2);
-    func_ov000_021aa4c4(0, 1);
-    func_ov000_021aa898(0, 0, FX(10));
-    func_ov000_021aa9cc(0, 0, 0);
+    Ov000_ChooseCamera(&room->camera2);
+    Ov000_InitCamera(0, 1);
+    Ov000_SetCameraPosition(0, 0, FX(10));
+    Ov000_SetCameraTarget(0, 0, 0);
 }
 
 /* First step: clears the state and sets video memory, both engines and the 3D engine up. */
 int Ov012_InitRoom(void) {
     Fill32(0, &gOv012_Room, sizeof(Room));
-    func_0200592c();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cc90();
     MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
-    func_ov000_021ab21c();
+    Ov000_InitScreens();
 
     G3X_InitMtxStack();
     GX_SetBankForBG(VRAM_A);
@@ -74,7 +74,7 @@ int Ov012_InitRoom(void) {
     GX_SetBankForOBJ(VRAM_B);
     GX_SetBankForOBJExtPltt(VRAM_F);
     GX_SetGraphicsMode(1, 0, 0);
-    func_ov000_021ab4bc(0, PLANE_BG1 | PLANE_OBJ);
+    Ov000_ShowPlanes(0, PLANE_BG1 | PLANE_OBJ);
     /* Toon shading (not highlight), antialiasing, no alpha test, alpha blending. */
     REG_DISP3DCNT &= 0xffffcffd;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
@@ -92,18 +92,18 @@ int Ov012_InitRoom(void) {
     GX_SetBankForSubBGExtPltt(VRAM_H);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     GXS_SetGraphicsMode(0);
-    func_ov000_021ab4bc(1, PLANE_BG0 | PLANE_OBJ);
+    Ov000_ShowPlanes(1, PLANE_BG0 | PLANE_OBJ);
     REG_POWCNT1 &= ~LCD_SWAP;
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d5c0(LAYER_OBJ, 2);
-    func_0201d5c0(LAYER_DB_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
 
-    func_ov000_021af4bc();
-    func_0202adf8(gOv012_GameText);
-    func_ov000_021aae54();
-    func_02005bfc(ENGINE_MAIN);
-    func_02005bfc(ENGINE_SUB);
+    Ov000_ClearBackground();
+    CardData_SetWork(gOv012_GameText);
+    Ov000_ClearBlockList();
+    SpriteList_Create(ENGINE_MAIN);
+    SpriteList_Create(ENGINE_SUB);
     NNS_G3dGlbInit();
     gOv012_Room.shownObject = 255;
     gOv012_Room.scrollX = 0;
@@ -152,8 +152,8 @@ void Ov012_LoadHitMap(void) {
         path = files.paths[room->object];
         break;
     }
-    room->hitMap = func_02006c0c(path, 4, 0);
-    room->hitMapTiles = func_0201d710(room->hitMap);
+    room->hitMap = File_Load(path, 4, 0);
+    room->hitMapTiles = GraphicsFile_GetBackgroundTiles(room->hitMap);
 }
 
 void Ov012_FreeHitMap(void) {
@@ -196,13 +196,13 @@ void Ov012_ShowObjectPicture(int atOnce) {
     Room *room = &gOv012_Room;
 
     if (atOnce != 0) {
-        int partOfDay = func_020139b4();
+        int partOfDay = SysWork_GetPartOfDay();
 
-        func_ov000_021af560(room->object, PICTURE_ROOM, partOfDay);
+        Ov000_SetBackground(room->object, PICTURE_ROOM, partOfDay);
     } else {
-        int partOfDay = func_020139b4();
+        int partOfDay = SysWork_GetPartOfDay();
 
-        func_ov000_021af4d8(room->object, PICTURE_ROOM, partOfDay);
+        Ov000_ChangeBackground(room->object, PICTURE_ROOM, partOfDay);
     }
 }
 
@@ -213,13 +213,13 @@ void Ov012_UpdateChosenObject(void) {
     int object;
     int x, y;
 
-    if ((func_02006194() && !Ov012_GetPressedButton())
-            || (data_02104bac.pressed & (KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT))
+    if ((Touch_IsHeld() && !Ov012_GetPressedButton())
+            || (gKeys.pressed & (KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT))
             || room->redraw) {
-        func_02006110(&x, &y);
+        Touch_GetPoint(&x, &y);
         x = (room->scrollX >> 12) + x;
         y = (room->scrollY >> 12) + y;
-        if ((data_02104bac.pressed & (KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT))
+        if ((gKeys.pressed & (KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT))
                 || room->redraw) {
             object = room->object;
         } else {
@@ -238,29 +238,29 @@ void Ov012_UpdateChosenObject(void) {
             MapPicturePaths mapPictures = gOv012_MapPicturePaths;
 
             room->shownObject = object;
-            func_ov000_021ab4ec(0, PLANE_BG0);
+            Ov000_HidePlanes(0, PLANE_BG0);
             room->unk160 = 0;
             if (object != OBJECT_NONE) {
                 switch (room->view) {
                 case VIEW_ROOM:
                     REG_BG0CNT = (REG_BG0CNT & BGCNT_KEEP) | BG_SLOT_PLUS_2 | BG_256_COLOURS
                         | BG_TILES(1) | BG_MAP(31);
-                    room->highlight = func_02006c0c(highlights.paths[object - 1], 4, 0);
+                    room->highlight = File_Load(highlights.paths[object - 1], 4, 0);
                     break;
                 case VIEW_MAP:
                     REG_BG0CNT = (REG_BG0CNT & BGCNT_KEEP) | BG_HEIGHT_512 | BG_WIDTH_512
                         | BG_SLOT_PLUS_2 | BG_TILES(1);
                     /* paths[room->object - 1] does not match */
                     room->highlight =
-                        func_02006c0c((mapPictures.paths - 1)[room->object][object - 1], 4, 0);
+                        File_Load((mapPictures.paths - 1)[room->object][object - 1], 4, 0);
                     break;
                 }
-                if (func_ov000_021b142c()) {
-                    func_ov000_021add44(func_0202c0c0(TEXT_OBJECTS + room->object), 0);
+                if (Ov000_IsScriptDone()) {
+                    Ov000_DrawText(GameText_Get(TEXT_OBJECTS + room->object), 0);
                 }
             }
             if (room->redraw == REDRAW_AT_ONCE) {
-                func_ov000_021af560(object, PICTURE_ROOM, func_020139b4());
+                Ov000_SetBackground(object, PICTURE_ROOM, SysWork_GetPartOfDay());
             } else {
                 Ov012_ShowObjectPicture(0);
             }
@@ -277,7 +277,7 @@ void Ov012_LoadHighlight(void) {
     if (gOv012_Room.highlight == 0) {
         return;
     }
-    func_0201d47c(&load);
+    GraphicsLoad_Init(&load);
     load.layer = LAYER_BG0;
     load.file = room->highlight;
     load.map = 0;
@@ -299,10 +299,10 @@ void Ov012_LoadHighlight(void) {
         load.useExtendedPalette = 0;
         load.paletteOffset = 0;
     }
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
     room->highlight = 0;
-    func_ov000_021ab4bc(0, PLANE_BG0);
+    Ov000_ShowPlanes(0, PLANE_BG0);
     GX_SetGraphicsMode(1, 0, 0);
 }
 
@@ -312,10 +312,10 @@ void Ov012_LoadBackground(int view) {
     RoomPaths files;
     char path[0x20];
     Room *room = &gOv012_Room;
-    int partOfDay = func_020139b4();
+    int partOfDay = SysWork_GetPartOfDay();
 
     files = gOv012_BackgroundPaths;
-    func_0201d47c(&load);
+    GraphicsLoad_Init(&load);
     load.layer = LAYER_BG1;
     load.x = 0;
     load.y = 0;
@@ -328,7 +328,7 @@ void Ov012_LoadBackground(int view) {
     load.useExtendedPalette = 1;
     if (view != VIEW_ROOM) {
         if (view == VIEW_MAP) {
-            load.file = func_02006c0c(files.paths[room->object], 4, 0);
+            load.file = File_Load(files.paths[room->object], 4, 0);
             load.left = 0;
             load.right = 64;
             load.top = 0;
@@ -337,16 +337,16 @@ void Ov012_LoadBackground(int view) {
         }
     } else {
         OS_SPrintf(path, files.paths[0], partOfDay + 0xa);  /* a, b or c */
-        load.file = func_02006c0c(path, 4, 0);
+        load.file = File_Load(path, 4, 0);
     }
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 }
 
 static inline int setButtonAnimation(Ov000Button *button, const ButtonAnimation *from) {
     u8 animation = from->animation;
 
-    func_ov000_021ac508(button, animation, from->frame);
+    Ov000_SetButtonAnimation(button, animation, from->frame);
     return animation;
 }
 
@@ -360,11 +360,11 @@ int Ov012_StartRoom(void) {
     Ov000Button *button;
     u8 animation;
 
-    func_ov000_021ab520(0, 0x3f);
-    func_ov000_021ab5ac(0, -16);
-    func_ov000_021ab520(1, 0x3f);
-    func_ov000_021ab5ac(1, -16);
-    func_ov000_021ab8f8();
+    Ov000_AddBrightPlanes(0, 0x3f);
+    Ov000_SetBrightness(0, -16);
+    Ov000_AddBrightPlanes(1, 0x3f);
+    Ov000_SetBrightness(1, -16);
+    Ov000_UpdateScreens();
     REG_BG1CNT = (REG_BG1CNT & BGCNT_KEEP) | BG_SLOT_PLUS_2 | BG_256_COLOURS | 0x10 | BG_MAP(30);
     REG_BG0CNT = (REG_BG0CNT & ~BGCNT_PRIORITY) | 2;
     REG_BG1CNT = (REG_BG1CNT & ~BGCNT_PRIORITY) | 3;
@@ -372,88 +372,88 @@ int Ov012_StartRoom(void) {
 
     files = gOv012_RoomFiles.sprites;
     func_0201e7e0();
-    func_0201ef90(&gOv012_Room.animations[0], &gOv012_Room.cells[0], gOv012_Room.sprites, 0, 0,
+    SpriteSet_Load(&gOv012_Room.animations[0], &gOv012_Room.cells[0], gOv012_Room.sprites, 0, 0,
         ENGINE_MAIN, &files.files[0], 0, 0x3e, gOv012_Room.loaded);
     func_0201e7e0();
-    func_0201ef90(&gOv012_Room.animations[1], &gOv012_Room.cells[1], gOv012_Room.personSprites,
+    SpriteSet_Load(&gOv012_Room.animations[1], &gOv012_Room.cells[1], gOv012_Room.personSprites,
         0x3ac0, 0x3e, ENGINE_MAIN, &files.files[1], 0, 0x40, gOv012_Room.personLoaded);
     func_0201e7e0();
-    func_0201ef90(&gOv012_Room.animations[2], &gOv012_Room.cells[2], gOv012_Room.mapButtonSprites,
+    SpriteSet_Load(&gOv012_Room.animations[2], &gOv012_Room.cells[2], gOv012_Room.mapButtonSprites,
         0x5ac0, 0x7e, ENGINE_MAIN, &files.files[2], 0, 0x20, gOv012_Room.mapButtonLoaded);
     weekdayFiles = gOv012_WeekdayFiles;
     func_0201e7e0();
-    func_0201ef90(&gOv012_Room.weekdayAnimations, &gOv012_Room.weekdayCells,
+    SpriteSet_Load(&gOv012_Room.weekdayAnimations, &gOv012_Room.weekdayCells,
         gOv012_Room.weekdaySprites, 0x1d680, 0x40, ENGINE_SUB, &weekdayFiles, 0, 0x20,
         gOv012_Room.weekdayLoaded);
 
-    func_ov000_021b1200();
-    func_0202c070(data_02104f4c.language);
-    func_ov000_021acebc();
-    func_ov000_021ace84(1);
-    func_ov000_021aed18(1);
+    Ov000_InitScripts();
+    GameText_Load(gSave.language);
+    Ov000_InitWindow();
+    Ov000_HideTimeBar(1);
+    Ov000_ShowFinger(1);
     func_ov000_021af3d0(1);
-    func_ov000_021ad3e8();
-    func_ov000_021adc30(9);
-    func_ov000_021adb70();
-    func_ov000_021af338(12);
-    func_ov000_021af368(0x120);
+    Ov000_OpenWindow();
+    Ov000_SetNameColour(9);
+    Ov000_RunWindowFree();
+    Ov000_SetMenuPlanes(12);
+    Ov000_SetMenuTiles(0x120);
     REG_BG2CNT &= ~BGCNT_PRIORITY;
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 1;
 
     Ov012_LoadHitMap();
-    if (data_021040ac.result == OBJECT_DOOR && SYSTEM_WORK()->keepMusic == 0) {
+    if (gSharedState.result == OBJECT_DOOR && SYSTEM_WORK()->keepMusic == 0) {
         PLAY_SOUND(SOUND_DOOR);
     }
-    if (data_021040ac.result == OBJECT_DOOR) {
-        data_021040ac.result = OBJECT_NONE;
+    if (gSharedState.result == OBJECT_DOOR) {
+        gSharedState.result = OBJECT_NONE;
     }
-    room->object = data_021040ac.result;
+    room->object = gSharedState.result;
     room->redraw = REDRAW_AT_ONCE;
     Ov012_UpdateChosenObject();
-    func_020018d4(0x80);
+    Text_LoadFonts(0x80);
 
     room->mailSoundDelay = MAIL_SOUND_DELAY;
-    room->newMail = func_0200a3b8();
+    room->newMail = Mail_TakeNew();
     button = room->buttons;
     for (i = 0; (u32)i < BUTTONS; i++, button++) {
-        func_ov000_021ac478(button, gOv012_ButtonPositions[(u32)i][0],
+        Ov000_InitButton(button, gOv012_ButtonPositions[(u32)i][0],
             gOv012_ButtonPositions[(u32)i][1], gOv012_ButtonSizes.sizes[(u32)i][0],
             gOv012_ButtonSizes.sizes[(u32)i][1]);
-        func_ov000_021ac530(button, gOv012_ButtonCallbacks[(u32)i]);
+        Ov000_SetButtonDraw(button, gOv012_ButtonCallbacks[(u32)i]);
         animation = setButtonAnimation(button, &gOv012_ButtonAnimations[(u32)i]);
         button->id = i;
         room->buttonList[(u32)i] = button;
-        if (func_0200a40c() == 0) {
-            func_ov000_021ac538(button, 0);
-            func_ov000_021ac560(button, 0);
+        if (Mail_HasUnread() == 0) {
+            Ov000_SetButtonActive(button, 0);
+            Ov000_ShowButton(button, 0);
         } else if (room->newMail == 0) {
-            func_ov000_021ac508(button, animation, 0);      /* it stands still */
+            Ov000_SetButtonAnimation(button, animation, 0);      /* it stands still */
         }
     }
 
-    func_02005800(Ov012_OnVBlank);
+    VBlank_SetCallback(Ov012_OnVBlank);
     Ov012_InitCameras();
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
-    func_ov000_021b282c(1);
+    Ov000_SetPlace(STORY_PLACE_ROOM);
     if (SYSTEM_WORK()->keepMusic != 0) {
         SYSTEM_WORK()->keepMusic = 0;
     } else {
-        data_021040ac.lastMusic = data_021040ac.music;
-        data_021040ac.music = MUSIC_ROOM;
-        func_020373cc(MUSIC_ROOM, 1, 0, -1);
+        gSharedState.lastMusic = gSharedState.music;
+        gSharedState.music = MUSIC_ROOM;
+        Sound_PlayMusic(MUSIC_ROOM, 1, 0, -1);
     }
-    func_ov000_021ab8b4(0);
+    Ov000_StopEffect(0);
     /* If a menu opens again, Ov012_UpdateRoom fades in when it is ready. */
-    if (SYSTEM_WORK()->noFade == 0 && (data_021040ac.result == OBJECT_NONE
-            || data_021040ac.choice == 0)) {
-        func_ov000_021ab6ec(0, 16);
+    if (SYSTEM_WORK()->noFade == 0 && (gSharedState.result == OBJECT_NONE
+            || gSharedState.choice == 0)) {
+        Ov000_FadeIn(0, 16);
     } else {
-        func_ov000_021ab520(1, 0x3f);
-        func_ov000_021ab5ac(1, -16);
-        func_ov000_021ab520(0, 0x3f);
-        func_ov000_021ab5ac(0, -16);
-        func_ov000_021ab8f8();
+        Ov000_AddBrightPlanes(1, 0x3f);
+        Ov000_SetBrightness(1, -16);
+        Ov000_AddBrightPlanes(0, 0x3f);
+        Ov000_SetBrightness(0, -16);
+        Ov000_UpdateScreens();
     }
     return 1;
 }
@@ -463,11 +463,11 @@ void Ov012_AddSprites(int animation, int frame, int priority, int order, int *po
     CellAnimation *sprite = gOv012_Room.sprites[animation];
 
     if (frame != FRAME_RUNNING) {
-        func_0201e800(sprite, frame & 0xffff);
+        CellAnimation_SetFrame(sprite, frame & 0xffff);
     }
-    func_0201e964(ENGINE_MAIN, sprite->cell, position, 0, 0, 0, order, priority, 0, 0, mode, 0);
+    SpriteList_AddCell(ENGINE_MAIN, sprite->cell, position, 0, 0, 0, order, priority, 0, 0, mode, 0);
     if (frame == FRAME_RUNNING) {
-        func_0201e7ec(sprite, 1);
+        CellAnimation_SetActive(sprite, 1);
         NNS_G2dTickCellAnimation(sprite, ONE_FRAME);
     }
 }
@@ -478,7 +478,7 @@ Ov000Button *Ov012_GetPressedButton(void) {
     int i;
 
     for (i = 0; i < BUTTONS; i++) {
-        if (func_ov000_021ac7a8(button)) {
+        if (Ov000_IsButtonPressed(button)) {
             return button;
         }
         button++;
@@ -496,7 +496,7 @@ int Ov012_DrawMailButton(Ov000Button *button) {
     if (button->state == BUTTON_PRESSED) {
         pressed = 1;
     }
-    if (func_ov000_021ac760(button)) {
+    if (Ov000_IsButtonChosen(button)) {
         Ov012_AddSprites(button->animation + 1, button->frame, 2, 16, position, 0);
     } else if (pressed) {
         position[1] += FX(1);
@@ -514,10 +514,10 @@ void Ov012_ReadInput(void) {
     NextObjects nextObjects = gOv012_NextObjects;
     int x, y;
 
-    if (func_0200617c() && !Ov012_GetPressedButton()) {
+    if (Touch_IsReleased() && !Ov012_GetPressedButton()) {
         int touched;
 
-        func_02006110(&x, &y);
+        Touch_GetPoint(&x, &y);
         x += room->scrollX >> 12;
         y += room->scrollY >> 12;
         touched = Ov012_GetObjectAt(x, y);
@@ -535,7 +535,7 @@ void Ov012_ReadInput(void) {
             PLAY_SOUND(SOUND_DECIDE);
         }
     } else {
-        u32 keys = data_02104bac.pressed;
+        u32 keys = gKeys.pressed;
 
         if (keys & (KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT)) {
             /* next[room->object - 1] does not match */
@@ -579,7 +579,7 @@ void Ov012_DrawMenuIcons(void) {
     if (gOv012_Room.object != OBJECT_COMPUTER) {
         return;
     }
-    if (func_ov000_021ae4c4() != 4 && func_ov000_021ae4c4() != 5 && func_ov000_021ae4c4() != 3) {
+    if (Ov000_GetMenuPhase() != 4 && Ov000_GetMenuPhase() != 5 && Ov000_GetMenuPhase() != 3) {
         return;
     }
     for (i = 0; i < MENU_ICONS; i++) {
@@ -608,12 +608,12 @@ void Ov012_PlaceMenuIcons(int size, int menu) {
     const MenuLayout *layout;
     int i;
 
-    layout = &data_ov000_021b56b4[size];
+    layout = &gOv000_MenuLayouts[size];
     room = &gOv012_Room;
     for (i = 0; i < MENU_ICONS; i++) {
-        func_ov000_021adf18(func_0202c0c0(gOv012_ObjectMenus[menu].heading + TEXT_ROOM_CHOICES), i,
+        Ov000_CopyLine(GameText_Get(gOv012_ObjectMenus[menu].heading + TEXT_ROOM_CHOICES), i,
             line);
-        room->icons[i].x = func_ov000_021add24(line, 12, 256) - 10;
+        room->icons[i].x = Ov000_FindCentredX(line, 12, 256) - 10;
         room->icons[i].y = layout->choices[i].y + 6;
     }
 }
@@ -629,7 +629,7 @@ int Ov012_UpdateRoom(void) {
     Ov000Button *button;
     char path[0x24];
 
-    data_ov000_021c73e4.flags |= 0x40;
+    gOv000_DefaultCamera.flags |= 0x40;
     if (gOv012_Room.mailSoundDelay) {
         room->mailSoundDelay--;
         if (!room->mailSoundDelay && room->newMail) {
@@ -640,13 +640,13 @@ int Ov012_UpdateRoom(void) {
 
     switch (room->step) {
     case STEP_START:
-        if (!func_ov000_021ab6cc()) {
+        if (!Ov000_IsFadeOver()) {
             break;
         }
-        func_ov000_021aed18(1);
+        Ov000_ShowFinger(1);
         func_0201b7fc();
-        func_0201c198(4);
-        if (data_021040ac.goalDuelist) {
+        StoryEvent_SetTrigger(4);
+        if (gSharedState.goalDuelist) {
             room->outline = 1;
             room->object = OBJECT_DOOR;
             room->step = STEP_OPEN;
@@ -658,58 +658,58 @@ int Ov012_UpdateRoom(void) {
             break;
         }
         if (func_0201be98() || func_0201bf4c()) {
-            func_0201c6a0();
-            func_ov000_021b12a4(*func_02018b94());
-            func_ov000_021aed18(0);
+            Story_PrepareScript();
+            Ov000_StartScript(SysWork_GetStoryEvent()->script);
+            Ov000_ShowFinger(0);
             room->step = STEP_STORY;
             break;
         }
-        if (data_021040ac.result) {
-            room->object = data_021040ac.result;
+        if (gSharedState.result) {
+            room->object = gSharedState.result;
             index = room->object - 1;
-            if (func_ov000_021b142c()) {
-                func_ov000_021add44(func_0202c0c0(TEXT_OBJECTS + room->object), 0);
+            if (Ov000_IsScriptDone()) {
+                Ov000_DrawText(GameText_Get(TEXT_OBJECTS + room->object), 0);
             }
-            if (data_021040ac.choice) {
-                func_ov000_021aed18(0);
+            if (gSharedState.choice) {
+                Ov000_ShowFinger(0);
                 menus = gOv012_ObjectMenus;
                 size = menus[index].size;
-                heading = func_ov000_021b1e40(
-                    func_0202c0c0(menus[index].heading + TEXT_ROOM_HEADINGS));
-                choices = func_ov000_021b1e40(
-                    func_0202c0c0(menus[index].choices + TEXT_ROOM_CHOICES));
-                func_ov000_021ae394(size, heading, choices, 1);
+                heading = Ov000_FillInNames(
+                    GameText_Get(menus[index].heading + TEXT_ROOM_HEADINGS));
+                choices = Ov000_FillInNames(
+                    GameText_Get(menus[index].choices + TEXT_ROOM_CHOICES));
+                Ov000_OpenMenu(size, heading, choices, 1);
                 Ov012_PlaceMenuIcons(size, index);
-                func_ov000_021ae42c(data_021040ac.choice);
+                Ov000_SetMenuChoice(gSharedState.choice);
                 room->step = STEP_MENU_AGAIN;
             } else {
                 room->step++;
             }
         } else {
-            if (func_ov000_021b142c()) {
-                func_ov000_021add44(func_0202c0c0(TEXT_THIS_IS_YOUR_ROOM), 0);
+            if (Ov000_IsScriptDone()) {
+                Ov000_DrawText(GameText_Get(TEXT_THIS_IS_YOUR_ROOM), 0);
             }
             room->step++;
         }
         break;
 
     case STEP_MENU_AGAIN:
-        if (func_ov000_021ae4c4() == MENU_PHASE_READY) {
+        if (Ov000_GetMenuPhase() == MENU_PHASE_READY) {
             if (!SYSTEM_WORK()->noFade) {
-                func_ov000_021ab6ec(0, 16);
+                Ov000_FadeIn(0, 16);
             }
             room->step = STEP_MENU;
         }
         break;
 
     case STEP_STORY:
-        if (func_ov000_021b142c()) {
-            if (func_02018b48()) {
+        if (Ov000_IsScriptDone()) {
+            if (SysWork_GetNextScene()) {
                 Ov012_FadeOut(0);
                 room->step = STEP_FADE_OUT;
             } else {
-                func_ov000_021adb9c();
-                func_ov000_021adbdc();
+                Ov000_ClearName();
+                Ov000_ClearText();
                 room->step = STEP_START;
             }
         }
@@ -718,8 +718,8 @@ int Ov012_UpdateRoom(void) {
     case STEP_CHOOSE:
         result = 0;
         for (i = 0, button = room->buttons; i < (u32)BUTTONS; i++, button++) {
-            func_ov000_021ac578(button);
-            if (func_ov000_021ac760(button)) {
+            Ov000_UpdateButton(button);
+            if (Ov000_IsButtonChosen(button)) {
                 result = 1;
                 room->mailTimer = 0;
                 room->step = STEP_MAIL;
@@ -740,31 +740,31 @@ int Ov012_UpdateRoom(void) {
         index = room->object - 1;
         size = gOv012_ObjectMenus[index].size;
         if (size == -1) {
-            if (room->object == OBJECT_DOOR && func_02019124() == TIME_END_OF_DAY
+            if (room->object == OBJECT_DOOR && SysWork_GetTime() == TIME_END_OF_DAY
                     && !SYSTEM_WORK()->staysUp) {
-                func_ov000_021aed18(0);
-                func_ov000_021b13b8(gOv012_PathNoGoOut);
+                Ov000_ShowFinger(0);
+                Ov000_RunScriptFile(gOv012_PathNoGoOut);
                 room->step = STEP_SCRIPT;
             } else {
                 Ov012_FadeOut(0);
                 room->step = STEP_FADE_OUT;
             }
         } else {
-            func_ov000_021aed18(0);
+            Ov000_ShowFinger(0);
             if (room->object == OBJECT_COMPUTER) {
-                if (func_ov000_021b142c()) {
-                    func_ov000_021add44(func_0202c0c0(TEXT_AUTOSAVE), 0);
+                if (Ov000_IsScriptDone()) {
+                    Ov000_DrawText(GameText_Get(TEXT_AUTOSAVE), 0);
                 }
-                heading = func_ov000_021b1e40(func_0202c0c0(TEXT_AUTOSAVE_HEADING));
-                choices = func_ov000_021b1e40(func_0202c0c0(TEXT_OK_CANCEL));
-                func_ov000_021ae394(0, heading, choices, 0);
+                heading = Ov000_FillInNames(GameText_Get(TEXT_AUTOSAVE_HEADING));
+                choices = Ov000_FillInNames(GameText_Get(TEXT_OK_CANCEL));
+                Ov000_OpenMenu(0, heading, choices, 0);
                 room->step++;
             } else {
-                heading = func_ov000_021b1e40(
-                    func_0202c0c0(gOv012_ObjectMenus[index].heading + TEXT_ROOM_HEADINGS));
-                choices = func_ov000_021b1e40(
-                    func_0202c0c0(gOv012_ObjectMenus[index].choices + TEXT_ROOM_CHOICES));
-                func_ov000_021ae394(size, heading, choices, 1);
+                heading = Ov000_FillInNames(
+                    GameText_Get(gOv012_ObjectMenus[index].heading + TEXT_ROOM_HEADINGS));
+                choices = Ov000_FillInNames(
+                    GameText_Get(gOv012_ObjectMenus[index].choices + TEXT_ROOM_CHOICES));
+                Ov000_OpenMenu(size, heading, choices, 1);
                 room->step += STEP_MENU - STEP_OPEN;
             }
         }
@@ -772,51 +772,51 @@ int Ov012_UpdateRoom(void) {
         break;
 
     case STEP_AUTOSAVE:
-        if (!func_ov000_021ae48c()) {
+        if (!Ov000_IsMenuDone()) {
             break;
         }
-        if (func_ov000_021ae4ac() == AUTOSAVE_OK) {
+        if (Ov000_GetMenuChoice() == AUTOSAVE_OK) {
             index = room->object - 1;
-            if (func_ov000_021b142c()) {
-                func_ov000_021add44(func_0202c0c0(TEXT_OBJECTS + room->object), 0);
+            if (Ov000_IsScriptDone()) {
+                Ov000_DrawText(GameText_Get(TEXT_OBJECTS + room->object), 0);
             }
             menus = gOv012_ObjectMenus;
             size = menus[index].size;
-            heading = func_ov000_021b1e40(func_0202c0c0(menus[index].heading + TEXT_ROOM_HEADINGS));
-            choices = func_ov000_021b1e40(func_0202c0c0(menus[index].choices + TEXT_ROOM_CHOICES));
-            func_ov000_021ae394(size, heading, choices, 1);
+            heading = Ov000_FillInNames(GameText_Get(menus[index].heading + TEXT_ROOM_HEADINGS));
+            choices = Ov000_FillInNames(GameText_Get(menus[index].choices + TEXT_ROOM_CHOICES));
+            Ov000_OpenMenu(size, heading, choices, 1);
             Ov012_PlaceMenuIcons(size, index);
             room->step++;
         } else {
-            func_ov000_021add44(func_0202c0c0(TEXT_OBJECTS + room->object), 0);
-            func_ov000_021aed18(1);
+            Ov000_DrawText(GameText_Get(TEXT_OBJECTS + room->object), 0);
+            Ov000_ShowFinger(1);
             room->step = STEP_CHOOSE;
         }
         break;
 
     case STEP_MENU:
         Ov012_DrawMenuIcons();
-        if (!func_ov000_021ae48c()) {
+        if (!Ov000_IsMenuDone()) {
             break;
         }
-        result = func_ov000_021ae4ac();
-        func_ov000_021aed18(1);
+        result = Ov000_GetMenuChoice();
+        Ov000_ShowFinger(1);
         if (result) {
-            func_ov000_021aed18(0);
+            Ov000_ShowFinger(0);
             if (room->object == OBJECT_BED) {
                 switch (result) {
                 case BED_SAVE:
-                    func_ov000_021b13b8(gOv012_PathSave);
+                    Ov000_RunScriptFile(gOv012_PathSave);
                     room->step = STEP_SCRIPT;
                     break;
                 case BED_SLEEP:
-                    if (func_0201be64()) {
-                        func_0201c198(8);
+                    if (SysWork_CanSleep()) {
+                        StoryEvent_SetTrigger(8);
                         if (func_0201be98() || func_0201bf4c()) {
-                            func_0201c6a0();
-                            func_ov000_021b12a4(*func_02018b94());
+                            Story_PrepareScript();
+                            Ov000_StartScript(SysWork_GetStoryEvent()->script);
                         } else {
-                            func_ov000_021b13b8(gOv012_PathSleep);
+                            Ov000_RunScriptFile(gOv012_PathSleep);
                         }
                     } else {
                         if (SYSTEM_WORK()->staysUp) {
@@ -829,7 +829,7 @@ int Ov012_UpdateRoom(void) {
                         } else {
                             OS_SPrintf(path, gOv012_PathNoSleepYet);
                         }
-                        func_ov000_021b13b8(path);
+                        Ov000_RunScriptFile(path);
                     }
                     room->step = STEP_SCRIPT;
                     break;
@@ -839,38 +839,38 @@ int Ov012_UpdateRoom(void) {
                 room->step++;
             }
         } else {
-            func_ov000_021aed18(1);
+            Ov000_ShowFinger(1);
             room->step = STEP_CHOOSE;
         }
         break;
 
     case STEP_FADE_OUT:
-        if (func_ov000_021ab6cc()) {
+        if (Ov000_IsFadeOver()) {
             done = 1;
         }
         break;
 
     case STEP_SCRIPT:
-        if (!func_ov000_021b142c()) {
+        if (!Ov000_IsScriptDone()) {
             break;
         }
-        func_ov000_021aed18(1);
-        if (func_02018b48()) {
+        Ov000_ShowFinger(1);
+        if (SysWork_GetNextScene()) {
             Ov012_FadeOut(0);
             room->step = STEP_FADE_OUT;
             break;
         }
-        func_0201c198(4);
+        StoryEvent_SetTrigger(4);
         if (func_0201be98() || func_0201bf4c()) {
-            func_0201c6a0();
-            func_ov000_021b12a4(*func_02018b94());
-            func_ov000_021aed18(0);
+            Story_PrepareScript();
+            Ov000_StartScript(SysWork_GetStoryEvent()->script);
+            Ov000_ShowFinger(0);
             break;
         }
-        if (func_ov000_021b142c()) {
-            func_ov000_021add44(func_0202c0c0(TEXT_OBJECTS + room->object), 0);
+        if (Ov000_IsScriptDone()) {
+            Ov000_DrawText(GameText_Get(TEXT_OBJECTS + room->object), 0);
         }
-        func_ov000_021adb9c();
+        Ov000_ClearName();
         room->step = STEP_CHOOSE;
         break;
 
@@ -886,34 +886,34 @@ int Ov012_UpdateRoom(void) {
     i = 0;
     button = room->buttons;
     while (i < (u32)BUTTONS) {
-        func_ov000_021ac72c(button);
+        Ov000_DrawButton(button);
         i++;
         button++;
     }
-    func_ov000_021b1ab4();
-    func_02005e20(ENGINE_MAIN);
-    func_02005e20(ENGINE_SUB);
-    func_02005ca0(ENGINE_MAIN);
-    func_02005ca0(ENGINE_SUB);
-    func_ov000_021ab8f8();
+    Ov000_UpdateStory();
+    SpriteList_Send(ENGINE_MAIN);
+    SpriteList_Send(ENGINE_SUB);
+    SpriteList_Clear(ENGINE_MAIN);
+    SpriteList_Clear(ENGINE_SUB);
+    Ov000_UpdateScreens();
     return done;
 }
 
 /* Frees everything that the scene loaded. */
 void Ov012_FreeRoom(void) {
-    func_020058b4();
-    func_ov000_021aae70();
+    VBlank_ClearCallback();
+    Ov000_FreeBlockList();
     Ov012_FreeHitMap();
-    func_ov000_021b3810(gOv012_Room.unusedPath);
-    func_ov000_021b3810(gOv012_Room.cameraPath);
+    Ov000_FreePath(gOv012_Room.unusedPath);
+    Ov000_FreePath(gOv012_Room.cameraPath);
     func_ov000_021aaec4(gOv012_Room.unk190);
-    func_0201ef3c(gOv012_Room.animations[0], gOv012_Room.sprites, gOv012_Room.loaded);
-    func_0201ef3c(gOv012_Room.animations[1], gOv012_Room.personSprites, gOv012_Room.personLoaded);
-    func_0201ef3c(gOv012_Room.animations[2], gOv012_Room.mapButtonSprites,
+    SpriteSet_Free(gOv012_Room.animations[0], gOv012_Room.sprites, gOv012_Room.loaded);
+    SpriteSet_Free(gOv012_Room.animations[1], gOv012_Room.personSprites, gOv012_Room.personLoaded);
+    SpriteSet_Free(gOv012_Room.animations[2], gOv012_Room.mapButtonSprites,
         gOv012_Room.mapButtonLoaded);
-    func_0201ef3c(gOv012_Room.weekdayAnimations, gOv012_Room.weekdaySprites,
+    SpriteSet_Free(gOv012_Room.weekdayAnimations, gOv012_Room.weekdaySprites,
         gOv012_Room.weekdayLoaded);
-    func_0202c1ac();
-    func_02005c60(ENGINE_MAIN);
-    func_02005c60(ENGINE_SUB);
+    GameText_Free();
+    SpriteList_Free(ENGINE_MAIN);
+    SpriteList_Free(ENGINE_SUB);
 }

@@ -11,22 +11,22 @@ struct Node0223def4 {
     u16 f18;
 };
 
-extern int func_ov002_0223def4(struct Node0223def4 *self, int idx);
-extern int func_ov002_021b99b4(int player, int id);
-extern int func_ov002_021d7268(int player, int id, int flag);
-extern int func_ov002_021e286c(int arg0);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
+extern int Ov002_FindInGrave(int player, int id);
+extern int Ov002_QueueMoveCopyGraveToDeck(int player, int id, int flag);
+extern void Ov002_QueueDeckShuffle(int arg0);
 int func_ov002_022222d8(struct Node0223def4 *self) {
     if (self->count) {
-        int id = func_ov002_0223def4(self, self->count - 1);
-        int index = func_ov002_021b99b4(1 - self->player, id);
+        int id = Ov002_GetTargetCopy(self, self->count - 1);
+        int index = Ov002_FindInGrave(1 - self->player, id);
         if (index >= 0) {
             int player = 1 - self->player;
             Ov002CardWord *p = data_ov002_022cf16c.players[player & 1].grave;
-            func_ov002_021d7268(player, p[index].index * 2 + p[index].player, 1);
+            Ov002_QueueMoveCopyGraveToDeck(player, p[index].index * 2 + p[index].player, 1);
         }
         self->count = (u16)(self->count + 0xffff);
         return 0x80;
     }
-    func_ov002_021e286c(1 - self->player);
+    Ov002_QueueDeckShuffle(1 - self->player);
     return 0;
 }

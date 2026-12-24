@@ -22,11 +22,10 @@ typedef struct {
  unsigned short bit0:1,bit1:1,bit2:1,rest19a:13;
 } Obj;
 typedef struct { unsigned int low:8,layers:5,high:19; } Display;
-/* Fill32 has a parameterless definition; the original calling convention takes three arguments. */
-extern void func_0201ef90(int *,int *,int *,int,int,int,Req *,int,int,Out *);
-extern void func_0201f090(list_f090 *,int,int *);
-extern char *func_0202162c(void);
-extern int func_02021660(Table *,int,int);
+extern void SpriteSet_Load(int *,int *,int *,int,int,int,Req *,int,int,Out *);
+extern void CellAnimation_CreateAll(list_f090 *,int,int *);
+extern char *Script_GetCurrent(void);
+extern int Script_FindObject(Table *,int,int);
 extern int func_02029c30(Obj *,int,int);
 int func_020296cc(Obj *o, Input *in, int idx) {
  Prefix saved;
@@ -52,12 +51,12 @@ int func_020296cc(Obj *o, Input *in, int idx) {
  if (in->flags & 2) { req.f8 = 0; req.fc = 0; }
  else { req.f8 = in->f0; req.fc = in->f4; }
  if (idx >= 0) {
-  other = (Obj *)func_02021660((Table *)func_0202162c(),5,idx);
+  other = (Obj *)Script_FindObject((Table *)Script_GetCurrent(),5,idx);
   o->f98 = other->f98;
   o->f9c = other->f9c;
-  func_0201f090(o->f98,o->f9c,o->arr);
+  CellAnimation_CreateAll(o->f98,o->f9c,o->arr);
  } else {
-  func_0201ef90((int *)&o->f98,&o->f9c,o->arr,in->f14,in->f18,o->screen == 0 ? 1 : 2,&req,in->flags & 1,in->kind == 1 ? 0x200 : 0x20,&o->out);
+  SpriteSet_Load((int *)&o->f98,&o->f9c,o->arr,in->f14,in->f18,o->screen == 0 ? 1 : 2,&req,in->flags & 1,in->kind == 1 ? 0x200 : 0x20,&o->out);
  }
  func_02029c30(o,-1,1);
  return 1;

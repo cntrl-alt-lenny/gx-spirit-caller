@@ -13,9 +13,9 @@ typedef struct {
 } state_020822a0_t;
 
 extern triple_020822a0_t data_021a18c4;
-extern state_020822a0_t  data_021a17d8;
+extern state_020822a0_t  gG3dGlobal;
 
 void func_020821b8(const triple_020822a0_t *src) {
     data_021a18c4 = *src;
-    data_021a17d8.f_fc &= ~0xa4u;
+    gG3dGlobal.f_fc &= ~0xa4u;
 }

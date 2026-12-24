@@ -19,11 +19,11 @@ struct F02207204_Self {
 };
 
 extern int func_ov002_021ff320(struct F02207204_Self *self, void *);
-extern int func_ov002_021ca698(unsigned int a, unsigned int b);
+extern int Ov002_CanRemoveFromGrave(unsigned int a, unsigned int b);
 extern int func_ov002_021ff500(struct F02207204_Self *self, void *arg1);
 
 int func_ov002_02207204(struct F02207204_Self *self, void *arg1) {
     if (func_ov002_021ff320(self, arg1) == 0) return 0;
-    if (func_ov002_021ca698(self->f2.bit0, self->f2.bit0) == 0) return 0;
+    if (Ov002_CanRemoveFromGrave(self->f2.bit0, self->f2.bit0) == 0) return 0;
     return func_ov002_021ff500(self, arg1);
 }

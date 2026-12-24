@@ -1,9 +1,9 @@
 #include "../game/ov002_duel.h"
 
-extern int func_ov002_02253600(int player, int arg1, int arg2);
-extern int func_ov002_021b3ef8(int arg0, int arg1, int arg2, int arg3);
-extern int func_0202df24(int a, int b);
-extern int func_0202e1e0(int x);
+extern int Ov002_CountListableCards(int player, int arg1, int arg2);
+extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
+extern int Card_HasSameName(int a, int b);
+extern int Card_IsMonster(int x);
 int func_ov002_0226bd54(int player, int kind, int slot) {
     int r;
     unsigned id;
@@ -15,17 +15,17 @@ int func_ov002_0226bd54(int player, int kind, int slot) {
         case 0x137c:
         case 0x1579:
         case 0x17c3:
-            r = func_ov002_02253600(player, data_ov002_022cf08c.replyValues[2], slot);
+            r = Ov002_CountListableCards(player, data_ov002_022cf08c.replyValues[2], slot);
             break;
         case 0x16d3:
-            r = func_0202df24(id, data_ov002_022cf08c.requestValues[1]);
+            r = Card_HasSameName(id, data_ov002_022cf08c.requestValues[1]);
             break;
         case 0x15dc:
         case 0x1888:
-            r = func_ov002_021b3ef8(player, 0xb, 0x12a1, data_ov002_022cf08c.players[player & 1].hand[slot].index * 2 + data_ov002_022cf08c.players[player & 1].hand[slot].player) == 0;
+            r = Ov002_SlotHasEffectValue(player, 0xb, 0x12a1, data_ov002_022cf08c.players[player & 1].hand[slot].index * 2 + data_ov002_022cf08c.players[player & 1].hand[slot].player) == 0;
             break;
         case 0x1a19:
-            r = func_0202e1e0(id);
+            r = Card_IsMonster(id);
             break;
         }
         if (r != 0) return 0x800;

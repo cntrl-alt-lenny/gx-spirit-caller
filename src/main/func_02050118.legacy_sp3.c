@@ -21,9 +21,9 @@ struct Func02050118Target {
     unsigned char f973;
 };
 
-extern struct Func02050118Target *func_020498f0(void);
+extern struct Func02050118Target *DwcMatch_GetWork(void);
 
 void func_02050118(void) {
-    func_020498f0()->f972 = 0xff;
-    func_020498f0()->f973 = 0;
+    DwcMatch_GetWork()->f972 = 0xff;
+    DwcMatch_GetWork()->f973 = 0;
 }

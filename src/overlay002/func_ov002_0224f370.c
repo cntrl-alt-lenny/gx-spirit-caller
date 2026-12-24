@@ -9,5 +9,5 @@ void func_ov002_0224f370(int player, int arg1, int idx) {
         return;
     if (func_ov002_021ca440(player, id) == 0)
         return;
-    func_ov002_02253458(player, 11, idx);
+    Ov002_AddToCardList(player, 11, idx);
 }

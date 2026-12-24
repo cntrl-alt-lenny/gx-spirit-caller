@@ -20,7 +20,6 @@ typedef struct Context {
     int mode;
     int value;
 } Context;
-/* The original call passes the path and prefix length despite the existing void definition. */
 extern Node *FS_FindArchive(const unsigned char *name, int length);
 extern Path data_021a822c;
 static inline int has_flag(Node *node) { return (node->flags & 2) ? 1 : 0; }

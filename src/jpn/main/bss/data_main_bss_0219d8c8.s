@@ -104,8 +104,8 @@ data_0219d9f0:
         .global data_0219d9f4
 data_0219d9f4:
         .space 0x18
-        .global data_0219da0c
-data_0219da0c:
+        .global gDwcControl
+gDwcControl:
         .space 0x4
         .global data_0219da10
 data_0219da10:

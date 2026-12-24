@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern u16 data_0219eed0;
-extern u32 data_0219ef1c;
+extern u32 gOwnIpAddress;
 extern void send_ip_frag(void *header, u32 prefix, void *data, u32 length, u32 address, u32 offset);
 #define SWAP(x) (((x) >> 8) | ((x) << 8))
 void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 protocol) {
@@ -17,9 +17,9 @@ void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 pro
     *(u16 *)(p - 16) = SWAP(n);
     p[-12] = 0x80;
     p[-11] = protocol;
-    n = (u16)(data_0219ef1c >> 16);
+    n = (u16)(gOwnIpAddress >> 16);
     *(u16 *)(p - 8) = SWAP(n);
-    n = (u16)data_0219ef1c;
+    n = (u16)gOwnIpAddress;
     *(u16 *)(p - 6) = SWAP(n);
     n = (u16)(address >> 16);
     *(u16 *)(p - 4) = SWAP(n);

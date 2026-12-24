@@ -19,14 +19,14 @@ static inline void typeDigit(Keypad *keypad) {
     switch ((keypad)->row) { \
     case 3: \
         if ((keypad)->column > 0) { \
-            func_02037208(SOUND_DECIDE, -1, 0, 1); \
+            Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
             typeDigit(keypad); \
         } else { \
-            func_02037208(SOUND_UNABLE, -1, 0, 1); \
+            Sound_PlayEffect(SOUND_UNABLE, -1, 0, 1); \
         } \
         break; \
     case 2: \
-        func_02037208(SOUND_DECIDE, -1, 0, 1); \
+        Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
         if ((keypad)->column > 0) { \
             typeDigit(keypad); \
         } else { \
@@ -36,7 +36,7 @@ static inline void typeDigit(Keypad *keypad) {
         break; \
     case 1: \
         if ((keypad)->column > 0) { \
-            func_02037208(SOUND_DECIDE, -1, 0, 1); \
+            Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
             typeDigit(keypad); \
         } else { \
             return Ov009_CheckPassword(keypad); \
@@ -45,17 +45,17 @@ static inline void typeDigit(Keypad *keypad) {
     case 0: \
         switch ((keypad)->column) { \
         case 1: \
-            func_02037208(SOUND_DECIDE, -1, 0, 1); \
+            Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
             typeDigit(keypad); \
             break; \
         case 2: \
-            func_02037208(SOUND_CURSOR, -1, 0, 1); \
+            Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1); \
             if ((keypad)->position < DIGITS - 1) { \
                 (keypad)->position++; \
             } \
             break; \
         case 3: \
-            func_02037208(SOUND_CURSOR, -1, 0, 1); \
+            Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1); \
             if ((keypad)->position > 0) { \
                 (keypad)->position--; \
             } \
@@ -67,17 +67,17 @@ static inline void typeDigit(Keypad *keypad) {
     }
 
 static inline void endScripts(void) {
-    func_02022234(SHARED_FLAGS, func_0202224c(SHARED_FLAGS) | SHARED_FLAG_END);
+    Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | SHARED_FLAG_END);
 }
 
 /* The keypad: typing, checking, the result, and back to typing. */
 int Ov009_RunKeypad(Keypad *keypad) {
-    u16 repeated = data_02104bac.repeated;
+    u16 repeated = gKeys.repeated;
 
     switch (keypad->step) {
     case STEP_TYPE:
-        if (data_02104bac.held != 0) {
-            u16 pressed = data_02104bac.pressed;
+        if (gKeys.held != 0) {
+            u16 pressed = gKeys.pressed;
 
             if (pressed & KEY_A) {
                 keypad->besideKeys = 0;
@@ -85,49 +85,49 @@ int Ov009_RunKeypad(Keypad *keypad) {
             } else if (repeated & KEY_L) {
                 if (keypad->position < DIGITS - 1) {
                     keypad->position++;
-                    func_02037208(SOUND_CURSOR, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 }
             } else if (repeated & KEY_R) {
                 if (keypad->position > 0) {
                     keypad->position--;
-                    func_02037208(SOUND_CURSOR, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 }
             } else if (pressed & KEY_B) {
                 if (keypad->position == DIGITS - 1) {
-                    func_02037208(SOUND_RETURN, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_RETURN, -1, 0, 1);
                     endScripts();
                     return 1;
                 } else {
-                    func_02037208(SOUND_UNABLE, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_UNABLE, -1, 0, 1);
                     keypad->position++;
                 }
             } else if (repeated & KEY_LEFT) {
-                func_02037208(SOUND_CURSOR, -1, 0, 1);
+                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 if (--keypad->column < 0) {
                     keypad->column = 3;
                 }
             } else if (repeated & KEY_RIGHT) {
-                func_02037208(SOUND_CURSOR, -1, 0, 1);
+                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 if (++keypad->column >= 4) {
                     keypad->column = 0;
                 }
             } else if (repeated & KEY_UP) {
-                func_02037208(SOUND_CURSOR, -1, 0, 1);
+                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 if (++keypad->row >= 4) {
                     keypad->row = 0;
                 }
             } else if (repeated & KEY_DOWN) {
-                func_02037208(SOUND_CURSOR, -1, 0, 1);
+                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 if (--keypad->row < 0) {
                     keypad->row = 3;
                 }
             }
         } else {
-            if (func_020061ac() != 0) {
+            if (Touch_IsHeldRaw() != 0) {
                 Ov009_FindTouchedKey(keypad);
             }
-            if (Ov009_IsButtonTouched(keypad, &gOv009_BackButton) != 0 && func_02006164() != 0) {
-                func_02037208(SOUND_RETURN, -1, 0, 1);
+            if (Ov009_IsButtonTouched(keypad, &gOv009_BackButton) != 0 && Touch_IsPressed() != 0) {
+                Sound_PlayEffect(SOUND_RETURN, -1, 0, 1);
                 endScripts();
                 return 1;
             }
@@ -138,7 +138,7 @@ int Ov009_RunKeypad(Keypad *keypad) {
                     keypad->timer -= 6;
                     if (keypad->position < DIGITS - 1) {
                         keypad->position++;
-                        func_02037208(SOUND_CURSOR, -1, 0, 1);
+                        Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                     }
                 }
             }
@@ -148,11 +148,11 @@ int Ov009_RunKeypad(Keypad *keypad) {
                     keypad->timer -= 6;
                     if (keypad->position > 0) {
                         keypad->position--;
-                        func_02037208(SOUND_CURSOR, -1, 0, 1);
+                        Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                     }
                 }
             }
-            if (func_0200617c() != 0 && keypad->besideKeys == 0) {
+            if (Touch_IsReleased() != 0 && keypad->besideKeys == 0) {
                 keypad->timer = 0;
                 PRESS_KEY(keypad)
             }
@@ -162,15 +162,15 @@ int Ov009_RunKeypad(Keypad *keypad) {
         int isDialogGone = Ov009_UpdateDialog(&gOv009_Dialog);
 
         if (gOv009_Display.timer == 0x80) {
-            func_02037208(SOUND_PASSWORD, -1, 0, 1);
+            Sound_PlayEffect(SOUND_PASSWORD, -1, 0, 1);
         }
         if (gOv009_Display.timer == 0x100) {
             if (keypad->price > 0) {
                 gOv009_Display.state = DISPLAY_RIGHT;
-                func_02037208(SOUND_PASSWORD_OK, -1, 0, 1);
+                Sound_PlayEffect(SOUND_PASSWORD_OK, -1, 0, 1);
             } else {
                 gOv009_Display.state = DISPLAY_WRONG;
-                func_02037208(SOUND_PASSWORD_BAD, -1, 0, 1);
+                Sound_PlayEffect(SOUND_PASSWORD_BAD, -1, 0, 1);
             }
         }
         if (gOv009_Display.timer == 0x178) {
@@ -181,7 +181,7 @@ int Ov009_RunKeypad(Keypad *keypad) {
                 func_ov009_021ab7b4(&gOv009_Display, 1);
                 Ov009_SetDisplayCard(&gOv009_Display, keypad->card, 1);
                 Ov009_OpenDialog(&gOv009_Dialog, DIALOG_PRICE);
-                func_02037208(SOUND_CARD_GET, -1, 0, 1);
+                Sound_PlayEffect(SOUND_CARD_GET, -1, 0, 1);
             } else {
                 Ov009_OpenDialog(&gOv009_Dialog, DIALOG_NOT_AVAILABLE);
             }
@@ -190,9 +190,9 @@ int Ov009_RunKeypad(Keypad *keypad) {
         break;
     }
     case STEP_RESULT:
-        if (func_0202cdf8() != 0 && Ov009_IsButtonTouched(keypad, &gOv009_PageButton) != 0
-            && func_02006164() != 0) {
-            func_0202ce24();
+        if (CardText_HasMore() != 0 && Ov009_IsButtonTouched(keypad, &gOv009_PageButton) != 0
+            && Touch_IsPressed() != 0) {
+            CardText_TurnPage();
         }
         if (Ov009_UpdateDialog(&gOv009_Dialog) != 0) {
             keypad->step = STEP_AGAIN;

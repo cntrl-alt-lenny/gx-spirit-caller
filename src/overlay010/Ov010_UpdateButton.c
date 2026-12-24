@@ -8,12 +8,12 @@ int Ov010_UpdateButton(TouchButton *button, SpriteManager *manager, Sprite **out
     int count = 0;
     int call = 0;
 
-    if (func_02006194()) {
-        func_02006110(&x, &y);
+    if (Touch_IsHeld()) {
+        Touch_GetPoint(&x, &y);
         if (x >= button->x && x <= button->x + button->width && y >= button->y
             && y <= button->y + button->height) {
             if (button->state == PUSH_UP) {
-                if (func_02006164()) {
+                if (Touch_IsPressed()) {
                     button->touched = 1;
                 }
             } else {

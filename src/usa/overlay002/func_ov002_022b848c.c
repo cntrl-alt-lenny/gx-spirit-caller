@@ -6,8 +6,7 @@ typedef struct Obj02025880 Obj02025880;
 extern char data_ov002_022d1830[];
 extern char data_ov002_022d1330[];
 extern short data_ov002_022ccbcc[][3];
-extern int func_0202160c(Obj *o, int key, int idx);
-/* The thunk is declared void in its C file, but this caller consumes r0. */
+extern int Script_FindObject(Obj *o, int key, int idx);
 extern int func_02021668(void *p, int index);
 extern int func_0202582c(Obj02025880 *arg0);
 int func_ov002_022b848c(Obj **p)
@@ -22,7 +21,7 @@ int func_ov002_022b848c(Obj **p)
     } else {
         kind = data_ov002_022ccbcc[c.b.slot][0];
     }
-    obj = func_0202160c(*p, 3, kind + 0x2e);
-    if (func_0202582c((Obj02025880 *)func_0202160c(*p, 3, kind + 0x2e)) || (func_02021668((void *)obj, 0) & 0x100)) return 1;
+    obj = Script_FindObject(*p, 3, kind + 0x2e);
+    if (func_0202582c((Obj02025880 *)Script_FindObject(*p, 3, kind + 0x2e)) || (func_02021668((void *)obj, 0) & 0x100)) return 1;
     return 0;
 }

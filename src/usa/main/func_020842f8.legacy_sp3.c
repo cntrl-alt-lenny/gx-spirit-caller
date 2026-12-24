@@ -9,7 +9,7 @@ typedef struct Handler { u32 pad0[2]; void *arg; void (*cb)(Output *,void *,u32)
 struct Obj { void *pc; Handler *h; u32 flags; char padc[0x10]; void (*cb)(Obj *); char pad20[0x70]; u8 state; char pad91[0x1c]; u8 id; char padae[2]; Output *out; char padb4[8]; u32 bits[7]; u8 *res; char paddc[0x14]; void (*emit)(Output *); Output temp; };
 typedef struct Input { u32 pad0,a,b,c,mask,d; u16 pad18[2]; u16 e,flags,q,r; u32 s,t; } Input;
 extern Output data_021a1a40[];
-extern struct Defaults { char pad[0x94]; u32 a,b,c; } data_021a17d8;
+extern struct Defaults { char pad[0x94]; u32 a,b,c; } gG3dGlobal;
 extern u32 data_020bee48[];
 void func_020842f8(Obj *o, int mode, Input *in, u32 id)
 {
@@ -50,10 +50,10 @@ void func_020842f8(Obj *o, int mode, Input *in, u32 id)
             }
             {
                 u32 mask=data_020bee48[(in->flags>>6)&7];
-                out->a=(data_021a17d8.a & ~mask) | (in->a & mask);
+                out->a=(gG3dGlobal.a & ~mask) | (in->a & mask);
                 mask=data_020bee48[(in->flags>>9)&7];
-                out->b=(data_021a17d8.b & ~mask) | (in->b & mask);
-                out->c=(data_021a17d8.c & ~in->mask) | (in->c & in->mask);
+                out->b=(gG3dGlobal.b & ~mask) | (in->b & mask);
+                out->c=(gG3dGlobal.c & ~in->mask) | (in->c & in->mask);
             }
             out->d=in->d;
             out->e=in->e;

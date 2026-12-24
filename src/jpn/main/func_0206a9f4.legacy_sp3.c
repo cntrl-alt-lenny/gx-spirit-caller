@@ -8,15 +8,15 @@ struct S {
     char pad488[0x28];
     int f4b0;
 };
-extern int func_02045364(int);
-extern int func_02054dfc(int unused0);
+extern void GsMem_Free(int);
+extern int Gs_CloseSocket(int unused0);
 extern void func_0206aa58(struct S *p);
 extern void func_0206aac8(struct S *p);
 void func_0206a9f4(struct S *p) {
-    if (p->f7c != 0) func_02045364(p->f7c);
+    if (p->f7c != 0) GsMem_Free(p->f7c);
     p->f7c = 0;
     p->f80 = 0;
-    if (p->f4b0 != -1) func_02054dfc(p->f4b0);
+    if (p->f4b0 != -1) Gs_CloseSocket(p->f4b0);
     p->f4b0 = -1;
     p->f0 = 1;
     func_0206aa58(p);

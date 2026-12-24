@@ -7,18 +7,18 @@ struct Self02221fc0 {
     u16 rest : 13;
 };
 
-extern int func_ov002_0223de48(void *self, int a, int b);
-extern u16 func_ov002_0223dda4(void *self, int idx);
+extern int Ov002_IsTargetStillThere(void *self, int a, int b);
+extern u16 Ov002_GetTargetSlot(void *self, int idx);
 extern int func_ov002_02257564(void *self, int lo, int hi);
-extern int func_ov002_021d6ba8(void *self, int lo, int hi);
+extern void func_ov002_021d6ba8(void *self, int lo, int hi);
 
 int func_ov002_02221ed0(struct Self02221fc0 *self, int unused1) {
     if (self->bit2 != 0)
         return 0;
-    if (func_ov002_0223de48(self, 0, 0) == 0)
+    if (Ov002_IsTargetStillThere(self, 0, 0) == 0)
         goto done;
     {
-        u16 raw = func_ov002_0223dda4(self, 0);
+        u16 raw = Ov002_GetTargetSlot(self, 0);
         int lo = raw & 0xff;
         int zx = (unsigned int)(raw << 16) >> 16;
         int hi = (zx >> 8) & 0xff;

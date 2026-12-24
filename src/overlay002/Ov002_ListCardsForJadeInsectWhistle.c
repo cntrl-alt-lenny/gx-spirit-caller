@@ -1,0 +1,20 @@
+#include "game/ov002_duel.h"
+
+extern unsigned int Card_GetType(int id);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+void Ov002_ListCardsForJadeInsectWhistle(int player, int unused1, int unused2) {
+    int side = player & 1;
+    unsigned int idx = 0;
+    unsigned int count = data_ov002_022cf16c.players[side].deckCount;
+    if (count > idx) {
+        Ov002CardWord *row = data_ov002_022cf16c.players[side].deck;
+        Ov002Player *base = &data_ov002_022cf16c.players[side];
+        do {
+            if (Card_GetType(row->id) == 10) {
+                Ov002_AddToCardList(player, 13, idx);
+            }
+            idx++;
+            row++;
+        } while (idx < base->deckCount);
+    }
+}

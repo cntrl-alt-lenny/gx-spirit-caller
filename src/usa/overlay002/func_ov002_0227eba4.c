@@ -3,7 +3,7 @@ typedef struct { u32 id:13; u32 rest:19; } Entry;
 extern struct { char pad[12]; u32 count; } data_ov002_022cdb98;
 extern Entry data_ov002_022cdba8[];
 extern int func_ov002_0227e65c(int unused0);
-extern unsigned int func_ov002_021afff0(unsigned int x);
+extern unsigned int Ov002_Random(unsigned int x);
 int func_ov002_0227eba4(u32 target) {
     u32 i;
     u32 count = 0;
@@ -17,7 +17,7 @@ int func_ov002_0227eba4(u32 target) {
             if (func_ov002_0227e65c(i) == 0) return i;
         }
     } else {
-        u32 pick = func_ov002_021afff0(count);
+        u32 pick = Ov002_Random(count);
         for (i = 0; i < data_ov002_022cdb98.count; i++) {
             if (func_ov002_0227e65c(i) == 0) {
                 if (target != data_ov002_022cdba8[i].id) {

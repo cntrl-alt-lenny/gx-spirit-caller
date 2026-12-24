@@ -3,7 +3,7 @@
 extern int data_ov002_022cd664[];
 
 extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_021af8f0(int a, int b, int c, int d);
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
 
 int func_ov002_0226ce60(int idx)
 {
@@ -22,7 +22,7 @@ int func_ov002_0226ce60(int idx)
         data_ov002_022cf08c.requestState++;
         return 0;
     case 1:
-        func_ov002_021af8f0(other, 2, -1, 0xd);
+        Ov002_OpenCardList(other, 2, -1, 0xd);
         data_ov002_022cf08c.requestState++;
         return 0;
     }

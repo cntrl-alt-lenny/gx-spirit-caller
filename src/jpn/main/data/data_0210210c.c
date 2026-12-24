@@ -1,7 +1,8 @@
-/* Two objects in one range, so that the zero word stays in .data. */
+/* data_02102110: the functions for the kinds of materials (NNSi_G3dFuncSbc_MAT); only the first
+ * kind has one. The variable before it begins at zero but lies in .data. */
 #pragma explicit_zero_data on
-unsigned int data_0210210c = 0;
+int data_0210210c = 0;
 
-/* The handlers that NNSi_G3dFuncSbc_MAT calls by the kind of a command; only the first is there. */
-extern void func_020842f8(void *obj, int arg, unsigned char *command, int id);
-void (*data_02102110[4])(void *, int, unsigned char *, int) = {func_020842f8, 0, 0, 0};
+extern void func_020842f8();
+
+void (*data_02102110[4])() = { func_020842f8 };

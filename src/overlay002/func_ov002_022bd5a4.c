@@ -2,7 +2,7 @@ typedef struct { int active; int id; } Pair;
 extern char data_ov002_022d1af8[];
 extern Pair data_ov002_022d28fc[];
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, int arg);
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 static inline int high(unsigned int v) { return (unsigned short)(v >> 16); }
 static inline int contains(Pair *p, int i) {
     for (; i < 16; i++, p++) {
@@ -38,10 +38,10 @@ int func_ov002_022bd5a4(char *self) {
         int b = (unsigned char)((unsigned short)high(v) >> 8);
         Pair *p = data_ov002_022d28fc;
         int t = *(int *)(self + 0xc64);
-        if (t == 45 || t == 99) func_02037208(0x37, -1, 0, 1);
+        if (t == 45 || t == 99) Sound_PlayEffect(0x37, -1, 0, 1);
         if (n != 1) {
             t = *(int *)(self + 0xc64);
-            if (t == 35 || t == 55 || t == 89 || t == 109) func_02037208(0x37, -1, 0, 1);
+            if (t == 35 || t == 55 || t == 89 || t == 109) Sound_PlayEffect(0x37, -1, 0, 1);
         }
         if (*(int *)(self + 0xc64) == 165) {
             int found = 0;
@@ -49,7 +49,7 @@ int func_ov002_022bd5a4(char *self) {
             for (i = 0; i < n; i++) {
                 if ((a & 1) == ((b >> i) & 1)) { found = 1; break; }
             }
-            if (found) func_02037208(0x4a, -1, 0, 1);
+            if (found) Sound_PlayEffect(0x4a, -1, 0, 1);
         }
         if (contains(p, 0)) break;
         *(int *)(self + 0xc60) = 3;

@@ -19,7 +19,7 @@ typedef struct {
     volatile unsigned char mode;
 } Context;
 
-extern Context *data_0219daec;
+extern Context *gDwcControl;
 extern char data_020ff90c[];        /* "GPCM" */
 extern char data_020ff914[];        /* "MAT" */
 
@@ -43,8 +43,8 @@ void func_02046094(int a, Request *request, int c) {
     if (strtoul(version, 0, 10) != 3) return;
     s += n + 1;
     if (memcmp(s, data_020ff914, func_020aaddc(data_020ff914))) return;
-    if (data_0219daec->state == 5
-        || (data_0219daec->state == 6 && (data_0219daec->mode == 2 || data_0219daec->mode == 3))) {
+    if (gDwcControl->state == 5
+        || (gDwcControl->state == 6 && (gDwcControl->mode == 2 || gDwcControl->mode == 3))) {
         s += func_020aaddc(data_020ff914);
         func_02050140(a, request->id, s);
     }

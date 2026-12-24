@@ -5,21 +5,21 @@ typedef struct { unsigned short player:1,type:5,sub:8,rest:2; } Input;
 typedef struct { char pad[8]; int f8; } Self;
 typedef struct { char pad[4]; int f4; } S022aafe4;
 typedef struct { signed char active; char pad[9]; unsigned short player:1,padbit:13,flag:1,rest:1; int id; } Entry;
-extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } data_02104e6c;
+extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } gSave;
 extern struct { char pad[0x90]; Input input; } data_ov002_022d1830;
 extern char data_ov002_022d1330[];
 extern struct { int f0,f4; } data_ov002_022cd65c;
 extern struct { char pad[0xd0]; int f; } data_ov002_022d0e4c;
 extern struct { char pad[0x10]; int f; } data_ov002_022d10dc;
 
-extern struct { char pad[0x38]; unsigned int f; } data_02103fcc;
-extern unsigned int func_0202b824(int id),func_0202b83c(int id),func_0202b854(int id),func_0202b86c(int id);
-extern int func_0202b8fc(int unused0),func_0202b92c(int unused0),func_0202e1e0(int x);
-extern int func_ov002_021b9af4(int player,int idx),func_ov002_021b9cf4(int arg0,int arg1),func_ov002_021b9d20(int arg0,int arg1),func_ov002_021b9d68(int arg0,int arg1);
-extern int func_ov002_021b9db0(int, int);
+extern struct { char pad[0x38]; unsigned int f; } gSharedState;
+extern unsigned int Card_GetType(int id),Card_GetAttribute(int id),Card_GetLevel(int id),Card_GetIcon(int id);
+extern int Card_GetAttackOrUnknown(int unused0),Card_GetDefenceOrUnknown(int unused0),Card_IsMonster(int x);
+extern int Ov002_GetSlotCounterBelowLimit(int player,int idx),Ov002_GetLowestSteelScorpionValue(int arg0,int arg1),func_ov002_021b9d20(int arg0,int arg1),func_ov002_021b9d68(int arg0,int arg1);
+extern int Ov002_CountMagicReflectorCounters(int, int);
 extern int func_ov002_021c37e4(int side,int index);
-extern void func_ov002_021c4bbc(int player,int index,int *out);
-extern int func_ov002_021c8410(int player,int index,int mode);
+extern void Ov002_ComputeCardStats(int player,int index,int *out);
+extern int Ov002_ComputeSlotLevel(int player,int index,int mode);
 extern void *func_ov002_022a61e8(char *base,int idx,int type,int sub);
 extern void func_ov002_022aadfc(void *arg0,int player);
 extern void func_ov002_022aae50(Self *self,int arg1);
@@ -34,7 +34,7 @@ void func_ov002_022ab2a8(int *self) {
     int defcolor,defense;
     Entry *entry;
     Input input;
-    band=(int)data_02104e6c.mode/2 ? 22:0;
+    band=(int)gSave.mode/2 ? 22:0;
     input=data_ov002_022d1830.input;
     id=0;
     entry=func_ov002_022a61e8(data_ov002_022d1330,input.player,input.type,input.sub);
@@ -54,18 +54,18 @@ void func_ov002_022ab2a8(int *self) {
         remaining=32;
         top=(unsigned short *)G2S_GetBG0ScrPtr()+(band*32+31);
         bottom=(unsigned short *)G2S_GetBG0ScrPtr()+((band+1)*32+31);
-        if(input.type+input.sub<=4 || func_0202e1e0(id)) {
+        if(input.type+input.sub<=4 || Card_IsMonster(id)) {
             if(self[8]!=0 || (unsigned short)id!=(unsigned short)self[0]) {
                 if(input.type+input.sub<=4) {
-                    func_ov002_021c4bbc(input.player,input.type+input.sub,self+9);
-                    self[20]=func_ov002_021c8410(input.player,input.type+input.sub,1);
+                    Ov002_ComputeCardStats(input.player,input.type+input.sub,self+9);
+                    self[20]=Ov002_ComputeSlotLevel(input.player,input.type+input.sub,1);
                 } else {
                     self[9]=id;
-                    self[14]=(short)func_0202b8fc(id);
-                    self[15]=(short)func_0202b92c(id);
+                    self[14]=(short)Card_GetAttackOrUnknown(id);
+                    self[15]=(short)Card_GetDefenceOrUnknown(id);
                     self[16]=self[14]; self[17]=self[15];
-                    self[13]=func_0202b854(id); self[20]=self[13];
-                    self[11]=func_0202b83c(id); self[10]=func_0202b824(id);
+                    self[13]=Card_GetLevel(id); self[20]=self[13];
+                    self[11]=Card_GetAttribute(id); self[10]=Card_GetType(id);
                     if(input.type==11) {
                         Ov002CardWord *p = data_ov002_022cf08c.players[input.player&1].hand;
                         self[13]=func_ov002_021c37e4(input.player,p[input.sub].index*2+p[input.sub].player);
@@ -103,13 +103,13 @@ void func_ov002_022ab2a8(int *self) {
                 top[-1]=0x407d;*top=0x407e;top-=2;bottom[-1]=0x407f;*bottom=0x4080;bottom-=2;
             }
         } else {
-            if(id==0x1368 && (data_02103fcc.f&0x40) && (temp=data_ov002_022cf08c.players[input.player&1].slots[input.type+input.sub].counter)!=0)
+            if(id==0x1368 && (gSharedState.f&0x40) && (temp=data_ov002_022cf08c.players[input.player&1].slots[input.type+input.sub].counter)!=0)
                 func_ov002_022aaf68(self,(unsigned short)temp|0x30000);
             else func_ov002_022aaf68(self,id);
-            func_ov002_022aaea8((S022aafe4 *)self,func_0202b83c(id));
+            func_ov002_022aaea8((S022aafe4 *)self,Card_GetAttribute(id));
             top[-1]=0x4081;*top=0x4082;top-=2;bottom[-1]=0x4083;*bottom=0x4084;bottom-=2;
             remaining-=2;
-            temp=func_0202b86c(id);
+            temp=Card_GetIcon(id);
             if(temp) {
                 func_ov002_022aae50((Self *)self,temp);remaining-=2;
                 top[-1]=0x407d;*top=0x407e;top-=2;bottom[-1]=0x407f;*bottom=0x4080;bottom-=2;
@@ -128,7 +128,7 @@ void func_ov002_022ab2a8(int *self) {
                 func_ov002_022aaefc(self,temp);remaining-=2;
                 top[-1]=0x4085;*top=0x4086;top-=2;bottom[-1]=0x4087;*bottom=0x4088;bottom-=2;
             }
-            value=func_ov002_021b9af4(input.player,input.type);
+            value=Ov002_GetSlotCounterBelowLimit(input.player,input.type);
             if(value>=0) {
                 *top--=0x408c;
                 *bottom--=(unsigned short)(value%10+0x91)|0x1000;
@@ -139,7 +139,7 @@ void func_ov002_022ab2a8(int *self) {
                     remaining--;value/=10;
                 }
             }
-            value=func_ov002_021b9cf4(input.player,input.type);
+            value=Ov002_GetLowestSteelScorpionValue(input.player,input.type);
             if(value!=0) {
                 *top--=0x4090;
                 *bottom--=(unsigned short)(value%10+0x91)|0x1000;
@@ -172,7 +172,7 @@ void func_ov002_022ab2a8(int *self) {
                     remaining--;value/=10;
                 }
             }
-            value=func_ov002_021b9db0(input.player,input.type);
+            value=Ov002_CountMagicReflectorCounters(input.player,input.type);
             if(value!=0) {
                 *top--=0x408f;
                 *bottom--=(unsigned short)(value%10+0x91)|0x1000;

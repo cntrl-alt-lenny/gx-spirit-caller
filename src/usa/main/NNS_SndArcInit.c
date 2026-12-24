@@ -16,7 +16,7 @@ typedef struct {
     char io[0x48]; Pair pair;
     int field84, field88, field8c;
 } Manager;
-extern Manager *data_021a5720;
+extern Manager *gSndArcCurrent;
 extern int NNS_SndArcSetup(Manager *self, int a, int b);
 extern int FS_ConvertPathToFileID(Pair *out, const char *name);
 extern int FS_OpenFileFast(Self *self, Pair p);
@@ -28,5 +28,5 @@ void NNS_SndArcInit(Manager *self, const char *name, int a, int b) {
     FS_InitFile((Obj_t *)self->io);
     if (FS_OpenFileFast((Self *)self->io, self->pair) == 0) return;
     self->state = 1;
-    if (NNS_SndArcSetup(self, a, b) != 0) data_021a5720 = self;
+    if (NNS_SndArcSetup(self, a, b) != 0) gSndArcCurrent = self;
 }

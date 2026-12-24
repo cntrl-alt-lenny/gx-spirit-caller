@@ -28,8 +28,8 @@ typedef struct {
 } Save;
 typedef struct { u16 level, unk2; int points; } Partner;
 
-extern Work data_021040ac;
-extern Save data_02104f4c[];                /* one object; only the array form matches */
+extern Work gSharedState;
+extern Save gSave[];                /* one object; only the array form matches */
 extern u16 data_0210599e, data_021059a4;    /* the level, and a second one */
 extern int data_021059a0, data_021059a8;    /* the points of each */
 extern Partner data_021059cc[];
@@ -37,10 +37,10 @@ extern struct { int points, next; } data_021059d0[];  /* the .points of each par
 extern u16 data_ov002_022cc822[][4];        /* points needed, by partner and level */
 extern State data_ov002_022d0f98;
 extern int Player_GetNextLevelExp(int i);
-extern int func_02034784(void);
+extern int Link_GetKind(void);
 extern void func_ov002_022b2660(int x, int y, int z, int s);
 
-#define PARTNER ((data_02104f4c->partner & 0x1f00000) >> 20)
+#define PARTNER ((gSave->partner & 0x1f00000) >> 20)
 #define DRAW NNS_G2dEntryOamManagerOam(&data_ov002_022d0f98, &sprite, 1)
 
 static inline void setPos(Sprite *p, int x, int y) {
@@ -60,8 +60,8 @@ void func_ov002_022b26fc(Menu *self) {
     if (self->timer < 8) return;
     sprite.attr = 0x40000000;
     sprite.tile = 0x8000;
-    level = (func_02034784() == 2 && data_021040ac.unkbac < 0) ? &data_021059a4 : &data_0210599e;
-    base = (func_02034784() == 2 && data_021040ac.unkbac < 0) ? &data_021059a8 : &data_021059a0;
+    level = (Link_GetKind() == 2 && gSharedState.unkbac < 0) ? &data_021059a4 : &data_0210599e;
+    base = (Link_GetKind() == 2 && gSharedState.unkbac < 0) ? &data_021059a8 : &data_021059a0;
     n = *level;
     if ((u32)n > 99) n = 99;
     x = 0x66;
@@ -120,7 +120,7 @@ void func_ov002_022b26fc(Menu *self) {
     }
     sprite.attr &= ~0xc00;
     sprite.tile = (sprite.tile & ~0xf000) | 0x9000;
-    n = data_02104f4c->money;
+    n = gSave->money;
     x = 0xc0;
     do {
         setPos(&sprite, x, 0x9b);
@@ -151,7 +151,7 @@ void func_ov002_022b26fc(Menu *self) {
     sprite.attr = 0x40004000;
     shift = 0;
     sprite.tile = 0xa000;
-    if (data_02104f4c->language > 1) shift = 1;
+    if (gSave->language > 1) shift = 1;
     setPos(&sprite, 0x7a, shift + 0x78);
     setTile(&sprite, 0xf980);
     DRAW;
@@ -173,7 +173,7 @@ void func_ov002_022b26fc(Menu *self) {
         DRAW;
     }
     func_ov002_022b2660(0x80 - self->width / 2, 0, 0x10500, 7);
-    func_ov002_022b2660(0x1e, (data_02104f4c->language != 0) + 0x7c, 0x10e00, 8);
+    func_ov002_022b2660(0x1e, (gSave->language != 0) + 0x7c, 0x10e00, 8);
     func_ov002_022b2660(0x1e, 0x9b, 0x11200, 9);
-    if (PARTNER) func_ov002_022b2660(0x1e, (data_02104f4c->language != 0) + 0x8c, 0x11600, 8);
+    if (PARTNER) func_ov002_022b2660(0x1e, (gSave->language != 0) + 0x8c, 0x11600, 8);
 }

@@ -10,8 +10,8 @@ struct F02296a0c_Self {
     struct F02296a0c_F2 f2;
 };
 
-extern int func_ov002_021bbc34(unsigned int bit, unsigned int code);
+extern int Ov002_CountSlotMatches(unsigned int bit, unsigned int code);
 
 int func_ov002_022968fc(struct F02296a0c_Self *self) {
-    return func_ov002_021bbc34(self->f2.bit0, 0x19fd) == 0;
+    return Ov002_CountSlotMatches(self->f2.bit0, 0x19fd) == 0;
 }

@@ -37,11 +37,12 @@ extern void func_02036c18(void);
 extern void func_02036c1c(Entry *p, int clear);
 extern int func_020371fc(void);
 extern int func_020386a4(anim_linear_t *obj, int target, unsigned short frames);
-extern int func_0203c53c(void **p, int unused1);
+extern void func_0203c53c(void **p, int unused1);
 extern void func_0208735c(Obj *o);
 extern void NNS_SndWaveOutStop(struct Func0208758cSelf *self);
 extern void NNS_SndWaveOutFreeChannel(unsigned int *p);
-/* Both wrappers forward r1 to their callees (020950dc and 0208786c). */
+/* Both wrappers forward r1 to their callees (SND_SetPlayerChannelPriority and
+ * NNSi_SndPlayerStopSeq). */
 extern void func_02087d44(unsigned char **pp, int value);
 extern void NNS_SndHandleReleaseSeq(int **pp);
 extern void NNS_SndPlayerStopSeq(void **handle, int frames);

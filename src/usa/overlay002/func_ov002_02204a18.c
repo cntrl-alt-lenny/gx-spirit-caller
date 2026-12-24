@@ -8,13 +8,13 @@ struct F04b08Self {
 };
 
 extern int func_ov002_021ff2cc(struct F04b08Self *self, int a1);
-extern int func_ov002_021b98d4(unsigned bit, unsigned field9);
+extern int Ov002_FindInGrave(unsigned bit, unsigned field9);
 
 int func_ov002_02204a18(struct F04b08Self *self, int a1) {
     if (self->kind == 2) {
         if (func_ov002_021ff2cc(self, a1) == 0)
             return 0;
-        return func_ov002_021b98d4(self->f2_b0, ((unsigned)(self->f_4 << 17)) >> 23) >= 0;
+        return Ov002_FindInGrave(self->f2_b0, ((unsigned)(self->f_4 << 17)) >> 23) >= 0;
     }
     return 0;
 }

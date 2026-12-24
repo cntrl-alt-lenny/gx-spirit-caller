@@ -1,0 +1,84 @@
+#include "game/ov002_duel.h"
+
+struct Self { u16 id, f2; u16 pad4:2, blocked:1, rest4:13; u16 f6; u16 counts[2], masks[2]; };
+struct Ctrl { char pad[0x5a8]; int state, turn, flags; };
+extern struct Ctrl data_ov002_022ce288;
+
+extern char data_ov002_022cf178[];
+
+extern int Card_IsMonster(int x);
+extern int Card_IsFusion(int unused0);
+extern int Card_IsToken(int unused0);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_LacksPlayerEffect1A1B(int arg);
+extern int Ov002_CanSpecialSummon(int a);
+extern void func_ov002_021d8840(unsigned player, unsigned mask);
+extern int Ov002_ReturnSlotsToHand(int a, int b);
+extern void Ov002_QueueSetHandOpen(int self_thing, int arg1);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+extern int Ov002_ListCards(int ctx, int card_id, int arg2);
+extern void func_ov002_0226afb4(int arg0, int arg1);
+extern void func_ov002_0226b094(int arg0, int arg1);
+extern void func_ov002_0226b0b0(int arg0, int arg1, int arg2);
+extern void func_ov002_0227ac64(int a, Ov002CardWord *b, int c, int d, u32 e);
+int Ov002_ResolveMajorRiot(struct Self *self) {
+ int player = data_ov002_022cf16c.turnPlayer ^ data_ov002_022ce288.turn;
+ int i, j, mask, id, offset;
+ Ov002Slot *slot;
+ Ov002Player *row;
+ switch(data_ov002_022ce288.state) {
+ case 0x80:
+  if(self->blocked) return 0;
+  self->counts[1]=0; self->counts[0]=0; self->masks[1]=0; self->masks[0]=0;
+  mask=Ov002_ReturnSlotsToHand((int)self,0x1f001f);
+  for(i=0,offset=0;i<2;i++,offset+=16) {
+   slot=data_ov002_022cf16c.players[i&1].slots;
+   for(j=0;j<5;j++,slot++) {
+    if(mask & (1<<(j+offset))) {
+     id=slot->card.id;
+     if(Card_IsMonster(id)!=0 && Card_IsToken(id)==0 && Card_IsFusion(id)==0) self->counts[slot->card.player]++;
+    }
+   }
+  }
+  return 0x7f;
+ case 0x7f:
+  data_ov002_022ce288.turn=0;
+  data_ov002_022ce288.flags=Ov002_CanSpecialSummon(0)|Ov002_LacksPlayerEffect1A1B(0);
+  data_ov002_022ce288.flags|=(Ov002_CanSpecialSummon(1)|Ov002_LacksPlayerEffect1A1B(1))<<1;
+  func_ov002_021e2b3c(); return 0x7e;
+ case 0x7e:
+  if(self->counts[player]!=0 && Ov002_CountFreeMonsterZones(player)!=0 && ((data_ov002_022ce288.flags>>player)&1)) {
+   j=0; if(j<*(u32 *)(data_ov002_022cf178+(player&1)*0x868)) { row=&data_ov002_022cf16c.players[player&1]; do {
+    if(Ov002_ListCards(player,self->id,j)) return 0x7d;
+   } while(++j<row->handCount); }
+   Ov002_QueueSetHandOpen(player,1); return 0x79;
+  }
+  return 0x78;
+ case 0x7d:
+  func_ov002_0226b094(player,self->id); return 0x7c;
+ case 0x7c:
+  j=0; if(j<*(u32 *)(data_ov002_022cf178+(player&1)*0x868)) { row=&data_ov002_022cf16c.players[player&1]; do {
+   if(Ov002_ListCards(player,self->id,j)) {
+    func_ov002_0226afb4(player,self->id); return 0x7b;
+   }
+  } while(++j<row->handCount); }
+  Ov002_QueueSetHandOpen(player,1); return 0x79;
+ case 0x7b:
+  func_ov002_0227ac64(player, &data_ov002_022cf16c.players[player&1].hand[data_ov002_022cf16c.replyValues[0]],0,1,0);
+  self->counts[player+2] |= 1<<Ov002_FindFreeMonsterZone(player);
+  self->counts[player]--;
+  return self->counts[player]!=0 ? 0x7c:0x78;
+ case 0x79:
+  func_ov002_0226b0b0(1-player,self->id,1); return 0x78;
+ case 0x78:
+  Ov002_QueueSetHandOpen(player,0);
+  data_ov002_022ce288.turn++;
+  return data_ov002_022ce288.turn<2 ? 0x7e:0x77;
+ case 0x77:
+  for(i=0;i<2;i++) { player=data_ov002_022cf16c.turnPlayer^i; func_ov002_021d8840(player,self->masks[player]); }
+  func_ov002_021e2c5c(); return 0;
+ default: return 0;
+ }
+}

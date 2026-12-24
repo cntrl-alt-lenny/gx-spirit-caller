@@ -5,7 +5,7 @@
         .global data_ov011_021d4720
 data_ov011_021d4720:
         .space 0xc
-        .global data_ov011_021d472c
-data_ov011_021d472c:
+        .global gOv011_WalkGrid
+gOv011_WalkGrid:
         .space 0x14
 

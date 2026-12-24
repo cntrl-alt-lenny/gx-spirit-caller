@@ -14,13 +14,13 @@ typedef struct {
     inner_02074720_t   *p;       /* +0xc */
 } arg_02074720_t;
 
-extern fn_02074720_t data_0219ee2c;
+extern fn_02074720_t gCpsFree;
 
 void CPSi_SslClose(arg_02074720_t *arg) {
     inner_02074720_t *p = arg->p;
     p->flag = 0;
     if (p->q != 0) {
-        data_0219ee2c(p->q);
+        gCpsFree(p->q);
     }
     p->q = 0;
 }

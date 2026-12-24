@@ -27,6 +27,6 @@ struct F02291248_Self {
 
 extern int func_ov002_02281964(unsigned int bit0);
 
-int func_ov002_02291138(struct F02291248_Self *self) {
+int func_ov002_02291138(struct F02291248_Self *self, int unused1) {
     return func_ov002_02281964(self->f2.bit0) != 0;
 }

@@ -40,33 +40,14 @@
 ; `bl` to an *internal label*. Only a hand-crafted asm body with
 ; explicit branch targets reproduces the inter-function sharing.
 ;
-; Escape-hatch approach: the two inter-function branch targets are
-; file-local `.L_*` labels inside their respective `_dsd_gap@*.o`
-; objects. They're not in the ELF symbol table of the gap .o, so
-; mwldarm has no way to resolve an `extern`-style cross-.o reloc
-; to them — any symbolic `bl .L_020b36cc` here would produce an
-; unresolved-external link error. (Adding a `kind:function` entry
-; at those addresses to `symbols.txt` would collide with the
-; enclosing function's size record and confuse dsd.)
-;
-; Solution: hand-encode the two branch instructions as raw 32-bit
-; words. ARM `bl` / `bne` opcodes embed the target as a 24-bit
-; signed PC-relative offset, with PC = current_instr + 8. The
-; ARM9 main module loads at a fixed address (0x02000000), so the
-; absolute targets resolve to deterministic offsets:
+; `.L_020b3a84` is a global label of `_u32_div_f.s`, so the `bl` names it
+; and the linker works out the offset. `.L_020b36cc` has no such label yet:
+; that `bne` stands as a raw word. Its offset is fixed, because both
+; functions keep their addresses:
 ;
 ;     0x020b3830:  bne .L_020b36cc
 ;       offset = (0x020b36cc - (0x020b3830 + 8)) / 4 = -0x5b
 ;       encoding = 0x1A000000 | (-0x5b & 0xFFFFFF) = 0x1AFFFFA5
-;
-;     0x020b3838:  bl  .L_020b3a84
-;       offset = (0x020b3a84 - (0x020b3838 + 8)) / 4 = +0x91
-;       encoding = 0xEB000000 | 0x91               = 0xEB000091
-;
-; Both match the baserom bytes verbatim. Because the host function
-; itself lives at a fixed address (0x020b3814) and mwldarm's ARM9
-; LCF pins it there, the precomputed offsets stay correct after
-; link.
 ;
 ; Shipped as a standalone `.s` (not inline `asm void` in a `.c`)
 ; because mwcc-ARM's C inline-asm dialect rejects the CodeWarrior
@@ -82,6 +63,7 @@
 ; pattern), it leaves the medium tier at 6/6.
 
         .text
+        .extern .L_020b3a84
 
         .global _ull_mod
         .arm
@@ -97,7 +79,7 @@ not_zero:
         orrs    r5, r1, r3
         .word   0x1affffa5                      ; bne .L_020b36cc (inside _ll_sdiv)
         mov     r1, r2
-        .word   0xeb000091                      ; bl  .L_020b3a84 (_u32_div_f + 8)
+        bl      .L_020b3a84                     ; _u32_div_f + 8
         cmp     r4, #0x0
         movne   r0, r1
         mov     r1, #0x0

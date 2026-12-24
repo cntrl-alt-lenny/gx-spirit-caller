@@ -9,12 +9,12 @@ typedef struct {
     int  f_2260;
 } state_021a088c_inner_t;
 
-extern state_021a088c_inner_t *data_021a07ac;
+extern state_021a088c_inner_t *gWcmWork;
 
 int WCM_GetPhase(void) {
     int saved = OS_DisableIrq();
     int v = 0;
-    state_021a088c_inner_t *p = data_021a07ac;
+    state_021a088c_inner_t *p = gWcmWork;
     if (p) {
         v = p->f_2260;
     }

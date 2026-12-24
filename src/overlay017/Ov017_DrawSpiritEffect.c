@@ -6,7 +6,7 @@ void Ov017_DrawSpiritEffect(ChoiceList *list) {
 
     /* A little more than the text has. */
     MIi_CpuClearFast(0, G2_GetBG1CharPtr() + EFFECT_TILE * TILE_SIZE, 0x12c0);
-    func_02001d0c(&data_02102c90, EFFECT_COLUMNS, EFFECT_ROWS);
-    text = func_0202c0c0((list->choices + list->cursor)[list->top] + TEXT_SPIRIT_EFFECTS);
-    func_02004f58(&data_02102c90, text, G2_GetBG1CharPtr() + EFFECT_TILE * TILE_SIZE, 1, 2, 12);
+    Text_InitArea(&gTextState, EFFECT_COLUMNS, EFFECT_ROWS);
+    text = GameText_Get((list->choices + list->cursor)[list->top] + TEXT_SPIRIT_EFFECTS);
+    Text_Draw(&gTextState, text, G2_GetBG1CharPtr() + EFFECT_TILE * TILE_SIZE, 1, 2, 12);
 }

@@ -11,7 +11,7 @@ typedef struct {
     unsigned short pad5:1;
 } S021ff3bc;
 extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
-extern int func_0202e234(int x);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021ca440(int arg0, int arg1);
 
 int func_ov002_022028c8(S021ff3bc *p, int unused1) {
@@ -25,7 +25,7 @@ int func_ov002_022028c8(S021ff3bc *p, int unused1) {
         Ov002CardWord *entry = &data_ov002_022cf16c.players[p->bit0 & 1].hand[i];
         if (p->index != entry->index * 2 + entry->player) {
             int id = entry->id;
-            if (func_0202e234(id) != 0) {
+            if (Card_IsMonster(id) != 0) {
                 if (func_ov002_021ca440(p->bit0, id) != 0) found++;
             } else {
                 missing++;

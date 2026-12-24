@@ -1,15 +1,5 @@
-/* func_ov000_021ad384: insert bit 0 of arg at bit 1 of
- * data_ov000_021c74ac[0x2ac].
- */
+#include "../game/ov000_story.h"
 
-typedef struct {
-    char         _pad[0x2ac];
-    unsigned int field_2ac;
-} ov000_758c_2ac_t;
-
-extern ov000_758c_2ac_t data_ov000_021c74ac;
-
-void func_ov000_021ad384(unsigned int v) {
-    data_ov000_021c74ac.field_2ac =
-        (data_ov000_021c74ac.field_2ac & ~0x2u) | ((v << 31) >> 30);
+void Ov000_SetWindowOpen(u32 open) {
+    gOv000_Story.window.open = open;
 }

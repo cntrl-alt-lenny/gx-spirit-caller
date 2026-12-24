@@ -1,10 +1,10 @@
 /* func_0204ab14: small dispatcher on r4 in [1,4] (0 returns early;
  * out-of-range values fall through with unset a/b, matching the
  * original's uninitialized-register behaviour). Each case sets an
- * (a, b) pair, then func_0204ffe0(a, b + 0xfffec398) is called and the
+ * (a, b) pair, then DwcMatch_Fail(a, b + 0xfffec398) is called and the
  * original input value is returned.
  */
-extern int func_0204ffe0(int a0, int a1);
+extern void DwcMatch_Fail(int a0, int a1);
 
 int func_0204ab14(int r4) {
     int a, b;
@@ -32,6 +32,6 @@ int func_0204ab14(int r4) {
             break;
     }
 
-    func_0204ffe0(a, b + 0xfffec398);
+    DwcMatch_Fail(a, b + 0xfffec398);
     return r4;
 }

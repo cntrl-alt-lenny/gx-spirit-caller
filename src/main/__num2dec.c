@@ -1,18 +1,29 @@
-typedef struct { unsigned char sign,pad; short exponent; unsigned char count,digits[32]; } Decimal;
-extern void __num2dec_internal(Decimal *, double);
-extern void __rounddec(Decimal *, int);
-void __num2dec(Decimal *fmt, double value, Decimal *p) {
-    int count = fmt->exponent;
+/* The request gives the number of digits at +2. In the output the same offset
+ * holds the power of ten of the last digit after conversion to characters. */
+typedef struct {
+    unsigned char unk00;
+    short requestedDigits;
+} DigitRequest;
+
+typedef struct {
+    unsigned char negative, unk01;
+    short power10;
+    unsigned char used, digitBytes[32];
+} BaseTen;
+extern void __num2dec_internal(BaseTen *, double);
+extern void __rounddec(BaseTen *, int);
+void __num2dec(const DigitRequest *fmt, double value, BaseTen *p) {
+    int count = fmt->requestedDigits;
     int i;
     __num2dec_internal(p, value);
-    if (p->digits[0] > 9) return;
+    if (p->digitBytes[0] > 9) return;
     if (count > 32) count = 32;
     __rounddec(p, count);
-    while (p->count < count) {
-        p->digits[p->count++] = 0;
+    while (p->used < count) {
+        p->digitBytes[p->used++] = 0;
     }
-    p->exponent -= p->count - 1;
-    for (i = 0; i < p->count; i++) {
-        p->digits[i] += 0x30;
+    p->power10 -= p->used - 1;
+    for (i = 0; i < p->used; i++) {
+        p->digitBytes[i] += 0x30;
     }
 }

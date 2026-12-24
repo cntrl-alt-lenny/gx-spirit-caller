@@ -9,7 +9,7 @@
  *     lsl   r2, r2, #31               ; r2 = bit 0 of f2 to bit 31
  *     lsr   r0, r0, #31                ; r0 = bit14
  *     eor   r0, r0, r2, lsr #31        ; r0 = bit0 ^ bit14
- *     bl    func_ov002_021df690       ; helper2(bit0^bit14, n)
+ *     bl    Ov002_QueueLoseLifePointsAsCost       ; helper2(bit0^bit14, n)
  *     mov   r0, #1
  *     pop   {r4, pc}
  *
@@ -35,10 +35,10 @@ struct Func021f49d0Self {
 };
 
 extern int func_ov002_021f3368(struct Func021f49d0Self *self);
-extern int func_ov002_021df690(unsigned int xor_bits, int n);
+extern void Ov002_QueueLoseLifePointsAsCost(unsigned int xor_bits, int n);
 
-int func_ov002_021f48e0(struct Func021f49d0Self *self) {
+int func_ov002_021f48e0(struct Func021f49d0Self *self, int unused1) {
     int n = func_ov002_021f3368(self);
-    func_ov002_021df690(self->f2.bit0 ^ self->f2.bit14, n);
+    Ov002_QueueLoseLifePointsAsCost(self->f2.bit0 ^ self->f2.bit14, n);
     return 1;
 }

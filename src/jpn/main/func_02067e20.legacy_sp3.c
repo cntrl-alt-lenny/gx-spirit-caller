@@ -23,7 +23,7 @@ struct Obj {
 };
 extern unsigned char data_02101c40[];
 extern void func_02068798(Node *, unsigned char *);
-extern int func_020552bc(void);
+extern int Gs_GetMilliseconds(void);
 extern int func_0206830c(List *list, Node *key);
 void func_02067e20(Obj *o, Node *n, unsigned char *p, int unused3) {
     int found = strstr(p, data_02101c40) != 0;
@@ -32,7 +32,7 @@ void func_02067e20(Obj *o, Node *n, unsigned char *p, int unused3) {
     if (n->flags & 4) n->flags |= 0x41;
     else n->flags |= 0x42;
     n->flags &= 0xf3;
-    n->time = func_020552bc() - n->time;
+    n->time = Gs_GetMilliseconds() - n->time;
     func_0206830c(&o->list, n);
     o->cb(o, 0, n, o->arg);
 }

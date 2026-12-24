@@ -13,9 +13,9 @@ struct F02226838_Self {
     struct F02226838_F2 f2;
 };
 
-extern void func_ov002_021e1304(unsigned int v, unsigned int one, unsigned int one2);
+extern void Ov002_SendDeckTopToGrave(unsigned int v, unsigned int one, unsigned int one2);
 
 int func_ov002_02226748(struct F02226838_Self *self) {
-    func_ov002_021e1304(1 - self->f2.bit0, 1, 1);
+    Ov002_SendDeckTopToGrave(1 - self->f2.bit0, 1, 1);
     return 0;
 }

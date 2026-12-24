@@ -11,12 +11,12 @@ data_02102c60:
 data_02102c64:
         .space 0x18
 
-        .global data_02102c7c
-data_02102c7c:
+        .global gTextSettings
+gTextSettings:
         .space 0x14
 
-        .global data_02102c90
-data_02102c90:
+        .global gTextState
+gTextState:
         .space 0x34
 
         .global data_02102cc4

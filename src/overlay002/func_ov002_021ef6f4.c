@@ -1,6 +1,6 @@
-/* func_ov002_021ef6f4 (ov002): guard chain via func_ov002_021b9ecc's "kind"
- * result (passed straight through to func_0202e5ac, still in r0), the
- * owner bit (bit0 of *(obj+2)), func_ov002_021bc8c8, then a final
+/* func_ov002_021ef6f4 (ov002): guard chain via Ov002_GetSlotCardId's "kind"
+ * result (passed straight through to Card_IsGravekeeper, still in r0), the
+ * owner bit (bit0 of *(obj+2)), Ov002_CanTribute, then a final
  * data_ov002_022cf1a4 table check. C-60 table family for the tail.
  */
 
@@ -11,20 +11,20 @@ typedef unsigned int   u32;
 struct Obj2 { char _pad0[2]; unsigned short owner : 1; unsigned short _rest : 15; };
 
 extern u8  data_ov002_022cf1a4[];
-extern int func_0202e5ac(int kind);
-extern int func_ov002_021b9ecc(int side, int state);
-extern int func_ov002_021bc8c8(int owner, int side, int state);
+extern int Card_IsGravekeeper(int kind);
+extern int Ov002_GetSlotCardId(int side, int state);
+extern int Ov002_CanTribute(int owner, int side, int state);
 
 int func_ov002_021ef6f4(void *obj, int side, int state)
 {
     int kind;
     int owner;
 
-    kind = func_ov002_021b9ecc(side, state);
+    kind = Ov002_GetSlotCardId(side, state);
     if (state > 4) {
         return 0;
     }
-    if (func_0202e5ac(kind) == 0) {
+    if (Card_IsGravekeeper(kind) == 0) {
         return 0;
     }
     if (kind == 0x158c) {
@@ -32,7 +32,7 @@ int func_ov002_021ef6f4(void *obj, int side, int state)
     }
 
     owner = ((struct Obj2 *)obj)->owner;
-    if (func_ov002_021bc8c8(owner, side, state) == 0) {
+    if (Ov002_CanTribute(owner, side, state) == 0) {
         goto ret0;
     }
 

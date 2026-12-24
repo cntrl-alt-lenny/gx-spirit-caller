@@ -6,7 +6,7 @@
  * threshold exceeding an input value -- a classic "bracket lookup".
  * Record count 8 confirmed three ways: declared size (32/4), the loop's
  * own termination behavior, and an independent downstream consumer
- * (func_020117e4.s) that uses the returned bracket index as one of
+ * (Deck_ChooseForPerson.s) that uses the returned bracket index as one of
  * exactly 8 field selectors into the already-typed Record020b4d60[87]
  * array. Signed `lt`/`ge` comparisons throughout confirm element type
  * `int`, not unsigned.

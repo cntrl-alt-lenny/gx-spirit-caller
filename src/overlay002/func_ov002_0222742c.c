@@ -13,25 +13,25 @@ struct State {
 
 extern struct State data_ov002_022ce288;
 
-extern void func_ov002_021e2b3c(int unused0);
-extern int func_ov002_02257704(void *self);
-extern int func_ov002_021de408(int a, int b);
-extern void func_ov002_021d7c1c(int a, void *b, int c);
-extern void func_ov002_021e2c5c(int unused0);
+extern void func_ov002_021e2b3c(void);
+extern int Ov002_GetFittingSlots(void *self);
+extern int Ov002_DestroySlots(int a, int b);
+extern void Ov002_SendHandCardToGrave(int a, void *b, int c);
+extern void func_ov002_021e2c5c(void);
 
 int func_ov002_0222742c(struct S *self) {
     switch (data_ov002_022ce288.state) {
     case 0x80:
-        func_ov002_021e2b3c(data_ov002_022ce288.state);
-        func_ov002_021de408((int)self, func_ov002_02257704(self));
+        func_ov002_021e2b3c();
+        Ov002_DestroySlots((int)self, Ov002_GetFittingSlots(self));
         return 0x7f;
     case 0x7f: {
         int player = 1 - self->bit0;
         if (data_ov002_022cf16c.players[player & 1].handCount != 0) {
-            func_ov002_021d7c1c(player, data_ov002_022cf16c.players[player & 1].hand, 0);
+            Ov002_SendHandCardToGrave(player, data_ov002_022cf16c.players[player & 1].hand, 0);
             return 0x7f;
         }
-        func_ov002_021e2c5c(player);
+        func_ov002_021e2c5c();
         return 0;
     }
     }

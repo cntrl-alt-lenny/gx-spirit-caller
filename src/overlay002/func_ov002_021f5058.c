@@ -13,7 +13,7 @@
  *     lsl   r0, r0, #0x1f
  *     lsr   r0, r0, #0x1f        ; bit0
  *     mov   r3, #0x0
- *     bl    func_ov002_021e276c
+ *     bl    Ov002_AddPlayerEffect
  *  .L:
  *     mov   r0, r4
  *     pop   {r3, r4, r5, pc}
@@ -27,13 +27,13 @@ struct S021f5058 {
     u16 rest : 15;
 };
 
-extern int func_ov002_021f4a84(struct S021f5058 *self);
-extern void func_ov002_021e276c(int a0, u16 a1, int a2, int a3);
+extern int func_ov002_021f4a84(struct S021f5058 *self, void *);
+extern void Ov002_AddPlayerEffect(int a0, u16 a1, int a2, int a3);
 
-int func_ov002_021f5058(struct S021f5058 *self) {
-    int r = func_ov002_021f4a84(self);
+int func_ov002_021f5058(struct S021f5058 *self, void *arg1) {
+    int r = func_ov002_021f4a84(self, arg1);
     if (r < 0) {
-        func_ov002_021e276c(self->bit0, self->f0, 1, 0);
+        Ov002_AddPlayerEffect(self->bit0, self->f0, 1, 0);
     }
     return r;
 }

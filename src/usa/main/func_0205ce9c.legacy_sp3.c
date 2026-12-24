@@ -4,9 +4,9 @@
 struct Buffer { char *data; int size; int used; };
 typedef struct { int status; int pad4; int sock; int result; int pad10[2]; struct Buffer buf; int field24; char queue[4]; } Req;
 extern int func_02057a8c(int *ctx, int sock, struct Buffer *buf, int *out, int *done, char *name);
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern void func_020547f4(int a0,int a1,int a2);
-extern int func_02057ffc(void *ctx, void *buf, char *s);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
 extern int func_02060250(char *,char *,char *,int);
 extern int func_020aace8(const char *s);
 extern char data_02100a84[],data_02100bd8[],data_02100bf0[],data_02100c10[],data_02100c18[],data_02100c20[],data_02100c28[],data_02100c30[],data_02100c38[],data_02100c40[],data_02100c48[];
@@ -17,7 +17,7 @@ int func_0205ce9c(int *ctx, Req *req) {
     unsigned char *end;
     char *data;
     int value, ret;
-    if (req->status != 0x68) func_020a6c60(data_02100bf0,data_02100a84,0,0xc1);
+    if (req->status != 0x68) Assert_Fail(data_02100bf0,data_02100a84,0,0xc1);
     ret = func_02057a8c(ctx,req->sock,&req->buf,&out,&done,data_02100bd8);
     if (ret != 0) return ret;
     if (done != 0) { req->status = 0x6a; return 0; }
@@ -33,13 +33,13 @@ int func_0205ce9c(int *ctx, Req *req) {
             sprintf(text,data_02100c38,base+0x177,*(int *)(base+0x1a0),value);
             func_020547f4((int)text,func_020aace8(text),(int)digest);
             if (strcmp((unsigned char *)received,(unsigned char *)digest) != 0) {
-                func_02057ffc(ctx,(char *)req + 0x28,data_02100c40);
-                func_02057ffc(ctx,req->queue,data_02100c10);
+                Gpi_AppendString(ctx,(char *)req + 0x28,data_02100c40);
+                Gpi_AppendString(ctx,req->queue,data_02100c10);
                 req->status = 0x6a;
                 return 0;
             } else {
-                func_02057ffc(ctx,(char *)req + 0x28,data_02100c48);
-                func_02057ffc(ctx,req->queue,data_02100c10);
+                Gpi_AppendString(ctx,(char *)req + 0x28,data_02100c48);
+                Gpi_AppendString(ctx,req->queue,data_02100c10);
                 req->status = 0x69;
                 req->result = value;
             }

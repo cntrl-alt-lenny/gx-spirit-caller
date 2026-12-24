@@ -4,8 +4,8 @@ typedef struct {
     unsigned short len;
 } chunk_020341b0_t;
 
-extern int func_020322fc(void);
-extern void func_020324c8(int h, int ctx, chunk_020341b0_t *c, unsigned short size);
+extern int PacketQueue_GetCurrent(void);
+extern int PacketQueue_Add(int h, int ctx, chunk_020341b0_t *c, unsigned short size);
 
 void func_02034160(int ctx, unsigned char *buf, unsigned int size) {
     unsigned int off;
@@ -16,7 +16,7 @@ void func_02034160(int ctx, unsigned char *buf, unsigned int size) {
         c = (chunk_020341b0_t *)(buf + off);
         id = c->tag & 0x7ff;
         if (id != 0) {
-            func_020324c8(func_020322fc(), ctx, c, ((c->len + 3) & ~3) + 8);
+            PacketQueue_Add(PacketQueue_GetCurrent(), ctx, c, ((c->len + 3) & ~3) + 8);
         }
     }
 }

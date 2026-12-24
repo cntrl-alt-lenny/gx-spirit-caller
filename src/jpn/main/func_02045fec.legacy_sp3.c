@@ -1,0 +1,51 @@
+/* func_02045fec: answer a peer's request, a text like "GPCM3vMAT...", if its version is 3 and a
+ * match is being set up or running.
+ *
+ * mode is volatile: the original reads it again for each test (so also func_020461ac,
+ * func_020469f0, func_02046a74 and func_02047110). */
+#include <runtime/string.h>
+#include <runtime/string_size.h>
+
+typedef struct {
+    int id;
+    int unk4;
+    char *text;
+} Request;
+
+typedef struct {
+    char pad0[0x24];
+    int state;
+    char pad28[0x341];
+    volatile unsigned char mode;
+} Context;
+
+extern Context *gDwcControl;
+extern char data_020ff82c[];        /* "GPCM" */
+extern char data_020ff834[];        /* "MAT" */
+
+/* func_020491fc has no use for the third argument: perhaps it is only left in r2 here. */
+extern int func_020491fc(int a, Request *request, int c);
+extern void func_020500cc(int unused, int a1, char *path);
+extern int func_020aace8(const char *s);
+extern unsigned int strtoul(const char *str, char **endptr, int base);
+
+void func_02045fec(int a, Request *request, int c) {
+    char version[12] = {0};
+    char *s = request->text;
+    unsigned int n;
+
+    if (func_020491fc(a, request, c)) return;
+    if (memcmp(s, data_020ff82c, func_020aace8(data_020ff82c))) return;
+    s += func_020aace8(data_020ff82c);
+    n = Strchr(s, 'v') - s;
+    strncpy(version, s, n);
+    if (n > 10) return;
+    if (strtoul(version, 0, 10) != 3) return;
+    s += n + 1;
+    if (memcmp(s, data_020ff834, func_020aace8(data_020ff834))) return;
+    if (gDwcControl->state == 5
+        || (gDwcControl->state == 6 && (gDwcControl->mode == 2 || gDwcControl->mode == 3))) {
+        s += func_020aace8(data_020ff834);
+        func_020500cc(a, request->id, s);
+    }
+}

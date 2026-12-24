@@ -4,16 +4,16 @@
 int Ov019_DoListAction(DuelistList *list, int action) {
     switch (action) {
     case LIST_BACK:
-        data_021040ac.goalDuelist = 0;
+        gSharedState.goalDuelist = 0;
         PLAY_SOUND(SOUND_RETURN);
         return 1;
     case LIST_GO:
         if (list->entries[list->top + list->cursor].showPlace
             && list->entries[list->top + list->cursor].place) {
-            if (func_02019124() == DAY_OVER && !SYSTEM_FLAG_24()) {
+            if (SysWork_GetTime() == DAY_OVER && !SYSTEM_FLAG_24()) {
                 PLAY_SOUND(SOUND_UNABLE);
             } else {
-                data_021040ac.goalDuelist = list->entries[list->top + list->cursor].duelist;
+                gSharedState.goalDuelist = list->entries[list->top + list->cursor].duelist;
                 PLAY_SOUND(SOUND_DECIDE);
                 return 1;
             }

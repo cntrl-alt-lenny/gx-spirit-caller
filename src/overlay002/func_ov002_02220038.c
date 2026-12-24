@@ -11,7 +11,7 @@ typedef struct {
     u16 f6, f8, fa, fc;
 } S;
 
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02220038(S *p, int unused1) {
     u16 side = p->side;
     u16 idx = p->idx;
@@ -21,7 +21,7 @@ int func_ov002_02220038(S *p, int unused1) {
     if (data_ov002_022cf16c.players[side & 1].slots[idx].active != 0) {
         int amount = 0;
         if (p->f0 == 0x1835) amount = p->fc * 1000;
-        func_ov002_021d59cc(side, idx, p->f0, 3, (u16)amount);
+        Ov002_QueueAddSlotEffect(side, idx, p->f0, 3, (u16)amount);
     }
     return 0;
 }

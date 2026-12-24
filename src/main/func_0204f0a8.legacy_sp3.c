@@ -20,8 +20,8 @@ typedef struct Match {
 } Match;
 struct Key { unsigned char id; char pad1[11]; };
 
-extern Match *func_020498f0(void);
-extern void func_0204f040(char *buf, int pid, int players, int type);
+extern Match *DwcMatch_GetWork(void);
+extern int func_0204f040(char *buf, int pid, int players, int type);
 extern void func_02068cd8(char *p);
 extern int func_02068df0(char *self, int async, int value, unsigned char *items, int count,
                          const char *text, int arg);
@@ -50,7 +50,7 @@ int func_0204f0a8(int arg) {
     list[5] = 0x35;
     list[6] = 0x36;
     n = 7;
-    if (func_020498f0()->type == 0 || func_020498f0()->type == 1) {
+    if (DwcMatch_GetWork()->type == 0 || DwcMatch_GetWork()->type == 1) {
         out = list + 7;
         src = data_0219dcb4;
         for (i = 0; i < 0x9a; i++) {
@@ -61,11 +61,11 @@ int func_0204f0a8(int arg) {
             src++;
         }
     }
-    switch (func_020498f0()->state) {
+    switch (DwcMatch_GetWork()->state) {
     case 3:
-        if (func_020498f0()->reserved == 0) {
-            func_0204f040(buf, func_020498f0()->pid, func_020498f0()->players,
-                          func_020498f0()->type);
+        if (DwcMatch_GetWork()->reserved == 0) {
+            func_0204f040(buf, DwcMatch_GetWork()->pid, DwcMatch_GetWork()->players,
+                          DwcMatch_GetWork()->type);
             tmp = data_0219dc90;
             if (tmp != 0) {
                 OS_SNPrintf((signed char *)buf, 0x100, (const signed char *)data_020ffa44, buf,
@@ -73,18 +73,18 @@ int func_0204f0a8(int arg) {
             }
             break;
         }
-        arg = func_020498f0()->reserved;
+        arg = DwcMatch_GetWork()->reserved;
     case 2:
     case 4:
     case 5:
         OS_SNPrintf((signed char *)buf, 0x100, (const signed char *)data_020ffa50, data_020ff980,
                     arg);
-        func_020498f0()->target = arg;
+        DwcMatch_GetWork()->target = arg;
         break;
     }
-    func_02068cd8(func_020498f0()->query);
+    func_02068cd8(DwcMatch_GetWork()->query);
     for (i = 0; i < 5; i++) {
-        r = func_02068df0(func_020498f0()->query, 1, 0, list, n, buf, 6);
+        r = func_02068df0(DwcMatch_GetWork()->query, 1, 0, list, n, buf, 6);
         if (r == 0) return r;
         if (r != 2) return r;
     }

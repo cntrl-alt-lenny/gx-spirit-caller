@@ -14,10 +14,10 @@ struct F022096e4_Self {
     struct F022096e4_F4 f4;
 };
 
-extern int func_ov002_021ff2cc(struct F022096e4_Self *self);
-extern int func_ov002_021b98d4(unsigned int bit, unsigned int field9);
+extern int func_ov002_021ff2cc(struct F022096e4_Self *self, int);
+extern int Ov002_FindInGrave(unsigned int bit, unsigned int field9);
 
-int func_ov002_022095f4(struct F022096e4_Self *self) {
-    if (func_ov002_021ff2cc(self) == 0) return 0;
-    return func_ov002_021b98d4(self->f2.bit0, self->f4.field9) >= 0;
+int func_ov002_022095f4(struct F022096e4_Self *self, int arg1) {
+    if (func_ov002_021ff2cc(self, arg1) == 0) return 0;
+    return Ov002_FindInGrave(self->f2.bit0, self->f4.field9) >= 0;
 }

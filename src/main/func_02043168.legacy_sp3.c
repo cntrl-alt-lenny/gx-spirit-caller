@@ -1,7 +1,7 @@
 #include <nitro/os_sync.h>
 
 extern char *data_0219d9f0;
-extern void func_020421d8(void *arg);
+extern void func_020421d8(void);
 
 void func_02043168(void) {
     if (*(int *)(data_0219d9f0 + 0x1188) != 0) {

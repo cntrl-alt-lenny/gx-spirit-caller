@@ -1,4 +1,4 @@
-extern char *data_02102c7c[];
+extern char *gTextSettings[];
 extern void func_02002538(unsigned int src, int x, int y, int count, int stride, void *dst, int step);
 extern char *func_020038c0(int a, int b);
 
@@ -6,26 +6,26 @@ void func_02003c68(int *a0, int a1, int a2, int a3, int a4, int a5) {
     int stride;
     int kind;
     char *base = 0;
-    if (data_02102c7c[0] != 0 || a1 < 0x80) {
+    if (gTextSettings[0] != 0 || a1 < 0x80) {
         switch (a5) {
         case 8:
             stride = 0x20;
-            base = data_02102c7c[34] + 0x80;
+            base = gTextSettings[34] + 0x80;
             kind = 4;
             break;
         case 10:
             stride = 0x32;
-            base = data_02102c7c[36] + 0x80;
+            base = gTextSettings[36] + 0x80;
             kind = 5;
             break;
         case 12:
             stride = 0x48;
-            base = data_02102c7c[38] + 0x80;
+            base = gTextSettings[38] + 0x80;
             kind = 6;
             break;
         case 14:
             stride = 0x62;
-            base = data_02102c7c[40] + 0x80;
+            base = gTextSettings[40] + 0x80;
             kind = 7;
             break;
         }

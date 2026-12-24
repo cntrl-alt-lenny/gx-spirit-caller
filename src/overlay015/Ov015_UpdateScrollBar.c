@@ -16,9 +16,9 @@ int Ov015_UpdateScrollBar(RangeScrollBar *bar, SpriteManager *manager, Sprite **
     if (bar->base.action != SCROLL_NONE) {
         bar->moved = 1;
     }
-    if (func_02006194()) {
+    if (Touch_IsHeld()) {
         area = bar->base.areas;
-        func_02006110(&x, &y);
+        Touch_GetPoint(&x, &y);
         for (i = 0; i < SCROLL_AREAS; i++, area++) {
             if (x >= area->left && x <= area->right && y >= area->top && y <= area->bottom) {
                 bar->touched[i] = 1;

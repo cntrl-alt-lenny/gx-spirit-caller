@@ -12,14 +12,14 @@ extern Context data_ov002_022cd73c;
 extern State data_ov002_022d016c;
 extern Flags data_ov002_022ce288;
 extern int func_ov002_021fca38(Card *self);
-extern int func_02030c7c(int id);
-extern int func_0202e234(int x);
-extern unsigned int func_0202b8c0(int id);
+extern int Card_GetSpellSpeed(int id);
+extern int Card_IsMonster(int x);
+extern unsigned int Card_GetIcon(int id);
 extern int func_ov002_021f3458(Card *card);
-extern int func_ov002_021bb068(int id);
-extern int func_ov002_021bd030(int self);
-extern int func_ov002_021b9aa8(u32 a, u32 b);
-extern int func_ov002_02257b48(void *p, void *q);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_FindFreeSpellZone(int self);
+extern int Ov002_FindInHand(u32 a, u32 b);
+extern int Ov002_CanActivateEffect(void *p, void *q);
 extern void func_ov002_0229cd5c(void *dst, int size);
 int func_ov002_021fd270(Card *self, Card *other) {
     int result = 0;
@@ -27,12 +27,12 @@ int func_ov002_021fd270(Card *self, Card *other) {
     int cost;
     if (func_ov002_021fca38(self)) return 0;
     if (other) {
-        int rank = func_02030c7c(self->id);
-        if (rank < func_02030c7c(other->id)) return 0;
-        if (other->id == 0x19a3 && !func_0202e234(self->id)) return 0;
+        int rank = Card_GetSpellSpeed(self->id);
+        if (rank < Card_GetSpellSpeed(other->id)) return 0;
+        if (other->id == 0x19a3 && !Card_IsMonster(self->id)) return 0;
     }
     cost = func_ov002_021f3458(self);
-    if (self->zone == 11) cost += func_ov002_021bb068(0x132c) * 500;
+    if (self->zone == 11) cost += Ov002_CountActiveCards(0x132c) * 500;
     if (data_ov002_022cf16c.players[side & 1].lifePoints <= cost) {
         if (side == data_ov002_022cd73c.side) data_ov002_022d016c.message = 23;
         return 0;
@@ -44,13 +44,13 @@ int func_ov002_021fd270(Card *self, Card *other) {
         data_ov002_022ce288.flag = 1;
         break;
     }
-    if (self->mode == 0 && !func_0202e234(self->id) && func_0202b8c0(self->id) != 2) {
+    if (self->mode == 0 && !Card_IsMonster(self->id) && Card_GetIcon(self->id) != 2) {
         int player = self->side;
         u32 zone = self->zone;
         if (zone == 11) {
             Ov002CardWord saved;
-            int slot = func_ov002_021bd030(player);
-            int index = func_ov002_021b9aa8(player, self->index);
+            int slot = Ov002_FindFreeSpellZone(player);
+            int index = Ov002_FindInHand(player, self->index);
             saved = data_ov002_022cf16c.players[player & 1].hand[index];
             data_ov002_022cf16c.players[player & 1].slots[slot].active = 1;
             data_ov002_022cf16c.players[player & 1].slots[slot].card = saved;
@@ -58,18 +58,18 @@ int func_ov002_021fd270(Card *self, Card *other) {
                 *(data_ov002_022cf16c.players[player & 1].hand + data_ov002_022cf16c.players[player & 1].handCount - 1);
             data_ov002_022cf16c.players[player & 1].handCount--;
             self->zone = slot;
-            result = func_ov002_02257b48(self, other);
+            result = Ov002_CanActivateEffect(self, other);
             self->zone = 11;
             data_ov002_022cf16c.players[player & 1].handCount++;
             data_ov002_022cf16c.players[player & 1].hand[index] = saved;
             func_ov002_0229cd5c(&data_ov002_022cf16c.players[player & 1].slots[slot], sizeof(Ov002Slot));
         } else if (zone < 10) {
             data_ov002_022cf16c.players[player & 1].slots[zone].active = 1;
-            result = func_ov002_02257b48(self, other);
+            result = Ov002_CanActivateEffect(self, other);
             data_ov002_022cf16c.players[player & 1].slots[self->zone].active = 0;
         }
     } else {
-        result = func_ov002_02257b48(self, other);
+        result = Ov002_CanActivateEffect(self, other);
     }
     data_ov002_022ce288.flag = 0;
     return result;

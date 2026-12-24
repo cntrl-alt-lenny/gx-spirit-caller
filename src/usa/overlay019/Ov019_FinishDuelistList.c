@@ -6,11 +6,11 @@ int Ov019_FinishDuelistList(void) {
     REG_DB_DISPCNT &= ~PLANES_MASK;
     Ov019_FreeListSprites(&gOv019_List);
     Ov019_FreePortraits(&gOv019_Info);
-    func_02005c44(ENGINE_MAIN);
-    func_02005c44(ENGINE_SUB);
-    func_02001b84();
-    func_0202c158();
-    func_0202aeec();
-    func_020068fc();
+    SpriteList_Free(ENGINE_MAIN);
+    SpriteList_Free(ENGINE_SUB);
+    Text_FreeFonts();
+    GameText_Free();
+    CardData_Free();
+    Memory_FreeGroups();
     return 1;
 }

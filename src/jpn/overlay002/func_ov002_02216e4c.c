@@ -8,8 +8,8 @@ struct Self02216f3c {
     unsigned rest : 18;
 };
 
-extern int func_ov002_021d8814(int bit9, int idx, int nine);
-extern void func_ov002_021de4a8(void *self, int bit9, int idx);
+extern void func_ov002_021d8814(int bit9, int idx, int nine);
+extern int func_ov002_021de4a8(void *self, int bit9, int idx);
 
 int func_ov002_02216e4c(struct Self02216f3c *self) {
     char *base = (char *)data_ov002_022cf08c + (self->bit9 & 1) * 0x868;

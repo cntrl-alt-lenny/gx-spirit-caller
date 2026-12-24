@@ -8,12 +8,12 @@ struct State {
 };
 extern struct State data_ov002_022ce1a8;
 
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b86c(int id);
-extern int func_ov002_02257a60(void *p, void *q);
-extern void func_ov002_02253370(int player, int kind, int idx);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int Ov002_CanActivateEffect(void *p, void *q);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
 
-void func_ov002_0224fe40(int player) {
+void func_ov002_0224fe40(int player, int unused1, int unused2) {
     unsigned char indices[80];
     void *previous;
     int i;
@@ -32,9 +32,9 @@ void func_ov002_0224fe40(int player) {
         base = &data_ov002_022cf08c.players[player & 1];
         do {
             id = row[i].id;
-            if (func_0202b824(id) == 0x17 && func_0202b86c(id) == 0) {
+            if (Card_GetType(id) == 0x17 && Card_GetIcon(id) == 0) {
                 *data_ov002_022ce1a8.card = id;
-                if (func_ov002_02257a60(data_ov002_022ce1a8.card, previous) != 0) {
+                if (Ov002_CanActivateEffect(data_ov002_022ce1a8.card, previous) != 0) {
                     indices[count++] = i;
                 }
             }
@@ -42,7 +42,7 @@ void func_ov002_0224fe40(int player) {
         } while (i < base->graveCount);
     }
     for (i = 0; i < count; i++) {
-        func_ov002_02253370(player, 14, indices[i]);
+        Ov002_AddToCardList(player, 14, indices[i]);
     }
     *data_ov002_022ce1a8.card = 0x1935;
 }

@@ -5,26 +5,26 @@
  * new state, and dispatch on arg0 (0-3, default) to pick the @+4
  * function pointer, mirroring the jump table's body-address order
  * (case1, case2, case3, case0, default). Restore IRQ; if arg0==1,
- * return SNDi_SetSurroundDecay(0x3000)'s result, else return early. */
+ * call SNDi_SetSurroundDecay(0x3000). */
 
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 
 extern int data_021023c0;
 extern char data_021023d8[];
-extern int SNDi_SetSurroundDecay(int);
-extern void func_0208ac90(void);
-extern void func_0208aa98(void);
-extern void func_0208aa50(void);
+extern void SNDi_SetSurroundDecay(int);
+extern void func_0208ac90(short *a, short *b, unsigned int size, void *state);
+extern void func_0208aa98(short *a, short *b, unsigned int size, void *state);
+extern void func_0208aa50(short *a, short *b, unsigned int size);
 extern void func_0208ae30(void);
 
-int func_0208aec8(int arg0) {
+void func_0208aec8(int arg0) {
     int old;
     int irq;
 
     old = data_021023c0;
     if (arg0 == old)
-        return old;
+        return;
 
     if (old == 1)
         SNDi_SetSurroundDecay(0);
@@ -35,27 +35,27 @@ int func_0208aec8(int arg0) {
 
     switch (arg0) {
     case 1:
-        *(void (**)(void))((char *)&data_021023c0 + 4) = func_0208ac90;
+        *(void **)((char *)&data_021023c0 + 4) = func_0208ac90;
         break;
     case 2:
-        *(void (**)(void))((char *)&data_021023c0 + 4) = func_0208aa98;
+        *(void **)((char *)&data_021023c0 + 4) = func_0208aa98;
         break;
     case 3:
-        *(void (**)(void))((char *)&data_021023c0 + 4) = func_0208aa50;
+        *(void **)((char *)&data_021023c0 + 4) = func_0208aa50;
         break;
     case 0:
-        *(void (**)(void))((char *)&data_021023c0 + 4) = func_0208ae30;
+        *(void **)((char *)&data_021023c0 + 4) = func_0208ae30;
         break;
     default:
-        *(void (**)(void))((char *)&data_021023c0 + 4) = func_0208ae30;
+        *(void **)((char *)&data_021023c0 + 4) = func_0208ae30;
         break;
     }
 
     {
         int result = OS_RestoreIrq(irq);
         if (arg0 != 1)
-            return result;
+            return;
     }
 
-    return SNDi_SetSurroundDecay(0x3000);
+    SNDi_SetSurroundDecay(0x3000);
 }

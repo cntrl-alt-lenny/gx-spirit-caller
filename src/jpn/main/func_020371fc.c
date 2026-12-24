@@ -6,7 +6,7 @@ typedef struct {
     signed char priority;
 } Entry;
 extern Entry *data_0219b264[];
-extern short data_0219b200[];
+extern short gSound[];
 
 int func_020371fc(void) {
     int priority;
@@ -40,7 +40,7 @@ int func_020371fc(void) {
     if (special >= 0 && (selected < 0 || !(special & 0x80)))
         selected = special & 0xf;
     if (selected < 0 && count == 1) selected = last;
-    data_0219b200[2] = selected;
+    gSound[2] = selected;
     return selected;
 }
 

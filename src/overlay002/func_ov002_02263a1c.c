@@ -1,20 +1,20 @@
 #include "game/ov002_duel.h"
 
-extern int func_ov002_021bb068(int id);
-extern int func_ov002_021b9ecc(int player, int idx);
-extern int func_0202e328(int unused0);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Card_IsSpirit(int unused0);
 extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
 int func_ov002_02263a1c(int self) {
     int k;
-    if (func_ov002_021bb068(0x150e)) return 1;
+    if (Ov002_CountActiveCards(0x150e)) return 1;
     for (k = 0; k < 2; k++) {
         int player = self ^ k;
         int i;
         int id;
         char *row = (char *)&data_ov002_022cf16c.players[player & 1];
         for (i = 0; i <= 4; i++, row += 0x14) {
-            id = func_ov002_021b9ecc(player, i);
-            if (func_0202e328(id)) {
+            id = Ov002_GetSlotCardId(player, i);
+            if (Card_IsSpirit(id)) {
                 unsigned flags = *(unsigned *)(row + 0x40);
                 if (((flags >> 16) & 1) || ((flags >> 17) & 1) || ((flags >> 19) & 1)) {
                     unsigned value = *(unsigned short *)(row + 0x38);

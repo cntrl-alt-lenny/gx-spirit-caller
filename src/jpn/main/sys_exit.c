@@ -3,7 +3,7 @@
  * `mov pc, lr` for return rather than the str lr/ldr pc pair.
  */
 
-asm void sys_exit(void) {
+asm void sys_exit(void *status) {
     nofralloc
     mov     r1, #0x0
     mov     r0, #0x18

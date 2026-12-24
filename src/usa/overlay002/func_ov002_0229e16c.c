@@ -9,13 +9,13 @@ typedef struct {
 typedef struct { Node nodes[8]; int side, count, base; int cur, prev, timer, phase; } Obj;
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
 typedef struct { int pad; unsigned int unused:3, flags:2, rest:27; } State;
-extern State data_02104e6c;
+extern State gSave;
 extern int data_ov002_022cd65c[];
 extern int data_ov002_022ca280[];
 extern char data_ov002_022d0eb8[];
 extern void func_ov002_0229d4b0(Node *p);
 static inline void position(Sprite *s, int x, int y) {
-    unsigned int flags = data_02104e6c.flags;
+    unsigned int flags = gSave.flags;
     if (flags & 1) x -= 24;
     if (flags & 2) y -= 16;
     s->attr = (s->attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);

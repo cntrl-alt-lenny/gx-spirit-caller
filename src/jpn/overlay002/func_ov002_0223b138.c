@@ -4,9 +4,9 @@ typedef unsigned char u8;
 extern unsigned int data_ov002_022d008c[];
 extern char data_ov002_022cf0c4[];
 
-extern int func_ov002_0223de48(u16 *p, int a, int b);
-extern int func_ov002_0223dda4(u16 *p, int a);
-extern int func_ov002_021d5918(u16 *p, int a, int b, int c, int d, int e);
+extern int Ov002_IsTargetStillThere(u16 *p, int a, int b);
+extern unsigned short Ov002_GetTargetSlot(u16 *p, int a);
+extern int func_ov002_021d5918(u16 *p, int a, int b, u16 c, u16 d, u16 e);
 
 int func_ov002_0223b138(u16 *p) {
     unsigned int flags = data_ov002_022d008c[0xd0 / 4];
@@ -16,8 +16,8 @@ int func_ov002_0223b138(u16 *p) {
     if (!((flags >> 1) & 1)) {
         return 0;
     }
-    if (func_ov002_0223de48(p, 0, 0)) {
-        int r0 = func_ov002_0223dda4(p, 0);
+    if (Ov002_IsTargetStillThere(p, 0, 0)) {
+        int r0 = Ov002_GetTargetSlot(p, 0);
         int lo = (u8)r0;
         u16 r = r0;
         int hi = (u8)(r >> 8);

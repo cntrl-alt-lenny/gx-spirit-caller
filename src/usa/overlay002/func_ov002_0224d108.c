@@ -1,6 +1,6 @@
 extern char data_ov002_022cf0a0[];
-extern int func_0202e1e0(int x);
-extern void func_ov002_02253370(int a, int b, int c);
+extern int Card_IsMonster(int x);
+extern void Ov002_AddToCardList(int a, int b, int c);
 
 typedef struct {
     unsigned int id : 13;
@@ -17,7 +17,7 @@ typedef struct {
 
 extern Side data_ov002_022cf08c[];
 
-void func_ov002_0224d108(int arg0) {
+void func_ov002_0224d108(int arg0, int unused1, int unused2) {
     unsigned int i = 0;
     Ent *p;
     Side *s;
@@ -30,8 +30,8 @@ void func_ov002_0224d108(int arg0) {
         s = (Side *)((char *)data_ov002_022cf08c + 0x868 * (other & 1));
         p = s->ents;
         do {
-            if (func_0202e1e0(p->id) != 0) {
-                func_ov002_02253370(other, 14, i);
+            if (Card_IsMonster(p->id) != 0) {
+                Ov002_AddToCardList(other, 14, i);
             }
             i++;
             p++;
@@ -42,8 +42,8 @@ void func_ov002_0224d108(int arg0) {
         t = data_ov002_022cf08c + (arg0 & 1);
         q = t->ents;
         do {
-            if (func_0202e1e0(q->id) != 0) {
-                func_ov002_02253370(arg0, 14, j);
+            if (Card_IsMonster(q->id) != 0) {
+                Ov002_AddToCardList(arg0, 14, j);
             }
             j++;
             q++;

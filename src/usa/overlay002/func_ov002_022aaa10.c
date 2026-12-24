@@ -8,14 +8,14 @@ typedef struct {
  unsigned int mode; char tail[0xc];
 } Desc;
 typedef struct { unsigned int pad; unsigned int x:3; unsigned int page:2; } State;
-extern unsigned char data_02103fcc[];
-extern State data_02104e6c;
+extern unsigned char gSharedState[];
+extern State gSave;
 extern int data_ov002_022cc060[];
 extern signed char data_ov002_022cc2e4[], data_ov002_022cc304[];
-extern void *func_02006bf0(void *, int, int);
+extern void *File_Load(void *, int, int);
 extern void Task_Invoke(void *);
-extern int func_0201d428(Obj *);
-extern int func_0201e564(Desc *);
+extern int GraphicsLoad_Init(Obj *);
+extern int GraphicsLoad_Run(Desc *);
 void func_ov002_022aaa10(void *self, int value) {
  unsigned short buf[24][32];
  Desc d;
@@ -23,21 +23,21 @@ void func_ov002_022aaa10(void *self, int value) {
  unsigned short *pixels;
  int page, dx, dy, row, col;
  pixels=G2S_GetBG0ScrPtr();
- func_0201d428((Obj *)&d);
+ GraphicsLoad_Init((Obj *)&d);
  if (value==0) {
-  value=*(unsigned int *)(data_02103fcc+0xb84)%49;
+  value=*(unsigned int *)(gSharedState+0xb84)%49;
   OS_SPrintf(name,data_ov002_022cc2e4,data_ov002_022cc060[value]);
  } else { OS_SPrintf(name,data_ov002_022cc304,value); }
- d.task=func_02006bf0(name,4,0);
+ d.task=File_Load(name,4,0);
  d.flags=(d.flags & ~15)|5;
  d.src=buf;
  d.dst=0x9fc0;
  d.flags|=0x10;
  d.mode &= ~0x1c000;
  d.size=0xe00;
- func_0201e564(&d);
+ GraphicsLoad_Run(&d);
  Task_Invoke(d.task);
- page=-(int)data_02104e6c.page;
+ page=-(int)gSave.page;
  dx=(page%2)*3;
  dy=(page/2)*2;
  row=6;

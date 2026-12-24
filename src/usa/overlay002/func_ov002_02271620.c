@@ -2,8 +2,8 @@
 
 extern char data_ov002_022cf0c8[];
 
-extern int func_ov002_021baf88(int id);
-extern int func_ov002_021babc8(int player, int sum, int id);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_IsCardActiveAt(int player, int sum, int id);
 extern int func_ov002_021c37e4(int bit0, int top9);
 
 int func_ov002_02271620(int player, int a, int b) {
@@ -18,10 +18,10 @@ int func_ov002_02271620(int player, int a, int b) {
     if (sum >= 10) {
         return 0;
     }
-    if (func_ov002_021baf88(0x13f2) != 0) {
+    if (Ov002_CountActiveCards(0x13f2) != 0) {
         return 0;
     }
-    if (func_ov002_021babc8(player, sum, 0x19b2) == 0) {
+    if (Ov002_IsCardActiveAt(player, sum, 0x19b2) == 0) {
         goto ret0;
     }
     {

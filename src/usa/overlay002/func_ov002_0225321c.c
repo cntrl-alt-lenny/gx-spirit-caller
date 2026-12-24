@@ -2,11 +2,11 @@
 
 extern char data_ov002_022cf08c[];
 
-extern int func_0202e1e0(int id);
-extern int func_0202b854(int id);
-extern int func_0202e204(int id);
+extern int Card_IsMonster(int id);
+extern int Card_GetLevel(int id);
+extern int Card_IsNormalMonster(int id);
 extern int func_ov002_021ca360(int player, int id);
-extern int func_ov002_02253370(int a, int b, int c);
+extern void Ov002_AddToCardList(int a, int b, int c);
 
 #define LOW13(x) (((unsigned)((x) << 19)) >> 19)
 
@@ -15,17 +15,17 @@ void func_ov002_0225321c(int player, int unused1, int idx) {
     int entry = *(int *)(row + idx * 4 + 0x120);
     int id = LOW13(entry);
 
-    if (!func_0202e1e0(id)) {
+    if (!Card_IsMonster(id)) {
         return;
     }
-    if (func_0202b854(id) < 5) {
+    if (Card_GetLevel(id) < 5) {
         return;
     }
-    if (!func_0202e204(id)) {
+    if (!Card_IsNormalMonster(id)) {
         return;
     }
     if (!func_ov002_021ca360(player, id)) {
         return;
     }
-    func_ov002_02253370(player, 0xb, idx);
+    Ov002_AddToCardList(player, 0xb, idx);
 }

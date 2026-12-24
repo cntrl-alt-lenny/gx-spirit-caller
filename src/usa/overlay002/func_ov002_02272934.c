@@ -7,7 +7,7 @@ extern struct Phase data_ov002_022cd238;
 extern int data_ov002_022cd664[];
 extern int func_ov002_0226ea6c(int a, int b, int c, int d);
 extern int func_ov002_021ae3dc(int self, int idx);
-extern void func_ov002_021df590(int arg0, int arg1);
+extern void Ov002_QueueShowActiveCardEffects(int arg0, int arg1);
 extern int func_ov002_022719c4(void);
 int func_ov002_02272934(void) {
     int mask;
@@ -31,7 +31,7 @@ int func_ov002_02272934(void) {
         if (data_ov002_022cf08c.dialogResult) {
             data_ov002_022cd220.count = 0;
             data_ov002_022cd220.savedCard = 0x1aa3;
-            func_ov002_021df590(data_ov002_022cd220.player, 0x1aa3);
+            Ov002_QueueShowActiveCardEffects(data_ov002_022cd220.player, 0x1aa3);
             return 1;
         }
         data_ov002_022cd220.phase = 0;

@@ -16,10 +16,10 @@ struct F021fbe90_Self {
     struct F021fbe90_F2 f2;
 };
 
-extern int func_ov002_021e276c(unsigned int bit, unsigned short f0, unsigned int one, unsigned int z);
+extern void Ov002_AddPlayerEffect(unsigned int bit, unsigned short f0, unsigned int one, unsigned int z);
 extern int func_ov002_021f49d0(struct F021fbe90_Self *self, void *arg1);
 
 int func_ov002_021fbe90(struct F021fbe90_Self *self, void *arg1) {
-    func_ov002_021e276c(self->f2.bit0, self->f0, 1, 0);
+    Ov002_AddPlayerEffect(self->f2.bit0, self->f0, 1, 0);
     return func_ov002_021f49d0(self, arg1);
 }

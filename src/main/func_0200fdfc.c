@@ -17,7 +17,6 @@ typedef struct { int value; u32 size, addr; } Other;
 typedef struct { u32 start,end; } Range;
 typedef struct { Node pools[5][64]; Node *heads[3]; Node *special; Node *other; u32 count; Range ranges[3]; } Globals;
 extern Globals data_0218cbc8;
-/* Fill32's assembly definition has a placeholder void signature; it accepts three arguments. */
 extern Node *func_0200fa90(Node *n, Node *at);
 extern void func_02010eb4(void);
 static inline int findRange(Globals *g, Query *q) {

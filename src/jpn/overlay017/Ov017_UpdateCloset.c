@@ -8,9 +8,9 @@ int Ov017_UpdateCloset(void) {
     Ov017_AddMenuSprites(&gOv017_Menu);
     Ov017_AddPlayerSprites(&gOv017_Player);
     done = (menuDone != 0 && done != 0);
-    func_02005e04(ENGINE_MAIN);
-    func_02005e04(ENGINE_SUB);
-    func_02005c84(ENGINE_MAIN);
-    func_02005c84(ENGINE_SUB);
+    SpriteList_Send(ENGINE_MAIN);
+    SpriteList_Send(ENGINE_SUB);
+    SpriteList_Clear(ENGINE_MAIN);
+    SpriteList_Clear(ENGINE_SUB);
     return done;
 }

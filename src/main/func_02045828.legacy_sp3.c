@@ -37,7 +37,7 @@ struct LocalBuf02045828 {
 extern struct S0219dad0 *data_0219dad0;
 extern void *func_020454cc(int arg0, int arg1);
 extern void func_0204548c(int a, int b, int c);
-extern int func_0203cd38(void *buf, int flag);
+extern int func_0203cd38(void *buf);
 extern void func_0204525c(int a0, int a1);
 
 void func_02045828(void) {
@@ -57,7 +57,7 @@ void func_02045828(void) {
     localBuf.cb2 = func_0204548c;
     data_0219dad0->field_4 = 2;
 
-    if (func_0203cd38(&localBuf, 2) != 0) {
+    if (func_0203cd38(&localBuf) != 0) {
         return;
     }
     func_0204525c(9, ~5);

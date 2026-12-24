@@ -11,14 +11,14 @@ struct Node {
 };
 extern struct { char pad[0xd28]; u32 idx; } data_ov002_022d008c;
 extern const unsigned int data_ov002_022c823c[2];
-extern int func_ov002_021b3dec(int arg0, int arg1, int arg2);
+extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
 extern int func_ov002_022575f0(struct Node *arg0);
-extern void func_ov002_021df5e4(int arg0, int arg1);
-extern void func_ov002_021de32c(int a, int b, int c);
+extern void Ov002_QueueShowCardEffect(int arg0, int arg1);
+extern unsigned int func_ov002_021de32c(int a, int b, int c);
 int func_ov002_02264300(int a) {
     while (data_ov002_022d008c.idx < 2) {
         int id = data_ov002_022c823c[data_ov002_022d008c.idx];
-        if (func_ov002_021b3dec(a, 11, id)) {
+        if (Ov002_SlotHasEffect(a, 11, id)) {
             struct Node s = {0};
             int result;
             s.id = (u16)id;
@@ -26,7 +26,7 @@ int func_ov002_02264300(int a) {
             s.mode = 0;
             result = func_ov002_022575f0(&s);
             if (result) {
-                func_ov002_021df5e4(a, s.id);
+                Ov002_QueueShowCardEffect(a, s.id);
                 func_ov002_021de32c(a, s.id, result);
                 data_ov002_022d008c.idx++;
                 return 0;

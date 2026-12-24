@@ -25,7 +25,7 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
         files[i] = paths[i];
     }
     func_0201e78c();
-    func_0201ef3c(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
+    SpriteSet_Load(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
         &player->parts[PART_HAIR].sprite, 0, 0, ENGINE_MAIN, (SpriteFiles *)files, 1,
         EXTENDED_PALETTE_SIZE, player->parts[PART_HAIR].files);
 
@@ -37,7 +37,7 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
         files[i] = paths[i];
     }
     func_0201e78c();
-    func_0201ef3c(&player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].cellBank,
+    SpriteSet_Load(&player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].cellBank,
         &player->parts[PART_FACE].sprite, FACE_PICTURE_OFFSET, PART_FACE * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, (SpriteFiles *)files, 1, EXTENDED_PALETTE_SIZE,
         player->parts[PART_FACE].files);
@@ -51,7 +51,7 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
         files[i] = paths[i];
     }
     func_0201e78c();
-    func_0201ef3c(&player->parts[PART_CLOTHES].animationBank, &player->parts[PART_CLOTHES].cellBank,
+    SpriteSet_Load(&player->parts[PART_CLOTHES].animationBank, &player->parts[PART_CLOTHES].cellBank,
         &player->parts[PART_CLOTHES].sprite, CLOTHES_PICTURE_OFFSET,
         PART_CLOTHES * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, (SpriteFiles *)files, 1,
         EXTENDED_PALETTE_SIZE, player->parts[PART_CLOTHES].files);
@@ -65,10 +65,10 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
         files[i] = paths[i];
     }
     func_0201e78c();
-    func_0201ef3c(&player->parts[PART_DISK].animationBank, &player->parts[PART_DISK].cellBank,
+    SpriteSet_Load(&player->parts[PART_DISK].animationBank, &player->parts[PART_DISK].cellBank,
         &player->parts[PART_DISK].sprite, DISK_PICTURE_OFFSET, PART_DISK * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, (SpriteFiles *)files, 1, EXTENDED_PALETTE_SIZE,
         player->parts[PART_DISK].files);
-    func_020057e4(Ov014_SendPlayerPalettes);
+    VBlank_SetCallback(Ov014_SendPlayerPalettes);
     return 1;
 }

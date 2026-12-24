@@ -24,8 +24,8 @@ extern "C" {
 struct Mail {
     u16 message : 8;                /* its row in the files */
     u16 group : 8;                  /* always 0 */
-    u16 unk2;                       /* likely the day it came, from func_02019034 */
-    u16 isNew : 1;                  /* until func_0200a380 clears it for all of them */
+    u16 unk2;                       /* likely the day it came, from SysWork_GetDay */
+    u16 isNew : 1;                  /* until Mail_ClearDayMarks clears it for all of them */
     u16 opened : 1;
     u16 listed : 1;
     u16 sender : 7;                 /* a duelist, 0 for nobody */
@@ -122,17 +122,17 @@ extern struct {
     u16 count;
 } data_0210694c;                    /* a part of the saved game: how many messages there are */
 extern char data_02105989[];        /* another one, Save.name */
-extern int data_0210249c;           /* the DMA channel for video memory; -1: copy without DMA */
+extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
 extern const char gOv015_LanguageMark[];                    /* "#" */
 
 void *Task_PostLocked(int size, int align, int flags);      /* allocates */
 char *STD_SearchString(char *string, const char *part);
-void func_02038ad4(void *file, void *dest, int size);       /* reads from a file */
-Mail *func_0200a2f4(int index);                             /* message 0 is the newest one */
-char *func_02019528(int duelist);                           /* the first name */
-/* The first only finds out where a text ends, for func_02001e40; the second draws it into tiles
+int File_Read(void *file, void *dest, int size);        /* reads from a file */
+Mail *Mail_Get(int index);                             /* message 0 is the newest one */
+char *Duelist_GetShortName(int duelist);                           /* the first name */
+/* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
  * with 256 colours. */
-int func_02004fb8(TextState *text, char *string, int x, int y, int size);
+void Text_Measure(TextState *text, char *string, int x, int y, int size);
 void func_02005210(TextState *text, char *string, char *tiles, int x, int y, int size);
 void func_0208f368(void);           /* before and after GXS_LoadBGExtPltt */
 void func_0208f2a8(void);
@@ -234,7 +234,7 @@ static const char gOv015_LanguageLetters[8] = "JEGFIS";
 /* Writes the name of a mail file, MAIL_FILE_..., in the language of the game to path. */
 void Ov015_GetMailPath(char *path, int file) {
     STD_CopyString(path, gOv015_MailFiles[file]);
-    *STD_SearchString(path, gOv015_LanguageMark) = gOv015_LanguageLetters[data_02104f4c.language];
+    *STD_SearchString(path, gOv015_LanguageMark) = gOv015_LanguageLetters[gSave.language];
 }
 
 /* Loads the index and the subjects. */
@@ -242,9 +242,9 @@ void Ov015_LoadSubjects(MailIndex **index, char **subjects) {
     char path[0x40];
 
     Ov015_GetMailPath(path, MAIL_FILE_INDEX);
-    *index = (MailIndex *)func_02006c0c(path, 4, 0);
+    *index = (MailIndex *)File_Load(path, 4, 0);
     Ov015_GetMailPath(path, MAIL_FILE_SUBJECT);
-    *subjects = (char *)func_02006c0c(path, 4, 0);
+    *subjects = (char *)File_Load(path, 4, 0);
 }
 
 /* The subject of a message, or 0 while the files are not loaded. */
@@ -283,15 +283,15 @@ int Ov015_ReadMessage(int message, void *dest) {
     FS_OpenFile(file, path);
     FS_SeekFile(file, offset, 0);
     DC_FlushRange(dest, 0x200);
-    func_02038ad4(file, dest, size);
+    File_Read(file, dest, size);
     FS_CloseFile(file);
     return size;
 }
 
 /* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov015_GetListScrollMax(void) {
-    int rowHeight = func_ov005_021ac9c8(gOv015_MailScreen.list);
-    int rows = func_ov005_021ab108(gOv015_MailScreen.tree, 1);
+    int rowHeight = Ov005_GetRowHeight(gOv015_MailScreen.list);
+    int rows = Ov005_CountShownItems(gOv015_MailScreen.tree, 1);
     int max = rowHeight * rows - LIST_HEIGHT;
 
     if (max < 0) {
@@ -309,7 +309,7 @@ int Ov015_InsertPlayerName(char *dest, char *src) {
     char c = *src;
 
     while (c != 0) {
-        if (data_02104f4c.language == LANGUAGE_JAPANESE && (c & 0x80)) {
+        if (gSave.language == LANGUAGE_JAPANESE && (c & 0x80)) {
             if (dest != 0) {
                 dest[0] = c;
                 dest[1] = src[1];
@@ -362,16 +362,16 @@ void Ov015_OpenMail(int id, char **tiles) {
     int x, y;
     TileArea area;
 
-    mail = func_0200a2f4(id - 1);
-    func_ov005_021ab3b4(gOv015_MailScreen.tree, id);
+    mail = Mail_Get(id - 1);
+    Ov005_GetItemGroup(gOv015_MailScreen.tree, id);
     vram = Vram_GetBankBaseCD();
     subject = Ov015_GetMailRow(id, 0, 0);
     length = Ov015_ReadMessage(mail->message, 0);
     source = (char *)Task_PostLocked(length, 4, 0);
     Fill32(0, source, length);
     Ov015_ReadMessage(mail->message, source);
-    func_0202adf8(gOv015_MailScreen.gameText);
-    gOv015_MailScreen.gameText[0] = data_02104f4c.language;
+    CardData_SetWork(gOv015_MailScreen.gameText);
+    gOv015_MailScreen.gameText[0] = gSave.language;
     gOv015_MailScreen.picture.width = TEXT_WIDTH;
     size = Ov015_InsertPlayerName(0, source);
     text = (char *)Task_PostLocked(size + 1, 4, 0);
@@ -389,19 +389,19 @@ void Ov015_OpenMail(int id, char **tiles) {
     setSubBg0Offset(0, -LIST_TOP);
 
     /* How high does it get? */
-    func_02001d0c(&data_02102c90, gOv015_MailScreen.picture.width, 0x100);
-    func_02001d68(data_02104f4c.language);
-    func_02004fb8(&data_02102c90, subject, 4, 1, 14);
-    func_02001e40(&data_02102c90, &x, &y);
-    func_02004fb8(&data_02102c90, text, 4, y + 17, 14);
-    func_02001e40(&data_02102c90, &x, &y);
+    Text_InitArea(&gTextState, gOv015_MailScreen.picture.width, 0x100);
+    Text_SetLanguage(gSave.language);
+    Text_Measure(&gTextState, subject, 4, 1, 14);
+    Text_GetEndPoint(&gTextState, &x, &y);
+    Text_Measure(&gTextState, text, 4, y + 17, 14);
+    Text_GetEndPoint(&gTextState, &x, &y);
     if (mail->sender != 0) {
-        sender = func_02019528(mail->sender);
-        used = func_020054a4(sender, 12);
+        sender = Duelist_GetShortName(mail->sender);
+        used = Text_GetWidth(sender, 12);
         width = screen->picture.width * 8;
         senderX = used < width - 3 ? width - used - 2 : 4;
-        func_02004fb8(&data_02102c90, sender, senderX, y + 17, 12);
-        func_02001e40(&data_02102c90, &x, &y);
+        Text_Measure(&gTextState, sender, senderX, y + 17, 12);
+        Text_GetEndPoint(&gTextState, &x, &y);
     }
     screen->picture.height = (y + 21) >> 3;
     if (*tiles != 0) {
@@ -412,22 +412,22 @@ void Ov015_OpenMail(int id, char **tiles) {
     *tiles = (char *)Task_PostLocked(used, 4, 0);
     Fill32(0, *tiles, used);
 
-    func_02001d0c(&data_02102c90, screen->picture.width, screen->picture.height);
-    func_02001c98(12, 1);
-    func_02005210(&data_02102c90, subject, *tiles, 4, 1, 14);
-    func_02001e40(&data_02102c90, &x, &y);
-    func_02001c98(15, 1);
-    func_02005210(&data_02102c90, text, *tiles, 4, y + 17, 14);
-    func_02001e40(&data_02102c90, &x, &y);
+    Text_InitArea(&gTextState, screen->picture.width, screen->picture.height);
+    Text_SetColours(12, 1);
+    func_02005210(&gTextState, subject, *tiles, 4, 1, 14);
+    Text_GetEndPoint(&gTextState, &x, &y);
+    Text_SetColours(15, 1);
+    func_02005210(&gTextState, text, *tiles, 4, y + 17, 14);
+    Text_GetEndPoint(&gTextState, &x, &y);
     if (x <= 4) {
         used = y;
     } else {
         used = y + 14;
     }
     if (mail->sender != 0) {
-        sender = func_02019528(mail->sender);
-        func_02005210(&data_02102c90, sender, *tiles, senderX, y + 17, 12);
-        func_02001e40(&data_02102c90, &x, &y);
+        sender = Duelist_GetShortName(mail->sender);
+        func_02005210(&gTextState, sender, *tiles, senderX, y + 17, 12);
+        Text_GetEndPoint(&gTextState, &x, &y);
         if (x <= 4) {
             used = y;
         } else {
@@ -468,20 +468,20 @@ void Ov015_OpenMail(int id, char **tiles) {
 
 /* Writes "You have no mail." in the place of the list. */
 void Ov015_DrawNoMail(void) {
-    char *text = func_0202c0c0(TEXT_NO_MAIL);
-    int x = func_020054a4(text, 14);
+    char *text = GameText_Get(TEXT_NO_MAIL);
+    int x = Text_GetWidth(text, 14);
     TileArea area = wholeScreen;
     char *tiles = (char *)Vram_GetBankBaseCD();
 
-    func_02001d0c(&data_02102c90, area.width, area.height);
+    Text_InitArea(&gTextState, area.width, area.height);
     Fill32(0, tiles, (area.width * area.height + 1) * TILE_SIZE);
     if (x >= 206) {
         x = 16;
     } else {
         x = ((208 - x) >> 1) + LIST_LEFT;
     }
-    func_02001c98(15, 1);
-    func_02005088(&data_02102c90, text, tiles + TILE_SIZE, x, 104, 14);
+    Text_SetColours(15, 1);
+    Text_DrawWithOutline(&gTextState, text, tiles + TILE_SIZE, x, 104, 14);
     Ov015_WriteMap(SUB_BG0, &area, 1, 15);
 }
 
@@ -499,7 +499,7 @@ void Ov015_CloseMail(char **tiles) {
         (ScreenBase)control.screenBase, (CharBase)control.charBase,
         (ExtPalette)control.extPalette);
     screen->redraw = 1;
-    func_ov005_021ab6ac(screen->list);
+    Ov005_ReadTreeRows(screen->list);
 }
 
 /* What the list shows for message "id": the subject and two icons. */
@@ -507,12 +507,12 @@ char *Ov015_GetMailRow(int id, int *newIcon, int *letterIcon) {
     Mail *mail;
     char *subject;
 
-    func_ov005_021ab3a0(gOv015_MailScreen.tree, id);
-    func_ov005_021ab3b4(gOv015_MailScreen.tree, id);
+    Ov005_GetItemValue(gOv015_MailScreen.tree, id);
+    Ov005_GetItemGroup(gOv015_MailScreen.tree, id);
     if (id == 0) {
         return 0;
     }
-    mail = func_0200a2f4(id - 1);
+    mail = Mail_Get(id - 1);
     subject = Ov015_GetSubject(mail->message);
     if (newIcon) {
         if (mail->isNew == 1) {
@@ -538,7 +538,7 @@ void Ov015_OnReturnButton(int state) {
 /* A touch of a row that is wholly on the screen: chooses it, or opens it if it is chosen. */
 void Ov015_OnRowTouched(int id, ScrollBarArea *row) {
     MailScreen *screen = &gOv015_MailScreen;
-    int rowHeight = func_ov005_021ac9c8(gOv015_MailScreen.list);
+    int rowHeight = Ov005_GetRowHeight(gOv015_MailScreen.list);
     int index = 0;
 
     if (rowHeight > 0) {
@@ -572,13 +572,13 @@ int Ov015_UpdateList(SpriteManager *manager, Sprite **out) {
     int x, y;
 
     if (gOv015_MailScreen.file != 0) {
-        func_ov005_021abb00(screen->list);
+        Ov005_SendTreeListScroll(screen->list);
         used += Ov015_UpdateScrollBar(screen->bar, manager, out);
         target = Ov015_GetScrollValue(screen->bar);
         if (screen->bar->base.action != SCROLL_NONE) {
             screen->redraw = 1;
         } else if (screen->list->direction == LIST_STILL) {
-            height = func_ov005_021ac9c8(screen->list);
+            height = Ov005_GetRowHeight(screen->list);
             if (height > 0) {
                 rest = target % height;
                 if (rest >= (height >> 1)) {
@@ -592,30 +592,30 @@ int Ov015_UpdateList(SpriteManager *manager, Sprite **out) {
                 Ov015_SetScrollValue(screen->bar, target);
             }
         }
-        func_ov005_021abc68(screen->list, 0, target);
+        Ov005_SetTreeListPosition(screen->list, 0, target);
         if (screen->redraw == 1) {
             screen->redraw = 0;
-            func_ov005_021abe5c(screen->list);
-            func_ov005_021ac91c(screen->list);
+            Ov005_DrawTreeList(screen->list);
+            Ov005_WriteTreeListMap(screen->list);
         }
-        rest = func_ov005_021ab858(screen->list, ONE_FRAME, manager, out);
+        rest = Ov005_UpdateTreeList(screen->list, ONE_FRAME, manager, out);
         used += screen->list->spriteCount;
         if (rest == 1) {
-            func_ov005_021abc74(screen->list, &x, &y);
+            Ov005_GetTreeListPosition(screen->list, &x, &y);
             Ov015_SetScrollValue(screen->bar, y);
             screen->redraw = 1;
         }
         if (screen->findCursor == 1 && !screen->redraw) {
-            height = func_ov005_021ac984(screen->list);
+            height = Ov005_GetVisibleRowCount(screen->list);
             for (target = 0; target < height; target++) {
-                if (screen->chosen == func_ov005_021ac9d0(screen->list, target)) {
+                if (screen->chosen == Ov005_GetItemInRow(screen->list, target)) {
                     Ov015_SetCursorRow(&screen->cursor, target);
                     break;
                 }
             }
             screen->findCursor = 0;
         }
-        Ov015_SetCursorRange(&screen->cursor, 0, func_ov005_021ab108(screen->tree, 1) - 1);
+        Ov015_SetCursorRange(&screen->cursor, 0, Ov005_CountShownItems(screen->tree, 1) - 1);
         used += Ov015_UpdateCursor(&screen->cursor, ONE_FRAME, manager, out);
     }
     return used;
@@ -630,7 +630,7 @@ void Ov015_ReadListKeys(void) {
         if (!(screen->cursor.state == CURSOR_STILL && screen->list->direction == LIST_STILL)) {
             return;
         }
-        keys = data_02104bac.pressed;
+        keys = gKeys.pressed;
         if (keys & KEY_B) {
             screen->back = 1;
             return;
@@ -639,28 +639,28 @@ void Ov015_ReadListKeys(void) {
             screen->next = 1;
             return;
         }
-        keys = data_02104bac.repeated;
+        keys = gKeys.repeated;
         if (keys & KEY_UP) {
             if (screen->cursor.row >= 0) {
                 if (Ov015_MoveCursorUp(&screen->cursor)) {
                     return;
                 }
-                func_ov005_021aca30(screen->list, FRAMES(8));
+                Ov005_ScrollTreeListUp(screen->list, FRAMES(8));
                 return;
             }
         }
         if (keys & KEY_DOWN) {
             int row = screen->cursor.row;
 
-            if (row < func_ov005_021ab108(screen->tree, 1) - 1) {
+            if (row < Ov005_CountShownItems(screen->tree, 1) - 1) {
                 if (Ov015_MoveCursorDown(&screen->cursor)) {
                     return;
                 }
-                func_ov005_021aca64(screen->list, FRAMES(8));
+                Ov005_ScrollTreeListDown(screen->list, FRAMES(8));
             }
         }
     } else {
-        if (data_02104bac.pressed & KEY_B) {
+        if (gKeys.pressed & KEY_B) {
             screen->back = 1;
         }
     }
@@ -672,14 +672,14 @@ int Ov015_DrawList(SpriteManager *manager, Sprite **out) {
     int used = 0;
 
     if (gOv015_MailScreen.file != 0) {
-        func_ov005_021abb00(screen->list);
+        Ov005_SendTreeListScroll(screen->list);
         used += Ov015_UpdateScrollBar(screen->bar, manager, out);
         if (screen->redraw == 1) {
             screen->redraw = 0;
-            func_ov005_021abe5c(screen->list);
-            func_ov005_021ac91c(screen->list);
+            Ov005_DrawTreeList(screen->list);
+            Ov005_WriteTreeListMap(screen->list);
         }
-        func_ov005_021ab858(screen->list, ONE_FRAME, manager, out);
+        Ov005_UpdateTreeList(screen->list, ONE_FRAME, manager, out);
         used += screen->list->spriteCount;
     }
     return used;
@@ -741,10 +741,10 @@ void Ov015_ReadMessageKeys(void) {
     if (max < 0) {
         max = 0;
     }
-    if (data_02104bac.pressed & KEY_B) {
+    if (gKeys.pressed & KEY_B) {
         screen->back = 1;
     } else {
-        u32 keys = data_02104bac.held;
+        u32 keys = gKeys.held;
 
         if ((keys & KEY_UP) && screen->picture.y > min) {
             screen->picture.y -= screen->picture.speed;
@@ -832,12 +832,12 @@ int Ov015_StartMail(void) {
 
     Fill32(0, screen, sizeof(MailScreen));
     NNS_FndInitAllocatorForExpHeap(&gOv015_Allocator, (void *)data_02104f1c.heap, 4);
-    func_0200592c();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cc90();
     NNS_G2dInitAnimCtrl(&gOv015_MailScreen.control);
-    func_02001a34(15);
+    Text_LoadHalfWidthFonts(15);
     Ov015_InitSpriteProxies();
     REG_POWCNT1 |= LCD_SWAP;
 
@@ -851,7 +851,7 @@ int Ov015_StartMail(void) {
     GX_SetGraphicsMode(1, 0, 0);
     REG_BG3CNT = (REG_BG3CNT & BGCNT_KEEP) | (BG_MAP(7) | BG_256_COLOURS | BG_TILES(1));
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | 0x10;
-    func_02005bfc(ENGINE_MAIN);
+    SpriteList_Create(ENGINE_MAIN);
     NNS_G2dInitOamManagerModule();
     func_0207f138(&gOv015_MailScreen.spriteLists[0].manager, 0, 128, 0);
 
@@ -864,7 +864,7 @@ int Ov015_StartMail(void) {
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | (BG_MAP(15) | BG_TILES(0));
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
-    func_02005bfc(ENGINE_SUB);
+    SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
     func_0207f138(&gOv015_MailScreen.spriteLists[1].manager, 0, 128, 1);
@@ -873,18 +873,18 @@ int Ov015_StartMail(void) {
     gOv015_MailScreen.bar = &gOv015_ScrollBar;
     Ov015_ClearScrollBar(&gOv015_ScrollBar);
     Ov015_ClearButton(&gOv015_MailScreen.button);
-    gOv015_MailScreen.tree = &data_ov005_021b1db4;
-    gOv015_MailScreen.list = &data_ov005_021b1ddc;
-    func_ov005_021aaf08(&data_ov005_021b1db4);
+    gOv015_MailScreen.tree = &gOv005_Tree;
+    gOv015_MailScreen.list = &gOv005_TreeList;
+    Ov005_ClearTree(&gOv005_Tree);
     count = data_0210694c.count;
     if (count > 0) {
-        screen->file = func_ov005_021ab00c(screen->tree, count);
+        screen->file = Ov005_MakeFlatTree(screen->tree, count);
         for (i = 1; i <= count; i++) {
-            mail = func_0200a2f4(i - 1);
-            func_ov005_021ab3c8(screen->tree, i, mail->message, mail->group);
-            func_ov005_021ab32c(screen->tree, i, ITEM_SHOWN);
+            mail = Mail_Get(i - 1);
+            Ov005_SetItemValue(screen->tree, i, mail->message, mail->group);
+            Ov005_SetItemState(screen->tree, i, ITEM_SHOWN);
             if (mail->isNew == 1) {
-                func_ov005_021ab32c(screen->tree, i, ITEM_NEW);
+                Ov005_SetItemState(screen->tree, i, ITEM_NEW);
             }
             mail->listed = 1;
         }
@@ -894,10 +894,10 @@ int Ov015_StartMail(void) {
     if (screen->file != 0) {
         Area area = listArea;
 
-        func_ov005_021ab3e8(screen->list, screen->tree, &area, 0, 15, Ov015_GetMailRow);
+        Ov005_InitTreeList(screen->list, screen->tree, &area, 0, 15, Ov015_GetMailRow);
         screen->list->levels = 1;
-        func_ov005_021acacc(screen->list, Ov015_OnRowTouched);
-        func_ov005_021acad4(screen->list, Ov015_OnListScrolled);
+        Ov005_SetTouchCallback(screen->list, Ov015_OnRowTouched);
+        Ov005_SetScrollCallback(screen->list, Ov015_OnListScrolled);
     }
     return 1;
 }
@@ -917,7 +917,7 @@ int Ov015_LoadMailGraphics(void) {
             case ICON_NEW:
                 NNS_G2dInitCellAnimation(&screen->newIcon,
                     NNS_G2dGetAnimSequenceByIdx(screen->animationBank,
-                        gOv015_ListIcons[data_02104f4c.language][i]),
+                        gOv015_ListIcons[gSave.language][i]),
                     screen->cellBank);
                 NNS_G2dSetCellAnimationSpeed(&screen->newIcon, FX(1));
                 screen->newIcon.control.active = 1;
@@ -925,16 +925,16 @@ int Ov015_LoadMailGraphics(void) {
                 break;
             default:
                 screen->iconCells[i] = (int)NNS_G2dGetCellDataByIdx(screen->cellBank,
-                    gOv015_ListIcons[data_02104f4c.language][i]);
+                    gOv015_ListIcons[gSave.language][i]);
                 break;
             }
         }
         {
             LanguageValues spacing = iconSpacing;
 
-            func_ov005_021acadc(screen->list, ICONS_PER_ROW, screen->iconCells,
+            Ov005_SetTreeListIcons(screen->list, ICONS_PER_ROW, screen->iconCells,
                 screen->animationBank, screen->cellBank);
-            screen->list->iconSpacing = spacing.values[data_02104f4c.language];
+            screen->list->iconSpacing = spacing.values[gSave.language];
         }
     }
     if (screen->file != 0) {
@@ -964,9 +964,9 @@ int Ov015_LoadMailGraphics(void) {
     }
     Ov015_LoadBackground(MAIN_BG3, 1, BG_FILE_MAIL);
     if (screen->file != 0) {
-        func_ov005_021ab6ac(screen->list);
-        func_ov005_021abe5c(screen->list);
-        func_ov005_021ac91c(screen->list);
+        Ov005_ReadTreeRows(screen->list);
+        Ov005_DrawTreeList(screen->list);
+        Ov005_WriteTreeListMap(screen->list);
     } else {
         Ov015_DrawNoMail();
     }
@@ -986,25 +986,25 @@ int Ov015_LoadMailGraphics(void) {
     REG_DB_WIN0H = WINDOW_LIMITS(4, BAR_X);
     REG_DB_WIN0V = WINDOW_LIMITS(LIST_TOP, LIST_BOTTOM);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~WINDOWS_MASK) | WINDOW_0_ON;
-    func_02001bc8(DB_BG_PALETTE(1), 0x3ff, 0x1f);
+    Palette_MakeGradient(DB_BG_PALETTE(1), 0x3ff, 0x1f);
     if (screen->file == 0) {
-        func_02001bc8(DB_BG_PALETTE(15), 0x7fff, 0x421);
+        Palette_MakeGradient(DB_BG_PALETTE(15), 0x7fff, 0x421);
     }
     {
         u16 palette[16];
         TextColours texts = gOv015_TextColours;
 
-        oldChannel = data_0210249c;
-        data_0210249c = -1;
+        oldChannel = gGxDmaChannel;
+        gGxDmaChannel = -1;
         func_0208f368();
         for (j = 0; j < 8; j++) {
-            func_02001bc8(palette, texts.colours[j], 0);
+            Palette_MakeGradient(palette, texts.colours[j], 0);
             DC_FlushRange(palette, PALETTE_SIZE);
             GXS_LoadBGExtPltt(palette, 0x100 + j * PALETTE_SIZE, PALETTE_SIZE);
         }
     }
     func_0208f2a8();
-    data_0210249c = oldChannel;
+    gGxDmaChannel = oldChannel;
 
     gOv015_MailScreen.fadeLength = SCREEN_FADE;
     gOv015_MailScreen.fade = SCREEN_FADE;
@@ -1086,8 +1086,8 @@ int Ov015_UpdateMail(void) {
         break;
     case PAGE_LIST_GOES:
         if (Ov015_FadeLayerOut(ONE_FRAME) == 1) {
-            int id = func_ov005_021ac9d0(screen->list, screen->cursor.row);
-            Mail *mail = func_0200a2f4(id - 1);
+            int id = Ov005_GetItemInRow(screen->list, screen->cursor.row);
+            Mail *mail = Mail_Get(id - 1);
 
             screen->listScroll = Ov015_GetScrollValue(screen->bar);
             mail->opened = 1;
@@ -1138,7 +1138,7 @@ int Ov015_UpdateMail(void) {
         }
     }
 
-    if (func_02006194() == 0) {
+    if (Touch_IsHeld() == 0) {
         switch (screen->page) {
         case PAGE_LIST:
             Ov015_ReadListKeys();
@@ -1257,9 +1257,9 @@ int Ov015_FinishMail(void) {
 
     if (gOv015_MailScreen.file != 0) {
         Task_InvokeLocked(screen->file);
-        func_ov005_021abbfc(screen->list);
+        Ov005_FreeTreeList(screen->list);
     }
-    func_ov005_021aaf40(screen->tree);
+    Ov005_FreeTree(screen->tree);
     if (screen->index != 0) {
         Task_Invoke(screen->index);
         screen->index = 0;
@@ -1273,11 +1273,11 @@ int Ov015_FinishMail(void) {
 
 /* Runs the current step; returns 1 after the last one. */
 int Ov015_RunMailScene(void) {
-    SceneStep step = gOv015_MailSteps[data_021040ac.step];
+    SceneStep step = gOv015_MailSteps[gSharedState.step];
 
     if (step != 0) {
         if (step() != 0) {
-            data_021040ac.step++;
+            gSharedState.step++;
         }
         return 0;
     }

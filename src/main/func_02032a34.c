@@ -21,12 +21,12 @@ extern int   func_020334cc(void *ctx);
 extern void *func_020459b4(void);
 extern long long DWC_CreateFriendKey(void *p);
 extern int   func_0204965c(int a0, int a1);
-extern void  func_020336cc(void *ctx);
+extern int func_020336cc(void *ctx);
 extern int   func_02049634(int a0, int a1);
 
-extern void func_02032864(void);
-extern void func_02032c14(void);
-extern void func_02032a18(void);
+extern void func_02032864(void *arg, void *ctx);
+extern void func_02032c14(int a, int b, void *ctx, int d);
+extern void func_02032a18(int a, int b, int c, int d, void *ctx);
 
 void func_02032a34(int a0, int a1, Ctx02032a34 *ctx) {
     Inner *inner;

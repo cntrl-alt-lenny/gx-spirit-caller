@@ -1,7 +1,7 @@
 /* data_020c5d90 (32 bytes, 4-aligned): string constant.
  * "BSC/SYSMSG_STR_NO_PERSON.bysc" (29 chars + NUL, zero-padded to 32 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_0201c6a0 (relocs.txt from:0x0201c998 kind:load
+ * Reader(s): Story_PrepareScript (relocs.txt from:0x0201c998 kind:load
  * to:0x020c5d90).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c5d90-0x020c5db0.

@@ -5,8 +5,8 @@ typedef struct {
 } StrBuf;
 
 extern void *func_020453cc(void *p, int size);
-extern void func_0205ffc0(void *p, char *msg);
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_021000b8[];
 extern char data_021000d0[];
 extern char data_02100154[];
@@ -17,7 +17,7 @@ int func_020581a8(void *ctx, StrBuf *b, char c) {
     char *data;
 
     if (b == 0) {
-        func_020a6d54(data_021000b8, data_021000d0, 0, 0x25);
+        Assert_Fail(data_021000b8, data_021000d0, 0, 0x25);
     }
     len = b->len;
     cap = b->cap;
@@ -26,7 +26,7 @@ int func_020581a8(void *ctx, StrBuf *b, char c) {
         cap += 0x800;
         data = func_020453cc(data, cap + 1);
         if (data == 0) {
-            func_0205ffc0(ctx, data_02100154);
+            Gpi_SetErrorString(ctx, data_02100154);
             return 1;
         }
     }

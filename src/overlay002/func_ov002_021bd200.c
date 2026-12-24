@@ -21,7 +21,7 @@ typedef struct {
 } Side;
 
 extern Side data_ov002_022cf16c[];
-extern int func_ov002_021c92fc(int a, int b);
+extern int Ov002_GetSlotAttributeMask(int a, int b);
 
 int func_ov002_021bd200(int a)
 {
@@ -31,7 +31,7 @@ int func_ov002_021bd200(int a)
     w = &e->b;
     for (i = 0; i < 5; i++, w = (Bits *)((char *)w + 0x14), e = (Ent *)((char *)e + 0x14)) {
         if (w->id != 0 && e->h38 != 0) {
-            if (func_ov002_021c92fc(a, i) & 0x46) {
+            if (Ov002_GetSlotAttributeMask(a, i) & 0x46) {
                 return 0;
             }
         }

@@ -7,12 +7,12 @@ typedef struct { int id; int (*test)(Card *, Card *); } Request;
 extern char data_ov002_022ce1a8[];
 extern char data_ov002_022ce4aa[];
 
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b86c(int id);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
 extern int func_02031538(int x);
-extern int func_ov002_021b9dec(int side, int zone);
-extern int func_ov002_021c3a04(int arg0, int arg1);
-extern int func_ov002_021c3a80(int player, int arg1);
+extern int Ov002_GetSlotCardId(int side, int zone);
+extern int Ov002_CountInHand(int arg0, int arg1);
+extern int Ov002_FindInHandById(int player, int arg1);
 extern int func_ov002_021fc0b0(Card *self, Card *other);
 extern int func_ov002_021fc2f8(Card *self, Card *other);
 extern void func_ov002_0225968c(int bit0, int val5, int val8, int flag);
@@ -21,7 +21,7 @@ extern int func_ov002_02296f40(struct Card97050 *card);
 int func_ov002_0228bbc0(int side, Request *req, Card *other) {
     int id = req->id;
     int i, j, player, index;
-    if (func_0202b824(id) == 23) {
+    if (Card_GetType(id) == 23) {
         Flag *flag;
         char *p = data_ov002_022ce1a8;
         int count = *(int *)(p + 0x480);
@@ -33,10 +33,10 @@ int func_ov002_0228bbc0(int side, Request *req, Card *other) {
             i++; flag++; p += 24;
           } while (i < count);
         }
-        if (func_0202b86c(id) == 4 && func_ov002_021c3a04(side, 0x19a3)) {
+        if (Card_GetIcon(id) == 4 && Ov002_CountInHand(side, 0x19a3)) {
             int k = 5;
             for (; k < 10; k++) {
-                if (id == func_ov002_021b9dec(side, k) && data_ov002_022cf08c.players[side & 1].slots[k].active == 0) {
+                if (id == Ov002_GetSlotCardId(side, k) && data_ov002_022cf08c.players[side & 1].slots[k].active == 0) {
                     Card card = {0};
                     card.id = (u16)id;
                     card.side = (u16)side;
@@ -55,7 +55,7 @@ int func_ov002_0228bbc0(int side, Request *req, Card *other) {
     for (j = 0; j < 2; j++) {
         player = side ^ j;
         for (i = 0; i <= 10; i++) {
-            if (id == func_ov002_021b9dec(player, i)) {
+            if (id == Ov002_GetSlotCardId(player, i)) {
                 if (player == side || (func_02031538(id) && data_ov002_022cf08c.players[player & 1].slots[i].active)) {
                     Card card = {0};
                     int valid;
@@ -75,7 +75,7 @@ int func_ov002_0228bbc0(int side, Request *req, Card *other) {
             }
         }
     }
-    index = func_ov002_021c3a80(side, req->id);
+    index = Ov002_FindInHandById(side, req->id);
     if (index >= 0 && func_ov002_022818c4(side)) {
         Ov002CardWord *row = &data_ov002_022cf08c.players[side & 1].hand[index];
         Card card = {0};

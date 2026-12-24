@@ -4,15 +4,15 @@
 int Ov013_FinishAcademy(void) {
     AcademyWork *work = &gOv013_Work;
 
-    func_ov000_021b20ac(0);
-    data_02103fcc.result = 0;
-    data_02103fcc.choice = 0;
-    if (func_02018b14() == 4) {
-        func_02018e54(0, FX(216), FX(228));
-        func_0201912c(2);
-    } else if (func_ov000_021ae3a0() != 0) {
-        data_02103fcc.result = work->place + 1;
-        data_02103fcc.choice = func_ov000_021ae3a0();
+    Ov000_SetScriptMenuBack(0);
+    gSharedState.result = 0;
+    gSharedState.choice = 0;
+    if (SysWork_GetNextScene() == 4) {
+        Duelist_SetPosition(0, FX(216), FX(228));
+        SysWork_SetArea(2);
+    } else if (Ov000_GetMenuChoice() != 0) {
+        gSharedState.result = work->place + 1;
+        gSharedState.choice = Ov000_GetMenuChoice();
     }
     Ov013_FreeAcademy();
     return 1;

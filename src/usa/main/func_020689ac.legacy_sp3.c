@@ -7,7 +7,7 @@ typedef struct {
 } Obj02068ab4;
 extern int func_02068504(void *p);
 extern int func_02068a40(Obj02068ab4 *self, int b, int c);
-extern int atol();
+extern int atol(int s);
 extern u8 data_02101c80[];
 extern const unsigned short data_020c3660[];
 

@@ -1,6 +1,6 @@
-extern int func_ov002_021afff0(int n);
-extern int func_ov002_022574e0(void *name, int arg1, int id);
-extern void func_ov002_0223dbd0(void *name, int arg1, int id);
+extern int Ov002_Random(int n);
+extern int Ov002_EffectFitsSlot(void *name, int arg1, int id);
+extern void Ov002_AddTarget(void *name, int arg1, int id);
 
 int func_ov002_0228d788(void *name, int arg1) {
     int arr[11];
@@ -12,7 +12,7 @@ int func_ov002_0228d788(void *name, int arg1) {
     }
 
     for (i = 10; i > 0; i--) {
-        int j = func_ov002_021afff0(i + 1);
+        int j = Ov002_Random(i + 1);
         int tmp = arr[i];
         arr[i] = arr[j];
         arr[j] = tmp;
@@ -21,8 +21,8 @@ int func_ov002_0228d788(void *name, int arg1) {
     for (attempt = 0; attempt < 2; attempt++) {
         for (k = 0; k <= 10; k++) {
             id = arr[k];
-            if (func_ov002_022574e0(name, arg1, id)) {
-                func_ov002_0223dbd0(name, arg1, id);
+            if (Ov002_EffectFitsSlot(name, arg1, id)) {
+                Ov002_AddTarget(name, arg1, id);
                 return 1;
             }
         }

@@ -15,7 +15,7 @@ struct ent {
 
 extern struct ce288 data_ov002_022ce288;
 extern struct ent data_ov002_022ce588[];
-extern int func_ov002_0223de94(struct ent *e, int i);
+extern unsigned short Ov002_GetTargetSlot(struct ent *e, int i);
 
 int func_ov002_021c2798(int a, int b, unsigned int c, unsigned int d) {
     int i;
@@ -30,7 +30,7 @@ int func_ov002_021c2798(int a, int b, unsigned int c, unsigned int d) {
         do {
             if (e->f2_0 == c && e->f2_1 == d) {
                 for (j = 0; j < e->f6_0; j++) {
-                    if (key == func_ov002_0223de94(e, j)) {
+                    if (key == Ov002_GetTargetSlot(e, j)) {
                         return 1;
                     }
                 }

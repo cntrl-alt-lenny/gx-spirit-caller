@@ -1,8 +1,8 @@
 #include <nitro/cps_big.h>
 #include <nitro/mi.h>
 
-extern void *(*data_0219ee00)(int);
-extern void (*data_0219ee2c)(void *);
+extern void *(*gCpsAlloc)(int);
+extern void (*gCpsFree)(void *);
 extern void func_02094688(void *src, void *dst, int n);
 extern void CPSi_big_sqr(unsigned short *out, unsigned short *in, int capacity);
 extern int count_digits(short *arr, int n);
@@ -13,7 +13,7 @@ void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *e
     unsigned short *work;
     int bit;
     unsigned int end;
-    temp = data_0219ee00(n * 8);
+    temp = gCpsAlloc(n * 8);
     if (temp == 0) return;
     work = temp + n;
     MI_CpuFill8(out + 1, 0, (n - 1) * 2);
@@ -37,6 +37,6 @@ void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *e
             if (mod != 0) CPSi_big_div(0, out, mod, out, n, work);
         }
     }
-    data_0219ee2c(temp);
+    gCpsFree(temp);
 }
 

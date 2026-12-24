@@ -1,6 +1,6 @@
 extern int func_0204e868(char *out, char *path, int count);
 extern int strtoul(char *s, int end, int base);
-extern void func_0204d97c(int id, int a1, int a2, int a3, int *vals, int n);
+extern int func_0204d97c(int id, int a1, int a2, int a3, int *vals, int n);
 
 void func_02050140(int unused, int a1, char *path) {
     char buf[16];

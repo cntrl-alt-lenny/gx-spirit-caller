@@ -1,7 +1,7 @@
 /* data_020c6698 (48 bytes, 4-aligned): string constant.
  * "WH_StateOutSetChildWEPKey : startchild failed\n" (46 chars + NUL,
  * zero-padded to 48 bytes (automatic from array size > literal length)).
- * Reader(s): func_0201fccc (relocs.txt from:0x0201fd20 kind:load
+ * Reader(s): WH_StateOutSetChildWEPKey (relocs.txt from:0x0201fd20 kind:load
  * to:0x020c6698).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6698-0x020c66c8.

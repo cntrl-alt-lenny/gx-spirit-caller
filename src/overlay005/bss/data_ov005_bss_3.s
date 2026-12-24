@@ -1,17 +1,13 @@
-; Cluster A wave 4 — overlay 005 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 3 .bss symbols, range 0x021b1da8..0x021b1ddc.
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-4).
-; split from the original cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-8).
+; Variables of overlay 5 that start at zero.
 
         .bss
 
-        .global data_ov005_021b1da8
-data_ov005_021b1da8:
+        .global gOv005_TreeDestructor
+gOv005_TreeDestructor:
         .space 0xc
-        .global data_ov005_021b1db4
-data_ov005_021b1db4:
+        .global gOv005_Tree
+gOv005_Tree:
         .space 0x1c
-        .global data_ov005_021b1dd0
-data_ov005_021b1dd0:
+        .global gOv005_TreeListDestructor
+gOv005_TreeListDestructor:
         .space 0xc

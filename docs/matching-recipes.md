@@ -35,7 +35,7 @@ Proof: `func_02023fec` in `src/main/func_02023f7c.c`. The same form is used in
 `func_0202a1cc.c` and `src/overlay008/ov008_copies_page.c`, `ov008_opening_page.c`.
 
 - `extern`, a plain `Pool x;`, `static Pool x;`, or a definition below the function never split.
-- Non-zero data works the same through `.data` (`func_ov006_021be948`, `Ov016_AddMenuSprites`).
+- Non-zero data works the same through `.data` (`Ov006_FindTouchedInList`, `Ov016_AddMenuSprites`).
 - Use one local pointer. No casts, `restrict`, alias symbols or raw addresses: old
   drafts carry these as workarounds and they are what stops the match.
 - Prefer `table[i].id` to a walking pointer in search loops.

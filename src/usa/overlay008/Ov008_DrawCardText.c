@@ -2,6 +2,6 @@
 
 void Ov008_DrawCardText(void) {
     if (gOv008_InfoPointer->shown) {
-        func_0202d9a4();
+        CardText_Draw();
     }
 }

@@ -20,8 +20,8 @@ typedef struct {
 } s_02063a4c_t;
 
 extern void func_02053de4(int a, int b);
-extern int func_020540cc(int a);
-extern item_t *func_0205405c(int a, int idx);
+extern int DArray_GetCount(int a);
+extern item_t *DArray_GetItem(int a, int idx);
 extern void func_020612c8(void *dst, int a, int b);
 
 void func_020639d8(s_02063a4c_t *a0, pair_t *a1, int a2) {
@@ -29,9 +29,9 @@ void func_020639d8(s_02063a4c_t *a0, pair_t *a1, int a2) {
     int a1_f0 = a1->f_0;
     int a1_f4 = a1->f_4;
     func_02053de4(a0->f_5c, a2);
-    int count = func_020540cc(a0->f_5c);
+    int count = DArray_GetCount(a0->f_5c);
     for (int i = 0; i < count; i++) {
-        item_t *p = func_0205405c(a0->f_5c, i);
+        item_t *p = DArray_GetItem(a0->f_5c, i);
         if (p->f_0 > a1_f0) {
             p->f_0 = p->f_0 - a1_f4;
             int sum = p->f_0 + p->f_4;

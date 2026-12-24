@@ -9,7 +9,7 @@ int func_ov002_021ee9a0(struct Ov002Self *arg0, int player, int idx) {
     if (player == arg0->b0)
         return 0;
     if (idx < 5) {
-        if (func_ov002_021b8eec(player, idx) == 0)
+        if (Ov002_IsTrapMonster(player, idx) == 0)
             return 0;
     }
     if (*(unsigned short *)(data_ov002_022cf0c4 + poff + ioff) != 0)

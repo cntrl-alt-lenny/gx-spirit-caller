@@ -3,7 +3,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { u32 attr; u16 tile, pad; } Sprite;
-extern char data_02103fcc[], data_ov002_022d008c[], data_ov002_022d0e9c[];
+extern char gSharedState[], data_ov002_022d008c[], data_ov002_022d0e9c[];
 extern int data_ov002_022cd65c[];
 extern int func_020a9828(void);
 typedef struct { int value; } Player;
@@ -27,7 +27,7 @@ void func_ov002_022b4444(State *p) {
             x=1-((4-p->phase)<<4);
             s.tile=(s.tile&~0x3ff)|0x20;
             enabled=1;
-            if (*(int *)(data_02103fcc+0xb88)!=1 && *(int *)(data_02103fcc+0xb88)!=2) enabled=0;
+            if (*(int *)(gSharedState+0xb88)!=1 && *(int *)(gSharedState+0xb88)!=2) enabled=0;
             if (enabled) {
                 extra.attr=0x40002001 | ((x&511)<<16);
                 extra.tile=0x19c;

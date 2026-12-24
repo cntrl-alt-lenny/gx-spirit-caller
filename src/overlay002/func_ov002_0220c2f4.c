@@ -13,8 +13,8 @@ struct F0220c2f4_Self {
     struct F0220c2f4_F2 f2;
 };
 
-extern int func_ov002_021c2f24(unsigned int bit, unsigned int code);
+extern int Ov002_CountInGrave(unsigned int bit, unsigned int code);
 
 int func_ov002_0220c2f4(struct F0220c2f4_Self *self) {
-    return func_ov002_021c2f24(self->f2.bit0, 0x19a7) != 0;
+    return Ov002_CountInGrave(self->f2.bit0, 0x19a7) != 0;
 }

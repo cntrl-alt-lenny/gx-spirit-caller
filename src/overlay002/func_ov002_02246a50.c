@@ -8,8 +8,8 @@ extern void *data_ov002_022cd73c[];
 extern int data_ov002_022cd744[];
 extern struct Arg1 data_ov002_022ce588[];
 extern char data_ov002_022cacbc[];
-extern int func_0202b100(int a0);
-extern int func_0202e234(int x);
+extern int Card_GetName(int a0);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021ae4a0(int x, int y);
 extern void func_ov002_021b1458(int arg0,int arg1,int arg2,int arg3);
 extern int func_ov002_02245dd4(int player,int mode);
@@ -20,7 +20,7 @@ extern int func_ov002_0228c1d0(void *player,void *arg1);
 extern int func_ov002_0228c330(int player,struct Arg1 *arg1);
 extern void func_ov002_0229cd88(void *self,unsigned int arg1);
 extern void func_ov002_0229cdb8(void *self,unsigned int arg1);
-extern void func_ov002_0229ce5c(char *dst,const char *fmt,const char *str);
+extern void Ov002_FormatText(char *dst,const char *fmt,const char *str);
 int func_ov002_02246a50(void) {
  char buf[0x100];
  struct Arg1 *card;
@@ -55,11 +55,11 @@ int func_ov002_02246a50(void) {
     func_ov002_0229cdb8(buf,0xce);
     mode = 0;
    } else {
-    if (func_0202e234(card->f0) != 0) {
-     func_ov002_0229ce5c(buf,(const char *)7,(const char *)func_0202b100(card->f0));
+    if (Card_IsMonster(card->f0) != 0) {
+     Ov002_FormatText(buf,(const char *)7,(const char *)Card_GetName(card->f0));
      mode = func_ov002_02245f18(card,(int)player,1) + 1;
     } else {
-     func_ov002_0229ce5c(buf,(const char *)8,(const char *)func_0202b100(card->f0));
+     Ov002_FormatText(buf,(const char *)8,(const char *)Card_GetName(card->f0));
      mode = func_ov002_02245f18(card,(int)player,1) + 1;
     }
    }

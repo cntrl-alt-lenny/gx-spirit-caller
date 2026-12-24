@@ -1,11 +1,5 @@
-/* func_ov000_021ac670: extracts bit 17 of the word at +0x8.
- *
- *     ldr r0, [r0, #0x8]
- *     mov r0, r0, lsl #0xe    ; 14
- *     mov r0, r0, lsr #0x1f   ; 31
- *     bx  lr
- */
+#include "../game/ov000_core.h"
 
-unsigned int func_ov000_021ac670(void *p) {
-    return (*(unsigned int *)((char *)p + 0x8) << 14) >> 31;
+u32 Ov000_IsPenOnButton(Ov000Button *button) {
+    return button->penOn;
 }

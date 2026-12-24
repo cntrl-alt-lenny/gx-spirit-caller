@@ -3,8 +3,8 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { union { u32 attr; struct { u32 y:8, rs:2, mode:2, rest:20; } bits; }; u16 tile; u16 pad; } Sprite;
-extern char data_02103fcc[];
-extern struct { int pad; unsigned pad0:3; unsigned mode:2; } data_02104e6c;
+extern char gSharedState[];
+extern struct { int pad; unsigned pad0:3; unsigned mode:2; } gSave;
 extern int data_ov002_022cd65c[];
 extern char data_ov002_022d0e4c[];
 extern char data_ov002_022d0eb8[];
@@ -15,16 +15,16 @@ void func_ov002_022aa1fc(int unused0) {
     int xbase, ybase;
     int mode, offset, frames, seconds, minutes, blink;
     int i, x, y;
-    if (*(int *)(data_02103fcc + 0xbb0) == 0) return;
-    mode = data_02104e6c.mode;
+    if (*(int *)(gSharedState + 0xbb0) == 0) return;
+    mode = gSave.mode;
     s.attr = 0x80000000;
     s.tile = 0xc10f;
     if (mode % 2 != 0) { xbase = 0; offset = 2; }
     else { xbase = 0xe0; offset = 9; }
     ybase = 40 - (mode / 2) * 16;
-    frames = *(int *)(data_02103fcc + 0xbb4);
+    frames = *(int *)(gSharedState + 0xbb4);
     seconds = frames / 60;
-    if (frames <= 0 || *(int *)(data_02103fcc + 0xb88) == 2) {
+    if (frames <= 0 || *(int *)(gSharedState + 0xb88) == 2) {
         digits[0] = digits[1] = digits[2] = digits[3] = -1;
     } else {
         minutes = seconds / 60;
@@ -33,7 +33,7 @@ void func_ov002_022aa1fc(int unused0) {
         digits[1] = minutes % 10;
         digits[2] = (seconds % 60) / 10;
         digits[3] = (seconds % 60) % 10;
-        if (seconds < 60 && (*(int *)(data_02103fcc + 0x38) & 8)) blink = 1;
+        if (seconds < 60 && (*(int *)(gSharedState + 0x38) & 8)) blink = 1;
         else blink = 0;
     }
     s.attr &= 0x3fff3fff;
@@ -61,7 +61,7 @@ void func_ov002_022aa1fc(int unused0) {
         int mask;
         if (seconds < 60) mask = 8;
         else mask = 0x20;
-        blink = (*(int *)(data_02103fcc + 0x38) & mask) > 0;
+        blink = (*(int *)(gSharedState + 0x38) & mask) > 0;
     }
     s.attr &= 0x3fff3fff;
     s.bits.mode = 0;

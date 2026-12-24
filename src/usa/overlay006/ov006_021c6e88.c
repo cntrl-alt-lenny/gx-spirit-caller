@@ -1,11 +1,6 @@
-/* func_ov006_021c6e88: u32 setter at offset 0x54, return 1.
- *
- *     str r1, [r0, #0x54]
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c6e88(void *obj, int value) {
-    *(int *)((char *)obj + 0x54) = value;
+int Ov006_SetInfoAllCards(PackInfo *info, int isAllCards) {
+    info->isAllCards = isAllCards;
     return 1;
 }

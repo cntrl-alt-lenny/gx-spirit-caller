@@ -23,11 +23,11 @@ typedef struct {
 extern int check_socket(A0_02072544_t *a0, A1_02072544_t *a1, A2_02072544_t *a2);
 typedef struct node { char pad[0x68]; struct node *next; char pad6c[0x38]; A2_02072544_t *fa4; } node_t;
 typedef struct { char pad[8]; node_t *head; } list_t;
-extern list_t data_021a62f0;
+extern list_t gOsThreadInfo;
 A2_02072544_t *find_socket(A0_02072544_t *a0, A1_02072544_t *a1)
 {
     A2_02072544_t *connection;
-    node_t *node = data_021a62f0.head;
+    node_t *node = gOsThreadInfo.head;
     while (node != 0) {
         connection = node->fa4;
         if (connection != 0 && *(void **)connection != 0) {

@@ -1,6 +1,6 @@
 /* SysWork_ClearField0x810: zero-fill a 32-byte region in the state singleton
  * at offset 0x810 (the same region whose contents are read by
- * func_02018b60's pointer-returner).
+ * SysWork_GetStoryEvent's pointer-returner).
  *
  *     stmdb sp!, {r3, lr}
  *     bl    GetSystemWork

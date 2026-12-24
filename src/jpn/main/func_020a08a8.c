@@ -1,6 +1,6 @@
 /* func_020a08a8: returns 1 iff `1 <= arg <= 0xf` (unsigned), else 0.
  *
- * Same shape as func_0201909c but with unsigned compares (`blo`/`movls`
+ * Same shape as Weekday_IsMondayToFriday but with unsigned compares (`blo`/`movls`
  * instead of `blt`/`movle`).
  */
 

@@ -58,22 +58,12 @@ class TestMwccarmCache(unittest.TestCase):
         "1.2/base/mwccarm.exe",
     )
 
-    def test_a_bundle_without_one_of_the_tier_compilers_is_stale(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            marker = root / "marker"
-            marker.write_text("", encoding="utf-8")
-            for tool in self.TOOLS:
-                path = root / "mwccarm" / tool
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text("stub", encoding="utf-8")
-            self.assertTrue(download_tool._mwccarm_cache_is_valid(root, marker))
-            for tool in self.TOOLS:
-                with self.subTest(missing=tool):
-                    path = root / "mwccarm" / tool
-                    path.unlink()
-                    self.assertFalse(download_tool._mwccarm_cache_is_valid(root, marker))
-                    path.write_text("stub", encoding="utf-8")
+    def test_every_tier_is_pinned(self):
+        expected = download_tool.HASHES["mwccarm"]
+        for tool in self.TOOLS:
+            with self.subTest(tool=tool):
+                self.assertIn("mwccarm/" + tool, expected)
+                self.assertIn("mwccarm/" + tool.rsplit("/", 1)[0] + "/lmgr8c.dll", expected)
 
 
 if __name__ == "__main__":

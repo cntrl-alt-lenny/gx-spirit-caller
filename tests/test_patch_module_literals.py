@@ -15,17 +15,21 @@ Pinned behaviour:
 
 from __future__ import annotations
 
+import contextlib
+import io
 import struct
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
 from patch_module_literals import (  # noqa: E402
     _load_load_relocs,
+    main,
     patch_literals,
 )
 
@@ -108,6 +112,25 @@ class TestLoadLoadRelocs(unittest.TestCase):
             self.assertEqual(relocs[1], (0x02000030, 0x021c9d60))
         finally:
             path.unlink()
+
+    def test_an_offset_is_part_of_the_address(self) -> None:
+        line = "from:0x02000010 kind:load to:0x0220b500 add:{} module:overlay(4)\n"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "relocs.txt"
+            for add, address in (("-0x11", 0x0220b4ef), ("0x4", 0x0220b504)):
+                path.write_text(line.format(add))
+                self.assertEqual(_load_load_relocs(path), [(0x02000010, address)])
+            for add in ("+0x11", "17", "0x1 add:0x2"):
+                path.write_text(line.format(add))
+                with self.assertRaisesRegex(ValueError, "add:"):
+                    _load_load_relocs(path)
+            binary = Path(folder) / "arm9.bin"
+            binary.write_bytes(bytes(32))
+            argv = ["x", "--binary", str(binary), "--relocs", str(path), "--base-va", "0x02000000"]
+            with mock.patch.object(sys, "argv", argv), contextlib.redirect_stderr(io.StringIO()) as said:
+                self.assertEqual(main(), 1)
+            self.assertIn("add:", said.getvalue())
+            self.assertEqual(binary.read_bytes(), bytes(32))
 
 
 if __name__ == "__main__":

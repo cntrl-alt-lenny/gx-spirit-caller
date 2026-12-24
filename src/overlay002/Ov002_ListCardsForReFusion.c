@@ -1,0 +1,18 @@
+#include "game/ov002_duel.h"
+
+extern int Card_IsFusion(int unused0);
+extern int func_ov002_021c33e4(int a, int b, int c);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+
+void Ov002_ListCardsForReFusion(int player, int unused1, int unused2) {
+    int i;
+    i = 0;
+    if (data_ov002_022cf16c.players[player & 1].graveCount <= i) return;
+    do {
+        if (Card_IsFusion(data_ov002_022cf16c.players[player & 1].grave[i].id) != 0 &&
+            func_ov002_021c33e4(player, player, i) != 0) {
+            Ov002_AddToCardList(player, 14, i);
+        }
+        i++;
+    } while (i < data_ov002_022cf16c.players[player & 1].graveCount);
+}

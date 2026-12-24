@@ -11,18 +11,17 @@ typedef struct {
     u32 rest : 23;
 } S021ff3bc;
 
-/* Original caller supplies only r0 to the two-argument definition. */
-extern int func_ov002_021ff2cc();
-extern int func_ov002_021b939c(u32 key);
+extern int func_ov002_021ff2cc(void *, int);
+extern int Ov002_FindCard(u32 key);
 extern int func_ov002_021c3304(int a, int b, int c);
 extern void func_ov002_0227ab74(int a, Ov002CardWord *b, int c, int d, u32 e);
-int func_ov002_0222d2ac(S021ff3bc *p) {
+int func_ov002_0222d2ac(S021ff3bc *p, int arg1) {
     u32 result;
     int player, high;
     u16 upper, low;
     u8 kind;
-    if (func_ov002_021ff2cc(p) == 0) return 0;
-    result = func_ov002_021b939c(p->key);
+    if (func_ov002_021ff2cc(p, arg1) == 0) return 0;
+    result = Ov002_FindCard(p->key);
     low = result;
     upper = result >> 16;
     kind = low >> 8;

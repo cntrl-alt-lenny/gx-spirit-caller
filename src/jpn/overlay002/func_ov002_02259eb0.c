@@ -1,26 +1,25 @@
-/* func_ov002_02259eb0: 0x100-band readiness predicate — require the cf016c
- * global's +0xCF0 flag, that none of four 021b3dec(player, 11, code) queries
- * fire, and that neither player is 021bad9c-pending-without-021bd284. */
+/* If either player has card 0x16D4 active, that player needs a card of type 0x16
+ * in the graveyard as well as passing the four slot checks. */
 
 extern char data_ov002_022d008c[];
-extern int func_ov002_021b3dec(int player, int kind, int code);
-extern int func_ov002_021bad9c(int player, int code, int arg);
-extern int func_ov002_021bd284(int player, int code);
+extern int Ov002_SlotHasEffect(int player, int kind, int code);
+extern int Ov002_CountActiveCardsOf(int player, int code, int arg);
+extern int Ov002_CountInGraveByType(int player, int code);
 
 int func_ov002_02259eb0(int player) {
     if (*(int *)(data_ov002_022d008c + 0xCF0) == 0)
         return 0;
-    if (func_ov002_021b3dec(player, 0xB, 0x13EB) != 0)
+    if (Ov002_SlotHasEffect(player, 0xB, 0x13EB) != 0)
         return 0;
-    if (func_ov002_021b3dec(player, 0xB, 0x1475) != 0)
+    if (Ov002_SlotHasEffect(player, 0xB, 0x1475) != 0)
         return 0;
-    if (func_ov002_021b3dec(player, 0xB, 0x15F0) != 0)
+    if (Ov002_SlotHasEffect(player, 0xB, 0x15F0) != 0)
         return 0;
-    if (func_ov002_021b3dec(player, 0xB, 0x173F) != 0)
+    if (Ov002_SlotHasEffect(player, 0xB, 0x173F) != 0)
         return 0;
-    if (func_ov002_021bad9c(0, 0x16D4, -1) != 0 && func_ov002_021bd284(0, 0x16) == 0)
+    if (Ov002_CountActiveCardsOf(0, 0x16D4, -1) != 0 && Ov002_CountInGraveByType(0, 0x16) == 0)
         return 0;
-    if (func_ov002_021bad9c(1, 0x16D4, -1) != 0 && func_ov002_021bd284(1, 0x16) == 0)
+    if (Ov002_CountActiveCardsOf(1, 0x16D4, -1) != 0 && Ov002_CountInGraveByType(1, 0x16) == 0)
         return 0;
     return 1;
 }

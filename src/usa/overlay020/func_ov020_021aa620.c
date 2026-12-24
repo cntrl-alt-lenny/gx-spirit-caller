@@ -325,17 +325,17 @@ extern const char gOv020_ResultNumberFormat[];  /* "(%d)" in wide brackets */
 extern struct {
     char pad00[0x52];
     u16 held, pressed;
-} data_02104acc;                                /* the keys */
+} gKeys;                                /* the keys */
 extern struct {
     char pad00[0x3c];
     int result;                                 /* of the quiz: how many answers were right */
-} data_02103fcc;
+} gSharedState;
 extern struct {
     char pad00[0x1c];
     int heap;
 } data_02104e3c;
-extern Save data_02104e6c;
-extern TextState data_02102bb0;
+extern Save gSave;
+extern TextState gTextState;
 
 /* Memory and files. In spite of their names the Task_ functions are the allocator: PostLocked
  * allocates, Invoke and InvokeLocked free. */
@@ -348,49 +348,49 @@ extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_Invoke(void *block);
 extern void Task_InvokeLocked(void *block);
 extern void NNS_FndInitAllocatorForExpHeap(Allocator *allocator, int heap, int alignment);
-extern void *func_02006bf0(void *path, int align, int flags);   /* loads a file into new memory */
+extern void *File_Load(void *path, int align, int flags);   /* loads a file into new memory */
 extern void FS_InitFile(File *file);                              /* initialises */
 extern int FS_OpenFile(File *file, const char *path);             /* opens */
 extern int FS_SeekFile(File *file, int offset, int origin);       /* seeks */
-extern int func_02038a84(File *file, void *dest, int size);         /* reads */
+extern int File_Read(File *file, void *dest, int size);         /* reads */
 extern int FS_CloseFile(File *file);                               /* closes */
 
 /* Texts */
 extern char *STD_CopyString(char *dest, const char *src);
 extern int sprintf(char *dest, const char *format, ...);      /* sprintf */
-extern int func_0202ada4(int *gameText);        /* gives the texts of the game a place to live */
-extern void func_0202adc8(int language);        /* loads them */
-extern char *func_0202c06c(int id);             /* a text of the game */
-extern void func_02001a14(int fonts);           /* loads fonts, one bit for each */
-extern void func_02001ba8(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
-extern void func_02001c78(u32 colour, u32 shadow);
-extern void func_02001cec(TextState *text, int width, int height);  /* starts an area of tiles */
-extern void func_02001d48(int language);        /* 0 for Japanese letters */
-extern void func_02001e20(TextState *text, int *x, int *y);         /* where the text ended */
-extern int func_02001e3c(TextState *text);      /* did all of it fit? */
-extern int func_02005488(char *string, int size);                   /* the width in pixels */
-extern int func_02004f9c(TextState *text, char *string, int x, int y, int size);    /* measures */
-extern void func_02004fcc(TextState *text, char *string, char *dest, int x, int y, int size);
-extern void func_0200506c(TextState *text, char *string, char *dest, int x, int y, int size);
+extern int CardData_SetWork(int *gameText);        /* gives the texts of the game a place to live */
+extern void CardData_Load(int language);        /* loads them */
+extern char *GameText_Get(int id);             /* a text of the game */
+extern void Text_LoadHalfWidthFonts(int fonts);           /* loads fonts, one bit for each */
+extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
+extern void Text_SetColours(u32 colour, u32 shadow);
+extern void Text_InitArea(TextState *text, int width, int height);  /* starts an area of tiles */
+extern void Text_SetLanguage(int language);        /* 0 for Japanese letters */
+extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where the text ended */
+extern int Text_IsFinished(TextState *text);      /* did all of it fit? */
+extern int Text_GetWidth(char *string, int size);                   /* the width in pixels */
+extern int Text_Measure(TextState *text, char *string, int x, int y, int size);    /* measures */
+extern void Text_DrawWithDropShadow(TextState *text, char *string, char *dest, int x, int y, int size);
+extern void Text_DrawWithOutline(TextState *text, char *string, char *dest, int x, int y, int size);
 
 /* Touch screen */
-extern void func_020060f4(int *x, int *y);      /* the touched point */
-extern u32 func_02006148(void);                 /* touched since the last frame */
-extern void *func_02006190(void);               /* touched now */
-extern u32 func_02006160(void);                 /* let go since the last frame */
+extern void Touch_GetPoint(int *x, int *y);      /* the touched point */
+extern u32 Touch_IsPressed(void);                 /* touched since the last frame */
+extern void *Touch_IsHeldRaw(void);               /* touched now */
+extern u32 Touch_IsReleased(void);                 /* let go since the last frame */
 
 /* Sound */
-extern int func_020371b8(int sound, int b, int c, int d);   /* plays a sound effect */
-extern int func_0203737c(int music, int b, int c, int d);   /* starts music */
-extern int func_02036540(u32 group, int frames);            /* fades a group of sounds out */
+extern int Sound_PlayEffect(int sound, int b, int c, int d);   /* plays a sound effect */
+extern int Sound_PlayMusic(int music, int b, int c, int d);   /* starts music */
+extern int Sound_FadeOut(u32 group, int frames);            /* fades a group of sounds out */
 
 /* Backgrounds and sprites */
-extern int func_0201d428(BackgroundLoad *load);             /* clears a request */
-extern int func_0201e564(BackgroundLoad *load);             /* does what it says */
-extern void *func_0201ed58(void **picture, int file);       /* loads an ncgr file */
-extern void *func_0201ed90(void **colours, int file);       /* loads an nclr file */
-extern int func_0201ed20(AnimationBank **bank, int file);   /* loads an nanr file */
-extern int func_0201ece8(CellBank **bank, int file);        /* loads an ncer file */
+extern int GraphicsLoad_Init(BackgroundLoad *load);             /* clears a request */
+extern int GraphicsLoad_Run(BackgroundLoad *load);             /* does what it says */
+extern void *SpriteFile_LoadPicture(void **picture, int file);       /* loads an ncgr file */
+extern void *SpriteFile_LoadPalette(void **colours, int file);       /* loads an nclr file */
+extern int SpriteFile_LoadAnimations(AnimationBank **bank, int file);   /* loads an nanr file */
+extern int SpriteFile_LoadCells(CellBank **bank, int file);        /* loads an ncer file */
 extern void NNS_G2dInitImageProxy(int *proxy);
 extern void NNS_G2dInitImagePaletteProxy(int *proxy);
 extern void NNS_G2dLoadImage1DMapping(void *picture, int offset, int vram, int *proxy);   /* to video memory */
@@ -415,8 +415,8 @@ extern char *Vram_GetBankBaseCD(void);          /* tiles of BG0 of the sub engin
 extern void *G2S_GetBG0ScrPtr(void);               /* map of BG0 of the sub engine */
 extern int G2_GetBG1CharPtr(void);                 /* tiles of BG1 of the main engine */
 extern void *G2_GetBG1ScrPtr(void);               /* map of BG1 of the main engine */
-extern void func_02005910(void);                /* resets the video memory and the scrolling */
-extern void func_02005be0(int engines);
+extern void Screen_Reset(void);                /* resets the video memory and the scrolling */
+extern void SpriteList_Create(int engines);
 extern void GXx_SetMasterBrightness_(u16 *reg, int value); /* brightness, -16 (black) to 16 */
 extern void GX_SetGraphicsMode(u32 display, u32 bgMode, u32 use3d);
 extern void GX_DispOn(void);                /* main engine on */
@@ -460,7 +460,7 @@ int Ov020_ReadQuizText(int question, int part, char *dest) {
         FS_OpenFile(&file, path);
         FS_SeekFile(&file, offset, 0);
         DC_FlushRange(dest, 0x200);
-        func_02038a84(&file, dest, size);
+        File_Read(&file, dest, size);
         FS_CloseFile(&file);
     }
 
@@ -470,7 +470,7 @@ int Ov020_ReadQuizText(int question, int part, char *dest) {
 int Ov020_IsTouchInRect(int left, int top, int width, int height) {
     int x, y;
 
-    func_020060f4(&x, &y);
+    Touch_GetPoint(&x, &y);
     if (x >= left && y >= top && x <= left + width && y <= top + height) {
         return 1;
     }
@@ -528,16 +528,16 @@ u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, int cell, int *po
 /* Loads the cursor, a layer in front of the others, and keeps a copy of its colours. */
 void Ov020_LoadCursorBg(void) {
     BackgroundLoad load;
-    void *file = func_02006bf0(gOv020_BgFiles[BACKGROUND_CURSOR], 4, 0);
+    void *file = File_Load(gOv020_BgFiles[BACKGROUND_CURSOR], 4, 0);
 
-    func_0201d428(&load);
+    GraphicsLoad_Init(&load);
     load.layer = (load.layer & ~LAYER_MASK) | LAYER_BG2;
     load.unk18 = load.unk18 & ~EXTENDED_SLOT(7);
     load.file = file;
     load.tileOffset = 0x20;
     load.paletteOffset = CURSOR_PALETTE * 0x20;
     load.layer = load.layer & ~EXTENDED_PALETTE;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(file);
     MIi_CpuCopy16(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.cursorColours, 0x20);
 }
@@ -577,14 +577,14 @@ void Ov020_UpdateCursor(int answer) {
 
 void Ov020_LoadUpperBg(void) {
     BackgroundLoad load;
-    void *file = func_02006bf0(gOv020_BgFiles[BACKGROUND_UPPER], 4, 0);
+    void *file = File_Load(gOv020_BgFiles[BACKGROUND_UPPER], 4, 0);
 
-    func_0201d428(&load);
+    GraphicsLoad_Init(&load);
     load.layer = (load.layer & ~LAYER_MASK) | LAYER_DB_BG3;
     load.unk18 = (load.unk18 & ~EXTENDED_SLOT(7)) | EXTENDED_SLOT(3);
     load.file = file;
     load.layer = load.layer | EXTENDED_PALETTE;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(file);
 }
 
@@ -594,16 +594,16 @@ void Ov020_LoadAnswerBg0(int answers) {
     void *file;
 
     if (answers == 3) {
-        file = func_02006bf0(gOv020_BgFiles[BACKGROUND_THREE_ANSWERS_FRONT], 4, 0);
+        file = File_Load(gOv020_BgFiles[BACKGROUND_THREE_ANSWERS_FRONT], 4, 0);
     } else {
-        file = func_02006bf0(gOv020_BgFiles[BACKGROUND_FOUR_ANSWERS_FRONT], 4, 0);
+        file = File_Load(gOv020_BgFiles[BACKGROUND_FOUR_ANSWERS_FRONT], 4, 0);
     }
-    func_0201d428(&load);
+    GraphicsLoad_Init(&load);
     load.layer = load.layer & ~LAYER_MASK;      /* LAYER_BG0 */
     load.unk18 = (load.unk18 & ~EXTENDED_SLOT(7)) | EXTENDED_SLOT(2);
     load.file = file;
     load.layer = load.layer | EXTENDED_PALETTE;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(file);
 }
 
@@ -613,18 +613,18 @@ void Ov020_LoadAnswerBg3(int answers) {
     void *file;
 
     if (answers == 3) {
-        file = func_02006bf0(gOv020_BgFiles[BACKGROUND_THREE_ANSWERS_BACK], 4, 0);
+        file = File_Load(gOv020_BgFiles[BACKGROUND_THREE_ANSWERS_BACK], 4, 0);
     } else {
-        file = func_02006bf0(gOv020_BgFiles[BACKGROUND_FOUR_ANSWERS_BACK], 4, 0);
+        file = File_Load(gOv020_BgFiles[BACKGROUND_FOUR_ANSWERS_BACK], 4, 0);
     }
-    func_0201d428(&load);
+    GraphicsLoad_Init(&load);
     load.layer = (load.layer & ~LAYER_MASK) | LAYER_BG3;
     load.unk18 = load.unk18 & ~EXTENDED_SLOT(7);
     load.file = file;
     load.layer = load.layer & ~EXTENDED_PALETTE;
     load.tileOffset = 0;
     load.paletteOffset = 13 * 0x20;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(file);
 }
 
@@ -637,16 +637,16 @@ void Ov020_DrawTitle(void) {
 
     Fill32(0, title, 0x40);
     if (gOv020_Quiz.round <= ROUNDS) {
-        sprintf(title, func_0202c06c(TEXT_QUESTION_NUMBER), q->round);
+        sprintf(title, GameText_Get(TEXT_QUESTION_NUMBER), q->round);
     } else {
-        STD_CopyString(title, func_0202c06c(TEXT_RESULT));
+        STD_CopyString(title, GameText_Get(TEXT_RESULT));
     }
-    func_02001cec(&data_02102bb0, TITLE_COLUMNS, TITLE_ROWS);
-    func_02001d48(data_02104e6c.language);
-    data_02102bb0.unk20_23 = 0;
-    width = func_02005488(title, 14);
-    func_02001c78(15, 1);
-    func_0200506c(&data_02102bb0, title, tiles + TITLE_TILE * 0x20,
+    Text_InitArea(&gTextState, TITLE_COLUMNS, TITLE_ROWS);
+    Text_SetLanguage(gSave.language);
+    gTextState.unk20_23 = 0;
+    width = Text_GetWidth(title, 14);
+    Text_SetColours(15, 1);
+    Text_DrawWithOutline(&gTextState, title, tiles + TITLE_TILE * 0x20,
         (TITLE_COLUMNS * 8 - width) >> 1, 4, 14);
 }
 
@@ -701,24 +701,24 @@ void Ov020_DrawQuestion(int question) {
     Ov020_ExpandNameCodes(text, (signed char *)rawText);
 
     /* Measure how many rows of tiles it takes. */
-    func_02001cec(&data_02102bb0, QUESTION_COLUMNS, 0x100);
-    func_02001d48(data_02104e6c.language);
-    data_02102bb0.unk20_23 = 0;
-    data_02102bb0.unk24_8 = 1;
-    data_02102bb0.unk24_12 = 1;
-    func_02004f9c(&data_02102bb0, text, 1, 1, 14);
-    func_02001e20(&data_02102bb0, &endX, &endY);
+    Text_InitArea(&gTextState, QUESTION_COLUMNS, 0x100);
+    Text_SetLanguage(gSave.language);
+    gTextState.unk20_23 = 0;
+    gTextState.unk24_8 = 1;
+    gTextState.unk24_12 = 1;
+    Text_Measure(&gTextState, text, 1, 1, 14);
+    Text_GetEndPoint(&gTextState, &endX, &endY);
     if (endX > 1) {
         endY += 14;
     }
     q->questionRows = (endY + 7) >> 3;
 
-    func_02001cec(&data_02102bb0, QUESTION_COLUMNS, q->questionRows);
-    func_02001d48(data_02104e6c.language);
-    func_02001c78(15, 1);
-    data_02102bb0.unk24_8 = 0;
-    data_02102bb0.unk24_12 = 0;
-    func_02004fcc(&data_02102bb0, text, tiles + QUESTION_TILE * 0x20, 1, 1, 14);
+    Text_InitArea(&gTextState, QUESTION_COLUMNS, q->questionRows);
+    Text_SetLanguage(gSave.language);
+    Text_SetColours(15, 1);
+    gTextState.unk24_8 = 0;
+    gTextState.unk24_12 = 0;
+    Text_DrawWithDropShadow(&gTextState, text, tiles + QUESTION_TILE * 0x20, 1, 1, 14);
     Task_InvokeLocked(text);
     Task_InvokeLocked(rawText);
 }
@@ -794,22 +794,22 @@ void Ov020_DrawAnswer(int place, int question, int answer) {
     Fill32(0, text, size);
     Ov020_ExpandNameCodes(text, (signed char *)rawText);
 
-    func_02001d48(data_02104e6c.language);
-    data_02102bb0.unk20_23 = 0;
-    if (func_02005488(text, 14) + 2 <= ANSWER_COLUMNS * 8) {
+    Text_SetLanguage(gSave.language);
+    gTextState.unk20_23 = 0;
+    if (Text_GetWidth(text, 14) + 2 <= ANSWER_COLUMNS * 8) {
         y = 9;
     } else {
         y = 1;
     }
-    func_02001cec(&data_02102bb0, ANSWER_COLUMNS, ANSWER_ROWS);
-    func_02001d48(data_02104e6c.language);
-    func_02001c78(15, 1);
+    Text_InitArea(&gTextState, ANSWER_COLUMNS, ANSWER_ROWS);
+    Text_SetLanguage(gSave.language);
+    Text_SetColours(15, 1);
     textSize = 14;
-    func_02004f9c(&data_02102bb0, text, 2, y, textSize);
-    if (func_02001e3c(&data_02102bb0) == 0) {
+    Text_Measure(&gTextState, text, 2, y, textSize);
+    if (Text_IsFinished(&gTextState) == 0) {
         textSize = 12;
     }
-    func_0200506c(&data_02102bb0, text, tiles + offset, 1, y, textSize);
+    Text_DrawWithOutline(&gTextState, text, tiles + offset, 1, y, textSize);
     Task_InvokeLocked(text);
     Task_InvokeLocked(rawText);
 }
@@ -873,9 +873,9 @@ void Ov020_DrawResultNumber(int round) {
     char text[12];
 
     gOv020_Quiz.questionRows = PAGE_ROWS;
-    func_02001cec(&data_02102bb0, QUESTION_COLUMNS, PAGE_ROWS);
-    func_02001d48(0);
-    func_02001c78(15, 1);
+    Text_InitArea(&gTextState, QUESTION_COLUMNS, PAGE_ROWS);
+    Text_SetLanguage(0);
+    Text_SetColours(15, 1);
     if (round < 0) {
         NNS_G2dInitImageProxy(gOv020_ImageProxy);
         NNS_G2dInitImagePaletteProxy(gOv020_PaletteProxy);
@@ -889,7 +889,7 @@ void Ov020_DrawResultNumber(int round) {
     }
     Fill32(0, text, 12);
     sprintf(text, gOv020_ResultNumberFormat, round + 1);
-    func_02004fcc(&data_02102bb0, text, tiles + QUESTION_TILE * 0x20,
+    Text_DrawWithDropShadow(&gTextState, text, tiles + QUESTION_TILE * 0x20,
         (round * 2 / ROUNDS) * 108 + 1, (round % 5) * 28 + 8, 14);
 }
 
@@ -930,10 +930,10 @@ void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
     void *pictureFile;
     void *coloursFile;
 
-    pictureFile = func_0201ed58(&picture, gOv020_SpriteNcgrFiles[set].file);
+    pictureFile = SpriteFile_LoadPicture(&picture, gOv020_SpriteNcgrFiles[set].file);
     NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv020_ImageProxy);
     Task_Invoke(pictureFile);
-    coloursFile = func_0201ed90(&colours, gOv020_SpriteNclrFiles[set].file);
+    coloursFile = SpriteFile_LoadPalette(&colours, gOv020_SpriteNclrFiles[set].file);
     NNS_G2dLoadPalette(colours, coloursOffset, vram, gOv020_PaletteProxy);
     Task_Invoke(coloursFile);
 }
@@ -942,8 +942,8 @@ void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
  * banks point into them. */
 void Ov020_LoadSpriteBanks(int set, void **animationFile, void **cellFile,
     AnimationBank **animationBank, CellBank **cellBank) {
-    *animationFile = (void *)func_0201ed20(animationBank, gOv020_SpriteNanrFiles[set].file);
-    *cellFile = (void *)func_0201ece8(cellBank, gOv020_SpriteNcerFiles[set].file);
+    *animationFile = (void *)SpriteFile_LoadAnimations(animationBank, gOv020_SpriteNanrFiles[set].file);
+    *cellFile = (void *)SpriteFile_LoadCells(cellBank, gOv020_SpriteNcerFiles[set].file);
 }
 
 void Ov020_FreeSpriteBanks(void **animationFile, void **cellFile) {
@@ -1086,7 +1086,7 @@ int Ov020_InitQuiz(void) {
     NNS_FndInitAllocatorForExpHeap(&gOv020_Allocator, data_02104e3c.heap, 4);
     NNS_G2dInitImageProxy(gOv020_ImageProxy);
     NNS_G2dInitImagePaletteProxy(gOv020_PaletteProxy);
-    func_02005910();
+    Screen_Reset();
 
     /* Clear the video memory, both lists of sprites and the palettes. */
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
@@ -1121,15 +1121,15 @@ int Ov020_InitQuiz(void) {
     }
 
     /* Texts: white, and grey for the wrong answers. */
-    func_02001a14(12);
-    func_02001ba8(BG_PALETTE(TEXT_PALETTE), 0x7fff, 0x421);
-    func_02001ba8(BG_PALETTE(DIMMED_PALETTE), 0x3def, 0x421);
-    func_02001ba8(DB_BG_PALETTE(TEXT_PALETTE), 0x7fff, 0x421);
-    func_0202ada4(gOv020_Quiz.gameText);
-    gOv020_Quiz.gameText[0] = data_02104e6c.language;
-    func_0202adc8(gOv020_Quiz.gameText[0]);
-    func_02005be0(1);
-    func_02005be0(2);
+    Text_LoadHalfWidthFonts(12);
+    Palette_MakeGradient(BG_PALETTE(TEXT_PALETTE), 0x7fff, 0x421);
+    Palette_MakeGradient(BG_PALETTE(DIMMED_PALETTE), 0x3def, 0x421);
+    Palette_MakeGradient(DB_BG_PALETTE(TEXT_PALETTE), 0x7fff, 0x421);
+    CardData_SetWork(gOv020_Quiz.gameText);
+    gOv020_Quiz.gameText[0] = gSave.language;
+    CardData_Load(gOv020_Quiz.gameText[0]);
+    SpriteList_Create(1);
+    SpriteList_Create(2);
 
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
@@ -1140,9 +1140,9 @@ int Ov020_InitQuiz(void) {
 
     /* With the right spirit some rounds have three answers instead of four. */
     easyRounds = 0;
-    if (ACTIVE_SPIRIT(data_02104e6c) == SPIRIT_EASIER) {
-        if (data_02104e6c.spirits[SPIRIT_EASIER].level != 1) {
-            if (data_02104e6c.spirits[SPIRIT_EASIER].level != 2) {
+    if (ACTIVE_SPIRIT(gSave) == SPIRIT_EASIER) {
+        if (gSave.spirits[SPIRIT_EASIER].level != 1) {
+            if (gSave.spirits[SPIRIT_EASIER].level != 2) {
                 easyRounds = 3;
             } else {
                 easyRounds = 10;
@@ -1175,17 +1175,17 @@ int Ov020_InitQuiz(void) {
         for (i = 1; i < QUESTION_NUMBERS; i++) {
             u32 mask = 1u << (i & 31);
             if (i >= FIRST_UNUSED_QUESTION && i <= LAST_UNUSED_QUESTION) {
-                data_02104e6c.questionsSeen[i >> 5] &= ~mask;
-                data_02104e6c.questionsSolved[i >> 5] &= ~mask;
-            } else if (!(data_02104e6c.questionsSeen[i >> 5] & mask)) {
+                gSave.questionsSeen[i >> 5] &= ~mask;
+                gSave.questionsSolved[i >> 5] &= ~mask;
+            } else if (!(gSave.questionsSeen[i >> 5] & mask)) {
                 *cur++ = i;
                 counts[0]++;
             }
         }
         if (counts[0] < ROUNDS) {
             for (i = 1; i < QUESTION_NUMBERS; i++) {
-                if ((data_02104e6c.questionsSeen[i >> 5] & (1u << (i & 31)))
-                    && !(data_02104e6c.questionsSolved[i >> 5] & (1u << (i & 31)))) {
+                if ((gSave.questionsSeen[i >> 5] & (1u << (i & 31)))
+                    && !(gSave.questionsSolved[i >> 5] & (1u << (i & 31)))) {
                     *cur++ = i;
                     counts[1]++;
                 }
@@ -1193,8 +1193,8 @@ int Ov020_InitQuiz(void) {
         }
         if (counts[0] + counts[1] < ROUNDS) {
             for (i = 1; i < QUESTION_NUMBERS; i++) {
-                if ((data_02104e6c.questionsSeen[i >> 5] & (1u << (i & 31)))
-                    && (data_02104e6c.questionsSolved[i >> 5] & (1u << (i & 31)))) {
+                if ((gSave.questionsSeen[i >> 5] & (1u << (i & 31)))
+                    && (gSave.questionsSolved[i >> 5] & (1u << (i & 31)))) {
                     *cur++ = i;
                     counts[2]++;
                 }
@@ -1349,7 +1349,7 @@ int Ov020_FadeInQuiz(void) {
         GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
         GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
         q->phase = PHASE_CLEAR;
-        func_0203737c(0x1b, 1, 0, -1);
+        Sound_PlayMusic(0x1b, 1, 0, -1);
         done = 1;
     }
     return done;
@@ -1387,18 +1387,18 @@ int Ov020_RunQuizRounds(void) {
 
     /* The page button works in every phase. */
     q->turnPage = 0;
-    if (func_02006148()) {
+    if (Touch_IsPressed()) {
         if (q->hasPages == 1 && q->answerTouched == 0 && Ov020_IsTouchInRect(216, 0, 35, 25) == 1) {
             q->pageButtonTouched = 1;
             q->pageButtonDown = 1;
             q->turnPage = 1;
             touchHandled = 1;
         }
-    } else if (func_02006190()) {
+    } else if (Touch_IsHeldRaw()) {
         if (q->pageButtonTouched == 1) {
             q->pageButtonDown = Ov020_IsTouchInRect(216, 0, 35, 25) == 1 ? 1 : 0;
         }
-    } else if (func_02006160()) {
+    } else if (Touch_IsReleased()) {
         if (q->pageButtonTouched == 1) {
             q->pageButtonTouched = 0;
             q->pageButtonDown = 0;
@@ -1408,7 +1408,7 @@ int Ov020_RunQuizRounds(void) {
 
     /* The cursor follows the touch; letting go chooses the answer. */
     if (q->phase == PHASE_CHOOSE) {
-        if (func_02006148()) {
+        if (Touch_IsPressed()) {
             if (q->pageButtonTouched == 0 && q->answerTouched == 0) {
                 int answer = Ov020_GetTouchedAnswer();
                 if (answer != -1) {
@@ -1418,10 +1418,10 @@ int Ov020_RunQuizRounds(void) {
                     q->moveTimer = FRAMES(10);
                     q->answerTouched = 1;
                     touchHandled = 1;
-                    func_020371b8(SOUND_CURSOR, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 }
             }
-        } else if (func_02006190()) {
+        } else if (Touch_IsHeldRaw()) {
             touchHandled = 1;
             if (q->answerTouched == 1) {
                 int answer = Ov020_GetTouchedAnswer();
@@ -1431,10 +1431,10 @@ int Ov020_RunQuizRounds(void) {
                     q->moveLength = FRAMES(10);
                     q->moveTimer = FRAMES(10);
                     q->answerTouched = 1;
-                    func_020371b8(SOUND_CURSOR, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 }
             }
-        } else if (func_02006160()) {
+        } else if (Touch_IsReleased()) {
             if (q->answerTouched == 1) {
                 q->answerTouched = 0;
                 q->phaseDone = 1;
@@ -1445,34 +1445,34 @@ int Ov020_RunQuizRounds(void) {
 
     if (!touchHandled) {
         if (q->phase == PHASE_CHOOSE) {
-            if (data_02104acc.pressed & KEY_A) {
+            if (gKeys.pressed & KEY_A) {
                 q->answerTouched = 0;
                 q->phaseDone = 1;
             } else if (q->moveTimer == 0) {
                 int last = q->answerCounts[q->round - 1] - 1;
-                if ((data_02104acc.held & KEY_DOWN) && q->cursor < last) {
+                if ((gKeys.held & KEY_DOWN) && q->cursor < last) {
                     q->previousCursor = q->cursor;
                     q->cursor++;
                     q->moveLength = FRAMES(10);
                     q->moveTimer = FRAMES(10);
-                    func_020371b8(SOUND_CURSOR, -1, 0, 1);
-                } else if ((data_02104acc.held & KEY_UP) && q->cursor > 0) {
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                } else if ((gKeys.held & KEY_UP) && q->cursor > 0) {
                     q->previousCursor = q->cursor;
                     q->cursor--;
                     q->moveLength = FRAMES(10);
                     q->moveTimer = FRAMES(10);
-                    func_020371b8(SOUND_CURSOR, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
                 }
             }
         }
-        if (q->pageButtonTouched == 0 && q->hasPages == 1 && (data_02104acc.pressed & KEY_Y)) {
+        if (q->pageButtonTouched == 0 && q->hasPages == 1 && (gKeys.pressed & KEY_Y)) {
             q->turnPage = 1;
         }
     }
     if (q->turnPage == 1) {
         Ov020_HideQuestion();
         q->questionPage = Ov020_ShowQuestionPage(q->questionPage + 1);
-        func_020371b8(SOUND_CARD_OPEN, -1, 0, 1);
+        Sound_PlayEffect(SOUND_CARD_OPEN, -1, 0, 1);
     }
 
     out[0] = q->screens[0].sprites;
@@ -1504,7 +1504,7 @@ int Ov020_RunQuizRounds(void) {
         q->phaseTimer -= ONE_FRAME;
         if (q->phaseTimer <= 0) {
             q->phaseDone = 1;
-            func_020371b8(SOUND_QUESTION1, -1, 0, 1);
+            Sound_PlayEffect(SOUND_QUESTION1, -1, 0, 1);
         }
         break;
     case PHASE_FILL_TIME:
@@ -1513,7 +1513,7 @@ int Ov020_RunQuizRounds(void) {
             q->timeLeft = q->timeLimit;
             q->phaseTimer -= ONE_FRAME;
             if (q->phaseTimer <= 0) {
-                func_020371b8(SOUND_QUESTION2, -1, 0, 1);
+                Sound_PlayEffect(SOUND_QUESTION2, -1, 0, 1);
                 q->phaseDone = 1;
             }
         }
@@ -1552,7 +1552,7 @@ int Ov020_RunQuizRounds(void) {
             q->timeIsShort = 1;
         }
         if (previous != current && q->timeIsShort == 1) {
-            func_020371b8(SOUND_HURRY, -1, 0, 1);
+            Sound_PlayEffect(SOUND_HURRY, -1, 0, 1);
         }
         if (q->timeLeft < 0) {
             q->phaseDone = 1;
@@ -1585,14 +1585,14 @@ int Ov020_RunQuizRounds(void) {
                 if (q->answers[q->round - 1][i] > LAST_RIGHT_ANSWER) {
                     Ov020_ShowAnswerDimmed(q->answerCounts[q->round - 1], i);
                     if (i == q->chosen[q->round - 1]) {
-                        func_020371b8(SOUND_QUIZ_NO, -1, 0, 1);
+                        Sound_PlayEffect(SOUND_QUIZ_NO, -1, 0, 1);
                     }
                 } else if (i == q->chosen[q->round - 1]) {
-                    func_020371b8(SOUND_QUIZ_YES, -1, 0, 1);
+                    Sound_PlayEffect(SOUND_QUIZ_YES, -1, 0, 1);
                 }
             }
             if (q->chosen[q->round - 1] == NO_ANSWER) {
-                func_020371b8(SOUND_QUIZ_NO, -1, 0, 1);
+                Sound_PlayEffect(SOUND_QUIZ_NO, -1, 0, 1);
             }
         }
         for (i = 0; i < q->answerCounts[q->round - 1]; i++) {
@@ -1636,7 +1636,7 @@ int Ov020_RunQuizRounds(void) {
             q->moveTimer = 0;
             q->moveLength = 1;
             Ov020_DrawResultNumber(-1);
-            save = &data_02104e6c;
+            save = &gSave;
             for (i = 0; i < ROUNDS; i++) {
                 int question = q->questions[i];
                 save->questionsSeen[question >> 5] |= 1 << (question & 31);
@@ -1746,10 +1746,10 @@ int Ov020_RunQuizRounds(void) {
         case PHASE_ANSWERS: {
             int extra;
             q->cursorVisible = 1;
-            if (ACTIVE_SPIRIT(data_02104e6c) != SPIRIT_MORE_TIME) {
+            if (ACTIVE_SPIRIT(gSave) != SPIRIT_MORE_TIME) {
                 extra = 0;
             } else {
-                u16 level = data_02104e6c.spirits[SPIRIT_MORE_TIME].level;
+                u16 level = gSave.spirits[SPIRIT_MORE_TIME].level;
                 if (level != 1) {
                     extra = level != 2 ? 180 : 720;
                 } else {
@@ -1769,7 +1769,7 @@ int Ov020_RunQuizRounds(void) {
                 q->cursorVisible = 0;
             } else {
                 q->chosen[q->round - 1] = q->cursor;
-                func_020371b8(SOUND_DECIDE, -1, 0, 1);
+                Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
             }
             setPhaseLength(FRAMES(90));
             q->phase = PHASE_CHOSEN;
@@ -1789,8 +1789,8 @@ int Ov020_RunQuizRounds(void) {
         case PHASE_RESULT:
             q->phase = PHASE_FADE_OUT;
             setPhaseLength(FRAMES(60));
-            func_02036540(0x08f00000, 60);
-            func_02036540(0x08f00003, 60);
+            Sound_FadeOut(0x08f00000, 60);
+            Sound_FadeOut(0x08f00003, 60);
             done = 1;
             break;
         }
@@ -1853,17 +1853,17 @@ int Ov020_FinishQuiz(void) {
         animationFile++;
     }
 
-    data_02103fcc.result = 0;
+    gSharedState.result = 0;
     for (i = 0; i < ROUNDS; i++) {
         /* chosen can be NO_ANSWER here, which reads far beyond the table. */
         if (q->answers[i][q->chosen[i]] <= LAST_RIGHT_ANSWER) {
-            data_02103fcc.result++;
+            gSharedState.result++;
         }
     }
-    if (data_02103fcc.result == ROUNDS) {
-        Save *save = &data_02104e6c;
+    if (gSharedState.result == ROUNDS) {
+        Save *save = &gSave;
         PlayerTitle_Unlock(TITLE_STUDY_KING);
-        if (data_02104e6c.perfectQuizzes < 0x7fff) {
+        if (gSave.perfectQuizzes < 0x7fff) {
             save->perfectQuizzes++;
         }
         if (save->perfectQuizzes >= 10) {

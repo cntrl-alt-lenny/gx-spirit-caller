@@ -8,7 +8,7 @@ typedef struct {
 } Obj;
 
 extern int func_ov002_02292754(Obj *obj, int arg);
-extern int func_ov002_02257b48(Obj *obj, int arg);
+extern int Ov002_CanActivateEffect(Obj *obj, int arg);
 
 int func_ov002_0229282c(Obj *obj, int arg)
 {
@@ -18,7 +18,7 @@ int func_ov002_0229282c(Obj *obj, int arg)
             return 0;
         }
         obj->mode = 3;
-        r = func_ov002_02257b48(obj, arg);
+        r = Ov002_CanActivateEffect(obj, arg);
         obj->mode = 0;
         return r;
     }

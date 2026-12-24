@@ -5,18 +5,18 @@
 int Ov012_FinishRoom(void) {
     Room *room = &gOv012_Room;
 
-    data_021040ac.result = OBJECT_NONE;
-    data_021040ac.choice = 0;
-    if (func_ov000_021ac760(gOv012_Room.buttons) != 0) {
-        data_021040ac.result = OBJECT_PDA;
-        data_021040ac.choice = PDA_MAIL;
-    } else if (func_02018b48() == 0) {
+    gSharedState.result = OBJECT_NONE;
+    gSharedState.choice = 0;
+    if (Ov000_IsButtonChosen(gOv012_Room.buttons) != 0) {
+        gSharedState.result = OBJECT_PDA;
+        gSharedState.choice = PDA_MAIL;
+    } else if (SysWork_GetNextScene() == 0) {
         if (room->object == OBJECT_CHEST) {
-            data_021040ac.choice = 0;
+            gSharedState.choice = 0;
         } else {
-            data_021040ac.choice = func_ov000_021ae4ac();
+            gSharedState.choice = Ov000_GetMenuChoice();
         }
-        data_021040ac.result = room->object;
+        gSharedState.result = room->object;
     }
     Ov012_FreeRoom();
     return 1;

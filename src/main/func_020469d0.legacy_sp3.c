@@ -3,11 +3,11 @@ typedef struct {
     unsigned int flags;
 } Ctx_020469d0;
 
-extern Ctx_020469d0 *data_0219daec;
+extern Ctx_020469d0 *gDwcControl;
 extern int func_02046718(int);
 
 int func_020469d0(int a0) {
-    Ctx_020469d0 *ctx = data_0219daec;
+    Ctx_020469d0 *ctx = gDwcControl;
 
     if (ctx == 0) {
         return 0;

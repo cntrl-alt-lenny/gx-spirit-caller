@@ -1,5 +1,5 @@
 /* func_ov002_02202794: returns 1 iff bits 26..31 of halfword at +0x2 differ from 0x23.
- * Same shape as func_ov002_02201c84 but with `!=` (movne #1 / moveq #0).
+ * Same shape as Ov002_CanActivateArmoredGlass but with `!=` (movne #1 / moveq #0).
  *
  *     ldrh r0, [r0, #0x2]
  *     mov  r0, r0, lsl #0x14

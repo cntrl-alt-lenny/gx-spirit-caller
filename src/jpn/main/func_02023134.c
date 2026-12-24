@@ -4,15 +4,15 @@ typedef struct {
     Entry entries[0x90];
     short end, start;
 } Block;
-extern Block data_02197354;
+extern Block gScriptShared;
 extern void Task_Invoke(void *p);
 
 int func_02023134(void) {
-    Block *block = &data_02197354;
+    Block *block = &gScriptShared;
     Entry *e;
-    short index = data_02197354.start;
+    short index = gScriptShared.start;
 
-    if (index != data_02197354.end) {
+    if (index != gScriptShared.end) {
         do {
             e = &block->entries[index];
             if (e->data != 0) {

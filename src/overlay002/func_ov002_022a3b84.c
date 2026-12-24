@@ -4,14 +4,14 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
 typedef struct { int state, index, step, timer; } Sequence;
-extern int func_02037208(int, int, int, int);
+extern int Sound_PlayEffect(int, int, int, int);
 extern void func_0208b0f0(int, int, int);
 extern void MTX_Rot22_(int, int, int);
 extern void MTX_ScaleApply22(int *, int *, int, int);
 extern void func_0208e2f4(volatile u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern void func_ov002_022a57b8(int *, unsigned int, int);
-extern const short data_020bef80[];
+extern const short gSinCosTable[];
 extern char data_ov002_022d0fb4[];
 extern char data_ov002_022d0fc4[];
 void func_ov002_022a3b84(Sequence *p) {
@@ -19,7 +19,7 @@ void func_ov002_022a3b84(Sequence *p) {
     int t, left, scale;
     switch (p->step) {
     case 0:
-        if (p->timer == 0) func_02037208(0x8a, -1, 0, 1);
+        if (p->timer == 0) Sound_PlayEffect(0x8a, -1, 0, 1);
         {
             int index;
             t = p->timer;
@@ -27,7 +27,7 @@ void func_ov002_022a3b84(Sequence *p) {
             p->timer++;
             scale = 0x1000 - left * 3072 / 16;
             index = ((u16)((t << 16) / 8) >> 4) * 2;
-            MTX_Rot22_((int)&m, data_020bef80[index], data_020bef80[index + 1]);
+            MTX_Rot22_((int)&m, gSinCosTable[index], gSinCosTable[index + 1]);
         }
         MTX_ScaleApply22(m._, m._, scale, scale);
         G2x_SetBGyAffine_((u32)data_ov002_022d0fb4, &m, 128, 20, 0, -56);

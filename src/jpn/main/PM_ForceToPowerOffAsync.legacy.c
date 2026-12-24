@@ -8,8 +8,8 @@
 #include <nitro/pm.h>
 
 extern int PM_GetLCDPower(void);
-extern void PM_GetBackLight(int *out1, int *out2);
-extern void func_0209ae54(int a, int b);
+extern int PM_GetBackLight(int *out1, int *out2);
+extern int func_0209ae54(int a, int b);
 extern int PM_SendUtilityCommandAsync(int a, void *b, void *c);
 
 int PM_ForceToPowerOffAsync(void *param0, void *param1)

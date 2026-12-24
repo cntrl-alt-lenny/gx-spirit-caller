@@ -37,7 +37,7 @@ int Ov003_PlayJanken(Janken *janken) {
         }
         break;
     case STEP_START:
-        switch (data_02103fcc.firstPlayer) {
+        switch (gSharedState.firstPlayer) {
         case FIRST_PLAYER_PLAYER_SAYS:
             data->result = 1;
             janken->step = STEP_ORDER_IN;
@@ -50,17 +50,17 @@ int Ov003_PlayJanken(Janken *janken) {
             janken->step = STEP_COINS_IN;
             break;
         }
-        func_0201d428(&load);
-        load.file = func_02006bf0(gOv003_PathKatiBosi, 4, 0);
+        GraphicsLoad_Init(&load);
+        load.file = File_Load(gOv003_PathKatiBosi, 4, 0);
         load.tileOffset = STAR_TILES;
         load.paletteOffset = 0x80;
-        if (data_02104b60[data_02103fcc.player] != 0) {
+        if (data_02104b60[gSharedState.player] != 0) {
             load.layer = LAYER_DB_BG1;
-            func_0201e564(&load);
+            GraphicsLoad_Run(&load);
         }
-        if (data_02104b60[1 - data_02103fcc.player] != 0) {
+        if (data_02104b60[1 - gSharedState.player] != 0) {
             load.layer = LAYER_BG1;
-            func_0201e564(&load);
+            GraphicsLoad_Run(&load);
             /* The file is only freed here, not when the opponent has won nothing yet. */
             Task_Invoke(load.file);
         }
@@ -81,17 +81,17 @@ int Ov003_PlayJanken(Janken *janken) {
     case STEP_HAND_CHOSEN:
         janken->timer += (janken->timer < 256) * 8;
         if (janken->timer >= 256) {
-            if (func_02034734() != LINK_NONE) {
+            if (Link_GetKind() != LINK_NONE) {
                 message[0] = MESSAGE_HAND;
                 message[1] = data->playerHand;
-                func_02034838(MESSAGE_CHANNEL, message, sizeof(message));
+                Link_Send(MESSAGE_CHANNEL, message, sizeof(message));
             }
             janken->step = STEP_COIN_TO_EDGE;
             janken->timer = 0;
         }
         break;
     case STEP_COIN_TO_EDGE:
-        if (func_02034734() != LINK_NONE && data->handReceived == 0) {
+        if (Link_GetKind() != LINK_NONE && data->handReceived == 0) {
             break;
         }
         janken->timer++;
@@ -106,7 +106,7 @@ int Ov003_PlayJanken(Janken *janken) {
         break;
     case STEP_TURN_COIN:
         if (janken->timer == 0) {
-            if (func_02034734() != LINK_NONE) {
+            if (Link_GetKind() != LINK_NONE) {
                 if (data->handReceived) {
                     /* The hand is there. */
                 } else {
@@ -205,11 +205,11 @@ int Ov003_PlayJanken(Janken *janken) {
         break;
     case STEP_WAIT:
         if (janken->timer == 0) {
-            if (func_02034734() == LINK_NONE) {
+            if (Link_GetKind() == LINK_NONE) {
                 data->opponentDone = 1;
             } else {
                 doneMessage = MESSAGE_DONE;
-                func_02034838(MESSAGE_CHANNEL, &doneMessage, sizeof(doneMessage));
+                Link_Send(MESSAGE_CHANNEL, &doneMessage, sizeof(doneMessage));
             }
         }
         janken->timer += (janken->timer < 256) * 4;

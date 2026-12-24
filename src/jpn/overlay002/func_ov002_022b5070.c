@@ -4,18 +4,18 @@
 extern char data_020ce2a0[];
 
 extern int func_0208ce70(void);
-extern void *func_02021174(void *p);
-extern int func_02021428(int *p);
-extern int func_020221f8(int idx);
-extern int func_020221e0(unsigned int idx, unsigned int v);
-extern void func_02021278(void *p);
-extern void func_0202c96c(int arg1);
+extern void *Script_Open(void *p);
+extern int Script_Start(int *p);
+extern int Script_GetSharedValue(int idx);
+extern int Script_SetSharedValue(unsigned int idx, unsigned int v);
+extern int Script_Close(void *p);
+extern void CardText_SetVisible(int arg1);
 
 /* func_ov002_022b5070: arg1!=0 arms audio channel 0x60 + a full sound-hw
  * reset sequence (SOUNDCNT clear, master-vol registers, BG2/3 affine
- * param regs) and (re)creates obj->f0 via 02021174 if unset; arg1==0
- * tears down obj->f0 via 02021278 if set. Both paths converge on a
- * table[0] flag toggle (bit 2, set vs clear) and a final 0202c96c(arg1).
+ * param regs) and (re)creates obj->f0 via Script_Open if unset; arg1==0
+ * tears down obj->f0 via Script_Close if set. Both paths converge on a
+ * table[0] flag toggle (bit 2, set vs clear) and a final CardText_SetVisible(arg1).
  */
 void func_ov002_022b5070(void *r0arg, int arg1) {
     int *obj = r0arg;
@@ -42,24 +42,24 @@ void func_ov002_022b5070(void *r0arg, int arg1) {
             (*(volatile unsigned short *)0x0400000e & 0x43) | 0xf00;
 
         if (*obj == 0) {
-            *obj = (int)func_02021174(data_020ce2a0);
+            *obj = (int)Script_Open(data_020ce2a0);
         }
 
-        func_02021428((int *)*obj);
+        Script_Start((int *)*obj);
         {
-            int v = func_020221f8(0);
-            func_020221e0(0, v | 4);
+            int v = Script_GetSharedValue(0);
+            Script_SetSharedValue(0, v | 4);
         }
     } else {
         if (*obj != 0) {
-            func_02021278((void *)*obj);
+            Script_Close((void *)*obj);
             *obj = 0;
         }
         {
-            int v = func_020221f8(0);
-            func_020221e0(0, v & ~4);
+            int v = Script_GetSharedValue(0);
+            Script_SetSharedValue(0, v & ~4);
         }
     }
 
-    func_0202c96c(arg1);
+    CardText_SetVisible(arg1);
 }

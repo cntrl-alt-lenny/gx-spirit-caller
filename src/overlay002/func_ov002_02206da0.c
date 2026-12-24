@@ -1,9 +1,9 @@
 /* func_ov002_02206da0: ability-gated slot lookup. self->f4 bits[6:14] is
- * an ability id passed to func_ov002_021ca5bc; self->f2 bits[6:11] must be
+ * an ability id passed to Ov002_GoesToGrave; self->f2 bits[6:11] must be
  * type 0x16 or 0x1b. self->f_14 is a packed F14Word validated
  * against self->f2's player bit plus 4 more field checks, then its
  * slot_id (bits 0-8) indexes the duel's records for a 13-bit node id
- * passed to func_0202df78.
+ * passed to Card_HasSameName.
  *
  * Bit positions re-derived directly from the lsl/lsr shift amounts in
  * the .s (not copied from the campaign dossier's prose, which had two
@@ -45,12 +45,12 @@ typedef struct {
     F14Word f14;   /* +0x14 */
 } Self02206da0;
 
-extern int func_ov002_021ca5bc(int ability);
-extern int func_0202df78(int id, int code);
+extern int Ov002_GoesToGrave(int ability);
+extern int Card_HasSameName(int id, int code);
 
 int func_ov002_02206da0(Self02206da0 *self)
 {
-    if (!func_ov002_021ca5bc(self->f4.ability)) {
+    if (!Ov002_GoesToGrave(self->f4.ability)) {
         return 0;
     }
 
@@ -76,7 +76,7 @@ int func_ov002_02206da0(Self02206da0 *self)
 
     {
         Ov002CardRecord *node = &data_ov002_022cf16c.records[self->f14.slot_id];
-        return func_0202df78(node->id, 0x1691);
+        return Card_HasSameName(node->id, 0x1691);
     }
 
 fail:

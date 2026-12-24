@@ -2,8 +2,8 @@
 
 typedef struct { unsigned short pad; unsigned short side:1; } Self;
 
-extern int func_0202e1e0(int x);
-extern int func_02030538(int a);
+extern int Card_IsMonster(int x);
+extern int Card_IsSpecialSummonOnly(int a);
 extern int func_ov002_021c37e4(int side, int index);
 int func_ov002_022967f0(Self *self) {
     unsigned i;
@@ -13,7 +13,7 @@ int func_ov002_022967f0(Self *self) {
     if (i < data_ov002_022cf08c.players[self->side & 1].handCount) {
         do {
             int id = data_ov002_022cf08c.players[self->side & 1].hand[i].id;
-            if (func_0202e1e0(id) != 0 && func_02030538(id) == 0) {
+            if (Card_IsMonster(id) != 0 && Card_IsSpecialSummonOnly(id) == 0) {
                 Ov002CardWord *slot = &data_ov002_022cf08c.players[self->side & 1].hand[i];
                 if (func_ov002_021c37e4(self->side, slot->index * 2 + slot->player) >= 5)
                     return 1;

@@ -4,8 +4,8 @@ typedef struct {
     int w[3];
 } Tmp;
 extern void GetRegionOfMBlock(Tmp *t, int a);
-extern void RemoveMBlock(void *list, int a);
-extern void RecycleRegion(void *list, Tmp *t);
+extern int RemoveMBlock(void *list, int a);
+extern int RecycleRegion(void *list, Tmp *t);
 
 void NNS_FndFreeToExpHeap(char *o, int p) {
     Tmp t;

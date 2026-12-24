@@ -1,6 +1,6 @@
 /* NNS_SndArcGetFileOffset: clone of NNS_SndArcGetFileAddress; reads field at +0xc instead of +0x14.
  *
- *     ldr   r1, .L_02089130           ; data_021a5800
+ *     ldr   r1, .L_02089130           ; gSndArcCurrent
  *     ldr   r1, [r1, #0x0]
  *     ldr   r2, [r1, #0x84]
  *     ldr   r1, [r2, #0x8]
@@ -11,10 +11,10 @@
  *     bx    lr
  */
 
-extern char *data_021a5800;
+extern char *gSndArcCurrent;
 
 unsigned int NNS_SndArcGetFileOffset(unsigned int idx) {
-    char *base = data_021a5800;
+    char *base = gSndArcCurrent;
     char *arr  = *(char **)(base + 0x84);
     if (idx >= *(unsigned int *)(arr + 0x8)) return 0;
     return *(unsigned int *)(arr + idx * 0x10 + 0xc);

@@ -1,5 +1,5 @@
 /* WcmSearchIndexedApList: find the list node whose key (offset 4) equals key, in the
- * list headed at data_021a07ac + 0x2270 (only once the table is populated). */
+ * list headed at gWcmWork + 0x2270 (only once the table is populated). */
 #include <nitro/wcm.h>
 
 typedef struct Node Node;

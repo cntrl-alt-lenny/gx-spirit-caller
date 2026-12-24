@@ -60,8 +60,8 @@ data_021a845c:
         .global data_021a8460
 data_021a8460:
         .space 0x60
-        .global data_021a84c0
-data_021a84c0:
+        .global gCartridgeState
+gCartridgeState:
         .space 0x620
         .global data_021a8ae0
 data_021a8ae0:

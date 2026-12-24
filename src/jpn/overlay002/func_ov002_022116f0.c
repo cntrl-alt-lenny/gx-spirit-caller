@@ -13,9 +13,9 @@ struct F022117e0_Self {
     struct F022117e0_F2 f2;
 };
 
-extern int func_ov002_0226ae48(unsigned int v, unsigned int one, unsigned int one2);
+extern void func_ov002_0226ae48(unsigned int v, unsigned int one, unsigned int one2);
 
-int func_ov002_022116f0(struct F022117e0_Self *self) {
+int func_ov002_022116f0(struct F022117e0_Self *self, int unused1) {
     func_ov002_0226ae48(1 - self->f2.bit0, 1, 1);
     return 0;
 }

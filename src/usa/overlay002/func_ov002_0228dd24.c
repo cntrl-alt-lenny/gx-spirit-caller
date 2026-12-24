@@ -2,9 +2,9 @@
  * shape, literal 0x198e.
  */
 
-extern int func_ov002_021b9dec(void *self);
-extern void func_ov002_02253600(void *self, int b, int c);
+extern int Ov002_GetSlotCardId(void *self, int);
+extern int Ov002_CountListableCards(void *self, int b, int c);
 
-void func_ov002_0228dd24(void *self) {
-    func_ov002_02253600(self, 0x198e, func_ov002_021b9dec(self));
+void func_ov002_0228dd24(void *self, int arg1) {
+    Ov002_CountListableCards(self, 0x198e, Ov002_GetSlotCardId(self, arg1));
 }

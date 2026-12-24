@@ -18,13 +18,13 @@ extern u32 data_0219ee18;
 extern State data_0219ef10;
 extern char data_0219f2d8[], data_0219f158[];
 extern Cache data_0219eeb0[8];
-extern List data_021a62f0;
+extern List gOsThreadInfo;
 extern Entry data_0219f458[8];
 extern int (*data_0219ee34)(void);
 extern void (*data_0219ee28)(void);
-extern void (*data_0219ee2c)(void *);
+extern void (*gCpsFree)(void *);
 extern void CPS_SocRegister(int v);
-extern void func_02091680(int);
+extern void OS_Sleep(int);
 extern void set_fixed_ip(void);
 extern int dhcp_discover_server(void);
 extern int dhcp_request_server(unsigned int *out, int mode);
@@ -53,7 +53,7 @@ void func_0206fd98(void) {
     data_0219edf8 = 1;
     state = 0;
     for (;;) {
-        func_02091680(1000);
+        OS_Sleep(1000);
         if (data_0219ee30) break;
         now = OS_GetTick() >> 16;
         if (data_0219ee34()) {
@@ -110,7 +110,7 @@ void func_0206fd98(void) {
                 arp = 105;
             }
         }
-        for (node = data_021a62f0.head; node; node = node->next) {
+        for (node = gOsThreadInfo.head; node; node = node->next) {
             Conn *conn = node->conn;
             if (conn && conn->ctx) {
                 if (conn->state == 3 && (int)(now - conn->time) > 39) {
@@ -128,7 +128,7 @@ void func_0206fd98(void) {
         }
         for (i = 0, entry = data_0219f458; i < 8; entry++, i++) {
             if (entry->active && (int)(now - entry->time) > 239) {
-                data_0219ee2c(entry->arg);
+                gCpsFree(entry->arg);
                 entry->active = 0;
             }
         }

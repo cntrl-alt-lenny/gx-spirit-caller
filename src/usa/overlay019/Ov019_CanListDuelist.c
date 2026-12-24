@@ -3,7 +3,7 @@
 /* Says whether a duelist may be in the list. Some numbers are the same person; of those only the
  * first one found gets in. */
 int Ov019_CanListDuelist(DuelistList *list, int duelist, int count) {
-    int person = func_020191dc(duelist);
+    int person = Duelist_GetPerson(duelist);
     int i;
 
     switch (duelist) {
@@ -22,7 +22,7 @@ int Ov019_CanListDuelist(DuelistList *list, int duelist, int count) {
     case 59:
     case 67:
         for (i = 0; i < count; i++) {
-            if (person == func_020191dc(list->entries[i].duelist)) {
+            if (person == Duelist_GetPerson(list->entries[i].duelist)) {
                 return 0;
             }
         }

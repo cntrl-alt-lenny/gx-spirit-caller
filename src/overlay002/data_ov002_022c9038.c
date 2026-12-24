@@ -1,103 +1,97 @@
-/* data_ov002_022c9038 (536 bytes, 4-aligned): retyped from opaque bytes to
- * a typed struct array as part of cm-data-inference-3. One of 8
- * near-identical "card-ID -> handler-pointer pair" tables in this overlay
- * (data_ov002_022c86b8/_022c9250 [see below, also retyped this batch],
- * _022c89a0, _022c8ff0, _022c9010, _022c9508, _022c9ad0 are the other 7).
- *
- * The Ov002CardHandlerRecord type declared below matches the one already
- * shipped in data_ov002_022c9ad0.c/data_ov002_022c89a0.c verbatim -- one
- * semantic record shape, independently redeclared per TU per this
- * codebase's existing convention (no shared header).
- *
- * Evidence: direct unmatched .s consumer func_ov002_02297b34.s walks the
- * table with a runtime pointer accumulator (`r6 += 8` per iteration,
- * stride 8), loop bound `cmp r5,#0x43` = 67 records exactly (536/8) --
- * plus the shared record consumer func_ov002_02297158.s (already the
- * proven evidence source for the matched-C sibling data_ov002_022c9508,
- * func_ov002_02297c3c.legacy_sp3.c), which reads offset 0 as a plain
- * word (id, `ldr r5,[r1]`) and `ldr r2,[r2,#0x4]; blx r2` at offset 4
- * (handler, invoked directly). relocs.txt independently confirms a
- * code-pointer relocation at every one of the 67 offset-4 words, all
- * 67/67 resolving to real function-symbol starts in symbols.txt.
- *
- * Pointer field emitted as a raw (void *)0x... literal-address cast (same
- * reasoning as every other table in this family). Byte content is an
- * exact reinterpretation of the same bytes previously shipped as
- * `const unsigned char data_ov002_022c9038[536]` -- mechanically parsed
- * out of the previous literal and round-trip-verified, never
- * hand-transcribed.
- */
-typedef struct {
-    unsigned int cardId;  /* offset 0x0 */
-    void *handler;         /* offset 0x4 */
-} Ov002CardHandlerRecord;
+/* data_ov002_022c9038: the computer's tests before it uses a card in its own turn
+ * (func_ov002_02297b34). */
+#include "game/ov002_card_tables.h"
 
-const Ov002CardHandlerRecord data_ov002_022c9038[67] = {
-    { 0x1407, (void *)0x022913a8 },
-    { 0x1246, (void *)0x02291418 },
-    { 0x131b, (void *)0x02291640 },
-    { 0x14df, (void *)0x02291640 },
-    { 0x15fe, (void *)0x02291160 },
-    { 0x17a3, (void *)0x02291160 },
-    { 0x16d1, (void *)0x02292998 },
-    { 0x10f6, (void *)0x02292998 },
-    { 0x12eb, (void *)0x02291114 },
-    { 0x12e6, (void *)0x02291114 },
-    { 0x149b, (void *)0x02291114 },
-    { 0x132d, (void *)0x02291440 },
-    { 0x137c, (void *)0x02291440 },
-    { 0x132e, (void *)0x02291468 },
-    { 0x1363, (void *)0x02291114 },
-    { 0x1364, (void *)0x02291114 },
-    { 0x10f8, (void *)0x022912c8 },
-    { 0x10f9, (void *)0x022912c8 },
-    { 0x10fa, (void *)0x022912c8 },
-    { 0x10fb, (void *)0x022912c8 },
-    { 0x10fc, (void *)0x022912c8 },
-    { 0x12e8, (void *)0x022912c8 },
-    { 0x1761, (void *)0x022912c8 },
-    { 0x141f, (void *)0x022912c8 },
-    { 0x15e7, (void *)0x022912c8 },
-    { 0x159b, (void *)0x02291160 },
-    { 0x1460, (void *)0x0229110c },
-    { 0x1101, (void *)0x022913cc },
-    { 0x1100, (void *)0x022912e0 },
-    { 0x10ff, (void *)0x022912e0 },
-    { 0x10fd, (void *)0x022912e0 },
-    { 0x10fe, (void *)0x022912e0 },
-    { 0x12e9, (void *)0x022912e0 },
-    { 0x1307, (void *)0x022912e0 },
-    { 0x1460, (void *)0x022912e0 },
-    { 0x188b, (void *)0x022912e0 },
-    { 0x1324, (void *)0x0229110c },
-    { 0x1325, (void *)0x0229110c },
-    { 0x132b, (void *)0x0229110c },
-    { 0x12c8, (void *)0x0229110c },
-    { 0x159a, (void *)0x0229110c },
-    { 0x149e, (void *)0x0229110c },
-    { 0x17a7, (void *)0x0229110c },
-    { 0x17dd, (void *)0x0229110c },
-    { 0x114f, (void *)0x022961a0 },
-    { 0x179c, (void *)0x022961bc },
-    { 0x132f, (void *)0x0229110c },
-    { 0x12f9, (void *)0x02291b44 },
-    { 0x1389, (void *)0x02291bfc },
-    { 0x15c7, (void *)0x02292dac },
-    { 0x18d9, (void *)0x02292f3c },
-    { 0x12be, (void *)0x02291d10 },
-    { 0x15a1, (void *)0x02291214 },
-    { 0x1534, (void *)0x02291214 },
-    { 0x1a67, (void *)0x0229282c },
-    { 0x1238, (void *)0x02294158 },
-    { 0x15a2, (void *)0x02291160 },
-    { 0x15ec, (void *)0x02291160 },
-    { 0x187b, (void *)0x02291160 },
-    { 0x150f, (void *)0x02291160 },
-    { 0x1403, (void *)0x02291160 },
-    { 0x146f, (void *)0x02292578 },
-    { 0x14cf, (void *)0x02291160 },
-    { 0x16da, (void *)0x02291160 },
-    { 0x1a33, (void *)0x02291160 },
-    { 0x1444, (void *)0x02291160 },
-    { 0x19da, (void *)0x02291160 },
+extern CardFunction func_ov002_0229110c;
+extern CardFunction func_ov002_02291114;
+extern CardFunction func_ov002_02291160;
+extern CardFunction func_ov002_02291214;
+extern CardFunction func_ov002_022912c8;
+extern CardFunction func_ov002_022912e0;
+extern CardFunction Ov002_AiUsesColdWave;
+extern CardFunction Ov002_AiUsesTremendousFire;
+extern CardFunction Ov002_AiUsesHarpiesFeatherDuster;
+extern CardFunction func_ov002_02291440;
+extern CardFunction func_ov002_02291468;
+extern CardFunction func_ov002_02291640;
+extern CardFunction Ov002_AiUsesSoulRelease;
+extern CardFunction Ov002_AiUsesWindstormOfEtaqua;
+extern CardFunction Ov002_AiUsesToonWorld;
+extern CardFunction Ov002_AiUsesCathedralOfNobles;
+extern CardFunction func_ov002_0229282c;
+extern CardFunction func_ov002_02292998;
+extern CardFunction Ov002_AiUsesCostDown;
+extern CardFunction Ov002_AiUsesLevelConversionLab;
+extern CardFunction Ov002_AiUsesMetalmorph;
+extern CardFunction Ov002_AiUsesThunderDragon;
+extern CardFunction Ov002_AiUsesKingOfTheSwamp;
+
+const CardFunctionEntry data_ov002_022c9038[67] = {
+    { 0x1407, Ov002_AiUsesColdWave },
+    { 0x1246, Ov002_AiUsesHarpiesFeatherDuster },
+    { 0x131b, func_ov002_02291640 },
+    { 0x14df, func_ov002_02291640 },
+    { 0x15fe, func_ov002_02291160 },
+    { 0x17a3, func_ov002_02291160 },
+    { 0x16d1, func_ov002_02292998 },
+    { 0x10f6, func_ov002_02292998 },
+    { 0x12eb, func_ov002_02291114 },
+    { 0x12e6, func_ov002_02291114 },
+    { 0x149b, func_ov002_02291114 },
+    { 0x132d, func_ov002_02291440 },
+    { 0x137c, func_ov002_02291440 },
+    { 0x132e, func_ov002_02291468 },
+    { 0x1363, func_ov002_02291114 },
+    { 0x1364, func_ov002_02291114 },
+    { 0x10f8, func_ov002_022912c8 },
+    { 0x10f9, func_ov002_022912c8 },
+    { 0x10fa, func_ov002_022912c8 },
+    { 0x10fb, func_ov002_022912c8 },
+    { 0x10fc, func_ov002_022912c8 },
+    { 0x12e8, func_ov002_022912c8 },
+    { 0x1761, func_ov002_022912c8 },
+    { 0x141f, func_ov002_022912c8 },
+    { 0x15e7, func_ov002_022912c8 },
+    { 0x159b, func_ov002_02291160 },
+    { 0x1460, func_ov002_0229110c },
+    { 0x1101, Ov002_AiUsesTremendousFire },
+    { 0x1100, func_ov002_022912e0 },
+    { 0x10ff, func_ov002_022912e0 },
+    { 0x10fd, func_ov002_022912e0 },
+    { 0x10fe, func_ov002_022912e0 },
+    { 0x12e9, func_ov002_022912e0 },
+    { 0x1307, func_ov002_022912e0 },
+    { 0x1460, func_ov002_022912e0 },
+    { 0x188b, func_ov002_022912e0 },
+    { 0x1324, func_ov002_0229110c },
+    { 0x1325, func_ov002_0229110c },
+    { 0x132b, func_ov002_0229110c },
+    { 0x12c8, func_ov002_0229110c },
+    { 0x159a, func_ov002_0229110c },
+    { 0x149e, func_ov002_0229110c },
+    { 0x17a7, func_ov002_0229110c },
+    { 0x17dd, func_ov002_0229110c },
+    { 0x114f, Ov002_AiUsesThunderDragon },
+    { 0x179c, Ov002_AiUsesKingOfTheSwamp },
+    { 0x132f, func_ov002_0229110c },
+    { 0x12f9, Ov002_AiUsesSoulRelease },
+    { 0x1389, Ov002_AiUsesWindstormOfEtaqua },
+    { 0x15c7, Ov002_AiUsesCostDown },
+    { 0x18d9, Ov002_AiUsesLevelConversionLab },
+    { 0x12be, Ov002_AiUsesToonWorld },
+    { 0x15a1, func_ov002_02291214 },
+    { 0x1534, func_ov002_02291214 },
+    { 0x1a67, func_ov002_0229282c },
+    { 0x1238, Ov002_AiUsesMetalmorph },
+    { 0x15a2, func_ov002_02291160 },
+    { 0x15ec, func_ov002_02291160 },
+    { 0x187b, func_ov002_02291160 },
+    { 0x150f, func_ov002_02291160 },
+    { 0x1403, func_ov002_02291160 },
+    { 0x146f, Ov002_AiUsesCathedralOfNobles },
+    { 0x14cf, func_ov002_02291160 },
+    { 0x16da, func_ov002_02291160 },
+    { 0x1a33, func_ov002_02291160 },
+    { 0x1444, func_ov002_02291160 },
+    { 0x19da, func_ov002_02291160 },
 };

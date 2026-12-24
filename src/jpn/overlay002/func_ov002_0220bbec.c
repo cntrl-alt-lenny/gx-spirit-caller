@@ -10,10 +10,10 @@ struct F0220bcdc_Self {
     struct F0220bcdc_F4 f4;
 };
 
-extern int func_ov002_021b99c8(unsigned int bit, unsigned int field9);
+extern int Ov002_FindInHand(unsigned int bit, unsigned int field9);
 extern int func_ov002_021ff2cc(struct F0220bcdc_Self *self, int arg1);
 
 int func_ov002_0220bbec(struct F0220bcdc_Self *self, int arg1) {
-    if (func_ov002_021b99c8(self->f2.bit0, self->f4.field9) < 0) return 0;
+    if (Ov002_FindInHand(self->f2.bit0, self->f4.field9) < 0) return 0;
     return func_ov002_021ff2cc(self, arg1);
 }

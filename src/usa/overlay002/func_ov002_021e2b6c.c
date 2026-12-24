@@ -14,9 +14,9 @@ struct ce288 { char _a[1484]; int f1484; char _b[8]; int f1496; };
 extern struct ce288 data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
-extern int func_ov002_021b1490(int a, int b, unsigned short *c, int d);
+extern void func_ov002_021b1490(int a, int b, unsigned short *c, int d);
 
-void func_ov002_021e2b6c(int unused0) {
+void func_ov002_021e2b6c(void) {
     unsigned short local;
     if (data_ov002_022ce1a8.f1496 != 0) return;
     if (data_ov002_022cf08c.linked == 0 ||

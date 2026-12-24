@@ -5,9 +5,8 @@ typedef unsigned short u16;
 extern void GX_InitGXState(void);
 extern void func_02093bfc(void);
 extern void MI_DmaFill32(int channel, void *dst, int value, unsigned int size);
-/* The assembly-only definition has no C parameters; its ABI takes three. */
 extern u16 data_021a62fc;
-extern int data_0210249c;
+extern int gGxDmaChannel;
 
 void GX_Init(void)
 {
@@ -23,10 +22,10 @@ void GX_Init(void)
     }
     *(volatile u16 *)0x04000004 = 0;
     *(volatile unsigned int *)0x04000000 = 0;
-    if (data_0210249c != -1) {
-        MI_DmaFill32(data_0210249c, (void *)0x04000008, 0, 0x60);
+    if (gGxDmaChannel != -1) {
+        MI_DmaFill32(gGxDmaChannel, (void *)0x04000008, 0, 0x60);
         *(volatile u16 *)0x0400006c = 0;
-        MI_DmaFill32(data_0210249c, (void *)0x04001000, 0, 0x70);
+        MI_DmaFill32(gGxDmaChannel, (void *)0x04001000, 0, 0x70);
     } else {
         Fill32(0, (void *)0x04000008, 0x60);
         *(volatile u16 *)0x0400006c = 0;

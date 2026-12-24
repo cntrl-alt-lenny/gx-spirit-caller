@@ -7,17 +7,17 @@ extern struct Phase data_ov002_022cd238;
 extern int data_ov002_022cd664[];
 
 extern u8 data_ov002_022ce1a8[];
-extern int func_0202e2a4(int unused0);
+extern int Card_IsToken(int unused0);
 extern void func_ov002_021ae558(int p, unsigned int b, unsigned int c);
-extern int func_ov002_021b939c(int index);
-extern int func_ov002_021bac78(int player,int slot);
-extern int func_ov002_021c8390(int a,int b);
-extern int func_ov002_021c83ac(int a,int b);
-extern int func_ov002_021c9d10(int arg);
-extern void func_ov002_021d46ac(u16 a0,u16 a1,u16 a2,u16 a3);
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void func_ov002_021d8fd0(int flag,int arg1,int arg2);
-extern void func_ov002_021e267c(int player,int a,int b,int c);
+extern int Ov002_FindCard(int index);
+extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player,int slot);
+extern int Ov002_GetSlotAttack(int a,int b);
+extern int Ov002_GetSlotBaseAttack(int a,int b);
+extern int Ov002_LacksPlayerEffect1A1B(int arg);
+extern void Ov002_QueueCommand(u16 a0,u16 a1,u16 a2,u16 a3);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueSetSlotCounter(int flag,int arg1,int arg2);
+extern void Ov002_AddPlayerEffect(int player,int a,int b,int c);
 extern int func_ov002_021e2fc4(int arg0,int arg1,int arg2);
 extern int func_ov002_021fe2e4(void);
 extern void func_ov002_0226af1c(int p,int q,int b,int c);
@@ -34,7 +34,7 @@ int func_ov002_02278690(void) {
  switch (s->phase) {
  case 0:
   if (s->mode == 2) {
-   if (func_ov002_021c9d10(s->player) == 0) s->mode = 0;
+   if (Ov002_LacksPlayerEffect1A1B(s->player) == 0) s->mode = 0;
    else {
     if (data_ov002_022cd664[s->player] == 1) {
      data_ov002_022cf08c.dialogResult = func_ov002_022861bc(s->player,s->card,s->active,s->count,(int)s->list,1);
@@ -57,28 +57,28 @@ int func_ov002_02278690(void) {
   if (s->active) {
    u32 code = (((data_ov002_022cd220.flags & 0x10)>0) ^ s->player) ? 0x8000 : 0;
    code |= 0x60;
-   func_ov002_021d46ac((u16)code,(u16)s->card,(u16)s->mode,(u16)((s->flags & 1 ? 1:0)+5));
+   Ov002_QueueCommand((u16)code,(u16)s->card,(u16)s->mode,(u16)((s->flags & 1 ? 1:0)+5));
   }
   switch(s->card) { case 0x14d5: if (data_ov002_022cd220.flags & 0x20) func_ov002_0226af1c(s->player,0xffff,1,1); break; }
   data_ov002_022cd238.phase++;
   return 0;
  case 2:
-  if (func_0202e2a4(s->card)) {
-   func_ov002_021d46ac((u16)((s->player?0x8000:0)|0x48),(u16)((u8)(s->active|(s->mode<<1)|(s->slot<<4))<<8),(u16)s->card,0);
+  if (Card_IsToken(s->card)) {
+   Ov002_QueueCommand((u16)((s->player?0x8000:0)|0x48),(u16)((u8)(s->active|(s->mode<<1)|(s->slot<<4))<<8),(u16)s->card,0);
   } else {
    extra=0;
-   if (s->card == 0x1578) func_ov002_021e267c(s->player,(u16)s->card,1,0);
+   if (s->card == 0x1578) Ov002_AddPlayerEffect(s->player,(u16)s->card,1,0);
    if (s->flags & 1) {
     switch (s->card) {
     case 0x1472: case 0x1636: case 0x172f: case 0x1809: case 0x1aca:
-     extra=(u16)func_ov002_021b939c(s->index); break;
+     extra=(u16)Ov002_FindCard(s->index); break;
     case 0x18fb:
      { int value=*(int *)(data_ov002_022ce1a8+0x6a8); if (value>0xffff) value=0xffff; extra=(u16)value; } break;
     case 0x1a4e: extra=(u16)*(int *)(data_ov002_022ce1a8+0x6a4); break;
     }
    }
    {
-    func_ov002_021d46ac(0x2d,encode(s->player,s->slot,(s->flags & 1)>0,s->active,s->mode),(u16)s->index,extra);
+    Ov002_QueueCommand(0x2d,encode(s->player,s->slot,(s->flags & 1)>0,s->active,s->mode),(u16)s->index,extra);
    }
   }
   s = &data_ov002_022cd220;
@@ -87,7 +87,7 @@ int func_ov002_02278690(void) {
  case 8:
   {
    if (!data_ov002_022cf08c.players[s->player & 1].slots[s->slot].card.id) return 1;
-   func_ov002_021d46ac((u16)((s->player?0x8000:0)|0x45),(u16)s->slot,data_ov002_022cd220.flags,s->count);
+   Ov002_QueueCommand((u16)((s->player?0x8000:0)|0x45),(u16)s->slot,data_ov002_022cd220.flags,s->count);
   }
   data_ov002_022cd238.phase++;
   return 0;
@@ -95,31 +95,31 @@ int func_ov002_02278690(void) {
   if (func_ov002_021fe2e4()) return 0;
   switch ((int)s->savedCard) {
   case 0x12ea: case 0x17d5: case 0x1a2b: case 0x1a2c: case 0x1a2d: case 0x1a2e:
-   func_ov002_021d58dc(s->player,s->slot,s->savedCard,5,0); break;
+   Ov002_QueueAddSlotEffect(s->player,s->slot,s->savedCard,5,0); break;
   case 0x14a7: case 0x14f7: case 0x188f: case 0x196b: case 0x196c: case 0x196d: case 0x196e: case 0x1990: case 0x1a5c:
-   func_ov002_021d58dc(s->player,s->slot,s->savedCard,3,0); break;
+   Ov002_QueueAddSlotEffect(s->player,s->slot,s->savedCard,3,0); break;
   case 0x19f7: case 0x19f8:
-   if (data_ov002_022cd220.flags & 0x20) func_ov002_021d58dc(s->player,s->slot,s->savedCard,3,0); break;
+   if (data_ov002_022cd220.flags & 0x20) Ov002_QueueAddSlotEffect(s->player,s->slot,s->savedCard,3,0); break;
   case 0x151e:
-   func_ov002_021d58dc(s->player,s->slot,s->savedCard,1,1); break;
+   Ov002_QueueAddSlotEffect(s->player,s->slot,s->savedCard,1,1); break;
   case 0x1481: case 0x156a: case 0x15ed: case 0x1619: case 0x16a4: case 0x17be: case 0x1876: case 0x1900: case 0x1944: case 0x1a7b: case 0x1af4: case 0x1af5: case 0x1b27:
-   func_ov002_021d58dc(s->player,s->slot,s->savedCard,2,0); break;
+   Ov002_QueueAddSlotEffect(s->player,s->slot,s->savedCard,2,0); break;
   case 0x17d1: case 0x1822: case 0x185e: case 0x1ad6: case 0x1ad7: case 0x1adc: case 0x1add:
-   func_ov002_021d58dc(s->player,s->slot,(u16)s->card,3,0); break;
-  case 0x1595: func_ov002_021d8fd0(s->player,s->slot,1-s->player); break;
-  case 0x19d2: func_ov002_021d8fd0(s->player,s->slot,1); break;
+   Ov002_QueueAddSlotEffect(s->player,s->slot,(u16)s->card,3,0); break;
+  case 0x1595: Ov002_QueueSetSlotCounter(s->player,s->slot,1-s->player); break;
+  case 0x19d2: Ov002_QueueSetSlotCounter(s->player,s->slot,1); break;
   case 0x18fe:
-   func_ov002_021d58dc(s->player,s->slot,s->savedCard,3,0);
-   func_ov002_021e267c(s->player,s->savedCard,1,(u16)func_ov002_021c83ac(s->player,s->slot)); break;
+   Ov002_QueueAddSlotEffect(s->player,s->slot,s->savedCard,3,0);
+   Ov002_AddPlayerEffect(s->player,s->savedCard,1,(u16)Ov002_GetSlotBaseAttack(s->player,s->slot)); break;
   case 0x1a31:
-   { int value=func_ov002_021c8390(s->player,s->slot)/2;
+   { int value=Ov002_GetSlotAttack(s->player,s->slot)/2;
     if (value>0xffff) value=0xffff;
-    func_ov002_021d58dc(s->player,s->slot,s->savedCard,2,(u16)value);
+    Ov002_QueueAddSlotEffect(s->player,s->slot,s->savedCard,2,(u16)value);
    } break;
   case 0x1a65:
-   func_ov002_021d58dc(s->player,s->slot,s->savedCard,(u16)((u8)((data_ov002_022cf08c.turnPlayer!=s->player)+1)<<4|2),0); break;
+   Ov002_QueueAddSlotEffect(s->player,s->slot,s->savedCard,(u16)((u8)((data_ov002_022cf08c.turnPlayer!=s->player)+1)<<4|2),0); break;
   }
-  if (func_ov002_021bac78(s->player,s->slot)) {
+  if (Ov002_IsSlotFaceUpWithoutFlags1Or2(s->player,s->slot)) {
    send=0;
    switch(s->card) {
    case 0x12b1: case 0x1388: case 0x14fc: case 0x164a: case 0x167c: case 0x16f8: case 0x16fb: case 0x1745: case 0x1788: case 0x17c9: case 0x17ee: case 0x1807: case 0x180b: case 0x180c: case 0x1996: case 0x19a7: case 0x19f4: case 0x1a80: case 0x1ab1:

@@ -23,7 +23,7 @@ extern void CPSi_SocConsumeRaw(int arg0, struct S0980 *s);
 extern int CPSi_TcpReadRaw(int *out, void *arg1);
 extern void parse_record_in_buf(Context *ctx, u8 *buf);
 extern void func_02094688(const void *src, void *dst, int n);
-extern void *(*data_0219eee0)(int);
+extern void *(*gCpsAlloc)(int);
 
 void try_fill_record(struct S0980 *s) {
     Context *ctx = s->ctx;
@@ -38,7 +38,7 @@ void try_fill_record(struct S0980 *s) {
             ctx->state = 9;
             return;
         }
-        ctx->buffer = data_0219eee0(count);
+        ctx->buffer = gCpsAlloc(count);
         if (ctx->buffer == 0) {
             ctx->state = 9;
             return;

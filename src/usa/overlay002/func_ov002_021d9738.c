@@ -14,26 +14,26 @@ struct Status { int attr; char pad[52]; };
 extern struct Status data_ov002_022cd364[];
 extern struct Player data_ov002_022cf08c[];
 extern struct Row data_ov002_022cf0c8[],data_ov002_022cf0cc[];
-extern char data_ov002_022cd314[],data_ov002_022d008c[];
+extern char gOv002_Battle[],data_ov002_022d008c[];
 extern struct Ov002Node0650 data_ov002_022d0570[];
-extern unsigned int func_0202b824(int),func_0202b86c(int);
-extern int func_0202e1e0(int),func_0202e274(int),func_0202e2a4(int),func_0202e2d4(int),func_0202e3d8(int),func_0202ed3c(int),func_0202f290(int);
+extern unsigned int Card_GetType(int),Card_GetIcon(int);
+extern int Card_IsMonster(int),Card_IsFusion(int),Card_IsToken(int),Card_IsSpirit(int),Card_IsArchfiend(int),Card_IsDestinyHero(int),Card_IsRoid(int);
 extern int func_ov002_021b3538(int,int);
 extern u16 func_ov002_021b35dc(int,int);
-extern int func_ov002_021b3d48(int,int,int),func_ov002_021b3dec(int,int,int),func_ov002_021b3ef8(int,int,int,int),func_ov002_021b4124(int,int);
+extern int func_ov002_021b3d48(int,int,int),Ov002_SlotHasEffect(int,int,int),Ov002_SlotHasEffectValue(int,int,int,int),func_ov002_021b4124(int,int);
 extern void *func_ov002_021b4274(struct S021b4354 *,int (*)(struct Ov002Node0650 *,void *),void *);
-extern int func_ov002_021b9dec(int,int),func_ov002_021ba1b4(int,int),func_ov002_021babc8(int,int,int),func_ov002_021bad9c(int,int,int);
-extern int func_ov002_021bd77c(int,int);
-extern int func_ov002_021bb82c(int player, int id);
-extern int func_ov002_021c8860(int player, int slot);
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_GetSlotCardId(int,int),Ov002_FindInDeckById(int,int),Ov002_IsCardActiveAt(int,int,int),Ov002_CountActiveCardsOf(int,int,int);
+extern int Ov002_IsCardProhibited(int,int);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
+extern int Ov002_GetSlotType(int player, int slot);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 typedef struct Ov002Node0650 Link;
 typedef void Context;
 extern int func_ov002_021d9688(Link *, Context *);
-extern void func_ov002_021df53c(int,int,int);
-extern int func_ov002_021df848(int,int,int,int);
-extern void func_ov002_021e267c(int,int,int,int);
-extern void func_ov002_021e2ca4(int,int,int,int);
+extern void Ov002_QueueCardActivation(int,int,int);
+extern int Ov002_QueueLoseLifePointsByEffect(int,int,int,int);
+extern void Ov002_AddPlayerEffect(int,int,int,int);
+extern void Ov002_QueueSetSlotFlag(int,int,int,int);
 extern int func_ov002_021e2fc4(int,int,int);
 extern void func_ov002_02253840(int,int),func_ov002_02253a10(int,int),func_ov002_02253a84(int);
 #define WORD(p,o) (*(u32 *)((p)+(o)))
@@ -65,8 +65,8 @@ void func_ov002_021d9738(union Event event,struct S021b4354 *self,int arg2,u32 f
  struct Ov002Node0650 *node;
  u32 value;
  int i,j;
- if(f16) attr=data_ov002_022cd364[WORD(data_ov002_022cd314,0x70)==token].attr;
- else attr=func_ov002_021c8860(side,index);
+ if(f16) attr=data_ov002_022cd364[WORD(gOv002_Battle,0x70)==token].attr;
+ else attr=Ov002_GetSlotType(side,index);
  switch(id) {
 case 0xfd6:
 case 0x10d6:
@@ -91,13 +91,13 @@ case 0x1a8e:
 result=normal && kind && !f16;
 break;
 case 0x191a:
-result=self->f8 && normal && kind && (!f16 || WORD(data_ov002_022cd314,0x24)!=id);
+result=self->f8 && normal && kind && (!f16 || WORD(gOv002_Battle,0x24)!=id);
 break;
 case 0x1a90:
 if(!f16) break;
 case 0x1174:
 case 0x133b:
- if(normal && kind) {if((f16 && WORD(data_ov002_022cd314,0x24)==id) || ((self->flags>>5)&1)) result=1;else if(func_ov002_021b3dec(side,index,0x1174)) {result=1;event.raw|=0x800000;}}
+ if(normal && kind) {if((f16 && WORD(gOv002_Battle,0x24)==id) || ((self->flags>>5)&1)) result=1;else if(Ov002_SlotHasEffect(side,index,0x1174)) {result=1;event.raw|=0x800000;}}
 break;
 case 0x1185:
 case 0x12a2:
@@ -184,10 +184,10 @@ result=f16 && f15;
 break;
 case 0x174e:
 case 0x1a07:
-result=f16 && f15 && kind && WORD(data_ov002_022cd314,0x24)!=id;
+result=f16 && f15 && kind && WORD(gOv002_Battle,0x24)!=id;
 break;
 case 0x1914:
-result=f15 && self->f8 && normal && (!f16 || WORD(data_ov002_022cd314,0x24)!=id);
+result=f15 && self->f8 && normal && (!f16 || WORD(gOv002_Battle,0x24)!=id);
 break;
 case 0x16f6:
 case 0x1869:
@@ -205,7 +205,7 @@ case 0x1a5d:
 result=!self->f8 && f15 && kind;
 break;
 case 0x1a7d:
-result=!self->f8 && f15 && kind && diff && !func_0202e1e0(arg2);
+result=!self->f8 && f15 && kind && diff && !Card_IsMonster(arg2);
 break;
 case 0x18d7:
 if(!self->f8 && f15 && !((data_ov002_022cf0cc[side&1].cells[index].value>>6)&1)) result=3;
@@ -252,29 +252,29 @@ if(self->f8 && event.b.kind==13) func_ov002_021e2fc4(PACK(owner,type,13,id,0x400
 break;
 
  }
- if(func_ov002_021b3dec(side,index,0x19ae)) result=0;
- if(!f16 && f15 && kind && index<5 && func_0202e1e0(id) && func_0202e3d8(id)) {
-  for(int slot1=0;slot1<2;slot1++) if(func_ov002_021babc8(slot1,10,0x169f)) {
+ if(Ov002_SlotHasEffect(side,index,0x19ae)) result=0;
+ if(!f16 && f15 && kind && index<5 && Card_IsMonster(id) && Card_IsArchfiend(id)) {
+  for(int slot1=0;slot1<2;slot1++) if(Ov002_IsCardActiveAt(slot1,10,0x169f)) {
    rec=SLOT(slot1,10);
    func_ov002_021e2fc4(PACK(slot1,type,10,0x169f,(((u32)(owner!=slot1)<<24 & 0x1000000)))|0x200000,TOKEN(rec),event.raw);
   }
  }
- if(f15 && kind && index<5 && func_0202e274(id)) {
-  if(!f16) for(int slot2=0;slot2<2;slot2++) if(func_ov002_021babc8(slot2,10,0x187f)) {
+ if(f15 && kind && index<5 && Card_IsFusion(id)) {
+  if(!f16) for(int slot2=0;slot2<2;slot2++) if(Ov002_IsCardActiveAt(slot2,10,0x187f)) {
    rec=SLOT(slot2,10);
    func_ov002_021e2fc4(PACK(slot2,type,10,0x187f,(((u32)(owner!=slot2)<<24 & 0x1000000)))|0x200000,TOKEN(rec),event.raw);
   }
   for(j=0;j<2;j++) {i=WORD(data_ov002_022d008c,0xcec)^j;
-   for(int slot3=5;slot3<10;slot3++) if(func_ov002_021babc8(i,slot3,0x1971)) func_ov002_021e2fc4(PACK(i,type,slot3,0x1971,0x200000),TOKEN(SLOT(i,slot3)),event.raw);
+   for(int slot3=5;slot3<10;slot3++) if(Ov002_IsCardActiveAt(i,slot3,0x1971)) func_ov002_021e2fc4(PACK(i,type,slot3,0x1971,0x200000),TOKEN(SLOT(i,slot3)),event.raw);
   }
  }
- if(f16 && kind && func_ov002_021bad9c(1-side,0x18d1,-1)) func_ov002_021b4274(self,func_ov002_021d9688,&event);
- if(f16 && kind && func_0202f290(id)) {
-  for(int slot4=0;slot4<=4;slot4++) if(func_ov002_021babc8(side,slot4,0x1a59)) func_ov002_021e2fc4(PACK(side,type,slot4,0x1a59,0x200000),TOKEN(SLOT(side,slot4)),event.raw);
+ if(f16 && kind && Ov002_CountActiveCardsOf(1-side,0x18d1,-1)) func_ov002_021b4274(self,func_ov002_021d9688,&event);
+ if(f16 && kind && Card_IsRoid(id)) {
+  for(int slot4=0;slot4<=4;slot4++) if(Ov002_IsCardActiveAt(side,slot4,0x1a59)) func_ov002_021e2fc4(PACK(side,type,slot4,0x1a59,0x200000),TOKEN(SLOT(side,slot4)),event.raw);
  }
- if(f16 && kind) {for(int slot5=0;slot5<=4;slot5++) if(func_ov002_021babc8(side,slot5,0x1a58)) func_ov002_021e2fc4(PACK(side,type,slot5,0x1a58,0x200000),TOKEN(SLOT(side,slot5)),event.raw);}
- if(id==0x18aa && f15 && func_ov002_021ba1b4(side,0x1445)>=0) func_ov002_021e2fc4(PACK(side,type,16,0x1445,0x400000),0,event.raw);
- if(func_0202b824(id)==11 && f15 && kind) {
+ if(f16 && kind) {for(int slot5=0;slot5<=4;slot5++) if(Ov002_IsCardActiveAt(side,slot5,0x1a58)) func_ov002_021e2fc4(PACK(side,type,slot5,0x1a58,0x200000),TOKEN(SLOT(side,slot5)),event.raw);}
+ if(id==0x18aa && f15 && Ov002_FindInDeckById(side,0x1445)>=0) func_ov002_021e2fc4(PACK(side,type,16,0x1445,0x400000),0,event.raw);
+ if(Card_GetType(id)==11 && f15 && kind) {
    int slot6;
   for(slot6=data_ov002_022cf0a0[side&1].count-1;slot6>=0;slot6--) {
    rec=&data_ov002_022cf08c[side&1].grave[slot6];
@@ -291,68 +291,68 @@ break;
    if(rec->id==0x197d) func_ov002_021e2fc4(PACK(side,type,16,0x197d,0x400000),TOKEN(rec),event.raw);
   }
  }
- if(func_0202b824(id)==9 && kind) for(int slot9=0;slot9<=4;slot9++) if(func_ov002_021babc8(owner,slot9,0x1a8d)) func_ov002_021e2ca4(owner,slot9,5,1);
- allow=func_ov002_021bd77c(id,token)==0;
- if(func_ov002_021b3ef8(WORD(data_ov002_022d008c,0xcec),11,0x15ff,token)) allow=0;
+ if(Card_GetType(id)==9 && kind) for(int slot9=0;slot9<=4;slot9++) if(Ov002_IsCardActiveAt(owner,slot9,0x1a8d)) Ov002_QueueSetSlotFlag(owner,slot9,5,1);
+ allow=Ov002_IsCardProhibited(id,token)==0;
+ if(Ov002_SlotHasEffectValue(WORD(data_ov002_022d008c,0xcec),11,0x15ff,token)) allow=0;
  switch(id) {
  case 0x14a5:
-  if(allow && kind && !self->rec.disabled) {func_ov002_021df53c(owner,14,token);func_ov002_021e267c(owner,(u16)id,1,(u16)token);}break;
- case 0x1571:if(!allow) func_ov002_021e267c(owner,(u16)id,5,(u16)token);break;
- case 0x15bd:if(f16 && f15) func_ov002_021df848(self->fc,500,1,0x1595);break;
- case 0x1670:case 0x1671:case 0x1672:if(f15) func_ov002_021df848(side,300,0,0x166a);break;
- case 0x16f9:if(allow && kind) func_ov002_021e267c(owner,(u16)id,1,(u16)token);break;
+  if(allow && kind && !self->rec.disabled) {Ov002_QueueCardActivation(owner,14,token);Ov002_AddPlayerEffect(owner,(u16)id,1,(u16)token);}break;
+ case 0x1571:if(!allow) Ov002_AddPlayerEffect(owner,(u16)id,5,(u16)token);break;
+ case 0x15bd:if(f16 && f15) Ov002_QueueLoseLifePointsByEffect(self->fc,500,1,0x1595);break;
+ case 0x1670:case 0x1671:case 0x1672:if(f15) Ov002_QueueLoseLifePointsByEffect(side,300,0,0x166a);break;
+ case 0x16f9:if(allow && kind) Ov002_AddPlayerEffect(owner,(u16)id,1,(u16)token);break;
  case 0x13a6:
-  if(allow && normal && f15 && kind && !func_ov002_021b4124(token,self->rec.id)) func_ov002_021e267c(owner,(u16)self->rec.id,1,(u16)token);break;
+  if(allow && normal && f15 && kind && !func_ov002_021b4124(token,self->rec.id)) Ov002_AddPlayerEffect(owner,(u16)self->rec.id,1,(u16)token);break;
  case 0x1466:
-  if(allow && side==owner && index<5 && f15 && kind && diff) func_ov002_021e267c(side,(u16)id,1,(u16)token);break;
+  if(allow && side==owner && index<5 && f15 && kind && diff) Ov002_AddPlayerEffect(side,(u16)id,1,(u16)token);break;
  case 0x156b:if(!self->f8) break;
  case 0x1522:
   if(allow && side==owner && index<5 && !f16 && f15 && kind && diff) {
    p=owner==WORD(data_ov002_022d008c,0xcec)?(WORD(data_ov002_022d008c,0xcf8)!=0)*2:1;
-   func_ov002_021e267c(owner,(u16)id,(u16)(((u8)(p&15)<<4)|1),(u16)token);
+   Ov002_AddPlayerEffect(owner,(u16)id,(u16)(((u8)(p&15)<<4)|1),(u16)token);
   }break;
  case 0x17de:
-  if(allow && normal && kind && func_0202b824(arg2)==22 && func_0202b86c(arg2)==4) {
+  if(allow && normal && kind && Card_GetType(arg2)==22 && Card_GetIcon(arg2)==4) {
    p=owner==WORD(data_ov002_022d008c,0xcec)?(WORD(data_ov002_022d008c,0xcf8)!=0)*2:1;
-   func_ov002_021e267c(owner,(u16)id,(u16)(((u8)(p&15)<<4)|1),(u16)token);
+   Ov002_AddPlayerEffect(owner,(u16)id,(u16)(((u8)(p&15)<<4)|1),(u16)token);
   }break;
  case 0x185c:
   if(allow && index<5 && !f16 && f15 && kind) {
    p=owner==WORD(data_ov002_022d008c,0xcec)?(WORD(data_ov002_022d008c,0xcf8)!=0)*2:1;
-   func_ov002_021e267c(owner,(u16)id,(u16)(((u8)(p&15)<<4)|1),(u16)token);
+   Ov002_AddPlayerEffect(owner,(u16)id,(u16)(((u8)(p&15)<<4)|1),(u16)token);
   }break;
  case 0x18bc:
-  if(allow && normal && event.b.kind==15 && self->f8 && (!f16 || WORD(data_ov002_022cd314,0x24)!=id)) func_ov002_021e267c(side,(u16)id,1,(u16)token);break;
+  if(allow && normal && event.b.kind==15 && self->f8 && (!f16 || WORD(gOv002_Battle,0x24)!=id)) Ov002_AddPlayerEffect(side,(u16)id,1,(u16)token);break;
  case 0x19f7:case 0x19f8:
-  if(allow && f16 && f15 && kind) func_ov002_021e267c(owner,(u16)id,1,(u16)token);break;
+  if(allow && f16 && f15 && kind) Ov002_AddPlayerEffect(owner,(u16)id,1,(u16)token);break;
  case 0x1a62:
-  if(allow && f15 && kind) func_ov002_021e267c(owner,(u16)id,(u16)((((u8)((owner==WORD(data_ov002_022d008c,0xcec))+1))<<4)|1),(u16)token);break;
+  if(allow && f15 && kind) Ov002_AddPlayerEffect(owner,(u16)id,(u16)((((u8)((owner==WORD(data_ov002_022d008c,0xcec))+1))<<4)|1),(u16)token);break;
  case 0x1a64:
-  if(allow && f16 && f15 && kind) func_ov002_021e267c(owner,(u16)id,(u16)((((u8)((owner==WORD(data_ov002_022d008c,0xcec))+1))<<4)|1),(u16)token);break;
+  if(allow && f16 && f15 && kind) Ov002_AddPlayerEffect(owner,(u16)id,(u16)((((u8)((owner==WORD(data_ov002_022d008c,0xcec))+1))<<4)|1),(u16)token);break;
  case 0x1a9f:
-  if(owner==side && index>=5 && !self->f8 && diff && f15 && !f16 && kind) func_ov002_021e267c(owner,(u16)id,1,(u16)token);break;
+  if(owner==side && index>=5 && !self->f8 && diff && f15 && !f16 && kind) Ov002_AddPlayerEffect(owner,(u16)id,1,(u16)token);break;
  }
  if(normal) {
-  if(f15 && attr==17 && func_ov002_021bb82c(side,0x1782)) {
-   for(j=5;j<=10;j++) if(func_ov002_021babc8(side,j,0x1843)) {
-    func_ov002_021d58dc(side,j,0x1843,2,0);
+  if(f15 && attr==17 && Ov002_CountFaceUpCardsOf(side,0x1782)) {
+   for(j=5;j<=10;j++) if(Ov002_IsCardActiveAt(side,j,0x1843)) {
+    Ov002_QueueAddSlotEffect(side,j,0x1843,2,0);
 
     /* rec walks the player in 20-byte card steps, so rec+0x38 is cards[i].f8 (face up).
      * Indexing cards[i] or walking a card pointer gives different code. */
     rec = (struct Rec *)&data_ov002_022cf08c[side&1];
-    for(i=0;i<=4;rec=(struct Rec *)((char *)rec+20),i++) if(func_ov002_021b9dec(side,i)==0x1782 && HALF((char *)rec,0x38) && !(WORD(data_ov002_022d008c,0xd4)&(1<<(i+(side<<4))))) func_ov002_021d58dc(side,i,(u16)((u8)side|((u8)j<<8)),8,0);
+    for(i=0;i<=4;rec=(struct Rec *)((char *)rec+20),i++) if(Ov002_GetSlotCardId(side,i)==0x1782 && HALF((char *)rec,0x38) && !(WORD(data_ov002_022d008c,0xd4)&(1<<(i+(side<<4))))) Ov002_QueueAddSlotEffect(side,i,(u16)((u8)side|((u8)j<<8)),8,0);
    }
   }
   if(f15 && self->f8) {if(attr==11) func_ov002_02253a84(0x1862);if(attr==16) func_ov002_02253a10(side,0x1875);}
-  if(attr==1 && (flags&0x1000)) func_ov002_021e267c(side,0x14e2,2,0);
+  if(attr==1 && (flags&0x1000)) Ov002_AddPlayerEffect(side,0x14e2,2,0);
  }
- if(f16 && kind && func_0202ed3c(id)) for(int slot11=0;slot11<=4;slot11++) if(slot11!=index && func_ov002_021babc8(side,slot11,0x1a03)) {
+ if(f16 && kind && Card_IsDestinyHero(id)) for(int slot11=0;slot11<=4;slot11++) if(slot11!=index && Ov002_IsCardActiveAt(side,slot11,0x1a03)) {
   p=owner==WORD(data_ov002_022d008c,0xcec)?2:1;
-  func_ov002_021d58dc(side,slot11,0x1a03,(u16)(((u8)(p&15)<<4)|2),(u16)token);
+  Ov002_QueueAddSlotEffect(side,slot11,0x1a03,(u16)(((u8)(p&15)<<4)|2),(u16)token);
  }
- if(event.b.kind==11 && index<5 && !func_0202e2a4(id)) {
+ if(event.b.kind==11 && index<5 && !Card_IsToken(id)) {
   func_ov002_02253a84(0x142c);
-  if(event.b.f17 && func_0202e2d4(id)) func_ov002_02253a84(0x151a);
+  if(event.b.f17 && Card_IsSpirit(id)) func_ov002_02253a84(0x151a);
   func_ov002_02253840(0x18b2,1<<(owner*8));
  }
  switch(result) {

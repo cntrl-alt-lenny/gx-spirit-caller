@@ -4,11 +4,11 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern int data_0210249c;
+extern int gGxDmaChannel;
 
 void func_0208fac0(void *a, int b, u32 c) {
     u8 *p = (u8 *)G2S_GetBG2ScrPtr();
-    int handle = data_0210249c;
+    int handle = gGxDmaChannel;
     if (handle != -1 && c > 0x1c) {
         MI_DmaCopy16(handle, a, p + b, c);
     } else {

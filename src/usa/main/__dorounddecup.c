@@ -1,14 +1,12 @@
-/* __dorounddecup: add one to the last of n decimal digits and carry leftwards; a carry out of the
- * first digit leaves 1 there and raises the exponent.
- */
+/* A carry past the first digit raises the power of ten. */
 typedef struct {
-    unsigned char sign, pad;
-    short exponent;
-    unsigned char count, digits[32];
-} Decimal;
+    unsigned char negative, unk01;
+    short power10;
+    unsigned char used, digitBytes[32];
+} BaseTen;
 
-void __dorounddecup(Decimal *d, int n) {
-    unsigned char *first = d->digits;
+void __dorounddecup(BaseTen *d, int n) {
+    unsigned char *first = d->digitBytes;
     unsigned char *p = first + n - 1;
 
     while (1) {
@@ -18,7 +16,7 @@ void __dorounddecup(Decimal *d, int n) {
         }
         if (p == first) {
             *p = 1;
-            d->exponent++;
+            d->power10++;
             return;
         }
         *p-- = 0;

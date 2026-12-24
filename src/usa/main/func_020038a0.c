@@ -28,13 +28,13 @@ typedef struct {
 } Font;
 
 extern void *data_020c3c00[];
-extern int data_02102b9c[];
+extern int gTextSettings[];
 extern u16 data_02102be4[];
 extern Font data_02102c28[];
 extern u8 data_02102c6c[][0x80];
 extern u8 data_02103c6c[];
 
-extern int func_02038a84(strm_t *strm, void *buf, int len);
+extern int File_Read(strm_t *strm, void *buf, int len);
 
 u8 *func_020038a0(int code, int size) {
     int len = size * size / 2;
@@ -58,8 +58,8 @@ u8 *func_020038a0(int code, int size) {
                 return data_02102c6c[i];
             }
         }
-        i = data_02102b9c[3];
-        data_02102b9c[3] = (i + 1) % 32;
+        i = gTextSettings[3];
+        gTextSettings[3] = (i + 1) % 32;
         data_02102be4[i] = code;
         data_02103c6c[i] = size;
         FS_InitFile((Obj_t *)file);
@@ -67,7 +67,7 @@ u8 *func_020038a0(int code, int size) {
         FS_SeekFile((obj_t *)file, offset, 0);
         buf = data_02102c6c[i];
         DC_FlushRange(buf, 0x80);
-        func_02038a84((strm_t *)file, buf, len);
+        File_Read((strm_t *)file, buf, len);
         FS_CloseFile(file);
         return buf;
     }

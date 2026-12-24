@@ -5,7 +5,7 @@ typedef struct { unsigned int id : 13; unsigned int rest : 19; } Card;
 extern Slot_ov002_022bdb88 data_ov002_022d28fc[];
 extern int data_ov002_022d1af8[];
 extern char data_ov002_022ccfd8[];
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern void *func_ov002_021afb90(int i);
 extern int func_ov002_022bdb88(Slot_ov002_022bdb88 *slots, int idx, unsigned int pos, int *v1, int *v2);
 static inline int contains(int i, Slot_ov002_022bdb88 *p) {
@@ -59,8 +59,8 @@ int func_ov002_022bc798(char *self) {
         int delay;
         if (*(int *)(self + 0xcfc)) delay = count * 20 + 60;
         else delay = count == 0 ? 75 : 105;
-        if (*(int *)(self + 0xc64) == 5) func_02037208(0x3d, -1, 0, 1);
-        else if (*(int *)(self + 0xc64) == delay) func_02037208(0x3e, -1, 0, 1);
+        if (*(int *)(self + 0xc64) == 5) Sound_PlayEffect(0x3d, -1, 0, 1);
+        else if (*(int *)(self + 0xc64) == delay) Sound_PlayEffect(0x3e, -1, 0, 1);
         if (*(int *)(self + 0xcfc) && count > 3) {
             int frame = *(int *)(self + 0xc64);
             i = frame / 20;

@@ -12,12 +12,12 @@ typedef struct { char pad[0x5b4]; int state; } State;
 extern State data_ov002_022ce288;
 
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021c84e0(int player, int slot);
-extern void func_ov002_021ded30(unsigned short *p, int arg1);
+extern int Ov002_GetSlotLevel(int player, int slot);
+extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
 extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
-extern int func_ov002_02257878(void *self, int (*fn)());
-extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
-extern int func_ov002_022593f4(void);
+extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
 int func_ov002_021fbc08(Self *p) {
     int slot, bit;
     switch(data_ov002_022ce288.state) {
@@ -28,16 +28,16 @@ int func_ov002_021fbc08(Self *p) {
         func_ov002_021ae400(p->bit0, 0x3a);
         data_ov002_022ce288.state++;
     case 1:
-        func_ov002_0225935c(p->bit0, p->f0, (int)func_ov002_021e7584);
+        Ov002_StartSlotSelection(p->bit0, p->f0, (int)func_ov002_021e7584);
         data_ov002_022ce288.state++;
         return 0;
     case 2:
-        if(func_ov002_022593f4()) {
+        if(Ov002_IsTargetPicked()) {
             slot = data_ov002_022cf16c.selectedPlayer;
             bit = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
-            p->total += func_ov002_021c84e0(slot, bit);
+            p->total += Ov002_GetSlotLevel(slot, bit);
             p->masks[slot] |= 1 << bit;
-            if(func_ov002_02257878(p, func_ov002_021e7584) == 0) {
+            if(Ov002_CountSlotsWhere(p, func_ov002_021e7584) == 0) {
                 data_ov002_022ce288.state++;
                 return 0;
             } else {
@@ -50,7 +50,7 @@ int func_ov002_021fbc08(Self *p) {
             return 0;
         }
     case 3:
-        func_ov002_021ded30((unsigned short *)p, p->masks[0] | (p->masks[1] << 16));
+        Ov002_SendSlotsWithoutSourceId((unsigned short *)p, p->masks[0] | (p->masks[1] << 16));
         data_ov002_022ce288.state++;
         return 0;
     }

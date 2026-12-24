@@ -10,13 +10,13 @@ struct Arg {
     u16 high : 1;
 };
 
-extern int func_ov002_021de8e4(int a, int b, int c);
+extern int Ov002_ReturnSlotToDeck(int a, int b, int c);
 int func_ov002_02238bc4(struct Arg *p) {
     int side = p->side;
     int slot = p->slot;
     Ov002CardWord *entry = &data_ov002_022cf08c.players[side & 1].slots[slot].card;
     if (p->value != (entry->index * 2 + entry->player)) return 0;
     if (data_ov002_022cf08c.players[side & 1].slots[slot].active == 0) return 0;
-    func_ov002_021de8e4((int)p, side, slot);
+    Ov002_ReturnSlotToDeck((int)p, side, slot);
     return 0;
 }

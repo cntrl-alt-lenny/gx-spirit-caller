@@ -56,8 +56,8 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
     /* The bars behind the name, the deck, the title and the levels. */
     REG_BG2CNT = (REG_BG2CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_256_COLOURS | BG_TILES(1)
         | BG_MAP(3);
-    func_0201d428(&load);
-    load.file = func_02006bf0(gOv016_PathNameBar, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathNameBar, 4, 0);
     load.tileOffset = 0x1ec0;
     load.layer = LAYER_BG2;
     load.useExtendedPalette = 1;
@@ -65,16 +65,16 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
     load.extendedSlot = 2;
     load.x = 13;
     load.y = 3;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     load.keepTiles = 1;
     load.extendedSlot = 7;
     load.y = 8;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     load.y = 13;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    func_0201d428(&load);
-    load.file = func_02006bf0(gOv016_PathLevelBar, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathLevelBar, 4, 0);
     load.x = 17;
     load.layer = LAYER_BG2;
     load.tileOffset = 0x2b40;
@@ -82,7 +82,7 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
     load.useExtendedPalette = 1;
     load.paletteOffset = 3 * EXTENDED_PALETTE_SIZE;
     load.y = 18;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     /* "Name", "Deck", "Title". */
@@ -105,10 +105,10 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
             break;
         }
         labelMap = G2_GetBG1ScrPtr() + offset;
-        func_02001cec(&data_02102bb0, 6, 2);
+        Text_InitArea(&gTextState, 6, 2);
         MIi_CpuClearFast(0, G2_GetBG1CharPtr() + labelTile * TILE_SIZE, 6 * 2 * TILE_SIZE);
-        text = func_0202c06c(message + TEXT_LABELS);
-        func_0200506c(&data_02102bb0, text, G2_GetBG1CharPtr() + labelTile * TILE_SIZE, 2, 3, 10);
+        text = GameText_Get(message + TEXT_LABELS);
+        Text_DrawWithOutline(&gTextState, text, G2_GetBG1CharPtr() + labelTile * TILE_SIZE, 2, 3, 10);
         n = labelTile;
         for (row = 0; row < 2; row++) {
             for (column = 0; column < 6; column++) {
@@ -120,50 +120,50 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
     }
 
     /* The two levels, each with its label. */
-    if (data_02104e6c.language == LANGUAGE_JAPANESE) {
+    if (gSave.language == LANGUAGE_JAPANESE) {
         map = G2_GetBG1ScrPtr() + MAP_AT(18, 18);
-        func_02001cec(&data_02102bb0, LABEL_COLUMNS_JAPANESE, 2);
+        Text_InitArea(&gTextState, LABEL_COLUMNS_JAPANESE, 2);
         MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_LEVEL_LABEL_TILE * TILE_SIZE,
             LABEL_COLUMNS_JAPANESE * 2 * TILE_SIZE);
-        text = func_0202c06c(TEXT_SCHOOL_LEVEL);
-        func_0200506c(&data_02102bb0, text, G2_GetBG1CharPtr() + INFO_LEVEL_LABEL_TILE * TILE_SIZE,
+        text = GameText_Get(TEXT_SCHOOL_LEVEL);
+        Text_DrawWithOutline(&gTextState, text, G2_GetBG1CharPtr() + INFO_LEVEL_LABEL_TILE * TILE_SIZE,
             4, 4, 10);
         n = INFO_LEVEL_LABEL_TILE;
         showLabel(map, n, LABEL_COLUMNS_JAPANESE, 2);
     } else {
         map = G2_GetBG1ScrPtr() + MAP_AT(13, 18);
-        func_02001cec(&data_02102bb0, LABEL_COLUMNS, 2);
+        Text_InitArea(&gTextState, LABEL_COLUMNS, 2);
         MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_LEVEL_LABEL_TILE * TILE_SIZE,
             LABEL_COLUMNS * 2 * TILE_SIZE);
-        text = func_0202c06c(TEXT_SCHOOL_LEVEL);
+        text = GameText_Get(TEXT_SCHOOL_LEVEL);
         tiles = G2_GetBG1CharPtr();
-        x = 100 - func_02005488(func_0202c06c(TEXT_SCHOOL_LEVEL), 10);
-        func_0200506c(&data_02102bb0, text, tiles + INFO_LEVEL_LABEL_TILE * TILE_SIZE, x, 4, 10);
+        x = 100 - Text_GetWidth(GameText_Get(TEXT_SCHOOL_LEVEL), 10);
+        Text_DrawWithOutline(&gTextState, text, tiles + INFO_LEVEL_LABEL_TILE * TILE_SIZE, x, 4, 10);
         n = INFO_LEVEL_LABEL_TILE;
         showLabel(map, n, LABEL_COLUMNS, 2);
     }
     map = G2_GetBG1ScrPtr() + MAP_AT(26, 18);
     n = INFO_LEVEL_TILE;
     showTiles(map, n, INFO_LEVEL_COLUMNS, 2);
-    if (data_02104e6c.language == LANGUAGE_JAPANESE) {
+    if (gSave.language == LANGUAGE_JAPANESE) {
         map = G2_GetBG1ScrPtr() + MAP_AT(18, 20);
-        func_02001cec(&data_02102bb0, LABEL_COLUMNS_JAPANESE, 2);
+        Text_InitArea(&gTextState, LABEL_COLUMNS_JAPANESE, 2);
         MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_WIFI_LABEL_TILE * TILE_SIZE,
             LABEL_COLUMNS_JAPANESE * 2 * TILE_SIZE);
-        text = func_0202c06c(TEXT_WIFI_LEVEL);
-        func_0200506c(&data_02102bb0, text, G2_GetBG1CharPtr() + INFO_WIFI_LABEL_TILE * TILE_SIZE,
+        text = GameText_Get(TEXT_WIFI_LEVEL);
+        Text_DrawWithOutline(&gTextState, text, G2_GetBG1CharPtr() + INFO_WIFI_LABEL_TILE * TILE_SIZE,
             4, 4, 10);
         n = INFO_WIFI_LABEL_TILE;
         showLabel(map, n, LABEL_COLUMNS_JAPANESE, 2);
     } else {
         map = G2_GetBG1ScrPtr() + MAP_AT(13, 20);
-        func_02001cec(&data_02102bb0, LABEL_COLUMNS, 2);
+        Text_InitArea(&gTextState, LABEL_COLUMNS, 2);
         MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_WIFI_LABEL_TILE * TILE_SIZE,
             LABEL_COLUMNS * 2 * TILE_SIZE);
-        text = func_0202c06c(TEXT_WIFI_LEVEL);
+        text = GameText_Get(TEXT_WIFI_LEVEL);
         tiles = G2_GetBG1CharPtr();
-        x = 100 - func_02005488(func_0202c06c(TEXT_WIFI_LEVEL), 10);
-        func_0200506c(&data_02102bb0, text, tiles + INFO_WIFI_LABEL_TILE * TILE_SIZE, x, 4, 10);
+        x = 100 - Text_GetWidth(GameText_Get(TEXT_WIFI_LEVEL), 10);
+        Text_DrawWithOutline(&gTextState, text, tiles + INFO_WIFI_LABEL_TILE * TILE_SIZE, x, 4, 10);
         n = INFO_WIFI_LABEL_TILE;
         showLabel(map, n, LABEL_COLUMNS, 2);
     }
@@ -171,8 +171,8 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
     n = INFO_WIFI_TILE;
     showTiles(map, n, INFO_LEVEL_COLUMNS, 2);
 
-    MIi_CpuCopyFast(data_020b4634, BG_PALETTE(0), PALETTE_SIZE);
-    func_02001ba8(colours, 0x3ff, 0);
+    MIi_CpuCopyFast(gTextPalette, BG_PALETTE(0), PALETTE_SIZE);
+    Palette_MakeGradient(colours, 0x3ff, 0);
     MIi_CpuCopyFast(colours, BG_PALETTE(1), PALETTE_SIZE);
 
     map = G2_GetBG1ScrPtr() + MAP_AT(16, 5);
@@ -197,6 +197,6 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
         REG_DISPCNT =
             (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG1 | PLANE_BG2 | PLANE_OBJ);
     }
-    func_020057e4(Ov016_SendFriendPalettes);
+    VBlank_SetCallback(Ov016_SendFriendPalettes);
     return 1;
 }

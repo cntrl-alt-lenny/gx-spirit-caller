@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 extern unsigned char data_02101f34[];
 extern u32 data_02101fb4[];
-extern void *func_0207842c(const void *src, void *dst, int n);
+extern void func_0207842c(void *dst, const void *src, int size);
 #define ROT(x,n) (((x) << (n)) | ((x) >> (32-(n))))
 #define F(b,c,d) ((d) ^ ((b) & ((c) ^ (d))))
 #define G(b,c,d) ((c) ^ ((d) & ((b) ^ (c))))

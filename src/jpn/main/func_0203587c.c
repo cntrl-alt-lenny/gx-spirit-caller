@@ -7,7 +7,7 @@ typedef struct {
     signed char active;
 } obj_020358cc_t;
 
-extern void func_02038118(obj_020358cc_t *o, int id);
+extern int func_02038118(obj_020358cc_t *o, int id);
 
 void func_0203587c(obj_020358cc_t *o) {
     int limit;

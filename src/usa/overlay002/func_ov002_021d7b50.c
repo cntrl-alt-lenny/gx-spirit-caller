@@ -1,10 +1,11 @@
-/* func_ov002_021d7b50: for arg1 >= 0, post via 021d721c with the 021c9310
+/* func_ov002_021d7b50: for arg1 >= 0, post via Ov002_QueueHandCardDeparture with the
+ * Ov002_GetCardWord
  * lookup (variant of 021d792c with flag 0). */
-extern int func_ov002_021c9310(void *arg0, int kind, int arg1);
-extern void func_ov002_021d721c(void *arg0, int b, int c, int d, int e, int f);
+extern int Ov002_GetCardWord(void *arg0, int kind, int arg1);
+extern void Ov002_QueueHandCardDeparture(void *arg0, int b, int c, int d, int e, int f);
 
 void func_ov002_021d7b50(void *arg0, int arg1) {
     if (arg1 < 0)
         return;
-    func_ov002_021d721c(arg0, func_ov002_021c9310(arg0, 0xB, arg1), 0, 0xE, 0, 1);
+    Ov002_QueueHandCardDeparture(arg0, Ov002_GetCardWord(arg0, 0xB, arg1), 0, 0xE, 0, 1);
 }

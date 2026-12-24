@@ -7,25 +7,25 @@
  *     mov   r5, r2
  *     mov   r2, r1
  *     add   r1, r4, #0x440
- *     bl    func_02057ffc
+ *     bl    Gpi_AppendString
  *     cmp   r0, #0x0
  *     popne {r4, r5, r6, pc}
  *     mov   r0, r6
  *     mov   r2, r5
  *     add   r1, r4, #0x440
- *     bl    func_02057ffc
+ *     bl    Gpi_AppendString
  *     cmp   r0, #0x0
  *     moveq r0, #0x0
  *     pop   {r4, r5, r6, pc}
  */
 
-extern int func_02057ffc(void *ctx, void *buf, char *s);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
 
 int func_0205ae18(void *a, char *b, char *c) {
     char *base = *(char **)a;
-    int r = func_02057ffc(a, base + 0x440, b);
+    int r = Gpi_AppendString(a, base + 0x440, b);
     if (r != 0) return r;
-    r = func_02057ffc(a, base + 0x440, c);
+    r = Gpi_AppendString(a, base + 0x440, c);
     if (r != 0) return r;
     return 0;
 }

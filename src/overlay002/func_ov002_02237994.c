@@ -7,11 +7,11 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int func_ov002_02220038(void *self, int arg);
 extern int func_ov002_0220e518(void *self);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021bc6c4(int arg0);
-extern int func_ov002_021ca2b8(int a);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_02237994(struct Self *self, int arg) {
     switch (self->mode) {
@@ -25,21 +25,21 @@ int func_ov002_02237994(struct Self *self, int arg) {
 
             if (self->nine != row->fieldA * 2 + row->bit13) return 0;
             if (*(unsigned short *)(data_ov002_022cf1a4 + (self->b0 & 1) * 0x868 + self->p5 * 20) == 0) return 0;
-            if (func_ov002_021bc618(self->b0) == 0) return 0;
-            if (func_ov002_021ca2b8(self->b0) == 0) return 0;
+            if (Ov002_CountFreeMonsterZones(self->b0) == 0) return 0;
+            if (Ov002_CanSpecialSummon(self->b0) == 0) return 0;
             if (func_ov002_021ca3f0(self->b0, 0x19ed) == 0) return 0;
 
             {
             struct Card card = {0};
             card.id = 0x19ed;
             card.side = self->b0;
-            data_ov002_022ce288.slot = func_ov002_021bc6c4(self->b0);
+            data_ov002_022ce288.slot = Ov002_FindFreeMonsterZone(self->b0);
             func_ov002_0227adb8(self->b0, &card, 1, (self->f0 << 16) | 1);
             return 0x7f;
             }
         }
         case 0x7f:
-            func_ov002_021d59cc(self->b0, self->p5, (unsigned short)((unsigned char)self->b0 | ((unsigned char)data_ov002_022ce288.slot << 8)), 6, 0);
+            Ov002_QueueAddSlotEffect(self->b0, self->p5, (unsigned short)((unsigned char)self->b0 | ((unsigned char)data_ov002_022ce288.slot << 8)), 6, 0);
             break;
         }
         return 0;

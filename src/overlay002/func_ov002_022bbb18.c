@@ -10,7 +10,7 @@ extern char data_ov002_022ccfec[];
 extern int data_ov002_022d1af8[];
 extern void *func_ov002_022a6324(char *base, int idx, int type, int sub);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, int arg);
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 static inline int contains(int i, Pair *p) {
     for (; i < 16; i++, p++) {
         if (p->active && p->id == 0x4b) return 1;
@@ -34,7 +34,7 @@ int func_ov002_022bbb18(char *self) {
     case 1: {
         Pair *p = data_ov002_022d28fc;
         if (*(int *)(self + 0xc64) == 33)
-            func_02037208(0x33, -1, 0, 1);
+            Sound_PlayEffect(0x33, -1, 0, 1);
         if (*(int *)(self + 0xc64) == 45)
             *(int *)(self + 0xd38) = 1;
         if (contains(0, p)) break;

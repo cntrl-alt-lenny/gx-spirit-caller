@@ -6,11 +6,11 @@ typedef struct {
  int f0, mode, f8, fc, f10, focus, invalid, f1c, index, count, scroll, f2c, row, f34, f38, f3c, f40;
  char pad44[0x150]; int buttons; struct Obj button[1];
 } Menu;
-extern void func_02006110(int *out_a, int *out_b);
-extern unsigned int func_02006164(void);
-extern unsigned int func_0200617c(void);
-extern unsigned int func_02006194(void);
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern void Touch_GetPoint(int *out_a, int *out_b);
+extern unsigned int Touch_IsPressed(void);
+extern unsigned int Touch_IsReleased(void);
+extern unsigned int Touch_IsHeld(void);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern int func_ov002_0229f160(struct Self0229f160 *self, int arg1, int arg2);
 extern void func_ov002_0229f1e0(struct Obj *obj);
 extern int func_ov002_022a0f8c(Self *self, int i);
@@ -27,11 +27,11 @@ void func_ov002_022a19a8(Menu *s)
  int j;
  if (s->mode < 0) { func_ov002_022acd4c(s); return; }
  oldIndex = s->index; oldFocus = s->focus;
- func_02006110(&x, &y);
+ Touch_GetPoint(&x, &y);
  y -= func_ov002_022a16b0((ObjA16 *)s);
  switch (s->mode) {
  case 3:
-  if (func_02006164() && y >= s->row * 8 && y < s->row * 8 + 16) {
+  if (Touch_IsPressed() && y >= s->row * 8 && y < s->row * 8 + 16) {
    spacing = s->count < 4 ? 64 : 42;
    { int left = spacing * s->index + 32; if (x >= left && x < left + 64) break; }
    for (i = s->index + 1; i < s->count; i++) {
@@ -89,14 +89,14 @@ void func_ov002_022a19a8(Menu *s)
   if (func_ov002_0229f160((struct Self0229f160 *)&s->button[j], x, y)) {
    if (s->f40 == 0) s->focus = j;
    else if (j == s->focus && func_ov002_022a0f8c((Self *)s, s->index) == 0) continue;
-   if (func_02006194()) { s->button[j].f4 = 1; break; }
-   if (func_0200617c()) func_ov002_0229f1e0(&s->button[j]);
+   if (Touch_IsHeld()) { s->button[j].f4 = 1; break; }
+   if (Touch_IsReleased()) func_ov002_0229f1e0(&s->button[j]);
    break;
   }
  }
  if (oldIndex == s->index && oldFocus == s->focus) return;
- if (s->mode == 3) func_02037208(72, -1, 0, 3);
- else func_02037208(56, -1, 0, 3);
+ if (s->mode == 3) Sound_PlayEffect(72, -1, 0, 3);
+ else Sound_PlayEffect(56, -1, 0, 3);
 }
 
 

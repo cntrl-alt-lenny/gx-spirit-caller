@@ -1,9 +1,9 @@
 /* func_ov002_0228d84c: read active and card.id of the slot (player,idx). If
- * active is nonzero and id==0x118a, return 3. Guard func_0202e2a4(id)!=0
+ * active is nonzero and id==0x118a, return 3. Guard Card_IsToken(id)!=0
  * -> 2. Else return func_ov002_0227d310(id)!=0. */
 #include "../game/ov002_duel.h"
 
-extern int func_0202e2a4(int id);
+extern int Card_IsToken(int id);
 extern int func_ov002_0227d310(int id);
 
 int func_ov002_0228d84c(int player, int idx) {
@@ -13,7 +13,7 @@ int func_ov002_0228d84c(int player, int idx) {
         if (id == 0x118a)
             return 3;
     }
-    if (func_0202e2a4(id) != 0)
+    if (Card_IsToken(id) != 0)
         return 2;
     return func_ov002_0227d310(id) != 0;
 }

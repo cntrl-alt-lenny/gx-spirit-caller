@@ -3,7 +3,7 @@
  * func_020586c8(obj, 1) then func_02056594(obj).
  */
 extern void func_020586c8(void *a0, int a1);
-extern void func_02056594(void *a0);
+extern int func_02056594(void *a0);
 
 void func_02055e28(char *obj) {
     char *inner;

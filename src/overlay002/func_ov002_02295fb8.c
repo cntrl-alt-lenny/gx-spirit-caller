@@ -9,7 +9,7 @@ typedef struct {
     u16 rest : 2;
 } Obj;
 
-extern int func_ov002_02257ab8(Obj *o, int v);
+extern int Ov002_CountFittingSlotsOf(Obj *o, int v);
 
 int func_ov002_02295fb8(Obj *o)
 {
@@ -20,7 +20,7 @@ int func_ov002_02295fb8(Obj *o)
         return 0;
     }
     o->state = 1;
-    r = func_ov002_02257ab8(o, 1 - o->side);
+    r = Ov002_CountFittingSlotsOf(o, 1 - o->side);
     o->state = 3;
     return r != 0;
 }

@@ -1,6 +1,6 @@
 /* CARD_GetBackupSectorSize: 2-deref read of word at offset 0x1c. */
 
-extern char *data_021a84c0;
+extern char *gCartridgeState;
 int CARD_GetBackupSectorSize(void) {
-    return *(int *)(data_021a84c0 + 0x1c);
+    return *(int *)(gCartridgeState + 0x1c);
 }

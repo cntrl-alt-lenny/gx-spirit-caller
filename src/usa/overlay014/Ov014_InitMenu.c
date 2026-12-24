@@ -5,8 +5,8 @@
 int Ov014_InitMenu(CharaMakeMenu *menu) {
     if (menu->toKeyboard == 0) {
         MIi_CpuClearFast(0, &gOv014_Menu, sizeof(gOv014_Menu));
-        if (data_02104e6c.language == data_02104e6c.nameLanguage) {
-            strcpy(menu->name, data_02104e6c.name);
+        if (gSave.language == gSave.nameLanguage) {
+            strcpy(menu->name, gSave.name);
         } else {
             MIi_CpuClearFast(0, menu->name, sizeof(menu->name));
         }
@@ -17,7 +17,7 @@ int Ov014_InitMenu(CharaMakeMenu *menu) {
     menu->dialog = DIALOG_NONE;
     if (gOv014_Scene.nameFirst != 0) {
         menu->toKeyboard = 1;
-        func_ov005_021acf10(menu->name, KEYBOARD_FIRST_NAME);
+        Ov005_SetKeyboardText(menu->name, KEYBOARD_FIRST_NAME);
     } else {
         func_ov014_021b2eb8(menu);
     }

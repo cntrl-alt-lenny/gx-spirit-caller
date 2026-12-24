@@ -5,12 +5,12 @@ extern struct { char pad[0x5b4]; int state; } data_ov002_022ce288;
 extern struct { char pad[0xd44]; u32 count; } data_ov002_022d016c;
 extern int func_ov002_021f4a84(Self *self, int arg);
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_021af9d0(int a, int b, int c, int d);
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
 extern u32 *func_ov002_021b004c(int id);
-extern void func_ov002_021d8128(int arg0, void *arg1, int arg2);
-extern void func_ov002_021e2b3c(int unused0);
-extern void func_ov002_021e2c5c();
-extern int func_ov002_022577dc(void *self);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0, void *arg1, int arg2);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+extern int Ov002_CountFittingSlots(void *self);
 int func_ov002_021fa77c(Self *self, int arg) {
     u32 i;
     int result, value;
@@ -25,14 +25,14 @@ int func_ov002_021fa77c(Self *self, int arg) {
         data_ov002_022ce288.state++;
         return 0;
     case 6:
-        value = func_ov002_022577dc(self);
-        func_ov002_021af9d0(self->bit0, ((value < 5 ? value : 5) < 0x20 ? (value < 5 ? value : 5) : 0x20) + 0x27, self->id, 0);
+        value = Ov002_CountFittingSlots(self);
+        Ov002_OpenCardList(self->bit0, ((value < 5 ? value : 5) < 0x20 ? (value < 5 ? value : 5) : 0x20) + 0x27, self->id, 0);
         data_ov002_022ce288.state++;
         return 0;
     case 7:
-        func_ov002_021e2b3c((int)self);
+        func_ov002_021e2b3c();
         for (i = 0; i < data_ov002_022d016c.count; i++) {
-            func_ov002_021d8128(self->bit0, func_ov002_021b004c(i + 1), 0);
+            Ov002_QueueRemoveFromPlayByGraveCopy(self->bit0, func_ov002_021b004c(i + 1), 0);
         }
         func_ov002_021e2c5c();
         self->count = data_ov002_022d016c.count;

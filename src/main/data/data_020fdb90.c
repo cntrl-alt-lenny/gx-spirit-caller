@@ -2,11 +2,11 @@
  * tag 0xf1000000, 5x {void *ptr; unsigned int kind;} entries, terminator
  * 0xf0000000. Same family as src/main/data_020fb5c0.c / data_020f7a00.c;
  * local per-file typedef mirrors that precedent.
- * Consumer: src/overlay006/func_ov006_021c52b8.c:13,15,61
+ * Consumer: src/overlay006/Ov006_OpenPackPage.c:13,15,61
  * (already-matched C):
  *     extern char data_020fdb90[];
- *     extern int func_020211c8(void *);
- *     obj->f_4 = func_020211c8(data_020fdb90);
+ *     extern int Script_Open(void *);
+ *     obj->f_4 = Script_Open(data_020fdb90);
  * Cross-module reloc: config/eur/arm9/overlays/ov006/relocs.txt:2839
  *   `from:0x021c53b4 kind:load to:0x020fdb90 module:main`.
  * Entry pointers all confirmed real relocs (config/eur/arm9/relocs.txt:

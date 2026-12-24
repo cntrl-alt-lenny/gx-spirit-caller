@@ -22,7 +22,7 @@ typedef struct {
     char pad[0x1318];
     unsigned int scale;
 } State;
-extern State *data_021a98fc;
+extern State *gMbWork;
 int func_020a202c(Output *out, Ranges *ranges, unsigned int value, Table *table)
 {
     signed char i;
@@ -34,10 +34,10 @@ int func_020a202c(Output *out, Ranges *ranges, unsigned int value, Table *table)
     }
     if (i < 0) return 0;
     offset = value - ranges->bound[i];
-    value = offset * data_021a98fc->scale;
+    value = offset * gMbWork->scale;
     entry = &table->entries[i];
     out->size = entry->size - value;
-    if (out->size > data_021a98fc->scale) out->size = data_021a98fc->scale;
+    if (out->size > gMbWork->scale) out->size = gMbWork->scale;
     out->address = value + ranges->start[i];
     out->base = value + entry->base;
     out->index = i;

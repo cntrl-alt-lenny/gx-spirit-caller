@@ -17,8 +17,6 @@ struct Blend {
     unsigned short entries[1];
 };
 extern void blendScaleVec_(int *a, int *b, int s, int flag);
-/* The existing void wrapper discards the int returned by FX_GetDivResult;
- * this caller consumes that return value in the original assembly. */
 extern int func_0208bfa8(int unused0, int unused1);
 extern void VEC_CrossProduct(int *a, int *b, int *out);
 int NNSi_G3dAnmBlendJnt(Result *out, Blend *node, int index)

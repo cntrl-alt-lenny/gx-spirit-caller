@@ -8,15 +8,17 @@ typedef struct {
     int field_14;
 } Self_t;
 
-extern int FSi_NextCommand(int a0);
-extern void FSi_ExecuteAsyncCommand(void);
+extern void *FSi_NextCommand(int a0);
+extern void FSi_ExecuteAsyncCommand(void *);
 
 int FSi_ExecuteSyncCommand(Self_t *self) {
     int r;
+    void *next;
     r = FSi_TranslateCommand(self, self->field_10);
     FSi_ReleaseCommand(self, r);
-    if (FSi_NextCommand(self->field_8) != 0) {
-        FSi_ExecuteAsyncCommand();
+    next = FSi_NextCommand(self->field_8);
+    if (next != 0) {
+        FSi_ExecuteAsyncCommand(next);
     }
     return self->field_14 == 0;
 }

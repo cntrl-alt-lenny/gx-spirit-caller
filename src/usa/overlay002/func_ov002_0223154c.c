@@ -5,21 +5,21 @@ typedef struct {
     u16 f_2;
 } Self0223163c;
 
-extern int  func_ov002_0223de48(void *self, int flag, int *outPtr);
-extern u16  func_ov002_0223dda4(void *self, int idx);
+extern int  Ov002_IsTargetStillThere(void *self, int flag, int *outPtr);
+extern u16  Ov002_GetTargetSlot(void *self, int idx);
 extern int  func_ov002_02257564(void *self, int a, int b);
-extern void func_ov002_021de8e4(void *self, int a, int b);
+extern int Ov002_ReturnSlotToDeck(void *self, int a, int b);
 
 int func_ov002_0223154c(Self0223163c *self, int unused1) {
     int lo, hi;
     unsigned short v16;
     int r;
 
-    if (!func_ov002_0223de48(self, 0, 0)) {
+    if (!Ov002_IsTargetStillThere(self, 0, 0)) {
         goto ret0;
     }
 
-    r = func_ov002_0223dda4(self, 0);
+    r = Ov002_GetTargetSlot(self, 0);
     lo = r & 0xff;
     v16 = (unsigned short)r;
     hi = (v16 >> 8) & 0xff;
@@ -28,7 +28,7 @@ int func_ov002_0223154c(Self0223163c *self, int unused1) {
         goto ret0;
     }
 
-    func_ov002_021de8e4(self, lo, hi);
+    Ov002_ReturnSlotToDeck(self, lo, hi);
 ret0:
     return 0;
 }

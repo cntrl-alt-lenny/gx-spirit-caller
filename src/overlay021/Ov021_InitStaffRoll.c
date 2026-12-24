@@ -9,6 +9,6 @@ int Ov021_InitStaffRoll(StaffRoll *roll) {
     Fill32(0, &gOv021_StaffRoll, sizeof(StaffRoll));
     roll->state = 0;
     roll->timer = 0;
-    func_020373cc(MUSIC_ENDING, 1, 0, -1);
+    Sound_PlayMusic(MUSIC_ENDING, 1, 0, -1);
     return 1;
 }

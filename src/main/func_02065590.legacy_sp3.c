@@ -12,10 +12,9 @@ typedef struct Context {
 } Context;
 typedef struct { u8 zero, type; u16 port; u32 addr; } Address;
 extern u8 data_0219e96c[];
-/* The original consumes r0 from this call; the existing void definition drops that result. */
 extern int func_02054d14(int a, int b, int c, int d, unsigned char *e, int *f);
 extern int func_02055000(int a0);
-extern int func_02055330(void);
+extern int Gs_GetMilliseconds(void);
 extern void func_0206504c(unsigned char *p, int len, int arg);
 extern void func_02065788(int unused0);
 extern void func_020659ac(Context *p);
@@ -39,7 +38,7 @@ void func_02065590(Context *p) {
         if (p->state == 4) break;
     }
     if (p->state == 0 || p->state == 2) {
-        if ((u32)func_02055330() > p->deadline) {
+        if ((u32)Gs_GetMilliseconds() > p->deadline) {
             if (p->retries > p->limit) {
                 p->callback(2, -1, 0, p->user);
                 func_02065788(p->id);
@@ -51,7 +50,7 @@ void func_02065590(Context *p) {
         }
     }
     if (p->state == 3) {
-        if ((u32)func_02055330() > p->deadline) {
+        if ((u32)Gs_GetMilliseconds() > p->deadline) {
             if (p->other == -1) {
                 address.type = 2;
                 address.port = ((p->port >> 8) & 0xff) | ((p->port << 8) & 0xff00);
@@ -63,7 +62,7 @@ void func_02065590(Context *p) {
         }
     }
     if (p->state == 1) {
-        if ((u32)func_02055330() > p->deadline) {
+        if ((u32)Gs_GetMilliseconds() > p->deadline) {
             p->callback(1, -1, 0, p->user);
             func_02065788(p->id);
         }

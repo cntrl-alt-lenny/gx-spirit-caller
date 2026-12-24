@@ -8,10 +8,10 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int func_0203c41c(void *p, int);
+extern void func_0203c41c(void *p, int);
 
-int func_0203c53c(void **p, int arg1) {
+void func_0203c53c(void **p, int arg1) {
     void *t = *p;
-    if (t == 0) return (int)t;
-    return func_0203c41c(t, arg1);
+    if (t == 0) return;
+    func_0203c41c(t, arg1);
 }

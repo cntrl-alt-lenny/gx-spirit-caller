@@ -16,14 +16,14 @@ enum {
 };
 
 typedef struct {
-    void *background;
+    void *litPalettes;
     UiSprite *slots[SLOT_COUNT];
     UiSprite *eraseButtons[SLOT_COUNT];
     u8 column;
     u8 outcome;
 } SlotScreen;
 
-extern SlotScreen *data_ov004_02293994;
-extern u8 data_ov004_02293990;
+extern SlotScreen *gOv004_ConnectionMenu;
+extern u8 gOv004_ConnectionMenuItem;
 
 #endif

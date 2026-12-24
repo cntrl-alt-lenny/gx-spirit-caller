@@ -16,13 +16,12 @@ typedef struct {
     int x;
     int y;
 } Entry;
-extern Context *data_0219da0c;
+extern Context *gDwcControl;
 extern char data_020ff838[], data_020ff83c[], data_020ff828[];
-extern int func_02045230(void);
+extern int Dwc_HasError(void);
 extern void func_02046788(void);
 extern void func_0204664c(int arg);
 extern int func_02049118(int a);
-/* This caller supplies an extra r1 argument beyond the existing C definition. */
 extern int func_02055654(void *self, int id);
 extern int func_020556c4(void **a0, int a1, int *out);
 extern int func_02055744(void *a0, int id, Entry *out);
@@ -38,17 +37,17 @@ int func_02046c1c(int a0, Handler a1, int a2, int a3, int a4) {
     Entry entry;
     int id;
     unsigned char first; unsigned char second;
-    if (func_02045230() != 0 || data_0219da0c->state != 3) return 0;
+    if (Dwc_HasError() != 0 || gDwcControl->state != 3) return 0;
     func_02046788();
-    data_0219da0c->handler = a1;
-    data_0219da0c->handler_arg = a2;
+    gDwcControl->handler = a1;
+    gDwcControl->handler_arg = a2;
     func_0204664c(5);
     id = func_02049118(a0);
-    if (id == 0 || func_02055654(&data_0219da0c->store, id) == 0) {
+    if (id == 0 || func_02055654(&gDwcControl->store, id) == 0) {
         a3 = 11;
     } else {
-        func_020556c4(&data_0219da0c->store, id, &index);
-        func_02055744(&data_0219da0c->store, index, &entry);
+        func_020556c4(&gDwcControl->store, id, &index);
+        func_02055744(&gDwcControl->store, index, &entry);
         if (entry.type != 6) {
             a3 = 11;
         } else {
@@ -66,8 +65,8 @@ int func_02046c1c(int a0, Handler a1, int a2, int a3, int a4) {
         }
     }
     func_0204520c(a3, 0);
-    data_0219da0c->handler(a3, 0, 1, 0, 0, data_0219da0c->handler_arg);
-    if (data_0219da0c != 0 && data_0219da0c->state == 5) {
+    gDwcControl->handler(a3, 0, 1, 0, 0, gDwcControl->handler_arg);
+    if (gDwcControl != 0 && gDwcControl->state == 5) {
         func_0204664c(3);
         func_02048fc4(1, data_020ff828, 0);
     }

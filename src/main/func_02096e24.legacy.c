@@ -18,7 +18,8 @@ typedef struct {
 } Self;
 typedef struct { void *ctx; char *addr; } Req;
 extern int FSi_ReadTable(void *param0, int param1, int param2);
-int func_02096e24(Self *self) {
+int func_02096e24(void *file) {
+    Self *self = file;
     Rec *rec = self->rec;
     Req req;
     unsigned char header;

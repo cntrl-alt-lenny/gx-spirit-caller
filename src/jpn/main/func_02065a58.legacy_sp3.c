@@ -9,7 +9,7 @@ typedef struct { u8 header[6]; u8 type, command; u32 id; u8 kind, value, flag; u
 extern u8 data_021014b8[6];
 extern char data_0219e354[];
 extern u32 data_0219e884, data_0219e880;
-extern int func_020552bc(void);
+extern int Gs_GetMilliseconds(void);
 extern int func_02065ca4(int a);
 extern u32 func_02065cd8(void);
 extern int func_02065d4c(int sock, unsigned int addr, int port, void *buf, int len);
@@ -55,7 +55,7 @@ void func_02065a58(Context *p) {
         b->kind = 2;
         func_02065d4c(p->sock, data_0219e880, 0x6cfd, b, len);
     }
-    p->f28 = func_020552bc() + 0x1f4;
+    p->f28 = Gs_GetMilliseconds() + 0x1f4;
     p->f24 = 0x1e;
 }
 

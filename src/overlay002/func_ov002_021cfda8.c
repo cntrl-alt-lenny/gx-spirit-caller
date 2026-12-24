@@ -3,17 +3,17 @@
 typedef struct { u16 f0, f2, f4; char pad[0x806]; int f80c, f810; } Ctx;
 extern Ctx data_ov002_022ce950;
 
-extern int func_ov002_021b947c(int val);
-extern int func_ov002_021b9b64(int unused0);
+extern int Ov002_FindCard(int val);
+extern int Ov002_GetCardWordByCopy(int unused0);
 extern int func_ov002_0229ade0(int a, int b, int c, int d);
-extern int func_ov002_0229c7f8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 void func_ov002_021cfda8(void) {
     int flag = (data_ov002_022ce950.f0 & 0x8000) != 0;
     int f2;
     int f4;
     f4 = data_ov002_022ce950.f4;
     f2 = data_ov002_022ce950.f2;
-    int result = func_ov002_021b947c(f4);
+    int result = Ov002_FindCard(f4);
     int hi = 0;
     switch (data_ov002_022ce950.f810) {
     case 0:
@@ -30,14 +30,14 @@ void func_ov002_021cfda8(void) {
             }
         }
         if (f2 == 14 && data_ov002_022cf16c.records[f4].id == 0x1571) {
-            unsigned int *p = (unsigned int *)func_ov002_021b9b64(f4);
+            unsigned int *p = (unsigned int *)Ov002_GetCardWordByCopy(f4);
             *p &= ~0x20000;
         }
         func_ov002_0229ade0(0x21, flag, f2, hi);
         data_ov002_022ce950.f810++;
         break;
     case 1:
-        if (func_ov002_0229c7f8(0x21) == 0)
+        if (Ov002_IsScreenCommandBusy(0x21) == 0)
             data_ov002_022ce950.f80c = 0;
         break;
     }

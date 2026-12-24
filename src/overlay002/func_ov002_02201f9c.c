@@ -1,7 +1,7 @@
 struct Id { unsigned int id:13; };
 extern char data_ov002_022cf16c[];
 extern int func_ov002_021eace4(void *self, int player, int idx);
-extern int func_ov002_02257878(void *self, int (*fn)());
+extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
 int func_ov002_02201f9c(void *self) {
     int player;
     int i;
@@ -19,6 +19,6 @@ int func_ov002_02201f9c(void *self) {
             row += 0x14;
         } while (++i < 5);
     } while (++player < 2);
-    return func_ov002_02257878(self, func_ov002_021eace4) > 0;
+    return Ov002_CountSlotsWhere(self, func_ov002_021eace4) > 0;
 }
 

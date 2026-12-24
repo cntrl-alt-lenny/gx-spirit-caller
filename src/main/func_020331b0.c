@@ -1,6 +1,6 @@
 /* func_020331b0 — linear teardown sequence, null-guarded */
 
-extern void func_02033488(void *p);
+extern int func_02033488(void *p);
 extern void func_020334b4(void *p);
 extern void func_02032724(void *p);
 extern void func_020327c0(void *p);

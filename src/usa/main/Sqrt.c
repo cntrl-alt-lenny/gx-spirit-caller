@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-asm void Sqrt(void) {
+asm unsigned int Sqrt(unsigned int x) {
     nofralloc
     swi 0xd
     bx  lr

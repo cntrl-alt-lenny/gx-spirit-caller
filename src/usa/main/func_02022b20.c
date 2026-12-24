@@ -22,11 +22,11 @@ typedef struct {
     short end, start;
 } Queue;
 
-extern char data_02197354[];
+extern char gScriptShared[];
 extern void Task_Invoke(void *p);
 
 int func_02022b20(Entry *entry) {
-    char *base = data_02197354;
+    char *base = gScriptShared;
     Entry *e;
     int i, found;
 

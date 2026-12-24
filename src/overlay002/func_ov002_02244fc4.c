@@ -6,10 +6,10 @@ struct F02244fc4Pool {
     int f20;
 };
 
-extern struct F02244fc4Pool data_ov002_022cd3f4;
-extern int func_ov002_0223dcc0(int r0, int a, int b);
+extern struct F02244fc4Pool gOv002_Battle;
+extern void Ov002_AddTarget(int r0, int a, int b);
 
 int func_ov002_02244fc4(int arg) {
-    func_ov002_0223dcc0(arg, data_ov002_022cd3f4.f4, data_ov002_022cd3f4.f20);
+    Ov002_AddTarget(arg, gOv002_Battle.f4, gOv002_Battle.f20);
     return 1;
 }

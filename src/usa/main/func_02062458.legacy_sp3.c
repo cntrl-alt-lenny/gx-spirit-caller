@@ -2,7 +2,7 @@
  * return) if self is null, then unconditionally stores through it
  * anyway — matches the project's other soft-assert guard chains. */
 
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02101438[];
 extern char data_02101444[];
 
@@ -13,7 +13,7 @@ typedef struct {
 
 void func_02062458(Obj020624cc *self, int val) {
     if (self == 0) {
-        func_020a6c60(data_02101438, data_02101444, 0, 0x19c);
+        Assert_Fail(data_02101438, data_02101444, 0, 0x19c);
     }
     self->field_40 = val;
 }

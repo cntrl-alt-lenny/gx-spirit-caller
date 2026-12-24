@@ -12,7 +12,7 @@ typedef struct {
 } Self;
 struct Obj1074c;
 
-extern int func_ov002_021de390(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
 extern int func_ov002_0221065c(struct Obj1074c *self, int unused1);
 int func_ov002_02232b94(Self *self, int arg) {
     Ov002Slot *entry;
@@ -20,7 +20,7 @@ int func_ov002_02232b94(Self *self, int arg) {
         entry = data_ov002_022cf08c.players[self->side & 1].slots;
         if (self->value != entry[self->slot].card.index * 2 + entry[self->slot].card.player)
             return 0;
-        func_ov002_021de390(self->side, self->slot, 0, 0);
+        Ov002_DestroySlotByCardId(self->side, self->slot, 0, 0);
         return 0;
     }
     return func_ov002_0221065c((struct Obj1074c *)self, arg);

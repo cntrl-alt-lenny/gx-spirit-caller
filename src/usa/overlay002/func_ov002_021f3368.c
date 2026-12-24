@@ -10,16 +10,16 @@ typedef struct {
     unsigned short index:9;
     unsigned short u1:1;
 } Card;
-extern unsigned int func_0202b824(int id);
-extern int func_ov002_021bad9c(int player, int id, int except);
+extern unsigned int Card_GetType(int id);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int func_ov002_021b4174(int index, int id);
 extern char data_ov002_022cf08c[];
 int func_ov002_021f3368(Card *card)
 {
     int side = card->side ^ card->owner;
     int result = 0;
-    if (func_0202b824(card->id) == 0x16 && card->state == 0) {
-        if (func_ov002_021bad9c(side, 0x17a3, -1) != 0)
+    if (Card_GetType(card->id) == 0x16 && card->state == 0) {
+        if (Ov002_CountActiveCardsOf(side, 0x17a3, -1) != 0)
             return 0;
     }
     if (card->kind == 0x23) return 0;

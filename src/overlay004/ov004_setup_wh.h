@@ -1,143 +1,144 @@
 #ifndef OV004_SETUP_WH_H
 #define OV004_SETUP_WH_H
 
-/* The settings program's copy of the "WH" wireless helper from the Nitro SDK
- * samples. Its messages still name it "DWCi_MOV_WH". */
-
+/* The settings screen opens a wireless group and exchanges packets in rounds. */
 #include "game/types.h"
 
+/* WM_SetParentParameter reads 0x40 bytes. The caller supplies no extra data here. */
 typedef struct {
-    u32 *userGameInfo;
-    u16 userGameInfoLength;
-    u16 reserved06;
-    u32 ggid;
-    u16 tgid;
-    u16 entryFlag;
-    u16 maxEntry;
-    u16 multiBootFlag;
-    u16 keySharingFlag;
-    u16 continuousFlag;
-    u16 beaconPeriod;
-    u8 reserved1a[0x18];
-    u16 channel;
-    u16 parentMaxSize;
-    u16 childMaxSize;
-    u8 reserved38[8];
-} WMParentParam;
+    u32 *extraData;
+    u16 extraBytes;
+    u16 unk06;
+    u32 gameNumber;
+    u16 groupNumber;
+    u16 unk0e;                  /* set to 1 */
+    u16 unk10;                  /* set to 2 */
+    u16 unk12;
+    u16 includeKeys;            /* adds 0x2a and 6 to the two size checks */
+    u16 unk16;
+    u16 announceInterval;       /* WM_GetDispersionBeaconPeriod returns 200 to 219 */
+    u8 unk1a[0x18];
+    u16 radioChannel;
+    u16 groupBytes;             /* 0xd0 for the round */
+    u16 replyBytes;             /* 0x44 per console */
+    u8 unk38[8];
+} HostSettings;
 
 enum {
-    WH_STATE_BUSY = 3,          /* the driver works on a request */
-    WH_STATE_CONNECTED = 4,
-    WH_STATE_DATA_SHARING = 5,
-    WH_STATE_KEY_SHARING = 6,
-    WH_STATE_ERROR = 9
+    RADIO_WAITING = 3,
+    RADIO_LINKED = 4,
+    RADIO_PACKETS = 5,
+    RADIO_KEYS = 6,
+    RADIO_FAILED = 9
 };
 
 enum {
-    WH_MODE_KEY_SHARE_PARENT = 2,
-    WH_MODE_DATA_SHARE_PARENT = 4
+    HOST_WITH_KEYS = 2,
+    HOST_WITH_PACKETS = 4
 };
 
+/* The handlers ignore codes 2 and 11 and log 12 and 13 as unknown. */
 enum {
-    WM_STATE_PARENT_START = 0,
-    WM_STATE_BEACON_SENT = 2,
-    WM_STATE_CONNECTED = 7,
-    WM_STATE_DISCONNECTED = 9,
-    WM_STATE_MP_START = 10,
-    WM_STATE_MPEND_IND = 11,
-    WM_STATE_MP_IND = 12,
-    WM_STATE_MPACK_IND = 13
+    HOST_READY = 0,
+    HOST_IGNORED_2 = 2,
+    CONSOLE_JOINED = 7,
+    CONSOLE_LEFT = 9,
+    EXCHANGE_READY = 10,
+    EXCHANGE_IGNORED_11 = 11,
+    EXCHANGE_UNKNOWN_12 = 12,
+    EXCHANGE_UNKNOWN_13 = 13
 };
 
-#define WM_RESULT_SUCCESS 0
-#define WM_RESULT_OPERATING 2
+#define RADIO_OK 0
+#define RADIO_ACCEPTED 2
 
-/* What the driver hands to the callback of starting a parent. */
+/* WM_StartParent reports joins and departures. The console number selects a bit. */
 typedef struct {
-    u16 apiId;
-    u16 errorCode;
-    u16 commandId;
-    u16 commandResult;
-    u16 state;
-    u8 macAddress[6];
-    u16 aid;
-} WMStartParentCallback;
+    u16 unk00;
+    u16 failure;
+    u16 unk04;
+    u16 unk06;
+    u16 event;
+    u8 peerAddress[6];
+    u16 consoleNumber;
+} HostNotice;
 
-/* The same for starting the exchange of packets. */
+/* WM_StartMP reports its event at +4 instead of +8. */
 typedef struct {
-    u16 apiId;
-    u16 errorCode;
-    u16 state;
-} WMStartMPCallback;
+    u16 unk00;
+    u16 failure;
+    u16 event;
+} ExchangeNotice;
 
-/* What each console sent, for one round: who takes part, who has answered, and
- * the pieces in the order of the consoles' numbers. */
+/* The host clears a bit for each reply. Before sending it replaces the first
+ * mask with the participants. The second mask marks the slots filled in. */
 typedef struct {
-    u16 aidBitmap;
-    u16 receivedBitmap;
-    u16 data[254];
-} WMDataSet;
+    u16 pendingOrMembers;
+    u16 filledMask;
+    u16 payload[254];
+} PacketRound;
 
-/* The library's work area for sharing data. Key sharing uses the same. */
+/* WM_StartDataSharing clears 0x820 bytes. WM_StartKeySharing uses the same
+ * layout with two bytes per console. All three positions wrap after slot 3. */
 typedef struct {
-    WMDataSet ds[4];
-    u16 seqNum[4];
-    u16 writeIndex;
-    u16 sendIndex;
-    u16 readIndex;
-    u16 aidBitmap;
-    u16 dataLength;
-    u16 stationNumber;
-    u16 dataSetLength;
-    u16 port;
-    u16 doubleMode;
-    u16 currentSeqNum;
-    u16 state;
-    u16 reserved[1];
-} WMDataSharingInfo;
+    PacketRound rounds[4];
+    u16 roundTags[4];           /* +800, callback value shifted right by one */
+    u16 fillSlot;
+    u16 sendSlot;               /* host records completions, guest queues replies */
+    u16 takeSlot;
+    u16 memberMask;
+    u16 bytesPerConsole;        /* +810 */
+    u16 consoleCount;
+    u16 roundBytes;             /* includes both masks */
+    u16 packetPort;
+    u16 twoRoundsAhead;
+    u16 lastTag;
+    u16 transferStatus;         /* 1 running, 4 retry, 5 failed */
+    u16 unk81e[1];
+} RoundQueue;
 
-typedef struct WhWork {
-    WMParentParam parentParam;
-    int state;
-    int mode;
-    u32 reserved48;
-    int (*acceptChild)(WMStartParentCallback *callback);
-    u16 reserved50;
-    u16 connectedAids;
-    int error;
-    u32 random;
-    u16 channel;
-    u16 busyRatio;              /* lowest measured, in per cent */
-    u16 quietChannels;          /* the channels with that ratio */
-    u8 reserved62[0x1e];
-    u8 wmBuffer[0xf00];
-    u8 sendBuffer[0xe0];
-    u8 recvBuffer[0x240];
-    int sendBufferSize;
-    int recvBufferSize;
-    u8 reserved12a8[0x100];
-    int reserved13a8;
-    int (*callback)(void *arg, struct WhWork *work);
-    int reserved13b0;
-    u8 reserved13b4[0xc];
-    u8 key[0x20];
-    WMDataSharingInfo dataSharing;
-    WMDataSet dataSet;
-    WMDataSharingInfo keySharing;
-} WhWork;
+typedef struct RadioSession {
+    HostSettings host;
+    int phase;                  /* +40, index into the trace text table */
+    int linkMode;
+    u32 unk48;
+    int (*allowJoin)(HostNotice *notice);
+    u16 unk50;
+    u16 onlineMask;             /* bit 0 starts set for the host */
+    int lastFailure;
+    u32 channelSeed;
+    u16 chosenChannel;
+    u16 lowestLoad;
+    u16 bestChannelMask;        /* bit 0 is channel 1 */
+    u8 unk62[0x1e];
+    u8 driverWork[0xf00];       /* +80 */
+    u8 outgoing[0xe0];
+    u8 incoming[0x240];
+    int outgoingBytes;
+    int incomingBytes;
+    u8 unk12a8[0x100];
+    int unk13a8;
+    int (*prepareKey)(void *dest, struct RadioSession *session);
+    int unk13b0;
+    u8 unk13b4[0xc];
+    u8 networkKey[0x20];
+    RoundQueue packets;         /* +13e0 */
+    PacketRound latest;         /* +1c00 */
+    RoundQueue keys;            /* +1e00 */
+} RadioSession;
 
-typedef void (*WhTraceFunc)(u32 mask, const char *format, ...);
+typedef void (*RadioLog)(u32 category, const char *message, ...);
 
-extern WhWork *data_ov004_02293c68;
-extern WhTraceFunc data_ov004_02293c64;
+extern RadioSession *gOv004_WhWork;
+extern RadioLog gOv004_WhTrace;
 
-#define WH_TRACE_MASK 0x8000000
+#define RADIO_LOG_BIT 0x8000000
 
-extern const char data_ov004_0220b3d0[];    /* "unknown indicate, state = %d\n" */
+extern const char gOv004_WhUnknownIndicateText[];    /* "unknown indicate, state = %d\n" */
 
-/* Records an error. */
-extern void func_ov004_021fcc10(int error);
-/* Enters a state. */
-extern void func_ov004_021fcc30(int state);
+/* Keeps the failure code until the session enters a failed phase. */
+extern void Ov004_SetWhError(int error);
+/* Logs the old and new phases. */
+extern void Ov004_SetWhState(int state);
 
 #endif

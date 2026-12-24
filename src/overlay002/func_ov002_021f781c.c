@@ -19,17 +19,17 @@ extern int data_ov002_022cd744[];
 extern char data_ov002_022cf16c[],data_ov002_022cf178[],data_ov002_022cf17c[];
 extern int func_ov002_021fdc08(Self *);
 extern void func_ov002_021ae400(int,int);
-extern int func_ov002_022577dc(void *);
-extern int func_ov002_022536e8(void *,int,int);
-extern int func_ov002_021bc000(int,int (*)(int));
-extern int func_0202f578(void *);
-extern int func_ov002_021bbf50(int);
-extern int func_ov002_02257ab8(int,int);
+extern int Ov002_CountFittingSlots(void *);
+extern int Ov002_CountListableCards(void *,int,int);
+extern int Ov002_CountFaceUpMonstersWhere(int,int (*)(int));
+extern int Card_IsElementalOrDestinyHero(void *);
+extern int Ov002_CountMonsters(int);
+extern int Ov002_CountFittingSlotsOf(int,int);
 extern int func_ov002_021f4260(int,int);
 extern int func_ov002_021ae514(int,int,int,int,int,int);
 extern void func_ov002_0226b0d0(int,int,int);
-extern void func_ov002_021df62c(int,int,int);
-extern void func_ov002_021df780(int,int);
+extern void Ov002_QueueCardActivation(int,int,int);
+extern void Ov002_QueueLoseLifePointsAsCost(int,int);
 #define COUNT(sym,side) (*(int *)((sym)+((side)&1)*0x868))
 int func_ov002_021f781c(Self *self, int unused1) {
  int flags;
@@ -43,7 +43,7 @@ int func_ov002_021f781c(Self *self, int unused1) {
   flags=4;
   switch (self->id) {
   case 0x1388:
-   if (func_ov002_022577dc(self)) {
+   if (Ov002_CountFittingSlots(self)) {
     if (COUNT(data_ov002_022cf16c,self->side)>1000) flags|=1;
    }
    if (COUNT(data_ov002_022cf16c,self->side)>1) flags|=2;
@@ -53,24 +53,24 @@ int func_ov002_021f781c(Self *self, int unused1) {
    if (COUNT(data_ov002_022cf17c,1-self->side)) flags|=2;
    break;
   case 0x161e:
-   if (func_ov002_022577dc(self)) flags|=1;
+   if (Ov002_CountFittingSlots(self)) flags|=1;
    if (COUNT(data_ov002_022cf17c,1-self->side)) flags|=2;
    break;
   case 0x1656:
-   if (func_ov002_022577dc(self)) flags|=1;
+   if (Ov002_CountFittingSlots(self)) flags|=1;
    if (COUNT(data_ov002_022cf17c,1-self->side)) flags|=2;
    break;
   case 0x1685:
-   if (func_ov002_022577dc(self)) flags|=1;
+   if (Ov002_CountFittingSlots(self)) flags|=1;
    if (COUNT(data_ov002_022cf17c,1-self->side)) flags|=2;
    break;
   case 0x1686:
    if (COUNT(data_ov002_022cf17c,self->side)) flags|=1;
-   if (func_ov002_022536e8(self->side,self->id,0)) flags|=2;
+   if (Ov002_CountListableCards(self->side,self->id,0)) flags|=2;
    break;
   case 0x1a80:
-   if (func_ov002_021bc000(self->side,(int (*)(int))func_0202f578)>1) {
-    if (func_ov002_022577dc(self)) flags|=1;
+   if (Ov002_CountFaceUpMonstersWhere(self->side,(int (*)(int))Card_IsElementalOrDestinyHero)>1) {
+    if (Ov002_CountFittingSlots(self)) flags|=1;
    }
    if (COUNT(data_ov002_022cf17c,self->side)) flags|=2;
    break;
@@ -79,7 +79,7 @@ int func_ov002_021f781c(Self *self, int unused1) {
    data_ov002_022d016c.choice=2;
    switch (self->id) {
    case 0x1686:
-    if (func_ov002_022536e8(self->side,self->id,1)) data_ov002_022d016c.choice=0;
+    if (Ov002_CountListableCards(self->side,self->id,1)) data_ov002_022d016c.choice=0;
     else if (flags&2) data_ov002_022d016c.choice=1;
     break;
    case 0x1532:
@@ -87,19 +87,19 @@ int func_ov002_021f781c(Self *self, int unused1) {
     else if (flags&2) data_ov002_022d016c.choice=1;
     break;
    case 0x1388:
-    if ((flags&2) && data_ov002_022d016c.side==self->side && data_ov002_022d016c.phase<=3 && func_ov002_021bbf50(1-self->side)==0) data_ov002_022d016c.choice=1;
-    else if ((flags&1) && func_ov002_02257ab8((int)self,1-self->side)) data_ov002_022d016c.choice=0;
+    if ((flags&2) && data_ov002_022d016c.side==self->side && data_ov002_022d016c.phase<=3 && Ov002_CountMonsters(1-self->side)==0) data_ov002_022d016c.choice=1;
+    else if ((flags&1) && Ov002_CountFittingSlotsOf((int)self,1-self->side)) data_ov002_022d016c.choice=0;
     break;
    case 0x161e: case 0x1685:
-    if ((flags&1) && func_ov002_02257ab8((int)self,1-self->side)) data_ov002_022d016c.choice=0;
+    if ((flags&1) && Ov002_CountFittingSlotsOf((int)self,1-self->side)) data_ov002_022d016c.choice=0;
     else if (flags&2) data_ov002_022d016c.choice=1;
     break;
    case 0x1656:
-    if (func_ov002_02257ab8((int)self,1-self->side)) data_ov002_022d016c.choice=0;
+    if (Ov002_CountFittingSlotsOf((int)self,1-self->side)) data_ov002_022d016c.choice=0;
     break;
    case 0x1a80:
-    if ((flags&2) && func_ov002_022536e8(self->side,self->id,0)) data_ov002_022d016c.choice=1;
-    if ((flags&1) && func_ov002_02257ab8((int)self,1-self->side)) data_ov002_022d016c.choice=0;
+    if ((flags&2) && Ov002_CountListableCards(self->side,self->id,0)) data_ov002_022d016c.choice=1;
+    if ((flags&1) && Ov002_CountFittingSlotsOf((int)self,1-self->side)) data_ov002_022d016c.choice=0;
     break;
    }
   } else {
@@ -115,12 +115,12 @@ int func_ov002_021f781c(Self *self, int unused1) {
   return 0;
  case 2:
   if (self->choice==3) return -1;
-  func_ov002_021df62c(self->side,self->index,self->value);
+  Ov002_QueueCardActivation(self->side,self->index,self->value);
   if (self->id==0x1388) {
-   if (self->choice==1) func_ov002_021df780(self->side,1000);
+   if (self->choice==1) Ov002_QueueLoseLifePointsAsCost(self->side,1000);
    if (self->choice==2) {
     self->amount=COUNT(data_ov002_022cf16c,self->side)-1;
-    func_ov002_021df780(self->side,COUNT(data_ov002_022cf16c,self->side)-1);
+    Ov002_QueueLoseLifePointsAsCost(self->side,COUNT(data_ov002_022cf16c,self->side)-1);
    }
   }
   return 1;

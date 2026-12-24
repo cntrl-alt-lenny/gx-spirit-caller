@@ -21,7 +21,6 @@ extern Ctl data_0219c3a0;
 extern void *func_0203a7fc(int a0);
 extern Rec *func_02038fd0(char *, int, int, int);
 extern int SND_GetWaveDataCount(void *p);
-/* This caller passes source in r1, beyond the C definition's single argument. */
 extern void func_02095f4c(Obj02096040 *arg0, char *source);
 extern int SND_GetNextInstData(char *, Entry *, Obj02096040 *);
 extern int SND_GetWaveDataAddress(char *arr, int idx);

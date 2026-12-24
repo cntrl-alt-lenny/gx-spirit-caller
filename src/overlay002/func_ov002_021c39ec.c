@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
 extern char data_ov002_022cf178[];
-extern int func_0202b878(int id);
+extern int Card_GetType(int id);
 
 int func_ov002_021c39ec(int player) {
     int b0 = player & 1;
@@ -12,7 +12,7 @@ int func_ov002_021c39ec(int player) {
         char *base = (char *)data_ov002_022cf16c + b0 * 0x868;
         do {
             unsigned short id = row->id;
-            if (id != 0 && func_0202b878(id) == 0x16) {
+            if (id != 0 && Card_GetType(id) == 0x16) {
                 return idx;
             }
             idx++;

@@ -7,11 +7,11 @@
 void Ov016_DrawRosterRow(Roster *roster, Friend *friend, int slot, char *buffer, char *name) {
     u32 number;
 
-    func_02001d68(friend->nameLanguage);
+    Text_SetLanguage(friend->nameLanguage);
     strcpy(name, friend->name);
     Ov016_DrawSpriteText((u16)(slot * NAME_TILES + NAMES_TILE), buffer, name,
         sizeof(gOv016_TextBuffer));
-    func_02001d68(data_02104f4c.language);
+    Text_SetLanguage(gSave.language);
     number = friend->wins;
     if (number > 99) {
         number = 99;

@@ -4,14 +4,14 @@ typedef struct { u16 player:1; u16 kind:5; u16 index:8; u16 b14:1; u16 b15:1; } 
 typedef struct { u16 a,b,c; char pad[0x806]; int active,state; } State;
 extern State data_ov002_022ce870;
 
-extern Ov002Slot data_ov002_022cd3d8[];
-extern int data_ov002_022cd314;
+extern Ov002Slot gOv002_SavedBattleSlots[];
+extern int gOv002_Battle;
 typedef struct { int value; char pad[0x34]; } Status;
 extern Status data_ov002_022cd374[];
 
 extern void func_ov002_021b1da0(int a0,int a1);
 extern int func_ov002_0229acd0(int a,int b,int c,int d);
-extern int func_ov002_0229cc60(int a,int b,int c);
+extern void func_ov002_0229cc60(int a,int b,int c);
 extern void func_ov002_0229cc4c(void *dst, int size);
 void func_ov002_021cb22c(void) {
     int player = (data_ov002_022ce870.a & 0x8000) ? 1 : 0;
@@ -35,8 +35,8 @@ void func_ov002_021cb22c(void) {
         break;
     case 1:
         func_ov002_021b1da0(player,index);
-        func_ov002_0229cc60((int)&data_ov002_022cd3d8[dest],(int)&data_ov002_022cf08c.players[player & 1].slots[index],0x14);
-        data_ov002_022cd3d8[dest].card.used = data_ov002_022cd374[data_ov002_022cd314 ^ dest].value > 0 ? 1:0;
+        func_ov002_0229cc60((int)&gOv002_SavedBattleSlots[dest],(int)&data_ov002_022cf08c.players[player & 1].slots[index],0x14);
+        gOv002_SavedBattleSlots[dest].card.used = data_ov002_022cd374[gOv002_Battle ^ dest].value > 0 ? 1:0;
         func_ov002_0229cc4c(&data_ov002_022cf08c.players[player & 1].slots[index],0x14);
         data_ov002_022cf08c.leavingSlots &= ~(1 << (index + (player << 4)));
         data_ov002_022ce870.active = 0;

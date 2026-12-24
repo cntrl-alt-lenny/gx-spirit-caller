@@ -15,11 +15,11 @@ void Ov008_DrawPackName(void) {
 
     tiles = (char *)G2_GetBG1CharPtr();
     MIi_CpuClearFast(0, tiles + NAME_TILE * TILE_SIZE, NAME_COLUMNS * NAME_ROWS * TILE_SIZE);
-    func_02001cec(&data_02102bb0, NAME_COLUMNS, NAME_ROWS);
-    func_0200506c(&data_02102bb0, func_0202c3f8(gOv008_InfoPointer->pack),
+    Text_InitArea(&gTextState, NAME_COLUMNS, NAME_ROWS);
+    Text_DrawWithOutline(&gTextState, PackText_GetName(gOv008_InfoPointer->pack),
         tiles + NAME_TILE * TILE_SIZE, 5, 6, 12);
     left = 0;
-    gOv008_InfoPointer->nameWidth = (data_02102bb0.x + 6) & ~7;
+    gOv008_InfoPointer->nameWidth = (gTextState.x + 6) & ~7;
     if (gOv008_InfoPointer->nameWidth <= gOv008_InfoPointer->nameAreaWidth) {
         left = ((gOv008_InfoPointer->nameAreaWidth - gOv008_InfoPointer->nameWidth) / 8) / 2;
     }

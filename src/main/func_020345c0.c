@@ -12,22 +12,22 @@ typedef struct {
 extern void func_02034174(Obj_020345c0 *p);
 extern int  func_0203444c(Obj_020345c0 *p);
 extern void func_02093bfc(void);
-extern int  func_02032350(void);
+extern int  PacketQueue_GetCurrent(void);
 extern int  func_02031eac(void);
 extern int  func_0203268c(void);
-extern void func_02032370(int a, void *cb1, void *cb2, int n);
+extern void PacketQueue_Create(int a, void *cb1, void *cb2, int n);
 extern void func_02032074(int a, void *cb1, void *cb2);
 extern void func_02033038(int a, void *cb);
 extern void func_02032f90(int a, void *cb);
 extern void func_02033000(int a, void *cb);
 extern void func_02032fac(int a, void *cb);
 extern void func_02034754(void *dst, int n);
-extern void func_0203459c(void);
-extern void func_020345ac(void);
-extern void func_020341b0(void);
+extern int func_0203459c(int a, int b, int _unused, int d);
+extern void func_020345ac(void *p);
+extern void func_020341b0(int ctx, unsigned char *buf, unsigned int size);
 extern void func_02034238(void);
-extern void func_02034270(void);
-extern void func_02034320(void);
+extern void func_02034270(int idx, int set);
+extern void func_02034320(int p, int idx);
 
 int func_020345c0(Obj_020345c0 *p)
 {
@@ -40,7 +40,7 @@ int func_020345c0(Obj_020345c0 *p)
         func_02093bfc();
         return -1;
     }
-    func_02032370(func_02032350(), func_0203459c, func_020345ac, 0x800);
+    PacketQueue_Create(PacketQueue_GetCurrent(), func_0203459c, func_020345ac, 0x800);
     func_02032074(func_02031eac(), func_0203459c, func_020345ac);
     func_02033038(func_0203268c(), func_020341b0);
     func_02032f90(func_0203268c(), func_02034238);

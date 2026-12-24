@@ -4,7 +4,7 @@ typedef struct { unsigned short id; unsigned short side:1; unsigned short kind:5
 
 extern int func_ov002_021c2084(Card *card, int side, int slot, int check);
 extern int func_ov002_021c1ef0(Card *card, int side, int slot);
-extern int func_ov002_021c8470(int a, int b);
+extern int Ov002_GetSlotAttack(int a, int b);
 int func_ov002_021e8bc4(Card *self, int player, int idx) {
     if (idx > 4) return 0;
     if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) return 0;
@@ -12,5 +12,5 @@ int func_ov002_021e8bc4(Card *self, int player, int idx) {
     if (data_ov002_022cf16c.players[player & 1].slots[idx].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[idx].card.player == self->tag) return 0;
     if (func_ov002_021c2084(self, player, idx, 1) == 0) return 0;
     if (func_ov002_021c1ef0(self, player, idx) == 0) return 0;
-    return func_ov002_021c8470(player, idx) <= 1000;
+    return Ov002_GetSlotAttack(player, idx) <= 1000;
 }

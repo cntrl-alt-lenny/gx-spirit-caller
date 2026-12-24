@@ -1,28 +1,24 @@
-/* data_02102718 (76 bytes, main .data, cm-restock-carve-7): opaque 19-word array,
- * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
- * against config/eur/arm9/relocs.txt for every relocated word (5/19
- * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_020a6ce0.s (opaque .word literal load)
- */
+/* data_02102718: the standard input of the C library. The outputs follow it in data_02102764. */
+typedef struct {
+    int handle;
+    unsigned int mode;
+    int unk08[5];
+    char *buffer;                   /* 0x1c */
+    unsigned int bufferSize;
+    char *position;                 /* 0x24: in the buffer */
+    int unk28[5];
+    int (*read)();                  /* 0x3c */
+    int (*write)();
+    int (*close)();
+    int unk48;
+} StandardFile;                     /* 0x4c bytes */
 
-unsigned int data_02102718[19] = {
-    0x00000000,
-    0x00000124,
-    0x00000000,
-    0x00000000,
-    0x00000000,
-    0x00000000,
-    0x00000000,
-    0x021aa360,  /* -> 0x021aa360 (uncarved/unnamed) */
-    0x00000100,
-    0x021aa360,  /* -> 0x021aa360 (uncarved/unnamed) */
-    0x00000000,
-    0x00000000,
-    0x00000000,
-    0x00000000,
-    0x00000000,
-    0x020b41f8,  /* -> func_020b41f8 */
-    0x020b4248,  /* -> func_020b4248 */
-    0x020b427c,  /* -> func_020b427c */
-    0x00000000,
+extern char data_021aa360[];
+extern int func_020b41f8();
+extern int func_020b4248();
+extern int func_020b427c();
+
+StandardFile data_02102718 = {
+    0, 0x124, { 0 }, data_021aa360, 0x100, data_021aa360, { 0 },
+    func_020b41f8, func_020b4248, func_020b427c, 0,
 };

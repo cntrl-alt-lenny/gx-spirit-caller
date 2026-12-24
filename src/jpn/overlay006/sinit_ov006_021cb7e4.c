@@ -1,20 +1,18 @@
-/* __sinit_ov006_021cb7e4: sibling of src/overlay005/sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
-
+/* Constructs gOv006_ModelView when the overlay is loaded, and registers its destructor. */
+#include "../game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern void func_ov006_021c1448(void *obj);
-extern void func_ov006_021c144c(void *obj);
-
-extern char data_ov006_0225ca30[];
-extern char data_ov006_0225ca3c[];
+extern void Ov006_ConstructModelView(ModelView *view);
+extern void Ov006_DestroyModelView(ModelView *view);
+extern int gOv006_ModelViewDestructor[3];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov006_021cb7e4(void) {
-    func_ov006_021c1448(data_ov006_0225ca3c);
-    __register_global_object(data_ov006_0225ca3c, func_ov006_021c144c, data_ov006_0225ca30);
+    Ov006_ConstructModelView(&gOv006_ModelView);
+    __register_global_object(&gOv006_ModelView, (void (*)(void *))Ov006_DestroyModelView,
+        gOv006_ModelViewDestructor);
 }
 
 #pragma section INIT end

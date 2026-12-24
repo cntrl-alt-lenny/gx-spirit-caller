@@ -2,7 +2,7 @@ extern unsigned char data_0219f262[];
 extern unsigned int data_0219ef00;
 extern unsigned char *dhcp_setcommon(unsigned char *buf, int type, int *len);
 extern int pad_mem(int a0, unsigned a1, int a2, unsigned a3);
-extern void CPS_SocWrite(unsigned char *buf, int len);
+extern unsigned int CPS_SocWrite(unsigned char *buf, int len);
 
 int dhcp_send_discover(void) {
     unsigned char *buf = data_0219f262;

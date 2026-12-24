@@ -7,7 +7,7 @@ struct Ov002_022032f0Self {
     u16 _pad1 : 4;
 };
 
-extern int func_ov002_021bb90c(int player, int id);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
 int func_ov002_022032f0(void *arg0)
 {
@@ -15,7 +15,7 @@ int func_ov002_022032f0(void *arg0)
 
     if (s->field6 == 0x23)
         goto ret1;
-    if (func_ov002_021bb90c(s->b0, 0xfc9) == 0)
+    if (Ov002_CountFaceUpCardsOf(s->b0, 0xfc9) == 0)
         return 0;
 ret1:
     return 1;

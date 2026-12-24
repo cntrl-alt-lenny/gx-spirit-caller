@@ -1,7 +1,7 @@
 ; Cluster B size-1/2 bundle — brief 153 workaround #3 (.s variant).
 ; Cross-region apply via brief 181.
 ;
-; Anchor:  data_ov006_021cea2c
+; Anchor:  gOv006_LetterJumpKana
 ; Range:   0x021cea2c..0x021cea94 (104 bytes)
 ; Encloses 1 placeholder(s).
 ; Per brief 152 workaround #3: bundle preserves each absorbed
@@ -9,8 +9,8 @@
 
         .section .data
 
-        .global data_ov006_021cea2c
-data_ov006_021cea2c:
+        .global gOv006_LetterJumpKana
+gOv006_LetterJumpKana:
         .byte 0x82
 
         .global data_ov006_021cea2d

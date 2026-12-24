@@ -2,5 +2,5 @@
 
 /* Does the text of the card have another page? */
 int Ov008_HasMoreCardText(void) {
-    return func_0202cda4();
+    return CardText_HasMore();
 }

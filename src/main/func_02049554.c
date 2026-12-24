@@ -26,33 +26,33 @@ typedef struct {
     int f_58;            /* +0x58 */
 } State;
 
-extern State *data_0219dc80;
+extern State *gDwcFriends;
 
 void func_02049554(State *state, int a1, int a2, int a3, int a4) {
-    data_0219dc80 = state;
+    gDwcFriends = state;
     state->self = 0;
-    data_0219dc80->a1 = a1;
-    data_0219dc80->f_08 = 0;
-    data_0219dc80->f_0c = 0;
-    data_0219dc80->a4 = a4;
-    data_0219dc80->a3 = a3;
-    data_0219dc80->b_1c = 0;
-    data_0219dc80->b_1d = 0;
-    data_0219dc80->b_1e = 0;
-    data_0219dc80->b_1f = 0;
-    data_0219dc80->f_20 = 0;
-    data_0219dc80->f_24 = 0;
-    data_0219dc80->a2 = a2;
-    data_0219dc80->f_2c = 0;
-    data_0219dc80->f_30 = 0;
-    data_0219dc80->f_34 = 0;
-    data_0219dc80->f_38 = 0;
-    data_0219dc80->f_3c = 0;
-    data_0219dc80->f_40 = 0;
-    data_0219dc80->f_44 = 0;
-    data_0219dc80->f_48 = 0;
-    data_0219dc80->f_4c = 0;
-    data_0219dc80->f_50 = 0;
-    data_0219dc80->f_54 = 0;
-    data_0219dc80->f_58 = 0;
+    gDwcFriends->a1 = a1;
+    gDwcFriends->f_08 = 0;
+    gDwcFriends->f_0c = 0;
+    gDwcFriends->a4 = a4;
+    gDwcFriends->a3 = a3;
+    gDwcFriends->b_1c = 0;
+    gDwcFriends->b_1d = 0;
+    gDwcFriends->b_1e = 0;
+    gDwcFriends->b_1f = 0;
+    gDwcFriends->f_20 = 0;
+    gDwcFriends->f_24 = 0;
+    gDwcFriends->a2 = a2;
+    gDwcFriends->f_2c = 0;
+    gDwcFriends->f_30 = 0;
+    gDwcFriends->f_34 = 0;
+    gDwcFriends->f_38 = 0;
+    gDwcFriends->f_3c = 0;
+    gDwcFriends->f_40 = 0;
+    gDwcFriends->f_44 = 0;
+    gDwcFriends->f_48 = 0;
+    gDwcFriends->f_4c = 0;
+    gDwcFriends->f_50 = 0;
+    gDwcFriends->f_54 = 0;
+    gDwcFriends->f_58 = 0;
 }

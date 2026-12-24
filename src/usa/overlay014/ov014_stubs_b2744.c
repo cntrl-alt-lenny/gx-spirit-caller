@@ -2,5 +2,5 @@
 void Ov014_ConstructMenu(int unused0) {
 }
 
-void Ov014_DestructMenu(void) {
+void Ov014_DestructMenu(void *unused) {
 }

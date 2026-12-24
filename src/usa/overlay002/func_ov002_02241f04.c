@@ -10,21 +10,21 @@ extern int data_ov002_022ce1a8[];
 extern int data_ov002_022cd664[];
 extern int data_ov002_022d008c[];
 
-extern int func_ov002_021b4040(int a, int b, int c);
-extern int func_ov002_021b939c(void);
+extern int Ov002_GetSlotEffectValue(int a, int b, int c);
+extern int Ov002_FindCard(unsigned int);
 extern void func_ov002_0223d9e0(void *self, unsigned short val);
-extern void func_ov002_021d5a90(int a, int b, int c, int d);
+extern void Ov002_QueueRemoveSlotEffect(int a, int b, int c, int d);
 extern int func_ov002_021ae3dc(int a, int b);
 
 int func_ov002_02241f04(struct S02241fec *self) {
     int idx;
     switch (data_ov002_022ce1a8[0x16e]) {
     case 0:
-        idx = func_ov002_021b4040(self->bit0, 0xb, 0x1415);
+        idx = Ov002_GetSlotEffectValue(self->bit0, 0xb, 0x1415);
         if (idx >= 0) {
-            func_ov002_021b939c();
+            Ov002_FindCard(idx);
             func_ov002_0223d9e0(self, (unsigned short)idx);
-            func_ov002_021d5a90(self->bit0, 0xb, self->f0, 0);
+            Ov002_QueueRemoveSlotEffect(self->bit0, 0xb, self->f0, 0);
         } else {
             return -1;
         }

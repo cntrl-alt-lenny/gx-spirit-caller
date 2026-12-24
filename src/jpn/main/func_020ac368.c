@@ -1,7 +1,7 @@
 /* func_020ac368: thunk — `func_020ac288` with r1 = mov #0x0. */
 
-extern int func_020ac288(int a, int b);
+extern double func_020ac288(const char *str, char **endptr);
 
-int func_020ac368(int a) {
-    return func_020ac288(a, 0x0);
+double func_020ac368(const char *str) {
+    return func_020ac288(str, 0);
 }

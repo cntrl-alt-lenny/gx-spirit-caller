@@ -4,7 +4,7 @@
  *     bl    GetSystemWork
  *     mov   r4, r0
  *     mov   r0, #0x6
- *     bl    func_0201a170
+ *     bl    Spirit_GetEffect
  *     ldr   r1, [r4, #0x8e4]
  *     lsr   r1, r1, #0x19          ; r1 = field >> 25 (top 7 bits)
  *     mul   r0, r1, r0
@@ -18,10 +18,10 @@ typedef struct {
 } sys_work_t;
 
 extern sys_work_t *GetSystemWork(void);
-extern int func_0201a170(int x);
+extern int Spirit_GetEffect(int x);
 
 unsigned int func_0201a0b8(void) {
     sys_work_t *sw = GetSystemWork();
-    int x = func_0201a170(6);
+    int x = Spirit_GetEffect(6);
     return ((sw->f_8e4 >> 25) * x) >> 12;
 }

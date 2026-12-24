@@ -1,26 +1,22 @@
-; Cluster A .bss wave 2 — overlay 6 (brief 118 self-extend).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 6 .bss symbols, range 0x0225e05c..0x0225e1a0.
-; split from the original single-TU cluster to carve out matched symbols (fragment 5 of 5, cm-bss-convert-1).
-; split from the original cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-3).
+; The dialog, the card on the pen and the glyphs: variables without a value at the start.
 
         .bss
 
-        .global data_ov006_0225e05c
-data_ov006_0225e05c:
+        .global gOv006_DialogDestructor
+gOv006_DialogDestructor:
         .space 0xc
-        .global data_ov006_0225e068
-data_ov006_0225e068:
+        .global gOv006_Dialog
+gOv006_Dialog:
         .space 0x8c
-        .global data_ov006_0225e0f4
-data_ov006_0225e0f4:
+        .global gOv006_DragDestructor
+gOv006_DragDestructor:
         .space 0xc
-        .global data_ov006_0225e100
-data_ov006_0225e100:
+        .global gOv006_Drag
+gOv006_Drag:
         .space 0x2c
-        .global data_ov006_0225e12c
-data_ov006_0225e12c:
+        .global gOv006_GlyphsDestructor
+gOv006_GlyphsDestructor:
         .space 0xc
-        .global data_ov006_0225e138
-data_ov006_0225e138:
+        .global gOv006_Glyphs
+gOv006_Glyphs:
         .space 0x68

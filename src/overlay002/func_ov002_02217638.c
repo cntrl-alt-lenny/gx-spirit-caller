@@ -3,7 +3,7 @@ typedef unsigned int u32;
 extern char data_ov002_022ce288[];
 extern char data_ov002_022cf178[];
 extern char data_ov002_022d0e6c[];
-extern void func_ov002_021d7970(int a, int b, int c);
+extern void Ov002_DiscardHandCard(int a, int b, int c);
 extern void func_ov002_0226ad5c(int a, int b, int c, int d);
 extern void func_ov002_0226af94(int a, int b, int c);
 
@@ -36,7 +36,7 @@ int func_ov002_02217638(Card *c) {
             return 0x7f;
         }
     } else {
-        func_ov002_021d7970(1 - c->player, *(u16 *)(data_ov002_022d0e6c + 0xb0), 1);
+        Ov002_DiscardHandCard(1 - c->player, *(u16 *)(data_ov002_022d0e6c + 0xb0), 1);
         return 0;
     }
     return 0;

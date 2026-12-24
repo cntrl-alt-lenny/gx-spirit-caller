@@ -4,7 +4,8 @@
 #include "ov002_core.h"
 
 extern int func_ov002_0225764c(int self, int player, int slot);
-extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1, int arg2, int arg3, unsigned short arg4, unsigned short arg5);
+extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1, int arg2,
+                               u16 arg3, unsigned short arg4, unsigned short arg5);
 
 int func_ov002_02221a38(struct Ov002Self *self) {
     int player;

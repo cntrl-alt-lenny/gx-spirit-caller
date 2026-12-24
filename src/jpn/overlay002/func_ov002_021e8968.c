@@ -6,7 +6,7 @@
  *     ldrh  r0, [r0, #2]
  *     lsl   r0, r0, #31
  *     lsr   r0, r0, #31              ; bit0 extract
- *     bl    func_ov002_021bc7e8
+ *     bl    Ov002_CanTribute
  *     cmp   r0, #0
  *     movne r0, #1
  *     moveq r0, #0
@@ -25,8 +25,8 @@ struct F021e8a58_Self {
     struct F021e8a58_F2 f2;
 };
 
-extern int func_ov002_021bc7e8(unsigned int bit0);
+extern int Ov002_CanTribute(unsigned int bit0, int, int);
 
-int func_ov002_021e8968(struct F021e8a58_Self *self) {
-    return func_ov002_021bc7e8(self->f2.bit0) != 0;
+int func_ov002_021e8968(struct F021e8a58_Self *self, int arg1, int arg2) {
+    return Ov002_CanTribute(self->f2.bit0, arg1, arg2) != 0;
 }

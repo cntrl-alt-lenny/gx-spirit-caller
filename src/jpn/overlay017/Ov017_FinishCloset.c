@@ -4,11 +4,11 @@
 int Ov017_FinishCloset(void) {
     Ov017_FreeMenuSprites(&gOv017_Menu);
     Ov017_SavePlayer(&gOv017_Player);
-    func_02005c44(ENGINE_SUB);
-    func_02005c44(ENGINE_MAIN);
-    func_02001b84();
-    func_0202c158();
-    func_0202aeec();
-    func_020068fc();
+    SpriteList_Free(ENGINE_SUB);
+    SpriteList_Free(ENGINE_MAIN);
+    Text_FreeFonts();
+    GameText_Free();
+    CardData_Free();
+    Memory_FreeGroups();
     return 1;
 }

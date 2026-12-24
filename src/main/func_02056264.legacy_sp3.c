@@ -13,13 +13,13 @@ extern void func_02055324(void *p);
 extern int func_02056d1c(int *ctx, unsigned char *line);
 extern int func_02057980(void *ctx, int sock, SendBuffer *buf, int *out, int compact, char *name);
 extern int func_02057b00(int *ctx, int sock, RecvBuffer *buf, int *out, int *done, char *name);
-extern void func_020585d4(void *ctx, int a, int b);
+extern void Gpi_QueueError(void *ctx, int a, int b);
 extern int func_0205aecc(Session **pp, void *out);
 extern int func_0205bc24(int *ctx, Node2 *node, unsigned char *line);
 extern int func_0205bccc(Owner **pp);
 extern int func_0205bd0c(Root2 **pp, Node2 **out, int key);
-extern void func_0205ffc0(void *p, char *msg);
-extern void func_0205ffd4(int *a0, int a1, int a2);
+extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetError(int *a0, int a1, int a2);
 extern int func_020603cc(char **ctx, char *line, int check);
 extern void func_020604a4(int a, ...);
 extern char data_020ffe54[], data_020ffe58[];
@@ -39,8 +39,8 @@ int func_02056264(int *ctx) {
         result = func_02057b00(ctx, s->sock, &s->recv, &length, &done, data_020ffe54);
         if (result != 0) {
             if (result != 3) return result;
-            func_0205ffd4(ctx, 5, (int)data_020ffe58);
-            func_020585d4(ctx, 3, 1);
+            Gpi_SetError(ctx, 5, (int)data_020ffe58);
+            Gpi_QueueError(ctx, 3, 1);
             return 3;
         }
         while ((p = strstr(s->recv.data, data_020ffe84)) != 0) {
@@ -54,7 +54,7 @@ int func_02056264(int *ctx) {
                 s->capacity += growth;
                 newbuf = func_020453cc(s->line, s->capacity + 1);
                 if (newbuf == 0) {
-                    func_0205ffc0(ctx, data_020ffe98);
+                    Gpi_SetErrorString(ctx, data_020ffe98);
                     return 1;
                 }
                 s->line = newbuf;
@@ -87,8 +87,8 @@ int func_02056264(int *ctx) {
         }
         if (done != 0) {
             s->state = 4;
-            func_0205ffd4(ctx, 7, (int)data_020fff18);
-            func_020585d4(ctx, 3, 1);
+            Gpi_SetError(ctx, 7, (int)data_020fff18);
+            Gpi_QueueError(ctx, 3, 1);
             return 0;
         }
         result = func_0205bccc((Owner **)ctx);

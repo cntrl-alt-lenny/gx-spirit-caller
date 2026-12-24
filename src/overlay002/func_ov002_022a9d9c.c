@@ -10,15 +10,14 @@ struct Packed { unsigned short a:1,b:5,c:8; };
 struct Obj { char _pad[0x590]; struct Packed p; };
 extern unsigned short data_ov002_022d1a9c;
 extern struct { int pad,side; } data_ov002_022cd73c;
-extern struct { char pad[0x38]; int frame; } data_021040ac;
-extern short data_020bef80[];
+extern struct { char pad[0x38]; int frame; } gSharedState;
+extern short gSinCosTable[];
 extern char data_ov002_022d0f98[];
 extern struct { char pad[0xd0]; int mode; } data_ov002_022d0f2c;
 extern int func_ov002_022ae718(unsigned short *p);
 extern void func_ov002_022a6e04(Vec *,void *,int,int,int);
-extern unsigned int func_02006194(void);
-/* The original passes self although the C definition has no parameters. */
-extern int func_ov002_022a8694();
+extern unsigned int Touch_IsHeld(void);
+extern int func_ov002_022a8694(int unused0);
 extern int func_ov002_022a6afc(struct Obj *self);
 extern int func_ov002_022a6bdc(char *self);
 void func_ov002_022a9d9c(char *self) {
@@ -36,9 +35,9 @@ void func_ov002_022a9d9c(char *self) {
         if (func_ov002_022ae718(&data_ov002_022d1a9c) != 0) {
             func_ov002_022a6e04(&s,self,data_ov002_022cd73c.side,13,0);
             pos3 = s;
-            n = data_021040ac.frame;
+            n = gSharedState.frame;
             sprite.tile &= ~0xc00;
-            sprite.attr = (sprite.attr & 0xfe00ff00) | ((pos3.y-32 + ((data_020bef80[((u16)(n << 11) >> 4)*2] * 4) >> 12)) & 255) | (((pos3.x-16)&511)<<16);
+            sprite.attr = (sprite.attr & 0xfe00ff00) | ((pos3.y-32 + ((gSinCosTable[((u16)(n << 11) >> 4)*2] * 4) >> 12)) & 255) | (((pos3.x-16)&511)<<16);
 
             sprite.attr |= 0x2000;
             sprite.attr &= ~0xc00;
@@ -51,7 +50,7 @@ void func_ov002_022a9d9c(char *self) {
             b = (*(u32 *)(self+0x580)&3)*0x200;
             side = self;
             for (i=0;i<2;i++) {
-                if (i == ((Bits *)(self+0x594))->side && func_02006194()!=0 && func_ov002_022a8694(self)!=0) sel=((Bits *)(self+0x594))->index;
+                if (i == ((Bits *)(self+0x594))->side && Touch_IsHeld()!=0 && func_ov002_022a8694(self)!=0) sel=((Bits *)(self+0x594))->index;
                 else sel=-1;
                 for (j=0;j<15;j++) {
                     if ((((struct Mask *)self)->bits[i] & (1<<j)) && j!=11) {
@@ -64,7 +63,7 @@ void func_ov002_022a9d9c(char *self) {
                         NNS_G2dEntryOamManagerOam(data_ov002_022d0f98,&sprite,1);
                     }
                 }
-                if (i==((Bits *)(self+0x594))->side && ((Bits *)(self+0x594))->index==11 && func_02006194()!=0 && func_ov002_022a8694(self)!=0) sel=((Bits *)(self+0x594))->offset;
+                if (i==((Bits *)(self+0x594))->side && ((Bits *)(self+0x594))->index==11 && Touch_IsHeld()!=0 && func_ov002_022a8694(self)!=0) sel=((Bits *)(self+0x594))->offset;
                 else sel=-1;
                 n=*(int *)(side+0x484);
                 if(n>=8)n=8;

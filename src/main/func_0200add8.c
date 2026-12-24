@@ -1,7 +1,7 @@
-/* func_0200add8: thunk — `func_02006e28` with r1 = ~3. */
+/* func_0200add8: thunk — `File_FitsMemory` with r1 = ~3. */
 
-extern int func_02006e28(int a, int b);
+extern int File_FitsMemory(int a, int b);
 
 int func_0200add8(int a) {
-    return func_02006e28(a, (int)~3);
+    return File_FitsMemory(a, (int)~3);
 }

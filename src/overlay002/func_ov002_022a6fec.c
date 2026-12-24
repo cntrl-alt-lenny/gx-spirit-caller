@@ -6,13 +6,13 @@ typedef struct {
     u32 unk4;
 } Data;
 
-extern Data data_02104f4c;
+extern Data gSave;
 extern Data data_ov002_022cd73c;
 
 s32 func_ov002_022a6fec(s32 a, s32 b, s32 c)
 {
     s32 v;
-    if (((data_02104f4c.unk4 << 27) >> 30) & 1) {
+    if (((gSave.unk4 << 27) >> 30) & 1) {
         c += 0x18;
     }
     v = (c - 0x46) / 28;

@@ -1,0 +1,29 @@
+#include "game/ov002_duel.h"
+
+typedef struct {
+    char pad0[4];
+    unsigned short pad4:6;
+    unsigned short target:9;
+    unsigned short pad5:1;
+    char pad6[14];
+    unsigned int loc:16;
+    unsigned int pad16:16;
+} Card;
+
+extern int func_ov002_021c2084(Card *, int, int, int);
+extern int Ov002_FindSlotByCopy(int target);
+extern int func_ov002_021b33b0(int, int, int, int);
+int Ov002_FitsSlotGearfriedTheIronKnight(Card *p, int player, int idx) {
+    int loc;
+    int result;
+    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) return 0;
+    if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) return 0;
+    if (idx < 5) return 0;
+    if (func_ov002_021c2084(p, player, idx, 0) == 0) return 0;
+    loc = p->loc;
+    if (player != (loc & 0xff)) return 0;
+    if (idx != ((loc >> 8) & 0xff)) return 0;
+    result = Ov002_FindSlotByCopy(p->target);
+    if (result < 0) return 0;
+    return func_ov002_021b33b0(player, idx, result & 0xff, ((unsigned short)result >> 8) & 0xff) != 0;
+}

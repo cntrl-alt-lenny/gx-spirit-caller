@@ -8,12 +8,12 @@ struct Arg {
 struct Node;
 struct node;
 
-extern int func_0202e2f8(int unused0);
-extern int func_ov002_021c10e8(int side, int index, int mode);
-extern int func_ov002_021de678(struct Arg *arg, int side, int index, int flags);
-extern void func_ov002_021e276c(int player, int a, int b, int c);
-extern u16 func_ov002_0223de94(struct node *arg0, int arg1);
-extern int func_ov002_0223df38(struct Node *self, int idx, int *out);
+extern int Card_IsToken(int unused0);
+extern int Ov002_GetSlotController(int side, int index, int mode);
+extern int Ov002_RemoveSlotAndKeepEffects(struct Arg *arg, int side, int index, int flags);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
 
 int func_ov002_02236f18(struct Arg *self) {
@@ -25,20 +25,20 @@ int func_ov002_02236f18(struct Arg *self) {
                             data_ov002_022cf16c.players[self->side & 1].slots[self->slot].card.player) return 0;
         if (data_ov002_022cf16c.players[self->side & 1].slots[self->slot].active == 0) return 0;
         if (data_ov002_022cf16c.players[self->side & 1].slots[self->slot].value != 0) return 0;
-        if (func_ov002_0223df38((struct Node *)self, 0, 0)) {
-            pair = func_ov002_0223de94((struct node *)self, 0);
+        if (Ov002_IsTargetStillThere((struct Node *)self, 0, 0)) {
+            pair = Ov002_GetTargetSlot((struct node *)self, 0);
             side = (u8)pair;
             slot = (u8)((u16)pair >> 8);
             if (func_ov002_0225764c((int)self, side, slot)) {
                 number = data_ov002_022cf16c.players[side & 1].slots[slot].card.index * 2 +
                          data_ov002_022cf16c.players[side & 1].slots[slot].card.player;
-                if (!func_ov002_021de678(self, side, slot, 0x2000)) return 0;
-                if (!func_0202e2f8(data_ov002_022cf16c.players[side & 1].slots[slot].card.id)) {
+                if (!Ov002_RemoveSlotAndKeepEffects(self, side, slot, 0x2000)) return 0;
+                if (!Card_IsToken(data_ov002_022cf16c.players[side & 1].slots[slot].card.id)) {
                     a = data_ov002_022cf16c.players[side & 1].slots[slot].value;
                     b = data_ov002_022cf16c.players[side & 1].slots[slot].active;
-                    func_ov002_021e276c(self->side, self->id, 0x41,
-                        (u16)((number << 3) + (func_ov002_021c10e8(side, slot, 1) << 2) + (a << 1) + b));
-                    func_ov002_021e276c(self->side, self->id, 2, 0);
+                    Ov002_AddPlayerEffect(self->side, self->id, 0x41,
+                        (u16)((number << 3) + (Ov002_GetSlotController(side, slot, 1) << 2) + (a << 1) + b));
+                    Ov002_AddPlayerEffect(self->side, self->id, 2, 0);
                 }
             }
         }

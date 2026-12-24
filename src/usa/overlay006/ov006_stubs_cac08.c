@@ -1,11 +1,7 @@
-/* ov006: trivial `bx lr` stubs.
- *
- * Each is an empty function mwcc emits as the single-instruction `bx lr`. Not renamed: dsd's
- * `func_<module>_<addr>` is canonical until a caller-context name surfaces.
- */
+#include "../game/ov006_core.h"
 
-void func_ov006_021caafc(int unused0) {
+void Ov006_ConstructDrag(Drag *drag) {
 }
 
-void func_ov006_021cab00(void) {
+void Ov006_DestroyDrag(Drag *drag) {
 }

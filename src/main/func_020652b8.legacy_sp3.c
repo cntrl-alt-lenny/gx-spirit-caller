@@ -29,7 +29,7 @@ struct obj_020652b8 {
 };
 
 extern void func_020659ac(obj_020652b8_t *o);
-extern int func_02055330(void);
+extern int Gs_GetMilliseconds(void);
 
 void func_020652b8(obj_020652b8_t *o, pkt_020652b8_t *pk, hdr_020652b8_t *h) {
     if (o->state < 2) {
@@ -47,7 +47,7 @@ void func_020652b8(obj_020652b8_t *o, pkt_020652b8_t *pk, hdr_020652b8_t *h) {
             func_020659ac(o);
         }
         o->state = 3;
-        o->deadline = func_02055330() + 5000;
+        o->deadline = Gs_GetMilliseconds() + 5000;
         if (o->f4 != -1) {
             o->cb(0, o->f4, h, o->arg);
         }

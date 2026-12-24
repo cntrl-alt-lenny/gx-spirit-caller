@@ -1,16 +1,16 @@
 /* func_0200ade8 — null-guard then guarded-invoke pair + straight bl dispatch chain; returns 1. */
 
 extern void Task_InvokeLocked(void *t);
-extern void func_0200ae70(void *p);
-extern void func_0200af08(void *p);
-extern void func_0200af24(void *p);
-extern void func_0200afc8(void *p);
-extern void func_0200b06c(void *p);
-extern void func_0200b0c8(void *p);
-extern void func_0200b124(void *p);
-extern void func_0200b140(void *p);
-extern void func_0200b15c(void *p);
-extern void func_0200b178(void *p);
+extern int func_0200ae70(void *p);
+extern int func_0200af08(void *p);
+extern int func_0200af24(void *p);
+extern int func_0200afc8(void *p);
+extern int func_0200b06c(void *p);
+extern int func_0200b0c8(void *p);
+extern int func_0200b124(void *p);
+extern int func_0200b140(void *p);
+extern int func_0200b15c(void *p);
+extern int func_0200b178(void *p);
 
 typedef struct Obj {
     char  _p0[0x80];

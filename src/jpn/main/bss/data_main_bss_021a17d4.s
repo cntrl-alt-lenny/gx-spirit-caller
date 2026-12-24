@@ -5,8 +5,8 @@
         .global data_021a17d4
 data_021a17d4:
         .space 0x4
-        .global data_021a17d8
-data_021a17d8:
+        .global gG3dGlobal
+gG3dGlobal:
         .space 0x8
         .global data_021a17e0
 data_021a17e0:

@@ -1,12 +1,12 @@
-/* func_ov002_02223c58: unless cd314.unk14 is set, run 021de3c0(arg0, cd314.unk4,
+/* func_ov002_02223c58: unless cd314.unk14 is set, run Ov002_DestroySlot(arg0, cd314.unk4,
  * cd314.unk20). */
 #include "ov002_core.h"
-extern void func_ov002_021de3c0(void *arg0, int a, int b);
+extern int Ov002_DestroySlot(void *arg0, int a, int b);
 
 int func_ov002_02223c58(void *arg0) {
-    if (*(int *)(data_ov002_022cd314 + 0x14) != 0)
+    if (*(int *)(gOv002_Battle + 0x14) != 0)
         return 0;
-    func_ov002_021de3c0(arg0, *(int *)(data_ov002_022cd314 + 4),
-                        *(int *)(data_ov002_022cd314 + 0x20));
+    Ov002_DestroySlot(arg0, *(int *)(gOv002_Battle + 4),
+                        *(int *)(gOv002_Battle + 0x20));
     return 0;
 }

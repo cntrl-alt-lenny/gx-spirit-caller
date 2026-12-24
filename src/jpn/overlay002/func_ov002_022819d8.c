@@ -5,7 +5,7 @@
 #include "ov002_core.h"
 extern int func_ov002_0228d434(int self, void *fn, int a, int b);
 extern int func_ov002_0227c588(int self, int a, int id);
-extern void func_ov002_02281918(void);
+extern int func_ov002_02281918(int arg0, int arg1, int arg2);
 
 int func_ov002_022819d8(int self) {
     int result;

@@ -1,14 +1,8 @@
-/* ov006: trivial `bx lr` stubs.
- *
- * Each is an empty function mwcc emits as the single-instruction
- * `bx lr`. Bucketed per adjacent address cluster, same shape as
- * src/overlay005/ov005_stubs_*.c and ov009/ov021 stubs
- * shipped via PR #55. Not renamed: dsd's `func_<module>_<addr>` is
- * canonical until a caller-context name surfaces.
- */
+#include "game/ov006_core.h"
 
-void func_ov006_021c507c(int unused0) {
+/* The pack page has nothing to construct. */
+void Ov006_ConstructPackPage(PackPage *page) {
 }
 
-void func_ov006_021c5080(void) {
+void Ov006_DestroyPackPage(PackPage *page) {
 }

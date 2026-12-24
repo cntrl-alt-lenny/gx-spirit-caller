@@ -2,7 +2,7 @@
  * scratch record (header=param1, buf filled by snprintf) and use
  * &buf as the argument; otherwise pass param0 straight through. */
 
-extern void snprintf(void *out, int size, const void *a, const void *b);
+extern int snprintf(void *out, int size, const void *a, const void *b);
 extern void *func_02065900(void *arg);
 
 extern char data_021014f8[];

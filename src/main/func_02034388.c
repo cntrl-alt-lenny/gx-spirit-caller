@@ -7,19 +7,18 @@ struct Arg {
 };
 
 extern int  func_0203268c(void);
-extern int  func_020338f8(void);
+extern int  func_020338f8(void *);
 extern int  func_02031eac(void);
 extern int  func_020321b0(int a, void *buf40, int arg1);
 extern int  func_02032644(void);
 extern int  func_02033858(void);
 extern int  func_02033944(int a, int field_3c, void *buf40, int f38);
 
-int func_02034388(struct Arg *arg0, int arg1) {
+void func_02034388(struct Arg *arg0, int arg1) {
     int chk;
     arg0->field_34 = 0;
-    func_0203268c();
-    chk = func_020338f8();
-    if (chk == 0) return chk;
+    chk = func_020338f8(func_0203268c());
+    if (chk == 0) return;
 
     if (arg0->field_3c != 0) goto L_6c;
     {
@@ -46,5 +45,4 @@ L_6c:
     }
 
     arg0->field_34 = 1;
-    return 1;
 }

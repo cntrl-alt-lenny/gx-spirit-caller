@@ -14,7 +14,7 @@ typedef struct {
     int select_user;                                          /* +0x48 */
 } State;
 
-extern State *data_0219dc80;
+extern State *gDwcFriends;
 extern int func_020498c4(int a, int b);
 
 void func_02048fac(int index) {
@@ -22,11 +22,11 @@ void func_02048fac(int index) {
         char name[0x108];
         char info[0x108];
     } tmp;
-    if (data_0219dc80->on_select != 0 && data_0219dc80->mode != 1) {
-        data_0219dc80->on_select(index, data_0219dc80->select_user);
+    if (gDwcFriends->on_select != 0 && gDwcFriends->mode != 1) {
+        gDwcFriends->on_select(index, gDwcFriends->select_user);
     }
-    if (data_0219dc80->on_info != 0) {
-        int len = func_020498c4((int)&data_0219dc80->entries[index], (int)tmp.info);
-        data_0219dc80->on_info(index, len, tmp.info, data_0219dc80->info_user);
+    if (gDwcFriends->on_info != 0) {
+        int len = func_020498c4((int)&gDwcFriends->entries[index], (int)tmp.info);
+        gDwcFriends->on_info(index, len, tmp.info, gDwcFriends->info_user);
     }
 }

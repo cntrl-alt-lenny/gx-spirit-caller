@@ -1,13 +1,13 @@
 #include "game/ov002_duel.h"
 
 extern int func_ov002_021b4054(int arg0, int arg1, int arg2, int arg3);
-/* Defined with u32 parameters; declared int here, as in func_ov002_021d2140.c,
+/* Defined with u32 parameters; declared int here, as in Ov002_CommandShowHandCard.c,
  * because this caller only matches without the int to u32 conversion. */
-extern int func_ov002_021b9aa8(int a, int b);
-extern int func_ov002_021d5c50(int arg0, int arg1, int unused2, int unused3);
-extern void func_ov002_021df6d4(int arg0, int arg1);
+extern int Ov002_FindInHand(int a, int b);
+extern void Ov002_QueueUpdateEffectNodeToClear(int arg0, int arg1, int unused2, int unused3);
+extern void Ov002_QueueShowCardEffect(int arg0, int arg1);
 /* This caller passes a player number and a card pointer through the thunk. */
-extern void func_ov002_021e2550(int self, int a, Ov002CardWord *b, int c);
+extern void Ov002_DestroyHandCard(int self, int a, Ov002CardWord *b, int c);
 
 int func_ov002_02255f6c(void)
 {
@@ -27,14 +27,14 @@ int func_ov002_02255f6c(void)
             index = node->next;
             if (node->kind != 2 || node->pair != 0x188c)
                 continue;
-            slot = func_ov002_021b9aa8(side, node->value);
+            slot = Ov002_FindInHand(side, node->value);
             if (slot >= 0) {
                 if (!result)
-                    func_ov002_021df6d4(1 - side, 0x188c);
-                func_ov002_021e2550(side, slot, &data_ov002_022cf16c.players[side & 1].hand[slot], 1);
+                    Ov002_QueueShowCardEffect(1 - side, 0x188c);
+                Ov002_DestroyHandCard(side, slot, &data_ov002_022cf16c.players[side & 1].hand[slot], 1);
                 result = 1;
             }
-            func_ov002_021d5c50(side, 11, 0x188c, node->value);
+            Ov002_QueueUpdateEffectNodeToClear(side, 11, 0x188c, node->value);
         }
     }
     return result;

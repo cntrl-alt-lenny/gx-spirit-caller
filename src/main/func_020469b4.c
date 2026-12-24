@@ -13,8 +13,8 @@ typedef struct {
     int  f_24;
 } state_0219daec_inner_t;
 
-extern state_0219daec_inner_t *data_0219daec;
+extern state_0219daec_inner_t *gDwcControl;
 
 int func_020469b4(void) {
-    return data_0219daec ? data_0219daec->f_24 : 0;
+    return gDwcControl ? gDwcControl->f_24 : 0;
 }

@@ -5,9 +5,6 @@
 
 #include "ov004_setup_ui.h"
 
-#define UI_REG_BLDCNT ((volatile u16 *)0x04000050)
-#define UI_REG_BLDCNT_SUB ((volatile u16 *)0x04001050)
-
 #define UI_BRIGHTNESS_MAX 16
 
 /* Colour effect: planes that change, and brightness from -16, black, to 16,
@@ -36,7 +33,7 @@ typedef struct {
     UiFade fades[2];
 } UiFades;
 
-extern UiFades *data_ov004_02293c80;
+extern UiFades *gOv004_Fades;
 
 /* Brightness by kind of fade. */
 typedef struct {

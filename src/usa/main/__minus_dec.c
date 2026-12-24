@@ -1,19 +1,19 @@
 #include "game/types.h"
 
-enum { MAX_DIGITS = 32 };
+enum { DIGIT_LIMIT = 32 };
 
-/* A decimal number: digits[0] is the most significant of `count` digits. */
-typedef struct Decimal {
-    /* 0x00 */ u8 sign;
-    /* 0x01 */ u8 pad1;
-    /* 0x02 */ short exponent;
-    /* 0x04 */ u8 count;
-    /* 0x05 */ u8 digits[MAX_DIGITS];
-} Decimal;
+/* The first of the used digits carries the highest power of ten. */
+typedef struct BaseTen {
+    /* 0x00 */ u8 negative;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ short power10;
+    /* 0x04 */ u8 used;
+    /* 0x05 */ u8 digitBytes[DIGIT_LIMIT];
+} BaseTen;
 
 /* difference = larger - smaller, where `larger` must not be the smaller one.
  * Digits of `smaller` beyond the 32nd place only decide the rounding. */
-void __minus_dec(Decimal *difference, const Decimal *larger, const Decimal *smaller) {
+void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smaller) {
     int count;
     const u8 *subtrahend;
     u8 *store;
@@ -32,31 +32,31 @@ void __minus_dec(Decimal *difference, const Decimal *larger, const Decimal *smal
     u8 *last;
 
     *difference = *larger;
-    if (smaller->digits[0] == 0) {
+    if (smaller->digitBytes[0] == 0) {
         return;
     }
 
     /* Pad the result with zeros down to the last place that either number has. */
-    count = difference->count;
-    if (count < smaller->count) {
-        count = smaller->count;
+    count = difference->used;
+    if (count < smaller->used) {
+        count = smaller->used;
     }
-    shift = difference->exponent - smaller->exponent;
+    shift = difference->power10 - smaller->power10;
     count += shift;
-    if (count > MAX_DIGITS) {
-        count = MAX_DIGITS;
+    if (count > DIGIT_LIMIT) {
+        count = DIGIT_LIMIT;
     }
-    while (difference->count < count) {
-        difference->digits[difference->count++] = 0;
+    while (difference->used < count) {
+        difference->digitBytes[difference->used++] = 0;
     }
 
     /* Subtract from the right. `shift` is how many places `smaller` starts further right. */
-    first = difference->digits;
+    first = difference->digitBytes;
     to = first + count;
-    if (smaller->count + shift < count) {
-        to = first + (smaller->count + shift);
+    if (smaller->used + shift < count) {
+        to = first + (smaller->used + shift);
     }
-    subtrahend = smaller->digits;
+    subtrahend = smaller->digitBytes;
     from = subtrahend + (to - first - shift);
     cut = from;
     while (to > first && from > subtrahend) {
@@ -79,12 +79,12 @@ void __minus_dec(Decimal *difference, const Decimal *larger, const Decimal *smal
      * or if they are exactly 5 and the last digit so far is odd. In the first case the library takes it
      * from the place under the first digit of `smaller`, not from the last place. */
     used = cut - subtrahend;
-    if (used < smaller->count) {
+    if (used < smaller->used) {
         borrow = 0;
         if (*cut < 5) {
             borrow = 1;
         } else if (*cut == 5) {
-            const u8 *stop = smaller->digits + smaller->count;
+            const u8 *stop = smaller->digitBytes + smaller->used;
 
             for (cut++; cut < stop; cut++) {
                 if (*cut != 0) {
@@ -119,19 +119,19 @@ trim:
     }
     if (lead > first) {
         dropped = lead - first;
-        difference->exponent -= dropped;
-        end = first + difference->count;
+        difference->power10 -= dropped;
+        end = first + difference->used;
         for (store = first; lead < end; store++, lead++) {
             *store = *lead;
         }
-        difference->count -= dropped;
+        difference->used -= dropped;
     }
-    start = difference->digits;
-    last = start + difference->count;
+    start = difference->digitBytes;
+    last = start + difference->used;
     while (last > start) {
         if (*--last != 0) {
             break;
         }
     }
-    difference->count = last - start + 1;
+    difference->used = last - start + 1;
 }

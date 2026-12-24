@@ -4,9 +4,9 @@
 
 extern void *data_0219ecc8;
 extern void *func_02054700(int a, int b, int c, void *cb1, void *cb2, void *cb3);
-extern void func_02068c6c(void);
-extern void func_02068c7c(void);
-extern void func_02068c90(void);
+extern void func_02068c6c(int *p);
+extern int func_02068c7c(int *a, int *b);
+extern int func_02068c90(int *p, unsigned int divisor);
 
 void *func_02068c08(int unused0) {
     if (data_0219ecc8 == 0) {

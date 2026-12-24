@@ -4,7 +4,7 @@ extern char data_ov002_022d008c[];
 extern int data_ov002_022cd65c[];
 struct B968 { char pad[0x300]; unsigned f0 : 1; };
 extern struct B968 data_ov002_022cd888;
-extern int func_ov002_0229c6e8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 extern int func_ov002_021b1c10(void);
 
 int func_ov002_021ca618(int idx) {
@@ -22,8 +22,8 @@ int func_ov002_021ca618(int idx) {
     }
     if (idx == data_ov002_022cd65c[1]) {
         if (*(int *)(data_ov002_022d008c + 0xd48) != 0
-            || func_ov002_0229c6e8(0x31) != 0
-            || func_ov002_0229c6e8(0x32) != 0) {
+            || Ov002_IsScreenCommandBusy(0x31) != 0
+            || Ov002_IsScreenCommandBusy(0x32) != 0) {
             return 1;
         }
         return 0;

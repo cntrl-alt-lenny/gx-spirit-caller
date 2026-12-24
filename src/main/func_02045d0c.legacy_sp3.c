@@ -31,7 +31,7 @@ typedef struct {
     unsigned int mask;
 } Context;
 
-extern Context *data_0219daec;
+extern Context *gDwcControl;
 extern int data_0219daf4[];
 extern char data_020ff908[];
 
@@ -82,19 +82,19 @@ void func_02045d0c(Obj *obj, int reason) {
         if (!record) return;
         index = record[1];
         enabled = 1;
-        if (!(data_0219daec->mask & (1 << index))) enabled = 0;
+        if (!(gDwcControl->mask & (1 << index))) enabled = 0;
         func_02052398(index);
-        if ((data_0219daec->mode == 2 && reason == 0)
-            || (data_0219daec->mode == 3 && index == 0)) {
+        if ((gDwcControl->mode == 2 && reason == 0)
+            || (gDwcControl->mode == 3 && index == 0)) {
             special = 1;
         }
         entry = func_02046694(index);
         data_0219daf4[record[0]] = 0;
-        data_0219daec->count--;
-        data_0219daec->remaining--;
+        gDwcControl->count--;
+        gDwcControl->remaining--;
     }
-    if (data_0219daec->unk2d == 0 && data_0219daec->state == 6 && enabled == 0) {
-        if (data_0219daec->mode != 2) return;
+    if (gDwcControl->unk2d == 0 && gDwcControl->state == 6 && enabled == 0) {
+        if (gDwcControl->mode != 2) return;
         if (action != 0) return;
         func_0204f820();
         func_0204fc9c((void *)entry);
@@ -105,35 +105,35 @@ void func_02045d0c(Obj *obj, int reason) {
         func_0204525c(action, code);
         return;
     }
-    if (data_0219daec->unk2d == 0 && (data_0219daec->mode == 2 || data_0219daec->mode == 3)) {
-        int i = data_0219daec->count + 2;
+    if (gDwcControl->unk2d == 0 && (gDwcControl->mode == 2 || gDwcControl->mode == 3)) {
+        int i = gDwcControl->count + 2;
 
-        if (data_0219daec->entries[i] != 0) {
-            data_0219daec->tags[data_0219daec->count + 1] = data_0219daec->tags[i];
-            func_0204fa7c(data_0219daec->count + 1, data_0219daec->count + 3);
+        if (gDwcControl->entries[i] != 0) {
+            gDwcControl->tags[gDwcControl->count + 1] = gDwcControl->tags[i];
+            func_0204fa7c(gDwcControl->count + 1, gDwcControl->count + 3);
         }
     }
-    if (data_0219daec->mode == 2) {
-        if (data_0219daec->unk2d == 0) func_0204f820();
-        else if (data_0219daec->count == 0) func_02049038(1, data_020ff908, 0);
-    } else if (data_0219daec->count == 0) {
+    if (gDwcControl->mode == 2) {
+        if (gDwcControl->unk2d == 0) func_0204f820();
+        else if (gDwcControl->count == 0) func_02049038(1, data_020ff908, 0);
+    } else if (gDwcControl->count == 0) {
         func_02049038(1, data_020ff908, 0);
     }
-    if (data_0219daec->mode == 0 || data_0219daec->mode == 1) {
-        data_0219daec->saved = data_0219daec->remaining;
-        func_020673dc(data_0219daec->manager);
+    if (gDwcControl->mode == 0 || gDwcControl->mode == 1) {
+        gDwcControl->saved = gDwcControl->remaining;
+        func_020673dc(gDwcControl->manager);
     }
-    context = data_0219daec;
+    context = gDwcControl;
     if (context->callback != 0 && enabled != 0) {
         int result, arg;
 
         enabled = reason == 0 ? 1 : 0;
         result = func_02049120(entry);
         arg = context->callbackArg;
-        data_0219daec->callback(action, enabled, special, index, result, arg);
+        gDwcControl->callback(action, enabled, special, index, result, arg);
     }
-    if (data_0219daec->unk2d == 0 && data_0219daec->mode == 2) return;
-    if (data_0219daec->count != 0) return;
+    if (gDwcControl->unk2d == 0 && gDwcControl->mode == 2) return;
+    if (gDwcControl->count != 0) return;
     func_02065e40();
     func_0205000c();
     func_020466f4(3);

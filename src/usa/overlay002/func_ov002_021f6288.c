@@ -11,7 +11,7 @@ struct F021f6378_Self {
     struct F021f6378_F2 f2;
 };
 
-extern int func_ov002_021dea38(unsigned int bit, unsigned int fld);
+extern void func_ov002_021dea38(unsigned int bit, unsigned int fld);
 
 int func_ov002_021f6288(struct F021f6378_Self *self, int unused1) {
     func_ov002_021dea38(self->f2.bit0, self->f2.fld5);

@@ -28,11 +28,11 @@ struct F021fae4c_Self {
     struct F021fae4c_F2 f2;
 };
 
-extern int func_ov002_021f4a4c(struct F021fae4c_Self *self);
-extern int func_ov002_021d93e0(unsigned int bit, unsigned int multi, int sentinel);
+extern int func_ov002_021f4a4c(struct F021fae4c_Self *self, int);
+extern void func_ov002_021d93e0(unsigned int bit, unsigned int multi, int sentinel);
 
-int func_ov002_021fae4c(struct F021fae4c_Self *self) {
-    func_ov002_021f4a4c(self);
+int func_ov002_021fae4c(struct F021fae4c_Self *self, int arg1) {
+    func_ov002_021f4a4c(self, arg1);
     func_ov002_021d93e0(self->f2.bit0, self->f2.multi5, ~0);
     return 1;
 }

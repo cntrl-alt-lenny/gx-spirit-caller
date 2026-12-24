@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-asm void LZ77UnCompReadNormalWrite8bit(void) {
+asm void LZ77UnCompReadNormalWrite8bit(const void *src, void *dst) {
     nofralloc
     swi 0x11
     bx  lr

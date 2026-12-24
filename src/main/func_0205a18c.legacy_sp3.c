@@ -5,8 +5,8 @@ extern char *func_02055298(char *str);
 extern int func_0205a974(int *self, int key, int value);
 extern int func_0205ae4c(void *a, char *b, char *c);
 extern int func_0205ae8c(void *a, char *b, char *c);
-extern void func_0205ffc0(void *p, char *msg);
-extern void func_020604b0(char *dst, char *src, int n);
+extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_CopyString(char *dst, char *src, int n);
 extern int func_020aaddc(const char *s);
 extern unsigned char data_020c36d4[];
 extern char data_021007c8[];
@@ -42,62 +42,62 @@ int func_0205a18c(int *self, int key, char *value) {
     char buf[256];
     int result;
     if (!value) {
-        func_0205ffc0(self, data_021007e4);
+        Gpi_SetErrorString(self, data_021007e4);
         return 2;
     }
     switch (key) {
     case 0x700:
-        if (!*value) { func_0205ffc0(self, data_021007e4); return 2; }
-        func_020604b0(buf, value, 31);
-        func_020604b0((char *)(base + 0x110), buf, 31);
+        if (!*value) { Gpi_SetErrorString(self, data_021007e4); return 2; }
+        Gpi_CopyString(buf, value, 31);
+        Gpi_CopyString((char *)(base + 0x110), buf, 31);
         result = func_0205ae8c(self, data_021007f4, buf);
         if (result) return result;
         break;
     case 0x701:
-        if (!*value) { func_0205ffc0(self, data_021007e4); return 2; }
-        func_020604b0(buf, value, 21);
-        func_020604b0((char *)(base + 0x12f), buf, 21);
+        if (!*value) { Gpi_SetErrorString(self, data_021007e4); return 2; }
+        Gpi_CopyString(buf, value, 21);
+        Gpi_CopyString((char *)(base + 0x12f), buf, 21);
         result = func_0205ae8c(self, data_021007fc, buf);
         if (result) return result;
         break;
     case 0x702:
-        if (!*value) { func_0205ffc0(self, data_021007e4); return 2; }
-        func_020604b0(buf, value, 51);
+        if (!*value) { Gpi_SetErrorString(self, data_021007e4); return 2; }
+        Gpi_CopyString(buf, value, 51);
         func_02055298(buf);
-        func_020604b0((char *)(base + 0x144), buf, 51);
+        Gpi_CopyString((char *)(base + 0x144), buf, 51);
         result = func_0205ae4c(self, data_0210080c, buf);
         if (result) return result;
         break;
     case 0x703:
-        if (!*value) { func_0205ffc0(self, data_021007e4); return 2; }
-        func_020604b0(buf, value, 31);
-        func_020604b0((char *)(base + 0x177), buf, 31);
+        if (!*value) { Gpi_SetErrorString(self, data_021007e4); return 2; }
+        Gpi_CopyString(buf, value, 31);
+        Gpi_CopyString((char *)(base + 0x177), buf, 31);
         result = func_0205ae4c(self, data_02100814, buf);
         if (result) return result;
         break;
     case 0x704:
-        func_020604b0(buf, value, 31);
+        Gpi_CopyString(buf, value, 31);
         result = func_0205ae8c(self, data_02100820, buf);
         if (result) return result;
         break;
     case 0x705:
-        func_020604b0(buf, value, 31);
+        Gpi_CopyString(buf, value, 31);
         result = func_0205ae8c(self, data_0210082c, buf);
         if (result) return result;
         break;
     case 0x707:
-        func_020604b0(buf, value, 76);
+        Gpi_CopyString(buf, value, 76);
         result = func_0205ae8c(self, data_02100838, buf);
         if (result) return result;
         break;
     case 0x708:
-        func_020604b0(buf, value, 11);
+        Gpi_CopyString(buf, value, 11);
         result = func_0205ae8c(self, data_02100844, buf);
         if (result) return result;
         break;
     case 0x709:
-        if (func_020aaddc(value) != 2) { func_0205ffc0(self, data_02100850); return 2; }
-        func_020604b0(buf, value, 3);
+        if (func_020aaddc(value) != 2) { Gpi_SetErrorString(self, data_02100850); return 2; }
+        Gpi_CopyString(buf, value, 3);
         result = func_0205ae8c(self, data_02100868, buf);
         if (result) return result;
         break;
@@ -113,7 +113,7 @@ int func_0205a18c(int *self, int key, char *value) {
         if (result) return result;
         break;
     case 0x706:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_0210088c, buf);
         if (result) return result;
         break;
@@ -126,7 +126,7 @@ int func_0205a18c(int *self, int key, char *value) {
         if (result) return result;
         break;
     case 0x70f:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_02100898, buf);
         if (result) return result;
         break;
@@ -135,7 +135,7 @@ int func_0205a18c(int *self, int key, char *value) {
         if (result) return result;
         break;
     case 0x711:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_021008ac, buf);
         if (result) return result;
         break;
@@ -152,52 +152,52 @@ int func_0205a18c(int *self, int key, char *value) {
         if (result) return result;
         break;
     case 0x716:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_021008c0, buf);
         if (result) return result;
         break;
     case 0x717:
-        func_020604b0(buf, value, 51);
+        Gpi_CopyString(buf, value, 51);
         result = func_0205ae8c(self, data_021008cc, buf);
         if (result) return result;
         break;
     case 0x718:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_021008d4, buf);
         if (result) return result;
         break;
     case 0x719:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_021008dc, buf);
         if (result) return result;
         break;
     case 0x71a:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_021008e4, buf);
         if (result) return result;
         break;
     case 0x71b:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_021008ec, buf);
         if (result) return result;
         break;
     case 0x71c:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_021008f4, buf);
         if (result) return result;
         break;
     case 0x71d:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_021008fc, buf);
         if (result) return result;
         break;
     case 0x71e:
-        func_020604b0(buf, value, 256);
+        Gpi_CopyString(buf, value, 256);
         result = func_0205ae8c(self, data_02100904, buf);
         if (result) return result;
         break;
     default:
-        func_0205ffc0(self, data_021007c8);
+        Gpi_SetErrorString(self, data_021007c8);
         return 2;
     }
     return 0;

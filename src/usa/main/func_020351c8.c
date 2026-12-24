@@ -17,7 +17,7 @@ typedef struct {
     unsigned char volume;
 } Listener;
 extern Listener data_0219b2d4;
-extern short data_020bee8c[];
+extern short gSinCosTable[];
 extern int Div(int numerator, int denominator);
 /* BIOS square-root thunk consumes r0 and returns r0. */
 extern int Sqrt(int value);
@@ -78,7 +78,7 @@ void func_020351c8(Obj *self) {
             int slope = Div((0x80-scale)<<8,listener->farDist-listener->nearDist);
             scale += (unsigned int)(slope*(listener->farDist-distance)) >> 8;
         }
-        pan += ((0x40-pan)*data_020bee8c[((scale<<14)>>11)*2]) >> 12;
+        pan += ((0x40-pan)*gSinCosTable[((scale<<14)>>11)*2]) >> 12;
     }
     if (self->pan != pan) func_02037f94((int)self,pan,0);
 }

@@ -1,23 +1,20 @@
-; Cluster A wave 4 — overlay 011 (brief 139).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 5 .bss symbols, range 0x021d4218..0x021d4674.
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-3).
-; split from the original cluster to carve out matched symbols (fragment 2 of 2, cm-bss-convert-5).
+; Variables of overlay 11 that start at zero: the rest of MapScene from MapWork.script on, and the
+; first members of People.
 
         .bss
 
-        .global data_ov011_021d4218
-data_ov011_021d4218:
+        .global gOv011_Script
+gOv011_Script:
         .space 0x54
-        .global data_ov011_021d426c
-data_ov011_021d426c:
+        .global gOv011_Target
+gOv011_Target:
         .space 0x3f4
-        .global data_ov011_021d4660
-data_ov011_021d4660:
+        .global gOv011_People
+gOv011_People:
         .space 0x4
-        .global data_ov011_021d4664
-data_ov011_021d4664:
+        .global gOv011_PeopleY
+gOv011_PeopleY:
         .space 0xc
-        .global data_ov011_021d4670
-data_ov011_021d4670:
+        .global gOv011_PeopleIconTiles
+gOv011_PeopleIconTiles:
         .space 0x4

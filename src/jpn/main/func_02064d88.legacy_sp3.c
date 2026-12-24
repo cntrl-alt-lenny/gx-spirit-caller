@@ -10,8 +10,8 @@ typedef struct {
 } hostent_0206ebe8_t;
 extern int func_02054b98(int a);
 extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
-extern void func_020a6c60(int a, int b, int c, int d);
-extern int atol();
+extern void Assert_Fail(int a, int b, int c, int d);
+extern int atol(int s);
 extern char data_02101478[];
 extern char data_02101498[];
 extern unsigned short data_020c3660[];
@@ -39,7 +39,7 @@ int func_02064d88(char *name, int *addr_out, unsigned short *port_out) {
             } else {
                 len = colon - name;
                 if (len >= 256)
-                    func_020a6c60((int)data_02101478, (int)data_02101498, 0, 0x81);
+                    Assert_Fail((int)data_02101478, (int)data_02101498, 0, 0x81);
                 memcpy(buf, (signed char *)name, len);
                 name = buf;
                 name[len] = 0;

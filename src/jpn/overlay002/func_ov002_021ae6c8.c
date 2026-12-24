@@ -1,9 +1,9 @@
-/* func_ov002_021ae6c8: thunk — tail-call func_ov002_0229c6e8 with r0=0x31
+/* func_ov002_021ae6c8: thunk — tail-call Ov002_IsScreenCommandBusy with r0=0x31
  * (and r1, r2, r3 passed through from caller).
  */
 
-extern int func_ov002_0229c6e8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 
 int func_ov002_021ae6c8(void) {
-    return func_ov002_0229c6e8(0x31);
+    return Ov002_IsScreenCommandBusy(0x31);
 }

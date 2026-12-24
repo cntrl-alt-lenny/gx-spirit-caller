@@ -19,7 +19,7 @@ extern int func_02063ae0(Obj_02063ae0_t *a, int b, int c, void *d, int arg5, int
 extern int func_02063ca4(void *a0, int a1, void *a2, int a3);
 extern int func_0206429c(void *self, int value);
 extern int func_020643ac(void *self);
-extern int func_020643d8(void *self, int unused1, unsigned char *unused2, int d);
+extern int func_020643d8(void *self);
 extern int func_02064480(int a, int b);
 extern unsigned int func_020644a4(unsigned char *data, int offset);
 
@@ -28,7 +28,7 @@ int func_02063854(Obj_02063ae0_t *self, int type, unsigned char *data, int len) 
     int out;
     int value;
     if (len < 7) {
-        return func_020643d8(self, type, data, len) != 0;
+        return func_020643d8(self) != 0;
     }
     seq = func_020644a4(data, 3);
     value = func_020644a4(data, 5);

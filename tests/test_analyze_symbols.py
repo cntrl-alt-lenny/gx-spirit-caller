@@ -228,6 +228,17 @@ class TestParseRelocsFile(unittest.TestCase):
         self.assertEqual(rels[0].dest_module, "ov005")
         self.assertEqual(rels[0].kind, "load")
 
+    def test_offset(self):
+        line = "from:0x021cace8 kind:load to:0x021d3188 add:{} module:overlay(11)\n"
+        for text, offset in (("-0x11", -0x11), ("0x4", 4)):
+            rels = self._parse(line.format(text))
+            self.assertEqual([(r.dest_addr, r.offset, r.dest_module) for r in rels],
+                             [(0x021d3188, offset, "ov011")])
+        self.assertEqual(self._parse("from:0x02000000 kind:load to:0x02000010 module:main\n")[0].offset, 0)
+        for text in ("+0x11", "17", "0x1 add:0x2"):
+            with self.assertRaisesRegex(ValueError, "add:"):
+                self._parse(line.format(text))
+
     def test_skips_comments(self):
         rels = self._parse(
             "# comment\n"

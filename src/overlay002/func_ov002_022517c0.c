@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202eac8(int id);
-extern void func_ov002_02253458(int a, int b, int c);
-void func_ov002_022517c0(int a) {
+extern int Card_IsElementalHero(int id);
+extern void Ov002_AddToCardList(int a, int b, int c);
+void func_ov002_022517c0(int a, int unused1, int unused2) {
     int player = a & 1;
     u32 i = 0;
     Ov002CardWord *p;
@@ -11,8 +11,8 @@ void func_ov002_022517c0(int a) {
         base = &data_ov002_022cf16c.players[(u32)player];
         p = base->deck;
         do {
-            if (func_0202eac8(p->id) != 0)
-                func_ov002_02253458(a, 13, i);
+            if (Card_IsElementalHero(p->id) != 0)
+                Ov002_AddToCardList(a, 13, i);
             i++;
             p++;
         } while (i < base->deckCount);

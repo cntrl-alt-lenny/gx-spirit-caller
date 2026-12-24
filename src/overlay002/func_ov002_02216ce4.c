@@ -13,8 +13,8 @@ struct Node {
 };
 
 
-extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
-extern int func_ov002_021decac(int a, int b, int c);
+extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern int Ov002_SendSlotToGrave(int a, int b, int c);
 int func_ov002_02216ce4(int arg) {
 
 
@@ -30,8 +30,8 @@ int func_ov002_02216ce4(int arg) {
         side = data_ov002_022cf16c.turnPlayer ^ i;
         j = 0;
         do {
-            if (func_ov002_021b3ecc(side, j, 0x12ea))
-                func_ov002_021decac(arg, side, j);
+            if (Ov002_SlotHasEffect(side, j, 0x12ea))
+                Ov002_SendSlotToGrave(arg, side, j);
             j++;
         } while (j < 5);
         i++;

@@ -2,13 +2,13 @@
  * data_0219a914[i]; only iter 0 also writes data_02186aee/ae8. The running sum is
  * truncated to s16 through memory each step (strh then ldrsh). Returns 1.
  *   entry[i].a = sum_before; entry[i].b = arg[i]; sum += (s16)entry[i].b;
- *   iter0 only: data_02186aee = (s16)entry[0].b; data_02186ae8 = (s16)entry[0].a; */
+ *   iter0 only: data_02186aee = (s16)entry[0].b; gObject3dState = (s16)entry[0].a; */
 typedef short s16;
 
 typedef struct Pair78 { s16 a, b; } Pair78;
 
 extern Pair78 data_0219a914[];   /* [3] */
-extern s16    data_02186ae8;
+extern s16    gObject3dState;
 extern s16    data_02186aee;
 
 int func_02026f78(int *arg) {
@@ -22,7 +22,7 @@ int func_02026f78(int *arg) {
         t = entry->b;          /* ldrsh, reused for sum and aee store */
         sum += t;
         if (i == 0) {
-            data_02186ae8 = entry->a;   /* fresh ldrsh of .a (=0) */
+            gObject3dState = entry->a;   /* fresh ldrsh of .a (=0) */
             data_02186aee = t;
         }
         entry++;

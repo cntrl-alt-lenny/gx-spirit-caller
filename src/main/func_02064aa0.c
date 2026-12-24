@@ -1,9 +1,9 @@
 /* func_02064aa0: teardown.
  *   if self->f1c != 0 { self->f14 = 1; return; }
- *   func_02054e70(self->f0);
+ *   Gs_CloseSocket(self->f0);
  *   func_02054684(self->f0c);
  *   func_02054148(self->f10);
- *   func_020453b4(self);
+ *   GsMem_Free(self);
  *   func_0205531c();
  */
 
@@ -18,10 +18,10 @@ struct Obj {
     int  f1c;             /* 0x1c */
 };
 
-extern void func_02054e70(int v);
+extern int Gs_CloseSocket(int v);
 extern void func_02054684(int v);
 extern void func_02054148(int v);
-extern void func_020453b4(void *p);
+extern void GsMem_Free(void *p);
 extern void func_0205531c(void);
 
 void func_02064aa0(Obj *self) {
@@ -29,9 +29,9 @@ void func_02064aa0(Obj *self) {
         self->f14 = 1;
         return;
     }
-    func_02054e70(self->f0);
+    Gs_CloseSocket(self->f0);
     func_02054684(self->f0c);
     func_02054148(self->f10);
-    func_020453b4(self);
+    GsMem_Free(self);
     func_0205531c();
 }

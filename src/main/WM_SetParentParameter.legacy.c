@@ -20,7 +20,7 @@ typedef struct {
 
 extern int  WMi_SendCommand(int a, int b, void *p);
 extern void WMi_SetCallbackTable(int idx, int b);
-extern void WmCheckParentParameter(ctx_0209eee0_t *c);
+extern int WmCheckParentParameter(ctx_0209eee0_t *c);
 
 int WM_SetParentParameter(void (*callback)(Callback *), ctx_0209eee0_t *c) {
     int r0;

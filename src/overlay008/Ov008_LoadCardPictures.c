@@ -9,13 +9,13 @@ void Ov008_LoadCardPictures(int number, int slot) {
     do {
         int card = cards[i];
 
-        func_0201d47c(&load);
-        load.file = func_0202be4c(card);
+        GraphicsLoad_Init(&load);
+        load.file = Card_LoadSmallPicture(card);
         load.layer = LAYER_DB_OBJ;
         load.tileOffset = TILES(((slot * CARDS_IN_PACK + i) << 3) + TILE_CARDS);
         load.useExtendedPalette = 1;
         load.extendedSlot = 7;
-        func_0201e5b8(&load);
+        GraphicsLoad_Run(&load);
         Task_Invoke(load.file);
         i++;
     } while (i < CARDS_IN_PACK);

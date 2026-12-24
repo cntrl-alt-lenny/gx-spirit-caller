@@ -37,24 +37,24 @@ int func_0204d440(int a, int b, int c) {
     int i;
     int result;
 
-    if (func_0204987c()->unk17 != 0 && a == func_0204987c()->unk20) return 0;
-    func_0204987c()->unk17 = 1;
-    func_0204987c()->unk20 = a;
-    func_0204987c()->unk1b4 = 0;
-    func_0204987c()->unk1c0 = 0;
-    func_02067368(((State *)func_0204987c())->mgr);
-    func_0204987c()->unk1fc = 0;
-    func_0204987c()->unkf4[func_0204987c()->unk14 + 1] = a;
-    func_0204987c()->unk24[func_0204987c()->unk14 + 1] = b;
-    func_0204987c()->unka4[func_0204987c()->unk14 + 1] = c;
-    func_0204987c()->unk1b0 = b;
-    func_0204987c()->unk1ac = c;
-    func_0204987c()->unk2c8[func_0204987c()->unk14 + 1] = func_0204b28c();
+    if (DwcMatch_GetWork()->unk17 != 0 && a == DwcMatch_GetWork()->unk20) return 0;
+    DwcMatch_GetWork()->unk17 = 1;
+    DwcMatch_GetWork()->unk20 = a;
+    DwcMatch_GetWork()->unk1b4 = 0;
+    DwcMatch_GetWork()->unk1c0 = 0;
+    func_02067368(((State *)DwcMatch_GetWork())->mgr);
+    DwcMatch_GetWork()->unk1fc = 0;
+    DwcMatch_GetWork()->unkf4[DwcMatch_GetWork()->unk14 + 1] = a;
+    DwcMatch_GetWork()->unk24[DwcMatch_GetWork()->unk14 + 1] = b;
+    DwcMatch_GetWork()->unka4[DwcMatch_GetWork()->unk14 + 1] = c;
+    DwcMatch_GetWork()->unk1b0 = b;
+    DwcMatch_GetWork()->unk1ac = c;
+    DwcMatch_GetWork()->unk2c8[DwcMatch_GetWork()->unk14 + 1] = func_0204b28c();
     args[0] = a;
-    args[1] = func_0204987c()->unk2c8[func_0204987c()->unk14 + 1];
-    for (i = 1; i <= func_0204987c()->unk14; i++) {
-        result = func_0204ea5c(7, (void *)func_0204987c()->unkf4[i], func_0204987c()->unk24[i],
-            func_0204987c()->unka4[i], args, 2);
+    args[1] = DwcMatch_GetWork()->unk2c8[DwcMatch_GetWork()->unk14 + 1];
+    for (i = 1; i <= DwcMatch_GetWork()->unk14; i++) {
+        result = func_0204ea5c(7, (void *)DwcMatch_GetWork()->unkf4[i], DwcMatch_GetWork()->unk24[i],
+            DwcMatch_GetWork()->unka4[i], args, 2);
         if (result != 0) return result;
     }
     func_0204afc0(1);

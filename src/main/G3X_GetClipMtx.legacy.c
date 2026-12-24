@@ -4,7 +4,7 @@
  *
  * Pair with G3X_GetVectorMtx (VECMTX_RESULT 3x3 / MTX_Copy33). This one
  * uses the larger MTX_Copy44 helper (MI_Copy64B). Routed through
- * .legacy.c (mwcc 1.2/sp2p3) for the same reason as 0208e61c — the
+ * .legacy.c (mwcc 1.2/sp2p3) for the same reason as G3X_GetVectorMtx — the
  * MMIO base-folding wall (C-23) would otherwise collapse the GXSTAT
  * + CLIPMTX_RESULT pool loads into a single base+offset.
  */

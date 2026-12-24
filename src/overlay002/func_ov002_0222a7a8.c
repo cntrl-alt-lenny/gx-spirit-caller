@@ -6,13 +6,13 @@ struct Node { u16 id; struct F2 f2; struct F4 f4; };
 
 extern struct State { char pad[0x5a8]; int mode; } data_ov002_022ce288;
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_021af9d0(int a, int b, int c, int d);
+extern void Ov002_OpenCardList(int a, int b, int c, int d);
 extern u32 *func_ov002_021b004c(int id);
-extern int func_ov002_021ca698(int arg0, int arg1);
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void func_ov002_021d8128(int arg0, void *arg1, int arg2);
+extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0, void *arg1, int arg2);
 extern int func_ov002_0223f6c4(struct Node *self);
-extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
+extern int Ov002_ListCards(int ctx, int card_id, int arg2);
 int func_ov002_0222a7a8(struct Node *self) {
     Ov002CardWord *slot;
     int idx, field, r;
@@ -24,19 +24,19 @@ int func_ov002_0222a7a8(struct Node *self) {
     if (data_ov002_022cf16c.players[self->f2.player & 1].slots[idx].active == 0) return 0;
     switch (data_ov002_022ce288.mode) {
     case 0x80:
-        if (func_ov002_021ca698(self->f2.player, self->f2.player) == 0) return 0;
+        if (Ov002_CanRemoveFromGrave(self->f2.player, self->f2.player) == 0) return 0;
         r = func_ov002_0223f6c4(self);
-        if (func_ov002_0225368c(self->f2.player, self->id, r) == 0) return 0;
+        if (Ov002_ListCards(self->f2.player, self->id, r) == 0) return 0;
         func_ov002_021ae400(self->f2.player, 0x56);
         return 0x7f;
     case 0x7f:
-        func_ov002_021af9d0(self->f2.player, 0x29, self->id, 0);
+        Ov002_OpenCardList(self->f2.player, 0x29, self->id, 0);
         return 0x7e;
     case 0x7e:
         for (i = 0; i < data_ov002_022cf16c.dialogResult; i++) {
-            func_ov002_021d8128(self->f2.player, func_ov002_021b004c(i + 1), 0);
+            Ov002_QueueRemoveFromPlayByGraveCopy(self->f2.player, func_ov002_021b004c(i + 1), 0);
         }
-        func_ov002_021d59cc(self->f2.player, self->f2.idx, self->id, 0x12, (u16)(data_ov002_022cf16c.dialogResult * 0x12c));
+        Ov002_QueueAddSlotEffect(self->f2.player, self->f2.idx, self->id, 0x12, (u16)(data_ov002_022cf16c.dialogResult * 0x12c));
         return 0;
     }
     return 0;

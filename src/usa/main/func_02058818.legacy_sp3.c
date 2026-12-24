@@ -18,23 +18,23 @@ typedef struct {
     int x104;
 } Owner;
 
-extern int func_02045364(int a);
+extern void GsMem_Free(int a);
 extern int func_0205d600(int **p, Entry *e);
 
 int func_02058818(Owner **pp, Entry *e) {
     Owner *o = *pp;
 
     if (e->x8 != 0 && o->x104 == 0) {
-        func_02045364(e->x8->x8);
+        GsMem_Free(e->x8->x8);
         e->x8->x8 = 0;
-        func_02045364(e->x8->xc);
+        GsMem_Free(e->x8->xc);
         e->x8->xc = 0;
-        func_02045364((int)e->x8);
+        GsMem_Free((int)e->x8);
         e->x8 = 0;
     }
-    func_02045364(e->x10);
+    GsMem_Free(e->x10);
     e->x10 = 0;
-    func_02045364(e->x18);
+    GsMem_Free(e->x18);
     e->x18 = 0;
     e->x14 = 0;
     if (e->xc == 0 || (o->x104 == 1 && e->x8 == 0)) {

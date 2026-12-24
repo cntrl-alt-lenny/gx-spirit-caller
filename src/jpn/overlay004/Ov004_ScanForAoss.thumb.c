@@ -1,0 +1,99 @@
+#pragma thumb on
+#include "ov004_aoss.h"
+
+/* Scans for networks and returns the list in newly allocated memory. */
+int Ov004_ScanForAoss(AossScanList **out) {
+    int result;
+    int running;
+    ClientNetwork *buffer;
+    ClientNetwork *desc;
+    AossScanList *list;
+    int ending;
+    int count;
+    int tries;
+    int i;
+    u32 message;
+    ClientTimer alarm;
+
+    ending = 0;
+    result = -1;
+    running = 1;
+    count = 0;
+    tries = 0;
+    if (gOv004_AossMallocFunc == 0 || gOv004_AossFreeFunc == 0) {
+        return -1;
+    }
+    desc = gOv004_AossMallocFunc(0x40 * sizeof(ClientNetwork));
+    if (desc == 0) {
+        return -1;
+    }
+    buffer = desc;
+    if (Ov004_StartAossWcmScan(0, 0, 0, 0x30bffe) != 0) {
+        OS_CreateAlarm(&alarm);
+        OS_SetAlarm(&alarm, MS_TO_TICKS(8000), Ov004_PostAossAlarm, (void *)19);
+        do {
+            OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
+            switch (message) {
+            case 19:
+                if (!ending) {
+                    if (tries != 0) {
+                        count = Ov004_CopyAossScan(desc, 0x40);
+                    }
+                    if (Ov004_EndAossWcmScan() == 0) {
+                        goto stop;
+                    }
+                    ending = 1;
+                }
+                break;
+            case 5:
+                if (!ending) {
+                    if (tries < 8) {
+                        tries++;
+                    } else {
+                        count = Ov004_CopyAossScan(desc, 0x40);
+                        if (Ov004_EndAossWcmScan() == 0) {
+                            goto stop;
+                        }
+                        ending = 1;
+                    }
+                }
+                break;
+            case 10:
+                running = 0;
+                result = 0;
+                break;
+            case 4:
+            case 8:
+            case 18:
+                break;
+            case 12:
+            case 13:
+            default:
+                goto stop;
+            }
+        } while (running);
+        if (count != 0) {
+            list =
+                gOv004_AossMallocFunc((count - 1) * sizeof(AossScanEntry) + sizeof(AossScanList));
+            if (list == 0) {
+                goto stop;
+            }
+        } else {
+            list = gOv004_AossMallocFunc(sizeof(AossScanList));
+            if (list == 0) {
+                goto stop;
+            }
+        }
+        *out = list;
+        list->count = count;
+        for (i = 0; i < count; i++) {
+            Ov004_FillAossScanEntry(desc, &list->entries[i]);
+            desc++;
+        }
+stop:
+        func_020933bc(&alarm);
+        while (OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 0) == 1) {}
+    }
+    gOv004_AossFreeFunc(buffer);
+    return result;
+}

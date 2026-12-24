@@ -1,4 +1,3 @@
-/* The assembly SVC wrapper returns a character in r0 despite its void C declaration. */
 extern int sys_readc(void);
 
 int func_020b41f8(void *self, char *arr, unsigned int *countPtr) {

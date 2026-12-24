@@ -21,7 +21,7 @@ typedef struct {
     int x18;
 } Entry;
 
-extern void func_020a6c60(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int func_0205d648(void **pp, int val, int *out);
 extern void func_020544f4(Self02054568 *self, int param1);
 extern char data_02100c94[];
@@ -32,7 +32,7 @@ int func_0205d684(char **pp, int key) {
     int found;
 
     if (key <= 0) {
-        func_020a6c60(data_02100c94, data_02100c9c, 0, 0x2b5);
+        Assert_Fail(data_02100c94, data_02100c9c, 0, 0x2b5);
     }
     if (key <= 0) {
         return 0;

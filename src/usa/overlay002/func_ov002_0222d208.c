@@ -1,8 +1,8 @@
 /* func_ov002_0222d208: dispatch on CE288->f_5a8 (data_ov002_022ce1a8+0x5a8).
  * v==0x80: submit a kind-21 request via func_ov002_0226b13c(b0,row,3,1) and
  * return 0x7f. v==0x7f: check data_ov002_022d0d8c+0xb2 (u16); if ==3 call
- * func_ov002_0225761c(self) and forward the result to
- * func_ov002_021de318(self, result); else if ==0, do the same via
+ * Ov002_GetFittingSlots(self) and forward the result to
+ * Ov002_DestroySlots(self, result); else if ==0, do the same via
  * func_ov002_02257668(self, &func_ov002_021ef9d8). Otherwise (neither v
  * value) return 0. */
 struct Self0222d2f8 {
@@ -14,10 +14,10 @@ struct Self0222d2f8 {
 
 extern char data_ov002_022ce1a8[];
 extern char data_ov002_022d0d8c[];
-extern int func_ov002_0226b13c(int b0, int row, int a2, int a3);
-extern int func_ov002_0225761c(void *self);
+extern void func_ov002_0226b13c(int b0, int row, int a2, int a3);
+extern int Ov002_GetFittingSlots(void *self);
 extern int func_ov002_02257668(void *self, int val);
-extern int func_ov002_021de318(int a, int b);
+extern int Ov002_DestroySlots(int a, int b);
 extern int func_ov002_021ef9d8(void *self, int player, int idx);
 
 int func_ov002_0222d208(struct Self0222d2f8 *self) {
@@ -41,13 +41,13 @@ int func_ov002_0222d208(struct Self0222d2f8 *self) {
 
 handle_7f:
     if (*(unsigned short *)(data_ov002_022d0d8c + 0xb2) == 3) {
-        cbret = func_ov002_0225761c(self);
-        func_ov002_021de318((int)self, cbret);
+        cbret = Ov002_GetFittingSlots(self);
+        Ov002_DestroySlots((int)self, cbret);
         goto ret0_shared;
     }
     if (*(unsigned short *)(data_ov002_022d0d8c + 0xb2) == 0) {
         cbret = func_ov002_02257668(self, (int)func_ov002_021ef9d8);
-        func_ov002_021de318((int)self, cbret);
+        Ov002_DestroySlots((int)self, cbret);
     }
 ret0_shared:
     return 0;

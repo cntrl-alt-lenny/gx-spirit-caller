@@ -2,7 +2,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
-extern s32 func_ov002_021bc55c(s32 a, s32 b);
+extern s32 Ov002_IsZoneFreeIncludingBattle(s32 a, s32 b);
 
 typedef struct {
     u16 pad0;
@@ -18,7 +18,7 @@ s32 func_ov002_02244cd8(Obj *obj, s32 a, s32 b) {
     }
     v = obj->v;
     if (b == v - 1 || b == v + 1) {
-        if (func_ov002_021bc55c(a, b) == 0) {
+        if (Ov002_IsZoneFreeIncludingBattle(a, b) == 0) {
             return 0;
         }
         return 1;

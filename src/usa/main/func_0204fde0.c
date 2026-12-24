@@ -1,6 +1,6 @@
 #include "../game/match_record.h"
 
-extern void func_02049868(int x);
+extern void DwcMatch_SetState(int x);
 extern int func_0204b05c(int a0);
 extern void func_0204bae8(int, int);
 extern void func_0204c398(int);
@@ -14,38 +14,38 @@ void func_0204fde0(int a, int mode, unsigned char *data) {
     void *p;
     switch (mode) {
     case 2:
-        if (func_0204987c()->state == 1) {
-            if (data[0] == 1) func_0204987c()->unk204 = 0;
+        if (DwcMatch_GetWork()->state == 1) {
+            if (data[0] == 1) DwcMatch_GetWork()->unk204 = 0;
             index = data[1];
-            func_0204987c()->unk2c8[index] = data[2];
-            p = func_0204987c();
-            ((struct Context *)p)->slots[index] = func_0204987c()->unk1f8;
-            if (BYTE(func_0204987c(),0x15) == 0 || BYTE(func_0204987c(),0x15) == 1) {
-                p = func_0204987c();
-                BYTE(p,0x16) = BYTE(func_0204987c(),0xd);
+            DwcMatch_GetWork()->unk2c8[index] = data[2];
+            p = DwcMatch_GetWork();
+            ((struct Context *)p)->slots[index] = DwcMatch_GetWork()->unk1f8;
+            if (BYTE(DwcMatch_GetWork(),0x15) == 0 || BYTE(DwcMatch_GetWork(),0x15) == 1) {
+                p = DwcMatch_GetWork();
+                BYTE(p,0x16) = BYTE(DwcMatch_GetWork(),0xd);
             }
-            BYTE(func_0204987c(),0x1a5) = 0;
-            func_02049868(9);
+            BYTE(DwcMatch_GetWork(),0x1a5) = 0;
+            DwcMatch_SetState(9);
         }
         func_0204bae8(a,3);
         break;
     case 3:
-        if (func_0204987c()->state == 0x10) {
-            func_0204987c()->unk1cc |= 1 << a;
+        if (DwcMatch_GetWork()->state == 0x10) {
+            DwcMatch_GetWork()->unk1cc |= 1 << a;
             value = data[0] | (data[1] << 8);
-            if (value > func_0204987c()->unk1a8) func_0204987c()->unk1a8 = value;
+            if (value > DwcMatch_GetWork()->unk1a8) DwcMatch_GetWork()->unk1a8 = value;
             mask = func_0204b05c(0);
-            if (mask != func_0204987c()->unk1cc) return;
-            for (i = 1; i <= BYTE(func_0204987c(),0xd); i++) {
-                func_0204bae8(func_0204987c()->unk2c8[i],4);
+            if (mask != DwcMatch_GetWork()->unk1cc) return;
+            for (i = 1; i <= BYTE(DwcMatch_GetWork(),0xd); i++) {
+                func_0204bae8(DwcMatch_GetWork()->unk2c8[i],4);
             }
-            func_02049868(0x11);
+            DwcMatch_SetState(0x11);
         } else {
             func_0204bae8(a,4);
         }
         break;
     case 4:
-        if (func_0204987c()->state != 9) return;
+        if (DwcMatch_GetWork()->state != 9) return;
         func_0204c398(4);
         break;
     }

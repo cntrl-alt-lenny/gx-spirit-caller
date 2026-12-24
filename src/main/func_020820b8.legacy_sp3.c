@@ -1,11 +1,11 @@
-/* func_020820b8: lazy-init a global state slot. Read data_021a18b8.f_fc;
+/* func_020820b8: lazy-init a global state slot. Read gG3dGlobal.f_fc;
  * if bit 7 is clear, call calcSrtCameraMtx_() then set bit 7 on
  * data_021a1a18.f_fc. Always return &data_021a1a18.
  *
  *     stmfd sp!, {lr}
  *     sub   sp, sp, #0x4
- *     ldr   r0, .L_src             ; r0 = &data_021a18b8
- *     ldr   r0, [r0, #0xfc]        ; r0 = data_021a18b8.f_fc
+ *     ldr   r0, .L_src             ; r0 = &gG3dGlobal
+ *     ldr   r0, [r0, #0xfc]        ; r0 = gG3dGlobal.f_fc
  *     ands  r0, r0, #0x80
  *     bne   .L_done
  *     bl    calcSrtCameraMtx_
@@ -37,14 +37,14 @@ typedef struct {
     u32 f_fc;
 } state_021a18b8_t;
 
-extern state_021a18b8_t data_021a18b8;
+extern state_021a18b8_t gG3dGlobal;
 extern state_021a18b8_t data_021a1a18;
 extern void calcSrtCameraMtx_(void);
 
 state_021a18b8_t *func_020820b8(void) {
-    if (!(data_021a18b8.f_fc & 0x80)) {
+    if (!(gG3dGlobal.f_fc & 0x80)) {
         calcSrtCameraMtx_();
-        data_021a18b8.f_fc |= 0x80;
+        gG3dGlobal.f_fc |= 0x80;
     }
     return &data_021a1a18;
 }

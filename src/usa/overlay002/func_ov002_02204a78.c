@@ -1,11 +1,11 @@
-/* func_ov002_02204a78: leaf guard chain (no calls) over data_ov002_022cd314
+/* func_ov002_02204a78: leaf guard chain (no calls) over gOv002_Battle
  * fields: bail if f_8 nonzero; else look up two per-player u16 tables at
  * (f_4&1)*0x868 + f_20*20 and report whether the second is nonzero (only
  * after confirming the first IS zero). */
-extern char data_ov002_022cd314[];
+extern char gOv002_Battle[];
 extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cf0c2[];
-#define CD3F4_I(off) (*(int *)(data_ov002_022cd314 + (off)))
+#define CD3F4_I(off) (*(int *)(gOv002_Battle + (off)))
 
 int func_ov002_02204a78(void) {
     int idx;

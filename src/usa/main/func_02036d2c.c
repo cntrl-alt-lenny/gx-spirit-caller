@@ -4,8 +4,8 @@ typedef unsigned int u32;
 typedef struct Obj_020353cc Obj_020353cc;
 struct S0203624c;
 typedef struct Entry Entry;
-extern u8 data_0219b200[];
-extern u8 data_0219b680[];
+extern u8 gSound[];
+extern u8 gSoundEntries[];
 extern unsigned int func_02034a34(unsigned int x);
 extern int func_0203537c(Obj_020353cc *self, int idArg);
 extern void func_02035fa4(unsigned char *obj);
@@ -43,18 +43,18 @@ u8 *func_02036d2c(int idArg, int slot, int value, int flagsArg) {
     int handle;
     int group;
     void *extra;
-    if (!(VH(data_0219b200,0x12) & 0x4000)) return 0;
-    if (VH(data_0219b200,0x12) & 0x2000) return 0;
-    if (VH(data_0219b200,0x12) & 0x1000) flags |= 0x8080;
+    if (!(VH(gSound,0x12) & 0x4000)) return 0;
+    if (VH(gSound,0x12) & 0x2000) return 0;
+    if (VH(gSound,0x12) & 0x1000) flags |= 0x8080;
     index = (u16)id;
-    def = *(u8 **)(data_0219b200+0x34) + index * 12;
+    def = *(u8 **)(gSound+0x34) + index * 12;
     original = index;
     if (id & 0x1000000) {
         for (;;) {
             if ((def[9] >> 5) < 2) break;
             id = func_02034a34(index + func_02038908(def[9] >> 5)) | 0x1000000;
             index = (u16)id;
-            def = *(u8 **)(data_0219b200+0x34) + index * 12;
+            def = *(u8 **)(gSound+0x34) + index * 12;
             if (original == index) break;
         }
     }
@@ -79,7 +79,7 @@ u8 *func_02036d2c(int idArg, int slot, int value, int flagsArg) {
     idx = func_020368fc(id, original, slot, count, flags & 0x1000);
     if (idx < 0) return 0;
     if (!func_02036660(id, idx)) return 0;
-    entry = data_0219b680 + idx * 0x78;
+    entry = gSoundEntries + idx * 0x78;
     if (func_0203537c((Obj_020353cc *)entry, id)) return 0;
     if (kind != 4 && W(entry,0x34) == id && !(H(entry,0x68) & 0x2000)) {
     } else {
@@ -87,7 +87,7 @@ u8 *func_02036d2c(int idArg, int slot, int value, int flagsArg) {
         if (!(H(entry,0x68) & 0x2000)) func_020361fc((struct S0203624c *)entry, same);
     }
     if (iscard && H(entry,0x74) == original && B(entry,0x2b) != 0) {
-        if (B(entry,0x2b) - H(data_0219b200,6) > 0) return 0;
+        if (B(entry,0x2b) - H(gSound,6) > 0) return 0;
     }
     switch (kind) {
     case 1:

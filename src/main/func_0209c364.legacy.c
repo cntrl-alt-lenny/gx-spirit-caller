@@ -23,10 +23,10 @@ typedef struct {
     u32 flags;
 } Core;
 
-extern Core data_021a84c0;
+extern Core gCartridgeState;
 
 void func_0209c364(int command) {
-    Request *const p = data_021a84c0.head;
+    Request *const p = gCartridgeState.head;
 
     MI_CpuFill8(&p->spec, 0, sizeof(p->spec));
     p->command = command;
@@ -122,7 +122,7 @@ void func_0209c364(int command) {
     invalid:
         p->command = 0;
         p->spec.mask = 0;
-        data_021a84c0.head->result = 3;
+        gCartridgeState.head->result = 3;
         return;
     }
 }

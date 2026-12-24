@@ -16,7 +16,7 @@ struct Func020a6b30PoolStruct {
     int f12;
 };
 extern struct Func020a6b30PoolStruct data_021a9e50;
-extern void func_020aabb8(int x);
+extern int func_020aabb8(int x);
 extern void exit(int x);
 
 void abort(void) {

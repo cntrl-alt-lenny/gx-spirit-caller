@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 
 extern void func_020110a8(void *p);
-extern void func_02010e9c(void);
+extern int func_02010e9c(void *self);
 
 struct Record0f84 {
     char _pad0[0x60];

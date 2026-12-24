@@ -28,8 +28,8 @@ int Ov016_OpenCodeInput(CodeInput *input) {
 
     REG_BG2CNT = (REG_BG2CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_256_COLOURS | BG_TILES(1)
         | BG_MAP(3);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathBgMycode, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathBgMycode, 4, 0);
     load.layer = LAYER_BG2;
     load.left = 0;
     load.right = 32;
@@ -41,10 +41,10 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     load.tileOffset = 0x1ec0;
     load.paletteOffset = EXTENDED_PALETTE_SIZE;
     load.useArea = 1;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathBgNewcode, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathBgNewcode, 4, 0);
     load.layer = LAYER_BG2;
     load.tileOffset = 0x4580;
     load.useExtendedPalette = 1;
@@ -56,23 +56,23 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     load.bottom = 8;
     load.useArea = 1;
     load.y = 13;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     MIi_CpuClearFast(0, G2_GetBG0CharPtr() + SCREEN_TITLE_TILE * TILE_SIZE,
         SCREEN_TITLE_COLUMNS * 2 * TILE_SIZE);
-    func_02001d0c(&data_02102c90, SCREEN_TITLE_COLUMNS, 2);
-    text = func_0202c0c0(TEXT_CODE_INPUT);
+    Text_InitArea(&gTextState, SCREEN_TITLE_COLUMNS, 2);
+    text = GameText_Get(TEXT_CODE_INPUT);
     tiles = G2_GetBG0CharPtr();
-    x = (SCREEN_TITLE_COLUMNS * 8 - func_020054a4(func_0202c0c0(TEXT_CODE_INPUT), 12)) / 2 + 1;
-    func_02005088(&data_02102c90, text, tiles + SCREEN_TITLE_TILE * TILE_SIZE, x, 2, 12);
+    x = (SCREEN_TITLE_COLUMNS * 8 - Text_GetWidth(GameText_Get(TEXT_CODE_INPUT), 12)) / 2 + 1;
+    Text_DrawWithOutline(&gTextState, text, tiles + SCREEN_TITLE_TILE * TILE_SIZE, x, 2, 12);
 
     MIi_CpuClearFast(0, G2_GetBG1CharPtr() + OWN_CODE_TILE * TILE_SIZE,
         OWN_CODE_COLUMNS * 3 * TILE_SIZE);
-    func_02001d0c(&data_02102c90, OWN_CODE_COLUMNS, 3);
-    text = func_0202c0c0(TEXT_OWN_CODE);
+    Text_InitArea(&gTextState, OWN_CODE_COLUMNS, 3);
+    text = GameText_Get(TEXT_OWN_CODE);
     tiles = G2_GetBG1CharPtr();
-    func_02004f58(&data_02102c90, text, tiles + OWN_CODE_TILE * TILE_SIZE, 2, 6, 12);
+    Text_Draw(&gTextState, text, tiles + OWN_CODE_TILE * TILE_SIZE, 2, 6, 12);
     map = G2_GetBG1ScrPtr() + MAP_AT(4, 5);
     tile = OWN_CODE_TILE;
     for (i = 0; i < 3; i++) {
@@ -85,15 +85,15 @@ int Ov016_OpenCodeInput(CodeInput *input) {
 
     MIi_CpuClearFast(0, G2_GetBG1CharPtr() + NEW_CODE_TILE * TILE_SIZE,
         NEW_CODE_COLUMNS * 2 * TILE_SIZE);
-    func_02001d0c(&data_02102c90, NEW_CODE_COLUMNS, 2);
-    if (data_02104f4c.language < LANGUAGE_ITALIAN) {
-        text = func_0202c0c0(TEXT_CODE_SO_FAR);
+    Text_InitArea(&gTextState, NEW_CODE_COLUMNS, 2);
+    if (gSave.language < LANGUAGE_ITALIAN) {
+        text = GameText_Get(TEXT_CODE_SO_FAR);
         tiles = G2_GetBG1CharPtr();
-        func_02004f58(&data_02102c90, text, tiles + NEW_CODE_TILE * TILE_SIZE, 2, 4, 12);
+        Text_Draw(&gTextState, text, tiles + NEW_CODE_TILE * TILE_SIZE, 2, 4, 12);
     } else {
-        text = func_0202c0c0(TEXT_CODE_SO_FAR);
+        text = GameText_Get(TEXT_CODE_SO_FAR);
         tiles = G2_GetBG1CharPtr();
-        func_02004f58(&data_02102c90, text, tiles + NEW_CODE_TILE * TILE_SIZE, 2, 5, 10);
+        Text_Draw(&gTextState, text, tiles + NEW_CODE_TILE * TILE_SIZE, 2, 5, 10);
     }
     newCodeMap = G2_GetBG1ScrPtr() + MAP_AT(4, 14);
     tile = NEW_CODE_TILE;
@@ -104,38 +104,38 @@ int Ov016_OpenCodeInput(CodeInput *input) {
         }
         newCodeMap += MAP_COLUMNS;
     }
-    func_02001bc8(colours, 0x7fff, 0x50e3);
+    Palette_MakeGradient(colours, 0x7fff, 0x50e3);
     MIi_CpuCopyFast(colours, BG_PALETTE(4), PALETTE_SIZE);
-    func_02001bc8(colours, 0x7fff, 0x1438);
+    Palette_MakeGradient(colours, 0x7fff, 0x1438);
     MIi_CpuCopyFast(colours, BG_PALETTE(5), PALETTE_SIZE);
 
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_TILES(1) | BG_MAP(5);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathBgButtonframe, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathBgButtonframe, 4, 0);
     load.layer = LAYER_DB_BG2;
     load.tileOffset = 0x5700;
     load.paletteOffset = PALETTE_SIZE;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     files = gOv016_FcUeFiles;
     func_0201e7e0();
-    func_0201ef90(&input->animationBank, &input->cellBank, input->sprites, 0, 0, ENGINE_MAIN,
+    SpriteSet_Load(&input->animationBank, &input->cellBank, input->sprites, 0, 0, ENGINE_MAIN,
         &files, 1, EXTENDED_PALETTE_SIZE, input->files);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathCursor, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathCursor, 4, 0);
     load.layer = LAYER_OBJ;
     load.tileOffset = 0x4000;
     load.paletteOffset = 0;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathCursorSita, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathCursorSita, 4, 0);
     load.tileOffset = 0x15400;
     load.layer = LAYER_DB_OBJ;
     load.useExtendedPalette = 0;
     load.paletteOffset = 4 * PALETTE_SIZE;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     rest = DWC_CreateFriendKey(&data_02105b70);

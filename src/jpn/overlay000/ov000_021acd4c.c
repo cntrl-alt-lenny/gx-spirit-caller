@@ -1,18 +1,5 @@
-/* func_ov000_021acd4c: insert low 4 bits of arg at bits 0..3 of
- * data_ov000_021c74ac[0x2a4].
- *
- * Field is at bit 0 — no `lsl/lsr` shift; mwcc emits a direct
- * `and r0, r0, #0xf` mask.
- */
+#include "../game/ov000_story.h"
 
-typedef struct {
-    char         _pad[0x2a4];
-    unsigned int field_2a4;
-} ov000_758c_2a4_t;
-
-extern ov000_758c_2a4_t data_ov000_021c74ac;
-
-void func_ov000_021acd4c(unsigned int v) {
-    data_ov000_021c74ac.field_2a4 =
-        (data_ov000_021c74ac.field_2a4 & ~0xfu) | (v & 0xf);
+void Ov000_SetCursorSounds(u32 kind) {
+    gOv000_Story.window.cursorSounds = kind;
 }

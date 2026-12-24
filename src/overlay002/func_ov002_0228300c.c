@@ -1,7 +1,7 @@
 #include "game/ov002_duel.h"
 
-extern unsigned int func_0202b890(int id);
-extern unsigned int func_ov002_021b00d0(unsigned int x);
+extern unsigned int Card_GetAttribute(int id);
+extern unsigned int Ov002_Random(unsigned int x);
 extern int func_ov002_02280c40(int a, int b, int c, int d, int e);
 int func_ov002_0228300c(int side, int card, int flags) {
     int count = (unsigned char)flags;
@@ -76,7 +76,7 @@ int func_ov002_0228300c(int side, int card, int flags) {
     for (i = 0; i < 2; i++) {
         previous = func_ov002_02280c40(side, 1-side, previous, 1, 0);
         if (previous >= 0) {
-            attr = func_0202b890(data_ov002_022cf16c.players[(1-side)&1].slots[previous].card.id);
+            attr = Card_GetAttribute(data_ov002_022cf16c.players[(1-side)&1].slots[previous].card.id);
             if (attr > 0 && attr <= 6 && (mask & (1 << attr)) && count != 0) {
                 result |= 1 << attr;
                 mask ^= 1 << attr;
@@ -85,7 +85,7 @@ int func_ov002_0228300c(int side, int card, int flags) {
         }
     }
     for (i = 0; i < count; i++) {
-        start = func_ov002_021b00d0(6);
+        start = Ov002_Random(6);
         for (j = 0; j < 6; j++) {
             attr = (j + start) % 6 + 1;
             if (mask & (1 << attr)) {

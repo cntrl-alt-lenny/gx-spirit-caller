@@ -1,7 +1,7 @@
-/* func_0204739c: teardown sequence. If *data_0219da0c is set, clears a
+/* func_0204739c: teardown sequence. If *gDwcControl is set, clears a
  * handful of its fields (calling a cleanup function first whenever the
  * field being cleared is itself nonzero), fires several unconditional
- * cleanup calls, then clears data_0219da0c itself. sub sp,#4 + fused
+ * cleanup calls, then clears gDwcControl itself. sub sp,#4 + fused
  * pop{pc} -> legacy_sp3 tier.
  */
 struct Ctx02047408 {
@@ -16,49 +16,49 @@ struct Ctx02047408 {
     int f438;                            /* +0x438 */
 };
 
-extern struct Ctx02047408 *data_0219da0c;
+extern struct Ctx02047408 *gDwcControl;
 
 extern void func_02047fdc(void);
 extern void func_02048f24(void);
 extern void func_0204f724(void);
 extern void func_02052310(void);
-extern void func_02055f10(void *a, int b, int c, int d);
-extern void func_02055f78(void *a);
+extern int func_02055f10(void *a, int b, int c, int d);
+extern int func_02055f78(void *a);
 extern void func_02055fc4(void *a);
 extern void func_02060edc(void);
-extern void func_02062764(void);
+extern void func_02062764(int);
 extern void func_02065dcc(void);
-extern void func_020672e0(void);
-extern void func_02068ee0(void);
+extern void func_020672e0(int);
+extern void func_02068ee0(int);
 
 void func_0204739c(void)
 {
-    if (data_0219da0c == 0) {
+    if (gDwcControl == 0) {
         return;
     }
 
-    if (data_0219da0c->f364 != 0) {
-        func_020672e0();
-        data_0219da0c->f364 = 0;
+    if (gDwcControl->f364 != 0) {
+        func_020672e0(gDwcControl->f364);
+        gDwcControl->f364 = 0;
     }
 
-    data_0219da0c->f36c = 0;
-    if (data_0219da0c->f438 != 0) {
-        func_02068ee0();
-        data_0219da0c->f438 = 0;
+    gDwcControl->f36c = 0;
+    if (gDwcControl->f438 != 0) {
+        func_02068ee0(gDwcControl->f438);
+        gDwcControl->f438 = 0;
     }
 
     func_02065dcc();
     func_02060edc();
 
-    if (data_0219da0c->f1c != 0) {
-        func_02055f10(&data_0219da0c->f1c, 0, 0, 0);
-        func_02055f10(&data_0219da0c->f1c, 3, 0, 0);
-        func_02055f10(&data_0219da0c->f1c, 1, 0, 0);
-        func_02055f10(&data_0219da0c->f1c, 2, 0, 0);
-        func_02055f78(&data_0219da0c->f1c);
-        func_02055fc4(&data_0219da0c->f1c);
-        data_0219da0c->f1c = 0;
+    if (gDwcControl->f1c != 0) {
+        func_02055f10(&gDwcControl->f1c, 0, 0, 0);
+        func_02055f10(&gDwcControl->f1c, 3, 0, 0);
+        func_02055f10(&gDwcControl->f1c, 1, 0, 0);
+        func_02055f10(&gDwcControl->f1c, 2, 0, 0);
+        func_02055f78(&gDwcControl->f1c);
+        func_02055fc4(&gDwcControl->f1c);
+        gDwcControl->f1c = 0;
     }
 
     func_02047fdc();
@@ -66,10 +66,10 @@ void func_0204739c(void)
     func_0204f724();
     func_02052310();
 
-    if (data_0219da0c->f0 != 0) {
-        func_02062764();
-        data_0219da0c->f0 = 0;
+    if (gDwcControl->f0 != 0) {
+        func_02062764(gDwcControl->f0);
+        gDwcControl->f0 = 0;
     }
 
-    data_0219da0c = 0;
+    gDwcControl = 0;
 }

@@ -3,7 +3,7 @@
 /* Closes the script and hides the texts. The original does not free the list of cards. */
 int Ov021_EndPairGame(PairGame *game) {
     if (game->script != 0) {
-        func_020212cc(game->script);
+        Script_Close(game->script);
         game->script = 0;
     }
     Ov021_ShowPairGame(game, 0);

@@ -3,14 +3,13 @@
 extern void func_ov002_02285984(void *buf, int a);
 extern void func_ov002_022859b4(void *arg0, int a);
 extern int func_ov002_02285a9c(int a, int b, int c, int n, void *entries);
-extern void func_ov002_021c4c9c(int a, int b, int *out);
-extern int func_ov002_021c84a8(int a, int b);
-extern unsigned int func_0202b878(int id);
-extern unsigned int func_0202b890(int id);
-extern unsigned int func_0202b8a8(int id);
-extern int func_0202b8f0(int unused0);
-/* This caller supplies the card ID, omitted by the current C definition. */
-extern int func_0202b920(int id);
+extern void Ov002_ComputeCardStats(int a, int b, int *out);
+extern int Ov002_GetSlotDefense(int a, int b);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetAttribute(int id);
+extern unsigned int Card_GetLevel(int id);
+extern int Card_GetAttack(int unused0);
+extern int Card_GetDefence(int id);
 extern char data_ov002_022ce288[];
 extern char data_ov002_022cf1a2[];
 extern char data_ov002_022cf1a8[];
@@ -37,16 +36,16 @@ void func_ov002_02286110(int a, int id, int n, void *entries, int *out)
                 break;
             }
         }
-        func_ov002_021c4c9c(a, slot, out);
+        Ov002_ComputeCardStats(a, slot, out);
         *(unsigned short *)(data_ov002_022cf1a2 + (a & 1) * 0x868 + slot * 0x14) = 1;
-        out[6] = func_ov002_021c84a8(a, slot);
+        out[6] = Ov002_GetSlotDefense(a, slot);
     } else {
         out[0] = id;
-        out[2] = func_0202b890(id);
-        out[4] = func_0202b8a8(id);
-        out[1] = func_0202b878(id);
-        out[5] = func_0202b8f0(id);
-        out[6] = func_0202b920(id);
+        out[2] = Card_GetAttribute(id);
+        out[4] = Card_GetLevel(id);
+        out[1] = Card_GetType(id);
+        out[5] = Card_GetAttack(id);
+        out[6] = Card_GetDefence(id);
     }
     func_ov002_022859b4(buf, a);
 }

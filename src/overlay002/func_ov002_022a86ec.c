@@ -13,10 +13,10 @@ extern struct { char pad[0x20]; int flag; } data_ov002_022d1a48;
 extern struct { char pad[0xec]; u16 value; } data_ov002_022d1910;
 extern AEObj data_ov002_022d1a9c;
 extern int data_ov002_022d1b64[];
-extern void func_02006110(int *,int *);
-extern unsigned int func_02006164(void),func_0200617c(void),func_02006194(void);
-extern int func_02006228(void);
-extern int func_02037208(int,int,int,int);
+extern void Touch_GetPoint(int *,int *);
+extern unsigned int Touch_IsPressed(void),Touch_IsReleased(void),Touch_IsHeld(void);
+extern int Touch_IsPressedTwice(void);
+extern int Sound_PlayEffect(int,int,int,int);
 extern int func_ov002_021ca6f8(int);
 extern void func_ov002_0229a414(int);
 extern void func_ov002_0229d32c(Node *);
@@ -60,23 +60,23 @@ void func_ov002_022a86ec(char *self) {
     }
     switch (I(data_ov002_022d0f2c,0xd4)>0) { case 0:
         if ((func_ov002_021ca6f8(data_ov002_022cd73c[1]) || I(self,0x584)>=15) && !func_ov002_022a16fc((ObjA16 *)data_ov002_022d11bc)) {
-            if (func_02006194()) {
+            if (Touch_IsHeld()) {
                 if (func_ov002_022a8694(self) || I(data_ov002_022d11bc,0)) {
                     changed=I(data_ov002_022d0f2c,0xd0)!=0;
                     I(data_ov002_022d0f2c,0xd0)=0;
-                    func_02006110(&x,&y);
+                    Touch_GetPoint(&x,&y);
                     old=H(self,0x590);
                     hit=func_ov002_022a7054(self,x,y);
                     if (changed || ((Bits *)&old)->a!=B(self,0x590).a || ((Bits *)&old)->b!=B(self,0x590).b || ((Bits *)&old)->c!=B(self,0x590).c) {
                         data_ov002_022d1a48.flag=1;
                         data_ov002_022d1910.value=0xffff;
-                        if (func_02006164()) func_02037208(0x38,-1,0,3);
+                        if (Touch_IsPressed()) Sound_PlayEffect(0x38,-1,0,3);
                     }
                     if (!hit) I(self,0x57c)=1;
-                    if (func_02006164() && hit) {
+                    if (Touch_IsPressed() && hit) {
                         if (H(self,0x594)==H(self,0x590)) {
                             I(self,0x598)=1;
-                            if (func_02006228()) {
+                            if (Touch_IsPressedTwice()) {
                                 switch (data_ov002_022d1a9c.slots[0]) {
                                 case 0:
                                 case 1:
@@ -88,9 +88,9 @@ void func_ov002_022a86ec(char *self) {
                         H(self,0x594)=H(self,0x590);
                     }
                 }
-            } else if (func_0200617c()) {
+            } else if (Touch_IsReleased()) {
                 if (func_ov002_022a8694(self)) {
-                    func_02006110(&x2,&y2);
+                    Touch_GetPoint(&x2,&y2);
                     if (func_ov002_022a7054(self,x2,y2) && data_ov002_022d1a9c.f0 && H(self,0x594)==H(self,0x590)) {
                         if (func_ov002_022a8454(self)) func_ov002_022aead0(&data_ov002_022d1a9c);
                         else if (I(self,0x598)) func_ov002_022aea30(&data_ov002_022d1a9c,0);

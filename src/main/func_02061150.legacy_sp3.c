@@ -1,7 +1,7 @@
 extern char data_0210141c[];
 extern char data_02101424[];
-extern int func_02055330(void);
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern int Gs_GetMilliseconds(void);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int func_020a991c(void);
 extern void func_020a9950(void *p);
 
@@ -10,9 +10,9 @@ unsigned char *func_02061150(unsigned char *s) {
     int state;
 
 
-    if (s == 0) func_020a6d54(data_0210141c, data_02101424, 0, 0x2b);
+    if (s == 0) Assert_Fail(data_0210141c, data_02101424, 0, 0x2b);
     /* The existing seed setter takes void * and stores that word unchanged. */
-    func_020a9950((void *)func_02055330());
+    func_020a9950((void *)Gs_GetMilliseconds());
     s[0] = func_020a991c() % 93 + 33;
     state = 0;
     for (i = 1; i < 32; i++) {

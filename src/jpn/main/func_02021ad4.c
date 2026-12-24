@@ -1,7 +1,7 @@
-/* func_02021ad4: thunk — `func_02021ae4` with r0 = 1. */
+/* func_02021ad4: thunk — `Script_InitShared` with r0 = 1. */
 
-extern int func_02021ae4(int a);
+extern int Script_InitShared(int a);
 
 int func_02021ad4(void) {
-    return func_02021ae4(1);
+    return Script_InitShared(1);
 }

@@ -2,8 +2,8 @@
  * func_0202abdc(self), zero u16 @0xde and @0xe0, call func_0202acec(self),
  * return 1. */
 
-extern void func_0202abdc(void *p);
-extern void func_0202acec(void *p);
+extern int func_0202abdc(void *p);
+extern int func_0202acec(void *p);
 
 typedef struct Obj0202ab64 {
     char            _pad_00[0xd8];

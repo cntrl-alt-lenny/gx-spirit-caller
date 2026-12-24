@@ -8,36 +8,36 @@ int Ov003_ChooseHand(Janken *janken) {
     int i;
 
     /* Without a player the hand only depends on which console this is. */
-    if (data_02104cec[data_021040ac.player] == CONTROL_COMPUTER) {
-        data->playerHand = !func_02034844();
+    if (data_02104cec[gSharedState.player] == CONTROL_COMPUTER) {
+        data->playerHand = !Link_IsHost();
         janken->hand = data->playerHand;
         return 1;
     }
-    if (func_02034784() == LINK_WIFI) {
+    if (Link_GetKind() == LINK_WIFI) {
         janken->timer++;
         if (janken->timer >= WIFI_TIME) {
             data->playerHand = janken->hand;
             return 1;
         }
     }
-    if (data_02104bac.held) {
-        if (data_02104bac.repeated & KEY_RIGHT) {
+    if (gKeys.held) {
+        if (gKeys.repeated & KEY_RIGHT) {
             janken->hand++;
             if (janken->hand > HANDS - 1) {
                 janken->hand = 0;
             }
             PLAY_SOUND(SOUND_CURSOR);
-        } else if (data_02104bac.repeated & KEY_LEFT) {
+        } else if (gKeys.repeated & KEY_LEFT) {
             janken->hand--;
             if (janken->hand < 0) {
                 janken->hand = HANDS - 1;
             }
             PLAY_SOUND(SOUND_CURSOR);
-        } else if (data_02104bac.pressed & KEY_A) {
+        } else if (gKeys.pressed & KEY_A) {
             data->playerHand = janken->hand;
             return 1;
         }
-    } else if (func_020061ac()) {
+    } else if (Touch_IsHeldRaw()) {
         for (i = 0; i < HANDS; i++) {
             if (Ov003_IsTouchInRect(janken, &gOv003_Buttons.list[i]) && janken->hand != i) {
                 janken->hand = i;

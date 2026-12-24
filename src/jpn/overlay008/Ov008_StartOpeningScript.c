@@ -6,11 +6,11 @@ void Ov008_StartOpeningScript(void) {
     int path;
     int i;
 
-    gOv008_Info.opening = func_02021174(data_020f86f8);
-    func_02021428((Script *)data_020f86f8);
-    func_0202165c((void *)func_0202160c(gOv008_Info.opening, OBJECT_3D, 0), VALUE_PICTURE, 1);
+    gOv008_Info.opening = Script_Open(data_020f86f8);
+    Script_Start((Script *)data_020f86f8);
+    ScriptObject_SetValue((void *)Script_FindObject(gOv008_Info.opening, OBJECT_3D, 0), VALUE_PICTURE, 1);
     path = (int)gOv008_PathNoCard;
     for (i = 0; i < CARDS_IN_PACK + 1; i++) {
-        func_02022228(i + 1, path);
+        Script_SetPath(i + 1, path);
     }
 }

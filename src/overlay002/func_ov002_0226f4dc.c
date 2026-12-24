@@ -2,21 +2,21 @@
 
 extern int data_ov002_022cd73c[];
 
-extern int func_0202e234(int x);
-extern s32 func_ov002_021b98c4(s32 side, s32 id);
-extern s32 func_ov002_021b9aa8(u32 a, u32 b);
-extern int func_ov002_021bb068(int id);
-extern int func_ov002_021bb90c(int player, int id);
-extern int func_ov002_021bb91c(int arg0);
-extern int func_ov002_021bb950(int self, int arg2);
-extern int func_ov002_021bbe8c(int arg);
-extern int func_ov002_021bbf50(int arg0);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021bcd80(int self, int excludeKey);
-extern int func_ov002_021bd85c(int a, int b);
+extern int Card_IsMonster(int x);
+extern s32 Ov002_FindInDeck(s32 side, s32 id);
+extern s32 Ov002_FindInHand(u32 a, u32 b);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
+extern int Ov002_CountFaceUpCards(int arg0);
+extern int Ov002_CountFaceUpSlotMatches(int self, int arg2);
+extern int Ov002_HasFaceUpToonWorld(int arg);
+extern int Ov002_CountMonsters(int arg0);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
+extern int Ov002_IsCardProhibited(int a, int b);
 extern int func_ov002_021c38c4(int side, int index);
 extern int func_ov002_021c9be8(int arg0, int arg1);
-extern int func_ov002_021ca2b8(int a);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
 extern int func_ov002_0226d6f4(int arg0, int arg1);
 extern int func_ov002_0226d784(int a, int b);
@@ -39,12 +39,12 @@ int func_ov002_0226f4dc(int player, int index) {
     int card = data_ov002_022cf16c.records[index].id;
     int flags = 0;
     if (card == 0) return flags;
-    if (func_0202e234(card) == 0) return flags;
-    if (func_ov002_021bd85c(card, -1) != 0) {
+    if (Card_IsMonster(card) == 0) return flags;
+    if (Ov002_IsCardProhibited(card, -1) != 0) {
         if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0x10;
         return 0;
     }
-    if (func_ov002_021ca2b8(player) == 0) {
+    if (Ov002_CanSpecialSummon(player) == 0) {
         if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0x11;
         return 0;
     }
@@ -71,7 +71,7 @@ int func_ov002_0226f4dc(int player, int index) {
     case 0x196c:
     case 0x196d:
     case 0x196e:
-        if (func_ov002_021b9aa8(player, index) < 0) {
+        if (Ov002_FindInHand(player, index) < 0) {
             if (data_ov002_022cf16c.phase != 2 && data_ov002_022cf16c.phase != 4) return 0;
             if (data_ov002_022cf16c.turnPlayer != player) return 0;
             break;
@@ -85,26 +85,26 @@ int func_ov002_0226f4dc(int player, int index) {
     }
     switch (card) {
     case 0x1488:
-        if (func_ov002_021bc618(player)) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player)) flags |= 4;
         break;
     case 0x1299:
-        if (func_ov002_021bc618(player) && func_ov002_021bbf50(player) + 1 < func_ov002_021bbf50(1 - player)) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player) && Ov002_CountMonsters(player) + 1 < Ov002_CountMonsters(1 - player)) flags |= 4;
         break;
     case 0x164c:
-        if (func_ov002_021bc618(player) && data_ov002_022cf16c.players[player & 1].handCount <= 1 && func_ov002_021bb90c(player, 0x165e)) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player) && data_ov002_022cf16c.players[player & 1].handCount <= 1 && Ov002_CountFaceUpCardsOf(player, 0x165e)) flags |= 4;
         break;
     case 0x17c7:
     case 0x17c8:
-        if (func_ov002_021bc618(player) && func_ov002_021bb91c(0x17bf) && data_ov002_022cf16c.players[player & 1].lifePoints > func_ov002_021bb068(0x132c) * 500 + 500) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player) && Ov002_CountFaceUpCards(0x17bf) && data_ov002_022cf16c.players[player & 1].lifePoints > Ov002_CountActiveCards(0x132c) * 500 + 500) flags |= 4;
         break;
     case 0x1806:
-        if (func_ov002_021bc618(player) && data_ov002_022cf16c.players[player & 1].handCount > 1) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player) && data_ov002_022cf16c.players[player & 1].handCount > 1) flags |= 4;
         break;
     case 0x18f6:
-        if (func_ov002_021bc618(player) && func_ov002_021bbf50(player) == 0 && func_ov002_021bbf50(1-player) != 0) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player) && Ov002_CountMonsters(player) == 0 && Ov002_CountMonsters(1-player) != 0) flags |= 4;
         break;
     case 0x18f9:
-        if (func_ov002_021bc618(player) && data_ov002_022cf16c.players[player & 1].handCount == 1) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player) && data_ov002_022cf16c.players[player & 1].handCount == 1) flags |= 4;
         break;
     case 0x196b:
     case 0x196c:
@@ -113,7 +113,7 @@ int func_ov002_0226f4dc(int player, int index) {
         if (func_ov002_0226df10(player, card)) flags |= 4;
         break;
     case 0x19aa:
-        if (func_ov002_021bc618(player) && func_ov002_021bb950(player, card)) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player) && Ov002_CountFaceUpSlotMatches(player, card)) flags |= 4;
         break;
     case 0x1a92:
         if (func_ov002_0226e038(player)) flags |= 4;
@@ -125,7 +125,7 @@ int func_ov002_0226f4dc(int player, int index) {
         break;
     case 0x112e:
     case 0x128c:
-        if (func_ov002_021b98c4(player, index) >= 0 && func_ov002_0226d784(player, card)) flags |= 4;
+        if (Ov002_FindInDeck(player, index) >= 0 && func_ov002_0226d784(player, card)) flags |= 4;
         break;
     case 0x111c:
         if (func_ov002_0226dbb0(player)) flags |= 4;
@@ -156,7 +156,7 @@ int func_ov002_0226f4dc(int player, int index) {
         if (func_ov002_0226de80(player)) flags |= 4;
         break;
     case 0x14fc:
-        if (func_ov002_021bc618(player) && func_ov002_021bb90c(player, 0x1414)) flags |= 4;
+        if (Ov002_CountFreeMonsterZones(player) && Ov002_CountFaceUpCardsOf(player, 0x1414)) flags |= 4;
         break;
     case 0x1578:
         if (func_ov002_0226df90(player)) flags |= 4;
@@ -211,22 +211,22 @@ int func_ov002_0226f4dc(int player, int index) {
     case 0x127f:
     case 0x12a5:
     case 0x154a:
-        if (func_ov002_021bbe8c(player) == 0) return 0;
+        if (Ov002_HasFaceUpToonWorld(player) == 0) return 0;
         switch (func_ov002_021c38c4(player, index)) {
         case 0: case 1: case 2: case 3: case 4:
-            if (func_ov002_021bc618(player) == 0) {
+            if (Ov002_CountFreeMonsterZones(player) == 0) {
                 if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0xb;
             } else flags |= 4;
             break;
         case 5: case 6:
-            if (func_ov002_021bcd80(player, -1) < 1) {
+            if (Ov002_CountTributableMonstersExcept(player, -1) < 1) {
                 if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0;
             } else if (func_ov002_0226ead0(player, 1) == 0) {
                 if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0xb;
             } else flags |= 4;
             break;
         default:
-            if (func_ov002_021bcd80(player, -1) < 2) {
+            if (Ov002_CountTributableMonstersExcept(player, -1) < 2) {
                 if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0;
             } else if (func_ov002_0226ead0(player, 1) == 0) {
                 if (player == data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80 = 0xb;

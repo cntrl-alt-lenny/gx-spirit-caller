@@ -1,7 +1,7 @@
 /* data_020c6484 (4 bytes, 4-aligned): string constant.
  * "N/A" (3 chars + NUL).
- * Reader(s): func_0201f0f4 (relocs.txt from:0x0201f118 kind:load
- * to:0x020c6484); func_0201f11c (relocs.txt from:0x0201f134 kind:load
+ * Reader(s): Wh_GetErrorName (relocs.txt from:0x0201f118 kind:load
+ * to:0x020c6484); Wh_GetEventName (relocs.txt from:0x0201f134 kind:load
  * to:0x020c6484).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6484-0x020c6488.

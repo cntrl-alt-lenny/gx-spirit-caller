@@ -12,8 +12,8 @@ struct Record { int id; int (*handler)(Card *, Card *); };
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022d008c[];
 extern int func_02031538(int x);
-extern int func_ov002_021b9dec(int player, int index);
-extern int func_ov002_021c3a80(int player, int arg1);
+extern int Ov002_GetSlotCardId(int player, int index);
+extern int Ov002_FindInHandById(int player, int arg1);
 extern int func_ov002_021fc0b0(Card *self, Card *other);
 extern int func_ov002_021fc2f8(Card *self, Card *other);
 extern void func_ov002_0225968c(int bit0, int val5, int val8, int flag);
@@ -29,7 +29,7 @@ int func_ov002_02297048(int player, struct Record *rec) {
         struct Slot *s = (struct Slot *)(p + 0x30);
         for (; i <= 10; p += 0x14, s = (struct Slot *)((char *)s + 0x14), i++) {
 
-            if (id != func_ov002_021b9dec(side, i)) continue;
+            if (id != Ov002_GetSlotCardId(side, i)) continue;
             if ((*(unsigned int *)(p + 0x40) >> 6) & 1) continue;
             if (((*(unsigned int *)(p + 0x40) >> 1) | (*(unsigned int *)(p + 0x40) >> 2)) & 1) continue;
             if (side != player) {
@@ -59,7 +59,7 @@ int func_ov002_02297048(int player, struct Record *rec) {
         }
     }
     {
-        int index = func_ov002_021c3a80(player, rec->id);
+        int index = Ov002_FindInHandById(player, rec->id);
         if (index >= 0 && func_ov002_022818c4(player)) {
             Card card = {0};
             {

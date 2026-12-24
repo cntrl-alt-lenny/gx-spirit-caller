@@ -151,50 +151,32 @@ src/main/get_rootCA.legacy.c	runtime/string_compare.h	strcmp	extern int strcmp(i
 src/main/init.legacy_sp3.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int unused0,int unused1,int unused2)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/initPage.legacy_sp3.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int unused0,int unused1,int unused2)	cause	mixes numbers and addresses, or signed and unsigned text
 src/overlay002/func_ov002_022ad5d8.cpp	nnsys/g2d.h	NNS_G2dEntryOamManagerOam	NNS_G2dEntryOamManagerOam(void*queue,const void*sprite,int count)	not tried	another form of declaration
-src/overlay004/func_ov004_021cfe08.c	nitro/gx.h	GX_SetBankForBGExtPltt	GX_SetBankForBGExtPltt(int)	not tried	one line declares several functions
-src/overlay004/func_ov004_021cfe08.c	nitro/gx.h	GX_SetBankForTex	GX_SetBankForTex(int)	not tried	one line declares several functions
-src/overlay004/func_ov004_021cfe08.c	nitro/gx.h	GX_SetBankForTexPltt	GX_SetBankForTexPltt(int)	not tried	one line declares several functions
-src/overlay004/func_ov004_021cfe08.c	nitro/os_time.h	OS_InitTick	OS_InitTick(void)	not tried	one line declares several functions
-src/overlay004/func_ov004_021cfe08.c	nnsys/g3d_ge.h	NNS_G3dGeFlushBuffer	NNS_G3dGeFlushBuffer(void)	not tried	one line declares several functions
-src/overlay004/func_ov004_021cfe08.c	nnsys/g3d_glb.h	NNS_G3dGlbFlushP	NNS_G3dGlbFlushP(void)	not tried	one line declares several functions
-src/overlay004/func_ov004_021cfe08.c	nnsys/g3d_glb.h	NNS_G3dGlbInit	NNS_G3dGlbInit(void)	not tried	one line declares several functions
-src/overlay004/func_ov004_021d2ec4.c	nnsys/g3d_ge.h	NNS_G3dGeFlushBuffer	NNS_G3dGeFlushBuffer(void)	not tried	one line declares several functions
-src/overlay004/func_ov004_021d2ec4.c	nnsys/g3d_glb.h	NNS_G3dGlbFlushP	NNS_G3dGlbFlushP(void)	not tried	one line declares several functions
-src/overlay004/func_ov004_021d5dc8.c	nitro/gx.h	GX_DispOn	GX_DispOn(void)	not tried	one line declares several functions
-src/overlay004/func_ov004_021d5dc8.c	nitro/gx.h	GX_SetBankForSubBG	GX_SetBankForSubBG(int)	not tried	one line declares several functions
-src/overlay004/func_ov004_021d5dc8.c	nitro/gx.h	GX_SetBankForSubBGExtPltt	GX_SetBankForSubBGExtPltt(int)	not tried	one line declares several functions
-src/overlay004/func_ov004_021d5dc8.c	nitro/gx.h	GX_SetBankForSubOBJ	GX_SetBankForSubOBJ(int)	not tried	one line declares several functions
-src/overlay004/func_ov004_021d5dc8.c	nitro/gx.h	GX_SetBankForSubOBJExtPltt	GX_SetBankForSubOBJExtPltt(int)	not tried	one line declares several functions
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GXS_SetGraphicsMode	extern void GXS_SetGraphicsMode(u32 bgMode)	follows	another function of the same header is the cause
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GX_DispOn	extern void GX_DispOn(void)	follows	another function of the same header is the cause
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GX_SetBankForBG	extern void GX_SetBankForBG(int banks)	follows	another function of the same header is the cause
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GX_SetBankForOBJ	extern void GX_SetBankForOBJ(int banks)	follows	another function of the same header is the cause
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GX_SetBankForSubBG	extern void GX_SetBankForSubBG(int banks)	follows	another function of the same header is the cause
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GX_SetBankForSubOBJ	extern void GX_SetBankForSubOBJ(int banks)	follows	another function of the same header is the cause
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GX_SetGraphicsMode	extern void GX_SetGraphicsMode(u32 displayMode,u32 bgMode,u32 bg0As)	follows	another function of the same header is the cause
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GX_VBlankIntr	extern int GX_VBlankIntr(int on)	follows	another function of the same header is the cause
-src/overlay004/func_ov004_021e79c0.legacy_sp3.c	nitro/gx.h	GXx_SetMasterBrightness_	extern void GXx_SetMasterBrightness_(vu16*brightnessRegister,int brightness)	cause	mixes numbers and addresses, or signed and unsigned text
-src/overlay004/func_ov004_021ff8e4.legacy_sp3.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern void NNS_FndFreeToExpHeap(char*o,int p)	cause	mixes numbers and addresses, or signed and unsigned text
-src/overlay004/func_ov004_021ff92c.legacy_sp3.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern void NNS_FndFreeToExpHeap(char*o,int p)	cause	mixes numbers and addresses, or signed and unsigned text
+src/overlay004/Ov004_OpenCardView.c	nitro/gx.h	GX_SetBankForBGExtPltt	GX_SetBankForBGExtPltt(int)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenCardView.c	nitro/gx.h	GX_SetBankForTex	GX_SetBankForTex(int)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenCardView.c	nitro/gx.h	GX_SetBankForTexPltt	GX_SetBankForTexPltt(int)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenCardView.c	nitro/os_time.h	OS_InitTick	OS_InitTick(void)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenCardView.c	nnsys/g3d_ge.h	NNS_G3dGeFlushBuffer	NNS_G3dGeFlushBuffer(void)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenCardView.c	nnsys/g3d_glb.h	NNS_G3dGlbFlushP	NNS_G3dGlbFlushP(void)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenCardView.c	nnsys/g3d_glb.h	NNS_G3dGlbInit	NNS_G3dGlbInit(void)	not tried	one line declares several functions
+src/overlay004/Ov004_RunTrade.c	nnsys/g3d_ge.h	NNS_G3dGeFlushBuffer	NNS_G3dGeFlushBuffer(void)	not tried	one line declares several functions
+src/overlay004/Ov004_RunTrade.c	nnsys/g3d_glb.h	NNS_G3dGlbFlushP	NNS_G3dGlbFlushP(void)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenWifiScene.c	nitro/gx.h	GX_DispOn	GX_DispOn(void)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenWifiScene.c	nitro/gx.h	GX_SetBankForSubBG	GX_SetBankForSubBG(int)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenWifiScene.c	nitro/gx.h	GX_SetBankForSubBGExtPltt	GX_SetBankForSubBGExtPltt(int)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenWifiScene.c	nitro/gx.h	GX_SetBankForSubOBJ	GX_SetBankForSubOBJ(int)	not tried	one line declares several functions
+src/overlay004/Ov004_OpenWifiScene.c	nitro/gx.h	GX_SetBankForSubOBJExtPltt	GX_SetBankForSubOBJExtPltt(int)	not tried	one line declares several functions
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GXS_SetGraphicsMode	extern void GXS_SetGraphicsMode(u32 bgMode)	follows	another function of the same header is the cause
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GX_DispOn	extern void GX_DispOn(void)	follows	another function of the same header is the cause
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GX_SetBankForBG	extern void GX_SetBankForBG(int banks)	follows	another function of the same header is the cause
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GX_SetBankForOBJ	extern void GX_SetBankForOBJ(int banks)	follows	another function of the same header is the cause
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GX_SetBankForSubBG	extern void GX_SetBankForSubBG(int banks)	follows	another function of the same header is the cause
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GX_SetBankForSubOBJ	extern void GX_SetBankForSubOBJ(int banks)	follows	another function of the same header is the cause
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GX_SetGraphicsMode	extern void GX_SetGraphicsMode(u32 displayMode,u32 bgMode,u32 bg0As)	follows	another function of the same header is the cause
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GX_VBlankIntr	extern int GX_VBlankIntr(int on)	follows	another function of the same header is the cause
+src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GXx_SetMasterBrightness_	extern void GXx_SetMasterBrightness_(vu16*brightnessRegister,int brightness)	cause	mixes numbers and addresses, or signed and unsigned text
+src/overlay004/Ov004_FreeMemory.legacy_sp3.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern void NNS_FndFreeToExpHeap(char*o,int p)	cause	mixes numbers and addresses, or signed and unsigned text
+src/overlay004/Ov004_FreeAndClear.legacy_sp3.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern void NNS_FndFreeToExpHeap(char*o,int p)	cause	mixes numbers and addresses, or signed and unsigned text
 src/overlay004/ov004_setup_ui.h	runtime/string.h	memcmp	memcmp(const void*a,const void*b,u32 size)	not tried	another form of declaration
-src/overlay005/func_ov005_021abcc4.c	nitro/mi.h	Fill32	extern void Fill32(int value,void*dest,int size)	cause	code changes with the shared declaration
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GXS_SetGraphicsMode	GXS_SetGraphicsMode(u32)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_DispOn	GX_DispOn(void)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForBG	GX_SetBankForBG(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForBGExtPltt	GX_SetBankForBGExtPltt(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForLCDC	GX_SetBankForLCDC(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForOBJ	GX_SetBankForOBJ(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForOBJExtPltt	GX_SetBankForOBJExtPltt(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForSubBG	GX_SetBankForSubBG(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForSubBGExtPltt	GX_SetBankForSubBGExtPltt(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForSubOBJ	GX_SetBankForSubOBJ(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetBankForSubOBJExtPltt	GX_SetBankForSubOBJExtPltt(int)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GX_SetGraphicsMode	GX_SetGraphicsMode(u32,u32,u32)	not tried	one line declares several functions
-src/overlay005/func_ov005_021acb50.c	nitro/gx.h	GXx_SetMasterBrightness_	GXx_SetMasterBrightness_(u16*,int)	not tried	one line declares several functions
-src/overlay006/func_ov006_021b9dec.c	nitro/os_format.h	OS_SPrintf	extern int OS_SPrintf(int x,void*y)	cause	mixes numbers and addresses, or signed and unsigned text
-src/overlay006/func_ov006_021caea8.c	nitro/g2.h	G2S_GetBG2CharPtr	extern int G2S_GetBG2CharPtr(void)	cause	code changes with the shared declaration
-src/overlay006/func_ov006_021caea8.c	nitro/g2.h	G2S_GetBG2ScrPtr	extern int G2S_GetBG2ScrPtr(void)	follows	another function of the same header is the cause
-src/overlay011/func_ov011_021cb574.c	nitro/gx.h	GX_DispOn	GX_DispOn(void)	not tried	one line declares several functions
 src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dApplyOamManagerToHW	extern void NNS_G2dApplyOamManagerToHW(SpriteManager*manager)	follows	another function of the same header is the cause
 src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dEntryOamManagerOam	extern int NNS_G2dEntryOamManagerOam(SpriteManager*manager,Sprite*sprites,u16 count)	follows	another function of the same header is the cause
 src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dGetAnimSequenceByIdx	extern int NNS_G2dGetAnimSequenceByIdx(AnimationBank*bank,u32 index)	follows	another function of the same header is the cause

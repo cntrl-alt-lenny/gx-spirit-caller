@@ -1,27 +1,22 @@
-; Cluster A .bss wave 2 — overlay 6 (brief 118 self-extend).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 6 .bss symbols, range 0x0225dc14..0x0225deb4.
-; split from the original single-TU cluster to carve out matched symbols (fragment 5 of 5, cm-bss-convert-1).
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-3).
-; split from the original cluster to carve out matched symbols (fragment 1 of 2, cm-bss-convert-5).
+; The pack page and the card on the upper screen: variables without a value at the start.
 
         .bss
 
-        .global data_ov006_0225dc14
-data_ov006_0225dc14:
+        .global gOv006_PackPageDestructor
+gOv006_PackPageDestructor:
         .space 0xc
-        .global data_ov006_0225dc20
-data_ov006_0225dc20:
+        .global gOv006_PackPagePlace
+gOv006_PackPagePlace:
         .space 0x14
-        .global data_ov006_0225dc34
-data_ov006_0225dc34:
+        .global gOv006_PackPage
+gOv006_PackPage:
         .space 0x230
-        .global data_ov006_0225de64
-data_ov006_0225de64:
+        .global gOv006_CardInfoDestructor
+gOv006_CardInfoDestructor:
         .space 0xc
-        .global data_ov006_0225de70
-data_ov006_0225de70:
+        .global gOv006_CardInfo
+gOv006_CardInfo:
         .space 0x38
-        .global data_ov006_0225dea8
-data_ov006_0225dea8:
+        .global gOv006_PackInfoDestructor
+gOv006_PackInfoDestructor:
         .space 0xc

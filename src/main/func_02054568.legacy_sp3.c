@@ -1,6 +1,6 @@
 extern char data_020ffb8c[];
 extern char data_020ffb80[];
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int func_02053d10(int *p, int a1, int a2, int a3, int a5);
 extern void func_0205407c(void *self, void *val);
 extern void func_02053dfc(void *self, int arg1, int idx);
@@ -17,7 +17,7 @@ void func_02054568(Self02054568 *self, int param1) {
     int slot;
     int result;
 
-    if (self == 0) func_020a6d54(data_020ffb8c, data_020ffb80, 0, 0x71);
+    if (self == 0) Assert_Fail(data_020ffb8c, data_020ffb80, 0, 0x71);
     if (self == 0) return;
 
     slot = self->cb(param1, self->ctx);

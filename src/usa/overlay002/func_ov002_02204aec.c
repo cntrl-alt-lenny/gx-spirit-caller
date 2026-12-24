@@ -1,4 +1,4 @@
-/* Sibling shape of 02296ab0 with different helpers and cmp threshold. */
+/* Sibling shape of Ov002_AiUsesMiracleJurassicEgg with different helpers and cmp threshold. */
 
 struct F02204bdc_F2 {
     unsigned short bit0   : 1;
@@ -7,10 +7,10 @@ struct F02204bdc_F2 {
 };
 struct F02204bdc_Self { unsigned short f0; struct F02204bdc_F2 f2; };
 
-extern int func_ov002_021b9af4(unsigned int bit, unsigned int multi);
+extern int Ov002_GetSlotCounterBelowLimit(unsigned int bit, unsigned int multi);
 extern int func_ov002_02205d18(struct F02204bdc_Self *self, int arg1);
 
 int func_ov002_02204aec(struct F02204bdc_Self *self, int arg1) {
-    if (func_ov002_021b9af4(self->f2.bit0, self->f2.multi5) < 2) return 0;
+    if (Ov002_GetSlotCounterBelowLimit(self->f2.bit0, self->f2.multi5) < 2) return 0;
     return func_ov002_02205d18(self, arg1);
 }

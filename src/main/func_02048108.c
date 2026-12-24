@@ -14,8 +14,8 @@ typedef struct {
     int  f_1c;
 } state_0219dc78_inner_t;
 
-extern state_0219dc78_inner_t *data_0219dc78;
+extern state_0219dc78_inner_t *gDwcLogin;
 
 int func_02048108(void) {
-    return data_0219dc78 ? data_0219dc78->f_1c : 0;
+    return gDwcLogin ? gDwcLogin->f_1c : 0;
 }

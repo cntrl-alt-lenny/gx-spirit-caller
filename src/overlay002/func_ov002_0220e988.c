@@ -6,9 +6,9 @@ struct Self {
     u16 pad:6, value:9, tail:1;
 };
 
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern int func_ov002_021de480(int arg0, int arg1, int arg2, int arg3);
-extern void func_ov002_021d95fc(int arg0);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_QueueSetFieldSpell(int arg0);
 int func_ov002_0220e988(struct Self *self, int unused1) {
     int side, slot;
     Ov002Player *base = &data_ov002_022cf16c.players[self->side & 1];
@@ -17,17 +17,17 @@ int func_ov002_0220e988(struct Self *self, int unused1) {
     Ov002CardWord *p = &base->slots[self->slot].card;
     if (self->value != p->index * 2 + p->player) return 0;
     if (id && data_ov002_022cf16c.players[other & 1].slots[10].active) {
-        func_ov002_021de480(other, 10, 0, 0);
+        Ov002_DestroySlotByCardId(other, 10, 0, 0);
     }
     for (side = 0; side < 2; side++) {
         for (slot = 0; slot <= 4; slot++) {
             if (data_ov002_022cf16c.players[side & 1].slots[slot].card.id && data_ov002_022cf16c.players[side & 1].slots[slot].active) {
                 unsigned char a = self->side;
                 unsigned char c = self->slot;
-                func_ov002_021d59cc(side, slot, (u16)(a | (c << 8)), 9, 0);
+                Ov002_QueueAddSlotEffect(side, slot, (u16)(a | (c << 8)), 9, 0);
             }
         }
     }
-    if (self->id != id) func_ov002_021d95fc(self->id);
+    if (self->id != id) Ov002_QueueSetFieldSpell(self->id);
     return 0;
 }

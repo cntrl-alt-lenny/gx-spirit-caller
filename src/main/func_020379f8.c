@@ -5,18 +5,18 @@ typedef struct {
     void *handle;
 } mgr_020379f8_t;
 
-extern mgr_020379f8_t data_0219b2e0;
+extern mgr_020379f8_t gSound;
 extern short data_020fe480;
-extern int func_0208aec8(int arg0);
+extern void func_0208aec8(int arg0);
 extern int func_0208afac(void *handle, int flags, int id);
 
 int func_020379f8(int id) {
-    void *handle = data_0219b2e0.handle;
+    void *handle = gSound.handle;
 
     if (handle == 0) {
         return 0;
     }
-    if (data_0219b2e0.field10 >= 0) {
+    if (gSound.field10 >= 0) {
         return 0;
     }
     if (data_020fe480 >= 0) {

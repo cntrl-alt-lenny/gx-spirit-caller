@@ -13,7 +13,7 @@ typedef struct A {
 
 extern char data_ov002_022cd220[];
 extern char data_ov002_022cd23c[];
-extern char data_ov002_022cd314[];
+extern char gOv002_Battle[];
 extern char data_ov002_022cd444[];
 extern A data_ov002_022cd65c;
 extern char data_ov002_022cd888[];
@@ -27,7 +27,7 @@ void func_ov002_021ae6d8(void) {
     func_ov002_0229cc4c(data_ov002_022ce870, 0x81c);
     func_ov002_0229cc4c(data_ov002_022cd220, 0x1c);
     func_ov002_0229cc4c(data_ov002_022ce1a8, 0x6c8);
-    func_ov002_0229cc4c(data_ov002_022cd314, 0x130);
+    func_ov002_0229cc4c(gOv002_Battle, 0x130);
     func_ov002_0229cc4c(data_ov002_022cd23c, 0xd8);
     func_ov002_0229cc4c(data_ov002_022cd444, 0x218);
     func_ov002_0229cc4c(data_ov002_022cd888, 0x310);

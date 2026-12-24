@@ -9,12 +9,12 @@ int Ov021_InitPairGameLayer(PairGame *game) {
     *control = (*control & BGCNT_KEEP) | (BG_MAP(6) | BG_TILES(1));
     REG_BG3OFS = 0;
     MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), MAP_SIZE);
-    GX_LoadBGPltt(data_020b4634, 1 * PALETTE_SIZE, PALETTE_SIZE);
-    func_02001cec(&game->text, 32, 2);
-    func_02001d48(data_02104e6c.language);
-    func_02001e74(&game->text, G2_GetBG3ScrPtr() + MAP_AT(0, 22), 5, 1);
-    func_02001cec(&game->text, 32, 3);
-    func_02001d48(data_02104e6c.language);
-    func_02001e74(&game->text, G2_GetBG3ScrPtr(), 0x45, 1);
+    GX_LoadBGPltt(gTextPalette, 1 * PALETTE_SIZE, PALETTE_SIZE);
+    Text_InitArea(&game->text, 32, 2);
+    Text_SetLanguage(gSave.language);
+    Text_WriteMap(&game->text, G2_GetBG3ScrPtr() + MAP_AT(0, 22), 5, 1);
+    Text_InitArea(&game->text, 32, 3);
+    Text_SetLanguage(gSave.language);
+    Text_WriteMap(&game->text, G2_GetBG3ScrPtr(), 0x45, 1);
     return 1;
 }

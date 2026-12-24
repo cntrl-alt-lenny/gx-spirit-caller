@@ -53,6 +53,16 @@ class TestCallMismatches(unittest.TestCase):
         self.assertEqual(self._body("nothing(x); return 0;"), [("too many", "nothing")])
         self.assertEqual(self._body("return two((x, 1), \",(\"[0]);"), [])
 
+    def test_a_macro_of_a_header_can_stand_for_several_arguments(self):
+        self._write("libs/places.h", "#define PLACE 1, 2 /* left, top */\n#define ONE (1, 2)\n#define AB 1, 2, 3\n")
+        self.assertEqual(self._body("return two(PLACE);"), [])
+        self.assertEqual(self._body("return two(PLACE, x);"), [("too many", "two")])
+        self.assertEqual(self._body("return two(ONE);"), [("too few", "two")])
+        # as many commas do not fit into this short name: read as one argument
+        self.assertEqual(self._body("return two(AB);"), [("too few", "two")])
+        self._write("libs/others.h", "#define PLACE 1, 2, 3\n")
+        self.assertEqual(self._body("return two(PLACE);"), [("too few", "two")])
+
     def test_open_parameter_list_takes_any_number(self):
         self._write("src/main/open.c", "int open(int a, ...) {\n    return a;\n}\n")
         self.assertEqual(self._body("return open(1, 2, 3);"), [])
@@ -73,10 +83,70 @@ class TestCallMismatches(unittest.TestCase):
             self.assertEqual(self._body(body), [], body)
 
     def test_declarations_comments_and_macros_are_no_calls(self):
+        declared = [("parameters", "two"), ("parameters", "nothing")]
         before = "extern int two(int a);\n/* two(1) */\n#define TWICE(a) \\\n    two(a)\n"
-        self.assertEqual(self._body("extern void nothing(int a);\n// two(1)\nreturn 0;", before), [])
+        self.assertEqual(self._body("extern void nothing(int a);\n// two(1)\nreturn 0;", before), declared)
         self._write("src/main/list.cpp", 'extern "C" {\nint two(int a);\nvoid nothing(int a);\n}\n')
-        self.assertEqual(self._body("return 0;"), [])
+        self.assertEqual(self._body("return 0;"), declared)
+
+    def test_declaration_against_the_definition(self):
+        for line, kinds in (("extern int two(int a);", ["parameters"]), ("int two(int, int, int);", ["parameters"]),
+                            ("extern int two();", ["open list"]), ("extern void two(int a, int b);", ["no result"]),
+                            ("extern void two(void);", ["no result", "parameters"]),
+                            ("extern int two(int (*f)(int, int), int b);", ["pointer"]), ("extern int two(int a, ...);", []),
+                            ("extern void *two(int a, int b);", ["pointer"]), ("static int two(int a);", [])):
+            self.assertEqual(self._body("return 0;", line + "\n"), [(kind, "two") for kind in kinds], line)
+
+    def test_one_line_that_declares_several(self):
+        line = "extern int other(int (*f)(void)), *nothing(void),\n    two(int a);\n"
+        self.assertEqual(self._body("return 0;", line), [("declared", "nothing"), ("parameters", "two")])
+        self.assertEqual(self._body("other(1), two(x);\nreturn 0;"), [("too few", "two")])
+
+    def test_extern_c_on_one_line(self):
+        self._write("src/main/list.cpp", 'extern "C" int two(int a);\nextern "C" void none(int a) {\n}\n')
+        self.assertEqual(self._body("none(x); return 0;"), [("parameters", "two")])
+        self.assertEqual(self._body("return none(x);", "extern int none(int a);\n"),
+                         [("declared", "none"), ("returned", "none"), ("parameters", "two")])
+
+    def test_attribute(self):
+        line = "extern int two(int a) __attribute__((aligned(4)));\n"
+        self.assertEqual(self._body("return 0;", line), [("parameters", "two")])
+
+    def test_types(self):
+        self._write("src/main/types.c", "typedef struct { int x; } Pair;\ntypedef unsigned short u16;\n"
+                    "typedef enum { A } Kind;\ntypedef void (*Call)(int);\n"
+                    "double wide(long long a, Pair b, float c) {\n    return 0;\n}\n"
+                    "u16 *mixed(int *a, u16 b, Kind c, Call d) {\n    return 0;\n}\n")
+        types = "typedef int s32, *P;\ntypedef struct Pair Pair;\ntypedef struct Pair Other;\ntypedef unsigned long long u64;\n"
+        for line, kinds in (("double wide(u64 a, struct Pair b, float);", []),
+                            ("double wide(long long, Other, const float c);", []),
+                            ("int wide(long long a, Pair b, float c);", ["type"]),
+                            ("double wide(s32 a, Pair b, float c);", ["type"]),
+                            ("double wide(long long a, Pair *b, float c);", ["type"]),
+                            ("double wide(long long a, Pair b, double c);", ["type"]),
+                            ("void *mixed(char a[], int b, s32 c, void (*d)(int));", []),
+                            ("P mixed(P a, unsigned char b, int c, void *d);", []),
+                            ("void *mixed(int a, int b, int c, void *d);", ["pointer"]),
+                            ("s32 mixed(void *a, int b, int c, void *d);", ["pointer"]),
+                            ("Unknown mixed(Unknown a, int b, int c, void *d);", [])):
+            name = "wide" if "wide" in line else "mixed"
+            self.assertEqual(self._body("return 0;", types + line + "\n"), [(kind, name) for kind in kinds], line)
+
+    def test_type_names_from_a_header(self):
+        (self.root / "include").mkdir()
+        self._write("include/all.h", "typedef int *Address;\n")
+        self.assertEqual(self._body("return 0;", "extern int two(Address a, int b);\n"), [("pointer", "two")])
+
+    def test_ledger_keeps_lines_about_results_that_are_not_proved(self):
+        line = "unproved\ttwo\tsrc/main/two.c\tsrc/main/two.c\tno caller uses it"
+        self._write(str(ccm.LEDGER), ccm.HEADER + "\n" + line + "\n")
+        self._run("--version", "eur", "--write")
+        self.assertEqual(self._ledger(), [line])
+
+    def test_ledger_leaves_out_declarations_without_a_wrong_result(self):
+        self._body("return two(x);", "extern int two(int a);\n")
+        self.assertIn("parameters 1 (1)", self._run("--version", "eur", "--write")[1])
+        self.assertEqual([line.split("\t")[0] for line in self._ledger()], ["too few"])
 
     def test_declaration_of_a_result_that_does_not_exist(self):
         for line in ("extern int nothing(void);", "void *nothing(void);", "extern unsigned int nothing();"):
@@ -100,7 +170,7 @@ class TestCallMismatches(unittest.TestCase):
         self._write("src/usa/main/caller.c", "int caller(int x) {\n    return two(x);\n}\n")
         self._write("src/jpn/main/two.c", TWO)
         self._write("src/jpn/main/caller.c", "int caller(int x) {\n    return two(x);\n}\n")
-        self.assertIn("usa: calls (functions): too few 0 (0)", self._run("--version", "usa")[1])
+        self.assertIn("usa: calls and declarations (functions): too few 0 (0)", self._run("--version", "usa")[1])
         code, out = self._run("--list")
         self.assertEqual(code, 0)
         self.assertIn("src/jpn/main/caller.c:2: too few: two (src/jpn/main/two.c)", out)

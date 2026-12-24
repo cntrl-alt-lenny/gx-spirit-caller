@@ -4,8 +4,8 @@ typedef struct {
  u32 sent; unsigned short pending; unsigned short pad2e; u32 position; u32 field34;
 } Conn;
 typedef struct { int size; unsigned char *data; } Extra;
-extern void *(*data_0219ee00)(int);
-extern int (*data_0219ee2c)(void *);
+extern void *(*gCpsAlloc)(int);
+extern int (*gCpsFree)(void *);
 extern unsigned int data_021a0624;
 extern int date2sec(void);
 extern void set_random(unsigned char *dst, int len);
@@ -25,7 +25,7 @@ int send_server_hello(Conn *arg) {
  ctx[0x56] = time >> 8;
  ctx[0x57] = time;
  set_random(ctx + 0x58, 0x1c);
- buf = data_0219ee00(size + 0x9d);
+ buf = gCpsAlloc(size + 0x9d);
  if (!buf) { ctx[0x455] = 9; return 1; }
  p = buf + 5;
  *p++ = 2; *p++ = 0; *p++ = 0; *p++ = 0x46; *p++ = 3; *p++ = 0;
@@ -69,7 +69,7 @@ int send_server_hello(Conn *arg) {
  buf[0] = 0x16; buf[1] = 3; buf[2] = 0; buf[3] = len >> 8; buf[4] = len;
  update_digest((char *)ctx, (int)(buf + 5), len);
  CPSi_TcpWrite2Raw((int)buf, len + 5, 0, 0, arg);
- data_0219ee2c(buf);
+ gCpsFree(buf);
  return ctx[0x31];
 }
 

@@ -5,10 +5,10 @@
 
 #include <nitro/mi.h>
 
-extern int data_0210249c;
+extern int gGxDmaChannel;
 
 void GX_LoadOAM(void *dst, int src, unsigned int n) {
-    int handle = data_0210249c;
+    int handle = gGxDmaChannel;
     if (handle != -1 && n > 0x30)
         MI_DmaCopy32(handle, dst, (void *)(src + 0x7000000), n);
     else

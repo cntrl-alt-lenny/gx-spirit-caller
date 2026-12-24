@@ -14,28 +14,28 @@ typedef struct {
     u8 pad19c[0x228];
     u8 flag;
 } State;
-extern void func_02049868(int state);
+extern void DwcMatch_SetState(int state);
 extern int func_0204ecdc(int mode, unsigned int value, void *item);
 extern int func_0204a93c(int code);
 
 void func_02049e10(u32 value) {
     State *s;
-    if (func_0204987c()->state == 1) {
-        func_02049868(6);
-    } else if (func_0204987c()->state != 6 &&
-               func_0204987c()->state != 11) {
+    if (DwcMatch_GetWork()->state == 1) {
+        DwcMatch_SetState(6);
+    } else if (DwcMatch_GetWork()->state != 6 &&
+               DwcMatch_GetWork()->state != 11) {
         return;
     }
-    if (value == ((State *)func_0204987c())->value) {
-        func_0204987c()->unk174++;
+    if (value == ((State *)DwcMatch_GetWork())->value) {
+        DwcMatch_GetWork()->unk174++;
     } else {
-        func_0204987c()->unk174 = 0;
-        ((State *)func_0204987c())->value = value;
+        DwcMatch_GetWork()->unk174 = 0;
+        ((State *)DwcMatch_GetWork())->value = value;
     }
-    s = (State *)func_0204987c();
+    s = (State *)DwcMatch_GetWork();
     s->field17c = 0;
     s->field180 = 0;
     if (func_0204a93c(func_0204ecdc(1, value, 0)) == 0) {
-        func_0204987c()->unk3c4 = 0xff;
+        DwcMatch_GetWork()->unk3c4 = 0xff;
     }
 }

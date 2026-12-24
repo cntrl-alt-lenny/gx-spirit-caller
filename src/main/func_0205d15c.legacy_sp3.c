@@ -34,11 +34,11 @@ extern char data_02100d30[], data_02100d28[], data_02100d54[], data_02100c68[], 
 
 extern int func_0205c54c(void *pp, Node *node);
 extern int func_020601d0(void *pp, int sock, int *out);
-extern void func_0205ffc0(void *p, char *msg);
+extern void Gpi_SetErrorString(void *p, char *msg);
 extern int func_0205d6bc(void *pp, int val, Conn **out);
-extern int func_02058070(void *ctx, void *buf, char *s);
-extern void func_02058038(void *pp, void *buf, int v);
-extern void func_020453b4(char *p);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern int Gpi_AppendInt(void *pp, void *buf, int v);
+extern void GsMem_Free(char *p);
 extern int func_0205d4c0(Conn *c);
 extern int func_0205d674(void *pp, Conn *c);
 extern int func_02057b00(void *pp, int sock, char **name, int *o1, int *o2, char *lit);
@@ -46,7 +46,7 @@ extern int func_02057980(void *pp, int sock, void *buf, int *o, int a4, char *li
 extern int func_0205c6e4(void *pp, Node *n);
 extern char *strstr(char *s, char *t);
 extern int strncmp(char *a, char *b, int n);
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 int func_0205d15c(void **pp, Node *node) {
     Ctx *ctx = (Ctx *)*pp;
@@ -73,30 +73,30 @@ int func_0205d15c(void **pp, Node *node) {
             return r;
         }
         if (a == 4) {
-            func_0205ffc0(pp, data_02100bc8);
+            Gpi_SetErrorString(pp, data_02100bc8);
             return 3;
         }
         if (a == 3) {
             keep = 1;
             if (func_0205d6bc(pp, node->xc, &conn) == 0) {
-                func_0205ffc0(pp, data_02100bc8);
+                Gpi_SetErrorString(pp, data_02100bc8);
                 return 3;
             }
-            func_02058070(pp, node->buf, data_02100cf8);
-            func_02058070(pp, node->buf, data_02100d00);
-            func_02058038(pp, node->buf, ctx->x1a0);
-            func_02058070(pp, node->buf, data_02100d08);
-            func_02058070(pp, node->buf, ctx->x110);
-            func_02058070(pp, node->buf, data_02100d10);
-            func_02058070(pp, node->buf, conn->x18);
-            func_02058070(pp, node->buf, data_02100cf0);
+            Gpi_AppendString(pp, node->buf, data_02100cf8);
+            Gpi_AppendString(pp, node->buf, data_02100d00);
+            Gpi_AppendInt(pp, node->buf, ctx->x1a0);
+            Gpi_AppendString(pp, node->buf, data_02100d08);
+            Gpi_AppendString(pp, node->buf, ctx->x110);
+            Gpi_AppendString(pp, node->buf, data_02100d10);
+            Gpi_AppendString(pp, node->buf, conn->x18);
+            Gpi_AppendString(pp, node->buf, data_02100cf0);
             for (n = ctx->head; n != 0; n = n->next) {
                 if (n->xc == node->xc && n != node && n->state <= 0x67) {
                     keep = 0;
                 }
             }
             if (keep != 0) {
-                func_020453b4(conn->x18);
+                GsMem_Free(conn->x18);
                 conn->x18 = 0;
                 if (func_0205d4c0(conn) != 0) {
                     func_0205d674(pp, conn);
@@ -117,7 +117,7 @@ int func_0205d15c(void **pp, Node *node) {
             if (strncmp(name, data_02100d20, 7) == 0) {
                 node->x14 = node->x14 + 1;
                 if (node->x14 > 1) {
-                    func_0205ffc0(pp, data_02100d30);
+                    Gpi_SetErrorString(pp, data_02100d30);
                     return 3;
                 }
                 r = func_0205c6e4(pp, node);
@@ -125,7 +125,7 @@ int func_0205d15c(void **pp, Node *node) {
                     return r;
                 }
             } else if (strncmp(name, data_02100d28, 6) != 0) {
-                func_0205ffc0(pp, data_02100d54);
+                Gpi_SetErrorString(pp, data_02100d54);
                 return 3;
             }
             node->state = 0x69;
@@ -133,7 +133,7 @@ int func_0205d15c(void **pp, Node *node) {
         }
         break;
     default:
-        func_020a6d54(data_02100c68, data_02100b64, 0, 0x9f);
+        Assert_Fail(data_02100c68, data_02100b64, 0, 0x9f);
         break;
     }
     if (node->len > 0) {

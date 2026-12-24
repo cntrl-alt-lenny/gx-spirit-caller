@@ -1,5 +1,5 @@
 extern int make_ciphertext(void *ctx, void *message);
-extern void CPSi_TcpWrite2Raw(void *message, int size, int a, int b, void *conn);
+extern int CPSi_TcpWrite2Raw(void *message, int size, int a, int b, void *conn);
 void CPSi_SslShutdown(void *conn)
 {
     unsigned char *ctx = *(unsigned char **)((char *)conn + 12);

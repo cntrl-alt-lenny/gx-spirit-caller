@@ -23,7 +23,7 @@ typedef struct {
     unsigned int w60;
 } Hw;
 
-extern Cart data_021a83e0;
+extern Cart gCartridgeState;
 extern Hw *data_021025f8;
 
 typedef struct {
@@ -32,7 +32,7 @@ typedef struct {
 } Req;
 
 int CARDi_TryReadCardDma(Req *out) {
-    Cart *const d = &data_021a83e0;
+    Cart *const d = &gCartridgeState;
     unsigned int addr = d->addr;
     unsigned int len = d->len;
     int ok = 0;

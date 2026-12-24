@@ -7,7 +7,7 @@
 extern void PXI_SetFifoRecvCallback(int a0, void *a1);
 extern int func_02043cec(int a0, int a1, int a2, int a3);
 extern void WaitByLoop(int a0);
-extern void Callback_NVRAM(void);
+extern unsigned short Callback_NVRAM(int a0, int a1, int a2);
 
 int func_02043b20(void) {
     while (PXI_IsCallbackReady(4, 1) == 0) {

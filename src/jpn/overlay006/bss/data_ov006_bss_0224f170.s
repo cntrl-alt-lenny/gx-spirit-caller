@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_ov006_0224f170
-data_ov006_0224f170:
+        .global gOv006_RecipeView
+gOv006_RecipeView:
         .space 0x1c

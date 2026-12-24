@@ -5,7 +5,7 @@ typedef struct {
 extern perm_0203f590_t data_020bec10;
 extern signed char *data_020fe408;
 extern signed char *data_020fe3fc;
-extern void func_0203f148(void *in, unsigned char *out, int a, int b);
+extern int func_0203f148(void *in, unsigned char *out, int a, int b);
 
 void func_0203f540(void *in, unsigned char *out) {
     perm_0203f590_t perm = data_020bec10;

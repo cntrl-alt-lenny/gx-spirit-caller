@@ -22,7 +22,7 @@ typedef struct {
 } ent_02038810_t;
 
 extern group_02038810_t data_0219b470[];
-extern ent_02038810_t *func_02037b08(int id);
+extern ent_02038810_t *Sound_FindEntry(int id);
 extern int func_020386fc(anim_linear_short_t *obj, int target, unsigned short frames);
 extern void func_02087d0c(void *p, int a1, int a2);
 
@@ -32,7 +32,7 @@ int func_020387c0(int id, unsigned int mask, int target, unsigned short frames) 
     int m;
     anim_linear_short_t *a;
 
-    e = func_02037b08(id);
+    e = Sound_FindEntry(id);
 
     if (e == 0 || e->slot >= 4 || ((e->id >> 20) & 0xf) != 1) {
         return 0;

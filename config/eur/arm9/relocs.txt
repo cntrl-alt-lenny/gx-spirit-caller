@@ -19808,7 +19808,6 @@ from:0x020cca24 kind:load to:0x02261951 module:overlay(4)
 from:0x020cca3c kind:load to:0x02271952 module:overlay(4)
 from:0x020cca54 kind:load to:0x02281955 module:overlay(4)
 from:0x020cca6c kind:load to:0x02291956 module:overlay(4)
-from:0x020ccab4 kind:load to:0x022c195a module:overlay(2)
 from:0x020ccacc kind:load to:0x022d197f module:overlay(2)
 from:0x020cccf0 kind:load to:0x020e1b68 module:main
 from:0x020cd044 kind:load to:0x020cd0e8 module:main

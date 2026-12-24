@@ -2,7 +2,7 @@
 
 int Ov019_FreeListSprites(DuelistList *list) {
     if (list->sprites.files[0] != 0) {
-        func_0201eee8(list->sprites.animationBank, list->sprites.sprites, list->sprites.files);
+        SpriteSet_Free(list->sprites.animationBank, list->sprites.sprites, list->sprites.files);
         list->sprites.files[1] = 0;
         list->sprites.files[0] = 0;
     }

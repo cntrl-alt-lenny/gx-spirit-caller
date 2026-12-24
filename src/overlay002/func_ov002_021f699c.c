@@ -8,47 +8,47 @@ struct Ov002Self { u16 f0; u16 b0:1; };
 struct State { char pad[0x5b4]; int step; };
 extern struct State data_ov002_022ce288;
 
-extern int func_ov002_021b3ecc(int arg0,int arg1,int arg2);
+extern int Ov002_SlotHasEffect(int arg0,int arg1,int arg2);
 extern int func_ov002_021f4a4c(struct F021f4a4c_Self *self,int unused1);
-extern int func_ov002_021ca698(int arg0,int arg1);
-extern int func_ov002_022536e8(void *self,int arg1,int arg2);
-extern void func_ov002_021df6d4(int arg0,int arg1);
+extern int Ov002_CanRemoveFromGrave(int arg0,int arg1);
+extern int Ov002_CountListableCards(void *self,int arg1,int arg2);
+extern void Ov002_QueueShowCardEffect(int arg0,int arg1);
 extern void func_ov002_021ae400(int a,int b);
-extern int func_ov002_021bbf50(int arg0);
-extern void func_ov002_0225935c(int arg0,int arg1,int arg2);
+extern int Ov002_CountMonsters(int arg0);
+extern void Ov002_StartSlotSelection(int arg0,int arg1,int arg2);
 extern int func_ov002_021f6940(struct Ov002Self *self,int player,int idx);
-extern int func_ov002_022593f4(void);
-extern int func_ov002_021de64c(int a,int b,int c,int unused3);
-extern void func_ov002_021af9d0(int player,int phase,int card,int arg);
+extern int Ov002_IsTargetPicked(void);
+extern int Ov002_RemoveSlotFromPlay(int a,int b,int c,int unused3);
+extern void Ov002_OpenCardList(int player,int phase,int card,int arg);
 extern u32 *func_ov002_021b004c(int id);
-extern void func_ov002_021d8128(int arg0,void *arg1,int arg2);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0,void *arg1,int arg2);
 int func_ov002_021f699c(struct Self *self,int arg1) {
     int found;
     u32 i;
-    found=func_ov002_021b3ecc(self->flags.bit0,11,0x14a0);
+    found=Ov002_SlotHasEffect(self->flags.bit0,11,0x14a0);
     if (data_ov002_022ce288.step==0) {
         func_ov002_021f4a4c((struct F021f4a4c_Self *)self,arg1);
         self->count=0;
-        if (!func_ov002_021ca698(self->flags.bit0,self->flags.bit0)) return -1;
+        if (!Ov002_CanRemoveFromGrave(self->flags.bit0,self->flags.bit0)) return -1;
         if (!found) {
-            if (!func_ov002_022536e8(self->flags.bit0,self->id,0)) return -1;
+            if (!Ov002_CountListableCards(self->flags.bit0,self->id,0)) return -1;
         }
     }
     if (found) {
         switch(data_ov002_022ce288.step) {
         case 0:
-            func_ov002_021df6d4(self->flags.bit0,0x14a0);
+            Ov002_QueueShowCardEffect(self->flags.bit0,0x14a0);
             func_ov002_021ae400(self->flags.bit0,0x50);
             data_ov002_022ce288.step++;
             return 0;
         case 1:
-            if (!func_ov002_021bbf50(self->flags.bit0)) return 1;
-            func_ov002_0225935c(self->flags.bit0,self->id,(int)func_ov002_021f6940);
+            if (!Ov002_CountMonsters(self->flags.bit0)) return 1;
+            Ov002_StartSlotSelection(self->flags.bit0,self->id,(int)func_ov002_021f6940);
             data_ov002_022ce288.step++;
             return 0;
         case 2:
-            if (func_ov002_022593f4()) {
-                func_ov002_021de64c((int)self,data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex,0);
+            if (Ov002_IsTargetPicked()) {
+                Ov002_RemoveSlotFromPlay((int)self,data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex,0);
                 self->count++;
                 if (self->count==3) return 1;
                 data_ov002_022ce288.step--;
@@ -64,13 +64,13 @@ int func_ov002_021f699c(struct Self *self,int arg1) {
             data_ov002_022ce288.step++;
             return 0;
         case 1:
-            func_ov002_021af9d0(self->flags.bit0,0x2a,self->id,0);
+            Ov002_OpenCardList(self->flags.bit0,0x2a,self->id,0);
             data_ov002_022ce288.step++;
             return 0;
         case 2:
             for(i=0;i<data_ov002_022cf16c.dialogResult;i++) {
                 u32 *p=func_ov002_021b004c(i+1);
-                func_ov002_021d8128(self->flags.bit0,p,0);
+                Ov002_QueueRemoveFromPlayByGraveCopy(self->flags.bit0,p,0);
             }
             self->count=data_ov002_022cf16c.dialogResult;
             data_ov002_022ce288.step++;

@@ -2,29 +2,29 @@
 #include <nitro/os_format.h>
 #include <runtime/string.h>
 
-extern int *func_0202c8e8(void);
+extern int *CardText_GetState(void);
 extern int func_ov002_022b83b0(void *a, void *b, void *c);
 extern int func_ov002_022a1674(void *p);
-extern void func_02022b20(void *p);
-extern void func_0202cc50(int a);
-extern void func_0202cdd0(void);
+extern int func_02022b20(void *p);
+extern void CardText_SetCard(int a);
+extern void CardText_TurnPage(void);
 
 extern char data_ov002_022d1a9c[];
 extern char data_ov002_022ccad4[];
 extern char data_ov002_022d10dc[];
-extern struct { char pad[0x54]; unsigned short flags; } data_02104acc;
+extern struct { char pad[0x54]; unsigned short flags; } gKeys;
 
 void func_ov002_022b51d4(int *obj, int idx) {
     char name[0x20];
     char buf[0x3c];
 
-    if (func_0202c8e8()[0] == 0) {
+    if (CardText_GetState()[0] == 0) {
         return;
     }
     if (idx >= 0) {
         func_ov002_022b83b0(data_ov002_022d1a9c, obj + 1, obj + 2);
     }
-    if (idx >= 0 && idx != func_0202c8e8()[1]) {
+    if (idx >= 0 && idx != CardText_GetState()[1]) {
         OS_SPrintf(name, data_ov002_022ccad4, idx);
         if (func_ov002_022a1674(data_ov002_022d10dc) != 0) {
             Fill32(0, buf, 0x3c);
@@ -34,8 +34,8 @@ void func_ov002_022b51d4(int *obj, int idx) {
             func_02022b20(buf);
         }
     }
-    func_0202cc50(idx);
-    if (data_02104acc.flags & 0x800) {
-        func_0202cdd0();
+    CardText_SetCard(idx);
+    if (gKeys.flags & 0x800) {
+        CardText_TurnPage();
     }
 }

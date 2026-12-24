@@ -1,7 +1,7 @@
 #pragma thumb on
+#include "ov004_aoss.h"
 
-extern void (*data_ov004_0229217c)(int);
-
-void func_ov004_021dbd1c(int a0, int a1) {
-    data_ov004_0229217c(a1);
+/* free, for the sockets. The name stays, as the baseline mentions it. */
+void func_ov004_021dbd1c(int name, void *p) {
+    gOv004_AossFreeFunc(p);
 }

@@ -17,15 +17,15 @@ struct Ov002State {
 
 extern struct Ov002State data_ov002_022ce1a8;
 
-extern void func_ov002_021e2a4c(int step);
-extern void func_ov002_021e2b6c(int side);
+extern void func_ov002_021e2a4c(void);
+extern void func_ov002_021e2b6c(void);
 extern void func_ov002_021d792c(int side, int arg);
 
 int func_ov002_021f9ae0(struct Ov002Obj *a, struct Ov002Obj *b) {
     int side;
     switch (data_ov002_022ce1a8.step) {
     case 0:
-        func_ov002_021e2a4c(data_ov002_022ce1a8.step);
+        func_ov002_021e2a4c();
         data_ov002_022ce1a8.step++;
         return 0;
     case 1:
@@ -34,7 +34,7 @@ int func_ov002_021f9ae0(struct Ov002Obj *a, struct Ov002Obj *b) {
             func_ov002_021d792c(side, 0);
             return 0;
         }
-        func_ov002_021e2b6c(side);
+        func_ov002_021e2b6c();
         if (b->f0 == 0x14e0) {
             a->fc = b->fc;
         }

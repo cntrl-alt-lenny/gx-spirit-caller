@@ -1,4 +1,4 @@
-extern void func_0206043c(char *dst, char *src, int n);
+extern void Gpi_CopyString(char *dst, char *src, int n);
 typedef struct {
     char *s0, *s4, *s8, *sc, *s10, *s14;
     int f18;
@@ -23,31 +23,31 @@ typedef struct {
 } Dst;
 void func_0205b734(Src *src, Dst *dst) {
     if (src->s0 == 0) dst->s8[0] = 0;
-    else func_0206043c(dst->s8, src->s0, 0x1f);
+    else Gpi_CopyString(dst->s8, src->s0, 0x1f);
     if (src->s4 == 0) dst->s27[0] = 0;
-    else func_0206043c(dst->s27, src->s4, 0x15);
+    else Gpi_CopyString(dst->s27, src->s4, 0x15);
     if (src->s8 == 0) dst->s3c[0] = 0;
-    else func_0206043c(dst->s3c, src->s8, 0x33);
+    else Gpi_CopyString(dst->s3c, src->s8, 0x33);
     if (src->sc == 0) dst->s6f[0] = 0;
-    else func_0206043c(dst->s6f, src->sc, 0x1f);
+    else Gpi_CopyString(dst->s6f, src->sc, 0x1f);
     if (src->s10 == 0) dst->s8e[0] = 0;
-    else func_0206043c(dst->s8e, src->s10, 0x1f);
+    else Gpi_CopyString(dst->s8e, src->s10, 0x1f);
     if (src->s14 == 0) dst->sad[0] = 0;
-    else func_0206043c(dst->sad, src->s14, 0x4c);
+    else Gpi_CopyString(dst->sad, src->s14, 0x4c);
     dst->ffc = src->f18;
-    func_0206043c(dst->s100, src->s1c, 0xb);
-    func_0206043c(dst->s10b, src->s27, 3);
+    Gpi_CopyString(dst->s100, src->s1c, 0xb);
+    Gpi_CopyString(dst->s10b, src->s27, 3);
     dst->f110 = src->f2c;
     dst->f114 = src->f30;
     if (src->s34 == 0) dst->s118[0] = 0;
-    else func_0206043c(dst->s118, src->s34, 0x80);
+    else Gpi_CopyString(dst->s118, src->s34, 0x80);
     dst->f198 = src->fb4;
     dst->f19c = src->fb8;
     dst->f1a0 = src->fbc;
     dst->f1a4 = src->fc0;
     dst->f1a8 = src->fc4;
     if (src->sc8 == 0) dst->s1ac[0] = 0;
-    else func_0206043c(dst->s1ac, src->sc8, 0x33);
+    else Gpi_CopyString(dst->s1ac, src->sc8, 0x33);
     dst->ffc = src->f18;
     dst->f110 = src->f2c;
     dst->f114 = src->f30;

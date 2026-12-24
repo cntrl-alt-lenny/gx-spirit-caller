@@ -1,61 +1,56 @@
-/* data_020c72f0 (208 bytes, main .data, cm-restock-carve-7): opaque 52-word array,
- * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
- * against config/eur/arm9/relocs.txt for every relocated word (25/52
- * words are relocations to other main addresses, annotated per-word below).
- * Reader: src/overlay021/Ov021_DealCards.c: the script of the 3D cards in the credits.
- */
+/* data_020c72f0: the script of the pair game with the 3D cards in the credits (Ov021_DealCards). */
+#include "game/script_player.h"
 
-unsigned int data_020c72f0[52] = {
-    0xf1000000,
-    0x020c73c0,  /* -> data_020c73c0 */
-    0x00000001,
-    0x020c73f0,  /* -> data_020c73f0 */
-    0x00000002,
-    0x020c7458,  /* -> data_020c7458 */
-    0x00000006,
-    0x020c7488,  /* -> data_020c7488 */
-    0x00000005,
-    0x020c74f4,  /* -> data_020c74f4 */
-    0x00000003,
-    0x020c750c,  /* -> data_020c750c */
-    0x00000003,
-    0x020c753c,  /* -> data_020c753c */
-    0x00000003,
-    0x020c7558,  /* -> data_020c7558 */
-    0x00000003,
-    0x020c7568,  /* -> data_020c7568 */
-    0x00000003,
-    0x020c75cc,  /* -> data_020c75cc */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c75f8,  /* -> data_020c75f8 */
-    0x00000003,
-    0x020c785c,  /* -> data_020c785c */
-    0x00000003,
-    0x020c7870,  /* -> data_020c7870 */
-    0x00000003,
-    0x020c7880,  /* -> data_020c7880 */
-    0x00000003,
-    0x020c7890,  /* -> data_020c7890 */
-    0x00000003,
-    0x020c78a0,  /* -> data_020c78a0 */
-    0x00000003,
-    0x020c78b0,  /* -> data_020c78b0 */
-    0x00000003,
-    0xf0000000,
+extern char data_020c73c0[];
+extern char data_020c73f0[];
+extern char data_020c7458[];
+extern char data_020c7488[];
+extern char data_020c74f4[];
+extern char data_020c750c[];
+extern char data_020c753c[];
+extern char data_020c7558[];
+extern char data_020c7568[];
+extern char data_020c75cc[];
+extern char data_020c75f8[];
+extern char data_020c785c[];
+extern char data_020c7870[];
+extern char data_020c7880[];
+extern char data_020c7890[];
+extern char data_020c78a0[];
+extern char data_020c78b0[];
+
+struct {
+    unsigned int begin;
+    ScriptPart parts[25];
+    unsigned int end;
+} data_020c72f0 = {
+    SCRIPT_BEGIN,
+    {
+        { data_020c73c0, 1 },
+        { data_020c73f0, 2 },
+        { data_020c7458, 6 },
+        { data_020c7488, 5 },
+        { data_020c74f4, 3 },
+        { data_020c750c, 3 },
+        { data_020c753c, 3 },
+        { data_020c7558, 3 },
+        { data_020c7568, 3 },
+        { data_020c75cc, 3 },
+        { data_020c75f8, 3 },
+        { data_020c75f8, 3 },
+        { data_020c75f8, 3 },
+        { data_020c75f8, 3 },
+        { data_020c75f8, 3 },
+        { data_020c75f8, 3 },
+        { data_020c75f8, 3 },
+        { data_020c75f8, 3 },
+        { data_020c75f8, 3 },
+        { data_020c785c, 3 },
+        { data_020c7870, 3 },
+        { data_020c7880, 3 },
+        { data_020c7890, 3 },
+        { data_020c78a0, 3 },
+        { data_020c78b0, 3 },
+    },
+    SCRIPT_END,
 };

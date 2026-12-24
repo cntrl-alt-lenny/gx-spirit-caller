@@ -8,8 +8,8 @@ void Ov016_LoadRosterGraphics(Roster *roster) {
     FriendMenuData *data = &gOv016_SceneState;
     int i, y;
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathTomodatiBarBg, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathTomodatiBarBg, 4, 0);
     load.tileOffset = 0x5700;
     load.paletteOffset = 0;
     load.layer = LAYER_DB_BG3;
@@ -21,11 +21,11 @@ void Ov016_LoadRosterGraphics(Roster *roster) {
     load.bottom = 18;
     load.useArea = 1;
     load.y = 1;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathTomodatiBar, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathTomodatiBar, 4, 0);
     load.layer = LAYER_DB_BG2;
     load.tileOffset = 0x5b80;
     load.paletteOffset = 0;
@@ -41,7 +41,7 @@ void Ov016_LoadRosterGraphics(Roster *roster) {
             load.extendedSlot = 7;  /* the palette is there already */
         }
         load.y = y;
-        func_0201e5b8(&load);
+        GraphicsLoad_Run(&load);
     }
     Task_Invoke(load.file);
 
@@ -65,6 +65,6 @@ void Ov016_LoadRosterGraphics(Roster *roster) {
             Ov016_DrawRosterRow(roster, (Friend *)y, i, buffer, name);
         }
     }
-    func_02001bc8(colours, 0x2800, 0x76f4);
+    Palette_MakeGradient(colours, 0x2800, 0x76f4);
     MIi_CpuCopyFast(colours, DB_OBJ_PALETTE(5), PALETTE_SIZE);
 }

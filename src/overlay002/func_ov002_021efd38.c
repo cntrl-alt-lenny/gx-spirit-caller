@@ -7,9 +7,9 @@
 
 struct self_t021efd38 { char _pad[10]; unsigned short fA; };
 
-extern void func_ov002_021e99a4(struct self_t021efd38 *self, int player, int idx);
-extern void func_ov002_021eb964(struct self_t021efd38 *self, int player, int idx);
-extern void func_ov002_021ea390(struct self_t021efd38 *self, int player, int idx);
+extern int func_ov002_021e99a4(struct self_t021efd38 *self, int player, int idx);
+extern int func_ov002_021eb964(struct self_t021efd38 *self, int player, int idx);
+extern int func_ov002_021ea390(struct self_t021efd38 *self, int player, int idx);
 
 void func_ov002_021efd38(struct self_t021efd38 *self, int player, int idx) {
     switch (self->fA) {

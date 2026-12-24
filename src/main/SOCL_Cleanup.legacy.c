@@ -17,12 +17,12 @@ struct S0219ecec {
 };
 
 extern void *data_0219ece0;
-extern void *data_0219ef1c;
+extern void *gOwnIpAddress;
 extern struct S0219ecd8 *data_0219ecd8;
 extern struct S0219ecec data_0219ecec;
 
 extern int SOCL_CalmDown(void);
-extern void func_02091768(int count);
+extern void OS_Sleep(int count);
 extern int SOCLi_CleanupCommandPacketQueue(void);
 extern void CPS_Cleanup(void);
 extern void CPS_SetScavengerCallback(void *p);
@@ -31,11 +31,11 @@ int SOCL_Cleanup(void) {
     int result;
 
     if (data_0219ece0 == 0) {
-        data_0219ece0 = data_0219ef1c;
+        data_0219ece0 = gOwnIpAddress;
     }
 
     while (SOCL_CalmDown() == -26) {
-        func_02091768(100);
+        OS_Sleep(100);
     }
 
     result = SOCLi_CleanupCommandPacketQueue();

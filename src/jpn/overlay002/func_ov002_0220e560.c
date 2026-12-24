@@ -11,20 +11,20 @@ struct Self0220e650 {
     unsigned short f6_hi : 8;
 };
 
-extern int func_ov002_021bc538(int arg0);
-extern int func_ov002_021c9ff4(int arg0, int arg1);
-extern int func_ov002_0223de04(void *self, int idx);
-extern int func_ov002_021b939c(void);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummonExceptSource(int arg0, int arg1);
+extern int Ov002_GetTargetCopy(void *self, int idx);
+extern int Ov002_FindCard(unsigned int);
 extern int func_ov002_021c3304(int a, int b, int c);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 int func_ov002_0220e560(struct Self0220e650 *self) {
     int xorFlag = self->b0 ^ self->b14;
 
-    if (func_ov002_021bc538(xorFlag) == 0) {
+    if (Ov002_CountFreeMonsterZones(xorFlag) == 0) {
         return 0;
     }
-    if (func_ov002_021c9ff4(self->b0, self->f0) == 0) {
+    if (Ov002_CanSpecialSummonExceptSource(self->b0, self->f0) == 0) {
         return 0;
     }
     if (self->f6_hi != 1) {
@@ -36,8 +36,7 @@ int func_ov002_0220e560(struct Self0220e650 *self) {
         unsigned int byte0;
         unsigned int high16;
 
-        func_ov002_0223de04(self, 0);
-        callResult = func_ov002_021b939c();
+        callResult = Ov002_FindCard(Ov002_GetTargetCopy(self, 0));
         byte1 = ((unsigned short)callResult >> 8) & 0xff;
         byte0 = callResult & 0xff;
         high16 = (unsigned short)((unsigned int)callResult >> 16);

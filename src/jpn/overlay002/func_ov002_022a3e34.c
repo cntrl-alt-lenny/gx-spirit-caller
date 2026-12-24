@@ -15,14 +15,14 @@ typedef struct {
     char pad[8];
 } Obj;
 extern int func_02011730(void);
-extern void *func_02006bf0(void *, int, int);
-extern int func_0201d428(Obj *);
-extern int func_0201e564(Obj *);
+extern void *File_Load(void *, int, int);
+extern int GraphicsLoad_Init(Obj *);
+extern int GraphicsLoad_Run(Obj *);
 extern void Task_Invoke(void *);
 extern int func_0208ce70(void);
 extern int func_0208ce5c(void);
 extern void func_0208e2f4(u16 *, int, int);
-extern void func_ov002_022b7f8c(void *, int, int);
+extern int func_ov002_022b7f8c(void *, int, int);
 extern char data_ov002_022cbde4[], data_ov002_022cbe04[];
 extern char data_ov002_022cbe24[], data_ov002_022cbe40[];
 extern char data_ov002_022d1a9c[];
@@ -32,11 +32,11 @@ void func_ov002_022a3e34(void) {
     void *a, *b;
     u32 flags, bank;
     if (func_02011730()) {
-        a = func_02006bf0(data_ov002_022cbde4, 4, 0);
-        b = func_02006bf0(data_ov002_022cbe04, 4, 0);
+        a = File_Load(data_ov002_022cbde4, 4, 0);
+        b = File_Load(data_ov002_022cbe04, 4, 0);
     } else {
-        a = func_02006bf0(data_ov002_022cbe24, 4, 0);
-        b = func_02006bf0(data_ov002_022cbe40, 4, 0);
+        a = File_Load(data_ov002_022cbe24, 4, 0);
+        b = File_Load(data_ov002_022cbe40, 4, 0);
     }
     func_0208e2f4((volatile u16 *)0x04000050, 0x33, -16);
     func_0208e2f4((volatile u16 *)0x04001050, 0x33, -16);
@@ -54,7 +54,7 @@ void func_ov002_022a3e34(void) {
     *(volatile u16 *)0x0400000e &= ~3;
     *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x4f04;
     MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), 0x800);
-    func_0201d428(&x);
+    GraphicsLoad_Init(&x);
     flags = x.flags;
     flags = (flags & ~0xf) | 2;
     x.task = a;
@@ -62,14 +62,14 @@ void func_ov002_022a3e34(void) {
     x.flags = flags;
     x.fc = 0;
     x.f10 = 0;
-    func_0201e564(&x);
-    func_0201d428(&x);
+    GraphicsLoad_Run(&x);
+    GraphicsLoad_Init(&x);
     x.task = b;
     x.flags = (x.flags & ~0xf) | 3;
     x.f8 = 0;
     x.fc = 0;
     x.f10 = -1;
-    func_0201e564(&x);
+    GraphicsLoad_Run(&x);
     GXS_SetGraphicsMode(5);
     *(volatile u16 *)0x0400100c &= ~3;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5e10;
@@ -77,7 +77,7 @@ void func_ov002_022a3e34(void) {
     *(volatile u16 *)0x0400100e &= ~3;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x5f18;
     MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
-    func_0201d428(&y);
+    GraphicsLoad_Init(&y);
     flags = y.flags;
     y.f8 = 0;
     y.fc = 0;
@@ -88,8 +88,8 @@ void func_ov002_022a3e34(void) {
     y.flags = flags | 0x10;
     y.f18 = (bank & ~0x1c000) | 0x1c000;
     y.task = a;
-    func_0201e564(&y);
-    func_0201d428(&y);
+    GraphicsLoad_Run(&y);
+    GraphicsLoad_Init(&y);
     y.flags = (y.flags & ~0xf) | 8;
     y.task = b;
     y.f8 = 0;
@@ -97,7 +97,7 @@ void func_ov002_022a3e34(void) {
     y.flags |= 0x10;
     y.f18 = (y.f18 & ~0x1c000) | 0x1c000;
     y.f10 = 0x200;
-    func_0201e564(&y);
+    GraphicsLoad_Run(&y);
     Task_Invoke(a);
     Task_Invoke(b);
     func_ov002_022b7f8c(data_ov002_022d1a9c, 0x1a, 0);

@@ -1,0 +1,34 @@
+/* Ov002_StartSkullDescoveryKnight: Ov002_FindCard(field9) result decomposed into
+ * byte1 (gate <=4) and hi u16; if hi!=0, dispatch func_ov002_021df2c4 with
+ * a flag from comparing cd3f4.f_4/f_20 against self->b0/field5; else
+ * forward to func_ov002_021deb28(bit0, field5). Always returns 1. */
+#include "ov002_core.h"
+
+extern int Ov002_FindCard(int val);
+extern int func_ov002_021df2c4(int flag);
+extern void func_ov002_021deb28(int bit0, int field5);
+
+int Ov002_StartSkullDescoveryKnight(struct Ov002Self *self) {
+    int field9 = (unsigned)(*(unsigned short *)((char *)self + 4) << 17) >> 23;
+    int result = Ov002_FindCard(field9);
+    unsigned short lo = (unsigned short)result;
+    int byte1 = (lo >> 8) & 0xff;
+
+    if ((unsigned)byte1 <= 4) {
+        unsigned short hi = (unsigned short)((unsigned)result >> 16);
+        if (hi != 0) {
+            int flag = 0;
+            if (self->b0 == *(int *)(gOv002_Battle + 4)) {
+                int field5 = (unsigned)(*(unsigned short *)((char *)self + 2) << 26) >> 27;
+                if (field5 == *(int *)(gOv002_Battle + 0x20))
+                    flag = 1;
+            }
+            func_ov002_021df2c4(flag);
+        } else {
+            int bit0 = self->b0;
+            int field5 = (unsigned)(*(unsigned short *)((char *)self + 2) << 26) >> 27;
+            func_ov002_021deb28(bit0, field5);
+        }
+    }
+    return 1;
+}

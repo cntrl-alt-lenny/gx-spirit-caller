@@ -12,8 +12,7 @@ typedef struct {
 } Context;
 
 extern void WMi_SetCallbackTable(int idx, int b);
-/* The original supplies four arguments; the fifth definition parameter is unused. */
-extern int WMi_SendCommand();
+extern int WMi_SendCommand(int command, unsigned short count, ...);
 
 int WM_StartDCF(int arg0, void *buffer, unsigned int size) {
     Context *ctx = WMi_GetSystemWork();

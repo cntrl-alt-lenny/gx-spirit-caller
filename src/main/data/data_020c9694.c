@@ -1,38 +1,10 @@
-/* data_020c9694 (14764 bytes, 4-aligned): 615-record binary-search
- * table (24 bytes/record) + 4 trailing zero-pad bytes, largest single
- * candidate in this wave. Record count (614 real + 1 sentinel) is given
- * by the already-carved data_020c9690 (src/main/data/data_020c9690.c,
- * = 0x266 = 614). Stride 0x18 confirmed from 6 independent real-code
- * sites: src/overlay007/Ov007_StartMenu.s:18-23,
- * Ov007_ReadMenuKeys.s:84-88,161-166, src/overlay006/
- * func_ov006_021c1958.s:17-26, src/overlay007/Ov007_FindMonster.s:
- * 12-24, src/overlay002/func_ov002_022bddf0.s:41-43, and already-matched
- * src/overlay007/Ov007_WriteMenuText.c:22-23. Binary-searched via the
- * same generic helper as data_020c7ac4 (func_020059b0).
+/* The monster models in card order. data_020c9690 counts the 614 cards before the -1 sentinel.
+ * Ov006_FindCardModel.c and Ov007_FindMonster.c scan by id. Ov007_StartMenu, Ov007_ReadMenuKeys
+ * and Ov007_WriteMenuText use the row number. Overlay 2 searches by id in func_ov002_022bddf0.
  *
- * Per-record layout (24 bytes):
- *   +0x00 id  (i16)  sort/scan key; -1 sentinel terminates linear scans
- *                    (record 614). Consumer-proven: linear scan in
- *                    func_ov006_021c1958/Ov007_FindMonster, direct
- *                    index in Ov007_StartMenu/ReadMenuKeys/WriteMenuText,
- *                    binary-search key via func_020059b0.
- *   +0x02 idx (u16)  redundant self-index 0..613; no known reader, but
- *                    the value pattern (== own position) is exact for
- *                    every record, incl. the 32 records dsd's relocation
- *                    heuristic flags as false-positive pointers (idx*
- *                    0x10000 lands in ARM9 RAM range by coincidence).
- *   +0x04 mid[16]    opaque -- no consistent single type, no consumer.
- *   +0x14 tail (i32) opaque for 611/614 records; a genuine relocation-
- *                    proven pointer for exactly 3 (104/415/579, targets
- *                    below). No known consumer reads this field.
- *
- * Roughly 17% of the giant's bytes (id+idx across all 615 slots, plus
- * the sentinel/count/pad framing) are resolved with real evidence; the
- * middle 16 bytes/record and the tail (except 3 records) are preserved
- * byte-exact but opaque -- ground truth read directly from
- * extract/eur/arm9/arm9.bin via a generator script (never hand-
- * transcribed), cross-checked against the build tree.
- * Not const: original section is .data (delinks.txt line 4), not .rodata.
+ * Each row is 0x18 bytes. See CardMonster in game/card_monster.h for the two sets of coordinates
+ * read by Ov006_UpdateModel. Keep the last word intact here for the three relocations in rows
+ * 104, 415 and 579. Four zero bytes follow the sentinel.
  */
 extern int data_020c9690;      /* already carved: = 0x266 = 614, informational only */
 extern char data_020d1f40[];   /* already-named placeholder, real relocation target */
@@ -41,9 +13,10 @@ extern char data_020e1b68[];   /* already-named placeholder, real relocation tar
 
 typedef struct {
     short          id;      /* +0x00 sort/scan key; -1 sentinel terminates linear scans */
-    unsigned short idx;     /* +0x02 redundant self-index 0..613; no known reader */
-    unsigned char  mid[16]; /* +0x04..+0x13 opaque, unresolved */
-    int            tail;    /* +0x14 opaque int for 611/614 records; a real pointer for 3 */
+    unsigned short idx;     /* +0x02 model index, 0..613 */
+    unsigned char  mid[16]; /* +0x04..+0x13 includes both sets of coordinates */
+    int            tail;    /* +0x14 kept as a word for the linker. Ov006_UpdateModel reads
+                             * its last byte as CardMonster.unk17. */
 } data_020c9694_rec;
 
 typedef struct {

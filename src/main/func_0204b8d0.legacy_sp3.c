@@ -1,6 +1,6 @@
 #include <nitro/os_time.h>
 
-extern void *func_020498f0(void);
+extern void *DwcMatch_GetWork(void);
 extern int func_020469b4(void);
 extern void func_0204bb5c(int, int);
 extern int func_0204bc4c(int mask);
@@ -11,7 +11,7 @@ extern void func_0204c40c(int);
 extern int func_0204cb54(int entry);
 extern int func_0204cc20(int a0);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
-#define F(t,o) (*(t *)((char *)func_020498f0() + (o)))
+#define F(t,o) (*(t *)((char *)DwcMatch_GetWork() + (o)))
 typedef struct { char pad[0x2d0]; unsigned char slots[32]; } Slots;
 int func_0204b8d0(void) {
     unsigned long long elapsed;
@@ -44,7 +44,7 @@ int func_0204b8d0(void) {
                         char *p;
                         long long now;
                         F(unsigned char,0x1ab) = 0;
-                        p = func_020498f0();
+                        p = DwcMatch_GetWork();
                         now = OS_GetTick();
                         *(int *)(p+0x1e0) = (int)now;
                         *(int *)(p+0x1e4) = (int)(now >> 32);
@@ -54,8 +54,8 @@ int func_0204b8d0(void) {
                 }
             } else {
                 for (i=1; i<=F(unsigned char,0xd); i++) {
-                    if (!(F(int,0x1d4) & (1 << ((Slots *)func_020498f0())->slots[i]))) {
-                        func_0204bb5c(((Slots *)func_020498f0())->slots[i],2);
+                    if (!(F(int,0x1d4) & (1 << ((Slots *)DwcMatch_GetWork())->slots[i]))) {
+                        func_0204bb5c(((Slots *)DwcMatch_GetWork())->slots[i],2);
                     }
                 }
             }

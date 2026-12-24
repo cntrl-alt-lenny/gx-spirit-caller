@@ -9,9 +9,9 @@ typedef struct {
 } Desc;
 
 extern Desc data_0210268c;
-extern void DGT_Hash2GetDigest(void);
-extern void DGT_Hash2SetSource(void);
-extern void DGT_Hash2Reset(void);
+extern void DGT_Hash2GetDigest(void *ctx, unsigned char *out);
+extern void DGT_Hash2SetSource(void *ctx, const unsigned char *data, unsigned int len);
+extern void DGT_Hash2Reset(void *ctx);
 extern void DGTi_Hash2CalcHmac(int a0, int a1, int a2, int a3, int a4, Desc *desc);
 
 void DGT_Hash2CalcHmac(int a0, int a1, int a2, int a3, int a4) {

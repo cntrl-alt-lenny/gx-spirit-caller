@@ -3,7 +3,6 @@ typedef struct { int busy; void (*callback)(int, int); Date *out; Date *out2; in
 extern State data_021a8438;
 extern int RtcBCD2HEX(unsigned int bcd);
 extern int RTC_GetDayOfWeek(Date *date);
-/* The thunk has four formal arguments but this caller supplies none. */
 extern int RTCi_WriteRawStatus2Async();
 typedef struct { unsigned year:8; unsigned month:5; unsigned pad:3; unsigned day:6; unsigned rest:10; } DateBits;
 typedef struct { unsigned second:6; unsigned pad0:2; unsigned minute:7; unsigned pad1:1; unsigned hour:7; unsigned rest:9; } TimeBits;

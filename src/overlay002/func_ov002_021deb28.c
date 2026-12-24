@@ -9,10 +9,10 @@ struct S {
     int f5;
 };
 
-extern int func_ov002_021debe0(struct S *s, int a, int b);
+extern int Ov002_TributeSlot(struct S *s, int a, int b);
 
 void func_ov002_021deb28(int a, int b) {
     struct S s = {0};
     s.b0 = a;
-    func_ov002_021debe0(&s, a, b);
+    Ov002_TributeSlot(&s, a, b);
 }

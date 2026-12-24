@@ -7,7 +7,7 @@ struct node {
     u16 cnt;
 };
 
-extern u16 func_ov002_0223dda4(struct node *n, int i);
+extern u16 Ov002_GetTargetSlot(struct node *n, int i);
 
 int func_ov002_0223e0c4(struct node *n, u32 a, u32 b) {
     int i;
@@ -19,7 +19,7 @@ int func_ov002_0223e0c4(struct node *n, u32 a, u32 b) {
         hi = b;
         key = (u16)(lo | (hi << 8));
         do {
-            if (key == func_ov002_0223dda4(n, i)) {
+            if (key == Ov002_GetTargetSlot(n, i)) {
                 return 1;
             }
             i++;

@@ -2,13 +2,13 @@ typedef struct { unsigned int id:13; unsigned int player:1; unsigned int rest:18
 extern unsigned char data_ov002_022cf08c[];
 extern unsigned char data_ov002_022cf098[];
 extern unsigned char data_ov002_022d008c[];
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b86c(int id);
-extern int func_0202e1e0(int x);
-extern int func_ov002_021b8ea0(int arg0);
-extern int func_ov002_021baf88(int id);
-extern int func_ov002_021bce20(int a);
-extern int func_ov002_021bcfbc(int arg0);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int Card_IsMonster(int x);
+extern int Ov002_IsSpellTrapSetBlocked(int arg0);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountSpellsAndTraps(int a);
+extern int Ov002_CountFreeSpellZones(int arg0);
 extern int func_ov002_021c9b08(int arg0, int arg1);
 extern int func_ov002_021c9b68(int arg0);
 extern void func_ov002_0225968c(int bit0, int val5, int val8, int flag);
@@ -23,7 +23,7 @@ int func_ov002_02298658(int player) {
     Card *card;
     unsigned char *row;
     int fallback = -1;
-    if (func_ov002_021bcfbc(player) >= 2 &&
+    if (Ov002_CountFreeSpellZones(player) >= 2 &&
         func_ov002_021c9b68(player) != 0 &&
         func_ov002_022818c4(player) != 0) {
         offset = (player & 1) * 0x868;
@@ -33,11 +33,11 @@ int func_ov002_02298658(int player) {
             card = (Card *)(row + 0x120);
             do {
             id = card->id;
-            if (func_0202e1e0(id) == 0 && func_ov002_021c9b08(player, id) != 0 &&
-                func_ov002_022811fc(player, id) != 0 && func_ov002_021b8ea0(id) == 0) {
+            if (Card_IsMonster(id) == 0 && func_ov002_021c9b08(player, id) != 0 &&
+                func_ov002_022811fc(player, id) != 0 && Ov002_IsSpellTrapSetBlocked(id) == 0) {
                 fallback = 1;
-                if (func_0202b824(id) == 0x16) {
-                    if (func_0202b86c(id) == 5 || func_ov002_021baf88(0x1390) != 0)
+                if (Card_GetType(id) == 0x16) {
+                    if (Card_GetIcon(id) == 5 || Ov002_CountActiveCards(0x1390) != 0)
                         fallback = 1;
                     else
                         fallback = 0;
@@ -62,7 +62,7 @@ int func_ov002_02298658(int player) {
                 i++;
             } while (i < *(unsigned int *)(row + 0xc));
         }
-        if (selected < 0 && fallback >= 0 && func_ov002_021bce20(player) == 0 &&
+        if (selected < 0 && fallback >= 0 && Ov002_CountSpellsAndTraps(player) == 0 &&
             *(unsigned int *)(data_ov002_022cf098 + offset) >= 5) selected = fallback;
         if (selected >= 0) {
             *(int *)(data_ov002_022d008c + 0xd6c) = player;

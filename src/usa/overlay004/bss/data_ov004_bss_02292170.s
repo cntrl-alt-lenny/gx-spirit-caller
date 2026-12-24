@@ -2,203 +2,203 @@
 
         .bss
 
-        .global data_ov004_02292170
-data_ov004_02292170:
+        .global gOv004_AossMallocFunc
+gOv004_AossMallocFunc:
         .space 0x4
-        .global data_ov004_02292174
-data_ov004_02292174:
+        .global gOv004_AossStepFunc
+gOv004_AossStepFunc:
         .space 0x4
-        .global data_ov004_02292178
-data_ov004_02292178:
+        .global gOv004_AossDriverMemory
+gOv004_AossDriverMemory:
         .space 0x4
-        .global data_ov004_0229217c
-data_ov004_0229217c:
+        .global gOv004_AossFreeFunc
+gOv004_AossFreeFunc:
         .space 0x4
-        .global data_ov004_02292180
-data_ov004_02292180:
+        .global gOv004_AossMessages
+gOv004_AossMessages:
         .space 0x10
-        .global data_ov004_02292190
-data_ov004_02292190:
+        .global gOv004_AossMessageQueue
+gOv004_AossMessageQueue:
         .space 0x20
-        .global data_ov004_022921b0
-data_ov004_022921b0:
+        .global gOv004_AossWepKey
+gOv004_AossWepKey:
         .space 0x2
-        .global data_ov004_022921b2
-data_ov004_022921b2:
+        .global gOv004_AossWepKeyBytes
+gOv004_AossWepKeyBytes:
         .space 0x6e
-        .global data_ov004_02292220
-data_ov004_02292220:
+        .global gOv004_AossFoundNetwork
+gOv004_AossFoundNetwork:
         .space 0xc0
-        .global data_ov004_022922e0
-data_ov004_022922e0:
+        .global gOv004_AossWcmWork
+gOv004_AossWcmWork:
         .space 0x4
-        .global data_ov004_022922e4
-data_ov004_022922e4:
+        .global gOv004_AossScanMode
+gOv004_AossScanMode:
         .space 0x4
-        .global data_ov004_022922e8
-data_ov004_022922e8:
+        .global gOv004_AossWcmConfig
+gOv004_AossWcmConfig:
         .space 0x4
-        .global data_ov004_022922ec
-data_ov004_022922ec:
+        .global gOv004_AossJoinMode
+gOv004_AossJoinMode:
         .space 0x4
-        .global data_ov004_022922f0
-data_ov004_022922f0:
+        .global gOv004_AossScanBssid
+gOv004_AossScanBssid:
         .space 0x4
-        .global data_ov004_022922f4
-data_ov004_022922f4:
+        .global gOv004_AossScanName
+gOv004_AossScanName:
         .space 0x4
-        .global data_ov004_022922f8
-data_ov004_022922f8:
+        .global gOv004_AossDriverState
+gOv004_AossDriverState:
         .space 0x4
-        .global data_ov004_022922fc
-data_ov004_022922fc:
+        .global gOv004_AossWcmHandler
+gOv004_AossWcmHandler:
         .space 0x4
-        .global data_ov004_02292300
-data_ov004_02292300:
+        .global gOv004_AossJoinDesc
+gOv004_AossJoinDesc:
         .space 0x4
-        .global data_ov004_02292304
-data_ov004_02292304:
+        .global gOv004_AossJoinKey
+gOv004_AossJoinKey:
         .space 0x4
-        .global data_ov004_02292308
-data_ov004_02292308:
+        .global gOv004_AossScanBssidBuffer
+gOv004_AossScanBssidBuffer:
         .space 0x8
-        .global data_ov004_02292310
-data_ov004_02292310:
+        .global gOv004_AossScanNameBuffer
+gOv004_AossScanNameBuffer:
         .space 0x20
-        .global data_ov004_02292330
-data_ov004_02292330:
+        .global gOv004_WarpHasName
+gOv004_WarpHasName:
         .space 0x4
-        .global data_ov004_02292334
-data_ov004_02292334:
+        .global gOv004_WarpMallocFunc
+gOv004_WarpMallocFunc:
         .space 0x4
-        .global data_ov004_02292338
-data_ov004_02292338:
+        .global gOv004_WarpWcmConfig
+gOv004_WarpWcmConfig:
         .space 0x4
-        .global data_ov004_0229233c
-data_ov004_0229233c:
+        .global gOv004_WarpFreeFunc
+gOv004_WarpFreeFunc:
         .space 0x4
-        .global data_ov004_02292340
-data_ov004_02292340:
+        .global gOv004_WarpStopping
+gOv004_WarpStopping:
         .space 0x4
-        .global data_ov004_02292344
-data_ov004_02292344:
+        .global gOv004_WarpSentSize
+gOv004_WarpSentSize:
         .space 0x4
-        .global data_ov004_02292348
-data_ov004_02292348:
+        .global gOv004_WarpNetworkIndex
+gOv004_WarpNetworkIndex:
         .space 0x4
-        .global data_ov004_0229234c
-data_ov004_0229234c:
+        .global gOv004_WarpExchangeStep
+gOv004_WarpExchangeStep:
         .space 0x4
-        .global data_ov004_02292350
-data_ov004_02292350:
+        .global gOv004_WarpHasJoined
+gOv004_WarpHasJoined:
         .space 0x4
-        .global data_ov004_02292354
-data_ov004_02292354:
+        .global gOv004_WarpSocketsRunning
+gOv004_WarpSocketsRunning:
         .space 0x4
-        .global data_ov004_02292358
-data_ov004_02292358:
+        .global gOv004_WarpJoinKey
+gOv004_WarpJoinKey:
         .space 0x4
-        .global data_ov004_0229235c
-data_ov004_0229235c:
+        .global gOv004_WarpDriverState
+gOv004_WarpDriverState:
         .space 0x4
-        .global data_ov004_02292360
-data_ov004_02292360:
+        .global gOv004_WarpStack
+gOv004_WarpStack:
         .space 0x4
-        .global data_ov004_02292364
-data_ov004_02292364:
+        .global gOv004_WarpMessageSize
+gOv004_WarpMessageSize:
         .space 0x4
-        .global data_ov004_02292368
-data_ov004_02292368:
+        .global gOv004_WarpStep
+gOv004_WarpStep:
         .space 0x4
-        .global data_ov004_0229236c
-data_ov004_0229236c:
+        .global gOv004_WarpWcmWork
+gOv004_WarpWcmWork:
         .space 0x4
-        .global data_ov004_02292370
-data_ov004_02292370:
+        .global gOv004_WarpDriverPart
+gOv004_WarpDriverPart:
         .space 0x4
-        .global data_ov004_02292374
-data_ov004_02292374:
+        .global gOv004_WarpScanBssid
+gOv004_WarpScanBssid:
         .space 0x4
-        .global data_ov004_02292378
-data_ov004_02292378:
+        .global gOv004_WarpScanName
+gOv004_WarpScanName:
         .space 0x4
-        .global data_ov004_0229237c
-data_ov004_0229237c:
+        .global gOv004_WarpJoinDesc
+gOv004_WarpJoinDesc:
         .space 0x4
-        .global data_ov004_02292380
-data_ov004_02292380:
+        .global gOv004_WarpWantsMac
+gOv004_WarpWantsMac:
         .space 0x4
-        .global data_ov004_02292384
-data_ov004_02292384:
+        .global gOv004_WarpDriverMemory
+gOv004_WarpDriverMemory:
         .space 0x4
-        .global data_ov004_02292388
-data_ov004_02292388:
+        .global gOv004_WarpJoinMode
+gOv004_WarpJoinMode:
         .space 0x4
-        .global data_ov004_0229238c
-data_ov004_0229238c:
+        .global gOv004_WarpScans
+gOv004_WarpScans:
         .space 0x4
-        .global data_ov004_02292390
-data_ov004_02292390:
+        .global gOv004_WarpScanMode
+gOv004_WarpScanMode:
         .space 0x4
-        .global data_ov004_02292394
-data_ov004_02292394:
+        .global gOv004_WarpThreadStarted
+gOv004_WarpThreadStarted:
         .space 0x4
-        .global data_ov004_02292398
-data_ov004_02292398:
+        .global gOv004_WarpMessageIn
+gOv004_WarpMessageIn:
         .space 0x4
-        .global data_ov004_0229239c
-data_ov004_0229239c:
+        .global gOv004_WarpMessageNext
+gOv004_WarpMessageNext:
         .space 0x4
-        .global data_ov004_022923a0
-data_ov004_022923a0:
+        .global gOv004_WarpScanLimit
+gOv004_WarpScanLimit:
         .space 0x4
-        .global data_ov004_022923a4
-data_ov004_022923a4:
+        .global gOv004_WarpDriverStarted
+gOv004_WarpDriverStarted:
         .space 0x4
-        .global data_ov004_022923a8
-data_ov004_022923a8:
+        .global gOv004_WarpResult
+gOv004_WarpResult:
         .space 0x4
-        .global data_ov004_022923ac
-data_ov004_022923ac:
+        .global gOv004_WarpReportFunc
+gOv004_WarpReportFunc:
         .space 0x4
-        .global data_ov004_022923b0
-data_ov004_022923b0:
+        .global gOv004_WarpWcmHandler
+gOv004_WarpWcmHandler:
         .space 0x4
-        .global data_ov004_022923b4
-data_ov004_022923b4:
+        .global gOv004_WarpOwnMac
+gOv004_WarpOwnMac:
         .space 0x8
-        .global data_ov004_022923bc
-data_ov004_022923bc:
+        .global gOv004_WarpPeerMac
+gOv004_WarpPeerMac:
         .space 0x8
-        .global data_ov004_022923c4
-data_ov004_022923c4:
+        .global gOv004_WarpScanBssidBuffer
+gOv004_WarpScanBssidBuffer:
         .space 0x8
-        .global data_ov004_022923cc
-data_ov004_022923cc:
+        .global gOv004_WarpMessages
+gOv004_WarpMessages:
         .space 0x10
-        .global data_ov004_022923dc
-data_ov004_022923dc:
+        .global gOv004_WarpFirstKey
+gOv004_WarpFirstKey:
         .space 0x10
-        .global data_ov004_022923ec
-data_ov004_022923ec:
+        .global gOv004_WarpSocketMutex
+gOv004_WarpSocketMutex:
         .space 0x18
-        .global data_ov004_02292404
-data_ov004_02292404:
+        .global gOv004_WarpSessionKey
+gOv004_WarpSessionKey:
         .space 0x8
-        .global data_ov004_0229240c
-data_ov004_0229240c:
+        .global gOv004_WarpDigest
+gOv004_WarpDigest:
         .space 0x18
-        .global data_ov004_02292424
-data_ov004_02292424:
+        .global gOv004_WarpScanNameBuffer
+gOv004_WarpScanNameBuffer:
         .space 0x20
-        .global data_ov004_02292444
-data_ov004_02292444:
+        .global gOv004_WarpPeerName
+gOv004_WarpPeerName:
         .space 0x24
-        .global data_ov004_02292468
-data_ov004_02292468:
+        .global gOv004_WarpThread
+gOv004_WarpThread:
         .space 0xc0
-        .global data_ov004_02292528
-data_ov004_02292528:
+        .global gOv004_WarpSettings
+gOv004_WarpSettings:
         .space 0x28
         .global data_ov004_02292550
 data_ov004_02292550:
@@ -206,8 +206,8 @@ data_ov004_02292550:
         .global data_ov004_022925d0
 data_ov004_022925d0:
         .space 0x40
-        .global data_ov004_02292610
-data_ov004_02292610:
+        .global gOv004_WarpReceived
+gOv004_WarpReceived:
         .space 0x100
         .global data_ov004_02292710
 data_ov004_02292710:
@@ -218,310 +218,310 @@ data_ov004_02292774:
         .global data_ov004_0229280c
 data_ov004_0229280c:
         .space 0x58
-        .global data_ov004_02292864
-data_ov004_02292864:
+        .global gOv004_WarpMessage
+gOv004_WarpMessage:
         .space 0x8
-        .global data_ov004_0229286c
-data_ov004_0229286c:
+        .global gOv004_WarpMessageItems
+gOv004_WarpMessageItems:
         .space 0x7f8
-        .global data_ov004_02293064
-data_ov004_02293064:
+        .global gOv004_WarpPacket
+gOv004_WarpPacket:
         .space 0x800
-        .global data_ov004_02293864
-data_ov004_02293864:
+        .global gOv004_WaitIcon
+gOv004_WaitIcon:
         .space 0x4
-        .global data_ov004_02293868
-data_ov004_02293868:
+        .global gOv004_ButtonBar
+gOv004_ButtonBar:
         .space 0x4
-        .global data_ov004_0229386c
-data_ov004_0229386c:
+        .global gOv004_TopMessageOpen
+gOv004_TopMessageOpen:
         .space 0x4
-        .global data_ov004_02293870
-data_ov004_02293870:
+        .global gOv004_LanguagePath
+gOv004_LanguagePath:
         .space 0x40
-        .global data_ov004_022938b0
-data_ov004_022938b0:
+        .global gOv004_Cursor
+gOv004_Cursor:
         .space 0x4
-        .global data_ov004_022938b4
-data_ov004_022938b4:
+        .global gOv004_Title
+gOv004_Title:
         .space 0x4
-        .global data_ov004_022938b8
-data_ov004_022938b8:
+        .global gOv004_SignalIcon
+gOv004_SignalIcon:
         .space 0x4
-        .global data_ov004_022938bc
-data_ov004_022938bc:
+        .global gOv004_Keyboard
+gOv004_Keyboard:
         .space 0x4
-        .global data_ov004_022938c0
-data_ov004_022938c0:
+        .global gOv004_NumberPad
+gOv004_NumberPad:
         .space 0x4
-        .global data_ov004_022938c4
-data_ov004_022938c4:
+        .global gOv004_AossDone
+gOv004_AossDone:
         .space 0x4
-        .global data_ov004_022938c8
-data_ov004_022938c8:
+        .global gOv004_Aoss
+gOv004_Aoss:
         .space 0x4
-        .global data_ov004_022938cc
-data_ov004_022938cc:
+        .global gOv004_Language
+gOv004_Language:
         .space 0x4
-        .global data_ov004_022938d0
-data_ov004_022938d0:
+        .global gOv004_ProgramEnded
+gOv004_ProgramEnded:
         .space 0x4
-        .global data_ov004_022938d4
-data_ov004_022938d4:
+        .global gOv004_HeapMemory
+gOv004_HeapMemory:
         .space 0x4
-        .global data_ov004_022938d8
-data_ov004_022938d8:
+        .global gOv004_Options
+gOv004_Options:
         .space 0x4
-        .global data_ov004_022938dc
-data_ov004_022938dc:
+        .global gOv004_Screen
+gOv004_Screen:
         .space 0x4
-        .global data_ov004_022938e0
-data_ov004_022938e0:
+        .global gOv004_ScreenArgs
+gOv004_ScreenArgs:
         .space 0x10
-        .global data_ov004_022938f0
-data_ov004_022938f0:
+        .global gOv004_MessageFiles
+gOv004_MessageFiles:
         .space 0x4
-        .global data_ov004_022938f4
-data_ov004_022938f4:
+        .global gOv004_SettingsMove
+gOv004_SettingsMove:
         .space 0x4
-        .global data_ov004_022938f8
-data_ov004_022938f8:
+        .global gOv004_WarpStatus
+gOv004_WarpStatus:
         .space 0x4
-        .global data_ov004_022938fc
-data_ov004_022938fc:
+        .global gOv004_Messages
+gOv004_Messages:
         .space 0x4
-        .global data_ov004_02293900
-data_ov004_02293900:
+        .global gOv004_TopMenuChoice
+gOv004_TopMenuChoice:
         .space 0x4
-        .global data_ov004_02293904
-data_ov004_02293904:
+        .global gOv004_TopMenuLitPalettes
+gOv004_TopMenuLitPalettes:
         .space 0x4
-        .global data_ov004_02293908
-data_ov004_02293908:
+        .global gOv004_EraseQuestionAnswer
+gOv004_EraseQuestionAnswer:
         .space 0x4
-        .global data_ov004_0229390c
-data_ov004_0229390c:
+        .global gOv004_OptionsMenuChoice
+gOv004_OptionsMenuChoice:
         .space 0x4
-        .global data_ov004_02293910
-data_ov004_02293910:
+        .global gOv004_OptionsMenuChosen
+gOv004_OptionsMenuChosen:
         .space 0x4
-        .global data_ov004_02293914
-data_ov004_02293914:
+        .global gOv004_OptionsMenuLitPalettes
+gOv004_OptionsMenuLitPalettes:
         .space 0x4
-        .global data_ov004_02293918
-data_ov004_02293918:
+        .global gOv004_OptionsMenuPicture
+gOv004_OptionsMenuPicture:
         .space 0x4
-        .global data_ov004_0229391c
-data_ov004_0229391c:
+        .global gOv004_MoveSendingResult
+gOv004_MoveSendingResult:
         .space 0x4
-        .global data_ov004_02293920
-data_ov004_02293920:
+        .global gOv004_MoveWarningAnswer
+gOv004_MoveWarningAnswer:
         .space 0x4
-        .global data_ov004_02293924
-data_ov004_02293924:
+        .global gOv004_MoveRefusedFrames
+gOv004_MoveRefusedFrames:
         .space 0x4
-        .global data_ov004_02293928
-data_ov004_02293928:
+        .global gOv004_MoveFailedNewTopMessage
+gOv004_MoveFailedNewTopMessage:
         .space 0x4
-        .global data_ov004_0229392c
-data_ov004_0229392c:
+        .global gOv004_MoveFailedAnswer
+gOv004_MoveFailedAnswer:
         .space 0x4
-        .global data_ov004_02293930
-data_ov004_02293930:
+        .global gOv004_MoveQuestionBroken
+gOv004_MoveQuestionBroken:
         .space 0x4
-        .global data_ov004_02293934
-data_ov004_02293934:
+        .global gOv004_MoveQuestionAnswer
+gOv004_MoveQuestionAnswer:
         .space 0x4
-        .global data_ov004_02293938
-data_ov004_02293938:
+        .global gOv004_MoveWaitResult
+gOv004_MoveWaitResult:
         .space 0x4
-        .global data_ov004_0229393c
-data_ov004_0229393c:
+        .global gOv004_AossFound
+gOv004_AossFound:
         .space 0x4
-        .global data_ov004_02293940
-data_ov004_02293940:
+        .global gOv004_AossFinishFrames
+gOv004_AossFinishFrames:
         .space 0x4
-        .global data_ov004_02293944
-data_ov004_02293944:
+        .global gOv004_AossSearchTask
+gOv004_AossSearchTask:
         .space 0x4
-        .global data_ov004_02293948
-data_ov004_02293948:
+        .global gOv004_AossDoneFrames
+gOv004_AossDoneFrames:
         .space 0x4
-        .global data_ov004_0229394c
-data_ov004_0229394c:
+        .global gOv004_AccessPointCursor
+gOv004_AccessPointCursor:
         .space 0x4
-        .global data_ov004_02293950
-data_ov004_02293950:
+        .global gOv004_AccessPointScroll
+gOv004_AccessPointScroll:
         .space 0x4
-        .global data_ov004_02293954
-data_ov004_02293954:
+        .global gOv004_AccessPoints
+gOv004_AccessPoints:
         .space 0x4
-        .global data_ov004_02293958
-data_ov004_02293958:
+        .global gOv004_TextEntry
+gOv004_TextEntry:
         .space 0x4
-        .global data_ov004_0229395c
-data_ov004_0229395c:
+        .global gOv004_AddressEntry
+gOv004_AddressEntry:
         .space 0x4
-        .global data_ov004_02293960
-data_ov004_02293960:
+        .global gOv004_TestError
+gOv004_TestError:
         .space 0x4
-        .global data_ov004_02293964
-data_ov004_02293964:
+        .global gOv004_SlotSettingsItem
+gOv004_SlotSettingsItem:
         .space 0x4
-        .global data_ov004_02293968
-data_ov004_02293968:
+        .global gOv004_SlotSettingsOrigin
+gOv004_SlotSettingsOrigin:
         .space 0x4
-        .global data_ov004_0229396c
-data_ov004_0229396c:
+        .global gOv004_SlotSettingsRow
+gOv004_SlotSettingsRow:
         .space 0x4
-        .global data_ov004_02293970
-data_ov004_02293970:
+        .global gOv004_SlotSettingsScroll
+gOv004_SlotSettingsScroll:
         .space 0x4
-        .global data_ov004_02293974
-data_ov004_02293974:
+        .global gOv004_SlotSettings
+gOv004_SlotSettings:
         .space 0x4
-        .global data_ov004_02293978
-data_ov004_02293978:
+        .global gOv004_WarpStep2Result
+gOv004_WarpStep2Result:
         .space 0x4
-        .global data_ov004_0229397c
-data_ov004_0229397c:
+        .global gOv004_WarpStep3Result
+gOv004_WarpStep3Result:
         .space 0x4
-        .global data_ov004_02293980
-data_ov004_02293980:
+        .global gOv004_WarpDoneFrames
+gOv004_WarpDoneFrames:
         .space 0x4
-        .global data_ov004_02293984
-data_ov004_02293984:
+        .global gOv004_WarpStep1Result
+gOv004_WarpStep1Result:
         .space 0x4
-        .global data_ov004_02293988
-data_ov004_02293988:
+        .global gOv004_AccessPointSearchResult
+gOv004_AccessPointSearchResult:
         .space 0x4
-        .global data_ov004_0229398c
-data_ov004_0229398c:
+        .global gOv004_AccessPointSearchFrames
+gOv004_AccessPointSearchFrames:
         .space 0x4
-        .global data_ov004_02293990
-data_ov004_02293990:
+        .global gOv004_ConnectionMenuItem
+gOv004_ConnectionMenuItem:
         .space 0x4
-        .global data_ov004_02293994
-data_ov004_02293994:
+        .global gOv004_ConnectionMenu
+gOv004_ConnectionMenu:
         .space 0x4
-        .global data_ov004_02293998
-data_ov004_02293998:
+        .global gOv004_SlotMenuLastItem
+gOv004_SlotMenuLastItem:
         .space 0x4
-        .global data_ov004_0229399c
-data_ov004_0229399c:
+        .global gOv004_SlotMenuItem
+gOv004_SlotMenuItem:
         .space 0x4
-        .global data_ov004_022939a0
-data_ov004_022939a0:
+        .global gOv004_SlotMenuChosen
+gOv004_SlotMenuChosen:
         .space 0x4
-        .global data_ov004_022939a4
-data_ov004_022939a4:
+        .global gOv004_SlotMenuLitPalettes
+gOv004_SlotMenuLitPalettes:
         .space 0x4
-        .global data_ov004_022939a8
-data_ov004_022939a8:
+        .global gOv004_TestSucceeded
+gOv004_TestSucceeded:
         .space 0x4
-        .global data_ov004_022939ac
-data_ov004_022939ac:
+        .global gOv004_TestDoneFrames
+gOv004_TestDoneFrames:
         .space 0x4
-        .global data_ov004_022939b0
-data_ov004_022939b0:
+        .global gOv004_UsbDoneFrames
+gOv004_UsbDoneFrames:
         .space 0x4
-        .global data_ov004_022939b4
-data_ov004_022939b4:
+        .global gOv004_UsbInsertAnswer
+gOv004_UsbInsertAnswer:
         .space 0x4
-        .global data_ov004_022939b8
-data_ov004_022939b8:
+        .global gOv004_UsbGrantResult
+gOv004_UsbGrantResult:
         .space 0x4
-        .global data_ov004_022939bc
-data_ov004_022939bc:
+        .global gOv004_Map
+gOv004_Map:
         .space 0x4
-        .global data_ov004_022939c0
-data_ov004_022939c0:
+        .global gOv004_PaletteCopy
+gOv004_PaletteCopy:
         .space 0x8
-        .global data_ov004_022939c8
-data_ov004_022939c8:
+        .global gOv004_ScrollBar
+gOv004_ScrollBar:
         .space 0x4
-        .global data_ov004_022939cc
-data_ov004_022939cc:
+        .global gOv004_NetworkSearch
+gOv004_NetworkSearch:
         .space 0x4
-        .global data_ov004_022939d0
-data_ov004_022939d0:
+        .global gOv004_Settings
+gOv004_Settings:
         .space 0x4
-        .global data_ov004_022939d4
-data_ov004_022939d4:
+        .global gOv004_Sound
+gOv004_Sound:
         .space 0x4
-        .global data_ov004_022939d8
-data_ov004_022939d8:
+        .global gOv004_TopPicture
+gOv004_TopPicture:
         .space 0x4
-        .global data_ov004_022939dc
-data_ov004_022939dc:
+        .global gOv004_StepBar
+gOv004_StepBar:
         .space 0x4
-        .global data_ov004_022939e0
-data_ov004_022939e0:
+        .global gOv004_UsbSearch
+gOv004_UsbSearch:
         .space 0x4
-        .global data_ov004_022939e4
-data_ov004_022939e4:
+        .global gOv004_SetupDialog
+gOv004_SetupDialog:
         .space 0x4
-        .global data_ov004_022939e8
-data_ov004_022939e8:
+        .global gOv004_MbWork
+gOv004_MbWork:
         .space 0x4
-        .global data_ov004_022939ec
-data_ov004_022939ec:
+        .global gOv004_MbBitmaps
+gOv004_MbBitmaps:
         .space 0x18
-        .global data_ov004_02293a04
-data_ov004_02293a04:
+        .global gOv004_WhTrace
+gOv004_WhTrace:
         .space 0x4
-        .global data_ov004_02293a08
-data_ov004_02293a08:
+        .global gOv004_WhWork
+gOv004_WhWork:
         .space 0x4
-        .global data_ov004_02293a0c
-data_ov004_02293a0c:
+        .global gOv004_MoveWork
+gOv004_MoveWork:
         .space 0x4
-        .global data_ov004_02293a10
-data_ov004_02293a10:
+        .global gOv004_Files
+gOv004_Files:
         .space 0x4
-        .global data_ov004_02293a14
-data_ov004_02293a14:
+        .global gOv004_Sprites
+gOv004_Sprites:
         .space 0x4
-        .global data_ov004_02293a18
-data_ov004_02293a18:
+        .global gOv004_Cells
+gOv004_Cells:
         .space 0x8
-        .global data_ov004_02293a20
-data_ov004_02293a20:
+        .global gOv004_Fades
+gOv004_Fades:
         .space 0x4
-        .global data_ov004_02293a24
-data_ov004_02293a24:
+        .global gOv004_Text
+gOv004_Text:
         .space 0x4
-        .global data_ov004_02293a28
-data_ov004_02293a28:
+        .global gOv004_Heap
+gOv004_Heap:
         .space 0x4
-        .global data_ov004_02293a2c
-data_ov004_02293a2c:
+        .global gOv004_ScreensOff
+gOv004_ScreensOff:
         .space 0x4
-        .global data_ov004_02293a30
-data_ov004_02293a30:
+        .global gOv004_StylusFrames
+gOv004_StylusFrames:
         .space 0x4
-        .global data_ov004_02293a34
-data_ov004_02293a34:
+        .global gOv004_Input
+gOv004_Input:
         .space 0x4
-        .global data_ov004_02293a38
-data_ov004_02293a38:
+        .global gOv004_KeyFrames
+gOv004_KeyFrames:
         .space 0x10
-        .global data_ov004_02293a48
-data_ov004_02293a48:
+        .global gOv004_OldVBlankHandler
+gOv004_OldVBlankHandler:
         .space 0x4
-        .global data_ov004_02293a4c
-data_ov004_02293a4c:
+        .global gOv004_OldIrqMask
+gOv004_OldIrqMask:
         .space 0x4
-        .global data_ov004_02293a50
-data_ov004_02293a50:
+        .global gOv004_Oam
+gOv004_Oam:
         .space 0x4
-        .global data_ov004_02293a54
-data_ov004_02293a54:
+        .global gOv004_Tiles
+gOv004_Tiles:
         .space 0x4
-        .global data_ov004_02293a58
-data_ov004_02293a58:
+        .global gOv004_OldVideoBanks
+gOv004_OldVideoBanks:
         .space 0x34
-        .global data_ov004_02293a8c
-data_ov004_02293a8c:
+        .global gOv004_TaskLists
+gOv004_TaskLists:
         .space 0x14
 

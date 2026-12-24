@@ -10,10 +10,10 @@ typedef struct {
     unsigned int flags;
 } Core;
 
-extern Core data_021a83e0;
+extern Core gCartridgeState;
 
 void CARDi_SetTask(int a) {
-    Core *const c = &data_021a83e0;
+    Core *const c = &gCartridgeState;
     OS_SetThreadPriority(c->thread, c->f108);
     c->f104 = c->thread;
     c->f40 = a;

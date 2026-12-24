@@ -1,12 +1,11 @@
 #include "game/ov002_duel.h"
 
-extern unsigned int func_ov002_021b00d0(unsigned int x);
-extern unsigned int func_0202b890(int id);
-extern unsigned int func_0202b8a8(int id);
-extern int func_0203058c(int i);
-extern int func_ov002_021b9ecc(int player, int slot);
-extern int func_ov002_021c10e8(int player, int slot, int mode);
-/* The existing void definition discards the return tested by this caller. */
+extern unsigned int Ov002_Random(unsigned int x);
+extern unsigned int Card_GetAttribute(int id);
+extern unsigned int Card_GetLevel(int id);
+extern int Card_IsSpecialSummonOnly(int i);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_GetSlotController(int player, int slot, int mode);
 extern int func_ov002_021b30ac(int arg0, int arg1, int arg2);
 extern void func_ov002_0227b090(int arg, int i, int b);
 extern int func_ov002_022815a4(int id, int flag);
@@ -31,23 +30,23 @@ int func_ov002_0228d0ac(int player, u32 mask, int limit) {
         shift++;
     }
     for (i=count-1; i>0; i--) {
-        j=func_ov002_021b00d0(i+1);
+        j=Ov002_Random(i+1);
         temp=list[i]; list[i]=list[j]; list[j]=temp;
     }
     for (i=0; i<count; i++) {
         int slot=list[i];
-        if (player != func_ov002_021c10e8(player,slot,1)) return slot;
+        if (player != Ov002_GetSlotController(player,slot,1)) return slot;
     }
     for (b=0; b<count; b++) {
         slot=list[b];
         if (!((data_ov002_022cf16c.players[player & 1].slots[slot].flags >> 6)&1)) {
-            switch (func_ov002_021b9ecc(player,slot)) {
+            switch (Ov002_GetSlotCardId(player,slot)) {
             case 0x1521: case 0x1798: case 0x17e8: case 0x17e9: case 0x1873: case 0x1874:
                 for (k=0; k<data_ov002_022cf16c.players[player & 1].handCount; k++) {
                     id=data_ov002_022cf16c.players[player & 1].hand[k].id;
-                    if ((int)func_0202b8a8(id)>=7 && !func_0203058c(id)) {
-                        id=func_0202b890(id);
-                        if ((u32)id==func_0202b890(func_ov002_021b9ecc(player,slot))) return slot;
+                    if ((int)Card_GetLevel(id)>=7 && !Card_IsSpecialSummonOnly(id)) {
+                        id=Card_GetAttribute(id);
+                        if ((u32)id==Card_GetAttribute(Ov002_GetSlotCardId(player,slot))) return slot;
                     }
                 }
             }

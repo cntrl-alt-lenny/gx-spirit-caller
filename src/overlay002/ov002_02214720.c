@@ -8,7 +8,7 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern void func_ov002_0220e650(void *x);
+extern int func_ov002_0220e650(void *x);
 
 int func_ov002_02214720(void *x, int unused1) {
     func_ov002_0220e650(x);

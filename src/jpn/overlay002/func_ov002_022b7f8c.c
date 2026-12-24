@@ -2,7 +2,7 @@ typedef struct { unsigned short side:1, slot:5, index:8, rest:2; } Card;
 typedef union { Card b; unsigned short raw; } CardValue;
 extern char data_ov002_022d1830[];
 extern int func_ov002_022b856c(char *, int, int, int, void *);
-extern int func_02021278(void *);
+extern int Script_Close(void *);
 #define I(o) (*(int *)(p + (o)))
 #define C(o) (*(Card *)(p + (o)))
 #define EQ(a,b) ((a).side == (b).side && (a).slot == (b).slot)
@@ -43,7 +43,7 @@ int func_ov002_022b7f8c(char *p, int mode, int value)
     if (((mode == 10 || mode == 9 || mode == 7 || mode == 12) && EQ(C(0xc6a), ((Card *)(p+0xc74))[C(0xc6a).side])) || mode == 17) {
         if (((void **)(p+0xd50))[C(0xc6a).side] != 0) {
             if (((void **)(p+0xd50))[C(0xc6a).side] != (void *)-1) {
-                func_02021278(((void **)(p+0xd50))[C(0xc6a).side]);
+                Script_Close(((void **)(p+0xd50))[C(0xc6a).side]);
                 ((void **)(p+0xd50))[C(0xc6a).side] = (void *)-1;
             }
             ((Card *)(p+0xc74))[C(0xc6a).side].side = C(0xc6a).side;

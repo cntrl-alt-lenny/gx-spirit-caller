@@ -13,15 +13,15 @@ struct S022abf88;
 typedef struct { char pad[0x68]; ent_t *f_68, *f_6c; } state_ov002_022ac8f0_t;
 extern int func_ov002_022abe4c(struct S022abf88 *self, int idx);
 extern void func_ov002_022ac7b4(state_ov002_022ac8f0_t *p, int lo, int hi);
-extern unsigned short func_0202b2e8(int id);
-extern unsigned int func_0202b824(int id);
-extern unsigned int func_0202b83c(int id);
-extern unsigned int func_0202b854(int id);
-extern unsigned int func_0202b86c(int id);
-extern int func_0202b89c(int unused0);
-extern int func_0202b8cc(int unused0);
-extern int func_0202de48(int unused0);
-extern int func_0202e1e0(int x);
+extern unsigned short Card_GetSortOrder(int id);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetAttribute(int id);
+extern unsigned int Card_GetLevel(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int Card_GetAttack(int unused0);
+extern int Card_GetDefence(int unused0);
+extern int Card_GetFrame(int unused0);
+extern int Card_IsMonster(int x);
 extern void Task_InvokeLocked(void *p);
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void func_ov002_022a0fec(State *, int);
@@ -38,36 +38,36 @@ void func_ov002_022ac8b0(State *p, int mode) {
         for (i = 0; i < p->f24; i++) p->f68[i].h[1] = p->f68[i].w;
         break;
     case 1:
-        for (i = 0; i < p->f24; i++) p->f68[i].h[1] = func_0202b2e8(func_ov002_022abe4c((struct S022abf88 *)p,i));
+        for (i = 0; i < p->f24; i++) p->f68[i].h[1] = Card_GetSortOrder(func_ov002_022abe4c((struct S022abf88 *)p,i));
         break;
     case 2:
         for (i = 0; i < p->f24; i++) {
             id = func_ov002_022abe4c((struct S022abf88 *)p,i);
-            value = func_0202b89c(id);
-            p->f68[i].h[1] = 0xffff - value - func_0202e1e0(id);
+            value = Card_GetAttack(id);
+            p->f68[i].h[1] = 0xffff - value - Card_IsMonster(id);
         }
         break;
     case 3:
         for (i = 0; i < p->f24; i++) {
             id = func_ov002_022abe4c((struct S022abf88 *)p,i);
-            value = func_0202b8cc(id);
-            p->f68[i].h[1] = 0xffff - value - func_0202e1e0(id);
+            value = Card_GetDefence(id);
+            p->f68[i].h[1] = 0xffff - value - Card_IsMonster(id);
         }
         break;
     case 4:
-        for (i = 0; i < p->f24; i++) p->f68[i].h[1] = 0xffff - func_0202b854(func_ov002_022abe4c((struct S022abf88 *)p,i));
+        for (i = 0; i < p->f24; i++) p->f68[i].h[1] = 0xffff - Card_GetLevel(func_ov002_022abe4c((struct S022abf88 *)p,i));
         break;
     case 5:
-        for (i = 0; i < p->f24; i++) p->f68[i].h[1] = func_0202de48(func_ov002_022abe4c((struct S022abf88 *)p,i));
+        for (i = 0; i < p->f24; i++) p->f68[i].h[1] = Card_GetFrame(func_ov002_022abe4c((struct S022abf88 *)p,i));
         break;
     case 6:
-        for (i = 0; i < p->f24; i++) p->f68[i].h[1] = func_0202b83c(func_ov002_022abe4c((struct S022abf88 *)p,i));
+        for (i = 0; i < p->f24; i++) p->f68[i].h[1] = Card_GetAttribute(func_ov002_022abe4c((struct S022abf88 *)p,i));
         break;
     case 7:
         for (i = 0; i < p->f24; i++) {
             id = func_ov002_022abe4c((struct S022abf88 *)p,i);
-            value = func_0202b824(id);
-            p->f68[i].h[1] = (value << 4) + func_0202b86c(id);
+            value = Card_GetType(id);
+            p->f68[i].h[1] = (value << 4) + Card_GetIcon(id);
         }
         break;
     }

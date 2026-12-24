@@ -1,9 +1,9 @@
 /* func_ov002_021f011c: 0x868 accessor wrapper -- idx/slot-id/cf0c4 guards,
  * require func_ov002_021c1e10, then report whether self->f0 differs from
- * func_ov002_021b9dec(player,idx). */
+ * Ov002_GetSlotCardId(player,idx). */
 #include "ov002_core.h"
 
-extern int func_ov002_021b9dec(int a, int b);
+extern int Ov002_GetSlotCardId(int a, int b);
 
 int func_ov002_021f011c(struct Ov002Self *self, int player, int idx) {
     if (idx >= 5)
@@ -14,5 +14,5 @@ int func_ov002_021f011c(struct Ov002Self *self, int player, int idx) {
         return 0;
     if (func_ov002_021c1e10(self, player, idx) == 0)
         return 0;
-    return self->f0 != func_ov002_021b9dec(player, idx);
+    return self->f0 != Ov002_GetSlotCardId(player, idx);
 }

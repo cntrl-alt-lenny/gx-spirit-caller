@@ -1,5 +1,5 @@
 /* func_ov002_02244b08: gate on arg1 != self->b0, then 5<=arg2<10, then
- * func_ov002_021bcfe4(arg1,arg2) nonzero. If self's high byte at +6 has a
+ * Ov002_IsZoneEmptyAndUsable(arg1,arg2) nonzero. If self's high byte at +6 has a
  * count>0, scan self's u16 array at +8 for a byte-packed (arg1,arg2) match;
  * a hit returns 0, otherwise (or count<=0) returns 1. */
 typedef struct {
@@ -10,7 +10,7 @@ typedef struct {
     unsigned short count : 8;
 } SelfB08;
 
-extern int func_ov002_021bcfe4(int a, int b);
+extern int Ov002_IsZoneEmptyAndUsable(int a, int b);
 
 int func_ov002_02244b08(SelfB08 *self, int arg1, int arg2) {
     int i, count;
@@ -20,7 +20,7 @@ int func_ov002_02244b08(SelfB08 *self, int arg1, int arg2) {
         return 0;
     if (arg2 < 5 || arg2 >= 10)
         return 0;
-    if (func_ov002_021bcfe4(arg1, arg2) == 0)
+    if (Ov002_IsZoneEmptyAndUsable(arg1, arg2) == 0)
         return 0;
 
     i = 0;

@@ -1,23 +1,23 @@
 #include "game/types.h"
 
-enum { MAX_DIGITS = 32 };
+enum { DIGIT_LIMIT = 32 };
 
-/* A decimal number: digits[0] is the most significant of `count` digits. */
-typedef struct Decimal {
-    /* 0x00 */ u8 sign;
-    /* 0x01 */ u8 pad1;
-    /* 0x02 */ short exponent;
-    /* 0x04 */ u8 count;
-    /* 0x05 */ u8 digits[MAX_DIGITS];
-} Decimal;
+/* The first of the used digits carries the highest power of ten. */
+typedef struct BaseTen {
+    /* 0x00 */ u8 negative;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ short power10;
+    /* 0x04 */ u8 used;
+    /* 0x05 */ u8 digitBytes[DIGIT_LIMIT];
+} BaseTen;
 
 /* Adds one to the last of the first `count` digits, with carry. */
-extern void __dorounddecup(Decimal *number, int count);
+extern void __dorounddecup(BaseTen *number, int count);
 
 /* product = left * right, by long multiplication, one column of the result at a time.
  * What does not fit in 32 digits is rounded off; an exact half goes to the even digit. */
-void __timesdec(Decimal *product, const Decimal *left, const Decimal *right) {
-    u8 work[2 * MAX_DIGITS];
+void __timesdec(BaseTen *product, const BaseTen *left, const BaseTen *right) {
+    u8 work[2 * DIGIT_LIMIT];
     u32 carry = 0;
     int column;
     u8 *out;
@@ -30,22 +30,22 @@ void __timesdec(Decimal *product, const Decimal *left, const Decimal *right) {
     const u8 *rest;
     int kept;
 
-    column = left->count + right->count - 1;
+    column = left->used + right->used - 1;
     out = work + column + 1;
     end = out;
-    product->sign = 0;
+    product->negative = 0;
     while (column > 0) {
-        rightIndex = right->count - 1;
+        rightIndex = right->used - 1;
         leftIndex = column - rightIndex - 1;
         if (leftIndex < 0) {
             leftIndex = 0;
             rightIndex = column - 1;
         }
-        leftDigit = left->digits + leftIndex;
-        rightDigit = right->digits + rightIndex;
+        leftDigit = left->digitBytes + leftIndex;
+        rightDigit = right->digitBytes + rightIndex;
         terms = rightIndex + 1;
-        if (terms > left->count - leftIndex) {
-            terms = left->count - leftIndex;
+        if (terms > left->used - leftIndex) {
+            terms = left->used - leftIndex;
         }
         for (; terms > 0; terms--, leftDigit++, rightDigit--) {
             carry += *leftDigit * *rightDigit;
@@ -54,15 +54,15 @@ void __timesdec(Decimal *product, const Decimal *left, const Decimal *right) {
         carry /= 10;
         column--;
     }
-    product->exponent = left->exponent + right->exponent;
+    product->power10 = left->power10 + right->power10;
     if (carry != 0) {
         *--out = carry;
-        product->exponent++;
+        product->power10++;
     }
-    for (kept = 0; kept < MAX_DIGITS && out < end; kept++, out++) {
-        product->digits[kept] = *out;
+    for (kept = 0; kept < DIGIT_LIMIT && out < end; kept++, out++) {
+        product->digitBytes[kept] = *out;
     }
-    product->count = kept;
+    product->used = kept;
 
     if (out >= end || *out < 5) {
         return;
@@ -78,5 +78,5 @@ void __timesdec(Decimal *product, const Decimal *left, const Decimal *right) {
         }
     }
 roundUp:
-    __dorounddecup(product, product->count);
+    __dorounddecup(product, product->used);
 }

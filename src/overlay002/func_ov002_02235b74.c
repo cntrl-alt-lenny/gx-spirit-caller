@@ -6,8 +6,8 @@ extern struct State data_ov002_022ce288;
 
 /* The original forwards incoming r1; the matched callee ignores it. */
 extern int func_ov002_02223d48(void *arg0, int unused);
-extern int func_ov002_021c2f24(int player,int id);
-extern void func_ov002_021d90c0(int flag,int arg1,int arg2);
+extern int Ov002_CountInGrave(int player,int id);
+extern void Ov002_QueueSetSlotCounter(int flag,int arg1,int arg2);
 extern void func_ov002_0226b0b0(int arg0,int arg1,int arg2);
 extern void func_ov002_0226b0f0(int arg0,int arg1,int arg2,int arg3);
 int func_ov002_02235b74(struct Node *self, int arg1) {
@@ -20,13 +20,13 @@ int func_ov002_02235b74(struct Node *self, int arg1) {
  Ov002CardWord *key = &data_ov002_022cf16c.players[player&1].slots[slot].card;
  if(value!=key->index*2+key->player) return 0;
  if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return 0;
- self->count=func_ov002_021c2f24(player,self->id);
+ self->count=Ov002_CountInGrave(player,self->id);
  if(self->count==0) return 0;
  func_ov002_0226b0f0(self->player,self->id,self->count,255);
  return 127;
  }
  case 127:
- func_ov002_021d90c0(self->player,self->slot,data_ov002_022cf16c.replyValues[0]);
+ Ov002_QueueSetSlotCounter(self->player,self->slot,data_ov002_022cf16c.replyValues[0]);
  data_ov002_022ce288.count=1;
  return 126;
  case 126:

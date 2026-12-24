@@ -8,11 +8,11 @@ extern struct State data_ov002_022ce1a8;
 extern struct Flags data_ov002_022cd888;
 extern int data_ov002_022cd664[];
 extern unsigned int data_ov002_022ca8b8;
-extern int func_0202b0ac(int a0);
-extern int func_0202e1e0(int x);
+extern int Card_GetName(int a0);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021ae3c0(int x,int y);
 extern void func_ov002_021b1378(int a,int b,int c,int d);
-extern void func_ov002_021d46ac(u16 a,u16 b,u16 c,u16 d);
+extern void Ov002_QueueCommand(u16 a,u16 b,u16 c,u16 d);
 extern int func_ov002_02245e30(struct Arg1 *p,int side,int mode);
 extern void func_ov002_02258080(int arg);
 extern void func_ov002_022581cc(int arg);
@@ -21,7 +21,7 @@ extern void func_ov002_022591d0(int arg);
 extern int func_ov002_0228c220(int player,struct Arg1 *arg1);
 extern void func_ov002_0229cc78(void *self,unsigned int arg1);
 extern void func_ov002_0229cca8(void *self,unsigned int arg1);
-extern void func_ov002_0229cd4c(void *self,unsigned int a,unsigned int b);
+extern void Ov002_FormatText(void *self,unsigned int a,unsigned int b);
 int func_ov002_021e3878(struct Arg1 *p,int side) {
  char buf[256];
  int mode;
@@ -41,11 +41,11 @@ int func_ov002_021e3878(struct Arg1 *p,int side) {
     func_ov002_0229cca8(buf,(u32)&data_ov002_022ca8b8);
     func_ov002_0229cca8(buf,0xce);
     mode=0;
-   } else if(func_0202e1e0(p->f0)) {
-    func_ov002_0229cd4c(buf,7,func_0202b0ac(p->f0));
+   } else if(Card_IsMonster(p->f0)) {
+    Ov002_FormatText(buf,7,Card_GetName(p->f0));
     mode=func_ov002_02245e30(p,side,1)+1;
    } else {
-    func_ov002_0229cd4c(buf,8,func_0202b0ac(p->f0));
+    Ov002_FormatText(buf,8,Card_GetName(p->f0));
     mode=func_ov002_02245e30(p,side,1)+1;
    }
    if(data_ov002_022ce1a8.state==5) mode=3;
@@ -83,12 +83,12 @@ int func_ov002_021e3878(struct Arg1 *p,int side) {
   data_ov002_022ce1a8.state=30;
   return 0;
  case 30:
-  func_ov002_021d46ac((u16)((side?0x8000:0)|0x62),(u16)(side!=(p->bit0 ^ p->bit14)),0,0);
+  Ov002_QueueCommand((u16)((side?0x8000:0)|0x62),(u16)(side!=(p->bit0 ^ p->bit14)),0,0);
   data_ov002_022ce1a8.state++;
  case 31:
   switch(data_ov002_022cf08c.selectedArea) {
   case 11:
-   if(func_0202e1e0(data_ov002_022cf08c.selectedId)) func_ov002_022581cc((int)p);
+   if(Card_IsMonster(data_ov002_022cf08c.selectedId)) func_ov002_022581cc((int)p);
    else func_ov002_022582cc(1,1,(int)p);
    break;
   case 12: case 13: case 14: case 15: break;

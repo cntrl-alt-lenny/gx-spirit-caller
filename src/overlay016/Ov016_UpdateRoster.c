@@ -52,16 +52,16 @@ int Ov016_UpdateRoster(Roster *roster) {
         break;
     case ROSTER_RUN:
         setPlanes(getPlanes() | PLANE_BG1 | PLANE_BG2);
-        if (data_02104bac.held) {
+        if (gKeys.held) {
             /* L or R hides the texts in front of the friend. */
-            if (data_02104bac.held & (KEY_L | KEY_R)) {
+            if (gKeys.held & (KEY_L | KEY_R)) {
                 setPlanes(getPlanes() & ~(PLANE_BG1 | PLANE_BG2));
             }
-            if (data_02104bac.pressed & KEY_X) {
+            if (gKeys.pressed & KEY_X) {
                 Ov016_DoRosterAction(roster, ROSTER_ASK_ERASE);
-            } else if (data_02104bac.pressed & KEY_B) {
+            } else if (gKeys.pressed & KEY_B) {
                 Ov016_DoRosterAction(roster, ROSTER_BACK);
-            } else if (data_02104bac.repeated & KEY_UP) {
+            } else if (gKeys.repeated & KEY_UP) {
                 if (roster->cursor > 0) {
                     roster->cursor--;
                     roster->unk24 = roster->cursor;
@@ -77,7 +77,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
                     PLAY_SOUND(SOUND_CURSOR);
                 }
-            } else if (data_02104bac.repeated & KEY_DOWN) {
+            } else if (gKeys.repeated & KEY_DOWN) {
                 if (roster->cursor < SHOWN_ROWS(roster) - 1) {
                     roster->cursor++;
                     roster->unk24 = roster->cursor;
@@ -91,7 +91,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
                     PLAY_SOUND(SOUND_CURSOR);
                 }
-            } else if (data_02104bac.repeated & KEY_RIGHT) {
+            } else if (gKeys.repeated & KEY_RIGHT) {
                 if (roster->top + ROWS < roster->count) {
                     roster->top += ROWS;
                     if (roster->top + ROWS >= roster->count) {
@@ -108,7 +108,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
                     PLAY_SOUND(SOUND_CURSOR);
                 }
-            } else if (data_02104bac.repeated & KEY_LEFT) {
+            } else if (gKeys.repeated & KEY_LEFT) {
                 if (roster->top > 0) {
                     int i;
 
@@ -204,15 +204,15 @@ int Ov016_UpdateRoster(Roster *roster) {
 
             /* The map of the empty lower screen again, in place of the rows. */
             MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), MAP_SIZE);
-            func_0201d47c(&load);
-            load.file = func_02006c0c(gOv016_PathRosterSitaBg, 4, 0);
+            GraphicsLoad_Init(&load);
+            load.file = File_Load(gOv016_PathRosterSitaBg, 4, 0);
             load.layer = LAYER_DB_BG3;
             load.keepTiles = 1;
             load.useExtendedPalette = 1;
             load.tileOffset = 0x40;
             load.paletteOffset = 0;
             load.extendedSlot = 7;
-            func_0201e5b8(&load);
+            GraphicsLoad_Run(&load);
             Task_Invoke(load.file);
         }
         roster->timer++;

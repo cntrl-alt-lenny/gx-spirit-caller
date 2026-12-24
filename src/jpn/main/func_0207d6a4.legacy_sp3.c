@@ -8,7 +8,6 @@ extern void GetRegionOfMBlock(Range *out, Hdr *p);
 extern char *InitMBlock(int *a0, int a1);
 extern int *InsertMBlock(int *a0, int *n, int *a2);
 extern int RemoveMBlock(int *o, int *n);
-/* Fill32 is an assembly routine using r0-r2 despite its void source signature. */
 unsigned int func_0207d6a4(int *h, int *n, unsigned int addr, unsigned int size, unsigned short flag) {
     Range left, right, used;
     int *prev;

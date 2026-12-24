@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef struct { u32 rows[8]; } Tile;
 
-extern int data_02102b9c[];      /* [0]: draw with the half-width font */
+extern int gTextSettings[];      /* [0]: draw with the half-width font */
 /* Glyph sheets per size: [0] half width, [1] full width. */
 extern u32 data_02102c4c[];      /*  8 pixels */
 extern u32 data_02102c54[];      /* 10 pixels */
@@ -34,7 +34,7 @@ static inline int glyphIndex(int code) {
 }
 
 static inline void drawGlyph(int *stride, int code, Tile *dst, int x, int y, int size, BlitGlyph blit) {
-    int half = data_02102b9c[0];
+    int half = gTextSettings[0];
     int glyphBytes;
     int rowBytes;
     u32 src;

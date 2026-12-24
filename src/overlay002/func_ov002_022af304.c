@@ -6,15 +6,15 @@ typedef struct { int x,y; } Point;
 typedef struct { u16 a:1,b:5,c:8,d:2; } Bits;
 typedef struct { u32 attr; union { u16 tile; struct { u16 name:10, priority:2, palette:4; } style; }; u16 pad; } Oam;
 struct Cache { char pad[4]; int key[3]; unsigned int recency[3]; int entries[3]; int f28,index,f30,f34,f38,count,f40,f44; };
-extern int data_02104f4c[];
-#define NEXT ((int)((u32)(data_02104f4c[1]<<27)>>30))
+extern int gSave[];
+#define NEXT ((int)((u32)(gSave[1]<<27)>>30))
 extern char data_ov002_022d1410[],data_ov002_022d0f98[];
 extern struct { char pad[0x90]; Bits bits; } data_ov002_022d1910;
 extern struct { char pad[0xc8]; int fc8, fcc,fd0; } data_ov002_022d0f2c;
-extern char data_021040ac[];
-extern unsigned int func_02006194(void);
-extern int func_0202cdf8(void);
-extern void func_0208b0f0(int unused0,int unused1,int unused2);
+extern char gSharedState[];
+extern unsigned int Touch_IsHeld(void);
+extern int CardText_HasMore(void);
+extern void func_0208b0f0(int matrix,int a,int b);
 extern void func_ov002_022a6e04(Point *,char *,int,int,int);
 extern int func_ov002_022ae284(int);
 extern int func_ov002_022ae374(struct Cache *,int);
@@ -56,11 +56,11 @@ void func_ov002_022af304(struct Cache *s) {
             y=p.y-14-width-(32-width)/2;
             if(s->f30==1) func_ov002_022af1f0((struct Self *)s);
             o.attr=(o.attr&0x3fff3fff)|0x80000000;
-            if((!func_02006194() || s->f40!=0) && s->index>=0 && s->f28==0) {
+            if((!Touch_IsHeld() || s->f40!=0) && s->index>=0 && s->f28==0) {
                 int x=p.x-s->count*25/2+s->index*25+adjust;
                 int frame;
                 o.attr = (o.attr & 0xfe00ff00) | (y & 255) | ((u32)x << 23 >> 7);
-                if (*(int *)(data_021040ac + 0x38) & 16) frame=0;
+                if (*(int *)(gSharedState + 0x38) & 16) frame=0;
                 else frame=1;
                 o.tile = (o.tile & ~0x3ff) | ((0x5880 + (frame << 9)) / 128);
                 o.attr&=~0xc00;
@@ -115,7 +115,7 @@ void func_ov002_022af304(struct Cache *s) {
                 tile(&o,(((s->f38==4 && s->f40!=0)*1024+0x7f80))/128);
                 NNS_G2dEntryOamManagerOam(data_ov002_022d0f98,&o,1);
             }
-            if(!func_0202cdf8()) return;
+            if(!CardText_HasMore()) return;
             pos(&o,231,16-((NEXT/2)<<4));
             tile(&o,(((s->f38==1 && s->f40!=0)*1024+0x6780))/128);
             NNS_G2dEntryOamManagerOam(data_ov002_022d0f98,&o,1);

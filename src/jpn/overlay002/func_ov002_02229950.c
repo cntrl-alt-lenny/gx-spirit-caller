@@ -9,11 +9,11 @@ struct S02229a40 {
     u16 _hi1 : 1;
 };
 
-extern int func_ov002_021d7178(int a, int b, int c);
-extern void func_ov002_021e277c(int a);
+extern int Ov002_QueueMoveCopyGraveToDeck(int a, int b, int c);
+extern void Ov002_QueueDeckShuffle(int a);
 
 int func_ov002_02229950(struct S02229a40 *self) {
-    if (func_ov002_021d7178(self->b0, self->f4mid, 1))
-        func_ov002_021e277c(self->b0);
+    if (Ov002_QueueMoveCopyGraveToDeck(self->b0, self->f4mid, 1))
+        Ov002_QueueDeckShuffle(self->b0);
     return 0;
 }

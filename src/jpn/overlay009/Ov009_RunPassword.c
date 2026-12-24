@@ -2,21 +2,21 @@
 
 #define REG_SWAP_BUFFERS (*(int *)0x04000540)
 
-extern void func_0200dda8(void);        /* updates the 3D objects */
-extern void func_0200e9a8(void);        /* draws them */
-extern int data_020c3d68, data_02103cc0;        /* see Ov009_InitPassword */
+extern void Object3d_Update(void);        /* updates the 3D objects */
+extern void Object3d_Draw(void);        /* draws them */
+extern int gDepthBufferW, gManualSort;        /* see Ov009_InitPassword */
 
 /* Second step: one frame of the scene. */
 int Ov009_RunPassword(void) {
     int isKeypadOver = Ov009_UpdateKeypad(&gOv009_Keypad);
     int isDisplayOver = Ov009_UpdateDisplay(&gOv009_Display);
 
-    func_020210c8();
-    func_0200dda8();
+    ScriptPlayer_Update();
+    Object3d_Update();
     Ov009_DrawKeypad(&gOv009_Keypad);
     Ov009_DrawDisplay(&gOv009_Display);
-    func_02021104();
-    func_0200e9a8();
-    REG_SWAP_BUFFERS = (data_020c3d68 << 1) | data_02103cc0;
+    ScriptPlayer_Draw();
+    Object3d_Draw();
+    REG_SWAP_BUFFERS = (gDepthBufferW << 1) | gManualSort;
     return isKeypadOver != 0 && isDisplayOver != 0;
 }

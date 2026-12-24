@@ -1,4 +1,3 @@
-/* The callback wrapper is declared void in its own unit, but this caller uses its r0 result. */
 extern int mbtowc(int a0, int a1, int a2);
 extern int func_020aace8(const char *s);
 

@@ -7,39 +7,39 @@ struct Row { unsigned id:13; unsigned side:1; unsigned rest:18; };
 extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
-extern u16 func_ov002_0223de94(struct node *, int);
-extern int func_ov002_0223df38(struct Node *, int, int *);
+extern u16 Ov002_GetTargetSlot(struct node *, int);
+extern int Ov002_IsTargetStillThere(struct Node *, int, int *);
 extern int func_ov002_0225764c(int,int,int);
-extern int func_ov002_02257878(void *self, int (*fn)());
+extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
 extern int func_ov002_021ea2b4(int,int,int);
 extern int func_ov002_021ff3bc(struct S021ff3bc *,int);
 extern int func_ov002_021ca3f0(int,int);
 extern int func_ov002_021f4260(int,int);
 extern int func_ov002_021ae514(int,int,int,int,int,int);
 extern void func_ov002_0226b0d0(int,int,int);
-extern int func_ov002_021d5a08(struct Ov002Self *,int,int,int,u16,u16);
+extern int func_ov002_021d5a08(struct Ov002Self *,int,int,u16,u16,u16);
 extern void func_ov002_021ae400(int,int);
-extern void func_ov002_0225935c(int,int,int);
-extern int func_ov002_022593f4(void);
-extern int func_ov002_021de4b0(int,int,int);
-extern int func_ov002_021bc6c4(int);
+extern void Ov002_StartSlotSelection(int,int,int);
+extern int Ov002_IsTargetPicked(void);
+extern int Ov002_DestroySlot(int,int,int);
+extern int Ov002_FindFreeMonsterZone(int);
 extern void func_ov002_0227adb8(int side, void *p, int c, int d);
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_02237f58(struct Self *p, int q) {
     int pair;
     int x,y;
     int flags;
     int a,b,c;
 
-    pair=func_ov002_0223de94((struct node *)p,0);
+    pair=Ov002_GetTargetSlot((struct node *)p,0);
     x=(u8)pair;
     y=(u8)((u16)pair>>8);
     switch (data_ov002_022ce288.phase) {
     case 0x80:
-        if (func_ov002_0223df38((struct Node *)p,0,0)==0) return 0;
+        if (Ov002_IsTargetStillThere((struct Node *)p,0,0)==0) return 0;
         if (func_ov002_0225764c((int)p,x,y)==0) return 0;
         flags=1;
-        if(func_ov002_02257878(p,func_ov002_021ea2b4)!=0) flags|=2;
+        if(Ov002_CountSlotsWhere(p,func_ov002_021ea2b4)!=0) flags|=2;
         if(func_ov002_021ff3bc((struct S021ff3bc *)p,q)!=0) {
             if(func_ov002_021ca3f0(p->side,0x19ed)!=0) flags|=4;
         }
@@ -67,11 +67,11 @@ int func_ov002_02237f58(struct Self *p, int q) {
         switch(data_ov002_022ce288.phase) {
         case 0x7e:
             func_ov002_021ae400(p->side,0x8e);
-            func_ov002_0225935c(p->side,p->id,(int)func_ov002_021ea2b4);
+            Ov002_StartSlotSelection(p->side,p->id,(int)func_ov002_021ea2b4);
             return 0x7d;
         case 0x7d:
-            if(func_ov002_022593f4()==0) return 0x7e;
-            func_ov002_021de4b0((int)p,data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex);
+            if(Ov002_IsTargetPicked()==0) return 0x7e;
+            Ov002_DestroySlot((int)p,data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex);
             return 0;
         }
         return 0;
@@ -80,10 +80,10 @@ int func_ov002_02237f58(struct Self *p, int q) {
         case 0x7e: { struct Row row = {0};
             row.id=0x19ed;
             row.side=p->side;
-            data_ov002_022ce288.saved=func_ov002_021bc6c4(p->side);
+            data_ov002_022ce288.saved=Ov002_FindFreeMonsterZone(p->side);
             func_ov002_0227adb8(p->side,&row,1,(p->id<<16)|1);
             return 0x7d;
-        } case 0x7d: func_ov002_021d59cc(x,y,(u16)((u8)p->side|((u8)data_ov002_022ce288.saved<<8)),6,0);
+        } case 0x7d: Ov002_QueueAddSlotEffect(x,y,(u16)((u8)p->side|((u8)data_ov002_022ce288.saved<<8)),6,0);
         }
         return 0;
     }

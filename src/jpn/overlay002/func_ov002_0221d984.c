@@ -2,10 +2,10 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021b939c(int idx);
-extern int func_ov002_021bc538(int a);
+extern int Ov002_FindCard(int idx);
+extern int Ov002_CountFreeMonsterZones(int a);
 extern int func_ov002_021c3304(int a, int b, int c);
-extern int func_ov002_021ca1d8(int a);
+extern int Ov002_CanSpecialSummon(int a);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
 typedef struct {
@@ -19,12 +19,12 @@ typedef struct {
 } Card;
 
 int func_ov002_0221d984(Card *c) {
-    if (func_ov002_021ca1d8(c->bit0) == 0)
+    if (Ov002_CanSpecialSummon(c->bit0) == 0)
         return 0;
-    if (func_ov002_021bc538(c->bit0) == 0)
+    if (Ov002_CountFreeMonsterZones(c->bit0) == 0)
         return 0;
     if (c->kind == 1) {
-        u32 v = func_ov002_021b939c(c->f8);
+        u32 v = Ov002_FindCard(c->f8);
         u8 b0 = v;
         u8 b1 = (u16)v >> 8;
         u16 hi = v >> 16;

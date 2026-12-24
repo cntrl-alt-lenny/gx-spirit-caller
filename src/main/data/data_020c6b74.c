@@ -1,7 +1,7 @@
 /* data_020c6b74 (28 bytes, 4-aligned): string constant.
  * "monmini/monmini_image.bin" (25 chars + NUL, zero-padded to 28 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_0202c6ac (relocs.txt from:0x0202c72c kind:load
+ * Reader(s): MonsterPicture_Load (relocs.txt from:0x0202c72c kind:load
  * to:0x020c6b74).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6b74-0x020c6b90.

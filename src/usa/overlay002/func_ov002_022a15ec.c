@@ -13,11 +13,11 @@ typedef struct {
     unsigned short f52;
 } InputState;
 extern StateA data_ov002_022d0e4c;
-extern InputState data_02104acc;
+extern InputState gKeys;
 extern int func_ov002_022a1760(int *p);
 extern int func_ov002_022a1780(ObjA16 *s, int mode);
-extern unsigned int func_02006160(void);
-extern unsigned int func_02006178(void);
+extern unsigned int Touch_IsReleased(void);
+extern unsigned int Touch_IsHeld(void);
 
 static inline int state_active(void) { return (data_ov002_022d0e4c.fd4 > 0); }
 
@@ -25,10 +25,10 @@ int func_ov002_022a15ec(ObjA16 *s)
 {
     if (!func_ov002_022a1760((int *)s)) return 0;
     switch (state_active()) { case 0:
-        if (func_02006178() || func_02006160()) {
+        if (Touch_IsHeld() || Touch_IsReleased()) {
             if (!func_ov002_022a1780(s, 0)) return 0;
         }
-        if (data_02104acc.f52 & 0x300) return 0;
+        if (gKeys.f52 & 0x300) return 0;
     }
     return 1;
 }

@@ -25,7 +25,7 @@ extern int func_02069a84(Obj *o, u8 *p, int len);
 extern int func_02069c14(Obj *o, u8 *p, int len);
 extern int func_02069de4(obj_02069de4_t *o, unsigned char *p, int len);
 extern void func_0206b258(unsigned char *ctx);
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 int func_02069720(obj_02069720_t *o) {
     int ret = 0;
@@ -67,7 +67,7 @@ int func_02069720(obj_02069720_t *o) {
         }
         o->remain -= n;
         if (o->remain < 0) {
-            func_020a6d54(data_02101d98, data_02101db0, 0, 0x5b4);
+            Assert_Fail(data_02101d98, data_02101db0, 0, 0x5b4);
         }
         if (o->remain != 0 && o->buf != 0) {
             memmove((signed char *)o->buf, (signed char *)o->buf + n, o->remain);

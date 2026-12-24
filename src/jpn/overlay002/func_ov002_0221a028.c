@@ -13,9 +13,9 @@ struct F0221a118_Self {
     struct F0221a118_F2 f2;
 };
 
-extern int func_ov002_021e2c30(unsigned int v, unsigned int z, unsigned int one);
+extern void Ov002_QueueSetPlayerFlag(unsigned int v, unsigned int z, unsigned int one);
 
 int func_ov002_0221a028(struct F0221a118_Self *self) {
-    func_ov002_021e2c30(1 - self->f2.bit0, 0, 1);
+    Ov002_QueueSetPlayerFlag(1 - self->f2.bit0, 0, 1);
     return 0;
 }

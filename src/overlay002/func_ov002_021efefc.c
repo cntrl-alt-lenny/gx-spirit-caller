@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_0202e2f8(int id);
+extern int Card_IsToken(int id);
 
 int func_ov002_021efefc(struct Ov002Self *self, int player, int idx) {
     struct Ov002Slot *slot = (struct Ov002Slot *)((char *)data_ov002_022cf16c
@@ -9,7 +9,7 @@ int func_ov002_021efefc(struct Ov002Self *self, int player, int idx) {
     if (id == 0) {
         return 0;
     }
-    if (func_0202e2f8(id) == 0) {
+    if (Card_IsToken(id) == 0) {
         return 0;
     }
     return func_ov002_021c1e44(self, player, idx) == 0;

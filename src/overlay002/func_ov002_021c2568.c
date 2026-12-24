@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern s32 func_ov002_021b9ecc(s32 a, s32 b);
+extern s32 Ov002_GetSlotCardId(s32 a, s32 b);
 
 s32 func_ov002_021c2568(void)
 {
@@ -9,7 +9,7 @@ s32 func_ov002_021c2568(void)
     s32 count = 0;
     for (i = 0; i < 2; i++) {
         for (j = 0; j <= 4; j++) {
-            switch (func_ov002_021b9ecc(i, j)) {
+            switch (Ov002_GetSlotCardId(i, j)) {
             case 0x1a90:
             case 0x1a92:
             case 0x1a94:

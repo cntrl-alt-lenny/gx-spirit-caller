@@ -3,14 +3,14 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u16 data_021a6304[];
+extern u16 gVramBankState[];
 
 void GX_SetBankForSubOBJ(int v)
 {
-    u16 c = data_021a6304[0];
-    u16 t = data_021a6304[10];
-    data_021a6304[0] = ~v & (c | t);
-    data_021a6304[10] = v;
+    u16 c = gVramBankState[0];
+    u16 t = gVramBankState[10];
+    gVramBankState[0] = ~v & (c | t);
+    gVramBankState[10] = v;
     switch (v) {
     case 0:
         break;
@@ -21,5 +21,5 @@ void GX_SetBankForSubOBJ(int v)
         *(u8 *)0x04000243 = 0x84;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(data_021a6304[0]);
+    GX_VRAMCNT_SetLCDC_(gVramBankState[0]);
 }

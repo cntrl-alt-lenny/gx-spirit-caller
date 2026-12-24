@@ -1,10 +1,10 @@
 #include "ov002_core.h"
 
-extern int func_0202e234(int id);
-extern int func_0202de9c(int id);
+extern int Card_IsMonster(int id);
+extern int Card_GetFrame(int id);
 extern int data_ov002_022cf17c[];
 
-void func_ov002_02249918(int player) {
+void func_ov002_02249918(int player, int unused1, int unused2) {
     int b0;
     unsigned int idx;
     unsigned int cnt;
@@ -16,9 +16,9 @@ void func_ov002_02249918(int player) {
         char *base = (char *)data_ov002_022cf16c + b0 * 0x868;
         do {
             int id = row->id;
-            if (func_0202e234(id) != 0) {
-                if (func_0202de9c(id) == 2) {
-                    func_ov002_02253458(player, 13, idx);
+            if (Card_IsMonster(id) != 0) {
+                if (Card_GetFrame(id) == 2) {
+                    Ov002_AddToCardList(player, 13, idx);
                 }
             }
             idx++;

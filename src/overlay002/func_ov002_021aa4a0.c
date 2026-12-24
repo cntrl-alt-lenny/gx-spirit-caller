@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
 #include "ov002_core.h"
 
-extern int func_ov002_021baca8(int a, int b, int c);
-extern int func_ov002_021de480(int a, int b, int c, int d);
+extern int Ov002_IsCardActiveAt(int a, int b, int c);
+extern int Ov002_DestroySlotByCardId(int a, int b, int c, int d);
 
 void func_ov002_021aa4a0(unsigned player, int idx, int arg2, int flag) {
     unsigned cur;
@@ -18,9 +18,9 @@ void func_ov002_021aa4a0(unsigned player, int idx, int arg2, int flag) {
         if (e->kind == 10) {
             lo = e->pair & 0xff;
             hi = (e->pair >> 8) & 0xff;
-            if (func_ov002_021baca8(lo, hi, arg2) != 0) {
+            if (Ov002_IsCardActiveAt(lo, hi, arg2) != 0) {
                 if (flag != 0)
-                    func_ov002_021de480(lo, hi, 0, 0);
+                    Ov002_DestroySlotByCardId(lo, hi, 0, 0);
                 else
                     flag = 1;
             }

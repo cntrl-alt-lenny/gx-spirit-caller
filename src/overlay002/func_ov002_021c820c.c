@@ -2,11 +2,10 @@
 #include "game/ov002_core.h"
 
 extern int data_ov002_022cd73c[];
-extern int func_ov002_021bd710(int, int);
+extern int Ov002_IsSlotProhibited(int, int);
 extern int func_ov002_021c2798(int, int, unsigned int, unsigned int);
-/* The original caller supplies a third argument, although the C definition uses two. */
 extern int func_ov002_021c2850(int, int, int);
-extern void func_ov002_021c4c9c(int, int, Ov002CardStats *);
+extern void Ov002_ComputeCardStats(int, int, Ov002CardStats *);
 extern int func_ov002_021c7f48(Ov002CardStats *, int, int, int, int);
 void func_ov002_021c820c(int a, int b, u16 out[2][11]) {
     Ov002CardStats first;
@@ -18,19 +17,19 @@ void func_ov002_021c820c(int a, int b, u16 out[2][11]) {
     }
     if (b > 10) return;
     if (data_ov002_022cf16c.players[a & 1].slots[b].card.id == 0) return;
-    if (b < 5 && func_ov002_021bd710(a,b) != 0) {
+    if (b < 5 && Ov002_IsSlotProhibited(a,b) != 0) {
         out[a][b] = 7;
     } else if (data_ov002_022cf16c.players[a & 1].slots[b].active != 0) {
         if ((data_ov002_022cf16c.players[a & 1].slots[b].flags >> 6) & 1) out[a][b] = 7;
     } else if (a == data_ov002_022cd73c[1] && b >= 5 && func_ov002_021c2850(a,b,0) != 0) {
         out[a][b] = 7;
     }
-    func_ov002_021c4c9c(a,b,&first);
+    Ov002_ComputeCardStats(a,b,&first);
     for (i = 0; i < 2; i++, out++) {
         row = data_ov002_022cf16c.players[i & 1].slots;
         for (j = 0; j <= 10; j++, row++) {
             if (row->card.id != 0) {
-                func_ov002_021c4c9c(i,j,&other);
+                Ov002_ComputeCardStats(i,j,&other);
                 if (out[0][j] == 0) out[0][j] = func_ov002_021c7f48(&other,i,j,a,b);
                 if (out[0][j] == 0) out[0][j] = func_ov002_021c7f48(&first,a,b,i,j);
                 if (func_ov002_021c2798(i,j,a,b) != 0) out[0][j] |= 0x100;

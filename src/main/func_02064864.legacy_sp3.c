@@ -29,9 +29,9 @@ typedef struct {
     void *size2;
 } Owner;
 extern int func_02064a88();
-extern int func_020453b4();
+extern void GsMem_Free(void *a);
 extern int *func_02064d10(void *p, int a, short b);
-extern int func_02055330(void);
+extern int Gs_GetMilliseconds(void);
 extern int func_02061540(char *s, void *param1);
 extern void *func_020541b8(int elemSize, int count, int extra);
 extern void func_02054148(void *p);
@@ -46,7 +46,7 @@ int func_02064864(Owner *owner, int **out, int key, short kind) {
         entry->key = key;
         entry->kind = kind;
         entry->owner = owner;
-        entry->time = func_02055330();
+        entry->time = Gs_GetMilliseconds();
         entry->time2 = entry->time;
         entry->x = 0;
         entry->y = 0;
@@ -71,13 +71,13 @@ int func_02064864(Owner *owner, int **out, int key, short kind) {
         }
     }
     if (entry != 0) {
-        func_020453b4(*(void **)entry->first);
-        func_020453b4(*(void **)entry->second);
+        GsMem_Free(*(void **)entry->first);
+        GsMem_Free(*(void **)entry->second);
         if (entry->a != 0) func_02054148(entry->a);
         if (entry->b != 0) func_02054148(entry->b);
         if (entry->c != 0) func_02054148(entry->c);
         if (entry->d != 0) func_02054148(entry->d);
-        func_020453b4(entry);
+        GsMem_Free(entry);
     }
     return 1;
 }

@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
 extern int func_ov002_0225764c(struct Ov002Self *self, int a, int b);
-extern void func_ov002_021d5a08(struct Ov002Self *self, int a, int b, int f0, int c5, int c0);
+extern int func_ov002_021d5a08(struct Ov002Self *self, int a, int b, u16 f0, u16 c5, u16 c0);
 
 int func_ov002_02227b40(struct Ov002Self *self) {
     int outer, inner;

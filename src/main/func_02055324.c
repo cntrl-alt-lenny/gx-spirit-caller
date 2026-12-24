@@ -1,8 +1,8 @@
-/* func_02055324: minimal pass-through thunk to func_02091768.
+/* func_02055324: minimal pass-through thunk to OS_Sleep.
  *
  *     ldr  ip, .L_0205532c
  *     bx   ip
- * .L_0205532c: .word func_02091768
+ * .L_0205532c: .word OS_Sleep
  *
  * 3 insns + 1 pool = 0x10 bytes.
  *
@@ -12,8 +12,8 @@
  * minimal case.
  */
 
-extern void func_02091768(void *p);
+extern void OS_Sleep(void *p);
 
 void func_02055324(void *p) {
-    func_02091768(p);
+    OS_Sleep(p);
 }

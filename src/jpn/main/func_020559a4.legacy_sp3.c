@@ -8,7 +8,7 @@ typedef struct {
 } Conn;
 
 extern int func_020569e4(Conn **pp, int key);
-extern void func_0205ff4c(void *p, char *msg);
+extern void Gpi_SetErrorString(void *p, char *msg);
 extern char data_020ffb30[];
 
 int func_020559a4(Conn **pp, int key) {
@@ -20,7 +20,7 @@ int func_020559a4(Conn **pp, int key) {
         return 0;
     }
     if (c->x1d8 == 4) {
-        func_0205ff4c(pp, data_020ffb30);
+        Gpi_SetErrorString(pp, data_020ffb30);
         return 2;
     }
     return func_020569e4(pp, key);

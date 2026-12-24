@@ -2,11 +2,11 @@
 
 struct Record { u32 id:13; u32 flag:1; u32 pad:8; u32 value:8; u32 top:2; };
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_021af9d0(int player, int phase, int card, int arg);
-extern int *func_ov002_021afb74(void);
+extern void Ov002_OpenCardList(int player, int phase, int card, int arg);
+extern int *Ov002_GetChosenListCard(void);
 extern u32 *func_ov002_021b004c(int id);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_022536e8(int self, int arg1, int arg2);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountListableCards(int self, int arg1, int arg2);
 int func_ov002_0226d00c(int self, int id) {
     int amount = data_ov002_022cf16c.requestValues[1];
     int value;
@@ -19,7 +19,7 @@ int func_ov002_0226d00c(int self, int id) {
         case 0x132f: case 0x13ed: case 0x1717: case 0x17f4:
             func_ov002_021ae400(self, 0xf6); break;
         case 0x14ee: case 0x1522: case 0x1531: case 0x166b: case 0x1746:
-            if (func_ov002_022536e8(self,id,amount) == 0) {
+            if (Ov002_CountListableCards(self,id,amount) == 0) {
                 func_ov002_021ae400(self,0xd);
                 data_ov002_022cf16c.replyValues[0] = 0;
                 data_ov002_022cf16c.replyValues[1] = 0;
@@ -37,21 +37,21 @@ int func_ov002_0226d00c(int self, int id) {
     case 1:
         switch (id) {
         case 0x132f: case 0x14c2: case 0x1717: case 0x1796: case 0x1818: case 0x19c0:
-            func_ov002_021af9d0(self,6,id,1); break;
-        case 0x13ed: func_ov002_021af9d0(self,0x4a,id,0); break;
+            Ov002_OpenCardList(self,6,id,1); break;
+        case 0x13ed: Ov002_OpenCardList(self,0x4a,id,0); break;
         case 0x14ee: case 0x1712:
             if (amount >= 0x20) amount = 0x20;
-            func_ov002_021af9d0(self,amount+6,id,0); break;
+            Ov002_OpenCardList(self,amount+6,id,0); break;
         case 0x15dd:
             if (amount >= 0x20) amount = 0x20;
-            func_ov002_021af9d0(self,amount+0x27,id,0); break;
+            Ov002_OpenCardList(self,amount+0x27,id,0); break;
         case 0x1522: case 0x1531: case 0x1616: case 0x166b: case 0x1746: case 0x17f4:
-            func_ov002_021af9d0(self,6,id,amount); break;
+            Ov002_OpenCardList(self,6,id,amount); break;
         case 0x198e:
-            value = func_ov002_022536e8(self,id,amount);
-            if (value >= func_ov002_021bc618(self)) value = func_ov002_021bc618(self);
+            value = Ov002_CountListableCards(self,id,amount);
+            if (value >= Ov002_CountFreeMonsterZones(self)) value = Ov002_CountFreeMonsterZones(self);
             if (value >= 0x20) value = 0x20;
-            func_ov002_021af9d0(self,value+6,id,amount); break;
+            Ov002_OpenCardList(self,value+6,id,amount); break;
         }
         data_ov002_022cf16c.requestState++;
         return 0;
@@ -67,9 +67,9 @@ int func_ov002_0226d00c(int self, int id) {
             }
             return 1;
         default:
-            data_ov002_022cf16c.replyValues[0] = ((struct Record *)func_ov002_021afb74())->id;
-            q = func_ov002_021afb74();
-            data_ov002_022cf16c.replyValues[1] = (((struct Record *)func_ov002_021afb74())->value << 1) + ((struct Record *)q)->flag;
+            data_ov002_022cf16c.replyValues[0] = ((struct Record *)Ov002_GetChosenListCard())->id;
+            q = Ov002_GetChosenListCard();
+            data_ov002_022cf16c.replyValues[1] = (((struct Record *)Ov002_GetChosenListCard())->value << 1) + ((struct Record *)q)->flag;
             return 1;
         }
     }

@@ -8,12 +8,12 @@ typedef struct {
 } CursorTiles;
 extern CursorTiles gOv009_CursorTiles;    /* the cursor glows: one of three pictures */
 
-#define DRAW_CELL(n) func_0201e964(1, CELL(display, n), place, 0, 0, 0, 0, 3, 0xc00, 0, 0, 0)
+#define DRAW_CELL(n) SpriteList_AddCell(1, CELL(display, n), place, 0, 0, 0, 0, 3, 0xc00, 0, 0, 0)
 
 /* Draws the eight digits with the cursor, and L and R; or the card. */
 int Ov009_DrawDisplay(Display *display) {
     int isHeld = 0;
-    int keys = data_02104bac.held;
+    int keys = gKeys.held;
     u32 digits = gOv009_Keypad.digits;
     int position = gOv009_Keypad.position;
     Sprite sprite;
@@ -40,11 +40,11 @@ int Ov009_DrawDisplay(Display *display) {
     }
 
     if (display->cardShown != 0) {
-        func_0202d9f8();
+        CardText_Draw();
     } else if (display->state < DISPLAY_RIGHT) {
         sprite.attr01 = (ATTR01_32X64 | ATTR01_Y(77)) | ATTR01_X(199 - position * 24);
-        sprite.attr2 = ATTR2_PALETTE(4) | (cursor.tiles[(data_021040ac.frame >> 2) & 15] << 3);
-        MIi_CpuCopy16(&sprite, func_02005dac(1, 0), 6);
+        sprite.attr2 = ATTR2_PALETTE(4) | (cursor.tiles[(gSharedState.frame >> 2) & 15] << 3);
+        MIi_CpuCopy16(&sprite, SpriteList_Add(1, 0), 6);
     }
 
     for (i = 0, shift = 0, x = 0; i < DIGITS; shift += 4, x += 24, ++i) {

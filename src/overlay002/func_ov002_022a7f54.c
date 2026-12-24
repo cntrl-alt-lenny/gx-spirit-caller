@@ -7,7 +7,7 @@ typedef struct {
     int timer;
 } State;
 extern void *func_ov002_021afb90(int i);
-extern int func_ov002_021c9650(int a, int b, int c);
+extern int Ov002_GetCardCopyAt(int a, int b, int c);
 extern void func_ov002_022a7e00(State *s, int a, int b, int c, int flag);
 void func_ov002_022a7f54(State *s, int a, int b, int c, int flag) {
     int value;
@@ -21,7 +21,7 @@ void func_ov002_022a7f54(State *s, int a, int b, int c, int flag) {
         *(unsigned int *)func_ov002_021afb90(c) |= 0x4000;
         return;
     }
-    value = func_ov002_021c9650(a, b, c);
+    value = Ov002_GetCardCopyAt(a, b, c);
     s->selected = -1;
     func_ov002_022a7e00(s, a, b, c, flag);
     for (i = 0; i < s->count; i++) {

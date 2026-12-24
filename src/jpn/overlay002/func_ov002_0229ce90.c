@@ -1,4 +1,4 @@
-extern char *func_0202b778(int idx);
+extern char *DialogText_Get(int idx);
 
 void func_ov002_0229ce90(char *dst, int arg1) {
     char *src;
@@ -6,7 +6,7 @@ void func_ov002_0229ce90(char *dst, int arg1) {
     if (arg1 & 0xfffe0000) {
         src = (char *)arg1;
     } else {
-        src = func_0202b778(arg1);
+        src = DialogText_Get(arg1);
     }
     if (src == 0) return;
     if (*src != 0) {

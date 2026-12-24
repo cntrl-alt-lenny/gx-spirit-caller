@@ -1,7 +1,7 @@
-extern int func_0202f994(int);
+extern int Card_GetFlipKind(int);
 
 int func_ov002_0227b7cc(int id) {
-    if (func_0202f994(id) != 0) {
+    if (Card_GetFlipKind(id) != 0) {
         return 1;
     }
     switch (id) {

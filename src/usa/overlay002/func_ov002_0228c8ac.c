@@ -1,6 +1,6 @@
-extern int func_0202b89c(int unused0);
+extern int Card_GetAttack(int unused0);
 /* This caller passes the card ID in r0; the existing definition ignores it. */
-extern int func_0202b8cc(int id);
+extern int Card_GetDefence(int id);
 struct CardEntry { unsigned int id : 13; unsigned int flags : 19; };
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf098[];
@@ -23,15 +23,15 @@ int func_ov002_0228c8ac(int a, int (*callback)(int, int, unsigned int), int x, i
             id = entry->id;
             int value = 0;
             if (x && y) {
-                int first = func_0202b89c(id);
-                if (first > func_0202b8cc(id))
-                    value = func_0202b89c(id);
+                int first = Card_GetAttack(id);
+                if (first > Card_GetDefence(id))
+                    value = Card_GetAttack(id);
                 else
-                    value = func_0202b8cc(id);
+                    value = Card_GetDefence(id);
             } else if (x) {
-                value = func_0202b89c(id);
+                value = Card_GetAttack(id);
             } else if (y) {
-                value = func_0202b8cc(id);
+                value = Card_GetDefence(id);
             }
             if (best < 0) {
                 best = value;

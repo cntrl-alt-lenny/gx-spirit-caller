@@ -9,8 +9,8 @@
 
         .bss
 
-        .global data_021a088c
-data_021a088c:
+        .global gWcmWork
+gWcmWork:
         .space 0x4
         .global data_021a0890
 data_021a0890:

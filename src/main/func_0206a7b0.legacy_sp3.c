@@ -1,17 +1,17 @@
 typedef struct { int f0, f4; char *entries; } Context;
 typedef struct { int f0, kind; } Entry;
-extern void *func_020540d0(char *s, int index);
-extern int func_02054140(void *p);
+extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *p);
 extern int func_0206b44c(signed char *s, int n);
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02101dd4[];
 extern char data_02101db0[];
 
 int func_0206a7b0(Context *ctx, unsigned char *s, int n) {
-    int count = func_02054140(ctx->entries);
+    int count = DArray_GetCount(ctx->entries);
     int i;
     for (i = 0; i < count; i++) {
-        Entry *entry = func_020540d0(ctx->entries, i);
+        Entry *entry = DArray_GetItem(ctx->entries, i);
         switch (entry->kind) {
         case 1:
             s += 1;
@@ -35,7 +35,7 @@ int func_0206a7b0(Context *ctx, unsigned char *s, int n) {
             break;
         }
         default:
-            func_020a6d54(data_02101dd4, data_02101db0, 0, 0x317);
+            Assert_Fail(data_02101dd4, data_02101db0, 0, 0x317);
             return 0;
         }
         if (n < 0) return 0;

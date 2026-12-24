@@ -30,7 +30,7 @@ extern u16 data_021a8dc0[];
 extern void MI_DmaFill32(u32, void *, int, u32);
 extern void PXI_SetFifoRecvCallback(int, void *);
 extern void WmClearFifoRecvFlag(void);
-extern void WmReceiveFifo(void);
+extern void WmReceiveFifo(int unused, void *msg, int flag);
 
 int WmInitCore(u8 *buf, u32 mode, u32 size)
 {

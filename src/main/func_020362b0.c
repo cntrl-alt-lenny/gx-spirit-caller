@@ -24,11 +24,11 @@ typedef struct {
     char _pad[0x68]; unsigned short flags; signed char state; char _6b[0xd];
 } ent_02037328_t;
 extern Node *data_0219b344[];
-extern Manager data_0219b2e0;
+extern Manager gSound;
 extern void func_0203624c(struct S0203624c *p, int v);
 extern Node *func_02036d7c(int a, int b, int c, unsigned int d);
 extern void func_02036c68(void);
-extern void func_0203724c(void);
+extern int func_0203724c(void);
 extern int func_02037328(ent_02037328_t *self);
 extern Node *func_02037780(int a, int b, int c, int d, int e, int f);
 extern int func_020382d8(Node *p, int a, int b, int c, int d);
@@ -64,7 +64,7 @@ void func_020362b0(void) {
             if (result) {
                 if (replace != result) func_0203624c(replace, 0);
                 if (!linked) {
-                    data_0219b2e0.current = slot;
+                    gSound.current = slot;
                     data_0219b344[slot] = result;
                 }
                 func_0203724c();

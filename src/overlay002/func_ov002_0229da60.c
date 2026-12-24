@@ -12,7 +12,7 @@ struct F0229da60 {
     int fa8;
 };
 
-extern void func_ov002_0229da1c(struct F0229da60 *self, int);
+extern int func_ov002_0229da1c(struct F0229da60 *self, int);
 
 char *func_ov002_0229da60(struct F0229da60 *self, int arg) {
     func_ov002_0229da1c(self, arg);

@@ -1,7 +1,7 @@
 /* data_020c6784 (52 bytes, 4-aligned): string constant.
  * "WH_StateOutStartChildMP : WM_StartDataSharing OK\n" (49 chars + NUL,
  * zero-padded to 52 bytes (automatic from array size > literal length)).
- * Reader(s): func_0201ff98 (relocs.txt from:0x020200d0 kind:load
+ * Reader(s): WH_StateOutStartChildMP (relocs.txt from:0x020200d0 kind:load
  * to:0x020c6784).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6784-0x020c67b8.

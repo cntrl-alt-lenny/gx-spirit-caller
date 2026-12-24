@@ -12,10 +12,10 @@ struct Node0223def4 {
     u16 f18;
 };
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021bc538(int arg0);
-extern int func_ov002_021ca1d8(int a);
-extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
-extern int func_ov002_021b939c(int value);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
+extern int Ov002_FindCard(int value);
 extern int func_ov002_021c3528(int a, int b, int c);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_0222afec(struct Node0223def4 *self) {
@@ -25,10 +25,10 @@ int func_ov002_0222afec(struct Node0223def4 *self) {
 
     int player;
     int kind;
-    if (func_ov002_021bc538(self->player) == 0) return 0;
-    if (func_ov002_021ca1d8(self->player) == 0) return 0;
+    if (Ov002_CountFreeMonsterZones(self->player) == 0) return 0;
+    if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
     if (self->count == 1) {
-        result = func_ov002_021b939c(func_ov002_0223de04(self, 0));
+        result = Ov002_FindCard(Ov002_GetTargetCopy(self, 0));
         player = (u8)result;
         high = (u16)(result >> 16);
         index = high;

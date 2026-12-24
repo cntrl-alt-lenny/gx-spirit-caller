@@ -23,11 +23,11 @@ struct obj_02067c58 {
     int           arg;
 };
 
-extern unsigned int func_020552bc(void);
+extern unsigned int Gs_GetMilliseconds(void);
 extern Node02067c58 *func_02068378(List02067c58 *list);
 
 void func_02067be4(obj_02067c58_t *o) {
-    unsigned int now = func_020552bc();
+    unsigned int now = Gs_GetMilliseconds();
     Node02067c58 *n;
 
     while ((n = o->list.head) != 0) {

@@ -8,9 +8,9 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int func_0203c5e4(void *p, int, unsigned short);
+extern void func_0203c5e4(void *p, int, unsigned short);
 
-int func_0203c638(char *p, int arg1, unsigned short arg2) {
-    if (p == 0) return (int)p;
-    return func_0203c5e4(p + 0x88, arg1, arg2);
+void func_0203c638(char *p, int arg1, unsigned short arg2) {
+    if (p == 0) return;
+    func_0203c5e4(p + 0x88, arg1, arg2);
 }

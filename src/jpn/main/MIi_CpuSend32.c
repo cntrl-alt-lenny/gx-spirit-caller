@@ -4,7 +4,7 @@
  * asm for the same store-multiple-idiom reason as Copy32/Fill32.
  */
 
-asm void MIi_CpuSend32(int unused0, int unused1, int unused2) {
+asm void MIi_CpuSend32(const void *src, void *port, unsigned int size) {
     nofralloc
     add     ip, r0, r2
 loop_top:

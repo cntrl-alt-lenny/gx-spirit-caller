@@ -7,15 +7,15 @@ struct Entry {
     char tail[8];
 };
 
-extern struct Entry data_ov002_022cd420[];
+extern struct Entry gOv002_BattleSides[];
 
-extern int func_ov002_021de910(int a, int b, int c);
+extern int Ov002_ReturnSlotToHand(int a, int b, int c);
 int func_ov002_022172f0(int a) {
-    struct Entry *entry = &data_ov002_022cd420[data_ov002_022cf16c.turnPlayer];
+    struct Entry *entry = &gOv002_BattleSides[data_ov002_022cf16c.turnPlayer];
     if (entry->busy == 0) {
         Ov002CardWord *word = &data_ov002_022cf16c.players[entry->side & 1].slots[entry->slot].card;
         if (entry->value == (word->index * 2 + word->player))
-            func_ov002_021de910(a, entry->side, entry->slot);
+            Ov002_ReturnSlotToHand(a, entry->side, entry->slot);
     }
     return 0;
 }

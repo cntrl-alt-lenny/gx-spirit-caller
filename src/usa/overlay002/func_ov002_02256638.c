@@ -3,8 +3,8 @@ typedef unsigned short u16;
 typedef struct { u32 id : 13; u32 rest : 19; } Id;
 extern char data_ov002_022d008c[];
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021bb1ec(int self, int id);
-extern int func_ov002_021de390(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_CountActiveMonstersOfIncludingBattle(int self, int id);
+extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_02256638(void) {
     int a, j, i;
     for (i = 0; i < 2; i++) {
@@ -19,8 +19,8 @@ int func_ov002_02256638(void) {
                 u32 flags = *(u32 *)(p + 0x40);
                 u16 active = *(u16 *)(p + 0x38);
                 if ((active & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1)) != 0) {
-                    if (func_ov002_021bb1ec(a, 0x173c) == 0) {
-                        func_ov002_021de390(a, j, 0, 0);
+                    if (Ov002_CountActiveMonstersOfIncludingBattle(a, 0x173c) == 0) {
+                        Ov002_DestroySlotByCardId(a, j, 0, 0);
                         return 1;
                     }
                 }

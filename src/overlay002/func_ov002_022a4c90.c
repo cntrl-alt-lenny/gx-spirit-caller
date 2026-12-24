@@ -14,17 +14,17 @@ typedef struct {
     char pad[8];
 } Obj;
 struct Mtx22 { int _[4]; };
-extern int func_0201d47c(Obj *o);
-extern int func_0201e5b8(Obj *o);
-extern void *func_02006c0c(void *, int, int);
+extern int GraphicsLoad_Init(Obj *o);
+extern int GraphicsLoad_Run(Obj *o);
+extern void *File_Load(void *, int, int);
 extern void Task_Invoke(void *);
-extern int func_02037208(int, int, int, int);
+extern int Sound_PlayEffect(int, int, int, int);
 extern void func_0208b0f0(int, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern char data_ov002_022cbf68[];
 extern char data_ov002_022d0fd4[];
 extern char data_ov002_022d0fe4[];
-extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } data_02104f4c;
+extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 void func_ov002_022a4c90(int *p) {
     char buf[32];
     Obj o;
@@ -39,28 +39,28 @@ void func_ov002_022a4c90(int *p) {
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x5f18;
     MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
     OS_SPrintf(buf, data_ov002_022cbf68, p[1]);
-    func_0201d47c(&o);
-    o.task = func_02006c0c(buf, 4, 0);
+    GraphicsLoad_Init(&o);
+    o.task = File_Load(buf, 4, 0);
     o.bg = 7;
     o.f8 = 0;
     o.fc = 0;
     o.enable = 1;
     o.bank = 7;
     o.f10 = 0x200;
-    func_0201e5b8(&o);
+    GraphicsLoad_Run(&o);
     Task_Invoke(o.task);
     OS_SPrintf(buf, data_ov002_022cbf68, 1-p[1]);
-    func_0201d47c(&o);
-    o.task = func_02006c0c(buf, 4, 0);
+    GraphicsLoad_Init(&o);
+    o.task = File_Load(buf, 4, 0);
     o.bg = 8;
     o.f8 = 0;
     o.fc = 0;
     o.enable = 1;
     o.bank = 7;
     o.f10 = 0x200;
-    func_0201e5b8(&o);
+    GraphicsLoad_Run(&o);
     Task_Invoke(o.task);
-    mode = (int)data_02104f4c.mode;
+    mode = (int)gSave.mode;
     x = mode % 2 ? -12 : 12;
     y = mode / 2 ? 72 : 88;
     func_0208b0f0((u32)&m, 0x1000, 0x1000);
@@ -69,7 +69,7 @@ void func_ov002_022a4c90(int *p) {
     func_0208b0f0((int)&m, 0x2000, 0x2000);
     G2x_SetBGyAffine_((u32)data_ov002_022d0fe4, &m, 128, 16, -x, -y);
     }
-    func_02037208(0x89, -1, 0, 1);
+    Sound_PlayEffect(0x89, -1, 0, 1);
 }
 
 

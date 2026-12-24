@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-asm void WaitByLoop(void) {
+asm void WaitByLoop(int count) {
     nofralloc
     swi 0x3
     bx  lr

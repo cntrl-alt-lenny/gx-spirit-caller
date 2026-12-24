@@ -10,10 +10,10 @@ extern int  data_ov002_022cd664[];
 
 extern int  func_ov002_022719c4(void);
 extern void func_ov002_021ae320(int a, int b);
-extern int  func_ov002_0225930c(void);
+extern int  Ov002_IsTargetPicked(void);
 extern void func_ov002_021d792c(int a, int b);
-extern void func_ov002_022715b8(void);
-extern void func_ov002_022903f0(int player, int field, void *cb);
+extern int func_ov002_022715b8(unsigned int player, int kind, int idx);
+extern void Ov002_AiPickTarget(int player, int field, void *cb);
 extern void func_ov002_02259204(void *cb);
 
 int func_ov002_02273aa4(void) {
@@ -31,7 +31,7 @@ L_34: {
         int tableval = data_ov002_022cd664[player];
         if (tableval != 1) goto L_64;
         {
-            func_ov002_022903f0((int)player, data_ov002_022cd220.card, (void *)func_ov002_022715b8);
+            Ov002_AiPickTarget((int)player, data_ov002_022cd220.card, (void *)func_ov002_022715b8);
         }
         goto L_74;
 L_64:
@@ -44,7 +44,7 @@ L_74:
     return 0;
 
 L_a0:
-    if (func_ov002_0225930c() == 0) goto L_c0;
+    if (Ov002_IsTargetPicked() == 0) goto L_c0;
     func_ov002_021d792c(data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedIndex);
     goto L_ec;
 L_c0:

@@ -3,7 +3,7 @@
 struct State { char pad[0x1d0]; int own, other; char pad2[12]; int counts[5]; char pad3[8]; int slot, oppslot, clearOwn, clearOther; int f210, value; };
 
 extern struct State data_ov002_022cd524;
-extern int func_ov002_02259f74(int x);
+extern int Ov002_CanStillEnterBattlePhase(int x);
 extern void func_ov002_0228387c(int arg);
 extern int func_ov002_02284b3c(int player, int mode);
 int func_ov002_02285be0(int player) {
@@ -16,7 +16,7 @@ int func_ov002_02285be0(int player) {
   data_ov002_022cf16c.players[player & 1].slots[i].flags &= ~0x800000;
   data_ov002_022cd524.counts[i] = 0;
  }
- if (func_ov002_02259f74(player)) {
+ if (Ov002_CanStillEnterBattlePhase(player)) {
   func_ov002_0228387c(player);
   if (func_ov002_02284b3c(player,-1)) {
    Ov002Player *q = &data_ov002_022cf16c.players[(1-player)&1];

@@ -9,8 +9,7 @@ extern void PXI_SetFifoRecvCallback(int a0, void *a1);
  * u32. This caller narrows it to 16 bits and only matches with the parameter
  * itself declared unsigned short; an explicit cast swaps r8 and r9. */
 extern int func_02043d3c(u32 state, u32 a, unsigned short b, u32 c);
-/* BIOS thunk's C definition omits the r0 delay argument used by callers. */
-extern void WaitByLoop();
+extern void WaitByLoop(int count);
 extern unsigned short Callback_NVRAM(int a0, int a1, int a2);
 
 int func_02043ca4(u32 a, u32 size, void *address) {

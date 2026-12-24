@@ -8,12 +8,12 @@ typedef struct {
     short unk10;
 } Sound;
 
-extern Sound data_0219b2e0;
+extern Sound gSound;
 extern void NNS_SndCaptureStopReverb(int a);
 
 void func_020379c4(int a) {
-    data_0219b2e0.unk2 = 0;
-    data_0219b2e0.unke = -1;
-    data_0219b2e0.unk10 = -1;
+    gSound.unk2 = 0;
+    gSound.unke = -1;
+    gSound.unk10 = -1;
     NNS_SndCaptureStopReverb(a);
 }

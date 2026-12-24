@@ -8,16 +8,15 @@ struct State { char pad[0x5a8]; int state, slot; };
 struct Card { int v[11]; };
 struct Command { unsigned id:13; unsigned side:1; unsigned rest:18; };
 extern struct State data_ov002_022ce288;
-extern int func_ov002_021bc618(int);
-extern int func_ov002_021bc6c4(int);
-extern void func_ov002_021c4c9c(int, int, struct Card *);
-extern int func_ov002_021ca2b8(int a);
-/* Original caller supplies two arguments to the constant-return stub. */
+extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_FindFreeMonsterZone(int);
+extern void Ov002_ComputeCardStats(int, int, struct Card *);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca2c8(int, int);
-extern int func_ov002_021ca2d0(int, int);
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern u16 func_ov002_0223de94(struct node *, int);
-extern int func_ov002_0223df38(struct Node *, int, int *);
+extern int Ov002_IsSummonAttributeValueAllowed(int, int);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern u16 Ov002_GetTargetSlot(struct node *, int);
+extern int Ov002_IsTargetStillThere(struct Node *, int, int *);
 extern int func_ov002_0225764c(int, int, int);
 extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_022275b0(struct Self *self) {
@@ -26,20 +25,20 @@ int func_ov002_022275b0(struct Self *self) {
         int pair, side, index;
         struct Card card;
 
-        if (func_ov002_021bc618(self->side) == 0) return 0;
-        if (func_ov002_021ca2b8(self->side) == 0) return 0;
-        if (func_ov002_0223df38((struct Node *)self, 0, 0) != 0) {
-            pair = func_ov002_0223de94((struct node *)self, 0);
+        if (Ov002_CountFreeMonsterZones(self->side) == 0) return 0;
+        if (Ov002_CanSpecialSummon(self->side) == 0) return 0;
+        if (Ov002_IsTargetStillThere((struct Node *)self, 0, 0) != 0) {
+            pair = Ov002_GetTargetSlot((struct node *)self, 0);
             side = (u8)pair;
             index = ((int)(u16)pair >> 8) & 0xff;
             if (func_ov002_0225764c((int)self, side, index) != 0) {
-                func_ov002_021c4c9c(side, index, &card);
-                if (func_ov002_021ca2d0(self->side, card.v[2]) != 0 &&
+                Ov002_ComputeCardStats(side, index, &card);
+                if (Ov002_IsSummonAttributeValueAllowed(self->side, card.v[2]) != 0 &&
                     func_ov002_021ca2c8(self->side, card.v[1]) != 0) {
                     struct Command cmd = {0};
                     cmd.id = 0x1608;
                     cmd.side = self->side;
-                    data_ov002_022ce288.slot = func_ov002_021bc6c4(self->side);
+                    data_ov002_022ce288.slot = Ov002_FindFreeMonsterZone(self->side);
                     func_ov002_0227adb8(self->side, &cmd, 1, (self->id << 16) | 1);
                     return 0x7f;
                 }
@@ -50,15 +49,15 @@ int func_ov002_022275b0(struct Self *self) {
     case 0x7f: {
         struct Card card;
         int pair, val;
-        pair = func_ov002_0223de94((struct node *)self, 0);
-        func_ov002_021c4c9c((u8)pair, ((int)(u16)pair >> 8) & 0xff, &card);
-        func_ov002_021d59cc(self->side, data_ov002_022ce288.slot, 0x1608, 5, (u16)((u8)((u8)(card.v[2] & 15) | ((u8)(card.v[4] & 15) << 4)) | ((u8)card.v[1] << 8)));
+        pair = Ov002_GetTargetSlot((struct node *)self, 0);
+        Ov002_ComputeCardStats((u8)pair, ((int)(u16)pair >> 8) & 0xff, &card);
+        Ov002_QueueAddSlotEffect(self->side, data_ov002_022ce288.slot, 0x1608, 5, (u16)((u8)((u8)(card.v[2] & 15) | ((u8)(card.v[4] & 15) << 4)) | ((u8)card.v[1] << 8)));
         val = card.v[5];
         if (val > 0xffff) val = 0xffff;
-        func_ov002_021d59cc(self->side, data_ov002_022ce288.slot, 0x1608, 5, (u16)val);
+        Ov002_QueueAddSlotEffect(self->side, data_ov002_022ce288.slot, 0x1608, 5, (u16)val);
         val = card.v[6];
         if (val > 0xffff) val = 0xffff;
-        func_ov002_021d59cc(self->side, data_ov002_022ce288.slot, 0x1608, 5, (u16)val);
+        Ov002_QueueAddSlotEffect(self->side, data_ov002_022ce288.slot, 0x1608, 5, (u16)val);
         break;
     }
     }

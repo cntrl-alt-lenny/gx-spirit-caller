@@ -10,14 +10,14 @@ struct Ov002S2840 {
 };
 
 extern int func_ov002_021ff2cc(struct Ov002S2840 *self, int arg1);
-extern int func_ov002_021b98d4(unsigned bit, unsigned field9);
+extern int Ov002_FindInGrave(unsigned bit, unsigned field9);
 
 int func_ov002_02202750(struct Ov002S2840 *self, int arg1) {
     unsigned k = self->kind;
     if (k == 0x16) return 1;
     if (k == 2) {
         if (func_ov002_021ff2cc(self, arg1) == 0) return 0;
-        return func_ov002_021b98d4(self->b0, self->f4_idx) >= 0;
+        return Ov002_FindInGrave(self->b0, self->f4_idx) >= 0;
     }
     return 0;
 }

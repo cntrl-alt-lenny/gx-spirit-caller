@@ -1,17 +1,17 @@
-/* func_0202c94c: read pointer field at offset 0x24 of `data_0219ac68`.
+/* func_0202c94c: read pointer field at offset 0x24 of `gCardText`.
  *
- * Sibling of func_020085b8 (offset 0).
+ * Sibling of Sleep_IsDisabled (offset 0).
  *
  *     ldr r0, .L_xxxx
  *     ldr r0, [r0, #0x24]
  *     bx  lr
- * .L_xxxx: .word data_0219ac68
+ * .L_xxxx: .word gCardText
  *
  * 3 insns + 1 pool = 0x10 bytes.
  */
 
-extern char data_0219ac68[];
+extern char gCardText[];
 
 void *func_0202c94c(void) {
-    return *(void **)(data_0219ac68 + 0x24);
+    return *(void **)(gCardText + 0x24);
 }

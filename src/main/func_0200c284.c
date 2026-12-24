@@ -1,4 +1,4 @@
-extern unsigned char data_021040ac[];
+extern unsigned char gSharedState[];
 
 int func_0200c284(void *a, int idx, unsigned int val, int mode)
 {
@@ -12,6 +12,6 @@ int func_0200c284(void *a, int idx, unsigned int val, int mode)
     *(unsigned int *)((char *)a + 0x264) = val;
     *(int *)((char *)a + 0x268) = idx;
     *(unsigned int *)((char *)a + 0x7c) |= 0x8000000;
-    *(int *)(data_021040ac + 0x20) = 1;
+    *(int *)(gSharedState + 0x20) = 1;
     return 1;
 }

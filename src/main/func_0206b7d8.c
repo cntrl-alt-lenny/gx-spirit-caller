@@ -7,7 +7,7 @@ typedef struct {
     int field_494;
 } T_0206b7d8;
 
-extern int func_0205407c(int a0, int *out);
+extern void func_0205407c(int a0, int *out);
 
 void func_0206b7d8(T_0206b7d8 *p, int a1) {
     func_0205407c(p->field_4, &a1);

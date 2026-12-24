@@ -6,7 +6,7 @@ typedef struct { int pad; Thread *current; } ThreadState;
 typedef struct { char pad[0x1c]; int value; } State;
 typedef void (*Callback)(int);
 extern Obj data_021aa130;
-extern ThreadState data_021a63d0;
+extern ThreadState gOsThreadInfo;
 extern State data_021aa040;
 extern State data_021aa064;
 extern Callback data_021aa464[];
@@ -15,13 +15,13 @@ int func_020aacac(int n) {
     Callback callback;
     if (n < 1 || n > 7) return -1;
     if (OS_TryLockMutex(&data_021aa130) == 0) {
-        data_021aa040.value = data_021a63d0.current->id;
+        data_021aa040.value = gOsThreadInfo.current->id;
         data_021aa064.value = 1;
-    } else if (data_021aa040.value == data_021a63d0.current->id) {
+    } else if (data_021aa040.value == gOsThreadInfo.current->id) {
         data_021aa064.value++;
     } else {
         OS_LockMutex((char *)&data_021aa130);
-        data_021aa040.value = data_021a63d0.current->id;
+        data_021aa040.value = gOsThreadInfo.current->id;
         data_021aa064.value = 1;
     }
     callback = data_021aa464[n - 1];

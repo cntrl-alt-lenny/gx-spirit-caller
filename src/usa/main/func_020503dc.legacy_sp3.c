@@ -3,7 +3,7 @@
 extern int func_020467c0(void);
 extern void *func_02046778(int i);
 extern void *func_020466f4(int i);
-extern void func_0204ffe0(int a0, int a1);
+extern void DwcMatch_Fail(int a0, int a1);
 extern void func_020500a4(void);
 extern void func_0204c398(int state);
 extern int strtoul(char *s, int end, int base);
@@ -23,50 +23,50 @@ void func_020503dc(int unused, Obj020624cc *obj, int a, int b, int amount, char 
     int value;
     void *entry;
     void *ptr;
-    if (!func_0204987c() || func_0204987c()->state != 7 || func_0204987c()->unk1a1 != 0) {
+    if (!DwcMatch_GetWork() || DwcMatch_GetWork()->state != 7 || DwcMatch_GetWork()->unk1a1 != 0) {
         func_02062710(obj,data_020ff980,-1);
         return;
     }
     slot = func_020467c0();
     if (slot == -1) {
         func_02062710(obj,data_020ff98c,-1);
-        func_0204ffe0(6,0xfffeabc4);
+        DwcMatch_Fail(6,0xfffeabc4);
         return;
     }
-    base = func_0204987c();
-    if (a != WORD((char *)base + func_0204987c()->count*4,0x208) ||
-        (base = func_0204987c(), b != HALF((char *)base + func_0204987c()->count*2,0x288))) {
-        if (*(unsigned char *)text != 0 && (value = strtoul(text,0,10), other = func_0204987c(), value == WORD((char *)other + func_0204987c()->count*4,0xf4))) {
-                base = func_0204987c();
-                WORD((char *)base + func_0204987c()->count*4,0x208) = a;
-                base = func_0204987c();
-                HALF((char *)base + func_0204987c()->count*2,0x288) = b;
+    base = DwcMatch_GetWork();
+    if (a != WORD((char *)base + DwcMatch_GetWork()->count*4,0x208) ||
+        (base = DwcMatch_GetWork(), b != HALF((char *)base + DwcMatch_GetWork()->count*2,0x288))) {
+        if (*(unsigned char *)text != 0 && (value = strtoul(text,0,10), other = DwcMatch_GetWork(), value == WORD((char *)other + DwcMatch_GetWork()->count*4,0xf4))) {
+                base = DwcMatch_GetWork();
+                WORD((char *)base + DwcMatch_GetWork()->count*4,0x208) = a;
+                base = DwcMatch_GetWork();
+                HALF((char *)base + DwcMatch_GetWork()->count*2,0x288) = b;
         } else {
             func_02062710(obj,data_020ff998,-1);
             return;
         }
     }
-    base = func_0204987c();
+    base = DwcMatch_GetWork();
     WORD(base,0x184) = 0;
     WORD(base,0x188) = 0;
-    if (!func_0206271c(obj,*(void **)((char *)func_0204987c()+8))) {
-        func_0204ffe0(6,0xfffec5e6);
+    if (!func_0206271c(obj,*(void **)((char *)DwcMatch_GetWork()+8))) {
+        DwcMatch_Fail(6,0xfffec5e6);
         return;
     }
     func_020500a4();
-    if (func_0204987c()->count == 0) {
+    if (DwcMatch_GetWork()->count == 0) {
         value = amount >> 1;
         if (value >= 0xffff) value = 0xffff;
-        func_0204987c()->unk1a8 = value;
+        DwcMatch_GetWork()->unk1a8 = value;
     }
     ptr = func_02046778(slot);
     entry = func_020466f4(slot);
     *(Obj020624cc **)ptr = obj;
-    base = func_0204987c();
+    base = DwcMatch_GetWork();
     base->count++;
     BYTE(entry,0) = slot;
-    base = func_0204987c();
-    BYTE(entry,1) = BYTE((char *)base + (func_0204987c()->count-1),0x2c8);
+    base = DwcMatch_GetWork();
+    BYTE(entry,1) = BYTE((char *)base + (DwcMatch_GetWork()->count-1),0x2c8);
     HALF(entry,2) = 0;
     WORD(entry,4) = 0;
     func_02062458(obj,(int)entry);

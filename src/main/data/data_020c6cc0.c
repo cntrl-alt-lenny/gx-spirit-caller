@@ -1,7 +1,7 @@
 /* data_020c6cc0 (28 bytes, 4-aligned): file/archive path string.
  * "/Duel2D/wf_icons16.LZ5bg" (24 chars + NUL, zero-padded to 28 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_0202c9c0 (relocs.txt from:0x0202cc84 kind:load
+ * Reader(s): CardText_SetVisible (relocs.txt from:0x0202cc84 kind:load
  * to:0x020c6cc0).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6cc0-0x020c6cdc.

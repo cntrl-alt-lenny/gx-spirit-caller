@@ -3,14 +3,14 @@ typedef struct {
 } Table;
 
 extern Table data_020b5ae8;
-extern int func_0201942c(int id);
-extern char *func_0202c0c0(int id);
+extern int Duelist_IsSpirit(int id);
+extern char *GameText_Get(int id);
 
 char *func_02019494(int id, int alt) {
     Table t = data_020b5ae8;
     int base;
 
-    if (func_0201942c(id) != 0) {
+    if (Duelist_IsSpirit(id) != 0) {
         return t.v[id - 0x4c];
     }
     base = 0x578;
@@ -25,5 +25,5 @@ char *func_02019494(int id, int alt) {
         id = 0x3a;
         break;
     }
-    return func_0202c0c0(base + id);
+    return GameText_Get(base + id);
 }

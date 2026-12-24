@@ -10,14 +10,14 @@ typedef struct {
     int user;                                       /* +0x40 */
 } State;
 
-extern State *data_0219dc80;
+extern State *gDwcFriends;
 
 void func_02048bc0(Entry *table, int index, int arg) {
-    if (data_0219dc80 == 0) {
+    if (gDwcFriends == 0) {
         return;
     }
     MI_CpuFill8(&table[index], 0, 0xc);
-    if (data_0219dc80->on_clear != 0) {
-        data_0219dc80->on_clear(index, arg, data_0219dc80->user);
+    if (gDwcFriends->on_clear != 0) {
+        gDwcFriends->on_clear(index, arg, gDwcFriends->user);
     }
 }

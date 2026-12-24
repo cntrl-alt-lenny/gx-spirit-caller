@@ -1,9 +1,9 @@
 typedef struct { unsigned packed; unsigned pad; unsigned short value; char pad2[6]; unsigned flags; } Slot;
 typedef struct { char pad[0x30]; Slot slots[5]; char tail[0x7d4]; } Bank;
 extern char data_ov002_022cf16c[];
-extern int func_ov002_021b9ecc(int player, int slot);
-extern void func_ov002_021df62c(int arg0, int arg1, int idx);
-extern int func_ov002_021dec2c(int p, int slot, int q, unsigned short v);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern void Ov002_QueueCardActivation(int arg0, int arg1, int idx);
+extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
 int func_ov002_02263b54(int self) {
     int k;
     for (k = 0; k < 2; k++) {
@@ -12,7 +12,7 @@ int func_ov002_02263b54(int self) {
         int i;
         
         for (i = 0; i <= 4; i++) {
-            int id = func_ov002_021b9ecc(player, i);
+            int id = Ov002_GetSlotCardId(player, i);
             unsigned flags = base->slots[i].flags;
             if ((flags >> 4) & 1) {
                 unsigned value = base->slots[i].value;
@@ -24,8 +24,8 @@ int func_ov002_02263b54(int self) {
                     char *p = (char *)base + 0x30;
                     p = p + i * 20;
                     unsigned w = *(unsigned *)p;
-                    func_ov002_021df62c(player, i, ((w << 2) >> 24) * 2 + ((w << 18) >> 31));
-                    func_ov002_021dec2c(player, i, 0, 0);
+                    Ov002_QueueCardActivation(player, i, ((w << 2) >> 24) * 2 + ((w << 18) >> 31));
+                    Ov002_SendSlotToGraveByCardId(player, i, 0, 0);
                     return 0;
                 }
             }

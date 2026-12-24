@@ -5,8 +5,8 @@
  *   mov r0, #1; pop
  */
 
-extern void func_ov002_021f48e0(void *self, int arg);
-extern void func_ov002_021f495c(void *self, int arg);
+extern int func_ov002_021f48e0(void *self, int arg);
+extern int func_ov002_021f495c(void *self, int arg);
 
 int func_ov002_021f83d8(void *self, int arg) {
     func_ov002_021f48e0(self, arg);

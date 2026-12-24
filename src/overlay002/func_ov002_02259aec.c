@@ -1,5 +1,5 @@
 extern int func_ov002_021e30b4(int a, int b, int c);
-extern int func_ov002_021d5c50(int a, int b, int c, int d);
+extern void Ov002_QueueUpdateEffectNodeToClear(int a, int b, int c, int d);
 
 int func_ov002_02259aec(int arg0, int arg1, int arg2) {
     unsigned packed;
@@ -9,6 +9,6 @@ int func_ov002_02259aec(int arg0, int arg1, int arg2) {
     result = func_ov002_021e30b4(packed, (unsigned short)arg2, 0);
     if (result == 0)
         return 0;
-    func_ov002_021d5c50(arg0, 0xb, 0x1a04, arg2);
+    Ov002_QueueUpdateEffectNodeToClear(arg0, 0xb, 0x1a04, arg2);
     return 1;
 }

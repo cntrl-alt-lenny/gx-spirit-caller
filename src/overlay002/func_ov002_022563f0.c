@@ -5,7 +5,7 @@ extern char data_ov002_022d016c[];
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022ce288[];
 extern int func_ov002_021b9e00(int arg0, int arg1);
-extern int func_ov002_021de480(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_022563f0(void) {
     int a, j, i;
     for (i = 0; i < 2; i++) {
@@ -21,7 +21,7 @@ int func_ov002_022563f0(void) {
                 if (((flags >> 6) & 1) == 0 &&
                     ((((flags >> 1) | (flags >> 2)) & 1) == 0 || *(int *)(data_ov002_022ce288 + 0x484) != 0)) {
                     if (func_ov002_021b9e00(a, j) == 0) {
-                        func_ov002_021de480(a, j, 0, 0);
+                        Ov002_DestroySlotByCardId(a, j, 0, 0);
                         return 1;
                     }
                 }

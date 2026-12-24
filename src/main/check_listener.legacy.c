@@ -22,7 +22,7 @@ typedef struct {
     node_t *head;
 } list_t;
 
-extern list_t data_021a63d0;
+extern list_t gOsThreadInfo;
 
 sub_t *check_listener(void *r0, void *r1) {
     sub_t *ip;
@@ -30,7 +30,7 @@ sub_t *check_listener(void *r0, void *r1) {
     unsigned short r5, r4;
     unsigned int r2;
 
-    cur = data_021a63d0.head;
+    cur = gOsThreadInfo.head;
     while (cur != 0) {
         ip = cur->fa4;
         if (ip == 0) {

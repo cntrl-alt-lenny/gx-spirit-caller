@@ -18,8 +18,8 @@ typedef struct {
 } Config;
 typedef struct { u64 seed, multiplier, increment; } Random;
 extern Random data_0219ee5c;
-extern void *(*data_0219ee00)(u32);
-extern Callback data_0219ee2c;
+extern void *(*gCpsAlloc)(u32);
+extern Callback gCpsFree;
 extern void (*data_0219ee04)(void);
 extern int (*data_0219ee34)(void);
 extern int data_0219edfc, data_0219ee20, data_0219ee10;
@@ -33,8 +33,7 @@ typedef struct T T;
 extern T data_0219f098, data_0219efd8;
 extern int data_021a0620[], data_0219fe20[];
 extern int data_02101dc0;
-/* The original supplies an unused address to this empty, unprototyped callee. */
-extern void func_02000b60();
+extern void func_02000b60(void *unused0);
 /* Empty fallback shared by the callback slots, defined without a prototype. */
 extern void empty_func();
 extern int default_link_is_on(void);
@@ -63,11 +62,11 @@ void CPS_Startup(Config *p) {
         initRandom(&data_0219ee5c, OS_GetTick());
     }
     if (p->alloc && p->free) {
-        data_0219ee00 = p->alloc;
-        data_0219ee2c = p->free;
+        gCpsAlloc = p->alloc;
+        gCpsFree = p->free;
     } else {
-        data_0219ee00 = (void *(*)(u32))empty_func;
-        data_0219ee2c = empty_func;
+        gCpsAlloc = (void *(*)(u32))empty_func;
+        gCpsFree = empty_func;
     }
     data_0219edfc = p->mode;
     if (p->limit) data_0219ede8 = p->limit;

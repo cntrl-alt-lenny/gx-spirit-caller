@@ -3,10 +3,10 @@
 extern int data_ov002_022cdc78[];
 extern int func_ov002_022806a4(int a, int b, int c);
 extern int func_ov002_0227ee34(int a, int b);
-extern int func_0202b8f0(int id);
-extern int func_0202b920(int id);
-extern int func_0202de9c(int id);
-extern int func_0202f9e8(int id);
+extern int Card_GetAttack(int id);
+extern int Card_GetDefence(int id);
+extern int Card_GetFrame(int id);
+extern int Card_GetFlipKind(int id);
 extern void func_ov002_02280a1c(int side, int *out1, int *out0, int flag);
 
 int func_ov002_02293418(struct Ov002Self *self)
@@ -22,7 +22,7 @@ int func_ov002_02293418(struct Ov002Self *self)
     if (func_ov002_0227ee34(self->f0, *(int *)((char *)data_ov002_022cdc78 + 8)) != 0)
         goto fail;
 
-    id = ((struct Ov002Slot *)func_ov002_021afb74())->id;
+    id = ((struct Ov002Slot *)Ov002_GetChosenListCard())->id;
 
     {
         int f0 = self->f0;
@@ -48,21 +48,21 @@ gt1536:
     }
 
 a0:
-    val = func_0202b920(id);
+    val = Card_GetDefence(id);
     goto f0;
 b0:
     {
         int r;
-        if (func_0202b8f0(id) > func_0202b920(id)) {
-            r = func_0202b8f0(id);
+        if (Card_GetAttack(id) > Card_GetDefence(id)) {
+            r = Card_GetAttack(id);
         } else {
-            r = func_0202b920(id);
+            r = Card_GetDefence(id);
         }
         val = r;
     }
     goto f0;
 e4:
-    val = func_0202b8f0(id);
+    val = Card_GetAttack(id);
 
 f0:
     func_ov002_02280a1c(1 - self->b0, &out1, &out0, 0);
@@ -79,9 +79,9 @@ f0:
     }
     if (val <= 1000)
         goto fail;
-    if (func_0202de9c(id) == 0)
+    if (Card_GetFrame(id) == 0)
         goto fail;
-    if (func_0202f9e8(id) != 0)
+    if (Card_GetFlipKind(id) != 0)
         goto fail;
 
 success:

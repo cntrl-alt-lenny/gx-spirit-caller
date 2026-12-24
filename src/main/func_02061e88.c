@@ -12,12 +12,12 @@ struct Obj02061e88 {
 
 extern char data_021014dc[];
 extern char data_021014e4[];
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern void func_02064aa0(Obj02061e88 *self);
 
 int func_02061e88(Obj02061e88 *self) {
     if (self == 0) {
-        func_020a6d54(data_021014dc, data_021014e4, 0, 0x1b);
+        Assert_Fail(data_021014dc, data_021014e4, 0, 0x1b);
     }
     if (self == 0) {
         return 1;

@@ -1,6 +1,6 @@
-extern int func_ov002_021b97d4(int sign, unsigned short lo);
+extern int Ov002_FindCopyByCardId(int sign, unsigned short lo);
 extern int func_ov002_021fd81c(int a, int b, int c);
-extern int func_ov002_021e2e80(int a, int b, int c, int d);
+extern void func_ov002_021e2e80(int a, int b, int c, int d);
 
 int func_ov002_021e30b4(int arg0, int arg1, int arg2) {
     int result;
@@ -12,7 +12,7 @@ int func_ov002_021e30b4(int arg0, int arg1, int arg2) {
 
         sign = ((unsigned)arg0 & 0x80000000) >> 31;
         lo = (unsigned short)arg0;
-        r = func_ov002_021b97d4(sign, lo);
+        r = Ov002_FindCopyByCardId(sign, lo);
         arg1 = (unsigned short)r;
     }
     result = func_ov002_021fd81c(arg0, arg1, arg2);

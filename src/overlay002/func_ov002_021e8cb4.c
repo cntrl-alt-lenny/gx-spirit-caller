@@ -2,7 +2,7 @@
 
 struct Self { unsigned short f0, f2; unsigned short pad:6; unsigned short tag:9; unsigned short rest:1; };
 
-extern unsigned int func_0202b878(int id);
+extern unsigned int Card_GetType(int id);
 extern int func_ov002_021c1ef0(struct Self *, int, int);
 extern int func_ov002_021c2084(struct Self *, int, int, int);
 int func_ov002_021e8cb4(struct Self *self, int player, int idx) {
@@ -12,7 +12,7 @@ int func_ov002_021e8cb4(struct Self *self, int player, int idx) {
     if (idx < 5 || idx > 10) return 0;
     if (data_ov002_022cf16c.players[player & 1].slots[idx].active != 0) {
         if (((data_ov002_022cf16c.players[player & 1].slots[idx].flags >> 9) & 1) == 0) {
-            if (func_0202b878(id) == 0x17) return 0;
+            if (Card_GetType(id) == 0x17) return 0;
         }
     }
     if (data_ov002_022cf16c.players[player & 1].slots[idx].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[idx].card.player == self->tag) return 0;

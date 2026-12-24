@@ -1,6 +1,6 @@
 extern char *GetSystemWork(void);
-extern int func_02019604(int i);
-extern int func_0201a170(int a);
+extern int Duelist_GetDuelCount(int i);
+extern int Spirit_GetEffect(int a);
 
 extern signed char data_020b5b80[];
 
@@ -13,8 +13,8 @@ int func_020197ac(int i) {
     field3 = entry[3];
     if (field3 == 0) return 0;
 
-    if (field3 + func_02019604(i) + func_0201a170(0xb) >= 100) {
+    if (field3 + Duelist_GetDuelCount(i) + Spirit_GetEffect(0xb) >= 100) {
         return 100;
     }
-    return field3 + func_02019604(i) + func_0201a170(0xb);
+    return field3 + Duelist_GetDuelCount(i) + Spirit_GetEffect(0xb);
 }

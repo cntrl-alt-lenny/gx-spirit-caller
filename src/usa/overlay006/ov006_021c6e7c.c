@@ -1,11 +1,6 @@
-/* func_ov006_021c6e7c: u32 setter at offset 0x50, return 1.
- *
- *     str r1, [r0, #0x50]
- *     mov r0, #0x1
- *     bx  lr
- */
+#include "../game/ov006_core.h"
 
-int func_ov006_021c6e7c(void *obj, int value) {
-    *(int *)((char *)obj + 0x50) = value;
+int Ov006_SetInfoOwned(PackInfo *info, int owned) {
+    info->owned = owned;
     return 1;
 }

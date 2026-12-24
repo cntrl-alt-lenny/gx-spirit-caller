@@ -11,7 +11,7 @@ typedef struct {
     int pad[31];
     unsigned char *widths[9];
 } Font;
-extern Font data_02102b9c;
+extern Font gTextSettings;
 static inline int charWidth(unsigned char *widths, int ch) {
     return (widths[ch >> 1] >> ((ch & 1) << 2)) & 15;
 }
@@ -42,11 +42,11 @@ void func_02003f50(Text *ctx, char *text, int a2, int x, int y, int size, void (
     right = ctx->right;
     bottom = ctx->bottom;
     switch (size) {
-    case 8: widths = data_02102b9c.widths[0]; break;
-    case 10: widths = data_02102b9c.widths[2]; break;
-    case 12: widths = data_02102b9c.widths[4]; break;
-    case 14: widths = data_02102b9c.widths[6]; break;
-    case 16: widths = data_02102b9c.widths[8]; break;
+    case 8: widths = gTextSettings.widths[0]; break;
+    case 10: widths = gTextSettings.widths[2]; break;
+    case 12: widths = gTextSettings.widths[4]; break;
+    case 14: widths = gTextSettings.widths[6]; break;
+    case 16: widths = gTextSettings.widths[8]; break;
     }
     ctx->end = 0;
     ctx->overflow = 0;
@@ -79,7 +79,7 @@ void func_02003f50(Text *ctx, char *text, int a2, int x, int y, int size, void (
             if (c >= 48 && c <= 57) {
                 int col = (15 - (c - 48)) & 15;
                 text = p + 1;
-                data_02102b9c.colour = col;
+                gTextSettings.colour = col;
                 ctx->color = col;
                 continue;
             }

@@ -1,8 +1,7 @@
-/* func_02065f78: if *a0 != -1 free it (func_02054e70); reset *a0 = -1, a0->f16 = 4. */
-extern void func_02054e70(int);
-int func_02065f78(int *a0){
-    if (*a0 != -1) func_02054e70(*a0);
+/* func_02065f78: if *a0 != -1 free it (Gs_CloseSocket); reset *a0 = -1, a0->f16 = 4. */
+extern int Gs_CloseSocket(int);
+void func_02065f78(int *a0){
+    if (*a0 != -1) Gs_CloseSocket(*a0);
     *a0 = -1;
     a0[4] = 4;
-    return 4;
 }

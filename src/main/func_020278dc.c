@@ -49,7 +49,7 @@ typedef struct {
 extern int func_02027e44(Obj *o);
 extern int func_02027ee4(Obj *p);
 extern int func_02028024(Obj *o);
-extern int func_0201d47c(Sub *o);
+extern int GraphicsLoad_Init(Sub *o);
 extern unsigned int func_0208cc08(void);
 
 #define REG16(addr) (*(u16 *)(addr))
@@ -125,7 +125,7 @@ int func_020278dc(Obj *o, Request *r) {
     }
     func_02028024(o);
     func_02027ee4(o);
-    func_0201d47c(&o->sub);
+    GraphicsLoad_Init(&o->sub);
     o->sub.x = o->pos.x >> 4;
     o->sub.y = o->pos.y >> 4;
     o->sub.w8 = 0;

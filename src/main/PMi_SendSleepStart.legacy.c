@@ -6,7 +6,7 @@
 
 #include <nitro/pm.h>
 
-extern void PMi_SetLCDPower(int a0, int a1, int a2, int a3);
+extern int PMi_SetLCDPower(int a0, int a1, int a2, int a3);
 
 extern volatile int data_021a83d0;
 extern volatile int data_021a83d4;

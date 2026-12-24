@@ -16,7 +16,7 @@ int Ov017_AddNumberSprites(ClosetMenu *menu, int number, int x, int y, int digit
             sprite.attr2 = attr2;
             sprite.attr01 = attr0 | ATTR01_X(x);
             number = number / 10;
-            MIi_CpuCopy16(&sprite, func_02005d90(ENGINE_SUB, 0), SPRITE_SIZE);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
         } while (number > 0);
     } else {
         attr0 = ATTR01_Y(y) | ATTR01_16X16;
@@ -27,7 +27,7 @@ int Ov017_AddNumberSprites(ClosetMenu *menu, int number, int x, int y, int digit
             number = number / 10;
             x -= 8;
             sprite.attr01 = attr0 | ATTR01_X(x);
-            MIi_CpuCopy16(&sprite, func_02005d90(ENGINE_SUB, 0), SPRITE_SIZE);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
         } while (--digits > 0);
     }
     return x;

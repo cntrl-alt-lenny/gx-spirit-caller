@@ -1,6 +1,4 @@
-/* GetSystemWork (was func_02018af4): rename-cascade pilot.
- *
- * Returns the address of the arm9 main system state singleton at
+/* Returns the address of the arm9 main system state singleton at
  * `data_02104e78` — a 0x92c-byte BSS structure accessed by 189
  * callers across main for system-level state (flags, mode bits,
  * subsystem handles, per-frame counters). The satellites shipped

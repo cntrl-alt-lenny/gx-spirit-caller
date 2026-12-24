@@ -82,7 +82,7 @@ M2CTX_SCRIPT = ROOT / "tools" / "m2ctx.py"
 VENV_PY = ROOT / ".venv_permuter" / "bin" / "python"
 
 _SYM_RE = re.compile(
-    r"^(func_(?:ov\d+_)?[0-9a-f]{8}) kind:function\((arm|thumb),size=0x([0-9a-f]+)\)"
+    r"^(\S+) kind:function\((arm|thumb),size=0x([0-9a-f]+)\)"
     r" addr:0x([0-9a-f]+)"
 )
 
@@ -116,24 +116,19 @@ def _symbols_files(region: str) -> list[Path]:
 
 
 def resolve_symbol(region: str, target: str, module_hint: str | None = None) -> dict:
-    """Resolve a func name or address to {name, addr, isa, module}.
+    """Resolve a function's name or address to {name, addr, isa, module}.
 
-    `target` is either `func_…` (globally unique) or a hex address
-    (`0x…` or bare hex). Addresses can be AMBIGUOUS — overlapping
-    overlays share an address space (gotcha 18) — so an address that
+    `target` is a function's symbol, `func_…` or a real name, or else a
+    hex address (`0x…` or bare hex). Addresses can be AMBIGUOUS — overlapping
+    overlays share an address space (gotcha 18) — so a target that
     matches more than one module fails loudly unless `module_hint`
-    selects one (or the func_ name is used instead).
+    selects one (or the name is used instead).
     """
-    want_name = target if target.startswith("func_") else None
-    want_addr = None
-    if want_name is None:
-        try:
-            want_addr = int(target, 16)
-        except ValueError as exc:
-            raise FeedError(
-                f"target {target!r} is neither a func_ name nor a hex address"
-            ) from exc
-    hits = []
+    try:
+        want_addr = int(target, 16)
+    except ValueError:
+        want_addr = None
+    by_name, by_addr = [], []
     for sf in _symbols_files(region):
         # Windows paths use backslashes, while the same repository layout
         # is conventionally written with forward slashes in diagnostics.
@@ -147,19 +142,23 @@ def resolve_symbol(region: str, target: str, module_hint: str | None = None) -> 
             if not m:
                 continue
             name, isa, addr = m.group(1), m.group(2), int(m.group(4), 16)
-            if (want_name and name == want_name) or (want_addr is not None and addr == want_addr):
-                hits.append({"name": name, "addr": addr, "isa": isa, "module": module})
+            found = {"name": name, "addr": addr, "isa": isa, "module": module}
+            if name == target:
+                by_name.append(found)
+            elif addr == want_addr:
+                by_addr.append(found)
+    hits = by_name or by_addr       # a name such as `face` is a name first
     if not hits:
         raise FeedError(
             f"{target!r} not found as a function in config/{region}/**/symbols.txt"
             + (f" module {module_hint}" if module_hint else "")
-            + " (is it already matched / renamed, or the wrong region?)"
+            + " (is it renamed, or the wrong region?)"
         )
     if len(hits) > 1:
         mods = ", ".join(sorted(h["module"] for h in hits))
         raise FeedError(
-            f"address {target} is ambiguous across overlapping modules ({mods}); "
-            f"pass --module <ovNNN> or use the func_ name to disambiguate"
+            f"{target} is ambiguous across overlapping modules ({mods}); "
+            f"pass --module <ovNNN> or use the name to disambiguate"
         )
     return hits[0]
 
@@ -567,7 +566,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="Emit m2c-ready GNU-as (.s) for a dsd-delinked function.",
     )
-    ap.add_argument("target", help="function name (func_…) or hex address (0x…)")
+    ap.add_argument("target", help="function name (func_… or a real one) or hex address (0x…)")
     ap.add_argument("--version", default="eur", choices=VALID_REGIONS,
                     help="region whose config + delinks to use (default eur)")
     ap.add_argument("--obj", default=None,

@@ -2,7 +2,7 @@
  * field at byte offset 0x2264.
  *
  *   ldr base; ldr [base]; add #0x2000; str #0xaaa082 -> [.,#0x264]
- *   -> (*data_021a07ac)->field_2264 = 0xaaa082;
+ *   -> (*gWcmWork)->field_2264 = 0xaaa082;
  */
 
 typedef struct {
@@ -10,8 +10,8 @@ typedef struct {
     int field_2264;   /* +0x2264 */
 } Singleton3;
 
-extern Singleton3 *data_021a07ac;
+extern Singleton3 *gWcmWork;
 
 void WcmInitOption(void) {
-    data_021a07ac->field_2264 = 0xaaa082;
+    gWcmWork->field_2264 = 0xaaa082;
 }

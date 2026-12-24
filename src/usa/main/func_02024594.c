@@ -1,10 +1,10 @@
 /* func_02024594: null-guard on *p; then test bit 2 of the u16 flags
  * at p+0x16a. bit set -> func_020259bc(p), else func_0202649c(p);
  * then clear *p, return 1. (h<<29)>>31 isolates bit 2, matching
- * the func_02018b24 single-bit extract idiom; the +0x100/+0x6a
+ * the SysWork_IsGameCleared single-bit extract idiom; the +0x100/+0x6a
  * address split is forced (0x16a exceeds the ldrh imm range). */
-extern void func_020259bc(void *p);
-extern void func_0202649c(void *p);
+extern int func_020259bc(void *p);
+extern int func_0202649c(void *p);
 
 int func_02024594(void *p) {
     unsigned short h;

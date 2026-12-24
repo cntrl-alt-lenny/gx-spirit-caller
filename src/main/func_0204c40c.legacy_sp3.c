@@ -1,7 +1,7 @@
 #include <nitro/os_time.h>
 
-extern void *func_020498f0(void);
-extern void func_020498dc(int);
+extern void *DwcMatch_GetWork(void);
+extern void DwcMatch_SetState(int);
 extern int func_02049038(int, char *, char *);
 extern int func_02049120(int);
 extern int func_0204ab88(int);
@@ -10,7 +10,6 @@ extern int func_0204b0d0(int);
 extern void func_0204bb5c(int, int);
 extern void func_0204bf00(void);
 extern int func_0204cf7c(int, int, int);
-/* The original caller tests r0; the existing void definition omits the forwarded result. */
 extern int func_0204d438(int);
 extern int func_0204ead0(unsigned char, void *, int, int, const int *, int);
 extern void func_0204f280(void);
@@ -23,12 +22,12 @@ typedef struct F02068f54 F02068f54;
 extern void func_02068f54(F02068f54 *);
 extern char data_020ff9c4[];
 extern unsigned char data_0219dc8c[];
-#define B(o) (*(unsigned char *)((char *)func_020498f0()+(o)))
-#define W(o) (*(int *)((char *)func_020498f0()+(o)))
-#define P(o) (*(void **)((char *)func_020498f0()+(o)))
-#define A(o) ((int *)((char *)func_020498f0()+(o)))
-#define H(o) ((unsigned short *)((char *)func_020498f0()+(o)))
-#define C(o) ((unsigned char *)func_020498f0()+(o))
+#define B(o) (*(unsigned char *)((char *)DwcMatch_GetWork()+(o)))
+#define W(o) (*(int *)((char *)DwcMatch_GetWork()+(o)))
+#define P(o) (*(void **)((char *)DwcMatch_GetWork()+(o)))
+#define A(o) ((int *)((char *)DwcMatch_GetWork()+(o)))
+#define H(o) ((unsigned short *)((char *)DwcMatch_GetWork()+(o)))
+#define C(o) ((unsigned char *)DwcMatch_GetWork()+(o))
 
 void func_0204c40c(unsigned int action) {
     int values[5];
@@ -38,7 +37,7 @@ void func_0204c40c(unsigned int action) {
     switch (action) {
     case 0:
         if (B(0x1a4) < B(0xd)-1) {
-            func_020498dc(13);
+            DwcMatch_SetState(13);
             values[0] = A(0xf4)[B(0x1a4)+1];
             values[1] = B(0x1a4)+1;
             values[2] = C(0x2d0)[B(0x1a4)+1];
@@ -49,14 +48,14 @@ void func_0204c40c(unsigned int action) {
             B(0x17)=0;
             W(0x20)=0;
             func_020673dc(P(0x10));
-            if (B(0x15)==0) func_020498dc(3);
-            else if (B(0x15)==1) func_020498dc(4);
-            else func_020498dc(10);
+            if (B(0x15)==0) DwcMatch_SetState(3);
+            else if (B(0x15)==1) DwcMatch_SetState(4);
+            else DwcMatch_SetState(10);
             B(0x1a4)=0;
             if (B(0x15)==2 || B(0xd)==B(0x16)) {
                 if (B(0x15)==2) W(0x20c)=A(0xf4)[B(0xd)];
                 else {W(0x20c)=0; W(0xf4)=W(0x200);}
-                func_020498dc(16);
+                DwcMatch_SetState(16);
                 W(0x1d4)=0;
                 for(i=1;i<=B(0xd);i++) func_0204bb5c(C(0x2d0)[i],2);
             } else {
@@ -67,7 +66,7 @@ void func_0204c40c(unsigned int action) {
                     char *p;
                     long long t;
                     W(0xe8)=2;
-                    p=func_020498f0();
+                    p=DwcMatch_GetWork();
                     t=OS_GetTick();
                     *(int *)(p+0xec)=(int)t;
                     *(int *)(p+0xf0)=(int)(t>>32);
@@ -84,17 +83,17 @@ void func_0204c40c(unsigned int action) {
             if(B(0x15)!=2) cleanup=1;
         }
         if(W(0x1a0)!=16) {
-            if (func_0204d438(func_0204ead0(8,((void **)((char *)func_020498f0()+0xf4))[B(0xd)],A(0x24)[B(0xd)],H(0xa4)[B(0xd)],values,count))!=0) return;
+            if (func_0204d438(func_0204ead0(8,((void **)((char *)DwcMatch_GetWork()+0xf4))[B(0xd)],A(0x24)[B(0xd)],H(0xa4)[B(0xd)],values,count))!=0) return;
             B(0x3cd)=0;
         }
         break;
     case 1:
-        func_020498dc(1);
+        DwcMatch_SetState(1);
         if(B(0x15)==3) W(0x20c)=A(0xf4)[B(0xd)];
         cleanup=1;
         break;
     case 2:
-        func_020498dc(1);
+        DwcMatch_SetState(1);
         if(B(0x15)==0 || B(0x15)==1) {B(0x17)=1;W(0x20)=W(0x200);}
         func_0204b0a8();
         if(B(0xd)>1) {
@@ -102,7 +101,7 @@ void func_0204c40c(unsigned int action) {
         }
         break;
     case 3:
-        func_020498dc(1);
+        DwcMatch_SetState(1);
         func_0204b0a8();
         W(0x20c)=0;
         cleanup=1;
@@ -113,7 +112,7 @@ void func_0204c40c(unsigned int action) {
             int zero = W(0x20c)==0;
 
             int key;
-            char *p=func_020498f0();
+            char *p=DwcMatch_GetWork();
             key=func_02049120(W(0x20c));
             (*(void (**)(int,int,int,int,int,int))(p+0x464))(0,0,zero,0,key,W(0x468));
         }
@@ -124,8 +123,8 @@ void func_0204c40c(unsigned int action) {
             if(B(0x15)==2) {
                 if(func_0204ab88(func_0204f820())!=0) return;
                 if(data_0219dc8c[0]==1) data_0219dc8c[1]=1;
-                func_020498dc(10);
-            } else func_020498dc(1);
+                DwcMatch_SetState(10);
+            } else DwcMatch_SetState(1);
             W(0x20c)=0;
         }
         B(0x1a9)=0;

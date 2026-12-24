@@ -1,7 +1,7 @@
-/* func_02018a2c: minimal pass-through thunk to func_0201969c. */
+/* func_02018a2c: minimal pass-through thunk to SysWork_GetDuelist. */
 
-extern int func_0201969c(void);
+extern int SysWork_GetDuelist(void);
 
 int func_02018a2c(void *p) {
-    return func_0201969c();
+    return SysWork_GetDuelist();
 }

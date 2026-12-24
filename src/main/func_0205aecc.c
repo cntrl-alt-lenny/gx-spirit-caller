@@ -11,8 +11,8 @@ typedef struct {
     int x458;
 } Session;
 
-extern int func_02058070(void *ctx, void *buf, char *s);
-extern void func_02058038(void *a0, void *a1, int a2);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern int Gpi_AppendInt(void *a0, void *a1, int a2);
 extern char data_021009ac[];
 extern char data_021009c4[];
 extern char data_021007bc[];
@@ -21,17 +21,17 @@ int func_0205aecc(Session **pp, void *out) {
     Session *s = *pp;
 
     if (s->x448 > 0) {
-        func_02058070(pp, out, data_021009ac);
-        func_02058038(pp, out, s->x198);
-        func_02058070(pp, out, s->x440);
-        func_02058070(pp, out, data_021007bc);
+        Gpi_AppendString(pp, out, data_021009ac);
+        Gpi_AppendInt(pp, out, s->x198);
+        Gpi_AppendString(pp, out, s->x440);
+        Gpi_AppendString(pp, out, data_021007bc);
         s->x448 = 0;
     }
     if (s->x458 > 0) {
-        func_02058070(pp, out, data_021009c4);
-        func_02058038(pp, out, s->x198);
-        func_02058070(pp, out, s->x450);
-        func_02058070(pp, out, data_021007bc);
+        Gpi_AppendString(pp, out, data_021009c4);
+        Gpi_AppendInt(pp, out, s->x198);
+        Gpi_AppendString(pp, out, s->x450);
+        Gpi_AppendString(pp, out, data_021007bc);
         s->x458 = 0;
     }
     return 0;

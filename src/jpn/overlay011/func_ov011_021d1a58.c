@@ -1,27 +1,27 @@
-/* func_ov011_021d1a58: if the view is settled (func_ov011_021cef9c is false)
+/* Ov011_IsStillWalking: if the view is settled (Ov011_HasArrived is false)
  * return 1; otherwise run the three settle passes and return 0.
  *
  *     stmdb sp!, {r3, lr}
- *     bl    func_ov011_021cef9c
+ *     bl    Ov011_HasArrived
  *     cmp   r0, #0x0
  *     moveq r0, #0x1
  *     ldmeqia sp!, {r3, pc}
- *     bl    func_ov011_021cef84
- *     bl    func_ov011_021cc734
- *     bl    func_ov011_021cdad0
+ *     bl    Ov011_EndWalking
+ *     bl    Ov011_SpendPathTime
+ *     bl    Ov011_ClearPath
  *     mov   r0, #0x0
  *     ldmia sp!, {r3, pc}
  */
 
-extern int func_ov011_021cef9c(void);
-extern void func_ov011_021cef84(void);
-extern void func_ov011_021cc734(void);
-extern void func_ov011_021cdad0(void);
+extern int Ov011_HasArrived(void);
+extern void Ov011_EndWalking(void);
+extern void Ov011_SpendPathTime(void);
+extern void Ov011_ClearPath(void);
 
-int func_ov011_021d1a58(void) {
-    if (func_ov011_021cef9c() == 0) return 1;
-    func_ov011_021cef84();
-    func_ov011_021cc734();
-    func_ov011_021cdad0();
+int Ov011_IsStillWalking(void) {
+    if (Ov011_HasArrived() == 0) return 1;
+    Ov011_EndWalking();
+    Ov011_SpendPathTime();
+    Ov011_ClearPath();
     return 0;
 }

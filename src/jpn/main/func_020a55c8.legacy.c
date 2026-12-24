@@ -18,7 +18,6 @@ typedef struct {
     Node sentinel;
 } Context;
 extern Context *data_021a9840;
-/* The IRQ primitive returns the old mask in r0 despite its assembly C wrapper. */
 extern int func_020a5784(void);
 extern void func_02093b08(void);
 

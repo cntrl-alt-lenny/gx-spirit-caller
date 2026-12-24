@@ -1,8 +1,8 @@
-/* DWCi_BACKUPlSetWiFi: thunk — `func_02094688(a, data_0219d99c, 0xe, d)`. */
+/* DWCi_BACKUPlSetWiFi: copy 14 bytes to data_0219d99c. */
 
-extern int func_02094688(int a, void *b, int c, int d);
+extern void func_02094688(int src, void *dst, int size);
 extern char data_0219d99c[];
 
-int DWCi_BACKUPlSetWiFi(int a, int unused1, int unused2, int d) {
-    return func_02094688(a, data_0219d99c, 0xe, d);
+void DWCi_BACKUPlSetWiFi(int a) {
+    func_02094688(a, data_0219d99c, 0xe);
 }

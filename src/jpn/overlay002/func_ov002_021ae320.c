@@ -1,7 +1,7 @@
 /* func_ov002_021ae320: guarded event-trigger hub (64 band-callers).
  * If the per-slot done-flag data_ov002_022cd664[a] is unset, dispatch
  * event 0x31 (payload b) through the central event dispatcher
- * func_ov002_0229acd0; otherwise no-op. Sibling func_ov002_021ae3a4 is
+ * func_ov002_0229acd0; otherwise no-op. Sibling Ov002_AskYesNo is
  * the unguarded form (dispatch(0x31, 1, x, 0)); this one gates on the
  * done-flag array and passes code-2 = 0.
  *

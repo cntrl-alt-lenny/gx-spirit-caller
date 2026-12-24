@@ -8,12 +8,12 @@ typedef struct {
     u32 pad[5];
 } Req;
 
-extern int func_ov002_021de044(Req *r, u32 mask, int c, int d);
+extern int Ov002_MoveSlotsByEffect(Req *r, u32 mask, int c, int d);
 
 int func_ov002_021de958(int p, int slot, int q, u16 val) {
     Req r = {0};
     u32 mask = 1 << (slot + p * 16);
     r.a = val;
     r.flag = (u16)(p ^ q);
-    return (func_ov002_021de044(&r, mask, 13, 0) & mask) != 0;
+    return (Ov002_MoveSlotsByEffect(&r, mask, 13, 0) & mask) != 0;
 }

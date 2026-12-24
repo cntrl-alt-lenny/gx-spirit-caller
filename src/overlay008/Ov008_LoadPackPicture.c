@@ -9,17 +9,17 @@ void Ov008_LoadPackPicture(int row, int slot) {
     if (pack == 0) {
         return;
     }
-    if (data_021040ac.version == 0) {
+    if (gSharedState.version == 0) {
         OS_SPrintf(path, gOv008_PathPackJapanese, pack);
     } else {
         OS_SPrintf(path, data_ov008_021b2680, pack);
     }
-    func_0201d47c(&load);
-    load.file = func_02006c0c(path, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(path, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.tileOffset = TILES((slot << 4) + TILE_PACKS);
     load.useExtendedPalette = 1;
     load.extendedSlot = 7;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 }

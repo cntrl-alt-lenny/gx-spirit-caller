@@ -4,12 +4,12 @@
 typedef struct { unsigned int tag; unsigned short param; } Packed;
 typedef struct { char pad[0x1a]; unsigned short mode, value; unsigned int a, b; char tail[0xc]; } Entry;
 typedef struct { unsigned int unused; unsigned int index:3; unsigned int rest:29; } State;
-extern State data_02104e6c;
+extern State gSave;
 extern char data_ov008_021b2b60[];
 typedef struct { int pad; unsigned short index:8; unsigned short rest:8; } Selection;
 extern Selection gOv008_PackList;
 extern char gOv008_Shop[];
-extern int func_02005d90(int, int);
+extern int SpriteList_Add(int, int);
 extern void Ov008_DrawNewSign(int x,int y,int mode);
 extern void Ov008_DrawOrderedCount(int x,int y,int value);
 extern void Ov008_DrawStock(int x,int y,int value,int variant);
@@ -30,11 +30,11 @@ void Ov008_DrawPacks(void) {
         if (tile > 7) tile -= 8;
         p.param = (tile * 16 + 0x293) | 0x400;
         p.tag = (((unsigned int)(x-8) << 23) >> 7) | 0xc000a024;
-        MIi_CpuCopy16((int)&p, func_02005d90(2,0),8);
+        MIi_CpuCopy16((int)&p, SpriteList_Add(2,0),8);
         if (((Entry *)gOv008_Shop)[gOv008_PackList.index+i].value == 0) {
             p.tag = (((unsigned int)(x-8) << 23) >> 7) | 0xc000a824;
             p.param = 0x693;
-            MIi_CpuCopy16((int)&p,func_02005d90(2,0),8);
+            MIi_CpuCopy16((int)&p,SpriteList_Add(2,0),8);
         }
         Ov008_DrawNewSign(x-8,21,((Entry *)gOv008_Shop)[gOv008_PackList.index+i].mode);
         {
@@ -52,7 +52,7 @@ void Ov008_DrawPacks(void) {
     } while(i<n);
     }
     {
-        int idx = data_02104e6c.index;
+        int idx = gSave.index;
         void **items;
         if (idx != 0) idx--;
 

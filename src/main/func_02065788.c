@@ -3,7 +3,7 @@
  * field_10 = 4. */
 
 extern void *func_02065fa8(int);
-extern void func_02054e70(void *handle);
+extern int Gs_CloseSocket(void *handle);
 
 typedef struct {
     void *f0;          /* +0x0 */
@@ -16,7 +16,7 @@ void func_02065788(int arg0) {
     if (self == 0) return;
 
     if (self->f0 != (void *)-1) {
-        func_02054e70(self->f0);
+        Gs_CloseSocket(self->f0);
     }
     self->f0 = (void *)-1;
     self->field_10 = 4;

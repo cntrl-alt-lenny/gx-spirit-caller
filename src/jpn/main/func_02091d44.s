@@ -5,7 +5,7 @@
         .text
         .extern data_021a62e8
         .extern data_021a62ec
-        .extern data_021a62f0
+        .extern gOsThreadInfo
         .extern data_021a62f4
         .extern data_021a6300
         .extern data_021a63c0
@@ -92,7 +92,7 @@ OS_InitThread:
 _LIT0: .word data_021a62ec
 _LIT1: .word 0x00000000
 _LIT2: .word data_021a63c0
-_LIT3: .word data_021a62f0
+_LIT3: .word gOsThreadInfo
 _LIT4: .word 0x027e0620
 _LIT5: .word data_027e0000
 _LIT6: .word 0x00000400

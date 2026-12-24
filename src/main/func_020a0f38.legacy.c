@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
-extern unsigned char *data_021a98fc;
+extern unsigned char *gMbWork;
 extern u8 data_021026e0;
 extern void func_02094688(const void *, void *, unsigned int);
 extern void *func_020a5c80(void *, void *);
@@ -19,7 +19,7 @@ int func_020a0f38(int unused0) {
     unsigned char *base;
     void *dest;
     MI_CpuFill8(counts, 0, 16);
-    base = data_021a98fc;
+    base = gMbWork;
     for (i = 1; i <= 15; i++) {
         if (*(int *)(base + 0x14e8 + (i-1)*4) == 5)
             counts[*(s8 *)(base + 0x1526 + (i-1))]++;
@@ -46,8 +46,8 @@ int func_020a0f38(int unused0) {
     command.id = chosen;
     dest = func_020a5c80(&command, base);
     if (dest != 0)
-        func_02094688(data_021a98fc + 0x1788 + chosen * 0x5d4, dest, 0xe4);
-    return func_020a2cbc(0xea, mask, (int)data_021a98fc);
+        func_02094688(gMbWork + 0x1788 + chosen * 0x5d4, dest, 0xe4);
+    return func_020a2cbc(0xea, mask, (int)gMbWork);
 }
 
 

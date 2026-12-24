@@ -8,12 +8,12 @@ extern State data_ov002_022ce870;
 extern Packed data_ov002_022cdba8[];
 extern struct { unsigned short id:13; unsigned short rest:3; u16 other; } data_ov002_022d0170[];
 extern char data_ov002_022cf0a0[];
-extern int func_ov002_021b9a84(int unused0);
-extern int func_ov002_021b939c(int);
-extern int func_ov002_021b98d4(int player, int id);
-extern void func_ov002_021c2b74(int, u16);
+extern int Ov002_GetCardWordByCopy(int unused0);
+extern int Ov002_FindCard(int);
+extern int Ov002_FindInGrave(int player, int id);
+extern void Ov002_MoveGraveCopyToEnd(int, u16);
 extern int func_ov002_0229acd0(int,int,int,int);
-extern int func_ov002_0229c6e8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 static inline int pack(u16 hi, u16 lo) { return lo | (hi << 16); }
 void func_ov002_021d2ca0(void) {
     int flag = (data_ov002_022ce870.f0 & 0x8000) ? 1 : 0;
@@ -24,7 +24,7 @@ void func_ov002_021d2ca0(void) {
     switch(state) {
     case 0:
         {
-            Packed *p = (Packed *)func_ov002_021b9a84(id);
+            Packed *p = (Packed *)Ov002_GetCardWordByCopy(id);
             if(p) data_ov002_022cdba8[slot] = *p;
             else {
                 Packed v = {0};
@@ -35,9 +35,9 @@ void func_ov002_021d2ca0(void) {
             }
         }
         if(type == 0x10) {
-            int pos = ((int)(u16)func_ov002_021b939c(id) >> 8) & 0xff;
+            int pos = ((int)(u16)Ov002_FindCard(id) >> 8) & 0xff;
             if((unsigned int)(pos - 0xe) <= 1) {
-                Packed *p = (Packed *)func_ov002_021b9a84(id);
+                Packed *p = (Packed *)Ov002_GetCardWordByCopy(id);
                 p->b.mode = 1;
             }
             data_ov002_022ce870.active = 0;
@@ -46,19 +46,19 @@ void func_ov002_021d2ca0(void) {
         data_ov002_022ce870.state++;
         if(type == 0xe) {
             
-            if(*(int *)(data_ov002_022cf0a0 + (flag & 1)*0x868) - 1 != func_ov002_021b98d4(flag,id)) {
-                func_ov002_021c2b74(flag,(u16)id);
+            if(*(int *)(data_ov002_022cf0a0 + (flag & 1)*0x868) - 1 != Ov002_FindInGrave(flag,id)) {
+                Ov002_MoveGraveCopyToEnd(flag,(u16)id);
                 func_ov002_0229acd0(0x16,flag,type,id);
                 return;
             }
         }
     case 1:
-        if(func_ov002_0229c6e8(0x16) != 0) return;
+        if(Ov002_IsScreenCommandBusy(0x16) != 0) return;
         func_ov002_0229acd0(0x2d,flag,type,pack(slot,id));
         data_ov002_022ce870.state++;
         return;
     case 2:
-        if(func_ov002_0229c6e8(0x2d) == 0) data_ov002_022ce870.active = 0;
+        if(Ov002_IsScreenCommandBusy(0x2d) == 0) data_ov002_022ce870.active = 0;
         break;
     }
 }

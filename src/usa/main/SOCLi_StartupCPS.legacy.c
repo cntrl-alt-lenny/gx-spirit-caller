@@ -28,7 +28,7 @@ typedef struct State {
 } State;
 extern Config *data_0219ebf8;
 extern State data_0219ec0c;
-extern int data_0219ebfc, data_0219ec00, data_0219ec04, data_0219ee3c;
+extern int data_0219ebfc, data_0219ec00, data_0219ec04, gOwnIpAddress;
 extern short data_02101d84[];
 extern int SOCL_LinkIsOn(void);
 extern void SOCLi_DhcpTimeout(void);
@@ -62,7 +62,7 @@ void SOCLi_StartupCPS(void) {
     s->width = width - 0x28;
     data_02101d84[1] = height;
     data_02101d84[2] = height / 2;
-    data_0219ee3c = 0;
+    gOwnIpAddress = 0;
     if (cfg->mode) {
         data_0219ec04 = 1;
         s->mode = 0;

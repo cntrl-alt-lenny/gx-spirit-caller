@@ -7,8 +7,8 @@ typedef struct {
     int active;
     unsigned long long tick;
 } State;
-extern State *data_0219db98;
-extern int func_02045230(void);
+extern State *gDwcLogin;
+extern int Dwc_HasError(void);
 extern void func_02047978(void);
 extern void func_02048040(int, int);
 extern int func_02055f78(void **a0);
@@ -16,22 +16,22 @@ extern unsigned long long _ll_udiv(unsigned long long, unsigned int, int);
 
 void func_020480b0(void) {
     unsigned long long diff;
-    if (data_0219db98 == 0) return;
-    if (func_02045230() != 0) return;
-    switch (data_0219db98->state) {
+    if (gDwcLogin == 0) return;
+    if (Dwc_HasError() != 0) return;
+    switch (gDwcLogin->state) {
     case 1:
         func_02047978();
         break;
     case 2:
     case 3:
     case 4:
-        if (data_0219db98->object != 0 && *data_0219db98->object != 0)
-            func_02055f78(data_0219db98->object);
-        if (data_0219db98->active != 0) {
-            diff = (OS_GetTick() - data_0219db98->tick) << 6;
+        if (gDwcLogin->object != 0 && *gDwcLogin->object != 0)
+            func_02055f78(gDwcLogin->object);
+        if (gDwcLogin->active != 0) {
+            diff = (OS_GetTick() - gDwcLogin->tick) << 6;
             if (_ll_udiv(diff, 0x82ea, 0) > 0xea60) {
                 func_02048040(6, -0xee8e);
-                data_0219db98->active = 0;
+                gDwcLogin->active = 0;
             }
         }
         break;

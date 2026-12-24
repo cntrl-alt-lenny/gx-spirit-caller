@@ -1,7 +1,7 @@
-/* func_0208cb20: read u16 at data_021a6224+0xe. */
+/* func_0208cb20: read u16 at gVramBankState+0xe. */
 
-extern char data_021a6224[];
+extern char gVramBankState[];
 
 unsigned int func_0208cb20(void) {
-    return *(unsigned short *)(data_021a6224 + 0xe);
+    return *(unsigned short *)(gVramBankState + 0xe);
 }

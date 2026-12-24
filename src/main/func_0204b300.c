@@ -9,7 +9,7 @@ struct S0204b300_Obj {
     unsigned char arr_2d0[1];   /* +0x2d0 */
 };
 
-extern struct S0204b300_Obj *func_020498f0(void);
+extern struct S0204b300_Obj *DwcMatch_GetWork(void);
 
 int func_0204b300(void) {
     int inner;
@@ -22,20 +22,20 @@ int func_0204b300(void) {
 
 top:
     inner = frozen;
-    count = func_020498f0()->f_14;
+    count = DwcMatch_GetWork()->f_14;
     if (count < 0) {
         goto after_inner;
     }
 inner_loop:
-    if (outer == func_020498f0()->arr_2d0[inner]) {
+    if (outer == DwcMatch_GetWork()->arr_2d0[inner]) {
         goto after_inner;
     }
     inner++;
-    if (inner <= func_020498f0()->f_14) {
+    if (inner <= DwcMatch_GetWork()->f_14) {
         goto inner_loop;
     }
 after_inner:
-    if (inner > func_020498f0()->f_14) {
+    if (inner > DwcMatch_GetWork()->f_14) {
         goto end;
     }
     outer = (outer + 1) & 0xff;

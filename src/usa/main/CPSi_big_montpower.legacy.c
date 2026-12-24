@@ -1,8 +1,8 @@
 #include <nitro/cps_big.h>
 #include <nitro/mi.h>
 
-extern void *(*data_0219ee00)(int);
-extern void (*data_0219ee2c)(void *);
+extern void *(*gCpsAlloc)(int);
+extern void (*gCpsFree)(void *);
 extern int count_digits(short *arr, int n);
 extern void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int n, unsigned short *work);
 extern void CPSi_big_subsmall(unsigned short *out, unsigned short *in, unsigned int borrow, int count);
@@ -13,7 +13,7 @@ void CPSi_big_montpower(unsigned short *out, unsigned short *a, unsigned short *
     int k, i;
     unsigned short *p0, *p2, *p5, *p1, *p3, *p4, *p6;
     unsigned int limit;
-    p0 = data_0219ee00(n * 22);
+    p0 = gCpsAlloc(n * 22);
     if (p0 == 0) return;
     MI_CpuFill8(p0, 0, n * 22);
     p1 = p0 + n;
@@ -40,7 +40,7 @@ void CPSi_big_montpower(unsigned short *out, unsigned short *a, unsigned short *
         }
     }
     CPSi_big_montmult(out, p5, 0, n, k, mod, p1, p3, p4);
-    data_0219ee2c(p0);
+    gCpsFree(p0);
 }
 
 

@@ -9,13 +9,13 @@ struct Ov002S {
     unsigned int : 23;
 };
 
-extern int func_ov002_021b99b4(unsigned int bit, unsigned int field9);
-extern int func_ov002_021d7268(unsigned int bit, unsigned int field9, unsigned int k);
+extern int Ov002_FindInGrave(unsigned int bit, unsigned int field9);
+extern int Ov002_QueueMoveCopyGraveToDeck(unsigned int bit, unsigned int field9, unsigned int k);
 
 int func_ov002_02225420(struct Ov002S *self) {
     if (self->kind == 0x16) {
-        if (func_ov002_021b99b4(1 - self->bit0, self->f14_lo) >= 0) {
-            func_ov002_021d7268(1 - self->bit0, self->f14_lo, 1);
+        if (Ov002_FindInGrave(1 - self->bit0, self->f14_lo) >= 0) {
+            Ov002_QueueMoveCopyGraveToDeck(1 - self->bit0, self->f14_lo, 1);
         }
     }
     return 0;

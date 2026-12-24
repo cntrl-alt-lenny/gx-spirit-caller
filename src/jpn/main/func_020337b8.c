@@ -1,10 +1,3 @@
-/* CAMPAIGN-PREP candidate for func_020337b8 (main, class A) — brief 494.
- * UNVERIFIED: built-free swarm draft. The campaign drops this into src/,
- * runs ninja + objdiff, and tweaks per the risk note if <100%.
- *   recipe:     ternary->orrne/biceq branchless toggle + external tail-call (bx ip)
- *   risk:       mwcc must pick ternary->predicated form and tail-optimize the external call to bx ip
- *   confidence: med
- */
 /* func_020337b8 — branchless flag toggle then tail-call */
 
 typedef struct {

@@ -1,6 +1,6 @@
 extern int data_ov002_022cd444;
 extern int func_ov002_0227b8c8(int a, int b, int c, int d);
-extern int func_ov002_02286000(int a, int b, int c, int d, void *out);
+extern void func_ov002_02286000(int a, int b, int c, int d, void *out);
 extern int func_ov002_0227b084(int a, int x, int y);
 
 struct Buf62cc { char pad[0x14]; int x; int y; char tail[0x10]; };

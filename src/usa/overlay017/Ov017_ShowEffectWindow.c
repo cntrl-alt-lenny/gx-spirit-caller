@@ -10,8 +10,8 @@ void Ov017_ShowEffectWindow(ChoiceList *list) {
     int row;
     int column;
 
-    func_0201d428(&load);
-    load.file = func_02006bf0(gOv017_PathEffectWindow, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv017_PathEffectWindow, 4, 0);
     load.layer = LAYER_BG2;
     load.tileOffset = 0x40;
     load.keepTiles = 1;
@@ -25,7 +25,7 @@ void Ov017_ShowEffectWindow(ChoiceList *list) {
     load.top = 0;
     load.right = 32;
     load.bottom = 9;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     load.map = (int)G2_GetBG2ScrPtr() + MAP_SIZE;
     load.x = 12;
     load.y = 15;
@@ -33,7 +33,7 @@ void Ov017_ShowEffectWindow(ChoiceList *list) {
     load.top = 0;
     load.right = 20;
     load.bottom = 9;
-    func_0201e564(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     map = G2_GetBG1ScrPtr() + MAP_AT(0, 18);

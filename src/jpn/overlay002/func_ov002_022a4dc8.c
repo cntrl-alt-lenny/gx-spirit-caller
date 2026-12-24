@@ -7,12 +7,12 @@ extern void func_0208b008(int, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern char data_ov002_022d0ef4[];
 extern char data_ov002_022d0f04[];
-extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } data_02104e6c;
+extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 void func_ov002_022a4dc8(int *p) {
     struct Mtx22 m1, m2;
     int mode, x, y;
     u32 bits;
-    mode = (int)data_02104e6c.mode;
+    mode = (int)gSave.mode;
     x = mode % 2 ? -12 : 12;
     y = mode / 2 ? 72 : 88;
     ++p[2];

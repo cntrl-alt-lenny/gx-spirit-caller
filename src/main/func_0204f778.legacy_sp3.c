@@ -1,9 +1,9 @@
-/* func_0204f778: bool-not. Returns `func_020498f0(x) == 0`.
+/* func_0204f778: bool-not. Returns `DwcMatch_GetWork(x) == 0`.
  * sp3 signature.
  *
  *     stmdb sp!, {lr}
  *     sub   sp, sp, #0x4
- *     bl    func_020498f0
+ *     bl    DwcMatch_GetWork
  *     cmp   r0, #0x0
  *     moveq r0, #0x1
  *     movne r0, #0x0
@@ -11,8 +11,8 @@
  *     ldmia sp!, {pc}
  */
 
-extern int func_020498f0(void);
+extern int DwcMatch_GetWork(void);
 
 int func_0204f778(int x) {
-    return func_020498f0() == 0;
+    return DwcMatch_GetWork() == 0;
 }

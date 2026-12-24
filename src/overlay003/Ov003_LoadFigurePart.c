@@ -29,7 +29,7 @@ void Ov003_LoadFigurePart(Janken *janken, int side, int part, SpriteFiles *files
     } else {
         engine = ENGINE_SUB;
     }
-    func_0201ef90(&janken->figures[side].animationBanks[part],
+    SpriteSet_Load(&janken->figures[side].animationBanks[part],
         &janken->figures[side].cellBanks[part], janken->figures[side].sprites[part],
         picture << 7, palette * EXTENDED_PALETTE_SIZE, engine, files, 1, EXTENDED_PALETTE_SIZE,
         janken->figures[side].files[part]);

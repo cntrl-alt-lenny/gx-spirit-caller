@@ -1,8 +1,7 @@
 extern int func_01ff8000(int *pos, int offset, void *buf, int count);
-/* Existing thunk is declared void, but this caller consumes its int result. */
 extern int func_02037a68(void *p);
 extern void *func_02088c94(void);
-extern void func_02091680(int ticks);
+extern void OS_Sleep(int ticks);
 
 int func_02038934(int *pos, void *buf, int len, int wait) {
     int lines;
@@ -23,7 +22,7 @@ int func_02038934(int *pos, void *buf, int len, int wait) {
                     buf = (char *)buf + chunk;
                 }
             }
-            if (wait) func_02091680(1);
+            if (wait) OS_Sleep(1);
         }
     } else {
         int count;
@@ -39,7 +38,7 @@ int func_02038934(int *pos, void *buf, int len, int wait) {
                 buf = (char *)buf + count;
                 done += count;
             }
-            if (wait) func_02091680(1);
+            if (wait) OS_Sleep(1);
         } while (done < len);
     }
     return done;

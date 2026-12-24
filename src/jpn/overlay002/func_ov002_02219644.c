@@ -9,49 +9,49 @@ struct node {
 struct State { char pad[0x5a8]; int state; int index; int mask; };
 extern struct State data_ov002_022ce1a8;
 
-extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 struct Node0223def4;
-extern int func_ov002_0223de04(struct Node0223def4 *self, int idx);
-extern int func_02030538(int a);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
+extern int Card_IsSpecialSummonOnly(int a);
 extern int func_ov002_021b3d48(int arg0, int arg1, int arg2);
-extern int func_ov002_021b98d4(int player, int id);
-extern int func_ov002_021bc538(int arg0);
+extern int Ov002_FindInGrave(int player, int id);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int func_ov002_021c3304(int a, int b, int c);
-extern int func_ov002_021c9d10(int arg);
-extern int func_ov002_021ca1d8(int a);
+extern int Ov002_LacksPlayerEffect1A1B(int arg);
+extern int Ov002_CanSpecialSummon(int a);
 /* The first argument is a player number, as passed by the original caller. */
-extern void func_ov002_021e267c(int self, int a, int b, int c);
-extern void func_ov002_021e2a4c(int unused0);
-extern void func_ov002_021e2b6c(int unused0);
+extern void Ov002_AddPlayerEffect(int self, int a, int b, int c);
+extern void func_ov002_021e2a4c(void);
+extern void func_ov002_021e2b6c(void);
 extern void func_ov002_0227ab74(int a, Ov002CardWord *b, int c, int d, u32 e);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 int func_ov002_02219644(struct node *self, int unused1) {
- int player = (u8)func_ov002_0223dda4(self, data_ov002_022ce1a8.index);
+ int player = (u8)Ov002_GetTargetSlot(self, data_ov002_022ce1a8.index);
  int idx;
  Ov002CardWord *card;
  if (self->flag) return 0;
  switch (data_ov002_022ce1a8.state) {
  case 0x80:
   data_ov002_022ce1a8.index = 0;
-  idx = func_ov002_021ca1d8(0);
-  data_ov002_022ce1a8.mask = idx | (func_ov002_021ca1d8(1) << 1);
-  func_ov002_021e2a4c(data_ov002_022ce1a8.mask);
+  idx = Ov002_CanSpecialSummon(0);
+  data_ov002_022ce1a8.mask = idx | (Ov002_CanSpecialSummon(1) << 1);
+  func_ov002_021e2a4c();
   return 0x7f;
  case 0x7f:
-  if (data_ov002_022ce1a8.index < self->count && func_ov002_021bc538(player) != 0 && ((data_ov002_022ce1a8.mask >> player) & 1)) {
-   idx = func_ov002_021b98d4(player, func_ov002_0223de04((struct Node0223def4 *)self, data_ov002_022ce1a8.index));
+  if (data_ov002_022ce1a8.index < self->count && Ov002_CountFreeMonsterZones(player) != 0 && ((data_ov002_022ce1a8.mask >> player) & 1)) {
+   idx = Ov002_FindInGrave(player, Ov002_GetTargetCopy((struct Node0223def4 *)self, data_ov002_022ce1a8.index));
    if (idx >= 0 && func_ov002_021c3304(player, player, idx) != 0) {
     card = &data_ov002_022cf08c.players[player & 1].grave[idx];
     switch (self->id) {
     case 0x133b:
      if (card->id == self->id) {
       if (func_ov002_021b3d48(player, 11, self->id) >= 10) break;
-      func_ov002_021e267c(player, self->id, 1, 0);
+      Ov002_AddPlayerEffect(player, self->id, 1, 0);
      }
-     func_ov002_0227acc8(player, card, func_02030538(card->id) != 0, self->id << 16);
+     func_ov002_0227acc8(player, card, Card_IsSpecialSummonOnly(card->id) != 0, self->id << 16);
      break;
     case 0x1365:
-     if (func_ov002_021c9d10(player) != 0)
+     if (Ov002_LacksPlayerEffect1A1B(player) != 0)
       func_ov002_0227ab74(player, card, 0, 1, self->id << 16);
      break;
     case 0x1990:
@@ -65,7 +65,7 @@ int func_ov002_02219644(struct node *self, int unused1) {
   data_ov002_022ce1a8.index++;
   return data_ov002_022ce1a8.index >= 2 ? 100 : 0x7f;
  case 100:
-  func_ov002_021e2b6c(data_ov002_022ce1a8.state);
+  func_ov002_021e2b6c();
   return 0;
  }
  return 0;

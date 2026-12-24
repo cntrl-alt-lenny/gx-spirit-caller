@@ -2,7 +2,7 @@
 #include <nnsys/snd_arc_info.h>
 
 extern int NNSi_SndArcLoadFile(int file, void *callback, void *archive, int arg0, int arg1);
-extern int func_02089b24(void);
+extern void func_02089b24(int a, int b, int c, int d);
 
 int func_02089d88(int file, int param1, int param2) {
     int result = NNS_SndArcGetFileAddress(file);

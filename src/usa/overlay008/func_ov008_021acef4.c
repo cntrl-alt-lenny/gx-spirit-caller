@@ -16,26 +16,26 @@ extern State gOv008_PackList;
 extern Context gOv008_Shop;
 extern unsigned short data_ov008_021b2b60[];
 extern Entry data_ov008_021b267c[];
-extern void func_020060f4(int *out_a, int *out_b);
-extern unsigned int func_02006148(void);
+extern void Touch_GetPoint(int *out_a, int *out_b);
+extern unsigned int Touch_IsPressed(void);
 extern int Ov008_IsTouched(int a0, int a1, int a2, int a3);
 extern void Ov008_LoadScrolledPacks(int count, int direction);
 extern void Ov008_ScrollPackList(int x);
 extern void Ov008_ChooseTouchedColumn(int x);
 extern void Ov008_OrderAll(void);
 extern void Ov008_OrderNone(void);
-extern int func_020371b8(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern int Ov008_HasMorePackText(void);
 void Ov008_TouchPackList(void) {
     int x, y;
     int count, step, end;
-    func_020060f4(&x, &y);
+    Touch_GetPoint(&x, &y);
     if (Ov008_IsTouched(2,164,44,190)) {
-        if (func_02006148()) gOv008_Shop.left = 1;
+        if (Touch_IsPressed()) gOv008_Shop.left = 1;
         gOv008_Shop.bits |= 2;
     } else gOv008_Shop.left = 0;
     if (Ov008_IsTouched(227,164,253,190)) {
-        if (func_02006148()) gOv008_Shop.right = 1;
+        if (Touch_IsPressed()) gOv008_Shop.right = 1;
         gOv008_Shop.bits |= 1;
     } else gOv008_Shop.right = 0;
     if (data_ov008_021b2b60[45] > 6) {
@@ -90,26 +90,26 @@ void Ov008_TouchPackList(void) {
     end += step * count * 2;
     end -= 16;
     if (Ov008_IsTouched(step - 8,36,end,100)) {
-        if (func_02006148()) {
+        if (Touch_IsPressed()) {
             gOv008_PackList.selected = (unsigned short)(gOv008_PackList.value + gOv008_PackList.upper);
         }
         Ov008_ChooseTouchedColumn(x);
     } else gOv008_PackList.selected = 26;
     if (Ov008_IsTouched(46,164,72,190)) {
         gOv008_Shop.bits |= 4;
-        if (func_02006148()) {
+        if (Touch_IsPressed()) {
             if (data_ov008_021b267c[gOv008_PackList.value + gOv008_PackList.upper].count != 0) {
                 Ov008_OrderAll();
-                func_020371b8(58,-1,0,1);
-            } else func_020371b8(67,-1,0,1);
+                Sound_PlayEffect(58,-1,0,1);
+            } else Sound_PlayEffect(67,-1,0,1);
         }
     }
     if (Ov008_IsTouched(74,164,100,190)) {
         gOv008_Shop.bits |= 8;
-        if (func_02006148()) {
+        if (Touch_IsPressed()) {
             if (data_ov008_021b267c[gOv008_PackList.value + gOv008_PackList.upper].count != 0) {
                 Ov008_OrderNone();
-                func_020371b8(67,-1,0,1);
+                Sound_PlayEffect(67,-1,0,1);
             }
         }
     }

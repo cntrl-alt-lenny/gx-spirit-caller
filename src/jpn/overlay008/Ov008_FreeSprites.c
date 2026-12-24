@@ -7,7 +7,7 @@ void Ov008_FreeSprites(SpriteSet *set) {
 
     for (i = 0; i < 2; i++) {
         if (set->loaded[0] != 0) {
-            func_0201eee8(set->animations, set->sprites, set->loaded);
+            SpriteSet_Free(set->animations, set->sprites, set->loaded);
             set->loaded[1] = 0;
             set->loaded[0] = 0;
         }

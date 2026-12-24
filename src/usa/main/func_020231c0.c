@@ -9,9 +9,9 @@ typedef struct {
 extern struct {
     char pad0[0x3478];
     blob48_02023214_t blob;
-} data_02197354;
+} gScriptShared;
 
 int func_020231c0(const blob48_02023214_t *src) {
-    data_02197354.blob = *src;
+    gScriptShared.blob = *src;
     return 1;
 }

@@ -18,15 +18,15 @@ struct Item { unsigned int :9; unsigned int player:1; unsigned int index:4; unsi
 extern struct List data_ov002_022ce288;
 extern struct Item data_ov002_022ce884[];
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
-extern int func_ov002_021c8470(int a, int b);
-extern int func_ov002_021b3fd8(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_021ee81c(Card021c1e44 *self, int player, int idx) {
     unsigned int i;
     if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) return 0;
     if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) return 0;
     if (func_ov002_021c1e44(self, player, idx) != 0) return 0;
     if (self->f0 == 0x1518) {
-        if (func_ov002_021c8470(player, idx) < 0x5dc) return 0;
+        if (Ov002_GetSlotAttack(player, idx) < 0x5dc) return 0;
     }
     if (self->f8 == 0) {
 
@@ -44,7 +44,7 @@ int func_ov002_021ee81c(Card021c1e44 *self, int player, int idx) {
             }
         }
     } else {
-        return func_ov002_021b3fd8(player, idx, 0x1518, self->value);
+        return Ov002_SlotHasEffectValue(player, idx, 0x1518, self->value);
     }
     return 0;
 }

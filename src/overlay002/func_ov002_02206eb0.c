@@ -1,4 +1,4 @@
-extern int func_ov002_021bb90c(int player, int id);
+extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern char data_ov002_022d016c[];
 
 int func_ov002_02206eb0(void *arg0) {
@@ -10,19 +10,19 @@ int func_ov002_02206eb0(void *arg0) {
             return 0;
         }
     }
-    if (func_ov002_021bb90c((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x1532) == 0) {
+    if (Ov002_CountFaceUpCardsOf((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x1532) == 0) {
         return 0;
     }
-    if (func_ov002_021bb90c((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x161E) == 0) {
+    if (Ov002_CountFaceUpCardsOf((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x161E) == 0) {
         return 0;
     }
-    if (func_ov002_021bb90c((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x1656) == 0) {
+    if (Ov002_CountFaceUpCardsOf((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x1656) == 0) {
         return 0;
     }
-    if (func_ov002_021bb90c((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x1685) == 0) {
+    if (Ov002_CountFaceUpCardsOf((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x1685) == 0) {
         return 0;
     }
-    if (func_ov002_021bb90c((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x1686) != 0) {
+    if (Ov002_CountFaceUpCardsOf((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x1686) != 0) {
         return 2;
     }
     return 0;

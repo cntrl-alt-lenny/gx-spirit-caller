@@ -21,7 +21,7 @@
  *     mvneq r4, #0x0
  *     mov   r0, r4
  *     pop   {r4, pc}
- * .L_020373c8: .word data_0219b2e0
+ * .L_020373c8: .word gSound
  */
 
 typedef struct {
@@ -29,7 +29,7 @@ typedef struct {
     unsigned char      *array;       /* +0x34 */
 } container_02037378_t;
 
-extern container_02037378_t data_0219b2e0;
+extern container_02037378_t gSound;
 extern unsigned int func_02034a84(int);
 
 int func_02037378(int arg0, int arg1) {
@@ -38,7 +38,7 @@ int func_02037378(int arg0, int arg1) {
         unsigned int x = func_02034a84(arg0);
         if ((x & 0x01000000) == 0 && ((x >> 0x14) & 0xf) == 1) {
             unsigned short idx = (unsigned short)x;
-            unsigned char *p = &data_0219b2e0.array[idx * 0xc];
+            unsigned char *p = &gSound.array[idx * 0xc];
             v = p[6];
         }
     }

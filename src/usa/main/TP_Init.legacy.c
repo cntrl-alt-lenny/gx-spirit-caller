@@ -16,7 +16,7 @@ typedef struct {
 extern unsigned short data_021a82b0;
 extern State data_021a82b4;
 extern void PXI_SetFifoRecvCallback(int a0, void *cb);
-extern void TPi_TpCallback(void);
+extern void TPi_TpCallback(int unused, unsigned int value, int error);
 
 void TP_Init(void) {
     if (data_021a82b0 != 0) {

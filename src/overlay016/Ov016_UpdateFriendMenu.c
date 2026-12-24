@@ -5,9 +5,9 @@ int Ov016_UpdateFriendMenu(void) {
     int done = Ov016_UpdateMenu(&gOv016_Menu);
 
     Ov016_AddMenuSprites(&gOv016_Menu);
-    func_02005e20(ENGINE_MAIN);
-    func_02005e20(ENGINE_SUB);
-    func_02005ca0(ENGINE_MAIN);
-    func_02005ca0(ENGINE_SUB);
+    SpriteList_Send(ENGINE_MAIN);
+    SpriteList_Send(ENGINE_SUB);
+    SpriteList_Clear(ENGINE_MAIN);
+    SpriteList_Clear(ENGINE_SUB);
     return done;
 }

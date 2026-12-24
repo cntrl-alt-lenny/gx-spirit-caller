@@ -18,12 +18,12 @@ struct G288 {
 extern struct G288 data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
 
-extern int func_ov002_021ff410();
-extern int func_ov002_021ae3a4(int a);
+extern int func_ov002_021ff410(void *, int);
+extern int Ov002_AskYesNo(int a);
 extern int func_ov002_0223f938(struct S022438e0 *self, int b);
 
 int func_ov002_022437f8(struct S022438e0 *self, int b) {
-    if (func_ov002_021ff410(self) == 0) {
+    if (func_ov002_021ff410(self, b) == 0) {
         return 1;
     }
     if (self->wc == 0) {
@@ -32,7 +32,7 @@ int func_ov002_022437f8(struct S022438e0 *self, int b) {
             if (data_ov002_022cd664[self->w2.b0] == 1) {
                 data_ov002_022cf08c.dialogResult = 1;
             } else {
-                func_ov002_021ae3a4(0x2f);
+                Ov002_AskYesNo(0x2f);
             }
             data_ov002_022ce1a8.state++;
             return 0;

@@ -8,7 +8,7 @@
         .extern data_020ff970
         .extern data_0219dbb0
         .extern data_0219dbd4
-        .extern func_0204987c
+        .extern DwcMatch_GetWork
         .extern func_0204efcc
         .extern func_02068c64
         .extern func_02068d7c
@@ -34,11 +34,11 @@ func_0204f034:
     strb r1, [sp, #0x112]
     mov r5, r0
     mov r4, #0x7
-    bl func_0204987c
+    bl DwcMatch_GetWork
     ldrb r0, [r0, #0x15]
     cmp r0, #0x0
     beq .L_68
-    bl func_0204987c
+    bl DwcMatch_GetWork
     ldrb r0, [r0, #0x15]
     cmp r0, #0x1
     bne .L_98
@@ -57,7 +57,7 @@ func_0204f034:
     cmp r3, #0x9a
     blt .L_78
 .L_98:
-    bl func_0204987c
+    bl DwcMatch_GetWork
     ldr r0, [r0, #0x198]
     cmp r0, #0x5
     addls pc, pc, r0, lsl #0x2
@@ -69,15 +69,15 @@ func_0204f034:
     b .L_130
     b .L_130
 .L_c4:
-    bl func_0204987c
+    bl DwcMatch_GetWork
     ldr r0, [r0, #0x200]
     cmp r0, #0x0
     bne .L_128
-    bl func_0204987c
+    bl DwcMatch_GetWork
     mov r6, r0
-    bl func_0204987c
+    bl DwcMatch_GetWork
     mov r5, r0
-    bl func_0204987c
+    bl DwcMatch_GetWork
     ldr r1, [r6, #0x1f8]
     ldrb r2, [r5, #0x16]
     ldrb r3, [r0, #0x15]
@@ -95,7 +95,7 @@ func_0204f034:
     bl OS_SNPrintf
     b .L_150
 .L_128:
-    bl func_0204987c
+    bl DwcMatch_GetWork
     ldr r5, [r0, #0x200]
 .L_130:
     ldr r2, _LIT3
@@ -104,10 +104,10 @@ func_0204f034:
     mov r1, #0x100
     str r5, [sp]
     bl OS_SNPrintf
-    bl func_0204987c
+    bl DwcMatch_GetWork
     str r5, [r0, #0x1fc]
 .L_150:
-    bl func_0204987c
+    bl DwcMatch_GetWork
     ldr r0, [r0, #0xe4]
     bl func_02068c64
     mov sl, #0x0
@@ -117,7 +117,7 @@ func_0204f034:
     mov r8, #0x6
     mov r7, #0x1
 .L_174:
-    bl func_0204987c
+    bl DwcMatch_GetWork
     str r4, [sp]
     str r9, [sp, #0x4]
     str r8, [sp, #0x8]

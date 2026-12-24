@@ -40,7 +40,7 @@
 #include <nitro/wm.h>
 
 extern void WmClearFifoRecvFlag(void);
-extern int  PXI_SetFifoRecvCallback(int a, int b);
+extern void PXI_SetFifoRecvCallback(int a, int b);
 
 extern int data_021a8d2c;
 extern unsigned short data_021a8d28;

@@ -11,7 +11,7 @@ typedef struct {
     quad_02062320_t f28;
 } obj_02062320_t;
 
-extern void func_02062c18(obj_02062320_t *o);
+extern int func_02062c18(obj_02062320_t *o);
 
 int func_02062320(obj_02062320_t *o, quad_02062320_t *src) {
     if (o->f14 != 0) {

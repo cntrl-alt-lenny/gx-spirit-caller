@@ -1,6 +1,6 @@
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf09c[];
-extern void func_ov002_021b90f0(int *a, int *b);
+extern void Ov002_SwapCardWords(int *a, int *b);
 
 void func_ov002_021ba6e4(int idx)
 {
@@ -15,7 +15,7 @@ void func_ov002_021ba6e4(int idx)
         p = (int *)(data_ov002_022cf08c + off + 0x260);
         base = p;
         do {
-            func_ov002_021b90f0(p, base + (n - 1 - i));
+            Ov002_SwapCardWords(p, base + (n - 1 - i));
             i++;
             p++;
         } while (i < half);

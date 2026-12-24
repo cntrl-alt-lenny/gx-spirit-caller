@@ -11,7 +11,8 @@ typedef struct Obj {
 extern void FSi_SeekDirDirect(void *a0, int a1);
 extern int FSi_StrNICmp(const unsigned char *a, const unsigned char *b, unsigned int n);
 static inline int component(int c) { int result = 0; if (c != 0 && c != 0x2f && c != 0x5c) result = 1; return result; }
-int func_02096b14(Obj *self) {
+int func_02096b14(void *file) {
+    Obj *self = file;
     Record rec;
     unsigned char *path = self->path;
     int directory = self->directory;

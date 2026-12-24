@@ -1,11 +1,11 @@
 /* func_020366b0 (class D): r0 = my card id, r1 = entry index. entry =
- * &data_0219b760[idx*0x78]; if inactive (sbyte+0x6a < 0) return 1. Compare the
+ * &gSoundEntries[idx*0x78]; if inactive (sbyte+0x6a < 0) return 1. Compare the
  * +0 priority bytes (masked 0x7f) of two card-defs (stride 0xc) in the table at
- * data_0219b2e0[+0x34]: mine (id=r0) vs the entry's stored id ((u16)entry+0x34).
+ * gSound[+0x34]: mine (id=r0) vs the entry's stored id ((u16)entry+0x34).
  * return 1 if mine >= entry's, else 0. */
 
-extern unsigned char data_0219b760[];
-extern unsigned char data_0219b2e0[];
+extern unsigned char gSoundEntries[];
+extern unsigned char gSound[];
 
 int func_020366b0(int myId, int idx) {
     unsigned char *entry;
@@ -16,14 +16,14 @@ int func_020366b0(int myId, int idx) {
     int myPrio;
     int stPrio;
 
-    entry = data_0219b760 + idx * 0x78;
+    entry = gSoundEntries + idx * 0x78;
     if (*(signed char *)(entry + 0x6a) < 0)
         return 1;
 
     storedId = (unsigned short)*(int *)(entry + 0x34);
     myOff = (unsigned short)myId * 0xc;
     stOff = storedId * 0xc;
-    defs = *(unsigned char **)(data_0219b2e0 + 0x34);
+    defs = *(unsigned char **)(gSound + 0x34);
     myPrio = defs[myOff] & 0x7f;
     stPrio = defs[stOff] & 0x7f;
     return myPrio >= stPrio;

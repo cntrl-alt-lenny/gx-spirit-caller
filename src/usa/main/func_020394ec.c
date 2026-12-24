@@ -37,7 +37,7 @@ extern void *func_02038c34(int a, int b, int c);
 extern int func_02038e08(int a, int b, void *c, int d, int e, int f);
 extern void func_02038f60(Rec *t);
 extern void *func_0203a7fc(int a0);
-extern unsigned int NNS_SndArcSetFileAddress(int idx, void *arg);
+extern void NNS_SndArcSetFileAddress(int idx, void *arg);
 extern unsigned int NNS_SndArcGetFileAddress(unsigned int idx);
 extern unsigned int NNS_SndArcGetFileSize(unsigned int idx);
 

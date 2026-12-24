@@ -2,7 +2,7 @@
  * "Assertion (%s) failed in \"%s\", function \"%s\", line %d\n" (54 chars +
  * NUL, zero-padded to 56 bytes (automatic from array size > literal
  * length)).
- * Reader(s): func_020a6d54 (relocs.txt from:0x020a6d8c kind:load
+ * Reader(s): Assert_Fail (relocs.txt from:0x020a6d8c kind:load
  * to:0x021027fc).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021027fc-0x02102834.

@@ -1,7 +1,7 @@
 /* data_020c67dc (28 bytes, 4-aligned): OS_SPrintf-style format string.
  * "channel %d bratio = 0x%x\n" (25 chars + NUL, zero-padded to 28 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_020205ec (relocs.txt from:0x020206b4 kind:load
+ * Reader(s): Wh_OnChannelMeasured (relocs.txt from:0x020206b4 kind:load
  * to:0x020c67dc).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c67dc-0x020c67f8.

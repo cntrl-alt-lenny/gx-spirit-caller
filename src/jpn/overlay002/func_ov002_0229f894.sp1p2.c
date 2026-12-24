@@ -60,16 +60,16 @@ extern int data_ov002_022d0d84;
 extern char data_ov002_022cbb2c[];
 extern struct { int mode, player; } data_ov002_022cd65c;
 extern int data_ov002_022cd664[];
-extern struct { char pad[0xe64]; u32 bit0:1, flag:1, rest:30; } data_02103fcc;
+extern struct { char pad[0xe64]; u32 bit0:1, flag:1, rest:30; } gSharedState;
 extern struct { char pad[0x68]; u16 a, b, c; } data_02104dcc;
-extern struct { char pad[0xa54]; int a, pad2, b, c; } data_02104e6c;
+extern struct { char pad[0xa54]; int a, pad2, b, c; } gSave;
 
-extern void *func_02006bf0(void *name, int align, int flags);
+extern void *File_Load(void *name, int align, int flags);
 extern void Task_Invoke(void *task);
 extern int func_02011730(void);
-extern int func_0201d428(LoadRequest *request);
-extern int func_0201e564(LoadRequest *request);
-extern int func_02034734(void);
+extern int GraphicsLoad_Init(LoadRequest *request);
+extern int GraphicsLoad_Run(LoadRequest *request);
+extern int Link_GetKind(void);
 extern int func_ov002_021afae4(void);
 extern void func_ov002_0229ef78(Button *button, int x, int y, int label, int tiles, int value);
 extern void func_ov002_022a03a0(Menu *self, int height);
@@ -193,15 +193,15 @@ void func_ov002_0229f894(Menu *self, int mode, u32 text, u32 bits) {
         }
         break;
     case 12:
-        func_0201d428(&request);
-        request.task = func_02006bf0(data_ov002_022cbb2c, 4, 0);
+        GraphicsLoad_Init(&request);
+        request.task = File_Load(data_ov002_022cbb2c, 4, 0);
         request.src = -1;
         request.dst = 0xa040;
         request.kind = 7;
         request.layer = 7;
         request.size = 0x400;
         request.bit4 = 1;
-        func_0201e564(&request);
+        GraphicsLoad_Run(&request);
         Task_Invoke(request.task);
         func_ov002_022a03a0(self, self->row + 4);
         break;
@@ -275,7 +275,7 @@ void func_ov002_0229f894(Menu *self, int mode, u32 text, u32 bits) {
             self->active = 0;
             return;
         }
-        if (data_ov002_022cd664[data_ov002_022cd65c.player] == 1 && !data_02103fcc.flag) {
+        if (data_ov002_022cd664[data_ov002_022cd65c.player] == 1 && !gSharedState.flag) {
             self->active = 0;
             return;
         }
@@ -294,10 +294,10 @@ void func_ov002_0229f894(Menu *self, int mode, u32 text, u32 bits) {
         self->options = 1;
         self->selection = 0;
         self->bits = 0;
-        if (func_02034734() == 2) {
-            data_02104e6c.b += data_02104dcc.a;
-            data_02104e6c.a += data_02104dcc.b;
-            data_02104e6c.c += data_02104dcc.c;
+        if (Link_GetKind() == 2) {
+            gSave.b += data_02104dcc.a;
+            gSave.a += data_02104dcc.b;
+            gSave.c += data_02104dcc.c;
             data_02104dcc.a = 0;
             data_02104dcc.b = 0;
             data_02104dcc.c = 0;

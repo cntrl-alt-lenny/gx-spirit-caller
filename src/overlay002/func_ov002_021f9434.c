@@ -10,19 +10,19 @@ struct State { char pad[0x5b4]; int step; };
 extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
-extern int func_ov002_022536e8(int self, int arg1, int arg2);
+extern int Ov002_CountListableCards(int self, int arg1, int arg2);
 extern int func_ov002_021ae4bc(int self, int idx);
-extern void func_ov002_021df62c(int arg0, int arg1, int idx);
-extern int func_ov002_021decdc(void *arg0, int arg1, int arg2);
+extern void Ov002_QueueCardActivation(int arg0, int arg1, int idx);
+extern int Ov002_SendSlotWithoutSourceId(void *arg0, int arg1, int arg2);
 extern void func_ov002_0226b094(int arg0, int arg1);
 int func_ov002_021f9434(struct Node *self, int unused1) {
  switch (data_ov002_022ce288.step) {
  case 0:
   if (self->index != data_ov002_022cf16c.players[self->owner & 1].slots[self->slot].card.index * 2 + data_ov002_022cf16c.players[self->owner & 1].slots[self->slot].card.player) return -1;
   if (data_ov002_022cd744[self->owner] == 1) {
-   data_ov002_022cf16c.dialogResult = func_ov002_022536e8(self->owner, self->kind, 0) > 0;
+   data_ov002_022cf16c.dialogResult = Ov002_CountListableCards(self->owner, self->kind, 0) > 0;
   } else {
-   if (func_ov002_022536e8(self->owner, self->kind, 0) == 0)
+   if (Ov002_CountListableCards(self->owner, self->kind, 0) == 0)
     func_ov002_021ae4bc(0x142, self->index);
    else func_ov002_021ae4bc(0xec, self->index);
   }
@@ -30,8 +30,8 @@ int func_ov002_021f9434(struct Node *self, int unused1) {
   return 0;
  case 1:
   if (data_ov002_022cf16c.dialogResult) {
-   func_ov002_021df62c(self->owner, self->slot, self->index);
-   func_ov002_021decdc(self, self->owner, self->slot);
+   Ov002_QueueCardActivation(self->owner, self->slot, self->index);
+   Ov002_SendSlotWithoutSourceId(self, self->owner, self->slot);
   } else {
    func_ov002_0226b094(1-self->owner, 0x10d6);
    ++data_ov002_022ce288.step;

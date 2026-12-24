@@ -1,0 +1,34 @@
+struct Ov002SelfBitKind {
+    unsigned short f_0;
+    unsigned short b0 : 1;
+    unsigned short _pad1 : 5;
+    unsigned short kind : 6;
+    unsigned short _pad2 : 4;
+    unsigned short _pad4[4];
+    unsigned short fieldC;
+};
+
+extern int func_ov002_02207b3c(void *self, void *arg1);
+extern int Ov002_CountFittingSlots(void *self);
+extern int Ov002_CountFreeMonsterZonesFor(int unused, int b);
+
+int Ov002_CanActivateBondingH2O(struct Ov002SelfBitKind *self, void *arg1) {
+    if (func_ov002_02207b3c(self, arg1) == 0) {
+        return 0;
+    }
+    if (self->kind != 0x23) {
+        self->fieldC = 0;
+        if (Ov002_CountFittingSlots(self) < 2) {
+            return 0;
+        }
+        self->fieldC = 2;
+        if (Ov002_CountFittingSlots(self) == 0) {
+            return 0;
+        }
+    } else {
+        if (Ov002_CountFreeMonsterZonesFor((int)self, self->b0) == 0) {
+            return 0;
+        }
+    }
+    return 2;
+}

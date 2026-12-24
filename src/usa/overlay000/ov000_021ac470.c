@@ -1,15 +1,5 @@
-/* func_ov000_021ac470: extracts bit 0 of the word at +0x0.
- *
- *     ldr r0, [r0, #0x0]
- *     mov r0, r0, lsl #0x1f
- *     mov r0, r0, lsr #0x1f
- *     bx  lr
- */
+#include "../game/ov000_core.h"
 
-typedef struct {
-    unsigned int bit0 : 1;
-} Ov000Flags;
-
-unsigned int func_ov000_021ac470(Ov000Flags *p) {
-    return p->bit0;
+u32 Ov000_IsButtonActive(Ov000Button *button) {
+    return button->active;
 }

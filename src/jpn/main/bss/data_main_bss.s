@@ -8,11 +8,11 @@ data_02102b80:
         .global data_02102b84
 data_02102b84:
         .space 0x18
-        .global data_02102b9c
-data_02102b9c:
+        .global gTextSettings
+gTextSettings:
         .space 0x14
-        .global data_02102bb0
-data_02102bb0:
+        .global gTextState
+gTextState:
         .space 0x34
         .global data_02102be4
 data_02102be4:
@@ -53,8 +53,8 @@ data_02103c8c:
         .global data_02103c94
 data_02103c94:
         .space 0x2c
-        .global data_02103cc0
-data_02103cc0:
+        .global gManualSort
+gManualSort:
         .space 0x4
         .global data_02103cc4
 data_02103cc4:
@@ -62,8 +62,8 @@ data_02103cc4:
         .global data_02103cc8
 data_02103cc8:
         .space 0x304
-        .global data_02103fcc
-data_02103fcc:
+        .global gSharedState
+gSharedState:
         .space 0x37
         .global data_02104003
 data_02104003:
@@ -71,8 +71,8 @@ data_02104003:
         .global data_02104ac4
 data_02104ac4:
         .space 0x8
-        .global data_02104acc
-data_02104acc:
+        .global gKeys
+gKeys:
         .space 0x94
         .global data_02104b60
 data_02104b60:
@@ -113,6 +113,3 @@ data_02104ccc:
         .global data_02104dcc
 data_02104dcc:
         .space 0x70
-        .global data_02104e3c_alias
-data_02104e3c_alias:
-        .space 0x0

@@ -5,23 +5,22 @@ struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce288;
 
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021af9d0(int, int, int, int);
+extern void Ov002_OpenCardList(int, int, int, int);
 extern u32 *func_ov002_021b004c(int id);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021ca2b8(int a);
-/* Original supplies fewer arguments than these definitions' unused slots. */
-extern void func_ov002_021e2b3c();
-extern void func_ov002_021e2c5c();
-extern int func_ov002_021e286c(int arg0);
-extern int func_ov002_0225368c(int ctx, int card_id, int arg2);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+extern void Ov002_QueueDeckShuffle(int arg0);
+extern int Ov002_ListCards(int ctx, int card_id, int arg2);
 extern void func_ov002_0226b054(int arg0);
 extern void func_ov002_0227adb8(int side, void *p, int c, int d);
 int func_ov002_02231094(struct Entry *self) {
     switch (data_ov002_022ce288.state) {
     case 0x80:
-        if (func_ov002_021ca2b8(self->player) == 0) return 0;
-        if (func_ov002_021bc618(self->player) < 2) return 0;
-        if (func_ov002_0225368c(self->player, self->id, 0) < 2) {
+        if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
+        if (Ov002_CountFreeMonsterZones(self->player) < 2) return 0;
+        if (Ov002_ListCards(self->player, self->id, 0) < 2) {
             func_ov002_021ae400(self->player, 0x15);
             return 0x6e;
         } else {
@@ -29,7 +28,7 @@ int func_ov002_02231094(struct Entry *self) {
             return 0x7f;
         }
     case 0x7f:
-        func_ov002_021af9d0(self->player, 8, self->id, 0);
+        Ov002_OpenCardList(self->player, 8, self->id, 0);
         return 0x7d;
     case 0x7d:
         self->index = 0;
@@ -49,7 +48,7 @@ int func_ov002_02231094(struct Entry *self) {
         func_ov002_0226b054(1 - self->player);
         return 0x64;
     case 0x64:
-        func_ov002_021e286c(self->player);
+        Ov002_QueueDeckShuffle(self->player);
         return 0;
     }
     return 0;

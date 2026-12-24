@@ -2,7 +2,7 @@
 
 typedef unsigned int u32;
 typedef struct { int f0, f4; short next, f0a; } Node;
-extern Node *func_02005d90(int which, int slot_i);
+extern Node *SpriteList_Add(int which, int slot_i);
 extern int data_020c6818[][2];
 extern int data_020c681c[][2];
 typedef struct {
@@ -33,9 +33,9 @@ int func_0202946c(Obj *o) {
  priority = o->mode == 1 ? o->priority >> 9 : o->priority >> 5;
  pack(&s, (o->x >> 4) - (data_020c6818[size][0] >> 1), (o->y >> 4) - (data_020c681c[size][0] >> 1), o->palette, o->b3 ? 1 : 0, size, o->mode, offset + (o->tile >> 7), priority);
  if (o->screen == 0)
-  dst = func_02005d90(1, o->slot);
+  dst = SpriteList_Add(1, o->slot);
  else
-  dst = func_02005d90(2, o->slot);
+  dst = SpriteList_Add(2, o->slot);
  MIi_CpuCopy16((int)&s, (int)dst, 6);
  return 1;
 }

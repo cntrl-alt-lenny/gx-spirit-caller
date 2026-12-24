@@ -6,5 +6,5 @@ void Ov019_AddNumberSprite(int x, int y, int priority, int number, int palette) 
 
     sprite.attr01 = ATTR01_X(x - 13) | (ATTR01_Y(y + 2) | ATTR01_16X16);
     sprite.attr2 = (number + NUMBERS_TILE) | ATTR2_PRIORITY(priority) | ATTR2_PALETTE(palette);
-    MIi_CpuCopy16(&sprite, func_02005d90(ENGINE_SUB, 0), SPRITE_SIZE);
+    MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
 }

@@ -10,13 +10,13 @@ struct Func02202e98Self {
     struct Func02202e98F2 f2;
 };
 
-extern int func_ov002_021ca1d8(int a);
-extern int func_ov002_021baf88(int code);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountActiveCards(int code);
 
 int func_ov002_02202da8(struct Func02202e98Self *self) {
     if (self->f2.field6 == 0x23)
         return 0;
-    if (func_ov002_021baf88(0x13f2) > 0)
+    if (Ov002_CountActiveCards(0x13f2) > 0)
         return 0;
-    return func_ov002_021ca1d8(self->f2.bit0) != 0;
+    return Ov002_CanSpecialSummon(self->f2.bit0) != 0;
 }

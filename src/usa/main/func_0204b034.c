@@ -30,8 +30,8 @@ extern long long OS_GetTick(void);
 void func_0204b034(void) {
     long long v;
     struct Func0204b0a8Target *p;
-    func_0204987c()->unk1a5 = 0;
-    p = (struct Func0204b0a8Target *)func_0204987c();
+    DwcMatch_GetWork()->unk1a5 = 0;
+    p = (struct Func0204b0a8Target *)DwcMatch_GetWork();
     v = OS_GetTick();
     p->f504 = (int)v;
     p->f508 = (int)(v >> 32);

@@ -15,12 +15,12 @@ typedef union {
 typedef struct { char _pad0[0x24]; bitfield_24_t f_24; } obj_t;
 typedef struct { char pad[0x24]; unsigned int f24; } Arg_02005188;
 
-extern void func_02001d0c(state_t *p, int a, int b);
-extern void func_02001cd0(obj_t *p, unsigned int a, unsigned int b);
-extern int func_0202b100(int a0);
+extern void Text_InitArea(state_t *p, int a, int b);
+extern void Text_SetOwnColours(obj_t *p, unsigned int a, unsigned int b);
+extern int Card_GetName(int a0);
 extern void func_02005188(Arg_02005188 *a0, int a1, int a2, int a3, int a4, int a5);
-extern unsigned int data_02102c90[];
-extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } data_02104f4c;
+extern unsigned int gTextState[];
+extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } gSave;
 
 void func_ov002_022ab0a4(int *self, unsigned int value) {
     int band;
@@ -30,16 +30,16 @@ void func_ov002_022ab0a4(int *self, unsigned int value) {
     int y, x, tile;
     int offset, limit;
 
-    band = (int)data_02104f4c.mode / 2 ? 22 : 0;
+    band = (int)gSave.mode / 2 ? 22 : 0;
     if (value && value != self[0]) {
         colour = (unsigned short)(value >> 16);
         self[0] = value;
         value = (unsigned short)value;
         base = Vram_GetBankBaseCD();
-        func_02001d0c((state_t *)data_02102c90, 62, 2);
+        Text_InitArea((state_t *)gTextState, 62, 2);
         MIi_CpuClearFast(0, base + 64, 0x1f00);
-        func_02001cd0((obj_t *)data_02102c90, 15 - colour, 0);
-        func_02005188((Arg_02005188 *)data_02102c90, func_0202b100(value), (int)(base + 64), 1, 3, 12);
+        Text_SetOwnColours((obj_t *)gTextState, 15 - colour, 0);
+        func_02005188((Arg_02005188 *)gTextState, Card_GetName(value), (int)(base + 64), 1, 3, 12);
         dest = (unsigned short *)((char *)G2S_GetBG0ScrPtr() + band * 64);
         tile = 1;
         for (y = 0; y < 2; y++) {
@@ -47,7 +47,7 @@ void func_ov002_022ab0a4(int *self, unsigned int value) {
                 *dest++ = tile++;
             tile += 30;
         }
-        self[4] = (data_02102c90[2] + 7) / 8;
+        self[4] = (gTextState[2] + 7) / 8;
         self[6] = 0;
         self[5] = 0;
     } else if (value) {

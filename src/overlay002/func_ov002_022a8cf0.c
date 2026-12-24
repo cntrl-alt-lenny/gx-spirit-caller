@@ -1,11 +1,11 @@
 /* func_ov002_022a8cf0: lazily build a 2x10 "eligible" bitmask at
- * self+0x618 (func_ov002_021bc288(i,j)==0), then for every set bit post a
+ * self+0x618 (Ov002_IsZoneUsable(i,j)==0), then for every set bit post a
  * packed position record (from func_ov002_022a6e04's two out-params) to
  * data_ov002_022d0f98 via NNS_G2dEntryOamManagerOam. */
 #include <nnsys/g2d.h>
 
-extern int func_ov002_021bc288(int a, int b);
-extern int func_ov002_022a6e04(int *out, void *self, int a, int b, int c);
+extern int Ov002_IsZoneUsable(int a, int b);
+extern void func_ov002_022a6e04(int *out, void *self, int a, int b, int c);
 extern char data_ov002_022d0f98[];
 
 struct Ov002EvtBuild {
@@ -24,7 +24,7 @@ void func_ov002_022a8cf0(char *self) {
         *(int *)(self + 0x618) = 0;
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 10; j++) {
-                if (func_ov002_021bc288(i, j) == 0) {
+                if (Ov002_IsZoneUsable(i, j) == 0) {
                     *(int *)(self + 0x618) |= 1 << (j + i * 0x10);
                 }
             }

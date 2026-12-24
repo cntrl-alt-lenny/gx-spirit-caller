@@ -1,7 +1,7 @@
 #include <nitro/os_sync.h>
 
 extern void *data_0219d8f4;
-extern void func_02041e50(void);
+extern void func_02041e50(int);
 
 void func_02040384(void) {
     if (data_0219d8f4 == 0) {
@@ -11,7 +11,7 @@ void func_02040384(void) {
     *(int *)((char *)data_0219d8f4 + 0x13f0) = 1;
     OS_UnlockMutex((char *)data_0219d8f4 + 0x13d8);
     if (*(int *)((char *)data_0219d8f4 + 0x1314) != 0) {
-        func_02041e50();
+        func_02041e50(*(int *)((char *)data_0219d8f4 + 0x1314));
     }
     if (*(int *)((char *)data_0219d8f4 + 0x1384) != 0) {
         OS_JoinThread((char *)data_0219d8f4 + 0x1318);

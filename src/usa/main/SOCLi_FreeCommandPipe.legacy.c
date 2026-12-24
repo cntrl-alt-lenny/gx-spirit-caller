@@ -5,11 +5,11 @@
 #include <nitro/os_irq.h>
 
 extern void OS_JoinThread(void *p);
-extern void OS_DisableScheduler(void);
+extern unsigned int OS_DisableScheduler(void);
 extern int OS_ReceiveMessage(void *a0, void **out, int kind);
-extern void OS_SendMessage(int a, int b, int c);
+extern int OS_SendMessage(int a, int b, int c);
 extern void SOCLi_FreeCommandPacket(void *node);
-extern void OS_EnableScheduler(void);
+extern unsigned int OS_EnableScheduler(void);
 extern void OS_RescheduleThread(void);
 
 void SOCLi_FreeCommandPipe(void *a0) {

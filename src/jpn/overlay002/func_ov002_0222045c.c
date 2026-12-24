@@ -1,10 +1,10 @@
 /* func_ov002_0222045c: bail if a0's bit2 (offset+4) is set, or if
  * a0->count (byte at offset+7) != 2. Otherwise build a bitmask over
- * i=0..count-1: for each i, split func_ov002_0223dda4(a0,i)'s result
+ * i=0..count-1: for each i, split Ov002_GetTargetSlot(a0,i)'s result
  * into low/high bytes (low from the raw value, high from the
- * u16-truncated value >>8); if func_ov002_0223de48(a0,i,0) is nonzero,
+ * u16-truncated value >>8); if Ov002_IsTargetStillThere(a0,i,0) is nonzero,
  * set bit (high + low*16) of the mask. Finally call
- * func_ov002_021de8d0(a0, mask).
+ * Ov002_ReturnSlotsToHand(a0, mask).
  */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -18,9 +18,9 @@ struct SA0 {
     u16 count : 8;
 };
 
-extern int func_ov002_0223dda4(void *node, int idx);
-extern int func_ov002_0223de48(void *self, int a, int b);
-extern void func_ov002_021de8d0(void *self, int mask);
+extern unsigned short Ov002_GetTargetSlot(void *node, int idx);
+extern int Ov002_IsTargetStillThere(void *self, int a, int b);
+extern int Ov002_ReturnSlotsToHand(void *self, int mask);
 
 int func_ov002_0222045c(struct SA0 *a0) {
     int mask;
@@ -35,16 +35,16 @@ int func_ov002_0222045c(struct SA0 *a0) {
 
     mask = 0;
     for (i = 0; i < a0->count; i++) {
-        int nodeResult = func_ov002_0223dda4(a0, i);
+        int nodeResult = Ov002_GetTargetSlot(a0, i);
         int lowByte = nodeResult & 0xff;
         int highByte = ((u16)nodeResult >> 8) & 0xff;
 
-        if (func_ov002_0223de48(a0, i, 0) != 0) {
+        if (Ov002_IsTargetStillThere(a0, i, 0) != 0) {
             mask |= 1 << (highByte + (lowByte << 4));
         }
     }
 
-    func_ov002_021de8d0(a0, mask);
+    Ov002_ReturnSlotsToHand(a0, mask);
 
 return_zero:
     return 0;

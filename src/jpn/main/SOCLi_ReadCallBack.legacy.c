@@ -14,7 +14,7 @@ typedef struct { char pad0[4]; struct S0206cf *f4; char pad1[8]; int f10; unsign
 extern void *SOCLi_ConsumeCPSBuffer(arg_0206ccbc_t *arg);
 extern int SOCLi_CopyCPSBuffer(struct S0206cf *a, int b, int c, u16 *d, unsigned int *e);
 extern int CPS_SocRead(int *out);
-extern void func_02091680(unsigned int a);
+extern void OS_Sleep(unsigned int a);
 extern void func_02094688(int a, int b, int c);
 int SOCLi_ReadCallBack(Request *arg) {
  unsigned int length;
@@ -37,7 +37,7 @@ int SOCLi_ReadCallBack(Request *arg) {
   if (flag != 0) {
    if (p->f_8 != 4) { result = 0; break; }
   }
-  func_02091680(10);
+  OS_Sleep(10);
  }
  if (p->f_73 == 4) {
   if (result == 0) return 0;

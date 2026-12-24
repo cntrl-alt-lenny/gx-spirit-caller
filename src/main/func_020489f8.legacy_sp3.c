@@ -1,6 +1,6 @@
 typedef struct { char pad[12]; } Entry;
 typedef struct { char pad[0x1d]; unsigned char changed; } State;
-extern State *data_0219dc80;
+extern State *gDwcFriends;
 extern void func_02048bc0(Entry *table, int index, int arg);
 extern int func_0204918c(int index);
 extern void DWC_SetGsProfileId(void *self, int a1);
@@ -22,7 +22,7 @@ int func_020489f8(Entry *table, int count, int key) {
                     if (DWC_IsBuddyFriendData((int)&table[j]) != 0)
                         DWCi_SetBuddyFriendData((int)&table[i]);
                     func_02048bc0(table, j, i);
-                    data_0219dc80->changed = 1;
+                    gDwcFriends->changed = 1;
                 }
             }
         }

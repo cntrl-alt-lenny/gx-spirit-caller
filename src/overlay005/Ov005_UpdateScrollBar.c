@@ -1,9 +1,9 @@
 #include "game/ov005_core.h"
 
-extern void func_02006110(int *x, int *y);      /* the touched point */
-extern u32 func_02006164(void);                 /* touched since the last frame */
-extern u32 func_0200617c(void);                 /* let go since the last frame */
-extern u32 func_02006194(void);                 /* touched now */
+extern void Touch_GetPoint(int *x, int *y);      /* the touched point */
+extern u32 Touch_IsPressed(void);                 /* touched since the last frame */
+extern u32 Touch_IsReleased(void);                 /* let go since the last frame */
+extern u32 Touch_IsHeld(void);                 /* touched now */
 
 /* An arrow or a page acts at once, again after 20 frames, and then after every third one. */
 #define REPEATS(bar) ((bar)->timer == 0 || (bar)->timer == 20)
@@ -34,12 +34,12 @@ int Ov005_UpdateScrollBar(ScrollBar *bar) {
     int x, y;
     int touchX, touchY;
 
-    if (!func_02006194() && !func_0200617c()) {
+    if (!Touch_IsHeld() && !Touch_IsReleased()) {
         return 1;
     }
-    func_02006110(&x, &y);
+    Touch_GetPoint(&x, &y);
     if (bar->active == 0) {
-        if (func_02006164()) {
+        if (Touch_IsPressed()) {
             int belowTop, behindLeft, onThumb, horizontal, top, left;
 
             horizontal = bar->horizontal;
@@ -143,7 +143,7 @@ int Ov005_UpdateScrollBar(ScrollBar *bar) {
             }
         }
     } else {
-        if (!func_02006194()) {
+        if (!Touch_IsHeld()) {
             bar->action = SCROLL_NONE;
             bar->active = 0;
         }

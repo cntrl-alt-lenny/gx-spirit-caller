@@ -8,8 +8,8 @@ typedef struct {
     u32 other:1; u32 mode:4; u32 flag:1; u32 pad5:8;
 } S;
 
-extern unsigned int func_0202b824(int id);
-extern int func_0202e1e0(int x);
+extern unsigned int Card_GetType(int id);
+extern int Card_IsMonster(int x);
 int func_ov002_02201a34(S *p) {
     int id;
     if (p->kind != 0x1b) return 0;
@@ -17,17 +17,17 @@ int func_ov002_02201a34(S *p) {
         id = data_ov002_022cf08c.records[p->idx].id;
         switch (p->id) {
         case 0x134c:
-            if (p->lim >= 5 && func_0202b824(id) != 0x17) {
+            if (p->lim >= 5 && Card_GetType(id) != 0x17) {
                 if (p->flag == 0 && p->mode == 0xe) return 1;
             }
             return 0;
         case 0x134d:
-            if (p->lim >= 5 && func_0202b824(id) == 0x17) {
+            if (p->lim >= 5 && Card_GetType(id) == 0x17) {
                 if (p->flag == 0 && p->mode == 0xe) return 1;
             }
             return 0;
         case 0x135b:
-            if (p->lim < 5 && func_0202e1e0(id) != 0) {
+            if (p->lim < 5 && Card_IsMonster(id) != 0) {
                 if (p->mode == 0xb) return 1;
             }
             return 0;

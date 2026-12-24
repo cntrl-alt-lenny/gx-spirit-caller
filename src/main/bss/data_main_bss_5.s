@@ -110,8 +110,8 @@ data_0219dad0:
         .global data_0219dad4
 data_0219dad4:
         .space 0x18
-        .global data_0219daec
-data_0219daec:
+        .global gDwcControl
+gDwcControl:
         .space 0x4
         .global data_0219daf0
 data_0219daf0:

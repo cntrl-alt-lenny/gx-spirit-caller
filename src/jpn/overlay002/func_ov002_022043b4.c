@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 struct S022044a4 { u16 f0; u16 bit0:1; u16 b1_5:5; u16 b6_11:6; u16 b12_15:4; };
-extern int func_ov002_021bbb78(int player, int attr);
+extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 int func_ov002_022043b4(struct S022044a4 *self) {
     if (self->b6_11 == 0x23) return 1;
-    return func_ov002_021bbb78(self->bit0, 1) > 0;
+    return Ov002_CountFaceUpMonstersOfType(self->bit0, 1) > 0;
 }

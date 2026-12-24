@@ -40,8 +40,8 @@ int Ov015_UpdateCursor(Cursor *cursor, int time, SpriteManager *manager, Sprite 
         }
     } else {
         if (!cursor->disabled) {
-            if (func_02006194()) {
-                func_02006110(&x, &y);
+            if (Touch_IsHeld()) {
+                Touch_GetPoint(&x, &y);
                 if (x >= cursor->area.left && x <= cursor->area.right && y >= cursor->area.top
                     && y <= cursor->area.bottom) {
                     Ov015_SetCursorRow(cursor, (y - cursor->area.top) / cursor->rowHeight);

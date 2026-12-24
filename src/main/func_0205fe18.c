@@ -1,5 +1,5 @@
 /* func_0205fe18: 5-arg dispatcher (a,b,c,d,e). If e==0, default it to
- * &data_021011d0. Then chain 3 calls (0205c340, 020a978c ignoring
+ * &data_021011d0. Then chain 3 calls (0205c340, sprintf ignoring
  * result, 02057d2c) with early-return on nonzero, finally calling
  * 0205c258 and returning its result.
  *
@@ -8,7 +8,7 @@
  *   streq r0(&data_021011d0), [sp, #0x30]   ; e defaults in place
  *   ...
  *   bl func_0205c340(a, c, 0xc9, b); if (r) return r;
- *   bl sprintf(&buf, &data_021011d0+4, 1, d);
+ *   bl sprintf(&buf, &data_021011d4, 1, d);
  *   bl func_02057d2c(a, c, &buf); if (r) return r;
  *   ldr r2, [sp, #0x30]        ; reload e (may be the defaulted value)
  *   return func_0205c258(a, c, e, -1);
@@ -16,7 +16,8 @@
 
 #include <runtime/stdio.h>
 
-extern unsigned int data_021011d0[7];
+extern char data_021011d0[];
+extern char data_021011d4[];
 
 extern int func_0205c340(int a, int c, int magic, int b);
 extern int func_02057d2c(int a, int b, int c);
@@ -35,7 +36,7 @@ int func_0205fe18(int a, int b, int c, int d, int e) {
         return r;
     }
 
-    sprintf(buf, data_021011d0 + 1, 1, d);
+    sprintf(buf, data_021011d4, 1, d);
 
     r = func_02057d2c(a, c, (int)buf);
     if (r != 0) {

@@ -1,19 +1,18 @@
 extern void *func_020453cc(void *p, int size);
-/* Original caller supplies the socket although the C callee ignores it. */
-extern void *func_02054bfc();
+extern void *func_02054bfc(int unused0);
 extern int func_02054d4c(int unused0, int unused1, int unused2, int unused3);
-extern void func_0205ffc0(void *p, char *msg);
+extern void Gpi_SetErrorString(void *p, char *msg);
 extern void func_020604a4(int a, ...);
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_021000d0[], data_02100100[], data_02100118[], data_0210012c[], data_02100140[], data_02100154[], data_02100164[], data_02100190[], data_021001b4[];
 struct Buffer { char *data; int size; int used; };
 int func_02057b00(int *ctx, int sock, struct Buffer *buf, int *out, int *done, char *name) {
     char *data;
     int used, size, count, total, ended;
-    if (sock == -1) func_020a6d54(data_02100100, data_021000d0, 0, 0x150);
-    if (!buf) func_020a6d54(data_02100118, data_021000d0, 0, 0x151);
-    if (!out) func_020a6d54(data_0210012c, data_021000d0, 0, 0x152);
-    if (!done) func_020a6d54(data_02100140, data_021000d0, 0, 0x153);
+    if (sock == -1) Assert_Fail(data_02100100, data_021000d0, 0, 0x150);
+    if (!buf) Assert_Fail(data_02100118, data_021000d0, 0, 0x151);
+    if (!out) Assert_Fail(data_0210012c, data_021000d0, 0, 0x152);
+    if (!done) Assert_Fail(data_02100140, data_021000d0, 0, 0x153);
     data = buf->data;
     used = buf->used;
     size = buf->size;
@@ -24,7 +23,7 @@ int func_02057b00(int *ctx, int sock, struct Buffer *buf, int *out, int *done, c
             size = used + 0x800;
             data = func_020453cc(data, size + 1);
             if (!data) {
-                func_0205ffc0(ctx, data_02100154);
+                Gpi_SetErrorString(ctx, data_02100154);
                 return 1;
             }
         }
@@ -32,7 +31,7 @@ int func_02057b00(int *ctx, int sock, struct Buffer *buf, int *out, int *done, c
         if (count == -1) {
             int err = (int)func_02054bfc(sock);
             if (err != -6 && err != -26 && err != -76) {
-                func_0205ffc0(ctx, data_02100164);
+                Gpi_SetErrorString(ctx, data_02100164);
                 return 3;
             }
         } else if (count != 0) {

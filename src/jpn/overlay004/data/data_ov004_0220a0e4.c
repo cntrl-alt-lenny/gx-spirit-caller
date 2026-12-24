@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov004_0220a0e4 = 0x800;
+int gOv004_WarpStackSize = 0x800;

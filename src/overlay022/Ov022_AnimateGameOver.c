@@ -27,7 +27,7 @@ static inline void setSpriteLists(Sprite **out, GameOver *game) {
 }
 
 static inline void checkEnd(const GameOver *game, int *done) {
-    if (game->timer >= SKIP_START && (data_02104bac.pressed & KEY_B)) {
+    if (game->timer >= SKIP_START && (gKeys.pressed & KEY_B)) {
         *done = 1;
     }
     if (game->timer >= SCENE_END) {
@@ -56,17 +56,17 @@ int Ov022_AnimateGameOver(void) {
     }
 
     /* x is the middle of a letter; the message is centred. */
-    letter = gOv022_Messages[data_02104f4c.language].letters[0];
+    letter = gOv022_Messages[gSave.language].letters[0];
     x = 256 - game->messageWidth;
     setSpriteLists(out, game);
     x = (x + gOv022_LetterWidths[letter]) << 11;
 
     for (i = 0; i < MESSAGE_LETTERS; i++) {
         timeLeft = game->arrivals[i] - game->timer;
-        letter = gOv022_Messages[data_02104f4c.language].letters[i];
+        letter = gOv022_Messages[gSave.language].letters[i];
         advance = letter == SPACE ? FX(4) : gOv022_LetterWidths[letter] << 11;
         if (i < MESSAGE_LETTERS - 1) {
-            int next = gOv022_Messages[data_02104f4c.language].letters[i + 1];
+            int next = gOv022_Messages[gSave.language].letters[i + 1];
             int half = next == SPACE ? FX(4) : gOv022_LetterWidths[next] << 11;
             advance += half;
         }
@@ -158,8 +158,8 @@ int Ov022_AnimateGameOver(void) {
 
     checkEnd(game, &done);
     if (done == 1) {
-        func_02036590(SOUND_GROUP(0), 20);
-        func_02036590(SOUND_GROUP(3), 20);
+        Sound_FadeOut(SOUND_GROUP(0), 20);
+        Sound_FadeOut(SOUND_GROUP(3), 20);
         gOv022_Allocator.gameOver.fadeLength = FRAMES(20);
         gOv022_Allocator.gameOver.timer = FRAMES(20);
     }

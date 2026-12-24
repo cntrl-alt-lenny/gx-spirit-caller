@@ -12,12 +12,12 @@ typedef struct { Entry *entries; int count; } Pool;
 extern void *Task_PostLocked(int size, int align, int flags);
 extern void Task_InvokeLocked(void *p);
 extern int func_020287b0(Entry *o);extern int func_02021150(int arg0);
-extern void func_0201d56c(int a, int b);
+extern void Layer_SetSpriteMapping(int a, int b);
 extern void func_0201e78c(void);
-extern void func_02005be0(int a);
-extern void func_02005c44(int a);
-extern void func_02005c84(int a);
-extern void func_02005e04(int a);
+extern void SpriteList_Create(int a);
+extern void SpriteList_Free(int a);
+extern void SpriteList_Clear(int a);
+extern void SpriteList_Send(int a);
 
 Pool data_0219a84c = {0};
 
@@ -37,11 +37,11 @@ int func_02028568(int count)
         unsigned int mask = 0xffcfffef;
         *reg0 = (*reg0 & mask) | 0x10 | 0x200000;
         *reg1 = (*reg1 & mask) | 0x10 | 0x200000;
-        func_0201d56c(4, 2);
-        func_0201d56c(9, 2);
+        Layer_SetSpriteMapping(4, 2);
+        Layer_SetSpriteMapping(9, 2);
         func_0201e78c();
-        func_02005be0(1);
-        func_02005be0(2);
+        SpriteList_Create(1);
+        SpriteList_Create(2);
     }
     return 1;
 }
@@ -58,12 +58,12 @@ int func_0202864c(void)
         pool->entries = 0;
     }
     if (func_02021150(0) != 0) {
-        func_02005c84(1);
-        func_02005c84(2);
-        func_02005e04(1);
-        func_02005e04(2);
-        func_02005c44(1);
-        func_02005c44(2);
+        SpriteList_Clear(1);
+        SpriteList_Clear(2);
+        SpriteList_Send(1);
+        SpriteList_Send(2);
+        SpriteList_Free(1);
+        SpriteList_Free(2);
     }
     return 1;
 }
@@ -71,10 +71,10 @@ int func_0202864c(void)
 int func_02028700(void)
 {
     if (func_02021150(0)) {
-        func_02005e04(1);
-        func_02005e04(2);
-        func_02005c84(1);
-        func_02005c84(2);
+        SpriteList_Send(1);
+        SpriteList_Send(2);
+        SpriteList_Clear(1);
+        SpriteList_Clear(2);
     }
     return 1;
 }

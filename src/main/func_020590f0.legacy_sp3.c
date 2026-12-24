@@ -2,8 +2,8 @@ extern int func_020aaddc(const char *s);
 extern void func_02054b00(int a0);
 extern int func_02054ad0(int low, int high);
 extern void func_020548f4(char *src, signed char *dst, int len, int mode);
-extern int func_02058070(void *ctx, void *buf, char *s);
-extern void func_02058038(void *a0, void *a1, int unused2);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern int Gpi_AppendInt(void *a0, void *a1, int unused2);
 extern char data_02100514[], data_02100520[], data_02100528[], data_02100530[], data_02100540[], data_0210054c[], data_0219e434[], data_02100558[], data_02100478[], data_02100568[], data_02100574[], data_02100364[];
 typedef struct { char pad[0x177]; char key[0x1f]; } Context;
 typedef struct { char pad[0x2c2]; char key[0x41]; } Other;
@@ -21,21 +21,21 @@ int func_020590f0(Context **owner, Other *other) {
     }
     raw[i] = 0;
     func_020548f4(raw, encoded, len, 1);
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100514);
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100520);
-    func_02058070(owner, (char *)ctx + 0x1f4, ((char *)ctx + 0x144));
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100528);
-    func_02058070(owner, (char *)ctx + 0x1f4, ((char *)ctx + 0x110));
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100530);
-    func_02058070(owner, (char *)ctx + 0x1f4, (char *)encoded);
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100540);
-    func_02058038(owner, (char *)ctx + 0x1f4, *(int *)((char *)ctx + 0x46c));
-    func_02058070(owner, (char *)ctx + 0x1f4, data_0210054c);
-    func_02058070(owner, (char *)ctx + 0x1f4, data_0219e434);
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100558);
-    func_02058038(owner, (char *)ctx + 0x1f4, *(int *)((char *)ctx + 0x470));
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100478);
-    func_02058070(owner, (char *)ctx + 0x1f4, ((char *)ctx + 0x12f));
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100514);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100520);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, ((char *)ctx + 0x144));
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100528);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, ((char *)ctx + 0x110));
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100530);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, (char *)encoded);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100540);
+    Gpi_AppendInt(owner, (char *)ctx + 0x1f4, *(int *)((char *)ctx + 0x46c));
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_0210054c);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_0219e434);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100558);
+    Gpi_AppendInt(owner, (char *)ctx + 0x1f4, *(int *)((char *)ctx + 0x470));
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100478);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, ((char *)ctx + 0x12f));
     if (other->key[0] != 0) {
         unsigned int len2;
         len2 = func_020aaddc(other->key);
@@ -45,10 +45,10 @@ int func_020590f0(Context **owner, Other *other) {
         }
         raw2[i] = 0;
         func_020548f4(raw2, encoded2, len2, 1);
-        func_02058070(owner, (char *)ctx + 0x1f4, data_02100568);
-        func_02058070(owner, (char *)ctx + 0x1f4, (char *)encoded2);
+        Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100568);
+        Gpi_AppendString(owner, (char *)ctx + 0x1f4, (char *)encoded2);
     }
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100574);
-    func_02058070(owner, (char *)ctx + 0x1f4, data_02100364);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100574);
+    Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100364);
     return 0;
 }

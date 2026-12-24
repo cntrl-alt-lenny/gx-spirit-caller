@@ -1,12 +1,12 @@
-/* func_0204ca70: scan a table via func_020498f0()'s singleton, calling
+/* func_0204ca70: scan a table via DwcMatch_GetWork()'s singleton, calling
  * func_0204ead0 per entry; falls through to a 4-field reset + callback.
  *
- * func_020498f0() (void *func_020498f0(void)) is re-invoked at every
+ * DwcMatch_GetWork() (void *DwcMatch_GetWork(void)) is re-invoked at every
  * field access (5 times per loop iteration alone) -- mwcc never caches
  * the pointer, so neither can this source. Classic loop rotation: guard
  * test up front (count>=1), same test re-evaluated as the back edge.
  *
- * Argument evaluation order matters here: the five func_020498f0() calls
+ * Argument evaluation order matters here: the five DwcMatch_GetWork() calls
  * inside the loop happen in the SAME order as func_0204ead0's argument
  * list (left to right), with each result stashed in a callee-saved reg
  * only long enough to survive the intervening calls before use.
@@ -32,29 +32,29 @@ struct S020498f0 {
     int field_348;                       /* 0x348 */
 };
 
-extern struct S020498f0 *func_020498f0(void);
+extern struct S020498f0 *DwcMatch_GetWork(void);
 extern int func_0204ead0(int a, int b, int c, int d, int *e, int f);
 extern void func_02062530(int *p);
 
 int func_0204ca70(void) {
     int i;
 
-    for (i = 1; i <= func_020498f0()->count; i++) {
+    for (i = 1; i <= DwcMatch_GetWork()->count; i++) {
         int r = func_0204ead0(10,
-                               func_020498f0()->arr_f4[i],
-                               func_020498f0()->arr_24[i],
-                               func_020498f0()->arr_a4[i],
-                               &func_020498f0()->field_348,
-                               func_020498f0()->field_348 + 1);
+                               DwcMatch_GetWork()->arr_f4[i],
+                               DwcMatch_GetWork()->arr_24[i],
+                               DwcMatch_GetWork()->arr_a4[i],
+                               &DwcMatch_GetWork()->field_348,
+                               DwcMatch_GetWork()->field_348 + 1);
         if (r != 0) {
             return r;
         }
     }
 
-    func_020498f0()->field_17 = 0;
-    func_020498f0()->field_20 = 0;
-    func_020498f0()->field_1a8 = 1;
-    func_02062530(*func_020498f0()->field_4);
-    func_020498f0()->field_1a8 = 0;
+    DwcMatch_GetWork()->field_17 = 0;
+    DwcMatch_GetWork()->field_20 = 0;
+    DwcMatch_GetWork()->field_1a8 = 1;
+    func_02062530(*DwcMatch_GetWork()->field_4);
+    DwcMatch_GetWork()->field_1a8 = 0;
     return 0;
 }

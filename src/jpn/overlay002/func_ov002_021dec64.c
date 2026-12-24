@@ -1,8 +1,8 @@
 /* func_ov002_021dec64: test bit (arg2 + arg1*16) of the mask returned by
- * func_ov002_021de044(arg0, mask, arg4, sameplayer?0:0x40000). */
+ * Ov002_MoveSlotsByEffect(arg0, mask, arg4, sameplayer?0:0x40000). */
 #include "ov002_core.h"
-extern int func_ov002_021de044(int a, int mask, int c, int d);
+extern int Ov002_MoveSlotsByEffect(int a, int mask, int c, int d);
 int func_ov002_021dec64(int arg0, int arg1, int arg2, int arg3, int arg4) {
     int mask = 1 << (arg2 + arg1 * 16);
-    return (func_ov002_021de044(arg0, mask, arg4, arg1 != arg3 ? 262144 : 0) & mask) != 0;
+    return (Ov002_MoveSlotsByEffect(arg0, mask, arg4, arg1 != arg3 ? 262144 : 0) & mask) != 0;
 }

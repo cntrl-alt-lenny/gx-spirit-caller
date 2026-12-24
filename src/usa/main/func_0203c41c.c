@@ -11,8 +11,7 @@ typedef struct { void *head,*tail; unsigned short count,offset; } List;
 typedef struct { int *owner; int body[43]; unsigned short flags; } Obj;
 extern void func_0203ba50(state_0203baa0_t *);
 extern void func_0203bb5c(FreeObj *);
-/* The original caller forwards three arguments; the C wrapper uses only p. */
-extern int func_0203c5e8();
+extern void func_0203c5e8(char *p, int arg1, int arg2);
 extern void NNS_SndStrmStop(int *);
 extern void NNS_SndStrmFreeChannel(struct F02088518 *);
 extern int data_0219b248;

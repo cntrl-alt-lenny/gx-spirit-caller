@@ -4,14 +4,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern u16 data_021a6224[];
+extern u16 gVramBankState[];
 
 void GX_SetBankForSubOBJExtPltt(int v)
 {
-    u16 c = data_021a6224[0];
-    u16 t = data_021a6224[12];
-    data_021a6224[0] = ~v & (c | t);
-    data_021a6224[12] = v;
+    u16 c = gVramBankState[0];
+    u16 t = gVramBankState[12];
+    gVramBankState[0] = ~v & (c | t);
+    gVramBankState[12] = v;
     switch (v) {
     case 0x100:
         *(u32 *)0x04001000 |= 0x80000000;
@@ -21,5 +21,5 @@ void GX_SetBankForSubOBJExtPltt(int v)
         *(u32 *)0x04001000 &= ~0x80000000;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(data_021a6224[0]);
+    GX_VRAMCNT_SetLCDC_(gVramBankState[0]);
 }

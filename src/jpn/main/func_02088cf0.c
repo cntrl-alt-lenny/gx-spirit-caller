@@ -5,7 +5,7 @@ extern int data_021a5128;
 extern char data_021a512c[];
 extern char data_021a514c[];
 extern char data_021a5260[];
-extern void *data_021a5720;
+extern void *gSndArcCurrent;
 
 extern void func_02088538(void);
 
@@ -16,7 +16,7 @@ void func_02088cf0(int prio)
     }
     data_021a5128 = 0;
     OS_InitMessageQueue(data_021a512c, data_021a514c, 8);
-    OS_CreateThread(data_021a5260, func_02088538, 0, &data_021a5720, 0x400, prio);
+    OS_CreateThread(data_021a5260, func_02088538, 0, &gSndArcCurrent, 0x400, prio);
     data_021a5124 = 1;
     OS_WakeupThreadDirect(data_021a5260);
 }

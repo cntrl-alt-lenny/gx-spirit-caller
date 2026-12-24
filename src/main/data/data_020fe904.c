@@ -8,7 +8,7 @@
  * data_020fe904). Selected via
  * `sign = (*(int*)(self+0x1008)==0) ? data_020fe904 : data_020fe958;`
  * then passed as the vsnprintf-style `fmt` arg to
- * func_0209150c(dst, cap, sign, a, b).
+ * OS_SNPrintf(dst, cap, sign, a, b).
  * relocs.txt: `from:0x020418a4 kind:load to:0x020fe904 module:main`
  * (config/eur/arm9/relocs.txt:6628).
  * Not const: 0x020fe904 is inside main's .data span 0x020c3bc0-0x02102c60

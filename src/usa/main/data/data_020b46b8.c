@@ -6,7 +6,7 @@
  * because it required new USA/JPN-only source rather than a byte-
  * preserving retype.
  *
- * STRONG: sole consumer func_0200a180.s (region-specific, unmatched .s)
+ * STRONG: sole consumer Mail_SendFromDuelist
  * unconditionally reads all 174 bytes via a `mov r2,#0x2b`-bounded
  * (43 x 4-byte + 1 tail halfword = 87 halfwords) loop into a stack
  * buffer, then indexes the copy with a runtime-computed value (an

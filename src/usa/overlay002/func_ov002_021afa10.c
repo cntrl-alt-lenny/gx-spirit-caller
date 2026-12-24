@@ -1,6 +1,6 @@
 /* func_ov002_021afa10: turn/phase counter mapped into a display range,
  * clamped to a cap value. data_ov002_022cdb98 is the ctrl-state block
- * (see func_ov002_022535a4.c for f_c; f_4 is a phase/turn counter). */
+ * (see Ov002_ListCards.c for f_c; f_4 is a phase/turn counter). */
 extern struct { char _pad0[4]; int f_4; char _pad1[4]; int f_c; } data_ov002_022cdb98;
 
 int func_ov002_021afa10(void) {

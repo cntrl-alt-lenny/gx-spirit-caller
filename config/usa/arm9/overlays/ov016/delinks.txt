@@ -219,9 +219,10 @@ src/usa/overlay016/Ov016_UpdateFriendInfo.c:
 src/usa/overlay016/Ov016_DrawFriendInfo.c:
     complete
     .text start:0x021b8234 end:0x021b8608
-src/usa/overlay016/func_ov016_021b8608.s:
+src/usa/overlay016/func_ov016_021b8608.c:
     complete
     .text start:0x021b8608 end:0x021b87e0
+    .data start:0x021b92ac end:0x021b92bc
 src/usa/overlay016/Ov016_LoadFace.c:
     complete
     .text start:0x021b87e0 end:0x021b88c4

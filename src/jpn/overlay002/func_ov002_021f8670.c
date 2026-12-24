@@ -14,12 +14,12 @@ struct F021f8760_Self {
 };
 
 extern int func_ov002_021f4994(struct F021f8760_Self *self, void *);
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 int func_ov002_021f8670(struct F021f8760_Self *self, void *arg1) {
     int r = func_ov002_021f4994(self, arg1);
     if (r == 1) {
-        func_ov002_021d58dc(self->f2.bit0, self->f2.multi, 0x16cb, 2, 0);
+        Ov002_QueueAddSlotEffect(self->f2.bit0, self->f2.multi, 0x16cb, 2, 0);
     }
     return r;
 }

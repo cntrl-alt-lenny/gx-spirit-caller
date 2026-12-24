@@ -1,4 +1,4 @@
-extern int func_0205405c(int *p, int a3);
+extern int DArray_GetItem(int *p, int a3);
 extern int func_02053ac4(int a1, int v, int diff, int f8, int a2, int *pflag);
 extern int func_02053b30(int a1, int v, int diff, int f8, int a2);
 
@@ -18,10 +18,10 @@ fail:
     return -1;
 body:
     if (a5 != 0) {
-        int v = func_0205405c(p, a3);
+        int v = DArray_GetItem(p, a3);
         result = func_02053ac4(a1, v, deref - a3, p[2], a2, &flag);
     } else {
-        int v = func_0205405c(p, a3);
+        int v = DArray_GetItem(p, a3);
         result = func_02053b30(a1, v, deref - a3, p[2], a2);
     }
     if (result == 0) {

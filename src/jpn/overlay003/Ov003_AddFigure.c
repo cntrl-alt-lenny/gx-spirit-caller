@@ -7,9 +7,9 @@ void Ov003_AddFigure(Janken *janken, int side) {
 
     if (data_02104b88[index] == 0) {
         if (side != SIDE_PLAYER) {
-            looks = data_02103fcc.opponentLooks;
+            looks = gSharedState.opponentLooks;
         } else {
-            looks = data_02104e6c.looks;
+            looks = gSave.looks;
         }
         Ov003_AddFigurePart(janken, side, PART_HAIR, 0, 0, 0, 3);
         Ov003_AddFigurePart(janken, side, PART_HAIR, 0, 1, 4, 3);

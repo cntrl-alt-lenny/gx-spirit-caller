@@ -4,9 +4,9 @@ typedef struct {
 } Data_021a8438;
 
 extern Data_021a8438 data_021a8358;
-extern void RtcGetResultCallback(void);
+extern void RtcGetResultCallback(void *p);
 extern void RtcWaitBusy(void);
-extern int RTC_GetTimeAsync(void *, void (*)(void), int);
+extern int RTC_GetTimeAsync(void *, void (*)(void *p), int);
 
 int RTC_GetTime(void *a0) {
     int result = RTC_GetTimeAsync(a0, RtcGetResultCallback, 0);

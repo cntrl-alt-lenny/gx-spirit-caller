@@ -1,8 +1,7 @@
 #include <nitro/math_crc.h>
 
 typedef struct { unsigned char pad[0xe7]; unsigned char flag; unsigned char tail[0x18]; } Entry;
-/* The original call supplies only the first argument of this forwarding thunk. */
-extern int DWCi_BACKUPlSetWiFi();
+extern void DWCi_BACKUPlSetWiFi(int a);
 extern int DWCi_BACKUPlWriteAll(void *self);
 extern int DWCi_BACKUPlRead(void *arg);
 extern int DWCi_BACKUPlInit(unsigned short *p);

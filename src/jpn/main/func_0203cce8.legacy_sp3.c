@@ -55,7 +55,7 @@ extern int func_0203ca70(int block, int size);      /* allocates one */
 extern int DWCi_BM_GetApInfo(int search);
 extern int WCM_Init(void *buffer, unsigned int size);
 
-int func_0203cce8(Settings *settings, int unused) {
+int func_0203cce8(Settings *settings) {
     Context *ctx;
     Search *search;
     Callbacks *callbacks;

@@ -15,37 +15,37 @@ int Ov017_InitMenu(ClosetMenu *menu) {
     int i;
     u32 planes;
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv017_PathClosetUebg, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv017_PathClosetUebg, 4, 0);
     load.tileOffset = 0x1b00;
     load.layer = LAYER_BG3;
     load.useExtendedPalette = 1;
     load.paletteOffset = 0;
     load.extendedSlot = 3;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv017_PathClosetSitabg, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv017_PathClosetSitabg, 4, 0);
     load.layer = LAYER_DB_BG3;
     load.tileOffset = 0x40;
     load.useExtendedPalette = 1;
     load.paletteOffset = 0;
     load.extendedSlot = 3;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
     /* Only the tiles; Ov017_OpenList shows them. */
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv017_PathMenuBar, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv017_PathMenuBar, 4, 0);
     load.layer = LAYER_DB_BG2;
     load.tileOffset = 0x880;
     load.extendedSlot = 7;
     load.map = -1;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     files = gOv017_PdaSpriteFiles;
     func_0201e7e0();
-    func_0201ef90(&menu->sprites.animationBank, &menu->sprites.cellBank, menu->sprites.sprites, 0,
+    SpriteSet_Load(&menu->sprites.animationBank, &menu->sprites.cellBank, menu->sprites.sprites, 0,
         0, ENGINE_SUB, &files, 1, EXTENDED_PALETTE_SIZE, menu->sprites.files);
 
     tiles = GetSubObjTiles() + (TIME_TILE << 7);
@@ -54,18 +54,18 @@ int Ov017_InitMenu(ClosetMenu *menu) {
         int isColon;
 
         text = characters[i];  /* a string of one character */
-        func_02001d0c(&data_02102c90, 2, 2);
+        Text_InitArea(&gTextState, 2, 2);
         isColon = i >= 10;
-        func_02005088(&data_02102c90, (char *)&text, tiles + i * 4 * TILE_SIZE, isColon + 2,
+        Text_DrawWithOutline(&gTextState, (char *)&text, tiles + i * 4 * TILE_SIZE, isColon + 2,
             2 - isColon, 12);
     }
-    MIi_CpuCopyFast(data_020b4728, DB_OBJ_PALETTE(1), PALETTE_SIZE);
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv017_PathTimeIcon, 4, 0);
+    MIi_CpuCopyFast(gTextPalette, DB_OBJ_PALETTE(1), PALETTE_SIZE);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv017_PathTimeIcon, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.tileOffset = TIME_ICON_TILE << 7;
     load.paletteOffset = 6 * PALETTE_SIZE;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     planes = (REG_DISPCNT & PLANES_MASK) >> 8;

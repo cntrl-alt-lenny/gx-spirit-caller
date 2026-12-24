@@ -2,7 +2,7 @@
 
 extern int data_ov002_022cd744[];
 
-extern int func_0202b100(int a0);
+extern int Card_GetName(int a0);
 extern void func_ov002_021ae430(int a, const char *src);
 extern int func_ov002_021f4260(int a, int b);
 
@@ -19,7 +19,7 @@ int func_ov002_0226a284(int a, int b, int c) {
         case 0x16d3:
         case 0x1803:
         case 0x1a7e:
-            func_ov002_021ae430(a, (const char *)func_0202b100(c));
+            func_ov002_021ae430(a, (const char *)Card_GetName(c));
             break;
         default:
             func_ov002_021ae430(a, (const char *)func_ov002_021f4260(b, c));

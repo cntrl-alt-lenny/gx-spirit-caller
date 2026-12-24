@@ -15,10 +15,10 @@ int Ov016_UpdateCodeInput(CodeInput *input) {
         input->state = INPUT_RUN;
         if (DWC_CreateFriendKey(&data_02105b70) == 0) {
             Ov016_OpenDialog(&gOv016_Dialog, DIALOG_SECOND_LOOK | DIALOG_OK,
-                func_0202c0c0(TEXT_NO_OWN_CODE));
+                GameText_Get(TEXT_NO_OWN_CODE));
         } else if (DWC_CheckValidConsole(&data_02105b70) == 0) {
             Ov016_OpenDialog(&gOv016_Dialog, DIALOG_SECOND_LOOK | DIALOG_OK,
-                func_0202c0c0(TEXT_OTHER_CONSOLE));
+                GameText_Get(TEXT_OTHER_CONSOLE));
         }
         break;
     case INPUT_RUN:
@@ -31,8 +31,8 @@ int Ov016_UpdateCodeInput(CodeInput *input) {
             input->state = INPUT_DONE;
             return 0;
         }
-        if (data_02104bac.held) {
-            u16 keys = data_02104bac.pressed;
+        if (gKeys.held) {
+            u16 keys = gKeys.pressed;
 
             if (keys & KEY_A) {
                 return Ov016_PressCodeKey(input,

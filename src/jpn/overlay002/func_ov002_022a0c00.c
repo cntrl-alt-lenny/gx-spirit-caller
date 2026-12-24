@@ -13,9 +13,9 @@ typedef struct {
 } Desc;
 extern char data_ov002_022cbc90[];
 extern char data_ov002_022cbcac[];
-extern void *func_02006bf0(void *, int, int);
-extern int func_0201d428(Obj *o);
-extern int func_0201e564(Desc *);
+extern void *File_Load(void *, int, int);
+extern int GraphicsLoad_Init(Obj *o);
+extern int GraphicsLoad_Run(Desc *);
 extern void Task_Invoke(void *p);
 void func_ov002_022a0c00(Self *self, int count) {
  int i;
@@ -23,8 +23,8 @@ void func_ov002_022a0c00(Self *self, int count) {
  int screen;
  int dest;
  unsigned int d[10];
- func_0201d428((Obj *)&d);
- (*(void **)d)=func_02006bf0(data_ov002_022cbc90,4,0);
+ GraphicsLoad_Init((Obj *)&d);
+ (*(void **)d)=File_Load(data_ov002_022cbc90,4,0);
  d[2]=(int)self+0x94;
  screen=0xc440;
  d[3]=screen;
@@ -32,15 +32,15 @@ void func_ov002_022a0c00(Self *self, int count) {
  d[6]=(d[6] & ~0x1c000)|0x1c000;
  (*(short *)((char *)d+0x10))=0x600;
  (*(unsigned short *)((char *)d+0x14))=(*(unsigned short *)((char *)d+0x14))|0x10;
- func_0201e564((Desc *)d);
+ GraphicsLoad_Run((Desc *)d);
  Task_Invoke((*(void **)d));
- func_0201d428((Obj *)&d);
- (*(void **)d)=func_02006bf0(data_ov002_022cbcac,4,0);
+ GraphicsLoad_Init((Obj *)&d);
+ (*(void **)d)=File_Load(data_ov002_022cbcac,4,0);
  (*(unsigned short *)((char *)d+0x14))=((*(unsigned short *)((char *)d+0x14)) & ~0xf)|9;
  screen+=0x540;
  d[3]=screen;
  (*(short *)((char *)d+0x10))=-1;
- func_0201e564((Desc *)d);
+ GraphicsLoad_Run((Desc *)d);
  Task_Invoke((*(void **)d));
  base=self->row+2;
  MIi_CpuCopyFast((int *)(self->f94),(int *)((char *)G2S_GetBG3ScrPtr()+(base<<6)),0x40);

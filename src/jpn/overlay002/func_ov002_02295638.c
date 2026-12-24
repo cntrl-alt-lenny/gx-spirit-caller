@@ -7,14 +7,14 @@ struct Self {
 };
 
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021bbe70(int x);
+extern int Ov002_CountMonsters(int x);
 extern int func_ov002_0227d570(int x, int y);
 
 int func_ov002_02295638(struct Self *self) {
     int p = self->bit0;
-    if (*(int *)(data_ov002_022cf08c + ((1 - p) & 1) * 0x868) <= func_ov002_021bbe70(p) * 500)
+    if (*(int *)(data_ov002_022cf08c + ((1 - p) & 1) * 0x868) <= Ov002_CountMonsters(p) * 500)
         return 1;
-    if (func_ov002_021bbe70(p) > 1) {
+    if (Ov002_CountMonsters(p) > 1) {
         if (func_ov002_0227d570(self->bit0, 0) >= 0)
             return 1;
     }

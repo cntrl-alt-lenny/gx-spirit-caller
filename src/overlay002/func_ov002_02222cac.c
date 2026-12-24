@@ -13,15 +13,13 @@ struct Self;
 struct Self02221fc0;
 struct F0222623c_Self;
 
-extern int func_ov002_021de910(int a, int b, int c);
+extern int Ov002_ReturnSlotToHand(int a, int b, int c);
 extern int func_ov002_0220e75c(void *self, int unused1);
 extern int func_ov002_02210104(Self02210104 *self, int unused1);
 extern int func_ov002_0221074c(struct Obj1074c *self, int unused1);
-/* This caller forwards two arguments to the four-parameter definition. */
-extern int func_ov002_0221a798();
+extern int func_ov002_0221a798(struct Arg *p, int arg);
 extern int func_ov002_0221b6d4(struct Self0 *self);
 extern int func_ov002_02220340(struct Self *self);
-/* Case 0x1694 forwards r1, unused by the one-argument C definition. */
 extern int func_ov002_02221fc0(struct Self02221fc0 *self, int unused1);
 extern int func_ov002_0222623c(struct F0222623c_Self *self);
 int func_ov002_02222cac(struct Event *self, int arg) {
@@ -30,7 +28,7 @@ int func_ov002_02222cac(struct Event *self, int arg) {
         int slot = self->slot;
         Ov002Slot *card = &data_ov002_022cf16c.players[side & 1].slots[slot];
         if (self->value != card->card.index * 2 + card->card.player) return 0;
-        func_ov002_021de910((int)self, side, slot);
+        Ov002_ReturnSlotToHand((int)self, side, slot);
         return 0;
     }
     switch (self->id) {

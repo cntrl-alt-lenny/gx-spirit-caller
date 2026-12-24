@@ -5,14 +5,13 @@ struct State { char pad[0x5a8]; int state; int count; };
 extern struct State data_ov002_022ce288;
 
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021de4b0(int arg0, int arg1, int arg2);
-/* Original calls supply fewer arguments than the definitions' unused slots. */
-extern void func_ov002_021e2b3c();
-extern void func_ov002_021e2c5c();
-extern int func_ov002_02257878(void *self, int (*fn)());
+extern int Ov002_DestroySlot(int arg0, int arg1, int arg2);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
 extern int func_ov002_021e961c(void *self, int player, int idx);
-extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
-extern int func_ov002_022593f4(void);
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_0226b22c(int arg0, int arg1, int arg2, int arg3);
 int func_ov002_022313c4(struct Entry *self) {
     switch(data_ov002_022ce288.state) {
@@ -21,25 +20,25 @@ int func_ov002_022313c4(struct Entry *self) {
         return 0x7f;
     case 0x7f:
         if (data_ov002_022cf16c.replyValues[1] == 0) return 0;
-        if (func_ov002_02257878(self, func_ov002_021e961c) == 0) return 0;
+        if (Ov002_CountSlotsWhere(self, func_ov002_021e961c) == 0) return 0;
         func_ov002_021e2b3c();
         data_ov002_022ce288.count = 0;
         return 0x7e;
     case 0x7e:
-        if (func_ov002_02257878(self, func_ov002_021e961c) == 0) return 0x7c;
+        if (Ov002_CountSlotsWhere(self, func_ov002_021e961c) == 0) return 0x7c;
         if (data_ov002_022ce288.count == 0) func_ov002_021ae400(self->player, 0x6d);
-        func_ov002_0225935c(self->player, self->id, (int)func_ov002_021e961c);
+        Ov002_StartSlotSelection(self->player, self->id, (int)func_ov002_021e961c);
         return 0x7d;
     case 0x7d:
-        if (func_ov002_022593f4() != 0) {
-            func_ov002_021de4b0((int)self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
+        if (Ov002_IsTargetPicked() != 0) {
+            Ov002_DestroySlot((int)self, data_ov002_022cf16c.selectedPlayer, data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex);
             data_ov002_022ce288.count++;
             if (data_ov002_022ce288.count < data_ov002_022cf16c.replyValues[1]) return 0x7e;
             else return 0x7c;
         }
         return 0x7e;
     case 0x7c:
-        func_ov002_021e2c5c(self);
+        func_ov002_021e2c5c();
         return 0;
     }
     return 0;

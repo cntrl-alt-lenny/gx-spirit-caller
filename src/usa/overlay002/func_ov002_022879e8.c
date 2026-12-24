@@ -3,8 +3,8 @@
 struct Self { u16 f0; u16 bit0:1; u16 pad:5; u16 tag:6; u16 rest:4; };
 
 
-extern int func_ov002_021bbe70(int arg0);
-extern int func_0202f994(int id);
+extern int Ov002_CountMonsters(int arg0);
+extern int Card_GetFlipKind(int id);
 int func_ov002_022879e8(struct Self *self, int arg1) {
     u32 i;
     u32 count;
@@ -12,8 +12,8 @@ int func_ov002_022879e8(struct Self *self, int arg1) {
     switch (self->tag) {
     case 0x12:
     case 0x13:
-        if (func_ov002_021bbe70(self->bit0) == 0) return 1;
-        if (func_ov002_021bbe70(self->bit0) >= 3) {
+        if (Ov002_CountMonsters(self->bit0) == 0) return 1;
+        if (Ov002_CountMonsters(self->bit0) >= 3) {
 
 
             for (i = 0; i < data_ov002_022cf08c.players[self->bit0 & 1].handCount; i++) {
@@ -27,7 +27,7 @@ int func_ov002_022879e8(struct Self *self, int arg1) {
     case 0x17:
         count = data_ov002_022cf08c.players[self->bit0 & 1].handCount;
         for (i = 0; i < count; i++) {
-            if (func_0202f994(data_ov002_022cf08c.players[self->bit0 & 1].hand[i].id) != 0) return 1;
+            if (Card_GetFlipKind(data_ov002_022cf08c.players[self->bit0 & 1].hand[i].id) != 0) return 1;
             count = data_ov002_022cf08c.players[self->bit0 & 1].handCount;
         }
         break;

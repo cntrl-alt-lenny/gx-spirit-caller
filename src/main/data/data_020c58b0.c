@@ -2,7 +2,7 @@
  * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
  * against config/eur/arm9/relocs.txt for every relocated word (0/5
  * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_02012cc8.s (opaque .word literal load; real bytes decode as a Shift-
+ * Reader: Duel_RunSelectScene.s (opaque .word literal load; real bytes decode as a Shift-
  * JIS bracketed format string, shipped as raw words not a string literal
  * to avoid encoding ambiguity). USA/JPN name-share a 4B cluster-B scalar
  * at their own region-derived boundary.

@@ -2,8 +2,7 @@
 
 struct Self { u16 f0; u16 bit0 : 1; u16 rest : 15; };
 
-extern int func_ov002_021c8470(int a, int b);
-/* The callee's void/pointer declaration conflicts with its integer callers and returned r0. */
+extern int Ov002_GetSlotAttack(int a, int b);
 extern int func_ov002_0227d660(int side, int arg);
 int func_ov002_02295670(struct Self *self) {
     int i;
@@ -11,13 +10,13 @@ int func_ov002_02295670(struct Self *self) {
     int value;
     for (i = 0; i <= 10; i++) {
         if (data_ov002_022cf16c.players[self->bit0 & 1].slots[i].card.id != 0)
-            sum += func_ov002_021c8470(self->bit0, i) / 2;
+            sum += Ov002_GetSlotAttack(self->bit0, i) / 2;
     }
     if (data_ov002_022cf16c.players[(1 - self->bit0) & 1].lifePoints <= sum)
         return 1;
     value = func_ov002_0227d660(self->bit0, 0);
     if (value >= 0) {
-        if (func_ov002_021c8470((unsigned char)value, (unsigned char)((u16)value >> 8)) >= 1000)
+        if (Ov002_GetSlotAttack((unsigned char)value, (unsigned char)((u16)value >> 8)) >= 1000)
             return 1;
     }
     return 0;

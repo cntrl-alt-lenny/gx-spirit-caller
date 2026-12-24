@@ -2,8 +2,8 @@
 
         .bss
 
-        .global data_02104e6c
-data_02104e6c:
+        .global gSave
+gSave:
         .space 0x4
         .global data_02104e70
 data_02104e70:

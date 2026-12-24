@@ -1,0 +1,26 @@
+#include "game/ov004_core.h"
+
+/* From looking for other consoles to waiting for them, or back. */
+void Ov004_SwitchConsolesWaiting(void) {
+    ListRow row;
+    ConnectScene *scene = &gOv004_Scene;
+
+    if (Wireless_GetState() == WIRELESS_WAITING) {
+        Wireless_StartSearch();
+        scene->step = STEP_LOOK;
+    } else {
+        row.kind = ROW_FREE;
+        gSharedState.nameLanguages[0] = gSave.nameLanguage;
+        row.language = gSharedState.nameLanguages[0];
+        strcpy(data_02104c7a[0], data_02105989);
+        strcpy((char *)row.name.text, data_02104c7a[0]);
+        row.looks = gSave.looks;
+        Wh_SetGameInfo(&row, 1);
+        Wireless_BecomeParent();
+        scene->isOpponentKnown = 0;
+        scene->unk7c = 0;
+        scene->answer = ANSWER_NONE;
+        scene->step = STEP_WAIT;
+    }
+    PLAY_SOUND(SOUND_DECIDE);
+}

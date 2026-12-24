@@ -1,12 +1,12 @@
 /* data_02102120 (24 bytes, 4-aligned): retyped from opaque bytes to a
  * 6-field struct as part of cm-data-inference-10 -- slot 0 of a 5-slot,
  * 24-byte-stride arena/allocator-style record family (siblings
- * data_02102138/_02102150/_02102168/_02102180, not yet carved). Indexed
+ * data_02102138/_02102150/_02102168/_02102180). Indexed
  * via data_02102104[2] and data_0210210c[5] (src/main/data_02102104.c,
  * src/main/data_0210210c.c), walked/reset by two independently-read
- * consumers: NNS_GfdResetFrmTexVramState.s (direct 5x0x18-stride array walk, proving
+ * consumers: NNS_GfdResetFrmTexVramState (direct 5x0x18-stride array walk, proving
  * fields at +0x0/+0x4/+0x8/+0xc and the 5-slot loop bound) and
- * NNS_GfdAllocFrmTexVram.s (table-indirected 5-iteration loop reading
+ * NNS_GfdAllocFrmTexVram (table-indirected 5-iteration loop reading
  * +0x0/+0x4/+0x8/+0x14, plus a +0x10 halfword branched 0 vs 3). Cross-
  * validated byte-for-byte against raw ROM content across 4 of the 5
  * sibling slots -- the +0x10 halfword equals each slot's own 0-based

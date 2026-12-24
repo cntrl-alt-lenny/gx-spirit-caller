@@ -1,9 +1,9 @@
 #include "../game/ov002_duel.h"
 
 extern int func_ov002_021ca310(int arg0, int arg1);
-extern void func_ov002_02253370(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
 
-void func_ov002_0224b3b4(int player, int id) {
+void func_ov002_0224b3b4(int player, int id, int unused2) {
     int other;
     unsigned int idx;
     Ov002Player *base;
@@ -19,7 +19,7 @@ void func_ov002_0224b3b4(int player, int id) {
         do {
             if (row->id == other) {
                 if (func_ov002_021ca310(player, other) != 0) {
-                    func_ov002_02253370(player, 12, idx);
+                    Ov002_AddToCardList(player, 12, idx);
                 }
             }
             idx++;

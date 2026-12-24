@@ -1,6 +1,6 @@
 /* data_020c6d10 (24 bytes, 4-aligned): OS_SPrintf-style format string.
  * "/Duel2D/attr16_%s.LZ5bg" (23 chars + NUL).
- * Reader(s): func_0202d3c4 (relocs.txt from:0x0202d4a0 kind:load
+ * Reader(s): CardText_LoadAttributePicture (relocs.txt from:0x0202d4a0 kind:load
  * to:0x020c6d10).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6d10-0x020c6d28.

@@ -18,9 +18,9 @@ struct Ov002Cd73c {
 extern struct Ov002Cd73c data_ov002_022cd65c;
 
 extern void func_ov002_0229acd0(int a, int b, int c, int d);
-extern int func_ov002_0229c6e8(int arg);
+extern int Ov002_IsScreenCommandBusy(int arg);
 
-void func_ov002_021d0ec0(void) {
+void Ov002_CommandShowDuelResult(void) {
     int bit15 = (data_ov002_022ce870.f_0 & 0x8000) ? 1 : 0;
     int turn = data_ov002_022ce870.f_2;
 
@@ -59,7 +59,7 @@ void func_ov002_021d0ec0(void) {
         return;
     }
 
-    if (func_ov002_0229c6e8(2) == 0) {
+    if (Ov002_IsScreenCommandBusy(2) == 0) {
         data_ov002_022ce870.f_80c = 0;
     }
 }

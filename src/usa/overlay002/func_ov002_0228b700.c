@@ -7,7 +7,7 @@
  *   ldrh  r1, [r5, #0x2]
  *   mov   r1, r1, lsl #0x1f
  *   mov   r1, r1, lsr #0x1f          ; r1 = bit0
- *   bl    func_ov002_022579d0        ; helper1(self, bit0)
+ *   bl    Ov002_CountFittingSlotsOf        ; helper1(self, bit0)
  *   cmp   r0, #0x0
  *   moveq r0, #0x0
  *   ldmeqia sp!, {r3, r4, r5, pc}   ; early-return 0 if helper1 == 0
@@ -30,11 +30,11 @@ struct F0228b810_Self {
     struct F0228b810_F2 f2;
 };
 
-extern int func_ov002_022579d0(struct F0228b810_Self *self, unsigned int bit);
+extern int Ov002_CountFittingSlotsOf(struct F0228b810_Self *self, unsigned int bit);
 extern int func_ov002_0228b4e4(struct F0228b810_Self *self, int arg1);
 
 int func_ov002_0228b700(struct F0228b810_Self *self, int arg1) {
     if (arg1 == 0) return 0;
-    if (func_ov002_022579d0(self, self->f2.bit0) == 0) return 0;
+    if (Ov002_CountFittingSlotsOf(self, self->f2.bit0) == 0) return 0;
     return func_ov002_0228b4e4(self, arg1);
 }

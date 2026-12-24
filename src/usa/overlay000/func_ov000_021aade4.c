@@ -1,27 +1,10 @@
-/* Orig shape (32 B, 8 ARM insns):
- *
- *     push  {r4, lr}
- *     mov   r4, r0                    ; save self
- *     bl    func_ov000_021aadd8       ; helper1(self)
- *     ldr   r0, [r4, #80]             ; r0 = self->field50
- *     bl    func_ov000_021b3724   ; helper2(self->field50)
- *     mov   r0, #0
- *     str   r0, [r4, #80]             ; self->field50 = 0
- *     pop   {r4, pc}
- *
- * Multi-call thunk with struct-field operations.
- */
+#include "../game/ov000_story.h"
 
-struct Func021aaec4Self {
-    int pad[20];     /* offsets 0..76 */
-    int field50;     /* offset 80 */
-};
+/* Clears a PathOwner and frees its path. */
+void func_ov000_021aade4(void *owner) {
+    PathOwner *pathOwner = owner;
 
-extern int func_ov000_021aadd8(struct Func021aaec4Self *self);
-extern int func_ov000_021b3724(int x);
-
-void func_ov000_021aade4(struct Func021aaec4Self *self) {
-    func_ov000_021aadd8(self);
-    func_ov000_021b3724(self->field50);
-    self->field50 = 0;
+    func_ov000_021aadd8(pathOwner);
+    Ov000_FreePath(pathOwner->path);
+    pathOwner->path = 0;
 }

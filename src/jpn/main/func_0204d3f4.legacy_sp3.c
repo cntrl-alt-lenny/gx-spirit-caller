@@ -12,9 +12,9 @@ void func_0204d3f4(unsigned int a, unsigned int *b) {
     int count = b[0] + 2;
     if ((unsigned int)count > 2) {
         int size = count - 2;
-        void *destination = (char *)func_0204987c() + 0x348;
+        void *destination = (char *)DwcMatch_GetWork() + 0x348;
         Copy32((char *)b + 4, destination, size << 2);
     }
-    ((State *)func_0204987c())->count = count - 1;
-    ((State *)func_0204987c())->value = a;
+    ((State *)DwcMatch_GetWork())->count = count - 1;
+    ((State *)DwcMatch_GetWork())->value = a;
 }

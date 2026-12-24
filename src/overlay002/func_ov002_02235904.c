@@ -20,12 +20,12 @@ struct F02235904_Self {
     struct F02235904_F2 f2;
 };
 
-extern int func_ov002_021df818(struct F02235904_Self *self, unsigned int v, unsigned int k);
-extern int func_ov002_021e276c(unsigned int z, unsigned short f0, unsigned int one, unsigned int z2);
+extern int Ov002_DealEffectDamage(struct F02235904_Self *self, unsigned int v, unsigned int k);
+extern void Ov002_AddPlayerEffect(unsigned int z, unsigned short f0, unsigned int one, unsigned int z2);
 
 int func_ov002_02235904(struct F02235904_Self *self) {
-    if (func_ov002_021df818(self, 1 - self->f2.bit0, 500)) {
-        func_ov002_021e276c(0, self->f0, 1, 0);
+    if (Ov002_DealEffectDamage(self, 1 - self->f2.bit0, 500)) {
+        Ov002_AddPlayerEffect(0, self->f0, 1, 0);
     }
     return 0;
 }

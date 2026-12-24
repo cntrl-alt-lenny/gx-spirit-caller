@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern unsigned int func_ov002_021afff0(unsigned int x);
+extern unsigned int Ov002_Random(unsigned int x);
 extern int func_ov002_02281494(int a, int b);
 extern int func_ov002_0228c474(int a, unsigned int b, int c, int d);
 extern int func_ov002_0228ca38(int a, unsigned int mask);
@@ -22,7 +22,7 @@ int func_ov002_0228ce84(int a, unsigned int mask) {
         }
     }
     for (i = count - 1; i > 0; i--) {
-        int r = func_ov002_021afff0(i + 1);
+        int r = Ov002_Random(i + 1);
         int t = buf[i];
         buf[i] = buf[r];
         buf[r] = t;

@@ -1,27 +1,27 @@
 typedef struct {
-    unsigned char sign;
-    short exponent;
-    unsigned char length;
-    signed char digits[1];
-} Decimal;
+    unsigned char negative;
+    short power10;
+    unsigned char used;
+    signed char digitBytes[1];
+} BaseTen;
 
-void round_decimal__wide(Decimal *value, int n) {
+void round_decimal__wide(BaseTen *value, int n) {
     signed char *base, *p, *end;
     signed char digit;
     int carry;
     if (n < 0) {
 reset_to_zero:
-        value->exponent = 0;
-        value->length = 1;
-        value->digits[0] = '0';
+        value->power10 = 0;
+        value->used = 1;
+        value->digitBytes[0] = '0';
         return;
     }
-    if (n >= value->length) return;
-    base = value->digits;
+    if (n >= value->used) return;
+    base = value->digitBytes;
     p = base + n + 1;
     digit = *--p - '0';
     if (digit == 5) {
-        end = base + value->length;
+        end = base + value->used;
         do {
             --end;
         } while (end > p && *end == '0');
@@ -41,12 +41,12 @@ reset_to_zero:
         }
     }
     if (carry != 0) {
-        value->exponent++;
-        value->length = 1;
-        value->digits[0] = '1';
+        value->power10++;
+        value->used = 1;
+        value->digitBytes[0] = '1';
         return;
     }
     /* Both zero-result paths share the reset and return. */
     if (n == 0) goto reset_to_zero;
-    value->length = n;
+    value->used = n;
 }

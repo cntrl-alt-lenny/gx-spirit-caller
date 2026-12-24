@@ -13,12 +13,12 @@ typedef struct {
     unsigned int remain;
 } Cart;
 
-extern Cart data_021a84c0;
+extern Cart gCartridgeState;
 extern void CARDi_SetRomOp(unsigned int cmd, unsigned int arg);
 extern int CARDi_ReadFromCache(Req *req);
 
 void CARDi_ReadCard(Req *req) {
-    Cart *const c = &data_021a84c0;
+    Cart *const c = &gCartridgeState;
     unsigned int *rctrl = (unsigned int *)0x040001a4;
     unsigned int *rdata = (unsigned int *)0x04100010;
     unsigned int *dst;
@@ -45,10 +45,10 @@ void CARDi_ReadCard(Req *req) {
             }
         } while (status & 0x80000000);
         if (dst == c->dst) {
-            data_021a84c0.pos += 0x200;
-            data_021a84c0.dst += 0x80;
-            data_021a84c0.remain -= 0x200;
-            if (data_021a84c0.remain == 0) {
+            gCartridgeState.pos += 0x200;
+            gCartridgeState.dst += 0x80;
+            gCartridgeState.remain -= 0x200;
+            if (gCartridgeState.remain == 0) {
                 return;
             }
         } else if (CARDi_ReadFromCache(req) == 0) {

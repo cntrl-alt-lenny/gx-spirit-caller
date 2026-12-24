@@ -5,12 +5,12 @@ typedef unsigned int u32;
 typedef struct { int pad0[9]; int count; int pad1[2]; int row; } Self;
 typedef struct { int pad0[2]; int a; int b; } Data;
 
-extern Data data_02102bb0;
+extern Data gTextState;
 extern void *func_ov002_021afaf4(int i);
 extern void func_ov002_0229ce90(char *buf, void *obj);
 extern int func_020aace8(char *buf);
-extern void func_02001cec(Data *d, int a, int b);
-extern int func_0202b778(void *obj);
+extern void Text_InitArea(Data *d, int a, int b);
+extern int DialogText_Get(void *obj);
 extern void func_0200516c(Data *d, int a, int b, int c, int e, int f);
 
 int func_ov002_022a0b0c(Self *self)
@@ -35,7 +35,7 @@ int func_ov002_022a0b0c(Self *self)
     }
 
     base = G2S_GetBG2CharPtr() + (((self->row << 5) + 1) << 6);
-    func_02001cec(&data_02102bb0, 0x18, 0x12);
-    func_0200516c(&data_02102bb0, func_0202b778(best), base, 0, 4, 0xc);
-    return (int)((u32)(((data_02102bb0.a != 0) ? 1 : 0) * 0xc + data_02102bb0.b + 7) >> 3) - 1;
+    Text_InitArea(&gTextState, 0x18, 0x12);
+    func_0200516c(&gTextState, DialogText_Get(best), base, 0, 4, 0xc);
+    return (int)((u32)(((gTextState.a != 0) ? 1 : 0) * 0xc + gTextState.b + 7) >> 3) - 1;
 }

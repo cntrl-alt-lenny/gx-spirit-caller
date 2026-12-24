@@ -5,9 +5,9 @@ typedef signed long long s64;
 #include "ov002_core.h"
 
 s32 func_ov002_021b3e28(s32, s32, int);               /* extern */
-s32 func_ov002_021b9ecc(s32, s32);                  /* extern */
-int func_ov002_021d5b80(s32, s32, int, int);              /* extern */
-int func_ov002_021d91e0(s32, s32, s32);               /* extern */
+s32 Ov002_GetSlotCardId(s32, s32);                  /* extern */
+void Ov002_QueueRemoveSlotEffect(s32, s32, int, int);              /* extern */
+void func_ov002_021d91e0(s32, s32, s32);               /* extern */
 extern char data_ov002_022cf1ac[];
 
 s32 func_ov002_02256ac8(void) {
@@ -25,13 +25,13 @@ loop_1:
     temp_sl = (temp_r6 & 1) * 0x868;
     var_r9 = data_ov002_022cf16c + temp_sl;
 loop_2:
-    if ((func_ov002_021b9ecc(temp_r6, var_r7) == 0x1817) && ((*(u16 *)(var_r9 + 0x38)) != 0)) {
+    if ((Ov002_GetSlotCardId(temp_r6, var_r7) == 0x1817) && ((*(u16 *)(var_r9 + 0x38)) != 0)) {
         temp_r1 = (u32) (*(int *)(var_r9 + 0x40));
         if (!(((temp_r1 >> 1) | (temp_r1 >> 2)) & 1) && (func_ov002_021b3e28(temp_r6, var_r7, 0x1817) != 0)) {
             if (!(((u32) *(int *)((var_r7 * 0x14) + (data_ov002_022cf1ac + temp_sl)) >> 6) & 1)) {
                 func_ov002_021d91e0(temp_r6, var_r7, func_ov002_021b3e28(temp_r6, var_r7, 0x1817));
             }
-            func_ov002_021d5b80(temp_r6, var_r7, 0x1817, 1);
+            Ov002_QueueRemoveSlotEffect(temp_r6, var_r7, 0x1817, 1);
             return 1;
         }
     }

@@ -7,14 +7,14 @@ struct Slot { unsigned pad:13; unsigned side:1; unsigned mid:8; unsigned index:8
 extern struct State data_ov002_022ce288;
 extern char data_ov002_022d016c[];
 extern void func_ov002_021ae400(int a, int b);
-extern void func_ov002_021af9d0(int player, int phase, int card, int arg);
+extern void Ov002_OpenCardList(int player, int phase, int card, int arg);
 extern int func_ov002_021afba0(void);
 extern void func_ov002_021afffc(int id);
 extern u32 *func_ov002_021b004c(int id);
-extern int func_ov002_021bc618(int arg0);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void func_ov002_0223de04(struct SelfDE04 *self, int arg1, int arg2, int arg3);
-extern int func_ov002_022536e8(int self, int arg1, int arg2);
-extern int func_ov002_02257b48(void *p, void *q);
+extern int Ov002_CountListableCards(int self, int arg1, int arg2);
+extern int Ov002_CanActivateEffect(void *p, void *q);
 extern void func_ov002_0229cf10(char *dst, const char *fmt, int val);
 int func_ov002_022414ec(struct Self *self, void *arg) {
     char buf[256];
@@ -31,7 +31,7 @@ int func_ov002_022414ec(struct Self *self, void *arg) {
     case 0x16a8: case 0x17f7: fmt=0x4c; phase=8; break;
     case 0x16d6: fmt=0x116; phase=8; break;
     case 0x1788:
-        value=func_ov002_021bc618(self->player)>4 ? 4 : func_ov002_021bc618(self->player);
+        value=Ov002_CountFreeMonsterZones(self->player)>4 ? 4 : Ov002_CountFreeMonsterZones(self->player);
         fmt=0x11d;
         phase=(value>=32 ? 32 : value)+0x27;
         break;
@@ -44,15 +44,15 @@ int func_ov002_022414ec(struct Self *self, void *arg) {
     switch (data_ov002_022ce288.state) {
     case 0:
         if (phase>=6 && phase<=0x26) {
-            if (func_ov002_022536e8(self->player,self->id,0)<phase-6) return 1;
+            if (Ov002_CountListableCards(self->player,self->id,0)<phase-6) return 1;
         }
-        if (!func_ov002_02257b48(self,arg)) return 1;
+        if (!Ov002_CanActivateEffect(self,arg)) return 1;
         func_ov002_0229cf10(buf,(const char *)fmt,phase-6);
         func_ov002_021ae400(self->player,(int)buf);
         data_ov002_022ce288.state++;
         return 0;
     case 1:
-        func_ov002_021af9d0(self->player,phase,self->id,0);
+        Ov002_OpenCardList(self->player,phase,self->id,0);
         data_ov002_022ce288.state++;
         data_ov002_022ce288.count=0;
         return 0;

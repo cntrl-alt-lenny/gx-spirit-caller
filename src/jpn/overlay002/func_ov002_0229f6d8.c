@@ -31,9 +31,9 @@ extern char data_ov002_022cbae4[];      /* "/duel2d/btn_cur.LZ5bg" */
 extern char data_ov002_022cbafc[];      /* "/duel2d/btn_cur2.LZ5bg" */
 extern char data_ov002_022cbb14[];      /* "/duel2d/cursor.LZ5bg" */
 
-extern int func_0201d428(void *picture);
-extern int func_0201e564(void *picture);
-extern void *func_02006bf0(void *path, int align, int flags);
+extern int GraphicsLoad_Init(void *picture);
+extern int GraphicsLoad_Run(void *picture);
+extern void *File_Load(void *path, int align, int flags);
 extern void Task_Invoke(void *file);
 
 void func_ov002_0229f6d8(Cursor *cursor) {
@@ -48,12 +48,12 @@ void func_ov002_0229f6d8(Cursor *cursor) {
     case 6:
     case 9:
         path = "/duel2d/icon_cur.LZ5bg";
-        func_0201d428(&icon);
-        icon.file = func_02006bf0(path, 4, 0);
+        GraphicsLoad_Init(&icon);
+        icon.file = File_Load(path, 4, 0);
         icon.kind = 9;
         icon.tileOffset = 0xc980;
         icon.paletteOffset = -1;
-        func_0201e564(&icon);
+        GraphicsLoad_Run(&icon);
         Task_Invoke(icon.file);
         path = data_ov002_022cbae4;
         break;
@@ -70,22 +70,22 @@ void func_ov002_0229f6d8(Cursor *cursor) {
     }
 
     if (cursor->state < 0) {
-        func_0201d428(&pointer);
-        pointer.file = func_02006bf0(data_ov002_022cbb14, 4, 0);
+        GraphicsLoad_Init(&pointer);
+        pointer.file = File_Load(data_ov002_022cbb14, 4, 0);
         pointer.kind = 9;
         pointer.tileOffset = -1;
         pointer.paletteOffset = 0x160;
-        func_0201e564(&pointer);
+        GraphicsLoad_Run(&pointer);
         Task_Invoke(pointer.file);
     }
 
     if (path == 0) return;
-    func_0201d428(&picture);
-    picture.file = func_02006bf0(path, 4, 0);
+    GraphicsLoad_Init(&picture);
+    picture.file = File_Load(path, 4, 0);
     picture.kind = 9;
     picture.tileOffset = 0xb980;
     picture.paletteOffset = 0x140;
-    func_0201e564(&picture);
+    GraphicsLoad_Run(&picture);
     Task_Invoke(picture.file);
     MIi_CpuCopyFast((void *)0x05000740, cursor->palette, sizeof(cursor->palette));
 }

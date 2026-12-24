@@ -1,13 +1,13 @@
-extern int func_ov002_021bb068(int a);
-extern int func_ov002_021bc68c(int a);
+extern int Ov002_CountActiveCards(int a);
+extern int Ov002_CountFreeMonsterZonesUncapped(int a);
 extern int func_ov002_021c38c4(int a, int b);
-extern int func_ov002_021bbb1c(int a, int b, int c);
+extern int Ov002_CountEnabledSpellTrapsCounterAtLeast(int a, int b, int c);
 
 int func_ov002_0226e9fc(int a, int b) {
-    if (func_ov002_021bb068(0x13f2) > 0) {
+    if (Ov002_CountActiveCards(0x13f2) > 0) {
         return 0;
     }
-    if (func_ov002_021bc68c(a) == 0) {
+    if (Ov002_CountFreeMonsterZonesUncapped(a) == 0) {
         goto fail;
     }
     {
@@ -22,7 +22,7 @@ int func_ov002_0226e9fc(int a, int b) {
 
             c += 1;
 
-            return func_ov002_021bbb1c(a, 0x19b2, c) > 0 ? 1 : 0;
+            return Ov002_CountEnabledSpellTrapsCounterAtLeast(a, 0x19b2, c) > 0 ? 1 : 0;
         }
     }
 

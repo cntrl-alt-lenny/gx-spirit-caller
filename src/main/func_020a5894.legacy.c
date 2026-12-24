@@ -4,7 +4,7 @@
 extern void *data_021a9920;
 
 extern void func_020a5864(void *p);
-extern void func_020a591c(void);
+extern void func_020a591c(void *ctx);
 
 void func_020a5894(char *a0, char *a1) {
     int saved;

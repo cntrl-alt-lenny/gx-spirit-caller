@@ -6,8 +6,8 @@
 
 extern char data_020ffb04[];
 extern char data_020ffb3c[];
-extern void func_020a6d54(const char *expr, const char *file, const char *func, int line);
-extern void *func_020540d0(void *arr, int idx);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+extern void *DArray_GetItem(void *arr, int idx);
 extern void  func_0205428c(void *arr, void *val, int idx);
 extern void  func_020542b8(void *arr);                    /* grow */
 
@@ -23,7 +23,7 @@ void func_02053fc4(Arr02053fc4 *arr, void *val, int idx)
     void *dst;
 
     if (!(idx >= 0 && idx <= arr->count)) {
-        func_020a6d54(data_020ffb3c, data_020ffb04, 0, 0xa7);
+        Assert_Fail(data_020ffb3c, data_020ffb04, 0, 0xa7);
     }
 
     if (arr->count == arr->cap) {
@@ -33,8 +33,8 @@ void func_02053fc4(Arr02053fc4 *arr, void *val, int idx)
     arr->count++;
     last = arr->count - 1;
     if (idx < last) {
-        dst = func_020540d0(arr, idx + 1);
-        memmove(dst, func_020540d0(arr, idx),
+        dst = DArray_GetItem(arr, idx + 1);
+        memmove(dst, DArray_GetItem(arr, idx),
                       arr->elemsize * (last - idx));
     }
     func_0205428c(arr, val, idx);

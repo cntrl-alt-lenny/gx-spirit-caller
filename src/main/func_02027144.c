@@ -7,7 +7,7 @@ typedef struct Obj27144 {
     u16 b0:1, b1:1, b2:1;            /* 0xde — bit 2 tested (<<29>>31) */
 } Obj27144;                          /* sizeof = 0xe0 */
 
-extern void func_02027ddc(Obj27144 *p);
+extern int func_02027ddc(Obj27144 *p);
 
 int func_02027144(Obj27144 *p) {
     if (p->field0 == 0)

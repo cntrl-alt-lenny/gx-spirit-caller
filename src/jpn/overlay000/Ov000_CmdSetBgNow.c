@@ -1,0 +1,11 @@
+/* SetBgNow(): fades to the picture of the place where the player is on the map. */
+#include "../game/ov000_story.h"
+
+int Ov000_CmdSetBgNow(void) {
+    int place, area;
+    int picture = Ov011_GetPlayerPicture(&place, &area);
+    int variant = func_02018ae0(place, area);
+
+    Ov000_ChangeBackground(variant, picture, SysWork_GetPartOfDay());
+    return 1;
+}

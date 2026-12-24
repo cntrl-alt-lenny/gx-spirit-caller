@@ -10,12 +10,12 @@ typedef struct {
 
 extern int data_ov002_022cd73c[];
 
-extern int func_0202b878(int x);
-extern int func_0202b8c0(int x);
-extern int func_0202e234(int x);
+extern int Card_GetType(int x);
+extern int Card_GetIcon(int x);
+extern int Card_IsMonster(int x);
 extern int func_0203158c(int x);
-extern int func_ov002_021b3ecc(int a,int b,int c);
-extern int func_ov002_021bd710(int a,int b);
+extern int Ov002_SlotHasEffect(int a,int b,int c);
+extern int Ov002_IsSlotProhibited(int a,int b);
 extern int func_ov002_021fc1a0(Card *self, Card *other);
 extern int func_ov002_021fd584(int side,int slot,u16 id);
 extern int func_ov002_021fd668(int side,int slot,u16 id);
@@ -23,12 +23,12 @@ extern int func_ov002_0225753c(u16 id);
 int func_ov002_02258d4c(u16 card,int player,int slot) {
  Ov002Slot *entry = &data_ov002_022cf16c.players[player & 1].slots[slot];
  int result=0;
- if(func_ov002_021bd710(player,slot)) {
+ if(Ov002_IsSlotProhibited(player,slot)) {
   if(player==data_ov002_022cd73c[1]) data_ov002_022cf16c.unk1d80=0x10;
   return 0;
  }
  if(player == (data_ov002_022cd73c[1]^1)) {
-  if(func_0202e234(card) == 0 && entry->active && func_0203158c(card)) {
+  if(Card_IsMonster(card) == 0 && entry->active && func_0203158c(card)) {
    Card q={0};
    q.id=card;
    q.side=(u16)player;
@@ -43,19 +43,19 @@ int func_ov002_02258d4c(u16 card,int player,int slot) {
   return result;
  }
  if(entry->active == 0) {
-  switch(func_0202b878(card)) {
+  switch(Card_GetType(card)) {
   case 0x16: {
    int f = 0;
    int ph;
    data_ov002_022cf16c.unk1d80=4;
-   if(func_0202b8c0(card)==5) f=1;
+   if(Card_GetIcon(card)==5) f=1;
    ph = data_ov002_022cf16c.phase;
    if(ph==2 || ph==4) {
     if(data_ov002_022cf16c.turnPlayer == data_ov002_022cd73c[1]) f=1;
    }
    if(ph==1 && card==0x131e) f=1;
    if(f) {
-    if(func_0202b8c0(card)==3) data_ov002_022cf16c.unk1d80=10;
+    if(Card_GetIcon(card)==3) data_ov002_022cf16c.unk1d80=10;
     if(func_ov002_021fd668(player,slot,card)) result|=8;
    } else if(ph==3) data_ov002_022cf16c.unk1d80=5;
    break;
@@ -71,8 +71,8 @@ int func_ov002_02258d4c(u16 card,int player,int slot) {
    if(func_ov002_021fd584(player,slot,card)) result|=8;
   }
  }
- if(func_0202e234(card) == 0) {
-  if(func_ov002_021b3ecc(0,0xb,0x1407)) result&=~8;
+ if(Card_IsMonster(card) == 0) {
+  if(Ov002_SlotHasEffect(0,0xb,0x1407)) result&=~8;
  }
  return result;
 }

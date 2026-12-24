@@ -1,7 +1,7 @@
 extern int func_ov002_0227d18c(int);
 extern int func_ov002_021c9bb4(int);
-extern int func_ov002_021bbe70(int);
-extern int func_ov002_021bd284(int, int);
+extern int Ov002_CountMonsters(int);
+extern int Ov002_CountInGraveByType(int, int);
 extern int func_ov002_02280870(int);
 extern char data_ov002_022cf098[];
 
@@ -12,11 +12,11 @@ int func_ov002_0228624c(int player, int card) {
         case 0x119b:
         case 0x11c3:
         case 0x179a:
-            return func_ov002_021bbe70(1 - player) > 0;
+            return Ov002_CountMonsters(1 - player) > 0;
         case 0x1152:
-            return func_ov002_021bd284(player, 0x16) > 0;
+            return Ov002_CountInGraveByType(player, 0x16) > 0;
         case 0x100c:
-            return func_ov002_021bd284(player, 0x17) > 0;
+            return Ov002_CountInGraveByType(player, 0x17) > 0;
         case 0x11c2:
         case 0x11f5:
             return *(unsigned int *)(data_ov002_022cf098 + (player & 1) * 0x868) < 3;

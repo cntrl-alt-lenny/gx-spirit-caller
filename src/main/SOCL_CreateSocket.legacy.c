@@ -4,7 +4,7 @@
 extern void *SOCLi_StartupSocket(void *param0);
 extern void *SOCLi_CreateCommandPacket(void *cb, void *self, int flag);
 extern int func_0206be28(int a, int b);
-extern void SOCLi_CreateSocketCallBack(void);
+extern int SOCLi_CreateSocketCallBack(void *outer);
 
 int SOCL_CreateSocket(void *param0) {
     void *r4 = SOCLi_StartupSocket(param0);

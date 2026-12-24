@@ -6,9 +6,9 @@ typedef struct { int value; } Player;
 typedef struct { char pad[0x4c]; Player players[2]; int phase, mode; } State;
 extern int data_ov002_022cd73c[];
 extern unsigned char data_ov002_022d0f7c[];
-extern short data_020bef80[];
+extern short gSinCosTable[];
 extern int func_020a991c(void);
-extern void func_0208b0f0(int unused0, int unused1, int unused2);
+extern void func_0208b0f0(int matrix, int a, int b);
 void func_ov002_022b3fbc(State *self, int side) {
     int digits[7];
     int matrix[4];
@@ -68,7 +68,7 @@ void func_ov002_022b3fbc(State *self, int side) {
             sprite.attr = (sprite.attr & 0xc1fffcff) | 0x300 | (NNS_G2dEntryOamManagerAffine(data_ov002_022d0f7c,matrix)<<25);
         } else if(wave) {
             if(t > 64) continue;
-            sprite.attr = (sprite.attr & 0xfe00ff00) | ((y - ((data_020bef80[((t*0x8000/64)>>4)*2] << 4) >> 12))&255) | ((x&0x1ff)<<16);
+            sprite.attr = (sprite.attr & 0xfe00ff00) | ((y - ((gSinCosTable[((t*0x8000/64)>>4)*2] << 4) >> 12))&255) | ((x&0x1ff)<<16);
         } else {
             sprite.attr = (sprite.attr & 0xfe00ff00) | (y&255) | ((x&0x1ff)<<16);
         }

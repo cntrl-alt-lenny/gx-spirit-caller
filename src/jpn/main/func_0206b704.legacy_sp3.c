@@ -3,15 +3,15 @@ typedef struct {
     void *list;
 } obj_0206b778_t;
 
-extern int func_020540cc(void *p);
-extern void *func_0205405c(char *s, int index);
+extern int DArray_GetCount(void *p);
+extern void *DArray_GetItem(char *s, int index);
 
 int func_0206b704(obj_0206b778_t *o, int key) {
-    int n = func_020540cc(o->list);
+    int n = DArray_GetCount(o->list);
     int i;
 
     for (i = 0; i < n; i++) {
-        if (key == *(int *)func_0205405c(o->list, i)) {
+        if (key == *(int *)DArray_GetItem(o->list, i)) {
             return i;
         }
     }

@@ -11,16 +11,16 @@ struct SelfB4 {
     u16 pad3 : 1;
 };
 
-extern int func_ov002_021ca4dc(int field9);
-extern int func_0202e1e0(int f0);
-extern int func_ov002_021b6338(struct SelfB4 *other);
+extern int Ov002_GoesToGrave(int field9);
+extern int Card_IsMonster(int f0);
+extern int Ov002_GetDiscardSides(struct SelfB4 *other);
 
 int func_ov002_022082c4(struct SelfB4 *self, struct SelfB4 *other) {
-    if (func_ov002_021ca4dc(self->field9) == 0) return 0;
+    if (Ov002_GoesToGrave(self->field9) == 0) return 0;
     if (other == 0) return 0;
     if (other->b0 == self->b0) return 0;
-    if (func_0202e1e0(other->f0) == 0) {
+    if (Card_IsMonster(other->f0) == 0) {
         if (other->twobit != 0) return 0;
     }
-    return (func_ov002_021b6338(other) & 2) > 0;
+    return (Ov002_GetDiscardSides(other) & 2) > 0;
 }

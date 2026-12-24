@@ -31,15 +31,14 @@ extern int func_ov002_02256bd8(void);
 extern int func_ov002_02256cf0(void);
 extern int func_ov002_02256e1c(void);
 extern void func_ov002_021b0df8(void);
-extern int func_ov002_021c3cf0(int);
+extern int Ov002_ShouldOpenHand(int);
 extern int func_ov002_021d50fc(int,int);
-extern int func_ov002_021d5228(int,int);
+extern int Ov002_RecheckSlotLinks(int,int);
 extern void func_ov002_021d600c(int,int);
-extern int func_ov002_021e27c0(int,int);
-extern void func_ov002_021e28b4(int);
+extern void Ov002_QueueSetHandOpen(int,int);
+extern void Ov002_QueueHandShuffle(int);
 extern void func_ov002_021e2bd4(void);
-/* The original passes no argument; the defined parameter is unused. */
-extern void func_ov002_021e2c5c();
+extern void func_ov002_021e2c5c(void);
 extern int func_ov002_022539a0(int);
 extern int func_ov002_02253bec(int);
 extern void func_ov002_02253ea4(int,int);
@@ -64,10 +63,10 @@ int func_ov002_0225702c(void) {
     }
     for (i=0;i<2;i++) {
         p=data_ov002_022d016c.player ^ i;
-        if (func_ov002_021c3cf0(p)) func_ov002_021e27c0(p,1);
+        if (Ov002_ShouldOpenHand(p)) Ov002_QueueSetHandOpen(p,1);
         else {
-            func_ov002_021e27c0(p,0);
-            if ((*(unsigned *)(data_ov002_022cf16c + (p&1)*0x868 + 0x11c) >> 2)&1) func_ov002_021e28b4(p);
+            Ov002_QueueSetHandOpen(p,0);
+            if ((*(unsigned *)(data_ov002_022cf16c + (p&1)*0x868 + 0x11c) >> 2)&1) Ov002_QueueHandShuffle(p);
         }
     }
     for (i=0;i<2;i++) {
@@ -77,7 +76,7 @@ int func_ov002_0225702c(void) {
         for(j=0;j<5;j++,q+=0x14,base+=0x14) {
             if (((Card *)q)->id) {
                 if (*(unsigned short *)(base+0x38)==0) func_ov002_021d600c(p,j);
-                if (func_ov002_021d5228(p,j) || func_ov002_021d50fc(p,j)) goto cleanup;
+                if (Ov002_RecheckSlotLinks(p,j) || func_ov002_021d50fc(p,j)) goto cleanup;
             }
         }
     }

@@ -1,7 +1,7 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern char data_021a63d0[];
+extern char gOsThreadInfo[];
 
 typedef struct Node {
     char         _pad00[0x68];
@@ -12,7 +12,7 @@ typedef struct Node {
 
 void OS_YieldThread(void)
 {
-    Node *self = *(Node **)(data_021a63d0 + 0x4);
+    Node *self = *(Node **)(gOsThreadInfo + 0x4);
     Node *prev_of_self;
     Node *match;
     int   count;
@@ -24,7 +24,7 @@ void OS_YieldThread(void)
     match = 0;
     count = 0;
     irq = OS_DisableIrq();
-    cur = *(Node **)(data_021a63d0 + 0x8);
+    cur = *(Node **)(gOsThreadInfo + 0x8);
     last = 0;
     if (cur != 0) {
         int self_key = self->key;
@@ -44,7 +44,7 @@ void OS_YieldThread(void)
         return;
     }
     if (prev_of_self == 0)
-        *(Node **)(data_021a63d0 + 0x8) = self->next;
+        *(Node **)(gOsThreadInfo + 0x8) = self->next;
     else
         prev_of_self->next = self->next;
     self->next = match->next;

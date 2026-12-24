@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern char data_021a62f0[];
-extern u32 data_0219ee3c;
+extern char gOsThreadInfo[];
+extern u32 gOwnIpAddress;
 extern char data_0219f098[];
 extern char data_0219ee96[];
 extern u16 data_0219ede8;
@@ -10,19 +10,19 @@ extern u16 calc_checksum_do(u8 *p, u32 n, u32 sum);
 extern u32 invert_checksum(u32 arg);
 extern void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 protocol);
 #define SWAP(x) (((x) >> 8) | ((x) << 8))
-void send_tcp(void *data, u32 size, char *ctx, u32 flags) {
+void send_tcp(void *data, u32 size, char *ctx, u32 flags, u32 unused4) {
     char *p;
     u32 length;
     u16 n;
     int checksum;
     if (*(u8 *)(ctx + 8) == 0) return;
-    if (*(void **)(data_021a62f0 + 4) == data_0219f098) p = data_0219ee96;
+    if (*(void **)(gOsThreadInfo + 4) == data_0219f098) p = data_0219ee96;
     else p = *(char **)(ctx + 0x4c) + 0x22;
     if (flags & 2) length = 0x18;
     else length = 0x14;
-    n = (u16)(data_0219ee3c >> 16);
+    n = (u16)(gOwnIpAddress >> 16);
     *(u16 *)(p - 12) = SWAP(n);
-    n = (u16)data_0219ee3c;
+    n = (u16)gOwnIpAddress;
     *(u16 *)(p - 10) = SWAP(n);
     n = (u16)(*(u32 *)(ctx + 0x1c) >> 16);
     *(u16 *)(p - 8) = SWAP(n);

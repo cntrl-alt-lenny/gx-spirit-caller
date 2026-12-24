@@ -8,7 +8,7 @@ struct St {
 
 extern int func_ov002_021ff3bc(struct St *a, int b);
 extern int func_ov002_021ff320(struct St *a, int b);
-extern int func_ov002_022536e8(u32 a, u32 b, u32 c);
+extern int Ov002_CountListableCards(u32 a, u32 b, u32 c);
 
 int func_ov002_0220a008(struct St *st, int arg) {
     u32 i;
@@ -21,7 +21,7 @@ int func_ov002_0220a008(struct St *st, int arg) {
     i = 0;
     if (i < data_ov002_022cf16c.players[st->f2_0 & 1].handCount) {
         do {
-            if (func_ov002_022536e8(st->f2_0, st->f0, i) != 0) {
+            if (Ov002_CountListableCards(st->f2_0, st->f0, i) != 0) {
                 return 1;
             }
             i++;

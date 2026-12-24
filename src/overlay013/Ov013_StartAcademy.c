@@ -12,36 +12,36 @@ int Ov013_StartAcademy(void) {
     REG_BG1CNT = (REG_BG1CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~BGCNT_PRIORITY) | 3;
     Ov013_LoadBackgrounds(0);
-    func_ov000_021ab4bc(1, PLANE_BG1);
-    func_ov000_021acebc();
-    func_ov000_021ace84(1);
-    func_ov000_021aed18(1);
+    Ov000_ShowPlanes(1, PLANE_BG1);
+    Ov000_InitWindow();
+    Ov000_HideTimeBar(1);
+    Ov000_ShowFinger(1);
     func_ov000_021af3d0(1);
-    func_ov000_021ad3e8();
-    func_ov000_021adc30(9);
-    func_ov000_021adb70();
-    func_ov000_021af338(12);
-    func_ov000_021af368(0x120);
-    func_ov000_021ace2c(1);
+    Ov000_OpenWindow();
+    Ov000_SetNameColour(9);
+    Ov000_RunWindowFree();
+    Ov000_SetMenuPlanes(12);
+    Ov000_SetMenuTiles(0x120);
+    Ov000_SetCursorSounds(1);
     REG_BG2CNT &= ~BGCNT_PRIORITY;
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 1;
-    if (data_021040ac.result == 0) {
+    if (gSharedState.result == 0) {
         Ov013_OpenPlaceMenu(work->page);
-        func_ov000_021add44(func_0202c0c0(TEXT_THIS_IS_THE_CAMPUS), 0);
+        Ov000_DrawText(GameText_Get(TEXT_THIS_IS_THE_CAMPUS), 0);
     }
-    func_020018d4(0xc0);
-    func_ov000_021b1200();
-    func_02005800(Ov013_OnVBlank);
+    Text_LoadFonts(0xc0);
+    Ov000_InitScripts();
+    VBlank_SetCallback(Ov013_OnVBlank);
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
-    func_ov000_021b282c(2);
-    if (func_ov000_021b142c()) {
+    Ov000_SetPlace(2);
+    if (Ov000_IsScriptDone()) {
         if (SYSTEM_WORK()->keepMusic) {
             SYSTEM_WORK()->keepMusic = 0;
         } else {
-            func_ov000_021b284c();
+            Ov000_PlayPlaceMusic();
         }
     }
-    func_0201c198(3);
+    StoryEvent_SetTrigger(3);
     return 1;
 }

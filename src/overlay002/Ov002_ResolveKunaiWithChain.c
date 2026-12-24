@@ -1,0 +1,65 @@
+#include "game/ov002_duel.h"
+
+struct Ov002Self {
+ u16 card;
+ u16 player:1; u16 row:5; u16 rest2:10;
+ u16 pad4:2; u16 disabled:1; u16 flag:1; u16 pad5:2; u16 number:9; u16 rest4:1;
+ char pad6[6]; u16 mode;
+};
+struct Node;
+extern struct { char pad[0x5a8]; int state, index; } data_ov002_022ce288;
+
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
+extern void func_ov002_021d5d48(int a, int b, int c);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+int Ov002_ResolveKunaiWithChain(struct Ov002Self *self) {
+ int player, row;
+ if (self->disabled) { self->flag=1; return 0; }
+ switch (data_ov002_022ce288.state) {
+ case 0x80: {
+  int out;
+  data_ov002_022ce288.index=0;
+  func_ov002_021e2b3c();
+  if (self->mode!=2) {
+   if (Ov002_IsTargetStillThere((struct Node *)self,data_ov002_022ce288.index,&out)) {
+    player=out&0xff;
+    row=((int)(u16)out >> 8)&0xff;
+    if (data_ov002_022cf16c.players[player&1].slots[(short)row].card.id &&
+        data_ov002_022cf16c.players[player&1].slots[(short)row].value==0 && self->player!=player)
+      Ov002_TryChangePosition(self,player,row,0,0);
+   }
+   data_ov002_022ce288.index++;
+  }
+  return 0x7f;
+ }
+ case 0x7f: {
+  int out;
+  if (self->mode!=1 && Ov002_IsTargetStillThere((struct Node *)self,data_ov002_022ce288.index,&out)) {
+   int other, hi, idx;
+   player=self->player;
+   row=self->row;
+
+   hi=(int)(u16)out>>8;
+   other=out&0xff;
+   idx=hi&0xff;
+   player=self->player;
+   row=self->row;
+   Ov002Slot *slot = &data_ov002_022cf16c.players[player&1].slots[row];
+   if (slot->card.index*2+slot->card.player==self->number) {
+    if (
+       data_ov002_022cf16c.players[other&1].slots[idx].card.id &&
+       data_ov002_022cf16c.players[other&1].slots[idx].active!=0 && player==other) {
+    func_ov002_021d5d48(player,(u16)((u8)player|((u8)row<<8)),(u16)out);
+    return 0x7e;
+    }
+   }
+  }
+  self->flag=1;
+  return 0x7e;
+ }
+ case 0x7e: func_ov002_021e2c5c(); return 0;
+ }
+ return 0;
+}

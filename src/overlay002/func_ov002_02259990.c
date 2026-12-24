@@ -1,14 +1,14 @@
 #include "game/ov002_duel.h"
 #include "ov002_core.h"
 
-extern int func_ov002_021ba294();
+extern int Ov002_FindInDeckById(int, int);
 extern int func_ov002_0226f4dc(int player, int val);
 
-int func_ov002_02259990(int player) {
+int func_ov002_02259990(int player, int arg1) {
     int idx;
     Ov002CardWord *e;
 
-    idx = func_ov002_021ba294(player);
+    idx = Ov002_FindInDeckById(player, arg1);
     if (idx < 0) {
         return 0;
     }

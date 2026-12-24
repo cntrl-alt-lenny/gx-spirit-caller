@@ -13,7 +13,7 @@ typedef struct {
 } Entry;
 typedef struct { unsigned char pad[0x30]; Entry entries[5]; unsigned char tail[0x7d4]; } Player;
 
-extern int func_ov002_021b9dec(int a, int b);
+extern int Ov002_GetSlotCardId(int a, int b);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
 int func_ov002_0226755c(u32 a) {
     u32 i = data_ov002_022cf08c.scanIndex;
@@ -28,7 +28,7 @@ int func_ov002_0226755c(u32 a) {
         offset = stride * (a & 1);
         p = (Player *)(offset + base);
         do {
-            id = func_ov002_021b9dec(a, i);
+            id = Ov002_GetSlotCardId(a, i);
             switch (id) {
             case 0x17d1: case 0x17d5: case 0x17d9:
             case 0x1812: case 0x1814: case 0x1817:

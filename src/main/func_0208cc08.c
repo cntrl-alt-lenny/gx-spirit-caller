@@ -1,12 +1,12 @@
-/* func_0208cc08: read u16 at data_021a6304+0xe.
+/* func_0208cc08: read u16 at gVramBankState+0xe.
  *
- * 3-insn 0x10 sibling of the `func_020085d4` cluster, but a
+ * 3-insn 0x10 sibling of the `Sleep_IsDisabled` cluster, but a
  * different SHAPE than the load+offset template — see PR #247 for
  * the cluster shape-discrimination intel.
  */
 
-extern char data_021a6304[];
+extern char gVramBankState[];
 
 unsigned int func_0208cc08(void) {
-    return *(unsigned short *)(data_021a6304 + 0xe);
+    return *(unsigned short *)(gVramBankState + 0xe);
 }

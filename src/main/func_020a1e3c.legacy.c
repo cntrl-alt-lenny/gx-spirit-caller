@@ -10,7 +10,7 @@
  *     bl    OS_RestoreIrq
  *     ldmia sp!, {r4, lr}
  *     bx    lr
- *  .L_020a1e64: .word data_021a98fc
+ *  .L_020a1e64: .word gMbWork
  *
  * Cloud verified byte-identical with sp2p3 in brief 036's research
  * note.
@@ -23,10 +23,10 @@ typedef struct {
     void *f_14e4;
 } state_021a98fc_inner_t;
 
-extern state_021a98fc_inner_t *data_021a98fc;
+extern state_021a98fc_inner_t *gMbWork;
 
 void func_020a1e3c(void *arg) {
     int saved = OS_DisableIrq();
-    data_021a98fc->f_14e4 = arg;
+    gMbWork->f_14e4 = arg;
     OS_RestoreIrq(saved);
 }

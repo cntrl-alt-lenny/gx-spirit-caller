@@ -1174,6 +1174,7 @@ def _layout_reconstruct(
 
 _RELOC_RE = re.compile(
     r"from:0x([0-9a-f]+)\s+kind:(\w+)\s+to:0x([0-9a-f]+)"
+    r"(?:\s+add:(-?0x[0-9a-f]+)(?=\s+module:))?"
 )
 
 
@@ -1181,16 +1182,21 @@ def _load_relocs(
     path: Path,
 ) -> list[tuple[int, str, int]]:
     """Parse a dsd `relocs.txt`. Returns list of (from_va, kind,
-    to_va) tuples."""
+    to_va) tuples. The offset (`add:`) of a load is part of `to_va`;
+    any other one raises PatchError, because this tool does not know
+    what the original means by it."""
     out: list[tuple[int, str, int]] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         m = _RELOC_RE.match(line)
         if m is None:
             continue
+        if "add:" in line and (m.group(4) is None or m.group(2) != "load"):
+            raise PatchError(f"{path}: cannot patch with this add: {line!r}")
+        to_va = int(m.group(3), 16) + int(m.group(4) or "0", 16)
         out.append((
             int(m.group(1), 16),
             m.group(2),
-            int(m.group(3), 16),
+            to_va & 0xffffffff,
         ))
     return out
 
@@ -1733,7 +1739,7 @@ def main() -> int:
         return 1
     try:
         relocs = _load_relocs(args.relocs)
-    except OSError as e:
+    except (OSError, PatchError) as e:
         print(f"error: read {args.relocs}: {e}", file=sys.stderr)
         return 1
     try:

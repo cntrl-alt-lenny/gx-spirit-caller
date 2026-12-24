@@ -15,9 +15,9 @@ struct Ce288 {
 
 extern struct Ce288 data_ov002_022ce1a8;
 
-extern int func_0202b8fc(int x);
-extern int func_0202e1e0(int x);
-extern int func_ov002_022579d0(int a, int b);
+extern int Card_GetAttackOrUnknown(int x);
+extern int Card_IsMonster(int x);
+extern int Ov002_CountFittingSlotsOf(int a, int b);
 
 int func_ov002_021f9534(u32 player, int kind, int idx) {
     if (player != data_ov002_022ce1a8.st->f2_0) {
@@ -25,10 +25,10 @@ int func_ov002_021f9534(u32 player, int kind, int idx) {
     }
     if (kind == 11) {
         u32 id = data_ov002_022cf08c.players[player & 1].hand[idx].id;
-        data_ov002_022ce1a8.st->fc = func_0202b8fc(id);
-        if (func_0202e1e0(id) != 0) {
+        data_ov002_022ce1a8.st->fc = Card_GetAttackOrUnknown(id);
+        if (Card_IsMonster(id) != 0) {
             if (data_ov002_022ce1a8.st->fc != 0xffff) {
-                if (func_ov002_022579d0((int)data_ov002_022ce1a8.st, 1 - player) != 0) {
+                if (Ov002_CountFittingSlotsOf((int)data_ov002_022ce1a8.st, 1 - player) != 0) {
                     return 0x800;
                 }
             }

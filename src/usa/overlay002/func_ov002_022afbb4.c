@@ -5,10 +5,10 @@ struct F022afb8c_Self {
     unsigned char f38; char pad39[3];
     int f3c, f40, f44, f48;
 };
-extern void func_020060f4(int *out_a, int *out_b);
-extern void func_02006110(int *out_a, int *out_b);
-extern unsigned int func_02006148(void);
-extern unsigned int func_02006178(void);
+extern void Touch_GetPoint(int *out_a, int *out_b);
+extern void Touch_GetStartPoint(int *out_a, int *out_b);
+extern unsigned int Touch_IsPressed(void);
+extern unsigned int Touch_IsHeld(void);
 extern void func_ov002_022afa50(struct F022afb8c_Self *self, int n);
 extern int func_ov002_022afad0(struct F022afb8c_Self *self, int x, int y);
 static inline int position(struct F022afb8c_Self *s) {
@@ -18,22 +18,22 @@ static inline int position(struct F022afb8c_Self *s) {
 int func_ov002_022afbb4(struct F022afb8c_Self *s) {
     int x, y;
     if (s->f24 == 0) return 0;
-    func_02006110(&x, &y);
+    Touch_GetStartPoint(&x, &y);
     if (func_ov002_022afad0(s, x, y) == 0) return 0;
-    func_020060f4(&x, &y);
+    Touch_GetPoint(&x, &y);
     s->fc = func_ov002_022afad0(s, x, y);
     if (s->fc == 3) s->f18 = position(s);
     x -= s->f4;
     y -= s->f8;
     if (s->f38) { int t = x; x = y; y = t; }
     s->f10 = 0;
-    if (func_02006178()) {
+    if (Touch_IsHeld()) {
         if (s->f14 == 3) {
             s->fc = 3;
             y -= s->f2c + s->f1c;
             func_ov002_022afa50(s, y);
         } else {
-            if (s->fc != 0 && func_02006148()) {
+            if (s->fc != 0 && Touch_IsPressed()) {
                 s->f14 = s->fc;
                 s->f20 = 0;
                 if (s->fc == 3) s->f1c = y - (s->f2c + position(s));

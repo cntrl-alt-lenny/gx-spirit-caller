@@ -1,4 +1,4 @@
-extern int func_0203624c(void *e, int a);
+extern void func_0203624c(void *e, int a);
 extern void *data_0219b344[];
 
 void func_02036474(int a) {

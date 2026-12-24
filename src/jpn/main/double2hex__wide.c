@@ -1,15 +1,23 @@
 typedef struct { unsigned char mode, sign, a, alternate, b; unsigned short conversion; int width, precision; } Format;
-typedef struct { signed char sign; short exponent; unsigned char length; unsigned char digits[33]; } Decimal;
-typedef struct { unsigned char style; short digits; } DecimalFormat;
-extern void __num2dec(Decimal *fmt, double value, Decimal *p);
+typedef struct {
+    signed char negative;
+    short power10;
+    unsigned char used;
+    unsigned char digitBytes[33];
+} BaseTen;
+typedef struct {
+    unsigned char unk00;
+    short requestedDigits;
+} DigitRequest;
+extern void __num2dec(const DigitRequest *fmt, double value, BaseTen *p);
 extern double func_020aff68(double value);
 extern unsigned short *wcscpy(unsigned short *dst, const unsigned short *src);
 extern unsigned short *long2str__wide(int, unsigned short *, Format);
 extern const unsigned short data_021029c4[], data_021029d0[], data_021029dc[], data_021029e8[], data_021029f0[], data_021029f8[], data_02102a04[], data_02102a10[], data_02102a18[];
 unsigned short *double2hex__wide(double value, unsigned short *end, Format fmt) {
-    DecimalFormat df;
+    DigitRequest df;
     Format expfmt;
-    Decimal dec;
+    BaseTen dec;
     unsigned short *out = end;
     double input = value;
     int i;
@@ -19,16 +27,16 @@ unsigned short *double2hex__wide(double value, unsigned short *end, Format fmt) 
     int remaining, bit;
     unsigned char digit;
     if (fmt.precision > 509) return 0;
-    df.style = 0;
-    df.digits = 32;
-    __num2dec((Decimal *)&df, input, &dec);
+    df.unk00 = 0;
+    df.requestedDigits = 32;
+    __num2dec(&df, input, &dec);
     if (0.0 == func_020aff68(value)) {
         out = end - 6;
         wcscpy(out, data_021029c4);
         return out;
     }
-    if (dec.digits[0] == 'I') {
-        if (dec.sign) {
+    if (dec.digitBytes[0] == 'I') {
+        if (dec.negative) {
             out = end - 5;
             if (fmt.conversion == 'A') wcscpy(out, data_021029d0);
             else wcscpy(out, data_021029dc);
@@ -39,8 +47,8 @@ unsigned short *double2hex__wide(double value, unsigned short *end, Format fmt) 
         }
         return out;
     }
-    if (dec.digits[0] == 'N') {
-        if (dec.sign) {
+    if (dec.digitBytes[0] == 'N') {
+        if (dec.negative) {
             out = end - 5;
             if (fmt.conversion == 'A') wcscpy(out, data_021029f8);
             else wcscpy(out, data_02102a04);
@@ -93,7 +101,7 @@ unsigned short *double2hex__wide(double value, unsigned short *end, Format fmt) 
     if (fmt.conversion == 'a') *--out = 'x';
     else *--out = 'X';
     *--out = '0';
-    if (dec.sign) *--out = '-';
+    if (dec.negative) *--out = '-';
     else if (fmt.sign == 1) *--out = '+';
     else if (fmt.sign == 2) *--out = ' ';
     return out;

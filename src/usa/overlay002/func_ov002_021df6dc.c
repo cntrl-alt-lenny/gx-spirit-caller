@@ -1,7 +1,7 @@
-/* func_ov002_021df6dc: post a 0x25 event (kind 3) via 021d46ac, skipping 0 and
+/* func_ov002_021df6dc: post a 0x25 event (kind 3) via Ov002_QueueCommand, skipping 0 and
  * clamping arg1 to 0xFFFF. */
 typedef unsigned short u16;
-extern void func_ov002_021d46ac(u16 a, u16 b, u16 c, u16 d);
+extern void Ov002_QueueCommand(u16 a, u16 b, u16 c, u16 d);
 
 void func_ov002_021df6dc(int arg0, int arg1) {
     int v;
@@ -10,5 +10,5 @@ void func_ov002_021df6dc(int arg0, int arg1) {
     if (arg1 > 0xFFFF)
         arg1 = 0xFFFF;
     v = (arg0 != 0) ? 0x8000 : 0;
-    func_ov002_021d46ac((u16)(v | 0x25), (u16)arg1, 3, 0);
+    Ov002_QueueCommand((u16)(v | 0x25), (u16)arg1, 3, 0);
 }

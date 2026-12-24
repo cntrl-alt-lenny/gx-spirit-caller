@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern int func_ov002_021b9ecc(int a, int b);
+extern int Ov002_GetSlotCardId(int a, int b);
 
 u16 func_ov002_021b3864(int arg0, int arg1, int arg2, int arg3) {
     int player = arg0 & 1;
@@ -14,7 +14,7 @@ u16 func_ov002_021b3864(int arg0, int arg1, int arg2, int arg3) {
                 int lo, hi;
                 hi = (val >> 8) & 0xff;
                 lo = val & 0xff;
-                if (arg2 == func_ov002_021b9ecc(lo, hi)) {
+                if (arg2 == Ov002_GetSlotCardId(lo, hi)) {
                     u32 fl = data_ov002_022cf16c.players[lo & 1].slots[hi].flags;
                     u32 h = data_ov002_022cf16c.players[lo & 1].slots[hi].active;
                     if ((h & ~((fl >> 6) & 1)) & ~(((fl >> 1) | (fl >> 2)) & 1)) {

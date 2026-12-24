@@ -11,8 +11,8 @@
         .global data_0219b550
 data_0219b550:
         .space 0x210
-        .global data_0219b760
-data_0219b760:
+        .global gSoundEntries
+gSoundEntries:
         .space 0x1e0
         .global data_0219b940
 data_0219b940:

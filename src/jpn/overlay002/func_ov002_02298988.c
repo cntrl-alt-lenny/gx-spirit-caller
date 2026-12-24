@@ -5,15 +5,15 @@ typedef union {
     struct { u16 id; u16 side:1; u16 index:5; u16 pad:6; u16 kind:2; u16 rest:2; u16 low:6; u16 tag:9; u16 high:1; u16 tail[9]; } b;
 } Card;
 
-extern int func_ov002_021bdbb4(int a, int b);
-extern int func_ov002_021b9dec(int, int);
-extern int func_ov002_021bce38(int, int, int, int);
-extern int func_ov002_022579d0(int a, int b);
-extern int func_0202f994(int);
+extern int Ov002_CanFlipSummon(int a, int b);
+extern int Ov002_GetSlotCardId(int, int);
+extern int Ov002_CountSpellsAndTrapsWithFilters(int, int, int, int);
+extern int Ov002_CountFittingSlotsOf(int a, int b);
+extern int Card_GetFlipKind(int);
 int func_ov002_02298988(int player, int index) {
     int id;
-    if (func_ov002_021bdbb4(player, index) != 0) {
-        id = func_ov002_021b9dec(player, index);
+    if (Ov002_CanFlipSummon(player, index) != 0) {
+        id = Ov002_GetSlotCardId(player, index);
         switch (id) {
         case 0x1533: case 0x16fa: case 0x19f1:
             return 1;
@@ -30,14 +30,14 @@ int func_ov002_02298988(int player, int index) {
             card.b.index = (u16)index;
             card.b.tag = (u16)(slot[index].card.index * 2 + slot[index].card.player);
             card.b.kind = 1;
-            if (func_ov002_022579d0((int)&card, 1-player) == 0) return 0;
+            if (Ov002_CountFittingSlotsOf((int)&card, 1-player) == 0) return 0;
             break;
         }
         case 0x11f0:
-            if (func_ov002_021bce38(1-player, 0, 1, 1) < 2) return 0;
+            if (Ov002_CountSpellsAndTrapsWithFilters(1-player, 0, 1, 1) < 2) return 0;
             break;
         }
-        return func_0202f994(id);
+        return Card_GetFlipKind(id);
     }
     return 0;
 }

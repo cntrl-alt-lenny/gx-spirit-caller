@@ -11,7 +11,7 @@ extern "C" {
 
 /* NULL when there is no such cell. */
 void *NNS_G2dGetCellDataByIdx(void *cellBank, unsigned int index);
-int NNS_G2dTickCellAnimation(void *animation, int step);
+void NNS_G2dTickCellAnimation(void *animation, int step);
 /* Returns 1 when all entries had room, else 0 and stores none. */
 int NNS_G2dEntryOamManagerOam(void *manager, const void *entries, int count);
 /* Returns the number of the matrix, or 0xfffe when there is no room. */

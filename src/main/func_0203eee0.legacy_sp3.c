@@ -12,7 +12,7 @@
  *     ldmia sp!, {pc}
  */
 
-extern int func_0203c824(int x);
+extern void func_0203c824(int x);
 
 int func_0203eee0(unsigned char *p) {
     func_0203c824(p[0xd0d]);

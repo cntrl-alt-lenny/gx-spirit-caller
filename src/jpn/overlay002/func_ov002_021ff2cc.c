@@ -6,13 +6,13 @@ typedef struct {
     unsigned short pad15 : 1;
 } S021ff3bc;
 
-extern int func_ov002_021ff1c8(S021ff3bc *, int);
-extern int func_ov002_021ca1d8(int a);
+extern int Ov002_CountFreeMonsterZonesFor(S021ff3bc *, int);
+extern int Ov002_CanSpecialSummon(int a);
 
 int func_ov002_021ff2cc(S021ff3bc *p, int unused1) {
     int xorbit = p->bit0 ^ p->bit14;
-    if (func_ov002_021ff1c8(p, xorbit) == 0) {
+    if (Ov002_CountFreeMonsterZonesFor(p, xorbit) == 0) {
         return 0;
     }
-    return func_ov002_021ca1d8(xorbit) != 0;
+    return Ov002_CanSpecialSummon(xorbit) != 0;
 }

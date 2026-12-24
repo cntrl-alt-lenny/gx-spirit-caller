@@ -1,4 +1,4 @@
-/* OS_SetSwitchThreadCallback: IRQ-bracketed swap of `data_021a63d0[0xc]` with arg,
+/* OS_SetSwitchThreadCallback: IRQ-bracketed swap of `gOsThreadInfo[0xc]` with arg,
  * return previous value.
  *
  *     stmdb sp!, {r4, r5, lr}
@@ -13,7 +13,7 @@
  *     add   sp, sp, #0x4
  *     ldmia sp!, {r4, r5, lr}
  *     bx    lr
- *  .L_02091744: .word data_021a63d0
+ *  .L_02091744: .word gOsThreadInfo
  *
  * Two callee-save (r4 = old, r5 = arg) + sub sp #4 alignment slot.
  */
@@ -25,12 +25,12 @@ typedef struct {
     int  f_c;
 } state_021a63d0_t;
 
-extern state_021a63d0_t data_021a63d0;
+extern state_021a63d0_t gOsThreadInfo;
 
 int OS_SetSwitchThreadCallback(int arg) {
     int saved = OS_DisableIrq();
-    int old = data_021a63d0.f_c;
-    data_021a63d0.f_c = arg;
+    int old = gOsThreadInfo.f_c;
+    gOsThreadInfo.f_c = arg;
     OS_RestoreIrq(saved);
     return old;
 }

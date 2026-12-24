@@ -14,8 +14,8 @@ struct F02296ce8_Self {
     struct F02296ce8_F2 f2;
 };
 
-extern int func_ov002_021b9af4(unsigned int bit, unsigned int fld);
+extern int Ov002_GetSlotCounterBelowLimit(unsigned int bit, unsigned int fld);
 
 int func_ov002_02296bd8(struct F02296ce8_Self *self) {
-    return func_ov002_021b9af4(self->f2.bit0, self->f2.fld5) >= 2;
+    return Ov002_GetSlotCounterBelowLimit(self->f2.bit0, self->f2.fld5) >= 2;
 }

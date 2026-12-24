@@ -1023,7 +1023,7 @@ class TestSecondTier(unittest.TestCase):
 
 @unittest.skipUnless(_HAS_TOOLCHAIN, _SKIP_REASON)
 class TestCMatchScenarioIntegration(unittest.TestCase):
-    """End-to-end: an already-.s-matched, real ov011 candidate (the
+    """End-to-end: an already-.s-matched, real overlay candidate (the
     scenario brief 620 exists to drain) must get a REAL attempt from
     process_candidate, not the "dossier produced no compilable source" /
     ninja "multiple rules" errors this scenario hit on first real use.
@@ -1031,17 +1031,19 @@ class TestCMatchScenarioIntegration(unittest.TestCase):
     patching fixes compose correctly against the real toolchain, and
     that the tree is left exactly as found.
 
-    021cabbc is the last .s function of the overlays (a wrong label in
-    relocs.txt keeps it there), so its raw m2c draft is not expected to
-    match. A compiler diagnostic for the function's own code is a REAL
-    attempt exactly as much as a score below 100% -- both are "iterate",
-    and both leave match_percent readable-or-None correctly; only the two
-    INFRA-error strings below (this scenario's actual failure mode
+    The overlays of the European version have no .s function left, so this
+    takes one of overlay 2 of the American version that a compiler has
+    made. Its raw m2c draft is not expected to match. A compiler
+    diagnostic for the function's own code is a REAL attempt exactly as
+    much as a score below 100% -- both are "iterate", and both leave
+    match_percent readable-or-None correctly; only the two INFRA-error strings below (this scenario's actual failure mode
     before the brief-620 fixes) would mean the plumbing itself is
     broken again."""
 
-    def test_ov011_candidate_gets_a_real_score_and_tree_is_restored(self):
-        func, region, module = "func_ov011_021cabbc", "eur", "ov011"
+    @unittest.skipUnless((ROOT / "orig" / "baserom_usa.nds").is_file(), "needs the American ROM")
+    def test_s_candidate_gets_a_real_score_and_tree_is_restored(self):
+        func, region, module = "func_ov002_021d0ec0", "usa", "ov002"
+        self.addCleanup(cl._reconfigure, cl._configured_region() or "eur")
         s_path = cl.src_path(region, module, func, suffix=".s")
         c_path = cl.src_path(region, module, func)
         delinks_path = cl.delinks_path_for_module(region, module)
@@ -1068,7 +1070,7 @@ class TestCMatchScenarioIntegration(unittest.TestCase):
         # (compile_and_fastmatch's documented contract, cmatch_loop.py's
         # own classify() docstring: "covers a genuine low/partial match,
         # a compile error, ... alike") -- a real compiler diagnostic
-        # against 021cabbc's own code, not a missing score. Either way
+        # against the function's own code, not a missing score. Either way
         # there must be a non-empty reason on record.
         if result["match_percent"] is None:
             self.assertTrue(detail.strip(),

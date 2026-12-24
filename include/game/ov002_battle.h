@@ -1,4 +1,4 @@
-/* game/ov002_battle.h: the battle that is being worked out, data_ov002_022cd3f4.
+/* game/ov002_battle.h: the battle that is being worked out, gOv002_Battle.
  *
  * It is one object: func_ov002_021ae7b8 clears all 0x130 bytes of it with one call.
  *
@@ -50,6 +50,6 @@ typedef struct {
     char padc4[0x6c];
 } Ov002Battle;                      /* 0x130 bytes */
 
-extern Ov002Battle data_ov002_022cd3f4;
+extern Ov002Battle gOv002_Battle;
 
 #endif /* GAME_OV002_BATTLE_H_ */

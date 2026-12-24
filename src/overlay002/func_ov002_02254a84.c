@@ -1,12 +1,12 @@
 #include "game/ov002_duel.h"
 
-extern int func_ov002_021baca8(int a0, int a1, int a2);
+extern int Ov002_IsCardActiveAt(int a0, int a1, int a2);
 extern int func_ov002_021b30ac(int arg0, int arg1, int arg2);
-extern int func_ov002_021bd5f4(int a, int b);
-extern void func_ov002_021d59cc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern int func_ov002_021bae7c(int player, int id, int except);
-extern void func_ov002_021de41c(int a, int b, int c);
-extern void func_ov002_021df680(int arg0, int arg1);
+extern int Ov002_CountOtherFaceUpMonstersWithSameId(int a, int b);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern unsigned int func_ov002_021de41c(int a, int b, int c);
+extern void Ov002_QueueShowActiveCardEffects(int arg0, int arg1);
 
 int func_ov002_02254a84(void)
 {
@@ -19,7 +19,7 @@ int func_ov002_02254a84(void)
     for (a = 0; a < 2; a++) {
         player = data_ov002_022cf16c.turnPlayer ^ a;
         for (b = 0; b < 5; b++) {
-            if (func_ov002_021baca8(player, b, 0x1343)) {
+            if (Ov002_IsCardActiveAt(player, b, 0x1343)) {
                 int src = (u8)player | ((u8)b << 8);
                 int mask = 0;
                 int p, i;
@@ -29,17 +29,17 @@ int func_ov002_02254a84(void)
                             && data_ov002_022cf16c.players[p & 1].slots[i].active
                             && !(((data_ov002_022cf16c.players[p & 1].slots[i].flags >> 1) | (data_ov002_022cf16c.players[p & 1].slots[i].flags >> 2)) & 1)
                             && !func_ov002_021b30ac(p, i, 0x1343)) {
-                            if (func_ov002_021bd5f4(p, i)) {
+                            if (Ov002_CountOtherFaceUpMonstersWithSameId(p, i)) {
                                 mask |= 1 << (i + p * 16);
                             } else {
-                                func_ov002_021d59cc(p, i, src, 9, 0);
+                                Ov002_QueueAddSlotEffect(p, i, src, 9, 0);
                             }
                         }
                     }
                 }
                 if (mask) {
-                    int side = data_ov002_022cf16c.turnPlayer ^ (func_ov002_021bae7c(data_ov002_022cf16c.turnPlayer, 0x1343, -1) == 0);
-                    func_ov002_021df680(-1, 0x1343);
+                    int side = data_ov002_022cf16c.turnPlayer ^ (Ov002_CountActiveCardsOf(data_ov002_022cf16c.turnPlayer, 0x1343, -1) == 0);
+                    Ov002_QueueShowActiveCardEffects(-1, 0x1343);
                     func_ov002_021de41c(side, 0x1343, mask);
                     return 1;
                 }

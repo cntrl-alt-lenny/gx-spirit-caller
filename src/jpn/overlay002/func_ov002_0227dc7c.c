@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_ov002_021b9dec(int a, int b);
+extern int Ov002_GetSlotCardId(int a, int b);
 
 int func_ov002_0227dc7c(int arg0, int (*fn)(int)) {
     int i;
@@ -11,7 +11,7 @@ int func_ov002_0227dc7c(int arg0, int (*fn)(int)) {
         u32 w = *(u32 *)(p + 0x40);
         u16 h = *(u16 *)(p + 0x38);
         if (h & ~((w >> 6) & 1) & ~(((w >> 1) | (w >> 2)) & 1)) {
-            if (fn(func_ov002_021b9dec(arg0, i)) != 0) {
+            if (fn(Ov002_GetSlotCardId(arg0, i)) != 0) {
                 count++;
             }
         }

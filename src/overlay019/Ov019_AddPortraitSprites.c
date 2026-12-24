@@ -11,11 +11,11 @@ int Ov019_AddPortraitSprites(DuelistInfo *info) {
     if (info->portraitChanged == 0 && info->duelist > 0) {
         position[0] = FX(info->x);
         position[1] = FX(96);
-        func_0201e964(ENGINE_MAIN, info->portrait.sprites[0]->cell, position, 0, 0, 0, 6, 3,
+        SpriteList_AddCell(ENGINE_MAIN, info->portrait.sprites[0]->cell, position, 0, 0, 0, 6, 3,
             PORTRAIT_PICTURE_OFFSET, EXTENDED_PALETTE_SIZE, 0, 0);
-        func_0201e964(ENGINE_MAIN, info->portrait.sprites[1]->cell, position, 0, 0, 0, 5, 3,
+        SpriteList_AddCell(ENGINE_MAIN, info->portrait.sprites[1]->cell, position, 0, 0, 0, 5, 3,
             PORTRAIT_PICTURE_OFFSET, EXTENDED_PALETTE_SIZE, 0, 0);
-        func_0201e964(ENGINE_MAIN, info->portrait.sprites[2]->cell, position, 0, 0, 0, 4, 3,
+        SpriteList_AddCell(ENGINE_MAIN, info->portrait.sprites[2]->cell, position, 0, 0, 0, 4, 3,
             PORTRAIT_PICTURE_OFFSET, EXTENDED_PALETTE_SIZE, 0, 0);
         if (Ov019_HasSpirit(info, Ov019_GetPortrait(info))) {
             FloatOffsets offsets = *(const FloatOffsets *)gOv019_FloatOffsets;
@@ -25,8 +25,8 @@ int Ov019_AddPortraitSprites(DuelistInfo *info) {
                 lower = 32;
             }
             position[0] = FX(info->x - 56);
-            position[1] = FX(lower + 64 + offsets.y[(data_021040ac.frame >> 3) & 7]);
-            func_0201e964(ENGINE_MAIN, info->spirit.sprites[0]->cell, position, 0, 0, 0, 7, 3, 0,
+            position[1] = FX(lower + 64 + offsets.y[(gSharedState.frame >> 3) & 7]);
+            SpriteList_AddCell(ENGINE_MAIN, info->spirit.sprites[0]->cell, position, 0, 0, 0, 7, 3, 0,
                 0, 0, 0);
         }
     }

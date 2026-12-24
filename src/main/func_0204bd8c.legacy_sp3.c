@@ -5,11 +5,11 @@ typedef struct Ctx_0204bd8c {
     unsigned char byte_1a8;
 } Ctx_0204bd8c;
 
-extern Ctx_0204bd8c *func_020498f0(void);
+extern Ctx_0204bd8c *DwcMatch_GetWork(void);
 extern void func_02062530(int *p);
 
 void func_0204bd8c(void) {
-    func_020498f0()->byte_1a8 = 2;
-    func_02062530(*func_020498f0()->field4);
-    func_020498f0()->byte_1a8 = 0;
+    DwcMatch_GetWork()->byte_1a8 = 2;
+    func_02062530(*DwcMatch_GetWork()->field4);
+    DwcMatch_GetWork()->byte_1a8 = 0;
 }

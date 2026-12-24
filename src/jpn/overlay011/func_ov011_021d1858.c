@@ -12,60 +12,60 @@ typedef struct {
  char pad274[0xc];
  u32 flags;
 } State;
-extern State data_ov011_021d3f5c;
-extern Entry data_ov011_021d34a4[];
-extern const signed char data_ov011_021d34bc[][2];
-extern const unsigned char data_ov011_021d32a4[][114];
-extern void func_ov011_021cbb44(int a,int b);
-extern int func_ov011_021ca320(int x,int y);
-extern void func_ov011_021cbb58(void);
-extern void func_ov011_021cb154(void);
-extern void func_ov011_021cd87c(void *xy);
-extern void func_ov011_021cef38(void);
-extern void func_ov011_021ccf08(void);
-extern void func_ov011_021d17f0(int n,int *x,int *y);
-extern int func_ov011_021d0dc4(int arg0);
-extern void func_ov011_021d0fbc(int slot,int *out_x,int *out_y);
-void func_ov011_021d1858(int n) {
- State *s=&data_ov011_021d3f5c;
+extern State gOv011_Map;
+extern Entry gOv011_GoalPoints[];
+extern const signed char gOv011_PlaceList[][2];
+extern const unsigned char gOv011_PlaceColours[][114];
+extern void Ov011_SetTarget(int a,int b);
+extern int Ov011_GetHitMapColour(int x,int y);
+extern void Ov011_UpdateRadar(void);
+extern void Ov011_UpdateChoice(void);
+extern void Ov011_FindPathToPoint(void *xy);
+extern void Ov011_StartWalking(void);
+extern void Ov011_ScrollToPlayer(void);
+extern void Ov011_GetPlaceCentre(int n,int *x,int *y);
+extern int Ov011_FindDuelist(int arg0);
+extern void Ov011_GetSlotPosition(int slot,int *out_x,int *out_y);
+void Ov011_WalkToGoal(int n) {
+ State *s=&gOv011_Map;
  int pos[2];
  int x,y;
  if(n>=125) {
-  Entry *p=&data_ov011_021d34a4[n-125];
-  func_ov011_021cbb44(p->x<<12,p->y<<12);
+  Entry *p=&gOv011_GoalPoints[n-125];
+  Ov011_SetTarget(p->x<<12,p->y<<12);
   s->dir=p->sub;
   s->flags |= 0x200;
   s->mode=(s->mode & ~7)|3;
-  func_ov011_021cbb58();
-  func_ov011_021cb154();
+  Ov011_UpdateRadar();
+  Ov011_UpdateChoice();
   pos[0]=p->x<<12;
   pos[1]=p->y<<12;
-  func_ov011_021cd87c(pos);
-  func_ov011_021cef38();
-  func_ov011_021ccf08();
+  Ov011_FindPathToPoint(pos);
+  Ov011_StartWalking();
+  Ov011_ScrollToPlayer();
   return;
  }
  if(n>=102) {
   int i=n-101;
-  const signed char *p=data_ov011_021d34bc[i-1];
+  const signed char *p=gOv011_PlaceList[i-1];
   s->slot=p[1]+15;
-  func_ov011_021d17f0(i,&x,&y);
-  func_ov011_021cbb44(x,y);
-  s->id=func_ov011_021ca320(x>>12,y>>12);
-  s->dir=data_ov011_021d32a4[p[0]-1][p[1]-1];
+  Ov011_GetPlaceCentre(i,&x,&y);
+  Ov011_SetTarget(x,y);
+  s->id=Ov011_GetHitMapColour(x>>12,y>>12);
+  s->dir=gOv011_PlaceColours[p[0]-1][p[1]-1];
  } else {
-  s->slot=func_ov011_021d0dc4(n);
-  func_ov011_021d0fbc(s->slot,&x,&y);
-  func_ov011_021cbb44(x,y);
-  s->dir=func_ov011_021ca320(x>>12,y>>12);
+  s->slot=Ov011_FindDuelist(n);
+  Ov011_GetSlotPosition(s->slot,&x,&y);
+  Ov011_SetTarget(x,y);
+  s->dir=Ov011_GetHitMapColour(x>>12,y>>12);
  }
  s->flags |= 0x200;
  s->mode=(s->mode & ~7)|3;
- func_ov011_021cbb58();
+ Ov011_UpdateRadar();
  s->flags &= ~0x100;
- func_ov011_021cb154();
- func_ov011_021cef38();
- func_ov011_021ccf08();
+ Ov011_UpdateChoice();
+ Ov011_StartWalking();
+ Ov011_ScrollToPlayer();
 }
 
 

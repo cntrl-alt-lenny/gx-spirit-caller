@@ -2,17 +2,17 @@
 
         .bss
 
-        .global data_ov006_0225ca30
-data_ov006_0225ca30:
+        .global gOv006_ModelViewDestructor
+gOv006_ModelViewDestructor:
         .space 0xc
-        .global data_ov006_0225ca3c
-data_ov006_0225ca3c:
+        .global gOv006_ModelView
+gOv006_ModelView:
         .space 0x20
-        .global data_ov006_0225ca5c
-data_ov006_0225ca5c:
+        .global gOv006_RecipePageDestructor
+gOv006_RecipePageDestructor:
         .space 0xc
-        .global data_ov006_0225ca68
-data_ov006_0225ca68:
+        .global gOv006_RecipePagePlace
+gOv006_RecipePagePlace:
         .space 0x10
         .global data_ov006_0225ca78
 data_ov006_0225ca78:

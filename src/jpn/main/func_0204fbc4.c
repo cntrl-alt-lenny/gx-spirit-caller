@@ -3,16 +3,16 @@ typedef struct {
     int ids[1]; /* +0xf4 */
 } Ctx;
 
-extern void *func_0204987c(void);
-extern void func_0204fa08(int index, int count);
+extern void *DwcMatch_GetWork(void);
+extern int func_0204fa08(int index, int count);
 
 int func_0204fbc4(int key, int count) {
     int i;
-    if (func_0204987c() == 0) {
+    if (DwcMatch_GetWork() == 0) {
         return 0;
     }
     for (i = 0; i < count; i++) {
-        if (key == ((Ctx *)func_0204987c())->ids[i]) {
+        if (key == ((Ctx *)DwcMatch_GetWork())->ids[i]) {
             func_0204fa08(i, count);
             return 1;
         }

@@ -7,7 +7,7 @@ typedef struct {
 } Ent;
 
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021c2d54(int player, int arg1);
+extern int Ov002_FindLastInGraveById(int player, int arg1);
 extern int func_ov002_021fd72c(unsigned int a, unsigned int b, int c);
 
 int func_ov002_0225982c(int player, int code) {
@@ -16,7 +16,7 @@ int func_ov002_0225982c(int player, int code) {
     Ent *e;
     key |= 0x4e0000;
     key |= (unsigned short)code;
-    idx = func_ov002_021c2d54(player, code);
+    idx = Ov002_FindLastInGraveById(player, code);
     if (idx < 0) {
         return 0;
     }

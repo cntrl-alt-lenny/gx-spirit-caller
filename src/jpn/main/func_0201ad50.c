@@ -6,7 +6,7 @@
  *     mov   r0, #0x0
  *     ldmia sp!, {r3, pc}
  *
- * 4 ARM instructions, 0x10 bytes. Same shape as func_0201967c from
+ * 4 ARM instructions, 0x10 bytes. Same shape as Duelist_IsValid from
  * #147 but without the range check — just the "call + return const"
  * variant.
  */

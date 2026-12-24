@@ -296,7 +296,7 @@ class Function:
 
 RELOC_RE = re.compile(
     r"^from:0x(?P<from_addr>[0-9a-fA-F]+)\s+kind:(?P<kind>\S+)\s+"
-    r"to:0x(?P<to_addr>[0-9a-fA-F]+)\s+module:(?P<to_mod>\S+)"
+    r"to:0x(?P<to_addr>[0-9a-fA-F]+)(?:\s+add:\S+)?\s+module:(?P<to_mod>\S+)"
 )
 
 

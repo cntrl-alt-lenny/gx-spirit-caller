@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern int data_021040ac[];
+extern int gSharedState[];
 
 extern int data_ov002_022cd73c[];
 extern int data_02104c68[];
@@ -11,7 +11,7 @@ int func_ov002_02299d34(void)
     int base = 8;
     int result = 13;
     int opponent, adjustment, player, difference;
-    int state = data_021040ac[738];
+    int state = gSharedState[738];
     if (state == 2 || data_ov002_022cf16c.timeUpTurn != 0xffff)
         return 12;
     if (state == 3) return 27;
@@ -19,7 +19,7 @@ int func_ov002_02299d34(void)
     opponent = player ^ 1;
     switch (data_02104c68[opponent]) {
     case 0:
-        result = data_021040ac[782] & 7; if (result > 5) result += 7; break;
+        result = gSharedState[782] & 7; if (result > 5) result += 7; break;
     case 1:     case 2:     case 3:     case 69:     case 70:     case 75:
         result = 2; break;
     case 4:     case 8:     case 9:     case 20:     case 23:

@@ -30,7 +30,7 @@ extern int data_02101928[];
 extern int func_0206b44c(signed char *s, int n);
 extern void func_02068b54(void *p0, void *p1, void *rec);
 extern void func_02068628(Node *rec, signed char *p, int len);
-extern unsigned int func_02055330(void);
+extern unsigned int Gs_GetMilliseconds(void);
 extern int func_02068380(List *list, Node *key);
 
 void func_02067f3c(obj_02067f3c_t *o, Node *rec, signed char *p, int len) {
@@ -58,7 +58,7 @@ void func_02067f3c(obj_02067f3c_t *o, Node *rec, signed char *p, int len) {
         rec->flags |= 0x43;
     }
     rec->flags &= 0xf3;
-    rec->time = func_02055330() - rec->time;
+    rec->time = Gs_GetMilliseconds() - rec->time;
     func_02068380(&o->list, rec);
     o->cb(o, 0, rec, o->arg);
 }

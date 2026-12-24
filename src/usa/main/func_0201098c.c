@@ -23,7 +23,7 @@ struct Arg {
 
 extern int  func_0200fbb8(struct Item1 *item);
 extern int  func_0200fd68(struct Item2 *item);
-extern void func_02010024(void *item, int result, int flag);
+extern int func_02010024(void *item, int result, int flag);
 
 int func_0201098c(struct Arg *arg0) {
     if (arg0 == 0) return 0;

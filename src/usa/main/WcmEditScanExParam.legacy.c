@@ -21,7 +21,7 @@ typedef struct {
     unsigned short f229a;
     char name[0x20];
 } GxState;
-extern GxState *data_021a07ac;
+extern GxState *gWcmWork;
 extern unsigned char data_020bed78[];
 extern unsigned char data_020bed88[];
 extern unsigned char data_020bed90[];
@@ -31,31 +31,31 @@ extern void func_02094688(void *src, void *dst, int n);
 void WcmEditScanExParam(char *a, unsigned char *b,unsigned int c) {
     unsigned short v;
     WCM_UpdateOption(c);
-    data_021a07ac->f2288 = (int)((char *)data_021a07ac + 0x1500);
-    data_021a07ac->f228c = 0x400;
-    data_021a07ac->f228e = (1 << WcmGetNextScanChannel(0)) >> 1;
-    v = data_021a07ac->f2268;
+    gWcmWork->f2288 = (int)((char *)gWcmWork + 0x1500);
+    gWcmWork->f228c = 0x400;
+    gWcmWork->f228e = (1 << WcmGetNextScanChannel(0)) >> 1;
+    v = gWcmWork->f2268;
     if (v == 0) {
         v = WM_GetDispersionScanPeriod();
     }
-    data_021a07ac->f2290 = v;
-    data_021a07ac->f2298 = (data_021a07ac->f2264 & 0x300000) != 0x300000;
+    gWcmWork->f2290 = v;
+    gWcmWork->f2298 = (gWcmWork->f2264 & 0x300000) != 0x300000;
     if (a == 0) {
-        func_02094688(data_020bed88, data_021a07ac->mac, 6);
+        func_02094688(data_020bed88, gWcmWork->mac, 6);
     } else {
-        func_02094688(a, data_021a07ac->mac, 6);
+        func_02094688(a, gWcmWork->mac, 6);
     }
     if (b == 0 || b == data_020bed90) {
-        func_02094688(data_020bed90, data_021a07ac->name, 0x20);
-        data_021a07ac->f229a = 0;
+        func_02094688(data_020bed90, gWcmWork->name, 0x20);
+        gWcmWork->f229a = 0;
     } else {
         int i;
-        func_02094688(b, data_021a07ac->name, 0x20);
+        func_02094688(b, gWcmWork->name, 0x20);
         for (i = 0; i < 0x20; i++) {
             if (*b == 0) break;
             b++;
         }
-        data_021a07ac->f229a = i;
+        gWcmWork->f229a = i;
     }
-    data_021a07ac->f2284 = 0;
+    gWcmWork->f2284 = 0;
 }

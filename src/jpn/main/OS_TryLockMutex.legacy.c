@@ -1,7 +1,7 @@
 /* cur has to be read before the first test to match. */
 #include <nitro/os_irq.h>
 
-extern char data_021a62f0[];
+extern char gOsThreadInfo[];
 extern void OSi_EnqueueTail(int, void *);
 
 typedef struct Obj {
@@ -14,7 +14,7 @@ int OS_TryLockMutex(Obj *o)
 {
     int irq = OS_DisableIrq();
     int ret;
-    int cur = *(int *)(data_021a62f0 + 0x4);
+    int cur = *(int *)(gOsThreadInfo + 0x4);
     if (o->f8 == 0) {
         o->f8 = cur;
         o->fc = o->fc + 1;

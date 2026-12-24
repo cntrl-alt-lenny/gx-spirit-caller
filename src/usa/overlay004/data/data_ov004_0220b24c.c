@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov004_0220b24c = 0x6c2e;
+int gOv004_PackedSuffix = 0x6c2e;

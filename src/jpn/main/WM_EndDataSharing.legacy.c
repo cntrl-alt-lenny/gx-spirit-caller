@@ -7,7 +7,7 @@ typedef struct {
     unsigned short field_1c;
 } sub_t;
 
-extern void WM_SetPortCallback(int a, int b, int c);
+extern int WM_SetPortCallback(int a, int b, int c);
 
 int WM_EndDataSharing(char *p) {
     if (p == 0) {

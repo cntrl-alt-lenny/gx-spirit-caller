@@ -3,7 +3,7 @@
 extern int WcmCpsifTryLockMutexInIRQ(void *a0);
 extern int WM_SetDCFData(void *a0, void *a1, void *a2, int a3);
 extern void WcmCpsifUnlockMutexInIRQ(void *a0);
-extern int WcmCpsifKACallback(void);
+extern void WcmCpsifKACallback(void);
 extern char data_021a089c[];
 
 void WCMi_CpsifSendNullPacket(void) {

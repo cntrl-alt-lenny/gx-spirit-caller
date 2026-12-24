@@ -2,7 +2,7 @@
  * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
  * against config/eur/arm9/relocs.txt for every relocated word (0/7
  * words are relocations to other main addresses, annotated per-word below).
- * Reader: func_02021064.c: p[i+6] = data_020c6878[i] for i in [0,7) -- extern int
+ * Reader: ScriptPlayer_Init.c: p[i+6] = data_020c6878[i] for i in [0,7) -- extern int
  * data_020c6878[]; confirmed int array, 0 relocations.
  */
 

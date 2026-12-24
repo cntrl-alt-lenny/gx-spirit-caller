@@ -1,5 +1,5 @@
 /* func_ov002_0229cd88: family be365725 — if no high bits set in arg1,
- * remap it through func_0202b7cc; then strcpy(self, value).
+ * remap it through DialogText_Get; then strcpy(self, value).
  *
  *     push  {r4, lr}
  *     mov   r2, #0x20000
@@ -8,7 +8,7 @@
  *     tst   r1, r2
  *     bne   .L
  *     mov   r0, r1
- *     bl    func_0202b7cc
+ *     bl    DialogText_Get
  *     mov   r1, r0
  *  .L:
  *     mov   r0, r4
@@ -18,10 +18,10 @@
 
 #include <runtime/string.h>
 
-extern int func_0202b7cc(unsigned int v);
+extern int DialogText_Get(unsigned int v);
 
 void func_ov002_0229cd88(void *self, unsigned int arg1) {
     int x = arg1;
-    if (!(arg1 & 0xfffe0000)) x = func_0202b7cc(arg1);
+    if (!(arg1 & 0xfffe0000)) x = DialogText_Get(arg1);
     strcpy(self, x);
 }

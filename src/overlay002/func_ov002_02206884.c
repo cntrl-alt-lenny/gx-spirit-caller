@@ -12,7 +12,7 @@
  *   mov   r2, #0x0
  *   mov   r0, r0, lsl #0x1f
  *   mov   r0, r0, lsr #0x1f           ; r0 = bit0
- *   bl    func_ov002_022536e8        ; helper2(bit0, f0, 0)
+ *   bl    Ov002_CountListableCards        ; helper2(bit0, f0, 0)
  *   cmp   r0, #0x0
  *   movne r0, #0x1
  *   moveq r0, #0x0
@@ -28,10 +28,10 @@ struct F02206884_Self {
     struct F02206884_F2 f2;
 };
 
-extern int func_ov002_021ff354(struct F02206884_Self *self);
-extern int func_ov002_022536e8(unsigned int bit, unsigned short f0, int zero);
+extern int func_ov002_021ff354(struct F02206884_Self *self, int);
+extern int Ov002_CountListableCards(unsigned int bit, unsigned short f0, int zero);
 
-int func_ov002_02206884(struct F02206884_Self *self) {
-    if (func_ov002_021ff354(self) == 0) return 0;
-    return func_ov002_022536e8(self->f2.bit0, self->f0, 0) != 0;
+int func_ov002_02206884(struct F02206884_Self *self, int arg1) {
+    if (func_ov002_021ff354(self, arg1) == 0) return 0;
+    return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) != 0;
 }

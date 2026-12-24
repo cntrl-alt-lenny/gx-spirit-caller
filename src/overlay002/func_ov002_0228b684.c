@@ -2,21 +2,21 @@
 
 typedef struct { u16 id; u16 side:1; u16 slot:5; u16 rest:10; } Obj;
 
-extern int func_ov002_021bcf18(int side, int a, int b, int c);
+extern int Ov002_CountSpellsAndTrapsWithFilters(int side, int a, int b, int c);
 extern int func_ov002_0228b5f4(Obj *a, Obj *b);
-extern unsigned int func_0202b8c0(int id);
-extern int func_0202b9b0(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int Card_GetDeckLimit(int id);
 extern int func_ov002_022815a4(int id, int flag);
 int func_ov002_0228b684(Obj *a, Obj *b)
 {
     if (b == 0) return 0;
     if (b->side == a->side) return 0;
-    if (func_ov002_021bcf18(1 - a->side, 0, 1, 1)) {
+    if (Ov002_CountSpellsAndTrapsWithFilters(1 - a->side, 0, 1, 1)) {
         if (b->id == 0x131b) return 0;
         if (func_ov002_0228b5f4(a, b)) return 1;
     }
     if (b->slot > 10) return 0;
-    switch (func_0202b8c0(b->id)) {
+    switch (Card_GetIcon(b->id)) {
     case 2:
     case 3:
         if (b->id == 0x1322 && data_ov002_022cf16c.phase == 1) return 0;
@@ -26,7 +26,7 @@ int func_ov002_0228b684(Obj *a, Obj *b)
         row = &data_ov002_022cf16c.players[player].slots[b->slot];
         id = *(u32 *)&row->card << 3;
         id >>= 3;
-        value = func_0202b9b0(id);
+        value = Card_GetDeckLimit(id);
         if (value < 3) return 1;
         player = b->side & 1;
         if (func_ov002_022815a4(data_ov002_022cf16c.players[player].slots[b->slot].card.id, 1)) return 1;

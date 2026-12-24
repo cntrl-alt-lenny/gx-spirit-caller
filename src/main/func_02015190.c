@@ -1,12 +1,12 @@
 extern char *GetSystemWork(void);
-extern unsigned short func_02019034(void);
-extern unsigned int func_020195ec(void);
-extern int func_02019664(void);
-extern int func_0201969c(void);
-extern void func_0201abb0(int n);
-extern void func_0201abd4(int n);
-extern void func_0201b7b4(void);
-extern unsigned int func_0201b7e0(void *obj);
+extern unsigned short SysWork_GetDay(void);
+extern unsigned int SysWork_GetDuelResult(void);
+extern int SysWork_GetPlace(void);
+extern int SysWork_GetDuelist(void);
+extern void SysWork_AddMapMark(int n);
+extern void SysWork_RemoveMapMark(int n);
+extern void SysWork_MarkStoryDay(void);
+extern unsigned int StoryEvent_GetTrigger(void *obj);
 struct Bits { unsigned int b0:1; unsigned int b1:1; };
 void func_02015190(int *o) {
     char *sw = GetSystemWork();
@@ -17,11 +17,11 @@ void func_02015190(int *o) {
         switch (*(int *)(sw + 0x924)) {
         case 0: break;
         case 1:
-            if ((unsigned int)func_02019034() >= (unsigned int)(*(int *)(sw + 0x8dc) + 3)) func_0201abb0(2);
+            if ((unsigned int)SysWork_GetDay() >= (unsigned int)(*(int *)(sw + 0x8dc) + 3)) SysWork_AddMapMark(2);
         case 4:
-            if (func_02019664() != 0x65) return;
-            if (func_0201969c() != 2) return;
-            func_0201abd4(2);
+            if (SysWork_GetPlace() != 0x65) return;
+            if (SysWork_GetDuelist() != 2) return;
+            SysWork_RemoveMapMark(2);
             o[2] = 0xf0100;
             if (((struct Bits *)(sw + 0x8e0))->b1 == 0) {
                 *(int *)(sw + 0x920) = 1;
@@ -33,20 +33,20 @@ void func_02015190(int *o) {
             break;
         case 3:
             if (((struct Bits *)(sw + 0x8e0))->b0 != 0) return;
-            if (func_020195ec() == 0) o[2] = 0xf0101;
+            if (SysWork_GetDuelResult() == 0) o[2] = 0xf0101;
             else o[2] = 0xf0102;
             break;
         case 2:
             o[2] = 0xf0103;
-            func_0201b7b4();
+            SysWork_MarkStoryDay();
             break;
         }
         break;
     case 2:
-        if ((unsigned int)func_02019034() < (unsigned int)(*(int *)(sw + 0x8dc) + 3)) return;
-        if (func_0201b7e0(o) != 4) return;
+        if ((unsigned int)SysWork_GetDay() < (unsigned int)(*(int *)(sw + 0x8dc) + 3)) return;
+        if (StoryEvent_GetTrigger(o) != 4) return;
         o[2] = 0xf0200;
-        func_0201abb0(1);
+        SysWork_AddMapMark(1);
         break;
     }
 }

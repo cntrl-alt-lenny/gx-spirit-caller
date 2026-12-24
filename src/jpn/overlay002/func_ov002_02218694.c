@@ -15,23 +15,23 @@ typedef struct Card {
     u16 owner : 1;
     u16 unused6 : 15;
 } Card;
-extern int func_ov002_021df728(Card *card, int side, int amount);
-extern int func_ov002_021c2e44(int side, int id);
-extern void func_ov002_021e050c(int side, int amount);
+extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
+extern int Ov002_CountInGrave(int side, int id);
+extern void Ov002_QueueGainLifePoints(int side, int amount);
 int func_ov002_02218694(Card *card) {
     int i;
     if (card->blocked) return 0;
     switch (card->id) {
     case 0x1352:
-        func_ov002_021e050c(card->side, 1000);
-        for (i = 0; i < func_ov002_021c2e44(card->side, card->id); i++) {
-            func_ov002_021e050c(card->side, 500);
+        Ov002_QueueGainLifePoints(card->side, 1000);
+        for (i = 0; i < Ov002_CountInGrave(card->side, card->id); i++) {
+            Ov002_QueueGainLifePoints(card->side, 500);
         }
         break;
     case 0x135a:
-        func_ov002_021df728(card, 1 - card->side, 700);
-        for (i = 0; i < func_ov002_021c2e44(card->side, card->id); i++) {
-            func_ov002_021df728(card, 1 - card->side, 300);
+        Ov002_DealEffectDamage(card, 1 - card->side, 700);
+        for (i = 0; i < Ov002_CountInGrave(card->side, card->id); i++) {
+            Ov002_DealEffectDamage(card, 1 - card->side, 300);
         }
         break;
     }

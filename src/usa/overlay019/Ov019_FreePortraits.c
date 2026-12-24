@@ -1,9 +1,9 @@
 #include "../game/ov019_core.h"
 
 int Ov019_FreePortraits(DuelistInfo *info) {
-    func_02005898();
+    VBlank_ClearCallback();
     if (info->portrait.files[0] != 0) {
-        func_0201eee8(info->portrait.animationBank, info->portrait.sprites, info->portrait.files);
+        SpriteSet_Free(info->portrait.animationBank, info->portrait.sprites, info->portrait.files);
         info->portrait.files[1] = 0;
         info->portrait.files[0] = 0;
     }
@@ -11,7 +11,7 @@ int Ov019_FreePortraits(DuelistInfo *info) {
         Task_InvokeLocked(gOv019_PortraitPalettes[0]);
     }
     if (info->spirit.files[0] != 0) {
-        func_0201eee8(info->spirit.animationBank, info->spirit.sprites, info->spirit.files);
+        SpriteSet_Free(info->spirit.animationBank, info->spirit.sprites, info->spirit.files);
         info->spirit.files[1] = 0;
         info->spirit.files[0] = 0;
     }

@@ -1,4 +1,4 @@
-extern int func_02036030(void *p, int v);
+extern void func_02036030(void *p, int v);
 
 struct S0203624c {
     char pad00[0x5c];

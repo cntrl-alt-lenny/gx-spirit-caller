@@ -7,7 +7,7 @@ int func_ov002_021eb7d8(struct Ov002Self *self, int player, int idx) {
         return 0;
     }
     if (idx < 5) {
-        if (func_ov002_021b8eec(player, idx) == 0) {
+        if (Ov002_IsTrapMonster(player, idx) == 0) {
             return 0;
         }
     }

@@ -1,10 +1,10 @@
 #include "game/ov002_duel.h"
 
 extern int func_ov002_021b4054(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_021b9aa8(int a, int b);
-extern int func_ov002_021d5c50(int arg0, int arg1, int unused2, int unused3);
-extern void func_ov002_021df6d4(int arg0, int arg1);
-extern void func_ov002_021e2550(int self, int a, int b, int c);
+extern int Ov002_FindInHand(int a, int b);
+extern void Ov002_QueueUpdateEffectNodeToClear(int arg0, int arg1, int unused2, int unused3);
+extern void Ov002_QueueShowCardEffect(int arg0, int arg1);
+extern void Ov002_DestroyHandCard(int self, int a, int b, int c);
 int func_ov002_02255e54(void)
 {
     int result = 0;
@@ -21,15 +21,15 @@ int func_ov002_02255e54(void)
                 p = &data_ov002_022cf16c.nodes[node];
                 node = p->next;
                 if (p->kind == 2 && p->pair == 0x123b) {
-                    index = func_ov002_021b9aa8(player, p->value);
+                    index = Ov002_FindInHand(player, p->value);
                     if (index >= 0) {
                         if (result == 0) {
-                            func_ov002_021df6d4(1 - player, 0x123b);
+                            Ov002_QueueShowCardEffect(1 - player, 0x123b);
                         }
-                        func_ov002_021e2550(player, index, (int)&data_ov002_022cf16c.players[player & 1].hand[index], 1);
+                        Ov002_DestroyHandCard(player, index, (int)&data_ov002_022cf16c.players[player & 1].hand[index], 1);
                         result = 1;
                     }
-                    func_ov002_021d5c50(player, 11, 0x123b, p->value);
+                    Ov002_QueueUpdateEffectNodeToClear(player, 11, 0x123b, p->value);
                 }
             }
         }

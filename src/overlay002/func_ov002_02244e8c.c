@@ -18,8 +18,8 @@ struct S0223dad0;
 extern void func_ov002_0223dad0(struct S0223dad0 *self, unsigned short val);
 extern int func_ov002_02244e24(void *arg0, int arg1, int arg2);
 extern int func_ov002_0223f5b4(Self *self, int arg1);
-extern void func_ov002_0225935c(int arg0, int arg1, int arg2);
-extern int func_ov002_022593f4(void);
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
 
 int func_ov002_02244e8c(Self *self, int arg1) {
     switch (data_ov002_022ce288.f_5b8) {
@@ -29,11 +29,11 @@ int func_ov002_02244e8c(Self *self, int arg1) {
         return 0;
     case 10:
         func_ov002_021ae400(self->bit0, 0x145);
-        func_ov002_0225935c(self->bit0, self->f_0, (int)func_ov002_02244e24);
+        Ov002_StartSlotSelection(self->bit0, self->f_0, (int)func_ov002_02244e24);
         data_ov002_022ce288.f_5b8 = data_ov002_022ce288.f_5b8 + 1;
         return 0;
     case 11:
-        if (func_ov002_022593f4() != 0) {
+        if (Ov002_IsTargetPicked() != 0) {
             int d74 = *(int *)(data_ov002_022d016c + 0xd74);
             int d78 = *(int *)(data_ov002_022d016c + 0xd78);
             unsigned int d70 = *(unsigned int *)(data_ov002_022d016c + 0xd70);

@@ -1,13 +1,16 @@
-/* data_020d0ef0 (16 bytes, main .data, cm-restock-carve-7): opaque 4-word array,
- * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
- * against config/eur/arm9/relocs.txt for every relocated word (1/4
- * words are relocations to other main addresses, annotated per-word below).
- * Reader: Ov007_UpdateAttack.s (opaque .word literal load)
- */
+/* data_020d0ef0: the script of the reflection (Ov007_UpdateAttack). */
+#include "game/script_player.h"
 
-unsigned int data_020d0ef0[4] = {
-    0xf1000000,
-    0x020d0f00,  /* -> data_020d0f00 */
-    0x00000003,
-    0xf0000000,
+extern char data_020d0f00[];
+
+struct {
+    unsigned int begin;
+    ScriptPart parts[1];
+    unsigned int end;
+} data_020d0ef0 = {
+    SCRIPT_BEGIN,
+    {
+        { data_020d0f00, 3 },
+    },
+    SCRIPT_END,
 };

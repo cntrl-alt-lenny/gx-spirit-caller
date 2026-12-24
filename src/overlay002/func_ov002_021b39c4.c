@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202e340(int unused0);
+extern int Card_IsUnion(int unused0);
 u16 func_ov002_021b39c4(int a, int b, int c) {
  u16 v=data_ov002_022cf16c.players[a&1].slots[b].chain;
  if(v!=0) {
@@ -12,7 +12,7 @@ u16 func_ov002_021b39c4(int a, int b, int c) {
    int val=e->pair;
    u8 lo=val;
    u8 hi=val>>8;
-   if(func_0202e340(data_ov002_022cf16c.players[lo&1].slots[hi].card.id)) {
+   if(Card_IsUnion(data_ov002_022cf16c.players[lo&1].slots[hi].card.id)) {
     if(c) {
      u32 fl=data_ov002_022cf16c.players[lo&1].slots[hi].flags;
      u32 h=data_ov002_022cf16c.players[lo&1].slots[hi].active;

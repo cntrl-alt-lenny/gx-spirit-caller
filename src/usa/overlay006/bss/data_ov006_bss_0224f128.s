@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_ov006_0224f128
-data_ov006_0224f128:
+        .global gOv006_DeckTune
+gOv006_DeckTune:
         .space 0xc

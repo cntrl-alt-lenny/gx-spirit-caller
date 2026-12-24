@@ -1,5 +1,5 @@
 /* data_020c3bc0 (232 bytes, 4-aligned): StateMain handler-index table.
- * Sole reader: src/main/func_02000c4c.c:14,27,31,40 ("StateMain_GetHandler
+ * Sole reader: src/main/Scene_RequestByMode.c:14,27,31,40 ("StateMain_GetHandler
  * ByIndex"). Flat int[58]:
  *   v = data_020c3bc0[idx];
  *   v == -1        -> sentinel, no handler
@@ -9,8 +9,8 @@
  * Element [0] is a genuine relocation (relocs.txt:19348 from:0x020c3bc0
  * kind:load to:0x02000c44) to the already-matched func_02000c44
  * (`return 1;`) -- confirms the tagged-union reading above.
- * Callers: src/main/func_02000ef8.s:40, func_02000f84.s:16,
- * func_02001540.s:274 (bl func_02000c4c).
+ * Callers: src/main/Scene_ReturnToPrevious.s:40, Scene_StartNext.s:16,
+ * Scene_Run.s:274 (bl Scene_RequestByMode).
  * Not const: original section is .data (delinks.txt line 4), not .rodata.
  */
 extern int func_02000c44(void);

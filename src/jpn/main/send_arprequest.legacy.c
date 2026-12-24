@@ -4,7 +4,7 @@
 extern void func_02094688(void *a, void *b, int n);
 extern void send_packet(char *a0, int a1, char *a2, int a3);
 extern unsigned char data_0219ee4c[];
-extern unsigned int data_0219ee3c;
+extern unsigned int gOwnIpAddress;
 
 static inline unsigned short Swap16(int value) { return (value >> 8) | (value << 8); }
 
@@ -21,7 +21,7 @@ void send_arprequest(unsigned int ip) {
     buf[0x10] = 8;
     *(unsigned short *)(buf + 0x12) = 0x406;
     func_02094688(data_0219ee4c, buf + 0x16, 6);
-    own = data_0219ee3c;
+    own = gOwnIpAddress;
     *(unsigned short *)(buf + 0x1c) = Swap16((unsigned short)(own >> 16));
     *(unsigned short *)(buf + 0x1e) = Swap16((unsigned short)own);
     *(unsigned short *)(buf + 0x26) = Swap16((unsigned short)(ip >> 16));

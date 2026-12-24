@@ -5,8 +5,8 @@ typedef struct {
     unsigned char b_2c;
 } state_0219daec_inner_t;
 
-extern state_0219daec_inner_t *data_0219da0c;
+extern state_0219daec_inner_t *gDwcControl;
 
 int func_02046a58(void) {
-    return data_0219da0c ? data_0219da0c->b_2c : 0;
+    return gDwcControl ? gDwcControl->b_2c : 0;
 }

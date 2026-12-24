@@ -90,32 +90,32 @@ extern PlayerCount data_ov002_022cf098[];
 extern PlayerFaceUp data_ov002_022cf0c4[];
 extern u16 data_ov002_022ce640[];
 
-extern int func_0202e1e0(int x);
-extern int func_0202e2a4(int unused0);
+extern int Card_IsMonster(int x);
+extern int Card_IsToken(int unused0);
 extern void func_ov002_021ae320(int a, int b);
 extern int func_ov002_021ae6ac(int x, int y);
 extern void func_ov002_021b0b24(int self, int arg1);
-extern int func_ov002_021b9048(int id, int kind);
-extern u32 func_ov002_021b939c(u32 key);
-extern int func_ov002_021baf88(int id);
-extern int func_ov002_021bc1a8(int a, int b);
-extern int func_ov002_021bc5e4(int arg0);
-extern int func_ov002_021bc7e8(int self, int player, int slot);
-extern int func_ov002_021bd77c(int a, int b);
-extern int func_ov002_021c1c48(int a, int b, int c);
+extern int Ov002_CardHasAttribute(int id, int kind);
+extern u32 Ov002_FindCard(u32 key);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_IsZoneUsable(int a, int b);
+extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_IsCardProhibited(int a, int b);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
 extern int func_ov002_021c37e4(int side, int index);
-extern int func_ov002_021c3a04(int arg0, int arg1);
-extern int func_ov002_021c3a80(int player, int arg1);
-extern int func_ov002_021c8400(int player, int slot);
-extern int func_ov002_021ca1d8(int a);
+extern int Ov002_CountInHand(int arg0, int arg1);
+extern int Ov002_FindInHandById(int player, int arg1);
+extern int Ov002_GetSlotLevel(int player, int slot);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca310(int arg0, int arg1);
-extern void func_ov002_021d7974(int player, int index, int flag);
+extern void Ov002_TributeHandCard(int player, int index, int flag);
 extern int func_ov002_021deb20(int a, int b);
-extern int func_ov002_021e277c(int arg0);
+extern void Ov002_QueueDeckShuffle(int arg0);
 extern void func_ov002_0225923c(int arg0);
-extern int func_ov002_0225930c(void);
+extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
-extern void func_ov002_022903f0(int player, int kind, int (*callback)());
+extern void Ov002_AiPickTarget(int player, int kind, int (*callback)());
 extern int func_ov002_0229acd0(int command, ...);
 
 #define ROW(s) data_ov002_022cf08c[(s) & 1]
@@ -133,9 +133,9 @@ int func_ov002_02246d74(int arg0, int arg1) {
     }
     switch (arg0) {
     case 0x1698:
-        return func_ov002_021b9048((int)e->id, 2);
+        return Ov002_CardHasAttribute((int)e->id, 2);
     case 0x1716:
-        return func_ov002_021b9048((int)e->id, 5);
+        return Ov002_CardHasAttribute((int)e->id, 5);
     default:
         return 0;
     }
@@ -147,7 +147,7 @@ int func_ov002_02246de4(int arg0, int arg1) {
     if (i < data_ov002_022cf098[arg0 & 1].count) {
         do {
             if (data_ov002_022cabc0[arg1].id == data_ov002_022cf08c[arg0 & 1].hand[i].id) {
-                if (!func_ov002_021bd77c(data_ov002_022cf08c[arg0 & 1].hand[i].id, -1)) {
+                if (!Ov002_IsCardProhibited(data_ov002_022cf08c[arg0 & 1].hand[i].id, -1)) {
                     return 1;
                 }
             }
@@ -170,7 +170,7 @@ int func_ov002_02246e80(int arg0, int arg1) {
         p = s->hand;
         do {
             id = p->id;
-            if (func_0202e1e0(id) != 0) {
+            if (Card_IsMonster(id) != 0) {
                 if (id == arg1) {
                     arg1 = -1;
                 } else {
@@ -190,10 +190,10 @@ int func_ov002_02246f34(int arg0) {
     int sum = 0;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 5; j++) {
-            if (func_ov002_021bc7e8(arg0, i, j) == 0) continue;
-            if (func_ov002_021c1c48(i, j, 0) != 0) continue;
+            if (Ov002_CanTribute(arg0, i, j) == 0) continue;
+            if (Ov002_IsUnaffectedBySpell(i, j, 0) != 0) continue;
             if (arg0 != i && ROW(i).entries[j].faceUp == 0) continue;
-            sum += func_ov002_021c8400(i, j);
+            sum += Ov002_GetSlotLevel(i, j);
         }
     }
     return sum;
@@ -216,25 +216,25 @@ int func_ov002_02246fdc(Request *arg, int side, int type, int slot) {
         value = func_ov002_021c37e4(side,index);
         if (side != arg->side) return 0;
         if (arg->count == 0) {
-            if (func_ov002_021bc5e4(arg->side)<0) return 0;
+            if (Ov002_FindFreeMonsterZone(arg->side)<0) return 0;
         }
-        if (func_0202e1e0(cid)==0) return 0;
+        if (Card_IsMonster(cid)==0) return 0;
         if (cid == id) {
-            if (func_ov002_021c3a04(side,(u16)cid)<2) return 0;
+            if (Ov002_CountInHand(side,(u16)cid)<2) return 0;
         }
     } else {
         if (type+slot <= 4) {
             Card *p = &data_ov002_022cf08c[side & 1].entries[type + slot].card;
             index=p->index*2+p->side;
-            value=func_ov002_021c8400(side,type+slot);
-            if (func_ov002_021bc7e8(arg->side,side,type+slot)==0) return 0;
-            if (func_ov002_021c1c48(side,type+slot,0)!=0) return 0;
+            value=Ov002_GetSlotLevel(side,type+slot);
+            if (Ov002_CanTribute(arg->side,side,type+slot)==0) return 0;
+            if (Ov002_IsUnaffectedBySpell(side,type+slot,0)!=0) return 0;
             if (side != arg->side) {
                 if (data_ov002_022cf0c4[side & 1].entries[type + slot].faceUp==0) return 0;
             }
             if (arg->count == 0) {
-                if (func_ov002_021bc5e4(arg->side)<0) {
-                    if (side != arg->side || func_ov002_021bc1a8(side,type+slot)==0) return 0;
+                if (Ov002_FindFreeMonsterZone(arg->side)<0) {
+                    if (side != arg->side || Ov002_IsZoneUsable(side,type+slot)==0) return 0;
                 }
             }
         } else return 0;
@@ -255,7 +255,7 @@ int func_ov002_02246fdc(Request *arg, int side, int type, int slot) {
         int cid=data_ov002_022cf08c[arg->side & 1].hand[i].id;
         int idx;
         if (type==11 && slot==i) continue;
-        if (func_0202e1e0(cid)==0) continue;
+        if (Card_IsMonster(cid)==0) continue;
         if (cid==id) { id=-1; continue; }
         idx=data_ov002_022cf08c[arg->side & 1].hand[i].index*2+data_ov002_022cf08c[arg->side & 1].hand[i].side;
         for (j=0;j<arg->count;j++) {
@@ -266,15 +266,15 @@ int func_ov002_02246fdc(Request *arg, int side, int type, int slot) {
     total=type+slot;
     for (j=0;j<2;j++) {
         for (k=0;k<5;k++) {
-            if (func_ov002_021bc7e8(arg->side,j,k)==0) continue;
-            if (func_ov002_021c1c48(j,k,0)!=0) continue;
+            if (Ov002_CanTribute(arg->side,j,k)==0) continue;
+            if (Ov002_IsUnaffectedBySpell(j,k,0)!=0) continue;
             if (side==j && k==total) continue;
             if (side!=j && data_ov002_022cf08c[j & 1].entries[k].faceUp==0) continue;
             index=data_ov002_022cf08c[j & 1].entries[k].card.index*2+data_ov002_022cf08c[j & 1].entries[k].card.side;
             for (i=0;i<arg->count;i++) {
                 if (index==data_ov002_022ce1a8.ring[(data_ov002_022ce1a8.start+i)&127]) { index=0; break; }
             }
-            if (index!=0 && n<42) values[n++]=func_ov002_021c8400(j,k);
+            if (index!=0 && n<42) values[n++]=Ov002_GetSlotLevel(j,k);
         }
     }
     return func_ov002_02247588(values,n-1,target,budget);
@@ -332,11 +332,11 @@ int func_ov002_02247700(Request *req, int index) {
     req->index = index;
     data_ov002_022ce1a8.remaining = data_ov002_022cabc0[index].level;
     data_ov002_022ce1a8.minimum = 0xff;
-    if (func_ov002_021bc5e4(req->side) < 0) {
+    if (Ov002_FindFreeMonsterZone(req->side) < 0) {
         for (i = 0; i < 5; i++) {
             if (data_ov002_022cf08c[req->side & 1].entries[i].card.id != 0) {
                 if (func_ov002_02246fdc(req, req->side, 0, i) != 0) {
-                    if (func_ov002_021bc1a8(req->side, i) != 0) return 1;
+                    if (Ov002_IsZoneUsable(req->side, i) != 0) return 1;
                 }
             }
         }
@@ -355,7 +355,7 @@ int func_ov002_02247700(Request *req, int index) {
         if (i < data_ov002_022cf098[req->side & 1].count) {
             do {
                 value = ROW(req->side).hand[i].id;
-                if (func_0202e1e0(value) != 0) {
+                if (Card_IsMonster(value) != 0) {
                     if (value == id) id = -1;
                     else if (func_ov002_02246fdc(req, req->side, 0xb, i) != 0) return 1;
                 }
@@ -373,10 +373,10 @@ int func_ov002_02247700(Request *req, int index) {
 /* Can this player perform any ritual at all? */
 int func_ov002_022479f0(Request *arg0) {
     int i;
-    if (func_ov002_021ca1d8(arg0->side) == 0) {
+    if (Ov002_CanSpecialSummon(arg0->side) == 0) {
         return 0;
     }
-    if (func_ov002_021baf88(0x13f2) != 0) {
+    if (Ov002_CountActiveCards(0x13f2) != 0) {
         return 0;
     }
     for (i = 0; data_ov002_022cabc0[i].id; i++) {
@@ -433,7 +433,7 @@ int func_ov002_02247a84(Request *self) {
         }
         return 0x7e;
     case 0x7f:
-        if (func_ov002_0225930c() != 0) {
+        if (Ov002_IsTargetPicked() != 0) {
             side = self->side;
             id = ARR(side)[data_ov002_022d008c.index].id;
             for (i = 0; data_ov002_022cabc0[i].id; i++) {
@@ -452,11 +452,11 @@ int func_ov002_02247a84(Request *self) {
     case 0x7d:
         side = self->side;
         if (data_ov002_022cd664[side] == 1)
-            func_ov002_022903f0(side, self->id, func_ov002_022476b8);
+            Ov002_AiPickTarget(side, self->id, func_ov002_022476b8);
         else func_ov002_0225923c((int)func_ov002_022476b8);
         return 0x7c;
     case 0x7c:
-        if (func_ov002_0225930c() != 0) {
+        if (Ov002_IsTargetPicked() != 0) {
             kind = data_ov002_022d008c.kind;
             if (kind == 0xb) {
                 side = data_ov002_022d008c.side;
@@ -471,12 +471,12 @@ int func_ov002_02247a84(Request *self) {
             } else {
                 player = data_ov002_022d008c.side;
                 j = kind + data_ov002_022d008c.index;
-                amount = func_ov002_021c8400(player, j);
+                amount = Ov002_GetSlotLevel(player, j);
 
                 func_ov002_0229acd0(0x28, player, j, VALUE(&ROW(player).entries[j].card));
                 data_ov002_022ce640[(data_ov002_022ce1a8.start + self->count) & 0x7f] = VALUE(&ROW(player).entries[j].card);
                 self->count++;
-                if (func_0202e2a4(ROW(player).entries[j].card.id) == 0)
+                if (Card_IsToken(ROW(player).entries[j].card.id) == 0)
                     self->flags |= 1 << ROW(player).entries[j].card.side;
             }
             result = data_ov002_022ce1a8.remaining - amount;
@@ -493,25 +493,25 @@ int func_ov002_02247a84(Request *self) {
     case 0x64:
         bits = 0;
         for (j = 0; j < self->count; j++) {
-            result = func_ov002_021b939c(data_ov002_022ce1a8.ring[(data_ov002_022ce1a8.start + j) & 0x7f]);
+            result = Ov002_FindCard(data_ov002_022ce1a8.ring[(data_ov002_022ce1a8.start + j) & 0x7f]);
             i = (unsigned char)((u16)result >> 8);
             if ((u32)i <= 0xa) bits |= 1 << (i + ((unsigned char)result << 4));
-            else func_ov002_021d7974((unsigned char)result, (u16)((u32)result >> 16), 1);
+            else Ov002_TributeHandCard((unsigned char)result, (u16)((u32)result >> 16), 1);
         }
         func_ov002_021deb20((int)self, bits);
         return 0x63;
     case 0x63:
-        i = func_ov002_021c3a80(self->side, data_ov002_022cabc0[self->index].id);
+        i = Ov002_FindInHandById(self->side, data_ov002_022cabc0[self->index].id);
         side = self->side;
         func_ov002_0227acc8(side, &ARR(side)[i], 1, 1);
         if (self->side == data_ov002_022cd65c.side) func_ov002_021b0b24(0x24, 1);
         return 0x62;
     case 0x62:
-        if (func_ov002_021baf88(0x19da) != 0) {
+        if (Ov002_CountActiveCards(0x19da) != 0) {
             side = self->side;
-            if (self->flags & (1 << side)) func_ov002_021e277c(side);
+            if (self->flags & (1 << side)) Ov002_QueueDeckShuffle(side);
             side = 1 - self->side;
-            if (self->flags & (1 << side)) func_ov002_021e277c(side);
+            if (self->flags & (1 << side)) Ov002_QueueDeckShuffle(side);
         }
         return 0;
     default:

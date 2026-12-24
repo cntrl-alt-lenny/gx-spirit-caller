@@ -5,7 +5,7 @@ struct Other { char pad[0x300]; u32 flags; };
 
 extern int data_ov002_022cd744[];
 extern struct Other data_ov002_022cd968;
-extern void func_ov002_021e2d20(int arg0, int arg1, int arg2);
+extern void Ov002_QueueSetPlayerFlag(int arg0, int arg1, int arg2);
 extern void func_ov002_021b1570(int a, int b, void *c, int n);
 void func_ov002_0227a8fc(void) {
     int i;
@@ -21,7 +21,7 @@ void func_ov002_0227a8fc(void) {
         data_ov002_022cd300.refs[i] = r->card.index * 2 + r->card.player;
     }
     if (data_ov002_022cd300.active || (data_ov002_022cd300.flags & 4))
-        func_ov002_021e2d20(((data_ov002_022cd300.flags & 0x10) > 0) ^ data_ov002_022cd300.player, 0x10, 1);
+        Ov002_QueueSetPlayerFlag(((data_ov002_022cd300.flags & 0x10) > 0) ^ data_ov002_022cd300.player, 0x10, 1);
     if (data_ov002_022cd744[data_ov002_022cd300.player] == 2) {
         data_ov002_022cd300.flag7 = 1;
         func_ov002_021b1570(0x15, -1, &data_ov002_022cd300, 0x1c);

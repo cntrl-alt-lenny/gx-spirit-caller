@@ -1,4 +1,4 @@
-/* func_02049868: indirect-pointer store through a global.
+/* DwcMatch_SetState: indirect-pointer store through a global.
  *
  *     ldr r1, .L = data_0219dba8
  *     ldr r1, [r1, #0x0]          ; deref global = obj pointer
@@ -17,6 +17,6 @@ typedef struct {
 
 extern ov000_obj_144_t *data_0219dba8;
 
-void func_02049868(int x) {
+void DwcMatch_SetState(int x) {
     data_0219dba8->field_1a0 = x;
 }

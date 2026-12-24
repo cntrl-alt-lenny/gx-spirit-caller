@@ -39,7 +39,7 @@ void Ov008_DrawFrame(void) {
     }
     DRAW_CELL(129, 3, CELL_COINS);
     pack = &gOv008_Shop.packs[gOv008_PackList.first + gOv008_PackList.column];
-    Ov008_DrawPoints(228, 2, data_02104f4c.points, 0);
+    Ov008_DrawPoints(228, 2, gSave.points, 0);
     if (gOv008_Shop.step < STEP_PAY || gOv008_Shop.step >= STEP_LEAVE) {
         Ov008_DrawPoints(82, 6, pack->price, 1);
         Ov008_DrawPoints(209, 170, gOv008_CopiesPage.total, 0);

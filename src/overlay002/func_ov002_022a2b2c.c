@@ -6,7 +6,7 @@ typedef struct { char pad[4]; int f4; char pad8[0x2c]; int f34; } ObjA16;
 typedef struct { int f0, f4, f8, fc, f10, f14, f18, f1c; } Button;
 typedef struct { int f0, mode, f8; unsigned mask; int f10, focus, invalid, f1c, index, f24, f28, f2c, row, f34, timer; char pad3c[12]; int f48, f4c; char pad50[16]; int f60; char pad64[0x134]; Button button[1]; } Menu;
 typedef struct { unsigned attr; unsigned short tile, pad; } Sprite;
-extern unsigned int func_02006194(void);
+extern unsigned int Touch_IsHeld(void);
 extern int func_ov002_022a16b0(ObjA16 *s);
 extern void func_ov002_0229f354(Pair0229f354 *out, Self0229f354 *self);
 extern void func_ov002_022a2a40(Pair0229f354 *out, Menu *s, int i);
@@ -14,7 +14,7 @@ extern void func_ov002_0229f7e8(Menu *s);
 extern char data_ov002_022d0f98[];
 extern struct { char pad[0xd0]; int state; } data_ov002_022d0f2c;
 extern struct { char pad[0xcf8]; int x; } data_ov002_022d016c;
-extern struct { char pad[0x38]; unsigned flags; } data_021040ac;
+extern struct { char pad[0x38]; unsigned flags; } gSharedState;
 static inline void sprite(Sprite *o, int x, int y, int t) { o->attr = ((x & 511) << 16) | ((y & 255) | 0x80000000); o->tile = t / 128 | 0xa000; }
 static inline void pos(Pair0229f354 *out, Menu *s, int i) { Pair0229f354 t; func_ov002_022a2a40(&t,s,i); *out = t; }
 static inline int active(Button *b) { if(b->f0 && b->f18) return 1; return 0; }
@@ -31,7 +31,7 @@ void func_ov002_022a2b2c(Menu *s) {
   sprite(&coords.o,x*8,y,0xb980);
   NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &coords.o, 1);
   if (s->focus < 0) return;
-  if (func_02006194() && !s->button[s->focus].f4) return;
+  if (Touch_IsHeld() && !s->button[s->focus].f4) return;
   { Button *button = &s->button[s->focus];
   int enabled = active(button);
   if (enabled) a = !(s->button[s->focus].f18 & 4);
@@ -67,12 +67,12 @@ void func_ov002_022a2b2c(Menu *s) {
  }
  if(s->mode < 0 && s->f60 != 1) return;
  if(s->focus < 0) return;
- if(func_02006194() && !s->button[s->focus].f4) return;
+ if(Touch_IsHeld() && !s->button[s->focus].f4) return;
  a = s->mode == 7 ? 48 : 32;
  b = s->mode == 7 || s->mode == 4 ? 32 : 24;
  { Pair0229f354 temp;
    func_ov002_0229f354(&temp,(Self0229f354 *)&s->button[s->focus]); r=temp; }
- { int tile = ((!(data_021040ac.flags & 16) << 10) + 0xb980) / 128;
+ { int tile = ((!(gSharedState.flags & 16) << 10) + 0xb980) / 128;
    int y = r.y + func_ov002_022a16b0((ObjA16 *)s) - b/2 - 1;
    int x = r.x - a/2 - 1;
    coords.o.attr = ((x & 511) << 16) | ((y & 255) | 0xc0004000);

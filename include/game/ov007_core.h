@@ -8,6 +8,7 @@
 #ifndef GAME_OV007_CORE_H_
 #define GAME_OV007_CORE_H_
 
+#include "card_monster.h"
 #include "scene2d.h"
 #include "script_player.h"
 
@@ -53,19 +54,6 @@ typedef struct {
 } Attack;                           /* 0x20 bytes */
 #define ATTACKS 19
 extern const Attack gOv007_Attacks[ATTACKS];
-
-/* A monster on a 3D card. The last line has the id -1. */
-typedef struct {
-    short id;                       /* of the card */
-    short index;                    /* its own line */
-    short unk4;
-    short x, y, z;                  /* 0x06 */
-    char pad0c[6];
-    short unk12;
-    char pad14[3];
-    u8 unk17;
-} CardMonster;                      /* 0x18 bytes */
-extern CardMonster data_020c9694[];
 
 /* Values that all scripts can read: the first is a set of flags, and the third a position. */
 enum { SHARED_FLAGS, SHARED_POSITION = 2 };
@@ -127,16 +115,15 @@ extern int Ov007_GetAttackSound(EffectView *view, int attack, int size);
 /* The line of a card, or 0. Some cards share the line of another one. */
 extern CardMonster *Ov007_FindMonster(EffectView *view, int card);
 
-extern int func_0202bcb0(int card);             /* the card whose line this one shares */
-extern char *func_0202b100(int card);           /* its name */
+extern char *Card_GetName(int card);           /* its name */
 
 /* The 3D engine of main; what the parameters mean is not known. */
-extern void func_0200ad0c(int models);          /* room for so many models */
-extern void func_0200ad90(void);                /* frees it */
-extern void func_0200ddc4(void);                /* the animations of the models */
-extern void func_0200e9c4(void);                /* draws the models */
-extern int func_0200f854(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 arg);
-extern int data_02103da0, data_020c3e48;        /* the two bits for the end of a 3D frame */
-extern void func_0200197c(int fonts, void *buffer, int size);   /* a font for that memory */
+extern void Object3d_Init(int models);          /* room for so many models */
+extern void Object3d_Finish(void);                /* frees it */
+extern void Object3d_Update(void);                /* the animations of the models */
+extern void Object3d_Draw(void);                /* draws the models */
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 arg);
+extern int gManualSort, gDepthBufferW;        /* the two bits for the end of a 3D frame */
+extern void Text_LoadFontsTo(int fonts, void *buffer, int size);   /* a font for that memory */
 
 #endif /* GAME_OV007_CORE_H_ */

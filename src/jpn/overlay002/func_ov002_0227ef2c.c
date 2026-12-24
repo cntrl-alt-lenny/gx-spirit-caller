@@ -6,23 +6,23 @@ extern struct State data_ov002_022cdb98;
 extern struct Card data_ov002_022cdba8[];
 
 extern struct { char pad[16]; int value; } data_ov002_022cd444;
-extern unsigned int func_0202b86c(int id);
-extern int func_0202b89c(int id);
-extern int func_0202b8cc(int id);
-extern int func_0202b95c(int id);
-extern int func_0202e1e0(int x);
-extern unsigned int func_ov002_021afff0(unsigned int x);
-extern int func_ov002_021b3dec(int,int,int);
-extern int func_ov002_021bad9c(int,int,int);
-extern int func_ov002_021baf88(int);
-extern int func_ov002_021bbdcc(int);
-extern int func_ov002_021bbe70(int);
-extern int func_ov002_021bc14c(u32,u32);
-extern int func_ov002_021bd284(int,int);
+extern unsigned int Card_GetIcon(int id);
+extern int Card_GetAttack(int id);
+extern int Card_GetDefence(int id);
+extern int Card_GetDeckLimit(int id);
+extern int Card_IsMonster(int x);
+extern unsigned int Ov002_Random(unsigned int x);
+extern int Ov002_SlotHasEffect(int,int,int);
+extern int Ov002_CountActiveCardsOf(int,int,int);
+extern int Ov002_CountActiveCards(int);
+extern int Ov002_CountFieldCardsIncludingBattle(int);
+extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonstersByPosition(u32,u32);
+extern int Ov002_CountInGraveByType(int,int);
 extern int func_ov002_021be1f8(int,int,int);
-extern int func_ov002_021c2f28(int,int);
-extern int func_ov002_021c3a04(int,int);
-extern int func_ov002_021c3b70(int,int);
+extern int Ov002_CountUnusedInGraveWithoutPlayerEffect(int,int);
+extern int Ov002_CountInHand(int,int);
+extern int Ov002_CountInHandAtOrAboveLevel(int,int);
 extern void func_ov002_0227ae40(int,int,int *);
 extern int func_ov002_0227e65c(int);
 extern int func_ov002_0227e674(int);
@@ -82,7 +82,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
   break;
  }
  case 0x12ea: case 0x1366: case 0x137d: {
-  if(data_ov002_022cf08c.turnPlayer==player && data_ov002_022cf08c.phase<=3 && func_ov002_021bbe70(1-player)==0) {
+  if(data_ov002_022cf08c.turnPlayer==player && data_ov002_022cf08c.phase<=3 && Ov002_CountMonsters(1-player)==0) {
    if((result=func_ov002_0227ecb4(player,0x1388))>=0) return result;
   } break;
  }
@@ -104,7 +104,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
    if(func_ov002_0227e65c(k)==0) {
     if(func_ov002_02281494(data_ov002_022cdba8[k].id,0)) return k;
     stat=data_ov002_022cdba8[k].id;
-    if(func_0202b95c(stat)<3) return k;
+    if(Card_GetDeckLimit(stat)<3) return k;
    }
   } break;
  }
@@ -113,15 +113,15 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
   for(i=0;i<count;i++) {
    if(func_ov002_0227e65c(i)==0) {
     id=data_ov002_022cdba8[i].id;
-    stat=func_0202b89c(id);
-    if(stat>func_0202b8cc(id)) value=func_0202b89c(id); else value=func_0202b8cc(id);
+    stat=Card_GetAttack(id);
+    if(stat>Card_GetDefence(id)) value=Card_GetAttack(id); else value=Card_GetDefence(id);
     if(best<0 || value<best) { best=value; index=i; }
    }
   } return index;
  }
  case 0x12f9: {
   if(func_ov002_02281810(player,0x16ca)||func_ov002_02281810(player,0x19f5)||func_ov002_02281810(player,0x1712)||func_ov002_02281810(player,0x17be)) {
-   for(k=0;k<count;k++) if(func_ov002_0227e65c(k)==0 && player==data_ov002_022cdba8[k].side && func_0202e1e0(data_ov002_022cdba8[k].id)) return k;
+   for(k=0;k<count;k++) if(func_ov002_0227e65c(k)==0 && player==data_ov002_022cdba8[k].side && Card_IsMonster(data_ov002_022cdba8[k].id)) return k;
   }
   for(k=0;k<count;k++) if(func_ov002_0227e65c(k)==0 && 1-player!=data_ov002_022cdba8[k].side) break;
   count=k;
@@ -129,7 +129,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
   break;
  }
  case 0x133b: {
-  if(func_ov002_021baf88(0x135d)==0) {
+  if(Ov002_CountActiveCards(0x135d)==0) {
    for(k=0;k<count;k++) if(func_ov002_0227e65c(k)==0 && card==data_ov002_022cdba8[k].id) return k;
   } break;
  }
@@ -139,25 +139,25 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
   break;
  }
  case 0x132f: case 0x13ed: { int i;
-  do { i=func_ov002_021afff0(count); } while(func_ov002_0227e65c(i));
+  do { i=Ov002_Random(count); } while(func_ov002_0227e65c(i));
   return i;
  }
  case 0x170c: { int found;
   found=0;
   k=0;
   if(k<data_ov002_022cf08c.players[player&1].handCount) do {
-   if(func_0202b86c(data_ov002_022cf08c.players[player&1].hand[k].id)==6) {found=1;break;}
+   if(Card_GetIcon(data_ov002_022cf08c.players[player&1].hand[k].id)==6) {found=1;break;}
   } while(++k<data_ov002_022cf08c.players[player&1].handCount);
-  if(!found) for(k=0;k<count;k++) if(func_0202b86c(data_ov002_022cdba8[k].id)==6) return k;
+  if(!found) for(k=0;k<count;k++) if(Card_GetIcon(data_ov002_022cdba8[k].id)==6) return k;
   break;
  }
  case 0x114a: {
   if(func_ov002_02281884(player,0x1409)) {
    if((result=func_ov002_0227ecb4(player,0x18fc))>=0) return result;
    if((result=func_ov002_0227ecb4(player,0x18fd))>=0) return result;
-  } else if(func_ov002_021bbe70(1-player)) {
+  } else if(Ov002_CountMonsters(1-player)) {
    if((result=func_ov002_0227ecb4(player,0x18fc))>=0) return result;
-  } else if(func_ov002_021bc14c(1-player,1)) {
+  } else if(Ov002_CountMonstersByPosition(1-player,1)) {
    if((result=func_ov002_0227ecb4(player,0x18fd))>=0) return result;
   } break;
  }
@@ -201,10 +201,10 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
   break;
  }
  case 0x18cc: {
-  if(func_ov002_021bad9c(player,0x1357,-1)==0) {if((result=func_ov002_0227e674(0x18c3))>=0) return result;} break;
+  if(Ov002_CountActiveCardsOf(player,0x1357,-1)==0) {if((result=func_ov002_0227e674(0x18c3))>=0) return result;} break;
  }
  case 0x1612: {
-  if(func_ov002_021bd284(player,0x16)) {if((result=func_ov002_0227e674(0x1152))>=0) return result;} break;
+  if(Ov002_CountInGraveByType(player,0x16)) {if((result=func_ov002_0227e674(0x1152))>=0) return result;} break;
  }
  case 0x191f: {
   if(func_ov002_02281884(player,0x179c)==0) {if((result=func_ov002_0227e674(0x179c))>=0) return result;} break;
@@ -219,7 +219,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
    found=0;
    for(k=0;k<5;k++) if(func_ov002_021be1f8(1-player,k,1)) found++;
    if(found==0) {
-    if(func_ov002_021c3a04(player,0xff8)) {if((result=func_ov002_0227e674(0x17dd))>=0) return result;}
+    if(Ov002_CountInHand(player,0xff8)) {if((result=func_ov002_0227e674(0x17dd))>=0) return result;}
     if((result=func_ov002_0227e674(0x17d9))>=0) return result;
     if((result=func_ov002_0227e674(0x12ac))>=0) return result;
     if((result=func_ov002_0227e674(0x1439))>=0) return result;
@@ -227,7 +227,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
      if((result=func_ov002_0227e674(0x1870))>=0) return result;
     }
     if((result=func_ov002_0227e674(0x19bc))>=0) return result;
-    if(func_ov002_021c3b70(player,7)) {
+    if(Ov002_CountInHandAtOrAboveLevel(player,7)) {
      if((result=func_ov002_0227e674(0x17e8))>=0) return result;
      if((result=func_ov002_0227e674(0x1873))>=0) return result;
      if((result=func_ov002_0227e674(0x1874))>=0) return result;
@@ -242,14 +242,14 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
    do {
     if(func_ov002_0227e65c(k)==0) {
      id=p->id;
-     if(func_0202b95c(id)>=3 && func_ov002_02281494(id,0)==0) return k;
+     if(Card_GetDeckLimit(id)>=3 && func_ov002_02281494(id,0)==0) return k;
     }
     p++;
    } while(++k<count);
   } break;
  }
  case 0x1811: {
-  if(func_ov002_021b3dec(player,11,0x1811)==0) {
+  if(Ov002_SlotHasEffect(player,11,0x1811)==0) {
    if((result=func_ov002_0227e674(0x1a7e))>=0) return result;
    if((result=func_ov002_0227e674(0x1a7f))>=0) return result;
    if((result=func_ov002_0227ecb4(player,0x19a5))>=0) return result;
@@ -262,10 +262,10 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
  }
  case 0x14d0: case 0x14d2: case 0x1845: case 0x18f7: case 0x1a10: case 0x1a80: {
   if((result=func_ov002_0227ecb4(player,0x18f6))>=0) return result;
-  if(data_ov002_022cf08c.players[player&1].handCount+func_ov002_021bbdcc(player)<=1u) {
+  if(data_ov002_022cf08c.players[player&1].handCount+Ov002_CountFieldCardsIncludingBattle(player)<=1u) {
    if((result=func_ov002_0227e674(0x18f9))>=0) return result;
   }
-  if(func_ov002_021c2f28(player,0x197f)) {
+  if(Ov002_CountUnusedInGraveWithoutPlayerEffect(player,0x197f)) {
    if((result=func_ov002_0227e674(0x194d))>=0) return result;
    if((result=func_ov002_0227e674(0x19fd))>=0) return result;
   }
@@ -275,7 +275,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
   break;
  }
  case 0x1a7e: case 0x1a7f: {
-  if(func_ov002_021bd284(player,1)) {if((result=func_ov002_0227e674(0x1ab1))>=0) return result;}
+  if(Ov002_CountInGraveByType(player,1)) {if((result=func_ov002_0227e674(0x1ab1))>=0) return result;}
   if((result=func_ov002_0227e674(0x1a4e))>=0) return result;
   break;
  }
@@ -285,7 +285,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
  if(i<count) {
   q=data_ov002_022cdba8;
   do {
-   if(func_ov002_0227e65c(i)==0 && func_0202e1e0(q->id)) {found=1;break;}
+   if(func_ov002_0227e65c(i)==0 && Card_IsMonster(q->id)) {found=1;break;}
    q++;
   } while(++i<count);
  }
@@ -309,10 +309,10 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
     do {
      if(func_ov002_0227e65c(i)==0 && func_ov002_0227ed24(card,i)==0) {
       id=p->id;
-      value=func_0202b89c(id);
-      if(value>func_0202b8cc(id)) value=func_0202b89c(id); else value=func_0202b8cc(id);
+      value=Card_GetAttack(id);
+      if(value>Card_GetDefence(id)) value=Card_GetAttack(id); else value=Card_GetDefence(id);
       if(best<value) {
-       if(stat<=func_0202b89c(id) || defense<func_0202b89c(id) || stat<=func_0202b8cc(id)) {
+       if(stat<=Card_GetAttack(id) || defense<Card_GetAttack(id) || stat<=Card_GetDefence(id)) {
         best=value; index=i;
        }
       }
@@ -326,7 +326,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
   best=-1; index=0;
   for(i=0;i<count;i++) {
    if(func_ov002_0227e65c(i)==0 && func_ov002_0227ed24(card,i)==0) {
-    value=func_0202b89c(data_ov002_022cdba8[i].id)*4;
+    value=Card_GetAttack(data_ov002_022cdba8[i].id)*4;
     switch(data_ov002_022cdb98.types[i]) {case 13: value+=2;break;case 14:value++;break;}
     if(index<value) {index=value;best=i;}
    }
@@ -337,7 +337,7 @@ int func_ov002_0227ef2c(int player, int card, int unused) {
  k=0;
  for(i=0;i<count;i++) if(func_ov002_0227e65c(i)==0) k++;
  if(k==0) return -1;
- value=func_ov002_021afff0(k);
+ value=Ov002_Random(k);
  for(i=0;i<count;i++) if(func_ov002_0227e65c(i)==0) {if(value--==0) break;}
  return i;
 }

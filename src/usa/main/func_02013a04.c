@@ -1,20 +1,20 @@
 /* func_02013a04: 3-call helper — initialises subsystems, returns
- * func_02019108(0). Style B with r3-spill push.
+ * SysWork_SetTime(0). Style B with r3-spill push.
  *
  *     stmdb sp!, {r3, lr}
- *     bl    func_020190f0
- *     bl    func_0201ad70
+ *     bl    SysWork_GetTime
+ *     bl    SysWork_StartNewDay
  *     mov   r0, #0x0
- *     bl    func_02019108
+ *     bl    SysWork_SetTime
  *     ldmia sp!, {r3, pc}
  */
 
-extern int func_020190f0(void);
-extern int func_0201ad70(void);
-extern void func_02019108(int x);
+extern int SysWork_GetTime(void);
+extern void SysWork_StartNewDay(void);
+extern void SysWork_SetTime(int x);
 
 void func_02013a04(void) {
-    func_020190f0();
-    func_0201ad70();
-    func_02019108(0);
+    SysWork_GetTime();
+    SysWork_StartNewDay();
+    SysWork_SetTime(0);
 }

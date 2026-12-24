@@ -1,9 +1,9 @@
 #include "ov002_core.h"
 
 extern char data_ov002_022cf16c[];
-extern int func_ov002_021bb068(int code);
-extern int func_ov002_021bc8c8(int arg0, int arg1, int arg2);
-extern int func_ov002_021c8940(int player, int slot);
+extern int Ov002_CountActiveCards(int code);
+extern int Ov002_CanTribute(int arg0, int arg1, int arg2);
+extern int Ov002_GetSlotType(int player, int slot);
 
 int func_ov002_021bce2c(int self, int key) {
     int player;
@@ -13,7 +13,7 @@ int func_ov002_021bce2c(int self, int key) {
     char *p;
 
     sum = 0;
-    if (func_ov002_021bb068(0x13f2) > 0) {
+    if (Ov002_CountActiveCards(0x13f2) > 0) {
         return 0;
     }
 
@@ -26,8 +26,8 @@ int func_ov002_021bce2c(int self, int key) {
             f = *(unsigned int *)(p + 0x40);
             if (((f >> 1) | (f >> 2)) & 1) continue;
             if (player != self && *(u16 *)(p + 0x38) == 0) continue;
-            if (key != func_ov002_021c8940(player, slot)) continue;
-            sum += func_ov002_021bc8c8(self, player, slot);
+            if (key != Ov002_GetSlotType(player, slot)) continue;
+            sum += Ov002_CanTribute(self, player, slot);
         }
     }
     return sum;

@@ -21,9 +21,9 @@ typedef struct {
 extern struct {
     char pad0[0x3478];
     blob48_02023244_t blob;
-} data_02197434;
+} gScriptShared;
 
 int func_02023244(blob48_02023244_t *dst) {
-    *dst = data_02197434.blob;
+    *dst = gScriptShared.blob;
     return 1;
 }

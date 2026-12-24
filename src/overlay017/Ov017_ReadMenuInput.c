@@ -7,17 +7,17 @@ int Ov017_ReadMenuInput(ClosetMenu *menu) {
         /* The dialog about a new title; after it the status appears. */
         if (Ov017_UpdateDialog(&gOv017_Dialog) != 0) {
             Ov017_CloseDialog(&gOv017_Dialog);
-            data_02104f4c.newTitle = 0;
+            gSave.newTitle = 0;
             Ov017_ShowStatus(menu);
         }
         return 0;
     }
     switch (menu->page) {
     case PAGE_STATUS: {
-        u16 held = data_02104bac.held;
+        u16 held = gKeys.held;
 
         if (held != 0) {
-            u16 pressed = data_02104bac.pressed;
+            u16 pressed = gKeys.pressed;
 
             if (pressed & KEY_RIGHT) {
                 menu->button = menu->button + 1;

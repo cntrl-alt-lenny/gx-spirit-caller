@@ -17,7 +17,7 @@ typedef struct {
     unsigned int length;
 } Connection;
 typedef struct Node { char pad[0x68]; struct Node *next; char pad6c[0x38]; Connection *connection; } Node;
-extern struct { char pad[8]; Node *head; } data_021a62f0;
+extern struct { char pad[8]; Node *head; } gOsThreadInfo;
 typedef struct { char pad[0xc]; unsigned short high, low; } Header;
 typedef struct { char pad[4]; unsigned short id, port; char payload[1]; } Packet;
 void process_icmp_reply(Header *header, Packet *packet, unsigned int size)
@@ -25,7 +25,7 @@ void process_icmp_reply(Header *header, Packet *packet, unsigned int size)
     Connection *connection;
     Node *node;
     int saved = OS_DisableIrq();
-    node = data_021a62f0.head;
+    node = gOsThreadInfo.head;
     while (node != 0) {
         connection = node->connection;
         if (connection != 0 && connection->ctx != 0 && connection->kind == 0xb &&

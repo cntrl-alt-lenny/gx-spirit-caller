@@ -8,14 +8,14 @@ extern unsigned char *data_0219ef24;
 extern volatile unsigned int data_0219ef28;
 typedef struct { char pad[0xa4]; int *f_a4; } child_a4_t;
 typedef struct { char pad[4]; child_a4_t *ptr_4; } data_021a63d0_t;
-extern data_021a63d0_t data_021a63d0;
+extern data_021a63d0_t gOsThreadInfo;
 void *receive_packet(int *out)
 {
     int state = OS_DisableIrq();
     unsigned short size;
     unsigned char *buffer;
     while (data_0219eefc == data_0219eef4) {
-        data_0219ef20 = data_021a63d0.ptr_4;
+        data_0219ef20 = gOsThreadInfo.ptr_4;
         OS_SleepThread(0);
         data_0219ef20 = 0;
     }

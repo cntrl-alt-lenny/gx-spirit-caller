@@ -13,16 +13,14 @@ typedef Obj state_b70_t;
 extern void func_02035458(state_b70_t *p, u8 b, u8 c);
 extern void func_02036260(void);
 extern void func_02036424(int a);
-extern void func_020371fc(void);
+extern int func_020371fc(void);
 extern int func_02037d70(int modeArg, int arg1, int arg2);
 extern int func_02038118(int id, int v);
 extern int func_0203a144(Context *ctx, int arg, int mode);
 extern int func_0203bbd8(void **p, int slot, u32 id, int saved);
 extern int func_0203bd9c(void *p);
-/* Original caller supplies an extra mode argument beyond the C definition. */
-extern int func_0203c53c(void **p, ...);
+extern void func_0203c53c(void **p, ...);
 extern int func_0203c600(Ctx_0203c650 *ctx);
-/* Original caller supplies an extra mode argument beyond the C definition. */
 extern void NNS_SndPlayerPause(int *p, ...);
 int func_0203546c(Obj *p) {
  int flags = p->flags;

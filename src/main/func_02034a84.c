@@ -20,8 +20,8 @@ typedef struct {
     unsigned int handle;
 } obj_02034a84_t;
 
-extern info_02034a84_t data_0219b2e0;
-extern char data_0219b760[];
+extern info_02034a84_t gSound;
+extern char gSoundEntries[];
 extern char data_0219c408[];
 
 unsigned int func_02034a84(unsigned int x) {
@@ -31,15 +31,15 @@ unsigned int func_02034a84(unsigned int x) {
         return x;
     }
     if (x > 0xffff) {
-        if (x < (unsigned int)data_0219b760 || x > (unsigned int)data_0219c408) {
+        if (x < (unsigned int)gSoundEntries || x > (unsigned int)data_0219c408) {
             return 0;
         }
         return ((obj_02034a84_t *)x)->handle;
     }
-    kind = data_0219b2e0.table[x].kind & 0xf;
-    if (x < data_0219b2e0.end && x >= data_0219b2e0.first) {
+    kind = gSound.table[x].kind & 0xf;
+    if (x < gSound.end && x >= gSound.first) {
         x |= 0x1000000;
-        if (data_0219b2e0.table[(unsigned short)x].attr & 0x80) {
+        if (gSound.table[(unsigned short)x].attr & 0x80) {
             x |= 0x2000000;
         }
     }

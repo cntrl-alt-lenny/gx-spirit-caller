@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern s32 func_0202e2f8(u32 id);
+extern s32 Card_IsToken(u32 id);
 
 s32 func_ov002_021bc07c(u32 side)
 {
@@ -11,7 +11,7 @@ s32 func_ov002_021bc07c(u32 side)
     Ov002Slot *p = s->slots;
 
     do {
-        s32 r = func_0202e2f8(p->card.id);
+        s32 r = Card_IsToken(p->card.id);
         i++;
         if (r != 0) {
             count++;

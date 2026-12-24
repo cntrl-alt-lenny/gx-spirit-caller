@@ -1,0 +1,36 @@
+#include "../game/ov006_core.h"
+
+/* One copy of each card of a pack; pack 0 is every card that the player has seen. */
+int Ov006_FillTrunkFromPack(CardStore *store, int pack) {
+    int i;
+    int count;
+    int amount;
+    u32 card;
+    int index;
+    int belongs;
+
+    for (i = 0; i < LISTS; i++) {
+        Ov006_ClearList(store, i, 0);
+    }
+    count = 0;
+    amount = 0;
+    for (index = 1; index < gCardTableLength; index++) {
+        card = Card_GetId(index);
+        if (pack == 0) {
+            belongs = Card_WasObtained(card) != 0;
+        } else {
+            belongs = pack == Card_GetPack(card);
+        }
+        if (belongs) {
+            CardEntry *entry = &store->trunk[count];
+
+            entry->id = card;
+            entry->amount = 1;
+            amount++;
+            count++;
+        }
+    }
+    store->counts[LIST_TRUNK] = count;
+    store->amounts[LIST_TRUNK] = amount;
+    return 1;
+}

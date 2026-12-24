@@ -17,10 +17,6 @@
  * automatically (here all targets are in main .data so identical
  * across all 3 regions).
  *
- * Note: targets are themselves unmatched placeholder data symbols.
- * Declaring `extern char data_xxx;` lets the linker resolve them by
- * their existing addresses in symbols.txt — no need to wait for the
- * targets to be cluster-D/B/C-recovered first.
  */
 
 extern char data_02102120;

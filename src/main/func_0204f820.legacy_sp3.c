@@ -8,7 +8,7 @@ typedef struct {
     unsigned char field_16;
 } State;
 
-extern void *func_020498f0(void);
+extern void *DwcMatch_GetWork(void);
 extern void func_02045c7c(const char *key, const char *value, char *out, int sep);
 extern int func_02045c34(const char *key, const char *value, char *out, int sep);
 extern int func_02049038(int id, char *a, char *b);
@@ -22,12 +22,12 @@ int func_0204f820(void) {
     char num[12];
     char text[32];
 
-    if (((State *)func_020498f0())->field_15 != 2) {
+    if (((State *)DwcMatch_GetWork())->field_15 != 2) {
         return 0;
     }
-    OS_SNPrintf(num, 12, data_020ff968, ((State *)func_020498f0())->field_16 + 1);
+    OS_SNPrintf(num, 12, data_020ff968, ((State *)DwcMatch_GetWork())->field_16 + 1);
     func_02045c7c(data_020ffa58, num, text, '/');
-    OS_SNPrintf(num, 12, data_020ff968, ((State *)func_020498f0())->field_d + 1);
+    OS_SNPrintf(num, 12, data_020ff968, ((State *)DwcMatch_GetWork())->field_d + 1);
     func_02045c34(data_020ffa5c, num, text, '/');
     OS_SNPrintf(num, 12, data_020ff968, 3);
     func_02045c34(data_020ff9c8, num, text, '/');

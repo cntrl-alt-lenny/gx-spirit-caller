@@ -5,10 +5,10 @@ extern int data_ov002_022cd744[];
 
 extern void func_ov002_021ae400(int a, int b);
 extern void func_ov002_022592ec(int arg0);
-extern int func_ov002_022593f4(void);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_02270ba0(int player, int a, int b);
 extern int func_ov002_022717f8(int player, int arg1, int arg2);
-extern void func_ov002_02290500(int player, int kind, int (*callback)());
+extern void Ov002_AiPickTarget(int player, int kind, int (*callback)());
 extern int func_ov002_0229ade0(int a, int b, int c, int d);
 extern int func_ov002_0226d814(int id);
 static inline int addTarget(Ov002Selection *state, u16 *list, int player, int slot) {
@@ -27,13 +27,13 @@ int func_ov002_02272e84(void) {
         return 0;
     case 1:
         if (data_ov002_022cd744[data_ov002_022cd300.player] == 1)
-            func_ov002_02290500(data_ov002_022cd300.player, selection, callback);
+            Ov002_AiPickTarget(data_ov002_022cd300.player, selection, callback);
         else
             func_ov002_022592ec((int)callback);
         data_ov002_022cd300.phase++;
         return 0;
     case 2:
-        if (func_ov002_022593f4()) {
+        if (Ov002_IsTargetPicked()) {
             int player = data_ov002_022cf16c.selectedPlayer;
             int sum = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
             func_ov002_0229ade0(0x28, player, sum,

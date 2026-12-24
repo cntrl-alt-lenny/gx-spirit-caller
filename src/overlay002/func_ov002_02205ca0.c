@@ -7,12 +7,12 @@ typedef struct {
     u16 kind : 5;
 } SelfExt02205ca0;
 
-extern int func_ov002_021bb068(int cmd);
+extern int Ov002_CountActiveCards(int cmd);
 extern int func_ov002_022059d8(void *self, int arg1);
 
 int func_ov002_02205ca0(SelfExt02205ca0 *self, int arg1) {
     if (self->kind >= 5 && D016C->f_cf8 == 2) {
-        if (func_ov002_021bb068(0x13f2) == 0)
+        if (Ov002_CountActiveCards(0x13f2) == 0)
             return 2;
     }
     return func_ov002_022059d8(self, arg1);

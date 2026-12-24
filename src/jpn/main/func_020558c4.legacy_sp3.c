@@ -13,11 +13,11 @@ typedef struct {
     int f_1d8;
 } obj_t;
 
-extern void func_02045364(void *x);
+extern void GsMem_Free(void *x);
 extern int func_0205d44c(item_t *item);
-extern void func_0205d600(void *arg0, item_t *item);
+extern int func_0205d600(void *arg0, item_t *item);
 extern int func_0205d648(void *arg0, int junk, item_t **out);
-extern void func_0205ff4c(void *p, char *msg);
+extern void Gpi_SetErrorString(void *p, char *msg);
 
 extern char data_020ffb30[];
 
@@ -40,7 +40,7 @@ main_path:
         return 0;
     }
     if (obj->f_1d8 == 4) {
-        func_0205ff4c(arg0, data_020ffb30);
+        Gpi_SetErrorString(arg0, data_020ffb30);
         return 2;
     }
     if (!func_0205d648(arg0, junk, &item)) {
@@ -48,7 +48,7 @@ main_path:
     }
     item->f_14 -= 1;
     if (obj->f_100 == 0 && item->f_14 <= 0) {
-        func_02045364(item->f_10);
+        GsMem_Free(item->f_10);
         item->f_10 = 0;
         if (func_0205d44c(item) != 0) {
             func_0205d600(arg0, item);

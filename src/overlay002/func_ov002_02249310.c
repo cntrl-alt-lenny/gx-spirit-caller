@@ -1,13 +1,13 @@
 #include "ov002_core.h"
 extern int data_ov002_022cf180[];
-extern int func_0202e234(int);
+extern int Card_IsMonster(int);
 
 struct Ov002Ent {
     unsigned int id : 13;
     unsigned int rest : 19;
 };
 
-void func_ov002_02249310(int player) {
+void func_ov002_02249310(int player, int unused1, int unused2) {
     unsigned int i = 0;
     struct Ov002Ent *e;
     char *base;
@@ -17,8 +17,8 @@ void func_ov002_02249310(int player) {
         base = (char *)data_ov002_022cf16c + off;
         e = (struct Ov002Ent *)(base + 0x418);
         do {
-            if (func_0202e234(e->id) != 0) {
-                func_ov002_02253458(p, 14, i);
+            if (Card_IsMonster(e->id) != 0) {
+                Ov002_AddToCardList(p, 14, i);
             }
             i++;
             e++;

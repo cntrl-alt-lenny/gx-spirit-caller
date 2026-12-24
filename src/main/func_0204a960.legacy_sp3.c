@@ -1,8 +1,8 @@
-extern void func_02050054(void *a0, void *a1);
+extern void DwcMatch_Fail(void *a0, void *a1);
 
 static inline void apply_effect(void *kind, void *sub) {
     if (kind != 0) {
-        func_02050054(kind, sub);
+        DwcMatch_Fail(kind, sub);
     }
 }
 

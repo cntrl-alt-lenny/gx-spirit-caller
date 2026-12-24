@@ -5,7 +5,7 @@
  *     ldr r1, [r1, #0xa4]      ; r1 = src->f_a4
  *     str r1, [r0, #0xa4]      ; arg->f_a4 = r1
  *     bx  lr
- *  .L_02070f20: .word data_021a63d0
+ *  .L_02070f20: .word gOsThreadInfo
  */
 
 typedef struct entry_a4 {
@@ -18,8 +18,8 @@ typedef struct {
     entry_a4_t *ptr_4;
 } data_021a63d0_t;
 
-extern data_021a63d0_t data_021a63d0;
+extern data_021a63d0_t gOsThreadInfo;
 
 void CPS_SocDup(entry_a4_t *dst) {
-    dst->field = data_021a63d0.ptr_4->field;
+    dst->field = gOsThreadInfo.ptr_4->field;
 }

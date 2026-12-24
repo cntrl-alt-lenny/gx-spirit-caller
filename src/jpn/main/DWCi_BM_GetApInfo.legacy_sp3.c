@@ -1,4 +1,4 @@
-/* DWCi_BM_GetApInfo: sibling of 02044460 (LIT=0x300). */
+/* DWCi_BM_GetApInfo: sibling of DWCi_BACKUPlRead (LIT=0x300). */
 extern int data_0219d998;
 extern int func_02043c54(int p, int lit, int arg);
 

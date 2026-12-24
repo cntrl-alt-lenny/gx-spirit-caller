@@ -5,6 +5,6 @@ SceneStep gOv014_CharaMakeSteps[] = {
     Ov014_UpdateCharaMake,
     Ov014_FinishCharaMake,
     0,
-    func_ov005_021acfb0,
+    Ov005_RunKeyboardScene,
     Ov014_InitCharaMake,
 };

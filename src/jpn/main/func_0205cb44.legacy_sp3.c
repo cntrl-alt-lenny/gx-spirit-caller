@@ -33,7 +33,7 @@ typedef struct {
     int text;
 } Message;
 
-extern int func_02045398(int size);
+extern int GsMem_Alloc(int size);
 extern int func_02054b28(int *out);
 extern int func_02055268(void *text);
 extern int func_02056ac4(int *ctx, int profile, int type, char *text);
@@ -48,7 +48,7 @@ extern int func_020584b4(int *ctx, Callback callback, int message, void *op, int
 extern int func_0205cdcc(void *ctx, Peer *peer);
 extern int func_0205fd20(int *ctx, void *peer, int type, char *headers, char *text,
                          int length);
-extern void func_0205ff4c(void *ctx, char *error);
+extern void Gpi_SetErrorString(void *ctx, char *error);
 extern char data_02100bd8[];
 extern char data_02100bdc[];
 extern char data_02100bec[];
@@ -88,9 +88,9 @@ int func_0205cb44(int *ctx, Peer *peer) {
             case 1:
                 callback = connection->onMessage;
                 if (callback.callback != 0) {
-                    Message *message = (Message *)func_02045398(sizeof(Message));
+                    Message *message = (Message *)GsMem_Alloc(sizeof(Message));
                     if (message == 0) {
-                        func_0205ff4c(ctx, data_02100bdc);
+                        Gpi_SetErrorString(ctx, data_02100bdc);
                         return 1;
                     }
                     message->profile = peer->profile;

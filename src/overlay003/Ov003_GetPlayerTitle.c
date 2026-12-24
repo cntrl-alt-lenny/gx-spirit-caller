@@ -10,11 +10,11 @@ char *Ov003_GetPlayerTitle(Janken *janken, int side) {
     if (data_02104c68[side] != 0) {
         return 0;
     }
-    func_02001d68(data_02104f4c.language);
+    Text_SetLanguage(gSave.language);
     if (side != SIDE_PLAYER) {
-        looks = data_021040ac.opponentLooks;
+        looks = gSharedState.opponentLooks;
     } else {
-        looks = data_02104f4c.looks;
+        looks = gSave.looks;
     }
-    return func_0202c0c0(((looks & LOOKS_TITLE) >> LOOKS_TITLE_SHIFT) + TEXT_TITLES);
+    return GameText_Get(((looks & LOOKS_TITLE) >> LOOKS_TITLE_SHIFT) + TEXT_TITLES);
 }

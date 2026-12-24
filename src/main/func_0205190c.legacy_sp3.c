@@ -7,16 +7,15 @@ typedef struct {
 } Timer;
 extern Timer *data_0219dc84;
 extern unsigned char data_0219dc8c[];
-extern void *func_020498f0(void);
-/* The existing void definition drops the allocator result used here in r0. */
+extern void *DwcMatch_GetWork(void);
 extern void *func_020454cc(int arg0, int arg1);
 int func_0205190c(int mode, void *arg, int unused2) {
     Timer *p = arg;
-    if (func_020498f0() == 0) return 1;
+    if (DwcMatch_GetWork() == 0) return 1;
     if (p == 0) return 3;
     switch (mode) {
     case 0:
-        if (*(int *)((char *)func_020498f0() + 0x1a0) == 0x13) return 1;
+        if (*(int *)((char *)DwcMatch_GetWork() + 0x1a0) == 0x13) return 1;
         if (p->active != 0 && p->mode <= 1) return 3;
         if (data_0219dc84 == 0) {
             data_0219dc84 = func_020454cc(4, 0x20);

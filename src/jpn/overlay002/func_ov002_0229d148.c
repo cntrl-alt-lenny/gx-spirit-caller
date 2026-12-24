@@ -4,8 +4,7 @@ extern short data_020bfe8c[];
 extern short data_020c1e8c[];
 extern char data_ov002_022d0eb8[];
 extern int data_ov002_022d0f2c[];
-/* The existing definition uses (void), but its body consumes r0, r1 and r2. */
-extern void MTX_Rot22_();
+extern void MTX_Rot22_(void *matrix, int a, int b);
 
 void func_ov002_0229d148(void) {
     int matrix[4];

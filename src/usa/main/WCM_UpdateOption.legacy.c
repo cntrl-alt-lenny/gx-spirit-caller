@@ -1,11 +1,11 @@
 #include <nitro/os_irq.h>
 
 typedef struct { unsigned char pad[0x2260]; int state; unsigned char pad2264[0x1c]; unsigned short f2280; } GxState;
-extern GxState *data_021a07ac;
+extern GxState *gWcmWork;
 unsigned int WCM_UpdateOption(unsigned int flags)
 {
     int state = OS_DisableIrq();
-    GxState *ctx = data_021a07ac;
+    GxState *ctx = gWcmWork;
     unsigned int mask = 0;
     unsigned int old = *(unsigned int *)((char *)ctx+0x2264);
     if (!ctx) { OS_RestoreIrq(state); return 0; }

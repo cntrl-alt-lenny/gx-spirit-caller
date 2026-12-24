@@ -9,7 +9,7 @@ typedef struct {
     signed char group;
     unsigned char pad70[8];
 } Entry;
-extern Entry data_0219b680[];
+extern Entry gSoundEntries[];
 
 void func_02036c1c(Entry *p, int clear) {
     Entry *entry;
@@ -35,7 +35,7 @@ void func_02036c1c(Entry *p, int clear) {
         i = 0;
         end = 4;
     }
-    entry = &data_0219b680[i];
+    entry = &gSoundEntries[i];
     old = p->group;
     count = 0;
     if (old < 0) old = 0xff;
@@ -50,7 +50,7 @@ void func_02036c1c(Entry *p, int clear) {
     p->group = count;
     old2 = p->same;
     id = p->id;
-    entry2 = data_0219b680;
+    entry2 = gSoundEntries;
     if (old2 < 0) old2 = 0xff;
     j = count2 = 0;
     for (; j < 0x1c; j++, entry2++) {

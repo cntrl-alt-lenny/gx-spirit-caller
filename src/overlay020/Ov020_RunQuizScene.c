@@ -5,16 +5,16 @@ typedef struct {
     int step;
 } SceneWork;
 
-extern SceneWork data_021040ac;
+extern SceneWork gSharedState;
 
 /* Runs the current step of the quiz and goes on to the next when it is finished. Returns 1 when
  * there is none left. */
 int Ov020_RunQuizScene(void) {
-    Ov020Step step = gOv020_QuizSteps[data_021040ac.step];
+    Ov020Step step = gOv020_QuizSteps[gSharedState.step];
 
     if (step != 0) {
         if (step() != 0) {
-            data_021040ac.step += 1;
+            gSharedState.step += 1;
         }
         return 0;
     }

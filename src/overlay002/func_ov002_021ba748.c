@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern s32 func_0202df78(s32 a, s32 b);
+extern s32 Card_HasSameName(s32 a, s32 b);
 
 s32 func_ov002_021ba748(s32 side, s32 id)
 {
@@ -15,7 +15,7 @@ s32 func_ov002_021ba748(s32 side, s32 id)
         s = &data_ov002_022cf16c.players[side & 1];
         p = s->extra;
         do {
-            if (func_0202df78(p->id, id) != 0) {
+            if (Card_HasSameName(p->id, id) != 0) {
                 n++;
             }
             i++;

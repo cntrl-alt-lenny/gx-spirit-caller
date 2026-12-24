@@ -13,7 +13,7 @@ extern u8 data_0219d99c[];
 extern u8 *DWCi_BACKUPlConvWifiInfo(State *p);
 extern int func_02043b20(void);
 extern int verify(void *a0, int a1, int a2, void *a3);
-extern int func_02043bd8(int a0, int a1, void *a2);
+extern void func_02043bd8(int a0, int a1, void *a2);
 extern int func_02043c54(u32 a, u32 size, void *address);
 extern void func_02093b08(void);
 extern void func_02094688(const void *src, void *dst, u32 n);

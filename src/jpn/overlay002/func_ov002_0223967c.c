@@ -7,12 +7,12 @@ typedef struct { unsigned short w0; unsigned short bit0:1; unsigned short pad1:1
 extern struct State data_ov002_022ce1a8;
 
 extern int func_ov002_021ff2cc(S021ff3bc *p, int unused1);
-extern int func_ov002_021b939c(int a);
-extern int func_0202e1e0(int x);
+extern int Ov002_FindCard(int a);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021c3304(int a,int b,int c);
-extern int func_ov002_021bc5e4(int arg0);
+extern int Ov002_FindFreeMonsterZone(int arg0);
 extern void func_ov002_0227acc8(int side,void *p,int c,int d);
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 int func_ov002_0223967c(struct Self *self, int arg) {
  int packed,side,slot;
  if (self->value != data_ov002_022cf08c.players[self->player&1].slots[self->row].card.index*2 + data_ov002_022cf08c.players[self->player&1].slots[self->row].card.player) return 0;
@@ -20,17 +20,17 @@ int func_ov002_0223967c(struct Self *self, int arg) {
  switch(data_ov002_022ce1a8.step) {
  case 0x80:
   if(func_ov002_021ff2cc((S021ff3bc *)self,arg)==0) return 0;
-  packed=func_ov002_021b939c(self->key);
+  packed=Ov002_FindCard(self->key);
   side=packed&0xff;
   slot=(u16)((u32)packed>>16);
-  if (((int)(u16)packed>>8&0xff)==0xe && func_0202e1e0(data_ov002_022cf08c.records[self->key].id)!=0 && func_ov002_021c3304(self->player,side,slot)!=0) {
-   data_ov002_022ce1a8.saved=func_ov002_021bc5e4(self->player);
+  if (((int)(u16)packed>>8&0xff)==0xe && Card_IsMonster(data_ov002_022cf08c.records[self->key].id)!=0 && func_ov002_021c3304(self->player,side,slot)!=0) {
+   data_ov002_022ce1a8.saved=Ov002_FindFreeMonsterZone(self->player);
    func_ov002_0227acc8(self->player,&data_ov002_022cf08c.players[side&1].grave[slot],1,(u32)self->id<<16);
    return 0x7f;
   }
   return 0;
  case 0x7f:
-  func_ov002_021d58dc(self->player,data_ov002_022ce1a8.saved,(u16)((u8)self->player|((u8)self->row<<8)),7,0);
+  Ov002_QueueAddSlotEffect(self->player,data_ov002_022ce1a8.saved,(u16)((u8)self->player|((u8)self->row<<8)),7,0);
  }
  return 0;
 }

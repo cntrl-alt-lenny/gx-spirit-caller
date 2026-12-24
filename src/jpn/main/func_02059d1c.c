@@ -21,18 +21,18 @@ typedef struct {
     Res *res;    /* +0x0c */
 } Owner;
 
-extern void func_02045364(void *p);
+extern void GsMem_Free(void *p);
 
 void func_02059d1c(Owner *p) {
     if (p->res == 0) return;
 
-    func_02045364(p->res->a); p->res->a = 0;
-    func_02045364(p->res->b); p->res->b = 0;
-    func_02045364(p->res->c); p->res->c = 0;
-    func_02045364(p->res->d); p->res->d = 0;
-    func_02045364(p->res->e); p->res->e = 0;
-    func_02045364(p->res->f); p->res->f = 0;
-    func_02045364(p->res->g); p->res->g = 0;
-    func_02045364(p->res);
+    GsMem_Free(p->res->a); p->res->a = 0;
+    GsMem_Free(p->res->b); p->res->b = 0;
+    GsMem_Free(p->res->c); p->res->c = 0;
+    GsMem_Free(p->res->d); p->res->d = 0;
+    GsMem_Free(p->res->e); p->res->e = 0;
+    GsMem_Free(p->res->f); p->res->f = 0;
+    GsMem_Free(p->res->g); p->res->g = 0;
+    GsMem_Free(p->res);
     p->res = 0;
 }

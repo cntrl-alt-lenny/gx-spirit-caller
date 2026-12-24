@@ -1,7 +1,7 @@
-/* func_ov002_02264458: thunk — tail-call `func_ov002_02262ee8(1 - arg, 0x1aca)`. */
+/* func_ov002_02264458: thunk — tail-call `Ov002_ScanPlayerMonsterEffects(1 - arg, 0x1aca)`. */
 
-extern int func_ov002_02262ee8(int x, int id);
+extern int Ov002_ScanPlayerMonsterEffects(int x, int id);
 
 int func_ov002_02264458(int arg) {
-    return func_ov002_02262ee8(1 - arg, 0x1aca);
+    return Ov002_ScanPlayerMonsterEffects(1 - arg, 0x1aca);
 }

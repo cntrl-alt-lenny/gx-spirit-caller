@@ -10,14 +10,14 @@ typedef struct {
     Entry entries[1];
     int count;
 } Block;
-extern Block data_02197434;
+extern Block gScriptShared;
 /* Fill32 is implemented in assembly and uses r0-r2. */
 Entry *func_02021c30(unsigned *script) {
     Block *base;
     Entry *entries;
     Entry *entry;
     int i;
-    base = &data_02197434;
+    base = &gScriptShared;
     for (i = 0; i < base->count; i++) {
         if (base->entries[i].script == 0) break;
     }

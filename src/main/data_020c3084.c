@@ -1,29 +1,4 @@
-/* data_020c3084 (260 bytes, 4-aligned): retyped from opaque bytes via
- * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
- * cm-data-inference-probe methodology — no .inc oracle
- * exists for this blob). Evidence: 1 unmatched .s consumer
- * (FX_Atan2Idx.s), 2 access sites (`idx = helperResult>>5`, then
- * `idx*2` / `ldrsh` — a signed halfword load, hence `short` not
- * `unsigned short`, with add and subtract branches) — a genuine
- * stride-2, 130-record, single-signed-16-bit-field table. Content: a
- * monotonic 0->8192 arctan-shaped curve, one octant of a 65536-unit
- * circle — the consumer's own branch constants are exact octant
- * boundaries (0x0/0x2000/0x4000/0x6000/0x8000/0xa000/0xc000/0xe000, all
- * present in FX_Atan2Idx.s) — strong self-corroboration. 130 = 129
- * meaningful entries (indices 0-128, index 128 = 8192) plus 1 trailing
- * zero-pad for 4-byte .rodata alignment (this was always about
- * alignment, nothing to change there). NOTE: a cross-region lookalike
- * (`data_020c3094` in USA/JPN) was investigated and conclusively ruled
- * out as a coincidental address match, not the same table — unrelated
- * to this EUR-baseline retype. The sole consumer references this symbol
- * only via a raw literal-pool address load (`.extern` + `.word`), never
- * through a C-level type, so retyping the declaration here has zero
- * effect on its behavior. Byte content is an exact reinterpretation of
- * the same bytes previously shipped as `const unsigned char
- * data_020c3084[260]` — this retype changes only the C-level type, not
- * any byte value (re-derived by script directly from the
- * previously-committed byte literal, not hand-transcribed).
- */
+/* FX_Atan2Idx reads signed halfwords. Entry 128 is 8192, followed by padding. */
 
 const short data_020c3084[130] = {
     0, 81, 163, 244, 326, 407, 489, 570, 651, 732,

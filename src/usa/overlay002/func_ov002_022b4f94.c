@@ -2,8 +2,8 @@
 
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
 typedef struct { int head[2]; int phase; int rest[6]; int value[2]; } State;
-extern int func_02034734(void);
-extern int func_020347c0(void);
+extern int Link_GetKind(void);
+extern int Link_GetSignalStrength(void);
 extern unsigned char data_ov002_022d0e9c[];
 extern void func_ov002_022b3e78(State *, int);
 extern void func_ov002_022b423c(State *, int);
@@ -19,8 +19,8 @@ void func_ov002_022b4f94(State *self) {
         func_ov002_022b3e78(self, i);
         func_ov002_022b423c(self, i);
     }
-    if (func_02034734() != 0) {
-        int tile = (0x4380 + (func_020347c0() << 8)) / 32;
+    if (Link_GetKind() != 0) {
+        int tile = (0x4380 + (Link_GetSignalStrength() << 8)) / 32;
         s.attr = 0x40ef2001;
         s.tile = tile;
         NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &s, 1);

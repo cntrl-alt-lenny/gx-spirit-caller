@@ -8,7 +8,6 @@ typedef struct {
     u16 pending; u16 window; u32 pos; u32 sequence;
 } Conn;
 extern u16 data_0219eec8;
-/* The original caller supplies an ignored fifth argument. */
 extern void send_tcp(void *data, u32 size, char *ctx, u32 flags, u32 unused);
 static inline u32 minimum(u32 a, u32 b) {
     return b < a ? b : a;

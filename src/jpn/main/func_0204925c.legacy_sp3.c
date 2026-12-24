@@ -7,12 +7,12 @@ typedef struct {
     void *entries; /* +0x18 */
 } State;
 
-extern State *data_0219dba0;
-extern void func_0204844c(void);
-extern void func_02055bfc(int a, int id, int b, int c, void (*cb)(void), int d);
+extern State *gDwcFriends;
+extern void func_0204844c(void *obj, void *req, void *unused2);
+extern int func_02055bfc(int a, int id, int b, int c, void (*cb)(void *obj, void *req, void *unused2), int d);
 
 void func_0204925c(int a, Request *req) {
-    if (data_0219dba0->entries == 0) {
+    if (gDwcFriends->entries == 0) {
         return;
     }
     func_02055bfc(a, req->id, 0, 0, func_0204844c, 0);

@@ -10,9 +10,9 @@ struct Obj {
  unsigned low:9; unsigned side9:1; unsigned middle:1; unsigned side11:1; unsigned high:20;
 };
 
-extern int func_ov002_021b3ecc(int arg0, int arg1, int arg2);
-extern int func_ov002_021bbeac(int player);
-extern int func_ov002_021c2f24(int player, int id);
+extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
+extern int Ov002_CountInGrave(int player, int id);
 int func_ov002_02210264(struct Obj *self) {
  int result=0;
  switch(self->id) {
@@ -29,12 +29,12 @@ int func_ov002_02210264(struct Obj *self) {
  case 0x1567: result=2-data_ov002_022cf16c.players[self->side & 1].handCount; break;
  case 0x1501: result=5-data_ov002_022cf16c.players[self->side & 1].handCount; break;
  case 0x1776: result=self->fieldc==1?1:2; break;
- case 0x17d6: result=func_ov002_021b3ecc(self->side,11,self->id)+1; break;
- case 0x1888: result=func_ov002_021c2f24(self->side,self->id)+1; break;
+ case 0x17d6: result=Ov002_SlotHasEffect(self->side,11,self->id)+1; break;
+ case 0x1888: result=Ov002_CountInGrave(self->side,self->id)+1; break;
  case 0x18f9:
  if (data_ov002_022cf16c.players[self->side & 1].handCount==0) {
  Ov002CardWord *slot = &data_ov002_022cf16c.players[self->side & 1].slots[self->index].card;
- int count=func_ov002_021bbeac(self->side);
+ int count=Ov002_CountFieldCardsIncludingBattle(self->side);
  if(count==(self->value==slot->index*2+slot->player)) result=2;
  }
  break;

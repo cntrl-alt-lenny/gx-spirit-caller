@@ -16,7 +16,7 @@ void Ov019_LoadPortraits(DuelistInfo *info) {
 
     if (portrait == DUELIST_DON_ZALOOG) {
         /* There is a Japanese picture and one for the other languages. */
-        if (data_02104e6c.language == LANGUAGE_JAPANESE) {
+        if (gSave.language == LANGUAGE_JAPANESE) {
             MAKE_PATHS(files, portrait, gOv019_PathBustupJNcer, gOv019_PathBustupJNanr,
                 gOv019_PathBustupJNcgr, gOv019_PathBustupJNclr);
         } else {
@@ -29,14 +29,14 @@ void Ov019_LoadPortraits(DuelistInfo *info) {
     }
 
     if (info->portrait.files[0] != 0) {
-        func_0201eee8(info->portrait.animationBank, info->portrait.sprites, info->portrait.files);
+        SpriteSet_Free(info->portrait.animationBank, info->portrait.sprites, info->portrait.files);
         info->portrait.files[1] = 0;
         info->portrait.files[0] = 0;
     }
     func_0201e78c();
-    func_0201ef3c(&info->portrait.animationBank, &info->portrait.cellBank, info->portrait.sprites,
+    SpriteSet_Load(&info->portrait.animationBank, &info->portrait.cellBank, info->portrait.sprites,
         PORTRAIT_PICTURE_OFFSET, 1, ENGINE_MAIN, &files, 1, -1, info->portrait.files);
-    gOv019_PortraitPalettes[0] = func_0201ed90(&colours, files.nclr);
+    gOv019_PortraitPalettes[0] = SpriteFile_LoadPalette(&colours, files.nclr);
     info->portraitChanged = 0;
 
     if (Ov019_HasSpirit(info, portrait) == 0) {
@@ -55,12 +55,12 @@ void Ov019_LoadPortraits(DuelistInfo *info) {
         return;
     }
     if (info->spirit.files[0] != 0) {
-        func_0201eee8(info->spirit.animationBank, info->spirit.sprites, info->spirit.files);
+        SpriteSet_Free(info->spirit.animationBank, info->spirit.sprites, info->spirit.files);
         info->spirit.files[1] = 0;
         info->spirit.files[0] = 0;
     }
     func_0201e78c();
-    func_0201ef3c(&info->spirit.animationBank, &info->spirit.cellBank, info->spirit.sprites, 0, 0,
+    SpriteSet_Load(&info->spirit.animationBank, &info->spirit.cellBank, info->spirit.sprites, 0, 0,
         ENGINE_MAIN, &files, 1, -1, info->spirit.files);
-    gOv019_PortraitPalettes[1] = func_0201ed90(&colours, files.nclr);
+    gOv019_PortraitPalettes[1] = SpriteFile_LoadPalette(&colours, files.nclr);
 }

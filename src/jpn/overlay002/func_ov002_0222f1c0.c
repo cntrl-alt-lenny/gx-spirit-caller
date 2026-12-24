@@ -1,6 +1,6 @@
-extern int func_ov002_0223de48(void *self, int flag, int *out);
+extern int Ov002_IsTargetStillThere(void *self, int flag, int *out);
 extern int func_ov002_02257564(void *self, int a, int b);
-extern void func_ov002_021d58dc(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
 
 typedef struct {
     unsigned short bit0 : 1;
@@ -9,7 +9,7 @@ typedef struct {
 int func_ov002_0222f1c0(void *self) {
     int local;
 
-    if (func_ov002_0223de48(self, 0, &local) == 0) {
+    if (Ov002_IsTargetStillThere(self, 0, &local) == 0) {
         goto fail;
     }
 
@@ -30,7 +30,7 @@ int func_ov002_0222f1c0(void *self) {
                 flag = ((Field2T *)((char *)self + 2))->bit0;
             }
 
-            func_ov002_021d58dc(byte0, byte1, field0, 1, (unsigned short)flag);
+            Ov002_QueueAddSlotEffect(byte0, byte1, field0, 1, (unsigned short)flag);
         }
     }
 

@@ -1,20 +1,18 @@
-/* __sinit_ov006_021cb894: sibling of src/overlay005/sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
-
+/* Constructs gOv006_PackInfo when the overlay is loaded, and registers its destructor. */
+#include "../game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern void func_ov006_021c6aec(void *obj);
-extern void func_ov006_021c6af0(void *obj);
-
-extern char data_ov006_0225dd88[];
-extern char data_ov006_0225dd94[];
+extern void Ov006_ConstructPackInfo(PackInfo *info);
+extern void Ov006_DestroyPackInfo(PackInfo *info);
+extern int gOv006_PackInfoDestructor[3];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov006_021cb894(void) {
-    func_ov006_021c6aec(data_ov006_0225dd94);
-    __register_global_object(data_ov006_0225dd94, func_ov006_021c6af0, data_ov006_0225dd88);
+    Ov006_ConstructPackInfo(&gOv006_PackInfo);
+    __register_global_object(&gOv006_PackInfo, (void (*)(void *))Ov006_DestroyPackInfo,
+        gOv006_PackInfoDestructor);
 }
 
 #pragma section INIT end

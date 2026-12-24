@@ -7,7 +7,7 @@ struct Obj20dc {
     u16 _pad : 10;
 };
 
-extern int func_ov002_021bbd14(int player, int arg);
+extern int Ov002_CountSlotMatches(int player, int arg);
 extern int func_ov002_02280980(int player);
 
 int func_ov002_022920dc(struct Obj20dc *obj)
@@ -15,10 +15,10 @@ int func_ov002_022920dc(struct Obj20dc *obj)
     int b, a, c, d;
     int sum;
 
-    a = func_ov002_021bbd14(obj->player, 0x187c);
-    b = func_ov002_021bbd14(obj->player, 0x1400);
-    c = func_ov002_021bbd14(obj->player, 0x1102);
-    d = func_ov002_021bbd14(obj->player, 0x134a);
+    a = Ov002_CountSlotMatches(obj->player, 0x187c);
+    b = Ov002_CountSlotMatches(obj->player, 0x1400);
+    c = Ov002_CountSlotMatches(obj->player, 0x1102);
+    d = Ov002_CountSlotMatches(obj->player, 0x134a);
     sum = a + (b + (c + d));
     sum -= (obj->k <= 10);
 

@@ -3,15 +3,15 @@ typedef struct {
     unsigned char field_15;
 } Ctx_0204bf00;
 
-extern Ctx_0204bf00 *func_020498f0(void);
+extern Ctx_0204bf00 *DwcMatch_GetWork(void);
 extern void func_0204bd8c(void);
 extern void func_0204bf44(int);
 
 void func_0204bf00(void) {
-    if (func_020498f0()->field_15 == 2) {
+    if (DwcMatch_GetWork()->field_15 == 2) {
         return;
     }
-    if (func_020498f0()->field_15 == 3) {
+    if (DwcMatch_GetWork()->field_15 == 3) {
         return;
     }
     func_0204bd8c();

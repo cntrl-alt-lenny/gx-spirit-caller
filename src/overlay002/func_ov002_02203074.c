@@ -8,14 +8,14 @@ typedef struct {
     u16 pad15 : 1;
 } S021ff3bc;
 typedef struct { u32 id : 13; u32 rest : 19; } Entry;
-extern int func_0202e234(int x);
-extern int func_0202e310(int unused0);
-extern int func_0203058c(int a);
-extern int func_ov002_021b4120(int arg0, int arg1, int arg2);
-extern u32 func_ov002_021b947c(int arg);
-extern int func_ov002_021bbe8c(int arg);
+extern int Card_IsMonster(int x);
+extern int Card_IsToon(int unused0);
+extern int Card_IsSpecialSummonOnly(int a);
+extern int Ov002_GetSlotEffectValue(int arg0, int arg1, int arg2);
+extern u32 Ov002_FindCard(int arg);
+extern int Ov002_HasFaceUpToonWorld(int arg);
 extern int func_ov002_021c33e4(int a, int b, int c);
-extern void *func_ov002_021c93f0(int player, int kind, int extra);
+extern void *Ov002_GetCardWord(int player, int kind, int extra);
 extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
 
 int func_ov002_02203074(S021ff3bc *p, int arg) {
@@ -23,18 +23,18 @@ int func_ov002_02203074(S021ff3bc *p, int arg) {
     u32 packed;
     int idx, kind, side;
     Entry *entry;
-    found = func_ov002_021b4120(p->bit0, 0xb, 0x1415);
+    found = Ov002_GetSlotEffectValue(p->bit0, 0xb, 0x1415);
     if (func_ov002_021ff3bc(p, arg) == 0) return 0;
     if (found >= 0) {
-        packed = func_ov002_021b947c(found);
+        packed = Ov002_FindCard(found);
         idx = (u16)(packed >> 16);
         side = (unsigned char)packed;
         kind = (unsigned char)((u16)packed >> 8);
-        entry = func_ov002_021c93f0(side, kind, idx);
+        entry = Ov002_GetCardWord(side, kind, idx);
         if (kind != 0xe) return 0;
-        if (func_0202e234(entry->id) != 0) {
+        if (Card_IsMonster(entry->id) != 0) {
             if (func_ov002_021c33e4(p->bit0, side, idx) != 0) {
-                if (func_0202e310(entry->id) == 0 || func_0203058c(entry->id) == 0 || func_ov002_021bbe8c(p->bit0) != 0) {
+                if (Card_IsToon(entry->id) == 0 || Card_IsSpecialSummonOnly(entry->id) == 0 || Ov002_HasFaceUpToonWorld(p->bit0) != 0) {
                     return 1;
                 }
             }

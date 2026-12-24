@@ -13,10 +13,10 @@ void Ov008_SetInfoPack(int pack, int always) {
     Ov008_StartPackText(0);
     Ov008_DrawPercent();
 
-    object = (void *)func_02021660(gOv008_InfoPointer->picture, OBJECT_3D, 2);
-    func_020216b0(object, VALUE_PICTURE, PATH_PICTURE);
-    func_020216b0(object, VALUE_FLAGS, 0x41);
-    if (data_021040ac.version == 0) {
+    object = (void *)Script_FindObject(gOv008_InfoPointer->picture, OBJECT_3D, 2);
+    ScriptObject_SetValue(object, VALUE_PICTURE, PATH_PICTURE);
+    ScriptObject_SetValue(object, VALUE_FLAGS, 0x41);
+    if (gSharedState.version == 0) {
         OS_SPrintf(gOv008_InfoPointer->path, gOv008_PathPackTextureJapanese,
             gOv008_InfoPointer->pack);
     } else {

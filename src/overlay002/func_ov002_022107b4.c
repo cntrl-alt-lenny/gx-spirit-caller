@@ -16,7 +16,7 @@ int func_ov002_022107b4(int a, int b, int c)
         if (v == 0x183e) {
             v = ((u16 *)p)[-12];
         }
-        if (func_ov002_022536e8(a, v, c) != 0) {
+        if (Ov002_CountListableCards(a, v, c) != 0) {
             return 0x800;
         }
     }

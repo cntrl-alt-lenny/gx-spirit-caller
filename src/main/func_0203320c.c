@@ -2,7 +2,7 @@ extern int DWC_CheckUserData(void *p);
 extern int DWC_CheckHasProfile(void *p);
 extern void func_02052c38(void *p);
 extern void func_02053158(void *p, int v);
-extern void func_02032748(void *self);
+extern int func_02032748(void *self);
 
 typedef struct { char pad[0x40]; int unk40; } Inner;
 typedef struct { int unk0; char pad4[0xdf8]; Inner inner; } Context;

@@ -4,7 +4,7 @@ struct State { char pad[0x5d4]; u32 count; char gap[4]; u8 rules[34]; };
 extern struct State data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
-extern int func_0202e1e0(int x);
+extern int Card_IsMonster(int x);
 extern int func_0203141c(int x);
 
 int func_ov002_022450d0(int side, int card) {
@@ -55,7 +55,7 @@ int func_ov002_022450d0(int side, int card) {
             case 0x16e0:
                 return 1;
             }
-            if (func_0202e1e0(card) != 0 && func_0203141c(card) == 0) return 1;
+            if (Card_IsMonster(card) != 0 && func_0203141c(card) == 0) return 1;
             break;
         case 7:
             switch (card) {
@@ -71,7 +71,7 @@ int func_ov002_022450d0(int side, int card) {
             case 0x16e0:
                 return 1;
             }
-            if (func_0202e1e0(card) != 0) return 1;
+            if (Card_IsMonster(card) != 0) return 1;
             break;
         case 8:
             switch (card) {
@@ -89,7 +89,7 @@ int func_ov002_022450d0(int side, int card) {
             case 0x1aa1:
                 return 1;
             }
-            if (func_0202e1e0(card) != 0) return 1;
+            if (Card_IsMonster(card) != 0) return 1;
             break;
         case 11:
             switch (card) {

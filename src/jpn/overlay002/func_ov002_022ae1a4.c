@@ -11,9 +11,9 @@ typedef struct {
     unsigned int f18;
     char tail[0xc];
 } Desc;
-extern int func_0201d428(Obj *o);
-extern int func_0201e564(Desc *o);
-extern void *func_02006bf0(void *entry, int a, int b);
+extern int GraphicsLoad_Init(Obj *o);
+extern int GraphicsLoad_Run(Desc *o);
+extern void *File_Load(void *entry, int a, int b);
 extern void Task_Invoke(void *p);
 extern s8 *data_ov002_022ca3d4[];
 extern s8 data_ov002_022cc670[];
@@ -23,12 +23,12 @@ void func_ov002_022ae1a4(void *arr, int idx, int target) {
     void *task;
     if (target > 10) return;
     OS_SPrintf(buf, data_ov002_022cc670, data_ov002_022ca3d4[target]);
-    task = func_02006bf0(buf, 4, 0);
-    func_0201d428((Obj *)&d);
+    task = File_Load(buf, 4, 0);
+    GraphicsLoad_Init((Obj *)&d);
     d.task = task;
     d.flags = (d.flags & ~0xf) | 9;
     d.fc = (idx << 11) + 0x4080;
     d.f10 = -1;
-    func_0201e564(&d);
+    GraphicsLoad_Run(&d);
     Task_Invoke(task);
 }

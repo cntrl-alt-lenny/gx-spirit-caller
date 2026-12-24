@@ -19,28 +19,28 @@ void func_0204c0ac(void) {
         return;
     }
     func_0204f20c();
-    obj = func_0204987c();
+    obj = DwcMatch_GetWork();
     if (obj->unk204 != 0) {
         r6 = 1;
     } else {
-        obj = func_0204987c();
+        obj = DwcMatch_GetWork();
         if (obj->mode == 2) {
             r6 = 1;
         } else {
             r6 = 0;
         }
     }
-    obj = func_0204987c();
+    obj = DwcMatch_GetWork();
     if (obj->unk204 == 0) {
         r7 = 1;
     } else {
         r7 = 0;
     }
-    saved = func_0204987c();
-    obj = func_0204987c();
+    saved = DwcMatch_GetWork();
+    obj = DwcMatch_GetWork();
     a4 = func_020490ac(obj->unk204);
-    obj = func_0204987c();
+    obj = DwcMatch_GetWork();
     ((FnPtr)(*(void **)((char *)saved + 0x45c)))(0, 1, r7, r6, a4, obj->unk460);
-    obj = func_0204987c();
+    obj = DwcMatch_GetWork();
     obj->unk1a1 = 0;
 }

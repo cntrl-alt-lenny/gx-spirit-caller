@@ -30,7 +30,7 @@ typedef struct {
 } Work0219a8f4;
 extern Blob020be754 data_020be754;
 extern Work0219a8f4 data_0219a8f4;
-extern void func_02026f78(void *a0);
+extern int func_02026f78(void *a0);
 extern int func_020245e8(Entry *o);
 Pool data_0219a8ec = {0};
 

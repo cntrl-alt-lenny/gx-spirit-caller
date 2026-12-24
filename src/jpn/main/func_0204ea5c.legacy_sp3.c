@@ -16,9 +16,9 @@ int func_0204ea5c(unsigned char type, void *arg1, int arg2, int arg3, const int 
     int result;
     int length = 0;
     int i;
-    if (func_0204987c()->mode == 0 ||
-        ((func_0204987c()->mode == 3 ||
-          func_0204987c()->unk19e != 0) && type == 6)) {
+    if (DwcMatch_GetWork()->mode == 0 ||
+        ((DwcMatch_GetWork()->mode == 3 ||
+          DwcMatch_GetWork()->unk19e != 0) && type == 6)) {
         result = func_0204e944(type, arg2, arg3, values, count);
     } else {
         if (values != 0 && count != 0) {
@@ -30,19 +30,19 @@ int func_0204ea5c(unsigned char type, void *arg1, int arg2, int arg3, const int 
             }
         }
         buffer[length] = 0;
-        result = func_0204e8a0(func_0204987c()->unk0, type, arg1, buffer);
+        result = func_0204e8a0(DwcMatch_GetWork()->unk0, type, arg1, buffer);
     }
     if (type == 2 || type == 6 || (unsigned char)(type + 0xf8) <= 1) {
         MatchRecord *g;
-        func_0204987c()->unk3c4 = type;
-        func_0204987c()->unk3c6 = arg3;
-        func_0204987c()->unk3c8 = arg2;
-        func_0204987c()->unk44c = arg1;
-        func_0204987c()->unk450 = count;
-        g = func_0204987c();
+        DwcMatch_GetWork()->unk3c4 = type;
+        DwcMatch_GetWork()->unk3c6 = arg3;
+        DwcMatch_GetWork()->unk3c8 = arg2;
+        DwcMatch_GetWork()->unk44c = arg1;
+        DwcMatch_GetWork()->unk450 = count;
+        g = DwcMatch_GetWork();
         g->unk454 = OS_GetTick();
         if (values != 0 && count != 0) {
-            void *dest = (char *)func_0204987c() + 0x3cc;
+            void *dest = (char *)DwcMatch_GetWork() + 0x3cc;
             Copy32(values, dest, count * 4);
         }
     }

@@ -3,12 +3,10 @@ struct Func02062468Target {
 };
 struct S0206238c;
 extern int func_02062318(struct S0206238c *a, int b, int c, int *d);
-/* This caller passes the parsed address and port in r2/r3; the C callee omits them. */
 extern int func_020623f4(int arg0, struct Func02062468Target **pp, unsigned address, unsigned short port);
 extern int func_02064d88(const char *, unsigned *, unsigned short *);
 extern void func_02062734(int a0);
-/* The original loads only r0; the other definition parameters are unused. */
-extern void func_0206471c();
+extern void func_0206471c(void *self);
 extern void func_020552b0(void *p);
 int func_0206258c(int a, struct Func02062468Target **out, const char *name, int b, int c, int d, int *e, int wait) {
     struct Func02062468Target *p;

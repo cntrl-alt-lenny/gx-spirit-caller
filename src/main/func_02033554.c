@@ -8,7 +8,7 @@ typedef struct Obj02033554 {
     int  f_e88;  /* state, +0xe88 */
 } Obj02033554;
 
-extern void func_02033488(void *p);
+extern int func_02033488(void *p);
 extern void func_020334b4(void *p);
 extern void func_0204529c(void);
 

@@ -6,7 +6,7 @@ int Ov019_InitDuelistList(void) {
     MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
     MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
-    func_02005910();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cba8();
@@ -25,7 +25,7 @@ int Ov019_InitDuelistList(void) {
     GX_SetBankForOBJ(VRAM_B);
     GX_SetBankForOBJExtPltt(VRAM_F);
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d56c(LAYER_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_OBJ, 2);
     REG_BG3CNT = (REG_BG3CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_MAP(31);
     REG_BG2CNT = (REG_BG2CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_256_COLOURS | BG_MAP(29);
     REG_BG1CNT = (REG_BG1CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_TILES(2) | BG_MAP(27);
@@ -37,19 +37,19 @@ int Ov019_InitDuelistList(void) {
     GX_SetBankForSubOBJ(VRAM_D);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    func_0201d56c(LAYER_DB_OBJ, 2);
+    Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_TILES(1) | BG_MAP(4);
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_TILES(1) | BG_MAP(5);
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | BG_HEIGHT_512 | BG_TILES(1) | BG_MAP(0);
     REG_DB_BG0CNT = (REG_DB_BG0CNT & BGCNT_KEEP) | BG_HEIGHT_512 | BG_TILES(1) | BG_MAP(2);
 
-    func_02005be0(ENGINE_MAIN | ENGINE_SUB);
-    func_02005ec4();
-    func_0202ada4(gOv019_GameText);
-    func_0202adc8(data_02104e6c.language);
-    func_0202c01c(data_02104e6c.language);
-    func_02001a14(6);
-    func_02001d48(data_02104e6c.language);
+    SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
+    Touch_Init();
+    CardData_SetWork(gOv019_GameText);
+    CardData_Load(gSave.language);
+    GameText_Load(gSave.language);
+    Text_LoadHalfWidthFonts(6);
+    Text_SetLanguage(gSave.language);
     Ov019_InitList(&gOv019_List);
     Ov019_InitInfo(&gOv019_Info);
 

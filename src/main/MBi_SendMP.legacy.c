@@ -18,7 +18,7 @@ typedef struct {
 extern Base_t *data_021a98f8;
 
 extern int func_020a37e0(int a, void *b, unsigned int c, int unused, unsigned short e);
-extern void func_020a41f8(void);
+extern void func_020a41f8(unsigned short *e);
 
 int MBi_SendMP(void *arg0, int arg1, int arg2) {
     Base_t *base = data_021a98f8;

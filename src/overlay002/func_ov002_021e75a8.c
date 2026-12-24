@@ -2,8 +2,8 @@
 
 struct Ov002Self;
 
-extern unsigned int func_0202b878(int id);
-extern int func_ov002_021b8fcc(int a0, int a1);
+extern unsigned int Card_GetType(int id);
+extern int Ov002_IsTrapMonster(int a0, int a1);
 extern int func_ov002_021c1ef0(struct Ov002Self *, int, int);
 extern int func_ov002_021c2084(struct Ov002Self *, int, int, int);
 int func_ov002_021e75a8(struct Ov002Self *self, int player, int idx) {
@@ -11,14 +11,14 @@ int func_ov002_021e75a8(struct Ov002Self *self, int player, int idx) {
     id = data_ov002_022cf16c.players[player & 1].slots[idx].card.id;
     if (id == 0) return 0;
     if (idx < 5) {
-        if (func_ov002_021b8fcc(player, idx) == 0) return 0;
+        if (Ov002_IsTrapMonster(player, idx) == 0) return 0;
     }
     if (idx == 10) return 0;
     if (func_ov002_021c1ef0(self, player, idx) == 0) return 0;
     if (func_ov002_021c2084(self, player, idx, 1) == 0) return 0;
     if ((data_ov002_022cf16c.players[player & 1].slots[idx].flags >> 9) & 1) return 0;
     if (data_ov002_022cf16c.players[player & 1].slots[idx].active != 0) {
-        return func_0202b878(id) == 0x17;
+        return Card_GetType(id) == 0x17;
     }
     return 1;
 }

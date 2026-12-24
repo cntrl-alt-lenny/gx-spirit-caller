@@ -1,8 +1,16 @@
-typedef struct { signed char sign; short exponent; unsigned char length; unsigned char digits[32]; } Decimal;
-typedef struct { unsigned char style; short digits; } DecForm;
+typedef struct {
+    signed char negative;
+    short power10;
+    unsigned char used;
+    unsigned char digitBytes[32];
+} BaseTen;
+typedef struct {
+    unsigned char unk00;
+    short requestedDigits;
+} DigitRequest;
 typedef struct { unsigned char a, sign, b, alternate, c, d; unsigned short conversion; int width, precision; } Format;
-extern void __num2dec(DecForm *, double, Decimal *);
-extern void round_decimal__wide(Decimal *, int);
+extern void __num2dec(const DigitRequest *, double, BaseTen *);
+extern void round_decimal__wide(BaseTen *, int);
 extern int func_020aace8(const char *);
 extern int mbstowcs(unsigned short *, const char *, unsigned int);
 extern unsigned short *wcscpy(unsigned short *, const unsigned short *);
@@ -10,8 +18,8 @@ extern unsigned short data_020c3898[];
 extern unsigned short data_021029d0[], data_021029dc[], data_021029e8[], data_021029f0[];
 extern unsigned short data_021029f8[], data_02102a04[], data_02102a10[], data_02102a18[];
 unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
-    DecForm form;
-    Decimal dec;
+    DigitRequest form;
+    BaseTen dec;
     char buffer[512];
     char *p, *q;
     unsigned short *result;
@@ -22,16 +30,16 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
     int exponent, count, integer, fraction, i, j;
     int expSign;
     if (precision > 509) return 0;
-    form.style = 0;
-    form.digits = 32;
+    form.unk00 = 0;
+    form.requestedDigits = 32;
     __num2dec(&form, value, &dec);
-    p = (char *)dec.digits + dec.length;
-    while (dec.length > 1 && *--p == '0') {
-        --dec.length;
-        ++dec.exponent;
+    p = (char *)dec.digitBytes + dec.used;
+    while (dec.used > 1 && *--p == '0') {
+        --dec.used;
+        ++dec.power10;
     }
-    switch ((unsigned char)dec.digits[0]) {
-    case '0': dec.exponent = 0; break;
+    switch ((unsigned char)dec.digitBytes[0]) {
+    case '0': dec.power10 = 0; break;
     case 'I':
         if (value < 0.0) {
             result = end - 5;
@@ -44,7 +52,7 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
         }
         return result;
     case 'N':
-        if (dec.sign) {
+        if (dec.negative) {
             result = end - 5;
             if ((conversion < 128 ? (data_020c3898[conversion] & 0x200) : 0)) wcscpy(result, data_021029f8);
             else wcscpy(result, data_02102a04);
@@ -55,27 +63,27 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
         }
         return result;
     }
-    dec.exponent = dec.exponent + (dec.length - 1);
+    dec.power10 = dec.power10 + (dec.used - 1);
     p = buffer + 512; --p;
     *p = 0;
     switch (conversion) {
     case 'g': case 'G':
-        if (dec.length > precision) round_decimal__wide(&dec, precision);
-        if (dec.exponent < -4 || dec.exponent >= precision) {
+        if (dec.used > precision) round_decimal__wide(&dec, precision);
+        if (dec.power10 < -4 || dec.power10 >= precision) {
             if (alternate) --precision;
-            else precision = dec.length - 1;
+            else precision = dec.used - 1;
             if (conversion == 'g') conversion = 'e'; else conversion = 'E';
         } else {
-            if (alternate) precision -= dec.exponent + 1;
+            if (alternate) precision -= dec.power10 + 1;
             else {
-                precision = dec.length - (dec.exponent + 1);
+                precision = dec.used - (dec.power10 + 1);
                 if (precision < 0) precision = 0;
             }
             goto fixed_format;
         }
     case 'e': case 'E':
-            if (dec.length > precision + 1) round_decimal__wide(&dec, precision + 1);
-            exponent = dec.exponent;
+            if (dec.used > precision + 1) round_decimal__wide(&dec, precision + 1);
+            exponent = dec.power10;
             expSign = '+';
             count = 0;
             if (exponent < 0) { exponent = -exponent; expSign = '-'; }
@@ -88,42 +96,42 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
             p -= 2;
             *p = conversion;
             if (buffer - p + precision > 509) return 0;
-            if (dec.length < precision + 1) {
-                i = precision + 2 - dec.length;
+            if (dec.used < precision + 1) {
+                i = precision + 2 - dec.used;
                 while (--i) *--p = '0';
             }
-            q = (char *)dec.digits + dec.length;
-            i = dec.length - 1;
+            q = (char *)dec.digitBytes + dec.used;
+            i = dec.used - 1;
             while (i != 0) { *--p = *--q; --i; }
             if (precision != 0 || alternate != 0) *--p = '.';
-            *--p = (unsigned char)dec.digits[0];
-            if (dec.sign) *--p = '-';
+            *--p = (unsigned char)dec.digitBytes[0];
+            if (dec.negative) *--p = '-';
             else if (sign == 1) *--p = '+';
             else if (sign == 2) *--p = ' ';
         break;
     case 'f': case 'F':
 fixed_format:
-            exponent = dec.exponent; fraction = dec.length - exponent - 1;
+            exponent = dec.power10; fraction = dec.used - exponent - 1;
             if (fraction < 0) fraction = 0;
             if (fraction > precision) {
-                round_decimal__wide(&dec, dec.length - (fraction - precision));
-                exponent = dec.exponent; fraction = dec.length - exponent - 1;
+                round_decimal__wide(&dec, dec.used - (fraction - precision));
+                exponent = dec.power10; fraction = dec.used - exponent - 1;
                 if (fraction < 0) fraction = 0;
             }
             integer = exponent + 1;
             if (integer < 0) integer = 0;
             if (integer + fraction > 509) return 0;
-            q = (char *)dec.digits + dec.length;
+            q = (char *)dec.digitBytes + dec.used;
             count = precision - fraction;
             for (i = 0; i < count; ++i) *--p = '0';
-            for (j = 0; j < fraction && j < dec.length; ++j) *--p = *--q;
+            for (j = 0; j < fraction && j < dec.used; ++j) *--p = *--q;
             for (; j < fraction; ++j) *--p = '0';
             if (precision != 0 || alternate != 0) *--p = '.';
             if (integer) {
-                for (i = 0; i < integer - dec.length; ++i) *--p = '0';
+                for (i = 0; i < integer - dec.used; ++i) *--p = '0';
                 for (; i < integer; ++i) *--p = *--q;
             } else *--p = '0';
-            if (dec.sign) *--p = '-';
+            if (dec.negative) *--p = '-';
             else if (sign == 1) *--p = '+';
             else if (sign == 2) *--p = ' ';
         break;

@@ -1,13 +1,13 @@
-extern char *data_0219daec;
-extern int func_02045280(void);
+extern char *gDwcControl;
+extern int Dwc_HasError(void);
 extern void *func_02046888(int key);
-extern int func_0206255c(int);
+extern void func_0206255c(int);
 
 int func_02046b3c(int key) {
     void *entry;
-    if (data_0219daec == 0 || func_02045280() != 0 ||
-        (*(int *)(data_0219daec + 0x24) != 5 &&
-         *(int *)(data_0219daec + 0x24) != 6)) return -1;
+    if (gDwcControl == 0 || Dwc_HasError() != 0 ||
+        (*(int *)(gDwcControl + 0x24) != 5 &&
+         *(int *)(gDwcControl + 0x24) != 6)) return -1;
     entry = func_02046888(key);
     if (entry == 0) return -2;
     func_0206255c((int)entry);

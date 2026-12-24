@@ -1,21 +1,18 @@
-; Cluster A .bss wave 2 — overlay 6 (brief 118 self-extend).
-; mwasmarm syntax + dsd LCF auto-routing.
-; 5 .bss symbols, range 0x0225cb50..0x0225cbb8.
-; split from the original single-TU cluster to carve out matched symbols (fragment 4 of 5, cm-bss-convert-1).
+; The 3D model, and what belongs to gOv006_RecipePage: variables without a value at the start.
 
         .bss
 
-        .global data_ov006_0225cb50
-data_ov006_0225cb50:
+        .global gOv006_ModelViewDestructor
+gOv006_ModelViewDestructor:
         .space 0xc
-        .global data_ov006_0225cb5c
-data_ov006_0225cb5c:
+        .global gOv006_ModelView
+gOv006_ModelView:
         .space 0x20
-        .global data_ov006_0225cb7c
-data_ov006_0225cb7c:
+        .global gOv006_RecipePageDestructor
+gOv006_RecipePageDestructor:
         .space 0xc
-        .global data_ov006_0225cb88
-data_ov006_0225cb88:
+        .global gOv006_RecipePagePlace
+gOv006_RecipePagePlace:
         .space 0x10
         .global data_ov006_0225cb98
 data_ov006_0225cb98:

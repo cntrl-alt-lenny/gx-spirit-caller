@@ -4,9 +4,10 @@
  * dispatches func_0203e384 with mode-specific offsets/table lookups.
  */
 
+#include <nitro/os_time.h>
+
 extern void *func_0203c8b0(int size);
-extern long long OS_GetTick(void);
-extern int func_0203e384(void *a, void *b, int c, int d);
+extern void func_0203e384(void *a, void *b, int c, int d);
 extern char data_020bed88[];
 extern char data_020bed90[];
 

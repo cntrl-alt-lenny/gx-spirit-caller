@@ -1,0 +1,9 @@
+#include "ov004_wifi.h"
+
+extern const char gOv004_AddressDigitsFormat[];
+
+void Ov004_FormatGateway(char *dst) {
+    u8 *ip = gOv004_Settings->current.data.gateway;
+
+    OS_SPrintf(dst, gOv004_AddressDigitsFormat, ip[0], ip[1], ip[2], ip[3]);
+}

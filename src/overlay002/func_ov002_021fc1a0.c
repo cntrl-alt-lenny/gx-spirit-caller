@@ -11,8 +11,8 @@ typedef struct { char pad[0x5d4]; unsigned int count; char pad2[4]; unsigned cha
 extern Context data_ov002_022cd73c;
 
 extern List data_ov002_022ce288;
-extern int func_0202e234(int x);
-extern int func_0202e340(int unused0);
+extern int Card_IsMonster(int x);
+extern int Card_IsUnion(int unused0);
 extern int func_0203158c(int x);
 extern int func_ov002_021b34f4(int row_sel, int col_idx, int lo_want, int hi_want);
 extern int func_ov002_021b3618(int player, int idx);
@@ -31,9 +31,9 @@ int func_ov002_021fc1a0(Card *self, Card *other) {
     if (self->flip) {
         if (func_0203158c(self->id) == 0) return 0;
     }
-    if (func_0202e234(self->id)) {
+    if (Card_IsMonster(self->id)) {
         if (self->zone >= 5) {
-            if (func_0202e340(self->id) == 0) return 0;
+            if (Card_IsUnion(self->id) == 0) return 0;
             pair = func_ov002_021b3618(self->side, self->zone);
             if (pair == 0xffff) return 0;
             if (func_ov002_021b34f4((unsigned char)pair, (unsigned char)(pair >> 8), self->side, self->zone) != 11) return 0;

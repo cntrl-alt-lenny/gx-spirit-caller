@@ -1,4 +1,4 @@
-/* func_02020304: tag-based dispatch (sp1p5 default — natural form).
+/* Wh_OnDataSent: tag-based dispatch (sp1p5 default — natural form).
  *
  *     push  {r3, lr}
  *     ldrh  r1, [r0, #0x2]
@@ -6,7 +6,7 @@
  *     cmpne r1, #0xf
  *     beq   .L_02020378
  *     mov   r0, r1
- *     bl    func_0201f148
+ *     bl    Wh_SetError
  *     pop   {r3, pc}
  * .L_02020378:
  *     ldr   r2, [r0, #0x20]
@@ -28,12 +28,12 @@ typedef struct {
     fn_02020358_t   fn;          /* +0x20 */
 } ctx_02020358_t;
 
-extern void func_0201f148(unsigned int tag);
+extern void Wh_SetError(unsigned int tag);
 
-void func_02020304(ctx_02020358_t *ctx) {
+void Wh_OnDataSent(ctx_02020358_t *ctx) {
     unsigned short t = ctx->tag;
     if (t != 0 && t != 0xf) {
-        func_0201f148(t);
+        Wh_SetError(t);
         return;
     }
     if (ctx->fn == 0) return;

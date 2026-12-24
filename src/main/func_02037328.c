@@ -5,10 +5,10 @@ typedef struct {
     char           _6b[0xd];
 } ent_02037328_t;
 
-extern ent_02037328_t data_0219b760[];
+extern ent_02037328_t gSoundEntries[];
 
 int func_02037328(ent_02037328_t *self) {
-    ent_02037328_t *e = data_0219b760;
+    ent_02037328_t *e = gSoundEntries;
     int i;
 
     for (i = 0; i < 0x1c; i++, e++) {

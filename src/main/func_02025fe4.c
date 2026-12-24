@@ -47,9 +47,9 @@ typedef struct Obj4b4 Obj4b4;
 typedef struct Obj684 Obj684;
 extern int func_0200f4b4(Obj4b4 *,unsigned int,int,int);
 extern int func_0200f684(Obj684 *,unsigned int,int,int);
-extern char *func_0202162c(void);
-extern int func_02021660(Lookup *,int,int);
-extern int func_02022234(unsigned int,unsigned int);
+extern char *Script_GetCurrent(void);
+extern int Script_FindObject(Lookup *,int,int);
+extern int Script_SetSharedValue(unsigned int,unsigned int);
 extern int func_020258bc(void *);
 extern int func_0207dca8(int),func_0207dcf8(void *),func_0207dd20(Archive *,const char *,Header *);
 extern char data_020c68ec[],data_020c68f0[];
@@ -69,11 +69,11 @@ int func_02025fe4(Obj *o,Input *in,int id,int parent) {
  o->b2=0; o->b1=1; o->b0=1; o->b5=1; o->top=15;
  for(i=0;i<6;i++) { o->slots[i].id=-1; o->slots[i].on=0; }
  if(id>=0) {
-  *(int *)((char *)o+0x94)=*(int *)(func_02021660((Lookup *)func_0202162c(),3,id)+0x94);
+  *(int *)((char *)o+0x94)=*(int *)(Script_FindObject((Lookup *)Script_GetCurrent(),3,id)+0x94);
   o->a8=id; o->loaded=1;
  } else if(func_0200add8(in->file)) {
-  *(int *)((char *)o+0x94)=func_0200adbc(in->file); o->loaded=0; func_02022234(28,0);
- } else { o->b0=0; func_02022234(28,1); return 0; }
+  *(int *)((char *)o+0x94)=func_0200adbc(in->file); o->loaded=0; Script_SetSharedValue(28,0);
+ } else { o->b0=0; Script_SetSharedValue(28,1); return 0; }
  if(func_0207dd20(&archive,data_020c68ec,*(Header **)((char *)o+0x94))==0) return 0;
  data_02186af0=*(int *)((char *)o+0x154); data_02186af8=*(int *)((char *)o+0x158);
  {
@@ -81,11 +81,11 @@ int func_02025fe4(Obj *o,Input *in,int id,int parent) {
  o->a0=func_0207dca8((unsigned long)path); model=func_0200b384((Source *)o->a0); }
  if(in->d) {
   sprintf(path,data_020c68f0,in->d); anim=func_0200ba00((Header2 *)func_0207dca8((int)path)); o->flags|=8;
-  if(parent>=0) o->a4=func_0200efe0(model,(void *)func_020258bc((void *)func_02021660((Lookup *)func_0202162c(),3,parent)),(int)anim,1);
+  if(parent>=0) o->a4=func_0200efe0(model,(void *)func_020258bc((void *)Script_FindObject((Lookup *)Script_GetCurrent(),3,parent)),(int)anim,1);
   else o->a4=func_0200eef0(model,anim,1);
   *(void **)(o->a4+0xa0)=func_0200bd20(anim->count);
   func_0200f4b4((Obj4b4 *)o->a4,0,0,1); func_0200f4b4((Obj4b4 *)o->a4,1,0,1);
- } else if(parent>=0) o->a4=func_0200ef60(model,func_020258bc((void *)func_02021660((Lookup *)func_0202162c(),3,parent)));
+ } else if(parent>=0) o->a4=func_0200ef60(model,func_020258bc((void *)Script_FindObject((Lookup *)Script_GetCurrent(),3,parent)));
  else o->a4=func_0200eea8(model);
  Task_InvokeLocked(model);
  if(in->a) {

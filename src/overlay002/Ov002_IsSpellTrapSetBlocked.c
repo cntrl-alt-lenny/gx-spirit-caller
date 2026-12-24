@@ -1,0 +1,11 @@
+/* Ov002_IsSpellTrapSetBlocked: short-circuit chain of phase predicates for arg0. */
+extern int Ov002_SlotHasEffect(int a, int b, int c);
+extern int Ov002_IsCardProhibited(int a, int b);
+extern int Card_IsPlacedByEffectOnly(int a);
+int Ov002_IsSpellTrapSetBlocked(int arg0) {
+    if (Ov002_SlotHasEffect(0, 11, 0x1407) != 0)
+        return 1;
+    if (Ov002_IsCardProhibited(arg0, -1) != 0)
+        return 1;
+    return Card_IsPlacedByEffectOnly(arg0);
+}

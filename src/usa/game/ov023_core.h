@@ -14,7 +14,7 @@ typedef struct {
 } NameEntry;
 typedef int (*Ov023Step)(void);     /* returns 1 when the step is finished */
 
-extern Ov023Step gOv023_NameEntrySteps[];   /* start, func_ov005_021acea8 (the keyboard), finish */
+extern Ov023Step gOv023_NameEntrySteps[];   /* start, the keyboard of overlay 5, finish */
 extern NameEntry gOv023_NameEntry;
 extern int gOv023_GameText[];       /* the loaded texts of the game */
 

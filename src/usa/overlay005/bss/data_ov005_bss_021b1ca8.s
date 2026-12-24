@@ -2,12 +2,12 @@
 
         .bss
 
-        .global data_ov005_021b1ca8
-data_ov005_021b1ca8:
+        .global gOv005_TreeDestructor
+gOv005_TreeDestructor:
         .space 0xc
-        .global data_ov005_021b1cb4
-data_ov005_021b1cb4:
+        .global gOv005_Tree
+gOv005_Tree:
         .space 0x1c
-        .global data_ov005_021b1cd0
-data_ov005_021b1cd0:
+        .global gOv005_TreeListDestructor
+gOv005_TreeListDestructor:
         .space 0xc

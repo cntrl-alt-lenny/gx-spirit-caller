@@ -5,7 +5,7 @@
  *     stmdb  sp!, {r4, r5, lr}
  *     sub    sp, sp, #0x4
  *     mov    r5, r0
- *     bl     func_020540cc
+ *     bl     DArray_GetCount
  *     subs   r4, r0, #0x1
  *     addmi  sp, sp, #0x4
  *     ldmmiia sp!, {r4, r5, pc}
@@ -19,11 +19,11 @@
  *     ldmia  sp!, {r4, r5, pc}
  */
 
-extern int  func_020540cc(void *self);
+extern int  DArray_GetCount(void *self);
 extern void func_02053de4(void *self, int i);
 
 void func_02053b88(void *self) {
-    int i = func_020540cc(self) - 1;
+    int i = DArray_GetCount(self) - 1;
     while (i >= 0) {
         func_02053de4(self, i);
         i--;

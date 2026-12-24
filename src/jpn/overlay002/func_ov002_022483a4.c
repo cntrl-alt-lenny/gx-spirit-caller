@@ -3,10 +3,10 @@ typedef struct { u32 id:13; u32 rest:19; } Card;
 extern char data_ov002_022cf08c[];
 extern u32 data_ov002_022cf098[];
 extern u32 data_ov002_022cf09c[];
-extern int func_0202df24(int a, int b);
+extern int Card_HasSameName(int a, int b);
 extern int func_0202f5cc(int a, int *out);
 extern int func_ov002_021ca310(int arg0, int arg1);
-extern void func_ov002_02253370(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int kind, int idx);
 void func_ov002_022483a4(int player, int kind, int arg)
 {
     int ids[2] = {0, 0};
@@ -67,8 +67,8 @@ void func_ov002_022483a4(int player, int kind, int arg)
         card = (Card *)(base + 0x120);
         do {
             int id = card->id;
-            if ((func_0202df24(ids[0], id) || func_0202df24(ids[1], id)) && func_ov002_021ca310(player, id))
-                func_ov002_02253370(player, 11, i);
+            if ((Card_HasSameName(ids[0], id) || Card_HasSameName(ids[1], id)) && func_ov002_021ca310(player, id))
+                Ov002_AddToCardList(player, 11, i);
             i++;
             card++;
         } while (i < *(u32 *)(base + 0xc));
@@ -82,8 +82,8 @@ void func_ov002_022483a4(int player, int kind, int arg)
         card = (Card *)(base + 0x260);
         do {
             int id = card->id;
-            if ((func_0202df24(ids[0], id) || func_0202df24(ids[1], id)) && func_ov002_021ca310(player, id))
-                func_ov002_02253370(player, 13, i);
+            if ((Card_HasSameName(ids[0], id) || Card_HasSameName(ids[1], id)) && func_ov002_021ca310(player, id))
+                Ov002_AddToCardList(player, 13, i);
             i++;
             card++;
         } while (i < *(u32 *)(base + 0x10));

@@ -15,12 +15,12 @@ extern void CARD_Init(void);
 extern void FS_InitArchive(void *arc);
 extern int FS_RegisterArchiveName(void *arc, const char *name, int len);
 extern void FS_SetArchiveProc(void *arc, int (*proc)(void *archive, int command), unsigned int flags);
-extern int FS_LoadArchive(void *arc, unsigned int base, unsigned int fat, unsigned int fatSize, unsigned int fnt, unsigned int fntSize, void (*read)(), void (*write)());
+extern int FS_LoadArchive(void *arc, unsigned int base, unsigned int fat, unsigned int fatSize, unsigned int fnt, unsigned int fntSize, int (*read)(), int (*write)());
 extern int FSi_EmptyArchiveProc(void *archive, int command);
-extern void func_02098620();
+extern int func_02098620(void);
 extern int FSi_RomArchiveProc(void *archive, int command);
-extern void func_020986b8();
-extern void FSi_ReadRomCallback();
+extern int func_020986b8(void);
+extern int FSi_ReadRomCallback(int a0, int a1, int a2, int a3);
 
 static inline const RomRegion *getRomRegionFNT(void) {
     return (const RomRegion *)0x027ffe40;

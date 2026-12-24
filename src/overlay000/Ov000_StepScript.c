@@ -1,0 +1,149 @@
+/* Runs the script up to its next command, or to its end. */
+#include "game/ov000_story.h"
+
+void Ov000_StepScript(void) {
+    Instruction *code = data_ov000_021c8c40.state.code;
+    int sp = data_ov000_021c8c40.state.sp;
+    int pc = data_ov000_021c8c40.state.pc;
+    Script *script = &gOv000_Script;
+    int *stack = script->stack;
+    int *bases = gOv000_LevelBases;
+    Instruction instruction;
+
+    if (data_ov000_021c8c40.state.waitTime) {
+        script->state.waitTime--;
+        return;
+    }
+    do {
+        instruction = code[pc++];
+        switch (instruction.op) {
+        case OP_PUSH:
+            stack[sp++] = instruction.a;
+            break;
+        case OP_LOAD:
+            stack[sp++] = stack[instruction.b + bases[instruction.a]];
+            break;
+        case OP_STORE:
+            stack[instruction.b + bases[instruction.a]] = stack[--sp];
+            break;
+        case OP_CALL: {
+            int level = instruction.a + 1;
+            stack[sp] = bases[level];
+            stack[sp + 1] = pc;
+            bases[level] = sp;
+            pc = instruction.b;
+            break;
+        }
+        case OP_COMMAND:
+            if (gOv000_Commands[instruction.b]) {
+                if (gOv000_Commands[instruction.b](
+                        &stack[sp - data_ov000_021b6ac4[instruction.b].argumentCount])) {
+                    sp -= data_ov000_021b6ac4[instruction.b].argumentCount;
+                } else {
+                    pc--;
+                }
+                goto done;
+            }
+            break;
+        case OP_FUNCTION:
+            if (gOv000_Commands[instruction.b]) {
+                int result = gOv000_Commands[instruction.b](
+                    &stack[sp - gOv000_CommandNames[instruction.b].argumentCount]);
+                sp -= gOv000_CommandNames[instruction.b].argumentCount;
+                stack[sp++] = result;
+            } else {
+                stack[sp++] = 0;
+            }
+            break;
+        case OP_RETURN: {
+            int result = stack[sp - 1];
+            sp = bases[instruction.a];
+            bases[instruction.a] = stack[sp];
+            pc = stack[sp + 1];
+            sp -= instruction.b;
+            stack[sp++] = result;
+            if (!pc) {
+                script->state.isDone = 1;
+            }
+            break;
+        }
+        case OP_RESERVE:
+            sp += instruction.a;
+            break;
+        case OP_JUMP:
+            pc = instruction.a;
+            break;
+        case OP_JUMP_IF_0:
+            if (!stack[--sp]) {
+                pc = instruction.a;
+            }
+            break;
+        case OP_OPERATE:
+            switch (instruction.a) {
+            case OPERATE_NEGATE:
+                stack[sp - 1] = -stack[sp - 1];
+                break;
+            case OPERATE_ADD:
+                sp--;
+                stack[sp - 1] += stack[sp];
+                break;
+            case OPERATE_SUBTRACT:
+                sp--;
+                stack[sp - 1] -= stack[sp];
+                break;
+            case OPERATE_MULTIPLY:
+                sp--;
+                stack[sp - 1] *= stack[sp];
+                break;
+            case OPERATE_DIVIDE:
+                sp--;
+                stack[sp - 1] /= stack[sp];
+                break;
+            case OPERATE_ODD:
+                stack[sp - 1] &= 1;
+                break;
+            case OPERATE_EQUAL:
+                sp--;
+                stack[sp - 1] = stack[sp - 1] == stack[sp];
+                break;
+            case OPERATE_LESS:
+                sp--;
+                stack[sp - 1] = stack[sp - 1] < stack[sp];
+                break;
+            case OPERATE_GREATER:
+                sp--;
+                stack[sp - 1] = stack[sp - 1] > stack[sp];
+                break;
+            case OPERATE_UNEQUAL:
+                sp--;
+                stack[sp - 1] = stack[sp - 1] != stack[sp];
+                break;
+            case OPERATE_NOT_GREATER:
+                sp--;
+                stack[sp - 1] = stack[sp - 1] <= stack[sp];
+                break;
+            case OPERATE_NOT_LESS:
+                sp--;
+                stack[sp - 1] = stack[sp - 1] >= stack[sp];
+                break;
+            case OPERATE_NOTHING_12:
+            case OPERATE_NOTHING_13:
+                break;
+            case OPERATE_REST:
+                goto done;
+            case OPERATE_DROP_AND_REST:
+                sp--;
+                goto done;
+            case OPERATE_DROP:
+                sp--;
+                break;
+            default:
+                goto done;
+            }
+            break;
+        }
+    } while (pc);
+done:
+    script->state.sp = sp;
+    script->state.pc = pc;
+}

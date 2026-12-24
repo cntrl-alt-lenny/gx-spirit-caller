@@ -6,7 +6,7 @@ extern Pair data_ov002_022d28fc[];
 extern void *func_ov002_022a6324(char *base, int idx, int type, int sub);
 extern int func_ov002_022b867c(char *self, int idx, int type, int sub, int *out);
 extern int func_ov002_022bdb88(Pair *array, int id, int flags, void *position, void *end);
-extern int func_02037208(int a0, int r1, int r2, int r3);
+extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
 static inline int contains(Pair *p, int id) {
     int i;
     for (i = 0; i < 16; i++, p++) {
@@ -40,7 +40,7 @@ int func_ov002_022bb4b8(char *self) {
     }
     case 1: {
         Pair *array = data_ov002_022d28fc;
-        if (*(int *)(self + 0xc64) == 3) func_02037208(0x3f, -1, 0, 1);
+        if (*(int *)(self + 0xc64) == 3) Sound_PlayEffect(0x3f, -1, 0, 1);
         else if ((*(int *)(self + 0xc58) == 0 && *(int *)(self + 0xc64) == 0x2d) || (*(int *)(self + 0xc58) != 0 && *(int *)(self + 0xc64) == 0x19))
             *(int *)(self + 0xd34) = 1;
         if (contains(array, *(int *)(self + 0xc58) == 0 ? 0x3a : 0x36)) break;

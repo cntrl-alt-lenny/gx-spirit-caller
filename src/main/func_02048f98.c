@@ -1,6 +1,6 @@
 /* func_02048f98: clear global int. */
 
-extern int data_0219dc80;
+extern int gDwcFriends;
 void func_02048f98(void) {
-    data_0219dc80 = 0;
+    gDwcFriends = 0;
 }

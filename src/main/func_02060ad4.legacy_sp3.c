@@ -3,7 +3,7 @@
 
 extern char *func_02060c9c(char *s, char *name);
 extern int func_02060b84(int a, int b, int c);
-extern void *func_020540d0(char *s, int index);
+extern void *DArray_GetItem(char *s, int index);
 extern void func_02060604(int index, int a, int b, int c, int d);
 extern char data_021013e4[];
 extern char data_021013b8[];
@@ -21,7 +21,7 @@ void func_02060ad4(void *arg, int unused1) {
     text = (int)func_02060c9c(arg, data_021013ec);
     index = func_02060b84(0, key, 0);
     if (index == -1) return;
-    entry = func_020540d0(data_0219e518, index);
+    entry = DArray_GetItem(data_0219e518, index);
     entry[2] = value;
     func_02060604(index, value > 0, 0, text, 0);
 }

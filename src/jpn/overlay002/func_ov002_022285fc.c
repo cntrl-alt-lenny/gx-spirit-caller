@@ -9,27 +9,27 @@ struct Self022286ec {
     int f14;
 };
 
-extern int func_0202e1e0(int x);
-extern int func_ov002_021b939c(int arg0);
+extern int Card_IsMonster(int x);
+extern int Ov002_FindCard(int arg0);
 extern int func_ov002_021c3304(int a, int b, int c);
 extern void func_ov002_0227acc8(int side, void *p, int c, int d);
 
-int func_ov002_022285fc(struct Self022286ec *self) {
+int func_ov002_022285fc(struct Self022286ec *self, int arg1) {
     int callResult;
     unsigned int byte1;
     unsigned int byte0;
     unsigned int high16;
 
-    if (func_ov002_021ff2cc((struct Ov002Self *)self) == 0) {
+    if (func_ov002_021ff2cc((struct Ov002Self *)self, arg1) == 0) {
         return 0;
     }
-    callResult = func_ov002_021b939c(self->f14);
+    callResult = Ov002_FindCard(self->f14);
     byte1 = ((unsigned short)callResult >> 8) & 0xff;
     byte0 = callResult & 0xff;
     high16 = (unsigned short)((unsigned int)callResult >> 16);
 
     if (byte1 == 0xe) {
-        if (func_0202e1e0(data_ov002_022cf08c.records[self->f14].id) != 0) {
+        if (Card_IsMonster(data_ov002_022cf08c.records[self->f14].id) != 0) {
             if (func_ov002_021c3304(self->b0, byte0, high16) != 0) {
                 Ov002Player *rowBase = &data_ov002_022cf08c.players[byte0 & 1];
                 Ov002CardWord *arr = rowBase->grave;

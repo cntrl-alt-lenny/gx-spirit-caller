@@ -6,7 +6,7 @@ extern struct State data_ov002_022ce288;
 
 extern int func_ov002_0221074c(struct Obj1074c *self, int unused1);
 extern void func_ov002_0226afb4(int arg0, int arg1);
-extern void func_ov002_021d71e0(int player, int index, unsigned int flag);
+extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int flag);
 int func_ov002_022316a8(struct Obj1074c *self, int arg1) {
     switch (data_ov002_022ce288.state) {
     case 0x80:
@@ -22,7 +22,7 @@ int func_ov002_022316a8(struct Obj1074c *self, int arg1) {
     }
     case 0x7e:
         if (data_ov002_022cf16c.replyValues[1] != 0)
-            func_ov002_021d71e0(self->a, data_ov002_022cf16c.replyValues[0], 0);
+            Ov002_QueueMoveCopyHandToDeck(self->a, data_ov002_022cf16c.replyValues[0], 0);
         return 0;
     default: return 0;
     }

@@ -1,8 +1,8 @@
 struct CardId { unsigned int id:13; unsigned int rest:19; };
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
-extern int func_ov002_021bae7c(int arg0, int arg1, int arg2);
-extern int func_ov002_021c3ae4(int arg0, int arg1);
+extern int Ov002_CountActiveCardsOf(int arg0, int arg1, int arg2);
+extern int Ov002_CountInHand(int arg0, int arg1);
 int func_ov002_022979bc(int player, int flag) {
     int count = 0;
     int off;
@@ -10,9 +10,9 @@ int func_ov002_022979bc(int player, int flag) {
     char *p;
     struct CardId *id;
     off = 0;
-    if (func_ov002_021bae7c(player, 0x145d, -1)) return 1;
-    if (func_ov002_021bae7c(player, 0x146f, -1)) return 1;
-    if (func_ov002_021bae7c(player, 0x1a6f, -1)) return 1;
+    if (Ov002_CountActiveCardsOf(player, 0x145d, -1)) return 1;
+    if (Ov002_CountActiveCardsOf(player, 0x146f, -1)) return 1;
+    if (Ov002_CountActiveCardsOf(player, 0x1a6f, -1)) return 1;
     off = (player & 1) * 0x868;
     p = data_ov002_022cf16c + off;
     id = (struct CardId *)(p + 0x30);
@@ -22,7 +22,7 @@ int func_ov002_022979bc(int player, int flag) {
     }
     if (flag == 0) return 0;
     if (*(unsigned int *)(data_ov002_022cf178 + off) >= 7) return 1;
-    if (func_ov002_021c3ae4(player, 0x19a3)) return 1;
+    if (Ov002_CountInHand(player, 0x19a3)) return 1;
     {
     struct CardId *id2;
     char *p2;

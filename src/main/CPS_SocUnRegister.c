@@ -5,7 +5,7 @@
  *     ldr r0, [r0, #0x4]       ; r0 = *(p + 0x4)
  *     str r1, [r0, #0xa4]      ; (*p4)->f_a4 = 0
  *     bx  lr
- *  .L_02071024: .word data_021a63d0
+ *  .L_02071024: .word gOsThreadInfo
  */
 
 typedef struct entry_a4 {
@@ -18,8 +18,8 @@ typedef struct {
     entry_a4_t *ptr_4;
 } data_021a63d0_t;
 
-extern data_021a63d0_t data_021a63d0;
+extern data_021a63d0_t gOsThreadInfo;
 
 void CPS_SocUnRegister(void) {
-    data_021a63d0.ptr_4->field = 0;
+    gOsThreadInfo.ptr_4->field = 0;
 }

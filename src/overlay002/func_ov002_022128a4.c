@@ -17,17 +17,17 @@ typedef struct {
 } Obj;
 
 extern void func_ov002_021df7cc(int a, int b);
-extern void func_ov002_021e05fc(int a, int b);
+extern void Ov002_QueueGainLifePoints(int a, int b);
 
 int func_ov002_022128a4(Obj *self) {
     if (self->busy) {
         return 0;
     }
     if (self->kind != 2) {
-        func_ov002_021e05fc(self->flag, 0xbb8);
+        Ov002_QueueGainLifePoints(self->flag, 0xbb8);
     } else {
         if (self->bit) {
-            func_ov002_021e05fc(self->flag, 0xbb8);
+            Ov002_QueueGainLifePoints(self->flag, 0xbb8);
         }
         func_ov002_021df7cc(self->flag, 0x1388);
     }

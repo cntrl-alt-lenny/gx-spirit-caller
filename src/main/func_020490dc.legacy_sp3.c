@@ -17,16 +17,16 @@ typedef struct S020490dc {
     unsigned int field_10;
 } S020490dc;
 
-extern S020490dc *data_0219dc80;
+extern S020490dc *gDwcFriends;
 
 void func_020490dc(void) {
     long long t;
-    S020490dc *g = data_0219dc80;
+    S020490dc *g = gDwcFriends;
     S020490dc *g2;
     if (g == 0) return;
     g->field_8 = 0;
     t = OS_GetTick();
-    g2 = data_0219dc80;
+    g2 = gDwcFriends;
     g2->field_c = (unsigned int)t;
     g2->field_10 = (unsigned int)(t >> 32);
 }

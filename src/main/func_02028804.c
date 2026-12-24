@@ -7,8 +7,8 @@ typedef struct Obj28804 {
     u16 b0:1, b1:1, b2:1;            /* 0x19a — bit 2 tested (<<29>>31) */
 } Obj28804;
 
-extern void func_02029458(Obj28804 *p);
-extern void func_020298f8(Obj28804 *p);
+extern int func_02029458(Obj28804 *p);
+extern int func_020298f8(Obj28804 *p);
 
 int func_02028804(Obj28804 *p) {
     if (p->field0 == 0)

@@ -11,28 +11,27 @@ struct Self {
     int id;
 };
 struct Entry { unsigned int card : 13; unsigned int rest : 19; };
-/* The original call leaves the callee's unused second argument unset. */
-extern int func_ov002_021ff3bc();
-extern int func_ov002_021b947c(int id);
-extern void *func_ov002_021c93f0(int player, int kind, int extra);
-extern int func_0202e234(int x);
+extern int func_ov002_021ff3bc(void *, int);
+extern int Ov002_FindCard(int id);
+extern void *Ov002_GetCardWord(int player, int kind, int extra);
+extern int Card_IsMonster(int x);
 extern int func_ov002_021c33e4(int a, int b, int c);
-int func_ov002_0220d638(struct Self *self) {
+int func_ov002_0220d638(struct Self *self, int arg1) {
     int result;
     unsigned short lo;
     int byte1;
     int hi;
     int byte0;
     struct Entry *p;
-    if (func_ov002_021ff3bc(&self->hdr) == 0) return 0;
-    result = func_ov002_021b947c(self->id);
+    if (func_ov002_021ff3bc(&self->hdr, arg1) == 0) return 0;
+    result = Ov002_FindCard(self->id);
     lo = (unsigned short)result;
     hi = (unsigned short)((unsigned int)result >> 16);
     byte1 = (lo >> 8) & 0xff;
     byte0 = result & 0xff;
-    p = func_ov002_021c93f0(byte0, byte1, hi);
+    p = Ov002_GetCardWord(byte0, byte1, hi);
     if (byte1 != 14) return 0;
-    if (func_0202e234(p->card) != 0) {
+    if (Card_IsMonster(p->card) != 0) {
         if (func_ov002_021c33e4(self->hdr.bit0, byte0, hi) != 0) return 1;
     }
     return 0;

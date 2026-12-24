@@ -15,9 +15,9 @@ typedef struct {
 extern State data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 
-extern int func_ov002_021b00d0(int a);
+extern int Ov002_Random(int a);
 extern int func_ov002_021ae664(int a);
-extern int func_ov002_021df818(Obj *o, int b, int c);
+extern int Ov002_DealEffectDamage(Obj *o, int b, int c);
 extern void func_ov002_0226b22c(int a, int b, int c, int d);
 
 int func_ov002_02230f10(Obj *o)
@@ -25,7 +25,7 @@ int func_ov002_02230f10(Obj *o)
     switch (data_ov002_022ce288.state) {
     case 0x80:
         if (data_ov002_022cd744[o->b] == 1) {
-            data_ov002_022cf16c.dialogResult = func_ov002_021b00d0(2);
+            data_ov002_022cf16c.dialogResult = Ov002_Random(2);
         } else {
             func_ov002_021ae664(0x38);
         }
@@ -35,9 +35,9 @@ int func_ov002_02230f10(Obj *o)
         return 0x7e;
     case 0x7e:
         if (data_ov002_022cf16c.replyValues[1] != 0) {
-            func_ov002_021df818(o, 1 - o->b, 0x3e8);
+            Ov002_DealEffectDamage(o, 1 - o->b, 0x3e8);
         } else {
-            func_ov002_021df818(o, o->b, 0x3e8);
+            Ov002_DealEffectDamage(o, o->b, 0x3e8);
         }
         return 0;
     }

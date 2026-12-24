@@ -3,9 +3,9 @@
 struct State { char pad[0x494]; u32 start; u16 entries[128]; char gap[0x104]; int key; int unk; u32 max; int unk2; u32 count; int flag; };
 extern struct State data_ov002_022ce288;
 
-extern int func_0202de9c(int unused0);
+extern int Card_GetFrame(int unused0);
 extern int func_02030b84(int a0);
-extern int func_ov002_021bd85c(int a, int b);
+extern int Ov002_IsCardProhibited(int a, int b);
 extern int func_ov002_0223b468(int key);
 extern void func_ov002_0223b584(void);
 extern int func_ov002_0223b5cc(int arg0, int arg1);
@@ -13,8 +13,8 @@ extern int func_ov002_0223cf18(int player, int kind, int slot);
 int func_ov002_0223cfec(int player, int key)
 {
     u32 i;
-    if (func_0202de9c(key) != 3) return 0;
-    if (func_ov002_021bd85c(key, -1) != 0) return 0;
+    if (Card_GetFrame(key) != 3) return 0;
+    if (Ov002_IsCardProhibited(key, -1) != 0) return 0;
     if (func_02030b84(key) == 0) return 0;
     data_ov002_022ce288.key = key;
     data_ov002_022ce288.max = func_ov002_0223b468(key);

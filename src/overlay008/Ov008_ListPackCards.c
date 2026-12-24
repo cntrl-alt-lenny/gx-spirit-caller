@@ -7,16 +7,16 @@ int Ov008_ListPackCards(int row, int *cards, int kinds) {
     int count = 0;
     int i;
 
-    func_0202b6e4(gOv008_Shop.packs[row].id, packCards, MAX_PACK_CARDS);
+    Pack_ListCards(gOv008_Shop.packs[row].id, packCards, MAX_PACK_CARDS);
     for (i = 0; i < MAX_PACK_CARDS; i++) {
         if (packCards[i] == 0) {
             break;
         }
-        switch (func_0202b6b4(packCards[i])) {
+        switch (Card_GetRarity(packCards[i])) {
         case 4:
             if (kinds & CARDS_RARE) {
                 if (kinds & CARDS_MISSING) {
-                    if (func_0202bb20(packCards[i]) == 0) {
+                    if (Card_WasObtained(packCards[i]) == 0) {
                         cards[count++] = packCards[i];
                     }
                 } else {
@@ -27,7 +27,7 @@ int Ov008_ListPackCards(int row, int *cards, int kinds) {
         case 3:
             if (kinds & CARDS_SUPER_RARE) {
                 if (kinds & CARDS_MISSING) {
-                    if (func_0202bb20(packCards[i]) == 0) {
+                    if (Card_WasObtained(packCards[i]) == 0) {
                         cards[count++] = packCards[i];
                     }
                 } else {
@@ -39,7 +39,7 @@ int Ov008_ListPackCards(int row, int *cards, int kinds) {
         case 2:
             if (kinds & CARDS_ULTRA_RARE) {
                 if (kinds & CARDS_MISSING) {
-                    if (func_0202bb20(packCards[i]) == 0) {
+                    if (Card_WasObtained(packCards[i]) == 0) {
                         cards[count++] = packCards[i];
                     }
                 } else {
@@ -50,7 +50,7 @@ int Ov008_ListPackCards(int row, int *cards, int kinds) {
         default:
             if (kinds & CARDS_COMMON) {
                 if (kinds & CARDS_MISSING) {
-                    if (func_0202bb20(packCards[i]) == 0) {
+                    if (Card_WasObtained(packCards[i]) == 0) {
                         cards[count++] = packCards[i];
                     }
                 } else {

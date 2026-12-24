@@ -11,10 +11,10 @@ extern int func_ov002_021f4994(struct Card *, void *);
 extern int func_ov002_021f4d04(struct Card *, int);
 extern int func_ov002_021f625c(struct Ov002Self *, int);
 extern int func_ov002_021f772c(struct Card *, int);
-extern int func_ov002_021f8670(struct F021f8760_Self *);
+extern int func_ov002_021f8670(struct F021f8760_Self *, void *);
 extern int func_ov002_021f971c(S021ff3bc *, int);
 extern int func_ov002_021fabcc(struct Card *, int);
-extern int func_ov002_021f9344(struct Card *);
+extern int func_ov002_021f9344(struct Card *, int);
 struct Record { char pad[16]; void *handler; };
 extern struct Record *func_ov002_0225737c(void *self);
 int func_ov002_02257ccc(struct Card *self) {

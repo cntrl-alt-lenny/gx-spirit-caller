@@ -1,8 +1,5 @@
-/* func_ov000_021ac458: sibling of func_ov000_021abe48 — identical
- * body, different TU. 1-bit setter at bit-0 of obj+0x0.
- */
+#include "../game/ov000_core.h"
 
-void func_ov000_021ac458(void *p, unsigned val) {
-    unsigned *word = (unsigned *)p;
-    *word = (*word & ~1u) | (val & 1u);
+void Ov000_SetButtonActive(Ov000Button *button, u32 active) {
+    button->active = active;
 }

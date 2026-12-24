@@ -1,14 +1,13 @@
 #include "game/ov002_duel.h"
 
-extern int func_0202e234(int x);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021bca00(int self, int id, int player, int slot);
+extern int Card_IsMonster(int x);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
 extern int func_ov002_021c38c4(int side, int index);
 extern int func_ov002_0226eb48(int a, int b);
 extern int func_ov002_0227b174(int player, int attack, int defense);
 extern int func_ov002_0227b9b8(int a, int b, int c, int d);
 extern int func_ov002_0227c678(int a, int b, u16 c);
-/* The existing void definition omits the return value consumed here. */
 extern int func_ov002_0227d660(int self, int arg);
 extern int func_ov002_0227d6f8(int a, int card, int mode, int count, u16 *list);
 extern int func_ov002_0227d8c4(int player, int slot, int flag);
@@ -44,7 +43,7 @@ int func_ov002_022864d0(int player, int *out) {
     row = &data_ov002_022cf16c.players[player & 1];
     do {
         id = row->hand[i].id;
-        if (func_0202e234(id) == 0) continue;
+        if (Card_IsMonster(id) == 0) continue;
         if (func_ov002_0227c678(player, 2, (u16)id) != 0) continue;
         flags = func_ov002_0226eb48(player, row->hand[i].index*2 + row->hand[i].player);
         if (!flags) continue;
@@ -53,7 +52,7 @@ int func_ov002_022864d0(int player, int *out) {
         for (n=0; n<count; n++) {
             packed = func_ov002_0227d6f8(player,id,0,n,list);
             if (packed < 0) { valid=0; break; }
-            if (func_ov002_021bca00(player,id,(unsigned char)packed,(unsigned char)((u16)packed >> 8))) list[n++]=packed;
+            if (Ov002_CountsAsTwoTributes(player,id,(unsigned char)packed,(unsigned char)((u16)packed >> 8))) list[n++]=packed;
             list[n]=packed;
         }
         if (!valid) continue;
@@ -75,7 +74,7 @@ int func_ov002_022864d0(int player, int *out) {
     } while (++i < row->handCount);
     }
     if (selected > -1) return selected;
-    if (func_ov002_021bc618(player)) {
+    if (Ov002_CountFreeMonsterZones(player)) {
         unsigned int card;
         mode = func_ov002_0228c460(player) ? 1 : 2;
         i=0;
@@ -83,7 +82,7 @@ int func_ov002_022864d0(int player, int *out) {
         row = &data_ov002_022cf16c.players[player & 1];
         do {
             card=row->hand[i].id;
-            if (!func_0202e234(card)) continue;
+            if (!Card_IsMonster(card)) continue;
             if (func_ov002_021c38c4(player,row->hand[i].index*2 + row->hand[i].player) > 4) continue;
             if (func_ov002_0227c678(player,mode,(u16)card)) continue;
             flags=func_ov002_0226eb48(player,row->hand[i].index*2 + row->hand[i].player);

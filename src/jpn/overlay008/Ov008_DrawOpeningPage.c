@@ -18,7 +18,7 @@ void Ov008_DrawOpeningPage(void) {
     } else if (!gOv008_OpeningPage.openingAll) {
         DRAW_CELL(86, 164, IS_BUTTON_DOWN(BUTTON_OPEN_ALL) ? CELL_OPEN_ALL + 1 : CELL_OPEN_ALL);
     } else {
-        frame = (data_02103fcc.frame >> 4) & 3;
+        frame = (gSharedState.frame >> 4) & 3;
         if (frame == 3) {
             frame = 2;
         }

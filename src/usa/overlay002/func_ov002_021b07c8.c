@@ -3,12 +3,12 @@
 typedef int (*Fn)(void);
 
 extern Fn data_ov002_022ca898[];
-extern int func_ov002_021b3dec(int, int, int);
+extern int Ov002_SlotHasEffect(int, int, int);
 extern int func_ov002_022662e4(void);
 
 int func_ov002_021b07c8(void) {
     Fn fn;
-    if (func_ov002_021b3dec(data_ov002_022cf08c.turnPlayer, 0xb, 0x151e) != 0) {
+    if (Ov002_SlotHasEffect(data_ov002_022cf08c.turnPlayer, 0xb, 0x151e) != 0) {
         if (func_ov002_022662e4() == 0) {
             return 0;
         }

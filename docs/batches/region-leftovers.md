@@ -1,6 +1,6 @@
 # What is still assembly in USA and JPN
 
-As of 23 December 2026. Sizes are per region, names those of USA and JPN. USA has 21,766 bytes left, JPN 21,758.
+As of 23 December 2026. Sizes are per region, names those of USA and JPN. USA has 19,710 bytes left, JPN 19,700.
 Code that is C only as an `asm` body, such as `OsCountZeroBits`, is not listed.
 `tools/progress.py` counts about 2,300 bytes more: filler between functions.
 
@@ -8,15 +8,23 @@ Code that is C only as an `asm` body, such as `OsCountZeroBits`, is not listed.
 
 | Function | Bytes | Region | Why |
 |---|---|---|---|
-| `func_ov004_021e0de0`, `021e11fc`, `021e1460` | 1,052 + 404 + 460 | both | The C is ready. It needs the proven objects `data_ov004_02292528` and `data_ov004_02292610`, which are being checked. |
 | `func_ov004_021d9000` (`021d9134`) | 516 | both | Two registers are exchanged in 8 of 129 words (first row, picture offset). About 1,500 variants, helpers and sp1p2 did not change that. |
 | `func_02045c64`, `func_0204f034`, `func_02045fec` | 892 + 472 + 360 | both | EUR's C needs `volatile` on ordinary memory. |
 | `func_ov016_021b8608`, `func_02095f4c` | 472 + 32 | both | EUR's C is a known fake match. |
-| `func_02031864` | 116 | both | EUR's C is a known fake match. |
 | `__sinit_ov011_021d3530` | 52 | both | Start-up code that the compiler writes for a C++ object. EUR has it as `asm` with an address as a number. |
 
-The first row can go in at once when the two objects are approved. `src/usa/main/func_02031864.c` is an old copy that no
-build uses; it names a label of EUR.
+## Calls into the BIOS
+
+There is no C for `swi`. Where the address is a multiple of four, the call is an `asm` body in a C file; elsewhere a C file cannot
+start. What is left lies at such addresses, which differ by region, so EUR has some of these calls as `asm` in C.
+
+| Region | Left | Bytes | Of these, `asm` in C in EUR |
+|---|---|---|---|
+| USA | 11 | 48 | 6: `CpuFastSet`, `Halt`, `HuffUnCompReadByCallback`, `IntrWait`, `LZ77UnCompReadNormalWrite8bit`, `WaitByLoop` |
+| JPN | 9 | 38 | 5: `CpuSet`, `Halt`, `HuffUnCompReadByCallback`, `LZ77UnCompReadNormalWrite8bit`, `WaitByLoop` |
+
+The rest, assembly in EUR too: `IsDebugger`, `Mod` and `RLUnCompReadByCallbackWrite16bit` in both regions, `BitUnPack` and
+`VBlankIntrWait` in USA, `Div` in JPN.
 
 ## Assembly in EUR too
 
@@ -31,5 +39,4 @@ build uses; it names a label of EUR.
 | Fast memory: `OS_IrqHandler`, `OS_IrqHandler_ThreadSwitch`, `OSi_DoBoot`, `OSi_CpuClear32` | 660 | Hand-written: interrupts, restart. |
 | Block step of SHA-1, `func_02099834` | 640 | Hand-written: its constants lie before the code and it loads five registers at once. |
 | `MTX_RotY33_`, `MTX_RotZ33_` | 52 | Hand-written Thumb code. |
-| Calls into the BIOS (`swi`): 17 in USA, 15 in JPN | 72 / 64 | No C for `swi`; most lie at addresses where a C file cannot start. |
 | `02080198`, `020813b0`, `0209048c`, `02091d44`, `02092a60`, `02092fc8`, `020947fc`, `0209aa80`, `0209d3f8`, `func_ov011_021caaf8` | 3,200 | Ordinary code, but no C is known that gives the same bytes (see `docs/ledger/attempts.tsv`). |

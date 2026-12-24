@@ -3,8 +3,8 @@ typedef struct {
  unsigned char pad[8]; unsigned char state; unsigned char pad9[0x1f];
  u32 sent; unsigned short pending; unsigned short pad2e; u32 position; u32 field34;
 } Conn;
-extern void *(*data_0219ee00)(int);
-extern int (*data_0219ee2c)(void *);
+extern void *(*gCpsAlloc)(int);
+extern int (*gCpsFree)(void *);
 /* The original reads each table entry again after writing its high byte. */
 extern volatile unsigned short data_02101de4[];
 extern int date2sec(void);
@@ -15,7 +15,7 @@ extern int CPSi_TcpWrite2Raw(int a, u32 b, int c, int d, Conn *p);
 extern void update_digest(char *a0, int a1, int a2);
 int send_client_hello(Conn *arg) {
  unsigned char *ctx = *(unsigned char **)((char *)arg + 0xc);
- unsigned char *buf = data_0219ee00(0x98);
+ unsigned char *buf = gCpsAlloc(0x98);
  unsigned char *p;
  unsigned int time;
  unsigned int i;
@@ -47,6 +47,6 @@ int send_client_hello(Conn *arg) {
  buf[6] = n >> 16; buf[7] = n >> 8; buf[8] = n;
  CPSi_TcpWrite2Raw((int)buf, len + 5, 0, 0, arg);
  update_digest((char *)ctx, (int)(buf + 5), len);
- return data_0219ee2c(buf);
+ return gCpsFree(buf);
 }
 

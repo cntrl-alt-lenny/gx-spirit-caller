@@ -8,9 +8,9 @@ typedef struct {
 char *Ov017_GetChoiceName(ChoiceList *list, int index) {
     switch (list->kind) {
     case CHOOSE_CLOTHES:
-        return func_0202c0c0(list->choices[index] + TEXT_CLOTHES);
+        return GameText_Get(list->choices[index] + TEXT_CLOTHES);
     case CHOOSE_DISK:
-        return func_0202c0c0(list->choices[index] + TEXT_DISKS);
+        return GameText_Get(list->choices[index] + TEXT_DISKS);
     case CHOOSE_SPIRIT: {
         char buffer[256];
         SpiritCards spirits = *(const SpiritCards *)gOv017_ListSpiritCards;
@@ -18,11 +18,11 @@ char *Ov017_GetChoiceName(ChoiceList *list, int index) {
         char *s;
 
         if (list->choices[index] == 0) {
-            return func_0202c0c0(TEXT_SPIRIT_EFFECTS);  /* "None" */
+            return GameText_Get(TEXT_SPIRIT_EFFECTS);  /* "None" */
         }
         length = 0;
-        strcpy(buffer, func_0202b100(spirits.cards[list->choices[index]]));
-        if (data_02104f4c.language == LANGUAGE_GERMAN
+        strcpy(buffer, Card_GetName(spirits.cards[list->choices[index]]));
+        if (gSave.language == LANGUAGE_GERMAN
             && spirits.cards[list->choices[index]] == CARD_JERRY_BEANS_MAN) {
             /* This name is too long: leave out the spaces. */
             if (buffer[0] != 0) {
@@ -40,7 +40,7 @@ char *Ov017_GetChoiceName(ChoiceList *list, int index) {
         return gOv017_ChoiceName;
     }
     case CHOOSE_TITLE:
-        return func_0202c0c0(list->choices[index] + TEXT_TITLES);
+        return GameText_Get(list->choices[index] + TEXT_TITLES);
     }
     return 0;
 }

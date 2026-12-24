@@ -1,25 +1,4 @@
-/* data_020c2f80 (260 bytes, 4-aligned): retyped from opaque bytes via
- * STRUCTURAL INFERENCE (cm-data-inference-2 batch 1, following the
- * cm-data-inference-probe methodology — no .inc oracle
- * exists for this blob). Evidence: 1 unmatched .s consumer
- * (FX_Atan2.s), 2 access sites (`idx = helperResult>>5`, then
- * `idx*2` / `ldrsh` — a signed halfword load, hence `short` not
- * `unsigned short`) — a genuine stride-2, 130-record,
- * single-signed-16-bit-field table. Content: a monotonic 0->3217
- * arctan-shaped curve; the table's own boundary value (index 128 =
- * 3217) is independently reproduced as a literal constant (`_LIT1` =
- * 0x00000c91 = 3217) inside the SAME consumer function — strong
- * self-corroboration. 130 = 129 meaningful entries (indices 0-128) plus
- * 1 trailing zero-pad for 4-byte .rodata alignment (this was always
- * about alignment, nothing to change there). The sole consumer
- * references this symbol only via a raw literal-pool address load
- * (`.extern` + `.word`), never through a C-level type, so retyping the
- * declaration here has zero effect on its behavior. Byte content is an
- * exact reinterpretation of the same bytes previously shipped as
- * `const unsigned char data_020c2f80[260]` — this retype changes only
- * the C-level type, not any byte value (re-derived by script directly
- * from the previously-committed byte literal, not hand-transcribed).
- */
+/* FX_Atan2 reads signed halfwords. Entry 128 is 3217, followed by padding. */
 
 const short data_020c2f80[130] = {
     0, 32, 64, 96, 128, 160, 192, 224, 256, 288,

@@ -1,14 +1,14 @@
 /* func_0204823c: call func_02047c08(&func_02047e88, 0) (passes the
  * address of func_02047e88 as a callback), then set fields of
- * *data_0219dc78: f_4 = 1, f_30 = 0. sp3 routing.
+ * *gDwcLogin: f_4 = 1, f_30 = 0. sp3 routing.
  *
  *     ldr r0,=func_02047e88 ; mov r1,#0 ; bl func_02047c08
- *     ldr r0,=data_0219dc78 ; mov r3,#1 ; ldr r2,[r0]
+ *     ldr r0,=gDwcLogin ; mov r3,#1 ; ldr r2,[r0]
  *     mov r1,#0 ; str r3,[r2,#0x4]          ; (*p)->f_4 = 1
  *     ldr r0,[r0] ; str r1,[r0,#0x30]       ; (*p)->f_30 = 0
  *
  * func_02047e88 is passed by address (a function pointer literal in
- * the pool). The struct base &data_0219dc78 is held while *p is
+ * the pool). The struct base &gDwcLogin is held while *p is
  * reloaded for the second store. */
 
 typedef struct {
@@ -18,12 +18,12 @@ typedef struct {
     int  f_30;          /* +0x30 */
 } state_0204823c_t;
 
-extern void func_02047e88(void);
-extern void func_02047c08(void (*cb)(void), int arg);
-extern state_0204823c_t *data_0219dc78;
+extern void func_02047e88(int a, int b, int unused, int d);
+extern void func_02047c08(void (*cb)(int a, int b, int unused, int d), int arg);
+extern state_0204823c_t *gDwcLogin;
 
 void func_0204823c(void) {
     func_02047c08(func_02047e88, 0);
-    data_0219dc78->f_4 = 1;
-    data_0219dc78->f_30 = 0;
+    gDwcLogin->f_4 = 1;
+    gDwcLogin->f_30 = 0;
 }

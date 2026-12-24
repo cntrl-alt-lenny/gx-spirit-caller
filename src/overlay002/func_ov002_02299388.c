@@ -2,11 +2,10 @@ struct State { int pad[2]; int phase; int pad2[112]; int flag; };
 extern struct State data_ov002_022cd524;
 extern int data_ov002_022d016c[];
 extern char data_ov002_022cf288[];
-extern int func_ov002_021bae7c(int player, int id, int except);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int func_ov002_021c9c94(int arg0);
 extern int func_ov002_021c9e14(int arg0);
 extern int func_ov002_0227c630(int a);
-/* The existing void definition omits the return value tested by this caller. */
 extern int func_ov002_0227d660(int self, int arg);
 extern int func_ov002_02280980(int arg0);
 extern int func_ov002_02285d68(int a);
@@ -32,7 +31,7 @@ int func_ov002_02299388(void)
         if (((*(unsigned int *)(data_ov002_022cf288 + (a & 1) * 0x868) >> 17) & 1) ||
             !func_ov002_0227c630(a) ||
             (!func_ov002_021c9e14(a) && !func_ov002_021c9c94(a)) ||
-            func_ov002_021bae7c(1-a, 0x1102, -1) > 0) {
+            Ov002_CountActiveCardsOf(1-a, 0x1102, -1) > 0) {
             data_ov002_022cd524.phase++;
             return 0;
         }

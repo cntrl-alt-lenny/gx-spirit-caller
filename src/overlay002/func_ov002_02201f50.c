@@ -13,10 +13,10 @@ struct F02201f50_Self {
     unsigned short f0;
     struct F02201f50_F2 f2;
 };
-extern int func_ov002_021c325c(unsigned int bit);
-extern int func_ov002_022536e8(unsigned int bit, unsigned int f0, unsigned int z);
+extern int Ov002_CountMonstersInGrave(unsigned int bit);
+extern int Ov002_CountListableCards(unsigned int bit, unsigned int f0, unsigned int z);
 
 int func_ov002_02201f50(struct F02201f50_Self *self) {
-    if (func_ov002_021c325c(self->f2.bit0) < 5) return 0;
-    return func_ov002_022536e8(self->f2.bit0, self->f0, 0) != 0;
+    if (Ov002_CountMonstersInGrave(self->f2.bit0) < 5) return 0;
+    return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) != 0;
 }

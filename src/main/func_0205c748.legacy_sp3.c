@@ -22,14 +22,14 @@ typedef struct {
     s_node_t *f_434;
 } registry_t;
 
-extern void func_0205c7d8(void);
-extern void *func_020453e8(int size);
+extern void func_0205c7d8(void *p);
+extern void *GsMem_Alloc(int size);
 extern int func_02054b9c(int *out);
 extern int func_020541b8(int a, int b, void *c);
 
 s_node_t *func_0205c748(registry_t **a0, int a1, int a2) {
     registry_t *reg = *a0;
-    s_node_t *node = func_020453e8(0x40);
+    s_node_t *node = GsMem_Alloc(0x40);
     if (node == 0) {
         return 0;
     }

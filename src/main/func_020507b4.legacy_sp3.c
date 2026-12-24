@@ -1,15 +1,14 @@
 #include <nitro/os_time.h>
 
 typedef unsigned long long u64;
-extern void *func_020498f0(void);
-extern int func_02045280(void);
+extern void *DwcMatch_GetWork(void);
+extern int Dwc_HasError(void);
 extern int func_020469b4(void);
 extern void func_02067608(char *);
 extern void func_020627a8(int);
 extern u64 _ll_udiv(u64,u64);
-extern void func_02050054(int,int);
+extern void DwcMatch_Fail(int,int);
 extern int func_0204d284(int,int);
-/* The assembly consumes the dispatcher's r0 result, although its C definition returns void. */
 extern int func_0204d438(int);
 extern int func_0204ce90(void *);
 extern int func_0204f0a8(int);
@@ -34,14 +33,14 @@ extern int func_0204f820(void);
 #define U(p,o) (*(unsigned int *)((char *)(p)+(o)))
 #define P(p,o) (*(void **)((char *)(p)+(o)))
 #define Q(p,o) (*(u64 *)((char *)(p)+(o)))
-#define C() func_020498f0()
+#define C() DwcMatch_GetWork()
 void func_020507b4(int active) {
  u64 now;
  unsigned int delay;
  void *a,*b,*c,*d,*e;
  int result;
  if (!C()) return;
- if (func_02045280()) return;
+ if (Dwc_HasError()) return;
  if (active == 0) {
   if (P(C(),0x10)) func_02067608(P(C(),0x10));
   if (!P(C(),4)) return;
@@ -58,7 +57,7 @@ void func_020507b4(int active) {
     W(C(),0x1c8)=0;
     if (B(C(),0x15)==3) {
      B(C(),0x1aa)++;
-     if (B(C(),0x1aa)>5) { func_02050054(6,0xfffec5d2); return; }
+     if (B(C(),0x1aa)>5) { DwcMatch_Fail(6,0xfffec5d2); return; }
      if (func_0204d438(func_0204d284(W(C(),0xf4),0))) return;
     } else {
      if (func_0204ce90(0)==0) return;

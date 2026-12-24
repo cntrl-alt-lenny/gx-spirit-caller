@@ -17,7 +17,7 @@
  * instruction: `r1 = (r4 << 3) - r4 = 8*r4 - r4 = 7*r4`. mwcc reaches
  * for this whenever a stride is `2^N - 1`. The GetSystemWork call
  * is side-effect-only (return discarded) — same pattern as
- * func_020196b0 etc.
+ * Duelist_IsValid etc.
  */
 
 extern char *GetSystemWork(void);

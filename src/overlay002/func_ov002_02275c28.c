@@ -7,11 +7,11 @@ struct Card { u16 id; u16 player : 1; u16 rest : 15; u32 unk4[5]; };
 extern int data_ov002_022cd744[];
 
 extern void func_ov002_021ae400(int a, int b);
-extern int func_ov002_021ded1c(int a, int b);
+extern int Ov002_SendSlotsToGrave(int a, int b);
 extern void func_ov002_022592ec(int arg0);
-extern int func_ov002_022593f4(void);
+extern int Ov002_IsTargetPicked(void);
 extern int func_ov002_02275ab4(int player, int arg1, int arg2);
-extern void func_ov002_02290500(int player, int kind, int (*callback)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int kind, int (*callback)(int, int, int));
 
 int func_ov002_02275c28(void) {
     switch (data_ov002_022cd300.phase) {
@@ -20,13 +20,13 @@ int func_ov002_02275c28(void) {
         func_ov002_021ae400(data_ov002_022cd300.player, 0x3a);
     case 2:
         if (data_ov002_022cd744[data_ov002_022cd300.player] == 1)
-            func_ov002_02290500(data_ov002_022cd300.player, data_ov002_022cd300.card, func_ov002_02275ab4);
+            Ov002_AiPickTarget(data_ov002_022cd300.player, data_ov002_022cd300.card, func_ov002_02275ab4);
         else
             func_ov002_022592ec((int)func_ov002_02275ab4);
         data_ov002_022cd300.phase = 1;
         return 0;
     case 1:
-        if (func_ov002_022593f4()) {
+        if (Ov002_IsTargetPicked()) {
             int limit;
             data_ov002_022cd300.list[data_ov002_022cd300.count++] =
                 (u8)data_ov002_022cf16c.selectedPlayer | ((u8)(data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex) << 8);
@@ -51,7 +51,7 @@ int func_ov002_02275c28(void) {
             u16 key = data_ov002_022cd300.list[i];
             mask |= 1 << ((u8)(key >> 8) + ((u8)key << 4));
         }
-        func_ov002_021ded1c((int)&card, mask);
+        Ov002_SendSlotsToGrave((int)&card, mask);
         data_ov002_022cd300.count = 0;
         data_ov002_022cd300.phase++;
         return 0;

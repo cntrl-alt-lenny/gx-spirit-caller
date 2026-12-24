@@ -1,3 +1,3 @@
-/* Does nothing: called by func_ov002_021d479c and func_ov002_021d48a8. */
+/* Does nothing: called by Ov002_QueueCommand and Ov002_ReceiveCommand. */
 void func_ov002_0229cd40(int unused0) {
 }

@@ -1,11 +1,11 @@
 #include "../game/ov002_duel.h"
 
-extern int func_0202e1e0(int x);
-extern unsigned int func_0202b854(int id);
-extern unsigned int func_0202b824(int id);
+extern int Card_IsMonster(int x);
+extern unsigned int Card_GetLevel(int id);
+extern unsigned int Card_GetType(int id);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void func_ov002_02253370(int player, int kind, int idx);
-void func_ov002_0224eca4(int side)
+extern void Ov002_AddToCardList(int player, int kind, int idx);
+void func_ov002_0224eca4(int side, int unused1, int unused2)
 {
     unsigned int i = 0;
     Ov002CardWord *p;
@@ -18,9 +18,9 @@ void func_ov002_0224eca4(int side)
     p = data_ov002_022cf08c.players[side & 1].deck;
     do {
         id = p->id;
-        if (func_0202e1e0(id) != 0 && func_0202b824(id) == 11 && (int)func_0202b854(id) <= 3) {
+        if (Card_IsMonster(id) != 0 && Card_GetType(id) == 11 && (int)Card_GetLevel(id) <= 3) {
             if (func_ov002_021ca360(side, id) != 0) {
-                func_ov002_02253370(side, k, i);
+                Ov002_AddToCardList(side, k, i);
             }
         }
         i++;

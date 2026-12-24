@@ -6,12 +6,12 @@ typedef struct {
 } Obj;
 
 extern int func_ov002_02280df4(Obj *o, int a, int b, int c);
-extern int func_ov002_021c8470(int a, int b);
+extern int Ov002_GetSlotAttack(int a, int b);
 
 int func_ov002_02294370(Obj *self, int unused1) {
     int slot = func_ov002_02280df4(self, self->side, -1, 0);
     if (slot >= 0) {
-        if (func_ov002_021c8470(self->side, slot) >= 0x514) {
+        if (Ov002_GetSlotAttack(self->side, slot) >= 0x514) {
             return 1;
         }
     }

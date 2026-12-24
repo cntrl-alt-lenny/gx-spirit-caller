@@ -6,16 +6,16 @@
  */
 
 extern char *GetSystemWork(void);
-extern int func_0201b7a0(int *o);
-extern int func_02013980(void);
-extern int func_02019668(void);
-extern void func_0201ab70(int n);
-extern int func_02019630(void);
-extern void func_02018a30(void);
-extern unsigned int func_020195b8(void);
-extern void func_0201ab94(int n);
-extern void func_0201b774(void);
-extern void func_02018a04(unsigned int value);
+extern int StoryEvent_GetTrigger(int *o);
+extern int SysWork_GetPartOfDay(void);
+extern int SysWork_GetDuelist(void);
+extern void SysWork_AddMapMark(int n);
+extern int SysWork_GetPlace(void);
+extern void SysWork_ClearMusic(void);
+extern unsigned int SysWork_GetDuelResult(void);
+extern void SysWork_RemoveMapMark(int n);
+extern void SysWork_MarkStoryDay(void);
+extern void SysWork_SetMusic(unsigned int value);
 
 struct Bit020181d0 {
     unsigned int b0 : 1;
@@ -43,10 +43,10 @@ void func_0201819c(int *o) {
     return;
 
 mode1:
-    if (func_0201b7a0(o) != 4) {
+    if (StoryEvent_GetTrigger(o) != 4) {
         return;
     }
-    if (func_02013980() != 2) {
+    if (SysWork_GetPartOfDay() != 2) {
         return;
     }
     *(int *)(state + 0x900) |= 0x1000000;
@@ -54,13 +54,13 @@ mode1:
     return;
 
 mode2:
-    if (func_02019668() != 0x4a) {
+    if (SysWork_GetDuelist() != 0x4a) {
         return;
     }
     o[2] = 0x002b0200;
-    func_0201ab70(6);
+    SysWork_AddMapMark(6);
     *(int *)(GetSystemWork() + 0x8f8) |= 0x1000;
-    func_02018a04(0x14);
+    SysWork_SetMusic(0x14);
     return;
 
 mode3:
@@ -70,14 +70,14 @@ mode3:
     case 1:
         *(int *)(state + 0x924) = 4;
     case 4:
-        if (func_02019630() != 0x65) {
+        if (SysWork_GetPlace() != 0x65) {
             return;
         }
-        if (func_02019668() != 6) {
+        if (SysWork_GetDuelist() != 6) {
             return;
         }
         o[2] = 0x002b0300;
-        func_02018a30();
+        SysWork_ClearMusic();
         x = *(int *)(state + 0x8e0);
         x = (x & ~1) | 1;
         *(int *)(state + 0x8e0) = x;
@@ -86,7 +86,7 @@ mode3:
         if (((struct Bit020181d0 *)(state + 0x8e0))->b0 != 0) {
             return;
         }
-        if (func_020195b8() == 0) {
+        if (SysWork_GetDuelResult() == 0) {
             o[2] = 0x002b0301;
         } else {
             o[2] = 0x002b0302;
@@ -94,8 +94,8 @@ mode3:
         break;
     case 2:
         o[2] = 0x002b0303;
-        func_0201ab94(6);
-        func_0201b774();
+        SysWork_RemoveMapMark(6);
+        SysWork_MarkStoryDay();
         *(int *)(state + 0x900) &= ~0x1000000;
         *(int *)(GetSystemWork() + 0x8f8) &= ~0x1000;
         break;

@@ -1,9 +1,9 @@
-extern int func_0202e328(int unused0);
+extern int Card_IsSpirit(int unused0);
 extern int func_020300bc(int a);
 
 int func_02030808(int a) {
     int result;
-    if (func_0202e328(a)) return 0;
+    if (Card_IsSpirit(a)) return 0;
     switch (a) {
     case 0x157d:
     case 0x157e:

@@ -2,8 +2,8 @@
  * &= ~2 (bic). Then func_0202ab88(self), zero u16 @0xde/@0xe0,
  * func_0202ac98(self), return 1. */
 
-extern void func_0202ab88(void *p);
-extern void func_0202ac98(void *p);
+extern int func_0202ab88(void *p);
+extern int func_0202ac98(void *p);
 
 typedef struct Obj0202aba0 {
     char            _pad_00[0xd8];

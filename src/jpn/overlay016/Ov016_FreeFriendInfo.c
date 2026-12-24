@@ -5,10 +5,10 @@ int Ov016_FreeFriendInfo(FriendInfo *info) {
     FigureSprites *part = info->parts;
     int i;
 
-    func_02005898();
+    VBlank_ClearCallback();
     for (i = 0; i < PARTS; i++, part++) {
         if (part->files[0] != 0) {
-            func_0201eee8(part->animationBank, part->sprites, part->files);
+            SpriteSet_Free(part->animationBank, part->sprites, part->files);
             part->files[1] = 0;
             part->files[0] = 0;
         }

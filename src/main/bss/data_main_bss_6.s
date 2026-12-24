@@ -3,12 +3,12 @@
 ;
 ; 3 .bss symbols, range 0x02104f4c..0x02104f58.
 ; split from the original single-TU cluster to carve out matched symbols (fragment 1 of 5, cm-bss-convert-1).
-; data_02104f3c, just before, belongs to src/main/func_02008024.c.
+; gSaveState, just before, belongs to src/main/Save_CheckBackup.c.
 
         .bss
 
-        .global data_02104f4c
-data_02104f4c:
+        .global gSave
+gSave:
         .space 0x4
         .global data_02104f50
 data_02104f50:

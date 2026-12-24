@@ -1,9 +1,9 @@
 /* func_ov002_02217798: resolve an out-param packed (player,idx) via
- * func_ov002_0223de48(arg0,0,&local); if resolved, look up the sub-slot
+ * Ov002_IsTargetStillThere(arg0,0,&local); if resolved, look up the sub-slot
  * at row+0x30+idx*0x14 and, if its id is nonzero, copy arg0->f_8 into
  * arg1->f_8. */
 #include "ov002_core.h"
-extern int func_ov002_0223de48(void *self, int flag, int *out);
+extern int Ov002_IsTargetStillThere(void *self, int flag, int *out);
 
 struct Ov002SelfF8 {
     char _pad[8];
@@ -16,7 +16,7 @@ int func_ov002_02217798(struct Ov002SelfF8 *arg0, struct Ov002SelfF8 *arg1) {
     int player, idx;
     char *row;
     struct Ov002Slot *slot;
-    if (func_ov002_0223de48(arg0, 0, &local) == 0) {
+    if (Ov002_IsTargetStillThere(arg0, 0, &local) == 0) {
         goto done;
     }
     byte0 = (unsigned char)local;

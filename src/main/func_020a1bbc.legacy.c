@@ -3,10 +3,10 @@ typedef struct {
     char pad[0x14e4];
     Callback callback;
 } State;
-extern State *data_021a98fc;
+extern State *gMbWork;
 
 void func_020a1bbc(int a, int b, void *c) {
-    Callback callback = data_021a98fc->callback;
+    Callback callback = gMbWork->callback;
     if (callback == 0) {
         return;
     }

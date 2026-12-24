@@ -5,7 +5,7 @@ extern Ent data_ov002_022cdba8[];
 
 extern int func_ov002_0227e65c(int a);
 extern int func_ov002_02281884(int player, int id);
-extern int func_0202b95c(int id);
+extern int Card_GetDeckLimit(int id);
 
 int func_ov002_0227e77c(int arg)
 {
@@ -19,7 +19,7 @@ int func_ov002_0227e77c(int arg)
             if (func_ov002_0227e65c(i) == 0) {
                 id = p->id;
                 if (func_ov002_02281884(arg, id) == 0) {
-                    if (func_0202b95c(id) <= 1) return i;
+                    if (Card_GetDeckLimit(id) <= 1) return i;
                 }
             }
             i++;

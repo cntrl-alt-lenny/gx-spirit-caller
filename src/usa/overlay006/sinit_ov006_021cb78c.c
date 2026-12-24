@@ -1,20 +1,16 @@
-/* __sinit_ov006_021cb78c: sibling of src/overlay005/sinit_ov005_021b15dc.c.
- * See that file's header for the full template explanation. */
-
+/* Constructs gOv006_CardStore when the overlay is loaded, and registers its destructor. */
+#include "../game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern void func_ov006_021b5b24(void *obj);
-extern void func_ov006_021b5b28(void *obj);
-
-extern char data_ov006_0224f2d4[];
-extern char data_ov006_0224f328[];
+extern int gOv006_CardStoreDestructor[3];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov006_021cb78c(void) {
-    func_ov006_021b5b24(data_ov006_0224f328);
-    __register_global_object(data_ov006_0224f328, func_ov006_021b5b28, data_ov006_0224f2d4);
+    Ov006_ConstructCardStore(&gOv006_CardStore);
+    __register_global_object(&gOv006_CardStore, (void (*)(void *))Ov006_DestroyCardStore,
+        gOv006_CardStoreDestructor);
 }
 
 #pragma section INIT end

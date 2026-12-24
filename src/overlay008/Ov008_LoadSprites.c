@@ -7,10 +7,10 @@ void Ov008_LoadSprites(void) {
     SpriteSet *set = &gOv008_Shop.spriteSets[SPRITES_BUTTONS];
 
     func_0201e7e0();
-    func_0201ef90(&set->animations, &set->cells, set->sprites, TILES(BUTTONS_PICTURE),
+    SpriteSet_Load(&set->animations, &set->cells, set->sprites, TILES(BUTTONS_PICTURE),
         BUTTONS_COLOURS, ENGINE_SUB, &buttonFiles, 1, EXTENDED_PALETTE_SIZE, set->loaded);
     set = &gOv008_Shop.spriteSets[SPRITES_RARITY];
     func_0201e7e0();
-    func_0201ef90(&set->animations, &set->cells, set->sprites, TILES(RARITY_PICTURE),
+    SpriteSet_Load(&set->animations, &set->cells, set->sprites, TILES(RARITY_PICTURE),
         RARITY_COLOURS, ENGINE_SUB, &rarityFiles, 0, PALETTE_SIZE, set->loaded);
 }

@@ -8,7 +8,6 @@ typedef struct {
 
 extern void WMi_SetCallbackTable(int idx, int b);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-/* The callee reads count trailing words; this caller supplies six arguments. */
 extern int WMi_SendCommand(int arg0, unsigned short count, int arg2, int arg3, int unused4, ...);
 
 int WM_SetDCFData(int a0, const void *a1, void *a2, unsigned int a3)

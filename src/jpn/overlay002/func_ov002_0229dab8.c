@@ -4,7 +4,7 @@ struct Flags { unsigned int pad; unsigned int low:3; unsigned int offset:2; unsi
 extern int data_ov002_022cd65c[];
 extern int data_ov002_022ca288[];
 extern int data_ov002_022ca280[];
-extern struct Flags data_02104e6c;
+extern struct Flags gSave;
 void func_ov002_0229dab8(struct Point *out, struct State *s, int index) {
     struct Point p;
     int step, n, current, side, other;
@@ -31,7 +31,7 @@ void func_ov002_0229dab8(struct Point *out, struct State *s, int index) {
     if (v < 0) v = -v;
     v = (8 - v) * 3;
     p.y = data_ov002_022ca280[side == other] + (side == other ? -v : v);
-    flags = data_02104e6c.offset;
+    flags = gSave.offset;
     if (flags & 1) p.x -= 24;
     if (flags & 2) p.y -= 16;
     *out = p;

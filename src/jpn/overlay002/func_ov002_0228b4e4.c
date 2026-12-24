@@ -14,7 +14,7 @@ typedef struct {
     u16 count:8;
     u16 rest6:8;
 } Header;
-extern u16 func_ov002_0223dda4(struct node *arg0, int arg1);
+extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int func_ov002_021b58d0(struct node *arg0);
 int func_ov002_0228b4e4(Header *self, struct node *arg1) {
     int val;
@@ -25,7 +25,7 @@ int func_ov002_0228b4e4(Header *self, struct node *arg1) {
     switch (((Header *)arg1)->count) {
     default:
         for (i = 0; i < ((Header *)arg1)->count; i++) {
-            val = func_ov002_0223dda4(arg1, 0);
+            val = Ov002_GetTargetSlot(arg1, 0);
             half = (unsigned short)val;
             index = (u8)(half >> 8);
             return (val & 0xff) == self->player && index == self->index;

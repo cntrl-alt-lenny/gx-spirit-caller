@@ -1,10 +1,10 @@
 extern char data_ov002_022cf1a4[];
 
-extern int func_ov002_021b9ecc(int self, int arg1);
-extern int func_0202df78(int a, int b);
-extern int func_ov002_021bc8c8(int a, int b, int c);
-extern int func_ov002_021bc618(int arg0);
-extern int func_ov002_021bc288(int a, int b);
+extern int Ov002_GetSlotCardId(int self, int arg1);
+extern int Card_HasSameName(int a, int b);
+extern int Ov002_CanTribute(int a, int b, int c);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_IsZoneUsable(int a, int b);
 
 struct Obj0bf0 {
     char _pad0[2];
@@ -21,10 +21,10 @@ int func_ov002_02210bf0(void *r0arg, int arg1, int arg2) {
     if (obj->b0 != arg1) {
         return 0;
     }
-    if (func_0202df78(func_ov002_021b9ecc(arg1, arg2), 0xfc9) == 0) {
+    if (Card_HasSameName(Ov002_GetSlotCardId(arg1, arg2), 0xfc9) == 0) {
         return 0;
     }
-    if (func_ov002_021bc8c8(obj->b0, arg1, arg2) == 0) {
+    if (Ov002_CanTribute(obj->b0, arg1, arg2) == 0) {
         return 0;
     }
 
@@ -34,11 +34,11 @@ int func_ov002_02210bf0(void *r0arg, int arg1, int arg2) {
         }
     }
 
-    if (func_ov002_021bc618(obj->b0) == 0) {
+    if (Ov002_CountFreeMonsterZones(obj->b0) == 0) {
         if (obj->b0 != arg1) {
             return 0;
         }
-        if (func_ov002_021bc288(arg1, arg2) == 0) {
+        if (Ov002_IsZoneUsable(arg1, arg2) == 0) {
             return 0;
         }
     }

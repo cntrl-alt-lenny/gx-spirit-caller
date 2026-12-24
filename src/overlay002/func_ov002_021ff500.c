@@ -7,10 +7,10 @@ typedef struct {
 } S021ff500;
 
 extern int func_ov002_0223f6c4(S021ff500 *);
-extern int func_ov002_022536e8(int, unsigned short, int);
+extern int Ov002_CountListableCards(int, unsigned short, int);
 
-int func_ov002_021ff500(S021ff500 *p) {
+int func_ov002_021ff500(S021ff500 *p, int unused1) {
     int xorbit = p->bit0 ^ p->bit14;
     int callresult = func_ov002_0223f6c4(p);
-    return func_ov002_022536e8(xorbit, p->w0, callresult) != 0;
+    return Ov002_CountListableCards(xorbit, p->w0, callresult) != 0;
 }

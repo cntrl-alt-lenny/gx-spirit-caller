@@ -1,8 +1,8 @@
 #include <nitro/os_time.h>
 
 extern int func_020469b4(void);
-extern void *func_020498f0(void);
-extern void func_020498dc(int);
+extern void *DwcMatch_GetWork(void);
+extern void DwcMatch_SetState(int);
 extern int func_0204b0d0(int);
 extern int func_0204b134(int, int);
 extern int func_0204b850(int, int);
@@ -10,13 +10,13 @@ extern int func_0204bdc4(int);
 extern void func_0204bf44(int);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
 struct Slots { char pad[0xf4]; int slots[1]; };
-#define FIELD(type, off) (*(type *)((char *)func_020498f0() + off))
+#define FIELD(type, off) (*(type *)((char *)DwcMatch_GetWork() + off))
 int func_0204b62c(int a0, int a1, int a2) {
     if (func_020469b4() != 6) return 1;
     switch (a1) {
     case 13:
         if (FIELD(int, 0x1a0) != 8) {
-            func_020498dc(8);
+            DwcMatch_SetState(8);
             func_0204bdc4(a2);
         }
         if (func_0204b850(a0, 14) == 0) return 0;
@@ -37,9 +37,9 @@ int func_0204b62c(int a0, int a1, int a2) {
                 if (mask == FIELD(int, 0x1d8)) {
                     int i;
                     for (i = 1; i <= FIELD(unsigned char, 0xd); i++) {
-                        if (func_0204b850(((struct Slots *)func_020498f0())->slots[i], 15) == 0) return 0;
+                        if (func_0204b850(((struct Slots *)DwcMatch_GetWork())->slots[i], 15) == 0) return 0;
                     }
-                    func_020498dc(15);
+                    DwcMatch_SetState(15);
                 }
             }
         } else {

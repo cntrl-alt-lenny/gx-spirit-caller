@@ -14,9 +14,8 @@ typedef struct {
 } Header;
 extern char data_020ff96c[];
 /* Copy32's machine routine takes src, dst and byte count. */
-extern char *func_020498f0(void);
+extern char *DwcMatch_GetWork(void);
 extern char *func_02064f84(unsigned int addr, int port, char *buf);
-/* The original caller consumes r0 although the current C definition says void. */
 extern int func_02068d98(char *o, char *host, int port, void *x, int y);
 int func_0204e9b8(int command, unsigned int addr, int port, const int *values, int count) {
     int buffer[37]; /* Header followed by up to 32 values */
@@ -31,11 +30,11 @@ int func_0204e9b8(int command, unsigned int addr, int port, const int *values, i
     ((Header *)buffer)->kind = 3;
     ((Header *)buffer)->command = command;
     ((Header *)buffer)->size = count * 4;
-    ((Header *)buffer)->tag = *(u16 *)(func_020498f0() + 0x1a);
-    ((Header *)buffer)->arg1 = *(int *)(func_020498f0() + 0x1c);
-    ((Header *)buffer)->arg2 = *(int *)(func_020498f0() + 0x200);
+    ((Header *)buffer)->tag = *(u16 *)(DwcMatch_GetWork() + 0x1a);
+    ((Header *)buffer)->arg1 = *(int *)(DwcMatch_GetWork() + 0x1c);
+    ((Header *)buffer)->arg2 = *(int *)(DwcMatch_GetWork() + 0x200);
     for (i = 0; i < 5; i++) {
-        char *g = func_020498f0();
+        char *g = DwcMatch_GetWork();
         char *host = func_02064f84(addr, 0, 0);
         result = func_02068d98(*(char **)(g + 0xe4), host, port, buffer, ((Header *)buffer)->size + 0x14);
         if (result == 0) return result;

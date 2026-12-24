@@ -6,7 +6,7 @@
 void Ov008_TouchOpeningPage(void) {
     int x, y;
 
-    func_02006110(&x, &y);
+    Touch_GetPoint(&x, &y);
     if (gOv008_OpeningPage.count > OPENING_ROWS) {
         if (Ov008_IsTouched(TOUCH_UP)) {
             gOv008_Shop.buttonsDown |= BUTTON_UP;
@@ -74,7 +74,7 @@ void Ov008_TouchOpeningPage(void) {
 
     if (gOv008_OpeningPage.allOpen) {
         if (Ov008_IsTouched(TOUCH_BACK)) {
-            if (func_02006164()) {
+            if (Touch_IsPressed()) {
                 gOv008_Shop.backTouched = 1;
             }
             gOv008_Shop.buttonsDown |= BUTTON_BACK;
@@ -83,7 +83,7 @@ void Ov008_TouchOpeningPage(void) {
         }
     } else if (gOv008_OpeningPage.openingAll == 0) {
         if (Ov008_IsTouched(TOUCH_OPEN_ALL)) {
-            if (func_02006164()) {
+            if (Touch_IsPressed()) {
                 gOv008_OpeningPage.openAllTouched = 1;
             }
             gOv008_Shop.buttonsDown |= BUTTON_OPEN_ALL;
@@ -93,7 +93,7 @@ void Ov008_TouchOpeningPage(void) {
     }
     if (Ov008_HasMoreCardText()) {
         if (Ov008_IsTouched(TOUCH_NEXT_PAGE)) {
-            if (func_02006164()) {
+            if (Touch_IsPressed()) {
                 gOv008_OpeningPage.nextPage = 1;
             }
             gOv008_Shop.buttonsDown |= BUTTON_NEXT_PAGE;

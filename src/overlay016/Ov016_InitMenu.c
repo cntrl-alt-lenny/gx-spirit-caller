@@ -11,17 +11,17 @@ int Ov016_InitMenu(FriendMenu *menu) {
     int y, x;
 
     MIi_CpuClearFast(0, &gOv016_Menu, sizeof(gOv016_Menu));
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathTomodatiUeBg, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathTomodatiUeBg, 4, 0);
     load.layer = LAYER_BG3;
     load.tileOffset = 0x5c0;
     load.useExtendedPalette = 1;
     load.paletteOffset = 0;
     load.extendedSlot = 3;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
-    func_02001bc8(colours, 0, 0x7fff);
+    Palette_MakeGradient(colours, 0, 0x7fff);
     MIi_CpuCopyFast(colours, BG_PALETTE(2), PALETTE_SIZE);
     map = G2_GetBG0ScrPtr() + MAP_AT(10, 0);
     tile = 2;
@@ -33,14 +33,14 @@ int Ov016_InitMenu(FriendMenu *menu) {
         map += MAP_COLUMNS;
     }
 
-    func_0201d47c(&load);
-    load.file = func_02006c0c(gOv016_PathTomodatiSitaBg, 4, 0);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv016_PathTomodatiSitaBg, 4, 0);
     load.layer = LAYER_DB_BG3;
     load.tileOffset = 0x40;
     load.useExtendedPalette = 1;
     load.paletteOffset = 0;
     load.extendedSlot = 3;
-    func_0201e5b8(&load);
+    GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);

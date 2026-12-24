@@ -7,15 +7,15 @@
         .section .data
 
         .extern func_ov002_022483a4
-        .extern func_ov002_022481e8
+        .extern Ov002_ListCardsForSangan
         .extern func_ov002_022482c4
-        .extern func_ov002_0224834c
+        .extern Ov002_ListCardsForBigEye
         .extern func_ov002_02248934
         .extern func_ov002_022489c8
         .extern func_ov002_02248ad8
         .extern func_ov002_02248c00
         .extern func_ov002_02248a74
-        .extern func_ov002_02248c88
+        .extern Ov002_ListCardsForWitchOfTheBlackForest
         .extern func_ov002_02248fa8
         .extern func_ov002_02248d64
         .extern func_ov002_02248e78
@@ -24,246 +24,246 @@
         .extern func_ov002_022490e0
         .extern func_ov002_02249180
         .extern func_ov002_02249228
-        .extern func_ov002_022492b0
-        .extern func_ov002_02249308
-        .extern func_ov002_022493bc
-        .extern func_ov002_022494a4
+        .extern Ov002_ListCardsForAncientTelescope
+        .extern Ov002_ListCardsForSoulRelease
+        .extern Ov002_ListCardsForLastWill
+        .extern Ov002_ListCardsForPainfulChoice
         .extern func_ov002_02249730
         .extern func_ov002_02249830
         .extern func_ov002_022498c8
         .extern func_ov002_02249b40
         .extern func_ov002_0224996c
-        .extern func_ov002_02249c04
+        .extern Ov002_ListCardsForBackupSoldier
         .extern func_ov002_0224af34
         .extern func_ov002_022495cc
         .extern func_ov002_02249aa0
-        .extern func_ov002_022496a8
-        .extern func_ov002_02249a08
-        .extern func_ov002_02249cb4
-        .extern func_ov002_02249d9c
+        .extern Ov002_ListCardsForGraverobber
+        .extern Ov002_ListCardsForDustTornado
+        .extern Ov002_ListCardsForSerpentinePrincess
+        .extern Ov002_ListCardsForChosenOne
         .extern func_ov002_02249ddc
         .extern func_ov002_02249e80
-        .extern func_ov002_02249f50
+        .extern Ov002_ListCardsForInsectImitation
         .extern func_ov002_0224a038
         .extern func_ov002_0224a0fc
         .extern func_ov002_0224a1a4
         .extern func_ov002_0224a244
         .extern func_ov002_0224a498
         .extern func_ov002_0224a530
-        .extern func_ov002_0224a60c
-        .extern func_ov002_0224a690
-        .extern func_ov002_0224a86c
+        .extern Ov002_ListCardsForDarkSage
+        .extern Ov002_ListCardsForCathedralOfNobles
+        .extern Ov002_ListCardsForFoolishBurial
         .extern func_ov002_0224a2e8
         .extern func_ov002_0224a410
         .extern func_ov002_0224a92c
         .extern func_ov002_0224a9d8
-        .extern func_ov002_0224aa5c
-        .extern func_ov002_0224aae4
-        .extern func_ov002_0224ab84
-        .extern func_ov002_0224ac7c
-        .extern func_ov002_0224add0
+        .extern Ov002_ListCardsForSkullLair
+        .extern Ov002_ListCardsForMiracleDig
+        .extern Ov002_ListCardsForRopeOfLife
+        .extern Ov002_ListCardsForDramaticRescue
+        .extern Ov002_ListCardsForThePuppetMagicOfDarkRuler
         .extern func_ov002_0224afc8
-        .extern func_ov002_0224b070
+        .extern Ov002_ListCardsForTheWarriorReturningAlive
         .extern func_ov002_0224b0f8
         .extern func_ov002_0224b468
         .extern func_ov002_0224b860
         .extern func_ov002_0224b194
-        .extern func_ov002_0224b1f8
+        .extern Ov002_ListCardsForAgido
         .extern func_ov002_0224b2c8
         .extern func_ov002_0224b37c
         .extern func_ov002_0224b3b4
-        .extern func_ov002_0224b4cc
+        .extern Ov002_ListCardsForLastTurn
         .extern func_ov002_0224b5a4
-        .extern func_ov002_0224b760
+        .extern Ov002_ListCardsForPyramidTurtle
         .extern func_ov002_0224baf0
-        .extern func_ov002_0224b8e4
-        .extern func_ov002_0224ba00
-        .extern func_ov002_0224ba6c
+        .extern Ov002_ListCardsForBookOfLife
+        .extern Ov002_ListCardsForCallOfTheMummy
+        .extern Ov002_ListCardsForToonTableOfContents
         .extern func_ov002_0224bba0
-        .extern func_ov002_0224bc54
+        .extern Ov002_ListCardsForHiddenSoldiers
         .extern func_ov002_0224bcec
         .extern func_ov002_0224bd68
         .extern func_ov002_0224be54
         .extern func_ov002_0224c1bc
-        .extern func_ov002_0224bf4c
+        .extern Ov002_ListCardsForACatOfIllOmen
         .extern func_ov002_0224c078
         .extern func_ov002_0224bfd0
-        .extern func_ov002_0224c0fc
-        .extern func_ov002_0224c270
+        .extern Ov002_ListCardsForMetamorphosis
+        .extern Ov002_ListCardsForRopeOfSpirit
         .extern func_ov002_0224c358
-        .extern func_ov002_0224c400
+        .extern Ov002_ListCardsForFrontlineBase
         .extern func_ov002_0224c494
-        .extern func_ov002_0224c538
+        .extern Ov002_ListCardsForTributeDoll
         .extern func_ov002_0224c5b4
-        .extern func_ov002_0224c7dc
+        .extern Ov002_ListCardsForApprenticeMagician
         .extern func_ov002_0224c898
-        .extern func_ov002_0224c920
+        .extern Ov002_ListCardsForMagicalScientist
         .extern func_ov002_0224cb6c
-        .extern func_ov002_0224c9dc
+        .extern Ov002_ListCardsForEmblemOfDragonDestroyer
         .extern func_ov002_0224cb14
         .extern func_ov002_0224d7cc
         .extern func_ov002_0224d850
-        .extern func_ov002_0224cba8
-        .extern func_ov002_0224cc30
-        .extern func_ov002_0224ccb4
-        .extern func_ov002_0224cd30
+        .extern Ov002_ListCardsForFairyOfTheSpring
+        .extern Ov002_ListCardsForArsenalRobber
+        .extern Ov002_ListCardsForMagicalDimension
+        .extern Ov002_ListCardsForDarkScorpionMeanaeTheThorn
         .extern func_ov002_0224ce2c
-        .extern func_ov002_0224ceb0
-        .extern func_ov002_0224cf5c
-        .extern func_ov002_0224d010
+        .extern Ov002_ListCardsForPandemonium
+        .extern Ov002_ListCardsForArchfiendsRoar
+        .extern Ov002_ListCardsForRayOfHope
         .extern func_ov002_0224d0b4
         .extern func_ov002_0224d108
         .extern func_ov002_0224d204
         .extern func_ov002_0224d28c
-        .extern func_ov002_0224d33c
-        .extern func_ov002_0224d3c4
+        .extern Ov002_ListCardsForRecycle
+        .extern Ov002_ListCardsForPrimalSeed
         .extern func_ov002_0224d428
-        .extern func_ov002_0224d4e0
-        .extern func_ov002_0224d578
+        .extern Ov002_ListCardsForManjuOfTheTenThousandHands
+        .extern Ov002_ListCardsForSalvage
         .extern func_ov002_0224d630
-        .extern func_ov002_0224d6ac
+        .extern Ov002_ListCardsForJadeInsectWhistle
         .extern func_ov002_0224d730
         .extern func_ov002_0224d994
         .extern func_ov002_0224daac
-        .extern func_ov002_0224da14
-        .extern func_ov002_0224db3c
-        .extern func_ov002_0224dd08
-        .extern func_ov002_0224ddac
+        .extern Ov002_ListCardsForMonsterGate
+        .extern Ov002_ListCardsForNinjitsuArtOfTransformation
+        .extern Ov002_ListCardsForBeckoningLight
+        .extern Ov002_ListCardsForSpiritOfThePharaoh
         .extern func_ov002_0224de90
         .extern func_ov002_0224df30
         .extern func_ov002_0224dff4
-        .extern func_ov002_0224e09c
-        .extern func_ov002_0224e148
-        .extern func_ov002_0224e28c
-        .extern func_ov002_0224e1d0
+        .extern Ov002_ListCardsForNightAssailant
+        .extern Ov002_ListCardsForSoulReversal
+        .extern Ov002_ListCardsForTheFirstSarcophagus
+        .extern Ov002_ListCardsForHumanWaveTactics
         .extern func_ov002_0224e2a8
-        .extern func_ov002_0224e3a8
-        .extern func_ov002_0224e430
-        .extern func_ov002_0224e578
-        .extern func_ov002_0224e600
-        .extern func_ov002_0224e6a4
-        .extern func_ov002_0224e758
+        .extern Ov002_ListCardsForDarkFactoryOfMassProduction
+        .extern Ov002_ListCardsForAbyssalDesignator
+        .extern Ov002_ListCardsForTheGraveyardInTheFourthDimension
+        .extern Ov002_ListCardsForTwoManCellBattle
+        .extern Ov002_ListCardsForBigWaveSmallWave
+        .extern Ov002_ListCardsForMagiciansCircle
         .extern func_ov002_0224e814
-        .extern func_ov002_0224e8e4
-        .extern func_ov002_0224e96c
+        .extern Ov002_ListCardsForMonsterReincarnation
+        .extern Ov002_ListCardsForLightenTheLoad
         .extern func_ov002_0224e9cc
         .extern func_ov002_0224ea54
         .extern func_ov002_0224eca4
         .extern func_ov002_0224ed60
-        .extern func_ov002_0224edc4
-        .extern func_ov002_0224ee9c
-        .extern func_ov002_0224ef3c
-        .extern func_ov002_0224efdc
-        .extern func_ov002_0224f090
+        .extern Ov002_ListCardsForCentrifugalField
+        .extern Ov002_ListCardsForFulfillmentOfTheContract
+        .extern Ov002_ListCardsForReFusion
+        .extern Ov002_ListCardsForBeastSoulSwap
+        .extern Ov002_ListCardsForVampireGenesis
         .extern func_ov002_0224f288
         .extern func_ov002_0224f2fc
-        .extern func_ov002_0224f3b8
-        .extern func_ov002_0224f460
-        .extern func_ov002_0224f514
-        .extern func_ov002_0224f664
-        .extern func_ov002_0224f6b8
-        .extern func_ov002_0224f73c
+        .extern Ov002_ListCardsForDoubleAttack
+        .extern Ov002_ListCardsForBatteryCharger
+        .extern Ov002_ListCardsForHeroSignal
+        .extern Ov002_ListCardsForLevelConversionLab
+        .extern Ov002_ListCardsForRockBombardment
+        .extern Ov002_ListCardsForWroughtweiler
         .extern func_ov002_0224f7c4
-        .extern func_ov002_0224f828
+        .extern Ov002_ListCardsForPowerBond
         .extern func_ov002_0224f8d8
-        .extern func_ov002_0224f984
-        .extern func_ov002_0224f9f0
+        .extern Ov002_ListCardsForBubbleShuffle
+        .extern Ov002_ListCardsForFusionRecovery
         .extern func_ov002_0224fa70
-        .extern func_ov002_0224fbec
-        .extern func_ov002_0224fcac
-        .extern func_ov002_0224fd9c
+        .extern Ov002_ListCardsForDragonsMirror
+        .extern Ov002_ListCardsForSpiritualEarthArtKurogane
+        .extern Ov002_ListCardsForARivalAppears
         .extern func_ov002_0224fe40
         .extern func_ov002_0224ff5c
         .extern func_ov002_0225014c
-        .extern func_ov002_02250268
-        .extern func_ov002_022502f0
-        .extern func_ov002_022503b0
+        .extern Ov002_ListCardsForDivineSwordPhoenixBlade
+        .extern Ov002_ListCardsForLevelModulation
+        .extern Ov002_ListCardsForWaterDragon
         .extern func_ov002_02250458
-        .extern func_ov002_02250500
+        .extern Ov002_ListCardsForPotOfAvarice
         .extern func_ov002_02250588
         .extern func_ov002_02250624
         .extern func_ov002_022506d8
-        .extern func_ov002_02250774
-        .extern func_ov002_02250940
-        .extern func_ov002_02250a4c
-        .extern func_ov002_02250a5c
-        .extern func_ov002_02250c2c
-        .extern func_ov002_02250cb4
-        .extern func_ov002_02250d58
-        .extern func_ov002_0225101c
-        .extern func_ov002_022510d4
+        .extern Ov002_ListCardsForRollOut
+        .extern Ov002_ListCardsForArmedChanger
+        .extern Ov002_ListCardsForMagicalMallet
+        .extern Ov002_ListCardsForInfernoRecklessSummon
+        .extern Ov002_ListCardsForWhiteHornsD
+        .extern Ov002_ListCardsForMagnetCircleLV2
+        .extern Ov002_ListCardsForAncientGearFactory
+        .extern Ov002_ListCardsForAncientGearDrill
+        .extern Ov002_ListCardsForDamageCondenser
         .extern func_ov002_022511bc
-        .extern func_ov002_02251298
+        .extern Ov002_ListCardsForSymbolOfHeritage
         .extern func_ov002_0225139c
         .extern func_ov002_022514c8
-        .extern func_ov002_02251554
-        .extern func_ov002_02251624
+        .extern Ov002_ListCardsForDestinyHeroCaptainTenacious
+        .extern Ov002_ListCardsForDestinyHeroDreadmaster
         .extern func_ov002_022516d8
-        .extern func_ov002_0225175c
-        .extern func_ov002_02251820
-        .extern func_ov002_02251a2c
-        .extern func_ov002_022518dc
+        .extern Ov002_ListCardsForOOversoul
+        .extern Ov002_ListCardsForHEROFlash
+        .extern Ov002_ListCardsForDTime
+        .extern Ov002_ListCardsForDestinySignal
         .extern func_ov002_02251ac8
         .extern func_ov002_02251b54
         .extern func_ov002_02251c18
-        .extern func_ov002_02251c90
-        .extern func_ov002_02251d0c
-        .extern func_ov002_02251dd8
-        .extern func_ov002_02251e88
-        .extern func_ov002_02251f2c
-        .extern func_ov002_02252008
-        .extern func_ov002_022520c4
-        .extern func_ov002_02252158
-        .extern func_ov002_022522e4
-        .extern func_ov002_02252350
-        .extern func_ov002_022523bc
-        .extern func_ov002_02252470
-        .extern func_ov002_0225257c
-        .extern func_ov002_0225264c
-        .extern func_ov002_022526d0
-        .extern func_ov002_02252780
+        .extern Ov002_ListCardsForCelestialTransformation
+        .extern Ov002_ListCardsForMiraculousDescent
+        .extern Ov002_ListCardsForVehicroidConnectionZone
+        .extern Ov002_ListCardsForWonderGarage
+        .extern Ov002_ListCardsForDestinyHeroDasher
+        .extern Ov002_ListCardsForDestinyHeroFearMonger
+        .extern Ov002_ListCardsForDSpirit
+        .extern Ov002_ListCardsForDestinyMirage
+        .extern Ov002_ListCardsForFakeHero
+        .extern Ov002_ListCardsForCommonSoul
+        .extern Ov002_ListCardsForSpellCalling
+        .extern Ov002_ListCardsForFutureFusion
+        .extern Ov002_ListCardsForOverloadFusion
+        .extern Ov002_ListCardsForElementalHeroAirman
+        .extern Ov002_ListCardsForMiracleJurassicEgg
+        .extern Ov002_ListCardsForBabycerasaurus
         .extern func_ov002_0225282c
         .extern func_ov002_022528b0
-        .extern func_ov002_02252970
-        .extern func_ov002_02252a10
-        .extern func_ov002_02252a98
+        .extern Ov002_ListCardsForFossilExcavation
+        .extern Ov002_ListCardsForSurvivalInstinct
+        .extern Ov002_ListCardsForSeismicShockwave
         .extern func_ov002_02252b20
-        .extern func_ov002_02252bbc
-        .extern func_ov002_02252c44
-        .extern func_ov002_02252cb0
-        .extern func_ov002_02252d6c
-        .extern func_ov002_02252e7c
-        .extern func_ov002_02252f18
-        .extern func_ov002_02252fc0
-        .extern func_ov002_0225306c
-        .extern func_ov002_022530d4
+        .extern Ov002_ListCardsForCyberdarkDragon
+        .extern Ov002_ListCardsForRitualForegone
+        .extern Ov002_ListCardsForInstantFusion
+        .extern Ov002_ListCardsForLevelDown
+        .extern Ov002_ListCardsForAncientGearWorkshop
+        .extern Ov002_ListCardsForBurialFromADifferentDimension
+        .extern Ov002_ListCardsForReturnSoul
+        .extern Ov002_ListCardsForDestinyDraw
+        .extern Ov002_ListCardsForOverDestiny
         .extern func_ov002_0225321c
         .extern func_ov002_02259a64
         .extern func_ov002_022532a8
-        .extern func_ov002_0225ab80
-        .extern func_ov002_0225acbc
-        .extern func_ov002_0225b250
-        .extern func_ov002_0225bc64
-        .extern func_ov002_0225c010
-        .extern func_ov002_0225c0f0
-        .extern func_ov002_0225c978
-        .extern func_ov002_0225d540
-        .extern func_ov002_0225e244
-        .extern func_ov002_0225e788
-        .extern func_ov002_0225ed60
-        .extern func_ov002_02260bf8
-        .extern func_ov002_02261b5c
-        .extern func_ov002_02262650
+        .extern Ov002_StartBattlePhase
+        .extern Ov002_ChooseAttacker
+        .extern Ov002_ChooseAttackTarget
+        .extern Ov002_PayMonsterAttackCost
+        .extern Ov002_PaySpellAttackCosts
+        .extern Ov002_ResolveAttackDeclaration
+        .extern Ov002_StartDamageStep
+        .extern Ov002_ResolveDamageCalculation
+        .extern Ov002_ResolveBattleDamage
+        .extern Ov002_TriggerAfterDamageEffects
+        .extern Ov002_ResolveBattleDestruction
+        .extern Ov002_FinishAttack
+        .extern Ov002_EndBattlePhase
+        .extern Ov002_ClearFairyBoxLinks
 
         .global data_ov002_022cac38
 data_ov002_022cac38:
         .word func_ov002_022483a4
         .byte 0xd6, 0x0f, 0x00, 0x00
-        .word func_ov002_022481e8
+        .word Ov002_ListCardsForSangan
         .byte 0x0c, 0x10, 0x00, 0x00
         .word func_ov002_022482c4
         .byte 0x51, 0x10, 0x00, 0x00
-        .word func_ov002_0224834c
+        .word Ov002_ListCardsForBigEye
         .byte 0xe4, 0x10, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x38, 0x11, 0x00, 0x00
@@ -277,7 +277,7 @@ data_ov002_022cac38:
         .byte 0xa0, 0x11, 0x00, 0x00
         .word func_ov002_02248a74
         .byte 0xe4, 0x11, 0x00, 0x00
-        .word func_ov002_02248c88
+        .word Ov002_ListCardsForWitchOfTheBlackForest
         .byte 0x32, 0x12, 0x00, 0x00
         .word func_ov002_02248fa8
         .byte 0x93, 0x12, 0x00, 0x00
@@ -299,17 +299,17 @@ data_ov002_022cac38:
         .byte 0xed, 0x12, 0x00, 0x00
         .word func_ov002_02249228
         .byte 0xf4, 0x12, 0x00, 0x00
-        .word func_ov002_022492b0
+        .word Ov002_ListCardsForAncientTelescope
         .byte 0xf9, 0x12, 0x00, 0x00
-        .word func_ov002_02249308
+        .word Ov002_ListCardsForSoulRelease
         .byte 0x03, 0x13, 0x00, 0x00
         .word func_ov002_022490e0
         .byte 0x08, 0x13, 0x00, 0x00
         .word func_ov002_02248ad8
         .byte 0x15, 0x13, 0x00, 0x00
-        .word func_ov002_022493bc
+        .word Ov002_ListCardsForLastWill
         .byte 0x2f, 0x13, 0x00, 0x00
-        .word func_ov002_022494a4
+        .word Ov002_ListCardsForPainfulChoice
         .byte 0x33, 0x13, 0x00, 0x00
         .word func_ov002_02249730
         .byte 0x34, 0x13, 0x00, 0x00
@@ -333,7 +333,7 @@ data_ov002_022cac38:
         .byte 0x42, 0x13, 0x00, 0x00
         .word func_ov002_02249730
         .byte 0x59, 0x13, 0x00, 0x00
-        .word func_ov002_02249c04
+        .word Ov002_ListCardsForBackupSoldier
         .byte 0x5b, 0x13, 0x00, 0x00
         .word func_ov002_0224af34
         .byte 0x62, 0x13, 0x00, 0x00
@@ -345,23 +345,23 @@ data_ov002_022cac38:
         .byte 0x6a, 0x13, 0x00, 0x00
         .word func_ov002_022498c8
         .byte 0x79, 0x13, 0x00, 0x00
-        .word func_ov002_022496a8
+        .word Ov002_ListCardsForGraverobber
         .byte 0x7c, 0x13, 0x00, 0x00
-        .word func_ov002_02249a08
+        .word Ov002_ListCardsForDustTornado
         .byte 0x7d, 0x13, 0x00, 0x00
         .word func_ov002_02249aa0
         .byte 0x9d, 0x13, 0x00, 0x00
         .word func_ov002_02248ad8
         .byte 0xa1, 0x13, 0x00, 0x00
-        .word func_ov002_02249cb4
+        .word Ov002_ListCardsForSerpentinePrincess
         .byte 0xed, 0x13, 0x00, 0x00
-        .word func_ov002_02249d9c
+        .word Ov002_ListCardsForChosenOne
         .byte 0xf5, 0x13, 0x00, 0x00
         .word func_ov002_02249ddc
         .byte 0xfe, 0x13, 0x00, 0x00
         .word func_ov002_02249e80
         .byte 0x0b, 0x14, 0x00, 0x00
-        .word func_ov002_02249f50
+        .word Ov002_ListCardsForInsectImitation
         .byte 0x3d, 0x14, 0x00, 0x00
         .word func_ov002_0224a038
         .byte 0x45, 0x14, 0x00, 0x00
@@ -381,11 +381,11 @@ data_ov002_022cac38:
         .byte 0x68, 0x14, 0x00, 0x00
         .word func_ov002_0224a530
         .byte 0x6e, 0x14, 0x00, 0x00
-        .word func_ov002_0224a60c
+        .word Ov002_ListCardsForDarkSage
         .byte 0x6f, 0x14, 0x00, 0x00
-        .word func_ov002_0224a690
+        .word Ov002_ListCardsForCathedralOfNobles
         .byte 0x74, 0x14, 0x00, 0x00
-        .word func_ov002_0224a86c
+        .word Ov002_ListCardsForFoolishBurial
         .byte 0x76, 0x14, 0x00, 0x00
         .word func_ov002_0224a2e8
         .byte 0x80, 0x14, 0x00, 0x00
@@ -409,19 +409,19 @@ data_ov002_022cac38:
         .byte 0x8b, 0x14, 0x00, 0x00
         .word func_ov002_0224a9d8
         .byte 0x90, 0x14, 0x00, 0x00
-        .word func_ov002_0224aa5c
+        .word Ov002_ListCardsForSkullLair
         .byte 0x9c, 0x14, 0x00, 0x00
         .word func_ov002_022490e0
         .byte 0x9e, 0x14, 0x00, 0x00
-        .word func_ov002_0224aae4
+        .word Ov002_ListCardsForMiracleDig
         .byte 0xa7, 0x14, 0x00, 0x00
-        .word func_ov002_0224ab84
+        .word Ov002_ListCardsForRopeOfLife
         .byte 0xb3, 0x14, 0x00, 0x00
-        .word func_ov002_0224ac7c
+        .word Ov002_ListCardsForDramaticRescue
         .byte 0xba, 0x14, 0x00, 0x00
         .word func_ov002_022498c8
         .byte 0xc1, 0x14, 0x00, 0x00
-        .word func_ov002_0224add0
+        .word Ov002_ListCardsForThePuppetMagicOfDarkRuler
         .byte 0xc2, 0x14, 0x00, 0x00
         .word func_ov002_02249228
         .byte 0xc4, 0x14, 0x00, 0x00
@@ -431,7 +431,7 @@ data_ov002_022cac38:
         .byte 0xd0, 0x14, 0x00, 0x00
         .word func_ov002_0224afc8
         .byte 0xd2, 0x14, 0x00, 0x00
-        .word func_ov002_0224b070
+        .word Ov002_ListCardsForTheWarriorReturningAlive
         .byte 0xd7, 0x14, 0x00, 0x00
         .word func_ov002_0224b0f8
         .byte 0xdd, 0x14, 0x00, 0x00
@@ -445,7 +445,7 @@ data_ov002_022cac38:
         .byte 0xef, 0x14, 0x00, 0x00
         .word func_ov002_0224b194
         .byte 0xf6, 0x14, 0x00, 0x00
-        .word func_ov002_0224b1f8
+        .word Ov002_ListCardsForAgido
         .byte 0xf7, 0x14, 0x00, 0x00
         .word func_ov002_0224b2c8
         .byte 0xfd, 0x14, 0x00, 0x00
@@ -457,29 +457,29 @@ data_ov002_022cac38:
         .byte 0x15, 0x15, 0x00, 0x00
         .word func_ov002_0224b468
         .byte 0x1e, 0x15, 0x00, 0x00
-        .word func_ov002_0224b4cc
+        .word Ov002_ListCardsForLastTurn
         .byte 0x22, 0x15, 0x00, 0x00
         .word func_ov002_0224b5a4
         .byte 0x29, 0x15, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x2f, 0x15, 0x00, 0x00
-        .word func_ov002_0224b760
+        .word Ov002_ListCardsForPyramidTurtle
         .byte 0x31, 0x15, 0x00, 0x00
         .word func_ov002_0224b860
         .byte 0x34, 0x15, 0x00, 0x00
         .word func_ov002_0224baf0
         .byte 0x36, 0x15, 0x00, 0x00
-        .word func_ov002_0224b8e4
+        .word Ov002_ListCardsForBookOfLife
         .byte 0x3b, 0x15, 0x00, 0x00
-        .word func_ov002_0224ba00
+        .word Ov002_ListCardsForCallOfTheMummy
         .byte 0x62, 0x15, 0x00, 0x00
-        .word func_ov002_0224ba6c
+        .word Ov002_ListCardsForToonTableOfContents
         .byte 0x6a, 0x15, 0x00, 0x00
         .word func_ov002_0224baf0
         .byte 0x6d, 0x15, 0x00, 0x00
         .word func_ov002_0224bba0
         .byte 0x72, 0x15, 0x00, 0x00
-        .word func_ov002_0224bc54
+        .word Ov002_ListCardsForHiddenSoldiers
         .byte 0x79, 0x15, 0x00, 0x00
         .word func_ov002_0224bcec
         .byte 0x7a, 0x15, 0x00, 0x00
@@ -489,7 +489,7 @@ data_ov002_022cac38:
         .byte 0x8b, 0x15, 0x00, 0x00
         .word func_ov002_0224c1bc
         .byte 0x90, 0x15, 0x00, 0x00
-        .word func_ov002_0224bf4c
+        .word Ov002_ListCardsForACatOfIllOmen
         .byte 0x93, 0x15, 0x00, 0x00
         .word func_ov002_0224c078
         .byte 0x9c, 0x15, 0x00, 0x00
@@ -497,11 +497,11 @@ data_ov002_022cac38:
         .byte 0xa1, 0x15, 0x00, 0x00
         .word func_ov002_0224c078
         .byte 0xa3, 0x15, 0x00, 0x00
-        .word func_ov002_0224c0fc
+        .word Ov002_ListCardsForMetamorphosis
         .byte 0xac, 0x15, 0x00, 0x00
         .word func_ov002_0224c1bc
         .byte 0xb5, 0x15, 0x00, 0x00
-        .word func_ov002_0224c270
+        .word Ov002_ListCardsForRopeOfSpirit
         .byte 0xb6, 0x15, 0x00, 0x00
         .word func_ov002_022498c8
         .byte 0xb9, 0x15, 0x00, 0x00
@@ -517,27 +517,27 @@ data_ov002_022cac38:
         .byte 0xe0, 0x15, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0xe2, 0x15, 0x00, 0x00
-        .word func_ov002_0224c400
+        .word Ov002_ListCardsForFrontlineBase
         .byte 0xe6, 0x15, 0x00, 0x00
         .word func_ov002_0224c494
         .byte 0xed, 0x15, 0x00, 0x00
-        .word func_ov002_0224c538
+        .word Ov002_ListCardsForTributeDoll
         .byte 0x10, 0x16, 0x00, 0x00
         .word func_ov002_0224c5b4
         .byte 0x11, 0x16, 0x00, 0x00
         .word func_ov002_0224c5b4
         .byte 0x12, 0x16, 0x00, 0x00
-        .word func_ov002_0224c7dc
+        .word Ov002_ListCardsForApprenticeMagician
         .byte 0x16, 0x16, 0x00, 0x00
         .word func_ov002_0224c898
         .byte 0x19, 0x16, 0x00, 0x00
-        .word func_ov002_0224c920
+        .word Ov002_ListCardsForMagicalScientist
         .byte 0x26, 0x16, 0x00, 0x00
         .word func_ov002_02248ad8
         .byte 0x28, 0x16, 0x00, 0x00
         .word func_ov002_0224cb6c
         .byte 0x29, 0x16, 0x00, 0x00
-        .word func_ov002_0224c9dc
+        .word Ov002_ListCardsForEmblemOfDragonDestroyer
         .byte 0x2c, 0x16, 0x00, 0x00
         .word func_ov002_0224cb14
         .byte 0x30, 0x16, 0x00, 0x00
@@ -559,25 +559,25 @@ data_ov002_022cac38:
         .byte 0x5b, 0x16, 0x00, 0x00
         .word func_ov002_0224a2e8
         .byte 0x64, 0x16, 0x00, 0x00
-        .word func_ov002_0224cba8
+        .word Ov002_ListCardsForFairyOfTheSpring
         .byte 0x6b, 0x16, 0x00, 0x00
-        .word func_ov002_0224cc30
+        .word Ov002_ListCardsForArsenalRobber
         .byte 0x78, 0x16, 0x00, 0x00
-        .word func_ov002_0224ccb4
+        .word Ov002_ListCardsForMagicalDimension
         .byte 0x7d, 0x16, 0x00, 0x00
         .word func_ov002_0224c5b4
         .byte 0x7e, 0x16, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x86, 0x16, 0x00, 0x00
-        .word func_ov002_0224cd30
+        .word Ov002_ListCardsForDarkScorpionMeanaeTheThorn
         .byte 0x89, 0x16, 0x00, 0x00
         .word func_ov002_0224ce2c
         .byte 0x9f, 0x16, 0x00, 0x00
-        .word func_ov002_0224ceb0
+        .word Ov002_ListCardsForPandemonium
         .byte 0xa4, 0x16, 0x00, 0x00
-        .word func_ov002_0224cf5c
+        .word Ov002_ListCardsForArchfiendsRoar
         .byte 0xa8, 0x16, 0x00, 0x00
-        .word func_ov002_0224d010
+        .word Ov002_ListCardsForRayOfHope
         .byte 0xb9, 0x16, 0x00, 0x00
         .word func_ov002_0224a92c
         .byte 0xbc, 0x16, 0x00, 0x00
@@ -603,9 +603,9 @@ data_ov002_022cac38:
         .byte 0xcb, 0x16, 0x00, 0x00
         .word func_ov002_0224d28c
         .byte 0xd5, 0x16, 0x00, 0x00
-        .word func_ov002_0224d33c
+        .word Ov002_ListCardsForRecycle
         .byte 0xd6, 0x16, 0x00, 0x00
-        .word func_ov002_0224d3c4
+        .word Ov002_ListCardsForPrimalSeed
         .byte 0xd8, 0x16, 0x00, 0x00
         .word func_ov002_0224d428
         .byte 0xe4, 0x16, 0x00, 0x00
@@ -617,17 +617,17 @@ data_ov002_022cac38:
         .byte 0xfd, 0x16, 0x00, 0x00
         .word func_ov002_0224a2e8
         .byte 0x0c, 0x17, 0x00, 0x00
-        .word func_ov002_0224d4e0
+        .word Ov002_ListCardsForManjuOfTheTenThousandHands
         .byte 0x12, 0x17, 0x00, 0x00
         .word func_ov002_0224d428
         .byte 0x13, 0x17, 0x00, 0x00
         .word func_ov002_0224c5b4
         .byte 0x14, 0x17, 0x00, 0x00
-        .word func_ov002_0224d578
+        .word Ov002_ListCardsForSalvage
         .byte 0x15, 0x17, 0x00, 0x00
         .word func_ov002_0224d630
         .byte 0x17, 0x17, 0x00, 0x00
-        .word func_ov002_0224d6ac
+        .word Ov002_ListCardsForJadeInsectWhistle
         .byte 0x27, 0x17, 0x00, 0x00
         .word func_ov002_0224d730
         .byte 0x41, 0x17, 0x00, 0x00
@@ -643,15 +643,15 @@ data_ov002_022cac38:
         .byte 0x58, 0x17, 0x00, 0x00
         .word func_ov002_0224daac
         .byte 0x5c, 0x17, 0x00, 0x00
-        .word func_ov002_0224da14
+        .word Ov002_ListCardsForMonsterGate
         .byte 0x64, 0x17, 0x00, 0x00
         .word func_ov002_0224daac
         .byte 0x68, 0x17, 0x00, 0x00
-        .word func_ov002_0224db3c
+        .word Ov002_ListCardsForNinjitsuArtOfTransformation
         .byte 0x69, 0x17, 0x00, 0x00
-        .word func_ov002_0224dd08
+        .word Ov002_ListCardsForBeckoningLight
         .byte 0x88, 0x17, 0x00, 0x00
-        .word func_ov002_0224ddac
+        .word Ov002_ListCardsForSpiritOfThePharaoh
         .byte 0x8a, 0x17, 0x00, 0x00
         .word func_ov002_022482c4
         .byte 0x8c, 0x17, 0x00, 0x00
@@ -661,13 +661,13 @@ data_ov002_022cac38:
         .byte 0x96, 0x17, 0x00, 0x00
         .word func_ov002_0224dff4
         .byte 0x9a, 0x17, 0x00, 0x00
-        .word func_ov002_0224e09c
+        .word Ov002_ListCardsForNightAssailant
         .byte 0xa2, 0x17, 0x00, 0x00
-        .word func_ov002_0224e148
+        .word Ov002_ListCardsForSoulReversal
         .byte 0xaf, 0x17, 0x00, 0x00
-        .word func_ov002_0224e28c
+        .word Ov002_ListCardsForTheFirstSarcophagus
         .byte 0xb2, 0x17, 0x00, 0x00
-        .word func_ov002_0224e1d0
+        .word Ov002_ListCardsForHumanWaveTactics
         .byte 0xb7, 0x17, 0x00, 0x00
         .word func_ov002_0224b2c8
         .byte 0xbe, 0x17, 0x00, 0x00
@@ -701,17 +701,17 @@ data_ov002_022cac38:
         .byte 0xe6, 0x17, 0x00, 0x00
         .word func_ov002_0224e2a8
         .byte 0xf1, 0x17, 0x00, 0x00
-        .word func_ov002_0224e3a8
+        .word Ov002_ListCardsForDarkFactoryOfMassProduction
         .byte 0xf4, 0x17, 0x00, 0x00
-        .word func_ov002_0224e430
+        .word Ov002_ListCardsForAbyssalDesignator
         .byte 0xf5, 0x17, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0xf7, 0x17, 0x00, 0x00
-        .word func_ov002_0224e578
+        .word Ov002_ListCardsForTheGraveyardInTheFourthDimension
         .byte 0xf8, 0x17, 0x00, 0x00
-        .word func_ov002_0224e600
+        .word Ov002_ListCardsForTwoManCellBattle
         .byte 0xf9, 0x17, 0x00, 0x00
-        .word func_ov002_0224e6a4
+        .word Ov002_ListCardsForBigWaveSmallWave
         .byte 0x07, 0x18, 0x00, 0x00
         .word func_ov002_02248ad8
         .byte 0x0b, 0x18, 0x00, 0x00
@@ -727,7 +727,7 @@ data_ov002_022cac38:
         .byte 0x17, 0x18, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x18, 0x18, 0x00, 0x00
-        .word func_ov002_0224e758
+        .word Ov002_ListCardsForMagiciansCircle
         .byte 0x20, 0x18, 0x00, 0x00
         .word func_ov002_02249aa0
         .byte 0x21, 0x18, 0x00, 0x00
@@ -739,9 +739,9 @@ data_ov002_022cac38:
         .byte 0x3d, 0x18, 0x00, 0x00
         .word func_ov002_0224e814
         .byte 0x45, 0x18, 0x00, 0x00
-        .word func_ov002_0224e8e4
+        .word Ov002_ListCardsForMonsterReincarnation
         .byte 0x47, 0x18, 0x00, 0x00
-        .word func_ov002_0224e96c
+        .word Ov002_ListCardsForLightenTheLoad
         .byte 0x4c, 0x18, 0x00, 0x00
         .word func_ov002_0224cb14
         .byte 0x5d, 0x18, 0x00, 0x00
@@ -767,15 +767,15 @@ data_ov002_022cac38:
         .byte 0x7e, 0x18, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x7f, 0x18, 0x00, 0x00
-        .word func_ov002_0224edc4
+        .word Ov002_ListCardsForCentrifugalField
         .byte 0x80, 0x18, 0x00, 0x00
-        .word func_ov002_0224ee9c
+        .word Ov002_ListCardsForFulfillmentOfTheContract
         .byte 0x81, 0x18, 0x00, 0x00
-        .word func_ov002_0224ef3c
+        .word Ov002_ListCardsForReFusion
         .byte 0x89, 0x18, 0x00, 0x00
-        .word func_ov002_0224efdc
+        .word Ov002_ListCardsForBeastSoulSwap
         .byte 0x95, 0x18, 0x00, 0x00
-        .word func_ov002_0224f090
+        .word Ov002_ListCardsForVampireGenesis
         .byte 0x9a, 0x18, 0x00, 0x00
         .word func_ov002_0224a2e8
         .byte 0x9e, 0x18, 0x00, 0x00
@@ -789,31 +789,31 @@ data_ov002_022cac38:
         .byte 0xc5, 0x18, 0x00, 0x00
         .word func_ov002_0224f2fc
         .byte 0xcb, 0x18, 0x00, 0x00
-        .word func_ov002_0224f3b8
+        .word Ov002_ListCardsForDoubleAttack
         .byte 0xcc, 0x18, 0x00, 0x00
-        .word func_ov002_0224f460
+        .word Ov002_ListCardsForBatteryCharger
         .byte 0xd4, 0x18, 0x00, 0x00
-        .word func_ov002_0224f514
+        .word Ov002_ListCardsForHeroSignal
         .byte 0xd9, 0x18, 0x00, 0x00
-        .word func_ov002_0224f664
+        .word Ov002_ListCardsForLevelConversionLab
         .byte 0xda, 0x18, 0x00, 0x00
-        .word func_ov002_0224f6b8
+        .word Ov002_ListCardsForRockBombardment
         .byte 0xe0, 0x18, 0x00, 0x00
         .word func_ov002_0224a92c
         .byte 0xf4, 0x18, 0x00, 0x00
         .word func_ov002_0224e2a8
         .byte 0xf7, 0x18, 0x00, 0x00
-        .word func_ov002_0224f73c
+        .word Ov002_ListCardsForWroughtweiler
         .byte 0xf8, 0x18, 0x00, 0x00
         .word func_ov002_0224f7c4
         .byte 0xfe, 0x18, 0x00, 0x00
-        .word func_ov002_0224f828
+        .word Ov002_ListCardsForPowerBond
         .byte 0x00, 0x19, 0x00, 0x00
         .word func_ov002_0224f8d8
         .byte 0x07, 0x19, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x08, 0x19, 0x00, 0x00
-        .word func_ov002_0224f984
+        .word Ov002_ListCardsForBubbleShuffle
         .byte 0x0a, 0x19, 0x00, 0x00
         .word func_ov002_02249aa0
         .byte 0x18, 0x19, 0x00, 0x00
@@ -823,15 +823,15 @@ data_ov002_022cac38:
         .byte 0x1e, 0x19, 0x00, 0x00
         .word func_ov002_0224d428
         .byte 0x1f, 0x19, 0x00, 0x00
-        .word func_ov002_0224f9f0
+        .word Ov002_ListCardsForFusionRecovery
         .byte 0x20, 0x19, 0x00, 0x00
         .word func_ov002_0224fa70
         .byte 0x21, 0x19, 0x00, 0x00
-        .word func_ov002_0224fbec
+        .word Ov002_ListCardsForDragonsMirror
         .byte 0x27, 0x19, 0x00, 0x00
-        .word func_ov002_0224fcac
+        .word Ov002_ListCardsForSpiritualEarthArtKurogane
         .byte 0x2b, 0x19, 0x00, 0x00
-        .word func_ov002_0224fd9c
+        .word Ov002_ListCardsForARivalAppears
         .byte 0x35, 0x19, 0x00, 0x00
         .word func_ov002_0224fe40
         .byte 0x38, 0x19, 0x00, 0x00
@@ -839,19 +839,19 @@ data_ov002_022cac38:
         .byte 0x39, 0x19, 0x00, 0x00
         .word func_ov002_0225014c
         .byte 0x3a, 0x19, 0x00, 0x00
-        .word func_ov002_02250268
+        .word Ov002_ListCardsForDivineSwordPhoenixBlade
         .byte 0x44, 0x19, 0x00, 0x00
-        .word func_ov002_022502f0
+        .word Ov002_ListCardsForLevelModulation
         .byte 0x4f, 0x19, 0x00, 0x00
         .word func_ov002_022498c8
         .byte 0x51, 0x19, 0x00, 0x00
-        .word func_ov002_022503b0
+        .word Ov002_ListCardsForWaterDragon
         .byte 0x5c, 0x19, 0x00, 0x00
         .word func_ov002_0224c5b4
         .byte 0x6a, 0x19, 0x00, 0x00
         .word func_ov002_02250458
         .byte 0x6f, 0x19, 0x00, 0x00
-        .word func_ov002_02250500
+        .word Ov002_ListCardsForPotOfAvarice
         .byte 0x71, 0x19, 0x00, 0x00
         .word func_ov002_02249e80
         .byte 0x72, 0x19, 0x00, 0x00
@@ -863,31 +863,31 @@ data_ov002_022cac38:
         .byte 0x78, 0x19, 0x00, 0x00
         .word func_ov002_0224bd68
         .byte 0x79, 0x19, 0x00, 0x00
-        .word func_ov002_02250774
+        .word Ov002_ListCardsForRollOut
         .byte 0x7c, 0x19, 0x00, 0x00
-        .word func_ov002_02250940
+        .word Ov002_ListCardsForArmedChanger
         .byte 0x8d, 0x19, 0x00, 0x00
-        .word func_ov002_02250a4c
+        .word Ov002_ListCardsForMagicalMallet
         .byte 0x8e, 0x19, 0x00, 0x00
-        .word func_ov002_02250a5c
+        .word Ov002_ListCardsForInfernoRecklessSummon
         .byte 0x90, 0x19, 0x00, 0x00
         .word func_ov002_02249aa0
         .byte 0x96, 0x19, 0x00, 0x00
-        .word func_ov002_02250c2c
+        .word Ov002_ListCardsForWhiteHornsD
         .byte 0xa7, 0x19, 0x00, 0x00
         .word func_ov002_022498c8
         .byte 0xac, 0x19, 0x00, 0x00
-        .word func_ov002_02250cb4
+        .word Ov002_ListCardsForMagnetCircleLV2
         .byte 0xad, 0x19, 0x00, 0x00
-        .word func_ov002_02250d58
+        .word Ov002_ListCardsForAncientGearFactory
         .byte 0xae, 0x19, 0x00, 0x00
-        .word func_ov002_0225101c
+        .word Ov002_ListCardsForAncientGearDrill
         .byte 0xb1, 0x19, 0x00, 0x00
         .word func_ov002_0224c5b4
         .byte 0xb5, 0x19, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0xb6, 0x19, 0x00, 0x00
-        .word func_ov002_022510d4
+        .word Ov002_ListCardsForDamageCondenser
         .byte 0xc0, 0x19, 0x00, 0x00
         .word func_ov002_0224b468
         .byte 0xc5, 0x19, 0x00, 0x00
@@ -895,7 +895,7 @@ data_ov002_022cac38:
         .byte 0xca, 0x19, 0x00, 0x00
         .word func_ov002_0224a498
         .byte 0xd7, 0x19, 0x00, 0x00
-        .word func_ov002_02251298
+        .word Ov002_ListCardsForSymbolOfHeritage
         .byte 0xd8, 0x19, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0xdc, 0x19, 0x00, 0x00
@@ -907,21 +907,21 @@ data_ov002_022cac38:
         .byte 0xf4, 0x19, 0x00, 0x00
         .word func_ov002_0224c494
         .byte 0x03, 0x1a, 0x00, 0x00
-        .word func_ov002_02251554
+        .word Ov002_ListCardsForDestinyHeroCaptainTenacious
         .byte 0x05, 0x1a, 0x00, 0x00
-        .word func_ov002_02251624
+        .word Ov002_ListCardsForDestinyHeroDreadmaster
         .byte 0x0c, 0x1a, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x10, 0x1a, 0x00, 0x00
         .word func_ov002_022516d8
         .byte 0x12, 0x1a, 0x00, 0x00
-        .word func_ov002_0225175c
+        .word Ov002_ListCardsForOOversoul
         .byte 0x13, 0x1a, 0x00, 0x00
-        .word func_ov002_02251820
+        .word Ov002_ListCardsForHEROFlash
         .byte 0x16, 0x1a, 0x00, 0x00
-        .word func_ov002_02251a2c
+        .word Ov002_ListCardsForDTime
         .byte 0x17, 0x1a, 0x00, 0x00
-        .word func_ov002_022518dc
+        .word Ov002_ListCardsForDestinySignal
         .byte 0x1a, 0x1a, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x24, 0x1a, 0x00, 0x00
@@ -939,55 +939,55 @@ data_ov002_022cac38:
         .byte 0x2e, 0x1a, 0x00, 0x00
         .word func_ov002_02251c18
         .byte 0x31, 0x1a, 0x00, 0x00
-        .word func_ov002_02251c90
+        .word Ov002_ListCardsForCelestialTransformation
         .byte 0x36, 0x1a, 0x00, 0x00
-        .word func_ov002_02251d0c
+        .word Ov002_ListCardsForMiraculousDescent
         .byte 0x42, 0x1a, 0x00, 0x00
         .word func_ov002_0224e814
         .byte 0x5c, 0x1a, 0x00, 0x00
-        .word func_ov002_02251dd8
+        .word Ov002_ListCardsForVehicroidConnectionZone
         .byte 0x5d, 0x1a, 0x00, 0x00
-        .word func_ov002_02251e88
+        .word Ov002_ListCardsForWonderGarage
         .byte 0x61, 0x1a, 0x00, 0x00
-        .word func_ov002_02251f2c
+        .word Ov002_ListCardsForDestinyHeroDasher
         .byte 0x64, 0x1a, 0x00, 0x00
-        .word func_ov002_02252008
+        .word Ov002_ListCardsForDestinyHeroFearMonger
         .byte 0x6a, 0x1a, 0x00, 0x00
-        .word func_ov002_022520c4
+        .word Ov002_ListCardsForDSpirit
         .byte 0x6b, 0x1a, 0x00, 0x00
-        .word func_ov002_02252158
+        .word Ov002_ListCardsForDestinyMirage
         .byte 0x6c, 0x1a, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x76, 0x1a, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0x7b, 0x1a, 0x00, 0x00
-        .word func_ov002_022522e4
+        .word Ov002_ListCardsForFakeHero
         .byte 0x7c, 0x1a, 0x00, 0x00
-        .word func_ov002_02252350
+        .word Ov002_ListCardsForCommonSoul
         .byte 0x7d, 0x1a, 0x00, 0x00
-        .word func_ov002_022523bc
+        .word Ov002_ListCardsForSpellCalling
         .byte 0x7e, 0x1a, 0x00, 0x00
-        .word func_ov002_02252470
+        .word Ov002_ListCardsForFutureFusion
         .byte 0x7f, 0x1a, 0x00, 0x00
-        .word func_ov002_0225257c
+        .word Ov002_ListCardsForOverloadFusion
         .byte 0x80, 0x1a, 0x00, 0x00
-        .word func_ov002_0225264c
+        .word Ov002_ListCardsForElementalHeroAirman
         .byte 0x8d, 0x1a, 0x00, 0x00
-        .word func_ov002_022526d0
+        .word Ov002_ListCardsForMiracleJurassicEgg
         .byte 0x8f, 0x1a, 0x00, 0x00
-        .word func_ov002_02252780
+        .word Ov002_ListCardsForBabycerasaurus
         .byte 0x97, 0x1a, 0x00, 0x00
         .word func_ov002_0225282c
         .byte 0x98, 0x1a, 0x00, 0x00
         .word func_ov002_022528b0
         .byte 0x9b, 0x1a, 0x00, 0x00
-        .word func_ov002_02252970
+        .word Ov002_ListCardsForFossilExcavation
         .byte 0xa1, 0x1a, 0x00, 0x00
         .word func_ov002_0224d630
         .byte 0xa2, 0x1a, 0x00, 0x00
-        .word func_ov002_02252a10
+        .word Ov002_ListCardsForSurvivalInstinct
         .byte 0xa9, 0x1a, 0x00, 0x00
-        .word func_ov002_02252a98
+        .word Ov002_ListCardsForSeismicShockwave
         .byte 0xae, 0x1a, 0x00, 0x00
         .word func_ov002_02252b20
         .byte 0xaf, 0x1a, 0x00, 0x00
@@ -995,7 +995,7 @@ data_ov002_022cac38:
         .byte 0xb0, 0x1a, 0x00, 0x00
         .word func_ov002_02252b20
         .byte 0xb1, 0x1a, 0x00, 0x00
-        .word func_ov002_02252bbc
+        .word Ov002_ListCardsForCyberdarkDragon
         .byte 0xd6, 0x1a, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0xd7, 0x1a, 0x00, 0x00
@@ -1005,27 +1005,27 @@ data_ov002_022cac38:
         .byte 0xdd, 0x1a, 0x00, 0x00
         .word func_ov002_022483a4
         .byte 0xf4, 0x1a, 0x00, 0x00
-        .word func_ov002_02252c44
+        .word Ov002_ListCardsForRitualForegone
         .byte 0xf5, 0x1a, 0x00, 0x00
-        .word func_ov002_02252cb0
+        .word Ov002_ListCardsForInstantFusion
         .byte 0xf9, 0x1a, 0x00, 0x00
         .word func_ov002_02249180
         .byte 0xfb, 0x1a, 0x00, 0x00
-        .word func_ov002_02252d6c
+        .word Ov002_ListCardsForLevelDown
         .byte 0x17, 0x1b, 0x00, 0x00
-        .word func_ov002_02252e7c
+        .word Ov002_ListCardsForAncientGearWorkshop
         .byte 0x1d, 0x1b, 0x00, 0x00
-        .word func_ov002_02252f18
+        .word Ov002_ListCardsForBurialFromADifferentDimension
         .byte 0x1f, 0x1b, 0x00, 0x00
         .word func_ov002_022516d8
         .byte 0x22, 0x1b, 0x00, 0x00
-        .word func_ov002_02252fc0
+        .word Ov002_ListCardsForReturnSoul
         .byte 0x25, 0x1b, 0x00, 0x00
         .word func_ov002_022498c8
         .byte 0x26, 0x1b, 0x00, 0x00
-        .word func_ov002_0225306c
+        .word Ov002_ListCardsForDestinyDraw
         .byte 0x27, 0x1b, 0x00, 0x00
-        .word func_ov002_022530d4
+        .word Ov002_ListCardsForOverDestiny
         .byte 0x44, 0x1b, 0x00, 0x00
         .word func_ov002_0224b468
         .byte 0x53, 0x1b, 0x00, 0x00
@@ -1039,20 +1039,20 @@ data_ov002_022cac38:
         .byte 0xff, 0xff, 0x00, 0x00
         .word func_ov002_022532a8
 
-        .global data_ov002_022cb86c
-data_ov002_022cb86c:
-        .word func_ov002_0225ab80
-        .word func_ov002_0225acbc
-        .word func_ov002_0225b250
-        .word func_ov002_0225bc64
-        .word func_ov002_0225c010
-        .word func_ov002_0225c0f0
-        .word func_ov002_0225c978
-        .word func_ov002_0225d540
-        .word func_ov002_0225e244
-        .word func_ov002_0225e788
-        .word func_ov002_0225ed60
-        .word func_ov002_02260bf8
-        .word func_ov002_02261b5c
-        .word func_ov002_02262650
+        .global gOv002_BattleSteps
+gOv002_BattleSteps:
+        .word Ov002_StartBattlePhase
+        .word Ov002_ChooseAttacker
+        .word Ov002_ChooseAttackTarget
+        .word Ov002_PayMonsterAttackCost
+        .word Ov002_PaySpellAttackCosts
+        .word Ov002_ResolveAttackDeclaration
+        .word Ov002_StartDamageStep
+        .word Ov002_ResolveDamageCalculation
+        .word Ov002_ResolveBattleDamage
+        .word Ov002_TriggerAfterDamageEffects
+        .word Ov002_ResolveBattleDestruction
+        .word Ov002_FinishAttack
+        .word Ov002_EndBattlePhase
+        .word Ov002_ClearFairyBoxLinks
         .byte 0x00, 0x00, 0x00, 0x00

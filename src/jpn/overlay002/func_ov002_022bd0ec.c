@@ -1,10 +1,10 @@
-extern int func_020371b8(int a, int b, int c, int d);
+extern int Sound_PlayEffect(int a, int b, int c, int d);
 
 int func_ov002_022bd0ec(char *self) {
     int state = *(int *)(self + 0xc60);
     switch (state) {
     case 0:
-        func_020371b8(0x33, -1, 0, 1);
+        Sound_PlayEffect(0x33, -1, 0, 1);
         *(int *)(self + 0xce0) = *(int *)(self + 0xc58);
         *(int *)(self + 0xcdc) = 0;
         *(int *)(self + 0xc60) = 1;

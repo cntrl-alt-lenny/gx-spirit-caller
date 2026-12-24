@@ -6,7 +6,7 @@
 
 #include "../game/ov010_core.h"
 
-extern void Ov010_DestructPuzzles(void *obj);
+extern void *Ov010_DestructPuzzles(void *obj);
 
 extern char gOv010_Puzzles[];
 extern char gOv010_PuzzlesDestructor[];

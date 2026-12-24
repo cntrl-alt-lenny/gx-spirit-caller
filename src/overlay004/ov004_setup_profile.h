@@ -42,12 +42,12 @@ typedef struct {
 #define PROFILE_EMPTY 0xff
 
 /* The working copy of the connection being set up. */
-extern WifiProfile *func_ov004_021f8b00(void);
+extern WifiProfile *Ov004_GetProfile(void);
 /* Status of a stored connection. */
-extern int func_ov004_021f86a8(int slot);
+extern int Ov004_GetSlotStatus(int index);
 /* Loads a stored connection into the working copy. */
-extern void func_ov004_021f85c0(int slot);
+extern void Ov004_LoadProfile(int index);
 /* Erases a stored connection. */
-extern void func_ov004_021f8254(int slot);
+extern void Ov004_EraseSlot(int index);
 
 #endif

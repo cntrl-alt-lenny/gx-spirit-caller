@@ -18,8 +18,8 @@ Allocator gOv010_Allocator = {0};
 AnimationControl gOv010_AnimationControl = {0};         /* set up, but not used */
 Scene gOv010_Scene = {0};
 
-extern int func_02000ef8(void);             /* goes back to the scene before; 0: there is none */
-extern void func_020057c0(SceneStep scene); /* the scene to run from now on */
+extern int Scene_ReturnToPrevious(void);             /* goes back to the scene before; 0: there is none */
+extern void Scene_SetFunction(SceneStep scene); /* the scene to run from now on */
 
 int Ov010_StartScene(int mode) {
     u32 value;
@@ -29,7 +29,7 @@ int Ov010_StartScene(int mode) {
     REG_BLDCNT = 0;
     Fill32(0, &gOv010_Scene, sizeof(Scene));
     NNS_FndInitAllocatorForExpHeap(&gOv010_Allocator, data_02104e3c.heap, 4);
-    func_02005910();
+    Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cba8();
@@ -62,15 +62,15 @@ int Ov010_StartScene(int mode) {
     control[3] = value;
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | MAPPING_1D;
     REG_DISPCNT &= ~BITMAP_MAPPING_MASK;
-    func_02005be0(ENGINE_MAIN);
+    SpriteList_Create(ENGINE_MAIN);
     NNS_G2dInitOamManagerModule();
     func_0207f050(&gOv010_Scene.sprites, 0, 128, 0);
     NNS_G2dInitAnimCtrl(&gOv010_AnimationControl);
-    func_02001a14(15);
-    func_0202ada4(gOv010_Scene.gameText);
-    gOv010_Scene.gameText[0] = data_02104e6c.language;
-    func_0202adc8(gOv010_Scene.gameText[0]);
-    gOv010_Scene.cardPage = func_0202c8e8();
+    Text_LoadHalfWidthFonts(15);
+    CardData_SetWork(gOv010_Scene.gameText);
+    gOv010_Scene.gameText[0] = gSave.language;
+    CardData_Load(gOv010_Scene.gameText[0]);
+    gOv010_Scene.cardPage = CardText_GetState();
     gOv010_Scene.mode = mode;
     switch (mode) {
     case MODE_TUTORIAL:
@@ -210,7 +210,7 @@ int Ov010_FadeOut(void) {
 }
 
 int Ov010_FinishScene(void) {
-    func_0202aeec();
+    CardData_Free();
     switch (gOv010_Scene.mode) {
     case MODE_TUTORIAL:
         Ov010_FinishTutorial();
@@ -221,26 +221,26 @@ int Ov010_FinishScene(void) {
     case MODE_3:
         break;
     }
-    func_02001b84();
-    func_020068fc();
+    Text_FreeFonts();
+    Memory_FreeGroups();
     return 1;
 }
 
 /* Runs the step whose turn it is. After the last one it starts the scene that follows, or goes back
  * to the one before; returns 1 when there is none. */
 int Ov010_RunSteps(SceneStep *steps) {
-    SceneStep step = steps[data_02103fcc.step];
+    SceneStep step = steps[gSharedState.step];
 
     if (step) {
         if (step()) {
-            data_02103fcc.step++;
+            gSharedState.step++;
         }
         return 0;
     }
     if (gOv010_Scene.next) {
-        data_02103fcc.duelStep = 0;
-        func_020057c0(gOv010_Scene.next);
+        gSharedState.duelStep = 0;
+        Scene_SetFunction(gOv010_Scene.next);
         return 0;
     }
-    return !func_02000ef8();
+    return !Scene_ReturnToPrevious();
 }

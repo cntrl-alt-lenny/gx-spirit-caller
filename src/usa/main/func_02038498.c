@@ -1,4 +1,4 @@
-extern unsigned char data_0219b200[];
+extern unsigned char gSound[];
 
 int func_02038498(int id, int mode) {
     int count;
@@ -7,7 +7,7 @@ int func_02038498(int id, int mode) {
     unsigned char *p;
     int i;
     int sum;
-    p = *(unsigned char **)(data_0219b200 + 0x4c);
+    p = *(unsigned char **)(gSound + 0x4c);
     if (p == 0) return -1;
     key = (unsigned short)id;
     count = 0;

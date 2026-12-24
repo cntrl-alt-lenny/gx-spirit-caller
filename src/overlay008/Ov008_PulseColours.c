@@ -4,7 +4,7 @@
  * argument. */
 void Ov008_PulseColours(u16 *dest, const u16 *colours, int count, int unused) {
     int i;
-    int phase = data_021040ac.frame & 63;
+    int phase = gSharedState.frame & 63;
 
     for (i = 0; i < count; i++) {
         u16 red, green, blue;

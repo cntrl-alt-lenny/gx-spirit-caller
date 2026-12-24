@@ -11,8 +11,8 @@ typedef struct Fragment {
     u8 *payload, *buffer;
 } Fragment;
 extern Fragment data_0219f458[8];
-extern void *(*data_0219ee00)(u32);
-extern void (*data_0219ee2c)(void *);
+extern void *(*gCpsAlloc)(u32);
+extern void (*gCpsFree)(void *);
 extern void func_02094688(const void *src, void *dst, unsigned int length);
 static inline u16 swap16(int x) { return (x >> 8) | (x << 8); }
 u8 *check_frag(u8 *packet, int *complete)
@@ -39,7 +39,7 @@ u8 *check_frag(u8 *packet, int *complete)
     if (i == 8) {
         if (!empty || total > 0x1000) return 0;
         entry = empty;
-        empty->buffer = data_0219ee00(header + 0x100e);
+        empty->buffer = gCpsAlloc(header + 0x100e);
         if (!empty->buffer) return 0;
         empty->address = address;
         empty->id = id;
@@ -50,7 +50,7 @@ u8 *check_frag(u8 *packet, int *complete)
     }
     if (entry->count == 8 || total > 0x1000) {
         entry->count = 0;
-        data_0219ee2c(entry->buffer);
+        gCpsFree(entry->buffer);
         return 0;
     }
     last = offset + ((size + 7) >> 3);

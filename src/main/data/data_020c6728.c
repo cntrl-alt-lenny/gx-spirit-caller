@@ -1,7 +1,7 @@
 /* data_020c6728 (28 bytes, 4-aligned): string constant.
  * "Disconnected from Parent\n" (25 chars + NUL, zero-padded to 28 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_0201fdc4 (relocs.txt from:0x0201ff24 kind:load
+ * Reader(s): Wh_OnChildEvent (relocs.txt from:0x0201ff24 kind:load
  * to:0x020c6728).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6728-0x020c6744.

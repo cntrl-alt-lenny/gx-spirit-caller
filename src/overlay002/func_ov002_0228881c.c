@@ -8,7 +8,7 @@ typedef struct {
     unsigned short pad2 : 4;
 } Entry;
 
-extern int data_ov002_022cd3f4[];
+extern int gOv002_Battle[];
 
 int func_ov002_0228881c(Entry *p)
 {
@@ -16,7 +16,7 @@ int func_ov002_0228881c(Entry *p)
         return 0;
     }
     if ((unsigned short)(p->kind + 0xffee) <= 1) {
-        return data_ov002_022cd3f4[2];
+        return gOv002_Battle[2];
     }
     return data_ov002_022cf16c.phase == 5;
 }

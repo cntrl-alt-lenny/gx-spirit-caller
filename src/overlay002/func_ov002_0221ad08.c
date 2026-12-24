@@ -9,12 +9,12 @@ struct Self {
 };
 
 extern int func_ov002_02257594(void *arg0, int arg1);
-extern int func_ov002_021de4b0(int arg0, int arg1, int arg2);
+extern int Ov002_DestroySlot(int arg0, int arg1, int arg2);
 int func_ov002_0221ad08(struct Self *self, int arg1) {
  Ov002CardWord *slot = &data_ov002_022cf16c.players[self->side & 1].slots[self->index].card;
  if (self->value != slot->player + (slot->index << 1)) return 0;
  if (data_ov002_022cf16c.players[self->side & 1].slots[self->index].active == 0) return 0;
  if (func_ov002_02257594(self, arg1) == 0) return 0;
- func_ov002_021de4b0((int)self, self->flag, self->field);
+ Ov002_DestroySlot((int)self, self->flag, self->field);
  return 0;
 }

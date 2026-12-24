@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov005_021b1798 = 0xb882b782;
+int gOv005_KanaSu = 0xb882b782;

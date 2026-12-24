@@ -12,7 +12,7 @@ void Ov016_DrawNumber(char *tiles, int number) {
         x = 1;
     }
     OS_SPrintf(text, gOv016_CountFormat, number);
-    func_02001d0c(&data_02102c90, 2, 2);
-    func_02004f58(&data_02102c90, text, buffer, x, 2, 10);
+    Text_InitArea(&gTextState, 2, 2);
+    Text_Draw(&gTextState, text, buffer, x, 2, 10);
     MIi_CpuCopyFast(buffer, tiles, sizeof(buffer));
 }

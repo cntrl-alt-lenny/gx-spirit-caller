@@ -6,7 +6,7 @@ struct Ctx { char pad[0xcec]; int w; };
 union Param { u32 value; struct { u32 amount:9; u32 player:1; u32 rest:22; } b; };
 extern char data_ov002_022cf08c[];
 extern struct Ctx data_ov002_022d008c;
-extern void func_ov002_021d8fd0(int flag, int arg1, int arg2);
+extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
 extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
 int func_ov002_022550ec(void)
 {
@@ -25,7 +25,7 @@ int func_ov002_022550ec(void)
             amount = p->w3c;
             if (id == 0x1403 && amount != 0) {
                 u32 f;
-                func_ov002_021d8fd0(player, j, 0);
+                Ov002_QueueSetSlotCounter(player, j, 0);
                 f = p->w40;
                 if (p->h38 & ~((f >> 6) & 1) & ~(((f >> 1) | (f >> 2)) & 1)) {
                     param.b.player = player;

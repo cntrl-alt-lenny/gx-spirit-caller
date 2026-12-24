@@ -1,0 +1,30 @@
+#include "../game/ov002_duel.h"
+
+struct Obj { u16 a; u16 b : 1; u16 pad : 15; };
+
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int func_ov002_021c97ac(int a, int b, int c);
+extern int Ov002_GoesToGrave(int a);
+extern void Ov002_QueueCommand(u16 a, u16 b, u16 c, u16 d);
+extern void Ov002_QueueShowTargetAtDeckTop(int a);
+extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_QueueFlipDeckTopDisplay(int a);
+int Ov002_ResolveDestinyHeroDiamondDude(struct Obj *p) {
+    int id, n;
+    if (data_ov002_022cf08c.players[p->b & 1].deckCount) {
+        Ov002CardWord *v = data_ov002_022cf08c.players[p->b & 1].deck;
+        id = v->id;
+        n = v->index * 2 + v->player;
+        if (func_ov002_021c97ac(p->b, 13, 0) == 0) Ov002_QueueFlipDeckTopDisplay(p->b);
+        Ov002_QueueShowTargetAtDeckTop(p->b);
+        if (Card_GetType(id) == 22 && Card_GetIcon(id) == 0) {
+            Ov002_SendDeckTopToGrave(p->b, 1, 1);
+            if (Ov002_GoesToGrave(n)) Ov002_AddPlayerEffect(p->b, p->a, 0x21, (u16)n);
+        } else {
+            Ov002_QueueCommand((u16)((p->b ? 0x8000 : 0) | 0x57), 13, (u16)n, 1);
+        }
+    }
+    return 0;
+}

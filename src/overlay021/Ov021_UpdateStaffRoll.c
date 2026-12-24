@@ -14,7 +14,7 @@ int Ov021_UpdateStaffRoll(StaffRoll *roll) {
         break;
     case ROLL_SCROLL:
         Ov021_ScrollStaffRoll(roll);
-        if (func_020215d8(roll->script) == 0) {
+        if (Script_IsOpen(roll->script) == 0) {
             roll->script = 0;
             roll->state = ROLL_OVER;
             roll->timer = 0;

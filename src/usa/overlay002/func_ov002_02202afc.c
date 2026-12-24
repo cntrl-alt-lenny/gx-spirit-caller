@@ -7,7 +7,7 @@ struct FbSelf {
     u16 kind : 6;
 };
 
-extern char data_ov002_022cd314[];
+extern char gOv002_Battle[];
 
 int func_ov002_02202afc(struct FbSelf *self, struct FbSelf *arg1) {
     struct Ov002Slot *slot;
@@ -21,9 +21,9 @@ int func_ov002_02202afc(struct FbSelf *self, struct FbSelf *arg1) {
         goto fail;
 
     {
-        int f0v = *(int *)(data_ov002_022cd314 + 0);
-        f4 = *(int *)(data_ov002_022cd314 + 4);
-        idx = *(int *)(data_ov002_022cd314 + 0x20);
+        int f0v = *(int *)(gOv002_Battle + 0);
+        f4 = *(int *)(gOv002_Battle + 4);
+        idx = *(int *)(gOv002_Battle + 0x20);
 
         if (f0v != (1 - self->b0))
             goto fail;

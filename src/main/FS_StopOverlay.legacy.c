@@ -9,7 +9,7 @@
  *     bx    lr
  */
 
-extern int FS_EndOverlay(int x);
+extern void FS_EndOverlay(int x);
 
 int FS_StopOverlay(int x) {
     FS_EndOverlay(x);

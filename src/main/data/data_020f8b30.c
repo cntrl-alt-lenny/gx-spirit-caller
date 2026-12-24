@@ -5,9 +5,9 @@
  * matches sibling data_020f85d0.c (different pointer targets).
  * Consumer: src/overlay009/Ov009_InitKeypad.c:7,12,24
  * (already-matched C):
- *     extern int func_020211c8(void *);
+ *     extern int Script_Open(void *);
  *     extern char data_020f8b30[];
- *     o[11] = func_020211c8(data_020f8b30);
+ *     o[11] = Script_Open(data_020f8b30);
  * Cross-module reloc: config/eur/arm9/overlays/ov009/relocs.txt:147
  *   `from:0x021ab8c0 kind:load to:0x020f8b30 module:main`.
  * Entry pointers all confirmed real relocs (config/eur/arm9/relocs.txt:

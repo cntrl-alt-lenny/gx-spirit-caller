@@ -4,15 +4,15 @@ struct Self { u16 code; struct { u16 side:1; u16 rest:15; } flags; };
 struct State { char pad[0x48c]; void *current; char pad2[0x128]; int step; };
 extern struct State data_ov002_022ce1a8;
 
-extern int func_0202b0ac(int a0);
+extern int Card_GetName(int a0);
 extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_0223dbd0(struct Self *self, int side, int slot);
+extern void Ov002_AddTarget(struct Self *self, int side, int slot);
 extern int func_ov002_02240dfc(int a, int b, int c);
 extern int func_ov002_02240e14(void *a, int b, int c);
 extern int func_ov002_02240e5c(void *arg0, int arg1, int arg2);
-extern void func_ov002_02259274(int arg0, int arg1, int arg2);
-extern int func_ov002_0225930c(void);
-extern void func_ov002_0229cd4c(char *dest, int format, int value);
+extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetPicked(void);
+extern void Ov002_FormatText(char *dest, int format, int value);
 int func_ov002_02240ea0(struct Self *self, u16 *arg) {
     int callback;
     char buffer[256];
@@ -23,15 +23,15 @@ int func_ov002_02240ea0(struct Self *self, u16 *arg) {
     }
     switch (data_ov002_022ce1a8.step) {
     case 0:
-        func_ov002_0229cd4c(buffer, 0x8a, func_0202b0ac(*arg));
+        Ov002_FormatText(buffer, 0x8a, Card_GetName(*arg));
         func_ov002_021ae320(self->flags.side, (int)buffer);
         data_ov002_022ce1a8.current = arg;
-        func_ov002_02259274(self->flags.side, self->code, callback);
+        Ov002_StartSlotSelection(self->flags.side, self->code, callback);
         data_ov002_022ce1a8.step++;
         return 0;
     case 1:
-        if (func_ov002_0225930c()) {
-            func_ov002_0223dbd0(self, data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
+        if (Ov002_IsTargetPicked()) {
+            Ov002_AddTarget(self, data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
             data_ov002_022ce1a8.step++;
             return 0;
         } else {

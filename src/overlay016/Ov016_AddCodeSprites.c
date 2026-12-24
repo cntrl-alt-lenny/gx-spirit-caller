@@ -19,7 +19,7 @@ enum {
 #define CURSOR_BIG (ATTR2_PALETTE(4) | 0x2b8)
 
 #define ADD_SPRITE(engine) \
-    MIi_CpuCopy16(&sprite, func_02005dac((engine), 0), SPRITE_SIZE)
+    MIi_CpuCopy16(&sprite, SpriteList_Add((engine), 0), SPRITE_SIZE)
 
 /* Adds the sprites of both screens: the two codes with a cursor, and the keys. */
 int Ov016_AddCodeSprites(CodeInput *input) {
@@ -35,12 +35,12 @@ int Ov016_AddCodeSprites(CodeInput *input) {
     Ov016_AddCodeSpriteAt(input, 2, -1, 13, 45, 0, 0);
     Ov016_AddCodeSpriteAt(input, 1, -1, 13, 116, 0, 0);
     frame = FRAME_L;
-    if ((data_02104bac.held & KEY_L) && blocked == 0) {
+    if ((gKeys.held & KEY_L) && blocked == 0) {
         frame = FRAME_L_PRESSED;
     }
     Ov016_AddCodeSpriteAt(input, 0, frame, 6, 144, 0, 0);
     frame = FRAME_R;
-    if ((data_02104bac.held & KEY_R) && blocked == 0) {
+    if ((gKeys.held & KEY_R) && blocked == 0) {
         frame = FRAME_R_PRESSED;
     }
     Ov016_AddCodeSpriteAt(input, 0, frame, 236, 144, 0, 0);
@@ -71,13 +71,13 @@ int Ov016_AddCodeSprites(CodeInput *input) {
     }
     Ov016_AddSprite(&gOv016_Menu, 0, frame, button);
     button = &gOv016_OkButton;
-    frame = data_02104f4c.language == LANGUAGE_JAPANESE ? FRAME_OK_JAPANESE : FRAME_OK;
+    frame = gSave.language == LANGUAGE_JAPANESE ? FRAME_OK_JAPANESE : FRAME_OK;
     if (Ov016_IsTouchInRect(button) && blocked == 0) {
         frame++;
     }
     Ov016_AddSprite(&gOv016_Menu, 0, frame, button);
     button = &gOv016_EraseAllButton;
-    n = data_02104f4c.language;
+    n = gSave.language;
     frame = n == LANGUAGE_JAPANESE ? FRAME_ERASE_ALL_JAPANESE : FRAME_ERASE_ALL + n * 2;
     if (Ov016_IsTouchInRect(button) && blocked == 0) {
         frame++;
@@ -93,7 +93,7 @@ int Ov016_AddCodeSprites(CodeInput *input) {
     }
 
     /* The cursor around the chosen key. That of the OK button is the tall one, made longer. */
-    if (func_020061ac() == 0 && blocked == 0) {
+    if (Touch_IsHeldRaw() == 0 && blocked == 0) {
         n = Ov016_GetKeyButton(input, Ov016_GetChosenKey(input));
         button = gOv016_CodeButtons + n;
         if (n == BUTTON_OK) {

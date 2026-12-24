@@ -7,10 +7,10 @@ extern int data_ov002_022cd744[];
 
 extern int func_02030608(int a);
 extern void func_ov002_021ae638(int p, unsigned int b, unsigned int c);
-extern void func_ov002_021d479c(u16 a, u16 b, u16 c, u16 d);
-extern int func_ov002_021deb84(int a, int b);
-extern void func_ov002_021e276c(int player, int a, int b, int c);
-extern int func_ov002_021e286c(int a);
+extern void Ov002_QueueCommand(u16 a, u16 b, u16 c, u16 d);
+extern int Ov002_TributeOwnSlots(int a, int b);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_QueueDeckShuffle(int a);
 extern int func_ov002_022768b4(int a);
 extern int func_ov002_02278780(void);
 extern int func_ov002_022862cc(int a,int b,int c,int d,int e,int f);
@@ -32,18 +32,18 @@ int func_ov002_022796ec(void) {
    s->mode = data_ov002_022cf16c.dialogResult;
    if(s->mode == 0) s->active = 1;
   }
-  if(s->active) func_ov002_021d479c((s->player ? 0x8000 : 0) | 0x60,s->card,s->mode,6);
+  if(s->active) Ov002_QueueCommand((s->player ? 0x8000 : 0) | 0x60,s->card,s->mode,6);
   mask=0;
   s->distinct=0;
   for(i=0;i<s->count;i++) {
-   func_ov002_021d479c((u16)(((s->list[i]&0xff) ? 0x8000 : 0) | 0x4a),(unsigned char)(s->list[i]>>8),0,0);
+   Ov002_QueueCommand((u16)(((s->list[i]&0xff) ? 0x8000 : 0) | 0x4a),(unsigned char)(s->list[i]>>8),0,0);
    if(i==0 || s->list[i] != s->list[i-1]) s->distinct++;
   }
   for(i=0;i<s->count;i++) {
    u16 v=s->list[i];
    mask |= 1 << (((v>>8)&0xff) + ((int)(unsigned char)v<<4));
   }
-  func_ov002_021deb84(s->player,mask);
+  Ov002_TributeOwnSlots(s->player,mask);
   data_ov002_022cd318.phase++;
   return 0;
  }
@@ -51,7 +51,7 @@ int func_ov002_022796ec(void) {
   u16 amount;
 
   if(s->savedCard==0x1578 || s->savedCard==0x1a92) {
-   func_ov002_021e276c(s->player,(u16)s->card,1,0);
+   Ov002_AddPlayerEffect(s->player,(u16)s->card,1,0);
    s->player ^= 1;
   }
   amount=0;
@@ -68,7 +68,7 @@ int func_ov002_022796ec(void) {
    int slot=s->slot;
    int flag=s->active;
    int kind=s->mode;
-   func_ov002_021d479c(0x2d,(u16)((side&1)|((slot&31)<<1)|0x40|((flag&1)<<14)|((kind&1)<<15)),(u16)s->index,amount);
+   Ov002_QueueCommand(0x2d,(u16)((side&1)|((slot&31)<<1)|0x40|((flag&1)<<14)|((kind&1)<<15)),(u16)s->index,amount);
   }  if(func_02030608(s->card)) data_ov002_022cd300.phase=3;
   else data_ov002_022cd300.phase=8;
   return 0;
@@ -79,7 +79,7 @@ int func_ov002_022796ec(void) {
   if(func_ov002_02278780()) {
    switch(s->card) {
    case 0x112e: case 0x128c: case 0x196b: case 0x196c: case 0x196d: case 0x196e:
-    func_ov002_021e286c(s->player);
+    Ov002_QueueDeckShuffle(s->player);
    }
    return 1;
   }

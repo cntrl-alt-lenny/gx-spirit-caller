@@ -22,9 +22,9 @@ struct Func02049f38Target {
     int f28;
 };
 
-extern struct Func02049f38Target *func_020498f0(void);
+extern struct Func02049f38Target *DwcMatch_GetWork(void);
 
 void func_02049f38(int arg0, unsigned short arg1) {
-    func_020498f0()->f28 = arg0;
-    func_020498f0()->f26 = arg1;
+    DwcMatch_GetWork()->f28 = arg0;
+    DwcMatch_GetWork()->f26 = arg1;
 }

@@ -2,16 +2,27 @@
  * (%e, %f and %g conversions); returns the first character, or 0 when the
  * result would not fit the conversion buffer. */
 typedef struct { unsigned char justify, sign, precision, alternate, length, conversion; int width, digits; } Format;
-typedef struct { signed char sign; short exponent; struct { unsigned char length; unsigned char text[32]; unsigned char pad; } sig; } Decimal;
-typedef struct { char style; short digits; } DecForm;
+typedef struct {
+    signed char negative;
+    short power10;
+    struct {
+        unsigned char used;
+        unsigned char digitBytes[32];
+        unsigned char unk25;
+    } mantissa;
+} BaseTen;
+typedef struct {
+    char unk00;
+    short requestedDigits;
+} DigitRequest;
 typedef struct { char s[5]; } S5;
 typedef struct { char s[4]; } S4;
 
 extern const unsigned short data_020c3660[];
 extern S5 data_02102988, data_02102990, data_021029a0, data_021029a8;
 extern S4 data_02102998, data_0210299c, data_021029b0, data_021029b4;
-extern void round_decimal(Decimal *, int);
-extern void __num2dec(const DecForm *form, double value, Decimal *d);
+extern void round_decimal(BaseTen *, int);
+extern void __num2dec(const DigitRequest *form, double value, BaseTen *d);
 
 static inline int isUpper(int c)
 {
@@ -38,8 +49,8 @@ static inline void copy4(char *dst, const S4 *src)
 
 char *float2str(double value, char *end, Format format)
 {
-    Decimal d;
-    DecForm form;
+    BaseTen d;
+    DigitRequest form;
     char *q;
     char *p;
     int n, count, sign;
@@ -48,19 +59,19 @@ char *float2str(double value, char *end, Format format)
     if (format.digits > 509)
         return 0;
 
-    form.style = 0;
-    form.digits = 32;
+    form.unk00 = 0;
+    form.requestedDigits = 32;
     __num2dec(&form, value, &d);
 
-    q = (char *)d.sig.text + d.sig.length;
-    while (d.sig.length > 1 && *--q == '0') {
-        --d.sig.length;
-        ++d.exponent;
+    q = (char *)d.mantissa.digitBytes + d.mantissa.used;
+    while (d.mantissa.used > 1 && *--q == '0') {
+        --d.mantissa.used;
+        ++d.power10;
     }
 
-    switch (*d.sig.text) {
+    switch (*d.mantissa.digitBytes) {
     case '0':
-        d.exponent = 0;
+        d.power10 = 0;
         break;
     case 'I':
         if (value < 0) {
@@ -78,7 +89,7 @@ char *float2str(double value, char *end, Format format)
         }
         return p;
     case 'N':
-        if (d.sign) {
+        if (d.negative) {
             p = end - 5;
             if (isUpper(format.conversion))
                 copy5(p, &data_021029a0);
@@ -94,20 +105,20 @@ char *float2str(double value, char *end, Format format)
         return p;
     }
 
-    d.exponent += d.sig.length - 1;
+    d.power10 += d.mantissa.used - 1;
     p = end;
     *--p = 0;
 
     switch (format.conversion) {
     case 'g':
     case 'G':
-        if (d.sig.length > format.digits)
+        if (d.mantissa.used > format.digits)
             round_decimal(&d, format.digits);
-        if (d.exponent < -4 || d.exponent >= format.digits) {
+        if (d.power10 < -4 || d.power10 >= format.digits) {
             if (format.alternate)
                 --format.digits;
             else
-                format.digits = d.sig.length - 1;
+                format.digits = d.mantissa.used - 1;
             if (format.conversion == 'g')
                 format.conversion = 'e';
             else
@@ -115,17 +126,17 @@ char *float2str(double value, char *end, Format format)
             goto scientific;
         }
         if (format.alternate)
-            format.digits -= d.exponent + 1;
-        else if ((format.digits = d.sig.length - (d.exponent + 1)) < 0)
+            format.digits -= d.power10 + 1;
+        else if ((format.digits = d.mantissa.used - (d.power10 + 1)) < 0)
             format.digits = 0;
         goto fixed_point;
 
     case 'e':
     case 'E':
     scientific:
-        if (d.sig.length > format.digits + 1)
+        if (d.mantissa.used > format.digits + 1)
             round_decimal(&d, format.digits + 1);
-        n = d.exponent;
+        n = d.power10;
         sign = '+';
         if (n < 0) {
             n = -n;
@@ -139,15 +150,15 @@ char *float2str(double value, char *end, Format format)
         *--p = format.conversion;
         if (end - p + format.digits > 509)
             return 0;
-        if (d.sig.length < format.digits + 1)
-            for (n = format.digits + 1 - d.sig.length + 1; --n;)
+        if (d.mantissa.used < format.digits + 1)
+            for (n = format.digits + 1 - d.mantissa.used + 1; --n;)
                 *--p = '0';
-        for (n = d.sig.length, q = (char *)d.sig.text + d.sig.length; --n;)
+        for (n = d.mantissa.used, q = (char *)d.mantissa.digitBytes + d.mantissa.used; --n;)
             *--p = *--q;
         if (format.digits || format.alternate)
             *--p = '.';
-        *--p = *d.sig.text;
-        if (d.sign)
+        *--p = *d.mantissa.digitBytes;
+        if (d.negative)
             *--p = '-';
         else if (format.sign == 1)
             *--p = '+';
@@ -158,34 +169,34 @@ char *float2str(double value, char *end, Format format)
     case 'f':
     case 'F':
     fixed_point:
-        if ((fraction = d.sig.length - d.exponent - 1) < 0)
+        if ((fraction = d.mantissa.used - d.power10 - 1) < 0)
             fraction = 0;
         if (fraction > format.digits) {
-            round_decimal(&d, d.sig.length - (fraction - format.digits));
-            if ((fraction = d.sig.length - d.exponent - 1) < 0)
+            round_decimal(&d, d.mantissa.used - (fraction - format.digits));
+            if ((fraction = d.mantissa.used - d.power10 - 1) < 0)
                 fraction = 0;
         }
-        if ((integer = d.exponent + 1) < 0)
+        if ((integer = d.power10 + 1) < 0)
             integer = 0;
         if (integer + fraction > 509)
             return 0;
-        q = (char *)d.sig.text + d.sig.length;
+        q = (char *)d.mantissa.digitBytes + d.mantissa.used;
         for (count = 0; count < format.digits - fraction; ++count)
             *--p = '0';
-        for (count = 0; count < fraction && count < d.sig.length; ++count)
+        for (count = 0; count < fraction && count < d.mantissa.used; ++count)
             *--p = *--q;
         for (; count < fraction; ++count)
             *--p = '0';
         if (format.digits || format.alternate)
             *--p = '.';
         if (integer) {
-            for (count = 0; count < integer - d.sig.length; ++count)
+            for (count = 0; count < integer - d.mantissa.used; ++count)
                 *--p = '0';
             for (; count < integer; ++count)
                 *--p = *--q;
         } else
             *--p = '0';
-        if (d.sign)
+        if (d.negative)
             *--p = '-';
         else if (format.sign == 1)
             *--p = '+';

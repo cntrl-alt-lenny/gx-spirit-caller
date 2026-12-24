@@ -6,8 +6,8 @@ extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
 
-extern void func_ov002_021e2b3c(int unused0);
-extern void func_ov002_021e2c5c(int unused0);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
 extern int func_ov002_021ff46c(Self *self, int unused1);
 extern void func_ov002_0226afb4(int arg0, int arg1);
 extern void func_ov002_0226b094(int arg0, int arg1);
@@ -16,7 +16,7 @@ int func_ov002_0222e868(Self *self, int unused1) {
     int side = data_ov002_022cf16c.turnPlayer ^ data_ov002_022ce288.count;
     switch (data_ov002_022ce288.state) {
     case 128:
-        func_ov002_021e2b3c((int)self);
+        func_ov002_021e2b3c();
         data_ov002_022ce288.count = 0;
         return 127;
     case 127: {
@@ -42,7 +42,7 @@ int func_ov002_0222e868(Self *self, int unused1) {
     case 100: {
         int count = ++data_ov002_022ce288.count;
         if (count < 2) return 127;
-        func_ov002_021e2c5c(count);
+        func_ov002_021e2c5c();
         return 0;
     }
     default: return 0;

@@ -8,35 +8,35 @@ int Ov021_ChooseCard(PairGame *game) {
     void *cursor;
     int flags;
 
-    if (func_020221f8(SHARED_ROLL_FLAGS) & ROLL_NO_MORE_LINES) {
-        func_0202165c((void *)func_0202160c(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+    if (Script_GetSharedValue(SHARED_ROLL_FLAGS) & ROLL_NO_MORE_LINES) {
+        ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
             VALUE_ALPHA, 0);
         Ov021_DrawCardName(game);
         return 1;
     }
     if (game->delay > 0) {
         game->delay--;
-        func_0202165c((void *)func_0202160c(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+        ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
             VALUE_ALPHA, 0);
         Ov021_DrawCardName(game);
         return 1;
     }
 
-    func_0202165c((void *)func_0202160c(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+    ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
         VALUE_ALPHA, 31);
-    int pressed = data_02104acc.pressed;
-    int repeated = data_02104acc.repeated;
+    int pressed = gKeys.pressed;
+    int repeated = gKeys.repeated;
     int moved = 0;
     int chosen = 0;
-    if (func_02006178() != 0 || func_02006160() != 0) {
-        func_020060f4(&x, &y);
+    if (Touch_IsHeld() != 0 || Touch_IsReleased() != 0) {
+        Touch_GetPoint(&x, &y);
         column = (x + 40) / 48 - 1;
         row = (y + 48) / 72 - 1;
         if (column >= 0 && column < COLUMNS && row >= 0 && row < ROWS) {
             game->column = column;
             game->row = row;
             moved = 1;
-            if (func_02006160() != 0) {
+            if (Touch_IsReleased() != 0) {
                 chosen = 1;
             }
         }
@@ -64,15 +64,15 @@ int Ov021_ChooseCard(PairGame *game) {
     }
 
     if (moved) {
-        cursor = (void *)func_0202160c(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR);
+        cursor = (void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR);
         flags = func_02021668(cursor, VALUE_FLAGS) | OBJECT_MOVE;
-        func_0202165c(cursor, VALUE_X, TILE_X(game->column));
-        func_0202165c(cursor, VALUE_Y, TILE_Y(game->row));
-        func_0202165c(cursor, VALUE_FLAGS, flags);
+        ScriptObject_SetValue(cursor, VALUE_X, TILE_X(game->column));
+        ScriptObject_SetValue(cursor, VALUE_Y, TILE_Y(game->row));
+        ScriptObject_SetValue(cursor, VALUE_FLAGS, flags);
     }
     if (chosen && game->faceUp[game->column + game->row * COLUMNS] == 0) {
         Ov021_TurnCard(game);
-        func_0202165c((void *)func_0202160c(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+        ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
             VALUE_ALPHA, 0);
         game->stateDone = 1;
     }

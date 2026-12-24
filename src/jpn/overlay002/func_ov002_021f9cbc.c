@@ -6,7 +6,7 @@ extern struct State data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
 extern int func_ov002_021b9d20(int arg0, int arg1);
-extern int func_ov002_022576f4(void *self);
+extern int Ov002_CountFittingSlots(void *self);
 extern void func_ov002_021ae5f0(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov002_021d90f0(int a, int b, int c);
 int func_ov002_021f9cbc(struct Obj *self) {
@@ -17,7 +17,7 @@ int func_ov002_021f9cbc(struct Obj *self) {
         count = func_ov002_021b9d20(self->side, self->index);
         for (i = 1; i < count; i++) {
             self->result = i;
-            if (func_ov002_022576f4(self) != 0) break;
+            if (Ov002_CountFittingSlots(self) != 0) break;
         }
         if (data_ov002_022cd664[self->side] == 1)
             data_ov002_022cf08c.dialogResult = count;

@@ -20,11 +20,11 @@
  * The brace style in if-then doesn't matter — both `{ return 0; }`
  * and `return 0;` collapse. Only switch forces the hard branch.
  */
-extern int func_02030538(int arg);
+extern int Card_IsSpecialSummonOnly(int arg);
 
 int func_02030584(int arg) {
     switch (arg) {
     case 0x17c4: return 0;
-    default: return (func_02030538(arg) == 0);
+    default: return (Card_IsSpecialSummonOnly(arg) == 0);
     }
 }

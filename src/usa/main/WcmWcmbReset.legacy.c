@@ -2,51 +2,51 @@
 
 typedef struct { unsigned short kind, state; } Event;
 typedef struct { char pad[0x2170]; unsigned short flags; char pad2[0xee]; int state; unsigned int bits; char pad3[3]; unsigned char field; char pad4[0x16]; unsigned short field2; char pad5[0x74]; unsigned short value; } State;
-extern State *data_021a07ac;
+extern State *gWcmWork;
 extern void WcmWmcbConnect(Event *self);
 extern void WcmWmcbCommon(Event *self);
-extern int WcmNotify(int a, int b, int c, int d);
+extern void WcmNotify(int a, int b, int c, int d);
 extern int WM_StartConnectEx(void (*callback)(Event *), void *buffer, void *extra, int flag, unsigned short mode);
 extern int WM_PowerOff(int a0);
-#define G(off) (*(int *)((char *)data_021a07ac + (off)))
-#define H(off) (*(unsigned short *)((char *)data_021a07ac + (off)))
-#define B(off) (*(unsigned char *)((char *)data_021a07ac + (off)))
-int WcmWcmbReset(Event *self) {
+#define G(off) (*(int *)((char *)gWcmWork + (off)))
+#define H(off) (*(unsigned short *)((char *)gWcmWork + (off)))
+#define B(off) (*(unsigned char *)((char *)gWcmWork + (off)))
+void WcmWcmbReset(Event *self) {
  int result;
  unsigned short value;
  if (self->state == 0) {
-  data_021a07ac->field=0;
-  data_021a07ac->field2=0;
-  switch(data_021a07ac->state) {
+  gWcmWork->field=0;
+  gWcmWork->field2=0;
+  switch(gWcmWork->state) {
   case 5: case 6:
-   WcmSetPhase(3); return WcmNotify(1,0,0,0x8f5);
+   WcmSetPhase(3); WcmNotify(1,0,0,0x8f5); return;
   case 7:
-   WcmSetPhase(3); return WcmNotify(0,0,0,0x8fb);
+   WcmSetPhase(3); WcmNotify(0,0,0,0x8fb); return;
   case 8:
-   value=data_021a07ac->value; data_021a07ac->value=0;
-   if (value == 0x12 && (data_021a07ac->flags&0x24)!=0x24) {
+   value=gWcmWork->value; gWcmWork->value=0;
+   if (value == 0x12 && (gWcmWork->flags&0x24)!=0x24) {
     unsigned short mode;
     int flag;
-    data_021a07ac->flags|=0x24;
-    mode=(data_021a07ac->bits&0xc0000)==0xc0000 ? 1 : 0;
-    flag=(data_021a07ac->bits&0x30000)==0x30000 ? 0 : 1;
-    result=WM_StartConnectEx(WcmWmcbConnect,(char *)data_021a07ac+0x2140,0,flag,mode);
-    switch (result) { case 2: return result; case 8:
-     WcmSetPhase(12); return WcmNotify(1,(int)((char *)data_021a07ac+0x2140),value,0x91c); case 3: default: WcmSetPhase(11); return WcmNotify(7,(int)((char *)data_021a07ac+0x2140),value,0x925); }
+    gWcmWork->flags|=0x24;
+    mode=(gWcmWork->bits&0xc0000)==0xc0000 ? 1 : 0;
+    flag=(gWcmWork->bits&0x30000)==0x30000 ? 0 : 1;
+    result=WM_StartConnectEx(WcmWmcbConnect,(char *)gWcmWork+0x2140,0,flag,mode);
+    switch (result) { case 2: return; case 8:
+     WcmSetPhase(12); WcmNotify(1,(int)((char *)gWcmWork+0x2140),value,0x91c); return; case 3: default: WcmSetPhase(11); WcmNotify(7,(int)((char *)gWcmWork+0x2140),value,0x925); return; }
    }
-   WcmSetPhase(3); return WcmNotify(1,(int)((char *)data_021a07ac+0x2140),value,0x92d);
+   WcmSetPhase(3); WcmNotify(1,(int)((char *)gWcmWork+0x2140),value,0x92d); return;
   case 9: case 12:
-   WcmSetPhase(3); return WcmNotify(0,(int)((char *)data_021a07ac+0x2140),1,0x935);
+   WcmSetPhase(3); WcmNotify(0,(int)((char *)gWcmWork+0x2140),1,0x935); return;
   case 10:
-   WcmSetPhase(3); return WcmNotify(0,(int)((char *)data_021a07ac+0x2140),0,0x93c);
+   WcmSetPhase(3); WcmNotify(0,(int)((char *)gWcmWork+0x2140),0,0x93c); return;
   case 13:
    result=WM_PowerOff((int)WcmWmcbCommon);
-   switch(result) { case 2: return result; case 8: WcmSetPhase(12); return WcmNotify(1,0,0,0x94a); case 3: default: WcmSetPhase(11); return WcmNotify(7,0,0,0x953); }
+   switch(result) { case 2: return; case 8: WcmSetPhase(12); WcmNotify(1,0,0,0x94a); return; case 3: default: WcmSetPhase(11); WcmNotify(7,0,0,0x953); return; }
   default:
-   WcmSetPhase(11); return WcmNotify(7,0,data_021a07ac->state,0x959);
+   WcmSetPhase(11); WcmNotify(7,0,gWcmWork->state,0x959); return;
   }
  }
- WcmSetPhase(11); return WcmNotify(7,0,0,0x960);
+ WcmSetPhase(11); WcmNotify(7,0,0,0x960);
 }
 
 

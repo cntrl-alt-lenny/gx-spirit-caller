@@ -5,11 +5,11 @@
 #include <nitro/mi.h>
 
 extern void Task_InvokeLocked(void *t);
-extern void *func_0200ed48(void);
+extern void *Object3d_FindFree(void);
 extern int func_0200edb8(void *p);
 
 int func_0200ef60(void *o, int a2) {
-    int *p = (int *)func_0200ed48();
+    int *p = (int *)Object3d_FindFree();
     if (p == 0) return 0;
     if (o == 0) return 0;
     Fill32(0, p, 0x284);

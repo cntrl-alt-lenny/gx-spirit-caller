@@ -3,7 +3,7 @@
  * `orr r1,r0,#4` directly (the nested-call-as-arg form adds a redundant mov). */
 extern int DWCi_Acc_GetFlag_DataType(int);
 extern int DWCi_Acc_GetFlags(int);
-extern void DWCi_Acc_SetFlags(int, int);
+extern int DWCi_Acc_SetFlags(int, int);
 void DWCi_SetBuddyFriendData(int a0){
     if (DWCi_Acc_GetFlag_DataType(a0) == 3) {
         int v = DWCi_Acc_GetFlags(a0) | 4;

@@ -1,5 +1,5 @@
 /* CPS_SocWrite: drain the pending-bytes buffer of the connection held by
- * data_021a63d0: send through CPSi_SocWrite2, then slide any unsent tail down. */
+ * gOsThreadInfo: send through CPSi_SocWrite2, then slide any unsent tail down. */
 #include <runtime/string.h>
 
 typedef struct {
@@ -9,11 +9,11 @@ typedef struct {
 } Conn;
 typedef struct { char pad[0xa4]; Conn *f_a4; } Mid;
 typedef struct { char pad[4]; Mid *ptr_4; } Root;
-extern Root data_021a63d0;
+extern Root gOsThreadInfo;
 extern unsigned int CPSi_SocWrite2(int a, unsigned int b, int c, int d);
 
 unsigned int CPS_SocWrite(int a, int b) {
-    Conn *c = data_021a63d0.ptr_4->f_a4;
+    Conn *c = gOsThreadInfo.ptr_4->f_a4;
     unsigned int sent;
     unsigned int len;
 

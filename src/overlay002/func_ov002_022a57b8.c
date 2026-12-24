@@ -12,11 +12,11 @@ typedef struct {
     u32 a:8, b:8;
     char pad[8];
 } Obj;
-extern int func_0201d47c(Obj *o);
-extern int func_0201e5b8(Obj *o);
-extern void *func_02006c0c(void *, int, int);
+extern int GraphicsLoad_Init(Obj *o);
+extern int GraphicsLoad_Run(Obj *o);
+extern void *File_Load(void *, int, int);
 extern void Task_Invoke(void *);
-extern int func_02037208(int, int, int, int);
+extern int Sound_PlayEffect(int, int, int, int);
 extern void func_ov002_0229a414(int flag);
 extern void func_ov002_022a392c(int *);
 extern void func_ov002_022a3f44(void);
@@ -44,32 +44,32 @@ void func_ov002_022a57b8(int *p, unsigned int state, int index) {
         void *task;
         if (*(int *)(data_ov002_022d0f2c + 0xc8) != 0) func_ov002_0229a414(0);
         OS_SPrintf(buf, data_ov002_022cbfec, data_ov002_022cbe28[index]);
-        task = func_02006c0c(buf, 4, 0);
-        func_0201d47c(&o);
+        task = File_Load(buf, 4, 0);
+        GraphicsLoad_Init(&o);
         o.task = task;
         o.bg = 9;
         o.fc = 0xc980;
         o.f10 = -1;
-        func_0201e5b8(&o);
-        func_0201d47c(&o);
+        GraphicsLoad_Run(&o);
+        GraphicsLoad_Init(&o);
         o.task = task;
         o.bg = 4;
         o.fc = 0x4780;
         o.f10 = -1;
-        func_0201e5b8(&o);
+        GraphicsLoad_Run(&o);
         Task_Invoke(task);
         break;
     }
     case 10: {
         Obj o;
-        func_0201d47c(&o);
-        o.task = func_02006c0c(data_ov002_022cc008, 4, 0);
+        GraphicsLoad_Init(&o);
+        o.task = File_Load(data_ov002_022cc008, 4, 0);
         o.bg = 9;
         o.fc = 0xb980;
         o.f10 = -1;
-        func_0201e5b8(&o);
+        GraphicsLoad_Run(&o);
         Task_Invoke(o.task);
-        func_02037208(0x57, -1, 0, 1);
+        Sound_PlayEffect(0x57, -1, 0, 1);
         break;
     }
     }

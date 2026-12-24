@@ -1,4 +1,4 @@
-extern int func_ov002_021afff0(int n);
+extern int Ov002_Random(int n);
 
 int func_ov002_0228ca38(int a, unsigned int mask) {
     int list[11];
@@ -18,5 +18,5 @@ int func_ov002_0228ca38(int a, unsigned int mask) {
     if (n <= 0) {
         return -1;
     }
-    return list[func_ov002_021afff0(n)];
+    return list[Ov002_Random(n)];
 }

@@ -1,15 +1,7 @@
-/* func_ov000_021aec2c: insert bit 0 of arg at bit 10 of
- * data_ov000_021c74ac[0x2a8].
- */
+/* A finger that points down, in the corner of the window, instead of the icon that comes only when
+ * the text waits. With it the key for the next part has no sound. */
+#include "../game/ov000_story.h"
 
-typedef struct {
-    char         _pad[0x2a8];
-    unsigned int field_2a8;
-} ov000_758c_2a8_t;
-
-extern ov000_758c_2a8_t data_ov000_021c74ac;
-
-void func_ov000_021aec2c(unsigned int v) {
-    data_ov000_021c74ac.field_2a8 =
-        (data_ov000_021c74ac.field_2a8 & ~0x400u) | ((v << 31) >> 21);
+void Ov000_ShowFinger(u32 shown) {
+    gOv000_Story.window.fingerShown = shown;
 }

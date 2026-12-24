@@ -7,27 +7,27 @@ typedef struct {
     unsigned short pad15 : 1;
 } S02206380;
 
-extern int func_ov002_021ca1d8(int a);
+extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021b9d20(int, int);
 extern int func_ov002_021f40a4(S02206380 *);
-extern int func_ov002_021bc7e8(int, int, int);
-extern int func_ov002_021ff1c8(S02206380 *, int);
-extern int func_ov002_021bc1a8(int, int);
+extern int Ov002_CanTribute(int, int, int);
+extern int Ov002_CountFreeMonsterZonesFor(S02206380 *, int);
+extern int Ov002_IsZoneUsable(int, int);
 
 int func_ov002_02206290(S02206380 *p) {
     int x = p->bit0 ^ p->bit14;
     int n;
-    if (func_ov002_021ca1d8(x) == 0) {
+    if (Ov002_CanSpecialSummon(x) == 0) {
         return 0;
     }
     n = func_ov002_021b9d20(p->bit0, p->f1);
     if (n < func_ov002_021f40a4(p)) {
         return 0;
     }
-    if (func_ov002_021bc7e8(x, p->bit0, p->f1) == 0) {
+    if (Ov002_CanTribute(x, p->bit0, p->f1) == 0) {
         return 0;
     }
-    if (func_ov002_021ff1c8(p, x) != 0 || (x == p->bit0 && func_ov002_021bc1a8(p->bit0, p->f1) != 0)) {
+    if (Ov002_CountFreeMonsterZonesFor(p, x) != 0 || (x == p->bit0 && Ov002_IsZoneUsable(p->bit0, p->f1) != 0)) {
         return 1;
     }
     return 0;

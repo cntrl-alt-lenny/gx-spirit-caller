@@ -3,7 +3,7 @@ extern char *data_0219e518;
 extern Buffer data_020bed5c;
 extern signed char data_0210136c[];
 extern signed char *data_02101358;
-extern int func_02054140(void *p);
+extern int DArray_GetCount(void *p);
 extern void func_02054148(void *p);
 extern void func_02060d8c(signed char *buf, int len);
 /* The definition types the fourth argument as int, but it carries a pointer
@@ -17,7 +17,7 @@ void func_02060520(void) {
     Buffer initial;
     int i;
     if (data_0219e518 == 0) return;
-    i = func_02054140(data_0219e518) - 1;
+    i = DArray_GetCount(data_0219e518) - 1;
     if (i >= 0) {
         initial = data_020bed5c;
         do {

@@ -1,6 +1,6 @@
 extern void *data_0219e968;
-extern int func_02054140(void *p);
-extern void *func_020540d0(char *s, int index);
+extern int DArray_GetCount(void *p);
+extern void *DArray_GetItem(char *s, int index);
 extern void func_02065590(void *p);
 
 void func_0206553c(void) {
@@ -9,7 +9,7 @@ void func_0206553c(void) {
     if (data_0219e968 == 0) {
         return;
     }
-    for (i = func_02054140(data_0219e968) - 1; i >= 0; i--) {
-        func_02065590(func_020540d0(data_0219e968, i));
+    for (i = DArray_GetCount(data_0219e968) - 1; i >= 0; i--) {
+        func_02065590(DArray_GetItem(data_0219e968, i));
     }
 }

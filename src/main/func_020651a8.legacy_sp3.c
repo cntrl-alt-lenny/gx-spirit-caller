@@ -22,7 +22,7 @@ typedef struct {
     int f38;
     int arg;
 } Object;
-extern int func_02055330(void);
+extern int Gs_GetMilliseconds(void);
 extern int func_02065dc0(int sock, unsigned int addr, int port, void *buf, int len);
 void func_020651a8(Object *o, Packet *p, Header *h) {
     switch (p->type) {
@@ -36,7 +36,7 @@ void func_020651a8(Object *o, Packet *p, Header *h) {
             if (o->flags[0] == 0) return;
         }
         o->state = 1;
-        o->deadline = func_02055330() + 10000;
+        o->deadline = Gs_GetMilliseconds() + 10000;
         o->callback(o->state, o->arg);
         break;
     case 2:

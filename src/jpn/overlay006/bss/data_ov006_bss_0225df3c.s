@@ -2,22 +2,22 @@
 
         .bss
 
-        .global data_ov006_0225df3c
-data_ov006_0225df3c:
+        .global gOv006_DialogDestructor
+gOv006_DialogDestructor:
         .space 0xc
-        .global data_ov006_0225df48
-data_ov006_0225df48:
+        .global gOv006_Dialog
+gOv006_Dialog:
         .space 0x8c
-        .global data_ov006_0225dfd4
-data_ov006_0225dfd4:
+        .global gOv006_DragDestructor
+gOv006_DragDestructor:
         .space 0xc
-        .global data_ov006_0225dfe0
-data_ov006_0225dfe0:
+        .global gOv006_Drag
+gOv006_Drag:
         .space 0x2c
-        .global data_ov006_0225e00c
-data_ov006_0225e00c:
+        .global gOv006_GlyphsDestructor
+gOv006_GlyphsDestructor:
         .space 0xc
-        .global data_ov006_0225e018
-data_ov006_0225e018:
+        .global gOv006_Glyphs
+gOv006_Glyphs:
         .space 0x68
 

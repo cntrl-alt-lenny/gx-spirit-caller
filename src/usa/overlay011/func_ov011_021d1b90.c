@@ -9,15 +9,15 @@ typedef struct {
     unsigned int value284 : 4;
     unsigned int c : 20;
 } State;
-extern State data_ov011_021d3f5c;
-extern void func_ov011_021cb154(void);
-extern void func_ov011_021cef38(void);
+extern State gOv011_Map;
+extern void Ov011_UpdateChoice(void);
+extern void Ov011_StartWalking(void);
 
-void func_ov011_021d1b90(int v) {
-    data_ov011_021d3f5c.value284 = v;
-    data_ov011_021d3f5c.value268 = data_ov011_021d3f5c.value284;
-    data_ov011_021d3f5c.flags |= 0x200;
-    func_ov011_021cb154();
-    func_ov011_021cef38();
-    data_ov011_021d3f5c.state = 2;
+void Ov011_GoToGoalArea(int v) {
+    gOv011_Map.value284 = v;
+    gOv011_Map.value268 = gOv011_Map.value284;
+    gOv011_Map.flags |= 0x200;
+    Ov011_UpdateChoice();
+    Ov011_StartWalking();
+    gOv011_Map.state = 2;
 }

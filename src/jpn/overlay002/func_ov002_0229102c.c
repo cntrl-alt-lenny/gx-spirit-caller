@@ -6,7 +6,7 @@
  *     ldrh  r1, [r0, #2]              ; r1 = raw, r0 = self preserved
  *     lsl   r1, r1, #31
  *     lsr   r1, r1, #31              ; r1 = bit0
- *     bl    func_ov002_022579d0       ; helper(self, bit0)
+ *     bl    Ov002_CountFittingSlotsOf       ; helper(self, bit0)
  *     cmp   r0, #0
  *     movgt r0, #1
  *     movle r0, #0
@@ -25,8 +25,8 @@ struct F0229113c_Self {
     struct F0229113c_F2 f2;
 };
 
-extern int func_ov002_022579d0(struct F0229113c_Self *self, unsigned int bit0);
+extern int Ov002_CountFittingSlotsOf(struct F0229113c_Self *self, unsigned int bit0);
 
 int func_ov002_0229102c(struct F0229113c_Self *self) {
-    return func_ov002_022579d0(self, self->f2.bit0) > 0;
+    return Ov002_CountFittingSlotsOf(self, self->f2.bit0) > 0;
 }

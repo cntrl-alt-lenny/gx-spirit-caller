@@ -9,7 +9,7 @@ typedef struct Result { int dst; int len; int pos; u8 idx; } Result;
 typedef struct Cmd { u8 type; u16 slot; u16 item; } Cmd;
 typedef struct A0_t A0_t;
 /* The global pointer is reloaded across selection updates in the original. */
-extern u8 *data_021a981c;
+extern u8 *gMbWork;
 extern void func_02093b08(void);
 extern void func_020a08d4(int);
 extern int func_020a0da8(A0_t *a0);
@@ -32,27 +32,27 @@ int func_020a0ae4(void) {
     Block *best;
     Block *blocks;
     int j;
-    if (data_021a981c[0x1524] == 0) return 21;
+    if (gMbWork[0x1524] == 0) return 21;
     for (i = 0; i < 16; i++) {
-        base = *(u8 **)&data_021a981c;
+        base = *(u8 **)&gMbWork;
         base[0x1525] = (base[0x1525] + 1) % 16;
-        base = *(u8 **)&data_021a981c;
+        base = *(u8 **)&gMbWork;
         idx = base[0x1525];
         if ((base + idx * 0x5d4)[0x1d52] && *(u16 *)(base + idx * 0x5d4 + 0x1d4c)) break;
     }
     if (i == 16) return 21;
     func_020a08d4(idx);
-    base = *(u8 **)&data_021a981c;
+    base = *(u8 **)&gMbWork;
     if (!func_020a1f38(&result, base + 0x1d2c + base[0x1525] * 0x5d4, *(u16 *)(base + base[0x1525] * 0x5d4 + 0x1d48), base + 0x1788 + base[0x1525] * 0x5d4)) return 21;
-    base = *(u8 **)&data_021a981c;
+    base = *(u8 **)&gMbWork;
     cmd.type = 4;
     cmd.slot = base[0x1525];
     cmd.item = *(u16 *)(base + base[0x1525] * 0x5d4 + 0x1d48);
     end = func_020a5b8c(&cmd, base);
-    pos = result.pos - *(int *)(data_021a981c + data_021a981c[0x1525] * 0x5d4 + result.idx * 4 + 0x1d2c) + (*(int **)(data_021a981c + data_021a981c[0x1525] * 0x5d4 + 0x1d58))[result.idx];
-    cache = *(Cache **)(data_021a981c + data_021a981c[0x1525] * 0x5d4 + 0x1d54);
+    pos = result.pos - *(int *)(gMbWork + gMbWork[0x1525] * 0x5d4 + result.idx * 4 + 0x1d2c) + (*(int **)(gMbWork + gMbWork[0x1525] * 0x5d4 + 0x1d58))[result.idx];
+    cache = *(Cache **)(gMbWork + gMbWork[0x1525] * 0x5d4 + 0x1d54);
     if (!func_020a5448(cache, pos, end, result.len)) {
-        task = (Task *)(data_021a981c + 0x7ce0);
+        task = (Task *)(gMbWork + 0x7ce0);
         if (!func_020a5758((int *)task)) {
             if (cache->count != 0) cache->count--;
             else {
@@ -74,7 +74,7 @@ int func_020a0ae4(void) {
         }
         return 21;
     }
-    base = *(u8 **)&data_021a981c;
+    base = *(u8 **)&gMbWork;
     return func_020a2bc8(result.len + 6, *(u16 *)(base + base[0x1525] * 0x5d4 + 0x1d4c), (int)base);
 }
 

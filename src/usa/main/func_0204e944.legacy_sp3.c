@@ -30,11 +30,11 @@ int func_0204e944(int command, unsigned int addr, int port, const int *values, i
     ((Header *)buffer)->kind = 3;
     ((Header *)buffer)->command = command;
     ((Header *)buffer)->size = count * 4;
-    ((Header *)buffer)->tag = func_0204987c()->unk1a;
-    ((Header *)buffer)->arg1 = func_0204987c()->unk1c;
-    ((Header *)buffer)->arg2 = func_0204987c()->unk1f8;
+    ((Header *)buffer)->tag = DwcMatch_GetWork()->unk1a;
+    ((Header *)buffer)->arg1 = DwcMatch_GetWork()->unk1c;
+    ((Header *)buffer)->arg2 = DwcMatch_GetWork()->unk1f8;
     for (i = 0; i < 5; i++) {
-        char *g = (char *)func_0204987c();
+        char *g = (char *)DwcMatch_GetWork();
         char *host = func_02064f10(addr, 0, 0);
         result = func_02068d24(*(char **)(g + 0xe4), host, port, buffer, ((Header *)buffer)->size + 0x14);
         if (result == 0) return result;

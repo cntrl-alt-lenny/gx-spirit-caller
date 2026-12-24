@@ -41,8 +41,8 @@ data_0219edf8:
         .global data_0219edfc
 data_0219edfc:
         .space 0x4
-        .global data_0219ee00
-data_0219ee00:
+        .global gCpsAlloc
+gCpsAlloc:
         .space 0x4
         .global data_0219ee04
 data_0219ee04:

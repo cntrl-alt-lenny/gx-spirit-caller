@@ -8,7 +8,7 @@ typedef struct {
     u32 value;
 } Card;
 
-extern int func_ov002_021b9dec(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int idx);
 extern int func_ov002_021fc0b0(Card *self, Card *other);
 extern int func_ov002_021fc2f8(Card *self, Card *other);
 int func_ov002_021fbe84(int player, int side, int zone, Card *other) {
@@ -16,7 +16,7 @@ int func_ov002_021fbe84(int player, int side, int zone, Card *other) {
     int *z = (int *)&card;
     int id;
     z[0]=0; z[1]=0; z[2]=0; z[3]=0; z[4]=0; z[5]=0;
-    id = func_ov002_021b9dec(side, zone);
+    id = Ov002_GetSlotCardId(side, zone);
     if (id == 0) return 0;
     card.side = (u16)side;
     card.zone = (u16)zone;

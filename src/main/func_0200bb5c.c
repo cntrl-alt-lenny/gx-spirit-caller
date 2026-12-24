@@ -1,7 +1,6 @@
 #include <nitro/mi.h>
 
 extern int Task_PostLocked(void *arg0, int arg1, int arg2);
-/* Fill32 consumes three argument registers despite its assembly-only definition. */
 typedef struct { int kind; unsigned short a, b; void *x, *y; } Entry;
 typedef struct { int count; Entry **items; } List;
 typedef struct { char pad[0x18]; int count; int offset; } Header;

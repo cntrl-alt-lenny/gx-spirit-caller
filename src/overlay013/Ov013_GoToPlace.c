@@ -7,16 +7,16 @@ void Ov013_GoToPlace(int place, int atOnce) {
 
     gOv013_Scene.work.place = place;
     if (atOnce != 0) {
-        func_ov000_021ab4bc(1, PLANE_BG0);
+        Ov000_ShowPlanes(1, PLANE_BG0);
     } else {
-        func_ov000_021ab4ec(1, PLANE_BG0);
+        Ov000_HidePlanes(1, PLANE_BG0);
     }
-    func_ov000_021ab8f8();
+    Ov000_UpdateScreens();
     {
         int picture = Ov013_GetPlacePicture(work->place);
-        int partOfDay = func_020139b4();
+        int partOfDay = SysWork_GetPartOfDay();
 
-        func_ov000_021af560(0, picture, partOfDay);
+        Ov000_SetBackground(0, picture, partOfDay);
     }
-    func_ov000_021ab4bc(1, PLANE_BG1);
+    Ov000_ShowPlanes(1, PLANE_BG1);
 }

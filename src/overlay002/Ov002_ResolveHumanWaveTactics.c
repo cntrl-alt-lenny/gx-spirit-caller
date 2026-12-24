@@ -1,0 +1,78 @@
+#include "game/ov002_duel.h"
+
+typedef struct {
+    u16 w0;
+    u16 bit0 : 1;
+    u16 pad1 : 13;
+    u16 bit14 : 1;
+    u16 pad15 : 1;
+    u16 pad4[2];
+    u16 count;
+} S021ff3bc;
+struct State { char pad[0x5a8]; int state; int index; };
+extern struct State data_ov002_022ce288;
+
+extern void func_ov002_021ae400(int a, int b);
+extern void Ov002_OpenCardList(int player, int phase, int card, int arg);
+extern u32 *func_ov002_021b004c(int id);
+extern int func_ov002_021b3e28(int arg0, int arg1, int arg2);
+extern int Ov002_FindInDeck(int side, int id);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern void Ov002_DestroyDeckCard(int a, int b, int c);
+extern void Ov002_QueueDeckShuffle(int arg0);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+extern int func_ov002_021ff3bc(S021ff3bc *p, int unused1);
+extern int Ov002_ListCards(int ctx, int card_id, int arg2);
+extern void func_ov002_0226b054(int arg0);
+extern void func_ov002_0227adb8(int side, void *p, int c, int d);
+
+int Ov002_ResolveHumanWaveTactics(S021ff3bc *self, int arg1) {
+    int n;
+    S021ff3bc *p = self;
+    u32 *entry;
+    n = func_ov002_021b3e28(p->bit0, 11, p->w0);
+    switch (data_ov002_022ce288.state) {
+    case 128:
+        if (func_ov002_021ff3bc(p, arg1) == 0) return 0;
+        if (Ov002_ListCards(p->bit0, p->w0, 0) == 0) {
+            func_ov002_021ae400(p->bit0, 13);
+            return 100;
+        } else {
+            func_ov002_021ae400(p->bit0, 48);
+            return 127;
+        }
+    case 127:
+        n = n < 32 ? n : 32;
+        Ov002_OpenCardList(p->bit0, n + 6, p->w0, 0);
+        return 126;
+    case 126:
+        data_ov002_022ce288.index = 0;
+        n = data_ov002_022cf16c.dialogResult;
+        p->count = n;
+        func_ov002_021e2b3c();
+        return 125;
+    case 125:
+        if (data_ov002_022ce288.index < p->count) {
+            if (Ov002_CountFreeMonsterZones(p->bit0) != 0) {
+                n = (int)func_ov002_021b004c(data_ov002_022ce288.index + 1);
+                func_ov002_0227adb8(p->bit0, (void *)n, 1, p->w0 << 16);
+            } else {
+                entry = func_ov002_021b004c(data_ov002_022ce288.index + 1);
+                n = Ov002_FindInDeck(p->bit0, (((*func_ov002_021b004c(data_ov002_022ce288.index + 1) << 2) >> 24) * 2) + ((*entry << 18) >> 31));
+                Ov002_DestroyDeckCard(p->bit0, n, 0);
+            }
+            data_ov002_022ce288.index++;
+            return 125;
+        }
+        func_ov002_021e2c5c();
+        return p->count < n ? 100 : 99;
+    case 100:
+        func_ov002_0226b054(1 - p->bit0);
+        return 99;
+    case 99:
+        Ov002_QueueDeckShuffle(p->bit0);
+        return 0;
+    }
+    return 0;
+}

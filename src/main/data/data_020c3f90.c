@@ -1,7 +1,7 @@
 /* data_020c3f90 (4 bytes, 4-aligned): string constant.
  * "?" (1 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).
- * Reader(s): func_02007278 (relocs.txt from:0x02007e88 kind:load
+ * Reader(s): Save_SetOwnerName (relocs.txt from:0x02007e88 kind:load
  * to:0x020c3f90).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c3f90-0x020c3f94.

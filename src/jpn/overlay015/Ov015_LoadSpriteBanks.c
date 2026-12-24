@@ -2,6 +2,6 @@
 
 void Ov015_LoadSpriteBanks(void **animationFile, void **cellFile, AnimationBank **animationBank,
     CellBank **cellBank) {
-    *animationFile = func_0201ed20(animationBank, gOv015_SpriteFiles[FILE_NANR]);
-    *cellFile = func_0201ece8(cellBank, gOv015_SpriteFiles[FILE_NCER]);
+    *animationFile = SpriteFile_LoadAnimations(animationBank, gOv015_SpriteFiles[FILE_NANR]);
+    *cellFile = SpriteFile_LoadCells(cellBank, gOv015_SpriteFiles[FILE_NCER]);
 }

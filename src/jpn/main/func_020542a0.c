@@ -1,8 +1,8 @@
 /* func_020542a0: load callback at +0x10, null-check, else call it with
- * the result of func_0205405c(p, idx). Callback is RELOADED after the
+ * the result of DArray_GetItem(p, idx). Callback is RELOADED after the
  * call (read p->cb twice, do not bind to a local). */
 
-extern void *func_0205405c(void *p, int idx);
+extern void *DArray_GetItem(void *p, int idx);
 
 typedef struct {
     char  _pad00[0x10];
@@ -11,5 +11,5 @@ typedef struct {
 
 void func_020542a0(Obj02054314 *p, int idx) {
     if (p->cb != 0)
-        p->cb(func_0205405c(p, idx));
+        p->cb(DArray_GetItem(p, idx));
 }

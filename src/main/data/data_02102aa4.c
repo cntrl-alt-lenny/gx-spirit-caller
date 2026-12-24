@@ -13,7 +13,7 @@
  * literal -- no established wide-string-literal precedent exists in
  * this codebase, and the raw-hex form sidesteps any mwcc
  * source-charset transcoding risk (same reasoning as
- * data_ov004_02209fd0.c's Shift-JIS convention, generalized to
+ * gOv004_FriendCodeFormat.c's Shift-JIS convention, generalized to
  * UTF-16LE).
  * Consumer: double2hex__wide (%a/%A wide hexfloat formatter),
  * src/main/double2hex__wide.s:57 (_LIT1, `wcscpy(dst,

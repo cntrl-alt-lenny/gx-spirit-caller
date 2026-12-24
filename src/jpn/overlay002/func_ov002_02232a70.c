@@ -15,10 +15,10 @@ typedef struct {
     unsigned int unknown[4];
     int card;
 } Self;
-extern unsigned int func_0202b824(int id);
-extern int func_ov002_021c3a80(int player, int arg1);
+extern unsigned int Card_GetType(int id);
+extern int Ov002_FindInHandById(int player, int arg1);
 extern int func_ov002_021ca310(int arg0, int arg1);
-extern void func_ov002_021e267c(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 extern int func_ov002_021ff2cc(S021ff3bc *p, int unused1);
 extern int func_ov002_02210014(Self02210104 *self, int arg);
 extern int func_ov002_0220e65c(void *x, int arg);
@@ -28,16 +28,16 @@ extern char data_ov002_022cf08c[];
 int func_ov002_02232a70(Self *self, int arg) {
     int index;
     if (self->kind == 2) {
-        index = func_ov002_021c3a80(self->side, self->id);
+        index = Ov002_FindInHandById(self->side, self->id);
         if (index < 0) return 0;
         if (func_ov002_021ff2cc((S021ff3bc *)self, arg) == 0) return 0;
         if (func_ov002_021ca310(self->side, self->id) == 0) return 0;
         func_ov002_0227acc8(self->side, data_ov002_022cf08c + (self->side & 1) * 0x868 + 0x120 + index * 4, 1, self->id << 16);
-        func_ov002_021e267c(self->side, self->id, 1, (unsigned short)self->card);
+        Ov002_AddPlayerEffect(self->side, self->id, 1, (unsigned short)self->card);
         return 0;
     }
-    if (func_0202b824(self->card) == 0x16) return func_ov002_02210014((Self02210104 *)self, arg);
-    if (func_0202b824(self->card) == 0x17) return func_ov002_0220e65c(self, arg);
+    if (Card_GetType(self->card) == 0x16) return func_ov002_02210014((Self02210104 *)self, arg);
+    if (Card_GetType(self->card) == 0x17) return func_ov002_0220e65c(self, arg);
     return func_ov002_02214630(self, arg);
 }
 

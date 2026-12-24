@@ -57,6 +57,7 @@ from patch_ov004_veneers import (  # noqa: E402
     _fix_ctor_and_pad,
     _is_orig_shape,
     _layout_reconstruct,
+    _load_relocs,
     _reencode_arm_bls,
     _scan_veneer_pool,
     _section_modal_shifts,
@@ -289,6 +290,27 @@ class TestApplyLoadRewrites(unittest.TestCase):
         self.assertEqual(
             struct.unpack_from("<I", data, 0x10)[0], 0xdeadbeef,
         )
+
+
+class TestLoadRelocs(unittest.TestCase):
+
+    def _load(self, line: str) -> list[tuple[int, str, int]]:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "relocs.txt"
+            path.write_text(line + "\n")
+            return _load_relocs(path)
+
+    def test_an_offset_is_part_of_the_address_of_a_load(self) -> None:
+        line = "from:0x021c9d70 kind:load to:0x0220b500 {}module:overlay(4)"
+        for add, address in (("", 0x0220b500), ("add:-0x11 ", 0x0220b4ef), ("add:0x4 ", 0x0220b504)):
+            self.assertEqual(self._load(line.format(add)), [(0x021c9d70, "load", address)])
+
+    def test_an_offset_that_is_not_understood_stops(self) -> None:
+        for line in ("from:0x021c9d70 kind:load to:0x0220b500 add:17 module:overlay(4)",
+                     "from:0x021c9d70 kind:load to:0x0220b500 add:0x1 add:0x2 module:overlay(4)",
+                     "from:0x021c9d70 kind:arm_call to:0x021d0000 add:0x4 module:overlay(4)"):
+            with self.assertRaisesRegex(PatchError, "add:"):
+                self._load(line)
 
 
 class TestReencodeArmBls(unittest.TestCase):

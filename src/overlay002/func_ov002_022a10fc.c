@@ -12,16 +12,16 @@ typedef struct { char pad[0x24]; u32 f24; } Arg_020051cc;
 typedef struct { int f0,mode; u32 bits,mask; int f10,kind,pad18[2],index,pad24[3],count; char pad34[0x184]; int f1b8; char pad1bc[0x14]; int f1d0; int pad1d4; int f1d8; char pad1dc[0x14]; int f1f0; char pad1f4[0x40]; int f234; } Self;
 typedef struct { char pad[0x68]; int *f_68; } state_ov002_022ac028_t;
 struct S022abf88 { char pad0[4]; int f4; char pad1[0x60]; int *f68; char pad2[4]; int *f70; };
-extern state_t data_02102c90;
+extern state_t gTextState;
 extern char data_ov002_022cbdbc[],data_ov002_022cbdc4[],data_ov002_022cbdcc[],data_ov002_022cbdd4[];
-extern void func_02001d0c(state_t *p,int a,int b);
-extern void func_02001e94(Dims02001e94 *p,u16 *dst,int val,int shift);
+extern void Text_InitArea(state_t *p,int a,int b);
+extern void Text_WriteMap(Dims02001e94 *p,u16 *dst,int val,int shift);
 extern void func_02005188(Arg_02005188 *a0,int a1,int a2,int a3,int a4,int a5);
 extern void func_020051cc(Arg_020051cc *a0,int a1,int a2,int a3,int a4,int a5);
-extern int func_020054a4(char *text,int font);
-extern char *func_0202b7cc(int idx);
-extern char *func_0202b7ec(int idx);
-extern char *func_0202b830(int idx);
+extern int Text_GetWidth(char *text,int font);
+extern char *DialogText_Get(int idx);
+extern char *Card_GetTypeName(int idx);
+extern char *Card_GetAttributeName(int idx);
 extern int func_ov002_021afaf0(void);
 extern int func_ov002_021afbd4(int idx);
 extern void func_ov002_0229cfa0(char *dst,int arg1);
@@ -47,9 +47,9 @@ void func_ov002_022a10fc(Self *self,int i)
         map=(char *)G2S_GetBG2ScrPtr()+(row<<6);
         MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
         sprintf(text,data_ov002_022cbdbc,i);
-        func_02001d0c(&data_02102c90,26,18);
-        func_020051cc((Arg_020051cc *)&data_02102c90,(int)text,pixels,104,4,12);
-        func_02001e94((Dims02001e94 *)&data_02102c90,(u16 *)(map+0x46),tile,0);
+        Text_InitArea(&gTextState,26,18);
+        func_020051cc((Arg_020051cc *)&gTextState,(int)text,pixels,104,4,12);
+        Text_WriteMap((Dims02001e94 *)&gTextState,(u16 *)(map+0x46),tile,0);
         ((u16 *)map)[0x2e]=0x2281;
         ((u16 *)map)[0x2f]=0x2282;
         ((u16 *)map)[0x4e]=0x2283;
@@ -62,10 +62,10 @@ void func_ov002_022a10fc(Self *self,int i)
         row=self->count;
         map=(char *)G2S_GetBG2ScrPtr()+((row+4)<<6);
         MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
-        sprintf(text,data_ov002_022cbdc4,func_0202b7ec(i+1));
-        func_02001d0c(&data_02102c90,26,2);
-        func_02005188((Arg_02005188 *)&data_02102c90,(int)text,pixels,104-func_020054a4(text,12)/2,2,12);
-        func_02001e94((Dims02001e94 *)&data_02102c90,(u16 *)(map+6),tile,0);
+        sprintf(text,data_ov002_022cbdc4,Card_GetTypeName(i+1));
+        Text_InitArea(&gTextState,26,2);
+        func_02005188((Arg_02005188 *)&gTextState,(int)text,pixels,104-Text_GetWidth(text,12)/2,2,12);
+        Text_WriteMap((Dims02001e94 *)&gTextState,(u16 *)(map+6),tile,0);
         break;
     case 6:
         tile=self->count*26+0x49;
@@ -75,10 +75,10 @@ void func_ov002_022a10fc(Self *self,int i)
         map=(char *)G2S_GetBG2ScrPtr()+((row+2)<<6);
         MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
         v=4-func_ov002_022a0f8c(self,i)*3;
-        sprintf(text,data_ov002_022cbdcc,v,func_0202b830(i+1));
-        func_02001d0c(&data_02102c90,26,2);
-        func_02005188((Arg_02005188 *)&data_02102c90,(int)text,pixels,104-func_020054a4(text,12)/2,2,12);
-        func_02001e94((Dims02001e94 *)&data_02102c90,(u16 *)(map+6),tile,0);
+        sprintf(text,data_ov002_022cbdcc,v,Card_GetAttributeName(i+1));
+        Text_InitArea(&gTextState,26,2);
+        func_02005188((Arg_02005188 *)&gTextState,(int)text,pixels,104-Text_GetWidth(text,12)/2,2,12);
+        Text_WriteMap((Dims02001e94 *)&gTextState,(u16 *)(map+6),tile,0);
         break;
     case 10:
         tile=self->count*26+1;
@@ -88,10 +88,10 @@ void func_ov002_022a10fc(Self *self,int i)
         map=(char *)G2S_GetBG2ScrPtr()+(row<<6);
         MIi_CpuClearFast(0,(void *)map,(18-row)<<6);
         text[0]=0x40; text[1]=0x31;
-        sprintf(text+2,func_0202b7cc((u16)self->bits),i);
-        func_02001d0c(&data_02102c90,26,2);
-        func_020051cc((Arg_020051cc *)&data_02102c90,(int)text,pixels,0,2,12);
-        func_02001e94((Dims02001e94 *)&data_02102c90,(u16 *)(map+0x18),tile,0);
+        sprintf(text+2,DialogText_Get((u16)self->bits),i);
+        Text_InitArea(&gTextState,26,2);
+        func_020051cc((Arg_020051cc *)&gTextState,(int)text,pixels,0,2,12);
+        Text_WriteMap((Dims02001e94 *)&gTextState,(u16 *)(map+0x18),tile,0);
         break;
     case 3:
         tile=self->count*26+1;
@@ -103,14 +103,14 @@ void func_ov002_022a10fc(Self *self,int i)
         v=func_ov002_021afbd4(i);
         if(v==0) return;
         if(func_ov002_022a0f8c(self,i)==0) {
-            func_ov002_0229cfa0(temp,(int)func_0202b7cc(v));
+            func_ov002_0229cfa0(temp,(int)DialogText_Get(v));
             sprintf(text,data_ov002_022cbdd4,temp);
         } else {
-            strcpy(text,func_0202b7cc(v));
+            strcpy(text,DialogText_Get(v));
         }
-        func_02001d0c(&data_02102c90,24,18);
-        func_02005188((Arg_02005188 *)&data_02102c90,(int)text,pixels,0,5,12);
-        func_02001e94((Dims02001e94 *)&data_02102c90,(u16 *)(map+0x88),tile,0);
+        Text_InitArea(&gTextState,24,18);
+        func_02005188((Arg_02005188 *)&gTextState,(int)text,pixels,0,5,12);
+        Text_WriteMap((Dims02001e94 *)&gTextState,(u16 *)(map+0x88),tile,0);
         break;
     default:
         if(self->mode<0) {

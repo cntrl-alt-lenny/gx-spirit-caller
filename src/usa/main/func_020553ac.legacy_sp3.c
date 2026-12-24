@@ -2,10 +2,10 @@
 #include <runtime/string_compare.h>
 
 extern char data_020ffb30[], data_020ffb60[], data_020ffb6c[], data_020ffb98[], data_020ffbb0[], data_020ffbc8[], data_020ffbd4[], data_020ffbe4[];
-extern void func_02057fc4(void *a0, void *a1, int unused2);
-extern int func_02057ffc(void *ctx, void *buf, char *s);
-extern void func_0205ff4c(void *p, char *msg);
-extern void func_0206043c(char *dst, char *src, int n);
+extern int Gpi_AppendInt(void *a0, void *a1, int unused2);
+extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_CopyString(char *dst, char *src, int n);
 typedef struct State {
     char pad0[0x108];
     int busy;
@@ -27,25 +27,25 @@ int func_020553ac(State **self, int mode, char *first, char *second) {
     if (self == 0 || (state = *self) == 0) return 2;
     if (state->busy != 0) return 0;
     if (state->status == 4) {
-        func_0205ff4c(self, data_020ffb30);
+        Gpi_SetErrorString(self, data_020ffb30);
         return 2;
     }
     if (first == 0) {
-        func_0205ff4c(self, data_020ffb98);
+        Gpi_SetErrorString(self, data_020ffb98);
         return 2;
     }
     if (second == 0) {
-        func_0205ff4c(self, data_020ffbb0);
+        Gpi_SetErrorString(self, data_020ffbb0);
         return 2;
     }
-    func_0206043c(a, first, 0x100);
+    Gpi_CopyString(a, first, 0x100);
     if (*a) {
         p = a;
         do {
             if (*p == '\\') *p = '/';
         } while (*++p);
     }
-    func_0206043c(b, second, 0x100);
+    Gpi_CopyString(b, second, 0x100);
     if (*b) {
         p = b;
         do {
@@ -54,17 +54,17 @@ int func_020553ac(State **self, int mode, char *first, char *second) {
     }
     if (mode == state->mode && strcmp((u8 *)a, (u8 *)state->first) == 0 && strcmp((u8 *)b, (u8 *)state->second) == 0) return 0;
     state->mode = mode;
-    func_0206043c(state->first, a, 0x100);
-    func_0206043c(state->second, b, 0x100);
-    func_02057ffc(self, (char *)state + 0x1f4, data_020ffbc8);
-    func_02057fc4(self, (char *)state + 0x1f4, mode);
-    func_02057ffc(self, (char *)state + 0x1f4, data_020ffb60);
-    func_02057fc4(self, (char *)state + 0x1f4, state->value);
-    func_02057ffc(self, (char *)state + 0x1f4, data_020ffbd4);
-    func_02057ffc(self, (char *)state + 0x1f4, a);
-    func_02057ffc(self, (char *)state + 0x1f4, data_020ffbe4);
-    func_02057ffc(self, (char *)state + 0x1f4, b);
-    func_02057ffc(self, (char *)state + 0x1f4, data_020ffb6c);
+    Gpi_CopyString(state->first, a, 0x100);
+    Gpi_CopyString(state->second, b, 0x100);
+    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffbc8);
+    Gpi_AppendInt(self, (char *)state + 0x1f4, mode);
+    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffb60);
+    Gpi_AppendInt(self, (char *)state + 0x1f4, state->value);
+    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffbd4);
+    Gpi_AppendString(self, (char *)state + 0x1f4, a);
+    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffbe4);
+    Gpi_AppendString(self, (char *)state + 0x1f4, b);
+    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffb6c);
     return 0;
 }
 
