@@ -3,7 +3,7 @@
 Addresses are EUR. **Certain** = the game's own scene name, or its code, agrees with the files or texts it uses. **Likely** = one kind of evidence only.
 
 - [How a duel runs](duel.md) follows a turn, card effects, commands and computer choices in overlay 2.
-- [Faults in the original game](original-bugs.md) covers 40 reports and what the code proves about each.
+- [Faults in the original game](original-bugs.md) covers the reported faults and what the code proves about each.
 
 ## How a scene starts
 

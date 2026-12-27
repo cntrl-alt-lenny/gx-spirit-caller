@@ -1,7 +1,9 @@
 # Faults in the original game
 
-**Nothing was tried in the running game. The project keeps every fault because the
-rebuilt ROM must stay byte-identical.** These 47 cases concern the EUR version.
+**The project keeps every fault because the rebuilt ROM must stay byte-identical.**
+Links go to the EUR code unless a case is about USA and JPN. Only case 48 was seen
+in the running game, in a player's video of the US version. Everything else was read
+from the code and not tried.
 Confirmed means the code performs a specific wrong operation. Whether a player can reach it
 and see a difference is a separate question. See [how a duel runs](duel.md)
 for the turn, chain and command order.
@@ -105,6 +107,259 @@ applies `!` to the monster count before comparing it with three.
 Both possible results, zero and one, are below three. The function always
 returns zero before it considers the opponent's monsters.
 
+**49. Declaring a card name leaves a list too long.** For Archfiend's Oath and similar cards
+[`Ov002_BuildCardListIndices`](../src/overlay002/Ov002_BuildCardListIndices.c) sets the shared list's count to the number of card names on offer,
+which can pass 1,300. The list holds 256. Opening another list or prompt resets the count, but
+[`Ov002_CountListableCards`](../src/overlay002/Ov002_CountListableCards.c) starts from the old one, and [`Ov002_AddToCardList`](../src/overlay002/Ov002_AddToCardList.c) writes at that index
+without a limit. From 255 on, cards that need a list look unusable. From 256 on, a card is written
+outside the list. With exactly 1,345 names it lands on player 0's "could not draw" mark, and
+[`Ov002_EvaluatePlayerWinResult`](../src/overlay002/Ov002_EvaluatePlayerWinResult.c) gives the duel to the opponent. Players report sudden losses after
+Archfiend's Oath. That this is their cause is likely, not proved.
+
+**50. Morphing Jar #2 can wait forever.** [`Ov002_ResolveMorphingJar2`](../src/overlay002/Ov002_ResolveMorphingJar2.c) counts the monsters before it
+returns them to the Deck. [`Ov002_QueueSlotDeparture`](../src/overlay002/Ov002_QueueSlotDeparture.c) removes a face-up Dark Magician of Chaos from
+play instead, but it stays in the count. If the Deck runs out before that many monsters are found,
+states `0x7e` and `0x7b` call each other without end. The duel stops there. Players report this
+freeze.
+
+**51. Swords of Revealing Light can stay forever.** [`Ov002_RunEndPhase`](../src/overlay002/Ov002_RunEndPhase.c) also counts a turn that is
+skipped, but destroys the card only on a turn that is not. If the last count falls on a turn
+skipped through Gamble, the counter is full and [`Ov002_CanIncreaseSlotCounter`](../src/overlay002/Ov002_CanIncreaseSlotCounter.c) never lets the check
+run again. [`Ov002_PassesAttackRestrictions`](../src/overlay002/Ov002_PassesAttackRestrictions.c) ignores Swords with a full counter, so attacks are
+possible while the card stays on the field. Players report exactly this. Nightmare's Steelcage and
+Big Evolution Pill share the code. [`Ov002_RunStandbyPhase`](../src/overlay002/Ov002_RunStandbyPhase.c) has the same pattern for Different
+Dimension Capsule, Dust Barrier, Swords of Concealing Light and Seismic Shockwave.
+
+**52. A Ritual Summon can bring the wrong card.** [`Ov002_CanChooseRitualTribute`](../src/overlay002/Ov002_RitualSpellMatchesMonster.c)
+allows the Ritual Monster itself as a tribute if the hand holds two copies, and does not notice that
+one is already chosen. With both gone, the summon step gets −1 from [`Ov002_FindInHandById`](../src/overlay002/Ov002_FindInHandById.c) and uses
+it as a position. It then reads the word before the hand, which holds the player's flags, as a card.
+For Fortress Whale both copies are needed only if its Level is lowered, for example by A Legendary
+Ocean. A player reports Penguin Soldier in place of Fortress Whale. That it was this case is not proved.
+
+**53. The Winged Dragon of Ra above 65,536 life points.** [`Ov002_StartOfferEffectModesAndActivate`](../src/overlay002/Ov002_StartOfferEffectModesAndActivate.c)
+keeps the payment in 16 bits, while [`Ov002_QueueLoseLifePointsAsCost`](../src/overlay002/Ov002_QueueLoseLifePointsAsCost.c) limits it to 65,535. With 70,000
+life points the player pays 65,535 and Ra gains 4,463. So many life points in a real duel were not
+traced, and the freeze that players report was not found.
+
+**54. Water Dragon looks at the wrong monster.** [`Ov002_ComputeBattleStats`](../src/overlay002/Ov002_ComputeBattleStats.c) decides whether the
+defender loses its ATK bonus by the type and attribute of the attacker. The lines repeat those for the
+attacker without changing the player. No pair of cards that shows it was traced.
+
+**74. Pineapple Blast can ask for ever.**
+[`Ov002_ResolvePineappleBlast`](../src/overlay002/Ov002_ResolvePineappleBlast.c) asks the opponent for monsters
+until both sides have the same number.
+[`Ov002_FilterRequestPlayerMonster`](../src/overlay002/Ov002_FilterRequestPlayerMonster.c) accepts any monster,
+also a face-up Elemental Hero Wildheart, which Trap Cards cannot destroy. The computer leaves out a list of
+special monsters and gives the one whose higher value of ATK and DEF is lowest
+([`Ov002_AiPickWeakNonPrioritySlot`](../src/overlay002/Ov002_AiPickWeakNonPrioritySlot.c)). If that is Wildheart
+and another monster can still be destroyed, the same request repeats without end. A human opponent can pick
+another monster.
+
+**75. Samsara puts Tokens and Fusion Monsters into the main Deck.**
+[`Ov002_QueueSlotDeparture`](../src/overlay002/Ov002_QueueSlotDeparture.c) sends, while Samsara is active, every
+monster tributed from the field for a Ritual Summon to the Deck.
+[`Ov002_TributeHandCard`](../src/overlay002/Ov002_TributeHandCard.c) does make an exception for Fusion Monsters.
+When such a card is drawn, [`Ov002_AddToHand`](../src/overlay002/Ov002_AddToHand.c) refuses a Token and moves a
+Fusion Monster to the Fusion Deck, so the draw is lost.
+
+**76. Monster Gate and Reasoning check one player and summon for another.**
+[`Ov002_ResolveMonsterGate`](../src/overlay002/Ov002_ResolveMonsterGate.c) and
+[`Ov002_ResolveReasoning`](../src/overlay002/Ov002_ResolveReasoning.c) test the zones and summons of the player
+who used the card, then summon to the side of the card's owner. The two differ for a Parasite Paracide that the
+opponent put into the Deck. If the owner has no free zone, nobody gets the monster. The choice of side alone
+could be intended.
+
+**77. Bubble Crash looks at the wrong player's cards.** Once a player's hand is empty,
+[`Ov002_ResolveBubbleCrash`](../src/overlay002/Ov002_ResolveBubbleCrash.c) asks
+[`Ov002_FitsSlotOtherOwnAffectedCard`](../src/overlay002/Ov002_FitsSlotOtherOwnAffectedCard.c) whether there is
+a card on the field to send. It counts only cards of the player who used the trap. If the trap is that player's
+only card on the field, the opponent can keep more than five.
+[`Ov002_ResolveSpatialCollapse`](../src/overlay002/Ov002_ResolveSpatialCollapse.c) has the same test, but needs
+another card in the chain to get above five. That was not traced in full.
+
+**78. Major Riot ignores a ban on Special Summons.**
+[`Ov002_ResolveMajorRiot`](../src/overlay002/Ov002_ResolveMajorRiot.c) joins two permissions with "or". The
+second, [`Ov002_LacksPlayerEffect1A1B`](../src/overlay002/Ov002_LacksPlayerEffect1A1B.c), is true unless one
+certain effect is on the player, so the first hardly matters. A player whose own Jam Breeding Machine forbids it
+can still Special Summon from the hand.
+
+**79. Judgment of Anubis deals damage for a monster that stays.**
+[`Ov002_ResolveJudgmentOfAnubis`](../src/overlay002/Ov002_ResolveJudgmentOfAnubis.c) does not look at the result
+of the destruction and always deals damage equal to the target's ATK. Exodia Necross can be chosen, although
+Trap Cards cannot destroy it.
+[`Ov002_ResolveDestroyAndDamageBoth`](../src/overlay002/Ov002_ResolveDestroyAndDamageBoth.c), for Ring of
+Destruction, does look at the result.
+
+**80. A skipped Standby Phase loses a card for good.** The marks of Sealed Gold Coffer and Lightforce Sword run
+out in the turn in which the card is due. [`Ov002_RunStandbyPhase`](../src/overlay002/Ov002_RunStandbyPhase.c)
+returns the card only if the phase is not skipped, and
+[`Ov002_ExpireTurnEffects`](../src/overlay002/Ov002_ExpireTurnEffects.c) then deletes the mark.
+[`Ov002_CanActivateFutureFusion`](../src/overlay002/Ov002_CanActivateFutureFusion.c) needs such a mark too, so
+the Fusion Monster never comes. The player who is due the card can skip the phase with Solomon's Lawbook.
+[`Ov002_UpdateViserDes`](../src/overlay002/Ov002_UpdateViserDes.c) lets go of its target without destroying it
+if the third count falls on a skipped phase, and [`Ov002_RunEndPhase`](../src/overlay002/Ov002_RunEndPhase.c)
+does not destroy the monster marked by Steel Scorpion if the last count falls on a skipped turn. This is the
+family of case 51.
+
+**81. Time Machine looks for room on the wrong side.**
+[`Ov002_CanActivateTimeMachine`](../src/overlay002/Ov002_CanActivateTimeMachine.c) needs a free zone on the side
+of the destroyed monster, while [`Ov002_ResolveTimeMachine`](../src/overlay002/Ov002_ResolveTimeMachine.c) also
+needs one on the side of the player who used the card. A player with five monsters can use it for a monster of
+the opponent and gets nothing.
+
+**82. Beast Soul Swap forgets the owner.**
+[`Ov002_ResolveBeastSoulSwap`](../src/overlay002/Ov002_ResolveBeastSoulSwap.c) looks for the returned monster
+only in the hand of the player who used the card. A borrowed monster goes back to its owner, who should then
+summon by the text. Nobody does.
+
+**83. Level Down!? tests a card in the wrong Graveyard.**
+[`Ov002_ListCardsForLevelDown`](../src/overlay002/Ov002_ListCardsForLevelDown.c) goes through the Graveyard of
+the monster's owner, but takes the test for a proper earlier summon from the same place in the user's own
+Graveyard. For a monster owned by the opponent it can refuse a valid card or offer a wrong one.
+[`Ov002_ListCardsForLevelModulation`](../src/overlay002/Ov002_ListCardsForLevelModulation.c) uses one Graveyard
+for both.
+
+**84. The Puppet Magic of Dark Ruler accepts too few Levels.**
+[`Ov002_FitsSlotOwnLevelSumOrGroupExclusion`](../src/overlay002/Ov002_FitsSlotOwnLevelSumOrGroupExclusion.c)
+also counts monsters that are already chosen when it asks whether the sum can still be reached.
+[`Ov002_ResolveThePuppetMagicOfDarkRuler`](../src/overlay002/Ov002_ResolveThePuppetMagicOfDarkRuler.c) then
+stops when nothing fits and summons without a check that the sum is complete. With monsters of Level 2, 4 and 6,
+choosing first the 2 and then the 4 is enough for a Level 8 Fiend.
+
+**85. Big Burn ignores Kycoo the Ghost Destroyer.** Neither
+[`Ov002_CanActivateBigBurn`](../src/overlay002/Ov002_CanActivateBigBurn.c) nor
+[`Ov002_ResolveBigBurn`](../src/overlay002/Ov002_ResolveBigBurn.c) calls
+[`Ov002_CanRemoveFromGrave`](../src/overlay002/Ov002_CanRemoveFromGrave.c), where the ban on removing cards from
+a Graveyard is tested. Many other cards do.
+
+**86. Mucus Yolk counts two hits as one.** Every hit leaves a mark, but
+[`Ov002_StandbyMucusYolk`](../src/overlay002/Ov002_StandbyMucusYolk.c) only asks whether there is one and adds
+1000 ATK once. Two hits before the same Standby Phase should give 2000.
+
+**87. Riryoku drops the last digit.** [`Ov002_ResolveRiryoku`](../src/overlay002/Ov002_ResolveRiryoku.c) divides
+the halved ATK by 10 to store it. Half of 1950 becomes 970 instead of 975.
+
+**88. Two Fusion Monsters cannot be Fusion Summoned.** Both materials of Crimson Sunbird and of Fiend Skull
+Dragon are missing from the game.
+[`Ov002_MatchFusionMaterialCard`](../src/overlay002/Ov002_MatchFusionMaterialCard.c) accepts one substitute at
+most, and [`func_02031684`](../src/main/func_02031684.c) allows none for Fiend Skull Dragon. Packs contain both
+monsters. Labyrinth Tank and The Last Warrior from Another Planet lack one material and need a substitute. Cards
+that bring out a Fusion Monster in another way were not checked.
+
+**89. A tenth copy is paid for and lost.** [`Card_Give`](../src/main/Card_Give.c) stops at nine copies without
+telling the caller. [`Ov009_UpdateDialog`](../src/overlay009/Ov009_UpdateDialog.c) takes the price of the
+password machine first, [`Ov004_FinishTrade`](../src/overlay004/Ov004_FinishTrade.c) the player's own card in a
+trade, and [`Ov004_FinishOldGameTrade`](../src/overlay004/Ov004_FinishOldGameTrade.c) the price of a card from
+the older game. No earlier check was found.
+
+**90. The mail after 30 duels can be missed.** [`Mail_CheckThirtyDuels`](../src/main/Mail_CheckThirtyDuels.c)
+sends it at exactly 30 duels with a duelist. Its only caller,
+[`Story_PrepareScript`](../src/main/Story_PrepareScript.c), runs it after ordinary duels, but story duels count
+too. If the thirtieth is a story duel, the mail never comes. [`Mail_Add`](../src/main/Mail_Add.c) gives title 10
+only when every mail has arrived.
+
+**91. With two presents due, the clerk does not announce the first.**
+[`Store_ChooseScripts`](../src/main/Store_ChooseScripts.c) gives a card for each 5,000 points spent with the
+same clerk (clerks 2 and 3 share one total). [`Ov013_UpdateAcademy`](../src/overlay013/Ov013_UpdateAcademy.c)
+calls it again before each message. With one present due the message is right. With 10,000 points saved up, the
+second call gives the second card before the first message, so the player gets both cards but hears the second
+name twice.
+
+**92. Removing a mark can hide a card in the deck editor.**
+[`Ov006_RunListRequest`](../src/overlay006/Ov006_RunListRequest.c) rebuilds a list that is filtered by mark, but
+keeps the scroll position. [`Ov006_UpdateListInput`](../src/overlay006/Ov006_UpdateListInput.c) corrects it only
+while the list still scrolls. If five rows become four at the bottom of the list, the first row is out of reach
+until the list is sorted, filtered, jumped through, switched with SELECT or opened again.
+
+**99. The rarity of a pack is known before it is bought.**
+[`Pack_DrawRarities`](../src/main/Pack_DrawRarities.c) decides on the first visit of a day which copy holds
+which rarity: in each ten, seven rare, two super rare and one ultra rare fifth card (other shares with one of
+the spirits). [`Ov008_LoadPacks`](../src/overlay008/Ov008_LoadPacks.c) keeps them for that day,
+[`Ov008_FinishPackShop`](../src/overlay008/Ov008_FinishPackShop.c) puts them into the saved game, and
+[`Ov008_TakeCopyRarity`](../src/overlay008/Ov008_TakeCopyRarity.c) goes by the place on the page. The bed can
+save without ending the day. So a player can visit the shop, save, buy ten copies, note the places of the best
+ones, switch off without saving and buy only those. Which card of that rarity comes out is drawn again each time
+([`Ov008_DealCards`](../src/overlay008/Ov008_DealCards.c)). The code is the same in EUR, USA and JPN.
+
+## Only in USA and JPN
+
+**48. R in the pack shop makes the wrong pack free.** The shop keeps the ordered copies
+of each pack, and a working copy of those marks for the selected pack.
+[`Ov008_GetTotalPrice`](../src/usa/overlay008/func_ov008_021ad8e8.c) uses the working copy for the selected pack.
+[`Ov008_OrderNone`](../src/usa/overlay008/func_ov008_021ace98.c) clears the working copy and the order of the pack
+under the cursor, but does not select that pack. The pack that was opened last is
+then priced at zero while its order stays, and
+[`Ov008_InitOpeningPage`](../src/usa/overlay008/Ov008_OpenPack.c) hands out every ordered copy. EUR
+[selects the pack first](../src/overlay008/Ov008_OrderNone.c).
+
+To see it: order one copy of pack A, go back, open pack B, press L and go back, move
+to pack C and press R, then buy with X. All copies of B cost nothing. Pack A is needed
+because the shop refuses a total of zero. The stock limits the gain, and only one pack
+at a time is free. The button on the touch screen is safe:
+[`Ov008_TouchPackList`](../src/usa/overlay008/func_ov008_021acef4.c) deselects first.
+
+L has the same fault: [`Ov008_OrderAll`](../src/usa/overlay008/func_ov008_021acdcc.c) also leaves the
+other pack selected. With 30 copies of J ordered and one copy of I left, L on I charges for two
+packs and hands out 31. With none of J ordered it charges too much. Selling out the shop restocks
+it at once (case 70), so the gain can be repeated.
+
+**55. Several duel bonuses can never be paid.** [`Ov002_GetDuelBonusCount`](../src/usa/overlay002/func_ov002_022b0348.c)
+reads how the duel was won. The rewards are worked out in the last step of the duel, but
+[`Ov002_RunDuelStep`](../src/overlay002/Ov002_RunDuelStep.c) stores that reason only after the last step. Exodia, Destiny Board, Yata-Garasu, Last
+Turn, Final Countdown, Victory Dragon and the bonuses for a win by life points therefore count as
+not reached. EUR stores the reason earlier, in [`Ov002_CommandShowDuelResult`](../src/overlay002/Ov002_CommandShowDuelResult.c), [`Ov002_CommandLoseDuel`](../src/overlay002/Ov002_CommandLoseDuel.c) and
+[`Ov002_FinishTurn`](../src/overlay002/Ov002_FinishTurn.c). In USA and JPN no other instruction writes it. Also, the bonus for the largest
+reflected damage uses the total instead.
+
+**56. A duel against yourself.** With the partner spirit whose effect can offer a way out of a duel
+(effect 4), the game may ask before a duel. If the player accepts, the map runs
+[`Ov011_MeetPerson`](../src/usa/overlay011/func_ov011_021cf318.c) again.
+[`Ov011_GetDuelistInPlace`](../src/overlay011/ov011_place_people.c) skips anyone already met, so for a duelist inside a place
+it finds nobody and the opponent becomes number 0. [`Duel_RunScene`](../src/main/Duel_RunScene.c) gives number 0
+the player's own name and deck. EUR clears the mark in
+[`StoryEvent_HandleMeeting`](../src/main/StoryEvent_HandleMeeting.c). Duelists outdoors are not affected.
+
+**57. Treeborn Frog against Barrier Statues.** In EUR [`Ov002_AiAnswerEffectPrompt`](../src/overlay002/Ov002_AiAnswerEffectPrompt.c) makes the computer
+decline the Frog when its type or attribute may not be summoned.
+[USA and JPN](../src/usa/overlay002/func_ov002_0227dd08.c) lack this check. The Frog is marked as used only when
+its owner declines, so [`Ov002_TriggerUnusedStandbyGraveCard`](../src/overlay002/Ov002_TriggerUnusedStandbyGraveCard.c) would offer it again after each failed
+summon. The computer's turn might never end. The missing check is certain, the endless turn is not.
+
+**58. Dimitri's information screen names the wrong deck.** For chapters 18–23 his two decks stand in
+the opposite order from EUR, and [`Deck_ChooseForPerson`](../src/usa/main/func_020117b0.c) was adapted for duels but not for
+[`Ov019_DrawInfo`](../src/overlay019/Ov019_DrawInfo.c), which takes the first. It shows Immortal Magicians, while he uses
+Ancient Gear Army in all but one story duel.
+
+**59. Two packs are sold too early.** [`PackShop_GetPacksOnSale`](../src/usa/main/func_020097d4.c) offers Thirst for
+Victory and Gravekeeper's Destiny from chapters 11 and 18, the numbers of the first ship's packs. The
+second ship only sails from chapter 23, so both are on sale at once. EUR waits for chapters 24 and 32.
+
+**60. The clerk announces the ship too early.** [`Store_ChooseScripts`](../src/usa/main/func_0201a5c0.c) does not check
+the chapter. EUR requires chapter 11, when the first ship pack goes on sale. Whether a ship can come
+earlier was not traced.
+
+**61. Wrong pictures in the card list.** After the scroll bar has moved the chosen card out of view, Up or
+Down jumps back to it. [`Ov006_UpdateListInput`](../src/usa/overlay006/func_ov006_021ba264.c) then loads one row of
+pictures instead of all. The other rows can show the wrong cards until the next full reload.
+
+**62. Paging left in the friends list.** [`Ov016_UpdateRoster`](../src/usa/overlay016/func_ov016_021b6534.c) redraws the
+names but does not move the scroll bar, so the list returns to the old page while most rows keep the
+other names. Erasing then affects the friend at that position, not the name in the row. Paging right
+leaves an old name in the last row. USA and JPN do not have case 7.
+
+**63. A puzzle can open as a Shadow Duel.** [`Duel_IsShadowDuel`](../src/usa/main/func_02011730.c) does not exclude
+puzzles, so the last story opponent decides which picture [`Ov002_StartOpeningBanner`](../src/overlay002/Ov002_StartOpeningBanner.c) shows. That this
+opponent is still set when a puzzle starts was not traced.
+
+**64. An old line in the duel results.** [`Ov002_DrawResultRow`](../src/usa/overlay002/func_ov002_022b1a70.c) steps back to
+the first half of a two-line entry before it checks what is already drawn. In lists of 17 lines or more,
+scrolling up and down again could leave an old line. The points are not affected.
+
+**65. A Wi-Fi message needs an extra press.** After an error about a friend,
+[`Ov004_WaitThenGoToMenu`](../src/usa/overlay004/func_ov004_021d570c.c) waits for A, even if the message was closed by touch. EUR waits
+until the message has closed.
+
 ## Likely faults
 
 **16. Abyss Soldier and Fusion Sword Murasame Blade.** [`Ov002_FitsSlotDestructibleCardTarget`](../src/overlay002/Ov002_FitsSlotDestructibleCardTarget.c) calls
@@ -132,6 +387,39 @@ restart, though a second request might be inaudible.
 display amount for each hit on the same side and slot. [`Ov002_ResolveBattleDamage`](../src/overlay002/Ov002_ResolveBattleDamage.c) processes
 both hits. If two hits reach the same slot after redirection, the display
 could show 500 for a loss of 1000. The full sequence remains unproved.
+
+**66. Submarineroid's direct damage.** The card says that direct damage becomes its original ATK.
+[`Ov002_ComputeBattleDamage`](../src/overlay002/Ov002_ComputeBattleDamage.c) has the rule but needs a mark on the player, and [`Ov002_ChooseAttackTarget`](../src/overlay002/Ov002_ChooseAttackTarget.c) sets
+such marks only for card `0x1a41` and Cyberdark Edge. No code that sets it for Submarineroid was found. With
+raised ATK it would deal the raised amount.
+
+**67. Chain Energy charges for Fusion Materials.** [`Ov002_ResolveFusionSummon`](../src/overlay002/Ov002_ResolveFusionSummon.c) calls [`Ov002_PayChainEnergyCost`](../src/overlay002/Ov002_PayChainEnergyCost.c)
+for each material from the hand, after the Spell itself was charged. Polymerization with two materials from the
+hand costs 1,500 instead of 500. It could be intended.
+
+**68. Dangerous Machine TYPE-6.** The text says that a 5 destroys one card of the opponent.
+[`Ov002_ResolveDangerousMachineTYPE6`](../src/overlay002/Ov002_ResolveDangerousMachineTYPE6.c) accepts only monsters. Without one, a 5 does nothing. The text may be what
+is wrong.
+
+**93. Ojamuscle can be refused.** [`Ov002_CanActivateOjamuscle`](../src/overlay002/Ov002_CanActivateOjamuscle.c)
+needs two matching monsters, but
+[`Ov002_FitsSlotFaceUpMonsterForMassDestruction`](../src/overlay002/Ov002_FitsSlotFaceUpMonsterForMassDestruction.c)
+leaves out the chosen target. Before the choice the empty value means the first zone of player 0. With Ojama
+King and one other Ojama, one of them in that zone, only one is counted. Whether the target is empty for every
+caller was not traced.
+
+**94. Hallowed Life Barrier and Hero Spirit also protect monsters.**
+[`Ov002_ComputeBattleDamage`](../src/overlay002/Ov002_ComputeBattleDamage.c) stops the destruction by battle for
+both, as for Waboku. Only the text of Waboku promises that. It could be intended.
+
+**95. Four texts that the code does not follow.** [`Ov002_ResolveMakiu`](../src/overlay002/Ov002_ResolveMakiu.c)
+also destroys monsters whose DEF equals the ATK, where the text says lower. Blue Medicine gives 400 life points
+to its user only
+([`Ov002_ComputeEffectLifePointChanges`](../src/overlay002/Ov002_ComputeEffectLifePointChanges.c)), not to both
+players. In [`Ov002_ResolveRigrasLeever`](../src/overlay002/Ov002_ResolveRigrasLeever.c) each player discards
+from their own hand, not from the other's.
+[`Ov002_ListCardsForHandSummonUpToLevelFour`](../src/overlay002/Ov002_ListCardsForHandSummonUpToLevelFour.c)
+limits Major Riot to Level 4. The English texts may be what is wrong.
 
 ## Open questions
 
@@ -187,6 +475,31 @@ subtracts one from the five-bit spirit number before checking it. Zero
 would put the index outside the array. The reward step checks for zero
 before assigning spirit experience. No invalid write was established.
 
+**69. The daily reset goes too far.** [`SysWork_StartNewDay`](../src/main/SysWork_StartNewDay.c) clears the number of duels
+for 95 duelists, but the save data holds 86. The last nine writes clear bits 4–11 of [other words](../include/game/system_work.h),
+among them the flags of the pending story event. No visible effect was found.
+
+**96. Tokens can get a number that is in use.**
+[`Ov002_TakeNextCardIndex`](../src/overlay002/Ov002_TakeNextCardIndex.c) has 127 numbers per player for the
+cards of the Deck and the Fusion Deck and for each Token made. Then it starts again at the second number after
+those cards, without a look at the Tokens on the field. Two cards with one number can be taken for each other.
+With 40 cards and no Fusion Deck, the 88th Token gets the number of the second. With the largest Decks (80 and
+30 cards) the 18th does. It only matters if the older Token is still in play.
+
+**97. No limit on lasting effects.** [`Ov002_FindFreeEffectNode`](../src/overlay002/Ov002_FindFreeEffectNode.c)
+looks for a free place among 255 and does not stop at the end. A 256th effect would be written over other data
+of the duel. No duel that comes close is known.
+
+**98. No answer in the exam.** When the time runs out, [`ov020_quiz.c`](../src/overlay020/ov020_quiz.c) uses the
+value for "no answer" as a place in a table and reads far behind it. What lies there makes the answer wrong, as
+it should be, when the exam starts from the map (checked in EUR). No other way into the exam was found.
+
+**100. A trade is saved by each console alone.** The second console answers and saves, and the first saves when
+the answer arrives ([`Ov004_ReadTradePacket`](../src/overlay004/Ov004_ReadTradePacket.c),
+[`Ov004_FinishTrade`](../src/overlay004/Ov004_FinishTrade.c)). Nothing undoes a trade that only one of them
+saved. If one is switched off in between, one card would exist twice and the other would be gone. Both saves
+start within a few frames, so this needs exact timing. It was not tried.
+
 ## Reports explained by the code · no fault found
 
 - **21. Summon score.** [`Ov002_AiCountInfernoRecklessSummonChoices`](../src/overlay002/Ov002_AiCountInfernoRecklessSummonChoices.c) leaves the count from [`Ov002_CountListableCards`](../src/overlay002/Ov002_CountListableCards.c) in the return register despite the recovered `void` declaration.
@@ -203,3 +516,7 @@ before assigning spirit experience. No invalid write was established.
 - **32. Satellite Cannon.** [`Ov002_ComputeBattleDamage`](../src/overlay002/Ov002_ComputeBattleDamage.c) checks Level 7 or below. The local name `attr` in [`Ov002_ComputeBattleStats`](../src/overlay002/Ov002_ComputeBattleStats.c) is misleading.
 - **33. Blending.** [`Ov000_StopBrightnessEffect`](../src/overlay000/Ov000_StopBrightnessEffect.c) clears brightness modes 2 and 3 only.
 - **34. Markers.** [`Ov002_CommandSeekMarker`](../src/overlay002/Ov002_CommandSeekMarker.c) skips its search because [`func_ov002_0229cd54`](../src/overlay002/ov002_0229cd54.c) always reports completion.
+- **70. New stock at once.** [`Ov008_FinishPackShop`](../src/overlay008/Ov008_FinishPackShop.c) orders and delivers new packs on any day once everything is sold out.
+- **71. A long duel moves the clock.** [`Ov002_FinishDuelScene`](../src/overlay002/Ov002_FinishDuelScene.c) adds two units of time per turn. [`SysWork_AddTime`](../src/main/SysWork_AddTime.c) stops at the end of the day.
+- **72. Another spirit on each visit.** [`Ov011_PlacePeople`](../src/overlay011/ov011_place_people.c) places the duelists again each time an area is entered, so leaving and returning repeats the draw.
+- **73. Etoile Cyber.** [`Ov002_GetBattleStatModifier`](../src/overlay002/Ov002_GetBattleStatModifier.c) adds 500 for a direct attack, as the card says, not the reported 600.
